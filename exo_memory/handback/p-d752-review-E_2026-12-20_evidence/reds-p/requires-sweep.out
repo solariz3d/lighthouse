@@ -1,0 +1,42 @@
+consonance\hooks\blind.js dropped: x\blind.js 
+    49: //   const { blindState, declareLine } = require('./blind.js');
+consonance\hooks\reply-slot.js dropped: x\sources-gate.js 
+    30: // with require('./sources-gate.js'): installed side by side in ~/.claude/shell/hooks/. If it cannot be loaded this hook fails open with an error row.
+    54: try { G = require('./sources-gate.js'); } catch (e) { GATE_ERR = String((e && e.code) || (e && e.message) || e).slice(0, 80); }
+consonance\hooks\sources-gate.js dropped: x\x.js 
+    293: // has had it since L316; rings had not (OWED: a node -e "require('./x')" after a cd counted as no read). A TWIN of reply-slot.js's
+consonance\hooks\sources-gate.test.js dropped: x\x.js 
+    448: fs.writeFileSync(stub, "const fs=require('fs'),path=require('path');let b='';process.stdin.on('data',c=>b+=c).on('end',()=>{const j=JSON.parse(b);fs.w
+    520: fs.writeFileSync(stub, "const fs=require('fs'),path=require('path');let b='';process.stdin.on('data',c=>b+=c).on('end',()=>{const j=JSON.parse(b);fs.w
+    745: // D745 (OWED: a read through node -e "require('./x')" after a cd counted as no read). A ring's full-path item matches the file named relative to
+consonance\tools\actors.js dropped: x\actors.js 
+    27: //   const { canonical, census } = require('./actors.js');
+consonance\tools\gen-consumer.js dropped: x\consonance\tools\gen-consumer.build.test.js 
+    1118: *      node -e "require('./consonance/tools/gen-consumer.build.test.js')"
+consonance\tools\guard-census.js dropped: x\ui\fake.js 
+    877: // `require("./ui/fake.js")`, and reading those as this test's own dependencies is the
+consonance\tools\heavy-run.js dropped: x\heavy-run.js x\heavy-run.js 
+    82: // (JSON of every set field, or one value, empty when unset) or `require('./heavy-run.js').profile().values`.
+    96: //   const h = require('./heavy-run.js').hold({ cmd: 'js-suite' });   // waits, or exits 3 loudly; releases on exit
+    82: // (JSON of every set field, or one value, empty when unset) or `require('./heavy-run.js').profile().values`.
+    96: //   const h = require('./heavy-run.js').hold({ cmd: 'js-suite' });   // waits, or exits 3 loudly; releases on exit
+consonance\tools\jev-shadow-runner.js dropped: x\jev-shadow.js 
+    11: * through require('./jev-shadow.js'). The key is held in memory and handed to `shadow` as an env OBJECT: it is never
+    49: const shadowMod = require('./jev-shadow.js');
+consonance\tools\landed-live.js dropped: x\x.js 
+    137: * not one: a gate's comment quoting `require('./x')` made the closure check want an x.js nobody loads. */
+consonance\tools\state-sync.mutants.js dropped: x\state-manifest.js x\state-manifest.js 
+    48: // the tracked state-sync.js's own `require('./state-manifest.js')`. A state-manifest.js mutant is run through
+    51: // `require('./state-manifest.js')`, so every manifest mutant would become a false kill (B's read, 2026-09-15).
+    48: // the tracked state-sync.js's own `require('./state-manifest.js')`. A state-manifest.js mutant is run through
+    51: // `require('./state-manifest.js')`, so every manifest mutant would become a false kill (B's read, 2026-09-15).
+consonance\tools\state-sync.test.js dropped: x\state-manifest.js 
+    35: //   state-manifest.js  require(MANIFEST) (the classErrorsFor / VALID_ARRIVAL tests) · the spawned `node MANIFEST`
+    37: //                      AND state-sync.js's own `require('./state-manifest.js')`, which no pointer in this file
+    793: assert.ok(src.includes("require('./state-manifest.js')"), 'must reuse the manifest module');
+consonance\tools\touched-tests.js dropped: x\alpha.js x\alpha.js 
+    23: //      extension (`require('./alpha')`). That last hop is by name because tests spawn tools and read files by path.
+    114: // spec without the extension (require('./alpha')). A comment that cites a file is not a read of it: on the D750 diff,
+    23: //      extension (`require('./alpha')`). That last hop is by name because tests spawn tools and read files by path.
+    114: // spec without the extension (require('./alpha')). A comment that cites a file is not a read of it: on the D750 diff,
+files with require(: 414; differing: 13

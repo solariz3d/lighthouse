@@ -1,0 +1,101 @@
+$ git diff -U0 HEAD~1 HEAD -- main.rs
+diff --git a/consonance/src-tauri/src/main.rs b/consonance/src-tauri/src/main.rs
+index 21f3dec15..67683a386 100644
+--- a/consonance/src-tauri/src/main.rs
++++ b/consonance/src-tauri/src/main.rs
+@@ -12024,0 +12025 @@ mod intake_light_tests {
++    // a comment naming fn run_distill( by its signature
+$ node consonance/tools/touched-tests.js --base HEAD~1 --head HEAD --list   (branch tool)
+touched-tests: HEAD~1..HEAD in C:\consonance-scratch\e-d752-chk-gates
+changed  M  consonance/src-tauri/src/main.rs
+run  consonance/hooks/dispatch-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/graph-write-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/jev-flags.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/log-trim.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/reply-slot.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/send-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/boundary-check.artifacts.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/chain-status.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/commit-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/corpus-age.synthetic.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/corpus-age.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/forget-rate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/gen-consumer.build.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/gen-consumer.fixture-scope.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/gen-consumer.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/handoff-check.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-judge.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-module.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-room.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-shadow-runner.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-shadow.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/lap-row.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/librarian-notes.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/portable-paths.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/raise-target.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/shelf-recursion.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/shelf-tier.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/targetless-pull.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/touched-tests.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/whats-live.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/chain-indicator.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/gate-card-routing.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/third-place-wiring.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/wake-at-launch.test.js  <- names consonance/src-tauri/src/main.rs
+run  dev/place-conversations.test.js  <- names consonance/src-tauri/src/main.rs
+run  dev/tail-carry.test.js  <- names consonance/src-tauri/src/main.rs
+run  jev/test/jev-flags.test.js  <- names consonance/src-tauri/src/main.rs
+cargo  test --manifest-path C:\consonance-scratch\e-d752-chk-gates\consonance\src-tauri\Cargo.toml --bin consonance -- cut_at_handback:: graph:: harvest_guard:: intake_light_tests:: mcp:: native_door:: premise:: seat_alias:: sync_launch:: trailer::
+cargo  test --manifest-path C:\consonance-scratch\e-d752-chk-gates\consonance\src-tauri\Cargo.toml --test arch_test
+
+touched-tests: 1 files changed · 37 test files selected of 229 · 2 cargo commands · 0 changed files read by no test
+  This is the named check before the full one, not the full check: a test that sweeps a directory without naming a file is not selected.
+$ (BASE tool) node C:/consonance-scratch/e-d752-review/consonance/tools/touched-tests.js run against this repo: copy BASE tool in, --list
+touched-tests: HEAD~1..HEAD in C:\consonance-scratch\e-d752-chk-gates
+changed  M  consonance/src-tauri/src/main.rs
+run  consonance/hooks/dispatch-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/graph-write-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/jev-flags.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/log-trim.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/reply-slot.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/send-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/boundary-check.artifacts.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/chain-status.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/commit-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/corpus-age.synthetic.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/corpus-age.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/forget-rate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/gen-consumer.build.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/gen-consumer.fixture-scope.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/gen-consumer.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/handoff-check.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-judge.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-module.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-room.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-shadow-runner.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-shadow.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/lap-row.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/librarian-notes.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/portable-paths.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/raise-target.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/shelf-recursion.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/shelf-tier.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/targetless-pull.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/touched-tests.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/whats-live.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/chain-indicator.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/gate-card-routing.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/third-place-wiring.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/wake-at-launch.test.js  <- names consonance/src-tauri/src/main.rs
+run  dev/place-conversations.test.js  <- names consonance/src-tauri/src/main.rs
+run  dev/tail-carry.test.js  <- names consonance/src-tauri/src/main.rs
+run  jev/test/jev-flags.test.js  <- names consonance/src-tauri/src/main.rs
+whole crate  consonance/src-tauri/src/main.rs  (its own tests are not narrowed here: the full cargo test covers them)
+cargo  test --manifest-path C:\consonance-scratch\e-d752-chk-gates\consonance\src-tauri\Cargo.toml --bin consonance -- cut_at_handback:: graph:: harvest_guard:: mcp:: native_door:: premise:: seat_alias:: sync_launch:: trailer::
+cargo  test --manifest-path C:\consonance-scratch\e-d752-chk-gates\consonance\src-tauri\Cargo.toml --test arch_test
+
+touched-tests: 1 files changed · 37 test files selected of 229 · 2 cargo commands · 0 changed files read by no test
+  This is the named check before the full one, not the full check: a test that sweeps a directory without naming a file is not selected.
+$ replica of provenance_tests (main.rs:14213-14217) anchor in node, before and after
+before anchor at line 13934 | body has keep_distilled(&out, &entries, &dir, ts)?: true
+after anchor at line 12025 | body has keep_distilled(&out, &entries, &dir, ts)?: false

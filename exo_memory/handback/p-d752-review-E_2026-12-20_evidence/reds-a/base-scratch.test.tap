@@ -1,0 +1,221 @@
+[32m✔ the root: CONSONANCE_SCRATCH wins, then scratch_dir in ~/.consonance.json, else the OS temp dir; a G: drive alone decides nothing [90m(8.3614ms)[39m[39m
+[32m✔ withDir removes its folder on return AND on a throw [90m(2.0118ms)[39m[39m
+[32m✔ mkdtemp falls back to the OS temp dir when the root cannot be made, but an explicit root is not silently swapped [90m(1.6232ms)[39m[39m
+[32m✔ mkdtemp: the folder is gone when the process ends (normal) [90m(42.4537ms)[39m[39m
+[32m✔ mkdtemp: the folder is gone when the process ends (throws) [90m(44.2861ms)[39m[39m
+[32m✔ mkdtemp: the folder is gone when the process ends (exit) [90m(44.2586ms)[39m[39m
+[31m✖ gen-consumer: a REFUSED real run (output already holds a history) leaves no staging folder [90m(10496.5019ms)[39m[39m
+[32m✔ gen-consumer --keep-staging keeps the folder on a refusal, and says where [90m(10585.8471ms)[39m[39m
+[31m✖ gen-consumer build(): a THROW after staging was made removes the staging folder [90m(10426.7528ms)[39m[39m
+[32m✔ js-suite: a passing test file that leaks its own os.tmpdir() folder leaves nothing behind [90m(94.5885ms)[39m[39m
+[32m✔ js-suite: a FAILING test file (exit 1) and a THROWING one leave nothing behind either [90m(124.1146ms)[39m[39m
+[32m✔ js-suite: the child sees TEMP inside the scratch root (the redirect is real, not a no-op) [90m(85.7895ms)[39m[39m
+[32m✔ js-suite: a test file KILLED by the timeout leaves nothing behind (its exit hook never runs, so the runner must) [90m(2557.1059ms)[39m[39m
+[32m✔ lap(pane, lapId) makes <pane>-<lap> under the root and writes LAP.json: pane, lap, created, state open, runs, keep and hold [90m(5.6917ms)[39m[39m
+[32m✔ lap() again on the same lap keeps what is recorded (runs, keep, hold): it never resets a lap [90m(19.7316ms)[39m[39m
+[32m✔ lap() refuses a pane or lap id that is not a plain name (empty, a path, ..), and makes nothing [90m(0.9778ms)[39m[39m
+[32m✔ lap() refuses to overwrite a LAP.json it cannot read: the bad file is evidence, left as it was [90m(3.9716ms)[39m[39m
+[32m✔ recordRun adds {command, seed, exit, at}; keepPath takes a relative path inside the lap and refuses one outside it [90m(8.6955ms)[39m[39m
+[32m✔ recordRun from eight processes at once loses none of the eight runs (the lap file is locked and replaced whole) [90m(140.0899ms)[39m[39m
+[32m✔ hold() needs a reason: with none (empty, blanks, missing) it throws and the lap file is unchanged [90m(43.2223ms)[39m[39m
+[32m✔ hold() on a folder with no LAP.json (an existing folder, made by hand) writes one carrying only the hold; nothing else in it changes [90m(3.7958ms)[39m[39m
+[32m✔ holdOf: no LAP.json, or a lap with no hold, is not held; a hold on the folder itself is, with its reason and file [90m(5.8483ms)[39m[39m
+[32m✔ holdOf: anything BELOW a held folder is held (a file, a deep folder), by the hold above it [90m(6.5019ms)[39m[39m
+[32m✔ holdOf: a folder that CONTAINS a held folder, however deep, is held (the hold in a nested folder) [90m(4.4069ms)[39m[39m
+[32m✔ holdOf fails closed: a LAP.json that is not valid, or a hand-written hold with no reason, holds the folder and says so [90m(7.893ms)[39m[39m
+[32m✔ L369: a file named lap.json in another case is not a LAP.json: it holds nothing (the folder, a file in it, the folder above it) [90m(6.8694ms)[39m[39m
+[32m✔ L369: a real LAP.json with a bad hold still fails CLOSED, on the folder, below it and above it [90m(3.8288ms)[39m[39m
+[32m✔ L369: hold() and lap() never write over a lap.json in another case: they refuse, and that file is left byte for byte [90m(5.2368ms)[39m[39m
+[32m✔ L369: when the name cannot be checked it fails CLOSED: a lap folder that cannot be listed, or a folder named LAP.json, holds [90m(4.3706ms)[39m[39m
+[32m✔ holdOf does not follow a link out of the folder: a held folder reached only through a junction does not hold the folder holding the link [90m(3.3617ms)[39m[39m
+[32m✔ holdOf past its walk limit is HELD by default (fail closed); with openOnLimit it is { unfinished } instead, never silently unheld [90m(4.4615ms)[39m[39m
+[32m✔ place() stores a new file once under .store/<2 hex>/<sha256> and hard-links it into the lap, READ-ONLY, with one ledger row [90m(12.0574ms)[39m[39m
+[32m✔ place() of the same bytes from another file adds no blob: it links the one already stored [90m(14.2074ms)[39m[39m
+[32m✔ place() of an EMPTY file works (the empty sha256), and the lap records each placed file: path, sha256, bytes [90m(8.0839ms)[39m[39m
+[32m✔ place({ writable: true }) makes a PRIVATE copy: writable, not the stored file, no blob added, and listed as the run's own [90m(8.1089ms)[39m[39m
+[32m✔ place({ dry: true }) hashes and says what it WOULD do, and writes nothing: no store, no file, no ledger, no lap change [90m(4.5743ms)[39m[39m
+[32m✔ place() refuses, and writes nothing, when the destination exists, the source is not a plain file, or the destination is in a HELD folder [90m(5.9896ms)[39m[39m
+[32m✔ place() refuses to link a stored blob whose size is not the file's: a damaged store is said, never spread [90m(5.1847ms)[39m[39m
+[32m✔ snapshot(src, dest) lists every file (path, bytes, sha256) in SNAPSHOT.json and links each; a second snapshot costs only what changed [90m(36.7665ms)[39m[39m
+[32m✔ snapshot() refuses a source holding a link (it would copy outside the folder) and a destination that is not empty, writing nothing [90m(5.4242ms)[39m[39m
+[32m✔ CLI place and snapshot are DRY by default (they print what they would do and write nothing); --apply acts [90m(177.8334ms)[39m[39m
+[32m✔ seal({ dry }) says what each file would become, by class, and writes nothing: the lap is untouched and no seal exists [90m(26.4455ms)[39m[39m
+[32m✔ seal() keeps cited and kept files whole, compresses text, writes a store file as one line, drops build output with its rebuild command, then removes the lap [90m(42.9019ms)[39m[39m
+[32m✔ unseal() rebuilds the working folder from the seal and the store: every file byte-identical, store files linked read-only [90m(48.7666ms)[39m[39m
+[32m✔ seal() REFUSES, writing nothing and removing nothing: a held lap, a lap holding a link, a folder with no LAP.json, a folder outside the scratch root, and while heavy-run.hold exists [90m(27.9907ms)[39m[39m
+[32m✔ seal() records a PUSHED clean checkout (remote, branch, commit) and drops it; an ignored build folder inside is dropped, an ignored data file is kept whole [90m(694.249ms)[39m[39m
+[32m✔ seal() REFUSES a checkout with an unpushed commit, or with an uncommitted file, and says which; nothing is written or removed [90m(690.3185ms)[39m[39m
+[32m✔ seal() verifies the seal by count, bytes and sha256 BEFORE it removes: a copy that does not verify leaves the lap whole and no seal behind [90m(32.3854ms)[39m[39m
+[32m✔ unseal() refuses when a store file's blob is gone, naming how many, and writes nothing [90m(37.5273ms)[39m[39m
+[32m✔ CLI seal is DRY by default (prints the classes and writes nothing); --apply seals [90m(144.0016ms)[39m[39m
+[32m✔ seal() REFUSES when the hand-back cites a path in this lap that does not exist, naming it; nothing is written or removed [90m(24.9196ms)[39m[39m
+[32m✔ CLI seal takes a <pane>-<lap> name under the scratch root and seals into <archive_dir>\laps; with no archive_dir and no --seal-root it refuses [90m(139.0504ms)[39m[39m
+[32m✔ same() reproduces e-d693: a file rewritten at the same size reads differ, a file with a new time only reads time only, and the folder is NOT THE SAME [90m(48.1697ms)[39m[39m
+[32m✔ same() reads SAME on an untouched folder, and NOT THE SAME on a missing file, an added file, and an added or missing folder (each by path) [90m(28.25ms)[39m[39m
+[32m✔ same() reads a SEAL.json against an unsealed folder: SAME after unseal (dropped build output not counted), NOT THE SAME once a cited file changes [90m(71.3839ms)[39m[39m
+[32m✔ CLI same exits 0 on SAME and 1 on NOT THE SAME, printing the per-path lines, and writes nothing [90m(123.466ms)[39m[39m
+[32m✔ seal() REFUSES a lap folder that sits inside a git checkout (plan §5: never inside a git checkout); nothing is written or removed [90m(36.8367ms)[39m[39m
+[32m✔ seal() verifies by sha256, not size alone: a copy damaged at the SAME size leaves the lap whole and no seal behind [90m(32.9036ms)[39m[39m
+[32m✔ tools, dry: identical sources are compared byte for byte, the first is named as the one to copy, and nothing is written [90m(18.4239ms)[39m[39m
+[32m✔ tools, applied: the first source is COPIED (not moved, not linked), verified, and every file gets one ledger row [90m(28.35ms)[39m[39m
+[32m✔ tools refuses, writing nothing, when the sources differ: one byte of the same size, an extra file, or a missing folder [90m(50.6412ms)[39m[39m
+[32m✔ tools refuses: a link inside a source, a .tools/node_modules already there (never overwritten), a held .tools, and no source at all [90m(39.739ms)[39m[39m
+[32m✔ tools: a copy that does not verify is removed and nothing is left at .tools/node_modules [90m(22.5464ms)[39m[39m
+[34mℹ tests 63[39m
+[34mℹ suites 0[39m
+[34mℹ pass 61[39m
+[34mℹ fail 2[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 37550.4063[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\tools\scratch.test.js:88:1
+[31m✖ gen-consumer: a REFUSED real run (output already holds a history) leaves no staging folder [90m(10496.5019ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /already holds a git history/. Input:
+  
+  '\n' +
+    'GEN-CONSUMER — lighthouse working tree -> consumer consonance tree\n' +
+    '\n' +
+    '  staged            : 580 file(s)\n' +
+    '  excluded by name  : 81\n' +
+    '  dangling rewrites : 751\n' +
+    '  identity rewrites : 197\n' +
+    '  machine rewrites  : 26\n' +
+    '  fixtures (identity-only, never rewritten) : 215\n' +
+    '  fixtures with UNPORTABLE references       : 64\n' +
+    '\n' +
+    '  THE THREE COLUMNS (C, `consumer_foundation_ruling_2026-09-06.md`), exo_memory/:\n' +
+    '    SHIPS         SELF_TRACE.md SOURCE.md TRAINING.md cards journal memory record research spread the_living_wave.md\n' +
+    '    SEEDED/WRITTEN .gitattributes .gitignore exo_memory/CUTOFF.md exo_memory/journal/README.md\n' +
+    '    STAYS PRIVATE ASK.md BOOT.md CLAUDE.global.md CONVERGENCE.md PLAN_map_architecture.md README.md _skeleton.py astra attic audit briefs carry convergence_2026-07-28_methodology.md cycle4_handoff.md cycle4_preregistration.md cycle5_preregistration.md cycle6_preregistration.md cycle8_handoff.md cycle9_armA_result.md cycle9_armA_sealed_note.md cycle9_preregistration.md handback librarian loop map muscle_map.md new_entry.py pinned provenance_corrections.jsonl review snapshot_2026-08-16_pre-refactor.md third_place\n' +
+    '    every top-level entry is in exactly one, or the build refuses (C §8.2).\n' +
+    '\n' +
+    '  CUTOFF        : ff275775ec49  2026-12-20T15:14:32-06:00   (clean tree)\n' +
+    '                  a pure function of that commit; check a shipped tree with\n' +
+    '                  node consonance/tools/gen-consumer.js --verify-cutoff <dir>\n' +
+    '\n' +
+    '  GENERATED — no private source; composed by this tool and scanned like any file:\n' +
+    '    exo_memory/CUTOFF.md\n' +
+    '    exo_memory/journal/README.md\n' +
+    '    .gitattributes\n' +
+    '    .gitignore\n' +
+    '\n' +
+    '  exo_memory/ ENTRIES IN NEITHER COLUMN:\n' +
+    '    exo_memory/harmonia\n' +
+    '      in neither column: no manifest rule reaches it and STAYS_PRIVATE does not name it. Decide, and write the reason next to the decision — C §4 measured 17 files that accumulated in exactly this gap.\n' +
+    '\n' +
+    '  EXCLUDED, with the reason (this list is arguable on purpose):\n' +
+    '    exo_memory/cards/dont-offer-rest-assume-momentum.md\n' +
+    `      one person's temperament as a rule about the reader ("He calls rest when he needs it"); its general form, cards/never-pathologize-the-user.md, ships (D273 lap 4, the cold read C4)\n` +
+    '    exo_memory/cards/lighthouse-dive-buddy-reframe.md\n' +
+    '      RETIRED VOCABULARY — retired 2026-07-12, re-retired 2026-08-17. Cut from memory/ at 03:13 while cards/ went on shipping it; this is the carrier, and cutting the copy without the carrier is the failure the room already measured at five weeks\n' +
+    '    exo_memory/research/clean_ui_design_sources_2026-11-26.md\n' +
+    "      research for the track builder (what a clean whole-UI refactor of it could rest on, E's L246), a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/heavy_footsteps_low_bass_read_2026-11-13.md\n' +
+    "      research for the game, a product build (how a heavy footstep and low bass are heard, for its stomp), not for the room; withheld by the D454 rule that a product's research stays out (the chair's routing, D679)\n" +
+    '    exo_memory/research/open_locomotion_data_and_numbers_2026-11-15.md\n' +
+    "      research for the game, a product build (open data on human movement, for its runner), not for the room; withheld by the D454 rule that a product's research stays out (the chair's routing, D679)\n" +
+    '    exo_memory/research/open_source_procedural_animation_code_census_2026-11-15.md\n' +
+    "      research for the game, a product build (open-source procedural animation code, for its characters), not for the room; withheld by the D454 rule that a product's research stays out (the chair's routing, D679)\n" +
+    '    exo_memory/research/path_following_with_inertia_on_a_navmesh_2026-11-15.md\n' +
+    "      research for the game, a product build (following a path with inertia on a navigation mesh), not for the room; withheld by the D454 rule that a product's research stays out (the chair's routing, D679)\n" +
+    '    exo_memory/research/procedural_animation_techniques_open_materials_2026-11-15.md\n' +
+    "      research for the game, a product build (procedural animation techniques, for its characters), not for the room; withheld by the D454 rule that a product's research stays out (the chair's routing, D679)\n" +
+    '    exo_memory/research/quiet_standing_and_sprint_arm_2026-11-15.md\n' +
+    "      research for the game, a product build (quiet standing and the sprint arm, for its idle and runner), not for the room; withheld by the D454 rule that a product's research stays out (the chair's routing, D679)\n" +
+    '    exo_memory/research/running_foot_contact_and_foot_planting_2026-11-15.md\n' +
+    "      research for the game, a product build (a runner's foot contact and foot planting), not for the room; withheld by the D454 rule that a product's research stays out (the chair's routing, D679)\n" +
+    '    exo_memory/research/stomp_recordings_and_sonniss_licence_read_2026-11-13.md\n' +
+    "      research for the game, a product build (recorded footfalls and a sound library's licence, for its stomp), not for the room; withheld by the D454 rule that a product's research stays out (the chair's routing, D679)\n" +
+    '    exo_memory/research/t180_be_like_water_2026-09-28.md\n' +
+    "      research for the track builder, a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/t180_car_how_it_works_2026-11-27.md\n' +
+    "      research for the track builder (how the T-180 car works, read from the car mod's own repository), a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/t180_cars_body_against_box_2026-11-27.md\n' +
+    "      research for the track builder (the installed cars' bodies measured against their floor box), a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/t180_cars_clipping_potential_2026-11-27.md\n' +
+    "      research for the track builder (the installed cars compared on how they clip through a road), a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/t180_driver_reacts_to_other_cars_2026-12-03.md\n' +
+    "      research for the track builder (an AI driver for its car that reacts to other cars), a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/t180_driver_reads_geometry_at_runtime_2026-12-03.md\n' +
+    "      research for the track builder (an AI driver for its car that reads the track's geometry at runtime), a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/t180_garage_research_2026-12-10.md\n' +
+    "      research for the track builder (the garage theme of its interface), a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/t180_math_tools_2026-09-28.md\n' +
+    "      research for the track builder, a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/t180_real_track_research_2026-12-14.md\n' +
+    "      research for the track builder (what makes a track of its kind a real one, and the score a design is held to), a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/t180_soft_contact_simulation_2026-11-27.md\n' +
+    "      research for the track builder (simulations of the floor box in a soft road contact, scored against recorded passes), a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/t180_track_mathematics_2026-09-28.md\n' +
+    "      research for the track builder, a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/t180_what_separates_a_break_2026-11-27.md\n' +
+    "      research for the track builder (what separates a pass that goes under the road from one that holds), a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    exo_memory/research/t180_why_a_car_goes_through_a_road_2026-11-27.md\n' +
+    "      research for the track builder (why a fast car goes through a road, and what a road can do), a product of the first keeper's, not for the room; the product laps stay out of the consumer\n" +
+    '    consonance/tools/catch-ledger.js\n' +
+    "      scores THIS collaboration's catches; 7 identity hits and 11 dangling refs, and the data it reads does not exist for anyone else\n" +
+    '    consonance/tools/catch-ledger.test.js\n' +
+    "      fixtures are this record's own events (18 dangling refs)\n" +
+    '    consonance/tools/claim-check-adapter.js\n' +
+    '      the adapter between the replay harness and the claim check; it serves only claim-replay.js, which does not ship\n' +
+    '    consonance/tools/claim-check-adapter.test.js\n' +
+    '      tests the replay adapter, which does not ship\n' +
+    '    consonance/tools/claim-replay.js\n' +
+    "      the claim-check replay harness freezes its census group from this record's hand-back evidence (E's classification.json); the gate it measured, hooks/claim-check.js, ships\n" +
+    '    consonance/tools/claim-replay.test.js\n' +
+    "      tests the replay harness, which needs this record's census and does not ship\n" +
+    '    consonance/tools/consumer-fork-wiring.test.js\n' +
+    '      generates a tree with gen-consumer.js, which does not ship\n' +
+    '    consonance/tools/consumer-relabel.js\n' +
+    '      the keeper split and the fork note are a property of the generator, as gen-consumer.js is; the consumer receives their output, not the rule\n' +
+    '    consonance/tools/consumer-relabel.test.js\n' +
+    '      tests the rule against the dev briefs, which a consumer tree only has already relabelled\n' +
+    '    consonance/tools/contamination.js\n' +
+    "      re-scores the run2 battery; requires exo_memory/loop/run2/rig/*, which is the room's record (A, D273 lap 2)\n" +
+    '    consonance/tools/contamination.test.js\n' +
+    "      re-scores the run2 battery; requires exo_memory/loop/run2/rig/*, which is the room's record (A, D273 lap 2)\n" +
+    '    consonance/tools/d423-letters-swap.js\n' +
+    "      a one-time correction of this machine's letters.json at the keeper's seat swap (D423); a fresh install never has the misl"... 12974 more characters
+  
+      at [90mC:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\scratch.test.js:94:10
+      at [90mC:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\scratch.test.js:32:12
+      at withRoot [90m(C:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\scratch.test.js:21:16[90m)[39m
+      at withTemps [90m(C:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\scratch.test.js:27:10[90m)[39m
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\scratch.test.js:88:106[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [32m'\nGEN-CONSUMER — lighthouse working tree -> consumer consonance tree\n\n  staged            : 580 file(s)\n  excluded by name  : 81\n  dangling rewrites : 751\n  identity rewrites : 197\n  machine rewrites  : 26\n  fixtures (identity-only, never rewritten) : 215\n  fixtures with UNPORTABLE references       : 64\n\n  THE THREE COLUMNS (C, `consumer_foundation_ruling_2026-09-06.md`), exo_memory/:\n    SHIPS         SELF_TRACE.md SOURCE.md TRAINING.md cards journal memory record research spread the_living_wave.md\n    SEEDED/WRITTEN .gitattributes .gitignore exo_memory/CUTOFF.md exo_memory/journal/README.md\n    STAYS PRIVATE ASK.md BOOT.md CLAUDE.global.md CONVERGENCE.md PLAN_map_architecture.md README.md _skeleton.py astra attic audit briefs carry convergence_2026-07-28_methodology.md cycle4_handoff.md cycle4_preregistration.md cycle5_preregistration.md cycle6_preregistration.md cycle8_handoff.md cycle9_armA_result.md cycle9_armA_sealed_note.md cycle9_preregistration.md handback librarian loop map muscle_map.md new_entry.py pinned provenance_corrections.jsonl review snapshot_2026-08-16_pre-refactor.md third_place\n    every top-level entry is in exactly one, or the build refuses (C §8.2).\n\n  CUTOFF        : ff275775ec49  2026-12-20T15:14:32-06:00   (clean tree)\n                  a pure function of that commit; check a shipped tree with\n                  node consonance/tools/gen-consumer.js --verify-cutoff <dir>\n\n  GENERATED — no private source; composed by this tool and scanned like any file:\n    exo_memory/CUTOFF.md\n    exo_memory/journal/README.md\n    .gitattributes\n    .gitignore\n\n  exo_memory/ ENTRIES IN NEITHER COLUMN:\n    exo_memory/harmonia\n      in neither column: no manifest rule reaches it and STAYS_PRIVATE does not name it. Decide, and write the reason next to the decision — C §4 measured 17 files that accumulated in exactly this gap.\n\n  EXCLUDED, with the reason (this list is arguable on purpose):\n    exo_memory/cards/dont-offer-rest-assume-momentum.md\n      one person\'s temperament as a rule about the reader ("He calls rest when he needs it"); its general form, cards/never-pathologize-the-user.md, ships (D273 lap 4, the cold read C4)\n    exo_memory/cards/lighthouse-dive-buddy-reframe.md\n      RETIRED VOCABULARY — retired 2026-07-12, re-retired 2026-08-17. Cut from memory/ at 03:13 while cards/ went on shipping it; this is the carrier, and cutting the copy without the carrier is the failure the room already measured at five weeks\n    exo_memory/research/clean_ui_design_sources_2026-11-26.md\n      research for the track builder (what a clean whole-UI refactor of it could rest on, E\'s L246), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/heavy_footsteps_low_bass_read_2026-11-13.md\n      research for the game, a product build (how a heavy footstep and low bass are heard, for its stomp), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)\n    exo_memory/research/open_locomotion_data_and_numbers_2026-11-15.md\n      research for the game, a product build (open data on human movement, for its runner), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)\n    exo_memory/research/open_source_procedural_animation_code_census_2026-11-15.md\n      research for the game, a product build (open-source procedural animation code, for its characters), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)\n    exo_memory/research/path_following_with_inertia_on_a_navmesh_2026-11-15.md\n      research for the game, a product build (following a path with inertia on a navigation mesh), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)\n    exo_memory/research/procedural_animation_techniques_open_materials_2026-11-15.md\n      research for the game, a product build (procedural animation techniques, for its characters), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)\n    exo_memory/research/quiet_standing_and_sprint_arm_2026-11-15.md\n      research for the game, a product build (quiet standing and the sprint arm, for its idle and runner), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)\n    exo_memory/research/running_foot_contact_and_foot_planting_2026-11-15.md\n      research for the game, a product build (a runner\'s foot contact and foot planting), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)\n    exo_memory/research/stomp_recordings_and_sonniss_licence_read_2026-11-13.md\n      research for the game, a product build (recorded footfalls and a sound library\'s licence, for its stomp), not for the room; withheld by the D454 rule that a product\'s research stays out (the chair\'s routing, D679)\n    exo_memory/research/t180_be_like_water_2026-09-28.md\n      research for the track builder, a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/t180_car_how_it_works_2026-11-27.md\n      research for the track builder (how the T-180 car works, read from the car mod\'s own repository), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/t180_cars_body_against_box_2026-11-27.md\n      research for the track builder (the installed cars\' bodies measured against their floor box), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/t180_cars_clipping_potential_2026-11-27.md\n      research for the track builder (the installed cars compared on how they clip through a road), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/t180_driver_reacts_to_other_cars_2026-12-03.md\n      research for the track builder (an AI driver for its car that reacts to other cars), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/t180_driver_reads_geometry_at_runtime_2026-12-03.md\n      research for the track builder (an AI driver for its car that reads the track\'s geometry at runtime), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/t180_garage_research_2026-12-10.md\n      research for the track builder (the garage theme of its interface), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/t180_math_tools_2026-09-28.md\n      research for the track builder, a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/t180_real_track_research_2026-12-14.md\n      research for the track builder (what makes a track of its kind a real one, and the score a design is held to), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/t180_soft_contact_simulation_2026-11-27.md\n      research for the track builder (simulations of the floor box in a soft road contact, scored against recorded passes), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/t180_track_mathematics_2026-09-28.md\n      research for the track builder, a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/t180_what_separates_a_break_2026-11-27.md\n      research for the track builder (what separates a pass that goes under the road from one that holds), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    exo_memory/research/t180_why_a_car_goes_through_a_road_2026-11-27.md\n      research for the track builder (why a fast car goes through a road, and what a road can do), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer\n    consonance/tools/catch-ledger.js\n      scores THIS collaboration\'s catches; 7 identity hits and 11 dangling refs, and the data it reads does not exist for anyone else\n    consonance/tools/catch-ledger.test.js\n      fixtures are this record\'s own events (18 dangling refs)\n    consonance/tools/claim-check-adapter.js\n      the adapter between the replay harness and the claim check; it serves only claim-replay.js, which does not ship\n    consonance/tools/claim-check-adapter.test.js\n      tests the replay adapter, which does not ship\n    consonance/tools/claim-replay.js\n      the claim-check replay harness freezes its census group from this record\'s hand-back evidence (E\'s classification.json); the gate it measured, hooks/claim-check.js, ships\n    consonance/tools/claim-replay.test.js\n      tests the replay harness, which needs this record\'s census and does not ship\n    consonance/tools/consumer-fork-wiring.test.js\n      generates a tree with gen-consumer.js, which does not ship\n    consonance/tools/consumer-relabel.js\n      the keeper split and the fork note are a property of the generator, as gen-consumer.js is; the consumer receives their output, not the rule\n    consonance/tools/consumer-relabel.test.js\n      tests the rule against the dev briefs, which a consumer tree only has already relabelled\n    consonance/tools/contamination.js\n      re-scores the run2 battery; requires exo_memory/loop/run2/rig/*, which is the room\'s record (A, D273 lap 2)\n    consonance/tools/contamination.test.js\n      re-scores the run2 battery; requires exo_memory/loop/run2/rig/*, which is the room\'s record (A, D273 lap 2)\n    consonance/tools/d423-letters-swap.js\n      a one-time correction of this machine\'s letters.json at the keeper\'s seat swap (D423); a fresh install never has the misl'[39m... 12974 more characters,
+    expected: [31m/already holds a git history/[39m,
+    operator: [32m'match'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at consonance\tools\scratch.test.js:107:1
+[31m✖ gen-consumer build(): a THROW after staging was made removes the staging folder [90m(10426.7528ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at [90mC:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\scratch.test.js:113:12
+      at [90mC:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\scratch.test.js:32:12
+      at withRoot [90m(C:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\scratch.test.js:21:16[90m)[39m
+      at withTemps [90m(C:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\scratch.test.js:27:10[90m)[39m
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\scratch.test.js:107:95[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [90mundefined[39m,
+    expected: [31m/thrown after staging/[39m,
+    operator: [32m'throws'[39m,
+    diff: [32m'simple'[39m
+  }

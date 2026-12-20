@@ -1,0 +1,14 @@
+$ node consonance/tools/touched-tests.js --base b070cd9ee --head 74499bf37 --list | grep -E "^(cargo|whole crate|not narrowed)|touched-tests:"
+touched-tests: b070cd9ee..74499bf37 in C:\consonance-scratch\e-d752-chk-gates
+not narrowed  consonance/src-tauri/brief/BUILDING.md  (main.rs names it outside every test module, at main.rs:5136 main.rs:5137 main.rs:9862: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  consonance/src-tauri/brief/COMMITTEE.md  (main.rs names it outside every test module, at main.rs:3779 main.rs:5136 main.rs:5137: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  consonance/src-tauri/brief/core/harmonia.md  (main.rs names it outside every test module, at main.rs:4710: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  consonance/src-tauri/src/MAP.md  (main.rs names it outside every test module, at main.rs:3935 main.rs:3941: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  exo_memory/pinned/main.md  (main.rs names it outside every test module, at main.rs:4706: the tests of that code are not selected here; the full cargo test covers them)
+cargo  test --manifest-path C:\consonance-scratch\e-d752-chk-gates\consonance\src-tauri\Cargo.toml --bin consonance -- chair_tests:: committee_brief_tests:: cut_at_handback:: graph:: graph_gates:: graph_register:: harmonia_tests:: l294_slim_seats_tests:: l368_core_intake_tests:: l370_premise_wiring_tests:: l391_core_source_tests:: lap_holders:: managed_cwd_tests:: mcp:: repo_map_tests:: repo_root_tests:: shelf_handback_tests:: shell_budget_tests:: trailer::
+touched-tests: 69 files changed · 25 test files selected of 229 · 1 cargo command · 53 changed files read by no test
+
+$ grep -c committee_brief_tests:: on the cargo line
+committee_brief_tests::
+$ diff of O's d751-after.txt cargo/whole/not-narrowed lines vs mine
+IDENTICAL

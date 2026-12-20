@@ -1,0 +1,5 @@
+planted: append 30 B (sum 12288, must go red: cap is strict <)
+  error: 'harmonia: 12288 B is not under 12 KB'
+# fail 1
+planted: append 29 B (sum 12287, must stay green)
+# fail 0

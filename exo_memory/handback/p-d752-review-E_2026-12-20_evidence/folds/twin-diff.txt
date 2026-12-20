@@ -1,0 +1,14 @@
+$ node cmp.cjs rs-base.js sg-base.js   # base slot copy vs base gate copy
+CD_WORDS         [33m56[39m [33m56[39m SAME (slot G. dropped)
+splitTop         [33m1977[39m [33m1977[39m SAME (slot G. dropped)
+cdTarget         [33m720[39m [33m718[39m SAME (slot G. dropped)
+escRe            [33m62[39m [33m62[39m SAME (slot G. dropped)
+shellCalls       [33m148[39m [33m148[39m SAME (slot G. dropped)
+cdRelativeMatch  [33m793[39m [33m783[39m SAME (slot G. dropped)
+$ node cmp.cjs rs-base.js sg-after.js  # base slot copy vs the gate the slot now takes
+CD_WORDS         [33m56[39m [33m56[39m SAME (slot G. dropped)
+splitTop         [33m1977[39m [33m1977[39m SAME (slot G. dropped)
+cdTarget         [33m720[39m [33m718[39m SAME (slot G. dropped)
+escRe            [33m62[39m [33m62[39m SAME (slot G. dropped)
+shellCalls       [33m148[39m [33m148[39m SAME (slot G. dropped)
+cdRelativeMatch  [33m793[39m [33m783[39m SAME (slot G. dropped)

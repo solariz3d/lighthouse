@@ -1,0 +1,68 @@
+## COMMITTEE.md:216-224 at branch
+  was handed on from a worktree.
+- A form-only red comes back to you at `hand_on`: fix the line and hand on again. Form is a missing or malformed
+  `VERDICT:` line (two lines included) when no verdict line names HOLD or RED, a missing or unparsable `BASE:` line, a
+  path other than your node's hand-back, and the hand-back's MAP.md section for Harmonia missing or short. When every red
+  is one of these, `hand_on` refuses with what to fix, records no red and delivers nothing. After 2 returns per node and
+  registration, a form red takes the red route. Any other red takes it at once: a HOLD or RED verdict, a `BASE:` at
+  another commit, scope, tests, private, lap, a dirty tree. The `tests` gate does not run before the return, so a tests
+  red shows on the hand-on after your fix.
+  Why (D751, lever 1, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:19): at D749 two panes' verdict-line form reds went
+## graph.rs: where tests gate runs vs form return (BASE)
+1192:    if name == "tests" {
+1200:pub(crate) fn form_return(lap: &str, from: &str, results: &[GateResult], returned: u32) -> Option<String> {
+1215:fn form_returned(key: &str) -> u32 {
+1220:fn count_form_return(key: &str) {
+1300:    if let Some(out) = form_return(&lap, &p.from, &quick, form_returned(&fkey)) {
+1633:      "nodes":[{"id":"n1","pane":"C","packet":"exo_memory/loop/p1.md","handback":"exo_memory/handback/h1.md","allow":["a/*"],"tests":["t.js"]},
+1636:      "edges":[{"from":"n1","to":"n2","gates":["digest","scope"]},{"from":"n2","to":"n3","gates":["tests"]}]}"#;
+1863:        let none = G.replace(r#"{"from":"n2","to":"n3","gates":["tests"]}"#, r#"{"from":"n1","to":"n3","gates":["tests"]}"#);
+1894:        let own = G.replace(r#""lap":"D900","#, r#""lap":"D900","land_gates":["scope","tests"],"#);
+1895:        assert_eq!(parse_graph(&own).unwrap().land_gates, ids(&["scope", "tests"]));
+2016:        let r = vec![GateResult { ok: false, name: "tests".into(), out: "1 failed\n".into() }, GateResult { ok: true, name: "scope".into(), out: "ok".into() }];
+2605:        let e = Edge { from: from.into(), to: to.into(), gates: vec!["tests".into()] };
+2606:        let r = [GateResult { ok: false, name: "tests".into(), out: "1 failed: the_route\n".into() }];
+2794:        let r = vec![GateResult { ok: false, name: "tests".into(), out: "1 failed\n".into() }];
+2890:      "nodes":[{"id":"n1","pane":"E","packet":"exo_memory/loop/p1.md","handback":"exo_memory/handback/h1.md","allow":[],"tests":[]},
+2891:               {"id":"n2","pane":"P","packet":"exo_memory/loop/p2.md","handback":"exo_memory/handback/h2.md","allow":[],"tests":[]},
+2892:               {"id":"n3","pane":"C","packet":"exo_memory/loop/p3.md","handback":"exo_memory/handback/h3.md","allow":[],"tests":[]}],
+2895:    const N4: &str = r#"{"id":"n4","pane":"A","packet":"exo_memory/loop/p4.md","handback":"exo_memory/handback/h4.md","allow":[],"tests":[]}"#;
+3260:    const N5: &str = r#"{"id":"n5","pane":"B","packet":"exo_memory/loop/p5.md","handback":"exo_memory/handback/h5.md","allow":[],"tests":[]}"#;
+3471:    fn a_form_only_red_is_returned_to_the_pane_naming_what_to_fix() {
+/// reaches Harmonia. The count lives in memory, so an app restart starts it again.
+pub(crate) const FORM_RETURNS: u32 = 2;
+
+static FORM_RETURNED: Mutex<Option<std::collections::HashMap<String, u32>>> = Mutex::new(None);
+
+/// The gates hand_on runs before its reply: every gate but `tests`, which counts as passed here (the thread runs it).
+pub(crate) fn quick_gate(name: &str, ctx: &GateCtx) -> GateResult {
+    if name == "tests" {
+        return GateResult { ok: true, name: name.to_string(), out: "not run before the reply".to_string() };
+    }
+    run_gate(name, ctx)
+}
+
+/// The refusal to hand back, when there is a red, every red is a form red, and the node has been handed back fewer than
+/// `FORM_RETURNS` times (`returned`). None: the hand_on goes on as before (green, or the red route).
+pub(crate) fn form_return(lap: &str, from: &str, results: &[GateResult], returned: u32) -> Option<String> {
+        let out = format!("refused: lap {lap} {} is being handed on now (an earlier call is running its gates)", p.from);
+        crate::chair_audit(app, format!("hand_on {letter} REFUSED — {out}"));
+        return out;
+    }
+    // D738 (O): an extension (or a new registration) written between the read above and this claim would leave this call running
+    // the older file; `extend_at` holds the claims while it writes, so this read sees it.
+    if !still_registered(&registrations(&std::fs::read_to_string(data.join(REGISTRY)).unwrap_or_default()), &p.reg) {
+        unclaim(&key);
+        let out = format!("refused: lap {lap}'s graph was registered again (extended) while this hand_on was read; hand on again");
+        crate::chair_audit(app, format!("hand_on {letter} REFUSED — {out}"));
+        return out;
+    }
+    // D751 lever 1: a form-only red goes back to this pane now, with no record (`form_return`)
+    let quick: Vec<GateResult> = run_each(&p, handback, &quick_gate).into_iter().flat_map(|(_, _, r)| r).collect();
+    let fkey = format!("{key}/{}", p.reg.digest);
+    if let Some(out) = form_return(&lap, &p.from, &quick, form_returned(&fkey)) {
+        count_form_return(&fkey);
+        unclaim(&key);
+        crate::chair_audit(app, format!("hand_on {letter} RETURNED (form only) — {}", out.lines().next().unwrap_or_default()));
+        return out;
+    }

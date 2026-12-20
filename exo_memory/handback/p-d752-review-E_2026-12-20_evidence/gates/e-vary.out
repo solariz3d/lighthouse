@@ -1,0 +1,8 @@
+$ node e-vary.cjs <base ff275775e hooks> ~/.claude/shell/hooks   (installed delete-gate 4e2d84a5 = origin/main; base a8fbc91b)
+         base=DENY  installed=DENY  control: bare rm -r | "rm -r wt2" [Bash]
+         base=DENY  installed=DENY  control: bare Remove-Item | "Remove-Item wt2 -Recurse -Force" [PowerShell]
+LOOSENED base=DENY  installed=allow bash -lc single quotes, rm -r | "bash -lc 'ls; rm -r wt2'" [Bash]
+LOOSENED base=DENY  installed=allow one apostrophe before, one after (bash) | "echo it's\nrm -r wt2\necho that's" [Bash]
+LOOSENED base=DENY  installed=allow pwsh -c, Remove-Item -Force | "pwsh -c \"Get-Location; Remove-Item wt2 -Recurse -Force\"" [PowerShell]
+LOOSENED base=DENY  installed=allow pwsh dq ending \ then delete | "Resolve-Path \"D:\\x\\\"; Remove-Item wt2 -Recurse; \"y\\\"" [PowerShell]
+keep intact: [33mtrue[39m

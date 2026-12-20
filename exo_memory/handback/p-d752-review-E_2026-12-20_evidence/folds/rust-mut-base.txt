@@ -1,0 +1,7 @@
+tree C:/consonance-scratch/e-d752-review; CARGO_TARGET_DIR=C:/consonance-scratch/e-d752-target; filters mcp:: graph::
+control: rc=0 test result: ok. 362 passed; 0 failed; 0 ignored; 0 measured; 1656 filtered out; finished in 13.50s failed=[]
+M1 (chair, D749 E1): the debt gate hands back with None: SURVIVED rc=0 test result: ok. 362 passed; 0 failed; 0 ignored; 0 measured; 1656 filtered out; finished in 9.45s by []; restored byte-equal: true
+M2 (E, varied): the SEAL gate hands back with None: CAUGHT rc=101 test result: FAILED. 361 passed; 1 failed; 0 ignored; 0 measured; 1656 filtered out; finished in 10.80s by [mcp::tests::d749_a_seal_refusal_after_a_retake_leaves_the_laps_holder_as_it_was]; restored byte-equal: true
+M3 (chair, D751 E1): the form-return count is read under &key: SURVIVED rc=0 test result: ok. 362 passed; 0 failed; 0 ignored; 0 measured; 1656 filtered out; finished in 9.89s by []; restored byte-equal: true
+M4 (E, varied): &key in the code, the &fkey call left in a trailing comment: SURVIVED rc=0 test result: ok. 362 passed; 0 failed; 0 ignored; 0 measured; 1656 filtered out; finished in 9.40s by []; restored byte-equal: true
+every source restored byte-equal: true

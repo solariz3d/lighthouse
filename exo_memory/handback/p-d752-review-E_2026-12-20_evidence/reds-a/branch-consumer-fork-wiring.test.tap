@@ -1,0 +1,10 @@
+[32m✔ gen-consumer has the fork hook wired (FORK_HOOK.apply is set at load) [90m(0.4841ms)[39m[39m
+[32m✔ a generated tree carries the fork note at all three sites, naming HEAD, and the relabel table applied [90m(12442.4849ms)[39m[39m
+[34mℹ tests 2[39m
+[34mℹ suites 0[39m
+[34mℹ pass 2[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 12562.2198[39m

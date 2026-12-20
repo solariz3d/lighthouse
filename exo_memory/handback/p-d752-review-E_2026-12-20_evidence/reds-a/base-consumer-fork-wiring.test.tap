@@ -1,0 +1,30 @@
+[32m✔ gen-consumer has the fork hook wired (FORK_HOOK.apply is set at load) [90m(0.4579ms)[39m[39m
+[31m✖ a generated tree carries the fork note at all three sites, naming HEAD, and the relabel table applied [90m(10934.157ms)[39m[39m
+[34mℹ tests 2[39m
+[34mℹ suites 0[39m
+[34mℹ pass 1[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 11061.8364[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\tools\consumer-fork-wiring.test.js:25:1
+[31m✖ a generated tree carries the fork note at all three sites, naming HEAD, and the relabel table applied [90m(10934.157ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: refused: 1 exo_memory/ entr(ies) are in neither column
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\e-d752-chk-redsa-base\[39mconsonance\tools\consumer-fork-wiring.test.js:29:12[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mfalse[39m,
+    expected: [33mtrue[39m,
+    operator: [32m'=='[39m,
+    diff: [32m'simple'[39m
+  }

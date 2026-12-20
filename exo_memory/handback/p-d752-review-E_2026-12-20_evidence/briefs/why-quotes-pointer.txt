@@ -1,0 +1,35 @@
+ff275775e Why: 2  D-refs: D677 D745 
+d752-briefs-B Why: 3  D-refs: D677 D751 
+## quoted strings on added lines (harmonia.md, BUILDING.md)
+"The hand-back"
+"pass is in, with a red at <nodes>"
+"Wrong if"
+"Why:"
+"Landings go to a pane"
+"The landing check"
+"Pushing and publishing"
+## D745 pointer at base harmonia.md
+24:3. **A red.** A red you can name while landing goes back to the librarian as a finding: the row, the branch it came in on, the command that shows it, and whether the base is red too. Never a quiet fix, never a weakened test. No red stands on main: the three once named here all passed in D745's full run (`p-d745-prust-land-R` §2). Any red is a finding.
+60:- `exo_memory/handback/`: hand-backs and landings; last installs: the newest `p-*-land-R_*.md` (on 12-20, `p-d745-prust-land-R_2026-12-20.md` §3, this app), and `p-d725-install-R_2026-12-15.md` (track builder).
+58:- Last installs (`exo_memory/handback/`): this app's, the Install section of the newest `p-d<lap>-land-R_*.md`; the track builder's, `p-d725-install-R_2026-12-15.md`.
+p-d745-land-R_2026-12-20.md
+p-d745-prust-land-R_2026-12-20.md
+p-d748-land-R_2026-12-20.md
+p-d749-land-R-pass3_2026-12-20.md
+p-d749-land-R_2026-12-20.md
+p-d750-land-R_2026-12-20.md
+p-d751-land-R_2026-12-20.md
+p-d752-land-R_2026-12-20.md
+$ grep -n -i "^#.*install" over d748..d752 land-R (origin/main)
+-- p-d748-land-R_2026-12-20.md
+34:## 3. Install
+-- p-d749-land-R_2026-12-20.md
+65:## 3. Build and install
+-- p-d749-land-R-pass3_2026-12-20.md
+44:## 3. Build and install
+-- p-d750-land-R_2026-12-20.md
+42:## 3. Build and install
+-- p-d751-land-R_2026-12-20.md
+37:## 3. Install
+-- p-d752-land-R_2026-12-20.md
+52:## 3. Install

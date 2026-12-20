@@ -1,0 +1,8 @@
+== control: main.rs = fb5e663a7's (21f3dec15)
+test provenance_tests::run_distill_hands_the_scribes_output_to_keep_distilled_and_writes_no_atom_itself ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2017 filtered out; finished in 0.00s
+== probe: main.rs = 865d6388c's (ed2ad48aa), comment in intake_light_tests
+test provenance_tests::run_distill_hands_the_scribes_output_to_keep_distilled_and_writes_no_atom_itself ... FAILED
+thread 'provenance_tests::run_distill_hands_the_scribes_output_to_keep_distilled_and_writes_no_atom_itself' (14920) panicked at src\main.rs:14217:9:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2017 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--bin consonance`

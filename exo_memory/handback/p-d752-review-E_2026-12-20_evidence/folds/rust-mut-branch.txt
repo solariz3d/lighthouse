@@ -1,0 +1,7 @@
+tree C:/consonance-scratch/e-d752-chk-folds; CARGO_TARGET_DIR=C:/consonance-scratch/e-d752-target; filters mcp:: graph::
+control: rc=0 test result: ok. 362 passed; 0 failed; 0 ignored; 0 measured; 1656 filtered out; finished in 12.35s failed=[]
+M1 (chair, D749 E1): the debt gate hands back with None: CAUGHT rc=101 test result: FAILED. 361 passed; 1 failed; 0 ignored; 0 measured; 1656 filtered out; finished in 9.58s by [mcp::tests::d749_every_return_after_the_retake_hands_the_lap_back_first]; restored byte-equal: true
+M2 (E, varied): the SEAL gate hands back with None: CAUGHT rc=101 test result: FAILED. 360 passed; 2 failed; 0 ignored; 0 measured; 1656 filtered out; finished in 11.34s by [mcp::tests::d749_every_return_after_the_retake_hands_the_lap_back_first, mcp::tests::d749_a_seal_refusal_after_a_retake_leaves_the_laps_holder_as_it_was]; restored byte-equal: true
+M3 (chair, D751 E1): the form-return count is read under &key: CAUGHT rc=101 test result: FAILED. 361 passed; 1 failed; 0 ignored; 0 measured; 1656 filtered out; finished in 9.28s by [graph::tests::hand_on_returns_a_form_red_before_its_thread_and_releases_the_claim]; restored byte-equal: true
+M4 (E, varied): &key in the code, the &fkey call left in a trailing comment: SURVIVED rc=0 test result: ok. 362 passed; 0 failed; 0 ignored; 0 measured; 1656 filtered out; finished in 8.35s by []; restored byte-equal: true
+every source restored byte-equal: true

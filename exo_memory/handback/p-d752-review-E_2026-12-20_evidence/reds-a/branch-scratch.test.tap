@@ -1,0 +1,71 @@
+[32m✔ the root: CONSONANCE_SCRATCH wins, then scratch_dir in ~/.consonance.json, else the OS temp dir; a G: drive alone decides nothing [90m(7.7471ms)[39m[39m
+[32m✔ withDir removes its folder on return AND on a throw [90m(1.7656ms)[39m[39m
+[32m✔ mkdtemp falls back to the OS temp dir when the root cannot be made, but an explicit root is not silently swapped [90m(1.7034ms)[39m[39m
+[32m✔ mkdtemp: the folder is gone when the process ends (normal) [90m(39.9707ms)[39m[39m
+[32m✔ mkdtemp: the folder is gone when the process ends (throws) [90m(38.5317ms)[39m[39m
+[32m✔ mkdtemp: the folder is gone when the process ends (exit) [90m(37.607ms)[39m[39m
+[32m✔ gen-consumer: a REFUSED real run (output already holds a history) leaves no staging folder [90m(12229.7265ms)[39m[39m
+[32m✔ gen-consumer --keep-staging keeps the folder on a refusal, and says where [90m(12183.7915ms)[39m[39m
+[32m✔ gen-consumer build(): a THROW after staging was made removes the staging folder [90m(12328.14ms)[39m[39m
+[32m✔ js-suite: a passing test file that leaks its own os.tmpdir() folder leaves nothing behind [90m(78.9641ms)[39m[39m
+[32m✔ js-suite: a FAILING test file (exit 1) and a THROWING one leave nothing behind either [90m(114.7641ms)[39m[39m
+[32m✔ js-suite: the child sees TEMP inside the scratch root (the redirect is real, not a no-op) [90m(73.7838ms)[39m[39m
+[32m✔ js-suite: a test file KILLED by the timeout leaves nothing behind (its exit hook never runs, so the runner must) [90m(2558.0625ms)[39m[39m
+[32m✔ lap(pane, lapId) makes <pane>-<lap> under the root and writes LAP.json: pane, lap, created, state open, runs, keep and hold [90m(4.1425ms)[39m[39m
+[32m✔ lap() again on the same lap keeps what is recorded (runs, keep, hold): it never resets a lap [90m(7.8675ms)[39m[39m
+[32m✔ lap() refuses a pane or lap id that is not a plain name (empty, a path, ..), and makes nothing [90m(0.7015ms)[39m[39m
+[32m✔ lap() refuses to overwrite a LAP.json it cannot read: the bad file is evidence, left as it was [90m(2.1902ms)[39m[39m
+[32m✔ recordRun adds {command, seed, exit, at}; keepPath takes a relative path inside the lap and refuses one outside it [90m(7.2016ms)[39m[39m
+[32m✔ recordRun from eight processes at once loses none of the eight runs (the lap file is locked and replaced whole) [90m(74.494ms)[39m[39m
+[32m✔ hold() needs a reason: with none (empty, blanks, missing) it throws and the lap file is unchanged [90m(43.1854ms)[39m[39m
+[32m✔ hold() on a folder with no LAP.json (an existing folder, made by hand) writes one carrying only the hold; nothing else in it changes [90m(3.0608ms)[39m[39m
+[32m✔ holdOf: no LAP.json, or a lap with no hold, is not held; a hold on the folder itself is, with its reason and file [90m(5.8272ms)[39m[39m
+[32m✔ holdOf: anything BELOW a held folder is held (a file, a deep folder), by the hold above it [90m(5.1966ms)[39m[39m
+[32m✔ holdOf: a folder that CONTAINS a held folder, however deep, is held (the hold in a nested folder) [90m(4.8166ms)[39m[39m
+[32m✔ holdOf fails closed: a LAP.json that is not valid, or a hand-written hold with no reason, holds the folder and says so [90m(7.6314ms)[39m[39m
+[32m✔ L369: a file named lap.json in another case is not a LAP.json: it holds nothing (the folder, a file in it, the folder above it) [90m(6.114ms)[39m[39m
+[32m✔ L369: a real LAP.json with a bad hold still fails CLOSED, on the folder, below it and above it [90m(3.5749ms)[39m[39m
+[32m✔ L369: hold() and lap() never write over a lap.json in another case: they refuse, and that file is left byte for byte [90m(4.506ms)[39m[39m
+[32m✔ L369: when the name cannot be checked it fails CLOSED: a lap folder that cannot be listed, or a folder named LAP.json, holds [90m(3.462ms)[39m[39m
+[32m✔ holdOf does not follow a link out of the folder: a held folder reached only through a junction does not hold the folder holding the link [90m(2.8067ms)[39m[39m
+[32m✔ holdOf past its walk limit is HELD by default (fail closed); with openOnLimit it is { unfinished } instead, never silently unheld [90m(3.3199ms)[39m[39m
+[32m✔ place() stores a new file once under .store/<2 hex>/<sha256> and hard-links it into the lap, READ-ONLY, with one ledger row [90m(11.5641ms)[39m[39m
+[32m✔ place() of the same bytes from another file adds no blob: it links the one already stored [90m(12.8945ms)[39m[39m
+[32m✔ place() of an EMPTY file works (the empty sha256), and the lap records each placed file: path, sha256, bytes [90m(7.9357ms)[39m[39m
+[32m✔ place({ writable: true }) makes a PRIVATE copy: writable, not the stored file, no blob added, and listed as the run's own [90m(8.337ms)[39m[39m
+[32m✔ place({ dry: true }) hashes and says what it WOULD do, and writes nothing: no store, no file, no ledger, no lap change [90m(5.6614ms)[39m[39m
+[32m✔ place() refuses, and writes nothing, when the destination exists, the source is not a plain file, or the destination is in a HELD folder [90m(6.0399ms)[39m[39m
+[32m✔ place() refuses to link a stored blob whose size is not the file's: a damaged store is said, never spread [90m(4.6313ms)[39m[39m
+[32m✔ snapshot(src, dest) lists every file (path, bytes, sha256) in SNAPSHOT.json and links each; a second snapshot costs only what changed [90m(35.3974ms)[39m[39m
+[32m✔ snapshot() refuses a source holding a link (it would copy outside the folder) and a destination that is not empty, writing nothing [90m(4.7115ms)[39m[39m
+[32m✔ CLI place and snapshot are DRY by default (they print what they would do and write nothing); --apply acts [90m(175.4642ms)[39m[39m
+[32m✔ seal({ dry }) says what each file would become, by class, and writes nothing: the lap is untouched and no seal exists [90m(25.4967ms)[39m[39m
+[32m✔ seal() keeps cited and kept files whole, compresses text, writes a store file as one line, drops build output with its rebuild command, then removes the lap [90m(39.9891ms)[39m[39m
+[32m✔ unseal() rebuilds the working folder from the seal and the store: every file byte-identical, store files linked read-only [90m(47.5593ms)[39m[39m
+[32m✔ seal() REFUSES, writing nothing and removing nothing: a held lap, a lap holding a link, a folder with no LAP.json, a folder outside the scratch root, and while heavy-run.hold exists [90m(25.825ms)[39m[39m
+[32m✔ seal() records a PUSHED clean checkout (remote, branch, commit) and drops it; an ignored build folder inside is dropped, an ignored data file is kept whole [90m(731.9684ms)[39m[39m
+[32m✔ seal() REFUSES a checkout with an unpushed commit, or with an uncommitted file, and says which; nothing is written or removed [90m(785.5443ms)[39m[39m
+[32m✔ seal() verifies the seal by count, bytes and sha256 BEFORE it removes: a copy that does not verify leaves the lap whole and no seal behind [90m(29.3896ms)[39m[39m
+[32m✔ unseal() refuses when a store file's blob is gone, naming how many, and writes nothing [90m(33.2193ms)[39m[39m
+[32m✔ CLI seal is DRY by default (prints the classes and writes nothing); --apply seals [90m(123.3321ms)[39m[39m
+[32m✔ seal() REFUSES when the hand-back cites a path in this lap that does not exist, naming it; nothing is written or removed [90m(22.0218ms)[39m[39m
+[32m✔ CLI seal takes a <pane>-<lap> name under the scratch root and seals into <archive_dir>\laps; with no archive_dir and no --seal-root it refuses [90m(127.1876ms)[39m[39m
+[32m✔ same() reproduces e-d693: a file rewritten at the same size reads differ, a file with a new time only reads time only, and the folder is NOT THE SAME [90m(23.6524ms)[39m[39m
+[32m✔ same() reads SAME on an untouched folder, and NOT THE SAME on a missing file, an added file, and an added or missing folder (each by path) [90m(25.8777ms)[39m[39m
+[32m✔ same() reads a SEAL.json against an unsealed folder: SAME after unseal (dropped build output not counted), NOT THE SAME once a cited file changes [90m(52.2006ms)[39m[39m
+[32m✔ CLI same exits 0 on SAME and 1 on NOT THE SAME, printing the per-path lines, and writes nothing [90m(98.0356ms)[39m[39m
+[32m✔ seal() REFUSES a lap folder that sits inside a git checkout (plan §5: never inside a git checkout); nothing is written or removed [90m(42.3711ms)[39m[39m
+[32m✔ seal() verifies by sha256, not size alone: a copy damaged at the SAME size leaves the lap whole and no seal behind [90m(33.4128ms)[39m[39m
+[32m✔ tools, dry: identical sources are compared byte for byte, the first is named as the one to copy, and nothing is written [90m(17.7494ms)[39m[39m
+[32m✔ tools, applied: the first source is COPIED (not moved, not linked), verified, and every file gets one ledger row [90m(28.1765ms)[39m[39m
+[32m✔ tools refuses, writing nothing, when the sources differ: one byte of the same size, an extra file, or a missing folder [90m(47.8668ms)[39m[39m
+[32m✔ tools refuses: a link inside a source, a .tools/node_modules already there (never overwritten), a held .tools, and no source at all [90m(37.3516ms)[39m[39m
+[32m✔ tools: a copy that does not verify is removed and nothing is left at .tools/node_modules [90m(48.3534ms)[39m[39m
+[34mℹ tests 63[39m
+[34mℹ suites 0[39m
+[34mℹ pass 63[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 42671.2649[39m

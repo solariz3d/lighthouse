@@ -1,0 +1,22 @@
+== d752-reds-a-A vs landed 6c3b560fe, over the branch's own files
+files: 9, differing: 0
+== d752-reds-p-P vs landed 6c3b560fe, over the branch's own files
+files: 25, differing: 0
+== d752-gates-O vs landed 6c3b560fe, over the branch's own files
+files: 25, differing: 0
+== d752-briefs-B vs landed 6c3b560fe, over the branch's own files
+files: 10, differing: 0
+== files touched by two or more nodes
+== d41ef019b touches
+ .../base-rust-mut.txt                              |   4 +
+ .../p-d752-folds-C_2026-12-20_evidence/fold.js     |  12 ++
+ .../p-d752-folds-C_2026-12-20_evidence/gaterows.js |  20 +++
+ .../pretest-sg-mut88-98.txt                        |  33 +++++
+ .../p-d752-folds-C_2026-12-20_evidence/repoint.js  |  22 ++++
+ .../p-d752-folds-C_2026-12-20_evidence/rmut.cjs    |  43 ++++++
+ exo_memory/map/C.md                                |   1 +
+ 16 files changed, 832 insertions(+)
+== fb5e663a7 vs 6c3b560fe
+ exo_memory/handback/p-d752-land-R_2026-12-20.md | 119 ++++++++++++++++++++++++
+ exo_memory/map/R.md                             |   1 +
+ 2 files changed, 120 insertions(+)

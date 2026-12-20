@@ -1,0 +1,22 @@
+== A's M1: drop the harmonia row (gen-consumer.js)
+  diff: 0	1	consonance/tools/gen-consumer.js
+  fixture-scope exit=1 ℹ pass 6 ℹ fail 1 
+== A's M2: drop the note from ch4_corpus.files
+  diff: 0	1	consonance/tools/carrier-drift.registry.json
+  exit=1 ℹ pass 0 ℹ fail 1 
+== E-M4 (varies M2: an addition on disk, not a removal from the list): an untracked note in exo_memory/research
+  exit=1 ℹ pass 0 ℹ fail 1   +   'exo_memory/research/zz_e_probe_2026-12-20.md', 
+== V: guard as first statement after 'use strict' (temporary)
+  diff: 1	0	consonance/hooks/log-trim.js
+  exit=0 dream-gate: 98 passed, 0 failed
+== E-M5 (varies the order check): guard put AFTER the call site, at the file's end
+  diff: 2	0	consonance/hooks/log-trim.js
+  exit=1 dream-gate: 97 passed, 1 failed
+FAIL  log-trim.js: the guard precedes the entry point
+  FAIL  log-trim.js: the guard precedes the entry point — the guard sits at or after the entry point, so the work runs before it
+== E-M6 (varies the row): guard in, ENTRY marker misspelt to one not in log-trim.js
+  diff: 1	1	consonance/hooks/dream-gate.test.js 1	0	consonance/hooks/log-trim.js 
+  exit=1 dream-gate: 97 passed, 1 failed
+FAIL  log-trim.js: the guard precedes the entry point
+  FAIL  log-trim.js: the guard precedes the entry point — entry marker "try { mainX(); }" not found — it moved; fix this map
+== tree after: 0 changed (must be 0); HEAD da6726737

@@ -1,0 +1,25 @@
+ff275775e shared=5450 harmonia=7295 sum=12745
+d752-briefs-B shared=5450 harmonia=6808 sum=12258
+fb5e663a7 shared=5450 harmonia=6808 sum=12258
+
+consonance/src-tauri/brief/core/shared.md
+
+  test(`the ${seat} core holds its given name, ${name}`, () => {
+    assert.ok(read(file).includes(name), `${path.relative(ROOT, file)} does not hold "${name}"`);
+  });
+}
+
+test('every core that carries the Third Place line names the verb visit_third_place', () => {
+  for (const file of [path.join(CORE, 'main.md'), path.join(CORE, 'shared.md')]) {
+    assert.ok(read(file).includes('visit_third_place'), `${path.relative(ROOT, file)} does not name visit_third_place`);
+  }
+});
+
+test('each seat core, with the shared block where it rides, stays under 12 KB', () => {
+  const shared = read(path.join(CORE, 'shared.md'));
+  const rows = [...SEATS, { seat: 'builder', file: path.join(CORE, 'builder.md'), shared: true }];
+  for (const { seat, file, shared: rides } of rows) {
+    const bytes = Buffer.byteLength((rides ? shared : '') + read(file), 'utf8');
+    assert.ok(bytes < 12 * 1024, `${seat}: ${bytes} B is not under 12 KB`);
+  }
+});

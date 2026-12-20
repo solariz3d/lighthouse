@@ -1,0 +1,74 @@
+## map_lap_speed at 64ead6b1d, lines 5-27
+64ead6b1d Librarian: where D749's time went, five levers
+     5	
+     6	| span | what | time |
+     7	|---|---|---|
+     8	| 04:41-05:01 | five builders, items 1-8 | **20 min** |
+     9	| 05:02-06:3x | pass 1 land: a full check to land item 7 alone; A and P red only on the verdict-line form; B's
+    10	| 05:22-06:37 | A's and P's one-line fixes waited for pass 1's land. **My slip:** my 05:22 ring said "when Har
+    11	| 06:37-07:26 | pass 2 fixes (13 min), C's baton wiring, E's review | 50 min |
+    12	| 07:28-08:14 | pass 2 check: JS suite 28 min, then cargo test 15, build 2, run one after another | 46 min |
+    13	| 08:18-08:34 | pass 3: C's fix (a), E's review | 16 min |
+    14	| 08:34-09:17 | pass 3 check, the same chain | 43 min |
+    15	
+    16	Building took about 1 h 10. Landing checks took about 2 h 15, three full checks. Waiting and passes that lande
+    17	
+    18	## The levers (the chair splits; each is small)
+    19	1. **A form-only red goes back to the same pane at once.** Today a verdict-line or map-line form red at hand_o
+    20	2. **Fixes start when the red is known.** A red map dispatches its fixes at once, in parallel with any land in
+    21	3. **No full check for a pass that lands one item.** When most nodes are red, hold the land until their fixes 
+    22	4. **The merged tree's named tests run first.** Harmonia runs the touched files' tests on the merged tree befo
+    23	5. **cargo test and the JS suite run side by side.** heavy-run has two slots (both free at the pass 3 push). 4
+    24	
+    25	Estimate, inferred: with 1-5, D749 would have been build 20, one review, one land ~30, plus the real item-8 pa
+    26	TIER for a lap on 1-5: 1 and 4 change gate and landing behaviour, so prove it. 2 and 3 are routing text in the
+    27	
+## packet_d751 refs to the map
+6::20
+6:map_lap_speed_2026-12-20-D.md:3
+7::22
+7::22
+8:lines 20-25
+8:map :25
+10:map :7-15
+10:map :13
+12:map :29
+33::21
+34::1193
+38::334
+38::403
+42::24
+48::25
+49::15-21
+50:map :13
+56:map :22
+57:map :23
+57::334
+57::403
+73::328-400
+73::1193
+73::334
+73::403
+73::15-21
+73::15-37
+6: - 11:20 D: "it ha
+s to do these things still takes too long?" (exo_memory/loop/map_lap_speed_2026-12-20-D.md:3, commit 6
+7: - 11:22 D: "yes do it", for the five levers in that map (the librarian's ring, 17:22Z; exo_mem
+8: The map is the order: exo_memory/loop/map_lap_speed_2026-12-20-D.md, "The levers" (lines 20-25). Read it
+uilding. This packet only routes it. The full check at landing STAYS (his 12-02 rule, map :25): no leve
+10: THE THING TO MEASURE AGAINST: D749 took 4 h 40 (map :7-15, from 
+s the JS suite (28 min), then cargo test (15), then the build (2), one after another (map :13).
+12: TIERS by node (the librarian's, map :29 and her r
+33: Map :21: "A form-
+42: Map :24: "Harmoni
+48: Map :25: "cargo t
+50: 
+ne, D: one side-by-side pass of the JS suite + cargo test against the serial figures (map :13). Give bo
+56: - Lever 2 (map :22): a red m
+57: - Lever 3 (map :23): no full
+d where it describes the red route. It must read true beside the app's ring text (graph.rs:334, :403, wh
+9:| 05:02-06:3x | pass 1 land: a full check to land item 7 alone; A and P red only on the verdict-line form; B's two merged-tree reds | ~1 h 30 |
+16:Building took about 1 h 10. Landing checks took about 2 h 15, three full checks. Waiting and passes that landed little took about 1 h 15. Only pass 3 caught a real bug (item 8). Pass 2 existed beca
+21:3. **No full check for a pass that lands one item.** When most nodes are red, hold the land until their fixes are in, then land once.
+22:4. **The merged tree's named tests run first.** Harmonia runs the touched files' tests on the merged tree before the full check, so B-style reds show up in minutes, not 45.
+23:5. **cargo test and the JS suite run side by side.** heavy-run has two slots (both free at the pass 3 push). 46 min becomes about 28. The full check at landing stays, under his 12-02 rule ("we cant
