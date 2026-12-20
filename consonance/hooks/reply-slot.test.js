@@ -44,10 +44,22 @@ function envFor(dir, extra = {}) {
 function stopPayload(dir, entries, reply, extra = {}) {
   return JSON.stringify({ session_id: 'abcdef012345', transcript_path: entries ? writeTranscript(dir, entries) : null, cwd: 'C:/Consonance/instances/librarian', hook_event_name: 'Stop', stop_hook_active: false, last_assistant_message: reply, ...extra });
 }
-function run(dir, input, env = {}) {
-  const r = spawnSync(process.execPath, [HOOK], { input, env: envFor(dir, env), encoding: 'utf8', timeout: 20000 });
+// The slot is in SHADOW (SHADOW = true): the hook as installed never blocks. The block is still built, and turning it back on is the one constant, so the
+// process-level rows below run a LIVE BUILD: the hook's own source with only that constant set to false, beside the same sources-gate.js. Built from the file
+// on disk at load, so a change to the hook (or a mutant of it) reaches the live build too. runInstalled() runs the hook file itself, as installed.
+const LIVE_HOOK = (() => {
+  const src = fs.readFileSync(HOOK, 'utf8'), re = /const SHADOW = (?:true|false);/g, hits = (src.match(re) || []).length;
+  if (hits !== 1) throw new Error('the live build needs exactly one SHADOW constant in reply-slot.js, found ' + hits);
+  const d = tmpDir(); fs.writeFileSync(path.join(d, 'reply-slot.js'), src.replace(re, 'const SHADOW = false;'));
+  fs.copyFileSync(path.join(__dirname, 'sources-gate.js'), path.join(d, 'sources-gate.js'));
+  return path.join(d, 'reply-slot.js');
+})();
+function spawnHook(file, dir, input, env) {
+  const r = spawnSync(process.execPath, [file], { input, env: envFor(dir, env), encoding: 'utf8', timeout: 20000 });
   return { status: r.status, stdout: r.stdout, stderr: r.stderr };
 }
+const run = (dir, input, env = {}) => spawnHook(LIVE_HOOK, dir, input, env);
+const runInstalled = (dir, input, env = {}) => spawnHook(HOOK, dir, input, env);
 const KEEPER_TURN = (...more) => [USER('earlier'), HUMAN('how are we doing with the retrieval work?'), ...more];
 const last = (dir) => rows(dir).pop();
 
@@ -225,10 +237,19 @@ test('WHO: the two fixed ids are the ones main.rs declares', () => {
   assert.ok(new RegExp('const MAIN_SID: &str = "' + R.SEAT_IDS.MAIN + '"').test(src)); assert.ok(new RegExp('const LIBRARIAN_SID: &str = "' + R.SEAT_IDS.LIBRARIAN + '"').test(src));
 });
 
-// ------------------------------------------------------------------ never blocks in shadow; the guard; live is built
+// ------------------------------------------------------------------ never blocks in shadow (as installed); the guard; live is built (the live build)
 
-test('LIVE PIN (D220): SHADOW is false; every would-block prints the Stop block JSON and exits 0 with nothing on stderr; a matched reply, "Sources: none", a no-claim reply and a keep-warm print nothing', () => {
-  assert.strictEqual(R.SHADOW, false, 'the slot must be LIVE (D220 ruling: replay REAL 18 of 30)');
+test('SHADOW PIN: the hook as installed is in shadow; a reply to him naming a path with no Sources: line is not blocked (nothing printed, exit 0), and the would-block is still written down', () => {
+  assert.strictEqual(R.SHADOW, true, 'the slot must be in SHADOW (the keeper\'s ruling, GATES.md section 2)');
+  const dir = tmpDir(), reply = 'It is at C:/work/zzz.md, 3 of 5.';
+  const r = runInstalled(dir, stopPayload(dir, KEEPER_TURN(), reply));
+  assert.strictEqual(r.status, 0); assert.strictEqual(r.stdout, '', 'the installed hook blocked or warned'); assert.strictEqual(r.stderr, '');
+  const row = last(dir); assert.strictEqual(row.kind, 'would-block-missing'); assert.strictEqual(row.wouldBlock, true); assert.strictEqual(row.blocked, false); assert.strictEqual(row.shadow, true); assert.strictEqual(row.seat, 'librarian');
+  assert.strictEqual(runInstalled(dir, stopPayload(dir, KEEPER_TURN(), reply), { CONSONANCE_PANE: MAIN_ID }).stdout, '', 'the chair session blocked'); assert.strictEqual(last(dir).seat, 'chair'); assert.strictEqual(last(dir).wouldBlock, true);
+  assert.strictEqual(runInstalled(dir, stopPayload(dir, PANE_RING_TURN(), 'B is at 47/47.')).stdout, '', 'a librarian pane-ring reply blocked'); assert.strictEqual(last(dir).wouldBlock, true);
+  const light = homeWith({ gates_mode: 'light' }); assert.strictEqual(runInstalled(dir, stopPayload(dir, KEEPER_TURN(), reply), { USERPROFILE: light, HOME: light }).stdout, '', 'light mode warned while in shadow'); assert.strictEqual(last(dir).wouldBlock, true);
+});
+test('LIVE PIN (D220, now the live build): with SHADOW false every would-block prints the Stop block JSON and exits 0 with nothing on stderr; a matched reply, "Sources: none", a no-claim reply and a keep-warm print nothing', () => {
   const dir = tmpDir(), t = KEEPER_TURN(...readCall('t1', 'C:/work/a.md'));
   for (const reply of ['It is 47/47 green.', 'Done at C:/work/zzz.md, 3 of 5.\n\nSources: C:/work/zzz.md', 'Total 47/47.\n\nSources:']) {
     const r = run(dir, stopPayload(dir, t, reply)); assert.strictEqual(r.status, 0, reply); assert.strictEqual(r.stderr, '', reply);
@@ -309,7 +330,7 @@ test('FAIL OPEN: a missing or unparseable transcript logs an error row and never
 });
 test('FAIL OPEN: with no data dir, or a ledger that cannot be written, it still prints nothing and exits 0', () => {
   const dir = tmpDir(), home = tmpDir(), input = stopPayload(dir, KEEPER_TURN(), 'It is 47/47.');
-  const r1 = spawnSync(process.execPath, [HOOK], { input, env: { ...envFor(dir), CONSONANCE_DATA: '', USERPROFILE: home, HOME: home }, encoding: 'utf8' }); assert.strictEqual(r1.status, 0); assert.strictEqual(r1.stdout, '');
+  const r1 = spawnSync(process.execPath, [LIVE_HOOK], { input, env: { ...envFor(dir), CONSONANCE_DATA: '', USERPROFILE: home, HOME: home }, encoding: 'utf8' }); assert.strictEqual(r1.status, 0); assert.strictEqual(r1.stdout, '');
   const blocked = path.join(dir, 'blocked'); fs.mkdirSync(path.join(blocked, 'reply-slot.jsonl'), { recursive: true });
   const r2 = run(blocked, input); assert.strictEqual(r2.status, 0); assert.strictEqual(r2.stdout, '');
 });

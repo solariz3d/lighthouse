@@ -1,0 +1,99 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy)                              pass 57 fail 0
+ 1 guard: the dream gate removed                                                                 pass 56 fail 1  CAUGHT
+ 2 live: the SHADOW constant is true (the slot is back in shadow)                                pass 51 fail 6  CAUGHT
+ 3 live: a would-block produces its block output even when live is false                         pass 56 fail 1  CAUGHT
+ 4 loop guard: stop_hook_active is ignored in the verdict                                        pass 52 fail 5  CAUGHT
+ 5 loop guard: the transcript is read even when stop_hook_active is true                         pass 56 fail 1  CAUGHT
+ 6 live: the block is never built                                                                pass 47 fail 10  CAUGHT
+ 7 live: the decision is not "block"                                                             pass 51 fail 6  CAUGHT
+ 8 live: the block is emitted even when the ledger row was not written (no data dir, unwritable ledger) pass 56 fail 1  CAUGHT
+ 9 live: log() reports success when it wrote nothing                                             pass 56 fail 1  CAUGHT
+10 live: the block reason does not name the tokens                                               pass 56 fail 1  CAUGHT
+11 live: the block reason has no way out without a source                                        NOT APPLIED (anchor found 0 times)
+12 live: the block reason does not say it blocks once                                            pass 56 fail 1  CAUGHT
+13 live: the block reason does not say to open the source first                                  pass 56 fail 1  CAUGHT
+14 live: the token list in the reason is not capped                                              pass 56 fail 1  CAUGHT
+15 live: the row does not say it blocked                                                         pass 56 fail 1  CAUGHT
+16 who: no seat gate (every session is evaluated)                                                pass 56 fail 1  CAUGHT
+17 who: the chair's pane id is not recognised                                                    pass 50 fail 7  CAUGHT
+18 who: the librarian's pane id is not recognised                                                pass 32 fail 25  CAUGHT
+19 who: a committee pane id falls through to the cwd rule                                        pass 56 fail 1  CAUGHT
+20 who: the cwd rule accepts a subdirectory                                                      pass 56 fail 1  CAUGHT
+21 who: the chair's fixed id is wrong                                                            pass 49 fail 8  CAUGHT
+22 tokens: the path kind is not detected                                                         pass 51 fail 6  CAUGHT
+23 tokens: the sha kind is not detected                                                          pass 56 fail 1  CAUGHT
+24 tokens: the commit kind is not detected                                                       pass 56 fail 1  CAUGHT
+25 tokens: the count kind is not detected                                                        pass 39 fail 18  CAUGHT
+26 tokens: the percentage kind is not detected                                                   pass 55 fail 2  CAUGHT
+27 tokens: the version kind is not detected                                                      pass 56 fail 1  CAUGHT
+28 tokens: no cap at 12                                                                          pass 56 fail 1  CAUGHT
+29 tokens: no de-duplication                                                                     pass 56 fail 1  CAUGHT
+30 tokens: a flagged token is not redacted                                                       pass 56 fail 1  CAUGHT
+31 tokens: a sentence-final full stop stays in the token                                         pass 56 fail 1  CAUGHT
+32 turn: the bare "ok" reply is evaluated                                                        pass 56 fail 1  CAUGHT
+33 turn: a keep-warm prompt is not recognised                                                    pass 55 fail 2  CAUGHT
+34 turn: a chair or pane ring is read as the keeper                                              pass 52 fail 5  CAUGHT
+35 turn: a slash command or machine form is read as the keeper                                   pass 54 fail 3  CAUGHT
+36 turn: a turn a notification started while idle is read as the keeper                          pass 55 fail 2  CAUGHT
+37 turn: a notification that arrives mid-work (after a tool call) is read as starting the turn   pass 56 fail 1  CAUGHT
+38 turn: every turn is evaluated, whoever prompted it                                            pass 49 fail 8  CAUGHT
+39 pane ring: a [pane: ring is not told apart from the other rings                               pass 51 fail 6  CAUGHT
+40 pane ring: it is never evaluated, even in the librarian session                               pass 52 fail 5  CAUGHT
+41 pane ring: it is evaluated in EVERY session, the chair's too                                  pass 53 fail 4  CAUGHT
+42 pane ring: it is evaluated when no seat is named                                              pass 56 fail 1  CAUGHT
+43 pane ring: main does not pass the seat to the verdict                                         pass 52 fail 5  CAUGHT
+44 pane ring: a CHAIR ring is also read as a pane ring (so it is evaluated in the librarian session) pass 54 fail 3  CAUGHT
+45 pane ring: the keep-warm check no longer precedes the pane-ring mapping                       pass 55 fail 2  CAUGHT
+46 pane ring: the row does not say what the prompt was                                           pass 52 fail 5  CAUGHT
+47 slot: the Sources line need not be the FINAL block (it is found across a blank line)          pass 56 fail 1  CAUGHT
+48 slot: "sources:" is case-sensitive                                                            pass 33 fail 24  CAUGHT
+49 slot: the head is not normalised to the form the gate reads                                   pass 34 fail 23  CAUGHT
+50 verdict: "Sources: none" is not recognised                                                    pass 53 fail 4  CAUGHT
+51 verdict: an empty Sources line is not recognised                                              pass 54 fail 3  CAUGHT
+52 verdict: an unmatched item still passes                                                       pass 43 fail 14  CAUGHT
+53 verdict: wouldBlock is never set                                                              pass 45 fail 12  CAUGHT
+54 ledger: the reply text is written into the row                                                pass 55 fail 2  CAUGHT
+55 ledger: an unmatched item is not redacted                                                     pass 56 fail 1  CAUGHT
+56 fail-open: a missing last_assistant_message is not logged                                     pass 56 fail 1  CAUGHT
+57 fail-open: a missing sources-gate is not handled                                              pass 56 fail 1  CAUGHT
+58 L316 the slot's own matches are never tried                                                   pass 52 fail 5  CAUGHT
+59 L316 class 1: the cd-relative match is gone                                                   pass 57 fail 0  SURVIVED
+60 L316 class 2: the whole sub-command match is gone                                             pass 55 fail 2  CAUGHT
+61 L316 class 1: a later cd does not move the base                                               pass 56 fail 1  CAUGHT
+62 L316 class 1: an ls or echo segment counts as opening the file                                pass 56 fail 1  CAUGHT
+63 L316 class 1: a name under a subfolder (sub/x.log) counts as the file                         pass 56 fail 1  CAUGHT
+64 L316 class 1: a name with a suffix (x.log.bak) counts as the file                             pass 56 fail 1  CAUGHT
+65 L316 class 1: popd keeps the pushd directory                                                  pass 56 fail 1  CAUGHT
+66 L316 class 1: a relative cd is never resolved against the base                                pass 57 fail 0  SURVIVED
+67 L316 class 1: a cd flag (-Path) is read as the directory                                      pass 57 fail 0  SURVIVED
+68 L316 class 1: a redirection (2>/dev/null) is read as the directory                            pass 57 fail 0  SURVIVED
+69 L316 class 1: a quoted cd directory keeps its quotes                                          pass 57 fail 0  SURVIVED
+70 L316 class 1: a PowerShell call is not read                                                   pass 57 fail 0  SURVIVED
+71 L316 split: quotes are not tracked (a ; inside quotes cuts)                                   pass 56 fail 1  CAUGHT
+72 L316 split: a heredoc body is read as commands                                                pass 56 fail 1  CAUGHT
+73 L316 split: a comment is read as commands                                                     pass 56 fail 1  CAUGHT
+74 L316 split: an escaped ; cuts                                                                 pass 56 fail 1  CAUGHT
+75 L316 split: a continued line is cut in two                                                    pass 56 fail 1  CAUGHT
+76 L316 split: a here-string opens a heredoc body                                                pass 56 fail 1  CAUGHT
+77 L316 split: && does not cut                                                                   pass 56 fail 1  CAUGHT
+78 L316 split: || does not cut                                                                   pass 56 fail 1  CAUGHT
+79 L316 class 2: a piece of a sub-command matches (includes, not equals)                         pass 53 fail 4  CAUGHT
+80 L316 class 2: an item that only prints or only changes directory matches                      pass 55 fail 2  CAUGHT
+81 L316 class 2: only the first sub-command is compared                                          pass 53 fail 4  CAUGHT
+82 L316 class 3: a closing quote is stripped from a backticked item again                        pass 54 fail 3  CAUGHT
+83 L316 class 3: a quote pair around the whole backticked item is kept                           pass 56 fail 1  CAUGHT
+84 L316 follow-up F1: the undoubled match is never tried                                         pass 56 fail 1  CAUGHT
+85 L316 follow-up F1: a doubled backslash is not made single                                     pass 56 fail 1  CAUGHT
+86 L316 follow-up web: the web-search match is never tried                                       pass 55 fail 2  CAUGHT
+87 L316 follow-up web: a URL matches as a prefix of a result URL                                 pass 56 fail 1  CAUGHT
+88 L316 follow-up web: a part of the query matches                                               pass 56 fail 1  CAUGHT
+89 L316 follow-up web: www. is not taken off a URL                                               pass 56 fail 1  CAUGHT
+90 L316 follow-up web: the WebSearch("…") form is not read                                       pass 56 fail 1  CAUGHT
+91 L316 follow-up slot: a bulleted list under a bare head is not read                            pass 55 fail 2  CAUGHT
+92 L316 follow-up slot: a list under a FILLED head replaces the head                             pass 56 fail 1  CAUGHT
+93 L316 follow-up slot: a markdown link is not read as its URL                                   pass 56 fail 1  CAUGHT
+94 install: the reply slot registers on Stop with a matcher                                      pass 56 fail 1  CAUGHT
+95 install: sources-gate.js installs to a different directory than reply-slot.js                 pass 56 fail 1  CAUGHT
+
+94 applied · 88 caught · 6 survived · 1 NOT APPLIED

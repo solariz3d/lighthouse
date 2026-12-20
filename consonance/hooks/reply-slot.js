@@ -1,7 +1,9 @@
-// reply-slot.js - the REPLY SLOT, LIVE since D220 (built in SHADOW at D218; plan: exo_memory/loop/plan_finish_retrieval_2026-10-03.md "Chunk 1, D218"; the keeper, 03:52: "lets finish it all").
+// reply-slot.js - the REPLY SLOT, in SHADOW since D750 (LIVE D220 to D750; built in SHADOW at D218; plan: exo_memory/loop/plan_finish_retrieval_2026-10-03.md "Chunk 1, D218"; the keeper, 03:52: "lets finish it all").
 // D220: the replay of the librarian's past replies scored REAL 18 of 30 (bar 15), so a would-block is now a BLOCK: Stop JSON {"decision":"block","reason":...}, ONCE per turn
 // (stop_hook_active is the loop guard), and the reason names the unbacked tokens and the two ways out. The rate clause: more than 1 in 3 token-bearing replies still blocked after
 // a week and the slot goes back to shadow (set SHADOW = true). The shadow paragraph below is the D218 text, kept as the record of how it was built.
+// D750: BACK IN SHADOW by the keeper's ruling (consonance/GATES.md section 2): replies to him no longer need a Sources: line. The hook stays registered and still
+// writes every would-block to the ledger; it prints nothing. To turn it back on: SHADOW = false, then reinstall (GATES.md section 2 says how).
 //
 // A Stop hook for the LIBRARIAN and CHAIR sessions only. When such a seat ends a turn that was a reply to the KEEPER and the reply names a path, a sha, a commit,
 // a count N/M, a percentage or a version, the reply is expected to END with one line, `Sources: <path> · <path> · `<command>``, whose items match calls that
@@ -45,7 +47,7 @@ const crypto = require('crypto');
 
 const LEDGER = 'reply-slot.jsonl';
 const WATCHDOG_MS = 5000;
-const SHADOW = false;   // main() passes live: !SHADOW. D220: LIVE. The replay scored REAL 18 of 30 against the 15 bar (plan_reply_slot_replay_d220, "SCORE"). Flipping this constant is the whole difference between shadow and live; it is a ruling, not a default, and a test pins it.
+const SHADOW = true;   // main() passes live: !SHADOW. D750: SHADOW (the keeper's ruling, GATES.md section 2). D220 had made it LIVE: the replay scored REAL 18 of 30 against the 15 bar (plan_reply_slot_replay_d220, "SCORE"). Flipping this constant is the whole difference between shadow and live; it is a ruling, not a default, and a test pins it.
 // The two fixed session ids (consonance/src-tauri/src/main.rs: MAIN_SID at "fixed session id, so Main --resumes itself", LIBRARIAN_SID). A test pins them to main.rs.
 const SEAT_IDS = { 'MAIN': '0c0c0c0a-0000-4000-8000-000000000a01', 'LIBRARIAN': '0c0c0c0b-0000-4000-8000-00000000115b' };
 const INSTANCE_DIRS = { main: 'chair', librarian: 'librarian' };

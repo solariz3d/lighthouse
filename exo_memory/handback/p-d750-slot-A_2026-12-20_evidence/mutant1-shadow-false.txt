@@ -1,0 +1,89 @@
+✔ TOKENS: a reply naming a path, a sha, a commit, a count N/M, "N of M", a percentage or a version is flagged, each by its kind (2.0027ms)
+✔ TOKENS: plain prose, a bare number, a decimal, a word of hex-like letters, a lap id and a URL are not flagged (0.409ms)
+✔ TOKENS: a sentence-final full stop, comma or closing bracket is not part of the token (0.1754ms)
+✔ TOKENS: a flagged token is clipped, redacted of key shapes, deduplicated and capped at 12; no surrounding text is kept (0.1976ms)
+✔ VERDICT: a Sources line whose items match calls of the turn is pass-matched (42.0437ms)
+✔ VERDICT: an unmatched Sources item is would-block-unmatched and the row names exactly that item (39.028ms)
+✔ VERDICT: a reply with a token and NO Sources line is would-block-missing; a Sources line that is not the FINAL line (a blank line and prose after it) is too (74.1394ms)
+✔ VERDICT: "Sources: none" passes but is recorded as none; an empty Sources line is would-block-empty; "sources:" in any case and markdown emphasis count (108.548ms)
+✔ VERDICT: the matcher is the SOURCES gate's: a command item matches a Bash call, an ls does not open, a read before the keeper's message is stale, a notification between is not a boundary (146.0457ms)
+✔ D288 F1: in light the reply slot uses the same fixed matcher: a path only ls'd or echoed still warns as unmatched; a command that ran still passes (2.5645ms)
+✔ PASSES: no token is pass-notoken; the keep-warm "ok" and a keep-warm turn are skipped; a reply to a ring or a notification is not a reply to the keeper (283.3695ms)
+✔ PASSES: a bare "ok" reply, whatever the prompt, and an empty reply are skipped (158.4608ms)
+✔ D218 SCOPE: in the LIBRARIAN session a reply to a [pane: ring is EVALUATED (plain and pasted), and the row says it was a pane ring (118.9341ms)
+✔ D218 SCOPE: a pane-ring reply in the librarian session is judged on its Sources line exactly like a keeper reply (matched, unmatched, none) (112.4433ms)
+✔ D218 SCOPE: in the CHAIR session a [pane: ring (plain or pasted) stays skipped, and so does every other ring; and in the librarian session a chair ring is still skipped (247.2593ms)
+✔ L370 RING: a [graph: ring (plain or pasted) is not a keeper turn, in the chair session and the librarian session (140.6609ms)
+✔ L370 RING: a [harmonia: ring (plain or pasted) is not a keeper turn, in the librarian session and the chair session (138.417ms)
+✔ D218 SCOPE: keep-warm and machine prompts stay skipped in BOTH sessions, and a turn a notification started while the seat was idle is still not keeper-facing after a pane ring (356.5238ms)
+✔ D218 SCOPE (LIVE since D220): a pane-ring would-block in the librarian session prints the block; the block is produced only for the librarian seat, and never for the chair or with no seat named (69.2168ms)
+✔ WHO: the librarian and the chair are identified by pane id, or by instance directory when there is no pane id; a committee pane and any other session are ignored with NO row (328.9528ms)
+✔ WHO: the two fixed ids are the ones main.rs declares (3.8488ms)
+✖ SHADOW PIN: the hook as installed is in shadow; a reply to him naming a path with no Sources: line is not blocked (nothing printed, exit 0), and the would-block is still written down (0.7132ms)
+✔ LIVE PIN (D220, now the live build): with SHADOW false every would-block prints the Stop block JSON and exits 0 with nothing on stderr; a matched reply, "Sources: none", a no-claim reply and a keep-warm print nothing (272.0032ms)
+✔ LIVE REASON (D220): the block names the unbacked tokens, says what was and was not opened, and gives both ways out: open the source then end with a Sources: line, or drop the claim / Sources: none; and says it blocks once (0.4908ms)
+✔ LIVE FIXABLE (D220): a blocked reply can always be fixed in the same turn: opening the source and ending with a matching Sources: line passes, "Sources: none" passes, and a SECOND Stop in the turn (stop_hook_active) never blocks even when still unbacked (144.7314ms)
+✔ LIVE CHAIR (D220): the chair session blocks a keeper-message would-block too, and skips its pane-ring replies, keep-warm, and machine prompts (147.6973ms)
+✔ LIVE (verdict level): with live true a would-block returns the Stop block JSON naming the kinds and the unmatched items; stop_hook_active true returns nothing (0.4312ms)
+✔ GUARD: stop_hook_active true is skip-active even with NO readable transcript (the transcript is not even read), and a notification issued between a tool call and its result is still the keeper's turn (76.1749ms)
+✔ GUARD: stop_hook_active true in a real run logs skip-active, evaluates nothing, prints nothing (35.8286ms)
+✔ LEDGER: a row carries a sha of the reply, its length and the flagged tokens, and NOT the reply text; the shadow flag and the session prefix are there (39.4285ms)
+✔ LEDGER: a key shape in an unmatched Sources item is redacted (39.5968ms)
+✔ FAIL OPEN: garbage or empty stdin, a non-object payload, and a missing last_assistant_message exit 0 with nothing printed (160.6586ms)
+✔ FAIL OPEN: a missing or unparseable transcript logs an error row and never blocks, even for a reply that would block (67.5141ms)
+✔ FAIL OPEN: with no data dir, or a ledger that cannot be written, it still prints nothing and exits 0 (67.4102ms)
+✔ FAIL OPEN: alone in a directory (sources-gate.js not beside it) it logs an error row and exits 0 (34.1799ms)
+✔ GUARDS: the dream gate and the second-reader environment do not get a row (56.8463ms)
+✔ REGISTERED: install.ps1 copies reply-slot.js beside sources-gate.js and registers it on Stop with no matcher; every other Stop entry is still there (0.8329ms)
+✔ PLAN: the plan the hook cites exists (0.1641ms)
+✔ HOOK SOURCE: no process is spawned, no network is called, and nothing but the ledger is written (0.4105ms)
+✔ D273: the block reason names GATES.md section 2 at the path it is given, and the default when none is (0.183ms)
+✔ D287 LIGHT: with gates_mode light in the home, a would-block reply WARNS instead of blocking (strict blocks it), exits 0, and its row says light (115.7284ms)
+✔ D309 STAMP: a pane ring and a chair ring that end on the send line (sent, or sent and held) are classed exactly as before (145.3249ms)
+✔ L316 CLASS 1: a file read by a relative name after a cd in the same command matches its full drive path (08:53, 09:48) (0.9759ms)
+✔ L316 CLASS 1 EDGES: the same name in another directory, only listed, under a subfolder, with a suffix, or after a later cd still blocks (0.7556ms)
+✔ L316 CLASS 2: a whole sub-command cited from inside a ; && || chain matches, pipes and all (09:00, 09:22) (0.5687ms)
+✔ L316 CLASS 2 EDGES: a shortened or changed sub-command and a printer alone still block (0.1819ms)
+✔ L316 CLASS 2 EDGES, the new matcher alone: a cut inside quotes, a heredoc line, a ; in a comment, a cd alone and an escaped \; are never a whole sub-command (0.2031ms)
+✔ L316 CLASS 3: an item whose last character is a quote just before the closing backtick keeps that quote (09:18, 09:22); a wrapped pair is still taken off (0.0985ms)
+✔ L316 CLASS 3 end to end: the 09:22 and 09:18 shapes, cited whole, pass (0.2662ms)
+✔ L316 CLASS 4 still blocks: a command or file from an earlier turn, and a shortened citation (06:44-07:42) (0.4559ms)
+✔ L316 CLASS 1 SHAPES: a PowerShell call, a cd with a flag or a redirection, and a popd (0.4117ms)
+✔ L316 SPLIT: a continued line is one command, a here-string opens no body, and a find cited whole with its \; matches (0.2337ms)
+✔ L316 F1: a path written with bash-doubled backslashes in the command matches the same path cited with single ones (10:27:48) (0.2879ms)
+✔ L316 F1 EDGES: a doubled path to another file, only printed or listed, or from an earlier turn still blocks (0.2401ms)
+✔ L316 WEB: a reply backed by a WebSearch made this turn passes, cited by its result URLs as a bulleted list of links (the 10:54 shape) (0.3627ms)
+✔ L316 WEB: the result URLs on one Sources line, and the search itself (WebSearch: <query>), pass (0.2332ms)
+✔ L316 WEB EDGES: a URL no search returned, a shortened URL, another query, an earlier turn's or a failed search still blocks (0.3768ms)
+✔ the block asks for only the corrected Sources line, never the reply again (the keeper, 2026-12-14: every blocked reply showed twice) (0.111ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 57
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3862.9588
+
+✖ failing tests:
+
+test at consonance\hooks\reply-slot.test.js:242:1
+✖ SHADOW PIN: the hook as installed is in shadow; a reply to him naming a path with no Sources: line is not blocked (nothing printed, exit 0), and the would-block is still written down (0.7132ms)
+  AssertionError [ERR_ASSERTION]: the slot must be in SHADOW (the keeper's ruling, GATES.md section 2)
+  
+  false !== true
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d750-slot\consonance\hooks\reply-slot.test.js:243:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

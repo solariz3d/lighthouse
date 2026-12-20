@@ -62,6 +62,12 @@ counts when its first command ran.
 
 ## 2. The reply slot — the librarian's and the chair's answers to you
 
+**In shadow from the D750 landing (2026-12-20): it no longer refuses anything.** The keeper reads these replies in the app window and
+said he does not use the `Sources:` line at the end of them, so a reply to you no longer needs one. The hook stays registered and still
+writes down, in `reply-slot.jsonl`, every reply it would have blocked (`"shadow": true`, `"blocked": false`); it prints nothing, in strict
+or light mode. `SOURCES:` on rings and dispatches between seats (section 1) is unchanged: the chair reads it. The rest of this section
+is how the slot worked while it was live (2026-10-03 to 2026-12-20), and what it does again if it is turned back on (below).
+
 **What.** When the librarian or the chair replies to **you**, and the reply names a path, a commit, a count like 3/7, a percentage
 or a version, its last line is
 
@@ -87,9 +93,12 @@ in a row, written exactly as they ran. Never a piece of one, never one from an e
 changes directory (`cd`). A command whose last character is a quote keeps that quote. Before the fix, 6 of the 11 blocks on 2026-12-09 were these
 ([`exo_memory/handback/p-l316-replyslot-E_2026-12-09.md`](https://github.com/solariz3d/lighthouse/blob/main/exo_memory/handback/p-l316-replyslot-E_2026-12-09.md)).
 
-**To turn it off:** set `SHADOW = true` in `consonance/hooks/reply-slot.js` (it then only writes down what it would have blocked)
-and re-install it (below: the running copy is the installed one), or remove the `reply-slot.js` entry from `%USERPROFILE%\.claude\settings.json`
-(under `hooks` → `Stop`).
+**To turn it back on:** set `SHADOW = false` in `consonance/hooks/reply-slot.js`, change the `SHADOW PIN` test in
+`consonance/hooks/reply-slot.test.js` to expect it, and re-install both files together:
+`powershell -ExecutionPolicy Bypass -File dev\shell\install.ps1 -Only reply-slot.js,sources-gate.js` (the running copy is the installed one;
+see "Turning a gate off, and keeping it off"). Put the `Sources:` rule back in the librarian's core (`exo_memory/librarian/core.md`) in the same change.
+**To turn it off entirely** (no ledger rows either): remove the `reply-slot.js` entry from `%USERPROFILE%\.claude\settings.json`
+(under `hooks` → `Stop`). Until 2026-12-20 the way off was the reverse of the above: `SHADOW = true` and re-install, which is what the D750 landing did.
 
 ## 3. The NEXT trailer — every seat names where the work goes next
 
