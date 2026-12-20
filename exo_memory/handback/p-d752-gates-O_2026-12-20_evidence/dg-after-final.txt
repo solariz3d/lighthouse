@@ -1,0 +1,32 @@
+✔ RED: every packet form of a recursive delete of a tree holding a junction is refused, naming the junction and where it points (282.142ms)
+✔ RED: a relative target is read from the cwd, and from `git -C <dir>`; a wildcard is checked at its parent (126.4093ms)
+✔ RED: the Bash tool's MSYS paths are read as Git Bash means them: /c/Users/... and /tmp/... (the push gate's live failure, 2026-10-06) (113.0214ms)
+✔ RED: an environment variable in the target is expanded ($env:NAME, ${NAME}, $NAME) (found live: "$env:TEMP\x" was read as a literal path) (48.7098ms)
+✔ RED (A F1): a relative target after `cd <dir> &&` is read against the cd, not the session cwd (141.1316ms)
+✔ pass (A F2): a wildcard checks the entries it MATCHES, not the whole folder (129.4047ms)
+✔ pass (A F3): a heredoc BODY is text being written, not a command (118.7878ms)
+✔ RED: a delete spelled inside a quoted argument (a search pattern) is text, not a command, and is allowed silently (192.2322ms)
+✔ RED (edge): a real delete AFTER a quoted segment holding ; | or && is still refused (196.4471ms)
+✔ fails CLOSED on a quote it cannot close: the command is split everywhere, as before, so a delete after the open quote is still refused (43.2083ms)
+✔ RED: the target itself being a junction is refused (a recursive delete of the link can empty what it points to) (43.853ms)
+✔ pass: the same deletes of a tree with no junction are allowed, silently (130.016ms)
+✔ pass: removing the LINK itself without recursing is what the reason asks for, and is allowed (99.0752ms)
+✔ fails OPEN: a missing target, a malformed payload, another tool, a non-delete command: allowed with no output (144.7115ms)
+✔ the parser: recursive deletes are found, non-recursive ones are not (2.4113ms)
+✔ cygpath is looked for on PATH, then under this machine's own Program Files folders, never a drive letter written into the hook (0.2757ms)
+✔ APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, a delete through a junction is still refused and recorded under USERPROFILE/.consonance (43.5366ms)
+✔ RED (L363): a recursive delete of a HELD folder is refused, in every packet form, naming the reason and the LAP.json (128.0026ms)
+✔ RED (L363): a held PARENT refuses the delete of a folder inside it (46.7065ms)
+✔ RED (L363): a NESTED hold refuses the delete of the folder holding it (51.475ms)
+✔ RED (L363): a LAP.json that is not valid fails CLOSED: the delete is refused and says the file is not valid (47.1479ms)
+✔ pass (L363): a lap with no hold, and a held folder's unheld SIBLING, are deleted as before (allowed, no output); the refusal is recorded (121.4813ms)
+✔ pass (L369): a worktree holding picture data named lap.json (not a LAP.json) is removed as before; a real bad LAP.json beside it still refuses (140.6444ms)
+✔ L363: a hold walk past its limit is UNFINISHED, allowed and recorded as such, as G2's own walk is (the gate fails open on its own limits) (6.9881ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2500.0101
