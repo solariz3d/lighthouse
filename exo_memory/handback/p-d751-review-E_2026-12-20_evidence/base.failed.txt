@@ -1,0 +1,6 @@
+test graph::tests::a_form_only_red_is_returned_to_the_pane_naming_what_to_fix ... FAILED
+test graph::tests::a_node_is_returned_at_most_form_returns_times_then_takes_the_red_route ... FAILED
+test graph_gates::graph_gates_tests::a_hand_back_handed_on_from_another_path_is_a_form_red ... FAILED
+test graph_gates::graph_gates_tests::a_missing_malformed_or_doubled_green_verdict_line_is_a_form_red ... FAILED
+test graph_gates::graph_gates_tests::a_missing_or_short_map_section_for_harmonia_is_a_form_red_and_a_row_the_node_must_commit_is_not ... FAILED
+test graph_gates::graph_gates_tests::a_missing_or_unparsable_base_line_is_a_form_red_and_a_base_at_another_commit_is_not ... FAILED

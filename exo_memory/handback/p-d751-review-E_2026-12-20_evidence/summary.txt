@@ -1,0 +1,6 @@
+control rc=0 test result: ok. 180 passed; 0 failed; 0 ignored; 0 measured; 1838 filtered out; finished in 2.33s
+base rc=101 test result: FAILED. 174 passed; 6 failed; 0 ignored; 0 measured; 1838 filtered out; finished in 2.20s
+e1 rc=0 test result: ok. 180 passed; 0 failed; 0 ignored; 0 measured; 1838 filtered out; finished in 2.23s
+e2 rc=101 test result: FAILED. 179 passed; 1 failed; 0 ignored; 0 measured; 1838 filtered out; finished in 2.20s
+e3 rc=101 test result: FAILED. 179 passed; 1 failed; 0 ignored; 0 measured; 1838 filtered out; finished in 2.21s
+done
