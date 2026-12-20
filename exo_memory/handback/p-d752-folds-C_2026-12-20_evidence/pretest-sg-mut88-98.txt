@@ -1,0 +1,33 @@
+control (unmutated copy)                              pass 76 fail 0
+88 D745 class 1: the gate never tries the cd-relative match                              pass 75 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 76 fail 0
+89 D745 class 1 (rings): a later cd does not move the base                               pass 76 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 76 fail 0
+90 D745 class 1 (rings): an ls or echo segment counts as opening the file                pass 75 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 76 fail 0
+91 D745 class 1 (rings): a name under a subfolder (sub/x.log) counts as the file         pass 76 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 76 fail 0
+92 D745 class 1 (rings): a name with a suffix (x.log.bak) counts as the file             pass 75 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 76 fail 0
+93 D745 class 1 (rings): popd keeps the pushd directory                                  pass 76 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 76 fail 0
+94 D745 class 1 (rings): a relative cd is never resolved against the base                pass 76 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 76 fail 0
+95 D745 class 1 (rings): a cd flag (-Path) is read as the directory                      pass 76 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 76 fail 0
+96 D745 class 1 (rings): a redirection (2>/dev/null) is read as the directory            pass 76 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 76 fail 0
+97 D745 class 1 (rings): a quoted cd directory keeps its quotes                          pass 76 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 76 fail 0
+98 D745 class 1 (rings): a PowerShell call is not read                                   pass 76 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED

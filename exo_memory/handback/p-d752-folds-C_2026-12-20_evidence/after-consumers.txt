@@ -1,0 +1,43 @@
+✔ the switch: JSON true is ON, "shadow" is shadow, and everything else (absent, false, "true", 1, broken JSON) is OFF (1.0798ms)
+✔ OFF changes nothing: with the switch absent or false the hook prints nothing, exits 0 and writes no ledger row, on a ring ON would refuse (221.875ms)
+✔ ON refuses once per turn and place: the second send in the same turn goes through, with a logged second-send row; no claim text is stored (122.2662ms)
+✔ a refusal it cannot record is not made: with a data dir that cannot be written, ON lets the ring through (58.7883ms)
+✔ shadow logs what it would refuse and never refuses (62.1329ms)
+✔ figures: counts, percentages, shas, numbers with units, sizes, a time said to have happened, multipliers (0.6428ms)
+✔ not figures: dates, ledger and lap ids, path:line, section signs, a heading ordinal, a list marker, numbers inside a path (0.2026ms)
+✔ revision: a bare single-digit count and a label number are not figures; zero, multi-digit counts, decimals and figures with a unit still are (0.254ms)
+✔ revision: a seat's state is backed when the turn's prompt is that seat's own ring; another seat's ring does not back it (2.008ms)
+✔ revision: a run state is backed by a run in the turn that names the thing; not by an unrelated call, and not with no call (0.744ms)
+✔ revision: a state word inside a condition (if, when, once, after, until, unless) is not a state claim (0.2402ms)
+✔ literal: the figure as a whole token in an earlier result backs it; 600 is not backed by 600000; colour codes and thousands separators are ignored (0.8876ms)
+✔ a colour code's own digits never back a figure: 33 is not backed by an output painted with [33m (0.2851ms)
+✔ a figure inside a path is not a figure: the version in dist/v1.2.3/app.js is not flagged (0.1915ms)
+✔ a result AFTER the message backs nothing (the late case), and an errored result backs nothing (0.2507ms)
+✔ a figure carried from the prompt is backed (how: prompt), and listed in backed so the replay can count that exit (0.1647ms)
+✔ computed: a written sum or ratio of backed figures is backed; a wrong sum is not; an unwritten ratio needs a literal (1.3932ms)
+✔ rounded: an approximate figure is backed by a number that rounds to it with units converted; without the marker it is not (0.4302ms)
+✔ empty-result: a zero claim is backed by a call whose result is empty (0.3234ms)
+✔ a state of a seat needs a board read: read_board or board.jsonl backs it; a listing of a folder does not (0.4502ms)
+✔ existence needs a read naming the path: ls of that file backs it; ls of another folder does not (0.8258ms)
+✔ a state word with no named object is skipped as no-object, never flagged (0.1597ms)
+✔ pushed needs a read that compares with the remote; a plain git status does not back it (0.4255ms)
+✔ skipped, never flagged: an inferred: line and the list under it, quotes, questions, plans, and the NEXT:/SOURCES: trailers (0.2716ms)
+✔ a refusal names every unbacked flag at once and the three ways out (0.2259ms)
+✔ places: rings, record writes and Bash writes into exo_memory/ are seen; a write elsewhere, a plain command and a redirect elsewhere are not (0.5039ms)
+✔ the v1 scope leaves the Bash write path out; the full build checks it (0.1306ms)
+✔ D309: a ring that ends on the send line backs the same seat and no other (0.14ms)
+✔ APP RULE (D454): with data_dir empty or absent, ON keeps its ledger in USERPROFILE/.consonance and refuses (119.2ms)
+✔ the switch: absent, "strict", garbage or a broken file is strict; only "light" (trimmed, any case) is light (0.9811ms)
+✔ strict mode is today's gate: the chain, the prose command and the search query are DENIED exactly as decide() denies them without a mode (2.8449ms)
+✔ light mode matches what ran or was fetched: the quoted cd-chain, a command described by its program and file, a search query, a URL (1.302ms)
+✔ light mode still refuses what nothing in the turn touched, a missing line, and an empty one (0.3189ms)
+✔ reply slot, strict: it BLOCKS as today, with the same verdict as no mode at all (2.1645ms)
+✔ reply slot, light: it WARNS and passes, and the verdict keeps the same fields so the ledger row is the same row (0.357ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 761.6874

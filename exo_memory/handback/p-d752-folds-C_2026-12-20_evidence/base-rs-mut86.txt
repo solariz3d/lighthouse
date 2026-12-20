@@ -1,0 +1,5 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy)                              pass 57 fail 0
+86 L316 follow-up web: the web-search match is never tried                                       pass 55 fail 2  CAUGHT
+
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED

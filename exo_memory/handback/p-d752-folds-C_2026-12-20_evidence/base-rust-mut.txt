@@ -1,0 +1,4 @@
+control: rc=0 test result: ok. 398 passed; 0 failed; 0 ignored; 0 measured; 1620 filtered out; finished in 13.97s failed=[]
+D749 E1: the debt-gate refusal hands back with None (the call kept, the lap dropped): SURVIVED rc=0 test result: ok. 398 passed; 0 failed; 0 ignored; 0 measured; 1620 filtered out; finished in 9.15s by []; restored byte-equal: true
+D751 E1: the form-return count is read under &key, not &fkey (the bound never bites): SURVIVED rc=0 test result: ok. 398 passed; 0 failed; 0 ignored; 0 measured; 1620 filtered out; finished in 8.66s by []; restored byte-equal: true
+applied 2 / caught 0 / NOT APPLIED 0; every source restored byte-equal: true

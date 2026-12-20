@@ -1,0 +1,60 @@
+control (unmutated copy)                              pass 57 fail 0
+59 L316 class 1: the cd-relative match is gone                                                   pass 57 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+60 L316 class 2: the whole sub-command match is gone                                             pass 55 fail 2  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+61 L316 class 1: a later cd does not move the base                                               pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+62 L316 class 1: an ls or echo segment counts as opening the file                                pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+63 L316 class 1: a name under a subfolder (sub/x.log) counts as the file                         pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+64 L316 class 1: a name with a suffix (x.log.bak) counts as the file                             pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+65 L316 class 1: popd keeps the pushd directory                                                  pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+66 L316 class 1: a relative cd is never resolved against the base                                pass 57 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+67 L316 class 1: a cd flag (-Path) is read as the directory                                      pass 57 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+68 L316 class 1: a redirection (2>/dev/null) is read as the directory                            pass 57 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+69 L316 class 1: a quoted cd directory keeps its quotes                                          pass 57 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+70 L316 class 1: a PowerShell call is not read                                                   pass 57 fail 0  SURVIVED
+1 applied · 0 caught · 1 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+71 L316 split: quotes are not tracked (a ; inside quotes cuts)                                   pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+72 L316 split: a heredoc body is read as commands                                                pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+73 L316 split: a comment is read as commands                                                     pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+74 L316 split: an escaped ; cuts                                                                 pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+75 L316 split: a continued line is cut in two                                                    pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+76 L316 split: a here-string opens a heredoc body                                                pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+77 L316 split: && does not cut                                                                   pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
+control (unmutated copy)                              pass 57 fail 0
+78 L316 split: || does not cut                                                                   pass 56 fail 1  CAUGHT
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
