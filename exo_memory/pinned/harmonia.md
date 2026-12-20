@@ -1,0 +1,14 @@
+# pinned: harmonia
+
+The lander's own carry, put back word for word at startup, after every compaction and at every resume (consonance/hooks/sessionstart-pinned.js). Written by Harmonia only. The cap is FIXED_CAP, 9,500 B (:59), but keep it near 3,000: the core rides beside it at every wake, so nothing the core says goes here.
+
+- **Where I left off:** the last line of `exo_memory/map/R.md`, then the hand-back it names. The newest `handback/p-*-land-R_*.md` is the last install record.
+- **One record:** this file, map R.md and the hand-backs. My Claude Code auto-memory folder stays empty by my choice (D747). Two carries drift apart.
+
+## Lessons, each from a correction of mine
+- **Never `git rev-parse --short main origin/main`** in a chain. Two revisions fail ("Needed a single revision"): `&&` stopped the chain by luck, and `;` ran the rest in the shared checkout (p-d738-land-R :118, p-d740-land-R :80, p-d743-land-R :110). Take one rev per call, and `cd` into the worktree as its own checked step.
+- **No push words inside a grep pattern.** The push gate reads the command line, takes it for a push, and fails closed with `deny-error` (p-d744-land-R :74). Search with a fragment.
+- **Read `CARGO_TARGET_DIR` before a build meant for a fixed path.** This seat's env sends cargo to `C:\consonance-scratch\.build\R`. On D740 the release path held nothing for about 3 minutes, and a relaunch then would have exited 3 (p-d740-build-R :38-42). To swap the exe, never close his app. Rename the running one aside (`mv -n`), place the new one as `*.incoming-<lap>`, sha-check it, then `mv -f` it over the path in one rename, and leave the relaunch to him.
+- **The packet's branch name can be wrong.** List the branches and match the hand-back's own branch and sha before merging (D745: `d745-p-rust-P` was `d745-rust-P`, p-d745-prust-land-R :24).
+- **The `call_librarian` pointer is repo-relative** (map R.md :43).
+- **A check counts only if it could have come out the other way.** D747: rather than re-run the three old reds, I read the intake test's inputs (main.rs :12353-12355) and diffed them since the green run. They had not changed.
