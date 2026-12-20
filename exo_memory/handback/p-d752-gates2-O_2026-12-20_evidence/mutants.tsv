@@ -1,0 +1,16 @@
+BASE consonance/hooks/delete-gate.test.js	exit 0; ℹ tests 27 ℹ fail 0
+BASE consonance/tools/touched-tests.test.js	exit 0; touched-tests-self: 35 passed, 0 failed 
+D1 no second reading	KILLED by 1: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+D2 second reading ignores backticks	KILLED by 1: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+D3 second reading ignores (	KILLED by 1: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+D4 second reading ignores )	KILLED by 1: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+D5 the cd carried across readings	KILLED by 1: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+D6 the quote-aware split back	KILLED by 3: a delete spelled inside a quoted argument (a search pattern) is refused, as before D752: the gate cannot tell a pattern from a script | RED (E, D752 review): a delete inside a -c string, after an apostrophe in text or a comment, or after a PowerShell path ending in \" is refused | RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+D7 no dedupe	KILLED by 1: a target named in both readings of a command (as written, and with ( ) and backticks as breaks) is checked once
+D8 a backtick alone gets no second reading	KILLED by 1: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+D9 breaks become spaces	KILLED by 1: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+T1 a self-read is ignored	KILLED by 2: RED (E, D752 review): a main.rs change inside a test module is not narrowed when a test reads main.rs as text, naming the line that reads it | RED (edge): a test that reads main.rs by its path ("src/main.rs") also keeps a main.rs test-module change from being narrowed
+T2 only the include_str! form counts	KILLED by 1: RED (edge): a test that reads main.rs by its path ("src/main.rs") also keeps a main.rs test-module change from being narrowed
+T3 a main.rs change is never narrowed	KILLED by 2: a main.rs change inside a test module adds that module's filter and is not the whole crate | a main.rs that no test reads as text stays narrowed: a test-module change gives no not-narrowed line
+T4 the line is not printed	KILLED by 2: RED (E, D752 review): a main.rs change inside a test module is not narrowed when a test reads main.rs as text, naming the line that reads it | RED (edge): a test that reads main.rs by its path ("src/main.rs") also keeps a main.rs test-module change from being narrowed
+T5 the line numbers are 0-based	KILLED by 2: RED (E, D752 review): a main.rs change inside a test module is not narrowed when a test reads main.rs as text, naming the line that reads it | RED (edge): a test that reads main.rs by its path ("src/main.rs") also keeps a main.rs test-module change from being narrowed

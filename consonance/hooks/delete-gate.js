@@ -70,25 +70,34 @@ function stripHeredocs(command) {
 /**
  * The command's segments in order, each with the directory it runs in (A's F1: the Bash tool resets its cwd every call, so `cd <dir> && rm -rf build` is how a
  * seat deletes, and `build` is the cd's, not the session's). A `cd` / `pushd` / `Set-Location` / `sl` / `chdir` moves the segments after it. Split on && || ; |
- * and newlines that stand OUTSIDE quotes, by push-gate.js's own splitOutsideQuotes (D752: split inside quotes, `grep -n "x; rm -rf build" notes.md` was read
- * as a delete of build and refused). A quote it cannot close is split everywhere, as before. Otherwise the same function as push-gate.js.
+ * and newlines, INSIDE quotes too: a quoted string may be a `bash -c` / `pwsh -c` script, and Bash, PowerShell and a `#` comment pair quotes differently, so
+ * the gate does not read quotes (D752 gates2: a quote-aware split let through deletes this one refused; a grep whose pattern spells a delete is refused).
+ * Then the command is read a SECOND time with ( ) and backticks as breaks too, so a delete inside $( ) or `…` is a segment of its own; each reading starts
+ * from the session's cwd. More segments, never fewer: the first reading is the split as it always was.
  */
 function segments(command, cwd) {
-  const out = []; let dir = path.resolve(cwd || process.cwd());
-  for (const seg of splitOutsideQuotes(stripHeredocs(command))) {
-    const w = words(seg.trim()); if (!w.length) continue;
-    const lead = w[0].toLowerCase();
-    if (['cd', 'pushd', 'set-location', 'sl', 'chdir'].includes(lead)) {
-      let arg = null;
-      for (let i = 1; i < w.length; i++) { if (/^-(?:path|literalpath|lp)$/i.test(w[i])) { arg = w[i + 1]; break; } if (!w[i].startsWith('-')) { arg = w[i]; break; } }
-      if (arg === null) dir = os.homedir(); else if (arg !== '-') dir = path.resolve(dir, toPath(arg));
-      continue;
+  const out = [], text = stripHeredocs(command), readings = [text];
+  if (/[`()]/.test(text)) readings.push(text.replace(/[`()]/g, '\n'));
+  for (const reading of readings) {
+    let dir = path.resolve(cwd || process.cwd());
+    for (const seg of reading.split(/&&|\|\||[;|\n]/)) {
+      const w = words(seg.trim()); if (!w.length) continue;
+      const lead = w[0].toLowerCase();
+      if (['cd', 'pushd', 'set-location', 'sl', 'chdir'].includes(lead)) {
+        let arg = null;
+        for (let i = 1; i < w.length; i++) { if (/^-(?:path|literalpath|lp)$/i.test(w[i])) { arg = w[i + 1]; break; } if (!w[i].startsWith('-')) { arg = w[i]; break; } }
+        if (arg === null) dir = os.homedir(); else if (arg !== '-') dir = path.resolve(dir, toPath(arg));
+        continue;
+      }
+      out.push({ words: w, dir });
     }
-    out.push({ words: w, dir });
   }
   return out;
 }
-/** The trees a command deletes recursively: [{ how, target, base }]. `base` is the directory a relative target is read from: the segment's cd, then `git -C`. */
+/**
+ * The trees a command deletes recursively: [{ how, target, base }]. `base` is the directory a relative target is read from: the segment's cd, then `git -C`.
+ * A target both readings of segments() find is listed once.
+ */
 function deleteTargets(command, cwd) {
   const out = [];
   for (const s of segments(command, cwd)) {
@@ -120,7 +129,8 @@ function deleteTargets(command, cwd) {
       }
     }
   }
-  return out;
+  const seen = new Set();
+  return out.filter((t) => { const k = `${t.how}\0${t.target}\0${t.base}`; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 /**
  * The paths a target names (A's F2: `rm -rf logs/*.log` was refused for an unrelated junction elsewhere in logs/). A wildcard in the LAST part is matched against
@@ -186,12 +196,6 @@ function nativePath(p) {
  */
 const expandEnv = (p) => String(p).replace(/\$env:([A-Za-z_][A-Za-z0-9_]*)|\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)/gi, (m, a, b, c) => { const k = a || b || c, v = process.env[k] !== undefined ? process.env[k] : process.env[Object.keys(process.env).find((x) => x.toLowerCase() === k.toLowerCase())]; return v !== undefined ? v : m; });
 
-/**
- * push-gate.js's quote-aware split, one function and not a copy (D752). Required on use, inside main's try, never at load: a push-gate.js missing or too old to
- * export it is then this gate's own error (recorded, the gate fails open, as on any error of its own), not a crash at load that a -FailClosed install would turn
- * into a refusal of every command. Install the two together.
- */
-function splitOutsideQuotes(text) { return require('./push-gate.js').splitOutsideQuotes(text); }
 /** L363 C: scratch.js's holdOf, or null when it is not beside this hook (then no hold is checked, and that is recorded). */
 function holdCheckFn() { try { return require('../tools/scratch.js').holdOf; } catch (_) { return null; } }
 /** opts.holdCap: the hold walk's entry limit (default WALK_MAX); a test passes a small one to reach the limit. */

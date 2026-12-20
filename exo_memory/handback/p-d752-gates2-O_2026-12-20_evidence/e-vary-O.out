@@ -1,0 +1,8 @@
+$ node e-vary.cjs <ff275775e hooks> <d752-gates2-O hooks>
+         base=DENY  installed=DENY  control: bare rm -r | "rm -r wt2" [Bash]
+         base=DENY  installed=DENY  control: bare Remove-Item | "Remove-Item wt2 -Recurse -Force" [PowerShell]
+         base=DENY  installed=DENY  bash -lc single quotes, rm -r | "bash -lc 'ls; rm -r wt2'" [Bash]
+         base=DENY  installed=DENY  one apostrophe before, one after (bash) | "echo it's\nrm -r wt2\necho that's" [Bash]
+         base=DENY  installed=DENY  pwsh -c, Remove-Item -Force | "pwsh -c \"Get-Location; Remove-Item wt2 -Recurse -Force\"" [PowerShell]
+         base=DENY  installed=DENY  pwsh dq ending \ then delete | "Resolve-Path \"D:\\x\\\"; Remove-Item wt2 -Recurse; \"y\\\"" [PowerShell]
+keep intact: [33mtrue[39m

@@ -89,14 +89,43 @@ test('pass (A F3): a heredoc BODY is text being written, not a command', () => {
   assert.equal(runHook(cmd(`@'\nRemove-Item -Recurse "${t.wt}"\n'@ | Set-Content clean.ps1`, t.root, 'PowerShell'), data).out, '', 'PowerShell here-string');
   assert.equal(runHook(cmd(`cat > a <<'EOF'\nx\nEOF\nrm -rf "${t.wt}"`, t.root), data).deny, true, 'a delete AFTER the heredoc is still a command');
 });
-test('RED: a delete spelled inside a quoted argument (a search pattern) is text, not a command, and is allowed silently', () => {
+// D752 gates2 (E's review): the gate does not trust quotes. A quoted string can be a search pattern or a `bash -c` / `pwsh -c` script, and PowerShell, Bash
+// and a `#` comment pair quotes differently; reading quotes let real deletes through that the quote-blind split refused. So a delete spelled inside quotes is
+// refused, as it was before D752: the cost is a grep whose pattern spells a delete of a tree holding a junction.
+test('a delete spelled inside a quoted argument (a search pattern) is refused, as before D752: the gate cannot tell a pattern from a script', () => {
   const t = tree(), data = tmp('dgd-');
   for (const [c, tool] of [['grep -n "x; rm -rf worktree" notes.md', 'Bash'], ['grep -n "Remove\\|rm -rf worktree" notes.md', 'Bash'], ["grep -n 'a && rm -r worktree' notes.md", 'Bash'], ['grep "a\\" ; rm -rf worktree ; \\"" notes.md', 'Bash'],
     ["Select-String -Path notes.md -Pattern 'x; Remove-Item -Recurse worktree'", 'PowerShell'], ['Select-String -Path notes.md -Pattern "a`" ; Remove-Item -Recurse worktree ; `""', 'PowerShell']]) {
     const r = runHook(cmd(c, t.root, tool), data);
-    assert.equal(r.deny, false, `${c}\n${r.reason}`); assert.equal(r.out, '', c);
+    assert.equal(r.deny, true, `${c}\n${r.out}`);
   }
-  assert.equal(fs.existsSync(path.join(data, G.LEDGER)) && /"decision":"deny"/.test(fs.readFileSync(path.join(data, G.LEDGER), 'utf8')), false, 'no refusal recorded');
+});
+test('RED (E, D752 review): a delete inside a -c string, after an apostrophe in text or a comment, or after a PowerShell path ending in \\" is refused', () => {
+  const t = tree(), data = tmp('dgd-');
+  for (const [c, tool] of [
+    ['bash -c "cd .; rm -rf worktree"', 'Bash'], ["sh -c 'true && rm -rf worktree'", 'Bash'], ["bash -lc 'ls; rm -r worktree'", 'Bash'],
+    ["echo start # don't\nrm -rf worktree\necho end # it's done", 'Bash'], ["echo it's\nrm -r worktree\necho that's", 'Bash'],
+    ['Get-ChildItem "C:\\Temp\\"; Remove-Item -Recurse worktree; Test-Path "C:\\Users\\"', 'PowerShell'], ['Resolve-Path "D:\\x\\"; Remove-Item worktree -Recurse; "y\\"', 'PowerShell'],
+    ["Write-Output a # don't\nRemove-Item -Recurse worktree\nWrite-Output b # it's done", 'PowerShell'],
+    ['powershell -Command "Get-Date; Remove-Item -Recurse worktree"', 'PowerShell'], ['pwsh -c "Get-Location; Remove-Item worktree -Recurse -Force"', 'PowerShell']]) {
+    const r = runHook(cmd(c, t.root, tool), data);
+    assert.equal(r.deny, true, `${c}\n${r.out}`); assert.ok(r.reason.includes(t.link), `names the junction: ${r.reason}`);
+  }
+  assert.equal(fs.readFileSync(path.join(t.precious, 'keep.txt'), 'utf8'), 'irreplaceable', 'the hook deletes nothing');
+});
+test('RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it', () => {
+  const t = tree(), data = tmp('dgd-');
+  for (const [c, tool] of [['echo "$(true; rm -rf worktree)"', 'Bash'], ['echo "`true; rm -rf worktree`"', 'Bash'], ['echo "$(rm -rf worktree)"', 'Bash'], ['x=`rm -rf worktree`', 'Bash'],
+    ['Write-Output "$(Remove-Item -Recurse worktree)"', 'PowerShell'], ['cd precious && echo "$(rm -rf ../worktree)"', 'Bash']]) {
+    const r = runHook(cmd(c, t.root, tool), data);
+    assert.equal(r.deny, true, `${c}\n${r.out}`); assert.ok(r.reason.includes(t.link), `names the junction: ${r.reason}`);
+  }
+});
+test('a target named in both readings of a command (as written, and with ( ) and backticks as breaks) is checked once', () => {
+  const t = tree({ link: false });
+  const d = G.decide('echo "(x)" && rm -rf worktree', t.root);
+  assert.equal(d.decision, 'allow');
+  assert.equal(d.checked.length, 1, JSON.stringify(d.checked));
 });
 test('RED (edge): a real delete AFTER a quoted segment holding ; | or && is still refused', () => {
   const t = tree(), data = tmp('dgd-');

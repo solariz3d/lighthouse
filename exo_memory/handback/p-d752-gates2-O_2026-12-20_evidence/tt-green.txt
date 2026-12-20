@@ -1,0 +1,37 @@
+  ok   a change to a tool selects the test that reads it, and not the others
+  ok   a test that names a different file with a similar name is not selected
+  ok   a test that reads the changed file through another module is selected, and says through which
+  ok   a module that only mentions a changed file, without requiring it, does not carry the change to its test
+  ok   a test that reads a changed non-JS file by name is selected
+  ok   a test that only cites a changed file in a comment is not selected
+  ok   a changed test file selects itself
+  ok   a test under a *_evidence directory is never selected
+  ok   a changed file under a *_evidence directory is a record and selects nothing
+  ok   a changed file no test reads is named as unread beside the tests that were selected
+  ok   a changed tool whose test also changed is read, not listed as unread
+  ok   a changed file a test reads only by name is not listed as unread
+  ok   two changed modules one test requires are both read
+  ok   a change that no test reads selects nothing and does not exit 0
+  ok   an empty diff selects nothing and does not exit 0
+  ok   a deleted file still selects the tests that name it
+  ok   a deleted test file is reported, not run
+  ok   a base that is not a commit fails loudly with exit 2
+  ok   no --base is a usage error, exit 2
+  ok   a changed Rust module gives a cargo filter for it and for the modules that name its file
+  ok   the probe bins and integration tests that read a changed Rust file run together in one unfiltered command
+  ok   a changed main.rs is reported as the whole crate, not narrowed
+  ok   a main.rs test module that names a changed file in a string literal adds its own filter, and only its own
+  ok   a main.rs change inside a test module adds that module's filter and is not the whole crate
+  ok   a main.rs line deleted inside a test module adds that module's filter
+  ok   a main.rs line deleted just after a test module closes is outside it: the whole crate
+  ok   a main.rs change outside every test module stays the whole crate, beside the filter of a test module also changed
+  ok   a main.rs hunk that runs from inside a test module past its end adds the module and is the whole crate too
+  ok   a changed file main.rs names outside a test module is said to be not narrowed, with the line
+  ok   RED (E, D752 review): a main.rs change inside a test module is not narrowed when a test reads main.rs as text, naming the line that reads it
+  ok   RED (edge): a test that reads main.rs by its path ("src/main.rs") also keeps a main.rs test-module change from being narrowed
+  ok   a main.rs that no test reads as text stays narrowed: a test-module change gives no not-narrowed line
+  ok   a Rust-only change is not "checked nothing": the cargo filter is its check
+  ok   a run executes exactly the selected tests through js-suite and exits 0 when they are green
+  ok   a run whose selected test is red exits 1
+
+touched-tests-self: 35 passed, 0 failed
