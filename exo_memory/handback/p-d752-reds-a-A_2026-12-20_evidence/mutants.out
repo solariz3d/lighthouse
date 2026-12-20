@@ -1,0 +1,28 @@
+== M1: drop the harmonia row from STAYS_PRIVATE (gen-consumer.js)
+  diff: 0	1	consonance/tools/gen-consumer.js
+  gen-consumer L038 column row exit=1
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+  fixture-scope exit=1
+ℹ pass 6
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: the generator refused: "1 exo_memory/ entr(ies) are in neither column" — leaks in []
+== M2: drop the re-frozen note from ch4_corpus.files (carrier-drift.registry.json)
+  diff: 0	1	consonance/tools/carrier-drift.registry.json
+  carrier-drift CH-4 row exit=1
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+  +   'exo_memory/research/claude_code_best_practices_2026-12-19.md',
+== V: a guard put into a TEMPORARY copy of log-trim.js (out of this node's allow; never committed)
+  diff: 1	0	consonance/hooks/log-trim.js
+  dream-gate with the guard exit=0
+dream-gate: 99 passed, 0 failed
+== M3: with that guard in place, drop log-trim's ENTRY row (dream-gate.test.js)
+  diff: 0	1	consonance/hooks/dream-gate.test.js
+  dream-gate, guard in, row dropped exit=1
+FAIL  log-trim.js: the guard precedes the entry point
+dream-gate: 98 passed, 1 failed
+  FAIL  log-trim.js: the guard precedes the entry point — no entry marker registered for log-trim.js — add one rather than skipping
+== tree after: 0 changed (must be 0); HEAD d8a76cf7c
