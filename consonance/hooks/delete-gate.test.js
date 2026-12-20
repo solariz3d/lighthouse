@@ -89,6 +89,27 @@ test('pass (A F3): a heredoc BODY is text being written, not a command', () => {
   assert.equal(runHook(cmd(`@'\nRemove-Item -Recurse "${t.wt}"\n'@ | Set-Content clean.ps1`, t.root, 'PowerShell'), data).out, '', 'PowerShell here-string');
   assert.equal(runHook(cmd(`cat > a <<'EOF'\nx\nEOF\nrm -rf "${t.wt}"`, t.root), data).deny, true, 'a delete AFTER the heredoc is still a command');
 });
+test('RED: a delete spelled inside a quoted argument (a search pattern) is text, not a command, and is allowed silently', () => {
+  const t = tree(), data = tmp('dgd-');
+  for (const [c, tool] of [['grep -n "x; rm -rf worktree" notes.md', 'Bash'], ['grep -n "Remove\\|rm -rf worktree" notes.md', 'Bash'], ["grep -n 'a && rm -r worktree' notes.md", 'Bash'], ['grep "a\\" ; rm -rf worktree ; \\"" notes.md', 'Bash'],
+    ["Select-String -Path notes.md -Pattern 'x; Remove-Item -Recurse worktree'", 'PowerShell'], ['Select-String -Path notes.md -Pattern "a`" ; Remove-Item -Recurse worktree ; `""', 'PowerShell']]) {
+    const r = runHook(cmd(c, t.root, tool), data);
+    assert.equal(r.deny, false, `${c}\n${r.reason}`); assert.equal(r.out, '', c);
+  }
+  assert.equal(fs.existsSync(path.join(data, G.LEDGER)) && /"decision":"deny"/.test(fs.readFileSync(path.join(data, G.LEDGER), 'utf8')), false, 'no refusal recorded');
+});
+test('RED (edge): a real delete AFTER a quoted segment holding ; | or && is still refused', () => {
+  const t = tree(), data = tmp('dgd-');
+  for (const [c, tool] of [['grep -n "a; b|c && d" notes.md && rm -rf worktree', 'Bash'], ["echo 'x; y' | rm -r worktree", 'Bash'], ['grep "a\\" ; b" notes.md; rm -rf worktree', 'Bash'], ["echo \\' ; rm -rf worktree ; echo \\'", 'Bash'],
+    ["Select-String -Pattern 'a; b' notes.md; Remove-Item -Recurse worktree", 'PowerShell']]) {
+    const r = runHook(cmd(c, t.root, tool), data);
+    assert.equal(r.deny, true, `${c}\n${r.out}`); assert.ok(r.reason.includes(t.link), `names the junction: ${r.reason}`);
+  }
+});
+test('fails CLOSED on a quote it cannot close: the command is split everywhere, as before, so a delete after the open quote is still refused', () => {
+  const t = tree(), data = tmp('dgd-');
+  assert.equal(runHook(cmd('echo "unterminated; rm -rf worktree', t.root), data).deny, true);
+});
 test('RED: the target itself being a junction is refused (a recursive delete of the link can empty what it points to)', () => {
   const t = tree(), data = tmp('dgd-');
   assert.equal(runHook(cmd(`Remove-Item -Recurse "${t.link}"`, t.root, 'PowerShell'), data).deny, true);
