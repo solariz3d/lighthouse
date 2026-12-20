@@ -52,7 +52,8 @@
 // holder stopped ALONE (its pid only) takes its direct children with it, and a node child takes its own. OPEN: that job lets a child's own children leave it, so
 // the work a holder starts through cmd /c, powershell or bash (a .cmd given to --run, `-- bash -c ...`) outlives a holder stopped alone. Its parent id names
 // the dead shell, not the holder, so no witness here can link it to the lock, and the lock is taken while that work runs. Stop a run by its whole tree
-// (taskkill /T /PID, as TaskStop does), never its pid alone. Closing it means the holder recording the pid it starts (runCli spawns synchronously today).
+// (taskkill /T /PID, as TaskStop does), never its pid alone. CLOSED for --run by D745: the holder records the pid it starts, and a gone holder's lock is
+// held while that work runs (THE WORK A HOLDER STARTED, below). Still open: a hold() taken from node, which starts its own work and records none.
 //
 // NESTED RUNS ARE THE SAME RUN. The holder exports its token as CONSONANCE_HEAVY_RUN_TOKEN, which every child inherits;
 // a runner whose environment carries the token of the current lock does not wait (it would wait on its own parent
@@ -324,6 +325,50 @@ function processIdentity(pid, run = spawnSync, platform = process.platform) {
   const start = Date.parse(out.slice(i + 1));
   return { image: out.slice(0, i), start: Number.isFinite(start) ? start : null };
 }
+// D745 (O), THE WORK A HOLDER STARTED (closes D729's OPEN above). --run records in its own lock the pid it starts (`child`) and when it began
+// (`child_started`). When the holder reads gone (dead, or its pid reused), the lock is still HELD while that child, or a process whose parent id
+// is the child's and which was created after the work began, is running: that is a grandchild the job let leave (cmd /c, powershell, bash).
+// FAILS CLOSED: a record that is not a pid and a time, or a process list that cannot be read, holds the lock; the waiter's 30-minute give-up
+// names it. A lock with no `child` (hold() from node, a lock from before D745) is judged as before. NOT SEEN: a great-grandchild whose own
+// parent (the grandchild) has exited too; off Windows, anything but the child itself; work started in the instant between the spawn and the
+// record. A pid Windows has reused for a stranger after the work began reads as the work: the safe side, a wait.
+const WORK_SLACK_MS = 2000;   // the OS's creation stamp and node's clock, read a moment apart
+/** The processes still running of the work lock `h` records: [{ pid, name }] ([] = none, or none recorded), or null when it cannot be told. */
+function startedWork(h, run = spawnSync, platform = process.platform) {
+  if (!h || !Object.prototype.hasOwnProperty.call(h, 'child')) return [];
+  const pid = h.child, since = Date.parse(h.child_started);
+  if (!Number.isInteger(pid) || pid <= 0 || !Number.isFinite(since)) return null;   // the pid is interpolated into PowerShell: only an integer reaches it
+  if (platform !== 'win32') return pidAlive(pid) ? [{ pid, name: null }] : [];
+  let r; try {
+    r = run('powershell', ['-NoProfile', '-NonInteractive', '-Command',
+      `Get-CimInstance Win32_Process -Filter "ProcessId=${pid} OR ParentProcessId=${pid}" -ErrorAction Stop | ForEach-Object { '{0}|{1}|{2}|{3}' -f $_.ProcessId, $_.ParentProcessId, $_.Name, $(if ($_.CreationDate) { $_.CreationDate.ToUniversalTime().ToString('o') } else { '' }) }`],
+    { encoding: 'utf8', timeout: 20000, windowsHide: true });
+  } catch (_) { return null; }
+  if (!r || r.error || r.status !== 0 || typeof r.stdout !== 'string') return null;
+  const out = [];
+  for (const line of r.stdout.split(/\r?\n/)) {
+    const [p, , name, created] = line.trim().split('|');
+    if (!p) continue;
+    const t = Date.parse(created);
+    if (Number.isFinite(t) && t < since - WORK_SLACK_MS) continue;   // created before the work began: a stranger carrying a reused pid as its parent id
+    out.push({ pid: Number(p), name: name || null });
+  }
+  return out;
+}
+const workText = (w) => (w === null ? 'whether the work it started still runs cannot be read' : `the work it started runs on: ${w.slice(0, 4).map((p) => `pid ${p.pid}${p.name ? ` (${p.name})` : ''}`).join(', ')}`);
+/** D745: after the holder is judged gone, its lock is held while the work it started runs, or when that cannot be told. */
+const workHolds = (w) => w === null || w.length > 0;
+/** D745: --run writes the pid it started into its own lock (atomically, only while the lock is still its own). False when it could not. */
+function recordStarted(lock, pid, started, sleep = sleepSync) {
+  if (!lock || lock.reentrant || !Number.isInteger(pid)) return false;
+  const tmp = `${lock.file}.child-${process.pid}`;
+  for (let i = 0; i < 3; i++) {
+    const cur = readLock(lock.file);
+    if (!cur || cur.unreadable || cur.token !== lock.holder.token) return false;
+    try { fs.writeFileSync(tmp, JSON.stringify({ ...cur, child: pid, child_started: started })); fs.renameSync(tmp, lock.file); return true; } catch (_) { try { fs.unlinkSync(tmp); } catch (__) { /* not written */ } sleep(50); }   // a reader holding the file open: try again
+  }
+  return false;
+}
 const hasIdentity = (h) => Boolean(h && (h.image || h.holder_start));
 /** Is the process `id` (from processIdentity) the one that took lock `h`? Unknown (null) counts as the same. */
 function sameHolder(h, id) {
@@ -426,7 +471,7 @@ function reportIdle(h, info, { log, dataDir, env = process.env, spawnFn = requir
 function acquire({
   cmd, dataDir, env = process.env, slots, tree, onClaim, beforeClaim, beforeTake,
   maxWaitMs = Number(process.env.CONSONANCE_HEAVY_WAIT_MS) || MAX_WAIT_MS, pollMs = POLL_MS,
-  alive = pidAlive, confirmGone = pidGone, identify = processIdentity, log = (s) => process.stderr.write(s + '\n'), now = () => Date.now(), sleep = sleepSync,
+  alive = pidAlive, confirmGone = pidGone, identify = processIdentity, workLeft = startedWork, log = (s) => process.stderr.write(s + '\n'), now = () => Date.now(), sleep = sleepSync,
   writes, diskFree = freeBytes, diskTotal = janitorTotal, heavy, exclusive = false, holdMaxMs = HOLD_MAX_MS, holdOnly = false, pauseMs, timing = false,
   idleSample = idleSampleTree, idleReport, idleWindowMs = IDLE_WINDOW_MS, idleCpuS = IDLE_CPU_S,
 } = {}) {
@@ -481,6 +526,7 @@ function acquire({
   let tookOver = null;
   const disagreed = new Set();   // tokens whose liveness disagreement has been said once
   const probes = new Map();      // L124: token -> { at, id }, the last identity asked of the OS for that holder
+  const works = new Map(), workSaid = new Set();   // D745: token -> { at, w }, the last look at a gone holder's started work; tokens said once
   const self = selfIdentity();
   // Does a lock held by `h` forbid me to run? Always with ONE slot (today's machine-wide lock); else when it is in my tree, or records none (a lock from before D286: unknown is the safe side).
   const blocks = (h) => n === 1 || !h.tree || h.tree === myTree;
@@ -512,6 +558,15 @@ function acquire({
               log(`heavy-run: ${describe(h)} reads not-running to process.kill(pid, 0) but ${second === false ? 'RUNNING to tasklist' : 'tasklist could not confirm it'}; the lock is ${age === null ? 'of unknown age' : mins(age) + ' old'}, younger than ${mins(YOUNG_MS)}, so it is NOT taken over: waiting`);
             }
           }
+        }
+      }
+      if (stale && Object.prototype.hasOwnProperty.call(h, 'child')) {   // D745: the holder is gone; is the work it started? (see THE WORK A HOLDER STARTED)
+        const p = works.get(h.token);
+        if (!p || now() - p.at >= IDENTITY_RECHECK_MS) works.set(h.token, { at: now(), w: workLeft(h) });
+        const w = works.get(h.token).w;
+        if (workHolds(w)) {
+          stale = false;
+          if (!workSaid.has(h.token)) { workSaid.add(h.token); log(`heavy-run: ${describe(h)} is not running, but ${workText(w)}; the lock is NOT taken over: waiting`); }
         }
       }
     }
@@ -708,12 +763,20 @@ function hold(opts = {}) {
  *  dead, a young lock's second witness, a reused pid, an unreadable file's grace, a hold past the maximum, the caller's own hold), but moves, writes and
  *  posts nothing, and takes no slot. `free` means a runner would find the slot free or take it over. The rows that pin it to acquire() are "STATUS agrees
  *  with --run" in heavy-run.test.js. */
-function status({ dataDir, env = process.env, slots, alive = pidAlive, confirmGone = pidGone, identify = processIdentity, now = () => Date.now(), holdMaxMs = HOLD_MAX_MS } = {}) {
+function status({ dataDir, env = process.env, slots, alive = pidAlive, confirmGone = pidGone, identify = processIdentity, workLeft = startedWork, now = () => Date.now(), holdMaxMs = HOLD_MAX_MS } = {}) {
   const dir = dataDir === undefined ? (manifestDataDir() || appDefaultDataDir()) : dataDir;
   if (!dir) throw Object.assign(new Error('heavy-run: no data dir (CONSONANCE_DATA unset and ~/.consonance.json has no data_dir)'), { code: 'HEAVY_RUN_NO_DATA' });
   const n = slotCount(slots !== undefined ? slots : profile({ env: process.env }).values.slots);
   // One file, judged: 'held' (a live holder), 'free' (absent, or a runner would take it over: stale, with the reason), 'writing' (unreadable and young).
   const judge = (file, h) => {
+    const v = judgeHolder(file, h);
+    if (v.state === 'free' && (v.stale === 'dead' || v.stale === 'pid_reused') && Object.prototype.hasOwnProperty.call(h, 'child')) {   // D745, as takeIfStale
+      const w = workLeft(h);
+      if (workHolds(w)) return { state: 'held', note: `the holder is not running, but ${workText(w)}` };
+    }
+    return v;
+  };
+  const judgeHolder = (file, h) => {
     if (h === null) return { state: 'free' };
     if (h.unreadable) {
       let age;
@@ -775,7 +838,7 @@ function statusReport(s) {
   return { text: lines.join('\n') + '\n', code: why.length ? 1 : 0 };
 }
 
-module.exports = { describeHolder: describe, status, statusReport, gamesIn, readProcesses, holdLimitMs, PAUSE_MAX_MS, runCli,IDLE_WINDOW_MS, IDLE_CPU_S, IDLE_CHECK_MS, idleSampleTree, seatMountUrl, postBoardVia, reportIdle, HOLD_NAME, HOLD_MAX_MS, runCli, acquire, hold, cpuMask, spreadMask, coreMasks, applyCap, profile, pidAlive, pidGone, processIdentity, sameHolder, START_TOLERANCE_MS, IDENTITY_RECHECK_MS, slotCount, slotFile, resolveTree, checkDisk, writePaths, freeBytes, LOCK_NAME, TOKEN_ENV, MAX_WAIT_MS, YOUNG_MS, DEFAULT_SLOTS, MAX_SLOTS, NON_GIT_TREE, DISK_WARN_BYTES, DISK_REFUSE_BYTES };
+module.exports = { startedWork, recordStarted, describeHolder: describe, status, statusReport, gamesIn, readProcesses, holdLimitMs, PAUSE_MAX_MS, runCli,IDLE_WINDOW_MS, IDLE_CPU_S, IDLE_CHECK_MS, idleSampleTree, seatMountUrl, postBoardVia, reportIdle, HOLD_NAME, HOLD_MAX_MS, runCli, acquire, hold, cpuMask, spreadMask, coreMasks, applyCap, profile, pidAlive, pidGone, processIdentity, sameHolder, START_TOLERANCE_MS, IDENTITY_RECHECK_MS, slotCount, slotFile, resolveTree, checkDisk, writePaths, freeBytes, LOCK_NAME, TOKEN_ENV, MAX_WAIT_MS, YOUNG_MS, DEFAULT_SLOTS, MAX_SLOTS, NON_GIT_TREE, DISK_WARN_BYTES, DISK_REFUSE_BYTES };
 
 // D663: `node heavy-run.js --run [--exclusive] --cmd "<what>" -- <program> [args...]` runs one program under the lock (and the hold, with --exclusive) and exits
 // with its code. For a run that is not node (a Blender bake, a game run over 10 s, a timing session's own binary): GATES.md, "The heavy-run lock".
@@ -805,7 +868,7 @@ const RUN_USAGE = 'heavy-run: usage: node heavy-run.js --run [--exclusive] [--ti
   + '  A .cmd or .bat is started by heavy-run itself, from an argument list: never compose `start ... cmd /c ...` by hand.\n'
   + '  --priority is set before anything starts, so all the run starts inherits it.\n'
   + '  From Git Bash, an argument that begins with a slash is rewritten into a path before node sees it: pass a script\'s own switches as words or with a dash.\n';
-function runCli(argv, { spawn = spawnSync, setPriority = (p) => require('os').setPriority(0, p) } = {}) {
+function runCli(argv, { spawn = require('child_process').spawn, setPriority = (p) => require('os').setPriority(0, p) } = {}) {
   const dd = argv.indexOf('--');
   const flags = dd < 0 ? argv : argv.slice(0, dd), prog = dd < 0 ? [] : argv.slice(dd + 1);
   const ci = flags.indexOf('--cmd');
@@ -840,10 +903,18 @@ function runCli(argv, { spawn = spawnSync, setPriority = (p) => require('os').se
     try { setPriority(require('os').constants.priority[PRIORITIES[prio]]); }
     catch (e) { process.stderr.write(`heavy-run: --priority ${prio} could not be set (${e.message}). Not running.\n`); return 2; }
   }
-  hold({ cmd, exclusive: flags.includes('--exclusive'), timing: flags.includes('--timing') });
-  const r = spawn(program, args, opts);
-  if (r.error) { process.stderr.write(`heavy-run: could not start ${prog[0]}: ${r.error.message}\n`); return 2; }
-  return r.status === null ? 1 : r.status;
+  const lock = hold({ cmd, exclusive: flags.includes('--exclusive'), timing: flags.includes('--timing') });
+  // D745: started without waiting on it (it was spawnSync), so the pid it starts goes into the lock while it runs (see THE WORK A HOLDER STARTED).
+  return new Promise((resolve) => {
+    let settled = false;
+    const end = (code) => { if (!settled) { settled = true; resolve(code); } };
+    const started = new Date().toISOString();
+    let cp;
+    try { cp = spawn(program, args, opts); } catch (e) { process.stderr.write(`heavy-run: could not start ${prog[0]}: ${e.message}\n`); return end(2); }
+    cp.on('error', (e) => { process.stderr.write(`heavy-run: could not start ${prog[0]}: ${e.message}\n`); end(2); });
+    cp.on('exit', (code) => end(code === null ? 1 : code));
+    if (Number.isInteger(cp.pid) && !lock.reentrant && !recordStarted(lock, cp.pid, started)) process.stderr.write(`heavy-run: note: the pid this run started (${cp.pid}) could not be written into its lock; if this holder is stopped alone, work it started is not seen by the lock.\n`);
+  });
 }
 
 // D675 (P): A PAUSE HELD AS THE EXCLUSIVE HOLD. On 11-14 the chair paused the panes by message at 13:22; one message sat queued across a
@@ -963,7 +1034,7 @@ function waitGameCli(argv, { env = process.env, now = () => Date.now(), sleep = 
 }
 
 if (require.main === module && process.argv[2] === '--run') {
-  process.exitCode = runCli(process.argv.slice(3));
+  Promise.resolve(runCli(process.argv.slice(3))).then((code) => { process.exitCode = code; });
 }
 
 // D675: `node consonance/tools/heavy-run.js --status` — who holds each slot and the exclusive hold, read only; exits 1 while a hold stands, 2 when it cannot read.

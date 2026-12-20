@@ -98,10 +98,32 @@ function stripHeredocs(command) {
   }
   return out.join('\n');
 }
+/**
+ * The command split at && || ; | and newlines that stand OUTSIDE quotes (D745: `grep -n "Push\|git push" x.md` was split inside its pattern and read as a
+ * push to a remote named x.md, refused on a scan of the whole history). Outside quotes `\` and the PowerShell backtick escape a quote or a backslash; inside
+ * "..." they escape the next character; '...' has no escapes (its doubled '' closes and reopens, the same split). FAILS CLOSED: a quote the reading cannot
+ * close is read as before, split everywhere, so a misread quote can only make the gate see more pushes, never fewer.
+ */
+function splitOutsideQuotes(text) {
+  const out = []; let cur = '', q = null;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q === "'") { cur += c; if (c === "'") q = null; continue; }
+    if (q === '"') { cur += c; if ((c === '\\' || c === '`') && i + 1 < text.length) cur += text[++i]; else if (c === '"') q = null; continue; }
+    if ((c === '\\' || c === '`') && /["'\\]/.test(text[i + 1] || '')) { cur += c + text[++i]; continue; }
+    if (c === '"' || c === "'") { q = c; cur += c; continue; }
+    const sep = /^(?:&&|\|\||[;|\n])/.exec(text.slice(i, i + 2));
+    if (sep) { out.push(cur); cur = ''; i += sep[0].length - 1; continue; }
+    cur += c;
+  }
+  if (q) return text.split(/&&|\|\||[;|\n]/);
+  out.push(cur);
+  return out;
+}
 /** The command's segments in order, each with the directory it runs in: a `cd` / `pushd` / `Set-Location` / `sl` / `chdir` moves the ones after it. */
 function segments(command, cwd) {
   const out = []; let dir = path.resolve(cwd || process.cwd());
-  for (const seg of stripHeredocs(command).split(/&&|\|\||[;|\n]/)) {
+  for (const seg of splitOutsideQuotes(stripHeredocs(command))) {
     const w = words(seg.trim()); if (!w.length) continue;
     const lead = w[0].toLowerCase();
     if (['cd', 'pushd', 'set-location', 'sl', 'chdir'].includes(lead)) {

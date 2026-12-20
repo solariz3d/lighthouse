@@ -1327,6 +1327,82 @@ agree('a dead YOUNG holder that tasklist still sees running is held', L(), { age
 agree('a dead YOUNG holder the second method cannot judge is held', L(), { ageMs: 60000, fns: { alive: () => false, confirmGone: () => null }, want: 'held' });
 agree('a dead YOUNG holder both methods call gone reads free', L(), { ageMs: 60000, fns: { alive: () => false, confirmGone: () => true }, want: 'free' });
 agree('a live pid now running another program (reused) reads free', L({ image: 'node.exe', holder_start: '2026-11-14T03:59:00.000Z' }), { ageMs: 60000, fns: { alive: () => true, identify: () => ({ image: 'chrome.exe', start: Date.parse('2026-11-14T04:00:30Z') }) }, want: 'free' });
+// D745 (O), map item 1: the work a holder started outlives a holder stopped alone (D729's OPEN). The holder records the pid it starts; a gone holder
+// whose started work still runs holds the lock, and a record or a process list that cannot be read holds it too (fail closed).
+const LC = (o) => L({ child: 4300, child_started: '2026-11-14T04:00:01.000Z', ...o });
+const gone = { alive: () => false, confirmGone: () => true };
+agree('a gone holder whose started work runs on is held', LC(), { ageMs: 60000, fns: { ...gone, workLeft: () => [{ pid: 4301, name: 'node.exe' }] }, want: 'held' });
+agree('a gone OLD holder whose started work runs on is held', LC(), { ageMs: H.YOUNG_MS + 60000, fns: { ...gone, workLeft: () => [{ pid: 4301, name: 'node.exe' }] }, want: 'held' });
+agree('a gone holder whose started work cannot be read is held', LC(), { ageMs: 60000, fns: { ...gone, workLeft: () => null }, want: 'held' });
+agree('a gone holder whose started work has ended reads free', LC(), { ageMs: 60000, fns: { ...gone, workLeft: () => [] }, want: 'free' });
+agree('a reused holder pid whose started work runs on is held', LC({ image: 'node.exe', holder_start: '2026-11-14T03:59:00.000Z' }), { ageMs: 60000, fns: { alive: () => true, identify: () => ({ image: 'chrome.exe', start: Date.parse('2026-11-14T04:00:30Z') }), workLeft: () => [{ pid: 4301, name: 'cargo.exe' }] }, want: 'held' });
+agree('an unreadable record of the started work holds the lock (not a pid)', LC({ child: 'x' }), { ageMs: 60000, fns: gone, want: 'held' });
+agree('an unreadable record of the started work holds the lock (no start time)', LC({ child_started: 'never' }), { ageMs: 60000, fns: gone, want: 'held' });
+
+test('D745: the started-work finder reads the child and the processes it started after it began, and fails closed', () => {
+  const at = '2026-11-14T04:00:01.000Z';
+  const ps = (rows, status = 0) => () => ({ status, stdout: rows.join('\r\n') });
+  const lines = ['4300|1000|cmd.exe|2026-11-14T04:00:01.200Z', '4301|4300|node.exe|2026-11-14T04:00:02.000Z', '4302|4300|old.exe|2026-11-14T03:00:00.000Z'];
+  assert.deepStrictEqual(H.startedWork({ child: 4300, child_started: at }, ps(lines), 'win32').map((p) => p.pid), [4300, 4301], 'the child and its own child; a stranger created before the child began is left out');
+  assert.deepStrictEqual(H.startedWork({ child: 4300, child_started: at }, ps([]), 'win32'), [], 'nothing listed: the work has ended');
+  assert.strictEqual(H.startedWork({ child: 4300, child_started: at }, ps([], 1), 'win32'), null, 'a query that fails cannot tell');
+  assert.strictEqual(H.startedWork({ child: 4300, child_started: at }, () => { throw new Error('no powershell'); }, 'win32'), null, 'a query that cannot start cannot tell');
+  assert.strictEqual(H.startedWork({ child: '4300; Stop-Process', child_started: at }, () => { throw new Error('must not run'); }, 'win32'), null, 'a pid that is not an integer never reaches the shell');
+  assert.deepStrictEqual(H.startedWork({ pid: 1 }, () => { throw new Error('must not run'); }, 'win32'), [], 'a lock with no started work recorded: nothing to find, judged as before');
+});
+
+test('D745: the pid a run started is written into its own lock only: never into another runner\'s, never by a nested run', () => {
+  const d = tmp(), file = lockOf(d);
+  writeJson(file, { pid: process.pid, token: 'mine', cmd: 'c' });
+  assert.strictEqual(H.recordStarted({ file, holder: { token: 'mine' } }, 4300, '2026-12-19T00:00:00.000Z'), true);
+  assert.deepStrictEqual([readLock(d).child, readLock(d).child_started, readLock(d).cmd], [4300, '2026-12-19T00:00:00.000Z', 'c'], 'the record keeps the lock and adds the work');
+  writeJson(file, { pid: 1, token: 'theirs' });
+  assert.strictEqual(H.recordStarted({ file, holder: { token: 'mine' } }, 4300, '2026-12-19T00:00:00.000Z'), false, 'a lock that is no longer mine is not written');
+  assert.ok(!('child' in readLock(d)));
+  assert.strictEqual(H.recordStarted({ file, holder: { token: 'theirs' }, reentrant: true }, 4300, '2026-12-19T00:00:00.000Z'), false, 'a nested run shares its parent\'s lock and records nothing');
+  assert.deepStrictEqual(fs.readdirSync(d), [H.LOCK_NAME], 'no temporary file is left beside the lock');
+});
+
+test('D745: a waiter looks at a gone holder\'s work once a minute, and takes the lock once the work has ended', () => {
+  const d = tmp();
+  writeJson(lockOf(d), LC({ started: new Date(0).toISOString() }));
+  let t = 0, looks = 0;
+  const h = H.acquire({ cmd: 'next', dataDir: d, env: {}, slots: 1, tree: 't', maxWaitMs: 10 * 60000, pollMs: 2000, now: () => t, sleep: (ms) => { t += ms; }, log: () => {}, diskFree: () => 1e12,
+    idleSample: () => new Map(), ...gone, workLeft: () => { looks++; return t < 3 * 60000 ? [{ pid: 4301, name: 'node.exe' }] : []; } });
+  assert.ok(t >= 3 * 60000, 'it waited while the work ran');
+  assert.ok(looks >= 3 && looks <= 5, `it looked ${looks} times in ${t / 1000} s, not at every 2 s poll`);
+  assert.strictEqual(h.holder.took_over.holder.pid, 4242);
+  h.release();
+});
+
+test('D745 RED: --run records the pid it starts, and a grandchild that outlives its holder (stopped alone) keeps the lock held', { skip: process.platform !== 'win32' && 'the job that lets a grandchild outlive its holder is Windows' }, async () => {
+  const d = tmp(), w = tmp(), pidFile = path.join(w, 'grandchild.pid');
+  fs.writeFileSync(path.join(w, 'grandchild.js'), "require('fs').writeFileSync(process.argv[2], String(process.pid)); setTimeout(() => {}, 60000);\n");
+  const script = path.join(w, 'work.cmd');
+  fs.writeFileSync(script, `@"${process.execPath}" "${path.join(w, 'grandchild.js')}" "${pidFile}"\r\n`);
+  const holder = spawn(process.execPath, [HELPER, '--run', '--cmd', 'd745 grandchild', '--', script], { cwd: w, env: cleanEnv({ CONSONANCE_DATA: d }), stdio: 'ignore', windowsHide: true });
+  let gpid = null;
+  try {
+    await until(() => fs.existsSync(pidFile) && fs.readFileSync(pidFile, 'utf8').trim() !== '', 30000);
+    gpid = Number(fs.readFileSync(pidFile, 'utf8').trim());
+    const lock = readLock(d);
+    assert.strictEqual(lock.pid, holder.pid, 'the lock names the holder');
+    process.kill(holder.pid);   // the holder ALONE (its pid only), as D729 found a run can be stopped
+    await until(() => !alive(holder.pid), 10000);
+    assert.ok(alive(gpid), 'the grandchild outlives its holder (D729)');
+    const s = H.status({ dataDir: d, env: {}, slots: 2 });
+    assert.strictEqual(s.slots[0].state, 'held', `the lock reads ${s.slots[0].state} while the work its holder started runs`);
+    assert.ok(Number.isInteger(lock.child) && Number.isFinite(Date.parse(lock.child_started)), 'the holder recorded the pid it started and when');
+    assert.throws(() => H.acquire({ cmd: 'next', dataDir: d, env: {}, slots: 1, tree: 't', maxWaitMs: 0, pollMs: 1, sleep: () => {}, log: () => {}, diskFree: () => 1e12 }), (e) => e.code === 'HEAVY_RUN_TIMEOUT', 'a runner waits rather than take the lock');
+    process.kill(gpid); await until(() => !alive(gpid), 10000);
+    const h = H.acquire({ cmd: 'next', dataDir: d, env: {}, slots: 1, tree: 't', maxWaitMs: 0, pollMs: 1, sleep: () => {}, log: () => {}, diskFree: () => 1e12 });
+    assert.strictEqual(h.holder.took_over && h.holder.took_over.holder.pid, holder.pid, 'once the work has ended, the stale lock is taken over as before');
+    h.release();
+  } finally {
+    try { process.kill(holder.pid); } catch (_) { /* gone */ }
+    if (gpid) { try { process.kill(gpid); } catch (_) { /* gone */ } }
+  }
+});
 
 test('STATUS a hold past the maximum is reported as ignored, as --run ignores it, and does not fail the gate', () => {
   const d = tmp();
