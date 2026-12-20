@@ -123,6 +123,18 @@ const MUTANTS = [
   ['light D288: an echo, ls or stat segment counts', HOOK, "s && leadingWord(s) !== '#' && !NON_OPENING.has(leadingWord(s)))", "s)"],
   ['light D288: the whole-chain match is gone (a cited command that ran no longer matches)', HOOK, "(cmdC === itemC || segs.some", "(segs.some"],
   ['light D277: light is strict (lightMatch never consulted)', HOOK, "return strict || (mode === 'light' ? lightMatch(item, calls) : null);", "return strict;"],
+  // ---- D745: L316's class 1 for rings (a full path read by its name relative to a cd in the same command); the gate's one copy, which reply-slot.js takes ----
+  ['D745 class 1: the gate never tries the cd-relative match', HOOK, "      if (cdRelativeMatch(item, [c])) return 'cd-relative';\n", ''],
+  ["D745 class 1 (rings): a later cd does not move the base", HOOK, "if (CD_WORDS.test(lead)) { base = cdTarget(sub, base); continue; }", "if (CD_WORDS.test(lead)) { base = base || cdTarget(sub, base); continue; }"],
+  ["D745 class 1 (rings): an ls or echo segment counts as opening the file", HOOK, "if (!NON_OPENING.has(leadingWord(seg)) && re.test(norm(seg)))", "if (re.test(norm(seg)))"],
+  ["D745 class 1 (rings): a name under a subfolder (sub/x.log) counts as the file", HOOK, "'(?:^|[\\\\s\"\\'=<>(])(?:\\\\./)?'", "'(?:^|[\\\\s\"\\'=<>(/])(?:\\\\./)?'"],
+  ["D745 class 1 (rings): a name with a suffix (x.log.bak) counts as the file", HOOK, "'(?=$|[\\\\s\"\\'<>|;&)])'", "''"],
+  ["D745 class 1 (rings): popd keeps the pushd directory", HOOK, "if (lead === 'popd') { base = null; continue; }", ""],
+  ["D745 class 1 (rings): a relative cd is never resolved against the base", HOOK, "  if (!base) return null;\n  const parts = base.split('/');", "  return null;\n  const parts = base.split('/');"],
+  ["D745 class 1 (rings): a cd flag (-Path) is read as the directory", HOOK, ".filter((t) => !(/^-./.test(t)) && !/^\\d*[<>]/.test(t));", ".filter((t) => !/^\\d*[<>]/.test(t));"],
+  ["D745 class 1 (rings): a redirection (2>/dev/null) is read as the directory", HOOK, ".filter((t) => !(/^-./.test(t)) && !/^\\d*[<>]/.test(t));", ".filter((t) => !(/^-./.test(t)));"],
+  ["D745 class 1 (rings): a quoted cd directory keeps its quotes", HOOK, "norm(raw.replace(/^([\"'])([\\s\\S]*)\\1$/, '$2'))", "norm(raw)"],
+  ["D745 class 1 (rings): a PowerShell call is not read", HOOK, "(c.name === 'Bash' || c.name === 'PowerShell') && c.input", "c.name === 'Bash' && c.input"],
   // ---- registration ----
   ['install: the gate no longer covers chair_inject', INSTALL, "|mcp__consonance__call_chair|mcp__consonance__chair_inject' }", "|mcp__consonance__call_chair' }"],
   ['install: the SECOND READER\'s matcher also gains chair_inject', INSTALL, "Rel = 'hooks\\second-reader.js';      Runner = 'node';\n     Matcher = 'mcp__consonance__call_librarian|mcp__consonance__call_chair';", "Rel = 'hooks\\second-reader.js';      Runner = 'node';\n     Matcher = 'mcp__consonance__call_librarian|mcp__consonance__call_chair|mcp__consonance__chair_inject';"],   // R1 (2026-11-25): re-anchored before the line's new `Excluded` clause

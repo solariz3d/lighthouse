@@ -3519,6 +3519,8 @@ mod tests {
         assert!(at < x.find("std::thread::spawn(move ||").unwrap(), "before the thread");
         let ret = &x[at..x.find("let to = match &p.ready").unwrap()];
         assert!(ret.contains("unclaim(&key);") && ret.contains("count_form_return(&fkey);") && ret.contains("return out;"), "{ret}");
+        // The bound is read under the key it is written under: read under `key`, the count is always 0 and the bound never bites.
+        assert!(ret.contains("form_returned(&fkey)"), "the form-return count is not read under the key it is written under: {ret}");
         assert!(!ret.contains("red(") && !ret.contains("chair_audit(app, crate::graph_delivery_row"), "no record: {ret}");
     }
 }

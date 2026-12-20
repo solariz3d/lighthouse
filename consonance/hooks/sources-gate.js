@@ -290,8 +290,8 @@ function lightMatch(item, calls) {
 
 // ------------------------------------------------------------------ L316's class 1, for rings too (D745)
 // A full-path item matches the file a command names relative to the directory a cd in the SAME command left the shell in. The reply slot
-// has had it since L316; rings had not (OWED: a node -e "require('./x')" after a cd counted as no read). A TWIN of reply-slot.js's
-// splitTop / cdTarget / cdRelativeMatch, copied with G. dropped: reply-slot.mutants.js anchors on that file's copy, so it stays. Change both.
+// has had it since L316; rings had not (OWED: a node -e "require('./x')" after a cd counted as no read). The ONE copy: reply-slot.js takes
+// CD_WORDS / splitTop / cdTarget / shellCalls / cdRelativeMatch from these exports, and both mutants harnesses anchor here.
 const CD_WORDS = /^(?:cd|set-location|pushd|sl|chdir)$/;
 /**
  * A command cut into its sub-commands at ; && || and line ends (and, with `pipes`, at a single | as well). Never inside quotes, never at an escaped \; and never in a
@@ -495,4 +495,4 @@ function main() {
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }   // fail OPEN, without exception
 
-module.exports = { cdRelativeMatch, DISPATCH_TOOL, redactToken, RING_TOOLS, LEDGER, SECRET_SHAPES, PRINTERS, METADATA, NON_OPENING, isPrompt, isNotificationOnly, parseSources, norm, tails, leadingWord, opensInSegment, turnCalls, itemMatches, lightMatch, gatesModeFrom, gatesMode, decide, readTurnEntries, scrub, GATES_REL, gatesDocFrom, gatesDoc };
+module.exports = { cdRelativeMatch, CD_WORDS, splitTop, cdTarget, shellCalls, DISPATCH_TOOL, redactToken, RING_TOOLS, LEDGER, SECRET_SHAPES, PRINTERS, METADATA, NON_OPENING, isPrompt, isNotificationOnly, parseSources, norm, tails, leadingWord, opensInSegment, turnCalls, itemMatches, lightMatch, gatesModeFrom, gatesMode, decide, readTurnEntries, scrub, GATES_REL, gatesDocFrom, gatesDoc };
