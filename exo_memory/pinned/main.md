@@ -41,7 +41,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A widening given on the board re-registers the graph in the same turn: the scope gate reads the graph, not the board (D745).
 - Not built, his calls: gap 6 (where broken work lands; 12-16 rule operates) and gap 7 (the three-pass bound, the librarian's proposal).
 - Held behind the pass loop, his order: recall pass 3 (meaning-based routes, his choice), D733 (5b minus piece 5), the two merges, lap 6's owed checks. E's C:/consonance-scratch/e-d734/replay/ delete is his word.
-- Any packet that makes a model call names the model: the global default became fable on 12-18.
+- Packets that make a model call name the model (default fable since 12-18).
 - Ledger gap: edge gates read no verdict (the gate being repaired).
 
 - D749 FILED 09:2x 12-20 (all-clear 15:19Z), origin c3b2d6b26. Close: loop/map_d749_red_2026-12-20-D.md "Close".
