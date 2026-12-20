@@ -56,6 +56,24 @@ t('no cwd is not a station', () => {
 t('a received call_chair reaches the chair', () => {
   assert.strictEqual(bw.deliveryStation('call_chair -> Main [Received]: "DOOR TWO"', PANES), 'chair');
 });
+// D746 (gap 8): the end ring's row names the lander, `landing-ring <L> -> Harmonia [..]`. Harmonia holds no baton, so the ring
+// reached no baton station: null, never the librarian and never `unknown`. The old shape and Harmonia's own ring to LIB still read.
+t('a landing ring to Harmonia reaches no baton station (null)', () => {
+  assert.strictEqual(bw.deliveryStation('landing-ring P -> Harmonia [Received]: "exo_memory/handback/p-x.md"', PANES), null);
+  assert.strictEqual(bw.deliveryStation('landing-ring P -> Harmonia [Received]: "QUEUED -> 0c0c0c0b DELIVERED -> 0c0c0c0a"', PANES), null,
+    'a preview quoting a queue row does not turn the landing ring into a delivery');
+});
+t('the old `call_librarian <L> -> LIB` row still reaches the librarian (board history)', () => {
+  assert.strictEqual(bw.deliveryStation('call_librarian P -> LIB [Received]: "p"', PANES), 'librarian');
+});
+t('Harmonia\'s own ring to the librarian still reaches the librarian', () => {
+  assert.strictEqual(bw.deliveryStation('call_librarian [harmonia] -> LIB [Received]: "landed"', PANES), 'librarian');
+});
+t('a holder owed by the librarian is told "rung no", not "unknown", when only a landing ring followed', () => {
+  const f = bw.owed(base({ boardRows: [{ ts: 1200, text: 'landing-ring P -> Harmonia [Received]: "p"' }] }));
+  assert.ok(f, 'the landing ring does not wake the librarian');
+  assert.strictEqual(f.rung, 'no');
+});
 t('a queued delivery to a known pane resolves through panes.json', () => {
   assert.strictEqual(bw.deliveryStation('QUEUED -> 0c0c0c0b (1 waiting, prompt not idle): D005 MAP', PANES), 'librarian');
 });

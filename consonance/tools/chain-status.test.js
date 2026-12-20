@@ -718,6 +718,33 @@ test('L295 — a ring held while the librarian is busy is counted once, on deliv
   s.cleanup();
 });
 
+// D746 (gap 8): the end ring goes to Harmonia, the lander, and its row now says so: `landing-ring <L> -> Harmonia [<receipt>]`.
+const LANDING = (ts, letter, receipt = 'Received') => ({ pane: 'chair', role: 'committee', ts,
+  text: 'landing-ring ' + letter + ' -> Harmonia [' + receipt + ']: "handback at exo_memory/handback/x.md"' });
+
+test('D746 — the landing ring row (`landing-ring <L> -> Harmonia`) is the letter\'s hand-back', () => {
+  const s = store(WORKING(1000), [DISPATCH(1100, A), LANDING(1300, 'A')], { lettersMap: LET_WITH_LIB });
+  const r = mod().line({ ledger: s.ledger, now: 1300 + 5 * 60000, dirty: 0 });
+  assert.match(r.text, /HANDBACKS IN, NOT COLLATED — 1 of 1 \(A\)/, 'the landing ring was not read as A\'s hand-back: ' + r.text);
+  s.cleanup();
+});
+
+test('D746 — the old `call_librarian <L> -> LIB` row and the new landing-ring row both still read, side by side', () => {
+  const s = store(WORKING(1000), [DISPATCH(1100, A), DISPATCH(1150, B), CALL_LIB(1300, 'A'), LANDING(1350, 'B', 'DeliveredFromQueue')], { lettersMap: LET_WITH_LIB });
+  const r = mod().line({ ledger: s.ledger, now: 1350 + 5 * 60000, dirty: 0 });
+  assert.match(r.text, /HANDBACKS IN, NOT COLLATED — 2 of 2 \(A, ?B\)/, r.text);
+  s.cleanup();
+});
+
+test('D746 — a landing-ring row from an unknown sender shape is not a hand-back (lowercase letter, wrong receiver)', () => {
+  const s = store(WORKING(1000), [DISPATCH(1100, A),
+    { pane: 'chair', role: 'committee', ts: 1300, text: 'landing-ring a -> Harmonia [Received]: "x"' },
+    { pane: 'chair', role: 'committee', ts: 1310, text: 'landing-ring A -> LIB [Received]: "x"' }], { lettersMap: LET_WITH_LIB });
+  const r = mod().line({ ledger: s.ledger, now: 1310 + 5 * 60000, dirty: 0 });
+  assert.match(r.text, /handbacks 0 of 1 \(owing A\)/, r.text);
+  s.cleanup();
+});
+
 test('THE NEW ROUTE — a call that PREDATES the dispatch answered an older brief and does not count', () => {
   const s = store(WORKING(1000), [CALL_LIB(1050, 'A'), DISPATCH(1100, A)], { lettersMap: LET_WITH_LIB });
   const r = mod().line({ ledger: s.ledger, now: 1100 + 5 * 60000, dirty: 0 });
@@ -1507,6 +1534,34 @@ const SEND = (ts, receipt, body, letter) => ({ pane: 'chair', role: 'committee',
 const RECV = (ts, body, letter) => ({ pane: letter ? LIB : MAIN_T, role: 'user', ts, ts_source: 'transcript',
   text: '<pasted_content id="f5af">\n' + (letter ? '[pane:' + letter + '] ' : '[librarian:LIB] ') + body });
 const RING2 = 'Librarian — batch 9 COLLATED; the master is exo_memory/loop/plan_x.md, and the next lap is dispatched to A and E now';
+
+// D746 (gap 8): the landing ring's receiver is Harmonia, so its receipt is Harmonia's own transcript row.
+const HARM = '4a000000-0000-4000-8000-0000004a4a01';   // main.rs HARMONIA_SID
+const LSEND = (ts, receipt, body, letter) => ({ pane: 'chair', role: 'committee', ts,
+  text: 'landing-ring ' + letter + ' -> Harmonia [' + receipt + ']: "' + (body.length > 110 ? body.slice(0, 110) + '…' : body) + '"' });
+const HRECV = (ts, body, letter) => ({ pane: HARM, role: 'user', ts, ts_source: 'transcript',
+  text: '<pasted_content id="f5af">\n[pane:' + letter + '] ' + body });
+const LRING = 'exo_memory/handback/p-d900-x-P_2026-12-19.md — the pass is in; land the greens in graph order';
+
+test('UNRECEIVED (D746) — a landing ring written UNCONFIRMED and drawn in HARMONIA\'s pane is silent', () => {
+  const t = qline([LSEND(T0, 'Unconfirmed', LRING, 'P'), HRECV(T0 + 2 * MIN, LRING, 'P')], T0 + 15 * MIN);
+  assert.doesNotMatch(t, /UNRECEIVED/, t);
+});
+
+test('UNRECEIVED (D746) — a landing ring never received names Harmonia as the end it did not reach', () => {
+  const t = qline([LSEND(T0, 'Unconfirmed', LRING, 'P')], T0 + 11 * MIN);
+  assert.match(t, /UNRECEIVED P→Harmonia 11m \(sent [0-9]{2}:[0-9]{2}, written "Unconfirmed", no render and no receipt since\)/, t);
+});
+
+test('UNRECEIVED (D746) — a landing ring is not paid by the LIBRARIAN\'s row: the receiver is Harmonia', () => {
+  const t = qline([LSEND(T0, 'Unconfirmed', LRING, 'P'), RECV(T0 + 2 * MIN, LRING, 'P')], T0 + 15 * MIN);
+  assert.match(t, /UNRECEIVED P→Harmonia/, t);
+});
+
+test('UNRECEIVED (D746) — an old-shape `call_librarian <L> -> LIB` ring still reads, paid by the librarian as before', () => {
+  assert.doesNotMatch(qline([SEND(T0, 'Unconfirmed', LRING, 'P'), RECV(T0 + 2 * MIN, LRING, 'P')], T0 + 15 * MIN), /UNRECEIVED/);
+  assert.match(qline([SEND(T0, 'Unconfirmed', LRING, 'P')], T0 + 11 * MIN), /UNRECEIVED P→librarian 11m/);
+});
 
 test('UNRECEIVED — a ring written UNCONFIRMED and received 2 min later is silent', () => {
   const t = qline([SEND(T0, 'Unconfirmed', RING2), RECV(T0 + 2 * MIN, RING2)], T0 + 15 * MIN);

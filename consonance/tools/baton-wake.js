@@ -133,7 +133,12 @@ function stationOfCwd(cwd) {
 const MAIN_SID = '0c0c0c0a-0000-4000-8000-000000000a01';        // main.rs:4414 — the chair
 const LIBRARIAN_SID = '0c0c0c0b-0000-4000-8000-00000000115b';   // main.rs:4544 — the librarian
 
-/* Which station a board audit line REACHED, or 'unknown', or null for "not a delivery at all".
+/* Which station a board audit line REACHED, or 'unknown', or null for "not a delivery at all" or "a
+ * delivery to a seat that holds no baton".
+ *
+ * D746 (gap 8): the end ring to the lander, `landing-ring <L> -> Harmonia [..]` (main.rs `counted_ring_row`; it wrote
+ * `call_librarian <L> -> LIB` before, which still reads as the librarian below). Harmonia holds no baton, so it is null:
+ * the owed line says "rung no", which is true, not "rung unknown", which would say the row named no known pane.
  *
  * A REFUSAL IS NOT A DELIVERY, and this is the clause that carries the whole finding: the refused
  * `call_chair` at 10:07:18 is exactly the case where a seat tried to wake a holder and the gate
@@ -142,6 +147,7 @@ function deliveryStation(text, panes) {
   const t = String(text || '');
   if (!/QUEUED ->|DELIVERED ->|\[Received\]/.test(t)) return null;
   if (/REFUSED|refused/.test(t)) return null;
+  if (/^landing-ring \S+ -> Harmonia\b/.test(t)) return null;   // D746: reached Harmonia, who holds no baton
   if (/\bcall_chair\b/.test(t)) return 'chair';
   if (/\bcall_librarian\b/.test(t)) return 'librarian';
   if (/\bchair_inject\b/.test(t)) return 'panes';
