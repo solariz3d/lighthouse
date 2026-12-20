@@ -1,0 +1,3 @@
+E1 the debt-gate refusal hands back with None (the call kept, the lap dropped): SURVIVED rc=0 test result: ok. 257 passed; 0 failed; 0 ignored; 0 measured; 1736 filtered out; finished in 10.93s by []
+E2 the seal refusal hands back with None (the call kept, the lap dropped): CAUGHT rc=101 test result: FAILED. 256 passed; 1 failed; 0 ignored; 0 measured; 1736 filtered out; finished in 5.33s by [mcp::tests::d749_a_seal_refusal_after_a_retake_leaves_the_laps_holder_as_it_was]
+applied 2 / caught 1 / NOT APPLIED 0; source restored byte-equal: true
