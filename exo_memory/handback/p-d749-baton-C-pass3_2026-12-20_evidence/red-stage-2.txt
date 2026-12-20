@@ -1,0 +1,126 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+   Compiling consonance v0.2.0 (C:\consonance-scratch\c-d749-baton\consonance\src-tauri)
+warning: unused doc comment
+    --> src\main.rs:9963:1
+     |
+9963 | / /// L237 call 1 (packet_intake_ceiling_BC_2026-11-25.md): THE GLOBAL FILE COUNTS. Claude Code loads `~/.claude/CLAUDE.md`
+9964 | | /// beside a seat's own CLAUDE.md and now warns on the two together, so a shelf budgeted to the single-file cap landed over it
+9965 | | /// at every launch (the Third Place at 152,320 with the global file's 7,479 B). Both shelves subtract this from their budget.
+9966 | | /// Read at each build, 0 when absent. Bytes, so it is never smaller than the host's character count.
+9967 | | /// Under `cargo test` the host's file is NOT read (as `~/.consonance.json` is not, `intake_light`): a row sets the size it means.
+     | |_---------------------------------------------------------------------------------------------------------------------------------^
+     |   |
+     |   rustdoc does not generate documentation for macro invocations
+     |
+     = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+     = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `HashMap`
+     --> src\main.rs:23345:28
+      |
+23345 |     use std::collections::{HashMap, HashSet};
+      |                            ^^^^^^^
+      |
+      = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ratio`
+    --> src\cochlea.rs:3004:13
+     |
+3004 |         let ratio = |track: &[Option<f32>]| -> (f32, f32) {
+     |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_ratio`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `sr`
+    --> src\cochlea.rs:3157:13
+     |
+3157 |         let sr = 46.875;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_sr`
+
+warning: unused variable: `rows`
+     --> src\main.rs:23603:14
+      |
+23603 |         let (rows, flags) = render(&format!("❯ {msg}"));
+      |              ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+
+warning: function `sysdrive` is never used
+   --> src\main.rs:552:4
+    |
+552 | fn sysdrive() -> String {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `label` is never used
+    --> src\main.rs:6947:8
+     |
+6940 | impl MapTier {
+     | ------------ method in this implementation
+...
+6947 |     fn label(&self) -> &'static str {
+     |        ^^^^^
+
+warning: `consonance` (bin "consonance" test) generated 7 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 4 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.77s
+     Running unittests src\main.rs (C:\consonance-scratch\.build\C\debug\deps\consonance-99995e0d7afe289f.exe)
+
+running 19 tests
+test lap_holders::tests::d749_a_ring_from_another_station_into_a_held_lap_is_still_refused ... ok
+test lap_holders::tests::d749_after_the_ring_the_lap_goes_back_to_the_station_it_was_taken_from ... ok
+test lap_holders::tests::d749_a_dispatch_naming_no_open_lap_is_still_refused ... ok
+test lap_holders::tests::d749_a_chair_dispatch_whose_text_leads_with_an_open_lap_is_retaken ... ok
+test lap_holders::tests::d749_the_retake_names_the_station_it_took_the_lap_from ... ok
+test lap_holders::tests::d749_a_dispatch_the_rule_allows_delivers_with_no_retake ... ok
+test lap_holders::tests::d749_a_chair_dispatch_naming_a_lap_the_panes_hold_is_retaken_and_delivered ... ok
+test lap_holders::tests::d749_the_retake_row_hands_the_lap_to_the_chair ... ok
+test mcp::tests::d749_chair_inject_retakes_the_baton_before_it_delivers ... ok
+test mcp::tests::d749_every_return_after_the_retake_hands_the_lap_back_first ... FAILED
+test mcp::tests::d749_hand_back_after_ring_reports_a_failed_write_without_undoing_the_delivery ... ok
+test mcp::tests::d749_hand_back_after_ring_writes_nothing_without_a_retake ... ok
+test mcp::tests::d749_write_retake_refuses_and_names_the_hand_command_when_the_ledger_cannot_be_written ... ok
+test mcp::tests::d749_hand_back_after_ring_returns_the_lap_to_the_station_it_was_taken_from ... ok
+test mcp::tests::d749_write_retake_puts_the_chairs_retake_row_in_the_ledger ... ok
+test mcp::tests::d749_a_seal_refusal_after_a_retake_leaves_the_laps_holder_as_it_was ... FAILED
+test mcp::tests::d749_a_dispatch_refused_after_a_retake_posts_no_line_that_it_was_delivered ... FAILED
+test mcp::tests::d749_a_retaken_dispatch_that_goes_out_posts_its_line_and_hands_the_lap_back ... ok
+test mcp::tests::d749_a_trailer_refusal_after_a_retake_leaves_the_laps_holder_as_it_was ... FAILED
+
+failures:
+
+---- mcp::tests::d749_every_return_after_the_retake_hands_the_lap_back_first stdout ----
+
+thread 'mcp::tests::d749_every_return_after_the_retake_hands_the_lap_back_first' (20788) panicked at src\mcp.rs:2097:13:
+a return after the retake does not hand the lap back: return Ok(CallToolResult::success(vec![Content::text(msg)]))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- mcp::tests::d749_a_seal_refusal_after_a_retake_leaves_the_laps_holder_as_it_was stdout ----
+
+thread 'mcp::tests::d749_a_seal_refusal_after_a_retake_leaves_the_laps_holder_as_it_was' (23036) panicked at src\mcp.rs:2144:9:
+assertion `left == right` failed: the lap is still the panes'
+  left: Some(Open(Some("chair")))
+ right: Some(Open(Some("panes")))
+
+---- mcp::tests::d749_a_dispatch_refused_after_a_retake_posts_no_line_that_it_was_delivered stdout ----
+
+thread 'mcp::tests::d749_a_dispatch_refused_after_a_retake_posts_no_line_that_it_was_delivered' (9412) panicked at src\mcp.rs:2153:9:
+a refused dispatch was posted as delivered: {"pane":"chair","role":"committee","text":"chair_inject -> zz-d749: lap D9749 was held by panes; the app retook its baton for the chair and delivers","ts":1797776507063,"ts_source":"push"}
+{"pane":"trailer-gate","role":"committee","text":"chair_inject -> zz-d749 REFUSED BY THE NEXT-TRAILER GATE: the message has no NEXT: line at its end","ts":1797776507173,"ts_source":"push"}
+
+
+---- mcp::tests::d749_a_trailer_refusal_after_a_retake_leaves_the_laps_holder_as_it_was stdout ----
+
+thread 'mcp::tests::d749_a_trailer_refusal_after_a_retake_leaves_the_laps_holder_as_it_was' (9120) panicked at src\mcp.rs:2135:9:
+assertion `left == right` failed: the lap is still the panes'
+  left: Some(Open(Some("chair")))
+ right: Some(Open(Some("panes")))
+
+
+failures:
+    mcp::tests::d749_a_dispatch_refused_after_a_retake_posts_no_line_that_it_was_delivered
+    mcp::tests::d749_a_seal_refusal_after_a_retake_leaves_the_laps_holder_as_it_was
+    mcp::tests::d749_a_trailer_refusal_after_a_retake_leaves_the_laps_holder_as_it_was
+    mcp::tests::d749_every_return_after_the_retake_hands_the_lap_back_first
+
+test result: FAILED. 15 passed; 4 failed; 0 ignored; 0 measured; 1974 filtered out; finished in 0.34s
+
+error: test failed, to rerun pass `--bin consonance`

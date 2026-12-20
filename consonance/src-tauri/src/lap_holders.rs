@@ -310,6 +310,58 @@ pub fn station_allows_for_lap(required: Option<&str>, open: bool, holders: &[Str
     }
 }
 
+// ── D749: THE CHAIR'S OWN DISPATCH RETAKES THE BATON, IT IS NOT REFUSED ──────────────────────────────────────────────────────
+//
+// THE CASE (handback/p-d748-gates-E_2026-12-20.md:23). Over a month, chair_inject met OUT OF TURN 11 times, and in all 11 the
+// chair retook that lap's baton by hand (`lap-row.js --stage <lap> working --holder chair --by chair`) and rang again within a
+// minute, so the refusal changed no delivery. The app now writes that same retake row and delivers.
+//
+// THE PROTECTION KEPT: only the CHAIR's dispatch is retaken (`chair_inject`, the one verb whose station is `chair`, token-gated
+// before this is asked). A ring from any other station into a lap it does not hold is refused as before (`station_allows_for_lap`,
+// unchanged; MUTANT 3 above). A dispatch that names no OPEN lap has no baton to take, so the old refusal stands for it.
+// THE PRICE: with this wired, the D621 sentence above ("a dispatch that names a lap another station holds is refused") no longer
+// holds for chair_inject. The refusal turns into two ledger rows (the retake, then the lap handed back once the dispatch went out,
+// the pair the chair wrote by hand) and a board line that names the lap and whose turn it was.
+
+/// What the chair's dispatch does at the station gate. `Retake`: write `retake_row` for `lap`, then deliver; `from` is the
+/// station that held it (None when its row named no holder).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ChairDispatch {
+    Deliver,
+    Retake { lap: String, from: Option<String> },
+    Refuse,
+}
+
+/// The chair's station gate. `lap` is the lap the dispatch serves, as `chair_inject` reads it (the `lap` argument, else
+/// `lap_of_text`), with its ledger state. Allowed by `station_allows_for_lap`: Deliver. Refused on a lap that is OPEN: Retake that
+/// lap, Named or Inferred (the chair's rings lead with the lap they serve, and that reads as Inferred). Refused otherwise: Refuse.
+pub fn chair_dispatch(open: bool, holders: &[String], lap: Option<(&str, &LapState, LapSource)>) -> ChairDispatch {
+    if station_allows_for_lap(Some("chair"), open, holders, lap.map(|(_, s, src)| (s, src))) {
+        return ChairDispatch::Deliver;
+    }
+    match lap {
+        Some((l, LapState::Open(h), _)) => ChairDispatch::Retake { lap: l.to_string(), from: h.clone() },
+        _ => ChairDispatch::Refuse,
+    }
+}
+
+/// The row the app writes for a `Retake`: the shape of the chair's own retake by hand (`chain: working`, `holder` and `by`
+/// `chair`, `gate: retake`, the shape lap-row.js writes when `--by` equals `--holder`). `by` names the station the row is for, as
+/// graph.rs `red_baton_row` does for the panes; the note says the app wrote it and whose turn it took.
+pub fn retake_row(lap: &str, from: Option<&str>, at: u64) -> serde_json::Value {
+    let note = format!("app retake: chair_inject met OUT OF TURN on {lap}, held by {}", from.unwrap_or("nobody"));
+    serde_json::json!({ "lap": lap, "stage": "chain", "chain": "working", "holder": "chair", "at": at, "to": null, "note": note, "by": "chair", "gate": "retake" })
+}
+
+/// The second row of the pair, written once the dispatch has gone out: the lap handed back to the station it was taken from, in
+/// the shape of the chair's own row after a hand retake (`working`, `by: chair`, `gate: rung`; lap.jsonl's D686 rows show the
+/// pair 7-16 s apart). Without it the lap stays the chair's and the station it was taken from is refused on it, Harmonia's
+/// landing ring included. A retake from a lap whose row named no holder gets no return row: there is no one to hand it to.
+pub fn return_row(lap: &str, to: &str, at: u64) -> serde_json::Value {
+    let note = format!("app: the chair's dispatch on {lap} went out; the baton goes back to {to}");
+    serde_json::json!({ "lap": lap, "stage": "chain", "chain": "working", "holder": to, "at": at, "to": null, "note": note, "by": "chair", "gate": "rung" })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -629,5 +681,98 @@ mod tests {
         let holders = open_holders(&r);
         assert!(station_allows_for_lap(Some("panes"), true, &holders, None),
             "Harmonia's call_librarian, naming no lap, is refused; the open laps' holders are {holders:?}");
+    }
+
+    // ── D749 (pane C): THE CHAIR'S OWN DISPATCH RETAKES, IT IS NOT REFUSED ────────────────────────────────────────────────────
+    // A month of the ledger: 11 OUT OF TURN refusals of chair_inject, and in all 11 the chair retook the baton by hand and rang
+    // within a minute, so the refusal changed no delivery. The app now writes that retake row itself and delivers.
+    fn dispatch(lines: &[&str], text: &str, explicit: Option<&str>) -> ChairDispatch {
+        let r = rows(lines);
+        let lap = explicit.map(|l| (l.to_string(), LapSource::Named)).or_else(|| lap_of_text(text));
+        let st = lap.map(|(l, s)| (l.clone(), lap_state(&r, &l), s));
+        chair_dispatch(true, &open_holders(&r), st.as_ref().map(|(l, st, s)| (l.as_str(), st, *s)))
+    }
+
+    /// RED on the base rule: the chair names the lap the panes are working, and was refused.
+    #[test]
+    fn d749_a_chair_dispatch_naming_a_lap_the_panes_hold_is_retaken_and_delivered() {
+        assert_eq!(dispatch(&[Y_PANES, X_CHAIR], "Ledger D617: a repair order", None),
+            ChairDispatch::Retake { lap: "D617".into(), from: Some("panes".into()) }, "named by the Ledger line");
+        assert_eq!(dispatch(&[Y_PANES], "a repair order", Some("D617")),
+            ChairDispatch::Retake { lap: "D617".into(), from: Some("panes".into()) }, "named by the lap argument");
+    }
+
+    /// RED on the base rule: the ring the chair actually sends leads with the lap it serves, which reads as INFERRED.
+    #[test]
+    fn d749_a_chair_dispatch_whose_text_leads_with_an_open_lap_is_retaken() {
+        assert_eq!(dispatch(&[Y_PANES], "[graph:D617 ->baton] Your packet: ...", None),
+            ChairDispatch::Retake { lap: "D617".into(), from: Some("panes".into()) });
+    }
+
+    /// RED on the base rule: whoever holds the lap, and a lap whose row names no holder, the chair could retake it by hand.
+    #[test]
+    fn d749_the_retake_names_the_station_it_took_the_lap_from() {
+        let lib = r#"{"lap":"D617","stage":"chain","chain":"handbacks-in","holder":"librarian","at":40}"#;
+        assert_eq!(dispatch(&[lib], "", Some("D617")), ChairDispatch::Retake { lap: "D617".into(), from: Some("librarian".into()) });
+        let none = r#"{"lap":"D617","stage":"chain","chain":"working","at":40}"#;
+        assert_eq!(dispatch(&[none], "", Some("D617")), ChairDispatch::Retake { lap: "D617".into(), from: None });
+    }
+
+    /// The row the app writes moves the baton the way the hand retake did: the lap reads the chair's, the chair's next dispatch
+    /// on it delivers with no second row, and the panes' station on that lap is now refused, as after a retake by hand.
+    #[test]
+    fn d749_the_retake_row_hands_the_lap_to_the_chair() {
+        let row = retake_row("D617", Some("panes"), 50).to_string();
+        let r = rows(&[Y_PANES, &row]);
+        assert_eq!(lap_state(&r, "D617"), LapState::Open(Some("chair".into())));
+        assert_eq!(dispatch(&[Y_PANES, &row], "", Some("D617")), ChairDispatch::Deliver, "retaken once, not on every ring");
+        assert!(!station_allows_for_lap(Some("panes"), true, &open_holders(&r), Some((&lap_state(&r, "D617"), LapSource::Named))));
+        let v: serde_json::Value = serde_json::from_str(&row).unwrap();
+        assert_eq!((v["by"].as_str(), v["gate"].as_str(), v["chain"].as_str()), (Some("chair"), Some("retake"), Some("working")),
+            "the shape lap-row.js writes for a retake by hand");
+        assert!(v["note"].as_str().unwrap().contains("held by panes"), "the note names whose turn it took");
+    }
+
+    /// RED with no return row: the chair's hand pattern is a PAIR, retake then, once it has rung, the lap handed back
+    /// (lap.jsonl, D686: `retake` then `working, holder panes, by chair, gate rung` 7-16 s later). Left with the chair, the
+    /// lap would refuse the panes' station, Harmonia's landing call_librarian among it.
+    #[test]
+    fn d749_after_the_ring_the_lap_goes_back_to_the_station_it_was_taken_from() {
+        let (take, back) = (retake_row("D617", Some("panes"), 50).to_string(), return_row("D617", "panes", 60).to_string());
+        let r = rows(&[Y_PANES, &take, &back]);
+        assert_eq!(lap_state(&r, "D617"), LapState::Open(Some("panes".into())));
+        assert!(station_allows(Some("panes"), true, &open_holders(&r)), "Harmonia's landing ring passes again");
+        let v: serde_json::Value = serde_json::from_str(&back).unwrap();
+        assert_eq!((v["by"].as_str(), v["gate"].as_str()), (Some("chair"), Some("rung")), "the shape of the chair's own hand-back row");
+        let lib = return_row("D617", "librarian", 60);
+        assert_eq!(lib["holder"].as_str(), Some("librarian"), "back to whoever held it");
+    }
+
+    /// Kept: a dispatch the chair may already make delivers and writes no row.
+    #[test]
+    fn d749_a_dispatch_the_rule_allows_delivers_with_no_retake() {
+        assert_eq!(dispatch(&[Y_PANES, X_CHAIR], "D621 GO: the fix", None), ChairDispatch::Deliver, "the chair's own lap");
+        assert_eq!(dispatch(&[Y_PANES], "", Some("D999")), ChairDispatch::Deliver, "a new lap, named");
+        assert_eq!(dispatch(&[Y_PANES, W_FILED], "", Some("D613")), ChairDispatch::Deliver, "a filed lap, named");
+        assert_eq!(dispatch(&[F_LAP], "", Some("L368")), ChairDispatch::Deliver, "a fanout lap");
+    }
+
+    /// Kept: with no open lap to name there is no baton to take, so the old refusal stands (a typo is not retaken).
+    #[test]
+    fn d749_a_dispatch_naming_no_open_lap_is_still_refused() {
+        assert_eq!(dispatch(&[Y_PANES], "one more thing for the pane", None), ChairDispatch::Refuse, "no lap named");
+        assert_eq!(dispatch(&[Y_PANES], "D6177 GO: the typo of D617", None), ChairDispatch::Refuse, "an inferred lap not on the ledger");
+        assert_eq!(dispatch(&[Y_PANES, W_FILED], "D613 is done; also one more thing", None), ChairDispatch::Refuse,
+            "an inferred filed lap");
+    }
+
+    /// Kept, the ring the rule exists for: a ring from anyone else into a lap another station holds is refused. The retake is
+    /// the chair's alone; the panes' station (call_librarian) is never retaken, and MUTANT 3 above still holds.
+    #[test]
+    fn d749_a_ring_from_another_station_into_a_held_lap_is_still_refused() {
+        let r = rows(&[X_CHAIR]);
+        assert!(!station_allows_for_lap(Some("panes"), true, &open_holders(&r), Some((&lap_state(&r, "D621"), LapSource::Named))),
+            "call_librarian into the lap the chair holds");
+        assert!(!station_allows_for_lap(Some("panes"), true, &open_holders(&r), None), "call_librarian naming no lap");
     }
 }
