@@ -584,5 +584,42 @@ test('CARRIER: the two narrowings the paragraph names are the two the runner app
     'a marker below the header window must not declare the file');
 });
 
+// ── --files-from: a named selection, run through the same classifier ──────────────────────────────
+function listFile(lines) {
+  const p = path.join(require('./scratch.js').mkdtemp('jssuite-list-'), 'list.txt');
+  fs.writeFileSync(p, lines.join('\n') + '\n');
+  return p;
+}
+
+test('--files-from runs only the named files, and says the run is a selection', () => {
+  const root = tree({ 'a.test.js': GREEN, 'b.test.js': FAILING });
+  const r = run(root, ['--files-from', listFile(['a.test.js'])]);
+  assert.strictEqual(r.code, 0, r.out + r.err);
+  assert.match(r.out, /1 green .*\(of 1\)/, r.out);
+  assert.doesNotMatch(r.out, /b\.test\.js/, 'an unnamed file must not run');
+  assert.match(r.out, /named by --files-from/, 'a selection must not read as the full suite');
+});
+
+test('--files-from classifies a named red as FAILED and fails the run', () => {
+  const root = tree({ 'a.test.js': GREEN, 'b.test.js': FAILING });
+  const r = run(root, ['--files-from', listFile(['b.test.js'])]);
+  assert.strictEqual(r.code, 1, r.out + r.err);
+  assert.match(r.out, /1 failed/, r.out);
+});
+
+test('--files-from naming a file that is not a test file here exits 2 and names it', () => {
+  const root = tree({ 'a.test.js': GREEN });
+  const r = run(root, ['--files-from', listFile(['a.test.js', 'gone.test.js'])]);
+  assert.strictEqual(r.code, 2, r.out + r.err);
+  assert.match(r.err, /gone\.test\.js/);
+});
+
+test('--files-from with an empty list is refused, not reported green', () => {
+  const root = tree({ 'a.test.js': GREEN });
+  const r = run(root, ['--files-from', listFile([])]);
+  assert.strictEqual(r.code, 2, r.out + r.err);
+  assert.match(r.err, /ZERO test files/i);
+});
+
 console.log(`\njs-suite-self: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
