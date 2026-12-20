@@ -58,6 +58,20 @@ test('E1 the parse sees double-quoted requires and a require of a parent folder 
   assert.deepStrictEqual(L.requiresOf("const a = require(\"./blind.js\"); const b = require('../lib/fresh-guard');", 'hooks\\x.js'), ['hooks\\blind.js', 'lib\\fresh-guard.js']);
 });
 
+test('E1 a require named in a comment is no require; a real one beside or after a comment still is', () => {
+  const src = [
+    "// a ring counted no read of node -e \"require('./x')\" after a cd",
+    '/* one block, opened and closed on its line */ const a = require(\'./a\');',
+    '/**',
+    " * require('./in-block') is prose here",
+    '   require("./bare-in-block") too',
+    ' */',
+    "const b = require('./b');",
+    "  // require('./indented-line-comment')",
+  ].join('\n');
+  assert.deepStrictEqual(L.requiresOf(src, 'hooks\\s.js'), ['hooks\\a.js', 'hooks\\b.js']);
+});
+
 test('E3 every installed file that no $register row runs carries a reason: a `Wiring` field citing path:line', () => {
   const text = fs.readFileSync(path.join(REPO, 'dev', 'shell', 'install.ps1'), 'utf8');
   assert.deepStrictEqual(unwired(text), [], 'installed with no registration and no reason on record (install.ps1 says a decision is owed for these, :1080-1086)');

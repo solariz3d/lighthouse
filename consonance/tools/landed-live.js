@@ -114,10 +114,30 @@ function headBlobs(repo, ref = 'HEAD', from = []) {
   return m;
 }
 const repoPath = (from) => String(from).replace(/\\/g, '/').toLowerCase();
-/** Literal relative requires of a source, as the installed To paths they resolve to (lower case, backslashes). */
+/** The source with its comment lines blanked: a line that opens with `//`, and a block comment that opens a line, up to its close (code after
+ * the close is kept). Only comments that START a line are read as comments, so a `//` or `/*` inside a string (a URL, a glob) is never
+ * mistaken for one; a trailing `// require(...)` after code still counts, which errs loud (a missing row), never quiet. */
+function commentLinesBlanked(text) {
+  let inBlock = false;
+  return String(text).split('\n').map((line) => {
+    let rest = line;
+    if (!inBlock) {
+      const t = rest.trimStart();
+      if (t.startsWith('//')) return '';
+      if (!t.startsWith('/*')) return rest;
+      inBlock = true; rest = t.slice(2);
+    }
+    const close = rest.indexOf('*/');
+    if (close < 0) return '';
+    inBlock = false;
+    return commentLinesBlanked(rest.slice(close + 2));
+  }).join('\n');
+}
+/** Literal relative requires of a source, as the installed To paths they resolve to (lower case, backslashes). A require named in a comment is
+ * not one: a gate's comment quoting `require('./x')` made the closure check want an x.js nobody loads. */
 function requiresOf(text, to) {
   const dir = path.win32.dirname(String(to)), out = [];
-  for (const m of String(text).matchAll(/require\(\s*(['"])(\.{1,2}\/[^'"]+)\1\s*\)/g)) {
+  for (const m of commentLinesBlanked(text).matchAll(/require\(\s*(['"])(\.{1,2}\/[^'"]+)\1\s*\)/g)) {
     let p = path.win32.normalize(path.win32.join(dir === '.' ? '' : dir, m[2].replace(/\//g, '\\')));
     if (!/\.\w+$/.test(p)) p += '.js';
     out.push(p.toLowerCase());

@@ -114,6 +114,26 @@ test('K3 (RED FIRST) the real data on D: both hooks HELD on the :252 ruling with
   for (const leaf of HELD) { assert.ok(!installed(home, leaf), `${leaf} copied`); assert.ok(!registered(home, leaf), `${leaf} registered`); }
 });
 
+// D745 (pane B found it, pane P wrote the row in D752): a dated hold's ruling is a STRING, and a non-empty string is truthy, so the two-way
+// conflict branch took every string Hold, on machines its HoldOn leaves out as well. With a differing installed copy on L, -Check said HOLD and a
+// bare run never installed. The row above ("the same bare run on L") cannot see it: an absent copy is taken by the ABSENT branch first.
+test('D745 (RED FIRST) a string Hold whose HoldOn leaves this machine out is no conflict: on L a differing copy reads DRIFT, never HOLD, and a bare run updates it', { skip }, () => {
+  const repo = mkRepo(), home = mkHome(), OLD = '// an older installed copy\n';
+  for (const leaf of HELD) { fs.mkdirSync(path.join(home, '.claude', 'shell'), { recursive: true }); fs.writeFileSync(path.join(home, '.claude', 'shell', leaf), OLD); }
+  const c = run(repo, home, ['-Check'], 'L', '2026-12-20T12:00:00');
+  for (const leaf of HELD) {
+    const e = leaf.replace(/\./g, '\\.');
+    assert.match(c.out, new RegExp(`DRIFT\\s+${e}`), `${leaf} on L\n${c.out.slice(-1500)}`);
+    assert.doesNotMatch(c.out, new RegExp(`HOLD\\s+${e}`), `${leaf} is no two-way conflict on L`);
+    assert.strictEqual(fs.readFileSync(path.join(home, '.claude', 'shell', leaf), 'utf8'), OLD, `-Check wrote ${leaf}`);
+  }
+  run(repo, home, [], 'L', '2026-12-20T12:00:00');
+  for (const leaf of HELD) {
+    assert.strictEqual(fs.readFileSync(path.join(home, '.claude', 'shell', leaf), 'utf8'),
+      fs.readFileSync(path.join(repo.root, 'consonance', 'hooks', leaf), 'utf8'), `a bare run on L updates ${leaf}`);
+  }
+});
+
 test('I7 every Lib row says which hooks need it (By), and each named hook is a $files row', () => {
   const L = require('../../consonance/tools/landed-live.js');
   const t = fs.readFileSync(path.join(REPO, 'dev', 'shell', 'install.ps1'), 'utf8');

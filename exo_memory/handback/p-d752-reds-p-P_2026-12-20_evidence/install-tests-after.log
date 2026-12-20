@@ -1,0 +1,56 @@
+[32m✔ I1 (RED FIRST) A, D635's push: the two second-reader files run here and are older than HEAD (OWED), the note is declared and absent (NEW); exit 1 [90m(819.2157ms)[39m[39m
+[32m✔ I1 (RED FIRST) B: board-digest.js runs here, older than HEAD, and so is the blind.js it requires: OWED, installed together; exit 1 [90m(786.5397ms)[39m[39m
+[32m✔ I1 B2, the L0020 trap: board-digest.js synced ALONE, the blind.js it requires still old: still OWED, naming blind.js [90m(770.0282ms)[39m[39m
+[32m✔ a library installed from OUTSIDE dev/shell and consonance/hooks (consonance/tools), at HEAD, is LIVE, and so is the hook that requires it [90m(433.4421ms)[39m[39m
+[32m✔ a library installed from consonance/tools at an OLDER commit's bytes is OWED, and so is the hook that requires it, never LIVE [90m(590.8841ms)[39m[39m
+[32m✔ --explain names the commit whose tree HOLDS the installed bytes, never the later commit that changed them away, when a merge made them [90m(975.8195ms)[39m[39m
+[32m✔ I1 B control: both at HEAD: LIVE, LIVE, exit 0 [90m(748.0079ms)[39m[39m
+[32m✔ I1 a hook settings.json runs whose installed file is MISSING is OWED, never LIVE (the mutant run found no row for it) [90m(695.0708ms)[39m[39m
+[32m✔ I1 C, the false green: the same stale files with nothing registered to run them: NOT RUN HERE, exit 0, never LIVE [90m(805.5148ms)[39m[39m
+[32m✔ I1 D: ruled states never fail, and a key on a row's SECOND line is read (Excluded, Conflicts) [90m(516.1119ms)[39m[39m
+[32m✔ I1 E, the endless hold: HoldUntil 2026-11-17 is HELD on 11-13 (exit 0) and HOLD EXPIRED on 11-18 (exit 1) [90m(1073.4125ms)[39m[39m
+[32m✔ I1 edge: an empty range exits 0 with "nothing in range" [90m(777.9214ms)[39m[39m
+[32m✔ I1 edge: settings.json missing or not JSON: UNKNOWN, exit 2, no guess [90m(652.8866ms)[39m[39m
+[32m✔ I1 edge: a CRLF-only difference is LIVE (the repo pins eol=lf) [90m(764.9866ms)[39m[39m
+[32m✔ I1 edge: installed bytes that match no object in the repo are a LOCAL EDIT [90m(742.694ms)[39m[39m
+[32m✔ I1 edge: an install.ps1 with no $files block exits 2, "changed shape" [90m(581.5558ms)[39m[39m
+[32m✔ I1 the exact path, never the leaf: a command running the same leaf from another folder is WIRED ELSEWHERE, not LIVE [90m(782.6632ms)[39m[39m
+[32m✔ I1 the node blob is git's: equal to `git hash-object --path=<From> <installed>` for every installed manifest file on this machine [90m(1258.4002ms)[39m[39m
+[32m✔ I1 agrees with install.ps1 -Check on every file's bytes (ok / DRIFT / ABSENT), run on the fixture with the REAL script body [90m(914.0333ms)[39m[39m
+universe-print (P-UNIVERSE bar)
+  ok   EVERY item declares a universe - seen, skipped, and the rule that decided
+  ok   THE BAR: a deliberately-corrupted ledger line is COUNTED as skipped, not dropped
+  ok   POSITIVE CONTROL: the same fixture without the corrupt line reports ZERO skipped
+  ok   the OUTER denominator is printed, not only the subset the question scores
+  ok   the instrument states the ONE denominator it cannot walk - its own item list
+  ok   THE BAR on the real instance: a bundled file absent from the BUILD is COUNTED, with the side named
+  ok   the AUTHORITY is read, not recited - a different bundle produces a different number
+  ok   drift is found across the glob-expanded files, not only the named ones
+  ok   ARMED: a bundle that resolves to nothing is refused, not reported green
+  ok   NO FALLBACK: an unreadable authority goes UNKNOWN rather than reverting to a built-in list
+  ok   THE LIVE MANIFEST: the Hold was resolved (b718b91), so the item reads CLOSED and says why
+  ok   CLAUSE 2 - the RED: the registered copy differs from the repo, and the item says so
+  ok   CLAUSE 2 - the GREEN it must be able to reach: an identical registered copy CLOSES it
+  ok   THE TRAP, pinned: a byte-identical copy at an UNREGISTERED path does not buy a green
+  ok   NOT LIVE HERE is said out loud rather than smuggled in as an absent side
+  ok   NO FALLBACK on the registration authority either: unreadable settings.json goes UNKNOWN
+
+16 passed, 0 failed
+[32m✔ consonance\tools\universe-print.test.js [90m(4348.4708ms)[39m[39m
+[32m✔ I7 (RED FIRST) a BARE run on D neither copies nor registers the two held hooks, and says HELD with the ruling and the date [90m(950.1509ms)[39m[39m
+[32m✔ I7 the same bare run on L copies and registers them: the hold names D only [90m(929.0777ms)[39m[39m
+[32m✔ I7 -Check on D prints HELD in place of ABSENT and of DECLARED NOT REGISTERED [90m(736.3891ms)[39m[39m
+[32m✔ I7 an EXPIRED hold: -Check prints HOLD EXPIRED (the line, not the exit code), and a bare run still writes nothing for it [90m(1674.5764ms)[39m[39m
+[32m✔ K3 (RED FIRST) the real data on D: both hooks HELD on the :252 ruling with no date, and never HOLD EXPIRED, years on [90m(2218.309ms)[39m[39m
+[32m✔ D745 (RED FIRST) a string Hold whose HoldOn leaves this machine out is no conflict: on L a differing copy reads DRIFT, never HOLD, and a bare run updates it [90m(1560.0733ms)[39m[39m
+[32m✔ I7 every Lib row says which hooks need it (By), and each named hook is a $files row [90m(2.5592ms)[39m[39m
+[32m✔ SUMMARY (RED FIRST) one dated hold and no conflict: the summary names the dated hold with its date, and says nothing of a conflict or of dropping Hold [90m(697.213ms)[39m[39m
+[32m✔ SUMMARY one of each: two lines, each with its own count [90m(750.1324ms)[39m[39m
+[34mℹ tests 29[39m
+[34mℹ suites 0[39m
+[34mℹ pass 29[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 14912.0821[39m
