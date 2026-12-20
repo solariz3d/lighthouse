@@ -42,7 +42,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Not built, his calls: gap 6 (where broken work lands; 12-16 rule operates) and gap 7 (the three-pass bound, the librarian's proposal).
 - Held behind the pass loop, his order: recall pass 3 (meaning-based routes, his choice), D733 (5b minus piece 5), the two merges, lap 6's owed checks. E's C:/consonance-scratch/e-d734/replay/ delete is his word.
 - Any packet that makes a model call names the model: the global default became fable on 12-18.
-- Ledger gaps to carry into the pass loop: lap-row refuses `dispatched` on register_graph root delivery (chair_inject only counts); edge gates read no verdict (the gate being repaired).
+- Ledger gap: edge gates read no verdict (the gate being repaired).
 
 - D749 FILED 09:2x 12-20 (all-clear 15:19Z), origin c3b2d6b26. Close: loop/map_d749_red_2026-12-20-D.md "Close".
 - D750 FILED 11:5x 12-20: e7befe146; exe .incoming-d750 089f4926, live at his restart. My slip: a records-only push (93eae2f68..0b5b56d0a), against the core.
