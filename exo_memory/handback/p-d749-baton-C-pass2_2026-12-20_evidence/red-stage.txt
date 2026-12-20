@@ -1,0 +1,21 @@
+test lap_holders::tests::d749_a_chair_dispatch_whose_text_leads_with_an_open_lap_is_retaken ... ok
+test lap_holders::tests::d749_the_retake_names_the_station_it_took_the_lap_from ... ok
+test lap_holders::tests::d749_the_retake_row_hands_the_lap_to_the_chair ... ok
+test lap_holders::tests::d749_a_dispatch_naming_no_open_lap_is_still_refused ... ok
+test lap_holders::tests::d749_a_dispatch_the_rule_allows_delivers_with_no_retake ... ok
+test lap_holders::tests::d749_a_ring_from_another_station_into_a_held_lap_is_still_refused ... ok
+test lap_holders::tests::d749_a_chair_dispatch_naming_a_lap_the_panes_hold_is_retaken_and_delivered ... ok
+test lap_holders::tests::d749_after_the_ring_the_lap_goes_back_to_the_station_it_was_taken_from ... ok
+test mcp::tests::d749_chair_inject_retakes_the_baton_before_it_delivers ... FAILED
+test mcp::tests::d749_write_retake_refuses_and_names_the_hand_command_when_the_ledger_cannot_be_written ... FAILED
+test mcp::tests::d749_hand_back_after_ring_returns_the_lap_to_the_station_it_was_taken_from ... FAILED
+test mcp::tests::d749_hand_back_after_ring_writes_nothing_without_a_retake ... ok
+test mcp::tests::d749_write_retake_puts_the_chairs_retake_row_in_the_ledger ... FAILED
+test mcp::tests::d749_hand_back_after_ring_reports_a_failed_write_without_undoing_the_delivery ... FAILED
+thread 'mcp::tests::d749_chair_inject_retakes_the_baton_before_it_delivers' (20820) panicked at src\mcp.rs:1972:56:
+thread 'mcp::tests::d749_write_retake_refuses_and_names_the_hand_command_when_the_ledger_cannot_be_written' (18532) panicked at src\mcp.rs:2015:60:
+thread 'mcp::tests::d749_hand_back_after_ring_returns_the_lap_to_the_station_it_was_taken_from' (24108) panicked at src\mcp.rs:1997:39:
+thread 'mcp::tests::d749_write_retake_puts_the_chairs_retake_row_in_the_ledger' (14932) panicked at src\mcp.rs:1997:39:
+thread 'mcp::tests::d749_hand_back_after_ring_reports_a_failed_write_without_undoing_the_delivery' (10544) panicked at src\mcp.rs:2049:9:
+test result: FAILED. 9 passed; 5 failed; 0 ignored; 0 measured; 1974 filtered out; finished in 0.00s
+rc=101
