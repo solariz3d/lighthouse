@@ -339,7 +339,8 @@ through you, and a red one goes to Harmonia with the rest of the pass (D735, the
 no replan in the middle, Harmonia lands the greens and the red's record, and the librarian maps the red for your next pass.
 Dispatch that pass's fixes as soon as the map names them ("The order of a dispatch"). When the greens are one item, or most
 nodes are red, Harmonia holds the land, with no full check, until the fix pass is in, then lands both with one full check
-(`core/harmonia.md`, "A pass with a red in it"). Why (D751, lever 3, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:21): at D749 a full check ran to land one item.
+("The landing check" below). Why (D751, lever 3,
+`exo_memory/loop/map_lap_speed_2026-12-20-D.md`:21): at D749 a full check ran to land one item.
 A pane's old rings are refused, so `hand_on` is a builder's one way back, and a
 lap with no registered graph leaves its panes none. A one-pane lap is a one-node graph: one node, no edges, root and sink
 at once, whose hand-on rings Harmonia. A lap with an open question registers what is known now; when the answer changes
@@ -361,8 +362,9 @@ the plan, register again.
   with none naming HOLD or RED, a missing or unparsable `BASE:` line, the wrong hand-back path, the hand-back's MAP.md
   section for Harmonia missing or short), `hand_on` returns it to the pane with what to fix, records no red and delivers
   nothing; the pane fixes the line and hands on again. After 2 returns per node and registration, a form red takes the red
-  route. Every other red takes it at once (`COMMITTEE.md`, "The hand-back"). Why (D751, lever 1, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:19):
-  at D749 two panes' verdict-line form reds cost a pass and its full check (map :9-10).
+  route. Every other red takes it at once (`COMMITTEE.md`, "The hand-back"). Why (D751, lever 1,
+  `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:19): at D749 two panes' verdict-line form reds cost a pass and its full
+  check (map :9-10).
 - **The shape.** A node with several out-edges fans out: every edge's gates run, all green delivers each next node, and one
   red delivers nothing from that node. A node with several in-edges is a join, delivered once, when the
   last of them goes green. A node with no out-edge is a sink. There is no `end`: every graph ends at Harmonia. Once every
@@ -410,6 +412,43 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
 - O and C's tests are Rust, which the `tests` gate does not run: the full cargo set stays Harmonia's, at the landing.
 - You dispatch E and B. E's green delivers O and C; the board says which of O, C and B are still owed as each
   goes green, and the last one's hand-on rings Harmonia with all four hand-backs.
+
+---
+
+## The landing check (Harmonia's step 2, in full)
+
+`core/harmonia.md` carries the short form; this is the long one.
+
+- **The named tests first.** On the merged tree, from its root: `node consonance/tools/touched-tests.js --base <the
+  order's base sha>`, with `CARGO_TARGET_DIR` set as for the full check, so cargo's build is reused. It prints each
+  selected test with the reason, runs the JS ones through `js-suite.js --files-from`, then the cargo filters it printed,
+  and takes the heavy-run lock itself when it runs more than 3 files or any cargo (`--list` selects and runs nothing).
+  Exit 0 green, 1 a red, 2 usage or git, 3 it checked nothing (an empty diff, or no test reads a changed file): 3 is never
+  a pass. It does not run the base, so read each red against the base's standing reds before you call it the merge's.
+  A red here goes back as a finding at once: do not start the full check over it. It misses a test that sweeps a
+  directory without naming the file, and a main.rs test that reads a brief; the full check has them.
+  Why (D751, lever 4, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:22): at D749 two merged-tree reds (one JS row, one
+  cargo row) showed only at the end of the full check, about 45 minutes in. On D750's merged tree it chose 41 test files
+  of 228 and ran in 628 s with cargo (`exo_memory/handback/p-d751-named-A_2026-12-20.md`).
+- **The full check, side by side.** Where the tier asks for it, and at every release: the full JS suite plus TAP
+  (`node consonance/tools/js-suite.js`) and `cargo test --no-fail-fast` (cargo by its full path,
+  `~/.cargo/bin/cargo.exe`), on the merged tree, in the background, under ONE heavy-run lock at BelowNormal:
+  `node consonance/tools/heavy-run.js --run --priority belownormal --cmd "<lap> landing: js-suite + cargo test side by
+  side" -- bash <script>`. The script starts both halves with `&`, each to its own log and its own exit-code file, then
+  `wait`s (the tested form: `exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair.sh` and `common.sh`). Read
+  both exit-code files: `wait` does not carry a background job's code, and the worse one is the check's. The release build
+  can follow cargo test in the cargo half; it ends inside the JS suite's time. The named tests never stand in for the
+  full check: the full check at landing stays.
+  Why (D751, lever 5, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:23): one lock keeps the rule of one heavy run per
+  tree, and the other slot stays free for another tree. On D, one sha: serial 2177 s, side by side 1420 s, the same
+  results in both (`exo_memory/handback/p-d751-slots-O_2026-12-20.md`).
+- **Hold a thin pass.** When the greens are one item, or most nodes are red, Harmonia merges nothing and runs no full
+  check: the hand-back names each red with the line `HELD: the greens land with the fix pass`, and rings the librarian as
+  usual. When the fix pass's ring comes, the held greens and the fixes land together, under one full check. The app's
+  ring ("Land the nodes whose gates passed") names what may land, not when: holding lands them later, once. Holding
+  moves the full check; it never skips it.
+  Why (D751, lever 3, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:21): at D749 pass 1 ran a full check to land one
+  item while two of its reds were one-line fixes, so pass 2 ran the same check again (map :9, :11-12).
 
 ---
 
