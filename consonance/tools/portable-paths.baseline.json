@@ -2,8 +2,8 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 513,
-    "BENIGN-FIXTURE": 12,
+    "BENIGN-TEST": 532,
+    "BENIGN-FIXTURE": 14,
     "REVIEW": 8,
     "DISGUISED": 15,
     "BENIGN-MESSAGE": 4,
@@ -281,6 +281,48 @@
       "key": "consonance/hooks/graph-write-gate.test.js\u0000const ps = 'Copy-Item notes.md \"C:\\\\tmp\\\\\"; Get-Content exo_memory\\\\loop\\\\graph_L370.json';\u0000#1"
     },
     {
+      "file": "consonance/hooks/log-trim.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "' + CategoryInfo : ObjectNotFound: (C:\\\\x:String) [Get-Item], ItemNotFoundException',",
+      "key": "consonance/hooks/log-trim.test.js\u0000' + CategoryInfo : ObjectNotFound: (C:\\\\x:String) [Get-Item], ItemNotFoundException',\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/log-trim.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "'\\u001b]8;;file:///C:/x/graph.rs\\u001b\\\\\\u001b[31merror\\u001b[0m\\u001b]8;;\\u001b\\\\: in a linked span', // an OSC 8 hyperlink",
+      "key": "consonance/hooks/log-trim.test.js\u0000'\\u001b]8;;file:///C:/x/graph.rs\\u001b\\\\\\u001b[31merror\\u001b[0m\\u001b]8;;\\u001b\\\\: in a linked span', // an OSC 8 hyperlink\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/log-trim.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "'+ Get-Item C:\\\\x',",
+      "key": "consonance/hooks/log-trim.test.js\u0000'+ Get-Item C:\\\\x',\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/log-trim.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "\"Get-Item : Cannot find path 'C:\\\\x' because it does not exist.\",",
+      "key": "consonance/hooks/log-trim.test.js\u0000\"Get-Item : Cannot find path 'C:\\\\x' because it does not exist.\",\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/log-trim.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const cmds = ['cd C:/x && cargo test --lib graph 2>&1', 'node --test consonance/hooks/log-trim.test.js', 'node consonance/hooks/seal-reminder.test.js',",
+      "key": "consonance/hooks/log-trim.test.js\u0000const cmds = ['cd C:/x && cargo test --lib graph 2>&1', 'node --test consonance/hooks/log-trim.test.js', 'node consonance/hooks/seal-reminder.test.js',\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/log-trim.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const out = [' Compiling consonance v0.1.0 (C:\\\\x)', ' Finished `test` profile [unoptimized + debuginfo] target(s) in 41.20s',",
+      "key": "consonance/hooks/log-trim.test.js\u0000const out = [' Compiling consonance v0.1.0 (C:\\\\x)', ' Finished `test` profile [unoptimized + debuginfo] target(s) in 41.20s',\u0000#1"
+    },
+    {
       "file": "consonance/hooks/precompact-preserve.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
@@ -361,6 +403,13 @@
       "file": "consonance/hooks/push-gate.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "assert.deepEqual(G.pushTargets(c, 'C:/x'), [], c);",
+      "key": "consonance/hooks/push-gate.test.js\u0000assert.deepEqual(G.pushTargets(c, 'C:/x'), [], c);\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/push-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "assert.equal(G.nativePath('C:/already/native'), 'C:/already/native');",
       "key": "consonance/hooks/push-gate.test.js\u0000assert.equal(G.nativePath('C:/already/native'), 'C:/already/native');\u0000#1"
     },
@@ -370,6 +419,13 @@
       "verdict": "BENIGN-TEST",
       "text": "assert.equal(G.pushTargets('git push origin :old', 'C:/x')[0].deleting, true, 'a delete of a remote ref sends nothing of ours');",
       "key": "consonance/hooks/push-gate.test.js\u0000assert.equal(G.pushTargets('git push origin :old', 'C:/x')[0].deleting, true, 'a delete of a remote ref sends nothing of ours');\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/push-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const one = (c) => G.pushTargets(c, 'C:/x').length;",
+      "key": "consonance/hooks/push-gate.test.js\u0000const one = (c) => G.pushTargets(c, 'C:/x').length;\u0000#1"
     },
     {
       "file": "consonance/hooks/release-chime.test.js",
@@ -963,6 +1019,14 @@
       "file": "consonance/hooks/sources-gate.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "assert.strictEqual(G.itemMatches(item, ran('Set-Location C:\\\\Consonance\\\\data; node -e \"require(\\'./panes.json\\')\"'), '', 'strict'), 'cd-relative');",
+      "key": "consonance/hooks/sources-gate.test.js\u0000assert.strictEqual(G.itemMatches(item, ran('Set-Location C:\\\\Consonance\\\\data; node -e \"require(\\'./panes.json\\')\"'), '', 'strict'), 'cd-relative');\u0000#1",
+      "note": "hand-corrected D752 (reds-p): the classifier saw a C:\\Consonance\\data path beside require() on one line and read it as a path being read. The command is TEXT inside a fake transcript entry (ran() builds { name: 'Bash', input: { command } }) that G.itemMatches parses; nothing is executed or opened"
+    },
+    {
+      "file": "consonance/hooks/sources-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "assert.strictEqual(runGate(dir, dispatchPayload(dir, [USER('go'), ...readCall('t1', 'C:/work/a.md'), NOTIF()], { text })).out, null);",
       "key": "consonance/hooks/sources-gate.test.js\u0000assert.strictEqual(runGate(dir, dispatchPayload(dir, [USER('go'), ...readCall('t1', 'C:/work/a.md'), NOTIF()], { text })).out, null);\u0000#1"
     },
@@ -1224,6 +1288,20 @@
       "verdict": "BENIGN-TEST",
       "text": "const grepFile = [USER('go'), ASSIST(USE('t1', 'Grep', { pattern: 'x', path: 'C:/work/a.md' })), RESULT('t1', 'match')];",
       "key": "consonance/hooks/sources-gate.test.js\u0000const grepFile = [USER('go'), ASSIST(USE('t1', 'Grep', { pattern: 'x', path: 'C:/work/a.md' })), RESULT('t1', 'match')];\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/sources-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const item = 'C:\\\\Consonance\\\\data\\\\panes.json';",
+      "key": "consonance/hooks/sources-gate.test.js\u0000const item = 'C:\\\\Consonance\\\\data\\\\panes.json';\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/sources-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const item = 'C:\\\\Consonance\\\\data\\\\panes.json';",
+      "key": "consonance/hooks/sources-gate.test.js\u0000const item = 'C:\\\\Consonance\\\\data\\\\panes.json';\u0000#2"
     },
     {
       "file": "consonance/hooks/sources-gate.test.js",
@@ -1646,6 +1724,13 @@
       "key": "consonance/src-tauri/src/graph_gates.rs\u0000let r = run_gate_with(\"private\", &input(), &mut fake(\"see C:\\\\Consonance\\\\private\\\\notes.md\\n\"));\u0000#1"
     },
     {
+      "file": "consonance/src-tauri/src/graph_gates.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let r = run_gate_with(\"private\", &input(), &mut fake(\"see C:\\\\Consonance\\\\private\\\\notes.md\\n\"));",
+      "key": "consonance/src-tauri/src/graph_gates.rs\u0000let r = run_gate_with(\"private\", &input(), &mut fake(\"see C:\\\\Consonance\\\\private\\\\notes.md\\n\"));\u0000#2"
+    },
+    {
       "file": "consonance/src-tauri/src/graph_register.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
@@ -1665,6 +1750,13 @@
       "verdict": "BENIGN-TEST",
       "text": "assert_eq!(g.base, vec![(\"C:/w/lighthouse\".to_string(), \"912d7bf23\".to_string())]);",
       "key": "consonance/src-tauri/src/graph_register.rs\u0000assert_eq!(g.base, vec![(\"C:/w/lighthouse\".to_string(), \"912d7bf23\".to_string())]);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph_register.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const TWO: &str = r#\"{\"lap\":\"D990\",\"base\":{\"C:/w/lighthouse\":\"912d7bf23\"},\"nodes\":[",
+      "key": "consonance/src-tauri/src/graph_register.rs\u0000const TWO: &str = r#\"{\"lap\":\"D990\",\"base\":{\"C:/w/lighthouse\":\"912d7bf23\"},\"nodes\":[\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/graph_register.rs",
@@ -1791,6 +1883,20 @@
       "verdict": "BENIGN-TEST",
       "text": "const R3: &str = r#\"{\"lap\":\"D903\",\"base\":{\"C:/r\":\"abc\"},",
       "key": "consonance/src-tauri/src/graph.rs\u0000const R3: &str = r#\"{\"lap\":\"D903\",\"base\":{\"C:/r\":\"abc\"},\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const V1: &str = r#\"{\"lap\":\"LAP\",\"base\":{\"C:/w/lighthouse\":\"912d7bf23\"},",
+      "key": "consonance/src-tauri/src/graph.rs\u0000const V1: &str = r#\"{\"lap\":\"LAP\",\"base\":{\"C:/w/lighthouse\":\"912d7bf23\"},\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "for bad in [\"C:/Windows/win.ini\", \"/etc/passwd\", \"../outside.md\", \"exo_memory/../../x.md\"] {",
+      "key": "consonance/src-tauri/src/graph.rs\u0000for bad in [\"C:/Windows/win.ini\", \"/etc/passwd\", \"../outside.md\", \"exo_memory/../../x.md\"] {\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/graph.rs",
@@ -2397,6 +2503,13 @@
     {
       "file": "consonance/src-tauri/src/mcp.rs",
       "detector": "DRIVE",
+      "verdict": "BENIGN-FIXTURE",
+      "text": "\"the pointer is not a repo-relative path inside the checkout, nor an absolute X:/ path inside it or one of its worktrees\",",
+      "key": "consonance/src-tauri/src/mcp.rs\u0000\"the pointer is not a repo-relative path inside the checkout, nor an absolute X:/ path inside it or one of its worktrees\",\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/mcp.rs",
+      "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
       "text": "(\"p at exo_memory/handback/p.md\\nBASE: C:/w/lh e80b\\nNEXT: librarian x\", \"not a sha\"),",
       "key": "consonance/src-tauri/src/mcp.rs\u0000(\"p at exo_memory/handback/p.md\\nBASE: C:/w/lh e80b\\nNEXT: librarian x\", \"not a sha\"),\u0000#1"
@@ -2463,6 +2576,48 @@
       "verdict": "BENIGN-TEST",
       "text": "let ring = \"hand-back at exo_memory/handback/p.md\\nBASE: C:/w/t180 a6af8cf\\nBASE: C:/w/lh e80b2af7\\nNEXT: librarian x\";",
       "key": "consonance/src-tauri/src/mcp.rs\u0000let ring = \"hand-back at exo_memory/handback/p.md\\nBASE: C:/w/t180 a6af8cf\\nBASE: C:/w/lh e80b2af7\\nNEXT: librarian x\";\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/mcp.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "r\"\\\\?\\X:\\Consonance::$INDEX_ALLOCATION\\private\\x.md\", // with the verbatim prefix",
+      "key": "consonance/src-tauri/src/mcp.rs\u0000r\"\\\\?\\X:\\Consonance::$INDEX_ALLOCATION\\private\\x.md\", // with the verbatim prefix\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/mcp.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "r\"\\\\?\\X:\\Consonance\\private\\x.md\", // the verbatim prefix",
+      "key": "consonance/src-tauri/src/mcp.rs\u0000r\"\\\\?\\X:\\Consonance\\private\\x.md\", // the verbatim prefix\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/mcp.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "r\"C:\\Users\\someone\\notes:private\\x.md\", // a `:` inside an ordinary segment",
+      "key": "consonance/src-tauri/src/mcp.rs\u0000r\"C:\\Users\\someone\\notes:private\\x.md\", // a `:` inside an ordinary segment\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/mcp.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "r\"X:\\Consonance::$INDEX_ALLOCATION.\\private\\x.md\", // its absolute twin",
+      "key": "consonance/src-tauri/src/mcp.rs\u0000r\"X:\\Consonance::$INDEX_ALLOCATION.\\private\\x.md\", // its absolute twin\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/mcp.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "r\"X:\\Consonance.::$INDEX_ALLOCATION\\private\\x.md\", // a trailing dot before the stream",
+      "key": "consonance/src-tauri/src/mcp.rs\u0000r\"X:\\Consonance.::$INDEX_ALLOCATION\\private\\x.md\", // a trailing dot before the stream\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/mcp.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-FIXTURE",
+      "text": "Recovery: write the file at that path, or correct the pointer, then ring again. The pointer is a repo-relative path in the ring's prose (exo_memory/handback/<packet>_<date>.md), read in the checkout and its worktrees, or the absolute X:/ path where you wrote it inside one of them; a path on the SOURCES: line is never taken as the pointer.\"",
+      "key": "consonance/src-tauri/src/mcp.rs\u0000Recovery: write the file at that path, or correct the pointer, then ring again. The pointer is a repo-relative path in the ring's prose (exo_memory/handback/<packet>_<date>.md), read in the checkout and its worktrees, or the absolute X:/ path where you wrote it inside one of them; a path on the SOURCES: line is never taken as the pointer.\"\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/native_door.rs",
@@ -3670,6 +3825,20 @@
       "key": "consonance/ui/stick.test.js\u0000const FOLDER = 'D:\\\\consonance-L-20260911';\u0000#1"
     },
     {
+      "file": "consonance/ui/term-kept-screen.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const notice = '\\r\\n\\x1b[2m— the app started this seat fresh: it went fresh (hand-off: D739 dispatched). Its whole thread is kept in the attic: C:/attic —\\x1b[0m\\r\\n';",
+      "key": "consonance/ui/term-kept-screen.test.js\u0000const notice = '\\r\\n\\x1b[2m— the app started this seat fresh: it went fresh (hand-off: D739 dispatched). Its whole thread is kept in the attic: C:/attic —\\x1b[0m\\r\\n';\u0000#1"
+    },
+    {
+      "file": "consonance/ui/term-kept-screen.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "return { classes, written, p: { role, cwd: 'C:/seat', el, sentRows: rows, sentCols: cols, term: x, fit: { fit: () => {} } } };",
+      "key": "consonance/ui/term-kept-screen.test.js\u0000return { classes, written, p: { role, cwd: 'C:/seat', el, sentRows: rows, sentCols: cols, term: x, fit: { fit: () => {} } } };\u0000#1"
+    },
+    {
       "file": "desktop-install.ps1",
       "detector": "DRIVE",
       "verdict": "REVIEW",
@@ -3806,13 +3975,6 @@
       "file": "dev/shell/hooks/session-start-light.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "assert.doesNotMatch(light, /\\n- \\d\\d:\\d\\d:\\d\\d UTC/, 'no timestamp list left'); assert.match(light, /## Recent sessions in C:\\\\Consonance\\\\instances\\\\librarian\\n- 2026-10-09T13:00:00\\.000Z/, 'the seat\\'s own recent sessions stay');",
-      "key": "dev/shell/hooks/session-start-light.test.js\u0000assert.doesNotMatch(light, /\\n- \\d\\d:\\d\\d:\\d\\d UTC/, 'no timestamp list left'); assert.match(light, /## Recent sessions in C:\\\\Consonance\\\\instances\\\\librarian\\n- 2026-10-09T13:00:00\\.000Z/, 'the seat\\'s own recent sessions stay');\u0000#1"
-    },
-    {
-      "file": "dev/shell/hooks/session-start-light.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "const CWDS = ['third-place', 'librarian', 'main', 'sibling-5bf9d657', 'sibling-3d57124e', 'sibling-0845a868', 'sibling-07b8a48f', 'sibling-a80a1c20'].map((n) => 'C:\\\\Consonance\\\\instances\\\\' + n);",
       "key": "dev/shell/hooks/session-start-light.test.js\u0000const CWDS = ['third-place', 'librarian', 'main', 'sibling-5bf9d657', 'sibling-3d57124e', 'sibling-0845a868', 'sibling-07b8a48f', 'sibling-a80a1c20'].map((n) => 'C:\\\\Consonance\\\\instances\\\\' + n);\u0000#1"
     },
@@ -3822,20 +3984,6 @@
       "verdict": "BENIGN-TEST",
       "text": "for (const [name, text] of [['no groups', '# 2026-10-06 Digest\\n\\n## 12 sessions\\n'], ['junk', 'x'.repeat(400) + '\\n\\u0000\\n'], ['empty', ''], ['text lines', '# 2026-10-06 Digest\\n\\n## 3 sessions\\n\\n### C:\\\\x\\\\y\\n- 01:02:03 UTC — a first line of text\\n- 02:03:04 UTC — another\\n- 03:04:05 UTC\\n']]) {",
       "key": "dev/shell/hooks/session-start-light.test.js\u0000for (const [name, text] of [['no groups', '# 2026-10-06 Digest\\n\\n## 12 sessions\\n'], ['junk', 'x'.repeat(400) + '\\n\\u0000\\n'], ['empty', ''], ['text lines', '# 2026-10-06 Digest\\n\\n## 3 sessions\\n\\n### C:\\\\x\\\\y\\n- 01:02:03 UTC — a first line of text\\n- 02:03:04 UTC — another\\n- 03:04:05 UTC\\n']]) {\u0000#1"
-    },
-    {
-      "file": "dev/shell/hooks/session-start-light.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "if (name === 'text lines') { assert.ok(light.includes('- C:\\\\x\\\\y: 3 · last 03:04:05, 02:03:04, 01:02:03 UTC'), 'a line with text after the time still counts, the text is dropped'); assert.doesNotMatch(light, /a first line of text/); }",
-      "key": "dev/shell/hooks/session-start-light.test.js\u0000if (name === 'text lines') { assert.ok(light.includes('- C:\\\\x\\\\y: 3 · last 03:04:05, 02:03:04, 01:02:03 UTC'), 'a line with text after the time still counts, the text is dropped'); assert.doesNotMatch(light, /a first line of text/); }\u0000#1"
-    },
-    {
-      "file": "dev/shell/hooks/third-place-gate.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert.match(s, /## Recent session digests\\n### 2026-10-04\\n# 2026-10-04 Digest\\n\\n## 12 sessions\\n\\n### C:\\\\Consonance\\\\instances\\\\main\\n- 01:00:00 UTC\\n\\n### 2026-10-03\\n# 2026-10-03 Digest\\n\\n## 9 sessions\\n/, `${k}: the digests`);",
-      "key": "dev/shell/hooks/third-place-gate.test.js\u0000assert.match(s, /## Recent session digests\\n### 2026-10-04\\n# 2026-10-04 Digest\\n\\n## 12 sessions\\n\\n### C:\\\\Consonance\\\\instances\\\\main\\n- 01:00:00 UTC\\n\\n### 2026-10-03\\n# 2026-10-03 Digest\\n\\n## 9 sessions\\n/, `${k}: the digests`);\u0000#1"
     },
     {
       "file": "dev/shell/hooks/third-place-gate.test.js",

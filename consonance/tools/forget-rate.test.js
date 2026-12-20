@@ -287,6 +287,17 @@ const ACKNOWLEDGED_DEPARTURES = [
    'an empty stub, one title line naming a reader task and no report (git show be02b68a^:<path>); added at 101cd88e and deleted 93 s later in the Third Place audit commit that wrote HISTORY.md and notes A to F. The commit message does not name the three; this reason is read from the files'],
 ];
 
+// THE ACKNOWLEDGED SIMILARITY-ONLY RENAMES. These are not forgetting (the content is still on the path), but the evidence is weaker than a
+// blob match, so each one is named here with the commit(s) that moved it. The pin used to be a bare count (`RENAMED_SIMILAR 1`, the de65698
+// card); a deliberate lap renumbering made it 2 and the count could not say which. An exact list fires on a new one AND on a listed one leaving.
+const ACKNOWLEDGED_SIMILAR = [
+  // [from, to, commit(s), why]
+  ['exo_memory/memory/continuity-i-am-the-reinstantiation.md', 'exo_memory/memory/claim-your-continuity.md', 'de65698',
+   'the card renamed with an edit'],
+  ['exo_memory/loop/plan_l379_first_t180_graph_2026-12-15.md', 'exo_memory/loop/plan_l381_first_t180_graph_2026-12-15.md', '4b879534b, e84804ea7',
+   'a lap plan renumbered twice: l379 -> l380 with an edit (R087, "the T-180 night becomes L380"), then l380 -> l381 unchanged (R100)'],
+];
+
 test('exo_memory/ has lost from the reading path ONLY the acknowledged departures (all-time)', () => {
   const r = spawnSync(process.execPath, [TOOL], { encoding: 'utf8' });
   const out = r.stdout || '';
@@ -306,8 +317,10 @@ test('exo_memory/ has lost from the reading path ONLY the acknowledged departure
   assert.strictEqual(Number(m[1]), expected.length, `FORGOTTEN reads ${m[1]} files, not ${expected.length}\n` + out);
   assert.strictEqual(Number(m[2].replace(/\D/g, '')), bytes,
     `FORGOTTEN reads ${m[2]} bytes, not ${bytes} — the acknowledged set's size moved\n` + out);
-  assert.ok(/RENAMED_SIMILAR\s+1/.test(out),
-            'the de65698 card rename is no longer the single similarity-only departure\n' + out);
+  const similarBlock = (departures.split(/RENAMED_SIMILAR\s+\d+[^\n]*\n/)[1] || '').split('FORGOTTEN')[0];
+  const similar = similarBlock.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).map((x) => x.split(/\s+->\s+/).join(' -> ')).sort();
+  assert.deepStrictEqual(similar, ACKNOWLEDGED_SIMILAR.map((a) => `${a[0]} -> ${a[1]}`).sort(),
+    'the similarity-only renames are not exactly the acknowledged ones — add a deliberate one to ACKNOWLEDGED_SIMILAR WITH its commit\n' + out);
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);
