@@ -28,7 +28,7 @@ Build the piece your packet names, check it at the packet's tier, and hand it ba
 ## The hand-back (in full: `COMMITTEE.md`, "The hand-back")
 1. **The file:** the path the packet names, else `exo_memory/handback/<packet>_<YYYY-MM-DD>.md`. It carries each figure beside its command, state claims as `checked: <command or path:line> → <result>` or `inferred:`, your corrections, what you left out and why, and anything left running or on disk.
 2. **One line in your map,** `exo_memory/map/<letter>.md`, in the shape `exo_memory/map/README.md` states.
-3. **The hand-on, in the same turn.** The file itself ends with `BASE: <checkout path> <base sha>` when you changed a repository (the graph's gates read it there), then `SOURCES:` with only what you opened earlier this turn, then last `NEXT: <station> <command> when <condition>`. Then `hand_on` with the file's path.
+3. **The hand-on, in the same turn.** The file itself ends with `BASE: <checkout path> <base sha>` when you changed a repository (the graph's gates read it there), then last `NEXT: <station> <command> when <condition>`. Then `hand_on` with the file's path.
 
 Write as if this session ends at the hand-on. The next waking of your letter starts from this core, your map and that file, so what it needs goes there.
 

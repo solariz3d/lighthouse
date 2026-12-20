@@ -1,12 +1,13 @@
 // session-start-light.test.js: node --test dev/shell/hooks/session-start-light.test.js   (D277 part 5, seat A)
 // The session-start hook behind ONE switch, `gates_mode` in ~/.consonance.json (the switch of consonance/hooks/gate-mode.test.js; plan: exo_memory/loop/plan_lighten_the_load_2026-10-09.md, part 5).
 // This hook runs LIVE at every session start, so every row runs a COPY of it against a temp shell dir, a temp HOME and a fixed clock: nothing here reads or writes the real ~/.claude/shell.
-//   row 1   the key absent / "strict" / anything but "light" / unreadable: the output is BYTE-FOR-BYTE what the hook produced before this change (pinned by sha256 of the unmodified hook's output, startup, resume and compact)
-//   row 2   "light" (any case, spaces, a BOM): startup is the trimmed digest under the measured budget; the day's counts are right
-//   row 3   "light" on resume and compact (a thread that was never dark): counts only, under a smaller budget
+// D749 (the ceremony cut, item 3): the "Recent session digests" block is no longer injected at all, so rows 1-3 and 6, which pinned its strict and light forms, now pin its absence.
+//   row 1   two days of digest files on disk change nothing: the output is BYTE-FOR-BYTE the output with no digests dir (pinned by sha256, startup, resume and compact), in every gates_mode
+//   row 2   "light" (any case, spaces, a BOM), at startup: no digest block; the ambient block is first and the seat's own recent sessions stay
+//   row 3   resume and compact, light and strict: no digest block
 //   row 4   light keeps what is used and rare: the ambient block, the seat's own recent sessions, the L3 notices and the night table are byte-identical to strict
 //   row 5   the Third Place's wake is the same in both modes
-//   row 6   a digest light cannot read (no groups, empty, junk) falls back to the digest as it is: nothing is hidden by a parse failure; and the hook never throws
+//   row 6   a digest file of any shape (no groups, empty, junk, text lines) puts none of its text in the wake, in either mode; and the hook never throws, with or without a digests dir
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -60,52 +61,43 @@ const roots = [];
 const fresh = (o) => { const e = install(o); roots.push(e.root); return e; };
 test.after(() => { for (const r of roots) try { fs.rmSync(r, { recursive: true, force: true }); } catch (_) { /* temp */ } });
 
-// The unmodified hook's output on THIS fixture (computed from the hook at 9b5f40ba, before any edit): bytes and sha256 of the whole stdout. The fixture's location is the generator's own neutral value (12.3456 / -65.4321 / America/Costa_Rica), so gen-consumer's decoordinate() has nothing to change in this file and the pin holds in the consumer tree too (D277 parity fix).
+// The hook's output on THIS fixture: bytes and sha256 of the whole stdout. Re-pinned at D749 (it was 12,539 B with the digests, from the hook at 9b5f40ba; now the digests are not injected).
+// The fixture's location is the generator's own neutral value (12.3456 / -65.4321 / America/Costa_Rica), so gen-consumer's decoordinate() has nothing to change in this file and the pin holds in the consumer tree too (D277 parity fix).
 const GOLDEN = {
-  startup: { bytes: 12539, sha: '6e80963bd1e01e094fdd8e14ea57a95c5d93461ea78572fc7d957fe25867fc8f' },
-  resume: { bytes: 12539, sha: '6e80963bd1e01e094fdd8e14ea57a95c5d93461ea78572fc7d957fe25867fc8f' },
-  compact: { bytes: 12539, sha: '6e80963bd1e01e094fdd8e14ea57a95c5d93461ea78572fc7d957fe25867fc8f' },
+  startup: { bytes: 476, sha: 'fc49348a002734fe0f02b00335f800658c791e2684ee4fa70448c2386088ecb6' },
+  resume: { bytes: 476, sha: 'fc49348a002734fe0f02b00335f800658c791e2684ee4fa70448c2386088ecb6' },
+  compact: { bytes: 476, sha: 'fc49348a002734fe0f02b00335f800658c791e2684ee4fa70448c2386088ecb6' },
 };
+const NO_DIGEST = /Recent session digests|### 2026-10-0[56]|482 sessions|\n- [0-9]{2}:[0-9]{2}:[0-9]{2} UTC/;   // the block's heading, a day heading, a day total, a listed time (digits spelled out: the portable-paths guard reads the short form as a drive path)
 if (process.env.GOLDEN_PRINT) {
   const e = fresh();
   for (const s of ['startup', 'resume', 'compact']) { const out = run(e, s, LIB); console.log(`${s}: { bytes: ${B(out)}, sha: '${sha(out)}' }`); }
   process.exit(0);
 }
 
-test('row 1: the key absent, "strict", a word that is not light, a non-string, unreadable or not JSON: the output is BYTE-FOR-BYTE the hook as it was (startup, resume, compact)', () => {
-  const e = fresh();
-  for (const s of ['startup', 'resume', 'compact']) { const out = run(e, s, LIB); assert.deepEqual({ bytes: B(out), sha: sha(out) }, GOLDEN[s], `${s}: key absent`); }
+test('row 1: two days of digest files change nothing: the output is BYTE-FOR-BYTE the output with no digests dir, pinned, in every gates_mode (startup, resume, compact)', () => {
+  const e = fresh(), none = fresh({ digests: false });
+  assert.ok(fs.existsSync(path.join(e.shell, 'digests', '2026-10-06.md')), 'control: the digest files are on disk');
+  for (const s of ['startup', 'resume', 'compact']) { const out = run(e, s, LIB); assert.deepEqual({ bytes: B(out), sha: sha(out) }, GOLDEN[s], `${s}: key absent`); assert.equal(out, run(none, s, LIB), `${s}: the same as with no digests`); assert.doesNotMatch(ctxOf(out), NO_DIGEST, `${s}: no digest text`); }
   const strictOut = Object.fromEntries(['startup', 'resume', 'compact'].map((s) => [s, run(e, s, LIB)]));
-  for (const cfg of [{ gates_mode: 'strict' }, { gates_mode: 'lite' }, { gates_mode: 'warn' }, { gates_mode: true }, { gates_mode: 1 }, { gates_mode: ['light'] }, { gates_mode: null }, { gates_mode: '' }]) {
+  for (const cfg of [{ gates_mode: 'strict' }, { gates_mode: 'light' }, { gates_mode: 'lite' }, { gates_mode: 'warn' }, { gates_mode: true }, { gates_mode: 1 }, { gates_mode: ['light'] }, { gates_mode: null }, { gates_mode: '' }]) {
     for (const s of ['startup', 'resume', 'compact']) assert.equal(run(e, s, LIB, { rawConfig: JSON.stringify({ ambient_lat: '12.3456', ambient_lon: '-65.4321', ambient_label: 'Regina, SK', ambient_tz: 'America/Costa_Rica', ...cfg }) }), strictOut[s], `${JSON.stringify(cfg)} ${s}`);
   }
   for (const raw of ['{ not json', '', '[]']) assert.equal(run(e, 'startup', LIB, { rawConfig: raw }).length > 0, true, `unreadable config ${JSON.stringify(raw)} still produces output`);
-  assert.equal(B(strictOut.startup) > 12000, true, 'control: today\'s startup digest is the 12-13 KB the census measured');
 });
 
 const LIGHT = { gates_mode: 'light' };
-const START_BUDGET = 2200, CONTINUE_BUDGET = 1600;   // measured on this fixture: see the hand-back; bytes of additionalContext
-test('row 2: light, at startup: the digests are counts plus the last three of the newest day, the whole injection under the budget, the counts right', () => {
-  const e = fresh({ config: LIGHT }), strict = ctxOf(run(fresh(), 'startup', LIB)), light = ctxOf(run(e, 'startup', LIB));
-  assert.ok(B(light) <= START_BUDGET, `${B(light)} B is over ${START_BUDGET}`); assert.ok(B(light) < B(strict) / 5, `${B(light)} against ${B(strict)}`);
+test('row 2: light, at startup: no digest block; the ambient block is first and the seat\'s own recent sessions stay', () => {
+  const e = fresh({ config: LIGHT }), light = ctxOf(run(e, 'startup', LIB));
+  assert.doesNotMatch(light, NO_DIGEST, 'no digest text');
   assert.match(light, /^# Shell context \(from ~\/\.claude\/shell\)\n## Ambient context \(Regina, SK\)/, 'the ambient block is first, as before');
-  assert.match(light, /## Recent session digests\n### 2026-10-06\n482 sessions\n/, 'the newest day: its total');
-  const total = (d) => COUNTS[d].reduce((a, b) => a + b, 0); assert.equal(total('2026-10-06'), 482);
-  for (let g = 0; g < CWDS.length; g++) assert.ok(light.includes(`- ${CWDS[g]}: ${COUNTS['2026-10-06'][g]}`), `${CWDS[g]} count`);
-  assert.ok(light.includes(`- ${LIB}: 127 · last ${hms(126, 127)}, ${hms(125, 127)}, ${hms(124, 127)} UTC`), 'the last three, newest first, for the newest day');
-  assert.match(light, new RegExp(`### 2026-10-05\\n${total('2026-10-05')} sessions\\n`), 'the older day: its total'); assert.ok(light.includes(`- ${LIB}: 61\n`) && !light.includes(`- ${LIB}: 61 ·`), 'and counts only');
-  assert.doesNotMatch(light, /\n- \d\d:\d\d:\d\d UTC/, 'no timestamp list left'); assert.match(light, /## Recent sessions in C:\\Consonance\\instances\\librarian\n- 2026-10-09T13:00:00\.000Z/, 'the seat\'s own recent sessions stay');
+  assert.ok(light.includes(`## Recent sessions in ${LIB}\n- 2026-10-09T13:00:00.000Z`), 'the seat\'s own recent sessions stay');
   for (const v of [' light ', 'LIGHT', 'Light']) assert.equal(ctxOf(run(fresh({ config: { gates_mode: v } }), 'startup', LIB)), light, JSON.stringify(v));
   assert.equal(ctxOf(run(e, 'startup', LIB, { rawConfig: '\uFEFF' + JSON.stringify({ ambient_lat: '12.3456', ambient_lon: '-65.4321', ambient_label: 'Regina, SK', ambient_tz: 'America/Costa_Rica', gates_mode: 'light' }) })), light, 'a BOM before the JSON');
 });
 
-test('row 3: light, on resume and compact (a thread that was never dark): counts only, under a smaller budget', () => {
-  const e = fresh({ config: LIGHT });
-  for (const s of ['resume', 'compact']) {
-    const light = ctxOf(run(e, s, LIB)), strict = ctxOf(run(fresh(), s, LIB));
-    assert.ok(B(light) <= CONTINUE_BUDGET, `${s}: ${B(light)} B is over ${CONTINUE_BUDGET}`); assert.ok(B(light) < B(strict) / 8, `${s}: ${B(light)} against ${B(strict)}`);
-    assert.ok(light.includes(`- ${LIB}: 127\n`) && !light.includes(' · last '), `${s}: counts, no times`); assert.match(light, /### 2026-10-06\n482 sessions\n/); assert.match(light, /### 2026-10-05\n\d+ sessions\n/);
-  }
+test('row 3: resume and compact, light and strict: no digest block', () => {
+  for (const s of ['resume', 'compact']) for (const c of [{}, LIGHT]) assert.doesNotMatch(ctxOf(run(fresh({ config: c }), s, LIB)), NO_DIGEST, `${s} ${JSON.stringify(c)}`);
 });
 
 test('row 4: light changes ONLY the digests: the ambient block, the seat\'s own recent sessions, the L3 notices and the night table are the same text as strict', () => {
@@ -123,11 +115,10 @@ test('row 5: the Third Place\'s wake is the same in both modes (no digests eithe
   assert.equal(l, s); assert.doesNotMatch(l, /Recent session digests/); assert.match(l, /Ambient context/); assert.match(l, /Recent sessions in /);
 });
 
-test('row 6: a digest light cannot read is left as it is (nothing is hidden by a parse failure), and the hook never throws', () => {
+test('row 6: a digest file of any shape puts none of its text in the wake, in either mode, and the hook never throws', () => {
   for (const [name, text] of [['no groups', '# 2026-10-06 Digest\n\n## 12 sessions\n'], ['junk', 'x'.repeat(400) + '\n\u0000\n'], ['empty', ''], ['text lines', '# 2026-10-06 Digest\n\n## 3 sessions\n\n### C:\\x\\y\n- 01:02:03 UTC — a first line of text\n- 02:03:04 UTC — another\n- 03:04:05 UTC\n']]) {
     const e = fresh({ config: LIGHT, digests: false, extra: { 'digests/2026-10-06.md': text } }), light = ctxOf(run(e, 'startup', LIB)), strict = ctxOf(run(fresh({ digests: false, extra: { 'digests/2026-10-06.md': text } }), 'startup', LIB));
-    if (name === 'text lines') { assert.ok(light.includes('- C:\\x\\y: 3 · last 03:04:05, 02:03:04, 01:02:03 UTC'), 'a line with text after the time still counts, the text is dropped'); assert.doesNotMatch(light, /a first line of text/); }
-    else assert.equal(light, strict, `${name}: left exactly as strict leaves it`);
+    assert.doesNotMatch(light, /Recent session digests|Digest|a first line of text|x{400}/, `${name}: none of the file in light`); assert.equal(light, strict, `${name}: light and strict the same`);
   }
   const noDir = fresh({ config: LIGHT, digests: false }); assert.doesNotThrow(() => ctxOf(run(noDir, 'startup', LIB)), 'no digests dir at all');
 });

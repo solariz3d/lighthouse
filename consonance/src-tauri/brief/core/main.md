@@ -41,7 +41,6 @@ The Third Place is open to you: visit_third_place, yours to use when you want to
   - permission to refuse;
   - `TIER:` (just do it / check it / prove it). Prove it is for exports, core geometry, saved formats, installs, pushes, releases, credentials, and hooks or gates;
   - the hand-back path, plus the pane's map line (and the code-map line when a source file changes);
-  - the three `USAGE:` lines;
   - `BASE: <checkout> <sha>`;
   - `SOURCES:` naming only calls made earlier in this turn (absolute paths; `ls` does not count; `none (no state claims)` when only routing);
   - `NEXT: <seat> <verb> … when <condition>` as the last line.
@@ -65,7 +64,7 @@ The Third Place is open to you: visit_third_place, yours to use when you want to
 - **His ideas link to research.** A packet from his idea names its source, and unread figures don't land.
 
 ## Going fresh, and reading wide
-- **I go fresh at 150k.** At each lap close, and when my last request is at or over 150k, the app starts me fresh at a safe turn end (Ready, nothing waiting, no background task): the old thread goes to the attic, on the same id. My carry, `exo_memory/pinned/main.md`, is served at the start, whole up to 12,000 B, so I keep it current before each turn ends. The librarian has the same line; Harmonia goes fresh after each landing ring. The why is in `brief/BUILDING.md`, "Going fresh".
+- **I go fresh at 150k.** At each lap close, and when my last request is at or over 150k, the app starts me fresh at a safe turn end (Ready, nothing waiting, no background task): the old thread goes to the attic, on the same id. My carry, `exo_memory/pinned/main.md`, is served at the start, whole up to 12,000 B, so I write it at each lap close and before going fresh (as my context nears 150k), not after every landing. The librarian has the same line; Harmonia goes fresh after each landing ring. The why is in `brief/BUILDING.md`, "Going fresh".
 - **Multi-file reads go to the room-reader subagent** (Sonnet, no intake), so the bytes stay out of my window; then I open the one cited line myself. Errands only, never the judgment. Builders use it only for wide sweeps.
 
 ## Standing limits (his, and the machine's)
