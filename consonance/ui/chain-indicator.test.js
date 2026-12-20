@@ -97,6 +97,35 @@ t('a FAILED delivery is not a hop — "chair_inject" (underscore) is the failure
   assert.strictEqual(C.readHop(failed), null);
 });
 
+// D746 (gap 8): the end ring's row names the lander it rings (main.rs `counted_ring_row`).
+const LANDING = chair('landing-ring P -> Harmonia [Received]: "exo_memory/handback/p-d900-x-P_2026-12-19.md"', T0);
+
+t('the landing ring (`landing-ring <L> -> Harmonia`) is a hand-back hop from pane P, and names Harmonia, not LIB', () => {
+  const h = C.readHop(LANDING);
+  assert.ok(h, 'the landing ring is a hop');
+  assert.strictEqual(h.kind, 'handback');
+  assert.strictEqual(h.letter, 'P');
+  assert.strictEqual(h.to, 'harmonia');
+  assert.strictEqual(h.confirmed, true);
+  assert.strictEqual(C.readActor(LANDING), 'P');
+  const v = C.chainView([LANDING], T0 + 60000, {});
+  assert.match(String(v.why), /pane P -> Harmonia/, 'the tooltip names the seat it went to: ' + v.why);
+  assert.doesNotMatch(String(v.why), /pane P -> LIB/, v.why);
+});
+
+t('the old `call_librarian <L> -> LIB` hand-back still reads as before (board history)', () => {
+  const h = C.readHop(HANDBACK);
+  assert.strictEqual(h.kind, 'handback');
+  assert.strictEqual(h.to, 'lib');
+  assert.strictEqual(C.readActor(HANDBACK), 'C');
+  assert.match(String(C.chainView([HANDBACK], T0 + 60000, {}).why), /pane C -> LIB/);
+});
+
+t('a refused or failed landing ring is not a hop', () => {
+  assert.strictEqual(C.readHop(chair('landing-ring P REFUSED — Harmonia (the lander) is not awake — nothing was delivered', T0)), null);
+  assert.strictEqual(C.readHop(chair('landing-ring P -> Harmonia FAILED: pane gone', T0)), null);
+});
+
 t('a refused call_librarian is not a hop', () => {
   assert.strictEqual(C.readHop(chair('call_librarian E REFUSED - no address row for this mount', T0)), null);
   assert.strictEqual(C.readHop(chair('call_librarian E -> LIB FAILED: pane not found', T0)), null);
@@ -208,7 +237,12 @@ t('main.rs still emits the three audit formats this chip parses', () => {
     'the dispatch audit format changed in main.rs — this chip would go silently blank');
   // AMENDED (L295): the hand-back row's shape moved into main.rs `counted_ring_row`, which the direct path (its Debug receipt,
   // unchanged bytes) and the drain (`DeliveredFromQueue`, read here as delivered but not confirmed) both call.
-  assert.ok(rs.includes('"call_librarian {letter} -> LIB [{receipt}]'),
+  // AMENDED (D746, by rule: gap 8's label): was `call_librarian {letter} -> LIB [{receipt}]`; RE_HANDBACK reads both. Read inside
+  // `counted_ring_row`'s own body: main.rs's tests quote the string too, so a whole-file search passed with the shape gone.
+  const shapeAt = rs.indexOf('\nfn counted_ring_row(');
+  assert.ok(shapeAt >= 0, 'main.rs has no counted_ring_row');
+  const shape = rs.slice(shapeAt, rs.indexOf('\n}\n', shapeAt));
+  assert.ok(shape.includes('"landing-ring {letter} -> Harmonia [{receipt}]'),
     'the hand-back audit format changed in main.rs');
   assert.ok(rs.includes('counted_ring_row(letter, &format!("{receipt:?}"), &preview)'),
     'the direct path no longer writes the Debug-formatted receipt through the one shape');

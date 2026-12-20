@@ -16391,11 +16391,14 @@ mod newest_order_tests {
 }
 
 
-/// The one shape of the row chain-status.js reads as a pane's hand-back (`CALL_LIB_RE`, `^call_librarian ([A-Z][A-Z0-9]*) -> LIB \[`),
-/// written by both paths: `pane_call_librarian_exec` on a direct delivery (its receipt) and `drain_inboxes` on a queued one
-/// (`DeliveredFromQueue`). Change the shape and change the reader in the same commit.
+/// The one shape of the row chain-status.js reads as a pane's hand-back (`CALL_LIB_RE`), written by both paths:
+/// `pane_call_librarian_exec` on a direct delivery (its receipt) and `drain_inboxes` on a queued one (`DeliveredFromQueue`).
+/// D746 (gap 8): the end ring goes to Harmonia, so the row names it: `landing-ring <L> -> Harmonia [..]`. It read
+/// `call_librarian <L> -> LIB [..]` before, and every reader still reads that shape for board history: chain-status.js
+/// (`CALL_LIB_RE`, `RING_ROW_RE`), lap-row.js `deliveryStation`, tier-time.js `RING`, ui/chain-indicator.js (`RE_LANDING`).
+/// Change the shape and change those readers in the same commit.
 fn counted_ring_row(letter: &str, receipt: &str, preview: &str) -> String {
-    format!("call_librarian {letter} -> LIB [{receipt}]: \"{preview}\"")
+    format!("landing-ring {letter} -> Harmonia [{receipt}]: \"{preview}\"")
 }
 
 /// L370 (pane C, piece 4 fix 6): THE ONE SHAPE of a graph delivery's counted board row, beside `counted_ring_row` and for the same reason.
@@ -16640,9 +16643,28 @@ mod l295_interrupt_rule_tests {
     }
     #[test]
     fn row5_the_counted_row_is_the_shape_chain_status_reads() {
+        // AMENDED (D746, by rule: the row names the lander it rings, gap 8): was `call_librarian <L> -> LIB [`.
         let r = counted_ring_row("A", "DeliveredFromQueue", "exo_memory/handback/p-x.md");
-        assert!(r.starts_with("call_librarian A -> LIB ["), "{r}");
-        assert_eq!(counted_ring_row("B", &format!("{:?}", Receipt::Received), "p"), "call_librarian B -> LIB [Received]: \"p\"", "the direct path's bytes are unchanged");
+        assert!(r.starts_with("landing-ring A -> Harmonia ["), "{r}");
+        assert_eq!(counted_ring_row("B", &format!("{:?}", Receipt::Received), "p"), "landing-ring B -> Harmonia [Received]: \"p\"", "the direct path's receipt is its Debug form");
+    }
+    /// D746 (gap 8): the end ring goes to Harmonia (`pane_call_librarian_exec`'s `dest` is HARMONIA_SID), so no row it writes,
+    /// counted, refused or failed, may say the librarian was rung.
+    #[test]
+    fn the_landing_ring_rows_name_harmonia_and_never_the_librarian() {
+        for receipt in ["Received", "Unconfirmed", "DeliveredFromQueue"] {
+            let r = counted_ring_row("P", receipt, "exo_memory/handback/p-x.md");
+            assert!(r.contains("-> Harmonia [") && !r.contains("LIB") && !r.contains("librarian"), "{r}");
+        }
+        let s = include_str!("main.rs");
+        let at = s.find(concat!("\nfn pane_call_librarian", "_exec(")).expect("the end ring's exec");
+        let exec = &s[at..at + s[at..].find("\n}\n").unwrap()];
+        assert!(exec.contains("let dest = HARMONIA_SID;"), "the end ring's destination is Harmonia");
+        for row in exec.split("chair_audit(app, ").skip(1) {
+            let row = &row[..row.find(";\n").unwrap_or(row.len())];
+            assert!(!row.contains(concat!("call_", "librarian")) && !row.contains("-> LIB"), "a landing-ring board row names the librarian: {row}");
+        }
+        assert_eq!(exec.matches("chair_audit(app, ").count(), 4, "no letter, Harmonia not awake, success, failure");
     }
     #[test]
     fn row5_counted_once_on_delivery_never_at_queue_time() {
@@ -20525,7 +20547,7 @@ fn ring_reply(dest: &str, receipt: Receipt) -> String {
 fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> String {
     let Some(letter) = from.filter(|l| !l.is_empty()) else {
         let out = "your mount carries no letter — connect through your lettered mcp config; an unnamed voice is not delivered".to_string();
-        chair_audit(app, format!("call_librarian REFUSED — {out}"));
+        chair_audit(app, format!("landing-ring REFUSED — {out}"));
         return out;
     };
     let dest = HARMONIA_SID;
@@ -20533,7 +20555,7 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
     let door = ring_door(panes.0.lock().unwrap().contains_key(dest), respawning(dest));
     if door == RingDoor::Refuse {
         let out = "Harmonia (the lander) is not awake — nothing was delivered".to_string();
-        chair_audit(app, format!("call_librarian {letter} REFUSED — {out}"));
+        chair_audit(app, format!("landing-ring {letter} REFUSED — {out}"));
         return out;
     }
     let msg = format!("[pane:{letter}] {text}");
@@ -20563,8 +20585,8 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
     };
     match delivered {
         Ok(_) => {
-            // `chain-status.js` reads this exact shape (`call_librarian <letter> -> LIB [Received]`)
-            // as the letter's hand-back. Change the shape and change the reader in the same commit.
+            // `chain-status.js` reads this exact shape (`landing-ring <letter> -> Harmonia [Received]`, D746)
+            // as the letter's hand-back. Change the shape and change the readers in the same commit (`counted_ring_row` names them).
             chair_audit(app, counted_ring_row(letter, &format!("{receipt:?}"), &preview));
             // L218: a listed builder pane over the dial is cut once this hand-back's turn ends (nothing at all with the key empty).
             // L368 piece 2: unless the hand-back retires it: retire wins over the cut (the session is ending anyway).
@@ -20574,7 +20596,7 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
             ring_reply("Harmonia", receipt)
         }
         Err(e) => {
-            chair_audit(app, format!("call_librarian {letter} -> LIB FAILED: {e}"));
+            chair_audit(app, format!("landing-ring {letter} -> Harmonia FAILED: {e}"));
             format!("delivery failed: {e}")
         }
     }
@@ -27085,7 +27107,8 @@ mod pane_call_tests {
         assert!(b.contains("counted_ring_row(letter, &format!(\"{receipt:?}\"), &preview)"), "the direct path writes the counted row through the one shape");
         let src = include_str!("main.rs");
         let f = &src[src.find(concat!("fn counted_ring", "_row(")).expect("the shape")..];
-        assert!(f[..f.find("\n}\n").unwrap()].contains("\"call_librarian {letter} -> LIB [{receipt}]"), "chain-status.js CALL_LIB_RE reads exactly this shape");
+        // AMENDED (D746, by rule: gap 8's label): was `call_librarian {letter} -> LIB [{receipt}]`; CALL_LIB_RE reads both.
+        assert!(f[..f.find("\n}\n").unwrap()].contains("\"landing-ring {letter} -> Harmonia [{receipt}]"), "chain-status.js CALL_LIB_RE reads exactly this shape");
     }
 }
 

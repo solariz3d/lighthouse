@@ -142,3 +142,25 @@ test('a lap that lands, is cut down to just do it, lands again and then comes ba
   ]);
   assert.deepStrictEqual(T.wrongCounts(raised, {})['just do it'].wrongLaps, ['D686']);
 });
+
+// D746 (gap 8): the end ring's row names the lander it rings (`landing-ring <L> -> Harmonia`); the old `call_librarian <L> -> LIB` still reads.
+test('the landing ring (`landing-ring <L> -> Harmonia`) is the hand-back ring that names the lap', () => {
+  const rows = [
+    chair('16:33:13', 'chair injected (chair: m) -> c88 [delivered]: D746 just do it.'),
+    chair('16:40:00', 'landing-ring P -> Harmonia [Received]: "D746 green at every sink"'),
+  ];
+  const [l] = T.laps(rows, { offMin: OFF });
+  assert.strictEqual(l.ring, at('16:40:00'));
+  assert.strictEqual(l.ringPane, 'P');
+});
+
+test('the old `call_librarian <L> -> LIB` ring still reads beside the new one; the first that names the lap counts', () => {
+  const rows = [
+    chair('16:33:13', 'chair injected (chair: m) -> c88 [delivered]: D746 just do it.'),
+    chair('16:38:00', 'call_librarian O -> LIB [Received]: "D746 done"'),
+    chair('16:40:00', 'landing-ring P -> Harmonia [Received]: "D746 green at every sink"'),
+  ];
+  const [l] = T.laps(rows, { offMin: OFF });
+  assert.strictEqual(l.ring, at('16:38:00'));
+  assert.strictEqual(l.ringPane, 'O');
+});

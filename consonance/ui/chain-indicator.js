@@ -113,6 +113,8 @@
   // confirmed, and v1 of this file conflated them at all three edges.
   var RE_DISPATCH = /^chair injected \(chair: [^)]*\) -> ([0-9a-f]{1,8}) \[([^\]]*)\]/;
   var RE_HANDBACK = /^call_librarian ([A-Z][A-Z0-9]*) -> LIB \[([^\]]*)\]/;
+  // D746 (gap 8): the end ring to the lander now names it (main.rs `counted_ring_row`); RE_HANDBACK above still reads the old rows.
+  var RE_LANDING = /^landing-ring ([A-Z][A-Z0-9]*) -> Harmonia \[([^\]]*)\]/;
   var RE_RING = /^call_chair -> Main \[([^\]]*)\]/;
   // D476: the Third Place's ring to the librarian (ADDRESS_TABLE row 3). Read for its ACTOR, and never a hop: the Third Place is
   // not a loop station, so its ring moves no arrow and opens no dwell.
@@ -167,6 +169,8 @@
     if (m) return { kind: 'dispatch', from: 'orch', to: 'pane', paneId: m[1], receipt: m[2], confirmed: confirmedReceipt('dispatch', m[2]) };
     m = RE_HANDBACK.exec(text);
     if (m) return { kind: 'handback', from: 'pane', to: 'lib', letter: m[1], receipt: m[2], confirmed: confirmedReceipt('handback', m[2]) };
+    m = RE_LANDING.exec(text);   // D746: the same hand-back hop, to the lander it actually reached
+    if (m) return { kind: 'handback', from: 'pane', to: 'harmonia', letter: m[1], receipt: m[2], confirmed: confirmedReceipt('handback', m[2]) };
     m = RE_HARMONIA.exec(text);   // L368: the lander's landing, a hand-back to LIB from Harmonia's own seat
     if (m) return { kind: 'handback', from: 'pane', to: 'lib', letter: 'harmonia', receipt: m[1], confirmed: confirmedReceipt('handback', m[1]) };
     m = RE_RING.exec(text);
@@ -187,7 +191,7 @@
     if (RE_THIRD_PLACE.test(text)) return 'third-place';
     if (RE_HARMONIA.test(text)) return 'harmonia';
     if (RE_DISPATCH.test(text)) return 'orch';
-    var m = RE_HANDBACK.exec(text);
+    var m = RE_HANDBACK.exec(text) || RE_LANDING.exec(text);
     if (m) return m[1];
     if (RE_RING.test(text)) return 'LIB';
     if (RE_GRAPH_RED.test(text)) return 'graph';         // L370: the graph rang, not the librarian
@@ -451,7 +455,7 @@
   function hopLabel(hop, letters) {
     switch (hop.kind) {
       case 'dispatch': return 'orch -> pane ' + paneLabel(hop.paneId, letters);
-      case 'handback': return 'pane ' + hop.letter + ' -> LIB';
+      case 'handback': return 'pane ' + hop.letter + ' -> ' + (hop.to === 'harmonia' ? 'Harmonia' : 'LIB');
       case 'ring': return 'LIB -> orch';
       case 'graph-red': return 'graph ' + hop.lap + ' ' + hop.from + '→' + hop.to + ' -> orch (a gate is red)';
       default: return '?';

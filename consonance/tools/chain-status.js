@@ -761,7 +761,10 @@ const DISPATCH_RE = /^chair injected \([^)]*\) -> ([0-9a-fA-F][0-9a-fA-F-]{5,}) 
  *  `pane_call_librarian_exec`). Group 1 is the MOUNT LETTER, written by the system. Receipt state is
  *  deliberately not required to read `Received`: a written-but-unconfirmed hand-back is still a
  *  hand-back the pane made, and the existing board-post signal never required a receipt either. */
-const CALL_LIB_RE = /^call_librarian ([A-Z][A-Z0-9]*) -> LIB \[/;
+const CALL_LIB_RE = /^(?:call_librarian ([A-Z][A-Z0-9]*) -> LIB|landing-ring ([A-Z][A-Z0-9]*) -> Harmonia) \[/;
+// D746 (gap 8): the end ring has gone to Harmonia since L383, and its row now says so (main.rs `counted_ring_row`:
+// `landing-ring <L> -> Harmonia [<receipt>]`). The old `call_librarian <L> -> LIB` shape still reads, for board history.
+const callLibLetter = (m) => m[1] || m[2];
 // D628: the hand-back pointer inside a call_librarian audit row (the row clips the ring's text, and a pointer comes first by the rule).
 const HANDBACK_PTR_RE = /exo_memory\/handback\/[A-Za-z0-9._\-\/]+?\.md\b/;
 
@@ -977,18 +980,23 @@ function queuedPart(list, now) {
 // AskUserQuestion waiting on the keeper (02:04:45Z → 05:32:16Z). The test fixes it as SILENT.
 const UNRECEIVED_MS = 10 * 60 * 1000;
 const UNRECEIVED_LOOKBACK_MS = 24 * 60 * 60 * 1000;   // an older unpaid ring is history, not a live fault
-const RING_ROW_RE = /^(?:call_chair -> Main|call_librarian ([A-Z][A-Z0-9]*) -> LIB) \[(\w+)\]: "([\s\S]*)"$/;
+const RING_ROW_RE = /^(?:call_chair -> Main|call_librarian ([A-Z][A-Z0-9]*) -> LIB|landing-ring ([A-Z][A-Z0-9]*) -> Harmonia) \[(\w+)\]: "([\s\S]*)"$/;
+const HARMONIA_SID = '4a000000-0000-4000-8000-0000004a4a01';   // main.rs HARMONIA_SID, copied for the reason fromConfig() states
 const squash = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ');
 
 /** A call_chair / call_librarian audit row, split; or null. */
 function ringRow(text) {
   const m = RING_ROW_RE.exec(String(text || ''));
   if (!m) return null;
+  if (m[2]) {   // D746: the landing ring, whose receiver is Harmonia
+    return { from: m[2], to: 'Harmonia', receiver: HARMONIA_SID, receipt: m[3],
+      key: squash('[pane:' + m[2] + '] ' + squash(m[4].replace(/…$/, '')).slice(0, 60)) };
+  }
   const toMain = !m[1];
   return {
     from: toMain ? 'librarian' : m[1], to: toMain ? 'chair' : 'librarian',
-    receiver: toMain ? MAIN_SID : LIBRARIAN_SID, receipt: m[2],
-    key: squash((toMain ? '[librarian:LIB] ' : '[pane:' + m[1] + '] ') + squash(m[3].replace(/…$/, '')).slice(0, 60)),
+    receiver: toMain ? MAIN_SID : LIBRARIAN_SID, receipt: m[3],
+    key: squash((toMain ? '[librarian:LIB] ' : '[pane:' + m[1] + '] ') + squash(m[4].replace(/…$/, '')).slice(0, 60)),
   };
 }
 
@@ -1006,7 +1014,7 @@ function unreceived(rows, now) {
   }
   if (!rings.length) return [];
   for (const e of sorted) {
-    if (e.role !== 'user' || (e.pane !== MAIN_SID && e.pane !== LIBRARIAN_SID)) continue;
+    if (e.role !== 'user' || (e.pane !== MAIN_SID && e.pane !== LIBRARIAN_SID && e.pane !== HARMONIA_SID)) continue;
     const text = squash(e.text);
     const r = rings.find(x => !x.paid && x.receiver === e.pane && e.ts >= x.since - 5000 && text.includes(x.key));
     if (r) r.paid = true;
@@ -1236,7 +1244,7 @@ function collation(opts = {}) {
     // `pane_call_librarian_exec` (its test names this reader).
     const c = CALL_LIB_RE.exec(String(e.text || ''));
     if (c) {
-      const L = toLetter(c[1], letters);
+      const L = toLetter(callLibLetter(c), letters);
       if (L && e.ts > (posted.get(L) || 0)) posted.set(L, e.ts);
       // D628: the pointer the ring carried, for the librarian's owed visit. Only when asked, so every other caller's result is unchanged.
       if (opts.withPointers && L && e.ts > anchor) {

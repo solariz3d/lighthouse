@@ -1186,6 +1186,28 @@ test('gate/delivery: a REFUSAL or a FAILURE is not a delivery - the clause the w
   cleanup();
 });
 
+// D746 (gap 8): the end ring goes to Harmonia and its row says so (main.rs `counted_ring_row`). Harmonia holds no baton, so the
+// landing ring is read as a delivery to `harmonia`, which no holder matches: it can no longer stand in for a ring to the librarian.
+test('gate/delivery: the landing ring (`landing-ring <L> -> Harmonia`) reads as harmonia, never as the librarian', () => {
+  const { mod, cleanup } = fixture();
+  assert.strictEqual(mod.deliveryStation('landing-ring K -> Harmonia [Received]: "hi"'), 'harmonia');
+  assert.strictEqual(mod.deliveryStation('landing-ring K -> Harmonia [DeliveredFromQueue]: "hi"'), 'harmonia');
+  assert.strictEqual(mod.deliveryStation('landing-ring K -> Harmonia [NotAttempted]: "hi"'), null, 'never attempted is no delivery');
+  assert.strictEqual(mod.deliveryStation('landing-ring K -> Harmonia FAILED: pane gone'), null);
+  assert.strictEqual(mod.deliveryStation('landing-ring K REFUSED — Harmonia (the lander) is not awake — nothing was delivered'), null);
+  const g = mod.gateVerdict({ prevHolder: 'panes', windowStart: 0, holder: 'librarian', by: 'panes', armed: true,
+    deliveries: [{ ts: 10, station: mod.deliveryStation('landing-ring K -> Harmonia [Received]: "hi"') }] });
+  assert.strictEqual(g.verdict, 'refuse', 'a ring that reached Harmonia does not hand the baton to the librarian');
+  cleanup();
+});
+
+test('gate/delivery: the old `call_librarian <L> -> LIB` shape still reads as the librarian (board history)', () => {
+  const { mod, cleanup } = fixture();
+  assert.strictEqual(mod.deliveryStation('call_librarian K -> LIB [Received]: "hi"'), 'librarian');
+  assert.strictEqual(mod.deliveryStation('call_librarian [harmonia] -> LIB [Received]: "landed"'), 'librarian', 'the lander\'s own ring to LIB');
+  cleanup();
+});
+
 // L370 (pane C, piece 4 fix 5, red first): the graph's two board rows (main.rs `graph_delivery_row`) resolve to a station, so a
 // graph edge is a ring of the panes' station and a graph's red ring to MAIN is a ring of the chair's.
 test('gate/delivery: a graph edge is a delivery to the panes, and a graph red ring is one to the chair', () => {

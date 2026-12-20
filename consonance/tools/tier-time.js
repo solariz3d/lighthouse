@@ -19,7 +19,8 @@ const path = require('path');
 
 const LAP = /\b([DL]\d{2,4}[a-z]?)\b/;
 const DISPATCH = /^chair injected \([^)]*\) -> (\S+)[^:]*:\s*(?:\[[^\]]*\]\s*)?(.*)$/s;
-const RING = /^call_librarian (\S+) -> LIB\b[^:]*:\s*(.*)$/s;
+// D746: the end ring's row names the lander it rings, `landing-ring <L> -> Harmonia [..]`; the old `call_librarian <L> -> LIB` still reads.
+const RING = /^(?=call_librarian \S+ -> LIB\b|landing-ring \S+ -> Harmonia\b)\S+ (\S+) -> \S+\b[^:]*:\s*(.*)$/s;
 const PACKET = /exo_memory[\\/]loop[\\/](packet_[^\s`'")\]]+?\.md)/g;
 const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 

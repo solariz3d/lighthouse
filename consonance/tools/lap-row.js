@@ -882,6 +882,7 @@ function stationOfPaneCwd(cwd) {
  *   main.rs:6723  chair_inject (chair: M) -> {id}: DELIVERY FAILED (...)        <- NOT a delivery
  *   main.rs:6851  call_chair -> Main [Received|Unconfirmed]: "..."
  *   main.rs:6917  call_librarian {letter} -> LIB [Received|Unconfirmed]: "..."
+ *   counted_ring_row  landing-ring {letter} -> Harmonia [..]: "..."   (D746: the line above's new shape; harmonia, no baton)
  *   gate_or_queue QUEUED -> {id} ...   queued behind a busy pane; it lands, so it counts
  *
  * `call_librarian`'s success shape has NEVER appeared on this board (0 lines, all time) — every
@@ -911,6 +912,11 @@ function deliveryStation(text, panes) {
   if (/^call_chair -> Main \[NotAttempted\]|^call_librarian \S+ -> LIB \[NotAttempted\]/.test(t)) return null;
   if (/^call_chair -> Main \[/.test(t)) return 'chair';
   if (/^call_librarian \S+ -> LIB \[/.test(t)) return 'librarian';
+  /* D746 (gap 8): the end ring to the lander, main.rs `counted_ring_row` (it wrote `call_librarian <L> -> LIB` before, and the
+   * line above still reads that shape for history). Harmonia holds no baton, so `harmonia` matches no holder: a landing ring is
+   * never read as a ring to the librarian. NotAttempted is refused inside the bracket, as above. */
+  if (/^landing-ring \S+ -> Harmonia \[NotAttempted\]/.test(t)) return null;
+  if (/^landing-ring \S+ -> Harmonia \[/.test(t)) return 'harmonia';
   /* L370 (pane C, piece 4 fix 5): the graph's two board rows, main.rs `graph_delivery_row`. An edge `hand_on` delivered into a
    * builder pane is a ring of the panes' station; the graph's red ring into MAIN (a gate red, or no edge) is a ring of the chair's,
    * so the row that hands the baton to the chair after it passes this gate. NotAttempted is refused inside the bracket, as above. */
