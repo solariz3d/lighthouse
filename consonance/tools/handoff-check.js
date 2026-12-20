@@ -7,14 +7,14 @@
 // hour (librarian/2026-12-06.laptop.md: a handoff that rode only on a branch, a ring that never reached the waiting pane, a restart given before
 // the close-out, approved items found unbuilt only when he asked). A rule held in memory did not hold. This prints the state instead.
 //
-//   node consonance/tools/handoff-check.js            all seven checks; writes its lines to <data>/handoff-check.json for --fast to reuse
-//   node consonance/tools/handoff-check.js --fast     no network and no install.ps1: checks 4 and 6 come from the last full run, with its time
+//   node consonance/tools/handoff-check.js            all eight checks; writes its lines to <data>/handoff-check.json for --fast to reuse
+//   node consonance/tools/handoff-check.js --fast     no network and no install.ps1: checks 4, 6 and 8 come from the last full run, with its time
 //   --json   the lines as JSON        --repo <path>   another checkout (default: this file's repo)        --exe <path>   judge that exe
 //
 // Each line is OK, OWED or STALE, with its check and the sha or file. OWED: something is due and not yet done or not yet on origin. STALE: a
 // record says done and the record is wrong (its sha is not on origin/main), or a local copy is behind origin. Exit 0 always: it warns.
 //
-// THE SEVEN CHECKS.
+// THE EIGHT CHECKS.
 // 1 main       local main against origin/main; every handoff file in the working tree (a name with "handoff" under exo_memory/loop or
 //              exo_memory/handback) that is absent on origin/main or differs from it; and the newest lighthouse handoff written FOR this
 //              machine (handoff_lighthouse_<date>-<other machine>.md), read from origin/main.
@@ -38,12 +38,20 @@
 //              heading, the next pass's pointer; MATCH, or a lap open since, is OK; a malformed line 3 is STALE.
 // 6 releases   each private release the two newest handoffs name (`<tag>` on <repo>), its named assets and its "(N assets" count, by gh release view.
 //
+// 8 worktrees  every git worktree of this repo, and of each repo with a worktree directly under the scratch folder (scratch.js's root, read
+//              from each one's .git file), main checkouts aside: changed tracked files, or a HEAD with commits on no origin ref, read OWED,
+//              newest folder first, 8 a line and the rest folded into one OWED count line (its items in --json). Read only: it removes and
+//              cleans nothing. Full runs only, like 4 and 6 (D745: about 13 s warm and 37 s cold over 107 lighthouse worktrees on D, from git
+//              status); --fast shows the last full run's lines.
+//
 // LIMITS. It does not fetch: origin/main is as of the last fetch, and the header says how old that is. A branch landed by fast-forward keeps
 // its commits' own times, so check 3 can miss code written before a build and fast-forwarded after it; the room lands by merge.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { listWorktrees } = require('./worktree-sweep.js');
+const { scratchRoot } = require('./scratch.js');
 
 const REPO_DEFAULT = path.resolve(__dirname, '..', '..');
 const ORIGIN = 'refs/remotes/origin/main';
@@ -256,6 +264,73 @@ function checkOwed(repo) {
   return out;
 }
 
+// ---- 8. worktrees -----------------------------------------------------------------------------------------------------------------
+// His 12-09 07:41: "noticed scratch folders get left behind lots". Work kept only in a worktree (a probe never committed, commits never
+// pushed) is owed to the push like an unlanded branch, and git worktree list is where it shows. Read only: this check removes nothing.
+const WORKTREE_CAP = 8;   // owing worktrees shown one a line, newest folder first; the rest fold into one OWED count line (the wake's hook cap)
+
+/** The repositories that hold the worktrees directly under `dir` (the scratch folder), from each one's `.git` file
+ *  (`gitdir: <repo>/.git/worktrees/<name>`). A folder with no such file, or a clone with a .git folder, is not a worktree. */
+function reposOfScratch(dir) {
+  let es; try { es = fs.readdirSync(dir, { withFileTypes: true }); } catch (_) { return []; }
+  const repos = new Map();
+  for (const e of es) {
+    if (!e.isDirectory()) continue;
+    let t; try { t = fs.readFileSync(path.join(dir, e.name, '.git'), 'utf8'); } catch (_) { continue; }
+    const m = /^gitdir:\s*(.+?)\s*$/m.exec(t);
+    if (!m) continue;
+    const gitdir = path.resolve(dir, e.name, m[1]);
+    if (path.basename(path.dirname(gitdir)).toLowerCase() !== 'worktrees') continue;
+    const common = path.dirname(path.dirname(gitdir));
+    const repo = path.basename(common).toLowerCase() === '.git' ? path.dirname(common) : common;   // a bare repo is its own common dir
+    if (!repos.has(repo.toLowerCase())) repos.set(repo.toLowerCase(), repo);
+  }
+  return [...repos.values()];
+}
+
+/** Every worktree of each repo but its main checkout (check 1 reads that one): changed tracked files, or a HEAD with commits on no origin
+ *  ref, read OWED. Untracked files are not counted (build output and logs live there). One rev-list per repo answers every HEAD. */
+function checkWorktrees(repos, { cap = WORKTREE_CAP } = {}) {
+  const out = [], owing = [], seen = new Set();
+  let read = 0;
+  for (const repo of repos) {
+    const key = path.resolve(repo).toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const remotes = git(repo, ['remote']);
+    if (remotes === null) { out.push(L('OWED', 'worktrees', `${repo}: not read (git remote failed)`)); continue; }
+    if (!remotes.split(/\r?\n/).includes('origin')) { out.push(L('OWED', 'worktrees', `${repo}: no origin remote, so its worktrees were not read against one`)); continue; }
+    let wts; try { wts = listWorktrees(repo); } catch (e) { out.push(L('OWED', 'worktrees', `${repo}: not read: ${short(String(e.message), 80)}`)); continue; }
+    const rest = wts.slice(1).filter((w) => w.head && !w.prunable && fs.existsSync(w.path));
+    const offOut = rest.length ? git(repo, ['rev-list', '--stdin', '--not', '--remotes=origin'], rest.map((w) => w.head).join('\n') + '\n') : '';
+    if (offOut === null) { out.push(L('OWED', 'worktrees', `${repo}: not read (git rev-list against origin failed)`)); continue; }
+    const off = new Set(offOut.split(/\r?\n/).filter(Boolean));   // a HEAD is listed exactly when it has a commit no origin ref reaches
+    for (const w of rest) {
+      read++;
+      const st = git(w.path, ['status', '--porcelain', '--untracked-files=no']);
+      const changed = st === null ? null : st.split(/\r?\n/).filter(Boolean).length;
+      const ahead = off.has(w.head);
+      if (changed === 0 && !ahead) continue;
+      const why = [changed === null ? 'git status failed' : changed ? `${changed} tracked file(s) changed` : null,
+        ahead ? `HEAD ${w.head.slice(0, 9)} is not on origin` : null].filter(Boolean).join('; ');
+      let at = 0; try { at = fs.statSync(w.path).mtimeMs; } catch (_) { /* gone between the list and now: still owed as read */ }
+      owing.push({ at, text: `${w.path} (${w.branch || 'detached'}): ${why}` });
+    }
+  }
+  owing.sort((a, b) => b.at - a.at);
+  for (const o of owing.slice(0, cap)) out.push(L('OWED', 'worktrees', o.text));
+  if (owing.length > cap) {
+    const more = owing.slice(cap);
+    out.push({ ...L('OWED', 'worktrees', `${more.length} more worktree(s) with changed tracked files or commits not on origin, folded; each is in --json (this line's items)`), folded: more.length, items: more.map((o) => o.text) });
+  }
+  out.push(L('OK', 'worktrees', `${read} worktree(s) read in ${seen.size} repo(s): tracked files, and HEAD against origin`));
+  return out;
+}
+function worktreeRepos(repo) {
+  let scratch = null; try { scratch = scratchRoot(); } catch (_) { /* no scratch root: the checked repo alone */ }
+  return [repo, ...(scratch ? reposOfScratch(scratch) : [])];
+}
+
 // ---- 7. lap ----------------------------------------------------------------------------------------------------------------------
 // The laps on the machine this check names (one lap open at a time per machine, ruled 05:0x on 12-06): the open lap, each `parallel` lap
 // beside it, and STALE when two rows read open at once on this machine. Then the newest scan file (checkScan).
@@ -430,16 +505,17 @@ function run({ repo = REPO_DEFAULT, fast = false, exe } = {}) {
   ];
   if (fast) {
     let cached = null; try { cached = JSON.parse(fs.readFileSync(cachePath(), 'utf8')); } catch (_) { /* no full run yet */ }
-    for (const check of ['hooks', 'releases']) {
+    for (const check of ['hooks', 'releases', 'worktrees']) {
       const got = cached && Array.isArray(cached.lines) ? cached.lines.filter((l) => l.check === check) : [];
       if (got.length) lines.push(...got.map((l) => L(l.state, check, `${l.text} (as of the full run at ${cached.at})`)));
       else lines.push(L('OWED', check, 'not read in --fast and no full run cached: run node consonance/tools/handoff-check.js'));
     }
   } else {
-    lines.push(...guard('hooks', () => checkHooks(repo)), ...guard('releases', () => checkReleases(repo, machine)));
+    lines.push(...guard('hooks', () => checkHooks(repo)), ...guard('releases', () => checkReleases(repo, machine)),
+      ...guard('worktrees', () => checkWorktrees(worktreeRepos(repo))));
   }
   lines.push(...guard('owed', () => checkOwed(repo)), ...guard('lap', () => checkLap(repo, machine)));
-  const order = ['main', 'branches', 'app', 'board', 'hooks', 'owed', 'lap', 'releases'];
+  const order = ['main', 'branches', 'worktrees', 'app', 'board', 'hooks', 'owed', 'lap', 'releases'];
   lines = lines.sort((a, b) => order.indexOf(a.check) - order.indexOf(b.check));
   const synced = originSynced(repo);
   const head = `[handoff-check] machine ${machine} · ${iso(Date.now())} · origin/main ${(git(repo, ['rev-parse', '--short=9', ORIGIN]) || '?').trim()}, last fetched ${synced ? iso(synced) : 'not readable'}${fast ? ' · --fast' : ''}`;
@@ -461,6 +537,6 @@ function main(argv) {
   process.stdout.write((argv.includes('--json') ? JSON.stringify(result, null, 1) : render(result, { onlyNotOk: argv.includes('--not-ok') })) + '\n');
 }
 
-module.exports = { checkMain, checkBranches, checkApp, checkBoard, checkHooks, checkOwed, checkLap, checkReleases, parseInstallCheck, parseOwed, releasesNamed, run, render, machineTag };
+module.exports = { checkMain, checkBranches, checkWorktrees, reposOfScratch, checkApp, checkBoard, checkHooks, checkOwed, checkLap, checkReleases, parseInstallCheck, parseOwed, releasesNamed, run, render, machineTag };
 
 if (require.main === module) main(process.argv.slice(2));
