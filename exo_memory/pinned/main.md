@@ -51,5 +51,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - D741 FILED 14:3x (e94fe8966; exe 435190e9 at the path, unrun). D733 landed/closed (status word must be one of open|parallel|landed|dropped or the lap gate refuses every packet). No ⟳ for D741 (LIB 3ef143a33): one relaunch after D742.
 - D744 FILED (620ca0397). His 22:3x D: "(i) Encoder (Recommended)". My ruling: 0.55 stands (reg 08-30 :135-137). MINE: origin/compact-panel-states delete asked 15:1x.
 
-- D745 FILED (exe dcae0797 unrun; next his relaunch, then E’s L391 who-are-you falsifier, fresh, no hint). Item 3 closed; boundary marker filed by LIB for the next Rust lap.
+- Relaunched 02:46 12-20 on a rebuild from HEAD (exe 00442d4e, carries D745). E’s L391 who-are-you falsifier owed after D748; the librarian rules when.
 - D747 FILED 02:2x 12-20: items 1-10 all closed. Harmonia 61ea6cd97, pushed 416121f3d; installed cores main + harmonia = origin, hashed by me. My MEMORY 46→38 (backup instances/main/notes/memory_backup_2026-12-20). His rows: MEMORY :20 (no-compaction vs 150k fresh), :4 :10 :17; the librarian’s 02:1x rows. Filed, not a lap: records-only commits in the shared checkout.
+- D748 04:2x 12-20, the ceremony measure: graph registered (blob 5b161ab2; packet 1efc0955e); roots gates E, turns B, records C; sinks to Harmonia, then the librarian’s cut list for him. LAP.md: D745 landed 11f5d71e5, D748 open. The token changed at the relaunch.
