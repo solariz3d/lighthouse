@@ -1,0 +1,13 @@
+[32m✔ the main core holds its given name, Chrysos [90m(0.5229ms)[39m[39m
+[32m✔ the librarian core holds its given name, Anamnesis [90m(0.5334ms)[39m[39m
+[32m✔ the harmonia core holds its given name, Harmonia [90m(0.3352ms)[39m[39m
+[32m✔ every core that carries the Third Place line names the verb visit_third_place [90m(0.5123ms)[39m[39m
+[32m✔ each seat core, with the shared block where it rides, stays under 12 KB [90m(1.6029ms)[39m[39m
+[34mℹ tests 5[39m
+[34mℹ suites 0[39m
+[34mℹ pass 5[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 49.3188[39m
