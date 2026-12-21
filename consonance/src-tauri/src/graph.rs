@@ -902,6 +902,88 @@ pub(crate) fn deliver_roots(
     out
 }
 
+// ── L397 (B): WHO HOLDS A LIVE PACKET, for the librarian's `send_to_pane` (main.rs `librarian_send_to_pane_exec`) ───────────────────
+
+/// One node a pane holds now: its lap and node id under a live registration.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Held {
+    pub lap: String,
+    pub node: String,
+}
+
+/// The node's packet went out under this registration: a root's or a join's marker (`join_fired`), or, for a node with exactly one
+/// in-edge, that edge's green row (a plain edge writes it after its delivery, `fan_out`).
+pub fn packet_delivered(g: &Graph, ledger: &str, lap: &str, node: &str, digest: &str) -> bool {
+    if join_fired(ledger, lap, node, digest) {
+        return true;
+    }
+    let ins = in_edges(g, node);
+    ins.len() == 1 && edge_green(ledger, lap, &ins[0], node, digest)
+}
+
+/// L397 (B): the nodes pane `letter` HOLDS under the live graphs: of each (registration, graph) given (the caller gives only the newest
+/// registration of each open lap, still the registered file), a node whose pane is `letter`, whose packet was delivered, and which has
+/// not been handed on (no green row from it, no red record). Pure, so the rule is tested with no app and no disk.
+pub fn held_by(live: &[(Registration, Graph)], ledger: &str, letter: &str) -> Vec<Held> {
+    let want = letter.trim();
+    let mut out = Vec::new();
+    if want.is_empty() {
+        return out;
+    }
+    for (reg, g) in live {
+        let reds = red_records(ledger, &reg.lap, &reg.digest);
+        for n in g.nodes.iter().filter(|n| n.pane.trim().eq_ignore_ascii_case(want)) {
+            if packet_delivered(g, ledger, &reg.lap, &n.id, &reg.digest)
+                && !already_green(ledger, &reg.lap, &n.id, &reg.digest)
+                && !reds.contains_key(&n.id)
+            {
+                out.push(Held { lap: reg.lap.clone(), node: n.id.clone() });
+            }
+        }
+    }
+    out
+}
+
+/// L397 (B): the live registered graphs, read from disk: the newest registration of each lap whose lap is open, whose file still
+/// hashes to its registered digest (as `hand_on` and root delivery require), and that parses as its lap. A registration that fails any
+/// of these is skipped, never guessed at; the skipped ones are named in the second list, for the refusal's words.
+pub(crate) fn live_graphs() -> (Vec<(Registration, Graph)>, Vec<String>) {
+    let root = crate::repo_root();
+    let data = crate::data_dir();
+    let mut live = Vec::new();
+    let mut skipped = Vec::new();
+    for reg in registrations(&std::fs::read_to_string(data.join(REGISTRY)).unwrap_or_default()) {
+        if !matches!(crate::chain_lap_state(&reg.lap), Some(crate::lap_holders::LapState::Open(_))) {
+            continue; // a closed lap's graph is not live: not named, it is the ordinary case
+        }
+        let path = match &root {
+            Some(r) if !Path::new(&reg.path).is_absolute() => r.join(&reg.path),
+            _ => PathBuf::from(&reg.path),
+        };
+        let now = match &root {
+            Some(r) => crate::git_out(r, &["hash-object", "--no-filters", &path.display().to_string()], std::time::Duration::from_secs(10)),
+            None => Err("no repository root".to_string()),
+        };
+        match now {
+            Ok(d) if d.trim().eq_ignore_ascii_case(reg.digest.trim()) => {}
+            Ok(_) => {
+                skipped.push(format!("{} (its graph changed since it was registered)", reg.lap));
+                continue;
+            }
+            Err(e) => {
+                skipped.push(format!("{} (its graph could not be hashed: {e})", reg.lap));
+                continue;
+            }
+        }
+        match std::fs::read_to_string(&path).map_err(|e| e.to_string()).and_then(|t| parse_graph(&t)) {
+            Ok(g) if g.lap == reg.lap => live.push((reg, g)),
+            Ok(g) => skipped.push(format!("{} (its graph file says lap {})", reg.lap, g.lap)),
+            Err(e) => skipped.push(format!("{} ({e})", reg.lap)),
+        }
+    }
+    (live, skipped)
+}
+
 // ── D738 (O), the batch's item 11 (D733 piece 2): THE LATE NODE ─────────────────────────────────────────────────────────────────
 // The chair adds nodes to a running graph: `register_graph` with `extend: true` (mcp.rs). The file grows; nothing in it changes.
 // The new registration names the digest it extends twice: on the ledger (`extend_row`, a `graph-edge` EVENT row from the reserved
@@ -3644,5 +3726,104 @@ mod tests {
         assert!(at < x.find("match prepare(").unwrap() && at < x.find("if !claim(&key)").unwrap(), "before prepare and the claim");
         let arm = &x[at..x.find("let data = crate::data_dir();").unwrap()];
         assert!(arm.contains("return out;") && !arm.contains("claim(") && !arm.contains("red("), "{arm}");
+    }
+}
+
+/// L397 (B): WHO HOLDS A LIVE PACKET (`held_by`), the rule `send_to_pane` reads. A pane holds a node when its packet went out under the
+/// registration (a root's or join's marker, or a plain edge's green row) and the node has not been handed on (green or red).
+#[cfg(test)]
+mod held_by_tests {
+    use super::*;
+
+    /// A fan-out and a join: n1 (E) and n5 (P) are roots; n1 fans out to n2 (O) and n3 (C); n4 (B) joins n2 and n3.
+    const FAN: &str = r#"{"lap":"L900",
+      "nodes":[{"id":"n1","pane":"E","packet":"p1.md","handback":"handback/h1.md"},
+               {"id":"n2","pane":"O","packet":"p2.md","handback":"handback/h2.md"},
+               {"id":"n3","pane":"C","packet":"p3.md","handback":"handback/h3.md"},
+               {"id":"n4","pane":"B","packet":"p4.md","handback":"handback/h4.md"},
+               {"id":"n5","pane":"P","packet":"p5.md","handback":"handback/h5.md"}],
+      "edges":[{"from":"n1","to":"n2","gates":["scope"]},{"from":"n1","to":"n3","gates":["digest"]},
+               {"from":"n2","to":"n4","gates":["scope"]},{"from":"n3","to":"n4","gates":["scope"]}]}"#;
+
+    fn live() -> Vec<(Registration, Graph)> {
+        let reg = Registration { lap: "L900".into(), path: "exo_memory/loop/graph_L900.json".into(), digest: "d1".into() };
+        vec![(reg, parse_graph(FAN).unwrap())]
+    }
+    fn rows(rows: &[serde_json::Value]) -> String {
+        rows.iter().map(|r| format!("{r}\n")).collect()
+    }
+    fn nodes(h: &[Held]) -> Vec<&str> {
+        h.iter().map(|x| x.node.as_str()).collect()
+    }
+    fn roots_out() -> Vec<serde_json::Value> {
+        vec![root_marker_row("L900", "n1", 1, "d1"), root_marker_row("L900", "n5", 1, "d1")]
+    }
+
+    #[test]
+    fn a_root_whose_packet_went_out_is_held_by_its_pane() {
+        assert_eq!(held_by(&live(), &rows(&roots_out()), "E"), vec![Held { lap: "L900".into(), node: "n1".into() }]);
+    }
+
+    #[test]
+    fn the_letter_is_read_without_case() {
+        assert_eq!(nodes(&held_by(&live(), &rows(&roots_out()), "p")), vec!["n5"]);
+    }
+
+    #[test]
+    fn a_node_whose_packet_has_not_gone_out_is_not_held() {
+        assert!(held_by(&live(), &rows(&roots_out()), "O").is_empty(), "n2's in-edge is not green yet");
+    }
+
+    #[test]
+    fn a_pane_with_no_node_holds_nothing() {
+        assert!(held_by(&live(), &rows(&roots_out()), "Q").is_empty());
+        assert!(held_by(&live(), &rows(&roots_out()), "").is_empty(), "an empty letter matches no node");
+    }
+
+    /// n1 handed on green: its edges' rows deliver n2 and n3 (each a plain edge), and n1 is held no longer.
+    #[test]
+    fn a_plain_edge_s_green_row_delivers_its_node_and_the_sender_is_no_longer_held() {
+        let mut r = roots_out();
+        r.push(edge_row("L900", "n1", Some("n2"), &["scope".into()], true, 2, "d1"));
+        r.push(edge_row("L900", "n1", Some("n3"), &["digest".into()], true, 2, "d1"));
+        let ledger = rows(&r);
+        assert!(held_by(&live(), &ledger, "E").is_empty(), "n1 was handed on");
+        assert_eq!(nodes(&held_by(&live(), &ledger, "O")), vec!["n2"]);
+        assert_eq!(nodes(&held_by(&live(), &ledger, "C")), vec!["n3"]);
+    }
+
+    /// A join is held only once its marker is written: one in-edge green is not a delivery.
+    #[test]
+    fn a_join_is_held_only_once_it_fired() {
+        let mut r = roots_out();
+        r.push(edge_row("L900", "n2", Some("n4"), &["scope".into()], true, 3, "d1"));
+        assert!(held_by(&live(), &rows(&r), "B").is_empty(), "one in-edge of two is green");
+        r.push(edge_row("L900", "n3", Some("n4"), &["scope".into()], true, 4, "d1"));
+        r.push(join_marker_row("L900", "n4", &ids(&["n2", "n3"]), 4, "d1"));
+        assert_eq!(nodes(&held_by(&live(), &rows(&r), "B")), vec!["n4"]);
+    }
+
+    #[test]
+    fn a_red_node_is_no_longer_held() {
+        let mut r = roots_out();
+        r.push(red_row("L900", "n5", None, "1 of 1 gates red", &[], 5, "d1", "handback/h5.md"));
+        assert!(held_by(&live(), &rows(&r), "P").is_empty());
+    }
+
+    /// Rows of another registration (an older digest) are not this one's: the packet went out under a graph that is not live.
+    #[test]
+    fn another_registration_s_rows_do_not_count() {
+        let r = vec![root_marker_row("L900", "n1", 1, "old")];
+        assert!(held_by(&live(), &rows(&r), "E").is_empty());
+    }
+
+    /// No live graph (no open lap): nobody holds anything.
+    #[test]
+    fn with_no_live_graph_nobody_holds_anything() {
+        assert!(held_by(&[], &rows(&roots_out()), "E").is_empty());
+    }
+
+    fn ids(v: &[&str]) -> Vec<String> {
+        v.iter().map(|s| s.to_string()).collect()
     }
 }
