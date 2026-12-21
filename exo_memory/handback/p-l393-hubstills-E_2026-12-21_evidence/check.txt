@@ -1,0 +1,15 @@
+SAME shot01                 pos 0.0000, 1.6000, 46.4600  vfov 45.7473  vsB 0 m 0.000003 deg  bay 90 sun -90
+SAME shot02                 pos 12.0607, 3.2000, 36.4042  vfov 22.8952  vsB 0.00005 m 0.000024 deg  bay 90 sun -90
+SAME shot03                 pos -18.9622, 1.6000, 31.6084  vfov 13.5859  vsB 0.000053 m 0.000013 deg  bay 90 sun -90
+SAME shot04                 pos -12.0607, 3.2000, -36.4042  vfov 28.4093  vsB 0.00005 m 0.000024 deg  bay 90 sun -90
+SAME shot05                 pos -9.3919, 0.6000, -25.8040  vfov 45.7473  vsB 0.000049 m 0.000033 deg  bay 90 sun -90
+SAME shot06                 pos -16.1209, 1.3000, -44.2917  vfov 13.5859  vsB 0.000044 m 0.000016 deg  bay 90 sun -90
+SAME shot07                 pos 0.0000, 2.2000, -39.4600  vfov 39.7607  vsB 0 m 0.000003 deg  bay 90 sun -90
+SAME shot08                 pos -1.9449, 5.6431, 11.0298  vfov 28.4093  vsB 0.000076 m 0.000037 deg  bay 90 sun -90
+SAME shot09                 pos -8.1250, 1.2000, -14.0729  vfov 45.7473  vsB 0.000013 m 0.00003 deg  bay 90 sun -90
+SAME shot10                 pos 13.5615, 4.0000, -12.0024  vfov 8.5783  vsB 0.000017 m 0.000019 deg  bay 90 sun -90
+SAME shot11                 pos -35.9061, 0.4500, 6.3312  vfov 32.2688  vsB 0.000016 m 0.000023 deg  bay 90 sun -90
+SAME shot12                 pos 0.0000, 0.9000, 38.4600  vfov 28.4093  vsB 0 m 0.000013 deg  bay 90 sun -90
+DIFF ground                 pos 0.0000, 0.7000, -119.4577  vfov 45.7473  vsB 15.4 m 0.000008 deg  <- B: position 15.4 m
+SAME ground_must12_literal  pos 0.0000, -14.7000, -119.4577  vfov 45.7473  vsB 0 m 0.000008 deg
+FAIL 1
