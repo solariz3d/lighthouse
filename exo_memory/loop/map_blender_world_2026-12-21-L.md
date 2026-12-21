@@ -55,7 +55,7 @@ His, word for word (first lines; the rest is in librarian/2026-12-21.laptop.md 0
 - **Order (his: world first, then the track):**
   1. This lap: the Showroom kit, drivable to AC's rules.
   2. The desert and the props.
-  3. The hub track routed round the hub (the 7b plan, B:633: built in code, he picks by driving).
+  3. ~~The hub track built in code (7b, B:633)~~. **RULED 01:39 L, his: "i make the track myself in the track builder, you just make the world and the hub, then we combine them".** The track is his, made by hand in the builder. The room makes the world and the hub, and then combines them. So the room owes him a world he can build inside (step 4), and the combine step (step 5).
   4. The builder's world preview.
   5. AC: the hub building and the track, together, as one release.
 - **01:3x L, his: "look into how the assetto t-180s drive just as a refresher for designing the ramp slope".** Read from `research/t180_car_how_it_works_2026-11-27.md`, built against the installed v0.12.0 car.
