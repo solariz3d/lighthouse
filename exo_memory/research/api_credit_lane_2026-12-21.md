@@ -70,3 +70,4 @@ Files: `haiku_helper_prior_art_2026-12-21.md` (H1, outside), `haiku_seams_claude
 - The real cost is time: an automatic trim makes the seat wait on every long Bash result.
 - Lean: default high for every Haiku job (low "skip[s] a check", H1 :56). The first live run compares high, xhigh and max on the reader's fixtures for picks and seconds; the best that does not stall the automatic hook is the default. MAX_TOKENS must rise with it, since thinking counts against it.
 - Owed to the L395 collation: C's reader has EFFORT 'low' (haiku-reader.js:69, marked a keeper's number pending his word); his word now says higher.
+- **His word, 05:37: "high sounds good".** EFFORT = high for every Haiku job (the reader included); the first live run still compares high, xhigh and max, and only his word moves it off high.
