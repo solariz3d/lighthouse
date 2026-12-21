@@ -476,6 +476,28 @@ pub struct ReadBoardArgs {
 }
 
 #[derive(serde::Deserialize, schemars::JsonSchema)]
+pub struct HaikuReadArgs {
+    /// the file to read: repo-relative (from this machine's lighthouse checkout) or absolute
+    path: String,
+    /// what you want from it; Haiku picks the line ranges that answer it
+    question: String,
+}
+
+/// L395 reader: the bound on one `haiku_read`. The tool makes at most 4 calls (its MAX_CHUNKS) of at most 60 s each.
+const HAIKU_READ_LIMIT: std::time::Duration = std::time::Duration::from_secs(300);
+
+/// Run `consonance/tools/haiku-reader.js` from the checkout at `root` and return its stdout unchanged (the tool prints its result,
+/// its refusals and its errors there). Arguments go to node as separate argv entries, never through a shell.
+pub(crate) fn haiku_read_run(root: &std::path::Path, path: &str, question: &str) -> String {
+    let tool = root.join("consonance").join("tools").join("haiku-reader.js");
+    let tool = tool.to_string_lossy().into_owned();
+    match run_bounded("node", &[tool.as_str(), "--path", path, "--question", question], Some(root), HAIKU_READ_LIMIT) {
+        Ok(o) => o.stdout,
+        Err(e) => format!("haiku_read: the reader did not run: {e}"),
+    }
+}
+
+#[derive(serde::Deserialize, schemars::JsonSchema)]
 pub struct ChairInjectArgs {
     /// the chair token (read from .chair-token in the Main instance directory)
     token: String,
@@ -1651,6 +1673,22 @@ impl ConsonanceMcp {
             }
         }
         Ok(CallToolResult::success(vec![Content::text(body)]))
+    }
+
+    #[tool(description = "EXTRACTIVE READER (L395; every seat): ask a question of ONE file and get back only the lines that answer it, verbatim with their line numbers. Claude Haiku 5.5 picks the line ranges; the code checks each range against the file and quotes it. You never get model prose: an answer that is not ranges, or names a line the file does not have, comes back as an error. Use it for a big file where you need a part; Read a range when you already know where. Refused before any call: a path into the private folder, a directory, a missing, empty or binary file, a file carrying a credential's shape, a file too big for 4 calls, and a missing CONSONANCE_HAIKU_API_KEY. Each call is billed to the Console org's API credit and logged with its tokens and dollars.")]
+    async fn haiku_read(
+        &self,
+        Parameters(HaikuReadArgs { path, question }): Parameters<HaikuReadArgs>,
+    ) -> Result<CallToolResult, McpError> {
+        let Some(root) = crate::repo_root() else {
+            return Ok(CallToolResult::success(vec![Content::text(
+                "haiku_read: this machine's lighthouse checkout was not found (room_path in ~/.consonance.json), so the reader cannot run",
+            )]));
+        };
+        let out = tokio::task::spawn_blocking(move || haiku_read_run(&root, &path, &question))
+            .await
+            .unwrap_or_else(|e| format!("haiku_read: the reader's thread failed ({e})"));
+        Ok(CallToolResult::success(vec![Content::text(out)]))
     }
 }
 
@@ -6731,5 +6769,49 @@ mod board_room_tests {
         }
         assert!(driving >= 10, "only {driving} verb-driving fns found: re-point this test");
         assert!(bare.is_empty(), "these drive a verb without a BoardRoom, so their rows reach the board DIRS names: {bare:?}");
+    }
+}
+
+#[cfg(test)]
+mod haiku_read_tests {
+    use super::*;
+
+    fn root() -> std::path::PathBuf {
+        crate::repo_root().expect("cargo test resolves the checkout from the manifest")
+    }
+
+    /// The verb returns the tool's stdout unchanged: the same bytes `node haiku-reader.js` prints by hand for the same arguments.
+    /// The path is into the private folder, so the tool refuses before any call whatever the environment holds: no live call.
+    #[test]
+    fn the_verb_returns_the_tools_output_unchanged() {
+        let r = root();
+        let (p, q) = ("consonance/private/no-such.md", "what is in it?");
+        let tool = r.join("consonance").join("tools").join("haiku-reader.js");
+        let by_hand = std::process::Command::new("node").arg(&tool).args(["--path", p, "--question", q]).current_dir(&r)
+            .output().expect("node on PATH");
+        let by_hand = String::from_utf8_lossy(&by_hand.stdout).into_owned();
+        let via_verb = haiku_read_run(&r, p, q);
+        assert!(via_verb.starts_with("haiku-reader REFUSED: ") && !via_verb.contains("no-such.md"), "{via_verb}");
+        assert_eq!(via_verb, by_hand);
+    }
+
+    /// A question carrying shell metacharacters reaches the tool as one argument: nothing is run by a shell.
+    #[test]
+    fn a_question_with_shell_characters_is_one_argument() {
+        let out = haiku_read_run(&root(), "consonance/private/x.md", "a\" & echo PWNED | \"b");
+        assert!(out.starts_with("haiku-reader REFUSED: ") && !out.contains("PWNED"), "{out}");
+    }
+
+    /// Every lettered mount carries the verb; the Third Place's membrane strips it with the rest.
+    #[test]
+    fn every_seat_carries_haiku_read_and_the_third_place_does_not() {
+        let server = |id: Option<&str>| {
+            let (p, _) = tokio::sync::mpsc::unbounded_channel();
+            let (c, _) = tokio::sync::mpsc::unbounded_channel();
+            ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), id.map(|s| s.to_string()),
+                Arc::new(std::sync::atomic::AtomicBool::new(false)))
+        };
+        let has = |s: &ConsonanceMcp| s.tool_router.list_all().iter().any(|t| t.name == "haiku_read");
+        assert_eq!((has(&server(Some("C"))), has(&server(None)), has(&server(Some(THIRD_PLACE_MOUNT)))), (true, true, false));
     }
 }
