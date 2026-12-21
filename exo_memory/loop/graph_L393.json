@@ -1,212 +1,25 @@
 {
   "lap": "L393",
   "base": {
-    "C:/Users/zackn/Downloads/t180-track-builder": "b7b840924b9f7909c135e9616292243ca826befe",
     "C:/Consonance/lighthouse": "def871239ca8488ddd0fc33c809b24273aa2879e"
   },
   "nodes": [
     {
-      "id": "frame",
-      "pane": "B",
-      "packet": "exo_memory/loop/packet_l393_frame_2026-12-21.md",
-      "handback": "exo_memory/handback/p-l393-frame-B_2026-12-21.md",
-      "allow": [],
-      "tests": []
-    },
-    {
-      "id": "tools",
-      "pane": "C",
-      "packet": "exo_memory/loop/packet_l393_tools_2026-12-21.md",
-      "handback": "exo_memory/handback/p-l393-tools-C_2026-12-21.md",
-      "allow": [],
-      "tests": []
-    },
-    {
-      "id": "testpiece",
-      "pane": "A",
-      "packet": "exo_memory/loop/packet_l393_testpiece_2026-12-21.md",
-      "handback": "exo_memory/handback/p-l393-testpiece-A_2026-12-21.md",
+      "id": "relabel",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l393_relabel_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-relabel-P_2026-12-21.md",
       "allow": [
-        "blender/testpiece/**",
-        "test/blender_testpiece_geometry.test.js",
-        "test/fixtures/blender_testpiece/**"
+        "consonance/src-tauri/brief/BUILDING.md",
+        "consonance/tools/consumer-relabel.js",
+        "consonance/src-tauri/brief/core/main.md"
       ],
       "tests": [
-        "test/blender_testpiece_geometry.test.js"
-      ]
-    },
-    {
-      "id": "readfirst",
-      "pane": "P",
-      "packet": "exo_memory/loop/packet_l393_readfirst_2026-12-21.md",
-      "handback": "exo_memory/handback/p-l393-readfirst-P_2026-12-21.md",
-      "allow": [
-        "consonance/src-tauri/brief/BUILDING.md"
-      ],
-      "tests": []
-    },
-    {
-      "id": "blockout",
-      "pane": "C",
-      "packet": "exo_memory/loop/packet_l393_blockout_2026-12-21.md",
-      "handback": "exo_memory/handback/p-l393-blockout-C_2026-12-21.md",
-      "allow": [
-        "blender/hub/**"
-      ],
-      "tests": []
-    },
-    {
-      "id": "stills",
-      "pane": "B",
-      "packet": "exo_memory/loop/packet_l393_stills_2026-12-21.md",
-      "handback": "exo_memory/handback/p-l393-stills-B_2026-12-21.md",
-      "allow": [
-        "blender/stills/**"
-      ],
-      "tests": []
-    },
-    {
-      "id": "hubstills",
-      "pane": "E",
-      "packet": "exo_memory/loop/packet_l393_hubstills_2026-12-21.md",
-      "handback": "exo_memory/handback/p-l393-hubstills-E_2026-12-21.md",
-      "allow": [],
-      "tests": []
-    },
-    {
-      "id": "driveread",
-      "pane": "O",
-      "packet": "exo_memory/loop/packet_l393_driveread_2026-12-21.md",
-      "handback": "exo_memory/handback/p-l393-driveread-O_2026-12-21.md",
-      "allow": [],
-      "tests": []
-    },
-    {
-      "id": "seam",
-      "pane": "C",
-      "packet": "exo_memory/loop/packet_l393_seam_2026-12-21.md",
-      "handback": "exo_memory/handback/p-l393-seam-C_2026-12-21.md",
-      "allow": [],
-      "tests": []
-    },
-    {
-      "id": "blockout2",
-      "pane": "C",
-      "packet": "exo_memory/loop/packet_l393_blockout2_2026-12-21.md",
-      "handback": "exo_memory/handback/p-l393-blockout2-C_2026-12-21.md",
-      "allow": [
-        "blender/hub/**"
-      ],
-      "tests": []
-    },
-    {
-      "id": "stills2",
-      "pane": "B",
-      "packet": "exo_memory/loop/packet_l393_stills2_2026-12-21.md",
-      "handback": "exo_memory/handback/p-l393-stills2-B_2026-12-21.md",
-      "allow": [
-        "blender/stills/**"
-      ],
-      "tests": []
-    },
-    {
-      "id": "drivetest",
-      "pane": "A",
-      "packet": "exo_memory/loop/packet_l393_drivetest_2026-12-21.md",
-      "handback": "exo_memory/handback/p-l393-drivetest-A_2026-12-21.md",
-      "allow": [
-        "blender/testpiece/**",
-        "test/blender_testpiece_geometry.test.js",
-        "test/fixtures/blender_testpiece/**",
-        "blender/drivetest/**",
-        "test/blender_drivetest_geometry.test.js",
-        "test/fixtures/blender_drivetest/**"
-      ],
-      "tests": []
-    }
-  ],
-  "edges": [
-    {
-      "from": "tools",
-      "to": "blockout",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "verdict"
-      ]
-    },
-    {
-      "from": "frame",
-      "to": "blockout",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "verdict"
-      ]
-    },
-    {
-      "from": "frame",
-      "to": "stills",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "verdict"
-      ]
-    },
-    {
-      "from": "blockout",
-      "to": "stills",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "map",
-        "scope",
-        "verdict"
-      ]
-    },
-    {
-      "from": "testpiece",
-      "to": "driveread",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "verdict"
-      ]
-    },
-    {
-      "from": "seam",
-      "to": "blockout2",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "verdict"
-      ]
-    },
-    {
-      "from": "blockout2",
-      "to": "stills2",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "map",
-        "scope",
-        "verdict"
+        "consonance/tools/consumer-relabel.test.js",
+        "consonance/tools/core-names.test.js"
       ]
     }
   ],
-  "land_gates": [
-    "lap",
-    "digest",
-    "private",
-    "map",
-    "scope",
-    "verdict"
-  ]
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope", "tests", "verdict"]
 }
