@@ -41,3 +41,17 @@ His words: "another detail, this will be just for me, and other users who have t
 - **On (his machines):** the jobs the room chose for the credit (the Haiku reader, review and read-only pane jobs, batch reads) route through the API key; everything else stays on Claude usage.
 - **Standard way here:** the Settings tab already has this shape: `consonance/ui/index.html:290-291`, the USB-drive checkbox, "Off unless you turn it on", saved to `.consonance.json` by Save settings (:296-299). The credit switch follows it.
 - **Must:** with the switch off, no request reaches the API and no credential is read (a test). With it on and no key present, the credit jobs fall back to Claude usage and say so on the board, never fail silent.
+
+## His reframe (05:28): Haiku at scale, not 40 Sonnet jobs
+His words: "well the way i think of it now, what would we rather have, 40 reads a monthish from sonnett, or infinite haiku implementation, the most we can scale efficiently, you see the shape of what I mean? Even with how cheap haiku is, if we implement it right, we can use up the 200 a month in creative ways"
+- **Scale:** a Haiku call of 30K tokens in and 1K out costs about $0.0035 at list price (under 100K), so $200 is about 57,000 calls a month, about 1,900 a day. Cached room documents make each call cheaper still.
+- **The shape that works for Haiku:** many single bounded calls, each under 100K, never long agent loops (Harbor: Haiku 40 turns to Sonnet's 14, 70 of 150 trials capped; outside :107-108). Code quotes, Haiku chooses: every returned line is checked verbatim against the file, so Haiku can miss a line but cannot invent one; the seat can always open the file itself.
+- **Haiku-shaped jobs in this room (the librarian's list, unweighed):**
+  1. The ambient reader (map piece 6): big Reads and greps go through a Haiku extract.
+  2. Long Bash output condensed to its relevant lines (the 111k Bash share in this seat tonight).
+  3. Hand-back pre-reads: each seat gets the lines of a landing that touch its job.
+  4. Ambient watchers: a stall check on each pane's scrollback every few minutes (the stall-trace rule), board digests.
+  5. Falsifier sweeps: one call per claim in a hand-back or map, each checked against its cited line (verify by varying, at scale).
+  6. Nightly batch, half price: rebuild the shelf index and map lines (the shelf was 60 commits behind HEAD at this wake), doc-against-code drift.
+  7. Picture checks on renders, if Haiku 5.5 takes images (not checked).
+- **Order:** Haiku jobs first; whatever is left near the 27th goes to Sonnet review jobs and the spend-down queue.
