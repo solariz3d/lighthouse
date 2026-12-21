@@ -33599,6 +33599,10 @@ mod third_place_return_tests {
     /// header saying which entry it was.
     #[test]
     fn the_librarian_shelf_carries_the_newest_third_place_entry() {
+        // The row reads the room twice (the labels, then the shelf). A test holding a scratch board room
+        // points DIRS elsewhere, and one that ran between the two reads made the header assert fail at random.
+        // Holding the guard keeps DIRS at the real room for both reads.
+        let _dirs = DirsGuard::take();
         let root = room_master_path().parent().map(|p| p.join("third_place")).expect("a room");
         let mut labels = Vec::new();
         if let Ok(rd) = fs::read_dir(&root) { for e in rd.flatten() { if let Some(n) = e.file_name().to_str() { labels.push(format!("third_place/{n}")); } } }
