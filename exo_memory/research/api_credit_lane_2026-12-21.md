@@ -55,3 +55,11 @@ His words: "well the way i think of it now, what would we rather have, 40 reads 
   6. Nightly batch, half price: rebuild the shelf index and map lines (the shelf was 60 commits behind HEAD at this wake), doc-against-code drift.
   7. Picture checks on renders, if Haiku 5.5 takes images (not checked).
 - **Order:** Haiku jobs first; whatever is left near the 27th goes to Sonnet review jobs and the spend-down queue.
+
+## The expedition, put together (05:3x; readers H1, H2, H3)
+Files: `haiku_helper_prior_art_2026-12-21.md` (H1, outside), `haiku_seams_claude_code_2026-12-21.md` (H2), `haiku_seams_consonance_2026-12-21.md` (H3).
+1. **Outside, what worked is our shape.** Keeping original lines beats summarising: SWE-Pruner cut tokens 23-38% for under 1 point lost and scored 64% to LLM summaries' 56% on a 50-task table (H1 :31, :74); masking old tool output halved cost at equal solve rate (H1 :73); abstractive summaries hallucinate more (22% vs 5% in a dialogue study, not agent data, H1 :40). "Haiku picks, code quotes" is the proven design; a Haiku summary is not.
+2. **Claude Code has the seam to make it automatic.** PostToolUse `updatedToolOutput` replaces what the seat sees, built-in tools included (H2 §1). Shape documented for Bash only; community reports of ignored replacements on some versions; first test on 2.1.353. The status line gives free per-turn token and 7-day-limit percentages for the pacing meter (H2 §6).
+3. **Consonance's homes for it:** C's `haiku_read` verb (L395, built); `log-trim.js` for long Bash output; the `call_librarian` digest; the Settings checkbox pattern; no SDK needed for single calls (H3).
+4. **Haiku 5.5 itself:** 1M context, images yes, default effort medium; at low effort on long agent prompts it "skip[s] a check" and stops early (H1 :56, :64-65). C's reader sets effort low (haiku-reader.js:69 on c-l395-reader): fine in principle for one line-picking call, but the first live run compares low against medium on the fixtures. Separate helper calls do not break a seat's cache; switching a seat's own model does (H1 finding 5).
+5. **Gaps:** no measured omission rate for extractive helpers on tool output; no data on cascades for multi-turn coding agents; Read/Grep output shapes for the hook (H1 "Not reached", H2 "Not reached").
