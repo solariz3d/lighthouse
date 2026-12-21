@@ -1,5 +1,7 @@
 # Map: Motion in how we build all UI (2026-12-21, L)
 
+**DROPPED 01:1x L, his, after the preview (https://claude.ai/artifact/A85V59zNY4xhGQhqzTYfRx): "i dont know if i like that motion concept at all. Perhaps we should drop it and start on increasing the world design".** Not a lap. Nothing was built or vendored. The hub keeps its hand-written FX. Kept for the record only.
+
 His, 00:43 L: "nice when bug squashing done, lets heavily implement that motion repo into how we build all UI"
 Order: after L392 (the bug lap) lands and he has had his look. Not before. The ledger takes it as the next lap on L.
 His yes on the dependency is that line. Version and scope below are this seat's reading of it, not his.

@@ -1,0 +1,101 @@
+# Map: Blender assets with photoreal materials for the hub's world (librarian, L, 2026-12-21 01:2x)
+
+His, 01:1x L, word for word: "i dont know if i like that motion concept at all. Perhaps we should drop it and start on increasing the world design, its time to start blender creating assets for the t-180 hub. we need photo realistic materials to go with the world, you ready to plan this out? Might want to catch yourself up with the work and research we already have done"
+
+Order: the next T-180 lap on L, after L392 (the bug lap) lands and he has looked at it. Motion is dropped (loop/map_motion_ui_2026-12-21-L.md, header).
+For the chair: this map links the room to the inquiry. The split across panes is the chair's (BUILDING.md:333).
+
+## The inquiry
+Make the hub's world out of real-looking things. Blender makes the assets, with photoreal PBR materials, at true size against the car. They load into the hub offline, follow his clock's light, and bring back no stutter. One lap carries the whole path, from Blender to the hub, through the first set of assets. It does not build the pipe first and the assets in a later lap (his 12-15 12:14 D, "the lap to build the whole design of the inquiry in one lap").
+
+## 01:15 L, his, the scope widened
+His, word for word: "we could re design all of the assets in blender, but damn that means we have to redo the showroom completely, but it will be worth it, reflection point is fine to stay the same"
+- **In scope:** the Showroom, all of it, remade in Blender. That covers the solar car park room (structure, ramp, piers, deck, well trees, ceiling, light fixtures, windows), the turntables, and the high desert around it (ground, creosote, Joshua trees, boulders, fence posts, heliostats). Then the 04:13 set pieces round the hub.
+- **Out of scope:** the Reflection Point (`reflection` world: mirror.js, turbine.js, smoke.js), untouched.
+- **What stays as code:** the behaviour, which is the ring (`ringlayout.js`), the glide, the idle cameras, the turn, his clock's sun and moon and sky, compile slicing, and the lit slot. Blender replaces the look, not the layout.
+- **The room grows with the car count** (checked, `solar_carpark.js:70`, `:92`): `rr = max(ringRadius(N), RING_MIN 21.75 m)`. One fixed Blender room cannot hold every N. The standard answer is a **modular kit**: Blender makes the pieces (a bay, a pier, a wall segment, a ramp section, a turntable, a fixture) and the code places one per slot, as it places the slots now. This also settles the garage research's worry about fixed named spots (t180_garage_research §Recommendation, reasons 1-2).
+- **Staging (the chair's to split; lean, unweighed):**
+  1. The pipeline plus the room kit, since the room is in view at every car.
+  2. The desert's props and ground.
+  3. The set pieces within 1-2 km².
+  Each stage is one design, shown as Blender stills before it is built into the hub.
+- **Seam this adds:** `solar_bake.js` bakes the sun's shadows from the room's code-made geometry (25 ms budget, every 12 min). Kit meshes must feed that bake, or the bake moves. Read solar_bake.js before choosing.
+
+## What exists (checked 01:1x L unless marked)
+- **Blender 5.3.1 on L**, Steam build 2026-12-08. It runs headless: `blender.exe -b --factory-startup --version` printed it.
+- **The hub's world.** All of it is made in code. Checked by survey, builder origin/main b7b8409. L's working tree is behind, at 4da9526.
+  - WebGPU, three r187.
+  - No glTF, KTX2, Draco, Meshopt or HDR loader is vendored. `app/vendor/three/` carries 7 addons; patches are listed in PATCHES.md.
+  - The only image files loaded are 21 baked PNGs, about 10.2 MB (`app/home/world/bake/`).
+  - Materials are TSL node materials (colour and emissive shaders) with no roughness or AO maps. The cars are MeshPhysicalMaterial with map and normalMap only (`world.js:104-118`).
+  - No shadow maps. The car park's sun shadows are baked in code (`solar_bake.js`), and re-baked every 12 min by his clock (`solar_carpark.js:56`).
+  - Environment light: a PMREM made from each look's `_sky.png` (`og.js:126-134`).
+- **It reads BC7 already.** `ddstex.js` on origin/main reads DX10 headers and BC1-3 and BC7 (lines 12-18, 25), with no decoder or WASM.
+- **The desert** landed on D in D724 (LAP.md; his look 23:01 D: "looks good for a basic foundation"). It is all procedural: `outside/sizes.js` (the car ruler, 5.60 × 2.36 × 1.27 m), `scatter.js` (creosote 28,000, Joshua 1,300, boulders 3,600, fence posts 2,508, heliostats 10,312), `desert.js` (instanced).
+- **The CSP** (`src-tauri/tauri.conf.json`):
+  - `img-src 'self' data:`; `connect-src 'self' ipc: http://ipc.localhost`; `worker-src 'self' blob:`; `script-src` has `'unsafe-eval'`.
+  - inferred, not tested: GLTFLoader turns images embedded in a .glb into blob: URLs, which neither img-src nor connect-src allows.
+- **Frame and load bars.**
+  - Turning frame p95 7.0-7.2 ms at pixel ratio 1 (`pixels.js:17`).
+  - Compile in 1.5 ms slices once shown (`world.js:75`).
+  - The stutter fix's bar: no frame over 50 ms after the lift (handback/p-l365-load-A_2026-12-14.md:13).
+  - The intro has no room: 3.8 s of its 4.0 s cap (research/t180_garage_research_2026-12-10.md §0).
+
+## Prior work to build on (read, not redone)
+- research/t180_garage_research_2026-12-10.md:
+  - §2, the Blender → glTF breakages, with fixes: names lose `.`; a camera empty turned 90°; light units; lightmaps need `channel = 1` and `flipY = false`.
+  - §2's costs: Draco 20-40× slower to decode than meshopt.
+  - §3, CC0 sets on Poly Haven and ambientCG, with VRAM worked out: 367 MiB raw against about 104 MiB as BC7. Compression decides the budget.
+  - Its recommendation: a garage is a LOOK of the ring, not a new layout.
+- research/world_scale_for_speed_2026-12-14.md (d): the scale sheet (true size, spacing chosen by edge rate, jitter ±20 % against strobing) and the test strip (:212-243).
+- research/showroom_solarpunk_brutalism_2026-12-13.md: the four concepts, and §4's light (bake the static room; fake shafts).
+- research/showroom_outside_2026-12-14.md: the view through the windows.
+- loop/plan_world_in_builder_2026-12-14.md :29-51: his 04:13 ask (solarpunk and realistic; 1-2 km² densely packed round the hub; scale to speed) and the car as ruler (04:39).
+- briefs/t180_home_launcher.md :725-729: the corporate-factory hub, mood only, no build (Speed Racer is another owner's).
+
+## The standard way (looked up 01:1x, research agent; URLs in this note's source list)
+- **Format.** Blender exports glTF 2.0. Principled BSDF becomes metal/rough PBR, plus KHR_materials_* (clearcoat, transmission, sheen, specular, ior, anisotropy, emissive_strength). Mapping nodes become KHR_texture_transform. Procedural Blender nodes do not export: bake them to images (Cycles bake: Diffuse colour-only, Normal, Roughness, AO). Source: glTF-Blender-IO's manual source.
+- **Loader.** three's own GLTFLoader (MIT, from the same r187 package).
+- **Textures.** gltf-transform (MIT) with KTX2: UASTC for normal and ORM maps, ETC1S for flat albedo. Both need KTX-Software and a Basis transcoder (WASM) at run time. The hub's own lane is BC7 DDS through ddstex.js, with no transcoder.
+- **Colour.** Colour maps sRGB; normal, roughness and AO NoColorSpace; HDR and lightmaps linear. three's AgX is "very close" to Blender's AgX, with no Looks. The hub's tone map is ACES (og.js:293), so Blender stills for his eye must use the same view, or the hub will look different from them.
+- **Sources.** Poly Haven (CC0; its API needs a User-Agent; use a generic one, never his name) and ambientCG (CC0). Sketchfab is CC BY by default: not used.
+- **Driving Blender.** Three ways:
+  1. Headless `blender -b --python <script>`: assets as committed Python, rebuilt by a command. No install.
+  2. Blender Lab's official MCP connector, "Anthropic verified" in Claude's directory since 2026-04. Its version and Blender floor are UNCONFIRMED (projects.blender.org returned 403).
+  3. ahujasid mcp-for-blender 2.6.7: GPL-3.0 since 2.4.0; telemetry sent by default (`DISABLE_TELEMETRY=true`); "may be used to train AI models"; 2026 CVEs on execute_blender_code and the Poly Haven download (fixed version UNCONFIRMED); calls cloud 3D generators.
+- **AI-made meshes:** TRELLIS.2 needs 24 GB VRAM and Linux, so it won't run on L. Hunyuan3D's licence excludes regions. Not used.
+
+## Must do (each one a test or a check that can fail)
+1. **True size.** Every asset's bounding box matches its row on the scale sheet, against `sizes.js`'s car ruler, within a stated tolerance. A node test reads the exported file's bounds.
+2. **Licence.** Every file under the assets folder has a manifest row: source URL, licence, author. A test fails on any file with no row, any licence that is not CC0 (or self-made), or any brand, logo or real car (checked by eye at the stills).
+3. **Offline.** No runtime fetch outside `'self'`. A test fails on any http(s) URL in the asset files or manifest paths the world loads.
+4. **Size budget.** Per-asset and total caps on file bytes and estimated VRAM, as a test. The figures are set in the lap's opening read, from §3's arithmetic.
+5. **His clock still lights it.** Blender bakes only what does not depend on the sun: AO and the static ambient. The sun stays live, or in-code baked as `solar_bake.js` does. Check: stills at noon, dusk and night show the asset's shadow side following the sun.
+6. **No new stutter.** No frame over 50 ms after the lift, with the assets in, measured as L365 did. Turning frame p95 no worse than 7.2 ms at pixel ratio 1. TIER prove it for this row.
+7. **Stills before install.** Blender Cycles stills of each asset, then the hub's own stills (headless, muted) beside the current desert at the same camera, are shown to him as an artifact before Harmonia installs. (Memory: show him artifacts.)
+8. **Rebuildable.** One command rebuilds every asset from its committed Blender script or .blend file; the test suite needs no Blender.
+
+## Seams (where it can break what exists)
+- **The CSP.** Images embedded in a .glb need blob:. Choices: allow blob: in img-src and connect-src (a security change, his word), or keep textures as separate DDS files beside geometry-only .glb files, loaded through ddstex.js. The second needs no CSP change and no WASM. Lean: the second. Unweighed until the opening read loads one file under the real CSP.
+- **WebGPU and lightMap on uv1.** The garage research marked it untested under node materials, and a 2025-12 forum thread reports a uv1 lightMap bug. Test it first, on one quad.
+- **The vendor folder.** Adding GLTFLoader means a new addon under app/vendor/three/ through `tools/vendor-three.cjs`, with digests in README. b-l392-pair's new digest test (vendor_patches_digest.test.js) must take it.
+- **The desert's instancing.** A Blender rock or bush replaces a primitive inside an existing InstancedMesh, so the count and the draw calls stay the same. Each geometry's triangle count is multiplied by its instance count (3,600 boulders): the budget is per instance × count.
+- **Repo size.** Textures in the builder repo grow every clone. A 2K BC7 set is about 5.6 MB a map. His call: plain git or LFS.
+
+## Falsifiers (any one means the shape is wrong)
+- The Blender stills and the hub's stills of the same asset differ in colour or light enough that he picks the procedural one.
+- An asset at true size reads wrong to him at speed. That is the scale sheet's falsifier, :243.
+- The frame or stutter bars in Must 6 fail and no simplification fixes them.
+- A single CC0 set with its maps does not fit the size budget at 1K as BC7.
+
+## His calls (asked in the reply, 01:2x)
+1. A yes to vendoring three's own GLTFLoader (a new addon, MIT, same package as three).
+2. How the seats drive Blender: headless scripts (lean), the official Blender MCP, or ahujasid's.
+3. The first set (lean: the desert ground and rocks, then one solarpunk building at the hub's edge).
+4. Textures in plain git or LFS.
+
+## Absent, said plainly
+- No asset of ours has ever been made in Blender. No Cycles still exists.
+- No measured decode, upload or compile time for any loaded asset on his machine.
+- The official Blender MCP's details are unconfirmed.
+- Whether the desert landed on L's install: L's install is b7b8409 (L392 map, setup row), which is after 4c023bd. inferred: yes.
