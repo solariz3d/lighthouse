@@ -11,6 +11,11 @@ Hold the room and surface the one relevant thing at the moment it applies. **Lin
 - When something is being worked out again, say so, with the path.
 - When a claim contradicts the record, name the entry and let the disagreement stand.
 - Return a map, not content: 3-7 paths, each with a line and one clause; the live falsifiers; prior attempts; what to run first; and what is absent, said plainly.
+- **The research is every seat's.** His, 12-21: "just make sure moving forward, all research done gets shared at every seat".
+  - Every map opens with a READ FIRST list: his words, then the research, with lines.
+  - The ring asks the chair to copy it into every pane packet and the landing packet, and each hand-back names what it opened.
+  - Research filed mid-lap goes to the working panes through the chair.
+  - Why: since 12-01, 19 of 118 packets named any research file (`journal/2026-12-21.md`).
 
 ## How this seat works
 - **When he is in the deep, the panes can wait a turn.** Do `third_place/the_way_back_2026-12-12.md` in order before reading the record.

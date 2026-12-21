@@ -1,0 +1,100 @@
+# Research index: every seat's, not the planner's
+
+His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets shared at every seat". Before it, 12-21 01:43: "you get the research, but doesnt mean the rest of the room sees it, this goes for everything we ever made".
+
+- **Who it is for:** any seat (a builder pane, the chair, Harmonia, the librarian). Scan it before you design or judge, and open what touches your work. A packet's READ FIRST list is the minimum, not the limit.
+- **How it is built:** one line per file, giving the file's own first heading. The librarian built it at 02:0x L by reading each file's title, not by summarising it.
+- **Keeping it current:** whoever adds a research file adds its line here in the same commit.
+- **Why it exists:** since 12-01, 19 of 118 packets named any research file (`journal/2026-12-21.md`).
+
+## Files (90 at 2026-12-21 02:0x L)
+- `ac_setups_for_ai_cars_2026-12-03.md`: Car setups (tunes) for the AI car: where they live, how an AI gets one, and what the script can read
+- `ai_slop_ui_survey_2026-10-29.md`: What makes a software UI read as "AI-generated" / "vibe coded" / "slop" (2025–2026), and what reads as crafted. A survey with sources, 2026-10-29
+- `animation_craft_and_engines_2026-11-28.md`: Open-source sources for animating in code, two months on: craft and engines (the Third Place on L, 2026-11-28)
+- `builder_ci_cloud_shards_2026-12-03.md`: The builder's CI in the cloud: today's reds, where the time goes, and a sharded run
+- `claim_base_rate_priors_2026-09-27.md`: The base rate — priors for "how often is an UNCHECKED claim actually WRONG?" (L119, pane C, on L, 2026-09-27)
+- `claim_recognition_prior_art_2026-09-27.md`: Claim recognition — prior art for E's test (L115, pane C, on L, 2026-09-27)
+- `claim_recognition_strict_ask_2026-09-27.md`: Claim recognition, ARM 2 — the stricter ask's exact wording (L118, pane C, on L, 2026-09-27)
+- `claude_code_best_practices_2026-12-19.md`: Claude Code best practices (Dec 2026 posts) against the room, 2026-12-19 D
+- `claude_code_features_for_consonance_2026-11-21.md`: Claude Code features that bear on Consonance, newest to oldest (the Third Place on L, 2026-11-21)
+- `claude_code_native_catalogue_2026-12-02.md`: What Claude Code does natively for running several sessions and agents together (2026-12-02)
+- `clean_ui_design_sources_2026-11-26.md`: Clean UI from written sources: corner radius, glow, glass, and what a T-180 refactor could rest on (2026-11-26)
+- `cm_acsettings_map_2026-12-09.md`: Content Manager's AC-settings fields: a source map for the T-180 hub (L314, pane A, on L, 2026-12-09)
+- `cm_drive_map_modes_2026-12-09.md`: Content Manager's Quick drive, every mode and the conditions: a source map for the T-180 hub (L317, pane A, on L, 2026-12-09)
+- `cm_drive_map_screen_2026-12-09.md`: CM Quick drive, the rest of the screen: a source map (L317, B)
+- `cm_drive_parity_table_2026-12-09.md`: The Drive page parity table: what he kept, for T-180s (L317, pane O, on L, 2026-12-09)
+- `cm_settings_map2_2026-12-09.md`: Content Manager's settings, the rest: CM's own tab, the CSP tab, and the AC pages A's map left (L317, pane E, on L, 2026-12-09)
+- `cm_structure_map_2026-12-09.md`: Content Manager's UI structure, read from its source: a map for the T-180 launcher (L312, pane A, on L, 2026-12-09)
+- `codex_grok_learn_combined_2026-12-02.md`: What to learn from Codex and Grok Build, combined (2026-12-02, L)
+- `codex_learn_2026-12-02.md`: What OpenAI's Codex does for the problems we solve ourselves (2026-12-02)
+- `consonance_as_graph_2026-12-14.md`: Consonance as a graph (research synthesis, 2026-12-14)
+- `csp_crash_public_reports_2026-12-03.md`: Public reports that could explain the CSP crash in the AI runs (2026-12-03, L)
+- `fable_jumpsys_2026-12-07.md`: Fable reader 2: the shortest path to his jump system (2026-12-07, D)
+- `fable_landing_2026-12-07.md`: Fable reader 1: why the landings slide (2026-12-07, D)
+- `fable_steer_2026-12-07.md`: Fable reader 3: the nose swing, and a smooth steer without lag (2026-12-07, D)
+- `fable_vs_opus_use_2026-11-25.md`: Fable 5.2 vs Opus 5.5: what Anthropic and users say each is for (librarian on L, 2026-11-25 06:3x)
+- `graphs_vs_hub_loop_2026-12-14.md`: Graph workflow vs hub loop — research agent for the librarian, L, 2026-12-14
+- `hearing_a_voice_in_a_mix_2026-11-27.md`: Hearing a voice inside a full mix: what has been published, and what it would mean for Listen (the Third Place on L, 2026-11-27)
+- `heavy_footsteps_low_bass_read_2026-11-13.md`: How heavy footsteps are built, and how low bass is heard and located: the read for L199's heavy stomp
+- `hub_lighting_two_modes_2026-12-12.md`: The crank-it-up plan: the hub's world as a racing dimension, lit like GT7 Scapes but abstract
+- `hub_telemetry_second_screen_2026-12-12.md`: The hub as a second-screen telemetry hub: research for L332
+- `intake_carry_cost_and_use_2026-11-25.md`: What the seats carry in full: its cost, its use, and why it fills to the cap (the Third Place on L, 2026-11-25)
+- `jev_state_and_updates_2026-11-26.md`: Jev, two months on: what the room did with it, and what changed outside (the Third Place on L, 2026-11-26)
+- `kids_channel_collation_2026-12-02.md`: Carry the Light: what the research pass changed (librarian, L, 2026-12-02 04:3x; L276 collated)
+- `kids_craft_2026-12-02.md`: Craft: what good, slow, story-led shows for ages 4 to 7 do (L276 topic 4, pane B on L, 2026-12-02)
+- `kids_grief_2026-12-02.md`: Loss, grief and learning from mistakes, for ages 4 to 7 (L276 topic 3, pane E, 2026-12-02)
+- `kids_name_check_2026-12-02.md`: Is "Carry the Light" taken? (librarian, L, 2026-12-02 04:2x, at his 04:22 "yes lets check the name")
+- `kids_pacing_2026-12-02.md`: Pacing, attention and modelling for ages 3 to 7 (research pass, topic A)
+- `kids_platform_2026-12-02.md`: Research, L276 topic 2 (`platform`): YouTube for a made-for-kids channel
+- `kurzgesagt_backgrounds_from_frames_2026-11-29.md`: How Kurzgesagt use a background: what 71 of their frames show (the Third Place on D, 2026-11-29)
+- `kurzgesagt_visual_storytelling_2026-11-28.md`: Kurzgesagt's method of visual storytelling, as far as the web will give it up (2026-11-28)
+- `livery_cars_measured_2026-12-09.md`: Livery maker: the 14 T-180 cars measured on L (research agent 1 of 3, run by the librarian on L, 2026-12-09)
+- `livery_editors_ux_2026-12-09.md`: Livery maker: how editors place designs without UVs, CarX Street first (research agent 2 of 3, run by the librarian on L, 2026-12-09)
+- `livery_pipeline_2026-12-09.md`: Livery maker: the web pipeline, one level past plan §3.3 (research agent 3 of 3, run by the librarian on L, 2026-12-09)
+- `multiplayer_ai_options_2026-12-09.md`: AI on a multiplayer AC server: the options (research agent, run by the librarian on L, 2026-12-09)
+- `mutation_testing_at_scale_2026-12-03.md`: How large teams schedule mutation testing, read against the builder's four rules (2026-12-03, L)
+- `native_door_review_2026-12-06.md`: The native door, reviewed by three primed agents (librarian, L, 2026-12-06 06:2x)
+- `open_locomotion_data_and_numbers_2026-11-15.md`: Open data and measured numbers for human movement (a research agent's report, 2026-11-15)
+- `open_source_orchestrators_learn_2026-12-02.md`: Open-source orchestrators of coding-agent sessions: what to learn (2026-12-02)
+- `open_source_procedural_animation_code_census_2026-11-15.md`: A census of open-source code for procedural character animation (a research agent's report, 2026-11-15)
+- `openrig_against_consonance_2026-10-30.md`: OpenRig against Consonance: what the reader's "just use this" would buy, cost, and teach. Librarian, 2026-10-30 17:4x
+- `outside_controller_review_2026-12-07.md`: Outside controller review, 2026-12-07 ~16:50 D
+- `outside_reader_agent_maps_2026-10-30.md`: An outside reader on documentation for agents: every pointer, what the room has, what it lacks, and the lap for each. Librarian, 2026-10-30 16:5x
+- `path_following_with_inertia_on_a_navmesh_2026-11-15.md`: Following a path with inertia on a navigation mesh: published and open-source methods (a research agent's report, 2026-11-15)
+- `path_forward_2026-12-06.md`: The path forward: three primed research agents (librarian, L, 2026-12-06 07:0x)
+- `procedural_animation_techniques_open_materials_2026-11-15.md`: Procedural animation techniques from open materials: rules and numbers (a research agent's report, 2026-11-15)
+- `quiet_standing_and_sprint_arm_2026-11-15.md`: Quiet standing, idle movement, and the arm at sprint speed in non-elite runners (a research agent's report, 2026-11-15)
+- `realtyre_synthesis_2026-12-07.md`: The real-tyre AI: synthesis of eight Fable agents, 2026-12-07 ~18:20 D
+- `reflection_point_hub_2026-12-12.md`: The Reflection Point as the hub world: what it is, how to draw it inside the bar, and what makes every car's piece one place
+- `reflection_point_vibe_2026-12-12.md`: The Reflection Point's vibe: what trip reports see and feel, and how speed is seen, for a realm of LIGHT (L344 P, machine L, 2026-12-12)
+- `review_convergence_2026-12-06.md`: Making review converge: what the sources say, and the rules this room takes (librarian, L, 2026-12-06 06:1x)
+- `room_built_inventory_2026-12-02.md`: What the room built for itself to run many Claude Code sessions together: an inventory (2026-12-02)
+- `room_vs_native_match_2026-12-02.md`: The room's own machinery against native Claude Code: a row-by-row match (2026-12-02)
+- `running_foot_contact_and_foot_planting_2026-11-15.md`: A runner's foot on the ground, and how published systems plant heel and ball (a research agent's report, 2026-11-15)
+- `running_only_the_tests_a_change_needs_2026-11-25.md`: Running only the tests a change needs: three reports and two measures, 2026-11-25
+- `same_shape_elsewhere_2026-11-25.md`: Programs and work with the room's shape, not its surface (librarian on L, 2026-11-25 06:4x)
+- `showroom_idle_cameras_2026-12-13.md`: Idle cameras for the car park Showroom: research (2026-12-13, D)
+- `showroom_outside_2026-12-14.md`: The Showroom's outside: a rich view through windows for little cost (L365 part 7a, pane C, L, 2026-12-14)
+- `showroom_solarpunk_brutalism_2026-12-13.md`: Showroom: solarpunk brutalism (research, 2026-12-13, D)
+- `speed_racer_ai_cars_siggraph2008.md`: "A.I. Cars for Speed Racer" (SIGGRAPH 2008 talk), saved for the T-180 AI driver
+- `speed_racer_ui_direction_2026-12-09.md`: The hub's look, from Speed Racer (2008 film first): a design direction (research agent, run by the librarian on L, 2026-12-09)
+- `stomp_recordings_and_sonniss_licence_read_2026-11-13.md`: Recorded heavy footfalls, and the Sonniss licence as read: the read for L199's second pass
+- `t180_be_like_water_2026-09-28.md`: "Be like water": bobsleigh, water slides and open channels, for the T-180 builder. A research agent briefed by the librarian (on D), 2026-09-28 00:2x,
+- `t180_car_how_it_works_2026-11-27.md`: How the T-180 car works, for people who build tracks for it
+- `t180_cars_body_against_box_2026-11-27.md`:   offsets used: mach6 corsair demo gladiator gigerbon typee -0.4 0; typea fumee talon -0.5 0; augury krysha -0.45 0;
+- `t180_cars_clipping_potential_2026-11-27.md`: The 14 T-180 cars against the Mach 6: what changes when and how they clip
+- `t180_driver_reacts_to_other_cars_2026-12-03.md`: A T-180 AI driver that reacts to other cars, AI and player: what a CSP car physics script can see, two behaviours, and a staged build (reader for the 
+- `t180_driver_reads_geometry_at_runtime_2026-12-03.md`: A T-180 driver that reads the track's geometry at runtime: what a CSP car physics script can see, and a staged build (reader for the librarian, L, 202
+- `t180_garage_research_2026-12-10.md`: The garage theme: research for L316 (night item 4), pane A, 2026-12-10
+- `t180_hub_design_philosophy_2026-12-21.md`: The T-180 hub's design philosophy, from his words (refresher, 2026-12-21 L)
+- `t180_math_tools_2026-09-28.md`: Open math references and tools for the T-180 builder: what can be copied, what can only be cited, what computes. A research agent briefed by the libra
+- `t180_real_track_research_2026-12-14.md`: What makes a T-180 track a real one: the layouts on disk, the room's research, and the score a design is held to (L365 stage 7b-0, 2026-12-14)
+- `t180_soft_contact_simulation_2026-11-27.md`: T-180: three blind simulations of the floor box in a soft road contact, scored against the record
+- `t180_track_mathematics_2026-09-28.md`: The mathematics of a sculptable closed high-speed track
+- `t180_what_separates_a_break_2026-11-27.md`: What separates a pass where the car goes under the road from one that holds
+- `t180_why_a_car_goes_through_a_road_2026-11-27.md`: Why a very fast car goes through a road, and what a road alone can do about it (research note)
+- `the_pattern_in_felt_knowing.md`: Insight & Felt-Knowing in Humans, and the Honest Limits of Transferring Any of It to an LLM's Reported Inner Shifts
+- `the_retrieval_problem_outside.md`: The retrieval problem, researched from outside — what has already been found, and what it changes here
+- `ui_unslop_guide_2026-10-27.md`: Unslopping a dashboard: the moves in a 10-second before/after (read by the Third Place, 2026-10-27)
+- `world_scale_for_speed_2026-12-14.md`: World scale for speed: props, environment and road texture at 400-900 km/h
+- `xai_coding_learn_2026-12-02.md`: xAI's agentic coding tool, read for ideas: what it does for the problems we solve ourselves (2026-12-02)
