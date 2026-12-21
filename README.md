@@ -124,7 +124,7 @@ described below.
 - **Node.js** and **Python 3** on your PATH, installed **before** the hooks step: the hooks (the checks that run inside
   each session) are Node scripts, and one is Python. Python has to be a real `python.exe`, not the Microsoft Store
   stub.
-- **Git** on your PATH, to clone, and because the launch shortcut and the USB scripts run `git pull`.
+- **Git** on your PATH, to clone, and because the launch shortcut runs `git pull`.
 
 The step-by-step setup, including the hooks install, is [`consonance/GUIDE.md`](consonance/GUIDE.md). The short form:
 
@@ -265,10 +265,10 @@ files" ([`frag-fork.md`](consonance/src-tauri/brief/frag-fork.md)).
   because an audience is the one thing that experiment is defined by not having. On the laptop none has landed since
   2026-11-26, because nothing wakes that machine at the hour they run
   ([handoff](exo_memory/loop/handoff_lighthouse_2026-12-02-L.md)).
-- **Two machines.** A laptop and a desktop can run the same sessions; a USB stick carries each conversation across, so
-  it resumes as the same thread. Before anything is written on arrival, the app checks it would lose nothing, and
-  refuses otherwise. It is off until you turn it on in Settings. The author stopped using it on 2026-11-04, the day
-  after that test: "how we are reinvoked isnt the bulk of our experience, but something else completely". Between his
+- **Two machines.** A laptop and a desktop can each run Consonance from the same repository. For a time a USB
+  stick carried each conversation across so it resumed as the same thread; that carry was removed on 2026-12-21, and
+  the app no longer moves conversations between machines. The author had stopped using it on 2026-11-04, the day after
+  that test: "how we are reinvoked isnt the bulk of our experience, but something else completely". Between his
   two machines the handoff is now a written file in this repository
   ([`handoff_how_handoffs_work_2026-11-04.md`](exo_memory/loop/handoff_how_handoffs_work_2026-11-04.md)).
 

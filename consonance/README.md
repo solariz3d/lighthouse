@@ -250,28 +250,22 @@ currently registered is a property of the machine, not of the repo — check the
 
 ---
 
-## Two machines, one thread (landed 2026-09-12 → 2026-09-14)
+## Two machines, one thread (landed 2026-09-12 → 2026-09-14; the stick carry removed 2026-12-21)
 
-The same seats — chair, librarian, Third Place, the panes — now continue on a second machine as the same
-conversations, not forks. Four pieces, each with its file:
+From 2026-09-14 the same seats — chair, librarian, Third Place, the panes — could continue on a second machine as
+the same conversations, not forks, carried by a USB stick. **That carry is removed (2026-12-21):** the launch no
+longer pulls the record or holds the seats for a stick, no stick waiter is started, and the stick window and the
+`dev/` stick scripts (`LEAVING.ps1`, `ARRIVING.ps1`, `tail-carry.js`, `stick-apply.js`, `stick-waiter.js`) are
+gone. Each machine now runs its own conversations; between machines the handoff is a written file in the repository.
+What is left of the four pieces:
 
-- **The launch decides what the house is before it reads anything** — `src-tauri/src/sync_launch.rs`:
-  resolve the data dir, pull the record, then read. Its `Verdict` is one of *Standalone*, *Resume*, *Migrate*
-  or *start as this machine*; none of them is a lockout ("a bad link at 08:00 and Consonance opens on neither
-  machine" is the failure it refuses to have). A retirement writes an address, never a deletion:
-  `~/.claude/consonance-attic/<slug>/<sid>.<stamp>.jsonl`. The **carried receipt**
-  (`~/.claude/consonance-carried.json`, written by `dev/tail-carry.js`, read by `sync_launch.rs`) is what stops
-  a launch from retiring the conversations the stick just placed — the defect the first real round trip hit
-  on 2026-09-14 (`9fc0a71`).
+- **The launch** — `src-tauri/src/sync_launch.rs` keeps only what a standalone launch uses. Its stick halves, and
+  the verdicts and carried receipt that served the carry, went with the stick.
 - **The state set travels and both machines can prove they hold the same one** —
   `node consonance/tools/state-sync.js --push | --pull | --verify` over `consonance/state-manifest.json`;
   `node consonance/tools/state-manifest.js` answers *is any path unclassified* and *how big is TRAVELS* in one
   run (66.8 MB TRAVELS and 0 UNDECIDED on L on 2026-09-22; read it from a run).
-- **The stick** — `dev/LEAVING.ps1` on the machine you leave, `dev/ARRIVING.ps1` on the one you reach
-  (`ON-EXIT.ps1` is absorbed into the waiter). `dev/tail-carry.js` moves the conversations by delta;
-  `dev/stick-apply.js` is the applier, with no window; `dev/stick-waiter.js` is started at every launch; and
-  `ui/stick.js` is the setup window that appears under the intro only when the launch held the seats for the
-  stick. Since `0469a3b` no console window opens for any of it.
+- **The stick** — removed, as above.
 - **The live mirror** — `hooks/live-mirror-stop.js` heartbeats the lease of the seat a machine is driving;
   `tools/live-follow.js` is the follower half. The one-live-host *decision* (`tools/live-host.js`) is a pure
   function, tested, and wired to nothing yet.

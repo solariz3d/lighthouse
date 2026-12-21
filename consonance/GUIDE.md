@@ -48,7 +48,7 @@ The hooks keep their records in the same **Data folder** as the app (Settings, b
 
 The first time it opens, you land on the **Settings** tab. Point it at three things:
 
-- **Startup brief** — the file a new instance reads when it wakes, so it arrives already familiar with your work instead of blank. Use the one the repo ships, `exo_memory\BOOT.md` in your clone, and make it your own by editing that file. **Keep the setting pointing at `<your clone>\exo_memory\BOOT.md`:** Consonance and its scripts find your clone *from this path* (two folders up), so a brief saved anywhere else leaves the seats' maps, the USB scripts and the hooks that look for the repo unable to find it.
+- **Startup brief** — the file a new instance reads when it wakes, so it arrives already familiar with your work instead of blank. Use the one the repo ships, `exo_memory\BOOT.md` in your clone, and make it your own by editing that file. **Keep the setting pointing at `<your clone>\exo_memory\BOOT.md`:** Consonance and its scripts find your clone *from this path* (two folders up), so a brief saved anywhere else leaves the seats' maps and the hooks that look for the repo unable to find it.
 - **Instances folder** — where each instance's working directory lives.
 - **Data folder** — where Consonance keeps its shared log and notes.
 
