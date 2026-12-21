@@ -70,19 +70,15 @@ struct Config {
     ambient_label: String,
     #[serde(default)]
     ambient_tz: String,
-    // D273, THE USB MODE (the keeper, 2026-10-08 17:16: "it shouldnt come like how consonance is for us bc most people wont do that, it should be an
-    // option in the settings that should be enabled first"): moving seats between computers with a USB drive. OFF on a fresh install AND when the key is
-    // absent; only a JSON `true` turns it on, and ON is exactly the behaviour from before it existed. OFF: no launch sync (sync_at_launch), no stick waiter
-    // (start_exit_waiter), no stick at close (leave_run, so no Leave screen), and stick_state says it is off.
-    #[serde(default)]
-    usb_mode: bool,
+    // D757: the USB mode (D273) is removed. Its key left in an existing file is ignored like any key Config does not have
+    // (the stale-key rows are the tests' only use of its name): no launch sync, no stick waiter, no stick at close, and stick_state always says no stick.
     // L247, THE RUN PRESET (his words, 2026-11-26 02:50: "there is our setup now which is normal, then in the settings is a turbo preset"):
     // "normal" (or missing, or "") is today's spawn; "turbo" is TURBO_SEATS. Kept as written: a value the tab does not know is saved back
     // unchanged, and refused at each spawn (seat_launch), never guessed at.
     #[serde(default)]
     run_preset: String,
     // L397 (B), THE API-CREDIT SWITCH (his words, 2026-12-21 05:2x: "this should be a thing in the settings ... will start off normally, but can be
-    // turned on"): helper jobs use the monthly API credit only when ~/.consonance.json says `"api_credit_helpers": true`. The usb_mode rule: OFF when
+    // turned on"): helper jobs use the monthly API credit only when ~/.consonance.json says `"api_credit_helpers": true`. OFF when
     // the key is absent, false, or any other type (named as bad); a save of a file that never had the key adds none while it is OFF.
     #[serde(default)]
     api_credit_helpers: bool,
@@ -143,11 +139,7 @@ fn parse_config(s: &str) -> (Config, Vec<String>) {
             bad.push((*k).to_string());
         }
     }
-    // D273: usb_mode is a boolean; anything else present is named (and reads as OFF, the safe side)
-    if matches!(v.get("usb_mode"), Some(x) if !x.is_boolean()) {
-        bad.push("usb_mode".to_string());
-    }
-    // L397: api_credit_helpers by the same rule; anything but a boolean is named and reads as OFF
+    // L397: api_credit_helpers is a boolean; anything else present is named and reads as OFF (the safe side)
     if matches!(v.get("api_credit_helpers"), Some(x) if !x.is_boolean()) {
         bad.push("api_credit_helpers".to_string());
     }
@@ -159,7 +151,6 @@ fn parse_config(s: &str) -> (Config, Vec<String>) {
         ambient_lon: stringish(&v, "ambient_lon"),
         ambient_label: stringish(&v, "ambient_label"),
         ambient_tz: stringish(&v, "ambient_tz"),
-        usb_mode: matches!(v.get("usb_mode"), Some(serde_json::Value::Bool(true))),
         run_preset: stringish(&v, "run_preset"),
         api_credit_helpers: matches!(v.get("api_credit_helpers"), Some(serde_json::Value::Bool(true))),
     };
@@ -195,18 +186,11 @@ fn get_state() -> Config {
     cfg
 }
 
-/// D273: is the USB mode on? Read from ~/.consonance.json each time (cheap, and a Settings change needs no restart to be seen by the next close).
-fn usb_mode_on() -> bool {
-    get_state().usb_mode
-}
-/// The reason every USB path gives when the mode is off (plog lines and the launch verdict).
-const USB_OFF_WHY: &str = "the USB mode is off (Settings: \"Move seats between computers with a USB drive\")";
-
 /// D273 (the chair, 2026-10-08): THE SETTINGS TAB OWNS ONLY ITS OWN KEYS. ~/.consonance.json also carries keys `Config` does not have (on D:
 /// base, flags, instances, dream_model, dream_times, machine_tag, state_dir), and the save used to write the whole struct, so every Settings save
-/// silently dropped them; a USB stranger would lose machine_tag the same way. These are the keys the tab owns (exactly Config's fields; a row
-/// holds the two lists equal), and a save changes these and nothing else.
-const SETTINGS_KEYS: &[&str] = &["room_path", "instances_dir", "data_dir", "ambient_lat", "ambient_lon", "ambient_label", "ambient_tz", "usb_mode", "run_preset", "api_credit_helpers"];
+/// silently dropped them. These are the keys the tab owns (exactly Config's fields; a row holds the two lists equal), and a save changes these
+/// and nothing else.
+const SETTINGS_KEYS: &[&str] = &["room_path", "instances_dir", "data_dir", "ambient_lat", "ambient_lon", "ambient_label", "ambient_tz", "run_preset", "api_credit_helpers"];
 
 /// The config file's new text: `existing` (None when there is no file yet) with the Settings tab's keys set from `cfg` and EVERY other key kept,
 /// value for value. A file that exists but is not a JSON object is REFUSED by name, never overwritten: it may hold what someone needs, and a
@@ -21137,15 +21121,6 @@ fn reset_breaker(app: AppHandle, cost: State<Cost>) {
 // read the files, move the transcripts, say it on the board. Kept apart on purpose — the retire
 // decision has to be testable from fixture files, because nobody can re-run 08:00.
 
-/// How long the launch waits for `state-sync.js --pull` before giving up on it.
-///
-/// A TIMEOUT IS NOT A LOCKOUT AND MUST NOT BECOME ONE: when it fires, the launch continues as
-/// `LocalHouse` — this machine's own house, said out loud — rather than refusing. The cost of the
-/// bound is real and is stated here rather than discovered: the window is dark for up to this long
-/// on a slow link, because the whole point is that nothing reads the data dir until the fill is
-/// finished or known to have failed.
-const SYNC_PULL_TIMEOUT: Duration = Duration::from_secs(90);
-
 /// The launch verdict, decided once in `.setup()` and read by the spawn funnel afterwards.
 static LAUNCH_VERDICT: Mutex<Option<sync_launch::Verdict>> = Mutex::new(None);
 
@@ -21169,58 +21144,6 @@ fn seats_withheld() -> Option<String> {
         verdict.as_ref().map(|v| v.is_read_only()).unwrap_or(false),
         &verdict.as_ref().map(|v| v.why().to_string()).unwrap_or_default(),
     ))
-}
-
-/// `node consonance/tools/state-sync.js --pull`, with a bound.
-///
-/// STDOUT AND STDERR GO TO A FILE, not to a pipe. A piped child whose output nobody drains can
-/// block on a full pipe and then the timeout above becomes the only thing that ends it — a
-/// deadlock dressed as a slow network. The file is also the one artefact the keeper can read at
-/// 08:00 when the row says the pull did not complete.
-fn run_state_pull(script: &Path, install: bool) -> sync_launch::Pull {
-    let log = data_dir().join("sync-pull.log");
-    let sink = || fs::OpenOptions::new().create(true).append(true).open(&log).map(Stdio::from);
-    let (Ok(out), Ok(err)) = (sink(), sink()) else {
-        return sync_launch::Pull::CouldNotRun(format!("cannot write {}", log.display()));
-    };
-    let mut child = match Command::new("node")
-        .arg(script)
-        .arg("--pull")
-        .args(if install { &["--install"][..] } else { &[][..] })
-        .creation_flags(NO_WINDOW)
-        .stdin(Stdio::null())
-        .stdout(out)
-        .stderr(err)
-        .spawn()
-    {
-        Ok(c) => c,
-        Err(e) => return sync_launch::Pull::CouldNotRun(format!("could not start node: {e}")),
-    };
-    let started = Instant::now();
-    loop {
-        match child.try_wait() {
-            Ok(Some(status)) if status.success() => return sync_launch::Pull::Ok,
-            Ok(Some(status)) => {
-                return sync_launch::Pull::Failed(format!(
-                    "state-sync.js --pull exited {} — see {}",
-                    status.code().map(|c| c.to_string()).unwrap_or_else(|| "by signal".into()),
-                    log.display()
-                ))
-            }
-            Ok(None) => {
-                if started.elapsed() > SYNC_PULL_TIMEOUT {
-                    let _ = child.kill();
-                    let _ = child.wait();
-                    return sync_launch::Pull::Failed(format!(
-                        "state-sync.js --pull did not finish within {}s and was stopped",
-                        SYNC_PULL_TIMEOUT.as_secs()
-                    ));
-                }
-                std::thread::sleep(Duration::from_millis(200));
-            }
-            Err(e) => return sync_launch::Pull::Failed(format!("waiting on node failed: {e}")),
-        }
-    }
 }
 
 /// THIS MACHINE'S IDENTITY, resolved BY `state-sync.js`'s OWN RULE and not by a better one.
@@ -21271,100 +21194,11 @@ fn fixed_id_seats() -> Vec<(String, String, String)> {
     ]
 }
 
-/// FILL, between the RESOLVE and every READ. Returns the seam line to post.
-///
-/// Runs entirely inside `.setup()` and before anything reads the data dir. That ordering is the
-/// whole packet: the offsets defect was a READ before the RESOLVE, and a pull that lands after the
-/// first read would be the same hazard with a network in it.
+/// The launch verdict. D757: the USB mode is removed, and with it the launch sync it gated (state-sync's pull,
+/// the stick's arrival, the retire and adopt effects). Standalone is the verdict that changes nothing: exactly
+/// what every launch with the mode off returned, and it sets no LAUNCH_VERDICT and withholds no seat.
 fn sync_at_launch() -> (sync_launch::Verdict, Vec<sync_launch::RetireOutcome>) {
-    if !usb_mode_on() { // D273 usb: OFF, no launch sync at all; Standalone is the verdict that changes nothing
-        return (sync_launch::Verdict::Standalone { why: USB_OFF_WHY.to_string() }, Vec::new()); // D273 usb
-    } // D273 usb
-    let data = data_dir();
-    // The tool is A's and lives in the checkout. No checkout (an installed consumer build) means
-    // no sync at all — stated as a limit rather than left to be discovered: a packaged Consonance
-    // cannot join the two-machine house, because the thing that would join it is not shipped.
-    let script = repo_root().map(|r| r.join("consonance").join("tools").join("state-sync.js"));
-    let self_id = machine_identity();
-
-    // TWO PHASES, AND THE SECOND ONE IS THE WHOLE SAFETY PROPERTY.
-    //
-    // `--install` is a WHOLE-FILE OVERWRITE of the data dir from the state tree, with no recency
-    // test anywhere in it: `installTree` compares hashes and writes whatever differs. Reversible —
-    // A keeps every displaced file under `attic/pre-sync-<stamp>/`, deliberately — but reversible
-    // is not the same as safe to do unasked at every launch on the machine doing the work.
-    //
-    // So: phase one is `--pull` with NO `--install`, which cannot write into the data dir at all.
-    // It fetches, verifies, and writes `sync-completion.json`, whose `pushed_by` names the machine
-    // that authored the head. Only if that is NOT this machine does phase two run `--install`.
-    //
-    // **The machine that authored the state can therefore never have its own data dir overwritten
-    // by the launcher.** That is the property that makes this safe to land tonight on the laptop
-    // that is doing the work, before anyone has watched it run.
-    //
-    // An UNKNOWN author counts as foreign, which is the same reversible lean `decide` takes: the
-    // cost of installing a record we already had is a no-op (identical files are skipped); the cost
-    // of not installing one we needed is a seat waking on the wrong lineage.
-    let mut pull = match script.as_ref() {
-        Some(p) if p.is_file() => run_state_pull(p, false),
-        _ => sync_launch::Pull::ToolAbsent,
-    };
-    let mut completion = sync_launch::read_completion(&data);
-    let ours = completion
-        .as_ref()
-        .and_then(|c| c.pushed_by.clone())
-        .zip(self_id.clone())
-        .map(|(by, me)| by == me)
-        .unwrap_or(false);
-    let verified = completion.as_ref().map(|c| c.verified).unwrap_or(false);
-    if matches!(pull, sync_launch::Pull::Ok) && verified && !ours {
-        if let Some(p) = script.as_ref() {
-            plog("SYNC AT LAUNCH — the record's head is not this machine's; installing");
-            pull = run_state_pull(p, true);
-            completion = sync_launch::read_completion(&data);
-        }
-    }
-
-    let facts = sync_launch::Facts {
-        pull: Some(pull),
-        completion,
-        promotion_open: sync_launch::promotion_open(&data),
-        self_id,
-        adopted_commit: sync_launch::read_adopted(&data),
-        live_host: sync_launch::read_live_host(&data),
-    };
-    let verdict = sync_launch::decide(&facts);
-
-    // L059 · ARRIVE. The launch LOOKS for the stick — `stat`s and one small read, no process (E-2) — and
-    // if there is anything for the setup window to show, it HOLDS: no seat spawns, no seat transcript is
-    // retired and no head is adopted until the keeper has seen it. The import that may follow runs in A's
-    // applier after this process is gone, so the retire must not run first and remove the very file a
-    // carried delta appends to. A launch that finds no stick, no handshake and no result writes no row
-    // here and runs `launch_effects` exactly as before (`a_launch_with_no_stick_writes_no_row_and_withholds_no_seat`).
-    let arrival = sync_launch::arrive(&volume_roots(), &data, &proc_info);
-    for line in arrival.log_lines() {
-        plog(&line);
-    }
-    if matches!(arrival.handshake, sync_launch::Handshake::Stale { .. }) {
-        // Named above, then treated as absent (§2, E-1).
-        let _ = fs::remove_file(data.join(sync_launch::APPLY_STARTED));
-    }
-    let hold_for_stick = arrival.withhold();
-    let retired = if hold_for_stick {
-        plog(&format!(
-            "SYNC AT LAUNCH effects HELD for the stick — {} is decided, but no seat transcript is retired and no head adopted until the setup window releases the seats",
-            verdict.tag()
-        ));
-        STICK_DEFERRED.store(true, Ordering::Relaxed);
-        Vec::new()
-    } else {
-        launch_effects(&verdict)
-    };
-
-    SEATS_WITHHELD.store(verdict.is_read_only() || hold_for_stick, Ordering::Relaxed);
-    *STICK_ARRIVAL.lock().unwrap() = Some(arrival);
-    *LAUNCH_VERDICT.lock().unwrap() = Some(verdict.clone());
-    (verdict, retired)
+    (sync_launch::Verdict::Standalone { why: "no launch sync: moving seats between computers was removed".to_string() }, Vec::new())
 }
 
 /// After a migrate, a fixed-id seat spawns FRESH and its window is empty. The thread is carried by
@@ -21785,17 +21619,6 @@ const SPAWN_FLIGHT_POLL: Duration = Duration::from_millis(100);
 /// either flag set — nothing in Consonance does one, but a keeper or a script that does would stop the export too.
 const CREATE_NEW_PROCESS_GROUP: u32 = 0x0000_0200;
 
-/// Every mounted volume, as the OS lists them — FIXED and REMOVABLE only, never a network share, never
-/// a guessed drive letter (§3: "drive letters are never used"). `sysinfo` is already a dependency; it
-/// enumerates with `FindFirstVolumeW` and filters by `GetDriveTypeW`, so this starts no process.
-fn volume_roots() -> Vec<PathBuf> {
-    let disks = sysinfo::Disks::new_with_refreshed_list();
-    let mut roots: Vec<PathBuf> = disks.list().iter().map(|d| d.mount_point().to_path_buf()).collect();
-    roots.sort();
-    roots.dedup();
-    roots
-}
-
 /// What runs under a pid, for the handshake's image check (E-1). `None` when nothing does.
 fn proc_info(pid: u32) -> Option<sync_launch::ProcInfo> {
     use sysinfo::{Pid, ProcessRefreshKind, System, UpdateKind};
@@ -21963,46 +21786,14 @@ fn run_carry_json(args: &[&str], timeout: Duration) -> Result<serde_json::Value,
     })
 }
 
-/// **§3 (11d9eb5, restated ~03:30): the app starts the exit waiter on EVERY launch, stick or no stick.**
-/// The ONE process a no-stick launch adds, and the only one: in its own process group, so it outlives this app
-/// and notices it gone however it went — a close, a crash, or a kill that runs no handler (§1, measured).
-/// Single-instance is the WAITER's own lock (`stick-waiter.lock`), not this function's.
-///
-/// **No persist.log row when it starts** — the no-stick bar keeps a launch's rows as they were. A row only when
-/// node will not run, because a waiter that silently never started is the failure Call 2 exists to prevent.
-/// **No window, ever** (P-NO-CONSOLE): started with a hidden console its children inherit — see
-/// `CREATE_NEW_PROCESS_GROUP` for the measurement, and for the one exit it does not survive (a tree kill).
+/// D757: the exit waiter (`dev/stick-waiter.js`, started at launch only while the USB mode was on) is removed with the mode.
 /// **P-LEAVE-2 (a), B's D-8: this session's start time, ISO in UTC to the millisecond.** Recorded ONCE, at the top of
-/// `main`, and the same string is the waiter's `--app-started-at` and both LEAVE files' `appStartedAt`. Windows reuses a
+/// `main`, and the same string is both LEAVE files' `appStartedAt`. Windows reuses a
 /// pid; it cannot reuse a pid for a process that started at the same millisecond as the one that held it before.
 static APP_STARTED_AT: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 
 fn app_started_at() -> &'static str {
     APP_STARTED_AT.get_or_init(|| chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true))
-}
-
-fn start_exit_waiter() {
-    if !usb_mode_on() { // D273 usb: OFF, no waiter (nothing exports to a stick when this app exits)
-        plog(&format!("STICK WAITER not started — {USB_OFF_WHY}")); // D273 usb
-        return; // D273 usb
-    } // D273 usb
-    let Some(script) = repo_root().map(|r| r.join("dev").join("stick-waiter.js")).filter(|p| p.is_file()) else {
-        plog("STICK WAITER not started — dev/stick-waiter.js is not on disk in this checkout; nothing will export to a stick when this app exits");
-        return;
-    };
-    let data = data_dir();
-    let spawned = Command::new("node")
-        .arg(&script)
-        .args(sync_launch::waiter_args(&data, std::process::id(), app_started_at()))
-        .env("CONSONANCE_DATA", &data)
-        .creation_flags(NO_WINDOW | CREATE_NEW_PROCESS_GROUP)
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .spawn();
-    if let Err(e) = spawned {
-        plog(&format!("STICK WAITER not started — node would not run ({e}); nothing will export to a stick when this app exits"));
-    }
 }
 
 /// The Jev shadow runner's arguments: the app's pid, because the runner lives exactly as long as this process.
@@ -22045,39 +21836,9 @@ fn start_jev_shadow() {
 /// What the setup window opens on. Cheap: no process, one small file read.
 #[tauri::command]
 fn stick_state() -> serde_json::Value {
-    if !usb_mode_on() { // D273 usb: OFF, no stick checks: the window's keys, all empty (stick.js opens only when `held`)
-        let ro = LAUNCH_VERDICT.lock().unwrap().as_ref().map(|v| v.is_read_only()).unwrap_or(false); // D273 usb
-        return serde_json::json!({ "usb_mode": false, "held": false, "read_only": ro, "stick": "none", "folders": [], "handshake": { "state": "absent" }, "result": null, "applier_on_disk": false }); // D273 usb
-    } // D273 usb
-    let data = data_dir();
-    let arrival = STICK_ARRIVAL.lock().unwrap().clone();
-    let verdict_read_only = LAUNCH_VERDICT.lock().unwrap().as_ref().map(|v| v.is_read_only()).unwrap_or(false);
-    let folders = |fs_: Vec<sync_launch::StickFolder>| {
-        fs_.into_iter().map(|f| serde_json::json!({ "folder": f.folder.display().to_string(), "layout": f.layout.tag() })).collect::<Vec<_>>()
-    };
-    let (stick, found) = match arrival.as_ref().map(|a| a.stick.clone()) {
-        Some(sync_launch::StickFind::One(f)) => ("one", folders(vec![f])),
-        Some(sync_launch::StickFind::Many(fs_)) => ("many", folders(fs_)),
-        _ => ("none", Vec::new()),
-    };
-    let handshake = match arrival.as_ref().map(|a| a.handshake.clone()) {
-        Some(sync_launch::Handshake::Live { pid, stick }) => serde_json::json!({ "state": "live", "pid": pid, "stick": stick }),
-        Some(sync_launch::Handshake::Stale { why }) => serde_json::json!({ "state": "stale", "why": why }),
-        _ => serde_json::json!({ "state": "absent" }),
-    };
-    let result = fs::read_to_string(data.join(sync_launch::APPLY_RESULT)).ok().map(|raw| {
-        serde_json::from_str::<serde_json::Value>(raw.trim_start_matches('\u{feff}'))
-            .unwrap_or_else(|e| serde_json::json!({ "unreadable": e.to_string() }))
-    });
-    serde_json::json!({
-        "held": arrival.as_ref().map(|a| a.withhold()).unwrap_or(false),
-        "read_only": verdict_read_only,
-        "stick": stick,
-        "folders": found,
-        "handshake": handshake,
-        "result": result,
-        "applier_on_disk": repo_root().map(|r| r.join("dev").join("stick-apply.js").is_file()).unwrap_or(false),
-    })
+    // D757: the USB mode is removed, so there is no stick to check: the window's keys, all empty (stick.js opens only when `held`)
+    let ro = LAUNCH_VERDICT.lock().unwrap().as_ref().map(|v| v.is_read_only()).unwrap_or(false);
+    serde_json::json!({ "held": false, "read_only": ro, "stick": "none", "folders": [], "handshake": { "state": "absent" }, "result": null, "applier_on_disk": false })
 }
 
 /// Rehearse the carry for one folder: the verifier, the import rehearsal, and the export rehearsal
@@ -22506,8 +22267,8 @@ fn leave_run(app: &AppHandle, b: LeaveBounds) {
         if alive.is_empty() { String::new() } else { format!(": {}", alive.join(", ")) }
     ));
 
-    // 2 · FIND THE STICK, then 3–5 · SAVE AND WRITE THE RESULT.
-    let find = if usb_mode_on() { sync_launch::find_stick(&volume_roots()) } else { sync_launch::StickFind::None }; // D273 usb: OFF, no stick at close
+    // 2 · NO STICK (D757: the USB mode is removed, so the close looks for none), then 3–5 · WRITE THE RESULT.
+    let find = sync_launch::StickFind::None;
     let data = data_dir();
     let now = || chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true);
     let mut export = |folder: &Path| {
@@ -23023,21 +22784,8 @@ mod stick_wiring_tests {
         assert!(started < exit && exit < next_arm, "the app exits outside the arm for a started applier");
     }
 
-    /// A launch that holds for the stick runs no retire and adopts no head until the window releases —
-    /// and a launch that does not hold runs exactly the effects it ran before this module.
-    #[test]
-    fn the_launch_effects_run_only_when_the_stick_does_not_hold_the_seats() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
-        let body = body_of(&src, concat!("fn sync_at", "_launch("));
-        let hold = body.find(concat!("if hold_for", "_stick {")).expect("the launch no longer asks whether the stick holds it");
-        let effects = body.find(concat!("launch_effects(", "&verdict)")).expect("the launch no longer runs its effects");
-        assert!(hold < effects, "the effects run before the stick is asked");
-        assert!(
-            body.contains(concat!("SEATS_WITHHELD.store(verdict.is_read_only() || hold_for", "_stick")),
-            "the seats are not held for the stick, or no longer held for READ-ONLY"
-        );
-        assert!(!body.contains(concat!("apply_", "retire(")), "a second copy of the retire lives in sync_at_launch again");
-    }
+    // D757: the rows that pinned the launch's hold for the stick and the exit waiter's start are removed with the USB mode;
+    // the launch now holds for nothing and starts no waiter (the stale-key module pins the waiter's absence).
 
     /// The launch starts neither the carry nor the applier. Only the window does.
     #[test]
@@ -23047,22 +22795,6 @@ mod stick_wiring_tests {
         for needle in [concat!("tail-", "carry"), concat!("stick-", "apply"), concat!("run_carry", "_json")] {
             assert!(!body.contains(needle), "the launch itself reaches for `{needle}`");
         }
-    }
-
-    /// **The one permitted spawn of a no-stick launch.** The waiter is started from `.setup()` exactly once,
-    /// on the line after the launch decision and inside no branch — so a stick, a handshake or a verdict
-    /// can never be the reason it did not start.
-    #[test]
-    fn the_exit_waiter_is_started_on_every_launch_and_logs_only_when_it_cannot_start() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
-        let call = concat!("            start_exit", "_waiter();\n");
-        assert_eq!(src.matches(concat!("start_exit", "_waiter();")).count(), 1, "the waiter is started from more than one place, or none");
-        let decided = src.find(concat!("let (launch_verdict, retired) = sync_at", "_launch();\n")).expect("no launch decision in setup");
-        let at = src.find(call).expect("the waiter start is not a statement of its own at setup's indentation");
-        assert!(at > decided && src[decided..at].lines().count() <= 3, "the waiter start drifted away from the launch decision, into a branch or after one");
-        let body = body_of(&src, concat!("fn start_exit", "_waiter("));
-        assert!(!body.contains(concat!("\"STICK WAITER ", "started")), "a started waiter writes a row, and a no-stick launch's rows must stay as they were");
-        assert!(!body.contains(concat!("--sti", "ck")), "the waiter is handed a stick path fixed at launch");
     }
 
     #[test]
@@ -23164,8 +22896,6 @@ fn main() {
             // (offsets, seeds, seats). L051's defect was a READ before the RESOLVE; a pull landing
             // after the first read would be the same hazard with a network in the middle.
             let (launch_verdict, retired) = sync_at_launch();
-            // L059 §3: on EVERY launch, and unconditionally — never inside a branch about the stick.
-            start_exit_waiter();
             // D164, 2026-09-27: the Jev shadow runner is no longer started here. The keeper, 11:34:
             // "just dont use jev, revoke key" (exo_memory/loop/plan_jev_off_2026-09-27.md). Its start function is kept
             // as a dated trace and is called from nowhere; the runner script stays on disk and nothing here starts it.
@@ -30551,13 +30281,13 @@ mod no_console_tests {
         }
     }
 
-    /// The waiter and the applier, exactly: a hidden console AND their own process group, so the app's exit
-    /// sends them no console control event and they outlive it (§3 of the hand-back: clean exit and `taskkill /F`
-    /// both survived; only a tree kill reaches them).
+    /// The applier, exactly: a hidden console AND its own process group, so the app's exit
+    /// sends it no console control event and it outlives it (§3 of the hand-back: clean exit and `taskkill /F`
+    /// both survived; only a tree kill reaches them). D757: the exit waiter this row also pinned is removed with the USB mode.
     #[test]
-    fn the_waiter_and_the_applier_get_a_hidden_console_and_their_own_process_group() {
+    fn the_applier_gets_a_hidden_console_and_its_own_process_group() {
         let src = fs::read_to_string("src/main.rs").unwrap();
-        for sig in [concat!("fn start_exit", "_waiter("), concat!("async fn stick_start", "_applier(")] {
+        for sig in [concat!("async fn stick_start", "_applier(")] {
             let body = src.split(sig).nth(1).unwrap_or_else(|| panic!("no {sig} — re-point this test"));
             let body = &body[..body.find("\n}\n").expect("no end of function")];
             assert!(
@@ -30638,14 +30368,14 @@ mod leave_wiring_tests {
     }
 
     /// **P-LEAVE-2 (a), B's D-8:** ONE start time, recorded once at the top of `main`, and the same string reaches the
-    /// waiter's argv and both LEAVE files — so what the waiter compares is what the Leave wrote.
+    /// waiter's argv and both LEAVE files — so what the waiter compares is what the Leave wrote. D757: the waiter is removed
+    /// with the USB mode, so this row now pins the record and the Leave.
     #[test]
-    fn the_sessions_start_time_is_recorded_once_at_launch_and_reaches_the_waiter_and_the_leave() {
+    fn the_sessions_start_time_is_recorded_once_at_launch_and_reaches_the_leave() {
         let s = src();
         let main = body_of(&s, concat!("\nfn ma", "in() {"));
         let rec = main.find(concat!("let _ = app_started", "_at();")).expect("the start time is not recorded in main");
         assert!(rec < main.find(concat!("tauri::Builder::", "default()")).unwrap(), "the start time is recorded after the app is built");
-        assert!(body_of(&s, concat!("fn start_exit", "_waiter(")).contains(concat!("sync_launch::waiter_args(&data, std::process::id(), ", "app_started_at()))")), "the waiter is not told the start time");
         assert!(body_of(&s, concat!("fn leave", "_run(")).contains(concat!("in_flight, find, ", "app_started_at(), &now,")), "the Leave does not write the start time");
         let acc = body_of(&s, concat!("fn app_started", "_at() -> &'static str {"));
         assert!(acc.contains(concat!("APP_STARTED_AT.get", "_or_init(")), "the start time is not a once-set value");
@@ -31276,15 +31006,16 @@ mod leave_wiring_tests {
         assert_eq!(me.name.to_ascii_lowercase(), exe.to_ascii_lowercase());
     }
 
-    /// §2.7 D-4: the launch cleanup runs after `set_dirs` and before this launch's own waiter starts.
+    /// §2.7 D-4: the launch cleanup runs after `set_dirs` and before the launch verdict. (D757: it used to be pinned before this
+    /// launch's own waiter, which stood right after the verdict and is removed with the USB mode.)
     #[test]
-    fn the_launch_cleanup_runs_after_the_resolver_and_before_the_waiter() {
+    fn the_launch_cleanup_runs_after_the_resolver_and_before_the_launch_verdict() {
         let s = src();
         assert_eq!(s.matches(concat!("leave_cleanup_at", "_launch();")).count(), 1);
         let clean = s.find(concat!("            leave_cleanup_at", "_launch();")).unwrap();
         let dirs = s.find(concat!("set_dirs(&get_state()); // resolve ", "configurable")).unwrap();
-        let waiter = s.find(concat!("            start_exit", "_waiter();")).unwrap();
-        assert!(dirs < clean && clean < waiter);
+        let verdict = s.find(concat!("            let (launch_verdict, retired) = sync_at", "_launch();")).unwrap();
+        assert!(dirs < clean && clean < verdict);
     }
 }
 
@@ -32013,10 +31744,11 @@ mod jev_shadow_start_tests {
             "the runner file is named outside the retired function — a second way to start it"
         );
         let site = src
-            .split(concat!("start_exit", "_waiter();\n"))
+            // D757: anchored on the launch verdict's line; the exit waiter's call that stood after it is removed with the USB mode
+            .split(concat!("let (launch_verdict, retired) = sync_at", "_launch();\n"))
             .nth(1)
             .and_then(|s| s.split(concat!("let _ = SHUTDOWN", "_APP.set(")).next())
-            .expect("the launch site after the exit waiter");
+            .expect("the launch site after the launch verdict");
         // The date as its own stamp: a bare "2026-09-27" is also inside the plan's file name, so it proved nothing alone.
         for needle in ["D164, 2026-09-27:", "just dont use jev, revoke key", concat!("plan_jev_off", "_2026-09-27.md")] {
             assert!(site.contains(needle), "the old call site does not carry its dated trace: missing `{needle}`");
@@ -33096,84 +32828,87 @@ mod gates_doc_tests {
     }
 }
 
-/// D273, THE USB MODE (the keeper, 2026-10-08 17:16: "it should be an option in the settings that should be enabled first"): moving seats between
-/// computers with a USB drive is OFF on a fresh install and ON only when ~/.consonance.json says `"usb_mode": true`. ON is exactly the behaviour
-/// from before it existed; OFF runs none of the four stick paths.
+/// D757: THE USB MODE IS REMOVED. A `usb_mode` key left in an existing ~/.consonance.json is IGNORED: it loads with no complaint, changes
+/// nothing in the Config, is not a key the Settings tab owns, and a save leaves it as it was written, like any key the tab does not own.
+/// Saves work on a TEMP file, never the live one. This module is the one place the key's name is left in the tree.
 #[cfg(test)]
-mod usb_mode_tests {
+mod usb_mode_removed_tests {
     use super::*;
 
-    fn body_of(src: &str, sig: &str) -> String {
-        let after = src.split(sig).nth(1).unwrap_or_else(|| panic!("no {sig} — re-point this test"));
-        after[..after.find("\n}\n").expect("no end of function")].to_string()
-    }
-    fn src() -> String {
-        fs::read_to_string("src/main.rs").expect("read own source")
-    }
+    const KEY: &str = "usb_mode";
 
-    /// Row 1: a fresh config (no key) is OFF, and so is anything that is not a JSON `true`; a wrong-typed value is NAMED, not swallowed.
-    #[test]
-    fn a_fresh_config_is_off_and_only_a_json_true_turns_it_on() {
-        assert!(!Config::default().usb_mode, "the default is on");
-        let (c, bad) = parse_config(r#"{"data_dir":"C:/d"}"#);
-        assert!(!c.usb_mode && bad.is_empty(), "a config without the key is not off, or complained");
-        let (c, bad) = parse_config(r#"{"usb_mode":true}"#);
-        assert!(c.usb_mode && bad.is_empty(), "true does not turn it on");
-        let (c, _) = parse_config(r#"{"usb_mode":false}"#);
-        assert!(!c.usb_mode);
-        for wrong in [r#"{"usb_mode":"true"}"#, r#"{"usb_mode":1}"#, r#"{"usb_mode":[true]}"#] {
-            let (c, bad) = parse_config(wrong);
-            assert!(!c.usb_mode, "{wrong} turned it on");
-            assert!(bad.iter().any(|b| b == "usb_mode"), "{wrong} was not named: {bad:?}");
+    fn tmp(name: &str, text: Option<&str>) -> crate::test_scratch::Scratch {
+        let d = crate::test_scratch::root().join(format!("usbremoved-{}-{}", std::process::id(), name));
+        let _ = fs::create_dir_all(&d);
+        let p = d.join(".consonance.json");
+        let _ = fs::remove_file(&p);
+        if let Some(t) = text {
+            fs::write(&p, t).unwrap();
+        }
+        crate::test_scratch::Scratch::inside(d, p)
+    }
+    fn read_obj(p: &Path) -> serde_json::Map<String, serde_json::Value> {
+        match serde_json::from_str::<serde_json::Value>(&fs::read_to_string(p).unwrap()).unwrap() {
+            serde_json::Value::Object(m) => m,
+            other => panic!("not an object: {other}"),
         }
     }
 
-    /// Row 2: the setting PERSISTS: what save_config writes (the whole Config) carries it, and reads back the same.
+    /// true, false and every wrong type: no complaint, and the Config is the one the same file without the key gives.
     #[test]
-    fn the_setting_persists_through_a_save() {
-        let on = Config { usb_mode: true, data_dir: r"C:\d".into(), ..Config::default() };
-        let written = serde_json::to_string_pretty(&on).unwrap();
-        assert!(written.contains("\"usb_mode\": true"), "a save drops the setting: {written}");
-        let (back, bad) = parse_config(&written);
-        assert!(back.usb_mode && bad.is_empty() && back.data_dir == r"C:\d");
-        let off = serde_json::to_string_pretty(&Config::default()).unwrap();
-        assert!(off.contains("\"usb_mode\": false"));
-    }
-
-    /// Row 3: OFF runs none of the four paths. Each one asks the mode first and returns (or finds no stick) before anything of today's runs:
-    /// the launch sync (Standalone, the verdict that changes nothing), the stick waiter, the stick at close (no stick → no Leave screen), stick_state.
-    #[test]
-    fn off_runs_none_of_the_four_paths() {
-        let s = src();
-        let sync = body_of(&s, concat!("fn sync_at_", "launch() -> "));
-        assert!(sync.trim_start_matches(|c: char| c != '\n').trim_start().starts_with("if !usb_mode_on() {"), "the launch sync does not ask the mode first");
-        assert!(sync.contains("Verdict::Standalone { why: USB_OFF_WHY.to_string() }, Vec::new())"), "OFF is not the verdict that changes nothing");
-        let waiter = body_of(&s, concat!("fn start_exit_", "waiter() {"));
-        assert!(waiter.trim_start().starts_with("if !usb_mode_on() {") && waiter.contains("return; // D273 usb"), "the stick waiter does not stop when off");
-        let leave = body_of(&s, concat!("fn leave_", "run("));
-        assert!(leave.contains("let find = if usb_mode_on() { sync_launch::find_stick(&volume_roots()) } else { sync_launch::StickFind::None };"), "the close looks for a stick when off");
-        assert_eq!(leave.matches(concat!("find_", "stick(")).count(), 1, "another stick look in the close");
-        let state = body_of(&s, concat!("fn stick_", "state() -> "));
-        assert!(state.trim_start_matches(|c: char| c != '\n').trim_start().starts_with("if !usb_mode_on() {") && state.contains("\"usb_mode\": false, \"held\": false"), "stick_state checks the stick when off");
-        // and the waiter's CALL stays unconditional at launch (L059 §3): the gate is inside the function, not around the call
-        assert!(s.contains(concat!("            start_exit", "_waiter();\n")), "the waiter's call moved into a branch");   // split, or this line is a second match for the count in stick_wiring_tests
-    }
-
-    /// Row 4: ON is today. Every line of the four bodies that names the mode carries the `D273 usb` tag, so taking the tagged lines out (and, in
-    /// leave_run, reading the `if` as its ON arm) leaves exactly the code from before: the ON-equals-today proof in the hand-back diffs that against c6d46629.
-    #[test]
-    fn every_mode_line_is_tagged_so_on_is_todays_code() {
-        let s = src();
-        for sig in [concat!("fn sync_at_", "launch() -> "), concat!("fn start_exit_", "waiter() {"), concat!("fn leave_", "run("), concat!("fn stick_", "state() -> ")] {
-            let body = body_of(&s, sig);
-            for line in body.lines().filter(|l| l.contains("usb_mode") || l.contains("USB_OFF_WHY") || (sig.contains("leave_") && l.contains("StickFind::None"))) {
-                assert!(line.contains("D273 usb"), "{sig}: an untagged mode line: {line}");
-            }
+    fn a_stale_key_loads_with_no_complaint_and_no_effect() {
+        let (plain, bad) = parse_config(r#"{"data_dir":"some/data","machine_tag":"L"}"#);
+        assert!(bad.is_empty(), "control: the plain file complained: {bad:?}");
+        let plain = serde_json::to_value(&plain).unwrap();
+        for v in ["true", "false", "\"true\"", "1", "null", "[true]", "{}"] {
+            let text = format!(r#"{{"data_dir":"some/data","machine_tag":"L","{KEY}":{v}}}"#);
+            let (c, bad) = parse_config(&text);
+            assert!(bad.is_empty(), "{KEY}: {v} was named as a config problem: {bad:?}");
+            assert_eq!(serde_json::to_value(&c).unwrap(), plain, "{KEY}: {v} changed the config");
         }
+    }
+
+    /// The key is not the Settings tab's: not in SETTINGS_KEYS, not a Config field, and nothing in the app reads a mode from it.
+    #[test]
+    fn the_key_is_gone_from_the_settings_keys_and_the_config() {
+        assert!(!SETTINGS_KEYS.contains(&KEY), "SETTINGS_KEYS still owns {KEY}");
+        let fields = serde_json::to_value(Config::default()).unwrap();
+        assert!(fields.get(KEY).is_none(), "Config still has a {KEY} field");
+        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        for reader in [format!("{KEY}_on("), format!(".{KEY}"), concat!("USB_OFF", "_WHY").to_string(), concat!("start_exit", "_waiter(").to_string()] {
+            assert_eq!(src.matches(reader.as_str()).count(), 0, "the app still reads the mode: {reader}");
+        }
+    }
+
+    /// A save leaves a stale key exactly as written (true stays true), and a save of a file without it adds none.
+    #[test]
+    fn a_save_keeps_a_stale_key_as_written_and_adds_none() {
+        let p = tmp("stale", Some(&format!(r#"{{"machine_tag":"L","{KEY}":true}}"#)));
+        save_config_at(&p, &parse_config(&fs::read_to_string(&p).unwrap()).0).unwrap();
+        save_config_at(&p, &Config { data_dir: "other/data".into(), ..Config::default() }).unwrap();
+        let o = read_obj(&p);
+        assert_eq!(o.get(KEY), Some(&serde_json::json!(true)), "a save changed or dropped the stale key");
+        assert_eq!(o.get("data_dir"), Some(&serde_json::json!("other/data")), "control: the save did write");
+        let q = tmp("none", Some(r#"{"machine_tag":"L"}"#));
+        save_config_at(&q, &parse_config(&fs::read_to_string(&q).unwrap()).0).unwrap();
+        assert!(!read_obj(&q).contains_key(KEY), "a save added the key");
+        let fresh = tmp("fresh", None);
+        save_config_at(&fresh, &Config::default()).unwrap();
+        assert!(!read_obj(&fresh).contains_key(KEY), "a fresh machine's file got the key");
+    }
+
+    /// The Settings tab no longer offers it: no checkbox in index.html, no read or write of it in app.js.
+    #[test]
+    fn the_settings_tab_no_longer_offers_it() {
+        let html = fs::read_to_string("../ui/index.html").expect("read ui/index.html");
+        let app = fs::read_to_string("../ui/app.js").expect("read ui/app.js");
+        assert!(html.contains("id=\"apicredithelpers\""), "control: the Settings tab is where this test looks");
+        assert!(!html.contains("id=\"usbmode\""), "index.html still has the USB checkbox");
+        assert!(!app.contains("#usbmode") && !app.contains(KEY), "app.js still loads or saves the USB mode");
     }
 }
 
-/// L397 (B): THE API-CREDIT SWITCH's field (his 2026-12-21 05:2x: "will start off normally, but can be turned on"), by the usb_mode rule.
+/// L397 (B): THE API-CREDIT SWITCH's field (his 2026-12-21 05:2x: "will start off normally, but can be turned on"): only a JSON true is ON.
 /// Saves work on a TEMP file, never the live one.
 #[cfg(test)]
 mod api_credit_switch_tests {
@@ -33270,8 +33005,7 @@ mod config_merge_tests {
   "ambient_lat": "50.4",
   "ambient_lon": "-104.6",
   "ambient_label": "Regina",
-  "ambient_tz": "America/Regina",
-  "usb_mode": true
+  "ambient_tz": "America/Regina"
 }"#;
     const NOT_OWNED: [&str; 8] = ["base", "flags", "instances", "dream_model", "dream_times", "machine_tag", "state_dir", "zz_unknown"];
 
@@ -33344,19 +33078,18 @@ mod config_merge_tests {
         }
     }
 
-    /// Row 4: usb_mode survives a save (the tab owns it, and a save of the live-like file keeps it ON), and a fresh machine gets a file with the tab's keys.
+    /// Row 4: a save of a saved file changes nothing the first save wrote, and a fresh machine gets a file with exactly the tab's keys.
+    /// (D757: this row used to carry the USB mode's key through the save; with the mode removed, the stale key has its own D757 rows above.)
     #[test]
-    fn usb_mode_survives_a_save_and_a_fresh_machine_gets_the_tab_keys() {
-        let p = tmp("usb", Some(LIVE_LIKE));
-        let (cfg, _) = parse_config(LIVE_LIKE);
-        assert!(cfg.usb_mode);
-        save_config_at(&p, &cfg).unwrap();
+    fn a_second_save_changes_nothing_and_a_fresh_machine_gets_the_tab_keys() {
+        let p = tmp("twice", Some(LIVE_LIKE));
+        save_config_at(&p, &parse_config(LIVE_LIKE).0).unwrap();
+        let once = read_obj(&p);
         save_config_at(&p, &parse_config(&fs::read_to_string(&p).unwrap()).0).unwrap();   // twice: a save of a saved file
-        assert_eq!(read_obj(&p)["usb_mode"], true);
+        assert_eq!(read_obj(&p), once, "a save of a saved file changed it");
         let fresh = tmp("fresh", None);
-        save_config_at(&fresh, &Config { usb_mode: true, ..Config::default() }).unwrap();
+        save_config_at(&fresh, &Config::default()).unwrap();
         let f = read_obj(&fresh);
-        assert_eq!(f["usb_mode"], true);
         let mut keys: Vec<&str> = f.keys().map(|k| k.as_str()).collect();
         keys.sort();
         let mut want = SETTINGS_KEYS.to_vec();
@@ -33377,7 +33110,7 @@ mod config_merge_tests {
     /// the old text byte for byte; a save that changes nothing writes no backup; a value the tab does not know is kept as written.
     #[test]
     fn saving_the_run_preset_keeps_every_other_key_and_backs_up_first() {
-        let with = LIVE_LIKE.replacen("\"usb_mode\": true", "\"usb_mode\": true,\n  \"seat_models\": {\"third_place\": \"fable\"}", 1);
+        let with = LIVE_LIKE.replacen("\"ambient_tz\": \"America/Regina\"", "\"ambient_tz\": \"America/Regina\",\n  \"seat_models\": {\"third_place\": \"fable\"}", 1);
         assert!(with.contains("seat_models"), "control: the fixture carries seat_models");
         let p = tmp("preset", Some(&with));
         let before = read_obj(&p);

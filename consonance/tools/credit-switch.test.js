@@ -25,7 +25,7 @@ test('a JSON false is off and says it is false', () => {
 });
 
 test('an absent key is off and says it is absent', () => {
-  assert.deepStrictEqual(creditSwitch(withFile('{"usb_mode":true}')), { on: false, why: 'api_credit_helpers is absent from ~/.consonance.json' });
+  assert.deepStrictEqual(creditSwitch(withFile('{"run_preset":"turbo"}')), { on: false, why: 'api_credit_helpers is absent from ~/.consonance.json' });
 });
 
 test('a truthy value that is not a JSON true is off, naming its type', () => {

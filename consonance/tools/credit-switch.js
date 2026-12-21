@@ -6,8 +6,8 @@
  *
  * THE KEY is `api_credit_helpers` in ~/.consonance.json, written by the Settings tab. Only a JSON `true` is ON. Absent,
  * `false`, any other type, a missing file, an unreadable file, a file that is not JSON or not a JSON object: OFF. This is
- * main.rs's `usb_mode` rule (Config, :73-78 and the `matches!(.., Some(Value::Bool(true)))` read at :153), so the app and
- * the tools cannot disagree about a value. OFF is the safe side: with it off nothing calls the API.
+ * main.rs's own rule for the key (Config's `api_credit_helpers` and its `matches!(.., Some(Value::Bool(true)))` read in
+ * parse_config), so the app and the tools cannot disagree about a value. OFF is the safe side: with it off nothing calls the API.
  *
  * `why` always says which case it was, so an OFF the user did not expect can be traced. It names the file as
  * `~/.consonance.json` and a read failure by its error code only, so no home path is printed.

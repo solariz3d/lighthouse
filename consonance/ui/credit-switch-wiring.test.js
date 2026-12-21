@@ -1,7 +1,7 @@
 // credit-switch-wiring.test.js — run with: node --test consonance/ui/credit-switch-wiring.test.js
 //
 // L397, THE API CREDIT SWITCH. The setting lives in ~/.consonance.json as `api_credit_helpers` (main.rs Config). A JSON true is ON;
-// absent, false or any other type is OFF, the same rule as `usb_mode`. Like usb-mode-wiring.test.js beside it, the setting is wired
+// absent, false or any other type is OFF. The setting is wired
 // in three places (the checkbox in index.html, load() reading it, persist() writing it back) and each is checked here: the text for
 // the checkbox, and the two app.js lines run against a fake checkbox for the behaviour.
 'use strict';
@@ -32,10 +32,10 @@ test('its note says it is off by default, what on and off mean, and that it need
   for (const re of [/Off unless you turn it on\./, /Off means everything uses your Claude usage/, /On sends the helper jobs/, /API key/]) assert.match(note, re);
 });
 
-test('the checkbox sits right after the USB checkbox', () => {
-  const usb = html.indexOf('id="usbmode"'), credit = html.indexOf('id="apicredithelpers"');
-  assert.ok(usb > 0 && credit > usb, 'credit switch after the USB one');
-  assert.strictEqual((html.slice(usb, credit).match(/<div class="field">/g) || []).length, 1, 'no other field between them');
+test('the checkbox sits right after the ambient location field', () => {
+  const place = html.indexOf('id="ambienttz"'), credit = html.indexOf('id="apicredithelpers"');
+  assert.ok(place > 0 && credit > place, 'credit switch after the ambient location');
+  assert.strictEqual((html.slice(place, credit).match(/<div class="field">/g) || []).length, 1, 'no other field between them');
 });
 
 test('load(): a JSON true ticks the box', () => {
