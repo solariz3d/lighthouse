@@ -1,0 +1,26 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+M1_stamp_ignored: rc 1 · # pass 197 # fail 2 · KILLED by:
+    not ok 116 - QUEUED — a ring queued before the app last launched died with the old process, and is not printed as waiting
+    not ok 155 - WAITING — a question opened before the app last launched died with its dialog, and is not reported
+M2_absent_as_now: rc 1 · # pass 179 # fail 20 · KILLED by:
+    not ok 107 - QUEUED — a ring waiting 4 min behind stamp=working is printed, naming the seat and when it started waiting
+    not ok 113 - QUEUED — the librarian as the receiver is printed by name, every seat included
+    not ok 115 - QUEUED — behind stamp=ready but STILL waiting past the bound (5 min +) is printed: the forced delivery did not happen
+    not ok 117 - QUEUED — with no launch stamp the same old ring IS printed: the error runs toward printing, never toward silence
+    not ok 118 - QUEUED — a garbled launch stamp (not JSON, or an `at` that is no date) excludes nothing
+    not ok 119 - QUEUED — a leftover stick-waiter.lock is not read as the launch: only the app's own stamp ends a wait
+    not ok 121 - QUEUED — pairing is by receiver AND label: a delivery to another seat, or of another ring, does not clear it
+    not ok 122 - QUEUED — with NO open lap it still prints: a ring can back up when nothing is open
+    not ok 123 - QUEUED — several waiting at one seat: the OLDEST sets the age, and the count is said
+    not ok 138 - UNRECEIVED — a ring to a busy seat is QUEUED only: the app writes no call_* row for a queued ring (main.rs:11490)
+    not ok 149 - WAITING — a transcript ending in an unanswered AskUserQuestion prints "<seat> waiting on YOUR answer since <t>"
+    not ok 153 - WAITING — rows written around a turn (an attachment after the question) do not hide the open question
+    not ok 156 - WAITING — with the launch stamp absent or garbled, or only a leftover stick-waiter.lock, the old question IS reported
+    not ok 157 - WAITING — a lettered pane is named by its letter, and the chair by "chair"
+    not ok 159 - WAITING — a transcript outside the room's own dirs is still found (the room's dirs are an ORDER, not a filter)
+    not ok 160 - WAITING — only the TAIL is read: a transcript larger than the tail, cut mid-row, still reads its last message
+    not ok 161 - WAITING — with NO open lap it still prints: the keeper owes an answer whether or not a lap is open
+    not ok 162 - WAITING — the real 02:04:45Z → 05:32:16Z case: named while open, silent once answered
+    not ok 164 - WAITING — a subagent (sidechain) row after the question does not hide it, as main.rs last_request skips them
+    not ok 165 - WAITING — the chair is "chair" even where letters.json gives its session a letter (D's does: "D") (mutant W12)
+restored: yes, sha1 40efa64d3397186d98242d5740f787be75322666

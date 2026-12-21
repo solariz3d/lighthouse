@@ -1,0 +1,151 @@
+.gitignore:80:# P-HARNESS (2026-09-15): close.mutants.js and state-sync.mutants.js write their mutants into copies beside
+.gitignore:84:consonance/tools/.state-sync.mutant-*.js
+.gitignore:86:consonance/tools/.state-sync.mutants.lock
+consonance/README.md:267:  `node consonance/tools/state-sync.js --push | --pull | --verify` over `consonance/state-manifest.json`;
+consonance/README.md:340:`tools/state-sync.js` installs the other machine's state set (`installTree`, `:1371`).
+consonance/README.md:360:    grep -nE '^function (installTree|appendOnlyCompare)|judged FIRST|THE RE-CHECK' consonance/tools/state-sync.js   # the lines above
+consonance/hooks/live-mirror-stop.js:13://   3. Otherwise publish the state by calling `state-sync.js --push`.
+consonance/hooks/live-mirror-stop.js:34:// AND `state-sync.js` DOES NOT EXIST YET — A owns it and it was not on disk when this was written
+consonance/hooks/live-mirror-stop.js:65:// ONE NAME (L069): CONSONANCE_STATE, as state-sync.js and close.js read it; CONSONANCE_STATE_REPO is retired.
+consonance/hooks/live-mirror-stop.js:192: * `state-sync.js`, and a path that will not come back stable ABORTS THE WHOLE PUSH by name.
+consonance/hooks/live-mirror-stop.js:214:  const tool = path.join(__dirname, '..', 'tools', 'state-sync.js');
+consonance/hooks/live-mirror-stop.js:216:    return { pushed: false, error: 'state-sync.js is missing' };
+consonance/hooks/live-mirror-stop.test.js:7:// WHAT IS MOCKED AND WHERE. The hook shells out to `state-sync.js` and to `git`. The tests below
+consonance/hooks/live-mirror-stop.test.js:45:test('quiescence is DELEGATED — the gate lives in state-sync.js and is not re-derived here', () => {
+consonance/hooks/live-mirror-stop.test.js:61:  fs.writeFileSync(path.join(tools, 'state-sync.js'), body);
+consonance/hooks/live-mirror-stop.test.js:99:test('a missing state-sync.js is an error and NEVER a silent success', () => {
+consonance/hooks/live-mirror-stop.test.js:167:// ── L069 (pane E): ONE env name for the state dir — CONSONANCE_STATE, as state-sync.js and close.js read it ──
+consonance/hooks/live-mirror-stop.test.js:174:      'the retired name must not redirect the mirror away from what state-sync and close resolve');
+consonance/hooks/sessionstart-body.js:22: * SOURCES, in order. machine: CONSONANCE_MACHINE, ~/.consonance.json machine_tag, the hostname (state-sync.js's machineTag, pinned by a test). model:
+consonance/hooks/sessionstart-body.test.js:227:test('W3 pinned copies: machineTag is state-sync.js\'s, and the D273 dirs block is sessionstart-state.js\'s, text for text', () => {
+consonance/hooks/sessionstart-body.test.js:233:  assert.strictEqual(fn(mine), fn(text('consonance/tools/state-sync.js')));
+consonance/hooks/wake-gate.test.js:304:test('W4 machineTag is state-sync.js\'s, text for text', () => {
+consonance/hooks/wake-gate.test.js:307:  assert.strictEqual(fn(text('consonance/hooks/wake-gate.js')), fn(text('consonance/tools/state-sync.js')));
+consonance/src-tauri/src/main.rs:21149:/// THIS MACHINE'S IDENTITY, resolved BY `state-sync.js`'s OWN RULE and not by a better one.
+consonance/src-tauri/src/main.rs:21197:/// The launch verdict. D757: the USB mode is removed, and with it the launch sync it gated (state-sync's pull,
+consonance/src-tauri/src/main.rs:22345:/// D133: run `consonance/tools/close.js` (the state publish: `state-sync --push` through its gates, then `git push`, then
+consonance/src-tauri/src/main.rs:31125:        for bad in ["close.js", "'--push'", "\"--push\"", "git push", "state-sync"] {
+consonance/src-tauri/src/sync_launch.rs:70:/// Written by `state-sync.js --pull`, MACHINE-LOCAL (A's manifest classes it STAYS, and reserved
+consonance/src-tauri/src/sync_launch.rs:74:/// Created by `state-sync.js --pull` BEFORE the first byte lands in the data dir and removed after
+consonance/src-tauri/src/sync_launch.rs:97:    /// `state-sync.js` is not on disk. This machine is not in the sync — today's world.
+consonance/src-tauri/src/sync_launch.rs:107:/// `sync-completion.json` as `state-sync.js` actually writes it (A, `writeCompletion`).
+consonance/src-tauri/src/sync_launch.rs:235:                 `node consonance/tools/state-sync.js --pull` and relaunch, or delete that file \
+consonance/src-tauri/src/sync_launch.rs:244:                why: "state-sync.js is not on disk, so this machine is not in the two-machine \
+consonance/src-tauri/src/sync_launch.rs:327:                     `node consonance/tools/state-sync.js --pull --install` finishes the job.",
+consonance/src-tauri/src/sync_launch.rs:338:                 `state-sync.js --pull --install` is what brings the record in."
+consonance/src-tauri/src/sync_launch.rs:2346:        // The literal `state-sync.js` writes, field for field (A, `writeCompletion`).
+consonance/src-tauri/src/sync_launch.rs:2349:            r#"{"version":1,"written_by":"consonance/tools/state-sync.js","machine":"D",
+consonance/src-tauri/src/sync_launch.rs:2397:    /// `state-sync.js --pull` wrote it on this machine at 2026-09-09 09:50Z, when the state repo
+consonance/src-tauri/src/sync_launch.rs:2409:  "written_by": "consonance/tools/state-sync.js",
+consonance/src-tauri/src/sync_launch.rs:2436:    /// **EVERY STAGE `state-sync.js` CAN WRITE, AND WHAT EACH ONE MEANS HERE.** Enumerated from
+consonance/src-tauri/src/sync_launch.rs:2511:    /// point: `state-sync.js` ends at `os.hostname()`, `machine_identity()` ends at `None`. So on
+consonance/state-manifest.json:23:    { "glob": "board.jsonl", "class": "TRAVELS", "install": "fast-forward", "why": "the room's shared record. The one file the other machine cannot be the same room without. INSTALLS AS A FAST-FORWARD (L070, the keeper at 06:34 on 2026-09-21): both machines append to it, so an arriving copy replaces this machine's only if it extends it row for row; otherwise state-sync.js --install leaves this file as it is, refuses it, and names the rows only this machine holds. 21 displaced copies of it were found in L's attic before this (C, L069 §2)." },
+consonance/state-manifest.json:24:    { "glob": "lap.jsonl", "class": "TRAVELS", "install": "fast-forward", "why": "the lap/chain ledger — who holds what. INSTALLS AS A FAST-FORWARD, for the reason board.jsonl does, and this is the file that proved it: every L launch MIGRATEd and the install replaced L's 488-row ledger with the state set's 419, a strict prefix of it, so L058-L065 were reissued five times over (C, handback/p-l069-ledger-C_2026-09-21.md). CORRECTED L070: this entry used to say chain-status.js prints 'this machine only' 'precisely because this file does not travel'. That was false — it is TRAVELS, it travelled, and it was replaced. chain-status.js's own note (:377-390) says 'this machine only' was accurate only while lap.jsonl lived on one disk, and it now prints the in-sync line from state-sync.status.json instead." },
+consonance/state-manifest.json:110:    { "glob": "state-sync.push.json", "class": "STAYS", "why": "DECLARED WITH THE CODE THAT WRITES IT (state-sync.js --push, L054). The RECEIPT of this machine last push: which outcome, which checks ran, and the run id of the process that wrote it, so close.js can gate on WHAT HAPPENED instead of on an exit code that four outcomes share. Per-machine by construction and STAYS for the same reason as state-sync.status.json and sync-completion.json: a travelled copy would tell the desktop that the laptop push was its own, which is install_id silent failure in a fifth costume. Named in full rather than by a state-sync.* glob -- the wildcard is what put the Third Place tail on GitHub, and a future file this rule does not name shows as UNPLACED, which is the loud outcome and the correct one." },
+consonance/state-manifest.json:111:    { "glob": "state-sync.status.json", "class": "STAYS", "why": "DECLARED IN ADVANCE by the tool that writes it (state-sync.js, L052). It holds ONE COMMIT HASH PER MACHINE as of THIS machine last syncing, and chain-status.js reads it every prompt in place of the old \"this machine only\". It is a per-machine AS-OF view: if it travelled, the desktop would print the laptop's reading of both heads as its own and the in-sync line would report agreement it never checked. Same failure as install_id and sync-completion.json, third costume." },
+consonance/state-manifest.json:123:    { "glob": "stick-leave.result.json", "class": "STAYS", "why": "the Leave's result (sync_launch.rs LEAVE_RESULT): written by THIS machine's app at close, read by THIS machine's exit waiter (dev/stick-waiter.js) to stand down for this app pid. The outcome of a save from this machine's data dir; on the other machine it would read as a Leave that never happened there. D183: unruled, it refused every publish at close as REFUSED_UNPLACED (state-sync.push.json, 2026-09-28). Shape copied from stick-apply.result.json above." },
+consonance/state-manifest.json:125:    { "glob": "attic/pre-sync-*", "class": "STAYS", "why": "DECLARED IN ADVANCE; does not exist yet. state-sync.js --install moves any file it is about to overwrite here before writing the pulled one, so a sync that arrives wrong is reversible on the machine it arrived at. It is exactly the bytes the sync displaced -- carrying them back is how a bad sync becomes permanent on both machines." },
+consonance/tools/chain-status.js:385: * `state-sync.js` writes the hashes when it pushes or pulls; this reads them.
+consonance/tools/chain-status.js:399:  const p = SYNC_STATUS_ENV || (store ? path.join(store, 'state-sync.status.json') : null);
+consonance/tools/chain-status.test.js:1136:  fs.writeFileSync(path.join(s.dir, 'state-sync.status.json'), JSON.stringify({
+consonance/tools/chain-status.test.js:1149:  fs.writeFileSync(path.join(s.dir, 'state-sync.status.json'), JSON.stringify({
+consonance/tools/chain-status.test.js:1159:  fs.writeFileSync(path.join(s.dir, 'state-sync.status.json'), JSON.stringify({
+consonance/tools/chain-status.test.js:1170:  fs.writeFileSync(path.join(s.dir, 'state-sync.status.json'), '{ not json');
+consonance/tools/chain-status.test.js:1529:  written: '2026-09-24T22:54:26.768Z', by: 'state-sync.js', this_machine: 'D', head: '9486b30',
+consonance/tools/chain-status.test.js:1537:  fs.writeFileSync(path.join(s.dir, 'state-sync.status.json'), JSON.stringify(status));
+consonance/tools/close.js:23://   "the state is prepared"  — not from an exit code. `state-sync --push` returns 0 from four
+consonance/tools/close.js:29://   "the remote is private"  — not from a printed line. state-sync PRINTS `privacy verified here`
+consonance/tools/close.js:41:// be gated, so the gate and the publish are held by the same hand. state-sync commits the state
+consonance/tools/close.js:51:// the case state-sync's own `--push` exits 0 on, because that path never consults the remote at
+consonance/tools/close.js:70:const sync = require('./state-sync.js');
+consonance/tools/close.js:72:const SYNC = path.join(__dirname, 'state-sync.js');
+consonance/tools/close.js:100: *  (state-sync.js cmdPush, D133) carries its diverged files under `files` as [{ path, state_only_lines, … }] and sets no
+consonance/tools/close.js:101: *  `why`, so the old lines said only "state-sync exited 1" and the Leave window could name no file and no count. On a
+consonance/tools/close.js:105:  return [rec.why ? String(rec.why) : `state-sync exited ${rec.rc}`,
+consonance/tools/close.js:155:  // Both become reachable when stateDir() stops falling back to one machine's literal (state-sync.js:141). The throw
+consonance/tools/close.js:172:  // Names what THIS tool reads (state-sync.js stateDir(): CONSONANCE_STATE, then state_dir). Since L069 every state
+consonance/tools/close.js:205:    if (child.error) return no('state-sync could not be started', [String(child.error.message)]);
+consonance/tools/close.js:208:      return no('state-sync left no receipt for this run, so what it did is unknown',
+consonance/tools/close.js:210:         `state-sync exited ${child.status}. Its own words follow, unread by this command:`,
+consonance/tools/close.js:302:       'since this one pulled: run `state-sync.js --pull` first, then this again.',
+consonance/tools/close.mutants.js:16:// THE LOCK AND THE TRIPWIRE ARE NOT CEREMONY. This seat started state-sync.mutants.js twice on
+consonance/tools/close.mutants.js:38:// has happened three times: lap-row.js (09-06), tail-carry.js (09-14), state-sync.js (09-15).
+consonance/tools/close.mutants.js:41:// directory so `./state-sync.js` and the spawned `<dirname>/state-sync.js` resolve exactly as they do
+consonance/tools/close.test.js:32:// `./state-sync.js` and spawns `<dirname>/state-sync.js`. Refused loudly otherwise; unset, nothing changes.
+consonance/tools/close.test.js:43:const M = require(path.join(__dirname, 'state-sync.js'));
+consonance/tools/close.test.js:62:    { glob: 'state-sync.status.json', class: 'STAYS', why: 'per-machine as-of view' },
+consonance/tools/close.test.js:63:    { glob: 'state-sync.push.json', class: 'STAYS', why: 'the receipt of this machine\'s last push' },
+consonance/tools/close.test.js:118:  execFileSync(process.execPath, [path.join(__dirname, 'state-sync.js'), '--push', '--no-remote'], {
+consonance/tools/close.test.js:130:// (state-sync.js:141), so neither can happen on a stock tree — they become reachable when that fallback goes (E's step
+consonance/tools/close.test.js:133:const SYNC = require(path.join(__dirname, 'state-sync.js'));
+consonance/tools/close.test.js:167:// The fix it names must be one that FIXES THIS TOOL. close.js resolves through state-sync.js stateDir(), which reads
+consonance/tools/close.test.js:168:// CONSONANCE_STATE (state-sync.js:133) — since L069 the ONE name every state tool reads. CONSONANCE_STATE_REPO is
+consonance/tools/close.test.js:177:// state-sync.js:139 returns `cfg.state_dir` untrimmed, so `"state_dir": "  "` in ~/.consonance.json reaches here as a
+consonance/tools/close.test.js:341:  assert.ok(/nothing changed/.test(r.text), 'and it must say state-sync found nothing to commit');
+consonance/tools/close.test.js:345:  // This is the case state-sync's own --push exits 0 on: `same` short-circuits before the remote is
+consonance/tools/close.test.js:352:  assert.ok(/nothing changed/.test(r.text), 'state-sync must have found nothing new to commit: ' + r.text);
+consonance/tools/close.test.js:431:  assert.ok(/no state-sync\.push\.json/.test(r.why), r.why);
+consonance/tools/close.test.js:435:  // REFUSED_UNPLACED: a real state-sync refusal that is NOT the retryable one.
+consonance/tools/close.test.js:463:test('the default privacy check in the source is state-sync\'s, not a local copy', () => {
+consonance/tools/close.test.js:519:// state-sync's REFUSED_DIVERGED receipt puts them under `files` and sets no `why`, and the old lines dropped them.
+consonance/tools/close.test.js:520:test('a REFUSED_DIVERGED receipt names each diverged file and its row count, not only "state-sync exited 1"', () => {
+consonance/tools/close.test.js:530:  assert.deepStrictEqual(lines, ['state-sync exited 1', '    x.json', 'Nothing was published.']);
+consonance/tools/gen-consumer.js:449:   * three shipped tools read (state-sync, state-manifest, ledger-union); the root README.md is the repo's front door: consonance/README.md links
+consonance/tools/heavy-run.js:28:// single `--only` mutant a few more, so a waiter behind ordinary work gets through; a whole-harness run (state-sync's
+consonance/tools/heavy-run.test.js:69:  const second = child(d, 'state-sync.mutants', 'console.log("RAN at "+Date.now())');
+consonance/tools/jev-ask.mutants.js:9:// THE TRACKED SOURCES ARE NEVER WRITTEN — the pattern of state-sync.mutants.js and dev/tail-carry.mutants.js. The
+consonance/tools/jev-judge.js:206: * precedent, state-sync.js). It is read in ONE place: consonance/tools/jev-shadow-runner.js `run()`, from the app's own
+consonance/tools/jev-shadow.mutants.js:10:// THE TRACKED SOURCES ARE NEVER WRITTEN — the pattern of state-sync.mutants.js and jev-ask.mutants.js. The tools, both
+consonance/tools/lapw-hooks.mutants.js:21:// what the suites read: the hooks, their tests, the pinned sources (state-sync's machineTag, sessionstart-state's D273 block), scratch.js
+consonance/tools/lapw-hooks.mutants.js:22:const COPY = [BODY, GATE, PUSH, ...Object.values(SUITE), 'consonance/hooks/sessionstart-state.js', 'consonance/tools/state-sync.js', 'consonance/tools/scratch.js'];
+consonance/tools/ledger-union.js:10: * THE SOURCES: the live file; the STATE SET'S copy, resolved exactly as state-sync.js resolves the state dir
+consonance/tools/ledger-union.js:41:// THE STATE SET'S COPY (L072) is resolved by state-sync.js's own stateDir() — CONSONANCE_STATE, then ~/.consonance.json
+consonance/tools/ledger-union.js:43:const { stateDir: declaredStateDir } = require('./state-sync.js');
+consonance/tools/ledger-union.js:45:/** The state dir to read, or a thrown refusal: undeclared (state-sync's words), or declared and absent. */
+consonance/tools/ledger-union.test.js:17:/* THE STATE PIN (L072). The union now reads the STATE SET's copy too, resolved like state-sync.js (CONSONANCE_STATE,
+consonance/tools/live-follow.js:23:// state has arrived — that is `state-sync.js --pull` (A's), and the measured state round trip does
+consonance/tools/live-follow.js:35:// ONE NAME (L069, pane E): CONSONANCE_STATE, as state-sync.js stateDir() and close.js read it. This read
+consonance/tools/live-follow.test.js:79:    // L069: the env name is CONSONANCE_STATE, the one state-sync.js and close.js read. This line set
+consonance/tools/live-follow.test.js:88:// state-sync.js and close.js read CONSONANCE_STATE; this file read CONSONANCE_STATE_REPO. One directory under two
+consonance/tools/second-vantage.js:298:// _verify_refuse/ held a copy of the state-sync sources, and the next reader launched there could have read them.
+consonance/tools/state-manifest.js:108:  // One implementation, shared with state-sync.js — see classErrorsFor.
+consonance/tools/state-manifest.js:218: * The arrival transforms a rule is allowed to name. `state-sync.js` implements them and asserts
+consonance/tools/state-manifest.js:227: * WHY THIS IS A FUNCTION AND NOT A LOOP IN main(). `state-sync.js` had its own copy of these
+consonance/tools/state-manifest.js:286:// EXPORTED so state-sync.js classifies with THIS file's rules and THIS file's glob
+consonance/tools/trip-check.js:11: *   install  <data>/sync-completion.json      state-sync.js's own receipt: installed, installed_files, head, and its
+consonance/tools/trip-check.js:107:/** L091: ONE ROW PER LAUNCH. state-sync.js now appends every launch to the file's `trips` list (the top level is still
+consonance/tools/union-at-launch.mutants.js:14: * state-sync.test.js is a HAND-ROLLED runner that prints "N passed, M failed" and exits — it is not node:test — so the
+consonance/tools/union-at-launch.mutants.js:29:  ['SET TEST: PHASE 2(a) asks presence, not counts (A\'s FATAL-1)', 'state-sync.js',
+consonance/tools/union-at-launch.mutants.js:31:  ['KEYLESS DROPPED: PHASE 2(b) stops looking at the arriving copy\'s unparseable lines (A\'s FATAL-2)', 'state-sync.js',
+consonance/tools/union-at-launch.mutants.js:34:  ['the switch turns on for any truthy value, not only `on`', 'state-sync.js',
+consonance/tools/union-at-launch.mutants.js:36:  ['countsByKey counts DISTINCT keys instead of rows', 'state-sync.js',
+consonance/tools/union-at-launch.mutants.js:38:  ['§7.3: a row with no parseable time no longer refuses the file', 'state-sync.js',
+consonance/tools/union-at-launch.mutants.js:40:  ['§4: a dangling `started` receipt no longer refuses the install', 'state-sync.js',
+consonance/tools/union-at-launch.mutants.js:42:  ['a merged file is counted as INSTALLED (the word the design forbids)', 'state-sync.js',
+consonance/tools/union-at-launch.mutants.js:44:  ['a file that fails PHASE 2 is treated as merged anyway', 'state-sync.js',
+consonance/tools/union-at-launch.mutants.js:46:  ['an unverified union is accepted (survived its first run: no test could reach the branch)', 'state-sync.js',
+consonance/tools/union-at-launch.mutants.js:48:  ['the merged file is still installed over by the write loop', 'state-sync.js',
+consonance/tools/union-at-launch.mutants.js:50:  ['the reconcile hashes a merged file like any other (the SHORTFALL on every success)', 'state-sync.js',
+consonance/tools/union-at-launch.mutants.js:53:    // The ORDER of the receipt lines is pinned by state-sync's end-to-end test, not by ledger-union's own suite, so
+consonance/tools/union-at-launch.mutants.js:55:    "state: 'started',", "state: 'started-after',", 'state-sync.test.js'],
+consonance/tools/union-at-launch.mutants.js:60:const SUITES = { 'state-sync.js': 'state-sync.test.js', 'ledger-union.js': 'ledger-union.test.js' };
+consonance/tools/union-at-launch.mutants.js:76:    const env = { ...process.env, STATE_SYNC_UNDER_TEST: path.join(tools, 'state-sync.js') };
+consonance/tools/union-at-launch.mutants.js:80:    const hand = /(\d+) passed, (\d+) failed/.exec(o);                       // state-sync.test.js's own runner
+consonance/ui/leave.js:67:      : '<p>Which files, and how many rows each, is listed under <code>files</code> in <code>state-sync.push.json</code> in the data folder.</p>';
+consonance/ui/leave.test.js:142:const PUB_REFUSED_TEXT = "consonance close · D · <data> -> <state>\n\nNOT CLOSED — the state set was not prepared: REFUSED_DIVERGED\n  state-sync exited 1\n  Nothing was published.";
+consonance/ui/leave.test.js:177:  assert.ok(/state-sync\.push\.json/.test(t) && !/\d+ row\(s\)/.test(t), t);
+dev/place-conversations.js:59://   A SOURCE WILL NOT SETTLE `state-sync`'s quiescence gate, reused rather than rediscovered
+dev/place-conversations.js:103:const sync = require('../consonance/tools/state-sync.js');
+dev/shell/install.ps1:352:  # by the room's one rule (consonance/tools/state-sync.js machineTag): CONSONANCE_MACHINE, else
+dev/shell/install.ps1:530:# (consonance/tools/state-sync.js machineTag), and CONSONANCE_INSTALL_NOW as the clock seam the tests set (this script read no date before).
+dev/shell/install.ps1:927:  # from the room's one rule, the same as consonance/tools/state-sync.js machineTag().
+dev/stick-apply.js:41:const sync = require('../consonance/tools/state-sync.js');
+dev/tail-carry.js:108:const sync = require('../consonance/tools/state-sync.js');
+dev/tail-carry.js:510: * `state-sync.js`'s `stableRead` is the gate this reuses, and it is reused **in part, which is said
+dev/tail-carry.js:517: * The constants are IMPORTED from `state-sync.js`, never retyped, so a change there moves this and
+dev/tail-carry.mutants.js:72:// Third instance of one defect (lap-row.js 09-06, state-sync.js and tail-carry.js tonight).
+dev/tail-carry.test.js:30:// `./place-conversations.js`, `../consonance/tools/state-sync.js` and main.rs relative to itself, and a
+dev/tail-carry.test.js:42:const sync = require(path.join(__dirname, '..', 'consonance', 'tools', 'state-sync.js'));
+dev/tail-carry.test.js:207:test('the settle gate uses state-sync\'s own constants, not copies of them', () => {
+dev/tail-carry.test.js:209:  assert.match(src, /sync\.STABLE_TRIES/, 'STABLE_TRIES must come from state-sync.js');
+dev/tail-carry.test.js:210:  assert.match(src, /sync\.SETTLE_MS/, 'SETTLE_MS must come from state-sync.js');
