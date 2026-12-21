@@ -1,0 +1,29 @@
+{
+  "lap": "D757",
+  "base": { "C:/Users/nname/Desktop/lighthouse": "1036e1e399c355101e2bb78a2aa4eecb58e31c2e" },
+  "nodes": [
+    { "id": "usb", "pane": "A", "packet": "exo_memory/loop/packet_d757_usb_A_2026-12-21.md", "handback": "exo_memory/handback/p-d757-usb-A_2026-12-21.md",
+      "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/MAP.md", "consonance/MAP.md", "consonance/ui/index.html", "consonance/ui/app.js", "consonance/ui/stick.js", "consonance/ui/usb-mode-wiring.test.js", "consonance/ui/credit-switch-wiring.test.js", "consonance/ui/run-preset-wiring.test.js", "consonance/tools/credit-switch.js", "consonance/tools/credit-switch.test.js", "consonance/tools/gen-consumer.test.js", "consonance/tools/janitor.test.js", "consonance/tools/portable-paths.baseline.json", "exo_memory/handback/p-d757-usb-A_2026-12-21.md", "exo_memory/handback/p-d757-usb-A_2026-12-21_evidence/**", "exo_memory/map/A.md"],
+      "tests": ["consonance/tools/credit-switch.test.js", "consonance/tools/janitor.test.js", "consonance/tools/gen-consumer.test.js", "consonance/ui/credit-switch-wiring.test.js", "consonance/ui/run-preset-wiring.test.js"] },
+    { "id": "order", "pane": "C", "packet": "exo_memory/loop/packet_d757_order_C_2026-12-21.md", "handback": "exo_memory/handback/p-d757-order-C_2026-12-21.md",
+      "allow": ["consonance/tools/haiku-reader.js", "consonance/tools/haiku-reader.test.js", "exo_memory/handback/p-d757-order-C_2026-12-21.md", "exo_memory/handback/p-d757-order-C_2026-12-21_evidence/**", "exo_memory/map/C.md"],
+      "tests": ["consonance/tools/haiku-reader.test.js"] },
+    { "id": "forget", "pane": "O", "packet": "exo_memory/loop/packet_d757_forget_O_2026-12-21.md", "handback": "exo_memory/handback/p-d757-forget-O_2026-12-21.md",
+      "allow": ["consonance/tools/forget-rate.test.js", "exo_memory/handback/p-d757-forget-O_2026-12-21.md", "exo_memory/handback/p-d757-forget-O_2026-12-21_evidence/**", "exo_memory/map/O.md"],
+      "tests": [] },
+    { "id": "briefs", "pane": "P", "packet": "exo_memory/loop/packet_d757_briefs_P_2026-12-21.md", "handback": "exo_memory/handback/p-d757-briefs-P_2026-12-21.md",
+      "allow": ["consonance/src-tauri/brief/**", "exo_memory/handback/p-d757-briefs-P_2026-12-21.md", "exo_memory/handback/p-d757-briefs-P_2026-12-21_evidence/**", "exo_memory/map/P.md"],
+      "tests": [] },
+    { "id": "read-usb", "pane": "B", "packet": "exo_memory/loop/packet_d757_read-usb_B_2026-12-21.md", "handback": "exo_memory/handback/p-d757-read-usb-B_2026-12-21.md",
+      "allow": ["exo_memory/handback/p-d757-read-usb-B_2026-12-21.md", "exo_memory/handback/p-d757-read-usb-B_2026-12-21_evidence/**", "exo_memory/map/B.md"],
+      "tests": [] },
+    { "id": "read-order", "pane": "E", "packet": "exo_memory/loop/packet_d757_read-order_E_2026-12-21.md", "handback": "exo_memory/handback/p-d757-read-order-E_2026-12-21.md",
+      "allow": ["exo_memory/handback/p-d757-read-order-E_2026-12-21.md", "exo_memory/handback/p-d757-read-order-E_2026-12-21_evidence/**", "exo_memory/map/E.md"],
+      "tests": [] }
+  ],
+  "edges": [
+    { "from": "usb", "to": "read-usb", "gates": ["lap","digest","private","map","scope","tests","verdict"] },
+    { "from": "order", "to": "read-order", "gates": ["lap","digest","private","map","scope","tests","verdict"] }
+  ],
+  "land_gates": ["lap", "digest", "private", "map", "scope", "verdict"]
+}
