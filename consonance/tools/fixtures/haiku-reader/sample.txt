@@ -1,0 +1,12 @@
+// sample for haiku-reader.test.js
+const fs = require("fs");
+
+function limit(n) {
+  return Math.min(n, 300);
+}
+
+module.exports = { limit };
+
+// the cap is 300 lines
+const unused = true;
+// end
