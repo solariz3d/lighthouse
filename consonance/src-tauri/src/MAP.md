@@ -224,6 +224,12 @@ the answer to a specific failure, and the comment above the function usually nam
   thinking, tool inputs, text, hooks, user, harness, unattributed) from per-response usage. The sources sum to the last request's context.
   Non-JSON lines, sidechain rows, compactions (it attributes after the last one) and drops are counted and said. A Node tool, not part of the app.
 
+- `consonance/tools/haiku-reader.js` and `haiku-reader.test.js` (L395, L396), fixture `consonance/tools/fixtures/haiku-reader/sample.txt` (12 lines the tests quote): the extractive Haiku reader.
+  The model picks line ranges as JSON and the code quotes those lines verbatim. It applies the private gate (a port of mcp.rs `points_into_private`),
+  refuses on a credential shape, writes one cost ledger row per call, and takes its key only from `CONSONANCE_HAIKU_API_KEY`. Effort high,
+  `MAX_TOKENS` 32000. It backs the `haiku_read` MCP verb (mcp.rs). 24 node tests, with fetch and env stubbed at the boundary: guards, the private
+  rule's forms, chunking, answer checking, the ledger, CLI refusals. A Node tool, not part of the app.
+
 - `consonance/hooks/model-switch-note.js` (L214, A): a `PreModelSwitch` hook that warns how many tokens a switch will rewrite in a warm seat
   (never blocks) and writes one numbers-only row per switch to `<data>/model-switch.jsonl`. `dev/shell/agents/room-reader.md` (L214): a
   read-only agent that does not carry the room's intake (`omitClaudeMd`, `effort: low`), installed by `install.ps1` to its second
