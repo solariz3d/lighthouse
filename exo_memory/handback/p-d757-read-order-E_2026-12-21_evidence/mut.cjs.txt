@@ -1,0 +1,26 @@
+// E's mutants of C's guard: each replaces one exact string (must match once), runs the reader tests, restores.
+const fs = require('fs'), cp = require('child_process'), path = require('path');
+const wt = process.argv[2], ev = process.argv[3];
+const f = path.join(wt, 'consonance/tools/haiku-reader.js');
+const orig = fs.readFileSync(f, 'utf8');
+const M = {
+  mD_guard_drops_as_given: [`  if (pointsIntoPrivate(given)) throw new Refusal('the path points into the private folder (the path is not echoed)');\n  let real;`, `  let real;`],
+  mE_guard_resolves_against_cwd: [`fs.realpathSync(path.resolve(root, given)); } catch (_) { return; }`, `fs.realpathSync(path.resolve(given)); } catch (_) { return; }`],
+  mF_guard_rethrows_unresolved: [`fs.realpathSync(path.resolve(root, given)); } catch (_) { return; }`, `fs.realpathSync(path.resolve(root, given)); } catch (e) { throw e; }`],
+  mH_guard_realcheck_on_given: [`  if (pointsIntoPrivate(real)) throw new Refusal('the path resolves into the private folder (the path is not echoed)');\n}`, `  if (pointsIntoPrivate(given)) throw new Refusal('the path resolves into the private folder (the path is not echoed)');\n}`],
+  mK_key_read_before_guard: [`  try { privateGuard(given, root); } catch (e) {`, `  const k0 = env[KEY_VAR]; void k0;\n  try { privateGuard(given, root); } catch (e) {`],
+  mL_guard_skipped_for_relative: [`  if (typeof given !== 'string' || !given.trim()) return;\n  if (pointsIntoPrivate(given))`, `  if (typeof given !== 'string' || !given.trim() || !path.isAbsolute(given)) return;\n  if (pointsIntoPrivate(given))`],
+};
+const out = [];
+for (const [name, [a, b]] of Object.entries(M)) {
+  if (orig.split(a).length !== 2) { out.push(`${name}: PATTERN NOT UNIQUE/FOUND`); continue; }
+  fs.writeFileSync(f, orig.replace(a, b));
+  const r = cp.spawnSync(process.execPath, ['--test', '--test-reporter=tap', 'consonance/tools/haiku-reader.test.js'], { cwd: wt, encoding: 'utf8' });
+  fs.writeFileSync(path.join(ev, `${name}.tap`), r.stdout + r.stderr);
+  fs.writeFileSync(f, orig);
+  const p = (r.stdout.match(/^# pass (\d+)/m) || [])[1], fl = (r.stdout.match(/^# fail (\d+)/m) || [])[1];
+  const red = (r.stdout.match(/^not ok \d+ - .*/mg) || []).map((s) => '    ' + s);
+  out.push(`${name}: rc ${r.status}, ${p} pass / ${fl} fail\n${red.join('\n')}`);
+}
+console.log(out.join('\n'));
+console.log('restored identical:', fs.readFileSync(f, 'utf8') === orig);

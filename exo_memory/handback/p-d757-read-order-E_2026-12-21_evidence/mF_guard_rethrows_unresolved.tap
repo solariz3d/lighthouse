@@ -1,0 +1,247 @@
+TAP version 13
+# Subtest: a good answer quotes the chosen lines verbatim with their numbers, and nothing the model wrote
+ok 1 - a good answer quotes the chosen lines verbatim with their numbers, and nothing the model wrote
+  ---
+  duration_ms: 17.4105
+  type: 'test'
+  ...
+# Subtest: a good answer writes one usage row priced at the up-to-100K tier
+ok 2 - a good answer writes one usage row priced at the up-to-100K tier
+  ---
+  duration_ms: 2.883
+  type: 'test'
+  ...
+# Subtest: the request sends the numbered file, the question last, the pinned model and the key only in its header
+ok 3 - the request sends the numbered file, the question last, the pinned model and the key only in its header
+  ---
+  duration_ms: 2.6615
+  type: 'test'
+  ...
+# Subtest: an empty answer says no line answers, and quotes nothing
+ok 4 - an empty answer says no line answers, and quotes nothing
+  ---
+  duration_ms: 3.1335
+  type: 'test'
+  ...
+# Subtest: an out-of-range answer is an error naming the range, and no line is quoted
+ok 5 - an out-of-range answer is an error naming the range, and no line is quoted
+  ---
+  duration_ms: 2.6417
+  type: 'test'
+  ...
+# Subtest: prose instead of JSON is an error, never passed through
+ok 6 - prose instead of JSON is an error, never passed through
+  ---
+  duration_ms: 2.3781
+  type: 'test'
+  ...
+# Subtest: a backwards or non-integer range is an error
+ok 7 - a backwards or non-integer range is an error
+  ---
+  duration_ms: 5.0052
+  type: 'test'
+  ...
+# Subtest: an answer cut off at max_tokens is an error, not a partial list
+ok 8 - an answer cut off at max_tokens is an error, not a partial list
+  ---
+  duration_ms: 2.3724
+  type: 'test'
+  ...
+# Subtest: a 429 is an error naming the status and retry-after, with its usage row written
+ok 9 - a 429 is an error naming the status and retry-after, with its usage row written
+  ---
+  duration_ms: 2.8543
+  type: 'test'
+  ...
+# Subtest: a 500 is an error naming the status, and is not retried
+ok 10 - a 500 is an error naming the status, and is not retried
+  ---
+  duration_ms: 2.7347
+  type: 'test'
+  ...
+# Subtest: an error body that echoes the key is printed with the key scrubbed
+ok 11 - an error body that echoes the key is printed with the key scrubbed
+  ---
+  duration_ms: 2.3468
+  type: 'test'
+  ...
+# Subtest: a missing credential is refused by name, and no call is made
+ok 12 - a missing credential is refused by name, and no call is made
+  ---
+  duration_ms: 1.1726
+  type: 'test'
+  ...
+# Subtest: a path into the private folder is refused without echoing it, and no call is made
+ok 13 - a path into the private folder is refused without echoing it, and no call is made
+  ---
+  duration_ms: 1.2598
+  type: 'test'
+  ...
+# Subtest: a missing file under the private folder is refused without echoing its path
+ok 14 - a missing file under the private folder is refused without echoing its path
+  ---
+  duration_ms: 0.6026
+  type: 'test'
+  ...
+# Subtest: a junction whose target is the private folder is refused by its real path
+ok 15 - a junction whose target is the private folder is refused by its real path
+  ---
+  duration_ms: 2.2718
+  type: 'test'
+  ...
+# Subtest: the private rule matches the forms mcp.rs matches (a substring rule, so privateer too) and not consonance/public
+ok 16 - the private rule matches the forms mcp.rs matches (a substring rule, so privateer too) and not consonance/public
+  ---
+  duration_ms: 0.1138
+  type: 'test'
+  ...
+# Subtest: a directory, a missing file and a binary file are each refused before any call
+not ok 17 - a directory, a missing file and a binary file are each refused before any call
+  ---
+  duration_ms: 2.372
+  type: 'test'
+  location: 'C:\\consonance-scratch\\e-d757-c-head\\consonance\\tools\\haiku-reader.test.js:158:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, lstat 'C:\\Users\\nname\\AppData\\Local\\Temp\\haiku-reader-0vQAi2\\nope.txt'"
+  code: 'ENOENT'
+  stack: |-
+    Object.realpathSync (node:fs:2775:29)
+    privateGuard (C:\consonance-scratch\e-d757-c-head\consonance\tools\haiku-reader.js:358:19)
+    Object.read (C:\consonance-scratch\e-d757-c-head\consonance\tools\haiku-reader.js:364:9)
+    go (C:\consonance-scratch\e-d757-c-head\consonance\tools\haiku-reader.test.js:164:25)
+    Array.map (<anonymous>)
+    TestContext.<anonymous> (C:\consonance-scratch\e-d757-c-head\consonance\tools\haiku-reader.test.js:165:66)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  ...
+# Subtest: a file carrying a credential shape is refused, and nothing is sent
+ok 18 - a file carrying a credential shape is refused, and nothing is sent
+  ---
+  duration_ms: 1.6826
+  type: 'test'
+  ...
+# Subtest: a file over one chunk is split, each chunk sent its own lines, and the ranges are merged
+ok 19 - a file over one chunk is split, each chunk sent its own lines, and the ranges are merged
+  ---
+  duration_ms: 4.0333
+  type: 'test'
+  ...
+# Subtest: a chunk answer naming a line from another chunk is out of range
+ok 20 - a chunk answer naming a line from another chunk is out of range
+  ---
+  duration_ms: 0.3295
+  type: 'test'
+  ...
+# Subtest: a file needing more than MAX_CHUNKS calls is refused before any call
+ok 21 - a file needing more than MAX_CHUNKS calls is refused before any call
+  ---
+  duration_ms: 3.0728
+  type: 'test'
+  ...
+# Subtest: the tier flips above 100,000 prompt tokens, cache tokens counted in the prompt
+ok 22 - the tier flips above 100,000 prompt tokens, cache tokens counted in the prompt
+  ---
+  duration_ms: 0.1016
+  type: 'test'
+  ...
+# Subtest: an answer quoting more than MAX_QUOTED_LINES lines is an error
+ok 23 - an answer quoting more than MAX_QUOTED_LINES lines is an error
+  ---
+  duration_ms: 2.3251
+  type: 'test'
+  ...
+# Subtest: an empty question is refused
+ok 24 - an empty question is refused
+  ---
+  duration_ms: 0.5427
+  type: 'test'
+  ...
+# Subtest: with the switch off the reader says so, makes no call and never reads the key
+ok 25 - with the switch off the reader says so, makes no call and never reads the key
+  ---
+  duration_ms: 0.6215
+  type: 'test'
+  ...
+# Subtest: the switch is read before the arguments: an empty question with the switch off still answers off
+ok 26 - the switch is read before the arguments: an empty question with the switch off still answers off
+  ---
+  duration_ms: 0.5271
+  type: 'test'
+  ...
+# Subtest: a switch that throws is off, and nothing is called
+ok 27 - a switch that throws is off, and nothing is called
+  ---
+  duration_ms: 0.6346
+  type: 'test'
+  ...
+# Subtest: a private path with the switch off gets the private refusal, not the off answer, and never reads the key
+ok 28 - a private path with the switch off gets the private refusal, not the off answer, and never reads the key
+  ---
+  duration_ms: 0.5448
+  type: 'test'
+  ...
+# Subtest: a junction into the private folder with the switch off is refused by its real path, not answered off
+ok 29 - a junction into the private folder with the switch off is refused by its real path, not answered off
+  ---
+  duration_ms: 2.2881
+  type: 'test'
+  ...
+# Subtest: the reader goes out at effort high and its ledger row says job read and effort high
+ok 30 - the reader goes out at effort high and its ledger row says job read and effort high
+  ---
+  duration_ms: 2.6831
+  type: 'test'
+  ...
+# Subtest: ask with the switch off returns off, makes no call and never reads the key
+ok 31 - ask with the switch off returns off, makes no call and never reads the key
+  ---
+  duration_ms: 0.8464
+  type: 'test'
+  ...
+# Subtest: ask with the switch on and no key falls back, naming the job once, with no call and no row
+ok 32 - ask with the switch on and no key falls back, naming the job once, with no call and no row
+  ---
+  duration_ms: 0.557
+  type: 'test'
+  ...
+# Subtest: ask returns the parsed answer and writes one row with the job, effort high and the price
+ok 33 - ask returns the parsed answer and writes one row with the job, effort high and the price
+  ---
+  duration_ms: 2.2235
+  type: 'test'
+  ...
+# Subtest: ask refuses a prompt over the 100K line by estimate, before any call
+ok 34 - ask refuses a prompt over the 100K line by estimate, before any call
+  ---
+  duration_ms: 0.6865
+  type: 'test'
+  ...
+# Subtest: ask refuses a job name that is not a plain lower-case name
+ok 35 - ask refuses a job name that is not a plain lower-case name
+  ---
+  duration_ms: 1.747
+  type: 'test'
+  ...
+# Subtest: ask refuses a prompt carrying a credential shape, and sends nothing
+ok 36 - ask refuses a prompt carrying a credential shape, and sends nothing
+  ---
+  duration_ms: 0.4627
+  type: 'test'
+  ...
+# Subtest: ask turns an HTTP error into kind error with its row written, the key scrubbed
+ok 37 - ask turns an HTTP error into kind error with its row written, the key scrubbed
+  ---
+  duration_ms: 1.803
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 36
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 149.175

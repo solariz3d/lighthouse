@@ -1,0 +1,4 @@
+LIBRARIAN WORST CASE (light) 145094 B: head 63211 B (stamp allowed at 400), shelf 81525 B, live index +358 B; window 18100 B, tail 1158 B, letter 5822 B. With the letter grown to its cap: 147272 B.
+thread 'intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000' (5756) panicked at src\main.rs:12573:9:
+the worst-case light librarian intake is 145094 B, not under 145,000
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2055 filtered out; finished in 0.57s

@@ -46,8 +46,9 @@
  * THE NUMBERS BELOW THAT ARE THE KEEPER'S (each a proposal until his word): CHUNK_EST_TOKENS, MAX_CHUNKS, MAX_QUOTED_LINES,
  * MAX_TOKENS. EFFORT is his word already (high).
  *
- * THE API-CREDIT SWITCH is read FIRST, before any argument check and before the key's variable is touched
- * (credit-switch.js: only `"api_credit_helpers": true` in ~/.consonance.json is on). Off: the reader prints
+ * THE PRIVATE REFUSAL COMES FIRST, whatever the switch says (`privateGuard`: the path as given, then its real path); it reads
+ * no file and no key. THE API-CREDIT SWITCH is read next, before any other argument check and before the key's variable is
+ * touched (credit-switch.js: only `"api_credit_helpers": true` in ~/.consonance.json is on). Off: the reader prints
  * "haiku-reader off: the API-credit switch is off in Settings; no call was made (<why>)", exits 2, and has made no call and
  * read no key. `credit` is the seam the tests stub; a switch that throws or answers anything but { on: true } is off.
  *
@@ -347,8 +348,23 @@ async function ask({ job, system, prompt, schema, ledger, env = process.env, fet
   }
 }
 
+/** The private refusal on its own, run before the switch: a privacy refusal holds whatever the switch says. The path as given,
+ *  then its real path when it resolves. Reads no file and no key. A path that does not resolve (missing, not a directory, a
+ *  loop) is not judged here: loadFile repeats both checks after the switch, and its own handling owns that failure. */
+function privateGuard(given, root) {
+  if (typeof given !== 'string' || !given.trim()) return;
+  if (pointsIntoPrivate(given)) throw new Refusal('the path points into the private folder (the path is not echoed)');
+  let real;
+  try { real = fs.realpathSync(path.resolve(root, given)); } catch (_) { return; }
+  if (pointsIntoPrivate(real)) throw new Refusal('the path resolves into the private folder (the path is not echoed)');
+}
+
 /** One read. Resolves to { text, exitCode }; never throws for a refusal or a call failure. */
 async function read({ path: given, question, root = process.cwd(), ledger, env = process.env, fetchImpl = globalThis.fetch, credit = creditSwitch, now = () => new Date() }) {
+  try { privateGuard(given, root); } catch (e) {
+    if (e instanceof Refusal) return { text: `haiku-reader REFUSED: ${e.message}`, exitCode: 2 };
+    throw e;
+  }
   const sw = readSwitch(credit);
   if (!sw.on) return { text: `haiku-reader ${OFF_TEXT} (${sw.why})`, exitCode: 2 };
   const key = env[KEY_VAR];

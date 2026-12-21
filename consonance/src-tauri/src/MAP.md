@@ -227,7 +227,7 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/tools/haiku-reader.js` and `haiku-reader.test.js` (L395, L396), fixture `consonance/tools/fixtures/haiku-reader/sample.txt` (12 lines the tests quote): the extractive Haiku reader.
   The model picks line ranges as JSON and the code quotes those lines verbatim. It applies the private gate (a port of mcp.rs `points_into_private`),
   refuses on a credential shape, writes one cost ledger row per call, and takes its key only from `CONSONANCE_HAIKU_API_KEY`. Effort high,
-  `MAX_TOKENS` 32000. It backs the `haiku_read` MCP verb (mcp.rs). 24 node tests, with fetch and env stubbed at the boundary: guards, the private
+  `MAX_TOKENS` 32000. It backs the `haiku_read` MCP verb (mcp.rs). 37 node tests, with fetch and env stubbed at the boundary: guards, the private
   rule's forms, chunking, answer checking, the ledger, CLI refusals. A Node tool, not part of the app. Since L397 it also exports `ask`, the shared Haiku caller every credit job uses, which reads the
   credit switch first (off, no key, refused or error: never a throw); every ledger row carries `job` and `effort`.
 
