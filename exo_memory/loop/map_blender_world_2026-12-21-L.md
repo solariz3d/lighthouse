@@ -58,6 +58,22 @@ His, word for word (first lines; the rest is in librarian/2026-12-21.laptop.md 0
   3. The hub track routed round the hub (the 7b plan, B:633: built in code, he picks by driving).
   4. The builder's world preview.
   5. AC: the hub building and the track, together, as one release.
+- **01:3x L, his: "look into how the assetto t-180s drive just as a refresher for designing the ramp slope".** Read from `research/t180_car_how_it_works_2026-11-27.md`, built against the installed v0.12.0 car.
+  - **At ramp speed it is an ordinary car.** Its downforce is linear in speed and zero at rest (:18, :214). Grip is stock tyre grip (:146). So a slope of 12% or less holds it like any car, and slope is not the limit.
+  - **The car's length is the limit.**
+    - The wheelbase is 3.43 m (:120). The car is 5.60 m long (sizes.js).
+    - The underbody collider is a 2.0 × 0.5 × 3.0 m box centred 0.2 m up (colliders.ini:7-8, :124).
+    - No ride height is stated anywhere (:131).
+    - So the crest and the dip where a ramp meets a floor are where it scrapes. The half-grade transitions exist for exactly this. Their length must be checked against this car's own wheelbase and collider, not against a road car's.
+    - **Measured nowhere yet.**
+  - **It turns on the spot, but its drivers drift.**
+    - Each wheel steers ±180° at 200°/s (:63, :119), so the inside radius isn't forced by the car.
+    - It corners at 30-60° of drift (:55), and the swept path is wider than the car (:149).
+    - The librarian's arithmetic, from 5.60 × 2.36 m: the swept width is L·sinθ + W·cosθ. That is about 5.6 m at 45° and 6.0 m at 60°.
+    - **His "single and a half lane" (~6.9 m) fits one T-180 drifting the helix at 60°. That makes it the right width for the helix, not just a comfort number.** Two cars passing while drifting would need the two-way 9.1 m.
+  - **Jump jacks against ceilings.** It has four jacks at 60 kN each (:93), and no jump height is stated (:219). In a parkade a jack fires the car into the deck above. So floor-to-floor height is set by a measured jack jump, or bonks are accepted. **His call, after the measurement.**
+  - **No hole in the floor.** Downforce and the jacks need a physics surface under the car along its own down axis. A gap means no downforce (:142-144). So every deck, ramp and seam is a single unbroken road surface (Must 9).
+  - **The way to know is a drive.** In the lap, a test piece goes to AC: one 12% ramp with its transitions, and a quarter of the helix at 6.9 m. **He drives it with the installed car.** The live run is announced to him before it opens.
 - **The skill pack:** read as his yes ("hell yeah… feel free to start"), on the terms in 01:3x.
 - **Start:** when L392 has landed and he has seen it (wait for all outputs: O and E are still working at 01:36).
 
