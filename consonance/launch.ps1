@@ -75,9 +75,8 @@ function Notify($message, $title, $seconds, $colour) {
 # the very mixed room this exists to prevent), no claude.exe at the path main.rs:918 launches, or
 # CONSONANCE_UPDATE_FUSE=off (a metered or offline machine). Each of those is written to the receipt as `skipped`.
 #
-# NOT COVERED, named: four paths start the app without this script - consonance\restore-main.ps1:153,
-# dev\ARRIVING.ps1:146, dev\TAKE-STICK.ps1:70, and dev/stick-apply.js, which main.rs:15387-15389 starts and which
-# relaunches the app. The one place every path passes through is the app's setup hook beside sync_at_launch()
+# NOT COVERED, named: one path starts the app without this script - consonance\restore-main.ps1:153. (The USB mode's
+# three, its arrive and take scripts and its applier, went with that mode.) The one place every path passes through is the app's setup hook beside sync_at_launch()
 # (main.rs:16403); that is the fuse's proper home once it can be built and cargo-tested there
 # (handback/p-l101-fuse-B_2026-09-23.md §2). (Pointers re-read 2026-11-13, Lap W F3; they had drifted from :132, :12549
 # and :13253.)
@@ -300,9 +299,9 @@ $exe = Join-Path $targetDir 'release\consonance.exe'
 # every pane would otherwise inherit a git that can never ask for a password.
 #
 # WHO HOLDS THE CHECKOUT - a windowed app, a windowless one, or nothing (D072, P-LAUNCH-GHOST).
-# The pull below is skipped whenever ANY consonance.exe runs, and that rule stays: the running exe reads the repo's
-# dev/tail-carry.js on its close path (main.rs, the `dev`/`tail-carry.js` join), so a pull under it hands its close a
-# carry script newer than itself - version skew on the one path that writes the stick (B, p-nul-repairs-B section 3).
+# The pull below is skipped whenever ANY consonance.exe runs, and that rule stays: its seats are live, and a pull under
+# it puts them on a tree newer than the exe that runs them - the mixed room this script exists to prevent (WHEN IT DOES
+# NOT RUN, above). It first guarded the USB mode's carry script on the close path; that mode is gone, the guard is not.
 # What changed is how LOUD the skip is. A windowless consonance.exe left by a crash also counts as "running", and the
 # one line explaining the skip went to the console launch.vbs hides - so the keeper opened a stale build, launch
 # after launch, with nothing saying why. Now:
@@ -313,15 +312,14 @@ $exe = Join-Path $targetDir 'release\consonance.exe'
 #                                  loses its window first and tears down after. Exits -> pull after all.
 #                                  Still windowless -> ONE Notify naming the pid(s).
 #   cannot tell                 -> skip, with one Notify: silence is the failure being fixed here
-# The grace is dev/stick-apply.js WINDOWLESS_GRACE_MS (30 s) - one number for one process, not a second one invented.
+# The grace is 30 s, the number the USB mode's applier used for the same process before that mode was removed.
 # An age that cannot be read counts as PAST the grace, for the same reason "cannot tell" is loud.
 $script:GhostGraceSeconds = 30
 $script:GhostWaitSeconds = 10
 $script:ghostNotified = $false
 
 function Get-ConsonanceProcesses {
-  # @() = none, $null = cannot tell. Get-Process with NO name, filtered afterwards, as dev/stick-apply.js probeConsonance
-  # does: a named Get-Process reports "not found" as an error, and silencing that error would also silence a real
+  # @() = none, $null = cannot tell. Get-Process with NO name, filtered afterwards: a named Get-Process reports "not found" as an error, and silencing that error would also silence a real
   # failure into an empty list - into "none", the reading that lets a pull run under a live app.
   try {
     $all = @(Get-Process -ErrorAction Stop | Where-Object { $_.ProcessName -eq 'consonance' })
@@ -387,7 +385,7 @@ function Get-RunningNotice {
 # back only when no parked path was touched by what arrived. Otherwise they stay parked and the Notify names the stash.
 # Rules, each pinned by consonance/launch.park.test.js:
 #   - at LAUNCH, not at Leave: launch sees every dirty case (a crash, a power cut, a close without Leave), and Leave
-#     touches no git by rule (dev/stick-waiter.js:61).
+#     touched no git by rule.
 #   - NEVER conflict markers in the tree: re-apply only on disjoint paths, and a failed re-apply resets the tree to the
 #     pulled commit exactly, with the work still whole in the stash.
 #   - NEVER pushed, no branch anywhere: the repo is public and WIP can hold anything. A stash is local to this machine,
@@ -441,8 +439,8 @@ function Save-ParkRecord($git, $repo, $record) {
 #
 # The launch id. This script puts a fresh CONSONANCE_LAUNCH_ID in its own environment before the pull, writes the same id
 # into the receipt, and the app inherits it, so the shelf can tell "this launch's pull" from an older receipt. The app
-# REMOVES it from its own environment once read (critic E3, 00_critic.md:45-50): dev/stick-apply.js, which the app
-# starts and which relaunches the app, would otherwise hand the old id to an app that never pulled.
+# REMOVES it from its own environment once read (critic E3, 00_critic.md:45-50): a child the app starts that relaunches
+# the app (consonance/tools/relaunch.js drops it too) would otherwise hand the old id to an app that never pulled.
 #
 # F1b, the wait. The 20 s ceiling now holds only until the fetch opens a pack: index-pack writes tmp_pack_* in the
 # objects\pack dir as bytes arrive. Once a NEW tmp_* file appears there, the launcher waits while new tmp_* bytes keep
@@ -554,7 +552,7 @@ function Update-FromOrigin {
     if ($holder.State -eq 'ghost') {
       $rc.outcome = 'skipped-running'; $rc.why = "a Consonance with no window is running (pid $($holder.Pids -join ', '))"
       $script:ghostNotified = $true
-      Notify "A Consonance with no window (pid $($holder.Pids -join ', ')) is running, so the check for a newer version was skipped: pulling under it would hand its close a newer dev/tail-carry.js than the exe that calls it.`n`nEnd consonance.exe in Task Manager, then click the shortcut once." 'not updated - a Consonance with no window is running' 15 'Yellow'
+      Notify "A Consonance with no window (pid $($holder.Pids -join ', ')) is running, so the check for a newer version was skipped: pulling under it would put its live seats on a newer tree than the exe that runs them.`n`nEnd consonance.exe in Task Manager, then click the shortcut once." 'not updated - a Consonance with no window is running' 15 'Yellow'
       return
     }
     if ($holder.State -eq 'unknown') {

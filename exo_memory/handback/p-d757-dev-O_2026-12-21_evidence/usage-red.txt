@@ -1,0 +1,82 @@
+✔ ONE SEAT ONE DAY: two responses are one seat-day with the four fields summed (52.2344ms)
+✔ TWO DAYS: responses either side of LOCAL midnight land on two days (43.8985ms)
+✔ DEDUP: one response written as three rows is counted ONCE, each field at its maximum (mid-stream row first) (45.3541ms)
+✔ DEDUP ACROSS FILES: a response copied into a resumed session and an .orphaned file is counted once (52.5829ms)
+✔ DEDUP KEY is the message id: a row with no requestId is still counted, and still once (43.3592ms)
+✔ an .orphaned file holding a response found nowhere else IS counted (45.341ms)
+✔ a SUBAGENT transcript is counted, under the seat whose session spawned it (43.8921ms)
+✔ <synthetic> rows are not API calls and are skipped; cost-state totals are never added (43.1232ms)
+✔ SEATS: fixed seats by name, a sibling by its letter, a retired sibling by its session file, other work as itself (51.0167ms)
+✔ KEEP-WARM: the reply to the ping is keep-warm; a tool_result does not end it; the next real prompt does (47.233ms)
+✔ WEEK WINDOW ends at the NEXT reset: Wed 04:00 Regina, reset fri@04:00 → Fri 18 10:00Z to Fri 25 10:00Z (9.8851ms)
+✔ WEEK WINDOW at the exact reset instant starts the NEW week (1.1698ms)
+✔ WEEK BOUNDARY: one millisecond before the week is out, the first millisecond of it is in (47.209ms)
+✔ --week without a reset is refused, loudly (47.2694ms)
+✔ a malformed --reset is refused (41.9552ms)
+✔ the reset can come from ~/.consonance.json usage.reset (45.8421ms)
+✔ LIMIT NOT SET: the report says "limit: not set" and prints no percentage of a limit (47.8343ms)
+✔ LIMIT SET with what it counts: the percentage is of that measure (44.1905ms)
+✔ LIMIT SET but not what it counts: no percentage, and the report says what is missing (45.3245ms)
+✔ LIMIT from ~/.consonance.json, and the flag wins over it (84.8269ms)
+✔ LIMIT without --week is not compared (it is a weekly limit) (43.5265ms)
+✔ a limit that is not a positive whole number is refused (159.3539ms)
+✔ an unknown --limit-counts is refused (38.5903ms)
+✔ THE BLIND SPOT is printed in every report, with the no-persistence sites and Jev named (40.1902ms)
+✔ an empty projects dir still reports, and says there is nothing in the window (39.5428ms)
+✔ a seat name longer than the column does not run into the day column (44.3167ms)
+✖ THE BLIND SPOT says what the machine boundary really is: conversations carried in before the USB mode was removed are in, other work is not (41.8486ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 26
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1370.2679
+
+✖ failing tests:
+
+test at consonance\tools\usage.test.js:267:1
+✖ THE BLIND SPOT says what the machine boundary really is: conversations carried in before the USB mode was removed are in, other work is not (41.8486ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /carried here by the USB mode before it was removed/. Input:
+  
+  "USAGE — tokens this tool can SEE in this machine's Claude Code transcripts (each API response counted once)\n" +
+    '  zone America/Regina (--tz) · now 2026-09-23 04:00 · 0 transcript file(s) read\n' +
+    '  window: 2026-09-17 00:00 → now, by local day\n' +
+    "  keep-warm = all four fields of the responses to the chair's keep-warm ping\n" +
+    '\n' +
+    'PER SEAT PER DAY\n' +
+    '  seat          day              responses         input        output   cache-write    cache-read      all four     keep-warm\n' +
+    '  (no responses in this window)\n' +
+    '\n' +
+    'THE WINDOW, PER SEAT\n' +
+    '  TOTAL                                  0             0             0             0             0             0             0\n' +
+    '\n' +
+    'limit: not set\n' +
+    '  set it with --limit N --limit-counts <all|no-cache-read|output>, or usage.weekly_limit + usage.limit_counts in ~/.consonance.json\n' +
+    '\n' +
+    "THE BLIND SPOT — these numbers are what this tool can SEE. They are NOT the account's total usage.\n" +
+    '  - one-shot calls spawned with --no-session-persistence write NO transcript, so their usage is NOT in these numbers:\n' +
+    '      consonance/src-tauri/src/main.rs `claude_oneshot` (the Scribe, committee_form) · consonance/tools/curate.js ·\n' +
+    '      consonance/tools/second-vantage.js · exo_memory/loop/d121_relay/harness.js\n' +
+    '      (find any new one: grep -rn -- "--no-session-persistence" --include=*.js --include=*.rs .)\n' +
+    '  - Jev runs through the Vercel AI gateway on its own key: it is not Claude Code usage at all and is not here.\n' +
+    '  - this reads the transcripts ON THIS MACHINE. A conversation carried between machines by dev/tail-carry.js arrives\n' +
+    '      with its other-machine rows, so those ARE counted (once: the rows keep their message ids). Work done on another\n' +
+    '      machine in a conversation that was not carried here is not.\n' +
+    '  - 0 cost-state row(s) carry a running session modelUsage total; never added (it would count twice).\n'
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\o-d757-dev\consonance\tools\usage.test.js:269:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'USAGE — tokens this tool can SEE in this machine\'s Claude Code transcripts (each API response counted once)\n  zone America/Regina (--tz) · now 2026-09-23 04:00 · 0 transcript file(s) read\n  window: 2026-09-17 00:00 → now, by local day\n  keep-warm = all four fields of the responses to the chair\'s keep-warm ping\n\nPER SEAT PER DAY\n  seat          day              responses         input        output   cache-write    cache-read      all four     keep-warm\n  (no responses in this window)\n\nTHE WINDOW, PER SEAT\n  TOTAL                                  0             0             0             0             0             0             0\n\nlimit: not set\n  set it with --limit N --limit-counts <all|no-cache-read|output>, or usage.weekly_limit + usage.limit_counts in ~/.consonance.json\n\nTHE BLIND SPOT — these numbers are what this tool can SEE. They are NOT the account\'s total usage.\n  - one-shot calls spawned with --no-session-persistence write NO transcript, so their usage is NOT in these numbers:\n      consonance/src-tauri/src/main.rs `claude_oneshot` (the Scribe, committee_form) · consonance/tools/curate.js ·\n      consonance/tools/second-vantage.js · exo_memory/loop/d121_relay/harness.js\n      (find any new one: grep -rn -- "--no-session-persistence" --include=*.js --include=*.rs .)\n  - Jev runs through the Vercel AI gateway on its own key: it is not Claude Code usage at all and is not here.\n  - this reads the transcripts ON THIS MACHINE. A conversation carried between machines by dev/tail-carry.js arrives\n      with its other-machine rows, so those ARE counted (once: the rows keep their message ids). Work done on another\n      machine in a conversation that was not carried here is not.\n  - 0 cost-state row(s) carry a running session modelUsage total; never added (it would count twice).\n',
+    expected: /carried here by the USB mode before it was removed/,
+    operator: 'match',
+    diff: 'simple'
+  }

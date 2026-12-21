@@ -39,7 +39,8 @@ function fixture() {
     { pid: 12, ppid: 1, name: 'node.exe', started: ago(5), cmd: `node ${path.join(main, 'consonance', 'tools', 'js-suite.js')}` },
     // D454 part 2: the command lines carry no drive letter (portable-paths); they are strings the rules read, never paths opened
     { pid: 13, ppid: 1, name: 'claude.exe', started: ago(60 * 24 * 3), cmd: '/users/x/.local/bin/claude.exe --resume 1 --mcp-config /data/mcp.json' },
-    { pid: 14, ppid: 1, name: 'node.exe', started: ago(60 * 24 * 3), cmd: `node ${path.join(main, 'dev', 'stick-waiter.js')}` },
+    // AMENDED D757 (pane O): pid 14 was the stick-waiter, which went with the USB mode; the world-sense server keeps the infrastructure rule pinned.
+    { pid: 14, ppid: 1, name: 'node.exe', started: ago(60 * 24 * 3), cmd: `node ${path.join(main, 'world-sense', 'server.js')}` },
     { pid: 15, ppid: 1, name: 'chrome.exe', started: ago(60 * 5), cmd: '"/program files/google/chrome/application/chrome.exe"' },
     { pid: 16, ppid: 1, name: 'chrome.exe', started: ago(60 * 5), cmd: 'chrome.exe --headless=new --mute-audio --user-data-dir=/users/x/appdata/local/temp/appsnd-1' },
     { pid: 17, ppid: 1, name: 'conhost.exe', started: ago(60 * 24 * 3), cmd: '/windows/system32/conhost.exe --headless --width 120 --height 34' },
@@ -62,10 +63,19 @@ test('the counts: worktrees per repo, unregistered app-* entries, fake roots, ou
     assert.deepEqual(o.worktrees.map((w) => [w.label, w.linked]), [['Downloads', 2], ['Desktop', 1]]);
     assert.deepEqual(o.strays.map((s) => s.name), ['app-gone', 'app-notes.txt', 'app-old']);
     assert.deepEqual(o.fakeRoots.map((p) => path.basename(p)), ['fake-ac1']);
-    assert.deepEqual(o.processes.map((p) => p.pid), [11, 16]);                 // the 10-day tail and the 5-hour headless Chrome; not the seat, the stick-waiter, his Chrome, a seat's pseudo-console or the 5-minute suite
+    assert.deepEqual(o.processes.map((p) => p.pid), [11, 16]);                 // the 10-day tail and the 5-hour headless Chrome; not the seat, the world-sense server, his Chrome, a seat's pseudo-console or the 5-minute suite
     assert.equal(o.processes[0].seat, 'sibling-07b8a48f');
     assert.deepEqual([o.proxies.state, o.proxies.count], ['CALIBRATED', 2]);
     assert.match(L.report(o), /tab proxies\s+2 /);
+  } finally { scratch.rm(f.root); }
+});
+
+test('a stick-waiter left running from the removed USB mode is listed like any long-running process of ours, not passed as infrastructure', () => {
+  const f = fixture();
+  try {
+    f.procs.push({ pid: 18, ppid: 1, name: 'node.exe', started: f.now - 60 * 24 * 3 * 60000, cmd: `node ${path.join(f.main, 'dev', 'stick-waiter.js')} --data x --app-pid 9` });
+    const o = run(f, { proxies: 2, titles: {}, trays: 1 }, null);
+    assert.deepEqual(o.processes.map((p) => p.pid), [11, 18, 16]);
   } finally { scratch.rm(f.root); }
 });
 

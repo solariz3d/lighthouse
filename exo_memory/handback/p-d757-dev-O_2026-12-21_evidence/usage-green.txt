@@ -1,0 +1,35 @@
+✔ ONE SEAT ONE DAY: two responses are one seat-day with the four fields summed (56.2232ms)
+✔ TWO DAYS: responses either side of LOCAL midnight land on two days (47.9135ms)
+✔ DEDUP: one response written as three rows is counted ONCE, each field at its maximum (mid-stream row first) (45.9275ms)
+✔ DEDUP ACROSS FILES: a response copied into a resumed session and an .orphaned file is counted once (56.1178ms)
+✔ DEDUP KEY is the message id: a row with no requestId is still counted, and still once (47.6999ms)
+✔ an .orphaned file holding a response found nowhere else IS counted (51.2726ms)
+✔ a SUBAGENT transcript is counted, under the seat whose session spawned it (46.8583ms)
+✔ <synthetic> rows are not API calls and are skipped; cost-state totals are never added (44.6652ms)
+✔ SEATS: fixed seats by name, a sibling by its letter, a retired sibling by its session file, other work as itself (52.0153ms)
+✔ KEEP-WARM: the reply to the ping is keep-warm; a tool_result does not end it; the next real prompt does (45.0884ms)
+✔ WEEK WINDOW ends at the NEXT reset: Wed 04:00 Regina, reset fri@04:00 → Fri 18 10:00Z to Fri 25 10:00Z (10.24ms)
+✔ WEEK WINDOW at the exact reset instant starts the NEW week (1.2137ms)
+✔ WEEK BOUNDARY: one millisecond before the week is out, the first millisecond of it is in (46.0375ms)
+✔ --week without a reset is refused, loudly (39.869ms)
+✔ a malformed --reset is refused (39.934ms)
+✔ the reset can come from ~/.consonance.json usage.reset (46.9053ms)
+✔ LIMIT NOT SET: the report says "limit: not set" and prints no percentage of a limit (45.0278ms)
+✔ LIMIT SET with what it counts: the percentage is of that measure (44.9305ms)
+✔ LIMIT SET but not what it counts: no percentage, and the report says what is missing (45.7108ms)
+✔ LIMIT from ~/.consonance.json, and the flag wins over it (89.7562ms)
+✔ LIMIT without --week is not compared (it is a weekly limit) (44.6951ms)
+✔ a limit that is not a positive whole number is refused (166.2712ms)
+✔ an unknown --limit-counts is refused (43.1673ms)
+✔ THE BLIND SPOT is printed in every report, with the no-persistence sites and Jev named (42.3665ms)
+✔ an empty projects dir still reports, and says there is nothing in the window (48.6856ms)
+✔ a seat name longer than the column does not run into the day column (47.306ms)
+✔ THE BLIND SPOT says what the machine boundary really is: conversations carried in before the USB mode was removed are in, other work is not (47.0176ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1424.4089

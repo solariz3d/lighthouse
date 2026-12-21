@@ -1378,7 +1378,7 @@ test('D273/A: contamination and tj1-k-render do not ship, with their tests, each
 // D273 lap 3 AMENDED THIS ROW BY NAME (pane B, 2026-10-08): it was "D273/A: the declared JS rows (15 of A + 1 Jev) and 12 Rust tests are declared in
 // the OUTPUT, and plain in the SOURCE so the source suite still runs them". A's lap-3 ruling (lap3_generator.patch) declares 11 more JS rows, from the
 // five record-shaped members (corpus-age 4, librarian-notes 2, second-vantage 2, shelf-recursion 3); the counts below follow it.
-test('D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs them', () => {
+test('D273/A: the declared JS rows (26 of A + 1 Jev) and 11 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs them', () => {
   const r = dryStaged();
   try {
     assert.ok(!r.refused, r.refused);
@@ -1408,8 +1408,9 @@ test('D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are decla
     // D273 lap 7 AMENDED BY NAME (pane B): + portable-paths.test.js's two committed-baseline rows (red in the source too until b95767dc): 39.
     // D454 AMENDED BY NAME (pane B): + janitor.test.js's one and scratch.test.js's three cases that run or read gen-consumer.js, which does not
     // ship (found red in the D454 generated tree; the D454 WORKSHOP row pins them by name): 43.
-    assert.deepStrictEqual([js, rs], [43, 12]);
-    assert.deepStrictEqual([r.declared.js, r.declared.rust], [43, 12]);
+    // D757 AMENDED BY NAME (pane O): the Rust row the_unattended_exit_waiter_never_publishes went with dev/stick-waiter.js, which it read: 11.
+    assert.deepStrictEqual([js, rs], [43, 11]);
+    assert.deepStrictEqual([r.declared.js, r.declared.rust], [43, 11]);
   } finally { try { fs.rmSync(r.staging, { recursive: true, force: true }); } catch (_) {} }
 });
 
@@ -1584,13 +1585,14 @@ test('D273 lap 4 (A1, A2): github.com/solariz3d/<repo> URLs survive intact, no g
   } finally { try { fs.rmSync(r.staging, { recursive: true, force: true }); } catch (_) {} }
 });
 
-test('D273 lap 4: the app id com.solariz3d.consonance becomes com.consonance.app everywhere it ships, so stick-waiter registers the id tauri.conf carries', () => {
+// AMENDED D757 (pane O): the row read the shipped stick-waiter's APP_ID, the one JS copy of the id; the waiter went with the USB mode, so the
+// row now pins the rewrite rule and the id the shipped bundle carries.
+test('D273 lap 4: the app id com.solariz3d.consonance becomes com.consonance.app everywhere it ships, in any quoting, and the bundle carries it', () => {
   assert.strictEqual(G.deidentify("const APP_ID = 'com.solariz3d.consonance';").body, "const APP_ID = 'com.consonance.app';");
   const r = lap4();
   try {
     const conf = JSON.parse(fs.readFileSync(path.join(r.staging, 'consonance/src-tauri/tauri.conf.json'), 'utf8'));
-    const waiter = fs.readFileSync(path.join(r.staging, 'dev/stick-waiter.js'), 'utf8');
-    assert.ok(waiter.includes("const APP_ID = '" + conf.identifier + "';"), 'stick-waiter registers another id than the bundle: ' + conf.identifier);
+    assert.strictEqual(conf.identifier, 'com.consonance.app');
   } finally { try { fs.rmSync(r.staging, { recursive: true, force: true }); } catch (_) {} }
 });
 
@@ -1609,10 +1611,13 @@ test('D273 lap 4 (A4): a link whose TEXT is the record path becomes the prose ON
   } finally { try { fs.rmSync(r.staging, { recursive: true, force: true }); } catch (_) {} }
 });
 
-test('D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.ps1 and their tests, finding the repo the way the app does', () => {
-  const ship = ['dev/stick-apply.js', 'dev/stick-waiter.js', 'dev/tail-carry.js', 'dev/place-conversations.js', 'dev/LEAVING.ps1', 'dev/ARRIVING.ps1', 'dev/ON-EXIT.ps1',
-    'consonance/launch.ps1', 'dev/stick-apply.test.js', 'dev/stick-waiter.test.js', 'dev/tail-carry.test.js', 'dev/place-conversations.test.js',
-    'consonance/launch.fuse.test.js', 'consonance/launch.park.test.js'];
+// AMENDED D757 (pane O): the USB mode was removed, its dev/ scripts with it. What A13 shipped for it that is still the product (the launch
+// shortcut's script and its tests) still ships, scanned; none of the removed stick scripts or their tests ships.
+test('D273 lap 4 (A13): the launch shortcut ships, scanned: launch.ps1 and its tests; the removed USB mode\'s stick scripts do not', () => {
+  const ship = ['consonance/launch.ps1', 'consonance/launch.vbs', 'consonance/launch.fuse.test.js', 'consonance/launch.park.test.js'];
+  const gone = ['dev/stick-apply.js', 'dev/stick-waiter.js', 'dev/tail-carry.js', 'dev/place-conversations.js', 'dev/LEAVING.ps1', 'dev/ARRIVING.ps1',
+    'dev/ON-EXIT.ps1', 'dev/TAKE-STICK.ps1', 'dev/stick-apply.test.js', 'dev/stick-waiter.test.js', 'dev/tail-carry.test.js', 'dev/place-conversations.test.js',
+    'dev/stick-dirs.test.js', 'dev/tail-carry.mutants.js', 'dev/place-conversations.mutants.js'];
   const r = lap4();
   try {
     assert.ok(!r.refused, r.refused);
@@ -1620,11 +1625,7 @@ test('D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.p
       assert.ok(fs.existsSync(path.join(r.staging, rel)), rel + ' did not ship');
       assert.deepStrictEqual(r.leaks.filter((l) => l.rel === rel), [], rel + ' shipped a leak');
     }
-    for (const rel of ['dev/LEAVING.ps1', 'dev/ARRIVING.ps1']) {
-      const out = fs.readFileSync(path.join(r.staging, rel), 'utf8');
-      assert.ok(!out.includes('%CONSONANCE_HOME%') && !/Users\\other/.test(out), rel + ' ships a machine path the generator could only placeholder');
-      assert.match(fs.readFileSync(path.join(REPO, rel), 'utf8'), /\.consonance\.json/, rel + ' does not find the repo through ~/.consonance.json');
-    }
+    assert.deepStrictEqual(gone.filter((rel) => fs.existsSync(path.join(r.staging, rel))), [], 'a removed stick file still ships');
   } finally { try { fs.rmSync(r.staging, { recursive: true, force: true }); } catch (_) {} }
 });
 

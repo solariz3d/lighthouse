@@ -1,0 +1,56 @@
+✔ the counts: worktrees per repo, unregistered app-* entries, fake roots, our long-running processes, and a proxy count it has read (527.2495ms)
+✖ a stick-waiter left running from the removed USB mode is listed like any long-running process of ours, not passed as infrastructure (481.6029ms)
+✔ a proxy read of 0 is printed as UNCALIBRATED, never as 0, when no control proxy raised the count (413.4971ms)
+✔ a proxy read of 0 from an enumerator that cannot see the taskbar says it is blind (407.9279ms)
+✔ a proxy read of 0 counts once a control proxy was seen to raise the count and leave again (413.0201ms)
+✔ with no repos and no strays folder given, it counts its own repository and says the stray scan was not run, naming nothing of the original machine (35.639ms)
+✔ the leftovers key of ~/.consonance.json supplies the repos, the names-only repos and the strays, and what is passed in wins over it (423.0654ms)
+✔ a leftovers key of the wrong shape is refused by name, and an unreadable config falls back to the neutral default (4.9407ms)
+✔ a process counts as ours when it runs in a given repo, one of its registered worktrees, the strays folder or the scratch root, and not in a folder it was not given (420.5104ms)
+✔ a names-only repo is counted from the names in its worktrees folder, and none of its worktree entries is opened (413.5262ms)
+✔ a repo given as one of its own linked worktrees (.git is a file there) counts the main repository's registered worktrees (403.8815ms)
+✔ a PowerShell JSON line with a raw control character inside a string still parses, and the character is kept (0.277ms)
+✔ the CLI refuses a flag it does not know and --strays without --prefix, and says why (70.1468ms)
+✔ orphan browsers: a headless browser root whose parent is gone is listed by profile prefix; its renderers, a root with a live parent, a windowed Chrome and a pseudo-console are not (33.7433ms)
+✔ orphan browsers: none is printed as 0, and the report says it is read-only (34.2056ms)
+✔ --reap-browsers ends only t180 orphans, each still the same process when it is ended, and says what it ended (0.2236ms)
+✔ --reap-browsers leaves a pid that is no longer the same process (gone, or started again since the survey) and a kill that fails is said (0.1636ms)
+✔ the CLI is read-only without --reap-browsers: a survey ends nothing (35.0573ms)
+✔ a held app-* folder is listed as held with its reason, not as a stray; a hold nested inside one holds it too (416.0152ms)
+✔ an orphan of ours (its parent gone, or its parent pid now a younger process) is listed from 15 min; a parented one still waits for --min-age (0.2739ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 19
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4594.12
+
+✖ failing tests:
+
+test at consonance\tools\leftovers.test.js:73:1
+✖ a stick-waiter left running from the removed USB mode is listed like any long-running process of ours, not passed as infrastructure (481.6029ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      11,
+  -   18,
+      16
+    ]
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\o-d757-dev\consonance\tools\leftovers.test.js:78:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 11, 16 ],
+    expected: [ 11, 18, 16 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

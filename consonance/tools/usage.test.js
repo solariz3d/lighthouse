@@ -262,8 +262,12 @@ test('a seat name longer than the column does not run into the day column', () =
   assert.match(run(b, ['--now', NOW]).out, /other-work\s+2026-09-23/);
 });
 
-test('THE BLIND SPOT says what the machine boundary really is: carried conversations are in, uncarried work is not', () => {
+// AMENDED D757 (pane O): the row asserted the carrier's file name, dev/tail-carry.js, which went with the USB mode; the blind spot now
+// names no removed tool and still says which rows are in and which are not.
+test('THE BLIND SPOT says what the machine boundary really is: conversations carried in before the USB mode was removed are in, other work is not', () => {
   const out = run(bed(), ['--now', NOW]).out;
-  assert.match(out, /tail-carry\.js/);
+  assert.match(out, /carried here by the USB mode before it was removed/);
+  assert.match(out, /Work done on another\s+machine and not carried here is not/);
+  assert.doesNotMatch(out, /tail-carry\.js/);
   assert.doesNotMatch(out, /THIS machine only/);
 });

@@ -10,7 +10,7 @@
 // and Windows still names the running process by that path (probed 2026-11-25: `current_exe` and Get-Process both print the
 // original path after the rename). Every seat comes back as at any launch.
 //
-// THE PATTERN IS dev/stick-apply.js's relaunch (detached, no windowsHide for a GUI exe, CONSONANCE_DATA dropped for the app), with
+// THE PATTERN WAS the USB mode's applier relaunch, removed with that mode (detached, no windowsHide for a GUI exe, CONSONANCE_DATA dropped for the app), with
 // two differences: it waits on the app's own pid, not on "no consonance.exe" (so the wait is about the process that asked), and it
 // also drops CONSONANCE_LAUNCH_ID (main.rs LAUNCH_ID_ENV: an id inherited by an app that never pulled would print the old launch's
 // pull on its shelf; the app removes it from its own environment at start, and this is the belt).
@@ -57,7 +57,7 @@ function appEnv(env) {
 }
 
 function defaultLaunch(exe, env, args) {
-  // No windowsHide: consonance.exe is a GUI program, and SW_HIDE on its first window would hide the app (stick-apply.js, same line).
+  // No windowsHide: consonance.exe is a GUI program, and SW_HIDE on its first window would hide the app (the removed USB applier learned this first).
   // A file that is there but is not a program makes spawn THROW (spawn UNKNOWN, seen on L 2026-11-25); one that cannot be
   // started otherwise has no pid, and its 'error' would arrive after this process has exited. Either way: no pid, and the reason.
   let child;

@@ -1,0 +1,606 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+✔ an update is available: outcome "updated", both versions recorded, receipt written, launch continues, no dialog (490.0835ms)
+✔ already current: outcome "current", the version unchanged, no dialog (431.421ms)
+✔ the update FAILS: outcome "failed" with its exit code, the keeper is told, and launch continues on the installed version (422.9363ms)
+✔ the update HANGS past its bound: outcome "timeout", the whole process tree is killed, launch continues (9553.5738ms)
+✔ Consonance is ALREADY RUNNING: skipped, and `claude update` is never called under live seats (284.9821ms)
+✔ CONSONANCE_UPDATE_FUSE=off: skipped, update never called (280.1467ms)
+✔ no claude.exe at the path: skipped, launch continues (277.0065ms)
+✔ the receipt directory is missing: no throw, the outcome still returned, launch continues (440.0756ms)
+✔ the receipt NEVER lands in the data dir (an unplaced data-dir file makes close.js --check refuse), even with CONSONANCE_DATA set (211.762ms)
+✔ WIRING: every `Start-Process $exe` in launch.ps1 is preceded by the fuse, with no other launch between them (235.1529ms)
+✔ CLEAN tree, origin ahead: fast-forwarded, nothing parked, no record (unchanged behaviour) (1467.7649ms)
+✔ DIRTY, no overlap: pulled AND the local change is back, the stash is gone, one record says reapplied (1720.2448ms)
+✔ DIRTY, a STAGED change comes back STAGED (--index) (1915.1691ms)
+✔ DIRTY, OVERLAP: pulled, the stash is KEPT and named, the file is the pulled one, no conflict markers (1549.7796ms)
+✔ the STASH FAILS: nothing pulled, the ORIGINAL refusal text, the local change untouched (1324.3285ms)
+✔ an UNTRACKED file the pull would ADD at the same path: refused with the original text BEFORE anything is stashed (1278.4052ms)
+✔ the fast-forward itself FAILS after parking (L has a local commit): the change is put back, nothing pulled (1694.011ms)
+✔ the record carries what the chair and librarian need: machine, stamp, behind, stash, every parked path (1570.5331ms)
+✔ W5 F1: a clean pull writes a receipt with every field, outcome pulled, and this launch id (1302.897ms)
+✔ W5 F1: nothing new on origin writes outcome current, behind 0, the head unchanged (959.2268ms)
+✔ W5 (i): an origin that does not exist writes outcome fetch-failed with git's reason (956.8245ms)
+✔ W5 (ii): a catch-up still arriving at the 20 s ceiling is waited for and pulled, not cut (33113.6729ms)
+✔ W5 (iii): a server that accepts and never answers still ends at the 20 s ceiling, outcome fetch-timeout (21256.622ms)
+✔ W5 (iv): once a pack opens, the wait ends about the silence bound after growth stops, far under the cap (3535.1627ms)
+✔ W5 (iv): a tmp_pack_* left by an earlier fetch does not extend the wait (the ceiling still ends it) (1992.4754ms)
+✔ the pull fetches every origin head, not main alone: a branch pushed to origin has its tracking ref after the launch (1673.2903ms)
+✔ the manifest is an ALLOW-list — every entry names a file or a matched directory (1.4897ms)
+✔ every EXCLUDE carries a reason (0.1425ms)
+✔ every ALLOW carries the classes it exempts, and exempts nothing globally (0.1015ms)
+✔ every resource tauri.conf DECLARES is produced by the manifest (11.2125ms)
+✔ build.rs and Cargo.lock ship — without them the tree cannot compile at all (8.1921ms)
+✔ the bundle identifier survives transformation as valid reverse-DNS (1.0441ms)
+✔ the generic prose rules never touch structured config (0.0882ms)
+✔ D679: tauri.conf.json goes through the transform its OWN manifest rule names, and that one leaves a path-valued field alone (7.9174ms)
+✔ binary files are never read as text (1.2149ms)
+✔ the scan catches a planted leak in the OUTPUT (0.9955ms)
+✔ a synthetic test fixture is NOT treated as a leak (0.1984ms)
+✔ the synthetic exemption is INERT today, and must fire the moment it is needed (0.3221ms)
+✔ a bare directory reference is not dangling; a dated file is (0.1692ms)
+✔ a dangling citation is RE-POINTED, and one with no destination is still rewritten to prose (0.5ms)
+✔ a full dry run over the real tree is clean and refuses nothing (10091.585ms)
+✔ the generator does not ship itself (6.6158ms)
+✔ scan() itself refuses a corrupted bundle identifier (0.1771ms)
+✔ scan() does not flag a capability identifier, which is legitimately not reverse-DNS (0.0843ms)
+✔ a test file is classified as a fixture (0.07ms)
+✔ a fixture keeps its dangling reference — the assertion keys on it (0.0814ms)
+✔ a fixture keeps its path SHAPE — token identity only (0.0643ms)
+✔ the Rust test assertion the generator once broke is left alone (0.0346ms)
+✔ coordinates are SUBSTITUTED, not exempted — shape preserved, value gone (0.0404ms)
+✔ a fixture is exempt from REFERENCE classes and never from CONTENT classes (0.0813ms)
+✔ unportable fixtures are REPORTED, and the report is not empty (2718.8096ms)
+✔ RE-POINT: the widening reaches the three tools gaps (0.1309ms)
+✔ RE-POINT: the fourth gap is CLOSED -- hooks/README.md ships (5.7683ms)
+✔ RE-POINT: and it ships WITHOUT the machine state that kept it back (0.5399ms)
+✔ RE-POINT: entry 1 is ARMED — the baseline is reachable and withheld (6.02ms)
+✔ RE-POINT: restoring the UNREACHABLE: prefix REFUSES the build (4784.4331ms)
+✔ RE-POINT: entry 6 names its SUBJECT, not the crash (0.1596ms)
+✔ SEED: the registry ships and the private bytes do not (4251.8614ms)
+✔ SEED: its shape is the one carrier-drift.js actually reads (0.1137ms)
+✔ SEED: a seeded file that is missing on disk still reports missing (4662.6856ms)
+✔ DEBT: the exclusion set is charged for the references it orphans (2287.0489ms)
+✔ DEBT: the pattern is derived from EXCLUDE, so a seventh entry is charged automatically (4577.7898ms)
+✔ RESIDUAL: the private tree's path with the drive TEMPLATED out is caught and rewritten (0.1492ms)
+✔ RESIDUAL: the generated main.rs carries neither half of that sentence's private paths (75.8161ms)
+✔ L038 · HOSTNAME: the class catches a real one, and the OLD literal is gone from the fixture (0.8025ms)
+✔ L038 · HOSTNAME: the rewrite keeps the FIELD and replaces only the VALUE (0.2923ms)
+✔ L038 · a name on the OUTSIDE of a file: the destination path is scanned (0.1241ms)
+✔ L038 · and the rename and the LINK to it land on the same string (5.6489ms)
+✔ L038 · dedangle RE-POINTS a dated citation instead of destroying it (0.1689ms)
+✔ L038 · THE ANTI-LOOSENING GUARD: the re-pointed classes still catch the old form (0.2235ms)
+✔ L038 · the CUTOFF is a pure function of the commit, and a hand-edit is detectable (138.193ms)
+✔ L038 · every exo_memory/ entry is in exactly one column (5.9683ms)
+✔ L038 · SEED gains ONE sentence, and the transform refuses to be inert (0.5699ms)
+✔ L038 · the status document matches E's contract byte for byte (734.5603ms)
+✔ L038 · the sync-directory rewrite spares the tool built to detect it (0.1244ms)
+✔ L038 · a citation to an inheritance entry that is not in the tree REFUSES (2360.5084ms)
+✔ L038/A · every rewrite in this file EXPANDS its capture groups (0.2057ms)
+✔ L080 · the sweep catches a rewrite that emits a literal $1, and passes a price the build copied verbatim (3.1052ms)
+✔ L038/A · and the produced tree carries no $<digit> that is not regex source (2758.8207ms)
+✔ L038/A · a dirty tree is REFUSED, because the sha it would stamp is not earned (9173.7525ms)
+✔ L038/A · an overridden stamp is legible as one, in both documents (150.2696ms)
+✔ L038 · memory/ ships exactly the six, and a new card goes RED rather than shipping (13.8033ms)
+✔ L038 · ONE MASTER — no card name ships from two directories at once (5.6749ms)
+✔ L038 · a list item that loses its only link loses the ITEM (0.2844ms)
+✔ L038 · the index is FILTERED to what shipped, and cannot dangle (0.104ms)
+✔ L038 · no [[wiki-link]] in the produced tree points at a card that is not there (2503.6643ms)
+✔ L038 · no transform changes whether a shipped file ends in a newline (2539.09ms)
+✔ D273: the Jev tool family does not ship (retired, D164): every consonance/tools/jev-* file is EXCLUDED with a reason; the jev-flags hook still ships (14.2269ms)
+✔ D273: consonance/state-manifest.json and the root README.md ship, and the README keeps the About block the app checks (2431.7395ms)
+✔ D273: the output is a FRESH-HISTORY git repository: one commit, a neutral author, a clean tree, no remote, and a push goes nowhere (4270.428ms)
+✔ D273: generating into a directory that already holds a history is REFUSED before anything is written (fresh history means fresh) (2317.928ms)
+✔ D273: the FORK hook point sees every text file once with (body, to, kind), never a binary, and the scan reads what it returns (4724.4602ms)
+✔ D273/A: the six composer screens ship SCRUBBED, byte for byte A's acceptance hashes, each the length of its source (2374.6888ms)
+✔ D273/A: a screen is a WHOLE fixture, scrubbed same-length, and what the scrub cannot remove is a leak the scan reports (0.2006ms)
+✔ D273/A: githooks/pre-commit ships, LF, as the shell script commit-gate names (2486.1151ms)
+✔ D273/A: contamination and tj1-k-render do not ship, with their tests, each saying why (25.7846ms)
+✔ D273/A: the declared JS rows (26 of A + 1 Jev) and 11 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs them (2485.7232ms)
+✔ D273/A: a declaration whose anchor is gone is REFUSED, not silently skipped (0.2435ms)
+✔ D273: a markdown LINK whose target is a record path becomes its text and the prose, never a link to prose (the root README carried 13) (0.1917ms)
+✔ D273 lap 3: METHOD.md, INSTRUMENTS.md, dev/SPINE.md and consonance/AUTONOMY.md ship through the scan, and the README links no excluded jev/README.md (2322.6283ms)
+✔ D273 lap 3 (A's catch): the GENERATED corrections-gate.js guards exactly what the source one guards (the muscle_map rule had emptied its regex) (2342.0284ms)
+✔ D273 lap 3 (C): consumer-relabel.js and its two tests do not ship, each with C's reason (16.0021ms)
+✔ D273 lap 3: brief/frag-fork.md ships byte for byte (main.rs include_str!s it in a test, and the generated tree did not compile its tests without it) (2304.5155ms)
+✔ D273 lap 3: dev/shell/install-fresh-home.test.js ships beside the install.ps1 it tests (E, lap 2) (10.2989ms)
+✔ D273 lap 3: decoordinate swaps America/Regina for a zone that keeps the CLOCK (UTC-6, no daylight time), so time-keyed fixtures keep their meaning (9.557ms)
+✔ D273 lap 3: the OS-user rule does not eat a "\n" escape followed by name = (it broke gen-consumer.build.test.js's control crate), and still takes every real path (0.2519ms)
+✔ D273: consonance/GATES.md ships, and the gate refusals' pointer resolves to it in the generated tree (2270.7597ms)
+✔ D273: identity-diff.js and its test do not ship (they need gen-consumer.js and the dev tree, as consumer-relabel does) (9.9077ms)
+✔ D273: shippedSets() is exported and is what build() uses, so identity-diff can read it instead of copying (C, item 3) (2297.4022ms)
+✔ D273 lap 4 (A1, A2): github.com/solariz3d/<repo> URLs survive intact, no generated URL holds a space, and the clone instructions are the consumer's (2437.7112ms)
+✔ D273 lap 4: the app id com.solariz3d.consonance becomes com.consonance.app everywhere it ships, in any quoting, and the bundle carries it (2265.3675ms)
+✔ D273 lap 4 (A4): a link whose TEXT is the record path becomes the prose ONCE, never "(a registration…) (a registration…)" (2461.0518ms)
+✔ D273 lap 4 (A13): the launch shortcut ships, scanned: launch.ps1 and its tests; the removed USB mode's stick scripts do not (2252.0271ms)
+✔ D273 lap 4 (A14): the docs that name catch-ledger.js say this copy does not carry it; tools/README names resonance/atoms.jsonl as the data folder's (2261.5081ms)
+✔ D273 lap 4 (A15): CONSUMER-STATUS's GATE line says the gate runs in the source repository, which carries the generator this tree lacks (0.3143ms)
+✔ D273 lap 4 (C, the cold read C3/C4): a new user's memory starts blank: the generated memory/ holds only MEMORY.md, with no entries (2360.9643ms)
+✔ D273 lap 5 (C4): the keeper's two record files ship in inheritance/, not record/, and no shipped text points at their old place (2443.7092ms)
+✔ D273 lap 5 (A2): CONSUMER-STATUS.md ships only MEASURED (parity, identity-diff, cold read), for this commit; unmeasured it does not ship (4826.3822ms)
+✔ D273 lap 5 (A3): a record link and a commit sha that are on the PUBLIC lighthouse main become links there; anything not public stays as it was (2348.8691ms)
+✔ D273 lap 5 (A7): the dead targets resolve or become prose: COMMITTEE's memory/ note, SPINE's dev/PLAN.md, dev/shell/README's dev/dream/, the card's Third Place entry (2288.9528ms)
+✔ D273 lap 5 (B7): hooks/jev-flags.js and its test do not ship (install.ps1 no longer registers it; Jev retired) (10.4949ms)
+✔ D273 lap 5 (A9): CUTOFF.md calls the source record PUBLIC (the keeper, 2026-10-08), never private (0.1085ms)
+✔ D273 lap 5 (E): both launch files ship, launch.vbs beside launch.ps1, scanned, and launch.vbs finds launch.ps1 beside itself (no machine path) (2269.5609ms)
+✔ D273 lap 5b: dev/dream/ ships as system (librarian ruling): its four files, scanned with no leak, and the runner sets the variable dream-gate checks (2283.951ms)
+✔ D273 lap 6 (A3): the PreCompact hook finds its script: exo_memory/loop/checkpoint.py ships (the scan passes it), so the registered hook is not silently dead (2359.8159ms)
+✔ D273 lap 6 (A4): what the docs say about jev-flags.js is true in a generated copy: not "in the repo", and the README counts the hooks by a command, not a fixed number (2336.6195ms)
+✔ D273 lap 6 (A5): the unshipped names the cold read listed are linked to the public record or say where they live (2348.7049ms)
+✔ D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper's choice) (2304.8018ms)
+✔ D273 lap 6 (LICENSE): the exemption is the ONE registered copyright line; any other identity in a verbatim legal file is still a leak (0.2303ms)
+✔ D273 lap 7: the NSIS installer images ship byte for byte, SCANNED (kind image), and the build is not refused (2270.4851ms)
+✔ D273 lap 7 GUARD: every path the GENERATED tauri.conf.json references (frontendDist, resources, icons, nsis images, any other path-valued field) exists in the generated tree (4850.669ms)
+✔ D273 lap 7 (CRLF): under a global core.autocrlf=true the generated repo's HEAD carries every screen fixture byte for byte (4334.3874ms)
+✔ D273 lap 7 (CRLF) GUARD: verifyCommitted reports a byte-exact file whose HEAD blob differs, as a commit under autocrlf=true makes it (118.6633ms)
+✔ D273 lap 7 (CRLF): the consumer ships its own .gitattributes: eol pinned, the binary list, *.bin and screens/** binary, and none of our two-machine merge rules (2297.2045ms)
+✔ D454: the workshop tools added since 0.1.1 are withheld with a reason, janitor-task.ps1 is declared unreachable, and the product files added beside them ship (6.1046ms)
+✔ D454 1C.1: the bare owner/repo form of the project's own repos (solariz3d/consonance, solariz3d/lighthouse) survives; every ROLE or PROVENANCE use of the handle is still neutralised (3.6227ms)
+✔ D454: the t180 product research (exo_memory/research/t180_*) is withheld; the rest of research/ ships (6.015ms)
+✔ D679: the track builder's research that is not named t180_ (clean_ui_design_sources, E's L246) is withheld (5.4821ms)
+✔ D679: the game's research of 11-13 and 11-15 is withheld (the game is a product build) (5.7004ms)
+✔ D454: the claim check ships with its unit splitter at the path the hook reads in a repository (exo_memory/loop/claimrec/units.js), so the gate a stranger turns on is not inert (5.144ms)
+✔ D454: the four product-test cases that drive gen-consumer.js itself are DECLARED workshop, one by one, and the rest of their files stays live (1.0852ms)
+✔ D454 PRIVATE: with PRIV_PATTERN set, a line or a destination path matching it is a leak, and no report carries the matched text (0.4584ms)
+✔ D454 PRIVATE: a run that requires the guard refuses with PRIV_PATTERN unset, dry or real, before it writes anything (6859.6391ms)
+✔ D454 PRIVATE: the command line requires the guard: gen-consumer.js --dry with PRIV_PATTERN unset exits non-zero, naming PRIV_PATTERN (9959.2531ms)
+✔ D454 (E §7): the consumer ships its own .gitignore keeping the build output out of git, and it ignores no shipped file (2364.4807ms)
+✔ the key is the WHOLE row: field order does not decide identity (0.7116ms)
+✔ NO RENAMING: two generations of one lap id with the same stage and time stay TWO rows (0.3921ms)
+✔ a row only an attic copy holds is a row TO ADD; a row both hold is kept once and is not added (0.4ms)
+✔ the positive control: identical sources add nothing — the count can be zero (0.1382ms)
+✔ an unparseable line is reported by line number and is never counted as a row (0.4711ms)
+✔ an unparseable line the LIVE file also holds is not news; one ONLY an attic copy holds is counted (0.1639ms)
+✔ the proposed union is ordered by time, and rows with no time go LAST (0.1169ms)
+✔ the CLI --write refuses without an explicit single --file (93.9232ms)
+✔ the CLI refuses an --out inside the data dir, and writes nothing there (50.1943ms)
+✔ a dry run end to end leaves the live file and every attic copy byte-identical (41.3768ms)
+✔ WRITE: the live file stays verbatim and in its own order; attic-only rows are interleaved by time (32.5914ms)
+✔ WRITE: the original is kept byte-for-byte BESIDE the live file, and the attic copy is untouched (32.6032ms)
+✔ WRITE: an unparseable (fused) line is kept verbatim, in place — never dropped (29.7677ms)
+✔ WRITE: NO RENAMING — two generations of one id are both written (30.3218ms)
+✔ WRITE: a row appended after the live file was read is in the result (31.8524ms)
+✔ WRITE: a row appended after the union was written to the temp file (the catch-up) is in the result (29.2844ms)
+✔ WRITE: the new file never goes BACKWARDS — at the instant it appears it already holds every row written before the freeze (30.7615ms)
+✔ WRITE: a writer that RE-CREATES the live path between freeze and swap loses nothing (the gap) (63.7949ms)
+✔ WRITE: a write still in flight into the FROZEN original after the swap is reconciled in (61.1822ms)
+✔ WRITE: a writer holding the original open that writes DURING the settle is reconciled in (3060.9182ms)
+✔ WRITE: a PARTIAL last line at read time (a writer mid-line) comes through once, intact (40.5957ms)
+✔ WRITE: a writer that DIED mid-line leaves bytes that are carried as a line, never dropped (31.8662ms)
+✔ WRITE: the verification can FAIL — a line lost after the swap is reported, not certified (29.4725ms)
+✔ WRITE: refuses when the backup name is already taken — it never overwrites a record (30.9966ms)
+✔ WRITE: a second write (new stamp) adds nothing — the union is already in (63.6215ms)
+✔ STATE: a refused-install world — the other machine's rows exist ONLY in the state set, and the union includes them (32.4643ms)
+✔ STATE: the key is still the WHOLE row — a state row equal to a live row (fields reordered) is not added twice (50.6207ms)
+✔ STATE: NOTHING is written into the state dir — neither by the dry run nor by the write (1615.1122ms)
+✔ STATE: the dry run NAMES the state source and its row count (44.5691ms)
+✔ STATE: an UNDECLARED state dir refuses loudly (exit 2) — for the dry run and for the write — and writes nothing (73.9799ms)
+✔ STATE: a DECLARED state dir that does not exist refuses — reading nothing there would hide the other machine's rows (38.3154ms)
+✔ STATE: a state set that holds no copy of THIS file is said out loud, and the run goes on (39.0372ms)
+✔ NINE: FILES covers EXACTLY the manifest's fast-forward ledgers — a newly marked file with no union entry fails here (0.696ms)
+✔ NINE: time is read from an epoch number OR an ISO string, and from the first candidate field present (0.121ms)
+✔ NINE shape A (ISO ts — sourced_ledger stands for the six): D's rows exist ONLY in the state set; the union adds them IN TIME ORDER (27.0078ms)
+✔ NINE shape A: rows only the state set holds are interleaved in TIME order even when their KEY order is the reverse (30.695ms)
+✔ NINE shape B (epoch ts — resonance/atoms, a SUBDIR): the state set's copy under data/resonance/ is read, and the backup stays in the subdir (31.3372ms)
+✔ NINE shape C (ferry): the {epoch, note} header row keeps its place, and a D row is ordered by ferried_at (31.1169ms)
+✔ NINE: the whole-row key is unchanged — an ISO-ts row the state set also holds (fields reordered) is not added (31.4936ms)
+✔ NINE: --file accepts each marked file by key, by file name, and by manifest path — and refuses anything else (0.269ms)
+✔ NINE: NOTHING is written into the state dir — a dry run of all eleven and a write of each leave it byte-identical (17199.4904ms)
+✔ NINE: invalid lines of the nine are never printed — several carry people's words, like the board (0.1009ms)
+✔ WRITE: a REAL concurrent writer process appending throughout loses no row (1535.9027ms)
+✔ D114 a second union of the same data dir is REFUSED while the first holds the lock (2.5656ms)
+✔ D114 a lock whose holder is DEAD is taken over, and the takeover is reported (1.6527ms)
+✔ the counts: worktrees per repo, unregistered app-* entries, fake roots, our long-running processes, and a proxy count it has read (448.7016ms)
+✔ a stick-waiter left running from the removed USB mode is listed like any long-running process of ours, not passed as infrastructure (458.9383ms)
+✔ a proxy read of 0 is printed as UNCALIBRATED, never as 0, when no control proxy raised the count (424.2663ms)
+✔ a proxy read of 0 from an enumerator that cannot see the taskbar says it is blind (470.7486ms)
+✔ a proxy read of 0 counts once a control proxy was seen to raise the count and leave again (410.0035ms)
+✔ with no repos and no strays folder given, it counts its own repository and says the stray scan was not run, naming nothing of the original machine (54.2564ms)
+✔ the leftovers key of ~/.consonance.json supplies the repos, the names-only repos and the strays, and what is passed in wins over it (432.0919ms)
+✔ a leftovers key of the wrong shape is refused by name, and an unreadable config falls back to the neutral default (7.4442ms)
+✔ a process counts as ours when it runs in a given repo, one of its registered worktrees, the strays folder or the scratch root, and not in a folder it was not given (446.1034ms)
+✔ a names-only repo is counted from the names in its worktrees folder, and none of its worktree entries is opened (498.3608ms)
+✔ a repo given as one of its own linked worktrees (.git is a file there) counts the main repository's registered worktrees (524.1824ms)
+✔ a PowerShell JSON line with a raw control character inside a string still parses, and the character is kept (0.2886ms)
+✔ the CLI refuses a flag it does not know and --strays without --prefix, and says why (82.2785ms)
+✔ orphan browsers: a headless browser root whose parent is gone is listed by profile prefix; its renderers, a root with a live parent, a windowed Chrome and a pseudo-console are not (50.2015ms)
+✔ orphan browsers: none is printed as 0, and the report says it is read-only (46.7924ms)
+✔ --reap-browsers ends only t180 orphans, each still the same process when it is ended, and says what it ended (0.2808ms)
+✔ --reap-browsers leaves a pid that is no longer the same process (gone, or started again since the survey) and a kill that fails is said (0.1537ms)
+✔ the CLI is read-only without --reap-browsers: a survey ends nothing (50.7416ms)
+✔ a held app-* folder is listed as held with its reason, not as a stray; a hold nested inside one holds it too (435.4111ms)
+✔ an orphan of ours (its parent gone, or its parent pid now a younger process) is listed from 15 min; a parented one still waits for --min-age (0.3591ms)
+the helper
+  ok   waits until the app is gone, then opens the exe at the path it was given
+  ok   nothing is opened while the app still runs
+  ok   a gave-up wait says so in the ledger
+  ok   the opened app does not inherit the launch id (main.rs LAUNCH_ID_ENV) or CONSONANCE_DATA
+  ok   a relative exe is refused, and nothing waits or opens
+  ok   a missing or bad pid is refused
+  ok   the opened row names the exe
+  ok   THE REAL FILE: waits on a real process, opens only after it exits
+  ok   a launch that starts nothing is NOT logged opened: not-opened, code 3
+  ok   THE REAL FILE: a dead pid and a missing exe: non-zero exit and a not-opened row saying nothing is at the path
+  ok   THE REAL FILE: an exe that is there but is not a program: not-opened with the spawn reason, not a crash
+  ok   the spawn itself: a path that vanished after the existence check gives no pid and a reason, never a pid
+
+12 passed, 0 failed
+✔ consonance\tools\relaunch.test.js (1910.3433ms)
+REFUSED: the board is 170 bytes SMALLER than at the mark.
+It was rotated or compacted, so this is not the same corpus and a verdict taken
+across that seam would mean nothing. Re-mark, then relaunch.
+replay-check: cannot locate the board or the mark, so there is nothing to
+measure and no default worth guessing. Looked for, in order:
+  CONSONANCE_BOARD / CONSONANCE_REPLAY_MARK   (unset)
+  CONSONANCE_DATA                             (unset)
+  data_dir in %USERPROFILE%\AppData\Local\Temp\rc-nohome-9352\.consonance.json   (absent or empty)
+✔ countLines counts complete lines and ignores a torn tail (1.1851ms)
+✔ the bound is new transcript lines: a grown pane contributes its delta (0.1726ms)
+✔ a pane that appeared after the mark contributes all of its lines (0.0983ms)
+✔ a pane whose transcript SHRANK contributes all of its lines, not a negative delta (0.1429ms)
+✔ rows are split by whether a transcript on this machine can account for them (0.6458ms)
+✔ the backfill announcement is never judged as replay — it is not a transcript row (0.1104ms)
+✔ verdict passes at the bound and fails one row past it (0.1152ms)
+✔ MUTANT: a bound taken from the board itself passes every replay, and this one does not (0.091ms)
+✔ CLI: an honest relaunch — three new transcript lines, three new rows — PASSES (93.0662ms)
+✔ CLI: a relaunch that re-reads the transcript from the top FAILS, naming the excess (74.8983ms)
+✔ CLI: it refuses to score across a compaction rather than reporting a number (69.1995ms)
+✔ transcripts() keys by session id, which is what the board calls a pane (3.3565ms)
+✔ a per-file env var wins over the data dir (0.1374ms)
+✔ CONSONANCE_DATA wins over the config file (0.1142ms)
+✔ data_dir from ~/.consonance.json is used when no env var is set (0.1075ms)
+✔ NO FATAL DEFAULT: nothing resolved means null, never a guessed path (0.0907ms)
+✔ an empty or whitespace env var does not count as a resolution (0.054ms)
+✔ the mark lands at the data-dir root, under the name the state manifest reserves (0.1759ms)
+✔ the transcripts root is not the data dir — it is Claude Code layout under the home (0.1561ms)
+✔ CLI: with nothing resolvable it refuses loudly and reports NO measurement (34.6691ms)
+  ok   a file matching no rule exits 1 and names the path
+  ok   an unclassified DIRECTORY is caught, not only files
+  ok   a fully classified fixture exits 0
+  ok   an EMPTY data dir exits 0 — nothing present is nothing unplaced
+  ok   a path created AFTER the manifest was written is still caught
+state-manifest: CLASS ERROR in the manifest itself — classifying nothing until it is fixed:
+  a.jsonl: REGENERATES without regenerated_by AND regenerated_when — that is a path being lost, and it must say so in those words
+  ok   REGENERATES without regenerated_by is a class error
+state-manifest: CLASS ERROR in the manifest itself — classifying nothing until it is fixed:
+  a.jsonl: REGENERATES without regenerated_by AND regenerated_when — that is a path being lost, and it must say so in those words
+  ok   REGENERATES without regenerated_when is a class error
+  ok   REGENERATES with both a writer and a time passes
+state-manifest: CLASS ERROR in the manifest itself — classifying nothing until it is fixed:
+  a.jsonl: UNDECIDED without decided_by — an undecided with no decider is just an omission
+  ok   UNDECIDED without decided_by is a class error
+state-manifest: CLASS ERROR in the manifest itself — classifying nothing until it is fixed:
+  a.jsonl: class 'MAYBE' is not one of TRAVELS, STAYS, REGENERATES, UNDECIDED
+  ok   an unknown class name is REPORTED, not crashed through
+state-manifest: CLASS ERROR in the manifest itself — classifying nothing until it is fixed:
+  a.jsonl: class 'MAYBE' is not one of TRAVELS, STAYS, REGENERATES, UNDECIDED
+  ok   a broken manifest prints NO totals
+  ok   TRAVELS is the exact byte sum of the travelling files
+  ok   UNDECIDED bytes are NOT counted in TRAVELS
+  ok   a directory contributes paths but no bytes
+  ok   first match wins when two rules GENUINELY overlap
+  ok   the ordering also holds for the shipped pattern shape (bak before txt)
+  ok   a glob is anchored at both ends and cannot widen into a catch-all
+  ok   * does not cross a directory separator; ** does
+  ok   a rule matching nothing reports as declared-not-present, and is NOT an error
+  ok   a forbidden path that is absent leaves the run green
+  ok   a forbidden path that EXISTS fails the run and says why
+  ok   a forbidden path is NOT reported as placed even when a rule would match it
+state-manifest: no corpus declared — CONSONANCE_DATA is unset and ~/.consonance.json has no data_dir.
+                Refusing rather than guessing a path: a report about the wrong disk reads exactly like a report about this one.
+  ok   no corpus declared: refuses with exit 2 rather than guessing a data dir
+state-manifest: data dir does not exist: C:\consonance-scratch\statemanifest-KcI1Jw\not-here
+  ok   a declared data dir that does not exist is exit 2, not an empty green
+  ok   the shipped manifest parses and every rule carries a reason
+  ok   D099: a DIFFERENT scratch directory in the cell is still UNPLACED — the rule names this tree, not the cell
+  ok   D100: the vantage_cell directory itself is UNPLACED — no rule places the old cell
+  ok   D100: vantage_cell/mutants-run.log is UNPLACED — the L068 shelf is gone
+  ok   D100: the empty _verify_refuse tree is UNPLACED — the D099 shelf is gone
+  ok   any OTHER file left in vantage_cell is still UNPLACED — the rule is named, not a wildcard
+  ok   L071: the two union backups beside the live ledgers are placed (STAYS)
+  ok   L071: a pre-union copy of any OTHER file is still UNPLACED — the rule is named, not a wildcard
+  ok   L076: each of the nine ledgers' union backups is placed (STAYS), resonance/atoms in its subdir
+  ok   L076: the nine rules are NAMED — a backup of an un-marked file in the resonance subdir is still UNPLACED
+  ok   L074: precompact.jsonl is TRAVELS and installs as a fast-forward
+  ok   L074: sessionstart-state.jsonl is TRAVELS and installs as a fast-forward
+  ok   L074: sourced_ledger.jsonl is TRAVELS and installs as a fast-forward
+  ok   L074: carrier-drift.jsonl is TRAVELS and installs as a fast-forward
+  ok   L074: ferry.jsonl is TRAVELS and installs as a fast-forward
+  ok   L074: read_ledger.jsonl is TRAVELS and installs as a fast-forward
+  ok   L074: return_ledger.jsonl is TRAVELS and installs as a fast-forward
+  ok   L074: vantage_findings.jsonl is TRAVELS and installs as a fast-forward
+  ok   L074: resonance/atoms.jsonl is TRAVELS and installs as a fast-forward
+  ok   L074: dispatch-gate.jsonl is NOT a fast-forward install, and its reason names the rewriting writer
+  ok   L074: no rule outside TRAVELS declares an install mode — a file that never arrives has nothing to install
+
+45 passed, 0 failed
+✔ consonance\tools\state-manifest.test.js (1411.8066ms)
+warning: You appear to have cloned an empty repository.
+  ok   stableRead returns the bytes of a file that has been quiet, on the first attempt
+warning: You appear to have cloned an empty repository.
+  ok   a file written THIS INSTANT is not certified until it is SETTLE_MS old
+warning: You appear to have cloned an empty repository.
+  ok   stableRead returns null, never a torn buffer, for a file that will not settle
+warning: You appear to have cloned an empty repository.
+  ok   stableRead names FUTURE_MTIME and stops, rather than burning every attempt on it
+warning: You appear to have cloned an empty repository.
+  ok   stableRead refuses a same-length rewrite: mtime is compared, not just size
+warning: You appear to have cloned an empty repository.
+  ok   stableRead refuses a SHORT read even when both reads agree with each other
+warning: You appear to have cloned an empty repository.
+  ok   stableRead refuses a file that is truncated between the two reads
+warning: You appear to have cloned an empty repository.
+  ok   a real second process rewriting a file cannot make stableRead hand back a torn one
+warning: You appear to have cloned an empty repository.
+  ok   push REFUSES and names a path no rule covers
+warning: You appear to have cloned an empty repository.
+  ok   push REFUSES when a forbidden path is present, and quotes its reason
+warning: You appear to have cloned an empty repository.
+  ok   push REFUSES a file over the 100 MB cap BEFORE touching git
+warning: You appear to have cloned an empty repository.
+  ok   push REFUSES the WHOLE set when one path will not settle — no partial push
+warning: You appear to have cloned an empty repository.
+  ok   push REFUSES on a manifest class error and classifies nothing
+warning: You appear to have cloned an empty repository.
+  ok   push --dry-run writes nothing and commits nothing
+warning: You appear to have cloned an empty repository.
+  ok   push --no-remote commits by named path and writes the index and the machine row
+warning: You appear to have cloned an empty repository.
+  ok   push records a sha256 per file that matches the bytes it copied
+warning: You appear to have cloned an empty repository.
+  ok   a second push with nothing changed makes no commit and says so
+warning: You appear to have cloned an empty repository.
+  ok   push writes .gitattributes with `* -text` — the CRLF landmine
+warning: You appear to have cloned an empty repository.
+  ok   LF SURVIVES a real commit-and-checkout round trip under core.autocrlf=true
+warning: You appear to have cloned an empty repository.
+  ok   push to a non-github remote REFUSES rather than assuming it is private
+  ok   remotePrivacy on a tree with no origin is unknown, not private
+warning: You appear to have cloned an empty repository.
+  ok   verify says COMPLETE on a whole tree
+warning: You appear to have cloned an empty repository.
+  ok   verify names an ABSENT file, its path, its location and its expected size
+warning: You appear to have cloned an empty repository.
+  ok   verify distinguishes a SHORT arrival from a longer one, in words
+warning: You appear to have cloned an empty repository.
+  ok   verify catches right-length-wrong-bytes and points at the CRLF cause
+warning: You appear to have cloned an empty repository.
+  ok   verify with no index refuses with a specific sentence, not a crash
+warning: You appear to have cloned an empty repository.
+  ok   verify reports a stray the index does not claim
+warning: You appear to have cloned an empty repository.
+  ok   pull verifies and writes sync-completion.json with installed:false
+warning: You appear to have cloned an empty repository.
+  ok   pull --install writes the files into the data dir and flips installed
+warning: You appear to have cloned an empty repository.
+  ok   install KEEPS what it displaces, under attic/pre-sync-*
+warning: You appear to have cloned an empty repository.
+  ok   install does not touch a file that is already identical
+warning: You appear to have cloned an empty repository.
+  ok   reconcileInstall reports the whole set present when the data dir holds it
+warning: You appear to have cloned an empty repository.
+  ok   reconcileInstall NAMES BY PATH a file the data dir does not hold — a count names nothing
+warning: You appear to have cloned an empty repository.
+  ok   reconcileInstall reads the destination, so an install that reported success cannot cover for it
+warning: You appear to have cloned an empty repository.
+  ok   reconcileInstall distinguishes a SHORT file at the destination from an absent one
+warning: You appear to have cloned an empty repository.
+  ok   reconcileInstall catches right-length-wrong-bytes at the destination
+warning: You appear to have cloned an empty repository.
+  ok   reconcileInstall names a directory standing where a file should be, rather than crashing
+warning: You appear to have cloned an empty repository.
+  ok   installTree accounts for EVERY index file: wrote + skipped is the whole set
+warning: You appear to have cloned an empty repository.
+  ok   --pull --install prints RECONCILED with a count it read from the data dir, and records it
+warning: You appear to have cloned an empty repository.
+  ok   --pull --install EXITS NON-ZERO and names the path when the data dir loses a file under it
+warning: You appear to have cloned an empty repository.
+  ok   a shortfall records installed:false and the missing paths, so the launcher reads a refusal
+warning: You appear to have cloned an empty repository.
+  ok   pull REFUSES a non-fast-forward and records the stage it stopped at
+warning: You appear to have cloned an empty repository.
+  ok   a pull whose tree fails verification writes verified:false and names the failures
+warning: You appear to have cloned an empty repository.
+  ok   machineHeads gives one commit hash per machine that has pushed
+warning: You appear to have cloned an empty repository.
+  ok   state-sync.status.json is written on the machine that ran the sync, naming itself
+  ok   state-sync classifies with the manifest module, so the two cannot drift apart
+warning: You appear to have cloned an empty repository.
+  ok   state-manifest.js still runs as a CLI after being made requirable
+warning: You appear to have cloned an empty repository.
+  ok   the receipt names the pid of the process that wrote it, inside its run id
+warning: You appear to have cloned an empty repository.
+  ok   a committed-but-unpushed set is LOCAL_ONLY, not PUSHED
+warning: You appear to have cloned an empty repository.
+  ok   a second push with nothing changed is NOTHING_CHANGED — the other exit-0
+warning: You appear to have cloned an empty repository.
+  ok   an unsettled path is DEFERRED_UNSETTLED and NAMES the paths, so a caller can retry that one case
+warning: You appear to have cloned an empty repository.
+  ok   an unplaced path is REFUSED_UNPLACED, which is NOT retryable and must not read like the one that is
+warning: You appear to have cloned an empty repository.
+  ok   a refused-because-unverifiable remote is REFUSED_PRIVACY and carries the reading
+warning: You appear to have cloned an empty repository.
+  ok   --dry-run is DRY_RUN in the receipt, so a caller cannot mistake a rehearsal for a close
+  ok   the travelling set CONTAINS panes.json — the ruling is (C) adopt, and a silent flip to STAYS is caught here
+  ok   panes.json names an arrival transform, and state-sync implements the one it names
+  ok   NO rule anywhere carries a `precondition` — a condition that cannot fail reads as clearance
+  ok   a rule naming an UNIMPLEMENTED transform is a CLASS ERROR, not a comment
+  ok   an arrival transform on a rule that does not TRAVEL is a class error — a transform nothing runs
+  ok   a transformed rule must declare what it points at OUTSIDE the root, in the fourth state
+  ok   the shipped manifest declares its out-of-root target and it is UNDECIDED with a decider
+  ok   state-sync and the manifest module agree on which transforms exist
+warning: You appear to have cloned an empty repository.
+  ok   installTree NEVER writes a cwd that does not resolve here — 0 of 2 arrive resolvable, 2 of 2 land resolvable
+warning: You appear to have cloned an empty repository.
+  ok   the ids and labels are ADOPTED verbatim; only the cwd is re-resolved
+warning: You appear to have cloned an empty repository.
+  ok   a pane id the destination HAS seen keeps the local dir it already had
+warning: You appear to have cloned an empty repository.
+  ok   a pane id never seen here is minted a fresh local dir, and the directory EXISTS
+warning: You appear to have cloned an empty repository.
+  ok   the transform is IDEMPOTENT — a second install mints nothing and moves nothing
+warning: You appear to have cloned an empty repository.
+  ok   the arrived set REPLACES — a destination-only row is retired, not unioned
+warning: You appear to have cloned an empty repository.
+  ok   every row carries a `home` naming where the seat was born
+warning: You appear to have cloned an empty repository.
+  ok   a transformed file is NOT reported as a shortfall just because its bytes differ from the index
+warning: You appear to have cloned an empty repository.
+  ok   a transformed file whose POSTCONDITION fails is a shortfall, named by path
+  ok   the checker REFUSES a rule carrying a `precondition` — the guard, not just today's clean manifest
+warning: You appear to have cloned an empty repository.
+  ok   the postcondition catches a destination roster that WILL NOT PARSE — read_kept() reads that as zero panes
+warning: You appear to have cloned an empty repository.
+  ok   the postcondition catches a destination roster whose ids are not the arriving set
+warning: You appear to have cloned an empty repository.
+  ok   a transform that REFUSES stops the install, says so, and writes no roster
+(node:11784) Warning: Accessing non-existent property 'stateDir' of module exports inside circular dependency
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   L065: nothing declared -> stateDir() REFUSES and names state_dir, never a guessed drive path
+(node:30212) Warning: Accessing non-existent property 'stateDir' of module exports inside circular dependency
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15160) Warning: Accessing non-existent property 'stateDir' of module exports inside circular dependency
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   L065: ~/.consonance.json state_dir resolves, and CONSONANCE_STATE wins over it
+(node:27036) Warning: Accessing non-existent property 'stateDir' of module exports inside circular dependency
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   L065: an ordinary install reconciles with NO state dir declared — only a transformed path needs one
+warning: You appear to have cloned an empty repository.
+  ok   L070: a LONGER local ledger and a shorter incoming one — REFUSED, local rows intact, the rows named
+warning: You appear to have cloned an empty repository.
+  ok   L070: the refused ledger is recorded — installed:false, and the refused file named in the completion record
+warning: You appear to have cloned an empty repository.
+  ok   L070: an incoming ledger that EXTENDS the local one row for row is installed
+warning: You appear to have cloned an empty repository.
+  ok   L070: DIVERGED ledgers — each side has a row the other lacks — REFUSED, local intact, the local-only row named
+warning: You appear to have cloned an empty repository.
+  ok   L070: a byte-prefix that is NOT a row prefix (a torn last row) is diverged, not a fast-forward
+warning: You appear to have cloned an empty repository.
+  ok   L070 rebuild: one refused ledger refuses the WHOLE install — no other file of the set is written
+warning: You appear to have cloned an empty repository.
+  ok   L070 rebuild: a refused install makes no attic backup — nothing was displaced because nothing was written
+warning: You appear to have cloned an empty repository.
+  ok   L070 rebuild: the refusal SAYS nothing was written — the text the launch relays is true
+warning: You appear to have cloned an empty repository.
+  ok   L070 rebuild: a DIVERGED ledger refuses the whole install too
+warning: You appear to have cloned an empty repository.
+  ok   L070 rebuild: a prefix-extension installs the WHOLE set, ledger included
+  ok   L070 rebuild: a ledger that GROWS between the scan and its write is refused, never overwritten
+warning: You appear to have cloned an empty repository.
+  ok   L070: no local ledger at all — the incoming one is installed (control)
+warning: You appear to have cloned an empty repository.
+  ok   L070: an identical local ledger is skipped, not refused (control)
+warning: You appear to have cloned an empty repository.
+  ok   L070: an unknown install mode REFUSES the file rather than falling back to replacement
+warning: You appear to have cloned an empty repository.
+  ok   L070: a file with NO install mode is still replaced as before (the change is scoped to what declares it)
+  ok   L070: the SHIPPED manifest declares lap.jsonl and board.jsonl as fast-forward installs
+warning: You appear to have cloned an empty repository.
+  ok   L074: precompact.jsonl — a LONGER local copy is refused and kept, never replaced
+warning: You appear to have cloned an empty repository.
+  ok   L074: sessionstart-state.jsonl — a LONGER local copy is refused and kept, never replaced
+warning: You appear to have cloned an empty repository.
+  ok   L074: sourced_ledger.jsonl — a LONGER local copy is refused and kept, never replaced
+warning: You appear to have cloned an empty repository.
+  ok   L074: carrier-drift.jsonl — a LONGER local copy is refused and kept, never replaced
+warning: You appear to have cloned an empty repository.
+  ok   L074: ferry.jsonl — a LONGER local copy is refused and kept, never replaced
+warning: You appear to have cloned an empty repository.
+  ok   L074: read_ledger.jsonl — a LONGER local copy is refused and kept, never replaced
+warning: You appear to have cloned an empty repository.
+  ok   L074: return_ledger.jsonl — a LONGER local copy is refused and kept, never replaced
+warning: You appear to have cloned an empty repository.
+  ok   L074: vantage_findings.jsonl — a LONGER local copy is refused and kept, never replaced
+warning: You appear to have cloned an empty repository.
+  ok   L074: resonance/atoms.jsonl — a LONGER local copy is refused and kept, never replaced
+warning: You appear to have cloned an empty repository.
+  ok   L074: dispatch-gate.jsonl (NOT marked — its quarantine rewrites it) is REPLACED on install as before, never refused
+  ok   D114 the switch: ONLY the exact value `on` turns it on — unset, unknown and unparseable are today's behaviour
+  ok   D114 PHASE 2(a) is a COUNT, not a SET: a duplicate the arriving copy holds twice and this machine holds once FAILS
+  ok   D114 PHASE 2(a) passes when this machine holds at least as many of every row
+  ok   D114 PHASE 2(b): a keyless line the arriving copy holds and this machine does not REFUSES, naming the line
+  ok   D114 PHASE 2(b): a keyless line this machine ALREADY holds is not a refusal (invalidNotInLive is what matters)
+  ok   D114 §7.3: ANY row with no parseable time refuses the file — a threshold against a measured zero is a guess
+  ok   D114 §4: a `started` receipt with no `finished` refuses the whole install and names the backup
+  ok   D114 countsByKey counts ROWS per key, so two identical rows are two
+warning: You appear to have cloned an empty repository.
+  ok   D114 END TO END: with the switch ON a diverged ledger is MERGED, the install proceeds, and nothing is replaced
+warning: You appear to have cloned an empty repository.
+  ok   D114 END TO END: the same case with the switch OFF refuses exactly as today, and writes nothing
+warning: You appear to have cloned an empty repository.
+  ok   D114 END TO END: the receipt is written, started before finished, with its units in the field names
+warning: You appear to have cloned an empty repository.
+  ok   D114 END TO END: PHASE 2 fails on an arriving duplicate, so the install is REFUSED and says what was merged
+warning: You appear to have cloned an empty repository.
+  ok   D114 END TO END: a dangling `started` receipt refuses the install before anything is read
+  ok   D114 an UNVERIFIED union is never merged, whatever PHASE 2 says (it survived its first mutant run untested)
+  ok   L091 every write appends a trip row: two launches leave two trips, oldest first, and the top level is the latest
+  ok   L091 the top level keeps every field the launcher reads, with the same values a single write gives
+  ok   L091 a previous record written before trips existed becomes the first trip, not a lost launch
+  ok   L091 an unreadable previous file is not silently erased: the record says the trips before it are not on record
+warning: You appear to have cloned an empty repository.
+  ok   D133 gate: a push is REFUSED when the state copy holds a row this machine lacks, naming the file and the count
+warning: You appear to have cloned an empty repository.
+  ok   D133 gate: a push is ALLOWED when this machine holds every row the state copy holds (local ⊇ state)
+warning: You appear to have cloned an empty repository.
+  ok   D133 gate: a state copy that does not exist yet holds nothing, so a first push of the file is allowed
+warning: You appear to have cloned an empty repository.
+  ok   D133 gate: counted as a MULTISET — a row held twice in the state copy and once here is one row short
+warning: You appear to have cloned an empty repository.
+  ok   D133 gate: the DRY RUN refuses too, and writes nothing — it cannot call a push fine that the real one refuses
+warning: You appear to have cloned an empty repository.
+  ok   D133 gate: only fast-forward (append-only) files are gated — a file without an install mode is copied as before
+  ok   D133 stateOnlyLines: complete lines only — a partial last line here does not cover a whole row there
+  ok   D133 stateOnlyLines: a last row with no newline yet is a writer mid-line, and does not cover the same complete row there
+  ok   D133 syncRelation: IN_SYNC only when this machine authored the head
+  ok   D133 syncRelation: BEHIND when another machine authored the head — the case the old line called "in sync"
+  ok   D133 syncRelation: BEHIND when this machine never pushed; NONE when nobody has
+  ok   D133 syncRelation: DIVERGED outranks the heads when rows were compared and the state copy holds rows this machine lacks
+  ok   D133 syncRelation: short and long hashes of one commit are the same commit
+warning: You appear to have cloned an empty repository.
+  ok   D133 --status tells BEHIND, DIVERGED and IN_SYNC apart, and records the relation in the status file
+warning: You appear to have cloned an empty repository.
+  ok   D133 the pull line no longer says "in sync" for a machine that is behind
+warning: You appear to have cloned an empty repository.
+  ok   D183: a data dir holding a Leave's stick-leave.result.json is not REFUSED_UNPLACED under the shipped manifest
+warning: You appear to have cloned an empty repository.
+  ok   D183: beside the ruled Leave file, a path nobody ruled is still REFUSED_UNPLACED, and only that path is named
+  ok   D183: the shipped manifest rules stick-leave.result.json STAYS — local bookkeeping, never pushed
+
+state-sync.test.js: 140 passed, 0 failed
+✔ consonance\tools\state-sync.test.js (71430.8382ms)
+✔ ONE SEAT ONE DAY: two responses are one seat-day with the four fields summed (60.0254ms)
+✔ TWO DAYS: responses either side of LOCAL midnight land on two days (53.1798ms)
+✔ DEDUP: one response written as three rows is counted ONCE, each field at its maximum (mid-stream row first) (54.1667ms)
+✔ DEDUP ACROSS FILES: a response copied into a resumed session and an .orphaned file is counted once (59.8677ms)
+✔ DEDUP KEY is the message id: a row with no requestId is still counted, and still once (52.2197ms)
+✔ an .orphaned file holding a response found nowhere else IS counted (54.5934ms)
+✔ a SUBAGENT transcript is counted, under the seat whose session spawned it (51.859ms)
+✔ <synthetic> rows are not API calls and are skipped; cost-state totals are never added (52.7835ms)
+✔ SEATS: fixed seats by name, a sibling by its letter, a retired sibling by its session file, other work as itself (63.3334ms)
+✔ KEEP-WARM: the reply to the ping is keep-warm; a tool_result does not end it; the next real prompt does (51.9602ms)
+✔ WEEK WINDOW ends at the NEXT reset: Wed 04:00 Regina, reset fri@04:00 → Fri 18 10:00Z to Fri 25 10:00Z (11.2608ms)
+✔ WEEK WINDOW at the exact reset instant starts the NEW week (1.2582ms)
+✔ WEEK BOUNDARY: one millisecond before the week is out, the first millisecond of it is in (54.9158ms)
+✔ --week without a reset is refused, loudly (48.4994ms)
+✔ a malformed --reset is refused (48.3402ms)
+✔ the reset can come from ~/.consonance.json usage.reset (54.5875ms)
+✔ LIMIT NOT SET: the report says "limit: not set" and prints no percentage of a limit (60.779ms)
+✔ LIMIT SET with what it counts: the percentage is of that measure (60.6052ms)
+✔ LIMIT SET but not what it counts: no percentage, and the report says what is missing (54.5872ms)
+✔ LIMIT from ~/.consonance.json, and the flag wins over it (101.6313ms)
+✔ LIMIT without --week is not compared (it is a weekly limit) (54.3625ms)
+✔ a limit that is not a positive whole number is refused (231.4238ms)
+✔ an unknown --limit-counts is refused (56.1291ms)
+✔ THE BLIND SPOT is printed in every report, with the no-persistence sites and Jev named (58.9856ms)
+✔ an empty projects dir still reports, and says there is nothing in the window (54.6127ms)
+✔ a seat name longer than the column does not run into the day column (63.413ms)
+✔ THE BLIND SPOT says what the machine boundary really is: conversations carried in before the USB mode was removed are in, other work is not (56.8234ms)
+ℹ tests 260
+ℹ suites 0
+ℹ pass 260
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160396.3751
+rc=0
