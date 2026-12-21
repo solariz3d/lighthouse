@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: RED: every packet form of a recursive delete of a tree holding a junction is refused, naming the junction and where it points
+ok 1 - RED: every packet form of a recursive delete of a tree holding a junction is refused, naming the junction and where it points
+  ---
+  duration_ms: 257.0375
+  type: 'test'
+  ...
+# Subtest: RED: a relative target is read from the cwd, and from `git -C <dir>`; a wildcard is checked at its parent
+ok 2 - RED: a relative target is read from the cwd, and from `git -C <dir>`; a wildcard is checked at its parent
+  ---
+  duration_ms: 101.792
+  type: 'test'
+  ...
+# Subtest: RED: the Bash tool's MSYS paths are read as Git Bash means them: /c/Users/... and /tmp/... (the push gate's live failure, 2026-10-06)
+ok 3 - RED: the Bash tool's MSYS paths are read as Git Bash means them: /c/Users/... and /tmp/... (the push gate's live failure, 2026-10-06)
+  ---
+  duration_ms: 92.074
+  type: 'test'
+  ...
+# Subtest: RED: an environment variable in the target is expanded ($env:NAME, ${NAME}, $NAME) (found live: "$env:TEMP\\x" was read as a literal path)
+ok 4 - RED: an environment variable in the target is expanded ($env:NAME, ${NAME}, $NAME) (found live: "$env:TEMP\\x" was read as a literal path)
+  ---
+  duration_ms: 39.9528
+  type: 'test'
+  ...
+# Subtest: RED (A F1): a relative target after `cd <dir> &&` is read against the cd, not the session cwd
+ok 5 - RED (A F1): a relative target after `cd <dir> &&` is read against the cd, not the session cwd
+  ---
+  duration_ms: 102.7152
+  type: 'test'
+  ...
+# Subtest: pass (A F2): a wildcard checks the entries it MATCHES, not the whole folder
+ok 6 - pass (A F2): a wildcard checks the entries it MATCHES, not the whole folder
+  ---
+  duration_ms: 105.564
+  type: 'test'
+  ...
+# Subtest: pass (A F3): a heredoc BODY is text being written, not a command
+ok 7 - pass (A F3): a heredoc BODY is text being written, not a command
+  ---
+  duration_ms: 86.8958
+  type: 'test'
+  ...
+# Subtest: RED: the target itself being a junction is refused (a recursive delete of the link can empty what it points to)
+ok 8 - RED: the target itself being a junction is refused (a recursive delete of the link can empty what it points to)
+  ---
+  duration_ms: 36.4631
+  type: 'test'
+  ...
+# Subtest: pass: the same deletes of a tree with no junction are allowed, silently
+ok 9 - pass: the same deletes of a tree with no junction are allowed, silently
+  ---
+  duration_ms: 101.5995
+  type: 'test'
+  ...
+# Subtest: pass: removing the LINK itself without recursing is what the reason asks for, and is allowed
+ok 10 - pass: removing the LINK itself without recursing is what the reason asks for, and is allowed
+  ---
+  duration_ms: 76.0937
+  type: 'test'
+  ...
+# Subtest: fails OPEN: a missing target, a malformed payload, another tool, a non-delete command: allowed with no output
+ok 11 - fails OPEN: a missing target, a malformed payload, another tool, a non-delete command: allowed with no output
+  ---
+  duration_ms: 131.8414
+  type: 'test'
+  ...
+# Subtest: the parser: recursive deletes are found, non-recursive ones are not
+ok 12 - the parser: recursive deletes are found, non-recursive ones are not
+  ---
+  duration_ms: 1.2807
+  type: 'test'
+  ...
+# Subtest: cygpath is looked for on PATH, then under this machine's own Program Files folders, never a drive letter written into the hook
+ok 13 - cygpath is looked for on PATH, then under this machine's own Program Files folders, never a drive letter written into the hook
+  ---
+  duration_ms: 0.1867
+  type: 'test'
+  ...
+# Subtest: APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, a delete through a junction is still refused and recorded under USERPROFILE/.consonance
+ok 14 - APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, a delete through a junction is still refused and recorded under USERPROFILE/.consonance
+  ---
+  duration_ms: 43.2366
+  type: 'test'
+  ...
+# Subtest: RED (L363): a recursive delete of a HELD folder is refused, in every packet form, naming the reason and the LAP.json
+ok 15 - RED (L363): a recursive delete of a HELD folder is refused, in every packet form, naming the reason and the LAP.json
+  ---
+  duration_ms: 107.6939
+  type: 'test'
+  ...
+# Subtest: RED (L363): a held PARENT refuses the delete of a folder inside it
+ok 16 - RED (L363): a held PARENT refuses the delete of a folder inside it
+  ---
+  duration_ms: 36.7387
+  type: 'test'
+  ...
+# Subtest: RED (L363): a NESTED hold refuses the delete of the folder holding it
+ok 17 - RED (L363): a NESTED hold refuses the delete of the folder holding it
+  ---
+  duration_ms: 38.6689
+  type: 'test'
+  ...
+# Subtest: RED (L363): a LAP.json that is not valid fails CLOSED: the delete is refused and says the file is not valid
+ok 18 - RED (L363): a LAP.json that is not valid fails CLOSED: the delete is refused and says the file is not valid
+  ---
+  duration_ms: 36.8967
+  type: 'test'
+  ...
+# Subtest: pass (L363): a lap with no hold, and a held folder's unheld SIBLING, are deleted as before (allowed, no output); the refusal is recorded
+ok 19 - pass (L363): a lap with no hold, and a held folder's unheld SIBLING, are deleted as before (allowed, no output); the refusal is recorded
+  ---
+  duration_ms: 104.2568
+  type: 'test'
+  ...
+# Subtest: pass (L369): a worktree holding picture data named lap.json (not a LAP.json) is removed as before; a real bad LAP.json beside it still refuses
+ok 20 - pass (L369): a worktree holding picture data named lap.json (not a LAP.json) is removed as before; a real bad LAP.json beside it still refuses
+  ---
+  duration_ms: 104.8405
+  type: 'test'
+  ...
+# Subtest: L363: a hold walk past its limit is UNFINISHED, allowed and recorded as such, as G2's own walk is (the gate fails open on its own limits)
+ok 21 - L363: a hold walk past its limit is UNFINISHED, allowed and recorded as such, as G2's own walk is (the gate fails open on its own limits)
+  ---
+  duration_ms: 5.0024
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1697.9347

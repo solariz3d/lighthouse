@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: a 5,000-line cargo log keeps its one error[E0308] line, its context and the summary, and is far shorter
+ok 1 - a 5,000-line cargo log keeps its one error[E0308] line, its context and the summary, and is far shorter
+  ---
+  duration_ms: 50.0251
+  type: 'test'
+  ...
+# Subtest: the first line names the full log under the scratch root, and that file holds the whole output
+ok 2 - the first line names the full log under the scratch root, and that file holds the whole output
+  ---
+  duration_ms: 36.7979
+  type: 'test'
+  ...
+# Subtest: a passing run keeps every test result line, the head and the tail
+ok 3 - a passing run keeps every test result line, the head and the tail
+  ---
+  duration_ms: 39.3962
+  type: 'test'
+  ...
+# Subtest: short output is untouched: no output from the hook at all
+ok 4 - short output is untouched: no output from the hook at all
+  ---
+  duration_ms: 27.8309
+  type: 'test'
+  ...
+# Subtest: a seat that is not a lettered committee pane is untouched (MAIN, the librarian, the Third Place, Harmonia, no pane, an unknown pane)
+ok 5 - a seat that is not a lettered committee pane is untouched (MAIN, the librarian, the Third Place, Harmonia, no pane, an unknown pane)
+  ---
+  duration_ms: 292.0779
+  type: 'test'
+  ...
+# Subtest: a command that is not a build or test runner is untouched (a file read, a grep that mentions cargo)
+ok 6 - a command that is not a build or test runner is untouched (a file read, a grep that mentions cargo)
+  ---
+  duration_ms: 105.75
+  type: 'test'
+  ...
+# Subtest: the runners it does trim, at the start of a command or after a separator
+ok 7 - the runners it does trim, at the start of a command or after a separator
+  ---
+  duration_ms: 257.3666
+  type: 'test'
+  ...
+# Subtest: a pane reading its own full log through the shell gets it whole
+ok 8 - a pane reading its own full log through the shell gets it whole
+  ---
+  duration_ms: 65.7788
+  type: 'test'
+  ...
+# Subtest: every failure word keeps its line: panicked, FAILED, an indented not ok, assertion diffs, linker and PowerShell errors
+ok 9 - every failure word keeps its line: panicked, FAILED, an indented not ok, assertion diffs, linker and PowerShell errors
+  ---
+  duration_ms: 52.0895
+  type: 'test'
+  ...
+# Subtest: a PowerShell error record keeps its message line, four lines above its CategoryInfo, which carries no failure word of its own
+ok 10 - a PowerShell error record keeps its message line, four lines above its CategoryInfo, which carries no failure word of its own
+  ---
+  duration_ms: 39.1992
+  type: 'test'
+  ...
+# Subtest: every summary line is kept wherever it falls: libtest, node --test spec and TAP, N passed
+ok 11 - every summary line is kept wherever it falls: libtest, node --test spec and TAP, N passed
+  ---
+  duration_ms: 43.4881
+  type: 'test'
+  ...
+# Subtest: a coloured node --test run with failures, its exit masked, shows the pane every failure and the fail count
+ok 12 - a coloured node --test run with failures, its exit masked, shows the pane every failure and the fail count
+  ---
+  duration_ms: 146.8096
+  type: 'test'
+  ...
+# Subtest: failure and summary lines are matched on the text a terminal shows: colour, cursor moves and OSC sequences removed
+ok 13 - failure and summary lines are matched on the text a terminal shows: colour, cursor moves and OSC sequences removed
+  ---
+  duration_ms: 54.1251
+  type: 'test'
+  ...
+# Subtest: a line a carriage return overwrote is matched on each of its segments, and a CRLF line on its text
+ok 14 - a line a carriage return overwrote is matched on each of its segments, and a CRLF line on its text
+  ---
+  duration_ms: 46.0683
+  type: 'test'
+  ...
+# Subtest: a run that reports a failure count above zero is left whole, even when its failure lines match no pattern
+ok 15 - a run that reports a failure count above zero is left whole, even when its failure lines match no pattern
+  ---
+  duration_ms: 206.7884
+  type: 'test'
+  ...
+# Subtest: the first line does not claim every failure was kept: it says what the patterns kept and that the rest is in the full log
+ok 16 - the first line does not claim every failure was kept: it says what the patterns kept and that the rest is in the full log
+  ---
+  duration_ms: 39.1384
+  type: 'test'
+  ...
+# Subtest: a test name that only contains a failure word as part of a name is not kept for it
+ok 17 - a test name that only contains a failure word as part of a name is not kept for it
+  ---
+  duration_ms: 42.4454
+  type: 'test'
+  ...
+# Subtest: long stderr is trimmed by the same rule and keeps its failure line
+ok 18 - long stderr is trimmed by the same rule and keeps its failure line
+  ---
+  duration_ms: 40.5948
+  type: 'test'
+  ...
+# Subtest: a non-zero exit read as success keeps its exit meaning, its other fields and its tail, with no failure word in it
+ok 19 - a non-zero exit read as success keeps its exit meaning, its other fields and its tail, with no failure word in it
+  ---
+  duration_ms: 36.9793
+  type: 'test'
+  ...
+# Subtest: a failed call (PostToolUseFailure), an interrupted run, an image and a background start are untouched
+ok 20 - a failed call (PostToolUseFailure), an interrupted run, an image and a background start are untouched
+  ---
+  duration_ms: 103.5213
+  type: 'test'
+  ...
+# Subtest: a tool response that is not the shell shape is passed through (a string, no stdout, another tool)
+ok 21 - a tool response that is not the shell shape is passed through (a string, no stdout, another tool)
+  ---
+  duration_ms: 137.7122
+  type: 'test'
+  ...
+# Subtest: bad JSON in passes the call through untouched, exit 0
+ok 22 - bad JSON in passes the call through untouched, exit 0
+  ---
+  duration_ms: 100.0735
+  type: 'test'
+  ...
+# Subtest: a hook error leaves the output whole and says so on stderr: the log cannot be written
+ok 23 - a hook error leaves the output whole and says so on stderr: the log cannot be written
+  ---
+  duration_ms: 34.34
+  type: 'test'
+  ...
+# Subtest: each trim is recorded with its sizes before and after, for the measure
+ok 24 - each trim is recorded with its sizes before and after, for the measure
+  ---
+  duration_ms: 38.8111
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2087.8668
