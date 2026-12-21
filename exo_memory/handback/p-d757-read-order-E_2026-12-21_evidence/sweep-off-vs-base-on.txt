@@ -1,0 +1,31 @@
+     "consonance/private/note.txt"                base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "CONSONANCE/PRIVATE/note.txt"                base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "consonance\\private\\note.txt"              base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "consonance/private./note.txt"               base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "consonance/private /note.txt"               base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "consonance%2fprivate/note.txt"              base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "consonance%5Cprivate/note.txt"              base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "ok/../consonance/private/note.txt"          base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "consonance/./private/note.txt"              base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "consonance//private/note.txt"               base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "consonance/private:$DATA/note.txt"          base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "consonance/private/note.txt::$DATA"         base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "<tmp>\\consonance\\private\\note.txt"       base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "C:/Users/nname/AppData/Local/Temp/e-d757-sweep-szkg3e/consonance/private/note.txt" base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "private/third_place/t.txt"                  base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "door/note.txt"                              base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "cdoor/private/note.txt"                     base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "pdoor/third_place/t.txt"                    base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+NEW  "door"                                       base-on REFUSED-other  head-off PRIVATE        head-on PRIVATE
+     "door/missing.md"                            base-on REFUSED-other  head-off OFF            head-on REFUSED-other
+     "consonance/private/missing.md"              base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "consonance/private"                         base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "ok/plain.txt"                               base-on REFUSED-other  head-off OFF            head-on REFUSED-other
+     "ok/privateer.txt"                           base-on REFUSED-other  head-off OFF            head-on REFUSED-other
+     "consonance/privatex/n.txt"                  base-on PRIVATE        head-off PRIVATE        head-on PRIVATE
+     "ok/missing.md"                              base-on REFUSED-other  head-off OFF            head-on REFUSED-other
+     "ok"                                         base-on REFUSED-other  head-off OFF            head-on REFUSED-other
+     "\u0000bad"                                  base-on REFUSED-other  head-off OFF            head-on REFUSED-other
+     " "                                          base-on REFUSED-other  head-off OFF            head-on REFUSED-other
+     ""                                           base-on REFUSED-other  head-off OFF            head-on REFUSED-other
+forms 30, private at base-on but not at head-off: 0

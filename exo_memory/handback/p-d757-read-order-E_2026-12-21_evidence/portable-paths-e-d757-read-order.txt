@@ -1,0 +1,15 @@
+heavy-run: waiting on fbf98f8e pid 22872 (P D757 cargo test intake/core/brief modules (branch), since 2026-12-21T19:12:22.489Z) and 6fe15f0a pid 12216 (A d757: cargo test --bin consonance (find pinned bodies), since 2026-12-21T19:15:56.182Z) — all 2 slots are held
+heavy-run: waiting on fbf98f8e pid 22872 (P D757 cargo test intake/core/brief modules (branch), since 2026-12-21T19:12:22.489Z) and 6fe15f0a pid 12216 (A d757: cargo test --bin consonance (find pinned bodies), since 2026-12-21T19:15:56.182Z) — all 2 slots are held
+heavy-run: waiting on fbf98f8e pid 22872 (P D757 cargo test intake/core/brief modules (branch), since 2026-12-21T19:12:22.489Z) and 6fe15f0a pid 12216 (A d757: cargo test --bin consonance (find pinned bodies), since 2026-12-21T19:15:56.182Z) — all 2 slots are held
+heavy-run: waiting on fbf98f8e pid 22872 (P D757 cargo test intake/core/brief modules (branch), since 2026-12-21T19:12:22.489Z) and 6fe15f0a pid 12216 (A d757: cargo test --bin consonance (find pinned bodies), since 2026-12-21T19:15:56.182Z) — all 2 slots are held
+heavy-run: waiting on fbf98f8e pid 22872 (P D757 cargo test intake/core/brief modules (branch), since 2026-12-21T19:12:22.489Z) and 6fe15f0a pid 12216 (A d757: cargo test --bin consonance (find pinned bodies), since 2026-12-21T19:15:56.182Z) — all 2 slots are held
+heavy-run: waiting on fbf98f8e pid 22872 (P D757 cargo test intake/core/brief modules (branch), since 2026-12-21T19:12:22.489Z) and 6fe15f0a pid 12216 (A d757: cargo test --bin consonance (find pinned bodies), since 2026-12-21T19:15:56.182Z) — all 2 slots are held
+heavy-run: waiting on fbf98f8e pid 22872 (P D757 cargo test intake/core/brief modules (branch), since 2026-12-21T19:12:22.489Z) and 6fe15f0a pid 12216 (A d757: cargo test --bin consonance (find pinned bodies), since 2026-12-21T19:15:56.182Z) — all 2 slots are held
+heavy-run: waiting on fbf98f8e pid 22872 (P D757 cargo test intake/core/brief modules (branch), since 2026-12-21T19:12:22.489Z) and 6fe15f0a pid 12216 (A d757: cargo test --bin consonance (find pinned bodies), since 2026-12-21T19:15:56.182Z) — all 2 slots are held
+heavy-run: waiting on fbf98f8e pid 22872 (P D757 cargo test intake/core/brief modules (branch), since 2026-12-21T19:12:22.489Z) and 6fe15f0a pid 12216 (A d757: cargo test --bin consonance (find pinned bodies), since 2026-12-21T19:15:56.182Z) — all 2 slots are held
+heavy-run: waiting on fbf98f8e pid 22872 (P D757 cargo test intake/core/brief modules (branch), since 2026-12-21T19:12:22.489Z) and 6fe15f0a pid 12216 (A d757: cargo test --bin consonance (find pinned bodies), since 2026-12-21T19:15:56.182Z) — all 2 slots are held
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+portable-paths: green — 605 files in scope, 653 known sites, 0 new
+  universe: 468 code (git ls-files under SCOPE_IN, .js/.rs/.ps1/.py)
+          + 137 shipped prose from 16 bundle.resources entr(ies) in consonance/src-tauri/tauri.conf.json, globs expanded · 0 skipped
+  46 baselined site(s) still need fixing (FATAL/DISGUISED/REVIEW) — exempted, NOT fixed. Run --fatal to see them.
