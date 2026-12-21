@@ -1,0 +1,14 @@
+sheet_0.0mm: built; measure.py tile_a-tile_b min_gap_m 0
+sheet_5.0mm: built; measure.py tile_a-tile_b min_gap_m 0.005
+sheet_50.0mm: built; measure.py tile_a-tile_b min_gap_m 0.05
+sheet_1.5mm: built; measure.py tile_a-tile_b min_gap_m 0.0015
+sheet_2.5mm: built; measure.py tile_a-tile_b min_gap_m 0.0025
+step_5.0mm: built; measure.py tile_a-tile_b min_gap_m 0.005
+step_50.0mm: built; measure.py tile_a-tile_b min_gap_m 0.05
+line_0.0mm: built; measure.py tile_a-tile_b min_gap_m 0
+line_50.0mm: built; measure.py tile_a-tile_b min_gap_m 0.05
+box_0.0mm: built; measure.py tile_a-tile_b min_gap_m 0
+box_5.0mm: built; measure.py tile_a-tile_b min_gap_m 0.005
+box_50.0mm: built; measure.py tile_a-tile_b min_gap_m 0.05
+done [33m12[39m
+exit=0

@@ -1,0 +1,151 @@
+{
+ "ok": false,
+ "seamB": [
+  [
+   "helix outside edge / well wall",
+   1000,
+   12.4022,
+   false
+  ],
+  [
+   "helix inside edge / core",
+   1201,
+   19.6285,
+   false
+  ],
+  [
+   "helix start row / cross wall",
+   9,
+   0.0002,
+   true
+  ],
+  [
+   "helix end row / cross wall",
+   8,
+   0.0221,
+   true
+  ],
+  [
+   "P1 mouth: landing / deck",
+   50,
+   5.0005,
+   false
+  ],
+  [
+   "P1 deck's hole / well wall",
+   617,
+   5.0016,
+   false
+  ],
+  [
+   "P1 deck's edge / parapet",
+   208,
+   0.0076,
+   true
+  ],
+  [
+   "P2 mouth: landing / deck",
+   51,
+   5.0005,
+   false
+  ],
+  [
+   "P2 deck's hole / well wall",
+   617,
+   5.0016,
+   false
+  ],
+  [
+   "P2 deck's edge / parapet",
+   212,
+   0.0076,
+   true
+  ],
+  [
+   "L3 mouth: landing / deck",
+   50,
+   5.0005,
+   false
+  ],
+  [
+   "L3 deck's hole / well wall",
+   617,
+   5.0016,
+   false
+  ],
+  [
+   "L3 deck's edge / parapet",
+   212,
+   0.0076,
+   true
+  ],
+  [
+   "ROOF mouth: landing / deck",
+   50,
+   5.0005,
+   false
+  ],
+  [
+   "ROOF deck's hole / well wall",
+   617,
+   5.0016,
+   false
+  ],
+  [
+   "ROOF deck's edge / parapet",
+   212,
+   0.0076,
+   true
+  ],
+  [
+   "P1 deck / pit road first row",
+   9,
+   0,
+   true
+  ],
+  [
+   "pit road sides / pit walls",
+   22,
+   0,
+   true
+  ],
+  [
+   "pit road end row / end wall",
+   9,
+   0,
+   true
+  ],
+  [
+   "ring road inside edge / L3 inner deck",
+   547,
+   0,
+   true
+  ],
+  [
+   "ring road outside edge / L3 outer deck",
+   547,
+   0,
+   true
+  ]
+ ],
+ "failures": [
+  "Must 15: the way is broken: {\"baysReachingThePitRoadEnd\":0,\"bays\":14,\"roofReaches\":false,\"p2Reaches\":false}",
+  "seam-a: A's rule finds 5 gap/frame finding(s): 1ROAD_deck_L3_in has an open edge with no road and no wall on it, at x 16.87, y 15.70, z 0.07; 1ROAD_deck_P1 has an open edge with no road and no wall on it, at x 16.87, y 0.00, z 0.07; 1ROAD_deck_P2 has an open edge with no road and no wall on it, at x 16.87, y 7.85, z 0.07"
+ ],
+ "files": {
+  "drive.glb": {
+   "bytes": 963476,
+   "sha256": "346968ad285cee0c7c7292a4cb05780cd9b5afa2ae92ce271cd8e858e73b3a65"
+  },
+  "hub.blend": {
+   "bytes": 1787517,
+   "sha256": "744e0a48c581a629d3b9af941efc6c02a03124e4b8bcb8e28c614b506496cc8b"
+  },
+  "hub.glb": {
+   "bytes": 4087960,
+   "sha256": "0c008d5e1a0d7f173dd1ed3c27e2ba6f8bbd9c580bc427b975ae98e6cab9d14d"
+  }
+ },
+ "objects": 39
+}
+exit 1

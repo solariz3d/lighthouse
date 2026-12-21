@@ -1,0 +1,21 @@
+ok  slot 0 centre: 7.54e-7 m
+ok  slot 0 long axis (node +z vs hub's): 4.07e-5 deg
+ok  slot 1 centre: 4.76e-7 m
+ok  slot 1 long axis (node +z vs hub's): 9.23e-6 deg
+ok  idle01_u0 position: 1.19e-6 m
+ok  idle01_u0 forward: 4.28e-6 deg
+ok  idle01_u0 roll (right vector's tilt off level; the hub's cameras use lookAt, so level): 0.00e+0 deg
+ok  idle01_u0 yfov: 9.20e-7 deg
+ok  idle05_u0 position: 1.15e-6 m
+ok  idle05_u0 forward: 9.68e-6 deg
+ok  idle05_u0 roll (right vector's tilt off level; the hub's cameras use lookAt, so level): 2.36e-6 deg
+ok  idle05_u0 yfov: 9.20e-7 deg
+ok  idle09_u0 position: 4.22e-7 m
+ok  idle09_u0 forward: 9.65e-6 deg
+ok  idle09_u0 roll (right vector's tilt off level; the hub's cameras use lookAt, so level): 4.27e-6 deg
+ok  idle09_u0 yfov: 9.20e-7 deg
+ok  ground position: 2.64e-6 m
+ok  ground forward: 4.06e-6 deg
+ok  ground roll (right vector's tilt off level; the hub's cameras use lookAt, so level): 2.83e-9 deg
+ok  ground yfov: 9.20e-7 deg
+PASS 20 rows

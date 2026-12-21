@@ -1,0 +1,148 @@
+{
+ "ok": true,
+ "seamB": [
+  [
+   "helix outside edge / well wall",
+   1000,
+   0.1943,
+   true
+  ],
+  [
+   "helix inside edge / core",
+   1201,
+   0.1288,
+   true
+  ],
+  [
+   "helix start row / cross wall",
+   9,
+   0.0002,
+   true
+  ],
+  [
+   "helix end row / cross wall",
+   8,
+   0.0221,
+   true
+  ],
+  [
+   "P1 mouth: landing / deck",
+   50,
+   0,
+   true
+  ],
+  [
+   "P1 deck's hole / well wall",
+   616,
+   0,
+   true
+  ],
+  [
+   "P1 deck's edge / parapet",
+   416,
+   0.0076,
+   true
+  ],
+  [
+   "P2 mouth: landing / deck",
+   51,
+   0,
+   true
+  ],
+  [
+   "P2 deck's hole / well wall",
+   616,
+   0,
+   true
+  ],
+  [
+   "P2 deck's edge / parapet",
+   424,
+   0.0076,
+   true
+  ],
+  [
+   "L3 mouth: landing / deck",
+   50,
+   0,
+   true
+  ],
+  [
+   "L3 deck's hole / well wall",
+   616,
+   0,
+   true
+  ],
+  [
+   "L3 deck's edge / parapet",
+   424,
+   0.0076,
+   true
+  ],
+  [
+   "ROOF mouth: landing / deck",
+   50,
+   0,
+   true
+  ],
+  [
+   "ROOF deck's hole / well wall",
+   616,
+   0,
+   true
+  ],
+  [
+   "ROOF deck's edge / parapet",
+   424,
+   0.0076,
+   true
+  ],
+  [
+   "P1 deck / pit road first row",
+   9,
+   0,
+   true
+  ],
+  [
+   "pit road sides / pit walls",
+   22,
+   0,
+   true
+  ],
+  [
+   "pit road end row / end wall",
+   9,
+   0,
+   true
+  ],
+  [
+   "ring road inside edge / L3 inner deck",
+   547,
+   0,
+   true
+  ],
+  [
+   "ring road outside edge / L3 outer deck",
+   547,
+   0,
+   true
+  ]
+ ],
+ "failures": [],
+ "files": {
+  "drive.glb": {
+   "bytes": 2864396,
+   "sha256": "43be1667f14fe0357ef874286b0b36def6ebea3f264e3a3f35f3b529019bb619"
+  },
+  "hub.blend": {
+   "bytes": 6410593,
+   "sha256": "a5c5178c8d4b1168557aa429ce28285885f37a8c3a1d8e002e7e7d3781a8f228"
+  },
+  "hub.glb": {
+   "bytes": 11932212,
+   "sha256": "4e122f96a0ed1636157f691931ee13f9220c3cb7674252666c8c29ed745193c9"
+  }
+ },
+ "objects": 46
+}
+exit 0

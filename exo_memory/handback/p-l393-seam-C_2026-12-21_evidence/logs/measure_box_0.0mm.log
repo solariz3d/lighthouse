@@ -1,0 +1,7 @@
+00:00.375  blend            | Read blend: "C:\consonance-scratch\c-l393-seam\out\box_0.0mm.blend"
+@@JSON@@{"ok":true,"file":"C:\\consonance-scratch\\c-l393-seam\\out\\box_0.0mm.blend","pairs":[{"a":"1ROAD_tile_a","b":"1ROAD_tile_b","min_gap_m":0.0,"overlap_tris":0},{"a":"1ROAD_tile_a","b":"1WALL_side","min_gap_m":0.0,"overlap_tris":2},{"a":"1ROAD_tile_b","b":"1WALL_side","min_gap_m":0.0,"overlap_tris":2}],"bbox":{"1ROAD_tile_a":{"min":[0.0,0.0,0.0],"max":[4.0,4.0,0.5]},"1ROAD_tile_b":{"min":[4.0,0.0,0.0],"max":[8.0,4.0,0.5]},"1WALL_side":{"min":[0.0,4.0,0.0],"max":[8.0,4.5,3.0]}}}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+--- stderr ---

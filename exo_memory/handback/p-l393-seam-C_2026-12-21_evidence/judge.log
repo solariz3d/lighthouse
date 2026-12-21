@@ -1,0 +1,26 @@
+sheet_0.0mm      file gap 0 m | gap rule GREEN (unguarded 0 of 24 m open edge) | rules fired: names
+sheet_5.0mm      file gap 0.005 m | gap rule RED (unguarded 8 of 31.99 m open edge) | rules fired: gap,names
+    gap: 1ROAD_tile_a has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -0.13
+    gap: 1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.01, y 0.00, z -3.88
+sheet_50.0mm     file gap 0.05 m | gap rule RED (unguarded 8 of 31.9 m open edge) | rules fired: gap,names
+    gap: 1ROAD_tile_a has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -0.13
+    gap: 1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.05, y 0.00, z -3.88
+sheet_1.5mm      file gap 0.0015 m | gap rule GREEN (unguarded 0 of 31.997 m open edge) | rules fired: names
+sheet_2.5mm      file gap 0.0025 m | gap rule RED (unguarded 8 of 31.995 m open edge) | rules fired: gap,names
+    gap: 1ROAD_tile_a has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -0.13
+    gap: 1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -3.88
+step_5.0mm       file gap 0.005 m | gap rule RED (unguarded 8 of 32 m open edge) | rules fired: gap,names
+    gap: 1ROAD_tile_a has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -0.13
+    gap: 1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -3.88
+step_50.0mm      file gap 0.05 m | gap rule RED (unguarded 8 of 32 m open edge) | rules fired: gap,names
+    gap: 1ROAD_tile_a has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -0.13
+    gap: 1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.00, y 0.05, z -3.88
+line_0.0mm       file gap 0 m | gap rule RED (unguarded 16 of 24 m open edge) | rules fired: gap,names
+    gap: 1ROAD_tile_a has an open edge with no road and no wall on it, at x 0.13, y 0.00, z 0.00
+    gap: 1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.13, y 0.00, z 0.00
+line_50.0mm      file gap 0.05 m | gap rule RED (unguarded 23.95 of 31.9 m open edge) | rules fired: gap,names
+    gap: 1ROAD_tile_a has an open edge with no road and no wall on it, at x 0.13, y 0.00, z 0.00
+    gap: 1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.17, y 0.00, z 0.00
+box_0.0mm        file gap 0 m | gap rule GREEN (unguarded 0 of 0 m open edge) | rules fired: frame,names
+box_5.0mm        file gap 0.005 m | gap rule GREEN (unguarded 0 of 0 m open edge) | rules fired: frame,names
+box_50.0mm       file gap 0.05 m | gap rule GREEN (unguarded 0 of 0 m open edge) | rules fired: frame,names

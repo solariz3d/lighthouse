@@ -1,0 +1,18 @@
+Info: Saved as "box_50.0mm.blend"
+INFO Draco is available, use library at C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.shared\bf_intern_meshopt_bridge.dll
+02:51:10 | INFO: Starting glTF 2.0 export
+02:51:10 | INFO: Extracting primitive: 1ROAD_tile_a
+02:51:10 | INFO: Primitives created: 1
+02:51:10 | INFO: Extracting primitive: 1ROAD_tile_b
+02:51:10 | INFO: Primitives created: 1
+02:51:10 | INFO: Extracting primitive: 1WALL_side
+02:51:10 | INFO: Primitives created: 1
+02:51:10 | INFO: Finished glTF 2.0 export in 0.009752750396728516 s
+
+@@JSON@@{"ok":true,"shape":"box","gap_param_m":0.05,"blend":"C:\\consonance-scratch\\c-l393-seam\\out\\box_50.0mm.blend","glb":"C:\\consonance-scratch\\c-l393-seam\\out\\box_50.0mm.glb","objects":["1ROAD_tile_a","1ROAD_tile_b","1WALL_side"]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
+
+--- stderr ---

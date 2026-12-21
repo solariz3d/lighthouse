@@ -1,0 +1,151 @@
+{
+ "ok": false,
+ "seamB": [
+  [
+   "helix outside edge / well wall",
+   1000,
+   17.202,
+   false
+  ],
+  [
+   "helix inside edge / core",
+   1201,
+   23.2049,
+   false
+  ],
+  [
+   "helix start row / cross wall",
+   9,
+   0.0002,
+   true
+  ],
+  [
+   "helix end row / cross wall",
+   8,
+   0.0221,
+   true
+  ],
+  [
+   "P1 mouth: landing / deck",
+   50,
+   0,
+   true
+  ],
+  [
+   "P1 deck's hole / well wall",
+   617,
+   0,
+   true
+  ],
+  [
+   "P1 deck's edge / parapet",
+   208,
+   0.0038,
+   true
+  ],
+  [
+   "P2 mouth: landing / deck",
+   51,
+   0,
+   true
+  ],
+  [
+   "P2 deck's hole / well wall",
+   617,
+   0.0005,
+   true
+  ],
+  [
+   "P2 deck's edge / parapet",
+   212,
+   0.0029,
+   true
+  ],
+  [
+   "L3 mouth: landing / deck",
+   50,
+   0,
+   true
+  ],
+  [
+   "L3 deck's hole / well wall",
+   617,
+   0.001,
+   true
+  ],
+  [
+   "L3 deck's edge / parapet",
+   212,
+   0.0029,
+   true
+  ],
+  [
+   "ROOF mouth: landing / deck",
+   50,
+   0,
+   true
+  ],
+  [
+   "ROOF deck's hole / well wall",
+   617,
+   0,
+   true
+  ],
+  [
+   "ROOF deck's edge / parapet",
+   212,
+   0.0029,
+   true
+  ],
+  [
+   "P1 deck / pit road first row",
+   9,
+   0,
+   true
+  ],
+  [
+   "pit road sides / pit walls",
+   22,
+   0,
+   true
+  ],
+  [
+   "pit road end row / end wall",
+   9,
+   0,
+   true
+  ],
+  [
+   "ring road inside edge / L3 inner deck",
+   547,
+   0,
+   true
+  ],
+  [
+   "ring road outside edge / L3 outer deck",
+   547,
+   0,
+   true
+  ]
+ ],
+ "failures": [
+  "Must 14: 174 column top(s) not inside a head at the same height: P1 (-3.37, 18.06); P1 (-6.32, 31.74); P1 (-10.53, 15.06); P1 (-18.87, 26.29); P1 (-15.81, 9.37)",
+  "seam-a: A's rule finds 1 gap/frame finding(s): 1ROAD_helix cannot be read as a part of a turn about the origin"
+ ],
+ "files": {
+  "drive.glb": {
+   "bytes": 963476,
+   "sha256": "b38a2b1f5332a42381dd36df68215cd6b48a32243fb74e00a9e460391031d201"
+  },
+  "hub.blend": {
+   "bytes": 1750878,
+   "sha256": "add10ab19a99ed280a7108a69abc2493c2a6caa32bb3d71e4d9360c978deb7e9"
+  },
+  "hub.glb": {
+   "bytes": 4101548,
+   "sha256": "5f7c637d53bd104cc828d8b852b4205d5ac4ed6fd8294e2e5f1d972b803226ac"
+  }
+ },
+ "objects": 39
+}
+exit 1

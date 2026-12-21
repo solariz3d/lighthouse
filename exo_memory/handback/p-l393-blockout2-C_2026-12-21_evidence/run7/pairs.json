@@ -1,0 +1,370 @@
+[
+ {
+  "id": "helix outside edge / well wall",
+  "a": "1ROAD_spiral",
+  "b": [
+   "1WALL_well_0",
+   "1WALL_well_1",
+   "1WALL_well_2",
+   "1WALL_well_3"
+  ],
+  "sel": {
+   "r": [
+    16.467421358874574,
+    16.667421358874577
+   ],
+   "not": [
+    {
+     "bearing": [
+      4.042069169097095,
+      4.956918012182554
+     ],
+     "y": [
+      -0.001,
+      0.001
+     ]
+    },
+    {
+     "bearing": [
+      4.042068385198118,
+      4.956917202292166
+     ],
+     "y": [
+      7.848999904632568,
+      7.850999904632569
+     ]
+    },
+    {
+     "bearing": [
+      4.0420676464075544,
+      4.9569164481985855
+     ],
+     "y": [
+      15.698999809265137,
+      15.700999809265136
+     ]
+    },
+    {
+     "bearing": [
+      4.042066862509788,
+      4.956915638307091
+     ],
+     "y": [
+      23.548999237060546,
+      23.550999237060548
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "helix inside edge / core",
+  "a": "1ROAD_spiral",
+  "b": [
+   "1WALL_core_0",
+   "1WALL_core_1",
+   "1WALL_core_2",
+   "1WALL_core_3"
+  ],
+  "sel": {
+   "r": [
+    9.566421358874576,
+    9.766421358874576
+   ]
+  }
+ },
+ {
+  "id": "helix start row / cross wall",
+  "a": "1ROAD_spiral",
+  "b": "1WALL_helix_ends",
+  "sel": {
+   "bearing": [
+    4.956917012218938,
+    4.956919012218938
+   ],
+   "y": [
+    -0.001,
+    0.001
+   ]
+  }
+ },
+ {
+  "id": "helix end row / cross wall",
+  "a": "1ROAD_spiral",
+  "b": "1WALL_helix_ends",
+  "sel": {
+   "bearing": [
+    4.042065195587637,
+    4.042067195587637
+   ],
+   "y": [
+    23.54900000000019,
+    23.551000000000194
+   ]
+  }
+ },
+ {
+  "id": "P1 mouth: landing / deck",
+  "a": "1ROAD_spiral",
+  "b": "1ROAD_deck_P1",
+  "sel": {
+   "r": [
+    16.467421358874574,
+    16.667421358874577
+   ],
+   "bearing": [
+    4.042069169097095,
+    4.956918012182554
+   ],
+   "y": [
+    -0.001,
+    0.001
+   ]
+  }
+ },
+ {
+  "id": "P1 deck's hole / well wall",
+  "a": "1ROAD_deck_P1",
+  "b": [
+   "1WALL_well_0",
+   "1WALL_well_1",
+   "1WALL_well_2",
+   "1WALL_well_3"
+  ],
+  "sel": {
+   "r": [
+    16.767421358874575,
+    16.967421358874578
+   ]
+  }
+ },
+ {
+  "id": "P1 deck's edge / parapet",
+  "a": "1ROAD_deck_P1",
+  "b": "1WALL_parapet_P1",
+  "sel": {
+   "square": [
+    52.78,
+    52.980000000000004
+   ],
+   "not": [
+    {
+     "x": [
+      -14.882634712219238,
+      -7.979634689331054
+     ],
+     "z": [
+      -52.980000000000004,
+      -52.78
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "P2 mouth: landing / deck",
+  "a": "1ROAD_spiral",
+  "b": "1ROAD_deck_P2",
+  "sel": {
+   "r": [
+    16.467421358874574,
+    16.667421358874577
+   ],
+   "bearing": [
+    4.042068385198118,
+    4.956917202292166
+   ],
+   "y": [
+    7.848999904632568,
+    7.850999904632569
+   ]
+  }
+ },
+ {
+  "id": "P2 deck's hole / well wall",
+  "a": "1ROAD_deck_P2",
+  "b": [
+   "1WALL_well_0",
+   "1WALL_well_1",
+   "1WALL_well_2",
+   "1WALL_well_3"
+  ],
+  "sel": {
+   "r": [
+    16.767421358874575,
+    16.967421358874578
+   ]
+  }
+ },
+ {
+  "id": "P2 deck's edge / parapet",
+  "a": "1ROAD_deck_P2",
+  "b": "1WALL_parapet_P2",
+  "sel": {
+   "square": [
+    52.78,
+    52.980000000000004
+   ]
+  }
+ },
+ {
+  "id": "L3 mouth: landing / deck",
+  "a": "1ROAD_spiral",
+  "b": "1ROAD_deck_L3_in",
+  "sel": {
+   "r": [
+    16.467421358874574,
+    16.667421358874577
+   ],
+   "bearing": [
+    4.0420676464075544,
+    4.9569164481985855
+   ],
+   "y": [
+    15.698999809265137,
+    15.700999809265136
+   ]
+  }
+ },
+ {
+  "id": "L3 deck's hole / well wall",
+  "a": "1ROAD_deck_L3_in",
+  "b": [
+   "1WALL_well_0",
+   "1WALL_well_1",
+   "1WALL_well_2",
+   "1WALL_well_3"
+  ],
+  "sel": {
+   "r": [
+    16.767421358874575,
+    16.967421358874578
+   ]
+  }
+ },
+ {
+  "id": "L3 deck's edge / parapet",
+  "a": "1ROAD_deck_L3_out",
+  "b": "1WALL_parapet_L3",
+  "sel": {
+   "square": [
+    52.78,
+    52.980000000000004
+   ]
+  }
+ },
+ {
+  "id": "ROOF mouth: landing / deck",
+  "a": "1ROAD_spiral",
+  "b": "1ROAD_deck_ROOF",
+  "sel": {
+   "r": [
+    16.467421358874574,
+    16.667421358874577
+   ],
+   "bearing": [
+    4.042066862509788,
+    4.956915638307091
+   ],
+   "y": [
+    23.548999237060546,
+    23.550999237060548
+   ]
+  }
+ },
+ {
+  "id": "ROOF deck's hole / well wall",
+  "a": "1ROAD_deck_ROOF",
+  "b": [
+   "1WALL_well_0",
+   "1WALL_well_1",
+   "1WALL_well_2",
+   "1WALL_well_3"
+  ],
+  "sel": {
+   "r": [
+    16.767421358874575,
+    16.967421358874578
+   ]
+  }
+ },
+ {
+  "id": "ROOF deck's edge / parapet",
+  "a": "1ROAD_deck_ROOF",
+  "b": "1WALL_parapet_ROOF",
+  "sel": {
+   "square": [
+    52.78,
+    52.980000000000004
+   ]
+  }
+ },
+ {
+  "id": "P1 deck / pit road first row",
+  "a": "1ROAD_deck_P1",
+  "b": "1ROAD_pitroad",
+  "sel": {
+   "x": [
+    -14.882634712219238,
+    -7.979634689331054
+   ],
+   "z": [
+    -52.980000000000004,
+    -52.78
+   ]
+  }
+ },
+ {
+  "id": "pit road sides / pit walls",
+  "a": "1ROAD_pitroad",
+  "b": [
+   "1WALL_pit",
+   "1WALL_parapet_P1"
+  ],
+  "sel": {
+   "xAny": [
+    [
+     -14.981634712219238,
+     -14.781634712219239
+    ],
+    [
+     -8.080634689331054,
+     -7.880634689331055
+    ]
+   ]
+  }
+ },
+ {
+  "id": "pit road end row / end wall",
+  "a": "1ROAD_pitroad",
+  "b": "1WALL_pit",
+  "sel": {
+   "z": [
+    -92.97999999999999,
+    -92.78
+   ]
+  }
+ },
+ {
+  "id": "ring road inside edge / L3 inner deck",
+  "a": "1ROAD_ringroad",
+  "b": "1ROAD_deck_L3_in",
+  "sel": {
+   "r": [
+    39.78,
+    39.980000000000004
+   ]
+  }
+ },
+ {
+  "id": "ring road outside edge / L3 outer deck",
+  "a": "1ROAD_ringroad",
+  "b": "1ROAD_deck_L3_out",
+  "sel": {
+   "r": [
+    46.681000000000004,
+    46.88100000000001
+   ]
+  }
+ }
+]

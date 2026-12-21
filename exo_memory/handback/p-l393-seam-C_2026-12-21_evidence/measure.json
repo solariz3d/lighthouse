@@ -1,0 +1,758 @@
+[
+ {
+  "id": "sheet_0.0mm",
+  "ok": true,
+  "file": "C:\\consonance-scratch\\c-l393-seam\\out\\sheet_0.0mm.blend",
+  "pairs": [
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1ROAD_tile_b",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_b",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   }
+  ],
+  "bbox": {
+   "1ROAD_tile_a": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     0
+    ]
+   },
+   "1ROAD_tile_b": {
+    "min": [
+     4,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     0
+    ]
+   },
+   "1WALL_rim": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "sheet_5.0mm",
+  "ok": true,
+  "file": "C:\\consonance-scratch\\c-l393-seam\\out\\sheet_5.0mm.blend",
+  "pairs": [
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1ROAD_tile_b",
+    "min_gap_m": 0.005,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_b",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   }
+  ],
+  "bbox": {
+   "1ROAD_tile_a": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     0
+    ]
+   },
+   "1ROAD_tile_b": {
+    "min": [
+     4.005,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     0
+    ]
+   },
+   "1WALL_rim": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "sheet_50.0mm",
+  "ok": true,
+  "file": "C:\\consonance-scratch\\c-l393-seam\\out\\sheet_50.0mm.blend",
+  "pairs": [
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1ROAD_tile_b",
+    "min_gap_m": 0.05,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_b",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   }
+  ],
+  "bbox": {
+   "1ROAD_tile_a": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     0
+    ]
+   },
+   "1ROAD_tile_b": {
+    "min": [
+     4.05,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     0
+    ]
+   },
+   "1WALL_rim": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "sheet_1.5mm",
+  "ok": true,
+  "file": "C:\\consonance-scratch\\c-l393-seam\\out\\sheet_1.5mm.blend",
+  "pairs": [
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1ROAD_tile_b",
+    "min_gap_m": 0.0015,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_b",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   }
+  ],
+  "bbox": {
+   "1ROAD_tile_a": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     0
+    ]
+   },
+   "1ROAD_tile_b": {
+    "min": [
+     4.0015,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     0
+    ]
+   },
+   "1WALL_rim": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "sheet_2.5mm",
+  "ok": true,
+  "file": "C:\\consonance-scratch\\c-l393-seam\\out\\sheet_2.5mm.blend",
+  "pairs": [
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1ROAD_tile_b",
+    "min_gap_m": 0.0025,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_b",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   }
+  ],
+  "bbox": {
+   "1ROAD_tile_a": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     0
+    ]
+   },
+   "1ROAD_tile_b": {
+    "min": [
+     4.0025,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     0
+    ]
+   },
+   "1WALL_rim": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "step_5.0mm",
+  "ok": true,
+  "file": "C:\\consonance-scratch\\c-l393-seam\\out\\step_5.0mm.blend",
+  "pairs": [
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1ROAD_tile_b",
+    "min_gap_m": 0.005,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_b",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 1
+   }
+  ],
+  "bbox": {
+   "1ROAD_tile_a": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     0
+    ]
+   },
+   "1ROAD_tile_b": {
+    "min": [
+     4,
+     0,
+     0.005
+    ],
+    "max": [
+     8,
+     4,
+     0.005
+    ]
+   },
+   "1WALL_rim": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "step_50.0mm",
+  "ok": true,
+  "file": "C:\\consonance-scratch\\c-l393-seam\\out\\step_50.0mm.blend",
+  "pairs": [
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1ROAD_tile_b",
+    "min_gap_m": 0.05,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_b",
+    "b": "1WALL_rim",
+    "min_gap_m": 0,
+    "overlap_tris": 1
+   }
+  ],
+  "bbox": {
+   "1ROAD_tile_a": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     0
+    ]
+   },
+   "1ROAD_tile_b": {
+    "min": [
+     4,
+     0,
+     0.05
+    ],
+    "max": [
+     8,
+     4,
+     0.05
+    ]
+   },
+   "1WALL_rim": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "line_0.0mm",
+  "ok": true,
+  "file": "C:\\consonance-scratch\\c-l393-seam\\out\\line_0.0mm.blend",
+  "pairs": [
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1ROAD_tile_b",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1WALL_side",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_b",
+    "b": "1WALL_side",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   }
+  ],
+  "bbox": {
+   "1ROAD_tile_a": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     0
+    ]
+   },
+   "1ROAD_tile_b": {
+    "min": [
+     4,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     0
+    ]
+   },
+   "1WALL_side": {
+    "min": [
+     0,
+     4,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "line_50.0mm",
+  "ok": true,
+  "file": "C:\\consonance-scratch\\c-l393-seam\\out\\line_50.0mm.blend",
+  "pairs": [
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1ROAD_tile_b",
+    "min_gap_m": 0.05,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1WALL_side",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_b",
+    "b": "1WALL_side",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   }
+  ],
+  "bbox": {
+   "1ROAD_tile_a": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     0
+    ]
+   },
+   "1ROAD_tile_b": {
+    "min": [
+     4.05,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     0
+    ]
+   },
+   "1WALL_side": {
+    "min": [
+     0,
+     4,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     1
+    ]
+   }
+  }
+ },
+ {
+  "id": "box_0.0mm",
+  "ok": true,
+  "file": "C:\\consonance-scratch\\c-l393-seam\\out\\box_0.0mm.blend",
+  "pairs": [
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1ROAD_tile_b",
+    "min_gap_m": 0,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1WALL_side",
+    "min_gap_m": 0,
+    "overlap_tris": 2
+   },
+   {
+    "a": "1ROAD_tile_b",
+    "b": "1WALL_side",
+    "min_gap_m": 0,
+    "overlap_tris": 2
+   }
+  ],
+  "bbox": {
+   "1ROAD_tile_a": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     0.5
+    ]
+   },
+   "1ROAD_tile_b": {
+    "min": [
+     4,
+     0,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     0.5
+    ]
+   },
+   "1WALL_side": {
+    "min": [
+     0,
+     4,
+     0
+    ],
+    "max": [
+     8,
+     4.5,
+     3
+    ]
+   }
+  }
+ },
+ {
+  "id": "box_5.0mm",
+  "ok": true,
+  "file": "C:\\consonance-scratch\\c-l393-seam\\out\\box_5.0mm.blend",
+  "pairs": [
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1ROAD_tile_b",
+    "min_gap_m": 0.005,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1WALL_side",
+    "min_gap_m": 0,
+    "overlap_tris": 2
+   },
+   {
+    "a": "1ROAD_tile_b",
+    "b": "1WALL_side",
+    "min_gap_m": 0,
+    "overlap_tris": 2
+   }
+  ],
+  "bbox": {
+   "1ROAD_tile_a": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     0.5
+    ]
+   },
+   "1ROAD_tile_b": {
+    "min": [
+     4.005,
+     0,
+     0
+    ],
+    "max": [
+     8.005,
+     4,
+     0.5
+    ]
+   },
+   "1WALL_side": {
+    "min": [
+     0,
+     4,
+     0
+    ],
+    "max": [
+     8,
+     4.5,
+     3
+    ]
+   }
+  }
+ },
+ {
+  "id": "box_50.0mm",
+  "ok": true,
+  "file": "C:\\consonance-scratch\\c-l393-seam\\out\\box_50.0mm.blend",
+  "pairs": [
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1ROAD_tile_b",
+    "min_gap_m": 0.05,
+    "overlap_tris": 0
+   },
+   {
+    "a": "1ROAD_tile_a",
+    "b": "1WALL_side",
+    "min_gap_m": 0,
+    "overlap_tris": 2
+   },
+   {
+    "a": "1ROAD_tile_b",
+    "b": "1WALL_side",
+    "min_gap_m": 0,
+    "overlap_tris": 2
+   }
+  ],
+  "bbox": {
+   "1ROAD_tile_a": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     0.5
+    ]
+   },
+   "1ROAD_tile_b": {
+    "min": [
+     4.05,
+     0,
+     0
+    ],
+    "max": [
+     8.05,
+     4,
+     0.5
+    ]
+   },
+   "1WALL_side": {
+    "min": [
+     0,
+     4,
+     0
+    ],
+    "max": [
+     8,
+     4.5,
+     3
+    ]
+   }
+  }
+ }
+]

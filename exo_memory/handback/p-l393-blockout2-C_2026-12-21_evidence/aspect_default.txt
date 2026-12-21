@@ -1,0 +1,9 @@
+"default" 
+  1ROAD_spiral 10.9 (10809 v)
+  1ROAD_ringroad 4.0 (4923 v)
+  1ROAD_pitroad 4.9 (99 v)
+  1ROAD_deck_P1 15.2 (12553 v)
+  1ROAD_deck_P2 15.2 (12552 v)
+  1ROAD_deck_L3_in 16.6 (8353 v)
+  1ROAD_deck_L3_out 11.1 (4569 v)
+  1ROAD_deck_ROOF 15.2 (12552 v)

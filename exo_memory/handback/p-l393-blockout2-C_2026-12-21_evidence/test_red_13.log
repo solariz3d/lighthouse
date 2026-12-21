@@ -1,0 +1,136 @@
+(node:22016) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/c-l393-blockout/app/home/world/ringlayout.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\consonance-scratch\c-l393-blockout\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[32m✔ the ring rules copied into layout.js are ringlayout.js's own [90m(3.5999ms)[39m[39m
+[32m✔ the mesher reports no fold anywhere on the drive mesh [90m(0.0743ms)[39m[39m
+[32m✔ every road triangle faces up [90m(0.7342ms)[39m[39m
+[32m✔ the helix's centre line is a vertex row the whole way up [90m(0.116ms)[39m[39m
+[31m✖ the helix holds 12% at most on its centre line, over a 1 m chord [90m(0.3857ms)[39m[39m
+[31m✖ the helix holds 12% at most vertex to vertex along its centre row [90m(0.0855ms)[39m[39m
+[32m✔ the helix does reach 12% (a ramp laid shallower would be a different building) [90m(0.0493ms)[39m[39m
+[31m✖ the grade changes by at most 6% within one wheelbase [90m(0.0835ms)[39m[39m
+[32m✔ each floor holds the half grade between its curves, going up and coming down [90m(0.094ms)[39m[39m
+[32m✔ the inside edge stays 5.5 m or more from the axis, at its chord middles too [90m(0.1197ms)[39m[39m
+[32m✔ the lane is 6.9 m or more at its narrowest [90m(0.0966ms)[39m[39m
+[32m✔ the helix stays on its axis to a tenth of a millimetre [90m(0.0693ms)[39m[39m
+[31m✖ one turn a floor: every floor's landing stands over the one below, a floor apart [90m(0.1211ms)[39m[39m
+[31m✖ the drive mesh alone breaks no road rule [90m(0.5518ms)[39m[39m
+[32m✔ every bay on L3, P2 and the roof reach the pit road's end over joined road [90m(0.0794ms)[39m[39m
+[32m✔ the ring road is a level lane 6.9 m wide outside the bays [90m(0.0431ms)[39m[39m
+[32m✔ the spoke's corridor clears the gap's two bays at the grown ring, and not at the ring of the spacing rule alone [90m(0.0596ms)[39m[39m
+[32m✔ no column stands in the spoke's corridor, the ring road, the well or the pit road [90m(0.1119ms)[39m[39m
+[32m✔ seam-b declares a join for every edge of every route and deck [90m(0.2386ms)[39m[39m
+[32m✔ a 13% helix fails on grade and on its transitions [90m(1437.2071ms)[39m[39m
+[32m✔ a deck 5 mm off its mouth breaks the way from the bays to the pit road [90m(1431.7718ms)[39m[39m
+[32m✔ a deck zipped straight to its mouth without the band folds, and is refused [90m(8.0019ms)[39m[39m
+[32m✔ the surface under the car is its own floor's, never a lane a floor away [90m(36.8612ms)[39m[39m
+[34mℹ tests 23[39m
+[34mℹ suites 0[39m
+[34mℹ pass 18[39m
+[34mℹ fail 5[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 4319.4694[39m
+
+[31m✖ failing tests:[39m
+
+test at blender\hub\hub.test.js:39:1
+[31m✖ the helix holds 12% at most on its centre line, over a 1 m chord [90m(0.3857ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: 13.0003%
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\c-l393-blockout\[39mblender\hub\hub.test.js:39:89[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:227:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1325:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:911:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1465:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1390:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mfalse[39m,
+    expected: [33mtrue[39m,
+    operator: [32m'=='[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at blender\hub\hub.test.js:41:1
+[31m✖ the helix holds 12% at most vertex to vertex along its centre row [90m(0.0855ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: 13.0009%
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\c-l393-blockout\[39mblender\hub\hub.test.js:41:90[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:227:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1325:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:911:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1465:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1390:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mfalse[39m,
+    expected: [33mtrue[39m,
+    operator: [32m'=='[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at blender\hub\hub.test.js:45:1
+[31m✖ the grade changes by at most 6% within one wheelbase [90m(0.0835ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: 6.4921% at 168.6000000000041 m
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\c-l393-blockout\[39mblender\hub\hub.test.js:45:77[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:227:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1325:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:911:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1465:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1390:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mfalse[39m,
+    expected: [33mtrue[39m,
+    operator: [32m'=='[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at blender\hub\hub.test.js:58:1
+[31m✖ one turn a floor: every floor's landing stands over the one below, a floor apart [90m(0.1211ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: P2 lo
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\c-l393-blockout\[39mblender\hub\hub.test.js:59:39[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:227:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1325:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:911:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1465:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1390:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mfalse[39m,
+    expected: [33mtrue[39m,
+    operator: [32m'=='[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at blender\hub\hub.test.js:63:1
+[31m✖ the drive mesh alone breaks no road rule [90m(0.5518ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  [32m+ actual[39m [31m- expected[39m
+  
+  [32m+[39m [
+  [32m+[39m   "Must 10 grade: the helix's centre line reaches 13.000% over 1 m, over 12%",
+  [32m+[39m   "Must 10 grade: the helix's centre row reaches 13.001% vertex to vertex, over 12%",
+  [32m+[39m   'Must 10 transition: the grade changes 6.492% within a wheelbase at 168.6 m'
+  [32m+[39m ]
+  [31m-[39m []
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\c-l393-blockout\[39mblender\hub\hub.test.js:63:65[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:227:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1325:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:911:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1465:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1390:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [ [32m"Must 10 grade: the helix's centre line reaches 13.000% over 1 m, over 12%"[39m, [32m"Must 10 grade: the helix's centre row reaches 13.001% vertex to vertex, over 12%"[39m, [32m'Must 10 transition: the grade changes 6.492% within a wheelbase at 168.6 m'[39m ],
+    expected: [],
+    operator: [32m'deepStrictEqual'[39m,
+    diff: [32m'simple'[39m
+  }

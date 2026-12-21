@@ -1,0 +1,959 @@
+{
+ "job": {
+  "blend": "hub.blend",
+  "size": [
+   2400,
+   1350
+  ],
+  "mask_size": [
+   1200,
+   675
+  ],
+  "samples": 128,
+  "view": "ACES 1.3",
+  "look": "None",
+  "exposure_base": 0.7369655941662062,
+  "sun": {
+   "to_sun": [
+    0,
+    0.9300332587065641,
+    0.3674753565882333
+   ],
+   "strength": 5,
+   "angle_deg": 0.53
+  },
+  "sky": [
+   0.55,
+   0.66,
+   0.85,
+   3.5
+  ],
+  "car": {
+   "length": 5.6,
+   "width": 2.36,
+   "height": 1.27
+  },
+  "slots": [
+   {
+    "i": 0,
+    "x": 2.013319337798249e-15,
+    "y": -32.88,
+    "heading": 6.123233995736766e-17
+   },
+   {
+    "i": 1,
+    "x": -13.580790069734881,
+    "y": -29.94422383502018,
+    "heading": -0.4257907542579068
+   },
+   {
+    "i": 2,
+    "x": -24.73638793823365,
+    "y": -21.661152133928812,
+    "heading": -0.8515815085158156
+   },
+   {
+    "i": 3,
+    "x": -31.47468056848658,
+    "y": -9.509936020380657,
+    "heading": -1.2773722627737225
+   },
+   {
+    "i": 4,
+    "x": -32.592376056810274,
+    "y": 4.339518748831527,
+    "heading": -1.7031630170316294
+   },
+   {
+    "i": 5,
+    "x": -27.889881716201906,
+    "y": 17.41404312203995,
+    "heading": -2.128953771289538
+   },
+   {
+    "i": 6,
+    "x": -18.206946378845842,
+    "y": 27.378851392230327,
+    "heading": -2.554744525547445
+   },
+   {
+    "i": 7,
+    "x": 5.272702086740264,
+    "y": 32.45447600415827,
+    "heading": 2.9805352798053533
+   },
+   {
+    "i": 8,
+    "x": 18.20694637884583,
+    "y": 27.37885139223033,
+    "heading": 2.5547445255474455
+   },
+   {
+    "i": 9,
+    "x": 27.8898817162019,
+    "y": 17.41404312203996,
+    "heading": 2.1289537712895386
+   },
+   {
+    "i": 10,
+    "x": 32.592376056810274,
+    "y": 4.339518748831568,
+    "heading": 1.7031630170316308
+   },
+   {
+    "i": 11,
+    "x": 31.47468056848658,
+    "y": -9.509936020380653,
+    "heading": 1.2773722627737225
+   },
+   {
+    "i": 12,
+    "x": 24.736387938233637,
+    "y": -21.66115213392883,
+    "heading": 0.8515815085158149
+   },
+   {
+    "i": 13,
+    "x": 13.580790069734913,
+    "y": -29.944223835020164,
+    "heading": 0.42579075425790786
+   }
+  ],
+  "spoke": {
+   "phi": 4.499493603255736,
+   "r0": 16.567421358874576
+  },
+  "plant": [],
+  "render": null,
+  "poses": [
+   {
+    "name": "shot01",
+    "title": "the lit bay, established",
+    "lens_mm": 24,
+    "ev": 0,
+    "pos": [
+     0,
+     -46.46,
+     17.3
+    ],
+    "target": [
+     0,
+     -31.46,
+     16.6
+    ],
+    "vfov_deg": 45.7473,
+    "must12": {
+     "pos": [
+      0,
+      17.3,
+      46.46
+     ],
+     "target": [
+      0,
+      16.6,
+      31.46
+     ]
+    }
+   },
+   {
+    "name": "shot02",
+    "title": "out through the planting to the city",
+    "lens_mm": 50,
+    "ev": -1,
+    "pos": [
+     12.0607,
+     -36.4042,
+     18.9
+    ],
+    "target": [
+     149.9623,
+     -540.0144,
+     39.7
+    ],
+    "vfov_deg": 22.8952,
+    "must12": {
+     "pos": [
+      12.0607,
+      18.9,
+      36.4042
+     ],
+     "target": [
+      149.9623,
+      39.7,
+      540.0144
+     ]
+    }
+   },
+   {
+    "name": "shot03",
+    "title": "a capital and the coffers",
+    "lens_mm": 85,
+    "ev": 0,
+    "pos": [
+     -18.9622,
+     -31.6084,
+     17.3
+    ],
+    "target": [
+     -24.0861,
+     -40.1494,
+     21.7
+    ],
+    "vfov_deg": 13.5859,
+    "must12": {
+     "pos": [
+      -18.9622,
+      17.3,
+      31.6084
+     ],
+     "target": [
+      -24.0861,
+      21.7,
+      40.1494
+     ]
+    }
+   },
+   {
+    "name": "shot04",
+    "title": "out between the columns",
+    "lens_mm": 40,
+    "ev": -1,
+    "pos": [
+     -12.0607,
+     36.4042,
+     18.9
+    ],
+    "target": [
+     -149.9623,
+     540.0144,
+     39.7
+    ],
+    "vfov_deg": 28.4093,
+    "must12": {
+     "pos": [
+      -12.0607,
+      18.9,
+      -36.4042
+     ],
+     "target": [
+      -149.9623,
+      39.7,
+      -540.0144
+     ]
+    }
+   },
+   {
+    "name": "shot05",
+    "title": "the ramp, from the floor",
+    "lens_mm": 24,
+    "ev": 0,
+    "pos": [
+     -9.3919,
+     25.804,
+     16.3
+    ],
+    "target": [
+     0,
+     0,
+     19.9
+    ],
+    "vfov_deg": 45.7473,
+    "must12": {
+     "pos": [
+      -9.3919,
+      16.3,
+      -25.804
+     ],
+     "target": [
+      0,
+      19.9,
+      0
+     ]
+    }
+   },
+   {
+    "name": "shot06",
+    "title": "leaves against the sun",
+    "lens_mm": 85,
+    "ev": -0.5,
+    "pos": [
+     -16.1209,
+     44.2917,
+     17
+    ],
+    "target": [
+     -17.7284,
+     48.7082,
+     17.4
+    ],
+    "vfov_deg": 13.5859,
+    "must12": {
+     "pos": [
+      -16.1209,
+      17,
+      -44.2917
+     ],
+     "target": [
+      -17.7284,
+      17.4,
+      -48.7082
+     ]
+    }
+   },
+   {
+    "name": "shot07",
+    "title": "out: shafts toward the sun",
+    "lens_mm": 28,
+    "ev": -1,
+    "pos": [
+     0,
+     39.46,
+     17.9
+    ],
+    "target": [
+     0,
+     349.46,
+     37.7
+    ],
+    "vfov_deg": 39.7607,
+    "must12": {
+     "pos": [
+      0,
+      17.9,
+      -39.46
+     ],
+     "target": [
+      0,
+      37.7,
+      -349.46
+     ]
+    }
+   },
+   {
+    "name": "shot08",
+    "title": "up the ramp",
+    "lens_mm": 40,
+    "ev": 0,
+    "pos": [
+     -1.9449,
+     -11.0298,
+     21.3431
+    ],
+    "target": [
+     -7.9196,
+     -7.9196,
+     21.6063
+    ],
+    "vfov_deg": 28.4093,
+    "must12": {
+     "pos": [
+      -1.9449,
+      21.3431,
+      11.0298
+     ],
+     "target": [
+      -7.9196,
+      21.6063,
+      7.9196
+     ]
+    }
+   },
+   {
+    "name": "shot09",
+    "title": "crane over the ring",
+    "lens_mm": 24,
+    "ev": 0,
+    "pos": [
+     -8.125,
+     14.0729,
+     16.9
+    ],
+    "target": [
+     -17.73,
+     30.7093,
+     16.3
+    ],
+    "vfov_deg": 45.7473,
+    "must12": {
+     "pos": [
+      -8.125,
+      16.9,
+      -14.0729
+     ],
+     "target": [
+      -17.73,
+      16.3,
+      -30.7093
+     ]
+    }
+   },
+   {
+    "name": "shot10",
+    "title": "out: the fins, compressed",
+    "lens_mm": 135,
+    "ev": -2,
+    "pos": [
+     13.5615,
+     12.0024,
+     19.7
+    ],
+    "target": [
+     13.5629,
+     699.9986,
+     35.7
+    ],
+    "vfov_deg": 8.5783,
+    "must12": {
+     "pos": [
+      13.5615,
+      19.7,
+      -12.0024
+     ],
+     "target": [
+      13.5629,
+      35.7,
+      -699.9986
+     ]
+    }
+   },
+   {
+    "name": "shot11",
+    "title": "the ring, low",
+    "lens_mm": 35,
+    "ev": 0,
+    "pos": [
+     -35.9061,
+     -6.3312,
+     16.15
+    ],
+    "target": [
+     -10.76,
+     -29.5627,
+     16.4
+    ],
+    "vfov_deg": 32.2688,
+    "must12": {
+     "pos": [
+      -35.9061,
+      16.15,
+      6.3312
+     ],
+     "target": [
+      -10.76,
+      16.4,
+      29.5627
+     ]
+    }
+   },
+   {
+    "name": "shot12",
+    "title": "the lit bay, face on",
+    "lens_mm": 40,
+    "ev": 0,
+    "pos": [
+     0,
+     -38.46,
+     16.6
+    ],
+    "target": [
+     0,
+     -31.46,
+     16.4
+    ],
+    "vfov_deg": 28.4093,
+    "must12": {
+     "pos": [
+      0,
+      16.6,
+      38.46
+     ],
+     "target": [
+      0,
+      16.4,
+      31.46
+     ]
+    }
+   },
+   {
+    "name": "ground",
+    "title": "the ground pose",
+    "lens_mm": 24,
+    "ev": 0,
+    "pos": [
+     0,
+     119.4577,
+     1
+    ],
+    "target": [
+     0,
+     0,
+     12
+    ],
+    "vfov_deg": 45.7473,
+    "must12": {
+     "pos": [
+      0,
+      1,
+      -119.4577
+     ],
+     "target": [
+      0,
+      12,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "reads": {
+  "planted": [],
+  "turntable_top_z": 15.859999656677246,
+  "ring_road": {
+   "inside": 39.87999477965608,
+   "outside": 46.78100353772951,
+   "z": 15.699999809265137
+  },
+  "columns_total": 174,
+  "columns_meeting_head": 174,
+  "poses": {
+   "shot01": {
+    "car": {
+     "front_samples": 72,
+     "in_frame_samples": 72,
+     "seen_samples": 72,
+     "in_frame_share": 1,
+     "seen_share_of_in_frame": 1,
+     "blocked_by": {},
+     "mask_px_all": 17116,
+     "mask_px_alone": 17116,
+     "mask_seen_share": 1
+    },
+    "columns": {
+     "tops_in_view": 15,
+     "meeting_head": 15,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 307,
+     "seen": 10
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 94,
+     "seen": 0,
+     "seen_m": 0
+    },
+    "png": "shot01.png",
+    "film_exposure": 0.7369655966758728
+   },
+   "shot02": {
+    "car": {
+     "front_samples": 108,
+     "in_frame_samples": 0,
+     "seen_samples": 0,
+     "in_frame_share": 0,
+     "seen_share_of_in_frame": null,
+     "blocked_by": {},
+     "mask_px_all": 0,
+     "mask_px_alone": 0,
+     "mask_seen_share": null
+    },
+    "columns": {
+     "tops_in_view": 0,
+     "meeting_head": 0,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 0,
+     "seen": 0
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 0,
+     "seen": 0,
+     "seen_m": 0
+    },
+    "png": "shot02.png",
+    "film_exposure": -0.2630344033241272
+   },
+   "shot03": {
+    "car": {
+     "front_samples": 72,
+     "in_frame_samples": 0,
+     "seen_samples": 0,
+     "in_frame_share": 0,
+     "seen_share_of_in_frame": null,
+     "blocked_by": {},
+     "mask_px_all": 0,
+     "mask_px_alone": 0,
+     "mask_seen_share": null
+    },
+    "columns": {
+     "tops_in_view": 1,
+     "meeting_head": 1,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 0,
+     "seen": 0
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 0,
+     "seen": 0,
+     "seen_m": 0
+    },
+    "png": "shot03.png",
+    "film_exposure": 0.7369655966758728
+   },
+   "shot04": {
+    "car": {
+     "front_samples": 108,
+     "in_frame_samples": 0,
+     "seen_samples": 0,
+     "in_frame_share": 0,
+     "seen_share_of_in_frame": null,
+     "blocked_by": {},
+     "mask_px_all": 0,
+     "mask_px_alone": 0,
+     "mask_seen_share": null
+    },
+    "columns": {
+     "tops_in_view": 1,
+     "meeting_head": 1,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 0,
+     "seen": 0
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 0,
+     "seen": 0,
+     "seen_m": 0
+    },
+    "png": "shot04.png",
+    "film_exposure": -0.2630344033241272
+   },
+   "shot05": {
+    "car": {
+     "front_samples": 72,
+     "in_frame_samples": 72,
+     "seen_samples": 0,
+     "in_frame_share": 1,
+     "seen_share_of_in_frame": 0,
+     "blocked_by": {
+      "1WALL_core_2": {
+       "samples": 72,
+       "nearest_m": 18.54
+      }
+     },
+     "mask_px_all": 0,
+     "mask_px_alone": 843,
+     "mask_seen_share": 0
+    },
+    "columns": {
+     "tops_in_view": 1,
+     "meeting_head": 1,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 235,
+     "seen": 0
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 28,
+     "seen": 27,
+     "seen_m": 6.75
+    },
+    "png": "shot05.png",
+    "film_exposure": 0.7369655966758728
+   },
+   "shot06": {
+    "car": {
+     "front_samples": 72,
+     "in_frame_samples": 0,
+     "seen_samples": 0,
+     "in_frame_share": 0,
+     "seen_share_of_in_frame": null,
+     "blocked_by": {},
+     "mask_px_all": 0,
+     "mask_px_alone": 0,
+     "mask_seen_share": null
+    },
+    "columns": {
+     "tops_in_view": 0,
+     "meeting_head": 0,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 0,
+     "seen": 0
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 0,
+     "seen": 0,
+     "seen_m": 0
+    },
+    "png": "shot06.png",
+    "film_exposure": 0.2369655966758728
+   },
+   "shot07": {
+    "car": {
+     "front_samples": 72,
+     "in_frame_samples": 0,
+     "seen_samples": 0,
+     "in_frame_share": 0,
+     "seen_share_of_in_frame": null,
+     "blocked_by": {},
+     "mask_px_all": 0,
+     "mask_px_alone": 0,
+     "mask_seen_share": null
+    },
+    "columns": {
+     "tops_in_view": 2,
+     "meeting_head": 2,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 0,
+     "seen": 0
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 0,
+     "seen": 0,
+     "seen_m": 0
+    },
+    "png": "shot07.png",
+    "film_exposure": -0.2630344033241272
+   },
+   "shot08": {
+    "car": {
+     "front_samples": 108,
+     "in_frame_samples": 0,
+     "seen_samples": 0,
+     "in_frame_share": 0,
+     "seen_share_of_in_frame": null,
+     "blocked_by": {},
+     "mask_px_all": 0,
+     "mask_px_alone": 0,
+     "mask_seen_share": null
+    },
+    "columns": {
+     "tops_in_view": 0,
+     "meeting_head": 0,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 103,
+     "seen": 0
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 0,
+     "seen": 0,
+     "seen_m": 0
+    },
+    "png": "shot08.png",
+    "film_exposure": 0.7369655966758728
+   },
+   "shot09": {
+    "car": {
+     "front_samples": 72,
+     "in_frame_samples": 0,
+     "seen_samples": 0,
+     "in_frame_share": 0,
+     "seen_share_of_in_frame": null,
+     "blocked_by": {},
+     "mask_px_all": 0,
+     "mask_px_alone": 0,
+     "mask_seen_share": null
+    },
+    "columns": {
+     "tops_in_view": 6,
+     "meeting_head": 6,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 95,
+     "seen": 75
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 41,
+     "seen": 41,
+     "seen_m": 10.25
+    },
+    "png": "shot09.png",
+    "film_exposure": 0.7369655966758728
+   },
+   "shot10": {
+    "car": {
+     "front_samples": 108,
+     "in_frame_samples": 0,
+     "seen_samples": 0,
+     "in_frame_share": 0,
+     "seen_share_of_in_frame": null,
+     "blocked_by": {},
+     "mask_px_all": 0,
+     "mask_px_alone": 0,
+     "mask_seen_share": null
+    },
+    "columns": {
+     "tops_in_view": 0,
+     "meeting_head": 0,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 0,
+     "seen": 0
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 0,
+     "seen": 0,
+     "seen_m": 0
+    },
+    "png": "shot10.png",
+    "film_exposure": -1.263034462928772
+   },
+   "shot11": {
+    "car": {
+     "front_samples": 72,
+     "in_frame_samples": 72,
+     "seen_samples": 0,
+     "in_frame_share": 1,
+     "seen_share_of_in_frame": 0,
+     "blocked_by": {
+      "stills_car_03": {
+       "samples": 72,
+       "nearest_m": 3.77
+      }
+     },
+     "mask_px_all": 0,
+     "mask_px_alone": 5362,
+     "mask_seen_share": 0
+    },
+    "columns": {
+     "tops_in_view": 1,
+     "meeting_head": 1,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 178,
+     "seen": 5
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 0,
+     "seen": 0,
+     "seen_m": 0
+    },
+    "png": "shot11.png",
+    "film_exposure": 0.7369655966758728
+   },
+   "shot12": {
+    "car": {
+     "front_samples": 36,
+     "in_frame_samples": 36,
+     "seen_samples": 36,
+     "in_frame_share": 1,
+     "seen_share_of_in_frame": 1,
+     "blocked_by": {},
+     "mask_px_all": 687750,
+     "mask_px_alone": 687750,
+     "mask_seen_share": 1
+    },
+    "columns": {
+     "tops_in_view": 0,
+     "meeting_head": 0,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 183,
+     "seen": 0
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 94,
+     "seen": 0,
+     "seen_m": 0
+    },
+    "png": "shot12.png",
+    "film_exposure": 0.7369655966758728
+   },
+   "ground": {
+    "car": {
+     "front_samples": 72,
+     "in_frame_samples": 72,
+     "seen_samples": 0,
+     "in_frame_share": 1,
+     "seen_share_of_in_frame": 0,
+     "blocked_by": {
+      "hub_slab_P2": {
+       "samples": 54,
+       "nearest_m": 65.59
+      },
+      "hub_planters_P2": {
+       "samples": 12,
+       "nearest_m": 65.64
+      },
+      "hub_soffit_P1": {
+       "samples": 6,
+       "nearest_m": 66.88
+      }
+     },
+     "mask_px_all": 0,
+     "mask_px_alone": 120,
+     "mask_seen_share": 0
+    },
+    "columns": {
+     "tops_in_view": 65,
+     "meeting_head": 65,
+     "not_meeting": []
+    },
+    "ring_road": {
+     "samples": 720,
+     "in_frame": 720,
+     "seen": 0
+    },
+    "spoke": {
+     "samples": 94,
+     "in_frame": 94,
+     "seen": 0,
+     "seen_m": 0
+    },
+    "png": "ground.png",
+    "film_exposure": 0.7369655966758728
+   }
+  },
+  "cycles_device": {
+   "scene_device": "GPU",
+   "compute_device_type": "OPTIX",
+   "devices_used": [
+    "OPTIX: NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+   ]
+  },
+  "view": {
+   "display": "sRGB",
+   "view": "ACES 1.3",
+   "look": "None"
+  }
+ }
+}

@@ -1,0 +1,548 @@
+[
+ {
+  "id": "sheet_0.0mm",
+  "bytes": 2552,
+  "sha256": "1932af23a4330fcfaa3a33e1ae847549b502e04094d68434429973ac68ad3c93",
+  "meshes": [
+   "1ROAD_tile_a",
+   "1ROAD_tile_b",
+   "1WALL_rim"
+  ],
+  "fileGapM": 0,
+  "gapRule": "GREEN",
+  "unguardedM": 0,
+  "openEdgeM": 24,
+  "rulesFired": [
+   "names"
+  ],
+  "findings": [
+   {
+    "rule": "names",
+    "message": "the pad (1ROAD_pad) is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_ramp, a part of the ramp, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_entry, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_exit, a part of the helix, is missing"
+   }
+  ]
+ },
+ {
+  "id": "sheet_5.0mm",
+  "bytes": 2568,
+  "sha256": "4011d487fa7a540bbf5c1f3ec95e0e3f276a54e575caf6303c29546f9835929b",
+  "meshes": [
+   "1ROAD_tile_a",
+   "1ROAD_tile_b",
+   "1WALL_rim"
+  ],
+  "fileGapM": 0.005,
+  "gapRule": "RED",
+  "unguardedM": 8,
+  "openEdgeM": 31.99,
+  "rulesFired": [
+   "gap",
+   "names"
+  ],
+  "findings": [
+   {
+    "rule": "names",
+    "message": "the pad (1ROAD_pad) is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_ramp, a part of the ramp, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_entry, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_exit, a part of the helix, is missing"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_a has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -0.13"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.01, y 0.00, z -3.88"
+   }
+  ]
+ },
+ {
+  "id": "sheet_50.0mm",
+  "bytes": 2568,
+  "sha256": "a00e809b1aa4406c6215aaa77fb7cb5d8b77ce6d79e074f02a317a03b6320bb4",
+  "meshes": [
+   "1ROAD_tile_a",
+   "1ROAD_tile_b",
+   "1WALL_rim"
+  ],
+  "fileGapM": 0.05,
+  "gapRule": "RED",
+  "unguardedM": 8,
+  "openEdgeM": 31.9,
+  "rulesFired": [
+   "gap",
+   "names"
+  ],
+  "findings": [
+   {
+    "rule": "names",
+    "message": "the pad (1ROAD_pad) is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_ramp, a part of the ramp, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_entry, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_exit, a part of the helix, is missing"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_a has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -0.13"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.05, y 0.00, z -3.88"
+   }
+  ]
+ },
+ {
+  "id": "sheet_1.5mm",
+  "bytes": 2568,
+  "sha256": "83b82a01ba890893d040c62f35f0056b693c2f7e662b18f3b9601bd6f6d29771",
+  "meshes": [
+   "1ROAD_tile_a",
+   "1ROAD_tile_b",
+   "1WALL_rim"
+  ],
+  "fileGapM": 0.0015,
+  "gapRule": "GREEN",
+  "unguardedM": 0,
+  "openEdgeM": 31.997,
+  "rulesFired": [
+   "names"
+  ],
+  "findings": [
+   {
+    "rule": "names",
+    "message": "the pad (1ROAD_pad) is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_ramp, a part of the ramp, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_entry, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_exit, a part of the helix, is missing"
+   }
+  ]
+ },
+ {
+  "id": "sheet_2.5mm",
+  "bytes": 2568,
+  "sha256": "b8b9f48de0c4c63a5caf7d02533850243cb8ebeb279225b3fc50c712d6adb827",
+  "meshes": [
+   "1ROAD_tile_a",
+   "1ROAD_tile_b",
+   "1WALL_rim"
+  ],
+  "fileGapM": 0.0025,
+  "gapRule": "RED",
+  "unguardedM": 8,
+  "openEdgeM": 31.995,
+  "rulesFired": [
+   "gap",
+   "names"
+  ],
+  "findings": [
+   {
+    "rule": "names",
+    "message": "the pad (1ROAD_pad) is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_ramp, a part of the ramp, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_entry, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_exit, a part of the helix, is missing"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_a has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -0.13"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -3.88"
+   }
+  ]
+ },
+ {
+  "id": "step_5.0mm",
+  "bytes": 2592,
+  "sha256": "97c6c695f534de3a55dea4e5ff4f6ad49d5647b58db7fe9713499bb7745a7b55",
+  "meshes": [
+   "1ROAD_tile_a",
+   "1ROAD_tile_b",
+   "1WALL_rim"
+  ],
+  "fileGapM": 0.005,
+  "gapRule": "RED",
+  "unguardedM": 8,
+  "openEdgeM": 32,
+  "rulesFired": [
+   "gap",
+   "names"
+  ],
+  "findings": [
+   {
+    "rule": "names",
+    "message": "the pad (1ROAD_pad) is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_ramp, a part of the ramp, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_entry, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_exit, a part of the helix, is missing"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_a has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -0.13"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -3.88"
+   }
+  ]
+ },
+ {
+  "id": "step_50.0mm",
+  "bytes": 2588,
+  "sha256": "27b4578e9bd59c7c69e77b1eb90576f9289f9d0089a443d3e98968de2fb329dd",
+  "meshes": [
+   "1ROAD_tile_a",
+   "1ROAD_tile_b",
+   "1WALL_rim"
+  ],
+  "fileGapM": 0.05,
+  "gapRule": "RED",
+  "unguardedM": 8,
+  "openEdgeM": 32,
+  "rulesFired": [
+   "gap",
+   "names"
+  ],
+  "findings": [
+   {
+    "rule": "names",
+    "message": "the pad (1ROAD_pad) is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_ramp, a part of the ramp, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_entry, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_exit, a part of the helix, is missing"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_a has an open edge with no road and no wall on it, at x 4.00, y 0.00, z -0.13"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.00, y 0.05, z -3.88"
+   }
+  ]
+ },
+ {
+  "id": "line_0.0mm",
+  "bytes": 2228,
+  "sha256": "afc09237ae76475975a1f03f080d5a372f29995bc0c0cf9cce6deb0484338233",
+  "meshes": [
+   "1ROAD_tile_a",
+   "1ROAD_tile_b",
+   "1WALL_side"
+  ],
+  "fileGapM": 0,
+  "gapRule": "RED",
+  "unguardedM": 16,
+  "openEdgeM": 24,
+  "rulesFired": [
+   "gap",
+   "names"
+  ],
+  "findings": [
+   {
+    "rule": "names",
+    "message": "the pad (1ROAD_pad) is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_ramp, a part of the ramp, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_entry, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_exit, a part of the helix, is missing"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_a has an open edge with no road and no wall on it, at x 0.13, y 0.00, z 0.00"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.13, y 0.00, z 0.00"
+   }
+  ]
+ },
+ {
+  "id": "line_50.0mm",
+  "bytes": 2244,
+  "sha256": "f72b042bc1b2bd2b57441259688898f14ef8301d7f00343b1fa4f910b0b28e07",
+  "meshes": [
+   "1ROAD_tile_a",
+   "1ROAD_tile_b",
+   "1WALL_side"
+  ],
+  "fileGapM": 0.05,
+  "gapRule": "RED",
+  "unguardedM": 23.95,
+  "openEdgeM": 31.9,
+  "rulesFired": [
+   "gap",
+   "names"
+  ],
+  "findings": [
+   {
+    "rule": "names",
+    "message": "the pad (1ROAD_pad) is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_ramp, a part of the ramp, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_entry, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_exit, a part of the helix, is missing"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_a has an open edge with no road and no wall on it, at x 0.13, y 0.00, z 0.00"
+   },
+   {
+    "rule": "gap",
+    "message": "1ROAD_tile_b has an open edge with no road and no wall on it, at x 4.17, y 0.00, z 0.00"
+   }
+  ]
+ },
+ {
+  "id": "box_0.0mm",
+  "bytes": 3656,
+  "sha256": "5951268a3343e35b362b4c7a6947c39fa2e680dbf9ac55511d9aa02b67e83ade",
+  "meshes": [
+   "1ROAD_tile_a",
+   "1ROAD_tile_b",
+   "1WALL_side"
+  ],
+  "fileGapM": 0,
+  "gapRule": "GREEN",
+  "unguardedM": 0,
+  "openEdgeM": 0,
+  "rulesFired": [
+   "frame",
+   "names"
+  ],
+  "findings": [
+   {
+    "rule": "frame",
+    "message": "20 road triangle(s) do not face up (+Y)"
+   },
+   {
+    "rule": "names",
+    "message": "the pad (1ROAD_pad) is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_ramp, a part of the ramp, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_entry, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_exit, a part of the helix, is missing"
+   }
+  ]
+ },
+ {
+  "id": "box_5.0mm",
+  "bytes": 3672,
+  "sha256": "a813028cf20ba1716eab35b6e38c0f3f147c5939a2cea05d0708f7b76e8aec51",
+  "meshes": [
+   "1ROAD_tile_a",
+   "1ROAD_tile_b",
+   "1WALL_side"
+  ],
+  "fileGapM": 0.005,
+  "gapRule": "GREEN",
+  "unguardedM": 0,
+  "openEdgeM": 0,
+  "rulesFired": [
+   "frame",
+   "names"
+  ],
+  "findings": [
+   {
+    "rule": "frame",
+    "message": "20 road triangle(s) do not face up (+Y)"
+   },
+   {
+    "rule": "names",
+    "message": "the pad (1ROAD_pad) is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_ramp, a part of the ramp, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_entry, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_exit, a part of the helix, is missing"
+   }
+  ]
+ },
+ {
+  "id": "box_50.0mm",
+  "bytes": 3672,
+  "sha256": "5c54a547182b78d97e333fc1b90f910148f0b71b9f8e349f13ffb3611b16233c",
+  "meshes": [
+   "1ROAD_tile_a",
+   "1ROAD_tile_b",
+   "1WALL_side"
+  ],
+  "fileGapM": 0.05,
+  "gapRule": "GREEN",
+  "unguardedM": 0,
+  "openEdgeM": 0,
+  "rulesFired": [
+   "frame",
+   "names"
+  ],
+  "findings": [
+   {
+    "rule": "frame",
+    "message": "20 road triangle(s) do not face up (+Y)"
+   },
+   {
+    "rule": "names",
+    "message": "the pad (1ROAD_pad) is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_ramp, a part of the ramp, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_entry, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix, a part of the helix, is missing"
+   },
+   {
+    "rule": "names",
+    "message": "1ROAD_helix_exit, a part of the helix, is missing"
+   }
+  ]
+ }
+]

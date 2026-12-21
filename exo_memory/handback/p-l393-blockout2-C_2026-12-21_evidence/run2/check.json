@@ -1,0 +1,137 @@
+{
+ "ok": true,
+ "failures": [],
+ "figures": {
+  "names": {
+   "road": 8,
+   "wall": 11,
+   "drawn": 20
+  },
+  "driveUnchanged": {
+   "1ROAD_spiral": true,
+   "1ROAD_ringroad": true,
+   "1ROAD_pitroad": true,
+   "1ROAD_deck_P1": true,
+   "1ROAD_deck_P2": true,
+   "1ROAD_deck_L3_in": true,
+   "1ROAD_deck_L3_out": true,
+   "1ROAD_deck_ROOF": true
+  },
+  "helix": {
+   "centreRowVertices": 1094,
+   "lengthPlanM": 259.24445310032775,
+   "riseM": 23.549999237060547,
+   "gradeVertexToVertex": 0.12001048629280876,
+   "gradeChord1m": 0.12000345643248408,
+   "kinkInWheelbase": 0.055642070231807186,
+   "kinkAtM": 156.90000000000143,
+   "heldHalfGradeM": [
+    3.001,
+    3.001,
+    3.001,
+    3.001,
+    3.001,
+    3.001
+   ],
+   "heldFullGradeM": [
+    60.423,
+    60.423,
+    60.423
+   ],
+   "insideRadiusChordMidM": 9.665940434779701,
+   "insideRadiusVertexM": 9.666383738376881,
+   "laneNarrowestM": 6.900154781616706,
+   "centreDriftM": 0.000037460594246141454,
+   "riseIntoBoxMm": 48.5,
+   "riseIntoBoxAtM": 242.5,
+   "riseIntoBodyMm": 80.9,
+   "riseIntoBodyAtM": 15
+  },
+  "room": {
+   "levels": [
+    [
+     "P1",
+     0
+    ],
+    [
+     "P2",
+     7.849999904632568
+    ],
+    [
+     "L3",
+     15.699999809265137
+    ],
+    [
+     "ROOF",
+     23.549999237060547
+    ]
+   ],
+   "floorToFloorM": [
+    7.849999904632568,
+    7.849999904632568,
+    7.84999942779541
+   ],
+   "parapetTopOverP2M": 1.0999999046325684,
+   "beamsUnderOverP2M": 6.500000476837158,
+   "soffitOverP2M": 7.400000095367432,
+   "slabHalfM": 52.88,
+   "wellFaceM": 16.867421358874576,
+   "ring": 32.88
+  },
+  "must14": {
+   "columns": 174,
+   "topsMeetingAHead": 174
+  },
+  "ringRoad": {
+   "insideM": 39.87999477965608,
+   "outsideM": 46.78100353772951,
+   "widthM": 6.901008758073431,
+   "ySpreadM": 0
+  },
+  "spoke": {
+   "bearingDeg": 257.80199341266496,
+   "clearFromCentreLineM": 4.7746925135475955,
+   "needM": 4.4505,
+   "laneHalfM": 3.4505
+  },
+  "columnVerticesInALane": 0,
+  "way": {
+   "baysReachingThePitRoadEnd": 14,
+   "bays": 14,
+   "roofReaches": true,
+   "p2Reaches": true
+  },
+  "seamA": {
+   "openEdgeM": 2611.345310309354,
+   "unguardedM": 0,
+   "gapAndFrame": [],
+   "notJudged": [
+    "names: mesh hub_blades is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_fins_L3 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_fins_P1 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_fins_P2 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_heads_L3 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_heads_P1 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_heads_P2 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_helix_under is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_marker_must12 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_planters_L3 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_planters_P1 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_planters_P2 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_planters_ROOF is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_slab_L3 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_slab_P2 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_slab_ROOF is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_soffit_L3 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_soffit_P1 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_soffit_P2 is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: mesh hub_turntables is neither a road (1ROAD_…) nor a wall (1WALL_…)",
+    "names: the pad (1ROAD_pad) is missing",
+    "names: 1ROAD_ramp, a part of the ramp, is missing",
+    "names: 1ROAD_helix_entry, a part of the helix, is missing",
+    "names: 1ROAD_helix, a part of the helix, is missing",
+    "names: 1ROAD_helix_exit, a part of the helix, is missing"
+   ]
+  }
+ }
+}

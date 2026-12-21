@@ -1,0 +1,140 @@
+{
+ "blender": "5.3.1",
+ "unit_system": "METRIC",
+ "scale_length": 1.0,
+ "displays_enum_headless": [
+  "NONE"
+ ],
+ "config_ocio": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Blender\\5.3\\datafiles\\colormanagement\\config.ocio",
+ "displays": [
+  "sRGB",
+  "Display P3",
+  "Rec.1886",
+  "Rec.2020",
+  "Rec.2100-PQ",
+  "Rec.2100-HLG"
+ ],
+ "display_now": "sRGB",
+ "per_display": {
+  "sRGB": {
+   "views": [
+    "NONE"
+   ],
+   "looks_by_view": {
+    "NONE": "error: bpy_struct: item.attr = val: enum \"NONE\" not found in ('Standard', 'ACES 1.3', 'ACES 2.0', 'Khronos PBR Neutral', 'AgX', 'Filmic', 'Filmic Log', 'False Color', 'Raw')"
+   }
+  },
+  "Display P3": {
+   "views": [
+    "NONE"
+   ],
+   "looks_by_view": {
+    "NONE": "error: bpy_struct: item.attr = val: enum \"NONE\" not found in ('Standard', 'ACES 1.3', 'ACES 2.0', 'AgX', 'False Color', 'Raw')"
+   }
+  },
+  "Rec.1886": {
+   "views": [
+    "NONE"
+   ],
+   "looks_by_view": {
+    "NONE": "error: bpy_struct: item.attr = val: enum \"NONE\" not found in ('Standard', 'ACES 1.3', 'ACES 2.0', 'AgX', 'False Color', 'Raw')"
+   }
+  },
+  "Rec.2020": {
+   "views": [
+    "NONE"
+   ],
+   "looks_by_view": {
+    "NONE": "error: bpy_struct: item.attr = val: enum \"NONE\" not found in ('Standard', 'ACES 1.3', 'ACES 2.0', 'AgX', 'False Color', 'Raw')"
+   }
+  },
+  "Rec.2100-PQ": {
+   "views": [
+    "NONE"
+   ],
+   "looks_by_view": {
+    "NONE": "error: bpy_struct: item.attr = val: enum \"NONE\" not found in ('Standard', 'ACES 1.3 - HDR 1000 nits', 'ACES 1.3 - HDR 2000 nits', 'ACES 1.3 - HDR 4000 nits', 'ACES 1.3 - SDR', 'ACES 2.0 - HDR 500 nits', 'ACES 2.0 - HDR 1000 nits', 'ACES 2.0 - HDR 2000 nits', 'ACES 2.0 - HDR 4000 nits', 'ACES 2.0 - SDR', 'AgX - HDR 1000 nits', 'AgX - SDR', 'False Color', 'Raw')"
+   }
+  },
+  "Rec.2100-HLG": {
+   "views": [
+    "NONE"
+   ],
+   "looks_by_view": {
+    "NONE": "error: bpy_struct: item.attr = val: enum \"NONE\" not found in ('Standard', 'ACES 1.3 - HDR 1000 nits', 'ACES 1.3 - SDR', 'ACES 2.0 - HDR 1000 nits', 'ACES 2.0 - SDR', 'AgX - HDR 1000 nits', 'AgX - SDR', 'False Color', 'Raw')"
+   }
+  }
+ },
+ "ocio_config_dir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Blender\\5.3\\datafiles\\colormanagement",
+ "cameras": [
+  {
+   "name": "idle01_u0",
+   "location": [
+    0.0,
+    -46.459999084472656,
+    17.299999237060547
+   ],
+   "rotation_euler_deg": [
+    87.32813495400673,
+    -0.0,
+    0.0
+   ],
+   "angle_y_deg": 45.7473,
+   "sensor_fit": "VERTICAL"
+  },
+  {
+   "name": "idle05_u0",
+   "location": [
+    -9.391900062561035,
+    25.804000854492188,
+    16.299999237060547
+   ],
+   "rotation_euler_deg": [
+    97.46884851283296,
+    2.356094044933789e-06,
+    -160.0000226662434
+   ],
+   "angle_y_deg": 45.7473,
+   "sensor_fit": "VERTICAL"
+  },
+  {
+   "name": "idle09_u0",
+   "location": [
+    -8.125,
+    14.07289981842041,
+    16.899999618530273
+   ],
+   "rotation_euler_deg": [
+    88.2109983759334,
+    4.25811398710238e-06,
+    29.99999741973147
+   ],
+   "angle_y_deg": 45.7473,
+   "sensor_fit": "VERTICAL"
+  },
+  {
+   "name": "ground",
+   "location": [
+    0.0,
+    119.45770263671875,
+    1.0
+   ],
+   "rotation_euler_deg": [
+    -84.7388785415466,
+    179.999991348578,
+    4.5929601377453644e-07
+   ],
+   "angle_y_deg": 45.7473,
+   "sensor_fit": "VERTICAL"
+  }
+ ],
+ "objects": [
+  "slot00",
+  "slot01",
+  "idle01_u0",
+  "idle05_u0",
+  "idle09_u0",
+  "ground"
+ ],
+ "glb": "C:/consonance-scratch/b-l393-frame/out\\frame393.glb"
+}
