@@ -18,6 +18,18 @@ Read before you design anything: `research/t180_hub_design_philosophy_2026-12-21
 - Build to the car's size, and check it at speed (B:684).
 - **Open, his:** curated per-car spots (B:68) or the generated ring (B:248). The kit keeps the ring unless he says otherwise.
 
+## 01:3x L, his: "look up free open source skills for design and props. Do you think that is required?"
+Looked up (web plus `gh api`). **The best fit is EL4CTEO/blender-skills**: MIT, 28 SKILL.md skills plus 45 headless tools for Blender 5.2/5.3, 6,961 stars, last pushed 2026-12-16. A shallow clone in scratch is at 164b01d.
+- **Why it fits.** It runs Blender in the background, which is the same as our lean for call 2, so no MCP is needed. The skills a kit needs are there: environment-kits (it checks modular pieces against a snap grid and scatters by slope), pbr-materials, texture-baking, lighting-lookdev, export-pipelines, game-optimization and asset-qa.
+- **Network check.** A grep of its .py files found no urllib, no requests calls and no telemetry. It uses subprocess only to launch Blender.
+- **The others:**
+  - arjun988/blender-skills (MIT, 190 skills, including `brutalist-mood` and `archviz`) runs only through the BlenderMCP addon. That is the same addon behind mcp-for-blender, which has a GPL and telemetry history and open CVEs (see Prior work). Read its brutalist and archviz text for ideas only.
+  - majidmanzarpour/blender-game-skills (MIT) has a CLI that sends telemetry by default.
+  - calebrisc/blender-modeler (MIT, 4 stars) has a good loop: a spec, measured geometry checks, then a critique from several views. It is small.
+  - Anthropic's own frontend-design skill is for UI, not props.
+  - No CC0 procedural building generator was found. BuildingNodes has no licence, so it can't be used.
+- **The librarian's answer, a lean, not weighed against a run:** worth doing but not required. The skills don't replace the map's Must-do rows or its tests. What they add is tested headless tools and the habit of checking each result. They are a stranger's instructions loaded into a seat, so pin 164b01d, read the six skills the lap uses before installing them, and install them only into the Blender pane's project `.claude/skills`, not machine-wide. It is a new workflow dependency, **so it waits on his yes.**
+
 ## 01:15 L, his, the scope widened
 His, word for word: "we could re design all of the assets in blender, but damn that means we have to redo the showroom completely, but it will be worth it, reflection point is fine to stay the same"
 - **In scope:** the Showroom, all of it, remade in Blender. That covers the solar car park room (structure, ramp, piers, deck, well trees, ceiling, light fixtures, windows), the turntables, and the high desert around it (ground, creosote, Joshua trees, boulders, fence posts, heliostats). Then the 04:13 set pieces round the hub.
