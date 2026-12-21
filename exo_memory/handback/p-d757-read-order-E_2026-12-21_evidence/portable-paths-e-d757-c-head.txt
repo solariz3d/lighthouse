@@ -1,0 +1,5 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+portable-paths: green — 605 files in scope, 653 known sites, 0 new
+  universe: 468 code (git ls-files under SCOPE_IN, .js/.rs/.ps1/.py)
+          + 137 shipped prose from 16 bundle.resources entr(ies) in consonance/src-tauri/tauri.conf.json, globs expanded · 0 skipped
+  46 baselined site(s) still need fixing (FATAL/DISGUISED/REVIEW) — exempted, NOT fixed. Run --fatal to see them.

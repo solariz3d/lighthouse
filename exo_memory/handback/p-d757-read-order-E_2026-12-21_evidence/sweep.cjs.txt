@@ -1,0 +1,40 @@
+// Differential: head reader with the switch OFF vs base reader with the switch ON, over private and ordinary path forms.
+// A private refusal at base (switch on) must be a private refusal at head (switch off); an ordinary path must not become one.
+const fs = require('fs'), os = require('os'), path = require('path'), Module = require('module');
+const wt = process.argv[2];
+const H = require(path.join(wt, 'consonance/tools/haiku-reader.js'));
+const bsrc = fs.readFileSync(path.join(wt, 'consonance/tools/haiku-reader.base.cjs.tmp'), 'utf8');
+const bm = new Module(path.join(wt, 'consonance/tools/haiku-reader.js')); bm.filename = bm.id; bm.paths = Module._nodeModulePaths(path.dirname(bm.id)); bm._compile(bsrc, bm.id);
+const B = bm.exports;
+const d = fs.mkdtempSync(path.join(os.tmpdir(), 'e-d757-sweep-'));
+const mk = (p, t = 'x\n') => { fs.mkdirSync(path.dirname(path.join(d, p)), { recursive: true }); fs.writeFileSync(path.join(d, p), t); };
+mk('consonance/private/note.txt'); mk('private/third_place/t.txt'); mk('ok/plain.txt'); mk('ok/privateer.txt'); mk('consonance/privatex/n.txt');
+fs.symlinkSync(path.join(d, 'consonance/private'), path.join(d, 'door'), 'junction');
+fs.symlinkSync(path.join(d, 'consonance'), path.join(d, 'cdoor'), 'junction');
+fs.symlinkSync(path.join(d, 'private'), path.join(d, 'pdoor'), 'junction');
+const abs = (p) => path.join(d, p);
+const forms = ['consonance/private/note.txt', 'CONSONANCE/PRIVATE/note.txt', 'consonance\\private\\note.txt', 'consonance/private./note.txt',
+  'consonance/private /note.txt', 'consonance%2fprivate/note.txt', 'consonance%5Cprivate/note.txt', 'ok/../consonance/private/note.txt',
+  'consonance/./private/note.txt', 'consonance//private/note.txt', 'consonance/private:$DATA/note.txt', 'consonance/private/note.txt::$DATA',
+  abs('consonance/private/note.txt'), abs('consonance/private/note.txt').replace(/\\/g, '/'), 'private/third_place/t.txt',
+  'door/note.txt', 'cdoor/private/note.txt', 'pdoor/third_place/t.txt', 'door', 'door/missing.md', 'consonance/private/missing.md',
+  'consonance/private', 'ok/plain.txt', 'ok/privateer.txt', 'consonance/privatex/n.txt', 'ok/missing.md', 'ok', '\u0000bad', ' ', ''];
+const fetchImpl = async () => { throw new Error('no call in a sweep'); };
+const ON = () => ({ on: true, why: 'sweep' }), OFF = () => ({ on: false, why: 'sweep-off' });
+const cls = (t) => /private folder/.test(t) ? 'PRIVATE' : /^haiku-reader off:/.test(t) ? 'OFF' : /REFUSED/.test(t) ? 'REFUSED-other' : 'OTHER:' + t.slice(0, 60);
+(async () => {
+  let bad = 0; const rows = [];
+  for (const g of forms) {
+    const o = { path: g, question: 'q', root: d, ledger: path.join(d, 'u.jsonl'), env: { ANTHROPIC_API_KEY: 'k' }, fetchImpl };
+    let hOff, bOn, hOn;
+    try { hOff = cls((await H.read({ ...o, credit: OFF })).text); } catch (e) { hOff = 'THREW:' + e.code; }
+    try { bOn = cls((await B.read({ ...o, credit: ON })).text); } catch (e) { bOn = 'THREW:' + e.code; }
+    try { hOn = cls((await H.read({ ...o, credit: ON })).text); } catch (e) { hOn = 'THREW:' + e.code; }
+    const lost = bOn === 'PRIVATE' && hOff !== 'PRIVATE';
+    const newPriv = bOn !== 'PRIVATE' && (hOff === 'PRIVATE' || hOn === 'PRIVATE');
+    if (lost) bad++;
+    rows.push(`${lost ? 'LOST ' : newPriv ? 'NEW  ' : '     '}${JSON.stringify(g.startsWith(d) ? '<tmp>' + g.slice(d.length) : g).padEnd(44)} base-on ${bOn.padEnd(14)} head-off ${hOff.padEnd(14)} head-on ${hOn}`);
+  }
+  console.log(rows.join('\n')); console.log(`forms ${forms.length}, private at base-on but not at head-off: ${bad}`);
+  fs.rmSync(d, { recursive: true, force: true });
+})();
