@@ -63,3 +63,10 @@ Files: `haiku_helper_prior_art_2026-12-21.md` (H1, outside), `haiku_seams_claude
 3. **Consonance's homes for it:** C's `haiku_read` verb (L395, built); `log-trim.js` for long Bash output; the `call_librarian` digest; the Settings checkbox pattern; no SDK needed for single calls (H3).
 4. **Haiku 5.5 itself:** 1M context, images yes, default effort medium; at low effort on long agent prompts it "skip[s] a check" and stops early (H1 :56, :64-65). C's reader sets effort low (haiku-reader.js:69 on c-l395-reader): fine in principle for one line-picking call, but the first live run compares low against medium on the fixtures. Separate helper calls do not break a seat's cache; switching a seat's own model does (H1 finding 5).
 5. **Gaps:** no measured omission rate for extractive helpers on tool output; no data on cascades for multi-turn coding agents; Read/Grep output shapes for the hook (H1 "Not reached", H2 "Not reached").
+
+## Effort for Haiku (his, 05:36): "but i am thinking, shouldnt the effort for haiku be higher? since it wouldnt make it that much more expensive, and we need it to reason as best as it can"
+- Haiku 5.5 takes all five levels, low, medium, high, xhigh, max; medium is the default and the docs' starting point; they advise comparing two or three levels on your own evals (platform.claude.com/docs/en/build-with-claude/effort; prompting-claude-haiku-5-5).
+- Cost: effort spends output (thinking) tokens. A 30K-in call is $0.0035 at 1K out, $0.0050 at 4K, $0.0060 at 6K: 57k, 40k, 33k calls per $200. He is right that it barely moves the budget.
+- The real cost is time: an automatic trim makes the seat wait on every long Bash result.
+- Lean: default high for every Haiku job (low "skip[s] a check", H1 :56). The first live run compares high, xhigh and max on the reader's fixtures for picks and seconds; the best that does not stall the automatic hook is the default. MAX_TOKENS must rise with it, since thinking counts against it.
+- Owed to the L395 collation: C's reader has EFFORT 'low' (haiku-reader.js:69, marked a keeper's number pending his word); his word now says higher.
