@@ -1,0 +1,28 @@
+✔ the counts: worktrees per repo, unregistered app-* entries, fake roots, our long-running processes, and a proxy count it has read (456.9659ms)
+✔ a stick-waiter left running from the removed USB mode is listed like any long-running process of ours, not passed as infrastructure (403.3474ms)
+✔ a proxy read of 0 is printed as UNCALIBRATED, never as 0, when no control proxy raised the count (434.7959ms)
+✔ a proxy read of 0 from an enumerator that cannot see the taskbar says it is blind (428.8887ms)
+✔ a proxy read of 0 counts once a control proxy was seen to raise the count and leave again (419.1537ms)
+✔ with no repos and no strays folder given, it counts its own repository and says the stray scan was not run, naming nothing of the original machine (33.9748ms)
+✔ the leftovers key of ~/.consonance.json supplies the repos, the names-only repos and the strays, and what is passed in wins over it (424.5891ms)
+✔ a leftovers key of the wrong shape is refused by name, and an unreadable config falls back to the neutral default (4.8761ms)
+✔ a process counts as ours when it runs in a given repo, one of its registered worktrees, the strays folder or the scratch root, and not in a folder it was not given (403.4434ms)
+✔ a names-only repo is counted from the names in its worktrees folder, and none of its worktree entries is opened (461.7095ms)
+✔ a repo given as one of its own linked worktrees (.git is a file there) counts the main repository's registered worktrees (408.6841ms)
+✔ a PowerShell JSON line with a raw control character inside a string still parses, and the character is kept (0.3214ms)
+✔ the CLI refuses a flag it does not know and --strays without --prefix, and says why (70.0134ms)
+✔ orphan browsers: a headless browser root whose parent is gone is listed by profile prefix; its renderers, a root with a live parent, a windowed Chrome and a pseudo-console are not (32.6995ms)
+✔ orphan browsers: none is printed as 0, and the report says it is read-only (32.2478ms)
+✔ --reap-browsers ends only t180 orphans, each still the same process when it is ended, and says what it ended (0.2368ms)
+✔ --reap-browsers leaves a pid that is no longer the same process (gone, or started again since the survey) and a kill that fails is said (0.2371ms)
+✔ the CLI is read-only without --reap-browsers: a survey ends nothing (34.6028ms)
+✔ a held app-* folder is listed as held with its reason, not as a stray; a hold nested inside one holds it too (413.9095ms)
+✔ an orphan of ours (its parent gone, or its parent pid now a younger process) is listed from 15 min; a parented one still waits for --min-age (0.2725ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4523.1968
