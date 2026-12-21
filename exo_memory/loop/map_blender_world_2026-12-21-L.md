@@ -340,3 +340,13 @@ His, word for word: "was just thinking, i dont want the world to just be a flat 
   - Precision: float32 at 4 km from the origin is 4096 × 2^-23 ≈ 0.49 mm a step, so 8 km with the origin at the hub is safe for hub, builder and AC (computed, not run).
   - What it asks: terrain LOD (an 8 km heightfield at 2 m is about 16M vertices, impossible as one mesh). Detail only near the corridors and the camera views, coarse elsewhere. Must 6 (no new stutter) and the builder preview's frame budget rule it.
   - Next: this is its own lap after L393 stage 1 (the world layout: terrain, zones as grey blocks, stills from above and from the idle cameras). Its own map is owed by the librarian once his burst settles.
+
+## 03:1x L, his: the blockout aims at today's hub
+His, word for word: "well a good shape for the interior to go off of is the current hub, good thing to aim for"
+- **Must 13, today's room is the target.** The L3 Showroom blockout takes today's room as its shape, read from the code, not from stills: `app/home/world/themes/solar_carpark.js` at b7b840924:
+  - :48-51: CEIL 7.4 soffit, EDGE_B 6.5, SLAB_T 0.45, so floor to floor is 7.85 (:63, FTF); EDGE_OUT 18 from the ring to the open edge; parapet 1.1; columns 1.05; facade fins 0.6 × 1.6 at a 5.3 pitch.
+  - :70, :92-94: the ring rr = max(ringRadius(N), 21.75). The slab is a square of half-width rr + 18, with the column grid (HALF − 7.1)/2.5 (:94, :117).
+  - :69: today's ramp sits in the well at centre-line radius 11.2 with a 4.6 lane.
+  - The P1, P2 and roof levels take the same slab and grid, stacked at FTF.
+- **The helix fits the same well (computed, not run).** Must 10's helix (5.5 m inside, 6.9 m lane) has its outer edge at 12.4 m. Today's ramp spans 8.9-13.5 m (11.2 ± 2.3). So the drivable helix stands inside today's footprint, with the ring and the walk unchanged. One level at 12% takes 7.85 / 0.12 ≈ 65 m of centre line, about 1.2 turns at a centre radius of 8.95 m, plus transitions.
+- **Test, pose for pose:** B's blockout stills against E's stills of today's hub (e-l393-hubstills/out/, 12 idle poses, GREEN). The same columns, edges, ring and well sit in the same place in each frame. A pose where they differ is a finding, not a style choice.
