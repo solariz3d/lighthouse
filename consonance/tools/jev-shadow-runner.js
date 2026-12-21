@@ -3,8 +3,8 @@
  *
  *   node consonance/tools/jev-shadow-runner.js --app-pid <pid> [--shadow-every <sec>] [--max-calls <n>] [--daily-cap <n>]
  *
- * STARTED BY THE APP until D164 (2026-09-27), never by a service. `main.rs` spawned it beside the exit waiter on every launch (start_jev_shadow,
- * next to start_exit_waiter; L059 §3 made that call site unconditional), windowless, with the app's own pid. It exits
+ * STARTED BY THE APP until D164 (2026-09-27), never by a service. `main.rs` spawned it on every launch (start_jev_shadow,
+ * beside the USB stick's exit waiter, which the app no longer starts since D757; L059 §3 made that call site unconditional), windowless, with the app's own pid. It exits
  * by itself when that pid dies. It is not a scheduled task, not a service, and it has no WakeToRun.
  *
  * ONE PROCESS, IN-PROCESS CALLS. `capture` every 3 s (a job lives >= 8.3 s, D103) and `shadow` on a cadence, both
