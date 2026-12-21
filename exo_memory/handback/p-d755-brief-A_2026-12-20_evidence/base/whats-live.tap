@@ -1,0 +1,23 @@
+[32m✔ RED: source committed after the running binary was built [90m(1.0927ms)[39m[39m
+[32m✔ RED: rebuilt but not restarted [90m(0.1064ms)[39m[39m
+[32m✔ RED twice: both conditions at once are both reported [90m(0.0808ms)[39m[39m
+[32m✔ GREEN: binary built after the newest source commit, and the process started after that [90m(0.3422ms)[39m[39m
+[32m✔ GREEN: equal timestamps are not stale — a build in the same second is not behind [90m(0.0837ms)[39m[39m
+[32m✔ missing inputs never manufacture a RED [90m(0.0606ms)[39m[39m
+[32m✔ the live dream set is the per-instance one, never the retired repo pool [90m(4.1838ms)[39m[39m
+[32m✔ check() names the profile that is NOT running, so nobody measures it [90m(272.2415ms)[39m[39m
+[32m✔ APP RULE (D454): with nothing in ~/.consonance.json the board is under USERPROFILE/.consonance and the dreams under USERPROFILE/claude-instances [90m(827.3222ms)[39m[39m
+[32m✔ I2 (RED FIRST) the 11-13 case: only src/MAP.md changed, no build input is newer than the exe: NOT stale, and the two unbundled research files are named apart [90m(0.5858ms)[39m[39m
+[32m✔ I2 the 11-03 true-stale case: main.rs, mcp.rs, brief/BUILDING.md and brief/COMMITTEE.md newer than the exe: RED, each named [90m(0.8815ms)[39m[39m
+[32m✔ I2 edge: Cargo.lock newer is RED (cargo fingerprints it, and it is not in the dep-info) [90m(0.5207ms)[39m[39m
+[32m✔ I2 edge (the second reader's weak spot): a ui/ file or build.rs newer is RED, not only src/*.rs and brief/*.md [90m(0.403ms)[39m[39m
+[32m✔ I2 edge: no dep-info is "inputs not readable", never a silent green [90m(0.0795ms)[39m[39m
+[32m✔ I2 the dep-info parse: one target line, an escaped space kept inside a path, ".." resolved [90m(0.0808ms)[39m[39m
+[34mℹ tests 15[39m
+[34mℹ suites 0[39m
+[34mℹ pass 15[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 1158.6962[39m
