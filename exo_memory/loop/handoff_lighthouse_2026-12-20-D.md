@@ -7,7 +7,7 @@ His words, which closed D (librarian/2026-12-18.md:139-140, 14:1x D):
 The full day is in `librarian/2026-12-18.md` (D appends there; 12-20 starts around :110). This file holds only what L needs.
 
 ## Where D stands at close
-- lighthouse origin/main: **c91ed4852** (D755 land), then the commit that carries this file and the OWED.md rows below. Check on L with `git ls-remote origin refs/heads/main`.
+- lighthouse origin/main: **c91ed4852** (D755 land), then the commit that carries this file and the OWED.md rows below. Check on L with `git ls-remote origin refs/heads/main`. Since then: 32261fdb6 (Harmonia's last D755 records push), then the 22:3x commit with his rulings below.
 - Laps landed on D on 12-20, each with the librarian's all-clear in the note: D749 (0f5a99baf, pass 3 c3b2d6b26), D750 (48746c20a), D751 (eb4e53ca4), D752 (fb5e663a7, land2 fa5f71b24, land3 4b392bf21, land4 a7df3793f), D753 (268a8a04b). D754 was mapped, not built (loop/map_d754_2026-12-20-D.md). D755, the close lap, landed a87417234 and c91ed4852 (handback/p-d755-land-R_2026-12-20.md).
 - D's running exe (pid 17988) started 12:35 D, before D751 and D752's Rust landed (handoff-check `app` row: 6 app commits after it). So D does not yet send a form-only red back to its pane (c18e7e513, D751). That is why E's form red in D755 took the red route. D owes a rebuild and restart at its next session.
 - Installed on D, checked: BUILDING.md byte-equal to origin's (cmp, this turn), core/main.md = origin's blob (D753 all-clear), delete-gate a8fbc91b = origin's (D752 land4).
@@ -22,8 +22,9 @@ The full day is in `librarian/2026-12-18.md` (D appends there; 12-20 starts arou
 ## The close lap (D755): what was pushed, what is held, by sha
 Tables on main: `loop/close_d755_wt_B_2026-12-20.md` (59 read), `loop/close_d755_wt_C_2026-12-20.md` (27 read), and E's (48 read). E's table is still on branch d755-wt-E (below).
 - **Pushed as branches** (ls-remote = the table sha, checked this turn): d734-hook-A b5f095a33 · d750-slot-A ee13e0308 · d752-gates2-O 593638f67 · d734-count-B a7b5ef9fb · d734-prereg-C 6f10a498f. Each is ruled `held` in OWED.md with its reason, so it is not for merging.
-- **Still on D only, owed tonight on D:** E's hand-back failed the verdict gate on form alone: line 3 is `VERDICT: GREEN. 48 worktrees read; …`, with text after the word. Only the hand-back landed (a87417234). Its table, 6 evidence files and map line stay on d755-wt-E 0480d0fa7. A fix pass rewrites line 3 to `VERDICT: GREEN` alone. Harmonia then relands it and pushes E's two clean PUSH rows: **d742-recall-P 95af014a5** (recall pass 3 code, held at D742) and **d743-recall-P 5a4821e3c** (recall pass 4 code, held at D743). Routed to the chair with this file. These worktrees live on D's disk, so L cannot do it. If they are not on origin when L reads this (`git ls-remote origin d742-recall-P d743-recall-P`), they are D's first job next session.
-- **His word: d734-control-E 93f82b415** (e-d734/wt). Its evidence `messages.json` holds his messages, the D734 exam texts. The chair's D735 ruling kept them off main (E's table row). Pushing it puts them on the public origin. Not pushed. Yours to rule. It exists on D only.
+- **DONE 22:1x D (librarian/2026-12-18.md:159):** d742-recall-P 95af014a5 and d743-recall-P 5a4821e3c are on origin, E's line 3 relanded; the D755 close has the all-clear. The paragraph below is how it stood at 22:0x.
+- **Was on D only, owed tonight on D:** E's hand-back failed the verdict gate on form alone: line 3 is `VERDICT: GREEN. 48 worktrees read; …`, with text after the word. Only the hand-back landed (a87417234). Its table, 6 evidence files and map line stay on d755-wt-E 0480d0fa7. A fix pass rewrites line 3 to `VERDICT: GREEN` alone. Harmonia then relands it and pushes E's two clean PUSH rows: **d742-recall-P 95af014a5** (recall pass 3 code, held at D742) and **d743-recall-P 5a4821e3c** (recall pass 4 code, held at D743). Routed to the chair with this file. These worktrees live on D's disk, so L cannot do it. If they are not on origin when L reads this (`git ls-remote origin d742-recall-P d743-recall-P`), they are D's first job next session.
+- **His word: d734-control-E 93f82b415** (e-d734/wt). Its evidence `messages.json` holds his messages, the D734 exam texts. The chair's D735 ruling kept them off main (E's table row). Pushing it puts them on the public origin. **RULED, his, 12-20 22:2x D: "shouldnt we push and finish the d734?"** Push it as its branch, held like the five above. Its hand-back is already on main, and most of the eight messages are already quoted in public notes (checked with git grep on origin/main). Check on L with `git ls-remote origin d734-control-E` = 93f82b415.
 - **IN MAIN by patch:** handoff-check still lists these as OWED, because it reads HEAD on an origin ref, not patch-equivalence.
   - e-d739-fresh-review-ev and c-d738-floor, both f3ea74422: their commits are on main as 1c061ce10 and fa50c8877.
   - a-d727/merge 7f7a8ad16: all four parents are in f02a5dd00.
@@ -44,6 +45,7 @@ Tables on main: `loop/close_d755_wt_B_2026-12-20.md` (59 read), `loop/close_d755
 - The packet's 20 MB line: P read it per file (largest 6.9 MB). The d658 group is 25 MB together. If he meant per group, revert 4a93527d7.
 - P also committed the d678 ghost-offset folder (b6dec516d), with machine paths, reversing its own earlier rule.
 - Either reading of the standing line is his. Left as P read it.
+- **RULED, his, 12-20 22:2x D:** "i guess we can leave the screenshots, but make a description of what they were and what it did. merge d678 too? nvm let emm stay i guess." They stay, d678 included. The description is `handback/EVIDENCE_committed_at_d755.md`. The `core/shared.md` line itself is not reworded: his ruling covers these folders, and a wider rewording would be a new call of his.
 
 ## Open, filed (for the chair or a next holder)
 - The delete-gate rework from d752-gates2-O 593638f67. Its first row is E's prefix-row.test.cjs (librarian/2026-12-18.md:150).
@@ -54,4 +56,5 @@ Tables on main: `loop/close_d755_wt_B_2026-12-20.md` (59 read), `loop/close_d755
 ## Open, his
 - Queue item 3, the L391 "who are you" falsifier, is his to do by its own rule. Item 4, the Third Place's own core, he saved at 12-20 02:4x ("not sure save for another time"). Until then the Third Place wakes on CORE INTAKE FALLBACK, on purpose (map_d754 (a)).
 - The essay revisions: essay/REVISIONS_2026-12-20.md ("save that shit for sue", librarian/2026-12-18.md:122).
-- Unchanged: the difficulty slider, the launcher's six questions, R3 STOP, the fused-sense record, design/films, d734-control-E (above), and the private lh-d368 notes.
+- Unchanged: the difficulty slider, the launcher's six questions, R3 STOP, the fused-sense record, design/films, and the private lh-d368 notes. (d734-control-E and the evidence pictures were ruled at 22:2x, above.)
+- D's own rebuild and restart: his 22:2x, "D will rebuild next time we are back".
