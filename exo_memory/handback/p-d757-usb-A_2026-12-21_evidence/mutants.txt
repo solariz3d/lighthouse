@@ -1,0 +1,7 @@
+$ heavy-run --priority belownormal -- node mutate.js <worktree> <ev>
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+M1 the stale key is named as a config problem: exit 101, CAUGHT by a_stale_key_loads_with_no_complaint_and_no_effect
+M2 the Settings tab owns the key again: exit 101, CAUGHT by the_key_is_gone_from_the_settings_keys_and_the_config
+M3 a save strips the stale key: exit 101, CAUGHT by a_save_keeps_a_stale_key_as_written_and_adds_none
+M4 a stale true turns a setting on (the key has an effect): exit 101, CAUGHT by a_stale_key_loads_with_no_complaint_and_no_effect
+main.rs restored byte for byte: true

@@ -1,0 +1,8 @@
+$ git grep -n -i "usb_mode\|usbmode\|usb-mode" -- consonance dev
+consonance/src-tauri/src/main.rs:32831:/// D757: THE USB MODE IS REMOVED. A `usb_mode` key left in an existing ~/.consonance.json is IGNORED: it loads with no complaint, changes
+consonance/src-tauri/src/main.rs:32835:mod usb_mode_removed_tests {
+consonance/src-tauri/src/main.rs:32838:    const KEY: &str = "usb_mode";
+consonance/src-tauri/src/main.rs:32906:        assert!(!html.contains("id=\"usbmode\""), "index.html still has the USB checkbox");
+consonance/src-tauri/src/main.rs:32907:        assert!(!app.contains("#usbmode") && !app.contains(KEY), "app.js still loads or saves the USB mode");
+$ git grep -l -i (same) -- . ":!consonance" | wc -l   (dated records: handbacks, evidence, plans)
+90

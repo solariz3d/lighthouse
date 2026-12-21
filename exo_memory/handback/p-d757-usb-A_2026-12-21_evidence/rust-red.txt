@@ -1,0 +1,14 @@
+$ cargo test --bin consonance usb_mode_removed   (new tests, before the removal; base 1036e1e39 + the test module only)
+test usb_mode_removed_tests::the_key_is_gone_from_the_settings_keys_and_the_config ... FAILED
+test usb_mode_removed_tests::the_settings_tab_no_longer_offers_it ... FAILED
+test usb_mode_removed_tests::a_stale_key_loads_with_no_complaint_and_no_effect ... FAILED
+test usb_mode_removed_tests::a_save_keeps_a_stale_key_as_written_and_adds_none ... FAILED
+thread 'usb_mode_removed_tests::the_key_is_gone_from_the_settings_keys_and_the_config' (10012) panicked at src\main.rs:33219:9:
+SETTINGS_KEYS still owns usb_mode
+thread 'usb_mode_removed_tests::the_settings_tab_no_longer_offers_it' (14160) panicked at src\main.rs:33251:9:
+index.html still has the USB checkbox
+thread 'usb_mode_removed_tests::a_stale_key_loads_with_no_complaint_and_no_effect' (14372) panicked at src\main.rs:33212:13:
+assertion `left == right` failed: usb_mode: true changed the config
+thread 'usb_mode_removed_tests::a_save_keeps_a_stale_key_as_written_and_adds_none' (19552) panicked at src\main.rs:33235:9:
+assertion `left == right` failed: a save changed or dropped the stale key
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 2056 filtered out; finished in 0.01s

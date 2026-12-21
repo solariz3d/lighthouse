@@ -1,0 +1,2 @@
+$ node consonance/tools/portable-paths.js
+portable-paths: green — 604 files in scope, 650 known sites, 0 new

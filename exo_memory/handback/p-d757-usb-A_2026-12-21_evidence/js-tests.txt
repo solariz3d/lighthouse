@@ -1,0 +1,23 @@
+✔ persist(): the setting is written before save_config, inside persist() (0.1392ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.2524
+--- run-preset (plain script)
+  ok   persist(): the picked preset is written back; a value the select cannot show is left as the config wrote it (never guessed to normal)
+
+3 passed, 0 failed
+--- stick.test.js (untouched, reads stick_state's shape)
+✔ ui\stick.test.js (52.3608ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.3067
