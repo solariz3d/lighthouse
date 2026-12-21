@@ -1,4 +1,6 @@
-# Plan: a desktop hand for the room (2026-12-21, L) — research done, nothing installed
+# Plan: a desktop hand for the room (2026-12-21, L) — PARKED 01:06 L at his word, nothing installed
+
+His, 01:06 L: "maybe lets forget about it for now. Im sure anthropic will deliver their own native skydive later this week". Reopen when Anthropic ships native computer use our seats can call, or at his word.
 
 His, 00:50 L: "but see, connect the dots, if you use the desktop, you can use the applications within it"
 His, 00:56 L: "do you want it? ... before we implement it, lets plan and research how it could be implemented into our work flow, or even run along side of it in a way?? i have no clue"
