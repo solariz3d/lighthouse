@@ -72,12 +72,14 @@ function stripHeredocs(command) {
  * seat deletes, and `build` is the cd's, not the session's). A `cd` / `pushd` / `Set-Location` / `sl` / `chdir` moves the segments after it. Split on && || ; |
  * and newlines, INSIDE quotes too: a quoted string may be a `bash -c` / `pwsh -c` script, and Bash, PowerShell and a `#` comment pair quotes differently, so
  * the gate does not read quotes (D752 gates2: a quote-aware split let through deletes this one refused; a grep whose pattern spells a delete is refused).
- * Then the command is read a SECOND time with ( ) and backticks as breaks too, so a delete inside $( ) or `…` is a segment of its own; each reading starts
- * from the session's cwd. More segments, never fewer: the first reading is the split as it always was.
+ * Then the command is read a SECOND time with ( ) { } & quotes and backticks as breaks too, so a delete that opens a quoted string (`pwsh -c 'Remove-Item
+ * -Recurse x'`), sits inside $( ) / `…` / { }, or follows a lone & (Bash's background, PowerShell's call) is a segment of its own; each reading starts from
+ * the session's cwd. More segments, never fewer: the first reading is the split as it always was, and only it reads a quoted path or cd target whole. The
+ * second reading's extra targets can only add refusals (a quoted `cd "a b"` reads there as a bare cd, home).
  */
 function segments(command, cwd) {
-  const out = [], text = stripHeredocs(command), readings = [text];
-  if (/[`()]/.test(text)) readings.push(text.replace(/[`()]/g, '\n'));
+  const out = [], text = stripHeredocs(command), readings = [text], broken = text.replace(/[`(){}&'"]/g, '\n');
+  if (broken !== text) readings.push(broken);
   for (const reading of readings) {
     let dir = path.resolve(cwd || process.cwd());
     for (const seg of reading.split(/&&|\|\||[;|\n]/)) {

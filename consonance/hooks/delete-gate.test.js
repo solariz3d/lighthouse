@@ -121,7 +121,34 @@ test('RED (E, D752 review): a delete inside $( ) or backticks, in or out of doub
     assert.equal(r.deny, true, `${c}\n${r.out}`); assert.ok(r.reason.includes(t.link), `names the junction: ${r.reason}`);
   }
 });
-test('a target named in both readings of a command (as written, and with ( ) and backticks as breaks) is checked once', () => {
+test('RED (R, D752 land2): a delete that opens a quoted -c / -Command string, single- or double-quoted, is refused', () => {
+  const t = tree(), data = tmp('dgd-');
+  for (const [c, tool] of [["powershell -NoProfile -Command 'Remove-Item -Recurse -Force worktree'", 'PowerShell'], ["powershell -Command 'Get-Date; Remove-Item -Recurse worktree'", 'PowerShell'],
+    ["pwsh -c 'Remove-Item -Recurse worktree'", 'PowerShell'], ['pwsh -c "Remove-Item worktree -Recurse"', 'PowerShell'], ["bash -c 'rm -rf worktree'", 'Bash'], ['sh -c "rm -r worktree"', 'Bash']]) {
+    const r = runHook(cmd(c, t.root, tool), data);
+    assert.equal(r.deny, true, `${c}\n${r.out}`); assert.ok(r.reason.includes(t.link), `names the junction: ${r.reason}`);
+  }
+});
+test('RED (base\'s older holes): a delete after a lone & (Bash background, PowerShell call) or inside { } is refused', () => {
+  const t = tree(), data = tmp('dgd-');
+  for (const [c, tool] of [['sleep 1 & rm -rf worktree', 'Bash'], ['{ rm -rf worktree; }', 'Bash'], ['& Remove-Item -Recurse worktree', 'PowerShell'],
+    ['Invoke-Command -ScriptBlock {Remove-Item -Recurse worktree}', 'PowerShell']]) {
+    const r = runHook(cmd(c, t.root, tool), data);
+    assert.equal(r.deny, true, `${c}\n${r.out}`); assert.ok(r.reason.includes(t.link), `names the junction: ${r.reason}`);
+  }
+});
+test('a delete inside a -c string whose target is a quoted path with a space is refused (only the quote-blind first reading reads that path whole)', () => {
+  const root = tmp('dg-'), wt = path.join(root, 'work tree'), precious = path.join(root, 'precious');
+  fs.mkdirSync(wt); fs.mkdirSync(precious); fs.writeFileSync(path.join(precious, 'keep.txt'), 'irreplaceable');
+  fs.symlinkSync(precious, path.join(wt, 'reads'), 'junction');
+  const data = tmp('dgd-');
+  for (const [c, tool] of [['bash -c \'true; rm -rf "work tree"\'', 'Bash'], ['powershell -Command \'Get-Date; Remove-Item -Recurse "work tree"\'', 'PowerShell']]) {
+    const r = runHook(cmd(c, root, tool), data);
+    assert.equal(r.deny, true, `${c}\n${r.out}`); assert.ok(r.reason.includes(path.join(wt, 'reads')), `names the junction: ${r.reason}`);
+  }
+  assert.equal(fs.readFileSync(path.join(precious, 'keep.txt'), 'utf8'), 'irreplaceable');
+});
+test('a target named in both readings of a command (as written, and with ( ) { } & quotes and backticks as breaks) is checked once', () => {
   const t = tree({ link: false });
   const d = G.decide('echo "(x)" && rm -rf worktree', t.root);
   assert.equal(d.decision, 'allow');
