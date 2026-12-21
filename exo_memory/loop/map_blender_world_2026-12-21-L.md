@@ -56,7 +56,15 @@ His, word for word (first lines; the rest is in librarian/2026-12-21.laptop.md 0
   1. This lap: the Showroom kit, drivable to AC's rules.
   2. The desert and the props.
   3. ~~The hub track built in code (7b, B:633)~~. **RULED 01:39 L, his: "i make the track myself in the track builder, you just make the world and the hub, then we combine them".** The track is his, made by hand in the builder. The room makes the world and the hub, and then combines them. So the room owes him a world he can build inside (step 4), and the combine step (step 5).
-  4. The builder's world preview.
+  4. The builder's world preview. **His, 01:40 L: "Properly scaled so the track I draw in the builder gets placed in the exact same spot and sizing as it shows in the builder".**
+     - **Must 12, one world frame.** The hub, the builder's preview and AC share one origin, one scale and one heading. That frame is metres, Y up, with the origin at the hub's centre at ground level.
+     - The builder already exports Y up in metres, as AC does, and Blender's importer turns that into Z up itself (builder origin/main `src/export/gltf.js`:8). So the scale and the axes are already shared.
+     - What is not fixed yet is where the hub sits in the track's frame, and which way it faces.
+     - **The test** uses one lopsided marker placed in Blender at a known spot. It must land within 1 cm, at the same heading, in all of these:
+       - the glb the hub loads;
+       - the builder's preview;
+       - the kn5 the combine writes.
+     - The world comes into the builder as fixed scenery the track is drawn inside. It is never moved to fit the track.
   5. AC: the hub building and the track, together, as one release.
 - **01:3x L, his: "look into how the assetto t-180s drive just as a refresher for designing the ramp slope".** Read from `research/t180_car_how_it_works_2026-11-27.md`, built against the installed v0.12.0 car.
   - **At ramp speed it is an ordinary car.** Its downforce is linear in speed and zero at rest (:18, :214). Grip is stock tyre grip (:146). So a slope of 12% or less holds it like any car, and slope is not the limit.
