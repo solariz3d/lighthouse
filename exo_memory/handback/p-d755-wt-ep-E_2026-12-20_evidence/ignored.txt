@@ -1,0 +1,17 @@
+e-d727/wt: consonance/src-tauri/gen/ 
+e-d729/wt: consonance/src-tauri/gen/ 
+E-d736-trim: consonance/src-tauri/gen/ 
+e-d738-tools: consonance/src-tauri/gen/ 
+e-d739-fresh-review-ev: consonance/src-tauri/gen/ 
+e-d740-fresh2-review-ev: consonance/src-tauri/gen/ 
+e-d741-cut-review-ev: consonance/src-tauri/gen/ 
+e-d742-cut-review-ev: consonance/src-tauri/gen/ 
+e-d752-review: consonance/src-tauri/gen/ 
+e-l370: consonance/src-tauri/gen/ 
+p-d681: consonance/src-tauri/gen/ 
+p-d727/wt: consonance/src-tauri/gen/ 
+p-d738-g2probe: consonance/src-tauri/gen/ 
+p-d745-rust: consonance/src-tauri/gen/ 
+p-l370-base: consonance/src-tauri/gen/ 
+p-l374: consonance/src-tauri/gen/ 
+p-l374-red: consonance/src-tauri/gen/ 
