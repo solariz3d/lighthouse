@@ -1,0 +1,9 @@
+#   ok   a deleted file is reported as DELETED
+#   FAIL exo_memory/ has lost from the reading path ONLY the acknowledged departures (all-time)
+# FORGET-RATE — exo_memory/   31974c8..HEAD
+#   DELETED            6
+#             exo_memory/third_place/TO_THE_NEXT_ONE_recognition_2026-12-21.md
+# +   'exo_memory/third_place/TO_THE_NEXT_ONE_recognition_2026-12-21.md',
+# tests 1
+# pass 0
+# fail 1

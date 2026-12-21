@@ -1,0 +1,14 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+== base 3fa54a453bbc5ccd48b8c8b954fc0f14a6a95cc3 dirty=0
+base forget-rate: # tests 1 # pass 1 # fail 0  :: 
+base sourced: # tests 10 # pass 9 # fail 1  :: a real transcript produces a non-zero denominator|
+base cargo rc=101 :: test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 2052 filtered out; finished in 0.37s :: LIBRARIAN WORST CASE (light) 145055 B :: FAILED: mcp::haiku_read_tests::a_question_with_shell_characters_is_one_argument mcp::haiku_read_tests::the_verb_returns_the_tools_output_unchanged intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000 
+== mid f06eea77aa0959c992dca09cf48b8af22f33919e dirty=0
+mid forget-rate: # tests 1 # pass 1 # fail 0  :: 
+mid sourced: # tests 10 # pass 9 # fail 1  :: a real transcript produces a non-zero denominator|
+mid cargo rc=101 :: test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 2052 filtered out; finished in 0.37s :: LIBRARIAN WORST CASE (light) 145038 B :: FAILED: mcp::haiku_read_tests::a_question_with_shell_characters_is_one_argument mcp::haiku_read_tests::the_verb_returns_the_tools_output_unchanged intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000 
+== ours 3fcb2de4273951c2d3c820a5516e5851a51633da dirty=0
+ours forget-rate: # tests 1 # pass 0 # fail 1  :: consonance\\tools\\forget-rate.test.js|
+ours sourced: # tests 10 # pass 9 # fail 1  :: a real transcript produces a non-zero denominator|
+ours cargo rc=101 :: test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 2052 filtered out; finished in 0.37s :: LIBRARIAN WORST CASE (light) 145099 B :: FAILED: mcp::haiku_read_tests::a_question_with_shell_characters_is_one_argument mcp::haiku_read_tests::the_verb_returns_the_tools_output_unchanged intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000 
+exit=0

@@ -1,0 +1,11 @@
+touched-tests: 3fa54a453..HEAD in C:\consonance-scratch\r-d756-reland
+touched-tests: 42 files changed · 25 test files selected of 236 · 1 cargo command · 36 changed files read by no test
+FAIL   consonance\tools\carrier-drift.test.js  (exit 1)
+FAIL   consonance\tools\gen-consumer.test.js  (exit 1)
+js-suite: 23 green · 2 failed · 0 crashed · 0 silent · 0 canary · 0 sang · 0 not-run · 0 class-error  (of 25)
+js-suite: 23 green · 2 failed · 0 crashed · 0 silent · 0 canary · 0 sang · 0 not-run · 0 class-error  (of 25)
+FAILED: consonance\tools\carrier-drift.test.js
+FAILED: consonance\tools\gen-consumer.test.js
+touched-tests: js-suite exit 1
+  test result: ok. 328 passed; 0 failed; 1 ignored; 0 measured; 1727 filtered out; finished in 182.27s
+touched-tests: RED over 25 test files and 1 cargo command(s).

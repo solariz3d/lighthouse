@@ -1,0 +1,5 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+== originmain 910130793b529dc5f90af628f709364d8ff58d66 dirty=0
+originmain sourced: # tests 10 # pass 9 # fail 1  :: a real transcript produces a non-zero denominator|
+originmain cargo rc=101 :: test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 2023 filtered out; finished in 0.38s :: LIBRARIAN WORST CASE (light) 145020 B :: FAILED: mcp::haiku_read_tests::a_question_with_shell_characters_is_one_argument mcp::haiku_read_tests::the_verb_returns_the_tools_output_unchanged intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000 
+exit=0
