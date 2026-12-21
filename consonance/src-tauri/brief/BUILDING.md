@@ -292,6 +292,14 @@ his process list or his disk is ours to clean, and he should never be the one to
     and a wrong skip is the one harmful case. Falsifier (the librarian's): a pane that skipped a cut by the marker makes more re-reads
     in its next lap than the cut panes (`usage-ledger.js --rereads`; the app writes a "cut skipped by same lap" board row at each skip).
 
+11. The map's READ FIRST block, word for word. When the lap's map carries a READ FIRST list (the research the design stands on),
+    the chair copies it unchanged into every pane packet and into Harmonia's landing packet, and each hand-back names, by item
+    number, which of those it opened and which it did not.
+    Why: research read only by the seat that planned the lap never reaches the seats that build and judge it; the keeper asked
+    that the builders, the chair and Harmonia see it too (`exo_memory/loop/map_blender_world_2026-12-21-L.md`:218). L393 was
+    the first lap to carry it. Falsifier: three laps on, a lap whose map has a READ FIRST block and whose hand-backs carry no
+    `READ FIRST opened:` line (`grep -L "READ FIRST opened" exo_memory/handback/p-<lap>-*`).
+
 ---
 
 ## The order of a dispatch
