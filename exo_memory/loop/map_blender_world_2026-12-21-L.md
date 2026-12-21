@@ -40,6 +40,16 @@ Answered 01:2x after two searches. Godot is off the table.
 - **The spike's falsifiers:** ray queries aren't offered on his adapter; the frame misses 144 Hz with RT on; or the native window and the hub's UI can't sit together without flicker.
 - His call: whether to run the spike, and when (after L392 at the earliest).
 
+## 01:23 L, his: "do you think we should just push three.js to its max and it would be more than enough?"
+Answered yes, with what pushes it.
+- **The scene is almost all static.** The room and the desert hold still; only the cars, the sun and the turntables move. That is the case where light baked offline by Cycles beats live RT on a laptop GPU at 144 Hz.
+- **The paint already reflects the room.** A one-time PMREM capture from inside (`solar_carpark.js` "THE PAINT REFLECTS THE ROOM"), plus SSR and the planar mirror.
+- **The frame budget is already thin** (`pixels.js` RATIO_CAP comment, from handback/p-l325-dpr-A_2026-12-12.md). The turning frame's p95 was 7.0-7.2 ms at ratio 1 and 7.9-8.7 ms at 1.5 (his laptop's own scale), against 6.9 ms for 144 Hz, measured before the desert landed.
+  - So "max" means spending on bake quality (cost per frame about one texture fetch) and cutting live passes. It does not mean adding SSGI or more live effects.
+  - The lap must name what it removes when bakes come in (the in-code sun bake, maybe SSR on the static room).
+- **Where three would really fall short:** live GI as the sun moves (blended bakes approximate it); paint that reflects moving things (it doesn't need to in a showroom); large open-world GI.
+- The 01:18 falsifier stands. The own-engine spike is not needed unless that falsifier fires.
+
 ## What exists (checked 01:1x L unless marked)
 - **Blender 5.3.1 on L**, Steam build 2026-12-08. It runs headless: `blender.exe -b --factory-startup --version` printed it.
 - **The hub's world.** All of it is made in code. Checked by survey, builder origin/main b7b8409. L's working tree is behind, at 4da9526.
