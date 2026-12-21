@@ -64,6 +64,22 @@
         "blender/stills/**"
       ],
       "tests": []
+    },
+    {
+      "id": "hubstills",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_l393_hubstills_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-hubstills-E_2026-12-21.md",
+      "allow": [],
+      "tests": []
+    },
+    {
+      "id": "driveread",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_l393_driveread_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-driveread-O_2026-12-21.md",
+      "allow": [],
+      "tests": []
     }
   ],
   "edges": [
@@ -106,6 +122,26 @@
         "private",
         "map",
         "scope",
+        "verdict"
+      ]
+    },
+    {
+      "from": "frame",
+      "to": "hubstills",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "verdict"
+      ]
+    },
+    {
+      "from": "testpiece",
+      "to": "driveread",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
         "verdict"
       ]
     }
