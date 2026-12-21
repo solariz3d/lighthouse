@@ -804,10 +804,10 @@ const MAIN_SID = '0c0c0c0a-0000-4000-8000-000000000a01';   // the chair's fixed 
 //     So they print only past the bound plus one drain tick, when the forced delivery should already have happened.
 //
 // A RESTART DROPS THE QUEUE WITH NO ROW. The inbox is in memory, so a ring queued before the app last started will never
-// drain and never be recorded as lost. The last launch is read from the one file the app writes at startup,
-// `<data>/stick-waiter.lock` (`at`: the waiter main.rs starts first thing, start_exit_waiter) — a PROXY for
-// APP_STARTED_AT, which is held in memory only. QUEUED rows older than it are not reported as waiting. If the lock is
-// absent, nothing is excluded: the error then runs toward printing, never toward silence.
+// drain and never be recorded as lost. The last launch is read from the app's own launch stamp,
+// `<data>/app-started.json` (`at`: APP_STARTED_AT, RFC 3339 with ms, UTC; `pid`), which the app writes once at
+// startup. QUEUED rows older than it are not reported as waiting. If the stamp is absent or unreadable, nothing is
+// excluded: the error then runs toward printing, never toward silence.
 const QUEUED_WORKING_MS = 3 * 60 * 1000;
 const HOLD_BOUND_MS = 240 * 1000;                  // main.rs MAX_HOLD_MS — a copy; if that constant moves, move this
 const QUEUED_BOUNDED_MS = HOLD_BOUND_MS + 60 * 1000;
@@ -868,9 +868,9 @@ function queuedWaiting(rows, now, opts = {}) {
     .sort((a, b) => b.age - a.age);
 }
 
-/** `<data>/stick-waiter.lock`'s `at`, the proxy for the app's start; 0 when absent or unreadable. */
+/** `<data>/app-started.json`'s `at`, the app's own launch stamp; 0 when absent or unreadable. */
 function launchedAt(store) {
-  try { return Date.parse(JSON.parse(fs.readFileSync(path.join(store, 'stick-waiter.lock'), 'utf8')).at) || 0; }
+  try { return Date.parse(JSON.parse(fs.readFileSync(path.join(store, 'app-started.json'), 'utf8')).at) || 0; }
   catch (_) { return 0; }
 }
 
@@ -1050,7 +1050,7 @@ function unreceivedPart(list) {
 // the chair, the librarian and lettered panes that are actually live — and (2) the room's own `*Consonance-instances*`
 // dirs are tried first, the rest after (an ORDER, never a filter, so a seat elsewhere is still found). The transcript
 // is read by its last FILE_TAIL_BYTES, never whole.
-// A LAUNCH ENDS IT: a question opened before the app last started (stick-waiter.lock, the proxy QUEUED uses) died with
+// A LAUNCH ENDS IT: a question opened before the app last started (app-started.json, the stamp QUEUED uses) died with
 // that process's dialog, so it is not reported as waiting.
 const FILE_TAIL_BYTES = 256 * 1024;                   // board-digest.js FILE_TAIL_BYTES
 const PROJECTS_DIR = process.env.CONSONANCE_PROJECTS_DIR || path.join(os.homedir(), '.claude', 'projects');

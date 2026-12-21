@@ -1394,12 +1394,21 @@ const MIN = 60000;
 const T0 = Date.parse('2026-09-23T10:00:00.000Z');
 const RING = 'L092 packet A (AGENTS.md + the repo description DRAFT): exo_memory/handback/p-l092-agents-A_2026-09-23.md';
 
+// The app's own launch stamp, `<data>/app-started.json` = {"at": <RFC 3339, ms, UTC>, "pid": n}, the file the app writes
+// once at startup. `stampText` writes the file's bytes as given (a garbled stamp); `lockAt` writes a leftover
+// `stick-waiter.lock`, the proxy this reader used before the app wrote a stamp of its own.
+function writeLaunch(dir, opts) {
+  if (opts.launchedAt) fs.writeFileSync(path.join(dir, 'app-started.json'), JSON.stringify({ at: new Date(opts.launchedAt).toISOString(), pid: 1 }));
+  if (opts.stampText !== undefined) fs.writeFileSync(path.join(dir, 'app-started.json'), opts.stampText);
+  if (opts.lockAt) fs.writeFileSync(path.join(dir, 'stick-waiter.lock'), JSON.stringify({ pid: 1, at: new Date(opts.lockAt).toISOString() }));
+}
+
 function qline(boardRows, now, opts = {}) {
   // `lap: null` is a ledger with NO baton rows at all: no open lap AND no claim, the one state in which line() used to
   // return no text. (The first version used a filed lap, which counts as unwitnessed, so the claim kept the line alive
   // and the no-lap test passed without ever reaching the exit it names — mutant Q8 survived.)
   const s = store(opts.lap === null ? [] : WORKING(T0 - 20 * MIN), boardRows, { lettersMap: LET_WITH_LIB });
-  if (opts.launchedAt) fs.writeFileSync(path.join(s.dir, 'stick-waiter.lock'), JSON.stringify({ pid: 1, at: new Date(opts.launchedAt).toISOString() }));
+  writeLaunch(s.dir, opts);
   const r = mod().line({ ledger: s.ledger, now, dirty: 0 });
   s.cleanup();
   return r.text || '';
@@ -1471,6 +1480,28 @@ test('QUEUED — a ring queued before the app last launched died with the old pr
   // that would otherwise print as QUEUED forever.
   const t = qline([QROW(T0, A, 'stamp=working', RING)], T0 + 30 * MIN, { launchedAt: T0 + 10 * MIN });
   assert.ok(!/QUEUED/.test(t), t);
+});
+
+test('QUEUED — with no launch stamp the same old ring IS printed: the error runs toward printing, never toward silence', () => {
+  const t = qline([QROW(T0, A, 'stamp=working', RING)], T0 + 30 * MIN);
+  assert.match(t, /QUEUED A 30m/, t);
+});
+
+test('QUEUED — a garbled launch stamp (not JSON, or an `at` that is no date) excludes nothing', () => {
+  for (const stampText of ['{"at": "2026-09-23T10:1', JSON.stringify({ at: 'yesterday', pid: 1 }), JSON.stringify({ pid: 1 }), '']) {
+    const t = qline([QROW(T0, A, 'stamp=working', RING)], T0 + 30 * MIN, { stampText });
+    assert.match(t, /QUEUED A 30m/, JSON.stringify(stampText) + ' → ' + t);
+  }
+});
+
+test('QUEUED — a leftover stick-waiter.lock is not read as the launch: only the app\'s own stamp ends a wait', () => {
+  const t = qline([QROW(T0, A, 'stamp=working', RING)], T0 + 30 * MIN, { lockAt: T0 + 10 * MIN });
+  assert.match(t, /QUEUED A 30m/, t);
+});
+
+test('QUEUED — a ring queued after the stamped launch is still printed: the stamp excludes only what is older', () => {
+  const t = qline([QROW(T0 + 12 * MIN, A, 'stamp=working', RING)], T0 + 30 * MIN, { launchedAt: T0 + 10 * MIN });
+  assert.match(t, /QUEUED A 18m/, t);
 });
 
 test('QUEUED — pairing is by receiver AND label: a delivery to another seat, or of another ring, does not clear it', () => {
@@ -1716,7 +1747,7 @@ function wline(transcripts, boardRows, now, opts = {}) {
     }
   }
   const s = store(opts.lap === null ? [] : WORKING(T0 - 20 * MIN), boardRows, { lettersMap: opts.lettersMap || LET_WITH_LIB });
-  if (opts.launchedAt) fs.writeFileSync(path.join(s.dir, 'stick-waiter.lock'), JSON.stringify({ pid: 1, at: new Date(opts.launchedAt).toISOString() }));
+  writeLaunch(s.dir, opts);
   const r = mod().line({ ledger: s.ledger, now, dirty: 0, projectsDir: proj });
   s.cleanup(); fs.rmSync(proj, { recursive: true, force: true });
   return r.text || '';
@@ -1758,6 +1789,13 @@ test('WAITING — a question typed over (the keeper pressed on with a new prompt
 test('WAITING — a question opened before the app last launched died with its dialog, and is not reported', () => {
   const t = wline({ [LIBDIR]: { [LIB]: [TX.ask(T0, 'toolu_q1')] } }, [SEAT_ROW(T0 - MIN, LIB)], T0 + 10 * MIN, { launchedAt: T0 + 5 * MIN });
   assert.doesNotMatch(t, /waiting on YOUR answer/, t);
+});
+
+test('WAITING — with the launch stamp absent or garbled, or only a leftover stick-waiter.lock, the old question IS reported', () => {
+  for (const opts of [{}, { stampText: 'not json' }, { lockAt: T0 + 5 * MIN }]) {
+    const t = wline({ [LIBDIR]: { [LIB]: [TX.ask(T0, 'toolu_q1')] } }, [SEAT_ROW(T0 - MIN, LIB)], T0 + 10 * MIN, opts);
+    assert.match(t, /waiting on YOUR answer/, JSON.stringify(opts) + ' → ' + t);
+  }
 });
 
 test('WAITING — a lettered pane is named by its letter, and the chair by "chair"', () => {
