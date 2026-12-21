@@ -269,3 +269,15 @@ Must do, from L392 (each can fail):
 - No measured decode, upload or compile time for any loaded asset on his machine.
 - The official Blender MCP's details are unconfirmed.
 - Whether the desert landed on L's install: L's install is b7b8409 (L392 map, setup row), which is after 4c023bd. inferred: yes.
+
+## 02:4x L, C's tools RED: the seam gate for the blockout (the chair's ask, after L392 landed)
+C's falsifier fired as written (handback/p-l393-tools-C_2026-12-21.md:3-7): kit_check and asset-qa each judge a piece alone, so a 5 mm or 50 mm crack between two deck tiles that both touch a third piece passes both. C's own readback, `C:/consonance-scratch/c-l393-tools-ev/measure.py` (BVH, Blender side), printed the planted gap exactly in 11/11 cases (:90-92).
+**Being worked out again, with the path:** A's test piece already carries a seam rule on the **exported .glb, in node, no Blender**: `C:/consonance-scratch/a-l393-testpiece/blender/testpiece/measure.js:12` ("gap: an open edge of a road surface with neither another road surface nor a wall on it, or a centre line with no road under it"), welding at 1 mm (:29), with holes and breaks walked along the centre line (:199-220). Its rows already plant "a deck 5 mm off its ramp, a deck 2 cm high, a wall removed" and go red (handback/p-l393-testpiece-A_2026-12-21.md:81), at branch head 111c3a8.
+Must do, for the blockout (each can fail):
+- **Seam-a, the exported file has no crack.** A's measure.js gap rule runs on the blockout's exported .glb (what the hub and AC get), not on the .blend. Test: C's three-piece deck case, exported, with the 5 mm and 50 mm cracks planted, goes red; the welded one goes green. **Run first:** that one case through A's rule. If it passes the cracked copy, A's rule has C's blind spot too and the shape is wrong.
+- **Seam-b, Blender side keeps it.** C's measure.py stays as the build-time readback (every pair declared adjacent ≤ 1 mm). It catches the gap before export; seam-a catches what export did to it. Two different instruments on the same crack.
+- kit_check and asset-qa stay, for what they do catch (C :95-96).
+How L392's rows b and c land on the blockout (this map :263-265):
+- **L392-b (no late compile)** does not apply in stage 1: no loader, nothing enters the hub. It is a stage 2 row, said plainly.
+- **L392-c (cameras see the car)** applies now, to B's blockout stills: each idleshots.js pose with the 5.60 × 2.36 × 1.27 m stand-in box in frame, beside E's hub stills of the same pose (E landed them GREEN: e-l393-hubstills-lh/exo_memory/handback/p-l393-hubstills-E_2026-12-21.md:3, 12 poses within 76 µm of B's world_frame.json; the ground pose disagrees by 15.4 m in height, a finding for B).
+Absent: no ray-grid check (C :98) is run; the car's own raycastTrack spacing against the smallest crack is inferred, not measured. Not needed if seam-a holds.
