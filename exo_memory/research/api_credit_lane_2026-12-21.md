@@ -1,0 +1,43 @@
+# The monthly API credit: where it pays, measured (2026-12-21, L)
+
+His words, verbatim:
+- 05:1x: "but see, remember we get monthly 200 credits, we still forgot to put that into the lighthouse work, is that something we can utilize"
+- 05:1x: "its free, we get it every month, i only pay for the ultra sub which is like 300 cad. But where do you see we MUST capitalize off the api credits with consonance, its literally free shit"
+- 05:15: "wouldnnt the api creds spent on big agent hunts be exponentially more expensive than simply using haiku as a passive ambient reader? I feel like a small swarm of agents reading will take up like 50+ usd at a time"
+- 05:22: "from what we know now, what would you suggest, and then from that point, lets do some more research from there to see where this will actually benefit us in an efficient way that will use up our 200 throughout the month and reset at a good time to use it all, u know?"
+
+His billing page (pasted 05:1x): linked Oct 29, monthly $200, next credit Dec 27.
+
+## Measured (each priced at API list rates: Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 under 100K prompt and $0.50/$2.50 over; cache write 1.25x, read 0.1x. Prices from third-party pages citing Anthropic, not yet read on the official pricing page)
+- All helper agents (subagents) across every seat, last 7 days: 23 runs, **$11.36**; $11.20 of it the librarian's four token readers tonight. Helper agents are rare in this room; moving them alone does not use the credit.
+- Tonight's four token readers: R1 $2.33, R3 $3.09, R4 $1.99 (Opus), R2 about $0.03 (Haiku). About $7.40.
+- Every seat's own session, 06:00Z to 11:25Z (about 5.4 h): **about $106** (live transcripts $39.06; gone-fresh transcripts in `~/.claude/consonance-attic` $67.48). An undercount: the attic keeps one transcript per session id (sync_launch.rs:503).
+- Single pane jobs tonight: $0.78 to $24.21; B's stills job (renders and review) $9.78; the librarian $21.38 live + $3.37 attic.
+- So $200 is about two nights of the whole room, or 15-20 Opus pane jobs, or about twice that on Sonnet.
+- Instrument: `C:\Users\zackn\AppData\Local\Temp\claude\0d67fc0e125090b2\0c0c0c0b-0000-4000-8000-00000000115b\scratchpad\seatcost.js` (streams; usage: `node seatcost.js <projectsDir> <sinceISO>`). Scratch; piece 1 of map_token_plumbing should absorb it.
+
+## From the docs (official pages; a docs reader on Haiku, 05:2x)
+1. **The Agent SDK bills the key's org.** The credit covers "the Claude API, Claude Managed Agents, the Claude Agent SDK, and playground", all drawing "from the same balance" (platform.claude.com/docs/en/about-claude/api-credits-for-subscribers). `ANTHROPIC_API_KEY` outranks the subscription login (code.claude.com/docs/en/authentication), and the SDK may not use claude.ai login at all (code.claude.com/docs/en/agent-sdk/overview). That a key from the linked org draws the credit is inferred: no single sentence says it. **First check: one small SDK call, then his Console billing page shows the draw.**
+2. **`claude -p` with a key is NOT the route.** Claude Code is "No" on the credit page, and a Claude Code session on a credits-only org shows "Credit balance too low". Credit jobs must run through the SDK, not the CLI.
+3. **The SDK carries Claude Code's tools:** Read, Write, Edit, Bash, web, hooks, MCP, sessions; settings and memory load from `.claude/` and `~/.claude/` by default (`settingSources`; `[]` turns them off). The model is chosen per job (`haiku`, `sonnet`, or a full ID). So a read-only pane job can run there with the room's own hooks, or deliberately without them.
+4. **No API reads the remaining balance.** It shows on the Console Billing page ("Promotional credits"). Spend history comes from the Usage and Cost API with an Admin key (`sk-ant-admin01-...`), daily and UTC; whether credit draws appear there was NOT FOUND. So the room keeps its own ledger from each job's returned usage.
+5. **Batches:** 50% of standard prices, most done within 1 hour, expire unbilled at 24 hours; prompt caching works best-effort (use the 1-hour cache for shared context). Whether 50% stacks with cache-read pricing: NOT FOUND.
+6. **His weekly limit resets at a fixed time assigned to his account**, shown in Settings > Usage; the credit does not change it.
+
+## What this means (the librarian's lean, weighed against the figures above)
+- The Haiku reader (map piece 6) costs cents a day. Right to build, but it will not use the credit.
+- To use $200 a month, the credit has to carry **whole pane jobs** through the Agent SDK: the read-only and review kinds (adversarial reads like O's, picture reviews like B's stills, research readers, the map readers), on Sonnet, each with a cost cap. At about $5 a Sonnet job that is about 40 jobs a month off the weekly meter.
+- **Pacing:** the room's own ledger tracks month-to-date spend against $200 and the days left to the 27th. Daily allowance = remaining / days left. In the last days of the cycle any remainder goes to a spend-down queue of reviews the room skips for usage (re-reads of old landings, deep research, adversarial passes). Credit jobs are preferred on the days before his weekly reset, when the weekly meter is tightest.
+- **Needs his word:** the SDK is a new dependency (`@anthropic-ai/claude-agent-sdk`, not in any package.json today); the key or sign-in on L and D is his to make, never in the repo.
+
+## Not reached
+- The official pricing page itself (rates above are third-party).
+- Whether batch and cache discounts stack.
+- His weekly reset time (his Settings > Usage).
+
+## His requirement: a switch in Settings (05:2x)
+His words: "another detail, this will be just for me, and other users who have the 200 api creds, this should be a thing in the settings, which can auto turn off the plumbing to auto use the api credits, you know? so you can turn it off and on at a button click in the settings, will start off normally, but can be turned on. Will be on for us, understand? Off will mean everything uses claude usage, then on will be the things we chose to use the api creds for within consonance"
+- **Off (the default for everyone):** everything runs on the plan's Claude usage, exactly as today. No key is read, no SDK job starts.
+- **On (his machines):** the jobs the room chose for the credit (the Haiku reader, review and read-only pane jobs, batch reads) route through the API key; everything else stays on Claude usage.
+- **Standard way here:** the Settings tab already has this shape: `consonance/ui/index.html:290-291`, the USB-drive checkbox, "Off unless you turn it on", saved to `.consonance.json` by Save settings (:296-299). The credit switch follows it.
+- **Must:** with the switch off, no request reaches the API and no credential is read (a test). With it on and no key present, the credit jobs fall back to Claude usage and say so on the board, never fail silent.
