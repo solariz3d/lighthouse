@@ -1,0 +1,15 @@
+mD_guard_drops_as_given: rc 1, 36 pass / 1 fail
+    not ok 28 - a private path with the switch off gets the private refusal, not the off answer, and never reads the key
+mE_guard_resolves_against_cwd: rc 1, 36 pass / 1 fail
+    not ok 29 - a junction into the private folder with the switch off is refused by its real path, not answered off
+mF_guard_rethrows_unresolved: rc 1, 36 pass / 1 fail
+    not ok 17 - a directory, a missing file and a binary file are each refused before any call
+mH_guard_realcheck_on_given: rc 1, 36 pass / 1 fail
+    not ok 29 - a junction into the private folder with the switch off is refused by its real path, not answered off
+mK_key_read_before_guard: rc 1, 35 pass / 2 fail
+    not ok 25 - with the switch off the reader says so, makes no call and never reads the key
+    not ok 28 - a private path with the switch off gets the private refusal, not the off answer, and never reads the key
+mL_guard_skipped_for_relative: rc 1, 35 pass / 2 fail
+    not ok 28 - a private path with the switch off gets the private refusal, not the off answer, and never reads the key
+    not ok 29 - a junction into the private folder with the switch off is refused by its real path, not answered off
+restored identical: [33mtrue[39m

@@ -1,0 +1,4 @@
+haiku-reader off: the API-credit switch is off in Settings; no call was made (api_credit_helpers is absent from ~/.consonance.json)
+exit=2
+haiku-reader REFUSED: the path points into the private folder (the path is not echoed)
+exit=2
