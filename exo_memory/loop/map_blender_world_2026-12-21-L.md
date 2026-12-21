@@ -359,3 +359,13 @@ His, word for word: "well a good shape for the interior to go off of is the curr
     - A 6.9 m lane then ends about rr + 16 m out, against today's EDGE_OUT of 18. "A little bigger", his word, is needed for the shoulders and the parapet zone: lean EDGE_OUT about 24 m.
     - The square column grid would put columns in the road. Columns go on rings clear of every lane.
     - The spoke from the ring road to the spiral has to cross the ring of bays. At SPACING 14 m with blades 5.2 m to each side, the clear gap is 14 − 10.4 = 3.6 m, too narrow for 6.9 m. One bay's gap widens to take the spoke, or the spoke changes level. That is the planner's call, said plainly.
+
+## 05:0x L, his: keep today's showroom, tweak it, set it in the Blender world (supersedes stage 2's rebuild)
+His, verbatim: "im not so sure i like the design, just looks like a costco as they are building it, i want closer to the original shape of the code of the first showroom we made, better yet, do we even need to remake it? just tweak it, then add it into our own blender world and add real props with blender + code based geometry?"
+- **The room stays code.** `app/home/world/themes/solar_carpark.js` (681 lines; CEIL 7.4, RING_MIN 21.75) is the showroom. No Blender rebuild of the building. Stage 2's "rebuild the hub in Blender" is withdrawn.
+- **Tweaks, in code, from his words on record:** the pillar-to-ceiling joint (his 03:2x at :354, "it doesnt work right, dont do that lol"); a ring road around the hub to see the parked cars, joined to the spiral ramp, up to roof parking and down to the bottom level and out to the world and track (:354). Size "close to how it is, or a little bigger" (:354).
+- **Blender makes what is around it and in it:** the world (terrain, the zones; the parked world-layout map, :342) and real props, exported as .glb.
+- **Seam found (checked 05:0x in a-l393-testpiece):** the app exports .glb (`src/export/gltf.js`, `app/menubar/blenderexport.js`) but loads none: no GLTFLoader under `app/vendor/three/addons`. Loading Blender props needs three's own GLTFLoader vendored at the pinned three version. That is a new vendored file: his word before it lands.
+- **What survives unchanged:** every L392 fix (cameras, reflections, axle, tower compile), since the room's geometry is the one they were fixed on. B's camera-loss findings (shot10-12) belonged to the blockout and lapse with it.
+- **L393 stage 1's records stand** (tools, the drivable test piece, the stills kit reused for prop and world stills). The blockout itself is set aside.
+- Not dispatched: the burst may still be moving. The pane order goes once it settles.
