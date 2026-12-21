@@ -1,0 +1,12 @@
+{
+  "lap": "D753",
+  "base": {"C:/Users/nname/Desktop/lighthouse": "a7df3793f97a7bc0bfd38ee3ef65a732526758ff"},
+  "nodes": [
+    {"id": "card", "pane": "B", "packet": "exo_memory/loop/packet_d753_2026-12-20.md",
+     "handback": "exo_memory/handback/p-d753-card-B_2026-12-20.md",
+     "allow": ["consonance/src-tauri/brief/core/main.md", "exo_memory/handback/p-d753-card-B_2026-12-20.md", "exo_memory/handback/p-d753-card-B_2026-12-20_evidence/**", "exo_memory/map/B.md"],
+     "tests": ["consonance/tools/core-names.test.js"]}
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope", "tests", "verdict"]
+}
