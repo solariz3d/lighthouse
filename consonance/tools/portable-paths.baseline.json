@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 541,
+    "BENIGN-TEST": 538,
     "BENIGN-FIXTURE": 14,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -2329,13 +2329,6 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "assert!(back.usb_mode && bad.is_empty() && back.data_dir == r\"C:\\d\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert!(back.usb_mode && bad.is_empty() && back.data_dir == r\"C:\\d\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "assert!(is_fresh_dir_name(r\"C:\\Consonance\\instances\\fresh-0845a868\"));",
       "key": "consonance/src-tauri/src/main.rs\u0000assert!(is_fresh_dir_name(r\"C:\\Consonance\\instances\\fresh-0845a868\"));\u0000#1"
     },
@@ -2373,13 +2366,6 @@
       "verdict": "BENIGN-TEST",
       "text": "let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);",
       "key": "consonance/src-tauri/src/main.rs\u0000let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);",
-      "key": "consonance/src-tauri/src/main.rs\u0000let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);\u0000#2"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2464,13 +2450,6 @@
       "verdict": "BENIGN-TEST",
       "text": "let m = RepoMap { label: \"t180\", map: PathBuf::from(\"C:/x/t180/MAP.md\"), text: \"# Map — t180\\nWHOLE-BODY\\n\".to_string() };",
       "key": "consonance/src-tauri/src/main.rs\u0000let m = RepoMap { label: \"t180\", map: PathBuf::from(\"C:/x/t180/MAP.md\"), text: \"# Map — t180\\nWHOLE-BODY\\n\".to_string() };\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let on = Config { usb_mode: true, data_dir: r\"C:\\d\".into(), ..Config::default() };",
-      "key": "consonance/src-tauri/src/main.rs\u0000let on = Config { usb_mode: true, data_dir: r\"C:\\d\".into(), ..Config::default() };\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",

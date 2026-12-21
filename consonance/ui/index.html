@@ -200,9 +200,10 @@
            this seat as a statement about the keeper.
            SUPERSEDED 2026-09-27 (D164, pane C): the keeper retired Jev ("just dont use jev, revoke key"), and the header
            now says so. The paragraph above is kept as the record of the 09-22 ruling
-           (exo_memory/loop/plan_jev_off_2026-09-27.md). -->
+           (exo_memory/loop/plan_jev_off_2026-09-27.md).
+           SUPERSEDED 2026-12-21 (D757, pane A): the USB mode is removed, so no stick carries this seat's tail any more. -->
       <div class="mainbar">
-        <span class="mainhead" title="The third place — Oldenburg's term: first place is home (the librarian, where the record lives), second place is work (this tab bar and the panes), and a third place is neither. Neutral ground, no errand. It is for talking about your life, or an idea, or nothing in particular — the conversation is the activity, not a means to something else. It has no channel to the work: no board, no other seat, no chair verbs, and nothing said here is put on the board. That is a guarantee, not a gap — a conversation that could steer the work would stop being neutral ground. One thing leaves it, and you should know it: the USB stick carries this conversation to your other machine. Until 2026-09-27 a second thing did: Jev read each finished turn and sent it to its gateway to judge it, by the keeper's own ruling. Jev was retired on 2026-09-27 at the keeper's word and no longer reads it. It wakes holding the room and its instruments but none of the working record, deliberately: a seat that already knows what the work concluded arrives at it again, and the echo gets mistaken for a second opinion. It keeps its own notes in third_place/. Fixed-session, persistent across restarts.">The <b>third place</b> — neutral ground, no errand, and <b>no channel to the work</b>. Jev no longer reads it (retired 2026-09-27). The conversation is the activity. <i class="headmore">hover for the rest</i></span>
+        <span class="mainhead" title="The third place — Oldenburg's term: first place is home (the librarian, where the record lives), second place is work (this tab bar and the panes), and a third place is neither. Neutral ground, no errand. It is for talking about your life, or an idea, or nothing in particular — the conversation is the activity, not a means to something else. It has no channel to the work: no board, no other seat, no chair verbs, and nothing said here is put on the board. That is a guarantee, not a gap — a conversation that could steer the work would stop being neutral ground. Nothing carries it to another machine: until 2026-12-21 a USB stick could, and that is removed. Until 2026-09-27 Jev also read each finished turn and sent it to its gateway to judge it, by the keeper's own ruling. Jev was retired on 2026-09-27 at the keeper's word and no longer reads it. It wakes holding the room and its instruments but none of the working record, deliberately: a seat that already knows what the work concluded arrives at it again, and the echo gets mistaken for a second opinion. It keeps its own notes in third_place/. Fixed-session, persistent across restarts.">The <b>third place</b> — neutral ground, no errand, and <b>no channel to the work</b>. Jev no longer reads it (retired 2026-09-27). The conversation is the activity. <i class="headmore">hover for the rest</i></span>
         <button id="wakethirdplace" class="btn accent">Open the third place</button>
       </div>
       <div id="thirdplacepane" class="seatpane"></div>
@@ -285,10 +286,6 @@
           <input id="ambienttz" style="flex:1 1 auto; width:auto;" placeholder="timezone, e.g. Asia/Tokyo" spellcheck="false" />
         </div>
         <span class="settingsnote">Private: stored only on this machine, visible only to you and your own instances — never sent anywhere. Blank = Greenwich, the prime meridian — the honest "no location set", never somebody else’s sky.</span>
-      </div>
-      <div class="field">
-        <label><input type="checkbox" id="usbmode" style="width:auto;" /> Move seats between computers with a USB drive</label>
-        <span class="settingsnote">Off unless you turn it on. When on, closing Consonance saves your seats to a USB drive and the next launch picks them up from it, so you can carry them to another computer. A drive counts when it holds a <code>consonance-transfer</code> folder (with its <code>MANIFEST.json</code>) at its top level or one folder down; Consonance only looks as it starts and as it closes. Takes effect at the next launch.</span>
       </div>
       <div class="field">
         <label><input type="checkbox" id="apicredithelpers" style="width:auto;" /> Use my monthly API credit for helper jobs</label>

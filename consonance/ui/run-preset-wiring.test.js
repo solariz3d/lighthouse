@@ -2,7 +2,7 @@
 //
 // L247, THE RUN PRESET (his words, 2026-11-26 02:50: "there is our setup now which is normal, then in the settings is a turbo preset"). The
 // setting lives in ~/.consonance.json as `run_preset` (main.rs Config and seat_launch; its rows are main.rs `run_preset_tests` and
-// `config_merge_tests`), and the Settings tab is how he picks it. Wired in three places, as the USB mode is (usb-mode-wiring.test.js): the select
+// `config_merge_tests`), and the Settings tab is how he picks it. Wired in three places: the select
 // in index.html, load() reading it, persist() writing it back. Checked in the text, and the two lines run against a fake select.
 'use strict';
 const assert = require('node:assert');
