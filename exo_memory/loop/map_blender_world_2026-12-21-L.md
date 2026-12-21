@@ -21,6 +21,16 @@ His, word for word: "we could re design all of the assets in blender, but damn t
   Each stage is one design, shown as Blender stills before it is built into the hub.
 - **Seam this adds:** `solar_bake.js` bakes the sun's shadows from the room's code-made geometry (25 ms budget, every 12 min). Kit meshes must feed that bake, or the bake moves. Read solar_bake.js before choosing.
 
+## 01:18 L, his: "is three.js the right move for our max fidelity?"
+Answered 01:2x after four searches.
+- **WebGPU has no hardware ray tracing in any browser.** gpuweb#535; the proposals are open and only a Firefox prototype exists behind a pref. So every web engine, three or Babylon, shares one ceiling: no Lumen-style real-time GI.
+- **three r187's WebGPU stack already has GTAO, SSGI, SSR and TRAA** (maintainer comment on three#14051). LightProbeGrid has been an addon since r184; whether its WebGPU version is in our r187 is unconfirmed. A forum thread (04-2026) says SSGI is too costly for large open worlds.
+- **Babylon 9** adds clustered lights, RSM GI (off by default) and Gaussian splats. It has the same ceiling, and moving to it means rewriting the hub world.
+- **Unreal or Godot** have the higher ceiling (hardware RT on the 5070 Ti), but there is no supported way to embed them in a Tauri window. The only concrete pattern found is a sidecar process. It would mean rewriting app/home/world (the kn5 reader, the ring, the glide), and the builder's preview would no longer share the hub's engine (W3).
+- **Lean: stay on three.** In the browser, photoreal static light comes from Cycles bakes, so the path tracing happens offline in Blender and three only draws the result.
+- **Must 5 widened as an option:** bake several times of day and blend between them by his clock, not AO only. The cost is VRAM per lightmap set.
+- **Falsifier:** if the room kit with its Cycles bake, drawn in the hub, reads clearly worse to him than the Cycles still of the same scene at the same camera, and the gap is light rather than tone mapping, then the engine is the limit and native is worth its rewrite.
+
 ## What exists (checked 01:1x L unless marked)
 - **Blender 5.3.1 on L**, Steam build 2026-12-08. It runs headless: `blender.exe -b --factory-startup --version` printed it.
 - **The hub's world.** All of it is made in code. Checked by survey, builder origin/main b7b8409. L's working tree is behind, at 4da9526.
