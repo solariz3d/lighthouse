@@ -228,7 +228,12 @@ the answer to a specific failure, and the comment above the function usually nam
   The model picks line ranges as JSON and the code quotes those lines verbatim. It applies the private gate (a port of mcp.rs `points_into_private`),
   refuses on a credential shape, writes one cost ledger row per call, and takes its key only from `CONSONANCE_HAIKU_API_KEY`. Effort high,
   `MAX_TOKENS` 32000. It backs the `haiku_read` MCP verb (mcp.rs). 24 node tests, with fetch and env stubbed at the boundary: guards, the private
-  rule's forms, chunking, answer checking, the ledger, CLI refusals. A Node tool, not part of the app.
+  rule's forms, chunking, answer checking, the ledger, CLI refusals. A Node tool, not part of the app. Since L397 it also exports `ask`, the shared Haiku caller every credit job uses, which reads the
+  credit switch first (off, no key, refused or error: never a throw); every ledger row carries `job` and `effort`.
+
+- `consonance/tools/credit-switch.js` and `credit-switch.test.js` (L397): the API-credit switch for tools. `creditSwitch()` returns `{ on, why }`,
+  on only for `"api_credit_helpers": true` in `~/.consonance.json` (the main.rs usb_mode rule); any failure is off with its reason. The test
+  covers true, false, absent, wrong types, missing, unreadable, not-JSON, BOM and no home, with the home folder and file read stubbed. A Node tool, not part of the app.
 
 - `consonance/tools/credit-pace.js` and `credit-pace.test.js` (L397): the monthly API credit's pace line. `node consonance/tools/credit-pace.js
   [--ledger <file>] [--now <ISO>] [--json]` sums `usd` from the Haiku reader's ledger (`<data>/experiments/haiku-reader/usage.jsonl`) for the
