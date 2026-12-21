@@ -1,0 +1,36 @@
+diff --git a/consonance/GATES.md b/consonance/GATES.md
+index 8ff728bd5..e8d62a880 100644
+--- a/consonance/GATES.md
++++ b/consonance/GATES.md
+@@ -431,17 +431,24 @@ closes anything. A game of his: `StarCitizen` and `acs` whatever their window; `
+ window (the panes' offscreen runs have none); anything under `steamapps\common` with a visible window; and the names in the heavy
+ profile's `games` field (`~/.consonance.json`, or `CONSONANCE_HEAVY_GAMES`). The RSI Launcher and Steam itself match none of these.
+ 
+-**The two commands before any run, light or heavy, each its own, both read before the run starts as a third:**
++**His game never pauses a run (D757).** Tests, builds and installs go on while he plays; a heavy one, or one over two minutes, runs
++at BelowNormal through `--run --priority belownormal` (above). Before a run, read the lock status alone, as its own command:
+ 
+-    node consonance/tools/heavy-run.js --wait-game
+     node consonance/tools/heavy-run.js --status
+ 
+-**His hub counts as a game (L's ruling (3), 2026-12-14).** Its process name is in each machine's heavy profile `games` field, so
+-`--wait-game` waits while his hub is open. It is a settings change per machine, not code: D's was made in L370 (the file backed up
+-first); L's is owed (`exo_memory/handback/p-l370-core-A_2026-12-14.md`). It matches by name whatever the window, so a hub left open
+-in the background holds a wait too.
++While a lock names a timing session, run nothing: no test, no build, no browser. Never close a process of his.
+ 
+-**Why.** On 2026-11-14 three panes each wrote their own wait, and none saw Star Citizen.
++**Timing waits; nothing else does.** Take no timing figure while his game or his hub runs. `--wait-game` is for a timing session only:
++run it before one, as its own command. His hub (the t180 track builder) is in each machine's heavy profile `games` field, so
++`--wait-game` waits while it is open, by name, whatever the window (D's was set in L370; L's is owed,
++`exo_memory/handback/p-l370-core-A_2026-12-14.md`).
++
++**Install only when `tasklist` shows no hub.** Read the process list for `t180-track-builder` before an install; while it is open,
++wait for it to close. His game does not hold an install.
++
++**Why.** On 2026-11-14 three panes each wrote their own wait, and none saw Star Citizen: so the wait is one tool. On 2026-12-21 the
++order to wait before every run held a full check for an hour while he played, against the standing ruling that work goes on while he
++plays: so the wait now guards timing figures only.
+ 
+ ## The baton: whose turn it is, and the fan-out
+ 
