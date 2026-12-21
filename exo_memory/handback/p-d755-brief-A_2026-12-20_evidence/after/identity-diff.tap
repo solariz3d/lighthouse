@@ -1,0 +1,20 @@
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+[32m✔ lineDiff: kept lines are not reported; an added and a removed line are, with their line numbers [90m(0.9023ms)[39m[39m
+[32m✔ a REGISTERED generator rewrite passes, attributed to its named step [90m(25.8984ms)[39m[39m
+[32m✔ a PLANTED UNREGISTERED edit fails, named by its line, even inside a file the generator also rewrote [90m(0.3005ms)[39m[39m
+[32m✔ the keeper relabel and the fork note are registered under the fork step, line by line [90m(473.4929ms)[39m[39m
+[32m✔ the wake set: briefs, cards, record/, GATES.md and hook files are in; tests and mutant harnesses are out [90m(0.5354ms)[39m[39m
+[32m✔ an empty or refused generation is refused as a comparison (exit 2), never reported as a diff of every dev file [90m(111.4697ms)[39m[39m
+[32m✔ on a REAL generation: one planted edit in a shipped card adds exactly one unregistered line, named path:line, and the CLI exits 1 [90m(16649.191ms)[39m[39m
+[32m✔ D273 lap 5: a wake file the MANIFEST MOVES out of the wake set is reported absent with where it went; one that did not arrive is still unregistered [90m(52.2146ms)[39m[39m
+[32m✔ D273 lap 5: the generated-from commit is read from exo_memory/CUTOFF.md when CONSUMER-STATUS.md does not ship (unmeasured) [90m(19.4557ms)[39m[39m
+[34mℹ tests 9[39m
+[34mℹ suites 0[39m
+[34mℹ pass 9[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 17473.8765[39m

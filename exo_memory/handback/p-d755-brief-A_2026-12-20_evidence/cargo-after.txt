@@ -1,0 +1,147 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+   Compiling consonance v0.2.0 (C:\consonance-scratch\a-d755-brief\consonance\src-tauri)
+warning: unused doc comment
+     --> src\main.rs:10134:1
+      |
+10134 | / /// L237 call 1 (packet_intake_ceiling_BC_2026-11-25.md): THE GLOBAL FILE COUNTS. Claude Code loads `~/.claude/CLAUDE.md`
+10135 | | /// beside a seat's own CLAUDE.md and now warns on the two together, so a shelf budgeted to the single-file cap landed over it
+10136 | | /// at every launch (the Third Place at 152,320 with the global file's 7,479 B). Both shelves subtract this from their budget.
+10137 | | /// Read at each build, 0 when absent. Bytes, so it is never smaller than the host's character count.
+10138 | | /// Under `cargo test` the host's file is NOT read (as `~/.consonance.json` is not, `intake_light`): a row sets the size it means.
+      | |_---------------------------------------------------------------------------------------------------------------------------------^
+      |   |
+      |   rustdoc does not generate documentation for macro invocations
+      |
+      = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+      = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `HashMap`
+     --> src\main.rs:23516:28
+      |
+23516 |     use std::collections::{HashMap, HashSet};
+      |                            ^^^^^^^
+      |
+      = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ratio`
+    --> src\cochlea.rs:3004:13
+     |
+3004 |         let ratio = |track: &[Option<f32>]| -> (f32, f32) {
+     |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_ratio`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `sr`
+    --> src\cochlea.rs:3157:13
+     |
+3157 |         let sr = 46.875;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_sr`
+
+warning: unused variable: `rows`
+     --> src\main.rs:23774:14
+      |
+23774 |         let (rows, flags) = render(&format!("❯ {msg}"));
+      |              ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+
+warning: function `sysdrive` is never used
+   --> src\main.rs:552:4
+    |
+552 | fn sysdrive() -> String {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `label` is never used
+    --> src\main.rs:7118:8
+     |
+7111 | impl MapTier {
+     | ------------ method in this implementation
+...
+7118 |     fn label(&self) -> &'static str {
+     |        ^^^^^
+
+warning: `consonance` (bin "consonance" test) generated 7 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 4 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.71s
+     Running unittests src\main.rs (C:\consonance-scratch\.build\A\debug\deps\consonance-99995e0d7afe289f.exe)
+
+running 76 tests
+test lap_holders::tests::a_dispatch_names_its_lap_by_its_ledger_line_first ... ok
+test lap_holders::tests::a_round_is_held_until_all_n_are_in_then_released_once ... ok
+test lap_holders::tests::a_station_no_open_lap_holds_is_still_refused ... ok
+test lap_holders::tests::an_explicit_lap_argument_naming_a_filed_or_new_lap_is_allowed ... ok
+test lap_holders::tests::a_ledger_line_naming_a_filed_or_new_lap_is_allowed ... ok
+test lap_holders::tests::a_dispatch_naming_no_lap_keeps_the_old_rule ... ok
+test lap_holders::tests::a_fanout_lap_passes_the_chair_s_injects_and_the_lander_s_call_librarian ... ok
+test lap_holders::tests::a_ring_into_a_lap_another_station_holds_is_still_refused ... ok
+test lap_holders::tests::a_dispatch_for_lap_x_is_allowed_while_the_panes_hold_lap_y ... ok
+test lap_holders::tests::a_packet_naming_a_filed_lap_then_ledger_an_open_one_is_decided_by_the_ledger_lap ... ok
+test lap_holders::tests::a_filed_lap_is_not_resurrected_by_an_earlier_row ... ok
+test lap_holders::tests::d749_a_dispatch_the_rule_allows_delivers_with_no_retake ... ok
+test lap_holders::tests::d749_a_ring_from_another_station_into_a_held_lap_is_still_refused ... ok
+test lap_holders::tests::d749_a_chair_dispatch_whose_text_leads_with_an_open_lap_is_retaken ... ok
+test lap_holders::tests::d749_a_dispatch_naming_no_open_lap_is_still_refused ... ok
+test lap_holders::tests::d749_a_chair_dispatch_naming_a_lap_the_panes_hold_is_retaken_and_delivered ... ok
+test lap_holders::tests::d749_the_retake_names_the_station_it_took_the_lap_from ... ok
+test lap_holders::tests::d749_after_the_ring_the_lap_goes_back_to_the_station_it_was_taken_from ... ok
+test lap_holders::tests::d749_the_retake_row_hands_the_lap_to_the_chair ... ok
+test lap_holders::tests::fanout_satisfies_the_chair_and_the_panes_and_nothing_else ... ok
+test lap_holders::tests::free_text_naming_a_filed_lap_falls_back_to_the_old_rule ... ok
+test lap_holders::tests::free_text_naming_a_lap_not_on_the_ledger_falls_back_to_the_old_rule ... ok
+test lap_holders::tests::free_text_naming_an_open_lap_counts ... ok
+test lap_holders::tests::l370_a_graph_edge_row_is_an_event_and_a_baton_row_is_not ... ok
+test lap_holders::tests::l370_a_graph_edge_row_does_not_end_a_fanout_round ... ok
+test lap_holders::tests::l370_a_lap_with_only_event_rows_is_unknown_not_open ... ok
+test lap_holders::tests::l370_a_newer_graph_edge_row_leaves_the_panes_holding_the_lap ... ok
+test lap_holders::tests::l370_the_red_edge_s_baton_row_still_moves_the_holder_to_the_chair ... ok
+test lap_holders::tests::l377_an_edge_to_harmonia_leaves_the_lap_holdable_for_harmonia_s_one_ring ... ok
+test lap_holders::tests::lap_state_reads_the_newest_chain_row_of_that_lap ... ok
+test lap_holders::tests::newest_row_across_all_laps_is_the_defect ... ok
+test lap_holders::tests::no_open_lap_allows_everything ... ok
+test lap_holders::tests::the_chair_may_act_while_another_lap_is_held_by_the_panes ... ok
+test lap_holders::tests::the_fanout_round_is_the_open_fanout_lap_that_names_the_letter ... ok
+test lap_holders::tests::the_price_of_the_fix_is_two_stations_of_three ... ok
+test lap_holders::tests::unknown_is_not_yes ... ok
+test trailer::gate_mode_tests::light_warns_and_delivers_on_every_verb ... ok
+test trailer::gate_mode_tests::strict_is_todays_policy_on_every_verb ... ok
+test trailer::tests::a_chair_dispatch_without_a_trailer_is_refused ... ok
+test trailer::tests::a_pane_hand_back_is_never_refused_for_a_missing_trailer ... ok
+test trailer::tests::a_refusal_hands_the_whole_message_back_so_nothing_is_lost ... ok
+test trailer::tests::a_pointer_with_no_trailer_is_refused ... ok
+test trailer::tests::a_refusal_names_the_rule_the_file_and_the_shape ... ok
+test trailer::tests::a_ring_refusal_would_name_the_hand_back_rule_not_the_dispatch_rule ... ok
+test trailer::tests::a_refusal_names_which_part_is_missing ... ok
+test trailer::tests::a_ring_that_names_a_seat_passes ... ok
+test trailer::tests::a_single_uppercase_pane_letter_is_a_station_but_a_lowercase_article_is_not ... ok
+test trailer::tests::a_station_followed_directly_by_when_has_no_command ... ok
+test trailer::tests::a_station_may_carry_trailing_punctuation ... ok
+test trailer::tests::a_station_with_no_when_clause_is_refused ... ok
+test trailer::tests::a_trailer_that_is_not_the_last_line_is_refused_and_says_so ... ok
+test trailer::tests::a_warned_hand_back_is_delivered_whole_with_the_rule_named ... ok
+test trailer::tests::an_empty_condition_is_refused ... ok
+test trailer::tests::every_refusal_points_to_gates_md_section_3_before_the_returned_message ... ok
+test trailer::tests::harmonia_is_a_station_by_name_and_by_its_mount_label ... ok
+test trailer::tests::l084_a_chair_dispatch_does_not_owe_the_line ... ok
+test trailer::tests::l084_a_collation_that_says_changed_passes ... ok
+test trailer::tests::l084_a_collation_that_says_unchanged_passes ... ok
+test trailer::tests::l084_a_collation_without_the_line_is_refused ... ok
+test trailer::tests::l084_a_missing_trailer_is_still_reported_first ... ok
+test trailer::tests::l084_a_line_with_no_verdict_word_is_refused ... ok
+test trailer::tests::l084_a_pane_ring_without_the_line_is_still_delivered ... ok
+test trailer::tests::l084_a_verdict_with_no_reason_is_refused ... ok
+test trailer::tests::l084_each_new_reason_names_only_itself ... ok
+test trailer::tests::l084_only_the_collation_ring_owes_the_line ... ok
+test trailer::tests::l084_the_line_anywhere_but_directly_before_the_trailer_is_refused ... ok
+test trailer::tests::l084_the_marker_is_case_sensitive_like_next ... ok
+test trailer::tests::l084_the_ascii_arrow_counts ... ok
+test trailer::tests::l084_the_refusal_names_the_rule_the_file_and_the_keepers_words_and_returns_the_message ... ok
+test trailer::tests::next_with_nothing_after_it_is_refused ... ok
+test trailer::tests::the_chairs_dispatch_shape_passes_with_a_verb_as_the_station ... ok
+test trailer::tests::the_chairs_stall_line_is_refused_because_it_names_no_station ... ok
+test trailer::tests::the_librarians_ring_to_the_chair_is_refused ... ok
+test trailer::tests::the_marker_is_case_sensitive_so_prose_does_not_count ... ok
+test trailer::tests::trailing_blank_lines_and_crlf_do_not_hide_the_last_line ... ok
+test trailer::tests::when_inside_a_longer_word_is_not_the_clause ... ok
+
+test result: ok. 76 passed; 0 failed; 0 ignored; 0 measured; 1942 filtered out; finished in 0.00s
+
+exit 0
