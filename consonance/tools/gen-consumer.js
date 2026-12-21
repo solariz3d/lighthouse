@@ -338,24 +338,11 @@ const MANIFEST = [
   { dir: 'dev/shell/lib', to: 'dev/shell/lib', match: /\.js$/, kind: 'code' },
   { dir: 'dev/shell/hooks', to: 'dev/shell/hooks', match: /\.(js|py)$/, kind: 'code' },
 
-  /* D273 lap 4 (the cold read's A13, pane B): THE USB MODE, which could not work in the consumer because none of its files shipped. The stick
-   * scripts (the leave/arrive pair, ON-EXIT, the applier, the waiter the app starts, the tail carrier and its placement module), the launch
-   * shortcut, and their tests. Scanned like any code. LEAVING.ps1 and ARRIVING.ps1 find the repo through ~/.consonance.json's room_path, as the
-   * app does; they used to list this room's two checkout paths, which the generator could only turn into a placeholder. */
-  { from: 'dev/stick-apply.js', to: 'dev/stick-apply.js', kind: 'code' },
-  { from: 'dev/stick-waiter.js', to: 'dev/stick-waiter.js', kind: 'code' },
-  { from: 'dev/tail-carry.js', to: 'dev/tail-carry.js', kind: 'code' },
-  { from: 'dev/place-conversations.js', to: 'dev/place-conversations.js', kind: 'code' },
-  { from: 'dev/LEAVING.ps1', to: 'dev/LEAVING.ps1', kind: 'code' },
-  { from: 'dev/ARRIVING.ps1', to: 'dev/ARRIVING.ps1', kind: 'code' },
-  { from: 'dev/ON-EXIT.ps1', to: 'dev/ON-EXIT.ps1', kind: 'code' },
+  /* D273 lap 4 (the cold read's A13, pane B): the launch shortcut and its tests. Scanned like any code. (A13 shipped the USB mode's stick
+   * scripts here too; D757 removed that mode and its dev/ scripts, and their rows went with them.) */
   { from: 'consonance/launch.ps1', to: 'consonance/launch.ps1', kind: 'code' },
   // D273 lap 5 (E's input): the launch shortcut runs launch.vbs, which starts launch.ps1 hidden from beside itself (no machine path in it)
   { from: 'consonance/launch.vbs', to: 'consonance/launch.vbs', kind: 'code' },
-  { from: 'dev/stick-apply.test.js', to: 'dev/stick-apply.test.js', kind: 'code' },
-  { from: 'dev/stick-waiter.test.js', to: 'dev/stick-waiter.test.js', kind: 'code' },
-  { from: 'dev/tail-carry.test.js', to: 'dev/tail-carry.test.js', kind: 'code' },
-  { from: 'dev/place-conversations.test.js', to: 'dev/place-conversations.test.js', kind: 'code' },
   { from: 'consonance/launch.fuse.test.js', to: 'consonance/launch.fuse.test.js', kind: 'code' },
   /* D273 lap 6 (cold read 3's A3, pane B): dev/shell/hooks/precompact.js runs <repo>/exo_memory/loop/checkpoint.py, and install.ps1 registers it, so
    * without the script the hook was silently dead in the consumer. Decided by the scan: 0 hits, so it SHIPS (not a loud skip). It is the only file of
@@ -586,7 +573,6 @@ const WORKSHOP = {
       ['undated_all_caps_names_at_the_top_of_loop_are_protected_by_rule_not_by_list', 'needs loop/PROTOCOL.md of this room'],
       ['undated_loop_entries_are_spent_last_and_never_outrank_a_dated_one', 'needs dated and undated loop files of this room'],
       ['the_map_walk_reaches_the_repo_maps_when_no_data_dir_map_exists', 'asserts the committed seat maps of this room'],
-      ['the_unattended_exit_waiter_never_publishes', 'greps dev/stick-waiter.js, the two-machine stick layer, which does not ship'],
     ],
     'consonance/src-tauri/tests/arch_test.rs': [
       ['the_master_keeps_one_pointer_line_and_the_dated_tail_lives_in_the_journal_index', 'needs journal/POINTERS.md of this room'],

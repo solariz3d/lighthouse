@@ -67,9 +67,9 @@ const BLIND = [
   '    consonance/tools/second-vantage.js · exo_memory/loop/d121_relay/harness.js',
   '    (find any new one: grep -rn -- "--no-session-persistence" --include=*.js --include=*.rs .)',
   'Jev runs through the Vercel AI gateway on its own key: it is not Claude Code usage at all and is not here.',
-  'this reads the transcripts ON THIS MACHINE. A conversation carried between machines by dev/tail-carry.js arrives',
+  'this reads the transcripts ON THIS MACHINE. A conversation carried here by the USB mode before it was removed arrived',
   '    with its other-machine rows, so those ARE counted (once: the rows keep their message ids). Work done on another',
-  '    machine in a conversation that was not carried here is not.',
+  '    machine and not carried here is not.',
 ];
 
 const encodeCwd = (cwd) => String(cwd).replace(/[^A-Za-z0-9]/g, '-');

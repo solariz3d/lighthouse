@@ -33,7 +33,8 @@
 //   our long-running processes older than --min-age (an orphan, its parent gone, older than 15 min: D729) whose command line or executable names one of our places (a seat's Temp\claude
 //                   folder, the seats' shell snapshots, the scratch root, a given repo or one of its registered worktrees, the strays
 //                   folder's <prefix>* entries) or is a headless browser. Infrastructure is not listed: consonance.exe, claude.exe,
-//                   msedgewebview2.exe, the stick-waiter, the MCP servers.
+//                   msedgewebview2.exe, the world-sense server, the MCP servers. (D757: the stick-waiter went with the USB mode, so one left
+//                   running is listed like any process of ours.)
 //   orphan browsers (D504, pane E) headless browser roots (the browser process itself, no --type=) whose parent process is gone, by
 //                   profile prefix: the --user-data-dir folder's name up to its last '-', so a test's browsers group under one name (t180menu-).
 //                   A page test that dies before it ends its Chrome leaves one; on 2026-10-27 a run left 2 of 11 so.
@@ -52,7 +53,7 @@ const OURS_ALWAYS = [/\\temp\\claude\\/, /\\shell-snapshots\\/, /zz-headless-tes
 // Headless counts only for a browser: conhost.exe --headless is Windows' pseudo-console under every seat's terminal, not a run of ours.
 const HEADLESS_BROWSER = /^(chrome|msedge|chromium|chrome-headless-shell|headless_shell)(\.exe)?$/;
 const INFRA_NAMES = new Set(['consonance.exe', 'claude.exe', 'msedgewebview2.exe']);
-const INFRA_CMD = [/stick-waiter\.js/, /\\world-sense\\server\.js/, /\\\.claude\\shell\\mcp\\/];
+const INFRA_CMD = [/\\world-sense\\server\.js/, /\\\.claude\\shell\\mcp\\/];
 const norm = (s) => String(s || '').toLowerCase().replace(/\//g, '\\');
 const ORPHAN_MIN_AGE_MIN = 15;   // D729: an orphan of ours counts from here, not from --min-age (ourLongRunning)
 
