@@ -1,0 +1,20 @@
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+✔ lineDiff: kept lines are not reported; an added and a removed line are, with their line numbers (0.8125ms)
+✔ a REGISTERED generator rewrite passes, attributed to its named step (30.1868ms)
+✔ a PLANTED UNREGISTERED edit fails, named by its line, even inside a file the generator also rewrote (0.4096ms)
+✔ the keeper relabel and the fork note are registered under the fork step, line by line (476.5349ms)
+✔ the wake set: briefs, cards, record/, GATES.md and hook files are in; tests and mutant harnesses are out (0.4559ms)
+✔ an empty or refused generation is refused as a comparison (exit 2), never reported as a diff of every dev file (107.6687ms)
+✔ on a REAL generation: one planted edit in a shipped card adds exactly one unregistered line, named path:line, and the CLI exits 1 (14198.9ms)
+✔ D273 lap 5: a wake file the MANIFEST MOVES out of the wake set is reported absent with where it went; one that did not arrive is still unregistered (47.1533ms)
+✔ D273 lap 5: the generated-from commit is read from exo_memory/CUTOFF.md when CONSUMER-STATUS.md does not ship (unmeasured) (22.8546ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15009.5569

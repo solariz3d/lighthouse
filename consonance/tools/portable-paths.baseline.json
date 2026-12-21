@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 532,
+    "BENIGN-TEST": 541,
     "BENIGN-FIXTURE": 14,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -11,7 +11,7 @@
     "FATAL-DEFAULT": 8,
     "FATAL-TEST-READ": 2,
     "FATAL-SHIPPED-INSTRUCTION": 6,
-    "BENIGN-RECORD": 38
+    "BENIGN-RECORD": 48
   },
   "sites": [
     {
@@ -146,6 +146,27 @@
       "verdict": "BENIGN-TEST",
       "text": "test('row 5: a real hook in a stranger\\'s home (sourced-stop, no override) writes its ledger under THAT home, never C:\\\\Consonance', () => {",
       "key": "consonance/hooks/dirs.test.js\u0000test('row 5: a real hook in a stranger\\'s home (sourced-stop, no override) writes its ledger under THAT home, never C:\\\\Consonance', () => {\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/dispatch-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "'C:\\\\Consonance\\\\lighthouse\\\\exo_memory\\\\handback\\\\p-l1-n-A_2026-12-21.md:1-15']) {",
+      "key": "consonance/hooks/dispatch-gate.test.js\u0000'C:\\\\Consonance\\\\lighthouse\\\\exo_memory\\\\handback\\\\p-l1-n-A_2026-12-21.md:1-15']) {\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/dispatch-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert.deepStrictEqual(unrangedRoomPointers('C:/Consonance/lighthouse/exo_memory/handback/p-l1-n-A_2026-12-21.md', roomExists),",
+      "key": "consonance/hooks/dispatch-gate.test.js\u0000assert.deepStrictEqual(unrangedRoomPointers('C:/Consonance/lighthouse/exo_memory/handback/p-l1-n-A_2026-12-21.md', roomExists),\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/dispatch-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const note = rangeNote('Your packet: C:\\\\Consonance\\\\lighthouse\\\\' + pk.replace(/\\//g, '\\\\'), roomExists, read);",
+      "key": "consonance/hooks/dispatch-gate.test.js\u0000const note = rangeNote('Your packet: C:\\\\Consonance\\\\lighthouse\\\\' + pk.replace(/\\//g, '\\\\'), roomExists, read);\u0000#1"
     },
     {
       "file": "consonance/hooks/dream-watch.test.js",
@@ -2343,8 +2364,22 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "const FILE: &str = \"C:/room/exo_memory/research/zz_update.md\";",
+      "key": "consonance/src-tauri/src/main.rs\u0000const FILE: &str = \"C:/room/exo_memory/research/zz_update.md\";\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/main.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);",
       "key": "consonance/src-tauri/src/main.rs\u0000let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/main.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);",
+      "key": "consonance/src-tauri/src/main.rs\u0000let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);\u0000#2"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2450,6 +2485,13 @@
       "verdict": "BENIGN-TEST",
       "text": "let p = packet_paths(\"Work in C:\\\\Users\\\\u\\\\Downloads\\\\t180-wt-o581, and see `C:/Users/u/Desktop/lighthouse/MAP.md`. Bash: /c/Users/u/x/y.\");",
       "key": "consonance/src-tauri/src/main.rs\u0000let p = packet_paths(\"Work in C:\\\\Users\\\\u\\\\Downloads\\\\t180-wt-o581, and see `C:/Users/u/Desktop/lighthouse/MAP.md`. Bash: /c/Users/u/x/y.\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/main.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let private = plan(BUILDER, \"consonance/private/zz_secret.md\", Some(\"C:/r/consonance/private/zz_secret.md\"), &held()).expect_err(\"private\");",
+      "key": "consonance/src-tauri/src/main.rs\u0000let private = plan(BUILDER, \"consonance/private/zz_secret.md\", Some(\"C:/r/consonance/private/zz_secret.md\"), &held()).expect_err(\"private\");\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2865,6 +2907,20 @@
       "key": "consonance/tools/cite-check.js\u0000'C:\\\\Program Files\\\\Git\\\\usr\\\\bin\\\\bash.exe',\u0000#1"
     },
     {
+      "file": "consonance/tools/credit-switch.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const s = withFile('{\"data_dir\":\"D:/d\",\"api_credit_helpers\":true}');",
+      "key": "consonance/tools/credit-switch.test.js\u0000const s = withFile('{\"data_dir\":\"D:/d\",\"api_credit_helpers\":true}');\u0000#1"
+    },
+    {
+      "file": "consonance/tools/credit-switch.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "return { homedir: () => HOME, readFile: () => { const e = new Error(`${code}: X:\\\\home\\\\.consonance.json`); e.code = code; throw e; } };",
+      "key": "consonance/tools/credit-switch.test.js\u0000return { homedir: () => HOME, readFile: () => { const e = new Error(`${code}: X:\\\\home\\\\.consonance.json`); e.code = code; throw e; } };\u0000#1"
+    },
+    {
       "file": "consonance/tools/curate.js",
       "detector": "DRIVE",
       "verdict": "FATAL-DEFAULT",
@@ -3031,6 +3087,13 @@
       "verdict": "BENIGN-TEST",
       "text": "const out = \" at TestContext.<anonymous> \\x1b[90m(C:\\\\a\\\\b\\\\\\x1b[39mgroove.test.js:287:10\\x1b[90m)\\x1b[39m\";",
       "key": "consonance/tools/guard-census.test.js\u0000const out = \" at TestContext.<anonymous> \\x1b[90m(C:\\\\a\\\\b\\\\\\x1b[39mgroove.test.js:287:10\\x1b[90m)\\x1b[39m\";\u0000#1"
+    },
+    {
+      "file": "consonance/tools/haiku-reader.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "['C:/x/consonance/private/a.md', 'consonance/x/../private/a', 'consonance%5cprivate%5ca', 'consonance/private./a', 'exo/private/third_place/b', 'consonance/privateer/a', 'consonance/public/a']",
+      "key": "consonance/tools/haiku-reader.test.js\u0000['C:/x/consonance/private/a.md', 'consonance/x/../private/a', 'consonance%5cprivate%5ca', 'consonance/private./a', 'exo/private/third_place/b', 'consonance/privateer/a', 'consonance/public/a']\u0000#1"
     },
     {
       "file": "consonance/tools/head-watch.js",
@@ -4086,6 +4149,14 @@
       "key": "exo_memory/research/ac_setups_for_ai_cars_2026-12-03.md\u0000- read: the shape on this laptop, `C:\\Users\\zackn\\OneDrive\\Documents\\Assetto Corsa\\setups\\`: 12 car folders, 45 files, 56 track folders at depth 2. Every file is `setups/<car folder>/<track folder>/<name>.ini`, usually with a same-named `.sp` beside it (19+2+3 `.ini`, 16+2+3 `.sp` in the counted names). Track folder `generic` is the any-track slot (e.g. `abarth500/generic/last.ini`); `last.ini` is the auto-saved last setup.\u0000#1"
     },
     {
+      "file": "exo_memory/research/api_credit_lane_2026-12-21.md",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-RECORD",
+      "text": "- Instrument: `C:\\Users\\zackn\\AppData\\Local\\Temp\\claude\\0d67fc0e125090b2\\0c0c0c0b-0000-4000-8000-00000000115b\\scratchpad\\seatcost.js` (streams; usage: `node seatcost.js <projectsDir> <sinceISO>`). Scratch; piece 1 of map_token_plumbing should absorb it.",
+      "key": "exo_memory/research/api_credit_lane_2026-12-21.md\u0000- Instrument: `C:\\Users\\zackn\\AppData\\Local\\Temp\\claude\\0d67fc0e125090b2\\0c0c0c0b-0000-4000-8000-00000000115b\\scratchpad\\seatcost.js` (streams; usage: `node seatcost.js <projectsDir> <sinceISO>`). Scratch; piece 1 of map_token_plumbing should absorb it.\u0000#1",
+      "why": "L397 round 2 (A, 2026-12-21, D756): a dated research note recording where a scratch script, transcript, ledger or checkout sat on one machine when the note was written; a location record, not an instruction. Same ruling as L384 round 2 (E, 2026-12-16) and the librarian's for the 11-13 note (d85549523). The note is not edited: it is a dated record."
+    },
+    {
       "file": "exo_memory/research/builder_ci_cloud_shards_2026-12-03.md",
       "detector": "DRIVE",
       "verdict": "FATAL-SHIPPED-INSTRUCTION",
@@ -4227,6 +4298,14 @@
       "text": "The reader was a read-only Fable subagent. It ran no AC. Its scripts are in `C:\\consonance-scratch\\lib-fable\\steer\\`.",
       "key": "exo_memory/research/fable_steer_2026-12-07.md\u0000The reader was a read-only Fable subagent. It ran no AC. Its scripts are in `C:\\consonance-scratch\\lib-fable\\steer\\`.\u0000#1",
       "why": "L384 round 2 (E, 2026-12-16): a dated research note recording where a scratch script, clone or file sat on one machine when the note was written; a location record, not an instruction. Same ruling as the librarian's for the 11-13 note (d85549523). The note is not edited: it is outside the node's consonance/ scope and is a dated record."
+    },
+    {
+      "file": "exo_memory/research/haiku_seams_consonance_2026-12-21.md",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-RECORD",
+      "text": "Read-only survey of C:/Consonance/lighthouse/consonance on main, plus C:/consonance-scratch/c-l395-reader (read-only). Paths below are relative to `consonance/` unless they start with exo_memory or C:/.",
+      "key": "exo_memory/research/haiku_seams_consonance_2026-12-21.md\u0000Read-only survey of C:/Consonance/lighthouse/consonance on main, plus C:/consonance-scratch/c-l395-reader (read-only). Paths below are relative to `consonance/` unless they start with exo_memory or C:/.\u0000#1",
+      "why": "L397 round 2 (A, 2026-12-21, D756): a dated research note recording where a scratch script, transcript, ledger or checkout sat on one machine when the note was written; a location record, not an instruction. Same ruling as L384 round 2 (E, 2026-12-16) and the librarian's for the 11-13 note (d85549523). The note is not edited: it is a dated record."
     },
     {
       "file": "exo_memory/research/hub_lighting_two_modes_2026-12-12.md",
@@ -4408,6 +4487,70 @@
       "text": "The reader is not in the builder's tree today. It is in the builder's history from before the rewrite: `git show backup/pre-rewrite-main-L:tools/read_track.cjs` (with `tools/kn5.cjs` and `tools/corpus.cjs` beside it), in the checkout on L. Those three files carry track and author names, so they stay out of this repo; copies are in scratch at `C:\\consonance-scratch\\a-l365\\trk\\tools\\`.",
       "key": "exo_memory/research/t180_real_track_research_2026-12-14.md\u0000The reader is not in the builder's tree today. It is in the builder's history from before the rewrite: `git show backup/pre-rewrite-main-L:tools/read_track.cjs` (with `tools/kn5.cjs` and `tools/corpus.cjs` beside it), in the checkout on L. Those three files carry track and author names, so they stay out of this repo; copies are in scratch at `C:\\consonance-scratch\\a-l365\\trk\\tools\\`.\u0000#1",
       "why": "L384 round 2 (E, 2026-12-16): a dated research note recording where a scratch script, clone or file sat on one machine when the note was written; a location record, not an instruction. Same ruling as the librarian's for the 11-13 note (d85549523). The note is not edited: it is outside the node's consonance/ scope and is a dated record."
+    },
+    {
+      "file": "exo_memory/research/token_plumbing_measured_2026-12-21.md",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-RECORD",
+      "text": "| A \"drivetest\" (08:52:45Z → 09:17:18Z) | `C:\\Users\\zackn\\.claude\\consonance-attic\\C--Consonance-instances-sibling-3d57124e\\6fe15f0a-634b-4a04-b5de-8bd96b6b5a4f.20261221-031719-793.jsonl` (751 lines, 2.97 MB) | retired transcript, complete |",
+      "key": "exo_memory/research/token_plumbing_measured_2026-12-21.md\u0000| A \"drivetest\" (08:52:45Z → 09:17:18Z) | `C:\\Users\\zackn\\.claude\\consonance-attic\\C--Consonance-instances-sibling-3d57124e\\6fe15f0a-634b-4a04-b5de-8bd96b6b5a4f.20261221-031719-793.jsonl` (751 lines, 2.97 MB) | retired transcript, complete |\u0000#1",
+      "why": "L397 round 2 (A, 2026-12-21, D756): a dated research note recording where a scratch script, transcript, ledger or checkout sat on one machine when the note was written; a location record, not an instruction. Same ruling as L384 round 2 (E, 2026-12-16) and the librarian's for the 11-13 note (d85549523). The note is not edited: it is a dated record."
+    },
+    {
+      "file": "exo_memory/research/token_plumbing_measured_2026-12-21.md",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-RECORD",
+      "text": "| A \"testpiece\" (07:47Z → 08:39Z) | **no transcript exists any more** — ledger only: `C:\\Consonance\\data\\usage-ledger.jsonl`, seat `6fe15f0a` | see \"Absent\" below |",
+      "key": "exo_memory/research/token_plumbing_measured_2026-12-21.md\u0000| A \"testpiece\" (07:47Z → 08:39Z) | **no transcript exists any more** — ledger only: `C:\\Consonance\\data\\usage-ledger.jsonl`, seat `6fe15f0a` | see \"Absent\" below |\u0000#1",
+      "why": "L397 round 2 (A, 2026-12-21, D756): a dated research note recording where a scratch script, transcript, ledger or checkout sat on one machine when the note was written; a location record, not an instruction. Same ruling as L384 round 2 (E, 2026-12-16) and the librarian's for the 11-13 note (d85549523). The note is not edited: it is a dated record."
+    },
+    {
+      "file": "exo_memory/research/token_plumbing_measured_2026-12-21.md",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-RECORD",
+      "text": "| C \"seam → blockout2\" (08:53:06Z → 09:42:39Z at time of run) | `C:\\Users\\zackn\\.claude\\projects\\C--Consonance-instances-sibling-0845a868\\0845a868-38f2-4cc2-b45a-431e0c088fb1.jsonl` | LIVE, mid-job; a snapshot at 105 requests / 356,880 tokens |",
+      "key": "exo_memory/research/token_plumbing_measured_2026-12-21.md\u0000| C \"seam → blockout2\" (08:53:06Z → 09:42:39Z at time of run) | `C:\\Users\\zackn\\.claude\\projects\\C--Consonance-instances-sibling-0845a868\\0845a868-38f2-4cc2-b45a-431e0c088fb1.jsonl` | LIVE, mid-job; a snapshot at 105 requests / 356,880 tokens |\u0000#1",
+      "why": "L397 round 2 (A, 2026-12-21, D756): a dated research note recording where a scratch script, transcript, ledger or checkout sat on one machine when the note was written; a location record, not an instruction. Same ruling as L384 round 2 (E, 2026-12-16) and the librarian's for the 11-13 note (d85549523). The note is not edited: it is a dated record."
+    },
+    {
+      "file": "exo_memory/research/token_plumbing_measured_2026-12-21.md",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-RECORD",
+      "text": "node C:/Users/zackn/AppData/Local/Temp/claude/0d67fc0e125090b2/0c0c0c0b-0000-4000-8000-00000000115b/scratchpad/ctxmeter.js A-drivetest \"C:/Users/zackn/.claude/consonance-attic/C--Consonance-instances-sibling-3d57124e/6fe15f0a-634b-4a04-b5de-8bd96b6b5a4f.20261221-031719-793.jsonl\" C-blockout2-live \"C:/Users/zackn/.claude/projects/C--Consonance-instances-sibling-0845a868/0845a868-38f2-4cc2-b45a-431e0c088fb1.jsonl\"",
+      "key": "exo_memory/research/token_plumbing_measured_2026-12-21.md\u0000node C:/Users/zackn/AppData/Local/Temp/claude/0d67fc0e125090b2/0c0c0c0b-0000-4000-8000-00000000115b/scratchpad/ctxmeter.js A-drivetest \"C:/Users/zackn/.claude/consonance-attic/C--Consonance-instances-sibling-3d57124e/6fe15f0a-634b-4a04-b5de-8bd96b6b5a4f.20261221-031719-793.jsonl\" C-blockout2-live \"C:/Users/zackn/.claude/projects/C--Consonance-instances-sibling-0845a868/0845a868-38f2-4cc2-b45a-431e0c088fb1.jsonl\"\u0000#1",
+      "why": "L397 round 2 (A, 2026-12-21, D756): a dated research note recording where a scratch script, transcript, ledger or checkout sat on one machine when the note was written; a location record, not an instruction. Same ruling as L384 round 2 (E, 2026-12-16) and the librarian's for the 11-13 note (d85549523). The note is not edited: it is a dated record."
+    },
+    {
+      "file": "exo_memory/research/token_plumbing_measured_2026-12-21.md",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-RECORD",
+      "text": "node C:/Users/zackn/AppData/Local/Temp/claude/0d67fc0e125090b2/0c0c0c0b-0000-4000-8000-00000000115b/scratchpad/ledger.js C:/Consonance/data/usage-ledger.jsonl 6fe15f0a 2026-12-21T07:40:00Z 2026-12-21T08:40:00Z",
+      "key": "exo_memory/research/token_plumbing_measured_2026-12-21.md\u0000node C:/Users/zackn/AppData/Local/Temp/claude/0d67fc0e125090b2/0c0c0c0b-0000-4000-8000-00000000115b/scratchpad/ledger.js C:/Consonance/data/usage-ledger.jsonl 6fe15f0a 2026-12-21T07:40:00Z 2026-12-21T08:40:00Z\u0000#1",
+      "why": "L397 round 2 (A, 2026-12-21, D756): a dated research note recording where a scratch script, transcript, ledger or checkout sat on one machine when the note was written; a location record, not an instruction. Same ruling as L384 round 2 (E, 2026-12-16) and the librarian's for the 11-13 note (d85549523). The note is not edited: it is a dated record."
+    },
+    {
+      "file": "exo_memory/research/token_plumbing_measured_2026-12-21.md",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-RECORD",
+      "text": "node C:/Users/zackn/AppData/Local/Temp/claude/0d67fc0e125090b2/0c0c0c0b-0000-4000-8000-00000000115b/scratchpad/ledger.js C:/Consonance/data/usage-ledger.jsonl 6fe15f0a 2026-12-21T08:50:00Z 2026-12-21T09:18:00Z",
+      "key": "exo_memory/research/token_plumbing_measured_2026-12-21.md\u0000node C:/Users/zackn/AppData/Local/Temp/claude/0d67fc0e125090b2/0c0c0c0b-0000-4000-8000-00000000115b/scratchpad/ledger.js C:/Consonance/data/usage-ledger.jsonl 6fe15f0a 2026-12-21T08:50:00Z 2026-12-21T09:18:00Z\u0000#1",
+      "why": "L397 round 2 (A, 2026-12-21, D756): a dated research note recording where a scratch script, transcript, ledger or checkout sat on one machine when the note was written; a location record, not an instruction. Same ruling as L384 round 2 (E, 2026-12-16) and the librarian's for the 11-13 note (d85549523). The note is not edited: it is a dated record."
+    },
+    {
+      "file": "exo_memory/research/token_plumbing_prior_2026-12-21.md",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-RECORD",
+      "text": "- **Checked on L today:** `sibling-46981c3e` (O) and `sibling-617f22aa` (P) have **no** `autoCompactWindow`, so they fall to the machine-wide 250,000 (letters from `C:\\Consonance\\data\\panes.json`). D was not checked.",
+      "key": "exo_memory/research/token_plumbing_prior_2026-12-21.md\u0000- **Checked on L today:** `sibling-46981c3e` (O) and `sibling-617f22aa` (P) have **no** `autoCompactWindow`, so they fall to the machine-wide 250,000 (letters from `C:\\Consonance\\data\\panes.json`). D was not checked.\u0000#1",
+      "why": "L397 round 2 (A, 2026-12-21, D756): a dated research note recording where a scratch script, transcript, ledger or checkout sat on one machine when the note was written; a location record, not an instruction. Same ruling as L384 round 2 (E, 2026-12-16) and the librarian's for the 11-13 note (d85549523). The note is not edited: it is a dated record."
+    },
+    {
+      "file": "exo_memory/research/token_plumbing_prior_2026-12-21.md",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-RECORD",
+      "text": "A read-only reader's ledger, written on L. Every claim carries a path:line. \"checked\" means I opened the line or ran the read this turn; \"inferred\" means my reasoning. Paths are relative to `C:\\Consonance\\lighthouse` unless they start with `~` or `C:`. Line numbers in the librarian's dated notes were taken from `sed -n` and grep output this turn.",
+      "key": "exo_memory/research/token_plumbing_prior_2026-12-21.md\u0000A read-only reader's ledger, written on L. Every claim carries a path:line. \"checked\" means I opened the line or ran the read this turn; \"inferred\" means my reasoning. Paths are relative to `C:\\Consonance\\lighthouse` unless they start with `~` or `C:`. Line numbers in the librarian's dated notes were taken from `sed -n` and grep output this turn.\u0000#1",
+      "why": "L397 round 2 (A, 2026-12-21, D756): a dated research note recording where a scratch script, transcript, ledger or checkout sat on one machine when the note was written; a location record, not an instruction. Same ruling as L384 round 2 (E, 2026-12-16) and the librarian's for the 11-13 note (d85549523). The note is not edited: it is a dated record."
     },
     {
       "file": "exo_memory/research/world_scale_for_speed_2026-12-14.md",

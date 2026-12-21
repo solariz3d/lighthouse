@@ -1,0 +1,56 @@
+portable-paths: RED — 14 machine-specific path(s) not in the baseline
+
+  DRIVE  BENIGN-TEST
+    consonance/hooks/dispatch-gate.test.js:1371
+    'C:\\Consonance\\lighthouse\\exo_memory\\handback\\p-l1-n-A_2026-12-21.md:1-15']) {
+  DRIVE  BENIGN-TEST
+    consonance/hooks/dispatch-gate.test.js:1380
+    assert.deepStrictEqual(unrangedRoomPointers('C:/Consonance/lighthouse/exo_memory/handback/p-l1-n-A_2026-12-21.md', roomExists),
+  DRIVE  BENIGN-TEST
+    consonance/hooks/dispatch-gate.test.js:1399
+    const note = rangeNote('Your packet: C:\\Consonance\\lighthouse\\' + pk.replace(/\//g, '\\'), roomExists, read);
+  DRIVE  BENIGN-TEST
+    consonance/tools/haiku-reader.test.js:153
+    [not quoted: the fixture array at consonance/tools/haiku-reader.test.js:153, which names paths into the private folder]
+  DRIVE  FATAL-SHIPPED-INSTRUCTION
+    exo_memory/research/api_credit_lane_2026-12-21.md:17
+    - Instrument: `C:\Users\zackn\AppData\Local\Temp\claude\0d67fc0e125090b2\0c0c0c0b-0000-4000-8000-00000000115b\scratchpad\seatcost.js` (strea
+  DRIVE  FATAL-SHIPPED-INSTRUCTION
+    exo_memory/research/haiku_seams_consonance_2026-12-21.md:3
+    Read-only survey of C:/Consonance/lighthouse/consonance on main, plus C:/consonance-scratch/c-l395-reader (read-only). Paths below are relat
+  DRIVE  FATAL-SHIPPED-INSTRUCTION
+    exo_memory/research/token_plumbing_measured_2026-12-21.md:9
+    | A "drivetest" (08:52:45Z → 09:17:18Z) | `C:\Users\zackn\.claude\consonance-attic\C--Consonance-instances-sibling-3d57124e\6fe15f0a-634b-4a
+  DRIVE  FATAL-SHIPPED-INSTRUCTION
+    exo_memory/research/token_plumbing_measured_2026-12-21.md:10
+    | A "testpiece" (07:47Z → 08:39Z) | **no transcript exists any more** — ledger only: `C:\Consonance\data\usage-ledger.jsonl`, seat `6fe15f0a
+  DRIVE  FATAL-SHIPPED-INSTRUCTION
+    exo_memory/research/token_plumbing_measured_2026-12-21.md:11
+    | C "seam → blockout2" (08:53:06Z → 09:42:39Z at time of run) | `C:\Users\zackn\.claude\projects\C--Consonance-instances-sibling-0845a868\08
+  DRIVE  FATAL-SHIPPED-INSTRUCTION
+    exo_memory/research/token_plumbing_measured_2026-12-21.md:19
+    node C:/Users/zackn/AppData/Local/Temp/claude/0d67fc0e125090b2/0c0c0c0b-0000-4000-8000-00000000115b/scratchpad/ctxmeter.js A-drivetest "C:/U
+  DRIVE  FATAL-SHIPPED-INSTRUCTION
+    exo_memory/research/token_plumbing_measured_2026-12-21.md:20
+    node C:/Users/zackn/AppData/Local/Temp/claude/0d67fc0e125090b2/0c0c0c0b-0000-4000-8000-00000000115b/scratchpad/ledger.js C:/Consonance/data/
+  DRIVE  FATAL-SHIPPED-INSTRUCTION
+    exo_memory/research/token_plumbing_measured_2026-12-21.md:21
+    node C:/Users/zackn/AppData/Local/Temp/claude/0d67fc0e125090b2/0c0c0c0b-0000-4000-8000-00000000115b/scratchpad/ledger.js C:/Consonance/data/
+  DRIVE  FATAL-SHIPPED-INSTRUCTION
+    exo_memory/research/token_plumbing_prior_2026-12-21.md:3
+    A read-only reader's ledger, written on L. Every claim carries a path:line. "checked" means I opened the line or ran the read this turn; "in
+  DRIVE  FATAL-SHIPPED-INSTRUCTION
+    exo_memory/research/token_plumbing_prior_2026-12-21.md:62
+    - **Checked on L today:** `sibling-46981c3e` (O) and `sibling-617f22aa` (P) have **no** `autoCompactWindow`, so they fall to the machine-wid
+
+A FATAL-SHIPPED-INSTRUCTION is not a code fix. The file is a brief; the reader is a
+seat, and it will do what the line says on a machine where that path may not exist.
+Write the location the way a reader can resolve it — repo-relative
+(`exo_memory/librarian/`) — not as one checkout's absolute path. If the seat needs an
+absolute path at runtime, that belongs in a tool that can resolve it, not in prose.
+
+For code: resolve it the way the peer hooks already do — env override, then
+~/.consonance.json (data_dir / room_path / instances_dir), then degrade LOUDLY.
+See consonance/hooks/transcript-watch.js dataDir() for the shape.
+If the site is genuinely benign (a fixture, a test constant), run --update and
+let the baseline diff carry the argument.
