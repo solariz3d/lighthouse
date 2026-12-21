@@ -1,0 +1,21 @@
+[32m✔ the Settings tab has the checkbox with its label [90m(0.5942ms)[39m[39m
+[32m✔ its note says it is off by default, what on and off mean, and that it needs the API key [90m(0.1322ms)[39m[39m
+[32m✔ the checkbox sits right after the ambient location field [90m(0.6301ms)[39m[39m
+[32m✔ load(): a JSON true ticks the box [90m(0.5665ms)[39m[39m
+[32m✔ load(): absent, false, a string, a number or null leave the box unticked [90m(1.8552ms)[39m[39m
+[32m✔ persist(): the box is written back as a boolean (ticked true, unticked false) [90m(0.9305ms)[39m[39m
+[32m✔ persist(): the setting is written before save_config, inside persist() [90m(0.131ms)[39m[39m
+  ok   the Settings tab has one Run preset row, Normal and Turbo, and says it takes effect at the next relaunch
+  ok   load(): the select shows the config's preset, and Normal when the key is missing or empty
+  ok   persist(): the picked preset is written back; a value the select cannot show is left as the config wrote it (never guessed to normal)
+
+3 passed, 0 failed
+[32m✔ consonance\ui\run-preset-wiring.test.js [90m(41.2164ms)[39m[39m
+[34mℹ tests 8[39m
+[34mℹ suites 0[39m
+[34mℹ pass 8[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 58.0677[39m

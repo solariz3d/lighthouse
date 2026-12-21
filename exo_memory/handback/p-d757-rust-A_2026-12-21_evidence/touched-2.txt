@@ -1,0 +1,275 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+   Compiling consonance v0.2.0 (C:\consonance-scratch\a-d757-rust\consonance\src-tauri)
+warning: unused doc comment
+     --> src\main.rs:10133:1
+      |
+10133 | / /// L237 call 1 (packet_intake_ceiling_BC_2026-11-25.md): THE GLOBAL FILE COUNTS. Claude Code loads `~/.claude/CLAUDE.md`
+10134 | | /// beside a seat's own CLAUDE.md and now warns on the two together, so a shelf budgeted to the single-file cap landed over it
+10135 | | /// at every launch (the Third Place at 152,320 with the global file's 7,479 B). Both shelves subtract this from their budget.
+10136 | | /// Read at each build, 0 when absent. Bytes, so it is never smaller than the host's character count.
+10137 | | /// Under `cargo test` the host's file is NOT read (as `~/.consonance.json` is not, `intake_light`): a row sets the size it means.
+      | |_---------------------------------------------------------------------------------------------------------------------------------^
+      |   |
+      |   rustdoc does not generate documentation for macro invocations
+      |
+      = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+      = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `HashMap`
+     --> src\main.rs:22988:28
+      |
+22988 |     use std::collections::{HashMap, HashSet};
+      |                            ^^^^^^^
+      |
+      = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ratio`
+    --> src\cochlea.rs:3004:13
+     |
+3004 |         let ratio = |track: &[Option<f32>]| -> (f32, f32) {
+     |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_ratio`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `sr`
+    --> src\cochlea.rs:3157:13
+     |
+3157 |         let sr = 46.875;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_sr`
+
+warning: unused variable: `rows`
+     --> src\main.rs:23246:14
+      |
+23246 |         let (rows, flags) = render(&format!("❯ {msg}"));
+      |              ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+
+warning: function `sysdrive` is never used
+   --> src\main.rs:551:4
+    |
+551 | fn sysdrive() -> String {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `label` is never used
+    --> src\main.rs:7117:8
+     |
+7110 | impl MapTier {
+     | ------------ method in this implementation
+...
+7117 |     fn label(&self) -> &'static str {
+     |        ^^^^^
+
+warning: function `machine_identity` is never used
+     --> src\main.rs:21170:4
+      |
+21170 | fn machine_identity() -> Option<String> {
+      |    ^^^^^^^^^^^^^^^^
+
+warning: variants `Resume`, `Migrate`, `LocalHouse`, and `ReadOnly` are never constructed
+  --> src\sync_launch.rs:80:5
+   |
+76 | pub enum Verdict {
+   |          ------- variants in this enum
+...
+80 |     Resume { why: String, adopt: Option<String> },
+   |     ^^^^^^
+...
+83 |     Migrate { why: String, adopt: Option<String> },
+   |     ^^^^^^^
+...
+87 |     LocalHouse { why: String },
+   |     ^^^^^^^^^^
+88 |     /// The data dir may be half-promoted. Open the window; wake nothing.
+89 |     ReadOnly { why: String },
+   |     ^^^^^^^^
+   |
+   = note: `Verdict` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: `consonance` (bin "consonance" test) generated 9 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 4 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.29s
+     Running unittests src\main.rs (C:/consonance-scratch/a-d739-target\debug\deps\consonance-99995e0d7afe289f.exe)
+
+running 179 tests
+test close_confirm_tests::a_second_x_while_the_check_runs_or_just_after_the_question_does_not_stack ... ok
+test close_confirm_tests::an_x_during_the_leave_keeps_todays_busy ... ok
+test close_confirm_tests::no_seats_closes_as_today ... ok
+test close_confirm_tests::the_question_names_every_working_seat_in_order_and_no_ready_one ... ok
+test close_confirm_tests::each_gate_that_is_not_ready_asks_and_names_the_seat ... ok
+test close_confirm_tests::an_x_with_nothing_pending_checks_and_a_later_x_after_keep_working_asks_again ... ok
+test close_confirm_tests::the_gate_words_are_the_contracts ... ok
+test close_confirm_tests::every_seat_ready_closes_as_today ... ok
+test close_confirm_tests::the_main_windows_x_goes_to_the_question_not_straight_to_the_leave ... ok
+test jev_shadow_start_tests::the_runner_is_told_the_app_pid_and_nothing_else ... ok
+test close_confirm_tests::the_check_asks_with_close_confirm_or_runs_the_leave ... ok
+test graph::tests::green_retires_the_sender_as_a_delivered_hand_back_does ... ok
+test close_confirm_tests::leave_confirmed_is_a_command_and_runs_todays_leave ... ok
+test l370_fixed_seat_retire_tests::the_door_holds_a_seat_being_started_again_in_the_map_or_not ... ok
+test diverged_wiring_tests::the_withheld_seat_line_says_why_the_seats_are_withheld ... ok
+test l370_fixed_seat_retire_tests::a_seat_being_started_again_is_respawning ... ok
+test l370_fixed_seat_retire_tests::a_ring_held_through_a_failed_respawn_is_refused_and_its_sender_told ... ok
+test harmonia_tests::a_landing_ring_marks_harmonia_when_the_retire_is_on_and_it_is_a_hand_back ... ok
+test l370_fixed_seat_retire_tests::the_door_refuses_a_seat_in_neither ... ok
+test l370_fixed_seat_retire_tests::the_door_gates_a_seat_in_the_map_and_not_being_started_again ... ok
+test graph::tests::the_app_rings_harmonia_for_the_end_node_and_retires_the_sender ... ok
+test jev_shadow_start_tests::the_app_no_longer_starts_the_jev_shadow_runner_and_the_old_site_says_why ... ok
+test d739_hand_off_tests::a_hand_off_marks_nothing_with_the_retire_off ... ok
+test leave_wiring_tests::claim_in_reads_multi_byte_text_without_panicking ... ok
+test leave_wiring_tests::a_spawn_that_fails_after_its_child_runs_kills_that_child ... ok
+test l370_fixed_seat_retire_tests::the_respawn_clears_its_hold_after_the_match_on_both_arms ... ok
+test l370_fixed_seat_retire_tests::a_failed_respawn_clears_then_refuses_what_was_held ... ok
+test l370_fixed_seat_retire_tests::a_dispute_in_the_respawn_gap_is_held_and_delivered_not_dropped ... ok
+test leave_wiring_tests::a_session_end_during_the_keepers_close_joins_it_and_does_not_exit_on_the_shutdown_bound ... ok
+test leave_wiring_tests::no_seat_wakes_once_the_close_has_begun ... ok
+test l370_fixed_seat_retire_tests::the_chair_intake_is_built_once_for_the_spawn_and_the_respawn ... ok
+test leave_wiring_tests::sweep_does_not_read_strings_inside_test_code ... ok
+test leave_wiring_tests::sweep_does_not_read_an_identifier_as_shown_text ... ok
+test leave_wiring_tests::sweep_reads_a_raw_string_whole ... ok
+test l370_fixed_seat_retire_tests::the_respawn_holds_the_seat_from_kill_to_insert ... ok
+test leave_wiring_tests::sweep_reads_past_a_char_literal_quote ... ok
+test l370_fixed_seat_retire_tests::the_respawn_says_on_the_pane_that_it_went_fresh ... ok
+test leave_wiring_tests::insert_pane_kills_a_live_session_it_replaces ... ok
+test leave_wiring_tests::sweep_reads_past_an_escaped_quote ... ok
+test leave_wiring_tests::sweep_still_flags_a_true_claim_after_a_char_literal ... ok
+test leave_wiring_tests::sweep_skips_quotes_inside_comments ... ok
+test harmonia_tests::harmonia_retires_at_lap_close_and_at_its_own_landing_ring_never_by_a_builder_ring_path ... ok
+test leave_wiring_tests::the_close_waits_on_the_pids_and_never_reads_the_killers_result ... ok
+test leave_wiring_tests::the_end_of_session_message_is_chained_to_tao ... ok
+test leave_wiring_tests::the_restart_claim_sweep_catches_a_claim_and_allows_the_true_sentence ... ok
+test leave_wiring_tests::the_keep_awake_hold_is_recorded_from_the_call_not_from_the_answer ... ok
+test leave_wiring_tests::the_keep_awake_hold_is_taken_on_mains_power_only ... ok
+test leave_wiring_tests::every_seat_carries_its_pid_from_the_one_place_a_session_is_built ... ok
+test leave_wiring_tests::the_close_waits_for_spawns_in_flight_before_it_drains ... ok
+test leave_wiring_tests::every_spawned_session_reaches_panes_through_the_helper_that_releases_its_flight ... ok
+test leave_wiring_tests::the_process_list_probe_sees_a_running_process_under_its_image ... ok
+test leave_wiring_tests::the_sessions_start_time_is_recorded_once_at_launch_and_reaches_the_launch_stamp ... ok
+test leave_wiring_tests::the_shutdown_export_bound_is_thirty_seconds_and_says_what_it_was_measured_against ... ok
+test leave_wiring_tests::until_you_restart_is_not_a_claim_the_app_stops_one ... ok
+test leave_wiring_tests::the_process_list_probe_asks_about_the_app_itself_in_the_same_call ... ok
+test leave_wiring_tests::the_launch_cleanup_runs_after_the_resolver_and_before_the_launch_verdict ... ok
+test leave_wiring_tests::the_keep_awake_hold_is_system_only_and_lives_on_one_thread ... ok
+test mcp::retired_ring_tests::a_committee_pane_s_call_chair_is_refused_and_told_to_use_hand_on ... ok
+test l370_fixed_seat_retire_tests::every_ring_to_a_fixed_seat_holds_while_it_is_started_again ... ok
+test mcp::retired_ring_tests::the_server_instructions_send_a_pane_to_hand_on ... ok
+test publish_at_close_tests::a_clean_exit_without_a_published_line_is_shown_as_closed_with_its_last_line ... ok
+test mcp::retired_ring_tests::a_committee_pane_s_call_librarian_is_refused_and_told_to_use_hand_on ... ok
+test leave_wiring_tests::the_shutdown_path_releases_the_block_even_if_the_leave_panics ... ok
+test leave_wiring_tests::the_window_close_becomes_the_leave_and_the_leave_exits_once_the_seats_have_ended ... ok
+test publish_at_close_tests::a_publish_shows_the_sha_it_moved_the_remote_from_and_to ... ok
+test publish_at_close_tests::a_publish_that_runs_past_its_bound_is_shown_as_timed_out_not_as_published ... ok
+test publish_at_close_tests::a_publish_that_could_not_start_is_shown_with_its_reason ... ok
+test mcp::retired_ring_tests::the_verbs_descriptions_send_a_pane_to_hand_on ... ok
+test publish_at_close_tests::nothing_to_publish_is_shown_as_unchanged_with_the_remote_head ... ok
+test publish_at_close_tests::a_refusal_is_shown_verbatim_with_its_exit_code_never_skipped ... ok
+test publish_at_close_tests::the_keepers_close_worst_case_counts_the_publish_so_a_shutdown_join_waits_for_it ... ok
+test publish_at_close_tests::the_os_ending_the_session_never_publishes_and_the_keepers_close_does_within_a_bound ... ok
+test retire::d740_talk_tests::a_tail_with_no_prompt_keeps_the_thread ... ok
+test retire::d740_talk_tests::e_his_next_message_withdraws_only_after_the_fact ... ok
+test retire::d740_talk_tests::e_control_a_ring_after_the_landing_goes_fresh ... ok
+test retire::d740_talk_tests::a_label_he_types_himself_is_still_talk ... ok
+test retire::d740_talk_tests::e_a_ring_inside_a_reply_to_him_is_not_a_fresh_start ... ok
+test leave_wiring_tests::the_shutdown_leave_is_the_ordinary_leave_on_shorter_bounds ... ok
+test retire::d740_talk_tests::his_warm_seat_click_is_not_a_delivery ... ok
+test retire::tests::a_hand_back_is_told_from_a_question_by_the_cuts_own_rule ... ok
+test retire::tests::a_filed_row_is_not_read_until_it_has_settled ... ok
+test retire::d740_talk_tests::the_chairs_dispatch_on_a_librarians_ring_goes_fresh ... ok
+test retire::d740_talk_tests::his_words_typed_mid_turn_after_the_ring_keep_the_thread ... ok
+test retire::d740_talk_tests::his_words_typed_mid_turn_before_the_ring_keep_the_thread ... ok
+test retire::tests::a_lap_filed_while_a_later_lap_is_open_closes_nothing ... ok
+test retire::d740_talk_tests::the_chairs_dispatch_on_his_go_keeps_its_thread ... ok
+test retire::tests::a_message_waiting_for_the_seat_holds_the_fresh_start ... ok
+test retire::d740_talk_tests::a_task_notice_continues_the_work_the_delivery_began ... ok
+test retire::tests::a_seat_that_has_not_handed_off_never_goes_fresh ... ok
+test retire::tests::a_seat_whose_hand_off_turn_has_ended_goes_fresh ... ok
+test retire::d740_talk_tests::a_delivery_is_matched_to_its_write_within_the_window ... ok
+test retire::tests::a_seat_mid_turn_after_its_hand_off_waits ... ok
+test retire::tests::a_notice_with_no_recorded_reason_says_so ... ok
+test retire::tests::a_turn_begun_after_the_hand_off_withdraws_it ... ok
+test retire::tests::a_turn_end_in_the_hand_offs_own_millisecond_counts ... ok
+test retire::tests::an_open_background_task_holds_the_fresh_start ... ok
+test retire::tests::an_earlier_lap_still_open_holds_the_seat_and_a_closed_one_does_not ... ok
+test retire::tests::an_abandoned_lap_from_before_the_filed_one_does_not_hold_the_seat ... ok
+test retire::tests::his_hand_in_the_composer_holds_the_fresh_start ... ok
+test retire::tests::lap_close_is_a_filed_row_after_the_session_began ... ok
+test mcp::retired_ring_tests::a_committee_pane_s_call_chair_refusal_is_posted_with_its_pointer ... ok
+test retire::tests::the_app_leaving_never_starts_a_seat_fresh ... ok
+test retire::tests::the_notice_drops_control_characters_and_cuts_a_long_reason ... ok
+test retire::tests::the_notice_says_why_the_seat_went_fresh_and_where_its_thread_is ... ok
+test retire::tests::the_retire_reads_the_switch_by_the_cores_own_rule ... ok
+test retire::tests::the_full_switch_turns_it_off_and_nothing_else_does ... ok
+test retire::tests::a_marker_with_no_transcript_is_spent ... ok
+test retire::tests::the_hand_offs_time_is_its_markers_write_time ... ok
+test mcp::retired_ring_tests::a_committee_pane_s_call_librarian_refusal_is_posted_with_its_pointer ... ok
+test retire::tests::no_marker_leaves_the_transcript_to_resume ... ok
+test retire::tests::a_marker_moves_the_transcript_aside_and_is_spent ... ok
+test retire::tests::a_second_retire_keeps_only_the_newest ... ok
+test retire_wiring_tests::the_inbox_finds_a_queued_ring_and_not_a_refused_one ... ok
+test retire_wiring_tests::a_refused_ring_retires_nothing ... ok
+test retire_wiring_tests::a_queued_hand_back_retires_its_builder ... ok
+test retire_wiring_tests::a_reopen_with_no_transcript_on_disk_starts_fresh ... ok
+test retire_wiring_tests::a_queued_ring_that_is_not_a_hand_back_retires_nothing ... ok
+test stick_wiring_tests::the_launch_starts_no_carry_and_no_applier ... ok
+test sync_launch::leave_tests::a_flight_that_lands_during_the_wait_lets_the_drain_proceed ... ok
+test retire_wiring_tests::a_held_fanout_hand_back_retires_its_builder ... ok
+test retire_wiring_tests::the_late_exit_of_a_replaced_child_is_not_the_panes ... ok
+test sync_launch::leave_tests::a_live_pid_whose_image_was_never_read_is_not_ended ... ok
+test retire_wiring_tests::a_delivered_hand_back_retires_and_retire_wins_over_the_cut ... ok
+test sync_launch::leave_tests::a_launch_with_no_leave_file_reads_nothing ... ok
+test sync_launch::leave_tests::a_leave_file_naming_this_launchs_own_pid_is_kept_as_ruled ... ok
+test retire_wiring_tests::harmonias_lap_close_watch_obeys_intake_full ... ok
+test sync_launch::leave_tests::a_list_holding_the_app_says_gone_for_a_pid_it_lacks_and_running_for_one_it_has ... ok
+test sync_launch::leave_tests::a_live_waiter_lock_keeps_every_leave_file ... ok
+test sync_launch::leave_tests::a_seat_still_running_its_own_image_is_not_ended_in_any_spelling ... ok
+test sync_launch::leave_tests::a_dead_waiter_and_a_dead_app_remove_both_files ... ok
+test sync_launch::leave_tests::a_leave_file_naming_a_live_consonance_is_kept ... ok
+test sync_launch::leave_tests::a_waiter_pid_reused_by_another_image_is_not_a_live_waiter ... ok
+test leave_wiring_tests::no_string_the_app_can_show_claims_it_stops_a_restart ... ok
+test sync_launch::leave_tests::a_spawn_step_that_fails_after_the_child_runs_kills_the_child_and_returns_the_error ... ok
+test sync_launch::leave_tests::a_spawn_entering_after_the_close_began_is_refused_and_leaves_no_count ... ok
+test sync_launch::leave_tests::a_reused_pid_running_another_image_is_ended ... ok
+test sync_launch::leave_tests::a_seat_is_ended_when_its_pid_is_gone ... ok
+test sync_launch::leave_tests::an_empty_process_list_is_cannot_tell ... ok
+test sync_launch::leave_tests::a_poisoned_panes_style_lock_is_recovered_rather_than_unwrapped ... ok
+test sync_launch::leave_tests::the_leave_files_name_the_app_image_in_the_rust_spelling_and_match_pidimages_shape ... ok
+test sync_launch::leave_tests::an_insert_that_replaces_a_session_kills_the_one_it_replaces_and_not_the_new_one ... ok
+test sync_launch::leave_tests::the_wait_counts_an_empty_list_as_alive_to_the_bound ... ok
+test sync_launch::leave_tests::an_on_drop_guard_runs_once_on_a_normal_return_and_on_an_unwind ... ok
+test sync_launch::leave_tests::the_flight_is_counted_before_the_phase_is_read ... ok
+test sync_launch::leave_tests::the_wait_names_the_seats_still_running_at_the_bound_and_sleeps_between_checks_only ... ok
+test sync_launch::leave_tests::the_keep_awake_hold_is_taken_when_a_seat_lives_and_released_when_the_last_one_ends ... ok
+test sync_launch::leave_tests::the_wait_returns_as_soon_as_every_seat_has_ended ... ok
+test sync_launch::leave_tests::work_counts_only_while_the_machine_is_on_mains_power ... ok
+test sync_launch::tests::a_tail_that_could_not_ride_becomes_a_pointer_not_a_silence ... ok
+test sync_launch::leave_tests::an_unreadable_waiter_lock_keeps_every_leave_file ... ok
+test retire_wiring_tests::a_crash_still_resumes_and_never_touches_the_marker ... ok
+test sync_launch::leave_tests::no_waiter_lock_and_a_dead_app_remove_both_files ... ok
+test sync_launch::tests::the_prior_conversation_section_keeps_the_rooms_restore_wording ... ok
+test sync_launch::withheld_tests::a_stick_hold_says_the_seats_are_waiting_for_the_transfer_window ... ok
+test sync_launch::withheld_tests::a_read_only_launch_says_read_only ... ok
+test sync_launch::leave_tests::the_cleanup_removes_nothing_on_an_empty_list ... ok
+test sync_launch::leave_tests::the_cleanup_removes_nothing_when_the_waiter_lock_cannot_be_checked_against_the_list ... ok
+test sync_launch_wiring_tests::the_seed_subsystem_writes_a_second_root_and_it_is_not_an_ordering_defect ... ok
+test sync_launch_wiring_tests::the_seat_refusal_sits_at_the_one_funnel_and_before_the_pty ... ok
+test usb_mode_removed_tests::a_stale_key_loads_with_no_complaint_and_no_effect ... ok
+test retire_wiring_tests::every_seat_spawn_reads_the_marker_before_it_decides_to_resume ... ok
+test sync_launch::tests::nothing_is_pruned_when_the_seat_had_no_transcript ... ok
+test sync_launch::tests::a_second_retirement_leaves_only_the_newest_for_that_seat ... ok
+test sync_launch::tests::nothing_is_pruned_when_the_move_fails ... ok
+test sync_launch::tests::a_prune_that_fails_is_named_and_the_retire_still_stands ... ok
+test retire_wiring_tests::a_retired_builder_comes_back_on_its_own_id_and_keeps_its_letter ... ok
+test sync_launch::tests::a_retirement_leaves_another_seats_attic_files_alone ... ok
+test sync_launch::tests::a_retirement_leaves_files_that_are_not_transcripts_alone ... ok
+test usb_mode_removed_tests::the_settings_tab_no_longer_offers_it ... ok
+test no_console_tests::every_process_the_app_starts_is_started_with_no_window ... ok
+test sync_launch::tests::retire_moves_the_transcript_out_of_the_indexed_tree_and_it_is_revivable ... ok
+test usb_mode_removed_tests::a_save_keeps_a_stale_key_as_written_and_adds_none ... ok
+test usb_mode_removed_tests::the_launch_stamp_is_at_and_pid_written_whole ... ok
+test leave_wiring_tests::the_os_end_of_session_is_handled_on_the_apps_own_visible_window ... ok
+test usb_mode_removed_tests::the_key_is_gone_from_the_settings_keys_and_the_config ... ok
+test usb_mode_removed_tests::the_launch_stamp_is_written_after_the_resolver_and_never_stops_the_launch ... ok
+test no_console_tests::no_process_is_started_detached ... ok
+test sync_launch_wiring_tests::the_pull_runs_after_the_resolver_and_before_everything_that_reads ... ok
+test usb_mode_removed_tests::the_close_and_the_launch_reach_for_no_stick_no_waiter_and_no_hold ... ok
+
+test result: ok. 179 passed; 0 failed; 0 ignored; 0 measured; 1770 filtered out; finished in 0.09s
+

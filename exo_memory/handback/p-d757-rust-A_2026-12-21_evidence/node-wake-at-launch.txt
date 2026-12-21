@@ -1,0 +1,28 @@
+ui/wake-at-launch
+  ok   with no flag (a shortcut launch) nothing is woken: the kept panes come back and the four wait for their buttons
+  ok   with the flag, a launch wakes Main, then the librarian, then Harmonia, then the Third Place, each once, after the kept panes
+  ok   with the flag, the restart line is asked for once, after all four are woken, with no target and no text
+  ok   with the flag, a launch with all four up spawns nothing new, says nothing, and the buttons read awake
+  ok   the backend's refusal of a second seat comes before any spawn, any board row and any log line (main.rs)
+  ok   a click on a running seat is unchanged: the backend says so and the button comes back
+  ok   with the flag, any other refusal at launch is shown, the button stays clickable, and the next seat is still tried
+  FAIL with the flag, a launch the stick held wakes the four when stick.js releases the seats (it calls restoreKeptPanes again)
+       ENOENT: no such file or directory, open 'C:\consonance-scratch\a-d757-rust\consonance\ui\stick.js'
+  ok   with the flag, a launch whose kept list cannot be read still wakes the four
+
+8 passed, 1 failed
+[31m✖ consonance\ui\wake-at-launch.test.js [90m(48.31ms)[39m[39m
+[34mℹ tests 1[39m
+[34mℹ suites 0[39m
+[34mℹ pass 0[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 53.3827[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\ui\wake-at-launch.test.js:1:1
+[31m✖ consonance\ui\wake-at-launch.test.js [90m(48.31ms)[39m[39m
+  [32m'test failed'[39m

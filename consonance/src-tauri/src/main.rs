@@ -71,7 +71,7 @@ struct Config {
     #[serde(default)]
     ambient_tz: String,
     // D757: the USB mode (D273) is removed. Its key left in an existing file is ignored like any key Config does not have
-    // (the stale-key rows are the tests' only use of its name): no launch sync, no stick waiter, no stick at close, and stick_state always says no stick.
+    // (the stale-key rows are the tests' only use of its name): no launch sync, no stick waiter, no stick at close, and (D757 piece 3) no stick window.
     // L247, THE RUN PRESET (his words, 2026-11-26 02:50: "there is our setup now which is normal, then in the settings is a turbo preset"):
     // "normal" (or missing, or "") is today's spawn; "turbo" is TURBO_SEATS. Kept as written: a value the tab does not know is saved back
     // unchanged, and refused at each spawn (seat_launch), never guessed at.
@@ -19447,7 +19447,7 @@ async fn restart_app(app: AppHandle, force: bool) -> Result<serde_json::Value, S
         // The launch-id rule (LAUNCH_ID_ENV): this process removed it at start; removed again here so no child can carry it.
         .env_remove(LAUNCH_ID_ENV)
         .env_remove("CONSONANCE_DATA")
-        // No window, and its own process group so it outlives the exit it waits for (stick_start_applier, the same flags).
+        // No window, and its own process group so it outlives the exit it waits for (as the removed stick applier was, D757).
         .creation_flags(NO_WINDOW | CREATE_NEW_PROCESS_GROUP)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
@@ -21566,24 +21566,10 @@ mod sync_launch_wiring_tests {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
-// THE STICK — the launcher's half. L059, pane E. `loop/packet_stick_build_2026-09-14.md` §2, §3, §4.
-//
-// The launch only LOOKS (`sync_launch::arrive`: stats, one small read, no process). Everything that
-// runs a process runs from the setup window, after the intro, off the thread that paints it. The one
-// write this process cannot do — the import, whose gate matches `consonance.exe` from process creation
-// (L058) — is handed to A's applier, which waits for this process to be gone.
+// THE CLOSE'S BOUNDS AND PROBES, and the launch stamp. Once the stick's launcher half (L059, pane E); D757 removed
+// the setup window, its six commands and the applier handshake, and what is left here serves an ordinary close.
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
 
-/// What the launch found about the stick, decided once in `.setup()` and read by the setup window.
-static STICK_ARRIVAL: Mutex<Option<sync_launch::Arrival>> = Mutex::new(None);
-/// The launch's retire/adopt effects were HELD because the stick needed the keeper first.
-static STICK_DEFERRED: AtomicBool = AtomicBool::new(false);
-
-/// §2: the app waits up to 10 s for the applier's handshake. 100 polls of 100 ms.
-const APPLY_HANDSHAKE_POLLS: u32 = 100;
-const APPLY_HANDSHAKE_POLL: Duration = Duration::from_millis(100);
-/// A rehearsal hashes whole transcripts (262 MB for Main on L). Generous, and still a bound.
-const STICK_REHEARSAL_TIMEOUT: Duration = Duration::from_secs(300);
 /// P-LEAVE §2.2 step 3: the close's own save. The first full carry wrote 348,026,190 B in 55 s (2f7233c;
 /// `librarian/2026-09-12.md:35`, `:47`) — this bound is about eleven times that. At the bound tail-carry is stopped and
 /// the Leave reads NOT DONE, never DONE.
@@ -21619,7 +21605,8 @@ const SPAWN_FLIGHT_POLL: Duration = Duration::from_millis(100);
 /// either flag set — nothing in Consonance does one, but a keeper or a script that does would stop the export too.
 const CREATE_NEW_PROCESS_GROUP: u32 = 0x0000_0200;
 
-/// What runs under a pid, for the handshake's image check (E-1). `None` when nothing does.
+/// What runs under a pid, by opening it. `None` when nothing does. The spawn reads each seat's image with it (P-LEAVE
+/// §2.7 D-1); it was the applier handshake's image check too (E-1) until D757 removed the applier.
 fn proc_info(pid: u32) -> Option<sync_launch::ProcInfo> {
     use sysinfo::{Pid, ProcessRefreshKind, System, UpdateKind};
     let mut sys = System::new();
@@ -21655,145 +21642,32 @@ fn proc_listed(pid: u32) -> sync_launch::Listing {
     sync_launch::listing_from(&listed, pid, std::process::id())
 }
 
-/// A session id, exactly: 8-4-4-4-12 hex. The window's choices are input from a webview and become
-/// argv for another process, so they are checked here and nowhere later.
-fn is_sid(s: &str) -> bool {
-    s.len() == 36
-        && s.chars().enumerate().all(|(i, c)| if [8, 13, 18, 23].contains(&i) { c == '-' } else { c.is_ascii_hexdigit() })
-}
-
-/// Only a folder THIS launch found may be named by the window. A path from the webview is not trusted
-/// to choose what the carry reads or what the applier writes from.
-fn checked_stick_folder(folder: &str) -> Result<PathBuf, String> {
-    let found: Vec<PathBuf> = match STICK_ARRIVAL.lock().unwrap().as_ref().map(|a| a.stick.clone()) {
-        Some(sync_launch::StickFind::One(f)) => vec![f.folder],
-        Some(sync_launch::StickFind::Many(fs_)) => fs_.into_iter().map(|f| f.folder).collect(),
-        _ => Vec::new(),
-    };
-    found
-        .into_iter()
-        .find(|f| f.display().to_string() == folder)
-        .ok_or_else(|| format!("{folder:?} is not a stick folder this launch found — nothing was read"))
-}
-
-#[derive(Deserialize)]
-struct KeepPick {
-    sid: String,
-    exported_at: String,
-}
-
-fn record_keeps(keep: &[KeepPick]) -> Result<(), String> {
-    if keep.is_empty() {
-        return Ok(());
-    }
-    let path = data_dir().join(sync_launch::STICK_KEEP);
-    let mut rec = fs::read_to_string(&path).unwrap_or_default();
-    for k in keep {
-        rec = sync_launch::record_keep(&rec, &k.sid, &k.exported_at);
-    }
-    fs::write(&path, rec).map_err(|e| format!("could not record the seats kept on this machine ({e})"))
-}
-
-/// The retire and the adopt a launch verdict carries — lifted out of `sync_at_launch` UNCHANGED, so a
-/// launch that did not hold for the stick runs exactly the code it ran before, and a launch that did
-/// runs the same code later, from `stick_release`, with whatever the applier's import left behind.
-fn launch_effects(verdict: &sync_launch::Verdict) -> Vec<sync_launch::RetireOutcome> {
-    let data = data_dir();
-    let retired = if verdict.is_migrate() {
-        let stamp = chrono::Local::now().format("%Y%m%d-%H%M%S").to_string();
-        let home_dir = home();
-        // The stick's receipt: a fixed seat whose conversation the stick placed is the synced
-        // lineage already and is kept (L, 2026-09-14: three placed seats retired a minute after
-        // ARRIVING landed them). Unreadable is SAID, and then nothing is exempt — the old behaviour.
-        let carried = match sync_launch::read_carried(&sync_launch::carried_receipt_path(Path::new(&home_dir))) {
-            Ok(m) => m,
-            Err(e) => {
-                plog(&format!("CARRIED RECEIPT unreadable ({e}) — no fixed seat is exempt from the retire"));
-                HashMap::new()
-            }
-        };
-        let plan = sync_launch::retire_plan(Path::new(&home_dir), &fixed_id_seats(), &stamp);
-        let out = sync_launch::apply_retire(&plan, &carried);
-        for r in &out {
-            let what = if r.kept_carried { "KEPT (the stick placed it)" } else if r.moved { "RETIRED" } else if r.error.is_some() { "RETIRE FAILED" } else { "none here" };
-            plog(&format!("MIGRATE SEAT {} {} {}", r.seat, what, r.from.display()));
-        }
-        out
-    } else {
-        Vec::new()
-    };
-
-    // The head is adopted on every launch that did not withhold the seats — INCLUDING a migrate,
-    // so the next launch sees it as already adopted and does not retire the seats this one just
-    // installed. Not written on READ-ONLY: nothing was adopted, and a stamp saying otherwise would
-    // make the next launch skip the migration that never happened.
-    if !verdict.is_read_only() {
-        if let sync_launch::Verdict::Resume { adopt, .. } | sync_launch::Verdict::Migrate { adopt, .. } = verdict {
-            let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
-            sync_launch::write_adopted(&data, adopt.as_deref(), now, verdict.tag());
-        }
-    }
-    retired
-}
-
-/// Runs A's carry with `--json` and returns its one object (A's contract: exactly one object on stdout,
-/// free text on stderr, which the app never reads). Blocking — called only off the paint thread.
-fn run_carry_json(args: &[&str], timeout: Duration) -> Result<serde_json::Value, String> {
-    let script = repo_root()
-        .map(|r| r.join("dev").join("tail-carry.js"))
-        .filter(|p| p.is_file())
-        .ok_or("dev/tail-carry.js is not on disk in this checkout, so the stick cannot be read by this build")?;
-    let mut child = Command::new("node")
-        .arg(&script)
-        .args(args)
-        // The carry reads the roster from its data dir. Handed the one this app uses, so the two cannot
-        // disagree about which seats exist (the resolver in A honours CONSONANCE_DATA before ~/.consonance.json).
-        .env("CONSONANCE_DATA", data_dir())
-        .creation_flags(NO_WINDOW)
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .map_err(|e| format!("could not start node ({e})"))?;
-    // Read stdout on its own thread: a rehearsal's JSON can outgrow a pipe buffer, and a child blocked
-    // on a full pipe never exits, which would read here as a timeout.
-    let mut out = child.stdout.take().ok_or("node started without a stdout")?;
-    let reader = std::thread::spawn(move || {
-        let mut s = String::new();
-        let _ = out.read_to_string(&mut s);
-        s
-    });
-    let started = Instant::now();
-    let status = loop {
-        match child.try_wait() {
-            Ok(Some(st)) => break st,
-            Ok(None) if started.elapsed() > timeout => {
-                let _ = child.kill();
-                let _ = child.wait();
-                return Err(format!("the carry did not finish within {}s and was stopped", timeout.as_secs()));
-            }
-            Ok(None) => std::thread::sleep(Duration::from_millis(100)),
-            Err(e) => return Err(format!("waiting on node failed ({e})")),
-        }
-    };
-    let text = reader.join().unwrap_or_default();
-    serde_json::from_str::<serde_json::Value>(text.trim()).map_err(|_| {
-        format!(
-            "the carry exited {} without its JSON contract on stdout{}",
-            status.code().map(|c| c.to_string()).unwrap_or_else(|| "by signal".into()),
-            if text.trim().is_empty() { String::new() } else { format!(" ({} bytes that are not one JSON object)", text.trim().len()) }
-        )
-    })
-}
-
 /// D757: the exit waiter (`dev/stick-waiter.js`, started at launch only while the USB mode was on) is removed with the mode.
 /// **P-LEAVE-2 (a), B's D-8: this session's start time, ISO in UTC to the millisecond.** Recorded ONCE, at the top of
-/// `main`, and the same string is both LEAVE files' `appStartedAt`. Windows reuses a
+/// `main`, and the same string is what the launch stamp (below) carries. Windows reuses a
 /// pid; it cannot reuse a pid for a process that started at the same millisecond as the one that held it before.
 static APP_STARTED_AT: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 
 fn app_started_at() -> &'static str {
     APP_STARTED_AT.get_or_init(|| chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true))
+}
+
+/// D757: THE LAUNCH STAMP, `<data>/app-started.json`, `{"at": APP_STARTED_AT, "pid": <this process>}`. Written once per
+/// launch, tmp-then-rename, so a reader never sees half of it. `consonance/tools/chain-status.js` reads it as the app's
+/// start; before D757 it read the exit waiter's lock for that, and the waiter is gone. Written in `.setup()` AFTER
+/// `set_dirs`, not where APP_STARTED_AT is recorded: that is before the resolver, where `data_dir()` is still the default
+/// one, and a stamp there would sit where no reader of the configured data dir looks.
+const LAUNCH_STAMP_FILE: &str = "app-started.json";
+
+fn write_launch_stamp(data: &Path, at: &str, pid: u32) -> Result<(), String> {
+    sync_launch::write_json_atomic(&data.join(LAUNCH_STAMP_FILE), &serde_json::json!({ "at": at, "pid": pid }))
+}
+
+/// The launch's call: a failed write is logged and the launch goes on. A reader without the stamp errs toward printing.
+fn launch_stamp_at_launch() {
+    if let Err(e) = write_launch_stamp(&data_dir(), app_started_at(), std::process::id()) {
+        plog(&format!("LAUNCH STAMP not written ({e}) — the launch goes on; chain-status reads no app start and prints more"));
+    }
 }
 
 /// The Jev shadow runner's arguments: the app's pid, because the runner lives exactly as long as this process.
@@ -21833,202 +21707,9 @@ fn start_jev_shadow() {
     }
 }
 
-/// What the setup window opens on. Cheap: no process, one small file read.
-#[tauri::command]
-fn stick_state() -> serde_json::Value {
-    // D757: the USB mode is removed, so there is no stick to check: the window's keys, all empty (stick.js opens only when `held`)
-    let ro = LAUNCH_VERDICT.lock().unwrap().as_ref().map(|v| v.is_read_only()).unwrap_or(false);
-    serde_json::json!({ "held": false, "read_only": ro, "stick": "none", "folders": [], "handshake": { "state": "absent" }, "result": null, "applier_on_disk": false })
-}
-
-/// Rehearse the carry for one folder: the verifier, the import rehearsal, and the export rehearsal
-/// (Call 2's last case — is the stick behind this machine). Nothing is written by any of the three.
-#[tauri::command]
-async fn stick_rehearse(folder: String) -> Result<serde_json::Value, String> {
-    let folder = checked_stick_folder(&folder)?;
-    tauri::async_runtime::spawn_blocking(move || stick_rehearse_blocking(&folder))
-        .await
-        .map_err(|e| format!("the rehearsal thread failed ({e})"))
-}
-
-fn stick_rehearse_blocking(folder: &Path) -> serde_json::Value {
-    let f = folder.display().to_string();
-    let or_named = |r: Result<serde_json::Value, String>| r.unwrap_or_else(|why| serde_json::json!({ "code": null, "unavailable": why }));
-    let verify = or_named(run_carry_json(&["--stick", &f, "--verify-set", "--json"], STICK_REHEARSAL_TIMEOUT));
-    let import = or_named(run_carry_json(&["--stick", &f, "--import", "--json"], STICK_REHEARSAL_TIMEOUT));
-    let export = or_named(run_carry_json(&["--stick", &f, "--export", "--json"], STICK_REHEARSAL_TIMEOUT));
-    let data = data_dir();
-    let keep = fs::read_to_string(data.join(sync_launch::STICK_KEEP)).unwrap_or_default();
-    let launches = sync_launch::launch_times(&fs::read_to_string(data.join("persist.log")).unwrap_or_default());
-    // P-DIVERGED: one function builds the offers — OTHER_CONVERSATION through offer_for, DIVERGED beside it — so the
-    // rows the window gets are the rows `sync_launch::diverged_tests` checks against real tail-carry output.
-    let offers = sync_launch::offers_for_rows(&import, &keep, &launches);
-    let quiet = sync_launch::rehearsal_is_quiet(&verify, &import, &export, &keep);
-    let code = |v: &serde_json::Value| v.get("code").map(|c| c.to_string()).unwrap_or_else(|| "none".into());
-    plog(&format!("STICK REHEARSED {f} quiet={quiet} verify={} import={} export={}", code(&verify), code(&import), code(&export)));
-    serde_json::json!({ "folder": f, "verify": verify, "import": import, "export": export, "offers": offers, "quiet": quiet })
-}
-
-/// **CONFIRM.** Hand the one write to A's applier with the keeper's decisions, wait for its handshake
-/// off the paint thread, and exit ONLY when it has started (§2). Every other ending leaves the app open
-/// with the reason by name.
-// snake_case on the wire, explicitly: Tauri 2 otherwise expects camelCase (`retireFar`) from the webview.
-// Pinned so the name the window sends is the name written here, not a convention remembered.
-#[tauri::command(rename_all = "snake_case")]
-async fn stick_start_applier(
-    app: AppHandle,
-    folder: String,
-    retire_far: Vec<String>,
-    // P-DIVERGED §2.6: TAKE THE STICK'S on a DIVERGED seat. A different flag from --retire-far because it acts on a
-    // different verdict: --retire-far is ignored for a fork, which would make a confirmed TAKE a Carry that takes nothing.
-    take_stick: Vec<String>,
-    repair: Vec<String>,
-    keep: Vec<KeepPick>,
-) -> Result<(), String> {
-    let folder = checked_stick_folder(&folder)?;
-    if let Some(bad) = retire_far.iter().chain(take_stick.iter()).chain(repair.iter()).chain(keep.iter().map(|k| &k.sid)).find(|s| !is_sid(s)) {
-        return Err(format!("{bad:?} is not a session id — nothing was started"));
-    }
-    let data = data_dir();
-    // E-1: never a second applier.
-    if let sync_launch::Handshake::Live { pid, .. } = sync_launch::read_handshake(&data, &proc_info) {
-        return Err(format!("a transfer is already waiting (pid {pid}) — a second one is not started"));
-    }
-    let script = repo_root()
-        .map(|r| r.join("dev").join("stick-apply.js"))
-        .filter(|p| p.is_file())
-        .ok_or("dev/stick-apply.js is not on disk in this checkout — nothing was started, and Consonance stays open")?;
-    let exe = std::env::current_exe()
-        .map_err(|e| format!("cannot name this app's own executable ({e}), so the applier could not relaunch it — nothing was started"))?;
-    record_keeps(&keep)?;
-    // Not live (checked above), so any file here is a stale one and must not be mistaken for the new
-    // applier's handshake.
-    let _ = fs::remove_file(data.join(sync_launch::APPLY_STARTED));
-
-    let mut cmd = Command::new("node");
-    cmd.arg(&script).arg("--stick").arg(&folder).arg("--relaunch").arg(&exe);
-    for s in &retire_far {
-        cmd.arg("--retire-far").arg(s);
-    }
-    for s in &take_stick {
-        cmd.arg("--take-stick").arg(s);
-    }
-    for s in &repair {
-        cmd.arg("--repair").arg(s);
-    }
-    let mut child = cmd
-        // The handshake is written into the data dir of the applier and read from the one this app uses:
-        // the same by construction.
-        .env("CONSONANCE_DATA", &data)
-        // No window, ever (P-NO-CONSOLE): a hidden console the applier's own children inherit, and its own
-        // process group so it outlives the exit it waits for. See CREATE_NEW_PROCESS_GROUP for the measurement.
-        .creation_flags(NO_WINDOW | CREATE_NEW_PROCESS_GROUP)
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .spawn()
-        .map_err(|e| format!("the transfer could not start: node would not run ({e}). Consonance stays open."))?;
-    let pid = child.id();
-    plog(&format!(
-        "STICK APPLIER started pid={pid} stick={} retire_far=[{}] take_stick=[{}] repair=[{}] kept=[{}]",
-        folder.display(),
-        retire_far.join(","),
-        take_stick.join(","),
-        repair.join(","),
-        keep.iter().map(|k| k.sid.as_str()).collect::<Vec<_>>().join(",")
-    ));
-
-    let wait_dir = data.clone();
-    let outcome = tauri::async_runtime::spawn_blocking(move || {
-        let outcome = {
-            let mut exited = || child.try_wait().ok().flatten().map(|s| s.code());
-            sync_launch::await_handshake(&wait_dir, pid, APPLY_HANDSHAKE_POLLS, &mut exited, &proc_info, &mut || {
-                std::thread::sleep(APPLY_HANDSHAKE_POLL)
-            })
-        };
-        // A child that never proved it started is stopped, so "nothing was started" stays true.
-        if outcome == sync_launch::HandshakeWait::TimedOut {
-            let _ = child.kill();
-            let _ = child.wait();
-        }
-        outcome
-    })
-    .await
-    .map_err(|e| format!("the handshake wait failed ({e}) — Consonance stays open"))?;
-
-    match outcome {
-        sync_launch::HandshakeWait::Started => {
-            plog(&format!("STICK APPLIER handshake pid={pid} — exiting so it can import"));
-            app.exit(0);
-            Ok(())
-        }
-        sync_launch::HandshakeWait::ChildExited(code) => {
-            let why = format!(
-                "the transfer could not start: the applier exited ({}) before it said it had started. Nothing was written, and Consonance stays open.",
-                code.map(|c| c.to_string()).unwrap_or_else(|| "no code".into())
-            );
-            plog(&format!("STICK APPLIER {why}"));
-            Err(why)
-        }
-        sync_launch::HandshakeWait::TimedOut => {
-            let why = format!(
-                "the transfer could not start: no handshake from the applier within {} s. It was stopped; nothing was written, and Consonance stays open.",
-                APPLY_HANDSHAKE_POLLS as u64 * APPLY_HANDSHAKE_POLL.as_millis() as u64 / 1000
-            );
-            plog(&format!("STICK APPLIER {why}"));
-            Err(why)
-        }
-    }
-}
-
-/// **CONTINUE WITHOUT CARRYING** (or the window closing on a quiet rehearsal): record the KEEPs, run
-/// the launch effects that were held for the stick, and let the seats spawn.
-#[tauri::command]
-fn stick_release(keep: Vec<KeepPick>) -> Result<serde_json::Value, String> {
-    if let Some(bad) = keep.iter().map(|k| &k.sid).find(|s| !is_sid(s)) {
-        return Err(format!("{bad:?} is not a session id — the seats stay held"));
-    }
-    if let sync_launch::Handshake::Live { pid, .. } = sync_launch::read_handshake(&data_dir(), &proc_info) {
-        return Err(format!("a transfer is waiting for this window to close (pid {pid}) — the seats stay held until it has run"));
-    }
-    record_keeps(&keep)?;
-    let verdict = LAUNCH_VERDICT.lock().unwrap().clone();
-    let mut retired = Vec::new();
-    if STICK_DEFERRED.swap(false, Ordering::SeqCst) {
-        if let Some(v) = &verdict {
-            plog(&format!("SYNC AT LAUNCH effects RELEASED — {} runs now, after the setup window", v.tag()));
-            retired = launch_effects(v)
-                .iter()
-                .map(|r| serde_json::json!({ "seat": r.seat, "moved": r.moved, "kept_carried": r.kept_carried }))
-                .collect();
-        }
-    }
-    let read_only = verdict.as_ref().map(|v| v.is_read_only()).unwrap_or(false);
-    SEATS_WITHHELD.store(read_only, Ordering::Relaxed);
-    plog(&format!("STICK RELEASED the seats — {} kept on this machine for this carry", keep.len()));
-    Ok(serde_json::json!({ "read_only": read_only, "retired": retired }))
-}
-
-/// The relaunched app deletes the applier's result only after the window has shown it (§2).
-#[tauri::command]
-fn stick_ack_result() -> Result<(), String> {
-    match fs::remove_file(data_dir().join(sync_launch::APPLY_RESULT)) {
-        Ok(()) => Ok(()),
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
-        Err(e) => Err(format!("could not clear the shown result ({e})")),
-    }
-}
-
-/// The only offer while an applier waits (E-1): close, so it can run.
-#[tauri::command]
-fn stick_close_app(app: AppHandle) {
-    plog("STICK CLOSE — the keeper closed Consonance so the waiting transfer can run");
-    app.exit(0);
-}
-
-// ── P-LEAVE (D063): THE CLOSE WINDOW ─────────────────────────────────────────────────────────────────────────────
+// ── P-LEAVE (D063): THE CLOSE ────────────────────────────────────────────────────────────────────────────────────
 // `loop/packet_leave_window_2026-09-14.md` §2, with §2.7 (9e29daf) overriding. The pure half is `sync_launch`'s
-// P-LEAVE block; this is the half that kills, waits, spawns and shows.
+// P-LEAVE block; this is the half that kills and waits. D757 removed the save to the stick that followed.
 
 /// Where the close is. IDLE until the first close request; RUNNING from then until the result file is written; SHOWN
 /// after, when (and only when) the exit button exists.
@@ -22239,7 +21920,8 @@ fn gate_word(g: PaneGate) -> &'static str {
     }
 }
 
-/// §2.2, in order: end every seat and wait (1), find the stick (2), save (3–4), write the result (5), show it (6).
+/// §2.2, in order: wait for spawns in flight (0), end every seat and wait (1), exit (2). D757 removed what followed the
+/// wait (find the stick, save, write the result, show it, publish at close), which only ever ran past a stick.
 fn leave_run(app: &AppHandle, b: LeaveBounds) {
     // 0 · §2.9 B2-1: THE PHASE IS ALREADY SET (leave_close_requested), so no new spawn can pass the funnel. Wait for the
     //     ones that passed before it to land in Panes, THEN drain — or the drain misses a seat still being started.
@@ -22267,85 +21949,19 @@ fn leave_run(app: &AppHandle, b: LeaveBounds) {
         if alive.is_empty() { String::new() } else { format!(": {}", alive.join(", ")) }
     ));
 
-    // 2 · NO STICK (D757: the USB mode is removed, so the close looks for none), then 3–5 · WRITE THE RESULT.
-    let find = sync_launch::StickFind::None;
-    let data = data_dir();
-    let now = || chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true);
-    let mut export = |folder: &Path| {
-        let f = folder.display().to_string();
-        let _ = app.emit("leave", serde_json::json!({ "phase": "saving", "folder": f }));
-        plog(&format!("LEAVE SAVING to {f}"));
-        run_carry_json(&["--stick", &f, "--export", "--json", "--apply"], b.export)
-    };
-    let run = sync_launch::run_leave(&data, std::process::id(), &alive, in_flight, find, app_started_at(), &now, &mut export);
-    let (result, mut written) = match run {
-        // No stick: exit as today — no Leave screen, no files.
-        sync_launch::LeaveRun::Exit => {
-            app.exit(0);
-            return;
-        }
-        sync_launch::LeaveRun::Shown { result, written } => (result, written),
-    };
-    plog(&format!(
-        "LEAVE {} code={} — {}",
-        result["outcome"].as_str().unwrap_or("?"),
-        result["code"],
-        result["why"].as_str().unwrap_or("saved")
-    ));
-
-    // 6 · THE EXIT BUTTON EXISTS ONLY AFTER THE RESULT IS WRITTEN. A failed write is shown and tried again; without the
-    //     file, the waiter would read this close as the app dying mid-save and save a second time.
-    let t6 = Instant::now();
-    loop {
-        match &written {
-            Ok(()) => break,
-            // R4-2: on the shutdown path this loop is what stands between the save and the block's release, so it
-            // ends. The record is still missing when it does — LEAVE_STARTED stays, and the next launch reads case c.
-            Err(e) if b.result_deadline.is_some_and(|d| t6.elapsed() >= d) => {
-                plog(&format!("LEAVE RESULT still not written ({e}) after {} s — the {} bound ends the retry", t6.elapsed().as_secs(), b.label));
-                break;
-            }
-            Err(e) if !data.join(sync_launch::LEAVE_RESULT).is_file() => {
-                plog(&format!("LEAVE RESULT not written ({e}) — trying again in 2 s"));
-                let _ = app.emit("leave", serde_json::json!({ "phase": "result", "result": result, "write_error": e, "can_exit": false }));
-                std::thread::sleep(Duration::from_secs(2));
-                written = sync_launch::write_leave_result(&data, &result);
-            }
-            // The result is on disk and only STARTED's removal failed: the waiter reads case b regardless.
-            Err(e) => {
-                plog(&format!("LEAVE {e}"));
-                break;
-            }
-        }
-    }
-    // 7 · D133 PUBLISH AT CLOSE — the keeper's ruling, 2026-09-24 17:18 ("Publish at close (Recommended)"). On the keeper's
-    //     own close (the NORMAL bounds: the Leave window, a person there to read it) run the state publish, `close.js`, and
-    //     show its outcome beside the stick result. The stick result is already WRITTEN above, so the waiter's fallback
-    //     rules are untouched by anything this step does. **Unattended paths never reach it** (`b.publish` is None on the
-    //     OS's end of session; the exit waiter never runs it at all). **Every outcome is SHOWN** — published from -> to,
-    //     unchanged, the refusal verbatim (the divergence gate's included), a timeout, a failure to start — and none of
-    //     them can stop the close: nothing between here and the button returns or exits.
-    let publish = if let Some(bound) = b.publish {
-        let _ = app.emit("leave", serde_json::json!({ "phase": "publishing", "result": result }));
-        plog(&format!("LEAVE PUBLISH running close.js (bound {} s)", bound.as_secs()));
-        let p = run_publish(bound);
-        plog(&format!(
-            "LEAVE PUBLISH {} — {}",
-            p["outcome"].as_str().unwrap_or("?"),
-            p["text"].as_str().unwrap_or("").lines().last().unwrap_or("")
-        ));
-        p
-    } else {
-        serde_json::Value::Null
-    };
-    LEAVE_PHASE.store(LEAVE_SHOWN, Ordering::SeqCst);
-    let _ = app.emit("leave", serde_json::json!({ "phase": "result", "result": result, "publish": publish, "write_error": null, "can_exit": true }));
+    // 2 · D757: there is no stick and so no save. With every seat ended, exit as an ordinary close always has.
+    app.exit(0);
 }
 
 /// D133: run `consonance/tools/close.js` (the state publish: `state-sync --push` through its gates, then `git push`, then
 /// the remote asked what it holds) under `timeout`, and turn what it did into what the Leave window shows. No window, ever
 /// (P-NO-CONSOLE): the same NO_WINDOW as the stick export. Both streams are read on their own threads, so a long output
 /// cannot fill a pipe and read here as a timeout.
+///
+/// D757, 2026-12-21: CALLED FROM NOWHERE. The publish ran only on a close that found a stick (step 7 of the old Leave),
+/// and D757 removed the stick's save. Kept, with `publish_outcome`, as a dated trace for the keeper's word: wire it into
+/// the ordinary close, or delete it (his D133 ruling put it there, so that call is his).
+#[allow(dead_code)]
 fn run_publish(timeout: Duration) -> serde_json::Value {
     let Some(script) = repo_root().map(|r| r.join("consonance").join("tools").join("close.js")).filter(|p| p.is_file()) else {
         return publish_outcome(None, "", "", false, Some("consonance/tools/close.js is not on disk in this checkout, so nothing was published".into()));
@@ -22391,6 +22007,8 @@ fn run_publish(timeout: Duration) -> serde_json::Value {
 /// other exit is shown as close.js said it, stdout then stderr, verbatim. Outcomes:
 ///   PUBLISHED { from, to }  ·  UNCHANGED { at }  ·  CLOSED (a clean exit with neither line)  ·  REFUSED { code }  ·
 ///   TIMED_OUT  ·  FAILED (could not start, or could not be waited on). Every one carries `text`.
+/// D757: called only by `run_publish`, which is called from nowhere (see there).
+#[allow(dead_code)]
 fn publish_outcome(code: Option<i32>, stdout: &str, stderr: &str, timed_out: bool, failed: Option<String>) -> serde_json::Value {
     let both = || [stdout.trim_end(), stderr.trim_end()].iter().filter(|s| !s.is_empty()).cloned().collect::<Vec<_>>().join("\n");
     if let Some(why) = failed {
@@ -22770,20 +22388,6 @@ mod stick_wiring_tests {
         after[..after.find("\n}\n").expect("no end of function")].to_string()
     }
 
-    /// **§2's bar, at the one place it can be read.** `app.exit` appears once in the confirm path, and
-    /// only inside the arm for a handshake that proved THIS applier started. A timeout, a child that
-    /// died, a missing script or a bad sid all return with the app open.
-    #[test]
-    fn the_app_exits_only_when_the_applier_has_started() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
-        let body = body_of(&src, concat!("async fn stick_start", "_applier("));
-        assert_eq!(body.matches(concat!("app.", "exit(")).count(), 1, "the confirm path can exit in more than one place");
-        let started = body.find(concat!("HandshakeWait::", "Started =>")).expect("no Started arm");
-        let exit = body.find(concat!("app.", "exit(")).unwrap();
-        let next_arm = body.find(concat!("HandshakeWait::", "ChildExited(code) =>")).expect("no ChildExited arm");
-        assert!(started < exit && exit < next_arm, "the app exits outside the arm for a started applier");
-    }
-
     // D757: the rows that pinned the launch's hold for the stick and the exit waiter's start are removed with the USB mode;
     // the launch now holds for nothing and starts no waiter (the stale-key module pins the waiter's absence).
 
@@ -22797,13 +22401,6 @@ mod stick_wiring_tests {
         }
     }
 
-    #[test]
-    fn a_session_id_is_exactly_the_uuid_shape() {
-        assert!(is_sid("0c0c0c0b-0000-4000-8000-00000000115b"));
-        for bad in ["", "0c0c0c0b", "0c0c0c0b-0000-4000-8000-00000000115b ", "--apply", "0c0c0c0b-0000-4000-8000-00000000115g", "0c0c0c0b_0000-4000-8000-00000000115b"] {
-            assert!(!is_sid(bad), "{bad:?} passed as a session id and would become argv for the applier");
-        }
-    }
 }
 
 fn main() {
@@ -22888,6 +22485,8 @@ fn main() {
             // P-LEAVE §2.7 D-4: stale LEAVE_* files, after the resolver and BEFORE this launch's waiter starts, so a
             // waiter lock found here is the last session's, and a live one leaves its files alone.
             leave_cleanup_at_launch();
+            // D757: the launch stamp, after the resolver so it lands in the configured data dir (see LAUNCH_STAMP_FILE).
+            launch_stamp_at_launch();
             // L052: FILL, between the RESOLVE above and every READ below.
             //
             // THE PACKET SAID BOTH "before set_dirs reads anything" AND "after the resolver", and
@@ -23360,7 +22959,6 @@ fn main() {
             close_small_plan, close_small_confirm, close_small_progress,
             pane_scrollback,
             audio_sources, audio_start, audio_stop, audio_status, audio_snapshot,
-            stick_state, stick_rehearse, stick_start_applier, stick_release, stick_ack_result, stick_close_app,
             leave_exit, leave_confirmed,
             next_move_facts, restart_app
         ])
@@ -30281,26 +29879,10 @@ mod no_console_tests {
         }
     }
 
-    /// The applier, exactly: a hidden console AND its own process group, so the app's exit
-    /// sends it no console control event and it outlives it (§3 of the hand-back: clean exit and `taskkill /F`
-    /// both survived; only a tree kill reaches them). D757: the exit waiter this row also pinned is removed with the USB mode.
-    #[test]
-    fn the_applier_gets_a_hidden_console_and_its_own_process_group() {
-        let src = fs::read_to_string("src/main.rs").unwrap();
-        for sig in [concat!("async fn stick_start", "_applier(")] {
-            let body = src.split(sig).nth(1).unwrap_or_else(|| panic!("no {sig} — re-point this test"));
-            let body = &body[..body.find("\n}\n").expect("no end of function")];
-            assert!(
-                body.contains(concat!(".creation_flags(NO_WINDOW | CREATE_NEW", "_PROCESS_GROUP)")),
-                "{sig} does not start its child with NO_WINDOW | CREATE_NEW_PROCESS_GROUP"
-            );
-        }
-    }
 }
 
-/// **P-DIVERGED — the app's wiring.** These command functions take a Tauri `AppHandle` and spawn node, so their
-/// wiring is asserted against the source; what each one decides is tested behaviourally in
-/// `sync_launch::diverged_tests`.
+/// **P-DIVERGED — the app's wiring.** D757 removed the stick's commands these rows read; the withheld-seat line's
+/// wiring is what is left, and `sync_launch::withheld_tests` tests the line itself.
 #[cfg(test)]
 mod diverged_wiring_tests {
     use std::fs;
@@ -30308,25 +29890,6 @@ mod diverged_wiring_tests {
     fn body_of(src: &str, sig: &str) -> String {
         let after = src.split(sig).nth(1).unwrap_or_else(|| panic!("no {sig} — re-point this test"));
         after[..after.find("\n}\n").expect("no end of function")].to_string()
-    }
-
-    /// §2.6: TAKE on a DIVERGED seat reaches the applier as `--take-stick <sid>`, and its sids are checked as the
-    /// other decisions' are before they become argv.
-    #[test]
-    fn a_take_on_a_diverged_seat_is_forwarded_as_take_stick_and_its_sids_are_checked() {
-        let src = fs::read_to_string("src/main.rs").unwrap();
-        let body = body_of(&src, concat!("async fn stick_start", "_applier("));
-        assert!(body.contains(concat!("take_stick", ": Vec<String>")) || src.contains(concat!("take_stick", ": Vec<String>,")), "stick_start_applier takes no take_stick");
-        assert!(body.contains(concat!("cmd.arg(\"--take-", "stick\").arg(s)")), "a TAKE on a DIVERGED seat never reaches the applier");
-        assert!(body.contains(concat!(".chain(take", "_stick.iter())")), "take_stick sids become argv without is_sid");
-    }
-
-    /// The offers are built by the one function the behavioural tests exercise, not by a second copy inline.
-    #[test]
-    fn the_rehearsal_builds_its_offers_through_offers_for_rows() {
-        let src = fs::read_to_string("src/main.rs").unwrap();
-        let body = body_of(&src, concat!("fn stick_rehearse", "_blocking("));
-        assert!(body.contains(concat!("sync_launch::offers_for", "_rows(")), "the rehearsal builds its offers inline again");
     }
 
     /// (e) The withheld-seat line is chosen by the one formatter that knows a stick hold from READ-ONLY.
@@ -30340,7 +29903,7 @@ mod diverged_wiring_tests {
 
 #[cfg(test)]
 mod leave_wiring_tests {
-    use super::{LeaveBounds, LEAVE_EXPORT_TIMEOUT, SEAT_TEARDOWN_POLL, SEAT_TEARDOWN_POLLS, SPAWN_FLIGHT_POLLS};
+    use super::{LeaveBounds, SEAT_TEARDOWN_POLL, SEAT_TEARDOWN_POLLS, SPAWN_FLIGHT_POLLS};
     use std::time::Duration;
     use std::fs;
 
@@ -30369,14 +29932,14 @@ mod leave_wiring_tests {
 
     /// **P-LEAVE-2 (a), B's D-8:** ONE start time, recorded once at the top of `main`, and the same string reaches the
     /// waiter's argv and both LEAVE files — so what the waiter compares is what the Leave wrote. D757: the waiter is removed
-    /// with the USB mode, so this row now pins the record and the Leave.
+    /// with the USB mode, and piece 3 removed the LEAVE files' writer; the same string now reaches the launch stamp.
     #[test]
-    fn the_sessions_start_time_is_recorded_once_at_launch_and_reaches_the_leave() {
+    fn the_sessions_start_time_is_recorded_once_at_launch_and_reaches_the_launch_stamp() {
         let s = src();
         let main = body_of(&s, concat!("\nfn ma", "in() {"));
         let rec = main.find(concat!("let _ = app_started", "_at();")).expect("the start time is not recorded in main");
         assert!(rec < main.find(concat!("tauri::Builder::", "default()")).unwrap(), "the start time is recorded after the app is built");
-        assert!(body_of(&s, concat!("fn leave", "_run(")).contains(concat!("in_flight, find, ", "app_started_at(), &now,")), "the Leave does not write the start time");
+        assert!(body_of(&s, concat!("fn launch_stamp_at", "_launch() {")).contains(concat!("app_started", "_at()")), "the launch stamp does not carry the start time");
         let acc = body_of(&s, concat!("fn app_started", "_at() -> &'static str {"));
         assert!(acc.contains(concat!("APP_STARTED_AT.get", "_or_init(")), "the start time is not a once-set value");
     }
@@ -30452,22 +30015,6 @@ mod leave_wiring_tests {
         assert!(LeaveBounds::SHUTDOWN.export < LeaveBounds::NORMAL.export);
         let waits = SEAT_TEARDOWN_POLL * (LeaveBounds::SHUTDOWN.seat_polls + LeaveBounds::SHUTDOWN.flight_polls);
         assert!(LeaveBounds::SHUTDOWN.export > waits * 2, "the waits eat the window the export needs");
-    }
-
-    /// **R4-2 (B2): the fast Leave is bounded END TO END.** Step 6 retries the result file forever, which on the
-    /// shutdown path means WM_LEAVE_DONE is never posted and the block is never released. NORMAL keeps that forever —
-    /// the keeper's disk gets as long as it needs — and SHUTDOWN gets a deadline.
-    #[test]
-    fn step_six_is_bounded_on_the_shutdown_path_and_unbounded_on_the_keepers_close() {
-        assert_eq!(LeaveBounds::NORMAL.result_deadline, None, "the keeper's close must keep retrying the record");
-        let d = LeaveBounds::SHUTDOWN.result_deadline.expect("the shutdown path has no deadline for step 6");
-        assert!(d >= Duration::from_secs(4), "shorter than two tries at the 2 s retry: {d:?}");
-        assert!(d < LeaveBounds::SHUTDOWN.export, "step 6 may not outweigh the export it follows");
-        let body = body_of(&src(), concat!("fn leave", "_run("));
-        assert!(body.contains(concat!("b.result", "_deadline")), "step 6 does not read the bound");
-        let retry = body.find(concat!("trying again in ", "2 s")).expect("no retry line — re-point this test");
-        let cut = body.find(concat!("b.result_deadline.is_some", "_and(|d| t6.elapsed() >= d) => {")).expect("no deadline check in the loop, or its arm is disabled");
-        assert!(cut < retry, "the deadline is checked after the sleep, so one more retry always runs");
     }
 
     /// **R4-1 (B1): a session end DURING the keeper's close JOINS it.** No second Leave, and no exit on the shutdown
@@ -30914,25 +30461,11 @@ mod leave_wiring_tests {
         assert_eq!(LeaveBounds::NORMAL.seat_polls, SEAT_TEARDOWN_POLLS, "the keeper's close no longer waits the measured 5 s");
     }
 
-    /// §2.2 step 3: exactly the export the packet names, with the Leave's own bound — and the bound's comment carries
-    /// the first carry's real figure (§2.7 FIGURE), not the rehearsal total.
+    /// §2.2 step 6: the close request is prevented and becomes the Leave, and the Leave screen's button checks the phase
+    /// before it exits. D757 piece 3: the Leave no longer reaches SHOWN (that came after the save to the stick), so the
+    /// row that pinned SHOWN after the result's write loop is gone with the loop; the Leave now exits once the seats end.
     #[test]
-    fn the_close_saves_with_the_named_export_and_its_bound() {
-        let s = src();
-        let body = body_of(&s, concat!("fn leave", "_run("));
-        // P-LEAVE-3 ROW 4 re-pointed this line: same call, bound taken from LeaveBounds so the OS's end of session can
-        // use a shorter one. The 600 s ruling is kept by the assertion under it.
-        assert!(body.contains(concat!(r#"run_carry_json(&["--stick", &f, "--export", "--json", "--apply"], b"#, ".export)")));
-        assert_eq!(LeaveBounds::NORMAL.export, LEAVE_EXPORT_TIMEOUT, "the keeper's close no longer saves on the 600 s bound");
-        let at = s.find(concat!("const LEAVE_EXPORT_TIMEOUT: Duration = Duration::from_secs(", "600);")).expect("the bound is not 600 s");
-        let comment = &s[s[..at].rfind(concat!("/// P-LEAVE §2.2 ", "step 3")).expect("no comment")..at];
-        assert!(comment.contains(concat!("348,026,", "190 B")) && !comment.contains(concat!("348,007,", "682")), "{comment}");
-    }
-
-    /// §2.2 step 6: the close request is prevented and becomes the Leave; the only exit is the button, and only once the
-    /// result is written.
-    #[test]
-    fn the_window_close_becomes_the_leave_and_exits_only_from_the_button_after_the_result() {
+    fn the_window_close_becomes_the_leave_and_the_leave_exits_once_the_seats_have_ended() {
         let s = src();
         let hook = &s[s.find(concat!(".on_window", "_event(")).expect("no window event hook")..];
         let hook = &hook[..hook.find(concat!(".run(tauri::generate", "_context!())")).expect("hook end — re-point")];
@@ -30941,8 +30474,9 @@ mod leave_wiring_tests {
         let gate = exit.find(concat!("!= LEAVE", "_SHOWN")).expect("the button does not check the phase");
         assert!(gate < exit.find(concat!("app.", "exit(")).unwrap());
         let run = body_of(&s, concat!("fn leave", "_run("));
-        let shown = run.find(concat!("LEAVE_PHASE.store(LEAVE", "_SHOWN")).expect("the phase never becomes SHOWN");
-        assert!(run.find(concat!("Ok(()) => ", "break,")).unwrap() < shown, "SHOWN is set before the write loop");
+        let wait = run.find(concat!("sync_launch::await", "_seats(")).expect("the close does not wait on the seats");
+        let out = run.find(concat!("app.", "exit(0);")).expect("the close never exits");
+        assert!(wait < out && run.matches(concat!("app.", "exit(")).count() == 1, "the close exits before the seats are waited for, or in more than one place");
     }
 
     /// A seat spawned once the close has begun would write under the save (F1). §2.9 B2-1: the spawn funnel enters a
@@ -30983,7 +30517,7 @@ mod leave_wiring_tests {
         let wait = run.find(concat!("sync_launch::await_flights(&SPAWNS_IN_FLIGHT, b.flight", "_polls,")).expect("the close does not wait for flights");
         assert_eq!(LeaveBounds::NORMAL.flight_polls, SPAWN_FLIGHT_POLLS, "the keeper's close no longer waits for flights");
         assert!(wait < run.find(concat!(".drain", "()")).unwrap(), "the close drains before the flights have landed");
-        assert!(run.contains(concat!("&data, std::process::id(), &alive, in_flight", ", find,")), "the in-flight count does not reach DONE");
+        // D757 piece 3: the row that carried the in-flight count into the save's DONE went with the save (no stick).
     }
 
     /// §2.9 B2-2: the probe asks about the app itself in the SAME enumeration, and reads the answer through
@@ -31025,17 +30559,7 @@ mod leave_wiring_tests {
 #[cfg(test)]
 mod publish_at_close_tests {
     use super::{publish_outcome, LeaveBounds, LEAVE_PUBLISH_TIMEOUT};
-    use std::fs;
     use std::time::Duration;
-
-    fn src() -> String {
-        fs::read_to_string("src/main.rs").expect("read own source")
-    }
-
-    fn body_of(src: &str, sig: &str) -> String {
-        let after = src.split(sig).nth(1).unwrap_or_else(|| panic!("no {sig} — re-point this test"));
-        after[..after.find("\n}\n").expect("no end of function")].to_string()
-    }
 
     // ── what the window is told: the outcome, from close.js's own exit code and lines ───────────────────────────────
     #[test]
@@ -31097,35 +30621,6 @@ mod publish_at_close_tests {
         assert!(s.worst_case() < s.export + Duration::from_secs(60));
     }
 
-    #[test]
-    fn the_leave_publishes_only_on_its_publish_bound_and_before_the_close_button() {
-        let s = src();
-        let body = body_of(&s, concat!("fn leave_run", "("));
-        let gate = body.find(concat!("if let Some(bound) = b.", "publish")).expect("the publish is not gated on the bound");
-        let call = body.find(concat!("run_", "publish(")).expect("the leave never publishes");
-        let shown = body.find(concat!("LEAVE_PHASE.store(LEAVE_", "SHOWN")).expect("no shown phase");
-        assert!(gate < call && call < shown, "the publish must be gated and must finish before the button appears");
-    }
-
-    #[test]
-    fn the_close_completes_either_way_the_outcome_rides_beside_the_stick_result() {
-        let s = src();
-        let body = body_of(&s, concat!("fn leave_run", "("));
-        let tail = &body[body.rfind(concat!("LEAVE_PHASE.store(LEAVE_", "SHOWN")).unwrap()..];
-        assert!(tail.contains(concat!("\"can_exit\": ", "true")) && tail.contains(concat!("\"publish\": ", "publish")), "the final result event lacks the publish outcome or the button");
-        // No early return between the publish and the button: a refusal or a timeout cannot strand the close.
-        let from_call = &body[body.find(concat!("run_", "publish(")).unwrap()..body.rfind(concat!("LEAVE_PHASE.store(LEAVE_", "SHOWN")).unwrap()];
-        assert!(!from_call.contains("return") && !from_call.contains("app.exit"), "something between the publish and the button can end the close");
-    }
-
-    #[test]
-    fn the_unattended_exit_waiter_never_publishes() {
-        let w = fs::read_to_string("../../dev/stick-waiter.js").expect("read dev/stick-waiter.js");
-        let code: String = w.lines().filter(|l| !l.trim_start().starts_with("//")).collect::<Vec<_>>().join("\n");
-        for bad in ["close.js", "'--push'", "\"--push\"", "git push", "state-sync"] {
-            assert!(!code.contains(bad), "the unattended waiter reaches the publish: {bad}");
-        }
-    }
 }
 
 // ── L067 keep-warm (pane E): the three bars the packet named, red before and green after ─────────────
@@ -32905,6 +32400,87 @@ mod usb_mode_removed_tests {
         assert!(html.contains("id=\"apicredithelpers\""), "control: the Settings tab is where this test looks");
         assert!(!html.contains("id=\"usbmode\""), "index.html still has the USB checkbox");
         assert!(!app.contains("#usbmode") && !app.contains(KEY), "app.js still loads or saves the USB mode");
+    }
+
+    fn body_of(src: &str, sig: &str) -> String {
+        let after = src.split(sig).nth(1).unwrap_or_else(|| panic!("no {sig} — re-point this test"));
+        after[..after.find("\n}\n").expect("no end of function")].to_string()
+    }
+
+    /// B's D757 finding 1, as one row: the paths the mode once switched on cannot come back by an edit to one line.
+    /// The close looks for no stick; the launch, from its verdict to the shutdown hook, starts no process and no waiter;
+    /// the launch verdict is the one Standalone line and nothing withholds the seats; the stick window's commands are
+    /// gone; and no code line in this file names a dev/ script the stick used (comments may keep the history).
+    #[test]
+    fn the_close_and_the_launch_reach_for_no_stick_no_waiter_and_no_hold() {
+        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let close = body_of(&src, concat!("fn leave", "_run("));
+        assert!(close.contains(concat!("sync_launch::await", "_seats(")), "control: this is the close");
+        for needle in [concat!("find_", "stick("), concat!("Stick", "Find"), concat!("sysinfo::", "Disks")] {
+            assert!(!close.contains(needle), "the close looks for a stick again: {needle}");
+        }
+        let from = src.find(concat!("let (launch_verdict, retired) = sync_at", "_launch();\n")).expect("no launch verdict in .setup()");
+        let to = from + src[from..].find(concat!("SHUTDOWN_APP", ".set(")).expect("no SHUTDOWN_APP after the verdict");
+        let setup = &src[from..to];
+        for needle in [concat!("stick-", "waiter"), concat!("waiter", "_args"), concat!("Command::", "new(")] {
+            assert!(!setup.contains(needle), "the launch starts something between its verdict and the shutdown hook: {needle}");
+        }
+        let verdict = body_of(&src, concat!("fn sync_at", "_launch() -> (sync_launch::Verdict, Vec<sync_launch::RetireOutcome>) {"));
+        assert_eq!(
+            verdict.trim(),
+            concat!("(sync_launch::Verdict::Standalone { why: \"no launch sync: moving seats between computers was removed\".to_string() }, ", "Vec::new())"),
+            "the launch verdict is no longer the one Standalone line"
+        );
+        assert_eq!(src.matches(concat!("SEATS_WITHHELD", ".store(")).count(), 0, "something withholds the seats again");
+        for gone in [concat!("fn stick", "_state("), concat!("fn stick", "_release("), concat!("async fn stick_start", "_applier("), concat!("STICK", "_ARRIVAL")] {
+            assert_eq!(src.matches(gone).count(), 0, "the stick window's half is back: {gone}");
+        }
+        let code: String = src.lines().filter(|l| !l.trim_start().starts_with("//")).collect::<Vec<_>>().join("\n");
+        for script in [
+            concat!("stick-", "apply.js"), concat!("stick-", "waiter.js"), concat!("tail-", "carry.js"), concat!("place-", "conversations.js"),
+            concat!("LEAVING", ".ps1"), concat!("ARRIVING", ".ps1"), concat!("ON-", "EXIT.ps1"), concat!("TAKE-", "STICK.ps1"),
+        ] {
+            assert_eq!(code.matches(script).count(), 0, "a code line still names {script}");
+        }
+    }
+
+    /// The launch stamp's shape (the contract with chain-status.js): `{"at": <RFC 3339, ms, UTC>, "pid": <n>}`, nothing
+    /// else, no temp file left beside it, and a later launch's stamp replaces it. A data dir that cannot be written is an
+    /// Err the launch logs, not a panic.
+    #[test]
+    fn the_launch_stamp_is_at_and_pid_written_whole() {
+        let dir = crate::test_scratch::root().join(format!("launchstamp-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let at = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true);
+        write_launch_stamp(&dir, &at, 4242).expect("the stamp was not written");
+        let v: serde_json::Value = serde_json::from_str(&fs::read_to_string(dir.join(LAUNCH_STAMP_FILE)).unwrap()).unwrap();
+        assert_eq!(v, serde_json::json!({ "at": at, "pid": 4242 }), "the stamp is not exactly at and pid");
+        let parsed = chrono::DateTime::parse_from_rfc3339(v["at"].as_str().unwrap()).expect("at is not RFC 3339");
+        assert_eq!(parsed.offset().local_minus_utc(), 0, "at is not UTC");
+        assert!(v["at"].as_str().unwrap().ends_with('Z') && v["at"].as_str().unwrap().split('.').nth(1).map_or(false, |f| f.len() == 4), "at is not to the millisecond: {}", v["at"]);
+        write_launch_stamp(&dir, "2026-12-21T22:00:00.000Z", 7).unwrap();
+        let v: serde_json::Value = serde_json::from_str(&fs::read_to_string(dir.join(LAUNCH_STAMP_FILE)).unwrap()).unwrap();
+        assert_eq!(v["pid"], 7, "a later launch's stamp did not replace the earlier one");
+        let names: Vec<String> = fs::read_dir(&dir).unwrap().flatten().map(|e| e.file_name().to_string_lossy().to_string()).collect();
+        assert_eq!(names, vec![LAUNCH_STAMP_FILE.to_string()], "something besides the stamp was left");
+        assert!(write_launch_stamp(&dir.join("no-such-dir"), &at, 1).is_err(), "a write into a missing dir did not fail");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// The stamp is written once, after the resolver (so it lands in the configured data dir) and before the launch verdict,
+    /// and a failed write is logged, never returned or unwrapped (the launch must not stop on it).
+    #[test]
+    fn the_launch_stamp_is_written_after_the_resolver_and_never_stops_the_launch() {
+        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let call = concat!("            launch_stamp_at", "_launch();\n");
+        assert_eq!(src.matches(call).count(), 1, "the stamp is not written exactly once");
+        let at = src.find(call).unwrap();
+        let resolver = src.find(concat!("            set_dirs(&get", "_state());")).expect("no resolver in .setup()");
+        let verdict = src.find(concat!("let (launch_verdict, retired) = sync_at", "_launch();\n")).unwrap();
+        assert!(resolver < at && at < verdict, "the stamp is not between the resolver and the launch verdict");
+        let body = body_of(&src, concat!("fn launch_stamp_at", "_launch() {"));
+        assert!(body.contains("plog(") && body.contains("app_started_at()") && !body.contains(".unwrap()") && !body.contains("?;"), "{body}");
     }
 }
 

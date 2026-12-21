@@ -1,0 +1,8 @@
+B1 the close looks for a stick again (the deleted volume enumeration, inlined): does not apply (site matched 0 times)
+B2 stick_state says held, so the setup window opens at every launch: does not apply (site matched 0 times)
+B3 the launch withholds every seat: killed (rc 101; failed: usb_mode_removed_tests::the_close_and_the_launch_reach_for_no_stick_no_waiter_and_no_hold)
+B4 the launch starts the exit waiter again, under no named function: does not compile
+A4' the launch starts the exit waiter again, inline, without the removed waiter_args (B4, made to compile): killed (rc 101; failed: usb_mode_removed_tests::the_close_and_the_launch_reach_for_no_stick_no_waiter_and_no_hold)
+A5 the stamp is not written at launch: killed (rc 101; failed: usb_mode_removed_tests::the_launch_stamp_is_written_after_the_resolver_and_never_stops_the_launch)
+A6 the stamp names its pid otherwise: killed (rc 101; failed: usb_mode_removed_tests::the_launch_stamp_is_at_and_pid_written_whole)
+A7 a failed stamp write stops the launch: killed (rc 101; failed: usb_mode_removed_tests::the_launch_stamp_is_written_after_the_resolver_and_never_stops_the_launch)

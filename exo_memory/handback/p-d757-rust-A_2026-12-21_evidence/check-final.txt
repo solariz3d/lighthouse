@@ -1,0 +1,199 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+    Checking consonance v0.2.0 (C:\consonance-scratch\a-d757-rust\consonance\src-tauri)
+warning: function `sysdrive` is never used
+   --> src\main.rs:551:4
+    |
+551 | fn sysdrive() -> String {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `plog_skips` is never used
+   --> src\main.rs:962:4
+    |
+962 | fn plog_skips(target: &Path, live: &Path) -> bool {
+    |    ^^^^^^^^^^
+
+warning: function `seat_launch_args` is never used
+    --> src\main.rs:1332:4
+     |
+1332 | fn seat_launch_args(l: &SeatLaunch) -> Vec<String> {
+     |    ^^^^^^^^^^^^^^^^
+
+warning: function `map_allowance_mode` is never used
+    --> src\main.rs:3636:4
+     |
+3636 | fn map_allowance_mode(fixed_brief_len: usize, reserve: usize, light: bool) -> usize {
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `map_allowance` is never used
+    --> src\main.rs:7043:4
+     |
+7043 | fn map_allowance(fixed_brief_len: usize) -> usize {
+     |    ^^^^^^^^^^^^^
+
+warning: function `map_reserve` is never used
+    --> src\main.rs:7081:4
+     |
+7081 | fn map_reserve(own: Option<&str>) -> usize {
+     |    ^^^^^^^^^^^
+
+warning: methods `is_empty_body` and `label` are never used
+    --> src\main.rs:7112:8
+     |
+7110 | impl MapTier {
+     | ------------ methods in this implementation
+7111 |     /// True when no prose from the master rode — the case that must never read as success.
+7112 |     fn is_empty_body(&self) -> bool {
+     |        ^^^^^^^^^^^^^
+...
+7117 |     fn label(&self) -> &'static str {
+     |        ^^^^^
+
+warning: function `map_section` is never used
+    --> src\main.rs:7207:4
+     |
+7207 | fn map_section(own: &str, path: &Path, allowance: usize) -> (MapTier, String) {
+     |    ^^^^^^^^^^^
+
+warning: constant `SLOWEST_RESUME_REFUSAL_MS` is never used
+    --> src\main.rs:8747:7
+     |
+8747 | const SLOWEST_RESUME_REFUSAL_MS: u128 = 1285;
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `is_stamped` is never used
+     --> src\main.rs:15025:8
+      |
+15013 | impl PaneGate {
+      | ------------- method in this implementation
+...
+15025 |     fn is_stamped(&self) -> bool {
+      |        ^^^^^^^^^^
+
+warning: method `take_ready` is never used
+     --> src\main.rs:15847:8
+      |
+15681 | impl Inbox {
+      | ---------- method in this implementation
+...
+15847 |     fn take_ready(
+      |        ^^^^^^^^^^
+
+warning: function `delivery_note` is never used
+     --> src\main.rs:16865:4
+      |
+16865 | fn delivery_note(gate: PaneGate, forced: Option<Forced>) -> String {
+      |    ^^^^^^^^^^^^^
+
+warning: function `visit_text` is never used
+     --> src\main.rs:18655:4
+      |
+18655 | fn visit_text(answer: Option<&str>) -> String {
+      |    ^^^^^^^^^^
+
+warning: function `turn_reply_after` is never used
+     --> src\main.rs:18972:4
+      |
+18972 | fn turn_reply_after(jsonl: &str, since_ms: u64) -> Option<String> {
+      |    ^^^^^^^^^^^^^^^^
+
+warning: field `tool_router` is never read
+   --> src\mcp.rs:464:5
+    |
+417 | pub struct ConsonanceMcp {
+    |            ------------- field in this struct
+...
+464 |     tool_router: ToolRouter<ConsonanceMcp>,
+    |     ^^^^^^^^^^^
+    |
+    = note: `ConsonanceMcp` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: associated function `station_allows` is never used
+    --> src\mcp.rs:1091:8
+     |
+ 618 | impl ConsonanceMcp {
+     | ------------------ associated function in this implementation
+...
+1091 |     fn station_allows(verb: &str, open: bool, holders: &[String]) -> bool {
+     |        ^^^^^^^^^^^^^^
+
+warning: function `replay` is never used
+    --> src\cochlea.rs:1974:8
+     |
+1974 | pub fn replay(frames: &[Frame], tol_cents: f32, nag_after: f32) -> Vec<(f32, Event)> {
+     |        ^^^^^^
+
+warning: struct `Frame` is never constructed
+    --> src\cochlea.rs:2034:12
+     |
+2034 | pub struct Frame {
+     |            ^^^^^
+
+warning: method `elapsed` is never used
+   --> src\nowplaying.rs:107:12
+    |
+ 83 | impl NowPlaying {
+    | --------------- method in this implementation
+...
+107 |     pub fn elapsed(&self) -> String {
+    |            ^^^^^^^
+
+warning: methods `attempts`, `records`, `consecutive_panics`, and `last_attempt_ms` are never used
+   --> src\harvest_guard.rs:205:12
+    |
+132 | impl HarvestGuard {
+    | ----------------- methods in this implementation
+...
+205 |     pub fn attempts(&self) -> u64 {
+    |            ^^^^^^^^
+...
+208 |     pub fn records(&self) -> u64 {
+    |            ^^^^^^^
+...
+211 |     pub fn consecutive_panics(&self) -> u32 {
+    |            ^^^^^^^^^^^^^^^^^^
+...
+214 |     pub fn last_attempt_ms(&self) -> u64 {
+    |            ^^^^^^^^^^^^^^^
+
+warning: variants `Resume`, `Migrate`, `LocalHouse`, and `ReadOnly` are never constructed
+  --> src\sync_launch.rs:80:5
+   |
+76 | pub enum Verdict {
+   |          ------- variants in this enum
+...
+80 |     Resume { why: String, adopt: Option<String> },
+   |     ^^^^^^
+...
+83 |     Migrate { why: String, adopt: Option<String> },
+   |     ^^^^^^^
+...
+87 |     LocalHouse { why: String },
+   |     ^^^^^^^^^^
+88 |     /// The data dir may be half-promoted. Open the window; wake nothing.
+89 |     ReadOnly { why: String },
+   |     ^^^^^^^^
+   |
+   = note: `Verdict` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: function `run_edge` is never used
+   --> src\graph.rs:295:8
+    |
+295 | pub fn run_edge(p: &Prepared, handback: &str, gate: &dyn Fn(&str, &GateCtx) -> GateResult) -> (bool, Vec<GateResult>) {
+    |        ^^^^^^^^
+
+warning: function `packet_message` is never used
+   --> src\graph.rs:307:8
+    |
+307 | pub fn packet_message(lap: &str, from: &Node, to: &Node, root: Option<&Path>) -> String {
+    |        ^^^^^^^^^^^^^^
+
+warning: function `end_message` is never used
+   --> src\graph.rs:364:8
+    |
+364 | pub fn end_message(lap: &str, g: &Graph, root: Option<&Path>, given: &BTreeMap<String, String>) -> String {
+    |        ^^^^^^^^^^^
+
+warning: `consonance` (bin "consonance") generated 24 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.78s

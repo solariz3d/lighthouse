@@ -1,0 +1,7 @@
+test intake_light_tests::key_absent_the_librarian_intake_is_todays ... FAILED
+failures:
+thread 'intake_light_tests::key_absent_the_librarian_intake_is_todays' (14892) panicked at src\main.rs:12108:9:
+  left: "Built 2000-01-01 00:00:00 on TEST from HEAD 0000000 (test). even with origin. The launch's pull: no record from this launch.\n\n# The Librarian tab\n\n# The Librarian tab — the seat that holds the room so the others don't have to\n\n## First, before any task\n\n- Open `exo_memory/map/M.md`. That file is yours: read it, append to it, correct it, and write each new finding into it yoursel
+ right: "Built 2000-01-01 00:00:00 on TEST from HEAD 0000000 (test). even with origin. The launch's pull: no record from this launch.\n\n# The Librarian tab\n\n# The Librarian tab — the seat that holds the room so the others don't have to\n\n## First, before any task\n\n- Open `exo_memory/map/M.md`. That file is yours: read it, append to it, correct it, and write each new finding into it yoursel
+failures:
+test result: FAILED. 1940 passed; 1 failed; 8 ignored; 0 measured; 0 filtered out; finished in 863.73s

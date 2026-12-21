@@ -1,0 +1,16 @@
+ui/scripts-load
+  ok   the app's own scripts share a global scope without a redeclaration error
+  ok   POSITIVE CONTROL: a duplicated top-level const IS caught
+  ok   term.js loads BEFORE app.js — app.js depends on it, never the reverse
+  ok   escapeHtml is defined exactly once across the app's own scripts
+
+4 passed, 0 failed
+[32m✔ consonance\ui\scripts-load.test.js [90m(41.7163ms)[39m[39m
+[34mℹ tests 1[39m
+[34mℹ suites 0[39m
+[34mℹ pass 1[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 46.3848[39m
