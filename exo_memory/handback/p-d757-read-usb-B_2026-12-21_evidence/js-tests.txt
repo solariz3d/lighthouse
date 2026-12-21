@@ -1,0 +1,423 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+warning: in the working copy of 'exo_memory/handback/p-landed.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/handback/p-sitting.md', LF will be replaced by CRLF the next time Git touches it
+[32m✔ reader: with a ledger it prints one line naming lap, stage and holder [90m(6.0412ms)[39m[39m
+[32m✔ reader: WITHOUT a ledger it prints nothing on stdout, exits 0, and says why on stderr (never MUTE) [90m(35.5892ms)[39m[39m
+[32m✔ reader: the silence is CHOSEN, not a swallowed crash - --why names the reason [90m(35.5441ms)[39m[39m
+[32m✔ THE BAR: a lap whose newest baton row is `filed` does NOT appear in the line [90m(2.2284ms)[39m[39m
+[32m✔ a filed lap is not resurrected by its own earlier row [90m(2.1367ms)[39m[39m
+[32m✔ an unfiled lap alongside a filed one is the one reported, and the count is stated [90m(2.6968ms)[39m[39m
+[32m✔ two unfiled laps: the newest leads and the line SAYS the others exist [90m(2.6961ms)[39m[39m
+[32m✔ the line states what it cannot see: one machine, and a repo-wide dirty count [90m(3.1742ms)[39m[39m
+[32m✔ an unreadable git tree prints `dirty ?`, never `dirty 0` [90m(3.2178ms)[39m[39m
+[32m✔ a ledger line that will not parse is COUNTED, not filtered away [90m(3.9903ms)[39m[39m
+[32m✔ dirtyCount returns null rather than 0 when git cannot answer [90m(17.4458ms)[39m[39m
+[32m✔ writer: an unknown stage is REFUSED and the vocabulary is printed [90m(36.8157ms)[39m[39m
+[32m✔ writer: a row with no holder is REFUSED - a baton must name a hand [90m(38.0176ms)[39m[39m
+[32m✔ writer: `filed` needs a holder too - no exemption [90m(37.57ms)[39m[39m
+[32m✔ writer: the chain cannot MINT a lap [90m(35.3325ms)[39m[39m
+[32m✔ writer: an accepted row round-trips to the reader [90m(53.5578ms)[39m[39m
+[32m✔ THE COLLISION: a chain row must not land in the `stage` field, and does not [90m(22.8045ms)[39m[39m
+[32m✔ THE BAR: a lap filed without ever reaching the work leg is NAMED, where this was silent [90m(2.143ms)[39m[39m
+[32m✔ THE MUTATION: one `working` row silences it, and it is the ONLY thing that changed [90m(4.0453ms)[39m[39m
+[32m✔ THE DISCRIMINATION: a lap that reached `return-leg` with no `working` row is SPARED [90m(2.1511ms)[39m[39m
+[32m✔ a healthy lap prints the line it printed before this section existed, byte for byte [90m(1.8567ms)[39m[39m
+[32m✔ the universe rides the claim: the denominator is printed WITH it, never left to the reader [90m(3.8324ms)[39m[39m
+[32m✔ the claim carries its own limit, and ONLY where the claim is made [90m(3.6529ms)[39m[39m
+[32m✔ the loud clause is bounded to the NEWEST lap: an open lap leads, the dead one falls to the count [90m(2.0763ms)[39m[39m
+[32m✔ E-3.1: ONE healthy lap filing after the deaths must not mute the alarm on STDOUT [90m(2.1749ms)[39m[39m
+[32m✔ E-3.1: and it reaches STDOUT through the cli, which is the only channel the pulse reads [90m(106.425ms)[39m[39m
+[32m✔ E-3.2: the window cap names what it dropped instead of shrinking the count in silence [90m(2.4926ms)[39m[39m
+[32m✔ E-3.3: a lap with a damaged chain row is UNKNOWN, never counted as a chain death [90m(2.1102ms)[39m[39m
+[32m✔ E-3.3: a wholly corrupt ledger reads as CORRUPT on stdout, never as clean [90m(105.1375ms)[39m[39m
+[32m✔ membership, never ordering: the map/dispatched order every real lap uses is read the same [90m(5.3317ms)[39m[39m
+[32m✔ a lap continued after being filed is OPEN, not dead - the two readers agree about `closed` [90m(3.3714ms)[39m[39m
+[32m✔ more unwitnessed laps than the list cap: ids truncate with +N and the COUNT stays exact [90m(2.8146ms)[39m[39m
+[32m✔ a ledger with chain rows and NOTHING unwitnessed still exits 0 with stdout silent, and stderr says why [90m(39.0611ms)[39m[39m
+[32m✔ the dead lap reaches the ACTUAL cli, not only line() - the hook reads stdout [90m(108.4823ms)[39m[39m
+[32m✔ BAR 1 — holder=panes and every dispatched pane has posted: the line SAYS SO [90m(7.3591ms)[39m[39m
+[32m✔ BAR 2 — one pane has not posted: SILENT on the claim, and it names who is owed [90m(4.5227ms)[39m[39m
+[32m✔ BAR 2b — a hand-back that PREDATES the dispatch does not count: it answered an older brief [90m(4.3655ms)[39m[39m
+[32m✔ BAR 3 — holder=chair is silent on the claim no matter how long every pane has been quiet [90m(4.5714ms)[39m[39m
+[32m✔ BAR 3b — holder=librarian is silent too, on the identical board [90m(4.5225ms)[39m[39m
+[32m✔ THE TRAP — an UNPARSEABLE board says UNKNOWN, never silent [90m(4.2439ms)[39m[39m
+[32m✔ FUSED — the live shape (two rows glued `}{`, stray newline after) is RECOVERED, not UNKNOWN [90m(4.2586ms)[39m[39m
+[32m✔ FUSED — the count PRINTS, so the write defect stays visible from the line everyone reads [90m(82.3978ms)[39m[39m
+[32m✔ FUSED — THE GUARD SURVIVES: a DISPATCH hidden inside a fused line is counted, and the pane is owed [90m(4.3113ms)[39m[39m
+[32m✔ FUSED — THE OTHER DIRECTION: `}{` clothing on a line that does NOT decompose is still UNKNOWN [90m(4.4363ms)[39m[39m
+[32m✔ FUSED — the split happens at the boundary that PARSES, not at the first `}{` in the bytes [90m(0.6676ms)[39m[39m
+[32m✔ FUSED — an ordinary single row is untouched: not fused, and the line does not mention it [90m(4.2616ms)[39m[39m
+[32m✔ THE DEADLOCK — a chair ring to the LIBRARIAN is a wake, not a dispatch: the counter still completes [90m(4.8775ms)[39m[39m
+[32m✔ THE DEADLOCK — the exclusion is by SEAT, not by silence: a pane that has not posted is still owed [90m(5.1157ms)[39m[39m
+[32m✔ THE NEW ROUTE — a pane's `call_librarian` audit row IS its hand-back [90m(4.5306ms)[39m[39m
+[32m✔ THE GRAPH ROUTE — an inject, then the pane's `hand_on … accepted`, reads all-in [90m(4.3957ms)[39m[39m
+[32m✔ THE GRAPH ROUTE — a fan-out's accepted `hand_on` (its `to` is a list) reads as the hand-back [90m(5.1362ms)[39m[39m
+[32m✔ THE GRAPH ROUTE — a refused `hand_on` is not a hand-back [90m(4.2631ms)[39m[39m
+[32m✔ L295 — a ring held while the librarian is busy left the pane OWING (the defect, as the board read before the fix) [90m(4.9273ms)[39m[39m
+[32m✔ L295 — a ring held while the librarian is busy is counted once, on delivery, and the pane is no longer owing [90m(4.5973ms)[39m[39m
+[32m✔ D746 — the landing ring row (`landing-ring <L> -> Harmonia`) is the letter's hand-back [90m(4.3405ms)[39m[39m
+[32m✔ D746 — the old `call_librarian <L> -> LIB` row and the new landing-ring row both still read, side by side [90m(4.3018ms)[39m[39m
+[32m✔ D746 — a landing-ring row from an unknown sender shape is not a hand-back (lowercase letter, wrong receiver) [90m(4.338ms)[39m[39m
+[32m✔ THE NEW ROUTE — a call that PREDATES the dispatch answered an older brief and does not count [90m(4.389ms)[39m[39m
+[32m✔ THE NEW ROUTE — a REFUSED call is not a hand-back [90m(4.3228ms)[39m[39m
+[32m✔ THE TRAP — an unreadable letters.json says UNKNOWN, and the line carries it [90m(3.8101ms)[39m[39m
+[32m✔ THE TRAP — a dispatch to a pane with NO letter is UNKNOWN, not a smaller round [90m(4.5684ms)[39m[39m
+[32m✔ THE TRAP — an AMBIGUOUS id prefix resolves to nothing rather than to a guess [90m(1.1247ms)[39m[39m
+[32m✔ THE TRAP — a byte tail that does not reach the anchor is UNKNOWN, not "nobody owes" [90m(0.8298ms)[39m[39m
+[32m✔ the anchor scopes the round: a dispatch from BEFORE the last `filed` row is not this cycle [90m(4.6459ms)[39m[39m
+[32m✔ a store with NO board.jsonl is not a room running a committee: n/a and silent [90m(2.6607ms)[39m[39m
+[32m✔ the chair's own board traffic is not a hand-back [90m(4.2621ms)[39m[39m
+[32m✔ a delivery-UNCONFIRMED dispatch is counted and said, not silently treated as delivered [90m(4.3588ms)[39m[39m
+[32m✔ THE UNIVERSE rides the claim: N of M and the round are printed, never left to the reader [90m(6.5298ms)[39m[39m
+[32m✔ MUTATION — remove one hand-back row and the fired claim goes silent [90m(8.7891ms)[39m[39m
+[32m✔ BLIND — an active window withholds the claim and DECLARES the mute [90m(4.3369ms)[39m[39m
+[32m✔ BLIND — an UNREADABLE marker fails CLOSED, per blind.js decision 3 [90m(4.1538ms)[39m[39m
+[32m✔ BLIND — an EXPIRED marker does not mute: fail-closed is not fail-forever [90m(6.0768ms)[39m[39m
+[32m✔ BLIND — the marker is read from the STORE, never from the live machine [90m(2.7809ms)[39m[39m
+[32m✔ COVERAGE, stated: this claim cannot fire on a lap whose holder never reached panes [90m(4.6617ms)[39m[39m
+[32m✔ TONIGHT, REPRODUCED — the return leg carries the bounce and names what is sitting [90m(3.988ms)[39m[39m
+[32m✔ RED FIRST — the same leg, the same duration, no bounce: no verdict at all [90m(4.398ms)[39m[39m
+[32m✔ a bounce CLEARED by a later delivery is not printed [90m(4.0801ms)[39m[39m
+[32m✔ a delivery BEFORE the bounce does not clear it [90m(4.195ms)[39m[39m
+[32m✔ the clause rides EVERY holder — a bounce under holder=panes is a bounce [90m(4.1452ms)[39m[39m
+[32m✔ the collation segments stay gated: a holder=chair line gains clause 3 and nothing else [90m(4.1519ms)[39m[39m
+[32m✔ a bounce from BEFORE the anchor is not resurrected [90m(4.3043ms)[39m[39m
+[32m✔ a refusal naming a mount that resolves to no letter is COUNTED, never dropped [90m(4.4527ms)[39m[39m
+[32m✔ an unreadable board says delivery UNKNOWN on a line where collation cannot speak [90m(3.7987ms)[39m[39m
+[32m✔ an unreadable tree claims NO hand-backs — `dirty ?` never carries a list [90m(4.1704ms)[39m[39m
+[32m✔ tree() names an UNTRACKED hand-back and not a committed one [90m(221.8562ms)[39m[39m
+[32m✔ tree() on a non-repo is dirty null and hand-backs EMPTY, never a claim [90m(14.8532ms)[39m[39m
+[32m✔ more hand-backs than the list cap are counted, never silently trimmed [90m(4.9609ms)[39m[39m
+[32m✔ IN SYNC — with no sync status in the store, the line is BYTE-IDENTICAL to what it printed before [90m(4.5628ms)[39m[39m
+[32m✔ IN SYNC — one commit hash per machine, and it says AS OF, never a live agreement [90m(4.5216ms)[39m[39m
+[32m✔ IN SYNC — one machine only is a QUESTION, not an agreement [90m(4.1547ms)[39m[39m
+[32m✔ IN SYNC — a machine that has pushed nothing prints `never`, never a blank [90m(4.5871ms)[39m[39m
+[32m✔ IN SYNC — an unparseable status file falls back to the old admission, never to a crash [90m(4.0503ms)[39m[39m
+[32m✔ IN SYNC — the status is read from the STORE, never from the live machine [90m(3.7335ms)[39m[39m
+[32m✔ STALE, THE BAR: an open lap whose last row is older than 24 h is NAMED FIRST, with its id, holder and age [90m(2.4502ms)[39m[39m
+[32m✔ STALE, THE CITED CASE replayed at 13:15:10 on 09-16 — the moment C was refused — names D064 first [90m(2.1235ms)[39m[39m
+[32m✔ STALE, the margin on the cited case: at 13:14:00 on 09-16 the 24 h rule is SILENT — it named D064 by 61 s [90m(1.9075ms)[39m[39m
+[32m✔ STALE, once D064 is parked it is gone from the line entirely [90m(1.9805ms)[39m[39m
+[32m✔ STALE, the boundary is strict: at exactly 24 h a lap is not stale, one millisecond later it is [90m(3.6586ms)[39m[39m
+[32m✔ STALE, the case the old line hid: a stale lap BEHIND a newer open lap is named, not folded into "+1 more open" [90m(2.4607ms)[39m[39m
+[32m✔ STALE, a fresh lap prints no STALE segment, and a filed lap however old is never stale [90m(1.9654ms)[39m[39m
+[32m✔ STALE, age is measured from the lap's NEWEST row of any stage — a recent non-chain row keeps it alive [90m(1.9313ms)[39m[39m
+[32m✔ STALE, several: oldest first, capped at the list cap with +N, one line [90m(1.9825ms)[39m[39m
+[32m✔ STALE, NEVER THROWS on a damaged ledger, and still names the stale lap it can age [90m(2.4176ms)[39m[39m
+[32m✔ STALE reaches STDOUT through the actual CLI — the only channel the pulse reads [90m(107.1407ms)[39m[39m
+[32m✔ STALE, a DAMAGED row that comes first must not hide a lap that is stale by its well-formed rows (mutant M10) [90m(2.5359ms)[39m[39m
+[32m✔ STALE, NEVER TAKES THE PULSE DOWN: a throw in the stale reader prints STALE UNKNOWN and the line still prints (mutant M11) [90m(2.146ms)[39m[39m
+[32m✔ QUEUED — a ring waiting 4 min behind stamp=working is printed, naming the seat and when it started waiting [90m(5.5996ms)[39m[39m
+[32m✔ QUEUED — waiting 1 min behind stamp=working is ordinary, and is not printed [90m(4.8012ms)[39m[39m
+[32m✔ QUEUED — a ring that was DELIVERED is not printed, however long it waited [90m(4.2323ms)[39m[39m
+[32m✔ QUEUED — a ring FORCE-delivered (the post-D074 row, with "; composer: …") is not printed as waiting [90m(4.0271ms)[39m[39m
+[32m✔ QUEUED — a ring REFUSED because its pane exited is not printed as waiting [90m(4.3236ms)[39m[39m
+[32m✔ QUEUED — a ring that was WITHDRAWN is not printed [90m(4.6023ms)[39m[39m
+[32m✔ QUEUED — the librarian as the receiver is printed by name, every seat included [90m(4.5802ms)[39m[39m
+[32m✔ QUEUED — behind stamp=ready it is NOT printed inside the 240 s bound: the app force-delivers it itself [90m(4.3908ms)[39m[39m
+[32m✔ QUEUED — behind stamp=ready but STILL waiting past the bound (5 min +) is printed: the forced delivery did not happen [90m(4.1551ms)[39m[39m
+[32m✔ QUEUED — a ring queued before the app last launched died with the old process, and is not printed as waiting [90m(4.873ms)[39m[39m
+[32m✔ QUEUED — pairing is by receiver AND label: a delivery to another seat, or of another ring, does not clear it [90m(4.2791ms)[39m[39m
+[32m✔ QUEUED — with NO open lap it still prints: a ring can back up when nothing is open [90m(5.596ms)[39m[39m
+[32m✔ QUEUED — several waiting at one seat: the OLDEST sets the age, and the count is said [90m(4.1606ms)[39m[39m
+[32m✔ D132 — the LIVE D status (head 9486b30, D last pushed f70d50a) reads NOT in sync, never "in sync" [90m(4.1029ms)[39m[39m
+[32m✔ D132 — the machine behind the head is NAMED, with its last push and how long ago [90m(4.7516ms)[39m[39m
+[32m✔ D132 — the machine AT the head is marked as the head, with its age [90m(4.2764ms)[39m[39m
+[32m✔ D132 — the whole line still says AS OF (it is this machine's last sync, never a live check) [90m(4.1266ms)[39m[39m
+[32m✔ D132 — every machine at the head is still "in sync", in the old words [90m(4.2975ms)[39m[39m
+[32m✔ D132 — a machine that never pushed, with a head present, reads "never pushed", not "behind" [90m(5.1266ms)[39m[39m
+[32m✔ D132 — a behind machine with no `at` still says behind, and invents no age [90m(3.867ms)[39m[39m
+[32m✔ UNRECEIVED (D746) — a landing ring written UNCONFIRMED and drawn in HARMONIA's pane is silent [90m(4.3681ms)[39m[39m
+[32m✔ UNRECEIVED (D746) — a landing ring never received names Harmonia as the end it did not reach [90m(4.1338ms)[39m[39m
+[32m✔ UNRECEIVED (D746) — a landing ring is not paid by the LIBRARIAN's row: the receiver is Harmonia [90m(4.4425ms)[39m[39m
+[32m✔ UNRECEIVED (D746) — an old-shape `call_librarian <L> -> LIB` ring still reads, paid by the librarian as before [90m(8.1045ms)[39m[39m
+[32m✔ UNRECEIVED — a ring written UNCONFIRMED and received 2 min later is silent [90m(4.4322ms)[39m[39m
+[32m✔ UNRECEIVED — a ring written UNCONFIRMED and never received is flagged past 10 min, naming both ends and the send time [90m(4.0438ms)[39m[39m
+[32m✔ UNRECEIVED — inside the 10-minute bound it is not flagged yet [90m(4.2176ms)[39m[39m
+[32m✔ UNRECEIVED — a ring to a busy seat is QUEUED only: the app writes no call_* row for a queued ring (main.rs:11490) [90m(3.9699ms)[39m[39m
+[32m✔ UNRECEIVED — a [Received] ring is trusted on the app's render receipt, even with no transcript row on the board [90m(4.7289ms)[39m[39m
+[32m✔ UNRECEIVED — a pane's call_librarian written UNCONFIRMED and never received names the letter and the librarian [90m(4.8119ms)[39m[39m
+[32m✔ UNRECEIVED — two identical rings and one receipt: one is still flagged (each receipt is consumed once, in order) [90m(3.9573ms)[39m[39m
+[32m✔ UNRECEIVED — a receipt for a DIFFERENT ring, or from a different sender tag, does not clear it [90m(4.6519ms)[39m[39m
+[32m✔ UNRECEIVED — older than the 24 h look-back it stops printing (an old ring is history, not a live fault) [90m(3.9384ms)[39m[39m
+[32m✔ UNRECEIVED — the real 20:15→23:32 case, as the board recorded it, is SILENT: the ring was sent at 23:32:48 and rendered in 0.36 s [90m(3.6842ms)[39m[39m
+[32m✔ UNRECEIVED — the one real [Unconfirmed] ring on the board (2026-08-25 17:42:21Z), never received, is flagged [90m(4.1426ms)[39m[39m
+[32m✔ UNRECEIVED — the ring's text in the RIGHT pane WITHOUT the system sender tag is not a receipt (mutant U5) [90m(4.4079ms)[39m[39m
+[32m✔ UNRECEIVED — the tagged text arriving in the WRONG pane is not a receipt (mutant U6) [90m(4.7557ms)[39m[39m
+[32m✔ UNRECEIVED — with NO open lap it still prints: an unreceived ring is a fault whether or not a lap is open (mutant U9) [90m(5.0897ms)[39m[39m
+[32m✔ WAITING — a transcript ending in an unanswered AskUserQuestion prints "<seat> waiting on YOUR answer since <t>" [90m(6.5477ms)[39m[39m
+[32m✔ WAITING — the same transcript WITH its tool_result prints nothing: it clears the moment the answer lands [90m(5.8085ms)[39m[39m
+[32m✔ WAITING — a normal busy turn (last message a running Bash tool_use) is NOT "waiting on YOUR answer" [90m(5.8572ms)[39m[39m
+[32m✔ WAITING — an idle seat whose last message is its own reply is NOT waiting on an answer [90m(5.6459ms)[39m[39m
+[32m✔ WAITING — rows written around a turn (an attachment after the question) do not hide the open question [90m(5.9046ms)[39m[39m
+[32m✔ WAITING — a question typed over (the keeper pressed on with a new prompt) is no longer waiting [90m(6.0783ms)[39m[39m
+[32m✔ WAITING — a question opened before the app last launched died with its dialog, and is not reported [90m(6.7538ms)[39m[39m
+[32m✔ WAITING — a lettered pane is named by its letter, and the chair by "chair" [90m(7.3974ms)[39m[39m
+[32m✔ WAITING — only seats live on the board are read: a seat with no board row is not scanned [90m(5.5732ms)[39m[39m
+[32m✔ WAITING — a transcript outside the room's own dirs is still found (the room's dirs are an ORDER, not a filter) [90m(5.8255ms)[39m[39m
+[32m✔ WAITING — only the TAIL is read: a transcript larger than the tail, cut mid-row, still reads its last message [90m(7.4781ms)[39m[39m
+[32m✔ WAITING — with NO open lap it still prints: the keeper owes an answer whether or not a lap is open [90m(4.2577ms)[39m[39m
+[32m✔ WAITING — the real 02:04:45Z → 05:32:16Z case: named while open, silent once answered [90m(11.562ms)[39m[39m
+[32m✔ WAITING — the test file itself reads NO real transcript: CONSONANCE_PROJECTS_DIR is an empty temp dir [90m(0.5518ms)[39m[39m
+[32m✔ WAITING — a subagent (sidechain) row after the question does not hide it, as main.rs last_request skips them [90m(5.0896ms)[39m[39m
+[32m✔ WAITING — the chair is "chair" even where letters.json gives its session a letter (D's does: "D") (mutant W12) [90m(5.9687ms)[39m[39m
+[32m✔ UNRECEIVED — a receipt row that ends on the send line (sent, or sent and held) still pays for its ring (D309) [90m(12.5423ms)[39m[39m
+[32m✔ D628 owedVisit: holder panes, B still owing, names the lap and exactly the pulse's owing letters [90m(7.4278ms)[39m[39m
+[32m✔ D628 owedVisit: all in, the round with each letter's newest hand-back pointer [90m(7.7467ms)[39m[39m
+[32m✔ D628 owedVisit: the panes are not the holder, so nobody is owed a visit (the pulse prints no hand-back count either) [90m(5.4187ms)[39m[39m
+[32m✔ D628 owedVisit: an unreadable board is unknown, never an owed or all-in claim [90m(3.1241ms)[39m[39m
+[32m✔ D628 --owed-json prints owedVisit's object on stdout, and nothing else [90m(46.6444ms)[39m[39m
+[32m✔ D628 owedVisit: a pointer rung before the anchor (an earlier, filed lap) is not this round's hand-back path [90m(3.4034ms)[39m[39m
+[32m✔ D633 the trimmed pulse KEEPS the hand-back count and QUEUED [90m(5.5387ms)[39m[39m
+[32m✔ D633 the trimmed pulse KEEPS HANDBACKS IN, NOT COLLATED [90m(5.4758ms)[39m[39m
+[32m✔ D633 the trimmed pulse DROPS STALE, dirty, the sync segment, the chain tail and UNRECEIVED (each present untrimmed) [90m(5.1921ms)[39m[39m
+[32m✔ D633 the trimmed pulse DROPS fused [90m(5.3722ms)[39m[39m
+[32m✔ D633 the trimmed pulse DROPS unwitnessed, older and rows only, and says nothing when nothing is kept [90m(3.2955ms)[39m[39m
+[32m✔ D633 the CLI (the channel the pulse reads) prints the TRIMMED line; --full prints the whole one [90m(223.1034ms)[39m[39m
+[32m✔ D633 (the chair, 08:48) the trimmed pulse DROPS delivery-unconfirmed; it stays computed and in --full [90m(5.325ms)[39m[39m
+[32m✔ IDLE HOLDER (RED FIRST): the pulse built from the 04:21:30Z guard row and E's slot-2 lock at 04:22Z carries the holder, with no lap open [90m(4.4738ms)[39m[39m
+[32m✔ IDLE HOLDER rides the trimmed pulse (the CLI's default), not only --full [90m(3.9611ms)[39m[39m
+[32m✔ IDLE HOLDER through the hook's own call shape: the reader spawned as userprompt-submit.js spawns it, its FIRST line carries the holder [90m(107.8165ms)[39m[39m
+[32m✔ IDLE HOLDER: a released lock gets no line [90m(2.6612ms)[39m[39m
+[32m✔ IDLE HOLDER: a lock re-taken by another run, even on the same pid, gets no line [90m(3.4427ms)[39m[39m
+[32m✔ IDLE HOLDER: a guard row from before the holder took the lock does not count [90m(3.0688ms)[39m[39m
+[32m✔ IDLE HOLDER: a live holder the guard never named gets no line [90m(3.1669ms)[39m[39m
+[32m✔ IDLE HOLDER: a holder that is gone now (dead, old enough to need no second witness) gets no line [90m(4.82ms)[39m[39m
+[32m✔ IDLE HOLDER counts every naming of the same holder and gives the newest time [90m(3.8508ms)[39m[39m
+[32m✔ IDLE HOLDER: a failure inside the clause is said, never silence (idle UNKNOWN) [90m(3.4207ms)[39m[39m
+[32m✔ L277 THE BAR: an old lap left dispatched is NOT the head once a newer lap is filed after it (owedVisit and line agree) [90m(5.1936ms)[39m[39m
+[32m✔ L277 no false skip: with nothing filed after it, the old lap is still the head and its round is still counted [90m(5.7246ms)[39m[39m
+[32m✔ L277 a lap opened AFTER the filing is the head, and its round starts at that filing [90m(3.5642ms)[39m[39m
+[32m✔ L277 the skipped lap is still OPEN and still named stale: only the head choice changed [90m(0.9545ms)[39m[39m
+[32m✔ L277 the floor: a live lap a later filing passes over WITHIN 24 h stays the head, and its round is still counted [90m(6.2298ms)[39m[39m
+[32m✔ fanout: the pulse draws the holder and the round count from the chair collect file [90m(7.1022ms)[39m[39m
+[32m✔ fanout: the keep-warm owes no visit under fanout, and says why [90m(1.7039ms)[39m[39m
+[32m✔ L370: a graph-edge or premise-disputed row leaves the lap open with its holder, undamaged and counted [90m(0.9444ms)[39m[39m
+[32m✔ L370: a lap holding only event rows is no open lap [90m(0.63ms)[39m[39m
+[32m✔ L370 piece 5: premise-disputed rows are counted apart, and still in events [90m(1.0577ms)[39m[39m
+[32m✔ a JSON true turns the switch on, read from <home>/.consonance.json [90m(0.9407ms)[39m[39m
+[32m✔ a JSON false is off and says it is false [90m(0.1099ms)[39m[39m
+[32m✔ an absent key is off and says it is absent [90m(0.0647ms)[39m[39m
+[32m✔ a truthy value that is not a JSON true is off, naming its type [90m(0.1096ms)[39m[39m
+[32m✔ a missing file is off and says the file does not exist [90m(0.0937ms)[39m[39m
+[32m✔ an unreadable file is off, naming the error code and not the home path [90m(0.1529ms)[39m[39m
+[32m✔ a file that is not JSON, or JSON that is not an object, is off [90m(0.2667ms)[39m[39m
+[32m✔ a byte-order mark before the JSON is accepted, as the app writes UTF-8 either way [90m(0.1343ms)[39m[39m
+[32m✔ a home folder that cannot be found is off [90m(0.0889ms)[39m[39m
+[32m✔ the manifest is an ALLOW-list — every entry names a file or a matched directory [90m(1.4558ms)[39m[39m
+[32m✔ every EXCLUDE carries a reason [90m(0.1058ms)[39m[39m
+[32m✔ every ALLOW carries the classes it exempts, and exempts nothing globally [90m(0.0731ms)[39m[39m
+[32m✔ every resource tauri.conf DECLARES is produced by the manifest [90m(11.2944ms)[39m[39m
+[32m✔ build.rs and Cargo.lock ship — without them the tree cannot compile at all [90m(7.9637ms)[39m[39m
+[32m✔ the bundle identifier survives transformation as valid reverse-DNS [90m(0.8827ms)[39m[39m
+[32m✔ the generic prose rules never touch structured config [90m(0.1203ms)[39m[39m
+[32m✔ D679: tauri.conf.json goes through the transform its OWN manifest rule names, and that one leaves a path-valued field alone [90m(5.9225ms)[39m[39m
+[32m✔ binary files are never read as text [90m(0.9055ms)[39m[39m
+[32m✔ the scan catches a planted leak in the OUTPUT [90m(0.7863ms)[39m[39m
+[32m✔ a synthetic test fixture is NOT treated as a leak [90m(0.155ms)[39m[39m
+[32m✔ the synthetic exemption is INERT today, and must fire the moment it is needed [90m(0.2449ms)[39m[39m
+[32m✔ a bare directory reference is not dangling; a dated file is [90m(0.1288ms)[39m[39m
+[32m✔ a dangling citation is RE-POINTED, and one with no destination is still rewritten to prose [90m(0.3732ms)[39m[39m
+[32m✔ a full dry run over the real tree is clean and refuses nothing [90m(9622.4358ms)[39m[39m
+[32m✔ the generator does not ship itself [90m(5.9529ms)[39m[39m
+[32m✔ scan() itself refuses a corrupted bundle identifier [90m(0.1779ms)[39m[39m
+[32m✔ scan() does not flag a capability identifier, which is legitimately not reverse-DNS [90m(0.0836ms)[39m[39m
+[32m✔ a test file is classified as a fixture [90m(0.0783ms)[39m[39m
+[32m✔ a fixture keeps its dangling reference — the assertion keys on it [90m(0.0719ms)[39m[39m
+[32m✔ a fixture keeps its path SHAPE — token identity only [90m(0.0619ms)[39m[39m
+[32m✔ the Rust test assertion the generator once broke is left alone [90m(0.0334ms)[39m[39m
+[32m✔ coordinates are SUBSTITUTED, not exempted — shape preserved, value gone [90m(0.0474ms)[39m[39m
+[32m✔ a fixture is exempt from REFERENCE classes and never from CONTENT classes [90m(0.0917ms)[39m[39m
+[32m✔ unportable fixtures are REPORTED, and the report is not empty [90m(2445.6076ms)[39m[39m
+[32m✔ RE-POINT: the widening reaches the three tools gaps [90m(0.1503ms)[39m[39m
+[32m✔ RE-POINT: the fourth gap is CLOSED -- hooks/README.md ships [90m(5.6216ms)[39m[39m
+[32m✔ RE-POINT: and it ships WITHOUT the machine state that kept it back [90m(0.5339ms)[39m[39m
+[32m✔ RE-POINT: entry 1 is ARMED — the baseline is reachable and withheld [90m(4.9369ms)[39m[39m
+[32m✔ RE-POINT: restoring the UNREACHABLE: prefix REFUSES the build [90m(4653.5221ms)[39m[39m
+[32m✔ RE-POINT: entry 6 names its SUBJECT, not the crash [90m(0.1792ms)[39m[39m
+[32m✔ SEED: the registry ships and the private bytes do not [90m(4197.7724ms)[39m[39m
+[32m✔ SEED: its shape is the one carrier-drift.js actually reads [90m(0.138ms)[39m[39m
+[32m✔ SEED: a seeded file that is missing on disk still reports missing [90m(4526.2064ms)[39m[39m
+[32m✔ DEBT: the exclusion set is charged for the references it orphans [90m(2378.8443ms)[39m[39m
+[32m✔ DEBT: the pattern is derived from EXCLUDE, so a seventh entry is charged automatically [90m(4609.8015ms)[39m[39m
+[32m✔ RESIDUAL: the private tree's path with the drive TEMPLATED out is caught and rewritten [90m(0.1703ms)[39m[39m
+[32m✔ RESIDUAL: the generated main.rs carries neither half of that sentence's private paths [90m(70.852ms)[39m[39m
+[32m✔ L038 · HOSTNAME: the class catches a real one, and the OLD literal is gone from the fixture [90m(0.8097ms)[39m[39m
+[32m✔ L038 · HOSTNAME: the rewrite keeps the FIELD and replaces only the VALUE [90m(0.319ms)[39m[39m
+[32m✔ L038 · a name on the OUTSIDE of a file: the destination path is scanned [90m(0.1466ms)[39m[39m
+[32m✔ L038 · and the rename and the LINK to it land on the same string [90m(6.8712ms)[39m[39m
+[32m✔ L038 · dedangle RE-POINTS a dated citation instead of destroying it [90m(0.1822ms)[39m[39m
+[32m✔ L038 · THE ANTI-LOOSENING GUARD: the re-pointed classes still catch the old form [90m(0.2883ms)[39m[39m
+[32m✔ L038 · the CUTOFF is a pure function of the commit, and a hand-edit is detectable [90m(166.0211ms)[39m[39m
+[32m✔ L038 · every exo_memory/ entry is in exactly one column [90m(6.5828ms)[39m[39m
+[32m✔ L038 · SEED gains ONE sentence, and the transform refuses to be inert [90m(0.7516ms)[39m[39m
+[32m✔ L038 · the status document matches E's contract byte for byte [90m(736.6748ms)[39m[39m
+[32m✔ L038 · the sync-directory rewrite spares the tool built to detect it [90m(0.097ms)[39m[39m
+[32m✔ L038 · a citation to an inheritance entry that is not in the tree REFUSES [90m(2338.1791ms)[39m[39m
+[32m✔ L038/A · every rewrite in this file EXPANDS its capture groups [90m(0.2004ms)[39m[39m
+[32m✔ L080 · the sweep catches a rewrite that emits a literal $1, and passes a price the build copied verbatim [90m(2.9056ms)[39m[39m
+[32m✔ L038/A · and the produced tree carries no $<digit> that is not regex source [90m(2639.7864ms)[39m[39m
+[32m✔ L038/A · a dirty tree is REFUSED, because the sha it would stamp is not earned [90m(10925.9369ms)[39m[39m
+[32m✔ L038/A · an overridden stamp is legible as one, in both documents [90m(175.8322ms)[39m[39m
+[32m✔ L038 · memory/ ships exactly the six, and a new card goes RED rather than shipping [90m(5.7732ms)[39m[39m
+[32m✔ L038 · ONE MASTER — no card name ships from two directories at once [90m(4.7511ms)[39m[39m
+[32m✔ L038 · a list item that loses its only link loses the ITEM [90m(0.3649ms)[39m[39m
+[32m✔ L038 · the index is FILTERED to what shipped, and cannot dangle [90m(0.1174ms)[39m[39m
+[32m✔ L038 · no [[wiki-link]] in the produced tree points at a card that is not there [90m(2382.0257ms)[39m[39m
+[32m✔ L038 · no transform changes whether a shipped file ends in a newline [90m(2369.0794ms)[39m[39m
+[32m✔ D273: the Jev tool family does not ship (retired, D164): every consonance/tools/jev-* file is EXCLUDED with a reason; the jev-flags hook still ships [90m(9.2316ms)[39m[39m
+[32m✔ D273: consonance/state-manifest.json and the root README.md ship, and the README keeps the About block the app checks [90m(2323.3283ms)[39m[39m
+[32m✔ D273: the output is a FRESH-HISTORY git repository: one commit, a neutral author, a clean tree, no remote, and a push goes nowhere [90m(4328.9681ms)[39m[39m
+[32m✔ D273: generating into a directory that already holds a history is REFUSED before anything is written (fresh history means fresh) [90m(2309.4541ms)[39m[39m
+[32m✔ D273: the FORK hook point sees every text file once with (body, to, kind), never a binary, and the scan reads what it returns [90m(4647.6987ms)[39m[39m
+[32m✔ D273/A: the six composer screens ship SCRUBBED, byte for byte A's acceptance hashes, each the length of its source [90m(2308.9333ms)[39m[39m
+[32m✔ D273/A: a screen is a WHOLE fixture, scrubbed same-length, and what the scrub cannot remove is a leak the scan reports [90m(0.1726ms)[39m[39m
+[32m✔ D273/A: githooks/pre-commit ships, LF, as the shell script commit-gate names [90m(2295.0344ms)[39m[39m
+[32m✔ D273/A: contamination and tj1-k-render do not ship, with their tests, each saying why [90m(18.7636ms)[39m[39m
+[32m✔ D273/A: the declared JS rows (26 of A + 1 Jev) and 12 Rust tests are declared in the OUTPUT, and plain in the SOURCE so the source suite still runs them [90m(2328.4029ms)[39m[39m
+[32m✔ D273/A: a declaration whose anchor is gone is REFUSED, not silently skipped [90m(0.2395ms)[39m[39m
+[32m✔ D273: a markdown LINK whose target is a record path becomes its text and the prose, never a link to prose (the root README carried 13) [90m(0.1947ms)[39m[39m
+[32m✔ D273 lap 3: METHOD.md, INSTRUMENTS.md, dev/SPINE.md and consonance/AUTONOMY.md ship through the scan, and the README links no excluded jev/README.md [90m(2323.3764ms)[39m[39m
+[32m✔ D273 lap 3 (A's catch): the GENERATED corrections-gate.js guards exactly what the source one guards (the muscle_map rule had emptied its regex) [90m(2299.887ms)[39m[39m
+[32m✔ D273 lap 3 (C): consumer-relabel.js and its two tests do not ship, each with C's reason [90m(14.6574ms)[39m[39m
+[32m✔ D273 lap 3: brief/frag-fork.md ships byte for byte (main.rs include_str!s it in a test, and the generated tree did not compile its tests without it) [90m(2315.6397ms)[39m[39m
+[32m✔ D273 lap 3: dev/shell/install-fresh-home.test.js ships beside the install.ps1 it tests (E, lap 2) [90m(9.9063ms)[39m[39m
+[32m✔ D273 lap 3: decoordinate swaps America/Regina for a zone that keeps the CLOCK (UTC-6, no daylight time), so time-keyed fixtures keep their meaning [90m(9.6443ms)[39m[39m
+[32m✔ D273 lap 3: the OS-user rule does not eat a "\n" escape followed by name = (it broke gen-consumer.build.test.js's control crate), and still takes every real path [90m(0.2457ms)[39m[39m
+[32m✔ D273: consonance/GATES.md ships, and the gate refusals' pointer resolves to it in the generated tree [90m(2299.6747ms)[39m[39m
+[32m✔ D273: identity-diff.js and its test do not ship (they need gen-consumer.js and the dev tree, as consumer-relabel does) [90m(12.684ms)[39m[39m
+[32m✔ D273: shippedSets() is exported and is what build() uses, so identity-diff can read it instead of copying (C, item 3) [90m(2330.9892ms)[39m[39m
+[32m✔ D273 lap 4 (A1, A2): github.com/solariz3d/<repo> URLs survive intact, no generated URL holds a space, and the clone instructions are the consumer's [90m(2432.777ms)[39m[39m
+[32m✔ D273 lap 4: the app id com.solariz3d.consonance becomes com.consonance.app everywhere it ships, so stick-waiter registers the id tauri.conf carries [90m(2307.6032ms)[39m[39m
+[32m✔ D273 lap 4 (A4): a link whose TEXT is the record path becomes the prose ONCE, never "(a registration…) (a registration…)" [90m(2437.653ms)[39m[39m
+[32m✔ D273 lap 4 (A13): the USB mode ships, scanned: the stick scripts, launch.ps1 and their tests, finding the repo the way the app does [90m(2310.66ms)[39m[39m
+[32m✔ D273 lap 4 (A14): the docs that name catch-ledger.js say this copy does not carry it; tools/README names resonance/atoms.jsonl as the data folder's [90m(2327.7986ms)[39m[39m
+[32m✔ D273 lap 4 (A15): CONSUMER-STATUS's GATE line says the gate runs in the source repository, which carries the generator this tree lacks [90m(0.2955ms)[39m[39m
+[32m✔ D273 lap 4 (C, the cold read C3/C4): a new user's memory starts blank: the generated memory/ holds only MEMORY.md, with no entries [90m(2318.8306ms)[39m[39m
+[32m✔ D273 lap 5 (C4): the keeper's two record files ship in inheritance/, not record/, and no shipped text points at their old place [90m(2448.0933ms)[39m[39m
+[32m✔ D273 lap 5 (A2): CONSUMER-STATUS.md ships only MEASURED (parity, identity-diff, cold read), for this commit; unmeasured it does not ship [90m(4822.0921ms)[39m[39m
+[32m✔ D273 lap 5 (A3): a record link and a commit sha that are on the PUBLIC lighthouse main become links there; anything not public stays as it was [90m(2384.89ms)[39m[39m
+[32m✔ D273 lap 5 (A7): the dead targets resolve or become prose: COMMITTEE's memory/ note, SPINE's dev/PLAN.md, dev/shell/README's dev/dream/, the card's Third Place entry [90m(2302.3157ms)[39m[39m
+[32m✔ D273 lap 5 (B7): hooks/jev-flags.js and its test do not ship (install.ps1 no longer registers it; Jev retired) [90m(9.3512ms)[39m[39m
+[32m✔ D273 lap 5 (A9): CUTOFF.md calls the source record PUBLIC (the keeper, 2026-10-08), never private [90m(0.1221ms)[39m[39m
+[32m✔ D273 lap 5 (E): both launch files ship, launch.vbs beside launch.ps1, scanned, and launch.vbs finds launch.ps1 beside itself (no machine path) [90m(2309.2397ms)[39m[39m
+[32m✔ D273 lap 5b: dev/dream/ ships as system (librarian ruling): its four files, scanned with no leak, and the runner sets the variable dream-gate checks [90m(2294.7636ms)[39m[39m
+[32m✔ D273 lap 6 (A3): the PreCompact hook finds its script: exo_memory/loop/checkpoint.py ships (the scan passes it), so the registered hook is not silently dead [90m(2299.0059ms)[39m[39m
+[32m✔ D273 lap 6 (A4): what the docs say about jev-flags.js is true in a generated copy: not "in the repo", and the README counts the hooks by a command, not a fixed number [90m(2301.5955ms)[39m[39m
+[32m✔ D273 lap 6 (A5): the unshipped names the cold read listed are linked to the public record or say where they live [90m(2307.0421ms)[39m[39m
+[32m✔ D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper's choice) [90m(2295.1555ms)[39m[39m
+[32m✔ D273 lap 6 (LICENSE): the exemption is the ONE registered copyright line; any other identity in a verbatim legal file is still a leak [90m(0.2668ms)[39m[39m
+[32m✔ D273 lap 7: the NSIS installer images ship byte for byte, SCANNED (kind image), and the build is not refused [90m(2285.5633ms)[39m[39m
+[32m✔ D273 lap 7 GUARD: every path the GENERATED tauri.conf.json references (frontendDist, resources, icons, nsis images, any other path-valued field) exists in the generated tree [90m(4605.0841ms)[39m[39m
+[32m✔ D273 lap 7 (CRLF): under a global core.autocrlf=true the generated repo's HEAD carries every screen fixture byte for byte [90m(4314.2477ms)[39m[39m
+[32m✔ D273 lap 7 (CRLF) GUARD: verifyCommitted reports a byte-exact file whose HEAD blob differs, as a commit under autocrlf=true makes it [90m(118.7081ms)[39m[39m
+[32m✔ D273 lap 7 (CRLF): the consumer ships its own .gitattributes: eol pinned, the binary list, *.bin and screens/** binary, and none of our two-machine merge rules [90m(2276.7757ms)[39m[39m
+[32m✔ D454: the workshop tools added since 0.1.1 are withheld with a reason, janitor-task.ps1 is declared unreachable, and the product files added beside them ship [90m(5.9691ms)[39m[39m
+[32m✔ D454 1C.1: the bare owner/repo form of the project's own repos (solariz3d/consonance, solariz3d/lighthouse) survives; every ROLE or PROVENANCE use of the handle is still neutralised [90m(2.4682ms)[39m[39m
+[32m✔ D454: the t180 product research (exo_memory/research/t180_*) is withheld; the rest of research/ ships [90m(6.1436ms)[39m[39m
+[32m✔ D679: the track builder's research that is not named t180_ (clean_ui_design_sources, E's L246) is withheld [90m(5.231ms)[39m[39m
+[32m✔ D679: the game's research of 11-13 and 11-15 is withheld (the game is a product build) [90m(5.2888ms)[39m[39m
+[32m✔ D454: the claim check ships with its unit splitter at the path the hook reads in a repository (exo_memory/loop/claimrec/units.js), so the gate a stranger turns on is not inert [90m(5.8088ms)[39m[39m
+[32m✔ D454: the four product-test cases that drive gen-consumer.js itself are DECLARED workshop, one by one, and the rest of their files stays live [90m(0.925ms)[39m[39m
+[32m✔ D454 PRIVATE: with PRIV_PATTERN set, a line or a destination path matching it is a leak, and no report carries the matched text [90m(0.4294ms)[39m[39m
+[32m✔ D454 PRIVATE: a run that requires the guard refuses with PRIV_PATTERN unset, dry or real, before it writes anything [90m(6721.5482ms)[39m[39m
+[32m✔ D454 PRIVATE: the command line requires the guard: gen-consumer.js --dry with PRIV_PATTERN unset exits non-zero, naming PRIV_PATTERN [90m(9864.8912ms)[39m[39m
+[32m✔ D454 (E §7): the consumer ships its own .gitignore keeping the build output out of git, and it ignores no shipped file [90m(2386.246ms)[39m[39m
+[32m✔ (a) an old room temp folder is deleted, a young one kept, a stranger's and a not-quite-shaped name left alone [90m(14.7319ms)[39m[39m
+[32m✔ (a) a folder whose top is old but which holds a fresh file is kept (age is the NEWEST thing inside) [90m(4.9569ms)[39m[39m
+[32m✔ (a) a folder with a link inside is kept and named, and the link's target survives [90m(6.0564ms)[39m[39m
+[32m✔ (b) an old task output is MOVED to the archive, a young one and a cited one stay where they are [90m(10.9224ms)[39m[39m
+[32m✔ (b) with no archive drive nothing is moved or deleted [90m(4.8987ms)[39m[39m
+[32m✔ (c) an idle cargo target in a scratchpad is deleted; a young one, and a target-named folder without cargo's tag, are kept [90m(11.6168ms)[39m[39m
+[32m✔ (d) a merged, idle worktree's target is deleted; an unmerged one's, a young one's and a locked one's are kept [90m(2294.4179ms)[39m[39m
+[32m✔ (d) a lock that records no tree keeps every worktree target; a main checkout's target is never a candidate [90m(1357.6965ms)[39m[39m
+[32m✔ a dry run changes nothing: every candidate of every class is still there, byte for byte [90m(52.8771ms)[39m[39m
+[32m✔ the last line of defence: a drive root, D:, the keeper's folders and anything outside its class root are refused at the act [90m(0.4531ms)[39m[39m
+[32m✔ the prefixes are read from this repository's own source: mkdtemp literals and the Rust format! heads [90m(221.0586ms)[39m[39m
+[32m✔ (d) a worktree used in git within 24 h keeps its target even when the target itself is old [90m(489.2584ms)[39m[39m
+[32m✔ the act re-checks: a folder that turned young between the plan and --apply is skipped, not deleted [90m(4.0306ms)[39m[39m
+[32m✔ the act refuses a forged entry outside its class root: recorded as an error, and the folder is still there [90m(3.2127ms)[39m[39m
+[32m✔ D287-e2 config: a root is the env override, else the ~/.consonance.json key, else nothing (a blank value is nothing) [90m(0.1401ms)[39m[39m
+[32m✔ D287-e2 config: with no archive configured (b) moves nothing; with no worktrees folder (d) is not run; each is SAID, naming its key [90m(496.942ms)[39m[39m
+[32m✔ (b)(c) only the room's Claude projects: another project's old log and idle target are not a class at all [90m(5.1721ms)[39m[39m
+[32m✔ (e) a clean worktree whose every patch is in main, idle over 24 h, is removed with git, logged, and its branch kept [90m(1461.5787ms)[39m[39m
+[32m✔ (e) kept, each with its reason and still on disk: dirty, untracked, unlanded, locked, link-holding, young, and a live pane's [90m(2779.4554ms)[39m[39m
+[32m✔ (e) a live pane's own working directory is never a candidate [90m(596.513ms)[39m[39m
+[32m✔ (e) the act re-checks: a worktree that turned dirty after the plan is kept, never forced [90m(1565.1623ms)[39m[39m
+[32m✔ (e) a worktree outside worktrees_dir is reported as a stray and never removed [90m(527.0251ms)[39m[39m
+[32m✔ (e) a main checkout under the folder, and any worktree while a lock records no tree, are kept [90m(838.3918ms)[39m[39m
+[32m✔ (e) git's own refusal is the last line: facts that say clean cannot remove a worktree with an untracked file (no --force) [90m(737.0077ms)[39m[39m
+[32m✔ (e) a landed clean worktree in the SECOND listed folder is removed; one in an unlisted folder is only reported [90m(1400.4992ms)[39m[39m
+[32m✔ (e) a drive root in the list is refused and said: nothing under it is read, the rest of the list still runs [90m(429.6721ms)[39m[39m
+[32m✔ (e) worktrees_dirs config: the env override (path-list), else the ~/.consonance.json array, else [worktrees_dir] [90m(0.2766ms)[39m[39m
+[32m✔ a hold keeps an (a) temp folder, a (b) log in a held session and a (c) cargo target in a held scratchpad: kept as "a hold", reason listed, nothing removed [90m(17.4182ms)[39m[39m
+[32m✔ a hold keeps a (d) worktree target and an (e) worktree that every other rule would remove [90m(1040.7851ms)[39m[39m
+[32m✔ a held folder NESTED deep inside a candidate keeps the whole candidate; an invalid LAP.json inside keeps it too [90m(9.7034ms)[39m[39m
+[32m✔ the act re-checks the hold: a folder held AFTER the plan is skipped at --apply, said in skipped and ledgered, and still on disk [90m(5.5185ms)[39m[39m
+[32m✔ a dry run says what is held and writes nothing, not even the ledger [90m(4.683ms)[39m[39m
+[32m✔ (f) a store blob no lap links and no seal names is removed at --apply with a ledger line by path; a linked blob is kept; a dry run removes nothing [90m(20.2206ms)[39m[39m
+[32m✔ (f) a blob named by a seal younger than N days is kept, one named only by an older seal is removed; N is store_days, 30 when unset [90m(23.2564ms)[39m[39m
+[32m✔ (f) a lap sealed by scratch.js keeps its store blob while the seal is young, and frees it once the seal is older than N days [90m(26.1252ms)[39m[39m
+[32m✔ (f) is not run, and says why: no archive, no archive folder, a seal that does not read, the heavy-run hold, no ledger folder, a bad store_days [90m(79.7185ms)[39m[39m
+[32m✔ (f) a blob whose last link went less than a day ago is kept as young; files in the store that are not blobs are never candidates [90m(13.5811ms)[39m[39m
+[32m✔ (f) the act re-checks: a blob linked again after the plan is skipped and still there; a hold on the store keeps every blob [90m(14.5019ms)[39m[39m
+[32m✔ (g) an open lap with no write for three days is listed by owner and never removed; a young lap and a folder with no LAP.json are not listed [90m(10.5214ms)[39m[39m
+[32m✔ (g) a folder of a seat's letter with no LAP.json and no write for three days is listed by owner with its size, never removed (librarian 03:50Z) [90m(12.1348ms)[39m[39m
+[32m✔ (g) more than eight folders of one owner: eight named, the rest counted, so the report stays short [90m(11.1792ms)[39m[39m
+[32m✔ the counts: worktrees per repo, unregistered app-* entries, fake roots, our long-running processes, and a proxy count it has read [90m(421.155ms)[39m[39m
+[32m✔ a proxy read of 0 is printed as UNCALIBRATED, never as 0, when no control proxy raised the count [90m(482.6766ms)[39m[39m
+[32m✔ a proxy read of 0 from an enumerator that cannot see the taskbar says it is blind [90m(415.2175ms)[39m[39m
+[32m✔ a proxy read of 0 counts once a control proxy was seen to raise the count and leave again [90m(423.6374ms)[39m[39m
+[32m✔ with no repos and no strays folder given, it counts its own repository and says the stray scan was not run, naming nothing of the original machine [90m(50.5718ms)[39m[39m
+[32m✔ the leftovers key of ~/.consonance.json supplies the repos, the names-only repos and the strays, and what is passed in wins over it [90m(464.6163ms)[39m[39m
+[32m✔ a leftovers key of the wrong shape is refused by name, and an unreadable config falls back to the neutral default [90m(5.5983ms)[39m[39m
+[32m✔ a process counts as ours when it runs in a given repo, one of its registered worktrees, the strays folder or the scratch root, and not in a folder it was not given [90m(394.8482ms)[39m[39m
+[32m✔ a names-only repo is counted from the names in its worktrees folder, and none of its worktree entries is opened [90m(404.3536ms)[39m[39m
+[32m✔ a repo given as one of its own linked worktrees (.git is a file there) counts the main repository's registered worktrees [90m(396.1049ms)[39m[39m
+[32m✔ a PowerShell JSON line with a raw control character inside a string still parses, and the character is kept [90m(0.2897ms)[39m[39m
+[32m✔ the CLI refuses a flag it does not know and --strays without --prefix, and says why [90m(74.6052ms)[39m[39m
+[32m✔ orphan browsers: a headless browser root whose parent is gone is listed by profile prefix; its renderers, a root with a live parent, a windowed Chrome and a pseudo-console are not [90m(46.0785ms)[39m[39m
+[32m✔ orphan browsers: none is printed as 0, and the report says it is read-only [90m(43.5047ms)[39m[39m
+[32m✔ --reap-browsers ends only t180 orphans, each still the same process when it is ended, and says what it ended [90m(0.245ms)[39m[39m
+[32m✔ --reap-browsers leaves a pid that is no longer the same process (gone, or started again since the survey) and a kill that fails is said [90m(0.1724ms)[39m[39m
+[32m✔ the CLI is read-only without --reap-browsers: a survey ends nothing [90m(45.6094ms)[39m[39m
+[32m✔ a held app-* folder is listed as held with its reason, not as a stray; a hold nested inside one holds it too [90m(405.586ms)[39m[39m
+[32m✔ an orphan of ours (its parent gone, or its parent pid now a younger process) is listed from 15 min; a parented one still waits for --min-age [90m(0.2666ms)[39m[39m
+[32m✔ the Settings tab has the checkbox with its label [90m(0.7028ms)[39m[39m
+[32m✔ its note says it is off by default, what on and off mean, and that it needs the API key [90m(0.1007ms)[39m[39m
+[32m✔ the checkbox sits right after the ambient location field [90m(0.6057ms)[39m[39m
+[32m✔ load(): a JSON true ticks the box [90m(0.6325ms)[39m[39m
+[32m✔ load(): absent, false, a string, a number or null leave the box unticked [90m(1.7185ms)[39m[39m
+[32m✔ persist(): the box is written back as a boolean (ticked true, unticked false) [90m(0.7106ms)[39m[39m
+[32m✔ persist(): the setting is written before save_config, inside persist() [90m(0.078ms)[39m[39m
+ui/stick
+  ok   a launch that did not hold the seats opens nothing and reads nothing
+  ok   a live applier offers only Close, and starts no rehearsal
+  ok   the window shows BOTH first timestamps per seat, and 'unknown' where one is not recorded
+  ok   an OTHER_CONVERSATION seat offers take and keep with the rule's default and its reason
+  ok   a quiet rehearsal releases the seats on its own and closes
+  ok   a seat name from the stick is escaped, not rendered
+  ok   the stick being behind this machine is said before the seats wake
+  ok   D-4: a DIVERGED row preselects neither choice, and Carry waits until the keeper chooses
+  ok   D-6: choosing on the DIVERGED row makes Carry available, re-checked on change and not only at render
+  ok   D-5: TAKE is routed by verdict — a fork as take_stick, another conversation as retire_far
+  ok   D-1: a seat whose ledger still needs healing (ALREADY_APPLIED) makes Carry available
+  ok   D-1: APPLIED_AND_GREW makes Carry available too
+  ok   §2.5: a DIVERGED row shows both byte counts and both machines
+  ok   §2.6: KEEP on a DIVERGED row is recorded as a keep for this carry when the keeper continues
+  ok   D067: a refused transfer shows its WHY — the pid and the command — inside the last-transfer section
+  ok   D067: the OUTCOME is shown, so APP_RUNNING is told apart from a crash that shares no exit code
+  ok   D067: WHY is ESCAPED — a result file cannot put markup on the keeper's screen
+  ok   D067: an OLDER result with no why and no outcome renders neither — no empty line, no "null", no "undefined"
+  ok   a transfer that could not start leaves the window open with the reason, and restores nothing
+
+19 passed, 0 failed
+[32m✔ consonance\ui\stick.test.js [90m(48.0405ms)[39m[39m
+[34mℹ tests 390[39m
+[34mℹ suites 0[39m
+[34mℹ pass 390[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 159768.5337[39m
