@@ -281,3 +281,24 @@ How L392's rows b and c land on the blockout (this map :263-265):
 - **L392-b (no late compile)** does not apply in stage 1: no loader, nothing enters the hub. It is a stage 2 row, said plainly.
 - **L392-c (cameras see the car)** applies now, to B's blockout stills: each idleshots.js pose with the 5.60 × 2.36 × 1.27 m stand-in box in frame, beside E's hub stills of the same pose (E landed them GREEN: e-l393-hubstills-lh/exo_memory/handback/p-l393-hubstills-E_2026-12-21.md:3, 12 poses within 76 µm of B's world_frame.json; the ground pose disagrees by 15.4 m in height, a finding for B).
 Absent: no ray-grid check (C :98) is run; the car's own raycastTrack spacing against the smallest crack is inferred, not measured. Not needed if seam-a holds.
+
+## 02:5x L, his: "take method from the track builder for building smooth surfaces to drive on"
+New to this map: no row here named the builder's own geometry. A's test piece ramp was modelled by hand in bpy (`C:/consonance-scratch/a-l393-testpiece/blender/testpiece/build_testpiece.py`; it imports only argparse, math, sys, bpy).
+**What the builder does (read 02:5x L at a-l393-testpiece 111c3a8, which is b7b840924 plus A's files):**
+- `src/geom/path.js:8-12`: each segment is a clothoid in yaw and pitch, with the curvature ramped linearly along s. The comment says "smooth joins come by construction". A grade change is a pitch-curvature ramp, which is Must 10's half-grade transition as the curve's own shape.
+- `src/geom/profile.js:1-11`: the cross-section is one 2D curve (road, kerb and walls) swept along the path.
+- `src/geom/mesh.js:20-23`: neighbouring pieces end and start on the **same station row**. Where two cross-sections differ, a seam mesh zips the end row to the start row. So a crack between drivable pieces cannot be built.
+- `mesh.js:25-30`: an adaptive step along the road (chord error 0.02 m, normal turn ≤ 1° between stations, ≤ 4 m). It is sized from measured AC tracks, per its own comment (FINDINGS.md:23-24, which this checkout lacks).
+- `mesh.js:35-37`: width and wall changes ramp over 20 m with smoothstep. `src/core/smoothramps.js`: C2 quintic for bank, cup and edge ramps.
+- The export is the same path A's piece used: `flattenForAc` → `writeKn5` → `writeTrackFiles` (handback/p-l393-testpiece-A_2026-12-21.md:26-28). Road cells are named `1ROAD…`.
+**Where his idea and the record agree:** the 01:39 split is "i make the track myself in the track builder, you just make the world and the hub". This keeps every driven surface in one geometry engine, so the hub's ramps and the track he draws meet in Must 12's frame and drive the same way.
+**The shape, changed:**
+- Every surface a wheel touches (helix, ramps, deck drive lanes, pit merge) is a builder document, run through buildPath/buildMesh in node. No Blender.
+- Blender builds everything no wheel touches: structure, columns, walls, slab undersides, props, materials. It imports the drive mesh read-only as its reference and builds around it.
+- C's seam gate (02:4x) moves to the join between the drive mesh and Blender's walls and edges. Seam-a still runs on the combined exported file.
+**Run first (a check that can fail):** rebuild A's test piece (12% ramp; quarter helix, 6.9 m lane, 5.5 m inside radius, half-grade transitions) as a builder document through buildPath/buildMesh. Export it the same way and run A's own 36 rows (`test/blender_testpiece_geometry.test.js`) on it. Green means the method is proven on the same rule A's Blender piece passed. A stays as the second instrument.
+**Falsifiers:**
+- buildMesh reports folds (margin ≤ 0, mesh.js:31) on the 5.5 m inside radius at 6.9 m.
+- The 12% grade can't be laid within Must 10.
+- A parkade deck can't be made as a profile. The builder's model is a ribbon along a centre line, and a deck is an area. Lean, unweighed: decks are one flat mesh each, welded to the builder rows at the ramp mouths, and seam-a checks the weld.
+- The curve model's limit (`mesh.js:16-19`: turns are about world up) is harmless for a helix. Said for completeness.
