@@ -45,12 +45,26 @@
  *
  * THE NUMBERS BELOW THAT ARE THE KEEPER'S (each a proposal until his word): CHUNK_EST_TOKENS, MAX_CHUNKS, MAX_QUOTED_LINES,
  * MAX_TOKENS. EFFORT is his word already (high).
+ *
+ * THE API-CREDIT SWITCH is read FIRST, before any argument check and before the key's variable is touched
+ * (credit-switch.js: only `"api_credit_helpers": true` in ~/.consonance.json is on). Off: the reader prints
+ * "haiku-reader off: the API-credit switch is off in Settings; no call was made (<why>)", exits 2, and has made no call and
+ * read no key. `credit` is the seam the tests stub; a switch that throws or answers anything but { on: true } is off.
+ *
+ * THE SHARED CALLER, `ask({ job, system, prompt, schema })`, is the one way any Consonance job calls Haiku. It reads the
+ * switch first, then the key, and returns { ok: true, text, json, cost } or { ok: false, kind, text } with kind one of
+ * `off` (switch off), `no-key` (switch on, no key: the job falls back to what it did before and the text says so once),
+ * `refused` (a guard, before any call) or `error` (the call or its answer failed). It never throws for those. Model, effort
+ * and max_tokens are this file's (EFFORT is the keeper's word for every Haiku job, so a job cannot pick another). A prompt over the
+ * 100K line by estimate is refused, never split: splitting is the job's (the reader does). Every call writes one ledger row
+ * carrying `job` and `effort`; the reader's own rows say `job: "read"`. A row never carries the prompt.
  */
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const { findSecrets } = require('./jev-ask.js');
+const { creditSwitch } = require('./credit-switch.js');
 
 const API_URL = 'https://api.anthropic.com/v1/messages';
 const API_VERSION = '2026-10-21';
@@ -200,13 +214,18 @@ function scrub(msg, key) {
   return m.replace(/sk-ant-[A-Za-z0-9_-]{8,}/g, '<redacted key-shaped token>');
 }
 
-/** The ranges one response names, checked against [a, b]. Throws a CallError naming what was wrong; never repairs. */
-function checkAnswer(body, [a, b]) {
+/** The text of a finished answer. Throws a CallError for no content, a cut-off, a refusal or any other stop. */
+function answerText(body) {
   if (!body || !Array.isArray(body.content)) throw new CallError('the response carries no content array');
   if (body.stop_reason === 'max_tokens') throw new CallError(`the answer was cut off at max_tokens (${MAX_TOKENS})`);
   if (body.stop_reason === 'refusal') throw new CallError('the model refused this request (stop_reason refusal)');
   if (body.stop_reason !== 'end_turn') throw new CallError(`unexpected stop_reason ${JSON.stringify(body.stop_reason)}`);
-  const text = body.content.filter((c) => c && c.type === 'text').map((c) => c.text).join('').trim();
+  return body.content.filter((c) => c && c.type === 'text').map((c) => c.text).join('').trim();
+}
+
+/** The ranges one response names, checked against [a, b]. Throws a CallError naming what was wrong; never repairs. */
+function checkAnswer(body, [a, b]) {
+  const text = answerText(body);
   let parsed;
   try { parsed = JSON.parse(text); } catch (_) {
     throw new CallError(`the answer is not JSON (it began ${JSON.stringify(text.slice(0, 60))})`);
@@ -237,8 +256,101 @@ function appendRow(ledger, row) {
   fs.appendFileSync(ledger, JSON.stringify(row) + '\n');
 }
 
+const OFF_TEXT = 'off: the API-credit switch is off in Settings; no call was made';
+
+/** The switch, failing closed: anything but { on: true } from `credit`, or a throw, is off with a reason. */
+function readSwitch(credit) {
+  let s;
+  try { s = credit(); } catch (_) { return { on: false, why: 'the switch could not be read' }; }
+  if (s && s.on === true) return { on: true, why: String(s.why || '') };
+  return { on: false, why: s && typeof s.why === 'string' && s.why ? s.why : 'the switch did not answer on' };
+}
+
+/** The ledger: --ledger, else <data dir>/experiments/haiku-reader/usage.jsonl; null when there is neither. */
+function ledgerOf(ledger, env) {
+  if (ledger) return ledger;
+  const d = dataDir(env);
+  return d ? path.join(d, 'experiments', 'haiku-reader', 'usage.jsonl') : null;
+}
+
+/** One Messages API call and its ledger row (job and effort on every row). Resolves to { body, cost }; throws a CallError for
+ *  a network failure, a non-2xx answer or a body that is not JSON, after the row is written. */
+async function callOnce({ job, key, ledgerPath, request, row, fetchImpl }) {
+  const base = { ...row, job, effort: request.output_config && request.output_config.effort };
+  let res;
+  try {
+    res = await fetchImpl(API_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': API_VERSION },
+      body: JSON.stringify(request),
+      signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
+    });
+  } catch (e) {
+    appendRow(ledgerPath, { ...base, status: 'network', input: 0, output: 0, usd: 0 });
+    throw new CallError(`the call did not complete (${scrub(e && e.message, key)})`);
+  }
+  const raw = await res.text();
+  let body = null;
+  try { body = JSON.parse(raw); } catch (_) { /* named below */ }
+  const cost = body && body.usage ? price(body.usage) : { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, prompt: 0, tier: null, usd: 0 };
+  appendRow(ledgerPath, { ...base, status: res.status, ...cost, price_source: PRICE_SOURCE });
+  if (!res.ok) {
+    const detail = body && body.error ? `${body.error.type}: ${body.error.message}` : raw.slice(0, 200);
+    const retry = res.status === 429 && res.headers.get('retry-after') ? ` (retry-after ${res.headers.get('retry-after')} s)` : '';
+    throw new CallError(`the API answered HTTP ${res.status}${retry}: ${scrub(detail, key)}`);
+  }
+  if (!body) throw new CallError('the API answered 2xx with a body that is not JSON');
+  return { body, cost };
+}
+
+const JOB_NAME = /^[a-z][a-z0-9-]{0,39}$/;
+
+/** THE SHARED CALLER: one Haiku call for a named job. Resolves to { ok: true, text, json, cost } or { ok: false, kind, text }
+ *  (kind: off | no-key | refused | error); never throws for those. With `schema`, the answer must be JSON and `json` holds it. */
+async function ask({ job, system, prompt, schema, ledger, env = process.env, fetchImpl = globalThis.fetch, credit = creditSwitch, now = () => new Date() } = {}) {
+  const sw = readSwitch(credit);
+  if (!sw.on) return { ok: false, kind: 'off', text: `${OFF_TEXT} (${sw.why})` };
+  const key = env[KEY_VAR];
+  try {
+    if (typeof job !== 'string' || !JOB_NAME.test(job)) throw new Refusal(`the job name ${JSON.stringify(job)} is not lower-case letters, digits and dashes (1-40)`);
+    if (!key || !key.trim()) {
+      return { ok: false, kind: 'no-key', text: `fallback: the API-credit switch is on but ${KEY_VAR} is not set in this process's environment; no call was made, so the ${job} job does what it did before the switch` };
+    }
+    if (typeof prompt !== 'string' || !prompt.trim()) throw new Refusal('no prompt given');
+    if (system != null && typeof system !== 'string') throw new Refusal('system must be a string when given');
+    const est = Math.ceil(((system || '').length + prompt.length) / CHARS_PER_TOKEN_EST);
+    if (est > TIER_THRESHOLD) throw new Refusal(`the prompt is about ${est} tokens by estimate, over the ${TIER_THRESHOLD} line; the job splits it, this caller does not`);
+    const hits = findSecrets(`${system || ''}\n${prompt}`, {}, key);
+    if (hits.length) throw new Refusal(`the prompt carries a credential's shape (${[...new Set(hits.map((h) => h.pattern))].join(', ')}); nothing was sent`);
+    const ledgerPath = ledgerOf(ledger, env);
+    if (!ledgerPath) throw new Refusal('no usage ledger: pass ledger, or set CONSONANCE_DATA or data_dir in ~/.consonance.json; no call was made');
+    if (typeof fetchImpl !== 'function') throw new Refusal('no fetch available — Node 18+ has it built in');
+
+    const request = {
+      model: MODEL,
+      max_tokens: MAX_TOKENS,
+      ...(system ? { system } : {}),
+      output_config: { effort: EFFORT, ...(schema ? { format: { type: 'json_schema', schema } } : {}) },
+      messages: [{ role: 'user', content: prompt }],
+    };
+    const { body, cost } = await callOnce({ job, key, ledgerPath, request, row: { ts: now().toISOString(), model: MODEL }, fetchImpl });
+    const text = answerText(body);
+    let json;
+    if (schema) {
+      try { json = JSON.parse(text); } catch (_) { throw new CallError(`the answer is not JSON (it began ${JSON.stringify(text.slice(0, 60))})`); }
+    }
+    return { ok: true, text, json, cost };
+  } catch (e) {
+    if (e instanceof Refusal) return { ok: false, kind: 'refused', text: `refused: ${scrub(e.message, key)}` };
+    if (e instanceof CallError) return { ok: false, kind: 'error', text: `error: ${scrub(e.message, key)}` };
+    throw e;
+  }
+}
+
 /** One read. Resolves to { text, exitCode }; never throws for a refusal or a call failure. */
-async function read({ path: given, question, root = process.cwd(), ledger, env = process.env, fetchImpl = globalThis.fetch, now = () => new Date() }) {
+async function read({ path: given, question, root = process.cwd(), ledger, env = process.env, fetchImpl = globalThis.fetch, credit = creditSwitch, now = () => new Date() }) {
+  const sw = readSwitch(credit);
+  if (!sw.on) return { text: `haiku-reader ${OFF_TEXT} (${sw.why})`, exitCode: 2 };
   const key = env[KEY_VAR];
   try {
     if (typeof question !== 'string' || !question.trim()) throw new Refusal('no question given — usage: --path <file> --question <text>');
@@ -251,7 +363,7 @@ async function read({ path: given, question, root = process.cwd(), ledger, env =
     const hits = findSecrets(f.text + '\n' + question, {}, key);
     if (hits.length) throw new Refusal(`the file or question carries a credential's shape (${[...new Set(hits.map((h) => h.pattern))].join(', ')}); nothing was sent`);
     if (!key || !key.trim()) throw new Refusal(`${KEY_VAR} is not set in this process's environment; no call was made`);
-    const ledgerPath = ledger || (dataDir(env) ? path.join(dataDir(env), 'experiments', 'haiku-reader', 'usage.jsonl') : null);
+    const ledgerPath = ledgerOf(ledger, env);
     if (!ledgerPath) throw new Refusal('no usage ledger: pass --ledger <file>, or set CONSONANCE_DATA or data_dir in ~/.consonance.json; no call was made');
     if (typeof fetchImpl !== 'function') throw new Refusal('no fetch available — Node 18+ has it built in');
 
@@ -260,29 +372,7 @@ async function read({ path: given, question, root = process.cwd(), ledger, env =
     for (let i = 0; i < chunks.length; i++) {
       const span = chunks[i];
       const row = { ts: now().toISOString(), model: MODEL, path: f.rel, question_sha: qsha, chunk: `${i + 1}/${chunks.length}`, lines: `${span[0]}-${span[1]}` };
-      let res;
-      try {
-        res = await fetchImpl(API_URL, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': API_VERSION },
-          body: JSON.stringify(buildRequest(f.rel, f.lines, span, question, f.lines.length)),
-          signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
-        });
-      } catch (e) {
-        appendRow(ledgerPath, { ...row, status: 'network', input: 0, output: 0, usd: 0 });
-        throw new CallError(`the call did not complete (${scrub(e && e.message, key)})`);
-      }
-      const raw = await res.text();
-      let body = null;
-      try { body = JSON.parse(raw); } catch (_) { /* named below */ }
-      const cost = body && body.usage ? price(body.usage) : { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, prompt: 0, tier: null, usd: 0 };
-      appendRow(ledgerPath, { ...row, status: res.status, ...cost, price_source: PRICE_SOURCE });
-      if (!res.ok) {
-        const detail = body && body.error ? `${body.error.type}: ${body.error.message}` : raw.slice(0, 200);
-        const retry = res.status === 429 && res.headers.get('retry-after') ? ` (retry-after ${res.headers.get('retry-after')} s)` : '';
-        throw new CallError(`the API answered HTTP ${res.status}${retry}: ${scrub(detail, key)}`);
-      }
-      if (!body) throw new CallError('the API answered 2xx with a body that is not JSON');
+      const { body, cost } = await callOnce({ job: 'read', key, ledgerPath, request: buildRequest(f.rel, f.lines, span, question, f.lines.length), row, fetchImpl });
       all.push(...checkAnswer(body, span));
       costs.push(cost);
     }
@@ -323,7 +413,7 @@ async function main() {
   return r.exitCode;
 }
 
-module.exports = { read, pointsIntoPrivate, chunk, buildRequest, checkAnswer, merge, price, parseArgs,
-  MODEL, KEY_VAR, PRICES, TIER_THRESHOLD, CHUNK_EST_TOKENS, MAX_CHUNKS, MAX_QUOTED_LINES };
+module.exports = { read, ask, pointsIntoPrivate, chunk, buildRequest, checkAnswer, merge, price, parseArgs,
+  MODEL, KEY_VAR, EFFORT, PRICES, TIER_THRESHOLD, CHUNK_EST_TOKENS, MAX_CHUNKS, MAX_QUOTED_LINES };
 
 if (require.main === module) main().then((code) => { process.exitCode = code; });
