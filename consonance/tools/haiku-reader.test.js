@@ -11,7 +11,7 @@ const R = require('./haiku-reader.js');
 const FIX = path.join(__dirname, 'fixtures', 'haiku-reader');
 const KEY = 'test-key-0123456789abcdef';
 const ENV = { [R.KEY_VAR]: KEY };
-const ON = () => ({ on: true, why: 'test: on' }); // L397: the reader obeys the API-credit switch; every test below runs it on
+const ON = () => ({ on: true, why: 'test: on' }); // the reader obeys the API-credit switch; every test below runs it on
 
 function tmp() { return fs.mkdtempSync(path.join(os.tmpdir(), 'haiku-reader-')); }
 function answer(ranges, extra = {}) {
@@ -229,7 +229,7 @@ test('an empty question is refused', async () => {
   assert.strictEqual(r.exitCode, 2);
 });
 
-// ---- L397: the API-credit switch, and the shared caller `ask` ----
+// ---- the API-credit switch, and the shared caller `ask` ----
 const OFF = () => ({ on: false, why: 'api_credit_helpers is absent from ~/.consonance.json' });
 /** An env that counts every touch of the key's variable (get, has, descriptor). */
 function countingEnv(base) {

@@ -46,16 +46,16 @@
  * THE NUMBERS BELOW THAT ARE THE KEEPER'S (each a proposal until his word): CHUNK_EST_TOKENS, MAX_CHUNKS, MAX_QUOTED_LINES,
  * MAX_TOKENS. EFFORT is his word already (high).
  *
- * THE API-CREDIT SWITCH (L397) is read FIRST, before any argument check and before the key's variable is touched
+ * THE API-CREDIT SWITCH is read FIRST, before any argument check and before the key's variable is touched
  * (credit-switch.js: only `"api_credit_helpers": true` in ~/.consonance.json is on). Off: the reader prints
  * "haiku-reader off: the API-credit switch is off in Settings; no call was made (<why>)", exits 2, and has made no call and
  * read no key. `credit` is the seam the tests stub; a switch that throws or answers anything but { on: true } is off.
  *
- * THE SHARED CALLER (L397), `ask({ job, system, prompt, schema })`, is the one way any Consonance job calls Haiku. It reads the
+ * THE SHARED CALLER, `ask({ job, system, prompt, schema })`, is the one way any Consonance job calls Haiku. It reads the
  * switch first, then the key, and returns { ok: true, text, json, cost } or { ok: false, kind, text } with kind one of
  * `off` (switch off), `no-key` (switch on, no key: the job falls back to what it did before and the text says so once),
  * `refused` (a guard, before any call) or `error` (the call or its answer failed). It never throws for those. Model, effort
- * and max_tokens are this file's (EFFORT is his word for every Haiku job, so a job cannot pick another). A prompt over the
+ * and max_tokens are this file's (EFFORT is the keeper's word for every Haiku job, so a job cannot pick another). A prompt over the
  * 100K line by estimate is refused, never split: splitting is the job's (the reader does). Every call writes one ledger row
  * carrying `job` and `effort`; the reader's own rows say `job: "read"`. A row never carries the prompt.
  */

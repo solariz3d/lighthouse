@@ -1,5 +1,5 @@
 'use strict';
-/* credit-switch.js — the API-credit switch, read from the tools' side (L397 piece 2).
+/* credit-switch.js — the API-credit switch, read from the tools' side.
  *
  *   const { creditSwitch } = require('./credit-switch.js');
  *   const { on, why } = creditSwitch();
