@@ -1,0 +1,24 @@
+{
+  "lap": "L397",
+  "base": { "C:/Consonance/lighthouse": "b4b48ed503e42308a64cfcea31be4990a05e9380" },
+  "nodes": [
+    { "id": "switch", "pane": "O", "packet": "exo_memory/loop/packet_l397_switch_2026-12-21.md", "handback": "exo_memory/handback/p-l397-switch-O_2026-12-21.md",
+      "allow": ["consonance/ui/index.html", "consonance/ui/app.js", "consonance/ui/credit-switch-wiring.test.js", "consonance/tools/credit-pace.js", "consonance/tools/credit-pace.test.js", "consonance/src-tauri/src/MAP.md"],
+      "tests": ["consonance/ui/credit-switch-wiring.test.js", "consonance/tools/credit-pace.test.js"] },
+    { "id": "client", "pane": "C", "packet": "exo_memory/loop/packet_l397_client_2026-12-21.md", "handback": "exo_memory/handback/p-l397-client-C_2026-12-21.md",
+      "allow": ["consonance/tools/haiku-reader.js", "consonance/tools/haiku-reader.test.js", "consonance/tools/credit-switch.js", "consonance/tools/credit-switch.test.js"],
+      "tests": ["consonance/tools/haiku-reader.test.js", "consonance/tools/credit-switch.test.js"] },
+    { "id": "paneverb", "pane": "B", "packet": "exo_memory/loop/packet_l397_paneverb_2026-12-21.md", "handback": "exo_memory/handback/p-l397-paneverb-B_2026-12-21.md",
+      "allow": ["consonance/src-tauri/src/main.rs", "consonance/src-tauri/src/mcp.rs", "consonance/src-tauri/src/graph.rs"],
+      "tests": [] },
+    { "id": "read", "pane": "E", "packet": "exo_memory/loop/packet_l397_read_2026-12-21.md", "handback": "exo_memory/handback/p-l397-read-E_2026-12-21.md",
+      "allow": [],
+      "tests": [] }
+  ],
+  "edges": [
+    { "from": "switch", "to": "read", "gates": ["lap", "digest", "private", "map", "scope", "tests", "verdict"] },
+    { "from": "client", "to": "read", "gates": ["lap", "digest", "private", "map", "scope", "tests", "verdict"] },
+    { "from": "paneverb", "to": "read", "gates": ["lap", "digest", "private", "map", "scope", "verdict"] }
+  ],
+  "land_gates": ["lap", "digest", "private", "map", "scope", "verdict"]
+}
