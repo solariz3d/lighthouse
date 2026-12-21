@@ -1,0 +1,9 @@
+$ (cd <copy tree with 047636694 delete-gate.js> && node --test --test-concurrency=1 --test-name-pattern="quoted path with a space" delete-gate.test.js), then the same with base a8fbc91b; first block 047636694, second base
+[32m✔ a delete inside a -c string whose target is a quoted path with a space is refused (only the quote-blind first reading reads that path whole) [90m(93.8671ms)[39m[39m
+[34mℹ tests 1[39m
+[34mℹ pass 1[39m
+[34mℹ fail 0[39m
+[32m✔ a delete inside a -c string whose target is a quoted path with a space is refused (only the quote-blind first reading reads that path whole) [90m(95.8837ms)[39m[39m
+[34mℹ tests 1[39m
+[34mℹ pass 1[39m
+[34mℹ fail 0[39m

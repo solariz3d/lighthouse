@@ -1,0 +1,14 @@
+BASE consonance/hooks/delete-gate.test.js	exit 0; ℹ tests 30 ℹ fail 0
+E1 the second reading ignores `	KILLED by 1: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+E2 the second reading ignores (	KILLED by 1: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+E3 the second reading ignores )	KILLED by 1: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+E4 the second reading ignores {	KILLED by 1: RED (base's older holes): a delete after a lone & (Bash background, PowerShell call) or inside { } is refused
+E5 the second reading ignores }	KILLED by 1: RED (base's older holes): a delete after a lone & (Bash background, PowerShell call) or inside { } is refused
+E6 the second reading ignores &	KILLED by 1: RED (base's older holes): a delete after a lone & (Bash background, PowerShell call) or inside { } is refused
+E7 the second reading ignores '	KILLED by 1: RED (R, D752 land2): a delete that opens a quoted -c / -Command string, single- or double-quoted, is refused
+E8 the second reading ignores "	KILLED by 1: RED (R, D752 land2): a delete that opens a quoted -c / -Command string, single- or double-quoted, is refused
+E9 no second reading	KILLED by 3: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it | RED (R, D752 land2): a delete that opens a quoted -c / -Command string, single- or double-quoted, is refused | RED (base's older holes): a delete after a lone & (Bash background, PowerShell call) or inside { } is refused
+E10 breaks become spaces	KILLED by 4: pass (A F2): a wildcard checks the entries it MATCHES, not the whole folder | RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it | RED (R, D752 land2): a delete that opens a quoted -c / -Command string, single- or double-quoted, is refused | RED (base's older holes): a delete after a lone & (Bash background, PowerShell call) or inside { } is refused
+E11 the cd carried across readings	KILLED by 2: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it | the parser: recursive deletes are found, non-recursive ones are not
+E12 the quote-aware split back	KILLED by 1: a delete inside a -c string whose target is a quoted path with a space is refused (only the quote-blind first reading reads that path whole)
+E13 no dedupe	KILLED by 2: a target named in both readings of a command (as written, and with ( ) { } & quotes and backticks as breaks) is checked once | the parser: recursive deletes are found, non-recursive ones are not
