@@ -1,0 +1,338 @@
+{
+ "root": "C:/consonance-scratch/e-l393-hubstills/tree",
+ "date": "2026-12-21T12:00:00",
+ "n_cars": 14,
+ "css": [
+  1600,
+  900
+ ],
+ "dpr": 1.5,
+ "px": [
+  2400,
+  1350
+ ],
+ "standin_m": [
+  5.6,
+  2.36,
+  1.27
+ ],
+ "poses": [
+  {
+   "pose": "shot01",
+   "png": "shot01.png",
+   "png_bytes": 1125244,
+   "held_through_shot": true,
+   "drawn_frames_before": 259,
+   "exposure": 1,
+   "ev": 0,
+   "aspect": 1.7777777777777777,
+   "near": 0.1,
+   "far": 12000,
+   "hub": {
+    "pos": [
+     0,
+     1.6,
+     44.46
+    ],
+    "dir": [
+     0,
+     -0.053768,
+     -0.998553
+    ],
+    "vfov_deg": 45.74733,
+    "target": [
+     0,
+     0.9,
+     31.46
+    ],
+    "target_off_ray_m": 0
+   },
+   "shot": 1,
+   "name": "the lit bay, established",
+   "lens_mm": 24,
+   "refs": [
+    "bay"
+   ],
+   "director_cam_off_m": 0,
+   "ctx": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "measures": {
+    "rr": 31.46,
+    "half": 49.46,
+    "rampOut": 13.75,
+    "ramp": 11.2,
+    "a0": -1.5707963267948966,
+    "rise": 7.85
+   },
+   "must12": {
+    "pos": [
+     0,
+     17.3,
+     44.46
+    ],
+    "target": [
+     0,
+     16.6,
+     31.46
+    ]
+   },
+   "vs_B": {
+    "pos_m": 2,
+    "dir_deg": 0.410313,
+    "vfov_deg": 0.00003,
+    "B_target_off_ray_m": 0,
+    "B_pos_hub": [
+     0,
+     1.6,
+     46.46
+    ],
+    "B_target_hub": [
+     0,
+     0.9,
+     31.46
+    ],
+    "B_vfov_deg": 45.7473
+   },
+   "blender": {
+    "pos": [
+     0,
+     -44.46,
+     17.3
+    ],
+    "target": [
+     0,
+     -31.46,
+     16.6
+    ]
+   },
+   "car": {
+    "box_px": 134614,
+    "in_frame_px": 134616,
+    "in_frame_share": 1,
+    "changed_px": 105641,
+    "changed_share_of_in_frame": 0.785,
+    "meanAbs": 60.42,
+    "slot_off_m": 0.002,
+    "size_m": [
+     3.9420420305135684,
+     1.2699999809265137,
+     6.051369158542329
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 12,
+    "changed_px_whole_frame": 328517
+   },
+   "reflection": {
+    "box_px": 124247,
+    "in_frame_px": 123716,
+    "in_frame_share": 0.996,
+    "changed_px": 10840,
+    "changed_share_of_in_frame": 0.088,
+    "meanAbs": 1.35,
+    "deckY": 0.16
+   }
+  },
+  {
+   "pose": "shot09",
+   "png": "shot09.png",
+   "png_bytes": 1875135,
+   "held_through_shot": true,
+   "drawn_frames_before": 337,
+   "exposure": 1,
+   "ev": 0,
+   "aspect": 1.7777777777777777,
+   "near": 0.1,
+   "far": 12000,
+   "hub": {
+    "pos": [
+     -8.125,
+     3.6,
+     -14.072913
+    ],
+    "dir": [
+     -0.492348,
+     -0.174282,
+     -0.852771
+    ],
+    "vfov_deg": 45.74733,
+    "target": [
+     -17.73,
+     0.2,
+     -30.709261
+    ],
+    "target_off_ray_m": 0
+   },
+   "shot": 9,
+   "name": "crane over the ring",
+   "lens_mm": 24,
+   "refs": [
+    "bay"
+   ],
+   "director_cam_off_m": 0,
+   "ctx": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "measures": {
+    "rr": 31.46,
+    "half": 49.46,
+    "rampOut": 13.75,
+    "ramp": 11.2,
+    "a0": -1.5707963267948966,
+    "rise": 7.85
+   },
+   "must12": {
+    "pos": [
+     -8.125,
+     19.3,
+     -14.072913
+    ],
+    "target": [
+     -17.73,
+     15.9,
+     -30.709261
+    ]
+   },
+   "vs_B": {
+    "pos_m": 2.4,
+    "dir_deg": 8.247894,
+    "vfov_deg": 0.00003,
+    "B_target_off_ray_m": 0.393884,
+    "B_pos_hub": [
+     -8.125,
+     1.2,
+     -14.0729
+    ],
+    "B_target_hub": [
+     -17.73,
+     0.6,
+     -30.7093
+    ],
+    "B_vfov_deg": 45.7473
+   },
+   "blender": {
+    "pos": [
+     -8.125,
+     14.072913,
+     19.3
+    ],
+    "target": [
+     -17.73,
+     30.709261,
+     15.9
+    ]
+   },
+   "car": {
+    "behind_camera": true,
+    "slot_off_m": 0.002,
+    "size_m": [
+     3.9349327356420507,
+     1.2699999809265137,
+     6.050505987515095
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 2,
+    "changed_px_whole_frame": 151840
+   },
+   "reflection": {
+    "strip": "not in view"
+   }
+  }
+ ],
+ "adapter": {
+  "vendor": "nvidia",
+  "architecture": "blackwell",
+  "description": ""
+ },
+ "world": {
+  "n": 14,
+  "chosen": 0,
+  "info": {
+   "rr": 31.46,
+   "half": 49.46,
+   "cols": 34,
+   "fins": 76,
+   "helix": 13.75,
+   "ramp": {
+    "rc": 11.2,
+    "rin": 8.9,
+    "rout": 13.5,
+    "lane": 4.6,
+    "grade": 11.76,
+    "gradeIn": 14.79,
+    "gradeTrans": 5.88,
+    "transM": 3.96,
+    "risePerTurn": 7.85,
+    "turns": 2
+   },
+   "planters": 18,
+   "leaves": 186077,
+   "bake": {
+    "half": 49.46,
+    "well": 7.75,
+    "bayR": [
+     31.46,
+     31.46,
+     31.46,
+     31.46,
+     31.46,
+     31.46,
+     31.46,
+     31.46,
+     31.46,
+     31.46,
+     31.46,
+     31.46,
+     31.46,
+     31.46
+    ],
+    "visN": 768,
+    "plW": 1536,
+    "bounceN": 93,
+    "bounceR": 4,
+    "helixR": 11
+   },
+   "bayVis": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sky": {
+    "clock": "Mon Dec 21 2026 12:00:00 GMT-0600 (Central Standard Time)",
+    "elev": 21.56,
+    "az": 0,
+    "day": 1,
+    "sunUp": 1,
+    "moonAge": 0.422,
+    "moonIllum": 0.941,
+    "moonElev": -19.67,
+    "ev": 0,
+    "baked": "sun"
+   }
+  },
+  "toneMapping": 4,
+  "exposureBefore": 1
+ },
+ "patched_serves": 1,
+ "u": 1,
+ "only": [
+  "shot01",
+  "shot09"
+ ],
+ "errors": [
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

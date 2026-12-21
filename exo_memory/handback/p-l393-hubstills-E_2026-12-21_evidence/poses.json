@@ -1,0 +1,1548 @@
+{
+ "what": "the hub's own stills: every idle shot of idleshots.js at its start (u 0), and the ground pose, drawn by the hub's renderer and read back from W.camera",
+ "builder_sha": "b7b840924b9f7909c135e9616292243ca826befe",
+ "world": "og (the Showroom)",
+ "n_cars": 14,
+ "chosen_slot": 0,
+ "clock": "2026-12-21T12:00:00",
+ "room_info": {
+  "rr": 31.46,
+  "half": 49.46,
+  "cols": 34,
+  "fins": 76,
+  "helix": 13.75,
+  "ramp": {
+   "rc": 11.2,
+   "rin": 8.9,
+   "rout": 13.5,
+   "lane": 4.6,
+   "grade": 11.76,
+   "gradeIn": 14.79,
+   "gradeTrans": 5.88,
+   "transM": 3.96,
+   "risePerTurn": 7.85,
+   "turns": 2
+  },
+  "planters": 18,
+  "leaves": 186077,
+  "bake": {
+   "half": 49.46,
+   "well": 7.75,
+   "bayR": [
+    31.46,
+    31.46,
+    31.46,
+    31.46,
+    31.46,
+    31.46,
+    31.46,
+    31.46,
+    31.46,
+    31.46,
+    31.46,
+    31.46,
+    31.46,
+    31.46
+   ],
+   "visN": 768,
+   "plW": 1536,
+   "bounceN": 93,
+   "bounceR": 4,
+   "helixR": 11
+  },
+  "bayVis": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "sky": {
+   "clock": "Mon Dec 21 2026 12:00:00 GMT-0600 (Central Standard Time)",
+   "elev": 21.56,
+   "az": 0,
+   "day": 1,
+   "sunUp": 1,
+   "moonAge": 0.422,
+   "moonIllum": 0.941,
+   "moonElev": -19.67,
+   "ev": 0,
+   "baked": "sun"
+  }
+ },
+ "standin": {
+  "size_m": {
+   "length": 5.6,
+   "width": 2.36,
+   "height": 1.27
+  },
+  "note": "every one of the N cars is this one plain grey box; no author's mesh is drawn"
+ },
+ "image": {
+  "css": [
+   1600,
+   900
+  ],
+  "device_pixel_ratio": 1.5,
+  "px": [
+   2400,
+   1350
+  ],
+  "aspect": 1.7777777777777777
+ },
+ "tone": {
+  "renderer_toneMapping": 4,
+  "three_constant": "ACESFilmicToneMapping = 4",
+  "exposure_base": 1,
+  "per_pose": "base x 2^ev (the shot's own ev; the dip is left out)"
+ },
+ "frames": {
+  "hub": "metres, Y up, origin at the ring centre on the Showroom deck (world_frame.json frame.origin_hub)",
+  "must12": "idle shots: hub y + 15.70 (world_frame.json showroom_deck_y.used_below). ground: hub y + 0.3 (the deck as drawn today) for \"ground\", + 15.70 for \"ground_must12_literal\"",
+  "blender": "(x, -z, y) of must12"
+ },
+ "adapter": {
+  "vendor": "nvidia",
+  "architecture": "blackwell",
+  "description": ""
+ },
+ "poses": [
+  {
+   "pose": "shot01",
+   "png": "shot01.png",
+   "shot": 1,
+   "name": "the lit bay, established",
+   "lens_mm": 24,
+   "refs": [
+    "bay"
+   ],
+   "ev": 0,
+   "exposure": 1,
+   "hub": {
+    "pos": [
+     0,
+     1.6,
+     46.46
+    ],
+    "dir": [
+     0,
+     -0.046616,
+     -0.998913
+    ],
+    "vfov_deg": 45.74733,
+    "target": [
+     0,
+     0.9,
+     31.46
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     0,
+     17.3,
+     46.46
+    ],
+    "target": [
+     0,
+     16.6,
+     31.46
+    ]
+   },
+   "blender": {
+    "pos": [
+     0,
+     -46.46,
+     17.3
+    ],
+    "target": [
+     0,
+     -31.46,
+     16.6
+    ]
+   },
+   "context": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "vs_world_frame": {
+    "pos_m": 0,
+    "dir_deg": 0.000003,
+    "vfov_deg": 0.00003,
+    "B_target_off_ray_m": 0,
+    "B_pos_hub": [
+     0,
+     1.6,
+     46.46
+    ],
+    "B_target_hub": [
+     0,
+     0.9,
+     31.46
+    ],
+    "B_vfov_deg": 45.7473
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "box_px": 93047,
+    "in_frame_px": 93102,
+    "in_frame_share": 1.001,
+    "changed_px": 75573,
+    "changed_share_of_in_frame": 0.812,
+    "meanAbs": 61.78,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.3599998950958248,
+     1.2699999809265137,
+     5.5999999046325675
+    ],
+    "world_box_m": [
+     3.9421153170373735,
+     1.2699999809265137,
+     6.051377988057997
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 12,
+    "changed_px_whole_frame": 325522
+   },
+   "reflection_in_png": {
+    "box_px": 86672,
+    "in_frame_px": 86460,
+    "in_frame_share": 0.998,
+    "changed_px": 7754,
+    "changed_share_of_in_frame": 0.09,
+    "meanAbs": 1.44,
+    "deckY": 0.16
+   },
+   "nocar_png": "nocar/shot01.png"
+  },
+  {
+   "pose": "shot02",
+   "png": "shot02.png",
+   "shot": 2,
+   "name": "out through the planting to the city",
+   "lens_mm": 50,
+   "refs": [
+    "room"
+   ],
+   "ev": -1,
+   "exposure": 0.5,
+   "hub": {
+    "pos": [
+     12.060674,
+     3.2,
+     36.404157
+    ],
+    "dir": [
+     0.263894,
+     0.039804,
+     0.96373
+    ],
+    "vfov_deg": 22.895193,
+    "target": [
+     149.962258,
+     24,
+     540.014374
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     12.060674,
+     18.9,
+     36.404157
+    ],
+    "target": [
+     149.962258,
+     39.7,
+     540.014374
+    ]
+   },
+   "blender": {
+    "pos": [
+     12.060674,
+     -36.404157,
+     18.9
+    ],
+    "target": [
+     149.962258,
+     -540.014374,
+     39.7
+    ]
+   },
+   "context": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "vs_world_frame": {
+    "pos_m": 0.00005,
+    "dir_deg": 0.000024,
+    "vfov_deg": -0.000007,
+    "B_target_off_ray_m": 0.000034,
+    "B_pos_hub": [
+     12.0607,
+     3.2,
+     36.4042
+    ],
+    "B_target_hub": [
+     149.9623,
+     24,
+     540.0144
+    ],
+    "B_vfov_deg": 22.8952
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "behind_camera": true,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.9350416977443223,
+     1.2699999809265137,
+     6.050519316257606
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 0,
+    "changed_px_whole_frame": 0
+   },
+   "reflection_in_png": {
+    "strip": "not in view"
+   },
+   "nocar_png": null
+  },
+  {
+   "pose": "shot03",
+   "png": "shot03.png",
+   "shot": 3,
+   "name": "a capital and the coffers",
+   "lens_mm": 85,
+   "refs": [
+    "room"
+   ],
+   "ev": 0,
+   "exposure": 1,
+   "hub": {
+    "pos": [
+     -18.962241,
+     1.6,
+     31.608433
+    ],
+    "dir": [
+     -0.470567,
+     0.404092,
+     0.784395
+    ],
+    "vfov_deg": 13.585862,
+    "target": [
+     -24.086059,
+     6,
+     40.149398
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     -18.962241,
+     17.3,
+     31.608433
+    ],
+    "target": [
+     -24.086059,
+     21.7,
+     40.149398
+    ]
+   },
+   "blender": {
+    "pos": [
+     -18.962241,
+     -31.608433,
+     17.3
+    ],
+    "target": [
+     -24.086059,
+     -40.149398,
+     21.7
+    ]
+   },
+   "context": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "vs_world_frame": {
+    "pos_m": 0.000053,
+    "dir_deg": 0.000013,
+    "vfov_deg": -0.000038,
+    "B_target_off_ray_m": 0.000035,
+    "B_pos_hub": [
+     -18.9622,
+     1.6,
+     31.6084
+    ],
+    "B_target_hub": [
+     -24.0861,
+     6,
+     40.1494
+    ],
+    "B_vfov_deg": 13.5859
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "behind_camera": true,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.9348756782458363,
+     1.2699999809265137,
+     6.050499006763573
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 0,
+    "changed_px_whole_frame": 0
+   },
+   "reflection_in_png": {
+    "strip": "not in view"
+   },
+   "nocar_png": null
+  },
+  {
+   "pose": "shot04",
+   "png": "shot04.png",
+   "shot": 4,
+   "name": "out between the columns",
+   "lens_mm": 40,
+   "refs": [
+    "room"
+   ],
+   "ev": -1,
+   "exposure": 0.5,
+   "hub": {
+    "pos": [
+     -12.060674,
+     3.2,
+     -36.404157
+    ],
+    "dir": [
+     -0.263894,
+     0.039804,
+     -0.96373
+    ],
+    "vfov_deg": 28.409272,
+    "target": [
+     -149.962258,
+     24,
+     -540.014374
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     -12.060674,
+     18.9,
+     -36.404157
+    ],
+    "target": [
+     -149.962258,
+     39.7,
+     -540.014374
+    ]
+   },
+   "blender": {
+    "pos": [
+     -12.060674,
+     36.404157,
+     18.9
+    ],
+    "target": [
+     -149.962258,
+     540.014374,
+     39.7
+    ]
+   },
+   "context": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "vs_world_frame": {
+    "pos_m": 0.00005,
+    "dir_deg": 0.000024,
+    "vfov_deg": -0.000028,
+    "B_target_off_ray_m": 0.000034,
+    "B_pos_hub": [
+     -12.0607,
+     3.2,
+     -36.4042
+    ],
+    "B_target_hub": [
+     -149.9623,
+     24,
+     -540.0144
+    ],
+    "B_vfov_deg": 28.4093
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "behind_camera": true,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.9348713161930764,
+     1.2699999809265137,
+     6.0504984730485205
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 0,
+    "changed_px_whole_frame": 0
+   },
+   "reflection_in_png": {
+    "strip": "not in view"
+   },
+   "nocar_png": null
+  },
+  {
+   "pose": "shot05",
+   "png": "shot05.png",
+   "shot": 5,
+   "name": "the ramp, from the floor",
+   "lens_mm": 24,
+   "refs": [
+    "bay",
+    "room"
+   ],
+   "ev": 0,
+   "exposure": 1,
+   "hub": {
+    "pos": [
+     -9.391873,
+     0.6,
+     -25.803959
+    ],
+    "dir": [
+     0.339118,
+     0.129987,
+     0.93172
+    ],
+    "vfov_deg": 45.74733,
+    "target": [
+     0,
+     4.2,
+     0
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     -9.391873,
+     16.3,
+     -25.803959
+    ],
+    "target": [
+     0,
+     19.9,
+     0
+    ]
+   },
+   "blender": {
+    "pos": [
+     -9.391873,
+     25.803959,
+     16.3
+    ],
+    "target": [
+     0,
+     0,
+     19.9
+    ]
+   },
+   "context": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "vs_world_frame": {
+    "pos_m": 0.000049,
+    "dir_deg": 0.000033,
+    "vfov_deg": 0.00003,
+    "B_target_off_ray_m": 0,
+    "B_pos_hub": [
+     -9.3919,
+     0.6,
+     -25.804
+    ],
+    "B_target_hub": [
+     0,
+     4.2,
+     0
+    ],
+    "B_vfov_deg": 45.7473
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "box_px": 5444,
+    "in_frame_px": 5358,
+    "in_frame_share": 0.984,
+    "changed_px": 186,
+    "changed_share_of_in_frame": 0.035,
+    "meanAbs": 0.79,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.9348712243560793,
+     1.2699999809265137,
+     6.050498461811838
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 6,
+    "changed_px_whole_frame": 8427
+   },
+   "reflection_in_png": {
+    "box_px": 5209,
+    "in_frame_px": 5217,
+    "in_frame_share": 1.002,
+    "changed_px": 0,
+    "changed_share_of_in_frame": 0,
+    "meanAbs": 0,
+    "deckY": 0.16
+   },
+   "nocar_png": "nocar/shot05.png"
+  },
+  {
+   "pose": "shot06",
+   "png": "shot06.png",
+   "shot": 6,
+   "name": "leaves against the sun",
+   "lens_mm": 85,
+   "refs": [
+    "sun"
+   ],
+   "ev": -0.5,
+   "exposure": 0.7071067811865476,
+   "hub": {
+    "pos": [
+     -16.120857,
+     1.3,
+     -44.291691
+    ],
+    "dir": [
+     -0.340788,
+     0.0848,
+     -0.936308
+    ],
+    "vfov_deg": 13.585862,
+    "target": [
+     -17.728352,
+     1.7,
+     -48.708246
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     -16.120857,
+     17,
+     -44.291691
+    ],
+    "target": [
+     -17.728352,
+     17.4,
+     -48.708246
+    ]
+   },
+   "blender": {
+    "pos": [
+     -16.120857,
+     44.291691,
+     17
+    ],
+    "target": [
+     -17.728352,
+     48.708246,
+     17.4
+    ]
+   },
+   "context": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "vs_world_frame": {
+    "pos_m": 0.000044,
+    "dir_deg": 0.000016,
+    "vfov_deg": -0.000038,
+    "B_target_off_ray_m": 0.000061,
+    "B_pos_hub": [
+     -16.1209,
+     1.3,
+     -44.2917
+    ],
+    "B_target_hub": [
+     -17.7284,
+     1.7,
+     -48.7082
+    ],
+    "B_vfov_deg": 13.5859
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "behind_camera": true,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.9348712219661044,
+     1.2699999809265137,
+     6.05049846151941
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 0,
+    "changed_px_whole_frame": 0
+   },
+   "reflection_in_png": {
+    "strip": "not in view"
+   },
+   "nocar_png": null
+  },
+  {
+   "pose": "shot07",
+   "png": "shot07.png",
+   "shot": 7,
+   "name": "out: shafts toward the sun",
+   "lens_mm": 28,
+   "refs": [
+    "sun"
+   ],
+   "ev": -1,
+   "exposure": 0.5,
+   "hub": {
+    "pos": [
+     0,
+     2.2,
+     -39.46
+    ],
+    "dir": [
+     0,
+     0.063741,
+     -0.997966
+    ],
+    "vfov_deg": 39.760705,
+    "target": [
+     0,
+     22,
+     -349.46
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     0,
+     17.9,
+     -39.46
+    ],
+    "target": [
+     0,
+     37.7,
+     -349.46
+    ]
+   },
+   "blender": {
+    "pos": [
+     0,
+     39.46,
+     17.9
+    ],
+    "target": [
+     0,
+     349.46,
+     37.7
+    ]
+   },
+   "context": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "vs_world_frame": {
+    "pos_m": 0,
+    "dir_deg": 0.000003,
+    "vfov_deg": 0.000005,
+    "B_target_off_ray_m": 0,
+    "B_pos_hub": [
+     0,
+     2.2,
+     -39.46
+    ],
+    "B_target_hub": [
+     0,
+     22,
+     -349.46
+    ],
+    "B_vfov_deg": 39.7607
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "behind_camera": true,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.934871221915813,
+     1.2699999809265137,
+     6.050498461513257
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 0,
+    "changed_px_whole_frame": 0
+   },
+   "reflection_in_png": {
+    "strip": "not in view"
+   },
+   "nocar_png": null
+  },
+  {
+   "pose": "shot08",
+   "png": "shot08.png",
+   "shot": 8,
+   "name": "up the ramp",
+   "lens_mm": 40,
+   "refs": [
+    "room"
+   ],
+   "ev": 0,
+   "exposure": 1,
+   "hub": {
+    "pos": [
+     -1.94486,
+     5.643056,
+     11.029847
+    ],
+    "dir": [
+     -0.886334,
+     0.039044,
+     -0.461397
+    ],
+    "vfov_deg": 28.409272,
+    "target": [
+     -7.919596,
+     5.90625,
+     7.919596
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     -1.94486,
+     21.343056,
+     11.029847
+    ],
+    "target": [
+     -7.919596,
+     21.60625,
+     7.919596
+    ]
+   },
+   "blender": {
+    "pos": [
+     -1.94486,
+     -11.029847,
+     21.343056
+    ],
+    "target": [
+     -7.919596,
+     -7.919596,
+     21.60625
+    ]
+   },
+   "context": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "vs_world_frame": {
+    "pos_m": 0.000076,
+    "dir_deg": 0.000037,
+    "vfov_deg": -0.000028,
+    "B_target_off_ray_m": 0.00005,
+    "B_pos_hub": [
+     -1.9449,
+     5.6431,
+     11.0298
+    ],
+    "B_target_hub": [
+     -7.9196,
+     5.9063,
+     7.9196
+    ],
+    "B_vfov_deg": 28.4093
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "behind_camera": true,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.9348712219147077,
+     1.2699999809265137,
+     6.050498461513126
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 3,
+    "changed_px_whole_frame": 0
+   },
+   "reflection_in_png": {
+    "strip": "not in view"
+   },
+   "nocar_png": null
+  },
+  {
+   "pose": "shot09",
+   "png": "shot09.png",
+   "shot": 9,
+   "name": "crane over the ring",
+   "lens_mm": 24,
+   "refs": [
+    "bay"
+   ],
+   "ev": 0,
+   "exposure": 1,
+   "hub": {
+    "pos": [
+     -8.125,
+     1.2,
+     -14.072913
+    ],
+    "dir": [
+     -0.499756,
+     -0.031219,
+     -0.865603
+    ],
+    "vfov_deg": 45.74733,
+    "target": [
+     -17.73,
+     0.6,
+     -30.709261
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     -8.125,
+     16.9,
+     -14.072913
+    ],
+    "target": [
+     -17.73,
+     16.3,
+     -30.709261
+    ]
+   },
+   "blender": {
+    "pos": [
+     -8.125,
+     14.072913,
+     16.9
+    ],
+    "target": [
+     -17.73,
+     30.709261,
+     16.3
+    ]
+   },
+   "context": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "vs_world_frame": {
+    "pos_m": 0.000013,
+    "dir_deg": 0.00003,
+    "vfov_deg": 0.00003,
+    "B_target_off_ray_m": 0.00002,
+    "B_pos_hub": [
+     -8.125,
+     1.2,
+     -14.0729
+    ],
+    "B_target_hub": [
+     -17.73,
+     0.6,
+     -30.7093
+    ],
+    "B_vfov_deg": 45.7473
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "behind_camera": true,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.934871221914707,
+     1.2699999809265137,
+     6.050498461513126
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 2,
+    "changed_px_whole_frame": 110968
+   },
+   "reflection_in_png": {
+    "strip": "not in view"
+   },
+   "nocar_png": null
+  },
+  {
+   "pose": "shot10",
+   "png": "shot10.png",
+   "shot": 10,
+   "name": "out: the fins, compressed",
+   "lens_mm": 135,
+   "refs": [
+    "room"
+   ],
+   "ev": -2,
+   "exposure": 0.25,
+   "hub": {
+    "pos": [
+     13.561493,
+     4,
+     -12.002416
+    ],
+    "dir": [
+     0.000002,
+     0.02325,
+     -0.99973
+    ],
+    "vfov_deg": 8.578307,
+    "target": [
+     13.562878,
+     20,
+     -699.998618
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     13.561493,
+     19.7,
+     -12.002416
+    ],
+    "target": [
+     13.562878,
+     35.7,
+     -699.998618
+    ]
+   },
+   "blender": {
+    "pos": [
+     13.561493,
+     12.002416,
+     19.7
+    ],
+    "target": [
+     13.562878,
+     699.998618,
+     35.7
+    ]
+   },
+   "context": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "vs_world_frame": {
+    "pos_m": 0.000017,
+    "dir_deg": 0.000019,
+    "vfov_deg": 0.000007,
+    "B_target_off_ray_m": 0.000022,
+    "B_pos_hub": [
+     13.5615,
+     4,
+     -12.0024
+    ],
+    "B_target_hub": [
+     13.5629,
+     20,
+     -699.9986
+    ],
+    "B_vfov_deg": 8.5783
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "behind_camera": true,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.934871221914707,
+     1.2699999809265137,
+     6.050498461513126
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 0,
+    "changed_px_whole_frame": 0
+   },
+   "reflection_in_png": {
+    "strip": "not in view"
+   },
+   "nocar_png": null
+  },
+  {
+   "pose": "shot11",
+   "png": "shot11.png",
+   "shot": 11,
+   "name": "the ring, low",
+   "lens_mm": 35,
+   "refs": [
+    "bay"
+   ],
+   "ev": 0,
+   "exposure": 1,
+   "hub": {
+    "pos": [
+     -35.906091,
+     0.45,
+     6.331213
+    ],
+    "dir": [
+     0.734497,
+     0.007302,
+     0.678573
+    ],
+    "vfov_deg": 32.268802,
+    "target": [
+     -10.759954,
+     0.7,
+     29.56273
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     -35.906091,
+     16.15,
+     6.331213
+    ],
+    "target": [
+     -10.759954,
+     16.4,
+     29.56273
+    ]
+   },
+   "blender": {
+    "pos": [
+     -35.906091,
+     -6.331213,
+     16.15
+    ],
+    "target": [
+     -10.759954,
+     -29.56273,
+     16.4
+    ]
+   },
+   "context": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "vs_world_frame": {
+    "pos_m": 0.000016,
+    "dir_deg": 0.000023,
+    "vfov_deg": 0.000002,
+    "B_target_off_ray_m": 0.000009,
+    "B_pos_hub": [
+     -35.9061,
+     0.45,
+     6.3312
+    ],
+    "B_target_hub": [
+     -10.76,
+     0.7,
+     29.5627
+    ],
+    "B_vfov_deg": 32.2688
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "box_px": 29040,
+    "in_frame_px": 28934,
+    "in_frame_share": 0.996,
+    "changed_px": 18519,
+    "changed_share_of_in_frame": 0.64,
+    "meanAbs": 41.51,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.934871221914707,
+     1.2699999809265137,
+     6.050498461513126
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 6,
+    "changed_px_whole_frame": 459828
+   },
+   "reflection_in_png": {
+    "box_px": 28277,
+    "in_frame_px": 28152,
+    "in_frame_share": 0.996,
+    "changed_px": 282,
+    "changed_share_of_in_frame": 0.01,
+    "meanAbs": 0.14,
+    "deckY": 0.16
+   },
+   "nocar_png": "nocar/shot11.png"
+  },
+  {
+   "pose": "shot12",
+   "png": "shot12.png",
+   "shot": 12,
+   "name": "the lit bay, face on",
+   "lens_mm": 40,
+   "refs": [
+    "bay"
+   ],
+   "ev": 0,
+   "exposure": 1,
+   "hub": {
+    "pos": [
+     0,
+     0.9,
+     38.46
+    ],
+    "dir": [
+     0,
+     -0.02856,
+     -0.999592
+    ],
+    "vfov_deg": 28.409272,
+    "target": [
+     0,
+     0.7,
+     31.46
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     0,
+     16.6,
+     38.46
+    ],
+    "target": [
+     0,
+     16.4,
+     31.46
+    ]
+   },
+   "blender": {
+    "pos": [
+     0,
+     -38.46,
+     16.6
+    ],
+    "target": [
+     0,
+     -31.46,
+     16.4
+    ]
+   },
+   "context": {
+    "bay_deg": 90,
+    "sun_deg": -90
+   },
+   "vs_world_frame": {
+    "pos_m": 0,
+    "dir_deg": 0.000013,
+    "vfov_deg": -0.000028,
+    "B_target_off_ray_m": 0,
+    "B_pos_hub": [
+     0,
+     0.9,
+     38.46
+    ],
+    "B_target_hub": [
+     0,
+     0.7,
+     31.46
+    ],
+    "B_vfov_deg": 28.4093
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "box_px": 2254732,
+    "in_frame_px": 2042400,
+    "in_frame_share": 0.906,
+    "changed_px": 1307893,
+    "changed_share_of_in_frame": 0.64,
+    "meanAbs": 47,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.934871221914707,
+     1.2699999809265137,
+     6.050498461513126
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 6,
+    "changed_px_whole_frame": 1362277
+   },
+   "reflection_in_png": {
+    "box_px": 2188829,
+    "in_frame_px": 612000,
+    "in_frame_share": 0.28,
+    "changed_px": 52870,
+    "changed_share_of_in_frame": 0.086,
+    "meanAbs": 1.11,
+    "deckY": 0.16
+   },
+   "nocar_png": "nocar/shot12.png"
+  },
+  {
+   "pose": "ground",
+   "png": "ground.png",
+   "ev": 0,
+   "exposure": 1,
+   "hub": {
+    "pos": [
+     0,
+     0.7,
+     -119.4577
+    ],
+    "dir": [
+     0,
+     0.091695,
+     0.995787
+    ],
+    "vfov_deg": 45.7473,
+    "target": [
+     0,
+     11.7,
+     0
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     0,
+     1,
+     -119.4577
+    ],
+    "target": [
+     0,
+     12,
+     0
+    ],
+    "deck_y_used": 0.3
+   },
+   "blender": {
+    "pos": [
+     0,
+     119.4577,
+     1
+    ],
+    "target": [
+     0,
+     0,
+     12
+    ]
+   },
+   "vs_world_frame": {
+    "pos_m": 15.4,
+    "dir_deg": 0.000008,
+    "vfov_deg": 0,
+    "B_pos_hub": [
+     0,
+     -14.7,
+     -119.4577
+    ],
+    "B_target_hub": [
+     0,
+     -3.7,
+     0
+    ],
+    "B_pos_must12": [
+     0,
+     1,
+     -119.4577
+    ]
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "box_px": 593,
+    "in_frame_px": 588,
+    "in_frame_share": 0.992,
+    "changed_px": 0,
+    "changed_share_of_in_frame": 0,
+    "meanAbs": 0,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.934871221914707,
+     1.2699999809265137,
+     6.050498461513126
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 14,
+    "changed_px_whole_frame": 747
+   },
+   "reflection_in_png": {
+    "box_px": 508,
+    "in_frame_px": 504,
+    "in_frame_share": 0.992,
+    "changed_px": 0,
+    "changed_share_of_in_frame": 0,
+    "meanAbs": 0,
+    "deckY": 0.16
+   },
+   "nocar_png": "nocar/ground.png"
+  },
+  {
+   "pose": "ground_must12_literal",
+   "png": "ground_must12_literal.png",
+   "ev": 0,
+   "exposure": 1,
+   "hub": {
+    "pos": [
+     0,
+     -14.7,
+     -119.4577
+    ],
+    "dir": [
+     0,
+     0.091695,
+     0.995787
+    ],
+    "vfov_deg": 45.7473,
+    "target": [
+     0,
+     -3.7,
+     0
+    ],
+    "target_off_ray_m": 0
+   },
+   "must12": {
+    "pos": [
+     0,
+     1,
+     -119.4577
+    ],
+    "target": [
+     0,
+     12,
+     0
+    ],
+    "deck_y_used": 15.7
+   },
+   "blender": {
+    "pos": [
+     0,
+     119.4577,
+     1
+    ],
+    "target": [
+     0,
+     0,
+     12
+    ]
+   },
+   "vs_world_frame": {
+    "pos_m": 0,
+    "dir_deg": 0.000008,
+    "vfov_deg": 0,
+    "B_pos_hub": [
+     0,
+     -14.7,
+     -119.4577
+    ],
+    "B_target_hub": [
+     0,
+     -3.7,
+     0
+    ],
+    "B_pos_must12": [
+     0,
+     1,
+     -119.4577
+    ]
+   },
+   "held_through_shot": true,
+   "chosen_car_in_png": {
+    "box_px": 841,
+    "in_frame_px": 840,
+    "in_frame_share": 0.999,
+    "changed_px": 510,
+    "changed_share_of_in_frame": 0.607,
+    "meanAbs": 78.73,
+    "slot_off_m": 0.002,
+    "size_m_own_frame": [
+     2.359999895095825,
+     1.2699999809265137,
+     5.599999904632568
+    ],
+    "world_box_m": [
+     3.934871221914707,
+     1.2699999809265137,
+     6.050498461513126
+    ],
+    "cars_drawn": 14,
+    "other_cars_in_frame": 14,
+    "changed_px_whole_frame": 13993
+   },
+   "reflection_in_png": {
+    "box_px": 470,
+    "in_frame_px": 462,
+    "in_frame_share": 0.983,
+    "changed_px": 0,
+    "changed_share_of_in_frame": 0,
+    "meanAbs": 0,
+    "deckY": 0.16
+   },
+   "nocar_png": "nocar/ground_must12_literal.png"
+  }
+ ],
+ "measure_note": "chosen_car_in_png: the PNG against nocar/<pose>.png (every car hidden), luminance difference over 4 counted inside the chosen car box's screen rectangle. reflection_in_png: the same inside the strip under the car, within its mirror image's rectangle (p-l392-reflection-E's measure; there base read meanAbs 0.28-1.13, the fix 3.67-12.52)"
+}
