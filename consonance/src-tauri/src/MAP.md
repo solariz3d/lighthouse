@@ -230,6 +230,15 @@ the answer to a specific failure, and the comment above the function usually nam
   `MAX_TOKENS` 32000. It backs the `haiku_read` MCP verb (mcp.rs). 24 node tests, with fetch and env stubbed at the boundary: guards, the private
   rule's forms, chunking, answer checking, the ledger, CLI refusals. A Node tool, not part of the app.
 
+- `consonance/tools/credit-pace.js` and `credit-pace.test.js` (L397): the monthly API credit's pace line. `node consonance/tools/credit-pace.js
+  [--ledger <file>] [--now <ISO>] [--json]` sums `usd` from the Haiku reader's ledger (`<data>/experiments/haiku-reader/usage.jsonl`) for the
+  current credit cycle (`CYCLE_DAY` 27 to 27, UTC; `CREDIT_USD` 200) and prints dollars used and the per-day pace to spend the rest by the cycle's
+  end. A missing ledger prints "no ledger yet", never $0; rows outside the cycle or unreadable are counted and said. 10 node tests on a fixed clock.
+  A Node tool, not part of the app; not yet shown in the status line (`consonance/hooks/usage-ledger.js:79`).
+- `consonance/ui/credit-switch-wiring.test.js` (L397): the Settings checkbox "Use my monthly API credit for helper jobs" (`#apicredithelpers`,
+  `ui/index.html`, after the USB one), loaded and saved by `ui/app.js` load()/persist() as `api_credit_helpers` in `~/.consonance.json`: only a
+  JSON `true` ticks it, and the save writes a boolean before `save_config`. 7 node tests, in the style of `usb-mode-wiring.test.js`.
+
 - `consonance/hooks/model-switch-note.js` (L214, A): a `PreModelSwitch` hook that warns how many tokens a switch will rewrite in a warm seat
   (never blocks) and writes one numbers-only row per switch to `<data>/model-switch.jsonl`. `dev/shell/agents/room-reader.md` (L214): a
   read-only agent that does not carry the room's intake (`omitClaudeMd`, `effort: low`), installed by `install.ps1` to its second
