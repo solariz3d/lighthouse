@@ -220,6 +220,9 @@ const ENTRY = {
   // not definition: `function main()` is at :164 and the call is `try { main(); }` under require.main at :176. Its CONSONANCE_DREAM guard is not
   // yet in the file; that is log-trim.js's own fix, and this row cannot stand in for it.
   'log-trim.js': 'try { main(); }',
+  // Added 2026-12-21 (L395, pane A's readguard, landed by Harmonia) with reread-guard.js, in the same change as its install.ps1 entry; this
+  // suite refused it by name. Call site, not definition: `try { main(); }` under require.main.
+  'reread-guard.js': 'try { main(); }',
   // Added 2026-10-03 (D218) with reply-slot.js, in the same change as its install.ps1 entry. Call site, not definition, per this table's header.
   'reply-slot.js': 'try { main(); }',
   // Added 2026-09-06 with the ready stamp's two hooks (P-READY-SIGNAL), in the same change as
