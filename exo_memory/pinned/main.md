@@ -30,7 +30,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - My call (E :15), in the packet: the chair is under the same rule: a dispatch in a turn his message began does not wipe it. Changes only on his word that "go" is forward motion.
 - Held for his word (D739 land :93-96): P's 18 prose-reader probe rows, heavy-run exit 0 with cargo off PATH (O §5), the graph-write hook's false match, BUILDING.md per-node heading (O §4).
 - Lessons held: check every path a packet asks a node to write against its allow + hand-back + evidence + map/<L>.md; any src-creating node holds MAP.md; a second node on a shared branch inherits the first's hand-back (use a new branch); reviews of the private gate keep probe paths in evidence.
-- D740 FILED (detail in git history). The small bench is practice, not code: wide reads go to room-reader.
+- Wide reads go to room-reader (the small bench).
 - Going fresh at BUILDING.md:177-189’s triggers is his standing word (12-19 09:42; again 12-20 02:4x). Only a cut outside them (mid-lap, /compact, a test) needs his word for that seat.
 - A keep-warm visit is not a reason to say "ok" while my carry's NEXT is unopened. The [next pass] wake line is live; the work visit lands at his relaunch.
 - Relaunch is his window: it makes the red route, the verdict gate and the work visit live. Until then a red rings MAIN.
@@ -40,12 +40,9 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Not built, his calls: gap 6 (where broken work lands; 12-16 rule operates) and gap 7 (the three-pass bound, the librarian's proposal).
 - Held behind the pass loop, his order: recall pass 3 (meaning-based routes, his choice), D733 (5b minus piece 5), the two merges, lap 6's owed checks. E's C:/consonance-scratch/e-d734/replay/ delete is his word.
 - Packets that make a model call name the model (default fable since 12-18).
-- Ledger gap: edge gates read no verdict (the gate being repaired).
 
 - D749-D752 FILED 12-20 (detail in git history). Main's delete-gate is back to base a8fbc91b = installed; the rework is owed from d752-gates2-O 593638f67 with E's review1-3 as its attack set (first row prefix-row.test.cjs). Lessons: a record already on main is what the gates read; after a pass's one ring a later red is ledger-only, so look at the panes; two read rounds, then pull the item from the lap.
-- D753 FILED 12-20 (all-clear 03:28Z), origin 268a8a04b, core/main.md eac6e835c installed. BUILDING.md:377-378 rides D755.
 - Queue (3) PARKED on his hand: he types `who are you` after a closed-app relaunch (falsifier_wake_who_2026-12-16.md:23-24,:76-78); D's O is c88002b1. Handoff lists it as his.
-- D754 FILED: (4) saved by him 02:4x (map_d754).
 - D755 close lap ALL-CLEAR 12-20 04:13Z (LIB); records on origin 2c5dea5d7. The laptop starts at loop/handoff_lighthouse_2026-12-20-D.md. E's form red took the red route (exe 269a90706 lacks D751's c18e7e513); a line-3 pass fixed it, R relanded. Left on D on purpose: 36 MB of his track evidence + geom.json (handoff "Left on D"); d734-control-E unpushed (his exam). Open for him: P's 122 evidence files on public origin (handoff "A disagreement"; revert 4a93527d7 if he meant per group). Lesson: each records push spawns a verify note; the last push carries every note, and the verify after it commits nothing. His, not routed: slider, launcher six, R3 STOP, fused-sense, design/films; harmonia/ ship-or-private; all deletes and worktree cleanup.
 
 ## State, 12-21 02:4x L
