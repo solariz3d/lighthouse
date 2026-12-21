@@ -1,0 +1,53 @@
+{
+ "tree": "t180-wt-p-d678",
+ "grabMsg": null,
+ "head": {
+  "w": {
+   "v": 14.1259,
+   "perM": -0.2635
+  },
+  "cupDeg": {
+   "v": 0,
+   "perM": 0
+  },
+  "l": {
+   "v": -1.0526,
+   "perM": 0.1305
+  }
+ },
+ "next": {
+  "length": 100,
+  "targets": {}
+ },
+ "ghost": "refused: BAD_WIDTH: BAD_WIDTH: the road's width must be positive, got -0.1041800000000001 m",
+ "readout": "{\"type\":\"road\",\"id\":\"p7\",\"lengthM\":100,\"gripPct\":100,\"turnDeg\":0,\"climbDeg\":0,\"bankFromDeg\":0,\"bankToDeg\":0,\"cupFromDeg\":13.269704675,\"cupToDeg\":-18.296358650000002,\"edgeFromDeg\":0,\"edgeToDeg\":0,\"sliceFrom\":0.64,\"sliceTo\":0.64,\"tubeFromDeg\":0,\"tubeToDeg\":0,\"pitchFromDeg\":0,\"pitchToDeg\":0,\"offsets\":{\"turnDeg\":0,\"climbDeg\":3.975693351829396e-16,\"pitchFromDeg\":0.8896364153194208,\"pitchToDeg\":0.8896364153194212,\"roadLengthM\":100.86007562955771},\"gravityBankFromDeg\":0,\"gravityBankToDeg\":0,\"corner\":null,\"climbCorner\":null}",
+ "newPiece": {
+  "w": [
+   14.1259,
+   11.4907,
+   8.8555,
+   6.2203,
+   3.5851,
+   0.9499,
+   -1.6853,
+   -4.3205,
+   -6.9557,
+   -9.5909,
+   -12.2261
+  ],
+  "cupDeg": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "extend": "refused: BAD_WIDTH: the road's width must be positive, got -0.1041800000000001 m"
+}

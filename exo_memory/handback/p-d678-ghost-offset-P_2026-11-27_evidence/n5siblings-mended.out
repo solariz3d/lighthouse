@@ -1,0 +1,2 @@
+{"sender":"jump","liftHandedOn":"undefined","msg":"Jump placed: move its landing by hand.","worst":2.4675,"stations":101,"sameCount":true}
+{"sender":"undo","liftHandedOn":"undefined","worst":2.5518,"stations":51,"sameCount":true}

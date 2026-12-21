@@ -1,0 +1,149 @@
+{
+ "started": "2026-11-27T22:22:12.897Z",
+ "tree": "C:\\Users\\nname\\Downloads\\t180-wt-p-d678",
+ "label": "after",
+ "rows": [
+  {
+   "which": "bankT1",
+   "on": {
+    "ghost": "shown",
+    "handles": true,
+    "sculptStripShown": false,
+    "samples": 346,
+    "s0": 590,
+    "firstSharedS": 0,
+    "shared": 296,
+    "offPlacedHorizM": 0,
+    "at": null,
+    "offPlacedVertM": 0,
+    "ghostOffPlacedAtHeadM": 0,
+    "lavenderPx": 66
+   },
+   "off": {
+    "ghost": "none",
+    "handles": false,
+    "sculptStripShown": false,
+    "lavenderPx": 66
+   }
+  },
+  {
+   "which": "bankT2b",
+   "on": {
+    "ghost": "shown",
+    "handles": true,
+    "sculptStripShown": false,
+    "samples": 346,
+    "s0": 590,
+    "firstSharedS": 0,
+    "shared": 296,
+    "offPlacedHorizM": 0,
+    "at": null,
+    "offPlacedVertM": 0,
+    "ghostOffPlacedAtHeadM": 0,
+    "lavenderPx": 66
+   },
+   "off": {
+    "ghost": "none",
+    "handles": false,
+    "sculptStripShown": false,
+    "lavenderPx": 66
+   }
+  },
+  {
+   "which": "flatHead",
+   "on": {
+    "ghost": "shown",
+    "handles": true,
+    "sculptStripShown": false,
+    "samples": 346,
+    "s0": 590,
+    "firstSharedS": 0,
+    "shared": 296,
+    "offPlacedHorizM": 0,
+    "at": null,
+    "offPlacedVertM": 0,
+    "ghostOffPlacedAtHeadM": 0,
+    "lavenderPx": 64
+   },
+   "off": {
+    "ghost": "none",
+    "handles": false,
+    "sculptStripShown": false,
+    "lavenderPx": 64
+   }
+  }
+ ],
+ "errors": [],
+ "titles": [
+  "zz-headless-test",
+  "zz-headless-test",
+  "zz-headless-test"
+ ],
+ "state": [
+  {
+   "which": "bankT1",
+   "headL": 0,
+   "headH": 0
+  },
+  {
+   "which": "bankT2b",
+   "headL": 0,
+   "headH": 0
+  },
+  {
+   "which": "flatHead",
+   "headL": 1.6086,
+   "headH": 0
+  },
+  {
+   "which": "bankT1",
+   "restore": "restored"
+  },
+  {
+   "which": "bankT1",
+   "hud": "Build view · plain road (L)"
+  },
+  {
+   "which": "bankT1",
+   "grid": "ground"
+  },
+  {
+   "which": "bankT1",
+   "untick": "checked=false"
+  },
+  {
+   "which": "bankT2b",
+   "restore": "restored"
+  },
+  {
+   "which": "bankT2b",
+   "hud": "Build view · plain road (L)"
+  },
+  {
+   "which": "bankT2b",
+   "grid": "ground"
+  },
+  {
+   "which": "bankT2b",
+   "untick": "checked=false"
+  },
+  {
+   "which": "flatHead",
+   "restore": "restored"
+  },
+  {
+   "which": "flatHead",
+   "hud": "Build view · plain road (L)"
+  },
+  {
+   "which": "flatHead",
+   "grid": "ground"
+  },
+  {
+   "which": "flatHead",
+   "untick": "checked=false"
+  }
+ ],
+ "browserPid": 17688,
+ "ended": "2026-11-27T22:22:44.403Z"
+}

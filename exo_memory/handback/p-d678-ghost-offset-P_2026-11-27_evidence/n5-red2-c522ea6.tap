@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: N5 1: on his D642 bank with a sideways grab (lateral 2 m) in its middle, the next piece's ghost lies on the road placing builds, and starts at the re-laid tail, not at the grab
+not ok 1 - N5 1: on his D642 bank with a sideways grab (lateral 2 m) in its middle, the next piece's ghost lies on the road placing builds, and starts at the re-laid tail, not at the grab
+  ---
+  duration_ms: 347.2064
+  type: 'test'
+  location: 'C:\\Users\\nname\\Downloads\\t180-wt-p-d678\\app\\test\\ghost-offset.test.js:54:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the ghost starts at the re-laid tail (segment 971), not at the first segment with an offset
+    
+    650 !== 971
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 971
+  actual: 650
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\nname\Downloads\t180-wt-p-d678\app\test\ghost-offset.test.js:61:12)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: N5 2: on his D642 bank with a height grab (a hill, 2 m) in its middle, the next piece's ghost lies on the road placing builds, and starts at the re-laid tail, not at the grab
+not ok 2 - N5 2: on his D642 bank with a height grab (a hill, 2 m) in its middle, the next piece's ghost lies on the road placing builds, and starts at the re-laid tail, not at the grab
+  ---
+  duration_ms: 245.7712
+  type: 'test'
+  location: 'C:\\Users\\nname\\Downloads\\t180-wt-p-d678\\app\\test\\ghost-offset.test.js:54:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the ghost starts at the re-laid tail (segment 971), not at the first segment with an offset
+    
+    650 !== 971
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 971
+  actual: 650
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\nname\Downloads\t180-wt-p-d678\app\test\ghost-offset.test.js:61:12)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: N5 3: a road that ends at rest, with a sideways grab, keeps the copy-and-extend ghost, and placing matches it (a control)
+ok 3 - N5 3: a road that ends at rest, with a sideways grab, keeps the copy-and-extend ghost, and placing matches it (a control)
+  ---
+  duration_ms: 183.3802
+  type: 'test'
+  ...
+# Subtest: N5 4: on a flat road with a sideways grab that moves the head's middle, the next piece's ghost starts at the offset head, where placing lays the piece
+not ok 4 - N5 4: on a flat road with a sideways grab that moves the head's middle, the next piece's ghost starts at the offset head, where placing lays the piece
+  ---
+  duration_ms: 158.7963
+  type: 'test'
+  location: 'C:\\Users\\nname\\Downloads\\t180-wt-p-d678\\app\\test\\ghost-offset.test.js:80:1'
+  failureType: 'testCodeFailure'
+  error: "the new piece's ghost lies where it is placed: 2.5518 m off at s 2100"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Users\nname\Downloads\t180-wt-p-d678\app\test\ghost-offset.test.js:88:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1066.72

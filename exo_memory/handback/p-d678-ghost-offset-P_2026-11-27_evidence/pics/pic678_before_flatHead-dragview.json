@@ -1,0 +1,59 @@
+{
+ "started": "2026-11-27T22:22:00.987Z",
+ "tree": "C:\\Users\\nname\\Downloads\\t180-wt-p-d678-base",
+ "label": "before",
+ "rows": [
+  {
+   "which": "flatHead",
+   "on": {
+    "ghost": "shown",
+    "handles": true,
+    "sculptStripShown": false,
+    "samples": 346,
+    "s0": 590,
+    "firstSharedS": 0,
+    "shared": 296,
+    "offPlacedHorizM": 1.9990447271042375,
+    "at": 572,
+    "offPlacedVertM": 0,
+    "ghostOffPlacedAtHeadM": 1.6086,
+    "lavenderPx": 64
+   },
+   "off": {
+    "ghost": "none",
+    "handles": false,
+    "sculptStripShown": false,
+    "lavenderPx": 64
+   }
+  }
+ ],
+ "errors": [],
+ "titles": [
+  "zz-headless-test"
+ ],
+ "state": [
+  {
+   "which": "flatHead",
+   "headL": 1.6086,
+   "headH": 0
+  },
+  {
+   "which": "flatHead",
+   "restore": "restored"
+  },
+  {
+   "which": "flatHead",
+   "hud": "Build view · plain road (L)"
+  },
+  {
+   "which": "flatHead",
+   "grid": "ground"
+  },
+  {
+   "which": "flatHead",
+   "untick": "checked=false"
+  }
+ ],
+ "browserPid": 24412,
+ "ended": "2026-11-27T22:22:12.071Z"
+}

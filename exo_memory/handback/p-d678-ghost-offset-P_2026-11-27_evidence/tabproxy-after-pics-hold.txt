@@ -1,0 +1,2 @@
+top-level windows seen: 322; Shell_TrayWnd: 1
+TabProxyWindow total: 0

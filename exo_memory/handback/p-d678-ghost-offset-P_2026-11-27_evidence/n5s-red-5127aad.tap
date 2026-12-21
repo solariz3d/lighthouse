@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: N5 1: on his D642 bank with a sideways grab (lateral 2 m) in its middle, the next piece's ghost lies on the road placing builds, and starts at the re-laid tail, not at the grab
+ok 1 - N5 1: on his D642 bank with a sideways grab (lateral 2 m) in its middle, the next piece's ghost lies on the road placing builds, and starts at the re-laid tail, not at the grab
+  ---
+  duration_ms: 415.4971
+  type: 'test'
+  ...
+# Subtest: N5 2: on his D642 bank with a height grab (a hill, 2 m) in its middle, the next piece's ghost lies on the road placing builds, and starts at the re-laid tail, not at the grab
+ok 2 - N5 2: on his D642 bank with a height grab (a hill, 2 m) in its middle, the next piece's ghost lies on the road placing builds, and starts at the re-laid tail, not at the grab
+  ---
+  duration_ms: 297.8095
+  type: 'test'
+  ...
+# Subtest: N5 3: a road that ends at rest, with a sideways grab, keeps the copy-and-extend ghost, and placing matches it (a control)
+ok 3 - N5 3: a road that ends at rest, with a sideways grab, keeps the copy-and-extend ghost, and placing matches it (a control)
+  ---
+  duration_ms: 165.0696
+  type: 'test'
+  ...
+# Subtest: N5 4: on a flat road with a sideways grab that moves the head's middle, the next piece's ghost starts at the offset head, where placing lays the piece
+ok 4 - N5 4: on a flat road with a sideways grab that moves the head's middle, the next piece's ghost starts at the offset head, where placing lays the piece
+  ---
+  duration_ms: 168.1736
+  type: 'test'
+  ...
+# Subtest: N5 5: on a road whose head a grab moved, the Jump ghost lies where Jump places the jump
+not ok 5 - N5 5: on a road whose head a grab moved, the Jump ghost lies where Jump places the jump
+  ---
+  duration_ms: 198.7255
+  type: 'test'
+  location: 'C:\\Users\\nname\\Downloads\\t180-wt-p-d678\\app\\test\\ghost-offset.test.js:110:1'
+  failureType: 'testCodeFailure'
+  error: "the jump's ghost lies where it is placed: 2.4675 m off at s 2098"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Users\nname\Downloads\t180-wt-p-d678\app\test\ghost-offset.test.js:115:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: N5 6: on a road whose head a grab moved, Extend then Undo: the undone piece's ghost lies where the piece was
+not ok 6 - N5 6: on a road whose head a grab moved, Extend then Undo: the undone piece's ghost lies where the piece was
+  ---
+  duration_ms: 170.0126
+  type: 'test'
+  location: 'C:\\Users\\nname\\Downloads\\t180-wt-p-d678\\app\\test\\ghost-offset.test.js:119:1'
+  failureType: 'testCodeFailure'
+  error: "the undone piece's ghost lies where it was: 2.5518 m off at s 2100"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Users\nname\Downloads\t180-wt-p-d678\app\test\ghost-offset.test.js:124:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: N5 7: on a road whose head a grab moved, a saved piece's ghost lies where Place lays the piece
+not ok 7 - N5 7: on a road whose head a grab moved, a saved piece's ghost lies where Place lays the piece
+  ---
+  duration_ms: 214.0578
+  type: 'test'
+  location: 'C:\\Users\\nname\\Downloads\\t180-wt-p-d678\\app\\test\\ghost-offset.test.js:128:1'
+  failureType: 'testCodeFailure'
+  error: "the piece's ghost lies where it is laid: 1.6647 m off at s 2000"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\Users\nname\Downloads\t180-wt-p-d678\app\test\ghost-offset.test.js:137:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 4
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1759.5736

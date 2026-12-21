@@ -1,0 +1,3 @@
+{"name":"bank lateral","segsPlacedBefore":1000,"ghostFromPiece":971,"ghostRelaid":971,"ghostBatches":79,"placedBatches":1050,"matched":79,"verts":9954,"worstVertexM":0}
+{"name":"bank height","segsPlacedBefore":1000,"ghostFromPiece":971,"ghostRelaid":971,"ghostBatches":79,"placedBatches":1050,"matched":79,"verts":9954,"worstVertexM":0}
+{"name":"flat head","segsPlacedBefore":1000,"ghostFromPiece":1000,"ghostBatches":50,"placedBatches":1050,"matched":50,"verts":6300,"worstVertexM":0}

@@ -1,0 +1,53 @@
+{
+ "tree": "t180-wt-p-d678-hold",
+ "grabMsg": null,
+ "head": {
+  "w": {
+   "v": 14.1259,
+   "perM": -0.2635
+  },
+  "cupDeg": {
+   "v": 0,
+   "perM": 0
+  },
+  "l": {
+   "v": -1.0526,
+   "perM": 0.1305
+  }
+ },
+ "next": {
+  "length": 100,
+  "targets": {}
+ },
+ "ghost": "built",
+ "readout": "{\"type\":\"road\",\"id\":\"p7\",\"lengthM\":100,\"gripPct\":100,\"turnDeg\":0,\"climbDeg\":0,\"bankFromDeg\":0,\"bankToDeg\":0,\"cupFromDeg\":13.269704675,\"cupToDeg\":13.269704675,\"edgeFromDeg\":0,\"edgeToDeg\":0,\"sliceFrom\":0.64,\"sliceTo\":0.64,\"tubeFromDeg\":0,\"tubeToDeg\":0,\"pitchFromDeg\":0,\"pitchToDeg\":0,\"offsets\":{\"turnDeg\":0,\"climbDeg\":7.951386703658792e-16,\"pitchFromDeg\":0.8896364153194204,\"pitchToDeg\":0.8896364153194212,\"roadLengthM\":100.86007562955771},\"gravityBankFromDeg\":0,\"gravityBankToDeg\":0,\"corner\":null,\"climbCorner\":null}",
+ "newPiece": {
+  "w": [
+   14.1259,
+   14.0527,
+   14.1259,
+   14.1259,
+   14.1259,
+   14.1259,
+   14.1259,
+   14.1259,
+   14.1259,
+   14.1259,
+   14.1259
+  ],
+  "cupDeg": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "extend": "placed"
+}

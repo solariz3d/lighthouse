@@ -1,0 +1,3 @@
+lowpri: pid 6072 priority 10 (BelowNormal is 10)
+{"which":"flatHead","on":{"ghost":"shown","handles":true,"sculptStripShown":false,"samples":346,"s0":590,"firstSharedS":0,"shared":296,"offPlacedHorizM":1.999,"at":572,"offPlacedVertM":0,"ghostOffPlacedAtHeadM":1.6086,"lavenderPx":21388},"off":{"ghost":"none","handles":false,"sculptStripShown":false,"lavenderPx":64}}
+errors [33m0[39m titles zz-headless-test fatal none profileLeft none
