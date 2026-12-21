@@ -80,6 +80,34 @@
       "handback": "exo_memory/handback/p-l393-driveread-O_2026-12-21.md",
       "allow": [],
       "tests": []
+    },
+    {
+      "id": "seam",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l393_seam_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-seam-C_2026-12-21.md",
+      "allow": [],
+      "tests": []
+    },
+    {
+      "id": "blockout2",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l393_blockout2_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-blockout2-C_2026-12-21.md",
+      "allow": [
+        "blender/hub/**"
+      ],
+      "tests": []
+    },
+    {
+      "id": "stills2",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_l393_stills2_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-stills2-B_2026-12-21.md",
+      "allow": [
+        "blender/stills/**"
+      ],
+      "tests": []
     }
   ],
   "edges": [
@@ -132,6 +160,28 @@
         "lap",
         "digest",
         "private",
+        "verdict"
+      ]
+    },
+    {
+      "from": "seam",
+      "to": "blockout2",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "verdict"
+      ]
+    },
+    {
+      "from": "blockout2",
+      "to": "stills2",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "map",
+        "scope",
         "verdict"
       ]
     }
