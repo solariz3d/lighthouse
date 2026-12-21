@@ -118,6 +118,20 @@
         "exo_memory/map/B.md"
       ],
       "tests": []
+    },
+    {
+      "id": "wake",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d757_wake_A_2026-12-21.md",
+      "handback": "exo_memory/handback/p-d757-wake-A_2026-12-21.md",
+      "allow": [
+        "consonance/ui/wake-at-launch.test.js",
+        "exo_memory/handback/p-d757-wake-A_2026-12-21.md",
+        "exo_memory/handback/p-d757-wake-A_2026-12-21_evidence/**"
+      ],
+      "tests": [
+        "consonance/ui/wake-at-launch.test.js"
+      ]
     }
   ],
   "edges": [
