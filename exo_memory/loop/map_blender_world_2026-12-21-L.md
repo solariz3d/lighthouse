@@ -18,6 +18,49 @@ Read before you design anything: `research/t180_hub_design_philosophy_2026-12-21
 - Build to the car's size, and check it at speed (B:684).
 - **Open, his:** curated per-car spots (B:68) or the generated ring (B:248). The kit keeps the ring unless he says otherwise.
 
+## 01:36 L, his: one world, three viewers (the hub, the builder's preview, AC)
+His, word for word (first lines; the rest is in librarian/2026-12-21.laptop.md 01:36): "hell yeah well feel free to start the work when you are ready. You remember the design plan I said, where once the world is made, I want to make a track with the purpose of being around the world of the hub… when the track loads into assetto corsa, it shows the track, and then the hub in its drivable parts around it… there will be the bottom level with a parkade, then a second level parkade, then the third level is the showroom, then the top floor is a roof parkade… It is a grand idea but can work if executed right"
+- **The record holds it already** (B = briefs/t180_home_launcher.md):
+  - The hub inside AC, both ways (12-14 01:17, B:625).
+  - The car meet underneath, with the spiral drive up to the roof (01:19, B:629).
+  - The track released with the hub (01:16, B:623).
+  - The world in the builder's preview (loop/plan_world_in_builder_2026-12-14.md).
+  - New tonight: the four levels, driving off the platform to the pit road, the 1.5-lane traffic, and the helix in the middle going up or down.
+- **What it changes for this lap.** The Blender kit is built to drive on from day one, so it is never rebuilt for AC. One source and three viewers: the hub (glb), the builder's world preview (glb), and AC (kn5).
+- **Seam, checked at the builder's origin/main.** The builder already writes both:
+  - `src/export/gltf.js` writes the glb.
+  - `writeKn5` writes the kn5.
+  - `src/export/acready.js` makes the scene into what AC loads: world-space flattening, since physics fell through otherwise (:5-10), and a txDiffuse on every material (:11-13).
+  - `src/export/blender.js` sends the track to Blender as a glb, keeping AC names (1ROAD_pNN_chunk_k, AC_* markers).
+  - **Not checked:** a path from a Blender glb back into writeKn5. That is the first read for the AC stage.
+- **Must do, added:**
+  - 9. **Kit pieces are named and split for AC physics** from the start: drivable floors and ramps as road surfaces, walls as walls, and visual-only meshes kept apart. Every test runs against a copy that went through acready's rules.
+  - 10. **Driving geometry meets a parking standard**, checked by a test on the exported mesh:
+    - The ramp is at most 12% at the centre line, with transitions at half the grade, at most 6%.
+    - A one-way curve has an inside radius of at least 5.5 m and a lane of at least 4.57 m.
+    - A two-way curve is 9.10 m with a 0.5 m median.
+    - These are Kitchener's sheet, already in the L365 packet:26.
+    - His "single and a half lane", read by the librarian: about 6.9 m (1.5 × 4.6). Two T-180s (2.36 m wide, sizes.js) pass slowly. **His call** between that and the two-way 9.10 m.
+  - 11. **Levels:**
+    - P1 parkade (bottom), P2 parkade, L3 the Showroom, roof parkade.
+    - The helix in the centre joins them all, up and down.
+    - Each turntable platform drives off to a route down to the pit road, which merges into the hub's road.
+    - No spawn points on the turntables.
+    - Floor-to-floor clearance is not set yet: measure it from the car with its jump jacks.
+- **Standing guard, named again (B:628):** "non usable models of each car already there". The T-180 car models are other authors' work. A released track that carries copies ships their meshes to everyone. The honest paths are still:
+  - load each car at run time from the player's own install (CSP track script, to check);
+  - the authors' permission;
+  - stand-ins.
+  His call, and the disagreement stands until he makes it.
+- **Order (his: world first, then the track):**
+  1. This lap: the Showroom kit, drivable to AC's rules.
+  2. The desert and the props.
+  3. The hub track routed round the hub (the 7b plan, B:633: built in code, he picks by driving).
+  4. The builder's world preview.
+  5. AC: the hub building and the track, together, as one release.
+- **The skill pack:** read as his yes ("hell yeah… feel free to start"), on the terms in 01:3x.
+- **Start:** when L392 has landed and he has seen it (wait for all outputs: O and E are still working at 01:36).
+
 ## 01:3x L, his: "look up free open source skills for design and props. Do you think that is required?"
 Looked up (web plus `gh api`). **The best fit is EL4CTEO/blender-skills**: MIT, 28 SKILL.md skills plus 45 headless tools for Blender 5.2/5.3, 6,961 stars, last pushed 2026-12-16. A shallow clone in scratch is at 164b01d.
 - **Why it fits.** It runs Blender in the background, which is the same as our lean for call 2, so no MCP is needed. The skills a kit needs are there: environment-kits (it checks modular pieces against a snap grid and scatters by slope), pbr-materials, texture-baking, lighting-lookdev, export-pipelines, game-optimization and asset-qa.
