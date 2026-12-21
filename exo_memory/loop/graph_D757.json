@@ -1,90 +1,128 @@
 {
   "lap": "D757",
   "base": {
-    "C:/Users/nname/Desktop/lighthouse": "e7e7f47f887a376a61adac2800c4c1196472034f"
+    "C:/Users/nname/Desktop/lighthouse": "ddfae57c75f9284d6d48943d3e9fddd3fab84f9d"
   },
   "nodes": [
     {
-      "id": "usb2",
+      "id": "rust",
       "pane": "A",
-      "packet": "exo_memory/loop/packet_d757_usb2_A_2026-12-21.md",
-      "handback": "exo_memory/handback/p-d757-usb2-A_2026-12-21.md",
+      "packet": "exo_memory/loop/packet_d757_rust_A_2026-12-21.md",
+      "handback": "exo_memory/handback/p-d757-rust-A_2026-12-21.md",
       "allow": [
         "consonance/src-tauri/src/main.rs",
+        "consonance/src-tauri/src/sync_launch.rs",
         "consonance/src-tauri/src/MAP.md",
-        "consonance/MAP.md",
         "consonance/ui/index.html",
         "consonance/ui/app.js",
         "consonance/ui/stick.js",
-        "consonance/ui/usb-mode-wiring.test.js",
-        "consonance/ui/credit-switch-wiring.test.js",
+        "consonance/ui/stick.test.js",
+        "consonance/ui/leave.js",
+        "consonance/ui/leave.test.js",
         "consonance/ui/run-preset-wiring.test.js",
-        "consonance/tools/credit-switch.js",
-        "consonance/tools/credit-switch.test.js",
-        "consonance/tools/gen-consumer.test.js",
-        "consonance/tools/janitor.test.js",
-        "consonance/tools/portable-paths.baseline.json",
-        "exo_memory/handback/p-d757-usb-A_2026-12-21.md",
-        "exo_memory/handback/p-d757-usb-A_2026-12-21_evidence/**",
-        "exo_memory/handback/p-d757-usb2-A_2026-12-21.md",
-        "exo_memory/handback/p-d757-usb2-A_2026-12-21_evidence/**",
+        "consonance/ui/credit-switch-wiring.test.js",
+        "exo_memory/handback/p-d757-rust-A_2026-12-21.md",
+        "exo_memory/handback/p-d757-rust-A_2026-12-21_evidence/**",
         "exo_memory/map/A.md"
       ],
       "tests": [
-        "consonance/tools/credit-switch.test.js",
-        "consonance/tools/janitor.test.js",
-        "consonance/tools/gen-consumer.test.js",
-        "consonance/ui/credit-switch-wiring.test.js",
-        "consonance/ui/run-preset-wiring.test.js"
+        "consonance/ui/credit-switch-wiring.test.js"
       ]
     },
     {
-      "id": "read-usb",
-      "pane": "B",
-      "packet": "exo_memory/loop/packet_d757_read-usb3_B_2026-12-21.md",
-      "handback": "exo_memory/handback/p-d757-read-usb-B_2026-12-21.md",
+      "id": "dev",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d757_dev_O_2026-12-21.md",
+      "handback": "exo_memory/handback/p-d757-dev-O_2026-12-21.md",
       "allow": [
-        "exo_memory/handback/p-d757-read-usb-B_2026-12-21.md",
-        "exo_memory/handback/p-d757-read-usb-B_2026-12-21_evidence/**",
-        "exo_memory/map/B.md"
+        "dev/stick-apply.js",
+        "dev/stick-apply.test.js",
+        "dev/stick-waiter.js",
+        "dev/stick-waiter.test.js",
+        "dev/stick-dirs.test.js",
+        "dev/tail-carry.js",
+        "dev/tail-carry.test.js",
+        "dev/tail-carry.mutants.js",
+        "dev/place-conversations.js",
+        "dev/place-conversations.test.js",
+        "dev/place-conversations.mutants.js",
+        "dev/LEAVING.ps1",
+        "dev/ARRIVING.ps1",
+        "dev/ON-EXIT.ps1",
+        "dev/TAKE-STICK.ps1",
+        "dev/diversity/redact.test.js",
+        "dev/shell/hooks/shell-dir-seam.test.js",
+        "consonance/tools/gen-consumer.js",
+        "consonance/tools/gen-consumer.test.js",
+        "consonance/state-manifest.json",
+        "consonance/tools/leftovers.js",
+        "consonance/tools/leftovers.test.js",
+        "consonance/tools/relaunch.js",
+        "consonance/tools/usage.js",
+        "consonance/tools/usage.test.js",
+        "consonance/tools/close.mutants.js",
+        "consonance/tools/jev-ask.mutants.js",
+        "consonance/tools/state-sync.mutants.js",
+        "consonance/tools/portable-paths.baseline.json",
+        "consonance/launch.ps1",
+        "consonance/launch.fuse.test.js",
+        "exo_memory/handback/p-d757-dev-O_2026-12-21.md",
+        "exo_memory/handback/p-d757-dev-O_2026-12-21_evidence/**",
+        "exo_memory/map/O.md"
+      ],
+      "tests": [
+        "consonance/tools/gen-consumer.test.js",
+        "consonance/tools/leftovers.test.js",
+        "consonance/tools/usage.test.js"
+      ]
+    },
+    {
+      "id": "stamp",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d757_stamp_C_2026-12-21.md",
+      "handback": "exo_memory/handback/p-d757-stamp-C_2026-12-21.md",
+      "allow": [
+        "consonance/tools/chain-status.js",
+        "consonance/tools/chain-status.test.js",
+        "consonance/tools/jev-shadow-runner.js",
+        "exo_memory/handback/p-d757-stamp-C_2026-12-21.md",
+        "exo_memory/handback/p-d757-stamp-C_2026-12-21_evidence/**",
+        "exo_memory/map/C.md"
+      ],
+      "tests": [
+        "consonance/tools/chain-status.test.js"
+      ]
+    },
+    {
+      "id": "prose",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d757_prose_P_2026-12-21.md",
+      "handback": "exo_memory/handback/p-d757-prose-P_2026-12-21.md",
+      "allow": [
+        "README.md",
+        "consonance/README.md",
+        "consonance/GUIDE.md",
+        "exo_memory/handback/p-d757-prose-P_2026-12-21.md",
+        "exo_memory/map/P.md"
       ],
       "tests": []
     },
     {
-      "id": "guide",
-      "pane": "P",
-      "packet": "exo_memory/loop/packet_d757_guide_P_2026-12-21.md",
-      "handback": "exo_memory/handback/p-d757-guide-P_2026-12-21.md",
+      "id": "read4",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d757_read4_B_2026-12-21.md",
+      "handback": "exo_memory/handback/p-d757-read4-B_2026-12-21.md",
       "allow": [
-        "consonance/GUIDE.md",
-        "exo_memory/handback/p-d757-guide-P_2026-12-21.md",
-        "exo_memory/handback/p-d757-guide-P_2026-12-21_evidence/**",
-        "exo_memory/map/P.md"
+        "exo_memory/handback/p-d757-read4-B_2026-12-21.md",
+        "exo_memory/handback/p-d757-read4-B_2026-12-21_evidence/**",
+        "exo_memory/map/B.md"
       ],
       "tests": []
     }
   ],
   "edges": [
-    {
-      "from": "usb2",
-      "to": "read-usb",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "map",
-        "scope",
-        "tests",
-        "verdict"
-      ]
-    }
+    { "from": "rust", "to": "read4", "gates": ["lap", "digest", "private", "map", "scope", "tests", "verdict"] },
+    { "from": "dev", "to": "read4", "gates": ["lap", "digest", "private", "map", "scope", "tests", "verdict"] }
   ],
-  "land_gates": [
-    "lap",
-    "digest",
-    "private",
-    "map",
-    "scope",
-    "verdict"
-  ]
+  "land_gates": ["lap", "digest", "private", "map", "scope", "verdict"]
 }
