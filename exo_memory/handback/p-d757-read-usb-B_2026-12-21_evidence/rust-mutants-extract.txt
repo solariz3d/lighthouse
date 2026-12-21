@@ -1,0 +1,6 @@
+start=21:27:59Z
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+   Compiling consonance v0.2.0 (C:\consonance-scratch\b-d757-read-usb-a\consonance\src-tauri)
+test result: ok. 2046 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 867.33s
+rc=0
+end=21:42:37Z
