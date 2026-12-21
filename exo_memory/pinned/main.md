@@ -44,9 +44,8 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Packets that make a model call name the model (default fable since 12-18).
 - Ledger gap: edge gates read no verdict (the gate being repaired).
 
-- D749 FILED 09:2x 12-20 (all-clear 15:19Z), origin c3b2d6b26. Close: loop/map_d749_red_2026-12-20-D.md "Close".
-- D750 FILED 11:5x 12-20: e7befe146; exe .incoming-d750 089f4926, live at his restart. My slip: a records-only push (93eae2f68..0b5b56d0a), against the core.
-- D751 FILED 15:1x 12-20 (all-clear 21:14Z): 74499bf37 on origin eb4e53ca4; installed briefs = origin blobs and incoming-d751 ff6bfd70, hashed by me.
-- NOW: D752, queue item 1 (packet+graph 605f98627, registered blob d8a4bd29, roots A P O C B, join E). LAP.md row by me (cf244aac1).
-- NEXT, one lap at a time: the librarian's queue, librarian/2026-12-18.md:138 (her ring 20:04Z): (1) D752, in flight; (2) cut list 8 (held on E's BLOCKING) and 12 (graph card in my core), loop/cut_list_ceremony_2026-12-20-D.md; (3) E's L391 wake falsifier; (4) the Third Place's missing core (CORE INTAKE FALLBACK). His, not routed: slider, launcher six, R3 STOP, fused-sense, design/films.
+- D749-D751 FILED 12-20 (detail in this file's git history).
+- D752 FILED 21:1x 12-20 (all-clear 03:16Z), origin a7df3793f, four landings. Main's delete-gate is back to base a8fbc91b = installed; the rework is owed from d752-gates2-O 593638f67 with E's review1-3 as its attack set (first row prefix-row.test.cjs). Lessons: a record already on main is what the gates read; after a pass's one ring a later red is ledger-only, so look at the panes; two read rounds, then pull the item from the lap.
+- NOW: D753, queue item 2 = cut list 12 only (8 landed in D749 pass 3, c3b2d6b26). Graph 376e791a5, blob 090ad400, root card -> B; Harmonia lands + installs core/main.md.
+- NEXT: queue (3) E's L391 wake falsifier; (4) the Third Place's missing core (CORE INTAKE FALLBACK). His, not routed: slider, launcher six, R3 STOP, fused-sense, design/films; harmonia/ ship-or-private; E/O worktree + e-d752-target deletes.
 - THEN, his 14:1x word (librarian/2026-12-18.md:139, verbatim there): after queue item 4's all-clear, one close lap: every uncommitted file committed, his :140 word: no "held"; each worktree commit not on origin (59 rows) pushed as its branch, or a handoff line with the sha showing it in main or superseded; Harmonia pushes, gate scan on each (shape: 12-15 handoff). Then the librarian writes the 12-20 handoff, verified on origin. Done = full handoff-check, no OWED row but his decisions and L's. Deletes, worktree cleanup, his files: his word. Private projects never pushed.
