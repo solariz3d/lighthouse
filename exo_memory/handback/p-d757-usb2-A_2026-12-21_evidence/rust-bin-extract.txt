@@ -1,0 +1,10 @@
+# extract of C:/consonance-scratch/a-d757-usb-ev/usb2-rust-bin.txt (full log in scratch, 2194 lines)
+# cmd: heavy-run --run --priority belownormal -- cargo test --bin consonance --no-fail-fast (CARGO_TARGET_DIR=C:/consonance-scratch/a-d739-target)
+2026-12-21T21:03:26Z
+test result: ok. 2046 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 851.55s
+exit 0
+test intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000 ... ok
+test mcp::haiku_read_tests::every_seat_carries_haiku_read_and_the_third_place_does_not ... ok
+test mcp::haiku_read_tests::a_question_with_shell_characters_is_one_argument ... ok
+test mcp::haiku_read_tests::the_verb_returns_the_tools_output_unchanged ... ok
+2026-12-21T21:17:39Z

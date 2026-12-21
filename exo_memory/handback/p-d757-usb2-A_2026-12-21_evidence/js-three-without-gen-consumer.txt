@@ -1,0 +1,352 @@
+TAP version 13
+# Subtest: a JSON true turns the switch on, read from <home>/.consonance.json
+ok 1 - a JSON true turns the switch on, read from <home>/.consonance.json
+  ---
+  duration_ms: 0.8957
+  type: 'test'
+  ...
+# Subtest: a JSON false is off and says it is false
+ok 2 - a JSON false is off and says it is false
+  ---
+  duration_ms: 0.101
+  type: 'test'
+  ...
+# Subtest: an absent key is off and says it is absent
+ok 3 - an absent key is off and says it is absent
+  ---
+  duration_ms: 0.0625
+  type: 'test'
+  ...
+# Subtest: a truthy value that is not a JSON true is off, naming its type
+ok 4 - a truthy value that is not a JSON true is off, naming its type
+  ---
+  duration_ms: 0.1759
+  type: 'test'
+  ...
+# Subtest: a missing file is off and says the file does not exist
+ok 5 - a missing file is off and says the file does not exist
+  ---
+  duration_ms: 0.1313
+  type: 'test'
+  ...
+# Subtest: an unreadable file is off, naming the error code and not the home path
+ok 6 - an unreadable file is off, naming the error code and not the home path
+  ---
+  duration_ms: 0.09
+  type: 'test'
+  ...
+# Subtest: a file that is not JSON, or JSON that is not an object, is off
+ok 7 - a file that is not JSON, or JSON that is not an object, is off
+  ---
+  duration_ms: 0.1752
+  type: 'test'
+  ...
+# Subtest: a byte-order mark before the JSON is accepted, as the app writes UTF-8 either way
+ok 8 - a byte-order mark before the JSON is accepted, as the app writes UTF-8 either way
+  ---
+  duration_ms: 0.1325
+  type: 'test'
+  ...
+# Subtest: a home folder that cannot be found is off
+ok 9 - a home folder that cannot be found is off
+  ---
+  duration_ms: 0.1277
+  type: 'test'
+  ...
+# Subtest: (a) an old room temp folder is deleted, a young one kept, a stranger's and a not-quite-shaped name left alone
+ok 10 - (a) an old room temp folder is deleted, a young one kept, a stranger's and a not-quite-shaped name left alone
+  ---
+  duration_ms: 15.6209
+  type: 'test'
+  ...
+# Subtest: (a) a folder whose top is old but which holds a fresh file is kept (age is the NEWEST thing inside)
+ok 11 - (a) a folder whose top is old but which holds a fresh file is kept (age is the NEWEST thing inside)
+  ---
+  duration_ms: 4.9139
+  type: 'test'
+  ...
+# Subtest: (a) a folder with a link inside is kept and named, and the link's target survives
+ok 12 - (a) a folder with a link inside is kept and named, and the link's target survives
+  ---
+  duration_ms: 5.8065
+  type: 'test'
+  ...
+# Subtest: (b) an old task output is MOVED to the archive, a young one and a cited one stay where they are
+ok 13 - (b) an old task output is MOVED to the archive, a young one and a cited one stay where they are
+  ---
+  duration_ms: 9.8498
+  type: 'test'
+  ...
+# Subtest: (b) with no archive drive nothing is moved or deleted
+ok 14 - (b) with no archive drive nothing is moved or deleted
+  ---
+  duration_ms: 3.6774
+  type: 'test'
+  ...
+# Subtest: (c) an idle cargo target in a scratchpad is deleted; a young one, and a target-named folder without cargo's tag, are kept
+ok 15 - (c) an idle cargo target in a scratchpad is deleted; a young one, and a target-named folder without cargo's tag, are kept
+  ---
+  duration_ms: 11.6493
+  type: 'test'
+  ...
+# Subtest: (d) a merged, idle worktree's target is deleted; an unmerged one's, a young one's and a locked one's are kept
+ok 16 - (d) a merged, idle worktree's target is deleted; an unmerged one's, a young one's and a locked one's are kept
+  ---
+  duration_ms: 2256.0018
+  type: 'test'
+  ...
+# Subtest: (d) a lock that records no tree keeps every worktree target; a main checkout's target is never a candidate
+ok 17 - (d) a lock that records no tree keeps every worktree target; a main checkout's target is never a candidate
+  ---
+  duration_ms: 1504.94
+  type: 'test'
+  ...
+# Subtest: a dry run changes nothing: every candidate of every class is still there, byte for byte
+ok 18 - a dry run changes nothing: every candidate of every class is still there, byte for byte
+  ---
+  duration_ms: 51.4617
+  type: 'test'
+  ...
+# Subtest: the last line of defence: a drive root, D:, the keeper's folders and anything outside its class root are refused at the act
+ok 19 - the last line of defence: a drive root, D:, the keeper's folders and anything outside its class root are refused at the act
+  ---
+  duration_ms: 0.5538
+  type: 'test'
+  ...
+# Subtest: the prefixes are read from this repository's own source: mkdtemp literals and the Rust format! heads
+ok 20 - the prefixes are read from this repository's own source: mkdtemp literals and the Rust format! heads
+  ---
+  duration_ms: 157.9192
+  type: 'test'
+  ...
+# Subtest: (d) a worktree used in git within 24 h keeps its target even when the target itself is old
+ok 21 - (d) a worktree used in git within 24 h keeps its target even when the target itself is old
+  ---
+  duration_ms: 544.3237
+  type: 'test'
+  ...
+# Subtest: the act re-checks: a folder that turned young between the plan and --apply is skipped, not deleted
+ok 22 - the act re-checks: a folder that turned young between the plan and --apply is skipped, not deleted
+  ---
+  duration_ms: 4.5419
+  type: 'test'
+  ...
+# Subtest: the act refuses a forged entry outside its class root: recorded as an error, and the folder is still there
+ok 23 - the act refuses a forged entry outside its class root: recorded as an error, and the folder is still there
+  ---
+  duration_ms: 3.6936
+  type: 'test'
+  ...
+# Subtest: D287-e2 config: a root is the env override, else the ~/.consonance.json key, else nothing (a blank value is nothing)
+ok 24 - D287-e2 config: a root is the env override, else the ~/.consonance.json key, else nothing (a blank value is nothing)
+  ---
+  duration_ms: 0.1325
+  type: 'test'
+  ...
+# Subtest: D287-e2 config: with no archive configured (b) moves nothing; with no worktrees folder (d) is not run; each is SAID, naming its key
+ok 25 - D287-e2 config: with no archive configured (b) moves nothing; with no worktrees folder (d) is not run; each is SAID, naming its key
+  ---
+  duration_ms: 545.1048
+  type: 'test'
+  ...
+# Subtest: (b)(c) only the room's Claude projects: another project's old log and idle target are not a class at all
+ok 26 - (b)(c) only the room's Claude projects: another project's old log and idle target are not a class at all
+  ---
+  duration_ms: 6.0148
+  type: 'test'
+  ...
+# Subtest: (e) a clean worktree whose every patch is in main, idle over 24 h, is removed with git, logged, and its branch kept
+ok 27 - (e) a clean worktree whose every patch is in main, idle over 24 h, is removed with git, logged, and its branch kept
+  ---
+  duration_ms: 1629.071
+  type: 'test'
+  ...
+# Subtest: (e) kept, each with its reason and still on disk: dirty, untracked, unlanded, locked, link-holding, young, and a live pane's
+ok 28 - (e) kept, each with its reason and still on disk: dirty, untracked, unlanded, locked, link-holding, young, and a live pane's
+  ---
+  duration_ms: 3079.7172
+  type: 'test'
+  ...
+# Subtest: (e) a live pane's own working directory is never a candidate
+ok 29 - (e) a live pane's own working directory is never a candidate
+  ---
+  duration_ms: 624.4543
+  type: 'test'
+  ...
+# Subtest: (e) the act re-checks: a worktree that turned dirty after the plan is kept, never forced
+ok 30 - (e) the act re-checks: a worktree that turned dirty after the plan is kept, never forced
+  ---
+  duration_ms: 1487.7569
+  type: 'test'
+  ...
+# Subtest: (e) a worktree outside worktrees_dir is reported as a stray and never removed
+ok 31 - (e) a worktree outside worktrees_dir is reported as a stray and never removed
+  ---
+  duration_ms: 517.4453
+  type: 'test'
+  ...
+# Subtest: (e) a main checkout under the folder, and any worktree while a lock records no tree, are kept
+ok 32 - (e) a main checkout under the folder, and any worktree while a lock records no tree, are kept
+  ---
+  duration_ms: 808.6649
+  type: 'test'
+  ...
+# Subtest: (e) git's own refusal is the last line: facts that say clean cannot remove a worktree with an untracked file (no --force)
+ok 33 - (e) git's own refusal is the last line: facts that say clean cannot remove a worktree with an untracked file (no --force)
+  ---
+  duration_ms: 697.1252
+  type: 'test'
+  ...
+# Subtest: (e) a landed clean worktree in the SECOND listed folder is removed; one in an unlisted folder is only reported
+ok 34 - (e) a landed clean worktree in the SECOND listed folder is removed; one in an unlisted folder is only reported
+  ---
+  duration_ms: 1343.566
+  type: 'test'
+  ...
+# Subtest: (e) a drive root in the list is refused and said: nothing under it is read, the rest of the list still runs
+ok 35 - (e) a drive root in the list is refused and said: nothing under it is read, the rest of the list still runs
+  ---
+  duration_ms: 431.7204
+  type: 'test'
+  ...
+# Subtest: (e) worktrees_dirs config: the env override (path-list), else the ~/.consonance.json array, else [worktrees_dir]
+ok 36 - (e) worktrees_dirs config: the env override (path-list), else the ~/.consonance.json array, else [worktrees_dir]
+  ---
+  duration_ms: 0.2057
+  type: 'test'
+  ...
+# Subtest: a hold keeps an (a) temp folder, a (b) log in a held session and a (c) cargo target in a held scratchpad: kept as "a hold", reason listed, nothing removed
+ok 37 - a hold keeps an (a) temp folder, a (b) log in a held session and a (c) cargo target in a held scratchpad: kept as "a hold", reason listed, nothing removed
+  ---
+  duration_ms: 23.227
+  type: 'test'
+  ...
+# Subtest: a hold keeps a (d) worktree target and an (e) worktree that every other rule would remove
+ok 38 - a hold keeps a (d) worktree target and an (e) worktree that every other rule would remove
+  ---
+  duration_ms: 988.2586
+  type: 'test'
+  ...
+# Subtest: a held folder NESTED deep inside a candidate keeps the whole candidate; an invalid LAP.json inside keeps it too
+ok 39 - a held folder NESTED deep inside a candidate keeps the whole candidate; an invalid LAP.json inside keeps it too
+  ---
+  duration_ms: 9.2061
+  type: 'test'
+  ...
+# Subtest: the act re-checks the hold: a folder held AFTER the plan is skipped at --apply, said in skipped and ledgered, and still on disk
+ok 40 - the act re-checks the hold: a folder held AFTER the plan is skipped at --apply, said in skipped and ledgered, and still on disk
+  ---
+  duration_ms: 5.5592
+  type: 'test'
+  ...
+# Subtest: a dry run says what is held and writes nothing, not even the ledger
+ok 41 - a dry run says what is held and writes nothing, not even the ledger
+  ---
+  duration_ms: 4.3595
+  type: 'test'
+  ...
+# Subtest: (f) a store blob no lap links and no seal names is removed at --apply with a ledger line by path; a linked blob is kept; a dry run removes nothing
+ok 42 - (f) a store blob no lap links and no seal names is removed at --apply with a ledger line by path; a linked blob is kept; a dry run removes nothing
+  ---
+  duration_ms: 19.5666
+  type: 'test'
+  ...
+# Subtest: (f) a blob named by a seal younger than N days is kept, one named only by an older seal is removed; N is store_days, 30 when unset
+ok 43 - (f) a blob named by a seal younger than N days is kept, one named only by an older seal is removed; N is store_days, 30 when unset
+  ---
+  duration_ms: 21.0864
+  type: 'test'
+  ...
+# Subtest: (f) a lap sealed by scratch.js keeps its store blob while the seal is young, and frees it once the seal is older than N days
+ok 44 - (f) a lap sealed by scratch.js keeps its store blob while the seal is young, and frees it once the seal is older than N days
+  ---
+  duration_ms: 28.8883
+  type: 'test'
+  ...
+# Subtest: (f) is not run, and says why: no archive, no archive folder, a seal that does not read, the heavy-run hold, no ledger folder, a bad store_days
+ok 45 - (f) is not run, and says why: no archive, no archive folder, a seal that does not read, the heavy-run hold, no ledger folder, a bad store_days
+  ---
+  duration_ms: 79.2883
+  type: 'test'
+  ...
+# Subtest: (f) a blob whose last link went less than a day ago is kept as young; files in the store that are not blobs are never candidates
+ok 46 - (f) a blob whose last link went less than a day ago is kept as young; files in the store that are not blobs are never candidates
+  ---
+  duration_ms: 15.0625
+  type: 'test'
+  ...
+# Subtest: (f) the act re-checks: a blob linked again after the plan is skipped and still there; a hold on the store keeps every blob
+ok 47 - (f) the act re-checks: a blob linked again after the plan is skipped and still there; a hold on the store keeps every blob
+  ---
+  duration_ms: 15.2662
+  type: 'test'
+  ...
+# Subtest: (g) an open lap with no write for three days is listed by owner and never removed; a young lap and a folder with no LAP.json are not listed
+ok 48 - (g) an open lap with no write for three days is listed by owner and never removed; a young lap and a folder with no LAP.json are not listed
+  ---
+  duration_ms: 10.2667
+  type: 'test'
+  ...
+# Subtest: (g) a folder of a seat's letter with no LAP.json and no write for three days is listed by owner with its size, never removed (librarian 03:50Z)
+ok 49 - (g) a folder of a seat's letter with no LAP.json and no write for three days is listed by owner with its size, never removed (librarian 03:50Z)
+  ---
+  duration_ms: 12.5181
+  type: 'test'
+  ...
+# Subtest: (g) more than eight folders of one owner: eight named, the rest counted, so the report stays short
+ok 50 - (g) more than eight folders of one owner: eight named, the rest counted, so the report stays short
+  ---
+  duration_ms: 10.7018
+  type: 'test'
+  ...
+# Subtest: the Settings tab has the checkbox with its label
+ok 51 - the Settings tab has the checkbox with its label
+  ---
+  duration_ms: 0.7026
+  type: 'test'
+  ...
+# Subtest: its note says it is off by default, what on and off mean, and that it needs the API key
+ok 52 - its note says it is off by default, what on and off mean, and that it needs the API key
+  ---
+  duration_ms: 0.1553
+  type: 'test'
+  ...
+# Subtest: the checkbox sits right after the ambient location field
+ok 53 - the checkbox sits right after the ambient location field
+  ---
+  duration_ms: 0.5762
+  type: 'test'
+  ...
+# Subtest: load(): a JSON true ticks the box
+ok 54 - load(): a JSON true ticks the box
+  ---
+  duration_ms: 0.6291
+  type: 'test'
+  ...
+# Subtest: load(): absent, false, a string, a number or null leave the box unticked
+ok 55 - load(): absent, false, a string, a number or null leave the box unticked
+  ---
+  duration_ms: 2.058
+  type: 'test'
+  ...
+# Subtest: persist(): the box is written back as a boolean (ticked true, unticked false)
+ok 56 - persist(): the box is written back as a boolean (ticked true, unticked false)
+  ---
+  duration_ms: 1.0194
+  type: 'test'
+  ...
+# Subtest: persist(): the setting is written before save_config, inside persist()
+ok 57 - persist(): the setting is written before save_config, inside persist()
+  ---
+  duration_ms: 0.1558
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17054.3436
