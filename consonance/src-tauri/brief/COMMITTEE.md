@@ -224,6 +224,14 @@ seat's in-flight file. Checkable from git history.*
   Why (D751, lever 1, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:19): at D749 two panes' verdict-line form reds went
   down the graph and cost a pass and its full check, for fixes of one line each (map :9-10). The set and the bound are
   `graph_gates.rs` `is_form` and `graph.rs` `form_return` (`exo_memory/handback/p-d751-form-C_2026-12-20.md`).
+- Write it to be stopped early. Its FIRST BLOCK, line 1 up to the first `## ` heading, is the summary the next pane can
+  stop at: the `VERDICT:` line, a `READ FIRST opened:` line when the packet carries READ FIRST, and what was done and found,
+  in at most 15 non-blank lines. Detail goes under `## ` headings, each claim cited as path:line, never pasted whole.
+  `hand_on` refuses a hand-back over 16,000 bytes, or a first block past 15 non-blank lines, naming the bar; nothing is
+  recorded, so cut it and hand on again (`graph.rs` `HANDBACK_BAR_BYTES`, `FIRST_BLOCK_LINES`). A packet's pointers to the
+  lap's map, research and hand-backs carry line ranges; read those lines, not the whole document.
+  Why (L395, M4 and M5, `exo_memory/loop/map_token_plumbing_2026-12-21-L.md`:20-22, :34-35): a hand-back costs twice,
+  written in your context and read whole in the next; L393's ran to 26k.
 - `hand_on` carries only the path, so the BASE and NEXT lines below end the hand-back file itself; the graph's `map` and
   `scope` gates read its `BASE:` line there (`graph_gates.rs`).
 - When the lap changed a repository, carry one line per repository above the `NEXT:` line,

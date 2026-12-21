@@ -168,6 +168,65 @@ function findCitation(text, exists, shaOk) {
   return findCitationDetail(text, exists, shaOk).kind;
 }
 
+// ── RANGED POINTERS (L395 M5): a room document is named with the lines a pane needs ──────────────
+//
+// WHY: a builder's job grows inside itself, and whole reads of room documents are a large part of
+// it: C's job read the lap's map 5 times and spent 54k on room documents; one hand-back read whole
+// cost 9.6k (research/token_plumbing_measured_2026-12-21.md :75-87). A packet that says "read the
+// map" gets the map read whole. So an order, and any packet it names, should give each room
+// document as `path:N-M`.
+//
+// A ROOM DOCUMENT is an existing file under exo_memory/ that is the lap's map (`loop/map_*.md`),
+// research (`research/*.md`) or a hand-back (`handback/*.md`). `research/INDEX.md` is exempt: it is
+// the index the packets ask every pane to scan. A path that does not exist is a file to WRITE (the
+// pane's own hand-back), not a read, so it is silent. A pointer is RANGED when a line range follows
+// the path (`map.md:18-22`), or its own line carries a range token after it (`… map.md — the
+// finding :18-22`), which is how packets write it. WARN ONLY, never ask or deny: a whole read can be
+// right, and the pane decides.
+const ROOM_DOC = /(?:exo_memory\/)?(?:research\/|handback\/|loop\/map_)[A-Za-z0-9_.\-\/]*\.md/g;
+const RANGE_AFTER = /(?:^|[\s(])(?:\S*\.md)?:\d+(?:-\d+)?\b/;
+
+/// The room-document pointers in `text` that carry no line range, repo-relative and deduplicated.
+/// `exists` takes a repo-relative path. Pure, so each direction is pinned without a repo.
+function unrangedRoomPointers(text, exists) {
+  if (typeof text !== 'string' || !text) return [];
+  const out = [];
+  for (const line of text.replace(/\\/g, '/').split('\n')) {
+    ROOM_DOC.lastIndex = 0;
+    let m;
+    while ((m = ROOM_DOC.exec(line))) {
+      const before = line[m.index - 1];
+      // a path segment must START here: `research/` inside `consonance/research/` is not the room's;
+      // `exo_memory/` may sit under any checkout (`C:/Consonance/lighthouse/exo_memory/...`)
+      if (before && !/[\s`'"(\[]/.test(before) && !(before === '/' && m[0].startsWith('exo_memory/'))) continue;
+      const rel = m[0].startsWith('exo_memory/') ? m[0] : 'exo_memory/' + m[0];
+      if (rel === 'exo_memory/research/INDEX.md' || out.includes(rel)) continue;
+      const rest = line.slice(m.index + m[0].length);
+      if (/^:\d+/.test(rest) || RANGE_AFTER.test(rest)) continue;
+      if (exists(rel)) out.push(rel);
+    }
+  }
+  return out;
+}
+
+/// The warning line for an order: its own unranged room pointers, and those of every packet
+/// (`exo_memory/loop/packet_*.md`) it names, read from the room. null when there are none. `read`
+/// takes a repo-relative path and returns its text or null.
+function rangeNote(text, exists, read) {
+  if (typeof text !== 'string' || !text) return null;
+  const found = unrangedRoomPointers(text, exists).map((p) => p + ' (in the order)');
+  const packets = new Set((text.replace(/\\/g, '/').match(/exo_memory\/loop\/packet_[A-Za-z0-9_.\-]+\.md/g) || []));
+  for (const pk of packets) {
+    const body = read(pk);
+    if (typeof body !== 'string') continue;
+    for (const p of unrangedRoomPointers(body, exists)) found.push(p + ' (in ' + pk + ')');
+  }
+  if (!found.length) return null;
+  return 'RANGED POINTERS: ' + found.length + ' room-document pointer(s) carry no line range, so the pane will read ' +
+    'each whole: ' + found.join('; ') + '. Name the lines it needs as path:N-M (BUILDING.md, "What a dispatch ' +
+    'carries"). A warning: the order is sent.';
+}
+
 /// The question. It has to be answerable and specific, or it becomes the nag it replaces.
 function buildQuestion(verb, dirty) {
   const who = verb.endsWith('call_chair') ? 'the orchestrator' : 'that seat';
@@ -432,7 +491,12 @@ function main() {
       hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: lap.reason } }));
     process.exit(0);
   }
-  const lapNote = lap && lap.reason;
+  // L395 M5: the order's room-document pointers, and its packets', with no line range. Warn only,
+  // after the lap's note on the same channel, so an order with none prints exactly as before.
+  const read = (p) => { try { return fs.readFileSync(path.join(REPO, p), 'utf8'); } catch (_) { return null; } };
+  let ranged = null;
+  try { ranged = rangeNote(text, exists, read); } catch (_) { ranged = null; }   // fails open, as the gate does
+  const lapNote = [lap && lap.reason, ranged].filter(Boolean).join('\n\n') || null;
 
   const detail = findCitationDetail(text, exists, shaOk);
   const cited = detail.kind;
@@ -706,6 +770,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-  findCitation, findCitationDetail, buildQuestion, DISPATCH_VERBS, isStopOrder, lapDecision, lapCheck, LEDGER_FAULT_EXPORT,
+  findCitation, findCitationDetail, buildQuestion, DISPATCH_VERBS, unrangedRoomPointers, rangeNote, isStopOrder, lapDecision, lapCheck, LEDGER_FAULT_EXPORT,
   TEST_SIGNATURE, TEST_BURST_MS, matchesSignature, classifyLedger, transcriptDirFor, openedIn,
 };

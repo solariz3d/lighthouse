@@ -1358,6 +1358,61 @@ test('lap hook: with the room\'s own reader, a status the ledger does not define
   assert.strictEqual(isDeny(fireLap(dir, order('L900 (O): STOP the push'))), false, 'a stop passes');
 });
 
+// ── L395 M5: ranged pointers. A room document named with no line range warns; nothing is held back ──
+const rangeGate = () => require('./dispatch-gate.js');
+const ROOM_DOCS = new Set(['exo_memory/loop/map_x_2026-12-21-L.md', 'exo_memory/research/r_2026-12-21.md',
+  'exo_memory/handback/p-l1-n-A_2026-12-21.md', 'exo_memory/research/INDEX.md', 'exo_memory/research/notes.md']);  // notes.md exists in the room too: only the segment rule keeps consonance/research/ silent
+const roomExists = (p) => ROOM_DOCS.has(p);
+
+test('ranged pointers: a room document with a line range passes', () => {
+  const { unrangedRoomPointers } = rangeGate();
+  for (const t of ['read `exo_memory/loop/map_x_2026-12-21-L.md:18-22`', 'see research/r_2026-12-21.md:40',
+                   '`research/r_2026-12-21.md` — where it goes. Totals :32-40; by source :42-57',
+                   'C:\\Consonance\\lighthouse\\exo_memory\\handback\\p-l1-n-A_2026-12-21.md:1-15']) {
+    assert.deepStrictEqual(unrangedRoomPointers(t, roomExists), [], t);
+  }
+});
+
+test('ranged pointers: a bare room document warns, naming the path, and the order still goes', () => {
+  const { unrangedRoomPointers, rangeNote } = rangeGate();
+  assert.deepStrictEqual(unrangedRoomPointers('read the map, exo_memory/loop/map_x_2026-12-21-L.md, then build', roomExists),
+    ['exo_memory/loop/map_x_2026-12-21-L.md']);
+  assert.deepStrictEqual(unrangedRoomPointers('C:/Consonance/lighthouse/exo_memory/handback/p-l1-n-A_2026-12-21.md', roomExists),
+    ['exo_memory/handback/p-l1-n-A_2026-12-21.md'], 'an absolute path is the same room document');
+  const note = rangeNote('see research/r_2026-12-21.md', roomExists, () => null);
+  assert.ok(note.startsWith('RANGED POINTERS: 1 ') && note.includes('exo_memory/research/r_2026-12-21.md (in the order)') &&
+    note.includes('path:N-M') && note.includes('the order is sent'), note);
+});
+
+test('ranged pointers: a non-room path, a file to write, and the research index are silent', () => {
+  const { unrangedRoomPointers } = rangeGate();
+  for (const t of ['consonance/src-tauri/src/graph.rs', 'consonance/research/notes.md', 'exo_memory/research/INDEX.md',
+                   'Hand-back: exo_memory/handback/p-l395-handbar-P_2026-12-21.md (to write; not on disk)', '', null]) {
+    assert.deepStrictEqual(unrangedRoomPointers(t, roomExists), [], String(t));
+  }
+});
+
+test('ranged pointers: a packet the order names is read, and its bare pointers warn with the packet named', () => {
+  const { rangeNote } = rangeGate();
+  const pk = 'exo_memory/loop/packet_l1_n_2026-12-21.md';
+  const read = (p) => (p === pk ? 'READ FIRST: `exo_memory/research/r_2026-12-21.md`\nmap :18-22 of exo_memory/loop/map_x_2026-12-21-L.md:18-22' : null);
+  const note = rangeNote('Your packet: C:\\Consonance\\lighthouse\\' + pk.replace(/\//g, '\\'), roomExists, read);
+  assert.ok(note && note.includes('exo_memory/research/r_2026-12-21.md (in ' + pk + ')') && !note.includes('map_x'), String(note));
+  assert.strictEqual(rangeNote('Your packet: ' + pk, roomExists, () => null), null, 'an unreadable packet is silent');
+});
+
+test('ranged pointers: the hook prints the warning beside the order and never asks or denies on it', () => {
+  const repo = require('../tools/scratch.js').mkdtemp('dg-range-');
+  fs.mkdirSync(path.join(repo, 'exo_memory', 'research'), { recursive: true });
+  fs.writeFileSync(path.join(repo, 'exo_memory', 'research', 'r_2026-12-21.md'), 'x\n');
+  const bare = runHook({ tool_name: 'mcp__consonance__call_chair', tool_input: { text: 'read exo_memory/research/r_2026-12-21.md' } }, { FERRY_REPO: repo });
+  const j = JSON.parse(bare.stdout);
+  assert.ok(/RANGED POINTERS: 1 /.test(j.systemMessage), bare.stdout);
+  assert.strictEqual(j.hookSpecificOutput, undefined, 'a cited order with a bare pointer is not stopped: ' + bare.stdout);
+  const ok = runHook({ tool_name: 'mcp__consonance__call_chair', tool_input: { text: 'read exo_memory/research/r_2026-12-21.md:1-2' } }, { FERRY_REPO: repo });
+  assert.strictEqual(ok.stdout, '', 'a ranged pointer prints nothing: ' + ok.stdout);
+});
+
 test('RESTORED — the gate source is byte-identical to what was loaded; no mutant touched it', () => {
   const now = crypto.createHash('sha256').update(fs.readFileSync(HOOK)).digest('hex');
   assert.strictEqual(now, SOURCE_SHA_AT_START, 'dispatch-gate.js changed on disk during the run');

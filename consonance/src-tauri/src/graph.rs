@@ -1177,6 +1177,45 @@ fn unclaim(key: &str) {
     }
 }
 
+/// L395 (P), M4: THE HAND-BACK SIZE BAR. A hand-back costs twice: written in the pane's context, then read whole by the next pane
+/// and Harmonia. `hand_on` refuses one over `HANDBACK_BAR_BYTES`, or one whose FIRST BLOCK runs past `FIRST_BLOCK_LINES` non-blank
+/// lines, before its claim: no row, nothing down the graph, the pane cuts it and hands on again. The first block is line 1 up to
+/// the first line that begins `## ` (the first section heading), so a gate can find its end without reading prose; with no such
+/// heading the whole file is the first block. It is the summary the next pane can stop at. Both numbers are the room's reversible
+/// call, measured on 12-14..12-21's 352 hand-backs (handback/p-l395-handbar-P_2026-12-21.md): bytes p50 9,288, p90 14,819, p95
+/// 19,189, max 35,254; first block p90 8 non-blank lines, max 21.
+pub(crate) const HANDBACK_BAR_BYTES: usize = 16_000;
+pub(crate) const FIRST_BLOCK_LINES: usize = 15;
+
+/// The non-blank lines of the first block: line 1 up to the first `## ` heading.
+pub(crate) fn first_block_lines(text: &str) -> usize {
+    text.lines().take_while(|l| !l.starts_with("## ")).filter(|l| !l.trim().is_empty()).count()
+}
+
+/// The refusal for a hand-back over the bar, naming the bar; None when it is under both.
+pub(crate) fn handback_bar(handback: &str, text: &str) -> Option<String> {
+    let mut over = Vec::new();
+    if text.len() > HANDBACK_BAR_BYTES {
+        over.push(format!("it is {} bytes, over the hand-back bar of {HANDBACK_BAR_BYTES} bytes (HANDBACK_BAR_BYTES)", text.len()));
+    }
+    let first = first_block_lines(text);
+    if first > FIRST_BLOCK_LINES {
+        over.push(format!(
+            "its first block (line 1 to the first `## ` heading) has {first} non-blank lines, over the first-block bar of \
+             {FIRST_BLOCK_LINES} (FIRST_BLOCK_LINES)"
+        ));
+    }
+    if over.is_empty() {
+        return None;
+    }
+    Some(format!(
+        "refused (the hand-back size bar): {handback}: {}. Nothing was recorded and nothing went down the graph. Cut it: the first \
+         block is the summary the next pane stops at; detail goes under `## ` headings, cited as path:line, never pasted whole. \
+         Then hand_on again.",
+        over.join("; and ")
+    ))
+}
+
 /// D751 (C), lever 1: A FORM-ONLY RED GOES BACK TO THE PANE. Before its reply `hand_on` runs every out-edge's gates but `tests`
 /// (`quick_gate`; tests can take 45 min and run on the thread as before). When there is a red and every red is a form red
 /// (graph_gates.rs, "A FORM RED"), the reply is the refusal, naming each line to fix: no row is written, nothing goes down the graph,
@@ -1257,6 +1296,20 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
         let out = format!("refused: {handback} is not a file — write your hand-back first, then hand it on{hint}");
         crate::chair_audit(app, format!("hand_on {letter} REFUSED — {out}"));
         return out;
+    }
+    // L395 M4: the size bar, before the claim and the gates, so a refusal records nothing (`handback_bar`)
+    match std::fs::read_to_string(resolve(handback)) {
+        Ok(text) => {
+            if let Some(out) = handback_bar(handback, &text) {
+                crate::chair_audit(app, format!("hand_on {letter} REFUSED — {out}"));
+                return out;
+            }
+        }
+        Err(e) => {
+            let out = format!("refused: {handback} could not be read for the hand-back size bar ({e})");
+            crate::chair_audit(app, format!("hand_on {letter} REFUSED — {out}"));
+            return out;
+        }
     }
     let data = crate::data_dir();
     let regs = registrations(&std::fs::read_to_string(data.join(REGISTRY)).unwrap_or_default());
@@ -3522,5 +3575,74 @@ mod tests {
         // The bound is read under the key it is written under: read under `key`, the count is always 0 and the bound never bites.
         assert!(ret.contains("form_returned(&fkey)"), "the form-return count is not read under the key it is written under: {ret}");
         assert!(!ret.contains("red(") && !ret.contains("chair_audit(app, crate::graph_delivery_row"), "no record: {ret}");
+    }
+
+    // ── L395 M4: the hand-back size bar ──────────────────────────────────────────────────────────────────────────────────────
+
+    fn shaped(first: usize, body_bytes: usize) -> String {
+        let mut s = String::from("# Hand-back: x\n\nVERDICT: GREEN\n");
+        for i in 1..first.saturating_sub(1) {
+            s.push_str(&format!("summary line {i}\n"));
+        }
+        s.push_str("\n## Detail\n");
+        while s.len() < body_bytes {
+            s.push_str("- detail, cited as graph.rs:1238 and never pasted whole\n");
+        }
+        s
+    }
+
+    #[test]
+    fn a_hand_back_over_the_bar_is_refused_naming_the_bar() {
+        let text = shaped(5, HANDBACK_BAR_BYTES + 1);
+        assert!(text.len() > HANDBACK_BAR_BYTES);
+        let out = handback_bar("handback/h1.md", &text).expect("over the bar is refused");
+        assert!(out.starts_with("refused (the hand-back size bar): handback/h1.md: "), "{out}");
+        assert!(out.contains(&format!("{} bytes, over the hand-back bar of {HANDBACK_BAR_BYTES} bytes (HANDBACK_BAR_BYTES)", text.len())), "{out}");
+        assert!(!out.contains("FIRST_BLOCK_LINES"), "the first block is under its bar, so that bar is not named: {out}");
+    }
+
+    #[test]
+    fn a_hand_back_under_the_bar_passes() {
+        let text = shaped(FIRST_BLOCK_LINES, HANDBACK_BAR_BYTES - 200);
+        assert!(text.len() <= HANDBACK_BAR_BYTES && first_block_lines(&text) == FIRST_BLOCK_LINES, "{}", first_block_lines(&text));
+        assert_eq!(handback_bar("h1.md", &text), None);
+        let exact = format!("{}\n{}", "x".repeat(HANDBACK_BAR_BYTES - 2), "y");
+        assert_eq!((exact.len(), handback_bar("h1.md", &exact)), (HANDBACK_BAR_BYTES, None), "the bar itself passes");
+    }
+
+    #[test]
+    fn a_first_block_past_its_bar_is_refused_naming_that_bar() {
+        let text = shaped(FIRST_BLOCK_LINES + 1, 2_000);
+        let out = handback_bar("h1.md", &text).expect("a long first block is refused");
+        assert!(out.contains(&format!("has {} non-blank lines, over the first-block bar of {FIRST_BLOCK_LINES} (FIRST_BLOCK_LINES)", FIRST_BLOCK_LINES + 1)), "{out}");
+        assert!(!out.contains("HANDBACK_BAR_BYTES"), "{out}");
+    }
+
+    #[test]
+    fn the_first_block_ends_at_the_first_section_heading_and_blank_lines_do_not_count() {
+        assert_eq!(first_block_lines("# t\n\nVERDICT: GREEN\n\nBASE: x y\n## A\nmore\nmore\n"), 3);
+        assert_eq!(first_block_lines("# t\n### not a section\nline\n"), 3, "with no `## ` heading the whole file is the first block");
+        assert_eq!(first_block_lines("## A\nline\n"), 0);
+        assert_eq!(first_block_lines(""), 0);
+        assert_eq!(handback_bar("h1.md", ""), None, "an empty file is under the bar (the verdict gate reads what is missing)");
+    }
+
+    #[test]
+    fn the_bars_are_the_measured_numbers() {
+        assert_eq!((HANDBACK_BAR_BYTES, FIRST_BLOCK_LINES), (16_000, 15), "a change here is the room's call, reported at the landing");
+    }
+
+    /// The wiring, read from the source as the other `hand_on_exec` checks are: the bar runs on the file the pane named, after the
+    /// not-a-file refusal and before `prepare` and the claim, so a refusal writes no row and holds no claim.
+    #[test]
+    fn hand_on_runs_the_size_bar_before_the_claim_and_records_nothing() {
+        let g = src("src/graph.rs");
+        let x = body(&g, "\npub(crate) fn hand_on_exec(");
+        // the refusal is the call's own result, returned: a call whose result is dropped would pass a bare `find`
+        let at = x.find("if let Some(out) = handback_bar(handback, &text) {").expect("hand_on returns the size bar's refusal");
+        assert!(x.find("is not a file").unwrap() < at, "after the not-a-file refusal");
+        assert!(at < x.find("match prepare(").unwrap() && at < x.find("if !claim(&key)").unwrap(), "before prepare and the claim");
+        let arm = &x[at..x.find("let data = crate::data_dir();").unwrap()];
+        assert!(arm.contains("return out;") && !arm.contains("claim(") && !arm.contains("red("), "{arm}");
     }
 }
