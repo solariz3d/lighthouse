@@ -1,0 +1,39 @@
+$ cargo test --bin consonance --no-fail-fast   (after the removal, before the test re-anchors; failures only)
+test jev_shadow_start_tests::the_app_no_longer_starts_the_jev_shadow_runner_and_the_old_site_says_why ... FAILED
+test leave_wiring_tests::the_launch_cleanup_runs_after_the_resolver_and_before_the_waiter ... FAILED
+test leave_wiring_tests::the_sessions_start_time_is_recorded_once_at_launch_and_reaches_the_waiter_and_the_leave ... FAILED
+test intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000 ... FAILED
+test mcp::haiku_read_tests::a_question_with_shell_characters_is_one_argument ... FAILED
+test mcp::haiku_read_tests::the_verb_returns_the_tools_output_unchanged ... FAILED
+test no_console_tests::the_waiter_and_the_applier_get_a_hidden_console_and_their_own_process_group ... FAILED
+test stick_wiring_tests::the_exit_waiter_is_started_on_every_launch_and_logs_only_when_it_cannot_start ... FAILED
+test stick_wiring_tests::the_launch_effects_run_only_when_the_stick_does_not_hold_the_seats ... FAILED
+test result: FAILED. 2039 passed; 9 failed; 8 ignored; 0 measured; 0 filtered out; finished in 853.30s
+
+---- jev_shadow_start_tests::the_app_no_longer_starts_the_jev_shadow_runner_and_the_old_site_says_why stdout ----
+thread 'jev_shadow_start_tests::the_app_no_longer_starts_the_jev_shadow_runner_and_the_old_site_says_why' panicked at src\main.rs:31778:14:
+the launch site after the exit waiter
+---- leave_wiring_tests::the_launch_cleanup_runs_after_the_resolver_and_before_the_waiter stdout ----
+thread 'leave_wiring_tests::the_launch_cleanup_runs_after_the_resolver_and_before_the_waiter' panicked at src\main.rs:31045:78:
+called `Option::unwrap()` on a `None` value
+---- leave_wiring_tests::the_sessions_start_time_is_recorded_once_at_launch_and_reaches_the_waiter_and_the_leave stdout ----
+thread 'leave_wiring_tests::the_sessions_start_time_is_recorded_once_at_launch_and_reaches_the_waiter_and_the_leave' panicked at src\main.rs:30381:61:
+no fn start_exit_waiter( — re-point this test
+---- intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000 stdout ----
+LIBRARIAN WORST CASE (light) 145037 B: head 63208 B (stamp allowed at 400), shelf 81525 B, live index +304 B; window 18100 B, tail 1158 B, letter 5822 B. With the letter grown to its cap: 147215 B.
+thread 'intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000' panicked at src\main.rs:12557:9:
+---- mcp::haiku_read_tests::a_question_with_shell_characters_is_one_argument stdout ----
+thread 'mcp::haiku_read_tests::a_question_with_shell_characters_is_one_argument' panicked at src\mcp.rs:6938:9:
+haiku-reader off: the API-credit switch is off in Settings; no call was made (api_credit_helpers is absent from ~/.consonance.json)
+---- mcp::haiku_read_tests::the_verb_returns_the_tools_output_unchanged stdout ----
+thread 'mcp::haiku_read_tests::the_verb_returns_the_tools_output_unchanged' panicked at src\mcp.rs:6930:9:
+haiku-reader off: the API-credit switch is off in Settings; no call was made (api_credit_helpers is absent from ~/.consonance.json)
+---- no_console_tests::the_waiter_and_the_applier_get_a_hidden_console_and_their_own_process_group stdout ----
+thread 'no_console_tests::the_waiter_and_the_applier_get_a_hidden_console_and_their_own_process_group' panicked at src\main.rs:30320:64:
+no fn start_exit_waiter( — re-point this test
+---- stick_wiring_tests::the_exit_waiter_is_started_on_every_launch_and_logs_only_when_it_cannot_start stdout ----
+thread 'stick_wiring_tests::the_exit_waiter_is_started_on_every_launch_and_logs_only_when_it_cannot_start' panicked at src\main.rs:22820:9:
+assertion `left == right` failed: the waiter is started from more than one place, or none
+---- stick_wiring_tests::the_launch_effects_run_only_when_the_stick_does_not_hold_the_seats stdout ----
+thread 'stick_wiring_tests::the_launch_effects_run_only_when_the_stick_does_not_hold_the_seats' panicked at src\main.rs:22793:66:
+the launch no longer asks whether the stick holds it

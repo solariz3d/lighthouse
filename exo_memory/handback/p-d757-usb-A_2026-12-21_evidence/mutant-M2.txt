@@ -1,0 +1,5 @@
+test usb_mode_removed_tests::the_key_is_gone_from_the_settings_keys_and_the_config ... FAILED
+test usb_mode_removed_tests::a_stale_key_loads_with_no_complaint_and_no_effect ... ok
+test usb_mode_removed_tests::the_settings_tab_no_longer_offers_it ... ok
+test usb_mode_removed_tests::a_save_keeps_a_stale_key_as_written_and_adds_none ... ok
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 2050 filtered out; finished in 0.01s
