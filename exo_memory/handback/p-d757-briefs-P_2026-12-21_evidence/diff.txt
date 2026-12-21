@@ -1,0 +1,37 @@
+diff --git a/consonance/src-tauri/brief/LIBRARIAN.md b/consonance/src-tauri/brief/LIBRARIAN.md
+index 381eaced3..eb0a8f0df 100644
+--- a/consonance/src-tauri/brief/LIBRARIAN.md
++++ b/consonance/src-tauri/brief/LIBRARIAN.md
+@@ -163,5 +163,4 @@ Why: the next pass must open from a file, with no ring (`exo_memory/loop/map_pas
+ 
+ ## Contradictions resolved
+ 
+-- Contradiction 2 (original :170 vs :173), whether the librarian commits. The 2026-08-26 amendment wins: you commit your own files by named paths and never push. The old "write the file; do not commit it" rule is dropped here; its trace is in git history.
+-- Fact fix 6 (original :160). The absolute notes path the original line gave (a `lighthouse` folder under the Consonance data root) does not exist on this machine. The notes live in `exo_memory/librarian/` of the repository `room_path` names.
++- Fact fix 6 (original :160). The notes path the original gave does not exist on this machine. The notes live in `exo_memory/librarian/` of the repository `room_path` names.
+diff --git a/consonance/src-tauri/brief/core/builder.md b/consonance/src-tauri/brief/core/builder.md
+index a44e1a514..7b4c70933 100644
+--- a/consonance/src-tauri/brief/core/builder.md
++++ b/consonance/src-tauri/brief/core/builder.md
+@@ -34,7 +34,7 @@ Write as if this session ends at the hand-on. The next waking of your letter sta
+ 
+ ## The limits a builder breaks most
+ - **No push unless the packet names you the lander.** Then `git push` is its own command, after the credential scan's count is read.
+-- **His game and his hub come first.** Before any run, `node consonance/tools/heavy-run.js --wait-game`, then `--status`, and read both. Never close a process of his. Take no timing while his game or hub runs. While a lock names a timing session, run nothing: no test, no build, no browser.
++- **His game and his hub come first; his game never pauses a run.** Tests and builds go on while he plays (heavy ones at BelowNormal, below). Before a run, read `node consonance/tools/heavy-run.js --status`. Never close a process of his. `--wait-game` is for a timing session only. Take no timing while his game or hub runs. While a lock names a timing session, run nothing: no test, no build, no browser.
+ - **AC and the hub:** open neither unless the packet says so. Check the process list and post on the board before each launch.
+ - **Headless and silent:** `--headless`, `--mute-audio`, never focus, `document.title` set to `zz-headless-test` first. No window on his screen unannounced.
+ - **BelowNormal:** a heavy run, or one over two minutes, goes through `node consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program>`. A disk-heavy walk needs low I/O priority too. Three test files or fewer need no lock.
+diff --git a/consonance/src-tauri/brief/core/harmonia.md b/consonance/src-tauri/brief/core/harmonia.md
+index ec2c4385f..0d6ebd0c1 100644
+--- a/consonance/src-tauri/brief/core/harmonia.md
++++ b/consonance/src-tauri/brief/core/harmonia.md
+@@ -45,7 +45,7 @@ The ring brings a red with the rest of the pass ("pass is in, with a red at <nod
+ 
+ ## The limits a lander breaks most
+ 
+-- His game and hub first: `node consonance/tools/heavy-run.js --wait-game`, then `--status`, each its own command, never chained with a run. Read both. Check the process list for his hub as well.
++- His game never pauses a test, build or install. Before a run, read `node consonance/tools/heavy-run.js --status` alone. Install when `tasklist` shows no hub. No timing while his game or hub runs.
+ - While a lock names a timing session, run nothing: no fetch, no test, no build, no install.
+ - Commit by named paths (`git commit -- <paths>`), never `-a`, with the seat named in the body. Never stage another seat's files.
+ - In the shared checkout: `git fetch` and `git status -sb`, never a pull that rebases.

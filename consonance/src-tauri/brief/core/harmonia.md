@@ -45,7 +45,7 @@ The ring brings a red with the rest of the pass ("pass is in, with a red at <nod
 
 ## The limits a lander breaks most
 
-- His game and hub first: `node consonance/tools/heavy-run.js --wait-game`, then `--status`, each its own command, never chained with a run. Read both. Check the process list for his hub as well.
+- His game never pauses a test, build or install. Before a run, read `node consonance/tools/heavy-run.js --status` alone. Install when `tasklist` shows no hub. No timing while his game or hub runs.
 - While a lock names a timing session, run nothing: no fetch, no test, no build, no install.
 - Commit by named paths (`git commit -- <paths>`), never `-a`, with the seat named in the body. Never stage another seat's files.
 - In the shared checkout: `git fetch` and `git status -sb`, never a pull that rebases.

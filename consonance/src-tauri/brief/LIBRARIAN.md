@@ -163,5 +163,4 @@ Why: the next pass must open from a file, with no ring (`exo_memory/loop/map_pas
 
 ## Contradictions resolved
 
-- Contradiction 2 (original :170 vs :173), whether the librarian commits. The 2026-08-26 amendment wins: you commit your own files by named paths and never push. The old "write the file; do not commit it" rule is dropped here; its trace is in git history.
-- Fact fix 6 (original :160). The absolute notes path the original line gave (a `lighthouse` folder under the Consonance data root) does not exist on this machine. The notes live in `exo_memory/librarian/` of the repository `room_path` names.
+- Fact fix 6 (original :160). The notes path the original gave does not exist on this machine. The notes live in `exo_memory/librarian/` of the repository `room_path` names.
