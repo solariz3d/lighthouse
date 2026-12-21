@@ -1,0 +1,24 @@
+{
+  "lap": "L395",
+  "base": { "C:/Consonance/lighthouse": "297e4b05caec2318ce53b55db86451291f4bb7c3" },
+  "nodes": [
+    { "id": "meter", "pane": "O", "packet": "exo_memory/loop/packet_l395_meter_2026-12-21.md", "handback": "exo_memory/handback/p-l395-meter-O_2026-12-21.md",
+      "allow": ["consonance/tools/job-context.js", "consonance/tools/job-context.test.js", "consonance/tools/fixtures/job-context/**", "consonance/tools/usage-ledger.js", "consonance/tools/usage-ledger.test.js", "consonance/tools/chain-status.js", "consonance/tools/chain-status.test.js"],
+      "tests": ["consonance/tools/job-context.test.js", "consonance/tools/usage-ledger.test.js", "consonance/tools/chain-status.test.js"] },
+    { "id": "readguard", "pane": "A", "packet": "exo_memory/loop/packet_l395_readguard_2026-12-21.md", "handback": "exo_memory/handback/p-l395-readguard-A_2026-12-21.md",
+      "allow": ["consonance/hooks/reread-guard.js", "consonance/hooks/reread-guard.test.js", "consonance/hooks/log-trim.js", "consonance/hooks/log-trim.test.js", "consonance/hooks/README.md", "dev/shell/install.ps1", "consonance/tools/fixtures/reread-guard/**"],
+      "tests": ["consonance/hooks/reread-guard.test.js", "consonance/hooks/log-trim.test.js"] },
+    { "id": "handbar", "pane": "P", "packet": "exo_memory/loop/packet_l395_handbar_2026-12-21.md", "handback": "exo_memory/handback/p-l395-handbar-P_2026-12-21.md",
+      "allow": ["consonance/src-tauri/src/graph.rs", "consonance/src-tauri/src/graph_gates.rs", "consonance/hooks/dispatch-gate.js", "consonance/hooks/dispatch-gate.test.js", "consonance/src-tauri/brief/BUILDING.md", "consonance/src-tauri/brief/COMMITTEE.md", "consonance/GATES.md"],
+      "tests": ["consonance/hooks/dispatch-gate.test.js"] },
+    { "id": "fixedstart", "pane": "E", "packet": "exo_memory/loop/packet_l395_fixedstart_2026-12-21.md", "handback": "exo_memory/handback/p-l395-fixedstart-E_2026-12-21.md",
+      "allow": [], "tests": [] },
+    { "id": "masking", "pane": "B", "packet": "exo_memory/loop/packet_l395_masking_2026-12-21.md", "handback": "exo_memory/handback/p-l395-masking-B_2026-12-21.md",
+      "allow": [], "tests": [] },
+    { "id": "reader", "pane": "C", "packet": "exo_memory/loop/packet_l395_reader_2026-12-21.md", "handback": "exo_memory/handback/p-l395-reader-C_2026-12-21.md",
+      "allow": ["consonance/tools/haiku-reader.js", "consonance/tools/haiku-reader.test.js", "consonance/tools/fixtures/haiku-reader/**", "consonance/src-tauri/src/mcp.rs"],
+      "tests": ["consonance/tools/haiku-reader.test.js"] }
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope", "verdict"]
+}
