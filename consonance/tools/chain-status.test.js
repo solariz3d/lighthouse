@@ -698,6 +698,34 @@ test('THE NEW ROUTE — a pane\'s `call_librarian` audit row IS its hand-back', 
   s.cleanup();
 });
 
+// THE GRAPH ROUTE: a pane hands back by `hand_on`, and the app logs it as a chair row (graph.rs, the `accepted` audit). Its
+// shape is copied from the app's format string: `hand_on <letter>: lap <lap> <from>→<to> accepted; ...`.
+const HAND_ON = (ts, letter, tail = 'accepted; a sink, its land gates running') => ({ pane: 'chair', role: 'committee', ts,
+  text: 'hand_on ' + letter + ': lap L900 drivetest→Harmonia ' + tail });
+
+test('THE GRAPH ROUTE — an inject, then the pane\'s `hand_on … accepted`, reads all-in', () => {
+  const s = store(WORKING(1000), [DISPATCH(1100, A), HAND_ON(1300, 'A')]);
+  const r = mod().line({ ledger: s.ledger, now: 1300 + 5 * 60000, dirty: 0 });
+  assert.match(r.text, /HANDBACKS IN, NOT COLLATED — 1 of 1 \(A\)/, 'an accepted hand_on was not read as a hand-back: ' + r.text);
+  s.cleanup();
+});
+
+test('THE GRAPH ROUTE — a fan-out\'s accepted `hand_on` (its `to` is a list) reads as the hand-back', () => {
+  const s = store(WORKING(1000), [DISPATCH(1100, A),
+    { pane: 'chair', role: 'committee', ts: 1300, text: 'hand_on A: lap L900 tips→briefs, mapform, carry accepted; gates running' }]);
+  const r = mod().line({ ledger: s.ledger, now: 1300 + 5 * 60000, dirty: 0 });
+  assert.match(r.text, /HANDBACKS IN, NOT COLLATED — 1 of 1 \(A\)/, 'a fan-out hand_on was not read: ' + r.text);
+  s.cleanup();
+});
+
+test('THE GRAPH ROUTE — a refused `hand_on` is not a hand-back', () => {
+  const s = store(WORKING(1000), [DISPATCH(1100, A),
+    { pane: 'chair', role: 'committee', ts: 1300, text: 'hand_on A REFUSED — the hand-back has no VERDICT line' }]);
+  const r = mod().line({ ledger: s.ledger, now: 1300 + 5 * 60000, dirty: 0 });
+  assert.match(r.text, /handbacks 0 of 1 \(owing A\)/, 'a refused hand_on was counted: ' + r.text);
+  s.cleanup();
+});
+
 // L295 (B's trace, exo_memory/loop/stall_trace_work_turn_2026-12-05.md): a ring QUEUED behind a busy librarian left only the
 // QUEUED and DELIVERED rows, which do not name the sender, so the pulse listed the pane as owing and D628 sent it a work turn.
 // main.rs's drain now writes the counted row on delivery (`counted_ring_row(letter, "DeliveredFromQueue", label)`).
