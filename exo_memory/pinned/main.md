@@ -15,7 +15,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## Graph and dispatch lessons (each one cost a replan)
 - A builder's BASE line is `BASE: <its own worktree> <graph base sha>`, never C:/Consonance/lighthouse (graph_gates.rs:20; E red on L385).
 - Before register_graph, check every sink against every land_gate. tests needs real JS tests, so a Rust-only sink goes under land_gates without tests. map and scope need a BASE worktree, even on a read-only node.
-- Re-registering re-delivers every root (graph.rs:534-552): ring the root pane a HOLD first. A replan by dispatch beats a re-registration when some nodes are already green.
+- Re-registering re-delivers every root (graph.rs:873-877; roots go out at registration): ring the root pane a HOLD first. A replan by dispatch beats a re-registration when some nodes are already green.
 - lap-row mints the ledger id. Orders start "LAP: L384 (the LAP.md row) … LEDGER ID: Lnnn" with no lap param, or the dispatch gate refuses (L388-L390).
 - The SOURCES gate doesn't count ls (metadata only).
 - Owed, after a freeze: graph_gates.rs's header vs bases() on a non-base BASE line (A's read); COMMITTEE.md's "one line per repository" vs a graph based in another repo.
@@ -44,8 +44,8 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Packets that make a model call name the model (default fable since 12-18).
 - Ledger gap: edge gates read no verdict (the gate being repaired).
 
-- D749-D751 FILED 12-20 (detail in this file's git history).
-- D752 FILED 21:1x 12-20 (all-clear 03:16Z), origin a7df3793f, four landings. Main's delete-gate is back to base a8fbc91b = installed; the rework is owed from d752-gates2-O 593638f67 with E's review1-3 as its attack set (first row prefix-row.test.cjs). Lessons: a record already on main is what the gates read; after a pass's one ring a later red is ledger-only, so look at the panes; two read rounds, then pull the item from the lap.
-- NOW: D753, queue item 2 = cut list 12 only (8 landed in D749 pass 3, c3b2d6b26). Graph 376e791a5, blob 090ad400, root card -> B; Harmonia lands + installs core/main.md.
-- NEXT: queue (3) E's L391 wake falsifier; (4) the Third Place's missing core (CORE INTAKE FALLBACK). His, not routed: slider, launcher six, R3 STOP, fused-sense, design/films; harmonia/ ship-or-private; E/O worktree + e-d752-target deletes.
+- D749-D752 FILED 12-20 (detail in git history). Main's delete-gate is back to base a8fbc91b = installed; the rework is owed from d752-gates2-O 593638f67 with E's review1-3 as its attack set (first row prefix-row.test.cjs). Lessons: a record already on main is what the gates read; after a pass's one ring a later red is ledger-only, so look at the panes; two read rounds, then pull the item from the lap.
+- D753 FILED 12-20 (all-clear 03:28Z), origin 268a8a04b, core/main.md eac6e835c installed. Stale BUILDING.md:377-378 routed into D754.
+- Queue (3) PARKED on his hand: he types `who are you` after a closed-app relaunch (falsifier_wake_who_2026-12-16.md:23-24,:76-78); D's O is c88002b1. Handoff lists it as his.
+- NOW: D754 = queue (4), the Third Place's core (main.rs:5120 fallback); the librarian maps. NEXT: the close lap below. His, not routed: slider, launcher six, R3 STOP, fused-sense, design/films; harmonia/ ship-or-private; E/O worktree + e-d752-target deletes.
 - THEN, his 14:1x word (librarian/2026-12-18.md:139, verbatim there): after queue item 4's all-clear, one close lap: every uncommitted file committed, his :140 word: no "held"; each worktree commit not on origin (59 rows) pushed as its branch, or a handoff line with the sha showing it in main or superseded; Harmonia pushes, gate scan on each (shape: 12-15 handoff). Then the librarian writes the 12-20 handoff, verified on origin. Done = full handoff-check, no OWED row but his decisions and L's. Deletes, worktree cleanup, his files: his word. Private projects never pushed.
