@@ -1,0 +1,23 @@
+portable-paths: green — 602 files in scope, 632 known sites, 0 new
+  universe: 465 code (git ls-files under SCOPE_IN, .js/.rs/.ps1/.py)
+          + 137 shipped prose from 16 bundle.resources entr(ies) in consonance/src-tauri/tauri.conf.json, globs expanded · 0 skipped
+  46 baselined site(s) still need fixing (FATAL/DISGUISED/REVIEW) — exempted, NOT fixed. Run --fatal to see them.
+  18 baselined site(s) no longer present — run --update to shrink the baseline:
+    gone  consonance/src-tauri/src/sync_launch.rs  "data_dir": "C:\\Consonance\\data",
+    gone  consonance/src-tauri/src/sync_launch.rs  "state_dir": "C:\\Consonance\\state",
+    gone  consonance/src-tauri/src/sync_launch.rs  "verified":true,"installed":true,"installed_into":"C:\\Consonance\\data",
+    gone  consonance/src-tauri/src/sync_launch.rs  (serde_json::json!(4242), serde_json::json!("consonance.exe"), serde_json::json!("D:\\consonance-L-2
+    gone  consonance/src-tauri/src/sync_launch.rs  assert_eq!(a.handshake, Handshake::Live { pid: 4242, stick: Some("D:\\s".to_string()) });
+    gone  consonance/src-tauri/src/sync_launch.rs  assert_eq!(f, Path::new("D:\\consonance-L-20260911"), "the export was not handed the found folder");
+    gone  consonance/src-tauri/src/sync_launch.rs  for find in [one(Path::new("D:\\stick")), many] {
+    gone  consonance/src-tauri/src/sync_launch.rs  let _ = run_leave(&data, 4242, &[], 0, one(Path::new("D:\\stick")), APP_T, &at, &mut |_| {
+    gone  consonance/src-tauri/src/sync_launch.rs  let (a, b) = (PathBuf::from("E:\\consonance-A"), PathBuf::from("F:\\consonance-B"));
+    gone  consonance/src-tauri/src/sync_launch.rs  let args = waiter_args(Path::new("C:\\Consonance\\data"), 23900, "2026-09-15T05:40:12.345Z");
+    gone  consonance/src-tauri/src/sync_launch.rs  let run = run_leave(&data, 4242, &[], 0, one(Path::new("D:\\stick")), APP_T, &at, &mut |_| {
+    gone  consonance/src-tauri/src/sync_launch.rs  let run = run_leave(&data, 4242, &[], 2, one(Path::new("D:\\stick")), APP_T, &at, &mut |_| Ok(real("
+    gone  consonance/src-tauri/src/sync_launch.rs  let stick = PathBuf::from("D:\\consonance-L-20260911");
+    gone  consonance/src-tauri/src/sync_launch.rs  put(&data.join(APPLY_STARTED), r#"{"pid":4242,"image":"node","script":"stick-apply.js","at":"x","sti
+    gone  consonance/src-tauri/src/sync_launch.rs  StickFolder { folder: PathBuf::from("E:\\a"), layout: StickLayout::Older },
+    gone  consonance/src-tauri/src/sync_launch.rs  StickFolder { folder: PathBuf::from("F:\\b"), layout: StickLayout::Older },
+    gone  consonance/src-tauri/src/sync_launch.rs  vec!["--data", "C:\\Consonance\\data", "--app-pid", "23900", "--app-image", "consonance.exe", "--app
+    gone  consonance/ui/stick.test.js  const FOLDER = 'D:\\consonance-L-20260911';

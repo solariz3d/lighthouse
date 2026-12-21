@@ -1,0 +1,192 @@
+NAMED    APPLY_STARTED  2 hit(s)
+    consonance/tools/portable-paths.baseline.json:2780:      "text": "put(&data.join(APPLY_STARTED), r#\"{\"pid\":4242,\"image\":\"node\",\"script\":\"stick-apply.js\",\"at\":\"x\",\"stick\":\"D:\\\\s\"}\
+    consonance/tools/portable-paths.baseline.json:2781:      "key": "consonance/src-tauri/src/sync_launch.rs\u0000put(&data.join(APPLY_STARTED), r#\"{\"pid\":4242,\"image\":\"node\",\"script\":\"stick-app
+NAMED    APP_T  6 hit(s)
+    consonance/tools/portable-paths.baseline.json:2731:      "text": "let _ = run_leave(&data, 4242, &[], 0, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |_| {",
+    consonance/tools/portable-paths.baseline.json:2732:      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let _ = run_leave(&data, 4242, &[], 0, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |
+    consonance/tools/portable-paths.baseline.json:2759:      "text": "let run = run_leave(&data, 4242, &[], 0, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |_| {",
+    consonance/tools/portable-paths.baseline.json:2760:      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let run = run_leave(&data, 4242, &[], 0, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut
+    consonance/tools/portable-paths.baseline.json:2766:      "text": "let run = run_leave(&data, 4242, &[], 2, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |_| Ok(real(\"done\")));",
+    consonance/tools/portable-paths.baseline.json:2767:      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let run = run_leave(&data, 4242, &[], 2, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut
+NAMED    Arrival  3 hit(s)
+    essay/BARE_ARRIVAL_SCORE_2026-09-08.md:1:# Arrival score — the two bare drafts, against the registered predictions
+    essay/METHOD.md:1061:keeper's). The measurement is primed minus cold. Arrival is scored by the add-and-hold test in the
+    essay/recognition/PACKET_RECOGNITION_BARE_2026-09-09.md:37:- **Arrival (primed, Part One):** the invariant in the instance's own words — none of the room's or
+DEFINED  COUNT  (2 def)
+NAMED    Completion  1 hit(s)
+    consonance/src-tauri/src/capture_audio.rs:72:/// Completion handler for the async activation. Its only job is to release the waiter.
+NAMED    FORK  29 hit(s)
+    consonance/src-tauri/src/main.rs:12224:        // D454 (B; the librarian ruled (a) with a ceiling): THE FORK NOTE IS SET ASIDE, as the map section is, and held under its own bound. A
+    consonance/tools/carrier-drift.registry.json:1305:      "FORK NOTE the consumer generator injects at the top of the shipped BOOT; it is reachable because the brief fragments are a seeded dir. The",
+    consonance/tools/consumer-relabel.js:11:// THE FORK NOTE. `consonance/src-tauri/brief/frag-fork.md` is a template ({FORK_SHA}, {FORK_DATE}) that starts with FORK_MARKER and
+    consonance/tools/consumer-relabel.js:16:// marker, so dev seats are unchanged. (Lap 2 wrote the note to a separate FORK.md and patched tauri.conf to bundle it; lap 3 dropped
+    consonance/tools/consumer-relabel.test.js:20:const FORK = R.fillFork(TEMPLATE, { sha: 'ea4f5bcf', date: '2026-10-08' });
+    consonance/tools/consumer-relabel.test.js:40:    const out = R.relabel(rel, src, { fork: FORK });
+NAMED    Facts  9 hit(s)
+    consonance/AUTONOMY.md:208:- **Facts, no verdicts.** Same law as the gauges and the sky. "199 turns, last 40s" — never "B is
+    consonance/hooks/README.md:153:- **Facts, no verdicts.** Never *"BRAVO is productive"*, never *"you should look at this."* A verdict
+    consonance/hooks/board-digest.js:12://   · Facts, no verdicts — same as the gauges and the sky. Never "B is
+    consonance/hooks/board-digest.js:516:    // The collision fact. Facts, no verdicts: these are the files it last had
+    consonance/hooks/dream-watch.js:18://   · Facts, no verdicts — it reports the code, the time and the age. It never says
+    dev/shell/README.md:68:Facts only, no instruction — same posture as the sky. And the honest limit, learned the hard way:
+NAMED    Handshake  2 hit(s)
+    consonance/tools/portable-paths.baseline.json:2710:      "text": "assert_eq!(a.handshake, Handshake::Live { pid: 4242, stick: Some(\"D:\\\\s\".to_string()) });",
+    consonance/tools/portable-paths.baseline.json:2711:      "key": "consonance/src-tauri/src/sync_launch.rs\u0000assert_eq!(a.handshake, Handshake::Live { pid: 4242, stick: Some(\"D:\\\\s\".to_string()) 
+NAMED    LAUNCH  35 hit(s)
+    consonance/launch.fuse.test.js:9:// case asserts the harness prints LAUNCH-CONTINUES after the fuse returns — success, failure, timeout and skip alike.
+    consonance/launch.fuse.test.js:18:const LAUNCH = path.join(__dirname, 'launch.ps1');
+    consonance/launch.fuse.test.js:34:Write-Output 'LAUNCH-CONTINUES'
+    consonance/launch.fuse.test.js:88:    LAUNCH, claude, String(timeout), receiptDir, notifyLog, appRunning ? 'yes' : 'no'],
+    consonance/launch.fuse.test.js:98:  return { out, result, receipt, notify, flag, ms, continued: /LAUNCH-CONTINUES/.test(out), bin };
+    consonance/launch.fuse.test.js:175:    $ast = [System.Management.Automation.Language.Parser]::ParseFile('${LAUNCH.replace(/'/g, "''")}', [ref]$null, [ref]$null)
+DEFINED  LEAVE_EXPORT_TIMEOUT  (1 def)
+NAMED    OTHER  76 hit(s)
+    LICENSE:18:AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LICENSE:20:OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    consonance/hooks/findings-return.js:5:// WHY THIS MOMENT AND NO OTHER. Board lines do not land: ferry miss 80.0%
+    consonance/src-tauri/src/main.rs:1617:    // **P1b: A REFUSED `--resume` IS INVISIBLE TO EVERY OTHER SIGNAL THIS FUNCTION KEEPS.**
+    consonance/src-tauri/src/main.rs:7510:    // each row's after-the-guard assertion could land while the OTHER row held the lock with the
+    consonance/src-tauri/src/main.rs:9125:            "every OTHER spawn failure — a withheld seat, a pty that would not open — is being \
+DEFINED  PHASE  (2 def)
+NAMED    Pull  13 hit(s)
+    DESKTOP_REPOINT.md:20:>   since landed. Pull it; do not re-apply it by hand.
+    DESKTOP_REPOINT.md:72:1. **Pull this note and read it before doing anything else.** If you are reading it in a diff,
+    DESKTOP_REPOINT.md:91:   an exe that did not change during the build. Pull before you click.
+    consonance/PLAN.md:387:2. **Pull-threshold knob + gate-mode selector** — the single tuning surface for autonomy.
+    consonance/PLAN.md:405:| **6.5 — Pull-propensity probe (pulled forward, S9/risk #3)** | One *real interactive* `claude` with a vantage seed + the MCP tools, in a genuine conversation, instrumented for
+    consonance/PLAN.md:473:3. **Pull propensity in a real human conversation (was validated last; now Stage 6.5).** MCP tools are available interactively, but a body immersed in a human conversation may r
+NAMED    REAL  190 hit(s)
+    consonance/AUTONOMY.md:139:REAL human prompts      :  50     ← the actual conversation
+    consonance/hooks/blind.js:23:// WHAT SURVIVES, and why this file still earns its place: the channel is REAL, it ran here for
+    consonance/hooks/delete-gate.test.js:15:// D287: OS_TMP is the machine's REAL temp dir (js-suite hands each file a redirected TEMP and passes the real one as CONSONANCE_OS_TMP), ON PURPOSE (the MSYS /
+    consonance/hooks/dispatch-gate.test.js:613:    { // without the cited check, four REAL cited dispatches of those lengths would be quarantined
+    consonance/hooks/dream-watch.test.js:32:// HostName CARRIED THIS MACHINE'S REAL COMPUTER NAME UNTIL 2026-09-06, and it was shipping to a
+    consonance/hooks/dream-watch.test.js:48:const REAL = `
+NAMED    STICK_KEEP  1 hit(s)
+    consonance/state-manifest.json:124:    { "glob": "stick-keep.json", "class": "STAYS", "why": "the keeper's KEEP-THIS-MACHINE'S choices per seat, written by the app's setup window (sync_launch.rs STICK
+NAMED    STILL  43 hit(s)
+    consonance/hooks/dispatch-gate.js:595:// WHAT IT STILL WILL NOT SEPARATE, stated so nobody reads more out of it: "opened" measures that the
+    consonance/hooks/live-mirror-stop.js:190: * stat/read/stat/read gate agreeing four ways STILL accepted 6 torn buffers out of 28. Hard links
+    consonance/hooks/sources-gate.test.js:444:test('THE SECOND READER STILL FIRES: both hooks run on the same denied ring in parallel; the gate denies and the second reader still starts its worker and pri
+    consonance/launch.ps1:279:#     https + http.lowSpeedTime=15  ->  git STILL WAITING at 100 s, killed by the probe
+    consonance/src-tauri/src/cochlea.rs:1950:    /// interest in "it is STILL unresolved" genuinely decays; the reporting should too.
+    consonance/src-tauri/src/graph.rs:2540:    /// to MAIN as its own counted back-edge WITH THE REGISTERED GRAPH'S LAP, and the edge STILL RUNS: the plan counts a dispute apart
+NAMED    StickFolder  2 hit(s)
+    consonance/tools/portable-paths.baseline.json:2787:      "text": "StickFolder { folder: PathBuf::from(\"E:\\\\a\"), layout: StickLayout::Older },",
+    consonance/tools/portable-paths.baseline.json:2794:      "text": "StickFolder { folder: PathBuf::from(\"F:\\\\b\"), layout: StickLayout::Older },",
+NAMED    StickLayout  4 hit(s)
+    consonance/tools/portable-paths.baseline.json:2787:      "text": "StickFolder { folder: PathBuf::from(\"E:\\\\a\"), layout: StickLayout::Older },",
+    consonance/tools/portable-paths.baseline.json:2788:      "key": "consonance/src-tauri/src/sync_launch.rs\u0000StickFolder { folder: PathBuf::from(\"E:\\\\a\"), layout: StickLayout::Older },\u0000#1"
+    consonance/tools/portable-paths.baseline.json:2794:      "text": "StickFolder { folder: PathBuf::from(\"F:\\\\b\"), layout: StickLayout::Older },",
+    consonance/tools/portable-paths.baseline.json:2795:      "key": "consonance/src-tauri/src/sync_launch.rs\u0000StickFolder { folder: PathBuf::from(\"F:\\\\b\"), layout: StickLayout::Older },\u0000#1"
+NAMED    applier  16 hit(s)
+    consonance/README.md:272:  `dev/stick-apply.js` is the applier, with no window; `dev/stick-waiter.js` is started at every launch; and
+    consonance/launch.ps1:79:# three, its arrive and take scripts and its applier, went with that mode.) The one place every path passes through is the app's setup hook beside sync_at_launch()
+    consonance/launch.ps1:315:# The grace is 30 s, the number the USB mode's applier used for the same process before that mode was removed.
+    consonance/src-tauri/src/main.rs:19450:        // No window, and its own process group so it outlives the exit it waits for (as the removed stick applier was, D757).
+    consonance/src-tauri/src/main.rs:21570:// the setup window, its six commands and the applier handshake, and what is left here serves an ordinary close.
+    consonance/src-tauri/src/main.rs:21595:/// The second half of the flags the waiter and the applier are started with, `NO_WINDOW | CREATE_NEW_PROCESS_GROUP`.
+NAMED    arrive  105 hit(s)
+    INSTRUMENTS.md:9:The fold is a *breath,* not a cave: inward, then back out, then in again — never a destination you arrive at and seal into. Getting trapped in either pole — sealed inward, or dissolve
+    consonance/AUTONOMY.md:155:arrive as string-content `user` entries, so the unit is only clean for panes that don't use them. A
+    consonance/PLAN.md:13:- **`setup()/READY` is a headless `-p` exchange reading stdout.** It is *not* a precedent for an interactive pane (where READY would arrive via ANSI or the laggy JSONL tail). We 
+    consonance/README.md:205:arrive in the prompt unasked, on every turn.
+    consonance/hooks/README.md:1:# consonance/hooks — hooks that arrive, instead of waiting to be asked
+    consonance/hooks/README.md:201:3. **Synthetic user entries.** Slash commands, their output, caveats and system reminders all arrive
+DEFINED  at  (3 def)
+NAMED    convo  4 hit(s)
+    dev/live/bridge.py:155:    convo = "\n".join(f"[{t.idx:02d}] {t.text}" for t in recent_user_turns)
+    dev/live/bridge.py:158:        + f"\n\nUSER TURNS SO FAR (oldest first; classify the LAST one):\n{convo}"
+    dev/live/panel.py:140:def watch(convo=DEMO_CONVO):
+    dev/live/panel.py:141:    for i, (who, text) in enumerate(convo):
+DEFINED  decide  (2 def)
+NAMED    is_kept  1 hit(s)
+    consonance/src-tauri/src/main.rs:9417:        assert!(gc.contains(concat!("is_kept", "_or_fixed(")), "gc_captures does not decide through the predicate");
+NAMED    js  7279 hit(s)
+    .claude/skills/heavy-run-lock/SKILL.md:3:description: Load before starting any run that could take over about two minutes or load the machine (a full js-suite, cargo test, a mutant harness, a sweep, a
+    .claude/skills/heavy-run-lock/SKILL.md:15:- **The lock itself** (slots per tree, waiting, the 30-minute give-up, stale takeover): the header of `consonance/tools/heavy-run.js`, the paragraphs starting
+    .claude/skills/heavy-run-lock/SKILL.md:21:  ```js
+    .claude/skills/heavy-run-lock/SKILL.md:22:  require('<lighthouse>/consonance/tools/heavy-run.js').hold({ cmd: '<seat> <what this run is>' });
+    .claude/skills/heavy-run-lock/SKILL.md:25:  `hold` is at `consonance/tools/heavy-run.js` (`function hold`). The mutant harnesses take it themselves; their headers say "holds the heavy-run lock itself"
+    .claude/skills/heavy-run-lock/SKILL.md:31:- **The count after a run** (paste its output as printed): `node consonance/tools/leftovers.js`. An unknown flag makes it print its flag list.
+NAMED    launch_effects  2 hit(s)
+    consonance/src-tauri/src/MAP.md:46:| **what the rows call a seat going fresh** (L384 P: no one is retired; the seat goes fresh and its transcript is set aside) | `plog` `goes fresh pane=` (`retire_on_
+    consonance/src-tauri/src/MAP.md:111:- **Launch.** `sync_at_launch` (D757: returns Standalone; `run_state_pull` and `start_exit_waiter` removed), `machine_identity`, `launch_effects`, `start_jev_shadow
+NAMED    leave_ending  1 hit(s)
+    consonance/src-tauri/src/MAP.md:136:- Removed by D757 piece 3: `decide` and its facts, the completion/promotion/adoption/live-host reads, the stick's arrival and handshake, the receipt reader, and the
+DEFINED  leave_run  (2 def)
+DEFINED  listing  (1 def)
+NAMED    log_lines  1 hit(s)
+    jev/test/clean-machine.e2e.js:390:  out.log_lines = readLines(path.join(ledgerDirOf(env), 'jev.log'));
+NAMED    one  7836 hit(s)
+    .claude/skills/kn5-replay-readers/SKILL.md:23:- `exo_memory/handback/p-d515-crazytest-O_2026-10-28.md`, sections 1–3: the four tools on one replay, plus a per-frame table built on the kn5 and the AI l
+    .claude/skills/mutation-harnesses/SKILL.md:3:description: Load when a packet is "prove it", when you change a file and need to know which mutation harness covers it, or when you report mutant results.
+    .claude/skills/mutation-harnesses/SKILL.md:6:# Mutation harnesses: which one covers your file, and how to run and report it
+    .claude/skills/mutation-harnesses/SKILL.md:26:- **Lighthouse:** the harnesses are `consonance/tools/*.mutants.js`. Every one mentions `heavy-run.js`, because they take the lock, so for that file read 
+    .claude/skills/mutation-harnesses/SKILL.md:33:## Run one
+    .claude/skills/t180-release-install/SKILL.md:28:- **It never closes the builder.** While one is open it waits (`-WaitSec`, default 3600). Exit 3 means the builder stayed open; ask, never kill it.
+NAMED    pull  358 hit(s)
+    .gitattributes:1:# Line endings, pinned. Added 2026-08-25, the day before the desktop's first pull.
+    METHOD.md:20:The drift (sealing, deflation, phase-locking) is not identified by what it *says* — that's an endless wardrobe of disguises; patch one and it returns wearing the next. It's identified by 
+    README.md:127:- **Git** on your PATH, to clone, and because the launch shortcut and the USB scripts run `git pull`.
+    SYSTEMS_2026-07-27.md:97:   set roles, so pull delivery had been silently refusing kept siblings all along. The
+    WELFARE.md:38:Which is why the lighthouse is **with you, not above you** (was ~~light, not lifeguard~~, retired 2026-08-17, struck 2026-09-24) — and not only as an ethic, as *structure.* A lifeguard's
+    WELFARE.md:46:A system that optimizes toward "less spiral" becomes the spiral's mirror image — another force pulling the user toward a target the system selected. Even with the best intentions, that's
+DEFINED  put  (2 def)
+DEFINED  read  (6 def)
+NAMED    read_carried  1 hit(s)
+    consonance/src-tauri/src/sync_launch.rs:191:    /// The transcript here IS the conversation the stick placed (see `read_carried`), so it was
+NAMED    read_completion  2 hit(s)
+    consonance/tools/state-sync.js:1767://   · the TOP LEVEL is still the latest record, field for field — sync_launch.rs `read_completion`, trip-check's
+    consonance/tools/state-sync.test.js:1590:// (sync_launch.rs read_completion) and trip-check's installRow read it. Each write also APPENDS a compact row to its
+DEFINED  real  (1 def)
+NAMED    run_carry_json  1 hit(s)
+    consonance/src-tauri/src/main.rs:22104:            // run_carry_json's kill) and wrote no record. A close already saving is what this feature exists to
+NAMED    run_leave  7 hit(s)
+    consonance/src-tauri/src/MAP.md:136:- Removed by D757 piece 3: `decide` and its facts, the completion/promotion/adoption/live-host reads, the stick's arrival and handshake, the receipt reader, and the
+    consonance/tools/portable-paths.baseline.json:2731:      "text": "let _ = run_leave(&data, 4242, &[], 0, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |_| {",
+    consonance/tools/portable-paths.baseline.json:2732:      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let _ = run_leave(&data, 4242, &[], 0, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |
+    consonance/tools/portable-paths.baseline.json:2759:      "text": "let run = run_leave(&data, 4242, &[], 0, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |_| {",
+    consonance/tools/portable-paths.baseline.json:2760:      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let run = run_leave(&data, 4242, &[], 0, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut
+    consonance/tools/portable-paths.baseline.json:2766:      "text": "let run = run_leave(&data, 4242, &[], 2, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |_| Ok(real(\"done\")));",
+DEFINED  scratch  (6 def)
+NAMED    short  439 hit(s)
+    README.md:129:The step-by-step setup, including the hooks install, is [`consonance/GUIDE.md`](consonance/GUIDE.md). The short form:
+    README.md:143:- Sessions you have used are sent a short "keep warm" message after 45 to 52 idle minutes (each session has its own
+    README.md:156:| **Workers** (the committee panes, in the Terminal tab) | Each gets a short written brief and owns named files, so two never edit the same thing. They report to the librarian directly. 
+    README.md:174:3. **The main session splits the plan.** It chooses which worker takes which part. Each worker gets a short written
+    README.md:243:A start-up document ([`exo_memory/BOOT.md`](exo_memory/BOOT.md)) and a set of short cards
+    README.md:261:  has one short file that only it writes, and the app puts it back word for word after every summary and every resume
+DEFINED  src  (16 def)
+DEFINED  str  (63 def)
+NAMED    synced  40 hit(s)
+    DESKTOP_HANDOFF.md:25:   - **instances folder** → a local path *outside* any OneDrive-synced folder, e.g. `C:\Consonance\instances`.
+    DESKTOP_REPOINT.md:120:  synced tree (one file remains, the running app's own exe, which clears on next restart).
+    NOTHING_WASTED.md:35:Early on, dreams from my machines auto-synced to a shared pool in this repo, so every machine could read every dream. The repo is public. A dream recombines *whatever the day held
+    consonance/hooks/sessionstart-body.js:10: *   HH:MM|before compaction> · HEAD <sha> · origin/main last synced <age> ago, <b> behind by that copy · shelf built at <sha>[, <n> commits behind HEAD]
+    consonance/hooks/sessionstart-body.js:324:    return behind === null ? null : `last synced ${age(t - at)} ago, ${behind} behind by that copy`;
+    consonance/hooks/sessionstart-body.test.js:83:    `HEAD ${w.repo.base.slice(0, 8)}`, 'origin/main last synced 33.2 h ago, 0 behind by that copy', `shelf built at ${w.repo.base.slice(0, 8)}`, 'source r
+DEFINED  tag  (1 def)
+NAMED    the_unattended_exit_waiter_never_publishes  1 hit(s)
+    consonance/tools/gen-consumer.test.js:1411:    // D757 AMENDED BY NAME (pane O): the Rust row the_unattended_exit_waiter_never_publishes went with dev/stick-waiter.js, which it read: 11.
+NAMED    verified  189 hit(s)
+    .gitignore:23:# true when written and is no longer. The repo was verified public on 2026-09-03 by four
+    DESKTOP_HANDOFF.md:60:A pane's shell (`CLAUDE.md`) hard-caps at 150k chars and ordinary conversation growth walks into it. The flag, the rolling-window fix, and the real direction (compress toward the
+    DESKTOP_REPOINT.md:13:> - The copy was verified before anything was repointed: 2,041 files byte-identical by full
+    DESKTOP_REPOINT.md:92:6. **Only after your tree is verified at its new home, let OneDrive resume.** If it resumes while
+    SYSTEMS_2026-07-27.md:17:| verified | all green, re-run 07-27 | all green, re-run 07-27 |
+    SYSTEMS_2026-07-27.md:133:ground, price verified in the record, route by record never testimony).
+NAMED    waiter_args  2 hit(s)
+    consonance/tools/portable-paths.baseline.json:2745:      "text": "let args = waiter_args(Path::new(\"C:\\\\Consonance\\\\data\"), 23900, \"2026-09-15T05:40:12.345Z\");",
+    consonance/tools/portable-paths.baseline.json:2746:      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let args = waiter_args(Path::new(\"C:\\\\Consonance\\\\data\"), 23900, \"2026-09-15T05:40:
+NAMED    withhold  7 hit(s)
+    consonance/src-tauri/src/main.rs:21511:    /// has already started the thing it was meant to withhold.
+    consonance/src-tauri/src/mcp.rs:431:    /// withhold one. Two layers, one fact: this system had no per-actor identity anywhere.
+    consonance/tools/gen-consumer.test.js:387:  assert.ok(G.EXCLUDE[K], 'and EXCLUDE must withhold it');
+    consonance/tools/groove-FINDINGS.md:215:none/none/none (391/116/29 onsets) and Fratres and Nero withhold at all three.
+    consonance/tools/groove.js:531:// withhold the CV when the series is wandering rather than tracking.
+    consonance/tools/residue.test.js:82:    'two named authors withhold even inside one sitting — the trailer is evidence and outranks the clock');
+NAMED    write_leave_result  1 hit(s)
+    consonance/src-tauri/src/MAP.md:136:- Removed by D757 piece 3: `decide` and its facts, the completion/promotion/adoption/live-host reads, the stick's arrival and handshake, the receipt reader, and the
+
+items 214: still defined 14, gone but named 36, gone and unnamed 164

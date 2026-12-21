@@ -1,0 +1,4 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+together R2+R3+R6: rc 101 | test result: FAILED. 1940 passed; 1 failed; 8 ignored; 0 measured; 0 filtered out; finished in 849.92s | failed: no_console_tests::every_process_the_app_starts_is_started_with_no_window
+restored: ae4777d0488cdb291e91933fcf2377122e96f14d
+rc=0

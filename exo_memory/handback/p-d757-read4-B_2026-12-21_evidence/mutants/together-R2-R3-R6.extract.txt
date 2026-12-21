@@ -1,0 +1,6 @@
+running 1949 tests
+test no_console_tests::every_process_the_app_starts_is_started_with_no_window ... FAILED
+thread 'no_console_tests::every_process_the_app_starts_is_started_with_no_window' (19368) panicked at src\main.rs:29864:9:
+test result: FAILED. 1940 passed; 1 failed; 8 ignored; 0 measured; 0 filtered out; finished in 849.92s
+error: test failed, to rerun pass `--bin consonance`
+error: 1 target failed:
