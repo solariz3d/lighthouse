@@ -1,0 +1,5 @@
+consonance/GUIDE.md:16:- **Git** on your PATH — to clone the repo, and because the launch shortcut and the USB scripts below run `git pull`
+consonance/GUIDE.md:51:- **Startup brief** — the file a new instance reads when it wakes, so it arrives already familiar with your work instead of blank. Use the one the repo ships, `exo_memory\BOOT.md` in your clone, and make it your own by editing that file. **Keep the setting pointing at `<your clone>\exo_memory\BOOT.md`:** Consonance and its scripts find your clone *from this path* (two folders up), so a brief saved anywhere else leaves the seats' maps, the USB scripts and the hooks that look for the repo unable to find it.
+consonance/GUIDE.md:133:## Optional: move seats with a USB drive
+consonance/GUIDE.md:135:If you use Consonance on two computers, a USB drive can carry every seat's conversation from one to the other, so each seat continues as the same conversation rather than starting again.
+consonance/GUIDE.md:139:1. **Turn it on.** Settings → tick **Move seats between computers with a USB drive**, then restart Consonance. It is off until you do.

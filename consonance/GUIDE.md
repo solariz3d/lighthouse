@@ -13,7 +13,7 @@ You'll need:
 - The **Claude Code CLI** (`claude`) on your PATH — Consonance runs *real* `claude` sessions, not an imitation
 - **Node.js** on your PATH — the hooks (the checks that run inside each session) are Node scripts
 - **Python 3** — a real `python.exe` on your PATH or in `%LOCALAPPDATA%\Programs\Python`, not the Microsoft Store stub; one hook (the pulse) is Python
-- **Git** on your PATH — to clone the repo, and because the launch shortcut and the USB scripts below run `git pull`
+- **Git** on your PATH — to clone the repo, and because the launch shortcut runs `git pull`
 
 Install Node and Python **before** the hooks step below: the installer writes the path it finds into each hook, and finds nothing if they are not there yet.
 
@@ -127,21 +127,6 @@ $s.TargetPath = 'wscript.exe'; $s.Arguments = '"' + (Resolve-Path 'consonance\la
 ```
 
 If your copy has no `launch.vbs`, point the shortcut at `powershell.exe` with the arguments `-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "<repo>\consonance\launch.ps1"` instead. A console may flash for a moment.
-
----
-
-## Optional: move seats with a USB drive
-
-If you use Consonance on two computers, a USB drive can carry every seat's conversation from one to the other, so each seat continues as the same conversation rather than starting again.
-
-**On both computers:** the same clone of the repo (kept current with `git pull`), Node.js, and the Startup brief set as in section 2.
-
-1. **Turn it on.** Settings → tick **Move seats between computers with a USB drive**, then restart Consonance. It is off until you do.
-2. **Put the two scripts on the drive.** Copy `dev\LEAVING.ps1` and `dev\ARRIVING.ps1` from your clone to the top of the drive (or into one folder on it). They treat the folder they sit in as the drive.
-3. **Leaving a computer:** run `powershell -ExecutionPolicy Bypass -File <drive>\LEAVING.ps1`. Add `-DryRun` first to see what it would carry; nothing is written then. **The first run is what prepares the drive:** it writes the `consonance-transfer\MANIFEST.json` folder that Consonance recognises the drive by, and carries each conversation whole, which can be hundreds of megabytes. Later runs carry only what is new.
-4. **Arriving at the other computer**, with Consonance closed: run `powershell -ExecutionPolicy Bypass -File <drive>\ARRIVING.ps1` (again, `-DryRun` first if you like; a dry run writes nothing, so it skips the pull too). It runs `git pull`, brings the conversations in, and starts Consonance if it finds a built `consonance\src-tauri\target\release\consonance.exe` (otherwise start it yourself). Each seat should then say RESUMED in `persist.log` in your Data folder.
-
-Once the drive carries that manifest and the setting is on, Consonance itself finds the drive: it brings seats in when it starts and saves to the drive when you close it.
 
 ---
 
