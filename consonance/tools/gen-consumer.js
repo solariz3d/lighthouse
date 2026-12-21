@@ -858,6 +858,9 @@ const EXCLUDE = {
     'research for the track builder (the garage theme of its interface), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer',
   'exo_memory/research/t180_real_track_research_2026-12-14.md':
     'research for the track builder (what makes a track of its kind a real one, and the score a design is held to), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer',
+  /* D757 (pane O): the hub refresher of 12-21 landed in 57dc25db2 with no row; the D454 research row went red on it. */
+  'exo_memory/research/t180_hub_design_philosophy_2026-12-21.md':
+    'research for the track builder (the design philosophy of its hub, and the world around it), a product of the first keeper\'s, not for the room; the product laps stay out of the consumer',
   /* D679 (pane C; the chair's packet of 2026-11-28, from P's N6 landing §3): product research whose name does not start t180_, so only a row by
    * name withholds it (gen-consumer.test.js, the two D679 research rows). It shipped until now; the public history keeps it, and is not rewritten. */
   'exo_memory/research/clean_ui_design_sources_2026-11-26.md':
