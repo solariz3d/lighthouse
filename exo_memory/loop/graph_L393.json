@@ -126,16 +126,6 @@
       ]
     },
     {
-      "from": "frame",
-      "to": "hubstills",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "verdict"
-      ]
-    },
-    {
       "from": "testpiece",
       "to": "driveread",
       "gates": [
