@@ -23,6 +23,10 @@
 // The first line the pane sees names the full log, written first under <scratch>/trimlog/. A pane that reads that log through the shell gets
 // it whole (a command naming trimlog/ is never trimmed).
 // FAILS OPEN: no log written means no trim, and any error leaves the output whole and says so on stderr. It always exits 0.
+
+// THE DREAM GATE, the same one every hook here carries (dream-gate.test.js polices it): the gap-dream is an anti-instruction and gets no hooks.
+if (process.env.CONSONANCE_DREAM) process.exit(0);
+
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
