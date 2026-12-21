@@ -1,0 +1,52 @@
+touched-tests: 3e3fe9663^..3e3fe9663 in C:\consonance-scratch\e-d752-review2
+changed  M  consonance/src-tauri/src/cut_at_handback.rs
+changed  M  consonance/src-tauri/src/main.rs
+changed  A  exo_memory/handback/p-d742-cut-C_2026-12-19.md
+changed  A  exo_memory/handback/p-d742-cut-C_2026-12-19_evidence/carry.md  (a record under a skipped directory: selects nothing)
+changed  M  exo_memory/map/C.md
+run  consonance/hooks/claim-check.test.js  <- names exo_memory/map/C.md
+run  consonance/hooks/dispatch-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/graph-write-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/jev-flags.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/log-trim.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/reply-slot.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/send-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/boundary-check.artifacts.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/chain-status.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/claim-check-adapter.test.js  <- names exo_memory/map/C.md
+run  consonance/tools/commit-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/corpus-age.synthetic.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/corpus-age.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/forget-rate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/gen-consumer.build.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/gen-consumer.fixture-scope.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/gen-consumer.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/handoff-check.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-judge.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-module.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-room.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-shadow-runner.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-shadow.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/lap-row.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/librarian-notes.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/portable-paths.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/raise-target.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/shelf-recursion.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/shelf-tier.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/targetless-pull.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/touched-tests.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/whats-live.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/chain-indicator.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/gate-card-routing.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/third-place-wiring.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/wake-at-launch.test.js  <- names consonance/src-tauri/src/main.rs
+run  dev/place-conversations.test.js  <- names consonance/src-tauri/src/main.rs
+run  dev/tail-carry.test.js  <- names consonance/src-tauri/src/main.rs
+run  jev/test/jev-flags.test.js  <- names consonance/src-tauri/src/main.rs
+unread  exo_memory/handback/p-d742-cut-C_2026-12-19.md
+unread  exo_memory/handback/p-d742-cut-C_2026-12-19_evidence/carry.md
+cargo  test --manifest-path C:\consonance-scratch\e-d752-review2\consonance\src-tauri\Cargo.toml --bin consonance -- cut_at_handback:: d739_hand_off_tests:: graph:: harvest_guard:: mcp:: native_door::
+cargo  test --manifest-path C:\consonance-scratch\e-d752-review2\consonance\src-tauri\Cargo.toml --test arch_test
+
+touched-tests: 5 files changed · 39 test files selected of 229 · 2 cargo commands · 2 changed files read by no test
+  This is the named check before the full one, not the full check: a test that sweeps a directory without naming a file is not selected.

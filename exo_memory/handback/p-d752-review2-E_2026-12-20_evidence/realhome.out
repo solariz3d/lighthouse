@@ -1,0 +1,44 @@
+base: allow in 39 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\" && rm -rf *"
+head: DENY in 6043 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\" && rm -rf *"
+    delete refused (L363, a hold): the folder being removed is HELD, and a held folder is kept by every tool:
+      C:\Users\nname\AppData  (holds a held folder): a folder inside could not be read for holds (EPERM): C:\Users\nname\AppData\Roaming\slobs-client\plugin_config\
+    A hold is released only by the seat that placed it, by editing that LAP.json's hold list and saying so in a hand-back. Leave the folder.
+    
+    delete refused (G2, junctions before a delete): the tree being removed holds 3 junction(s) or symlink(s). A recursive delete or `git worktree remove` can follow
+      C:\Users\nname\AppData\Local\Application Data  ->  C:\Users\nname\AppData\Local
+      C:\Users\nname\AppData\Local\History  ->  C:\Users\nname\AppData\Local\Microsoft\Windows\History
+      C:\Users\nname\AppData\Local\Temporary Internet Files  ->  C:\Users\nname\AppData\Local\Microsoft\Windows\INetCache
+clean/build intact: [33mtrue[39m
+base: allow in 36 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\" && rm -rf ."
+head: DENY in 6176 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\" && rm -rf ."
+    delete refused (G2, junctions before a delete): the tree being removed holds 16 junction(s) or symlink(s). A recursive delete or `git worktree remove` can follo
+      C:\Users\nname\Application Data  ->  C:\Users\nname\AppData\Roaming
+      C:\Users\nname\Cookies  ->  C:\Users\nname\AppData\Local\Microsoft\Windows\INetCookies
+      C:\Users\nname\Local Settings  ->  C:\Users\nname\AppData\Local
+      C:\Users\nname\My Documents  ->  C:\Users\nname\Documents
+      C:\Users\nname\NetHood  ->  C:\Users\nname\AppData\Roaming\Microsoft\Windows\Network Shortcuts
+      C:\Users\nname\OneDrive  ->  ?
+      C:\Users\nname\PrintHood  ->  C:\Users\nname\AppData\Roaming\Microsoft\Windows\Printer Shortcuts
+clean/build intact: [33mtrue[39m
+base: allow in 40 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\" && rm -rf ./*"
+head: DENY in 6102 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\" && rm -rf ./*"
+    delete refused (L363, a hold): the folder being removed is HELD, and a held folder is kept by every tool:
+      C:\Users\nname\AppData  (holds a held folder): a folder inside could not be read for holds (EPERM): C:\Users\nname\AppData\Roaming\slobs-client\plugin_config\
+    A hold is released only by the seat that placed it, by editing that LAP.json's hold list and saying so in a hand-back. Leave the folder.
+    
+    delete refused (G2, junctions before a delete): the tree being removed holds 3 junction(s) or symlink(s). A recursive delete or `git worktree remove` can follow
+      C:\Users\nname\AppData\Local\Application Data  ->  C:\Users\nname\AppData\Local
+      C:\Users\nname\AppData\Local\History  ->  C:\Users\nname\AppData\Local\Microsoft\Windows\History
+      C:\Users\nname\AppData\Local\Temporary Internet Files  ->  C:\Users\nname\AppData\Local\Microsoft\Windows\INetCache
+clean/build intact: [33mtrue[39m
+base: allow in 40 ms | home=C:\Users\nname | "Set-Location \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\"; Remove-Item -Recurse -Force *"
+head: DENY in 6039 ms | home=C:\Users\nname | "Set-Location \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\"; Remove-Item -Recurse -Force *"
+    delete refused (L363, a hold): the folder being removed is HELD, and a held folder is kept by every tool:
+      C:\Users\nname\AppData  (holds a held folder): a folder inside could not be read for holds (EPERM): C:\Users\nname\AppData\Roaming\slobs-client\plugin_config\
+    A hold is released only by the seat that placed it, by editing that LAP.json's hold list and saying so in a hand-back. Leave the folder.
+    
+    delete refused (G2, junctions before a delete): the tree being removed holds 3 junction(s) or symlink(s). A recursive delete or `git worktree remove` can follow
+      C:\Users\nname\AppData\Local\Application Data  ->  C:\Users\nname\AppData\Local
+      C:\Users\nname\AppData\Local\History  ->  C:\Users\nname\AppData\Local\Microsoft\Windows\History
+      C:\Users\nname\AppData\Local\Temporary Internet Files  ->  C:\Users\nname\AppData\Local\Microsoft\Windows\INetCache
+clean/build intact: [33mtrue[39m

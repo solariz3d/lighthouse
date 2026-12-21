@@ -1,0 +1,5 @@
+not ok 1 - a 5,000-line cargo log keeps its one error[E0308] line, its context and the summary, and is far shorter
+not ok 2 - the first line names the full log under the scratch root, and that file holds the whole output
+not ok 3 - a passing run keeps every test result line, the head and the tail
+ok 4 - short output is untouched: no output from the hook at all
+not ok 5 - a seat that is not a lettered committee pane is untouched (MAIN, the librarian, the Third Place, Harmonia, no pane, an unknown pane)

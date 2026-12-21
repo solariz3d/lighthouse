@@ -1,0 +1,9 @@
+base  unset    exit=0 stdoutBytes=1684 trimmed=true trimlogs=1
+base  empty    exit=0 stdoutBytes=1684 trimmed=true trimlogs=1
+base  dream=1  exit=0 stdoutBytes=1684 trimmed=true trimlogs=1
+head  unset    exit=0 stdoutBytes=1684 trimmed=true trimlogs=1
+head  empty    exit=0 stdoutBytes=1684 trimmed=true trimlogs=1
+head  dream=1  exit=0 stdoutBytes=0 trimmed=false trimlogs=0
+mutX  unset    exit=0 stdoutBytes=1684 trimmed=true trimlogs=1
+mutX  empty    exit=0 stdoutBytes=1684 trimmed=true trimlogs=1
+mutX  dream=1  exit=0 stdoutBytes=0 trimmed=false trimlogs=1
