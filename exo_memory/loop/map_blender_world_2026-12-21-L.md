@@ -253,6 +253,17 @@ TIER: prove it. Seen at once: no. Cheap to undo: yes (new files, a new branch).
   - The test piece scrapes or traps the installed T-180 on a transition when he drives it.
   - The blockout stills read wrong to him in scale or layout. In that case the layout changes before any material is made.
 
+## 02:2x L, his: carry L392's fixes into the new world
+His, word for word: "but wait, we are dumnb, we are fixing bugs that wont exist as the models will be all different Xd but its good to remember what the fixes were so it doesnt happen again"
+Checked against each L392 hand-back: most of the fixes are not in the models. They are in the cars, the renderer, the tests and the cameras, which Blender doesn't replace (this map's 01:15 "What stays as code").
+- **Survive as they are:** axle (AC's own cars, `kn5car.js`; p-l392-axle-A); tower compile (`world.js` 'compile' step: it now compiles every culled object, so Blender meshes are covered too; p-l392-tower-C:13); soundrender and no-water (the test harness); idle shots 4/7 (cameras stay code); Paperclip.
+- **Half survives:** the reflection. The mirror is generic: one TSL `reflector` on the deck plane, drawing layer 9 (p-l392-reflection-E:12-20). But each deck mixes it in through its own `outputNode` weight, and the car park's steel weight (`DECK_MIRROR`) goes when the car park is remade.
+
+Must do, from L392 (each can fail):
+- **L392-a, reflection.** A Blender-made deck carries no `outputNode`, so the loader must wire the mirror's weight into it. The test is E's three stills (facing, side-on, away), before and after the swap: the car's reflection is there in all three. Prior: p-l392-reflection-E "Stills".
+- **L392-b, no late compile.** Every Blender mesh must compile before the turn. The test is C's `pipes` bench, a full turn showing 0 late in-frame pipelines (bench in p-l392-tower-C_2026-12-21_evidence/bench/). A loader that adds meshes after the 'compile' step reopens bug 6.
+- **L392-c, cameras see the car.** The new room must not block an idle shot. The test is the stills from every idleshots.js position (Must 7 and the stills node) with the car in frame.
+
 ## Absent, said plainly
 - No asset of ours has ever been made in Blender. No Cycles still exists.
 - No measured decode, upload or compile time for any loaded asset on his machine.
