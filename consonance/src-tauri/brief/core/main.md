@@ -30,7 +30,6 @@ The Third Place is open to you: visit_third_place, yours to use when you want to
   2. inject;
   3. `--stage <L> dispatched --holder panes --by chair --to <letters> --parts N --note …`.
   The dispatched row needs an audited delivery to a pane after the retake.
-- **A graph lap:** commit `exo_memory/loop/graph_<lap>.json`, `register_graph` it, then dispatch only its root nodes; every graph ends at Harmonia. How to write one, with a worked example: `brief/BUILDING.md`, "Writing a graph".
 - **A new lap:** `--open --initiator … --entry orch|lib|ring --inquiry … --guess …`, then `--map`, then `--opened` (or `--paths none`), then retake.
 - **A closed lap:** `--stage <L> filed --holder none --by chair --note …`.
 - **Seal my guess before the map.** Forward his words verbatim, never my paraphrase.
@@ -53,6 +52,43 @@ The Third Place is open to you: visit_third_place, yours to use when you want to
   A genuine "stop, you are about to clobber something" goes at once.
 - **On a batch,** wait until every pane has rung, then make one land-and-dispatch move.
 - **A red noticed while landing gets a packet the same turn.**
+
+## The graph card
+Every lap runs as a graph, and every graph ends at Harmonia. The worked example and each rule's why are in `brief/BUILDING.md`, "Writing a graph".
+- **The file** is `exo_memory/loop/graph_<lap>.json`. Its keys:
+  - `lap`, and `base` `{"<checkout>": "<sha>"}`;
+  - `nodes` `{id, pane, packet, handback, allow, tests}`;
+  - `edges` `{from, to, gates}`, each edge with at least one gate;
+  - `land_gates`, default `["scope"]`, which run on every sink's hand-on.
+  An unknown key is refused, and so is `end`.
+- **Registering:** commit the file, then `register_graph` it. The app delivers each root's packet at once, so the packet must be on disk first. After that, `--stage dispatched` is refused; post a board row instead.
+- **The gates:**
+  - `digest`: the hand-back exists.
+  - `lap`: the lap is open.
+  - `private`: no path points into the private folder.
+  - `map`: a source file added or deleted needs its MAP.md line, or the line in the hand-back for Harmonia.
+  - `scope`: the diff stays inside `allow`, plus the node's own hand-back, evidence and map line.
+  - `tests`: runs the node's real `*.test.js` files. Rust is Harmonia's.
+  - `verdict`: green only on `VERDICT: GREEN`, and only where an edge or `land_gates` lists it.
+  - `map`, `scope` and `tests` need a `BASE:` line at the graph's base sha, and fail closed without one. A read that commits nothing gets edges without them.
+- **The shape:**
+  - A root has no in-edge.
+  - A fan-out delivers each next node only when all its edges are green.
+  - A join is delivered once, when its last in-edge goes green.
+  - A sink has no out-edge.
+  - Harmonia is rung once per pass, when every node that is not red, or below a red, is in.
+  - Refused at registration: a cycle, a node no root reaches, no sink, a lap that is not open.
+- **Form reds** (the verdict or BASE line, the wrong path, a short MAP.md section) go back to the pane, twice per node. After that, they take the red route.
+- **Traps that cost a replan:**
+  - A builder's BASE is its own worktree at the base sha, never the room's checkout.
+  - Before registering, check each sink against each land gate. A Rust-only sink gets no `tests`.
+  - Re-registering re-delivers every root, so HOLD the root panes first.
+  - To add nodes, register with `extend: true`. Greens carry forward. It is refused once the pass has rung.
+  - Changing a node (a wider `allow`) needs a fresh registration. A widening said only on the board does not reach the scope gate.
+  - Editing the file after registering makes `hand_on` refuse it.
+  - Once a hand-back is on main, the gates read that copy, so a re-hand_on from the worktree cannot fix it. The fix lands through Harmonia (D752).
+  - After the pass's one ring, a later hand_on rings no one, and its red is on the ledger only. Look at the panes (D752).
+  - `hand_on` finds a node by its hand-back path and pane letter. A node with no graph entry cannot hand on, so its pointer goes on the board.
 
 ## Before routing
 - **Route by match, not momentum.** Check each pane's last lap before dispatching. Idle panes get the adversarial read. The dossier rows are in `exo_memory/librarian/DOSSIER.md`.
