@@ -1,0 +1,35 @@
+{
+  "_what": "L395 fixedstart (E). Keys to ADD to the builder panes' launch file (main.rs FLOOR_LAUNCH_SETTINGS and BUILDER_LAUNCH_SETTINGS, through the pane_tools_unused! and artifact_and_synced_skills! macros or new ones). A proposal: nothing here is installed. His word names which rows land.",
+  "_why_each": {
+    "PowerShell": "0 calls by A B C E O P since 2026-12-14T11:21Z (tools7d.json; second route: grep of tool_use blocks, last builder call 2026-11-13 in a subagent). Schema 9,711 B.",
+    "LSP, SendToProject, SendToProjectContext": "0 calls in any surviving builder record, any date (grep route). Deferred names only, 36 B.",
+    "mcp__consonance__ chair verbs, call_chair, call_librarian, register_graph": "0 calls by builders in 7 days; each is refused from a pane mount anyway (mcp.rs auth_chair :1463, :1476; call_* by mount). Deferred names only, 237 B.",
+    "dataviz, update-config, workflow-authoring": "0 Skill calls by builders in 7 days (tools7d.json: only Skill(claude-api), by C). ~/.claude.json skillUsage last use, machine-wide: dataviz 2026-11-07, update-config 2026-08-17, workflow-authoring 2026-11-13. user-invocable-only keeps them in his / menu. Listing entries 1,459 + 707 + 271 B."
+  },
+  "_kept": "Agent and all four agent types (each used in 7 days: web-fetch A B, room-reader B C, Explore C, claude-code-guide E); Skill and claude-api (C, 7 days); Glob (E); Monitor, SendMessage, TaskStop, WebSearch (0 in 7 days but used before; names only, about 35 tokens together; Monitor and TaskStop are how a seat waits on or ends a run); EndConversation (a safety tool, never a builder's to drop); visit_third_place (the core names it as open to every seat).",
+  "permissions": {
+    "deny": [
+      "PowerShell",
+      "LSP",
+      "SendToProject",
+      "SendToProjectContext",
+      "mcp__consonance__call_chair",
+      "mcp__consonance__call_librarian",
+      "mcp__consonance__chair_decide",
+      "mcp__consonance__chair_inject",
+      "mcp__consonance__chair_phase",
+      "mcp__consonance__chair_scrollback",
+      "mcp__consonance__chair_status",
+      "mcp__consonance__register_graph"
+    ]
+  },
+  "skillOverrides": {
+    "dataviz": "user-invocable-only",
+    "update-config": "user-invocable-only",
+    "workflow-authoring": "user-invocable-only"
+  },
+  "_his_option_not_in_the_keys_above": {
+    "claudeMdExcludes": ["<absolute path of his ~/.claude/CLAUDE.md>"],
+    "_note": "Excludes his global CLAUDE.md (7,479 B) from the builder panes only. The docs (code.claude.com/docs/en/memory.md) document claudeMdExcludes at every settings layer, matched against absolute paths, and say only that a MANAGED file cannot be excluded; they do not say whether the user-level file can. Untested: a probe needs a model call, which this lap does not allow. His rules, his call."
+  }
+}
