@@ -1,0 +1,95 @@
+[32m✔ a good answer quotes the chosen lines verbatim with their numbers, and nothing the model wrote [90m(14.8494ms)[39m[39m
+[32m✔ a good answer writes one usage row priced at the up-to-100K tier [90m(2.2665ms)[39m[39m
+[32m✔ the request sends the numbered file, the question last, the pinned model and the key only in its header [90m(2.1248ms)[39m[39m
+[32m✔ an empty answer says no line answers, and quotes nothing [90m(2.1613ms)[39m[39m
+[32m✔ an out-of-range answer is an error naming the range, and no line is quoted [90m(2.4189ms)[39m[39m
+[32m✔ prose instead of JSON is an error, never passed through [90m(2.0982ms)[39m[39m
+[32m✔ a backwards or non-integer range is an error [90m(3.9601ms)[39m[39m
+[32m✔ an answer cut off at max_tokens is an error, not a partial list [90m(2.1386ms)[39m[39m
+[32m✔ a 429 is an error naming the status and retry-after, with its usage row written [90m(2.2981ms)[39m[39m
+[32m✔ a 500 is an error naming the status, and is not retried [90m(2.0682ms)[39m[39m
+[32m✔ an error body that echoes the key is printed with the key scrubbed [90m(1.9255ms)[39m[39m
+[32m✔ a missing credential is refused by name, and no call is made [90m(0.9294ms)[39m[39m
+[32m✔ a path into the private folder is refused without echoing it, and no call is made [90m(1.324ms)[39m[39m
+[32m✔ a missing file under the private folder is refused without echoing its path [90m(0.4309ms)[39m[39m
+[32m✔ a junction whose target is the private folder is refused by its real path [90m(1.7694ms)[39m[39m
+[32m✔ the private rule matches the forms mcp.rs matches (a substring rule, so privateer too) and not consonance/public [90m(0.1236ms)[39m[39m
+[32m✔ a directory, a missing file and a binary file are each refused before any call [90m(1.4353ms)[39m[39m
+[32m✔ a file carrying a credential shape is refused, and nothing is sent [90m(1.3698ms)[39m[39m
+[32m✔ a file over one chunk is split, each chunk sent its own lines, and the ranges are merged [90m(4.0554ms)[39m[39m
+[32m✔ a chunk answer naming a line from another chunk is out of range [90m(0.2974ms)[39m[39m
+[32m✔ a file needing more than MAX_CHUNKS calls is refused before any call [90m(5.4699ms)[39m[39m
+[32m✔ the tier flips above 100,000 prompt tokens, cache tokens counted in the prompt [90m(0.0964ms)[39m[39m
+[32m✔ an answer quoting more than MAX_QUOTED_LINES lines is an error [90m(2.0375ms)[39m[39m
+[32m✔ an empty question is refused [90m(0.5019ms)[39m[39m
+[32m✔ with the switch off the reader says so, makes no call and never reads the key [90m(0.4959ms)[39m[39m
+[32m✔ the switch is read before the arguments: an empty question with the switch off still answers off [90m(0.4001ms)[39m[39m
+[32m✔ a switch that throws is off, and nothing is called [90m(0.4378ms)[39m[39m
+[31m✖ a private path with the switch off gets the private refusal, not the off answer, and never reads the key [90m(1.0938ms)[39m[39m
+[31m✖ a junction into the private folder with the switch off is refused by its real path, not answered off [90m(1.7886ms)[39m[39m
+[32m✔ the reader goes out at effort high and its ledger row says job read and effort high [90m(2.147ms)[39m[39m
+[32m✔ ask with the switch off returns off, makes no call and never reads the key [90m(0.6541ms)[39m[39m
+[32m✔ ask with the switch on and no key falls back, naming the job once, with no call and no row [90m(0.4481ms)[39m[39m
+[32m✔ ask returns the parsed answer and writes one row with the job, effort high and the price [90m(1.7405ms)[39m[39m
+[32m✔ ask refuses a prompt over the 100K line by estimate, before any call [90m(0.5442ms)[39m[39m
+[32m✔ ask refuses a job name that is not a plain lower-case name [90m(1.6742ms)[39m[39m
+[32m✔ ask refuses a prompt carrying a credential shape, and sends nothing [90m(0.5962ms)[39m[39m
+[32m✔ ask turns an HTTP error into kind error with its row written, the key scrubbed [90m(1.9966ms)[39m[39m
+[34mℹ tests 37[39m
+[34mℹ suites 0[39m
+[34mℹ pass 35[39m
+[34mℹ fail 2[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 135.4257[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\tools\haiku-reader.test.js:265:1
+[31m✖ a private path with the switch off gets the private refusal, not the off answer, and never reads the key [90m(1.0938ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  [32m+ actual[39m [31m- expected[39m
+  
+  [39m  [
+  [39m    2,
+  [32m+[39m   'haiku-reader off: the API-credit switch is off in Settings; no call was made (api_credit_helpers is absent from ~/.consonance.json)',
+  [31m-[39m   'haiku-reader REFUSED: the path points into the private folder (the path is not echoed)',
+  [39m    0,
+  [39m    0,
+  [39m    0
+  [39m  ]
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\c-d757-order\[39mconsonance\tools\haiku-reader.test.js:269:10[90m)[39m
+  [90m    at async Test.run (node:internal/test_runner/test:1125:7)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [ [33m2[39m, [32m'haiku-reader off: the API-credit switch is off in Settings; no call was made (api_credit_helpers is absent from ~/.consonance.json)'[39m, [33m0[39m, [33m0[39m, [33m0[39m ],
+    expected: [ [33m2[39m, [32m'haiku-reader REFUSED: the path points into the private folder (the path is not echoed)'[39m, [33m0[39m, [33m0[39m, [33m0[39m ],
+    operator: [32m'deepStrictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
+
+test at consonance\tools\haiku-reader.test.js:273:1
+[31m✖ a junction into the private folder with the switch off is refused by its real path, not answered off [90m(1.7886ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  [32m+ actual[39m [31m- expected[39m
+  
+  [39m  [
+  [39m    2,
+  [32m+[39m   'haiku-reader off: the API-credit switch is off in Settings; no call was made (api_credit_helpers is absent from ~/.consonance.json)',
+  [31m-[39m   'haiku-reader REFUSED: the path resolves into the private folder (the path is not echoed)',
+  [39m    0
+  [39m  ]
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\c-d757-order\[39mconsonance\tools\haiku-reader.test.js:281:12[90m)[39m
+  [90m    at async Test.run (node:internal/test_runner/test:1125:7)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [ [33m2[39m, [32m'haiku-reader off: the API-credit switch is off in Settings; no call was made (api_credit_helpers is absent from ~/.consonance.json)'[39m, [33m0[39m ],
+    expected: [ [33m2[39m, [32m'haiku-reader REFUSED: the path resolves into the private folder (the path is not echoed)'[39m, [33m0[39m ],
+    operator: [32m'deepStrictEqual'[39m,
+    diff: [32m'simple'[39m
+  }

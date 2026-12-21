@@ -262,6 +262,26 @@ test('a switch that throws is off, and nothing is called', async () => {
   assert.deepStrictEqual([r.exitCode, /^haiku-reader off: .*\(the switch could not be read\)$/.test(r.text), fetchImpl.calls.length], [2, true, 0]);
 });
 
+test('a private path with the switch off gets the private refusal, not the off answer, and never reads the key', async () => {
+  const fetchImpl = fetchOf({ body: answer([]) });
+  const { env, touches } = countingEnv({ [R.KEY_VAR]: KEY });
+  const r = await run({ path: 'consonance/private/no-such.md', question: 'q', env, credit: OFF, fetchImpl });
+  assert.deepStrictEqual([r.exitCode, r.text, fetchImpl.calls.length, touches.n, r.rows.length],
+    [2, 'haiku-reader REFUSED: the path points into the private folder (the path is not echoed)', 0, 0, 0]);
+});
+
+test('a junction into the private folder with the switch off is refused by its real path, not answered off', async () => {
+  const dir = tmp();
+  try {
+    fs.mkdirSync(path.join(dir, 'consonance', 'private'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'consonance', 'private', 'note.txt'), 'x\n');
+    fs.symlinkSync(path.join(dir, 'consonance', 'private'), path.join(dir, 'door'), 'junction');
+    const fetchImpl = fetchOf({ body: answer([]) });
+    const r = await R.read({ path: 'door/note.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, credit: OFF, fetchImpl });
+    assert.deepStrictEqual([r.exitCode, r.text, fetchImpl.calls.length], [2, 'haiku-reader REFUSED: the path resolves into the private folder (the path is not echoed)', 0]);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('the reader goes out at effort high and its ledger row says job read and effort high', async () => {
   const fetchImpl = fetchOf({ body: answer([{ start: 1, end: 1 }]) });
   const r = await run({ path: 'sample.txt', question: 'q', fetchImpl });
