@@ -16,11 +16,6 @@
     <canvas id="c"></canvas>
   </div>
 
-  <!-- L059 · THE SETUP WINDOW FOR THE TRANSFER (stick.js). BELOW the intro in stacking order, so the intro
-       covers it and fades to reveal it: rebuild if needed, then the intro, then this. Hidden unless the launch
-       held the seats for the stick. -->
-  <div id="stick-setup" hidden><div class="stick-body"></div></div>
-
   <!-- P-LEAVE · THE CLOSE WINDOW (leave.js). ABOVE everything, the intro included: the seats are already ended when it
        shows, and it must be what the keeper sees until it says the stick can come out. Hidden unless a close found a
        stick. -->
@@ -404,10 +399,8 @@
        killed term.js outright on 2026-08-15. -->
   <script src="term.js"></script>
   <script src="app.js"></script>
-  <!-- stick.js AFTER term.js: it calls inv, escapeHtml, setStatus and restoreKeptPanes, and defines no
-       top-level binding (one function scope), so it cannot collide with anything in the shared scope. -->
-  <script src="stick.js"></script>
-  <!-- leave.js AFTER term.js for the same reason: it calls inv and escapeHtml, in one function scope. -->
+  <!-- leave.js AFTER term.js: it calls inv and escapeHtml, and defines no top-level binding (one function scope),
+       so it cannot collide with anything in the shared scope. (D757: stick.js, which stood here, is removed.) -->
   <script src="leave.js"></script>
   <!-- close-small.js AFTER term.js for the same reason: it calls inv and escapeHtml, in one function scope. -->
   <script src="close-small.js"></script>
