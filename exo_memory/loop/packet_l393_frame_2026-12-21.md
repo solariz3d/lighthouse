@@ -1,6 +1,7 @@
 # Packet L393, node frame (B, root)
 
 LAP: L393 — the Blender world for the T-180 hub, STAGE 1 ONLY (LEDGER ID: L393, minted by lap-row). The map is `exo_memory/loop/map_blender_world_2026-12-21-L.md`: read all of it, and its section "01:4x … The packet for the chair" is this lap's packet.
+PARALLEL: "you can begin now, unless you feel like you are missing something crucial before startingn" (2026-12-21, exo_memory/librarian/2026-12-21.laptop.md)
 TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
 SPLIT (the graph, `exo_memory/loop/graph_L393.json`): roots B frame, C tools, A testpiece, P readfirst. C blockout is delivered when C tools and B frame are green. B stills is delivered when C blockout and B frame are green. Harmonia lands (`exo_memory/loop/packet_l393_land_2026-12-21.md`). Stage 2 (materials, GLTFLoader, the hub build) is NOT in this lap.
 
