@@ -1,0 +1,32 @@
+[32m✔ a 5,000-line cargo log keeps its one error[E0308] line, its context and the summary, and is far shorter [90m(49.5866ms)[39m[39m
+[32m✔ the first line names the full log under the scratch root, and that file holds the whole output [90m(36.2505ms)[39m[39m
+[32m✔ a passing run keeps every test result line, the head and the tail [90m(39.1885ms)[39m[39m
+[32m✔ short output is untouched: no output from the hook at all [90m(28.5031ms)[39m[39m
+[32m✔ a seat that is not a lettered committee pane is untouched (MAIN, the librarian, the Third Place, Harmonia, no pane, an unknown pane) [90m(290.1729ms)[39m[39m
+[32m✔ a command that is not a build or test runner is untouched (a file read, a grep that mentions cargo) [90m(104.382ms)[39m[39m
+[32m✔ the runners it does trim, at the start of a command or after a separator [90m(257.5023ms)[39m[39m
+[32m✔ a pane reading its own full log through the shell gets it whole [90m(65.49ms)[39m[39m
+[32m✔ every failure word keeps its line: panicked, FAILED, an indented not ok, assertion diffs, linker and PowerShell errors [90m(51.2594ms)[39m[39m
+[32m✔ a PowerShell error record keeps its message line, four lines above its CategoryInfo, which carries no failure word of its own [90m(40.7253ms)[39m[39m
+[32m✔ every summary line is kept wherever it falls: libtest, node --test spec and TAP, N passed [90m(42.9422ms)[39m[39m
+[32m✔ a coloured node --test run with failures, its exit masked, shows the pane every failure and the fail count [90m(155.2169ms)[39m[39m
+[32m✔ failure and summary lines are matched on the text a terminal shows: colour, cursor moves and OSC sequences removed [90m(54.9841ms)[39m[39m
+[32m✔ a line a carriage return overwrote is matched on each of its segments, and a CRLF line on its text [90m(45.889ms)[39m[39m
+[32m✔ a run that reports a failure count above zero is left whole, even when its failure lines match no pattern [90m(209.5485ms)[39m[39m
+[32m✔ the first line does not claim every failure was kept: it says what the patterns kept and that the rest is in the full log [90m(38.9365ms)[39m[39m
+[32m✔ a test name that only contains a failure word as part of a name is not kept for it [90m(42.2292ms)[39m[39m
+[32m✔ long stderr is trimmed by the same rule and keeps its failure line [90m(40.4439ms)[39m[39m
+[32m✔ a non-zero exit read as success keeps its exit meaning, its other fields and its tail, with no failure word in it [90m(52.3031ms)[39m[39m
+[32m✔ a failed call (PostToolUseFailure), an interrupted run, an image and a background start are untouched [90m(101.9294ms)[39m[39m
+[32m✔ a tool response that is not the shell shape is passed through (a string, no stdout, another tool) [90m(141.5689ms)[39m[39m
+[32m✔ bad JSON in passes the call through untouched, exit 0 [90m(100.4999ms)[39m[39m
+[32m✔ a hook error leaves the output whole and says so on stderr: the log cannot be written [90m(34.1316ms)[39m[39m
+[32m✔ each trim is recorded with its sizes before and after, for the measure [90m(38.3606ms)[39m[39m
+[34mℹ tests 24[39m
+[34mℹ suites 0[39m
+[34mℹ pass 24[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 2113.5833[39m

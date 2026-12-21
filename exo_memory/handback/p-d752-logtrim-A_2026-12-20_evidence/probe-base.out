@@ -1,0 +1,11 @@
+probe(base fa5f71b24, .js copy in scratch): ungated {"status":0,"stdoutBytes":0,"trimlogFiles":0} | dream {"status":0,"stdoutBytes":0,"trimlogFiles":0}
+probe(base fa5f71b24, .js copy in scratch): speaks ungated=false, silent in a dream=true -> FAIL
+probe exit 1
+probe(guarded, .tmp copy in scratch): ungated {"status":0,"stdoutBytes":0,"trimlogFiles":0} | dream {"status":0,"stdoutBytes":0,"trimlogFiles":0}
+probe(guarded, .tmp copy in scratch): speaks ungated=false, silent in a dream=true -> FAIL
+probe exit 1
+in place: numstat 0	4	consonance/hooks/log-trim.js
+probe(base fa5f71b24, in place): ungated {"status":0,"stdoutBytes":3068,"trimlogFiles":1} | dream {"status":0,"stdoutBytes":3068,"trimlogFiles":1}
+probe(base fa5f71b24, in place): speaks ungated=true, silent in a dream=false -> FAIL
+probe exit 1
+restored: porcelain lines 0

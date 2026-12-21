@@ -1,0 +1,6 @@
+probe(base fa5f71b24): ungated {"status":0,"stdoutBytes":0,"trimlogFiles":0} | dream {"status":0,"stdoutBytes":0,"trimlogFiles":0}
+probe(base fa5f71b24): speaks ungated=false, silent in a dream=true -> FAIL
+probe exit 1
+probe(guarded 68bb6d379): ungated {"status":0,"stdoutBytes":3068,"trimlogFiles":1} | dream {"status":0,"stdoutBytes":0,"trimlogFiles":0}
+probe(guarded 68bb6d379): speaks ungated=true, silent in a dream=true -> PASS
+probe exit 0

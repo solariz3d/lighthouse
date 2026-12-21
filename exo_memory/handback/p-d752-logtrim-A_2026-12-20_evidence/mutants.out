@@ -1,0 +1,22 @@
+== mutant V: numstat
+2	1	consonance/hooks/log-trim.js
+dream-gate exit 1
+  FAIL  log-trim.js: the guard precedes the entry point
+  dream-gate: 97 passed, 1 failed
+    FAIL  log-trim.js: the guard precedes the entry point — the guard sits at or after the entry point, so the work runs before it
+probe(V): ungated {"status":0,"stdoutBytes":3068,"trimlogFiles":1} | dream {"status":0,"stdoutBytes":3068,"trimlogFiles":1}
+probe(V): speaks ungated=true, silent in a dream=false -> FAIL
+probe exit 1
+restored: porcelain lines 0
+== mutant W: numstat
+1	1	consonance/hooks/log-trim.js
+dream-gate exit 1
+  FAIL  log-trim.js: the guard is in the source
+  FAIL  log-trim.js: the guard precedes the entry point
+  dream-gate: 96 passed, 2 failed
+    FAIL  log-trim.js: the guard is in the source — no executable CONSONANCE_DREAM guard — a hook the dream runner cannot switch off
+    FAIL  log-trim.js: the guard precedes the entry point — the guard sits at or after the entry point, so the work runs before it
+probe(W): ungated {"status":0,"stdoutBytes":3068,"trimlogFiles":1} | dream {"status":0,"stdoutBytes":3068,"trimlogFiles":1}
+probe(W): speaks ungated=true, silent in a dream=false -> FAIL
+probe exit 1
+restored: porcelain lines 0
