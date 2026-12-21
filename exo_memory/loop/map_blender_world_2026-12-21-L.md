@@ -287,9 +287,9 @@ New to this map: no row here named the builder's own geometry. A's test piece ra
 **What the builder does (read 02:5x L at a-l393-testpiece 111c3a8, which is b7b840924 plus A's files):**
 - `src/geom/path.js:8-12`: each segment is a clothoid in yaw and pitch, with the curvature ramped linearly along s. The comment says "smooth joins come by construction". A grade change is a pitch-curvature ramp, which is Must 10's half-grade transition as the curve's own shape.
 - `src/geom/profile.js:1-11`: the cross-section is one 2D curve (road, kerb and walls) swept along the path.
-- `src/geom/mesh.js:20-23`: neighbouring pieces end and start on the **same station row**. Where two cross-sections differ, a seam mesh zips the end row to the start row. So a crack between drivable pieces cannot be built.
-- `mesh.js:25-30`: an adaptive step along the road (chord error 0.02 m, normal turn ≤ 1° between stations, ≤ 4 m). It is sized from measured AC tracks, per its own comment (FINDINGS.md:23-24, which this checkout lacks).
-- `mesh.js:35-37`: width and wall changes ramp over 20 m with smoothstep. `src/core/smoothramps.js`: C2 quintic for bank, cup and edge ramps.
+- `src/geom/mesh.js:22-25`: neighbouring pieces end and start on the **same station row**. Where two cross-sections differ, a seam mesh zips the end row to the start row. So a crack between drivable pieces cannot be built.
+- `mesh.js:27-31`: an adaptive step along the road (chord error 0.02 m, normal turn ≤ 1° between stations, ≤ 4 m). It is sized from measured AC tracks, per its own comment (FINDINGS.md:23-24, which this checkout lacks).
+- `mesh.js:38-40`: width and wall changes ramp over 20 m with smoothstep. `src/core/smoothramps.js`: C2 quintic for bank, cup and edge ramps.
 - The export is the same path A's piece used: `flattenForAc` → `writeKn5` → `writeTrackFiles` (handback/p-l393-testpiece-A_2026-12-21.md:26-28). Road cells are named `1ROAD…`.
 **Where his idea and the record agree:** the 01:39 split is "i make the track myself in the track builder, you just make the world and the hub". This keeps every driven surface in one geometry engine, so the hub's ramps and the track he draws meet in Must 12's frame and drive the same way.
 **The shape, changed:**
@@ -298,7 +298,7 @@ New to this map: no row here named the builder's own geometry. A's test piece ra
 - C's seam gate (02:4x) moves to the join between the drive mesh and Blender's walls and edges. Seam-a still runs on the combined exported file.
 **Run first (a check that can fail):** rebuild A's test piece (12% ramp; quarter helix, 6.9 m lane, 5.5 m inside radius, half-grade transitions) as a builder document through buildPath/buildMesh. Export it the same way and run A's own 36 rows (`test/blender_testpiece_geometry.test.js`) on it. Green means the method is proven on the same rule A's Blender piece passed. A stays as the second instrument.
 **Falsifiers:**
-- buildMesh reports folds (margin ≤ 0, mesh.js:31) on the 5.5 m inside radius at 6.9 m.
+- buildMesh reports folds (margin ≤ 0, mesh.js:34) on the 5.5 m inside radius at 6.9 m.
 - The 12% grade can't be laid within Must 10.
 - A parkade deck can't be made as a profile. The builder's model is a ribbon along a centre line, and a deck is an area. Lean, unweighed: decks are one flat mesh each, welded to the builder rows at the ramp mouths, and seam-a checks the weld.
-- The curve model's limit (`mesh.js:16-19`: turns are about world up) is harmless for a helix. Said for completeness.
+- The curve model's limit (`mesh.js:17-20`: turns are about world up) is harmless for a helix. Said for completeness.
