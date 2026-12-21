@@ -1,0 +1,610 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+   Compiling consonance v0.2.0 (C:\consonance-scratch\r-d757-land3\consonance\src-tauri)
+warning: function `is_working` is never used
+  --> src\bin\..\capture.rs:55:8
+   |
+55 | pub fn is_working(lines: &[String]) -> bool {
+   |        ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `is_chrome` is never used
+  --> src\bin\..\capture.rs:62:8
+   |
+62 | pub fn is_chrome(s: &str) -> bool {
+   |        ^^^^^^^^^
+
+warning: function `screen_ready` is never used
+  --> src\bin\..\capture.rs:82:8
+   |
+82 | pub fn screen_ready(lines: &[String]) -> bool {
+   |        ^^^^^^^^^^^^
+
+warning: function `is_wrapped` is never used
+   --> src\bin\..\capture.rs:102:4
+    |
+102 | fn is_wrapped(wrapped: &[bool], i: usize) -> bool {
+    |    ^^^^^^^^^^
+
+warning: function `fold_end` is never used
+   --> src\bin\..\capture.rs:107:4
+    |
+107 | fn fold_end(lines: &[String], wrapped: &[bool], i: usize) -> usize {
+    |    ^^^^^^^^
+
+warning: function `join_fold` is never used
+   --> src\bin\..\capture.rs:117:4
+    |
+117 | fn join_fold(lines: &[String], i: usize, end: usize) -> String {
+    |    ^^^^^^^^^
+
+warning: function `latest_turn` is never used
+   --> src\bin\..\capture.rs:127:8
+    |
+127 | pub fn latest_turn(lines: &[String], wrapped: &[bool]) -> String {
+    |        ^^^^^^^^^^^
+
+warning: function `latest_prompt` is never used
+   --> src\bin\..\capture.rs:162:8
+    |
+162 | pub fn latest_prompt(lines: &[String], wrapped: &[bool]) -> String {
+    |        ^^^^^^^^^^^^^
+
+warning: function `strip_overlay` is never used
+   --> src\bin\..\capture.rs:182:8
+    |
+182 | pub fn strip_overlay(s: &str) -> String {
+    |        ^^^^^^^^^^^^^
+
+warning: function `stitch` is never used
+   --> src\bin\..\capture.rs:197:8
+    |
+197 | pub fn stitch(old: &str, new: &str) -> String {
+    |        ^^^^^^
+
+warning: function `collapse_blanks` is never used
+   --> src\bin\..\capture.rs:221:4
+    |
+221 | fn collapse_blanks(s: &str) -> String {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `strip_overlay` is never used
+   --> src\bin\..\capture.rs:182:8
+    |
+182 | pub fn strip_overlay(s: &str) -> String {
+    |        ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `C` is never constructed
+  --> src\bin\..\cochlea.rs:30:12
+   |
+30 | pub struct C {
+   |            ^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `mul`, `add`, `sub`, and `abs` are never used
+  --> src\bin\..\cochlea.rs:35:8
+   |
+34 | impl C {
+   | ------ methods in this implementation
+35 |     fn mul(self, o: C) -> C {
+   |        ^^^
+...
+38 |     fn add(self, o: C) -> C { C { re: self.re + o.re, im: self.im + o.im } }
+   |        ^^^
+39 |     fn sub(self, o: C) -> C { C { re: self.re - o.re, im: self.im - o.im } }
+   |        ^^^
+40 |     fn abs(self) -> f32 { (self.re * self.re + self.im * self.im).sqrt() }
+   |        ^^^
+
+warning: function `fft` is never used
+  --> src\bin\..\cochlea.rs:44:8
+   |
+44 | pub fn fft(buf: &mut [C]) {
+   |        ^^^
+
+warning: function `hann` is never used
+  --> src\bin\..\cochlea.rs:76:8
+   |
+76 | pub fn hann(samples: &[f32]) -> Vec<C> {
+   |        ^^^^
+
+warning: function `spectrum` is never used
+  --> src\bin\..\cochlea.rs:85:8
+   |
+85 | pub fn spectrum(samples: &[f32]) -> Vec<f32> {
+   |        ^^^^^^^^
+
+warning: function `peaks` is never used
+   --> src\bin\..\cochlea.rs:103:8
+    |
+103 | pub fn peaks(spec: &[f32], sample_rate: f32, max: usize, floor_ratio: f32) -> Vec<Peak> {
+    |        ^^^^^
+
+warning: function `note_name` is never used
+   --> src\bin\..\cochlea.rs:173:8
+    |
+173 | pub fn note_name(hz: f32) -> (String, f32) {
+    |        ^^^^^^^^^
+
+warning: function `bands` is never used
+   --> src\bin\..\cochlea.rs:325:8
+    |
+325 | pub fn bands(spec: &[f32], sample_rate: f32, n: usize) -> Vec<f32> {
+    |        ^^^^^
+
+warning: function `rms_db` is never used
+   --> src\bin\..\cochlea.rs:522:8
+    |
+522 | pub fn rms_db(samples: &[f32]) -> f32 {
+    |        ^^^^^^
+
+warning: function `pitch_track` is never used
+    --> src\bin\..\cochlea.rs:1195:8
+     |
+1195 | pub fn pitch_track(samples: &[f32], sample_rate: f32) -> Vec<Option<f32>> {
+     |        ^^^^^^^^^^^
+
+warning: struct `Vibrato` is never constructed
+    --> src\bin\..\cochlea.rs:1233:12
+     |
+1233 | pub struct Vibrato {
+     |            ^^^^^^^
+
+warning: constant `VIB_LO_HZ` is never used
+    --> src\bin\..\cochlea.rs:1243:7
+     |
+1243 | const VIB_LO_HZ: f32 = 4.0;
+     |       ^^^^^^^^^
+
+warning: constant `VIB_HI_HZ` is never used
+    --> src\bin\..\cochlea.rs:1244:7
+     |
+1244 | const VIB_HI_HZ: f32 = 7.5;
+     |       ^^^^^^^^^
+
+warning: constant `VIB_DEPTH_CENTS` is never used
+    --> src\bin\..\cochlea.rs:1246:7
+     |
+1246 | const VIB_DEPTH_CENTS: f32 = 25.0;
+     |       ^^^^^^^^^^^^^^^
+
+warning: constant `VIB_WINDOW_SECS` is never used
+    --> src\bin\..\cochlea.rs:1248:7
+     |
+1248 | const VIB_WINDOW_SECS: f32 = 1.5;
+     |       ^^^^^^^^^^^^^^^
+
+warning: constant `VIB_MIN_GAP_SECS` is never used
+    --> src\bin\..\cochlea.rs:1249:7
+     |
+1249 | const VIB_MIN_GAP_SECS: f32 = 3.0;
+     |       ^^^^^^^^^^^^^^^^
+
+warning: constant `VIB_SHAPE_MIN` is never used
+    --> src\bin\..\cochlea.rs:1255:7
+     |
+1255 | const VIB_SHAPE_MIN: f32 = 3.5;
+     |       ^^^^^^^^^^^^^
+
+warning: constant `VIB_MAX_DEPTH_CENTS` is never used
+    --> src\bin\..\cochlea.rs:1267:7
+     |
+1267 | const VIB_MAX_DEPTH_CENTS: f32 = 150.0;
+     |       ^^^^^^^^^^^^^^^^^^^
+
+warning: method `feed` is never used
+    --> src\bin\..\cochlea.rs:1272:12
+     |
+1269 | impl Vibrato {
+     | ------------ method in this implementation
+...
+1272 |     pub fn feed(&mut self, pitches: &[Option<f32>], t: f32, rate: f32) -> Option<Event> {
+     |            ^^^^
+
+warning: method `complexity` is never used
+    --> src\bin\..\cochlea.rs:1623:12
+     |
+1619 | impl IntervalReading {
+     | -------------------- method in this implementation
+...
+1623 |     pub fn complexity(&self) -> u32 { self.num + self.den }
+     |            ^^^^^^^^^^
+
+warning: variant `Vibrato` is never constructed
+    --> src\bin\..\cochlea.rs:1680:5
+     |
+1652 | pub enum Event {
+     |          ----- variant in this enum
+...
+1680 |     Vibrato(VibratoReading),
+     |     ^^^^^^^
+     |
+     = note: `Event` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: function `bands` is never used
+   --> src\bin\..\cochlea.rs:325:8
+    |
+325 | pub fn bands(spec: &[f32], sample_rate: f32, n: usize) -> Vec<f32> {
+    |        ^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `PULSE_ENABLED` is never used
+   --> src\bin\..\cochlea.rs:950:11
+    |
+950 | pub const PULSE_ENABLED: bool = false;
+    |           ^^^^^^^^^^^^^
+
+warning: function `replay` is never used
+    --> src\bin\..\cochlea.rs:1974:8
+     |
+1974 | pub fn replay(frames: &[Frame], tol_cents: f32, nag_after: f32) -> Vec<(f32, Event)> {
+     |        ^^^^^^
+
+warning: `consonance` (bin "composer_probe") generated 11 warnings
+warning: `consonance` (bin "capture_probe") generated 2 warnings (1 duplicate)
+warning: `consonance` (bin "cochlea_replay") generated 21 warnings
+warning: `consonance` (bin "conf_sweep") generated 16 warnings (13 duplicates)
+warning: function `sysdrive` is never used
+   --> src\main.rs:551:4
+    |
+551 | fn sysdrive() -> String {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `plog_skips` is never used
+   --> src\main.rs:962:4
+    |
+962 | fn plog_skips(target: &Path, live: &Path) -> bool {
+    |    ^^^^^^^^^^
+
+warning: function `seat_launch_args` is never used
+    --> src\main.rs:1332:4
+     |
+1332 | fn seat_launch_args(l: &SeatLaunch) -> Vec<String> {
+     |    ^^^^^^^^^^^^^^^^
+
+warning: function `map_allowance_mode` is never used
+    --> src\main.rs:3636:4
+     |
+3636 | fn map_allowance_mode(fixed_brief_len: usize, reserve: usize, light: bool) -> usize {
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `map_allowance` is never used
+    --> src\main.rs:7043:4
+     |
+7043 | fn map_allowance(fixed_brief_len: usize) -> usize {
+     |    ^^^^^^^^^^^^^
+
+warning: function `map_reserve` is never used
+    --> src\main.rs:7081:4
+     |
+7081 | fn map_reserve(own: Option<&str>) -> usize {
+     |    ^^^^^^^^^^^
+
+warning: methods `is_empty_body` and `label` are never used
+    --> src\main.rs:7112:8
+     |
+7110 | impl MapTier {
+     | ------------ methods in this implementation
+7111 |     /// True when no prose from the master rode — the case that must never read as success.
+7112 |     fn is_empty_body(&self) -> bool {
+     |        ^^^^^^^^^^^^^
+...
+7117 |     fn label(&self) -> &'static str {
+     |        ^^^^^
+
+warning: function `map_section` is never used
+    --> src\main.rs:7207:4
+     |
+7207 | fn map_section(own: &str, path: &Path, allowance: usize) -> (MapTier, String) {
+     |    ^^^^^^^^^^^
+
+warning: constant `SLOWEST_RESUME_REFUSAL_MS` is never used
+    --> src\main.rs:8747:7
+     |
+8747 | const SLOWEST_RESUME_REFUSAL_MS: u128 = 1285;
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `is_stamped` is never used
+     --> src\main.rs:15025:8
+      |
+15013 | impl PaneGate {
+      | ------------- method in this implementation
+...
+15025 |     fn is_stamped(&self) -> bool {
+      |        ^^^^^^^^^^
+
+warning: method `take_ready` is never used
+     --> src\main.rs:15847:8
+      |
+15681 | impl Inbox {
+      | ---------- method in this implementation
+...
+15847 |     fn take_ready(
+      |        ^^^^^^^^^^
+
+warning: function `delivery_note` is never used
+     --> src\main.rs:16865:4
+      |
+16865 | fn delivery_note(gate: PaneGate, forced: Option<Forced>) -> String {
+      |    ^^^^^^^^^^^^^
+
+warning: function `visit_text` is never used
+     --> src\main.rs:18655:4
+      |
+18655 | fn visit_text(answer: Option<&str>) -> String {
+      |    ^^^^^^^^^^
+
+warning: function `turn_reply_after` is never used
+     --> src\main.rs:18972:4
+      |
+18972 | fn turn_reply_after(jsonl: &str, since_ms: u64) -> Option<String> {
+      |    ^^^^^^^^^^^^^^^^
+
+warning: field `tool_router` is never read
+   --> src\mcp.rs:464:5
+    |
+417 | pub struct ConsonanceMcp {
+    |            ------------- field in this struct
+...
+464 |     tool_router: ToolRouter<ConsonanceMcp>,
+    |     ^^^^^^^^^^^
+    |
+    = note: `ConsonanceMcp` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: associated function `station_allows` is never used
+    --> src\mcp.rs:1091:8
+     |
+ 618 | impl ConsonanceMcp {
+     | ------------------ associated function in this implementation
+...
+1091 |     fn station_allows(verb: &str, open: bool, holders: &[String]) -> bool {
+     |        ^^^^^^^^^^^^^^
+
+warning: function `replay` is never used
+    --> src\cochlea.rs:1974:8
+     |
+1974 | pub fn replay(frames: &[Frame], tol_cents: f32, nag_after: f32) -> Vec<(f32, Event)> {
+     |        ^^^^^^
+
+warning: struct `Frame` is never constructed
+    --> src\cochlea.rs:2034:12
+     |
+2034 | pub struct Frame {
+     |            ^^^^^
+
+warning: method `elapsed` is never used
+   --> src\nowplaying.rs:107:12
+    |
+ 83 | impl NowPlaying {
+    | --------------- method in this implementation
+...
+107 |     pub fn elapsed(&self) -> String {
+    |            ^^^^^^^
+
+warning: methods `attempts`, `records`, `consecutive_panics`, and `last_attempt_ms` are never used
+   --> src\harvest_guard.rs:205:12
+    |
+132 | impl HarvestGuard {
+    | ----------------- methods in this implementation
+...
+205 |     pub fn attempts(&self) -> u64 {
+    |            ^^^^^^^^
+...
+208 |     pub fn records(&self) -> u64 {
+    |            ^^^^^^^
+...
+211 |     pub fn consecutive_panics(&self) -> u32 {
+    |            ^^^^^^^^^^^^^^^^^^
+...
+214 |     pub fn last_attempt_ms(&self) -> u64 {
+    |            ^^^^^^^^^^^^^^^
+
+warning: constant `COMPLETION_FILE` is never used
+  --> src\sync_launch.rs:72:11
+   |
+72 | pub const COMPLETION_FILE: &str = "sync-completion.json";
+   |           ^^^^^^^^^^^^^^^
+
+warning: constant `PROMOTION_JOURNAL` is never used
+  --> src\sync_launch.rs:79:11
+   |
+79 | pub const PROMOTION_JOURNAL: &str = "sync-promotion.open";
+   |           ^^^^^^^^^^^^^^^^^
+
+warning: constant `LIVE_HOST_FILE` is never used
+  --> src\sync_launch.rs:88:11
+   |
+88 | pub const LIVE_HOST_FILE: &str = "live_host.json";
+   |           ^^^^^^^^^^^^^^
+
+warning: enum `Pull` is never used
+  --> src\sync_launch.rs:96:10
+   |
+96 | pub enum Pull {
+   |          ^^^^
+
+warning: struct `Completion` is never constructed
+   --> src\sync_launch.rs:121:12
+    |
+121 | pub struct Completion {
+    |            ^^^^^^^^^^
+
+warning: struct `Facts` is never constructed
+   --> src\sync_launch.rs:150:12
+    |
+150 | pub struct Facts {
+    |            ^^^^^
+
+warning: method `pull` is never used
+   --> src\sync_launch.rs:165:12
+    |
+164 | impl Facts {
+    | ---------- method in this implementation
+165 |     pub fn pull(&self) -> &Pull {
+    |            ^^^^
+
+warning: variants `Resume`, `Migrate`, `LocalHouse`, and `ReadOnly` are never constructed
+   --> src\sync_launch.rs:176:5
+    |
+172 | pub enum Verdict {
+    |          ------- variants in this enum
+...
+176 |     Resume { why: String, adopt: Option<String> },
+    |     ^^^^^^
+...
+179 |     Migrate { why: String, adopt: Option<String> },
+    |     ^^^^^^^
+...
+183 |     LocalHouse { why: String },
+    |     ^^^^^^^^^^
+184 |     /// The data dir may be half-promoted. Open the window; wake nothing.
+185 |     ReadOnly { why: String },
+    |     ^^^^^^^^
+    |
+    = note: `Verdict` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: function `decide` is never used
+   --> src\sync_launch.rs:228:8
+    |
+228 | pub fn decide(f: &Facts) -> Verdict {
+    |        ^^^^^^
+
+warning: function `short` is never used
+   --> src\sync_launch.rs:409:4
+    |
+409 | fn short(sha: &str) -> String {
+    |    ^^^^^
+
+warning: function `read_completion` is never used
+   --> src\sync_launch.rs:711:8
+    |
+711 | pub fn read_completion(data_dir: &Path) -> Option<Completion> {
+    |        ^^^^^^^^^^^^^^^
+
+warning: function `promotion_open` is never used
+   --> src\sync_launch.rs:729:8
+    |
+729 | pub fn promotion_open(data_dir: &Path) -> bool {
+    |        ^^^^^^^^^^^^^^
+
+warning: function `read_adopted` is never used
+   --> src\sync_launch.rs:733:8
+    |
+733 | pub fn read_adopted(data_dir: &Path) -> Option<String> {
+    |        ^^^^^^^^^^^^
+
+warning: function `read_live_host` is never used
+   --> src\sync_launch.rs:756:8
+    |
+756 | pub fn read_live_host(data_dir: &Path) -> Option<String> {
+    |        ^^^^^^^^^^^^^^
+
+warning: constant `STICK_MANIFEST` is never used
+   --> src\sync_launch.rs:834:11
+    |
+834 | pub const STICK_MANIFEST: [&str; 2] = ["consonance-transfer", "MANIFEST.json"];
+    |           ^^^^^^^^^^^^^^
+
+warning: constant `STICK_LEDGER` is never used
+   --> src\sync_launch.rs:836:11
+    |
+836 | pub const STICK_LEDGER: [&str; 2] = ["consonance-tails", "ledger.json"];
+    |           ^^^^^^^^^^^^
+
+warning: variants `Manifest` and `Older` are never constructed
+   --> src\sync_launch.rs:856:5
+    |
+855 | pub enum StickLayout {
+    |          ----------- variants in this enum
+856 |     Manifest,
+    |     ^^^^^^^^
+857 |     Older,
+    |     ^^^^^
+    |
+    = note: `StickLayout` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `tag` is never used
+   --> src\sync_launch.rs:861:12
+    |
+860 | impl StickLayout {
+    | ---------------- method in this implementation
+861 |     pub fn tag(&self) -> &'static str {
+    |            ^^^
+
+warning: variants `One` and `Many` are never constructed
+   --> src\sync_launch.rs:881:5
+    |
+877 | pub enum StickFind {
+    |          --------- variants in this enum
+...
+881 |     One(StickFolder),
+    |     ^^^
+882 |     /// More than one. Every one is named and none is picked; the keeper chooses in the window.
+883 |     Many(Vec<StickFolder>),
+    |     ^^^^
+    |
+    = note: `StickFind` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: function `layout_at` is never used
+   --> src\sync_launch.rs:886:4
+    |
+886 | fn layout_at(dir: &Path) -> Option<StickLayout> {
+    |    ^^^^^^^^^
+
+warning: function `find_stick` is never used
+   --> src\sync_launch.rs:903:8
+    |
+903 | pub fn find_stick(volume_roots: &[PathBuf]) -> StickFind {
+    |        ^^^^^^^^^^
+
+warning: methods `withhold` and `log_lines` are never used
+    --> src\sync_launch.rs:1144:12
+     |
+1142 | impl Arrival {
+     | ------------ methods in this implementation
+1143 |     /// Seats wait for the setup window when there is anything for it to show.
+1144 |     pub fn withhold(&self) -> bool {
+     |            ^^^^^^^^
+...
+1152 |     pub fn log_lines(&self) -> Vec<String> {
+     |            ^^^^^^^^^
+
+warning: function `arrive` is never used
+    --> src\sync_launch.rs:1182:8
+     |
+1182 | pub fn arrive(volume_roots: &[PathBuf], data_dir: &Path, probe: &dyn Fn(u32) -> Option<ProcInfo>) -> Arrival {
+     |        ^^^^^^
+
+warning: function `waiter_args` is never used
+    --> src\sync_launch.rs:1293:8
+     |
+1293 | pub fn waiter_args(data_dir: &Path, app_pid: u32, app_started_at: &str) -> Vec<String> {
+     |        ^^^^^^^^^^^
+
+warning: function `run_edge` is never used
+   --> src\graph.rs:295:8
+    |
+295 | pub fn run_edge(p: &Prepared, handback: &str, gate: &dyn Fn(&str, &GateCtx) -> GateResult) -> (bool, Vec<GateResult>) {
+    |        ^^^^^^^^
+
+warning: function `packet_message` is never used
+   --> src\graph.rs:307:8
+    |
+307 | pub fn packet_message(lap: &str, from: &Node, to: &Node, root: Option<&Path>) -> String {
+    |        ^^^^^^^^^^^^^^
+
+warning: function `end_message` is never used
+   --> src\graph.rs:364:8
+    |
+364 | pub fn end_message(lap: &str, g: &Graph, root: Option<&Path>, given: &BTreeMap<String, String>) -> String {
+    |        ^^^^^^^^^^^
+
+warning: `consonance` (bin "consonance") generated 47 warnings
+    Finished `release` profile [optimized] target(s) in 38.63s
+rc=0

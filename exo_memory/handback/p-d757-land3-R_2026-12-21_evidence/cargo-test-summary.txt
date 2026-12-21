@@ -1,0 +1,28 @@
+684:     Running unittests src\bin\capture_probe.rs (C:\consonance-scratch\.build\R\debug\deps\capture_probe-19c2a55d1c8470f1.exe)
+710:test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+712:     Running unittests src\bin\cochlea_replay.rs (C:\consonance-scratch\.build\R\debug\deps\cochlea_replay-1ad250337380d7e5.exe)
+796:test result: ok. 77 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.96s
+798:     Running unittests src\bin\compact_probe.rs (C:\consonance-scratch\.build\R\debug\deps\compact_probe-8674b939c34aed1f.exe)
+802:test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+804:     Running unittests src\bin\composer_probe.rs (C:\consonance-scratch\.build\R\debug\deps\composer_probe-20f363dbf4ded9f0.exe)
+830:test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+832:     Running unittests src\bin\conf_sweep.rs (C:\consonance-scratch\.build\R\debug\deps\conf_sweep-61e67830c98d6bd6.exe)
+916:test result: ok. 77 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.99s
+918:     Running unittests src\main.rs (C:\consonance-scratch\.build\R\debug\deps\consonance-99995e0d7afe289f.exe)
+3038:test result: ok. 2046 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 866.64s
+3040:     Running unittests src\bin\flush_probe.rs (C:\consonance-scratch\.build\R\debug\deps\flush_probe-1cca32fb28086d85.exe)
+3044:test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+3046:     Running unittests src\bin\harvest_replay.rs (C:\consonance-scratch\.build\R\debug\deps\harvest_replay-03b32685599b07dd.exe)
+3072:test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+3074:     Running unittests src\bin\interrupt_probe.rs (C:\consonance-scratch\.build\R\debug\deps\interrupt_probe-da82c3a909b3d283.exe)
+3078:test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+3080:     Running unittests src\bin\jsonl_tap.rs (C:\consonance-scratch\.build\R\debug\deps\jsonl_tap-2922115ffd4f1a47.exe)
+3084:test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+3086:     Running unittests src\bin\pty_spike.rs (C:\consonance-scratch\.build\R\debug\deps\pty_spike-f665c0301ad884d9.exe)
+3090:test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+3092:     Running unittests src\bin\resume_probe.rs (C:\consonance-scratch\.build\R\debug\deps\resume_probe-e02f6abca5423390.exe)
+3096:test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+3098:     Running unittests src\bin\ring_probe.rs (C:\consonance-scratch\.build\R\debug\deps\ring_probe-7ea60d67053baf76.exe)
+3102:test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+3104:     Running tests\arch_test.rs (C:\consonance-scratch\.build\R\debug\deps\arch_test-4e0293f2da4041eb.exe)
+3121:test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s

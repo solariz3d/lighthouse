@@ -1,0 +1,7 @@
+57:FAIL   consonance\tools\carrier-drift.test.js  (exit 1)
+147:FAIL   consonance\tools\sourced.test.js  (exit 1)
+237:js-suite: 232 green · 2 failed · 0 crashed · 0 silent · 0 canary · 0 sang · 1 not-run · 0 class-error  (of 235)
+239:universe: 235 test files discovered · 234 ran assertions to a summary · 1 declared NOT-RUN · 0 neither
+247:FAILED: consonance\tools\carrier-drift.test.js
+253:FAILED: consonance\tools\sourced.test.js
+259:NOT-RUN (declared MACHINE-BOUND, universe absent here): consonance\tools\actors.evidence.test.js

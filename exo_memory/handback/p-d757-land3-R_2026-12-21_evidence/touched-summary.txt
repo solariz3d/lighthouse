@@ -1,0 +1,66 @@
+touched-tests: e7e7f47f887a376a61adac2800c4c1196472034f..HEAD in C:\consonance-scratch\r-d757-land3
+changed  M  consonance/GUIDE.md
+changed  M  consonance/src-tauri/src/MAP.md
+1:touched-tests: e7e7f47f887a376a61adac2800c4c1196472034f..HEAD in C:\consonance-scratch\r-d757-land3
+136:touched-tests: 44 files changed · 54 test files selected of 235 · 2 cargo commands · 30 changed files read by no test
+141: ok    consonance\hooks\dispatch-gate.test.js
+142: ok    consonance\hooks\graph-write-gate.test.js
+143: ok    consonance\hooks\jev-flags.test.js
+144: ok    consonance\hooks\log-trim.test.js
+145: ok    consonance\hooks\reply-slot.test.js
+146: ok    consonance\hooks\send-gate.test.js
+147: ok    consonance\hooks\sessionstart-body.test.js
+148: ok    consonance\tools\ambient-default-claim.test.js
+149: ok    consonance\tools\boundary-check.artifacts.test.js
+150:FAIL   consonance\tools\carrier-drift.test.js  (exit 1)
+151: ok    consonance\tools\chain-status.test.js
+152: ok    consonance\tools\commit-gate.test.js
+153: ok    consonance\tools\corpus-age.synthetic.test.js
+154: ok    consonance\tools\corpus-age.test.js
+155: ok    consonance\tools\credit-switch.test.js
+156: ok    consonance\tools\essay-provenance.test.js
+157: ok    consonance\tools\forget-rate.test.js
+158: ok    consonance\tools\front-door-links.test.js
+159: ok    consonance\tools\gen-consumer.build.test.js
+160: ok    consonance\tools\gen-consumer.fixture-scope.test.js
+161: ok    consonance\tools\gen-consumer.test.js
+162: ok    consonance\tools\guard-census.test.js
+163: ok    consonance\tools\haiku-reader.test.js
+164: ok    consonance\tools\handoff-check.test.js
+165: ok    consonance\tools\jev-judge.test.js
+166: ok    consonance\tools\jev-module.test.js
+167: ok    consonance\tools\jev-room.test.js
+168: ok    consonance\tools\jev-shadow-runner.test.js
+169: ok    consonance\tools\jev-shadow.test.js
+170: ok    consonance\tools\lap-row.test.js
+171: ok    consonance\tools\librarian-notes.test.js
+172: ok    consonance\tools\portable-paths.test.js
+173: ok    consonance\tools\raise-target.test.js
+174: ok    consonance\tools\shelf-reach-score.test.js
+175: ok    consonance\tools\shelf-recursion.test.js
+176: ok    consonance\tools\shelf-tier.test.js
+177: ok    consonance\tools\targetless-pull.test.js
+178: ok    consonance\tools\text-census.test.js
+179: ok    consonance\tools\touched-tests.test.js
+180: ok    consonance\tools\usage-ledger.test.js
+181: ok    consonance\tools\whats-live.test.js
+182: ok    consonance\ui\about-readme.test.js
+183: ok    consonance\ui\chain-indicator.test.js
+184: ok    consonance\ui\credit-switch-wiring.test.js
+185: ok    consonance\ui\gate-card-routing.test.js
+186: ok    consonance\ui\harmonia-tab.test.js
+187: ok    consonance\ui\librarian-wiring.test.js
+188: ok    consonance\ui\run-preset-wiring.test.js
+189: ok    consonance\ui\scripts-load.test.js
+190: ok    consonance\ui\third-place-wiring.test.js
+191: ok    consonance\ui\wake-at-launch.test.js
+192: ok    dev\place-conversations.test.js
+193: ok    dev\tail-carry.test.js
+194: ok    jev\test\jev-flags.test.js
+196:js-suite: 53 green · 1 failed · 0 crashed · 0 silent · 0 canary · 0 sang · 0 not-run · 0 class-error  (of 54)
+207:FAILED: consonance\tools\carrier-drift.test.js
+212:touched-tests: js-suite exit 1
+215:  test result: ok. 895 passed; 0 failed; 0 ignored; 0 measured; 1159 filtered out; finished in 46.34s
+218:  test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.76s
+220:touched-tests: RED over 54 test files and 2 cargo command(s).
+221:rc=1
