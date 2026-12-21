@@ -1,0 +1,31 @@
+{
+  "lap": "L392",
+  "base": {"C:/Users/zackn/Downloads/t180-track-builder": "b7b840924b9f7909c135e9616292243ca826befe"},
+  "nodes": [
+    {"id": "axle", "pane": "A", "packet": "exo_memory/loop/packet_l392_axle_2026-12-21.md",
+     "handback": "exo_memory/handback/p-l392-axle-A_2026-12-21.md",
+     "allow": ["app/home/world/kn5car.js", "test/world_steer_axle.test.js", "CHANGELOG.md", "MAP.md"],
+     "tests": ["test/world_steer_axle.test.js", "app/test/world-wheelsteer.test.js"]},
+    {"id": "reflection", "pane": "E", "packet": "exo_memory/loop/packet_l392_reflection_2026-12-21.md",
+     "handback": "exo_memory/handback/p-l392-reflection-E_2026-12-21.md",
+     "allow": ["app/home/world/themes/og.js", "app/home/world/themes/solar_carpark.js", "app/home/world/themes/reflection.js", "app/test/world-reflect.test.js", "CHANGELOG.md", "MAP.md"],
+     "tests": ["app/test/world-pixels.test.js"]},
+    {"id": "landed-pair", "pane": "B", "packet": "exo_memory/loop/packet_l392_pair_2026-12-21.md",
+     "handback": "exo_memory/handback/p-l392-pair-B_2026-12-21.md",
+     "allow": ["app/home/world/idleshots.js", "app/vendor/three/PATCHES.md", "app/test/core-readout-display.test.js", "test/vendor_patches_digest.test.js", "CHANGELOG.md", "MAP.md"],
+     "tests": ["app/test/core-readout-display.test.js", "test/vendor_patches_digest.test.js"]},
+    {"id": "soundrender", "pane": "O", "packet": "exo_memory/loop/packet_l392_soundrender_2026-12-21.md",
+     "handback": "exo_memory/handback/p-l392-soundrender-O_2026-12-21.md",
+     "allow": ["app/test/soundrender.js", "app/test/preview-lod-frame.test.js", "CHANGELOG.md", "MAP.md"],
+     "tests": ["app/test/preview-lod-frame.test.js"]},
+    {"id": "tower", "pane": "C", "packet": "exo_memory/loop/packet_l392_tower_2026-12-21.md",
+     "handback": "exo_memory/handback/p-l392-tower-C_2026-12-21.md",
+     "allow": ["app/home/world/world.js", "app/home/world/outside/**", "app/test/world-desert.test.js", "CHANGELOG.md", "MAP.md"],
+     "tests": ["app/test/world-desert.test.js", "app/test/world-cache.test.js"]},
+    {"id": "trace-read", "pane": "P", "packet": "exo_memory/loop/packet_l392_trace_2026-12-21.md",
+     "handback": "exo_memory/handback/p-l392-trace-P_2026-12-21.md",
+     "allow": [], "tests": []}
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope"]
+}
