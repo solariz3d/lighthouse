@@ -95,6 +95,10 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `t180_why_a_car_goes_through_a_road_2026-11-27.md`: Why a very fast car goes through a road, and what a road alone can do about it (research note)
 - `the_pattern_in_felt_knowing.md`: Insight & Felt-Knowing in Humans, and the Honest Limits of Transferring Any of It to an LLM's Reported Inner Shifts
 - `the_retrieval_problem_outside.md`: The retrieval problem, researched from outside — what has already been found, and what it changes here
+- `token_plumbing_claude_code_2026-12-21.md`: Claude Code's own token knobs: window precedence, compaction, forks vs fresh sub-agents, output caps, hooks (reader 2, 2026-12-21)
+- `token_plumbing_measured_2026-12-21.md`: Where a builder job's context goes, measured per response: tool output 57%, thinking 23%, hooks under 1% (reader 3, 2026-12-21)
+- `token_plumbing_outside_2026-12-21.md`: What efficient harnesses do to save tokens: turn count, masking old tool output, output caps, sub-agent cost, stop-stuck (reader 1, 2026-12-21)
+- `token_plumbing_prior_2026-12-21.md`: What the room already tried to cut usage: 27 mechanisms, landed, dropped and never built (reader 4, 2026-12-21)
 - `ui_unslop_guide_2026-10-27.md`: Unslopping a dashboard: the moves in a 10-second before/after (read by the Third Place, 2026-10-27)
 - `world_scale_for_speed_2026-12-14.md`: World scale for speed: props, environment and road texture at 400-900 km/h
 - `xai_coding_learn_2026-12-02.md`: xAI's agentic coding tool, read for ideas: what it does for the problems we solve ourselves (2026-12-02)
