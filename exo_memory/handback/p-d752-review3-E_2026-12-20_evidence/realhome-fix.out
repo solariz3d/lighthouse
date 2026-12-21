@@ -1,0 +1,8 @@
+base: allow in 39 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\" && rm -rf *"
+fix:  allow in 36 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\" && rm -rf *"
+base: allow in 36 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\" && rm -rf ."
+fix:  allow in 34 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\" && rm -rf ."
+base: allow in 35 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\" && rm -rf ./*"
+fix:  allow in 38 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\" && rm -rf ./*"
+base: allow in 35 ms | home=C:\Users\nname | "Set-Location \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\"; Remove-Item -Recurse -Force *"
+fix:  allow in 36 ms | home=C:\Users\nname | "Set-Location \"C:/consonance-scratch/e-d752-review2-ev/realhome-clean\"; Remove-Item -Recurse -Force *"

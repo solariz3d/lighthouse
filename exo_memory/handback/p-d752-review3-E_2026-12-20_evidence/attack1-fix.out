@@ -1,0 +1,4 @@
+      3 base=DENY head=DENY realDelete=false
+     11 base=DENY head=DENY realDelete=true
+      2 base=allow head=DENY realDelete=true
+      1 precious intact: [33mtrue[39m

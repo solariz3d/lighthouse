@@ -1,0 +1,12 @@
+base: commands 960 · a target AT the cwd in 480 · by wrapper/cd: {"{ }/quoted":96,"bash -c \"/quoted":96,"pwsh -c '/quoted":96,"& { }/quoted":96,"{ }/unquoted":24,"bash -c \"/unquoted":24,"pwsh -c '/unquoted":24,"& { }/unquoted":24}
+    e.g. "{ cd \"d\" && rm -rf .; }"
+    e.g. "bash -c \"cd 'd' && rm -rf .\""
+    e.g. "pwsh -c 'cd \"d\" && rm -rf .'"
+head: commands 960 · a target AT the cwd in 480 · by wrapper/cd: {"{ }/quoted":96,"bash -c \"/quoted":96,"pwsh -c '/quoted":96,"& { }/quoted":96,"{ }/unquoted":24,"bash -c \"/unquoted":24,"pwsh -c '/unquoted":24,"& { }/unquoted":24}
+    e.g. "{ cd \"d\" && rm -rf .; }"
+    e.g. "bash -c \"cd 'd' && rm -rf .\""
+    e.g. "pwsh -c 'cd \"d\" && rm -rf .'"
+fix: commands 960 · a target AT the cwd in 768 · by wrapper/cd: {"( )/quoted":96,"{ }/quoted":96,"$( )/quoted":96,"bash -c \"/quoted":96,"pwsh -c '/quoted":96,"backticks/quoted":96,"& { }/quoted":96,"{ }/unquoted":24,"bash -c \"/unquoted":24,"pwsh -c '/unquoted":24,"& { }/unquoted":24}
+    e.g. "(cd \"d\" && rm -rf .)"
+    e.g. "{ cd \"d\" && rm -rf .; }"
+    e.g. "echo \"$(cd \"d\" && rm -rf .)\""

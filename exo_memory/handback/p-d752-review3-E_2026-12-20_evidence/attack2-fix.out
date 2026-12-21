@@ -1,0 +1,5 @@
+      5 base=DENY
+      7 base=allow
+      4 closed
+     15 hole-both
+      1 precious
