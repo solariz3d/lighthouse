@@ -1,0 +1,15 @@
+transcript: C:/Users/zackn/.claude/consonance-attic/C--Consonance-instances-sibling-3d57124e/6fe15f0a-634b-4a04-b5de-8bd96b6b5a4f.20261221-031719-793.jsonl
+successful shell results: 38, 156410 chars (~39103 est. tokens)
+
+lines 150 (default): trims 4 of 38 results; 73895 -> 38846 chars, cut 35049 (~8762 est. tokens, 22.4% of all shell output)
+  -17402 chars  cd /c/consonance-scratch/a-l393-drivetest && sed -n 1,60p src/core/doc
+  -8396 chars  cd /c/consonance-scratch/a-l393-drivetest && sed -n 20,106p src/core/R
+  -6481 chars  cd /c/consonance-scratch/a-l393-drivetest && sed -n 200,300p src/expor
+  -2770 chars  cd /c/consonance-scratch/a-l393-drivetest && grep -v "^\s*#" blender/t
+
+tokens 2000 (proposed): trims 5 of 38 results; 83816 -> 43913 chars, cut 39903 (~9976 est. tokens, 25.5% of all shell output)
+  -17402 chars  cd /c/consonance-scratch/a-l393-drivetest && sed -n 1,60p src/core/doc
+  -8396 chars  cd /c/consonance-scratch/a-l393-drivetest && sed -n 20,106p src/core/R
+  -6481 chars  cd /c/consonance-scratch/a-l393-drivetest && sed -n 200,300p src/expor
+  -4854 chars  cd /c/Consonance/lighthouse && node consonance/tools/heavy-run.js --st
+  -2770 chars  cd /c/consonance-scratch/a-l393-drivetest && grep -v "^\s*#" blender/t

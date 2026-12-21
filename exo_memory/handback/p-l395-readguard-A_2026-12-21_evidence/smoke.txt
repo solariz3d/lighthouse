@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: a 5,000-line cargo log keeps its one error[E0308] line, its context and the summary, and is far shorter
+ok 1 - a 5,000-line cargo log keeps its one error[E0308] line, its context and the summary, and is far shorter
+  ---
+  duration_ms: 64.0475
+  type: 'test'
+  ...
+# Subtest: the first line names the full log under the scratch root, and that file holds the whole output
+ok 2 - the first line names the full log under the scratch root, and that file holds the whole output
+  ---
+  duration_ms: 59.0459
+  type: 'test'
+  ...
+# Subtest: a passing run keeps every test result line, the head and the tail
+ok 3 - a passing run keeps every test result line, the head and the tail
+  ---
+  duration_ms: 56.0899
+  type: 'test'
+  ...
+# Subtest: short output is untouched: no output from the hook at all
+ok 4 - short output is untouched: no output from the hook at all
+  ---
+  duration_ms: 38.5446
+  type: 'test'
+  ...
+# Subtest: a seat that is not a lettered committee pane is untouched (MAIN, the librarian, the Third Place, Harmonia, no pane, an unknown pane)
+ok 5 - a seat that is not a lettered committee pane is untouched (MAIN, the librarian, the Third Place, Harmonia, no pane, an unknown pane)
+  ---
+  duration_ms: 430.5478
+  type: 'test'
+  ...
+# Subtest: any command's long output is trimmed, not only a build or test runner's (a file read, a grep, git diff, Get-Content)
+ok 6 - any command's long output is trimmed, not only a build or test runner's (a file read, a grep, git diff, Get-Content)
+  ---
+  duration_ms: 194.7095
+  type: 'test'
+  ...
+# Subtest: the first line says how many lines were cut, of how many
+ok 7 - the first line says how many lines were cut, of how many
+  ---
+  duration_ms: 49.4662
+  type: 'test'
+  ...
+# Subtest: a non-runner output that reports a failure count above zero is left whole too
+ok 8 - a non-runner output that reports a failure count above zero is left whole too
+  ---
+  duration_ms: 36.0682
+  type: 'test'
+  ...
+# Subtest: the cap is one constant: 150 lines by default, and a token cap trims by estimated tokens instead
+ok 9 - the cap is one constant: 150 lines by default, and a token cap trims by estimated tokens instead
+  ---
+  duration_ms: 10.7122
+  type: 'test'
+  ...
+# Subtest: the runners it does trim, at the start of a command or after a separator
+ok 10 - the runners it does trim, at the start of a command or after a separator
+  ---
+  duration_ms: 361.9166
+  type: 'test'
+  ...
+# Subtest: a pane reading its own full log through the shell gets it whole
+ok 11 - a pane reading its own full log through the shell gets it whole
+  ---
+  duration_ms: 113.3312
+  type: 'test'
+  ...
+# Subtest: every failure word keeps its line: panicked, FAILED, an indented not ok, assertion diffs, linker and PowerShell errors
+ok 12 - every failure word keeps its line: panicked, FAILED, an indented not ok, assertion diffs, linker and PowerShell errors
+  ---
+  duration_ms: 66.0187
+  type: 'test'
+  ...
+# Subtest: a PowerShell error record keeps its message line, four lines above its CategoryInfo, which carries no failure word of its own
+ok 13 - a PowerShell error record keeps its message line, four lines above its CategoryInfo, which carries no failure word of its own
+  ---
+  duration_ms: 53.6115
+  type: 'test'
+  ...
+# Subtest: every summary line is kept wherever it falls: libtest, node --test spec and TAP, N passed
+ok 14 - every summary line is kept wherever it falls: libtest, node --test spec and TAP, N passed
+  ---
+  duration_ms: 68.121
+  type: 'test'
+  ...
+# Subtest: a coloured node --test run with failures, its exit masked, shows the pane every failure and the fail count
+ok 15 - a coloured node --test run with failures, its exit masked, shows the pane every failure and the fail count
+  ---
+  duration_ms: 195.2858
+  type: 'test'
+  ...
+# Subtest: failure and summary lines are matched on the text a terminal shows: colour, cursor moves and OSC sequences removed
+ok 16 - failure and summary lines are matched on the text a terminal shows: colour, cursor moves and OSC sequences removed
+  ---
+  duration_ms: 69.4026
+  type: 'test'
+  ...
+# Subtest: a line a carriage return overwrote is matched on each of its segments, and a CRLF line on its text
+ok 17 - a line a carriage return overwrote is matched on each of its segments, and a CRLF line on its text
+  ---
+  duration_ms: 60.5795
+  type: 'test'
+  ...
+# Subtest: a run that reports a failure count above zero is left whole, even when its failure lines match no pattern
+ok 18 - a run that reports a failure count above zero is left whole, even when its failure lines match no pattern
+  ---
+  duration_ms: 281.3686
+  type: 'test'
+  ...
+# Subtest: the first line does not claim every failure was kept: it says what the patterns kept and that the rest is in the full log
+ok 19 - the first line does not claim every failure was kept: it says what the patterns kept and that the rest is in the full log
+  ---
+  duration_ms: 48.1653
+  type: 'test'
+  ...
+# Subtest: a test name that only contains a failure word as part of a name is not kept for it
+ok 20 - a test name that only contains a failure word as part of a name is not kept for it
+  ---
+  duration_ms: 57.9153
+  type: 'test'
+  ...
+# Subtest: long stderr is trimmed by the same rule and keeps its failure line
+ok 21 - long stderr is trimmed by the same rule and keeps its failure line
+  ---
+  duration_ms: 55.3197
+  type: 'test'
+  ...
+# Subtest: a non-zero exit read as success keeps its exit meaning, its other fields and its tail, with no failure word in it
+ok 22 - a non-zero exit read as success keeps its exit meaning, its other fields and its tail, with no failure word in it
+  ---
+  duration_ms: 53.5707
+  type: 'test'
+  ...
+# Subtest: a failed call (PostToolUseFailure), an interrupted run, an image and a background start are untouched
+ok 23 - a failed call (PostToolUseFailure), an interrupted run, an image and a background start are untouched
+  ---
+  duration_ms: 149.1181
+  type: 'test'
+  ...
+# Subtest: a tool response that is not the shell shape is passed through (a string, no stdout, another tool)
+ok 24 - a tool response that is not the shell shape is passed through (a string, no stdout, another tool)
+  ---
+  duration_ms: 199.018
+  type: 'test'
+  ...
+# Subtest: bad JSON in passes the call through untouched, exit 0
+ok 25 - bad JSON in passes the call through untouched, exit 0
+  ---
+  duration_ms: 141.7564
+  type: 'test'
+  ...
+# Subtest: a hook error leaves the output whole and says so on stderr: the log cannot be written
+ok 26 - a hook error leaves the output whole and says so on stderr: the log cannot be written
+  ---
+  duration_ms: 46.6786
+  type: 'test'
+  ...
+# Subtest: each trim is recorded with its sizes before and after, for the measure
+ok 27 - each trim is recorded with its sizes before and after, for the measure
+  ---
+  duration_ms: 51.4776
+  type: 'test'
+  ...
+# Subtest: a second whole read of an unchanged file is refused
+ok 28 - a second whole read of an unchanged file is refused
+  ---
+  duration_ms: 91.1151
+  type: 'test'
+  ...
+# Subtest: the refusal names when the file was read and tells the seat to read a line range
+ok 29 - the refusal names when the file was read and tells the seat to read a line range
+  ---
+  duration_ms: 96.6343
+  type: 'test'
+  ...
+# Subtest: a ranged read of the same file passes
+ok 30 - a ranged read of the same file passes
+  ---
+  duration_ms: 165.4634
+  type: 'test'
+  ...
+# Subtest: a file changed since its read passes, by size and by mtime alone
+ok 31 - a file changed since its read passes, by size and by mtime alone
+  ---
+  duration_ms: 159.9489
+  type: 'test'
+  ...
+# Subtest: a whole read after a compaction passes
+ok 32 - a whole read after a compaction passes
+  ---
+  duration_ms: 79.4874
+  type: 'test'
+  ...
+# Subtest: the first whole read of a file passes, and a file the transcript shows only ranged or failed passes
+ok 33 - the first whole read of a file passes, and a file the transcript shows only ranged or failed passes
+  ---
+  duration_ms: 189.7432
+  type: 'test'
+  ...
+# Subtest: a whole read the hook passed before the transcript's read is the one that counts: a pass recorded after it lets the read through
+ok 34 - a whole read the hook passed before the transcript's read is the one that counts: a pass recorded after it lets the read through
+  ---
+  duration_ms: 77.3181
+  type: 'test'
+  ...
+# Subtest: a seat that is not a lettered pane is never refused (MAIN, the librarian, the Third Place, Harmonia, no pane, an unknown pane)
+ok 35 - a seat that is not a lettered pane is never refused (MAIN, the librarian, the Third Place, Harmonia, no pane, an unknown pane)
+  ---
+  duration_ms: 435.3707
+  type: 'test'
+  ...
+# Subtest: a read inside a subagent passes: its context is its own
+ok 36 - a read inside a subagent passes: its context is its own
+  ---
+  duration_ms: 103.4683
+  type: 'test'
+  ...
+# Subtest: a transcript it cannot read fails open: the read passes and a row says why
+ok 37 - a transcript it cannot read fails open: the read passes and a row says why
+  ---
+  duration_ms: 81.9873
+  type: 'test'
+  ...
+# Subtest: each refusal is recorded for the measure
+ok 38 - each refusal is recorded for the measure
+  ---
+  duration_ms: 81.5653
+  type: 'test'
+  ...
+# Subtest: another tool, another event, bad JSON and the dream all pass with no output, exit 0
+ok 39 - another tool, another event, bad JSON and the dream all pass with no output, exit 0
+  ---
+  duration_ms: 190.7082
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3079.6895

@@ -1,0 +1,231 @@
+TAP version 13
+# Subtest: a 5,000-line cargo log keeps its one error[E0308] line, its context and the summary, and is far shorter
+ok 1 - a 5,000-line cargo log keeps its one error[E0308] line, its context and the summary, and is far shorter
+  ---
+  duration_ms: 65.7114
+  type: 'test'
+  ...
+# Subtest: the first line names the full log under the scratch root, and that file holds the whole output
+ok 2 - the first line names the full log under the scratch root, and that file holds the whole output
+  ---
+  duration_ms: 53.2021
+  type: 'test'
+  ...
+# Subtest: a passing run keeps every test result line, the head and the tail
+ok 3 - a passing run keeps every test result line, the head and the tail
+  ---
+  duration_ms: 52.272
+  type: 'test'
+  ...
+# Subtest: short output is untouched: no output from the hook at all
+ok 4 - short output is untouched: no output from the hook at all
+  ---
+  duration_ms: 36.6781
+  type: 'test'
+  ...
+# Subtest: a seat that is not a lettered committee pane is untouched (MAIN, the librarian, the Third Place, Harmonia, no pane, an unknown pane)
+ok 5 - a seat that is not a lettered committee pane is untouched (MAIN, the librarian, the Third Place, Harmonia, no pane, an unknown pane)
+  ---
+  duration_ms: 397.98
+  type: 'test'
+  ...
+# Subtest: any command's long output is trimmed, not only a build or test runner's (a file read, a grep, git diff, Get-Content)
+not ok 6 - any command's long output is trimmed, not only a build or test runner's (a file read, a grep, git diff, Get-Content)
+  ---
+  duration_ms: 38.5054
+  type: 'test'
+  location: 'C:\\consonance-scratch\\a-l395-readguard\\consonance\\hooks\\log-trim.test.js:114:1'
+  failureType: 'testCodeFailure'
+  error: 'trimmed, naming its log: sed -n 1,3000p consonance/src-tauri/src/main.rs'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    C:\consonance-scratch\a-l395-readguard\consonance\hooks\log-trim.test.js:117:12
+    withWorld (C:\consonance-scratch\a-l395-readguard\consonance\hooks\log-trim.test.js:31:61)
+    TestContext.<anonymous> (C:\consonance-scratch\a-l395-readguard\consonance\hooks\log-trim.test.js:114:134)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: the first line says how many lines were cut, of how many
+not ok 7 - the first line says how many lines were cut, of how many
+  ---
+  duration_ms: 42.5933
+  type: 'test'
+  location: 'C:\\consonance-scratch\\a-l395-readguard\\consonance\\hooks\\log-trim.test.js:121:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'stdout')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    C:\consonance-scratch\a-l395-readguard\consonance\hooks\log-trim.test.js:123:84
+    withWorld (C:\consonance-scratch\a-l395-readguard\consonance\hooks\log-trim.test.js:31:61)
+    TestContext.<anonymous> (C:\consonance-scratch\a-l395-readguard\consonance\hooks\log-trim.test.js:121:72)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: a non-runner output that reports a failure count above zero is left whole too
+ok 8 - a non-runner output that reports a failure count above zero is left whole too
+  ---
+  duration_ms: 39.3694
+  type: 'test'
+  ...
+# Subtest: the cap is one constant: 150 lines by default, and a token cap trims by estimated tokens instead
+not ok 9 - the cap is one constant: 150 lines by default, and a token cap trims by estimated tokens instead
+  ---
+  duration_ms: 3.9921
+  type: 'test'
+  location: 'C:\\consonance-scratch\\a-l395-readguard\\consonance\\hooks\\log-trim.test.js:135:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the default is today's 150 lines until he names another figure
+    [32m+ actual[39m [31m- expected[39m
+    
+    [32m+[39m undefined
+    [31m-[39m {
+    [31m-[39m   lines: 150
+    [31m-[39m }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    lines: 150
+  operator: 'deepStrictEqual'
+  stack: |-
+    C:\consonance-scratch\a-l395-readguard\consonance\hooks\log-trim.test.js:137:10
+    withWorld (C:\consonance-scratch\a-l395-readguard\consonance\hooks\log-trim.test.js:31:61)
+    TestContext.<anonymous> (C:\consonance-scratch\a-l395-readguard\consonance\hooks\log-trim.test.js:135:112)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: the runners it does trim, at the start of a command or after a separator
+ok 10 - the runners it does trim, at the start of a command or after a separator
+  ---
+  duration_ms: 360.8403
+  type: 'test'
+  ...
+# Subtest: a pane reading its own full log through the shell gets it whole
+ok 11 - a pane reading its own full log through the shell gets it whole
+  ---
+  duration_ms: 98.7265
+  type: 'test'
+  ...
+# Subtest: every failure word keeps its line: panicked, FAILED, an indented not ok, assertion diffs, linker and PowerShell errors
+ok 12 - every failure word keeps its line: panicked, FAILED, an indented not ok, assertion diffs, linker and PowerShell errors
+  ---
+  duration_ms: 70.3666
+  type: 'test'
+  ...
+# Subtest: a PowerShell error record keeps its message line, four lines above its CategoryInfo, which carries no failure word of its own
+ok 13 - a PowerShell error record keeps its message line, four lines above its CategoryInfo, which carries no failure word of its own
+  ---
+  duration_ms: 56.8241
+  type: 'test'
+  ...
+# Subtest: every summary line is kept wherever it falls: libtest, node --test spec and TAP, N passed
+ok 14 - every summary line is kept wherever it falls: libtest, node --test spec and TAP, N passed
+  ---
+  duration_ms: 61.9816
+  type: 'test'
+  ...
+# Subtest: a coloured node --test run with failures, its exit masked, shows the pane every failure and the fail count
+ok 15 - a coloured node --test run with failures, its exit masked, shows the pane every failure and the fail count
+  ---
+  duration_ms: 197.3726
+  type: 'test'
+  ...
+# Subtest: failure and summary lines are matched on the text a terminal shows: colour, cursor moves and OSC sequences removed
+ok 16 - failure and summary lines are matched on the text a terminal shows: colour, cursor moves and OSC sequences removed
+  ---
+  duration_ms: 72.2558
+  type: 'test'
+  ...
+# Subtest: a line a carriage return overwrote is matched on each of its segments, and a CRLF line on its text
+ok 17 - a line a carriage return overwrote is matched on each of its segments, and a CRLF line on its text
+  ---
+  duration_ms: 78.294
+  type: 'test'
+  ...
+# Subtest: a run that reports a failure count above zero is left whole, even when its failure lines match no pattern
+ok 18 - a run that reports a failure count above zero is left whole, even when its failure lines match no pattern
+  ---
+  duration_ms: 300.5596
+  type: 'test'
+  ...
+# Subtest: the first line does not claim every failure was kept: it says what the patterns kept and that the rest is in the full log
+ok 19 - the first line does not claim every failure was kept: it says what the patterns kept and that the rest is in the full log
+  ---
+  duration_ms: 53.9988
+  type: 'test'
+  ...
+# Subtest: a test name that only contains a failure word as part of a name is not kept for it
+ok 20 - a test name that only contains a failure word as part of a name is not kept for it
+  ---
+  duration_ms: 55.0183
+  type: 'test'
+  ...
+# Subtest: long stderr is trimmed by the same rule and keeps its failure line
+ok 21 - long stderr is trimmed by the same rule and keeps its failure line
+  ---
+  duration_ms: 58.634
+  type: 'test'
+  ...
+# Subtest: a non-zero exit read as success keeps its exit meaning, its other fields and its tail, with no failure word in it
+ok 22 - a non-zero exit read as success keeps its exit meaning, its other fields and its tail, with no failure word in it
+  ---
+  duration_ms: 54.2761
+  type: 'test'
+  ...
+# Subtest: a failed call (PostToolUseFailure), an interrupted run, an image and a background start are untouched
+ok 23 - a failed call (PostToolUseFailure), an interrupted run, an image and a background start are untouched
+  ---
+  duration_ms: 148.6473
+  type: 'test'
+  ...
+# Subtest: a tool response that is not the shell shape is passed through (a string, no stdout, another tool)
+ok 24 - a tool response that is not the shell shape is passed through (a string, no stdout, another tool)
+  ---
+  duration_ms: 203.4672
+  type: 'test'
+  ...
+# Subtest: bad JSON in passes the call through untouched, exit 0
+ok 25 - bad JSON in passes the call through untouched, exit 0
+  ---
+  duration_ms: 152.975
+  type: 'test'
+  ...
+# Subtest: a hook error leaves the output whole and says so on stderr: the log cannot be written
+ok 26 - a hook error leaves the output whole and says so on stderr: the log cannot be written
+  ---
+  duration_ms: 49.7802
+  type: 'test'
+  ...
+# Subtest: each trim is recorded with its sizes before and after, for the measure
+ok 27 - each trim is recorded with its sizes before and after, for the measure
+  ---
+  duration_ms: 58.0061
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 24
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2929.2466
