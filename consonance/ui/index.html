@@ -291,6 +291,10 @@
         <span class="settingsnote">Off unless you turn it on. When on, closing Consonance saves your seats to a USB drive and the next launch picks them up from it, so you can carry them to another computer. A drive counts when it holds a <code>consonance-transfer</code> folder (with its <code>MANIFEST.json</code>) at its top level or one folder down; Consonance only looks as it starts and as it closes. Takes effect at the next launch.</span>
       </div>
       <div class="field">
+        <label><input type="checkbox" id="apicredithelpers" style="width:auto;" /> Use my monthly API credit for helper jobs</label>
+        <span class="settingsnote">Off unless you turn it on. Off means everything uses your Claude usage, as it always has. On sends the helper jobs Consonance picks (Haiku reads, trims of long output) to your monthly API credit instead of your Claude usage; everything else stays on Claude usage. It needs the API key set on this machine; without one, the helper jobs go back to Claude usage and say so.</span>
+      </div>
+      <div class="field">
         <label>Run preset — how the seats run</label>
         <select id="runpreset" style="width:auto;"><option value="normal">Normal configuration</option><option value="turbo">Turbo: every builder pane and the orchestrator on Opus at xhigh effort; the librarian and the Third Place on Fable at high</option></select>
         <span class="settingsnote">Takes effect at the next relaunch: a seat that is already running keeps the model and effort it started with. Saving backs up <code>.consonance.json</code> first, beside it.</span>
