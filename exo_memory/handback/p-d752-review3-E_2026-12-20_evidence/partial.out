@@ -1,0 +1,17 @@
+base: allow in 43 ms · last ledger decision allow · checked ["C:\\consonance-scratch\\zz e752 nothing here"] | "rm -rf C:/consonance-scratch/\"zz e752 nothing here\"" [Bash]
+fix : DENY in 6104 ms · last ledger decision deny · checked ["C:\\consonance-scratch\\zz e752 nothing here","C:\\consonance-scratch (unfinished)"] | "rm -rf C:/consonance-scratch/\"zz e752 nothing here\"" [Bash]
+    delete refused (L363, a hold): the folder being removed is HELD, and a held folder is kept by every tool:
+      C:\consonance-scratch  (holds a held folder): everything under e-d706 (12-07 §7: "everything under e-d706"; the chair 02:29Z: the 12-07 words win over a narrow reading)
+    A hold is released only by the seat that placed it, by editing that LAP.json's hold list and saying so in a hand-back. Leave the folder.
+base: allow in 35 ms · last ledger decision allow · checked ["C:\\consonance-scratch\\zz e752 nothing"] | "rm -rf C:/consonance-scratch/'zz e752 nothing'" [Bash]
+fix : DENY in 6037 ms · last ledger decision deny · checked ["C:\\consonance-scratch\\zz e752 nothing","C:\\consonance-scratch (unfinished)"] | "rm -rf C:/consonance-scratch/'zz e752 nothing'" [Bash]
+    delete refused (L363, a hold): the folder being removed is HELD, and a held folder is kept by every tool:
+      C:\consonance-scratch  (holds a held folder): everything under e-d706 (12-07 §7: "everything under e-d706"; the chair 02:29Z: the 12-07 words win over a narrow reading)
+    A hold is released only by the seat that placed it, by editing that LAP.json's hold list and saying so in a hand-back. Leave the folder.
+base: allow in 37 ms · last ledger decision allow · checked ["C:\\consonance-scratch\\zz e752 nothing"] | "Remove-Item -Recurse -Force C:/consonance-scratch/\"zz e752 nothing\"" [PowerShell]
+fix : DENY in 6039 ms · last ledger decision deny · checked ["C:\\consonance-scratch\\zz e752 nothing","C:\\consonance-scratch (unfinished)"] | "Remove-Item -Recurse -Force C:/consonance-scratch/\"zz e752 nothing\"" [PowerShell]
+    delete refused (L363, a hold): the folder being removed is HELD, and a held folder is kept by every tool:
+      C:\consonance-scratch  (holds a held folder): everything under e-d706 (12-07 §7: "everything under e-d706"; the chair 02:29Z: the 12-07 words win over a narrow reading)
+    A hold is released only by the seat that placed it, by editing that LAP.json's hold list and saying so in a hand-back. Leave the folder.
+base: allow in 36 ms · last ledger decision allow · checked ["C:\\consonance-scratch\\zz-e752nothing"] | "rm -rf C:/consonance-scratch/zz-e752\"nothing\"" [Bash]
+fix : allow in 33 ms · last ledger decision allow · checked ["C:\\consonance-scratch\\zz-e752nothing","C:\\consonance-scratch\\zz-e752"] | "rm -rf C:/consonance-scratch/zz-e752\"nothing\"" [Bash]

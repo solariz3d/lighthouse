@@ -1,0 +1,34 @@
+               base=DENY                   mid=DENY!stray(home\Application Data) fix=DENY                   cd "../wt" && rm -rf .
+               base=DENY                   mid=DENY!stray(home\Application Data) fix=DENY                   cd '../wt'; rm -rf *
+               base=DENY                   mid=DENY!stray(sp ace\reads,lcwd\links,home\Application Data) fix=DENY                   cd ../"wt" ; rm -rf .
+               base=DENY                   mid=DENY!stray(home\Application Data) fix=DENY                   cd "..\wt" newline rm
+               base=DENY                   mid=DENY!stray(home\Application Data) fix=DENY                   cd "../sp ace" && rm -rf .
+               base=DENY                   mid=DENY!stray(home\Application Data) fix=DENY                   cd ".." && cd "wt" && rm -rf .
+               base=DENY                   mid=DENY!stray(home\Application Data) fix=DENY                   cd .. && cd "wt" && rm -rf .
+               base=DENY                   mid=DENY                       fix=DENY                   cd "..";cd wt;rm -rf .
+               base=DENY                   mid=DENY!stray(home\Application Data) fix=DENY                   cd "../clean" && cd "../wt" && rm -rf .
+               base=DENY                   mid=DENY!stray(home\Application Data) fix=DENY                   chdir "../wt" && rm -rf .
+               base=DENY                   mid=DENY!stray(home\Application Data) fix=DENY                   pushd "../wt" && rm -rf .
+               base=DENY                   mid=DENY!stray(home\Application Data) fix=DENY                   Set-Location "../wt"; Remove-Item -Recurse -Force .
+               base=DENY                   mid=DENY                       fix=DENY                   Set-Location -Path '../wt'; ri -Recurse .
+               base=DENY                   mid=DENY                       fix=DENY                   Set-Location -LiteralPath "../wt"; ri -Recurse .
+               base=DENY                   mid=DENY!stray(home\Application Data) fix=DENY                   sl "../wt"; ri -rec *
+               base=DENY!stray(home\Application Data) mid=DENY!stray(home\Application Data) fix=DENY!stray(home\Application Data) Set-Location -Path:"../wt"; ri -Recurse .
+hole           base=allow                  mid=allow                      fix=allow                  Push-Location "../wt"; ri -Recurse .
+hole           base=allow                  mid=allow                      fix=allow                  Push-Location -Path ../wt; ri -Recurse .
+hole           base=allow                  mid=DENY!stray(home\Application Data) fix=allow                  (cd "../wt" && rm -rf .)
+hole           base=allow                  mid=DENY!stray(home\Application Data) fix=allow                  { cd "../wt"; rm -rf .; }
+hole           base=allow                  mid=DENY!stray(home\Application Data) fix=allow                  bash -c "cd '../wt' && rm -rf ."
+hole           base=allow                  mid=DENY!stray(home\Application Data) fix=allow                  pwsh -c "Set-Location '../wt'; Remove-Item -Recurse -Force ."
+               base=allow                  mid=DENY                       fix=DENY                   bash -c "cd ../wt && rm -rf ." (unquoted cd)
+               base=allow                  mid=DENY                       fix=DENY                   (cd ../wt && rm -rf .) (unquoted cd)
+               base=allow                  mid=DENY!stray(home\Application Data) fix=allow                  cd "../clean" && rm -rf *
+               base=allow                  mid=DENY!stray(home\Application Data) fix=allow                  cd "../clean" && rm -rf . [cwd holds link]
+               base=allow                  mid=allow                      fix=allow                  Set-Location -Path "clean2"; ri -Recurse * [cwd holds link]
+FALSE-DENY STRAY-NEW base=allow                  mid=DENY!stray(home\Application Data) fix=DENY!stray(lcwd\links) (cd "clean2" && rm -rf .) [cwd holds link]
+false-both     base=DENY!stray(lcwd\links) mid=DENY!stray(lcwd\links,home\Application Data) fix=DENY!stray(lcwd\links) bash -c "cd 'clean2' && rm -rf *" [cwd holds link]
+               base=allow                  mid=allow                      fix=allow                  { cd "clean2"; rm -rf build; } [cwd holds link]
+FALSE-DENY STRAY-NEW base=allow                  mid=DENY!stray(home\Application Data) fix=DENY!stray(lcwd\links) echo "$(cd "clean2" && rm -rf .)" [cwd holds link]
+               base=allow                  mid=allow                      fix=allow                  cd "clean2" && rm -rf "build" [cwd holds link]
+               base=allow                  mid=allow                      fix=allow                  cd clean2 && rm -rf . (unquoted) [cwd holds link]
+keep intact: [33mtrue[39m | clean/build intact: [33mtrue[39m | lcwd/clean2/build intact: [33mtrue[39m

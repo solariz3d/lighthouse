@@ -1,0 +1,20 @@
+base: allow in 40 ms · last ledger decision allow · checked ["C:\\Users\\nname\\zz e752 nothing"] | "rm -rf ~/\"zz e752 nothing\"" [Bash]
+fix : DENY in 6050 ms · last ledger decision deny · checked ["C:\\Users\\nname\\zz e752 nothing","C:\\Users\\nname (unfinished)"] | "rm -rf ~/\"zz e752 nothing\"" [Bash]
+    delete refused (G2, junctions before a delete): the tree being removed holds 16 junction(s) or symlink(s). A recursive delete or `git worktree remove` can follow one and 
+      C:\Users\nname\Application Data  ->  C:\Users\nname\AppData\Roaming
+      C:\Users\nname\Cookies  ->  C:\Users\nname\AppData\Local\Microsoft\Windows\INetCookies
+      C:\Users\nname\Local Settings  ->  C:\Users\nname\AppData\Local
+base: allow in 55 ms · last ledger decision allow · checked ["C:\\Users\\nname\\zz e752 nothing"] | "rm -rf $HOME/\"zz e752 nothing\"" [Bash]
+fix : DENY in 6052 ms · last ledger decision deny · checked ["C:\\Users\\nname\\zz e752 nothing","C:\\Users\\nname (unfinished)"] | "rm -rf $HOME/\"zz e752 nothing\"" [Bash]
+    delete refused (G2, junctions before a delete): the tree being removed holds 19 junction(s) or symlink(s). A recursive delete or `git worktree remove` can follow one and 
+      C:\Users\nname\Application Data  ->  C:\Users\nname\AppData\Roaming
+      C:\Users\nname\Cookies  ->  C:\Users\nname\AppData\Local\Microsoft\Windows\INetCookies
+      C:\Users\nname\Local Settings  ->  C:\Users\nname\AppData\Local
+base: allow in 36 ms · last ledger decision allow · checked ["C:\\Users\\nname\\zz e752 nothing"] | "Remove-Item -Recurse -Force ~/\"zz e752 nothing\"" [PowerShell]
+fix : DENY in 6174 ms · last ledger decision deny · checked ["C:\\Users\\nname\\zz e752 nothing","C:\\Users\\nname (unfinished)"] | "Remove-Item -Recurse -Force ~/\"zz e752 nothing\"" [PowerShell]
+    delete refused (G2, junctions before a delete): the tree being removed holds 19 junction(s) or symlink(s). A recursive delete or `git worktree remove` can follow one and 
+      C:\Users\nname\Application Data  ->  C:\Users\nname\AppData\Roaming
+      C:\Users\nname\Cookies  ->  C:\Users\nname\AppData\Local\Microsoft\Windows\INetCookies
+      C:\Users\nname\Local Settings  ->  C:\Users\nname\AppData\Local
+base: allow in 37 ms · last ledger decision allow · checked ["C:\\Users\\nname\\zz-e752-nothing"] | "rm -rf ~/zz-e752-nothing" [Bash]
+fix : allow in 33 ms · last ledger decision allow · checked ["C:\\Users\\nname\\zz-e752-nothing"] | "rm -rf ~/zz-e752-nothing" [Bash]

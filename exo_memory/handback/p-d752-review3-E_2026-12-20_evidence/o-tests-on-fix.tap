@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: RED: every packet form of a recursive delete of a tree holding a junction is refused, naming the junction and where it points
+ok 1 - RED: every packet form of a recursive delete of a tree holding a junction is refused, naming the junction and where it points
+  ---
+  duration_ms: 247.9379
+  type: 'test'
+  ...
+# Subtest: RED: a relative target is read from the cwd, and from `git -C <dir>`; a wildcard is checked at its parent
+ok 2 - RED: a relative target is read from the cwd, and from `git -C <dir>`; a wildcard is checked at its parent
+  ---
+  duration_ms: 102.4056
+  type: 'test'
+  ...
+# Subtest: RED: the Bash tool's MSYS paths are read as Git Bash means them: /c/Users/... and /tmp/... (the push gate's live failure, 2026-10-06)
+ok 3 - RED: the Bash tool's MSYS paths are read as Git Bash means them: /c/Users/... and /tmp/... (the push gate's live failure, 2026-10-06)
+  ---
+  duration_ms: 93.6727
+  type: 'test'
+  ...
+# Subtest: RED: an environment variable in the target is expanded ($env:NAME, ${NAME}, $NAME) (found live: "$env:TEMP\\x" was read as a literal path)
+ok 4 - RED: an environment variable in the target is expanded ($env:NAME, ${NAME}, $NAME) (found live: "$env:TEMP\\x" was read as a literal path)
+  ---
+  duration_ms: 35.7585
+  type: 'test'
+  ...
+# Subtest: RED (A F1): a relative target after `cd <dir> &&` is read against the cd, not the session cwd
+ok 5 - RED (A F1): a relative target after `cd <dir> &&` is read against the cd, not the session cwd
+  ---
+  duration_ms: 101.6378
+  type: 'test'
+  ...
+# Subtest: pass (A F2): a wildcard checks the entries it MATCHES, not the whole folder
+ok 6 - pass (A F2): a wildcard checks the entries it MATCHES, not the whole folder
+  ---
+  duration_ms: 104.5721
+  type: 'test'
+  ...
+# Subtest: pass (A F3): a heredoc BODY is text being written, not a command
+ok 7 - pass (A F3): a heredoc BODY is text being written, not a command
+  ---
+  duration_ms: 89.1028
+  type: 'test'
+  ...
+# Subtest: a delete spelled inside a quoted argument (a search pattern) is refused, as before D752: the gate cannot tell a pattern from a script
+ok 8 - a delete spelled inside a quoted argument (a search pattern) is refused, as before D752: the gate cannot tell a pattern from a script
+  ---
+  duration_ms: 204.0008
+  type: 'test'
+  ...
+# Subtest: RED (E, D752 review): a delete inside a -c string, after an apostrophe in text or a comment, or after a PowerShell path ending in \\" is refused
+ok 9 - RED (E, D752 review): a delete inside a -c string, after an apostrophe in text or a comment, or after a PowerShell path ending in \\" is refused
+  ---
+  duration_ms: 336.2103
+  type: 'test'
+  ...
+# Subtest: RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+ok 10 - RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it
+  ---
+  duration_ms: 202.7674
+  type: 'test'
+  ...
+# Subtest: RED (R, D752 land2): a delete that opens a quoted -c / -Command string, single- or double-quoted, is refused
+ok 11 - RED (R, D752 land2): a delete that opens a quoted -c / -Command string, single- or double-quoted, is refused
+  ---
+  duration_ms: 201.1167
+  type: 'test'
+  ...
+# Subtest: RED (base's older holes): a delete after a lone & (Bash background, PowerShell call) or inside { } is refused
+ok 12 - RED (base's older holes): a delete after a lone & (Bash background, PowerShell call) or inside { } is refused
+  ---
+  duration_ms: 136.5354
+  type: 'test'
+  ...
+# Subtest: a delete inside a -c string whose target is a quoted path with a space is refused (only the quote-blind first reading reads that path whole)
+ok 13 - a delete inside a -c string whose target is a quoted path with a space is refused (only the quote-blind first reading reads that path whole)
+  ---
+  duration_ms: 69.6461
+  type: 'test'
+  ...
+# Subtest: RED (E, D752 review2): a delete inside a clean folder reached by a quoted cd is allowed, never refused for the home folder's junctions
+ok 14 - RED (E, D752 review2): a delete inside a clean folder reached by a quoted cd is allowed, never refused for the home folder's junctions
+  ---
+  duration_ms: 164.8657
+  type: 'test'
+  ...
+# Subtest: RED (O, home property): a `cd -` hidden in a -c string or $( ) never reads as home, so a home junction is not named for a delete it does not reach
+ok 15 - RED (O, home property): a `cd -` hidden in a -c string or $( ) never reads as home, so a home junction is not named for a delete it does not reach
+  ---
+  duration_ms: 98.4749
+  type: 'test'
+  ...
+# Subtest: a bare cd still reads as home in both readings: a delete after it that reaches a home junction is refused
+ok 16 - a bare cd still reads as home in both readings: a delete after it that reaches a home junction is refused
+  ---
+  duration_ms: 68.3993
+  type: 'test'
+  ...
+# Subtest: a target named in both readings of a command (as written, and with ( ) { } & quotes and backticks as breaks) is checked once
+ok 17 - a target named in both readings of a command (as written, and with ( ) { } & quotes and backticks as breaks) is checked once
+  ---
+  duration_ms: 2.698
+  type: 'test'
+  ...
+# Subtest: RED (edge): a real delete AFTER a quoted segment holding ; | or && is still refused
+ok 18 - RED (edge): a real delete AFTER a quoted segment holding ; | or && is still refused
+  ---
+  duration_ms: 167.7576
+  type: 'test'
+  ...
+# Subtest: fails CLOSED on a quote it cannot close: the command is split everywhere, as before, so a delete after the open quote is still refused
+ok 19 - fails CLOSED on a quote it cannot close: the command is split everywhere, as before, so a delete after the open quote is still refused
+  ---
+  duration_ms: 37.3373
+  type: 'test'
+  ...
+# Subtest: RED: the target itself being a junction is refused (a recursive delete of the link can empty what it points to)
+ok 20 - RED: the target itself being a junction is refused (a recursive delete of the link can empty what it points to)
+  ---
+  duration_ms: 34.775
+  type: 'test'
+  ...
+# Subtest: pass: the same deletes of a tree with no junction are allowed, silently
+ok 21 - pass: the same deletes of a tree with no junction are allowed, silently
+  ---
+  duration_ms: 100.0618
+  type: 'test'
+  ...
+# Subtest: pass: removing the LINK itself without recursing is what the reason asks for, and is allowed
+ok 22 - pass: removing the LINK itself without recursing is what the reason asks for, and is allowed
+  ---
+  duration_ms: 77.5749
+  type: 'test'
+  ...
+# Subtest: fails OPEN: a missing target, a malformed payload, another tool, a non-delete command: allowed with no output
+ok 23 - fails OPEN: a missing target, a malformed payload, another tool, a non-delete command: allowed with no output
+  ---
+  duration_ms: 149.9825
+  type: 'test'
+  ...
+# Subtest: the parser: recursive deletes are found, non-recursive ones are not
+ok 24 - the parser: recursive deletes are found, non-recursive ones are not
+  ---
+  duration_ms: 0.8194
+  type: 'test'
+  ...
+# Subtest: cygpath is looked for on PATH, then under this machine's own Program Files folders, never a drive letter written into the hook
+ok 25 - cygpath is looked for on PATH, then under this machine's own Program Files folders, never a drive letter written into the hook
+  ---
+  duration_ms: 0.1623
+  type: 'test'
+  ...
+# Subtest: APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, a delete through a junction is still refused and recorded under USERPROFILE/.consonance
+ok 26 - APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, a delete through a junction is still refused and recorded under USERPROFILE/.consonance
+  ---
+  duration_ms: 44.0391
+  type: 'test'
+  ...
+# Subtest: RED (L363): a recursive delete of a HELD folder is refused, in every packet form, naming the reason and the LAP.json
+ok 27 - RED (L363): a recursive delete of a HELD folder is refused, in every packet form, naming the reason and the LAP.json
+  ---
+  duration_ms: 103.9398
+  type: 'test'
+  ...
+# Subtest: RED (L363): a held PARENT refuses the delete of a folder inside it
+ok 28 - RED (L363): a held PARENT refuses the delete of a folder inside it
+  ---
+  duration_ms: 36.5745
+  type: 'test'
+  ...
+# Subtest: RED (L363): a NESTED hold refuses the delete of the folder holding it
+ok 29 - RED (L363): a NESTED hold refuses the delete of the folder holding it
+  ---
+  duration_ms: 38.3772
+  type: 'test'
+  ...
+# Subtest: RED (L363): a LAP.json that is not valid fails CLOSED: the delete is refused and says the file is not valid
+ok 30 - RED (L363): a LAP.json that is not valid fails CLOSED: the delete is refused and says the file is not valid
+  ---
+  duration_ms: 35.6015
+  type: 'test'
+  ...
+# Subtest: pass (L363): a lap with no hold, and a held folder's unheld SIBLING, are deleted as before (allowed, no output); the refusal is recorded
+ok 31 - pass (L363): a lap with no hold, and a held folder's unheld SIBLING, are deleted as before (allowed, no output); the refusal is recorded
+  ---
+  duration_ms: 105.3473
+  type: 'test'
+  ...
+# Subtest: pass (L369): a worktree holding picture data named lap.json (not a LAP.json) is removed as before; a real bad LAP.json beside it still refuses
+ok 32 - pass (L369): a worktree holding picture data named lap.json (not a LAP.json) is removed as before; a real bad LAP.json beside it still refuses
+  ---
+  duration_ms: 103.0266
+  type: 'test'
+  ...
+# Subtest: L363: a hold walk past its limit is UNFINISHED, allowed and recorded as such, as G2's own walk is (the gate fails open on its own limits)
+ok 33 - L363: a hold walk past its limit is UNFINISHED, allowed and recorded as such, as G2's own walk is (the gate fails open on its own limits)
+  ---
+  duration_ms: 4.5591
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3394.9162
