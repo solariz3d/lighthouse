@@ -374,9 +374,9 @@ the plan, register again.
   to land (their record only, branch kept). Harmonia not awake: that ring comes to you, red, with the reason, and the
   baton is yours. It comes once: the pass is settled, and a later hand_on under that registration rings no one.
 - **Refused at registration:** an `end` key, a cycle, a node no root reaches, a graph with no sink, a lap not open.
-- **Then:** commit the file, register it (`register_graph`, with your token), and dispatch each root node (one with no
-  in-edge) yourself, with the usual three ledger steps. The app delivers the rest. An edit to the file after registering
-  makes `hand_on` refuse it; a replan is a new registration, and it starts a fresh join.
+- **Then:** commit the file, register it (`register_graph`, with your token). Registration delivers each root (a node with
+  no in-edge) once; a failed delivery is retried by registering again. The app delivers the rest. An edit to the file after
+  registering makes `hand_on` refuse it; a replan is a new registration, and it starts a fresh join.
 
 **Worked example: L377's shape.** E reads first; O and C build from E's read, side by side; B writes the briefs alone.
 So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and Harmonia is rung once all three are green.
