@@ -208,9 +208,41 @@ Answered yes, with what pushes it.
 
 ## His calls (asked in the reply, 01:2x)
 1. ~~A yes to vendoring three's own GLTFLoader~~ **GIVEN 01:25 L, his: "yes do glTF loader"**. Vendor it from three r187 through `tools/vendor-three.cjs`, with its digest in README and its licence. It goes in the Blender lap, not before. Only GLTFLoader and its own imports (utils); KTX2, Draco and meshopt stay out unless the opening read shows a need.
-2. How the seats drive Blender: headless scripts (lean), the official Blender MCP, or ahujasid's.
-3. The first set (lean: the desert ground and rocks, then one solarpunk building at the hub's edge).
-4. Textures in plain git or LFS.
+2. ~~How the seats drive Blender~~ **SETTLED 01:3x:** headless `blender -b --python`, with the EL4CTEO skill pack pinned at 164b01d (his "hell yeah"). No MCP.
+3. ~~The first set~~ **SETTLED by his 01:36:** the hub building comes first, before the desert props. It has four levels and a centre helix, and it is drivable. The 01:2x lean (desert rocks first) is withdrawn.
+4. Textures in plain git or LFS: still his. It isn't needed until stage 2 lands. The default is plain git under Must 4's budget.
+
+## 01:4x L, his: "you can begin now, unless you feel like you are missing something crucial before startingn". The packet for the chair
+Nothing crucial is missing for stage 1. Stage 2 waits on one thing: L392's landing. At 01:41, Harmonia was landing L392 on base b7b8409, with every hand-back read green (board).
+TIER: prove it. Seen at once: no. Cheap to undo: yes (new files, a new branch).
+- **Stage 1, now, beside L392's landing.** It touches no builder file. It runs in scratch, on a new branch.
+  - **Install the skill pack, pinned and read.** Use EL4CTEO 164b01d, scratch clone `…\scratchpad\el4`. Read before installing:
+    - blender-core
+    - environment-kits
+    - pbr-materials
+    - texture-baking
+    - export-pipelines
+    - asset-qa
+    Install into the Blender pane's project `.claude/skills` only.
+  - **Prove the tools first.** Build one wall-and-floor pair, then run the kit check and asset-qa on it, with a planted gap. The check must catch the gap.
+  - **The blockout of the hub building, in plain grey to true size, as Blender Python.** It has four levels: the P1 parkade, the P2 parkade, L3 the Showroom, and the roof parkade.
+    - The centre helix follows Must 10: 6.9 m lanes, a 5.5 m inside radius at least, at most 12% at the centre line, and transitions at half grade.
+    - The Showroom keeps the ring of turntables from ringlayout (SPACING 14 m, the radius grows with N). Each platform has a route that drives off it.
+    - The pit-road merge sits at ground level.
+    - It uses the world frame of Must 12.
+  - **Cycles stills of the blockout, for his look.** Shoot from at least three of the current idle-camera positions (idleshots.js) and one at ground level. Use the AgX/ACES view matched to the hub (the standard way, colour). They go into an artifact **before** any material work.
+  - **The drivable test piece for AC.** One 12% ramp with its transitions, and a quarter of the helix at 6.9 m. Export it through the builder's acready and writeKn5 path, or report that there is no path. Before the live run, **announce it to him; he drives it with the installed car.**
+- **Stage 2, after L392 lands and he has picked from the stills.** This is the build:
+  - materials: Poly Haven and ambientCG CC0, baked;
+  - GLTFLoader vendored;
+  - the kit placed per slot in the hub, on top of the landed main;
+  - Must 1-12;
+  - the hub's stills beside the Cycles stills (Must 7) before Harmonia installs.
+- **What to run first:** `blender.exe -b --factory-startup --version` (5.3.1). Then the skill pack's own `run_in_blender.py` with `env_report`, to check the units are metres.
+- **Falsifiers for stage 1:**
+  - The kit check misses the planted gap.
+  - The test piece scrapes or traps the installed T-180 on a transition when he drives it.
+  - The blockout stills read wrong to him in scale or layout. In that case the layout changes before any material is made.
 
 ## Absent, said plainly
 - No asset of ours has ever been made in Blender. No Cycles still exists.
