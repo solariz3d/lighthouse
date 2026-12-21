@@ -1,0 +1,58 @@
+helix axis, fitted to the inside-edge vertices: (0.00000, -0.00000) r 5.40000; outside edge: (0.00000, -0.00000) r 12.40200
+helix centre-line radius 8.9010 m; arc 13.9817 m; route starts 9.000 m before the arc
+
+[ramp] centre-line grade, 1 cm samples: max 12.0000% at s=24.06 m; samples with no road under the centre: 0
+  seam at s=5.00 m: 0.000% -> 6.000%, change 6.000%
+  seam at s=9.00 m: 6.000% -> 12.000%, change 6.000%
+  seam at s=30.01 m: 12.000% -> 6.000%, change 6.000%
+  seam at s=34.01 m: 6.000% -> 0.000%, change 6.000%
+  most change between the mean grade of one wheelbase and the next: 6.0000% at s=9.00 m
+  rise along the route: 3.0000 m
+
+[helix] centre-line grade, 1 cm samples: max 12.8254% at s=15.99 m; samples with no road under the centre: 0
+  seam at s=5.00 m: 0.000% -> 6.000%, change 6.000%
+  seam at s=9.00 m: 6.000% -> 12.066%, change 6.066%
+  seam at s=22.99 m: 12.066% -> 6.000%, change 6.066%
+  seam at s=26.99 m: 6.000% -> 0.000%, change 6.000%
+  most change between the mean grade of one wheelbase and the next: 6.0657% at s=22.98 m
+  rise along the route: 2.1673 m
+  helix inside edge (r=5.401): grade at most 19.895%
+  helix outside edge (r=12.392): grade at most 9.026%
+
+[radius] helix road's least distance from the fitted axis to any boundary edge (chord middles included): 5.39954 m
+[lane, road edge to road edge] ramp 6.9010 (s=5.01), helix entry 7.0020, helix 7.0014 (s=22.400), helix exit 7.0020 m
+[lane, wall face to wall face 0.3 m over the road] ramp 6.9010 m (s=30.00), helix route 6.9010 m (s=26.70)
+
+[clearance ramp] rise of the road above the wheel plane, max within 2.5 m of each seam (exact over the footprint), in mm
+  seam s=5.00  0°: box 0.0 body 65.1 | 30°: box 13.3 body 65.5 | 60°: box 23.0 body 48.4 | -30°: box 13.3 body 65.5 | -60°: box 23.0 body 48.4
+  seam s=9.00  0°: box 0.0 body 65.1 | 30°: box 13.3 body 65.5 | 60°: box 23.0 body 48.4 | -30°: box 13.3 body 65.5 | -60°: box 23.0 body 48.4
+  seam s=30.01  0°: box 51.4 body 51.4 | 30°: box 45.8 body 46.3 | 60°: box 29.1 body 29.5 | -30°: box 45.8 body 46.3 | -60°: box 29.1 body 29.5
+  seam s=34.01  0°: box 51.4 body 51.4 | 30°: box 45.8 body 46.3 | 60°: box 29.1 body 29.5 | -30°: box 45.8 body 46.3 | -60°: box 29.1 body 29.5
+  whole route, drift 0°: box rise at most 51.4 mm at s=34.00
+  whole route, drift 30°: box rise at most 45.8 mm at s=33.76
+  whole route, drift 60°: box rise at most 29.1 mm at s=33.66
+  whole route, drift -30°: box rise at most 45.8 mm at s=33.76
+  whole route, drift -60°: box rise at most 29.1 mm at s=33.66
+
+[clearance helix] rise of the road above the wheel plane, max within 2.5 m of each seam (exact over the footprint), in mm
+  seam s=5.00  0°: box 0.7 body 84.9 | 30°: box 13.3 body 65.5 | 60°: box 23.0 body 48.4 | -30°: box 13.3 body 71.5 | -60°: box 23.0 body 73.8
+  seam s=9.00  0°: box 21.2 body 84.9 | 30°: box 29.6 body 73.8 | 60°: box 24.6 body 47.2 | -30°: box 13.6 body 77.3 | -60°: box 28.6 body 88.6
+  seam s=22.99  0°: box 64.0 body 66.4 | 30°: box 65.1 body 68.5 | 60°: box 41.7 body 44.3 | -30°: box 45.6 body 57.5 | -60°: box 32.3 body 52.3
+  seam s=26.99  0°: box 51.4 body 51.4 | 30°: box 45.8 body 46.3 | 60°: box 29.1 body 29.5 | -30°: box 45.8 body 46.3 | -60°: box 29.1 body 29.5
+  whole route, drift 0°: box rise at most 64.0 mm at s=22.70
+  whole route, drift 30°: box rise at most 65.1 mm at s=22.66
+  whole route, drift 60°: box rise at most 41.6 mm at s=22.52
+  whole route, drift -30°: box rise at most 45.8 mm at s=27.24
+  whole route, drift -60°: box rise at most 32.3 mm at s=22.10
+
+[surface]
+road boundary edges (used by one triangle, welded across meshes at 1 mm): 234; edges used by more than two triangles: 0
+boundary length 561.06 m: met by another road mesh at the same height 16.30 m; met by a wall face 544.76 m; open 0.00 m in 0 edges
+  1ROAD_helix: 1440 tris, facing down 0, degenerate 0, least normal-y 0.98078
+  1ROAD_helix_deck: 56 tris, facing down 0, degenerate 0, least normal-y 1.00000
+  1ROAD_helix_entry: 48 tris, facing down 0, degenerate 0, least normal-y 0.99820
+  1ROAD_helix_exit: 48 tris, facing down 0, degenerate 0, least normal-y 0.99820
+  1ROAD_pad: 154 tris, facing down 0, degenerate 0, least normal-y 1.00000
+  1ROAD_ramp: 44 tris, facing down 0, degenerate 0, least normal-y 0.99288
+  1ROAD_ramp_deck: 16 tris, facing down 0, degenerate 0, least normal-y 1.00000
+stacked road (0.25 m grid, 123200 points): 10195 points meet two road surfaces at different heights; least separation 0.0082 m at -45.863,18.341,0.000,0.008; points with two surfaces under 0.5 m apart: 1360
