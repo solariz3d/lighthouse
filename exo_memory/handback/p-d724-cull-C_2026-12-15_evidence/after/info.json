@@ -1,0 +1,129 @@
+{
+  "started": "2026-12-15T20:29:58.626Z",
+  "shots": [
+    {
+      "view": "driver",
+      "tod": "noon",
+      "sunEl": 22,
+      "tris": 1071129,
+      "calls": 68,
+      "file": "driver_noon.png"
+    },
+    {
+      "view": "driver",
+      "tod": "dusk",
+      "sunEl": 3,
+      "tris": 1071129,
+      "calls": 68,
+      "file": "driver_dusk.png"
+    },
+    {
+      "view": "driver",
+      "tod": "night",
+      "sunEl": -15,
+      "tris": 1071129,
+      "calls": 68,
+      "file": "driver_night.png"
+    },
+    {
+      "view": "near",
+      "tod": "noon",
+      "sunEl": 22,
+      "tris": 1154041,
+      "calls": 65,
+      "file": "near_noon.png"
+    },
+    {
+      "view": "near",
+      "tod": "dusk",
+      "sunEl": 3,
+      "tris": 1154041,
+      "calls": 65,
+      "file": "near_dusk.png"
+    },
+    {
+      "view": "near",
+      "tod": "night",
+      "sunEl": -15,
+      "tris": 1154041,
+      "calls": 65,
+      "file": "near_night.png"
+    },
+    {
+      "view": "field",
+      "tod": "noon",
+      "sunEl": 22,
+      "tris": 744713,
+      "calls": 49,
+      "file": "field_noon.png"
+    },
+    {
+      "view": "field",
+      "tod": "dusk",
+      "sunEl": 3,
+      "tris": 744713,
+      "calls": 49,
+      "file": "field_dusk.png"
+    },
+    {
+      "view": "field",
+      "tod": "night",
+      "sunEl": -15,
+      "tris": 744713,
+      "calls": 49,
+      "file": "field_night.png"
+    },
+    {
+      "view": "aerial",
+      "tod": "noon",
+      "sunEl": 22,
+      "tris": 2020117,
+      "calls": 102,
+      "file": "aerial_noon.png"
+    },
+    {
+      "view": "aerial",
+      "tod": "dusk",
+      "sunEl": 3,
+      "tris": 2020117,
+      "calls": 102,
+      "file": "aerial_dusk.png"
+    },
+    {
+      "view": "aerial",
+      "tod": "night",
+      "sunEl": -15,
+      "tris": 2020117,
+      "calls": 102,
+      "file": "aerial_night.png"
+    }
+  ],
+  "errors": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "info": {
+    "seed": 51,
+    "keep": 120,
+    "CL": 5.6,
+    "creosote": 28000,
+    "joshua": 1300,
+    "boulders": 3600,
+    "fence": 2508,
+    "heliostats": 10312,
+    "mesas": 26,
+    "towerM": 194.9,
+    "mirrorM": [
+      11.3,
+      10.4
+    ],
+    "tris": 3005160,
+    "plant": {
+      "x": -833,
+      "z": -1708,
+      "r": 1428
+    },
+    "ms": 36.6,
+    "sunEl": 3
+  },
+  "ended": "2026-12-15T20:30:00.330Z"
+}

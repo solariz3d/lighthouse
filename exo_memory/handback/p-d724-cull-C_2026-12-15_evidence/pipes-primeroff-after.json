@@ -1,0 +1,36 @@
+{
+  "started": "2026-12-15T20:30:02.199Z",
+  "shots": [],
+  "errors": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "pipes": {
+    "late": [
+      "renderPipeline_MeshBasicNodeMaterial_23",
+      "renderPipeline_MeshBasicNodeMaterial_22",
+      "renderPipeline_MeshBasicNodeMaterial_21"
+    ],
+    "mats": {
+      "17": "desert-ground",
+      "18": "desert-creosote-0/desert-creosote-1/desert-creosote-2",
+      "19": "desert-boulder-0/desert-boulder-1",
+      "20": "desert-joshua-0/desert-joshua-1/desert-joshua-2/desert-joshua-3",
+      "21": "desert-tower",
+      "22": "desert-heliostats",
+      "23": "desert-posts/desert-fence",
+      "24": "desert-mesas"
+    },
+    "primers": 6,
+    "primerOff": true,
+    "atCompile": {
+      "sync": 1,
+      "async": 6
+    },
+    "afterTurn": {
+      "sync": 3,
+      "async": 0
+    },
+    "startTris": 2300690
+  },
+  "ended": "2026-12-15T20:30:02.779Z"
+}
