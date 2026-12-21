@@ -31,6 +31,15 @@ Answered 01:2x after four searches.
 - **Must 5 widened as an option:** bake several times of day and blend between them by his clock, not AO only. The cost is VRAM per lightmap set.
 - **Falsifier:** if the room kit with its Cycles bake, drawn in the hub, reads clearly worse to him than the Cycles still of the same scene at the same camera, and the gap is light rather than tone mapping, then the engine is the limit and native is worth its rewrite.
 
+## 01:21 L, his: "i hate godot for some reason. What if we wrote our own graphics engine from scratch to use for it? It could be modern and utilize newer gpus in the way we want?"
+Answered 01:2x after two searches. Godot is off the table.
+- **The route that fits:** Rust (the app is already Tauri and Rust) on wgpu. wgpu has experimental ray queries (`Features::EXPERIMENTAL_RAY_QUERY`, wgpu's docs/api-specs/ray_tracing.md at v30). Full RT pipelines arrived in v31 per a secondary report, Vulkan first. DX12 support is unconfirmed.
+- **The window:** a native wgpu surface under a transparent webview in one window is unproven. Tauri #9220 (flicker, won't-fix) and wry #1212 (Windows 11 transparency) say so. The working pattern is a webview-free native window beside the webview UI in the same app. That changes roadmap piece 1's "one window".
+- **What a renderer must carry:** PBR, RT shadows, reflections and GI through ray queries, a denoiser (the hard part), temporal AA, tone mapping, and the kn5, DDS and glTF readers ported to Rust. Plus a fallback for GPUs with no RT ("make it for everyone", his 12-13).
+- **Lean:** the Blender assets go ahead now, because glTF, PBR maps and bakes work in any engine, so no work is lost whichever way this goes. The engine is decided by two things: the 01:18 side-by-side falsifier, and a spike measured in days. A native window, wgpu ray queries on his 5070 Ti (driver 621.24, Vulkan), and the first kit piece drawn with RT shadows and reflections at his refresh rate.
+- **The spike's falsifiers:** ray queries aren't offered on his adapter; the frame misses 144 Hz with RT on; or the native window and the hub's UI can't sit together without flicker.
+- His call: whether to run the spike, and when (after L392 at the earliest).
+
 ## What exists (checked 01:1x L unless marked)
 - **Blender 5.3.1 on L**, Steam build 2026-12-08. It runs headless: `blender.exe -b --factory-startup --version` printed it.
 - **The hub's world.** All of it is made in code. Checked by survey, builder origin/main b7b8409. L's working tree is behind, at 4da9526.
