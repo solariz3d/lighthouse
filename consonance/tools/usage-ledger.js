@@ -6,8 +6,9 @@
 // figure moved on that seat's turns, beside its tokens by class.
 //
 // THE RULE AND ITS LIMIT. The 7-day figure is one number for the account, in whole percent, reported with each turn. Walking the
-// turn rows in time order, a row whose figure is above the one before it (whichever seat wrote that) carries the difference: "the
-// seat whose turn reported the move". A drop, or a new reset time, is a new window and counts as no movement. So: with two seats
+// turn rows in time order, a row whose figure is above the highest seen so far under the same reset time (whichever seat wrote
+// that) carries the difference: "the seat whose turn reported the move". A lower figure is a stale report and a new reset time is
+// a new window; neither counts as movement (L395: the high-water mark, in report()). So: with two seats
 // working at once a step lands on whichever reports it first, and a step is a whole percent at least; read it as a tally over
 // hours, never as one turn's cost. It is a measurement of what the figure did, not of what a turn cost.
 'use strict';
@@ -78,6 +79,26 @@ function countCalls(lines, opts = {}) {
   return { calls: calls.size, waits, mixed };
 }
 
+// L395 (O): a transcript's lines, read in chunks. A transcript over 512 MB is longer than V8's longest string, so reading it
+// whole threw ERR_STRING_TOO_LONG. Lines are cut on the newline byte, so a chunk edge inside a multi-byte character is safe.
+// Yields exactly what text.split('\n') would: an empty file is one empty line, and a last line without a newline still counts.
+function* linesOf(file, chunkBytes = 1 << 20) {
+  const fd = fs.openSync(file, 'r');
+  try {
+    const buf = Buffer.alloc(chunkBytes);
+    let rest = Buffer.alloc(0);
+    for (;;) {
+      const n = fs.readSync(fd, buf, 0, chunkBytes, null);
+      if (n === 0) break;
+      const chunk = rest.length ? Buffer.concat([rest, buf.subarray(0, n)]) : buf.subarray(0, n);
+      let start = 0, nl;
+      while ((nl = chunk.indexOf(10, start)) >= 0) { yield chunk.toString('utf8', start, nl); start = nl + 1; }
+      rest = Buffer.from(chunk.subarray(start));   // a copy: buf is filled again on the next read
+    }
+    yield rest.toString('utf8');
+  } finally { fs.closeSync(fd); }
+}
+
 // { seat: { calls, waits } } for the seats whose transcript is found: a file whose name starts with the seat id, in any folder under root.
 function callsBySeat(root, seats, opts = {}) {
   const out = {};
@@ -90,7 +111,7 @@ function callsBySeat(root, seats, opts = {}) {
       for (const n of names) {
         if (!n.startsWith(seat) || !n.endsWith('.jsonl')) continue;
         found = true;
-        const c = countCalls(fs.readFileSync(path.join(d, n), 'utf8').split('\n'), opts);
+        const c = countCalls(linesOf(path.join(d, n)), opts);
         calls += c.calls; waits += c.waits; mixed += c.mixed;
       }
     }
@@ -109,7 +130,13 @@ function report(rows, opts = {}) {
     if (!seats.has(k)) seats.set(k, { seat: k, turns: 0, moved: 0, in: 0, out: 0, cache_create: 0, cache_read: 0, calls: null, waits: null, mixed: null, wakes: 0, wake_tokens_cold: 0, models: new Set() });
     return seats.get(k);
   };
-  let prev = null, firstPct = null, lastPct = null, withoutPct = 0;
+  // L395 (O): the HIGH-WATER MARK per window. Within one reset time the figure only rises, so a lower one is a seat reporting
+  // what it last saw (stale), not a drop. Measuring each step against the row before let the stale sawtooth (22 23 22 23)
+  // count every climb back: on 12-21 06:15-09:21Z the column summed to +42 against a real +6. A step now counts only above the
+  // highest figure seen in that window, so the column sums to (highest - first) per window. A stale row of an older window
+  // keeps its own mark and neither moves nor restarts the current one.
+  const high = new Map();   // seven_day_resets -> highest figure seen under it
+  let firstPct = null, lastPct = null, withoutPct = 0;
   for (const r of kept) {
     const s = get(r.seat);
     if (r.kind === 'wake') { s.wakes += 1; if (r.cache_expired === true && typeof r.context_tokens === 'number') s.wake_tokens_cold += r.context_tokens; continue; }
@@ -120,8 +147,9 @@ function report(rows, opts = {}) {
     if (typeof r.seven_day_pct !== 'number') { withoutPct += 1; continue; }
     if (firstPct === null) firstPct = r.seven_day_pct;
     lastPct = r.seven_day_pct;
-    if (prev && prev.resets === r.seven_day_resets && r.seven_day_pct > prev.pct) s.moved += r.seven_day_pct - prev.pct;
-    prev = { pct: r.seven_day_pct, resets: r.seven_day_resets };
+    const h = high.get(r.seven_day_resets);
+    if (h === undefined) high.set(r.seven_day_resets, r.seven_day_pct);
+    else if (r.seven_day_pct > h) { s.moved += r.seven_day_pct - h; high.set(r.seven_day_resets, r.seven_day_pct); }
   }
   for (const s of seats.values()) { const c = opts.calls && opts.calls[s.seat]; if (c) { s.calls = c.calls; s.waits = c.waits; s.mixed = c.mixed || 0; } }
   const list = [...seats.values()].map((s) => ({ ...s, models: [...s.models] })).sort((a, b) => b.moved - a.moved || b.out - a.out || (a.seat < b.seat ? -1 : 1));
@@ -233,7 +261,7 @@ function main(argv) {
   const file = opt.file || path.join(dataDir(), 'usage-ledger.jsonl');
   if (opt.until && !Number.isFinite(Date.parse(opt.until))) { console.error('--until is not a date: ' + opt.until); return 2; }
   if (opt.rereads) {
-    for (const f of opt.rereads) for (const r of rereadsAfterCuts(fs.readFileSync(f, 'utf8').split('\n'))) console.log(path.basename(f) + ' cut ' + r.at + ': ' + r.reread.length + ' re-read of ' + r.before + ' read before; first lap ' + r.firstLap + ', ' + r.calls + ' calls');
+    for (const f of opt.rereads) for (const r of rereadsAfterCuts(linesOf(f))) console.log(path.basename(f) + ' cut ' + r.at + ': ' + r.reread.length + ' re-read of ' + r.before + ' read before; first lap ' + r.firstLap + ', ' + r.calls + ' calls');
     return 0;
   }
   const rows = readRows(file);
@@ -245,4 +273,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = { report, readRows, render, isWaitCommand, hasWaitStatement, countCalls, callsBySeat, rereadsAfterCuts };
+module.exports = { report, readRows, render, isWaitCommand, hasWaitStatement, countCalls, callsBySeat, rereadsAfterCuts, linesOf };

@@ -765,6 +765,9 @@ const CALL_LIB_RE = /^(?:call_librarian ([A-Z][A-Z0-9]*) -> LIB|landing-ring ([A
 // D746 (gap 8): the end ring has gone to Harmonia since L383, and its row now says so (main.rs `counted_ring_row`:
 // `landing-ring <L> -> Harmonia [<receipt>]`). The old `call_librarian <L> -> LIB` shape still reads, for board history.
 const callLibLetter = (m) => m[1] || m[2];
+// L395 (O): the graph route. A pane hands back by `hand_on`, and the app logs the accepted one as a chair row (graph.rs:
+// `hand_on {letter}: lap {lap} {from}→{to} accepted; ...`). Group 1 is the letter. REFUSED and RETURNED rows do not match.
+const HAND_ON_RE = /^hand_on ([A-Z][A-Z0-9]*): lap \S+ [^;]*→[^;]* accepted;/;   // a fan-out's `to` is a list: `tips→briefs, mapform, carry`
 // D628: the hand-back pointer inside a call_librarian audit row (the row clips the ring's text, and a pointer comes first by the rule).
 const HANDBACK_PTR_RE = /exo_memory\/handback\/[A-Za-z0-9._\-\/]+?\.md\b/;
 
@@ -1251,6 +1254,13 @@ function collation(opts = {}) {
         const p = HANDBACK_PTR_RE.exec(String(e.text || ''));
         if (p && e.ts >= ((pointers.get(L) || {}).at || 0)) pointers.set(L, { path: p[0], at: e.ts });
       }
+      continue;
+    }
+    // L395 (O): the graph route's accepted hand_on, read before the chair's traffic is skipped, as the row above is.
+    const h = HAND_ON_RE.exec(String(e.text || ''));
+    if (h) {
+      const L = toLetter(h[1], letters);
+      if (L && e.ts > (posted.get(L) || 0)) posted.set(L, e.ts);
       continue;
     }
     if (String(e.pane) === 'chair') continue;   // the chair's own traffic is not a hand-back

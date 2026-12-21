@@ -66,6 +66,27 @@ test('R2 a figure that is HIGHER under a new reset time is a new window, not mov
   assert.strictEqual(reader.report(rows, {}).seats[0].moved, 0);
 });
 
+// L395 (O): seats report the figure they last saw, so a stale seat interleaves a lower one (the live shape: 22 23 22 23 24 23 24).
+const T = (min, seat, pct, resets = 100) => ({ v: 1, kind: 'turn', t: new Date(Date.UTC(2026, 11, 21, 7, min)).toISOString(), seat, seven_day_pct: pct, seven_day_resets: resets, in: 0, out: 0, cache_create: 0, cache_read: 0 });
+
+test('L395 the moved column sums to the window\'s real move when a stale seat interleaves a lower figure', () => {
+  const rows = [T(0, 'aaaaaaaa', 22), T(1, 'bbbbbbbb', 23), T(2, 'cccccccc', 22), T(3, 'bbbbbbbb', 23), T(4, 'aaaaaaaa', 24), T(5, 'cccccccc', 23), T(6, 'bbbbbbbb', 24)];
+  const sum = reader.report(rows, {}).seats.reduce((a, s) => a + s.moved, 0);
+  assert.strictEqual(sum, 2, 'the figure went 22 -> 24');
+});
+
+test('L395 a step is carried by the seat that first reports the new high, never by a stale seat catching up', () => {
+  const rows = [T(0, 'aaaaaaaa', 22), T(1, 'bbbbbbbb', 23), T(2, 'cccccccc', 22), T(3, 'cccccccc', 23)];
+  const by = Object.fromEntries(reader.report(rows, {}).seats.map((s) => [s.seat, s.moved]));
+  assert.deepStrictEqual(by, { aaaaaaaa: 0, bbbbbbbb: 1, cccccccc: 0 });
+});
+
+test('L395 a stale row from the old window after a reset neither moves nor restarts the new window', () => {
+  const rows = [T(0, 'aaaaaaaa', 90, 100), T(1, 'aaaaaaaa', 1, 200), T(2, 'bbbbbbbb', 90, 100), T(3, 'aaaaaaaa', 2, 200)];
+  const sum = reader.report(rows, {}).seats.reduce((a, s) => a + s.moved, 0);
+  assert.strictEqual(sum, 1, 'only the new window moved, 1 -> 2');
+});
+
 test('the reader says so when rows carry no 7-day figure', () => {
   const rows = [{ v: 1, kind: 'turn', t: '2026-11-21T07:00:00.000Z', seat: 'aaaaaaaa', seven_day_pct: null, in: 1, out: 1, cache_create: 0, cache_read: 0 }];
   const out = reader.report(rows, {});
@@ -256,6 +277,39 @@ test('A2 a transcript is found by its seat id at the start of its file name, in 
   const got = reader.callsBySeat(dir, ['aaaaaaaa', 'cccccccc'], {});
   assert.deepStrictEqual(got, { aaaaaaaa: { calls: 1, waits: 1, mixed: 0 } });
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+// L395 (O): a transcript over 512 MB is longer than V8's longest string, so reading it whole throws ERR_STRING_TOO_LONG.
+// The stub stands at the file-system boundary: readFileSync throws what V8 throws for such a file; a streamed read never asks it.
+test('L395 --transcripts counts a transcript too long to read as one string (streamed, not read whole)', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ul-'));
+  const proj = path.join(dir, 'proj-one'); fs.mkdirSync(proj);
+  fs.writeFileSync(path.join(proj, 'aaaaaaaa-1111-2222-3333-444444444444.jsonl'),
+    [asst('x', '2026-11-21T11:00:00Z', [sh('Bash', 'sleep 3')]), asst('y', '2026-11-21T11:01:00Z', [sh('Bash', 'ls')])].join('\n') + '\n');
+  const real = fs.readFileSync;
+  fs.readFileSync = function (p, ...rest) {
+    if (String(p).endsWith('.jsonl')) { const e = new Error('Cannot create a string longer than 0x1fffffe8 characters'); e.code = 'ERR_STRING_TOO_LONG'; throw e; }
+    return real.call(this, p, ...rest);
+  };
+  let got;
+  try { got = reader.callsBySeat(dir, ['aaaaaaaa'], {}); } finally { fs.readFileSync = real; fs.rmSync(dir, { recursive: true, force: true }); }
+  assert.deepStrictEqual(got, { aaaaaaaa: { calls: 2, waits: 1, mixed: 0 } });
+});
+
+test('L395 the line reader gives the same lines as a whole-file split, across chunk edges that cut a line and a multi-byte character', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ul-'));
+  const f = path.join(dir, 't.jsonl');
+  const text = '{"a":"é—x"}\n\n{"b":"日本語"}\r\n{"c":1}';   // no newline at the end: the last line still counts
+  fs.writeFileSync(f, text);
+  try {
+    for (const size of [1, 2, 3, 5, 64]) assert.deepStrictEqual([...reader.linesOf(f, size)], text.split('\n'), 'chunk ' + size);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('L395 the line reader reads an empty file as one empty line, as a whole-file split does', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ul-'));
+  const f = path.join(dir, 'e.jsonl'); fs.writeFileSync(f, '');
+  try { assert.deepStrictEqual([...reader.linesOf(f)], ''.split('\n')); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('A2 a call that waits AND does other work is counted apart as mixed, never as a wait', () => {
