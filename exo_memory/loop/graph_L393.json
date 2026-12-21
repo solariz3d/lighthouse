@@ -1,0 +1,121 @@
+{
+  "lap": "L393",
+  "base": {
+    "C:/Users/zackn/Downloads/t180-track-builder": "b7b840924b9f7909c135e9616292243ca826befe",
+    "C:/Consonance/lighthouse": "def871239ca8488ddd0fc33c809b24273aa2879e"
+  },
+  "nodes": [
+    {
+      "id": "frame",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_l393_frame_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-frame-B_2026-12-21.md",
+      "allow": [],
+      "tests": []
+    },
+    {
+      "id": "tools",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l393_tools_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-tools-C_2026-12-21.md",
+      "allow": [],
+      "tests": []
+    },
+    {
+      "id": "testpiece",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_l393_testpiece_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-testpiece-A_2026-12-21.md",
+      "allow": [
+        "blender/testpiece/**",
+        "test/blender_testpiece_geometry.test.js",
+        "test/fixtures/blender_testpiece/**"
+      ],
+      "tests": [
+        "test/blender_testpiece_geometry.test.js"
+      ]
+    },
+    {
+      "id": "readfirst",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l393_readfirst_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-readfirst-P_2026-12-21.md",
+      "allow": [
+        "consonance/src-tauri/brief/BUILDING.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "blockout",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l393_blockout_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-blockout-C_2026-12-21.md",
+      "allow": [
+        "blender/hub/**"
+      ],
+      "tests": []
+    },
+    {
+      "id": "stills",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_l393_stills_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-stills-B_2026-12-21.md",
+      "allow": [
+        "blender/stills/**"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "tools",
+      "to": "blockout",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "verdict"
+      ]
+    },
+    {
+      "from": "frame",
+      "to": "blockout",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "verdict"
+      ]
+    },
+    {
+      "from": "frame",
+      "to": "stills",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "verdict"
+      ]
+    },
+    {
+      "from": "blockout",
+      "to": "stills",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "map",
+        "scope",
+        "verdict"
+      ]
+    }
+  ],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "verdict"
+  ]
+}
