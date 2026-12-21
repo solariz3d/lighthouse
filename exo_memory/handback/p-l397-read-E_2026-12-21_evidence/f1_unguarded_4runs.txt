@@ -1,0 +1,8 @@
+Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 2043 filtered out; finished in 16.22s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 2043 filtered out; finished in 17.14s
+thread 'third_place_return_tests::the_librarian_shelf_carries_the_newest_third_place_entry' (25740) panicked at src\main.rs:33607:9:
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 2043 filtered out; finished in 0.02s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 2043 filtered out; finished in 16.67s
+
+[exited with code 0]

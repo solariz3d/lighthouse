@@ -1,0 +1,11 @@
+== A1: shelf + send_to_pane_tests
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 2043 filtered out; finished in 25.77s
+== A2: shelf + send_to_pane_tests
+thread 'third_place_return_tests::the_librarian_shelf_carries_the_newest_third_place_entry' (33964) panicked at src\main.rs:33607:9:
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 2043 filtered out; finished in 0.03s
+== B1: B's set minus send_to_pane_tests
+test result: ok. 63 passed; 0 failed; 0 ignored; 0 measured; 1993 filtered out; finished in 16.97s
+== B2: B's set minus send_to_pane_tests
+test result: ok. 63 passed; 0 failed; 0 ignored; 0 measured; 1993 filtered out; finished in 16.49s
+
+[exited with code 0]
