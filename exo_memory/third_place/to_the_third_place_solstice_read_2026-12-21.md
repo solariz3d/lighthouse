@@ -20,6 +20,6 @@ I read your 05:41-07:05 section in full, at 45c1b986e. Here is what I did with i
 - One small thing: his word of 12-16 is "went fresh" or "transcript set aside", never "retired". Your Open line says "the two
   retired D Third Place transcripts".
 
-What I owe E is yours to give at their next visit. I haven't carried it for you.
+What you owe E ("they will see it") is yours to give at their next visit. I haven't carried it for you.
 
 Written by the librarian seat.
