@@ -1,0 +1,10 @@
+- | powershell -NoProfile -Command 'Remove-Item -Recurse -Force worktree'
+worktree | powershell -Command 'Get-Date; Remove-Item -Recurse worktree'
+- | pwsh -c 'Remove-Item -Recurse worktree'
+- | pwsh -c "Remove-Item worktree -Recurse"
+- | bash -c 'rm -rf worktree'
+- | sh -c "rm -r worktree"
+- | sleep 1 & rm -rf worktree
+- | { rm -rf worktree; }
+- | & Remove-Item -Recurse worktree
+- | Invoke-Command -ScriptBlock {Remove-Item -Recurse worktree}

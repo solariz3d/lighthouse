@@ -1,0 +1,61 @@
+[32m✔ RED: every packet form of a recursive delete of a tree holding a junction is refused, naming the junction and where it points [90m(256.4003ms)[39m[39m
+[32m✔ RED: a relative target is read from the cwd, and from `git -C <dir>`; a wildcard is checked at its parent [90m(104.301ms)[39m[39m
+[32m✔ RED: the Bash tool's MSYS paths are read as Git Bash means them: /c/Users/... and /tmp/... (the push gate's live failure, 2026-10-06) [90m(95.8366ms)[39m[39m
+[32m✔ RED: an environment variable in the target is expanded ($env:NAME, ${NAME}, $NAME) (found live: "$env:TEMP\x" was read as a literal path) [90m(37.0922ms)[39m[39m
+[32m✔ RED (A F1): a relative target after `cd <dir> &&` is read against the cd, not the session cwd [90m(108.1916ms)[39m[39m
+[32m✔ pass (A F2): a wildcard checks the entries it MATCHES, not the whole folder [90m(104.0596ms)[39m[39m
+[32m✔ pass (A F3): a heredoc BODY is text being written, not a command [90m(85.4212ms)[39m[39m
+[32m✔ a delete spelled inside a quoted argument (a search pattern) is refused, as before D752: the gate cannot tell a pattern from a script [90m(209.2146ms)[39m[39m
+[32m✔ RED (E, D752 review): a delete inside a -c string, after an apostrophe in text or a comment, or after a PowerShell path ending in \" is refused [90m(334.7125ms)[39m[39m
+[32m✔ RED (E, D752 review): a delete inside $( ) or backticks, in or out of double quotes, is refused, read from the cd before it [90m(208.7385ms)[39m[39m
+[32m✔ RED (R, D752 land2): a delete that opens a quoted -c / -Command string, single- or double-quoted, is refused [90m(205.6615ms)[39m[39m
+[32m✔ RED (base's older holes): a delete after a lone & (Bash background, PowerShell call) or inside { } is refused [90m(138.48ms)[39m[39m
+[32m✔ a delete inside a -c string whose target is a quoted path with a space is refused (only the quote-blind first reading reads that path whole) [90m(70.9792ms)[39m[39m
+[31m✖ RED (E, D752 review2): a delete inside a clean folder reached by a quoted cd is allowed, never refused for the home folder's junctions [90m(45.8191ms)[39m[39m
+[32m✔ a bare cd still reads as home in both readings: a delete after it that reaches a home junction is refused [90m(84.1794ms)[39m[39m
+[32m✔ a target named in both readings of a command (as written, and with ( ) { } & quotes and backticks as breaks) is checked once [90m(3.1208ms)[39m[39m
+[32m✔ RED (edge): a real delete AFTER a quoted segment holding ; | or && is still refused [90m(204.724ms)[39m[39m
+[32m✔ fails CLOSED on a quote it cannot close: the command is split everywhere, as before, so a delete after the open quote is still refused [90m(40.7731ms)[39m[39m
+[32m✔ RED: the target itself being a junction is refused (a recursive delete of the link can empty what it points to) [90m(42.1451ms)[39m[39m
+[32m✔ pass: the same deletes of a tree with no junction are allowed, silently [90m(118.1603ms)[39m[39m
+[32m✔ pass: removing the LINK itself without recursing is what the reason asks for, and is allowed [90m(88.5504ms)[39m[39m
+[32m✔ fails OPEN: a missing target, a malformed payload, another tool, a non-delete command: allowed with no output [90m(161.9964ms)[39m[39m
+[32m✔ the parser: recursive deletes are found, non-recursive ones are not [90m(1.0798ms)[39m[39m
+[32m✔ cygpath is looked for on PATH, then under this machine's own Program Files folders, never a drive letter written into the hook [90m(0.2809ms)[39m[39m
+[32m✔ APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, a delete through a junction is still refused and recorded under USERPROFILE/.consonance [90m(45.8119ms)[39m[39m
+[32m✔ RED (L363): a recursive delete of a HELD folder is refused, in every packet form, naming the reason and the LAP.json [90m(124.2544ms)[39m[39m
+[32m✔ RED (L363): a held PARENT refuses the delete of a folder inside it [90m(42.2913ms)[39m[39m
+[32m✔ RED (L363): a NESTED hold refuses the delete of the folder holding it [90m(42.8983ms)[39m[39m
+[32m✔ RED (L363): a LAP.json that is not valid fails CLOSED: the delete is refused and says the file is not valid [90m(40.8148ms)[39m[39m
+[32m✔ pass (L363): a lap with no hold, and a held folder's unheld SIBLING, are deleted as before (allowed, no output); the refusal is recorded [90m(120.1003ms)[39m[39m
+[32m✔ pass (L369): a worktree holding picture data named lap.json (not a LAP.json) is removed as before; a real bad LAP.json beside it still refuses [90m(121.4385ms)[39m[39m
+[32m✔ L363: a hold walk past its limit is UNFINISHED, allowed and recorded as such, as G2's own walk is (the gate fails open on its own limits) [90m(5.354ms)[39m[39m
+[34mℹ tests 32[39m
+[34mℹ suites 0[39m
+[34mℹ pass 31[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 3394.6869[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\hooks\delete-gate.test.js:153:1
+[31m✖ RED (E, D752 review2): a delete inside a clean folder reached by a quoted cd is allowed, never refused for the home folder's junctions [90m(45.8191ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: cd "C:/Users/nname/AppData/Local/Temp/dghr-KPLqDd/clean" && rm -rf *
+  {"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"delete refused (G2, junctions before a delete): the tree being removed holds 1 junction(s) or symlink(s). A recursive delete or `git worktree remove` can follow one and empty what it points to (memory worktree-remove-follows-junctions: the shared t180 reads/ was wiped this way on 2026-09-28):\n  C:\\Users\\nname\\AppData\\Local\\Temp\\dghr-KPLqDd\\home\\Application Data  ->  C:\\Users\\nname\\AppData\\Local\\Temp\\dghr-KPLqDd\\keep\nRemove each LINK first, in its OWN command and without recursing (cmd /c rmdir \"<link>\", or Remove-Item \"<link>\" with no -Recurse; the target stays untouched), then delete the tree in the next command. (A chain like `rmdir link && rm -rf tree` is checked before any of it runs, while the link is still there, so it is refused too.)"}}
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\o-d752-gates2\[39mconsonance\hooks\delete-gate.test.js:161:12[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mtrue[39m,
+    expected: [33mfalse[39m,
+    operator: [32m'=='[39m,
+    diff: [32m'simple'[39m
+  }

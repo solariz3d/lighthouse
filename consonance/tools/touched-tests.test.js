@@ -313,6 +313,33 @@ test('a changed file main.rs names outside a test module is said to be not narro
   assert.match(r.out, /^not narrowed\s+docs\/top\.md\s.*main\.rs:2\b/m, r.out);
 });
 
+// D752 gates2 (E's review): main.rs's own tests read main.rs as text (include_str!("main.rs"), then src.find of a signature), so an edit inside one test
+// module can change what another module's test reads. Lines 24-29 add such a module to MAIN.
+const SELF_LINES = [...MAIN_LINES, '#[cfg(test)]', 'mod self_tests {', '    const SRC: &str = include_str!("main.rs");', '    #[test]', '    fn finds() { assert!(SRC.find("fn helper(").is_some()); }', '}'];
+const SELF = { ...MAIN, 'consonance/src-tauri/src/main.rs': SELF_LINES.join('\n') + '\n' };
+const selfWith = (edit) => { const l = [...SELF_LINES]; edit(l); return { 'consonance/src-tauri/src/main.rs': l.join('\n') + '\n' }; };
+
+test('RED (E, D752 review): a main.rs change inside a test module is not narrowed when a test reads main.rs as text, naming the line that reads it', () => {
+  const { root, base } = repo(selfWith((l) => { l[14] = '        assert_eq!(super::helper().len(), 12);'; }), SELF);
+  const r = run(root, ['--base', base, '--list']);
+  assert.strictEqual(r.code, 0, r.out + r.err);
+  assert.match(r.out, /^not narrowed\s+consonance\/src-tauri\/src\/main\.rs\s.*main\.rs:26\b/m, r.out);
+});
+
+test('RED (edge): a test that reads main.rs by its path ("src/main.rs") also keeps a main.rs test-module change from being narrowed', () => {
+  const lines = [...MAIN_LINES, '#[cfg(test)]', 'mod path_tests {', '    #[test]', '    fn reads() { let _ = std::fs::read_to_string("src/main.rs"); }', '}'];
+  const { root, base } = repo((() => { const l = [...lines]; l[14] = '        assert_eq!(super::helper().len(), 12);'; return { 'consonance/src-tauri/src/main.rs': l.join('\n') + '\n' }; })(), { ...MAIN, 'consonance/src-tauri/src/main.rs': lines.join('\n') + '\n' });
+  const r = run(root, ['--base', base, '--list']);
+  assert.match(r.out, /^not narrowed\s+consonance\/src-tauri\/src\/main\.rs\s.*main\.rs:27\b/m, r.out);
+});
+
+test('a main.rs that no test reads as text stays narrowed: a test-module change gives no not-narrowed line', () => {
+  const { root, base } = repo(mainWith((l) => { l[14] = '        assert_eq!(super::helper().len(), 12);'; }), MAIN);
+  const r = run(root, ['--base', base, '--list']);
+  assert.doesNotMatch(r.out, /^not narrowed\s+consonance\/src-tauri\/src\/main\.rs/m, r.out);
+  assert.match(cargoLine(r.out), / -- other_tests::$/, r.out);
+});
+
 test('a Rust-only change is not "checked nothing": the cargo filter is its check', () => {
   const { root, base } = repo({ 'consonance/src-tauri/src/lonely.rs': '// changed\n' });
   const r = run(root, ['--base', base, '--list']);

@@ -1,0 +1,16 @@
+$ node subset.cjs <base a8fbc91b tree> <O tree with mutant F6: both readings take - as cd ->
+MISSING on head: "pwsh -c 'cd - ; rm -rf wt' | echo \"a;b\" && cd \"s p\" && rm -rf wt; echo \"a;b\" && cd - ; rm -rf wt" [ [32m'rm -r | wt | C:\\Users\\nname'[39m ]
+MISSING on head: "echo \"a;b\" && pushd -Path sub; rm -rf wt && cd - ; rm -rf wt && echo \"a;b\" && cd - ; rm -rf wt" [ [32m'rm -r | wt | C:\\Users\\nname'[39m ]
+MISSING on head: "echo \"a;b\" && Set-Location 'q r'; rm -rf wt | cd - ; rm -rf wt # don't | `Set-Location 'q r'; rm -rf wt`" [
+  [32m'rm -r | wt | C:\\Users\\nname'[39m,
+  [32m'rm -r | # | C:\\Users\\nname'[39m,
+  [32m'rm -r | don | C:\\Users\\nname'[39m,
+  [32m'rm -r | t | C:\\Users\\nname'[39m,
+  [32m'rm -r | wt` | C:\\Users\\nname'[39m
+]
+MISSING on head: "echo \"a;b\" && cd - ; rm -rf wt || cd sub && rm -rf wt" [
+  [32m'rm -r | wt | C:\\Users\\nname'[39m,
+  [32m'rm -r | wt | C:\\Users\\nname\\sub'[39m
+]
+MISSING on head: "echo \"a;b\" && cd - ; rm -rf wt && (Set-Location 'q r'; rm -rf wt) && (pushd -Path sub; rm -rf wt)" [ [32m'rm -r | wt | C:\\Users\\nname'[39m, [32m'rm -r | wt) | C:\\Users\\nname'[39m ]
+commands 20000 · base targets missing on head in 1301 · head finds more in 12127

@@ -1,0 +1,159 @@
+$ node consonance/tools/touched-tests.js --base b070cd9ee --head 74499bf37 --list   (D751 real diff)
+touched-tests: b070cd9ee..74499bf37 in C:\consonance-scratch\o-d752-gates2
+changed  M  consonance/src-tauri/brief/BUILDING.md
+changed  M  consonance/src-tauri/brief/COMMITTEE.md
+changed  M  consonance/src-tauri/brief/core/harmonia.md
+changed  M  consonance/src-tauri/src/MAP.md
+changed  M  consonance/src-tauri/src/graph.rs
+changed  M  consonance/src-tauri/src/graph_gates.rs
+changed  M  consonance/tools/js-suite.js
+changed  M  consonance/tools/js-suite.test.js
+changed  A  consonance/tools/touched-tests.js
+changed  A  consonance/tools/touched-tests.test.js
+changed  A  exo_memory/handback/p-d751-briefs-B_2026-12-20.md
+changed  A  exo_memory/handback/p-d751-form-C_2026-12-20.md
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20.md
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/d750-list-final.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/d750-list.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/filter-combined.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/filter-each.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/full-commit-gate.test.js.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/full-gen-consumer.build.test.js.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/green1-js-suite.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/green3-touched.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/green5-touched.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/holdrun-times.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/holdrun.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/mutants.js  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/mutants.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/node-test.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/realrun-end.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/realrun-start.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/realrun.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/red-js-suite.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/red-touched.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/red2-touched.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-review-E_2026-12-20.md
+changed  A  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/base.failed.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/d749-B-list.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/d750-list.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/e2.failed.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/e3.failed.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/mutate.js  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/run.sh  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/summary.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/try1-summary.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20.md
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/common.sh  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair.out  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair.sh  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair/cargo-test.rc  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair/cargo-test.results.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair/failed.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair/js-suite.log  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair/js-suite.rc  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial.out  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial.sh  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial/cargo-test.rc  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial/cargo-test.results.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial/failed.txt  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial/js-suite.log  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial/js-suite.rc  (a record under a skipped directory: selects nothing)
+changed  A  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/warm.sh  (a record under a skipped directory: selects nothing)
+changed  M  exo_memory/librarian/2026-12-18.md
+changed  A  exo_memory/loop/graph_D751.json
+changed  A  exo_memory/loop/packet_d751_2026-12-20.md
+changed  M  exo_memory/map/A.md
+changed  M  exo_memory/map/B.md
+changed  M  exo_memory/map/C.md
+changed  M  exo_memory/map/E.md
+changed  M  exo_memory/map/O.md
+changed  M  exo_memory/pinned/main.md
+run  consonance/hooks/claim-check.test.js  <- names exo_memory/map/C.md
+run  consonance/hooks/sessionstart-body.test.js  <- names exo_memory/map/O.md
+run  consonance/hooks/sessionstart-pinned.test.js  <- names exo_memory/pinned/main.md
+run  consonance/hooks/sources-gate.test.js  <- names consonance/tools/js-suite.js
+run  consonance/tools/carrier-drift.test.js  <- names exo_memory/map/A.md
+run  consonance/tools/claim-check-adapter.test.js  <- names exo_memory/map/C.md
+run  consonance/tools/commit-gate.test.js  <- names consonance/tools/js-suite.js
+run  consonance/tools/consumer-relabel.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/core-names.test.js  <- names consonance/src-tauri/brief/core/harmonia.md
+run  consonance/tools/essay-provenance.test.js  <- names exo_memory/map/A.md
+run  consonance/tools/gen-consumer.build.test.js  <- names consonance/tools/js-suite.js
+run  consonance/tools/gen-consumer.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/heavy-run.test.js  <- names consonance/tools/js-suite.js
+run  consonance/tools/identity-diff.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/js-suite.test.js  changed
+run  consonance/tools/lap-row.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/leftovers.test.js  <- names consonance/tools/js-suite.js
+run  consonance/tools/librarian-route.test.js  <- names consonance/tools/js-suite.js
+run  consonance/tools/scratch.test.js  <- names consonance/tools/js-suite.js
+run  consonance/tools/shelf-reach-score.test.js  <- names exo_memory/map/A.md
+run  consonance/tools/text-census.test.js  <- names exo_memory/map/B.md
+run  consonance/tools/touched-tests.test.js  changed
+run  consonance/tools/usage-ledger.test.js  <- names exo_memory/map/A.md
+run  consonance/tools/vantage-disposition.test.js  <- names exo_memory/map/E.md
+run  consonance/tools/whats-live.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+unread  exo_memory/handback/p-d751-briefs-B_2026-12-20.md
+unread  exo_memory/handback/p-d751-form-C_2026-12-20.md
+unread  exo_memory/handback/p-d751-named-A_2026-12-20.md
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/d750-list-final.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/d750-list.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/filter-combined.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/filter-each.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/full-commit-gate.test.js.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/full-gen-consumer.build.test.js.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/green1-js-suite.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/green3-touched.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/green5-touched.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/holdrun-times.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/holdrun.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/mutants.js
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/mutants.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/node-test.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/realrun-end.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/realrun-start.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/realrun.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/red-js-suite.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/red-touched.txt
+unread  exo_memory/handback/p-d751-named-A_2026-12-20_evidence/red2-touched.txt
+unread  exo_memory/handback/p-d751-review-E_2026-12-20.md
+unread  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/base.failed.txt
+unread  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/d749-B-list.txt
+unread  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/d750-list.txt
+unread  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/e2.failed.txt
+unread  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/e3.failed.txt
+unread  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/mutate.js
+unread  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/run.sh
+unread  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/summary.txt
+unread  exo_memory/handback/p-d751-review-E_2026-12-20_evidence/try1-summary.txt
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20.md
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/common.sh
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair.out
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair.sh
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair/cargo-test.rc
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair/cargo-test.results.txt
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair/failed.txt
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair/js-suite.log
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair/js-suite.rc
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial.out
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial.sh
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial/cargo-test.rc
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial/cargo-test.results.txt
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial/failed.txt
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial/js-suite.log
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/serial/js-suite.rc
+unread  exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/warm.sh
+unread  exo_memory/librarian/2026-12-18.md
+unread  exo_memory/loop/graph_D751.json
+unread  exo_memory/loop/packet_d751_2026-12-20.md
+not narrowed  consonance/src-tauri/brief/BUILDING.md  (main.rs names it outside every test module, at main.rs:5136 main.rs:5137 main.rs:9862: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  consonance/src-tauri/brief/COMMITTEE.md  (main.rs names it outside every test module, at main.rs:3779 main.rs:5136 main.rs:5137: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  consonance/src-tauri/brief/core/harmonia.md  (main.rs names it outside every test module, at main.rs:4710: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  consonance/src-tauri/src/MAP.md  (main.rs names it outside every test module, at main.rs:3935 main.rs:3941: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  exo_memory/pinned/main.md  (main.rs names it outside every test module, at main.rs:4706: the tests of that code are not selected here; the full cargo test covers them)
+cargo  test --manifest-path C:\consonance-scratch\o-d752-gates2\consonance\src-tauri\Cargo.toml --bin consonance -- chair_tests:: committee_brief_tests:: cut_at_handback:: graph:: graph_gates:: graph_register:: harmonia_tests:: l294_slim_seats_tests:: l368_core_intake_tests:: l370_premise_wiring_tests:: l391_core_source_tests:: lap_holders:: managed_cwd_tests:: mcp:: repo_map_tests:: repo_root_tests:: shelf_handback_tests:: shell_budget_tests:: trailer::
+
+touched-tests: 69 files changed · 25 test files selected of 229 · 1 cargo command · 53 changed files read by no test
+  This is the named check before the full one, not the full check: a test that sweeps a directory without naming a file is not selected.
+exit 0

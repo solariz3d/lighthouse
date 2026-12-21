@@ -1,0 +1,3 @@
+$ node r-row.cjs <ff275775e hooks> <d752-gates2-O hooks, second fix>
+base=allow O=DENY | powershell -NoProfile -Command 'Remove-Item -Recurse -Force wt3'
+keep intact: [33mtrue[39m

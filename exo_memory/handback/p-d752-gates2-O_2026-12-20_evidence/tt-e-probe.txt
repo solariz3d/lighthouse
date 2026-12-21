@@ -1,0 +1,47 @@
+$ node consonance/tools/touched-tests.js --base fb5e663a7 --head 865d6388c --list   (E's probe commit: one comment line at main.rs:12022 inside intake_light_tests)
+touched-tests: fb5e663a7..865d6388c in C:\consonance-scratch\o-d752-gates2
+changed  M  consonance/src-tauri/src/main.rs
+run  consonance/hooks/dispatch-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/graph-write-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/jev-flags.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/log-trim.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/reply-slot.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/hooks/send-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/boundary-check.artifacts.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/chain-status.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/commit-gate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/corpus-age.synthetic.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/corpus-age.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/forget-rate.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/gen-consumer.build.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/gen-consumer.fixture-scope.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/gen-consumer.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/handoff-check.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-judge.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-module.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-room.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-shadow-runner.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/jev-shadow.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/lap-row.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/librarian-notes.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/portable-paths.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/raise-target.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/shelf-recursion.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/shelf-tier.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/targetless-pull.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/touched-tests.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/tools/whats-live.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/chain-indicator.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/gate-card-routing.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/third-place-wiring.test.js  <- names consonance/src-tauri/src/main.rs
+run  consonance/ui/wake-at-launch.test.js  <- names consonance/src-tauri/src/main.rs
+run  dev/place-conversations.test.js  <- names consonance/src-tauri/src/main.rs
+run  dev/tail-carry.test.js  <- names consonance/src-tauri/src/main.rs
+run  jev/test/jev-flags.test.js  <- names consonance/src-tauri/src/main.rs
+not narrowed  consonance/src-tauri/src/main.rs  (its tests read main.rs as text, at main.rs:1143 main.rs:1159 main.rs:1185 main.rs:2494 main.rs:5262 main.rs:6054 main.rs:6419 main.rs:6476 …: an edit in one test module can change what another module's test reads, so the module filters are not the whole check; the full cargo test covers them)
+cargo  test --manifest-path C:\consonance-scratch\o-d752-gates2\consonance\src-tauri\Cargo.toml --bin consonance -- cut_at_handback:: graph:: harvest_guard:: intake_light_tests:: mcp:: native_door:: premise:: seat_alias:: sync_launch:: trailer::
+cargo  test --manifest-path C:\consonance-scratch\o-d752-gates2\consonance\src-tauri\Cargo.toml --test arch_test
+
+touched-tests: 1 files changed · 37 test files selected of 229 · 2 cargo commands · 0 changed files read by no test
+  This is the named check before the full one, not the full check: a test that sweeps a directory without naming a file is not selected.
+exit 0

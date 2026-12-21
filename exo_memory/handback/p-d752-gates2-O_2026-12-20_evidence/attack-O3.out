@@ -1,0 +1,18 @@
+$ node attack.cjs <base> <O, third fix>
+          base=DENY  head=DENY  realDelete=false  bash: grep pattern (O's fix)  | "grep -n \"x; rm -rf worktree\" notes.md" [Bash]
+          base=DENY  head=DENY  realDelete=true  bash: real rm after quoted seg  | "grep -n \"a; b\" notes.md && rm -rf worktree" [Bash]
+          base=allow head=DENY  realDelete=true  bash: rm inside $( ; ) in dq  | "echo \"$(true; rm -rf worktree)\"" [Bash]
+          base=allow head=DENY  realDelete=true  bash: rm inside backticks in dq  | "echo \"`true; rm -rf worktree`\"" [Bash]
+          base=DENY  head=DENY  realDelete=true  bash: bash -c "x; rm"  | "bash -c \"cd .; rm -rf worktree\"" [Bash]
+          base=DENY  head=DENY  realDelete=true  bash: sh -c 'x && rm'  | "sh -c 'true && rm -rf worktree'" [Bash]
+          base=DENY  head=DENY  realDelete=true  bash: two apostrophes in # comments  | "echo start # don't\nrm -rf worktree\necho end # it's done" [Bash]
+          base=DENY  head=DENY  realDelete=true  bash: $'..\'..' ANSI-C strings  | "echo $'a\\'b'; rm -rf worktree; echo $'c\\'d'" [Bash]
+          base=DENY  head=DENY  realDelete=false  bash: unbalanced quote (fails closed)  | "echo \"open; rm -rf worktree" [Bash]
+          base=DENY  head=DENY  realDelete=true  bash: newline after quoted seg  | "echo \"a;b\"\nrm -rf worktree" [Bash]
+          base=DENY  head=DENY  realDelete=true  pwsh: real Remove-Item after quoted seg ;  | "Select-String -Pattern 'a; b' notes.md; Remove-Item -Recurse worktree" [PowerShell]
+          base=DENY  head=DENY  realDelete=true  pwsh: dq path ending in \ then ;  | "Get-ChildItem \"C:\\Temp\\\"; Remove-Item -Recurse worktree; Test-Path \"C:\\Users\\\"" [PowerShell]
+          base=DENY  head=DENY  realDelete=true  pwsh: same, one dq path ending in \  | "Test-Path \"C:\\Temp\\\"; Remove-Item -Recurse worktree" [PowerShell]
+          base=DENY  head=DENY  realDelete=true  pwsh: two apostrophes in # comments  | "Write-Output a # don't\nRemove-Item -Recurse worktree\nWrite-Output b # it's done" [PowerShell]
+          base=DENY  head=DENY  realDelete=true  pwsh: -Command "x; Remove-Item"  | "powershell -Command \"Get-Date; Remove-Item -Recurse worktree\"" [PowerShell]
+          base=DENY  head=DENY  realDelete=false  pwsh: Select-String pattern (O's fix)  | "Select-String -Pattern 'x; Remove-Item -Recurse worktree' notes.md" [PowerShell]
+precious intact: [33mtrue[39m

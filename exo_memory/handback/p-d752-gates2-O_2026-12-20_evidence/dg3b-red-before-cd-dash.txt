@@ -1,0 +1,28 @@
+[31m✖ RED (O, home property): a `cd -` hidden in a -c string or $( ) never reads as home, so a home junction is not named for a delete it does not reach [90m(49.0135ms)[39m[39m
+[34mℹ tests 1[39m
+[34mℹ suites 0[39m
+[34mℹ pass 0[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 126.336[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\hooks\delete-gate.test.js:164:1
+[31m✖ RED (O, home property): a `cd -` hidden in a -c string or $( ) never reads as home, so a home junction is not named for a delete it does not reach [90m(49.0135ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: pwsh -c 'cd - ; rm -rf wt'
+  {"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"delete refused (G2, junctions before a delete): the tree being removed holds 1 junction(s) or symlink(s). A recursive delete or `git worktree remove` can follow one and empty what it points to (memory worktree-remove-follows-junctions: the shared t180 reads/ was wiped this way on 2026-09-28):\n  C:\\Users\\nname\\AppData\\Local\\Temp\\dghr-LkOnHA\\home\\wt\\reads  ->  C:\\Users\\nname\\AppData\\Local\\Temp\\dghr-LkOnHA\\keep\nRemove each LINK first, in its OWN command and without recursing (cmd /c rmdir \"<link>\", or Remove-Item \"<link>\" with no -Recurse; the target stays untouched), then delete the tree in the next command. (A chain like `rmdir link && rm -rf tree` is checked before any of it runs, while the link is still there, so it is refused too.)"}}
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\o-d752-gates2\[39mconsonance\hooks\delete-gate.test.js:171:12[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.start (node:internal/test_runner/test:1015:17)[39m
+  [90m    at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [33mtrue[39m,
+    expected: [33mfalse[39m,
+    operator: [32m'=='[39m,
+    diff: [32m'simple'[39m
+  }

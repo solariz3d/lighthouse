@@ -1,0 +1,8 @@
+$ node home-prop.cjs <0da143512 tree> <base a8fbc91b tree>
+UNDER HOME: "`cd 'C:/clean' && rm -rf *` || echo \"$(pushd -Path sub; rm -rf .)\"" -> C:\fixture\home\*, C:\fixture\home\sub
+UNDER HOME: "(cd \"s p\" && rm -rf .) || cd 'C:/clean' && rm -rf . # don't" -> C:\fixture\home, C:\fixture\home\#, C:\fixture\home\don
+UNDER HOME: "pwsh -c 'cd 'C:/clean' && git -C sub worktree remove wt' | echo \"a;b\" && Set-Location -Path \"C:/x\"; Remove-Item -Recurse -Force 'wt'; echo \"a;b\" && Set-Location -Path \"C:/x\"; git -C sub worktree remove wt" -> C:\fixture\home\sub\wt, C:\fixture\home\undefined\undefined\sub\wt
+UNDER HOME: "git commit -m \"pushd -Path sub; rm -Recurse wt/*\" || cd \"s p\" && rm -rf * # don't" -> C:\fixture\home\*, C:\fixture\home\#, C:\fixture\home\don
+commands 20000 · excluded as sent home by the command 16 · under home and base finds the same: 31 · under home beyond base: 9785
+$ node home-prop.cjs <O tree, third fix> <base a8fbc91b tree>
+commands 20000 · excluded as sent home by the command 16 · under home and base finds the same: 32 · under home beyond base: 0

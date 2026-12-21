@@ -40,7 +40,10 @@
 //   - a changed main.rs adds `<name>::` for each test module whose line range holds a changed hunk (head-side lines).
 // What main.rs cannot be narrowed to is said, not dropped: a changed hunk outside every test module (production code,
 // whose tests may sit in any module) keeps the `whole crate` line with its lines, and a changed file that main.rs names
-// outside a test module gets a `not narrowed` line with main.rs's lines. A module is read as rustfmt lays it out: `mod`
+// outside a test module gets a `not narrowed` line with main.rs's lines. A main.rs whose tests read main.rs itself as
+// text (a string literal naming main.rs: include_str!("main.rs"), "src/main.rs") is not narrowed either, even when every
+// hunk sits in a test module: an edit in one module can change what another's test reads (D752 gates2, E's review). It
+// keeps the module filters and gets a `not narrowed` line with the lines that read it. A module is read as rustfmt lays it out: `mod`
 // in column 0, closed by the first `}` alone in column 0; a raw string that ends a block early leaves the rest of it
 // outside every module, which reads as the whole crate: more, never fewer. lib.rs, Cargo.toml and build.rs are not
 // narrowed: those are the whole crate, and the full cargo test covers them.
@@ -319,6 +322,10 @@ function main() {
   const mainLines = git(['ls-tree', '--name-only', opts.head, '--', MAIN_RS]).trim() ? git(['show', `${opts.head}:${MAIN_RS}`]).split('\n') : null;
   const mods = mainLines ? testModules(mainLines.join('\n')) : [];
   const modAt = (n) => mods.find((m) => m.start <= n && n <= m.end);
+  // main.rs's lines that name main.rs in a string literal: a test reading main.rs as text (include_str!("main.rs"), then a find of
+  // a signature), which an edit in any module can change. With any, a main.rs change is not narrowed to its modules.
+  const selfReads = mainLines ? mainLines.map((l, i) => (rustLiteral(MAIN_RS).test(l) ? i + 1 : 0)).filter(Boolean) : [];
+  const readsItself = [];   // [{ path, lines }]
   const WHOLE = '(its own tests are not narrowed here: the full cargo test covers them)';
   for (const c of changed) {
     if (isSkipped(c.path)) continue;
@@ -332,6 +339,7 @@ function main() {
         if (!m || hi > m.end) outside.push(lo);
       }
       if (outside.length) notNarrowed.push({ path: c.path, why: `(${outside.length} changed hunk${outside.length === 1 ? '' : 's'} outside every test module, at ${outside.slice(0, 8).map((n) => ':' + n).join(' ')}${outside.length > 8 ? ' …' : ''}: the tests of that code are not narrowed here; the full cargo test covers them)` });
+      else if (selfReads.length) readsItself.push({ path: c.path, lines: selfReads });
       else rustCovered.add(c.path);
     }
     else if (c.path.startsWith(CRATE + '/') && /(^|\/)(src\/main\.rs|src\/lib\.rs|Cargo\.toml|build\.rs)$/.test(c.path)) notNarrowed.push({ path: c.path, why: WHOLE });
@@ -360,6 +368,7 @@ function main() {
   for (const t of deletedTests) console.log(`deleted test  ${t}  (not run: it is gone at ${opts.head})`);
   for (const u of unread) console.log(`unread  ${u.path}`);
   for (const n of notNarrowed) console.log(`whole crate  ${n.path}  ${n.why}`);
+  for (const n of readsItself) console.log(`not narrowed  ${n.path}  (its tests read main.rs as text, at ${n.lines.slice(0, 8).map((l) => 'main.rs:' + l).join(' ')}${n.lines.length > 8 ? ' …' : ''}: an edit in one test module can change what another module's test reads, so the module filters are not the whole check; the full cargo test covers them)`);
   for (const n of namedOutside) console.log(`not narrowed  ${n.path}  (main.rs names it outside every test module, at ${n.lines.slice(0, 8).map((l) => 'main.rs:' + l).join(' ')}${n.lines.length > 8 ? ' …' : ''}: the tests of that code are not selected here; the full cargo test covers them)`);
   // Two commands at most: --bin consonance with its module filters, and every unfiltered target (a probe bin, an
   // integration test) in one invocation, since a filter applies to every target in a command.
