@@ -97,7 +97,7 @@ portable-paths: RED — 14 machine-specific path(s) not in the baseline
     const note = rangeNote('Your packet: C:\\Consonance\\lighthouse\\' + pk.replace(/\//g, '\\'), roomExists, read);
   DRIVE  BENIGN-TEST
     consonance/tools/haiku-reader.test.js:153
-    ['C:/x/consonance/private/a.md', 'consonance/x/../private/a', 'consonance%5cprivate%5ca', 'consonance/private./a', 'exo/private/third_place/
+    [not quoted: the fixture array at consonance/tools/haiku-reader.test.js:153, which names paths into the private folder]
   DRIVE  FATAL-SHIPPED-INSTRUCTION
     exo_memory/research/api_credit_lane_2026-12-21.md:17
     - Instrument: `C:\Users\zackn\AppData\Local\Temp\claude\0d67fc0e125090b2\0c0c0c0b-0000-4000-8000-00000000115b\scratchpad\seatcost.js` (strea
@@ -153,7 +153,7 @@ portable-paths: RED — 14 machine-specific path(s) not in the baseline
     const note = rangeNote('Your packet: C:\\Consonance\\lighthouse\\' + pk.replace(/\//g, '\\'), roomExists, read);
   DRIVE  BENIGN-TEST
     consonance/tools/haiku-reader.test.js:153
-    ['C:/x/consonance/private/a.md', 'consonance/x/../private/a', 'consonance%5cprivate%5ca', 'consonance/private./a', 'exo/private/third_place/
+    [not quoted: the fixture array at consonance/tools/haiku-reader.test.js:153, which names paths into the private folder]
   DRIVE  FATAL-SHIPPED-INSTRUCTION
     exo_memory/research/api_credit_lane_2026-12-21.md:17
     - Instrument: `C:\Users\zackn\AppData\Local\Temp\claude\0d67fc0e125090b2\0c0c0c0b-0000-4000-8000-00000000115b\scratchpad\seatcost.js` (strea
@@ -312,7 +312,7 @@ test at consonance\tools\portable-paths.test.js:504:1
       const note = rangeNote('Your packet: C:\\Consonance\\lighthouse\\' + pk.replace(/\//g, '\\'), roomExists, read);
     DRIVE  BENIGN-TEST
       consonance/tools/haiku-reader.test.js:153
-      ['C:/x/consonance/private/a.md', 'consonance/x/../private/a', 'consonance%5cprivate%5ca', 'consonance/private./a', 'exo/private/third_place/
+      [not quoted: the fixture array at consonance/tools/haiku-reader.test.js:153, which names paths into the private folder]
     DRIVE  FATAL-SHIPPED-INSTRUCTION
       exo_memory/research/api_credit_lane_2026-12-21.md:17
       - Instrument: `C:\Users\zackn\AppData\Local\Temp\claude\0d67fc0e125090b2\0c0c0c0b-0000-4000-8000-00000000115b\scratchpad\seatcost.js` (strea
@@ -389,7 +389,7 @@ test at consonance\tools\portable-paths.test.js:522:1
       const note = rangeNote('Your packet: C:\\Consonance\\lighthouse\\' + pk.replace(/\//g, '\\'), roomExists, read);
     DRIVE  BENIGN-TEST
       consonance/tools/haiku-reader.test.js:153
-      ['C:/x/consonance/private/a.md', 'consonance/x/../private/a', 'consonance%5cprivate%5ca', 'consonance/private./a', 'exo/private/third_place/
+      [not quoted: the fixture array at consonance/tools/haiku-reader.test.js:153, which names paths into the private folder]
     DRIVE  FATAL-SHIPPED-INSTRUCTION
       exo_memory/research/api_credit_lane_2026-12-21.md:17
       - Instrument: `C:\Users\zackn\AppData\Local\Temp\claude\0d67fc0e125090b2\0c0c0c0b-0000-4000-8000-00000000115b\scratchpad\seatcost.js` (strea

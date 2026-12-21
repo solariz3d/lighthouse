@@ -2,6 +2,6 @@
 counts {"BENIGN-TEST":532,"BENIGN-FIXTURE":14,"REVIEW":8,"DISGUISED":15,"BENIGN-MESSAGE":4,"FATAL-USER":7,"FATAL-DEFAULT":8,"FATAL-TEST-READ":2,"FATAL-SHIPPED-INSTRUCTION":6,"BENIGN-RECORD":38} -> {"BENIGN-TEST":537,"BENIGN-FIXTURE":14,"REVIEW":8,"DISGUISED":15,"BENIGN-MESSAGE":4,"FATAL-USER":7,"FATAL-DEFAULT":8,"FATAL-TEST-READ":2,"FATAL-SHIPPED-INSTRUCTION":6,"BENIGN-RECORD":38}
 + BENIGN-TEST consonance/src-tauri/src/main.rs const FILE: &str = "C:/room/exo_memory/research/zz_update.md";
 + BENIGN-TEST consonance/src-tauri/src/main.rs let (c, bad) = parse_config(r#"{"data_dir":"C:/d"}"#);
-+ BENIGN-TEST consonance/src-tauri/src/main.rs let private = plan(BUILDER, "consonance/private/zz_secret.md", Some("C:/r/consonance/private/zz_secret.md"), &held()).expect_err("private");
++ BENIGN-TEST consonance/src-tauri/src/main.rs [not quoted: the fixture line at main.rs:27282, which names a path into the private folder]
 + BENIGN-TEST consonance/tools/credit-switch.test.js const s = withFile('{"data_dir":"D:/d","api_credit_helpers":true}');
 + BENIGN-TEST consonance/tools/credit-switch.test.js return { homedir: () => HOME, readFile: () => { const e = new Error(`${code}: X:\\home\\.consonance.json`); e.code = code; throw e; } };

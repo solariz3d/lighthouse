@@ -1,0 +1,10 @@
+3fa54a453 -> branch: sites 634 -> 653 ; added 19 ; removed 0 ; old rows changed 0
+  + 3 BENIGN-TEST consonance/hooks/dispatch-gate.test.js
+  + 3 BENIGN-TEST consonance/src-tauri/src/main.rs
+  + 2 BENIGN-TEST consonance/tools/credit-switch.test.js
+  + 1 BENIGN-TEST consonance/tools/haiku-reader.test.js
+  + 1 BENIGN-RECORD exo_memory/research/api_credit_lane_2026-12-21.md
+  + 1 BENIGN-RECORD exo_memory/research/haiku_seams_consonance_2026-12-21.md
+  + 6 BENIGN-RECORD exo_memory/research/token_plumbing_measured_2026-12-21.md
+  + 2 BENIGN-RECORD exo_memory/research/token_plumbing_prior_2026-12-21.md
+count deltas {"BENIGN-TEST":9,"BENIGN-RECORD":10} sum 19
