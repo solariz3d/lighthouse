@@ -1,0 +1,6 @@
+B1 the close looks for a stick again (the deleted volume enumeration, inlined): site matched 0 times, nothing written
+rc=1
+B1 site matches 0
+B2 site matches 0
+B3 site matches 1
+B4 site matches 1

@@ -1,0 +1,69 @@
+[32m✔ (a) an old room temp folder is deleted, a young one kept, a stranger's and a not-quite-shaped name left alone [90m(12.4423ms)[39m[39m
+[32m✔ (a) a folder whose top is old but which holds a fresh file is kept (age is the NEWEST thing inside) [90m(4.4445ms)[39m[39m
+[32m✔ (a) a folder with a link inside is kept and named, and the link's target survives [90m(4.6552ms)[39m[39m
+[32m✔ (b) an old task output is MOVED to the archive, a young one and a cited one stay where they are [90m(9.3552ms)[39m[39m
+[32m✔ (b) with no archive drive nothing is moved or deleted [90m(3.6518ms)[39m[39m
+[32m✔ (c) an idle cargo target in a scratchpad is deleted; a young one, and a target-named folder without cargo's tag, are kept [90m(10.8429ms)[39m[39m
+[32m✔ (d) a merged, idle worktree's target is deleted; an unmerged one's, a young one's and a locked one's are kept [90m(2223.8637ms)[39m[39m
+[32m✔ (d) a lock that records no tree keeps every worktree target; a main checkout's target is never a candidate [90m(1486.2123ms)[39m[39m
+[32m✔ a dry run changes nothing: every candidate of every class is still there, byte for byte [90m(50.0867ms)[39m[39m
+[31m✖ the last line of defence: a drive root, D:, the keeper's folders and anything outside its class root are refused at the act [90m(0.6019ms)[39m[39m
+[32m✔ the prefixes are read from this repository's own source: mkdtemp literals and the Rust format! heads [90m(147.287ms)[39m[39m
+[32m✔ (d) a worktree used in git within 24 h keeps its target even when the target itself is old [90m(554.3861ms)[39m[39m
+[32m✔ the act re-checks: a folder that turned young between the plan and --apply is skipped, not deleted [90m(4.4272ms)[39m[39m
+[32m✔ the act refuses a forged entry outside its class root: recorded as an error, and the folder is still there [90m(3.0903ms)[39m[39m
+[32m✔ D287-e2 config: a root is the env override, else the ~/.consonance.json key, else nothing (a blank value is nothing) [90m(0.1434ms)[39m[39m
+[32m✔ D287-e2 config: with no archive configured (b) moves nothing; with no worktrees folder (d) is not run; each is SAID, naming its key [90m(538.1231ms)[39m[39m
+[32m✔ (b)(c) only the room's Claude projects: another project's old log and idle target are not a class at all [90m(6.2906ms)[39m[39m
+[32m✔ (e) a clean worktree whose every patch is in main, idle over 24 h, is removed with git, logged, and its branch kept [90m(1645.6973ms)[39m[39m
+[32m✔ (e) kept, each with its reason and still on disk: dirty, untracked, unlanded, locked, link-holding, young, and a live pane's [90m(3130.5499ms)[39m[39m
+[32m✔ (e) a live pane's own working directory is never a candidate [90m(615.7896ms)[39m[39m
+[32m✔ (e) the act re-checks: a worktree that turned dirty after the plan is kept, never forced [90m(1487.6358ms)[39m[39m
+[32m✔ (e) a worktree outside worktrees_dir is reported as a stray and never removed [90m(521.3516ms)[39m[39m
+[32m✔ (e) a main checkout under the folder, and any worktree while a lock records no tree, are kept [90m(813.3945ms)[39m[39m
+[32m✔ (e) git's own refusal is the last line: facts that say clean cannot remove a worktree with an untracked file (no --force) [90m(698.5789ms)[39m[39m
+[32m✔ (e) a landed clean worktree in the SECOND listed folder is removed; one in an unlisted folder is only reported [90m(1336.68ms)[39m[39m
+[32m✔ (e) a drive root in the list is refused and said: nothing under it is read, the rest of the list still runs [90m(432.1955ms)[39m[39m
+[32m✔ (e) worktrees_dirs config: the env override (path-list), else the ~/.consonance.json array, else [worktrees_dir] [90m(0.194ms)[39m[39m
+[32m✔ a hold keeps an (a) temp folder, a (b) log in a held session and a (c) cargo target in a held scratchpad: kept as "a hold", reason listed, nothing removed [90m(14.9298ms)[39m[39m
+[32m✔ a hold keeps a (d) worktree target and an (e) worktree that every other rule would remove [90m(995.2424ms)[39m[39m
+[32m✔ a held folder NESTED deep inside a candidate keeps the whole candidate; an invalid LAP.json inside keeps it too [90m(8.7742ms)[39m[39m
+[32m✔ the act re-checks the hold: a folder held AFTER the plan is skipped at --apply, said in skipped and ledgered, and still on disk [90m(5.2642ms)[39m[39m
+[32m✔ a dry run says what is held and writes nothing, not even the ledger [90m(4.3703ms)[39m[39m
+[32m✔ (f) a store blob no lap links and no seal names is removed at --apply with a ledger line by path; a linked blob is kept; a dry run removes nothing [90m(18.971ms)[39m[39m
+[32m✔ (f) a blob named by a seal younger than N days is kept, one named only by an older seal is removed; N is store_days, 30 when unset [90m(20.9107ms)[39m[39m
+[32m✔ (f) a lap sealed by scratch.js keeps its store blob while the seal is young, and frees it once the seal is older than N days [90m(26.9083ms)[39m[39m
+[32m✔ (f) is not run, and says why: no archive, no archive folder, a seal that does not read, the heavy-run hold, no ledger folder, a bad store_days [90m(77.9352ms)[39m[39m
+[32m✔ (f) a blob whose last link went less than a day ago is kept as young; files in the store that are not blobs are never candidates [90m(13.1544ms)[39m[39m
+[32m✔ (f) the act re-checks: a blob linked again after the plan is skipped and still there; a hold on the store keeps every blob [90m(13.5019ms)[39m[39m
+[32m✔ (g) an open lap with no write for three days is listed by owner and never removed; a young lap and a folder with no LAP.json are not listed [90m(9.9123ms)[39m[39m
+[32m✔ (g) a folder of a seat's letter with no LAP.json and no write for three days is listed by owner with its size, never removed (librarian 03:50Z) [90m(11.7293ms)[39m[39m
+[32m✔ (g) more than eight folders of one owner: eight named, the rest counted, so the report stays short [90m(10.5654ms)[39m[39m
+[34mℹ tests 41[39m
+[34mℹ suites 0[39m
+[34mℹ pass 40[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 17028.3356[39m
+
+[31m✖ failing tests:[39m
+
+test at consonance\tools\janitor.test.js:191:1
+[31m✖ the last line of defence: a drive root, D:, the keeper's folders and anything outside its class root are refused at the act [90m(0.6019ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\b-d757-read4-m\[39mconsonance\tools\janitor.test.js:193:10[90m)[39m
+  [90m    at Test.runInAsyncScope (node:async_hooks:228:14)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1118:25)[39m
+  [90m    at Test.processPendingSubtests (node:internal/test_runner/test:787:18)[39m
+  [90m    at Test.postRun (node:internal/test_runner/test:1247:19)[39m
+  [90m    at Test.run (node:internal/test_runner/test:1175:12)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)[39m {
+    generatedMessage: [33mfalse[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [90mundefined[39m,
+    expected: [31m/USB stick/[39m,
+    operator: [32m'throws'[39m,
+    diff: [32m'simple'[39m
+  }
