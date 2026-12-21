@@ -108,6 +108,21 @@
         "blender/stills/**"
       ],
       "tests": []
+    },
+    {
+      "id": "drivetest",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_l393_drivetest_2026-12-21.md",
+      "handback": "exo_memory/handback/p-l393-drivetest-A_2026-12-21.md",
+      "allow": [
+        "blender/testpiece/**",
+        "test/blender_testpiece_geometry.test.js",
+        "test/fixtures/blender_testpiece/**",
+        "blender/drivetest/**",
+        "test/blender_drivetest_geometry.test.js",
+        "test/fixtures/blender_drivetest/**"
+      ],
+      "tests": []
     }
   ],
   "edges": [

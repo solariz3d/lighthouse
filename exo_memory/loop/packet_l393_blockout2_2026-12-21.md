@@ -2,7 +2,7 @@
 
 LAP: L393 — the Blender world for the T-180 hub, STAGE 1 ONLY (LEDGER ID: L393, minted by lap-row). The map is `exo_memory/loop/map_blender_world_2026-12-21-L.md`. This pass's section is "02:4x L, C's tools RED: the seam gate" (:273-283), and its section "02:2x L, his: carry L392's fixes" (:256-265) rides with it.
 TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
-SPLIT (the graph, `exo_memory/loop/graph_L393.json`, extended): C's tools node went red (`exo_memory/handback/p-l393-tools-C_2026-12-21.md`), so the first blockout and stills nodes are never delivered. This fix pass adds C seam (a root, delivered now), then C blockout2, then B stills2, then Harmonia (`exo_memory/loop/packet_l393_land_2026-12-21.md`). Stage 2 (materials, GLTFLoader, the hub build) is NOT in this lap.
+SPLIT (the graph, `exo_memory/loop/graph_L393.json`, extended): C's tools node went red (`exo_memory/handback/p-l393-tools-C_2026-12-21.md`), so the first blockout and stills nodes are never delivered. This fix pass adds C seam (a root), then C blockout2, then B stills2; his 02:4x word added A drivetest (a root), which this node joins by hand (below), then Harmonia (`exo_memory/loop/packet_l393_land_2026-12-21.md`). Stage 2 (materials, GLTFLoader, the hub build) is NOT in this lap.
 
 ## His words, verbatim (librarian/2026-12-21.laptop.md; the map quotes each)
 - 01:1x L: "its time to start blender creating assets for the t-180 hub. we need photo realistic materials to go with the world, you ready to plan this out?"
@@ -31,16 +31,23 @@ SPLIT (the graph, `exo_memory/loop/graph_L393.json`, extended): C's tools node w
 - You may refuse. If a row here is wrong for the geometry or the car, say so with `VERDICT: HOLD` and why; "do not build this" is an allowed answer.
 - The hand-back carries, near the top: one `VERDICT: GREEN|HOLD|RED` line; a `READ FIRST opened:` line listing the item numbers above you opened (and any you did not, said plainly); and `BASE: <your own worktree> <sha>` when you committed anything.
 
-## The node: the blockout, the original node with the seam gate added
-- Do all of `exo_memory/loop/packet_l393_blockout_2026-12-21.md`'s section "## The node", with the changes below. Its branch and worktree stay `c-l393-blockout` in `C:/consonance-scratch/c-l393-blockout/`, from b7b840924. Files you own: `blender/hub/**` only. Push the branch.
-- First read your seam hand-back, `exo_memory/handback/p-l393-seam-C_2026-12-21.md`. Its green is why this node is delivered.
-- Added, seam-a (map :277): A's rule, the same unedited copy at 111c3a8 that seam ran, runs on the blockout's exported glb. Every deck, ramp and seam reads 0 gaps. The command and its output go in the hand-back.
-- Added, seam-b (map :278): every pair of pieces you declare adjacent reads ≤ 1 mm by measure.py from the .blend. List the pairs and their readings.
-- kit_check and asset-qa stay, for what they do catch (map :279).
-- L392-b (no late compile) does not apply in stage 1: there is no loader, and nothing enters the hub (map :281). L392-c is B's test in stills2. Don't lay a wall across an idleshots.js pose's line of sight to the stand-in box: B will render every pose.
+## The node: the blockout, reshaped by his 02:4x word (map :285-304)
+- His, 02:4x L, verbatim (map :285): "take method from the track builder for building smooth surfaces to drive on".
+- **First, two hand-backs.** Your seam hand-back, `exo_memory/handback/p-l393-seam-C_2026-12-21.md`: its green is why this node is delivered. And A's drivetest, `exo_memory/handback/p-l393-drivetest-A_2026-12-21.md`, the method check the map runs first (:297). This node was registered before his word, so the graph can't join on drivetest, and you join it by hand: if it isn't in yet, wait for it with a watcher that ends when the file appears or after 90 min. If it isn't `VERDICT: GREEN`, hand on `VERDICT: HOLD`, quote its verdict, and build nothing.
+- Then do the original blockout node (`exo_memory/loop/packet_l393_blockout_2026-12-21.md`, section "## The node"), with these changes:
+  - **Every surface a wheel touches** is a builder document (the helix, the ramps, the deck drive lanes, the pit-road merge), built through src/geom path.js/profile.js/mesh.js (buildPath/buildMesh) in node, with no Blender, the way A's drivetest built it (:294). Must 10's figures hold as before, read back from the export.
+  - **Decks:** the map's lean, unweighed (:302): one flat mesh per deck, welded to the builder rows at the ramp mouths. If you find a better way, say why.
+  - **Blender builds what no wheel touches** (structure, columns, walls, slab undersides) around the drive mesh, which it imports read-only as its reference (:295). Plain grey, with no materials.
+  - **Seam-a:** A's rule, the same unedited copy your seam node ran, on the combined exported glb: 0 gaps.
+  - **Seam-b moves** to the join between the drive mesh and Blender's walls and edges, and the deck welds (:296): every declared pair ≤ 1 mm, by measure.py.
+  - kit_check and asset-qa stay, for the Blender parts.
+  - **Must 8:** one command rebuilds the drive mesh, the .blend and the combined glb from the committed scripts.
+  - L392-b does not apply in stage 1. L392-c is B's test in stills2: keep every idleshots.js pose's line of sight to the stand-in box clear.
+- Branch `c-l393-blockout` in `C:/consonance-scratch/c-l393-blockout/`, from b7b840924. Files you own: `blender/hub/**` only. The builder documents and node scripts for the drive mesh go there too, because the graph's allow can't be widened now. Push the branch.
+- **Falsifiers** (:299-303): folds at the 5.5 m inside radius; a deck that can't be made or welded; any crack seam-a or seam-b finds. Report each; don't hide it in the layout.
 - MAP.md is not yours here: put the code-map lines for `blender/hub/**` in the hand-back's section for Harmonia. Map line: `exo_memory/map/C.md`.
 - Hand-back: `exo_memory/handback/p-l393-blockout2-C_2026-12-21.md`, with the bare `VERDICT:` line. It also names Harmonia's landing packet, `exo_memory/loop/packet_l393_land_2026-12-21.md`.
 
 BASE: C:/Users/zackn/Downloads/t180-track-builder b7b840924b9f7909c135e9616292243ca826befe (the graph's base; your own BASE line names your worktree at this sha)
-SOURCES: C:/Consonance/lighthouse/exo_memory/loop/map_blender_world_2026-12-21-L.md (:215-230, :268-290) · C:/Consonance/lighthouse/exo_memory/loop/packet_l393_blockout_2026-12-21.md · C:/Consonance/lighthouse/exo_memory/loop/packet_l393_stills_2026-12-21.md · `git -C C:/consonance-scratch/a-l393-testpiece branch -r --contains 111c3a8` (origin/a-l393-testpiece) · C:/consonance-scratch/e-l393-hubstills-lh/exo_memory/handback/p-l393-hubstills-E_2026-12-21.md
-NEXT: C hand_on exo_memory/handback/p-l393-blockout2-C_2026-12-21.md when c-l393-blockout is pushed and seam-a, seam-b and the measured figures are in the hand-back
+SOURCES: C:/Consonance/lighthouse/exo_memory/loop/map_blender_world_2026-12-21-L.md (:285-304) · C:/Consonance/lighthouse/exo_memory/loop/graph_L393.json · `git -C C:/consonance-scratch/a-l393-testpiece diff --stat b7b840924 111c3a8` · C:/consonance-scratch/a-l393-testpiece/test/blender_testpiece_geometry.test.js (:12-21, reads the glb fixture) · C:/Consonance/lighthouse/exo_memory/loop/packet_l393_blockout2_2026-12-21.md (the 02:4x version, git history)
+NEXT: C hand_on exo_memory/handback/p-l393-blockout2-C_2026-12-21.md when c-l393-blockout is pushed and drivetest's verdict, seam-a, seam-b and the measured figures are in the hand-back
