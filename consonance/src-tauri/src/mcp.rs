@@ -408,6 +408,9 @@ pub enum ChairCmd {
     /// L391 4b (O): a seat's own visit to the Third Place (`visit_third_place`). `from` is the mount, for the seat; the destination is
     /// the verb's own, the Third Place's letters book, never carried here.
     VisitThirdPlace { from: Option<String>, line: String, reply: tokio::sync::oneshot::Sender<String> },
+    /// L397 (B): the LIBRARIAN's update to a builder pane (`send_to_pane`): a pointer to a file, to a pane the live registered graph gave
+    /// a packet it still holds. The pane is named; the executor (main.rs `librarian_send_to_pane_exec`) refuses any other.
+    SendToPane { pane: String, path: String, reply: tokio::sync::oneshot::Sender<String> },
 }
 
 #[derive(Clone)]
@@ -526,6 +529,15 @@ pub struct CallChairArgs {
 pub struct CallLibrarianArgs {
     /// the hand-back to deliver — a POINTER to the file you wrote, never the finding in prose (the system prefixes provenance: "[pane:<letter>] …")
     text: String,
+}
+
+/// L397 (B): `send_to_pane`'s two arguments. No text: the system writes the message, which names the file and the lap.
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+pub struct SendToPaneArgs {
+    /// the builder pane's letter (A, B, …): it must hold a packet in an open lap's registered graph, still unhanded
+    pane: String,
+    /// the file you wrote (research, a correction): repo-relative from the lighthouse checkout, or absolute. One path, never prose
+    path: String,
 }
 
 /// L391 4b (O): `visit_third_place`'s one argument.
@@ -1355,6 +1367,37 @@ impl ConsonanceMcp {
         }
         let (tx, rx) = tokio::sync::oneshot::channel();
         let out = self.send_chair(ChairCmd::VisitThirdPlace { from: self.identity.clone(), line, reply: tx }, rx).await;
+        Ok(CallToolResult::success(vec![Content::text(out)]))
+    }
+
+    /// L397 (B): the board row for a `send_to_pane` refused at the gate (a mount with no row). The pointer is kept as D077/D078's rows
+    /// keep theirs, bounded; a pointer into the private folder is not echoed.
+    fn refuse_send_to_pane(&self, seat: &str, pane: &str, path: &str) -> CallToolResult {
+        let who = self.identity.clone().unwrap_or_else(|| "unattributed".to_string());
+        let label = format!("send_to_pane REFUSED (no address row: seat {seat})");
+        let text = if points_into_private(path) || points_into_private(pane) {
+            format!("{label} — mount {who}: its pointer names the private folder (not echoed)")
+        } else {
+            refused_row_labelled(&label, &who, &format!("pane {pane}: {path}"))
+        };
+        board_push(&self.board, BoardEntry { pane: "chair".to_string(), role: "committee".to_string(), text, ts: now_ms(), ts_source: crate::TsSource::Push });
+        CallToolResult::success(vec![Content::text(
+            "refused: send_to_pane is the librarian's; this mount's seat has no address row for it (the attempt was posted to the board)",
+        )])
+    }
+
+    #[tool(description = "LIBRARIAN VERB (mount-gated by the address table: the librarian seat only): send an UPDATE straight to a builder pane, without ringing the chair: a POINTER to a file you wrote (research, a correction), never a new work order and never the finding in prose. `pane` is the builder's letter; it must hold a packet in an open lap's registered graph that it has not handed on yet. MAIN, the librarian, Harmonia, the Third Place, a human-driven pane and a pane with no live packet are refused. The system writes the message (\"[librarian:LIB update]\", naming the file and the lap, and saying the pane's packet and graph are unchanged); it queues behind the pane's turn and never cuts it. Every send and every refusal is posted to the board, so the chair sees it without a turn. A change to what a pane builds is the chair's: re-plan, not this.")]
+    async fn send_to_pane(
+        &self,
+        Parameters(SendToPaneArgs { pane, path }): Parameters<SendToPaneArgs>,
+    ) -> Result<CallToolResult, McpError> {
+        // THE TABLE IS THE GATE: one row, (librarian, send_to_pane). Every refusal is posted, not through the one-a-minute throttle.
+        let seat = self.seat();
+        if crate::address_row(&seat, "send_to_pane").is_none() {
+            return Ok(self.refuse_send_to_pane(&seat, &pane, &path));
+        }
+        let (tx, rx) = tokio::sync::oneshot::channel();
+        let out = self.send_chair(ChairCmd::SendToPane { pane, path, reply: tx }, rx).await;
         Ok(CallToolResult::success(vec![Content::text(out)]))
     }
 
@@ -6649,6 +6692,99 @@ mod visit_verb_tests {
         assert_eq!(crate::visit_verb_refusal("committee", false, "a quiet morning"), Some("an unattributed mount"));
         assert_eq!(crate::visit_verb_refusal("human", true, "a quiet morning"), Some("not a seat that visits"));
         assert_eq!(crate::visit_verb_refusal("committee", true, "a quiet morning"), None);
+    }
+}
+
+// L397 (B): `send_to_pane`, the librarian's update to a pane, gated on the address table by the MOUNT's seat. Driven through the verb.
+// The rule past the gate (a live packet, the pane, the pointer) is main.rs `pane_verb_row_tests`; who holds a packet is graph.rs's.
+#[cfg(test)]
+mod send_to_pane_tests {
+    use super::*;
+
+    fn server(identity: Option<&str>) -> (ConsonanceMcp, tokio::sync::mpsc::UnboundedReceiver<ChairCmd>) {
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, rx) = tokio::sync::mpsc::unbounded_channel();
+        let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
+            Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        (s, rx)
+    }
+    /// The room's letters: the librarian is L, the chair M (`seat_role_for_letter` reads this file under the room's data dir).
+    fn letters(room: &BoardRoom) {
+        let mut m = serde_json::Map::new();
+        m.insert(crate::LIBRARIAN_SID.to_string(), serde_json::json!("L"));
+        m.insert(crate::MAIN_SID.to_string(), serde_json::json!("M"));
+        std::fs::write(room.data.join("letters.json"), serde_json::Value::Object(m).to_string()).expect("the room's letters");
+    }
+    fn args(pane: &str, path: &str) -> Parameters<SendToPaneArgs> {
+        Parameters(SendToPaneArgs { pane: pane.into(), path: path.into() })
+    }
+    fn text_of(r: CallToolResult) -> String {
+        r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect()
+    }
+
+    /// From every mount but the librarian's: refused, posted (with the pointer kept), and nothing reaches the actuator.
+    #[test]
+    fn refused_and_posted_from_every_other_mount() {
+        for id in [None, Some("M"), Some("C"), Some(HARMONIA_MOUNT)] {
+            let room = BoardRoom::take();
+            letters(&room);
+            let (s, mut rx) = server(id);
+            let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+            let out = text_of(rt.block_on(s.send_to_pane(args("B", "exo_memory/research/zz_probe.md"))).unwrap());
+            assert!(out.starts_with("refused: send_to_pane is the librarian's"), "{id:?}: {out}");
+            let b: Vec<String> = s.board.lock().unwrap().iter().map(|e| e.text.clone()).collect();
+            assert!(b.iter().any(|t| t.starts_with("send_to_pane REFUSED (no address row") && t.contains("zz_probe.md")), "{id:?}: {b:?}");
+            assert!(rx.try_recv().is_err(), "{id:?}: a refused send reached the actuator");
+        }
+    }
+
+    /// From the librarian's mount: past the gate to the actuator, with the pane and the path as given (the executor decides the rest).
+    #[test]
+    fn the_librarian_s_mount_reaches_the_actuator() {
+        let room = BoardRoom::take();
+        letters(&room);
+        let (s, mut rx) = server(Some("L"));
+        assert_eq!(s.seat(), "librarian", "control: the room's letters make L the librarian");
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let (out, got) = rt.block_on(async {
+            // bounded: a gate that refuses sends nothing, and an unbounded wait would hang the run holding the board room
+            let actuator = async {
+                match tokio::time::timeout(std::time::Duration::from_secs(5), rx.recv()).await.ok().flatten() {
+                    Some(ChairCmd::SendToPane { pane, path, reply }) => {
+                        let _ = reply.send("delivered (actuator stand-in)".to_string());
+                        Some((pane, path))
+                    }
+                    _ => None,
+                }
+            };
+            let (r, got) = tokio::join!(s.send_to_pane(args("B", "exo_memory/research/zz_probe.md")), actuator);
+            (text_of(r.unwrap()), got)
+        });
+        assert_eq!(got, Some(("B".to_string(), "exo_memory/research/zz_probe.md".to_string())));
+        assert_eq!(out, "delivered (actuator stand-in)", "the actuator's answer is the librarian's");
+        let b: Vec<String> = s.board.lock().unwrap().iter().map(|e| e.text.clone()).collect();
+        assert!(!b.iter().any(|t| t.contains("send_to_pane REFUSED")), "{b:?}");
+    }
+
+    /// A refused pointer into the private folder is posted without its name.
+    #[test]
+    fn a_refused_private_pointer_is_not_echoed() {
+        let room = BoardRoom::take();
+        letters(&room);
+        let (s, _rx) = server(Some("C"));
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let _ = rt.block_on(s.send_to_pane(args("B", "consonance/private/zz_secret.md"))).unwrap();
+        let b: Vec<String> = s.board.lock().unwrap().iter().map(|e| e.text.clone()).collect();
+        assert!(b.iter().any(|t| t.starts_with("send_to_pane REFUSED") && t.contains("not echoed")), "{b:?}");
+        assert!(!b.iter().any(|t| t.contains("zz_secret")), "{b:?}");
+    }
+
+    /// The Third Place's membrane strips it with the rest; every other mount lists it (and is refused at the gate).
+    #[test]
+    fn the_third_place_does_not_carry_it() {
+        let has = |s: &ConsonanceMcp| s.tool_router.list_all().iter().any(|t| t.name == "send_to_pane");
+        assert!(!has(&server(Some(THIRD_PLACE_MOUNT)).0));
+        assert!(has(&server(Some("C")).0));
     }
 }
 

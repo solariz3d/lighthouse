@@ -81,6 +81,11 @@ struct Config {
     // unchanged, and refused at each spawn (seat_launch), never guessed at.
     #[serde(default)]
     run_preset: String,
+    // L397 (B), THE API-CREDIT SWITCH (his words, 2026-12-21 05:2x: "this should be a thing in the settings ... will start off normally, but can be
+    // turned on"): helper jobs use the monthly API credit only when ~/.consonance.json says `"api_credit_helpers": true`. The usb_mode rule: OFF when
+    // the key is absent, false, or any other type (named as bad); a save of a file that never had the key adds none while it is OFF.
+    #[serde(default)]
+    api_credit_helpers: bool,
 }
 
 fn home() -> String {
@@ -142,6 +147,10 @@ fn parse_config(s: &str) -> (Config, Vec<String>) {
     if matches!(v.get("usb_mode"), Some(x) if !x.is_boolean()) {
         bad.push("usb_mode".to_string());
     }
+    // L397: api_credit_helpers by the same rule; anything but a boolean is named and reads as OFF
+    if matches!(v.get("api_credit_helpers"), Some(x) if !x.is_boolean()) {
+        bad.push("api_credit_helpers".to_string());
+    }
     let cfg = Config {
         room_path: stringish(&v, "room_path"),
         instances_dir: stringish(&v, "instances_dir"),
@@ -152,6 +161,7 @@ fn parse_config(s: &str) -> (Config, Vec<String>) {
         ambient_tz: stringish(&v, "ambient_tz"),
         usb_mode: matches!(v.get("usb_mode"), Some(serde_json::Value::Bool(true))),
         run_preset: stringish(&v, "run_preset"),
+        api_credit_helpers: matches!(v.get("api_credit_helpers"), Some(serde_json::Value::Bool(true))),
     };
     (cfg, bad)
 }
@@ -196,7 +206,7 @@ const USB_OFF_WHY: &str = "the USB mode is off (Settings: \"Move seats between c
 /// base, flags, instances, dream_model, dream_times, machine_tag, state_dir), and the save used to write the whole struct, so every Settings save
 /// silently dropped them; a USB stranger would lose machine_tag the same way. These are the keys the tab owns (exactly Config's fields; a row
 /// holds the two lists equal), and a save changes these and nothing else.
-const SETTINGS_KEYS: &[&str] = &["room_path", "instances_dir", "data_dir", "ambient_lat", "ambient_lon", "ambient_label", "ambient_tz", "usb_mode", "run_preset"];
+const SETTINGS_KEYS: &[&str] = &["room_path", "instances_dir", "data_dir", "ambient_lat", "ambient_lon", "ambient_label", "ambient_tz", "usb_mode", "run_preset", "api_credit_helpers"];
 
 /// The config file's new text: `existing` (None when there is no file yet) with the Settings tab's keys set from `cfg` and EVERY other key kept,
 /// value for value. A file that exists but is not a JSON object is REFUSED by name, never overwritten: it may hold what someone needs, and a
@@ -211,6 +221,7 @@ fn merged_config_text(existing: Option<&str>, cfg: &Config) -> Result<String, St
         },
     };
     let had_preset = obj.contains_key("run_preset");
+    let had_credit = obj.contains_key("api_credit_helpers");
     let owned = serde_json::to_value(cfg).map_err(|e| format!("the settings could not be written as JSON ({e})"))?;
     for k in SETTINGS_KEYS {
         if let Some(v) = owned.get(*k) {
@@ -220,6 +231,10 @@ fn merged_config_text(existing: Option<&str>, cfg: &Config) -> Result<String, St
     // L247: an empty preset is "not set" (it runs as normal), so a save of a file that had no run_preset adds none; a fresh file gets every tab key
     if existing.is_some() && !had_preset && cfg.run_preset.is_empty() {
         obj.remove("run_preset");
+    }
+    // L397: OFF is the absent key, so a save of a file that had no api_credit_helpers, with the switch OFF, adds none
+    if existing.is_some() && !had_credit && !cfg.api_credit_helpers {
+        obj.remove("api_credit_helpers");
     }
     serde_json::to_string_pretty(&serde_json::Value::Object(obj)).map_err(|e| format!("the merged config could not be written as JSON ({e})"))
 }
@@ -17712,7 +17727,16 @@ pub const ADDRESS_TABLE: &[AddressRow] = &[
     // A committee pane's raised hand at the chair delivers without the click (`pull_delivers_without_a_click`). Keyed on raise_pull,
     // which no verb gate reads, so it opens no ring: a pane's call_chair stays refused and its hand-back still goes through the graph.
     AddressRow { from_seat: "committee", verb: "raise_pull", to: MAIN_SID },
+    // L397 (B), approved by him 2026-12-21 05:3x ("yes new tool to send directly to a pane"): the librarian's update to a builder, a POINTER to a file
+    // and never a work order. Its `to` is GRAPH_PANE, not a session: the one executor that reads this row (`librarian_send_to_pane_exec`) resolves
+    // the pane from the live registered graph at send time, and refuses a pane that holds no live packet (`pane_verb_row_tests`).
+    AddressRow { from_seat: "librarian", verb: "send_to_pane", to: GRAPH_PANE },
 ];
+
+/// L397 (B): the one `to` that is not a session id. It names "the pane the live registered graph gives a packet to", resolved by
+/// `librarian_send_to_pane_exec` and nowhere else; it is never a pane, so a reader that took it for a session would reach nothing
+/// (`inject_to_pane` finds no pane by it). One row carries it (`pane_verb_row_tests`).
+pub const GRAPH_PANE: &str = "graph-pane";
 
 /// The one destination a seat may reach with a verb, or None — and None is REFUSED, never
 /// defaulted. A missing row is the design saying no, not a gap to fill with a guess.
@@ -20817,6 +20841,118 @@ fn third_place_call_librarian_exec(app: &AppHandle, text: &str) -> String {
     }
 }
 
+/// L397 (B): the longest pointer `send_to_pane` carries. A path, never prose.
+const PANE_SEND_PATH_MAX: usize = 400;
+
+/// L397 (B): the head the system writes on the librarian's update. Not `[librarian:LIB] ` (an INTERRUPT_TAGS head, whose STOP/HOLD
+/// sends Esc) and not `[chair:MAIN] ` (an order, `supersedes`): an update queues behind the pane's turn and never cuts it.
+const PANE_SEND_HEAD: &str = "[librarian:LIB update] ";
+
+/// L397 (B): WHAT `send_to_pane` WILL DO, decided with no app (`pane_verb_row_tests`). Ok: (the message the pane receives, the board
+/// preview). Err: the refusal, which the executor posts and returns. Checked in order:
+///   1. the table's row for (librarian, send_to_pane) is `GRAPH_PANE` (the gate's own row, read again here: a table without it refuses);
+///   2. the pane: a letter in letters.json whose session is a committee pane, never MAIN, the librarian, Harmonia or the Third Place;
+///   3. the pointer: one line, at most PANE_SEND_PATH_MAX, outside the private folder (not echoed), and a file (`resolved` is Some);
+///   4. a live packet the pane holds (`graph::held_by`). None: refused, so the verb never opens a pane the graph did not give work to.
+/// The message names the file and the lap and says the packet and graph are unchanged; it carries no text of the sender's.
+fn pane_send_plan(row: Option<&str>, letter: &str, target: Option<(&str, &str)>, path: &str, resolved: Option<&str>, held: &[graph::Held]) -> Result<(String, String), String> {
+    if row != Some(GRAPH_PANE) {
+        return Err("no address row for librarian -> send_to_pane; nothing was delivered".to_string());
+    }
+    if letter.is_empty() || !letter.chars().all(|c| c.is_ascii_alphanumeric()) {
+        return Err(format!("{letter:?} is not a pane letter"));
+    }
+    let Some((sid, role)) = target else {
+        return Err(format!("no pane has the letter {letter}"));
+    };
+    for (seat, name) in [(MAIN_SID, "MAIN"), (LIBRARIAN_SID, "the librarian"), (HARMONIA_SID, "Harmonia"), (THIRD_PLACE_SID, "the Third Place")] {
+        if sid == seat {
+            return Err(format!("pane {letter} is {name}; this verb reaches a builder pane with a live packet only"));
+        }
+    }
+    if role != "committee" {
+        return Err(format!("pane {letter} is a {role} seat, not a committee pane"));
+    }
+    if path.trim().is_empty() || path.chars().any(|c| c.is_control()) || path.chars().count() > PANE_SEND_PATH_MAX {
+        return Err(format!("the pointer must be one path on one line, at most {PANE_SEND_PATH_MAX} characters: a file, never prose"));
+    }
+    if mcp::points_into_private(path) || resolved.is_some_and(mcp::points_into_private) {
+        return Err("the pointer names the private folder (not echoed); nothing in private/ travels".to_string());
+    }
+    let Some(file) = resolved else {
+        return Err(format!("{} is not a file: write the update first, then send its path", path.trim()));
+    };
+    if held.is_empty() {
+        return Err(format!("pane {letter} holds no live packet (no node of an open lap's registered graph was delivered to it and is still unhanded); nothing was delivered"));
+    }
+    let laps: Vec<String> = held.iter().map(|h| format!("lap {} ({})", h.lap, h.node)).collect();
+    let message = format!(
+        "{PANE_SEND_HEAD}For {}, pane {letter}: read {file}. This is an update from the librarian, a pointer to a file (research or a \
+         correction), not a new work order: your packet and your lap's graph are unchanged, and you hand on as your packet says.",
+        laps.join(" and ")
+    );
+    let preview = format!("{}: {file}", laps.join(", "));
+    Ok((message, preview))
+}
+
+/// L397 (B): THE LIBRARIAN'S UPDATE TO A BUILDER (`send_to_pane`), his 05:3x: "why ring the orch and waste tokens if we had the routing
+/// to send it straight to the builder from the lib?". The last row of `ADDRESS_TABLE`, whose `to` is `GRAPH_PANE`: the pane is the one
+/// named, and only when the live registered graph gave it a packet it still holds (`graph::live_graphs`, `graph::held_by`). The rule is
+/// `pane_send_plan`'s; here are the doors a packet takes, less the cut before dispatch (an update never cuts a working session): a pending
+/// cut holds it, a busy pane queues it, else the write and its receipt. Every send and every refusal is posted to the board, so the
+/// chair sees it without a turn.
+fn librarian_send_to_pane_exec(app: &AppHandle, pane: &str, path: &str) -> String {
+    let refuse = |why: String| -> String {
+        chair_audit(app, format!("send_to_pane REFUSED — {why}"));
+        format!("refused: {why} (the attempt was posted to the board)")
+    };
+    let letter = pane.trim().to_ascii_uppercase();
+    let tid = read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(&letter)).map(|(id, _)| id);
+    let role = tid.as_ref().map(|t| app.state::<PaneRoles>().0.lock().unwrap().get(t).cloned().unwrap_or_else(|| "human".to_string()));
+    let raw = path.trim();
+    let resolved = match repo_root() {
+        Some(r) if !Path::new(raw).is_absolute() => r.join(raw),
+        _ => PathBuf::from(raw),
+    };
+    let resolved = resolved.is_file().then(|| resolved.display().to_string().replace('\\', "/"));
+    let (live, skipped) = graph::live_graphs();
+    let ledger = fs::read_to_string(data_dir().join("lap.jsonl")).unwrap_or_default();
+    let held = graph::held_by(&live, &ledger, &letter);
+    let plan = pane_send_plan(address_row("librarian", "send_to_pane"), &letter, tid.as_deref().zip(role.as_deref()), raw, resolved.as_deref(), &held);
+    let (msg, preview) = match plan {
+        Ok(p) => p,
+        Err(why) if held.is_empty() && !skipped.is_empty() => return refuse(format!("{why}; open laps skipped: {}", skipped.join("; "))),
+        Err(why) => return refuse(why),
+    };
+    let tid = tid.expect("pane_send_plan refuses a letter with no pane");
+    let panes = app.state::<Panes>();
+    if !panes.0.lock().unwrap().contains_key(&tid) {
+        return refuse(format!("pane {letter} is not awake"));
+    }
+    let stamped = with_send_stamp(&msg, chrono::Utc::now());
+    if let Some(held) = hold_for_pending_cut(app, &tid, &stamped, &preview) {
+        chair_audit(app, format!("send_to_pane LIB -> {letter} HELD for a pending cut ({held}): \"{preview}\""));
+        return format!("held for pane {letter}'s pending cut ({held}); it is delivered after (posted to the board)");
+    }
+    if let Some(queued) = gate_or_queue(app, &tid, &stamped, &preview) {
+        chair_audit(app, format!("send_to_pane LIB -> {letter} QUEUED ({queued}): \"{preview}\""));
+        return format!("{queued} (posted to the board)");
+    }
+    let cap = capture_path(&tid);
+    let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
+    match inject_to_pane(&panes, &tid, &stamped, &app.state::<PaneEmus>()) {
+        Ok(submit) => {
+            let receipt = delivery_receipt(await_render(&cap, before, &receipt_needle(&msg), &receipt_needle_tail(&msg)), submit);
+            chair_audit(app, format!("send_to_pane LIB -> {letter} [{receipt:?}]: \"{preview}\""));
+            ring_reply(&format!("pane {letter}"), receipt)
+        }
+        Err(e) => {
+            chair_audit(app, format!("send_to_pane LIB -> {letter} FAILED: {e}"));
+            format!("delivery failed: {e}")
+        }
+    }
+}
+
 /// L368 (B): HARMONIA, THE LANDER, SPEAKING INTO THE LIBRARIAN. Row 5 of `ADDRESS_TABLE`, built as `pane_call_librarian_exec` is, apart
 /// from it because Harmonia has no letter: the system names the voice `[harmonia:HAR]` from the mount, and the audit row
 /// `call_librarian [harmonia] -> LIB [..]` carries a preview, because a landing is work and its pointer belongs on the board. The
@@ -23202,6 +23338,14 @@ fn main() {
                                 continue;
                             }
                             let _ = reply.send(visit_third_place_exec(&chair_handle, from.as_deref(), &line));
+                        }
+                        mcp::ChairCmd::SendToPane { pane, path, reply } => {
+                            // L397 (B): the librarian's update to a pane. Same expiry rule: never fire late, drop LOUD.
+                            if reply.is_closed() {
+                                chair_audit(&chair_handle, format!("send_to_pane {pane}: EXPIRED unexecuted (caller timed out before the actuator ran)"));
+                                continue;
+                            }
+                            let _ = reply.send(librarian_send_to_pane_exec(&chair_handle, &pane, &path));
                         }
                         mcp::ChairCmd::RootDeliver { lap, reply } => {
                             // L383 (O): root delivery after a registration. Same expiry rule; the deliveries run on their own thread.
@@ -26948,7 +27092,10 @@ mod address_table_tests {
         // AMENDED L383 (pane O), by rule: five less the two committee rows: three. A fourth row lands with its own tests.
         // AMENDED, by rule: the fourth row is a committee pane's raise_pull to MAIN, with its own tests (`librarian_channel_tests`).
         assert_eq!(address_row("committee", "raise_pull"), Some(MAIN_SID));
-        assert_eq!(ADDRESS_TABLE.len(), 4, "a fifth row lands with its own tests");
+        // AMENDED L397 (pane B), by name, with his 2026-12-21 05:3x word ("yes new tool to send directly to a pane"): the fifth row is the
+        // librarian's send_to_pane to the pane the live graph names (GRAPH_PANE), and it lands with its own tests (`pane_verb_row_tests`).
+        assert_eq!(address_row("librarian", "send_to_pane"), Some(GRAPH_PANE));
+        assert_eq!(ADDRESS_TABLE.len(), 5, "a sixth row lands with its own tests");
         // ui/chain-indicator.js reads `call_chair -> Main` (no actor) as the librarian's ring (D476). AMENDED L307 (O), by name: there
         // are now two call_chair holders, so the check moves from "one holder" to "one UNLETTERED audit row": the pane's row names its
         // letter (`call_chair <letter> -> Main`), which the chip's `^call_chair -> Main \[` does not match (`workchain_row_tests`).
@@ -26958,7 +27105,9 @@ mod address_table_tests {
         // actor-blind, so a second holder of any seat would be shown as the librarian's ring. A second call_chair row turns this red.
         assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.verb == "call_chair").count(), 1, "call_chair has exactly one holder");
         // AMENDED (his flow, 18:30 D, by name): the builders' row leads to Harmonia, the third fixed seat a row may reach
-        assert!(ADDRESS_TABLE.iter().all(|r| r.to == LIBRARIAN_SID || r.to == MAIN_SID || r.to == HARMONIA_SID));
+        // AMENDED L397 (pane B), by name, his 05:3x word: every row leads to a fixed seat but the one GRAPH_PANE row, the librarian's send_to_pane
+        assert!(ADDRESS_TABLE.iter().all(|r| r.to == LIBRARIAN_SID || r.to == MAIN_SID || r.to == HARMONIA_SID
+            || (r.to == GRAPH_PANE && r.from_seat == "librarian" && r.verb == "send_to_pane")));
     }
 
     /// THE MUTATION, in the only form a const table admits: the executor's destination IS the
@@ -27039,6 +27188,129 @@ mod harmonia_row_tests {
     }
 }
 
+/// L397 (B): THE LIBRARIAN'S ROW TO A PANE (`send_to_pane`), his 2026-12-21 05:3x ("yes new tool to send directly to a pane"). The rule is
+/// `pane_send_plan`'s, tested with no app; the executor's doors and board rows are pinned by source shape, as `harmonia_row_tests` pins hers.
+/// The mount gate is driven through the verb in mcp.rs (`send_to_pane_tests`); who holds a live packet is graph.rs's (`held_by_tests`).
+#[cfg(test)]
+mod pane_verb_row_tests {
+    use super::*;
+
+    fn body(head: &str) -> String {
+        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let f = src.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test")).to_string();
+        f.split("\n}\n").next().unwrap_or(&f).to_string()
+    }
+    fn held() -> Vec<graph::Held> {
+        vec![graph::Held { lap: "L900".into(), node: "n2".into() }]
+    }
+    const FILE: &str = "C:/room/exo_memory/research/zz_update.md";
+    fn plan(target: Option<(&str, &str)>, path: &str, resolved: Option<&str>, held: &[graph::Held]) -> Result<(String, String), String> {
+        pane_send_plan(address_row("librarian", "send_to_pane"), "B", target, path, resolved, held)
+    }
+    const BUILDER: Option<(&str, &str)> = Some(("0b0b0b0b-0000-4000-8000-0000000000bb", "committee"));
+
+    /// From the librarian to a pane with a live packet: delivered, with the system's head, the file, the lap, and "unchanged".
+    #[test]
+    fn from_the_librarian_to_a_pane_with_a_live_packet_the_message_names_the_file_and_the_lap() {
+        let (msg, preview) = plan(BUILDER, "exo_memory/research/zz_update.md", Some(FILE), &held()).expect("refused");
+        assert!(msg.starts_with(PANE_SEND_HEAD), "{msg}");
+        assert!(msg.contains(FILE) && msg.contains("lap L900 (n2)"), "{msg}");
+        assert!(msg.contains("not a new work order") && msg.contains("your packet and your lap's graph are unchanged"), "{msg}");
+        assert_eq!(preview, format!("lap L900 (n2): {FILE}"));
+    }
+
+    /// ...and posted: the executor's delivered arm posts its row (with the receipt) before it answers, behind the idle gate.
+    #[test]
+    fn a_delivered_send_is_posted_to_the_board() {
+        let exec = body("fn librarian_send_to_pane_exec(");
+        let posted = exec.find("chair_audit(app, format!(\"send_to_pane LIB -> {letter} [{receipt:?}]").expect("the delivered arm posts no row");
+        assert!(posted < exec.find("ring_reply(").unwrap(), "posted before the reply");
+        assert!(exec.contains("send_to_pane LIB -> {letter} QUEUED") && exec.contains("send_to_pane LIB -> {letter} HELD"), "a queued or held send is posted too");
+        assert!(exec.find("gate_or_queue(").unwrap() < exec.find("inject_to_pane(").unwrap(), "the idle gate before the write");
+        assert!(!exec.contains("cut_before_dispatch("), "an update never cuts a working session");
+    }
+
+    /// To a pane that holds no live packet: refused, and posted.
+    #[test]
+    fn to_a_pane_with_no_live_packet_it_is_refused() {
+        let err = plan(BUILDER, "exo_memory/research/zz_update.md", Some(FILE), &[]).expect_err("delivered to a pane with no packet");
+        assert!(err.contains("holds no live packet"), "{err}");
+    }
+
+    #[test]
+    fn every_refusal_is_posted_to_the_board() {
+        let exec = body("fn librarian_send_to_pane_exec(");
+        assert!(exec.contains("chair_audit(app, format!(\"send_to_pane REFUSED — {why}\"))"), "the refusal is not posted");
+        assert!(exec.contains("Err(why) => return refuse(why)"), "a plan refusal does not go through the posting refusal");
+        assert!(exec.contains("return refuse(format!(\"pane {letter} is not awake\"))"), "a pane that is not awake is not refused and posted");
+    }
+
+    /// From every other mount: no row, so the gate refuses (driven through the verb, mcp.rs `send_to_pane_tests`), and the executor,
+    /// reading the same row, refuses too (a table without the row refuses at both ends).
+    #[test]
+    fn every_seat_but_the_librarian_has_no_row_and_the_executor_refuses_without_one() {
+        for seat in ["committee", "main", "human", "harmonia", "third_place", ""] {
+            assert_eq!(address_row(seat, "send_to_pane"), None, "{seat:?} has a row");
+        }
+        assert_eq!(address_row("librarian", "send_to_pane"), Some(GRAPH_PANE));
+        let err = pane_send_plan(None, "B", BUILDER, "x.md", Some(FILE), &held()).expect_err("no row, yet planned");
+        assert!(err.contains("no address row"), "{err}");
+        assert!(body("fn librarian_send_to_pane_exec(").contains("address_row(\"librarian\", \"send_to_pane\")"), "the executor reads the table");
+    }
+
+    /// Never MAIN, the librarian, Harmonia or the Third Place, and never a human-driven pane, even holding a "packet".
+    #[test]
+    fn the_fixed_seats_and_a_human_pane_are_refused() {
+        for sid in [MAIN_SID, LIBRARIAN_SID, HARMONIA_SID, THIRD_PLACE_SID] {
+            let err = plan(Some((sid, "committee")), "x.md", Some(FILE), &held()).expect_err("a fixed seat was planned");
+            assert!(err.contains("a builder pane with a live packet only"), "{sid}: {err}");
+        }
+        let err = plan(Some(("0b0b0b0b-0000-4000-8000-0000000000cc", "human")), "x.md", Some(FILE), &held()).expect_err("a human pane");
+        assert!(err.contains("not a committee pane"), "{err}");
+        assert!(plan(None, "x.md", Some(FILE), &held()).expect_err("no pane").contains("no pane has the letter B"));
+    }
+
+    /// A pointer, never prose: one line, a file, outside the private folder (and the private path is not echoed).
+    #[test]
+    fn the_pointer_is_one_line_a_file_and_not_private() {
+        let two = plan(BUILDER, "x.md\nSTOP the build", Some(FILE), &held()).expect_err("a second line went through");
+        assert!(two.contains("one path on one line"), "{two}");
+        let long = "a".repeat(PANE_SEND_PATH_MAX + 1);
+        assert!(plan(BUILDER, &long, Some(FILE), &held()).is_err(), "an over-long pointer went through");
+        let missing = plan(BUILDER, "exo_memory/research/none.md", None, &held()).expect_err("a missing file went through");
+        assert!(missing.contains("is not a file"), "{missing}");
+        let private = plan(BUILDER, "consonance/private/zz_secret.md", Some("C:/r/consonance/private/zz_secret.md"), &held()).expect_err("private");
+        assert!(private.contains("private folder") && !private.contains("zz_secret"), "{private}");
+    }
+
+    /// The head is neither a STOP's (`interrupt_marker`) nor an order's (`supersedes`): an update queues behind the turn, never cuts it.
+    #[test]
+    fn the_update_is_neither_an_interrupt_nor_an_order() {
+        let (msg, _) = plan(BUILDER, "x.md", Some(FILE), &held()).unwrap();
+        assert_eq!(interrupt_marker(&msg), None);
+        assert!(!supersedes(&msg), "the update read as a chair order");
+        assert!(!INTERRUPT_TAGS.iter().any(|t| msg.starts_with(t)), "{msg}");
+    }
+
+    /// GRAPH_PANE is no session: not a fixed seat's sid, and carried by exactly one row.
+    #[test]
+    fn graph_pane_is_no_session_and_one_row_carries_it() {
+        for sid in [MAIN_SID, LIBRARIAN_SID, HARMONIA_SID, THIRD_PLACE_SID] {
+            assert_ne!(GRAPH_PANE, sid);
+        }
+        assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.to == GRAPH_PANE).count(), 1);
+    }
+
+    /// The executor's pane is the live graph's: it reads the registered graphs and who holds what, never a guess.
+    #[test]
+    fn the_executor_reads_the_live_graph_for_the_holder() {
+        let exec = body("fn librarian_send_to_pane_exec(");
+        assert!(exec.contains("graph::live_graphs()") && exec.contains("graph::held_by(&live, &ledger, &letter)"), "{exec}");
+        let src = fs::read_to_string("src/main.rs").unwrap().replace("\r\n", "\n");
+        assert!(src.contains("mcp::ChairCmd::SendToPane { pane, path, reply } => {") && src.contains("librarian_send_to_pane_exec(&chair_handle, &pane, &path)"), "the actuator dispatches it");
+    }
+}
+
 /// L383 (O): THE OLD LOOP OUT. A committee pane's two rings leave the table (row 4, call_chair to MAIN; row 2, call_librarian to
 /// Harmonia, as a pane's verb). What the graph runs on stays: the librarian's ring, the Third Place's, Harmonia's, and the app's own
 /// end ring to Harmonia (`pane_call_librarian_exec`), which no pane can reach.
@@ -27075,7 +27347,8 @@ mod old_loop_out_tests {
     fn the_rows_the_graph_runs_on_stay() {
         let rows: Vec<(&str, &str, &str)> = ADDRESS_TABLE.iter().map(|r| (r.from_seat, r.verb, r.to)).collect();
         // AMENDED, by rule: plus a committee pane's raised hand to MAIN.
-        assert_eq!(rows, vec![("librarian", "call_chair", MAIN_SID), ("third_place", "call_librarian", LIBRARIAN_SID), ("harmonia", "call_librarian", LIBRARIAN_SID), ("committee", "raise_pull", MAIN_SID)]);
+        // AMENDED L397 (pane B), by name, his 05:3x word: plus the librarian's send_to_pane (`pane_verb_row_tests`).
+        assert_eq!(rows, vec![("librarian", "call_chair", MAIN_SID), ("third_place", "call_librarian", LIBRARIAN_SID), ("harmonia", "call_librarian", LIBRARIAN_SID), ("committee", "raise_pull", MAIN_SID), ("librarian", "send_to_pane", GRAPH_PANE)]);
     }
 
     /// The app's end ring reaches Harmonia with no committee row: its destination is the lander's seat, named here, and nothing else.
@@ -32897,6 +33170,81 @@ mod usb_mode_tests {
                 assert!(line.contains("D273 usb"), "{sig}: an untagged mode line: {line}");
             }
         }
+    }
+}
+
+/// L397 (B): THE API-CREDIT SWITCH's field (his 2026-12-21 05:2x: "will start off normally, but can be turned on"), by the usb_mode rule.
+/// Saves work on a TEMP file, never the live one.
+#[cfg(test)]
+mod api_credit_switch_tests {
+    use super::*;
+
+    fn tmp(name: &str, text: Option<&str>) -> crate::test_scratch::Scratch {
+        let d = crate::test_scratch::root().join(format!("creditswitch-{}-{}", std::process::id(), name));
+        let _ = fs::create_dir_all(&d);
+        let p = d.join(".consonance.json");
+        let _ = fs::remove_file(&p);
+        if let Some(t) = text {
+            fs::write(&p, t).unwrap();
+        }
+        crate::test_scratch::Scratch::inside(d, p)
+    }
+    fn read_obj(p: &Path) -> serde_json::Map<String, serde_json::Value> {
+        match serde_json::from_str::<serde_json::Value>(&fs::read_to_string(p).unwrap()).unwrap() {
+            serde_json::Value::Object(m) => m,
+            other => panic!("not an object: {other}"),
+        }
+    }
+
+    #[test]
+    fn absent_is_off() {
+        let (c, bad) = parse_config(r#"{"data_dir":"C:/d"}"#);
+        assert!(!c.api_credit_helpers && bad.is_empty(), "absent is not off, or was complained about: {bad:?}");
+        assert!(!Config::default().api_credit_helpers, "the default is on");
+    }
+
+    #[test]
+    fn a_json_true_is_on() {
+        let (c, bad) = parse_config(r#"{"api_credit_helpers":true}"#);
+        assert!(c.api_credit_helpers && bad.is_empty(), "{bad:?}");
+    }
+
+    #[test]
+    fn false_is_off_and_not_named() {
+        let (c, bad) = parse_config(r#"{"api_credit_helpers":false}"#);
+        assert!(!c.api_credit_helpers && bad.is_empty(), "{bad:?}");
+    }
+
+    /// "true" (a string), 1, null, [true]: OFF, and named as bad, never swallowed.
+    #[test]
+    fn any_other_type_is_off_and_named() {
+        for wrong in [r#"{"api_credit_helpers":"true"}"#, r#"{"api_credit_helpers":1}"#, r#"{"api_credit_helpers":null}"#, r#"{"api_credit_helpers":[true]}"#] {
+            let (c, bad) = parse_config(wrong);
+            assert!(!c.api_credit_helpers, "{wrong} turned it on");
+            assert!(bad.iter().any(|b| b == "api_credit_helpers"), "{wrong} was not named: {bad:?}");
+        }
+    }
+
+    /// A save keeps it ON, through a save of a saved file, and keeps every key the tab does not own.
+    #[test]
+    fn a_save_keeps_it_on() {
+        let p = tmp("on", Some(r#"{"machine_tag":"L","api_credit_helpers":true}"#));
+        save_config_at(&p, &parse_config(&fs::read_to_string(&p).unwrap()).0).unwrap();
+        save_config_at(&p, &parse_config(&fs::read_to_string(&p).unwrap()).0).unwrap();
+        let o = read_obj(&p);
+        assert_eq!(o.get("api_credit_helpers"), Some(&serde_json::json!(true)));
+        assert_eq!(o.get("machine_tag"), Some(&serde_json::json!("L")));
+    }
+
+    /// A save turns it OFF when the tab says so, and a save of a file that never had the key, with the switch OFF, adds none.
+    #[test]
+    fn a_save_turns_it_off_and_an_off_save_adds_no_key() {
+        let p = tmp("off", Some(r#"{"api_credit_helpers":true}"#));
+        save_config_at(&p, &Config::default()).unwrap();
+        assert_eq!(read_obj(&p).get("api_credit_helpers"), Some(&serde_json::json!(false)), "the switch did not turn off");
+        let q = tmp("nokey", Some(r#"{"machine_tag":"L"}"#));
+        save_config_at(&q, &parse_config(&fs::read_to_string(&q).unwrap()).0).unwrap();
+        assert!(!read_obj(&q).contains_key("api_credit_helpers"), "an OFF save added the key");
     }
 }
 
