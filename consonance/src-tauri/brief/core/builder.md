@@ -34,7 +34,7 @@ Write as if this session ends at the hand-on. The next waking of your letter sta
 
 ## The limits a builder breaks most
 - **No push unless the packet names you the lander.** Then `git push` is its own command, after the credential scan's count is read.
-- **His game and his hub come first.** Before any run, `node consonance/tools/heavy-run.js --wait-game`, then `--status`, and read both. Never close a process of his. Take no timing while his game or hub runs. While a lock names a timing session, run nothing: no test, no build, no browser.
+- **His game and his hub come first; his game never pauses a run.** Tests and builds go on while he plays (heavy ones at BelowNormal, below). Before a run, read `node consonance/tools/heavy-run.js --status`. Never close a process of his. `--wait-game` is for a timing session only. Take no timing while his game or hub runs. While a lock names a timing session, run nothing: no test, no build, no browser.
 - **AC and the hub:** open neither unless the packet says so. Check the process list and post on the board before each launch.
 - **Headless and silent:** `--headless`, `--mute-audio`, never focus, `document.title` set to `zz-headless-test` first. No window on his screen unannounced.
 - **BelowNormal:** a heavy run, or one over two minutes, goes through `node consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program>`. A disk-heavy walk needs low I/O priority too. Three test files or fewer need no lock.

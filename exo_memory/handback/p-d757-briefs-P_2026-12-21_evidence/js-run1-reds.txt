@@ -1,0 +1,15 @@
+✖ D454: COMMITTEE's junction incident and LIBRARIAN's notes-path fact fix are said of the keeper's room and machine (3.7312ms)
+✖ D454: no relabelled brief or card names the keeper's product (8.4166ms)
+✖ each seat core, with the shared block where it rides, stays under 12 KB (0.7158ms)
+  Error [RelabelError]: consonance/src-tauri/brief/LIBRARIAN.md: the role site "does not exist on this machine. The notes live in" occurs 0 time(s), registered 1. The dev text moved: re-judge it (role or provenance) in consumer-relabel.js.
+  Error [RelabelError]: consonance/src-tauri/brief/LIBRARIAN.md: the role site "does not exist on this machine. The notes live in" occurs 0 time(s), registered 1. The dev text moved: re-judge it (role or provenance) in consumer-relabel.js.
+  Error [RelabelError]: consonance/src-tauri/brief/LIBRARIAN.md: the role site "does not exist on this machine. The notes live in" occurs 0 time(s), registered 1. The dev text moved: re-judge it (role or provenance) in consumer-relabel.js.
+✖ D454: COMMITTEE's junction incident and LIBRARIAN's notes-path fact fix are said of the keeper's room and machine (3.7312ms)
+  Error [RelabelError]: consonance/src-tauri/brief/LIBRARIAN.md: the role site "does not exist on this machine. The notes live in" occurs 0 time(s), registered 1. The dev text moved: re-judge it (role or provenance) in consumer-relabel.js.
+✖ D454: no relabelled brief or card names the keeper's product (8.4166ms)
+  Error [RelabelError]: consonance/src-tauri/brief/LIBRARIAN.md: the role site "does not exist on this machine. The notes live in" occurs 0 time(s), registered 1. The dev text moved: re-judge it (role or provenance) in consumer-relabel.js.
+✖ each seat core, with the shared block where it rides, stays under 12 KB (0.7158ms)
+  AssertionError [ERR_ASSERTION]: harmonia: 12484 B is not under 12 KB
+ℹ tests 51
+ℹ pass 45
+ℹ fail 6
