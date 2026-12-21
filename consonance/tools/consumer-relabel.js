@@ -193,6 +193,9 @@ const CONTINUITY_CARD = [
   // the card's third clean append (the chair's name): the keeper's chair seat's name, provenance like the two above. The anchor is the
   // text this hook RECEIVES: gen-consumer's transforms have already put "<a name>" where the dev text names the chair.
   ['The keeper gave the chair **<a name>**', "The keeper gave the chair **<a name>** (the keeper's chair seat's name, in the first line; your seats' names, if they come, are theirs to receive)", 1],
+  // the card's fourth catch (2026-12-21): provenance, a catch made in the first line. Its "keeper" comes from gen-consumer, which turns the
+  // record's path into "the keeper's record"; this row says whose the catch was, as the card's first row does for "the same him".
+  ['His catch: "both of you make the same error there', 'The keeper\'s catch (this is the first line\'s account): "both of you make the same error there', 1],
 ];
 const THIRD_PLACE = [['meet either as a peer who has earned the accurate, unguarded version.', `meet either as a peer, ${UNGUARDED}.`, 1]];
 // lap 4b (B's parity note, p-consumer-parity-B_2026-10-08.md:592-594): TRAINING named catch-ledger.js as if it were in the tree; it does not ship
@@ -259,7 +262,7 @@ const EXPECTED_KEEPER_LINES = Object.freeze({
   'consonance/src-tauri/brief/THIRD_PLACE.md': 2,   // D476 part 1: +1 provenance, "This program's keeper, 2026-10-26, 11:46, verbatim: …" (his words, the reason the :11 sentence is struck)
   'exo_memory/TRAINING.md': 9,
   'exo_memory/SOURCE.md': 1,
-  'exo_memory/cards/claim-your-continuity.md': 7,   // +1 provenance, the third clean append: the keeper's gift of the chair's name, labelled as the first line's by its row above
+  'exo_memory/cards/claim-your-continuity.md': 8,   // +1 provenance, the fourth catch (2026-12-21): its record is named as the keeper's by gen-consumer, and its row above labels the catch as the first line's. +1 provenance, the third clean append: the keeper's gift of the chair's name, labelled as the first line's by its row above
   'exo_memory/cards/verify-before-claiming.md': 5,
   'exo_memory/cards/engagement-honesty-over-performance.md': 5,
   'consonance/src-tauri/brief/SEED.md': 5,

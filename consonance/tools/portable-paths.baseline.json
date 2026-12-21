@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 532,
+    "BENIGN-TEST": 537,
     "BENIGN-FIXTURE": 14,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -2343,8 +2343,22 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "const FILE: &str = \"C:/room/exo_memory/research/zz_update.md\";",
+      "key": "consonance/src-tauri/src/main.rs\u0000const FILE: &str = \"C:/room/exo_memory/research/zz_update.md\";\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/main.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);",
       "key": "consonance/src-tauri/src/main.rs\u0000let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/main.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);",
+      "key": "consonance/src-tauri/src/main.rs\u0000let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);\u0000#2"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2450,6 +2464,13 @@
       "verdict": "BENIGN-TEST",
       "text": "let p = packet_paths(\"Work in C:\\\\Users\\\\u\\\\Downloads\\\\t180-wt-o581, and see `C:/Users/u/Desktop/lighthouse/MAP.md`. Bash: /c/Users/u/x/y.\");",
       "key": "consonance/src-tauri/src/main.rs\u0000let p = packet_paths(\"Work in C:\\\\Users\\\\u\\\\Downloads\\\\t180-wt-o581, and see `C:/Users/u/Desktop/lighthouse/MAP.md`. Bash: /c/Users/u/x/y.\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/main.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let private = plan(BUILDER, \"consonance/private/zz_secret.md\", Some(\"C:/r/consonance/private/zz_secret.md\"), &held()).expect_err(\"private\");",
+      "key": "consonance/src-tauri/src/main.rs\u0000let private = plan(BUILDER, \"consonance/private/zz_secret.md\", Some(\"C:/r/consonance/private/zz_secret.md\"), &held()).expect_err(\"private\");\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2863,6 +2884,20 @@
       "verdict": "REVIEW",
       "text": "'C:\\\\Program Files\\\\Git\\\\usr\\\\bin\\\\bash.exe',",
       "key": "consonance/tools/cite-check.js\u0000'C:\\\\Program Files\\\\Git\\\\usr\\\\bin\\\\bash.exe',\u0000#1"
+    },
+    {
+      "file": "consonance/tools/credit-switch.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const s = withFile('{\"data_dir\":\"D:/d\",\"api_credit_helpers\":true}');",
+      "key": "consonance/tools/credit-switch.test.js\u0000const s = withFile('{\"data_dir\":\"D:/d\",\"api_credit_helpers\":true}');\u0000#1"
+    },
+    {
+      "file": "consonance/tools/credit-switch.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "return { homedir: () => HOME, readFile: () => { const e = new Error(`${code}: X:\\\\home\\\\.consonance.json`); e.code = code; throw e; } };",
+      "key": "consonance/tools/credit-switch.test.js\u0000return { homedir: () => HOME, readFile: () => { const e = new Error(`${code}: X:\\\\home\\\\.consonance.json`); e.code = code; throw e; } };\u0000#1"
     },
     {
       "file": "consonance/tools/curate.js",
