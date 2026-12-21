@@ -68,6 +68,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `path_forward_2026-12-06.md`: The path forward: three primed research agents (librarian, L, 2026-12-06 07:0x)
 - `procedural_animation_techniques_open_materials_2026-11-15.md`: Procedural animation techniques from open materials: rules and numbers (a research agent's report, 2026-11-15)
 - `quiet_standing_and_sprint_arm_2026-11-15.md`: Quiet standing, idle movement, and the arm at sprint speed in non-elite runners (a research agent's report, 2026-11-15)
+- `rattle_verified_language_2026-12-21.md`: Rattle, Anthropic's verified Rust-like language (Dec 17): contracts, proofs to x86, its trusted base, against how the room checks (2026-12-21)
 - `realtyre_synthesis_2026-12-07.md`: The real-tyre AI: synthesis of eight Fable agents, 2026-12-07 ~18:20 D
 - `reflection_point_hub_2026-12-12.md`: The Reflection Point as the hub world: what it is, how to draw it inside the bar, and what makes every car's piece one place
 - `reflection_point_vibe_2026-12-12.md`: The Reflection Point's vibe: what trip reports see and feel, and how speed is seen, for a realm of LIGHT (L344 P, machine L, 2026-12-12)
