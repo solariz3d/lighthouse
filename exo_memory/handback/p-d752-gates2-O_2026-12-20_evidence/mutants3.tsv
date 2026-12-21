@@ -1,0 +1,8 @@
+BASE consonance/hooks/delete-gate.test.js	exit 0; ℹ tests 33 ℹ fail 0
+F1 a cut cd computes its own folder	KILLED by 1: RED (E, D752 review2): a delete inside a clean folder reached by a quoted cd is allowed, never refused for the home folder's junctions
+F2 a cut at a quote is not seen as a cut	KILLED by 1: RED (E, D752 review2): a delete inside a clean folder reached by a quoted cd is allowed, never refused for the home folder's junctions
+F3 a cut cd keeps the folder it had	KILLED by 2: RED (A F1): a relative target after `cd <dir> &&` is read against the cd, not the session cwd | RED (E, D752 review2): a delete inside a clean folder reached by a quoted cd is allowed, never refused for the home folder's junctions
+F4 the first reading records the session folder	KILLED by 2: RED (A F1): a relative target after `cd <dir> &&` is read against the cd, not the session cwd | RED (E, D752 review2): a delete inside a clean folder reached by a quoted cd is allowed, never refused for the home folder's junctions
+F5 the second reading skips - as a flag	KILLED by 1: RED (O, home property): a `cd -` hidden in a -c string or $( ) never reads as home, so a home junction is not named for a delete it does not reach
+F6 both readings take - as cd -	SURVIVED
+F7 the offset match excludes the piece end	SURVIVED

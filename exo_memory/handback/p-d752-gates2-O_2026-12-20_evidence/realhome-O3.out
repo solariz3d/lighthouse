@@ -1,0 +1,16 @@
+$ node realhome.cjs <base> <O, third fix> <clean> '*'
+base: allow in 41 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/o-d752-gates2-ev/realhome-clean\" && rm -rf *"
+head: allow in 40 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/o-d752-gates2-ev/realhome-clean\" && rm -rf *"
+clean/build intact: [33mtrue[39m
+$ node realhome.cjs <base> <O, third fix> <clean> '.'
+base: allow in 40 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/o-d752-gates2-ev/realhome-clean\" && rm -rf ."
+head: allow in 39 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/o-d752-gates2-ev/realhome-clean\" && rm -rf ."
+clean/build intact: [33mtrue[39m
+$ node realhome.cjs <base> <O, third fix> <clean> './*'
+base: allow in 41 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/o-d752-gates2-ev/realhome-clean\" && rm -rf ./*"
+head: allow in 39 ms | home=C:\Users\nname | "cd \"C:/consonance-scratch/o-d752-gates2-ev/realhome-clean\" && rm -rf ./*"
+clean/build intact: [33mtrue[39m
+$ node realhome.cjs <base> <O, third fix> <clean> '*' ps
+base: allow in 40 ms | home=C:\Users\nname | "Set-Location \"C:/consonance-scratch/o-d752-gates2-ev/realhome-clean\"; Remove-Item -Recurse -Force *"
+head: allow in 37 ms | home=C:\Users\nname | "Set-Location \"C:/consonance-scratch/o-d752-gates2-ev/realhome-clean\"; Remove-Item -Recurse -Force *"
+clean/build intact: [33mtrue[39m

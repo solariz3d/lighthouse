@@ -148,6 +148,39 @@ test('a delete inside a -c string whose target is a quoted path with a space is 
   }
   assert.equal(fs.readFileSync(path.join(precious, 'keep.txt'), 'utf8'), 'irreplaceable');
 });
+// E's review2 row (home-row.test.cjs), lifted: the second reading cut `cd "<dir>"` to a bare cd, moved to HOME, and refused a clean `rm -rf *` for the
+// home folder's junctions, telling the seat to rmdir them. Every Windows profile holds junctions, so a fixture home with one stands in for it.
+test('RED (E, D752 review2): a delete inside a clean folder reached by a quoted cd is allowed, never refused for the home folder\'s junctions', () => {
+  const root = tmp('dghr-'), home = path.join(root, 'home'), keep = path.join(root, 'keep'), clean = path.join(root, 'clean').replace(/\\/g, '/');
+  for (const d of [home, keep, path.join(clean, 'build')]) fs.mkdirSync(d, { recursive: true });
+  fs.symlinkSync(keep, path.join(home, 'Application Data'), 'junction');
+  const env = { ...process.env, CONSONANCE_DATA: path.join(root, 'data'), CONSONANCE_DREAM: '', USERPROFILE: home, HOME: home };
+  for (const [tool, c] of [['Bash', `cd "${clean}" && rm -rf *`], ['Bash', `cd "${clean}" && rm -rf .`], ['Bash', `cd '${clean}' && rm -rf ./*`], ['PowerShell', `Set-Location "${clean}"; Remove-Item -Recurse -Force *`],
+    ['PowerShell', `Set-Location -Path "${clean}"; Remove-Item -Recurse -Force *`]]) {
+    const r = spawnSync(process.execPath, [HOOK], { input: JSON.stringify(cmd(c, root, tool)), encoding: 'utf8', env, timeout: 20000 });
+    assert.equal(/"permissionDecision"\s*:\s*"deny"/.test(r.stdout), false, `${c}\n${r.stdout}`);
+  }
+});
+test('RED (O, home property): a `cd -` hidden in a -c string or $( ) never reads as home, so a home junction is not named for a delete it does not reach', () => {
+  const root = tmp('dghr-'), home = path.join(root, 'home'), keep = path.join(root, 'keep'), cwd = path.join(root, 'cwd');
+  fs.mkdirSync(path.join(home, 'wt'), { recursive: true }); fs.mkdirSync(keep); fs.mkdirSync(cwd);
+  fs.symlinkSync(keep, path.join(home, 'wt', 'reads'), 'junction');
+  const env = { ...process.env, CONSONANCE_DATA: path.join(root, 'data'), CONSONANCE_DREAM: '', USERPROFILE: home, HOME: home };
+  for (const [tool, c] of [['PowerShell', "pwsh -c 'cd - ; rm -rf wt'"], ['Bash', 'bash -c "cd - ; rm -rf wt"'], ['Bash', 'echo "$(cd - ; rm -rf wt)"']]) {
+    const r = spawnSync(process.execPath, [HOOK], { input: JSON.stringify(cmd(c, cwd, tool)), encoding: 'utf8', env, timeout: 20000 });
+    assert.equal(/"permissionDecision"\s*:\s*"deny"/.test(r.stdout), false, `${c}\n${r.stdout}`);
+  }
+});
+test('a bare cd still reads as home in both readings: a delete after it that reaches a home junction is refused', () => {
+  const root = tmp('dghr-'), home = path.join(root, 'home'), keep = path.join(root, 'keep');
+  fs.mkdirSync(path.join(home, 'wt'), { recursive: true }); fs.mkdirSync(keep);
+  fs.symlinkSync(keep, path.join(home, 'wt', 'reads'), 'junction');
+  const env = { ...process.env, CONSONANCE_DATA: path.join(root, 'data'), CONSONANCE_DREAM: '', USERPROFILE: home, HOME: home };
+  for (const c of ['cd && rm -rf wt', 'cd && echo "$(rm -rf wt)"']) {
+    const r = spawnSync(process.execPath, [HOOK], { input: JSON.stringify(cmd(c, root)), encoding: 'utf8', env, timeout: 20000 });
+    assert.equal(/"permissionDecision"\s*:\s*"deny"/.test(r.stdout), true, `${c}\n${r.stdout}`);
+  }
+});
 test('a target named in both readings of a command (as written, and with ( ) { } & quotes and backticks as breaks) is checked once', () => {
   const t = tree({ link: false });
   const d = G.decide('echo "(x)" && rm -rf worktree', t.root);

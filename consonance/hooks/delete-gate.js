@@ -74,24 +74,41 @@ function stripHeredocs(command) {
  * the gate does not read quotes (D752 gates2: a quote-aware split let through deletes this one refused; a grep whose pattern spells a delete is refused).
  * Then the command is read a SECOND time with ( ) { } & quotes and backticks as breaks too, so a delete that opens a quoted string (`pwsh -c 'Remove-Item
  * -Recurse x'`), sits inside $( ) / `…` / { }, or follows a lone & (Bash's background, PowerShell's call) is a segment of its own; each reading starts from
- * the session's cwd. More segments, never fewer: the first reading is the split as it always was, and only it reads a quoted path or cd target whole. The
- * second reading's extra targets can only add refusals (a quoted `cd "a b"` reads there as a bare cd, home).
+ * the session's cwd. More segments, never fewer: the first reading is the split as it always was, and only it reads a quoted path or cd target whole.
+ * A cd in the second reading that ENDS AT A BREAK (`cd "C:/x"`, `cd C:/"a b"`, `Set-Location -Path "x"`) may have lost its argument to the break, so it
+ * computes no folder of its own: it takes the folder the first reading is in at the same place (D752 review2: it read as a bare cd, moved to HOME, and a
+ * clean `cd "<dir>" && rm -rf *` was refused for the profile's own junctions, with a reason telling the seat to rmdir them). The readings line up by
+ * offset: the second replaces one character with one.
  */
+const SEP = /&&|\|\||[;|\n]/g;
+/** One reading's pieces, each with the offset it starts at: the same pieces as `.split(SEP)`. */
+function pieces(s) {
+  const out = []; let at = 0;
+  for (const m of s.matchAll(SEP)) { out.push({ seg: s.slice(at, m.index), at }); at = m.index + m[0].length; }
+  out.push({ seg: s.slice(at), at });
+  return out;
+}
 function segments(command, cwd) {
-  const out = [], text = stripHeredocs(command), readings = [text], broken = text.replace(/[`(){}&'"]/g, '\n');
-  if (broken !== text) readings.push(broken);
-  for (const reading of readings) {
+  const out = [], text = stripHeredocs(command), broken = text.replace(/[`(){}&'"]/g, '\n');
+  const firstDirs = [];   // [{ at, end, dir }]: the first reading's folder after each of its pieces
+  for (const reading of broken !== text ? [text, broken] : [text]) {
+    const second = reading !== text;
     let dir = path.resolve(cwd || process.cwd());
-    for (const seg of reading.split(/&&|\|\||[;|\n]/)) {
-      const w = words(seg.trim()); if (!w.length) continue;
-      const lead = w[0].toLowerCase();
+    for (const { seg, at } of pieces(reading)) {
+      const w = words(seg.trim()), lead = w.length ? w[0].toLowerCase() : '';
       if (['cd', 'pushd', 'set-location', 'sl', 'chdir'].includes(lead)) {
-        let arg = null;
-        for (let i = 1; i < w.length; i++) { if (/^-(?:path|literalpath|lp)$/i.test(w[i])) { arg = w[i + 1]; break; } if (!w[i].startsWith('-')) { arg = w[i]; break; } }
-        if (arg === null) dir = os.homedir(); else if (arg !== '-') dir = path.resolve(dir, toPath(arg));
-        continue;
-      }
-      out.push({ words: w, dir });
+        if (second && at + seg.length < text.length && /[`(){}'"]/.test(text[at + seg.length])) {
+          const f = firstDirs.find((p) => p.at <= at && at <= p.end);
+          if (f) dir = f.dir;
+        } else {
+          let arg = null;
+          // `-` is a flag to the first reading, kept as base read it (a `cd -` there reads as home); the second reading takes it as `cd -`, which stays put,
+          // so a cd hidden in a -c string or $( ) never sends a target home that base never saw.
+          for (let i = 1; i < w.length; i++) { if (/^-(?:path|literalpath|lp)$/i.test(w[i])) { arg = w[i + 1]; break; } if (!w[i].startsWith('-') || (second && w[i] === '-')) { arg = w[i]; break; } }
+          if (arg === null) dir = os.homedir(); else if (arg !== '-') dir = path.resolve(dir, toPath(arg));
+        }
+      } else if (w.length) out.push({ words: w, dir });
+      if (!second) firstDirs.push({ at, end: at + seg.length, dir });
     }
   }
   return out;
