@@ -1,0 +1,9 @@
+OWED C:\consonance-scratch\p-d755-records (d755-records-P): HEAD c51d91818 is not on origin
+OWED C:\consonance-scratch\e-d755-wt (d755-wt-E): HEAD 002a8bf3c is not on origin
+OWED C:\consonance-scratch\p-d743-recall (d743-recall-P): HEAD 5a4821e3c is not on origin
+  item C:\consonance-scratch\p-d742-recall (d742-recall-P): HEAD 95af014a5 is not on origin
+  item C:\consonance-scratch\e-d739-fresh-review-ev (detached): HEAD f3ea74422 is not on origin
+  item C:\consonance-scratch\p-d738-g2probe (close-d755/p-d738-g2probe): HEAD 7d7fd44d8 is not on origin
+  item C:\consonance-scratch\e-d734\wt (d734-control-E): HEAD 93f82b415 is not on origin
+  item C:\consonance-scratch\p-d707\trial (detached): HEAD 7f4363ca5 is not on origin
+e/p lines: 8 · worktree items total: 68
