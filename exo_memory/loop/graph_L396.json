@@ -1,0 +1,14 @@
+{
+  "lap": "L396",
+  "base": { "C:/Consonance/lighthouse": "a23576435481b8fcecb215e17eb0025cf839ab09" },
+  "nodes": [
+    { "id": "meterfix", "pane": "O", "packet": "exo_memory/loop/packet_l396_meterfix_2026-12-21.md", "handback": "exo_memory/handback/p-l396-meterfix-O_2026-12-21.md",
+      "allow": ["consonance/tools/job-context.js", "consonance/tools/job-context.test.js", "consonance/tools/fixtures/job-context/**", "consonance/tools/usage-ledger.js", "consonance/tools/usage-ledger.test.js", "consonance/tools/chain-status.js", "consonance/tools/chain-status.test.js", "consonance/src-tauri/src/MAP.md"],
+      "tests": ["consonance/tools/job-context.test.js", "consonance/tools/usage-ledger.test.js", "consonance/tools/chain-status.test.js"] },
+    { "id": "readerfix", "pane": "C", "packet": "exo_memory/loop/packet_l396_readerfix_2026-12-21.md", "handback": "exo_memory/handback/p-l396-readerfix-C_2026-12-21.md",
+      "allow": ["consonance/tools/haiku-reader.js", "consonance/tools/haiku-reader.test.js", "consonance/tools/fixtures/haiku-reader/sample.txt", "consonance/src-tauri/src/mcp.rs", "exo_memory/handback/p-l395-reader-C_2026-12-21.md"],
+      "tests": ["consonance/tools/haiku-reader.test.js"] }
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope", "tests", "verdict"]
+}
