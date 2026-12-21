@@ -33,11 +33,9 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Wide reads go to room-reader (the small bench).
 - Going fresh at BUILDING.md:177-189’s triggers is his standing word (12-19 09:42; again 12-20 02:4x). Only a cut outside them (mid-lap, /compact, a test) needs his word for that seat.
 - A keep-warm visit is not a reason to say "ok" while my carry's NEXT is unopened. The [next pass] wake line is live; the work visit lands at his relaunch.
-- Relaunch is his window: it makes the red route, the verdict gate and the work visit live. Until then a red rings MAIN.
 - D733 stays open, parked at his order (map_recall_lighthouse_2026-12-18-D.md:10); its STALE line in check 7 is true.
 - Ledger: register_graph root delivery is not counted, so `dispatched` is refused after registration; post a board row instead.
 - A widening given on the board re-registers the graph in the same turn: the scope gate reads the graph, not the board (D745).
-- Not built, his calls: gap 6 (where broken work lands; 12-16 rule operates) and gap 7 (the three-pass bound, the librarian's proposal).
 - Held behind the pass loop, his order: recall pass 3 (meaning-based routes, his choice), D733 (5b minus piece 5), the two merges, lap 6's owed checks. E's C:/consonance-scratch/e-d734/replay/ delete is his word.
 - Packets that make a model call name the model (default fable since 12-18).
 
