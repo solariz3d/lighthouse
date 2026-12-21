@@ -11,6 +11,7 @@ const R = require('./haiku-reader.js');
 const FIX = path.join(__dirname, 'fixtures', 'haiku-reader');
 const KEY = 'test-key-0123456789abcdef';
 const ENV = { [R.KEY_VAR]: KEY };
+const ON = () => ({ on: true, why: 'test: on' }); // L397: the reader obeys the API-credit switch; every test below runs it on
 
 function tmp() { return fs.mkdtempSync(path.join(os.tmpdir(), 'haiku-reader-')); }
 function answer(ranges, extra = {}) {
@@ -36,7 +37,7 @@ async function run(opts) {
   const dir = tmp();
   const ledger = path.join(dir, 'usage.jsonl');
   try {
-    const r = await R.read({ root: FIX, ledger, env: ENV, ...opts });
+    const r = await R.read({ root: FIX, ledger, env: ENV, credit: ON, ...opts });
     const rows = fs.existsSync(ledger) ? fs.readFileSync(ledger, 'utf8').trim().split('\n').map((l) => JSON.parse(l)) : [];
     return { ...r, rows };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
@@ -125,7 +126,7 @@ test('a path into the private folder is refused without echoing it, and no call 
     fs.mkdirSync(path.join(dir, 'consonance', 'private'), { recursive: true });
     fs.writeFileSync(path.join(dir, 'consonance', 'private', 'note.txt'), 'x\n');
     const fetchImpl = fetchOf({ body: answer([]) });
-    const r = await R.read({ path: 'consonance\\Private\\note.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, fetchImpl });
+    const r = await R.read({ path: 'consonance\\Private\\note.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, credit: ON, fetchImpl });
     assert.deepStrictEqual([r.exitCode, r.text.includes('note.txt'), fetchImpl.calls.length], [2, false, 0]);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
@@ -142,7 +143,7 @@ test('a junction whose target is the private folder is refused by its real path'
     fs.writeFileSync(path.join(dir, 'consonance', 'private', 'note.txt'), 'x\n');
     fs.symlinkSync(path.join(dir, 'consonance', 'private'), path.join(dir, 'door'), 'junction');
     const fetchImpl = fetchOf({ body: answer([]) });
-    const r = await R.read({ path: 'door/note.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, fetchImpl });
+    const r = await R.read({ path: 'door/note.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, credit: ON, fetchImpl });
     assert.deepStrictEqual([r.exitCode, r.text, fetchImpl.calls.length], [2, 'haiku-reader REFUSED: the path resolves into the private folder (the path is not echoed)', 0]);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
@@ -160,7 +161,7 @@ test('a directory, a missing file and a binary file are each refused before any 
     fs.writeFileSync(path.join(dir, 'bin.dat'), Buffer.from([0x50, 0x4b, 0x00, 0x01]));
     fs.mkdirSync(path.join(dir, 'sub'));
     const fetchImpl = fetchOf({ body: answer([]) });
-    const go = (p) => R.read({ path: p, question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, fetchImpl });
+    const go = (p) => R.read({ path: p, question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, credit: ON, fetchImpl });
     const out = await Promise.all(['sub', 'nope.txt', 'bin.dat'].map(go));
     assert.deepStrictEqual([out.map((o) => o.exitCode), out.map((o) => /directory|no such file|binary/.test(o.text)), fetchImpl.calls.length],
       [[2, 2, 2], [true, true, true], 0]);
@@ -173,7 +174,7 @@ test('a file carrying a credential shape is refused, and nothing is sent', async
     const shaped = ['sk', 'ant', 'api03', 'a'.repeat(30)].join('-'); // built here so no key-shaped literal sits in the repo
     fs.writeFileSync(path.join(dir, 'env.txt'), `ANTHROPIC_API_KEY=${shaped}\n`);
     const fetchImpl = fetchOf({ body: answer([]) });
-    const r = await R.read({ path: 'env.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, fetchImpl });
+    const r = await R.read({ path: 'env.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, credit: ON, fetchImpl });
     assert.deepStrictEqual([r.exitCode, /credential's shape/.test(r.text), r.text.includes(shaped), fetchImpl.calls.length], [2, true, false, 0]);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
@@ -186,7 +187,7 @@ test('a file over one chunk is split, each chunk sent its own lines, and the ran
     fs.writeFileSync(path.join(dir, 'big.txt'), Array.from({ length: n }, () => line).join('\n') + '\n');
     const spans = R.chunk(Array.from({ length: n }, () => line));
     const fetchImpl = fetchOf({ body: answer([{ start: spans[0][1] - 1, end: spans[0][1] }]) }, { body: answer([{ start: spans[1][0], end: spans[1][0] + 1 }]) });
-    const r = await R.read({ path: 'big.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, fetchImpl });
+    const r = await R.read({ path: 'big.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, credit: ON, fetchImpl });
     assert.deepStrictEqual([spans.length, fetchImpl.calls.length, r.exitCode, r.text.split('\n')[0].includes(`ranges ${spans[0][1] - 1}-${spans[1][0] + 1}`)], [2, 2, 0, true]);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
@@ -203,7 +204,7 @@ test('a file needing more than MAX_CHUNKS calls is refused before any call', asy
     const per = R.CHUNK_EST_TOKENS * 2.5;
     fs.writeFileSync(path.join(dir, 'huge.txt'), Array.from({ length: Math.ceil((R.MAX_CHUNKS + 1) * per / 1000) }, () => 'z'.repeat(999)).join('\n'));
     const fetchImpl = fetchOf({ body: answer([]) });
-    const r = await R.read({ path: 'huge.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, fetchImpl });
+    const r = await R.read({ path: 'huge.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, credit: ON, fetchImpl });
     assert.deepStrictEqual([r.exitCode, /the cap is 4/.test(r.text), fetchImpl.calls.length], [2, true, 0]);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
@@ -218,7 +219,7 @@ test('an answer quoting more than MAX_QUOTED_LINES lines is an error', async () 
   const dir = tmp();
   try {
     fs.writeFileSync(path.join(dir, 'long.txt'), Array.from({ length: 400 }, (_, i) => `line ${i + 1}`).join('\n'));
-    const r = await R.read({ path: 'long.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, fetchImpl: fetchOf({ body: answer([{ start: 1, end: 400 }]) }) });
+    const r = await R.read({ path: 'long.txt', question: 'q', root: dir, ledger: path.join(dir, 'u.jsonl'), env: ENV, credit: ON, fetchImpl: fetchOf({ body: answer([{ start: 1, end: 400 }]) }) });
     assert.deepStrictEqual([r.exitCode, /chose 400 lines, over the cap of 300/.test(r.text)], [1, true]);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
@@ -226,4 +227,98 @@ test('an answer quoting more than MAX_QUOTED_LINES lines is an error', async () 
 test('an empty question is refused', async () => {
   const r = await run({ path: 'sample.txt', question: '  ', fetchImpl: fetchOf({ body: answer([]) }) });
   assert.strictEqual(r.exitCode, 2);
+});
+
+// ---- L397: the API-credit switch, and the shared caller `ask` ----
+const OFF = () => ({ on: false, why: 'api_credit_helpers is absent from ~/.consonance.json' });
+/** An env that counts every touch of the key's variable (get, has, descriptor). */
+function countingEnv(base) {
+  const touches = { n: 0 };
+  const hit = (p) => { if (p === R.KEY_VAR) touches.n++; };
+  const env = new Proxy(base, {
+    get(t, p) { hit(p); return t[p]; },
+    has(t, p) { hit(p); return p in t; },
+    getOwnPropertyDescriptor(t, p) { hit(p); return Object.getOwnPropertyDescriptor(t, p); },
+  });
+  return { env, touches };
+}
+
+test('with the switch off the reader says so, makes no call and never reads the key', async () => {
+  const fetchImpl = fetchOf({ body: answer([]) });
+  const { env, touches } = countingEnv({ [R.KEY_VAR]: KEY });
+  const r = await run({ path: 'sample.txt', question: 'q', env, credit: OFF, fetchImpl });
+  assert.deepStrictEqual([r.exitCode, r.text, fetchImpl.calls.length, touches.n, r.rows.length],
+    [2, 'haiku-reader off: the API-credit switch is off in Settings; no call was made (api_credit_helpers is absent from ~/.consonance.json)', 0, 0, 0]);
+});
+
+test('the switch is read before the arguments: an empty question with the switch off still answers off', async () => {
+  const r = await run({ question: '', credit: OFF, fetchImpl: fetchOf({ body: answer([]) }) });
+  assert.match(r.text, /^haiku-reader off: /);
+});
+
+test('a switch that throws is off, and nothing is called', async () => {
+  const fetchImpl = fetchOf({ body: answer([]) });
+  const r = await run({ path: 'sample.txt', question: 'q', credit: () => { throw new Error('boom'); }, fetchImpl });
+  assert.deepStrictEqual([r.exitCode, /^haiku-reader off: .*\(the switch could not be read\)$/.test(r.text), fetchImpl.calls.length], [2, true, 0]);
+});
+
+test('the reader goes out at effort high and its ledger row says job read and effort high', async () => {
+  const fetchImpl = fetchOf({ body: answer([{ start: 1, end: 1 }]) });
+  const r = await run({ path: 'sample.txt', question: 'q', fetchImpl });
+  assert.deepStrictEqual([fetchImpl.calls[0].body.output_config.effort, r.rows[0].job, r.rows[0].effort], ['high', 'read', 'high']);
+});
+
+async function askRun(opts) {
+  const dir = tmp();
+  const ledger = path.join(dir, 'usage.jsonl');
+  try {
+    const r = await R.ask({ job: 'trim', prompt: 'pick the lines', ledger, env: ENV, credit: ON, ...opts });
+    const rows = fs.existsSync(ledger) ? fs.readFileSync(ledger, 'utf8').trim().split('\n').map((l) => JSON.parse(l)) : [];
+    return { ...r, rows };
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
+
+test('ask with the switch off returns off, makes no call and never reads the key', async () => {
+  const fetchImpl = fetchOf({ body: answer([]) });
+  const { env, touches } = countingEnv({ [R.KEY_VAR]: KEY });
+  const r = await askRun({ env, credit: OFF, fetchImpl });
+  assert.deepStrictEqual([r.ok, r.kind, fetchImpl.calls.length, touches.n, r.rows.length], [false, 'off', 0, 0, 0]);
+});
+
+test('ask with the switch on and no key falls back, naming the job once, with no call and no row', async () => {
+  const fetchImpl = fetchOf({ body: answer([]) });
+  const r = await askRun({ env: {}, fetchImpl });
+  assert.deepStrictEqual([r.ok, r.kind, r.text.match(/fallback/g).length, r.text.includes('the trim job does what it did before'), fetchImpl.calls.length, r.rows.length],
+    [false, 'no-key', 1, true, 0, 0]);
+});
+
+test('ask returns the parsed answer and writes one row with the job, effort high and the price', async () => {
+  const fetchImpl = fetchOf({ body: answer([{ start: 2, end: 3 }]) });
+  const r = await askRun({ schema: { type: 'object' }, fetchImpl });
+  assert.deepStrictEqual([r.ok, r.json, fetchImpl.calls[0].body.model, fetchImpl.calls[0].body.output_config.effort, r.rows.length, r.rows[0].job, r.rows[0].effort, r.rows[0].usd],
+    [true, { ranges: [{ start: 2, end: 3 }] }, 'claude-haiku-5-5', 'high', 1, 'trim', 'high', (400 * 0.10 + 30 * 0.50) / 1e6]);
+});
+
+test('ask refuses a prompt over the 100K line by estimate, before any call', async () => {
+  const fetchImpl = fetchOf({ body: answer([]) });
+  const r = await askRun({ prompt: 'w'.repeat(R.TIER_THRESHOLD * 2.5 + 10), fetchImpl });
+  assert.deepStrictEqual([r.kind, /over the 100000 line/.test(r.text), fetchImpl.calls.length], ['refused', true, 0]);
+});
+
+test('ask refuses a job name that is not a plain lower-case name', async () => {
+  const fetchImpl = fetchOf({ body: answer([]) });
+  const got = await Promise.all(['', 'Trim', 'a b', 'x'.repeat(41)].map((job) => askRun({ job, fetchImpl })));
+  assert.deepStrictEqual([got.map((g) => g.kind), fetchImpl.calls.length], [['refused', 'refused', 'refused', 'refused'], 0]);
+});
+
+test('ask refuses a prompt carrying a credential shape, and sends nothing', async () => {
+  const shaped = ['sk', 'ant', 'api03', 'b'.repeat(30)].join('-');
+  const fetchImpl = fetchOf({ body: answer([]) });
+  const r = await askRun({ prompt: `log line ${shaped}`, fetchImpl });
+  assert.deepStrictEqual([r.kind, r.text.includes(shaped), fetchImpl.calls.length], ['refused', false, 0]);
+});
+
+test('ask turns an HTTP error into kind error with its row written, the key scrubbed', async () => {
+  const r = await askRun({ fetchImpl: fetchOf({ status: 401, body: `bad key ${KEY}` }) });
+  assert.deepStrictEqual([r.ok, r.kind, r.text.includes(KEY), r.rows.length, r.rows[0].status, r.rows[0].job], [false, 'error', false, 1, 401, 'trim']);
 });
