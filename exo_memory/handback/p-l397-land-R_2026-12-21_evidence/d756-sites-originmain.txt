@@ -1,0 +1,16 @@
+consonance/hooks/dispatch-gate.test.js:1371
+consonance/hooks/dispatch-gate.test.js:1380
+consonance/hooks/dispatch-gate.test.js:1399
+consonance/tools/credit-switch.test.js:15
+consonance/tools/credit-switch.test.js:19
+consonance/tools/haiku-reader.test.js:153
+exo_memory/research/api_credit_lane_2026-12-21.md:17
+exo_memory/research/haiku_seams_consonance_2026-12-21.md:3
+exo_memory/research/token_plumbing_measured_2026-12-21.md:10
+exo_memory/research/token_plumbing_measured_2026-12-21.md:11
+exo_memory/research/token_plumbing_measured_2026-12-21.md:19
+exo_memory/research/token_plumbing_measured_2026-12-21.md:20
+exo_memory/research/token_plumbing_measured_2026-12-21.md:21
+exo_memory/research/token_plumbing_measured_2026-12-21.md:9
+exo_memory/research/token_plumbing_prior_2026-12-21.md:3
+exo_memory/research/token_plumbing_prior_2026-12-21.md:62

@@ -1,0 +1,25 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+tree: 3fa54a453bbc5ccd48b8c8b954fc0f14a6a95cc3 dirty=0
+ctl:  dac111ace553f177c443af3651f5b86ce608baba dirty=0
+CARGO_TARGET_DIR=C:\consonance-scratch\.build\R
+start 10:18:20
+STEP cargo-named RC 0 SECS 54 (10:19:14)
+STEP f1-guarded-1 RC 0 SECS 23 (10:19:37)
+STEP f1-guarded-2 RC 0 SECS 17 (10:19:54)
+STEP f1-guarded-3 RC 0 SECS 16 (10:20:10)
+STEP f1-guarded-4 RC 0 SECS 17 (10:20:28)
+STEP f1-guarded-5 RC 0 SECS 17 (10:20:45)
+STEP f1-guarded-6 RC 0 SECS 17 (10:21:02)
+STEP f1-guarded-7 RC 0 SECS 17 (10:21:19)
+STEP f1-guarded-8 RC 0 SECS 17 (10:21:36)
+STEP f1-unguarded-1 RC 0 SECS 40 (10:22:17)
+STEP f1-unguarded-2 RC 0 SECS 16 (10:22:33)
+STEP f1-unguarded-3 RC 0 SECS 17 (10:22:50)
+STEP f1-unguarded-4 RC 0 SECS 17 (10:23:07)
+STEP f1-unguarded-5 RC 0 SECS 18 (10:23:25)
+STEP f1-unguarded-6 RC 0 SECS 17 (10:23:42)
+STEP f1-unguarded-7 RC 0 SECS 18 (10:24:00)
+STEP f1-unguarded-8 RC 101 SECS 1 (10:24:01)
+WALL 341s
+tree after: dirty=0
+heavy-run exit 0

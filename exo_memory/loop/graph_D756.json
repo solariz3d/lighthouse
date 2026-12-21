@@ -1,0 +1,11 @@
+{
+  "lap": "D756",
+  "base": { "C:/Users/nname/Desktop/lighthouse": "3fa54a453bbc5ccd48b8c8b954fc0f14a6a95cc3" },
+  "nodes": [
+    { "id": "fix", "pane": "A", "packet": "exo_memory/loop/packet_l397_fix_r2_2026-12-21.md", "handback": "exo_memory/handback/p-l397-fix-A_2026-12-21.md",
+      "allow": ["consonance/tools/portable-paths.baseline.json", "consonance/tools/consumer-relabel.js", "exo_memory/cards/claim-your-continuity.md", "exo_memory/handback/p-l397-fix-A_2026-12-21.md", "exo_memory/handback/p-l397-fix-A_2026-12-21_evidence/**", "exo_memory/map/A.md"],
+      "tests": ["consonance/tools/portable-paths.test.js", "consonance/tools/consumer-relabel.test.js"] }
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope", "tests", "verdict"]
+}

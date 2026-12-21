@@ -1,0 +1,2 @@
+thread 'third_place_return_tests::the_librarian_shelf_carries_the_newest_third_place_entry' (22408) panicked at src\main.rs:33607:9:
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 2051 filtered out; finished in 0.02s

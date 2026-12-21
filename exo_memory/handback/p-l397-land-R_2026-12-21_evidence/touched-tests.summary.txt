@@ -1,0 +1,106 @@
+touched-tests: 44 files changed · 60 test files selected of 236 · 2 cargo commands · 25 changed files read by no test
+  This is the named check before the full one, not the full check: a test that sweeps a directory without naming a file is not selected.
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+
+== js-suite on the 60 selected test files
+ ok    consonance\hooks\claim-check.test.js
+ ok    consonance\hooks\dispatch-gate.test.js
+ ok    consonance\hooks\graph-write-gate.test.js
+ ok    consonance\hooks\jev-flags.test.js
+ ok    consonance\hooks\log-trim.test.js
+ ok    consonance\hooks\reply-slot.test.js
+ ok    consonance\hooks\send-gate.test.js
+ ok    consonance\hooks\sessionstart-body.test.js
+ ok    consonance\hooks\tier-gate.lap.test.js
+ ok    consonance\hooks\tier-gate.test.js
+ ok    consonance\tools\ambient-default-claim.test.js
+ ok    consonance\tools\boundary-check.artifacts.test.js
+FAIL   consonance\tools\carrier-drift.test.js  (exit 1)
+ ok    consonance\tools\chain-status.test.js
+ ok    consonance\tools\claim-check-adapter.test.js
+ ok    consonance\tools\commit-gate.test.js
+FAIL   consonance\tools\consumer-relabel.test.js  (exit 1)
+ ok    consonance\tools\corpus-age.synthetic.test.js
+ ok    consonance\tools\corpus-age.test.js
+ ok    consonance\tools\credit-pace.test.js
+ ok    consonance\tools\credit-switch.test.js
+ ok    consonance\tools\forget-rate.test.js
+ ok    consonance\tools\gen-consumer.build.test.js
+ ok    consonance\tools\gen-consumer.fixture-scope.test.js
+FAIL   consonance\tools\gen-consumer.test.js  (exit 1)
+ ok    consonance\tools\guard-census.test.js
+ ok    consonance\tools\haiku-reader.test.js
+ ok    consonance\tools\handoff-check.test.js
+ ok    consonance\tools\jev-judge.test.js
+ ok    consonance\tools\jev-module.test.js
+ ok    consonance\tools\jev-room.test.js
+ ok    consonance\tools\jev-shadow-runner.test.js
+ ok    consonance\tools\jev-shadow.test.js
+ ok    consonance\tools\lap-open.test.js
+ ok    consonance\tools\lap-row.test.js
+ ok    consonance\tools\librarian-notes.test.js
+FAIL   consonance\tools\portable-paths.test.js  (exit 1)
+ ok    consonance\tools\raise-target.test.js
+ ok    consonance\tools\shelf-recursion.test.js
+ ok    consonance\tools\shelf-tier.test.js
+ ok    consonance\tools\targetless-pull.test.js
+ ok    consonance\tools\text-census.test.js
+ ok    consonance\tools\touched-tests.test.js
+ ok    consonance\tools\vantage-disposition.test.js
+ ok    consonance\tools\whats-live.test.js
+ ok    consonance\ui\about-readme.test.js
+ ok    consonance\ui\chain-indicator.test.js
+ ok    consonance\ui\credit-switch-wiring.test.js
+ ok    consonance\ui\gate-card-routing.test.js
+ ok    consonance\ui\harmonia-tab.test.js
+ ok    consonance\ui\librarian-wiring.test.js
+ ok    consonance\ui\run-preset-wiring.test.js
+ ok    consonance\ui\scripts-load.test.js
+ ok    consonance\ui\third-place-wiring.test.js
+ ok    consonance\ui\usb-mode-wiring.test.js
+ ok    consonance\ui\wake-at-launch.test.js
+ ok    dev\place-conversations.test.js
+ ok    dev\shell\hooks\userprompt_pulse.test.js
+ ok    dev\tail-carry.test.js
+ ok    jev\test\jev-flags.test.js
+
+js-suite: 56 green · 4 failed · 0 crashed · 0 silent · 0 canary · 0 sang · 0 not-run · 0 class-error  (of 60)
+
+universe: 60 test files named by --files-from C:\consonance-scratch\touched-tests-BBErVs\selected.txt · 60 ran assertions to a summary · 0 declared NOT-RUN · 0 neither
+  0 test files skipped under *_evidence directories (copies kept as records, not run).
+  rule: every discovered file runs unconditionally, EXCEPT a file whose header declares
+        `JS-SUITE: MACHINE-BOUND` — that file runs only where its own corpus gate says its
+        universe is present, and must print NOT-RUN with a reason everywhere else.
+        `neither` is crashed-before-its-summary or silent: those did NOT run, and are
+        counted apart from NOT-RUN because declining is a decision and dying is not.
+        0 NOT-RUN here, which is a claim about THIS machine and not about the files.
+
+FAILED: consonance\tools\carrier-drift.test.js
+      expected: [33mfalse[39m,
+      operator: [32m'strictEqual'[39m,
+      diff: [32m'simple'[39m
+    }
+
+FAILED: consonance\tools\consumer-relabel.test.js
+      expected: [33m7[39m,
+      operator: [32m'strictEqual'[39m,
+      diff: [32m'simple'[39m
+    }
+
+FAILED: consonance\tools\gen-consumer.test.js
+      expected: [33mtrue[39m,
+      operator: [32m'=='[39m,
+      diff: [32m'simple'[39m
+    }
+
+FAILED: consonance\tools\portable-paths.test.js
+      expected: [33m0[39m,
+      operator: [32m'strictEqual'[39m,
+      diff: [32m'simple'[39m
+    }
+touched-tests: js-suite exit 1
+
+touched-tests: --no-cargo, so the cargo commands above were printed and not run.
+
+touched-tests: RED over 60 test files.
+exit 1
