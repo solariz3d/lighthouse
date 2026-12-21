@@ -1,7 +1,9 @@
 'use strict';
 // reread-guard.js: a PreToolUse hook on Read that refuses a lettered pane's second whole read of a file it already holds in context.
 // Each row runs the hook as Claude Code does: a child process, the PreToolUse payload on stdin, the seat in CONSONANCE_PANE. The transcript
-// is built from the fixtures in consonance/tools/fixtures/reread-guard/, whose lines carry the shapes Claude Code writes.
+// is built from TRANSCRIPT and COMPACTED below, whose lines carry the shapes Claude Code writes (a whole read, a ranged read, a read that
+// failed as too large with is_error and a string toolUseResult, and an auto compaction's boundary and summary), copied from real
+// transcripts with their text shortened.
 const { test } = require('node:test');
 const assert = require('assert');
 const fs = require('fs');
@@ -10,7 +12,19 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const HOOK = path.join(__dirname, 'reread-guard.js');
-const FIXTURES = path.join(__dirname, '..', 'tools', 'fixtures', 'reread-guard');
+const TRANSCRIPT = String.raw`
+{"parentUuid":null,"isSidechain":false,"type":"user","message":{"role":"user","content":"Your packet: read the file and build the piece."},"uuid":"u-0001","timestamp":"{{T0}}","sessionId":"{{SID}}"}
+{"parentUuid":"u-0001","isSidechain":false,"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_whole_1","name":"Read","input":{"file_path":"{{FILE}}"},"caller":{"type":"direct"}}]},"uuid":"a-0002","timestamp":"{{T1}}","sessionId":"{{SID}}"}
+{"parentUuid":"a-0002","isSidechain":false,"type":"user","message":{"role":"user","content":[{"tool_use_id":"toolu_whole_1","type":"tool_result","content":"1\tline one\n2\tline two\n3\tline three"}]},"uuid":"u-0003","timestamp":"{{T1}}","toolUseResult":{"type":"text","file":{"filePath":"{{FILE}}","content":"line one\nline two\nline three","numLines":3,"startLine":1,"totalLines":3}},"sessionId":"{{SID}}"}
+{"parentUuid":"u-0003","isSidechain":false,"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_ranged_2","name":"Read","input":{"file_path":"{{RANGED}}","offset":2,"limit":1},"caller":{"type":"direct"}}]},"uuid":"a-0004","timestamp":"{{T1}}","sessionId":"{{SID}}"}
+{"parentUuid":"a-0004","isSidechain":false,"type":"user","message":{"role":"user","content":[{"tool_use_id":"toolu_ranged_2","type":"tool_result","content":"2\tline two"}]},"uuid":"u-0005","timestamp":"{{T1}}","toolUseResult":{"type":"text","file":{"filePath":"{{RANGED}}","content":"line two","numLines":1,"startLine":2,"totalLines":3}},"sessionId":"{{SID}}"}
+{"parentUuid":"u-0005","isSidechain":false,"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_failed_3","name":"Read","input":{"file_path":"{{FAILED}}"},"caller":{"type":"direct"}}]},"uuid":"a-0006","timestamp":"{{T1}}","sessionId":"{{SID}}"}
+{"parentUuid":"a-0006","isSidechain":false,"type":"user","message":{"role":"user","content":[{"tool_use_id":"toolu_failed_3","type":"tool_result","content":"File content (31877 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file.","is_error":true}]},"uuid":"u-0007","timestamp":"{{T1}}","toolUseResult":"Error: File content (31877 tokens) exceeds maximum allowed tokens (25000).","sessionId":"{{SID}}"}
+`.trimStart();
+const COMPACTED = String.raw`
+{"parentUuid":null,"logicalParentUuid":"u-0007","isSidechain":false,"type":"system","subtype":"compact_boundary","content":"Conversation compacted","level":"info","compactMetadata":{"trigger":"auto","preTokens":226765,"postTokens":23800},"uuid":"s-0008","timestamp":"{{T2}}","sessionId":"{{SID}}"}
+{"parentUuid":"s-0008","isSidechain":false,"type":"user","message":{"role":"user","content":"This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation."},"isCompactSummary":true,"uuid":"u-0009","timestamp":"{{T2}}","sessionId":"{{SID}}"}
+`.trimStart();
 const PANE_ID = '11111111-2222-3333-4444-555555555555';
 const MAIN_SID = '0c0c0c0a-0000-4000-8000-000000000a01';
 const LIBRARIAN_SID = '0c0c0c0b-0000-4000-8000-00000000115b';
@@ -30,7 +44,7 @@ function world() {
 }
 const withWorld = (fn) => { const w = world(); try { return fn(w); } finally { fs.rmSync(w.base, { recursive: true, force: true }); } };
 
-/** Write the session transcript from the fixtures, its reads stamped `at` (after the hook's first pass, as in a real session). */
+/** Write the session transcript from TRANSCRIPT (and COMPACTED), its reads stamped `at` (after the hook's first pass, as in a real session). */
 function writeTranscript(w, { at = new Date(Date.now() + 1000), compacted = false } = {}) {
   const fill = (text) => text.split('{{SID}}').join(PANE_ID)
     .split('{{FILE}}').join(JSON.stringify(w.file).slice(1, -1))
@@ -39,8 +53,8 @@ function writeTranscript(w, { at = new Date(Date.now() + 1000), compacted = fals
     .split('{{T0}}').join(new Date(at.getTime() - 1000).toISOString())
     .split('{{T1}}').join(at.toISOString())
     .split('{{T2}}').join(new Date(at.getTime() + 1000).toISOString());
-  let text = fill(fs.readFileSync(path.join(FIXTURES, 'transcript.jsonl'), 'utf8'));
-  if (compacted) text += fill(fs.readFileSync(path.join(FIXTURES, 'compact-boundary.jsonl'), 'utf8'));
+  let text = fill(TRANSCRIPT);
+  if (compacted) text += fill(COMPACTED);
   fs.writeFileSync(w.transcript, text);
 }
 
