@@ -1,0 +1,51 @@
+warning: in the working copy of 'exo_memory/loop/churned.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/deleted.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/demoted.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/notes.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/renamed.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/stays.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/churned.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/deleted.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/demoted.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/notes.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/renamed.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/stays.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/born-died.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/churned.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/notes.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/stays.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/attic/born-died.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/attic/demoted.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/arrived.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/renamed-to.md', LF will be replaced by CRLF the next time Git touches it
+forget-rate.test.js
+  ok   a deleted file is reported as DELETED
+  ok   a file moved to attic/ WITHOUT a rename link is reported as DEMOTED
+  ok   a file BORN and demoted inside the window is still caught
+  ok   the departures total counts deletions and demotions and nothing else
+  ok   CHURN never counts as forgetting, however many lines it removes
+  ok   a rename that stays on the path is reported as still readable, not as forgetting
+  ok   a deliberately hidden item appears in the SKIPPED count with the rule that skipped it
+  ok   the universe changes when pointed at a DIFFERENT authority
+  ok   an unreadable authority does NOT fall back to a built-in rule
+  ok   an empty window reports nothing at all
+warning: in the working copy of 'exo_memory/loop/keep.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/keep.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/gone.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/keep.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/main-kept.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/keep.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'exo_memory/loop/side.md', LF will be replaced by CRLF the next time Git touches it
+  ok   a file deleted before a merge whose first parent never had it still reports its BYTES (not 0)
+  ok   exo_memory/ has lost from the reading path ONLY the acknowledged departures (all-time)
+
+12 passed, 0 failed
+[32m✔ consonance\tools\forget-rate.test.js [90m(158217.1829ms)[39m[39m
+[34mℹ tests 1[39m
+[34mℹ suites 0[39m
+[34mℹ pass 1[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 158221.649[39m

@@ -285,6 +285,10 @@ const ACKNOWLEDGED_DEPARTURES = [
    'an empty stub, one title line naming a reader task and no report (git show be02b68a^:<path>); added at 101cd88e and deleted 93 s later in the Third Place audit commit that wrote HISTORY.md and notes A to F. The commit message does not name the three; this reason is read from the files'],
   ['exo_memory/third_place/what_arrives_2026-11-28/sources/history/04_journal_aug18-22.md', 'be02b68a', 79,
    'an empty stub, one title line naming a reader task and no report (git show be02b68a^:<path>); added at 101cd88e and deleted 93 s later in the Third Place audit commit that wrote HISTORY.md and notes A to F. The commit message does not name the three; this reason is read from the files'],
+  // Added 2026-12-21 by pane O: a rename with a rewrite, at 16% similarity (git diff --find-renames=1% --summary), so below the
+  // rename threshold and counted as a deletion. Its successor, exo_memory/third_place/TO_MYSELF_recognition_2026-12-21.md, stays on the path.
+  ['exo_memory/third_place/TO_THE_NEXT_ONE_recognition_2026-12-21.md', '5e41de5fc', 4135,
+   'renamed and rewritten in the first person: the title carried the same gap the letter was written to close'],
 ];
 
 // THE ACKNOWLEDGED SIMILARITY-ONLY RENAMES. These are not forgetting (the content is still on the path), but the evidence is weaker than a
