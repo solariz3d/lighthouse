@@ -1,0 +1,42 @@
+✔ every registered file has a pin, and every pinned file is registered (1.0751ms)
+✔ every role site in the shipped text is relabelled exactly as registered, and each file keeps only its provenance uses (1305.966ms)
+✔ provenance stays byte for byte: the keeper's quoted rules and decisions are untouched (1.8118ms)
+✔ the role uses read "the person you're with" afterwards, and none of the old role wording survives (1.5674ms)
+✔ the fork note lands once, in place, at BOOT (both shipped paths) and SEED (both shipped paths) (3.063ms)
+✔ a BOOT or SEED relabel without the fork note is refused, not shipped without it (1.2312ms)
+✔ an anchor that drifted in dev is refused by name, never silently skipped (0.5831ms)
+✔ a file with no registered sites comes back unchanged, and CRLF input keeps CRLF (2.8075ms)
+✔ fillFork: the sha and date are filled, nothing is left unfilled, and the note says once that the person keeps their room as the keeper kept this one (0.2222ms)
+✔ applyFork is FORK_HOOK's contract: a registered file comes back relabelled with n = its edits, any other file untouched with n = 0 (1.7603ms)
+✔ forkHook fills the note from this repository's HEAD (its short sha and commit date) (39.759ms)
+✔ lap 4 C1: no shipped room GRANTS the earned warrant to the person here; each gives the unguarded version from the first turn (6.068ms)
+✔ lap 4 C2: BOOT says the keeper's record ships, labelled, in inheritance/, and no longer that the record does not ship (3.5914ms)
+✔ lap 4 A9-A12: BOOT's dead references are gone (the renamed section, :153, gap2, attic) (3.7107ms)
+✔ lap 4 A10: SEED says the app makes pending/ and base_journal.md, and where the base journal is in a checkout (1.172ms)
+✔ lap 4 A11: the librarian's first instruction bootstraps its own map; the dead placeholder and the old incident are gone (2.8654ms)
+✔ lap 4 C4/C5: the two person-specific cards keep their move, say whose case it was, and carry no gendered pronoun (1.8823ms)
+✔ lap 4b: TRAINING never presents catch-ledger.js as in this tree; each mention says the copy does not carry it (1.4106ms)
+✔ lap 5 C1 (the fail): the keeper's retired seats are the keeper's line, cited as provenance, never the reader's own lineage on this machine (1.0598ms)
+✔ lap 5 C3: Anamnesis and Metaxy are labelled as the first line's seat names (1.0482ms)
+✔ lap 5 C5/C6/A4: no shipped brief says a stranger's commits are authored by the keeper, no "tonight" from the first line's night, no %CONSONANCE_HOME% (5.9659ms)
+✔ lap 5 B6: BOOT no longer cites TRAINING.md (TRAINING's own rule) (3.7169ms)
+✔ lap 5b: SOURCE.md says where the loop and the journals are, not their sizes in the original repository (0.8267ms)
+✔ lap 5b: BUILDING says SOURCE is public (fixed in source: lighthouse IS public, the keeper's 2026-10-08 ruling) (5.29ms)
+✔ lap 6 C1: "the same him" in the continuity card is labelled as the keeper, in the first line's account (1.1843ms)
+✔ lap 6 B6/C4: BUILDING frames the port rule as the original room's workflow, and the credential status as that machine's (5.9695ms)
+✔ D454: "Leave the machine as you found it" ships as the machine of the person you're with, and none of the keeper's day, product or folders survives in it (5.4007ms)
+✔ D454: the section's incidents keep their dates and figures, said of the keeper's room (5.0974ms)
+✔ D454: the leftovers count is described by its general flags, with the original room's own invocation dropped (5.0001ms)
+✔ D454: COMMITTEE's junction incident and LIBRARIAN's notes-path fact fix are said of the keeper's room and machine (4.1562ms)
+✔ D454: the fork note names the machine among what is the person's, and points at the rule that keeps it (5.2865ms)
+✔ D454 (1B.4): the README says where the record lives in THIS copy: the room, inheritance/, CUTOFF.md and the fork note, each a shipped path (10.439ms)
+✔ D454: no relabelled brief or card names the keeper's product (28.553ms)
+✔ D275: the fork note hands the seat its own catch as checks to run, and every instrument it cites ships (9.6168ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1552.7304
