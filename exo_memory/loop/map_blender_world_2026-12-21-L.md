@@ -215,8 +215,17 @@ Answered yes, with what pushes it.
 ## 01:4x L, his: "you can begin now, unless you feel like you are missing something crucial before startingn". The packet for the chair
 Nothing crucial is missing for stage 1. Stage 2 waits on one thing: L392's landing. At 01:41, Harmonia was landing L392 on base b7b8409, with every hand-back read green (board).
 TIER: prove it. Seen at once: no. Cheap to undo: yes (new files, a new branch).
+- **READ FIRST, every seat: each builder pane, the chair, and Harmonia.** His, 01:4x L: "shouldnt the builders who actually do the design work see the research too? not just you who plans it, same with the orch and harmonia?" The chair copies this list word for word into every pane packet and into the landing packet. Each hand-back names which of these it opened.
+  1. `exo_memory/research/t180_hub_design_philosophy_2026-12-21.md`: his eight principles, what he turned down, and the guards. This is the taste the stills are judged by.
+  2. This map's "01:36" section: one world in three viewers, Must 9-12, and how the T-180 drives on the ramps.
+  3. `exo_memory/research/t180_car_how_it_works_2026-11-27.md` (Answer first, and "What it asks of a track").
+  4. `exo_memory/research/world_scale_for_speed_2026-12-14.md`: the scale sheet, :212-243.
+  5. `exo_memory/research/showroom_solarpunk_brutalism_2026-12-13.md`: the concepts and §4's light.
+  6. `exo_memory/research/t180_garage_research_2026-12-10.md` §2-3: the Blender → glTF breakages, CC0 sources and the VRAM arithmetic.
+  7. `exo_memory/briefs/t180_home_launcher.md`:588-639: his showroom words from 12-13 and 12-14, verbatim.
+  - Harmonia reads 1 and 2 before judging Must 7's stills against the Cycles stills.
 - **Stage 1, now, beside L392's landing.** It touches no builder file. It runs in scratch, on a new branch.
-  - **Install the skill pack, pinned and read.** Use EL4CTEO 164b01d, scratch clone `…\scratchpad\el4`. Read before installing:
+  - **Install the skill pack, pinned and read.** Clone https://github.com/EL4CTEO/blender-skills into the pane's own scratch and check out 164b01d. The librarian's clone is in its session temp folder and is not for panes. Read before installing:
     - blender-core
     - environment-kits
     - pbr-materials
