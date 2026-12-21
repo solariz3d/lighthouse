@@ -8,6 +8,16 @@ For the chair: this map links the room to the inquiry. The split across panes is
 ## The inquiry
 Make the hub's world out of real-looking things. Blender makes the assets, with photoreal PBR materials, at true size against the car. They load into the hub offline, follow his clock's light, and bring back no stutter. One lap carries the whole path, from Blender to the hub, through the first set of assets. It does not build the pipe first and the assets in a later lap (his 12-15 12:14 D, "the lap to build the whole design of the inquiry in one lap").
 
+## 01:2x L, the design philosophy (his ask, 01:25: "research the original design philosophy of the t-180 hub showroom as a refresher")
+Read before you design anything: `research/t180_hub_design_philosophy_2026-12-21.md`. It holds his eight principles, with each line cited.
+- The Blender garage is his own 12-09 02:48 plan ("a real garage with real blender design", briefs/t180_home_launcher.md:68).
+- Model the light's sources and bake from them (B:231).
+- Model all of the bay fixtures as geometry, with only one lit (B:258).
+- Aim the art at the idle cameras (B:616).
+- Real materials, not cartoon ones (B:599).
+- Build to the car's size, and check it at speed (B:684).
+- **Open, his:** curated per-car spots (B:68) or the generated ring (B:248). The kit keeps the ring unless he says otherwise.
+
 ## 01:15 L, his, the scope widened
 His, word for word: "we could re design all of the assets in blender, but damn that means we have to redo the showroom completely, but it will be worth it, reflection point is fine to stay the same"
 - **In scope:** the Showroom, all of it, remade in Blender. That covers the solar car park room (structure, ramp, piers, deck, well trees, ceiling, light fixtures, windows), the turntables, and the high desert around it (ground, creosote, Joshua trees, boulders, fence posts, heliostats). Then the 04:13 set pieces round the hub.
@@ -118,7 +128,7 @@ Answered yes, with what pushes it.
 - A single CC0 set with its maps does not fit the size budget at 1K as BC7.
 
 ## His calls (asked in the reply, 01:2x)
-1. A yes to vendoring three's own GLTFLoader (a new addon, MIT, same package as three).
+1. ~~A yes to vendoring three's own GLTFLoader~~ **GIVEN 01:25 L, his: "yes do glTF loader"**. Vendor it from three r187 through `tools/vendor-three.cjs`, with its digest in README and its licence. It goes in the Blender lap, not before. Only GLTFLoader and its own imports (utils); KTX2, Draco and meshopt stay out unless the opening read shows a need.
 2. How the seats drive Blender: headless scripts (lean), the official Blender MCP, or ahujasid's.
 3. The first set (lean: the desert ground and rocks, then one solarpunk building at the hub's edge).
 4. Textures in plain git or LFS.
