@@ -1,0 +1,28 @@
+{
+  "lap": "D755",
+  "base": {"C:/Users/nname/Desktop/lighthouse": "002a8bf3cb3d4b7c2e5f7f252a0cb55f07273d90"},
+  "nodes": [
+    {"id": "brief", "pane": "A", "packet": "exo_memory/loop/packet_d755_2026-12-20.md",
+     "handback": "exo_memory/handback/p-d755-brief-A_2026-12-20.md",
+     "allow": ["consonance/src-tauri/brief/BUILDING.md", "exo_memory/handback/p-d755-brief-A_2026-12-20.md", "exo_memory/handback/p-d755-brief-A_2026-12-20_evidence/**", "exo_memory/map/A.md"],
+     "tests": []},
+    {"id": "wt-abo", "pane": "B", "packet": "exo_memory/loop/packet_d755_2026-12-20.md",
+     "handback": "exo_memory/handback/p-d755-wt-abo-B_2026-12-20.md",
+     "allow": ["exo_memory/loop/close_d755_wt_B_2026-12-20.md", "exo_memory/handback/p-d755-wt-abo-B_2026-12-20.md", "exo_memory/handback/p-d755-wt-abo-B_2026-12-20_evidence/**", "exo_memory/map/B.md"],
+     "tests": []},
+    {"id": "wt-c", "pane": "C", "packet": "exo_memory/loop/packet_d755_2026-12-20.md",
+     "handback": "exo_memory/handback/p-d755-wt-c-C_2026-12-20.md",
+     "allow": ["exo_memory/loop/close_d755_wt_C_2026-12-20.md", "exo_memory/handback/p-d755-wt-c-C_2026-12-20.md", "exo_memory/handback/p-d755-wt-c-C_2026-12-20_evidence/**", "exo_memory/map/C.md"],
+     "tests": []},
+    {"id": "wt-ep", "pane": "E", "packet": "exo_memory/loop/packet_d755_2026-12-20.md",
+     "handback": "exo_memory/handback/p-d755-wt-ep-E_2026-12-20.md",
+     "allow": ["exo_memory/loop/close_d755_wt_E_2026-12-20.md", "exo_memory/handback/p-d755-wt-ep-E_2026-12-20.md", "exo_memory/handback/p-d755-wt-ep-E_2026-12-20_evidence/**", "exo_memory/map/E.md"],
+     "tests": []},
+    {"id": "records", "pane": "P", "packet": "exo_memory/loop/packet_d755_2026-12-20.md",
+     "handback": "exo_memory/handback/p-d755-records-P_2026-12-20.md",
+     "allow": ["exo_memory/handback/p-d755-records-P_2026-12-20.md", "exo_memory/handback/p-d755-records-P_2026-12-20_evidence/**", "exo_memory/map/P.md"],
+     "tests": []}
+  ],
+  "edges": [],
+  "land_gates": ["lap", "digest", "private", "map", "scope", "verdict"]
+}
