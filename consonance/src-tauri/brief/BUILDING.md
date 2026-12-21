@@ -300,6 +300,17 @@ his process list or his disk is ours to clean, and he should never be the one to
     the first lap to carry it. Falsifier: three laps on, a lap whose map has a READ FIRST block and whose hand-backs carry no
     `READ FIRST opened:` line (`grep -L "READ FIRST opened" exo_memory/handback/p-<lap>-*`).
 
+12. Every room document by its lines. A pointer to the lap's map (`exo_memory/loop/map_*.md`), research
+    (`exo_memory/research/`) or a hand-back gives the lines the pane needs, as `path:N-M` or with the range on the same line
+    (`map.md — the finding :18-22`), never "read the map". `research/INDEX.md` is the one to scan whole. The dispatch gate
+    (`consonance/hooks/dispatch-gate.js`, RANGED POINTERS) warns, and never holds an order back, on a bare pointer in the order
+    or in a packet it names (`exo_memory/loop/packet_*.md`); a path not yet on disk is a file to write and is not read.
+    Why: a builder's job grows inside itself, and whole reads of room documents are much of it: C's L393 job read its map 5
+    times and spent 54k on room documents, and one hand-back read whole cost 9.6k
+    (`exo_memory/research/token_plumbing_measured_2026-12-21.md`:75-87; `exo_memory/loop/map_token_plumbing_2026-12-21-L.md`:20-22).
+    Falsifier: three laps on, packets still carry bare room pointers, or the panes' Read of room documents is no smaller
+    (`consonance/tools/job-context.js` on a builder transcript).
+
 ---
 
 ## The order of a dispatch
@@ -464,6 +475,11 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
 ## Hand-backs and collation
 
 - Panes follow `COMMITTEE.md` for what a hand-back holds, where it is written, and how it is handed on.
+- A hand-back is written to be stopped early. `hand_on` refuses one over 16,000 bytes, or one whose first block (line 1 to
+  the first `## ` heading) runs past 15 non-blank lines, naming the bar; nothing is recorded and the pane hands on again
+  (`graph.rs` `HANDBACK_BAR_BYTES`, `FIRST_BLOCK_LINES`). Both numbers are the room's call, reversible in that one place.
+  Why: a hand-back costs twice, written in one context and read whole in the next; L393's ran to 26k, and 12-14..12-21's
+  352 hand-backs had a p90 of 14,819 bytes (`exo_memory/handback/p-l395-handbar-P_2026-12-21.md`).
 - Keep one brief per thing being built in `exo_memory/briefs/`: his words and pictures go into the brief in the turn they arrive; the state half is updated in the same turn as the work.
   Why: transcripts no longer travel between machines, so the repo is the handoff, and a summary of the problem is the step that loses it (`exo_memory/loop/handoff_how_handoffs_work_2026-11-04.md`).
 - The librarian's collation ring to you says whether the output changed the next step; that rule lives in `LIBRARIAN.md`.

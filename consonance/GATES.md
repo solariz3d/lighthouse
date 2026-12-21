@@ -131,6 +131,15 @@ Under Claude Code's bypass-permissions mode an "ask" cannot stop anything, so th
 **How to answer it:** commit or save the thing first and cite it (a commit, or `path/to/file`), or add `[interrupt]` if the
 message really claims nothing.
 
+**Ranged pointers (L395).** The same hook also reads the order, and every packet it names (`exo_memory/loop/packet_*.md`), for
+pointers to a room document with no line range: the lap's map (`exo_memory/loop/map_*.md`), research (`exo_memory/research/`, except
+`INDEX.md`) or a hand-back. You see `RANGED POINTERS: <n> room-document pointer(s) carry no line range, so the pane will read each
+whole: <path> (in <the order or the packet>) …`, after any lap note. It is a warning only, in both modes; the order is sent. A range
+counts when it follows the path (`map.md:18-22`) or stands later on the same line (`map.md — the finding :18-22`). A path not on disk
+is a file to write and is not read. **How to answer it:** give each document the lines the pane needs (BUILDING.md, "What a dispatch
+carries", item 12). It covers `chair_inject` and `call_chair` only, the verbs the hook is registered on; a graph's root and edge
+packets are delivered by the app, so they are not read here.
+
 **To turn it off:** remove the `dispatch-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 
 ## 5. The push gate — credentials before a `git push`
@@ -503,6 +512,22 @@ its 68 "no readable file" refusals were files that sat in a worktree and landed 
 **How to answer it:** write the file where the pointer says, or correct the pointer, then ring again.
 
 **To turn it off:** there is nothing to turn off; it is part of the app (`consonance/src-tauri/src/mcp.rs`, `digest_gate`).
+
+## The hand-back size bar — at `hand_on`
+
+**What.** `hand_on` refuses a hand-back over 16,000 bytes, or one whose first block (line 1 up to the first `## ` heading; with none,
+the whole file) has more than 15 non-blank lines. The refusal names the bar it broke: `refused (the hand-back size bar): <path>: it is
+<n> bytes, over the hand-back bar of 16000 bytes (HANDBACK_BAR_BYTES)`, or `its first block … over the first-block bar of 15
+(FIRST_BLOCK_LINES)`. It runs before the claim and the gates, so nothing is recorded and nothing goes down the graph. Since L395.
+
+**Why.** A hand-back costs twice: written in the pane's context, then read whole by the next pane and Harmonia. The first block is the
+summary a reader can stop at. The numbers come from 12-14..12-21's 352 hand-backs (p90 14,819 bytes; first block p90 8 lines, max 21).
+
+**How to answer it:** cut it. Keep the summary in the first block; put detail under `## ` headings and cite it as path:line rather
+than pasting it. Then hand on again.
+
+**To turn it off:** there is no setting; it is part of the app (`consonance/src-tauri/src/graph.rs`, `handback_bar`). The two
+numbers are `HANDBACK_BAR_BYTES` and `FIRST_BLOCK_LINES` there.
 
 ## The graph-write hook — a pane writing a registered graph
 
