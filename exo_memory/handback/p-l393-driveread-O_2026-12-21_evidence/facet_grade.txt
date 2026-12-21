@@ -1,0 +1,11 @@
+rise per radian 1.07416 m
+r 8.9515: helicoid k/r 12.000% | most over 1 cm 12.001% | most over a 1 m chord 12.000%
+r 8.9415: helicoid k/r 12.013% | most over 1 cm 12.314% | most over a 1 m chord 12.016%
+r 8.9000: helicoid k/r 12.069% | most over 1 cm 12.825% | most over a 1 m chord 12.081%
+r 8.6600: helicoid k/r 12.404% | most over 1 cm 12.825% | most over a 1 m chord 12.443%
+r 8.3764: helicoid k/r 12.824% | most over 1 cm 12.825% | most over a 1 m chord 12.824%
+r 6.5000: helicoid k/r 16.526% | most over 1 cm 17.681% | most over a 1 m chord 16.534%
+r 11.5000: helicoid k/r 9.341% | most over 1 cm 9.548% | most over a 1 m chord 9.361%
+r 5.5020: helicoid k/r 19.523% | most over 1 cm 19.529% | most over a 1 m chord 19.524%
+r 12.3920: helicoid k/r 8.668% | most over 1 cm 8.888% | most over a 1 m chord 8.670%
+r 12.3980: helicoid k/r 8.664% | most over 1 cm 8.752% | most over a 1 m chord 8.665%

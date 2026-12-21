@@ -1,0 +1,14 @@
+kn5 bytes [33m205340[39m
+1ROAD_helix          glb  1440 tris, kn5  1440; kn5 triangles not in the glb (same winding): 240; glb triangles not in the kn5: 240; kn5 road triangles facing down: 0
+1ROAD_helix_deck     glb    56 tris, kn5    56; kn5 triangles not in the glb (same winding): 0; glb triangles not in the kn5: 0; kn5 road triangles facing down: 0
+1ROAD_helix_entry    glb    48 tris, kn5    48; kn5 triangles not in the glb (same winding): 8; glb triangles not in the kn5: 8; kn5 road triangles facing down: 0
+1ROAD_helix_exit     glb    48 tris, kn5    48; kn5 triangles not in the glb (same winding): 8; glb triangles not in the kn5: 8; kn5 road triangles facing down: 0
+1ROAD_pad            glb   154 tris, kn5   154; kn5 triangles not in the glb (same winding): 0; glb triangles not in the kn5: 0; kn5 road triangles facing down: 0
+1ROAD_ramp           glb    44 tris, kn5    44; kn5 triangles not in the glb (same winding): 0; glb triangles not in the kn5: 0; kn5 road triangles facing down: 0
+1ROAD_ramp_deck      glb    16 tris, kn5    16; kn5 triangles not in the glb (same winding): 0; glb triangles not in the kn5: 0; kn5 road triangles facing down: 0
+1WALL_helix          glb   776 tris, kn5   776; kn5 triangles not in the glb (same winding): 388; glb triangles not in the kn5: 388; kn5 
+1WALL_helix_deck     glb    50 tris, kn5    50; kn5 triangles not in the glb (same winding): 0; glb triangles not in the kn5: 0; kn5 
+1WALL_pad            glb    40 tris, kn5    40; kn5 triangles not in the glb (same winding): 0; glb triangles not in the kn5: 0; kn5 
+1WALL_ramp           glb   140 tris, kn5   140; kn5 triangles not in the glb (same winding): 0; glb triangles not in the kn5: 0; kn5 
+1WALL_ramp_deck      glb    50 tris, kn5    50; kn5 triangles not in the glb (same winding): 0; glb triangles not in the kn5: 0; kn5 
+meshes: glb 12, kn5 12; dummies in the kn5 0; meshes that differ: 4

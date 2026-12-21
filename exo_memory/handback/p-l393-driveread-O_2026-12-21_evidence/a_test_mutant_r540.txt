@@ -1,0 +1,346 @@
+✔ the fixture is a glTF binary the strict reader accepts (2.2944ms)
+✔ the fixture stays small: under 256 KB (0.1188ms)
+✔ the scene read from the fixture is one the kn5 writer takes (1.8704ms)
+✔ the two readers agree on every mesh: the same names and the same positions (2.4361ms)
+✔ every mesh is a road or a wall by the game's prefix, and none is neither (0.1234ms)
+✔ the piece has its five road surfaces and both lanes' parts (0.1093ms)
+✔ the kn5 written from the flattened fixture reads back with the same names and the same vertices (15.2388ms)
+✖ the fixture breaks no rule (0.9905ms)
+✔ the ramp's centre line is at most 12% (0.0874ms)
+✔ the ramp's centre line does reach 12%: the piece tests the limit, not something gentler (0.103ms)
+✖ the helix's centre line is at most 12% (0.1112ms)
+✔ the helix's centre line does reach 12% (0.0485ms)
+✖ no grade changes by more than 6% within one wheelbase, on either route (0.3068ms)
+✖ each route has four seams: the flat to a transition, to the grade, to a transition, to the flat (0.2095ms)
+✖ the helix's inside radius is at least 5.5 m, at the middles of its edges too (0.0761ms)
+✔ the helix is a quarter turn (0.042ms)
+✔ every lane is at least 6.9 m wide at its narrowest (0.0731ms)
+✔ no road surface has a gap: every open edge lies on another road surface or has a wall on it (0.0569ms)
+✔ the frame is Y up with the ground at 0: nothing goes below it (0.0438ms)
+✔ a 13% ramp fails on its grade (77.2066ms)
+✖ a 7% transition under a 12% ramp fails as a transition, and not on its grade (31.9775ms)
+✖ a ramp with no transition at all fails as a transition (32.7797ms)
+✖ a 6% transition shorter than the wheelbase fails as a transition (32.0558ms)
+✔ a helix whose inside edge is 2 cm nearer the axis fails on its radius (72.8763ms)
+✖ a helix whose outside edge is 1 cm nearer the axis fails on its lane (68.084ms)
+✔ a ramp with one triangle missing fails as a gap (62.1926ms)
+✖ a deck standing 5 mm off the top of its ramp fails as a gap (31.6008ms)
+✔ a deck 2 cm above the top of its ramp fails as a gap (57.8125ms)
+✖ a road with its wall taken away fails as a gap (25.9263ms)
+✔ a mesh that lost its physics prefix fails on its name (69.1449ms)
+✔ a piece with the helix missing fails on its names (15.9563ms)
+✔ a piece sunk 10 cm into the ground fails on its frame (78.9893ms)
+✖ a road surface wound face down fails on its frame (37.1079ms)
+✔ an empty file is refused as not a glb (0.446ms)
+✔ a file cut short is refused (0.1021ms)
+✔ a file of some other kind is refused as not a glb (0.0608ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 24
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 897.3892
+
+✖ failing tests:
+
+test at test\blender_testpiece_geometry.test.js:76:1
+✖ the fixture breaks no rule (0.9905ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     message: "1ROAD_helix's inside edge comes within 5.400 m of the axis, under 5.5 m",
+  +     rule: 'radius'
+  +   },
+  +   {
+  +     message: "the helix's centre line reaches 12.32%, over 12.00%",
+  +     rule: 'grade'
+  +   },
+  +   {
+  +     message: "the helix's grade changes by 6.32% within one wheelbase (3.43 m), between 21.8 and 23.0 m along it, over 6.00%",
+  +     rule: 'transition'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\o-l393-driveread\t180\test\blender_testpiece_geometry.test.js:77:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { rule: 'radius', message: "1ROAD_helix's inside edge comes within 5.400 m of the axis, under 5.5 m" }, { rule: 'grade', message: "the helix's centre line reaches 12.32%, over 12.00%" }, { rule: 'transition', message: "the helix's grade changes by 6.32% within one wheelbase (3.43 m), between 21.8 and 23.0 m along it, over 6.00%" } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\blender_testpiece_geometry.test.js:88:1
+✖ the helix's centre line is at most 12% (0.1112ms)
+  AssertionError [ERR_ASSERTION]: 0.1231676129962483
+      at TestContext.<anonymous> (C:\consonance-scratch\o-l393-driveread\t180\test\blender_testpiece_geometry.test.js:89:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\blender_testpiece_geometry.test.js:96:1
+✖ no grade changes by more than 6% within one wheelbase, on either route (0.3068ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   "the helix's grade changes by 6.32% within one wheelbase (3.43 m), between 21.8 and 23.0 m along it, over 6.00%"
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\o-l393-driveread\t180\test\blender_testpiece_geometry.test.js:97:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "the helix's grade changes by 6.32% within one wheelbase (3.43 m), between 21.8 and 23.0 m along it, over 6.00%" ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\blender_testpiece_geometry.test.js:100:1
+✖ each route has four seams: the flat to a transition, to the grade, to a transition, to the flat (0.2095ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      4,
+  +   3
+  -   4
+    ]
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\o-l393-driveread\t180\test\blender_testpiece_geometry.test.js:101:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 4, 3 ],
+    expected: [ 4, 4 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\blender_testpiece_geometry.test.js:104:1
+✖ the helix's inside radius is at least 5.5 m, at the middles of its edges too (0.0761ms)
+  AssertionError [ERR_ASSERTION]: 5.39953721717496
+      at TestContext.<anonymous> (C:\consonance-scratch\o-l393-driveread\t180\test\blender_testpiece_geometry.test.js:105:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\blender_testpiece_geometry.test.js:141:1
+✖ a 7% transition under a 12% ramp fails as a transition, and not on its grade (31.9775ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'grade',
+  +   'radius',
+      'transition'
+    ]
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\o-l393-driveread\t180\test\blender_testpiece_geometry.test.js:145:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'grade', 'radius', 'transition' ],
+    expected: [ 'transition' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\blender_testpiece_geometry.test.js:148:1
+✖ a ramp with no transition at all fails as a transition (32.7797ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'grade',
+  +   'radius',
+      'transition'
+    ]
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\o-l393-driveread\t180\test\blender_testpiece_geometry.test.js:150:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'grade', 'radius', 'transition' ],
+    expected: [ 'transition' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\blender_testpiece_geometry.test.js:153:1
+✖ a 6% transition shorter than the wheelbase fails as a transition (32.0558ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'grade',
+  +   'radius',
+      'transition'
+    ]
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\o-l393-driveread\t180\test\blender_testpiece_geometry.test.js:156:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'grade', 'radius', 'transition' ],
+    expected: [ 'transition' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\blender_testpiece_geometry.test.js:168:1
+✖ a helix whose outside edge is 1 cm nearer the axis fails on its lane (68.084ms)
+  AssertionError [ERR_ASSERTION]: gap,grade,radius,transition
+      at TestContext.<anonymous> (C:\consonance-scratch\o-l393-driveread\t180\test\blender_testpiece_geometry.test.js:174:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\blender_testpiece_geometry.test.js:183:1
+✖ a deck standing 5 mm off the top of its ramp fails as a gap (31.6008ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'gap',
+  +   'grade',
+  +   'radius',
+  +   'transition'
+    ]
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\o-l393-driveread\t180\test\blender_testpiece_geometry.test.js:188:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'gap', 'grade', 'radius', 'transition' ],
+    expected: [ 'gap' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\blender_testpiece_geometry.test.js:196:1
+✖ a road with its wall taken away fails as a gap (25.9263ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'gap',
+  +   'grade',
+  +   'radius',
+  +   'transition'
+    ]
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\o-l393-driveread\t180\test\blender_testpiece_geometry.test.js:198:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'gap', 'grade', 'radius', 'transition' ],
+    expected: [ 'gap' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test\blender_testpiece_geometry.test.js:216:1
+✖ a road surface wound face down fails on its frame (37.1079ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'frame',
+  +   'grade',
+  +   'radius',
+  +   'transition'
+    ]
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\o-l393-driveread\t180\test\blender_testpiece_geometry.test.js:218:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'frame', 'grade', 'radius', 'transition' ],
+    expected: [ 'frame' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
