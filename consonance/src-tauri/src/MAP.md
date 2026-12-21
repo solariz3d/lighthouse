@@ -198,6 +198,9 @@ the answer to a specific failure, and the comment above the function usually nam
   and exe; it waits until that pid is gone (the single-instance mutex is free only then), opens the exe at the same path without
   `CONSONANCE_LAUNCH_ID` or `CONSONANCE_DATA`, and writes one row to `<data>/relaunch.jsonl`. A Node tool, not part of the app.
 
+- `consonance/tools/research-index.test.js` (the librarian, 2026-12-21, 8c15d7b55): every `exo_memory/research/*.md` has a line in
+  `exo_memory/research/INDEX.md` (the index every seat scans before it designs or judges), and every index line names a file that exists.
+  It reads the real folder, never a fixture. Run: `node --test consonance/tools/research-index.test.js`.
 - `consonance/tools/t180-rebuilder/`: the T-180 Rebuilder's source (`Rebuilder.cs`, the `rebuilder.ico` it compiles with, and a
   `README.md`). It is the launcher his desktop shortcut runs on each machine. It pulls the track builder, rebuilds and reinstalls it
   when main moved, and since L147 points the shortcut back at itself after it installs. It is compiled with the .NET Framework's
