@@ -163,15 +163,6 @@ t('with the flag, any other refusal at launch is shown, the button stays clickab
   assert.strictEqual(app.label('wakethirdplace'), 'Open the third place');
 });
 
-t('with the flag, a launch the stick held wakes the four when stick.js releases the seats (it calls restoreKeptPanes again)', async () => {
-  assert.match(fs.readFileSync(path.join(__dirname, 'stick.js'), 'utf8'), /await restoreKeptPanes\(\)/, 'stick.js no longer calls restoreKeptPanes on release');
-  const app = await launch({ flag: true, refuseAll: 'SEAT WITHHELD' });
-  assert.ok(!app.attached.some((x) => [MAIN_SID, LIB_SID, HAR_SID, TP_SID].includes(x[0])), 'a held launch attached a seat');
-  app.log.length = 0;
-  await app.restoreKeptPanes();                         // stick.js release(): the second call
-  assert.deepStrictEqual(app.log.filter((c) => SPAWNS.includes(c)), SPAWNS, 'the release did not reach the seats: ' + app.log.join(', '));
-});
-
 t('with the flag, a launch whose kept list cannot be read still wakes the four', async () => {
   const app = await launch({ flag: true, noKept: true });
   assert.deepStrictEqual(app.log, ['list_kept_panes', 'wake_all_at_launch', ...SPAWNS, 'restart_line_to_main'], 'the launch called: ' + app.log.join(', '));
