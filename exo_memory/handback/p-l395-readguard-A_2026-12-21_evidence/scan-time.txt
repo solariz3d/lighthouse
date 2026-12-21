@@ -1,0 +1,1 @@
+transcript bytes [33m2970455[39m scan ms 21.6 last whole read of the drivetest packet: 2026-12-21T08:52:46.231Z lines [33m50[39m

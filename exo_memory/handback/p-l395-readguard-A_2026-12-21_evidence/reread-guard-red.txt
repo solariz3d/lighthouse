@@ -1,0 +1,194 @@
+TAP version 13
+# Subtest: a second whole read of an unchanged file is refused
+not ok 1 - a second whole read of an unchanged file is refused
+  ---
+  duration_ms: 92.387
+  type: 'test'
+  location: 'C:\\consonance-scratch\\a-l395-readguard\\consonance\\hooks\\reread-guard.test.js:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:73:10
+    withWorld (C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:31:61)
+    TestContext.<anonymous> (C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:70:67)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.start (node:internal/test_runner/test:1191:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+  ...
+# Subtest: the refusal names when the file was read and tells the seat to read a line range
+not ok 2 - the refusal names when the file was read and tells the seat to read a line range
+  ---
+  duration_ms: 95.1788
+  type: 'test'
+  location: 'C:\\consonance-scratch\\a-l395-readguard\\consonance\\hooks\\reread-guard.test.js:77:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'permissionDecisionReason')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:80:40
+    withWorld (C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:31:61)
+    TestContext.<anonymous> (C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:77:96)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: a ranged read of the same file passes
+ok 3 - a ranged read of the same file passes
+  ---
+  duration_ms: 179.9446
+  type: 'test'
+  ...
+# Subtest: a file changed since its read passes, by size and by mtime alone
+not ok 4 - a file changed since its read passes, by size and by mtime alone
+  ---
+  duration_ms: 119.634
+  type: 'test'
+  location: 'C:\\consonance-scratch\\a-l395-readguard\\consonance\\hooks\\reread-guard.test.js:92:1'
+  failureType: 'testCodeFailure'
+  error: 'and once re-read, the guard holds again (the rows below are not vacuous)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:97:10
+    withWorld (C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:31:61)
+    TestContext.<anonymous> (C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:92:80)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: a whole read after a compaction passes
+ok 5 - a whole read after a compaction passes
+  ---
+  duration_ms: 99.1591
+  type: 'test'
+  ...
+# Subtest: the first whole read of a file passes, and a file the transcript shows only ranged or failed passes
+ok 6 - the first whole read of a file passes, and a file the transcript shows only ranged or failed passes
+  ---
+  duration_ms: 252.4752
+  type: 'test'
+  ...
+# Subtest: a whole read the hook passed before the transcript's read is the one that counts: a pass recorded after it lets the read through
+ok 7 - a whole read the hook passed before the transcript's read is the one that counts: a pass recorded after it lets the read through
+  ---
+  duration_ms: 103.0214
+  type: 'test'
+  ...
+# Subtest: a seat that is not a lettered pane is never refused (MAIN, the librarian, the Third Place, Harmonia, no pane, an unknown pane)
+ok 8 - a seat that is not a lettered pane is never refused (MAIN, the librarian, the Third Place, Harmonia, no pane, an unknown pane)
+  ---
+  duration_ms: 553.253
+  type: 'test'
+  ...
+# Subtest: a read inside a subagent passes: its context is its own
+ok 9 - a read inside a subagent passes: its context is its own
+  ---
+  duration_ms: 100.7215
+  type: 'test'
+  ...
+# Subtest: a transcript it cannot read fails open: the read passes and a row says why
+not ok 10 - a transcript it cannot read fails open: the read passes and a row says why
+  ---
+  duration_ms: 100.8637
+  type: 'test'
+  location: 'C:\\consonance-scratch\\a-l395-readguard\\consonance\\hooks\\reread-guard.test.js:138:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:142:10
+    withWorld (C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:31:61)
+    TestContext.<anonymous> (C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:138:90)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: each refusal is recorded for the measure
+not ok 11 - each refusal is recorded for the measure
+  ---
+  duration_ms: 110.2494
+  type: 'test'
+  location: 'C:\\consonance-scratch\\a-l395-readguard\\consonance\\hooks\\reread-guard.test.js:148:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'C:\\Users\\zackn\\AppData\\Local\\Temp\\reread-guard-yqUGym\\data\\reread-guard.jsonl'"
+  code: 'ENOENT'
+  stack: |-
+    Object.readFileSync (node:fs:441:20)
+    C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:151:19
+    withWorld (C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:31:61)
+    TestContext.<anonymous> (C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:148:56)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: another tool, another event, bad JSON and the dream all pass with no output, exit 0
+not ok 12 - another tool, another event, bad JSON and the dream all pass with no output, exit 0
+  ---
+  duration_ms: 96.5628
+  type: 'test'
+  location: 'C:\\consonance-scratch\\a-l395-readguard\\consonance\\hooks\\reread-guard.test.js:155:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Write
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:162:12
+    withWorld (C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:31:61)
+    TestContext.<anonymous> (C:\consonance-scratch\a-l395-readguard\consonance\hooks\reread-guard.test.js:155:99)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 6
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1974.7975

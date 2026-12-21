@@ -1,0 +1,4 @@
+
+lines 150 (default): trims 0 of 38 results; 0 -> 0 chars, cut 0 (~NaN est. tokens, 0.0% of all shell output)
+
+tokens 2000 (proposed): trims 0 of 38 results; 0 -> 0 chars, cut 0 (~NaN est. tokens, 0.0% of all shell output)
