@@ -109,11 +109,44 @@ test('a seat that is not a lettered committee pane is untouched (MAIN, the libra
   assert.ok(run(w, { pane: NUMBERED, stdin }).shown, 'a numbered letter is a pane too');
 }));
 
-test('a command that is not a build or test runner is untouched (a file read, a grep that mentions cargo)', () => withWorld((w) => {
+// Amended at L395 (M3): this row said a command that is not a build or test runner is untouched. The rule changed: any shell output into a
+// lettered pane over the cap is trimmed, a file read through the shell included, and its full text is in the log the first line names.
+test('any command\'s long output is trimmed, not only a build or test runner\'s (a file read, a grep, git diff, Get-Content)', () => withWorld((w) => {
   for (const command of ['sed -n 1,3000p consonance/src-tauri/src/main.rs', 'grep -n cargo dev/shell/install.ps1', 'git diff', 'Get-Content big.log']) {
     const r = run(w, { stdin: payload({ command, stdout: cargoLog(2000) }) });
-    assert.strictEqual(r.out, '', `untouched: ${command}`);
+    assert.ok(r.shown && /full log: /.test(r.shown.stdout.split('\n')[0]), `trimmed, naming its log: ${command}`);
   }
+}));
+
+test('the first line says how many lines were cut, of how many', () => withWorld((w) => {
+  const stdout = cargoLog(2000);
+  const first = run(w, { stdin: payload({ command: 'git log -p', stdout }) }).shown.stdout.split('\n')[0];
+  const m = /\[log-trim\] (\d+) of (\d+) lines cut/.exec(first);
+  assert.ok(m, `names the cut: ${first}`);
+  assert.strictEqual(Number(m[2]), stdout.split('\n').length, 'of the whole output');
+  assert.ok(Number(m[1]) > 1500 && Number(m[1]) < Number(m[2]), `most of it cut: ${m[1]}`);
+}));
+
+test('a non-runner output that reports a failure count above zero is left whole too', () => withWorld((w) => {
+  const stdout = cargoLog(2000).replace('0 failed;', '3 failed;');
+  assert.strictEqual(run(w, { stdin: payload({ command: 'cat old-run.log', stdout }) }).out, '');
+}));
+
+test('the cap is one constant: 150 lines by default, and a token cap trims by estimated tokens instead', () => withWorld((w) => {
+  const lt = require('./log-trim.js');
+  assert.deepStrictEqual(lt.CAP, { lines: 150 }, 'the default is today\'s 150 lines until he names another figure');
+  const saved = { ...process.env };
+  Object.assign(process.env, { CONSONANCE_SCRATCH: w.root, CONSONANCE_DATA: w.data });
+  try {
+    const wide = lines(100, (i) => `row ${i} ${'x'.repeat(200)}`).join('\n');   // 100 lines, about 5,000 estimated tokens
+    const p = JSON.parse(payload({ command: 'cat wide.txt', stdout: wide }));
+    const env = { CONSONANCE_PANE: PANE_ID };
+    assert.strictEqual(lt.decide(p, env, { lines: 150 }), null, 'under 150 lines: untouched');
+    const shown = lt.decide(p, env, { tokens: 2000 });
+    assert.ok(shown && shown.stdout.length < wide.length, 'over 2,000 estimated tokens: trimmed');
+    const narrow = JSON.parse(payload({ command: 'cat narrow.txt', stdout: lines(300, (i) => `r${i}`).join('\n') }));
+    assert.strictEqual(lt.decide(narrow, env, { tokens: 2000 }), null, '300 short lines under 2,000 estimated tokens: untouched');
+  } finally { for (const k of ['CONSONANCE_SCRATCH', 'CONSONANCE_DATA']) { if (k in saved) process.env[k] = saved[k]; else delete process.env[k]; } }
 }));
 
 test('the runners it does trim, at the start of a command or after a separator', () => withWorld((w) => {

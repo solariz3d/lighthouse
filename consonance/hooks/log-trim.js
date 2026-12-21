@@ -1,7 +1,7 @@
 'use strict';
 // LOG-TRIM: a PostToolUse hook on the two shell tools (Bash, PowerShell) that
-// keeps a committee pane's long build and test output out of its context.
-// Every later request re-reads every earlier tool result, so a cargo or node test log a pane reads once is paid for on every turn after.
+// keeps a committee pane's long shell output out of its context.
+// Every later request re-reads every earlier tool result, so a long log a pane reads once is paid for on every turn after.
 //
 // THE MECHANISM, from the Claude Code hooks reference (code.claude.com/docs/en/hooks, PostToolUse decision control; CLI 2.1.353):
 // `hookSpecificOutput.updatedToolOutput` "Replaces the tool's output with the provided value before it is sent to Claude", and it "also works for
@@ -12,10 +12,10 @@
 // WHAT IT TRIMS, all of these, else it prints nothing and the output is untouched:
 //   - the seat is a lettered committee pane: CONSONANCE_PANE names a seat in <data>/letters.json with a letter, and it is none of the four
 //     fixed seats (MAIN, the librarian, the Third Place, Harmonia), which carry letters in that registry too;
-//   - the command runs a build or test runner at a command position (cargo, npm, node --test, a *.test.js, heavy-run.js, ...), so a file a
-//     pane reads through sed, cat, grep or git is never cut;
+//   - the command is any command but one that reads a full log under trimlog/ (until L395 only a build or test runner was trimmed; a file read
+//     through sed, cat, grep or git is now trimmed too, and its full text is in the log the first line names);
 //   - the response has the shell shape (string stdout), not interrupted, not an image, not a background start;
-//   - stdout and stderr together run over TRIM_OVER lines;
+//   - stdout and stderr together run over CAP (lines or estimated tokens, see CAP);
 //   - no line reports a failure count above zero (a masked failing run is left whole).
 // WHAT IT KEEPS: the first HEAD and last TAIL lines of each stream; every line with a failure word, with CONTEXT_BEFORE lines above and
 // CONTEXT_AFTER below (an assertion diff, a compiler's arrow and snippet); every summary line. Each gap is one marker line with its count.
@@ -41,10 +41,15 @@ const FIXED_SEATS = new Set([
 const LETTER = /^[A-Z]\d{0,2}$/;
 const LOG_DIR = 'trimlog';
 const LEDGER = 'log-trim.jsonl';
-// 150 lines is about 6-10k characters of cargo output. Under it the saving is small against the cost of a pane missing a line it needed.
+// THE CAP, his number (one constant, one unit): output over it is trimmed. `{ lines: N }` counts stdout and stderr lines together;
+// `{ tokens: N }` estimates tokens as characters / CHARS_PER_TOKEN. 150 lines is about 6-10k characters of cargo output, and it stays the
+// default until he names another figure; the hand-back that widened this hook (L395) proposes { tokens: 2000 } with its measurement.
+// Under the cap the saving is small against the cost of a pane missing a line it needed.
+const CAP = { lines: 150 };
+const CHARS_PER_TOKEN = 4;
 // The docs' own example keeps the last 100 lines; the tail here is 60 because the failure and summary lines are kept wherever they are.
 // CONTEXT_BEFORE is 4 so a PowerShell error record's message line, four lines above its `+ CategoryInfo`, is kept with it.
-const TRIM_OVER = 150, HEAD = 10, TAIL = 60, CONTEXT_BEFORE = 4, CONTEXT_AFTER = 10;
+const HEAD = 10, TAIL = 60, CONTEXT_BEFORE = 4, CONTEXT_AFTER = 10;
 
 // A failure word. `error` only as a whole word, so a test named error_handling is not one; case-insensitive where tools vary. An MSVC
 // linker line (`fatal error LNK1104`) carries `error`, so it needs no pattern of its own.
@@ -64,12 +69,7 @@ const SUMMARY = [
   /^\s*ℹ\s*(tests|suites|pass|fail|cancelled|skipped|todo|duration_ms)\b/, /\b\d+ (passed|failed)\b/,
 ];
 
-// A runner at a command position: the start, after ; & | ( or a newline, or after a bare `--` (heavy-run.js's own separator), past any
-// VAR=value prefixes and PowerShell's call operator.
-const POS = String.raw`(?:^|[;&|(\n]|\s--\s)\s*(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*(?:&\s*)?`;
-const RUNNER = String.raw`(?:cargo|rustc|npm|npx|pnpm|yarn|tsc|vitest|jest|mocha|pytest|go\s+test|dotnet|msbuild|make|gradle|mvn|Invoke-Pester)\b`;
-const NODE = String.raw`node(?:\.exe)?\b[^;&|\n]*?(?:--test\b|\.test\.[cm]?js\b|heavy-run\.js\b)`;
-const RUNS = new RegExp(`${POS}(?:${RUNNER}|${NODE})`, 'i');
+// A command that names a full log under trimlog/ is the pane asking for the whole text, so it is never cut.
 const READS_LOG = new RegExp(`${LOG_DIR}[\\\\/]`, 'i');
 
 function dataDir() {
@@ -86,7 +86,13 @@ function paneLetter(seat, dir) {
   return typeof letter === 'string' && LETTER.test(letter) ? letter : null;
 }
 
-const isRunner = (command) => typeof command === 'string' && RUNS.test(command) && !READS_LOG.test(command);
+const inScope = (command) => typeof command === 'string' && !READS_LOG.test(command);
+
+/** True when the output runs over the cap, in the cap's own unit. */
+function overCap(stdout, stderr, cap = CAP) {
+  if (cap.tokens !== undefined) return (stdout.length + stderr.length) / CHARS_PER_TOKEN > cap.tokens;
+  return stdout.split('\n').length + (stderr ? stderr.split('\n').length : 0) > cap.lines;
+}
 
 // Every pattern is matched on the text a terminal would show, never on the raw line. Every pane runs with FORCE_COLOR=1, so node's
 // `✖` and `ℹ fail N` rows and cargo's `error` arrive wrapped in escape codes (`\x1b[31m✖`, where `merror` has no word boundary).
@@ -100,9 +106,12 @@ const keeps = (line) => matches(FAILURE, line) || matches(SUMMARY, line);
 const reportsFailure = (text) => text.split('\n').some((l) => matches(REPORTS_FAILURE, l));
 
 /** One stream's kept text: head, tail, failure lines with their context, summary lines; each gap one marker line. */
-function trimStream(text) {
+const trimStream = (text) => trimCounted(text).text;
+
+/** trimStream's text, and how many of the stream's lines it dropped. */
+function trimCounted(text) {
   const ls = text.split('\n');
-  if (ls.length <= HEAD + TAIL) return text;
+  if (ls.length <= HEAD + TAIL) return { text, dropped: 0 };
   const keep = new Uint8Array(ls.length);
   for (let i = 0; i < HEAD; i++) keep[i] = 1;
   for (let i = ls.length - TAIL; i < ls.length; i++) keep[i] = 1;
@@ -111,13 +120,15 @@ function trimStream(text) {
     else if (matches(SUMMARY, ls[i])) keep[i] = 1;
   }
   const out = [];
+  let dropped = 0;
   for (let i = 0; i < ls.length;) {
     if (keep[i]) { out.push(ls[i]); i++; continue; }
     let j = i; while (j < ls.length && !keep[j]) j++;
     out.push(`[log-trim] ${j - i} line${j - i === 1 ? '' : 's'} dropped`);
+    dropped += j - i;
     i = j;
   }
-  return out.join('\n');
+  return { text: out.join('\n'), dropped };
 }
 
 /** Write the full log first; its path, or throws. */
@@ -136,16 +147,15 @@ function record(dir, row) {
 }
 
 /** The replacement tool response, or null to leave the output untouched. */
-function decide(payload, env = process.env) {
+function decide(payload, env = process.env, cap = CAP) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
   if (payload.hook_event_name !== 'PostToolUse' || !SHELL_TOOLS.has(payload.tool_name)) return null;
   const tr = payload.tool_response;
   if (!tr || typeof tr !== 'object' || Array.isArray(tr) || typeof tr.stdout !== 'string') return null;
   if (tr.interrupted || tr.isImage || tr.backgroundTaskId) return null;
-  if (!isRunner(payload.tool_input && payload.tool_input.command)) return null;
+  if (!inScope(payload.tool_input && payload.tool_input.command)) return null;
   const stdout = tr.stdout, stderr = typeof tr.stderr === 'string' ? tr.stderr : '';
-  const count = stdout.split('\n').length + (stderr ? stderr.split('\n').length : 0);
-  if (count <= TRIM_OVER) return null;
+  if (!overCap(stdout, stderr, cap)) return null;
   // A failing run reaches this hook only when something after it masked its exit (`; echo $?`, `| tail`, `|| true`). It is rare, and it is
   // where a line the patterns miss costs the most, so it is left whole: the patterns only ever decide what a passing run keeps.
   if (reportsFailure(stdout) || reportsFailure(stderr)) return null;
@@ -155,8 +165,9 @@ function decide(payload, env = process.env) {
   const scratch = require('../tools/scratch.js');   // a literal, so install.ps1's require check sees it
   const logPath = writeLog(scratch.scratchRoot(env), letter, payload.tool_use_id, stdout, stderr).replace(/\\/g, '/');
   const outLines = stdout.split('\n').length, errLines = stderr ? stderr.split('\n').length : 0;
-  const keptOut = trimStream(stdout), keptErr = stderr ? trimStream(stderr) : stderr;
-  const notice = `[log-trim] ${outLines + errLines} lines (stdout ${outLines}, stderr ${errLines}) cut to the head, the tail, and the lines matching its failure and summary patterns with their context; anything else, a failure in a form the patterns do not know included, is only in the full log: ${logPath}`
+  const o = trimCounted(stdout), e = stderr ? trimCounted(stderr) : { text: stderr, dropped: 0 };
+  const keptOut = o.text, keptErr = e.text;
+  const notice = `[log-trim] ${o.dropped + e.dropped} of ${outLines + errLines} lines cut (stdout ${outLines}, stderr ${errLines}): kept the head, the tail, and the lines matching its failure and summary patterns with their context; anything else, a failure in a form the patterns do not know included, is only in the full log: ${logPath}`
     + ' (open it by section with the Read tool)';
   const shown = { ...tr, stdout: `${notice}\n${keptOut}`, stderr: keptErr };
   const before = Buffer.byteLength(stdout) + Buffer.byteLength(stderr), after = Buffer.byteLength(shown.stdout) + Buffer.byteLength(shown.stderr);
@@ -181,4 +192,4 @@ if (require.main === module) {
   process.exit(0);
 }
 
-module.exports = { decide, trimStream, isRunner, paneLetter, keeps, TRIM_OVER, HEAD, TAIL };
+module.exports = { decide, trimStream, trimCounted, inScope, overCap, paneLetter, keeps, CAP, CHARS_PER_TOKEN, HEAD, TAIL };
