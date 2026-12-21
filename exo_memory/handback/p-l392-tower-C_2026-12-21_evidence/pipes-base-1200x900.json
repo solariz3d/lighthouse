@@ -1,0 +1,91 @@
+{
+ "tree": "C:/consonance-scratch/c-l392-tower",
+ "size": [
+  1200,
+  900
+ ],
+ "started": "2026-12-21T06:54:34.784Z",
+ "ended": "2026-12-21T06:54:47.709Z",
+ "title": "zz-headless-test",
+ "pose": {
+  "pos": [
+   0,
+   1.7,
+   31.78
+  ],
+  "yawDeg": -90,
+  "pitchDeg": -5.4,
+  "fov": 30,
+  "aspect": 1.333
+ },
+ "load": {
+  "sync": 3,
+  "async": 63
+ },
+ "open": {
+  "sync": 0,
+  "async": 0
+ },
+ "turn": {
+  "sync": 1,
+  "async": 0
+ },
+ "late": [
+  {
+   "label": "renderPipeline_MeshBasicNodeMaterial_85",
+   "objects": [
+    "desert-tower"
+   ]
+  }
+ ],
+ "openSync": [],
+ "loadSync": [
+  "mipmap-rgba8unorm-srgb-2d-array",
+  "mipmap-rgba16float-2d-array",
+  "mipmap-rgba8unorm-2d-array"
+ ],
+ "steps": [
+  [
+   "scan",
+   0.1
+  ],
+  [
+   "looks",
+   4.4
+  ],
+  [
+   "renderer.init",
+   389.3
+  ],
+  [
+   "look hub",
+   9
+  ],
+  [
+   "desert",
+   59.6
+  ],
+  [
+   "room capture",
+   3230.5
+  ],
+  [
+   "cars (5 first)",
+   883.6
+  ],
+  [
+   "compile",
+   3079.4
+  ],
+  [
+   "first frame",
+   147.1
+  ]
+ ],
+ "wholeMs": 10151.9,
+ "cars": 7,
+ "err": [],
+ "console": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "tree": "C:/consonance-scratch/c-l392-tower",
+ "started": "2026-12-21T06:48:40.897Z",
+ "ended": "2026-12-21T06:48:51.088Z",
+ "title": "zz-headless-test",
+ "pose": {
+  "pos": [
+   0,
+   1.7,
+   31.78
+  ],
+  "yawDeg": -90,
+  "pitchDeg": -5.4,
+  "fov": 30,
+  "aspect": 1.778
+ },
+ "load": {
+  "sync": 3,
+  "async": 64
+ },
+ "open": {
+  "sync": 0,
+  "async": 0
+ },
+ "turn": {
+  "sync": 0,
+  "async": 0
+ },
+ "late": [],
+ "openSync": [],
+ "steps": [
+  [
+   "scan",
+   0
+  ],
+  [
+   "looks",
+   4.5
+  ],
+  [
+   "renderer.init",
+   347.4
+  ],
+  [
+   "look hub",
+   8.5
+  ],
+  [
+   "desert",
+   40.3
+  ],
+  [
+   "room capture",
+   2290.9
+  ],
+  [
+   "cars (5 first)",
+   815.4
+  ],
+  [
+   "compile",
+   2350.8
+  ],
+  [
+   "first frame",
+   113.9
+  ]
+ ],
+ "wholeMs": 7740.1,
+ "cars": 7,
+ "err": [],
+ "console": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}
