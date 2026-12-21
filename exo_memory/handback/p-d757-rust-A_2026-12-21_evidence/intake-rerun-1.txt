@@ -1,0 +1,120 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+warning: unused doc comment
+     --> src\main.rs:10133:1
+      |
+10133 | / /// L237 call 1 (packet_intake_ceiling_BC_2026-11-25.md): THE GLOBAL FILE COUNTS. Claude Code loads `~/.claude/CLAUDE.md`
+10134 | | /// beside a seat's own CLAUDE.md and now warns on the two together, so a shelf budgeted to the single-file cap landed over it
+10135 | | /// at every launch (the Third Place at 152,320 with the global file's 7,479 B). Both shelves subtract this from their budget.
+10136 | | /// Read at each build, 0 when absent. Bytes, so it is never smaller than the host's character count.
+10137 | | /// Under `cargo test` the host's file is NOT read (as `~/.consonance.json` is not, `intake_light`): a row sets the size it means.
+      | |_---------------------------------------------------------------------------------------------------------------------------------^
+      |   |
+      |   rustdoc does not generate documentation for macro invocations
+      |
+      = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+      = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `HashMap`
+     --> src\main.rs:22988:28
+      |
+22988 |     use std::collections::{HashMap, HashSet};
+      |                            ^^^^^^^
+      |
+      = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ratio`
+    --> src\cochlea.rs:3004:13
+     |
+3004 |         let ratio = |track: &[Option<f32>]| -> (f32, f32) {
+     |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_ratio`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `sr`
+    --> src\cochlea.rs:3157:13
+     |
+3157 |         let sr = 46.875;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_sr`
+
+warning: unused variable: `rows`
+     --> src\main.rs:23246:14
+      |
+23246 |         let (rows, flags) = render(&format!("❯ {msg}"));
+      |              ^^^^ help: if this is intentional, prefix it with an underscore: `_rows`
+
+warning: function `sysdrive` is never used
+   --> src\main.rs:551:4
+    |
+551 | fn sysdrive() -> String {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `label` is never used
+    --> src\main.rs:7117:8
+     |
+7110 | impl MapTier {
+     | ------------ method in this implementation
+...
+7117 |     fn label(&self) -> &'static str {
+     |        ^^^^^
+
+warning: function `machine_identity` is never used
+     --> src\main.rs:21170:4
+      |
+21170 | fn machine_identity() -> Option<String> {
+      |    ^^^^^^^^^^^^^^^^
+
+warning: variants `Resume`, `Migrate`, `LocalHouse`, and `ReadOnly` are never constructed
+  --> src\sync_launch.rs:80:5
+   |
+76 | pub enum Verdict {
+   |          ------- variants in this enum
+...
+80 |     Resume { why: String, adopt: Option<String> },
+   |     ^^^^^^
+...
+83 |     Migrate { why: String, adopt: Option<String> },
+   |     ^^^^^^^
+...
+87 |     LocalHouse { why: String },
+   |     ^^^^^^^^^^
+88 |     /// The data dir may be half-promoted. Open the window; wake nothing.
+89 |     ReadOnly { why: String },
+   |     ^^^^^^^^
+   |
+   = note: `Verdict` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: `consonance` (bin "consonance" test) generated 9 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 4 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.39s
+     Running unittests src\main.rs (C:/consonance-scratch/a-d739-target\debug\deps\consonance-99995e0d7afe289f.exe)
+
+running 19 tests
+test intake_light_tests::dump_intakes_for_measure ... ignored
+test intake_light_tests::fork_span_measures_the_note_in_either_form_and_nothing_without_one ... ok
+test intake_light_tests::light_caps_hold_whatever_the_brief_frees_and_strict_is_unchanged ... ok
+test intake_light_tests::light_the_recorded_note_rides_its_newest_entries ... ignored
+test intake_light_tests::the_switch_is_the_gates_key_and_absent_is_strict ... ok
+test intake_light_tests::a_fresh_pane_still_gets_an_empty_intake ... ok
+test intake_light_tests::light_a_missing_pin_is_said ... ok
+test intake_light_tests::light_the_ledger_is_never_tailed ... ok
+test intake_light_tests::light_the_newest_note_over_the_cap_rides_as_its_newest_entries ... ok
+test intake_light_tests::light_a_pinned_file_rides_whole ... ok
+test intake_light_tests::key_absent_the_pane_intake_is_todays ... ok
+test intake_light_tests::light_a_tail_never_costs_yesterdays_whole_note ... ok
+test intake_light_tests::light_the_shelf_carries_a_fixed_set_and_never_backfills ... ok
+test intake_light_tests::every_seat_intake_opens_with_the_stamp has been running for over 60 seconds
+test intake_light_tests::key_absent_the_librarian_intake_is_todays has been running for over 60 seconds
+test intake_light_tests::light_every_pointer_resolves_to_a_file_that_exists has been running for over 60 seconds
+test intake_light_tests::light_the_librarian_intake_is_under_target_with_the_cards_and_the_room has been running for over 60 seconds
+test intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000 has been running for over 60 seconds
+test intake_light_tests::light_the_pane_intake_is_under_target_with_the_cards_and_the_room has been running for over 60 seconds
+test intake_light_tests::key_absent_the_librarian_intake_is_todays ... ok
+test intake_light_tests::every_seat_intake_opens_with_the_stamp ... ok
+test intake_light_tests::light_the_librarian_worst_case_intake_is_under_145_000 ... ok
+test intake_light_tests::light_every_pointer_resolves_to_a_file_that_exists ... ok
+test intake_light_tests::light_the_librarian_intake_is_under_target_with_the_cards_and_the_room ... ok
+test intake_light_tests::light_the_pane_intake_is_under_target_with_the_cards_and_the_room ... ok
+
+test result: ok. 17 passed; 0 failed; 2 ignored; 0 measured; 1930 filtered out; finished in 164.56s
+

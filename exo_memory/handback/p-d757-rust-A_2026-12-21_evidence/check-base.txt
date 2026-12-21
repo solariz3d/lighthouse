@@ -1,0 +1,51 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+   Compiling consonance v0.2.0 (C:\consonance-scratch\a-d757-rust\consonance\src-tauri)
+src\main.rs:551:4: warning: function `sysdrive` is never used
+src\main.rs:962:4: warning: function `plog_skips` is never used
+src\main.rs:1332:4: warning: function `seat_launch_args` is never used
+src\main.rs:3636:4: warning: function `map_allowance_mode` is never used
+src\main.rs:7043:4: warning: function `map_allowance` is never used
+src\main.rs:7081:4: warning: function `map_reserve` is never used
+src\main.rs:7112:8: warning: methods `is_empty_body` and `label` are never used
+src\main.rs:7207:4: warning: function `map_section` is never used
+src\main.rs:8747:7: warning: constant `SLOWEST_RESUME_REFUSAL_MS` is never used
+src\main.rs:15025:8: warning: method `is_stamped` is never used
+src\main.rs:15847:8: warning: method `take_ready` is never used
+src\main.rs:16865:4: warning: function `delivery_note` is never used
+src\main.rs:18655:4: warning: function `visit_text` is never used
+src\main.rs:18972:4: warning: function `turn_reply_after` is never used
+src\mcp.rs:464:5: warning: field `tool_router` is never read
+src\mcp.rs:1091:8: warning: associated function `station_allows` is never used
+src\cochlea.rs:1974:8: warning: function `replay` is never used
+src\cochlea.rs:2034:12: warning: struct `Frame` is never constructed
+src\nowplaying.rs:107:12: warning: method `elapsed` is never used
+src\harvest_guard.rs:205:12: warning: methods `attempts`, `records`, `consecutive_panics`, and `last_attempt_ms` are never used
+src\sync_launch.rs:72:11: warning: constant `COMPLETION_FILE` is never used
+src\sync_launch.rs:79:11: warning: constant `PROMOTION_JOURNAL` is never used
+src\sync_launch.rs:88:11: warning: constant `LIVE_HOST_FILE` is never used
+src\sync_launch.rs:96:10: warning: enum `Pull` is never used
+src\sync_launch.rs:121:12: warning: struct `Completion` is never constructed
+src\sync_launch.rs:150:12: warning: struct `Facts` is never constructed
+src\sync_launch.rs:165:12: warning: method `pull` is never used
+src\sync_launch.rs:176:5: warning: variants `Resume`, `Migrate`, `LocalHouse`, and `ReadOnly` are never constructed
+src\sync_launch.rs:228:8: warning: function `decide` is never used
+src\sync_launch.rs:409:4: warning: function `short` is never used
+src\sync_launch.rs:711:8: warning: function `read_completion` is never used
+src\sync_launch.rs:729:8: warning: function `promotion_open` is never used
+src\sync_launch.rs:733:8: warning: function `read_adopted` is never used
+src\sync_launch.rs:756:8: warning: function `read_live_host` is never used
+src\sync_launch.rs:834:11: warning: constant `STICK_MANIFEST` is never used
+src\sync_launch.rs:836:11: warning: constant `STICK_LEDGER` is never used
+src\sync_launch.rs:856:5: warning: variants `Manifest` and `Older` are never constructed
+src\sync_launch.rs:861:12: warning: method `tag` is never used
+src\sync_launch.rs:881:5: warning: variants `One` and `Many` are never constructed
+src\sync_launch.rs:886:4: warning: function `layout_at` is never used
+src\sync_launch.rs:903:8: warning: function `find_stick` is never used
+src\sync_launch.rs:1144:12: warning: methods `withhold` and `log_lines` are never used
+src\sync_launch.rs:1182:8: warning: function `arrive` is never used
+src\sync_launch.rs:1293:8: warning: function `waiter_args` is never used
+src\graph.rs:295:8: warning: function `run_edge` is never used
+src\graph.rs:307:8: warning: function `packet_message` is never used
+src\graph.rs:364:8: warning: function `end_message` is never used
+warning: `consonance` (bin "consonance") generated 47 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.43s

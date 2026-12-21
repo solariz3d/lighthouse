@@ -1,0 +1,47 @@
+cochlea.rs: warning: function `replay` is never used
+cochlea.rs: warning: struct `Frame` is never constructed
+graph.rs: warning: function `end_message` is never used
+graph.rs: warning: function `packet_message` is never used
+graph.rs: warning: function `run_edge` is never used
+harvest_guard.rs: warning: methods `attempts`, `records`, `consecutive_panics`, and `last_attempt_ms` are never used
+main.rs: warning: constant `SLOWEST_RESUME_REFUSAL_MS` is never used
+main.rs: warning: function `delivery_note` is never used
+main.rs: warning: function `map_allowance_mode` is never used
+main.rs: warning: function `map_allowance` is never used
+main.rs: warning: function `map_reserve` is never used
+main.rs: warning: function `map_section` is never used
+main.rs: warning: function `plog_skips` is never used
+main.rs: warning: function `seat_launch_args` is never used
+main.rs: warning: function `sysdrive` is never used
+main.rs: warning: function `turn_reply_after` is never used
+main.rs: warning: function `visit_text` is never used
+main.rs: warning: method `is_stamped` is never used
+main.rs: warning: method `take_ready` is never used
+main.rs: warning: methods `is_empty_body` and `label` are never used
+mcp.rs: warning: associated function `station_allows` is never used
+mcp.rs: warning: field `tool_router` is never read
+nowplaying.rs: warning: method `elapsed` is never used
+sync_launch.rs: warning: constant `COMPLETION_FILE` is never used
+sync_launch.rs: warning: constant `LIVE_HOST_FILE` is never used
+sync_launch.rs: warning: constant `PROMOTION_JOURNAL` is never used
+sync_launch.rs: warning: constant `STICK_LEDGER` is never used
+sync_launch.rs: warning: constant `STICK_MANIFEST` is never used
+sync_launch.rs: warning: enum `Pull` is never used
+sync_launch.rs: warning: function `arrive` is never used
+sync_launch.rs: warning: function `decide` is never used
+sync_launch.rs: warning: function `find_stick` is never used
+sync_launch.rs: warning: function `layout_at` is never used
+sync_launch.rs: warning: function `promotion_open` is never used
+sync_launch.rs: warning: function `read_adopted` is never used
+sync_launch.rs: warning: function `read_completion` is never used
+sync_launch.rs: warning: function `read_live_host` is never used
+sync_launch.rs: warning: function `short` is never used
+sync_launch.rs: warning: function `waiter_args` is never used
+sync_launch.rs: warning: method `pull` is never used
+sync_launch.rs: warning: method `tag` is never used
+sync_launch.rs: warning: methods `withhold` and `log_lines` are never used
+sync_launch.rs: warning: struct `Completion` is never constructed
+sync_launch.rs: warning: struct `Facts` is never constructed
+sync_launch.rs: warning: variants `Manifest` and `Older` are never constructed
+sync_launch.rs: warning: variants `One` and `Many` are never constructed
+sync_launch.rs: warning: variants `Resume`, `Migrate`, `LocalHouse`, and `ReadOnly` are never constructed
