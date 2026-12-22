@@ -144,7 +144,9 @@ test('I7 every Lib row says which hooks need it (By), and each named hook is a $
   // D694's lib\inbox-token.js (By session-start.js,session-end.js), the native door's token file. The By check below is unchanged.
   // AMENDED (L363, pane O, 2026-12-13, the librarian's ruling 01:45Z, option 1): eight became nine by design. The ninth is tools\scratch.js
   // (By delete-gate.js): the installed gate requires ../tools/scratch.js for holdOf, and without the row it failed open. The By check is unchanged.
-  assert.strictEqual(libs.length, 9, 'the nine Lib rows');
+  // AMENDED (2026-12-22): nine became ten by design. The tenth is tools\credit-pace.js (By usage-ledger.js), which the installed status line needs for
+  // the API credit figure. The By check is unchanged.
+  assert.strictEqual(libs.length, 10, 'the ten Lib rows');
   for (const f of libs) {
     assert.ok(typeof f.By === 'string' && f.By.trim(), `${f.To} has By`);
     for (const b of f.By.split(',').map((x) => x.trim().toLowerCase())) assert.ok(leaves.has(b), `${f.To}: By names ${b}, which is a $files row`);

@@ -10,6 +10,7 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
+delete process.env.CONSONANCE_DREAM;   // the writer exits at load when this is set, and this file would end green with nothing run
 const reader = require('./usage-ledger.js');
 const writer = require('../hooks/usage-ledger.js');
 
@@ -201,16 +202,73 @@ test('a dream session (CONSONANCE_DREAM set) gets no row and no output from the 
   assert.strictEqual(wake.wrote, false);
 });
 
+// A preload fires every timer of 5 s or less at once, so the hook's own bound is met without waiting it out here. A longer bound runs in real time and is still going at the 5 s kill, which fails the row.
 test('a stdin that never ends does not hold the hook: it exits 0 by its own watchdog', async () => {
   const { spawn } = require('child_process');
-  const child = spawn(process.execPath, [HOOK], { stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, CONSONANCE_DREAM: '', CONSONANCE_DATA: os.tmpdir() } });   // stdin is held open and never written
-  const t0 = Date.now();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'usage-ledger-'));
+  const fast = path.join(dir, 'fast-clock.js');
+  fs.writeFileSync(fast, 'const real = setTimeout; globalThis.setTimeout = (f, ms, ...a) => real(f, ms <= 5000 ? 0 : ms, ...a);');
+  const child = spawn(process.execPath, ['--require', fast, HOOK], { stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, CONSONANCE_DATA: dir } });   // stdin is held open and never written
   const code = await new Promise((resolve) => {
-    const kill = setTimeout(() => { child.kill(); resolve('still running after 8 s'); }, 8000);
+    const kill = setTimeout(() => { child.kill(); resolve('still running after 5 s'); }, 5000);
     child.on('exit', (c) => { clearTimeout(kill); resolve(c); });
   });
+  fs.rmSync(dir, { recursive: true, force: true });
   assert.strictEqual(code, 0, 'it did not leave by itself: ' + code);
-  assert.ok(Date.now() - t0 < 6000, 'it took ' + (Date.now() - t0) + ' ms');
+});
+
+// The API credit's figure in the status line. Each case has its own home folder, so the switch and the data folder are read from a real config file.
+const INSTALL = path.join(__dirname, '..', '..', 'dev', 'shell', 'install.ps1');
+const HOMES = fs.mkdtempSync(path.join(os.tmpdir(), 'usage-ledger-homes-'));
+test.after(() => fs.rmSync(HOMES, { recursive: true, force: true }));
+function creditHome(config, rows) {
+  const home = fs.mkdtempSync(path.join(HOMES, 'home-')), data = path.join(home, 'data');
+  fs.writeFileSync(path.join(home, '.consonance.json'), JSON.stringify({ data_dir: data, ...config }));
+  if (rows) {
+    fs.mkdirSync(path.join(data, 'experiments', 'haiku-reader'), { recursive: true });
+    fs.writeFileSync(path.join(data, 'experiments', 'haiku-reader', 'usage.jsonl'), rows.map((usd) => JSON.stringify({ ts: new Date().toISOString(), usd }) + '\n').join(''));
+  }
+  return home;
+}
+const homeEnv = (home) => ({ ...process.env, HOME: home, USERPROFILE: home, CONSONANCE_DATA: '', CONSONANCE_PANE: 'aaaaaaaa-1' });
+const statusLine = (home, hook = HOOK) => spawnSync(process.execPath, [hook], { input: JSON.stringify(status()), encoding: 'utf8', env: homeEnv(home) }).stdout;
+
+test('the credit figure sits beside the 7-day figure when the switch is a JSON true: one call, and a normal month', () => {
+  assert.strictEqual(statusLine(creditHome({ api_credit_helpers: true }, [0.0035])), '7d 2% · credit $0.0035 of $200 · cache warm');
+  assert.strictEqual(statusLine(creditHome({ api_credit_helpers: true }, [40, 21.2])), '7d 2% · credit $61.20 of $200 · cache warm');
+});
+
+test('with the switch off, or anything but a JSON true, the line is as it was', () => {
+  for (const config of [{}, { api_credit_helpers: false }, { api_credit_helpers: 'true' }]) assert.strictEqual(statusLine(creditHome(config, [0.0035])), '7d 2% · cache warm', JSON.stringify(config));
+});
+
+test('with the switch on and no ledger the line says nothing about the credit', () => {
+  assert.strictEqual(statusLine(creditHome({ api_credit_helpers: true }, null)), '7d 2% · cache warm');
+});
+
+test('a call made after the figure was first shown moves it', () => {
+  const home = creditHome({ api_credit_helpers: true }, [0.0035]);
+  statusLine(home);
+  fs.appendFileSync(path.join(home, 'data', 'experiments', 'haiku-reader', 'usage.jsonl'), JSON.stringify({ ts: new Date().toISOString(), usd: 0.0035 }) + '\n');
+  assert.match(statusLine(home), /credit \$0\.0070 of/);
+});
+
+test('installed away from the repo, with only the files install.ps1 lists for it, the hook still finds the figure', () => {
+  const home = creditHome({ api_credit_helpers: true }, [0.0035]), shell = path.join(home, '.claude', 'shell');
+  const rows = [...fs.readFileSync(INSTALL, 'utf8').matchAll(/^\s*@\{ From = '([^']+)';\s*To = '([^']+)'(.*)$/gm)].filter((m) => m[2] === 'usage-ledger.js' || /By = '[^']*\busage-ledger\.js/.test(m[3]));
+  for (const [, from, to] of rows) {
+    const dest = path.join(shell, ...to.split('\\'));
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(path.join(__dirname, '..', '..', ...from.split('\\')), dest);
+  }
+  assert.strictEqual(statusLine(home, path.join(shell, 'usage-ledger.js')), '7d 2% · credit $0.0035 of $200 · cache warm');
+});
+
+test('a hook with no pace tool beside it still writes its row and prints the rest of the line', () => {
+  const home = creditHome({ api_credit_helpers: true }, [0.0035]), alone = path.join(home, 'alone', 'usage-ledger.js');
+  fs.mkdirSync(path.dirname(alone)); fs.copyFileSync(HOOK, alone);
+  assert.strictEqual(statusLine(home, alone), '7d 2% · cache warm');
+  assert.ok(fs.existsSync(path.join(home, 'data', 'usage-ledger.jsonl')));
 });
 
 // ---- L225 A2: calls that only wait (pane A). R3 (registered before code): the rule is in usage-ledger.js above `isWaitCommand`.
