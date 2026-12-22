@@ -12,8 +12,9 @@ const HUB = {
 build({ busy: () => false }); let clock = new URLSearchParams(location.search).get('solarClock');
 const frame = make(Array.from({ length: 12 }, (_, i) => ({ name: 's' + i, at: i })));
 customElements.define('t180-world', class extends HTMLElement { async connect() {
-  let to = 0, t0 = 0; const at = [0];
-  const c = document.createElement('canvas'); c.width = 320; c.height = 180; c.style.width = '100%'; this.append(c); const g = c.getContext('2d'), W = this.W = { n: 14, go: (i) => { to = i; }, idle: { start: () => { t0 = performance.now(); }, state: () => (t0 ? { state: 'run', shot: Math.floor((performance.now() - t0) / 60) % 12 } : { state: 'wait', shot: 0 }) }, renderer: { info: { render: { triangles: 1200, drawCalls: 7 } } }, restDone: 1, drawnWhole: 1, camera: { matrixWorld: { elements: at }, position: { toArray: () => this.at || [0, 0, 0] }, fov: 40 }, solar: { info: () => ({}), clock: (d) => { clock = d; } } };
+  let to = 0, t0 = 0, looks = 0;   // a shot lasts four looks, not a time, so a busy machine misses none
+  const at = [0];
+  const c = document.createElement('canvas'); c.width = 320; c.height = 180; c.style.width = '100%'; this.append(c); const g = c.getContext('2d'), W = this.W = { n: 14, go: (i) => { to = i; }, idle: { start: () => { t0 = performance.now(); }, state: () => (t0 ? { state: 'run', shot: Math.floor(looks++ / 4) % 12 } : { state: 'wait', shot: 0 }) }, renderer: { info: { render: { triangles: 1200, drawCalls: 7 } } }, restDone: 1, drawnWhole: 1, camera: { matrixWorld: { elements: at }, position: { toArray: () => this.at || [0, 0, 0] }, fov: 40 }, solar: { info: () => ({}), clock: (d) => { clock = d; } } };
   const draw = () => { const d = to - at[0]; at[0] = Math.abs(d) < 0.3 ? to : at[0] + Math.sign(d) * 0.25; const p = frame(0, 0, 1); if (p) { this.at = p.pos; g.fillStyle = 'rgb(' + (new Date(clock).getHours() * 10) + ',' + (Math.abs(Math.round(p.pos[0])) % 200) + ',90)'; g.fillRect(0, 0, 320, 180); } requestAnimationFrame(draw); }; draw(); } });
 `,
 };
