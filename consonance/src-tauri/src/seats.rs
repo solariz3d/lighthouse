@@ -2841,7 +2841,7 @@ mod run_preset_tests {
     #[test]
     fn a_pane_with_no_room_written_into_it_gets_no_start_line() {
         assert_eq!(start_line_for(false, "a-fresh-pane", false), None);
-        assert!(!is_builder_dir_name("C:/i/fresh-1234") && !is_builder_dir_name("C:/r/room-1234"), "their folders are not builders'");
+        assert!(!is_builder_dir_name("fresh-1234") && !is_builder_dir_name("room-1234"), "their folders are not builders'");
     }
 
     #[test]
