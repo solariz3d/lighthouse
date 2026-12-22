@@ -152,9 +152,14 @@ refusal names the file, the line, the commit and the kind of key, and **never th
 **Why.** "Scan before every push" was a written rule, and rules of that kind were measured near 0 (the census above). A published
 key cannot be taken back.
 
-**What counts as a push (L401).** A push is read when `git` is the command word, also after a keyword, a bracket standing alone, or
-`timeout` / `env` / `nohup` (`timeout 60 git push`, `if ($?) { git push }`). A redirection, a lone `&` or a comment is
+**What counts as a push (L401).** A push is read when `git` is the command word, also after a keyword or
+`timeout` / `env` / `nohup` (`timeout 60 git push`, `if ($?) { git push }`), and inside brackets, a subshell, a substitution or a
+block, in the directory it runs in there (`(cd repo && git push)`). A redirection, a lone `&` or a comment is
 never taken for the remote: `git push 2>&1 | tail` is scanned as a plain `git push`.
+
+**What is read (D761).** The added lines of every file in every commit the remote lacks, whatever git takes the file for, UTF-16 text
+included. A key inside a compressed file is not text and is not found. A push with more than 480 MB of added text to read is refused as
+one the gate cannot scan: push fewer commits at a time.
 
 **A refusal looks like:** `push refused (G1, credentials before a push): 1 line(s) this push would publish look like a credential …`.
 

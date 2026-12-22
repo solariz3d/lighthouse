@@ -25,6 +25,21 @@ const MUTANTS = [
   ['the bracket that closes a block around the push is read as the remote', " && !(wrapped && /^[)}]+$/.test(w[k]))) rest.push(w[k]);", ") rest.push(w[k]);"],
   ['a closing bracket is dropped from a push that was read before (a ref named } is lost)', " && !(wrapped && /^[)}]+$/.test(w[k]))) rest.push(w[k]);", " && !/^[)}]+$/.test(w[k])) rest.push(w[k]);"],
   ["git's two-word options hide the push again (--git-dir d)", "else if ((w[i] === '-c' || TWO_WORD.test(w[i])) && w[i + 1]) i += 2;", "else if (w[i] === '-c' && w[i + 1]) i += 2;"],
+  ["a command inside ( ) is not read (`(cd r && git push)`)", "    if (c === '(') { open(')', { ...fr.at }, fr.body); continue; }\n", ""],
+  ["a command inside $( ) is not read", "    if (c === '$' && text[i + 1] === '(') { open(')', { ...fr.at }, fr.body); i++; continue; }\n", ""],
+  ["a block glued to its brace is not read (`{git push}`)", "finish(fr); open('}', fr.at, body); continue;", "fr.cur += c; continue;"],
+  ["a pair of backticks is not read", "if (inner && inner.pushes.length) {", "if (false) {"],
+  ["a cd inside a subshell moves what stands after the bracket", "    if (c === '(') { open(')', { ...fr.at }, fr.body); continue; }", "    if (c === '(') { open(')', fr.at, fr.body); continue; }"],
+  ["a cd inside a block is forgotten after it", "finish(fr); open('}', fr.at, body); continue;", "finish(fr); open('}', { ...fr.at }, body); continue;"],
+  ["a function's body is read as run", "if (!w.length || fr.body) return;", "if (!w.length) return;"],
+  ["text in '...' is read as commands", "fr.cur += text.slice(i, e + 1); i = e; continue; }\n    const fresh", "fr.cur += c; continue; }\n    const fresh"],
+  ["a comment is read as commands", "if (c === '#' && fresh) {", "if (false) {"],
+  ["a bracket left open still counts as a clean reading, which then stands alone", "  if (stack.length > 1) clean = false;\n", ""],
+  ["a reading that lost a push stands alone", "if (b.clean && b.pushes.length >= plain.length) return b.pushes;", "return b.pushes;"],
+  ["a file git takes as binary is not read", "'--text', ", ""],
+  ["a UTF-16 file is not read", "|| (t.includes('\\u0000') ?", "|| (false ?"],
+  ["an added line that starts with ++ is taken for a file name", "    if (left > 0 && l.startsWith('+')) {", "    if (left > 0 && l.startsWith('+') && !l.startsWith('+++ ')) {"],
+  ["a file name outside ASCII is named wrong", "'latin1').toString('utf8')", "'latin1').toString('latin1')"],
 ];
 
 function tree() {
