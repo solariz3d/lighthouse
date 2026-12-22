@@ -138,8 +138,9 @@ function expandTarget(t, base) {
   if (!/[*?]/.test(p)) return [p];
   const dir = path.dirname(p), leaf = path.basename(p);
   if (/[*?]/.test(dir)) { let d = dir; while (/[*?]/.test(d)) d = path.dirname(d); return [d]; }
-  // A pattern that is no valid class used to throw, and the throw let the WHOLE command through: every other target went unchecked. A bracket that is
-  // never closed (`x[*`) is read as itself, as Bash reads it; any other bad class (`[z-a]`) matches nothing, as in Bash.
+  // A pattern that is no valid class used to throw, and the throw let the WHOLE command through: every other target went unchecked. Now a bracket
+  // that is never closed is read as itself (Bash matches `x[1` with `x[*`), and any other pattern that cannot be built (`[z-a]*`) matches nothing.
+  // This is not Bash's reading of every bad class (`[[z-a]*`, `x[]*`, `[z-a]x[*` differ); it is enough to keep the other targets checked.
   const pattern = (esc) => new RegExp('^' + leaf.replace(esc, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$', 'i');
   let re; try { re = pattern(/[.+^${}()|\\]/g); } catch (_) { if (/\[[^\]]*$/.test(leaf)) re = pattern(/[.+^${}()|\\[\]]/g); else return []; }
   let names; try { names = fs.readdirSync(dir); } catch (_) { return []; }
