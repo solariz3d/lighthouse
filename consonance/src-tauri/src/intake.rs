@@ -4760,7 +4760,8 @@ mod builder_floor_tests {
         // AMENDED (L294): the own map is seated as a path line (map_pointer_section), not a body; the order checked is the same
         let (seat, floor) = (m.rfind(concat!("brief.push_str(&map_pointer", "_section(")).expect("the map seated"), m.find(concat!("builder_floor", "_for(cwd, brief)")).expect("the floor"));
         assert!(seat < floor, "the floor must come after the map's allowance is taken");
-        assert!(body(concat!("fn prepare_sibling", "_dir(")).contains(concat!("builder_floor", "_for(")), "a new sibling's first brief too");
+        // AMENDED: a new sibling's first brief is now the one a resume writes, so it takes the floor inside the function read above
+        assert!(body(concat!("fn prepare_sibling", "_dir(")).contains(concat!("intake_with", "_map(pane, &cwd)")), "a new sibling's first brief too");
     }
 }
 

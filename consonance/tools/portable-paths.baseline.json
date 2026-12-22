@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 523,
+    "BENIGN-TEST": 528,
     "BENIGN-FIXTURE": 14,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -2469,6 +2469,13 @@
       "file": "consonance/src-tauri/src/mcp.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "format!(\"BASE: C:/w/git-blob-fix {c}\"),",
+      "key": "consonance/src-tauri/src/mcp.rs\u0000format!(\"BASE: C:/w/git-blob-fix {c}\"),\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/mcp.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "let ring = \"hand-back at exo_memory/handback/p-x-A_2026-09-20.md\\nSOURCES: /c/Users/n/lighthouse/exo_memory/loop/plan_x.md · C:\\\\Users\\\\n\\\\other.md\\nNEXT: librarian x\";",
       "key": "consonance/src-tauri/src/mcp.rs\u0000let ring = \"hand-back at exo_memory/handback/p-x-A_2026-09-20.md\\nSOURCES: /c/Users/n/lighthouse/exo_memory/loop/plan_x.md · C:\\\\Users\\\\n\\\\other.md\\nNEXT: librarian x\";\u0000#1"
     },
@@ -2623,8 +2630,22 @@
       "file": "consonance/src-tauri/src/seats.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(v[\"projects\"][\"C:/rooms/kitchen\"][\"hasTrustDialogAccepted\"], true);",
+      "key": "consonance/src-tauri/src/seats.rs\u0000assert_eq!(v[\"projects\"][\"C:/rooms/kitchen\"][\"hasTrustDialogAccepted\"], true);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "assert!(!super::reopen_resumes(\"00000000-dead-4000-8000-no-such-pane\", \"C:\\\\no\\\\such\\\\dir\\\\for\\\\a\\\\test\"));",
       "key": "consonance/src-tauri/src/seats.rs\u0000assert!(!super::reopen_resumes(\"00000000-dead-4000-8000-no-such-pane\", \"C:\\\\no\\\\such\\\\dir\\\\for\\\\a\\\\test\"));\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert!(trust_in(&root.join(\"absent.json\"), \"C:\\\\x\", &mut || {}).is_err(), \"a file that is not there is reported as trusted\");",
+      "key": "consonance/src-tauri/src/seats.rs\u0000assert!(trust_in(&root.join(\"absent.json\"), \"C:\\\\x\", &mut || {}).is_err(), \"a file that is not there is reported as trusted\");\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/seats.rs",
@@ -2674,6 +2695,20 @@
       "verdict": "BENIGN-TEST",
       "text": "let root = Path::new(r\"C:\\consonance-scratch\");",
       "key": "consonance/src-tauri/src/seats.rs\u0000let root = Path::new(r\"C:\\consonance-scratch\");\u0000#3"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "trust_in(&cfg, \"C:\\\\rooms\\\\kitchen\", &mut || {}).unwrap();",
+      "key": "consonance/src-tauri/src/seats.rs\u0000trust_in(&cfg, \"C:\\\\rooms\\\\kitchen\", &mut || {}).unwrap();\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "trust_in(&cfg, \"C:\\\\rooms\\\\kitchen\", &mut || {",
+      "key": "consonance/src-tauri/src/seats.rs\u0000trust_in(&cfg, \"C:\\\\rooms\\\\kitchen\", &mut || {\u0000#1"
     },
     {
       "file": "consonance/tools/agreement-spread.js",
