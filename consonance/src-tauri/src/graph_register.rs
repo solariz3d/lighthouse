@@ -931,8 +931,8 @@ mod graph_register_tests {
         let repo = dir.join("repo");
         std::fs::create_dir_all(repo.join("exo_memory/loop")).unwrap();
         std::fs::write(repo.join("exo_memory/loop/graph_L370.json"), graph).unwrap();
-        let st = std::process::Command::new("git").args(["init", "-q"]).current_dir(&repo).limited().status().unwrap();
-        assert!(st.success(), "git init");
+        let st = std::process::Command::new("git").args(["init", "-q"]).current_dir(&repo).limited().output().unwrap();
+        assert!(st.status.success(), "git init: {}", String::from_utf8_lossy(&st.stderr));
         let data = dir.join("data");
         (crate::test_scratch::Scratch::owning(dir), repo, data)
     }

@@ -4687,7 +4687,7 @@ mod digest_committed_tests {
             .stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().expect("git on PATH");
         use std::io::Write;
         o.stdin.as_ref().unwrap().write_all(body.as_bytes()).unwrap();
-        String::from_utf8_lossy(&o.wait_with_output().unwrap().stdout).trim().to_string()
+        String::from_utf8_lossy(&crate::test_scratch::wait_within(o, crate::test_scratch::CHILD_LIMIT, "git hash-object --stdin").unwrap().stdout).trim().to_string()
     }
 
     struct Fx {

@@ -385,12 +385,18 @@ impl<'a> DirsGuard<'a> {
     }
 }
 
-/// `DIRS_SERIAL` for a test that reads and does not write `DIRS`: the lock, with the holder's mark ahead of it so the mark is
-/// dropped first.
+/// `DIRS_SERIAL` for a test that reads and does not write `DIRS`: the lock and its holder's mark, as one value so neither
+/// can be let go without the other. The mark is declared first, so it is dropped first.
 #[cfg(test)]
-fn dirs_serial() -> (HoldMark, std::sync::MutexGuard<'static, ()>) {
+struct SerialHold {
+    _held: HoldMark,
+    _lock: std::sync::MutexGuard<'static, ()>,
+}
+
+#[cfg(test)]
+fn dirs_serial() -> SerialHold {
     let lock = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
-    (HoldMark::set(), lock)
+    SerialHold { _held: HoldMark::set(), _lock: lock }
 }
 
 /// Which hold of `DIRS_SERIAL` is live (each hold has its own number) and which test has it: what the watch reads.
@@ -432,6 +438,7 @@ impl HoldMark {
                         // output, and a captured line would die with the process.
                         let _ = writeln!(std::io::stderr(), "\n{line}");
                         // The holder's children go too: one left alive keeps a piped run's output open after the exit.
+                        // Ending the tree ends this process with it (exit code 1); the exit below is for when it does not.
                         crate::test_scratch::end_tree(std::process::id());
                         std::process::exit(124);
                     }
@@ -9899,6 +9906,7 @@ mod second_instance_tests {
         let body = body.split("\n}\n").next().unwrap();
         assert!(body.contains("second_instance_message()"), "the dialog does not use the pinned message");
         assert!(!body.contains("already running"), "the dialog carries its own copy of the words again");
+        assert!(body.contains(concat!("MessageBox", "W(")), "the message is fetched and never shown");
     }
 }
 
@@ -21936,10 +21944,16 @@ static SHUTDOWN_LEAVING: AtomicBool = AtomicBool::new(false);
 /// only thread allowed to release it.
 const WM_LEAVE_DONE: u32 = windows::Win32::UI::WindowsAndMessaging::WM_APP + 0x51;
 
+/// The reason shown on the shutdown screen, as the wide string Windows reads: it reads up to a zero, so the string ends
+/// in one, and holds no other.
+fn shutdown_block_reason() -> Vec<u16> {
+    "Consonance is closing its seats.\0".encode_utf16().collect()
+}
+
 /// Tell Windows WHY the app asked for time. One short sentence: the system truncates it, and the keeper reads it on
 /// the shutdown screen. Must run on the window's own thread.
 fn block_shutdown(hwnd: windows::Win32::Foundation::HWND) {
-    let reason: Vec<u16> = "Consonance is closing its seats.\0".encode_utf16().collect();
+    let reason = shutdown_block_reason();
     unsafe {
         if windows::Win32::System::Shutdown::ShutdownBlockReasonCreate(hwnd, windows::core::PCWSTR(reason.as_ptr())).is_err() {
             plog("SHUTDOWN the block reason was refused — the close runs anyway, with no claim on the OS");
@@ -29909,12 +29923,18 @@ mod leave_wiring_tests {
         assert!(body.find(concat!("WM_LEAVE_DONE", " =>")).unwrap() < destroy, "the block is released outside the WM_LEAVE_DONE arm");
     }
 
-    /// The reason goes to Windows as a pointer to wide characters, read up to a zero, and the zero written in the literal is
-    /// the only one there is: without it Windows reads past the buffer. The sentence is free to change; its end is not.
+    /// The reason goes to Windows as a pointer to wide characters, read up to a zero: without the zero Windows reads past
+    /// the buffer, and a zero inside cuts the sentence short. The sentence is free to change; its end is not.
     #[test]
     fn the_shutdown_block_reason_is_handed_to_windows_ending_in_a_zero() {
+        let reason = super::shutdown_block_reason();
+        assert_eq!(reason.last(), Some(&0), "the reason's wide string has lost the zero that ends it");
+        assert_eq!(reason.iter().filter(|c| **c == 0).count(), 1, "a zero inside the reason cuts it short");
+        assert!(reason.len() > 1, "the reason is empty");
+        // and it is that string, whole, whose start Windows is given
         let b = body_of(&src(), concat!("fn block_shutdown", "("));
-        assert!(b.contains(concat!("\\0\"", ".encode_utf16()")), "the reason's wide string has lost the zero that ends it");
+        assert!(b.contains(concat!("let reason = shutdown_block", "_reason();")), "the block is not created from the checked string");
+        assert!(b.contains(concat!("PCWSTR(reason", ".as_ptr())")), "Windows is not given the start of the checked string");
     }
 
     /// **ROW 4: the fast Leave is the SAME Leave on shorter bounds**, not a second one.
