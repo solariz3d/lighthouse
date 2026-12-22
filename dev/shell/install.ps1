@@ -85,6 +85,7 @@ $agentsDest = Join-Path $env:USERPROFILE '.claude\agents'
 $agentFiles = @(
   # Src/Name, not From/To: these are not hook-manifest rows (dream-gate.test.js reads every From = line as a hook the host runs).
   @{ Src = 'dev\shell\agents\room-reader.md';            Name = 'room-reader.md' }
+  @{ Src = 'dev\shell\agents\swarm-worker.md';           Name = 'swarm-worker.md' }
 )
 
 # source -> installed RELATIVE path. `lib\` entries keep their directory because that is where the

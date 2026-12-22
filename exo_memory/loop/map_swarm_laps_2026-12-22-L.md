@@ -1,6 +1,6 @@
 # Map: swarm laps for the holiday window (L, 2026-12-22 00:5x, the librarian)
 
-A plan for his word. No lap open, no ring sent. The chair splits and routes.
+OPENED as L398 at his 00:52 "\"unlock the swarms\" lol do it". A map: the chair splits and routes. The section "The queue" at the end answers his 00:53: "plan out the rest of the queued lighthouse work from D on top of what we are doing now".
 
 ## READ FIRST
 - His, 00:42: "lets plan out laps through the graph where each seat and builder spawns in a small swarm of subagents to converge on the solutions we need. It is the only way we will use more of it, also, we need to utilize fable as much as we can, which seats and builders should be fable over the new opus 5.6?"
@@ -57,6 +57,48 @@ Keep the cores the same size: replace lines, do not stack them.
 - f. The two refusals (suite map piece 5).
 c and d both touch main.rs: one owner, or in sequence. One landing at the end, one full suite.
 **Lap 2: the T-180 hub.** PARKED by him until lighthouse work is done (map_blender_world:373), so it opens on his word after lap 1. Brief: map_blender_world:375. His numbers needed: spiral grade (10% = 13.1 m radius, 8% = 16.2 m, 6% = 21.4 m; today 11.76% at 11.2 m) and lane width (today 4.6 m).
+
+## State at opening (00:5x), which replaces the rows above where they differ
+- **Swarm unlock: DONE by the librarian.** `dev/shell/agents/swarm-worker.md` (Opus, medium, six tools, no CLAUDE.md), listed in `dev/shell/install.ps1`, installed on L. Checked: a throwaway session on `builder-launch.settings.json` ran two at once and each edited its own file; install-only 1/1, install-fresh-home 6/6, agent-first-call 3/3.
+- A pane that was already running may not offer the new type (not checked). If it does not, that pane goes fresh first.
+- **Models:** E and O are on Fable by his own switch, kept in `seat_models`. The chair is on Opus 5.6: he looked at `/model` and kept it.
+- **Effort:** every seat xhigh, his. Helpers medium.
+- **Windows:** O and P 600k, librarian 400k; chair and Harmonia 250k by his reason: the librarian's map carries what the next pass needs.
+
+## L398, the pieces (files that do not overlap run at once)
+| # | Piece | Files | Tier |
+|---|---|---|---|
+| 1 | The rules: suite map piece 1 and "Where our cores and rules work against Opus 5.6" above. Same size or smaller. Copy `~/.claude/CLAUDE.md` before editing it. | brief/BUILDING.md, brief/core/*.md, ~/.claude/CLAUDE.md | check it |
+| 2 | Rust suite: per-test times first, then cut the slow, then prune wording-only tests by name. Includes a time limit on tests that can hang (`mcp::send_to_pane_tests`, two blocked 15 min on 12-21) and `DirsGuard` on other rows that read the room twice. | src/main.rs and the other src/*.rs test modules, one owner | check it |
+| 3 | JS suite: time every file, cut the slow ones. Lead: `install-only.test.js` took 69.6 s for one test. | consonance/tools/js-suite.js and slow *.test.js, not those owned by 5 or 6 | check it |
+| 4 | The two refusals: "prove it" must name what it touches; one landing per lap (suite map piece 5). | the packet gate and its test, GATES.md | prove it: a room gate |
+| 5 | The delete-gate rework, from `d752-gates2-O` 593638f67. First row: E's prefix-row.test.cjs; then E's attack sets review, review2, review3 (librarian/2026-12-18.md:150). | consonance/hooks/delete-gate.js and its test | prove it: guards deletes |
+| 6 | Small JS leftovers: pace line shows $0.00 on first calls (E N2); lap ids and a room path in code comments (N4, N6); the credit figure in the status line, and credit day 27 unproven (Harmonia, L397 part 1); the stale comment at dream-gate.test.js:219-221; claim-check.test.js false green under CONSONANCE_DREAM=1. | haiku-reader.js, credit-pace.js, usage-ledger.js, those two tests | check it |
+Score: whole suite under 5 minutes, before and after figures from the same command. One landing, one full suite, at the end.
+Order: 1 lands with the rest, but its words hold from the packets on: tests for what you changed, once.
+Rust builds share two heavy slots, so only piece 2 builds Rust.
+
+## The queue after L398 (from D's handoff, L's handoff, OWED)
+**Next lap: the Rust leftovers**, on the faster suite. mcp.rs and graph_gates.rs overlap piece 2's tests, so not at the same time.
+1. Ring digest reads the older pushed copy when local HEAD is ahead (mcp.rs:4153 DIGEST_REFS). First: today local main is ahead of origin, so this one is live now.
+2. The hand-on gate trips on a code quote `Verdict::` (graph_gates.rs:467).
+3. "Did not reply" on a slow send that did go (N3); a board line when the reader falls back (N1); effort as a parameter of `ask`.
+4. heavy-run: work that outlives a stopped holder can share a slot (OWED, held).
+5. A landed hook installs itself on the other machine at launch, so his start-up hook dialog stops coming back (his 12-21 09:5x: "i am sick of these hook errors popping up on startup"). launch.ps1:186 only reports today. Must keep: never overwrite a local edit.
+6. Words: src-tauri/src/MAP.md:111 files machine_identity under Launch. The installed SEED.md matches no commit: diff before any install.
+Then one restart on L, hub closed.
+
+**D only:** swap in its staged exe or rebuild; carrier-drift rows 17/22/37 and sourced row 7; why C: still fills; the 12 TB drive move.
+**Not work:** scan_D745's owed pass predates the 12-21 suite ruling. The keep-warm trial was withdrawn 12-20.
+
+**His to answer**
+- The API key, before the 12-27 credit renewal: he sends a screenshot. The rest of the credit lane waits on it, and on a yes to the Agent SDK as a new dependency.
+- Q1 publish at close: wire in or delete. Q2 the two-machine git state set: stay or go. Q3 delete the old staged exes on D.
+- 18 finished branches: move them to archive/ (OWED "piece C").
+- Slider, launcher six, R3, fused sense, design/films: unchanged.
+
+**Then the hub**, his 05:0x "save this after lighthouse work". Needs his spiral grade and lane width.
+**Waiting on others:** Rattle on Windows; native computer use, by about 12-27.
 
 ## Falsifiers
 - A swarm is waste if the seat redoes its helpers' work, or first-pass greens fall against 12-21.
