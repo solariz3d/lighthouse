@@ -17,26 +17,26 @@ const { spawnSync } = require('child_process');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const TEST = path.join(REPO, 'consonance', 'tools', 'shelf-recursion.test.js');
-const MAIN_RS = path.join(REPO, 'consonance', 'src-tauri', 'src', 'main.rs');
+const { fileOf } = require('../../consonance/tools/app-src.js');   // the app file that holds a mutant's `needle`
 const AGE = path.join(REPO, 'consonance', 'tools', 'corpus-age.js');
 
 const MUTANTS = [
   {
     name: 'corpus_shelf() reverts to the flat read_dir (the original 12-file blind spot)',
-    file: MAIN_RS,
+    needle: 'collect_md(&d, !dir.is_empty(), &mut files);',
     apply: (s) => s.replace(
       '        let mut files: Vec<PathBuf> = Vec::new();\r\n        collect_md(&d, !dir.is_empty(), &mut files);',
       '        let Ok(rd) = fs::read_dir(&d) else { continue };\r\n        let mut files: Vec<PathBuf> = rd.flatten().map(|e| e.path())\r\n            .filter(|q| q.is_file() && q.extension().and_then(|x| x.to_str()) == Some("md"))\r\n            .collect();'),
   },
   {
     name: 'the root of exo_memory gets recursed too (double-counts, drags attic in)',
-    file: MAIN_RS,
+    needle: 'collect_md(&d, !dir.is_empty(), &mut files);',
     apply: (s) => s.replace('collect_md(&d, !dir.is_empty(), &mut files);',
                             'collect_md(&d, true, &mut files);'),
   },
   {
     name: 'attic/ stops being skipped by name — law 3 left resting on being unlisted',
-    file: MAIN_RS,
+    needle: '== Some("attic") { continue; }',
     apply: (s) => s.replace(
       '            if q.file_name().and_then(|x| x.to_str()) == Some("attic") { continue; }\r\n', ''),
   },
@@ -61,7 +61,16 @@ const MUTANTS = [
 
 let applied = 0, caught = 0, notApplied = 0;
 for (const m of MUTANTS) {
-  const orig = fs.readFileSync(m.file, 'utf8');
+  let file = m.file;
+  if (m.needle) {
+    try { file = fileOf(m.needle).path; } catch (e) {   // no app file holds it, or more than one does
+      notApplied++;
+      console.log('  NOT APPLIED  ' + m.name);
+      console.log('               (' + e.message + ' — this mutation proves NOTHING)');
+      continue;
+    }
+  }
+  const orig = fs.readFileSync(file, 'utf8');
   const mutated = m.apply(orig);
   if (mutated === orig) {
     notApplied++;
@@ -70,9 +79,9 @@ for (const m of MUTANTS) {
     continue;
   }
   applied++;
-  fs.writeFileSync(m.file, mutated);
+  fs.writeFileSync(file, mutated);
   const r = spawnSync(process.execPath, [TEST], { encoding: 'utf8' });
-  fs.writeFileSync(m.file, orig);
+  fs.writeFileSync(file, orig);
   const red = r.status !== 0;
   if (red) caught++;
   console.log('  ' + (red ? 'CAUGHT      ' : 'SURVIVED    ') + m.name);

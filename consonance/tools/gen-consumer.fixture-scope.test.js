@@ -107,13 +107,19 @@ const path = require('node:path');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const G = require('./gen-consumer.js');
+const { APP_FILES, readAppSrc } = require('./app-src.js');
 
 /* One real build, staged and scanned by the generator itself, shared by every test below. This is
  * the instrument; nothing here reads a hand-written string. */
 const R = G.build('', { dry: true });
 const staged = (rel) => fs.readFileSync(path.join(R.staging, rel), 'utf8');
 const source = (rel) => fs.readFileSync(path.join(REPO, rel), 'utf8');
-const MAIN_RS = 'consonance/src-tauri/src/main.rs';
+const APP_DIR = 'consonance/src-tauri/src';
+const APP_RS = APP_FILES.map((f) => APP_DIR + '/' + f);   // main.rs and the files split out of it
+/* The matches of `re` in each generated app file, [{ rel, n }], the files with none left out: a finding names its file. */
+const hitsIn = (re) => APP_RS.map((rel) => ({ rel, n: (staged(rel).match(re) || []).length })).filter((h) => h.n > 0);
+const total = (hits) => hits.reduce((a, h) => a + h.n, 0);
+const names = (hits) => hits.map((h) => h.rel + ' (' + h.n + ')').join(', ');
 test.after(() => { try { fs.rmSync(R.staging, { recursive: true, force: true }); } catch (_) {} });
 
 /* ---------------------------------------------------------------- 1. the repair, over the tree */
@@ -139,8 +145,8 @@ test('the 2026-08-23 casualties survive the REAL build byte-intact, apart from t
   }
   /* The Rust one is narrower and worth pinning by content: `cargo check` without `--all-targets`
    * does not compile #[cfg(test)], so no build gate here can see this assertion break. */
-  assert.match(staged(MAIN_RS), /assert!\(shelf\.contains\("journal\/2026-08-22\.md"\)/,
-    'the generator rewrote the Rust assertion at main.rs:8835 into one that cannot pass');
+  assert.match(readAppSrc(path.join(R.staging, APP_DIR)), /assert!\(shelf\.contains\("journal\/2026-08-22\.md"\)/,
+    'the generator rewrote the Rust assertion on the shelf\'s journal index into one that cannot pass');
 });
 
 /* ---------------------------------------------------------------- 2. the scope the repair took */
@@ -155,15 +161,14 @@ test('the generated Rust carries no MACHINE-class path', () => {
    * makes the build REFUSE these three; it does not remove them. This one goes green when main.rs's
    * doc comments stop naming the paths, or when `demachine()` matches them. Whoever fixes the
    * predicate should expect to still see this red and should not read it as the fix failing. */
-  const rs = staged(MAIN_RS);
-  const one = (rs.match(/OneDrive/g) || []).length;
+  const oneHits = hitsIn(/OneDrive/g), one = total(oneHits);
   assert.strictEqual(one, 0,
-    one + " OneDrive reference(s) shipped in main.rs -- the keeper's personal sync directory, "
+    one + " OneDrive reference(s) shipped in " + names(oneHits) + " -- the keeper's personal sync directory, "
     + 'waived because /\\.rs$/ made the whole file a fixture');
 
-  const priv = (rs.match(/C:\\{1,4}Consonance\\{1,4}lighthouse/gi) || []).length;
+  const privHits = hitsIn(/C:\\{1,4}Consonance\\{1,4}lighthouse/gi), priv = total(privHits);
   assert.strictEqual(priv, 0,
-    priv + " reference(s) to the private tree's own path shipped in main.rs, same waiver");
+    priv + " reference(s) to the private tree's own path shipped in " + names(privHits) + ", same waiver");
 });
 
 test('a MACHINE hit in a Rust file is refused OR reported -- never silent', () => {
@@ -174,17 +179,16 @@ test('a MACHINE hit in a Rust file is refused OR reported -- never silent', () =
    *
    * Asserted through the report rather than through `scan()` directly, because the question is
    * what a person running the tool is TOLD, not what an internal function returns. */
-  const rs = staged(MAIN_RS);
-  const machine = (rs.match(/OneDrive|C:\\{1,4}Consonance\\{1,4}lighthouse/gi) || []).length;
-  if (machine === 0) return; // nothing to be silent about; the test above owns that case
-
   const refusedForIt = /leak/.test(R.refused || '');
-  const entry = R.unportable.find((u) => u.rel === MAIN_RS);
-  const reported = !!entry && entry.refs.some((r) => /OneDrive|Consonance\\lighthouse/i.test(r));
-  assert.ok(refusedForIt || reported,
-    machine + ' MACHINE hit(s) shipped in main.rs with refused=' + JSON.stringify(R.refused)
-    + ' and leaks=' + R.leaks.length + '. Not refused, not in unportable ('
-    + (entry ? entry.n + ' refs, all DANGLING/RECORD' : 'absent') + '): silent.');
+  // each file is asked for itself: a report on one app file does not speak for another. No hits, nothing to be silent about; the test above owns that case
+  for (const { rel, n: machine } of hitsIn(/OneDrive|C:\\{1,4}Consonance\\{1,4}lighthouse/gi)) {
+    const entry = R.unportable.find((u) => u.rel === rel);
+    const reported = !!entry && entry.refs.some((r) => /OneDrive|Consonance\\lighthouse/i.test(r));
+    assert.ok(refusedForIt || reported,
+      machine + ' MACHINE hit(s) shipped in ' + rel + ' with refused=' + JSON.stringify(R.refused)
+      + ' and leaks=' + R.leaks.length + '. Not refused, not in unportable ('
+      + (entry ? entry.n + ' refs, all DANGLING/RECORD' : 'absent') + '): silent.');
+  }
 });
 
 /* ---------------------------------------------------------------- 3. the header's own claim */

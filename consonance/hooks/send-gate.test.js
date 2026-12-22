@@ -10,6 +10,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { readAppSrc } = require('../tools/app-src.js');
 
 const HOOK = path.join(__dirname, 'send-gate.js');
 const tmp = (p) => fs.mkdtempSync(path.join(os.tmpdir(), p));
@@ -116,7 +117,7 @@ test('app delivery is untouched: the registration\'s matcher names only the two 
   const re = new RegExp(G.MATCHER);
   for (const n of ['SendMessage', 'ListAgents']) assert.ok(re.test(n), n);
   for (const n of ['mcp__consonance__chair_inject', 'mcp__consonance__call_librarian', 'mcp__x__SendMessage', 'SendMessageX', 'Agent']) assert.ok(!re.test(n), n);
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'src', 'main.rs'), 'utf8');
+  const main = readAppSrc();
   const at = main.indexOf('fn inject_to_pane(');
   assert.ok(at > 0, 'premise: inject_to_pane is in main.rs');
   const body = main.slice(at, main.indexOf('\n}\n', at));
@@ -262,7 +263,7 @@ test('D695: the librarian learns the address from the gate: --third-place prints
 
 test('D695: the two ids and the spawn that carries them are the app\'s own (main.rs)', () => {
   const G = require('./send-gate.js');
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'src', 'main.rs'), 'utf8');
+  const main = readAppSrc();
   assert.equal(G.LIBRARIAN_SID, /const LIBRARIAN_SID: &str = "([^"]+)"/.exec(main)[1]);
   assert.equal(G.THIRD_PLACE_SID, /const THIRD_PLACE_SID: &str = "([^"]+)"/.exec(main)[1]);
   assert.ok(main.includes('cmd.env("CONSONANCE_PANE", &pane_id);'), 'the seat env is the pane id');

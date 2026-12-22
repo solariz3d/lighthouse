@@ -4,6 +4,34 @@
 // actuator"). Run with `cargo test`.
 use std::fs;
 
+/// The app's own source. The crate root's code is in main.rs and the files it pulls in with `include!("<name>.rs");`. It is
+/// joined as the crate's own tests join it (`read_app_src` in main.rs): each of those files' code, in the order main.rs names
+/// them, then main.rs whole, then each file's tests (what is below its tests line). A check that read main.rs alone would pass
+/// by finding nothing once the code it looks for had moved.
+fn app_src() -> String {
+    const TESTS_BELOW: &str = "// ---- tests: everything below this line is the tests of this file's code. A reader of the app's source joins it after all the code. ----";
+    let main = fs::read_to_string("src/main.rs").expect("read src/main.rs");
+    let cut = format!("\n{TESTS_BELOW}\n");
+    let (mut code, mut tests) = (String::new(), String::new());
+    for line in main.lines() {
+        if let Some(name) = line.strip_prefix("include!(\"").and_then(|l| l.strip_suffix("\");")) {
+            let mut text = fs::read_to_string(format!("src/{name}")).unwrap_or_else(|e| panic!("read src/{name}: {e}"));
+            if !text.ends_with('\n') {
+                text.push('\n');
+            }
+            match text.split_once(&cut) {
+                Some((above, below)) => {
+                    code.push_str(above);
+                    code.push('\n');
+                    tests.push_str(below);
+                }
+                None => code.push_str(&text),
+            }
+        }
+    }
+    code + &main + &tests
+}
+
 /// Source files that live in the Control or Sensor planes and must hold no actuator handle.
 const CONTROL_SENSOR_SOURCES: &[&str] = &["src/mcp.rs", "src/gate.rs", "src/tether.rs"];
 
@@ -310,7 +338,7 @@ fn field_names(body: &str) -> Vec<String> {
 
 #[test]
 fn no_serialized_struct_carries_a_rank_field_without_an_exemption() {
-    let src = fs::read_to_string("src/main.rs").expect("read src/main.rs");
+    let src = app_src();
     let structs = serialize_structs(&src);
 
     // An arch test that quietly asserts over an empty set is the exact failure this one was
@@ -353,7 +381,7 @@ fn no_serialized_struct_carries_a_rank_field_without_an_exemption() {
 /// NEVER BLIND THE ANALYST. The chair-analyst pane object must keep carrying the model.
 #[test]
 fn the_chair_analyst_surface_is_not_blinded() {
-    let src = fs::read_to_string("src/main.rs").expect("read src/main.rs");
+    let src = app_src();
     let at = src.find("fn status_pane_obj(").expect("status_pane_obj is the chair-analyst pane surface");
     let tail = &src[at..];
     let end = tail.find("\n}").expect("status_pane_obj body");

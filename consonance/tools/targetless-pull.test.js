@@ -35,7 +35,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const SOURCES = ['consonance/src-tauri/src/main.rs', 'consonance/src-tauri/src/mcp.rs'];
+const { APP_FILES, readAppSrc } = require('./app-src.js');
+const SOURCES = [...APP_FILES, 'mcp.rs'].map((f) => 'consonance/src-tauri/src/' + f);
 const read = (p) => fs.readFileSync(path.join(REPO, p), 'utf8').replace(/\r\n/g, '\n');
 
 const EMPTY_LITERAL = /^(String::new\(\)|String::default\(\)|""\.to_string\(\)|""\.into\(\)|String::from\(""\))$/;
@@ -153,7 +154,7 @@ test('no live PullRequest is constructed with a bare empty target', () => {
 });
 
 test('raise_from_forming names its unaddressed pull', () => {
-  const src = read('consonance/src-tauri/src/main.rs');
+  const src = readAppSrc().replace(/\r\n/g, '\n');
   const at = src.indexOf('fn raise_from_forming');
   assert.notStrictEqual(at, -1, 'raise_from_forming is gone — this test is measuring nothing');
   const body = src.slice(at, at + 2600);

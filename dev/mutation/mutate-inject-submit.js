@@ -13,9 +13,10 @@
 const fs = require('fs');
 const { execSync } = require('child_process');
 
-const SRC = 'C:/Consonance/lighthouse/consonance/src-tauri/src/main.rs';
+const { fileOf } = require('../../consonance/tools/app-src.js');
+
+const SRC_DIR = 'C:/Consonance/lighthouse/consonance/src-tauri/src';
 const CWD = 'C:/Consonance/lighthouse/consonance/src-tauri';
-const original = fs.readFileSync(SRC, 'utf8');
 
 const MUTANTS = [
   {
@@ -53,6 +54,13 @@ const MUTANTS = [
 let applied = 0, caught = 0, notApplied = 0;
 
 for (const m of MUTANTS) {
+  let src;
+  try { src = fileOf(m.from, SRC_DIR); } catch (e) {   // no app file holds the anchor, or more than one does
+    console.log('  NOT APPLIED  ' + m.name + '  (' + e.message + ')');
+    notApplied++;
+    continue;
+  }
+  const SRC = src.path, original = src.text;
   const hits = original.split(m.from).length - 1;
   if (hits !== 1) {
     console.log('  NOT APPLIED  ' + m.name + '  (anchor matched ' + hits + ' times)');

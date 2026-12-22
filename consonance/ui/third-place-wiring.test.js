@@ -71,8 +71,7 @@ t('AND THE BACKEND ACTUALLY DEFINES IT — the half that was missing', () => {
   // TWO ASSERTIONS, because #[tauri::command] and the generate_handler list are separate acts and
   // omitting either produces the same dead button: 34afdf6 shipped four supporting functions and
   // neither of these.
-  const rs = fs.readFileSync(
-    path.join(__dirname, '..', 'src-tauri', 'src', 'main.rs'), 'utf8');
+  const rs = require('../tools/app-src.js').readAppSrc();
   assert.match(rs, /fn spawn_third_place\s*\(/,
     'main.rs does not DEFINE spawn_third_place — the tab calls a verb that does not exist');
   assert.match(rs, /^\s*spawn_third_place,\s*$/m,

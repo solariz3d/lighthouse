@@ -77,7 +77,8 @@ test('ARTIFACT: no main.rs citation is a LINE NUMBER — line numbers rot', () =
 test('ARTIFACT: every main.rs symbol this file cites still exists in main.rs', () => {
   const cited = [...SRC.toString('utf8').matchAll(/main\.rs\s+`?fn\s+(\w+)`?/g)].map(m => m[1]);
   assert.ok(cited.length, 'the header must cite the arrival stamp by symbol, not by line');
-  const rs = fs.readFileSync(path.join(needRepo(), 'consonance', 'src-tauri', 'src', 'main.rs'), 'utf8');
+  // The helper comes from the repo found above, not from beside this file: a copy of this test has no app-src.js beside it.
+  const rs = require(path.join(needRepo(), 'consonance', 'tools', 'app-src.js')).readAppSrc();
   for (const sym of [...new Set(cited)]) {
     assert.ok(rs.includes(`fn ${sym}(`), `main.rs has no "fn ${sym}(" — this citation has rotted`);
   }

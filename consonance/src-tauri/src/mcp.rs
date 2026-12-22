@@ -2557,7 +2557,7 @@ mod tests {
     /// ungated write into a working seat and THIS is the test that says so.
     #[test]
     fn what_replaces_the_station_gate_for_call_chair_is_the_inbox() {
-        let src = std::fs::read_to_string("src/main.rs")
+        let src = crate::read_app_src()
             .expect("read the actuator's source")
             .replace("\r\n", "\n");
         let f = src

@@ -562,7 +562,10 @@ const WORKSHOP = {
       ["test('gen-consumer build(): a THROW after staging was made removes the staging folder', ", 'requires gen-consumer.js, which does not ship']],
   },
   rust: {
-    'consonance/src-tauri/src/main.rs': [
+    'consonance/src-tauri/src/base.rs': [
+      ['the_map_walk_reaches_the_repo_maps_when_no_data_dir_map_exists', 'asserts the committed seat maps of this room'],
+    ],
+    'consonance/src-tauri/src/intake.rs': [
       ['the_index_window_is_a_prefix_so_its_date_range_is_not_a_lie', 'the shelf is built from the room record'],
       ['the_index_window_is_newest_first_by_date_not_by_path', 'the shelf is built from the room record'],
       ['the_librarian_intake_names_its_own_map_by_path', 'reads the librarian map file of this room'],
@@ -572,7 +575,6 @@ const WORKSHOP = {
       ['the_window_never_drops_map_or_journal_which_are_out_of_scope', 'needs the map entries of this room'],
       ['undated_all_caps_names_at_the_top_of_loop_are_protected_by_rule_not_by_list', 'needs loop/PROTOCOL.md of this room'],
       ['undated_loop_entries_are_spent_last_and_never_outrank_a_dated_one', 'needs dated and undated loop files of this room'],
-      ['the_map_walk_reaches_the_repo_maps_when_no_data_dir_map_exists', 'asserts the committed seat maps of this room'],
     ],
     'consonance/src-tauri/tests/arch_test.rs': [
       ['the_master_keeps_one_pointer_line_and_the_dated_tail_lives_in_the_journal_index', 'needs journal/POINTERS.md of this room'],

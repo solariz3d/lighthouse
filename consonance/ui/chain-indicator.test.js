@@ -229,10 +229,10 @@ t('POSITIVE CONTROL: the comment-stripped scan still catches a real innerHTML wr
 
 // ---- 7. THE CONTRACT WITH main.rs, asserted against main.rs itself ---------------------------
 
-const MAIN_RS = path.join(__dirname, '..', 'src-tauri', 'src', 'main.rs');
+const { readAppSrc } = require('../tools/app-src.js');
 
 t('main.rs still emits the three audit formats this chip parses', () => {
-  const rs = fs.readFileSync(MAIN_RS, 'utf8');
+  const rs = readAppSrc();
   assert.ok(rs.includes('"chair injected (chair: {chair_model}) -> {id} [{state}]: {preview}"'),
     'the dispatch audit format changed in main.rs — this chip would go silently blank');
   // AMENDED (L295): the hand-back row's shape moved into main.rs `counted_ring_row`, which the direct path (its Debug receipt,
@@ -253,13 +253,13 @@ t('main.rs still emits the three audit formats this chip parses', () => {
 t('main.rs still writes failures under "chair_inject", not "chair injected"', () => {
   // The one-character discriminator this file leans on. If the failure path ever adopted the
   // success wording, every DELIVERY FAILED would render here as a completed hop.
-  const rs = fs.readFileSync(MAIN_RS, 'utf8');
+  const rs = readAppSrc();
   assert.ok(rs.includes('"chair_inject (chair: {chair_model}) -> {id}: DELIVERY FAILED'),
     'the failure line no longer uses the chair_inject prefix — the hop/no-hop cut is gone');
 });
 
 t('main.rs still stamps audit rows with pane="chair" — the spoof guard depends on it', () => {
-  const rs = fs.readFileSync(MAIN_RS, 'utf8');
+  const rs = readAppSrc();
   assert.match(rs, /fn chair_audit[\s\S]{0,400}pane:\s*"chair"\.to_string\(\)/,
     'chair_audit no longer stamps pane="chair"; a pane could then spoof a hop');
 });
@@ -267,7 +267,7 @@ t('main.rs still stamps audit rows with pane="chair" — the spoof guard depends
 t('the board ring is still NOT rehydrated at startup — the unknown state is load-bearing', () => {
   // If someone later loads board.jsonl into the ring at boot, the "empty after relaunch" reasoning
   // in this chip's header stops being true and the comment should be corrected, not left to rot.
-  const rs = fs.readFileSync(MAIN_RS, 'utf8');
+  const rs = readAppSrc();
   assert.ok(rs.includes('.manage(Board(Arc::new(Mutex::new(VecDeque::new()))))'),
     'the Board ring is no longer constructed empty — re-check chain-indicator.js\'s header');
 });
@@ -494,7 +494,7 @@ t("ADDRESS_TABLE still has exactly 2 rows — `call_chair` has no actor in its a
   // and it is not a call_chair row: it is call_librarian, audited `call_librarian [third-place] -> LIB`, which this chip reads
   // with its actor (readActor) and never as a hop. What RE_RING needs is unchanged and is now pinned exactly: call_chair has ONE
   // holder in the table. A second call_chair row still turns this red, which is the mislabelling the pin was written for.
-  const rs = fs.readFileSync(MAIN_RS, 'utf8');
+  const rs = readAppSrc();
   assert.match(rs, /assert_eq!\(ADDRESS_TABLE\.iter\(\)\.filter\(\|r\| r\.verb == "call_chair"\)\.count\(\),\s*1/,
     'call_chair gained a holder: RE_RING is actor-blind and would mislabel the new holder as LIB');
 });
@@ -516,7 +516,7 @@ t('a Third Place ring is read with its actor, and is not a hop', () => {
 });
 
 t('main.rs still emits the Third Place ring in the shape this chip reads its actor from', () => {
-  const rs = fs.readFileSync(MAIN_RS, 'utf8');
+  const rs = readAppSrc();
   assert.ok(rs.includes('"call_librarian [third-place] -> LIB [{receipt:?}]"'), 'the Third Place ring audit format changed in main.rs');
 });
 
@@ -684,7 +684,7 @@ t('the UI actually CALLS chain_state — the command is inert until something in
 });
 
 t('main.rs still exposes chain_state as a command with the fields this reads', () => {
-  const rs = fs.readFileSync(MAIN_RS, 'utf8');
+  const rs = readAppSrc();
   assert.match(rs, /fn chain_state\(\)\s*->\s*ChainState/, 'the command was renamed or removed');
   assert.match(rs, /\.invoke_handler|chain_state/, 'chain_state must be registered');
   for (const f of ['open', 'lap', 'holder', 'age_ms', 'self_reported', 'also_open', 'unreadable']) {
@@ -1078,7 +1078,7 @@ t('main.rs still returns the exact `reason` COMPLETE is keyed on', () => {
   // The fourth contract with main.rs, pinned like the other three against its own source. A
   // rename there would silently turn a completed cycle back into a dark tab bar, which is the
   // one thing AMENDMENT 2 exists to prevent.
-  const rs = fs.readFileSync(MAIN_RS, 'utf8');
+  const rs = readAppSrc();
   assert.ok(rs.includes('every lap with a baton row is filed'),
     'chain_state no longer returns the reason the COMPLETE look is keyed on');
   assert.ok(rs.includes('the ledger carries no baton rows yet'),
@@ -1293,7 +1293,7 @@ t('graph: a red ring never attempted, a green edge, or a red ring followed by a 
   assert.strictEqual(C.chainView([GRAPH_RED, later], T0 + 120000, {}).graphRed, false, 'the chair replanned: the ring is answered');
 });
 t('graph: main.rs still writes the red ring this chip reads', () => {
-  const rs = fs.readFileSync(MAIN_RS, 'utf8');
+  const rs = readAppSrc();
   assert.ok(rs.includes('"graph-red {lap} {from}→{to} -> Main [{receipt}]'), 'the graph red ring format changed in main.rs');
 });
 

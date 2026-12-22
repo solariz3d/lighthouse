@@ -30,6 +30,7 @@ const { execFileSync } = require('child_process');
 
 const GUARD = path.join(__dirname, 'portable-paths.js');
 const G = require('./portable-paths.js');
+const { appFiles } = require('./app-src.js');
 
 const verdictOf = (file, line) => {
   const hits = G.scan(line);
@@ -198,11 +199,14 @@ test('a quote or apostrophe in a comment opens no string, and a brace in a comme
 });
 
 test('main.rs has no drive literal in LIVE code, and this is what proves it', () => {
-  const src = fs.readFileSync(
-    path.join(__dirname, '..', 'src-tauri', 'src', 'main.rs'), 'utf8');
-  const inTest = G.rustTestLines(src);
-  const live = G.scan(src).filter((h) => h.detector === 'DRIVE' && !inTest.has(h.line));
-  assert.deepStrictEqual(live.map((h) => `${h.line}: ${h.text.trim()}`), [],
+  // One app file at a time, so a test module is read inside its own file and a hit names the file and its real line.
+  const live = appFiles().flatMap((f) => {
+    const src = fs.readFileSync(f, 'utf8');
+    const inTest = G.rustTestLines(src);
+    return G.scan(src).filter((h) => h.detector === 'DRIVE' && !inTest.has(h.line))
+      .map((h) => `${path.basename(f)}:${h.line}: ${h.text.trim()}`);
+  });
+  assert.deepStrictEqual(live, [],
     'a drive literal reached live code in the shipped binary');
 });
 

@@ -41,8 +41,9 @@
  * UNIVERSE (P-UNIVERSE clause 1, `universe-print.test.js`). The file set at each endpoint is
  * enumerated by `git ls-tree`, which is outside this tool and cannot be edited to agree with it.
  * The reading-path rule is not invented here either: it is what the shelf loads, enforced at
- *   consonance/src-tauri/src/main.rs:4241   attic/ skipped by name at any depth
- *   consonance/src-tauri/src/main.rs:4243   extension == "md"
+ *   Some("attic")   attic/ skipped by name at any depth
+ *   Some("md")      extension == "md"
+ * in the app's source (consonance/src-tauri/src, the files app-src.js lists),
  * and this tool GREPS FOR BOTH AT RUN TIME. If either stops being there, the rule is no longer
  * authorised from outside and the universe prints UNKNOWN rather than a confident number derived
  * from a rule this file recites to itself. There is no fallback: a fallback is how a hardcoded
@@ -62,8 +63,10 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const REPO = process.env.FORGET_RATE_REPO || path.resolve(__dirname, '..', '..');
-const MAIN_RS = process.env.FORGET_RATE_MAIN_RS ||
-                path.join(REPO, 'consonance', 'src-tauri', 'src', 'main.rs');
+const { APP_FILES, readAppSrc } = require('./app-src.js');
+const APP_DIR = path.join(REPO, 'consonance', 'src-tauri', 'src');
+const MAIN_RS = process.env.FORGET_RATE_MAIN_RS;   // one stand-in file, for the test; unset, every app file is read
+const AUTHORITY = path.relative(REPO, MAIN_RS || path.join(APP_DIR, APP_FILES.join(' + '))).split(path.sep).join('/');
 const ROOT = process.env.FORGET_RATE_ROOT || 'exo_memory';
 
 function gitq(args) {
@@ -78,7 +81,7 @@ const SEP = String.fromCharCode(92); // backslash, spelled rather than escaped
  * default — when the authority cannot be read or no longer says what it said. */
 function readingPathRule() {
   let src;
-  try { src = fs.readFileSync(MAIN_RS, 'utf8'); } catch (_) { return null; }
+  try { src = MAIN_RS ? fs.readFileSync(MAIN_RS, 'utf8') : readAppSrc(APP_DIR); } catch (_) { return null; }
   const skipsAttic = src.includes('Some("attic")');
   const onlyMd = src.includes('Some("md")');
   if (!skipsAttic || !onlyMd) return null;
@@ -89,7 +92,7 @@ function readingPathRule() {
               : segs(p).includes('attic') ? 'under attic/ (law 3: archive, never a daily cue)'
               : !p.endsWith('.md') ? 'not .md (the shelf loads .md only)'
               : null,
-    source: path.relative(REPO, MAIN_RS).split(path.sep).join('/') + ' (attic skip + .md filter both present)',
+    source: AUTHORITY + ' (attic skip + .md filter both present)',
   };
 }
 
@@ -228,8 +231,7 @@ function main(argv) {
 
   if (!rule) {
     say('UNIVERSE: UNKNOWN');
-    say('  the reading-path rule could not be read from ' +
-        path.relative(REPO, MAIN_RS).split(path.sep).join('/') + '.');
+    say('  the reading-path rule could not be read from ' + AUTHORITY + '.');
     say('  Refusing to report a rate from a rule this tool recites to itself. No fallback by design.');
     console.log(lines.join('\n'));
     return 3;

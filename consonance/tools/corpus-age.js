@@ -49,18 +49,29 @@ const MAIN_RS = path.join(REPO, 'consonance', 'src-tauri', 'src', 'main.rs');
  * it is deleted rather than re-pointed, and the percentage it fed is gone with it.
  *
  * WHAT REPLACES IT is the one bound that IS a live constant in the binary: the whole intake cap,
- * read out of main.rs at run time rather than retyped here. The bodies get strictly less than this
+ * read out of the app's source at run time rather than retyped here. The bodies get strictly less than this
  * -- the head and the index are spent first -- so a corpus already many times the WHOLE cap is a
  * capacity statement that needs no estimate of the split. Where the split matters, the binary
  * prints it, and the command is named in the output instead of guessed at here. */
-function intakeCap(srcPath = MAIN_RS) {
-  const src = fs.readFileSync(srcPath, 'utf8');
+function intakeCap(srcPath) {
+  const src = srcPath ? fs.readFileSync(srcPath, 'utf8') : appSrc();
   const lim = src.match(/const LIBRARIAN_INTAKE_LIMIT: usize = ([A-Za-z0-9_]+);/);
-  if (!lim) throw new Error('LIBRARIAN_INTAKE_LIMIT not found in main.rs — refusing to print a capacity number with no anchor in the binary');
+  if (!lim) throw new Error('LIBRARIAN_INTAKE_LIMIT not found in the app\'s source — refusing to print a capacity number with no anchor in the binary');
   if (/^\d/.test(lim[1])) return parseInt(lim[1].replace(/_/g, ''), 10);
   const via = src.match(new RegExp('const ' + lim[1] + ': usize = (\\d[\\d_]*);'));
-  if (!via) throw new Error('LIBRARIAN_INTAKE_LIMIT is defined as ' + lim[1] + ', which has no numeric definition in main.rs');
+  if (!via) throw new Error('LIBRARIAN_INTAKE_LIMIT is defined as ' + lim[1] + ', which has no numeric definition in the app\'s source');
   return parseInt(via[1].replace(/_/g, ''), 10);
+}
+
+/* The app's source: every file app-src.js lists. A copy of this tool alone (corpus-age.synthetic.test.js makes one) has no
+ * app-src.js beside it and reads its own tree's main.rs; a cap that is not there still throws above. */
+function appSrc() {
+  let helper;
+  try { helper = require('./app-src.js'); } catch (e) {
+    if (e.code !== 'MODULE_NOT_FOUND') throw e;
+    return fs.readFileSync(MAIN_RS, 'utf8');
+  }
+  return helper.readAppSrc();
 }
 
 /* THE THREE SETS, mirroring `order` in corpus_shelf_at(). Duplicated here WITH a test that reads
@@ -273,7 +284,7 @@ function main() {
   console.log('  carried tiers (bodies)   : ' + size.carried.files + ' files, ' + size.carried.bytes.toLocaleString() + ' bytes');
   console.log('  indexed tiers (paths)    : ' + size.indexed.files + ' files, ' + size.indexed.bytes.toLocaleString() + ' bytes');
   console.log('  excluded by name         : ' + size.excluded.files + ' files, ' + size.excluded.bytes.toLocaleString() + ' bytes  (run artifacts; not in the shelf at all)');
-  console.log('  the WHOLE intake cap     : ' + cap.toLocaleString() + ' bytes  (LIBRARIAN_INTAKE_LIMIT, read from main.rs)');
+  console.log('  the WHOLE intake cap     : ' + cap.toLocaleString() + ' bytes  (LIBRARIAN_INTAKE_LIMIT, read from the app\'s source)');
   console.log('  carried tiers vs that cap: ' + overCap.toFixed(1) + '× — and the bodies get only what is left');
   console.log('                             after the head and the index, so this is an UPPER bound on the fit.');
   console.log('');

@@ -13,7 +13,7 @@ const { spawnSync } = require('child_process');
 
 const HOOK = path.join(__dirname, 'reply-slot.js');
 const INSTALL = path.join(__dirname, '..', '..', 'dev', 'shell', 'install.ps1');
-const MAIN_RS = path.join(__dirname, '..', 'src-tauri', 'src', 'main.rs');
+const { readAppSrc } = require('../tools/app-src.js');
 const PLAN = path.join(__dirname, '..', '..', 'exo_memory', 'loop', 'plan_finish_retrieval_2026-10-03.md');
 const R = require('./reply-slot.js');
 const MAIN_ID = '0c0c0c0a-0000-4000-8000-000000000a01', LIB_ID = '0c0c0c0b-0000-4000-8000-00000000115b', PANE_ID = '12fb81f6-f4c0-4ef8-aad8-f0cdce091925';
@@ -221,7 +221,7 @@ test('WHO: the librarian and the chair are identified by pane id, or by instance
   assert.strictEqual(rows(dir).length, n, 'a pane or other session left a row');
 });
 test('WHO: the two fixed ids are the ones main.rs declares', () => {
-  const src = fs.readFileSync(MAIN_RS, 'utf8');
+  const src = readAppSrc();
   assert.ok(new RegExp('const MAIN_SID: &str = "' + R.SEAT_IDS.MAIN + '"').test(src)); assert.ok(new RegExp('const LIBRARIAN_SID: &str = "' + R.SEAT_IDS.LIBRARIAN + '"').test(src));
 });
 

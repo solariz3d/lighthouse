@@ -26,7 +26,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const MAIN_RS = path.join(REPO, 'consonance', 'src-tauri', 'src', 'main.rs');
+const { readAppSrc } = require('./app-src.js');
 const { mdFiles } = require('./corpus-age.js');
 
 // L237 (packet_intake_ceiling_BC_2026-11-25.md): record/, spread/ and research/ moved from SYSTEM (carried) to indexed. This row
@@ -36,7 +36,7 @@ const LONG_FORM = ['record', 'spread', 'research'];
 const RECORD = ['journal', 'loop', 'map'];
 
 function order() {
-  const src = fs.readFileSync(MAIN_RS, 'utf8');
+  const src = readAppSrc();
   const m = src.match(/let order: \[\(&str, bool, bool\); (\d+)\] = \[([\s\S]*?)\];/);
   assert.ok(m, 'corpus_shelf order[] is not a 3-tuple — the carry tier is gone');
   const entries = [...m[2].matchAll(/\(\s*"([^"]*)"\s*,\s*(true|false)\s*,\s*(true|false)\s*\)/g)]
@@ -75,7 +75,7 @@ test('the record is INDEXED rather than DROPPED — the seat must still be able 
 test('the carry tier gates BEFORE the budget, not after', () => {
   // A record file must be indexed even when there is room. If the budget is the only gate, the
   // split silently stops applying the moment the corpus shrinks.
-  const src = fs.readFileSync(MAIN_RS, 'utf8');
+  const src = readAppSrc();
   assert.match(src, /if carry && spent \+ body\.len\(\) <= budget/,
     'the carry flag is not the first gate — room is not a reason to hold the record');
 });
@@ -84,7 +84,7 @@ test('the header does not tell the seat the budget ran out', () => {
   // The old wording said "The budget ran out before these", now false for most of the list. A shelf
   // that misdescribes its own tiers teaches the seat that an indexed file is a casualty rather than
   // a design — the "0 indexed by path" failure in reverse.
-  const src = fs.readFileSync(MAIN_RS, 'utf8');
+  const src = readAppSrc();
   assert.doesNotMatch(src, /The budget ran out before these/,
     'the shelf still blames the budget for a deliberate tier');
   assert.match(src, /indexed on purpose/, 'the header must say the indexing is deliberate');

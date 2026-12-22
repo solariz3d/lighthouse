@@ -157,7 +157,7 @@ test('7: the batched age map agrees with a per-file git log for every committed 
 
 test('8: the tool\'s by-name exclusions are the ones the real shelf drops (main.rs ships, so this holds in a consumer too)', () => {
   const real = require('./corpus-age.js');   // the SHIPPED tool at its own location, not the throwaway copy
-  const src = fs.readFileSync(real.MAIN_RS, 'utf8');
+  const src = require('./app-src.js').readAppSrc();   // every one of the app's own files, the shelf's among them
   assert.ok(real.EXCLUDED_PREFIXES.length > 0);
   for (const p of real.EXCLUDED_PREFIXES) assert.ok(src.includes('label.starts_with("' + p + '")'), 'the tool excludes ' + p + ' but the shelf does not: the two sets have drifted');
   assert.deepStrictEqual(A.EXCLUDED_PREFIXES, real.EXCLUDED_PREFIXES, 'the copy under test is the shipped tool');

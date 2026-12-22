@@ -28,7 +28,7 @@ const { execFileSync } = require('node:child_process');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const EXO = path.join(REPO, 'exo_memory');
-const MAIN_RS = path.join(REPO, 'consonance', 'src-tauri', 'src', 'main.rs');
+const { readAppSrc } = require('./app-src.js');
 const { mdFiles, corpusSize } = require('./corpus-age.js');
 
 /** Every .md under exo_memory at depth >= 3, excluding attic — the set that used to be invisible. */
@@ -54,7 +54,7 @@ test('the fixture is real — there ARE nested .md files, or this whole suite pr
 });
 
 test('corpus_shelf() walks named directories recursively', () => {
-  const src = fs.readFileSync(MAIN_RS, 'utf8');
+  const src = readAppSrc();
   assert.match(src, /fn collect_md\(/, 'the recursive collector is gone');
   assert.match(src, /collect_md\(&d, !dir\.is_empty\(\), &mut files\)/,
     'corpus_shelf no longer calls the recursive collector — it is back to a flat read');
@@ -64,13 +64,13 @@ test('corpus_shelf() walks named directories recursively', () => {
 
 test('the root of exo_memory is deliberately NOT recursed', () => {
   // Recursing the root would pull every listed directory in a second time and drag attic/ with it.
-  const src = fs.readFileSync(MAIN_RS, 'utf8');
+  const src = readAppSrc();
   assert.match(src, /collect_md\(&d, !dir\.is_empty\(\)/,
     'the root must be walked flat; recursing it double-counts the whole corpus');
 });
 
 test('attic/ is skipped by name at any depth, not merely by being unlisted', () => {
-  const src = fs.readFileSync(MAIN_RS, 'utf8');
+  const src = readAppSrc();
   assert.match(src, /== Some\("attic"\) \{ continue; \}/,
     'law 3 exclusion depends only on attic being unlisted — one recursive caller away from breaking');
   // and the tool agrees
@@ -119,7 +119,7 @@ test('the corpus total is non-zero and counts more than the flat read did', () =
 test('the shelf header cannot claim completeness it has not checked', () => {
   // "0 indexed by path" is what a complete shelf looks like AND what a shelf that never opened a
   // subdirectory looks like. The two must not be indistinguishable again.
-  const src = fs.readFileSync(MAIN_RS, 'utf8');
+  const src = readAppSrc();
   // maxBuffer: the full listing outgrew node's default 1 MiB (1,115,339 B at fce82d62), and the
   // ENOBUFS it threw was read here as "git unavailable" (pane P, D677, 2026-11-26).
   const usesGit = (() => {

@@ -26,7 +26,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const RS = path.join(REPO, 'consonance', 'src-tauri', 'src', 'main.rs');
+const { appFiles } = require('../../consonance/tools/app-src.js');
 const TAURI = path.join(REPO, 'consonance', 'src-tauri');
 const FILTER = 'resolve_pane_tests';
 
@@ -80,10 +80,11 @@ function runSuite() {
   return { caught: Number(m[3]) > 0, how: `${m[2]} passed, ${m[3]} failed` };
 }
 
-const original = fs.readFileSync(RS, 'utf8');
-const crlf = original.includes('\r\n');
-const lf = original.split('\r\n').join('\n');
-const write = (s) => fs.writeFileSync(RS, crlf ? s.split('\n').join('\r\n') : s);
+const SOURCES = appFiles().map((file) => {
+  const original = fs.readFileSync(file, 'utf8');
+  return { file, crlf: original.includes('\r\n'), lf: original.split('\r\n').join('\n') };
+});
+const write = (src, s) => fs.writeFileSync(src.file, src.crlf ? s.split('\n').join('\r\n') : s);
 
 let applied = 0, caught = 0, notApplied = 0, unclassified = 0;
 console.log('mutate-resolve-pane — ' + MUTANTS.length + ' mutant(s), suite filtered to ' + FILTER + '\n');
@@ -99,22 +100,24 @@ try {
   console.log('baseline: ' + base.how + '\n');
 
   for (const mut of MUTANTS) {
-    if (!lf.includes(mut.from)) {
+    const holds = SOURCES.filter((s) => s.lf.includes(mut.from));
+    if (holds.length !== 1) {
       notApplied++;
       console.log('NOT APPLIED  ' + mut.name);
-      console.log('             anchor absent — this mutant proves NOTHING, do not count it as a pass');
+      console.log('             anchor in ' + holds.length + ' app files, not one — this mutant proves NOTHING, do not count it as a pass');
       continue;
     }
-    write(lf.replace(mut.from, mut.to));
+    const src = holds[0];
+    write(src, src.lf.replace(mut.from, mut.to));
     applied++;
     const r = runSuite();
     if (r.caught === null) { unclassified++; console.log('UNCLASSIFIED ' + mut.name + '  (' + r.how + ')'); }
     else if (r.caught) { caught++; console.log('caught       ' + mut.name + '  (' + r.how + ')'); }
     else { console.log('SURVIVED     ' + mut.name + '  (' + r.how + ')'); }
-    write(lf);
+    write(src, src.lf);
   }
 } finally {
-  write(lf); // the source goes back whatever happened, including on a throw
+  for (const src of SOURCES) write(src, src.lf); // the source goes back whatever happened, including on a throw
 }
 
 console.log('\napplied ' + applied + ' / caught ' + caught + ' / NOT APPLIED ' + notApplied +

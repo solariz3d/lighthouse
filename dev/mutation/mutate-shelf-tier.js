@@ -16,7 +16,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const RS = path.join(REPO, 'consonance', 'src-tauri', 'src', 'main.rs');
+const { appFiles } = require('../../consonance/tools/app-src.js');
 const TEST = path.join(REPO, 'consonance', 'tools', 'shelf-tier.test.js');
 
 const MUTANTS = [
@@ -49,23 +49,26 @@ const MUTANTS = [
     to:   's.push_str("The budget ran out before these. A citation you opened is checkable; a summary\\n");' },
 ];
 
-const raw = fs.readFileSync(RS, 'utf8');
-const wasCRLF = raw.includes('\r\n');
-const norm = raw.split('\r\n').join('\n');
-const restore = (s) => (wasCRLF ? s.split('\n').join('\r\n') : s);
+const SOURCES = appFiles().map((file) => {
+  const raw = fs.readFileSync(file, 'utf8');
+  return { file, raw, wasCRLF: raw.includes('\r\n'), norm: raw.split('\r\n').join('\n') };
+});
 
 let applied = 0, caught = 0, notApplied = 0;
 for (const m of MUTANTS) {
-  if (!norm.includes(m.from)) {
+  const holds = SOURCES.filter((s) => s.norm.includes(m.from));
+  if (holds.length !== 1) {
     notApplied++;
     console.log('  NOT APPLIED  ' + m.name);
-    console.log('               (anchor did not match — this mutation proves NOTHING)');
+    console.log('               (anchor in ' + holds.length + ' app files, not one — this mutation proves NOTHING)');
     continue;
   }
   applied++;
-  fs.writeFileSync(RS, restore(norm.replace(m.from, m.to)));
+  const { file, raw, wasCRLF, norm } = holds[0];
+  const mutated = norm.replace(m.from, m.to);
+  fs.writeFileSync(file, wasCRLF ? mutated.split('\n').join('\r\n') : mutated);
   const r = spawnSync(process.execPath, [TEST], { encoding: 'utf8' });
-  fs.writeFileSync(RS, raw);
+  fs.writeFileSync(file, raw);
   const red = r.status !== 0;
   if (red) caught++;
   console.log('  ' + (red ? 'CAUGHT      ' : 'SURVIVED    ') + m.name);

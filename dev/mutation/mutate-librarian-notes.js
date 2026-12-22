@@ -17,25 +17,25 @@ const { spawnSync } = require('child_process');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const TEST = path.join(REPO, 'consonance', 'tools', 'librarian-notes.test.js');
-const MAIN_RS = path.join(REPO, 'consonance', 'src-tauri', 'src', 'main.rs');
+const { fileOf } = require('../../consonance/tools/app-src.js');   // the app file that holds a mutant's `needle`
 const BRIEF = path.join(REPO, 'consonance', 'src-tauri', 'brief', 'LIBRARIAN.md');
 const AGE = path.join(REPO, 'consonance', 'tools', 'corpus-age.js');
 
 const MUTANTS = [
   {
     name: 'shelf stops carrying exo_memory/librarian/ (the seat must go looking for its own notes)',
-    file: MAIN_RS,
+    needle: '("librarian", true',
     apply: (s) => s.replace('("librarian", true), ("map", false)', '("map", false)')
                    .replace('let order: [(&str, bool); 10]', 'let order: [(&str, bool); 9]'),
   },
   {
     name: 'librarian carried OLDEST-first (under budget pressure it inherits its oldest notes)',
-    file: MAIN_RS,
+    needle: '("librarian", true',
     apply: (s) => s.replace('("librarian", true)', '("librarian", false)'),
   },
   {
     name: 'order[] arity bumped without adding the directory (a silent no-op)',
-    file: MAIN_RS,
+    needle: '("librarian", true',
     apply: (s) => s.replace('("librarian", true), ("map", false)', '("map", false)'),
   },
   {
@@ -54,7 +54,16 @@ const MUTANTS = [
 
 let applied = 0, caught = 0, notApplied = 0;
 for (const m of MUTANTS) {
-  const orig = fs.readFileSync(m.file, 'utf8');
+  let file = m.file;
+  if (m.needle) {
+    try { file = fileOf(m.needle).path; } catch (e) {   // no app file holds it, or more than one does
+      notApplied++;
+      console.log('  NOT APPLIED  ' + m.name);
+      console.log('               (' + e.message + ' — this mutation proves NOTHING)');
+      continue;
+    }
+  }
+  const orig = fs.readFileSync(file, 'utf8');
   const mutated = m.apply(orig);
   if (mutated === orig) {
     notApplied++;
@@ -63,9 +72,9 @@ for (const m of MUTANTS) {
     continue;
   }
   applied++;
-  fs.writeFileSync(m.file, mutated);
+  fs.writeFileSync(file, mutated);
   const r = spawnSync(process.execPath, [TEST], { encoding: 'utf8' });
-  fs.writeFileSync(m.file, orig);
+  fs.writeFileSync(file, orig);
   const red = r.status !== 0;
   if (red) caught++;
   console.log('  ' + (red ? 'CAUGHT      ' : 'SURVIVED    ') + m.name);
