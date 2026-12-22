@@ -1098,8 +1098,11 @@ fn is_kept_or_fixed(pane: &str, kept: &[KeptPane]) -> bool {
 /// Split out of `pty_kill` (a `#[tauri::command]` taking `State`s, which no test can call) so the
 /// decision is tested against the real capture directory rather than against the source text.
 fn retire_capture_unless_kept(pane: &str) {
-    if !is_kept_or_fixed(pane, &read_kept()) {
-        clear_capture(pane);
+    // a list that cannot be read keeps everything: nothing is retired on a guess (`kept_checked`)
+    match kept_checked() {
+        Ok(kept) if !is_kept_or_fixed(pane, &kept) => clear_capture(pane),
+        Ok(_) => {}
+        Err(why) => registry_unusable(&why),
     }
 }
 
@@ -1117,7 +1120,12 @@ fn retire_capture_unless_kept(pane: &str) {
 // `fixed_id_seats`, read through `is_kept_or_fixed` — the ONE predicate, shared with `pty_kill`,
 // so a fourth seat cannot be added at one keep site and missed at the other (P1, D058).
 fn gc_captures() {
-    let kept = read_kept();
+    // The sweep's keep-set is the kept list. A list that is there and cannot be read keeps everything: sweeping against an empty
+    // one would retire every committee pane's capture (`kept_checked`).
+    let kept = match kept_checked() {
+        Ok(kept) => kept,
+        Err(why) => return registry_unusable(&why),
+    };
     let mut retire: std::collections::HashSet<String> = std::collections::HashSet::new();
     if let Ok(rd) = fs::read_dir(capture_dir()) {
         for e in rd.flatten() {
@@ -1621,7 +1629,7 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
     // L369 (C): Harmonia likewise gets ITS OWN mount (mcp::HARMONIA_MOUNT): with no letter it would fall to the unidentified /mcp,
     // and its call_librarian, the landing's ring, would be refused there.
     if MCP_PORT.load(Ordering::Relaxed) != 0 && !is_fresh_cwd(&cwd) {
-        let letter = pane_letter(&pane_id);
+        let letter = pane_letter(&pane_id)?;
         let mut chars = letter.chars();
         let cfg = if pane_id == THIRD_PLACE_SID { mcp::config_path_third_place() } else if pane_id == HARMONIA_SID { mcp::config_path_harmonia() } else { match (chars.next(), chars.next()) {
             (Some(c), None) if c.is_ascii_uppercase() => mcp::config_path_for(c),
@@ -4640,7 +4648,8 @@ fn spawn_sibling(app: AppHandle, panes: State<Panes>, cost: State<Cost>, board: 
     // surface (pulls, dyad inputs, the digest), so it must exist before anything can ask.
     // L247 (the chair, 09:00Z): and BEFORE the first spawn, which reads it for the seat's model and the run preset's role.
     // O and P were born on L with no SEAT MODEL line, because the letter came 13 lines after the spawn.
-    let letter = pane_letter(&pane_id);
+    let letter = pane_letter(&pane_id)?;
+    kept_checked()?;   // before the spawn: a pane is not born while the list that keeps it cannot be read
     let session = spawn_claude_pane(app.clone(), pane_id.clone(), cwd.clone(), false, true)?;
     start_tailer(app, pane_id.clone(), cwd.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, pane_id.clone(), session);
@@ -4648,10 +4657,7 @@ fn spawn_sibling(app: AppHandle, panes: State<Panes>, cost: State<Cost>, board: 
     roles.0.lock().unwrap().insert(pane_id.clone(), "committee".to_string());
     // siblings persist by default — born kept, like the Orchestrator. No opt-in pin: persistence is
     // the default, and removing a pane is the explicit act. The chair drops the ones they don't want.
-    let mut kept = read_kept();
-    kept.retain(|k| k.pane != pane_id);
-    kept.push(KeptPane { pane: pane_id.clone(), cwd: cwd.clone(), label: "✦ brief".into() });
-    write_kept(&kept);
+    keep_newborn(&pane_id, &cwd, "✦ brief");
     plog(&format!("born-kept sibling pane={pane_id} letter={letter} cwd={cwd}"));
     Ok(SiblingInfo { pane: pane_id, cwd, role: "committee".to_string() })
 }
@@ -4675,7 +4681,8 @@ fn prepare_fresh_dir() -> Result<String, String> {
 fn spawn_fresh(app: AppHandle, panes: State<Panes>, cost: State<Cost>, board: State<Board>, roles: State<PaneRoles>) -> Result<SiblingInfo, String> {
     let cwd = prepare_fresh_dir()?;
     let pane_id = Uuid::new_v4().to_string();
-    let letter = pane_letter(&pane_id);   // L247: before the first spawn, which reads it for the seat's model (spawn_sibling says why)
+    let letter = pane_letter(&pane_id)?;   // L247: before the first spawn, which reads it for the seat's model (spawn_sibling says why)
+    kept_checked()?;
     // skip_perms=false: a legit fresh spawn asks permission like anyone's claude. The chair
     // answers its prompts in the pane — same hands that click approve everywhere else.
     let session = spawn_claude_pane(app.clone(), pane_id.clone(), cwd.clone(), false, false)?;
@@ -4684,10 +4691,7 @@ fn spawn_fresh(app: AppHandle, panes: State<Panes>, cost: State<Cost>, board: St
     // committee, like siblings: addressable by the gate and the chair. What it lacks is the room
     // and the board — a vanilla mind on committee plumbing.
     roles.0.lock().unwrap().insert(pane_id.clone(), "committee".to_string());
-    let mut kept = read_kept();
-    kept.retain(|k| k.pane != pane_id);
-    kept.push(KeptPane { pane: pane_id.clone(), cwd: cwd.clone(), label: "○ fresh".into() });
-    write_kept(&kept);
+    keep_newborn(&pane_id, &cwd, "○ fresh");
     plog(&format!("born-kept fresh pane={pane_id} letter={letter} cwd={cwd}"));
     Ok(SiblingInfo { pane: pane_id, cwd, role: "committee".to_string() })
 }
@@ -5536,7 +5540,8 @@ fn new_room(app: AppHandle, panes: State<Panes>, cost: State<Cost>, board: State
     let cwd = prepare_room_dir(name)?;
     set_workspace_trust(&cwd);
     let pane_id = Uuid::new_v4().to_string();
-    let letter = pane_letter(&pane_id);   // L247: before the first spawn, which reads it for the seat's model (spawn_sibling says why)
+    let letter = pane_letter(&pane_id)?;   // L247: before the first spawn, which reads it for the seat's model (spawn_sibling says why)
+    kept_checked()?;
     // skip_perms = FALSE, always: the room's safety design IS the scoped permissions —
     // the AI writes pending/ and journal/ and nothing else; canon is unreachable
     // except through the person's seal. Never bypass here.
@@ -5544,10 +5549,7 @@ fn new_room(app: AppHandle, panes: State<Panes>, cost: State<Cost>, board: State
     start_tailer(app, pane_id.clone(), cwd.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, pane_id.clone(), session);
     // rooms are born kept — a room that vanished on restart would betray its premise
-    let mut kept = read_kept();
-    kept.retain(|k| k.pane != pane_id);
-    kept.push(KeptPane { pane: pane_id.clone(), cwd: cwd.clone(), label: "⌂ room".into() });
-    write_kept(&kept);
+    keep_newborn(&pane_id, &cwd, "⌂ room");
     plog(&format!("room opened pane={pane_id} letter={letter} cwd={cwd}"));
     // a room is a person's — role stays human so no injection path can ever reach it
     Ok(SiblingInfo { pane: pane_id, cwd, role: "human".to_string() })
@@ -5568,17 +5570,112 @@ fn kept_path() -> PathBuf {
     data_dir().join("panes.json")
 }
 
-fn read_kept() -> Vec<KeptPane> {
-    fs::read_to_string(kept_path())
-        .ok()
-        .and_then(|s| serde_json::from_str(&s).ok())
-        .unwrap_or_default()
+// ── the two registries, panes.json and letters.json, read and written one way ──
+//
+// A file that is MISSING is a first run and reads as empty. A file that is THERE and cannot be read, or does not parse, is an
+// error that names it. It is never read as empty: the next write would then put one entry where every entry was (a pane
+// handed `A` again, a kept list of one), and the launch sweep would retire every capture the list was keeping.
+
+/// The registry at `path`, or why it cannot be used. A leading byte-order mark is read past.
+fn read_registry<T: serde::de::DeserializeOwned + Default>(path: &Path) -> Result<T, String> {
+    let refused = |why: String| {
+        format!(
+            "{} is there and {why}. It is not read as empty, nothing is assigned from it and nothing is written over it: \
+             mend the file or move it aside, then try again",
+            path.display()
+        )
+    };
+    match fs::read_to_string(path) {
+        Ok(s) => serde_json::from_str(s.trim_start_matches('\u{feff}')).map_err(|e| refused(format!("does not parse ({e})"))),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(T::default()),
+        Err(e) => Err(refused(format!("could not be read ({e})"))),
+    }
 }
 
-fn write_kept(v: &[KeptPane]) {
-    if let Ok(s) = serde_json::to_string_pretty(v) {
-        let _ = fs::write(kept_path(), s);
+/// The registry written whole: beside the file, then renamed over it, so a reader never sees half of it and a crash mid-write
+/// leaves the old file. The rename can fail while another program holds the file, so it is tried a few times. A write that
+/// fails is an error and leaves no half file behind.
+fn write_registry<T: Serialize + ?Sized>(path: &Path, value: &T) -> Result<(), String> {
+    let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    let body = serde_json::to_string_pretty(value).map_err(|e| format!("{name} could not be encoded ({e})"))?;
+    let tmp = path.with_file_name(format!("{name}.tmp"));
+    fs::write(&tmp, body).map_err(|e| format!("{name} could not be written ({e})"))?;
+    let mut last = String::new();
+    for attempt in 0..5 {
+        match fs::rename(&tmp, path) {
+            Ok(()) => return Ok(()),
+            Err(e) => last = e.to_string(),
+        }
+        if attempt < 4 {
+            std::thread::sleep(Duration::from_millis(40));
+        }
     }
+    let _ = fs::remove_file(&tmp);
+    Err(format!("{name} could not be put in place ({last}); the file is as it was"))
+}
+
+/// One writer at a time over both registries: each change is a read, an edit and a write, and two of them interleaved lose one.
+static REGISTRY_WRITE: Mutex<()> = Mutex::new(());
+
+/// A registry that cannot be used is SAID: stderr, the log beside the data and the board, at most once a minute for the same
+/// reason. A reader that goes on without the file (a look-up that then finds nothing) is never silent about why.
+fn registry_unusable(why: &str) {
+    static SAID: Mutex<Option<(String, Instant)>> = Mutex::new(None);
+    let now = Instant::now();
+    let due = SAID
+        .lock()
+        .map(|mut said| {
+            let due = said.as_ref().map_or(true, |(w, t)| w != why || now.saturating_duration_since(*t) >= Duration::from_secs(60));
+            if due {
+                *said = Some((why.to_string(), now));
+            }
+            due
+        })
+        .unwrap_or(true);
+    if !due {
+        return;
+    }
+    let row = format!("REGISTRY NOT USABLE: {why}");
+    eprintln!("[consonance] {row}");
+    plog(&row);
+    if let Some(app) = SHUTDOWN_APP.get() {
+        chair_audit(app, row);
+    }
+}
+
+/// The kept list, or why it cannot be used (`read_registry`). Every path that changes the list, and the sweep that retires
+/// what it does not keep, asks this one and stops on the error.
+fn kept_checked() -> Result<Vec<KeptPane>, String> {
+    read_registry(&kept_path())
+}
+
+/// The kept list for a look-up. A list that cannot be used is said (`registry_unusable`) and the look-up finds no pane in it.
+fn read_kept() -> Vec<KeptPane> {
+    kept_checked().unwrap_or_else(|why| {
+        registry_unusable(&why);
+        Vec::new()
+    })
+}
+
+/// A pane just born is put on the kept list. Its spawner asked `kept_checked` before the spawn, so an error here is the list going
+/// bad in between: the pane is running, so the error is said and the pane goes on, off the list.
+fn keep_newborn(pane: &str, cwd: &str, label: &str) {
+    let entry = KeptPane { pane: pane.to_string(), cwd: cwd.to_string(), label: label.to_string() };
+    if let Err(why) = edit_kept(|kept| {
+        kept.retain(|k| k.pane != pane);
+        kept.push(entry);
+    }) {
+        registry_unusable(&format!("pane {} is running and is NOT on the kept list: {why}", short_id(pane)));
+    }
+}
+
+/// One change to the kept list: read, edit, write, under the one lock. A list that cannot be used is not edited and not
+/// written, and the error says why.
+fn edit_kept(edit: impl FnOnce(&mut Vec<KeptPane>)) -> Result<(), String> {
+    let _one = REGISTRY_WRITE.lock().unwrap_or_else(|e| e.into_inner());
+    let mut kept = kept_checked()?;
+    edit(&mut kept);
+    write_registry(&kept_path(), &kept)
 }
 
 // ── pane letters: the one name every surface agrees on ────────────────────────
@@ -5598,11 +5695,18 @@ fn letters_path() -> PathBuf {
     data_dir().join("letters.json")
 }
 
+/// The letters, or why the file cannot be used (`read_registry`). `pane_letter`, the one place a letter is assigned, asks this
+/// one and assigns nothing on the error.
+fn letters_checked() -> Result<BTreeMap<String, String>, String> {
+    read_registry(&letters_path())
+}
+
+/// The letters for a look-up. A file that cannot be used is said (`registry_unusable`) and the look-up finds no letter.
 fn read_letters() -> BTreeMap<String, String> {
-    fs::read_to_string(letters_path())
-        .ok()
-        .and_then(|s| serde_json::from_str(&s).ok())
-        .unwrap_or_default()
+    letters_checked().unwrap_or_else(|why| {
+        registry_unusable(&why);
+        BTreeMap::new()
+    })
 }
 
 /// The SEAT a mount letter belongs to: "main", "librarian", or "committee".
@@ -5730,13 +5834,16 @@ fn no_map_section(path: &Path) -> String {
 /// backend, which picks every MOUNT letter, handed the same N to the next sibling: two allocators, one letter, two seats. Now it
 /// registers through `pane_letter`, the one allocator: assigned once, kept for life, and read back by the UI like any other.
 fn third_place_letter_at_open() -> Option<String> {
-    Some(pane_letter(THIRD_PLACE_SID))
+    pane_letter(THIRD_PLACE_SID).ok()
 }
 
-fn pane_letter(pane: &str) -> String {
-    let mut m = read_letters();
+/// A letters file that cannot be used assigns nothing and is not written (the error says why, and it is said on the board
+/// too); a letter that could not be saved is an error as well, because a letter held only in memory is handed out again.
+fn pane_letter(pane: &str) -> Result<String, String> {
+    let _one = REGISTRY_WRITE.lock().unwrap_or_else(|e| e.into_inner());
+    let mut m = letters_checked().inspect_err(|why| registry_unusable(why))?;
     if let Some(l) = m.get(pane) {
-        return l.clone();
+        return Ok(l.clone());
     }
     let used: HashSet<String> = m.values().cloned().collect();
     let mut letter = None;
@@ -5755,11 +5862,121 @@ fn pane_letter(pane: &str) -> String {
     }
     let letter = letter.unwrap_or_else(|| "#".into());
     m.insert(pane.to_string(), letter.clone());
-    if let Ok(s) = serde_json::to_string_pretty(&m) {
-        let _ = fs::write(letters_path(), s);
-    }
+    write_registry(&letters_path(), &m).inspect_err(|why| registry_unusable(why))?;
     plog(&format!("letter {letter} -> pane={pane}"));
-    letter
+    Ok(letter)
+}
+
+#[cfg(test)]
+mod registry_file_tests {
+    use super::*;
+
+    /// The global dirs pointed at a scratch data folder of this test's own.
+    fn scratch_dirs(name: &str) -> (DirsGuard<'static>, crate::test_scratch::Scratch, PathBuf) {
+        let serial = DirsGuard::take();
+        let root = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_registry_{name}_{}", std::process::id())));
+        let data = root.join("data");
+        fs::create_dir_all(&data).unwrap();
+        *DIRS.lock().unwrap() = Some(Dirs {
+            room: root.join("BOOT.md").display().to_string(),
+            instances: root.join("instances").display().to_string(),
+            data: data.display().to_string(),
+        });
+        (serial, root, data)
+    }
+
+    /// Each way a file can be there and unusable: cut off mid-write, emptied, or not this file's shape at all.
+    const BROKEN: [&str; 4] = ["{\"00000000-0000-4000-8000-000000000001\": \"A\", \"0000", "", "not json", "[1, 2"];
+
+    #[test]
+    fn a_letters_file_that_does_not_parse_is_never_written_over() {
+        let (_serial, _root, data) = scratch_dirs("letters_broken");
+        for broken in BROKEN {
+            fs::write(data.join("letters.json"), broken).unwrap();
+            let got = pane_letter("11111111-1111-4111-8111-111111111111");
+            assert_eq!(fs::read_to_string(data.join("letters.json")).unwrap(), broken, "the file was written over: every letter in it is gone");
+            assert!(got.as_ref().is_err_and(|why| why.contains("letters.json") && why.contains("does not parse")), "no letter is assigned, and the error names the file: {got:?}");
+            assert!(!data.join("letters.json.tmp").exists(), "a half-written file was left beside it");
+        }
+    }
+
+    /// The other way to be there and unusable: the read itself fails. A folder of that name is the one read failure a test can
+    /// make on any machine, and it is not NotFound.
+    #[test]
+    fn a_file_that_is_there_and_cannot_be_read_is_an_error_and_never_an_empty_registry() {
+        let (_serial, _root, data) = scratch_dirs("unreadable");
+        fs::create_dir_all(data.join("letters.json")).unwrap();
+        fs::create_dir_all(data.join("panes.json")).unwrap();
+        let letters = letters_checked();
+        assert!(letters.as_ref().is_err_and(|why| why.contains("letters.json") && why.contains("could not be read")), "{letters:?}");
+        let kept = kept_checked().map(|k| k.len());
+        assert!(kept.as_ref().is_err_and(|why| why.contains("panes.json") && why.contains("could not be read")), "{kept:?}");
+        assert!(pane_letter("11111111-1111-4111-8111-111111111111").is_err(), "a letter was assigned from a file nobody could read");
+        assert!(edit_kept(|k| k.clear()).is_err(), "the kept list was edited without being read");
+        assert!(data.join("letters.json").is_dir() && data.join("panes.json").is_dir(), "what was there was replaced");
+    }
+
+    /// A pane that could not be taken off the list is still on it, so its capture is not retired.
+    #[test]
+    fn an_unkeep_that_cannot_be_recorded_retires_nothing() {
+        let (_serial, _root, data) = scratch_dirs("unkeep");
+        let pane = "44444444-4444-4444-8444-444444444444";
+        fs::write(data.join("panes.json"), "[{").unwrap();
+        fs::create_dir_all(capture_dir()).unwrap();
+        fs::write(capture_path(pane), "x".repeat(4096)).unwrap();
+        set_pane_kept(pane.into(), "C:\\somewhere".into(), "a pane".into(), false);
+        retire_capture_unless_kept(pane);
+        assert!(capture_path(pane).exists(), "the capture was retired though the list still could not say the pane was let go");
+    }
+
+    /// The write is whole: a letter assigned and a pane kept each leave a file that parses, and nothing beside it.
+    #[test]
+    fn a_change_leaves_a_whole_file_and_nothing_beside_it() {
+        let (_serial, _root, data) = scratch_dirs("whole");
+        fs::write(data.join("letters.json"), "\u{feff}{\"55555555-5555-4555-8555-555555555555\": \"A\"}").unwrap();
+        assert_eq!(pane_letter("66666666-6666-4666-8666-666666666666").as_deref(), Ok("B"), "a byte-order mark is read past, and the letter after A is B");
+        let letters: BTreeMap<String, String> = serde_json::from_str(&fs::read_to_string(data.join("letters.json")).unwrap()).expect("the letters file parses");
+        assert_eq!(letters.len(), 2, "the first letter was kept and the second added");
+        set_pane_kept("66666666-6666-4666-8666-666666666666".into(), "C:\\somewhere".into(), "a pane".into(), true);
+        let kept: Vec<KeptPane> = serde_json::from_str(&fs::read_to_string(data.join("panes.json")).unwrap()).expect("the kept list parses");
+        assert_eq!(kept.len(), 1);
+        assert!(!data.join("letters.json.tmp").exists() && !data.join("panes.json.tmp").exists());
+    }
+
+    #[test]
+    fn a_kept_list_that_does_not_parse_is_never_written_over() {
+        let (_serial, _root, data) = scratch_dirs("kept_broken");
+        for broken in BROKEN {
+            fs::write(data.join("panes.json"), broken).unwrap();
+            set_pane_kept("11111111-1111-4111-8111-111111111111".into(), "C:\\somewhere".into(), "a pane".into(), true);
+            assert_eq!(fs::read_to_string(data.join("panes.json")).unwrap(), broken, "keeping one pane wrote the list over: every other kept pane is gone");
+            set_pane_kept("11111111-1111-4111-8111-111111111111".into(), "C:\\somewhere".into(), "a pane".into(), false);
+            assert_eq!(fs::read_to_string(data.join("panes.json")).unwrap(), broken, "un-keeping one pane wrote the list over");
+        }
+    }
+
+    #[test]
+    fn the_launch_sweep_retires_no_capture_while_the_kept_list_cannot_be_read() {
+        let (_serial, _root, data) = scratch_dirs("sweep");
+        let pane = "22222222-2222-4222-8222-222222222222";
+        fs::write(data.join("panes.json"), "[{\"pane\": \"22222222-2222-4222-8222-222222222222\", \"cwd\": \"C:\\\\x\", \"la").unwrap();
+        fs::create_dir_all(capture_dir()).unwrap();
+        fs::write(capture_path(pane), "x".repeat(4096)).unwrap();
+        fs::write(capture_text_path(pane), "❯ a prompt\n● an answer\n".repeat(200)).unwrap();
+        gc_captures();
+        assert!(capture_path(pane).exists() && capture_text_path(pane).exists(), "a kept pane's capture was swept because the list that keeps it could not be read");
+    }
+
+    #[test]
+    fn a_missing_file_is_a_first_run_and_is_still_fine() {
+        let (_serial, _root, data) = scratch_dirs("first_run");
+        assert!(read_letters().is_empty() && read_kept().is_empty());
+        let _ = pane_letter("33333333-3333-4333-8333-333333333333");
+        assert_eq!(read_letters().get("33333333-3333-4333-8333-333333333333").map(String::as_str), Some("A"));
+        set_pane_kept("33333333-3333-4333-8333-333333333333".into(), "C:\\somewhere".into(), "a pane".into(), true);
+        assert_eq!(read_kept().len(), 1);
+        assert!(data.join("letters.json").exists() && data.join("panes.json").exists());
+    }
 }
 
 // ── restoring what a pane looked like ────────────────────────────────────────
@@ -5937,16 +6154,22 @@ fn audio_stop(svc: State<cochlea_service::Service>) -> bool {
 // mark/unmark a pane kept — written eagerly, so a power-loss before a graceful close is survived.
 #[tauri::command]
 fn set_pane_kept(pane: String, cwd: String, label: String, kept: bool) {
-    let mut v = read_kept();
-    v.retain(|k| k.pane != pane);
+    // The list first, and only then what follows from it: a list that cannot be used is not written, and a pane that could not
+    // be taken off it keeps its capture.
+    let entry = kept.then(|| KeptPane { pane: pane.clone(), cwd: cwd.clone(), label });
+    if let Err(why) = edit_kept(|v| {
+        v.retain(|k| k.pane != pane);
+        v.extend(entry);
+    }) {
+        registry_unusable(&why);
+        return;
+    }
     if kept {
         plog(&format!("keep pane={pane} cwd={cwd}"));
-        v.push(KeptPane { pane, cwd, label });
     } else {
         plog(&format!("UNKEEP pane={pane}")); // who un-kept, and when — the 2026-07-11 mystery
         clear_capture(&pane); // un-kept → archive its history (recoverable), don't shred
     }
-    write_kept(&v);
 }
 
 #[tauri::command]
@@ -7537,14 +7760,14 @@ mod run_preset_tests {
         };
         for sig in ["fn spawn_sibling(", "fn spawn_fresh(", "fn new_room("] {
             let b = body_of(sig);
-            let letter = b.find("let letter = pane_letter(&pane_id);").unwrap_or_else(|| panic!("{sig}: no letter claim"));
+            let letter = b.find("let letter = pane_letter(&pane_id)?;").unwrap_or_else(|| panic!("{sig}: no letter claim"));
             let spawn = b.find("spawn_claude_pane(").unwrap_or_else(|| panic!("{sig}: no spawn"));
             assert!(letter < spawn, "{sig}: the letter is claimed after the first spawn, so that spawn reads no letter");
             assert_eq!(b.matches("pane_letter(").count(), 1, "{sig}: one claim");
         }
         // the spawn reads the registry pane_letter writes
         assert!(body_of("fn seat_launch(pane_id: &str").contains("read_letters().get(pane_id)"));
-        assert!(body_of("fn pane_letter(pane: &str)").contains("fs::write(letters_path(), s)"));
+        assert!(body_of("fn pane_letter(pane: &str)").contains("write_registry(&letters_path(), &m)"));
     }
 
     /// Row 3: an unknown value runs as normal and is refused, loudly, never guessed at ("Turbo" is not "turbo").
@@ -8132,7 +8355,7 @@ mod shell_budget_tests {
         });
         assert_eq!(third_place_letter_at_open().as_deref(), Some("N"), "the Third Place holds no letter once open");
         assert_eq!(read_letters().get(THIRD_PLACE_SID).map(String::as_str), Some("N"), "the registry does not hold it");
-        assert_eq!(pane_letter("fbf98f8e-29da-4fb2-8610-c038d6372249"), "O", "the next sibling was given the Third Place's letter");
+        assert_eq!(pane_letter("fbf98f8e-29da-4fb2-8610-c038d6372249").as_deref(), Ok("O"), "the next sibling was given the Third Place's letter");
         assert_eq!(third_place_letter_at_open().as_deref(), Some("N"), "opening it again must not move its letter");
     }
 
@@ -8699,11 +8922,9 @@ fn intake_with_map(pane: &str, cwd: &str) -> String {
     // brief used to be assembled first and the map given the remainder; the remainder went below
     // the size of a single entry and four panes woke empty. Now the map states what it needs and
     // the optional briefs are seated in what is left (`assemble_intake_within`).
-    let own_map = if is_fresh_cwd(cwd) {
-        None
-    } else {
-        fs::read_to_string(own_map_path(&pane_letter(pane))).ok()
-    };
+    // no letter (a fresh pane, or a registry that cannot be used, which `pane_letter` has said): no map is named
+    let letter = if is_fresh_cwd(cwd) { None } else { pane_letter(pane).ok() };
+    let own_map = letter.as_deref().and_then(|l| fs::read_to_string(own_map_path(l)).ok());
     // L294: the map's body no longer rides (below), so it reserves nothing: 0 asked and no newest entry.
     // D585: the code maps of the repositories this pane's newest packet names ride ahead of the deck
     // L368 piece 1: a builder folder wakes on the builder core when there is one; this is both builder writers (`resumed_intake` and
@@ -8723,17 +8944,17 @@ fn intake_with_map(pane: &str, cwd: &str) -> String {
     // the whole reason the map went multi-writer. The transcript below is what happened; the
     // map is what it learned. Absent file = no section: a pane with no findings yet wakes
     // without a scaffold pretending otherwise.
-    if !is_fresh_cwd(cwd) {
+    if let Some(letter) = letter.as_deref() {
         if let Some(own) = own_map.as_deref() {
             /* L294 (his words, 2026-12-05 00:54, approved 00:5x): a pane's own map rides as a PATH LINE, not a body. The master is
              * untouched and still the pane's alone to append; only the copy in the shell is gone (7,884 B on one pane, packet
              * "Measured before"). The heading is not "YOUR OWN MAP": `grep -c "YOUR OWN MAP"` counts carried maps. */
-            let path = own_map_path(&pane_letter(pane));
+            let path = own_map_path(letter);
             plog(&format!("MAP POINTER pane={pane} master={} — the body is not carried (L294); the pane is given its path", own.len()));
             brief.push_str(&map_pointer_section(&path, own.len()));
         } else {
             // D423 part 5: no map file yet. Say so in the pane and outside it, as the carry above does.
-            let path = own_map_path(&pane_letter(pane));
+            let path = own_map_path(letter);
             plog(&format!("MAP NONE pane={pane} path={} — no findings recorded yet; the first append creates it", path.display()));
             brief.push_str(&no_map_section(&path));
         }
@@ -9602,11 +9823,14 @@ fn resume_pane(
         let ts = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
         board_push(&board.0, BoardEntry { pane: "resume".to_string(), role: "committee".to_string(), text, ts, ts_source: TsSource::Push });
     };
+    // And before the letter is used for anything: a pane is not resumed while the letters cannot be read. Its letter names its
+    // map and its mount, and a wake on a guessed one writes another seat's name into this one's brief.
+    let letter = pane_letter(&pane).inspect_err(|why| row(format!("pane {} NOT RESUMED: {why}", short_id(&pane))))?;
     match ensure_resume_cwd(&pane, &cwd) {
         Ok(ResumeCwd::Present) => {}
-        Ok(ResumeCwd::Created) => row(format!("pane {} — its cwd {cwd} was ABSENT and was created; resumed there, not in %USERPROFILE%", pane_letter(&pane))),
+        Ok(ResumeCwd::Created) => row(format!("pane {} — its cwd {cwd} was ABSENT and was created; resumed there, not in %USERPROFILE%", letter)),
         Err(why) => {
-            row(format!("pane {} — {why}", pane_letter(&pane)));
+            row(format!("pane {} — {why}", letter));
             return Err(why);
         }
     }
@@ -9676,14 +9900,14 @@ fn resume_pane(
             match spawn_claude_pane(app.clone(), pane.clone(), cwd.clone(), true, skip_perms) {
             Ok(s) => {
                 plog(&format!("resume pane={pane} jsonl_existed=true intake_rewritten={rewrote} -> RESUMED"));
-                row(format!("pane {} — RESUMED its own conversation", pane_letter(&pane)));
+                row(format!("pane {} — RESUMED its own conversation", letter));
                 s
             }
             Err(why) if why.starts_with(RESUME_REFUSED) => {
                 row(format!(
                     "pane {} — its transcript was on disk but the vendor refused it ({why}); \
                      came up FRESH from its capture instead",
-                    pane_letter(&pane)
+                    letter
                 ));
                 fresh(app.clone())?
             }
