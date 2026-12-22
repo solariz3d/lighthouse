@@ -1417,8 +1417,8 @@ fn shared_tools_dir(root: Option<&Path>) -> Option<PathBuf> {
 fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool, skip_perms: bool) -> Result<PtySession, String> {
     // D758: the launch verdict no longer withholds the seats (its READ-ONLY and stick-hold refusal went with the launch
     // sync), so nothing refuses a seat before the close's flight below.
-    // P-LEAVE: once the close has begun, no seat wakes. The Leave ended every seat before its save; a seat spawned
-    // after that — a reopen, a chair verb — would write under the export, which is F1. Same funnel, same refusal.
+    // P-LEAVE: once the close has begun, no seat wakes. The Leave ends every seat and then exits; a seat spawned after
+    // that — a reopen, a chair verb — would outlive the close (D758: it once wrote under the export, F1).
     //
     // §2.9 B2-1: and a seat ALREADY in here when the close begins must not escape the drain. So this is a FLIGHT: the
     // in-flight count is raised before the phase is read. The session carries the flight until `insert_pane` has put
@@ -21257,26 +21257,9 @@ mod sync_launch_wiring_tests {
         }
     }
 
-    /// **READ-ONLY IS ENFORCED AT ONE FUNNEL, and this pins that it stays one.**
-    ///
-    /// Ten call sites reach `spawn_claude_pane`. Guarding them individually is a checklist that
-    /// the eleventh call site silently fails; guarding the funnel cannot be forgotten. The
-    /// assertion is that the check precedes the PTY, because a guard after the terminal is open
-    /// has already started the thing it was meant to withhold.
-    #[test]
-    fn the_seat_refusal_sits_at_the_one_funnel_and_before_the_pty() {
-        let src = source();
-        let body = src
-            .split(concat!("fn spawn_claude", "_pane("))
-            .nth(1)
-            .expect("no spawn_claude_pane — re-point this test");
-        let guard = body.find(concat!("seats_", "withheld()")).expect(
-            "the read-only refusal is not in spawn_claude_pane — if it moved, it must still be at \
-             a single funnel every spawn passes through, not spread over the call sites",
-        );
-        let pty = body.find("native_pty_system()").expect("no pty in spawn_claude_pane");
-        assert!(guard < pty, "the refusal must come before the terminal is opened");
-    }
+    // D758: the row that pinned READ-ONLY's refusal at the one funnel, before the PTY, went with the refusal (the launch
+    // verdict no longer withholds the seats). The funnel's one refusal left, the close's flight, is pinned at the same
+    // place and on the same rule by `leave_wiring_tests::no_seat_wakes_once_the_close_has_begun`.
 
     /// **THE CORRECTION TO MY OWN L051 §6, made checkable instead of quietly dropped.**
     ///
@@ -30168,7 +30151,7 @@ mod leave_wiring_tests {
         assert!(wait < out && run.matches(concat!("app.", "exit(")).count() == 1, "the close exits before the seats are waited for, or in more than one place");
     }
 
-    /// A seat spawned once the close has begun would write under the save (F1). §2.9 B2-1: the spawn funnel enters a
+    /// A seat spawned once the close has begun would outlive it (once: write under the save, F1). §2.9 B2-1: the spawn funnel enters a
     /// FLIGHT — the count raised before the phase is read — before anything is opened, and the session carries it.
     #[test]
     fn no_seat_wakes_once_the_close_has_begun() {
@@ -33608,7 +33591,8 @@ mod l370_fixed_seat_retire_tests {
     #[test]
     fn the_chair_intake_is_built_once_for_the_spawn_and_the_respawn() {
         let s = src();
-        assert!(body(&s, "fn spawn_main(").contains("let mut intake = main_intake_with_pulse(&cwd, &transcript);"));
+        // D758: was `let mut intake`; the `mut` was only for the migrate branch that went with the launch verdict
+        assert!(body(&s, "fn spawn_main(").contains("let intake = main_intake_with_pulse(&cwd, &transcript);"));
         assert!(body(&s, "fn main_intake_with_pulse(").contains("night_table(cwd, settled)"));
     }
 
