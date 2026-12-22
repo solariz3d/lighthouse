@@ -837,6 +837,15 @@ test('(e) an ignored file written after the plan keeps the worktree', () => {
   } finally { scratch.rm(s.root); }
 });
 
+test('(e) when git cannot list the ignored files at the act, the worktree is kept', () => {
+  const s = sandbox();
+  try {
+    const w = ignoringWorktree(s, 'nolist'); ageWt(w.wt, 3); const p = J.plan(s.opts()); assert.deepEqual(paths(p.classes.e), [w.wt]);
+    const r = J.apply(p, s.opts({ removalFacts: (wt) => ({ ...J.removalFacts(wt), ignored: null }) }));
+    assert.equal(fs.existsSync(w.wt), true); assert.match(whys(r), /ignored/);
+  } finally { scratch.rm(s.root); }
+});
+
 test('GUARD (e) a landed worktree whose only ignored files are rebuilt ones (node_modules, a cargo target, __pycache__) is still removed', () => {
   const s = sandbox();
   try {

@@ -568,7 +568,7 @@ function apply(p, opts = {}) {
         const s = survey(x.path), f = (o.removalFacts || removalFacts)(x.path), locks = heldLocks(o.dataDir);
         const changed = !f.git || !f.clean || f.unlanded !== 0 || s.links || now - Math.max(s.newest, f.touched || 0) < minAge.e || lockWhy(locks, x.path);
         if (changed) { res.skipped.push({ path: x.path, why: 'changed since the plan' }); continue; }
-        if (f.ignored && f.ignored.length) { skip(x, 'holds ignored files git would delete with it: ' + f.ignored.slice(0, 3).join(', ')); continue; }
+        if (!f.ignored || f.ignored.length) { skip(x, 'holds ignored files git would delete with it: ' + (f.ignored || ['(git could not list them)']).slice(0, 3).join(', ')); continue; }
         // only what a pane wrote since the plan: the plan read the rest
         if (paneIn(x.path, o.paneDirs, o.paneText ? slashes(o.paneText()) : o.claudeProjects ? recentPaneText(o.claudeProjects, now, Date.parse(p.at) || undefined) : '')) { skip(x, 'a live pane is working in it since the plan'); continue; }
         ledgerOpens();

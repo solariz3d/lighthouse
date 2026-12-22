@@ -42,12 +42,13 @@
 //     landing CHECKED, staged at the landing (the worktree is then free for the next batch, and a later red pass never reaches his checkout);
 //     and only while main is still the commit it was built at (a stale exe under a fresh stamp would make the launcher read "up to date");
 //   - something in the worktree is not the train's (an edit, a new file, a commit no branch has), or a second train starts: nothing is reset, the
-//     train stops and names it. A tracked file changed there during the check stops it too: what was checked is then not the commit that lands;
+//     train stops and names it. A tracked file changed there during the check stops it too: what was checked is then not the commit that lands. A new
+//     file git does not ignore cannot be told from one the check made, so it is moved to <worktree>.left and said, never deleted;
 //   - the main checkout is on another branch than `base`: nothing lands, since a fast-forward moves the branch that is checked out;
 //   - a file promotion would replace was made again in the main checkout after the landing: it is newer, so it stays, and no stamp is written;
 //   - the train is killed (the low-memory reaper, a TaskStop): a hard kill on Windows runs no exit handler, so safety is by construction. main and
 //     the READY list are written only in the landing step, after everything else has passed; every run starts by cleaning its own worktree (an
-//     aborted merge, a reset to main; files a killed check left that git does not ignore are nobody's for certain, so those stop it); and a marker written just before the fast-forward lets the next run finish or report a landing cut in two.
+//     aborted merge, back to main; files a killed check left that git does not ignore are nobody's for certain, so those stop it); and a marker written just before the fast-forward lets the next run finish or report a landing cut in two.
 //
 // Each attempt takes the exclusive heavy-run hold for its own build and check and releases it after (a hold over 90 minutes is ignored by the
 // lock, and a train of several passes could outlive one).
@@ -207,13 +208,19 @@ function placeProblem(cfg) {
   const s = stagingDir(cfg);
   return cfg.promote && [cfg.repo, cfg.worktree].some((d) => within(s, d) || within(d, s)) ? `the config's staging folder ${s} is in or around a checkout, and staging deletes that folder; name another. Nothing was touched` : null;
 }
+/** What git answers about the worktree; no answer is not "nothing there". */
+function gitSays(dir, args) {
+  const r = git(dir, args);
+  if (r.code !== 0) throw refused(`git cannot say what is in ${dir} (git ${args[0]}: ${r.err.slice(0, 200)}), so nothing there was touched; it has to be put right by hand`);
+  return r.out;
+}
 /** The files in the worktree git neither tracks nor ignores, each with its size and time. */
 function untracked(cfg) {
   const out = new Map();
-  for (const f of git(cfg.worktree, ['ls-files', '--others', '--exclude-standard', '-z']).out.split('\0').filter(Boolean)) { let s = null; try { s = fs.statSync(path.join(cfg.worktree, f)); } catch (_) { continue; } out.set(f, `${s.size} ${s.mtimeMs}`); }
+  for (const f of gitSays(cfg.worktree, ['ls-files', '--others', '--exclude-standard', '-z']).split('\0').filter(Boolean)) { let s = null; try { s = fs.statSync(path.join(cfg.worktree, f)); } catch (_) { continue; } out.set(f, `${s.size} ${s.mtimeMs}`); }
   return out;
 }
-const changedTracked = (cfg) => git(cfg.worktree, ['diff', '--name-only', '-z', 'HEAD']).out.split('\0').filter(Boolean);
+const changedTracked = (cfg) => gitSays(cfg.worktree, ['diff', '--name-only', '-z', 'HEAD']).split('\0').filter(Boolean);
 const some = (xs) => xs.slice(0, 5).join(', ') + (xs.length > 5 ? `, and ${xs.length - 5} more` : '');
 const TRAIN_MERGE = /^Merge .* by the landing train$/m;
 /** Throws when the worktree holds something the train did not make. `own` is what this run knows is its: { head: the commit it merged, left: the
@@ -221,7 +228,7 @@ const TRAIN_MERGE = /^Merge .* by the landing train$/m;
 function noStrangers(cfg, own) {
   const wt = cfg.worktree, keep = `Nothing was reset. Keep it: git -C "${wt}"`, head = sha(wt, 'HEAD');
   if (head && head !== own.head) {
-    const lone = git(wt, ['log', '--format=%h %s', head, '--not', '--branches', '--tags', '--remotes']).out.split('\n').filter((l) => l && !TRAIN_MERGE.test(l.slice(l.indexOf(' ') + 1)));
+    const lone = gitSays(wt, ['log', '--format=%h %s', head, '--not', '--branches', '--tags', '--remotes']).split('\n').filter((l) => l && !TRAIN_MERGE.test(l.slice(l.indexOf(' ') + 1)));
     if (lone.length) throw refused(`the train's worktree ${wt} holds ${lone.length} commit(s) no branch has (${some(lone)}). ${keep} branch kept-${head.slice(0, 7)} ${head}, then run the train again`);
   }
   let msg = ''; try { const gd = path.resolve(wt, git(wt, ['rev-parse', '--git-dir']).out); if (fs.existsSync(path.join(gd, 'MERGE_HEAD'))) msg = fs.readFileSync(path.join(gd, 'MERGE_MSG'), 'utf8'); } catch (_) { /* no merge to read */ }
@@ -229,10 +236,17 @@ function noStrangers(cfg, own) {
   if (files.length) throw refused(`the train's worktree ${wt} holds ${files.length} file(s) the train did not leave there (${some(files)}). ${keep} stash push --include-untracked, then run the train again`);
 }
 function cleanWorktree(cfg, baseSha, own = {}) {
+  const wt = cfg.worktree;
   noStrangers(cfg, own);
-  git(cfg.worktree, ['merge', '--abort']);
-  const steps = [['reset', '--hard', '-q'], ['clean', '-fdq'], ['checkout', '-q', '--detach', baseSha], ['reset', '--hard', '-q', baseSha]];
-  for (const s of steps) { const r = git(cfg.worktree, s); if (r.code !== 0) throw new Error(`the train's worktree could not be cleaned (git ${s.join(' ')}): ${r.err.slice(0, 200)}`); }
+  git(wt, ['merge', '--abort']);
+  for (const f of (own.left || new Map()).keys()) {
+    const to = path.join(own.leftTo, f);
+    try { fs.mkdirSync(path.dirname(to), { recursive: true }); renameSoon(path.join(wt, f), to); } catch (e) { if (e.code !== 'ENOENT') throw refused(`${f} could not be moved out of the train's worktree ${wt} (${e.code}); it is left there`); }
+  }
+  // No reset --hard and no clean: nothing here is the train's to throw away any more, and a plain checkout keeps what it does not know
+  const r = git(wt, ['checkout', '-q', '--detach', baseSha]);
+  if (r.code !== 0) throw refused(`the train's worktree ${wt} could not be put at ${baseSha.slice(0, 7)} (git checkout: ${r.err.slice(0, 200)})`);
+  noStrangers(cfg, { head: baseSha });   // something that came in between the look and here
 }
 
 /** Merge rows onto the base in the worktree, in order. Returns { merged, conflicts: [{ row, files }] }. A conflict is aborted at once. */
@@ -348,7 +362,8 @@ function passes(cfg, data, { hold, logDir, say, result, own }) {
       const c = check(cfg, { hold, logFile, say });
       if (c.gated) { result.stopped = c.failing[0]; return; }
       own.left = untracked(cfg);   // the check's own leavings: whatever else is there later is not the train's
-      if (own.left.size) say(`the check left ${own.left.size} file(s) git does not ignore; they go with the next clean: ${some([...own.left.keys()])}`);
+      own.leftTo = path.join(`${cfg.worktree}.left`, `${new Date().toISOString().replace(/[:.]/g, '-')}-${result.attempts}`);
+      if (own.left.size) say(`after the check the worktree holds ${own.left.size} new file(s) git does not ignore: ${some([...own.left.keys()])}. They are moved to ${own.leftTo}; if the check makes them, ignore them in git`);
       const now = sha(cfg.worktree, 'HEAD'), edited = changedTracked(cfg);
       if (now !== own.head || edited.length) {
         throw refused(`the worktree ${cfg.worktree} changed while the check ran (${now !== own.head ? `it is at ${String(now).slice(0, 7)}, and the train merged ${own.head.slice(0, 7)}` : some(edited)}), so what was checked is not what would land. Nothing landed and nothing was reset. Run the train again when that work is out of its worktree`);
@@ -494,9 +509,13 @@ function promote(cfg, data, { wait = false, say = () => {} } = {}) {
   if (head !== staged.sha) return no(`main has moved to ${String(head).slice(0, 7)} past the staged build of ${staged.sha.slice(0, 7)}; nothing promoted (the next landing stages its own)`);
   let mismatched;
   try { mismatched = putInPlace(cfg, dir, staged.files); } catch (e) { return no(`nothing promoted: ${e.message}`); }
-  if (p.stamp && !mismatched.length) fs.writeFileSync(path.join(cfg.repo, p.stamp), `${p.stamp_text || 'built by the landing train'} (${staged.sha.slice(0, 7)}, ${new Date().toISOString()})\n`);
+  let unstamped = null;
+  if (p.stamp && !mismatched.length) {
+    try { const at = path.join(cfg.repo, p.stamp); fs.mkdirSync(path.dirname(at), { recursive: true }); fs.writeFileSync(at, `${p.stamp_text || 'built by the landing train'} (${staged.sha.slice(0, 7)}, ${new Date().toISOString()})\n`); } catch (e) { unstamped = `the build is in place, and its stamp ${p.stamp} could not be written (${e.code || e.message}), so the launcher will build again`; }
+  }
   const lc = p.launch_check && !mismatched.length ? run(p.launch_check, cfg.repo) : null;
-  const out = { done: mismatched.length === 0, ...(mismatched.length ? { error: 'a copy was not byte-identical, so nothing was replaced' } : {}), files: staged.files.length, mismatched, built: staged.sha, head, launch_check: lc ? lc.text.trim().split(/\r?\n/).slice(-1)[0] : null };
+  const error = mismatched.length ? 'a copy was not byte-identical, so nothing was replaced' : unstamped;
+  const out = { done: !error, ...(error ? { error } : {}), files: staged.files.length, mismatched, built: staged.sha, head, launch_check: lc ? lc.text.trim().split(/\r?\n/).slice(-1)[0] : null };
   appendLog(data, { event: 'promoted', ...out });
   say(`promoted ${staged.files.length} file(s)${mismatched.length ? `, ${mismatched.length} NOT byte-identical (no stamp written)` : ', byte-identical'}${out.launch_check ? `; launch check: ${out.launch_check}` : ''}`);
   return out;

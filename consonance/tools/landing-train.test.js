@@ -667,3 +667,34 @@ test('a staging folder that holds a file the train did not put there is left who
   const r = spawnSync(process.execPath, [SCRIPT, 'run', '--config', cfgFileOf(w, cfg)], { encoding: 'utf8', env: { ...process.env, CONSONANCE_DATA: w.data, CONSONANCE_PANE: '' } });
   assert.equal(fs.existsSync(his), true); assert.deepEqual(JSON.parse(r.stdout.split('\n')[0]).landed, ['x1'], r.stdout + r.stderr); assert.match(r.stderr, /his\.txt/); assert.equal(r.status, 1);
 });
+
+/** A check that leaves an untracked file of its own on every run and is red while the tree holds RED. */
+function leaving(w) {
+  const f = path.join(w.root, 'leaves.js'); fs.writeFileSync(f, `const fs=require('fs');fs.writeFileSync('report.txt','r');if(process.env.LT_HIS&&!fs.existsSync(process.env.LT_HIS)){fs.writeFileSync(process.env.LT_HIS,'x');fs.writeFileSync('his-notes.txt','his');}process.exit(fs.existsSync('RED')?1:0);`);
+  return { ...w.cfg, check: [process.execPath, f], promote: null };
+}
+const everywhere = (dir, name) => fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && e.name === name).map((e) => fs.readFileSync(path.join(e.parentPath, e.name), 'utf8'));
+
+test('the worktree: a file someone saves there during the check is still on disk after the train, though it cannot be told from the check\'s own', () => {
+  const w = world(); T.writeReady(w.data, [branch(w, 'a1', 'a.txt', 'a\n'), branch(w, 'red', 'RED', 'r\n')]); const said = [];
+  process.env.LT_HIS = path.join(w.root, 'once'); let r; try { r = T.runTrain(leaving(w), { hold: null, data: w.data, say: (s) => said.push(s) }); } finally { delete process.env.LT_HIS; }
+  assert.deepEqual([r.stopped, r.landed.map((x) => x.branch)], [null, ['a1']], 'and the train goes on');
+  assert.deepEqual(everywhere(w.root, 'his-notes.txt'), ['his']); assert.ok(said.some((s) => s.includes('his-notes.txt')), J(said));
+});
+
+test('the worktree: a file that appears between the look and the cleaning stays, and the train stops', () => {
+  const w = world(); T.writeReady(w.data, [branch(w, 'a1', 'a.txt', 'a\n'), branch(w, 'red', 'RED', 'r\n')]); const mine = path.join(w.wt, 'report.txt'), late = path.join(w.wt, 'late.txt'); let looks = 0;
+  const r = withFs('statSync', (real, p, ...rest) => { if (String(p) === mine && ++looks === 2) fs.writeFileSync(late, 'late'); return real(p, ...rest); }, () => run1(w, leaving(w)));
+  assert.equal(fs.existsSync(late) && fs.readFileSync(late, 'utf8'), 'late'); assert.match(r.stopped || '', /late\.txt/);
+});
+
+test('promotion whose stamp cannot be written says so in its result instead of crashing after the landing', () => {
+  const w = world(); T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]); fs.mkdirSync(path.join(w.repo, 'build', 'launch.stamp'), { recursive: true });
+  const r = run1(w); assert.deepEqual([r.landed.map((x) => x.branch), r.promoted.done], [['x1'], false]); assert.match(r.promoted.error, /stamp/);
+});
+
+test('the worktree: when git cannot say what is in it, nothing is reset', () => {
+  const w = world(); T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]); fs.writeFileSync(path.join(w.wt, 'f.txt'), 'by hand\n');
+  fs.writeFileSync(path.join(path.resolve(w.wt, git(w.wt, 'rev-parse', '--git-dir')), 'index'), 'not an index');
+  const r = run1(w); assert.equal(fs.readFileSync(path.join(w.wt, 'f.txt'), 'utf8'), 'by hand\n'); assert.match(r.stopped || '', /git/);
+});
