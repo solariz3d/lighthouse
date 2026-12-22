@@ -8,14 +8,27 @@
 // The contract under test, in the packet's words: "a seat must never fail to start because an update did." So every
 // case asserts the harness prints LAUNCH-CONTINUES after the fuse returns — success, failure, timeout and skip alike.
 'use strict';
-const test = require('node:test');
+const { describe, test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { execFile } = require('child_process');
 
 const LAUNCH = path.join(__dirname, 'launch.ps1');
+
+// Runs a program without blocking this process, so other tests go on meanwhile. Never rejects: like spawnSync it hands back the
+// exit code (null when killed at the timeout) and what was printed. windowsHide: no console may open.
+const run = (file, args, opts = {}) => new Promise((resolve) => {
+  const c = execFile(file, args, { encoding: 'utf8', windowsHide: true, ...opts }, (error, stdout, stderr) => resolve({ status: c.exitCode, error, stdout, stderr }));
+  c.stdin?.end();
+});
+
+// Every world has its own temp folder, fake claude, receipt dir and log, so tests can overlap. Most of this file's time is
+// one test waiting to see that a killed update stays dead: that wait runs beside the others instead of being shortened.
+const groups = { slow: [], quick: [] };
+const slow = (name, fn) => groups.slow.push([name, fn]);
+const quick = (name, fn) => groups.quick.push([name, fn]);
 
 const HARNESS = `
 param($launch, $claude, $timeout, $receiptDir, $notifyLog, $appRunning)
@@ -74,7 +87,7 @@ const FAKE = [
   '',
 ].join('\r\n');
 
-function world({ mode = 'current', appRunning = false, timeout = 30, noClaude = false, noReceiptDir = false, env = {} } = {}) {
+async function world({ mode = 'current', appRunning = false, timeout = 30, noClaude = false, noReceiptDir = false, env = {} } = {}) {
   const root = require('./tools/scratch.js').mkdtemp('launch-fuse-');
   const bin = path.join(root, 'bin'); fs.mkdirSync(bin);
   const claude = path.join(bin, 'claude.cmd');
@@ -84,9 +97,9 @@ function world({ mode = 'current', appRunning = false, timeout = 30, noClaude = 
   const harness = path.join(root, 'harness.ps1'); fs.writeFileSync(harness, HARNESS);
   const notifyLog = path.join(root, 'notify.log');
   const t0 = Date.now();
-  const r = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', harness,
+  const r = await run('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', harness,
     LAUNCH, claude, String(timeout), receiptDir, notifyLog, appRunning ? 'yes' : 'no'],
-  { encoding: 'utf8', env: { ...process.env, FAKE_MODE: mode, CONSONANCE_UPDATE_FUSE: '', ...env }, timeout: 120000 });
+  { env: { ...process.env, FAKE_MODE: mode, CONSONANCE_UPDATE_FUSE: '', ...env }, timeout: 120000 });
   const ms = Date.now() - t0;
   const out = (r.stdout || '') + (r.stderr || '');
   const line = out.split(/\r?\n/).find((l) => l.startsWith('RESULT '));
@@ -98,8 +111,8 @@ function world({ mode = 'current', appRunning = false, timeout = 30, noClaude = 
   return { out, result, receipt, notify, flag, ms, continued: /LAUNCH-CONTINUES/.test(out), bin };
 }
 
-test('an update is available: outcome "updated", both versions recorded, receipt written, launch continues, no dialog', () => {
-  const w = world({ mode: 'updated' });
+quick('an update is available: outcome "updated", both versions recorded, receipt written, launch continues, no dialog', async () => {
+  const w = await world({ mode: 'updated' });
   assert.ok(w.continued, w.out);
   assert.strictEqual(w.result.outcome, 'updated', w.out);
   assert.strictEqual(w.result.version_before, '2.1.280');
@@ -109,8 +122,8 @@ test('an update is available: outcome "updated", both versions recorded, receipt
   assert.strictEqual(w.notify, '');
 });
 
-test('already current: outcome "current", the version unchanged, no dialog', () => {
-  const w = world({ mode: 'current' });
+quick('already current: outcome "current", the version unchanged, no dialog', async () => {
+  const w = await world({ mode: 'current' });
   assert.ok(w.continued, w.out);
   assert.strictEqual(w.result.outcome, 'current');
   assert.strictEqual(w.result.version_before, '2.1.280');
@@ -118,8 +131,8 @@ test('already current: outcome "current", the version unchanged, no dialog', () 
   assert.strictEqual(w.notify, '');
 });
 
-test('the update FAILS: outcome "failed" with its exit code, the keeper is told, and launch continues on the installed version', () => {
-  const w = world({ mode: 'fail' });
+quick('the update FAILS: outcome "failed" with its exit code, the keeper is told, and launch continues on the installed version', async () => {
+  const w = await world({ mode: 'fail' });
   assert.ok(w.continued, 'a failed update must never stop the launch: ' + w.out);
   assert.strictEqual(w.result.outcome, 'failed');
   assert.strictEqual(w.result.exit_code, 1);
@@ -128,8 +141,8 @@ test('the update FAILS: outcome "failed" with its exit code, the keeper is told,
   assert.strictEqual(w.receipt.outcome, 'failed');
 });
 
-test('the update HANGS past its bound: outcome "timeout", the whole process tree is killed, launch continues', async () => {
-  const w = world({ mode: 'hang', timeout: 1 });
+slow('the update HANGS past its bound: outcome "timeout", the whole process tree is killed, launch continues', async () => {
+  const w = await world({ mode: 'hang', timeout: 1 });
   assert.ok(w.continued, w.out);
   assert.strictEqual(w.result.outcome, 'timeout', w.out);
   assert.ok(w.ms < 30000, `the fuse returned at its bound, not at the hang's end (${w.ms} ms)`);
@@ -139,59 +152,65 @@ test('the update HANGS past its bound: outcome "timeout", the whole process tree
   assert.strictEqual(w.flag('late.flag'), false, 'the hung update was killed, children included, not left running');
 });
 
-test('Consonance is ALREADY RUNNING: skipped, and `claude update` is never called under live seats', () => {
-  const w = world({ mode: 'updated', appRunning: true });
+quick('Consonance is ALREADY RUNNING: skipped, and `claude update` is never called under live seats', async () => {
+  const w = await world({ mode: 'updated', appRunning: true });
   assert.ok(w.continued, w.out);
   assert.strictEqual(w.result.outcome, 'skipped');
   assert.match(w.result.why, /already running/);
   assert.strictEqual(w.flag('update-called.flag'), false);
 });
 
-test('CONSONANCE_UPDATE_FUSE=off: skipped, update never called', () => {
-  const w = world({ mode: 'updated', env: { CONSONANCE_UPDATE_FUSE: 'off' } });
+quick('CONSONANCE_UPDATE_FUSE=off: skipped, update never called', async () => {
+  const w = await world({ mode: 'updated', env: { CONSONANCE_UPDATE_FUSE: 'off' } });
   assert.ok(w.continued, w.out);
   assert.strictEqual(w.result.outcome, 'skipped');
   assert.strictEqual(w.flag('update-called.flag'), false);
 });
 
-test('no claude.exe at the path: skipped, launch continues', () => {
-  const w = world({ noClaude: true });
+quick('no claude.exe at the path: skipped, launch continues', async () => {
+  const w = await world({ noClaude: true });
   assert.ok(w.continued, w.out);
   assert.strictEqual(w.result.outcome, 'skipped');
   assert.match(w.result.why, /no claude\.exe/);
 });
 
-test('the receipt directory is missing: no throw, the outcome still returned, launch continues', () => {
-  const w = world({ mode: 'current', noReceiptDir: true });
+quick('the receipt directory is missing: no throw, the outcome still returned, launch continues', async () => {
+  const w = await world({ mode: 'current', noReceiptDir: true });
   assert.ok(w.continued, w.out);
   assert.strictEqual(w.result.outcome, 'current');
   assert.strictEqual(w.receipt, null);
 });
 
-test('the receipt NEVER lands in the data dir (an unplaced data-dir file makes close.js --check refuse), even with CONSONANCE_DATA set', () => {
+quick('the receipt NEVER lands in the data dir (an unplaced data-dir file makes close.js --check refuse), even with CONSONANCE_DATA set', async () => {
   const data = require('./tools/scratch.js').mkdtemp('fuse-data-');
   const local = require('./tools/scratch.js').mkdtemp('fuse-local-');
-  const r = spawnSync('powershell.exe', ['-NoProfile', '-Command', `
+  const r = await run('powershell.exe', ['-NoProfile', '-Command', `
     $ast = [System.Management.Automation.Language.Parser]::ParseFile('${LAUNCH.replace(/'/g, "''")}', [ref]$null, [ref]$null)
     $d = $ast.Find({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Get-FuseReceiptDir' }, $true)
     . ([scriptblock]::Create($d.Extent.Text))
-    Get-FuseReceiptDir`], { encoding: 'utf8', env: { ...process.env, CONSONANCE_DATA: data, LOCALAPPDATA: local } });
+    Get-FuseReceiptDir`], { env: { ...process.env, CONSONANCE_DATA: data, LOCALAPPDATA: local } });
   const got = (r.stdout || '').trim().split(/\r?\n/).pop();
   assert.strictEqual(path.resolve(got), path.resolve(path.join(local, 'consonance')), 'the receipt dir: ' + (r.stdout || '') + (r.stderr || ''));
   assert.notStrictEqual(path.resolve(got), path.resolve(data));
 });
 
-test('WIRING: every `Start-Process $exe` in launch.ps1 is preceded by the fuse, with no other launch between them', () => {
-  const r = spawnSync('powershell.exe', ['-NoProfile', '-Command', `
+quick('WIRING: every `Start-Process $exe` in launch.ps1 is preceded by the fuse, with no other launch between them', async () => {
+  const r = await run('powershell.exe', ['-NoProfile', '-Command', `
     $ast = [System.Management.Automation.Language.Parser]::ParseFile('${LAUNCH.replace(/'/g, "''")}', [ref]$null, [ref]$null)
     $cmds = $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.CommandAst] }, $true) | Sort-Object { $_.Extent.StartOffset }
     foreach ($c in $cmds) {
       $name = $c.GetCommandName()
       if ($name -eq 'Invoke-FuseOnce') { 'FUSE' }
       elseif ($name -eq 'Start-Process' -and $c.CommandElements.Count -ge 2 -and $c.CommandElements[1].Extent.Text -eq '$exe') { 'START' }
-    }`], { encoding: 'utf8' });
+    }`]);
   const seq = (r.stdout || '').split(/\r?\n/).filter(Boolean);
   const starts = seq.filter((s) => s === 'START').length;
   assert.ok(starts >= 2, 'expected the two app-start sites: ' + seq.join(','));
   for (let i = 0; i < seq.length; i++) if (seq[i] === 'START') assert.strictEqual(seq[i - 1], 'FUSE', 'a Start-Process $exe with no fuse right before it: ' + seq.join(','));
+});
+
+const register = (list) => { for (const [name, fn] of list) test(name, fn); };
+describe('launch.ps1 update fuse', { concurrency: true }, () => {
+  register(groups.slow);
+  describe('beside the slow one', { concurrency: 3 }, () => register(groups.quick));
 });

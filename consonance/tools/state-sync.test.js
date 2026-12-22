@@ -1,3 +1,5 @@
+// JS-SUITE: SHARES consonance/tools/second-vantage.test.js
+// (that file checks out this whole repo; the disk stalls while it does, and a writer stalled between truncating and writing defeats the race row here)
 // state-sync.test.js — run with: node state-sync.test.js
 //
 // WHAT THIS FILE IS ACTUALLY GUARDING. The tool it tests decides whether the desktop starts on a
@@ -24,6 +26,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { execFileSync, spawn } = require('child_process');
+const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 
 // THE TWO SEAMS, AND THEY BELONG TO THE MUTATION HARNESS (P-HARNESS, pane A, 2026-09-15). `state-sync.mutants.js`
 // writes each mutant into a COPY beside the real file and points this suite at it, so no run, killed or not, ever
@@ -53,9 +56,21 @@ const MANIFEST = underTest('STATE_MANIFEST_UNDER_TEST', 'state-manifest.js');
 const M = require(TOOL);
 let pass = 0, fail = 0;
 
-function test(name, fn) {
-  try { fn(); console.log(`  ok   ${name}`); pass++; }
-  catch (e) { console.log(`  FAIL ${name}\n       ${e && e.message}`); fail++; }
+// SIDE BY SIDE. test() only registers. The rows run at the bottom of the file, in worker threads that each load this same file and
+// take the next row nobody has taken. A thread has its own modules, its own process.env and its own temporary folder, so a row that
+// replaces a function of fs or of the tool changes nothing for the others, and the rows stay plain synchronous code.
+//
+// testAlone() is for a row whose verdict depends on how fast this machine answers: a race, an upper time bound, a settle time.
+// Those run first, one by one on the main thread, before any worker is started.
+const LANES = 4;
+const pool = !isMainThread && workerData && workerData.testPool;
+const tests = [];
+function test(name, fn) { tests.push({ name, fn, alone: false }); }
+function testAlone(name, fn) { tests.push({ name, fn, alone: true }); }
+
+/** Run one row: null when it passed, else what it said. */
+function verdictOf(t) {
+  try { t.fn(); return null; } catch (e) { return String((e && e.message) || e || 'threw nothing'); }
 }
 
 const tmp = require('./scratch.js').mkdtemp('statesync-');
@@ -83,9 +98,67 @@ const MIN_MANIFEST = {
   forbidden: [{ glob: 'install_id*', why: 'both machines would share an identity' }],
 };
 
+/**
+ * A FIXTURE IS BUILT ONCE AND COPIED. Many rows start from the same world (the same files, already pushed, already cloned), and git
+ * takes seconds to make one. fixture() builds each distinct world once per run, with the same git and tool commands a row would use,
+ * and gives every row its own copy. A row never writes to the original.
+ *
+ * A made world holds absolute paths: a clone's config names its remote, its reflog says where it was cloned from, and the tool's own
+ * receipts in the data dir name both dirs. Those are pointed at the copy, and a copy that names the original anywhere else is refused,
+ * because a push from it would reach a remote other rows start from. The one name that stays is the pushed index's source_data_dir: it
+ * is inside the commit, so changing it would dirty the tree, and it is a record of who pushed that nothing reads back.
+ */
+const TEMPLATES = pool ? workerData.templates : path.join(tmp, 'templates');
+fs.mkdirSync(TEMPLATES, { recursive: true });
+const NAMES_PATHS = /[\\/](\.git[\\/](config|logs[\\/].+)|data[\\/]state-sync\.(push|status)\.json)$/;
+const withoutSource = (text) => text.replace(/^ *"source_data_dir": .*$/m, '');
+const spellings = (p) => [p.replace(/\\/g, '\\\\'), p, p.replace(/\\/g, '/')];   // as git's config writes it, as Windows does, as a URL does
+
+function fixture(key, build, dir) {
+  const from = path.join(TEMPLATES, M.sha256(Buffer.from(key)).slice(0, 16));
+  const ready = from + '.ready';
+  const nap = new Int32Array(new SharedArrayBuffer(4));
+  const deadline = Date.now() + 120000;
+  while (!fs.existsSync(ready)) {
+    let mine = true;
+    try { fs.mkdirSync(from); } catch (e) { if (e.code !== 'EEXIST') throw e; mine = false; }   // another thread is building it
+    if (mine) {
+      // A build that failed leaves nothing behind, so the next row tries again and fails with its own message.
+      try { build(from); fs.writeFileSync(ready, ''); } catch (e) { fs.rmSync(from, { recursive: true, force: true }); throw e; }
+    } else {
+      if (Date.now() > deadline) throw new Error(`no thread finished building this fixture in 120 s: ${key.slice(0, 200)}`);
+      Atomics.wait(nap, 0, 0, 10);
+    }
+  }
+  fs.cpSync(from, dir, { recursive: true });
+  const was = spellings(from), now = spellings(dir);
+  for (const f of fs.readdirSync(dir, { recursive: true, withFileTypes: true })) {
+    if (!f.isFile()) continue;
+    const p = path.join(f.parentPath, f.name);
+    let text = fs.readFileSync(p, 'latin1');
+    if (f.name === M.INDEX_NAME) text = withoutSource(text);
+    if (!was.some((x) => text.includes(x))) continue;
+    if (!NAMES_PATHS.test(p)) throw new Error(`a copied world still names the one it was copied from: ${p}`);
+    text = fs.readFileSync(p, 'utf8');
+    was.forEach((x, i) => { text = text.split(x).join(now[i]); });
+    fs.writeFileSync(p, text);
+  }
+}
+
+const reposIn = (dir) => ({ bare: path.join(dir, 'remote.git'), state: path.join(dir, 'state') });
+const IDENTITY = ['-c', 'user.email=t@t', '-c', 'user.name=t'];
+
 /** A whole world: data dir, manifest, a bare "remote", and a clone of it. */
 function world(files, manifestOverride) {
-  const dir = path.join(tmp, 'case' + (++seq));
+  return worldAt(path.join(tmp, 'case' + (++seq)), files, manifestOverride);
+}
+function worldAt(dir, files, manifestOverride) {
+  fixture('empty repos', (at) => {
+    const { bare, state } = reposIn(at);
+    // An empty --template leaves out git's sample hooks, which never run.
+    execFileSync('git', ['init', '--bare', '-q', '--template=', '-b', 'main', bare], { windowsHide: true });
+    execFileSync('git', ['clone', '-q', '--template=', ...IDENTITY, bare, state], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+  }, dir);
   const data = path.join(dir, 'data');
   fs.mkdirSync(data, { recursive: true });
   for (const [rel, body] of Object.entries(files || {})) {
@@ -95,13 +168,30 @@ function world(files, manifestOverride) {
   }
   const manPath = path.join(dir, 'manifest.json');
   fs.writeFileSync(manPath, JSON.stringify(manifestOverride || MIN_MANIFEST, null, 2));
+  return { dir, data, ...reposIn(dir), manPath };
+}
 
-  const bare = path.join(dir, 'remote.git');
-  execFileSync('git', ['init', '--bare', '-q', '-b', 'main', bare]);
-  const state = path.join(dir, 'state');
-  execFileSync('git', ['clone', '-q', bare, state]);
-  for (const [k, v] of [['user.email', 't@t'], ['user.name', 't']]) execFileSync('git', ['-C', state, 'config', k, v]);
-  return { dir, data, state, bare, manPath };
+/** The same world after this machine's own `--push --no-remote`: the set is committed in its state tree and not on the remote. */
+function pushedWorld(files, manifest) { return pushedAt(path.join(tmp, 'case' + (++seq)), files, manifest); }
+function pushedAt(dir, files, manifest) {
+  fixture(JSON.stringify(['pushed', files, manifest || null]), (at) => {
+    const r = run(worldAt(at, files, manifest), ['--push', '--no-remote']);
+    assert.strictEqual(r.code, 0, both(r));
+  }, dir);
+  return { dir, data: path.join(dir, 'data'), ...reposIn(dir), manPath: path.join(dir, 'manifest.json') };
+}
+
+/** The same world after its commit is on the remote, with a second machine's clone (stateD) and that machine's empty data dir. */
+function publishedWorld(files, manifest) {
+  const dir = path.join(tmp, 'case' + (++seq));
+  fixture(JSON.stringify(['published', files, manifest || null]), (at) => {
+    const w = pushedAt(at, files, manifest);
+    execFileSync('git', ['-C', w.state, 'push', '-q', '-u', 'origin', 'main'], { windowsHide: true });
+    execFileSync('git', ['clone', '-q', ...IDENTITY, w.bare, path.join(at, 'stateD')], { windowsHide: true });
+    fs.mkdirSync(path.join(at, 'dataD'));
+  }, dir);
+  return { dir, data: path.join(dir, 'data'), ...reposIn(dir), manPath: path.join(dir, 'manifest.json'),
+    stateD: path.join(dir, 'stateD'), dataD: path.join(dir, 'dataD') };
 }
 
 function run(w, args, extraEnv) {
@@ -131,7 +221,7 @@ function log(repo) {
 
 // ═══ the stable read — the gate the whole transport rests on ═══════════════════════════════
 
-test('stableRead returns the bytes of a file that has been quiet, on the first attempt', () => {
+testAlone('stableRead returns the bytes of a file that has been quiet, on the first attempt', () => {
   // The mtime is backdated rather than left at "now". Without that this test is a race with
   // SETTLE_MS and it FLAKED between 1 and 2 attempts on the first real run — an assertion whose
   // answer depends on how fast the machine is is not an assertion.
@@ -144,7 +234,7 @@ test('stableRead returns the bytes of a file that has been quiet, on the first a
   assert.strictEqual(r.attempts, 1);
 });
 
-test('a file written THIS INSTANT is not certified until it is SETTLE_MS old', () => {
+testAlone('a file written THIS INSTANT is not certified until it is SETTLE_MS old', () => {
   // The other half, stated rather than left implicit: the gate is not free on a fresh write, and
   // that cost is the whole mechanism. A push right after a turn pays it once per busy file.
   //
@@ -167,7 +257,7 @@ test('a file written THIS INSTANT is not certified until it is SETTLE_MS old', (
     `accepted while the file was only ${Math.round(ageAtReturn)}ms old; the gate is ${M.SETTLE_MS}ms`);
 });
 
-test('stableRead returns null, never a torn buffer, for a file that will not settle', () => {
+testAlone('stableRead returns null, never a torn buffer, for a file that will not settle', () => {
   // A "file" that changes on every stat/read: exactly what fs::write's truncate-then-write looks
   // like from outside. The requirement is not that it succeed — it is that it NEVER hand back a
   // partial answer, because a truncated capture is a valid file at the destination.
@@ -187,7 +277,7 @@ test('stableRead returns null, never a torn buffer, for a file that will not set
   } finally { fs.statSync = realStat; fs.readFileSync = realRead; }
 });
 
-test('stableRead names FUTURE_MTIME and stops, rather than burning every attempt on it', () => {
+testAlone('stableRead names FUTURE_MTIME and stops, rather than burning every attempt on it', () => {
   // A survivor of the first mutation pass exposed this: with the future-mtime branch deleted, a
   // future file is STILL refused (a negative age is under the settle window) so nothing went red.
   // The branch's real value is that it refuses ONCE with a name instead of sleeping eight times
@@ -204,7 +294,7 @@ test('stableRead names FUTURE_MTIME and stops, rather than burning every attempt
   assert.ok(Date.now() - t0 < M.SETTLE_MS, 'it must not have waited at all');
 });
 
-test('stableRead refuses a same-length rewrite: mtime is compared, not just size', () => {
+testAlone('stableRead refuses a same-length rewrite: mtime is compared, not just size', () => {
   // The other first-pass survivor. Deleting the mtime comparison left every test green, because
   // nothing exercised a file whose LENGTH is unchanged across the read — which is exactly what a
   // capture stitch of equal size looks like, and exactly the case the size check cannot see.
@@ -226,7 +316,7 @@ test('stableRead refuses a same-length rewrite: mtime is compared, not just size
   } finally { fs.statSync = realStat; }
 });
 
-test('stableRead refuses a SHORT read even when both reads agree with each other', () => {
+testAlone('stableRead refuses a SHORT read even when both reads agree with each other', () => {
   // The last first-pass survivor. Both reads returning the SAME short buffer defeats the
   // buffer-to-buffer comparison and every stat-to-stat comparison — the stats are consistent,
   // the reads are consistent, and the file is still not all there. Only comparing the BUFFER
@@ -244,7 +334,7 @@ test('stableRead refuses a SHORT read even when both reads agree with each other
   } finally { fs.readFileSync = realRead; }
 });
 
-test('stableRead refuses a file that is truncated between the two reads', () => {
+testAlone('stableRead refuses a file that is truncated between the two reads', () => {
   // The measured case: fs::write truncates first, so a read can come back EMPTY and agree with
   // its own stat. Only comparing two reads catches it.
   const w = world({});
@@ -262,7 +352,7 @@ test('stableRead refuses a file that is truncated between the two reads', () => 
   } finally { fs.readFileSync = realRead; }
 });
 
-test('a real second process rewriting a file cannot make stableRead hand back a torn one', () => {
+testAlone('a real second process rewriting a file cannot make stableRead hand back a torn one', () => {
   // The only end-to-end version available in-process: spawn a writer that truncate-rewrites the
   // file continuously, then read it many times and assert that EVERY accepted buffer is one of
   // the two whole contents. An accepted empty or mixed buffer fails.
@@ -431,12 +521,7 @@ test('remotePrivacy on a tree with no origin is unknown, not private', () => {
 
 // ═══ verify — every failure names the path, the side, and what was expected ═══════════════
 
-function pushed(files) {
-  const w = world(files);
-  const r = run(w, ['--push', '--no-remote']);
-  assert.strictEqual(r.code, 0, both(r));
-  return w;
-}
+const pushed = (files) => pushedWorld(files);
 
 test('verify says COMPLETE on a whole tree', () => {
   const w = pushed({ 'board.jsonl': 'row\n', 'captures/A.txt': 'tail' });
@@ -499,16 +584,7 @@ test('verify reports a stray the index does not claim', () => {
 // ═══ pull — what the launcher reads ═══════════════════════════════════════════════════════
 
 /** Two clones of one bare remote: L pushes, D pulls. The real shape. */
-function twoMachines(files) {
-  const w = pushed(files);
-  execFileSync('git', ['-C', w.state, 'push', '-q', '-u', 'origin', 'main']);
-  const d = path.join(w.dir, 'stateD');
-  execFileSync('git', ['clone', '-q', w.bare, d]);
-  for (const [k, v] of [['user.email', 't@t'], ['user.name', 't']]) execFileSync('git', ['-C', d, 'config', k, v]);
-  const dataD = path.join(w.dir, 'dataD');
-  fs.mkdirSync(dataD, { recursive: true });
-  return { ...w, stateD: d, dataD };
-}
+const twoMachines = (files) => publishedWorld(files);
 
 function runD(w, args) {
   return run({ ...w, state: w.stateD, data: w.dataD }, args, { CONSONANCE_MACHINE: 'TESTD' });
@@ -697,7 +773,7 @@ test('--pull --install prints RECONCILED with a count it read from the data dir,
   assert.deepStrictEqual(c.missing, []);
 });
 
-test('--pull --install EXITS NON-ZERO and names the path when the data dir loses a file under it', () => {
+testAlone('--pull --install EXITS NON-ZERO and names the path when the data dir loses a file under it', () => {
   // THE ONLY WAY TO BE SHORT, and it is the incident. `installTree` converges: every index file
   // is written or skipped-as-identical, so a run that does not throw always leaves the whole set
   // on disk. A shortfall therefore takes ANOTHER PROCESS — which is what happened at 14:59:06Z on
@@ -715,7 +791,7 @@ test('--pull --install EXITS NON-ZERO and names the path when the data dir loses
   assert.ok(both(r).includes('ABSENT'), both(r));
 });
 
-test('a shortfall records installed:false and the missing paths, so the launcher reads a refusal', () => {
+testAlone('a shortfall records installed:false and the missing paths, so the launcher reads a refusal', () => {
   const w = twoMachines({ 'board.jsonl': 'row\n', 'captures/A.txt': 'tail' });
   const child = deleter(path.join(w.dataD, 'captures', 'A.txt'));
   let alive;
@@ -894,31 +970,15 @@ ROSTER_MANIFEST.out_of_root = [{
   decided_by: 'a test fixture', handled_by: 'roster-cwds',
 }];
 
-/** A world whose manifest travels the roster, plus an instances root for this machine. */
-function rosterWorld(files, rows) {
-  const w = world({ ...(files || {}), 'panes.json': JSON.stringify(rows || [], null, 2) }, ROSTER_MANIFEST);
-  w.instances = path.join(w.dir, 'instances');
-  fs.mkdirSync(w.instances, { recursive: true });
-  return w;
-}
-
-/** L pushes `rows`; D arrives holding `localRows`, whose dirs exist here and L's do not. */
+/** L pushes `lRows` under a manifest that travels the roster; D arrives holding `localRows`, whose dirs exist here and L's do not. */
 function twoRosters(lRows, localRows) {
-  const w = rosterWorld({ 'board.jsonl': 'row\n' }, lRows);
-  const pr = run(w, ['--push', '--no-remote']);
-  assert.strictEqual(pr.code, 0, both(pr));
-  execFileSync('git', ['-C', w.state, 'push', '-q', '-u', 'origin', 'main']);
-  const d = path.join(w.dir, 'stateD');
-  execFileSync('git', ['clone', '-q', w.bare, d]);
-  for (const [k, v] of [['user.email', 't@t'], ['user.name', 't']]) execFileSync('git', ['-C', d, 'config', k, v]);
-  const dataD = path.join(w.dir, 'dataD');
-  fs.mkdirSync(dataD, { recursive: true });
+  const w = publishedWorld({ 'board.jsonl': 'row\n', 'panes.json': JSON.stringify(lRows || [], null, 2) }, ROSTER_MANIFEST);
   const instD = path.join(w.dir, 'instancesD');
   fs.mkdirSync(instD, { recursive: true });
   // D's own roster, and its dirs REALLY EXIST — the 5-of-5 control from the attic
   for (const r of localRows || []) fs.mkdirSync(r.cwd, { recursive: true });
-  if (localRows) fs.writeFileSync(path.join(dataD, 'panes.json'), JSON.stringify(localRows, null, 2));
-  return { ...w, stateD: d, dataD, instD };
+  if (localRows) fs.writeFileSync(path.join(w.dataD, 'panes.json'), JSON.stringify(localRows, null, 2));
+  return { ...w, instD };
 }
 
 const runRoster = (w, args) =>
@@ -1237,16 +1297,9 @@ const rows = (...ids) => ids.map((i) => `{"lap":"${i}"}\n`).join('');
 function ffPull(incoming, local, manifest) {
   // letters.json sorts AFTER lap.jsonl in the index, board.jsonl before it — so a refusal that stopped the install
   // would leave letters.json unwritten (mutant #3, first run: with only board.jsonl, a `break` survived).
-  const w = world({ 'lap.jsonl': incoming, 'board.jsonl': 'row\n', 'letters.json': '{"A":"x"}' }, manifest || FF_MANIFEST);
-  const p = run(w, ['--push', '--no-remote']);
-  assert.strictEqual(p.code, 0, both(p));
-  execFileSync('git', ['-C', w.state, 'push', '-q', '-u', 'origin', 'main']);
-  const stateD = path.join(w.dir, 'stateD');
-  execFileSync('git', ['clone', '-q', w.bare, stateD]);
-  const dataD = path.join(w.dir, 'dataD');
-  fs.mkdirSync(dataD, { recursive: true });
+  const W = publishedWorld({ 'lap.jsonl': incoming, 'board.jsonl': 'row\n', 'letters.json': '{"A":"x"}' }, manifest || FF_MANIFEST);
+  const { dataD } = W;
   if (local !== null) fs.writeFileSync(path.join(dataD, 'lap.jsonl'), local);
-  const W = { ...w, stateD, dataD };
   const r = runD(W, ['--pull', '--install']);
   const lap = () => fs.readFileSync(path.join(dataD, 'lap.jsonl'), 'utf8');
   const completion = () => JSON.parse(fs.readFileSync(path.join(dataD, M.COMPLETION_NAME), 'utf8'));
@@ -1396,17 +1449,12 @@ const SHIPPED_MANIFEST = () => JSON.parse(fs.readFileSync(path.join(__dirname, '
 
 /** L publishes `incoming` as `file`; D holds `local`; D pulls with --install under the SHIPPED manifest. */
 function pullOne(file, incoming, local) {
-  const w = world({ [file]: incoming }, SHIPPED_MANIFEST());
-  const p = run(w, ['--push', '--no-remote']);
-  assert.strictEqual(p.code, 0, both(p));
-  execFileSync('git', ['-C', w.state, 'push', '-q', '-u', 'origin', 'main']);
-  const stateD = path.join(w.dir, 'stateD');
-  execFileSync('git', ['clone', '-q', w.bare, stateD]);
-  const dataD = path.join(w.dir, 'dataD');
+  const w = publishedWorld({ [file]: incoming }, SHIPPED_MANIFEST());
+  const { dataD } = w;
   const dst = path.join(dataD, file.split('/').join(path.sep));
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   fs.writeFileSync(dst, local);
-  const r = runD({ ...w, stateD, dataD }, ['--pull', '--install']);
+  const r = runD(w, ['--pull', '--install']);
   return { r, read: () => fs.readFileSync(dst, 'utf8') };
 }
 
@@ -1504,15 +1552,9 @@ test('D114 countsByKey counts ROWS per key, so two identical rows are two', () =
 
 /** The whole path, end to end: L publishes lap.jsonl, D holds a diverged copy, D pulls with --install. */
 function unionPull({ incoming, local, env }) {
-  const w = world({ 'lap.jsonl': incoming, 'letters.json': '{"A":"x"}' }, SHIPPED_MANIFEST());
-  const p = run(w, ['--push', '--no-remote']);
-  assert.strictEqual(p.code, 0, both(p));
-  execFileSync('git', ['-C', w.state, 'push', '-q', '-u', 'origin', 'main']);
-  const stateD = path.join(w.dir, 'stateD');
-  execFileSync('git', ['clone', '-q', w.bare, stateD]);
-  const dataD = path.join(w.dir, 'dataD');
+  const w = publishedWorld({ 'lap.jsonl': incoming, 'letters.json': '{"A":"x"}' }, SHIPPED_MANIFEST());
+  const { stateD, dataD } = w;
   const dst = path.join(dataD, 'lap.jsonl');
-  fs.mkdirSync(dataD, { recursive: true });
   fs.writeFileSync(dst, local);
   const r = run({ ...w, state: stateD, data: dataD }, ['--pull', '--install'],
     { CONSONANCE_MACHINE: 'TESTD', ...(env || {}) });
@@ -1643,18 +1685,10 @@ test('L091 an unreadable previous file is not silently erased: the record says t
 function gateWorld(stateLap, localLap) {
   const files = { 'board.jsonl': 'row\n' };
   if (stateLap !== null) files['lap.jsonl'] = stateLap;
-  const w = world(files, FF_MANIFEST);
-  const p = run(w, ['--push', '--no-remote']);
-  assert.strictEqual(p.code, 0, both(p));
-  execFileSync('git', ['-C', w.state, 'push', '-q', '-u', 'origin', 'main']);
-  const stateD = path.join(w.dir, 'stateD');
-  execFileSync('git', ['clone', '-q', w.bare, stateD]);
-  for (const [k, v] of [['user.email', 't@t'], ['user.name', 't']]) execFileSync('git', ['-C', stateD, 'config', k, v]);
-  const dataD = path.join(w.dir, 'dataD');
-  fs.mkdirSync(dataD, { recursive: true });
+  const W = publishedWorld(files, FF_MANIFEST);
+  const { stateD, dataD } = W;
   fs.writeFileSync(path.join(dataD, 'board.jsonl'), 'row\n');
   if (localLap !== null) fs.writeFileSync(path.join(dataD, 'lap.jsonl'), localLap);
-  const W = { ...w, stateD, dataD };
   const stateCopy = () => { try { return fs.readFileSync(path.join(stateD, 'data', 'lap.jsonl'), 'utf8'); } catch (_) { return null; } };
   const receipt = () => JSON.parse(fs.readFileSync(path.join(dataD, M.RECEIPT_NAME), 'utf8'));
   return { W, stateCopy, receipt, commits: () => log(stateD).split('\n').filter(Boolean).length };
@@ -1797,6 +1831,36 @@ test('D183: the shipped manifest rules stick-leave.result.json STAYS — local b
   assert.strictEqual(rule && rule.class, 'STAYS');
 });
 
-console.log('');
-console.log(`state-sync.test.js: ${pass} passed, ${fail} failed`);
-process.exit(fail ? 1 : 0);
+/** Every registered row runs exactly once and is printed in file order. A row that no thread answered for is a FAIL, never a gap. */
+async function runTests() {
+  if (pool) {
+    const next = new Int32Array(pool);
+    for (let i = Atomics.add(next, 0, 1); i < tests.length; i = Atomics.add(next, 0, 1)) {
+      if (!tests[i].alone) parentPort.postMessage({ i, why: verdictOf(tests[i]) });
+    }
+    return;
+  }
+  const results = new Array(tests.length);
+  let printed = 0;
+  const settle = (i, why) => {
+    results[i] = { why };
+    for (; printed < tests.length && results[printed]; printed++) {
+      const r = results[printed].why;
+      if (r === null) { console.log(`  ok   ${tests[printed].name}`); pass++; }
+      else { console.log(`  FAIL ${tests[printed].name}\n       ${r}`); fail++; }
+    }
+  };
+  tests.forEach((t, i) => { if (t.alone) settle(i, verdictOf(t)); });
+  const testPool = new SharedArrayBuffer(4), died = [];
+  await Promise.all(Array.from({ length: LANES }, () => new Promise((done) => {
+    const w = new Worker(__filename, { workerData: { testPool, templates: TEMPLATES } });
+    w.on('message', (m) => settle(m.i, m.why));
+    w.on('error', (e) => died.push(String((e && e.stack) || e)));
+    w.on('exit', done);
+  })));
+  tests.forEach((t, i) => { if (!results[i]) settle(i, `no worker thread finished this row${died.length ? ': ' + died.join(' | ') : ''}`); });
+  console.log('');
+  console.log(`state-sync.test.js: ${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+}
+runTests();

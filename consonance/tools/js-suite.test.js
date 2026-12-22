@@ -621,5 +621,98 @@ test('--files-from with an empty list is refused, not reported green', () => {
   assert.match(r.err, /ZERO test files/i);
 });
 
+// ── side by side ───────────────────────────────────────────────────────────────────────────────
+// Judged by what the files themselves can see, never by a clock: MEET is green only if the other file is running at the same moment, and ALONE
+// is green only if no other ALONE file is.
+const MARKER = '// JS-SUITE:';   // built by concatenation below, as MARK is, so this file declares nothing
+const WAIT = 'const wait=(ms)=>Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,ms);';
+const MEET = (me, other) => `const fs=require("fs"),path=require("path");${WAIT}fs.writeFileSync(path.join(__dirname,"${me}.here"),"");`
+  + `let met=false;for(let i=0;i<500&&!met;i++){met=fs.existsSync(path.join(__dirname,"${other}.here"));if(!met)wait(20)}`
+  + 'console.log(met?"1 passed, 0 failed":"0 passed, 1 failed");process.exit(met?0:1);';
+const ALONE = `const fs=require("fs"),path=require("path");${WAIT}const l=path.join(__dirname,"busy");let ok=true;`
+  + 'try{fs.closeSync(fs.openSync(l,"wx"))}catch(e){ok=false}if(ok){wait(400);fs.unlinkSync(l)}'
+  + 'console.log(ok?"1 passed, 0 failed":"0 passed, 1 failed");process.exit(ok?0:1);';
+const NOTE = (me) => `require("fs").appendFileSync(require("path").join(__dirname,"order.txt"),"${me} ");${GREEN}`;
+
+test('files that share nothing run side by side', () => {
+  const r = run(tree({ 'a.test.js': MEET('a', 'b'), 'b.test.js': MEET('b', 'a') }), ['--jobs', '2']);
+  assert.match(r.out, /2 green/, r.out + r.err);
+});
+
+test('files that SHARE a name never run side by side', () => {
+  const m = MARKER + ' SHARES the-lock\n';
+  const r = run(tree({ 'a.test.js': m + ALONE, 'b.test.js': m + ALONE, 'c.test.js': m + ALONE }), ['--jobs', '3']);
+  assert.match(r.out, /3 green/, r.out + r.err);
+});
+
+test('one name in common is enough to keep two files apart', () => {
+  const r = run(tree({ 'a.test.js': MARKER + ' SHARES port the-lock\n' + ALONE, 'b.test.js': MARKER + ' SHARES the-lock, repo\n' + ALONE }), ['--jobs', '2']);
+  assert.match(r.out, /2 green/, r.out + r.err);
+});
+
+test('a file can keep apart from another by naming its path, and the other declares nothing', () => {
+  const r = run(tree({ 'a.test.js': MARKER + ' SHARES sub/b.test.js\n' + ALONE, 'sub/b.test.js': ALONE.replace('__dirname,"busy"', '__dirname,"..","busy"') }), ['--jobs', '2']);
+  assert.match(r.out, /2 green/, r.out + r.err);
+});
+
+test('a file held back by a shared name does not hold back the files after it', () => {
+  const m = MARKER + ' SHARES the-lock\n';
+  const r = run(tree({ 'a.test.js': m + MEET('a', 'c'), 'b.test.js': m + GREEN, 'c.test.js': MEET('c', 'a') }), ['--jobs', '2']);
+  assert.match(r.out, /3 green/, r.out + r.err);
+});
+
+test('a LONG file starts first, and the rest keep their order', () => {
+  const root = tree({ 'a.test.js': NOTE('a'), 'b.test.js': NOTE('b'), 'z.test.js': MARKER + ' LONG\n' + NOTE('z') });
+  run(root, ['--jobs', '1']);
+  assert.strictEqual(fs.readFileSync(path.join(root, 'order.txt'), 'utf8').trim(), 'z a b');
+});
+
+test('the lines come out in file order, whatever order the files finish in', () => {
+  const slow = WAIT + 'wait(600);' + GREEN;
+  const r = run(tree({ 'a.test.js': slow, 'b.test.js': FAILING, 'c.test.js': CRASHING, 'd.test.js': GREEN }), ['--jobs', '4']);
+  assert.deepStrictEqual(r.out.match(/\w\.test\.js(?=\s|$)/gm).slice(0, 4), ['a.test.js', 'b.test.js', 'c.test.js', 'd.test.js'], r.out);
+});
+
+test('a file past its time limit is CRASHED and the files beside it keep their verdict', () => {
+  // a would be green after 8 s, so only the limit can make it CRASHED.
+  const root = tree({ 'a.test.js': `setTimeout(()=>{${GREEN}},8000);`, 'b.test.js': GREEN, 'c.test.js': FAILING });
+  const was = process.env.JS_SUITE_TIMEOUT_MS;
+  process.env.JS_SUITE_TIMEOUT_MS = '2000';
+  let r;
+  try { r = run(root, ['--jobs', '3']); } finally { if (was === undefined) delete process.env.JS_SUITE_TIMEOUT_MS; else process.env.JS_SUITE_TIMEOUT_MS = was; }
+  assert.match(r.out, /1 green · 1 failed · 1 crashed/, r.out + r.err);
+});
+
+test('a file that cannot be started is CRASHED, and the files beside it keep their verdict', () => {
+  // Some start failures are thrown by spawn itself and not reported as an event; this makes b's one of them.
+  const pre = path.join(require('./scratch.js').mkdtemp('jssuite-pre-'), 'pre.js');
+  fs.writeFileSync(pre, 'const cp=require("child_process"),s=cp.spawn;cp.spawn=function(c,a,o){if(/b\\.test\\.js$/.test(String(a&&a[0])))throw new Error("spawn UNKNOWN");return s.call(this,c,a,o)};');
+  const was = process.env.NODE_OPTIONS;
+  process.env.NODE_OPTIONS = `--require "${pre.replace(/\\/g, '/')}"`;
+  let r;
+  try { r = run(tree({ 'a.test.js': GREEN, 'b.test.js': GREEN, 'c.test.js': FAILING })); } finally { if (was === undefined) delete process.env.NODE_OPTIONS; else process.env.NODE_OPTIONS = was; }
+  assert.strictEqual(r.code, 1, r.out + r.err);
+  assert.match(r.out, /1 green · 1 failed · 1 crashed/, r.out + r.err);
+  assert.match(r.out, /spawn UNKNOWN/, 'the reason must reach the reader');
+});
+
+test('--jobs that is not a whole number from 1 is refused', () => {
+  for (const bad of ['0', 'x', '']) {
+    const r = run(tree({ 'a.test.js': GREEN }), ['--jobs', bad]);
+    assert.strictEqual(r.code, 2, `--jobs "${bad}": ${r.out}${r.err}`);
+  }
+});
+
+test('--times with no file to write is refused', () => {
+  assert.strictEqual(run(tree({ 'a.test.js': GREEN }), ['--times']).code, 2);
+});
+
+test('--times writes every file with its seconds', () => {
+  const out = path.join(require('./scratch.js').mkdtemp('jssuite-times-'), 't.tsv');
+  run(tree({ 'a.test.js': GREEN, 'b.test.js': FAILING }), ['--times', out]);
+  const rows = fs.readFileSync(out, 'utf8').trim().split('\n');
+  assert.ok(rows.length === 2 && rows.every((l) => /^\d+\.\d\t[ab]\.test\.js$/.test(l)), rows.join('\n'));
+});
+
 console.log(`\njs-suite-self: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

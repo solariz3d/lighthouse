@@ -96,7 +96,7 @@ test('a missing ~/.claude/projects exits 2 with a message, not an uncaught ENOEN
   fs.rmSync(home, { recursive: true, force: true });
 });
 
-test('a real transcript produces a non-zero denominator', () => {
+test('a real transcript produces a non-zero denominator', (t) => {
   // The end-to-end version of the same worry. If this ever reports 0 claims over a live
   // session, the tool has gone silent and the silence reads as a perfect score.
   const { scan: s, } = require('./sourced.js');
@@ -108,6 +108,12 @@ test('a real transcript produces a non-zero denominator', () => {
     if (fs.existsSync(f)) { found = f; break; }
   }
   if (!found) return;                       // other machine
+  // A session that has just begun can honestly hold none yet, so a short one says nothing. Its length is counted here from the file, not by the
+  // tool: a scanner that went silent must not be able to skip its own check.
+  const fd = fs.openSync(found, 'r'), head = Buffer.alloc(Math.min(fs.fstatSync(fd).size, 64 * 1024 * 1024));
+  try { fs.readSync(fd, head, 0, head.length, 0); } finally { fs.closeSync(fd); }
+  const said = head.toString('utf8').split('\n').filter((l) => l.includes('"type":"assistant"') && l.includes('"type":"text"')).length;
+  if (said < 200) return t.skip(`the live session is short (${said} messages of text; this row needs 200)`);
   const r = s(found);
   assert.ok(r.total > 0, 'zero value-claims over a live session means the scanner died silently');
 });

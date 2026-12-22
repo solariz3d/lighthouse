@@ -10,11 +10,12 @@
  * Run: node --test dev/shell/install-holds.test.js
  */
 'use strict';
-const test = require('node:test');
+const { test, describe } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
+const os = require('node:os');
+const { spawn } = require('node:child_process');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const tmp = require('../../consonance/tools/scratch.js').mkdtemp('installholds-');
@@ -37,11 +38,17 @@ function mkHome() {
   return home;
 }
 function run(repo, home, args, machine, now) {
-  const r = spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', repo.script, ...(args || [])], {
-    encoding: 'utf8', windowsHide: true, timeout: 180000,
-    env: { ...process.env, USERPROFILE: home, CONSONANCE_MACHINE: machine, ...(now ? { CONSONANCE_INSTALL_NOW: now } : {}) },
+  return new Promise((resolve, reject) => {
+    const c = spawn('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', repo.script, ...(args || [])], {
+      stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, timeout: 180000,
+      env: { ...process.env, USERPROFILE: home, CONSONANCE_MACHINE: machine, ...(now ? { CONSONANCE_INSTALL_NOW: now } : {}) },
+    });
+    let out = '', err = '';
+    c.stdout.setEncoding('utf8').on('data', (d) => { out += d; });
+    c.stderr.setEncoding('utf8').on('data', (d) => { err += d; });
+    c.on('error', reject);
+    c.on('close', (code, signal) => (code === null ? reject(new Error(`install.ps1 did not finish (${signal})\n` + out + err)) : resolve({ code, out: out + err })));
   });
-  return { code: r.status, out: (r.stdout || '') + (r.stderr || '') };
 }
 const commands = (home) => { const h = JSON.parse(fs.readFileSync(path.join(home, '.claude', 'settings.json'), 'utf8')).hooks || {}; const out = []; for (const ev of Object.keys(h)) for (const g of [].concat(h[ev] || [])) for (const k of [].concat(g.hooks || [])) if (k.command) out.push(`${ev} ${k.command}`); return out; };
 const registered = (home, leaf) => commands(home).some((c) => new RegExp(`[\\\\/]${leaf.replace(/\./g, '\\.')}"?$`, 'i').test(c));
@@ -55,9 +62,11 @@ const K3_ROW = "Hold = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:252 - K3
 const DATED = (body) => { if (body.split(K3_ROW).length !== 3) throw new Error('fixture anchor: the two K3 rows not found'); return body.split(K3_ROW).join(K3_ROW.replace(" }", "; HoldUntil = '2026-11-27' }")); };
 const skip = process.platform !== 'win32' && 'install.ps1 is Windows PowerShell';
 
-test('I7 (RED FIRST) a BARE run on D neither copies nor registers the two held hooks, and says HELD with the ruling and the date', { skip }, () => {
+// The rows spend their time waiting for PowerShell, so several run at once: each has its own repo and its own home. Within a row the runs stay in order.
+describe('install.ps1 holds', { concurrency: Math.max(1, Math.min(6, os.availableParallelism())) }, () => {
+test('I7 (RED FIRST) a BARE run on D neither copies nor registers the two held hooks, and says HELD with the ruling and the date', { skip }, async () => {
   const repo = mkRepo(DATED), home = mkHome();   // AMENDED (D681): the dated copy, see DATED
-  const r = run(repo, home, [], 'D', '2026-11-13T12:00:00');
+  const r = await run(repo, home, [], 'D', '2026-11-13T12:00:00');
   for (const leaf of HELD) {
     assert.ok(!installed(home, leaf), `${leaf} was copied on machine D\n${r.out.slice(-1500)}`);
     assert.ok(!registered(home, leaf), `${leaf} was registered on D: ${JSON.stringify(commands(home))}`);
@@ -67,17 +76,17 @@ test('I7 (RED FIRST) a BARE run on D neither copies nor registers the two held h
   assert.ok(installed(home, path.join('hooks', 'session-start.js')), 'everything else installs as before');
 });
 
-test('I7 the same bare run on L copies and registers them: the hold names D only', { skip }, () => {
+test('I7 the same bare run on L copies and registers them: the hold names D only', { skip }, async () => {
   const repo = mkRepo(), home = mkHome();
-  const r = run(repo, home, [], 'L', '2026-11-13T12:00:00');
+  const r = await run(repo, home, [], 'L', '2026-11-13T12:00:00');
   assert.ok(installed(home, 'dispatch-gate.js'), r.out.slice(-800));
   assert.ok(registered(home, 'dispatch-gate.js'));
   assert.ok(registered(home, 'carrier-drift-watch.js'));
 });
 
-test('I7 -Check on D prints HELD in place of ABSENT and of DECLARED NOT REGISTERED', { skip }, () => {
+test('I7 -Check on D prints HELD in place of ABSENT and of DECLARED NOT REGISTERED', { skip }, async () => {
   const repo = mkRepo(DATED), home = mkHome();   // AMENDED (D681): the dated copy, see DATED
-  const r = run(repo, home, ['-Check'], 'D', '2026-11-13T12:00:00');
+  const r = await run(repo, home, ['-Check'], 'D', '2026-11-13T12:00:00');
   for (const leaf of HELD) {
     const e = leaf.replace(/\./g, '\\.');
     assert.match(r.out, new RegExp(`HELD\\s+${e}: .*until 2026-11-27`), leaf);
@@ -88,21 +97,21 @@ test('I7 -Check on D prints HELD in place of ABSENT and of DECLARED NOT REGISTER
   }
 });
 
-test('I7 an EXPIRED hold: -Check prints HOLD EXPIRED (the line, not the exit code), and a bare run still writes nothing for it', { skip }, () => {
+test('I7 an EXPIRED hold: -Check prints HOLD EXPIRED (the line, not the exit code), and a bare run still writes nothing for it', { skip }, async () => {
   const repo = mkRepo(DATED), home = mkHome();   // AMENDED (D681): the dated copy, see DATED
-  const c = run(repo, home, ['-Check'], 'D', '2026-11-28T09:00:00');
+  const c = await run(repo, home, ['-Check'], 'D', '2026-11-28T09:00:00');
   for (const leaf of HELD) assert.match(c.out, new RegExp(`HOLD EXPIRED\\s+${leaf.replace(/\./g, '\\.')}`), leaf);
-  const r = run(repo, home, [], 'D', '2026-11-28T09:00:00');
+  const r = await run(repo, home, [], 'D', '2026-11-28T09:00:00');
   for (const leaf of HELD) { assert.ok(!installed(home, leaf), `${leaf} copied after expiry`); assert.ok(!registered(home, leaf), `${leaf} registered after expiry`); }
   assert.match(r.out, /HOLD EXPIRED\s+dispatch-gate\.js/);
 });
 
 // D681 (pane P, landing pane, 2026-11-29): K3 RE-RULED at its expiry: "off D for good, no date" (loop/plan_room_stretch_2026-11-13.md:252,
 // the librarian, d8a9c71c). The installer's own data now carries no HoldUntil and points at :252. This row reads the REAL data, unmutated.
-test('K3 (RED FIRST) the real data on D: both hooks HELD on the :252 ruling with no date, and never HOLD EXPIRED, years on', { skip }, () => {
+test('K3 (RED FIRST) the real data on D: both hooks HELD on the :252 ruling with no date, and never HOLD EXPIRED, years on', { skip }, async () => {
   const repo = mkRepo(), home = mkHome();
   for (const now of ['2026-11-29T12:00:00', '2031-01-01T12:00:00']) {
-    const c = run(repo, home, ['-Check'], 'D', now);
+    const c = await run(repo, home, ['-Check'], 'D', now);
     for (const leaf of HELD) {
       const e = leaf.replace(/\./g, '\\.');
       assert.match(c.out, new RegExp(`HELD\\s+${e}: exo_memory/loop/plan_room_stretch_2026-11-13\\.md:252 `), `${leaf} on ${now}\n${c.out.slice(-1200)}`);
@@ -110,24 +119,24 @@ test('K3 (RED FIRST) the real data on D: both hooks HELD on the :252 ruling with
       assert.doesNotMatch(c.out, new RegExp(`HOLD EXPIRED\\s+${e}`), `${leaf} never expires (${now})`);
     }
   }
-  const r = run(repo, home, [], 'D', '2031-01-01T12:00:00');
+  const r = await run(repo, home, [], 'D', '2031-01-01T12:00:00');
   for (const leaf of HELD) { assert.ok(!installed(home, leaf), `${leaf} copied`); assert.ok(!registered(home, leaf), `${leaf} registered`); }
 });
 
 // D745 (pane B found it, pane P wrote the row in D752): a dated hold's ruling is a STRING, and a non-empty string is truthy, so the two-way
 // conflict branch took every string Hold, on machines its HoldOn leaves out as well. With a differing installed copy on L, -Check said HOLD and a
 // bare run never installed. The row above ("the same bare run on L") cannot see it: an absent copy is taken by the ABSENT branch first.
-test('D745 (RED FIRST) a string Hold whose HoldOn leaves this machine out is no conflict: on L a differing copy reads DRIFT, never HOLD, and a bare run updates it', { skip }, () => {
+test('D745 (RED FIRST) a string Hold whose HoldOn leaves this machine out is no conflict: on L a differing copy reads DRIFT, never HOLD, and a bare run updates it', { skip }, async () => {
   const repo = mkRepo(), home = mkHome(), OLD = '// an older installed copy\n';
   for (const leaf of HELD) { fs.mkdirSync(path.join(home, '.claude', 'shell'), { recursive: true }); fs.writeFileSync(path.join(home, '.claude', 'shell', leaf), OLD); }
-  const c = run(repo, home, ['-Check'], 'L', '2026-12-20T12:00:00');
+  const c = await run(repo, home, ['-Check'], 'L', '2026-12-20T12:00:00');
   for (const leaf of HELD) {
     const e = leaf.replace(/\./g, '\\.');
     assert.match(c.out, new RegExp(`DRIFT\\s+${e}`), `${leaf} on L\n${c.out.slice(-1500)}`);
     assert.doesNotMatch(c.out, new RegExp(`HOLD\\s+${e}`), `${leaf} is no two-way conflict on L`);
     assert.strictEqual(fs.readFileSync(path.join(home, '.claude', 'shell', leaf), 'utf8'), OLD, `-Check wrote ${leaf}`);
   }
-  run(repo, home, [], 'L', '2026-12-20T12:00:00');
+  await run(repo, home, [], 'L', '2026-12-20T12:00:00');
   for (const leaf of HELD) {
     assert.strictEqual(fs.readFileSync(path.join(home, '.claude', 'shell', leaf), 'utf8'),
       fs.readFileSync(path.join(repo.root, 'consonance', 'hooks', leaf), 'utf8'), `a bare run on L updates ${leaf}`);
@@ -163,22 +172,23 @@ const ONE_DATED = (body) => swapOnce(DATED(body), "To = 'carrier-drift-watch.js'
   "To = 'carrier-drift-watch.js' }");
 const PLUS_CONFLICT = (body) => swapOnce(ONE_DATED(body), "To = 'hooks\\session-end.js' }", "To = 'hooks\\session-end.js'; Hold = $true }");
 
-test('SUMMARY (RED FIRST) one dated hold and no conflict: the summary names the dated hold with its date, and says nothing of a conflict or of dropping Hold', { skip }, () => {
+test('SUMMARY (RED FIRST) one dated hold and no conflict: the summary names the dated hold with its date, and says nothing of a conflict or of dropping Hold', { skip }, async () => {
   const repo = mkRepo(ONE_DATED), home = mkHome();
-  const r = run(repo, home, ['-Check'], 'D', '2026-11-13T12:00:00');
+  const r = await run(repo, home, ['-Check'], 'D', '2026-11-13T12:00:00');
   assert.match(r.out, /1 file\(s\) HELD BY A DATED HOLD/, r.out.slice(-1200));
   assert.match(r.out, /dispatch-gate\.js until 2026-11-27/);
   assert.doesNotMatch(r.out, /two-way conflict this script refuses/);
   assert.doesNotMatch(r.out, /Resolve by hand/);
 });
 
-test('SUMMARY one of each: two lines, each with its own count', { skip }, () => {
+test('SUMMARY one of each: two lines, each with its own count', { skip }, async () => {
   const repo = mkRepo(PLUS_CONFLICT), home = mkHome();
   const dst = path.join(home, '.claude', 'shell', 'hooks', 'session-end.js');   // an installed copy that differs: the two-way conflict
   fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.writeFileSync(dst, '// a copy changed on this machine\n');
-  const r = run(repo, home, ['-Check'], 'D', '2026-11-13T12:00:00');
+  const r = await run(repo, home, ['-Check'], 'D', '2026-11-13T12:00:00');
   assert.match(r.out, /HOLD\s+hooks\\session-end\.js\s+two-way conflict/, 'the conflict row itself');
   assert.match(r.out, /1 file\(s\) HELD - a real two-way conflict this script refuses to decide\./);
   assert.match(r.out, /Resolve by hand, then drop Hold from the manifest entry\./);
   assert.match(r.out, /1 file\(s\) HELD BY A DATED HOLD/);
+});
 });

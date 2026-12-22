@@ -5,15 +5,37 @@
 // function definitions it needs — the real Update-FromOrigin and its park helpers — then stubs Notify (to a log file)
 // and Resolve-ConsonanceHolder (nothing running), and drives the real function against a scripted origin + clone.
 'use strict';
-const test = require('node:test');
+const { describe, test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { execFileSync, spawnSync } = require('child_process');
+const { execFile } = require('child_process');
 
 const LAUNCH = path.join(__dirname, 'launch.ps1');
-const git = (cwd, ...a) => execFileSync('git', ['-C', cwd, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+// Runs a program without blocking this process, so other tests go on meanwhile. Never rejects: like spawnSync it hands back the
+// exit code (null when killed at the timeout) and what was printed. windowsHide: no console may open.
+const run = (file, args, opts = {}) => new Promise((resolve) => {
+  const c = execFile(file, args, { encoding: 'utf8', windowsHide: true, ...opts }, (error, stdout, stderr) => resolve({ status: c.exitCode, error, stdout, stderr }));
+  c.stdin?.end();
+});
+/** git in `cwd`, or bare when cwd is null: its trimmed stdout; a failure throws, with git's stderr. */
+const git = async (cwd, ...a) => {
+  const r = await run('git', cwd ? ['-C', cwd, ...a] : a);
+  if (r.error) throw r.error;
+  return r.stdout.trim();
+};
+
+// WHICH TESTS MAY OVERLAP. Every world has its own temp folder, origin, clones, logs and (where it needs one) port, so any
+// two can run together. Most of this file's time is real waiting that the tests assert, so the waits overlap instead of
+// being shortened. The three groups are scheduled at the end of the file:
+//   slow     waits out the 20 s ceiling; runs beside everything else
+//   quick    a git world and one PowerShell; a few at a time
+//   bounded  asserts an upper bound of a few seconds, so it runs one at a time after every quick test has finished
+const groups = { slow: [], quick: [], bounded: [] };
+const slow = (name, fn) => groups.slow.push([name, fn]);
+const quick = (name, fn) => groups.quick.push([name, fn]);
+const bounded = (name, fn) => groups.bounded.push([name, fn]);
 
 const HARNESS = `
 param($launch, $repo, $notifyLog, $receiptDir)
@@ -31,28 +53,28 @@ if ((Get-Command Update-FromOrigin).Parameters.ContainsKey('ReceiptDir')) { $opt
 Update-FromOrigin $repo @opts
 `;
 
-function world() {
+async function world() {
   const root = require('./tools/scratch.js').mkdtemp('launch-park-');
   const origin = path.join(root, 'origin.git'), l = path.join(root, 'L'), d = path.join(root, 'D');
-  execFileSync('git', ['init', '--bare', '-q', '-b', 'main', origin]);
-  execFileSync('git', ['-c', 'core.autocrlf=false', 'clone', '-q', origin, d], { stdio: 'ignore' });
-  for (const [k, v] of [['user.email', 't@t'], ['user.name', 't'], ['core.autocrlf', 'false']]) git(d, 'config', k, v);
+  await git(null, 'init', '--bare', '-q', '-b', 'main', origin);
+  await git(null, '-c', 'core.autocrlf=false', 'clone', '-q', origin, d);
+  for (const [k, v] of [['user.email', 't@t'], ['user.name', 't'], ['core.autocrlf', 'false']]) await git(d, 'config', k, v);
   fs.writeFileSync(path.join(d, 'shared.txt'), 'base\n');
   fs.writeFileSync(path.join(d, 'mine.txt'), 'base\n');
-  git(d, 'add', '-A'); git(d, 'commit', '-q', '-m', 'base'); git(d, 'push', '-q', 'origin', 'main');
-  execFileSync('git', ['-c', 'core.autocrlf=false', 'clone', '-q', origin, l], { stdio: 'ignore' });
-  for (const [k, v] of [['user.email', 't@t'], ['user.name', 't'], ['core.autocrlf', 'false']]) git(l, 'config', k, v);
+  await git(d, 'add', '-A'); await git(d, 'commit', '-q', '-m', 'base'); await git(d, 'push', '-q', 'origin', 'main');
+  await git(null, '-c', 'core.autocrlf=false', 'clone', '-q', origin, l);
+  for (const [k, v] of [['user.email', 't@t'], ['user.name', 't'], ['core.autocrlf', 'false']]) await git(l, 'config', k, v);
   const harness = path.join(root, 'harness.ps1');
   fs.writeFileSync(harness, HARNESS);
   const notifyLog = path.join(root, 'notify.log');
   const receiptDir = path.join(root, 'receipt');
   fs.mkdirSync(receiptDir);
   /** D commits and pushes: origin moves ahead of L. */
-  const upstream = (file, body) => { fs.writeFileSync(path.join(d, file), body); git(d, 'add', '--', file); git(d, 'commit', '-q', '-m', `upstream ${file}`); git(d, 'push', '-q', 'origin', 'main'); };
-  const launch = (env = {}) => {
+  const upstream = async (file, body) => { fs.writeFileSync(path.join(d, file), body); await git(d, 'add', '--', file); await git(d, 'commit', '-q', '-m', `upstream ${file}`); await git(d, 'push', '-q', 'origin', 'main'); };
+  const launch = async (env = {}) => {
     const t0 = Date.now();
-    const r = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', harness, LAUNCH, l, notifyLog, receiptDir],
-      { encoding: 'utf8', env: { ...process.env, CONSONANCE_MACHINE: 'TESTL', ...env }, timeout: 180000, windowsHide: true });
+    const r = await run('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', harness, LAUNCH, l, notifyLog, receiptDir],
+      { env: { ...process.env, CONSONANCE_MACHINE: 'TESTL', ...env }, timeout: 180000 });
     return { code: r.status, ms: Date.now() - t0, out: (r.stdout || '') + (r.stderr || ''), notify: fs.existsSync(notifyLog) ? fs.readFileSync(notifyLog, 'utf8') : '' };
   };
   /** The pull's receipt (W5 F1), or null when none was written. */
@@ -60,54 +82,54 @@ function world() {
   const read = (f) => fs.readFileSync(path.join(l, f), 'utf8');
   const head = () => git(l, 'rev-parse', 'HEAD');
   const originHead = () => git(l, 'rev-parse', 'origin/main');
-  const stashes = () => git(l, 'stash', 'list').split('\n').filter(Boolean);
+  const stashes = async () => (await git(l, 'stash', 'list')).split('\n').filter(Boolean);
   const records = () => { const p = path.join(l, '.git', 'consonance-parked.jsonl'); return fs.existsSync(p) ? fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map(JSON.parse) : []; };
   return { root, l, d, upstream, launch, read, head, originHead, stashes, records, receipt };
 }
 
-test('CLEAN tree, origin ahead: fast-forwarded, nothing parked, no record (unchanged behaviour)', () => {
-  const w = world();
-  w.upstream('other.txt', 'new\n');
-  w.launch();
-  assert.strictEqual(w.head(), w.originHead());
-  assert.deepStrictEqual(w.stashes(), []);
+quick('CLEAN tree, origin ahead: fast-forwarded, nothing parked, no record (unchanged behaviour)', async () => {
+  const w = await world();
+  await w.upstream('other.txt', 'new\n');
+  await w.launch();
+  assert.strictEqual(await w.head(), await w.originHead());
+  assert.deepStrictEqual(await w.stashes(), []);
   assert.deepStrictEqual(w.records(), []);
 });
 
-test('DIRTY, no overlap: pulled AND the local change is back, the stash is gone, one record says reapplied', () => {
-  const w = world();
+quick('DIRTY, no overlap: pulled AND the local change is back, the stash is gone, one record says reapplied', async () => {
+  const w = await world();
   fs.writeFileSync(path.join(w.l, 'mine.txt'), 'my in-flight edit\n');
-  w.upstream('shared.txt', 'upstream change\n');
-  const r = w.launch();
-  assert.strictEqual(w.head(), w.originHead(), 'pulled: ' + r.out + r.notify);
+  await w.upstream('shared.txt', 'upstream change\n');
+  const r = await w.launch();
+  assert.strictEqual(await w.head(), await w.originHead(), 'pulled: ' + r.out + r.notify);
   assert.strictEqual(w.read('mine.txt'), 'my in-flight edit\n', 'the local change came back');
   assert.strictEqual(w.read('shared.txt'), 'upstream change\n');
-  assert.deepStrictEqual(w.stashes(), [], 'a reapplied park leaves no stash behind');
+  assert.deepStrictEqual(await w.stashes(), [], 'a reapplied park leaves no stash behind');
   const rec = w.records();
   assert.strictEqual(rec.length, 1);
   assert.strictEqual(rec[0].outcome, 'reapplied');
   assert.deepStrictEqual(rec[0].paths, ['mine.txt']);
 });
 
-test('DIRTY, a STAGED change comes back STAGED (--index)', () => {
-  const w = world();
+quick('DIRTY, a STAGED change comes back STAGED (--index)', async () => {
+  const w = await world();
   fs.writeFileSync(path.join(w.l, 'mine.txt'), 'staged edit\n');
-  git(w.l, 'add', 'mine.txt');
-  w.upstream('shared.txt', 'upstream change\n');
-  w.launch();
-  assert.strictEqual(w.head(), w.originHead());
-  assert.match(git(w.l, 'status', '--porcelain'), /^M  mine\.txt/m, 'still staged');
+  await git(w.l, 'add', 'mine.txt');
+  await w.upstream('shared.txt', 'upstream change\n');
+  await w.launch();
+  assert.strictEqual(await w.head(), await w.originHead());
+  assert.match(await git(w.l, 'status', '--porcelain'), /^M  mine\.txt/m, 'still staged');
 });
 
-test('DIRTY, OVERLAP: pulled, the stash is KEPT and named, the file is the pulled one, no conflict markers', () => {
-  const w = world();
+quick('DIRTY, OVERLAP: pulled, the stash is KEPT and named, the file is the pulled one, no conflict markers', async () => {
+  const w = await world();
   fs.writeFileSync(path.join(w.l, 'shared.txt'), 'my edit to the shared file\n');
-  w.upstream('shared.txt', 'upstream edit to the shared file\n');
-  const r = w.launch();
-  assert.strictEqual(w.head(), w.originHead(), 'pulled: ' + r.out + r.notify);
+  await w.upstream('shared.txt', 'upstream edit to the shared file\n');
+  const r = await w.launch();
+  assert.strictEqual(await w.head(), await w.originHead(), 'pulled: ' + r.out + r.notify);
   assert.strictEqual(w.read('shared.txt'), 'upstream edit to the shared file\n', 'the tree is the pulled commit');
   assert.doesNotMatch(w.read('shared.txt'), /^(<<<<<<<|=======|>>>>>>>)/m);
-  const st = w.stashes();
+  const st = await w.stashes();
   assert.strictEqual(st.length, 1, 'the work is kept, parked');
   assert.match(st[0], /park TESTL \S+ behind=1/, st[0]);
   const rec = w.records();
@@ -115,58 +137,58 @@ test('DIRTY, OVERLAP: pulled, the stash is KEPT and named, the file is the pulle
   assert.deepStrictEqual(rec[0].overlap, ['shared.txt']);
   assert.match(r.notify, new RegExp(rec[0].stash.slice(0, 12)), 'the Notify names the stash');
   assert.match(r.notify, /shared\.txt/, 'and the overlapping path');
-  assert.strictEqual(git(w.l, 'show', `${rec[0].stash}:shared.txt`), 'my edit to the shared file', 'and the parked work is intact in it');
+  assert.strictEqual(await git(w.l, 'show', `${rec[0].stash}:shared.txt`), 'my edit to the shared file', 'and the parked work is intact in it');
 });
 
-test('the STASH FAILS: nothing pulled, the ORIGINAL refusal text, the local change untouched', () => {
-  const w = world();
+quick('the STASH FAILS: nothing pulled, the ORIGINAL refusal text, the local change untouched', async () => {
+  const w = await world();
   fs.writeFileSync(path.join(w.l, 'mine.txt'), 'my in-flight edit\n');
-  w.upstream('shared.txt', 'upstream change\n');
+  await w.upstream('shared.txt', 'upstream change\n');
   fs.writeFileSync(path.join(w.l, '.git', 'index.lock'), '');   // another git process holds the index: stash cannot write
-  const before = w.head();
-  const r = w.launch();
+  const before = await w.head();
+  const r = await w.launch();
   fs.unlinkSync(path.join(w.l, '.git', 'index.lock'));
-  assert.strictEqual(w.head(), before, 'nothing was pulled');
+  assert.strictEqual(await w.head(), before, 'nothing was pulled');
   assert.match(r.notify, /NOT pulling - local work is never merged over/, r.notify);
   assert.strictEqual(w.read('mine.txt'), 'my in-flight edit\n');
-  assert.deepStrictEqual(w.stashes(), []);
+  assert.deepStrictEqual(await w.stashes(), []);
 });
 
-test('an UNTRACKED file the pull would ADD at the same path: refused with the original text BEFORE anything is stashed', () => {
-  const w = world();
+quick('an UNTRACKED file the pull would ADD at the same path: refused with the original text BEFORE anything is stashed', async () => {
+  const w = await world();
   fs.writeFileSync(path.join(w.l, 'mine.txt'), 'my in-flight edit\n');       // dirty, so the park path is taken
   fs.writeFileSync(path.join(w.l, 'new.txt'), 'my untracked file\n');
-  w.upstream('new.txt', 'upstream adds this path\n');
-  const before = w.head();
-  const r = w.launch();
-  assert.strictEqual(w.head(), before, 'no half-pull');
+  await w.upstream('new.txt', 'upstream adds this path\n');
+  const before = await w.head();
+  const r = await w.launch();
+  assert.strictEqual(await w.head(), before, 'no half-pull');
   assert.match(r.notify, /NOT pulling - local work is never merged over/, r.notify);
   assert.match(r.notify, /new\.txt/, 'and it names the colliding path');
-  assert.deepStrictEqual(w.stashes(), [], 'nothing was stashed');
+  assert.deepStrictEqual(await w.stashes(), [], 'nothing was stashed');
   assert.strictEqual(w.read('mine.txt'), 'my in-flight edit\n');
   assert.strictEqual(w.read('new.txt'), 'my untracked file\n');
 });
 
-test('the fast-forward itself FAILS after parking (L has a local commit): the change is put back, nothing pulled', () => {
-  const w = world();
+quick('the fast-forward itself FAILS after parking (L has a local commit): the change is put back, nothing pulled', async () => {
+  const w = await world();
   fs.writeFileSync(path.join(w.l, 'extra.txt'), 'local commit\n');
-  git(w.l, 'add', 'extra.txt'); git(w.l, 'commit', '-q', '-m', 'local only');
+  await git(w.l, 'add', 'extra.txt'); await git(w.l, 'commit', '-q', '-m', 'local only');
   fs.writeFileSync(path.join(w.l, 'mine.txt'), 'my in-flight edit\n');
-  w.upstream('shared.txt', 'upstream change\n');
-  const before = w.head();
-  const r = w.launch();
-  assert.strictEqual(w.head(), before, 'diverged: nothing merged');
+  await w.upstream('shared.txt', 'upstream change\n');
+  const before = await w.head();
+  const r = await w.launch();
+  assert.strictEqual(await w.head(), before, 'diverged: nothing merged');
   assert.strictEqual(w.read('mine.txt'), 'my in-flight edit\n', 'the parked change was put back');
-  assert.deepStrictEqual(w.stashes(), []);
+  assert.deepStrictEqual(await w.stashes(), []);
   assert.match(r.notify, /refused to fast-forward/, r.notify);
 });
 
-test('the record carries what the chair and librarian need: machine, stamp, behind, stash, every parked path', () => {
-  const w = world();
+quick('the record carries what the chair and librarian need: machine, stamp, behind, stash, every parked path', async () => {
+  const w = await world();
   fs.writeFileSync(path.join(w.l, 'shared.txt'), 'x\n');
   fs.writeFileSync(path.join(w.l, 'mine.txt'), 'y\n');
-  w.upstream('shared.txt', 'z\n');
-  w.launch();
+  await w.upstream('shared.txt', 'z\n');
+  await w.launch();
   const [rec] = w.records();
   for (const k of ['at', 'machine', 'behind', 'stash', 'message', 'paths', 'overlap', 'outcome']) assert.ok(k in rec, `record lacks ${k}: ${JSON.stringify(rec)}`);
   assert.strictEqual(rec.machine, 'TESTL');
@@ -180,11 +202,11 @@ test('the record carries what the chair and librarian need: machine, stamp, behi
 const RECEIPT_FIELDS = ['at', 'machine', 'launch_id', 'outcome', 'head_before', 'head_after', 'behind', 'fetch_ms',
   'bytes_received', 'last_progress', 'why'];
 
-test('W5 F1: a clean pull writes a receipt with every field, outcome pulled, and this launch id', () => {
-  const w = world();
-  const before = w.head();
-  w.upstream('other.txt', 'new\n');
-  w.launch({ CONSONANCE_LAUNCH_ID: 'launch-test-1' });
+quick('W5 F1: a clean pull writes a receipt with every field, outcome pulled, and this launch id', async () => {
+  const w = await world();
+  const before = await w.head();
+  await w.upstream('other.txt', 'new\n');
+  await w.launch({ CONSONANCE_LAUNCH_ID: 'launch-test-1' });
   const rc = w.receipt();
   assert.ok(rc, 'no launch-pull.json was written');
   for (const k of RECEIPT_FIELDS) assert.ok(k in rc, `receipt lacks ${k}: ${JSON.stringify(rc)}`);
@@ -193,12 +215,12 @@ test('W5 F1: a clean pull writes a receipt with every field, outcome pulled, and
   assert.strictEqual(rc.machine, 'TESTL');
   assert.strictEqual(rc.behind, 1);
   assert.strictEqual(rc.head_before, before);
-  assert.strictEqual(rc.head_after, w.originHead());
+  assert.strictEqual(rc.head_after, await w.originHead());
 });
 
-test('W5 F1: nothing new on origin writes outcome current, behind 0, the head unchanged', () => {
-  const w = world();
-  w.launch();
+quick('W5 F1: nothing new on origin writes outcome current, behind 0, the head unchanged', async () => {
+  const w = await world();
+  await w.launch();
   const rc = w.receipt();
   assert.ok(rc, 'no launch-pull.json was written');
   assert.strictEqual(rc.outcome, 'current');
@@ -206,10 +228,10 @@ test('W5 F1: nothing new on origin writes outcome current, behind 0, the head un
   assert.strictEqual(rc.head_after, rc.head_before);
 });
 
-test('W5 (i): an origin that does not exist writes outcome fetch-failed with git\'s reason', () => {
-  const w = world();
-  git(w.l, 'remote', 'set-url', 'origin', path.join(w.root, 'no-such-origin.git'));
-  w.launch();
+quick('W5 (i): an origin that does not exist writes outcome fetch-failed with git\'s reason', async () => {
+  const w = await world();
+  await git(w.l, 'remote', 'set-url', 'origin', path.join(w.root, 'no-such-origin.git'));
+  await w.launch();
   const rc = w.receipt();
   assert.ok(rc, 'no launch-pull.json was written');
   assert.strictEqual(rc.outcome, 'fetch-failed', JSON.stringify(rc));
@@ -243,21 +265,21 @@ const timer = setInterval(() => {
 }, tickMs);
 `;
 
-test('W5 (ii): a catch-up still arriving at the 20 s ceiling is waited for and pulled, not cut', () => {
-  const w = world();
+slow('W5 (ii): a catch-up still arriving at the 20 s ceiling is waited for and pulled, not cut', async () => {
+  const w = await world();
   const blob = require('crypto').randomBytes(24 * 1024 * 1024);   // random: compression cannot shrink it
   fs.writeFileSync(path.join(w.d, 'big.bin'), blob);
-  git(w.d, 'add', '--', 'big.bin'); git(w.d, 'commit', '-q', '-m', 'one large file'); git(w.d, 'push', '-q', 'origin', 'main');
+  await git(w.d, 'add', '--', 'big.bin'); await git(w.d, 'commit', '-q', '-m', 'one large file'); await git(w.d, 'push', '-q', 'origin', 'main');
   const hook = path.join(w.root, 'throttle.js');
   fs.writeFileSync(hook, THROTTLE_JS);
   const q = (p) => '\\"' + p.replace(/\\/g, '/') + '\\"';
   const globalCfg = path.join(w.root, 'global.gitconfig');
   fs.writeFileSync(globalCfg, '[uploadpack]\n\tpackObjectsHook = ' + q(process.execPath) + ' ' + q(hook) + '\n');
-  const r = w.launch({ GIT_CONFIG_GLOBAL: globalCfg });
+  const r = await w.launch({ GIT_CONFIG_GLOBAL: globalCfg });
   const rc = w.receipt();
   // Against D's HEAD, the real origin: L's own origin/main does not move when the fetch is cut, so it would agree with
   // L's HEAD on exactly the failure this test is for.
-  assert.strictEqual(w.head(), git(w.d, 'rev-parse', 'HEAD'), 'not pulled: ' + JSON.stringify(rc) + r.notify + r.out);
+  assert.strictEqual(await w.head(), await git(w.d, 'rev-parse', 'HEAD'), 'not pulled: ' + JSON.stringify(rc) + r.notify + r.out);
   assert.ok(rc, 'no launch-pull.json was written');
   assert.strictEqual(rc.outcome, 'pulled', JSON.stringify(rc));
   // The throttle really held the fetch past the old ceiling: without this the test could pass on a fast unthrottled fetch.
@@ -265,9 +287,9 @@ test('W5 (ii): a catch-up still arriving at the 20 s ceiling is waited for and p
   assert.ok(rc.bytes_received > 0, 'no pack bytes were seen arriving: ' + JSON.stringify(rc));
 });
 
-test('W5 (iii): a server that accepts and never answers still ends at the 20 s ceiling, outcome fetch-timeout', async () => {
-  const w = world();
-  // D066's worst case: TCP accepted, TLS never answered. A child process, so it answers nothing while spawnSync blocks.
+slow('W5 (iii): a server that accepts and never answers still ends at the 20 s ceiling, outcome fetch-timeout', async () => {
+  const w = await world();
+  // D066's worst case: TCP accepted, TLS never answered. A child process, so nothing this process is busy with touches it.
   const server = require('child_process').spawn(process.execPath, ['-e',
     "const s = require('net').createServer(() => {}); s.listen(0, '127.0.0.1', () => process.stdout.write(String(s.address().port) + '\\n'));"],
     { stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true });
@@ -277,15 +299,15 @@ test('W5 (iii): a server that accepts and never answers still ends at the 20 s c
       server.stdout.once('data', (b) => { clearTimeout(t); resolve(b.toString().trim()); });
     });
     assert.ok(/^\d+$/.test(port), 'the silent server did not start: ' + port);
-    git(w.l, 'remote', 'set-url', 'origin', `https://127.0.0.1:${port}/never.git`);
-    const before = w.head();
-    const r = w.launch();
+    await git(w.l, 'remote', 'set-url', 'origin', `https://127.0.0.1:${port}/never.git`);
+    const before = await w.head();
+    const r = await w.launch();
     const rc = w.receipt();
     assert.ok(rc, 'no launch-pull.json was written');
     assert.strictEqual(rc.outcome, 'fetch-timeout', JSON.stringify(rc));
     assert.ok(rc.fetch_ms >= 19000 && rc.fetch_ms < 30000, 'ended at ' + rc.fetch_ms + ' ms, not about 20 s');
     assert.ok(r.ms < 45000, 'the launch was held ' + r.ms + ' ms');
-    assert.strictEqual(w.head(), before);
+    assert.strictEqual(await w.head(), before);
   } finally {
     server.kill();
   }
@@ -324,7 +346,7 @@ const grow = setInterval(() => {
 `;
 const SILENT_JS = `setTimeout(() => {}, 60000);`;
 
-function runWait(childBody, opts) {
+async function runWait(childBody, opts) {
   const root = require('./tools/scratch.js').mkdtemp('launch-wait-');
   const dir = path.join(root, 'pack');
   fs.mkdirSync(dir);
@@ -332,15 +354,15 @@ function runWait(childBody, opts) {
   const harness = path.join(root, 'wait.ps1'), child = path.join(root, 'child.js');
   fs.writeFileSync(harness, WAIT_HARNESS);
   fs.writeFileSync(child, childBody);
-  const r = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', harness, LAUNCH, dir, process.execPath, child,
+  const r = await run('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', harness, LAUNCH, dir, process.execPath, child,
     String(opts.ceilingMs), String(opts.silenceMs), String(opts.capMs), (opts.existing || []).join(',')],
-  { encoding: 'utf8', timeout: 90000, windowsHide: true });
+  { timeout: 90000 });
   const line = (r.stdout || '').trim().split(/\r?\n/).pop() || '';
   try { return JSON.parse(line); } catch { throw new Error('the wait harness printed no result: ' + r.stdout + r.stderr); }
 }
 
-test('W5 (iv): once a pack opens, the wait ends about the silence bound after growth stops, far under the cap', () => {
-  const w = runWait(GROW_THEN_STOP_JS, { ceilingMs: 20000, silenceMs: 1000, capMs: 30000 });
+bounded('W5 (iv): once a pack opens, the wait ends about the silence bound after growth stops, far under the cap', async () => {
+  const w = await runWait(GROW_THEN_STOP_JS, { ceilingMs: 20000, silenceMs: 1000, capMs: 30000 });
   assert.strictEqual(w.packSeen, true, JSON.stringify(w));
   assert.strictEqual(w.killed, 'silence', JSON.stringify(w));
   // Growth runs about 2 s, then 1 s of silence, polled each 200 ms; node's start adds under a second or two.
@@ -349,23 +371,32 @@ test('W5 (iv): once a pack opens, the wait ends about the silence bound after gr
   assert.strictEqual(w.alive, false, 'the child was left running');
 });
 
-test('W5 (iv): a tmp_pack_* left by an earlier fetch does not extend the wait (the ceiling still ends it)', () => {
+bounded('W5 (iv): a tmp_pack_* left by an earlier fetch does not extend the wait (the ceiling still ends it)', async () => {
   // D's disk holds tmp_pack_Hl1ze7 from 08:41 today; it must not read as this fetch's pack.
-  const w = runWait(SILENT_JS, { ceilingMs: 1500, silenceMs: 10000, capMs: 30000, existing: ['tmp_pack_Hl1ze7'] });
+  const w = await runWait(SILENT_JS, { ceilingMs: 1500, silenceMs: 10000, capMs: 30000, existing: ['tmp_pack_Hl1ze7'] });
   assert.strictEqual(w.packSeen, false, JSON.stringify(w));
   assert.strictEqual(w.killed, 'ceiling', JSON.stringify(w));
   assert.ok(w.ms < 6000, 'ended at ' + w.ms + ' ms: ' + JSON.stringify(w));
   assert.strictEqual(w.alive, false, 'the child was left running');
 });
 
-test('the pull fetches every origin head, not main alone: a branch pushed to origin has its tracking ref after the launch', () => {
-  const w = world();
-  git(w.d, 'checkout', '-q', '-b', 'side');
+quick('the pull fetches every origin head, not main alone: a branch pushed to origin has its tracking ref after the launch', async () => {
+  const w = await world();
+  await git(w.d, 'checkout', '-q', '-b', 'side');
   fs.writeFileSync(path.join(w.d, 'side.txt'), 'side\n');
-  git(w.d, 'add', '--', 'side.txt'); git(w.d, 'commit', '-q', '-m', 'side'); git(w.d, 'push', '-q', 'origin', 'side');
-  git(w.d, 'checkout', '-q', 'main');
-  w.upstream('other.txt', 'new\n');
-  w.launch();
-  assert.strictEqual(w.head(), w.originHead());
-  assert.strictEqual(git(w.l, 'for-each-ref', '--format=%(objectname)', 'refs/remotes/origin/side'), git(w.d, 'rev-parse', 'side'));
+  await git(w.d, 'add', '--', 'side.txt'); await git(w.d, 'commit', '-q', '-m', 'side'); await git(w.d, 'push', '-q', 'origin', 'side');
+  await git(w.d, 'checkout', '-q', 'main');
+  await w.upstream('other.txt', 'new\n');
+  await w.launch();
+  assert.strictEqual(await w.head(), await w.originHead());
+  assert.strictEqual(await git(w.l, 'for-each-ref', '--format=%(objectname)', 'refs/remotes/origin/side'), await git(w.d, 'rev-parse', 'side'));
+});
+
+const register = (list) => { for (const [name, fn] of list) test(name, fn); };
+describe('launch.ps1 pull', { concurrency: true }, () => {
+  register(groups.slow);
+  describe('beside the slow ones', { concurrency: 1 }, () => {
+    describe('quick', { concurrency: 3 }, () => register(groups.quick));
+    register(groups.bounded);
+  });
 });

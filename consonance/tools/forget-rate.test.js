@@ -118,8 +118,10 @@ function fixture() {
 }
 
 const F = fixture();
-const base = (extra) => run(F.repo, ['--from', F.start].concat(extra || []),
-                            { FORGET_RATE_MAIN_RS: F.rs });
+// Seven tests read different lines of the SAME report: same repo, same window, same authority, and nothing
+// touches the fixture in between. So the tool runs once and they share its output.
+let baseRun = null;
+const base = () => baseRun || (baseRun = run(F.repo, ['--from', F.start], { FORGET_RATE_MAIN_RS: F.rs }));
 
 console.log('forget-rate.test.js');
 
@@ -302,8 +304,31 @@ const ACKNOWLEDGED_SIMILAR = [
    'a lap plan renumbered twice: l379 -> l380 with an edit (R087, "the T-180 night becomes L380"), then l380 -> l381 unchanged (R100)'],
 ];
 
+// The tool sizes every file that ARRIVED with its own `git cat-file -s` process, and over the whole history
+// that is thousands of processes for a line this test does not read. This runs the unedited tool with those
+// sizes taken from one `git ls-tree -l` of HEAD. Any other git call goes through as the tool made it,
+// including the size of a DELETED file: its blob is not in that list, so the bytes checked below are still the
+// tool's own.
+const ALL_TIME = `
+  const cp = require('child_process');
+  const real = cp.execFileSync;
+  let sizes = null;
+  cp.execFileSync = (cmd, args, opts) => {
+    if (cmd !== 'git' || args[0] !== 'cat-file' || args[1] !== '-s') return real(cmd, args, opts);
+    if (!sizes) {
+      sizes = new Map();
+      for (const line of real('git', ['ls-tree', '-r', '-l', 'HEAD', '--', 'exo_memory'], opts).split('\\n')) {
+        const [, type, hash, size] = line.split('\\t')[0].split(/\\s+/);
+        if (type === 'blob') sizes.set(hash, size);
+      }
+    }
+    return sizes.has(args[2]) ? sizes.get(args[2]) : real(cmd, args, opts);
+  };
+  process.exit(require(process.argv[1]).main([]));
+`;
+
 test('exo_memory/ has lost from the reading path ONLY the acknowledged departures (all-time)', () => {
-  const r = spawnSync(process.execPath, [TOOL], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, ['-e', ALL_TIME, TOOL], { encoding: 'utf8' });
   const out = r.stdout || '';
   const departures = (out.split('DEPARTURES')[1] || '');
   const deletedBlock = (departures.split(/DELETED\s+\d+/)[1] || '').split('DEMOTED')[0];
