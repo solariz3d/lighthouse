@@ -95,14 +95,15 @@ function readManifest(repo) {
 const heldOn = (f, machine) => !!f.Hold && typeof f.Hold === 'string' && (!f.HoldOn || [].concat(f.HoldOn).length === 0 || [].concat(f.HoldOn).includes(machine));
 
 // ── settings.json: what runs on this machine ──
+/** The file a hook's command runs: its last quoted path, or the whole command when nothing is quoted. */
+const commandPath = (command) => { const qs = [...String(command).matchAll(/"([^"]*)"/g)]; return qs.length ? qs[qs.length - 1][1] : String(command).trim(); };
 function commands(home) {
   const f = path.join(home, '.claude', 'settings.json');
   let s; try { s = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); } catch (_) { return null; }
   const out = [];
   for (const [event, groups] of Object.entries((s && s.hooks) || {})) for (const g of [].concat(groups || [])) for (const h of [].concat((g && g.hooks) || [])) {
     if (!h || !h.command) continue;
-    const qs = [...String(h.command).matchAll(/"([^"]*)"/g)];
-    out.push({ event, path: qs.length ? qs[qs.length - 1][1] : String(h.command).trim() });
+    out.push({ event, path: commandPath(h.command), matcher: g.matcher || '', entry: h });
   }
   return out;
 }
@@ -285,6 +286,6 @@ function main(argv) {
   return range && rows.some((r) => FAILING.has(r.state)) ? 1 : 0;
 }
 
-module.exports = { classify, summary, scope, tables, blockLines, parseManifest, readManifest, heldOn, commands, blobOf, requiresOf, machineTag, FAILING };
+module.exports = { classify, summary, scope, tables, blockLines, parseManifest, readManifest, heldOn, commandPath, commands, blobOf, requiresOf, machineTag, FAILING };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

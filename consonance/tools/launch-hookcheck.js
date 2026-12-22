@@ -62,6 +62,8 @@ function settle(findings, entries) {
     const why = !e ? null : e.action === 'leave' ? e.why : f.kind === 'DRIFT' && (e.action === 'same' || e.done) ? 'the checkout holds an uncommitted edit; the installed copy is the committed one' : null;
     out.push(why ? { ...f, item: `${f.item}   (${why})` } : f);
   }
+  // neither check reads a matcher, so a registration that is not main's is named here
+  for (const e of entries) if (e.note) out.push({ from: 'registration', kind: 'NOT AS DECLARED', item: `${e.file}   (${e.note})` });
   return out;
 }
 
@@ -71,9 +73,10 @@ function report(findings, errors = [], { installed = [], skipped = null } = {}) 
   const lines = ['The hooks this machine runs are not what the repository declares. ' + (installed.length
     ? `Installed at this launch: ${installed.join(', ')}. What is listed below was left alone.` : 'Nothing was changed; this is a warning only.')];
   if (skipped) lines.push(`Nothing could be installed: ${skipped}.`);
-  const check = findings.filter((f) => f.from === 'check'), landed = findings.filter((f) => f.from === 'landed');
+  const check = findings.filter((f) => f.from === 'check'), landed = findings.filter((f) => f.from === 'landed'), reg = findings.filter((f) => f.from === 'registration');
   if (check.length) { lines.push('', 'install.ps1 -Check:'); for (const f of check) lines.push(`  ${f.kind.padEnd(24)} ${f.item}`); }
   if (landed.length) { lines.push('', 'landed-live.js --all:'); for (const f of landed) lines.push(`  ${f.kind.padEnd(24)} ${f.item}`); }
+  if (reg.length) { lines.push('', 'settings.json:'); for (const f of reg) lines.push(`  ${f.kind.padEnd(24)} ${f.item}`); }
   for (const e of errors) lines.push('', 'Could not run: ' + e);
   lines.push('', 'To see it whole: dev\\shell\\install.ps1 -Check, and node consonance\\tools\\landed-live.js --all --explain');
   return lines.join('\n');
