@@ -16,8 +16,10 @@
 //   map, scope and tests are red when it holds a file that was never added to git, naming it: see never_added.)
 //   scope    for each such BASE: `git diff --name-only BASE..HEAD` in that checkout, every path inside the node's `allow` globs, or its
 //            own hand-back, the hand-back's _evidence folder, or its seat's map line file (exo_memory/map/<pane>.md).
-//   tests    the node's `tests` (repo-relative *.test.js files, checked again here) run as `node --test` in the BASE checkout, through
-//            `heavy-run.js --run --priority belownormal`; ok when it exits 0.
+//   tests    the node's `tests` (repo-relative *.test.js files, checked again here) run as `node --test` in every BASE checkout, through
+//            `heavy-run.js --run --priority belownormal`; ok when each exits 0. A checkout must hold every test, unless a BASE at
+//            another commit (another repository) holds it. A run that never got its turn on a busy machine is asked for again, and
+//            after `BUSY_TRIES` the out starts with `NOT_RUN`: not green, and not a failed test.
 //   verdict  D734 (D733 piece 5, the gate gap): the hand-back's one machine line, `VERDICT: GREEN | HOLD | RED`, upper case at the
 //            line's start with nothing after the word. Ok only on GREEN. Fails closed: HOLD, RED, no line, two lines, or a near miss
 //            (a line that reads as a verdict line in any case or markdown dress, `**VERDICT:** HOLD`, `verdict: green`, indented) is
@@ -88,6 +90,9 @@ pub trait Env {
 }
 
 pub struct RealEnv;
+
+/// How many times the tests gate asks for a turn on a busy machine before it says the tests were not run.
+const BUSY_TRIES: usize = 3;
 
 const TESTS_LIMIT: std::time::Duration = std::time::Duration::from_secs(45 * 60);
 
@@ -172,6 +177,16 @@ fn handback_file(input: &GateInput, env: &mut dyn Env) -> Result<(PathBuf, Strin
         Some(found) => Ok(found),
         None => Err(format!("no readable hand-back at {} in the room's checkout", input.node_handback)),
     }
+}
+
+/// The mark at the start of a tests gate's out when no test was run.
+pub const NOT_RUN: &str = "[not run] ";
+
+/// The tests gate is not green, and no test was run: nothing is known about the work. For graph.rs `finish`, which decides what a
+/// node whose only reds are these is told.
+#[allow(dead_code)]
+pub fn is_not_run(ok: bool, out: &str) -> bool {
+    !ok && out.starts_with(NOT_RUN)
 }
 
 fn sha_of(o: &GitOut) -> Option<String> {
@@ -437,7 +452,7 @@ pub fn tests_form_red(input: &GateInput) -> Option<GateOut> {
 
 fn tests_form_red_with(input: &GateInput, env: &mut dyn Env) -> Option<GateOut> {
     let why = match bases(input, env) {
-        Ok(b) => clean_tree(&b.into_iter().next()?.0, env).err()?,
+        Ok(b) => checkouts(b).iter().find_map(|(c, _)| clean_tree(c, env).err())?,
         Err(why) => why,
     };
     is_form(false, &why).then(|| GateOut { ok: false, name: "tests".to_string(), out: why })
@@ -489,19 +504,74 @@ fn tests(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
             return Err(format!("the test {t} {why}"));
         }
     }
-    let (checkout, _) = bases(input, env)?.into_iter().next().ok_or("no checkout to run the tests in")?;
-    clean_tree(&checkout, env)?;
-    let missing: Vec<&String> = input.tests.iter().filter(|t| !env.is_file(&Path::new(&checkout).join(t))).collect();
-    if !missing.is_empty() {
-        return Err(format!("no such test file in {checkout}: {}", missing.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", ")));
+    let all = checkouts(bases(input, env)?);
+    let mut held: Vec<(&str, Vec<String>)> = Vec::new();
+    for (checkout, base) in &all {
+        clean_tree(checkout, env)?;
+        let (has, lacks): (Vec<&String>, Vec<&String>) = input.tests.iter().partition(|t| env.is_file(&Path::new(checkout).join(t)));
+        let missing: Vec<&str> = lacks
+            .into_iter()
+            .filter(|t| !all.iter().any(|(other, at)| at != base && env.is_file(&Path::new(other).join(t))))
+            .map(|t| t.as_str())
+            .collect();
+        if !missing.is_empty() {
+            return Err(format!("no such test file in {checkout}: {}", missing.join(", ")));
+        }
+        held.push((checkout.as_str(), has.into_iter().cloned().collect()));
     }
     let label = format!("graph {} {} tests (hand_on)", input.lap, input.node_id);
-    let (code, out) = env.node_tests(&checkout, &input.tests, &label)?;
-    let summary: Vec<&str> = out.lines().filter(|l| l.starts_with("# tests") || l.starts_with("# pass") || l.starts_with("# fail")).collect();
-    let fails: Vec<&str> = out.lines().filter(|l| l.starts_with("not ok")).take(10).collect();
-    let line = format!("node --test {} in {checkout}: exit {code}; {}{}", input.tests.join(" "), summary.join(", "),
-        if fails.is_empty() { String::new() } else { format!("; {}", fails.join("; ")) });
-    if code == 0 { Ok(line) } else { Err(line) }
+    let (mut lines, mut not_run) = (Vec::new(), Vec::new());
+    for (checkout, files) in held {
+        if files.is_empty() {
+            lines.push(format!("none of the tests is in {checkout}, so none ran there"));
+            continue;
+        }
+        match run_tests(checkout, &files, &label, env)? {
+            Some((code, out)) => {
+                let summary: Vec<&str> = out.lines().filter(|l| l.starts_with("# tests") || l.starts_with("# pass") || l.starts_with("# fail")).collect();
+                let fails: Vec<&str> = out.lines().filter(|l| l.starts_with("not ok")).take(10).collect();
+                let line = format!("node --test {} in {checkout}: exit {code}; {}{}", files.join(" "), summary.join(", "),
+                    if fails.is_empty() { String::new() } else { format!("; {}", fails.join("; ")) });
+                if code != 0 {
+                    return Err(line);
+                }
+                lines.push(line);
+            }
+            None => not_run.push(checkout),
+        }
+    }
+    if not_run.is_empty() {
+        Ok(lines.join("; "))
+    } else {
+        Err(format!("{NOT_RUN}the machine was busy: heavy-run gave up waiting for a turn {BUSY_TRIES} times, so no test ran in {}. This is not a failed test", not_run.join(", ")))
+    }
+}
+
+/// Each checkout once, in the hand-back's order, with its base commit.
+fn checkouts(bases: Vec<(String, String)>) -> Vec<(String, String)> {
+    let name = |c: &str| c.trim().replace('\\', "/").trim_end_matches('/').to_ascii_lowercase();
+    let mut out: Vec<(String, String)> = Vec::new();
+    for (c, b) in bases {
+        if !out.iter().any(|(o, _)| name(o) == name(&c)) {
+            out.push((c, b));
+        }
+    }
+    out
+}
+
+/// heavy-run.js `hold`: the exit code of a run that gave up waiting for its turn, so the program was never started.
+const HEAVY_RUN_BUSY: i32 = 3;
+
+/// The tests' exit code and output, or None when the machine was too busy to start them, asked `BUSY_TRIES` times. Output from the
+/// test runner means they did start, whatever the code.
+fn run_tests(checkout: &str, files: &[String], label: &str, env: &mut dyn Env) -> Result<Option<(i32, String)>, String> {
+    for _ in 0..BUSY_TRIES {
+        let (code, out) = env.node_tests(checkout, files, label)?;
+        if code != HEAVY_RUN_BUSY || out.contains("TAP version") {
+            return Ok(Some((code, out)));
+        }
+    }
+    Ok(None)
 }
 
 /// The three words the machine line may carry; only the first passes.
@@ -656,6 +726,8 @@ mod graph_gates_tests {
         git: HashMap<String, GitOut>,
         ledger: Option<String>,
         tests: Option<(i32, String)>,
+        /// Answers of one checkout, first to last, before `tests` is asked.
+        tests_at: HashMap<String, Vec<(i32, String)>>,
         ran: Vec<String>,
     }
     fn ok(s: &str) -> GitOut {
@@ -681,6 +753,9 @@ mod graph_gates_tests {
         }
         fn node_tests(&mut self, checkout: &str, files: &[String], label: &str) -> Result<(i32, String), String> {
             self.ran.push(format!("TESTS {checkout} {} [{label}]", files.join(" ")));
+            if let Some(r) = self.tests_at.get_mut(checkout).filter(|v| !v.is_empty()).map(|v| v.remove(0)) {
+                return Ok(r);
+            }
             self.tests.clone().ok_or("no tests result".to_string())
         }
     }
@@ -1027,6 +1102,110 @@ mod graph_gates_tests {
             let r = run_gate_with("tests", &i, &mut f);
             assert!(!r.ok && r.out.contains(why), "{why}: {r:?}");
             assert!(!f.ran.iter().any(|c| c.starts_with("TESTS")), "{why}: tests ran");
+        }
+    }
+
+    const T: &str = "consonance/tools/x.test.js";
+    const PASS: &str = "TAP version 13\n# tests 3\n# pass 3\n# fail 0\n";
+    const FAIL: &str = "TAP version 13\nnot ok 1 - the old code\n# fail 1\n";
+
+    /// A hand-back with two BASE lines, W and W2, both at the graph's base and both clean; W2 holds the test when `held`.
+    fn two(held: bool) -> Fake {
+        let mut f = fake("# hand-back\nBASE: W 912d7bf\nBASE: W2 912d7bf\n");
+        for (k, v) in f.git.clone() {
+            f.git.insert(k.replacen("W|", "W2|", 1), v);
+        }
+        if held {
+            f.files.insert(Path::new("W2").join(T), String::new());
+        }
+        f.tests = Some((0, PASS.into()));
+        f
+    }
+    fn runs(f: &Fake) -> Vec<String> {
+        f.ran.iter().filter_map(|c| c.strip_prefix("TESTS ")).map(|c| c.split(' ').next().unwrap().to_string()).collect()
+    }
+
+    #[test]
+    fn with_two_base_lines_the_tests_run_in_both_checkouts() {
+        let mut f = two(true);
+        let r = run_gate_with("tests", &input(), &mut f);
+        assert!(r.ok && r.out.contains("in W:") && r.out.contains("in W2:"), "{r:?}");
+        assert_eq!(runs(&f), ["W", "W2"]);
+        for bad in ["W", "W2"] {
+            let mut f = two(true);
+            f.tests_at.insert(bad.into(), vec![(1, FAIL.into())]);
+            let r = run_gate_with("tests", &input(), &mut f);
+            assert!(!r.ok && r.out.contains("not ok 1 - the old code") && r.out.contains(&format!("in {bad}:")), "a failure in {bad}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_checkout_named_twice_is_tested_once() {
+        let mut f = fake("BASE: W 912d7bf\nBASE: W 912d7bf\n");
+        f.tests = Some((0, PASS.into()));
+        assert!(run_gate_with("tests", &input(), &mut f).ok);
+        assert_eq!(runs(&f), ["W"]);
+    }
+
+    #[test]
+    fn a_second_checkout_without_the_test_is_red_and_nothing_runs() {
+        let mut f = two(false);
+        let r = run_gate_with("tests", &input(), &mut f);
+        assert!(!r.ok && r.out.contains("no such test file in W2"), "{r:?}");
+        assert!(runs(&f).is_empty());
+    }
+
+    #[test]
+    fn a_dirty_second_checkout_is_red_and_its_unadded_file_goes_back_as_form() {
+        let mut f = two(true);
+        f.git.insert(STATUS.replacen("W|", "W2|", 1), ok(" M consonance/tools/x.js\n"));
+        let r = run_gate_with("tests", &input(), &mut f);
+        assert!(!r.ok && r.out.contains("consonance/tools/x.js") && runs(&f).is_empty(), "{r:?}");
+        let mut f = two(true);
+        f.git.insert(UNTRACKED.replacen("W|", "W2|", 1), ok("consonance/tools/new.js\n"));
+        let r = tests_form_red_with(&input(), &mut f).expect("a file never added in the second checkout");
+        assert!(is_form(r.ok, &r.out) && r.out.contains("new.js"), "{r:?}");
+    }
+
+    #[test]
+    fn a_run_the_busy_machine_never_started_is_not_a_failed_test() {
+        let mut f = fake(WITH_BASE);
+        f.tests = Some((3, String::new()));
+        let r = run_gate_with("tests", &input(), &mut f);
+        assert!(is_not_run(r.ok, &r.out), "heavy-run gave up waiting, and it reads as a failed test: {r:?}");
+        assert!(!is_form(r.ok, &r.out), "nothing in the hand-back can fix it: {r:?}");
+        assert_eq!(runs(&f).len(), BUSY_TRIES, "it asks again before it gives up");
+    }
+
+    #[test]
+    fn a_run_that_gets_its_turn_on_a_later_try_is_read_as_any_other() {
+        let mut f = fake(WITH_BASE);
+        f.tests_at.insert("W".into(), vec![(3, String::new()), (0, PASS.into())]);
+        let r = run_gate_with("tests", &input(), &mut f);
+        assert!(r.ok && r.out.contains("# pass 3"), "{r:?}");
+        let mut f = fake(WITH_BASE);
+        f.tests_at.insert("W".into(), vec![(3, String::new()), (1, FAIL.into())]);
+        let r = run_gate_with("tests", &input(), &mut f);
+        assert!(!r.ok && !is_not_run(r.ok, &r.out) && r.out.contains("not ok 1"), "{r:?}");
+    }
+
+    #[test]
+    fn an_exit_3_from_tests_that_ran_is_a_plain_red() {
+        let mut f = fake(WITH_BASE);
+        f.tests = Some((3, FAIL.into()));
+        let r = run_gate_with("tests", &input(), &mut f);
+        assert!(!r.ok && !is_not_run(r.ok, &r.out), "{r:?}");
+        assert_eq!(runs(&f).len(), 1);
+    }
+
+    #[test]
+    fn a_failed_test_in_one_checkout_is_not_hidden_by_a_run_that_never_started_in_the_other() {
+        for (busy, failed) in [("W", "W2"), ("W2", "W")] {
+            let mut f = two(true);
+            f.tests_at.insert(busy.into(), vec![(3, String::new()); BUSY_TRIES]);
+            f.tests_at.insert(failed.into(), vec![(1, FAIL.into())]);
+            let r = run_gate_with("tests", &input(), &mut f);
+            assert!(!r.ok && !is_not_run(r.ok, &r.out) && r.out.contains("not ok 1"), "{busy} busy: {r:?}");
         }
     }
 
