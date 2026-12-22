@@ -132,9 +132,9 @@ Sub Stamp(msg)
   f.Close
 End Sub
 "@
-# ASCII only and NO BOM: wscript treats a UTF-8 BOM as stray characters and refuses the file. The
-# opposite rule from the .ps1 files, which is exactly why this is generated and not hand-kept.
-[System.IO.File]::WriteAllText($vbs, $vbsBody, [System.Text.UTF8Encoding]::new($false))
+# UTF-16 with its mark: wscript refuses a UTF-8 mark, and reads UTF-8 without one as ANSI, so a path
+# with an accented letter named no file and every run failed.
+[System.IO.File]::WriteAllText($vbs, $vbsBody, [System.Text.Encoding]::Unicode)
 
 # ── The scheduled task ──────────────────────────────────────────────────────
 $action  = New-ScheduledTaskAction -Execute "wscript.exe" -Argument "//B //Nologo `"$vbs`""

@@ -17,6 +17,7 @@
 //! questions like "are these 0.6s resolutions real or is the tension floor still leaking".
 
 #[path = "../cochlea.rs"]
+#[allow(dead_code)] // the app uses the whole file; this probe uses part of it
 mod cochlea;
 
 use cochlea::{replay, Event, Frame, Peak, VOTE_WINDOWS};

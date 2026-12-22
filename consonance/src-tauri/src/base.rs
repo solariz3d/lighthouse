@@ -648,12 +648,6 @@ fn default_room() -> String {
         .unwrap_or_else(|| format!("{}\\SEED.md", default_data()))
 }
 
-/// The system drive root ("C:" on a default install), so the plain-disk fallbacks above do not
-/// hardcode a letter that is wrong on someone else's machine.
-fn sysdrive() -> String {
-    std::env::var("SystemDrive").unwrap_or_else(|_| "C:".to_string())
-}
-
 // Copy the bundled BOOT.md into the user data dir so the default startup brief is present and
 // editable (not locked read-only under Program Files) — and keep it CURRENT, which the first
 // version of this function did not.
@@ -1054,7 +1048,7 @@ const CAPTURE_SEAM: &str = "─── consonance ·";
 // so a removal or a transient un-keep is recoverable — never silently shred history, which is what
 // bit a kept sibling on 2026-07-11. Trivial/empty captures (ephemeral panes, no settled turns) are
 // just dropped. Best-effort: a live open handle blocks the move on Windows; the startup GC retries.
-fn retire_capture(pane: &str) {
+fn set_aside_capture(pane: &str) {
     let txt = capture_text_path(pane);
     let log = capture_path(pane);
     let has_history = fs::metadata(&txt).map(|m| m.len() > 200).unwrap_or(false);
@@ -1071,7 +1065,7 @@ fn retire_capture(pane: &str) {
     }
 }
 fn clear_capture(pane: &str) {
-    retire_capture(pane); // archive real history, drop trivial — removal must be recoverable
+    set_aside_capture(pane); // archive real history, drop trivial — removal must be recoverable
 }
 // A durable persistence-lifecycle trace (data_dir/persist.log), so a future "it came back
 // blank/errored" is diagnosable from the record — not reconstructed from file timestamps, which is
@@ -1079,6 +1073,7 @@ fn clear_capture(pane: &str) {
 /// L374 (4): a TEST never writes the live log. Six tests point the global dirs at the live data dir (`set_dirs(&get_state())`,
 /// under `DirsGuard`); a test running beside one of them that logs (the core fallback test logs main, third_place, librarian)
 /// wrote its rows into the live persist.log, where at 23:24:35Z they read as the fixed seats falling back. Same dir, either spelling.
+#[cfg(test)]
 fn plog_skips(target: &Path, live: &Path) -> bool {
     let norm = |p: &Path| p.to_string_lossy().replace('\\', "/").trim_end_matches('/').to_lowercase();
     norm(target) == norm(live)
@@ -1139,7 +1134,7 @@ fn is_kept_or_fixed(pane: &str, kept: &[KeptPane]) -> bool {
 /// What closing a pane does to its capture: retire it unless the pane is kept or a fixed seat.
 /// Split out of `pty_kill` (a `#[tauri::command]` taking `State`s, which no test can call) so the
 /// decision is tested against the real capture directory rather than against the source text.
-fn retire_capture_unless_kept(pane: &str) {
+fn set_aside_capture_unless_kept(pane: &str) {
     // a list that cannot be read keeps everything: nothing is retired on a guess (`kept_checked`)
     match kept_checked() {
         Ok(kept) if !is_kept_or_fixed(pane, &kept) => clear_capture(pane),
@@ -1168,7 +1163,7 @@ fn gc_captures() {
         Ok(kept) => kept,
         Err(why) => return registry_unusable(&why),
     };
-    let mut retire: std::collections::HashSet<String> = std::collections::HashSet::new();
+    let mut aside: std::collections::HashSet<String> = std::collections::HashSet::new();
     if let Ok(rd) = fs::read_dir(capture_dir()) {
         for e in rd.flatten() {
             let p = e.path();
@@ -1176,14 +1171,14 @@ fn gc_captures() {
             if ext == Some("log") || ext == Some("txt") {
                 if let Some(stem) = p.file_stem().and_then(|s| s.to_str()) {
                     if !is_kept_or_fixed(stem, &kept) {
-                        retire.insert(stem.to_string());
+                        aside.insert(stem.to_string());
                     }
                 }
             }
         }
     }
-    for pane in retire {
-        retire_capture(&pane);
+    for pane in aside {
+        set_aside_capture(&pane);
     }
 }
 
@@ -1362,9 +1357,35 @@ fn seat_role_from(letters: &BTreeMap<String, String>, letter: &str) -> &'static 
     "committee"
 }
 
-/// Read the registry, delegate. Holds no logic of its own — see `seat_role_from`.
+/// Read the registry, delegate — see `seat_role_from`. A pane that belongs to a person is "human" here too, as it is where the
+/// app delivers: its raised hand is a card he answers, never a message that goes in by itself.
 pub fn seat_role_for_letter(letter: &str) -> &'static str {
-    seat_role_from(&read_letters(), letter)
+    let letters = read_letters();
+    match seat_role_from(&letters, letter) {
+        "committee" if letters.iter().any(|(pane, l)| l == letter && is_a_persons_pane(pane)) => "human",
+        role => role,
+    }
+}
+
+/// The panes this run has seen that belong to a person. The kept list says where a pane lives, and a room can be taken off that
+/// list while it is open.
+static PERSONS_PANES: Mutex<BTreeSet<String>> = Mutex::new(BTreeSet::new());
+
+/// Note whose a pane is, by the folder it lives in (`role_for_kept`).
+fn note_whose_pane(pane: &str, cwd: &str) {
+    let mut persons = harvest_guard::recover(PERSONS_PANES.lock());
+    if role_for_kept(cwd, &instances_root()) == "human" {
+        persons.insert(pane.to_string());
+    } else {
+        persons.remove(pane);
+    }
+}
+
+fn is_a_persons_pane(pane: &str) -> bool {
+    if let Some(kept) = read_kept().into_iter().find(|k| k.pane == pane) {
+        note_whose_pane(pane, &kept.cwd);
+    }
+    harvest_guard::recover(PERSONS_PANES.lock()).contains(pane)
 }
 
 /// D423 part 4 (1): the letter the Third Place holds once it is open. The UI names every non-main pane from the backend registry
@@ -1479,6 +1500,7 @@ fn pane_letters() -> Result<BTreeMap<String, String>, String> {
 // mark/unmark a pane kept — written eagerly, so a power-loss before a graceful close is survived.
 #[tauri::command]
 fn set_pane_kept(pane: String, cwd: String, label: String, kept: bool) {
+    note_whose_pane(&pane, &cwd);
     // The list first, and only then what follows from it: a list that cannot be used is not written, and a pane that could not
     // be taken off it keeps its capture.
     let entry = kept.then(|| KeptPane { pane: pane.clone(), cwd: cwd.clone(), label });
@@ -1709,14 +1731,18 @@ fn harvest_once(
             if lr == resp {
                 return false; // same settled turn still on screen — already recorded
             }
-            // same turn, different window: grow the record where it sits
-            let merged = capture::stitch(&lr, &resp);
-            if merged != lr {
-                rewrite_last_record(text_path, &prompt, &lr, &merged);
-                *last = Some((prompt, merged));
-                return true;
+            // The same words sent again are a new turn, with a record of its own. HONEST LIMIT: it is known only while the reply
+            // before it is still on the screen above, and a second reply word for word the same as the first is not recorded.
+            if !capture::follows_reply(&lines, &wrapped, &lr) {
+                // same turn, different window: grow the record where it sits
+                let merged = capture::stitch(&lr, &resp);
+                if merged != lr {
+                    rewrite_last_record(text_path, &prompt, &lr, &merged);
+                    *last = Some((prompt, merged));
+                    return true;
+                }
+                return false;
             }
-            return false;
         }
     }
     // KEPT DELIBERATELY, and it looks like a bug: if the append fails, the original still updates
@@ -1885,14 +1911,14 @@ mod registry_file_tests {
 
     /// A pane that could not be taken off the list is still on it, so its capture is not retired.
     #[test]
-    fn an_unkeep_that_cannot_be_recorded_retires_nothing() {
+    fn an_unkeep_that_cannot_be_recorded_sets_nothing_aside() {
         let (_serial, _root, data) = scratch_dirs("unkeep");
         let pane = "44444444-4444-4444-8444-444444444444";
         fs::write(data.join("panes.json"), "[{").unwrap();
         fs::create_dir_all(capture_dir()).unwrap();
         fs::write(capture_path(pane), "x".repeat(4096)).unwrap();
         set_pane_kept(pane.into(), "C:\\somewhere".into(), "a pane".into(), false);
-        retire_capture_unless_kept(pane);
+        set_aside_capture_unless_kept(pane);
         assert!(capture_path(pane).exists(), "the capture was retired though the list still could not say the pane was let go");
     }
 
@@ -1923,7 +1949,7 @@ mod registry_file_tests {
     }
 
     #[test]
-    fn the_launch_sweep_retires_no_capture_while_the_kept_list_cannot_be_read() {
+    fn the_launch_sweep_sets_no_capture_aside_while_the_kept_list_cannot_be_read() {
         let (_serial, _root, data) = scratch_dirs("sweep");
         let pane = "22222222-2222-4222-8222-222222222222";
         fs::write(data.join("panes.json"), "[{\"pane\": \"22222222-2222-4222-8222-222222222222\", \"cwd\": \"C:\\\\x\", \"la").unwrap();
@@ -2232,19 +2258,65 @@ mod dirs_guard_tests {
     /// writes `DIRS` goes through it rather than locking by hand.
     #[test]
     fn every_dirs_writer_goes_through_the_guard() {
-        let src = crate::read_app_src().expect("read own source");
-        let writes: Vec<&str> = src
-            .lines()
-            .filter(|l| l.contains("*DIRS.lock()") && !l.trim_start().starts_with("//"))
-            .collect();
-        assert!(!writes.is_empty(), "no DIRS writes found — re-point this test");
-        let guarded = src.matches("DirsGuard::take()").count();
-        assert!(
-            guarded >= 4,
-            "only {guarded} call sites take DirsGuard, but {} lines write DIRS. A writer that \
-             locks by hand serializes and never restores, which is the bug this replaced.",
-            writes.len()
-        );
+        let (mut writes, mut bare) = (0, Vec::new());
+        for f in fs::read_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join("src")).unwrap().flatten().filter(|f| f.path().is_file()) {
+            let (n, without) = dirs_writes(&fs::read_to_string(f.path()).unwrap().replace("\r\n", "\n"));
+            writes += n;
+            bare.extend(without.into_iter().map(|name| format!("{}: {name}", f.file_name().to_string_lossy())));
+        }
+        assert!(writes > 10, "only {writes} DIRS writes found — re-point this test");
+        assert!(bare.is_empty(), "these write DIRS and never take DirsGuard, so they never put it back:\n{}", bare.join("\n"));
+    }
+
+    #[test]
+    fn a_writer_with_no_guard_is_named_and_one_whose_callers_all_hold_it_is_not() {
+        let write = format!("        *{} = Some(d);\n", concat!("DIRS", ".lock().unwrap()"));
+        let take = format!("        let _g = {};\n", concat!("DirsGuard", "::take()"));
+        let named = |body: &str| dirs_writes(&format!("mod a {{\n{body}}}\n")).1;
+        assert!(named(&format!("    fn good() {{\n{take}{write}    }}\n")).is_empty());
+        assert_eq!(named(&format!("    fn by_hand() {{\n{write}    }}\n")), ["by_hand"]);
+        assert_eq!(named(&format!("    fn too_late() {{\n{write}{take}    }}\n")), ["too_late"]);
+        let helper = format!("    fn helper() {{\n{write}    }}\n    fn one() {{\n{take}        helper();\n    }}\n");
+        assert!(named(&helper).is_empty());
+        assert_eq!(named(&format!("{helper}    fn two() {{\n        helper();\n    }}\n")), ["helper"]);
+    }
+
+    /// The test writes of `DIRS` in one file's text: how many, and the functions that make one without the guard. A function has
+    /// it when it takes the guard above the write, or when it has callers in its own module and each has it above the call.
+    fn dirs_writes(src: &str) -> (usize, Vec<String>) {
+        struct Func { module: usize, name: String, body: String }
+        let (mut funcs, mut module): (Vec<Func>, usize) = (Vec::new(), 0);
+        for line in src.lines().filter(|l| !l.trim_start().starts_with("//")) {
+            if line.starts_with("mod ") || line.starts_with("pub mod ") {
+                module += 1;
+            }
+            match line.trim_start().trim_start_matches("pub ").trim_start_matches("async ").strip_prefix("fn ") {
+                Some(rest) => {
+                    let name = rest.split(|c: char| !(c.is_alphanumeric() || c == '_')).next().unwrap().to_string();
+                    funcs.push(Func { module, name, body: String::new() });
+                }
+                None => if let Some(f) = funcs.last_mut() { f.body.push_str(line); f.body.push('\n'); },
+            }
+        }
+        // `recover(` is the app itself setting its folders, not a test
+        let is_write = |l: &&str| l.contains(concat!("DIRS", ".lock()")) && l.contains("= Some(") && !l.contains("recover(");
+        fn held(funcs: &[Func], f: &Func, at: usize, deep: usize) -> bool {
+            if f.body.find(concat!("DirsGuard", "::take()")).is_some_and(|take| take < at) {
+                return true;
+            }
+            let call = format!("{}(", f.name);
+            let callers: Vec<_> = funcs.iter().filter(|c| c.module == f.module && c.name != f.name).filter_map(|c| c.body.find(&call).map(|at| (c, at))).collect();
+            deep < 5 && !callers.is_empty() && callers.iter().all(|(c, at)| held(funcs, c, *at, deep + 1))
+        }
+        let (mut writes, mut bare) = (0, Vec::new());
+        for f in &funcs {
+            let Some(line) = f.body.lines().find(is_write) else { continue };
+            writes += f.body.lines().filter(is_write).count();
+            if !held(&funcs, f, f.body.find(line).unwrap(), 0) {
+                bare.push(f.name.clone());
+            }
+        }
+        (writes, bare)
     }
 
     // ---- the hold watch: a test that holds the lock for good is named, and the run ends ----
@@ -3361,5 +3433,107 @@ mod whole_state_tests {
             }
         }
         assert!(bare.is_empty(), "{} bare locks:\n{}", bare.len(), bare.join("\n"));
+    }
+}
+
+/// Faults still open: each row fails on today's code and starts its fix.
+#[cfg(test)]
+mod open_fault_tests {
+    use super::*;
+
+    const PANE: &str = "44444444-4444-4444-8444-444444444444";
+
+    /// The seat of a lettered pane whose kept folder is `folder`, beside the instances folder of a scratch data folder.
+    fn seat_of_a_pane_in(folder: &str) -> &'static str {
+        let _serial = DirsGuard::take();
+        let root = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_open_{folder}_{}", std::process::id())));
+        let data = root.join("data");
+        fs::create_dir_all(&data).unwrap();
+        *DIRS.lock().unwrap() = Some(Dirs {
+            room: root.join("BOOT.md").display().to_string(),
+            instances: root.join("instances").display().to_string(),
+            data: data.display().to_string(),
+        });
+        let letter = pane_letter(PANE).unwrap();
+        keep_newborn(PANE, &root.join(folder).join("one").display().to_string(), "a pane");
+        assert_eq!(read_kept().len(), 1, "control: the pane is on the kept list");
+        seat_role_for_letter(&letter)
+    }
+
+    #[test]
+    fn a_private_rooms_connection_is_not_a_builders() {
+        assert_eq!(seat_of_a_pane_in("instances"), "committee", "control: a builder's is");
+        assert_eq!(rooms_root_name(), "rooms", "control: where private rooms are made");
+        assert_eq!(seat_of_a_pane_in("rooms"), "human");
+    }
+
+    #[test]
+    fn a_private_room_taken_off_the_kept_list_while_it_is_open_is_still_a_persons() {
+        const ROOM: &str = "55555555-5555-4555-8555-555555555555";
+        let _serial = DirsGuard::take();
+        let root = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_unkept_{}", std::process::id())));
+        fs::create_dir_all(root.join("data")).unwrap();
+        *DIRS.lock().unwrap() = Some(Dirs {
+            room: root.join("BOOT.md").display().to_string(),
+            instances: root.join("instances").display().to_string(),
+            data: root.join("data").display().to_string(),
+        });
+        let (letter, cwd) = (pane_letter(ROOM).unwrap(), root.join("rooms").join("one").display().to_string());
+        keep_newborn(ROOM, &cwd, "a room");
+        set_pane_kept(ROOM.to_string(), cwd, "a room".to_string(), false);
+        assert!(read_kept().is_empty(), "control: it is off the list");
+        assert_eq!(seat_role_for_letter(&letter), "human");
+    }
+    fn rooms_root_name() -> String {
+        rooms_root().file_name().unwrap().to_string_lossy().into_owned()
+    }
+
+    /// A settled screen: each prompt with its reply, then an empty input box.
+    fn screen(turns: &[(&str, &str)]) -> Arc<Mutex<EmuState>> {
+        let mut parser = vt100::Parser::new(30, 100, 0);
+        for (prompt, reply) in turns {
+            parser.process(format!("❯ {prompt}\r\n\r\n● {reply}\r\n\r\n").as_bytes());
+        }
+        let line = "─".repeat(40);
+        parser.process(format!("{line}\r\n❯ \r\n{line}\r\n").as_bytes());
+        Arc::new(Mutex::new(EmuState { parser, last_byte: Instant::now() - Duration::from_secs(2) }))
+    }
+
+    /// The transcript after the watcher saw the first turn settle, and then the second.
+    fn transcript_of(tag: &str, first: (&str, &str), second: (&str, &str)) -> String {
+        let root = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_turns_{tag}_{}", std::process::id())));
+        fs::create_dir_all(&*root).unwrap();
+        let (path, mut last) = (root.join("pane.txt"), None);
+        harvest_once(&screen(&[first]), &path, &mut last);
+        harvest_once(&screen(&[first, second]), &path, &mut last);
+        fs::read_to_string(&path).unwrap()
+    }
+
+    #[test]
+    fn the_same_prompt_sent_twice_keeps_both_replies() {
+        let (a, b) = ("The first reply names the red door.", "Second: the blue window is open, and it is the longer of the two.");
+        let other = transcript_of("other", ("go on", a), ("and then", b));
+        assert!(other.contains(a) && other.contains(b), "control: two different prompts keep both\n{other}");
+        let same = transcript_of("same", ("go on", a), ("go on", b));
+        assert!(same.contains(b) && same.contains(a), "a reply is gone from the transcript:\n{same}");
+        let shorter = transcript_of("shorter", ("go on", b), ("go on", a));
+        assert!(shorter.contains(b) && shorter.contains(a), "the shorter reply, coming second, is gone:\n{shorter}");
+        let holds_it = transcript_of("holds", ("go on", "Done."), ("go on", "● Done. And one more thing."));
+        assert_eq!(holds_it.matches("❯ go on").count(), 2, "a reply that holds the last one's words replaced it:\n{holds_it}");
+    }
+
+    #[test]
+    fn one_turn_seen_through_two_windows_is_still_one_record() {
+        let (first, more) = ("The first part.", "The first part.\r\n  And the part that came after it.");
+        let root = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_windows_{}", std::process::id())));
+        fs::create_dir_all(&*root).unwrap();
+        let (path, mut last) = (root.join("pane.txt"), None);
+        for turns in [&[("before", "An earlier reply."), ("go on", first)], &[("before", "An earlier reply."), ("go on", more)]] {
+            harvest_once(&screen(turns), &path, &mut last);
+            harvest_once(&screen(turns), &path, &mut last);
+        }
+        let text = fs::read_to_string(&path).unwrap();
+        assert_eq!(text.matches("❯ go on").count(), 1, "{text}");
+        assert!(text.contains("the part that came after"), "{text}");
     }
 }

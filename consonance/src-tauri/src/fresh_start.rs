@@ -2,7 +2,7 @@
 //!
 //! His words (05:22): "so we get rid of the long transcript fk it, it is storage, and who you are isnt storage."
 //!
-//! A RETIRE MARKER is one small file, `<data>/retire/<pane id>`. Its presence decides fresh against resume at the seat's next
+//! A FRESH-START MARKER is one small file, `<data>/retire/<pane id>`. Its presence decides fresh against resume at the seat's next
 //! spawn: the old transcript is moved to the attic (`sync_launch::attic_for`, timestamped, never overwritten, outside the folder the
 //! vendor indexes), and the seat starts `--session-id` on the SAME id. Nothing is deleted. The marker is consumed by that spawn.
 //!
@@ -54,25 +54,25 @@ pub enum OnSpawn {
     /// No marker: today's decision (resume when the transcript exists).
     Kept,
     /// Marker taken; the transcript (if any) is in the attic at this path, so the spawn is fresh.
-    Retired(Option<PathBuf>),
+    SetAside(Option<PathBuf>),
     /// Marker taken, but the move failed: the transcript is still in place, so the spawn resumes it. Said, never silent.
     MoveFailed(String),
 }
 
 /// At a spawn, before the resume decision. Consumes the marker; on a marker, moves `<home>/.claude/projects/<enc>/<sid>.jsonl` to the
-/// attic with the launch's own retire (`sync_launch::retire_plan` + `apply_retire`, one seat, nothing exempt).
+/// attic with the launch's own retire (`sync_launch::set_aside_plan` + `apply_set_aside`, one seat, nothing exempt).
 pub fn on_spawn(data: &Path, home: &Path, encoded_cwd: &str, sid: &str, stamp: &str) -> OnSpawn {
     let m = marker_path(data, sid);
     if !m.exists() {
         return OnSpawn::Kept;
     }
     let _ = std::fs::remove_file(&m);
-    let plan = sync_launch::retire_plan(home, &[("set aside at a task boundary".to_string(), sid.to_string(), encoded_cwd.to_string())], stamp);
-    let out = sync_launch::apply_retire(&plan, &HashMap::new());
+    let plan = sync_launch::set_aside_plan(home, &[("set aside at a task boundary".to_string(), sid.to_string(), encoded_cwd.to_string())], stamp);
+    let out = sync_launch::apply_set_aside(&plan, &HashMap::new());
     match out.into_iter().next() {
-        Some(o) if o.moved => OnSpawn::Retired(Some(o.to)),
+        Some(o) if o.moved => OnSpawn::SetAside(Some(o.to)),
         Some(o) if o.error.is_some() => OnSpawn::MoveFailed(o.error.unwrap_or_default()),
-        _ => OnSpawn::Retired(None),
+        _ => OnSpawn::SetAside(None),
     }
 }
 
@@ -186,7 +186,7 @@ pub fn after_hand_off_in(tail: &str, marked: u64, ended: Option<u64>, composer_e
 }
 
 /// The line the app writes on a seat's pane when it starts the seat fresh, before the new session writes: dim, on a line of its own,
-/// naming why (the retire marker's own text) and where the thread went, so the pane says it went fresh and the reply above it is
+/// naming why (the fresh-start marker's own text) and where the thread went, so the pane says it went fresh and the reply above it is
 /// not the new session's. The reason is the app's own marker text, still treated as untrusted: control characters (an escape would
 /// restyle the pane) are dropped and it is cut to `NOTICE_WHY_MAX` characters.
 pub fn fresh_notice(why: &str, attic_dir: &Path) -> String {
@@ -203,7 +203,7 @@ mod tests {
     use super::*;
 
     fn root(name: &str) -> PathBuf {
-        let p = std::env::temp_dir().join(format!("consonance-retire-test-{name}-{}", std::process::id()));
+        let p = std::env::temp_dir().join(format!("consonance-fresh-start-test-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&p);
         std::fs::create_dir_all(&p).unwrap();
         p
@@ -224,10 +224,25 @@ mod tests {
         let jsonl = transcript(&home, "C--seat", "sid-1");
         mark(&data, "sid-1", "test").unwrap();
         let got = on_spawn(&data, &home, "C--seat", "sid-1", "20261214-1300");
-        let OnSpawn::Retired(Some(to)) = got else { panic!("expected a retire with an attic path, got {got:?}") };
+        let OnSpawn::SetAside(Some(to)) = got else { panic!("expected a retire with an attic path, got {got:?}") };
         assert!(!jsonl.exists(), "the transcript still sits where --resume would find it");
         assert_eq!(std::fs::read_to_string(&to).unwrap(), "the long thread", "nothing is deleted");
         assert!(!marker_path(&data, "sid-1").exists(), "the marker must be consumed, or every later spawn is fresh too");
+    }
+
+    /// The code says "fresh" now; the folder on disk keeps its old word, so a marker an older build wrote is still read, and an older
+    /// build reads this one's.
+    #[test]
+    fn a_marker_in_the_folder_an_older_build_wrote_is_still_read() {
+        let (data, home) = (root("old-data"), root("old-home"));
+        let jsonl = transcript(&home, "C--seat", "sid-old");
+        std::fs::create_dir_all(data.join("retire")).unwrap();
+        std::fs::write(data.join("retire").join("sid-old"), "fresh at hand-back -> B").unwrap();
+        assert!(marked_at(&data, "sid-old").is_some());
+        assert!(matches!(on_spawn(&data, &home, "C--seat", "sid-old", "20261222-1500"), OnSpawn::SetAside(Some(_))));
+        assert!(!jsonl.exists());
+        mark(&data, "sid-new", "t").unwrap();
+        assert!(data.join("retire").join("sid-new").exists(), "an older build would not see it");
     }
 
     /// Crash recovery and an ordinary relaunch: no marker, nothing moves, so the transcript is there to `--resume`.
@@ -241,14 +256,14 @@ mod tests {
 
     /// The attic keeps one transcript per seat: a second retirement leaves the newest and lets the older one go.
     #[test]
-    fn a_second_retire_keeps_only_the_newest() {
+    fn a_second_fresh_start_keeps_only_the_newest() {
         let (data, home) = (root("twice-data"), root("twice-home"));
         transcript(&home, "C--seat", "sid-3");
         mark(&data, "sid-3", "t").unwrap();
-        let OnSpawn::Retired(Some(a)) = on_spawn(&data, &home, "C--seat", "sid-3", "20261214-1300") else { panic!() };
+        let OnSpawn::SetAside(Some(a)) = on_spawn(&data, &home, "C--seat", "sid-3", "20261214-1300") else { panic!() };
         transcript(&home, "C--seat", "sid-3");
         mark(&data, "sid-3", "t").unwrap();
-        let OnSpawn::Retired(Some(b)) = on_spawn(&data, &home, "C--seat", "sid-3", "20261214-1400") else { panic!() };
+        let OnSpawn::SetAside(Some(b)) = on_spawn(&data, &home, "C--seat", "sid-3", "20261214-1400") else { panic!() };
         assert!(a != b && !a.exists() && b.exists());
     }
 
@@ -257,7 +272,7 @@ mod tests {
     fn a_marker_with_no_transcript_is_spent() {
         let (data, home) = (root("empty-data"), root("empty-home"));
         mark(&data, "sid-4", "t").unwrap();
-        assert_eq!(on_spawn(&data, &home, "C--seat", "sid-4", "20261214-1300"), OnSpawn::Retired(None));
+        assert_eq!(on_spawn(&data, &home, "C--seat", "sid-4", "20261214-1300"), OnSpawn::SetAside(None));
         assert!(!marker_path(&data, "sid-4").exists());
     }
 
@@ -274,7 +289,7 @@ mod tests {
     /// (`crate::intake_mode_from`), so " Full " and "FULL" turn the cores off; the retire must turn off on the same values, or the
     /// seats wake on today's bytes with the retire still on.
     #[test]
-    fn the_retire_reads_the_switch_by_the_cores_own_rule() {
+    fn fresh_starts_read_the_switch_by_the_cores_own_rule() {
         for raw in [r#"{"intake": " Full "}"#, r#"{"intake": "FULL"}"#, "\u{feff}{\"intake\": \"full\"}"] {
             assert_eq!(crate::intake_mode_from(raw), crate::IntakeMode::Full, "{raw:?}: the cores read the kill switch");
             assert!(!enabled(Some(raw)), "{raw:?}: the retire is off on the same value");

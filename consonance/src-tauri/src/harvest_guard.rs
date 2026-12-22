@@ -267,15 +267,19 @@ impl HarvestGuard {
         self.exited = true;
     }
 
+    #[cfg(test)]
     pub fn attempts(&self) -> u64 {
         self.attempts
     }
+    #[cfg(test)]
     pub fn records(&self) -> u64 {
         self.records
     }
+    #[cfg(test)]
     pub fn consecutive_panics(&self) -> u32 {
         self.consecutive_panics
     }
+    #[cfg(test)]
     pub fn last_attempt_ms(&self) -> u64 {
         self.last_attempt_ms
     }

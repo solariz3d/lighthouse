@@ -37,7 +37,7 @@ mod pane_exit;  // a pane's claude process ending by itself: shown, recorded, a 
 mod closing;  // what keeps a stuck part of the app from holding the close: limits, the deadline, the question's words
 mod close_small;  // "Compact warm seats" (was "Close for the night"): the click's check, the ask, the compaction read from the transcript (B, L212)
 mod graph;  // L370 piece 2: hand_on, the pane verb whose destination is the registered graph, not the address table (O)
-mod retire;  // L368 piece 2: the retire marker, read at a spawn before the resume decision; a builder's hand-back writes it (O)
+mod fresh_start;  // L368 piece 2: the fresh-start marker, read at a spawn before the resume decision; a builder's hand-back writes it (O)
 mod cut_at_handback;  // a listed builder pane cut at its hand-back, or before its dispatch when cold and large; the key is empty by default (B, L218)
 mod priority;  // High class and no EcoQoS for this process and its WebView2 children, set at startup and kept (A, D338)
 mod native_door;  // ONE seat's rings posted into its own inbox pipe instead of pasted, the paste kept as the fallback (B, D694)
@@ -1033,6 +1033,7 @@ mod close_small_wiring_tests {
 /// machines share an identity and every foreign claim reads as self."
 ///
 /// `None` is UNKNOWN and is never read as "self": `decide` leans to retire on unknown, on purpose.
+#[cfg_attr(test, allow(dead_code))] // its one caller is not built for the tests
 fn machine_identity() -> Option<String> {
     if let Ok(env) = std::env::var("CONSONANCE_MACHINE") {
         if !env.trim().is_empty() {
@@ -1052,7 +1053,7 @@ fn machine_identity() -> Option<String> {
 /// the stick's arrival, the retire and adopt effects). Standalone is the verdict that changes nothing: exactly
 /// what every launch with the mode off returned, and it withholds no seat. D758: the verdict is only logged and posted;
 /// nothing stores it, so no spawn reads it.
-fn sync_at_launch() -> (sync_launch::Verdict, Vec<sync_launch::RetireOutcome>) {
+fn sync_at_launch() -> (sync_launch::Verdict, Vec<sync_launch::SetAsideOutcome>) {
     (sync_launch::Verdict::Standalone { why: "no launch sync: moving seats between computers was removed".to_string() }, Vec::new())
 }
 
@@ -1512,6 +1513,26 @@ fn seat_gates<S>(panes: &Mutex<HashMap<String, S>>, names: &PaneNames, emus: &Pa
 /// A line in the app's log, written apart: a disk that hangs, or a data folder that cannot be named, must not hold the close.
 fn close_log(line: String) {
     drop(closing::read_apart(move || plog(&line)));
+}
+
+/// One look of the auto-scribe: it fires when 6 or more new turns have piled up and 3 minutes have passed since the end of the
+/// last call, one that failed included. Without that a limit or a lost network started a model call every 20 seconds.
+fn auto_distill_tick(new: usize, now: u64, last_ms: &mut u64, distill: impl FnOnce() -> Result<usize, String>, clock: impl FnOnce() -> u64, say: impl FnOnce(&str)) {
+    if new < 6 || now.saturating_sub(*last_ms) < 180_000 {
+        return;
+    }
+    let got = harvest_guard::guarded(distill).unwrap_or_else(|why| Err(format!("it panicked: {why}")));
+    *last_ms = clock();
+    if let Err(why) = got {
+        say(&format!("auto-scribe FAILED, its turns are tried again in 3 minutes or later: {why}"));
+    }
+}
+
+/// One item of a loop that serves the room: a panic costs that item, is said, and the loop goes on to the next.
+fn one_of_the_loop(name: &str, item: impl FnOnce(), say: impl FnOnce(String)) {
+    if let Err(why) = harvest_guard::guarded(item) {
+        let _ = harvest_guard::guarded(|| say(format!("{name} FAILED: a panic ended this one, and the next is served: {why}")));
+    }
 }
 
 /// Run the page's commands off the main thread, in the order they came. One of them can block for good (a write to a seat that has
@@ -2335,7 +2356,7 @@ fn main() {
             // not two: RESOLVE (where the data dir is), FILL (put the record there), READ
             // (offsets, seeds, seats). L051's defect was a READ before the RESOLVE; a pull landing
             // after the first read would be the same hazard with a network in the middle.
-            let (launch_verdict, retired) = sync_at_launch();
+            let (launch_verdict, set_aside) = sync_at_launch();
             // D164, 2026-09-27: the Jev shadow runner is no longer started here. The keeper, 11:34:
             // "just dont use jev, revoke key" (exo_memory/loop/plan_jev_off_2026-09-27.md). Its start function is kept
             // as a dated trace and is called from nowhere; the runner script stays on disk and nothing here starts it.
@@ -2439,24 +2460,24 @@ fn main() {
             let chair_handle = app.handle().clone();
             std::thread::spawn(move || {
                 let mut chair_rx = chair_rx;
+                // Around's find #2 (2026-07-27): a command whose caller already timed out
+                // (receiver dropped) must never fire late — the caller may have retried, and
+                // a late fire is a double-inject. Acting verbs drop LOUDLY (audited); sensor
+                // verbs drop silently (nothing changed, nobody is waiting).
                 while let Some(cmd) = chair_rx.blocking_recv() {
-                    // Around's find #2 (2026-07-27): a command whose caller already timed out
-                    // (receiver dropped) must never fire late — the caller may have retried, and
-                    // a late fire is a double-inject. Acting verbs drop LOUDLY (audited); sensor
-                    // verbs drop silently (nothing changed, nobody is waiting).
-                    match cmd {
+                    one_of_the_loop("chair verb", || match cmd {
                         mcp::ChairCmd::Inject { target, text, reply } => {
                             if reply.is_closed() {
                                 let cm = chair_model(&chair_handle);
                                 chair_audit(&chair_handle, chair_inject_refusal_line(&target, &cm, "EXPIRED unexecuted (caller timed out before the actuator ran)"));
-                                continue;
+                                return;
                             }
                             let _ = reply.send(chair_inject_exec(&chair_handle, &target, &text));
                         }
                         mcp::ChairCmd::Decide { id, approve, reply } => {
                             if reply.is_closed() {
                                 chair_audit(&chair_handle, format!("chair_decide {id}: EXPIRED unexecuted (caller timed out before the actuator ran)"));
-                                continue;
+                                return;
                             }
                             let _ = reply.send(chair_decide_exec(&chair_handle, &id, approve));
                         }
@@ -2465,7 +2486,7 @@ fn main() {
                             // and the drop is LOUD (Around, 2026-07-27).
                             if reply.is_closed() {
                                 chair_audit(&chair_handle, "call_chair: EXPIRED unexecuted (caller timed out before the actuator ran)".to_string());
-                                continue;
+                                return;
                             }
                             let _ = reply.send(librarian_call_exec(&chair_handle, &text));
                         }
@@ -2473,7 +2494,7 @@ fn main() {
                             // L307: a pane's inner hand-back to the chair. Same expiry rule: never fire late, drop LOUD.
                             if reply.is_closed() {
                                 chair_audit(&chair_handle, "call_chair (pane): EXPIRED unexecuted (caller timed out before the actuator ran)".to_string());
-                                continue;
+                                return;
                             }
                             let _ = reply.send(pane_call_chair_exec(&chair_handle, from.as_deref(), &text));
                         }
@@ -2481,7 +2502,7 @@ fn main() {
                             // Acting verb, same expiry rule as call_chair: never fire late, drop LOUD.
                             if reply.is_closed() {
                                 chair_audit(&chair_handle, "call_librarian: EXPIRED unexecuted (caller timed out before the actuator ran)".to_string());
-                                continue;
+                                return;
                             }
                             if from.as_deref() == Some(mcp::THIRD_PLACE_MOUNT) {
                                 let _ = reply.send(third_place_call_librarian_exec(&chair_handle, &text));
@@ -2500,7 +2521,7 @@ fn main() {
                             // the delivery run on hand_on_exec's own thread, so this loop is not held while they run.
                             if reply.is_closed() {
                                 chair_audit(&chair_handle, "hand_on: EXPIRED unexecuted (caller timed out before the actuator ran)".to_string());
-                                continue;
+                                return;
                             }
                             let _ = reply.send(graph::hand_on_exec(&chair_handle, from.as_deref(), &handback));
                         }
@@ -2508,7 +2529,7 @@ fn main() {
                             // L391 4b: a seat's own visit. Same expiry rule: never fire late, drop LOUD.
                             if reply.is_closed() {
                                 chair_audit(&chair_handle, "visit_third_place: EXPIRED unexecuted (caller timed out before the actuator ran)".to_string());
-                                continue;
+                                return;
                             }
                             let _ = reply.send(visit_third_place_exec(&chair_handle, from.as_deref(), &line));
                         }
@@ -2516,7 +2537,7 @@ fn main() {
                             // L397 (B): the librarian's update to a pane. Same expiry rule: never fire late, drop LOUD.
                             if reply.is_closed() {
                                 chair_audit(&chair_handle, format!("send_to_pane {pane}: EXPIRED unexecuted (caller timed out before the actuator ran)"));
-                                continue;
+                                return;
                             }
                             let _ = reply.send(librarian_send_to_pane_exec(&chair_handle, &pane, &path, change));
                         }
@@ -2524,7 +2545,7 @@ fn main() {
                             // L383 (O): root delivery after a registration. Same expiry rule; the deliveries run on their own thread.
                             if reply.is_closed() {
                                 chair_audit(&chair_handle, format!("root delivery {lap}: EXPIRED unexecuted (caller timed out before the actuator ran)"));
-                                continue;
+                                return;
                             }
                             let out = graph::deliver_roots_exec(&chair_handle, &lap);
                             // D739: a registration whose roots went out is the chair's dispatch, its hand-off forward; its watch
@@ -2536,17 +2557,17 @@ fn main() {
                         }
                         mcp::ChairCmd::Scrollback { target, reply } => {
                             if reply.is_closed() {
-                                continue;
+                                return;
                             }
                             let _ = reply.send(chair_scrollback_exec(&chair_handle, &target));
                         }
                         mcp::ChairCmd::Status { reply } => {
                             if reply.is_closed() {
-                                continue;
+                                return;
                             }
                             let _ = reply.send(chair_status_exec(&chair_handle));
                         }
-                    }
+                    }, |why| chair_audit(&chair_handle, why));
                 }
             });
             // L052: the seam row, in the backfill announcement's slot and posted IMMEDIATELY
@@ -2562,7 +2583,7 @@ fn main() {
                 board_push(&app.state::<Board>().0.clone(), BoardEntry {
                     pane: "sync".to_string(),
                     role: "committee".to_string(),
-                    text: sync_launch::seam_line(&launch_verdict, &retired),
+                    text: sync_launch::seam_line(&launch_verdict, &set_aside),
                     ts,
                     ts_source: TsSource::Push,
                 });
@@ -2597,6 +2618,7 @@ fn main() {
             std::thread::spawn(move || {
                 let mut pull_rx = pull_rx;
                 while let Some(pr) = pull_rx.blocking_recv() {
+                    one_of_the_loop("raised hand", || {
                     let ts = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
 
                     // RESOLVE THE TARGET ONCE, HERE, and use the answer twice: for the librarian
@@ -2630,10 +2652,10 @@ fn main() {
                             ts,
                             ts_source: TsSource::Push,
                         });
-                        continue;
+                        return;
                     }
 
-                    let mut g = pgate.lock().unwrap();
+                    let mut g = harvest_guard::recover(pgate.lock());
                     // ask_each: below threshold the pull drops (counted); else it becomes a GateCard
                     if pr.intensity < g.pull_threshold {
                         g.suppressed += 1;
@@ -2646,7 +2668,7 @@ fn main() {
                             ts,
             ts_source: TsSource::Push,
                         });
-                        continue;
+                        return;
                     }
                     // open-channel: auto-approve within the envelope + content-blind guards
                     // (cost breaker, global rate cap); else snap back to ask-each.
@@ -2654,7 +2676,7 @@ fn main() {
                     let mut changed = false;
                     let mut snap_reason = "";
                     if g.mode == gate::GateMode::OpenChannel {
-                        let tripped = ccost.lock().unwrap().tripped;
+                        let tripped = harvest_guard::recover(ccost.lock()).tripped;
                         while let Some(&t) = g.auto_window.front() {
                             if ts.saturating_sub(t) > gate::RATE_WINDOW_MS { g.auto_window.pop_front(); } else { break; }
                         }
@@ -2687,7 +2709,7 @@ fn main() {
                             ts,
             ts_source: TsSource::Push,
                         });
-                        continue;
+                        return;
                     }
                     if !snap_reason.is_empty() {
                         board_push(&pboard, BoardEntry {
@@ -2722,6 +2744,7 @@ fn main() {
             ts_source: TsSource::Push,
                     });
                     let _ = phandle.emit("gate-card", card);
+                    }, |why| chair_audit(&phandle, why));
                 }
             });
 
@@ -2767,12 +2790,7 @@ fn main() {
                         undistilled_len(BOARD_PUSHED.load(Ordering::Relaxed), DISTILLED_MARK.load(Ordering::Relaxed), q.len())
                     };
                     let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
-                    // fire only when >= 6 new turns piled up AND >= 3 min since the last distill
-                    if new >= 6 && now.saturating_sub(last_ms) >= 180_000 {
-                        if run_distill(&dboard, &dhandle, true).is_ok() {
-                            last_ms = now;
-                        }
-                    }
+                    auto_distill_tick(new, now, &mut last_ms, || run_distill(&dboard, &dhandle, true), now_ms, plog);
                 }
             });
             Ok(())
@@ -2816,6 +2834,66 @@ fn main() {
         .expect("error while running Consonance");
 }
 
+#[cfg(test)]
+mod the_apps_loops_tests {
+    use super::*;
+
+    #[test]
+    fn a_scribe_that_fails_waits_as_long_as_one_that_worked_and_says_so() {
+        let (mut last, mut calls, mut said) = (0, 0, Vec::new());
+        for tick in 0..9u64 {
+            let now = 1_000_000 + tick * 20_000;
+            auto_distill_tick(6, now, &mut last, || { calls += 1; Err("no list came back".to_string()) }, || now, |s| said.push(s.to_string()));
+        }
+        assert_eq!(calls, 1, "calls to the model in 160 s");
+        assert!(said.len() == 1 && said[0].contains("no list came back"), "{said:?}");
+        auto_distill_tick(6, 1_180_000, &mut last, || { calls += 1; Ok(1) }, || 1_180_000, |s| said.push(s.to_string()));
+        assert_eq!((calls, said.len()), (2, 1), "and it tries again once the wait is over");
+    }
+
+    #[test]
+    fn the_wait_is_counted_from_the_end_of_a_slow_call() {
+        let (mut last, mut calls) = (0, 0);
+        auto_distill_tick(6, 1_000_000, &mut last, || { calls += 1; Err("slow".to_string()) }, || 1_300_000, |_| {});
+        auto_distill_tick(6, 1_320_000, &mut last, || { calls += 1; Ok(0) }, || 1_320_000, |_| {});
+        assert_eq!(calls, 1);
+    }
+
+    #[test]
+    fn a_scribe_that_panics_is_a_failure_and_its_loop_goes_on() {
+        let (mut last, mut said) = (0, String::new());
+        auto_distill_tick(6, 1_000_000, &mut last, || panic!("the fixture panic"), || 1_000_000, |s| said = s.to_string());
+        assert!(said.contains("the fixture panic"), "{said}");
+    }
+
+    #[test]
+    fn fewer_than_six_new_turns_start_nothing() {
+        let mut last = 0;
+        auto_distill_tick(5, 1_000_000, &mut last, || panic!("called"), || 1_000_000, |_| {});
+        assert_eq!(last, 0);
+    }
+
+    #[test]
+    fn an_order_that_panics_does_not_stop_the_orders_after_it() {
+        let (mut done, mut said) = (Vec::new(), Vec::new());
+        for n in 1..=3 {
+            one_of_the_loop("chair verb", || { if n == 2 { panic!("order two") } done.push(n) }, |why| said.push(why));
+        }
+        assert_eq!(done, [1, 3]);
+        assert!(said.len() == 1 && said[0].contains("chair verb") && said[0].contains("order two"), "{said:?}");
+    }
+
+    #[test]
+    fn both_loops_that_carry_orders_and_raised_hands_run_each_item_that_way() {
+        let src = app_src();
+        for (from, name) in [("while let Some(cmd) = chair_rx.blocking_recv() {", "chair verb"), ("while let Some(pr) = pull_rx.blocking_recv() {", "raised hand")] {
+            let body = src.split(from).nth(1).unwrap_or_else(|| panic!("{from} moved")).split("\n            });\n").next().unwrap();
+            assert!(body.trim_start().starts_with(&format!("one_of_the_loop(\"{name}\", || ")), "{name}: a panic ends its loop");
+            assert!(!body.contains("lock().unwrap()"), "{name}: a lock left by a panic would fail every item after it");
+        }
+    }
+}
+
 // The seam between the emulator and the extractor — where the 118-char amputation lived.
 //
 // capture.rs is pure by design and never touches vt100, so every fold test over there asserts
@@ -2841,7 +2919,7 @@ mod fold_seam_tests {
         // 176 chars: longer than the 118 a single row holds after "❯ "
         let msg = "Ideally what you suggested would be a good idea, but I want the best for you. \
                    I am sure we will be okay. Currently close to 5 hour limit so, I just wanted your opinion.";
-        let (rows, flags) = render(&format!("❯ {msg}"));
+        let (_, flags) = render(&format!("❯ {msg}"));
         assert!(
             flags[0],
             "vt100 did not flag the soft wrap — the fold's entire premise is false"
@@ -3629,7 +3707,7 @@ mod leave_wiring_tests {
         assert_eq!(s.matches(concat!("leave_cleanup_at", "_launch();")).count(), 1);
         let clean = s.find(concat!("            leave_cleanup_at", "_launch();")).unwrap();
         let dirs = s.find(concat!("set_dirs(&get_state()); // resolve ", "configurable")).unwrap();
-        let verdict = s.find(concat!("            let (launch_verdict, retired) = sync_at", "_launch();")).unwrap();
+        let verdict = s.find(concat!("            let (launch_verdict, set_aside) = sync_at", "_launch();")).unwrap();
         assert!(dirs < clean && clean < verdict);
     }
 }
@@ -3732,7 +3810,7 @@ mod jev_shadow_start_tests {
         );
         let site = src
             // D757: anchored on the launch verdict's line; the exit waiter's call that stood after it is removed with the USB mode
-            .split(concat!("let (launch_verdict, retired) = sync_at", "_launch();\n"))
+            .split(concat!("let (launch_verdict, set_aside) = sync_at", "_launch();\n"))
             .nth(1)
             .and_then(|s| s.split(concat!("let _ = SHUTDOWN", "_APP.set(")).next())
             .expect("the launch site after the launch verdict");
@@ -3856,7 +3934,7 @@ mod usb_mode_removed_tests {
         for needle in [concat!("stick-", "waiter"), concat!("waiter", "_args"), concat!("Command::", "new(")] {
             assert!(!setup.contains(needle), "the launch starts something between its resolver and the shutdown hook: {needle}");
         }
-        let verdict = body_of(&src, concat!("fn sync_at", "_launch() -> (sync_launch::Verdict, Vec<sync_launch::RetireOutcome>) {"));
+        let verdict = body_of(&src, concat!("fn sync_at", "_launch() -> (sync_launch::Verdict, Vec<sync_launch::SetAsideOutcome>) {"));
         assert_eq!(
             verdict.trim(),
             concat!("(sync_launch::Verdict::Standalone { why: \"no launch sync: moving seats between computers was removed\".to_string() }, ", "Vec::new())"),
@@ -3911,7 +3989,7 @@ mod usb_mode_removed_tests {
         assert_eq!(src.matches(call).count(), 1, "the stamp is not written exactly once");
         let at = src.find(call).unwrap();
         let resolver = src.find(concat!("            set_dirs(&get", "_state());")).expect("no resolver in .setup()");
-        let verdict = src.find(concat!("let (launch_verdict, retired) = sync_at", "_launch();\n")).unwrap();
+        let verdict = src.find(concat!("let (launch_verdict, set_aside) = sync_at", "_launch();\n")).unwrap();
         assert!(resolver < at && at < verdict, "the stamp is not between the resolver and the launch verdict");
         let body = body_of(&src, concat!("fn launch_stamp_at", "_launch() {"));
         assert!(body.contains("plog(") && body.contains("app_started_at()") && !body.contains(".unwrap()") && !body.contains("?;"), "{body}");

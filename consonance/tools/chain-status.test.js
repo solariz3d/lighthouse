@@ -558,6 +558,25 @@ test('BAR 1 — holder=panes and every dispatched pane has posted: the line SAYS
   s.cleanup();
 });
 
+// The round starts at the newest filing before THIS lap's first row. Counted from its newest row, another lap filed in the middle cut off
+// the dispatches made before that filing, and the line read all in while those panes still owed.
+const CHAINROW = (lap, chain, at, more = {}) => ({ lap, stage: 'chain', chain, holder: chain === 'filed' ? 'none' : 'panes', at, ...more });
+const TWO_LAPS = [CHAINROW('L899', 'filed', 500), CHAINROW('L900', 'working', 1000), CHAINROW('L901', 'working', 1250), CHAINROW('L901', 'filed', 1300), CHAINROW('L900', 'working', 1400)];
+const C3 = 'cccccccc-0000-4000-8000-000000000003', LET3 = { ...LET, [C3]: 'C' };
+test('F13 another lap filed in the middle does not drop the earlier dispatches: the two panes still owe', () => {
+  const s = store(TWO_LAPS, [DISPATCH(1100, A), DISPATCH(1200, B), DISPATCH(1450, C3), HANDBACK(1500, 'C')], { lettersMap: LET3 });
+  const r = mod().line({ ledger: s.ledger, now: 1600, dirty: 0 });
+  assert.match(r.text, /handbacks 1 of 3 \(owing A,B\)/, r.text);
+  const o = mod().owedVisit({ ledger: s.ledger, now: 1600 });
+  assert.deepStrictEqual([o.state, o.owing], ['owing', ['A', 'B']], 'the keep-warm visit reads the same round');
+  s.cleanup();
+});
+test('F13 a dispatch from before the lap opened is still the earlier round\'s', () => {
+  const s = store(TWO_LAPS, [DISPATCH(400, B), DISPATCH(1100, A), HANDBACK(1500, 'A')], { lettersMap: LET3 });
+  assert.match(mod().line({ ledger: s.ledger, now: 1600, dirty: 0 }).text, /HANDBACKS IN, NOT COLLATED — 1 of 1 \(A\)/);
+  s.cleanup();
+});
+
 test('BAR 2 — one pane has not posted: SILENT on the claim, and it names who is owed', () => {
   const s = store(WORKING(1000), [DISPATCH(1100, A), DISPATCH(1200, B), HANDBACK(1300, 'A')]);
   const r = mod().line({ ledger: s.ledger, now: 9e6, dirty: 0 });
@@ -1398,6 +1417,7 @@ const RING = 'L092 packet A (AGENTS.md + the repo description DRAFT): exo_memory
 // once at startup. `stampText` writes the file's bytes as given (a garbled stamp); `lockAt` writes a leftover
 // `stick-waiter.lock`, the proxy this reader used before the app wrote a stamp of its own.
 function writeLaunch(dir, opts) {
+  if (opts.kept !== undefined) fs.writeFileSync(path.join(dir, 'waiting-messages.json'), typeof opts.kept === 'string' ? opts.kept : JSON.stringify(opts.kept));
   if (opts.launchedAt) fs.writeFileSync(path.join(dir, 'app-started.json'), JSON.stringify({ at: new Date(opts.launchedAt).toISOString(), pid: 1 }));
   if (opts.stampText !== undefined) fs.writeFileSync(path.join(dir, 'app-started.json'), opts.stampText);
   if (opts.lockAt) fs.writeFileSync(path.join(dir, 'stick-waiter.lock'), JSON.stringify({ pid: 1, at: new Date(opts.lockAt).toISOString() }));
@@ -1555,11 +1575,31 @@ test('QUEUED — behind stamp=ready but STILL waiting past the bound (5 min +) i
   assert.match(t, /QUEUED A 6m/, t);
 });
 
-test('QUEUED — a ring queued before the app last launched died with the old process, and is not printed as waiting', () => {
-  // The inbox is in memory (main.rs Inbox): a restart drops it with NO row. L's board carries two such rows (09-08, 09-14)
-  // that would otherwise print as QUEUED forever.
-  const t = qline([QROW(T0, A, 'stamp=working', RING)], T0 + 30 * MIN, { launchedAt: T0 + 10 * MIN });
-  assert.ok(!/QUEUED/.test(t), t);
+// The app keeps what was waiting in `waiting-messages.json` and gives it after a restart. So a row older than the launch still waits exactly
+// when that list holds its message; one the list does not hold is gone (the runs before the list existed, and what a restart does not keep).
+const SAVED = (sid, label, more = {}) => ({ pane: sid, text: 'x', label, queued_ms: T0, ...more });
+test('QUEUED — a ring kept across a restart and still waiting is printed, with its whole wait', () => {
+  const t = qline([QROW(T0, A, 'stamp=working', RING)], T0 + 30 * MIN, { launchedAt: T0 + 10 * MIN, kept: [SAVED(A, RING)] });
+  assert.match(t, /QUEUED A 30m/, t);
+});
+
+test('QUEUED — a ring older than the launch that the app\'s list does not hold is not printed: no list, another ring, another seat, withdrawn', () => {
+  for (const kept of [undefined, [], [SAVED(A, 'another ring')], [SAVED(B, RING)], [SAVED(A, RING, { withdrawn: true })]]) {
+    const t = qline([QROW(T0, A, 'stamp=working', RING)], T0 + 30 * MIN, { launchedAt: T0 + 10 * MIN, kept });
+    assert.ok(!/QUEUED/.test(t), JSON.stringify(kept) + ' → ' + t);
+  }
+});
+
+test('QUEUED — a list that does not parse excludes nothing: the error runs toward printing', () => {
+  for (const kept of ['[{"pane":', '{}', '']) {
+    const t = qline([QROW(T0, A, 'stamp=working', RING)], T0 + 30 * MIN, { launchedAt: T0 + 10 * MIN, kept });
+    assert.match(t, /QUEUED A 30m/, JSON.stringify(kept) + ' → ' + t);
+  }
+});
+
+test('WAITING ORDER — one kept across a restart is still a dispatch: its pane owes', () => {
+  const rows = [OWAIT(T0 - 9 * MIN, B, ORDER), DISPATCH(T0, A), HANDBACK(T0 + 1, 'A')];
+  assert.match(orderLine(rows, T0 + 2, { launchedAt: T0 - MIN, kept: [SAVED(B, ORDER)] }), /handbacks 1 of 2 \(owing B\)/);
 });
 
 test('QUEUED — with no launch stamp the same old ring IS printed: the error runs toward printing, never toward silence', () => {

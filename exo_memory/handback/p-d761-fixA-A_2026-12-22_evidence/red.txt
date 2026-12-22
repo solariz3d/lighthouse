@@ -1,0 +1,15 @@
+cargo test --bin consonance -- queued_line_tests refused_ring_marker_tests one_write_and_off_the_window_tests said_as_it_is_tests keys_and_fresh_start_tests   (at a0aa87f4f)
+test mcp::said_as_it_is_tests::a_hand_back_named_with_backslashes_is_the_pointer ... FAILED
+test queued_line_tests::claudes_line_about_queued_messages_is_not_his_draft ... FAILED
+test one_write_and_off_the_window_tests::a_command_that_delivers_or_asks_a_model_runs_off_the_windows_thread ... FAILED
+test refused_ring_marker_tests::a_ring_refused_at_the_door_leaves_its_sender_unmarked ... FAILED
+test queued_line_tests::what_he_types_still_holds_even_in_the_same_words ... ok
+test mcp::said_as_it_is_tests::the_tool_offers_no_seat_a_hand_does_not_reach ... FAILED
+test one_write_and_off_the_window_tests::no_ledger_row_is_written_in_pieces ... FAILED
+test mcp::said_as_it_is_tests::a_hand_raised_at_a_seat_no_hand_reaches_is_refused_at_once ... FAILED
+test keys_and_fresh_start_tests::a_seat_going_fresh_is_held_before_its_brief_is_built_and_looked_at_again_before_it_is_ended ... FAILED
+test refused_ring_marker_tests::a_ring_that_is_queued_or_waiting_keeps_the_marker ... ok
+test refused_ring_marker_tests::both_rings_that_mark_their_sender_ask ... FAILED
+test keys_and_fresh_start_tests::typing_never_waits_on_a_message_being_pasted_into_a_pane ... FAILED
+test mcp::said_as_it_is_tests::the_retakes_line_says_what_became_of_the_dispatch ... FAILED
+test result: FAILED. 2 passed; 11 failed; 0 ignored; 0 measured; 2219 filtered out; finished in 5.82s

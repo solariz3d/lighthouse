@@ -121,7 +121,7 @@ test('app delivery is untouched: the registration\'s matcher names only the two 
   const at = main.indexOf('fn write_into_pane(');
   assert.ok(at > 0, 'premise: inject_to_pane is in main.rs');
   const body = main.slice(at, main.indexOf('\n}\n', at));
-  assert.match(body, /sess\.writer/, 'it writes into the pane\'s PTY');
+  assert.match(body, /pane_writer\(panes, pane_id\)/, 'it writes into the pane\'s PTY');   // AMENDED D761: each pane's terminal has its own writer now
   assert.doesNotMatch(body, /SendMessage|ListAgents|claude\s+-p/, 'and calls no Claude Code tool');
 });
 

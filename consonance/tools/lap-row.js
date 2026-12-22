@@ -300,8 +300,12 @@ function rows() {
     .filter(Boolean);
 }
 
+/** A row is never dated before the newest row of its lap: every reader takes a lap's newest row by `at`, so after the clock steps
+ *  back a later hand-over would be ignored until the clock caught up. */
 function append(row) {
   fs.mkdirSync(path.dirname(LEDGER), { recursive: true });
+  const newest = rows().reduce((m, r) => (r.lap === row.lap && Number(r.at) > m ? Number(r.at) : m), 0);
+  if (row.at < newest) row = { ...row, at: newest };
   fs.appendFileSync(LEDGER, JSON.stringify(row) + '\n');
   return row;
 }
@@ -1101,7 +1105,10 @@ function chain(lap, stage, holder, note, now, to, by, parts) {
   const prior = cur.filter((r) => r.stage === 'chain' && r.holder);
   const prev = prior.length ? prior[prior.length - 1] : null;
   const openRow = cur.find((r) => r.stage === 'open');
-  const windowStart = prev ? prev.at : (openRow ? openRow.at : 0);
+  // The possession began at the first of the rows in a line that name this holder: a note row keeps the baton, it does not move it.
+  let took = prior.length - 1;
+  while (took > 0 && prior[took - 1].holder === prev.holder) took -= 1;
+  const windowStart = prev ? prior[took].at : (openRow ? openRow.at : 0);
   const ctx = gateContext();
   const g = gateVerdict({
     prevHolder: prev ? prev.holder : null,
