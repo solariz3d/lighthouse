@@ -217,7 +217,7 @@ the answer to a specific failure, and the comment above the function usually nam
   The writer is one file registered twice (the status line, and a SessionStart hook): it appends one row per turn per seat of numbers only
   (the 7-day figure, cache fields, token classes) and one wake row per start to `<data>/usage-ledger.jsonl`; the reader prints, per seat,
   how far the account's 7-day figure moved on that seat's turns; with `--transcripts` (L225 A2) it also counts, per seat, the model calls from the seat's transcript and how many only wait (`isWaitCommand`, `countCalls`, `callsBySeat`; the rule is written above `isWaitCommand`). `--transcripts` and `--rereads` stream a transcript line by line (`linesOf`), so a file over 512 MB reads; `moved` counts steps above each window's high-water mark (L395). Registration is `dev/shell/install.ps1` (a `$files` row, a `$register` row
-  and the status line block); a Node tool and hook, not part of the app.
+  and the status line block); a Node tool and hook, not part of the app. With the API-credit switch on, the status line also shows the month's credit used.
 
 - `consonance/tools/job-context.js` and `job-context.test.js` (L395), fixtures in `consonance/tools/fixtures/job-context/`: the per-job context meter.
   `node consonance/tools/job-context.js <transcript.jsonl> [--json]` splits a transcript's context growth by source (start, Read, Bash, other tools,
@@ -238,8 +238,8 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/tools/credit-pace.js` and `credit-pace.test.js` (L397): the monthly API credit's pace line. `node consonance/tools/credit-pace.js
   [--ledger <file>] [--now <ISO>] [--json]` sums `usd` from the Haiku reader's ledger (`<data>/experiments/haiku-reader/usage.jsonl`) for the
   current credit cycle (`CYCLE_DAY` 27 to 27, UTC; `CREDIT_USD` 200) and prints dollars used and the per-day pace to spend the rest by the cycle's
-  end. A missing ledger prints "no ledger yet", never $0; rows outside the cycle or unreadable are counted and said. 10 node tests on a fixed clock.
-  A Node tool, not part of the app; not yet shown in the status line (`consonance/hooks/usage-ledger.js:79`).
+  end. A missing ledger prints "no ledger yet", never $0; rows outside the cycle or unreadable are counted and said. 18 node tests on a fixed clock.
+  A Node tool, not part of the app. Also the status line's credit figure: brief() and paceSince(), called by consonance/hooks/usage-ledger.js creditText; installed to ~/.claude/shell/tools/.
 - `consonance/ui/credit-switch-wiring.test.js` (L397): the Settings checkbox "Use my monthly API credit for helper jobs" (`#apicredithelpers`,
   `ui/index.html`, after the ambient location), loaded and saved by `ui/app.js` load()/persist() as `api_credit_helpers` in `~/.consonance.json`: only a
   JSON `true` ticks it, and the save writes a boolean before `save_config`. 7 node tests. (D757: the USB checkbox's wiring test beside it is deleted with the USB mode.)
