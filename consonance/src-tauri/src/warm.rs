@@ -1605,15 +1605,12 @@ fn close_small_cut_seat(app: &AppHandle, pane: &str) -> String {
         }
         answered && pane_state(&app.state::<PaneEmus>(), pane).0 == PaneGate::Ready
     });
-    if ended == Waited::Closed {
-        return "NOT cut: it was closed before it answered".to_string();
-    }
-    if ended == Waited::TimedOut {
+    if ended != Waited::Done {
         // an ask still waiting would tell the seat, later, that a /compact follows, and none would
         let pulled = app.state::<Inbox>().withdraw_tail_if(pane, CLOSE_SMALL_ASK_LABEL);
+        let why = if ended == Waited::Closed { "it closed before it answered".to_string() } else { format!("its turn after the ask did not end within {} min", CLOSE_SMALL_ASK_WAIT.as_secs() / 60) };
         return format!(
-            "NOT cut: its turn after the ask did not end within {} min{}",
-            CLOSE_SMALL_ASK_WAIT.as_secs() / 60,
+            "NOT cut: {why}{}",
             if pulled { "; the ask was still waiting and is withdrawn" } else { "" }
         );
     }
@@ -1958,7 +1955,9 @@ fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
     }
     let ring_ms = handed_back_ms();
     let Some(gen) = harvest_guard::recover(pending_cuts().lock()).begin(&pane, ring_ms) else {
-        chair_audit(app, format!("{HOW} -> {letter}: a cut for it is already being sent; the marker stands, so its next wake is fresh"));
+        // it is being compacted before newer work, or by his click: a marker left standing would set that session aside at its next start
+        retire::unmark(&data_dir(), &pane);
+        chair_audit(app, format!("{HOW} -> {letter}: left alone: a cut for it is already being sent"));
         return true;
     };
     let a = app.clone();
@@ -3307,7 +3306,8 @@ mod cut_hold_tests {
     #[test]
     fn an_ask_that_timed_out_is_taken_back_from_the_inbox() {
         let cut = body(concat!("fn close_small_cut", "_seat("));
-        let given_up = cut.split("if !ended {").nth(1).expect("the timeout").split("\n    }\n").next().unwrap();
+        // AMENDED: a seat that closed takes the same way out as one that timed out, so its ask is taken back too
+        let given_up = cut.split("if ended != Waited::Done {").nth(1).expect("the timeout").split("\n    }\n").next().unwrap();
         assert!(given_up.contains("withdraw_tail_if(pane, CLOSE_SMALL_ASK_LABEL)"), "it would promise the seat a /compact that never comes");
         assert!(cut.contains("close_small::ASK, CLOSE_SMALL_ASK_LABEL)"), "sent under the label it is looked for by");
     }

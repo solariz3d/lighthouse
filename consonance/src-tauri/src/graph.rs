@@ -652,11 +652,13 @@ pub fn red_records(ledger: &str, lap: &str, digest: &str) -> BTreeMap<String, Re
     out
 }
 
-/// Has the pass's one ring gone out, with nothing owed since? A node that was red when it went out was held back from the landing; handed
-/// on again and green, it and what follows it must reach Harmonia, so the pass is open again until it is rung once more.
+/// Has the pass's one ring gone out, with nothing owed since? A node that ring held back as red, handed on again and green, must reach
+/// Harmonia with what follows it, so the pass is open again until it is rung once more. The marker names the nodes its ring held back
+/// (`held`), because a green row can be written while the ring is on its way, before the marker; a marker without them is read by order.
 pub fn pass_rung(ledger: &str, lap: &str, digest: &str) -> bool {
     let mine = digests_of(ledger, lap, digest);
-    let (mut rung, mut red) = (false, HashSet::new());
+    let mut red: HashSet<String> = HashSet::new();
+    let mut held: Option<HashSet<String>> = None; // of the last ring; None: no ring
     for v in ledger.lines().filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok()) {
         let s = |k: &str| v.get(k).and_then(|x| x.as_str());
         if s("chain") != Some("graph-edge") || s("lap") != Some(lap) || !s("digest").is_some_and(|d| mine.contains(d)) {
@@ -664,14 +666,17 @@ pub fn pass_rung(ledger: &str, lap: &str, digest: &str) -> bool {
         }
         let (Some(from), Some(ok)) = (s("from"), v.get("ok").and_then(|x| x.as_bool())) else { continue };
         if from == END_ROW_TO {
-            rung |= ok && s("to") == Some(END_ROW_TO);
-        } else if !ok {
+            if ok && s("to") == Some(END_ROW_TO) {
+                let named = v.get("held").and_then(|h| h.as_array());
+                held = Some(named.map_or_else(|| red.clone(), |a| a.iter().filter_map(|x| x.as_str()).map(str::to_string).collect()));
+            }
+        } else if ok {
+            red.remove(from);
+        } else {
             red.insert(from.to_string());
-        } else if red.remove(from) {
-            rung = false;
         }
     }
-    rung
+    held.is_some_and(|h| h.is_subset(&red))
 }
 
 /// D735 (O): the red nodes, in the graph's order.
@@ -737,11 +742,12 @@ pub(crate) fn join_once(
     own: &serde_json::Value,
     fire: &mut dyn FnMut() -> Result<String, String>,
 ) -> Joined {
-    once(ledger, lap, digest, to, ins, Some(own), &|text| join_left(text, lap, ins, to, digest), fire)
+    once(ledger, lap, digest, to, ins, Some(own), &|text| join_left(text, lap, ins, to, digest), fire, &|| None)
 }
 
 /// The join's body (D735, O: moved out of `join_once` unchanged, so the pass's ring takes the same lock and order): the caller's
-/// row (when it has one) BEFORE the lock; then under the lock read, marker check, `left`, fire, marker. `joined` goes on the marker.
+/// row (when it has one) BEFORE the lock; then under the lock read, marker check, `left`, fire, marker. `joined` goes on the marker, and
+/// `held`, asked once the fire went out: the reds the pass's ring held back (None for a join between nodes).
 fn once(
     ledger: &Path,
     lap: &str,
@@ -751,6 +757,7 @@ fn once(
     own: Option<&serde_json::Value>,
     left: &dyn Fn(&str) -> Vec<String>,
     fire: &mut dyn FnMut() -> Result<String, String>,
+    held: &dyn Fn() -> Option<Vec<String>>,
 ) -> Joined {
     if let Some(own) = own {
         if let Err(e) = append_row(ledger, own) {
@@ -772,10 +779,16 @@ fn once(
         return Joined::Waiting(left);
     }
     match fire() {
-        Ok(how) => match append_row(ledger, &join_marker_row(lap, to, joined, now_ms(), digest)) {
-            Ok(()) => Joined::Fired(Ok(how)),
-            Err(e) => Joined::Fired(Ok(format!("{how} (the join marker was NOT written: {e}; a later caller may fire it again)"))),
-        },
+        Ok(how) => {
+            let mut marker = join_marker_row(lap, to, joined, now_ms(), digest);
+            if let Some(held) = held() {
+                marker["held"] = serde_json::json!(held);
+            }
+            match append_row(ledger, &marker) {
+                Ok(()) => Joined::Fired(Ok(how)),
+                Err(e) => Joined::Fired(Ok(format!("{how} (the join marker was NOT written: {e}; a later caller may fire it again)"))),
+            }
+        }
         Err(why) => Joined::Fired(Err(why)),
     }
 }
@@ -815,13 +828,13 @@ pub(crate) fn pass_once(
     let (lap, digest, g) = (p.reg.lap.as_str(), p.reg.digest.as_str(), &p.graph);
     let mut text = String::new();
     let mut queued = false;
-    let mut reds: Vec<String> = Vec::new();
+    let reds: std::cell::RefCell<Vec<String>> = Default::default();
     let mut fell: Option<(String, Result<String, String>)> = None;
     let mut again = false;
     let joined = once(ledger, lap, digest, END_ROW_TO, &sinks(g), own, &|t| pass_left(t, lap, g, digest), &mut || {
         let now = std::fs::read_to_string(ledger).unwrap_or_default();
         let records = red_records(&now, lap, digest);
-        reds = red_nodes(&now, lap, g, digest);
+        *reds.borrow_mut() = red_nodes(&now, lap, g, digest);
         text = pass_message(lap, g, root, &handed_back_now(ledger, lap, p), &records, &changes(&now, lap));
         again = join_fired(&now, lap, END_ROW_TO, digest);
         if again {
@@ -846,7 +859,8 @@ pub(crate) fn pass_once(
                 Ok(reply)
             }
         }
-    });
+    }, &|| Some(reds.borrow().clone()));
+    let reds = reds.into_inner();
     match joined {
         Joined::Waiting(left) => Passed::Waiting(left),
         Joined::Done => Passed::Done,
@@ -1641,7 +1655,7 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
             finish(&a, &letter, &hb, &p, root.as_deref());
         });
         if let Some(why) = fell {
-            hand_on_fell(&a, &letter, &hb, &key, &why);
+            hand_on_fell(&a, &letter, &hb, &key, &why, &p);
         }
         if let Err(e) = off {
             crate::chair_audit(&a, format!("hand_on {letter}: {key} is finished and could not be taken off the list of running hand_ons ({e}); the next launch will say it was dropped"));
@@ -1650,25 +1664,29 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
     reply
 }
 
-/// STUB: always the pane's to hand on again.
-fn fell_words(handback: &str, key: &str, why: &str, _green: bool) -> (bool, String) {
-    (false, format!("[delivery, from the app] Your hand_on of {handback} ({key}) stopped ({why}). Call hand_on again"))
+/// Who can finish a hand_on that stopped half-way (true: the chair), and what they are told. A green node's second hand_on is refused, so
+/// once its green is written only the chair can send what had not gone out.
+fn fell_words(handback: &str, key: &str, why: &str, green: bool) -> (bool, String) {
+    let head = format!("[delivery, from the app] The hand_on of {handback} ({key}) was accepted, and then the app's own code stopped on a fault while it ran ({why}).");
+    if green {
+        (true, format!("{head} Its green is on the ledger, so its pane cannot hand on again, and a next node's packet or the lap's ring to {END_TO} may not have gone out. Read the board for what {key} sent, and send the rest by hand."))
+    } else {
+        (false, format!("{head} Nothing went on from it. Call hand_on again with the same path. If it stops again, raise_pull."))
+    }
 }
 
 /// The gates, or what follows them, stopped on a fault of the app's own. The lap would wait on this node with nobody knowing, so it is
-/// said, and its pane is told to hand on again, which is safe: one whose packets went out is refused as already handed on.
-fn hand_on_fell(app: &tauri::AppHandle, letter: &str, handback: &str, key: &str, why: &str) {
+/// said, and whoever can finish it is told (`fell_words`).
+fn hand_on_fell(app: &tauri::AppHandle, letter: &str, handback: &str, key: &str, why: &str, p: &Prepared) {
     use tauri::Manager;
-    let told = match crate::read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(letter)) {
-        Some((pane, _)) => {
-            let text = format!(
-                "[delivery, from the app] Your hand_on of {handback} ({key}) was accepted, and then the app's own code stopped on a fault while \
-                 it ran ({why}). Call hand_on again with the same path. If it is refused as already handed on, nothing more is owed. If it \
-                 stops again, raise_pull."
-            );
+    let ledger = std::fs::read_to_string(crate::data_dir().join("lap.jsonl")).unwrap_or_default();
+    let (chair, text) = fell_words(handback, key, why, already_green(&ledger, &p.reg.lap, &p.from, &p.reg.digest));
+    let to = if chair { Some(crate::MAIN_SID.to_string()) } else { crate::read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(letter)).map(|(pane, _)| pane) };
+    let told = match to {
+        Some(pane) => {
             let text = crate::with_send_stamp(&text, chrono::Utc::now());
-            app.state::<crate::Inbox>().push(&pane, text, format!("hand on again: {key}"), std::time::Instant::now());
-            "its pane is told to hand on again"
+            app.state::<crate::Inbox>().push(&pane, text, format!("a hand_on stopped: {key}"), std::time::Instant::now());
+            if chair { "the chair is told, to send what did not go out" } else { "its pane is told to hand on again" }
         }
         None => "no pane has that letter, so nobody is told but this row",
     };
