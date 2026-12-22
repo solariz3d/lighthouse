@@ -1,0 +1,20 @@
+# mut3: BUILD_WALL 18.4 RUN_WALL 31.5  exit 101
+test dirs_guard_tests::a_hold_inside_the_limit_says_nothing_and_one_past_it_names_the_holder ... ok <0.000s>
+test dirs_guard_tests::the_watch_counts_its_looks_at_one_hold_and_starts_again_at_the_next ... FAILED <0.000s>
+test leave_wiring_tests::the_shutdown_block_reason_is_handed_to_windows_ending_in_a_zero ... FAILED <0.005s>
+test second_instance_tests::the_dialog_shows_the_pinned_message ... FAILED <0.008s>
+test dirs_guard_tests::no_test_takes_the_serial_lock_without_the_mark ... FAILED <0.038s>
+test test_scratch::tests::a_child_that_finishes_gives_what_output_and_status_give ... ok <0.097s>
+test test_scratch::tests::a_child_past_its_limit_is_ended_and_the_test_fails_naming_the_command ... FAILED <29.391s>
+thread 'dirs_guard_tests::the_watch_counts_its_looks_at_one_hold_and_starts_again_at_the_next' (34208) panicked at src\main.rs:7675:9:
+assertion `left == right` failed: many short holds in a row are not one long hold
+  left: 300
+ right: 0
+thread 'leave_wiring_tests::the_shutdown_block_reason_is_handed_to_windows_ending_in_a_zero' (23640) panicked at src\main.rs:29917:9:
+thread 'second_instance_tests::the_dialog_shows_the_pinned_message' (9316) panicked at src\main.rs:9900:9:
+thread 'dirs_guard_tests::no_test_takes_the_serial_lock_without_the_mark' (22908) panicked at src\main.rs:7727:9:
+assertion `left == right` failed: the lock is named somewhere other than its definition, `DirsGuard::take` and `dirs_serial`
+  left: ["drop(crate::DIRS_SERIAL.try_lock());", "let lock = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());", "let mut g = Self::on(&DIRS_SERIAL, &DIRS);", "static DIRS_SERIAL: Mutex<()> = Mutex::new(());"]
+ right: ["let lock = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());", "let mut g = Self::on(&DIRS_SERIAL, &DIRS);", "static DIRS_SERIAL: Mutex<()> = Mutex::new(());"]
+thread 'test_scratch::tests::a_child_past_its_limit_is_ended_and_the_test_fails_naming_the_command' (15868) panicked at src\test_scratch.rs:204:22:
+test result: FAILED. 2 passed; 5 failed; 0 ignored; 0 measured; 1939 filtered out; finished in 29.39s

@@ -1,0 +1,2 @@
+     Running unittests src\main.rs (/c/consonance-scratch/a-l398-target/debug/deps/consonance-bf4e1d20cf52ad15.exe)
+test result: ok. 1942 passed; 0 failed; 9 ignored; 0 measured; 0 filtered out; finished in 167.90s

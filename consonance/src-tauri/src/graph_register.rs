@@ -642,6 +642,7 @@ pub fn packet_write_problem(g: &Graph, only: Option<&[String]>, read: &mut dyn F
 
 #[cfg(test)]
 mod graph_register_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
 
     const GOOD: &str = r#"{
@@ -930,8 +931,8 @@ mod graph_register_tests {
         let repo = dir.join("repo");
         std::fs::create_dir_all(repo.join("exo_memory/loop")).unwrap();
         std::fs::write(repo.join("exo_memory/loop/graph_L370.json"), graph).unwrap();
-        let st = std::process::Command::new("git").args(["init", "-q"]).current_dir(&repo).status().unwrap();
-        assert!(st.success(), "git init");
+        let st = std::process::Command::new("git").args(["init", "-q"]).current_dir(&repo).limited().output().unwrap();
+        assert!(st.status.success(), "git init: {}", String::from_utf8_lossy(&st.stderr));
         let data = dir.join("data");
         (crate::test_scratch::Scratch::owning(dir), repo, data)
     }
@@ -941,7 +942,7 @@ mod graph_register_tests {
                          {\"stage\":\"chain\",\"lap\":\"L370\",\"chain\":\"filed\",\"at\":20}";
 
     fn git_blob(repo: &Path, rel: &str) -> String {
-        let o = std::process::Command::new("git").args(["hash-object", "--no-filters", rel]).current_dir(repo).output().unwrap();
+        let o = std::process::Command::new("git").args(["hash-object", "--no-filters", rel]).current_dir(repo).limited().output().unwrap();
         String::from_utf8(o.stdout).unwrap().trim().to_string()
     }
 
@@ -1015,7 +1016,7 @@ mod graph_register_tests {
 
     /// A file at a commit of this repository, or None (the real inputs of the packet-vs-gate class).
     pub(crate) fn at(sha: &str, rel: &str) -> Option<String> {
-        let o = std::process::Command::new("git").args(["show", &format!("{sha}:{rel}")]).current_dir(env!("CARGO_MANIFEST_DIR")).output().unwrap();
+        let o = std::process::Command::new("git").args(["show", &format!("{sha}:{rel}")]).current_dir(env!("CARGO_MANIFEST_DIR")).limited().output().unwrap();
         o.status.success().then(|| String::from_utf8(o.stdout).unwrap())
     }
     /// The lap's graph at `graph_sha`, its packets at `packet_sha`, through the registration's check.

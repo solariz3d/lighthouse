@@ -64,6 +64,100 @@ impl Drop for Scratch {
     }
 }
 
+/// How long a test waits for one child process (git, node, cmd) before it gives up on it. These finish in well under a
+/// second; the room is for a loaded machine.
+pub const CHILD_LIMIT: std::time::Duration = std::time::Duration::from_secs(60);
+
+/// A limit on the child processes tests start: `cmd.limited().output()` in place of `cmd.output()`.
+///
+/// A child that waits for good (a prompt nobody answers, a signing agent's window) used to stop the whole run with nothing
+/// said. Past `CHILD_LIMIT` the child and whatever it started are ended, and the test fails saying which command it waited for.
+pub trait Limited {
+    fn limited(&mut self) -> LimitedCommand<'_>;
+}
+
+impl Limited for std::process::Command {
+    fn limited(&mut self) -> LimitedCommand<'_> {
+        LimitedCommand(self)
+    }
+}
+
+pub struct LimitedCommand<'a>(&'a mut std::process::Command);
+
+impl LimitedCommand<'_> {
+    /// `Command::output`, with the limit.
+    pub fn output(self) -> std::io::Result<std::process::Output> {
+        output_within(self.0, CHILD_LIMIT)
+    }
+    /// `Command::status`, with the limit. The child's output is collected and dropped, not shown.
+    pub fn status(self) -> std::io::Result<std::process::ExitStatus> {
+        self.output().map(|o| o.status)
+    }
+}
+
+/// Run `cmd` to its end and return its output, or end it and panic once `limit` has passed. Stdin is closed and both
+/// streams are collected, as `Command::output` does.
+pub fn output_within(cmd: &mut std::process::Command, limit: std::time::Duration) -> std::io::Result<std::process::Output> {
+    use std::process::Stdio;
+    let what = format!("{cmd:?}");
+    let child = cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()?;
+    wait_within(child, limit, &what)
+}
+
+/// `Child::wait_with_output` with a limit, for a child the test started itself (one it writes to, say). Past the limit the
+/// child's tree is told to end and the test fails naming `what`, and saying whether the tree did end.
+pub fn wait_within(child: std::process::Child, limit: std::time::Duration, what: &str) -> std::io::Result<std::process::Output> {
+    let pid = child.id();
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let _ = tx.send(child.wait_with_output());
+    });
+    match rx.recv_timeout(limit) {
+        Ok(out) => out,
+        Err(_) => {
+            end_tree(pid);
+            // The wait above ends when the child has exited AND nothing holds its output any more, so its return is the
+            // proof that the whole tree is gone. A process the child started and left behind can still hold the output
+            // after the child's own exit; the tree kill cannot reach that one, and the failure says so.
+            let ended = rx.recv_timeout(END_TREE_LIMIT).is_ok();
+            panic!(
+                "waited {limit:?} for a child process that did not finish, and {}: {what}",
+                if ended { "ended it" } else { "could not end it (a process it started still holds its output)" }
+            );
+        }
+    }
+}
+
+/// How long ending a process tree may take before the caller goes on without it.
+const END_TREE_LIMIT: std::time::Duration = std::time::Duration::from_secs(5);
+
+/// End a process and everything it started. Used on a child past its limit, and by the lock watch on the test process itself.
+/// It gives the system's own tool `END_TREE_LIMIT` and no longer: both callers are on their way to failing by name, and
+/// neither may wait for good on this.
+pub fn end_tree(pid: u32) {
+    use std::os::windows::process::CommandExt;
+    use std::process::Stdio;
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    let Ok(mut kill) = std::process::Command::new("taskkill")
+        .args(["/PID", &pid.to_string(), "/T", "/F"])
+        .creation_flags(CREATE_NO_WINDOW)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
+    else {
+        return;
+    };
+    let give_up = std::time::Instant::now() + END_TREE_LIMIT;
+    while std::time::Instant::now() < give_up {
+        if !matches!(kill.try_wait(), Ok(None)) {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(25));
+    }
+    let _ = kill.kill();
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -117,6 +211,43 @@ mod tests {
         fn takes_path(p: &Path) -> bool { p.is_absolute() }
         assert!(takes_path(&s));
         assert_eq!(s.join("x"), unique("deref").join("x"));
+    }
+
+    #[test]
+    fn a_child_that_finishes_gives_what_output_and_status_give() {
+        use std::process::Command;
+        let o = Command::new("cmd").args(["/C", "echo hello& exit 3"]).limited().output().expect("cmd starts");
+        assert_eq!(String::from_utf8_lossy(&o.stdout).trim(), "hello");
+        assert_eq!(o.status.code(), Some(3));
+        assert_eq!(Command::new("cmd").args(["/C", "exit 5"]).limited().status().expect("cmd starts").code(), Some(5));
+        assert!(Command::new("no-such-program-zz").limited().output().is_err(), "a program that cannot start is an error, as it was, not a panic");
+    }
+
+    #[test]
+    fn a_child_past_its_limit_is_ended_and_the_test_fails_naming_the_command() {
+        use std::process::Command;
+        let started = std::time::Instant::now();
+        let r = std::panic::catch_unwind(|| {
+            output_within(Command::new("cmd").args(["/C", "ping -n 30 127.0.0.1 >nul"]), std::time::Duration::from_millis(400))
+        });
+        let said = r.expect_err("a child past its limit must fail the test");
+        let said = said.downcast_ref::<String>().cloned().unwrap_or_default();
+        assert!(said.contains("did not finish") && said.contains("ping -n 30"), "the failure does not name the command: {said:?}");
+        // "ended it" is said only once the child's output has closed, which the ping (it holds that output for 30 s) allows
+        // only by being gone: the tree was ended, not just given up on
+        assert!(said.contains("and ended it:"), "the child's tree was not ended: {said:?}");
+        assert!(started.elapsed() < std::time::Duration::from_secs(20), "the wait was not cut at its limit: {:?}", started.elapsed());
+    }
+
+    #[test]
+    fn a_child_the_test_feeds_is_waited_for_with_the_same_limit() {
+        use std::io::Write;
+        use std::process::{Command, Stdio};
+        // findstr with the pattern "start of line" prints every line it is fed, and ends when its input does
+        let mut child = Command::new("findstr").arg("^").stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().expect("findstr starts");
+        child.stdin.take().expect("its stdin").write_all(b"fed\r\n").expect("write to the child");
+        let o = wait_within(child, CHILD_LIMIT, "findstr ^").expect("the child finishes");
+        assert_eq!(String::from_utf8_lossy(&o.stdout).trim(), "fed");
     }
 
     #[test]

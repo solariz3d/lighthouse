@@ -1762,6 +1762,7 @@ fn ring_main(app: &tauri::AppHandle, letter: &str, p: &Prepared, text: &str) -> 
 
 #[cfg(test)]
 mod tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
 
     const G: &str = r#"{"lap":"D900","base":{"C:/r":"abc"},
@@ -2245,8 +2246,9 @@ mod tests {
                     .iter()
                     .map(|me| {
                         s.spawn(move || {
-                            let own = edge_row("D901", me, Some(END_ROW_TO), &["scope".into()], true, 1, "d1");
+                            // the barrier first: a panic ahead of it would leave the other thread waiting on it for good
                             br.wait();
+                            let own = edge_row("D901", me, Some(END_ROW_TO), &["scope".into()], true, 1, "d1");
                             join_once(fr, "D901", "d1", sr, END_ROW_TO, &own, &mut || {
                                 rr.fetch_add(1, SeqCst);
                                 std::thread::sleep(std::time::Duration::from_millis(15));
@@ -3044,7 +3046,7 @@ mod tests {
     }
 
     fn sh(repo: &Path, args: &[&str]) -> String {
-        let o = std::process::Command::new("git").args(args).current_dir(repo).output().unwrap();
+        let o = std::process::Command::new("git").args(args).current_dir(repo).limited().output().unwrap();
         assert!(o.status.success(), "git {args:?}: {}", String::from_utf8_lossy(&o.stderr));
         String::from_utf8(o.stdout).unwrap().trim().to_string()
     }
@@ -3353,7 +3355,7 @@ mod tests {
         std::fs::create_dir_all(&outside).unwrap();
         std::fs::write(outside.join("p.md"), "elsewhere\n").unwrap();
         let link = x.repo.join("exo_memory/loop/out");
-        let ok = std::process::Command::new("cmd").args(["/C", "mklink", "/J"]).arg(link.to_string_lossy().replace('/', "\\")).arg(outside.to_string_lossy().replace('/', "\\")).output().map(|o| o.status.success()).unwrap_or(false);
+        let ok = std::process::Command::new("cmd").args(["/C", "mklink", "/J"]).arg(link.to_string_lossy().replace('/', "\\")).arg(outside.to_string_lossy().replace('/', "\\")).limited().output().map(|o| o.status.success()).unwrap_or(false);
         assert!(ok, "control: the junction was made");
         let g = crate::graph_register::parse(&V1.replace("LAP", "D986").replacen("exo_memory/loop/p1.md", "exo_memory/loop/out/p.md", 1)).unwrap();
         let why = root_packet_problem(&x.repo, &g);
@@ -3562,7 +3564,7 @@ mod tests {
         let link = x.repo.join("exo_memory").join("j");
         let st = std::process::Command::new("cmd")
             .args(["/C", "mklink", "/J", &link.display().to_string().replace('/', "\\"), &outside.display().to_string().replace('/', "\\")])
-            .output()
+            .limited().output()
             .unwrap();
         assert!(st.status.success(), "{}", String::from_utf8_lossy(&st.stderr));
         let g = crate::graph_register::parse(&v2("").replace("LAP", "D987").replacen("exo_memory/loop/p4.md", "exo_memory/j/p.md", 1)).unwrap();

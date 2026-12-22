@@ -3313,6 +3313,7 @@ fn seal_gate_at(seal: Option<&str>, text: &str, repo: Option<&std::path::Path>) 
 /// is read or written. Needs `git` on PATH.
 #[cfg(test)]
 mod seal_gate_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
     use std::path::{Path, PathBuf};
     use std::process::Command;
@@ -3321,7 +3322,7 @@ mod seal_gate_tests {
     const QUESTION: &str = "which of these eighteen numbered claims are false";
 
     fn git(dir: &Path, args: &[&str]) -> String {
-        let o = Command::new("git").arg("-C").arg(dir).args(args).output().expect("git on PATH");
+        let o = Command::new("git").arg("-C").arg(dir).args(args).limited().output().expect("git on PATH");
         assert!(o.status.success(), "fixture git {args:?} failed: {}", String::from_utf8_lossy(&o.stderr));
         String::from_utf8_lossy(&o.stdout).trim().to_string()
     }
@@ -3569,7 +3570,7 @@ mod seal_gate_tests {
         let (fx, rel, _, _) = sealed("f6b");
         let seal_commit = git(&fx.work, &["log", "-1", "--format=%H", "--", &rel]);
         let other = fx.base.join("other");
-        let o = Command::new("git").args(["clone", "--quiet"]).arg(&fx.origin).arg(&other).output().unwrap();
+        let o = Command::new("git").args(["clone", "--quiet"]).arg(&fx.origin).arg(&other).limited().output().unwrap();
         assert!(o.status.success());
         git(&other, &["reset", "--quiet", "--hard", "HEAD~1"]);
         git(&other, &["push", "--quiet", "--force", "origin", "main"]);
@@ -4661,6 +4662,7 @@ mod digest_at_ring_tests {
 /// gate with the real git runner. Needs `git` on PATH.
 #[cfg(test)]
 mod digest_committed_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
     use std::path::{Path, PathBuf};
     use std::process::Command;
@@ -4673,7 +4675,7 @@ mod digest_committed_tests {
     static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
     fn git(dir: &Path, args: &[&str]) -> String {
-        let o = Command::new("git").arg("-C").arg(dir).args(args).output().expect("git on PATH");
+        let o = Command::new("git").arg("-C").arg(dir).args(args).limited().output().expect("git on PATH");
         assert!(o.status.success(), "fixture git {args:?} failed: {}", String::from_utf8_lossy(&o.stderr));
         String::from_utf8_lossy(&o.stdout).trim().to_string()
     }
@@ -4685,7 +4687,7 @@ mod digest_committed_tests {
             .stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().expect("git on PATH");
         use std::io::Write;
         o.stdin.as_ref().unwrap().write_all(body.as_bytes()).unwrap();
-        String::from_utf8_lossy(&o.wait_with_output().unwrap().stdout).trim().to_string()
+        String::from_utf8_lossy(&crate::test_scratch::wait_within(o, crate::test_scratch::CHILD_LIMIT, "git hash-object --stdin").unwrap().stdout).trim().to_string()
     }
 
     struct Fx {
@@ -4695,7 +4697,7 @@ mod digest_committed_tests {
     }
 
     fn clone_into(origin: &Path, dir: &Path) {
-        let o = Command::new("git").args(["clone", "--quiet"]).arg(origin).arg(dir).output().expect("git on PATH");
+        let o = Command::new("git").args(["clone", "--quiet"]).arg(origin).arg(dir).limited().output().expect("git on PATH");
         assert!(o.status.success(), "fixture clone failed: {}", String::from_utf8_lossy(&o.stderr));
         for (k, v) in [("user.email", "fixture@digest.gate"), ("user.name", "fixture"), ("core.autocrlf", "false")] {
             git(dir, &["config", k, v]);
@@ -4983,7 +4985,7 @@ mod digest_committed_tests {
         std::fs::create_dir_all(link.parent().unwrap()).unwrap();
         // Backslashes: cmd reads a `/` in a path as a switch.
         let back = |p: &Path| p.to_string_lossy().replace('/', "\\");
-        let o = Command::new("cmd").arg("/c").arg("mklink").arg("/J").arg(back(&link)).arg(back(&outside)).output().expect("cmd");
+        let o = Command::new("cmd").arg("/c").arg("mklink").arg("/J").arg(back(&link)).arg(back(&outside)).limited().output().expect("cmd");
         assert!(o.status.success(), "fixture junction failed: {}", String::from_utf8_lossy(&o.stderr));
         assert!(wt.join(P).is_file(), "control: the file reads through the junction");
         let mut missed = Vec::new();
@@ -5199,6 +5201,7 @@ fn refused_map_row(who: &str, text: &str) -> String {
 
 #[cfg(test)]
 mod map_gate_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
     use crate::trailer::GateMode::{Light, Strict};
 
@@ -5431,7 +5434,7 @@ mod map_gate_tests {
         let dir = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("map-gate-{}-{}-{n}", std::process::id(), now_ms())));
         std::fs::create_dir_all(dir.join("src")).unwrap();
         let sh = |args: &[&str]| {
-            let o = std::process::Command::new("git").arg("-C").arg(&*dir).args(["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]).args(args).output().expect("git");
+            let o = std::process::Command::new("git").arg("-C").arg(&*dir).args(["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]).args(args).limited().output().expect("git");
             assert!(o.status.success(), "git {args:?}: {}", String::from_utf8_lossy(&o.stderr));
             String::from_utf8_lossy(&o.stdout).trim().to_string()
         };
@@ -6760,7 +6763,8 @@ mod send_to_pane_tests {
             let (r, got) = tokio::join!(s.send_to_pane(args("B", "exo_memory/research/zz_probe.md")), actuator);
             (text_of(r.unwrap()), got)
         });
-        assert_eq!(got, Some(("B".to_string(), "exo_memory/research/zz_probe.md".to_string())));
+        assert_eq!(got, Some(("B".to_string(), "exo_memory/research/zz_probe.md".to_string())),
+            "waited up to 5 s for send_to_pane's command to reach the actuator; the verb answered: {out}");
         assert_eq!(out, "delivered (actuator stand-in)", "the actuator's answer is the librarian's");
         let b: Vec<String> = s.board.lock().unwrap().iter().map(|e| e.text.clone()).collect();
         assert!(!b.iter().any(|t| t.contains("send_to_pane REFUSED")), "{b:?}");
@@ -6854,7 +6858,10 @@ mod board_room_tests {
                 std::fs::write(room.data.join("board.jsonl"), "{}\n").expect("the room's board file");
             }
         };
-        let (a, b) = (std::thread::spawn(run), std::thread::spawn(run));
+        // named after this row, so the lock's watch can say whose thread holds it
+        let me = std::thread::current().name().unwrap_or("rooms_taken_back_to_back").to_string();
+        let on = |n: u8| std::thread::Builder::new().name(format!("{me} (thread {n})")).spawn(run).expect("start a thread");
+        let (a, b) = (on(1), on(2));
         let (a, b) = (a.join(), b.join());
         assert!(a.is_ok() && b.is_ok(), "a room could not be made while another was being put away");
     }
@@ -6910,6 +6917,7 @@ mod board_room_tests {
 
 #[cfg(test)]
 mod haiku_read_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
 
     fn root() -> std::path::PathBuf {
@@ -6924,7 +6932,7 @@ mod haiku_read_tests {
         let (p, q) = ("consonance/private/no-such.md", "what is in it?");
         let tool = r.join("consonance").join("tools").join("haiku-reader.js");
         let by_hand = std::process::Command::new("node").arg(&tool).args(["--path", p, "--question", q]).current_dir(&r)
-            .output().expect("node on PATH");
+            .limited().output().expect("node on PATH");
         let by_hand = String::from_utf8_lossy(&by_hand.stdout).into_owned();
         let via_verb = haiku_read_run(&r, p, q);
         assert!(via_verb.starts_with("haiku-reader REFUSED: ") && !via_verb.contains("no-such.md"), "{via_verb}");

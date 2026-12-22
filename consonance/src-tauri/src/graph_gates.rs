@@ -549,6 +549,7 @@ fn says_hold(line: &str) -> bool {
 
 #[cfg(test)]
 mod graph_gates_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
     use std::collections::HashMap;
 
@@ -820,7 +821,7 @@ mod graph_gates_tests {
     const NAME_STATUS: &str = "W|-c core.quotePath=false diff --no-renames --name-status 912d7bf23aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa cccccccccccccccccccccccccccccccccccccccc";
 
     fn repo_git(args: &[&str]) -> String {
-        let o = std::process::Command::new("git").args(args).current_dir(env!("CARGO_MANIFEST_DIR")).output().unwrap();
+        let o = std::process::Command::new("git").args(args).current_dir(env!("CARGO_MANIFEST_DIR")).limited().output().unwrap();
         assert!(o.status.success(), "git {args:?}: {}", String::from_utf8_lossy(&o.stderr));
         String::from_utf8(o.stdout).unwrap()
     }
@@ -1217,7 +1218,7 @@ mod graph_gates_tests {
         let repo = dir.join("repo");
         std::fs::create_dir_all(repo.join("src")).unwrap();
         let git = |a: &[&str]| {
-            let o = std::process::Command::new("git").args(["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]).args(a).current_dir(&repo).output().unwrap();
+            let o = std::process::Command::new("git").args(["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]).args(a).current_dir(&repo).limited().output().unwrap();
             assert!(o.status.success(), "git {a:?}: {}", String::from_utf8_lossy(&o.stderr));
             String::from_utf8(o.stdout).unwrap().trim().to_string()
         };

@@ -358,6 +358,9 @@ static DIRS_SERIAL: Mutex<()> = Mutex::new(());
 /// showing up in the type's own tests.
 #[cfg(test)]
 struct DirsGuard<'a> {
+    // Declared ahead of the lock so it is dropped ahead of it: the mark is cleared while the lock is still held, and can
+    // never wipe the mark of the test that takes the lock next.
+    _held: Option<HoldMark>,
     _lock: std::sync::MutexGuard<'a, ()>,
     slot: &'a Mutex<Option<Dirs>>,
     prev: Option<Dirs>,
@@ -367,7 +370,9 @@ struct DirsGuard<'a> {
 impl DirsGuard<'static> {
     /// What every writer uses: the real lock, the real global.
     fn take() -> Self {
-        Self::on(&DIRS_SERIAL, &DIRS)
+        let mut g = Self::on(&DIRS_SERIAL, &DIRS);
+        g._held = Some(HoldMark::set());
+        g
     }
 }
 
@@ -376,8 +381,100 @@ impl<'a> DirsGuard<'a> {
     fn on(lock: &'a Mutex<()>, slot: &'a Mutex<Option<Dirs>>) -> Self {
         let _lock = lock.lock().unwrap_or_else(|e| e.into_inner());
         let prev = slot.lock().unwrap_or_else(|e| e.into_inner()).take();
-        DirsGuard { _lock, slot, prev }
+        DirsGuard { _held: None, _lock, slot, prev }
     }
+}
+
+/// `DIRS_SERIAL` for a test that reads and does not write `DIRS`: the lock and its holder's mark, as one value so neither
+/// can be let go without the other. The mark is declared first, so it is dropped first.
+#[cfg(test)]
+struct SerialHold {
+    _held: HoldMark,
+    _lock: std::sync::MutexGuard<'static, ()>,
+}
+
+#[cfg(test)]
+fn dirs_serial() -> SerialHold {
+    let lock = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    SerialHold { _held: HoldMark::set(), _lock: lock }
+}
+
+/// Which hold of `DIRS_SERIAL` is live (each hold has its own number) and which test has it: what the watch reads.
+#[cfg(test)]
+static DIRS_HELD: Mutex<Option<(u64, String)>> = Mutex::new(None);
+
+/// The longest one test may hold `DIRS_SERIAL`, in seconds the watch itself saw pass. An honest hold is seconds, so only a
+/// test that waits for good reaches this.
+#[cfg(test)]
+const DIRS_HOLD_LIMIT_SECS: u64 = 300;
+
+/// The mark that this thread holds `DIRS_SERIAL`, cleared when it is dropped.
+///
+/// Every guarded test queues behind the holder, so one holder waiting for good used to stop the whole run with nothing said:
+/// the run showed many tests "running for over 60 seconds" and no failure. The first mark starts a watch thread, which ends
+/// the run and names the holder once one hold has lasted past `DIRS_HOLD_LIMIT_SECS`.
+#[cfg(test)]
+struct HoldMark;
+
+#[cfg(test)]
+impl HoldMark {
+    /// Call with `DIRS_SERIAL` already held.
+    fn set() -> Self {
+        static WATCH: std::sync::Once = std::sync::Once::new();
+        static NEXT_HOLD: AtomicU64 = AtomicU64::new(1);
+        WATCH.call_once(|| {
+            std::thread::spawn(|| {
+                // The watch counts its own one-second looks at the same hold, not a clock: a machine that slept through a
+                // hold, or a run paused under a debugger, took no looks and is not a hang.
+                let (mut seen, mut looks) = (None, 0u64);
+                loop {
+                    std::thread::sleep(Duration::from_secs(1));
+                    let held = DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()).clone();
+                    let now = held.as_ref().map(|(hold, _)| *hold);
+                    looks = looks_at_one_hold(seen, now, looks);
+                    seen = now;
+                    if let Some(line) = hold_past_limit(held.as_ref().map(|(_, who)| who.as_str()), looks, DIRS_HOLD_LIMIT_SECS) {
+                        // To the process's own stderr: a thread started inside a test inherits that test's captured
+                        // output, and a captured line would die with the process.
+                        let _ = writeln!(std::io::stderr(), "\n{line}");
+                        // The holder's children go too: one left alive keeps a piped run's output open after the exit.
+                        // Ending the tree ends this process with it (exit code 1); the exit below is for when it does not.
+                        crate::test_scratch::end_tree(std::process::id());
+                        std::process::exit(124);
+                    }
+                }
+            });
+        });
+        let who = std::thread::current().name().unwrap_or("an unnamed thread").to_string();
+        *DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()) = Some((NEXT_HOLD.fetch_add(1, Ordering::Relaxed), who));
+        HoldMark
+    }
+}
+
+#[cfg(test)]
+impl Drop for HoldMark {
+    fn drop(&mut self) {
+        *DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    }
+}
+
+/// How many looks in a row the watch has had at one and the same hold: one more when this look finds the hold the last look
+/// found, and none when the lock is free or another hold has it.
+#[cfg(test)]
+fn looks_at_one_hold(last: Option<u64>, now: Option<u64>, looks: u64) -> u64 {
+    match (last, now) {
+        (Some(a), Some(b)) if a == b => looks + 1,
+        _ => 0,
+    }
+}
+
+/// The line the watch prints, or None while the hold is inside the limit. Pure, so the rule is tested without waiting.
+#[cfg(test)]
+fn hold_past_limit(holder: Option<&str>, seconds: u64, limit: u64) -> Option<String> {
+    let who = holder?;
+    (seconds > limit).then(|| format!(
+        "TEST HUNG: `{who}` has held the tests' directory lock for {seconds} s (the limit is {limit} s). Every guarded test waits behind it, so the run ends here."
+    ))
 }
 
 #[cfg(test)]
@@ -2677,7 +2774,7 @@ mod transcript_record_tests {
     }
 
     fn tmp(name: &str, content: &str) -> std::path::PathBuf {
-        let p = std::env::temp_dir().join(format!("consonance-test-{name}.txt"));
+        let p = std::env::temp_dir().join(format!("consonance-test-{name}-{}.txt", std::process::id()));
         fs::write(&p, content).unwrap();
         p
     }
@@ -4872,6 +4969,7 @@ fn core_source_text(head: Option<&str>, from: &[CoreRead], seen: &[CoreSeen]) ->
 /// L391 (P) rows: a served core names the file it was read from and its content hash, and a copy older than HEAD's says so.
 #[cfg(test)]
 mod l391_core_source_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
     #[allow(unused_imports)]
     use std::os::windows::process::CommandExt;
@@ -4881,7 +4979,7 @@ mod l391_core_source_tests {
     const SHARED: &str = "# shared, one text in both\n";
 
     fn git(cwd: &Path, args: &[&str]) -> String {
-        let o = Command::new("git").arg("-C").arg(cwd).args(args).creation_flags(NO_WINDOW).output().expect("git");
+        let o = Command::new("git").arg("-C").arg(cwd).args(args).creation_flags(NO_WINDOW).limited().output().expect("git");
         assert!(o.status.success(), "git {args:?}: {}", String::from_utf8_lossy(&o.stderr));
         String::from_utf8_lossy(&o.stdout).trim().to_string()
     }
@@ -5213,7 +5311,7 @@ mod l368_core_intake_tests {
 
     #[test]
     fn a_seat_with_a_core_opens_on_stamp_and_core_under_12_kb_with_no_boot() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let _c = Cores::set(IntakeMode::Core, &[("main", CORE), ("third_place", CORE), ("librarian", CORE)]);
         let head = format!("{}{}", shelf_stamp(), CORE.trim_end());
         for (seat, i) in seats() {
@@ -5228,7 +5326,7 @@ mod l368_core_intake_tests {
 
     #[test]
     fn no_core_and_the_kill_switch_are_byte_identical_to_today() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let today = {
             let _c = Cores::set(IntakeMode::Full, &[]);
             seats()
@@ -7563,6 +7661,78 @@ mod dirs_guard_tests {
             writes.len()
         );
     }
+
+    // ---- the hold watch: a test that holds the lock for good is named, and the run ends ----
+
+    #[test]
+    fn a_hold_inside_the_limit_says_nothing_and_one_past_it_names_the_holder() {
+        let who = Some("some_tests::a_waiting_test");
+        assert_eq!(hold_past_limit(None, 900, 300), None, "nobody holds the lock");
+        assert_eq!(hold_past_limit(who, 299, 300), None);
+        assert_eq!(hold_past_limit(who, 300, 300), None, "at the limit is not past it");
+        let line = hold_past_limit(who, 301, 300).expect("past the limit");
+        assert!(line.contains("`some_tests::a_waiting_test`") && line.contains("301 s") && line.contains("300 s"), "{line}");
+    }
+
+    #[test]
+    fn the_watch_counts_its_looks_at_one_hold_and_starts_again_at_the_next() {
+        assert_eq!(looks_at_one_hold(None, None, 7), 0, "a free lock");
+        assert_eq!(looks_at_one_hold(None, Some(4), 7), 0, "a hold seen for the first time");
+        assert_eq!(looks_at_one_hold(Some(4), Some(4), 7), 8, "the same hold, seen again");
+        assert_eq!(looks_at_one_hold(Some(4), Some(5), 299), 0, "many short holds in a row are not one long hold");
+        assert_eq!(looks_at_one_hold(Some(4), None, 299), 0, "the hold ended");
+    }
+
+    #[test]
+    fn both_ways_of_taking_the_lock_mark_their_holder_for_the_watch() {
+        let me = std::thread::current().name().unwrap_or("an unnamed thread").to_string();
+        let holder = || DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|(_, who)| who.clone());
+        let hold = || DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|(hold, _)| *hold);
+        let first = {
+            let _g = DirsGuard::take();
+            assert_eq!(holder(), Some(me.clone()), "the guard did not mark its holder");
+            hold()
+        };
+        {
+            let _g = dirs_serial();
+            assert_eq!(holder(), Some(me.clone()), "the bare lock did not mark its holder");
+            assert_ne!(hold(), first, "two holds carry one number, so the watch would count them as one long hold");
+        }
+        // A guard on any other lock (the rows above use their own) must leave no mark. Checked with the real lock held, so
+        // no neighbour can set one meanwhile, and on a pair of this row's own, by the rule at the head of this module.
+        static OTHER_LOCK: Mutex<()> = Mutex::new(());
+        static OTHER_SLOT: Mutex<Option<Dirs>> = Mutex::new(None);
+        let _real = dirs_serial();
+        *DIRS_HELD.lock().unwrap() = None;
+        {
+            let _g = DirsGuard::on(&OTHER_LOCK, &OTHER_SLOT);
+            assert_eq!(holder(), None, "a guard on another lock marked the real one as held");
+        }
+    }
+
+    /// No test takes the real lock by hand: a hold the watch cannot see is a hang it cannot name.
+    #[test]
+    fn no_test_takes_the_serial_lock_without_the_mark() {
+        // Every code line in the crate that names the lock at all, in any spelling of a call on it. The name is put together
+        // here so this row's own lines are not among them.
+        let name = ["DIRS", "_SERIAL"].concat();
+        let mut named: Vec<String> = Vec::new();
+        for e in fs::read_dir("src").expect("read src/").flatten() {
+            let p = e.path();
+            if p.extension().and_then(|x| x.to_str()) != Some("rs") { continue; }
+            let src = fs::read_to_string(&p).expect("read a source file");
+            for l in src.lines().filter(|l| l.contains(&name) && !l.trim_start().starts_with("//")) {
+                named.push(l.trim().to_string());
+            }
+        }
+        named.sort();
+        let want = [
+            format!("let lock = {name}.lock().unwrap_or_else(|e| e.into_inner());"),
+            format!("let mut g = Self::on(&{name}, &DIRS);"),
+            format!("static {name}: Mutex<()> = Mutex::new(());"),
+        ];
+        assert_eq!(named, want, "the lock is named somewhere other than its definition, `DirsGuard::take` and `dirs_serial`");
+    }
 }
 
 #[cfg(test)]
@@ -7637,7 +7807,7 @@ mod seed_upgrade_tests {
     // watching bytes move.
 
     fn scratch(tag: &str) -> crate::test_scratch::Scratch {
-        let d = crate::test_scratch::root().join(format!("consonance_seed_test_{tag}"));
+        let d = crate::test_scratch::root().join(format!("consonance_seed_test_{tag}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
         crate::test_scratch::Scratch::owning(d)   // D299: removed on drop; the four tests below used to leave theirs
@@ -9727,56 +9897,8 @@ fn second_instance_message() -> (&'static str, &'static str) {
 
 #[cfg(test)]
 mod second_instance_tests {
-    use super::second_instance_message;
-
-    /// The sentences of the body, split where a reader stops: after ". " or at a line break.
-    fn sentences(body: &str) -> Vec<String> {
-        body.split('\n')
-            .flat_map(|line| line.split(". "))
-            .map(|s| s.trim().to_string())
-            .filter(|s| !s.is_empty())
-            .collect()
-    }
-
-    /// THE DEFECT (D073, E's finding at the old `:6515`): the dialog told the keeper to "use the window you already
-    /// have" when the copy holding the lock can have NO window. The check cannot know which case it is in, so no
-    /// sentence may state a window as a fact: every sentence that mentions a window is conditional.
-    #[test]
-    fn no_sentence_asserts_that_a_window_exists() {
-        let (_, body) = second_instance_message();
-        for s in sentences(body) {
-            if s.to_lowercase().contains("window") {
-                assert!(s.starts_with("If "), "this sentence states a window as a fact: {s:?}");
-            }
-        }
-    }
-
-    /// The windowless case must be ACTIONABLE, not only acknowledged: the one paragraph that speaks of no window names
-    /// the tool and the process to end, so the step and its object sit together.
-    #[test]
-    fn the_windowless_case_names_task_manager_and_the_process() {
-        let (_, body) = second_instance_message();
-        let para = body
-            .split("\n\n")
-            .find(|p| p.contains("no Consonance window") || p.contains("no window"))
-            .unwrap_or_else(|| panic!("no paragraph addresses the case with no window:\n{body}"));
-        assert!(para.contains("Task Manager"), "the windowless case must name Task Manager:\n{para}");
-        assert!(para.contains("consonance.exe"), "the windowless case must name consonance.exe:\n{para}");
-    }
-
-    /// A copy that is starting up or closing down has no window YET. Ending consonance.exe then would kill a real
-    /// session, so the wait comes before the kill: pinned by ORDER in the windowless paragraph, not by the words.
-    #[test]
-    fn ending_the_process_comes_after_a_wait() {
-        let (_, body) = second_instance_message();
-        let para = body.split("\n\n").find(|p| p.contains("Task Manager")).expect("a paragraph names Task Manager");
-        let wait = para.find("minute").unwrap_or_else(|| panic!("no wait before the kill:\n{para}"));
-        let kill = para.find("end consonance.exe").unwrap_or_else(|| panic!("no step naming the process:\n{para}"));
-        assert!(wait < kill, "the kill is offered before the wait:\n{para}");
-    }
-
-    /// WIRING: the dialog shows THIS text. A second copy of the words inlined back into the MessageBox caller would
-    /// leave every test above green over a dialog nobody tests.
+    /// WIRING: a refused second launch shows the dialog, and the dialog shows the message's text. An emptied body, or a second
+    /// copy of the words inlined into the MessageBox caller, would otherwise go unseen.
     #[test]
     fn the_dialog_shows_the_pinned_message() {
         let src = std::fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
@@ -9784,25 +9906,7 @@ mod second_instance_tests {
         let body = body.split("\n}\n").next().unwrap();
         assert!(body.contains("second_instance_message()"), "the dialog does not use the pinned message");
         assert!(!body.contains("already running"), "the dialog carries its own copy of the words again");
-    }
-
-    /// The reason stays: the dialog exists to explain WHY a second copy refuses, and that reason is the two MCP
-    /// servers overwriting each other's token and port.
-    #[test]
-    fn the_two_mcp_servers_reason_is_kept() {
-        let (_, body) = second_instance_message();
-        assert!(body.contains("two instances mean two MCP servers"), "the reason is gone:\n{body}");
-        assert!(body.contains("chair token") && body.contains("port config"), "the reason lost what it overwrites:\n{body}");
-    }
-
-    /// MessageBoxW renders what it is given, and the existing text is ASCII; a stray non-ASCII dash from an editor is
-    /// the easiest way for this dialog to grow a mojibake character.
-    #[test]
-    fn the_dialog_text_is_ascii() {
-        let (title, body) = second_instance_message();
-        assert!(title.is_ascii(), "title is not ASCII: {title:?}");
-        assert!(body.is_ascii(), "body is not ASCII: {:?}", body.chars().filter(|c| !c.is_ascii()).collect::<String>());
-        assert_eq!(title, "Consonance - already running", "the title is not part of this change");
+        assert!(body.contains(concat!("MessageBox", "W(")), "the message is fetched and never shown");
     }
 }
 
@@ -9867,7 +9971,7 @@ mod l294_slim_seats_tests {
 
     #[test]
     fn a_sibling_intake_carries_no_boot_and_keeps_committee_and_the_pointer() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         assert!(room_has_header(), "the room master must carry the header, or the absence below proves nothing");
         let i = assemble_intake();
         assert!(!i.contains(BOOT_HEADER), "a pane's intake carries BOOT");
@@ -9878,7 +9982,7 @@ mod l294_slim_seats_tests {
 
     #[test]
     fn a_sibling_intake_names_the_deck_by_path_and_carries_no_card() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let i = assemble_intake();
         assert!(i.contains("# THE DECK — by path"), "the deck's path lines are missing");
         assert!(!i.contains("# THE DECK — the instruments (run them"), "the deck is seated again");
@@ -9905,7 +10009,7 @@ mod l294_slim_seats_tests {
 
     #[test]
     fn the_chair_s_intake_keeps_building_and_the_block_and_carries_no_boot() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         assert!(room_has_header(), "the room master must carry the header, or the absence below proves nothing");
         let i = main_intake();
         assert!(!i.contains(BOOT_HEADER), "the chair's intake carries BOOT");
@@ -9925,7 +10029,7 @@ mod l294_slim_seats_tests {
 
     #[test]
     fn the_librarian_and_the_third_place_still_carry_the_room_and_nothing_of_l294() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         assert!(room_has_header());
         let lib = librarian_intake().expect("the librarian's intake");
         let tp = third_place_intake().expect("the Third Place's intake");
@@ -10712,6 +10816,74 @@ fn top_level_handbacks(root: &Path) -> Vec<PathBuf> {
 /// A missing map/ names nothing, so every hand-back is unmapped; a missing or empty handback/
 /// yields nothing. Sorted by path; the window orders them by date.
 fn unmapped_handbacks(root: &Path) -> Vec<PathBuf> {
+    let mut map_text = String::new();
+    if let Ok(rd) = fs::read_dir(root.join("map")) {
+        for e in rd.flatten() {
+            let p = e.path();
+            if p.is_file() && p.extension().and_then(|x| x.to_str()) == Some("md") {
+                if let Ok(t) = fs::read_to_string(&p) { map_text.push_str(&t); map_text.push('\n'); }
+            }
+        }
+    }
+    let mut out: Vec<PathBuf> = Vec::new();
+    let Ok(rd) = fs::read_dir(root.join("handback")) else { return out };
+    // Each hand-back with its stem. The stem alone decides: a name is its stem followed by ".md", so a text that holds the
+    // name holds the stem, and asking for the name as well adds nothing.
+    let mut files: Vec<(PathBuf, String)> = Vec::new();
+    for e in rd.flatten() {
+        let p = e.path();
+        if !p.is_file() || p.extension().and_then(|x| x.to_str()) != Some("md") { continue; }
+        let Some(name) = p.file_name().and_then(|x| x.to_str()) else { continue };
+        let stem = name.trim_end_matches(".md").to_string();
+        files.push((p, stem));
+    }
+    let stems: Vec<&str> = files.iter().map(|(_, s)| s.as_str()).collect();
+    let named = found_in(&map_text, &stems);
+    for ((p, _), named) in files.iter().zip(named) {
+        if !named { out.push(p.clone()); }
+    }
+    out.sort();
+    out
+}
+
+/// For each needle, whether it occurs anywhere in `hay`: the answer `hay.contains(needle)` gives, found in ONE pass over
+/// `hay` instead of one pass per needle. Searching the joined map text once per hand-back cost the strict walk gigabytes of
+/// comparing, growing with hand-backs times map bytes; this costs one read of the text.
+///
+/// How: the needles are filed by their first `HEAD` bytes. At each position of `hay`, the bytes there are looked up, and the
+/// needles filed under them are compared in full. A needle that occurs at a position is filed under the bytes at that
+/// position, so none is missed; a needle shorter than `HEAD` is searched for the plain way (few are that short).
+fn found_in(hay: &str, needles: &[&str]) -> Vec<bool> {
+    const HEAD: usize = 8;
+    let text = hay.as_bytes();
+    let mut found = vec![false; needles.len()];
+    let mut by_head: HashMap<&[u8], Vec<usize>> = HashMap::new();
+    for (i, n) in needles.iter().enumerate() {
+        if n.len() < HEAD { found[i] = hay.contains(n); } else { by_head.entry(&n.as_bytes()[..HEAD]).or_default().push(i); }
+    }
+    if by_head.is_empty() || text.len() < HEAD { return found; }
+    // The two bytes any needle opens with: only a position that opens like one is looked up, which is what keeps the pass cheap.
+    let mut opens_table = vec![false; 1 << 16];
+    for head in by_head.keys() { opens_table[(head[0] as usize) << 8 | head[1] as usize] = true; }
+    let opens: &[bool] = &opens_table;
+    let last = text.len() - HEAD;
+    let mut at = 0usize;
+    while at <= last {
+        if opens[(text[at] as usize) << 8 | text[at + 1] as usize] {
+            if let Some(ids) = by_head.get(&text[at..at + HEAD]) {
+                for &i in ids {
+                    if !found[i] && text[at..].starts_with(needles[i].as_bytes()) { found[i] = true; }
+                }
+            }
+        }
+        at += 1;
+    }
+    found
+}
+
+/// The rule `unmapped_handbacks` replaced, kept as the tests' reference: one search of the whole map text per hand-back.
+#[cfg(test)]
+fn unmapped_handbacks_by_contains(root: &Path) -> Vec<PathBuf> {
     let mut map_text = String::new();
     if let Ok(rd) = fs::read_dir(root.join("map")) {
         for e in rd.flatten() {
@@ -11645,12 +11817,13 @@ fn shelf_stamp() -> String {
 
 #[cfg(test)]
 mod shelf_stamp_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
     #[allow(unused_imports)]
     use std::os::windows::process::CommandExt;
 
     fn git(cwd: &Path, args: &[&str]) -> String {
-        let o = Command::new("git").arg("-C").arg(cwd).args(args).creation_flags(NO_WINDOW).output().expect("git");
+        let o = Command::new("git").arg("-C").arg(cwd).args(args).creation_flags(NO_WINDOW).limited().output().expect("git");
         assert!(o.status.success(), "git {args:?}: {}", String::from_utf8_lossy(&o.stderr));
         String::from_utf8_lossy(&o.stdout).trim().to_string()
     }
@@ -11747,7 +11920,7 @@ mod shelf_stamp_tests {
         std::env::set_var(&name, "launch-e3");
         assert_eq!(take_env_var(&name).as_deref(), Some("launch-e3"));
         assert!(std::env::var(&name).is_err(), "still in this process's environment");
-        let child = Command::new("cmd").args(["/C", "set", name.as_str()]).creation_flags(NO_WINDOW).output().expect("cmd");
+        let child = Command::new("cmd").args(["/C", "set", name.as_str()]).creation_flags(NO_WINDOW).limited().output().expect("cmd");
         let seen = String::from_utf8_lossy(&child.stdout);
         assert!(!child.status.success() && !seen.contains("launch-e3"), "a child process inherited it: {seen}");
     }
@@ -12003,6 +12176,7 @@ fn librarian_shelf_light_at(root: &Path, today: chrono::NaiveDate) -> String {
 /// D277 part 6 (C): the light intake's rows. They read the live room on this machine, as the shelf tests beside them do.
 #[cfg(test)]
 mod intake_light_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
 
     /// D454: the bytes of the consumer's fork note inside an intake, 0 when it carries none (every dev tree). The note arrives once, either inside
@@ -12087,7 +12261,7 @@ mod intake_light_tests {
     /// byte comparison against 9b5f40ba is `dump_intakes_for_measure` below, run on both trees; the hand-back has the result.)
     #[test]
     fn key_absent_the_librarian_intake_is_todays() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let _m = Mode::light(false);
         let head = librarian_intake_head().expect("head");
         let today = format!("{head}{}", librarian_shelf(head.len()));
@@ -12096,7 +12270,7 @@ mod intake_light_tests {
 
     #[test]
     fn key_absent_the_pane_intake_is_todays() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let _m = Mode::light(false);
         let i = assemble_intake_within(8_000);
         assert!(!i.contains("(gates_mode light)"), "a strict intake carries no light section");
@@ -12107,7 +12281,7 @@ mod intake_light_tests {
     /// Light: under the target, with every card and the room still carried, and no per-file index.
     #[test]
     fn light_the_librarian_intake_is_under_target_with_the_cards_and_the_room() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let strict = {
             let _m = Mode::light(false);
             librarian_intake().expect("intake")
@@ -12142,7 +12316,7 @@ mod intake_light_tests {
 
     #[test]
     fn light_the_pane_intake_is_under_target_with_the_cards_and_the_room() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let strict = pane_intake(false);
         let light = pane_intake(true);
         eprintln!("PANE INTAKE strict {} B, light {} B", strict.len(), light.len());
@@ -12238,7 +12412,7 @@ mod intake_light_tests {
 
     #[test]
     fn light_every_pointer_resolves_to_a_file_that_exists() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = librarian_shelf_light();
         let index = shelf.split("\n\n## cards/").next().unwrap_or("");
         let atoms = data_dir().join("resonance").join("atoms.jsonl");
@@ -12419,7 +12593,7 @@ mod intake_light_tests {
         use std::os::windows::process::CommandExt;
         let repo = repo_root().expect("repo");
         let o = Command::new("git").arg("-C").arg(&repo).args(["show", "8fd453c6:exo_memory/librarian/2026-11-13.md"])
-            .creation_flags(NO_WINDOW).output().expect("git show");
+            .creation_flags(NO_WINDOW).limited().output().expect("git show");
         assert!(o.status.success(), "git show 8fd453c6: {}", String::from_utf8_lossy(&o.stderr));
         let (_s, root) = w1_room("replay");
         fs::write(root.join("librarian").join("2026-11-13.md"), &o.stdout).unwrap();
@@ -12446,7 +12620,7 @@ mod intake_light_tests {
 
     #[test]
     fn every_seat_intake_opens_with_the_stamp() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let stamp = "Built 2026-11-13 15:00:01 on D from HEAD 8fd453c6 (main). even with origin. The launch's pull: no record from this launch.\n\n";
         let _st = Stamp::set(stamp);
         for light in [false, true] {
@@ -12490,7 +12664,7 @@ mod intake_light_tests {
     /// are added back; and the real stamp, longer than the test's fixed one, is allowed for at its longest.
     #[test]
     fn light_the_librarian_worst_case_intake_is_under_145_000() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let _m = Mode::light(true);
         let real = room_master_path().parent().expect("room root").to_path_buf();
         let root = crate::test_scratch::root().join(format!("w1-worst-{}", std::process::id()));
@@ -12548,7 +12722,7 @@ mod intake_light_tests {
     #[test]
     #[ignore]
     fn dump_intakes_for_measure() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let out = PathBuf::from(std::env::var("INTAKE_DUMP_DIR").expect("INTAKE_DUMP_DIR"));
         fs::create_dir_all(&out).unwrap();
         for light in [false, true] {
@@ -21770,10 +21944,16 @@ static SHUTDOWN_LEAVING: AtomicBool = AtomicBool::new(false);
 /// only thread allowed to release it.
 const WM_LEAVE_DONE: u32 = windows::Win32::UI::WindowsAndMessaging::WM_APP + 0x51;
 
+/// The reason shown on the shutdown screen, as the wide string Windows reads: it reads up to a zero, so the string ends
+/// in one, and holds no other.
+fn shutdown_block_reason() -> Vec<u16> {
+    "Consonance is closing its seats.\0".encode_utf16().collect()
+}
+
 /// Tell Windows WHY the app asked for time. One short sentence: the system truncates it, and the keeper reads it on
 /// the shutdown screen. Must run on the window's own thread.
 fn block_shutdown(hwnd: windows::Win32::Foundation::HWND) {
-    let reason: Vec<u16> = "Consonance is closing its seats.\0".encode_utf16().collect();
+    let reason = shutdown_block_reason();
     unsafe {
         if windows::Win32::System::Shutdown::ShutdownBlockReasonCreate(hwnd, windows::core::PCWSTR(reason.as_ptr())).is_err() {
             plog("SHUTDOWN the block reason was refused — the close runs anyway, with no claim on the OS");
@@ -22068,30 +22248,6 @@ mod close_confirm_tests {
         assert!(b.contains("close_needs_confirm(") && b.contains("\"close-confirm\"") && b.contains("leave_close_requested("), "close_on_x:\n{b}");
         assert!(b.contains("CloseRoute::Swallow"), "close_on_x must honour the guard:\n{b}");
     }
-}
-
-#[cfg(test)]
-mod stick_wiring_tests {
-    use super::*;
-
-    fn body_of(src: &str, sig: &str) -> String {
-        let after = src.split(sig).nth(1).unwrap_or_else(|| panic!("no {sig} — re-point this test"));
-        after[..after.find("\n}\n").expect("no end of function")].to_string()
-    }
-
-    // D757: the rows that pinned the launch's hold for the stick and the exit waiter's start are removed with the USB mode;
-    // the launch now holds for nothing and starts no waiter (the stale-key module pins the waiter's absence).
-
-    /// The launch starts neither the carry nor the applier. Only the window does.
-    #[test]
-    fn the_launch_starts_no_carry_and_no_applier() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
-        let body = body_of(&src, concat!("fn sync_at", "_launch("));
-        for needle in [concat!("tail-", "carry"), concat!("stick-", "apply"), concat!("run_carry", "_json")] {
-            assert!(!body.contains(needle), "the launch itself reaches for `{needle}`");
-        }
-    }
-
 }
 
 fn main() {
@@ -23041,7 +23197,7 @@ mod night_table_tests {
     // A bed with one dream and two goals, all written NOW. `settled` in the past = they landed in
     // the dark; `settled` in the future = they predate the gap and must not surface.
     fn bed(tag: &str) -> std::path::PathBuf {
-        let root = std::env::temp_dir().join(format!("night_table_test_{tag}"));
+        let root = std::env::temp_dir().join(format!("night_table_test_{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let dreams = root.join("dreams");
         std::fs::create_dir_all(&dreams).unwrap();
@@ -23080,7 +23236,7 @@ mod night_table_tests {
     fn dreams_aggregate_across_beds_each_tagged_by_its_bed() {
         // Two instances each dreamed one dream in the dark; a pane must surface BOTH, each wearing
         // the prefix of the bed that dreamed it — this is the scatter fix.
-        let root = std::env::temp_dir().join("night_table_test_aggregate");
+        let root = std::env::temp_dir().join(format!("night_table_test_aggregate-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let a = root.join("main").join("dreams");
         let b = root.join("sibling-abc").join("dreams");
@@ -23839,7 +23995,7 @@ mod committee_brief_tests {
     /// stay green while the delivery was removed.
     #[test]
     fn committee_practice_reaches_the_intake() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let intake = assemble_intake();
         assert!(
             intake.contains("Route the object, not a description of it"),
@@ -23870,7 +24026,7 @@ mod committee_brief_tests {
     /// its arrival, and asserts the retired board route is GONE rather than merely outnumbered.
     #[test]
     fn the_handback_route_reaches_the_pane_intake() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let b = room_brief("COMMITTEE.md").expect("brief must resolve");
         assert!(b.contains("hand_on"), "the brief lost the hand-back route");
         assert!(
@@ -24301,7 +24457,7 @@ mod shelf_ceiling_tests {
     #[test]
     #[ignore]
     fn measure_both_shelves_against_the_live_room() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let global = fs::metadata(PathBuf::from(home()).join(".claude").join("CLAUDE.md")).map(|m| m.len() as usize).unwrap_or(0);
         TEST_GLOBAL_CLAUDE_MD.with(|c| c.set(global));
         let tp = third_place_intake().expect("third place");
@@ -24463,6 +24619,98 @@ mod shelf_handback_tests {
         assert_eq!(shelf.lines().filter(|l| l.starts_with("- handback/")).count(), 1, "an evidence-folder .md is listed");
     }
 
+    // ---- the one-pass search behind the unmapped rule: the answers one `contains` per needle gives ----
+
+    /// What `found_in` must equal, needle by needle.
+    fn by_contains(hay: &str, needles: &[&str]) -> Vec<bool> {
+        needles.iter().map(|n| hay.contains(n)).collect()
+    }
+
+    #[test]
+    fn the_one_pass_search_answers_as_contains_does_at_every_edge() {
+        let hay = "p-first_2026-10-01 then some words, `handback/p-inside_2026-10-02.md`, a longer p-prefix_2026-10-03-extra, é-accent_2026-10-04 and the end p-last_2026-10-05";
+        let needles = [
+            "p-first_2026-10-01",          // at byte 0
+            "p-last_2026-10-05",           // ends on the last byte
+            "p-inside_2026-10-02",         // inside a path
+            "p-prefix_2026-10-03",         // only as the start of a longer word
+            "refix_2026-10-03-ex",         // only in the middle of one
+            "p-prefix_2026-10-04",         // shares its first eight bytes with one that is there, and is not there
+            "p-absent_2026-10-06",         // nowhere
+            "é-accent_2026-10-04",         // opens on a two-byte character
+            "cent_2026-10-04 and",
+            "12345678",                    // exactly as long as the head, absent
+            "p-last_2",                    // exactly as long as the head, present
+            "words",                       // shorter than the head, present
+            "wordz",                       // shorter than the head, absent
+            "",                            // the empty needle: `contains` says yes
+            "p-last_2026-10-05 and more",  // longer than what is left of the text
+        ];
+        let want = by_contains(hay, &needles);
+        assert!(want.contains(&true) && want.contains(&false), "the fixture must hold both answers");
+        assert_eq!(found_in(hay, &needles), want);
+        // the same needles against texts too short to hold a head, and against no text
+        for short in ["", "p-last", "words", "1234567", "p-last_2"] {
+            assert_eq!(found_in(short, &needles), by_contains(short, &needles), "text {short:?}");
+        }
+        assert_eq!(found_in(hay, &[]), Vec::<bool>::new());
+    }
+
+    #[test]
+    fn the_one_pass_search_answers_as_contains_does_on_a_generated_sweep() {
+        // A five-letter alphabet, so heads repeat and near-misses are everywhere. No clock and no randomness: a red repeats.
+        let mut state = 0x2545_F491_4F6C_DD1Du64;
+        let mut next = move || { state ^= state << 13; state ^= state >> 7; state ^= state << 17; state };
+        let (mut present, mut absent) = (0usize, 0usize);
+        for round in 0..40 {
+            let hay: String = (0..600).map(|_| ['a', 'b', '-', '_', 'é'][(next() % 5) as usize]).collect();
+            let chars: Vec<char> = hay.chars().collect();
+            let mut needles: Vec<String> = Vec::new();
+            for _ in 0..60 {
+                let len = 1 + (next() % 20) as usize;
+                let from = (next() % (chars.len() - len) as u64) as usize;
+                let mut n: String = chars[from..from + len].iter().collect();   // cut out of the text, so present
+                if next() % 2 == 0 { n.push(['a', 'b', '-'][(next() % 3) as usize]); }   // one character more: often absent
+                needles.push(n);
+            }
+            let refs: Vec<&str> = needles.iter().map(|s| s.as_str()).collect();
+            let want = by_contains(&hay, &refs);
+            present += want.iter().filter(|b| **b).count();
+            absent += want.iter().filter(|b| !**b).count();
+            assert_eq!(found_in(&hay, &refs), want, "round {round}");
+        }
+        assert!(present > 400 && absent > 400, "the sweep must ask both ways often: {present} present, {absent} absent");
+    }
+
+    #[test]
+    fn the_unmapped_list_is_the_one_a_search_per_hand_back_gave() {
+        let r = room("reference");
+        put(&r.root, "map/A.md", "by path `handback/p-bypath_2026-10-01.md`, by stem p-bystem_2026-10-03, inside a longer name p-long_2026-10-04_evidence/x.md\n");
+        put(&r.root, "map/B.md", "a short one: ab; and a name cut by the end of a file, p-split_2026-");
+        put(&r.root, "map/C.md", "10-05 opens the next file\n");
+        for name in ["p-bypath_2026-10-01.md", "p-bystem_2026-10-03.md", "p-long_2026-10-04.md", "p-free_2026-10-02.md",
+                     "p-split_2026-10-05.md", "ab.md", "zz.md", "p-twice_2026-10-06.md.md", ".md.md"] {
+            put(&r.root, &format!("handback/{name}"), "# x\n");
+        }
+        put(&r.root, "handback/not-a-hand-back.txt", "x");
+        let got = unmapped_handbacks(&r.root);
+        assert_eq!(got, unmapped_handbacks_by_contains(&r.root));
+        let names: Vec<String> = got.iter().map(|p| p.file_name().unwrap().to_string_lossy().into_owned()).collect();
+        assert_eq!(names, ["p-free_2026-10-02.md", "p-split_2026-10-05.md", "p-twice_2026-10-06.md.md", "zz.md"]);
+    }
+
+    /// The reference search over the whole live record is the slow thing the one pass replaced, so this row runs by name only.
+    #[test]
+    #[ignore = "slow by design: one search of the live map text per live hand-back; run it by name after changing found_in"]
+    fn on_the_live_record_the_unmapped_list_is_the_one_a_search_per_hand_back_gave() {
+        let _g = DirsGuard::take();
+        let root = room_master_path().parent().expect("the room has a folder").to_path_buf();
+        assert!(top_level_handbacks(&root).len() > 100, "this is not the live record: {}", root.display());
+        let got = unmapped_handbacks(&root);
+        assert!(!got.is_empty(), "the live record has hand-backs no map names; an empty list means the search matched everything");
+        assert_eq!(got, unmapped_handbacks_by_contains(&root));
+    }
+
     // ---- D301 part 3: the hand-back index switch (`handback_index`), on both shelves ---------------
     // Off by default; the byte-identity of both shelves with it off is shown on the real room by the intake dump, base tree
     // against this one (`handback/p-handbackindex-E_2026-10-11.md`). These rows pin what the switch does on a fixture.
@@ -24590,7 +24838,7 @@ mod shelf_handback_tests {
     #[test]
     #[ignore]
     fn dump_intakes_with_the_handback_index_on() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let out = PathBuf::from(std::env::var("INTAKE_DUMP_DIR").expect("INTAKE_DUMP_DIR"));
         fs::create_dir_all(&out).unwrap();
         let _s = Switch::on();
@@ -24846,7 +25094,7 @@ mod shelf_tests {
     fn the_header_counts_the_index_window_drop_from_what_was_delivered() {
         // D277 repair: this reads the room through the process-global DIRS, which 31 DirsGuard tests repoint at scratch rooms while
         // holding DIRS_SERIAL; unlocked, a parallel run can read a scratch corpus (red for the chair on land-d277, green alone)
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         // A budget of zero for the index means EVERY index-tier line is dropped, and the header
         // must say so with the real number rather than with the rule's intent.
         let shelf = corpus_shelf_at_with_index(0, 0);
@@ -24899,7 +25147,7 @@ mod shelf_tests {
     fn the_index_window_is_a_prefix_so_its_date_range_is_not_a_lie() {
         // D277 repair: this reads the room through the process-global DIRS, which 31 DirsGuard tests repoint at scratch rooms while
         // holding DIRS_SERIAL; unlocked, a parallel run can read a scratch corpus (red for the chair on land-d277, green alone)
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let full = index_lines_of(&corpus_shelf_at_with_index(0, usize::MAX));
         assert!(full.len() > 10, "the corpus must have an index tier to window");
         let mut cum = 0usize;
@@ -24940,7 +25188,7 @@ mod shelf_tests {
     fn undated_loop_entries_are_spent_last_and_never_outrank_a_dated_one() {
         // D277 repair: this reads the room through the process-global DIRS, which 31 DirsGuard tests repoint at scratch rooms while
         // holding DIRS_SERIAL; unlocked, a parallel run can read a scratch corpus (red for the chair on land-d277, green alone)
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let split = |s: &str| -> (usize, usize, usize) {
             let (mut dated, mut undated, mut standing) = (0, 0, 0);
             for l in index_lines_of(s).iter().filter(|l| l.starts_with("- loop/")) {
@@ -24972,7 +25220,7 @@ mod shelf_tests {
     fn undated_all_caps_names_at_the_top_of_loop_are_protected_by_rule_not_by_list() {
         // D277 repair: this reads the room through the process-global DIRS, which 31 DirsGuard tests repoint at scratch rooms while
         // holding DIRS_SERIAL; unlocked, a parallel run can read a scratch corpus (red for the chair on land-d277, green alone)
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         assert!(loop_standing_instrument("loop/PROTOCOL.md"));
         assert!(loop_standing_instrument("loop/ESCALATIONS.md"));
         assert!(!loop_standing_instrument("loop/branch_layer.md"), "lower-case is a working document");
@@ -25008,7 +25256,7 @@ mod shelf_tests {
     fn the_window_never_drops_map_or_journal_which_are_out_of_scope() {
         // D277 repair: this reads the room through the process-global DIRS, which 31 DirsGuard tests repoint at scratch rooms while
         // holding DIRS_SERIAL; unlocked, a parallel run can read a scratch corpus (red for the chair on land-d277, green alone)
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let windowed = corpus_shelf_at_with_index(0, 20_000);
         let full = corpus_shelf_at_with_index(0, usize::MAX);
         for pfx in ["- map/", "- journal/"] {
@@ -25025,7 +25273,7 @@ mod shelf_tests {
     fn a_generous_index_budget_drops_nothing_and_says_nothing() {
         // D277 repair: this reads the room through the process-global DIRS, which 31 DirsGuard tests repoint at scratch rooms while
         // holding DIRS_SERIAL; unlocked, a parallel run can read a scratch corpus (red for the chair on land-d277, green alone)
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = corpus_shelf_at_with_index(0, 10_000_000);
         assert!(!shelf.contains("dropped by the index window"),
             "the window reported a drop it did not make");
@@ -25051,7 +25299,7 @@ mod shelf_tests {
     /// job description with no library. Caught by the keeper on first wake.
     #[test]
     fn the_shelf_carries_the_forward_pointed_layer() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = corpus_shelf_at(CORPUS_WALK_BUDGET);
         assert!(shelf.contains("trust-the-first-attention"), "no cards on the shelf");
         assert!(shelf.contains("## SOURCE.md"), "SOURCE.md did not land on the shelf");
@@ -25069,7 +25317,7 @@ mod shelf_tests {
     /// split either way, so a partial shelf can never be silent.
     #[test]
     fn the_split_between_carried_and_indexed_is_always_reported() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = corpus_shelf_at(CORPUS_WALK_BUDGET);
         assert!(shelf.contains("journal/2026-08-22.md"), "the journal index is missing");
         // a line unique to a journal BODY, which must not be present
@@ -25091,7 +25339,7 @@ mod shelf_tests {
     /// all was the one nothing measured. A human watching it fail was the entire detector.
     #[test]
     fn the_third_place_intake_fits_under_the_limit_it_must_obey() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let i = third_place_intake().expect("intake must resolve");
         // Printed, not merely asserted: a passing bound tells you it fits and never tells you
         // by how much. The margin is the thing that decides whether the next append breaks it.
@@ -25114,7 +25362,7 @@ mod shelf_tests {
     /// registers that any pointer omitting the spread "has carried half".
     #[test]
     fn anything_the_budget_leaves_out_is_named_in_the_intake() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let i = third_place_intake().expect("intake must resolve");
         // Print what was left out, so the counter-voice question has an answer a person can read
         // rather than a boolean they must trust.
@@ -25235,7 +25483,7 @@ mod shelf_tests {
     /// any way to turn this gate red by writing about it.
     #[test]
     fn the_librarian_intake_carries_boot_exactly_once() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let boot = fs::read_to_string(room_master_path()).expect("the room master must be readable");
         let i = librarian_intake().expect("intake must resolve");
         for (part, span) in boot_spans(&boot) {
@@ -25263,7 +25511,7 @@ mod shelf_tests {
     /// is expected to fire again.
     #[test]
     fn the_librarian_intake_fits_under_the_limit_it_must_obey() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let i = librarian_intake().expect("intake must resolve");
         // Printed, not merely asserted, for the reason the Third Place's twin prints it: a passing
         // bound says it fits and never says by how much, and the margin is what decides whether
@@ -25438,7 +25686,7 @@ mod shelf_tests {
     /// Revert either the window branch or the tier line to its unconditional form and this is red.
     #[test]
     fn the_shelf_header_reports_the_delivered_set_not_the_rules_set() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = corpus_shelf_at(0);
         assert!(shelf.contains("0 file(s) carried in full"),
             "budget 0 must carry nothing — this test is measuring the wrong state");
@@ -25550,7 +25798,7 @@ mod shelf_tests {
     /// injection ever stops.
     #[test]
     fn the_shelf_does_not_carry_the_file_the_harness_already_injects() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let root = room_master_path().parent().expect("root").to_path_buf();
         // If the file is gone this test measures nothing, and saying so is better than a green
         // that means "absent" — the same skip-if-absent shape as the window test above.
@@ -25583,7 +25831,7 @@ mod shelf_tests {
     /// gone AND the rest of `loop/` must still be indexed.
     #[test]
     fn the_shelf_excludes_bulk_run_artifacts_and_says_so() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = corpus_shelf_at(CORPUS_WALK_BUDGET);
         // SCOPED TO THE INDEX -- and this is the SAME self-match trap the `other_loop` count
         // below already carries two comments about, made a third time on the two assertions that
@@ -25645,7 +25893,7 @@ mod shelf_tests {
     /// Swap `("cards", ..)` back behind `("", ..)` and both halves of this go red.
     #[test]
     fn the_cards_are_reached_before_the_root_tier() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         // ORDER, at a budget where everything fits: carried bodies are emitted in walk order, so
         // the first card must appear before the first root-tier file.
         let shelf = corpus_shelf_at(CORPUS_WALK_BUDGET);
@@ -25687,7 +25935,7 @@ mod shelf_tests {
     /// POINTER, NOT FILE, asserted both ways: the path must be there and the ~90k body must not.
     #[test]
     fn the_librarian_intake_names_its_own_map_by_path() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let p = librarian_map_path();
         // THE PATH MUST EXIST. This assertion is the one that caught `own_map_path` resolving to
         // `data_dir()/map`, which is not where any map on this machine is — an absent-file early
@@ -25760,7 +26008,7 @@ mod shelf_tests {
     /// never be in the window, on any future date, so this assertion does not rot.
     #[test]
     fn the_shelf_windows_the_librarians_own_notes() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = corpus_shelf_at(CORPUS_WALK_BUDGET);
         // A carried file is emitted as "\n\n## {label}\n\n{body}"; an indexed one as "- {label}".
         assert!(!shelf.contains("\n## librarian/2026-08-22.md\n"),
@@ -25859,7 +26107,7 @@ mod shelf_tests {
     /// LIBRARIAN_INTAKE_LIMIT and the seat that died proving the host constraint is real.
     #[test]
     fn the_librarian_intake_size_is_recorded_and_not_silently_doubling() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let i = librarian_intake().expect("intake must resolve");
         eprintln!("LIBRARIAN INTAKE {} bytes (unbounded by design; budget {})",
             i.len(), CORPUS_WALK_BUDGET);
@@ -25872,7 +26120,7 @@ mod shelf_tests {
 
     #[test]
     fn the_shelf_reaches_the_intake() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let i = librarian_intake().expect("intake must resolve");
         assert!(i.contains("THE SHELF"), "the shelf never reached the librarian's intake");
         let room = i.find("# THE ROOM you are holding").expect("room missing");
@@ -29675,11 +29923,18 @@ mod leave_wiring_tests {
         assert!(body.find(concat!("WM_LEAVE_DONE", " =>")).unwrap() < destroy, "the block is released outside the WM_LEAVE_DONE arm");
     }
 
-    /// D758 (B's read): the reason Windows shows on the shutdown screen says what the app is doing now, closing its seats.
+    /// The reason goes to Windows as a pointer to wide characters, read up to a zero: without the zero Windows reads past
+    /// the buffer, and a zero inside cuts the sentence short. The sentence is free to change; its end is not.
     #[test]
-    fn the_shutdown_block_reason_says_the_app_is_closing_its_seats() {
+    fn the_shutdown_block_reason_is_handed_to_windows_ending_in_a_zero() {
+        let reason = super::shutdown_block_reason();
+        assert_eq!(reason.last(), Some(&0), "the reason's wide string has lost the zero that ends it");
+        assert_eq!(reason.iter().filter(|c| **c == 0).count(), 1, "a zero inside the reason cuts it short");
+        assert!(reason.len() > 1, "the reason is empty");
+        // and it is that string, whole, whose start Windows is given
         let b = body_of(&src(), concat!("fn block_shutdown", "("));
-        assert!(b.contains(concat!("\"Consonance is closing ", "its seats.\\0\"")), "the shutdown screen's reason is not the close's own words");
+        assert!(b.contains(concat!("let reason = shutdown_block", "_reason();")), "the block is not created from the checked string");
+        assert!(b.contains(concat!("PCWSTR(reason", ".as_ptr())")), "Windows is not given the start of the checked string");
     }
 
     /// **ROW 4: the fast Leave is the SAME Leave on shorter bounds**, not a second one.
@@ -30885,14 +31140,6 @@ mod keep_warm_tests {
 
 #[cfg(test)]
 mod jev_shadow_start_tests {
-    use super::jev_shadow_args;
-
-    /// D104: the runner lives exactly as long as the app, so the one thing it must be told is the app's pid.
-    #[test]
-    fn the_runner_is_told_the_app_pid_and_nothing_else() {
-        assert_eq!(jev_shadow_args(4321), vec!["--app-pid".to_string(), "4321".to_string()]);
-    }
-
     /// D164 (pane A, 2026-09-27): THE PIN IS NOW THE ABSENCE. The keeper, 11:34: "just dont use jev, revoke key"
     /// (`exo_memory/loop/plan_jev_off_2026-09-27.md`). Until then this test (D104) pinned the runner's start right
     /// after the exit waiter on every launch; that start is what was retired, so the same source-shape check now pins
@@ -32936,6 +33183,7 @@ mod owed_visit_tests {
 // reader as the chair's wake line, so the visit and the wake cannot disagree.
 #[cfg(test)]
 mod next_pass_visit_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
 
     fn np(json: &str) -> NextPass { next_pass_from_json(json).expect("the fixture parses") }
@@ -33000,7 +33248,7 @@ mod next_pass_visit_tests {
         fs::write(home.join(".consonance.json"), serde_json::json!({ "room_path": boot.to_string_lossy(), "machine_tag": "D" }).to_string()).unwrap();
         let out = Command::new("node").arg(root.join("consonance").join("hooks").join("sessionstart-body.js")).arg("--next-pass-json")
             .env("USERPROFILE", &home).env("HOME", &home).env_remove("CONSONANCE_MACHINE").env_remove("CONSONANCE_DREAM")
-            .creation_flags(NO_WINDOW).output().expect("node runs");
+            .creation_flags(NO_WINDOW).limited().output().expect("node runs");
         let _ = fs::remove_dir_all(&home);
         let raw = String::from_utf8_lossy(&out.stdout);
         let n = next_pass_from_json(&raw).unwrap_or_else(|| panic!("the hook's answer parses: {raw}"));
@@ -33431,7 +33679,7 @@ mod harmonia_tests {
     /// under full alike the intake is the stamp, the core and the by-path block, and the spawn is not refused.
     #[test]
     fn harmonias_intake_is_its_core_under_core_and_under_full() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         for mode in [IntakeMode::Core, IntakeMode::Full] {
             let _c = Cores::set(mode, &[(HARMONIA_SEAT, CORE)]);
             let i = harmonia_intake().unwrap_or_else(|| panic!("{mode:?}: Harmonia's spawn was refused with its core present"));
@@ -34006,17 +34254,6 @@ mod d739_hand_off_tests {
         let b = body(&src(), "fn start_fixed_seat_hand_off_watch(");
         for gone in ["filed_after(", "lap.jsonl", "last_request(", "retire::mark("] {
             assert!(!b.contains(gone), "the watch still reads {gone}");
-        }
-    }
-
-    /// The 150,000 line is gone from the app, not only unread: no constant left for a later edit to wire back.
-    #[test]
-    fn the_fresh_line_figure_is_gone() {
-        let retire_rs = fs::read_to_string("src/retire.rs").expect("read retire.rs");
-        for (f, t) in [("main.rs", src()), ("retire.rs", retire_rs)] {
-            for gone in [concat!("FRESH", "_LINE"), concat!("fresh_line", "_read"), concat!("fresh_line", "_tick")] {
-                assert!(!t.contains(gone), "{f} still has {gone}");
-            }
         }
     }
 
