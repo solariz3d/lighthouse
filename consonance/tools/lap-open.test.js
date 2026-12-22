@@ -399,6 +399,14 @@ test('what a write adds is judged whatever id it carries: a second row under an 
   assert.deepStrictEqual(faults(table(L1, lap('D1', 'D', 'open')), table(lap('L1', 'L', 'landed 1a2b3c4d5'), lap('D1', 'L', 'open'))), [], 'moved to a machine whose lap closes in the same write');
 });
 
+test('correcting the machine cell of a row the ledger held opens nothing, unless it puts an open row beside a lap it shared no machine with', () => {
+  const X1 = lap('X1', '', 'open', 'bound every machine');
+  assert.deepStrictEqual(faults(table(X1, L1), table(lap('X1', 'L', 'open', 'bound every machine'), L1)), [], 'a machine filled in on a row that named none');
+  assert.deepStrictEqual(faults(table(L1, lap('L2', 'L', 'parallel')), table(L1, lap('L2', 'D', 'parallel'))), [], 'an old parallel row, its machine corrected');
+  assert.deepStrictEqual(faults(table(L1, lap('D1', 'D', 'open')), table(L1, lap('D1', 'L', 'open'))), [['D1', 'second-open', 'L1']], 'moved beside a lap it shared no machine with');
+  assert.deepStrictEqual(faults(table(L1, lap('D1', 'D', 'open')), table(L1, lap('D1', '', 'open'))), [['D1', 'second-open', 'L1']], 'its machine blanked, so it now binds every machine');
+});
+
 test('a write is read with CRLF line ends, and one that leaves no table is no fault', () => {
   assert.deepStrictEqual(faults(table(L1).replace(/\n/g, '\r\n'), table(L1, lap('L2', 'L', 'open')).replace(/\n/g, '\r\n')), [['L2', 'second-open', 'L1']]);
   for (const text of ['', '# LAP\n', undefined, null]) assert.deepStrictEqual(faults(table(L1), text), []);

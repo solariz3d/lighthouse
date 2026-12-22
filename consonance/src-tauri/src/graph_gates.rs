@@ -512,28 +512,42 @@ fn verdict_shaped(line: &str) -> bool {
     }
 }
 
-/// A LINE OF CODE IS NOT A VERDICT LINE. `Verdict::Hold => …` quoted from a source file is a path, not a verdict: two colons with
-/// the next name (or `{`, `<`, `*`) hard against them. So is a field or binding named verdict whose VALUE opens with a path:
-/// `verdict: Verdict::Pass,`, `verdict: Some(Verdict::Hold)`, `verdict: &Verdict::Red`. A hand-back that quoted either was read
-/// as carrying a second, malformed verdict line. Anything looser stays a near miss and is red: `verdict :: hold`, `Verdict::` with
-/// nothing after it, a verdict word followed by a path (`verdict: hold (Verdict::Hold)`), and the machine word itself in upper
-/// case (`VERDICT::HOLD`, `VERDICT: Verdict::Hold`), which no source line spells.
+/// A LINE OF CODE IS NOT A VERDICT LINE. A hand-back that quoted source holding `Verdict::` was read as carrying a second, malformed
+/// verdict line. Two shapes are code. A path at the line's start: `Verdict::Hold => …`, two colons with the next name (or `{`, `<`,
+/// `*`) hard against them. And a field or binding named verdict whose value holds the verdict type's own path and states no verdict
+/// word of its own: `verdict: Verdict::Pass,`, `verdict: r.unwrap_or(Verdict::Hold),`. A verdict word is green, hold or red in any
+/// case standing as a word; the name after a `::` is part of a path and is not one. So everything that states a verdict, or names
+/// some other path, stays a near miss and is red: `verdict :: hold`, `Verdict::` with nothing after it, `verdict: hold
+/// (Verdict::Hold)`, `Verdict: HOLD(scope::allow)`, `Verdict: waiting on scope::allow`, and the machine word itself in upper case
+/// (`VERDICT::HOLD`), which no source line spells.
 fn code_path(rest: &str) -> bool {
     let opens = |r: &str| r.chars().next().is_some_and(|c| c.is_ascii_alphanumeric() || "_{<*".contains(c));
-    let Some(after) = rest.strip_prefix(':') else { return false };
-    if let Some(r) = after.strip_prefix(':') {
+    let Some(value) = rest.strip_prefix(':') else { return false };
+    if let Some(r) = value.strip_prefix(':') {
         return opens(r);
     }
-    let mut value = after.trim_start().trim_start_matches(['&', '*']);
-    loop {
-        let name = value.len() - value.trim_start_matches(|c: char| c.is_ascii_alphanumeric() || c == '_').len();
-        match &value[name..] {
-            _ if name == 0 => return false,
-            r if r.starts_with("::") => return opens(&r[2..]),
-            r if r.starts_with('(') => value = &r[1..],
-            _ => return false,
+    const OWN: &str = "Verdict::";
+    value.match_indices(OWN).any(|(i, _)| opens(&value[i + OWN.len()..])) && !states_a_verdict(value)
+}
+
+/// A verdict word (green, hold, red, in any case) standing as a word of its own in `s`, not the name after a `::`.
+fn states_a_verdict(s: &str) -> bool {
+    let word = |c: char| c.is_ascii_alphanumeric() || c == '_';
+    let stated = |from: usize, to: usize| ["green", "hold", "red"].iter().any(|v| s[from..to].eq_ignore_ascii_case(v)) && !s[..from].ends_with("::");
+    let mut start = None;
+    for (i, c) in s.char_indices() {
+        match (word(c), start) {
+            (true, None) => start = Some(i),
+            (false, Some(from)) => {
+                if stated(from, i) {
+                    return true;
+                }
+                start = None;
+            }
+            _ => {}
         }
     }
+    start.is_some_and(|from| stated(from, s.len()))
 }
 
 /// The machine line's word: `VERDICT:` at the line's start, blanks, one of `VERDICTS`, then only blanks. None for anything else.
@@ -1415,6 +1429,28 @@ mod graph_gates_tests {
             let r = never_added(&at, &mut Real(repo.clone()));
             assert!(r.as_ref().is_err_and(|e| e.contains("new.txt")), "asked from {at}: {r:?}");
         }
+    }
+
+    #[test]
+    fn a_verdict_word_stated_before_a_bracket_or_a_path_is_still_a_near_miss() {
+        for bad in ["Verdict: HOLD(graph_gates::scope is red)", "verdict: hold(Verdict::Hold)", "**Verdict: RED(scope::allow)**", "Verdict: HOLD::see below", "Verdict: see graph_gates::verdict, HOLD"] {
+            let r = verdict_of(&format!("VERDICT: GREEN\nBRIEF: held\n\n{bad}\nNEXT: y when z\n"));
+            assert!(!r.ok && r.out.contains("line 4"), "{bad:?} hid beside a GREEN line: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_line_under_verdict_that_names_some_other_path_is_still_a_near_miss() {
+        for bad in ["Verdict: BLOCKED (graph_gates::scope is not run)", "verdict: partial, see scope::allow", "Verdict: waiting on mcp::digest_gate"] {
+            let r = verdict_of(&format!("VERDICT: GREEN\nBRIEF: held\n\n{bad}\nNEXT: y when z\n"));
+            assert!(!r.ok && r.out.contains("line 4"), "{bad:?} hid beside a GREEN line: {r:?}");
+        }
+    }
+
+    #[test]
+    fn quoted_code_that_holds_a_path_anywhere_in_its_value_is_not_a_verdict_line() {
+        let r = verdict_of("VERDICT: GREEN\nBRIEF: held\n    verdict: r.unwrap_or(Verdict::Pass),\n    verdict: if ok { Verdict::Pass } else { Verdict::Hold },\n    verdict: vec![Verdict::Pass],\nNEXT: y when z\n");
+        assert!(r.ok, "{r:?}");
     }
 
     // ── the brief line ──────────────────────────────────────────────────────────────────────────────────────────────────────────

@@ -182,16 +182,24 @@ const carriesWords = (line) => WORDED.some((re) => [...line.matchAll(re)].some((
  *  read alone: a landed sha is not on origin/main yet when its row closes, and closing one lap and opening the next is one edit. */
 function rowWriteFaults(beforeText, afterText) {
   const low = (s) => String(s).toLowerCase();
-  // A row is one the ledger already held when its status, id and machine are as they were; or when only its id differs, which is a corrected
-  // id and not a new row. Each held row answers for one row of the write, so a second row under an id already open is an added row.
-  const same = (a, b) => a.status === b.status && low(a.id) === low(b.id) && low(a.machine) === low(b.machine);
+  // A row is one the ledger already held when its status, id and machine are as they were; when only its machine cell differs (a corrected
+  // machine, judged below); or when only its id differs, which is a corrected id and not a new row. Each held row answers for one row of the
+  // write, so a second row under an id already open is an added row.
+  const exact = (a, b) => a.status === b.status && low(a.id) === low(b.id) && low(a.machine) === low(b.machine);
+  const moved = (a, b) => a.status === b.status && low(a.id) === low(b.id);
   const reIded = (a, b) => a.status === b.status && low(a.machine) === low(b.machine) && a.chunk === b.chunk && a.opened === b.opened;
   const held = parseLaps(beforeText).map((row) => ({ row, taken: false }));
-  const take = (is, row) => { const h = held.find((x) => !x.taken && is(x.row, row)); if (h) h.taken = true; return !!h; };
+  const take = (is, row) => { const h = held.find((x) => !x.taken && is(x.row, row)); if (h) h.taken = true; return h ? h.row : null; };
   const after = tableRows(afterText), open = after.map((r) => r.row).filter((r) => r.status === 'open');
-  const added = after.filter(({ row }) => !take(same, row)).filter(({ row }) => !take(reIded, row));
-  return added.map(({ row, line }) => {
+  const rest = after.filter(({ row }) => !take(exact, row)).map((r) => ({ ...r, was: take(moved, r.row) }));
+  const added = rest.filter((r) => r.was || !take(reIded, r.row));
+  return added.map(({ row, line, was }) => {
     const fault = (kind, other) => ({ id: row.id, machine: row.machine, kind, other, row });
+    // a held row whose machine cell changed opens nothing where it already stood: only a lap it shared no machine with can now stand beside it
+    if (was) {
+      const beside = row.status === 'open' && was.machine && open.find((r) => r !== row && onMachine(r, row.machine) && !onMachine(r, was.machine));
+      return beside ? fault('second-open', beside.id) : null;
+    }
     if (row.status === 'parallel') return carriesWords(line) ? null : fault('parallel-unworded', null);
     const beside = row.status === 'open' && open.find((r) => r !== row && onMachine(r, row.machine));
     return beside ? fault('second-open', beside.id) : null;

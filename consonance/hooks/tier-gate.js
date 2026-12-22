@@ -576,10 +576,12 @@ const RESEARCH_FILE = /(?:^|[\s`"'“‘(\[/\\])research[/\\]([^\s`"'“”‘�
 // the folder, then its files by their bare names: "in exo_memory/research/: a.md, b.md"
 const RESEARCH_FOLDER = /(?:^|[\s`"'“‘(\[/\\])research[/\\][`"'”’]?\s*:(.*)$/i;
 const PAPER = /\bhttps?:\/\/\w|\barXiv(?::\s*|\s+)\d+\.\d+/i;
-const NONE_FOUND = /\bno\s+research\b|\bnone\s+in\b[^.;]{0,60}\bresearch\b|\bno\b[^.;]{0,80}\bresearch\b[^.;]{0,80}\b(?:found|exists?)\b|\bnothing\b|\bnone\s+(?:was\s+|were\s+)?found\b|\bfound\s+none\b/i;
-const SEARCHED = /\b(?:searched|searches|looked\s+(?:in|at|for|through)|grepped)\b[\s:]*(.*)$/i;
-/** The lines of the packet's READ FIRST list, wrapped lines joined, or null when it has none. */
-function readFirstBlock(text) {
+// none found is said of the search: "nothing" alone counts only as the whole answer after a colon or a dash ("…: nothing."), never mid-sentence
+const NONE_FOUND = /\bno\s+research\b|\bnone\s+in\b[^.;]{0,60}\bresearch\b|\bno\b[^.;]{0,80}\bresearch\b[^.;]{0,80}\b(?:found|exists?)\b|\b(?:nothing|none)\s+(?:was\s+|were\s+)?found\b|\bfound\s+(?:nothing|none)\b|\bturned\s+up\s+(?:nothing|none)\b|[:;,—–-]\s*(?:nothing|none)\s*\.?\s*$/i;
+const SEARCHED = /\b(?:searched|searches|search\s+of|looked\s+(?:in|at|for|through)|grepped)\b[\s:]*(.*)$/i;
+/** The packet's READ FIRST lists, each as its lines with wrapped lines joined: every heading of that name and every line that opens one. A line
+ * that only starts with the words is read as a list too, and names nothing, so every list is read and one that passes is enough. [] for none. */
+function readFirstBlocks(text) {
   const said = [];
   let fence = null;
   for (const l of String(text).split(/\r?\n/)) {
@@ -588,34 +590,38 @@ function readFirstBlock(text) {
     if (f && f[1][0] === fence[0] && f[1].length >= fence.length) { fence = null; continue; }
     if (!fence && !/^\s*>/.test(l)) said.push(l);
   }
-  const head = said.findIndex((l) => READ_HEAD.test(l)), at = head >= 0 ? head : said.findIndex((l) => READ_LINE.test(l));
-  if (at < 0) return null;
-  const level = head >= 0 ? /#+/.exec(said[at])[0].length : 7, bare = head < 0 && !said[at].replace(READ_LINE, '').trim();
-  let end = said.length, begun = !bare;
-  for (let i = at + 1; i < said.length; i++) {
-    const h = /^\s*(#{1,6})\s/.exec(said[i]);
-    if (h ? h[1].length <= level : head < 0 && !said[i].trim() && begun) { end = i; break; }
-    if (said[i].trim()) begun = true;
-  }
-  return logical(said.slice(at, end));
+  const blocks = [];
+  said.forEach((l, at) => {
+    const head = READ_HEAD.test(l);
+    if (!head && !READ_LINE.test(l)) return;
+    const level = head ? /#+/.exec(l)[0].length : 7, bare = !head && !l.replace(READ_LINE, '').trim();
+    let end = said.length, begun = !bare;
+    for (let i = at + 1; i < said.length; i++) {
+      const h = /^\s*(#{1,6})\s/.exec(said[i]);
+      if (h ? h[1].length <= level : !head && !said[i].trim() && begun) { end = i; break; }
+      if (said[i].trim()) begun = true;
+    }
+    blocks.push(logical(said.slice(at, end)));
+  });
+  return blocks;
 }
 const isResearch = (p) => { const file = path.basename(p.replace(/\\/g, '/')); return /\w[^.]*\.md$/.test(file) && !/^index\.md$/i.test(file); };
 const namesResearch = (block) => block.some((l) => PAPER.test(l) || [...l.matchAll(RESEARCH_FILE)].some((m) => isResearch(m[1]))
   || ((RESEARCH_FOLDER.exec(l) || ['', ''])[1].match(/(?<![\w./\\-])[\w.-]+\.md\b/g) || []).some(isResearch));
-// the two may be one line of the list or two of its items: what counts is that the list says both
-const saysNoneFound = (block) => block.some((l) => NONE_FOUND.test(l)) && block.some((l) => {
+// the two may be one line of the list or two of its items: what counts is that the list says both. Quoted words say neither.
+const saysNoneFound = (block) => block.some((l) => NONE_FOUND.test(unquoted(l))) && block.some((l) => {
   const m = SEARCHED.exec(l), where = m ? m[1].replace(/<[^>]*>/g, ' ').trim() : '';
   return (where.match(/\w/g) || []).length >= 3 && !SPLIT_EMPTY.test(where);
 });
 /** The READ FIRST rule. text: the packet as it would be; name: its file name; prior: its text before this write (null for a new packet, left out
  * when not said: the date then decides alone). Pure. */
 function decideReadFirst(text, { name, prior } = {}) {
-  const passes = (t) => { const block = readFirstBlock(t); return !!block && (namesResearch(block) || saysNoneFound(block)); };
+  const passes = (t) => readFirstBlocks(t).some((block) => namesResearch(block) || saysNoneFound(block));
   const d = dateOf(name);
   if (d && d < READ_SINCE && prior !== null) return { decision: 'allow', why: 'dated before the rule' };
   if (passes(text)) return { decision: 'allow' };
   if (prior != null && !passes(prior)) return { decision: 'allow', why: 'written before the rule' };
-  const block = readFirstBlock(text);
+  const block = readFirstBlocks(text)[0];
   const what = block ? `Its READ FIRST list names no research:\n  ${block[0].trim().slice(0, 200)}` : 'It has no READ FIRST list, so it names no research.';
   return { decision: 'deny', reason: `read-first gate: ${name || 'this packet'} is refused. ${what}\nName in that list, outside any fenced block, the research the work rests on (exo_memory/research/<file>.md, a web address or an arXiv id), or say that none was found and what was searched:\n  ${NONE_FORM}\nWhy: consonance/GATES.md, "The packet gate".` };
 }

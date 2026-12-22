@@ -217,7 +217,8 @@ seat's in-flight file. Checkable from git history.*
   verdict and a colon, in any case or markdown dress (a list mark such as `-`, `+`, `1.` or `1)` included), counts as a
   verdict line, so a prose heading such as `## Verdict: no blocker` is red too. A verdict written any other way is not read
   at all. Say a prose verdict mid-sentence, where it is not read. Write the line even when your edge does not list the gate.
-  A quoted line of code such as `Verdict::Hold => …` is not a verdict line.
+  A quoted line of code such as `Verdict::Hold => …` or `verdict: Verdict::Pass,` is not a verdict line; one that states
+  green, hold or red as a word of its own still is.
   Every gate reads the file you handed on: a worktree's file where you wrote it, never a file of the same name in the
   room's checkout, whatever that one says. If the file you handed on cannot be read, every gate is red.
   Why (D734, the gate gap of D733 piece 5): no gate could see a HOLD, so an edge went green on a hand-back that held, and

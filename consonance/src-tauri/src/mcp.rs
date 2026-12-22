@@ -4189,21 +4189,47 @@ fn newer_ref(p: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String>) ->
     }
 }
 
-/// A committed copy of `p` newer than either of DIGEST_REFS holds: the newest commit of the path in ANY ref (a pane's or the
-/// lander's branch, committed in its worktree and in neither origin/main nor the checkout's HEAD yet), when that commit is in
-/// neither ref's history and its file is not the one chosen. A held landing that is tried again writes its hand-back under the
-/// same name, and the older pushed copy was certified in its place. (where it is, its blob id, its size); None when there is none,
-/// when that commit removed the path, or when git cannot say.
-fn newer_elsewhere(p: &str, chosen: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String>) -> Option<(String, String, u64)> {
-    let newest = match git(&["log", "-1", "--all", "--format=%H", "--", p]) {
-        Ok(o) if o.code == 0 && is_object_id(o.stdout.trim()) => o.stdout.trim().to_string(),
+/// A committed copy of `p` newer than either of DIGEST_REFS holds: the latest commit of the path on the branch one of the
+/// checkout's WORKTREES stands on (a pane's or the lander's, committed there and in neither origin/main nor the checkout's HEAD
+/// yet), when that commit is in neither ref's history, is strictly later than the last commit of the path in the ref chosen, and
+/// its file is not the one chosen. A held landing that is tried again writes its hand-back under the same name, and the older
+/// pushed copy was certified in its place. Only worktrees are asked: a branch nobody has checked out, a stash and another
+/// machine's remote branch are no one's work in hand, and a kept-aside copy must never replace the published one. A tie stays
+/// with the chosen copy. (where it is, its blob id, its size); None when there is none, when that commit removed the path, or
+/// when git cannot say.
+fn newer_elsewhere(p: &str, rf: &str, chosen: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String>) -> Option<(String, String, u64)> {
+    let heads: Vec<String> = match git(&["worktree", "list", "--porcelain"]) {
+        Ok(o) if o.code == 0 => o.stdout.lines().filter_map(|l| l.strip_prefix("HEAD ")).map(|s| s.trim().to_string()).filter(|s| is_object_id(s)).collect(),
         _ => return None,
     };
-    for rf in DIGEST_REFS {
-        match git(&["merge-base", "--is-ancestor", &newest, rf]) {
+    if heads.is_empty() {
+        return None;
+    }
+    let mut args: Vec<&str> = vec!["log", "-1", "--format=%H %ct"];
+    args.extend(heads.iter().map(|s| s.as_str()));
+    args.extend(["--", p]);
+    let (newest, when) = match git(&args) {
+        Ok(o) if o.code == 0 => {
+            let mut words = o.stdout.split_whitespace();
+            (words.next()?.to_string(), words.next()?.parse::<i64>().ok()?)
+        }
+        _ => return None,
+    };
+    if !is_object_id(&newest) {
+        return None;
+    }
+    for held in DIGEST_REFS {
+        match git(&["merge-base", "--is-ancestor", &newest, held]) {
             Ok(o) if o.code == 1 => {}
             _ => return None,
         }
+    }
+    let chosen_when = match git(&["log", "-1", "--format=%ct", rf, "--", p]) {
+        Ok(o) if o.code == 0 => o.stdout.trim().parse::<i64>().ok()?,
+        _ => return None,
+    };
+    if when <= chosen_when {
+        return None;
     }
     let spec = format!("{newest}:{p}");
     let id = match git(&["rev-parse", "--verify", "--quiet", &spec]) {
@@ -4217,7 +4243,7 @@ fn newer_elsewhere(p: &str, chosen: &str, git: &mut dyn FnMut(&[&str]) -> Result
         Ok(o) if o.code == 0 => o.stdout.trim().parse::<u64>().ok()?,
         _ => return None,
     };
-    Some((format!("{}, a commit in neither origin/main nor HEAD", &newest[..9]), id, len))
+    Some((format!("{}, a worktree's commit in neither origin/main nor HEAD", &newest[..9]), id, len))
 }
 
 fn committed_blob(p: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String>) -> CommittedBlob {
@@ -4256,7 +4282,7 @@ fn committed_blob(p: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String
         Some((rf, id, len, None))
     };
     if let Some((rf, id, len, over)) = chosen {
-        return match newer_elsewhere(p, &id, git) {
+        return match newer_elsewhere(p, rf, &id, git) {
             Some((at, id, len)) => CommittedBlob::At { rf: at, id, len, over: Some(rf), fetched },
             None => CommittedBlob::At { rf: rf.to_string(), id, len, over, fetched },
         };
@@ -4915,6 +4941,33 @@ mod digest_committed_tests {
         let line = fx.line();
         assert!(line.contains(&format!("git-blob {} —", blob_of(PUSHED))), "a worktree's branch holds the newer commit of the path: {line}");
         assert!(line.contains("origin/main holds an older one"), "the line must say which copy was passed over: {line}");
+    }
+
+    #[test]
+    fn a_branch_no_worktree_is_on_never_outranks_the_copy_in_origin_main_or_head() {
+        let fx = Fx::new();
+        fx.land(PUSHED);
+        git(&fx.shared, &["pull", "--quiet", "--ff-only", "origin", "main"]);
+        git(&fx.shared, &["checkout", "--quiet", "-b", "kept-aside"]);
+        commit_at(&fx.shared, P, STALE, "2031-01-01T10:00:00Z");
+        git(&fx.shared, &["checkout", "--quiet", "main"]);
+        let line = fx.line();
+        assert!(line.contains(&format!("git-blob {} —", blob_of(PUSHED))), "a branch kept aside, checked out nowhere, was hashed: {line}");
+    }
+
+    #[test]
+    fn a_worktree_s_copy_committed_no_later_than_the_pushed_one_does_not_replace_it() {
+        let fx = Fx::new();
+        commit_at(&fx.scratch, P, PUSHED, "2030-06-01T10:00:00Z");
+        git(&fx.scratch, &["push", "--quiet", "origin", "main"]);
+        let wt = fx.worktree("pane-a");
+        commit_at(&wt, P, STALE, "2030-06-01T10:00:00Z");
+        let line = fx.line();
+        assert!(line.contains(&format!("git-blob {} —", blob_of(PUSHED))), "a tie went to the worktree's copy: {line}");
+        let wt = fx.worktree("pane-b");
+        commit_at(&wt, P, STALE, "2030-05-01T10:00:00Z");
+        let line = fx.line();
+        assert!(line.contains(&format!("git-blob {} —", blob_of(PUSHED))), "an earlier commit on a worktree's branch was hashed: {line}");
     }
 
     #[test]

@@ -1,0 +1,50 @@
+# round 3 (the reader's second read of the fixes): cargo test --bin consonance -- graph_gates digest_committed, four new rows on the round-two gates
+test graph_gates::graph_gates_tests::a_verdict_word_stated_before_a_bracket_or_a_path_is_still_a_near_miss ... FAILED
+test graph_gates::graph_gates_tests::quoted_code_that_holds_a_path_anywhere_in_its_value_is_not_a_verdict_line ... FAILED
+test mcp::digest_committed_tests::a_branch_no_worktree_is_on_never_outranks_the_copy_in_origin_main_or_head ... FAILED
+test mcp::digest_committed_tests::a_worktree_s_copy_committed_no_later_than_the_pushed_one_does_not_replace_it ... FAILED
+test result: FAILED. 89 passed; 4 failed; 0 ignored; 0 measured; 1892 filtered out; finished in 6.55s
+
+# one more verdict row, found by the builder re-reading the round-three fix, on the round-three gates
+test graph_gates::graph_gates_tests::a_line_under_verdict_that_names_some_other_path_is_still_a_near_miss ... FAILED
+test result: FAILED. 93 passed; 1 failed; 0 ignored; 0 measured; 1892 filtered out; finished in 8.39s
+
+# after, the final code: cargo test --bin consonance -- graph digest
+test result: ok. 367 passed; 0 failed; 0 ignored; 0 measured; 1619 filtered out; finished in 9.44s
+
+# node --test, three new JS rows on the round-two rules
+not ok 74 - a list with no research does not pass on a stray "nothing" and a stray "looked at": none found is said of the search, and quoted words do not say it
+not ok 75 - every READ FIRST list in the packet is read: a line or heading that only starts with the words does not hide the list below it
+not ok 141 - correcting the machine cell of a row the ledger held opens nothing, unless it puts an open row beside a lap it shared no machine with
+# tests 143
+# pass 140
+# fail 3
+
+# after, the final code: node --test --test-reporter=tap consonance/hooks/tier-gate.test.js consonance/hooks/tier-gate.lap.test.js consonance/tools/lap-open.test.js
+# tests 176
+# pass 176
+# fail 0
+
+# the 29 JS test files that name a changed file, on the final code, under heavy-run at belownormal
+# tests 1114
+# pass 1114
+# fail 0
+# duration_ms 108646.1874
+
+# the reader's own second-round JS cases, node reader/r2.cjs, on the final code
+== made up
+no list said none | old deny new deny "## READ FIRST\n1. His words: \"nothing works since the update\".\n2. exo_memory/loop/map_x.md: the chair looked at the launcher and the buttons."
+no list said none 2 | old deny new deny "## READ FIRST\n1. The map, exo_memory/loop/map_x.md:3-9. Nothing in it is ruled yet.\n2. The hand-back of L398, which looked for stale rows."
+prose before list | old allow new allow "- Read first, then build: the order matters.\n\nREAD FIRST: exo_memory/research/x.md"
+prose before list 2 | old allow new allow "Read first what is on disk: the map.\n\nREAD FIRST:\n- exo_memory/research/x.md"
+head shadow | old allow new allow "## Read first, his words\n- \"go\"\n\n## READ FIRST\n- exo_memory/research/x.md"
+== ledger
+machine filled in on an old open row that named none, beside an open L row | old [] new []
+old unworded parallel row, machine corrected | old [] new []
+old unworded parallel row, id corrected | old ["L2b parallel-unworded"] new ["L2b parallel-unworded"]
+id and words of an old open row corrected together, two open | old ["L2b second-open"] new ["L2b second-open"]
+legacy two open: one closed, a new one with other words | old ["L3 second-open"] new ["L3 second-open"]
+new row beside the open one, same chunk and opened cell | old ["L3 second-open"] new ["L3 second-open"]
+same id second row | old [] new ["L1 second-open"]
+two open; one renamed to new lap, its old row kept as landed | old ["L3 second-open"] new []
+replay 105 refused 13 changed none

@@ -11,19 +11,15 @@ function head(line) {
 }
 const shapedOld = (l) => { const h = head(l); return !!h && h.rest.startsWith(':'); };
 const opens = (r) => /^[A-Za-z0-9_{<*]/.test(r);
+// a verdict word (green, hold, red, any case) standing as a word of its own, not the name after a '::'
+const statesAVerdict = (s) => { const re = /[A-Za-z0-9_]+/g; for (let m; (m = re.exec(s));) if (/^(?:green|hold|red)$/i.test(m[0]) && !s.slice(0, m.index).endsWith('::')) return true; return false; };
 function codePath(rest) {
   if (!rest.startsWith(':')) return false;
-  const after = rest.slice(1);
-  if (after.startsWith(':')) return opens(after.slice(1));
-  let v = after.replace(/^\s+/, '').replace(/^[&*]+/, '');
-  for (;;) {
-    const name = /^[A-Za-z0-9_]*/.exec(v)[0];
-    if (!name) return false;
-    const r = v.slice(name.length);
-    if (r.startsWith('::')) return opens(r.slice(2));
-    if (!r.startsWith('(')) return false;
-    v = r.slice(1);
-  }
+  const value = rest.slice(1);
+  if (value.startsWith(':')) return opens(value.slice(1));
+  let path = false;
+  for (let k = value.indexOf('Verdict::'); k >= 0; k = value.indexOf('Verdict::', k + 9)) if (opens(value.slice(k + 9))) path = true;
+  return path && !statesAVerdict(value);
 }
 const shapedNew = (l) => { const h = head(l); return !!h && h.rest.startsWith(':') && !(h.word !== 'VERDICT' && codePath(h.rest)); };
 function brief(text) {
@@ -41,6 +37,9 @@ const must = (c, m) => { if (!c) { console.error('CONTROL FAILED: ' + m); proces
 must(!shapedNew('  - `Verdict::Migrate { why:` built: 0.') && shapedOld('  - `Verdict::Migrate { why:` built: 0.'), 'code quote');
 for (const l of ['VERDICT:: HOLD', 'verdict :: hold', 'Verdict::', '**Verdict**:: RED', 'VERDICT::HOLD', '10. **Verdict:** hold', '+1.VERDICT: HOLD']) must(shapedNew(l), l);
 for (const l of ['    verdict: Verdict::Pass,', '+    verdict: Verdict::Pass,', '    verdict: Some(Verdict::Hold),', '    verdict: &Verdict::Red,', '- `verdict: Verdict::Pass` in x.rs']) must(!shapedNew(l) && shapedOld(l), l);
+for (const l of ['    verdict: r.unwrap_or(Verdict::Pass),', '    verdict: if ok { Verdict::Pass } else { Verdict::Hold },', '    verdict: vec![Verdict::Pass],']) must(!shapedNew(l) && shapedOld(l), l);
+for (const l of ['Verdict: BLOCKED (graph_gates::scope is not run)', 'verdict: partial, see scope::allow', 'Verdict: waiting on mcp::digest_gate']) must(shapedNew(l), l);
+for (const l of ['Verdict: HOLD(graph_gates::scope is red)', 'verdict: hold(Verdict::Hold)', '**Verdict: RED(scope::allow)**', 'Verdict: HOLD::see below', 'Verdict: see graph_gates::verdict, HOLD']) must(shapedNew(l), l);
 for (const l of ['verdict: hold (Verdict::Hold)', 'Verdict: HOLD, see graph_gates::verdict', 'VERDICT: Verdict::Hold', 'verdict: red; Verdict::Red in x.rs']) must(shapedNew(l), l);
 for (const l of ['Verdict::Hold => red(),', '    verdict::word(line)', '> Verdict::<T>', '1. The verdict: none.', '2026 verdict: pending']) must(!shapedNew(l), l);
 for (const b of ['BRIEF: held', 'BRIEF: held.', 'BRIEF:held', 'BRIEF: Held (x)', 'BRIEF: WRONG: row 4, a.rs:1']) must(brief('x\n' + b + '\n') === 'ok', b);

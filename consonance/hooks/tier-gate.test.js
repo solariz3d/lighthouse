@@ -726,6 +726,20 @@ test('the list is found under its name in any case, numbered, or as a bold line 
   for (const block of ['## Read first\n- the map', '**READ FIRST**\n- the map', 'read first the map, then research/x.md', '- Read first opened: research/x.md']) assert.strictEqual(readDecide(READ(block)).decision, 'deny', block);
 });
 
+test('a list with no research does not pass on a stray "nothing" and a stray "looked at": none found is said of the search, and quoted words do not say it', () => {
+  for (const block of ['## READ FIRST\n1. His words: "nothing works since the update".\n2. exo_memory/loop/map_x.md: the chair looked at the launcher and the buttons.',
+    '## READ FIRST\n- nothing new here\n- searched: the room',
+    '## READ FIRST\n1. His words: "nothing was found last time".\n2. The chair searched the launcher log.']) assert.strictEqual(readDecide(READ(block)).decision, 'deny', block);
+  assert.strictEqual(readDecide(READ('## READ FIRST\n- Search of exo_memory/research for "ledger" turned up nothing.')).decision, 'allow');
+});
+
+test('every READ FIRST list in the packet is read: a line or heading that only starts with the words does not hide the list below it', () => {
+  for (const block of ['- Read first, then build: the order matters.\n\nREAD FIRST: exo_memory/research/x.md', '## Read first, the order\n- "go"\n\n## READ FIRST\n- exo_memory/research/x.md']) {
+    assert.strictEqual(readDecide(READ(block)).decision, 'allow', block);
+  }
+  assert.strictEqual(readDecide(READ('## Read first, the order\n- "go"\n\n## READ FIRST\n- the map')).decision, 'deny', 'two lists, neither naming research');
+});
+
 test('the READ FIRST rule reads CRLF line ends the same', () => {
   assert.strictEqual(readDecide(READ('## READ FIRST\n- research/x.md').replace(/\n/g, '\r\n')).decision, 'allow');
   assert.strictEqual(readDecide(READ('READ FIRST: the map\n\n- research/x.md').replace(/\n/g, '\r\n')).decision, 'deny');

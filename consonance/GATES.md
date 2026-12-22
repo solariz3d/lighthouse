@@ -519,8 +519,9 @@ its 68 "no readable file" refusals were files that sat in a worktree and landed 
   two files differ, the ring hashes the newer: the copy in whichever of the two contains the other (a checkout ahead of origin holds
   the later file; one that has not pulled holds the earlier), and on lines that have split, the one committed later. The line says
   which: `committed at HEAD, the newer of two copies (origin/main holds an older one)`. Until 2026-12-22 `origin/main` won outright,
-  so a checkout ahead of origin had its older pushed copy certified. A newer commit of the path on another branch (a worktree's,
-  in neither `origin/main` nor `HEAD` yet) wins over both, and the line names the commit. When origin could not be fetched and
+  so a checkout ahead of origin had its older pushed copy certified. A strictly later commit of the path on the branch one of the
+  checkout's worktrees stands on (in neither `origin/main` nor `HEAD` yet) wins over both, and the line names the commit; a
+  branch no worktree is on, a stash and a remote branch are never read, and a tie stays with the published copy. When origin could not be fetched and
   the copy comes from `origin/main`, the line says the ref is the cached one. An uncommitted copy never outranks a committed
   one: point at it by its absolute path.
 
@@ -554,12 +555,13 @@ the room's checkout. Three things it refuses, each with the line to fix:
   `BRIEF: wrong: <what the packet said, and the path that shows it>`. Missing, or in neither form, it comes back to the pane as a
   form fix, like a missing `VERDICT:` line: nothing is recorded, and the pane adds the line and hands on again (two returns, then
   the red route). A `VERDICT: HOLD` or `RED` takes the red route whatever the brief line says.
-- **A file never added to git.** `map`, `scope` and `tests` are red when the checkout holds a file that is untracked and not
-  ignored, and name it (`… holds 2 file(s) never added to git, so the commit handed on does not carry them: …`). These gates read
+- **A file never added to git.** `map`, `scope` and `tests` are red when the checkout holds a file, anywhere in its tree, that is untracked and
+  not ignored, and name it (`… holds 2 file(s) never added to git, so the commit handed on does not carry them: …`). These gates read
   the committed diff and run the tests in the tree, so a forgotten `git add` used to pass all three. A file git ignores does not count.
 - **A file handed on that cannot be read** is red on every gate; a copy in the room is not read instead.
 
-A quoted line of code such as `Verdict::Hold => …` is not read as a verdict line.
+A quoted line of code that holds the verdict type's own path, such as `Verdict::Hold => …` or `verdict: Verdict::Pass,`, is not read
+as a verdict line. A line under that word that states green, hold or red as a word of its own, or names no such path, still is.
 
 **How to answer it:** add the line the refusal gives and `hand_on` again. Before any hand-on, add and commit every file you made
 (or remove it), and hand on the absolute path where the hand-back was written.
@@ -664,9 +666,10 @@ who needs the landing before the lap's end:
 
 **READ FIRST names research.** A new packet carries a READ FIRST list: a heading `## READ FIRST …` (the list runs to the next
 heading of its level; a sub-heading stays inside it), or a line `READ FIRST: …` (to the next blank line). The name is read in
-any case, after a list number, and as a bold line of its own. The list names the research the work rests on: a file under
+any case, after a list number, and as a bold line of its own, and every such list in the packet is read: one that passes is
+enough. The list names the research the work rests on: a file under
 `research/` other than its index, a web address, or an arXiv id. A lap with none says so, and what was searched, on one line of
-the list or as two of its items:
+the list or as two of its items (quoted words say neither, and "nothing" in the middle of a sentence is not "none found"):
 
     READ FIRST: no research found — searched: <where, and for what>
 
@@ -681,9 +684,9 @@ machine is `open`**, or **makes a row `parallel` without the words in the row**:
 
     PARALLEL: "<his words>" (<YYYY-MM-DD>, <the path that records them>)
 
-Only what the write itself opens is judged, by the file before and after: closing a row, editing an old one (its words, or a
-corrected id), and a ledger that already held two open rows are never refused. A second row under an id already open, and an
-open row moved to a machine where a lap is open, are rows the write opens. The status word alone is read, so closing one lap as `landed <sha>` and opening
+Only what the write itself opens is judged, by the file before and after: closing a row, editing an old one (its words, a
+corrected id, a corrected machine), and a ledger that already held two open rows are never refused. A second row under an id
+already open is a row the write opens, and so is an open row moved beside a lap it shared no machine with. The status word alone is read, so closing one lap as `landed <sha>` and opening
 the next is one edit, whether or not that sha is on origin yet. Why: the reader keeps only the newest open row, so a second
 `open` row shut the first lap without a word, and its orders were refused later by gates that could not say why. Replayed over
 the ledger's 105 commits it refuses 13: nine second opens (eight on one machine in two days, unseen), one `parallel` with no
