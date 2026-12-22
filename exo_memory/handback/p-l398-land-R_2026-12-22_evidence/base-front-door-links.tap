@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: every relative link and anchor in the four front-door documents resolves
+ok 1 - every relative link and anchor in the four front-door documents resolves
+  ---
+  duration_ms: 21.0995
+  type: 'test'
+  ...
+# Subtest: the README links the GUIDE, and the glossary it promises exists
+ok 2 - the README links the GUIDE, and the glossary it promises exists
+  ---
+  duration_ms: 1.7307
+  type: 'test'
+  ...
+# Subtest: GATES.md documents eight gates, each with how to turn it off
+ok 3 - GATES.md documents eight gates, each with how to turn it off
+  ---
+  duration_ms: 1.3382
+  type: 'test'
+  ...
+# Subtest: every refusal that points into GATES.md by section title finds that heading, and every file that points there is explained there
+ok 4 - every refusal that points into GATES.md by section title finds that heading, and every file that points there is explained there
+  ---
+  duration_ms: 116.5025
+  type: 'test'
+  ...
+# Subtest: GATES.md evidence links point into the public lighthouse repository at paths in this tree
+ok 5 - GATES.md evidence links point into the public lighthouse repository at paths in this tree
+  ---
+  duration_ms: 1.0682
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 149.9874

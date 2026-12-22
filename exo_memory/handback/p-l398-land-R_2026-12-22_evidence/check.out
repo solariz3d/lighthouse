@@ -1,0 +1,10 @@
+tree: 3d6006a5568c0d5282658cc38b5b9b902bf5713d dirty=0
+CARGO_TARGET_DIR=C:\consonance-scratch\.build\R
+start 02:35:45
+STEP cargo-no-run RC 0 SECS 70 (02:36:55)
+halves start 02:36:55
+STEP cargo-test RC 0 SECS 138 (02:39:13)
+STEP js-suite RC 1 SECS 150 (02:39:25)
+WALL 150s (halves only)
+tree after: dirty=0
+WORST 1

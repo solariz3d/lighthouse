@@ -1,0 +1,113 @@
+JS-SUITE: UNIVERSE C:\Consonance\data — 7/7 pre-letter ids on the board · 17 letter assignments in persist.log · rule: a board carrying every id in actors.js's PRE_LETTER table, plus a persist.log with at least one letter assignment whose earliest is actors.js's LETTER_BIRTH
+TAP version 13
+# Subtest: the real board resolves with nothing left over — under the REAL letters map
+not ok 1 - the real board resolves with nothing left over — under the REAL letters map
+  ---
+  duration_ms: 351.6326
+  type: 'test'
+  location: 'C:\\consonance-scratch\\r-l398-base\\consonance\\tools\\actors.evidence.test.js:196:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    unresolved ids on the live board. If one is a pane that predates the letter system, it belongs in PRE_LETTER with its evidence; if it is a live pane, letters.json is the fix and NOT a hand-copied alias. Either way this assertion is how you find out it appeared
+    [32m+ actual[39m [31m- expected[39m
+    
+    [32m+[39m [
+    [32m+[39m   [
+    [32m+[39m     'map-gate',
+    [32m+[39m     482
+    [32m+[39m   ],
+    [32m+[39m   [
+    [32m+[39m     'graph',
+    [32m+[39m     62
+    [32m+[39m   ],
+    [32m+[39m   [
+    [32m+[39m     'harmonia',
+    [32m+[39m     48
+    [32m+[39m   ]
+    [32m+[39m ]
+    [31m-[39m []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      0: 'map-gate'
+      1: 482
+    1:
+      0: 'graph'
+      1: 62
+    2:
+      0: 'harmonia'
+      1: 48
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\r-l398-base\consonance\tools\actors.evidence.test.js:203:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.start (node:internal/test_runner/test:1191:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: THE BOUND: the sealed leak is exactly as big as it was sealed at, and no bigger
+ok 2 - THE BOUND: the sealed leak is exactly as big as it was sealed at, and no bigger
+  ---
+  duration_ms: 5.8307
+  type: 'test'
+  ...
+# Subtest: a fixed mount is NOT in letters.json, and acquiring a letter is a red not a resolution
+not ok 3 - a fixed mount is NOT in letters.json, and acquiring a letter is a red not a resolution
+  ---
+  duration_ms: 0.3893
+  type: 'test'
+  location: 'C:\\consonance-scratch\\r-l398-base\\consonance\\tools\\actors.evidence.test.js:239:1'
+  failureType: 'testCodeFailure'
+  error: '3d000000-0000-4000-8000-000000003d00 (third-place) has a letter in letters.json: N. A letter is the addressable handle, and this mount is built to have none (main.rs:969, :6418, :3271 — a lettered id is filed as "committee"). Remove it, or the design changed and this table is stale.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\r-l398-base\consonance\tools\actors.evidence.test.js:246:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: LETTER_BIRTH re-derives from persist.log, rather than being trusted
+ok 4 - LETTER_BIRTH re-derives from persist.log, rather than being trusted
+  ---
+  duration_ms: 2.7044
+  type: 'test'
+  ...
+# Subtest: every pre-letter id posted its LAST row before the first letter existed
+ok 5 - every pre-letter id posted its LAST row before the first letter existed
+  ---
+  duration_ms: 19.3568
+  type: 'test'
+  ...
+# Subtest: each evidence line greps back, and to exactly ONE pane
+ok 6 - each evidence line greps back, and to exactly ONE pane
+  ---
+  duration_ms: 171.4004
+  type: 'test'
+  ...
+# Subtest: no pre-letter id has been given a letter since
+ok 7 - no pre-letter id has been given a letter since
+  ---
+  duration_ms: 0.4377
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 574.2336

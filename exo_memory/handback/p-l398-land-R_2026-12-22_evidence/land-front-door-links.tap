@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: every relative link and anchor in the four front-door documents resolves
+ok 1 - every relative link and anchor in the four front-door documents resolves
+  ---
+  duration_ms: 9.7948
+  type: 'test'
+  ...
+# Subtest: the README links the GUIDE, and the glossary it promises exists
+ok 2 - the README links the GUIDE, and the glossary it promises exists
+  ---
+  duration_ms: 0.7835
+  type: 'test'
+  ...
+# Subtest: GATES.md documents eight gates, each with how to turn it off
+ok 3 - GATES.md documents eight gates, each with how to turn it off
+  ---
+  duration_ms: 0.7418
+  type: 'test'
+  ...
+# Subtest: every refusal that points into GATES.md by section title finds that heading, and every file that points there is explained there
+not ok 4 - every refusal that points into GATES.md by section title finds that heading, and every file that points there is explained there
+  ---
+  duration_ms: 6.8084
+  type: 'test'
+  location: 'C:\\consonance-scratch\\r-l398-land\\consonance\\tools\\front-door-links.test.js:76:1'
+  failureType: 'testCodeFailure'
+  error: 'consonance/hooks/tier-gate.js points at GATES.md "The packet gate", which is no heading there'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\consonance-scratch\r-l398-land\consonance\tools\front-door-links.test.js:85:88)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: GATES.md evidence links point into the public lighthouse repository at paths in this tree
+ok 5 - GATES.md evidence links point into the public lighthouse repository at paths in this tree
+  ---
+  duration_ms: 0.5612
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35.6547

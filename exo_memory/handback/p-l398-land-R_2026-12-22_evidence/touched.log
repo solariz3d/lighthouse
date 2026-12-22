@@ -1,0 +1,53 @@
+touched-tests: 3d6006a5568c0d5282658cc38b5b9b902bf5713d..HEAD in C:\consonance-scratch\r-l398-land
+changed  M  consonance/GATES.md
+changed  M  consonance/hooks/tier-gate.js
+changed  M  consonance/hooks/tier-gate.lap.test.js
+changed  M  consonance/hooks/tier-gate.test.js
+changed  M  consonance/tools/lap-gate.mutants.js
+changed  M  consonance/tools/tier-gate.mutants.js
+run  consonance/hooks/dream-gate.test.js  <- names consonance/hooks/tier-gate.js
+run  consonance/hooks/reply-slot.test.js  <- names consonance/GATES.md
+run  consonance/hooks/sources-gate.test.js  <- names consonance/GATES.md
+run  consonance/hooks/tier-gate.lap.test.js  changed
+run  consonance/hooks/tier-gate.test.js  changed
+run  consonance/tools/front-door-links.test.js  <- names consonance/GATES.md
+run  consonance/tools/gen-consumer.test.js  <- names consonance/GATES.md
+run  consonance/tools/identity-diff.test.js  <- names consonance/GATES.md
+run  consonance/tools/tier-time.test.js  <- requires consonance/tools/tier-time.js <- requires consonance/hooks/tier-gate.js
+unread  consonance/tools/lap-gate.mutants.js
+unread  consonance/tools/tier-gate.mutants.js
+not narrowed  consonance/GATES.md  (main.rs names it outside every test module, at main.rs:3645: the tests of that code are not selected here; the full cargo test covers them)
+cargo  test --manifest-path C:\consonance-scratch\r-l398-land\consonance\src-tauri\Cargo.toml --bin consonance -- gates_doc_tests:: trailer::
+
+touched-tests: 6 files changed · 9 test files selected of 229 · 1 cargo command · 2 changed files read by no test
+  This is the named check before the full one, not the full check: a test that sweeps a directory without naming a file is not selected.
+
+== js-suite on the 9 selected test files
+ ok    consonance\hooks\dream-gate.test.js
+ ok    consonance\hooks\reply-slot.test.js
+ ok    consonance\hooks\sources-gate.test.js
+ ok    consonance\hooks\tier-gate.lap.test.js
+ ok    consonance\hooks\tier-gate.test.js
+ ok    consonance\tools\front-door-links.test.js
+ ok    consonance\tools\gen-consumer.test.js
+ ok    consonance\tools\identity-diff.test.js
+ ok    consonance\tools\tier-time.test.js
+
+js-suite: 55.3 s, 16 at a time
+
+js-suite: 9 green · 0 failed · 0 crashed · 0 silent · 0 canary · 0 sang · 0 not-run · 0 class-error  (of 9)
+
+universe: 9 test files named by --files-from C:\Users\zackn\AppData\Local\Temp\touched-tests-sWuSxS\selected.txt · 9 ran assertions to a summary · 0 declared NOT-RUN · 0 neither
+  0 test files skipped under *_evidence directories (copies kept as records, not run).
+  rule: every discovered file runs unconditionally, EXCEPT a file whose header declares
+        `JS-SUITE: MACHINE-BOUND` — that file runs only where its own corpus gate says its
+        universe is present, and must print NOT-RUN with a reason everywhere else.
+        `neither` is crashed-before-its-summary or silent: those did NOT run, and are
+        counted apart from NOT-RUN because declining is a decision and dying is not.
+        0 NOT-RUN here, which is a claim about THIS machine and not about the files.
+touched-tests: js-suite exit 0
+
+== C:\Users\zackn\.cargo\bin\cargo.exe test --manifest-path C:\consonance-scratch\r-l398-land\consonance\src-tauri\Cargo.toml --bin consonance -- gates_doc_tests:: trailer::
+  test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 1905 filtered out; finished in 0.00s
+
+touched-tests: green over 9 test files and 1 cargo command(s).
