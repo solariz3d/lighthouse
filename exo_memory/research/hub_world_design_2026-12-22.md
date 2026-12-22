@@ -34,3 +34,19 @@ Read through search summaries only, no page opened. Open the original before bui
 - Terrain offers bowls, crests, dips and gaps for his track, with a clear ring round the hub.
 - Spiral at 8% with a lane near 7 m. Green only where there is water, so the hub is an oasis.
 - First night: canyon, light, and the bigger hub with its roof. Other zones as distant shapes.
+
+## 13:06 D, his: a round building (this replaces "keep the square shape")
+Word for word: "i rlly like the look from the inside of the hub, but the outside looks like i said a costco mid build, it needs to look just as good from the outside as it does from the inside, i would like the shape of the building to flow with the circular nature of how the cars are placed around in a big circle, then it follows the flow of the spiral ramp to drive up. Please research architecture, and how it can be linked to what we want to redesign the exterior and rework the interior off of what is good about it now"
+13:07 D, on the map: "the world map looked too condensed together, unless thats just how it shows it and its not to scale". The first map had zones near real size in 8 km and the hub drawn about six times too big. Redrawn at 12 km, 1.5 km round the hub kept clear. A lean, his to rule.
+
+**The concept** (pictures and the Blender script: `loop/hub_round_concept_2026-12-22/`; a mock in scratch geometry, not hub code):
+- A, the ribbon (my pick): an outer road climbs one lap from the sand to the roof (8.1 m over about 258 m, about 3%), then the same band lifts off the roof as a solar canopy. Inner spiral at 8%, radius 16.2 m, 7 m lane. Cars at radius 30 m, building edge 48 m, about 117 m over the canopy; today's square is about 80 m.
+- B, stacked rings on radial fins. C, the bloom, curved ribs opening outward. Pick: A's shape on C's ribs.
+- Kept from today's room: low light on the ceiling, planted glowing edge, vines, lit turntables, cool grey mood. The mock is browner than that.
+
+**The buildings** (search summaries only; open the page before building on it):
+- Guggenheim: one gentle ramp round a skylit middle, seen outside as a spiral. https://www.dezeen.com/2017/06/09/solomon-r-guggenheim-museum-frank-lloyd-wright-new-york-city/
+- Mercedes-Benz Museum: two crossing spiral routes round an open centre. https://archello.com/project/mercedes-benz-museum
+- Musée Atelier Audemars Piguet: a spiral rising out of the land, grass roof. https://www.dezeen.com/2020/04/22/big-musee-atelier-audemars-piguet-in-the-swiss-mountains/
+- Nervi, Palazzetto dello Sport: ceiling ribs carried into 36 Y-shaped legs. The answer to the pillar joint. https://www.core77.com/posts/22975/the-italian-god-of-concretes-palazzetto-dello-sport-22975
+- Hirshhorn: a round brutalist museum, called sculpture by its architect. https://hirshhorn.si.edu/explore/the-architect

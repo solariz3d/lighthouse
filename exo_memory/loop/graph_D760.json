@@ -1,0 +1,425 @@
+{
+ "lap": "D760",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "d95215de723ae19b78da8acec752bc3919994be9"
+ },
+ "nodes": [
+  {
+   "id": "sizes",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d760_sizes_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d760-sizes-C_2026-12-22.md",
+   "allow": [
+    "app/home/world/hub/sizes.js",
+    "app/test/hub-sizes.test.js",
+    "app/home/world/hub/shell.js",
+    "app/home/world/hub/roof.js",
+    "app/home/world/hub/roads.js"
+   ],
+   "tests": [
+    "app/test/hub-sizes.test.js"
+   ]
+  },
+  {
+   "id": "shell",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d760_shell_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d760-shell-C_2026-12-22.md",
+   "allow": [
+    "app/home/world/hub/shell*.js",
+    "app/test/hub-shell.test.js",
+    "app/home/world/hub/sizes.js",
+    "app/test/hub-sizes.test.js",
+    "app/home/world/hub/shell.js",
+    "app/home/world/hub/roof.js",
+    "app/home/world/hub/roads.js"
+   ],
+   "tests": [
+    "app/test/hub-shell.test.js"
+   ]
+  },
+  {
+   "id": "roof",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d760_roof_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d760-roof-B_2026-12-22.md",
+   "allow": [
+    "app/home/world/hub/roof*.js",
+    "app/home/world/hub/sizes.js",
+    "app/test/hub-sizes.test.js",
+    "app/home/world/hub/shell.js",
+    "app/home/world/hub/roof.js",
+    "app/home/world/hub/roads.js"
+   ],
+   "tests": [
+    "app/test/hub-sizes.test.js"
+   ]
+  },
+  {
+   "id": "roads",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d760_roads_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d760-roads-A_2026-12-22.md",
+   "allow": [
+    "app/home/world/hub/roads*.js",
+    "app/test/hub-roads.test.js",
+    "tools/hub-roads*.cjs",
+    "app/home/world/hub/sizes.js",
+    "app/test/hub-sizes.test.js",
+    "app/home/world/hub/shell.js",
+    "app/home/world/hub/roof.js",
+    "app/home/world/hub/roads.js"
+   ],
+   "tests": [
+    "app/test/hub-roads.test.js"
+   ]
+  },
+  {
+   "id": "split",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d760_split_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d760-split-O_2026-12-22.md",
+   "allow": [
+    "app/home/world/themes/solar_carpark.js",
+    "app/home/world/hub/materials.js",
+    "app/home/world/hub/sun.js",
+    "app/home/world/hub/floor.js",
+    "app/home/world/hub/bays.js",
+    "app/home/world/hub/garden.js",
+    "app/test/world-daylight.test.js",
+    "app/test/world-idlecam.test.js"
+   ],
+   "tests": [
+    "app/test/world-daylight.test.js",
+    "app/test/world-idlecam.test.js"
+   ]
+  },
+  {
+   "id": "land",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d760_land_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d760-land-P_2026-12-22.md",
+   "allow": [
+    "app/home/world/outside/**",
+    "app/test/world-desert.test.js",
+    "app/test/hub-land.test.js",
+    "tools/hub-land*"
+   ],
+   "tests": [
+    "app/test/world-desert.test.js",
+    "app/test/hub-land.test.js"
+   ]
+  },
+  {
+   "id": "eyes",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d760_eyes_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d760-eyes-E_2026-12-22.md",
+   "allow": [],
+   "tests": []
+  },
+  {
+   "id": "garden",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d760_garden_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d760-garden-B_2026-12-22.md",
+   "allow": [
+    "app/home/world/hub/garden*.js",
+    "app/home/world/themes/solar_carpark.js",
+    "app/home/world/hub/materials.js",
+    "app/home/world/hub/sun.js",
+    "app/home/world/hub/floor.js",
+    "app/home/world/hub/bays.js",
+    "app/home/world/hub/garden.js",
+    "app/test/world-daylight.test.js",
+    "app/test/world-idlecam.test.js",
+    "app/home/world/hub/shell*.js",
+    "app/test/hub-shell.test.js",
+    "app/home/world/hub/sizes.js",
+    "app/test/hub-sizes.test.js",
+    "app/home/world/hub/shell.js",
+    "app/home/world/hub/roof.js",
+    "app/home/world/hub/roads.js",
+    "app/home/world/hub/roof*.js"
+   ],
+   "tests": [
+    "app/test/world-daylight.test.js"
+   ]
+  },
+  {
+   "id": "light",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d760_light_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d760-light-O_2026-12-22.md",
+   "allow": [
+    "app/home/world/themes/solar_bake.js",
+    "app/home/world/themes/daylight.js",
+    "app/home/world/hub/sun.js",
+    "app/home/world/hub/floor.js",
+    "app/home/world/hub/materials.js",
+    "app/home/world/hub/bays.js",
+    "app/home/world/themes/solar_carpark.js",
+    "app/home/world/themes/og.js",
+    "app/home/world/ringlayout.js",
+    "app/test/world-daylight.test.js",
+    "app/test/home-drive-arrows.test.js",
+    "app/home/world/hub/garden.js",
+    "app/test/world-idlecam.test.js",
+    "app/home/world/hub/shell*.js",
+    "app/test/hub-shell.test.js",
+    "app/home/world/hub/sizes.js",
+    "app/test/hub-sizes.test.js",
+    "app/home/world/hub/shell.js",
+    "app/home/world/hub/roof.js",
+    "app/home/world/hub/roads.js"
+   ],
+   "tests": [
+    "app/test/world-daylight.test.js",
+    "app/test/home-drive-arrows.test.js"
+   ]
+  },
+  {
+   "id": "fit",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d760_fit_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d760-fit-E_2026-12-22.md",
+   "allow": [
+    "app/home/world/**",
+    "app/test/**",
+    "tools/hub-*",
+    "CHANGELOG.md",
+    "MAP.md",
+    "app/home/world/hub/garden*.js",
+    "app/home/world/themes/solar_carpark.js",
+    "app/home/world/hub/materials.js",
+    "app/home/world/hub/sun.js",
+    "app/home/world/hub/floor.js",
+    "app/home/world/hub/bays.js",
+    "app/home/world/hub/garden.js",
+    "app/test/world-daylight.test.js",
+    "app/test/world-idlecam.test.js",
+    "app/home/world/hub/shell*.js",
+    "app/test/hub-shell.test.js",
+    "app/home/world/hub/sizes.js",
+    "app/test/hub-sizes.test.js",
+    "app/home/world/hub/shell.js",
+    "app/home/world/hub/roof.js",
+    "app/home/world/hub/roads.js",
+    "app/home/world/hub/roof*.js",
+    "app/home/world/themes/solar_bake.js",
+    "app/home/world/themes/daylight.js",
+    "app/home/world/themes/og.js",
+    "app/home/world/ringlayout.js",
+    "app/test/home-drive-arrows.test.js",
+    "app/home/world/hub/roads*.js",
+    "app/test/hub-roads.test.js",
+    "tools/hub-roads*.cjs",
+    "app/home/world/outside/**",
+    "app/test/world-desert.test.js",
+    "app/test/hub-land.test.js",
+    "tools/hub-land*"
+   ],
+   "tests": [
+    "app/test/hub-sizes.test.js",
+    "app/test/hub-shell.test.js",
+    "app/test/hub-roads.test.js",
+    "app/test/world-idlecam.test.js",
+    "app/test/world-daylight.test.js",
+    "app/test/world-desert.test.js",
+    "app/test/home-drive-arrows.test.js",
+    "app/test/home-world-ringlight.test.js",
+    "app/test/world-reflect.test.js"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "sizes",
+   "to": "shell",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "sizes",
+   "to": "roof",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "sizes",
+   "to": "roads",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "split",
+   "to": "garden",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "shell",
+   "to": "garden",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "roof",
+   "to": "garden",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "split",
+   "to": "light",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "shell",
+   "to": "light",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "garden",
+   "to": "fit",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "light",
+   "to": "fit",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "roof",
+   "to": "fit",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "roads",
+   "to": "fit",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "land",
+   "to": "fit",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+   ]
+  },
+  {
+   "from": "eyes",
+   "to": "fit",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "verdict"
+   ]
+  }
+ ],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "map",
+  "scope",
+  "tests",
+  "verdict"
+ ]
+}
