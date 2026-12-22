@@ -664,7 +664,7 @@ pattern even real in fiction, who gon tel em"
 - Not yet ruled by him: whether it still takes its shapes from the one it hunts ("so are the entities and the shape they take",
   HIS 168; "uses the subjects own psyche to manifest", his King note). That question was put to him at 13:5x.
 
-## After the ruling, his words in order (13:57 to 14:07 D). Ideas, not rulings, unless he says so
+## After the ruling, his words in order (13:57 to 14:41 D). Ideas, not rulings, unless he says so
 
 - 14:00, asked what I thought it was, I said "the gone", a way of describing loss. His: "bruh that is sorta boring XD".
 - 14:02, I gave a thing that was never made, starving, wearing him badly, and said it was not evil. His, 14:03: "but then it
