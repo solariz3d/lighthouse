@@ -1,0 +1,11 @@
+BASE  ui/chain-indicator.test.js  exit 0  skips 0    ok   start() is inert when the chip is absent — it must never throw into the page |  | 115 passed, 0 failed
+chip-handler  (src-tauri/src/main.rs)  RED  main.rs still exposes chain_state as a command with the fields this reads
+chip-field-open  (src-tauri/src/record.rs)  STAYED GREEN  
+chip-field-lap  (src-tauri/src/record.rs)  STAYED GREEN  
+chip-field-holder  (src-tauri/src/record.rs)  STAYED GREEN  
+chip-field-age_ms  (src-tauri/src/record.rs)  STAYED GREEN  
+chip-field-self_reported  (src-tauri/src/record.rs)  STAYED GREEN  
+chip-field-also_open  (src-tauri/src/record.rs)  STAYED GREEN  
+chip-field-unreadable  (src-tauri/src/record.rs)  STAYED GREEN  
+BASE  tools/open-items-build.test.js  exit 0  skips 0  [34mℹ skipped 0[39m | [34mℹ todo 0[39m | [34mℹ duration_ms 2980.9366[39m
+items-ignores-CARGO_TARGET_DIR  (tools/open-items.js)  RED  

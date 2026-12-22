@@ -1,0 +1,7 @@
+cochlea.rs: same source as the built binary's checkout
+no binary:
+# tests 27 # pass 14 # fail 0 # skipped 13 
+current binary:
+# tests 27 # pass 27 # fail 0 # skipped 0 
+cochlea.rs edited after the build:
+# tests 27 # pass 14 # fail 0 # skipped 13 

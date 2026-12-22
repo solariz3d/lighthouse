@@ -1,0 +1,85 @@
+TAP version 13
+# Subtest: launch.ps1 pull
+    # Subtest: beside the slow ones
+        # Subtest: quick
+            # Subtest: a pull that was cut off half-way: a later launch finishes it, or says that is what happened
+            not ok 1 - a pull that was cut off half-way: a later launch finishes it, or says that is what happened
+              ---
+              duration_ms: 3230.3753
+              type: 'test'
+              location: 'C:\\consonance-scratch\\o-d761\\consonance\\launch.park.test.js:549:61'
+              failureType: 'testCodeFailure'
+              error: 'two launches later it is still not updated, and the dialogs do not say why'
+              code: 'ERR_ASSERTION'
+              name: 'AssertionError'
+              expected:
+              actual: |-
+                not updated - local changes] origin/main has 3 new commit(s), but files in this checkout have local changes, so NOT pulling - local work is never merged over.
+                
+                Opening what is on this disk, which is OLDER than origin.
+                
+                An untracked file here is at a path the pull adds, so the pull would fail half-way: a-first.txt
+                
+                not updated - local changes] origin/main has 3 new commit(s), but files in this checkout have local changes, so NOT pulling - local work is never merged over.
+                
+                Opening what is on this disk, which is OLDER than origin.
+                
+                An untracked file here is at a path the pull adds, so the pull would fail half-way: a-first.txt
+                
+              operator: 'match'
+              stack: |-
+                TestContext.<anonymous> (C:\consonance-scratch\o-d761\consonance\launch.park.test.js:546:10)
+                process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+                async Test.run (node:internal/test_runner/test:1125:7)
+                async Promise.all (index 26)
+                async Suite.run (node:internal/test_runner/test:1533:7)
+                async Promise.all (index 0)
+                async Suite.run (node:internal/test_runner/test:1533:7)
+                async Promise.all (index 2)
+                async Suite.run (node:internal/test_runner/test:1533:7)
+                async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+              ...
+            1..1
+        not ok 1 - quick
+          ---
+          duration_ms: 3231.2646
+          type: 'suite'
+          location: 'C:\\consonance-scratch\\o-d761\\consonance\\launch.park.test.js:553:5'
+          failureType: 'subtestsFailed'
+          error: '1 subtest failed'
+          code: 'ERR_TEST_FAILURE'
+          stack: |-
+            async Promise.all (index 0)
+            async Promise.all (index 2)
+          ...
+        1..1
+    not ok 1 - beside the slow ones
+      ---
+      duration_ms: 3231.4776
+      type: 'suite'
+      location: 'C:\\consonance-scratch\\o-d761\\consonance\\launch.park.test.js:552:3'
+      failureType: 'subtestsFailed'
+      error: '1 subtest failed'
+      code: 'ERR_TEST_FAILURE'
+      stack: |-
+        async Promise.all (index 2)
+      ...
+    1..1
+not ok 1 - launch.ps1 pull
+  ---
+  duration_ms: 3231.8675
+  type: 'suite'
+  location: 'C:\\consonance-scratch\\o-d761\\consonance\\launch.park.test.js:550:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 3
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3297.2439
