@@ -7,6 +7,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const cp = require('child_process');
+delete process.env.CONSONANCE_DREAM;   // before the require: the hook exits the process at load when it is set, and this file would end green with no row run
 const C = require('./claim-check.js');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'claim-check-test-'));
@@ -54,7 +55,7 @@ test('ON refuses once per turn and place: the second send in the same turn goes 
   const a = runHook(env, ring(env.tr)), b = runHook(env, ring(env.tr));
   assert.match(a.out, /deny/); assert.strictEqual(b.out, '');
   assert.deepStrictEqual(b.ledger.map((x) => [x.refused, x.secondSend]), [[true, false], [false, true]]);
-  const raw = fs.readFileSync(path.join(env.data, C.LEDGER), 'utf8');
+  const raw = JSON.stringify(b.ledger.map(({ ts, ...rest }) => rest));   // without the time: its milliseconds can be 412 too
   assert.ok(!/412|idle|rows remain/.test(raw), 'the ledger holds kinds and needs, never the claim text or its figures');
 });
 
@@ -215,4 +216,15 @@ test('APP RULE (D454): with data_dir empty or absent, ON keeps its ledger in USE
     assert.match(r.out, /"permissionDecision":"deny"/, JSON.stringify(extra) + ': ' + r.out);
     assert.strictEqual(r.ledger.length, 1, 'the refusal is recorded under the default data dir');
   }
+});
+
+// The hook exits the process at load when CONSONANCE_DREAM is set, so without the delete at the top of this file a run under that variable ends green
+// with no row registered. This runs one cheap row of this file as a child under the variable and needs that row by name in the output: an exit code or a
+// pass count alone reads the same either way. The pattern must not match this row's own title, or it would run itself.
+test('under the dream variable this file still runs its rows: one named row runs and passes in a child', () => {
+  const env = { ...process.env, CONSONANCE_DREAM: '1' };
+  delete env.NODE_TEST_CONTEXT;   // node skips a nested test run while this is set
+  const r = cp.spawnSync(process.execPath, ['--test', '--test-reporter=tap', '--test-name-pattern=^figures: counts', __filename], { encoding: 'utf8', env, timeout: 30000 });
+  assert.match(r.stdout, /^\s*ok \d+ - figures: counts(?!.*# SKIP)/m, 'the named row did not run: ' + r.stdout + r.stderr);
+  assert.strictEqual(r.status, 0, r.stdout + r.stderr);
 });

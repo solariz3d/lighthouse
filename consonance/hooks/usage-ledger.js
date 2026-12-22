@@ -8,6 +8,9 @@
 //     estimated_cache_write_usd: a WAKE row, the cost of coming back to a cold cache.
 // It writes <data>/usage-ledger.jsonl and prints, for the status line only, one short line. It never blocks and always exits 0.
 //
+// THE CREDIT FIGURE. With the API-credit switch on in Settings (`api_credit_helpers` a JSON true) the line also says how much of the month's
+// API credit is used, by consonance/tools/credit-pace.js; install.ps1 copies that file to tools/ beside this one. No ledger, no words.
+//
 // NUMBERS ONLY. No transcript text, no folder, no account, no session name, no path: a string in a row is a seat id (8), a session
 // id (8), a model id, an effort word or a source word, and the tests hold every one of them to 40 characters.
 //
@@ -23,13 +26,16 @@ const path = require('path');
 if (process.env.CONSONANCE_DREAM) process.exit(0);   // the gap-dream gets no hooks (consonance/hooks/dream-gate.test.js)
 
 const LEDGER = 'usage-ledger.jsonl';
+const STATE = 'usage-ledger-state';
 const WATCHDOG_MS = 3000;   // a hook never waits on a stdin that does not end
 
+function config() {
+  try { return JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^\uFEFF/, '')) || {}; } catch (_) { return {}; /* no config */ }
+}
 function dataDir(env = process.env) {
   const e = String(env.CONSONANCE_DATA || '').trim();
   if (e) return e;
-  try { const d = String((JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '')) || {}).data_dir || '').trim(); if (d) return d; } catch (_) { /* no config */ }
-  return path.join(os.homedir(), '.consonance');
+  return String(config().data_dir || '').trim() || path.join(os.homedir(), '.consonance');
 }
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const short = (v, n) => (typeof v === 'string' && v ? v.slice(0, n) : null);
@@ -63,6 +69,29 @@ function append(dir, row) {
   fs.appendFileSync(path.join(dir, LEDGER), JSON.stringify(row) + '\n');
 }
 
+/** credit-pace.js: in tools/ beside the installed copy of this file, or in the repo's own tools/. Null when neither is there. */
+function creditPace() {
+  for (const dir of [__dirname, path.join(__dirname, '..')]) { try { return require(path.join(dir, 'tools', 'credit-pace.js')); } catch (_) { /* the next place */ } }
+  return null;
+}
+
+/** The credit figure, or '' when the switch is not a JSON true, there is no ledger, or anything fails. The mark kept in the state folder
+ *  lets each call read only what was appended to the ledger since the last one. */
+function creditText(dir, now) {
+  try {
+    if (config().api_credit_helpers !== true) return '';
+    const cp = creditPace();
+    if (!cp) return '';
+    const markFile = path.join(dir, STATE, 'credit-mark.json');
+    let mark = null; try { mark = JSON.parse(fs.readFileSync(markFile, 'utf8')); } catch (_) { /* none yet, or half written by another seat: read whole */ }
+    const r = cp.paceSince(cp.ledgerIn(dir), new Date(now), mark);
+    if (r.mark && !(mark && mark.digest === r.mark.digest && mark.at === r.mark.at && mark.cycle === r.mark.cycle)) {
+      try { fs.mkdirSync(path.dirname(markFile), { recursive: true }); fs.writeFileSync(markFile, JSON.stringify(r.mark)); } catch (_) { /* the figure stands; the next call reads more */ }
+    }
+    return cp.brief(r);
+  } catch (_) { return ''; }
+}
+
 // A status line payload carries no hook_event_name; a hook payload does. Returns { wrote, line } and never throws.
 function handle(p, env = process.env, now = Date.now()) {
   try {
@@ -76,17 +105,17 @@ function handle(p, env = process.env, now = Date.now()) {
     if (p.hook_event_name) return { wrote: false };
     const cu = p.context_window && p.context_window.current_usage;
     const rl = p.rate_limits && p.rate_limits.seven_day;
-    const line = [rl && typeof rl.used_percentage === 'number' ? '7d ' + rl.used_percentage + '%' : null, p.prompt_cache ? 'cache ' + (p.prompt_cache.warm ? 'warm' : 'cold') : null].filter(Boolean).join(' · ');
-    if (!cu) return { wrote: false, line };   // the first line of a session: nothing used yet
+    const line = () => [rl && typeof rl.used_percentage === 'number' ? '7d ' + rl.used_percentage + '%' : null, creditText(dir, now), p.prompt_cache ? 'cache ' + (p.prompt_cache.warm ? 'warm' : 'cold') : null].filter(Boolean).join(' · ');
+    if (!cu) return { wrote: false, line: line() };   // the first line of a session: nothing used yet
     const seat = seatOf(env) || short(p.session_id, 8) || 'x';
     const key = [p.prompt_id || '', p.prompt_cache && p.prompt_cache.requests, p.context_window.total_output_tokens].join(':');
-    const stateDir = path.join(dir, 'usage-ledger-state');
+    const stateDir = path.join(dir, STATE);
     const stateFile = path.join(stateDir, seat + '.txt');
     let last = ''; try { last = fs.readFileSync(stateFile, 'utf8'); } catch (_) { /* first row of this seat */ }
-    if (last === key) return { wrote: false, line };
+    if (last === key) return { wrote: false, line: line() };
     append(dir, rowFromStatus(p, env, now));
     fs.mkdirSync(stateDir, { recursive: true }); fs.writeFileSync(stateFile, key);
-    return { wrote: true, line };
+    return { wrote: true, line: line() };   // after the row, so a slow or failed credit read costs no row
   } catch (_) { return { wrote: false }; }
 }
 

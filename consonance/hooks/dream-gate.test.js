@@ -39,10 +39,20 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { execFileSync } = require('child_process');
+const { execFile } = require('child_process');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const INSTALL = path.join(REPO, 'dev', 'shell', 'install.ps1');
+
+// RED UNTIL THE SUMMARY SAYS OTHERWISE. The hooks run asynchronously, so a promise that never settles would let node end with nothing left to
+// do and exit 0. The code is therefore 1 from the start, only the summary at the bottom clears it, and ending without it is said out loud.
+let finished = false;
+process.exitCode = 1;
+process.on('exit', () => {
+  if (finished) return;
+  process.exitCode = 1;
+  console.error('dream-gate: ENDED BEFORE ITS SUMMARY - the assertions did not all run');
+});
 
 let pass = 0;
 const fails = [];
@@ -217,8 +227,8 @@ const ENTRY = {
   // statement after 'use strict', above the call site, which is the entry marker (`try { main(); }` under require.main).
   'graph-write-gate.js': 'try { main(); }',
   // Added 2026-12-20 (D752, pane A): log-trim.js was registered in install.ps1 at D738 with no row here, and this suite refused it by name. Call site,
-  // not definition: `function main()` is at :164 and the call is `try { main(); }` under require.main at :176. Its CONSONANCE_DREAM guard is not
-  // yet in the file; that is log-trim.js's own fix, and this row cannot stand in for it.
+  // not definition: `function main()` is at :179 and the call is `try { main(); }` under require.main at :191. Its CONSONANCE_DREAM guard is at
+  // :28, above both.
   'log-trim.js': 'try { main(); }',
   // Added 2026-12-21 (L395, pane A's readguard, landed by Harmonia) with reread-guard.js, in the same change as its install.ps1 entry; this
   // suite refused it by name. Call site, not definition: `try { main(); }` under require.main.
@@ -292,7 +302,8 @@ const ENTRY = {
 // PER INVOCATION, not per suite: the control runs each hook ungated TWICE (once to classify, once
 // to prove the fixture still works), and one shared dir would put the second call inside the
 // cooldown the first one stamped — reporting a rotted fixture that is fine.
-const TMP_INSTANCES = path.join(os.tmpdir(), 'dreamgate-instances');
+// The runs overlap, so each has its own instances folder too: a run's folder holds data/ and instances/, and no two runs share either.
+const scratch = require('../tools/scratch.js');
 const tmpDirs = [];
 
 const MAIN_SID = '0c0c0c0a-0000-4000-8000-000000000a01';
@@ -319,29 +330,85 @@ function seedBed(dataDir) {
   );
 }
 
-function runHook(abs, withGate) {
+// A SMALL ROOM FOR THE TWO HOOKS THAT WORK ON A WHOLE CHECKOUT. carrier-drift-watch scans one and precompact runs its checkpoint.py --write.
+// Unseamed, both resolve ~/.consonance.json's room_path, so this suite scanned the machine's LIVE checkout (over ten seconds a run) and
+// overwrote its CHECKPOINT.md on every run. Here they get this tree's own copies of the same scripts in an otherwise empty room, where the
+// real registry's named files are missing, so carrier-drift is always red and always has something to say, whatever state the checkout is in.
+// A script this tree does not ship is not copied: its hook is then silent and is listed as unproven, like any other.
+const ROOM_FILES = ['consonance/tools/carrier-drift.js', 'consonance/tools/carrier-drift.registry.json', ['exo_memory', 'loop', 'checkpoint.py'].join('/')];   // joined: checkpoint.py ships, but the consumer build reports a literal path into that folder as dangling
+function seedRoom(runDir) {
+  const room = path.join(runDir, 'room'), home = path.join(runDir, 'home');
+  for (const rel of ROOM_FILES) {
+    const from = path.join(REPO, rel), to = path.join(room, rel);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    if (fs.existsSync(from)) fs.copyFileSync(from, to);
+  }
+  const boot = path.join(room, 'exo_memory', 'BOOT.md');
+  fs.writeFileSync(boot, '# a fixture room\n');
+  fs.mkdirSync(home, { recursive: true });
+  fs.writeFileSync(path.join(home, '.consonance.json'), JSON.stringify({ room_path: boot, data_dir: path.join(runDir, 'data') }));
+  return { room, home };
+}
+const ROOM_ENV = {
+  'carrier-drift-watch.js': (r) => ({ CARRIER_DRIFT_REPO: r.room }),
+  'precompact.js': (r) => ({ USERPROFILE: r.home, HOME: r.home }),   // its only seam is the home folder the config is read from
+};
+
+// One child run. Resolves to its trimmed stdout; rejects, as execFileSync threw, when it cannot start, exits nonzero or dies on a signal.
+async function runHook(abs, withGate) {
   const exe = abs.endsWith('.py') ? pythonExe() : process.execPath;
   if (!exe) throw new Error('no python.exe found outside the Store stub (neither on PATH nor under %LOCALAPPDATA%\\Programs\\Python); Python is a prerequisite (consonance/GUIDE.md), so install it, then this suite can verify the pulse gate');
-  const cwd = path.join(TMP_INSTANCES, 'sibling-gate-test');
+  const runDir = scratch.mkdtemp('dreamgate-data-');
+  tmpDirs.push(runDir);
+  const instances = path.join(runDir, 'instances'), dataDir = path.join(runDir, 'data');
+  const cwd = path.join(instances, 'sibling-gate-test');
   fs.mkdirSync(cwd, { recursive: true });
-  const dataDir = require('../tools/scratch.js').mkdtemp('dreamgate-data-');
-  tmpDirs.push(dataDir);
+  fs.mkdirSync(dataDir);
   seedBed(dataDir);
   const env = {
     ...process.env,
-    CONSONANCE_INSTANCES: TMP_INSTANCES,
+    CONSONANCE_INSTANCES: instances,
     CONSONANCE_DATA: dataDir,
     // D098: the dev/shell hooks isolate through their own seam now; without this they write the real ~/.claude/shell.
     CONSONANCE_SHELL_DIR: dataDir,
     CONSONANCE_WATCH_STATE: path.join(dataDir, 'watch-state.json'),
   };
+  const roomEnv = ROOM_ENV[path.basename(abs)];
+  if (roomEnv) Object.assign(env, roomEnv(seedRoom(runDir)));
   if (withGate) env.CONSONANCE_DREAM = '1';
   else delete env.CONSONANCE_DREAM;
-  return execFileSync(exe, [abs], {
-    input: JSON.stringify({ cwd, session_id: '0c0c0c0a-0000-4000-8000-000000000a01', source: 'startup' }),
-    encoding: 'utf8',
-    env,
-  }).trim();
+  return new Promise((resolve, reject) => {
+    const child = execFile(exe, [abs], { encoding: 'utf8', env }, (err, stdout, stderr) => {
+      if (stderr) process.stderr.write(stderr);   // as execFileSync did
+      if (err) reject(err); else resolve(stdout.trim());
+    });
+    // A gated hook exits before it reads stdin, so the write can fail; the exit code and stdout are what judge the run.
+    child.stdin.on('error', () => {});
+    child.stdin.end(JSON.stringify({ cwd, session_id: '0c0c0c0a-0000-4000-8000-000000000a01', source: 'startup' }));
+  });
+}
+
+// EVERY CHILD RUN HAPPENS HERE, AND NOTHING IS JUDGED HERE. Up to CONCURRENCY hooks at once; one hook's own runs stay in order: ungated, then
+// (only if it spoke) gated, then ungated again. A run that failed is kept as its error and rethrown where the assertions read it.
+const CONCURRENCY = 6;
+const settle = (p) => p.then((out) => () => out, (err) => () => { throw err; });
+async function runAll() {
+  const runs = new Map();
+  const queue = [...HOOKS];
+  const worker = async () => {
+    for (let rel; (rel = queue.shift()) !== undefined;) {
+      const abs = path.join(REPO, rel);
+      const r = { control: await settle(runHook(abs, false)) };
+      runs.set(rel, r);
+      let spoke = false;
+      try { spoke = r.control() !== ''; } catch (_) { /* reported in manifest order below */ }
+      if (!spoke) continue;
+      r.gated = await settle(runHook(abs, true));
+      r.again = await settle(runHook(abs, false));
+    }
+  };
+  await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+  return runs;
 }
 
 // MATCH THE STATEMENT, NEVER THE WORD — and match it in CODE, not in prose.
@@ -384,6 +451,9 @@ function guardAt(abs, src) {
 
 const unproven = [];
 
+async function main() {
+const runs = await runAll();
+
 for (const rel of HOOKS) {
   const abs = path.join(REPO, rel);
   const name = path.basename(rel);
@@ -411,16 +481,22 @@ for (const rel of HOOKS) {
   });
 
   // The control decides which check this hook gets. It is run FIRST, on purpose.
-  const speaksUngated = runHook(abs, false) !== '';
+  const { control, gated: gatedRun, again } = runs.get(rel);
+  let speaksUngated;
+  try { speaksUngated = control() !== ''; } catch (e) {
+    // Not silence: a hook that could not run is a failure, never an unproven hook.
+    t(`${name}: the ungated control run exits cleanly`, () => { throw e; });
+    continue;
+  }
   if (!speaksUngated) {
     unproven.push(name);
     continue;
   }
 
   t(`${name}: speaks without the variable, silent with it`, () => {
-    const gated = runHook(abs, true);
+    const gated = gatedRun();
     if (gated !== '') throw new Error(`spoke to a dream: ${gated.slice(0, 160)}`);
-    if (runHook(abs, false) === '') {
+    if (again() === '') {
       throw new Error('no longer speaks ungated — the fixture rotted and this assertion went vacuous');
     }
   });
@@ -448,7 +524,6 @@ t('the runner sets the variable it asks the hooks to honour', () => {
 for (const d of tmpDirs) {
   try { fs.rmSync(d, { recursive: true, force: true }); } catch (_) {}
 }
-try { fs.rmSync(TMP_INSTANCES, { recursive: true, force: true }); } catch (_) {}
 
 // Never let partial coverage read as full coverage. This prints every time, not only on failure.
 if (unproven.length) {
@@ -465,5 +540,9 @@ if (unproven.length) {
 console.log(`\ndream-gate: ${pass} passed, ${fails.length} failed`);
 if (fails.length) {
   for (const f of fails) console.log('  FAIL  ' + f);
-  process.exit(1);
 }
+finished = true;
+process.exitCode = fails.length ? 1 : 0;
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });
