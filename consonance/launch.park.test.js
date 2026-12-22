@@ -42,11 +42,19 @@ param($launch, $repo, $notifyLog, $receiptDir)
 $ErrorActionPreference = 'Stop'
 $ast = [System.Management.Automation.Language.Parser]::ParseFile($launch, [ref]$null, [ref]$null)
 $want = @('Update-FromOrigin', 'Get-ParkMachine', 'Save-ParkRecord', 'Get-GitLines', 'Save-PullReceipt', 'Get-NewTmpPackBytes', 'Wait-FetchChild', 'Get-FetchStderrLines', 'Show-UnreportedParks',
-  'Invoke-GitRaw', 'Get-RawDiff', 'Test-LockInUse', 'Test-CutWrite', 'Find-CutPull', 'Repair-CutPull')
+  'Invoke-GitRaw', 'Get-RawDiff', 'Get-LockHolders', 'Test-CutWrite', 'Find-CutPull', 'Repair-CutPull')
 $defs = $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $want -contains $n.Name }, $true)
 foreach ($d in $defs) { . ([scriptblock]::Create($d.Extent.Text)) }
 function Notify($message, $title, $seconds, $colour) { if ($env:TEST_CUT_AT_DIALOG) { [Environment]::Exit(9) }; Add-Content -LiteralPath $notifyLog -Value ("NOTIFY [" + $title + "] " + $message) -Encoding UTF8 }
 function Resolve-ConsonanceHolder { @{ State = $(if ($env:TEST_HOLDER) { $env:TEST_HOLDER } else { 'none' }); Pids = @() } }
+# Only the gits of this test's own world are on the machine it sees: the other seats' come and go. TEST_OTHER_GIT adds one that names no folder,
+# there for the first so many looks.
+$script:looks = 0
+function Get-CimInstance {
+  $script:looks++
+  CimCmdlets\\Get-CimInstance @args | Where-Object { "$($_.CommandLine)".Replace('\\', '/').Contains($repo.Replace('\\', '/')) }
+  if ($script:looks -le [int]$env:TEST_OTHER_GIT) { [pscustomobject]@{ ProcessId = 4242; CommandLine = 'git.exe status'; CreationDate = [datetime]'2020-01-01' } }
+}
 if ($env:TEST_HOLD_FILE) { $held = [System.IO.File]::Open($env:TEST_HOLD_FILE, 'Open', 'Read', 'Read') }
 # W5: the receipt goes to the test's temp dir, never %LOCALAPPDATA% (the live receipt the shelf reads). Passed only when
 # the function takes it, so the tests can be run against a launch.ps1 from before W5 and go red for the cause.
@@ -649,6 +657,20 @@ quick('names with a space or a letter like \u00e9 are repaired like any other', 
   assert.strictEqual(await w.head(), await w.originHead(), r.notify);
   assert.deepStrictEqual([await status(w), copies(w)['a \u00e9.txt']], ['', 'arrived\n']);
 });
+quick('another git that ends within a few seconds does not stop the repair', async () => {
+  const w = await world();
+  await cutPull(w);
+  const r = await w.launch({ TEST_OTHER_GIT: '2' });
+  assert.strictEqual(await w.head(), await w.originHead(), r.notify);
+});
+quick('another git that stays leaves everything as it was, and the dialog says a git may be at work and to click again', async () => {
+  const w = await world();
+  const before = await w.head();
+  await cutPull(w);
+  const was = await status(w), r = await w.launch({ TEST_OTHER_GIT: '1000' });
+  assert.deepStrictEqual([await w.head(), await status(w), fs.existsSync(lockOf(w)), copies(w)], [before, was, true, {}]);
+  assert.match(r.notify, /4242[\s\S]*click the shortcut again/);
+});
 quick('a git that is still at work in this checkout is not taken for one that was cut off', async () => {
   const w = await world();
   await w.upstream('shared.txt', 'upstream change\n');
@@ -662,8 +684,9 @@ quick('a git that is still at work in this checkout is not taken for one that wa
   try {
     for (let i = 0; i < 200 && !fs.existsSync(marker); i++) await new Promise((r) => setTimeout(r, 50));
     assert.ok(fs.existsSync(marker) && fs.existsSync(lockOf(w)), 'the commit is not holding the lock, so this proves nothing');
-    await w.launch();
+    const r = await w.launch();
     assert.deepStrictEqual([fs.existsSync(lockOf(w)), copies(w), w.read('mine.txt')], [true, {}, 'being committed\n']);
+    assert.match(r.notify, /git is at work/);
   } finally { await run('taskkill.exe', ['/PID', String(commit.pid), '/T', '/F']); await over; }
 });
 

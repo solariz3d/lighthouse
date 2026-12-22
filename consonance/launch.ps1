@@ -713,30 +713,35 @@ function Get-RawDiff([string]$git, [string]$repo, [string]$arguments) {
   return $map
 }
 
-# Is a git still at work behind this index.lock? $true when that cannot be told. A commit waiting in its editor holds the lock with the file
-# closed, so the processes are asked too. The holder started before it wrote its lock, so a later git does not count; nor does one told to work
-# in another folder, or one that never takes this lock.
-function Test-LockInUse([string]$repo, [string]$lock) {
+# The pids of the gits that may still be at work behind this index.lock; 'unknown' when that cannot be told, nothing when it was left behind.
+# A commit waiting in its editor holds the lock with the file closed, so the processes are asked too. The holder started before it wrote its lock,
+# so a later git does not count; nor does one told to work in another folder, or one that never takes this lock. A git that names no folder may be
+# at work anywhere, so it is given $waitSeconds to end.
+function Get-LockHolders([string]$repo, [string]$lock, [int]$waitSeconds = 10) {
   try {
     $was = Get-Item -LiteralPath $lock -Force -ErrorAction Stop
-    Start-Sleep -Seconds 2
-    $now = Get-Item -LiteralPath $lock -Force -ErrorAction Stop
-    if ($now.LastWriteTimeUtc -ne $was.LastWriteTimeUtc -or $now.Length -ne $was.Length) { return $true }
-    $h = [System.IO.File]::Open($lock, 'Open', 'ReadWrite', 'None'); $h.Dispose()
     $here = $repo.Replace('\', '/').TrimEnd('/')
-    foreach ($p in @(Get-CimInstance Win32_Process -Filter "Name='git.exe'" -OperationTimeoutSec 5 -ErrorAction Stop)) {
-      if ($p.CreationDate -and $p.CreationDate.ToUniversalTime() -gt $now.LastWriteTimeUtc) { continue }
-      $c = "$($p.CommandLine)".Replace('\', '/')
-      if (-not $c) { return $true }
-      if ($c -match '\s(fetch|push|clone|init|upload-pack|receive-pack|index-pack|pack-objects|unpack-objects|rev-list|cat-file|credential\S*|remote-\S+|fsmonitor--daemon|maintenance|gc|repack)(\s|$)') { continue }
-      if ($c -match '\s-C\s+(?:"([^"]+)"|(\S+))') {
-        $at = "$($Matches[1])$($Matches[2])".TrimEnd('/')
-        if ([System.IO.Path]::IsPathRooted($at) -and $at -ine $here -and -not $at.StartsWith("$here/", [System.StringComparison]::OrdinalIgnoreCase)) { continue }
+    $until = (Get-Date).AddSeconds($waitSeconds)
+    Start-Sleep -Seconds 2
+    while ($true) {
+      $now = Get-Item -LiteralPath $lock -Force -ErrorAction Stop
+      if ($now.LastWriteTimeUtc -ne $was.LastWriteTimeUtc -or $now.Length -ne $was.Length) { return 'unknown' }
+      $h = [System.IO.File]::Open($lock, 'Open', 'ReadWrite', 'None'); $h.Dispose()
+      $holders = @()
+      foreach ($p in @(Get-CimInstance Win32_Process -Filter "Name='git.exe'" -OperationTimeoutSec 5 -ErrorAction Stop)) {
+        if ($p.CreationDate -and $p.CreationDate.ToUniversalTime() -gt $now.LastWriteTimeUtc) { continue }
+        $c = "$($p.CommandLine)".Replace('\', '/')
+        if ($c -match '\s(fetch|push|clone|init|upload-pack|receive-pack|index-pack|pack-objects|unpack-objects|rev-list|cat-file|credential\S*|remote-\S+|fsmonitor--daemon|maintenance|gc|repack)(\s|$)') { continue }
+        if ($c -match '\s-C\s+(?:"([^"]+)"|(\S+))') {
+          $at = "$($Matches[1])$($Matches[2])".TrimEnd('/')
+          if ([System.IO.Path]::IsPathRooted($at) -and $at -ine $here -and -not $at.StartsWith("$here/", [System.StringComparison]::OrdinalIgnoreCase)) { continue }
+        }
+        $holders += $p.ProcessId
       }
-      return $true
+      if (-not $holders.Count -or (Get-Date) -ge $until) { return $holders }
+      Start-Sleep -Milliseconds 500
     }
-    return $false
-  } catch { return $true }
+  } catch { return 'unknown' }
 }
 
 # Is this file the first part of what the commit holds at this path? A power cut can leave the rest of it as zero bytes.
@@ -779,7 +784,7 @@ function Find-CutPull([string]$git, [string]$repo, [string]$commit, $staged, $ch
   return $r
 }
 
-# state: 'none' (nothing to repair), 'repaired' (files, kept), 'unclear' (mine), or 'failed' (why, kept).
+# state: 'none' (nothing to repair), 'repaired' (files, kept), 'busy' (holders), 'unclear' (mine), or 'failed' (why, kept).
 function Repair-CutPull([string]$git, [string]$repo) {
   $dir = "$(& $git -C $repo rev-parse --absolute-git-dir 2>$null)".Trim()
   if (-not $dir) { return @{ state = 'none' } }
@@ -795,7 +800,7 @@ function Repair-CutPull([string]$git, [string]$repo) {
   $goals = @(@($now; $was) |
     Where-Object { $_ -and $_ -ne $head } | Select-Object -Unique -First 20 | Where-Object { & $git -C $repo merge-base --is-ancestor $head $_ 2>$null; $LASTEXITCODE -eq 0 })
   if (-not $goals.Count) { return @{ state = 'none' } }
-  if ($locked -and (Test-LockInUse $repo $lock)) { return @{ state = 'none' } }
+  if ($locked) { $holders = @(Get-LockHolders $repo $lock); if ($holders.Count) { return @{ state = 'busy'; holders = $holders } } }
 
   $changed = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
   $status = Invoke-GitRaw $git $repo '--no-optional-locks status --porcelain -z --untracked-files=no --no-renames'
@@ -908,6 +913,10 @@ function Update-FromOrigin {
     if ($cut.state -eq 'repaired') {
       $repaired = "an earlier update was cut off half-way; $($cut.files) file(s) were put back, with copies in $($cut.kept)"
       Write-Host "  pull: $repaired." -ForegroundColor Yellow
+    } elseif ($cut.state -eq 'busy') {
+      $rc.outcome = 'refused-dirty'; $rc.why = "git's index.lock is there and a git may be at work (pid $($cut.holders -join ', '))"
+      Notify "Not checked for a newer version: git may be at work in this checkout (its index.lock is there; git pid $($cut.holders -join ', ')).`n`nWhen that git has ended, click the shortcut again. If it was an update that was cut off, the click finishes it.`n`nOpening what is on this disk." 'not updated - git is at work' 12 'Yellow'
+      return
     } elseif ($cut.state -eq 'unclear') {
       $rc.outcome = 'refused-dirty'; $rc.why = 'an earlier update was cut off half-way, and these files hold something else: ' + ($cut.mine -join ', ')
       $named = (@($cut.mine | Select-Object -First 15) -join "`n  ") + $(if ($cut.mine.Count -gt 15) { "`n  and $($cut.mine.Count - 15) more" })
