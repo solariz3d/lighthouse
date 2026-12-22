@@ -1,0 +1,60 @@
+ok 1 - collapse: a phrase broken over a line break becomes one span, mapped to its first line
+ok 2 - collapse: CRLF is normalised, so a Windows-checkout file is not a different corpus
+ok 3 - an unaccounted assertion in a carrier is RED, with the file and line
+ok 4 - the same wording in a TRACE is GREEN — a journal recording June is a true record of June
+ok 5 - an accounted, marked assertion is GREEN
+ok 6 - MUTATION, the propagation failure itself: delete the marker and the same file goes RED
+ok 7 - MUTATION, the re-assertion: a SECOND occurrence in an already-marked file is RED
+ok 8 - an acknowledged site with no "see" is RED — an exemption with no destination is a silencer
+ok 9 - an acknowledged site in a file with no marker is RED
+ok 10 - an anchor that does not contain the withdrawn wording is RED — it excuses nothing
+ok 11 - an anchor matching twice is RED — it cannot say WHICH occurrence it accounts for
+ok 12 - an anchor that no longer appears is RED — a rotted census excuses by inertia
+ok 13 - a site naming a file outside the corpus is RED
+ok 14 - properly removing the wording goes RED as STALE-SITE until the registry is pruned
+ok 15 - an EMPTY registry is RED — an unarmed instrument is not a green tree
+ok 16 - a wrapped, reworded assertion is caught, and a line-based fixed-string scan misses it
+not ok 17 - THE BAR, half one: the shipped registry is GREEN against the working tree
+ok 18 - THE BAR, half two: the same registry is RED against the tree at 21d5453^
+ok 19 - THE COMPARISON: the registered sweep misses the carrier this tool finds
+ok 20 - THE BAR: armed with the diving withdrawal, the tool is RED on the record/ file that produced the only measured use
+ok 21 - CH-4 IS A LABEL, NOT A FILTER: a carrier OUTSIDE the reachable set is still red
+not ok 22 - the shipped frozen CH-4 list still matches a live walk — the registry is self-consistent
+ok 23 - a file that becomes instruction-reachable and is not frozen is RED, not silently absorbed
+ok 24 - a frozen file the walk no longer reaches is RED — a removed pointer is a real change
+ok 25 - a registry with no ch4_corpus is RED over a real room — nothing to diff the walk against
+ok 26 - CH-4 does not fire at all on a tree that is not a room — the tool must not describe its own fixtures
+ok 27 - a CITATION is not walked — path:line is evidence of a past event, and traces keep their wording
+ok 28 - the instruction verb must be NEAR the pointer — a long paragraph does not make every path it cites an instruction
+ok 29 - a TRACE that is instruction-reachable is excluded from the set and reported separately
+ok 30 - BOTH roots are walked — single-root blindness is the error this set exists to prevent
+ok 31 - a missing root over a tree that has the other one is RED, not quietly a smaller walk
+ok 32 - armed defaults to TRUE — an entry with no field behaves exactly as before
+ok 33 - a DISARMED entry computes and PRINTS its findings and does not go red
+ok 34 - a disarmed entry that names nothing to arm it is RED — an exemption with no destination
+ok 35 - THE BAR, red-then-green: a superseded wording in a live instruction is RED, the corrected wording is not
+ok 36 - THE GOVERNING QUESTION, half answered: the handle VARIES and a canonical-string pattern misses it
+not ok 37 - MUTATION over the REAL tree: the shipped cant-lose entry is ARMED and green; break its marker and it fires, disarm it and the same findings go PENDING
+ok 38 - the shipped cant-lose census is COMPLETE — every occurrence in every carrier is accounted
+ok 39 - THE MAP'S ENUMERATION WAS THE CH-4 SUBSET: registering only those five leaves the rest unaccounted
+ok 40 - an .html carrier asserting a withdrawn wording is RED — the About tab, which was invisible before
+ok 41 - MUTATION: drop .html from the scanned extensions and the same file goes silently GREEN
+ok 42 - the .html widening changed what the tool SEES and not what drift MEANS
+ok 43 - the three description surfaces are reported by name, and the line is a REPORT not a filter
+ok 44 - a DISARMED entry prints its findings and does not set red — the light-not-lifeguard case
+ok 45 - a DISARMED entry with no arms_on is RED — an exemption with no destination is a silencer
+ok 46 - the HYPHENATED form of a slogan is admitted — the enumerated-alternation limit, fired
+ok 47 - a description surface has NO trace exemption — a hit there is RED even when the entry is DISARMED
+ok 48 - a dated map extract that DECLARES itself mechanically extracted is a TRACE
+ok 49 - THE DATED PATH ALONE CONFERS NOTHING — a file there that does not declare itself is a CARRIER
+ok 50 - a LIVE pane map in the same directory stays a CARRIER even carrying the declaration
+ok 51 - the corpus line NAMES the dated-extract rule — an unprinted corpus rule is a false green
+ok 52 - THE BAR over the REAL tree: no finding survives in a dated verbatim extract
+ok 53 - a fixture site with no `planted_by` is RED — an exemption with no author is a silencer
+ok 54 - a fixture site that names its run is GREEN, and needs no marker in the object
+ok 55 - MUTATION: a fixture row on an INSTRUCTION-REACHABLE file is RED, whatever it names
+ok 56 - an UNKNOWN kind is RED — before this, a typo silently accounted for a carrier
+ok 57 - MUTATION: `acknowledged` misspelled loses its `see` guard unless kinds are checked
+ok 58 - EVIDENCE: a withdrawn wording inside foo_evidence/ is a TRACE, not a finding
+ok 59 - EVIDENCE: foo_evidencex/ and evidence/ are NOT skipped, and a sibling carrier beside foo_evidence/ is still red
+ok 60 - EVIDENCE: the corpus line names the rule, and the skipped copies are counted in it

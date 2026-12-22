@@ -1,0 +1,153 @@
+touched-tests: aff3cbc39c8a2223fbc6f9a05aae40eddfc0f0b5..HEAD in C:\consonance-scratch\r-l399-land
+changed  M  consonance/GATES.md
+changed  M  consonance/hooks/README.md
+changed  M  consonance/hooks/dream-gate.test.js
+changed  A  consonance/hooks/leads-lock.install.test.js
+changed  A  consonance/hooks/leads-lock.js
+changed  A  consonance/hooks/leads-lock.test.js
+changed  M  consonance/launch.ps1
+changed  M  consonance/src-tauri/brief/BUILDING.md
+changed  M  consonance/src-tauri/brief/COMMITTEE.md
+changed  M  consonance/src-tauri/brief/core/builder.md
+changed  M  consonance/src-tauri/brief/core/main.md
+changed  M  consonance/src-tauri/src/MAP.md
+changed  M  consonance/tools/landed-live.js
+changed  M  consonance/tools/launch-hookcheck.js
+changed  M  consonance/tools/launch-hookcheck.test.js
+changed  A  consonance/tools/launch-selfinstall.js
+changed  A  consonance/tools/launch-selfinstall.test.js
+changed  M  dev/shell/install.ps1
+changed  A  exo_memory/handback/p-l399-lock-P_2026-12-22.md
+changed  A  exo_memory/handback/p-l399-selfinstall-C_2026-12-22.md
+changed  A  exo_memory/loop/read_l399_lock_2026-12-22.md
+changed  A  exo_memory/loop/read_l399_selfinstall_2026-12-22.md
+changed  M  exo_memory/map/C.md
+changed  M  exo_memory/map/P.md
+run  consonance/hooks/claim-check.test.js  <- names exo_memory/map/C.md
+run  consonance/hooks/dream-gate.test.js  changed
+run  consonance/hooks/leads-lock.install.test.js  changed
+run  consonance/hooks/leads-lock.test.js  changed
+run  consonance/hooks/log-trim.test.js  <- names dev/shell/install.ps1
+run  consonance/hooks/push-gate.test.js  <- names consonance/hooks/README.md
+run  consonance/hooks/reply-slot.test.js  <- names consonance/GATES.md
+run  consonance/hooks/second-reader-note.test.js  <- names dev/shell/install.ps1
+run  consonance/hooks/second-reader.test.js  <- names dev/shell/install.ps1
+run  consonance/hooks/sessionstart-body.test.js  <- names exo_memory/map/P.md
+run  consonance/hooks/sessionstart-pinned.test.js  <- names consonance/src-tauri/brief/core/main.md
+run  consonance/hooks/sources-gate.test.js  <- names consonance/GATES.md
+run  consonance/hooks/wake-gate.test.js  <- names consonance/hooks/README.md
+run  consonance/launch.fuse.test.js  <- names consonance/launch.ps1
+run  consonance/launch.park.test.js  <- names consonance/launch.ps1
+run  consonance/tools/carrier-drift.test.js  <- names consonance/hooks/README.md
+run  consonance/tools/claim-check-adapter.test.js  <- names exo_memory/map/C.md
+run  consonance/tools/consumer-relabel.test.js  <- names consonance/hooks/README.md
+run  consonance/tools/core-names.test.js  <- names consonance/src-tauri/brief/core/builder.md
+run  consonance/tools/front-door-links.test.js  <- names consonance/GATES.md
+run  consonance/tools/gen-consumer.test.js  <- names consonance/GATES.md
+run  consonance/tools/handoff-check.test.js  <- names consonance/hooks/README.md
+run  consonance/tools/identity-diff.test.js  <- names consonance/GATES.md
+run  consonance/tools/install-manifest.test.js  <- requires consonance/tools/landed-live.js
+run  consonance/tools/install-only.test.js  <- names consonance/hooks/README.md
+run  consonance/tools/landed-live.test.js  <- requires consonance/tools/landed-live.js
+run  consonance/tools/lap-open.test.js  <- names consonance/hooks/README.md
+run  consonance/tools/lap-row.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/tools/launch-hookcheck.test.js  changed
+run  consonance/tools/launch-selfinstall.test.js  changed
+run  consonance/tools/librarian-cite.test.js  <- names consonance/hooks/README.md
+run  consonance/tools/universe-print.test.js  <- names dev/shell/install.ps1
+run  consonance/tools/usage-ledger.test.js  <- names dev/shell/install.ps1
+run  consonance/tools/whats-live.test.js  <- names consonance/src-tauri/brief/BUILDING.md
+run  consonance/ui/about-readme.test.js  <- names consonance/hooks/README.md
+run  dev/shell/hooks/stop.test.js  <- names dev/shell/install.ps1
+run  dev/shell/install-failclosed.test.js  <- names dev/shell/install.ps1
+run  dev/shell/install-fresh-home.test.js  <- names dev/shell/install.ps1
+run  dev/shell/install-holds.test.js  <- requires consonance/tools/landed-live.js
+run  dev/shell/install-pulse-machine.test.js  <- names dev/shell/install.ps1
+run  jev/test/readme.test.js  <- names consonance/hooks/README.md
+unread  exo_memory/handback/p-l399-lock-P_2026-12-22.md
+unread  exo_memory/handback/p-l399-selfinstall-C_2026-12-22.md
+unread  exo_memory/loop/read_l399_lock_2026-12-22.md
+unread  exo_memory/loop/read_l399_selfinstall_2026-12-22.md
+not narrowed  consonance/GATES.md  (main.rs names it outside every test module, at main.rs:3645: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  consonance/hooks/README.md  (main.rs names it outside every test module, at main.rs:10443: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  consonance/src-tauri/brief/BUILDING.md  (main.rs names it outside every test module, at main.rs:5219 main.rs:5220 main.rs:9951: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  consonance/src-tauri/brief/COMMITTEE.md  (main.rs names it outside every test module, at main.rs:3861 main.rs:5219 main.rs:5220: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  consonance/src-tauri/brief/core/builder.md  (main.rs names it outside every test module, at main.rs:4790: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  consonance/src-tauri/brief/core/main.md  (main.rs names it outside every test module, at main.rs:4788: the tests of that code are not selected here; the full cargo test covers them)
+not narrowed  consonance/src-tauri/src/MAP.md  (main.rs names it outside every test module, at main.rs:4017 main.rs:4023: the tests of that code are not selected here; the full cargo test covers them)
+cargo  test --manifest-path C:\consonance-scratch\r-l399-land\consonance\src-tauri\Cargo.toml --bin consonance -- committee_brief_tests:: gates_doc_tests:: graph:: graph_gates:: graph_register:: intake_light_tests:: l368_core_intake_tests:: l391_core_source_tests:: lap_holders:: mcp:: ready_signal_tests:: repo_map_tests:: repo_root_tests:: shelf_handback_tests:: shelf_tests:: third_place_return_tests:: trailer::
+cargo  test --manifest-path C:\consonance-scratch\r-l399-land\consonance\src-tauri\Cargo.toml --test arch_test
+
+touched-tests: 24 files changed · 41 test files selected of 232 · 2 cargo commands · 4 changed files read by no test
+  This is the named check before the full one, not the full check: a test that sweeps a directory without naming a file is not selected.
+
+== js-suite on the 41 selected test files
+ ok    consonance\hooks\claim-check.test.js
+ ok    consonance\hooks\dream-gate.test.js
+ ok    consonance\hooks\leads-lock.install.test.js
+ ok    consonance\hooks\leads-lock.test.js
+ ok    consonance\hooks\log-trim.test.js
+ ok    consonance\hooks\push-gate.test.js
+ ok    consonance\hooks\reply-slot.test.js
+ ok    consonance\hooks\second-reader-note.test.js
+ ok    consonance\hooks\second-reader.test.js
+ ok    consonance\hooks\sessionstart-body.test.js
+ ok    consonance\hooks\sessionstart-pinned.test.js
+ ok    consonance\hooks\sources-gate.test.js
+ ok    consonance\hooks\wake-gate.test.js
+ ok    consonance\launch.fuse.test.js
+ ok    consonance\launch.park.test.js
+FAIL   consonance\tools\carrier-drift.test.js  (exit 1)
+ ok    consonance\tools\claim-check-adapter.test.js
+ ok    consonance\tools\consumer-relabel.test.js
+ ok    consonance\tools\core-names.test.js
+ ok    consonance\tools\front-door-links.test.js
+ ok    consonance\tools\gen-consumer.test.js
+ ok    consonance\tools\handoff-check.test.js
+ ok    consonance\tools\identity-diff.test.js
+ ok    consonance\tools\install-manifest.test.js
+ ok    consonance\tools\install-only.test.js
+ ok    consonance\tools\landed-live.test.js
+ ok    consonance\tools\lap-open.test.js
+ ok    consonance\tools\lap-row.test.js
+ ok    consonance\tools\launch-hookcheck.test.js
+ ok    consonance\tools\launch-selfinstall.test.js
+ ok    consonance\tools\librarian-cite.test.js
+ ok    consonance\tools\universe-print.test.js
+ ok    consonance\tools\usage-ledger.test.js
+ ok    consonance\tools\whats-live.test.js
+ ok    consonance\ui\about-readme.test.js
+ ok    dev\shell\hooks\stop.test.js
+ ok    dev\shell\install-failclosed.test.js
+ ok    dev\shell\install-fresh-home.test.js
+ ok    dev\shell\install-holds.test.js
+ ok    dev\shell\install-pulse-machine.test.js
+ ok    jev\test\readme.test.js
+
+js-suite: 81.3 s, 16 at a time
+
+js-suite: 40 green · 1 failed · 0 crashed · 0 silent · 0 canary · 0 sang · 0 not-run · 0 class-error  (of 41)
+
+universe: 41 test files named by --files-from C:\Users\zackn\AppData\Local\Temp\touched-tests-xl4RZv\selected.txt · 41 ran assertions to a summary · 0 declared NOT-RUN · 0 neither
+  0 test files skipped under *_evidence directories (copies kept as records, not run).
+  rule: every discovered file runs unconditionally, EXCEPT a file whose header declares
+        `JS-SUITE: MACHINE-BOUND` — that file runs only where its own corpus gate says its
+        universe is present, and must print NOT-RUN with a reason everywhere else.
+        `neither` is crashed-before-its-summary or silent: those did NOT run, and are
+        counted apart from NOT-RUN because declining is a decision and dying is not.
+        0 NOT-RUN here, which is a claim about THIS machine and not about the files.
+
+FAILED: consonance\tools\carrier-drift.test.js
+      expected: [33mfalse[39m,
+      operator: [32m'strictEqual'[39m,
+      diff: [32m'simple'[39m
+    }
+touched-tests: js-suite exit 1
+
+== C:\Users\zackn\.cargo\bin\cargo.exe test --manifest-path C:\consonance-scratch\r-l399-land\consonance\src-tauri\Cargo.toml --bin consonance -- committee_brief_tests:: gates_doc_tests:: graph:: graph_gates:: graph_register:: intake_light_tests:: l368_core_intake_tests:: l391_core_source_tests:: lap_holders:: mcp:: ready_signal_tests:: repo_map_tests:: repo_root_tests:: shelf_handback_tests:: shelf_tests:: third_place_return_tests:: trailer::
+  test result: ok. 702 passed; 0 failed; 5 ignored; 0 measured; 1240 filtered out; finished in 71.34s
+
+== C:\Users\zackn\.cargo\bin\cargo.exe test --manifest-path C:\consonance-scratch\r-l399-land\consonance\src-tauri\Cargo.toml --test arch_test
+  test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.32s
+
+touched-tests: RED over 41 test files and 2 cargo command(s).
