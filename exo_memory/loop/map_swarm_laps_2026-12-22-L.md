@@ -114,7 +114,7 @@ Rust builds share two heavy slots, so only piece 2 builds Rust.
 - Leave alone: separate windows, builders reviewing builders, checks that can fail, one pass with no send-back loop, Harmonia landing from disk. The research backs these.
 - Must do, as tests: the leads file is refused before the own read and opens after it; a packet with no leads opens as today; a hand-back with no `BRIEF:` line comes back once with the fix; the hook fails open on its own error, with a row saying so.
 - Falsifier: over the first three laps with leads, if the own reads only repeat what the leads file says and `BRIEF: wrong` never appears where a later landing finds our claim was wrong, the lock did nothing: remove it and keep the `BRIEF:` line.
-- Not during L398: A owns the Rust files, E the packet gates and P the briefs until it lands.
+- Split 01:4x: the lock (change 1) and item 5 below opened as L399, map_look_first_2026-12-22-L.md, on the free panes. Change 2 (`BRIEF:`) needs graph_gates.rs, which L398 reserves, so it goes first in the Rust lap.
 
 **Next lap: the Rust leftovers**, on the faster suite. mcp.rs and graph_gates.rs overlap piece 2's tests, so not at the same time.
 1. Ring digest reads the older pushed copy when local HEAD is ahead (mcp.rs:4153 DIGEST_REFS). First: today local main is ahead of origin, so this one is live now.
