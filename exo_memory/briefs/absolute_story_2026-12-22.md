@@ -640,3 +640,26 @@ My lean is first in each. A word or a number is enough.
   fixes what they listed. It has not been checked again. Of items 115 to 169 I read only 125, 167 and 168 at the source.
 - Not opened: E's wardrobe file, chaser sheets and kid sheets; the operator file; `p-l161-look-E`; the films. Nothing was weighed
   against the code or against play.
+
+---
+
+## RULED, his 13:56 D: the darkness is not the player's self
+
+His words, whole: "i think we should change what the "darkness" is, it being the players own self is cool and all but sort of
+cliche and boring, I do like the cosmic horror aspect of there being like, an other, to creation, there is the absolute that
+creates 'everything', but still, some how 'outside' of 'everything' there is something, and it hungers. god damnit why is this
+pattern even real in fiction, who gon tel em"
+
+**What this changes on this page.**
+- Point 1 of part 6 is answered, and by none of its three options: the dark thing is an Other to creation. It is not his self,
+  his death or his guilt.
+- Struck: E's reveal that the hunter is him (bible :258-274, :389-396), the camera turn onto his own face, the last folder named
+  with his name, and Recognition read as recognising the darkness as himself. Struck from my draft: 5.1's "the face is his",
+  5.2's "seeing the thing that follows him as his own", step 2 of 5.6, and option C of point 3.
+- His item 107 stays as the question ("why is there a darkness? that is the mystery"). Its "what if" is withdrawn by him.
+- Still standing, because they are his and fit it: "an ancient force outside of time space, it feeds on fear" [PICK
+  entity_bodies-3 note]; the void beyond the walls, "the intermediate zone between reality and the source … an unknowable cosmic
+  horror that is some how beauitful" [HIS 29]; "the evil force that usually remains in equillibrium over stepped its bounds"
+  [HIS 30]; "playing with its food" [HIS 30, 92].
+- Not yet ruled by him: whether it still takes its shapes from the one it hunts ("so are the entities and the shape they take",
+  HIS 168; "uses the subjects own psyche to manifest", his King note). That question was put to him at 13:5x.
