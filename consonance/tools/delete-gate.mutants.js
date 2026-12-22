@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// delete-gate.mutants.js - run with: node consonance/tools/delete-gate.mutants.js [--only <n>]     (about 25 s: no lock needed)
+// delete-gate.mutants.js - run with: node consonance/tools/delete-gate.mutants.js [--only <n>]     (about 25 s; holds the heavy-run lock itself)
 //
 // A GREEN SUITE IS A CLAIM ABOUT THE TESTS, NOT ABOUT THE CODE. Each row below undoes one of the delete gate's fixes; consonance/hooks/delete-gate.test.js
 // must turn RED for it. THE TRACKED SOURCES ARE NEVER WRITTEN: the hook, its test file and scratch.js are copied to a temp tree, the copy is mutated, the
@@ -34,6 +34,7 @@ function run(dir) {
 }
 function main() {
   const onlyAt = process.argv.indexOf('--only'), only = onlyAt > 0 ? Number(process.argv[onlyAt + 1]) : null;
+  require('./heavy-run.js').hold({ cmd: 'delete-gate.mutants' });   // ONE HEAVY RUNNER PER TREE
   const src = fs.readFileSync(path.join(ROOT, ...SRC.split('/')), 'utf8').replace(/\r\n/g, '\n');
   const control = (() => { const d = tree(); try { return run(d); } finally { fs.rmSync(d, { recursive: true, force: true }); } })();
   console.log(`control (unmutated copy)                              pass ${control.pass} fail ${control.fail}`);

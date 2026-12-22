@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// push-gate.mutants.js - run with: node consonance/tools/heavy-run.js --run --priority belownormal --cmd "push-gate mutants" -- node consonance/tools/push-gate.mutants.js [--only <n>]
+// push-gate.mutants.js - run with: node consonance/tools/push-gate.mutants.js [--only <n>]     (holds the heavy-run lock itself)
 // (about 25 s a row: each run builds real git repositories in a temp folder)
 //
 // A GREEN SUITE IS A CLAIM ABOUT THE TESTS, NOT ABOUT THE CODE. Each row below undoes or loosens one part of how the push gate finds a push in a command; consonance/hooks/push-gate.test.js
@@ -40,6 +40,7 @@ function run(dir) {
 }
 function main() {
   const onlyAt = process.argv.indexOf('--only'), only = onlyAt > 0 ? Number(process.argv[onlyAt + 1]) : null;
+  require('./heavy-run.js').hold({ cmd: 'push-gate.mutants' });   // ONE HEAVY RUNNER PER TREE
   const src = fs.readFileSync(path.join(ROOT, ...SRC.split('/')), 'utf8').replace(/\r\n/g, '\n');
   const control = (() => { const d = tree(); try { return run(d); } finally { fs.rmSync(d, { recursive: true, force: true }); } })();
   console.log(`control (unmutated copy)                              pass ${control.pass} fail ${control.fail}`);
