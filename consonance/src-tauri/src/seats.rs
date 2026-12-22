@@ -284,6 +284,18 @@ fn shared_tools_dir(root: Option<&Path>) -> Option<PathBuf> {
     Some(root?.join(".tools").join("node_modules"))
 }
 
+/// The first message a seat is given when it starts fresh, so it has read into its room, and its first reply is on the screen, before
+/// anyone writes to it. The label says the app wrote it (`cut_at_handback::DELIVERY_LABELS`), so it is never read as the person's.
+const START_LINE: &str = "[start, from the app — not the keeper] look into the room";
+
+/// Which spawn carries START_LINE: a fresh start of Main, the librarian, Harmonia, the Third Place or a briefed builder. A resumed seat
+/// still holds its conversation. A fresh-type pane is unbriefed by design, a person's room is theirs to open, and a body or a plain
+/// terminal has no room written into it: none of them gets one. PURE.
+fn start_line_for(resume: bool, pane_id: &str, managed_builder: bool) -> Option<&'static str> {
+    let seat = [MAIN_SID, LIBRARIAN_SID, HARMONIA_SID, THIRD_PLACE_SID].contains(&pane_id) || managed_builder;
+    (seat && !resume).then_some(START_LINE)
+}
+
 fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool, skip_perms: bool) -> Result<PtySession, String> {
     // D758: the launch verdict no longer withholds the seats (its READ-ONLY and stick-hold refusal went with the launch
     // sync), so nothing refuses a seat before the close's flight below.
@@ -306,6 +318,11 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
         cmd.args(["--resume", &pane_id]);
     } else {
         cmd.args(["--session-id", &pane_id]); // names the transcript for the tap
+    }
+    // Here, before every option that takes a list (--allowedTools, --mcp-config): one of those would take a prompt after it as its own.
+    if let Some(line) = start_line_for(resume, &pane_id, is_managed_cwd(&cwd) && is_builder_dir_name(&cwd)) {
+        cmd.arg(line);
+        plog(&format!("START LINE pane={pane_id}: a fresh start, so the seat is told to look into the room"));
     }
     // C1 (Lap W): the model named for this seat, on a fresh start and on a resume alike. None is today's behaviour.
     // L247: and, under the turbo preset, the model and effort its table names (seat_launch; normal is exactly the line above's rule).
@@ -2805,6 +2822,43 @@ mod run_preset_tests {
         let f = src.split("fn seat_launch(pane_id: &str)").nth(1).expect("seat_launch moved");
         let body = f.split("\n}\n").next().unwrap_or(f);
         assert!(body.contains("plog(&run_preset_refusal(pane_id, v));"), "the refusal is not logged");
+    }
+
+    #[test]
+    fn every_seat_and_builder_starting_fresh_gets_the_start_line() {
+        for sid in [MAIN_SID, LIBRARIAN_SID, HARMONIA_SID, THIRD_PLACE_SID] {
+            assert_eq!(start_line_for(false, sid, false), Some(START_LINE), "{sid}");
+        }
+        assert_eq!(start_line_for(false, "a-builder", true), Some(START_LINE));
+    }
+
+    #[test]
+    fn a_resumed_seat_gets_no_start_line() {
+        assert_eq!(start_line_for(true, MAIN_SID, false), None);
+        assert_eq!(start_line_for(true, "a-builder", true), None);
+    }
+
+    #[test]
+    fn a_pane_with_no_room_written_into_it_gets_no_start_line() {
+        assert_eq!(start_line_for(false, "a-fresh-pane", false), None);
+        assert!(!is_builder_dir_name("C:/i/fresh-1234") && !is_builder_dir_name("C:/r/room-1234"), "their folders are not builders'");
+    }
+
+    #[test]
+    fn the_start_line_reads_as_the_apps_message() {
+        assert!(cut_at_handback::opens_with_delivery_label(START_LINE));
+    }
+
+    /// Wiring: the line is passed before any option that takes a list, which would take it as one more of its own values.
+    #[test]
+    fn the_start_line_is_passed_before_every_list_option() {
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
+        let f = src.split(concat!("fn spawn_claude_", "pane(app: AppHandle")).nth(1).expect("spawn_claude_pane moved");
+        let body = f.split("\n}\n").next().unwrap_or(f);
+        let line = body.find("cmd.arg(line);").expect("the spawn never passes the start line");
+        for list in ["\"--allowedTools\"", "\"--disallowedTools\"", "\"--mcp-config\""] {
+            assert!(line < body.find(list).unwrap_or_else(|| panic!("{list} moved")), "{list} comes before the start line");
+        }
     }
 
     /// Row 4 (wiring): spawn_claude_pane takes its model and effort from seat_launch, once each, after the resume / session-id arguments.

@@ -113,7 +113,7 @@ function tokensIn(reply) {
 
 const WRAPPERS = [/<system-reminder>[\s\S]*?<\/system-reminder>/g, /<([a-z-]*hook[a-z-]*)>[\s\S]*?<\/\1>/gi];
 const PASTE_OPEN = /<pasted_content id="?[^">]*"?>/g;
-const RING = /^\s*\[(chair:|pane:|librarian:|keep-warm|sync|lap |orchestrator|graph:|harmonia:)/i;   // L370: `[graph:<lap> <from>→<to>]` (graph.rs, its red ring into MAIN) and `[harmonia:HAR]` (main.rs) are the system's labels, not the keeper's words
+const RING = /^\s*\[(chair:|pane:|librarian:|keep-warm|sync|lap |orchestrator|graph:|harmonia:|start,)/i;   // L370: `[graph:<lap> <from>→<to>]` (graph.rs, its red ring into MAIN) and `[harmonia:HAR]` (main.rs) are the system's labels, not the keeper's words
 const PANE_RING = /^\s*\[pane:/i;   // the ring a committee pane sends the librarian (call_librarian renders it as `[pane:<letter>] ...`)
 const KEEPWARM = /^\s*\[keep-warm|reply with exactly: ok\s*$/i;
 // D199's keeper.js MACHINE forms (the prompts that are NOT a keeper's turn): task notification, local-command echo, interrupt, compaction preamble, overseer, system banner, a bare slash command, the gap-dream preamble.

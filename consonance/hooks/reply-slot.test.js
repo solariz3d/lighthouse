@@ -185,6 +185,13 @@ test('L370 RING: a [harmonia: ring (plain or pasted) is not a keeper turn, in th
     assert.strictEqual(row.kind, 'skip-not-keeper-ring', seat + ' ' + JSON.stringify(lead)); assert.strictEqual(row.seat, seat); assert.strictEqual(row.prompt, 'ring');
   }
 });
+test("the app's first message to a fresh seat is not a keeper turn, so the seat's first reply is never blocked over its last line", () => {
+  const dir = tmpDir(), start = '[start, from the app — not the keeper] look into the room';
+  for (const [env, seat] of [[{ CONSONANCE_PANE: MAIN_ID }, 'chair'], [{}, 'librarian']]) {
+    run(dir, stopPayload(dir, [USER('x'), HUMAN(start)], 'I read exo_memory/BOOT.md; 47/47 there.'), env); const row = last(dir);
+    assert.strictEqual(row.kind, 'skip-not-keeper-ring', seat); assert.strictEqual(row.prompt, 'ring');
+  }
+});
 test('D218 SCOPE: keep-warm and machine prompts stay skipped in BOTH sessions, and a turn a notification started while the seat was idle is still not keeper-facing after a pane ring', () => {
   const dir = tmpDir(), kw = HUMAN('[keep-warm, from the chair — not the keeper] Reply with exactly: ok');
   for (const pane of [LIB_ID, MAIN_ID]) {
