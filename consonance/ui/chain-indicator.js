@@ -124,6 +124,13 @@
   // L370 (pane C, piece 4 fix 3): the graph's red ring into MAIN (main.rs `graph_delivery_row`): a gate went red, or the graph has no
   // edge, and the chair must replan. Its own hop, so it is never credited to the librarian as a `call_chair -> Main` would be.
   var RE_GRAPH_RED = /^graph-red (\S+) (\S+)→(\S+) -> Main \[([^\]]*)\]/;
+  // The graph's own dispatch (delivery.rs `graph_delivery_row`): a node's packet reached its builder. The from-node is empty for a root.
+  var RE_GRAPH_EDGE = /^graph-edge (\S+) ([^\s→]*)→(\S+) -> (\S+) \[([^\]]*)\]/;
+  // A builder handed its node on, green or red (graph.rs). No hop, but it closes that node: a join waiting on another builder, a sink
+  // that is not the last, and a red post no onward edge. An empty from-node is the end ring: every node of the lap is in.
+  var RE_HAND_ON = /^hand_on (\S+): \[graph:(\S+) ([^\s→]*)→[^\s\]]+\]/;
+  // The end ring, when its preview carries the graph's label.
+  var RE_LANDING_LAP = /^landing-ring \S+ -> Harmonia \[[^\]]*\]: "\[graph:(\S+) →Harmonia\]/;
 
   // A FOURTH CONTRACT WITH main.rs, and it is pinned in the test against main.rs's own source for
   // the same reason the three above are: `chain_state` returns this exact sentence when every lap
@@ -167,6 +174,8 @@
     if (RE_THIRD_PLACE.test(text)) return null;         // D476: the Third Place's ring is no hop (readActor names it)
     var m = RE_DISPATCH.exec(text);
     if (m) return { kind: 'dispatch', from: 'orch', to: 'pane', paneId: m[1], receipt: m[2], confirmed: confirmedReceipt('dispatch', m[2]) };
+    m = RE_GRAPH_EDGE.exec(text);
+    if (m) return { kind: 'dispatch', from: 'graph', to: 'pane', paneId: m[4], lap: m[1], fromNode: m[2], node: m[3], receipt: m[5], confirmed: confirmedReceipt('graph-edge', m[5]) };
     m = RE_HANDBACK.exec(text);
     if (m) return { kind: 'handback', from: 'pane', to: 'lib', letter: m[1], receipt: m[2], confirmed: confirmedReceipt('handback', m[2]) };
     m = RE_LANDING.exec(text);   // D746: the same hand-back hop, to the lander it actually reached
@@ -194,7 +203,7 @@
     var m = RE_HANDBACK.exec(text) || RE_LANDING.exec(text);
     if (m) return m[1];
     if (RE_RING.test(text)) return 'LIB';
-    if (RE_GRAPH_RED.test(text)) return 'graph';         // L370: the graph rang, not the librarian
+    if (RE_GRAPH_RED.test(text) || RE_GRAPH_EDGE.test(text)) return 'graph';   // L370: the graph rang, not the librarian
     return null;
   }
 
@@ -257,17 +266,46 @@
    * WHAT IT CANNOT SEE: the window. A dispatch evicted from the 300-row ring is invisible, so the
    * count is a floor, not a total. `matched:false` additionally says the two alphabets could not be
    * reconciled and the number is a subtraction rather than a set difference.
+   *
+   * A GRAPH'S DISPATCHES ARE KEPT PER NODE, not per letter: one builder can hold two nodes, and handing on the first must not
+   * close the second. A node is open from its edge until its builder hands it on (its onward edge, or its `hand_on` row) or the
+   * lap ends (the end ring, or the red ring to the chair). The librarian's ring never closes one: a node's builder is no librarian.
    */
   function outstanding(entries, letters) {
     var lastDispatch = {}, lastHandback = {}, everHandedBack = {}, order = [];
     var lastRingTs = 0, named = true, nDispatch = 0, nHandback = 0;
+    var nodes = {};   // lap + ' ' + node -> { label, ts }, the graph's open dispatches
+    var known = {};   // the nodes whose dispatch or first hand-on was read
+
+    // Closes the open nodes `which` picks; how many there were.
+    var closeNodes = function (which) {
+      var n = 0;
+      Object.keys(nodes).forEach(function (key) { if (which(key, nodes[key])) { delete nodes[key]; n++; } });
+      return n;
+    };
+    var ofLap = function (lap) { return function (key) { return key.split(' ')[0] === lap; }; };
+    var handedBack = function (label, at) { lastHandback[label] = at; everHandedBack[label] = true; };
 
     for (var j = 0; j < entries.length; j++) {
+      var on = entries[j] && entries[j].pane === 'chair' ? RE_HAND_ON.exec(String(entries[j].text || '')) : null;
+      if (on) {
+        var own = on[2] + ' ' + on[3];
+        if (on[3]) delete nodes[own]; else closeNodes(ofLap(on[2]));
+        handedBack(paneLabel(on[1], letters), Number(entries[j].ts) || 0);
+        if (on[3] && !known[own]) { known[own] = true; nHandback++; }   // no edge brought it: the chair's own order did
+        continue;
+      }
       var hop = readHop(entries[j]);
       if (!hop) continue;
       var ts = Number(entries[j].ts) || 0;
       if (hop.kind === 'ring' || hop.kind === 'graph-red') {   // L370: the red ring hands the leg back to the chair, as a ring does
         lastRingTs = ts;
+        if (hop.kind === 'graph-red') closeNodes(ofLap(hop.lap));
+      } else if (hop.kind === 'dispatch' && hop.lap) {
+        var from = hop.lap + ' ' + hop.fromNode, sender = nodes[from];
+        if (sender) { delete nodes[from]; handedBack(sender.label, ts); }
+        known[hop.lap + ' ' + hop.node] = true;
+        nodes[hop.lap + ' ' + hop.node] = { label: paneLabel(hop.paneId, letters), ts: ts };
       } else if (hop.kind === 'dispatch') {
         var label = paneLabel(hop.paneId, letters);
         if (label === hop.paneId) named = false;  // no letter resolved: wrong alphabet for matching
@@ -275,9 +313,10 @@
         lastDispatch[label] = ts;
         nDispatch++;
       } else if (hop.kind === 'handback') {
-        lastHandback[hop.letter] = ts;
-        everHandedBack[hop.letter] = true;
-        nHandback++;
+        handedBack(hop.letter, ts);
+        var endOf = RE_LANDING_LAP.exec(String(entries[j].text));
+        if (endOf) closeNodes(ofLap(endOf[1]));
+        else if (!closeNodes(function (key, node) { return node.label === hop.letter; })) nHandback++;
       }
     }
 
@@ -285,7 +324,7 @@
     // letters. If some id did not resolve AND anything has returned, the difference would be
     // fiction — degrade to a count rather than guess.
     if (!named && nHandback > 0) {
-      return { count: Math.max(0, nDispatch - nHandback), named: null, oldestTs: null,
+      return { count: Math.max(0, nDispatch - nHandback) + Object.keys(nodes).length, named: null, oldestTs: null,
                matched: false, ringSeen: lastRingTs > 0 };
     }
 
@@ -297,6 +336,11 @@
       still.push(p);
       if (oldestTs === null || d < oldestTs) oldestTs = d;
     }
+    Object.keys(nodes).forEach(function (key) {
+      var node = nodes[key];
+      if (still.indexOf(node.label) < 0) still.push(node.label);
+      if (oldestTs === null || node.ts < oldestTs) oldestTs = node.ts;
+    });
     return { count: still.length, named: still, oldestTs: oldestTs,
              matched: true, ringSeen: lastRingTs > 0 };
   }
@@ -329,7 +373,7 @@
    */
   function nextHop(hop, letters) {
     switch (hop.kind) {
-      case 'dispatch': return { who: 'pane ' + paneLabel(hop.paneId, letters), verb: 'to hand back to LIB' };
+      case 'dispatch': return { who: 'pane ' + paneLabel(hop.paneId, letters), verb: hop.lap ? 'to hand on' : 'to hand back to LIB' };
       case 'handback': return { who: 'LIB', verb: 'to ring the orchestrator' };
       case 'ring': return { who: 'orch', verb: 'to dispatch' };
       case 'graph-red': return { who: 'orch', verb: 'to replan: a graph gate is red' };
@@ -454,7 +498,7 @@
   /** The hop that just completed, for the tooltip. */
   function hopLabel(hop, letters) {
     switch (hop.kind) {
-      case 'dispatch': return 'orch -> pane ' + paneLabel(hop.paneId, letters);
+      case 'dispatch': return (hop.lap ? 'graph ' + hop.lap + ' ' + hop.fromNode + '→' + hop.node : 'orch') + ' -> pane ' + paneLabel(hop.paneId, letters);
       case 'handback': return 'pane ' + hop.letter + ' -> ' + (hop.to === 'harmonia' ? 'Harmonia' : 'LIB');
       case 'ring': return 'LIB -> orch';
       case 'graph-red': return 'graph ' + hop.lap + ' ' + hop.from + '→' + hop.to + ' -> orch (a gate is red)';

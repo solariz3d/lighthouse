@@ -142,7 +142,7 @@ load();
     try {
       const { pid, label } = JSON.parse(sel.value || '{}');
       await invoke('audio_start', { pid, label });
-      listening = true; toggle.textContent = 'Stop'; toggle.classList.remove('accent');
+      listening = true; wakeEq(); toggle.textContent = 'Stop'; toggle.classList.remove('accent');
       add({ at: new Date().toTimeString().slice(0, 8), kind: 'onset', text: `listening to ${label}` });
     } catch (e) {
       warn.style.display = 'block'; warn.textContent = String(e);
@@ -162,17 +162,26 @@ load();
   // a single note ever shows four colours, the fusion has failed and you can see it happen.
   const HUES = ['#7aa2f7', '#e8b04b', '#6fd08c', '#c98bdb', '#e05c5c', '#4fd0c0'];
 
+  // One loop at most, and only while there is something to draw: it ends when nobody listens and every bar has reached its value.
+  let drawing = false;
+  function wakeEq() {
+    if (!eqx || drawing) return;
+    drawing = true;
+    requestAnimationFrame(drawEq);
+  }
+
   function drawEq() {
-    if (!eqx) return;
     const w = eq.clientWidth, h = eq.clientHeight, dpr = window.devicePixelRatio || 1;
     if (eq.width !== w * dpr || eq.height !== h * dpr) { eq.width = w * dpr; eq.height = h * dpr; }
     eqx.setTransform(dpr, 0, 0, dpr, 0, 0);
     eqx.clearRect(0, 0, w, h);
 
     const n = bands.length, bw = w / n;
+    let moving = false;
     for (let i = 0; i < n; i++) {
       // fall fast enough that a stopped source empties the display, rise instantly
       shown[i] = bands[i] > shown[i] ? bands[i] : shown[i] * 0.82 + bands[i] * 0.18;
+      if (Math.abs(shown[i] - bands[i]) > 0.002) moving = true;
       const bh = Math.max(0, shown[i]) * (h - 2);
       if (bh < 0.5) continue;
       const g = eqx.createLinearGradient(0, h, 0, h - bh);
@@ -198,9 +207,10 @@ load();
       const x = xOf(hz);
       eqx.fillRect(x - 1, 0, 2, 7);
     });
-    requestAnimationFrame(drawEq);
+    drawing = listening || moving;
+    if (drawing) requestAnimationFrame(drawEq);
   }
-  if (eqx) requestAnimationFrame(drawEq);
+  window.addEventListener('resize', wakeEq);   // a canvas keeps its old size until it is drawn again
 
   refresh.onclick = loadSources;
   window.__TAURI__.event.listen('heard', e => add(e.payload));
@@ -266,6 +276,7 @@ load();
     if (s.bands && s.bands.length) bands = s.bands;
     marks = s.peaks || [];
     vs = s.voices || [];
+    wakeEq();
     if (s.intervals && s.intervals.length) addFast(s.intervals.join(' · '), s.restless);
     renderNow(s.now);
     if (!vsOut) return;
@@ -296,6 +307,6 @@ load();
   });
   // Re-scan when the tab is opened: what is running changes between visits.
   const tabBtn = $('.tabs button[data-tab="listen"]');
-  if (tabBtn) tabBtn.addEventListener('click', loadSources);
+  if (tabBtn) tabBtn.addEventListener('click', () => { loadSources(); wakeEq(); });   // hidden, the canvas had no size to draw at
   loadSources();
 })();
