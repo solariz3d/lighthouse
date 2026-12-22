@@ -60,7 +60,7 @@ const MUTANTS = [
   ['a deny is not written', SRC, "  if (denials.length) return emitDeny(denials.join('\\n\\n'));", '  if (denials.length) return process.exit(0);'],
   ['the ledger is not written', SRC, "if (dir) fs.appendFileSync(path.join(dir, 'tier-gate.jsonl')", "if (false) fs.appendFileSync(path.join(dir, 'tier-gate.jsonl')"],
   // ---- the commit ----
-  ['a staged packet is not read', SRC, ".split('\\0').filter(isPacket);", ".split('\\0').filter(() => false);"],
+  ['a staged packet is not read', SRC, ".split('\\0').filter((p) => judged(p) && ", ".split('\\0').filter((p) => false && "],
   ['a packet named on the command line is not read', SRC, '    for (const p of named) out.push(', '    for (const p of []) out.push('],
   ['git -C is not followed', SRC, '    if (c) dir = path.resolve(', '    if (false) dir = path.resolve('],
   ['a named path unchanged from HEAD is read too', SRC, "      .filter((p) => gitOut(top, ['status', '--porcelain', '--', p]).trim() !== '');", ''],
@@ -108,11 +108,22 @@ const MUTANTS = [
   ["an Amended cut-down to check it with a \"no\" is refused from that day", SRC, "(byName ? t.tier === 'just do it' : t.tier !== 'prove it')", "(t.tier !== 'prove it')"],
   ["a wrong name in an Amended raise passes", SRC, "      if (byName && t.tier === 'prove it' && t.category && !namesCategory(t.category)) return refuse(", "      if (false) return refuse("],
   ["the refusal does not say to write it as check it", SRC, "asCheck = `write it as check it:\\n  TIER: check it — seen at once: ${t0.seen}; cheap to undo: ${t0.cheap}`;", "asCheck = '';"],
-  ["a packet that touches a prove-it area is told check it all the same", SRC, "      const advice = touched.length ? ", "      const advice = false ? "],
+  ["a packet that touches a prove-it area is told check it all the same", SRC, "        : touched.length ? ", "        : false ? "],
   ["a wrong name is told check it first", SRC, "        : (t0.category ? `Either ${nameIt}", "        : (false ? `Either ${nameIt}"],
   ["a heavy check is not named in the advice", SRC, "          + (heavy ? ", "          + (false ? "],
   ["the hook does not pass the prior to the tier rule", SRC, "    const d = decide(c.text, { name: c.name, prior: dated });", "    const d = decide(c.text, { name: c.name });"],
   ["at a commit a packet not at HEAD is judged as new", SRC, "    const dated = fromCommit && c.prior === null ? undefined : c.prior;", "    const dated = c.prior;"],
+  // ---- a title that names what only prove it covers ----
+  ["check it with a \"no\" passes whatever its title names", SRC, "  if (byName && tierNow.tier === 'check it' && anyNo(tierNow) && titled) {", "  if (false) {"],
+  ["check it with two \"yes\" answers is refused for its title", SRC, "  if (byName && tierNow.tier === 'check it' && anyNo(tierNow) && titled) {", "  if (byName && tierNow.tier === 'check it' && titled) {"],
+  ["a quoted word in the title counts", SRC, "re.test(unquoted(title))", "re.test(title)"],
+  ["an unnamed prove it is told check it, whatever its title names", SRC, "      const advice = titled ? ", "      const advice = false ? "],
+  // ---- the READ FIRST rule ----
+  ["the hook does not refuse for the READ FIRST rule", SRC, "    if (f.decision === 'deny') denials.push(f.reason);", ""],
+  ["the research index counts as research", SRC, " && !/^index\\.md$/i.test(file); };", "; };"],
+  ["none found passes without what was searched", SRC, "  return (where.match(/\\w/g) || []).length >= 3 && !SPLIT_EMPTY.test(where);", "  return NONE_FOUND.test(l);"],
+  ["a list written before the READ FIRST rule is re-judged", SRC, "  if (prior != null && !passes(prior)) return", "  if (false) return"],
+  ["a fenced list counts", SRC, "    if (!fence && !/^\\s*>/.test(l)) said.push(l);", "    if (!/^\\s*>/.test(l)) said.push(l);"],
   // ---- second round: a new packet written already Amended; the advice names a third test file ----
   ["a new packet may be written already Amended to an unnamed prove it", SRC, "      if (byName && prior === null && t.tier === 'prove it' && rank(t.tier) > rank(tierNow.tier) && !namesCategory(t.category)) return refuse(", "      if (false) return refuse("],
   ["a raise after a miss on a packet that exists must name one too", SRC, "      if (byName && prior === null && t.tier === 'prove it' && rank(t.tier) > rank(tierNow.tier) && !namesCategory(t.category)) return refuse(", "      if (byName && t.tier === 'prove it' && rank(t.tier) > rank(tierNow.tier) && !namesCategory(t.category)) return refuse("],

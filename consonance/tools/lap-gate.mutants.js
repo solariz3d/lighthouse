@@ -21,12 +21,12 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const HERE = __dirname, REPO = path.resolve(HERE, '..', '..');
-const A = 'tier-gate.js', B = 'dispatch-gate.js';
+const A = 'tier-gate.js', B = 'dispatch-gate.js', C = 'lap-open.js';
 const COPY = [['consonance/hooks', [A, 'tier-gate.test.js', 'tier-gate.lap.test.js', B, 'dispatch-gate.test.js']],
-  ['consonance/tools', ['scratch.js', 'lap-open.js', 'dispatch-gate-report.js']],
+  ['consonance/tools', ['scratch.js', C, 'lap-open.test.js', 'handoff-check.js', 'worktree-sweep.js', 'dispatch-gate-report.js']],
   ['exo_memory/loop', ['packet_room_tier_gate_2026-12-02.md', 'packet_room_pinned_carry_2026-12-02.md']]];
 // where each mutated file lives, and the suites that must go red for it
-const HOME = { [A]: ['consonance/hooks', ['tier-gate.test.js', 'tier-gate.lap.test.js']], [B]: ['consonance/hooks', ['dispatch-gate.test.js']] };
+const HOME = { [A]: ['consonance/hooks', ['tier-gate.test.js', 'tier-gate.lap.test.js']], [B]: ['consonance/hooks', ['dispatch-gate.test.js']], [C]: ['consonance/tools', ['lap-open.test.js']] };
 
 // A's anchors that more than one mutant breaks
 const A_NOROW = "  if (!row) return refuse(`It is for ${lap.id}; ${openSays}";
@@ -201,6 +201,16 @@ const MUTANTS = [
   ["A what handed on before an extension counts as in now", A, "handed.filter((r) => r.digest === last.digest).map((r) => r.from)", "handed.map((r) => r.from)"],
   ["A what handed on before an extension is waited for again", A, "!ever.has(n) && !below.has(n)", "!now.has(n) && !below.has(n)"],
   ["A the registrations a graph extends are followed one step only", A, "digests.add(r.extends); r = registered.find((x) => x.digest === r.extends); }", "digests.add(r.extends); r = null; }"],
+  // ---- a write of the ledger itself: the hook's half, then the reader's ----
+  ["A a ledger write is not judged", A, "    else if (w.faults.length) denials.push(ledgerRefusal(w.faults));\n", ""],
+  ["A a reader that cannot judge a ledger write is silent", A, "    if (w.error) OFF_NOTE = OFF_NOTE ? `${OFF_NOTE}\\n${w.off}` : w.off;\n    else if", "    if"],
+  ["A a staged ledger a commit leaves behind is judged", A, " && !(naming && isLedger(p)));", ");"],
+  ["A a commit's ledger is judged as if HEAD had none", A, "ledgerFaultsOf(c.prior === null ? '' : c.prior, c.text)", "ledgerFaultsOf('', c.text)"],
+  ["C a second open row is no fault", C, "    return beside ? fault('second-open', beside.id) : null;", "    return null;"],
+  ["C an open row on another machine is a fault", C, " && open.find((r) => key(r) !== key(row) && onMachine(r, row.machine));", " && open.find((r) => key(r) !== key(row));"],
+  ["C what the ledger already held is judged again", C, "after.filter(({ row }) => !had.has(", "after.filter(({ row }) => true || !had.has("],
+  ["C a parallel row needs no words", C, "return carriesWords(line) ? null : fault('parallel-unworded', null);", "return null;"],
+  ["C the words need no path", C, " && /[\\\\/]|\\.md\\b/i.test(m[2]))", ")"],
 ];
 
 function tree() {

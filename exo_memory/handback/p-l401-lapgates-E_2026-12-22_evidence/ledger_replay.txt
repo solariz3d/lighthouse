@@ -1,0 +1,14 @@
+93fe84092 2026-12-06  L307   machine L  parallel, words quoted without (date, path)
+6058e45ce 2026-12-06  L309   machine L  parallel, no words quoted
+2262c62a8 2026-12-15  L382   machine L  parallel, words quoted without (date, path)
+cbca21a5f 2026-12-15  L383   machine L  parallel, words quoted without (date, path)
+cfbdb9fd5 2026-12-18  D734   machine D  second open, beside D733
+929ad9398 2026-12-19  D735   machine D  second open, beside D733
+87a80abb5 2026-12-19  D736   machine D  second open, beside D733
+d81fb384a 2026-12-19  D737   machine D  second open, beside D733
+90ff3215f 2026-12-19  D738   machine D  second open, beside D733
+b4e9f4595 2026-12-19  D739   machine D  second open, beside D733
+e21f0781c 2026-12-19  D740   machine D  second open, beside D733
+d8c4854dd 2026-12-19  D741   machine D  second open, beside D733
+f64a9bbbc 2026-12-22  L399   machine L  second open, beside L398
+commits 105; refused 13; 3 parallel, words quoted without (date, path); 1 parallel, no words quoted; 9 second open

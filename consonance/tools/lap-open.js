@@ -14,6 +14,8 @@
 //                                define (F10); the gates deny while one stands. [] when none
 //   lapLine(text)              -> { id, chunk } | null   the `LAP: <id> — <chunk>` line in the first 15 lines, never `>`-quoted or fenced;
 //                                chunk is '' when absent
+//   rowWriteFaults(beforeText, afterText) -> [{ id, machine, kind, other, row }]   the rows a write of the ledger may not leave: a second open
+//                                row on a machine, a `parallel` row without the words that asked for it; [] when none
 //   parseLaps(text)            -> rows of the table `| id | machine | chunk | opened | status | sha |`
 //
 // THE RULE (exo_memory/loop/LAP.md). status is the first word: open, parallel, landed or dropped. A row is open when its status is `open`,
@@ -43,9 +45,15 @@ const SHA = /^[0-9a-f]{7,40}$/i;
 // The columns are found by the header row's names, so the ledger's earlier five-column shape (no machine) still reads, every row on
 // machine ''.
 const COLUMNS = ['id', 'machine', 'chunk', 'opened', 'status', 'sha'];
-function parseLaps(text) {
-  const cells = String(text || '').split(/\r?\n/).filter((l) => /^\s*\|/.test(l))
-    .map((l) => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim()));
+const parseLaps = (text) => tableRows(text).map((r) => r.row);
+/** The table's rows, each beside its line as written: [{ row, line }]. */
+function tableRows(text) {
+  const lines = new Map();   // a row's cells -> its line
+  const cells = String(text || '').split(/\r?\n/).filter((l) => /^\s*\|/.test(l)).map((l) => {
+    const c = l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((x) => x.trim());
+    lines.set(c, l.trim());
+    return c;
+  });
   const head = cells.find((c) => (c[0] || '').toLowerCase() === 'id');
   if (!head) return [];
   const at = Object.fromEntries(COLUMNS.map((k) => [k, head.findIndex((h) => h.toLowerCase() === k)]));
@@ -58,7 +66,7 @@ function parseLaps(text) {
       // the sha column, or a sha written after the status word ("landed 1a2b3c4d5")
       const sha = SHA.test(cell(c, 'sha')) ? cell(c, 'sha') : (words.slice(1).find((w) => SHA.test(w)) || '');
       const machine = cell(c, 'machine');
-      return { id: c[0], machine: machine === '-' ? '' : machine, chunk: cell(c, 'chunk'), opened: cell(c, 'opened'), status, sha };
+      return { row: { id: c[0], machine: machine === '-' ? '' : machine, chunk: cell(c, 'chunk'), opened: cell(c, 'opened'), status, sha }, line: lines.get(c) };
     });
 }
 
@@ -160,6 +168,29 @@ function ledgerFaults(repoDir, machine) {
   return readRows(repoDir, machine).filter((r) => !STATUSES.includes(r.status)).map((r) => ({ id: r.id, machine: r.machine, word: r.status, row: r }));
 }
 
+// The words that asked for a second lap, anywhere in its row: PARALLEL: "<words>" (<YYYY-MM-DD>, <the path that records them>), in any quote pair
+// the packet gate reads (tier-gate.js QUOTE_PAIRS), and whatever follows the path inside the brackets.
+const WORDED = [['"', '"'], ['“', '”'], ["'", "'"], ['‘', '’'], ['«', '»']]
+  .map(([o, c]) => new RegExp(String.raw`PARALLEL(?:\*\*)?\s*:(?:\*\*)?\s*${o}(.+?)${c}\s*\(\s*\d{4}-\d{2}-\d{2}\b[^,()|]*,([^()|]*)`, 'gi'));
+const carriesWords = (line) => WORDED.some((re) => [...line.matchAll(re)].some((m) => /\p{L}/u.test(m[1]) && /[\\/]|\.md\b/i.test(m[2])));
+
+/** The rows a write of the ledger may not leave, from its text before and after, matched by id: [{ id, machine, kind, other, row }], row as
+ *  parseLaps gives it. 'second-open': the write opens the row while another row (other, its id) is open on its machine. openSet keeps only the
+ *  newest open row, so the first lap would be shut and its orders refused later, with nothing said here. 'parallel-unworded': the write makes the
+ *  row parallel and it does not carry the words. Only what the write opens is judged; what the ledger already held is not. The status WORD is
+ *  read alone: a landed sha is not on origin/main yet when its row closes, and closing one lap and opening the next is one edit. */
+function rowWriteFaults(beforeText, afterText) {
+  const key = (r) => r.id.toLowerCase();
+  const had = new Set(parseLaps(beforeText).map((r) => `${r.status} ${key(r)}`));
+  const after = tableRows(afterText), open = after.map((r) => r.row).filter((r) => r.status === 'open');
+  return after.filter(({ row }) => !had.has(`${row.status} ${key(row)}`)).map(({ row, line }) => {
+    const fault = (kind, other) => ({ id: row.id, machine: row.machine, kind, other, row });
+    if (row.status === 'parallel') return carriesWords(line) ? null : fault('parallel-unworded', null);
+    const beside = row.status === 'open' && open.find((r) => key(r) !== key(row) && onMachine(r, row.machine));
+    return beside ? fault('second-open', beside.id) : null;
+  }).filter(Boolean);
+}
+
 // A line that begins with LAP: (after an optional [seat:NAME] tag, a list bullet or bold), the id a letter run and digits (L306, D697b).
 // A `>`-quoted line is never read (F4, ruled 05:0x): an order that quotes a packet's head is not naming that packet's lap. Nor is a line in a
 // fenced block, or the fence itself (F11, ruled 05:5x): an example is shown, not said. The 15 lines count every line, fenced or not.
@@ -177,4 +208,4 @@ function lapLine(text) {
   return null;
 }
 
-module.exports = { openLap, openLaps, openSet, ledgerFaults, lapLine, parseLaps, LAP_PATH };
+module.exports = { openLap, openLaps, openSet, ledgerFaults, rowWriteFaults, lapLine, parseLaps, LAP_PATH };

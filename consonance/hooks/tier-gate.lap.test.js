@@ -32,7 +32,7 @@ const PROVE = 'TIER: prove it (gate) — seen at once: no; cheap to undo: yes';
 const LAP_NAME = 'packet_room_next_2026-12-06.md';
 const L306 = { id: 'L306', machine: 'L', chunk: 'the LAP gate', opened: '2026-12-06 04:2x L', status: 'open' };
 const L308_PARALLEL = { id: 'L308', machine: 'L', chunk: 'the 13 old branches', opened: '2026-12-06', status: 'parallel' };
-const lapPacket = (lapLine, extra = '', tierLine = PROVE) => `# Packet: the next chunk (L, 2026-12-06)\n\n${tierLine}\n${lapLine}\n${extra}\n\n## What to build\n- the next chunk\n`;
+const lapPacket = (lapLine, extra = '', tierLine = PROVE) => `# Packet: the next chunk (L, 2026-12-06)\n\n${tierLine}\n${lapLine}\n${extra}\n\n## What to build\n- the next chunk\nREAD FIRST: exo_memory/research/fixture.md\n`;   // AMENDED (the read-first rule): its line
 const lapDecide = (text, set, more = {}) => G.decideLap(text, { name: LAP_NAME, set, lapLine: LO.lapLine, ...more });
 
 /** A fixture room: a git repo with C's reader (or `reader`, the source of a stand-in), a LAP.md whose rows may name the room's own commit, and a
@@ -148,13 +148,94 @@ test('a reader whose openSet returns a row with no id refuses every lap, naming 
   assert.match(out.hookSpecificOutput.permissionDecisionReason, /a row with no id/);
 });
 
+// ── a write of the ledger itself ─────────────────────────────────────────────────────────────────────────────────────
+// The rows are judged by the room's reader (lap-open.js, rowWriteFaults; its own suite has the cases); here the hook is run over a fixture room.
+
+const L307 = (status, chunk = 'the defects') => `| L307 | L | ${chunk} | 2026-12-06 | ${status} | - |`;
+const SAID = 'the defects. PARALLEL: "run it beside" (2026-12-06, room/words.md:43)';
+const ledgerOf = (r) => path.join(r.loop, 'LAP.md');
+const ledgerWrite = (r, ...rows) => ({ tool_name: 'Write', tool_input: { file_path: ledgerOf(r), content: fs.readFileSync(ledgerOf(r), 'utf8') + rows.join('\n') + '\n' } });
+const rowRows = (r) => fs.readFileSync(path.join(r.data, 'tier-gate.jsonl'), 'utf8').trim().split('\n').map(JSON.parse).filter((x) => x.rule === 'lap-row');
+
+test('the hook refuses a Write of the ledger that opens a second lap on a machine, naming the row, the lap already open and both ways to pass; the first closed in the same write passes', () => {
+  const r = lapRoom(OPEN_306), out = runHook(ledgerWrite(r, L307('open')), r);
+  assert.ok(denied(out), JSON.stringify(out));
+  const why = out.hookSpecificOutput.permissionDecisionReason;
+  assert.match(why, /^lap ledger gate: LAP\.md is refused\. /);
+  assert.match(why, /L307 .*L306 is already open on L/);
+  assert.match(why, /landed <sha>/);
+  assert.match(why, /dropped/);
+  assert.ok(why.includes(G.PARALLEL_FORM), why);
+  const both = ledgerWrite(r, L307('open'));
+  both.tool_input.content = both.tool_input.content.replace('| open | - |', '| landed 1a2b3c4d5 | 1a2b3c4d5 |');
+  assert.strictEqual(runHook(both, r), null);
+  assert.deepStrictEqual(rowRows(r).map((x) => [x.file, x.decision]), [['LAP.md', 'deny'], ['LAP.md', 'allow']]);
+});
+
+test('the hook refuses a parallel row without the words, giving the form, and passes one with them beside the open lap', () => {
+  const r = lapRoom(OPEN_306), out = runHook(ledgerWrite(r, L307('parallel')), r);
+  assert.ok(denied(out), JSON.stringify(out));
+  assert.match(out.hookSpecificOutput.permissionDecisionReason, /L307 is parallel/);
+  assert.ok(out.hookSpecificOutput.permissionDecisionReason.includes(G.PARALLEL_FORM));
+  assert.strictEqual(runHook(ledgerWrite(r, L307('parallel', SAID)), r), null);
+});
+
+test('one refusal of a ledger write names every row at fault', () => {
+  const r = lapRoom(OPEN_306), out = runHook(ledgerWrite(r, L307('open'), L307('parallel').replace('L307', 'L308')), r);
+  assert.match(out.hookSpecificOutput.permissionDecisionReason, /L307[\s\S]*L308 is parallel/);
+});
+
+test('the hook judges an Edit and a MultiEdit of the ledger by the file they would leave, on a path with either slash', () => {
+  const r = lapRoom(() => [...OPEN_306(), L307('dropped')]);
+  const open = { old_string: L307('dropped'), new_string: L307('open') }, close = { old_string: '04:2x L | open |', new_string: '04:2x L | dropped |' };
+  for (const file of [ledgerOf(r).replace(/\//g, '\\'), ledgerOf(r).replace(/\\/g, '/')]) assert.ok(denied(runHook({ tool_name: 'Edit', tool_input: { file_path: process.platform === 'win32' ? file : ledgerOf(r), ...open } }, r)), file);
+  assert.ok(denied(runHook({ tool_name: 'MultiEdit', tool_input: { file_path: ledgerOf(r), edits: [open] } }, r)));
+  assert.strictEqual(runHook({ tool_name: 'MultiEdit', tool_input: { file_path: ledgerOf(r), edits: [open, close] } }, r), null, 'the first lap closed in the same write');
+  assert.strictEqual(runHook({ tool_name: 'Edit', tool_input: { file_path: ledgerOf(r), ...close } }, r), null, 'closing a row');
+});
+
+test('the hook leaves a file of the same name elsewhere alone, and lets through a ledger write it cannot read whole, with a row that says so', () => {
+  const r = lapRoom(OPEN_306), write = ledgerWrite(r, L307('open'));
+  assert.strictEqual(runHook({ ...write, tool_input: { ...write.tool_input, file_path: path.join(r.root, 'LAP.md') } }, r), null);
+  assert.strictEqual(runHook({ tool_name: 'Edit', tool_input: { file_path: ledgerOf(r), old_string: 'nowhere', new_string: 'x' } }, r), null);
+  assert.strictEqual(runHook({ tool_name: 'Write', tool_input: { file_path: ledgerOf(r), content: 42 } }, r), null);
+  assert.deepStrictEqual(rowRows(r).map((x) => x.decision), ['allow-unread', 'allow-unread']);
+});
+
+test('a room whose reader cannot be loaded, cannot judge a ledger write, or throws, lets the write through with one visible line and a row', () => {
+  for (const reader of [false, 'module.exports = { openSet: () => [] };\n', 'module.exports = { rowWriteFaults: () => { throw new Error("no"); } };\n', 'module.exports = { rowWriteFaults: () => null };\n']) {
+    const r = lapRoom(OPEN_306, { reader }), out = runHook(ledgerWrite(r, L307('open')), r);
+    assert.ok(out && !denied(out), String(reader));
+    assert.match(out.systemMessage, /^LAP ledger gate off: .*lap-open\.js/, String(reader));
+    assert.deepStrictEqual(rowRows(r).map((x) => x.decision), ['allow-error']);
+  }
+});
+
+test('the hook refuses a commit that carries a second open row, staged or named, against the ledger at HEAD; and passes one that does not carry it', () => {
+  const r = lapRoom(OPEN_306, { repo: true }), rel = 'exo_memory/loop/LAP.md', commit = (args) => runHook({ tool_name: 'Bash', cwd: r.root, tool_input: { command: `git commit -q -m x${args}` } }, r);
+  git(r.root, 'add', rel); git(r.root, 'commit', '-q', '-m', 'ledger');
+  fs.appendFileSync(ledgerOf(r), L307('open') + '\n');
+  const named = commit(` -- ${rel}`);
+  assert.ok(denied(named), 'named');
+  assert.match(named.hookSpecificOutput.permissionDecisionReason, /L306 is already open on L/);
+  git(r.root, 'add', rel);
+  assert.ok(denied(commit('')), 'staged');
+  fs.writeFileSync(path.join(r.root, 'b.txt'), 'b');
+  assert.strictEqual(commit(' -- b.txt'), null, 'staged, and the commit names only another file');
+  fs.writeFileSync(ledgerOf(r), fs.readFileSync(ledgerOf(r), 'utf8').replace('| open | - |', '| dropped | - |')); git(r.root, 'add', rel);
+  assert.strictEqual(commit(''), null, 'the first lap closed in the same commit');
+  fs.appendFileSync(ledgerOf(r), OPEN_306()[0].replace('L306', 'L305') + '\n'); git(r.root, 'add', rel); git(r.root, 'commit', '-q', '-m', 'two open, before the rule');
+  fs.appendFileSync(ledgerOf(r), L307('dropped').replace('L307', 'L308') + '\n'); git(r.root, 'add', rel);
+  assert.strictEqual(commit(''), null, 'what HEAD already held is not this commit\'s');
+});
+
 // ── one landing per lap ───────────────────────────────────────────────────────────────────────────────────────────────
 // The rule is tested on text with what it reads from the packet's tree handed in (the other landing packets beside it, the hand-back folder's
 // names), and through the hook as installed over a fixture room, for a Write, an Edit and a commit.
 
 const LAND = 'packet_l306_land_2026-12-22.md', LAND2 = 'packet_l306_land2_2026-12-22.md';
 const MIDLAP = 'MID-LAP LANDING: B needs the meter fix on main, because the reader node builds on it';
-const landing = (extra = '', lap = 'L306') => `# Packet ${lap}, landing (Harmonia): the lap's work\n\nLAP: ${lap} — the LAP gate\nTIER: prove it (push) — seen at once: no; cheap to undo: yes\nSPLIT: every pane has its piece; the lander lands once.\n${extra}\n\n## The landing\n- merge, check, push\n`;
+const landing = (extra = '', lap = 'L306') => `# Packet ${lap}, landing (Harmonia): the lap's work\n\nLAP: ${lap} — the LAP gate\nTIER: prove it (push) — seen at once: no; cheap to undo: yes\nSPLIT: every pane has its piece; the lander lands once.\nREAD FIRST: exo_memory/research/fixture.md\n${extra}\n\n## The landing\n- merge, check, push\n`;
 const landDecide = (name, text, more = {}) => G.decideLanding(text, { name, prior: null, lapLine: LO.lapLine, others: [], handbacks: [], ...more });
 const FIRST = { name: LAND, text: landing() };
 

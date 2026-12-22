@@ -308,7 +308,8 @@ his process list or his disk is ours to clean, and he should never be the one to
     - **The READ FIRST block is under the same rule.** The chair copies the map's READ FIRST list (the research the design stands on) into
       every pane packet and Harmonia's landing packet, item by item, not word for word: an item with a guess of ours in its lines is
       quoted without the guess, and its path goes below the `LEADS:` line. Harmonia's may name everything. Each hand-back names, by item number,
-      which it opened.
+      which it opened. The packet gate refuses a new packet whose READ FIRST list names no research, or that has no list. A lap
+      with none to name says so and what was searched: `READ FIRST: no research found — searched: <where, and for what>`.
     - `consonance/hooks/leads-lock.js` refuses a builder the leads file until its read is on disk. It locks leads files and nothing else: every
       other path is the packet writer's to check.
     Why: in the study closest to this room, a reviewer who had opened no evidence repeated its superior's false claim 88.5% of the

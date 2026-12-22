@@ -1,0 +1,9 @@
+l381_attic       allow                  | 
+l383             allow                  | 
+l393_land        allow                  | # Packet L393, Harmonia's landing
+l393_tools       allow                  | # Packet L393, node tools (C, root)
+l393_blockout2   allow                  | # Packet L393, node blockout2 (C, after seam), the fix pass for C's tools red
+l393_seam        allow                  | # Packet L393, node seam (C, root), the fix pass for C's tools red
+l393_drivetest   deny (title rule)      | # Packet L393, node drivetest (A, root), his 02:4x word: drive surfaces from the builder's
+l397_paneverb    allow                  | # Packet L397, paneverb (B, root): the librarian-to-pane verb, its address row, and the sw
+as check it with their own answers: 1 of 8 are refused by the title rule

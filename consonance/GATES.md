@@ -515,6 +515,12 @@ its 68 "no readable file" refusals were files that sat in a worktree and landed 
   with its path, and the attempt is posted to the board.
 - The same path holding different files in two worktrees is delivered with `NO digest at ring` and the worktrees named, because the text
   cannot say which was meant. A git that cannot answer is delivered marked, never refused.
+- **Two committed copies: the newer one is hashed.** When the path is committed at `origin/main` and at the checkout's `HEAD` and the
+  two files differ, the ring hashes the newer: the copy in whichever of the two contains the other (a checkout ahead of origin holds
+  the later file; one that has not pulled holds the earlier), and on lines that have split, the one committed later. The line says
+  which: `committed at HEAD, the newer of two copies (origin/main holds an older one)`. Until 2026-12-22 `origin/main` won outright,
+  so a checkout ahead of origin had its older pushed copy certified. When origin could not be fetched and the copy comes from
+  `origin/main`, the line says the ref is the cached one.
 
 **How to answer it:** write the file where the pointer says, or correct the pointer, then ring again.
 
@@ -535,6 +541,29 @@ than pasting it. Then hand on again.
 
 **To turn it off:** there is no setting; it is part of the app (`consonance/src-tauri/src/graph.rs`, `handback_bar`). The two
 numbers are `HANDBACK_BAR_BYTES` and `FIRST_BLOCK_LINES` there.
+
+## The hand-back's lines and its tree — at `hand_on`
+
+**What.** A graph's edge names the gates its hand-back must pass (`digest`, `map`, `lap`, `private`, `scope`, `tests`, `verdict`), and
+`hand_on` runs them on **the file that was handed on**: a worktree's file where the pane wrote it, never a file of the same name in
+the room's checkout. Three things it refuses, each with the line to fix:
+
+- **No `BRIEF:` line.** A green hand-back says whether the packet held against the files, on a line of its own: `BRIEF: held`, or
+  `BRIEF: wrong: <what the packet said, and the path that shows it>`. Missing, or in neither form, it comes back to the pane as a
+  form fix, like a missing `VERDICT:` line: nothing is recorded, and the pane adds the line and hands on again (two returns, then
+  the red route). A `VERDICT: HOLD` or `RED` takes the red route whatever the brief line says.
+- **A file never added to git.** `map`, `scope` and `tests` are red when the checkout holds a file that is untracked and not
+  ignored, and name it (`… holds 2 file(s) never added to git, so the commit handed on does not carry them: …`). These gates read
+  the committed diff and run the tests in the tree, so a forgotten `git add` used to pass all three. A file git ignores does not count.
+- **A file handed on that cannot be read** is red on every gate; a copy in the room is not read instead.
+
+A quoted line of code such as `Verdict::Hold => …` is not read as a verdict line.
+
+**How to answer it:** add the line the refusal gives and `hand_on` again. Before any hand-on, add and commit every file you made
+(or remove it), and hand on the absolute path where the hand-back was written.
+
+**To turn it off:** there is no setting; it is part of the app (`consonance/src-tauri/src/graph_gates.rs`). A graph's author
+chooses which gates an edge lists.
 
 ## The graph-write hook — a pane writing a registered graph
 
@@ -583,7 +612,10 @@ written or edited (Write, Edit, MultiEdit) and when a `git commit` carries it, a
 - a lower tier touches a prove-it area (export, core, a saved-track format, install, push, release, credentials, a hook or gate),
   unless a section headed "Amended" says why with a `TOUCHES:` line;
 - it names no lap that is open (`LAP:`), or carries no `SPLIT:` line;
-- **its "prove it" does not name what it touches**, or **it orders a second landing for its lap**. These two are below.
+- **its "prove it" does not name what it touches**, or **it orders a second landing for its lap**;
+- **its READ FIRST list names no research**. These three are below.
+
+The same hook reads a write of the lap ledger, `exo_memory/loop/LAP.md`: see "The ledger's own write", below.
 
 **Prove it names what it touches.** The line is
 
@@ -596,6 +628,11 @@ gate. Without a name from the list the packet is refused, whatever its two answe
 are deletes of data. Why: "do simple things simply" had been written down five times and had not held, because a "no" in either
 answer let any packet through as *prove it*.
 
+- **A title that names one has named it.** *Check it* with a "no" is refused when the packet's title (its first `# ` heading) says
+  geometry, stored data, a delete or concurrency: under-tiering has no path to read for those four, so the title's own word is
+  what the gate has. The refusal gives the line that passes, `TIER: prove it (<that name>) — …`, and so does the refusal of an
+  unnamed *prove it* with such a title. It reads the title only: of the eight real packets that would have passed as *check it* on
+  the earlier advice, it stops one; the others name what they touch in the body, or nowhere.
 - **After a miss** a section headed "Amended" may raise a packet that exists to *prove it* without a name, if it says what went
   wrong. A name the raise does give is held to the list. A new packet has had no miss: written already "Amended", its raise
   names what it touches like any other.
@@ -623,6 +660,31 @@ who needs the landing before the lap's end:
 - The packet written as a pass opens passes: nothing has handed on under that registration yet. So does one written when the
   pass is over. Only a Write of a new file is judged against the pass; an edit, and a first commit, are not.
 
+**READ FIRST names research.** A new packet carries a READ FIRST list: a heading `## READ FIRST …` (the list runs to the next
+heading of its level; a sub-heading stays inside it), or a line `READ FIRST: …` (to the next blank line). The list names the
+research the work rests on: a file under `research/` other than its index, a web address, or an arXiv id. A lap with none says
+so, and what was searched, on one line of the list:
+
+    READ FIRST: no research found — searched: <where, and for what>
+
+A packet with no list, or a list of words, maps and hand-backs only, is refused. Why: research read only by the seat that planned
+a lap never reached the seats that built it. On disk, 16 packets carried a list that named none, and none of the 16 names a
+research file anywhere else in its text. The gate cannot tell whether the research named is the right one, or whether the search
+was made.
+
+**The ledger's own write.** One lap is open at a time on a machine, and a second is `parallel`, written with his words. A Write
+or Edit of `exo_memory/loop/LAP.md`, and a commit that carries it, is refused when it **opens a row while another row on that
+machine is `open`**, or **makes a row `parallel` without the words in the row**:
+
+    PARALLEL: "<his words>" (<YYYY-MM-DD>, <the path that records them>)
+
+Only what the write itself opens is judged, by the file before and after: closing a row, editing an old one, and a ledger that
+already held two open rows are never refused. The status word alone is read, so closing one lap as `landed <sha>` and opening
+the next is one edit, whether or not that sha is on origin yet. Why: the reader keeps only the newest open row, so a second
+`open` row shut the first lap without a word, and its orders were refused later by gates that could not say why. Replayed over
+the ledger's 105 commits it refuses 13: nine second opens (eight on one machine in two days, unseen), one `parallel` with no
+words quoted, and three `parallel` rows that quote his words without the date and path.
+
 **What it cannot know, and allows.** A landing ordered by a message, by a section inside a lap packet, or by a landed packet used
 again, writes no landing packet and is not seen. A pass on the other machine is not in this machine's ledger. A second pass
 opened under a new lap id is a new lap to it.
@@ -636,16 +698,19 @@ its end: … MID-LAP LANDING: <who> needs <what> on main, because <why>`.
 prove-it area is told to name it, not to write *check it*; one that carries a harness, a full suite or a third test file is told
 what *check it* drops.
 
-**Older packets.** Each rule holds from the day it landed (the two above from 2026-12-22), by the date in the packet's file name.
+**Older packets.** Each rule holds from the day it landed (prove-it names, one landing and READ FIRST from 2026-12-22), by the date
+in the packet's file name. A packet whose text before the write had no list that passes is not judged for READ FIRST.
 A date exempts only a packet that exists: a new one is judged whatever date its name carries. At a commit, a packet not yet at
 HEAD may be an older one reaching its first commit, so there the date decides alone.
 
 **What it does not see.** The hook judges a Write, an Edit, and a commit whose packets are already staged or named on the command
 line. A packet copied into place by a shell command, or added and committed in one command (`git add … && git commit`), reaches
-the repository unread. A script that writes packets should hand each to the hook.
+the repository unread. A script that writes packets should hand each to the hook. The same holds for the ledger, and
+`git commit -a` does not show the hook an unstaged ledger.
 
 **Fails open** on its own error. When it cannot load the room's `lap-open.js`, the lap rule and the one-landing rule are both off,
-and it prints one visible line, which names the lap gate. Every decision is a row in `<data>/tier-gate.jsonl`.
+and it prints one visible line, which names the lap gate; the ledger's write is unjudged the same way, with
+`LAP ledger gate off: …`. Every decision is a row in `<data>/tier-gate.jsonl`.
 
 **To turn it off:** remove the `tier-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 

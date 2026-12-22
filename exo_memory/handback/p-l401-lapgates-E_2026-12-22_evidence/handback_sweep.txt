@@ -1,0 +1,3 @@
+hand-backs 3041; with a BRIEF: machine line 2; of those in a passing form 2; in neither form 0
+lines the gate no longer reads as a verdict line: 1
+  p-d758-read-B_2026-12-21.md:41: - `Verdict::Migrate { why:` built: 0.

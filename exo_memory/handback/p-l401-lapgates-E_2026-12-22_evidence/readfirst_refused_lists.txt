@@ -1,0 +1,17 @@
+packets 360; refused as existing 0; refused as new 301; of those, with a READ FIRST list 16
+  packet_d757_dev_O_2026-12-21.md | research files named anywhere in the packet: none
+  packet_d757_land4_2026-12-21.md | research files named anywhere in the packet: none
+  packet_d757_prose_P_2026-12-21.md | research files named anywhere in the packet: none
+  packet_d757_read4_B_2026-12-21.md | research files named anywhere in the packet: none
+  packet_d757_rust_A_2026-12-21.md | research files named anywhere in the packet: none
+  packet_d757_stamp_C_2026-12-21.md | research files named anywhere in the packet: none
+  packet_d758_fix_A_2026-12-21.md | research files named anywhere in the packet: none
+  packet_d758_land2_2026-12-21.md | research files named anywhere in the packet: none
+  packet_d758_read2_B_2026-12-21.md | research files named anywhere in the packet: none
+  packet_l393_relabel_2026-12-21.md | research files named anywhere in the packet: none
+  packet_l398_deletegate_2026-12-22.md | research files named anywhere in the packet: none
+  packet_l398_jssuite_2026-12-22.md | research files named anywhere in the packet: none
+  packet_l398_leftovers_2026-12-22.md | research files named anywhere in the packet: none
+  packet_l398_refusals_2026-12-22.md | research files named anywhere in the packet: none
+  packet_l398_rules_2026-12-22.md | research files named anywhere in the packet: none
+  packet_l398_rustsuite_2026-12-22.md | research files named anywhere in the packet: none

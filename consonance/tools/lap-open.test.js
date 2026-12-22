@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { mkdtemp } = require('./scratch.js');
-const { openLap, openSet, lapLine, parseLaps, ledgerFaults } = require('./lap-open.js');
+const { openLap, openSet, lapLine, parseLaps, ledgerFaults, rowWriteFaults } = require('./lap-open.js');
 const hc = require('./handoff-check.js');
 
 function sh(cwd, args) {
@@ -316,6 +316,80 @@ test('GUARD: the room\'s own landed rows still read against the room\'s origin/m
   graph(lh.work, 'D724', [t180.work]);
   graph(lh.work, 'L307', [t180.work]);
   assert.deepStrictEqual(openSet(lh.work).map((l) => l.id), ['L307']);
+});
+
+// ── a write of the ledger, judged by the text before it and the text after ────────────────────────────────────────────
+const HEAD = '# LAP\n\n| id | machine | chunk | opened | status | sha |\n|---|---|---|---|---|---|\n';
+const table = (...rows) => HEAD + rows.map((r) => `| ${r.join(' | ')} |\n`).join('');
+const lap = (id, machine, status, chunk = 'a chunk') => [id, machine, chunk, '2026-12-22 03:3x', status, '-'];
+const WORDS = 'beside it. PARALLEL: "run it beside" (2026-12-22, room/words.md:43), the answer';
+const faults = (before, after) => rowWriteFaults(before, after).map((f) => [f.id, f.kind, f.other]);
+const L1 = lap('L1', 'L', 'open');
+
+test('a write that adds an open row while another lap is open on its machine is a fault, naming the lap already open; the row is given back', () => {
+  const after = table(L1, lap('L2', 'L', 'open'));
+  assert.deepStrictEqual(faults(table(L1), after), [['L2', 'second-open', 'L1']]);
+  const [f] = rowWriteFaults(table(L1), after);
+  assert.strictEqual(f.machine, 'L');
+  assert.deepStrictEqual(f.row, parseLaps(after)[1]);
+  assert.deepStrictEqual(faults(table(L1), table(lap('L2', 'L', 'open'), L1)), [['L2', 'second-open', 'L1']], 'written above it');
+});
+
+test('a row turned to open while another lap is open on its machine is a fault, from any status', () => {
+  for (const was of ['landed 1a2b3c4d5', 'dropped (no)', 'parallel', 'opne']) assert.deepStrictEqual(faults(table(L1, lap('L2', 'L', was)), table(L1, lap('L2', 'L', 'open'))), [['L2', 'second-open', 'L1']], was);
+});
+
+test('the machine is compared without case, and a row that names no machine is on every machine', () => {
+  assert.deepStrictEqual(faults(table(L1), table(L1, lap('L2', 'l', 'open'))), [['L2', 'second-open', 'L1']]);
+  for (const none of ['', '-']) {
+    assert.deepStrictEqual(faults(table(L1), table(L1, lap('L2', none, 'open'))), [['L2', 'second-open', 'L1']], `the new row names "${none}"`);
+    assert.deepStrictEqual(faults(table(lap('L1', none, 'open')), table(lap('L1', none, 'open'), lap('L2', 'L', 'open'))), [['L2', 'second-open', 'L1']], `the open row names "${none}"`);
+  }
+  assert.deepStrictEqual(faults(table(L1), table(L1, lap('D1', 'D', 'open'))), [], 'one lap open on each machine');
+});
+
+test('a first open row, or one opened as the other closes in the same write, is no fault, though the landed sha is not yet on origin', () => {
+  assert.deepStrictEqual(faults('', table(L1)), []);
+  assert.deepStrictEqual(faults(table(lap('L1', 'L', 'dropped')), table(lap('L1', 'L', 'dropped'), lap('L2', 'L', 'open'))), []);
+  assert.deepStrictEqual(faults(table(L1), table(lap('L1', 'L', 'landed 1a2b3c4d5'), lap('L2', 'L', 'open'))), []);
+});
+
+test('two rows opened on one machine in one write are each a fault', () => {
+  assert.deepStrictEqual(faults('', table(L1, lap('L2', 'L', 'open'))), [['L1', 'second-open', 'L2'], ['L2', 'second-open', 'L1']]);
+});
+
+test('a parallel row without the words, the date and the path is a fault; with them it is not, in any quote pair, whatever follows the path', () => {
+  const add = (chunk) => faults(table(L1), table(L1, lap('L2', 'L', 'parallel', chunk)));
+  for (const bad of ['a chunk', 'PARALLEL: keep both (2026-12-22, a/b.md)', 'PARALLEL: "Yes" 02:24', 'PARALLEL: "Yes" (02:24, a/b.md)', 'PARALLEL: "Yes" (2026-12-22, his words)', 'PARALLEL: "Yes" (2026-12-22)', 'PARALLEL: "..." (2026-12-22, a/b.md)',
+    'PARALLEL: "<his words>" (<YYYY-MM-DD>, <the path that records them>)', '"Yes" (2026-12-22, a/b.md)']) {
+    assert.deepStrictEqual(add(bad), [['L2', 'parallel-unworded', null]], bad);
+  }
+  for (const ok of [WORDS, 'PARALLEL: “Yes” (2026-12-22, a/b)', "PARALLEL: 'it doesn't touch it' (2026-12-22, a\\b)", 'PARALLEL: ‘Yes’ (2026-12-22, words.md)', 'PARALLEL: «Yes» (2026-12-22, a/b.md)', '**PARALLEL:** "Yes" (2026-12-22, a/b.md:43, the answer)',
+    'PARALLEL: "one (two) three" (2026-12-22, a/b.md)']) {
+    assert.deepStrictEqual(add(ok), [], ok);
+  }
+  assert.deepStrictEqual(faults(table(L1), table(L1, lap('L2', 'L', 'parallel (PARALLEL: "Yes" (2026-12-22, a/b.md))'))), [], 'the words in the status cell');
+  assert.deepStrictEqual(faults('', table(lap('L2', 'L', 'parallel'))), [['L2', 'parallel-unworded', null]], 'also when no lap is open beside it');
+});
+
+test('a row turned to parallel without the words is a fault, and one that has them is not', () => {
+  assert.deepStrictEqual(faults(table(L1, lap('L2', 'L', 'open')), table(L1, lap('L2', 'L', 'parallel'))), [['L2', 'parallel-unworded', null]]);
+  assert.deepStrictEqual(faults(table(L1, lap('L2', 'L', 'open')), table(L1, lap('L2', 'L', 'parallel', WORDS))), []);
+});
+
+test('an edit is judged only by what it opens: closing, rewording or re-ordering old rows, and adding closed ones, is no fault in a ledger that already had two open and an unworded parallel', () => {
+  const old = [L1, lap('L2', 'L', 'open'), lap('L3', 'L', 'parallel'), lap('L4', 'L', 'landed 1a2b3c4d5')], before = table(...old);
+  assert.deepStrictEqual(faults(before, before), []);
+  assert.deepStrictEqual(faults(before, table(old[0], lap('L2', 'L', 'landed 1a2b3c4d5'), old[2], old[3])), [], 'closing');
+  assert.deepStrictEqual(faults(before, table(old[3], old[2], lap('l2', 'L', 'open', 'reworded'), old[0])), [], 'reworded, re-ordered, the id in lower case');
+  assert.deepStrictEqual(faults(before, table(...old, lap('L5', 'L', 'landed 1a2b3c4d5'), lap('L6', 'L', 'dropped'))), [], 'closed rows added');
+  assert.deepStrictEqual(faults(before, table(old[0])), [], 'rows taken out');
+});
+
+test('a write is read with CRLF line ends, and one that leaves no table is no fault', () => {
+  assert.deepStrictEqual(faults(table(L1).replace(/\n/g, '\r\n'), table(L1, lap('L2', 'L', 'open')).replace(/\n/g, '\r\n')), [['L2', 'second-open', 'L1']]);
+  for (const text of ['', '# LAP\n', undefined, null]) assert.deepStrictEqual(faults(table(L1), text), []);
+  assert.deepStrictEqual(faults('', '> | id | machine | chunk | opened | status | sha |\n> | L1 | L | x | y | open | - |\n'), [], 'a quoted table is not the ledger');
 });
 
 test('another repository\'s rows start as many git processes for four rows as for one; a row on the room\'s origin, or a graph based in the room alone, asks nothing more', () => {

@@ -15,6 +15,7 @@
 // - PROVE IT NAMES WHAT IT TOUCHES (packets from NAMED_SINCE): the name in brackets is from CATEGORIES, whatever the two answers say. Without
 //   one the packet is refused and told the line that would pass: check it, or the name. A packet that cannot name one is check it, so check it
 //   may carry a "no"; just do it may not. Removing code is not on the list.
+// - A TITLE THAT NAMES geometry, stored data, deletes or concurrency has named what it touches: with a "no", check it is refused (TITLE_NAMES).
 // - Packets that exist under an earlier date keep the rule they were written under: a "no" in either answer is prove it, a lower tier with a
 //   "no" is refused, and prove it with two "yes" answers stands only by its category (ruled 11:0x).
 // - Escalate on failure, never by default. A section headed "Amended" may carry a new TIER line, with a sentence saying what went wrong, and
@@ -32,6 +33,9 @@
 // THE LAP RULE (L306, 2026-12-06): the same packets also name their lap, and one whose lap is not in the open set is refused; see decideLap.
 // THE SPLIT RULE (D729, 2026-12-16): and they carry a SPLIT line (each idle pane's piece, or why none); see decideSplit.
 // THE ONE-LANDING RULE: a landing packet for a lap that has already had a landing carries a MID-LAP LANDING line; see decideLanding.
+// THE READ FIRST RULE: its READ FIRST list names research, or says none was found and what was searched; see decideReadFirst.
+// THE LEDGER'S OWN WRITE: LAP.md is judged too, when it is written or committed: no second open row on a machine, no parallel row without the
+// words that asked for it; see ledgerRefusal.
 // A DATE EXEMPTS ONLY A PACKET THAT EXISTS: a new one is judged whatever date its name carries. At a commit, a packet not at HEAD may be an
 // older one reaching its first commit, so there the date decides alone.
 // A commit is judged in the dir it runs in: a `cd`, or PowerShell's Set-Location/Push-Location and their aliases, earlier in the command moves it.
@@ -104,6 +108,10 @@ const AREAS = [
   ['credentials', /(?:^|[\s(`'"\\/])\.env\b|\bcredentials?\.json\b|\.pem\b|\bid_rsa\b/i, /\bcredentials?\b|\bsecrets?\b|\bpasswords?\b|\bapi[- ]keys?\b/i, /credential/i],
   ['a hook or gate', /\bconsonance[\\/]hooks[\\/][\w.-]+\.js\b|\bdev[\\/]shell[\\/]hooks[\\/]|\b[\w-]+-gate\.js\b/i, /\bhooks?\b|\bgates?\b/i, /hook|gate/i],
 ];
+// The names on CATEGORIES that have no AREAS row. A title that says one is a packet that can name what it touches, so with a "no" in its answers
+// check it is refused. The title only: a body says "delete" of any line it takes out.
+const TITLE_NAMES = [['geometry', /\bgeometr(?:y|ies|ic|ical)\b/i], ['stored data', /\bstored[- ]data\b/i], ['deletes', /\bdelet(?:e|es|ed|ing|ion|ions)\b/i], ['concurrency', /\bconcurren(?:cy|t|tly)\b/i]];
+const titleNames = (title) => (title ? TITLE_NAMES.filter(([, re]) => re.test(unquoted(title))).map(([name]) => name).join(', ') : '');
 // The only override: a line in an Amended section saying why the touched part is visible and cheap to undo.
 const TOUCHES_FORM = 'TOUCHES: <area> — seen at once: <why it is visible>; cheap to undo: <why it is cheap to undo>';
 const TOUCHES_RE = /^\s*(?:[-*>]\s*)?(?:\*\*)?TOUCHES(?:\*\*)?\s*:\s*(.+?)\s*[—–-]+\s*seen at once:\s*(.+?)\s*;\s*cheap to undo:\s*(.+?)\s*$/i;
@@ -212,13 +220,16 @@ function decide(text, { name, prior } = {}) {
   const anyNo = (t) => t.seen === 'no' || t.cheap === 'no';
   const body = logical(lines.filter((l) => !TIER_START.test(l) && !/^\s*(?:[-*>]\s*)?(?:\*\*)?TOUCHES(?:\*\*)?\s*:/i.test(l)));
   const titleLine = lines.slice(0, TOP_LINES).find((l) => /^\s*#\s/.test(l)) || null;
+  const titled = titleNames(titleLine);
+  const proveTitled = (t) => `TIER: prove it (${titled}) — seen at once: ${t.seen}; cheap to undo: ${t.cheap}`;
   if (byName) {
     if (t0.tier === 'prove it' && !namesCategory(t0.category)) {
       const said = t0.category ? `It says prove it (${t0.category}), and "${t0.category}" is not on the list of what prove it is for` : 'It says prove it, and names nothing it touches from the list of what prove it is for';
       // the advice is the line that would pass: check it is refused for a prove-it area, and may carry no harness
       const touched = areasTouched(titleLine, body), heavy = firstHit(body, HARNESS), run = testFilesIn(body);
       const nameIt = `name what it touches:\n  ${NAMED_FORM}`, asCheck = `write it as check it:\n  TIER: check it — seen at once: ${t0.seen}; cheap to undo: ${t0.cheap}`;
-      const advice = touched.length ? `It touches a prove-it area (${touched.map((h) => h.area).join(', ')}), which check it may not, so ${nameIt}`
+      const advice = titled ? `Its title names ${titled}, so write it as:\n  ${proveTitled(t0)}`
+        : touched.length ? `It touches a prove-it area (${touched.map((h) => h.area).join(', ')}), which check it may not, so ${nameIt}`
         : (t0.category ? `Either ${nameIt}\nor, if it touches none of them, ${asCheck}` : `Either ${asCheck}\nor, if it does touch one of those, ${nameIt}`)
           + (heavy ? `\nAs check it, it drops ${heavy.what} (check it runs the touched files' own tests, one or two):\n  ${heavy.line}` : '')
           + (run.length > 2 ? `\nAs check it, it names one or two test files, not ${run.length} (${run.join(', ')}).` : '');
@@ -266,6 +277,11 @@ function decide(text, { name, prior } = {}) {
       const named = open.map((h) => h.area).join(', ');
       return refuse(`It is ${tierNow.tier}, and it touches a prove-it area: ${named}.\n${open.map((h) => `  ${h.area}: ${h.line}`).join('\n')}\nRaise it to prove it, naming what it touches (one of: ${CATEGORIES.join(', ')}):\n  ${NAMED_FORM}\nor, if the touched part is genuinely visible and cheap to undo, say why in a section headed "Amended":\n  ${TOUCHES_FORM.replace('<area>', open[0].area)}`);
     }
+  }
+
+  // the names with no area to under-tier: the title's own word, beside a "no", is what prove it is for
+  if (byName && tierNow.tier === 'check it' && anyNo(tierNow) && titled) {
+    return refuse(`It is check it with a "no" in its answers, and its title names ${titled}, which prove it is for:\n  ${titleLine.trim()}\n  ${tierNow.line}\nWrite it as:\n  ${proveTitled(tierNow)}`);
   }
 
   // Amended 11:4x: the review net. A release packet names its review of the just-do-it and check-it diffs since the last review.
@@ -541,9 +557,87 @@ function passState(id) {
   } catch (_) { return null; }
 }
 
+// ── THE READ FIRST RULE ────────────────────────────────────────────────────────────────────────────────────────────────
+// WHY. A builder that is not handed what is already known works it out again, or builds against it. The research a packet rests on is named in
+// its READ FIRST list, by whoever writes the packet, before a pane gets it.
+// THE RULE (decideReadFirst). The packet has a READ FIRST list: a heading (its block runs to the next heading of its own level or above, so a
+// sub-heading stays inside it), else a line "READ FIRST: …" (its block runs to a blank line or a heading; a bare "READ FIRST:" starts at its
+// first line that says anything). The block names research: a file in research/ that is not its index, a web address, or an arXiv id.
+// Or one line of it says none was found and what was searched. Fenced and ">"-quoted lines are shown, not said, as in the other rules.
+// NOT RE-JUDGED: a packet that exists under an earlier date, and one whose text before this write the rule would itself have refused.
+// WHAT IT CANNOT KNOW, AND ALLOWS. Whether the research named is the right research, or exists; whether the search was made.
+const READ_SINCE = '2026-12-22';
+const NONE_FORM = 'READ FIRST: no research found — searched: <where, and for what>';
+const READ_HEAD = /^\s*#{1,6}\s*READ FIRST\b/;
+// "READ FIRST, every seat: …" is a list too; "READ FIRST opened: …" is what a hand-back answers
+const READ_LINE = /^\s*(?:[-*]\s*)?(?:\*\*)?READ FIRST\b(?!\s+opened)[^:]{0,60}:/;
+const RESEARCH_FILE = /(?:^|[\s`"'“‘(\[/\\])research[/\\]([^\s`"'“”‘’()\[\]<>|]+?\.md)\b/gi;
+// the folder, then its files by their bare names: "in exo_memory/research/: a.md, b.md"
+const RESEARCH_FOLDER = /(?:^|[\s`"'“‘(\[/\\])research[/\\][`"'”’]?\s*:(.*)$/i;
+const PAPER = /\bhttps?:\/\/\w|\barXiv(?::\s*|\s+)\d+\.\d+/i;
+const NONE_FOUND = /\bno\s+research\b|\bnone\s+in\b[^.;]{0,60}\bresearch\b|\bno\b[^.;]{0,80}\bresearch\b[^.;]{0,80}\bfound\b|\b(?:nothing|none)\s+(?:was\s+|were\s+)?found\b|\bfound\s+(?:nothing|none)\b/i;
+const SEARCHED = /\b(?:searched|looked\s+(?:in|at|for|through)|grepped)\b[\s:]*(.*)$/i;
+/** The lines of the packet's READ FIRST list, wrapped lines joined, or null when it has none. */
+function readFirstBlock(text) {
+  const said = [];
+  let fence = null;
+  for (const l of String(text).split(/\r?\n/)) {
+    const f = FENCE.exec(l);
+    if (f && !fence) { fence = f[1]; continue; }
+    if (f && f[1][0] === fence[0] && f[1].length >= fence.length) { fence = null; continue; }
+    if (!fence && !/^\s*>/.test(l)) said.push(l);
+  }
+  const head = said.findIndex((l) => READ_HEAD.test(l)), at = head >= 0 ? head : said.findIndex((l) => READ_LINE.test(l));
+  if (at < 0) return null;
+  const level = head >= 0 ? /#+/.exec(said[at])[0].length : 7, bare = head < 0 && !said[at].replace(READ_LINE, '').trim();
+  let end = said.length, begun = !bare;
+  for (let i = at + 1; i < said.length; i++) {
+    const h = /^\s*(#{1,6})\s/.exec(said[i]);
+    if (h ? h[1].length <= level : head < 0 && !said[i].trim() && begun) { end = i; break; }
+    if (said[i].trim()) begun = true;
+  }
+  return logical(said.slice(at, end));
+}
+const isResearch = (p) => { const file = path.basename(p.replace(/\\/g, '/')); return /\w[^.]*\.md$/.test(file) && !/^index\.md$/i.test(file); };
+const namesResearch = (block) => block.some((l) => PAPER.test(l) || [...l.matchAll(RESEARCH_FILE)].some((m) => isResearch(m[1]))
+  || ((RESEARCH_FOLDER.exec(l) || ['', ''])[1].match(/(?<![\w./\\-])[\w.-]+\.md\b/g) || []).some(isResearch));
+const saysNoneFound = (block) => block.some((l) => {
+  const m = NONE_FOUND.test(l) && SEARCHED.exec(l), where = m ? m[1].replace(/<[^>]*>/g, ' ').trim() : '';
+  return (where.match(/\w/g) || []).length >= 3 && !SPLIT_EMPTY.test(where);
+});
+/** The READ FIRST rule. text: the packet as it would be; name: its file name; prior: its text before this write (null for a new packet, left out
+ * when not said: the date then decides alone). Pure. */
+function decideReadFirst(text, { name, prior } = {}) {
+  const passes = (t) => { const block = readFirstBlock(t); return !!block && (namesResearch(block) || saysNoneFound(block)); };
+  const d = dateOf(name);
+  if (d && d < READ_SINCE && prior !== null) return { decision: 'allow', why: 'dated before the rule' };
+  if (passes(text)) return { decision: 'allow' };
+  if (prior != null && !passes(prior)) return { decision: 'allow', why: 'written before the rule' };
+  const block = readFirstBlock(text);
+  const what = block ? `Its READ FIRST list names no research:\n  ${block[0].trim().slice(0, 200)}` : 'It has no READ FIRST list, so it names no research.';
+  return { decision: 'deny', reason: `read-first gate: ${name || 'this packet'} is refused. ${what}\nName in that list, outside any fenced block, the research the work rests on (exo_memory/research/<file>.md, a web address or an arXiv id), or say that none was found and what was searched:\n  ${NONE_FORM}\nWhy: consonance/GATES.md, "The packet gate".` };
+}
+
+// ── THE LEDGER'S OWN WRITE ─────────────────────────────────────────────────────────────────────────────────────────────
+// WHY. One lap is open at a time on a machine, and the open set keeps only the newest open row, so a second open row shut the first lap: its
+// orders were refused later, by gates that could not say why. The row is refused where it is written instead.
+// THE RULE is the room reader's (lap-open.js, rowWriteFaults): a write may not open a row while another is open on its machine, nor make a row
+// parallel without the words that asked for it. Judged on a Write, an Edit and a MultiEdit of the ledger, by the file before and after, and on a
+// commit that carries it, by HEAD and what the commit would leave.
+/** The refusal of a ledger write, from rowWriteFaults's answer (not empty): each row, what stands in its way, and what would pass. Pure. */
+function ledgerRefusal(faults) {
+  const second = faults.filter((f) => f.kind === 'second-open'), bare = faults.filter((f) => f.kind !== 'second-open');
+  const says = [...second.map((f) => `It opens ${f.id} while ${f.other} is already open${f.machine ? ` on ${f.machine}` : ''}.`), ...bare.map((f) => `${f.id} is parallel, and its row does not carry the words that asked for it.`)];
+  const worded = `in the row:\n  ${PARALLEL_FORM}`;
+  const ways = [...(second.length ? [`Close the open row first, in this write or before it (landed <sha>, or dropped); or, for a lap he asked to run beside it, give the new row the status parallel, with his words ${worded}`] : []), ...(bare.length && !second.length ? [`Write his words ${worded}`] : [])];
+  return `lap ledger gate: LAP.md is refused. ${says.join(' ')} One lap is open at a time on a machine.\n${ways.join('\n')}\nWhy: consonance/GATES.md, "The packet gate".`;
+}
+
 // ── the hook ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const isPacket = (p) => { const n = String(p || '').replace(/\\/g, '/'); return /(?:^|\/)exo_memory\/loop\/packet_[^/]*\.md$/i.test(n); };
+
+const isLedger = (p) => /(?:^|\/)exo_memory\/loop\/LAP\.md$/i.test(String(p || '').replace(/\\/g, '/'));
 
 function dataDir() {
   const env = (process.env.CONSONANCE_DATA || '').trim();
@@ -571,7 +665,7 @@ function applyEdits(file, edits) {
 
 const gitOut = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8', timeout: 5000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 16 * 1024 * 1024 });
 
-/** For a command that commits: [{ name, text }] for each packet it would carry. [] when none; throws on what it cannot read (the caller fails open). */
+/** For a command that commits: [{ name, text }] for each packet it would carry, and the lap ledger. [] when none; throws on what it cannot read (the caller fails open). */
 function packetsInCommit(command, cwd) {
   const out = [];
   for (const seg of command.split(/&&|\|\||;|\r?\n/)) {
@@ -584,8 +678,11 @@ function packetsInCommit(command, cwd) {
     const c = /-C\s+(?:"([^"]+)"|'([^']+)'|(\S+))/.exec(m[1]);
     if (c) dir = path.resolve(cwd, (c[1] || c[2] || c[3]).replace(/^\/([a-z])\//i, '$1:/'));
     const top = gitOut(dir, ['rev-parse', '--show-toplevel']).trim();
-    const staged = gitOut(top, ['diff', '--cached', '--name-only', '-z']).split('\0').filter(isPacket);
-    const named = (m[2].match(/(?:"[^"]+"|'[^']+'|\S+)/g) || []).map((w) => w.replace(/^["']|["']$/g, '')).filter(isPacket)
+    const judged = (p) => isPacket(p) || isLedger(p);
+    // a commit that names its files after "--" leaves what else is staged behind: a staged ledger is not in it
+    const naming = /\s--\s/.test(m[2].replace(/"[^"]*"|'[^']*'/g, 'q'));
+    const staged = gitOut(top, ['diff', '--cached', '--name-only', '-z']).split('\0').filter((p) => judged(p) && !(naming && isLedger(p)));
+    const named = (m[2].match(/(?:"[^"]+"|'[^']+'|\S+)/g) || []).map((w) => w.replace(/^["']|["']$/g, '')).filter(judged)
       .map((p) => path.relative(top, path.resolve(dir, p)).replace(/\\/g, '/'))
       .filter((p) => gitOut(top, ['status', '--porcelain', '--', p]).trim() !== '');
     const atHead = (p) => { try { return gitOut(top, ['show', `HEAD:${p}`]); } catch (_) { return null; } };   // the lap rule's prior (L306)
@@ -652,6 +749,19 @@ function lapState() {
   return LAP_STATE;
 }
 
+/** The ledger write's faults, asked of the room's reader: { faults } or { error, off } (the caller fails open and prints off). */
+function ledgerFaultsOf(before, after) {
+  const room = repoRoot(), at = room ? path.join(room, 'consonance', 'tools', 'lap-open.js') : 'no room: set FERRY_REPO, or room_path in ~/.consonance.json';
+  try {
+    if (!room) throw new Error(at);
+    const faults = require(at).rowWriteFaults(before, after);
+    if (!Array.isArray(faults)) throw new Error('rowWriteFaults returned no list');
+    return { faults };
+  } catch (e) {
+    return { error: String(e && e.message || e).slice(0, 160), off: `LAP ledger gate off: lap-open.js could not judge the write (${at})` };
+  }
+}
+
 let OFF_NOTE = null;   // the lap rule's visible line when it is off (L306); rides on whatever the hook prints
 function emitDeny(reason) {
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason }, ...(OFF_NOTE ? { systemMessage: OFF_NOTE } : {}) }), () => process.exit(0));
@@ -664,11 +774,14 @@ function main() {
   const tool = payload && payload.tool_name, input = (payload && payload.tool_input) || {};
   let cases = [];
   if (tool === 'Write' || tool === 'Edit' || tool === 'MultiEdit') {
-    if (!isPacket(input.file_path)) return process.exit(0);
+    const ledger = isLedger(input.file_path), rule = ledger ? { rule: 'lap-row' } : {};
+    if (!ledger && !isPacket(input.file_path)) return process.exit(0);
     const text = tool === 'Write' ? (typeof input.content === 'string' ? input.content : null)
       : applyEdits(input.file_path, tool === 'Edit' ? [input] : (Array.isArray(input.edits) ? input.edits : []));
-    if (text === null) { record({ tool, file: path.basename(input.file_path), decision: 'allow-unread' }); return process.exit(0); }
+    if (text === null) { record({ tool, file: path.basename(input.file_path), ...rule, decision: 'allow-unread' }); return process.exit(0); }
     let prior = null; try { prior = fs.readFileSync(input.file_path, 'utf8'); } catch (_) { /* a new packet */ }
+    // a ledger that is there and cannot be read: its open rows would all look new
+    if (ledger && prior === null && fs.existsSync(input.file_path)) { record({ tool, file: path.basename(input.file_path), ...rule, decision: 'allow-unread' }); return process.exit(0); }
     cases = [{ name: path.basename(input.file_path), text, prior, dir: path.dirname(input.file_path) }];
   } else if (tool === 'Bash' || tool === 'PowerShell') {
     const command = input.command;
@@ -681,7 +794,8 @@ function main() {
   // A date exempts only a packet that exists. On a Write, one not on disk is new. On a commit, one not at HEAD may be an older packet reaching
   // its first commit, so there the date decides alone.
   const fromCommit = tool === 'Bash' || tool === 'PowerShell';
-  for (const c of cases) {
+  const isRows = (c) => /^LAP\.md$/i.test(c.name);
+  for (const c of cases.filter((x) => !isRows(x))) {
     const dated = fromCommit && c.prior === null ? undefined : c.prior;
     const d = decide(c.text, { name: c.name, prior: dated });
     record({ tool, file: c.name, decision: d.decision, tier: d.tier || null, ...(d.why ? { why: d.why } : {}) });
@@ -689,6 +803,9 @@ function main() {
     const s = decideSplit(c.text, { name: c.name, prior: c.prior });   // D729
     record({ tool, file: c.name, rule: 'split', decision: s.decision, ...(s.why ? { why: s.why } : {}) });
     if (s.decision === 'deny') denials.push(s.reason);
+    const f = decideReadFirst(c.text, { name: c.name, prior: dated });
+    record({ tool, file: c.name, rule: 'read-first', decision: f.decision, ...(f.why ? { why: f.why } : {}) });
+    if (f.decision === 'deny') denials.push(f.reason);
     if (!lapDue(c.name) && c.prior != null) continue;   // B1: an earlier date exempts only an existing packet
     const L = lapState();
     if (L.error) { record({ tool, file: c.name, rule: 'lap', decision: 'allow-error', error: L.error }); OFF_NOTE = L.off; continue; }
@@ -701,6 +818,12 @@ function main() {
     record({ tool, file: c.name, rule: 'landing', decision: n.decision, lap: n.lap || null, ...(n.why ? { why: n.why } : {}) });
     if (n.decision === 'deny') denials.push(n.reason);
   }
+  for (const c of cases.filter(isRows)) {
+    const w = ledgerFaultsOf(c.prior === null ? '' : c.prior, c.text);
+    record({ tool, file: c.name, rule: 'lap-row', decision: w.error ? 'allow-error' : w.faults.length ? 'deny' : 'allow', ...(w.error ? { error: w.error } : w.faults.length ? { rows: w.faults.map((f) => `${f.id} ${f.kind}`).join(', ') } : {}) });
+    if (w.error) OFF_NOTE = OFF_NOTE ? `${OFF_NOTE}\n${w.off}` : w.off;
+    else if (w.faults.length) denials.push(ledgerRefusal(w.faults));
+  }
   if (denials.length) return emitDeny(denials.join('\n\n'));
   if (OFF_NOTE) return emitNote(OFF_NOTE);
   return process.exit(0);
@@ -708,4 +831,4 @@ function main() {
 
 if (require.main === module) { try { main(); } catch (e) { record({ decision: 'allow-error', error: String(e && e.message || e).slice(0, 160) }); process.exit(0); } }
 
-module.exports = { decide, decideLap, decideSplit, decideLanding, isLanding, midLapLine, landingContext, passState, MIDLAP_FORM, NAMED_FORM, NAMED_SINCE, LANDING_SINCE, SPLIT_FORM, lapDue, parallelLine, isPacket, applyEdits, packetsInCommit, parseTier, firstHit, FORM, GATE_SINCE, TOP_LINES, LAP_SINCE, PARALLEL_FORM };
+module.exports = { decide, decideLap, decideSplit, decideReadFirst, decideLanding, isLanding, midLapLine, landingContext, passState, MIDLAP_FORM, NAMED_FORM, NAMED_SINCE, LANDING_SINCE, SPLIT_FORM, lapDue, parallelLine, isPacket, applyEdits, packetsInCommit, parseTier, firstHit, FORM, GATE_SINCE, TOP_LINES, LAP_SINCE, PARALLEL_FORM };
