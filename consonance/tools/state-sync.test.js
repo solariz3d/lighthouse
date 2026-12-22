@@ -1831,6 +1831,131 @@ test('D183: the shipped manifest rules stick-leave.result.json STAYS — local b
   assert.strictEqual(rule && rule.class, 'STAYS');
 });
 
+// ═══ LOOK AGAIN: what changed after the tool looked is left alone, and a step that failed is never reported as done ═══════════════════════
+const { globToRe } = require(MANIFEST);
+const inState = (w, rel, at = w.state) => path.join(at, 'data', rel);
+const committed = (repo, rel) => execFileSync('git', ['-C', repo, 'show', `HEAD:data/${rel}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+const receiptOf = (data) => JSON.parse(fs.readFileSync(path.join(data, M.RECEIPT_NAME), 'utf8'));
+/** Replace fs[name] in this thread while body() runs; wrap(real, ...args) stands in for it. */
+function withFs(name, wrap, body) { const real = fs[name]; fs[name] = (...a) => wrap(real, ...a); try { return body(); } finally { fs[name] = real; } }
+
+test('a push after one whose commit failed commits the set: it never says "nothing changed" over a set that was not committed', () => {
+  const w = pushedWorld({ 'board.jsonl': 'row\n' }), lock = path.join(w.state, '.git', 'index.lock');
+  fs.writeFileSync(path.join(w.data, 'board.jsonl'), 'row\nnew\n'); fs.writeFileSync(lock, '');
+  assert.strictEqual(run(w, ['--push', '--no-remote']).code, 1, 'the first push fails at git'); fs.unlinkSync(lock);
+  const r = run(w, ['--push', '--no-remote']);
+  assert.strictEqual(committed(w.state, 'board.jsonl'), 'row\nnew\n', both(r));
+  assert.strictEqual(receiptOf(w.data).outcome, 'LOCAL_ONLY');
+});
+
+test('--push run again after a push that did not reach the remote tries the remote again, and does not exit 0 on "nothing changed"', () => {
+  const w = pushedWorld({ 'board.jsonl': 'row\n' }), r = run(w, ['--push']);
+  assert.strictEqual(r.code, 1, both(r)); assert.strictEqual(receiptOf(w.data).outcome, 'REFUSED_PRIVACY');
+});
+
+test('GUARD --push with nothing new and the commit already on the remote is NOTHING_CHANGED, exit 0', () => {
+  const w = publishedWorld({ 'board.jsonl': 'row\n' }), r = run(w, ['--push']);
+  assert.strictEqual(r.code, 0, both(r)); assert.strictEqual(receiptOf(w.data).outcome, 'NOTHING_CHANGED');
+});
+
+test('a travelling path that is there and cannot be read refuses the push and is named; the set is not pushed without it', () => {
+  const w = pushedWorld({ 'board.jsonl': 'row\n', 'captures/A.txt': 'tail' }); fs.writeFileSync(path.join(w.data, 'board.jsonl'), 'row\nnew\n');
+  fs.symlinkSync(path.join(w.dir, 'not-there'), path.join(w.data, 'captures', 'B.txt'), 'junction');
+  const r = run(w, ['--push', '--no-remote']);
+  assert.strictEqual(r.code, 1, both(r)); assert.ok(both(r).includes('captures/B.txt'), both(r)); assert.strictEqual(committed(w.state, 'board.jsonl'), 'row\n');
+});
+
+/** D pulled L's set and has its own older letters.json; `args` is how it pulled. */
+function pulled(args) {
+  const w = twoMachines({ 'board.jsonl': 'row\n', 'letters.json': '{"A":"new"}' }); fs.writeFileSync(path.join(w.dataD, 'letters.json'), '{"A":"old"}'); fs.writeFileSync(path.join(w.dataD, 'board.jsonl'), 'row\n');
+  const r = runD(w, args); assert.strictEqual(r.code, 0, both(r)); return w;
+}
+
+test('a push from a machine that pulled and did not install is refused, naming the files it would put back and the command', () => {
+  const w = pulled(['--pull']), r = runD(w, ['--push', '--no-remote']);
+  assert.strictEqual(r.code, 1, both(r)); assert.strictEqual(committed(w.stateD, 'letters.json'), '{"A":"new"}');
+  assert.ok(both(r).includes('letters.json') && both(r).includes('--pull --install'), both(r)); assert.ok(receiptOf(w.dataD).why, 'close reads the reason from the receipt');
+});
+
+test('GUARD a push from a machine that installed what it pulled, also when it pulled again since without installing, goes through', () => {
+  const w = pulled(['--pull', '--install']); runD(w, ['--pull']); fs.writeFileSync(path.join(w.dataD, 'letters.json'), '{"A":"newer"}');
+  const r = runD(w, ['--push', '--no-remote']); assert.strictEqual(r.code, 0, both(r)); assert.strictEqual(committed(w.stateD, 'letters.json'), '{"A":"newer"}');
+});
+
+test('a row that reaches the state copy after the divergence check is not overwritten by the push', () => {
+  const g = gateWorld(rows('L054'), rows('L054', 'D089')), lap = inState(g.W, 'lap.jsonl', g.W.stateD), hook = path.join(g.W.dir, 'hook.js');
+  fs.writeFileSync(hook, `const fs=require('fs'),real=fs.writeFileSync;let done=false;fs.writeFileSync=(p,...a)=>{if(!done&&String(p).startsWith(${JSON.stringify(path.dirname(lap))})){done=true;fs.appendFileSync(${JSON.stringify(lap)},${JSON.stringify(rows('L060'))});}return real(p,...a);};`);
+  const r = runD(g.W, ['--push', '--no-remote'], undefined), env = { CONSONANCE_MACHINE: 'TESTD', NODE_OPTIONS: `--require "${hook.replace(/\\/g, '/')}"` };
+  assert.strictEqual(r.code, 0, 'control: without the late row this push goes through ' + both(r));
+  const h = gateWorld(rows('L054'), rows('L054', 'D089')), lap2 = inState(h.W, 'lap.jsonl', h.W.stateD);
+  fs.writeFileSync(hook, fs.readFileSync(hook, 'utf8').split(JSON.stringify(path.dirname(lap))).join(JSON.stringify(path.dirname(lap2))).split(JSON.stringify(lap)).join(JSON.stringify(lap2)));
+  const late = run({ ...h.W, state: h.W.stateD, data: h.W.dataD }, ['--push', '--no-remote'], env);
+  assert.ok(h.stateCopy().includes('L060'), both(late)); assert.strictEqual(late.code, 1); assert.ok(both(late).includes('lap.jsonl'));
+});
+
+test('a state copy that is there and cannot be read is never taken for one that does not exist yet', () => {
+  const g = gateWorld(rows('L054', 'L058'), rows('L054')), lap = inState(g.W, 'lap.jsonl', g.W.stateD), rules = FF_MANIFEST.rules.map((r) => ({ ...r, re: globToRe(r.glob) }));
+  withFs('readFileSync', (real, p, ...rest) => { if (String(p) === lap) throw Object.assign(new Error('EBUSY: busy'), { code: 'EBUSY' }); return real(p, ...rest); },
+    () => assert.throws(() => M.pushDivergence([{ rel: 'lap.jsonl' }], rules, path.dirname(lap), () => Buffer.from(rows('L054'))), /lap\.jsonl/));
+});
+
+/** installTree over one file, `rel`: here `mine`, arriving `theirs`. */
+function installOne(rel, mine, theirs, strikeAt, strike) {
+  const dir = require('./scratch.js').mkdtemp('ss-look-'), DATA = path.join(dir, 'data'), STATE = path.join(dir, 'state'), dst = path.join(DATA, rel);
+  fs.mkdirSync(path.join(STATE, 'data'), { recursive: true }); fs.mkdirSync(DATA); fs.writeFileSync(path.join(STATE, 'data', rel), theirs); fs.writeFileSync(dst, mine);
+  const rules = FF_MANIFEST.rules.map((r) => ({ ...r, re: globToRe(r.glob) })); let done = false, reads = 0;
+  const r = withFs(strikeAt, (real, p, ...rest) => { if (!done && strike(String(p), dst, () => ++reads)) done = true; return real(p, ...rest); },
+    () => M.installTree(DATA, STATE, { index: { files: [{ path: rel }] } }, { rules, instances: dir, state: STATE }));
+  const attic = path.join(DATA, 'attic'), kept = fs.existsSync(attic) ? fs.readdirSync(attic, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => fs.readFileSync(path.join(e.parentPath, e.name), 'utf8')) : [];
+  return { r, now: fs.existsSync(dst) ? fs.readFileSync(dst, 'utf8') : null, kept };
+}
+const intoAttic = (write) => (p, dst) => { if (!/[\\/]attic[\\/]/.test(p)) return false; write(dst); return true; };
+
+test('install: a file rewritten here just before it is replaced keeps what was written, and the install says which file', () => {
+  const x = installOne('letters.json', '{"A":"mine"}', '{"A":"theirs"}', 'mkdirSync', intoAttic((dst) => fs.writeFileSync(dst, '{"A":"written just now"}')));
+  assert.strictEqual(x.now, '{"A":"written just now"}'); assert.strictEqual(x.r.rc, 1); assert.match(x.r.why, /letters\.json/);
+});
+
+test('install: a row added to a ledger just before it is replaced is still in it', () => {
+  const x = installOne('lap.jsonl', rows('L054'), rows('L054', 'L058'), 'mkdirSync', intoAttic((dst) => fs.appendFileSync(dst, rows('L060'))));
+  assert.strictEqual(x.now, rows('L054', 'L060')); assert.strictEqual(x.r.rc, 1);
+});
+
+test('install: a file here that cannot be read is not taken for a missing one: it is not replaced', () => {
+  const x = installOne('letters.json', '{"A":"mine"}', '{"A":"theirs"}', 'readFileSync', (p, dst, n) => { if (p !== dst || n() > 8) return false; throw Object.assign(new Error('EBUSY: busy'), { code: 'EBUSY' }); });
+  assert.strictEqual(x.now, '{"A":"mine"}'); assert.strictEqual(x.r.rc, 1); assert.match(x.r.why, /letters\.json/);
+});
+
+test('GUARD install: a file nobody touched is replaced, what it displaced is in the attic whole, and nothing half-done stays there', () => {
+  const x = installOne('letters.json', '{"A":"mine"}', '{"A":"theirs"}', 'mkdirSync', () => false);
+  assert.deepStrictEqual([x.r.rc, x.r.wrote, x.r.displaced, x.now, x.kept], [0, 1, 1, '{"A":"theirs"}', ['{"A":"mine"}']]);
+});
+
+test('a pull whose completion record could not be written does not exit 0: a launcher would read the last one', () => {
+  const w = twoMachines({ 'board.jsonl': 'row\n' }), rec = path.join(w.dataD, M.COMPLETION_NAME); fs.writeFileSync(rec, '{"stage":"done","installed":true}'); fs.chmodSync(rec, 0o444);
+  const r = runD(w, ['--pull', '--install']); fs.chmodSync(rec, 0o644); assert.strictEqual(r.code, 1, both(r)); assert.ok(both(r).includes(M.COMPLETION_NAME));
+});
+
+test('a completion record that does not read is kept in the attic before it is replaced', () => {
+  const d = completionDir(); fs.writeFileSync(path.join(d, M.COMPLETION_NAME), '{ half a rec'); M.writeCompletion(d, 'S', { verified: true, installed: true, stage: 'done', why: null, failures: [] });
+  const attic = path.join(d, 'attic'); const all = fs.existsSync(attic) ? fs.readdirSync(attic, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => fs.readFileSync(path.join(e.parentPath, e.name), 'utf8')) : [];
+  assert.deepStrictEqual(all, ['{ half a rec']);
+});
+
+test('a capture that is empty because a program is between emptying and writing it does not replace the whole one in the state set', () => {
+  const w = pushedWorld({ 'board.jsonl': 'row\n', 'captures/A.txt': 'the whole tail' }), cap = path.join(w.data, 'captures', 'A.txt'), go = path.join(w.dir, 'go');
+  const child = spawn(process.execPath, ['-e', `const fs=require('fs');const fd=fs.openSync(${JSON.stringify(cap)},'w');fs.writeFileSync(${JSON.stringify(go)},'');setTimeout(()=>{fs.writeSync(fd,'the whole tail, and more');fs.closeSync(fd);},1500);`], { stdio: 'ignore' });
+  const nap = new Int32Array(new SharedArrayBuffer(4)); for (let i = 0; !fs.existsSync(go) && i < 1000; i++) Atomics.wait(nap, 0, 0, 10);
+  const r = run(w, ['--push', '--no-remote']); try { child.kill(); } catch (_) { /* done */ }
+  assert.strictEqual(committed(w.state, 'captures/A.txt'), 'the whole tail, and more', both(r));
+});
+
+test('GUARD a capture that was emptied for good (it has been empty for a while) is pushed empty', () => {
+  const w = pushedWorld({ 'board.jsonl': 'row\n', 'captures/A.txt': 'the whole tail' }), cap = path.join(w.data, 'captures', 'A.txt'), old = new Date(Date.now() - 60e3);
+  fs.writeFileSync(cap, ''); fs.utimesSync(cap, old, old);
+  const r = run(w, ['--push', '--no-remote']); assert.strictEqual(r.code, 0, both(r)); assert.strictEqual(committed(w.state, 'captures/A.txt'), '');
+});
+
 /** Every registered row runs exactly once and is printed in file order. A row that no thread answered for is a FAIL, never a gap. */
 async function runTests() {
   if (pool) {

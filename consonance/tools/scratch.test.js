@@ -790,3 +790,107 @@ test('tools: a copy that does not verify is removed and nothing is left at .tool
   assert.deepStrictEqual(fs.readdirSync(path.join(scr, '.tools')).filter((n) => !n.endsWith('.jsonl')), [], 'the partial copy is gone');
   assert.strictEqual(fs.existsSync(path.join(scr, '.tools', 'tools.jsonl')), false, 'no ledger rows for a copy that was not kept');
 }));
+
+// ── LOOK AGAIN BEFORE REMOVING OR REPLACING. In each row something changes after the tool looked; the tool leaves it and says so. ──────────
+/** Replace fs[name] for one row; `wrap(real, ...args)` stands in for it. Put back in a finally. */
+function withFs(name, wrap, body) {
+  const real = fs[name]; fs[name] = (...a) => wrap(real, ...a);
+  const undo = () => { fs[name] = real; };
+  let r; try { r = body(); } catch (e) { undo(); throw e; }
+  if (r && typeof r.then === 'function') return r.finally(undo);
+  undo(); return r;
+}
+
+test('seal() leaves a lap whole when a file is written into it after the copy: the late file is still there and no seal is left', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), late = path.join(f.dir, 'out', 'late.csv');
+  await assert.rejects(scratch.seal(f.dir, sealOpts(root, f, { afterCopy: () => fs.writeFileSync(late, 'the run ended just now\n') })), /out\/late\.csv/);
+  assert.strictEqual(fs.readFileSync(late, 'utf8'), 'the run ended just now\n');
+  assert.deepStrictEqual(fs.existsSync(f.seals) ? fs.readdirSync(f.seals) : [], [], 'no seal, whole or partial');
+}));
+
+test('seal() leaves a lap whole when a file it already copied grows: the added lines are still there', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), before = filesUnder(f.dir), log = path.join(f.dir, 'out', 'trace.log');
+  await assert.rejects(scratch.seal(f.dir, sealOpts(root, f, { afterCopy: () => fs.appendFileSync(log, 'last line\n') })), /out\/trace\.log/);
+  assert.ok(fs.readFileSync(log, 'utf8').endsWith('last line\n'));
+  assert.deepStrictEqual(filesUnder(f.dir), before, 'every other file is where it was');
+}));
+
+test('seal() leaves a lap that was held while it was being copied', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root);
+  await assert.rejects(scratch.seal(f.dir, sealOpts(root, f, { afterCopy: () => scratch.hold(f.dir, 'the reader is still in it') })), /the reader is still in it/);
+  assert.ok(fs.existsSync(path.join(f.dir, 'out', 'result.csv')));
+}));
+
+test('seal() leaves a lap whole while a program has a file in it open', { skip: process.platform !== 'win32' && 'only Windows refuses to move a folder in use' }, async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), before = filesUnder(f.dir); let fd = null;
+  try {
+    await assert.rejects(scratch.seal(f.dir, sealOpts(root, f, { afterCopy: () => { fd = fs.openSync(path.join(f.dir, 'out', 'trace.log'), 'a'); } })), /open/);
+    assert.deepStrictEqual(filesUnder(f.dir), before);
+  } finally { if (fd !== null) fs.closeSync(fd); }
+}));
+
+test('a stale lap lock is taken over by one waiter only: a second one leaves the lock the first has just taken', () => withRoot((root) => {
+  const { dir } = scratch.lap('B', 'lock', { root }), lock = path.join(dir, 'LAP.json.lock');
+  fs.writeFileSync(lock, ''); const old = new Date(Date.now() - 3600e3); fs.utimesSync(lock, old, old);
+  let looks = 0, otherWasThere = null;
+  withFs('statSync', (real, p, ...rest) => {
+    const st = real(p, ...rest);
+    if (String(p) !== lock) return st;
+    looks++;
+    if (looks === 1) { fs.rmSync(lock); fs.writeFileSync(lock, 'the other waiter'); }              // it saw the same old lock, and was first
+    else if (looks === 2) { otherWasThere = fs.readFileSync(lock, 'utf8'); fs.rmSync(lock); }       // and is done a moment later
+    return st;
+  }, () => scratch.hold(dir, 'after the other'));
+  assert.strictEqual(otherWasThere, 'the other waiter', 'the other holder still had its lock at the second look');
+  assert.strictEqual(scratch.readLap(dir).record.hold.length, 1);
+}));
+
+test('a writer that lost its lap lock does not remove the new holder\'s', () => withRoot((root) => {
+  const { dir } = scratch.lap('B', 'lost', { root }), lock = path.join(dir, 'LAP.json.lock'); let taken = false;
+  withFs('renameSync', (real, from, to) => {
+    const r = real(from, to);
+    if (!taken && String(to) === path.join(dir, 'LAP.json')) { taken = true; fs.writeFileSync(lock, 'the new holder'); }
+    return r;
+  }, () => scratch.hold(dir, 'x'));
+  assert.strictEqual(fs.existsSync(lock) && fs.readFileSync(lock, 'utf8'), 'the new holder');
+}));
+
+test('a hold added to LAP.json by hand while a run is being recorded is kept, and so is the run', () => withRoot((root) => {
+  const { dir, file } = scratch.lap('B', 'hand', { root }); let edited = false;
+  withFs('writeFileSync', (real, p, ...rest) => {
+    if (!edited && String(p).startsWith(file + '.') && String(p).endsWith('.tmp')) {
+      edited = true; const j = readJson(file); j.hold.push({ reason: 'by hand', date: '2026-12-22' }); real(file, JSON.stringify(j));
+    }
+    return real(p, ...rest);
+  }, () => scratch.recordRun(dir, { command: 'node x.js', exit: 0 }));
+  const j = readJson(file);
+  assert.deepStrictEqual([j.hold.map((h) => h.reason), j.runs.map((r) => r.command)], [['by hand'], ['node x.js']]);
+}));
+
+test('a temp folder that was given a hold is not removed by rm() or at exit, and that is said', () => withRoot((root) => {
+  const r = node(['-e', `const s=require(${JSON.stringify(path.join(TOOLS, 'scratch.js'))});const a=s.mkdtemp('held-'),b=s.mkdtemp('held-'),c=s.mkdtemp('free-');s.hold(a,'read it first');s.hold(b,'read it first');s.rm(a);`], { CONSONANCE_SCRATCH: root });
+  assert.strictEqual(r.status, 0, r.stderr);
+  assert.deepStrictEqual([count(root, 'held-'), count(root, 'free-')], [2, 0]);
+  assert.strictEqual((r.stderr.match(/is held/g) || []).length, 2, r.stderr);
+}));
+
+test('place({ writable }) leaves a destination another program changed right after the copy', () => withRoot((root) => {
+  const src = srcFile(root, 'tune.ini', 'x=1\n'), { dir } = scratch.lap('B', 'pw', { root }), dest = path.join(dir, 'tune.ini');
+  withFs('copyFileSync', (real, a, b, ...rest) => { real(a, b, ...rest); if (path.basename(String(b)).startsWith('tune.ini')) fs.writeFileSync(dest, 'x=his\n'); },
+    () => assert.throws(() => scratch.place(src, dest, { root, writable: true }), /tune\.ini/));
+  assert.strictEqual(fs.readFileSync(dest, 'utf8'), 'x=his\n');
+}));
+
+test('snapshot() refuses a folder that has a SNAPSHOT.json of its own before it writes anything', () => withRoot((root) => {
+  const s = path.join(root, 'his'); fs.mkdirSync(s); fs.writeFileSync(path.join(s, 'a.ini'), 'a'); fs.writeFileSync(path.join(s, 'SNAPSHOT.json'), '{"files":[]}');
+  const d = path.join(root, 'copy');
+  assert.throws(() => scratch.snapshot(s, d, { root }), /SNAPSHOT\.json/);
+  assert.deepStrictEqual([fs.existsSync(d), blobs(root)], [false, 0]);
+}));
+
+test('GUARD unseal() leaves a destination that appeared while it was rebuilding', async () => withRootAsync(async (root) => {
+  const f = sealFixture(root), r = await scratch.seal(f.dir, sealOpts(root, f)), back = path.join(root, 'back');
+  await withFs('renameSync', (real, from, to) => { if (String(to) === back) { fs.mkdirSync(back); fs.writeFileSync(path.join(back, 'his.txt'), 'his'); } return real(from, to); },
+    () => assert.rejects(scratch.unseal(r.dir, back, { root })));
+  assert.deepStrictEqual(fs.readdirSync(back), ['his.txt']);
+}));

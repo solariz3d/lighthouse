@@ -110,6 +110,10 @@ const STATUS_NAME = 'state-sync.status.json';
 const COMPLETION_NAME = 'sync-completion.json';
 const RECEIPT_NAME = 'state-sync.push.json';
 
+/** An EMPTY file here where the state set's copy is not empty is most often a program between emptying a file and writing it again, and on a busy
+ *  disk that takes longer than SETTLE_MS. It is believed only once it has been empty this long. */
+const EMPTY_MS = 3000;
+
 /**
  * THIS PROCESS, named so a caller can prove a receipt is about the run it just started.
  *
@@ -258,6 +262,18 @@ function stableRead(p, tries = STABLE_TRIES, settleMs = SETTLE_MS) {
     return { buf, attempts: i, err: null };
   }
   return { buf: null, attempts: tries, err: lastErr && lastErr.code ? lastErr.code : null };
+}
+
+/** A file's bytes, or null when there is none. Any other failure is tried again for a moment and then THROWN: a file that cannot be read now is not
+ *  a file that is not there, and what follows from "not there" is writing over it. */
+function readIfThere(p) {
+  for (let i = 1; ; i++) {
+    try { return fs.readFileSync(p); } catch (e) {
+      if (e.code === 'ENOENT') return null;
+      if (i >= 5) { e.message = `${p} is there and cannot be read: ${e.message}`; throw e; }
+      sleepSync(50);
+    }
+  }
 }
 
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
@@ -451,6 +467,10 @@ function ensureTreeSettings(STATE) {
 // this machine once is one row short, not zero, so a set test cannot make this check (A's FATAL-1: the
 // board carried 7,514 repeated lines). A partial last line on this side is a writer mid-line and is not
 // yet a row (`completeLines`).
+//
+// TWO MORE QUESTIONS, asked before the first byte too. (1) Did another machine push last, and was its set only PULLED here and never installed? Then
+// this machine's older letters, roster and captures would go back over the newer ones; no row test sees that, because those files are replaced
+// whole. (2) Is every state copy, at the moment it is written over, still the one the gate read?
 
 /** How many complete lines of `stateBuf` `localBuf` does not cover, as a multiset, and where the first sits. */
 function stateOnlyLines(localBuf, stateBuf) {
@@ -475,14 +495,41 @@ function pushDivergence(travels, rules, stateDataRoot, localBuf) {
   const out = [];
   for (const t of travels) {
     if (installModeFor(t.rel, rules) !== 'fast-forward') continue;
-    let stateBuf;
-    try { stateBuf = fs.readFileSync(path.join(stateDataRoot, t.rel.split('/').join(path.sep))); } catch (_) { continue; }
+    const stateBuf = readIfThere(path.join(stateDataRoot, t.rel.split('/').join(path.sep)));
+    if (!stateBuf) continue;
     const local = localBuf(t.rel);
     if (!local) continue;
     const d = stateOnlyLines(local, stateBuf);
     if (d.short) out.push({ path: t.rel, state_only_lines: d.short, first_state_only_line: d.first, state_lines: d.stateLines });
   }
   return out;
+}
+
+/** The set another machine pushed last, when it was pulled into this state tree and never installed here: { machine, commit }, else null. An install
+ *  is read from the trips in this machine's completion record. */
+function notInstalled(DATA, STATE) {
+  const last = gitTry(STATE, ['log', '-1', '--format=%H', '--name-only', '--', 'machines']);
+  const [commit, ...names] = (last.ok ? last.out : '').split('\n').map((l) => l.trim()).filter(Boolean);
+  if (!commit) return null;
+  const tags = names.map((n) => path.posix.basename(n, '.json'));
+  if (tags.includes(machineTag())) return null;
+  let rec = {}; try { rec = JSON.parse(fs.readFileSync(path.join(DATA, COMPLETION_NAME), 'utf8').replace(/^\ufeff/, '')); } catch (_) { /* no record: nothing was installed here */ }
+  const installed = [...(Array.isArray(rec.trips) ? rec.trips : []), rec].filter((t) => t && t.installed === true && t.head);
+  return installed.some((t) => gitTry(STATE, ['merge-base', '--is-ancestor', commit, t.head]).ok) ? null : { machine: tags[0] || '?', commit };
+}
+
+/** The list of files the last commit's index holds, or null: the COMMITTED index, never the one in the working tree, which a push that failed at
+ *  its commit has already written. */
+function committedFiles(STATE) {
+  const r = gitTry(STATE, ['show', `HEAD:${INDEX_NAME}`]);
+  try { return r.ok ? JSON.parse(r.out).files : null; } catch (_) { return null; }
+}
+
+/** How many commits here are not on the remote, as far as the last fetch or push says. */
+function unpushed(STATE) {
+  const b = gitTry(STATE, ['rev-parse', '--abbrev-ref', 'HEAD']);
+  const n = gitTry(STATE, ['rev-list', '--count', 'HEAD', '--not', `refs/remotes/origin/${b.ok ? b.out : 'main'}`]);
+  return Number((n.ok ? n : gitTry(STATE, ['rev-list', '--count', 'HEAD'])).out || 0);
 }
 
 function divergenceRefusal(diverged, DATA) {
@@ -530,6 +577,18 @@ function cmdPush(args) {
     ), 'REFUSED_UNPLACED', { paths: c.unplaced });
   }
 
+  // A path that is there and cannot be read is in no class, so nothing below would miss it. One that is gone by now was a file that came and went.
+  const unread = c.broken.filter((p) => {
+    const r = m.rules.find((x) => x.re.test(p.rel));
+    if (r && r.class !== 'TRAVELS') return false;
+    try { fs.lstatSync(path.join(DATA, p.rel.split('/').join(path.sep))); return true; } catch (e) { return e.code !== 'ENOENT'; }
+  });
+  if (unread.length) {
+    return done(refuse(`${unread.length} path(s) are there and cannot be read, so the set would have travelled without them. Nothing was pushed:\n` +
+      unread.map((p) => `  ${p.rel || '(the data dir itself)'}  (${p.kind})`).join('\n') + '\n  Make them readable, or remove them, then push again.', 1),
+    'REFUSED_UNREADABLE', { why: `${unread.length} path(s) cannot be read: ${unread.map((p) => p.rel).join(', ')}`, paths: unread.map((p) => p.rel) });
+  }
+
   // THE CAP, CHECKED BEFORE GIT IS TOUCHED AT ALL. A push that gets as far as the server and is
   // rejected leaves a commit behind, and the next reader cannot tell a refused set from a
   // delivered one — which is the exact confusion this whole packet is against.
@@ -552,9 +611,16 @@ function cmdPush(args) {
   // had just overwritten.
   const bufs = new Map();
   let attemptsMax = 0;
+  const destOf = (rel) => path.join(destRoot, rel.split('/').join(path.sep));
+  /** What stands at a state copy now: compared again at the moment it is written over. */
+  const lookAt = (rel) => { try { const s = fs.statSync(destOf(rel)); return `${s.ino} ${s.size} ${s.mtimeMs}`; } catch (e) { return e.code; } };
+  const seen = new Map(c.travels.map((t) => [t.rel, lookAt(t.rel)]));   // before the gate reads them
+  const stateHolds = (rel) => { try { return fs.statSync(destOf(rel)).size > 0; } catch (_) { return false; } };
   for (const t of c.travels) {
     const src = path.join(DATA, t.rel.split('/').join(path.sep));
-    const r = stableRead(src);
+    let r = stableRead(src);
+    const emptyFor = () => { try { return Date.now() - fs.statSync(src).mtimeMs; } catch (_) { return Infinity; } };
+    while (r.buf && !r.buf.length && stateHolds(t.rel) && emptyFor() < EMPTY_MS) { sleepSync(100); r = stableRead(src); }
     attemptsMax = Math.max(attemptsMax, r.attempts);
     if (!r.buf) {
       refused.push({ rel: t.rel, attempts: r.attempts, err: r.err });
@@ -582,16 +648,41 @@ function cmdPush(args) {
   // THE DIVERGENCE GATE (D133), before anything reaches the state tree — and before the dry run returns, so a dry run
   // cannot say a push is fine when the real one would refuse. Exit 1, like every other refusal here; the receipt's
   // outcome names it for a caller that gates on WHAT HAPPENED (the Leave window, A's D133).
-  const diverged = pushDivergence(c.travels, m.rules, destRoot, (rel) => bufs.get(rel));
+  let diverged;
+  try { diverged = pushDivergence(c.travels, m.rules, destRoot, (rel) => bufs.get(rel)); } catch (e) {
+    return done(refuse(`${e.message}\n  Its rows could not be compared, so nothing was written, committed or pushed. Push again when it reads.`, 1), 'REFUSED_UNREADABLE', { why: e.message });
+  }
   if (diverged.length) {
     return done(refuse(divergenceRefusal(diverged, DATA), 1), 'REFUSED_DIVERGED', { files: diverged });
   }
 
+  const prevFiles = committedFiles(STATE);
+  const other = notInstalled(DATA, STATE);
+  if (other) {
+    const was = new Map((prevFiles || []).map((f) => [f.path, f.sha256]));
+    const extendsIt = (rel) => { const theirs = fs.readFileSync(destOf(rel)); return bufs.get(rel).subarray(0, theirs.length).equals(theirs); };   // everything theirs holds, and more: nothing goes back
+    const back = files.filter((f) => was.has(f.path) && was.get(f.path) !== f.sha256 && installModeFor(f.path, m.rules) !== 'fast-forward' && !(stateHolds(f.path) && extendsIt(f.path))).map((f) => f.path);
+    if (back.length) {
+      const why = `${other.machine} pushed last (${other.commit.slice(0, 9)}) and that set was never installed on ${machineTag()}, so this push would put ${back.length} older file(s) back over it: ${back.join(', ')}`;
+      return done(refuse(`${why}\n  Nothing was written, committed or pushed. Take that set in first (what it displaces here is kept under attic/), then push:\n` +
+        '      node consonance/tools/state-sync.js --pull --install', 1), 'REFUSED_NOT_INSTALLED', { why, paths: back });
+    }
+  }
+
   if (!dryRun) {
+    let wrote = 0;
+    const moved = (rels) => {
+      const why = `the state tree changed while this push was reading it (a pull, or another push): ${rels.join(', ')}`;
+      return done(refuse(`${why}\n  What is there was left as it is, and nothing was committed or pushed${wrote ? `; ${wrote} other file(s) had been copied into the tree by then` : ''}. Push again.`, 1), 'REFUSED_STATE_MOVED', { why, paths: rels });
+    };
+    const late = [...bufs.keys()].filter((rel) => lookAt(rel) !== seen.get(rel));
+    if (late.length) return moved(late);
     for (const [rel, buf] of bufs) {
-      const dest = path.join(destRoot, rel.split('/').join(path.sep));
+      const dest = destOf(rel);
       fs.mkdirSync(path.dirname(dest), { recursive: true });
+      if (lookAt(rel) !== seen.get(rel)) return moved([rel]);
       fs.writeFileSync(dest, buf);
+      wrote++;
     }
   }
 
@@ -613,77 +704,73 @@ function cmdPush(args) {
   // turn whether or not one byte of state moved, and an in-sync line that shows both machines
   // advancing when neither has said anything. The comparison is the file list with its hashes;
   // the timestamps ride along only when something actually moved.
-  let prevFiles = null;
-  try { prevFiles = JSON.parse(fs.readFileSync(path.join(STATE, INDEX_NAME), 'utf8')).files; } catch (_) { /* first push */ }
   const same =
     prevFiles &&
     prevFiles.length === files.length &&
     prevFiles.every((p, i) => p.path === files[i].path && p.bytes === files[i].bytes && p.sha256 === files[i].sha256);
-  if (same) {
+  // NOTHING CHANGED IS NOT THE SAME CLAIM AS NOTHING IS OWED. With --no-remote the receipt says only that no commit was made HERE, and close.js
+  // asks the remote itself. A plain --push is asked to reach the remote, so a commit an earlier push left here is pushed by this one.
+  const owed = noRemote ? 0 : unpushed(STATE);
+  const nothingNew = () => {
     const h = gitTry(STATE, ['rev-parse', '--short', 'HEAD']);
     console.log(`state-sync --push · ${tag} · nothing changed since ${h.ok ? h.out : '?'} — no commit made.`);
-    const st0 = writeStatus(DATA, STATE);
-    printHeads(st0);
-    // NOTHING CHANGED IS NOT THE SAME CLAIM AS NOTHING IS OWED. This path never consults the
-    // remote, so a commit that failed to push yesterday is still unpushed and this still exits 0.
-    // The receipt says only that no commit was made HERE; whether the remote HAS it is a question
-    // for the remote, and close.js asks it rather than inferring it from this line.
+    if (owed) { console.log(`  ${owed} commit(s) here are not on the remote yet: pushing them now.`); return null; }
+    printHeads(writeStatus(DATA, STATE));
     return done(0, 'NOTHING_CHANGED', { head: h.ok ? h.out : null, files: files.length, bytes: total });
-  }
-
-  // ── the index: what the other machine checks itself against ──
-  const index = {
-    version: 1,
-    written_by: 'consonance/tools/state-sync.js',
-    machine: tag,
-    at: new Date().toISOString(),
-    source_data_dir: DATA,
-    manifest_version: m.man.version,
-    totals: { files: files.length, bytes: total },
-    files,
-    how_to_verify: 'node consonance/tools/state-sync.js --verify',
   };
-  fs.writeFileSync(path.join(STATE, INDEX_NAME), JSON.stringify(index, null, 2) + '\n');
+  if (same) { const rc = nothingNew(); if (rc !== null) return rc; }
 
-  fs.mkdirSync(path.join(STATE, 'machines'), { recursive: true });
-  fs.writeFileSync(
-    path.join(STATE, 'machines', `${tag}.json`),
-    JSON.stringify({ machine: tag, at: index.at, files: files.length, bytes: total }, null, 2) + '\n'
-  );
+  let head = gitTry(STATE, ['rev-parse', '--short', 'HEAD']), changed = [];
+  if (!same) {
 
-  const extra = ensureTreeSettings(STATE);
+    // ── the index: what the other machine checks itself against ──
+    const index = {
+      version: 1,
+      written_by: 'consonance/tools/state-sync.js',
+      machine: tag,
+      at: new Date().toISOString(),
+      source_data_dir: DATA,
+      manifest_version: m.man.version,
+      totals: { files: files.length, bytes: total },
+      files,
+      how_to_verify: 'node consonance/tools/state-sync.js --verify',
+    };
+    fs.writeFileSync(path.join(STATE, INDEX_NAME), JSON.stringify(index, null, 2) + '\n');
 
-  // ── git, BY NAMED PATH on the commit and not only on the add ──
-  // 38ae5c2, 2026-09-04: `git commit` needs no `add` at all and takes whatever is in the shared
-  // index. The state tree is not shared today and this rule still applies, because the day it is
-  // shared nobody will remember to add the pathspec.
-  const paths = ['data', INDEX_NAME, `machines/${tag}.json`, ...extra];
-  const addR = gitTry(STATE, ['add', '--', ...paths]);
-  if (!addR.ok) return done(refuse(`git add failed in the state tree: ${addR.err}`, 1), 'GIT_FAILED', { stage: 'add', why: addR.err });
+    fs.mkdirSync(path.join(STATE, 'machines'), { recursive: true });
+    fs.writeFileSync(
+      path.join(STATE, 'machines', `${tag}.json`),
+      JSON.stringify({ machine: tag, at: index.at, files: files.length, bytes: total }, null, 2) + '\n'
+    );
 
-  const staged = gitTry(STATE, ['diff', '--cached', '--name-only', '--', ...paths]);
-  if (!staged.ok) return done(refuse(`git diff --cached failed: ${staged.err}`, 1), 'GIT_FAILED', { stage: 'diff --cached', why: staged.err });
-  const changed = staged.out ? staged.out.split('\n').filter(Boolean) : [];
+    const extra = ensureTreeSettings(STATE);
 
-  let head = gitTry(STATE, ['rev-parse', '--short', 'HEAD']);
-  if (changed.length === 0 && head.ok) {
-    console.log(`state-sync --push · ${tag} · nothing changed since ${head.out} — no commit made.`);
-    const st = writeStatus(DATA, STATE);
-    printHeads(st);
-    return done(0, 'NOTHING_CHANGED', { head: head.out, files: files.length, bytes: total });
+    // ── git, BY NAMED PATH on the commit and not only on the add ──
+    // 38ae5c2, 2026-09-04: `git commit` needs no `add` at all and takes whatever is in the shared
+    // index. The state tree is not shared today and this rule still applies, because the day it is
+    // shared nobody will remember to add the pathspec.
+    const paths = ['data', INDEX_NAME, `machines/${tag}.json`, ...extra];
+    const addR = gitTry(STATE, ['add', '--', ...paths]);
+    if (!addR.ok) return done(refuse(`git add failed in the state tree: ${addR.err}`, 1), 'GIT_FAILED', { stage: 'add', why: addR.err });
+
+    const staged = gitTry(STATE, ['diff', '--cached', '--name-only', '--', ...paths]);
+    if (!staged.ok) return done(refuse(`git diff --cached failed: ${staged.err}`, 1), 'GIT_FAILED', { stage: 'diff --cached', why: staged.err });
+    changed = staged.out ? staged.out.split('\n').filter(Boolean) : [];
+
+    if (changed.length === 0 && head.ok) { const rc = nothingNew(); if (rc !== null) return rc; } else {
+      const msg =
+        `state: ${tag} ${index.at}\n\n` +
+        `${files.length} files, ${total} bytes. Manifest v${m.man.version}, TRAVELS column.\n` +
+        `Copied by stable read (stat/read/stat/read), never CopyFileW and never a hard link —\n` +
+        `both of those were measured to fail silently (state-sync.js header).\n\n` +
+        `Written by the pane A seat on ${tag}.\n`;
+      const commit = gitTry(STATE, ['-c', 'core.autocrlf=false', 'commit', '-m', msg, '--', ...paths]);
+      if (!commit.ok) return done(refuse(`git commit failed in the state tree: ${commit.err}`, 1), 'GIT_FAILED', { stage: 'commit', why: commit.err });
+      head = gitTry(STATE, ['rev-parse', '--short', 'HEAD']);
+
+      console.log(`state-sync --push · ${tag} · committed ${head.ok ? head.out : '?'} · ${changed.length} path(s) · ${mb(total)}`);
+    }
   }
-
-  const msg =
-    `state: ${tag} ${index.at}\n\n` +
-    `${files.length} files, ${total} bytes. Manifest v${m.man.version}, TRAVELS column.\n` +
-    `Copied by stable read (stat/read/stat/read), never CopyFileW and never a hard link —\n` +
-    `both of those were measured to fail silently (state-sync.js header).\n\n` +
-    `Written by the pane A seat on ${tag}.\n`;
-  const commit = gitTry(STATE, ['-c', 'core.autocrlf=false', 'commit', '-m', msg, '--', ...paths]);
-  if (!commit.ok) return done(refuse(`git commit failed in the state tree: ${commit.err}`, 1), 'GIT_FAILED', { stage: 'commit', why: commit.err });
-  head = gitTry(STATE, ['rev-parse', '--short', 'HEAD']);
-
-  console.log(`state-sync --push · ${tag} · committed ${head.ok ? head.out : '?'} · ${changed.length} path(s) · ${mb(total)}`);
 
   if (noRemote) {
     console.log('  --no-remote: committed locally, NOT pushed. The other machine cannot see this yet.');
@@ -971,7 +1058,7 @@ function cmdPull(args) {
     console.log('  refuse rather than start on a verified set that never arrived.');
   }
 
-  writeCompletion(DATA, STATE, {
+  const record = writeCompletion(DATA, STATE, {
     verified: true, installed, installed_into: installedInto, stage: 'done', why: null,
     // `null`, not `false`, when no install was attempted: nothing was reconciled because nothing
     // was landed, and a reader must not be able to mistake "not asked" for "asked and short".
@@ -985,6 +1072,10 @@ function cmdPull(args) {
   });
   const st = writeStatus(DATA, STATE);
   printHeads(st);
+  if (record.not_written) {
+    console.error(`  THE PULL IS NOT ON RECORD: ${COMPLETION_NAME} still says what an earlier one did, and a launcher reads that. Make ${path.join(DATA, COMPLETION_NAME)} writable and pull again.`);
+    return 1;
+  }
   return 0;
 }
 
@@ -1382,6 +1473,9 @@ function installTree(DATA, STATE, v, over) {
   let skipped = 0;
   let madeBackup = false;
   const notes = [];
+  // The arriving bytes are written here first: the same disk as the data dir, so taking their place is one rename, and a folder the manifest rules.
+  const arriving = path.join(backup, '.arriving'), hadAttic = fs.existsSync(path.dirname(backup));
+  const tidy = () => { fs.rmSync(arriving, { recursive: true, force: true }); for (const d of [backup, ...(hadAttic ? [] : [path.dirname(backup)])]) { try { fs.rmdirSync(d); } catch (_) { /* it holds something, or was never made */ } } };
   // STOP BEFORE WRITE (L070 rebuild, 2026-09-22 — A's correction ead6e8d, option (a)). Every file that declares an install
   // mode is judged FIRST, against the arriving bytes, and if any one would be refused the WHOLE install is refused before
   // the first byte lands: no file written, no attic copy made, the rows named. The first build SKIPPED a refused file and
@@ -1395,8 +1489,10 @@ function installTree(DATA, STATE, v, over) {
     const src = path.join(destRoot, f.path.split('/').join(path.sep));
     const dst = path.join(DATA, f.path.split('/').join(path.sep));
     if (!installModeFor(f.path, ctx.rules)) continue;
-    let cur = null;
-    try { cur = fs.readFileSync(dst); } catch (_) { /* nothing there */ }
+    let cur;
+    try { cur = readIfThere(dst); } catch (e) {
+      return { rc: 1, wrote: 0, displaced: 0, skipped: 0, notes, refused: [], backup: null, why: `${f.path}: ${e.message}. NOTHING WAS WRITTEN: its rows could not be compared.` };
+    }
     const x = installRefusal(f.path, cur, fs.readFileSync(src), ctx.rules);
     if (x) refused.push(x);
   }
@@ -1483,6 +1579,11 @@ function installTree(DATA, STATE, v, over) {
     const src = path.join(destRoot, f.path.split('/').join(path.sep));
     const dst = path.join(DATA, f.path.split('/').join(path.sep));
 
+    // WHAT IS HERE IS READ FIRST, before the transform reads its own part of it: whatever changes after this line is seen by replaceLooked below.
+    const stop = (why) => { tidy(); return { rc: 1, wrote, displaced, skipped, notes, refused: [], backup: madeBackup ? backup : null, why }; };
+    let cur;
+    try { cur = readIfThere(dst); } catch (e) { return stop(`${f.path}: ${e.message}. It was left as it is`); }
+
     // THE TRANSFORM RUNS BEFORE THE COMPARE, and that ordering is not cosmetic: comparing the
     // destination against the UNtransformed bytes would rewrite the file on every install and
     // report it as changed forever, because a transformed file is supposed to differ from what
@@ -1516,9 +1617,6 @@ function installTree(DATA, STATE, v, over) {
       want = fs.readFileSync(src);
     }
 
-    let cur = null;
-    try { cur = fs.readFileSync(dst); } catch (_) { /* nothing there */ }
-
     // FAST-FORWARD OR REFUSE — never replace (L070). `cmdPull`'s own git step already refuses a merge for exactly this
     // reason ("two machines appending to the same ledger between syncs … wants a person"); this is that rule applied
     // one level down, at the file, where until now the install resolved the same conflict by replacement. An unknown
@@ -1530,6 +1628,7 @@ function installTree(DATA, STATE, v, over) {
     // written so far are named by count, and this file is left exactly as the other writer left it.
     const late = installRefusal(f.path, cur, want, ctx.rules);
     if (late) {
+      tidy();
       return { rc: 1, wrote, displaced, skipped, notes, refused: [{ ...late, raced: true }], backup: madeBackup ? backup : null,
         why: `${f.path} CHANGED DURING THE INSTALL — it would have been refused at the scan as it stands now ` +
           `(${late.kind}), so this machine wrote to it while the set was landing. Stopped before touching it; ` +
@@ -1541,20 +1640,46 @@ function installTree(DATA, STATE, v, over) {
       // that never arrived print the same smaller number — which is how `installed 46 file(s)`
       // over a set of 47 read as a mystery on 2026-09-09 instead of as arithmetic that closes.
       if (cur.equals(want)) { skipped++; continue; } // touching it would only churn mtimes
-      const b = path.join(backup, f.path.split('/').join(path.sep));
-      fs.mkdirSync(path.dirname(b), { recursive: true });
-      fs.writeFileSync(b, cur);
-      madeBackup = true;
-      displaced++;
     }
-    fs.mkdirSync(path.dirname(dst), { recursive: true });
-    fs.writeFileSync(dst, want);
+    const kept = path.join(backup, f.path.split('/').join(path.sep));
+    const left = replaceLooked(dst, cur, want, kept, path.join(arriving, f.path.split('/').join(path.sep)));
+    if (cur && fs.existsSync(kept)) { madeBackup = true; displaced++; }
+    if (left) return stop(`${f.path} ${left}. Stopped there; ${wrote} file(s) had already landed`);
     wrote++;
   }
+  tidy();
   // `installed`/`wrote` keeps exactly what it has always meant — the arriving bytes were written — and a file repaired
   // by union is NOT counted in it. Two different events; one number cannot carry both (§8).
   return { rc: 0, wrote, displaced, skipped, notes, refused: [], backup: madeBackup ? backup : null, why: null, union,
     installedByUnion: union.merged };
+}
+
+/**
+ * Put `want` at dst in place of `cur` (null: nothing was there), and of nothing else. What stands at dst is MOVED to `kept`, not copied from an
+ * earlier read, so a byte another program wrote a moment ago is either still at dst or whole at `kept`; there is no third case. If what was moved
+ * is not `cur`, it goes back. -> null when it is done, or what happened, to be read after the file's name.
+ */
+function replaceLooked(dst, cur, want, kept, fresh) {
+  for (const p of [kept, fresh, dst]) fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(fresh, want);
+  if (cur) {
+    for (let i = 1; ; i++) {
+      try { fs.renameSync(dst, kept); break; } catch (e) {
+        if (e.code === 'ENOENT') return 'was removed here DURING THE INSTALL, and was not put back';
+        if (!['EPERM', 'EBUSY', 'EACCES'].includes(e.code) || i >= 40) return `is open in a program here (${e.code}), and was left as it is`;
+        sleepSync(50);
+      }
+    }
+    if (!readIfThere(kept).equals(cur)) {
+      try { fs.linkSync(kept, dst); fs.unlinkSync(kept); } catch (e) { return `CHANGED DURING THE INSTALL, and a program here has made it again since: the one it made is in place, and the one before it is at ${kept}`; }
+      return 'CHANGED DURING THE INSTALL: this machine wrote to it while the set was landing, and it was left as it is';
+    }
+  }
+  try { fs.linkSync(fresh, dst); } catch (e) {
+    return `could not be put in place (${e.code})${e.code === 'EEXIST' ? ': a program here made it again, and that one was left' : ''}${cur ? `. What was there before is at ${kept}` : ''}`;
+  }
+  fs.unlinkSync(fresh);
+  return null;
 }
 
 /** The one judgement, used by the pre-scan AND by the re-check before each write, so the two cannot disagree. */
@@ -1795,17 +1920,19 @@ function writeCompletion(DATA, STATE, o) {
   let note = null;
   if (fs.existsSync(file)) {
     try {
-      const prev = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^﻿/, ''));
+      const prev = JSON.parse(readIfThere(file).toString('utf8').replace(/^\ufeff/, ''));
       trips = Array.isArray(prev.trips) ? prev.trips : [tripOf(prev)];
       if (prev.trips_note) note = prev.trips_note;
     } catch (e) {
-      note = `the previous ${COMPLETION_NAME} was unreadable (${e.message}) when the launch at ${rec.at} wrote this one; launches before it are not on record`;
+      const old = path.join(DATA, 'attic', `pre-sync-${rec.at.replace(/[:.]/g, '-')}`, COMPLETION_NAME);
+      let where; try { fs.mkdirSync(path.dirname(old), { recursive: true }); fs.renameSync(file, old); where = `its bytes are at ${old}`; } catch (e2) { where = `it could not be moved aside (${e2.code})`; }
+      note = `the previous ${COMPLETION_NAME} was unreadable (${e.message}) when the launch at ${rec.at} wrote this one; launches before it are not on record; ${where}`;
     }
   }
   const out = { ...rec, trips: trips.concat([tripOf(rec)]) };
   if (note) out.trips_note = note;
   try { fs.writeFileSync(file, JSON.stringify(out, null, 2) + '\n'); }
-  catch (e) { console.error(`  could not write ${COMPLETION_NAME}: ${e.message}`); }
+  catch (e) { console.error(`  could not write ${COMPLETION_NAME}: ${e.message}`); rec.not_written = e.message; }
   return rec;
 }
 
@@ -1890,6 +2017,6 @@ module.exports = {
   machineHeads, machineTag, stateDir, dataDir, ensureTreeSettings, remotePrivacy, writeStatus, gitTry,
   FILE_CAP, STABLE_TRIES, SETTLE_MS, INDEX_NAME, STATUS_NAME, COMPLETION_NAME, RECEIPT_NAME,
   unionAtLaunchOn, phase2, countsByKey, timeParseRefusal, danglingUnions, installModeFor, unionVerdict,
-  stateOnlyLines, pushDivergence, syncRelation,
+  stateOnlyLines, pushDivergence, syncRelation, notInstalled,
   writeCompletion,
 };

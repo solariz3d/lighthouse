@@ -507,3 +507,163 @@ test('a crash code is red on each of the check\'s three red lines (suites, gym, 
     assert.ok(!r.out.includes('CHECK GREEN'), at);
   }
 });
+
+// ── LOOK AGAIN BEFORE RESETTING OR REPLACING. In each row something changes after the train looked; it is left as it is and said. ───────────
+/** cfg with a check that first runs `js` (once, with cp = child_process, fs, and G(dir, ...args) = git) and then the world's own check. */
+function during(w, js) {
+  const f = path.join(w.root, 'during.js'), once = path.join(w.root, 'during.once');
+  fs.writeFileSync(f, `const cp=require('child_process'),fs=require('fs');const G=(d,...a)=>{const r=cp.spawnSync('git',['-C',d,'-c','user.name=t','-c','user.email=t@t',...a],{encoding:'utf8'});if(r.status)throw new Error(r.stderr);return r.stdout.trim();};
+if(!fs.existsSync(${JSON.stringify(once)})){fs.writeFileSync(${JSON.stringify(once)},'');${js}}
+process.exit(cp.spawnSync(process.execPath,[${JSON.stringify(path.join(w.root, 'check.js'))}],{stdio:'inherit'}).status);`);
+  return { ...w.cfg, check: [process.execPath, f] };
+}
+const cfgFileOf = (w, cfg = w.cfg) => { const f = path.join(w.root, 'cfg.json'); fs.writeFileSync(f, JSON.stringify(cfg)); return f; };
+const J = JSON.stringify;
+const run1 = (w, cfg, extra) => T.runTrain(cfg || w.cfg, { ...quiet, data: w.data, ...extra });
+function withFs(name, wrap, body) { const real = fs[name]; fs[name] = (...a) => wrap(real, ...a); try { return body(); } finally { fs[name] = real; } }
+
+test('READY: a branch marked while the train is building a red one is not lost from the list', () => {
+  const w = world();
+  T.writeReady(w.data, [branch(w, 'red', 'RED', 'r\n')]); branch(w, 'late', 'late.txt', 'l\n');
+  const cfg = during(w, `const r=cp.spawnSync(process.execPath,[${J(SCRIPT)},'ready','--config',${J(cfgFileOf(w))},'late','--pane','C'],{env:{...process.env,CONSONANCE_DATA:${J(w.data)}}});if(r.status)throw new Error('ready');`);
+  const r = run1(w, cfg);
+  assert.ok([...r.landed, ...T.readReady(w.data)].some((x) => x.branch === 'late'), J([r.landed, r.named, r.stopped]));
+  assert.deepEqual(r.named.map((n) => n.row.branch), ['red']);
+});
+
+test('READY: ten panes marking a branch at the same moment are all on the list', async () => {
+  const w = world(), f = cfgFileOf(w), names = Array.from({ length: 10 }, (_, i) => 'p' + i);
+  for (const n of names) git(w.repo, 'branch', n, 'main');
+  const codes = await Promise.all(names.map((n) => new Promise((res) => { spawn(process.execPath, [SCRIPT, 'ready', '--config', f, n], { env: { ...process.env, CONSONANCE_DATA: w.data }, stdio: 'ignore' }).on('exit', res); })));
+  assert.deepEqual(codes, names.map(() => 0));
+  assert.deepEqual(T.readReady(w.data).map((x) => x.branch).sort(), names);
+});
+
+test('READY: a list that cannot be read is not an empty one: marking a branch fails, and the list stays as it was', () => {
+  const w = world(), f = cfgFileOf(w), file = path.join(w.data, T.READY_NAME); git(w.repo, 'branch', 'n1', 'main'); git(w.repo, 'branch', 'n2', 'main');
+  T.writeReady(w.data, [{ branch: 'n1', sha: git(w.repo, 'rev-parse', 'n1') }]); const before = fs.readFileSync(file, 'utf8'), was = process.env.CONSONANCE_DATA;
+  process.env.CONSONANCE_DATA = w.data;
+  try { withFs('readFileSync', (real, p, ...rest) => { if (String(p) === file) throw Object.assign(new Error('EBUSY: busy'), { code: 'EBUSY' }); return real(p, ...rest); },
+    () => assert.throws(() => T.main(['ready', '--config', f, 'n2']), /EBUSY/)); } finally { if (was === undefined) delete process.env.CONSONANCE_DATA; else process.env.CONSONANCE_DATA = was; }
+  assert.equal(fs.readFileSync(file, 'utf8'), before);
+});
+
+for (const [what, make] of [
+  ['an edit to a tracked file', (w) => { fs.writeFileSync(path.join(w.wt, 'f.txt'), 'by hand\n'); return () => fs.readFileSync(path.join(w.wt, 'f.txt'), 'utf8') === 'by hand\n'; }],
+  ['a new file', (w) => { fs.writeFileSync(path.join(w.wt, 'notes.txt'), 'n'); return () => fs.existsSync(path.join(w.wt, 'notes.txt')); }],
+  ['a commit no branch has', (w) => { fs.writeFileSync(path.join(w.wt, 'c.txt'), 'c'); git(w.wt, 'add', '-A'); git(w.wt, 'commit', '-q', '-m', 'by hand'); const s = git(w.wt, 'rev-parse', 'HEAD'); return () => git(w.wt, 'rev-parse', 'HEAD') === s; }],
+]) test(`the worktree: ${what} made there by someone else stops the train before it resets anything`, () => {
+  const w = world(); T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]); const still = make(w);
+  const r = run1(w);
+  assert.equal(still(), true);
+  assert.match(r.stopped || '', /worktree/); assert.deepEqual([r.landed, T.readReady(w.data).length], [[], 1]);
+});
+
+test('the worktree: a tracked file edited there during the check is left as it is, and nothing lands: what was checked is not the commit', () => {
+  const w = world(); T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]);
+  const r = run1(w, during(w, `fs.writeFileSync('f.txt','by hand\\n');`));
+  assert.equal(fs.readFileSync(path.join(w.wt, 'f.txt'), 'utf8').replace(/\r/g, ''), 'by hand\n');
+  assert.match(r.stopped || '', /f\.txt/); assert.deepEqual(r.landed, []);
+});
+
+test('the worktree: another commit checked out there during the check does not land in place of the one that was checked', () => {
+  const w = world(); const other = branch(w, 'other', 'other.txt', 'never marked ready\n'); T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]); const before = originMain(w);
+  const r = run1(w, during(w, `G('.','checkout','-q','--detach',${J(other.sha)});`));
+  assert.equal(originMain(w), before); assert.deepEqual(r.landed, []); assert.match(r.stopped || '', /worktree/);
+});
+
+test('GUARD the worktree: files the check itself leaves are cleaned, and the train goes on', () => {
+  const w = world(); T.writeReady(w.data, [branch(w, 'a1', 'a.txt', 'a\n'), branch(w, 'red', 'RED', 'r\n')]);
+  const f = path.join(w.root, 'leaves.js'); fs.writeFileSync(f, `require('fs').writeFileSync('left-'+Date.now()+'.txt','x');process.exit(require('child_process').spawnSync(process.execPath,[${J(path.join(w.root, 'check.js'))}]).status);`);
+  const r = run1(w, { ...w.cfg, check: [process.execPath, f] });
+  assert.deepEqual([r.stopped, r.landed.map((x) => x.branch), r.named.map((x) => x.row.branch)], [null, ['a1'], ['red']]);
+  assert.equal(git(w.wt, 'status', '--porcelain'), '');
+});
+
+test('GUARD the worktree: a merge the train was killed in the middle of is cleaned by the next run', () => {
+  const w = world(); const a = branch(w, 'c1', 'f.txt', 'one\nTWO\nthree\n'), b = branch(w, 'c2', 'f.txt', 'one\nzwei\nthree\n'); T.writeReady(w.data, [a]);
+  const m = (s, n) => spawnSync('git', ['-C', w.wt, '-c', 'user.name=t', '-c', 'user.email=t@t', 'merge', '--no-ff', '--no-edit', '-m', `Merge ${n} (B, test) by the landing train`, s]);
+  m(a.sha, 'c1'); assert.notEqual(m(b.sha, 'c2').status, 0, 'the second merge stops on its conflict');
+  const r = run1(w); assert.deepEqual([r.stopped, r.landed.map((x) => x.branch)], [null, ['c1']]);
+});
+
+test('the config: a worktree that is the main checkout, or a plain folder inside another checkout, is refused, and nothing there is reset', () => {
+  const w = world(); T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]);
+  fs.writeFileSync(path.join(w.repo, 'f.txt'), 'his edit\n'); fs.mkdirSync(path.join(w.repo, 'sub')); fs.writeFileSync(path.join(w.repo, 'sub', 'new.txt'), 'n');
+  for (const worktree of [w.repo, path.join(w.repo, 'sub')]) {
+    const r = run1(w, { ...w.cfg, worktree });
+    assert.match(r.stopped || '', /worktree/); assert.equal(fs.readFileSync(path.join(w.repo, 'f.txt'), 'utf8'), 'his edit\n'); assert.equal(fs.existsSync(path.join(w.repo, 'sub', 'new.txt')), true);
+  }
+});
+
+test('two trains: one that starts while another is building stops at once and leaves the worktree to the first', () => {
+  const w = world(); T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]);
+  const out = path.join(w.root, 'second.json');
+  const r = run1(w, during(w, `const r=cp.spawnSync(process.execPath,[${J(SCRIPT)},'run','--config',${J(cfgFileOf(w))}],{encoding:'utf8',env:{...process.env,CONSONANCE_DATA:${J(w.data)},CONSONANCE_PANE:''}});fs.writeFileSync(${J(out)},r.stdout.split('\\n')[0]);`));
+  const second = JSON.parse(fs.readFileSync(out, 'utf8'));
+  assert.deepEqual([second.landed, second.attempts], [[], 0]); assert.match(second.stopped || '', /another train/);
+  assert.deepEqual([r.stopped, r.landed.map((x) => x.branch)], [null, ['x1']]);
+});
+
+test('the main checkout moved to another branch during the check: nothing lands and that branch does not move', () => {
+  const w = world(); git(w.repo, 'branch', 'his', 'main'); T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]); const his = git(w.repo, 'rev-parse', 'his'), before = originMain(w);
+  const r = run1(w, during(w, `G(${J(w.repo)},'checkout','-q','his');`));
+  assert.deepEqual([git(w.repo, 'rev-parse', 'his'), originMain(w), r.landed], [his, before, []]); assert.match(r.stopped || '', /his/);
+});
+
+test('a marker that does not read is a landing cut in two, not no marker: the train stops and the file stays', () => {
+  const w = world(), m = path.join(w.data, T.MARK_NAME); T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]); fs.writeFileSync(m, '{"t":"2026');
+  const r = run1(w); assert.match(r.stopped || '', /marker/); assert.equal(fs.readFileSync(m, 'utf8'), '{"t":"2026');
+});
+
+/** A world whose remote refused the push: main holds the landing, the marker stands. */
+function cutInTwo() {
+  const w = world(); T.writeReady(w.data, [branch(w, 'r1', 'r.txt', 'r\n')]); const hook = path.join(w.origin, 'hooks', 'pre-receive');
+  fs.writeFileSync(hook, '#!/bin/sh\necho "refused by the test" >&2\nexit 1\n'); try { fs.chmodSync(hook, 0o755); } catch (_) { /* Windows */ }
+  run1(w); return { w, hook, landing: git(w.repo, 'rev-parse', 'main') };
+}
+
+test('reconcile: main holds the unpushed landing and has moved on; the landing is pushed, not reported as "nothing landed"', () => {
+  const { w, hook, landing } = cutInTwo(); fs.rmSync(hook);
+  fs.writeFileSync(path.join(w.repo, 'h.txt'), 'by hand\n'); git(w.repo, 'add', 'h.txt'); git(w.repo, 'commit', '-q', '-m', 'by hand');
+  const rc = T.reconcile(w.cfg, w.data);
+  assert.deepEqual([rc.done, originMain(w), T.readReady(w.data)], ['pushed', landing, []]);
+});
+
+test('reconcile that could not finish says so with its exit code, and the marker stays', () => {
+  const { w } = cutInTwo();
+  const r = spawnSync(process.execPath, [SCRIPT, 'reconcile', '--config', cfgFileOf(w)], { encoding: 'utf8', env: { ...process.env, CONSONANCE_DATA: w.data } });
+  assert.equal(r.status, 1, r.stdout); assert.equal(fs.existsSync(path.join(w.data, T.MARK_NAME)), true);
+});
+
+/** A landed batch whose promotion waits for a game; `had` is the build the main checkout holds before the landing. */
+async function waiting(had, cfg) {
+  const w = world(), app = path.join(w.repo, 'build', 'bin', 'app.bin'); fs.mkdirSync(path.dirname(app), { recursive: true }); if (had) fs.writeFileSync(app, had);
+  T.writeReady(w.data, [branch(w, 'g1', 'g.txt', 'g\n')]); const game = standInGame(w); const r = run1(w, cfg && cfg(w)); assert.equal(r.promoted.waiting, true); return { w, app, r, game };
+}
+
+test('promotion leaves a build that was made again in the main checkout after the landing, and writes no stamp', async () => {
+  const { w, app, game } = await waiting('an old build\n'); fs.writeFileSync(app, 'built here just now\n'); await game.end();
+  const p = T.promote(w.cfg, w.data, { wait: true });
+  assert.equal(fs.readFileSync(app, 'utf8'), 'built here just now\n'); assert.equal(p.done, false); assert.match(p.error, /app\.bin/);
+  assert.equal(fs.existsSync(path.join(w.repo, 'build', 'launch.stamp')), false);
+});
+
+test('GUARD promotion replaces the build the main checkout already had at the landing', async () => {
+  const { w, app, r, game } = await waiting('an old build\n'); await game.end();
+  assert.equal(T.promote(w.cfg, w.data, { wait: true }).done, true); assert.equal(fs.readFileSync(app, 'utf8').trim(), r.sha);
+});
+
+test('promotion that cannot write one of its files changes none of them, and says so instead of crashing', async () => {
+  const { w, app, game } = await waiting('an old build\n', (x) => during(x, `fs.mkdirSync('build/bin',{recursive:true});fs.writeFileSync('build/bin/z.dll','new');`)); await game.end();
+  const p = withFs('copyFileSync', (real, a, b, ...rest) => { if (path.basename(String(b)).startsWith('z.dll')) throw Object.assign(new Error('EBUSY: z.dll'), { code: 'EBUSY' }); return real(a, b, ...rest); }, () => T.promote(w.cfg, w.data, { wait: true }));
+  assert.equal(p.done, false); assert.match(p.error, /z\.dll/); assert.equal(fs.readFileSync(app, 'utf8'), 'an old build\n');
+  assert.deepEqual(fs.readdirSync(path.dirname(app)), ['app.bin'], 'nothing is left beside it');
+});
+
+test('a staging folder that holds a file the train did not put there is left whole, and a run whose build was not staged or promoted exits 1', () => {
+  const w = world(), staging = path.join(w.root, 'staging'), his = path.join(staging, 'his.txt'); fs.mkdirSync(staging); fs.writeFileSync(his, 'his');
+  const cfg = { ...w.cfg, promote: { ...w.cfg.promote, staging } }; T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]);
+  const r = spawnSync(process.execPath, [SCRIPT, 'run', '--config', cfgFileOf(w, cfg)], { encoding: 'utf8', env: { ...process.env, CONSONANCE_DATA: w.data, CONSONANCE_PANE: '' } });
+  assert.equal(fs.existsSync(his), true); assert.deepEqual(JSON.parse(r.stdout.split('\n')[0]).landed, ['x1'], r.stdout + r.stderr); assert.match(r.stderr, /his\.txt/); assert.equal(r.status, 1);
+});

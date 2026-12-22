@@ -276,6 +276,8 @@ function report(kind, dataDir, outDir, stateDir) {
 // ============================================================================================================
 const sleepMs = (ms) => { if (ms > 0) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); };
 
+const AGAIN = new Set(['EEXIST', 'EPERM', 'EBUSY', 'EACCES']);   // what the placing step waits out
+
 /** The complete lines of `buf` from byte `from`, and the byte after the last newline. A partial last line waits. */
 function completeLines(buf, from) {
   const last = buf.lastIndexOf(0x0a);
@@ -294,25 +296,36 @@ const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { 
 
 function takeUnionLock({ dataDir, name, now = () => new Date(), pid = process.pid }) {
   const p = path.join(dataDir, LOCK);
-  const mine = JSON.stringify({ pid, file: name, at: now().toISOString() });
+  const mine = JSON.stringify({ pid, file: name, at: now().toISOString(), token: crypto.randomBytes(8).toString('hex') });
   let stale = null;                                 // the dead holder, if we cleared one — the takeover is REPORTED
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (const until = Date.now() + LOCK_TAKE_MS; ;) {
     try {
       fs.writeFileSync(p, mine, { flag: 'wx' });
-      return stale ? { path: p, took: 'stale-takeover', stale: true, from: stale } : { path: p, took: 'fresh' };
-    } catch (e) { if (e.code !== 'EEXIST') throw e; }
-    let held = null;
-    try { held = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (_) { /* unreadable: treat as stale */ }
+      return stale ? { path: p, text: mine, took: 'stale-takeover', stale: true, from: stale } : { path: p, text: mine, took: 'fresh' };
+    } catch (e) { if (e.code !== 'EEXIST' && e.code !== 'EPERM') throw e; }
+    let st = null, held = null;
+    try { st = fs.statSync(p, { bigint: true }); held = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (_) { /* gone, or not readable yet */ }
     if (held && held.pid && alive(held.pid)) {
       throw new Error(`a union is already running (pid ${held.pid}, started ${held.at}, file ${held.file}). Close Consonance first, or wait for it to finish.`);
     }
-    stale = held || { pid: null, why: 'the lock file could not be read' };
-    fs.unlinkSync(p);                               // stale: the holder is gone
+    // A lock that does not read is one being written right now, until it is some seconds old. After that, and when its holder is dead, it is stale.
+    if (st && ((held && held.pid) || Date.now() - Number(st.mtimeMs) > LOCK_WRITE_MS) && dropLock(p, st)) { stale = held || { pid: null, why: 'the lock file could not be read' }; continue; }
+    if (Date.now() > until) throw new Error(`the union lock ${p} could not be taken in ${LOCK_TAKE_MS / 1000} s; nothing was written. Try again.`);
+    sleepMs(20);
   }
-  fs.writeFileSync(p, mine, { flag: 'w' });
-  return { path: p, took: 'stale-takeover', stale: true, from: stale };
 }
-const releaseUnionLock = (lock) => { if (lock) { try { fs.unlinkSync(lock.path); } catch (_) {} } };
+const LOCK_WRITE_MS = 3000, LOCK_TAKE_MS = 10000;
+/** Clear the stale lock `seen` (a bigint stat) describes, and only that one: two unions can find the same dead holder. The rename lets one of
+ *  them have it, and one that moved a new holder's lock by mistake puts it back. */
+function dropLock(p, seen) {
+  const aside = `${p}.stale-${process.pid}-${crypto.randomBytes(4).toString('hex')}`;
+  try { fs.renameSync(p, aside); } catch (_) { return false; }
+  let same = false; try { const got = fs.statSync(aside, { bigint: true }); same = got.ino === seen.ino && got.mtimeNs === seen.mtimeNs; } catch (_) { /* not known to be the same */ }
+  if (!same) { try { fs.linkSync(aside, p); } catch (_) { /* a third union took it meanwhile */ } }
+  fs.unlinkSync(aside);
+  return same;
+}
+const releaseUnionLock = (lock) => { if (lock) { try { if (fs.readFileSync(lock.path, 'utf8') === lock.text) fs.unlinkSync(lock.path); } catch (_) {} } };
 
 /** One receipt line. Every count field carries its UNIT IN ITS NAME (union-at-launch §5, E's §10 walk). */
 function appendReceipt(receiptsPath, obj) {
@@ -322,7 +335,7 @@ function appendReceipt(receiptsPath, obj) {
 }
 
 function writeUnion({ dataDir, name, time, hooks = {}, settleMs = 1500, now = () => new Date(), stateDir = null,
-  trigger = 'hand', stateHead = null, receiptsPath = undefined, lock = undefined, machine = null }) {
+  trigger = 'hand', stateHead = null, receiptsPath = undefined, lock = undefined, machine = null, placeMs = 30000 }) {
   const st = resolveStateDir(stateDir);            // before anything is touched: an undeclared state set refuses
   const live = path.join(dataDir, name);
   const stamp = now().toISOString().replace(/[:.]/g, '-');
@@ -381,15 +394,16 @@ function writeUnion({ dataDir, name, time, hooks = {}, settleMs = 1500, now = ()
   call('afterFreeze', { backup });
 
   // (5) PLACE, never overwrite: linkSync fails if a writer re-created the path; that file becomes a gap and is carried.
+  // A busy writer can make the path again on every try, and a loaded machine stretches the moment between the two renames, so what ends this is
+  // time, not a count. A rename refused for a moment (a scanner has the file, or it is gone again) is one more try, not the end.
   const gaps = [];
-  for (let i = 0; ; i++) {
+  for (const until = Date.now() + placeMs; ;) {
     try { fs.linkSync(tmp, live); break; } catch (e) {
-      if (e.code !== 'EEXIST' || i >= 50) {
+      if (!AGAIN.has(e.code) || Date.now() > until) {
         throw new Error(`could not place the union at ${live} (${e.code}). NOTHING IS LOST: the original is ${backup}, the union is ${tmp}${gaps.length ? `, re-created files: ${gaps.join(', ')}` : ''}`);
       }
       const g = `${live}.gap-${gaps.length + 1}-${stamp}`;
-      fs.renameSync(live, g);
-      gaps.push(g);
+      try { fs.renameSync(live, g); gaps.push(g); } catch (e2) { if (e2.code !== 'ENOENT') { e.code = e2.code; if (!AGAIN.has(e2.code)) throw e2; } sleepMs(5); }
     }
   }
   fs.unlinkSync(tmp);
