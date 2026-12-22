@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 520,
+    "BENIGN-TEST": 518,
     "BENIGN-FIXTURE": 14,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -2676,13 +2676,6 @@
       "key": "consonance/src-tauri/src/retire.rs\u0000PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")\u0000#1"
     },
     {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let p = PathBuf::from(\"C:\\\\Consonance\\\\data\\\\captures\\\\main.txt\");",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let p = PathBuf::from(\"C:\\\\Consonance\\\\data\\\\captures\\\\main.txt\");\u0000#1"
-    },
-    {
       "file": "consonance/tools/agreement-spread.js",
       "detector": "DRIVE",
       "verdict": "REVIEW",
@@ -3725,13 +3718,6 @@
       "verdict": "BENIGN-TEST",
       "text": "assert.strictEqual(stringish({ data_dir: ' C:\\\\x ' }, 'data_dir'), 'C:\\\\x');",
       "key": "consonance/tools/tell-index.test.js\u0000assert.strictEqual(stringish({ data_dir: ' C:\\\\x ' }, 'data_dir'), 'C:\\\\x');\u0000#1"
-    },
-    {
-      "file": "consonance/ui/leave.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "const FOLDER = 'D:\\\\consonance-L-20260911';",
-      "key": "consonance/ui/leave.test.js\u0000const FOLDER = 'D:\\\\consonance-L-20260911';\u0000#1"
     },
     {
       "file": "consonance/ui/pane-reopen.test.js",
