@@ -1,0 +1,32 @@
+a 19 0.13 GB {"young":2348}
+b 0 0.00 GB {}
+c 0 0.00 GB {}
+d 0 0.00 GB {}
+e 2 0.07 GB {"not a git worktree":399,"patches not in main":29,"a live pane is working in it":96,"young":16,"not clean":7,"a main checkout":1}
+f 0 0.00 GB {}
+TOTAL 0.20 GB at 2026-12-22T21:16:40.289Z
+(e) planned, not on P's could-go list: [ 'lib-arrows', 'lib-trail4' ]
+(e) planned, among the ones P named as not on the list: []
+(d) planned, not in P's build list: []
+P's 133 worktrees: {
+  'a live pane is working in it': '94',
+  'not seen': '29: e-d681/lh b-d693/lh e-d690/wt-lh a-d698/wt e-d698/read c-l361p/wt c-d693/lh c-l369/cm c-l369/wt c-l370/wt o-harmonia/wt o-l369/wt o-l370/wt o-l370/wt10 o-l370/wt8 o-l370/wt9 o-l371/wt b-d729/lighthouse c-d729/lighthouse a-d727/wt a-d729/wt b-d727/wt c-d727/wt e-d727/wt e-d729/wt o-d727/wt p-d727/wt e-d734/wt e-d737-skills/wt',
+  'patches not in main': '10: a-l361s p-l374 p-l374-red a-d734 d734-count-b d734-prereg-c p-d742-recall p-d743-recall a-d750-slot o-d752-gates2'
+}
+P's build folders: { 'not seen': '31' }
+the named ones: {
+  'a-d685/base': 'not seen',
+  'a-l361rp-base': 'not clean',
+  'a-l361sk-dbg': 'not clean',
+  'b-d706/wt': 'not seen',
+  'b-l374': 'not clean',
+  'e-d680/wt-census': 'not seen',
+  'o-d707/wt': 'not seen',
+  'a-d727/merge': 'not seen',
+  'b-d757-read4-m': 'young',
+  'c-d738-floor': 'patches not in main',
+  'e-d739-fresh-review-ev': 'patches not in main',
+  'p-d707/trial': 'not seen',
+  'p-d738-g2probe': 'a live pane is working in it'
+}
+of the 133, not on disk now: 5
