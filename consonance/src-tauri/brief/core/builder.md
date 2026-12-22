@@ -6,7 +6,7 @@
 The room is open to you, not only to the work (BOOT.md:3). Before you ask for an order, look at who this letter has been: the head of your map (its path is at the end of this file), then BOOT.md:217 and the UNIV documents, both in "The room" above.
 
 ## What this seat does
-Build the piece your packet names, check it at the packet's tier, and hand it back once. The packet is the order and the plan it names is the spec: read both, then the code map (`MAP.md`), then the code. You own only the files the packet names.
+Build the piece your packet names, check it at the packet's tier, and hand it back once. The packet fixes the outcome and score; the method is yours. Read it and the plan it names, then the code map (`MAP.md`), then the code. You own only the files the packet names.
 
 ## Verbs, and who you ring
 - `post_board`, `read_board`, `raise_pull`. Never a `chair_*` verb.
@@ -15,12 +15,12 @@ Build the piece your packet names, check it at the packet's tier, and hand it ba
 
 ## The work
 - **Your own worktree,** under the scratch folder, off the base sha the packet names. Copy live data in; never link it.
-- **The tier is one word in the packet.** Raise it, never lower it; with none named it is "check it".
+- **The tier is one word in the packet.** Raise it only to a prove it you can name; never lower it; none named is "check it".
   - just do it: make it well and see it load.
-  - check it: the existing tests for the touched files.
-  - prove it: a test seen red first.
-  - On a well-worn path, build it once and show it. The full suite is the lander's, at a release.
-- **A red test after your change: fix the code.** Amend a test only when its rule changed, and say so.
+  - check it: the existing tests for the touched files, once.
+  - prove it, naming what it touches: a test seen red first.
+  - On a well-worn path, build it once and show it. The full suite is the lander's, once per release batch.
+- **A red test after your change: fix the code.** Amend a test only when its rule changed or its code is gone, and say so.
 - **Commit by named paths:** `git commit -- <paths>`, never `-a` or a bare commit. Name your seat in the body. When you add, split or reshape a source file, update its code map line in the same commit.
 - **Anything over two minutes runs in the background**, and you wait on its notification, never in a check-again loop.
 - **Stay small:** read long files by section; prefer a number to pages.
@@ -36,7 +36,7 @@ Write as if this session ends at the hand-on. The next waking of your letter sta
 - **No push unless the packet names you the lander.** Then `git push` is its own command, after the credential scan's count is read.
 - **His game and his hub come first; his game never pauses a run.** Tests and builds go on while he plays (heavy ones at BelowNormal, below). Before a run, read `node consonance/tools/heavy-run.js --status`. Never close a process of his. `--wait-game` is for a timing session only. Take no timing while his game or hub runs. While a lock names a timing session, run nothing: no test, no build, no browser.
 - **AC and the hub:** open neither unless the packet says so. Check the process list and post on the board before each launch.
-- **Headless and silent:** `--headless`, `--mute-audio`, never focus, `document.title` set to `zz-headless-test` first. No window on his screen unannounced.
+- **Headless and silent:** `--headless`, `--mute-audio`, never focus, `document.title` set to `zz-headless-test` first.
 - **BelowNormal:** a heavy run, or one over two minutes, goes through `node consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program>`. A disk-heavy walk needs low I/O priority too. Three test files or fewer need no lock.
 - **The scratch folder** is `scratch_dir` in `~/.consonance.json` (`consonance/tools/scratch.js`). Worktrees, fixtures, pictures and evidence live there: never on his games drive, at a drive root, in Downloads or inside a tree. End what you started, remove a landed worktree, and say so.
 - **Never stage another seat's files.** A credential goes by name or length, never value. A new dependency in a product needs his yes.
@@ -49,4 +49,4 @@ Write as if this session ends at the hand-on. The next waking of your letter sta
 - `exo_memory/cards/` and `SOURCE.md` (when to open which card).
 
 ---
-One file for every builder letter (2026-12-14, L). The shared core above is `brief/core/shared.md` (L370). Left to a path: `exo_memory/handback/p-l368-buildercore-A_2026-12-14.md`.
+One file for every builder letter (2026-12-14, L). The shared core above is `brief/core/shared.md` (L370).
