@@ -1,0 +1,1 @@
+const m=require('./map.json'),v=require('./verdicts.json'),n={};for(const q in m){const k=m[q].k+' '+v[q][0];(n[k]=n[k]||[]).push(q+'='+m[q].id)}for(const k in n)console.log(k,n[k].length,n[k].join(' '));

@@ -1,0 +1,10 @@
+// node lastuse.cjs <part> <parts>: for every script in unnamed.json, each shell command in the transcripts that runs it (not its test): the count and the newest date
+const fs=require('fs'),path=require('path'),rl=require('readline'),os=require('os');const un=JSON.parse(fs.readFileSync('unnamed.json','utf8')),[part,parts]=process.argv.slice(2).map(Number);
+const names=[...new Set([...un.map(o=>path.basename(o.f)),'heavy-run.js','chain-status.js','touched-tests.js','credit-pace.js'])],esc=s=>s.replace(/[.]/g,'\\.'),any=new RegExp('('+names.map(esc).join('|')+')','g');
+const run=n=>new RegExp('(node|python3?|py|bash|sh|powershell|pwsh|cmd|-File|&)\\b[^\\n|;&]{0,160}?(?<![\\w-])'+esc(n)+'(?!\\w)'),runs=Object.fromEntries(names.map(n=>[n,run(n)]));
+const files=[];const W=(function w(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())w(p);else if(e.name.endsWith('.jsonl'))files.push([p,fs.statSync(p).size]);}});for(const r of ['.claude/projects','.claude/consonance-attic'])W(path.join(os.homedir(),r));
+files.sort((a,b)=>b[1]-a[1]);const mine=files.filter((_,i)=>i%parts===part);const out={};
+(async()=>{let first='9999';for(const [f] of mine){for await(const l of rl.createInterface({input:fs.createReadStream(f,{highWaterMark:1<<20}),crlfDelay:Infinity})){if(l.length>4e6||!l.includes('"tool_use"')||!l.includes('"command"'))continue;any.lastIndex=0;if(!any.test(l)){continue;}
+let o;try{o=JSON.parse(l);}catch{continue;}const ts=(o.timestamp||'').slice(0,10);for(const c of (o.message&&Array.isArray(o.message.content)?o.message.content:[])){if(c.type!=='tool_use'||!c.input||typeof c.input.command!=='string')continue;const k=c.input.command;
+for(const n of names){if(!k.includes(n))continue;const r=runs[n].test(k)&&!/--check\b/.test(k);const u=out[n]||(out[n]={runs:0,last:'',named:0,lastNamed:''});if(r){u.runs++;if(ts>u.last)u.last=ts;}else{u.named++;if(ts>u.lastNamed)u.lastNamed=ts;}}}}}
+fs.writeFileSync(`useB${part}.json`,JSON.stringify(out));console.log(part,'files',mine.length);})();

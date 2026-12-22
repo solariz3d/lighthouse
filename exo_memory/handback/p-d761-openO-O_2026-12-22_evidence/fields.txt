@@ -1,0 +1,7 @@
+open places [33m6[39m STAYED GREEN
+lap places [33m5[39m STAYED GREEN
+holder places [33m2[39m STAYED GREEN
+age_ms places [33m2[39m RED
+self_reported places [33m5[39m RED
+also_open places [33m3[39m RED
+unreadable places [33m5[39m STAYED GREEN

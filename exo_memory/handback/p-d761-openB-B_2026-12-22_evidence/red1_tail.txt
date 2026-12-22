@@ -1,0 +1,36 @@
+     Running unittests src\main.rs (G:/consonance-temp/b-lap3-target\debug\deps\consonance-99995e0d7afe289f.exe)
+
+running 3 tests
+test graph::still_open_tests::a_graph_packet_refused_after_it_was_queued_is_told_to_someone ... FAILED
+test graph::still_open_tests::a_green_that_arrives_late_does_not_end_the_work_begun_since_the_hand_on ... FAILED
+test graph::still_open_tests::a_lap_is_not_registered_again_while_a_hand_on_of_it_runs ... FAILED
+
+failures:
+
+---- graph::still_open_tests::a_graph_packet_refused_after_it_was_queued_is_told_to_someone stdout ----
+
+thread 'graph::still_open_tests::a_graph_packet_refused_after_it_was_queued_is_told_to_someone' (25624) panicked at src\graph.rs:4194:13:
+assertion `left != right` failed: nobody hears that this was refused: [graph:D997 →a] Your packet: exo_memory/loop/p.md. Yours is a first step of this lap's graph. When you finish, write your hand-back to exo_memory/handback/h.md and call hand_on with its absolute path where you wrote it (a worktree's file reaches the room's checkout only at the land).
+  left: Nobody
+ right: Nobody
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- graph::still_open_tests::a_green_that_arrives_late_does_not_end_the_work_begun_since_the_hand_on stdout ----
+
+thread 'graph::still_open_tests::a_green_that_arrives_late_does_not_end_the_work_begun_since_the_hand_on' (19968) panicked at src\graph.rs:4163:9:
+the fresh start is timed from the green, so a turn begun while the gates ran is not seen and its session is ended
+
+---- graph::still_open_tests::a_lap_is_not_registered_again_while_a_hand_on_of_it_runs stdout ----
+
+thread 'graph::still_open_tests::a_lap_is_not_registered_again_while_a_hand_on_of_it_runs' (18504) panicked at src\graph.rs:4183:9:
+registered beside a running hand_on: Ok("register_graph: D997 exo_memory/loop/graph_D997.json registered, git-blob aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, 176 bytes, 1 node(s), 0 edge(s); hand_on refuses it if the file changes")
+
+
+failures:
+    graph::still_open_tests::a_graph_packet_refused_after_it_was_queued_is_told_to_someone
+    graph::still_open_tests::a_green_that_arrives_late_does_not_end_the_work_begun_since_the_hand_on
+    graph::still_open_tests::a_lap_is_not_registered_again_while_a_hand_on_of_it_runs
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 2219 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--bin consonance`
