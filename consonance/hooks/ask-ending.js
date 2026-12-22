@@ -25,7 +25,7 @@ const WATCHDOG_MS = 5000, TAIL_BYTES = 4 * 1024 * 1024;
 // C's M1 pattern, verbatim from the measuring script (cm/turns.js:10), applied as M1 applied it: to the reply's last non-empty line.
 const ASK = /(want me to|should i|shall i|would you like me to|do you want me to|would you like to|want to (?:try|go|do|see)|ready for me to)[^?]{0,200}\?\s*\**\s*$/i;
 // M1's relay prompts (cm/turns.js), and the graph edge's label, which is newer: turns the user did not start.
-const RELAY = (txt) => /^\s*\[(keep-warm|chair:|pane:|graph:|lib)/i.test(txt) || /<pasted_content|<task-notification|<command-name>|<local-command|<system-reminder>/.test(txt);
+const RELAY = (txt) => /^\s*\[(keep-warm|start,|chair:|pane:|graph:|lib)/i.test(txt) || /<pasted_content|<task-notification|<command-name>|<local-command|<system-reminder>/.test(txt);
 const SECRET_SHAPES = [
   /\bsk-or-[A-Za-z0-9_-]{16,}/g, /\bsk-ant-[A-Za-z0-9_-]{16,}/g, /\bvck_[A-Za-z0-9_-]{16,}/g, /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}/g,
   /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}|\bgithub_pat_[A-Za-z0-9_]{22,}/g, /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g, /-----BEGIN [A-Z ]*PRIVATE KEY-----/g,

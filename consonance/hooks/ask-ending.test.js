@@ -42,6 +42,7 @@ test('pass: an ending that states the judgment is logged as not matched, without
 });
 test('the row says whether the turn was the user\'s (M1 counts only those) and whether it asked with AskUserQuestion', () => {
   assert.equal(run([user('[keep-warm, from the chair] Reply with exactly: ok'), assistant(T('ok'))]).rows[0].promptKind, 'relay');
+  assert.equal(run([user('[start, from the app — not the keeper] look into the room'), assistant(T('I looked.'))]).rows[0].promptKind, 'relay');
   const q = run([user('which db?'), assistant({ type: 'tool_use', id: 'u1', name: 'AskUserQuestion', input: {} }, T('Should I use Postgres?'))]);
   assert.equal(q.rows[0].auq, true); assert.equal(q.rows[0].matched, true);
 });
