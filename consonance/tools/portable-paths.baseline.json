@@ -1682,6 +1682,251 @@
       "key": "consonance/src-tauri/gen-deck.ps1\u0000$src = \"$env:USERPROFILE\\.claude\\projects\\C--Users-zackn-OneDrive-Desktop-606\\memory\"\u0000#1"
     },
     {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "\"base\": \"C:/Users/someone/claude-instances\",",
+      "key": "consonance/src-tauri/src/base.rs\u0000\"base\": \"C:/Users/someone/claude-instances\",\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "\"data_dir\": \"C:/Consonance/data\",",
+      "key": "consonance/src-tauri/src/base.rs\u0000\"data_dir\": \"C:/Consonance/data\",\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "\"data_dir\": \"C:\\\\Consonance\\\\data\",",
+      "key": "consonance/src-tauri/src/base.rs\u0000\"data_dir\": \"C:\\\\Consonance\\\\data\",\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "\"instances_dir\": \"C:/Consonance/instances\",",
+      "key": "consonance/src-tauri/src/base.rs\u0000\"instances_dir\": \"C:/Consonance/instances\",\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "\"instances_dir\": \"C:\\\\Consonance\\\\instances\",",
+      "key": "consonance/src-tauri/src/base.rs\u0000\"instances_dir\": \"C:\\\\Consonance\\\\instances\",\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "\"room_path\": \"C:/room/BOOT.md\",",
+      "key": "consonance/src-tauri/src/base.rs\u0000\"room_path\": \"C:/room/BOOT.md\",\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "\"room_path\": \"C:\\\\room\\\\BOOT.md\",",
+      "key": "consonance/src-tauri/src/base.rs\u0000\"room_path\": \"C:\\\\room\\\\BOOT.md\",\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "\"state_dir\": \"C:/Consonance/state\",",
+      "key": "consonance/src-tauri/src/base.rs\u0000\"state_dir\": \"C:/Consonance/state\",\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(after[\"data_dir\"], \"E:/elsewhere/data\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(after[\"data_dir\"], \"E:/elsewhere/data\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(after[\"instances_dir\"], \"C:/Consonance/instances\", \"an owned key the tab did not change moved\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(after[\"instances_dir\"], \"C:/Consonance/instances\", \"an owned key the tab did not change moved\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");\u0000#2"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");\u0000#3"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(cfg.instances_dir, r\"C:\\Consonance\\instances\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(cfg.instances_dir, r\"C:\\Consonance\\instances\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(cfg.instances_dir, r\"C:\\Consonance\\instances\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(cfg.instances_dir, r\"C:\\Consonance\\instances\");\u0000#2"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(cfg.instances_dir, r\"C:\\keep\\me\", \"a good field survives a bad neighbour\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(cfg.instances_dir, r\"C:\\keep\\me\", \"a good field survives a bad neighbour\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(cfg.room_path, r\"C:\\room\\BOOT.md\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(cfg.room_path, r\"C:\\room\\BOOT.md\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(cfg.room_path, r\"C:\\room\\BOOT.md\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(cfg.room_path, r\"C:\\room\\BOOT.md\");\u0000#2"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(encode_cwd(\"C:\\\\a b.c_d\"), \"C--a-b-c-d\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(encode_cwd(\"C:\\\\a b.c_d\"), \"C--a-b-c-d\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(encode_cwd(\"C:\\\\Consonance\\\\instances\\\\main\"), \"C--Consonance-instances-main\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(encode_cwd(\"C:\\\\Consonance\\\\instances\\\\main\"), \"C--Consonance-instances-main\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(encode_cwd(\"C:\\\\Users\\\\nname\\\\Desktop\\\\brain rot\"), \"C--Users-nname-Desktop-brain-rot\");",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(encode_cwd(\"C:\\\\Users\\\\nname\\\\Desktop\\\\brain rot\"), \"C--Users-nname-Desktop-brain-rot\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(repo_root_from_room_path(r\"D:\\BOOT.md\"), None);",
+      "key": "consonance/src-tauri/src/base.rs\u0000assert_eq!(repo_root_from_room_path(r\"D:\\BOOT.md\"), None);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "cfg.data_dir = \"E:/elsewhere/data\".into();",
+      "key": "consonance/src-tauri/src/base.rs\u0000cfg.data_dir = \"E:/elsewhere/data\".into();\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "fs::write(data.join(\"panes.json\"), \"[{\\\"pane\\\": \\\"22222222-2222-4222-8222-222222222222\\\", \\\"cwd\\\": \\\"C:\\\\\\\\x\\\", \\\"la\").unwrap();",
+      "key": "consonance/src-tauri/src/base.rs\u0000fs::write(data.join(\"panes.json\"), \"[{\\\"pane\\\": \\\"22222222-2222-4222-8222-222222222222\\\", \\\"cwd\\\": \\\"C:\\\\\\\\x\\\", \\\"la\").unwrap();\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);",
+      "key": "consonance/src-tauri/src/base.rs\u0000let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let (cfg, bad) = parse_config(r#\"{\"data_dir\":\" C:\\\\Consonance\\\\data \"}\"#);",
+      "key": "consonance/src-tauri/src/base.rs\u0000let (cfg, bad) = parse_config(r#\"{\"data_dir\":\" C:\\\\Consonance\\\\data \"}\"#);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let json = r#\"{\"instances_dir\":\"C:\\\\keep\\\\me\",\"ambient_lat\":{\"nested\":\"nonsense\"}}\"#;",
+      "key": "consonance/src-tauri/src/base.rs\u0000let json = r#\"{\"instances_dir\":\"C:\\\\keep\\\\me\",\"ambient_lat\":{\"nested\":\"nonsense\"}}\"#;\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let json = r#\"{\"room_path\":\"C:\\\\room\\\\BOOT.md\",\"instances_dir\":\"C:\\\\Consonance\\\\instances\",\"data_dir\":\"C:\\\\Consonance\\\\data\",\"ambient_lat\":\"50.4452\",\"ambient_lon\":\"-104.6189\",\"ambient_label\":\"Regina, Saskatchewan\",\"ambient_tz\":\"America/Regina\",\"run_preset\":\"turbo\",\"api_credit_helpers\":true}\"#;",
+      "key": "consonance/src-tauri/src/base.rs\u0000let json = r#\"{\"room_path\":\"C:\\\\room\\\\BOOT.md\",\"instances_dir\":\"C:\\\\Consonance\\\\instances\",\"data_dir\":\"C:\\\\Consonance\\\\data\",\"ambient_lat\":\"50.4452\",\"ambient_lon\":\"-104.6189\",\"ambient_label\":\"Regina, Saskatchewan\",\"ambient_tz\":\"America/Regina\",\"run_preset\":\"turbo\",\"api_credit_helpers\":true}\"#;\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "repo_root_from_room_path(r\"D:\\somewhere\\else\\checkout\\exo_memory\\BOOT.md\"),",
+      "key": "consonance/src-tauri/src/base.rs\u0000repo_root_from_room_path(r\"D:\\somewhere\\else\\checkout\\exo_memory\\BOOT.md\"),\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "set_pane_kept(\"11111111-1111-4111-8111-111111111111\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), false);",
+      "key": "consonance/src-tauri/src/base.rs\u0000set_pane_kept(\"11111111-1111-4111-8111-111111111111\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), false);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "set_pane_kept(\"11111111-1111-4111-8111-111111111111\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), true);",
+      "key": "consonance/src-tauri/src/base.rs\u0000set_pane_kept(\"11111111-1111-4111-8111-111111111111\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), true);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "set_pane_kept(\"33333333-3333-4333-8333-333333333333\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), true);",
+      "key": "consonance/src-tauri/src/base.rs\u0000set_pane_kept(\"33333333-3333-4333-8333-333333333333\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), true);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "set_pane_kept(\"66666666-6666-4666-8666-666666666666\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), true);",
+      "key": "consonance/src-tauri/src/base.rs\u0000set_pane_kept(\"66666666-6666-4666-8666-666666666666\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), true);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "set_pane_kept(pane.into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), false);",
+      "key": "consonance/src-tauri/src/base.rs\u0000set_pane_kept(pane.into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), false);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/base.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "Some(PathBuf::from(r\"D:\\somewhere\\else\\checkout\"))",
+      "key": "consonance/src-tauri/src/base.rs\u0000Some(PathBuf::from(r\"D:\\somewhere\\else\\checkout\"))\u0000#1"
+    },
+    {
       "file": "consonance/src-tauri/src/bin/capture_probe.rs",
       "detector": "DRIVE",
       "verdict": "FATAL-USER",
@@ -2056,153 +2301,6 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "\"base\": \"C:/Users/someone/claude-instances\",",
-      "key": "consonance/src-tauri/src/main.rs\u0000\"base\": \"C:/Users/someone/claude-instances\",\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "\"data_dir\": \"C:/Consonance/data\",",
-      "key": "consonance/src-tauri/src/main.rs\u0000\"data_dir\": \"C:/Consonance/data\",\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "\"data_dir\": \"C:\\\\Consonance\\\\data\",",
-      "key": "consonance/src-tauri/src/main.rs\u0000\"data_dir\": \"C:\\\\Consonance\\\\data\",\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "\"instances_dir\": \"C:/Consonance/instances\",",
-      "key": "consonance/src-tauri/src/main.rs\u0000\"instances_dir\": \"C:/Consonance/instances\",\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "\"instances_dir\": \"C:\\\\Consonance\\\\instances\",",
-      "key": "consonance/src-tauri/src/main.rs\u0000\"instances_dir\": \"C:\\\\Consonance\\\\instances\",\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "\"room_path\": \"C:/room/BOOT.md\",",
-      "key": "consonance/src-tauri/src/main.rs\u0000\"room_path\": \"C:/room/BOOT.md\",\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "\"room_path\": \"C:\\\\room\\\\BOOT.md\",",
-      "key": "consonance/src-tauri/src/main.rs\u0000\"room_path\": \"C:\\\\room\\\\BOOT.md\",\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "\"state_dir\": \"C:/Consonance/state\",",
-      "key": "consonance/src-tauri/src/main.rs\u0000\"state_dir\": \"C:/Consonance/state\",\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(after[\"data_dir\"], \"E:/elsewhere/data\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(after[\"data_dir\"], \"E:/elsewhere/data\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(after[\"instances_dir\"], \"C:/Consonance/instances\", \"an owned key the tab did not change moved\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(after[\"instances_dir\"], \"C:/Consonance/instances\", \"an owned key the tab did not change moved\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");\u0000#2"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");\u0000#3"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(cfg.instances_dir, r\"C:\\Consonance\\instances\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.instances_dir, r\"C:\\Consonance\\instances\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(cfg.instances_dir, r\"C:\\Consonance\\instances\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.instances_dir, r\"C:\\Consonance\\instances\");\u0000#2"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(cfg.instances_dir, r\"C:\\keep\\me\", \"a good field survives a bad neighbour\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.instances_dir, r\"C:\\keep\\me\", \"a good field survives a bad neighbour\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(cfg.room_path, r\"C:\\room\\BOOT.md\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.room_path, r\"C:\\room\\BOOT.md\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(cfg.room_path, r\"C:\\room\\BOOT.md\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.room_path, r\"C:\\room\\BOOT.md\");\u0000#2"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(encode_cwd(\"C:\\\\a b.c_d\"), \"C--a-b-c-d\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(encode_cwd(\"C:\\\\a b.c_d\"), \"C--a-b-c-d\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(encode_cwd(\"C:\\\\Consonance\\\\instances\\\\main\"), \"C--Consonance-instances-main\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(encode_cwd(\"C:\\\\Consonance\\\\instances\\\\main\"), \"C--Consonance-instances-main\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(encode_cwd(\"C:\\\\Users\\\\nname\\\\Desktop\\\\brain rot\"), \"C--Users-nname-Desktop-brain-rot\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(encode_cwd(\"C:\\\\Users\\\\nname\\\\Desktop\\\\brain rot\"), \"C--Users-nname-Desktop-brain-rot\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "assert_eq!(g(r\"\\\\?\\C:\\a\\core\\main.md\"), r\"C:\\a\\core\\main.md\", \"a verbatim drive path\");",
       "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(g(r\"\\\\?\\C:\\a\\core\\main.md\"), r\"C:\\a\\core\\main.md\", \"a verbatim drive path\");\u0000#1"
     },
@@ -2261,13 +2359,6 @@
       "verdict": "BENIGN-TEST",
       "text": "assert_eq!(reopen_seat(Some(\"C:/main\".to_string()), \"main\", &[], MAIN_SID), (pane_exit::Seat::Fixed, Some(\"C:/main\".to_string())));",
       "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(reopen_seat(Some(\"C:/main\".to_string()), \"main\", &[], MAIN_SID), (pane_exit::Seat::Fixed, Some(\"C:/main\".to_string())));\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(repo_root_from_room_path(r\"D:\\BOOT.md\"), None);",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(repo_root_from_room_path(r\"D:\\BOOT.md\"), None);\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2371,36 +2462,8 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "cfg.data_dir = \"E:/elsewhere/data\".into();",
-      "key": "consonance/src-tauri/src/main.rs\u0000cfg.data_dir = \"E:/elsewhere/data\".into();\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "const FILE: &str = \"C:/room/exo_memory/research/zz_update.md\";",
       "key": "consonance/src-tauri/src/main.rs\u0000const FILE: &str = \"C:/room/exo_memory/research/zz_update.md\";\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "fs::write(data.join(\"panes.json\"), \"[{\\\"pane\\\": \\\"22222222-2222-4222-8222-222222222222\\\", \\\"cwd\\\": \\\"C:\\\\\\\\x\\\", \\\"la\").unwrap();",
-      "key": "consonance/src-tauri/src/main.rs\u0000fs::write(data.join(\"panes.json\"), \"[{\\\"pane\\\": \\\"22222222-2222-4222-8222-222222222222\\\", \\\"cwd\\\": \\\"C:\\\\\\\\x\\\", \\\"la\").unwrap();\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);",
-      "key": "consonance/src-tauri/src/main.rs\u0000let (c, bad) = parse_config(r#\"{\"data_dir\":\"C:/d\"}\"#);\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let (cfg, bad) = parse_config(r#\"{\"data_dir\":\" C:\\\\Consonance\\\\data \"}\"#);",
-      "key": "consonance/src-tauri/src/main.rs\u0000let (cfg, bad) = parse_config(r#\"{\"data_dir\":\" C:\\\\Consonance\\\\data \"}\"#);\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2450,20 +2513,6 @@
       "verdict": "BENIGN-TEST",
       "text": "let inst = Path::new(r\"C:\\Consonance\\instances\");",
       "key": "consonance/src-tauri/src/main.rs\u0000let inst = Path::new(r\"C:\\Consonance\\instances\");\u0000#3"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let json = r#\"{\"instances_dir\":\"C:\\\\keep\\\\me\",\"ambient_lat\":{\"nested\":\"nonsense\"}}\"#;",
-      "key": "consonance/src-tauri/src/main.rs\u0000let json = r#\"{\"instances_dir\":\"C:\\\\keep\\\\me\",\"ambient_lat\":{\"nested\":\"nonsense\"}}\"#;\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let json = r#\"{\"room_path\":\"C:\\\\room\\\\BOOT.md\",\"instances_dir\":\"C:\\\\Consonance\\\\instances\",\"data_dir\":\"C:\\\\Consonance\\\\data\",\"ambient_lat\":\"50.4452\",\"ambient_lon\":\"-104.6189\",\"ambient_label\":\"Regina, Saskatchewan\",\"ambient_tz\":\"America/Regina\",\"run_preset\":\"turbo\",\"api_credit_helpers\":true}\"#;",
-      "key": "consonance/src-tauri/src/main.rs\u0000let json = r#\"{\"room_path\":\"C:\\\\room\\\\BOOT.md\",\"instances_dir\":\"C:\\\\Consonance\\\\instances\",\"data_dir\":\"C:\\\\Consonance\\\\data\",\"ambient_lat\":\"50.4452\",\"ambient_lon\":\"-104.6189\",\"ambient_label\":\"Regina, Saskatchewan\",\"ambient_tz\":\"America/Regina\",\"run_preset\":\"turbo\",\"api_credit_helpers\":true}\"#;\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2541,55 +2590,6 @@
       "verdict": "BENIGN-TEST",
       "text": "let root = Path::new(r\"C:\\consonance-scratch\");",
       "key": "consonance/src-tauri/src/main.rs\u0000let root = Path::new(r\"C:\\consonance-scratch\");\u0000#3"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "repo_root_from_room_path(r\"D:\\somewhere\\else\\checkout\\exo_memory\\BOOT.md\"),",
-      "key": "consonance/src-tauri/src/main.rs\u0000repo_root_from_room_path(r\"D:\\somewhere\\else\\checkout\\exo_memory\\BOOT.md\"),\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "set_pane_kept(\"11111111-1111-4111-8111-111111111111\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), false);",
-      "key": "consonance/src-tauri/src/main.rs\u0000set_pane_kept(\"11111111-1111-4111-8111-111111111111\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), false);\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "set_pane_kept(\"11111111-1111-4111-8111-111111111111\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), true);",
-      "key": "consonance/src-tauri/src/main.rs\u0000set_pane_kept(\"11111111-1111-4111-8111-111111111111\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), true);\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "set_pane_kept(\"33333333-3333-4333-8333-333333333333\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), true);",
-      "key": "consonance/src-tauri/src/main.rs\u0000set_pane_kept(\"33333333-3333-4333-8333-333333333333\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), true);\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "set_pane_kept(\"66666666-6666-4666-8666-666666666666\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), true);",
-      "key": "consonance/src-tauri/src/main.rs\u0000set_pane_kept(\"66666666-6666-4666-8666-666666666666\".into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), true);\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "set_pane_kept(pane.into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), false);",
-      "key": "consonance/src-tauri/src/main.rs\u0000set_pane_kept(pane.into(), \"C:\\\\somewhere\".into(), \"a pane\".into(), false);\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "Some(PathBuf::from(r\"D:\\somewhere\\else\\checkout\"))",
-      "key": "consonance/src-tauri/src/main.rs\u0000Some(PathBuf::from(r\"D:\\somewhere\\else\\checkout\"))\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/mcp.rs",
