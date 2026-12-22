@@ -1,0 +1,132 @@
+{
+  "lap": "L401",
+  "base": {
+    "C:/Consonance/lighthouse": "6f6b5edc9232520d7138359f9ad65b266b77fdec"
+  },
+  "nodes": [
+    {
+      "id": "split",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_l401_split_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l401-split-A_2026-12-22.md",
+      "allow": [
+        "consonance/src-tauri/src/*.rs",
+        "consonance/src-tauri/tests/*.rs",
+        "consonance/hooks/*.test.js",
+        "consonance/hooks/jev-flags.js",
+        "consonance/tools/*.test.js",
+        "consonance/tools/app-source*.js",
+        "consonance/tools/corpus-age.js",
+        "consonance/tools/forget-rate.js",
+        "consonance/tools/gen-consumer.js",
+        "consonance/tools/jev-*.js",
+        "consonance/tools/reply-slot.mutants.js",
+        "consonance/tools/touched-tests.js",
+        "consonance/ui/*.test.js",
+        "consonance/ui/message-waiting.js",
+        "consonance/ui/index.html",
+        "dev/mutation/*.js",
+        "jev/bin/*.js",
+        "jev/test/*.js",
+        "exo_memory/loop/read_l401_split_2026-12-22.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "lapgates",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_l401_lapgates_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l401-lapgates-E_2026-12-22.md",
+      "allow": [
+        "consonance/src-tauri/src/graph_gates.rs",
+        "consonance/src-tauri/src/graph_register.rs",
+        "consonance/src-tauri/src/lap_holders.rs",
+        "consonance/src-tauri/src/graph.rs",
+        "consonance/src-tauri/src/mcp.rs",
+        "consonance/hooks/tier-gate*.js",
+        "consonance/hooks/dispatch-gate*.js",
+        "consonance/tools/tier-gate*.js",
+        "consonance/tools/lap-gate*.js",
+        "consonance/tools/lap-open*.js",
+        "consonance/GATES.md",
+        "consonance/src-tauri/brief/COMMITTEE.md",
+        "consonance/src-tauri/brief/BUILDING.md",
+        "exo_memory/loop/read_l401_lapgates_2026-12-22.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "opening",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l401_opening_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l401-opening-C_2026-12-22.md",
+      "allow": [
+        "consonance/launch.ps1",
+        "consonance/launch*.test.js",
+        "consonance/restore-main.ps1",
+        "consonance/restore-main*.test.js",
+        "dev/rebuild-on-close.ps1",
+        "dev/rebuild-on-close*.test.js",
+        "consonance/ui/term.js",
+        "consonance/ui/app.js",
+        "consonance/ui/*.test.js",
+        "exo_memory/loop/read_l401_opening_2026-12-22.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "tools",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_l401_tools_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l401-tools-B_2026-12-22.md",
+      "allow": [
+        "consonance/tools/landing-train*",
+        "consonance/tools/scratch*.js",
+        "consonance/tools/janitor*.js",
+        "consonance/tools/state-sync*.js",
+        "consonance/tools/state-manifest*.js",
+        "consonance/tools/handoff-check*.js",
+        "consonance/tools/ledger-union*.js",
+        "exo_memory/loop/read_l401_tools_2026-12-22.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "hooks",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l401_hooks_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l401-hooks-P_2026-12-22.md",
+      "allow": [
+        "consonance/hooks/*.js",
+        "dev/shell/**",
+        "consonance/tools/launch-selfinstall*.js",
+        "consonance/tools/landed-live*.js",
+        "exo_memory/loop/read_l401_hooks_2026-12-22.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "deletegate",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_l401_deletegate_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l401-deletegate-O_2026-12-22.md",
+      "allow": [
+        "consonance/hooks/delete-gate*.js",
+        "consonance/hooks/push-gate*.js",
+        "consonance/tools/delete-gate*.js",
+        "consonance/tools/push-gate*.js",
+        "exo_memory/loop/read_l401_deletegate_2026-12-22.md"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "verdict"
+  ]
+}
