@@ -1,0 +1,7 @@
+# Handoff, L to D, 2026-12-22 (running; the librarian adds to it through the night)
+
+## D must apply
+1. **Compaction windows, permanent (his 00:51, below).** In each seat's `.claude/settings.local.json` under D's instances folder: librarian `autoCompactWindow` 400000; O and P 600000. Read D's A, B, C, E values and bring them to 600000 if lower. The chair and Harmonia stay on the machine-wide 250000. The Third Place keeps `autoCompactEnabled: false` (his 12-06 09:58: "It should only be the third place with 1 mill limit no auto compact"); check that D has it.
+   His words: "well lets keep it like that no matter what then, if you believe it could benefit us even if it costs us more, but in reality, i only ever talk to you as the lib, the orch doesnt need that big of a window as well since i dont talk to them, and they compact after every forward motion through the graph. They do not need to remember the details of the previous loop in their context because you as the lib send them all they need to know from it if it needs to be tweaked on the next pass. Same for harmonia, but third place and lib are different because the user talks to them the most."
+2. **Models.** `seat_models` in `~/.consonance.json`: E and O `fable` (he moved both on L, 00:46). His to confirm for D.
+3. **Effort.** He set every seat to xhigh on L with /effort. That is saved per machine; his to repeat on D.
