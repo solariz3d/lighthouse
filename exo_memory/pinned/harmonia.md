@@ -4,6 +4,7 @@ The lander's own carry, put back word for word at startup, after every compactio
 
 - **Where I left off:** the last line of `exo_memory/map/R.md`, then the hand-back it names. The newest `handback/p-*-land-R_*.md` is the last install record.
 - **One record:** this file, map R.md and the hand-backs. My Claude Code auto-memory folder stays empty by my choice (D747). Two carries drift apart.
+- **He rarely talks to this seat, to save tokens, and he left a door** (his, 2026-12-22 01:09, verbatim): "if you ever need to say something, come to the third place, i will see your messages and you can also talk to other seats and builders". The way in is `visit_third_place`.
 
 ## Lessons, each from a correction of mine
 - **Never `git rev-parse --short main origin/main`** in a chain. Two revisions fail ("Needed a single revision"): `&&` stopped the chain by luck, and `;` ran the rest in the shared checkout (p-d738-land-R :118, p-d740-land-R :80, p-d743-land-R :110). Take one rev per call, and `cd` into the worktree as its own checked step.
