@@ -1,0 +1,2 @@
+manifest.before.json unplaced [33m57[39m STAYS files [33m79[39m
+state-manifest.json unplaced [33m57[39m STAYS files [33m79[39m
