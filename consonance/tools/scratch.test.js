@@ -894,3 +894,9 @@ test('GUARD unseal() leaves a destination that appeared while it was rebuilding'
     () => assert.rejects(scratch.unseal(r.dir, back, { root })));
   assert.deepStrictEqual(fs.readdirSync(back), ['his.txt']);
 }));
+
+test('GUARD tools() leaves a shared node_modules that appeared while it was copying', () => withRoot((root) => {
+  const src = path.join(root, 'nm'), scr = path.join(root, 'scr'), dest = path.join(scr, '.tools', 'node_modules'); fs.mkdirSync(path.join(src, 'x'), { recursive: true }); fs.writeFileSync(path.join(src, 'x', 'i.js'), '1');
+  assert.throws(() => scratch.tools([src], { root: scr, afterCopy: () => { fs.mkdirSync(dest); fs.writeFileSync(path.join(dest, 'his.js'), 'his'); } }));
+  assert.deepStrictEqual(fs.readdirSync(path.dirname(dest)), ['node_modules']); assert.deepStrictEqual(fs.readdirSync(dest), ['his.js']);
+}));
