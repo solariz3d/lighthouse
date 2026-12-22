@@ -1022,7 +1022,7 @@ fn no_prompt_for(skip_perms: bool, managed: bool, builder_name: bool, raw_config
         return false;
     }
     // Only an explicit `false` turns it off; a missing key, another value or an unreadable config leaves it on.
-    match raw_config.and_then(|r| serde_json::from_str::<serde_json::Value>(r).ok()) {
+    match raw_config.and_then(|r| serde_json::from_str::<serde_json::Value>(r.trim_start_matches('\u{feff}')).ok()) {
         Some(v) => v.get("builder_no_prompt").and_then(|x| x.as_bool()) != Some(false),
         None => true,
     }
@@ -2518,6 +2518,10 @@ mod floor_launch_tests {
 mod no_prompt_tests {
     use super::*;
 
+    #[test]
+    fn a_byte_order_mark_at_the_start_does_not_hide_the_off_switch() {
+        assert!(!no_prompt_for(true, true, true, Some("\u{feff}{\"builder_no_prompt\": false}")), "an off switch behind a byte-order mark reads as on");
+    }
     #[test]
     fn a_builder_pane_gets_the_no_prompt_settings() {
         assert!(no_prompt_for(true, true, true, None), "a sibling- pane under the instances root, with skip_perms");

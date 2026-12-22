@@ -40,7 +40,7 @@ pub struct Listing {
 /// is not JSON all give an empty listing: the feature does nothing.
 pub fn listing(raw_config: Option<&str>, housed_letters: &[String]) -> Listing {
     let mut out = Listing::default();
-    let Some(v) = raw_config.and_then(|r| serde_json::from_str::<serde_json::Value>(r).ok()) else { return out };
+    let Some(v) = raw_config.and_then(|r| serde_json::from_str::<serde_json::Value>(r.trim_start_matches('\u{feff}')).ok()) else { return out };
     let Some(list) = v.get(KEY).and_then(|x| x.as_array()) else { return out };
     for e in list {
         let Some(s) = e.as_str().map(str::trim).filter(|s| !s.is_empty()) else {
@@ -593,6 +593,11 @@ mod tests {
         let l = listing(Some(&cfg(r#"["B"]"#)), &[]);
         assert_eq!(at_ring(l.has("B"), HANDBACK), Some(Ok(())));
         assert_eq!(after_turn(true, &[], Some(918_178), DIAL), Ok(918_178));
+    }
+    #[test]
+    fn a_byte_order_mark_at_the_start_does_not_empty_the_listing() {
+        let l = listing(Some(&format!("\u{feff}{}", cfg(r#"["B"]"#))), &[]);
+        assert_eq!(l.letters, vec!["B".to_string()], "a config saved with a byte-order mark lists nobody");
     }
     #[test]
     fn an_unlisted_pane_is_not_and_writes_no_row() {

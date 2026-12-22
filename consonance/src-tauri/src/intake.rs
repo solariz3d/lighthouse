@@ -1500,7 +1500,7 @@ fn builder_floor_text(brief: &str, lines: &[String; 3]) -> String {
 
 /// Is the builder floor on? Absent, unreadable or anything but `"builder_floor": false`: on.
 fn builder_floor_on_from(raw: &str) -> bool {
-    serde_json::from_str::<serde_json::Value>(raw).ok().and_then(|v| v.get("builder_floor").and_then(|b| b.as_bool())) != Some(false)
+    serde_json::from_str::<serde_json::Value>(raw.trim_start_matches('\u{feff}')).ok().and_then(|v| v.get("builder_floor").and_then(|b| b.as_bool())) != Some(false)
 }
 #[cfg(test)]
 thread_local! { static TEST_BUILDER_FLOOR: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
@@ -4723,6 +4723,10 @@ mod builder_floor_tests {
     fn r1_a_brief_without_the_pieces_is_unchanged() {
         let plain = "# Consonance sibling\n\n---\n\n# THE DECK\n\ncard\n";
         assert_eq!(builder_floor_text(plain, &lines()), plain);
+    }
+    #[test]
+    fn a_byte_order_mark_at_the_start_does_not_turn_the_switch_back_on() {
+        assert!(!builder_floor_on_from("\u{feff}{\"builder_floor\": false}"), "an off switch behind a byte-order mark reads as on");
     }
     #[test]
     fn r1_the_switch_off_restores_and_absent_is_on() {
