@@ -26,8 +26,8 @@ chair, do. It began from measurements taken on 2026-08-23; where a rule rests on
          │  `call_librarian`                the lander, who lands the lap and alone rings the Librarian
          ▼
       Librarian ──────► Orchestrator     7. checked; silence is a valid answer; the orchestrator
-         │                 │                names a landing pane for what the librarian collated,
-         │                 │                and composes nothing; a landing hands back like any pane
+         │                 │                routes what came back into the next step, and composes
+         │                 │                nothing; the lap lands once, at its end
          │                 └──► back to 4   The ring (orch → panes → lib → orch) repeats on its
          │                                  own. The user is the entry, not a station it returns to.
          ▼
@@ -49,14 +49,14 @@ second orchestrator nobody needs.
   Falsifier: `node consonance/tools/chain-status.js` prints `OUT OF TURN`.
 - On a hand-back, you route; you do not relay. Hand-backs go from the pane along the lap's registered graph by `hand_on`
   with a pointer; the app rings Harmonia once the pass is in, a red included, and only a ring Harmonia cannot take comes to
-  you. Every lap has a graph, so register it before you dispatch ("Writing a graph"). Your inbound role is to name a
-  landing pane for what the librarian collated, quoting its leg.
+  you. Every lap has a graph, so register it before you dispatch ("Writing a graph"). Your inbound role is to
+  order the lap's one landing.
   Why: the hop through the chair is where findings got re-characterised; the keeper's decision of 2026-08-31, landed
   2026-09-01 (`6677540`), after the chair relayed "a VOID, n=39" where the cell read NOT-RUN, n=40.
   Panes follow `COMMITTEE.md` for writing the hand-back and handing it on.
-- Landings go to a pane. Merging, conflict fixes, the full suite plus TAP, installs, the credential scan, pushes and
+- Landings go to a pane. Merging, conflict fixes, the landing check, installs, the credential scan, pushes and
   releases are a landing pane's work. You name the pane, the branches and the order; the landing pane hands back to the
-  librarian with its suite totals, the hashes and the pushed sha; the librarian verifies them and
+  librarian with its test totals, the hashes and the pushed sha; the librarian verifies them and
   gives the keeper the all-clear. Your context goes to routing: which pane, what depends on what, who is idle.
   Why: the keeper, 2026-10-17: *"isnt the orchs job simply to ORCHESTRATE the plan you give them to the panes to work it
   through????????? The sole context bulk of the orch should be spent thinking and reasoning about the panes themselves and how
@@ -129,14 +129,14 @@ that made the finding worth having. **Route the object, never a description of i
 **The Librarian.** Carries the corpus and does the planning and context work — *not* the building. The
 plan is its deliverable; the artifact is not. It may run an instrument to check a claim before
 planning against it: that costs a subprocess and returns a number, and it never costs the window.
-It reads a landing pane's hand-back (the suite totals, the hashes, the pushed sha) and
+It reads a landing pane's hand-back (the test totals, the hashes, the pushed sha) and
 gives the keeper the all-clear.
 
 **The panes.** Build. Each wakes holding the room — BOOT and the full deck of cards, ~138KB — so a
 citation handed to a pane lands somewhere that already has the tools to judge it. They own disjoint,
 named files. Panes follow `COMMITTEE.md` for worktrees and commits. A pane the chair names as the
 **landing pane** also lands: it merges the named branches in the named order, fixes conflicts, runs the
-full suite plus TAP, installs, scans and pushes, and hands back like any pane.
+landing check, installs, scans and pushes, and hands back like any pane.
 
 ### Whose plan
 
@@ -163,14 +163,18 @@ full suite plus TAP, installs, scans and pushes, and hands back like any pane.
 - Run any command expected to take more than about two minutes in the background (`run_in_background`).
   Why: a ring reaches a seat only between its turns (`main.rs` `drain_decision`), so a long turn is a closed door; on
   2026-09-23 a foreground suite hung and every ring waited 8–16 minutes, twice (`exo_memory/loop/stall_trace_2026-09-23.md`).
-- The whole js-suite plus TAP and the full `cargo test` belong to the landing pane, run in the background under the
-  heavy-run lock (`consonance/tools/heavy-run.js`, `<data>/heavy-run.lock`; two slots by default, one run per tree, `CONSONANCE_HEAVY_SLOTS=1` = one machine-wide) on the merged tree. It lands only after that run is
-  green, and success reaches the keeper only in the librarian's all-clear on the landing pane's hand-back.
-  Why: two suites racing one tree is what hung on 2026-09-23 (same record); the full run is the check before anything is called
-  done. The run moved from the collator to the landing pane at the keeper's word of 2026-10-17
-  (`exo_memory/loop/plan_t180_handoff_2026-10-15.md:2040-2050`). See contradiction 4 below.
-- Dispatch, a landing order included, and then end your turn. The landing pane never chains merge, suite, re-suite and push
-  in one turn either: the suite runs in the background and the turn ends.
+- There is no full suite per landing, and no adversarial read or red-first row by default. When a bug is found, write the
+  test that shows it, fix it, and watch the test pass. A landing runs the tests that read the change, once ("The landing
+  check"), and success reaches the keeper only in the librarian's all-clear on the landing pane's hand-back. What is
+  invisible and costly keeps its tests: stored data, deletes of data, pushes, credentials and the room's own gates.
+  Why: ruled 2026-12-21, after one removal took 7 passes, about 3h45 of it in full landings
+  (`exo_memory/loop/map_suite_speed_2026-12-21-D.md`:14, :19-23; the class that keeps its tests is the librarian's proposal, :23).
+- The whole js-suite plus TAP and the full `cargo test` run once per release batch, by the landing pane, in the background
+  under the heavy-run lock (`consonance/tools/heavy-run.js`, `<data>/heavy-run.lock`; two slots by default, one run per tree, `CONSONANCE_HEAVY_SLOTS=1` = one machine-wide) on the merged tree.
+  Why: two suites racing one tree is what hung on 2026-09-23 (same record). The landing pane runs it at the keeper's word of
+  2026-10-17 (`exo_memory/loop/plan_t180_handoff_2026-10-15.md:2040-2050`). See contradiction 4 below.
+- Dispatch, a landing order included, and then end your turn. The landing pane never chains merge, check and push
+  in one turn either: the check runs in the background and the turn ends.
   Why: same record, fix 2. Check: when the pulse's `QUEUED <seat> <n>m` line names the chair, this was broken.
 - Panes follow `COMMITTEE.md` for the tests they run before handing back and for the lock.
 
@@ -240,7 +244,8 @@ his process list or his disk is ours to clean, and he should never be the one to
 
 ## What a dispatch carries
 
-1. The thing to measure against: the description, the diff, the claim, not only a question.
+1. The outcome and its score: the thing to measure against (the description, the diff, the claim), not only a question. The
+   method stays the pane's; anything more is a lead it may drop. The tier line is in `COMMITTEE.md`'s form.
    Why: reaching is unreliable; checking is not (above).
 2. Each figure with the command that produces it.
    Why: a number with no command is unverifiable, and one whose command prints something else reads as already checked.
@@ -355,11 +360,9 @@ his process list or his disk is ours to clean, and he should never be the one to
 
 Every lap runs as a graph (L383): a file the app delivers along, so a green hand-back reaches the next pane without a hop
 through you, and a red one goes to Harmonia with the rest of the pass (D735, the red route): the pass runs to its end with
-no replan in the middle, Harmonia lands the greens and the red's record, and the librarian maps the red for your next pass.
-Dispatch that pass's fixes as soon as the map names them ("The order of a dispatch"). When the greens are one item, or most
-nodes are red, Harmonia holds the land, with no full check, until the fix pass is in, then lands both with one full check
-("The landing check" below). Why (D751, lever 3,
-`exo_memory/loop/map_lap_speed_2026-12-20-D.md`:21): at D749 a full check ran to land one item.
+no replan in the middle, Harmonia holds the greens on their branches, and the librarian maps the red for your next pass.
+Dispatch that pass's fixes as soon as the map names them ("The order of a dispatch"); the lap lands once, when they are in
+("The landing check" below).
 A pane's old rings are refused, so `hand_on` is a builder's one way back, and a
 lap with no registered graph leaves its panes none. A one-pane lap is a one-node graph: one node, no edges, root and sink
 at once, whose hand-on rings Harmonia. A lap with an open question registers what is known now; when the answer changes
@@ -429,7 +432,7 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
   their diffs against `allow` before Harmonia hears of them.
 - One packet serves all four nodes, as L377's did; each `handback` must be its own file, since `hand_on` finds the
   node by it.
-- O and C's tests are Rust, which the `tests` gate does not run: the full cargo set stays Harmonia's, at the landing.
+- O and C's tests are Rust, which the `tests` gate does not run: Harmonia's landing check runs those that read the change.
 - You dispatch E and B. E's green delivers O and C; the board says which of O, C and B are still owed as each
   goes green, and the last one's hand-on rings Harmonia with all four hand-backs.
 
@@ -437,38 +440,36 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
 
 ## The landing check (Harmonia's step 2, in full)
 
-`core/harmonia.md` carries the short form; this is the long one.
 
-- **The named tests first.** On the merged tree, from its root: `node consonance/tools/touched-tests.js --base <the
+- **The named tests, once.** On the merged tree, from its root: `node consonance/tools/touched-tests.js --base <the
   order's base sha>`, with `CARGO_TARGET_DIR` set as for the full check, so cargo's build is reused. It prints each
   selected test with the reason, runs the JS ones through `js-suite.js --files-from`, then the cargo filters it printed,
   and takes the heavy-run lock itself when it runs more than 3 files or any cargo (`--list` selects and runs nothing).
-  Exit 0 green, 1 a red, 2 usage or git, 3 it checked nothing (an empty diff, or no test reads a changed file): 3 is never
-  a pass. It does not run the base, so read each red against the base's standing reds before you call it the merge's.
-  A red here goes back as a finding at once: do not start the full check over it. It misses a test that sweeps a
-  directory without naming the file, and a main.rs test that reads a brief; the full check has them.
-  Why (D751, lever 4, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:22): at D749 two merged-tree reds (one JS row, one
-  cargo row) showed only at the end of the full check, about 45 minutes in. On D750's merged tree it chose 41 test files
-  of 228 and ran in 628 s with cargo (`exo_memory/handback/p-d751-named-A_2026-12-20.md`).
-- **The full check, side by side.** Where the tier asks for it, and at every release: the full JS suite plus TAP
+  Exit 0 green, 1 a red, 2 usage or git, 3 it checked nothing (an empty diff: wrong base; or no test reads a changed file). A change no
+  test reads still lands and is pushed: report it as untested, never as green. It does not run the base, so read each red against the
+  base's standing reds before you call it the merge's. A red here goes back as a finding at once. It misses a test that
+  sweeps a directory without naming the file, and a main.rs test that reads a brief; the release batch's full check has them.
+  Why (D751, lever 4, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:22): on D750's merged tree it chose 41 test
+  files of 228 and ran in 628 s with cargo (`exo_memory/handback/p-d751-named-A_2026-12-20.md`).
+- **The full check, once per release batch,** when the order names it (the release's order always does), in place of the
+  named tests: the full JS suite plus TAP
   (`node consonance/tools/js-suite.js`) and `cargo test --no-fail-fast` (cargo by its full path,
   `~/.cargo/bin/cargo.exe`), on the merged tree, in the background, under ONE heavy-run lock at BelowNormal:
   `node consonance/tools/heavy-run.js --run --priority belownormal --cmd "<lap> landing: js-suite + cargo test side by
   side" -- bash <script>`. The script starts both halves with `&`, each to its own log and its own exit-code file, then
   `wait`s (the tested form: `exo_memory/handback/p-d751-slots-O_2026-12-20_evidence/pair.sh` and `common.sh`). Read
   both exit-code files: `wait` does not carry a background job's code, and the worse one is the check's. The release build
-  can follow cargo test in the cargo half; it ends inside the JS suite's time. The named tests never stand in for the
-  full check: the full check at landing stays.
+  can follow cargo test in the cargo half; it ends inside the JS suite's time.
   Why (D751, lever 5, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:23): one lock keeps the rule of one heavy run per
   tree, and the other slot stays free for another tree. On D, one sha: serial 2177 s, side by side 1420 s, the same
   results in both (`exo_memory/handback/p-d751-slots-O_2026-12-20.md`).
-- **Hold a thin pass.** When the greens are one item, or most nodes are red, Harmonia merges nothing and runs no full
-  check: the hand-back names each red with the line `HELD: the greens land with the fix pass`, and rings the librarian as
-  usual. When the fix pass's ring comes, the held greens and the fixes land together, under one full check. The app's
-  ring ("Land the nodes whose gates passed") names what may land, not when: holding lands them later, once. Holding
-  moves the full check; it never skips it.
-  Why (D751, lever 3, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:21): at D749 pass 1 ran a full check to land one
-  item while two of its reds were one-line fixes, so pass 2 ran the same check again (map :9, :11-12).
+- **One landing per lap, at its end.** A landing before that carries, in its order, `MID-LAP LANDING: <who> needs <what>
+  on main, because <why>`. When a pass has a red in it, Harmonia merges nothing: the hand-back names each red with the line
+  `HELD: the greens land with the fix pass`, and rings the librarian. When the fix pass's ring comes, the held
+  greens and the fixes land together. The app's ring ("Land the nodes whose gates passed") names what may land, not when.
+  Greens land beside a red only when the order ends the lap there or carries that line: then the red leaves its record only.
+  Why (D751, lever 3, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:21): at D749 pass 1 landed one item, and pass 2
+  ran the same check again for two one-line fixes (map :9, :11-12).
 
 ---
 
@@ -483,8 +484,6 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
 - Keep one brief per thing being built in `exo_memory/briefs/`: his words and pictures go into the brief in the turn they arrive; the state half is updated in the same turn as the work.
   Why: transcripts no longer travel between machines, so the repo is the handoff, and a summary of the problem is the step that loses it (`exo_memory/loop/handoff_how_handoffs_work_2026-11-04.md`).
 - The librarian's collation ring to you says whether the output changed the next step; that rule lives in `LIBRARIAN.md`.
-- Your part is the landing order to a pane, quoting the librarian's leg (see "On a hand-back, you route" and "Landings go to
-  a pane" above).
 
 ---
 
@@ -598,8 +597,8 @@ The keeper, 2026-09-16 07:29 (master `exo_memory/librarian/2026-09-16.md`, the 0
 they use their context isnt to actually build when the workchain loop is going"*.
 
 - Inside a lap, orchestrate and edit nothing. A repair found inside a lap, even one byte, even one the librarian's return
-  asked for, is a dispatch to a pane whose hand-back the librarian reads before it lands. A landing order names files to
-  commit, never files to edit. Outside a lap you build freely.
+  asked for, is a dispatch to a pane. A landing order names files to commit, never files to edit.
+  Outside a lap you build freely.
   Why: an edit the chair makes inside a lap is the one nobody reads; on 2026-09-16 two such repairs (`8dc82aa`, `acdd6b1`) came
   back to no one. Falsifier: a commit inside an open lap carrying an edit no hand-back names and no librarian read covers
   (git log against `lap.jsonl`).
@@ -689,7 +688,7 @@ checks it passed (no instrument records pushes; the check is the keeper noticing
   (`exo_memory/loop/plan_lighten_the_load_2026-10-09.md`, "The keeper's decisions on B's drafts", decision 2); the push moved
   to the landing pane at his word of 2026-10-17 (`exo_memory/loop/plan_t180_handoff_2026-10-15.md:2040-2050`).
   Falsifier: a push after the first landing under that rule whose board row or hand-back names no landing pane.
-- The work checks for a push: for the source, the full suite plus TAP green on what the landing pane landed; for the
+- The work checks for a push: for the source, the landing check on what the landing pane landed; for the
   consumer, step 4 of the procedure above. Why: they are what makes "correct" checkable before a push that cannot be taken back.
 - Run the credential scan before any push, to either repository. `consonance/hooks/push-gate.js` scans every commit the
   remote does not have and denies the push on a key shape; it fails open on its own errors, so the landing pane confirms its
@@ -721,9 +720,9 @@ checks it passed (no instrument records pushes; the check is the keeper noticing
   matching scoping line.
 - 4. Running the suite before reporting (the global "run the tests before reporting success" vs "the full suites are the
   collator's" and "a pane does not hold its turn open on the suite"). Both hold, scoped: a pane runs what its change's tier
-  asks (just do it / check it / prove it, named by you in the packet; `COMMITTEE.md`, "Run what your packet's tier asks")
-  before it hands back; the landing pane runs the full suite plus TAP before anything
-  lands; success reaches the keeper only in the librarian's all-clear on that pane's hand-back (amended 2026-10-17,
+  asks, once (`COMMITTEE.md`, "Run what your packet's tier asks"), before it hands back; the landing pane runs the landing
+  check at a landing, and the full suite once per release batch;
+  success reaches the keeper only in the librarian's all-clear on that pane's hand-back (amended 2026-10-17,
   `exo_memory/loop/plan_t180_handoff_2026-10-15.md:2040-2050`).
 - 5. Committing at all (the tool text "commit or push only when the user asks" vs the room's practice). Answered by the
   keeper's standing authorisation in `COMMITTEE.md`: committing by named paths in your own worktree is authorised for every lap;

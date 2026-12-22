@@ -47,8 +47,8 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
          │  `call_librarian`                the lander, who lands the lap and alone rings the Librarian
          ▼
       Librarian ──────► Orchestrator     7. checked; silence is a valid answer; the orchestrator
-         │                 │                names a landing pane for what the librarian collated,
-         │                 │                and composes nothing; a landing hands back like any pane
+         │                 │                routes what came back into the next step, and composes
+         │                 │                nothing; the lap lands once, at its end
          │                 └──► back to 4   The ring (orch → panes → lib → orch) repeats on its
          │                                  own. The user is the entry, not a station it returns to.
          ▼
@@ -76,31 +76,33 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
   tree over, and say so in the hand-back.
   Why: removing a worktree can delete a junction's target; t180's `reads/` was emptied that way, cause inferred
   (2026-09-28, `exo_memory/handback/p-d184-read-B_2026-09-28.md` §7).
-- Write a test that fails first, then make it pass. When a test goes red after your change, fix the implementation.
-  Why: a test never seen red proves nothing; the room's work checks caught 132 defects in one day and its paperwork 0
-  (`exo_memory/loop/loop_friction_B_2026-10-09.md`).
-- Amend an existing test only when its rule changed, by name, with a comment saying why, and say so in the hand-back.
-  Why: a weakened test is a check silently removed; the worked case is `join.test.js:83`, ruled wrong and replaced by a
+- No red-first test by default. When a bug is found in your files, write the test that shows it, fix it, and watch the test
+  pass; list one outside them and leave it. When a test goes red after your change, fix the implementation.
+  Why: ruled 2026-12-21 (`exo_memory/loop/map_suite_speed_2026-12-21-D.md`:19-23).
+- Amend an existing test only when its rule changed, with a comment saying why; delete it when the code it tests is gone.
+  Name each in the hand-back.
+  Why: a weakened test is a check silently removed; worked case: `join.test.js:83`, ruled wrong and replaced by a
   stronger check (`exo_memory/handback/p-d170-read-B_2026-09-27.md`).
-- Run what your packet's tier asks before you hand back. The tier is one word in the packet; you may raise it when the
-  change turns out to touch more, never lower it; with no tier named, it is "check it".
+- Run what your packet's tier asks, once, before you hand back, and never re-run what passed. Raise the tier only to a
+  `prove it` you can name, never lower it; none named is "check it".
   - **just do it** (a mistake would be visible at once and cheap to undo: layout, wording, colours, styling, docs, a
     one-off script): make it well, check it loads or compiles, hand back. No new test, no test run.
   - **check it** (behaviour a person would notice, a mistake shows itself and does no lasting harm: a button's action,
-    keys, a menu command): run the existing tests for the touched files. A new test only for a reported bug,
-    or behaviour nobody can see by looking. A mutation harness that names the file is NOT run; if you moved an anchored
+    keys, a menu command): run the existing tests for the touched files. A new test only for a bug found.
+    A mutation harness that names the file is NOT run; if you moved an anchored
     line, check its anchor still appears exactly once.
-  - **prove it** (invisible or costly: geometry and core maths, export, data formats and stored data, anything that
-    deletes, pushes, installs or overwrites, credentials, the room's delivery and gates, concurrency): test first; a
-    mutation run only for a gate, by the rule below.
+  - **prove it** (invisible or costly): test first; a mutation run only for a gate, by the rule below. The packet's line
+    names what it touches: `TIER: prove it (<what it touches>) — seen at once: …; cheap to undo: …`, from this list: export,
+    geometry, stored data, deletes, install, push, release, credentials, concurrency, gate. A packet that cannot name one is
+    "check it", like all it does not name. Removing code is not on the list.
   - A run of 3 test files or fewer needs no heavy-run lock; your worktree is your own. EXCEPT while a lock's `cmd` names
     a timing session: then run nothing at all (no test, no build, no browser) until it is gone, because any process
     spoils its quiet windows (A's D407b session, 2026-10-19, rejected window after window on small lockless runs). Larger runs, `js-suite.js` and
     the mutant harnesses take the lock (they do it themselves; wrap any other with
-    `require('./consonance/tools/heavy-run.js').hold({ cmd })`). The landing pane runs the full suite plus TAP at a release.
+    `require('./consonance/tools/heavy-run.js').hold({ cmd })`).
   Why: concurrent suites on one tree hung and starved every seat's rings for 8–16 minutes
   (`exo_memory/loop/stall_trace_2026-09-23.md`; the lock is L098); and testing every visible change spent hours a
-  person's own eyes spend in seconds. Tiers were asked for on 2026-09-29, three times on 2026-10-06, and on 2026-10-19
+  person's own eyes spend in seconds. Tiers were asked for five times by 2026-10-19
   ("you can do things good right away without having to test it every single time, however there are things that still
   need to be tested"); the plan is `exo_memory/loop/plan_d418_fast_lane_2026-10-19.md`. Before each release a reviewer
   reads every "just do it" and "check it" change since the last review, instead of each one being re-tested.
@@ -109,11 +111,9 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
     again, but you take 20x as long to build"; then "we need to make consonance as coherent but lean as possible".
     That night one pane's full JS set held the GPU exclusively and three panes queued behind it, one of them a scratch
     design look. The rules above were right; the orders broke them. So:
-    - **Whoever writes the order names the tier by the change's risk.** A train merging branches already read clean
-      is "check it": the tests that read the merged files, the conflicts' own rows, and the install's hash read back.
+    - **Whoever writes the order names the tier by the change's risk.** A train merging branches is "check it": the tests that read the merged files, the conflicts' own rows, and the install's hash read back.
       "Installs" under prove it means the install is proven by its hash, not by a full suite.
-    - **The full suite plus TAP runs at a release only**, as written above. It does not run per packet, and not per
-      train.
+    - **The full suite plus TAP runs once per release batch**, not per packet, landing or train.
     - **A GPU timing measurement is a timing session and stops every seat.** A scratch design pass hands back its look
       (stills and a clip) with no timing and no lock. One timing row is taken when a design is chosen to port.
       Repeat runs are taken only when a figure decides whether something ships.
@@ -283,7 +283,8 @@ seat's in-flight file. Checkable from git history.*
 
 ## Briefing a seat — this is where the quality comes from
 
-A pane returns what the brief made possible. Six things, each of which has failed here when it was skipped:
+A pane returns what the brief made possible. Give the outcome and its score, leave the method to
+the pane, and add these six things, each of which has failed here when it was skipped:
 
 1. Route the object, not a description of it — the sha, the file, the raw output.
    Why: a summary of a finding is a copy; the seat needs the artifact so it can disagree with the description.
@@ -291,7 +292,7 @@ A pane returns what the brief made possible. Six things, each of which has faile
    Why: written down first, it can fire; written after, it is a story about what happened.
 3. Name the unwelcome outcome in advance, in the words that would make it true.
    Why: it makes it *sayable* before anyone knows which way it goes.
-4. Say "default to refuted."
+4. When you order a read, say "default to refuted."
    Why: a seat told the conclusion finds support for it; a seat told to attack it finds the support *or* kills it.
 5. Match the seat to what it has actually done, not to what it is called.
    Why: a name is not a record; the record is the hand-backs (`exo_memory/librarian/DOSSIER.md`).
@@ -300,15 +301,15 @@ A pane returns what the brief made possible. Six things, each of which has faile
 
 ## Scoring
 
-- Have a seat with no stake score your work. Not as modesty — as measurement. Whoever holds a stake in an outcome
+- Have a seat with no stake score your work, if a score is ordered. Not as modesty — as measurement. Whoever holds a stake in an outcome
   cannot be the instrument that reads it, and the person best placed to notice that is not the one holding the stake.
 
 The corollary bites hardest on the seat that hands out the work: a chair that scores its own
 transcript is running the experiment and reading the dial.
 
-- Give each build ONE non-author read, against the packet's rows and one live run. A second read only re-reads a BLOCKING fix, and
-  nothing else. There are no crosswise reads of fixes, no reads of reads, and no probes of another pane's test harness. The chair routes
-  by the packet's written loop; the librarian sees only off-script cases and landings, not every finding.
+- No build gets a read by default. One a packet orders is ONE non-author read, against its rows and one live run.
+  A second read only re-reads a BLOCKING fix. There are no crosswise reads of fixes, no reads of reads, and no probes of another pane's test harness. The chair routes
+  by the packet's written loop; the librarian sees only off-script cases and landings.
   Why: his 07:18, 2026-12-06, *"reviews to review reviews"* (`exo_memory/loop/packet_room_prune_2026-12-06.md`, "Ruled 07:2x"). The
   layers that stay are the ones that touch something real; a layer that only checks a checker goes.
 
@@ -338,10 +339,10 @@ because it reads like corroboration.
    The 2026-08-26 amendment wins: you commit by named paths in your own worktree, and a landing pane lands on main. Why: it
    is the practice every lap since has used, and a seat should not read a rule and its repeal in one file.
 4. When tests run (the global instructions' "run the tests that cover the change before reporting success" against
-   `BUILDING.md:178-189`, "the whole suite is the collator's"). Both stand, scoped: you run what your change's tier asks
-   (see "Run what your packet's tier asks" above) before you hand back; the landing pane runs the full suite before it lands; the librarian reports success to
-   the keeper. The chair half lives in `BUILDING.md`.
+   `BUILDING.md`, "the whole suite is the collator's"). Both stand, scoped: you run what your change's tier asks
+   before you hand back; the landing pane runs the full suite once per release batch; the librarian reports success to
+   the keeper.
 5. Committing at all (Claude Code's tool text, "commit or push only when the user asks", against the room). The
    keeper's standing authorisation, stated above, is the answer: committing by named paths in your own worktree is
    authorised on every lap; pushing follows his standing permission (the landing pane pushes what passes the work checks
-   and the credential scan, without asking each time). `BUILDING.md` and the global instructions point here.
+   and the credential scan, without asking each time). `BUILDING.md` points here.
