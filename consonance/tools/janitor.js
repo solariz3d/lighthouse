@@ -31,14 +31,16 @@
 //                counts), idle more than 24 h, holds no heavy-run lock, holds no link, and no live pane works in it (a pane's own folder under
 //                instances_dir, or a path a room transcript written in the last 24 h names). Plain `git worktree remove`, NEVER --force; the
 //                branch is kept, and each removal is logged to <data>/janitor.jsonl with its HEAD, so `git worktree add` undoes it. A worktree of
-//                the room's repository OUTSIDE every owned folder is never removed: the report lists it as a stray.
+//                the room's repository OUTSIDE every owned folder is never removed: the report lists it as a stray. An IGNORED file is not in git's
+//                word "clean", and git deletes it with the worktree: one that no build makes again keeps the worktree, and the report names it.
 //                THE OWNED FOLDERS (D319 amendment, the librarian's ruling under the keeper's 15:31 word): worktrees_dirs in ~/.consonance.json
 //                (an array; CONSONANCE_WORKTREES_DIRS overrides, a path-delimiter list), else [worktrees_dir]. A drive root in the list is
 //                refused and said, never read: the janitor never owns a drive root.
 //
 // SAFETY, in order of what would hurt most. Never on D: (the USB stick). Never Downloads, Documents, app data, or a main checkout. Never a
 // drive root. Never through a link: a candidate with a symlink or junction anywhere inside is KEPT and named, because removing a junction can
-// remove its target (t180's reads/, 2026-09-28). Every deletion is re-checked against its class root and its age at the moment of the act.
+// remove its target (t180's reads/, 2026-09-28). Every deletion is re-checked against its class root and its age at the moment of the act: the
+// thing is moved aside first (scratch.js removeLooked), looked at once more where nothing can be written into it, and put back if it changed.
 //
 // A HOLD (L363 part C, D714): a candidate that scratch.js's holdOf() says is held (a LAP.json with a hold on it, above it, or on a folder anywhere
 // inside it; a LAP.json that is not valid counts as a hold) is kept in every class, listed in the plan's `held` with its reason, checked again at
@@ -65,7 +67,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { holdOf, readLap } = require('./scratch.js');   // L363 C: no scratch.js beside this copy means no hold check, so the janitor does not run at all
+const { holdOf, readLap, removeLooked } = require('./scratch.js');   // L363 C: no scratch.js beside this copy means no hold check, so the janitor does not run at all
 
 const DAY = 24 * 60 * 60 * 1000;
 const TEMP_MIN_AGE = 2 * DAY, LOG_MIN_AGE = 7 * DAY, SCRATCH_MIN_IDLE = 2 * DAY, WORKTREE_MIN_IDLE = 1 * DAY;
@@ -80,6 +82,7 @@ const SKIP_DIRS = new Set(['node_modules', '.git', 'target', 'exo_memory']);
 // (b) and (c) are the ROOM's Claude projects only: the first dry run would have moved two logs of another project of the keeper's (brain-rot)
 const ROOM_PROJECT = /consonance|claude-instances/i;
 const TEXT_EXT = new Set(['.md', '.txt', '.json', '.jsonl', '.js', '.csv', '.log', '.tap', '.out']);
+const ASIDE = /\.removing-\d+-[0-9a-f]{8}$/;   // what a run that was killed in the act left moved aside (scratch.js removeLooked)
 const FORBIDDEN = [/[\\/]downloads([\\/]|$)/i, /[\\/]documents([\\/]|$)/i, /[\\/]appdata[\\/]roaming([\\/]|$)/i];
 const REPO = path.resolve(__dirname, '..', '..');
 
@@ -202,8 +205,25 @@ function worktreeFacts(wt) {
   return { git: true, mainCheckout, branch, merged, touched };
 }
 
-/** (e) What a worktree's removal needs: worktreeFacts, plus HEAD, whether it is clean (untracked files count) and how many of its patches are
- *  NOT in main (`git cherry main HEAD`: a '+' line; null when git cannot say, which keeps it). Unreadable to git: { git: false }. */
+/** Why a heavy-run lock keeps a worktree, or null. */
+const lockWhy = (locks, wt) => (locks.untreed ? 'a heavy-run lock records no tree'
+  : locks.trees.some((t) => t === norm(wt) || t.startsWith(norm(wt) + path.sep.toLowerCase())) ? 'a heavy-run lock is held in it' : null);
+/** (e) The ignored files and folders of a worktree that no build makes again; null when git cannot say, which keeps it. */
+function ignoredKept(wt) {
+  const r = git(wt, ['ls-files', '--others', '--ignored', '--exclude-standard', '--directory', '-z']);
+  if (!r.ok) return null;
+  const out = [];
+  const look = (rel) => {   // git names a folder once when everything in it is ignored, so a rebuilt folder can sit deeper than the name
+    const p = path.join(wt, rel);
+    if (out.length >= 20 || /(^|\/)(node_modules|__pycache__|src-tauri\/gen|Thumbs\.db|desktop\.ini|\.DS_Store)$|\.pyc$/i.test(rel) || isCargoTarget(p) || fs.existsSync(path.join(p, 'CMakeCache.txt'))) return;
+    let es = null; try { if (fs.lstatSync(p).isDirectory()) es = fs.readdirSync(p); } catch (e) { if (e.code === 'ENOENT') return; }
+    if (es) for (const n of es) look(rel + '/' + n); else out.push(rel);
+  };
+  for (const x of r.out.split('\0').filter(Boolean)) look(x.replace(/\/$/, ''));
+  return out;
+}
+/** (e) What a worktree's removal needs: worktreeFacts, plus HEAD, whether it is clean (untracked files count), its ignored files, and how many of
+ *  its patches are NOT in main (`git cherry main HEAD`: a '+' line; null when git cannot say, which keeps it). Unreadable to git: { git: false }. */
 function removalFacts(wt) {
   const f = worktreeFacts(wt);
   if (!f.git) return f;
@@ -211,7 +231,7 @@ function removalFacts(wt) {
   const st = git(wt, ['--no-optional-locks', 'status', '--porcelain', '--untracked-files=all']);   // --no-optional-locks: a plain status REWRITES the index, which made every worktree young to the next run
   const ch = f.branch ? git(wt, ['cherry', f.branch, 'HEAD']) : { ok: false, out: '' };
   const unlanded = ch.ok ? ch.out.split('\n').filter((l) => l.startsWith('+')).length : null;
-  return { ...f, head, clean: st.ok && st.out === '', unlanded };
+  return { ...f, head, clean: st.ok && st.out === '', unlanded, ignored: ignoredKept(wt) };
 }
 /** (e) The worktrees git knows of in a repository: [{ path, head, branch }], the main checkout first, as git lists it. */
 function listWorktrees(repo) {
@@ -223,8 +243,8 @@ function listWorktrees(repo) {
   }).filter((x) => x.path);
 }
 const slashes = (t) => String(t).toLowerCase().replace(/\\+/g, '/');
-/** (e) The tails of the room's Claude transcripts written in the last 24 h, as one lower-cased text with every backslash run as '/'. */
-function recentPaneText(projectsDir, now) {
+/** (e) The tails of the room's Claude transcripts written in the last 24 h (or since `since`), as one lower-cased text with every backslash run as '/'. */
+function recentPaneText(projectsDir, now, since = now - REMOVE_MIN_IDLE) {
   let text = '';
   for (const proj of safeDirs(projectsDir).filter((d) => ROOM_PROJECT.test(path.basename(d)))) {
     let es; try { es = fs.readdirSync(proj, { withFileTypes: true }); } catch (_) { continue; }
@@ -232,7 +252,7 @@ function recentPaneText(projectsDir, now) {
       if (!e.isFile() || !e.name.endsWith('.jsonl')) continue;
       const f = path.join(proj, e.name);
       try {
-        const st = fs.statSync(f); if (now - st.mtimeMs > REMOVE_MIN_IDLE) continue;
+        const st = fs.statSync(f); if (st.mtimeMs < since) continue;
         const n = Math.min(st.size, PANE_TAIL), buf = Buffer.alloc(n), fd = fs.openSync(f, 'r');
         try { fs.readSync(fd, buf, 0, n, st.size - n); } finally { fs.closeSync(fd); }
         text += buf.toString('utf8') + '\n';
@@ -321,7 +341,7 @@ function assertSafe(p, root) {
 /** The plan: every candidate of every class, what would happen to it, and what is kept and why. Changes nothing. */
 function plan(opts = {}) {
   const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now();
-  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [], f: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {}, f: {} }, strays: [], unmatched: {}, notes: [], held: [], idle: [], unlapped: [] };
+  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [], f: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {}, f: {} }, strays: [], ignored: [], unmatched: {}, notes: [], held: [], idle: [], unlapped: [] };
   const keep = (cls, why, p) => { (out.kept[cls][why] = out.kept[cls][why] || []).push(p); };
   // L363 C: asked last, of a candidate every other rule would act on, so `held` lists exactly what a hold saved
   const onHold = (cls, p) => { const h = holdOf(p); if (!h) return false; keep(cls, 'a hold', p); out.held.push({ cls, path: p, why: h.why, lap: h.lap, where: h.where }); return true; };
@@ -337,7 +357,7 @@ function plan(opts = {}) {
       const p = path.join(root, e.name);
       if (e.isSymbolicLink()) { if (roomTempName(e.name, prefixes)) keep('a', 'a link', p); continue; }
       if (!e.isDirectory()) continue;
-      if (!roomTempName(e.name, prefixes)) { const k = (e.name.match(/^(.*?[-_])[A-Za-z0-9]{6,}$/) || [, e.name])[1]; out.unmatched[k] = (out.unmatched[k] || 0) + 1; continue; }
+      if (!roomTempName(e.name.replace(ASIDE, ''), prefixes)) { const k = (e.name.match(/^(.*?[-_])[A-Za-z0-9]{6,}$/) || [, e.name])[1]; out.unmatched[k] = (out.unmatched[k] || 0) + 1; continue; }
       let top; try { top = fs.statSync(p).mtimeMs; } catch (_) { continue; }
       if (now - top < TEMP_MIN_AGE) { keep('a', 'young', p); continue; }
       const s = survey(p);
@@ -389,8 +409,7 @@ function plan(opts = {}) {
     const f = (o.worktreeFacts || worktreeFacts)(wt);
     const why = !f.git ? 'not a git worktree'
       : (o.mainCheckouts.concat(f.mainCheckout ? [f.mainCheckout] : []).some((m) => norm(m) === norm(wt))) ? 'a main checkout'
-      : locks.untreed ? 'a heavy-run lock records no tree'
-      : locks.trees.some((t) => t === norm(wt) || t.startsWith(norm(wt) + path.sep.toLowerCase())) ? 'a heavy-run lock is held in it'
+      : lockWhy(locks, wt) ? lockWhy(locks, wt)
       : !f.merged ? 'HEAD is not in main'
       : null;
     if (why) { for (const t of targets) keep('d', why, t); continue; }
@@ -412,7 +431,7 @@ function plan(opts = {}) {
     const f = (o.removalFacts || removalFacts)(wt);
     const s = f.git ? survey(wt) : null;
     const isMain = f.git && o.mainCheckouts.concat(f.mainCheckout ? [f.mainCheckout] : []).some((m) => norm(m) === norm(wt));
-    const held = locks.untreed ? 'a heavy-run lock records no tree' : locks.trees.some((t) => t === norm(wt) || t.startsWith(norm(wt) + path.sep.toLowerCase())) ? 'a heavy-run lock is held in it' : null;
+    const held = lockWhy(locks, wt);
     const why = !f.git ? 'not a git worktree'
       : isMain ? 'a main checkout'
       : held ? held
@@ -424,6 +443,7 @@ function plan(opts = {}) {
       : null;
     if (why) { keep('e', why, wt); continue; }
     if (onHold('e', wt)) continue;
+    if (!f.ignored || f.ignored.length) { keep('e', 'ignored files git would delete with it', wt); out.ignored.push({ path: wt, files: f.ignored || ['(git could not list them)'] }); continue; }
     out.classes.e.push({ path: wt, root: folder, bytes: s.bytes, newest: Math.max(s.newest, f.touched || 0), act: 'remove', main: f.mainCheckout, head: f.head });
   }
   for (const repo of o.worktreeRepos || []) for (const w of listWorktrees(repo).slice(1)) {
@@ -511,6 +531,14 @@ function apply(p, opts = {}) {
   // L363 C: one ledger line per held path, the plan's and any held since; a ledger that cannot be written is an error, never silent
   const ledgerHeld = (cls, x, h) => { if (o.dataDir) fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), held_skip: x.path, cls, why: h.why, lap: h.lap }) + '\n'); };
   for (const h of p.held || []) { try { ledgerHeld(h.cls, h, h); } catch (e) { res.errors.push({ path: h.path, error: 'the held-skip ledger line was not written: ' + e.message }); } }
+  const skip = (x, why) => { res.skipped.push({ path: x.path, why }); };
+  /** removeLooked's answer: true when it is gone; else skipped, or an error when it could not be put back where it was. */
+  const removed = (x, r) => { if (r.removed) return true; if (r.at === null || r.at === x.path) skip(x, r.why); else res.errors.push({ path: x.path, error: r.why }); return false; };
+  const ledgerOpens = () => {   // throws: a removal that could not be ledgered is not made
+    if (!o.dataDir) return;
+    const file = path.join(o.dataDir, 'janitor.jsonl'), fd = fs.openSync(file, 'a');
+    try { if (!fs.fstatSync(fd).isFile()) throw new Error(file + ' is not a file, so no removal can be written to it'); } finally { fs.closeSync(fd); }
+  };
   for (const cls of ['a', 'b', 'c', 'd', 'e', 'f']) for (const x of p.classes[cls] || []) {
     try {
       const h = holdOf(x.path);   // L363 C: the act asks again; a hold placed since the plan wins
@@ -523,30 +551,41 @@ function apply(p, opts = {}) {
         fs.mkdirSync(path.dirname(x.to), { recursive: true });
         fs.copyFileSync(x.path, x.to, fs.constants.COPYFILE_EXCL);
         if (fs.statSync(x.to).size !== st.size) throw new Error('the archived copy is not the same size; the original is kept');
-        fs.unlinkSync(x.path);
+        const r = removeLooked(x.path, (at) => { const s = fs.statSync(at); return s.size !== st.size || s.mtimeMs !== st.mtimeMs ? 'written to while it was being archived' : null; });
+        if (!removed(x, r)) { fs.rmSync(x.to, { force: true }); continue; }   // the copy made just now is short of what the log holds
       } else if (cls === 'f') {
         // the act re-reads the blob: a link made since the plan, or a change, keeps it; the ledger line is written for every blob removed
         const st = fs.statSync(x.path);
         if (st.nlink > 1 || now - blobChanged(st) < minAge.f) { res.skipped.push({ path: x.path, why: 'changed since the plan' }); continue; }
         if (!o.dataDir) throw new Error('no data folder for the ledger; the blob is kept');
-        fs.chmodSync(x.path, 0o644);   // the store keeps blobs read-only
-        try { fs.unlinkSync(x.path); } catch (e) { try { fs.chmodSync(x.path, 0o444); } catch (_) { /* reported below */ } throw e; }
+        if (fs.existsSync(path.join(o.dataDir, 'heavy-run.hold'))) { skip(x, 'heavy-run.hold came since the plan'); continue; }
+        ledgerOpens();
+        // the store keeps blobs read-only; the mode is the file's, so it is changed only once no lap links to it
+        if (!removed(x, removeLooked(x.path, (at) => (fs.statSync(at).nlink > 1 ? 'linked again since the plan' : null), (at) => fs.chmodSync(at, 0o644)))) continue;
         fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), removed_blob: x.path, sha256: x.sha256, bytes: x.bytes }) + '\n');
       } else if (cls === 'e') {
         // the act re-reads what the plan decided on; git itself refuses a worktree that is not clean, and nothing here can force it
-        const f = (o.removalFacts || removalFacts)(x.path), s = survey(x.path), locks = heldLocks(o.dataDir);
-        const changed = !f.git || !f.clean || f.unlanded !== 0 || s.links || now - Math.max(s.newest, f.touched || 0) < minAge.e
-          || locks.untreed || locks.trees.some((t) => t === norm(x.path) || t.startsWith(norm(x.path) + path.sep.toLowerCase()));
+        const s = survey(x.path), f = (o.removalFacts || removalFacts)(x.path), locks = heldLocks(o.dataDir);
+        const changed = !f.git || !f.clean || f.unlanded !== 0 || s.links || now - Math.max(s.newest, f.touched || 0) < minAge.e || lockWhy(locks, x.path);
         if (changed) { res.skipped.push({ path: x.path, why: 'changed since the plan' }); continue; }
+        if (!f.ignored || f.ignored.length) { skip(x, 'holds ignored files git would delete with it: ' + (f.ignored || ['(git could not list them)']).slice(0, 3).join(', ')); continue; }
+        // only what a pane wrote since the plan: the plan read the rest
+        if (paneIn(x.path, o.paneDirs, o.paneText ? slashes(o.paneText()) : o.claudeProjects ? recentPaneText(o.claudeProjects, now, Date.parse(p.at) || undefined) : '')) { skip(x, 'a live pane is working in it since the plan'); continue; }
+        ledgerOpens();
         const main = f.mainCheckout || x.main;
         const branch = git(main, ['for-each-ref', '--points-at', f.head, '--format=%(refname:short)', 'refs/heads']).out.split('\n')[0] || null;
         const r = spawnSync('git', ['-C', main, 'worktree', 'remove', x.path], { encoding: 'utf8', timeout: 60000, windowsHide: true });
         if (r.status !== 0) throw new Error('git worktree remove refused: ' + String(r.stderr || '').trim());
         if (o.dataDir) fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), removed_worktree: x.path, head: f.head, branch, repo: main }) + '\n');
       } else {
+        if (cls === 'd') {   // the plan's own questions about the worktree, asked again
+          const f = (o.worktreeFacts || worktreeFacts)(x.root), why = lockWhy(heldLocks(o.dataDir), x.root) || (!f.git || !f.merged ? 'HEAD is not in main' : now - (f.touched || 0) < minAge.d ? 'changed since the plan' : null);
+          if (why) { skip(x, why); continue; }
+        }
         const s = survey(x.path);
         if (s.links || now - s.newest < minAge[cls]) { res.skipped.push({ path: x.path, why: s.links ? 'a link inside' : 'changed since the plan' }); continue; }
-        fs.rmSync(x.path, { recursive: true, force: true });
+        const again = (at) => { const held = holdOf(at), t = survey(at); return held ? 'a hold: ' + held.why : t.links || t.newest !== s.newest || t.files !== s.files || t.bytes !== s.bytes ? 'changed since the plan' : null; };
+        if (!removed(x, removeLooked(x.path, again))) continue;
       }
       res.done[cls].n++; res.done[cls].bytes += x.bytes;
     } catch (e) { res.errors.push({ path: x.path, error: e.message }); }
@@ -563,6 +602,7 @@ function report(p, log = console.log) {
     log(`  ${name[cls]}: ${xs.length} → ${gb(bytes)} GB`);
     const kept = Object.entries(p.kept[cls] || {}).map(([why, v]) => `${why} ${v.length}`).join(', ');
     if (kept) log(`      kept: ${kept}`);
+    if (cls === 'e') for (const g of p.ignored || []) log(`      kept ${g.path}: ignored files git would delete with it: ${g.files.slice(0, 5).join(', ')}${g.files.length > 5 ? `, and ${g.files.length - 5} more` : ''}  (move them out, or remove the worktree by hand)`);
     for (const h of (p.held || []).filter((y) => y.cls === cls)) log(`      held ${h.path}: ${h.why}${h.lap ? `  [${h.lap}]` : ''}`);
     for (const x of cls === 'a' ? [] : xs) log(`      ${x.act === 'move' ? 'move' : x.act === 'remove' ? 'git worktree remove' : 'delete'} ${x.path}  (${gb(x.bytes)} GB)${x.to ? ' → ' + x.to : ''}`);
   }

@@ -27,7 +27,8 @@
 // 3b board     <data>/board.jsonl's `NATIVE NOT SENT` rows newer than that exe, except the slash-command kind (the door working): OWED with the
 //              count by kind and the newest time. Tail-read, so it runs under --fast too (L307).
 // 4 hooks      dev/shell/install.ps1 -Check, read only: DRIFT, ABSENT, DECLARED NOT REGISTERED and EXCLUDED BUT LIVE.
-// 5 owed       exo_memory/loop/OWED.md on origin/main, a table `| id | his word (date, path) | machine | status | sha |`. Every row not done is
+// 5 owed       exo_memory/loop/OWED.md on origin/main, a table `| id | his word (date, path) | machine | status | sha |`, and after it rows written
+//              as list items, `- **id** (machine) status: text`. A list item that does not read so is said with its line number. Every row not done is
 //              listed, except `branch <name>` rows ruled held: those are parked, and fold into one OK count line with the command that
 //              lists them, shown under --not-ok too (D737). A done row whose sha is not an ancestor of origin/main is STALE.
 // 7 lap        the open lap on this machine, by lap-open.js from exo_memory/loop/LAP.md (L306): OWED while one is open, with its id, chunk
@@ -108,7 +109,8 @@ function checkMain(repo, machine) {
   let same = 0;
   tree.forEach((p, i) => {
     if (!onOrigin.has(p)) out.push(L('OWED', 'main', `${p} is in the working tree and not on origin/main`));
-    else if (blobs[i] && blobs[i] !== onOrigin.get(p)) out.push(L('OWED', 'main', `${p} differs from origin/main (local changes not pushed)`));
+    else if (!blobs[i]) out.push(L('OWED', 'main', `${p}: not read (git could not hash it), so it was not compared with origin/main`));
+    else if (blobs[i] !== onOrigin.get(p)) out.push(L('OWED', 'main', `${p} differs from origin/main (local changes not pushed)`));
     else same++;
   });
   if (same) out.push(L('OK', 'main', `${same} handoff file(s) in the working tree equal to origin/main`));
@@ -145,7 +147,8 @@ function checkBranches(repo, owedRows) {
   // (D729: on D's git 2.40 a rev-list for each of 76 refs took --fast to 5.0-5.7 s, past the start hook's 3.5 s)
   const fast = git(repo, ['for-each-ref', '--sort=-committerdate', `--format=%(refname:short)%09%(committerdate:unix)%09%(ahead-behind:${ORIGIN})%09%(subject)`, 'refs/remotes/origin']);
   const raw = fast !== null ? fast : git(repo, ['for-each-ref', '--sort=-committerdate', `--no-merged=${ORIGIN}`, '--format=%(refname:short)%09%(committerdate:unix)%09%(objectname)%09%(subject)', 'refs/remotes/origin']);
-  const refs = (raw || '').split('\n').filter(Boolean)
+  if (raw === null) return [L('OWED', 'branches', 'not read: git could not list the origin branches against origin/main')];
+  const refs = raw.split('\n').filter(Boolean)
     .map((l) => { const [name, t, ab, ...s] = l.split('\t'); return { name, t: Number(t) * 1000, ahead: /^\d+ \d+$/.test(ab) ? Number(ab.split(' ')[0]) : null, tip: /^[0-9a-f]{40,64}$/.test(ab) ? ab : null, subject: s.join('\t') }; })
     .filter((r) => r.name && r.name !== 'origin/main' && r.name !== 'origin/HEAD' && r.name !== 'origin');
   const off = fast === null ? notInMain(repo, refs.filter((r) => r.tip && !PARKED.test(r.name)).map((r) => r.tip)) : null;
@@ -155,7 +158,8 @@ function checkBranches(repo, owedRows) {
   for (const r of refs) {
     // a parked ref is counted before its rev-list: on the fallback every listed ref is already known to be ahead of main
     if (r.ahead === null && PARKED.test(r.name)) { parked++; continue; }
-    const n = r.ahead !== null ? r.ahead : Number((git(repo, ['rev-list', '--count', `${ORIGIN}..refs/remotes/${r.name}`]) || '0').trim());
+    const n = r.ahead !== null ? r.ahead : Number((git(repo, ['rev-list', '--count', `${ORIGIN}..refs/remotes/${r.name}`]) || 'x').trim());
+    if (Number.isNaN(n)) { out.push(L('OWED', 'branches', `${r.name}: not read (git could not count its commits)`)); continue; }
     if (!(n > 0)) continue;
     const bare = r.name.replace(/^origin\//, '');
     if (PARKED.test(r.name)) { parked++; continue; }
@@ -180,7 +184,9 @@ function runningExe() {
 function checkApp(repo, exe) {
   if (!exe || !exe.path) return [L('OK', 'app', 'no consonance process running here: nothing to compare')];
   let built; try { built = fs.statSync(exe.path).mtimeMs; } catch (_) { return [L('OWED', 'app', `the exe ${exe.path} is not readable`)]; }
-  const landed = (git(repo, ['log', '--first-parent', '-n', '400', '--format=%h%x09%ct%x09%s', ORIGIN, '--', 'consonance/src-tauri']) || '').split('\n').filter(Boolean)
+  const log = git(repo, ['log', '--first-parent', '-n', '400', '--format=%h%x09%ct%x09%s', ORIGIN, '--', 'consonance/src-tauri']);
+  if (log === null) return [L('OWED', 'app', 'not read: git could not list origin/main\'s app commits')];
+  const landed = log.split('\n').filter(Boolean)
     .map((l) => { const [sha, ct, ...s] = l.split('\t'); return { sha, t: Number(ct) * 1000, subject: s.join('\t') }; });
   if (!landed.length) return [L('OK', 'app', 'origin/main has no commit touching consonance/src-tauri')];
   const newest = landed[0], from = landed.find((c) => c.t <= built);
@@ -214,11 +220,26 @@ function checkHooks(repo) {
 }
 
 // ---- 5. owed ----------------------------------------------------------------------------------------------------------------------
-function parseOwed(text) {
-  return String(text || '').split(/\r?\n/).filter((l) => /^\s*\|/.test(l)).map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()))
-    .filter((c) => c.length >= 5 && !/^-+$/.test(c[0].replace(/:/g, '')) && c[0].toLowerCase() !== 'id')
-    .map((c) => ({ id: c[0], word: c[1], machine: c[2], status: (c[3].toLowerCase().match(/^[a-z]+/) || [''])[0], statusText: c[3], sha: c[4] }));
+const LIST_ITEM = /^(?:[-*+]|\d+[.)])\s+/;
+const LIST_ROW = /^\s*[-*+]\s+\*\*(.+?)\*\*\s*\(([^)]*)\)\s+(owed|building|done|declined|held|open)\b(.*)$/i;
+/** The rows of OWED.md in the file's order, and the list items after the table's start that do not read as rows: { rows, unread: [{ line, text }] }.
+ *  Bullets above the table explain it. A list row's sha is the first one its text names, before any "Was:". */
+function readOwed(text) {
+  const rows = [], unread = []; let table = false;
+  String(text || '').split(/\r?\n/).forEach((l, i) => {
+    if (/^\s*\|/.test(l)) {
+      table = true;
+      const c = l.trim().replace(/^\||\|$/g, '').split('|').map((x) => x.trim());
+      if (c.length >= 5 && !/^-+$/.test(c[0].replace(/:/g, '')) && c[0].toLowerCase() !== 'id') rows.push({ id: c[0], word: c[1], machine: c[2], status: (c[3].toLowerCase().match(/^[a-z]+/) || [''])[0], statusText: c[3], sha: c[4] });
+      return;
+    }
+    const m = LIST_ROW.exec(l);
+    if (m) rows.push({ id: m[1], word: m[4].replace(/^[:\s]+/, ''), machine: m[2], status: m[3].toLowerCase(), statusText: m[3], sha: (/\b(?=[a-f]*\d)[0-9a-f]{7,40}\b/.exec(m[4].split(/\bWas:/)[0]) || [''])[0], list: true });
+    else if (table && LIST_ITEM.test(l)) unread.push({ line: i + 1, text: l });
+  });
+  return { rows, unread };
 }
+const parseOwed = (text) => readOwed(text).rows;
 /** Which of `shas` are ancestors of origin/main: the Set of those that are. Two git processes however many shas there are. One process a
  *  sha took 72 ms each on L, and the done rows only grow: at 18 of them --fast ran past the start hook's 3.5 s (L378). The first process
  *  resolves each sha to the commit it names; one that names no commit here answers "<what was asked> missing" on its own line and the rest
@@ -244,7 +265,8 @@ function checkOwed(repo) {
     text = local;
   } else if (local !== null && local.replace(/\r\n/g, '\n') !== text.replace(/\r\n/g, '\n')) out.push(L('OWED', 'owed', `${OWED_PATH} has local changes not on origin/main`));
   if (text === null) return out;
-  const rows = parseOwed(text);
+  const { rows, unread } = readOwed(text), noSha = [];
+  for (const u of unread) out.push(L('OWED', 'owed', `${OWED_PATH} line ${u.line} is a list item this check cannot read as a row (- **id** (machine) status: text): ${short(u.text, 90)}`));
   const shaOf = (r) => (/^[0-9a-f]{7,40}$/i.exec(r.sha) || [])[0];
   const onMain = onOriginMain(repo, rows.filter((r) => r.status === 'done').map(shaOf).filter(Boolean));
   let done = 0, parked = 0;
@@ -255,10 +277,11 @@ function checkOwed(repo) {
     if (r.status === 'done') {
       const sha = shaOf(r);
       const ok = sha && onMain.has(sha);
-      if (ok) done++; else out.push(L('STALE', 'owed', `${r.id} (${r.machine}) is marked done at ${r.sha || 'no sha'}, which is not on origin/main`));
+      if (r.list && !sha) noSha.push(short(r.id, 60)); else if (ok) done++; else out.push(L('STALE', 'owed', `${r.id} (${r.machine}) is marked done at ${r.sha || 'no sha'}, which is not on origin/main`));
     } else if (r.status === 'declined') out.push(L('OK', 'owed', `${r.id} (${r.machine}) declined: ${short(r.statusText, 90)}; his to overrule`));
     else out.push(L('OWED', 'owed', `${r.id} (${r.machine}) ${short(r.statusText, 60)} · ${short(r.word, 90)}`));
   }
+  if (noSha.length) out.push(L('STALE', 'owed', `${noSha.length} list row(s) in ${OWED_PATH} marked done with no sha, so not checked against origin/main (put the sha of the commit that records it in the row): ${noSha.join(' · ')}`));
   if (parked) out.push({ ...L('OK', 'owed', `${parked} branch row(s) ruled held (parked) in ${OWED_PATH}, folded; list them: git show origin/main:${OWED_PATH} | grep -E '^\\| *branch[: ][^|]*\\|[^|]*\\|[^|]*\\| *held'`), folded: parked });
   out.push(L('OK', 'owed', `${done} done row(s), each sha on origin/main; ${rows.length} row(s) in ${OWED_PATH}`));
   return out;
@@ -422,13 +445,16 @@ function releasesNamed(text, defaultOwner) {
   return out;
 }
 function checkReleases(repo, machine) {
+  if (git(repo, ['rev-parse', '--verify', '--quiet', ORIGIN]) === null) return [L('OWED', 'releases', 'not read: origin/main is not readable here')];
   const all = handoffsOnOrigin(repo);
   const mine = String(machine).toLowerCase();
   const picks = [all.find((h) => h.machine.toLowerCase() !== mine), all.find((h) => h.machine.toLowerCase() === mine)].filter(Boolean);
   const owner = (/github\.com[/:]([^/]+)\//.exec(git(repo, ['remote', 'get-url', 'origin']) || '') || [])[1] || 'solariz3d';
   const out = [];
   for (const h of picks) {
-    for (const rel of releasesNamed(git(repo, ['show', `${ORIGIN}:${h.path}`]) || '', owner)) {
+    const text = git(repo, ['show', `${ORIGIN}:${h.path}`]);
+    if (text === null) { out.push(L('OWED', 'releases', `${h.path}: not read, so the releases it names were not checked`)); continue; }
+    for (const rel of releasesNamed(text, owner)) {
       const r = spawnSync('gh', ['release', 'view', rel.tag, '-R', rel.repo, '--json', 'assets', '-q', '.assets[].name'], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
       if (r.error) { out.push(L('OWED', 'releases', `${rel.tag}: not read (gh ${r.error.code || r.error.message})`)); continue; }
       if (r.status !== 0) { out.push(L('OWED', 'releases', `${rel.tag} on ${rel.repo}, named in ${h.path}: not found (${short((r.stderr || '').trim(), 60)})`)); continue; }

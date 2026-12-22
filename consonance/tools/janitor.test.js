@@ -737,3 +737,160 @@ test('(g) more than eight folders of one owner: eight named, the rest counted, s
     assert.ok(o && o.includes('o-n08') && !o.includes('o-n09') && /and 3 more/.test(o), String(o));
   } finally { scratch.rm(s.root); }
 });
+
+// ── LOOK AGAIN AT THE ACT. In each row something changes after the plan, most of them in the last moment before the removal; it is left alone and said. ──
+/** Run body() with strike() called once, when a tool first moves or deletes exactly `victim`: another program getting in just ahead of it. */
+function justBefore(victim, strike, body) {
+  const names = ['renameSync', 'rmSync', 'unlinkSync', 'chmodSync'], real = Object.fromEntries(names.map((n) => [n, fs[n]])); let done = false;
+  for (const n of names) fs[n] = (p, ...rest) => { if (!done && String(p) === victim) { done = true; strike(); } return real[n](p, ...rest); };
+  try { return body(); } finally { for (const n of names) fs[n] = real[n]; }
+}
+const whys = (r) => r.skipped.map((x) => x.why).join(' | ');
+
+test('(a) a file written into a temp folder just before its removal is still there, and the folder is reported as skipped', () => {
+  const s = sandbox();
+  try {
+    const d = path.join(s.tmp, 'jt-LATE01'), late = path.join(d, 'late.txt'); put(path.join(d, 'f.txt')); age(d, 5);
+    const r = justBefore(d, () => put(late, 'written just now'), () => J.apply(J.plan(s.opts()), s.opts()));
+    assert.equal(fs.existsSync(late) && fs.readFileSync(late, 'utf8'), 'written just now');
+    assert.deepEqual([r.done.a.n, r.skipped.map((x) => x.path)], [0, [d]]);
+    assert.deepEqual(fs.readdirSync(s.tmp).filter((n) => n.startsWith('jt-')), ['jt-LATE01'], 'nothing is left moved aside');
+  } finally { scratch.rm(s.root); }
+});
+
+test('(b) a line added to a log while it is being archived is still in the log, and no half archive copy is left', () => {
+  const s = sandbox();
+  try {
+    const log = put(path.join(s.claude, 'C--Consonance-instances-a', 's1', 'tasks', 'blate0001.output'), 'old log\n'); age(log, 9);
+    const p = J.plan(s.opts());
+    const r = justBefore(log, () => fs.appendFileSync(log, 'one more\n'), () => J.apply(p, s.opts()));
+    assert.equal(fs.existsSync(log) && fs.readFileSync(log, 'utf8'), 'old log\none more\n');
+    assert.deepEqual([fs.existsSync(p.classes.b[0].to), r.done.b.n, r.skipped.length], [false, 0, 1]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(c) a build that starts in a scratchpad target just before its removal keeps the target', () => {
+  const s = sandbox();
+  try {
+    const t = target(path.join(s.claude, 'C--Consonance-instances-a', 's1', 'scratchpad', 'target')); age(t, 3);
+    const r = justBefore(t, () => put(path.join(t, 'debug', 'new.rlib')), () => J.apply(J.plan(s.opts()), s.opts()));
+    assert.equal(fs.existsSync(path.join(t, 'debug', 'new.rlib')) && J.isCargoTarget(t), true); assert.equal(r.done.c.n, 0);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(d) a heavy-run lock taken in a worktree after the plan keeps its target', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'locklate', true), t = target(path.join(w.wt, 'target')); ageGit(w.wt, 3); age(t, 3);
+    const p = J.plan(s.opts());
+    fs.writeFileSync(path.join(s.data, 'heavy-run.2.lock'), JSON.stringify({ pid: process.pid, tree: w.wt, token: 't' }));
+    const r = J.apply(p, s.opts());
+    assert.equal(fs.existsSync(t), true); assert.match(whys(r), /heavy-run lock/);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(d) a worktree that got a commit main does not have after the plan keeps its target', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'worklate', true), t = target(path.join(w.wt, 'target')); ageGit(w.wt, 3); age(t, 3);
+    const p = J.plan(s.opts({ worktreesDirs: [] }));
+    put(path.join(w.wt, 'late.txt')); git(w.wt, 'add', 'late.txt'); git(w.wt, 'commit', '-q', '-m', 'late work');
+    const r = J.apply(p, s.opts({ worktreesDirs: [] }));
+    assert.equal(fs.existsSync(t), true); assert.match(whys(r), /not in main/);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a pane that began to work in a worktree after the plan keeps it', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'panelate', true); ageWt(w.wt, 3);
+    const p = J.plan(s.opts()); assert.deepEqual(paths(p.classes.e), [w.wt]);
+    const r = J.apply(p, s.opts({ paneText: () => `cd ${w.wt}` }));
+    assert.equal(fs.existsSync(w.wt), true); assert.match(whys(r), /live pane/);
+  } finally { scratch.rm(s.root); }
+});
+
+/** A landed, idle worktree whose repository ignores *.log, node_modules, target and __pycache__. */
+function ignoringWorktree(s, name) {
+  const w = repoWithWorktree(s, name, true);
+  put(path.join(w.repo, '.git', 'info', 'exclude'), '*.log\nnode_modules/\ntarget/\n__pycache__/\n');
+  return w;
+}
+
+test('(e) a worktree holding an ignored file git would delete with it is kept, and the file is named in the report', () => {
+  const s = sandbox();
+  try {
+    const w = ignoringWorktree(s, 'ignored'), log = put(path.join(w.wt, 'out', 'run.log'), 'the only copy'); ageWt(w.wt, 3);
+    const p = J.plan(s.opts()), lines = []; J.report(p, (l) => lines.push(l)); J.apply(p, s.opts());
+    assert.equal(fs.existsSync(log), true);
+    assert.ok(lines.some((l) => l.includes(w.wt) && l.includes('run.log')), lines.join('\n'));
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) an ignored file written after the plan keeps the worktree', () => {
+  const s = sandbox();
+  try {
+    const w = ignoringWorktree(s, 'ignlate'); ageWt(w.wt, 3); const p = J.plan(s.opts()); assert.deepEqual(paths(p.classes.e), [w.wt]);
+    const log = put(path.join(w.wt, 'run.log'), 'the only copy'); ageWt(w.wt, 3);
+    const r = J.apply(p, s.opts());
+    assert.equal(fs.existsSync(log), true); assert.match(whys(r), /run\.log/);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) when git cannot list the ignored files at the act, the worktree is kept', () => {
+  const s = sandbox();
+  try {
+    const w = ignoringWorktree(s, 'nolist'); ageWt(w.wt, 3); const p = J.plan(s.opts()); assert.deepEqual(paths(p.classes.e), [w.wt]);
+    const r = J.apply(p, s.opts({ removalFacts: (wt) => ({ ...J.removalFacts(wt), ignored: null }) }));
+    assert.equal(fs.existsSync(w.wt), true); assert.match(whys(r), /ignored/);
+  } finally { scratch.rm(s.root); }
+});
+
+test('GUARD (e) a landed worktree whose only ignored files are rebuilt ones (node_modules, a cargo target, __pycache__) is still removed', () => {
+  const s = sandbox();
+  try {
+    const w = ignoringWorktree(s, 'rebuilt'); target(path.join(w.wt, 'target')); put(path.join(w.wt, 'node_modules', 'x', 'i.js')); put(path.join(w.wt, 'py', '__pycache__', 'a.pyc')); ageWt(w.wt, 3);
+    const r = J.apply(J.plan(s.opts({ worktreesDir: null, worktreesDirs: [s.wts] })), s.opts());
+    assert.deepEqual([r.errors, fs.existsSync(w.wt)], [[], false]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(f) a blob that is linked into a lap just before its removal stays in the store', () => {
+  const s = sandbox();
+  try {
+    const b = blobOf(s, 'taken again', { unlinked: true }), again = path.join(b.lap, 'again.bin');
+    const r = justBefore(b.blob, () => fs.linkSync(b.blob, again), () => J.apply(J.plan(s.opts({ now: FNOW })), s.opts({ now: FNOW })));
+    assert.equal(fs.existsSync(b.blob), true); assert.equal(r.done.f.n, 0); assert.equal(r.skipped.length, 1);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e)(f) when the ledger line cannot be written, nothing is removed: every removal is a ledger line', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'noledger', true); ageWt(w.wt, 3); const b = blobOf(s, 'no ledger', { unlinked: true });
+    const e = J.plan(s.opts()), f = J.plan(s.opts({ now: FNOW }));
+    fs.mkdirSync(path.join(s.data, 'janitor.jsonl'));   // a folder stands where the ledger is written
+    const r1 = J.apply(e, s.opts()), r2 = J.apply({ classes: { f: f.classes.f } }, s.opts({ now: FNOW }));
+    assert.deepEqual([fs.existsSync(w.wt), fs.existsSync(b.blob)], [true, true]);
+    assert.deepEqual([r1.errors.length, r2.errors.length], [1, 1]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(a) what a killed run left moved aside is taken by a later run, under its folder\'s own rule', () => {
+  const s = sandbox();
+  try {
+    const left = path.join(s.tmp, 'jt-KILL01.removing-4242-0a1b2c3d'), other = path.join(s.tmp, 'his-things.removing-4242-0a1b2c3d');
+    for (const d of [left, other]) { put(path.join(d, 'f.txt')); age(d, 5); }
+    assert.deepEqual(paths(J.plan(s.opts()).classes.a), [left]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('GUARD (a) a folder with a part inside that cannot be read is kept', () => {
+  const s = sandbox(), real = fs.readdirSync;
+  try {
+    const d = path.join(s.tmp, 'jt-ACL001'), shut = path.join(d, 'shut'); put(path.join(shut, 'f.txt')); age(d, 5);
+    fs.readdirSync = (p, ...rest) => { if (String(p) === shut) throw Object.assign(new Error('shut'), { code: 'EACCES' }); return real(p, ...rest); };
+    const p = J.plan(s.opts()); fs.readdirSync = real;
+    assert.deepEqual(paths(p.classes.a), []);
+  } finally { fs.readdirSync = real; scratch.rm(s.root); }
+});

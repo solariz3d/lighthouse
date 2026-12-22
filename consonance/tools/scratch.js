@@ -40,8 +40,15 @@ function scratchRoot(env = process.env, platform = process.platform, exists = fs
 const live = new Set();
 let hooked = false;
 function removeAll() {
-  for (const d of live) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* the janitor takes what is left */ } }
+  for (const d of live) { try { if (!keptByHold(d)) fs.rmSync(d, { recursive: true, force: true }); } catch { /* the janitor takes what is left */ } }
   live.clear();
+}
+/** A temp folder that was given a hold of its own since it was made stays, and that is said. A hold on a folder INSIDE it does not count here:
+ *  a test's folder holds laps with holds as its own data. */
+function keptByHold(dir) {
+  const h = holdIn(dir);
+  if (h) process.stderr.write('scratch: ' + dir + ' is held, so it stays (' + h.why + ')\n');
+  return !!h;
 }
 function hook() {
   if (hooked) return;
@@ -72,7 +79,7 @@ function keep(dir) { live.delete(dir); }
 function rm(dir) {
   if (!dir) return;
   live.delete(dir);
-  fs.rmSync(dir, { recursive: true, force: true });
+  if (!keptByHold(dir)) fs.rmSync(dir, { recursive: true, force: true });
 }
 
 /** Run `fn(dir)` with a fresh folder and remove it in a `finally`, on return and on throw. */
@@ -158,45 +165,98 @@ function readLap(dir) {
 
 function sleepMs(ms) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); }
 
-/** Run fn() holding <dir>/LAP.json.lock. A lock older than LOCK_STALE_MS is a crashed writer's and is taken over. */
-function withLapLock(dir, fn) {
-  const lock = path.join(dir, LAP_FILE + '.lock'), until = Date.now() + LOCK_WAIT_MS;
-  let fd;
+// ── LOOK AGAIN AT THE MOMENT OF THE ACT ─────────────────────────────────────────────────────────────────────────────────────────────────
+// A tool that removes or replaces decides on a list, and the list is old by the time it acts. These are the pieces every such act is built
+// from. A thing is MOVED ASIDE first: a rename happens at once, nothing written by path lands in it after that, and Windows refuses it while a
+// file inside is open. Then what was moved is looked at, and only then is it deleted, or put back where it was.
+const BUSY = new Set(['EPERM', 'EBUSY', 'EACCES']);
+/** A rename, tried again for a moment: a scanner can hold a file it has just seen for some milliseconds. */
+function renameSoon(from, to, tries = 10) {
+  for (let i = 1; ; i++) { try { return fs.renameSync(from, to); } catch (e) { if (!BUSY.has(e.code) || i >= tries) throw e; sleepMs(20); } }
+}
+const asideName = (p) => p + '.removing-' + process.pid + '-' + crypto.randomBytes(4).toString('hex');
+/** Put a thing that was moved aside back at p, never over something made there since. -> null, or why it could not be. */
+function putBack(aside, p) {
+  if (present(p)) return 'a new one stands at ' + p;
+  try { if (fs.lstatSync(aside).isDirectory()) renameSoon(aside, p); else { fs.linkSync(aside, p); fs.unlinkSync(aside); } return null; } catch (e) { return e.code || e.message; }
+}
+/** Remove p only if it is still what the caller decided on. look(aside) reads it where it stands now and answers null, or why it must stay;
+ *  before(aside) is the caller's last step ahead of the deletion, and if it throws p is put back too.
+ *  -> { removed: true }, or { removed: false, why, at: where the thing is (null: it was gone already) } */
+function removeLooked(p, look, before = () => {}) {
+  const aside = asideName(p);
+  try { renameSoon(p, aside); } catch (e) {
+    return e.code === 'ENOENT' ? { removed: false, why: 'gone already', at: null } : { removed: false, why: 'it, or something in it, is open in a program, or a shell is standing in it (' + e.code + ')', at: p };
+  }
+  const stay = (why) => { const no = putBack(aside, p); return { removed: false, why: no ? why + '; it is now at ' + aside + ', because it could not be put back (' + no + ')' : why, at: no ? aside : p }; };
+  let why; try { why = look(aside); } catch (e) { why = 'it could not be read again (' + (e.code || e.message) + ')'; }
+  if (why) return stay(why);
+  try { before(aside); } catch (e) { const s = stay(''); if (s.at !== p) e.message += s.why; throw e; }
+  try { fs.rmSync(aside, { recursive: true, force: true }); } catch (e) { throw new Error('only part of ' + p + ' was removed (' + (e.code || e.message) + '); the rest is at ' + aside); }
+  return { removed: true };
+}
+
+/** Take away a lock that is the one `seen` (a bigint stat) describes. Two waiters can see the same old lock: the rename lets one of them have it,
+ *  and one that moved a NEW lock by mistake puts it back. -> did this call clear it */
+function dropLock(lock, seen) {
+  const aside = asideName(lock);
+  try { fs.renameSync(lock, aside); } catch (_) { return false; }   // the other waiter was first
+  let same = false; try { const got = fs.statSync(aside, { bigint: true }); same = got.ino === seen.ino && got.mtimeNs === seen.mtimeNs; } catch (_) { /* not known to be the same */ }
+  if (!same) { try { fs.linkSync(aside, lock); } catch (_) { /* someone took it meanwhile: whoever lost it learns that from mine() */ } }
+  fs.rmSync(aside, { force: true });
+  return same;
+}
+/** Run fn(mine) holding `lock`, a file made exclusively with this holder's own token in it. A lock older than staleMs is a crashed holder's and is
+ *  taken over, so a holder that stalled that long may have lost it: mine() says, and is asked right before a write. Only its own lock is released. */
+function withLock(lock, fn, { waitMs = LOCK_WAIT_MS, staleMs = LOCK_STALE_MS } = {}) {
+  const token = process.pid + ' ' + crypto.randomBytes(8).toString('hex') + '\n', until = Date.now() + waitMs;
+  const mine = () => { for (let i = 1; ; i++) { try { return fs.readFileSync(lock, 'utf8') === token; } catch (e) { if (e.code === 'ENOENT' || i >= 5) return false; sleepMs(10); } } };
   for (;;) {
-    try { fd = fs.openSync(lock, 'wx'); break; } catch (e) {
+    try { fs.writeFileSync(lock, token, { flag: 'wx' }); break; } catch (e) {
       if (e.code !== 'EEXIST' && e.code !== 'EPERM') throw e;
-      try { if (Date.now() - fs.statSync(lock).mtimeMs > LOCK_STALE_MS) { fs.rmSync(lock, { force: true }); continue; } } catch (_) { /* gone: try again */ }
-      if (Date.now() > until) throw new Error('scratch: ' + lock + ' is held by another writer (waited ' + LOCK_WAIT_MS + ' ms)');
+      let st = null; try { st = fs.statSync(lock, { bigint: true }); } catch (_) { /* gone: try again */ }
+      if (st && Date.now() - Number(st.mtimeMs) > staleMs && dropLock(lock, st)) continue;
+      if (Date.now() > until) throw new Error('scratch: ' + lock + ' is held by another writer (waited ' + waitMs + ' ms)');
       sleepMs(15 + Math.floor(Math.random() * 20));
     }
   }
-  try { fs.closeSync(fd); return fn(); } finally { fs.rmSync(lock, { force: true }); }
+  try { return fn(mine); } finally { if (mine()) fs.rmSync(lock, { force: true }); }
+}
+
+/** The text of a folder's LAP.json now; null when there is none. Compared, never parsed. */
+function lapText(dir) { try { return fs.readFileSync(path.join(dir, LAP_FILE), 'utf8'); } catch (e) { return e.code === 'ENOENT' ? null : e.code; } }
+/** Run fn(was, mine) under the lap's lock until it returns something: null means LAP.json changed under it (a seat may edit it by hand, and takes
+ *  no lock), so what was read is read again. */
+function withLapLock(dir, fn) {
+  for (let i = 0; i < 20; i++) { const r = withLock(path.join(dir, LAP_FILE + '.lock'), (mine) => fn(lapText(dir), mine)); if (r !== null) return r; }
+  throw new Error('scratch: ' + path.join(dir, LAP_FILE) + ' changed every time it was read, so nothing was written; try again when it is still');
 }
 
 /** Replace LAP.json whole: a temporary file beside it, renamed over it. Never over a lap.json in another case (L369): on Windows the rename
- *  would replace that file, someone else's data, so it refuses and writes nothing. */
-function writeLapFile(dir, record) {
+ *  would replace that file, someone else's data, so it refuses and writes nothing. null, with nothing written, when LAP.json is no longer `was`
+ *  or the lock is no longer this writer's. */
+function writeLapFile(dir, record, was, mine) {
   const other = otherCaseLap(dir);
   if (other) throw new Error('scratch: ' + dir + ' holds a file named ' + other + ', which is not a ' + LAP_FILE + ' (only the exact name is); writing ' + LAP_FILE + ' would replace it, so nothing was written');
   const file = path.join(dir, LAP_FILE), tmp = file + '.' + process.pid + '.' + Math.random().toString(36).slice(2, 8) + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(record, null, 1) + '\n', { flag: 'wx' });
-  try { fs.renameSync(tmp, file); } catch (e) { fs.rmSync(tmp, { force: true }); throw e; }
-  return file;
+  try { if (lapText(dir) === was && mine()) { renameSoon(tmp, file); return file; } } catch (e) { fs.rmSync(tmp, { force: true }); throw e; }
+  fs.rmSync(tmp, { force: true });
+  return null;
 }
 
 /** Read-modify-write a lap's record under the lock. `orNew` makes a record when the folder has none (hold on an existing folder). */
 function editLap(dir, change, orNew) {
   if (!dir || typeof dir !== 'string') throw new Error('scratch: a lap folder path is required');
   if (!fs.statSync(dir).isDirectory()) throw new Error('scratch: ' + dir + ' is not a folder');
-  return withLapLock(dir, () => {
+  return withLapLock(dir, (was, mine) => {
     const r = readLap(dir);
     if (r.state === 'invalid') throw new Error('scratch: ' + r.file + ' is not valid (' + r.why + '); fix it by hand, nothing was written');
     if (r.state === 'none' && !orNew) throw new Error('scratch: ' + dir + ' has no ' + LAP_FILE + ' (make it with lap(pane, lapId))');
     const rec = r.state === 'ok' ? r.record : orNew();
     for (const k of ['runs', 'keep']) if (!Array.isArray(rec[k])) rec[k] = [];
     change(rec);
-    writeLapFile(dir, rec);
-    return rec;
+    return writeLapFile(dir, rec, was, mine) && rec;
   });
 }
 
@@ -207,13 +267,12 @@ function lap(pane, lapId, opts = {}) {
   const root = opts.root || scratchRoot();
   const dir = path.join(root, (pane + '-' + lapId).toLowerCase());
   fs.mkdirSync(dir, { recursive: true });
-  const record = withLapLock(dir, () => {
+  const record = withLapLock(dir, (was, mine) => {
     const r = readLap(dir);
     if (r.state === 'invalid') throw new Error('scratch: ' + r.file + ' is not valid (' + r.why + '); it is left as it is');
     if (r.state === 'ok') return r.record;
     const rec = { schema: 1, pane, lap: lapId, created: iso(opts.now), state: 'open', runs: [], keep: [], hold: [] };
-    writeLapFile(dir, rec);
-    return rec;
+    return writeLapFile(dir, rec, was, mine) && rec;
   });
   return { dir, file: path.join(dir, LAP_FILE), record };
 }
@@ -354,7 +413,10 @@ function place(src, dest, opts = {}) {
   fs.mkdirSync(path.dirname(d), { recursive: true });
   if (opts.writable) {
     fs.copyFileSync(s, d, fs.constants.COPYFILE_EXCL);
-    if (hashFile(d).sha256 !== sha256) { fs.rmSync(d, { force: true }); throw new Error('scratch: ' + s + ' changed while it was copied; nothing was placed'); }
+    if (hashFile(d).sha256 !== sha256) {
+      if (hashFile(s).sha256 === sha256) throw new Error('scratch: ' + d + ' was changed by another program right after it was copied; it is left as it is, and is not recorded in the lap');
+      fs.rmSync(d, { force: true }); throw new Error('scratch: ' + s + ' changed while it was copied; nothing was placed');
+    }
     fs.chmodSync(d, 0o644);   // a copy of a read-only source would otherwise stay read-only
   } else {
     if (!stored) {
@@ -387,6 +449,7 @@ function snapshot(srcDir, destDir, opts = {}) {
   const s = path.resolve(String(srcDir || '')), d = path.resolve(String(destDir || ''));
   if (!srcDir || !destDir) throw new Error('scratch: snapshot takes a source folder and a destination folder');
   if (!fs.statSync(s).isDirectory()) throw new Error('scratch: ' + s + ' is not a folder');
+  if (present(path.join(s, SNAPSHOT_FILE))) throw new Error('scratch: ' + s + ' has a ' + SNAPSHOT_FILE + ' of its own, which the list written here would replace; nothing was written');
   if (present(d) && (!fs.statSync(d).isDirectory() || fs.readdirSync(d).length)) throw new Error('scratch: ' + d + ' is not empty; a snapshot goes into a new folder');
   const held = heldAtOrAbove(d);
   if (held) throw new Error('scratch: ' + d + ' is in a held folder (' + held.why + '); nothing is placed in a held folder');
@@ -410,7 +473,7 @@ function snapshot(srcDir, destDir, opts = {}) {
     if ((res.how === 'stored' || res.how === 'would store') && !seen.has(res.sha256)) { newBlobs++; newBytes += res.bytes; }
     seen.add(res.sha256);
   }
-  if (!opts.dry) fs.writeFileSync(path.join(d, 'SNAPSHOT.json'), JSON.stringify({ schema: 1, source: s, taken: iso(opts.now), count: list.length, bytes, files: list, dirs: dirs.sort() }, null, 1) + '\n');
+  if (!opts.dry) fs.writeFileSync(path.join(d, 'SNAPSHOT.json'), JSON.stringify({ schema: 1, source: s, taken: iso(opts.now), count: list.length, bytes, files: list, dirs: dirs.sort() }, null, 1) + '\n', { flag: 'wx' });
   return { dir: d, count: list.length, bytes, newBlobs, newBytes, dry: !!opts.dry };
 }
 
@@ -428,7 +491,8 @@ function snapshot(srcDir, destDir, opts = {}) {
 // It REFUSES, writing nothing and removing nothing: a folder outside the scratch root, one with no readable LAP.json, a held one (holdOf: on it,
 // above it or inside it), one inside a git checkout, one holding a link (a seal does not follow a link, and a removal can reach its target),
 // and while <data>\heavy-run.hold exists (it stands aside). It copies, VERIFIES by count, bytes and sha256 (a .gz by its unpacked bytes), and
-// only then writes one ledger row per removed path to <seal root>\seal.jsonl and removes the working folder.
+// only then writes one ledger row per removed path to <seal root>\seal.jsonl and removes the working folder. The folder is LOOKED AT AGAIN first:
+// a file added, removed or written since the seal began, a hold, or a file still open in a program leaves the whole folder and no seal.
 // unseal(<seal>, <dest>) rebuilds the folder from the seal and the store, read-only links for store files, and lists what it does not rebuild
 // (dropped build output, checkouts) with the commands. It refuses when a store file's blob is gone, before writing anything.
 //   node consonance/tools/scratch.js seal <lap folder> [--handback <file>] [--seal-root <dir>] [--apply]    DRY unless --apply
@@ -476,7 +540,8 @@ function checkoutFacts(abs, rel) {
     if (r.status !== 0) throw new Error('scratch: git ' + a[0] + ' failed in the checkout ' + rel + ' (' + String(r.stderr).trim() + '); nothing was sealed');
     return r.stdout;
   };
-  const dirty = g('status', '--porcelain').split(/\r?\n/).filter(Boolean).length;
+  const dirty = g('--no-optional-locks', 'status', '--porcelain')   // a plain status rewrites the index, which the second look would read as a change
+    .split(/\r?\n/).filter(Boolean).length;
   if (dirty) throw new Error('scratch: the checkout ' + rel + ' has ' + dirty + ' uncommitted file(s); commit and push them first, nothing was sealed');
   if (g('stash', 'list').trim()) throw new Error('scratch: the checkout ' + rel + ' has a stash; nothing was sealed');
   const unpushed = Number(g('rev-list', '--count', 'HEAD', '--branches', '--not', '--remotes').trim());
@@ -487,6 +552,20 @@ function checkoutFacts(abs, rel) {
     path: rel, remote: g('remote', 'get-url', remoteName).trim(), branch: g('rev-parse', '--abbrev-ref', 'HEAD').trim(), commit: g('rev-parse', 'HEAD').trim(),
     ignored: g('ls-files', '--others', '--ignored', '--exclude-standard', '--directory', '-z').split('\0').filter(Boolean).map((x) => x.replace(/\/$/, '')),
   };
+}
+
+/** Every file under a lap with its size and time, for the second look. What a seal drops (node_modules, a cargo target) is left out. */
+function stateOf(dir) {
+  const out = new Map(), stack = [''];
+  while (stack.length) {
+    const rel = stack.pop();
+    for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
+      const r = rel ? rel + '/' + e.name : e.name, p = path.join(dir, r);
+      if (e.isDirectory()) { if (e.name !== 'node_modules' && !isCargoTarget(p)) stack.push(r); continue; }
+      const st = fs.lstatSync(p); out.set(r, st.isFile() ? st.size + ' ' + st.mtimeMs : 'not a file');
+    }
+  }
+  return out;
 }
 
 /** What each path of the lap becomes. -> { files: [{ path, how, bytes, sha256 }], dropped: [...], checkouts: [...] } */
@@ -575,6 +654,7 @@ async function seal(lapDir, opts = {}) {
   const hbText = opts.handback ? fs.readFileSync(opts.handback, 'utf8') : '';
   const gone = citedMissing(dir, hbText);
   if (gone.length) throw new Error('scratch: the hand-back cites ' + gone.length + ' path(s) in this lap that do not exist (first: ' + gone[0] + '); a seal could not reproduce them, nothing was sealed');
+  const was = stateOf(dir);   // before the plan, so a change at any point after this line is seen
   const store = storeOf(root), plan = sealPlan(dir, lapRec.record, hbText, store);
   const counts = { kept: 0, gz: 0, store: 0 }; for (const f of plan.files) counts[f.how]++;
   const sealRoot = archiveLaps(opts), dest = path.join(sealRoot, path.basename(dir));
@@ -596,12 +676,23 @@ async function seal(lapDir, opts = {}) {
       handback: opts.handback ? path.resolve(opts.handback) : null, counts, files: plan.files, dropped: plan.dropped, checkouts: plan.checkouts }, null, 1) + '\n');
     if (opts.afterCopy) opts.afterCopy(part);   // the one fault hook (tests): after the copies, before the check
     await verifySealed(part, plan.files, store);
-    fs.renameSync(part, dest);
   } catch (e) { fs.rmSync(part, { recursive: true, force: true }); throw e; }
   const rows = [...plan.files.map((f) => ({ path: f.path, how: f.how, bytes: f.bytes, sha256: f.sha256 })), ...plan.dropped.map((d) => ({ path: d.path, how: 'dropped', kind: d.kind })),
     ...plan.checkouts.map((c) => ({ path: c.path, how: 'checkout', commit: c.commit }))];
-  fs.appendFileSync(path.join(sealRoot, SEAL_LEDGER), rows.map((x) => JSON.stringify({ t: iso(opts.now), lap: dir, seal: dest, ...x })).join('\n') + '\n');
-  fs.rmSync(dir, { recursive: true, force: true });
+  const changed = (at) => {
+    if (data && present(path.join(data, HEAVY_HOLD))) return HEAVY_HOLD + ' exists in ' + data;
+    const held = holdOf(at); if (held) return 'it is held (' + held.where + ': ' + held.why + ')';
+    const now = stateOf(at), diff = [...new Set([...was.keys(), ...now.keys()])].filter((k) => was.get(k) !== now.get(k)).sort();
+    return diff.length ? diff.length + ' file(s) changed while it was being sealed (' + diff.slice(0, 5).join(', ') + (diff.length > 5 ? ', ...' : '') + ')' : null;
+  };
+  const r = removeLooked(dir, changed, () => {
+    fs.renameSync(part, dest);
+    fs.appendFileSync(path.join(sealRoot, SEAL_LEDGER), rows.map((x) => JSON.stringify({ t: iso(opts.now), lap: dir, seal: dest, ...x })).join('\n') + '\n');
+  });
+  if (!r.removed) {
+    fs.rmSync(part, { recursive: true, force: true });
+    throw new Error('scratch: ' + dir + ' was not sealed and nothing in it was removed: ' + r.why + '. Seal it again when that is over: node consonance/tools/scratch.js seal "' + dir + '" --apply');
+  }
   return result;
 }
 
@@ -822,7 +913,7 @@ function cli(argv) {
   return 1;
 }
 
-module.exports = { tools, scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, unseal, same, sameReport, SEAL_FILE };
+module.exports = { withLock, dropLock, removeLooked, renameSoon, tools, scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, unseal, same, sameReport, SEAL_FILE };
 
 if (require.main === module) {
   const fail = (e) => { process.stderr.write(String(e.message || e) + '\n'); process.exitCode = 1; };

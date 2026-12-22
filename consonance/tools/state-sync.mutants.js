@@ -126,7 +126,16 @@ const MUTANTS = [
   ['verify accepts any size', 'if (st.size !== f.bytes) {', 'if (false) {'],
   ['verify treats a missing file as present', "        path: f.path, kind: 'ABSENT',", '        path: f.path, kind: (failures.length = failures.length, undefined) || undefined,'],
   ['an unverifiable remote counts as private', "if (priv.state !== 'private') {", 'if (false) {'],
-  ['install overwrites without keeping what it displaces', 'fs.writeFileSync(b, cur);', 'void b;'],
+  ['install overwrites without keeping what it displaces', '  fs.unlinkSync(fresh);\n  return null;', '  fs.unlinkSync(fresh); if (cur) fs.unlinkSync(kept);\n  return null;'],
+  ['install: what was moved aside is not compared with what was read', 'if (!readIfThere(kept).equals(cur)) {', 'if (false) {'],
+  ['install: a file that cannot be read counts as missing', "      if (e.code === 'ENOENT') return null;\n      if (i >= 5)", "      return null;\n      if (i >= 5)"],
+  ['push: "nothing changed" is read from the index in the working tree', "const r = gitTry(STATE, ['show', `HEAD:${INDEX_NAME}`]);", "const r = { ok: false, out: '' }; try { r.out = fs.readFileSync(path.join(STATE, INDEX_NAME), 'utf8'); r.ok = true; } catch (_) { /* none yet */ }"],
+  ['push: a commit an earlier push left here is not pushed', 'const owed = noRemote ? 0 : unpushed(STATE);', 'const owed = 0;'],
+  ['push: a set that was pulled and never installed is not asked about', 'const other = notInstalled(DATA, STATE);', 'const other = null;'],
+  ['push: a path that cannot be read is not asked about', '  if (unread.length) {', '  if (false) {'],
+  ['push: an empty file is believed at once', 'const EMPTY_MS = 3000;', 'const EMPTY_MS = 0;'],
+  ['push: a state copy that changed since the gate read it is written over', 'if (lookAt(rel) !== seen.get(rel)) return moved([rel]);', ''],
+  ['pull: a completion record that was not written is exit 0', '  if (record.not_written) {', '  if (false) {'],
   // NOT `installed = true` -> `installed = true; void 0;`, which was in the first pass and is a
   // NO-OP: it changes no behaviour, so it can only ever "survive", and a mutation that cannot fail
   // measures nothing. This one is a real defect — a pull that installs without being asked.
@@ -184,8 +193,7 @@ const MUTANTS = [
     "  for (const l of localBuf.toString('utf8').split('\\n')) have.set(l, (have.get(l) || 0) + 1);"],
   ['D133 no file is gated', "    if (installModeFor(t.rel, rules) !== 'fast-forward') continue;", '    if (true) continue;'],
   ['D133 a missing state copy is treated as divergence',
-    "    try { stateBuf = fs.readFileSync(path.join(stateDataRoot, t.rel.split('/').join(path.sep))); } catch (_) { continue; }",
-    "    try { stateBuf = fs.readFileSync(path.join(stateDataRoot, t.rel.split('/').join(path.sep))); } catch (_) { out.push({ path: t.rel, state_only_lines: 1, first_state_only_line: 1, state_lines: 0 }); continue; }"],
+    "    if (!stateBuf) continue;\n", "    if (!stateBuf) { out.push({ path: t.rel, state_only_lines: 1, first_state_only_line: 1, state_lines: 0 }); continue; }\n"],
   ['D133 the push/pull line is the old unconditional "in sync"', "  console.log('  ' + syncRelation(st).line);",
     "  console.log('  in sync: ' + st.machines.map((m) => `${m.machine} ${m.commit || 'never'}`).join(' · '));"],
   ['D133 any machine row counts as authoring the head', "  if (mine && same(mine.commit, st.head)) return { state: 'IN_SYNC'", "  if (mine) return { state: 'IN_SYNC'"],

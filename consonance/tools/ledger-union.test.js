@@ -535,3 +535,59 @@ test('D114 a lock whose holder is DEAD is taken over, and the takeover is report
   releaseUnionLock(l);
   fs.rmSync(d, { recursive: true, force: true });
 });
+
+// ── THE SECOND RENAME, AND THE LOCK, WHEN ANOTHER PROGRAM GETS IN BETWEEN ───────────────────────────────────────────
+/** Replace fs[name] while body() runs; wrap(real, ...args) stands in for it. */
+function withFs(name, wrap, body) {
+  const real = fs[name]; fs[name] = (...a) => wrap(real, ...a);
+  try { return body(); } finally { fs[name] = real; }
+}
+
+test('WRITE: a program that makes the live file again on eighty tries in a row does not stop the union, and every row is in', () => {
+  const fx = writeFixture([{ n: 'a', at: 10 }], [{ n: 'b', at: 20 }]); let tries = 0;
+  const r = withFs('linkSync', (real, from, to) => {
+    if (to === fx.live && ++tries <= 80) fs.appendFileSync(fx.live, JSON.stringify({ n: 'again' + tries, at: 99 }) + '\n');
+    return real(from, to);
+  }, () => W(fx));
+  const got = lines(fx.live).map((l) => JSON.parse(l).n);
+  assert.deepStrictEqual([r.verified, got.filter((n) => n.startsWith('again')).length, got.slice(0, 2)], [true, 80, ['a', 'b']]);
+});
+
+for (const code of ['EPERM', 'EBUSY', 'ENOENT']) test(`WRITE: a re-created live file that cannot be moved aside at the first try (${code}) is tried again`, () => {
+  const fx = writeFixture([{ n: 'a', at: 10 }], [{ n: 'b', at: 20 }]); let made = false, refused = false;
+  const r = withFs('linkSync', (real, from, to) => { if (to === fx.live && !made) { made = true; fs.appendFileSync(fx.live, JSON.stringify({ n: 'again', at: 99 }) + '\n'); } return real(from, to); },
+    () => withFs('renameSync', (real, from, to) => { if (from === fx.live && String(to).includes('.gap-') && !refused) { refused = true; throw Object.assign(new Error(code), { code }); } return real(from, to); },
+      () => W(fx)));
+  assert.deepStrictEqual([refused, r.verified, lines(fx.live).map((l) => JSON.parse(l).n).sort()], [true, true, ['a', 'again', 'b']]);
+});
+
+test('LOCK: a dead holder\'s lock that another union has just taken over is left to it, and this one is refused', () => {
+  const d = require('./scratch.js').mkdtemp('union-lock-'), p = path.join(d, LOCK), live = JSON.stringify({ pid: process.pid, file: 'board.jsonl', at: 'now' }); let first = true;
+  fs.writeFileSync(p, JSON.stringify({ pid: 2147483646, file: 'lap.jsonl', at: '2026-09-22T00:00:00.000Z' }));
+  withFs('readFileSync', (real, q, ...rest) => { const t = real(q, ...rest); if (first && String(q) === p) { first = false; fs.unlinkSync(p); fs.writeFileSync(p, live); } return t; },
+    () => assert.throws(() => takeUnionLock({ dataDir: d, name: 'lap.jsonl' }), /already running/));
+  assert.strictEqual(fs.readFileSync(p, 'utf8'), live);
+});
+
+test('LOCK: a lock that is still being written (made, and empty for a moment) is not a dead one', { timeout: 30000 }, async () => {
+  const d = require('./scratch.js').mkdtemp('union-lock-'), p = path.join(d, LOCK);
+  const other = spawn(process.execPath, ['-e', `const fs=require('fs'),fd=fs.openSync(${JSON.stringify(p)},'wx');process.stdout.write('made');
+    setTimeout(()=>{fs.writeSync(fd,JSON.stringify({pid:process.pid,file:'board.jsonl',at:'now'}));fs.closeSync(fd);},300);setTimeout(()=>{},20000);`], { stdio: ['ignore', 'pipe', 'ignore'] });
+  try {
+    await new Promise((r) => other.stdout.once('data', r));
+    assert.throws(() => takeUnionLock({ dataDir: d, name: 'lap.jsonl' }), new RegExp(`already running \\(pid ${other.pid}`));
+  } finally { other.kill(); }
+});
+
+test('GUARD LOCK: a lock that cannot be read and is a minute old is a dead one, and is taken over', () => {
+  const d = require('./scratch.js').mkdtemp('union-lock-'), p = path.join(d, LOCK), old = new Date(Date.now() - 60e3);
+  fs.writeFileSync(p, ''); fs.utimesSync(p, old, old);
+  assert.strictEqual(takeUnionLock({ dataDir: d, name: 'lap.jsonl' }).took, 'stale-takeover');
+});
+
+test('LOCK: releasing removes this union\'s own lock and never the one another union holds by then', () => {
+  const d = require('./scratch.js').mkdtemp('union-lock-'), p = path.join(d, LOCK), mine = takeUnionLock({ dataDir: d, name: 'lap.jsonl' });
+  fs.writeFileSync(p, 'another union\'s');
+  releaseUnionLock(mine);
+  assert.strictEqual(fs.existsSync(p), true);
+});

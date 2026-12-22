@@ -510,3 +510,64 @@ test('the repos a scratch folder holds worktrees of are found from each worktree
   assert.deepStrictEqual(repos.map((r) => path.resolve(r).toLowerCase()), [path.resolve(work).toLowerCase()]);
   assert.deepStrictEqual(hc.reposOfScratch(path.join(scratch, 'absent')), [], 'a scratch folder that is not there gives no repos');
 });
+
+// ---- OWED.md's second section: rows written as list items after the table ------------------------------------------------------------
+/** OWED.md on origin/main: explaining bullets, the table, list rows, then table rows again, as the real file is laid out. */
+function owedWithList(work, items) {
+  write(work, 'exo_memory/loop/OWED.md', ['# OWED', '', '- **status** is the first word of its cell: `owed`, `done`.', '- **Seeded** 2026-12-06 by pane C', '',
+    '| id | his word | machine | status | sha |', '|---|---|---|---|---|', '| table-one | same | L | owed | - |', ...items, '| table-two | same | L | owed | - |'].join('\n') + '\n');
+  commit(work, 'owed', T0 + 120e3); sh(work, ['push', '-q', 'origin', 'main']);
+}
+
+test('owed: a list row after the table is read like a table row: owed is listed, done is held against origin/main', () => {
+  const work = room(), onMain = sh(work, ['rev-parse', '--short=9', 'HEAD']);
+  owedWithList(work, ['- **L: push car14 by release** (L) owed: the 12-05 handoff asked for it', `- **gate: the sweep is blind** (both) done: ${onMain} (B). Was: owed: not built`, '- **tool: a lost commit** (D) done: 0123456789 (B)']);
+  const lines = hc.checkOwed(work);
+  assert.ok(find(lines, 'owed', 'OWED', 'L: push car14 by release (L) owed'), JSON.stringify(lines, null, 1));
+  assert.ok(find(lines, 'owed', 'STALE', 'tool: a lost commit (D) is marked done at 0123456789'));
+  assert.ok(!lines.some((l) => l.state !== 'OK' && l.text.includes('the sweep is blind')), 'a list row done on origin/main is not owed');
+});
+
+test('owed: list rows marked done with no sha read STALE in one line that names them', () => {
+  const work = room();
+  owedWithList(work, ['- **L: read the settings** (L) done 12-22: unset', '- **L: carry the files** (L) done: on D 2026-12-14']);
+  const stale = hc.checkOwed(work).filter((l) => l.state === 'STALE');
+  assert.strictEqual(stale.length, 1, JSON.stringify(stale));
+  assert.match(stale[0].text, /^2 list row\(s\).*L: read the settings.*L: carry the files/);
+});
+
+test('owed: a list row that is indented is read like the others', () => {
+  const work = room();
+  owedWithList(work, ['  - **L: an indented one** (L) owed: his word']);
+  assert.ok(find(hc.checkOwed(work), 'owed', 'OWED', 'L: an indented one (L) owed'), JSON.stringify(hc.checkOwed(work)));
+});
+
+test('owed: a list item this check cannot read as a row is said with its line number, never skipped', () => {
+  const work = room();
+  owedWithList(work, ['- remember to look at the other thing']);
+  assert.ok(find(hc.checkOwed(work), 'owed', 'OWED', 'line 9'), JSON.stringify(hc.checkOwed(work)));
+});
+
+test('GUARD owed: the explaining bullets above the table are not rows', () => {
+  const work = room();
+  owedWithList(work, []);
+  assert.deepStrictEqual(hc.checkOwed(work).filter((l) => l.state !== 'OK').map((l) => l.text.split(' ')[0]), ['table-one', 'table-two']);
+});
+
+for (const [name, f] of [['branches', (d) => hc.checkBranches(d, [])], ['app', (d, exe) => hc.checkApp(d, { path: exe })], ['releases', (d) => hc.checkReleases(d, 'L')]]) {
+  test(`${name}: when git cannot be read the check says so and never reads OK`, () => {
+    const d = mkdtemp('handoff-nogit-'), exe = path.join(d, 'x.exe'); fs.writeFileSync(exe, 'x');
+    const lines = f(path.join(d, 'not-a-repo'), exe);
+    assert.deepStrictEqual(lines.filter((l) => l.state === 'OK'), [], JSON.stringify(lines));
+    assert.match(lines[0].text, /not read/);
+  });
+}
+
+test('main: a handoff file git cannot hash reads as not compared, never as equal to origin/main', () => {
+  const work = room(), p = 'exo_memory/loop/handoff_lighthouse_2026-12-05-D.md';
+  write(work, p, 'the handoff\n'); commit(work, 'handoff', T0 + 60e3); sh(work, ['push', '-q', 'origin', 'main']);
+  sh(work, ['config', 'filter.broken.clean', 'exit 1']); sh(work, ['config', 'filter.broken.required', 'true']); write(work, '.git/info/attributes', '*.md filter=broken\n');
+  const lines = hc.checkMain(work, 'L');
+  assert.ok(find(lines, 'main', 'OWED', `${p}: not read`), JSON.stringify(lines));
+  assert.ok(!lines.some((l) => /equal to origin\/main/.test(l.text)), JSON.stringify(lines));
+});

@@ -36,8 +36,8 @@ const MUTANTS = [
   // ---- (d) worktree targets ----
   ['(d) WORKTREE_MIN_IDLE is zero', SRC, 'WORKTREE_MIN_IDLE = 1 * DAY;', 'WORKTREE_MIN_IDLE = 0;'],
   ['(d) an unmerged worktree is not kept', SRC, "      : !f.merged ? 'HEAD is not in main'\n", ''],
-  ['(d) a held lock does not keep its worktree', SRC, "      : locks.trees.some((t) => t === norm(wt) || t.startsWith(norm(wt) + path.sep.toLowerCase())) ? 'a heavy-run lock is held in it'\n", ''],
-  ['(d) a lock with no tree does not keep anything', SRC, "      : locks.untreed ? 'a heavy-run lock records no tree'\n", ''],
+  ['(d) a held lock does not keep its worktree', SRC, "      : lockWhy(locks, wt) ? lockWhy(locks, wt)\n", ''],
+  ['(d)(e) a lock with no tree does not keep anything', SRC, "(locks.untreed ? 'a heavy-run lock records no tree'\n  : ", "("],
   ['(d) a main checkout is not kept', SRC, "      : (o.mainCheckouts.concat(f.mainCheckout ? [f.mainCheckout] : []).some((m) => norm(m) === norm(wt))) ? 'a main checkout'\n", ''],
   ['(d) idle ignores git: only the target\'s own age counts', SRC, 'const idle = now - Math.max(s.newest, f.touched || 0);', 'const idle = now - s.newest;'],
   ['(d) an unreadable lock is not counted as untreed', SRC, "catch (_) { untreed = true; continue; }", 'catch (_) { continue; }'],
@@ -64,6 +64,12 @@ const MUTANTS = [
   ['(e) a malformed worktrees_dirs is guessed at, not refused', SRC, ' ? cfg[key].map((x) => String(x).trim()).filter(Boolean) : [];', ' ? cfg[key].map((x) => String(x).trim()).filter(Boolean) : [String(cfg[key])];'],
   // ---- the act ----
   ['act: no re-check (a folder that turned young is deleted)', SRC, "if (s.links || now - s.newest < minAge[cls]) { res.skipped.push", "if (false) { res.skipped.push"],
+  ['act (a)(c)(d): the folder is deleted by its path, without the look at what was moved aside', SRC, "        if (!removed(x, removeLooked(x.path, again))) continue;", "        fs.rmSync(x.path, { recursive: true, force: true });"],
+  ['act (b): a log that grew while it was archived is removed', SRC, "s.size !== st.size || s.mtimeMs !== st.mtimeMs ? 'written to while it was being archived' : null", "null"],
+  ['act (d): the locks are not asked again', SRC, "why = lockWhy(heldLocks(o.dataDir), x.root) || (", "why = ("],
+  ['act (e): a pane that came since the plan is not asked about', SRC, "if (paneIn(x.path, o.paneDirs, o.paneText ?", "if (false && paneIn(x.path, o.paneDirs, o.paneText ?"],
+  ['act (e)(f): a removal is made though its ledger cannot be written', SRC, "if (!fs.fstatSync(fd).isFile()) throw", "if (false) throw"],
+  ['(e) ignored files do not keep the worktree', SRC, "    if (!f.ignored || f.ignored.length) { keep('e'", "    if (false) { keep('e'"],
   ['act: assertSafe is not called', SRC, '      assertSafe(x.path, x.root);\n      if (cls === \'b\') {', "      if (cls === 'b') {"],
   // ---- the refusals ----
   ['refusal: D: is allowed', SRC, "if (driveOf(a) === 'D:\\\\') throw new Error(`janitor: refusing ${a}: D: is the USB stick`);", ''],
