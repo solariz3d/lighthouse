@@ -3,8 +3,8 @@
 'use strict';
 const fs = require('fs');
 const { execFileSync } = require('child_process');
-const p = 'C:/Consonance/lighthouse/consonance/hooks/sessionstart-state.js';
-const T = 'C:/Consonance/lighthouse/consonance/hooks/sessionstart-state.test.js';
+const p = require('path').join(__dirname, '..', '..', 'consonance', 'hooks', 'sessionstart-state.js');   // this checkout's own, never a fixed one
+const T = p.replace(/\.js$/, '.test.js');
 const orig = fs.readFileSync(p, 'utf8');
 
 function suite() {

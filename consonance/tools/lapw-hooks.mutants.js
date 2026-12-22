@@ -19,7 +19,8 @@ const ROOT = path.join(__dirname, '..', '..');
 const BODY = 'consonance/hooks/sessionstart-body.js', GATE = 'consonance/hooks/wake-gate.js', PUSH = 'consonance/hooks/push-gate.js';
 const SUITE = { [BODY]: 'consonance/hooks/sessionstart-body.test.js', [GATE]: 'consonance/hooks/wake-gate.test.js', [PUSH]: 'consonance/hooks/push-gate.test.js' };
 // what the suites read: the hooks, their tests, the pinned sources (state-sync's machineTag, sessionstart-state's D273 block), scratch.js
-const COPY = [BODY, GATE, PUSH, ...Object.values(SUITE), 'consonance/hooks/sessionstart-state.js', 'consonance/tools/state-sync.js', 'consonance/tools/scratch.js'];
+const COPY = [BODY, GATE, PUSH, ...Object.values(SUITE), 'consonance/hooks/sessionstart-state.js', 'consonance/tools/state-sync.js', 'consonance/tools/scratch.js',
+  'consonance/hooks/here.js', 'dev/shell/lib/here.js'];   // every hook loads the first, which hands on the second
 
 const MUTANTS = [
   // ---- W3, the body line ----
