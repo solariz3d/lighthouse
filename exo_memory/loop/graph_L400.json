@@ -1,0 +1,50 @@
+{
+  "lap": "L400",
+  "base": {
+    "C:/Consonance/lighthouse": "d030d925f630fc90012f32470b8b3355034fc89d"
+  },
+  "nodes": [
+    {
+      "id": "lock",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l399_lock_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l399-lock-P_2026-12-22.md",
+      "allow": [
+        "exo_memory/loop/read_l399_lock_2026-12-22.md",
+        "consonance/hooks/leads-*.js",
+        "consonance/hooks/README.md",
+        "consonance/hooks/dream-gate.test.js",
+        "consonance/tools/install-manifest.test.js",
+        "dev/shell/install.ps1",
+        "consonance/src-tauri/brief/BUILDING.md",
+        "consonance/src-tauri/brief/COMMITTEE.md",
+        "consonance/src-tauri/brief/core/main.md",
+        "consonance/src-tauri/brief/core/builder.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "selfinstall",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l399_selfinstall_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l399-selfinstall-C_2026-12-22.md",
+      "allow": [
+        "exo_memory/loop/read_l399_selfinstall_2026-12-22.md",
+        "consonance/launch.ps1",
+        "consonance/tools/launch-*.js",
+        "consonance/tools/landed-live.js",
+        "consonance/tools/landed-live.test.js"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "verdict"
+  ]
+}
