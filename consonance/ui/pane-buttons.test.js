@@ -324,6 +324,15 @@ t('a builder whose program had already ended is not asked', async () => {
   await page.click('convsend');
   assert.deepStrictEqual(pasted(app), ['pane-a']);
 });
+t('what a builder says about the job it was already on is not taken as its answer to the convene', async () => {
+  const { app, page, says, formed } = await convening(1);
+  const turn = async (role, text) => { page.listeners.turn({ payload: { pane: 'pane-a', role, text } }); await settle(); };
+  await turn('assistant', 'the old job: 12 tests pass');   // it was mid-job, so the question waits in its queue
+  assert.deepStrictEqual(formed(), [], 'the old job\'s words were taken as its answer');
+  await turn('user', app.of('pty_write').map((a) => a.data).find((d) => d.includes('FOCUS THREAD')).replace(/\x1b\[20[01]~/g, ''));
+  await says('pane-a');
+  assert.deepStrictEqual(app.of('committee_form').map((a) => a.contributions[0].text), ['pane-a says']);
+});
 t('the Convene button\'s tooltip says it asks the other builders', () => {
   const tip = /<button id="convene"[^>]*title="([^"]*)"/.exec(fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'))[1];
   assert.match(tip, /the other builders/);

@@ -514,6 +514,38 @@ quick('a stash that was made although git ended with an error is said in that sa
   assert.ok(r.notify.includes(`git stash apply --index ${sha}`), r.notify);
 });
 
+// --- a fast-forward cut off half-way (the power went, or the machine was shut down under it) --------------------------
+/** Kills a real `git merge --ff-only` after it has written one of the files that arrived and before it is done. */
+const cutPull = async (w) => {
+  await w.upstream('a-first.txt', 'arrived\n');
+  await w.upstream('shared.txt', 'upstream change\n');
+  await w.upstream('z-last.slow', 'arrived\n');
+  await git(w.l, 'fetch', '-q', 'origin');
+  const marker = path.join(w.root, 'half-way'), stall = path.join(w.root, 'stall.js');
+  fs.writeFileSync(stall, "require('fs').writeFileSync(process.argv[2], ''); setTimeout(() => {}, 60000);");
+  const q = (p) => `"${p.replace(/\\/g, '/')}"`;
+  await git(w.l, 'config', 'filter.stall.smudge', [process.execPath, stall, marker].map(q).join(' '));
+  fs.writeFileSync(path.join(w.l, '.git', 'info', 'attributes'), '*.slow filter=stall\n');
+  const merge = execFile('git', ['-C', w.l, 'merge', '--ff-only', '--quiet', 'origin/main'], { windowsHide: true }, () => {});
+  const over = new Promise((done) => merge.on('close', done));
+  for (let i = 0; i < 200 && !fs.existsSync(marker); i++) await new Promise((r) => setTimeout(r, 50));
+  assert.ok(fs.existsSync(marker), 'the merge never got half-way, so this proves nothing');
+  await run('taskkill.exe', ['/PID', String(merge.pid), '/T', '/F']);
+  await over;
+  await git(w.l, 'config', '--remove-section', 'filter.stall');
+  fs.unlinkSync(path.join(w.l, '.git', 'info', 'attributes'));
+};
+quick('a pull that was cut off half-way: a later launch finishes it, or says that is what happened', async () => {
+  const w = await world();
+  const before = await w.head();
+  await cutPull(w);
+  assert.deepStrictEqual([await w.head(), w.read('a-first.txt')], [before, 'arrived\n'], 'the pull was not cut half-way, so this proves nothing');
+  await w.launch();
+  const r = await w.launch();   // the second click: whatever the first one says, it must not go on like this
+  if (await w.head() === await w.originHead()) return;
+  assert.match(said(r).join('\n'), /interrupted|was cut off|did not finish/i, 'two launches later it is still not updated, and the dialogs do not say why');
+});
+
 const register = (list) => { for (const [name, fn] of list) test(name, fn); };
 describe('launch.ps1 pull', { concurrency: true }, () => {
   register(groups.slow);
