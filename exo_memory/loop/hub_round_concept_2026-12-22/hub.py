@@ -148,7 +148,7 @@ NR=36
 for i in range(NR):    # ribs that flow into columns
     a=T*i/NR; big=i%3==0; top=FTF-.4
     if big:
-        for rc in(23.2,38.6):   # column whose head opens into the rib
+        for rc in((23.2,44.9) if VAR=='E' else (23.2,38.6)):   # column whose head opens into the rib
             c=[(rc-.42,0),(rc+.42,0),(rc+.42,4.2),(rc+.7,5.6),(rc+1.5,6.7),(rc+3,7.25),(rc+3,top),(rc-3,top),(rc-3,7.25),(rc-1.5,6.7),(rc-.7,5.6),(rc-.42,4.2)]
             fin('colm',c,a,.85,CON)
     fin('rib',[(R_OUT+.7,top-.75),(EDGE-.5,top-.75),(EDGE,top-.35),(EDGE,top),(R_OUT+.7,top)],a,.55 if big else .28,CON)
@@ -209,6 +209,26 @@ elif VAR=='D':  # stacked terraces that are one road, wound twice
         if zt-FTF>1.2 and i<58: fin("f2",[(r-6.6,FTF),(r-4.6,FTF),(r-4,FTF+(zt-FTF)*.5),(r-.7,zt),(r-8,zt+.3),(r-6.2,FTF+(zt-FTF)*.55)],a,.45,CON)
     planter(R_OUT+.6,R_OUT+2.2,lambda a:FTF,0,T,130,.6,7,.9)
     solar(11.5,22,FTF+4.6,1.5,24)
+elif VAR=='E':  # two level rings, piers on every side, one gateway
+    AG=math.radians(-105); off=lambda a:abs((a-AG+math.pi)%T-math.pi)
+    for r,zb,h in((EDGE+7,FTF-1.1,2.4),(EDGE-3,FTF*2-2.4,2.0)):
+        sweep('band',lambda a,r=r,zb=zb,h=h:[(r-9,zb+.7),(r-1.6,zb),(r,zb+.35),(r,zb+h),(r-.4,zb+h),(r-.4,zb+1.1),(r-9,zb+1.1)],0,T,240,CON,False)
+        planter(r-2.2,r-.45,lambda a,z0=zb+1.1:z0,0,T,440,0,20,h-1.15)
+        for i in range(340):
+            a=random.random()*T
+            if off(a)>.15 or r<EDGE: put(random.choice(VI),P(r+.1,a,zb+h),random.uniform(.7,1.6))
+    for i in range(60):
+        a=T*(i+.5)/60
+        if off(a)>math.radians(9): fin('f1',[(EDGE+2.6,-.6),(EDGE+4.5,-.6),(EDGE+4.9,4),(EDGE+6.6,FTF-1),(EDGE-1,FTF-1),(EDGE+2.2,4)],a,.55,CON)
+        if i%2==0: fin('f2',[(EDGE-7.4,FTF),(EDGE-5.6,FTF),(EDGE-5.2,FTF+3),(EDGE-3.6,FTF*2-2.3),(EDGE-10.5,FTF*2-2.3),(EDGE-7.7,FTF+3)],a,.45,CON)
+    for s in(-1,1): fin('gate',[(EDGE-1.5,-.6),(EDGE+8.2,-.6),(EDGE+8.6,FTF+2.2),(EDGE-1.5,FTF+2.2)],AG+s*math.radians(8.4),1.5,CON)
+    sweep('lintel',box(EDGE+6.9,EDGE+8.4,FTF-1.7,FTF+2.0),AG-math.radians(8.4),AG+math.radians(8.4),24,CON)
+    sweep('gl',box(EDGE+7.2,EDGE+7.5,FTF-1.76,FTF-1.7),AG-math.radians(7.3),AG+math.radians(7.3),24,LED)
+    ring('loop',35.4,43.2,.01,.02,ROAD)
+    for q in(AG+math.radians(10.5),): sweep('pe',box(EDGE-1.2,EDGE+.4,0,.8),q,q+T-math.radians(21),180,CON)
+    for i in range(170): put(random.choice(CL),P(EDGE-.4,AG+math.radians(random.uniform(11,349)),.85),random.uniform(.4,.8))
+    planter(R_OUT+.6,R_OUT+2.2,lambda a:FTF,0,T,130,.6,7,.9)
+    solar(11.5,22,FTF+4.6,1.5,24)
 elif VAR=='B': # stacked round terraces with deep radial fins
     for r,zb,h in((EDGE+5,FTF-1.1,2.3),(EDGE-4,FTF*2-2.6,1.9)):
         sweep('band',lambda a,r=r,zb=zb,h=h:[(r-9,zb+.7),(r-1.6,zb),(r,zb+.35),(r,zb+h),(r-.4,zb+h),(r-.4,zb+1.1),(r-9,zb+1.1)],0,T,240,CON,False)
@@ -248,7 +268,7 @@ v=[(x,y,H(x,y)) for y in ax for x in ax]; k=G+1
 obj('land',v,[(j*k+i,j*k+i+1,(j+1)*k+i+1,(j+1)*k+i) for j in range(G) for i in range(G)],ROCK,True)
 for i in range(1500):
     a=random.random()*T; r=66+random.random()**1.6*420; x,y=r*math.cos(a),r*math.sin(a); s=random.uniform(.3,.95)
-    if abs(y+0.58*x+0)<0: continue
+    if VAR=='E' and off(a)*r<14+r*r/1100: continue
     put(random.choice(CL),(x,y,H(x,y)+s*.3),s)
 rk=[]
 for q in range(4):
@@ -260,10 +280,11 @@ for i in range(420):
 # approach road, meets the ribbon's foot
 ta=S0-.02; L=[]
 c=Vector(P(EDGE+3.3,S0,0)); d=Vector((math.sin(S0),-math.cos(S0),0)); n_=Vector((math.cos(S0),math.sin(S0),0)); vv=[];ff=[]
+if VAR=='E': c=Vector(P(41,AG,0)); d=Vector(P(1,AG,0)); n_=Vector((d.y,-d.x,0))
 for i in range(91):
     s=i*3.2; p=c+d*s+n_*(s*s/760); 
     q=n_ if i==0 else Vector((-(p-pl).y,(p-pl).x,0)).normalized()*(-1); pl=p
-    for w in(-3.5,3.5): pp=p+q*w*(1 if q.dot(n_)>0 else -1); vv.append((pp.x,pp.y,max(H(pp.x,pp.y),H(p.x,p.y))+.16 if i>3 else .03))
+    for w in(-3.5,3.5): pp=p+q*w*(1 if q.dot(n_)>0 else -1); vv.append((pp.x,pp.y,max(H(pp.x,pp.y),H(p.x,p.y))+.16 if i>(7 if VAR=='E' else 3) else .03))
 obj('app',vv,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(90)],ROAD)
 # ---------- light, camera
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; nt=w.node_tree; sk=N(nt,'ShaderNodeTexSky')

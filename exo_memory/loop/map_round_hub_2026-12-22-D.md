@@ -62,3 +62,13 @@ TIER: check it for the look; prove it for the two road surfaces. Harmonia lands.
 - Shapes: Blender run by scripts, exported as geometry-only .glb. Plain hub code for what repeats or is simple: panels, fins, scatter, roads.
 - Textures: real scanned CC0 sets for anything the camera gets close to; code for big rock layers, dust and variation. Blender's procedural materials do not export, so they are baked.
 - Test it on one prop first, both ways, same camera in the hub, before making the rest.
+
+## 13:16, the shape he asked for (this section wins over everything above on shape and roads)
+- HIS, 13:16: "but wait, i dont like the asymetry of the pillars being on one side only, there should be pillars on all sides, and then an opening to drive through"
+- So the road no longer climbs the outside. Pictures: `loop/hub_round_concept_2026-12-22/E_out.jpg`, `E_top.jpg`, `E_in.jpg` (`hub.py`, VAR E). He has not seen this version yet.
+- S1 Two level, planted rings, the upper one set back. Even pillars on every side of both. The only break is the gateway.
+- S2 One gateway: a clear opening about 14 m wide between two heavier piers and a lintel. The road runs straight in from the desert.
+- S3 The drive: through the gate, round a loop outside the cars (lane about 7.8 m), onto the inner spiral, up to the open rooftop parking. This replaces R2 and the outer half of R3. The inner spiral's 8%, 16.2 m radius and 6.9 m lane stand.
+- S4 No column in the loop or in the gateway. The mock's outer column ring sits at 44.9 m, loop 35.4 to 43.2 m, cars on a 30 m ring, building edge 48 m, about 110 m across.
+- S5 The upper ring is planted shade over the parked cars; no road reaches it. The panels round the garden stay.
+- W1 to W4 and the way props are made stand.
