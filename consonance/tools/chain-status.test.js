@@ -1533,7 +1533,7 @@ test('GUARD WAITING ORDER — the row shapes are the ones the app writes', () =>
   const rs = require('./app-src.js').readAppSrc();
   for (const shape of ['"ORDER WAITING -> {short} ({depth} waiting): {why}: {preview}"', '"{kind} WAITING -> {short} ({depth} waiting): {why}: {preview}"',
     '"held for {} ({depth} waiting): a hand-back cut is pending for it; this delivers when the cut is confirmed or dropped"', '"HELD -> {said}: {preview}"',
-    '"DELIVERED -> {} (a waiting order, after {} s; {how}; the newest order wins){}{}: {}"', '"send_to_pane LIB -> {letter} QUEUED ({queued}): \\"{preview}\\""']) {
+    '"DELIVERED -> {} (a waiting order, after {} s; {how}; the newest order wins){}: {}"', '"send_to_pane LIB -> {letter} QUEUED ({queued}): \\"{preview}\\""']) {
     assert.ok(rs.includes(shape), 'the app no longer writes ' + shape);
   }
 });
