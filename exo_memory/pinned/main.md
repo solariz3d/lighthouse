@@ -46,5 +46,10 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - D756-D758 FILED (L397 part 2 landed on D; D757 USB removal; D758 its leftovers, code 7a30378af, origin 47e69b633). No lap open. .incoming-d758 (0709f4fe) staged, not installed.
 - His 23:11 stop: no new lap on D; handoff for L is loop/handoff_lighthouse_2026-12-21-D.md. L's first job: loop/map_suite_speed_2026-12-21-D.md (his 23:01 ruling: no full suite per landing; test when we find a bug; full suite once per release batch). Until BUILDING.md says so, packets follow his ruling, not the old rule.
 - His, open: Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48); the Opus 5.6 switch (librarian's word, source not opened by me); the reader's numbers and credential line.
-- Lessons: seven passes for one removal was the room's ceremony, not the work (his 22:59); a simple cut is one pane, one landing. Correction: Harmonia's letter is R, not Q (chair_status 23:1x D). The NEXT-trailer gate flagged plain stop rings with a NEXT line; delivered anyway, not chased.
-- NEXT: on L, route the suite map once the librarian opens its lap.
+- Lessons: seven passes for one removal was the room's ceremony, not the work (his 22:59); a simple cut is one pane, one landing. Harmonia's pane letter differs by machine: Q on L (chair_status 12-22 01:0x), R on D; the landing hand-back paths say R on both. The NEXT-trailer gate flagged plain stop rings with a NEXT line; delivered anyway, not chased.
+
+## State, 12-22 01:0x L
+- L398 OPEN, make the room fast: graph_L398.json, base bb6badbb8, packets at 639117366. Six roots, no edges: P rules, A Rust suite, B JS suite, E packet refusals, O delete-gate, C JS leftovers. Harmonia (Q) has packet_l398_land; one landing, one full suite. All six panes list swarm-worker.
+- Re-open the map just before committing packets: the librarian adds to it while I draft (12-22, the thinking-alike section landed after my first commit).
+- Not to dispatch until L398 lands: the queue in map_swarm_laps_2026-12-22-L.md, "The queue after L398".
+- NEXT: when the librarian rings L398 landed, file it and route the Rust leftovers lap.
