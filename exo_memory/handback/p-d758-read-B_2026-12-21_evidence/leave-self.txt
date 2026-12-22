@@ -1,0 +1,46 @@
+ui/leave
+  ok   nothing shows until the close has something to say
+  ok   a second close with no panel up shows nothing: an ordinary close has no screen
+  ok   the stick's save screen and its result are gone: 'saving' and 'use-button' show nothing, and a result has no Close button
+  ok   PUBLISHED: the CLOSED line names the branch and the sha moved from → to
+  ok   REFUSED: NOT CLOSED, with close.js's own words shown
+  ok   REFUSED_DIVERGED: says in plain words this machine lacks rows the saved state has, and to union first
+  ok   REFUSED_DIVERGED: names the file and the row count when the outcome carries them
+  ok   REFUSED: the window itself says NOT CLOSED, even when close.js's text does not
+  ok   REFUSED_DIVERGED without files in the text: says where the list is, and invents no count
+  ok   an ordinary refusal is not described as a divergence
+  ok   TIMED_OUT: NOT CLOSED, never a success line
+  ok   FAILED: NOT CLOSED, never a success line
+  ok   UNCHANGED: says nothing new was published and names the sha the remote already holds
+  ok   an outcome the window does not know is shown as unknown, never as success
+  ok   publish null (the unattended path) renders nothing new
+  ok   the publish field ABSENT renders exactly what the window rendered before D134
+  ok   while publishing: the publish is said to be running, and there is no Close button
+  ok   publish text is escaped, never markup
+  ok   the X question is listened for
+  ok   the question shows, counts the working seats and names each one
+  ok   one working seat reads as one seat
+  ok   [Keep working] is focused when the question shows
+  ok   Escape hides the question and invokes nothing
+  ok   any other key does nothing to the question
+  ok   a Leave screen that arrives while the question is up cannot be taken away by Escape
+  ok   a question while a Leave screen shows is ignored
+  ok   a second question while the first is up refreshes it in place: the second list, one question, one Escape listener
+  ok   a refresh keeps the focus on [Keep working]
+  ok   a refresh does not reset a [Close] already in flight
+  ok   an empty or malformed list still asks, and never closes by itself
+  ok   seat labels are escaped, never markup
+  ok   a compaction run with seats to go asks "Compacting is still running (3 seats to go). Close anyway?"
+  ok   one seat to go is said in the singular, and the working seats are still listed
+  ok   a run in flight whose count could not be read asks, and says the count is unknown
+  ok   [Keep working] hides the question and invokes nothing
+  ok   a second close after [Close] in the question says Consonance is already closing
+  ok   [Close] invokes leave_confirmed exactly once
+  ok   after [Close], Escape no longer hides anything: the Leave has started
+  ok   the Leave screens take over the panel from the question
+  ok   [Close] during a compaction run invokes leave_confirmed once, and [Keep working] invokes nothing
+  ok   a double-click on [Close] invokes leave_confirmed once
+  ok   a refused leave_confirmed says why and lets [Close] be pressed again
+
+42 passed, 0 failed
+rc=0

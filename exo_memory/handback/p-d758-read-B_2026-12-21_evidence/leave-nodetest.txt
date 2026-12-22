@@ -1,0 +1,4 @@
+42 passed, 0 failed
+ℹ pass 1
+ℹ fail 0
+rc=0

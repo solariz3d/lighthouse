@@ -1,0 +1,27 @@
+NAMED    seats_withheld  1 hit(s)
+    consonance/src-tauri/src/main.rs:29575:// (`seats_withheld`, `withheld_line`), the last thing the module pinned; the module went with it.
+NAMED    append_synced_tail  2 hit(s)
+    consonance/src-tauri/src/main.rs:21148:/// Main, and `append_synced_tail`'s missing-file arm returned in silence. Both were pinned here
+    consonance/src-tauri/src/main.rs:21150:/// call cannot tell you the row is ever written. D758: `append_synced_tail` and its three rows went
+NAMED    withheld_line  2 hit(s)
+    consonance/src-tauri/src/MAP.md:132:- **The launch verdict.** `Verdict` (only `Standalone`; D758 removed the other four, `withheld_line` and the prior-conversation text), `seam_line`.
+    consonance/src-tauri/src/main.rs:29575:// (`seats_withheld`, `withheld_line`), the last thing the module pinned; the module went with it.
+NAMED    JOIN_RESULT_GRACE  1 hit(s)
+    consonance/src-tauri/src/main.rs:21478:    /// one is allowed. D758: the export and step 6 (the result file, with JOIN_RESULT_GRACE for NORMAL's unbounded
+NAMED    LEAVE_SHOWN  1 hit(s)
+    consonance/src-tauri/src/MAP.md:114:- **Leave and close.** `leave_close_requested`, `close_route`, `close_needs_confirm`, `leave_confirmed`*, `leave_run`, `run_publish` (D757: called from nowhere, kep
+NAMED    leave_exit  4 hit(s)
+    consonance/src-tauri/src/MAP.md:114:- **Leave and close.** `leave_close_requested`, `close_route`, `close_needs_confirm`, `leave_confirmed`*, `leave_run`, `run_publish` (D757: called from nowhere, kep
+    consonance/src-tauri/src/main.rs:30124:    /// screen's button (`leave_exit`) are removed, and the row that pinned the button's phase check with them.
+    consonance/ui/leave.js:12:// Close button with its `leave_exit`, and 'use-button'. The two publish phases stay, as Rust keeps `run_publish`, for
+    consonance/ui/leave.test.js:82:// (its command, leave_exit, is gone from Rust).
+NAMED    use-button  4 hit(s)
+    consonance/src-tauri/src/main.rs:21497:        // D758: RUNNING is the only phase past IDLE ('use-button' was SHOWN's, removed with the stick's result screen).
+    consonance/ui/leave.js:12:// Close button with its `leave_exit`, and 'use-button'. The two publish phases stay, as Rust keeps `run_publish`, for
+    consonance/ui/leave.test.js:83:test("the stick's save screen and its result are gone: 'saving' and 'use-button' show nothing, and a result has no Close button", () => {
+    consonance/ui/leave.test.js:86:  r.emit({ phase: 'use-button' });
+NAMED    leave-close  2 hit(s)
+    consonance/ui/leave.test.js:89:  assert.deepStrictEqual([r.body.querySelector('#leave-close'), /unplug|the-stick-folder/.test(r.text())], [null, false], r.text());
+    consonance/ui/leave.test.js:180:  assert.deepStrictEqual([/[Pp]ublishing/.test(t), r.body.querySelector('#leave-close')], [true, null]);
+
+items 26: still defined 0, gone but named 8, gone and unnamed 18

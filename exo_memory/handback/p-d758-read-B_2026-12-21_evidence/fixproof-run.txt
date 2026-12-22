@@ -1,0 +1,9 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+C0 [b_d758_fix_rows retire_wiring] rc 0 | test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 1929 filtered out; finished in 0.01s |  | 
+B1 [b_d758_fix_rows] rc 101 | test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 1941 filtered out; finished in 0.01s | b_d758_fix_rows::the_spawn_funnel_opens_the_pty_straight_after_its_flight | something runs between the flight and the PTY: "    if std::env::var_os(\"ZZ_MUTANT_B1\").is_none() { drop(flight); plog(\"MUTANT-B1\"); ret
+B2b [b_d758_fix_rows] rc 101 | test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 1941 filtered out; finished in 0.01s | b_d758_fix_rows::each_fixed_seat_resumes_from_its_own_transcript_and_passes_that_decision_to_its_pane | fn spawn_main( does not pass its resume decision to its pane
+B4 [b_d758_fix_rows] rc 101 | test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 1941 filtered out; finished in 0.01s | b_d758_fix_rows::each_fixed_seat_resumes_from_its_own_transcript_and_passes_that_decision_to_its_pane | fn spawn_librarian( reads another seat's transcript for its resume
+B2 [retire_wiring] rc 101 | test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 1931 filtered out; finished in 0.01s | retire_wiring_tests::every_seat_spawn_reads_the_marker_before_it_decides_to_resume | fn spawn_main(: its resume decision moved
+B5 [retire_wiring] rc 101 | test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 1931 filtered out; finished in 0.02s | retire_wiring_tests::every_seat_spawn_reads_the_marker_before_it_decides_to_resume | fn spawn_main(: the marker is read after the resume is decided, so a retired seat would resume
+restored: b6c7bb6161c11b64be405e7f88684b9461b86b05
+rc=0
