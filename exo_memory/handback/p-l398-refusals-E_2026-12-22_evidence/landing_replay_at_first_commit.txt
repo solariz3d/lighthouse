@@ -1,0 +1,28 @@
+b25e9d3f7 2026-12-15T04:25:47-06:00 packet_l380_land_Q_2026-12-15.md lap=L380 isLanding=true -> allow [] hb=
+    T L380, Q (Harmonia): land the long seats go fresh. Five branches; one push; NO rebuild, NO restart.
+d2e04b9ed 2026-12-20T00:46:21-06:00 packet_d745_prust_land_2026-12-20.md lap=D745 isLanding=false -> allow [not a landing packet] hb=p-d745-land-R_2026-12-20.md
+    T # D745, p-rust re-registered for its landing (chair, 2026-12-20 D)
+f4c3835ce 2026-12-21T01:47:11-06:00 packet_l393_land_2026-12-21.md lap=L393 isLanding=true -> allow [] hb=
+    T # Packet L393, Harmonia's landing
+c82266179 2026-12-21T05:21:25-06:00 packet_l395_land_2026-12-21.md lap=L395 isLanding=true -> allow [] hb=
+    T # Packet L395, landing (Harmonia, R): the token plumbing lap
+93860541d 2026-12-21T06:44:56-06:00 packet_l396_land_2026-12-21.md lap=L395 isLanding=true -> deny [L395 has already had a landing (packet_l395_land_2026-12-21.md, the hand-back p-l395-land-r). One landing per lap, at its end: green work waits on its branch and the lander lands once. A landing before the lap's end says who needs it. Add, outside any fenced block:] hb=p-l395-land-R_2026-12-21.md
+    T # Packet L396, landing (Harmonia, R): the L395 fix pass, meter and reader
+823f153e6 2026-12-21T06:59:28-06:00 packet_l397_land_2026-12-21.md lap=L397 isLanding=true -> allow [] hb=
+    T # Packet L397, landing (Harmonia, R): the credit lane, pieces 1, 2 and 6
+a6fb82b9d 2026-12-21T13:08:16-06:00 packet_d757_land_2026-12-21.md lap=null isLanding=true -> allow [no lap read] hb=
+    T # Packet D757, Harmonia: land the pass (D, 2026-12-21)
+44ab22b3a 2026-12-21T14:30:29-06:00 packet_d757_land2_2026-12-21.md lap=D757 isLanding=true -> deny [D757 has already had a landing (the hand-back p-d757-land-r). One landing per lap, at its end: green work waits on its branch and the lander lands once. A landing before the lap's end says who needs it. Add, outside any fenced block:] hb=p-d757-land-R_2026-12-21.md
+    T # Packet D757 pass 2, Harmonia: land the pass (D, 2026-12-21)
+ff86cacec 2026-12-21T14:58:59-06:00 packet_d757_land3_2026-12-21.md lap=null isLanding=true -> allow [no lap read] hb=
+    T # Packet D757 pass 3, Harmonia: land the pass (D, 2026-12-21)
+45e4d1d9a 2026-12-21T16:32:23-06:00 packet_d757_land4_2026-12-21.md lap=D757 isLanding=true -> deny [D757 has already had a landing (packet_d757_land2_2026-12-21.md, the hand-back p-d757-land-r, the hand-back p-d757-land2-r, the hand-back p-d757-land3-r). One landing per lap, at its end: green work waits on its branch and the lander lands once. A landing before the lap's end says who needs it. Add, outside any fenced block:] hb=p-d757-land-R_2026-12-21.md,p-d757-land2-R_2026-12-21.md,p-d757-land3-R_2026-12-21.md,p-d757-land3-R_2026-12-21_evidence
+    T # Packet D757 pass 4, Harmonia: land the pass (D, 2026-12-21)
+dee80d70c 2026-12-21T19:05:14-06:00 packet_d758_land_2026-12-21.md lap=D758 isLanding=true -> allow [] hb=
+    T # Packet D758, Harmonia: land the pass (D, 2026-12-21)
+fc82d38b0 2026-12-21T21:32:58-06:00 packet_d758_land2_2026-12-21.md lap=D758 isLanding=true -> deny [D758 has already had a landing (packet_d758_land_2026-12-21.md, the hand-back p-d758-land-r). One landing per lap, at its end: green work waits on its branch and the lander lands once. A landing before the lap's end says who needs it. Add, outside any fenced block:] hb=p-d758-land-R_2026-12-21.md,p-d758-land-R_2026-12-21_evidence
+    T # Packet D758 pass 2, Harmonia: land A's cut and fix (D, 2026-12-21)
+c1020b471 2026-12-22T01:01:40-06:00 packet_l398_land_2026-12-22.md lap=L398 isLanding=true -> allow [] hb=
+    T # Packet L398, landing (Harmonia): one landing for the whole lap
+2d9c19189 2026-12-22T01:43:50-06:00 packet_l399_land_2026-12-22.md lap=L399 isLanding=true -> allow [] hb=
+    T # Packet L399, landing (Harmonia): after L398, once

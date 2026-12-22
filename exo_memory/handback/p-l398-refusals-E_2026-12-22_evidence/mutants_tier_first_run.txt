@@ -1,0 +1,25 @@
+control (unmutated copy) tier-gate.test.js                       pass 82 fail 0
+control (unmutated copy) tier-time.test.js                       pass 11 fail 0
+64 the naming rule holds no dated packet                                         pass 74 fail 8  CAUGHT
+65 a new packet given an earlier date is not held to naming                      pass 80 fail 2  CAUGHT
+66 an existing earlier packet is re-judged by the naming rule                    pass 73 fail 9  CAUGHT
+67 a date before the gate exempts a new packet                                   pass 81 fail 1  CAUGHT
+68 prove it need not name what it touches                                        pass 76 fail 6  CAUGHT
+69 brackets holding only a separator name something                              pass 75 fail 7  CAUGHT
+70 deletes is not on the list                                                    pass 78 fail 4  CAUGHT
+71 the singular of a plural name is not read                                     pass 81 fail 1  CAUGHT
+72 a hook is not read as a gate                                                  pass 81 fail 1  CAUGHT
+73 names joined by "or", ";" or "&" are not split                                pass 81 fail 1  CAUGHT
+74 just do it with a "no" is allowed from that day                               pass 81 fail 1  CAUGHT
+75 check it with a "no" is still refused from that day                           pass 79 fail 3  CAUGHT
+76 an Amended cut-down to check it with a "no" is refused from that day          pass 81 fail 1  CAUGHT
+77 a wrong name in an Amended raise passes                                       pass 81 fail 1  CAUGHT
+78 the refusal does not say to write it as check it                              pass 80 fail 2  CAUGHT
+79 a packet that touches a prove-it area is told check it all the same           pass 81 fail 1  CAUGHT
+80 a wrong name is told check it first                                           pass 81 fail 1  CAUGHT
+81 a heavy check is not named in the advice                                      pass 81 fail 1  CAUGHT
+82 the hook does not pass the prior to the tier rule                             pass 81 fail 1  CAUGHT
+83 at a commit a packet not at HEAD is judged as new                             pass 81 fail 1  CAUGHT
+
+applied 20 / caught 20 / NOT APPLIED 0   (0 survived)
+tier exit 0

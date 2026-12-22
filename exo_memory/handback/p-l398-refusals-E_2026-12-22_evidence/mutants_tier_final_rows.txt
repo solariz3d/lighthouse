@@ -1,0 +1,8 @@
+control (unmutated copy) tier-gate.test.js                       pass 82 fail 0
+control (unmutated copy) tier-time.test.js                       pass 11 fail 0
+84 a new packet may be written already Amended to an unnamed prove it            pass 81 fail 1  CAUGHT
+85 a raise after a miss on a packet that exists must name one too                pass 81 fail 1  CAUGHT
+86 three test files are not named in the advice                                  pass 81 fail 1  CAUGHT
+
+applied 3 / caught 3 / NOT APPLIED 0   (0 survived)
+tier exit 0

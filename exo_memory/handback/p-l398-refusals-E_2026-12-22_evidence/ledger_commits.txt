@@ -1,0 +1,6 @@
+rows in all [33m301[39m | since 12-08 [33m284[39m | first 2026-12-04 | last 2026-12-22T07:38
+since 12-08 by tool: {"Write":235,"PowerShell":5,"Edit":34,"Bash":10}
+shell rows since 12-08 by decision: {"allow-error":15}
+their errors: {"spawnSync git ENOENT":8,"Command failed: git rev-parse --show-toplevel":7}
+shell rows ever by decision: {"allow":1,"allow-error":17} | last judged commit: 2026-12-04T09:27:49.622Z
+error rows ever, by month: {"2026-12-15":5,"2026-12-16":1,"2026-12-22":2}

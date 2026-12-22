@@ -1,0 +1,111 @@
+ok 1 - an undated packet with no LAP line is refused, as a dated one is
+ok 2 - the refusal of a packet with no LAP line names the lap that is open, so the writer knows what to write
+ok 3 - a packet naming the open lap in lower case ("LAP: l306") passes
+ok 4 - a parallel row's PARALLEL line whose second slot is not a path ("(2026-12-06, his words)") is refused
+ok 5 - a parallel row's PARALLEL line whose quotes hold no letter ("...") is refused, with that line quoted
+ok 6 - a malformed PARALLEL line is refused with that line quoted and the form the gate reads
+ok 7 - the hook allows an Edit of an L306 packet that keeps its lap id, after L306 has landed and L307 is open
+ok 8 - the hook refuses an Edit that moves an existing undated packet to a second lap while L306 is open
+ok 9 - with the reader unloadable, a packet refused by the tier rule is denied AND carries the visible off line
+ok 10 - a reader whose openSet returns a row with no id refuses every lap, naming "a row with no id" as a ledger fault
+not ok 11 - a lap's first landing packet passes; a second one beside it is refused, naming the first and the line to add
+not ok 12 - near misses pass: another lap's landing packet beside it, and a builder's packet named for its landing whose title is not addressed to the lander
+not ok 13 - a landing packet is read by its name and its title: a re-landing is one, and a line above the title does not hide it
+not ok 14 - the MID-LAP LANDING line lets a second landing through; the form's own blanks, a fenced or quoted line, or one with no why do not
+not ok 15 - a landing that carries the line does not count against the lap's one: the end landing passes beside it, and beside its hand-back
+not ok 16 - a landing hand-back of the lap that is not this packet's own is a landing had, on an edit too; its own hand-back in means it has landed
+not ok 17 - a hand-back that reads as a new landing packet's own is an earlier landing's: a new file has not landed, nor has one dated after the hand-back
+not ok 18 - its other work is still out: a landing packet written new into a pass that is partly in is refused, naming what is out; the lap's opening packet is not
+not ok 19 - the pass is read from this machine's ledger as the app reads it: a piece is in once it has handed on, green or red, under the registration made last
+not ok 20 - a second pass starts with nothing in; one that extends the first neither waits for its pieces again nor counts them as in; a piece below a red is not waited for
+not ok 21 - an edit to a packet that was already the lap's landing is not un-admitted by a later sibling; one that only now becomes it is judged
+not ok 22 - older landing packets are not re-judged: one that exists under an earlier date passes; a new one given an earlier date is judged
+not ok 23 - where the rule cannot know, it allows: a landing packet whose LAP line is not read, and a room with no reader
+not ok 24 - the hook refuses a Write of a second landing packet beside the lap's first, and passes it with the line
+not ok 25 - the hook refuses a Write of a new landing packet into a pass its ledger shows partly in, and does not judge a commit of one by the pass
+not ok 26 - the hook judges an Edit of a landing packet once an early landing's hand-back is in, and a commit that carries a second landing packet
+ok 27 - a packet without a TIER line is refused, and the reason gives the line it needs
+ok 28 - a TIER line in the wrong form is refused, quoting the line
+ok 29 - a TIER line far below the top does not count as near the top
+ok 30 - a just-do-it packet with a check set is refused, with the line that tripped it
+ok 31 - a just-do-it packet is refused for each heavy check: a picture round, mutants, a full suite, a wait on a review
+ok 32 - a just-do-it packet that says it carries no check set, or quotes his words about suites, is allowed
+ok 33 - the landing's own suite is not this lap's check: "the whole suite once at the landing" is allowed in just do it and check it
+ok 34 - a clause wrapped across a line break is read whole: "the whole suite once at the / landing" is allowed
+ok 35 - a check-it packet's rows taken from a reader's hand-back evidence do not count as test files it runs
+ok 36 - a line that only starts with the word "tier" is not a TIER line
+ok 37 - a prove-it packet with a harness, mutants and the full suite is allowed
+ok 38 - a check-it packet may name two touched test files, and is refused at three or with a harness
+ok 39 - a mistake not seen at once, or not cheap to undo, makes it prove it: a lower tier with a "no" is refused
+ok 40 - prove it by default is refused: seen at once and cheap to undo raises only after a miss, in an Amended section
+not ok 41 - prove it with "yes; yes" is allowed when it names its prove-it category, and refused when the name is not one (ruled 11:0x)
+ok 42 - an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed
+ok 43 - an Amended raise that does not say what went wrong is refused
+ok 44 - an Amended cut-down to just do it is checked as just do it: a check set left in the body is refused
+ok 45 - an Amended section may not lower the tier while it says a mistake is not seen at once
+ok 46 - a cut-down to just do it that strikes its old heavy steps through is allowed
+ok 47 - a packet dated before the gate is not held to it
+ok 48 - the room's own D688 packet passes its gate
+not ok 49 - prove it that names nothing from the list is refused, also with a "no" in its answers; the refusal says to write it as check it
+not ok 50 - prove it that names what it touches passes whatever its answers: each name on the list, with an article, in the plural, or several joined
+not ok 51 - a name that is not on the list is refused with the name quoted: removing code, a sentence that holds a list word, empty brackets, brackets holding only a separator, one bad name among good
+not ok 52 - a packet that cannot name one is check it: check it with a "no" in its answers passes; just do it with a "no" is still refused, and told check it
+not ok 53 - the advice is a line that would pass: a named-wrong packet is told to name it first, one that touches a prove-it area is not told check it, and a heavy check is named
+not ok 54 - a check-it packet that touches a prove-it area is still refused, and the refusal gives the list to name it from
+not ok 55 - older packets are not re-judged: one that exists under an earlier date keeps the rule it was written under; a new packet given an earlier date does not
+not ok 56 - after a miss an Amended section may still raise to prove it without a name; a cut-down to check it may keep a "no", one to just do it may not
+ok 57 - under-tiering is refused: a just-do-it or check-it packet whose named files or subject touch a prove-it area, with the area named
+ok 58 - a prove-it area only cited, or named as not touched, is not under-tiering: a path:line citation, a BASE line, a "do not touch"
+ok 59 - this is wrong, found by calibration: a title that only dates the work by an install, and a saved track used as an input, are not under-tiering
+ok 60 - the Amended override allows under-tiering only for the area it names, and only with both reasons
+ok 61 - a release packet without its review of the just-do-it and check-it diffs is refused; naming it is allowed (COMMITTEE.md:103)
+ok 62 - the room's D689 packet passes its gate
+ok 63 - the hook denies a Write of a packet without TIER, and allows one with it
+not ok 64 - the hook holds a new packet to naming what its prove it touches, whatever date its name carries, and leaves an existing earlier packet alone
+not ok 65 - at a commit an older packet reaching HEAD for the first time is not re-judged; one dated on the day is
+ok 66 - the hook leaves every other file alone
+ok 67 - the hook judges an Edit by the file it would leave: removing the TIER line is refused
+ok 68 - the hook fails open: an unreadable payload, an Edit of a missing file, an Edit whose old text is not there
+ok 69 - the hook denies a git commit that carries a packet without TIER, and allows other commits
+ok 70 - the hook does not judge a packet named on a commit that leaves it unchanged
+ok 71 - a commit after PowerShell's Set-Location, or its aliases and Push-Location, is judged in the dir it moved to
+ok 72 - a Set-Location to a dir that is not a repo, before a commit, fails open rather than refusing
+ok 73 - a new packet without a SPLIT line is refused, and the reason gives the line it needs
+ok 74 - a SPLIT line anywhere outside a fence passes: plain, as a list item, or bold
+ok 75 - an empty or placeholder SPLIT line is refused, quoting it
+ok 76 - a SPLIT line inside a fenced block, behind a ">" quote, or mid-sentence does not count
+ok 77 - a packet that had no SPLIT line before the gate is not re-judged; removing the line from one that had it is refused
+ok 78 - the hook denies a Write or a commit of a new packet without a SPLIT line, and allows one with it
+ok 79 - the lap rule: a packet for a second lap while L306 is open is refused, and the reason names the open lap
+ok 80 - the lap rule: a mini-lap packet for the open lap passes
+ok 81 - the lap rule: a packet for a `parallel` row passes with his quoted words on its PARALLEL line, and is refused without them
+ok 82 - the lap rule: with L306 landed and no row for L307, a packet for L307 is refused; with L307's row open, it passes
+ok 83 - the lap rule: a packet dated 2026-12-06 or later needs a LAP line in its first 15 lines, whether a lap is open or not
+ok 84 - the lap rule: an existing packet dated before 2026-12-06 by its file name is not held to it
+ok 85 - the lap rule: an edit that keeps the lap id the packet already had passes after its lap closed; a changed id is judged anew
+ok 86 - F3: a lap id not in the open set is refused, also when none is open, and a PARALLEL line does not open it
+ok 87 - F2 (openSet): every lap in the open set passes, the open one and a `parallel` one, so the first lap is not shut out by the second
+ok 88 - F6: PARALLEL accepts any quote pair that closes right before " (", so his words may hold straight quotes
+ok 89 - F7: a PARALLEL line inside a fenced block does not count
+ok 90 - the hook refuses a Write of a second lap's packet, reading the open lap from the room's LAP.md, and passes a mini-lap packet
+ok 91 - the hook passes a packet for L307 once L306 has landed on origin/main and L307's row is open, and refuses it while L306's landed sha is not on origin/main
+ok 92 - the hook judges a commit: a staged packet for a second lap is refused; an amended packet keeping the lap id it had at HEAD passes
+ok 93 - the hook fails open when it cannot load lap-open.js, and says so in one visible line naming the path, and in the ledger
+ok 94 - the hook as installed, from a folder with no tools folder beside it, still loads lap-open.js from the room
+ok 95 - a pane's worktree whose LAP.md differs from the room's still reads the room's, by room_path and by FERRY_REPO
+ok 96 - openSet through the hook: the open set is this machine's (machine_tag), and a reader without openSet turns the gate off visibly
+ok 97 - the machine: with no CONSONANCE_MACHINE and no machine_tag, openSet gets no machine and reads room-wide (never the host name); the env wins over the tag
+ok 98 - B1: a NEW packet whose name carries an earlier date is judged; the date exempts only a file that already exists (on disk or at HEAD)
+ok 99 - B3: with no machine set, the refusal says the read was room-wide and how to set one; with a machine set it does not
+ok 100 - B4: a ">"-quoted PARALLEL line does not count, as F4 skips ">"-quoted LAP lines
+ok 101 - B5: "**PARALLEL:**" with the colon inside the bold is read, as TIER_RE reads TIER
+ok 102 - B6: fences pair by kind: a ``` fence is not closed by ~~~ (nor ~~~ by ```), and a closing fence is at least as long as its opener
+ok 103 - F10: while the reader reports a ledger fault (a status the ledger does not define), every lap id is refused, naming the row and the word
+ok 104 - A1: a reader with openSet and ledgerFaults but no lapLine turns the gate off with the visible line, never silently
+ok 105 - A5: a lower-case "parallel:" line is read
+ok 106 - A6: his words may hold " (date, path)"; the last one on the line closes them
+ok 107 - A7: the second-lap hint names the row whose status is open, not the first row of the set
+ok 108 - a row with no id is a ledger fault: every lap is refused, as the dispatch gate refuses (C §4)
+# tests 108
+# pass 81
+# fail 27

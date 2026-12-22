@@ -1,0 +1,68 @@
+AS NEW: 144 packets dated 2026-12-08 or later; old gate deny 32, new gate deny 99; tier answer changed 67 (allow->deny 67, deny->allow 0); landing packets 13, landing rule deny 9
+packet_d726_settle_l_handover_2026-12-16.md | TIER: prove it — seen at once: no; cheap to undo: no (the full Rust set, a hook in settings.json, a push). Node scroll is check it.
+packet_d727_rust_lap_2026-12-16.md | TIER: prove it — seen at once: no; cheap to undo: no (delivery, gates, the wake). Node scroll is check it if its read finds the work open; node check is a read.
+packet_d729_tools_gates_2026-12-16.md | TIER: prove it — seen at once: no; cheap to undo: no (gates, hooks, heavy-run, the install script). Nodes gates (A), lapgraph (B), lock (C), stop (P), and the hook half of tools (O) are prove it. Node board (E) and the two tools halves of O are check it. A node may raise its own tier, never lower it.
+packet_d733_red_route_now_2026-12-16.md | TIER: prove it — seen at once: no; cheap to undo: yes (the packet's highest, for m3; each node names its own below)
+packet_d734_recall_2026-12-18.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d734_replan_2026-12-18.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d735_pass_loop_2026-12-19.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d736_pass_loop_2026-12-19.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d737_pass_loop_2026-12-19.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d738_step2_2026-12-19.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d739_pass5_2026-12-19.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d740_pass6_2026-12-19.md | TIER: prove it — seen at once: no; cheap to undo: no
+packet_d741_pass7_2026-12-19.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d742_pass8_2026-12-19.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d743_pass9_2026-12-19.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d744_pass10_2026-12-19.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d745_late_before_relaunch_2026-12-19.md | TIER: prove it — seen at once: no; cheap to undo: no
+packet_d745_prust_land_2026-12-20.md | TIER: prove it — seen at once: no; cheap to undo: no
+packet_d749_cut_2026-12-20.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d749_pass2_2026-12-20.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d749_pass3_2026-12-20.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d750_2026-12-20.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d751_2026-12-20.md | TIER: prove it — seen at once: no; cheap to undo: yes (the lap's highest; each node's own tier is below)
+packet_d752_2026-12-20.md | TIER: prove it — seen at once: no; cheap to undo: yes (the lap's highest; each node's own tier is below)
+packet_d755_2026-12-20.md | TIER: prove it — seen at once: no; cheap to undo: no
+packet_d757_dev_O_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: no
+packet_d757_land4_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: no (A and O delete shipped code; the exe changes)
+packet_d757_read4_B_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: no
+packet_d757_rust_A_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: no
+packet_d757_stamp_C_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (a wrong stamp read silences QUEUED rows unseen)
+packet_d757_wake_A_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_d758_cut_A_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: no
+packet_d758_fix_A_2026-12-21.md | TIER: prove it — seen at once: no (B2b and B4 are silent: a seat wakes fresh or resumes another seat's thread); cheap to undo: no. F2's rows are check it; its words are just do it.
+packet_d758_land2_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: no (A removes shipped code; the exe changes)
+packet_d758_land_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: no (A removes shipped code; the exe changes)
+packet_d758_read2_B_2026-12-21.md | TIER: prove it — seen at once: no (B2b and B4 are silent); cheap to undo: no.
+packet_d758_read_B_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: no
+packet_d758_rows_O_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_l361_history_back_2026-12-12.md | TIER: prove it — seen at once: no; cheap to undo: no (a placed track can be lost). Category: stored data.
+packet_l361_save_on_leave_2026-12-12.md | TIER: prove it — seen at once: no (the loss is found after the fact); cheap to undo: no (the track is gone). Category: stored data.
+packet_l377_graph_ends_at_harmonia_2026-12-15.md | TIER: prove it — seen at once: no (the room's delivery, seen only at a graph lap's end); cheap to undo: yes (a branch per pane; main moves only at Harmonia's landing). Test first; no mutation run (a delivery, not a gate).
+packet_l378_before_the_restart_2026-12-15.md | TIER: prove it — seen at once: no (the room's delivery and a seat's close; seen only live); cheap to undo: yes (a branch per pane; main moves only at Harmonia's landing). Red first in every Rust and JS piece.
+packet_l380_build_C_2026-12-15.md | TIER: prove it — seen at once: no (a missing carry shows only after a retire, mid-lap); cheap to undo: yes. Hooks are prove it.
+packet_l380_build_E_2026-12-15.md | TIER: prove it — seen at once: no (a builder that never retires shows only as size, later); cheap to undo: yes
+packet_l380_build_O_2026-12-15.md | TIER: prove it — seen at once: no (a retire between merge and push shows only on the next landing); cheap to undo: yes
+packet_l380_build_P_2026-12-15.md | TIER: prove it — seen at once: no (a wrong gate retires a seat mid-task, or never); cheap to undo: yes
+packet_l380_gate_O_2026-12-15.md | TIER: prove it — seen at once: no (a landing cut mid-cargo shows only on the next landing); cheap to undo: yes
+packet_l380_land_Q_2026-12-15.md | TIER: prove it — seen at once: no; cheap to undo: no (a hook install and a push)
+packet_l381_attic_P_2026-12-15.md | TIER: prove it — seen at once: yes; cheap to undo: no
+packet_l383_old_loop_out_2026-12-15.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_l393_blockout2_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
+packet_l393_blockout_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
+packet_l393_driveread_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
+packet_l393_drivetest_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on a new branch; nothing merged in stage 1).
+packet_l393_frame_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
+packet_l393_hubstills_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
+packet_l393_land_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
+packet_l393_readfirst_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
+packet_l393_seam_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
+packet_l393_stills2_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
+packet_l393_stills_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
+packet_l393_testpiece_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
+packet_l393_tools_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (new files on new branches; nothing merged in stage 1).
+packet_l396_land_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes
+packet_l397_fix_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: no. The packet ends in a push and a Rust landing. A's own piece is two named tests on gate data and runs at check it; the re-land is prove it.
+packet_l397_land_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes (a push, and an address-table gate)
+packet_l397_paneverb_2026-12-21.md | TIER: prove it — seen at once: no; cheap to undo: yes. It is a gate: the address table decides who may speak to whom.
