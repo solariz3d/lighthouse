@@ -5,40 +5,10 @@
  },
  "nodes": [
   {
-   "id": "listB",
-   "pane": "B",
-   "packet": "exo_memory/loop/packet_d762_listB_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d762-listB-B_2026-12-22.md",
-   "allow": [
-    "exo_memory/handback/**"
-   ],
-   "tests": []
-  },
-  {
-   "id": "listC",
-   "pane": "C",
-   "packet": "exo_memory/loop/packet_d762_listC_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d762-listC-C_2026-12-22.md",
-   "allow": [
-    "exo_memory/handback/**"
-   ],
-   "tests": []
-  },
-  {
-   "id": "listE",
-   "pane": "E",
-   "packet": "exo_memory/loop/packet_d762_listE_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d762-listE-E_2026-12-22.md",
-   "allow": [
-    "exo_memory/handback/**"
-   ],
-   "tests": []
-  },
-  {
-   "id": "janitor",
+   "id": "janfix",
    "pane": "A",
-   "packet": "exo_memory/loop/packet_d762_janitor_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d762-janitor-A_2026-12-22.md",
+   "packet": "exo_memory/loop/packet_d762_janfix_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d762-janfix-A_2026-12-22.md",
    "allow": [
     "consonance/tools/janitor.js",
     "consonance/tools/janitor.test.js",
@@ -51,47 +21,29 @@
     "consonance/tools/portable-paths.baseline.json",
     "consonance/GATES.md",
     "consonance/src-tauri/brief/BUILDING.md",
-    "consonance/src-tauri/brief/core/main.md"
+    "consonance/src-tauri/brief/core/main.md",
+    "exo_memory/handback/p-d762-janitor-A_2026-12-22.md",
+    "exo_memory/handback/p-d762-janitor-A_2026-12-22_evidence/**"
    ],
    "tests": [
     "consonance/tools/janitor.test.js"
    ]
   },
   {
-   "id": "janread",
+   "id": "janread2",
    "pane": "E",
-   "packet": "exo_memory/loop/packet_d762_janread_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d762-janread-E_2026-12-22.md",
+   "packet": "exo_memory/loop/packet_d762_janread2_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d762-janread2-E_2026-12-22.md",
    "allow": [
     "exo_memory/handback/**"
    ],
    "tests": []
   },
   {
-   "id": "clear",
-   "pane": "P",
-   "packet": "exo_memory/loop/packet_d762_clear_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d762-clear-P_2026-12-22.md",
-   "allow": [
-    "exo_memory/handback/**"
-   ],
-   "tests": []
-  },
-  {
-   "id": "benchread",
+   "id": "benchfix",
    "pane": "O",
-   "packet": "exo_memory/loop/packet_d762_benchread_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d762-benchread-O_2026-12-22.md",
-   "allow": [
-    "exo_memory/handback/**"
-   ],
-   "tests": []
-  },
-  {
-   "id": "bench",
-   "pane": "O",
-   "packet": "exo_memory/loop/packet_d762_bench_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d762-bench-O_2026-12-22.md",
+   "packet": "exo_memory/loop/packet_d762_benchfix_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d762-benchfix-O_2026-12-22.md",
    "allow": [
     "consonance/benches/**",
     "consonance/tools/bench.js",
@@ -101,15 +53,17 @@
     "consonance/GATES.md",
     "consonance/state-manifest.json",
     "consonance/src-tauri/brief/COMMITTEE.md",
-    "consonance/src-tauri/brief/core/builder.md"
+    "consonance/src-tauri/brief/core/builder.md",
+    "exo_memory/handback/p-d762-bench-O_2026-12-22.md",
+    "exo_memory/handback/p-d762-bench-O_2026-12-22_evidence/**"
    ],
    "tests": []
   },
   {
-   "id": "try",
+   "id": "try2",
    "pane": "C",
-   "packet": "exo_memory/loop/packet_d762_try_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d762-try-C_2026-12-22.md",
+   "packet": "exo_memory/loop/packet_d762_try2_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d762-try2-C_2026-12-22.md",
    "allow": [
     "exo_memory/handback/**"
    ],
@@ -118,91 +72,21 @@
  ],
  "edges": [
   {
-   "from": "listB",
-   "to": "clear",
-   "gates": [
-    "digest",
-    "lap",
-    "private",
-    "verdict"
-   ]
-  },
-  {
-   "from": "listB",
-   "to": "bench",
-   "gates": [
-    "digest",
-    "lap",
-    "private",
-    "verdict"
-   ]
-  },
-  {
-   "from": "listC",
-   "to": "clear",
-   "gates": [
-    "digest",
-    "lap",
-    "private",
-    "verdict"
-   ]
-  },
-  {
-   "from": "listC",
-   "to": "bench",
-   "gates": [
-    "digest",
-    "lap",
-    "private",
-    "verdict"
-   ]
-  },
-  {
-   "from": "listE",
-   "to": "clear",
-   "gates": [
-    "digest",
-    "lap",
-    "private",
-    "verdict"
-   ]
-  },
-  {
-   "from": "listE",
-   "to": "bench",
-   "gates": [
-    "digest",
-    "lap",
-    "private",
-    "verdict"
-   ]
-  },
-  {
-   "from": "benchread",
-   "to": "bench",
-   "gates": [
-    "digest",
-    "lap",
-    "private",
-    "verdict"
-   ]
-  },
-  {
-   "from": "janitor",
-   "to": "janread",
+   "from": "janfix",
+   "to": "janread2",
    "gates": [
     "digest",
     "lap",
     "private",
     "verdict",
     "scope",
-    "tests",
-    "map"
+    "map",
+    "tests"
    ]
   },
   {
-   "from": "bench",
-   "to": "try",
+   "from": "benchfix",
+   "to": "try2",
    "gates": [
     "digest",
     "lap",
