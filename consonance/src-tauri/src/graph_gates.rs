@@ -12,7 +12,8 @@
 //   lap      the graph's lap is open in <data>/lap.jsonl (a precondition: a filed or unknown lap is red).
 //   private  no path the edge carries points into the private folder (the hand-back path, the next node's packet and hand-back), and the
 //            hand-back's own text names none (mcp.rs `points_into_private`, the ring's refusal rule).
-//   (scope and tests are both red when that checkout has an uncommitted change to a tracked file, naming the files: see clean_tree.)
+//   (scope and tests are both red when that checkout has an uncommitted change to a tracked file, naming the files: see clean_tree.
+//   map, scope and tests are red when it holds a file that was never added to git, naming it: see never_added.)
 //   scope    for each such BASE: `git diff --name-only BASE..HEAD` in that checkout, every path inside the node's `allow` globs, or its
 //            own hand-back, the hand-back's _evidence folder, or its seat's map line file (exo_memory/map/<pane>.md).
 //   tests    the node's `tests` (repo-relative *.test.js files, checked again here) run as `node --test` in the BASE checkout, through
@@ -21,6 +22,11 @@
 //            line's start with nothing after the word. Ok only on GREEN. Fails closed: HOLD, RED, no line, two lines, or a near miss
 //            (a line that reads as a verdict line in any case or markdown dress, `**VERDICT:** HOLD`, `verdict: green`, indented) is
 //            red, so a held hand-back cannot pass behind a GREEN line. Only an edge that lists it reads the line; no other gate does.
+//            A quoted line of code (`Verdict::Hold => …`) is not a verdict line (code_path). The same gate reads the brief line,
+//            `BRIEF: held` or `BRIEF: wrong: <what, and the path>`, which a green hand-back must carry (brief_problem).
+//
+// EVERY GATE READS THE FILE THAT WAS HANDED ON (handback_file): an absolute path where the pane wrote it, never a file of the same
+// name in the room's checkout; a repo-relative path is the room's own file.
 //
 // THE CHECKOUT COMES FROM THE HAND-BACK, THE COMMIT FROM THE GRAPH. A pane works in its own worktree, which only the pane can name, and
 // a hand-back that changed a repository already carries `BASE: <checkout> <sha>` (COMMITTEE.md). EVERY BASE line must name the same
@@ -31,10 +37,11 @@
 //
 // D751 (C), A FORM RED: a red the pane can fix in its own hand-back without touching its work. Its out starts with `FORM`, so
 // `hand_on` (graph.rs `form_return`) can hand it straight back to the pane instead of down the red route. Form: no VERDICT: line, a
-// near-miss verdict line, or several (unless any of them says HOLD or RED: that is the pane's own hold, the red route); no BASE:
-// line, or an unparsable one; hand_on given a path other than the node's hand-back; the MAP.md section for Harmonia missing or
-// short of a file. Everything else stays a plain red: a HOLD or RED verdict, a BASE at another commit, scope, tests, private, lap,
-// a dirty tree, a MAP.md row the node must commit itself.
+// near-miss verdict line, or several (unless any of them says HOLD or RED: that is the pane's own hold, the red route); no BRIEF:
+// line, or one in neither form, beside a verdict that does not hold; no BASE: line, or an unparsable one; hand_on given a path
+// other than the node's hand-back; the MAP.md section for Harmonia missing or short of a file. Everything else stays a plain red:
+// a HOLD or RED verdict, a BASE at another commit, scope, tests, private, lap, a dirty tree, a file never added, a MAP.md row the
+// node must commit itself.
 //
 // THE SEAM WITH graph.rs: O's `GateCtx` (graph, edge, node, hand-back) is not on main when this lands, so `run_gate` takes the same facts
 // as plain fields (`GateInput`). At the merge O's stub body becomes a call to `run_gate` with those fields (written in the
@@ -145,28 +152,26 @@ pub fn run_gate_with(name: &str, input: &GateInput, env: &mut dyn Env) -> GateOu
     }
 }
 
-/// The hand-back file: the node's declared path in the room's checkout, else the path the pane gave when it is absolute (a hand-back
-/// written in a worktree). Returns (where, its text).
+/// The hand-back file a gate reads: THE FILE THAT WAS HANDED ON. An absolute path (a hand-back written in a worktree) is read where
+/// it is, or the gate is red: a file of the same name in the room's checkout is never read in its place, whatever it says. The room
+/// holds one after a red pass is landed as its record, and it used to be read first, so an older file decided digest, map, scope,
+/// tests and private for the new one. A repo-relative path is the room's own file. Returns (where, its text).
 fn handback_file(input: &GateInput, env: &mut dyn Env) -> Result<(PathBuf, String), String> {
     if let Some(why) = crate::graph_register::rel_path_problem(&input.node_handback) {
         return Err(format!("the node's hand-back {} {why}", input.node_handback));
     }
-    let mut tried = Vec::new();
-    if let Some(root) = env.root() {
-        tried.push(root.join(&input.node_handback));
-    }
     let given = PathBuf::from(&input.handback);
     if given.is_absolute() {
-        tried.push(given);
+        return match env.is_file(&given).then(|| env.read(&given)).flatten() {
+            Some(t) => Ok((given, t)),
+            None => Err(format!("the hand-back handed on, {}, is not a readable file (fail closed)", input.handback)),
+        };
     }
-    for p in &tried {
-        if env.is_file(p) {
-            if let Some(t) = env.read(p) {
-                return Ok((p.clone(), t));
-            }
-        }
+    let room = env.root().map(|r| r.join(&input.node_handback));
+    match room.filter(|p| env.is_file(p)).and_then(|p| env.read(&p).map(|t| (p, t))) {
+        Some(found) => Ok(found),
+        None => Err(format!("no readable hand-back at {} in the room's checkout", input.node_handback)),
     }
-    Err(format!("no readable hand-back at {} (looked in {} place(s))", input.node_handback, tried.len()))
 }
 
 fn sha_of(o: &GitOut) -> Option<String> {
@@ -235,6 +240,7 @@ fn bases(input: &GateInput, env: &mut dyn Env) -> Result<Vec<(String, String)>, 
 fn map(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
     let mut lines = Vec::new();
     for (checkout, base) in bases(input, env)? {
+        never_added(&checkout, env)?;
         let mut git = |c: &str, a: &[&str]| env.git(c, a);
         match crate::mcp::map_one(&checkout, &base, &mut git) {
             Ok(crate::mcp::MapOne::Clean(l)) | Ok(crate::mcp::MapOne::Updated(l)) => lines.push(l),
@@ -372,21 +378,26 @@ pub fn glob_match(pat: &str, path: &str) -> bool {
     segs(&p, &s)
 }
 
-/// The checkout's working tree must hold no uncommitted change to a tracked file. The tests gate runs in that tree while scope reads
-/// only the committed diff BASE..HEAD, so a dirty tree could pass tests on work the commit handed on does not carry (the librarian's
-/// fix, L370 17:25Z). Untracked files do not count (`--untracked-files=no`); a status that cannot run is red (fail closed). The files
-/// are named, except one in the private folder, which is only counted (the private gate's rule: a private path is never echoed).
+/// The checkout's working tree must be the commit handed on: no uncommitted change to a tracked file, and no file that was never
+/// added (`never_added`). The tests gate runs in that tree while scope reads only the committed diff BASE..HEAD, so a dirty tree
+/// could pass tests on work the commit does not carry (the librarian's fix, L370 17:25Z). A status that cannot run is red (fail
+/// closed). The files are named, except one in the private folder, which is only counted (the private gate's rule: a private
+/// path is never echoed).
 fn clean_tree(checkout: &str, env: &mut dyn Env) -> Result<(), String> {
     let o = env.git(checkout, &["-c", "core.quotePath=false", "status", "--porcelain", "--untracked-files=no"])?;
     if o.code != 0 {
         return Err(format!("git status failed in {checkout} (exit {}), so its tree is not known to be clean", o.code));
     }
     let dirty: Vec<&str> = o.stdout.lines().map(str::trim_end).filter(|l| !l.is_empty()).map(|l| l.get(3..).unwrap_or(l)).collect();
-    if dirty.is_empty() {
-        return Ok(());
+    if !dirty.is_empty() {
+        return Err(format!("{checkout} has {} uncommitted change(s) to tracked files, so what runs there is not the commit handed on: {}", dirty.len(), listed(dirty)));
     }
-    let k = dirty.len();
-    let (private, named): (Vec<&str>, Vec<&str>) = dirty.into_iter().partition(|p| crate::mcp::points_into_private(p));
+    never_added(checkout, env)
+}
+
+/// Up to 20 paths by name; one in the private folder is only counted.
+fn listed(paths: Vec<&str>) -> String {
+    let (private, named): (Vec<&str>, Vec<&str>) = paths.into_iter().partition(|p| crate::mcp::points_into_private(p));
     let mut list = named.iter().take(20).cloned().collect::<Vec<_>>().join(", ");
     if named.len() > 20 {
         list.push_str(", …");
@@ -394,7 +405,27 @@ fn clean_tree(checkout: &str, env: &mut dyn Env) -> Result<(), String> {
     if !private.is_empty() {
         list.push_str(&format!("{}{} in the private folder (not named)", if list.is_empty() { "" } else { "; " }, private.len()));
     }
-    Err(format!("{checkout} has {k} uncommitted change(s) to tracked files, so what runs there is not the commit handed on: {list}"))
+    list
+}
+
+/// A FILE NEVER ADDED TO GIT IS IN NO COMMIT. Scope and map read the committed diff and the tests gate runs in the tree, so a node
+/// that made a new file and never ran `git add` passed all three with that file left behind at the land. The checkout must hold
+/// none (`git ls-files --others --exclude-standard`: untracked, and not ignored), or map, scope and tests are red, naming them. A
+/// file git ignores does not count; a listing that cannot run is red (fail closed).
+fn never_added(checkout: &str, env: &mut dyn Env) -> Result<(), String> {
+    let o = env.git(checkout, &["-c", "core.quotePath=false", "ls-files", "--others", "--exclude-standard"])?;
+    if o.code != 0 {
+        return Err(format!("git ls-files failed in {checkout} (exit {}), so its files are not known to be in the commit handed on", o.code));
+    }
+    let new: Vec<&str> = o.stdout.lines().map(str::trim_end).filter(|l| !l.is_empty()).collect();
+    if new.is_empty() {
+        return Ok(());
+    }
+    Err(format!(
+        "{checkout} holds {} file(s) never added to git, so the commit handed on does not carry them: {}. Add and commit each, or remove it; a file git ignores does not count",
+        new.len(),
+        listed(new)
+    ))
 }
 
 /// D739 (O): what a node may write, as globs: its `allow`, its own hand-back, the hand-back's `_evidence` folder and its seat's map
@@ -472,9 +503,20 @@ fn verdict_shaped(line: &str) -> bool {
         t = t[digits + 1..].trim_start_matches(marks);
     }
     match t.get(..7) {
-        Some(head) if head.eq_ignore_ascii_case("verdict") => t[7..].trim_start_matches(|c: char| c.is_whitespace() || "*_`".contains(c)).starts_with(':'),
+        Some(head) if head.eq_ignore_ascii_case("verdict") => {
+            let rest = t[7..].trim_start_matches(|c: char| c.is_whitespace() || "*_`".contains(c));
+            rest.starts_with(':') && !(head != "VERDICT" && code_path(rest))
+        }
         _ => false,
     }
+}
+
+/// A LINE OF CODE IS NOT A VERDICT LINE. `Verdict::Hold => …` quoted from a source file is a path, not a verdict: two colons with
+/// the next name (or `{`, `<`, `*`) hard against them. A hand-back that quoted one was read as carrying a second, malformed
+/// verdict line. Anything looser stays a near miss and is red: `verdict :: hold`, `Verdict::` with nothing after it, and the
+/// machine word itself in upper case (`VERDICT::HOLD`), which no source path spells.
+fn code_path(rest: &str) -> bool {
+    rest.strip_prefix("::").and_then(|r| r.chars().next()).is_some_and(|c| c.is_ascii_alphanumeric() || "_{<*".contains(c))
 }
 
 /// The machine line's word: `VERDICT:` at the line's start, blanks, one of `VERDICTS`, then only blanks. None for anything else.
@@ -483,38 +525,42 @@ fn verdict_word(line: &str) -> Option<&'static str> {
     VERDICTS.iter().copied().find(|v| *v == w)
 }
 
-/// The verdict gate's text: the file `hand_on` named when that is an absolute path (a worktree's hand-back), read there or red; and
-/// when the room's checkout also holds a copy at the node's hand-back path, that copy must read the same, or red, because a stale
-/// room copy must never decide the verdict (D735). A relative hand-back is read as every gate reads it (`handback_file`).
-fn verdict_text(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
-    let given = PathBuf::from(&input.handback);
-    if !given.is_absolute() {
-        return handback_file(input, env).map(|(_, t)| t.replace("\r\n", "\n"));
-    }
-    if let Some(why) = crate::graph_register::rel_path_problem(&input.node_handback) {
-        return Err(format!("the node's hand-back {} {why}", input.node_handback));
-    }
-    let text = match env.is_file(&given).then(|| env.read(&given)).flatten() {
-        Some(t) => t.replace("\r\n", "\n"),
-        None => return Err(format!("the hand-back handed on, {}, is not a readable file (fail closed)", input.handback)),
+/// The two forms of the brief line, as a refusal prints them.
+pub const BRIEF_FORMS: &str = "`BRIEF: held`, or `BRIEF: wrong: <what the packet said, and the path that shows it>`";
+
+/// THE BRIEF LINE: whether the packet held against the files. A builder that opens the files before it takes the packet's word
+/// repeats a wrong claim far less often, and this line is where it says what it found. The machine line is `BRIEF:` in upper case at
+/// a line's start, and the first one is read: `held`, or `wrong:` with what was wrong named. None when it passes, else what to fix.
+/// A line that only resembles it (`Brief: the chair, …`, a bullet, a bolded word) is not read at all, so it is never a near miss.
+fn brief_problem(text: &str, hb: &str) -> Option<String> {
+    let Some((n, rest)) = text.split('\n').enumerate().find_map(|(i, l)| l.strip_prefix("BRIEF:").map(|r| (i + 1, r.trim()))) else {
+        return Some(format!("{hb} carries no BRIEF: line; say on a line of its own whether the packet held against the files: {BRIEF_FORMS}"));
     };
-    if let Some(room) = env.root().map(|r| r.join(&input.node_handback)).filter(|p| *p != given && env.is_file(p)) {
-        let same = env.read(&room).map(|t| t.replace("\r\n", "\n")) == Some(text.clone());
-        if !same {
-            return Err(format!(
-                "two copies disagree: the hand-back handed on, {}, and the room's copy, {}, differ, so the verdict is not read (fail closed)",
-                input.handback,
-                room.display()
-            ));
-        }
+    let after = |word: &str| rest.get(..word.len()).filter(|h| h.eq_ignore_ascii_case(word)).map(|_| &rest[word.len()..]);
+    let held = after("held").is_some_and(|r| !r.starts_with(|c: char| c.is_alphanumeric() || c == '_'));
+    let wrong = after("wrong:").map(str::trim).is_some_and(|what| !what.is_empty() && !(what.starts_with('<') && what.ends_with('>')));
+    if held || wrong {
+        return None;
     }
-    Ok(text)
+    Some(format!("line {n} of {hb} begins BRIEF: and says neither form; write {BRIEF_FORMS}"))
 }
 
+/// The verdict gate reads the hand-back's two machine lines: the verdict, then the brief line. A HOLD or RED verdict is the pane's
+/// own hold and takes the red route whatever else the file says. Otherwise a missing or malformed brief line is a form red, named
+/// beside a form red on the verdict line so one return fixes both.
 fn verdict(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
-    let text = verdict_text(input, env)?;
+    let text = handback_file(input, env)?.1.replace("\r\n", "\n");
     let hb = &input.node_handback;
     let text = text.trim_start_matches('\u{feff}');
+    match (verdict_line(text, hb), brief_problem(text, hb)) {
+        (Ok(v), None) => Ok(v),
+        (Ok(_), Some(b)) => Err(form(b)),
+        (Err(v), Some(b)) if v.starts_with(FORM) => Err(format!("{v}; and {b}")),
+        (Err(v), _) => Err(v),
+    }
+}
+
+fn verdict_line(text: &str, hb: &str) -> Result<String, String> {
     let found: Vec<(usize, Option<&str>)> = text
         .split('\n')
         .enumerate()
@@ -617,6 +663,7 @@ mod graph_gates_tests {
         f.git.insert(format!("W|rev-parse --verify --quiet {BFULL}^{{commit}}"), ok(&format!("{BFULL}\n")));
         f.git.insert("W|rev-parse --verify --quiet HEAD^{commit}".to_string(), ok(&format!("{HEAD}\n")));
         f.git.insert(STATUS.to_string(), ok(""));
+        f.git.insert(UNTRACKED.to_string(), ok(""));
         f.ledger = Some(r#"{"stage":"chain","lap":"L370","chain":"dispatch","holder":"panes","at":10}"#.to_string());
         f
     }
@@ -964,9 +1011,9 @@ mod graph_gates_tests {
 
     #[test]
     fn verdict_green_is_green_and_names_its_line() {
-        let r = verdict_of("# hand-back\n\nVERDICT: GREEN\n\nBASE: W 912d7bf\nNEXT: y when z\n");
+        let r = verdict_of("# hand-back\n\nVERDICT: GREEN\nBRIEF: held\n\nBASE: W 912d7bf\nNEXT: y when z\n");
         assert!(r.ok && r.out.contains("GREEN") && r.out.contains("line 3"), "{r:?}");
-        let r = verdict_of("\u{feff}VERDICT: GREEN\r\nNEXT: y when z\r\n");
+        let r = verdict_of("\u{feff}VERDICT: GREEN\r\nBRIEF: held\r\nNEXT: y when z\r\n");
         assert!(r.ok, "a BOM or CRLF hid the line: {r:?}");
     }
 
@@ -1003,8 +1050,8 @@ mod graph_gates_tests {
             let r = verdict_of(&format!("# hand-back\n{bad}\nNEXT: y when z\n"));
             assert!(!r.ok && r.out.contains("line 2"), "{bad:?}: {r:?}");
         }
-        assert!(verdict_of("VERDICT:GREEN\n").ok, "no space after the colon is still the machine line");
-        assert!(verdict_of("VERDICT: GREEN \t\n").ok, "trailing blanks are not text");
+        assert!(verdict_of("VERDICT:GREEN\nBRIEF: held\n").ok, "no space after the colon is still the machine line");
+        assert!(verdict_of("VERDICT: GREEN \t\nBRIEF: held\n").ok, "trailing blanks are not text");
     }
 
     #[test]
@@ -1017,7 +1064,7 @@ mod graph_gates_tests {
 
     #[test]
     fn prose_that_mentions_a_verdict_mid_line_is_not_a_verdict_line() {
-        let r = verdict_of("# hand-back\nVERDICT: GREEN\nThe gate reads the `VERDICT: HOLD` line; a verdict: hold is red.\nThe verdicts: none.\n");
+        let r = verdict_of("# hand-back\nVERDICT: GREEN\nBRIEF: held\nThe gate reads the `VERDICT: HOLD` line; a verdict: hold is red.\nThe verdicts: none.\n");
         assert!(r.ok, "{r:?}");
     }
 
@@ -1029,7 +1076,7 @@ mod graph_gates_tests {
             let r = verdict_of(&format!("# hand-back\n{}\nNEXT: y when z\n", bad.replace("HOLD", "GREEN").replace("hold", "green")));
             assert!(!r.ok && r.out.contains("line 2"), "{bad:?} alone: {r:?}");
         }
-        let r = verdict_of("# hand-back\nVERDICT: GREEN\n1. The verdict: none.\n2026-12-19: verdict pending\n2026 verdict: pending\n+ a plus line\n");
+        let r = verdict_of("# hand-back\nVERDICT: GREEN\nBRIEF: held\n1. The verdict: none.\n2026-12-19: verdict pending\n2026 verdict: pending\n+ a plus line\n");
         assert!(r.ok, "a numbered prose line that is not a verdict line went red: {r:?}");
     }
 
@@ -1115,7 +1162,7 @@ mod graph_gates_tests {
         i.handback = abs();
         run_gate_with("verdict", &i, &mut f)
     }
-    const SAYS_GREEN: &str = "# hand-back\nVERDICT: GREEN\nNEXT: y when z\n";
+    const SAYS_GREEN: &str = "# hand-back\nVERDICT: GREEN\nBRIEF: held\nNEXT: y when z\n";
     const SAYS_HOLD: &str = "# hand-back\nVERDICT: HOLD\nNEXT: y when z\n";
 
     #[test]
@@ -1127,11 +1174,13 @@ mod graph_gates_tests {
     }
 
     #[test]
-    fn a_room_copy_that_differs_from_the_handed_on_file_is_red_whichever_says_green() {
-        for (room, handed_on) in [(SAYS_GREEN, SAYS_HOLD), (SAYS_HOLD, SAYS_GREEN), (SAYS_GREEN, "# hand-back, edited\nVERDICT: GREEN\nNEXT: y when z\n")] {
-            let r = verdict_handed_on(Some(room), Some(handed_on));
-            assert!(!r.ok && r.out.contains("two copies disagree"), "room {room:?}, handed on {handed_on:?}: {r:?}");
-        }
+    fn a_room_copy_that_differs_never_decides_the_verdict_of_the_file_handed_on() {
+        let r = verdict_handed_on(Some(SAYS_GREEN), Some(SAYS_HOLD));
+        assert!(!r.ok && r.out.contains("VERDICT: HOLD"), "a GREEN copy in the room passed a hold: {r:?}");
+        let r = verdict_handed_on(Some(SAYS_HOLD), Some(SAYS_GREEN));
+        assert!(r.ok, "an older copy in the room refused a true hand-back: {r:?}");
+        let r = verdict_handed_on(Some(SAYS_GREEN), Some("# hand-back, edited\nVERDICT: GREEN\nBRIEF: held\nNEXT: y when z\n"));
+        assert!(r.ok, "{r:?}");
     }
 
     #[test]
@@ -1184,6 +1233,190 @@ mod graph_gates_tests {
             assert!(answers[0].ok, "{g} is not green in the control, so the comparison shows little: {:?}", answers[0]);
             assert!(answers.iter().all(|a| *a == answers[0]), "{g} changed with the verdict line: {answers:?}");
         }
+    }
+
+    // ── the file handed on is the one every gate reads ──────────────────────────────────────────────────────────────────────────
+
+    const BLOB2: &str = "0b9f3c1d2e4a5b6c7d8e9fa0b1c2d3e4f5a6b7c8";
+    const GOOD: &str = "# hand-back\nVERDICT: GREEN\nBRIEF: held\nBASE: W 912d7bf\nSOURCES: x\nNEXT: y when z\n";
+    /// An older file of the same name: it holds, its BASE is another commit, and it names a private path.
+    const OLDER: &str = "# hand-back\nVERDICT: HOLD\nBASE: V abcdef1\nsee C:\\Consonance\\private\\notes.md\nNEXT: y when z\n";
+    const READERS: [&str; 6] = ["digest", "map", "private", "scope", "tests", "verdict"];
+
+    /// A node handed on from a worktree by its absolute path, while the room's checkout holds `room` under the same name. Every
+    /// git call a green gate makes is answered, for either file.
+    fn two_copies(room: Option<&str>, handed_on: Option<&str>) -> (GateInput, Fake) {
+        let mut f = fake(room.unwrap_or(""));
+        if room.is_none() {
+            f.files.remove(&Path::new("R").join(HB));
+        }
+        let a = PathBuf::from(abs());
+        if let Some(t) = handed_on {
+            f.files.insert(a.clone(), t.into());
+        }
+        let r = Path::new("R").join(HB);
+        f.git.insert(format!("{}|hash-object --no-filters {}", a.parent().unwrap().to_string_lossy(), a.to_string_lossy()), ok(&format!("{BLOB2}\n")));
+        f.git.insert(format!("{}|hash-object --no-filters {}", r.parent().unwrap().to_string_lossy(), r.to_string_lossy()), ok(&format!("{BLOB}\n")));
+        f.git.insert("V|rev-parse --verify --quiet abcdef1^{commit}".into(), ok("abcdef1000000000000000000000000000000000\n"));
+        f.git.insert(format!("V|rev-parse --verify --quiet {B7}^{{commit}}"), ok(&format!("{BFULL}\n")));
+        f.git.insert(format!("W|-c core.quotePath=false diff --no-renames --name-status {BFULL} {HEAD}"), ok("M\tconsonance/src-tauri/src/graph_gates.rs\n"));
+        diff(&mut f, "consonance/src-tauri/src/graph_gates.rs\n");
+        f.tests = Some((0, "# pass 1\n".into()));
+        let mut i = input();
+        i.handback = abs();
+        (i, f)
+    }
+
+    #[test]
+    fn every_gate_reads_the_file_handed_on_when_the_room_holds_an_older_one_of_the_same_name() {
+        for g in READERS {
+            let (i, mut f) = two_copies(Some(OLDER), Some(GOOD));
+            let r = run_gate_with(g, &i, &mut f);
+            assert!(r.ok, "{g} read the room's older copy: {r:?}");
+            assert!(g != "digest" || r.out.contains(BLOB2), "digest hashed the room's copy: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_fault_in_the_file_handed_on_is_not_hidden_by_a_clean_copy_in_the_room() {
+        for (g, says) in [("private", "private folder"), ("scope", "is not one of the graph's base commits"), ("map", "is not one of the graph's base commits"), ("verdict", "VERDICT: HOLD")] {
+            let (i, mut f) = two_copies(Some(GOOD), Some(OLDER));
+            let r = run_gate_with(g, &i, &mut f);
+            assert!(!r.ok && r.out.contains(says), "{g} passed on the room's copy: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_file_handed_on_that_cannot_be_read_is_red_on_every_gate_even_beside_a_good_copy_in_the_room() {
+        for g in READERS {
+            let (i, mut f) = two_copies(Some(GOOD), None);
+            let r = run_gate_with(g, &i, &mut f);
+            assert!(!r.ok && r.out.contains(&abs()), "{g} fell back to the room's copy: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_hand_back_handed_on_by_its_repo_relative_path_is_read_in_the_room() {
+        for g in READERS {
+            let (mut i, mut f) = two_copies(Some(GOOD), Some(OLDER));
+            i.handback = HB.into();
+            let r = run_gate_with(g, &i, &mut f);
+            assert!(r.ok, "{g}: {r:?}");
+            assert!(g != "digest" || r.out.contains(BLOB), "{r:?}");
+        }
+    }
+
+    // ── a file never added to git ───────────────────────────────────────────────────────────────────────────────────────────────
+
+    const UNTRACKED: &str = "W|-c core.quotePath=false ls-files --others --exclude-standard";
+
+    /// A hand-back whose map, scope and tests gates are green, in a tree where git lists `untracked` as never added.
+    fn with_untracked(untracked: GitOut) -> Fake {
+        let mut f = fake(WITH_BASE);
+        f.git.insert(format!("W|-c core.quotePath=false diff --no-renames --name-status {BFULL} {HEAD}"), ok("M\tconsonance/src-tauri/src/graph_gates.rs\n"));
+        diff(&mut f, "consonance/src-tauri/src/graph_gates.rs\n");
+        f.tests = Some((0, "# pass 1\n".into()));
+        f.git.insert(UNTRACKED.to_string(), untracked);
+        f
+    }
+
+    #[test]
+    fn a_file_never_added_to_git_is_red_on_map_scope_and_tests_and_is_named() {
+        for g in ["map", "scope", "tests"] {
+            let r = run_gate_with(g, &input(), &mut with_untracked(ok("")));
+            assert!(r.ok, "the control, a tree with nothing left out, is green: {g}: {r:?}");
+            let mut f = with_untracked(ok("consonance/src-tauri/src/new.rs\nconsonance/tools/new.test.js\n"));
+            let r = run_gate_with(g, &input(), &mut f);
+            assert!(!r.ok && r.out.contains("never added") && r.out.contains("consonance/src-tauri/src/new.rs") && r.out.contains("consonance/tools/new.test.js"), "{g}: {r:?}");
+            assert!(!form_red(&r), "{g}: the fix is a commit, not a line of the hand-back: {r:?}");
+            assert!(!f.ran.iter().any(|c| c.starts_with("TESTS")), "{g}: tests ran in a tree the commit does not carry");
+        }
+    }
+
+    #[test]
+    fn a_never_added_file_in_the_private_folder_is_counted_and_never_echoed() {
+        let r = run_gate_with("scope", &input(), &mut with_untracked(ok("private/third_place/notes.md\nconsonance/tools/new.js\n")));
+        assert!(!r.ok && r.out.contains("consonance/tools/new.js") && r.out.contains("1 in the private folder"), "{r:?}");
+        assert!(!r.out.contains("third_place") && !r.out.contains("notes.md"), "a private path was echoed: {r:?}");
+    }
+
+    #[test]
+    fn map_scope_and_tests_are_red_when_the_listing_of_never_added_files_fails() {
+        for g in ["map", "scope", "tests"] {
+            let r = run_gate_with(g, &input(), &mut with_untracked(GitOut { code: 128, stdout: String::new() }));
+            assert!(!r.ok && r.out.contains("ls-files"), "{g}: {r:?}");
+        }
+    }
+
+    // ── a line of code is not a verdict line ────────────────────────────────────────────────────────────────────────────────────
+
+    #[test]
+    fn a_quoted_line_of_code_that_names_a_path_under_verdict_is_not_a_verdict_line() {
+        let r = verdict_of("# hand-back\nVERDICT: GREEN\nBRIEF: held\n  - `Verdict::Migrate { why:` built: 0.\nVerdict::Hold => red(),\n    verdict::word(line)\n> Verdict::<T>\nNEXT: y when z\n");
+        assert!(r.ok, "{r:?}");
+    }
+
+    #[test]
+    fn a_doubled_colon_that_is_not_a_path_is_still_a_near_miss() {
+        for bad in ["VERDICT:: HOLD", "verdict :: hold", "Verdict::", "**Verdict**:: RED", "VERDICT::HOLD"] {
+            let r = verdict_of(&format!("# hand-back\nVERDICT: GREEN\nBRIEF: held\n\n{bad}\nNEXT: y when z\n"));
+            assert!(!r.ok && r.out.contains("line 5"), "{bad:?} hid beside a GREEN line: {r:?}");
+        }
+    }
+
+    // ── the brief line ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+    #[test]
+    fn a_green_hand_back_with_no_brief_line_is_a_form_red_that_gives_both_forms() {
+        let r = verdict_of("# hand-back\nVERDICT: GREEN\nNEXT: y when z\n");
+        assert!(form_red(&r) && r.out.contains("no BRIEF: line") && r.out.contains("BRIEF: held") && r.out.contains("BRIEF: wrong: "), "{r:?}");
+    }
+
+    #[test]
+    fn brief_held_or_brief_wrong_naming_what_passes() {
+        for b in ["BRIEF: held", "BRIEF: held.", "BRIEF:held", "BRIEF: Held (every line under Checked opened)", "BRIEF: held \t", "BRIEF: wrong: the packet says x at a.rs:3, and the file says y",
+                  "BRIEF: WRONG: row 4, graph_gates.rs:150"] {
+            let r = verdict_of(&format!("# hand-back\nVERDICT: GREEN\n{b}\nNEXT: y when z\n"));
+            assert!(r.ok, "{b:?}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_brief_line_that_says_neither_is_a_form_red_naming_its_line() {
+        for b in ["BRIEF:", "BRIEF: ", "BRIEF: wrong", "BRIEF: wrong:", "BRIEF: wrong:  ", "BRIEF: wrong: <what in this packet, path>", "BRIEF: see below", "BRIEF: heldover", "BRIEF: mostly held"] {
+            let r = verdict_of(&format!("# hand-back\nVERDICT: GREEN\n{b}\nNEXT: y when z\n"));
+            assert!(form_red(&r) && r.out.contains("line 3"), "{b:?}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_line_that_only_resembles_the_brief_line_is_not_read_as_one() {
+        for b in ["Brief: the chair, at 02:14", "**BRIEF:** held", "- BRIEF: held", "  BRIEF: held", "the line is `BRIEF: held`"] {
+            let r = verdict_of(&format!("# hand-back\nVERDICT: GREEN\n{b}\nNEXT: y when z\n"));
+            assert!(form_red(&r) && r.out.contains("no BRIEF: line"), "{b:?}: {r:?}");
+            let r = verdict_of(&format!("# hand-back\nVERDICT: GREEN\nBRIEF: held\n{b}\nNEXT: y when z\n"));
+            assert!(r.ok, "{b:?} beside the machine line: {r:?}");
+        }
+    }
+
+    #[test]
+    fn the_first_brief_line_is_the_one_read() {
+        assert!(verdict_of("VERDICT: GREEN\nBRIEF: held\nbody\nBRIEF: wrong\n").ok);
+        assert!(form_red(&verdict_of("VERDICT: GREEN\nBRIEF: wrong\nbody\nBRIEF: held\n")));
+    }
+
+    #[test]
+    fn a_hold_or_red_verdict_takes_the_red_route_whatever_the_brief_line_says() {
+        for text in ["VERDICT: HOLD\n", "VERDICT: RED\nBRIEF: held\n", "VERDICT: HOLD\nBRIEF: see below\n", "**VERDICT:** hold\n"] {
+            let r = verdict_of(text);
+            assert!(!r.ok && !form_red(&r), "{text:?}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_form_red_on_the_verdict_line_names_a_missing_brief_line_in_the_same_return() {
+        let r = verdict_of("# hand-back\nNEXT: y when z\n");
+        assert!(form_red(&r) && r.out.contains("no VERDICT:") && r.out.contains("no BRIEF: line"), "{r:?}");
     }
 
     // ── one real checkout ──────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -1244,9 +1477,17 @@ mod graph_gates_tests {
         assert!(r.ok, "{r:?}");
         let r = run_gate_with("digest", &i, &mut Real(repo.clone()));
         assert!(r.ok && r.out.contains(&git(&["hash-object", "--no-filters", HB])), "{r:?}");
-        std::fs::write(repo.join("untracked.txt"), "new\n").unwrap();
+        std::fs::create_dir_all(repo.join(".git/info")).unwrap();
+        std::fs::write(repo.join(".git/info/exclude"), "ignored.txt\n").unwrap();
+        std::fs::write(repo.join("ignored.txt"), "scratch\n").unwrap();
         let r = run_gate_with("scope", &i, &mut Real(repo.clone()));
-        assert!(r.ok, "an untracked file made the tree dirty: {r:?}");
+        assert!(r.ok, "a file git ignores was counted: {r:?}");
+        std::fs::write(repo.join("untracked.txt"), "new\n").unwrap();
+        for g in ["scope", "map"] {
+            let r = run_gate_with(g, &i, &mut Real(repo.clone()));
+            assert!(!r.ok && r.out.contains("never added") && r.out.contains("untracked.txt") && !r.out.contains("ignored.txt"), "{g}: {r:?}");
+        }
+        std::fs::remove_file(repo.join("untracked.txt")).unwrap();
         std::fs::write(repo.join("src/a.rs"), "c\n").unwrap();
         for g in ["scope", "tests"] {
             i.tests = vec!["src/a.test.js".into()];

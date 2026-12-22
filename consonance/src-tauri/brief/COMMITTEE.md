@@ -217,18 +217,30 @@ seat's in-flight file. Checkable from git history.*
   verdict and a colon, in any case or markdown dress (a list mark such as `-`, `+`, `1.` or `1)` included), counts as a
   verdict line, so a prose heading such as `## Verdict: no blocker` is red too. A verdict written any other way is not read
   at all. Say a prose verdict mid-sentence, where it is not read. Write the line even when your edge does not list the gate.
-  The gate reads the file you handed on. When that is a worktree's file and the room's checkout also holds a copy at the
-  hand-back's path, the two must read the same, or the gate is red ("two copies disagree").
+  A quoted line of code such as `Verdict::Hold => …` is not a verdict line.
+  Every gate reads the file you handed on: a worktree's file where you wrote it, never a file of the same name in the
+  room's checkout, whatever that one says. If the file you handed on cannot be read, every gate is red.
   Why (D734, the gate gap of D733 piece 5): no gate could see a HOLD, so an edge went green on a hand-back that held, and
   two RED hand-backs passed green. Why the copies (D735): P's review made a stale GREEN copy in the room pass a HOLD that
-  was handed on from a worktree.
+  was handed on from a worktree. Since 2026-12-22 the room's copy is not read at all: the other gates still read it first,
+  so an older file of the same name decided a new hand-back's base, scope and private check, and a differing copy
+  refused a true one.
+- Under the verdict, one line of its own says whether the packet held against the files: `BRIEF: held`, or
+  `BRIEF: wrong: <what the packet said, and the path that shows it>`. Upper case, at the start of the line. The
+  `verdict` gate reads the first such line; a green hand-back without one, or with one in neither form, is a form red.
+  Why: a reader who had opened no evidence repeated its superior's false claim 88.5% of the time, and 1.1% once it had
+  (`exo_memory/research/authority_between_agents_2026-12-22.md`:20-23); the line is where the opening shows.
 - A form-only red comes back to you at `hand_on`: fix the line and hand on again. Form is a missing or malformed
-  `VERDICT:` line (two lines included) when no verdict line names HOLD or RED, a missing or unparsable `BASE:` line, a
+  `VERDICT:` line (two lines included) when no verdict line names HOLD or RED, a missing or malformed `BRIEF:` line
+  beside it, a missing or unparsable `BASE:` line, a
   path other than your node's hand-back, and the hand-back's MAP.md section for Harmonia missing or short. When every red
   is one of these, `hand_on` refuses with what to fix, records no red and delivers nothing. After 2 returns per node and
   registration, a form red takes the red route. Any other red takes it at once: a HOLD or RED verdict, a `BASE:` at
   another commit, scope, tests, private, lap, a dirty tree. The `tests` gate does not run before the return, so a tests
   red shows on the hand-on after your fix.
+  A file you made and never added to git is a dirty tree too: map, scope and tests are red and name it. Add and commit
+  it, or remove it, before you hand on; a file git ignores does not count. Why: a node that forgot `git add` passed all
+  three with its new files left behind at the land (`graph_gates.rs` `never_added`).
   Why (D751, lever 1, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:19): at D749 two panes' verdict-line form reds went
   down the graph and cost a pass and its full check, for fixes of one line each (map :9-10). The set and the bound are
   `graph_gates.rs` `is_form` and `graph.rs` `form_return` (`exo_memory/handback/p-d751-form-C_2026-12-20.md`).

@@ -4057,7 +4057,16 @@ fn digest_gate(
     // the working file here is missing (D731, refused) or a stale untracked copy (D729, D730: delivered with the stale
     // digest, a false pass). The working file is hashed only when no ref has the path and the fetch proved that.
     let (id, len, from) = match committed_blob(&rel, git) {
-        CommittedBlob::At { rf, id, len } => (id, len, format!("committed at {rf}")),
+        CommittedBlob::At { rf, id, len, over, fetched } => {
+            let mut from = format!("committed at {rf}");
+            if let Some(older) = over {
+                from.push_str(&format!(", the newer of two copies ({older} holds an older one)"));
+            }
+            if !fetched && (rf == "origin/main" || over == Some("origin/main")) {
+                from.push_str("; origin was not fetched, so origin/main is the cached ref");
+            }
+            (id, len, from)
+        }
         CommittedBlob::Unfetched => {
             return DigestVerdict::Deliver(DigestDeliver {
                 text: insert_before_trailer(
@@ -4142,8 +4151,9 @@ fn is_object_id(s: &str) -> bool {
 
 /// Where the ring found the pointer's blob (D732 piece 4).
 enum CommittedBlob {
-    /// In this ref: its blob id and its size in bytes.
-    At { rf: &'static str, id: String, len: u64 },
+    /// In this ref: its blob id and its size in bytes. `over`: the other ref holds a different copy, and this one is the newer
+    /// (`newer_ref`). `fetched`: origin/main was fetched at this ring; when it was not, the ref is whatever the last fetch left.
+    At { rf: &'static str, id: String, len: u64, over: Option<&'static str>, fetched: bool },
     /// In no ref, and origin/main was just fetched (or there is no repository, so no ref to miss): the working file is all there is.
     Untracked,
     /// In no local ref, and origin could not be fetched: nothing proves the path untracked, so the working file is not trusted.
@@ -4152,13 +4162,36 @@ enum CommittedBlob {
     Unknown(String),
 }
 
-/// The refs a pointer is looked up in, in order. origin/main first, fetched at ring: a landing pushes from its own worktree,
-/// so the published blob is the newest committed one, and the shared checkout's HEAD may not have pulled it. HEAD second: a
-/// commit the shared checkout has not pushed yet (the librarian's own) is still a commit.
+/// The refs a pointer is looked up in. origin/main, fetched at ring: a landing pushes from its own worktree, so the shared
+/// checkout's HEAD may not have pulled the published blob. HEAD: a commit the shared checkout has not pushed yet (the
+/// librarian's own) is still a commit. WHERE BOTH HOLD THE PATH AND THE FILES DIFFER, THE NEWER COPY IS HASHED (`newer_ref`):
+/// origin/main used to win outright, so a checkout ahead of origin had its older pushed copy certified.
 const DIGEST_REFS: [&str; 2] = ["origin/main", "HEAD"];
+
+/// Which of DIGEST_REFS holds the newer copy of `p` when the two differ, as an index into it. The ref that contains the other
+/// holds the later file: a checkout ahead of origin/main, or origin/main ahead of a checkout that has not pulled. On lines that
+/// split, the one whose last commit of `p` has the later commit date. origin/main when git tells them no further apart.
+fn newer_ref(p: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String>) -> usize {
+    let mut within = |a: &str, b: &str| matches!(git(&["merge-base", "--is-ancestor", a, b]), Ok(o) if o.code == 0);
+    if within(DIGEST_REFS[0], DIGEST_REFS[1]) {
+        return 1;
+    }
+    if within(DIGEST_REFS[1], DIGEST_REFS[0]) {
+        return 0;
+    }
+    let mut when = |rf: &str| match git(&["log", "-1", "--format=%ct", rf, "--", p]) {
+        Ok(o) if o.code == 0 => o.stdout.trim().parse::<i64>().ok(),
+        _ => None,
+    };
+    match (when(DIGEST_REFS[0]), when(DIGEST_REFS[1])) {
+        (Some(pushed), Some(local)) if local > pushed => 1,
+        _ => 0,
+    }
+}
 
 fn committed_blob(p: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String>) -> CommittedBlob {
     let fetched = matches!(git(&["fetch", "--quiet", "origin", "main"]), Ok(o) if o.code == 0);
+    let mut found: Vec<(&'static str, String, u64)> = Vec::new();
     for rf in DIGEST_REFS {
         let spec = format!("{rf}:{p}");
         let id = match git(&["rev-parse", "--verify", "--quiet", &spec]) {
@@ -4172,13 +4205,23 @@ fn committed_blob(p: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String
             Ok(o) if o.code == 0 => return CommittedBlob::Unknown(format!("{spec} is a {}, not a file", o.stdout.trim())),
             _ => return CommittedBlob::Unknown(format!("git could not read the type of {spec}")),
         }
-        return match git(&["cat-file", "-s", &id]) {
+        match git(&["cat-file", "-s", &id]) {
             Ok(o) if o.code == 0 => match o.stdout.trim().parse::<u64>() {
-                Ok(len) => CommittedBlob::At { rf, id, len },
-                Err(_) => CommittedBlob::Unknown(format!("git cat-file -s {spec} printed no size")),
+                Ok(len) => found.push((rf, id, len)),
+                Err(_) => return CommittedBlob::Unknown(format!("git cat-file -s {spec} printed no size")),
             },
-            _ => CommittedBlob::Unknown(format!("git could not read the size of {spec}")),
-        };
+            _ => return CommittedBlob::Unknown(format!("git could not read the size of {spec}")),
+        }
+    }
+    if found.len() == 2 && found[0].1 != found[1].1 {
+        let pick = newer_ref(p, git);
+        let older = found[1 - pick].0;
+        let (rf, id, len) = found.swap_remove(pick);
+        return CommittedBlob::At { rf, id, len, over: Some(older), fetched };
+    }
+    if !found.is_empty() {
+        let (rf, id, len) = found.swap_remove(0);
+        return CommittedBlob::At { rf, id, len, over: None, fetched };
     }
     if fetched {
         return CommittedBlob::Untracked;
@@ -4791,6 +4834,56 @@ mod digest_committed_tests {
         fx.land(PUSHED);
         let line = fx.line();
         assert!(line.contains(&format!("git-blob {} —", blob_of(PUSHED))), "origin/main, fetched at ring, must win over HEAD: {line}");
+    }
+
+    /// A commit of the hand-back at a stated time, so two lines that split can be told apart by their dates.
+    fn commit_at(root: &Path, rel: &str, body: &str, when: &str) {
+        write(root, rel, body);
+        git(root, &["add", "--", rel]);
+        let o = Command::new("git").arg("-C").arg(root).args(["commit", "--quiet", "-m", "fixture", "--", rel])
+            .env("GIT_AUTHOR_DATE", when).env("GIT_COMMITTER_DATE", when).limited().output().expect("git on PATH");
+        assert!(o.status.success(), "fixture commit failed: {}", String::from_utf8_lossy(&o.stderr));
+    }
+
+    #[test]
+    fn a_newer_local_commit_wins_over_the_older_pushed_copy() {
+        let fx = Fx::new();
+        fx.land(STALE);
+        git(&fx.shared, &["pull", "--quiet", "--ff-only", "origin", "main"]);
+        commit(&fx.shared, P, PUSHED);
+        let line = fx.line();
+        assert!(line.contains(&format!("git-blob {} —", blob_of(PUSHED))), "HEAD is ahead of origin/main, so its copy is the newer: {line}");
+        assert!(line.contains("HEAD") && line.contains("origin/main"), "the line must say which copy was hashed and which was passed over: {line}");
+    }
+
+    #[test]
+    fn of_two_copies_on_lines_that_split_the_later_commit_wins() {
+        for (local, pushed, newer) in [("2026-03-02T10:00:00Z", "2026-03-01T10:00:00Z", PUSHED), ("2026-03-01T10:00:00Z", "2026-03-02T10:00:00Z", STALE)] {
+            let fx = Fx::new();
+            commit_at(&fx.shared, P, PUSHED, local);
+            commit_at(&fx.scratch, P, STALE, pushed);
+            git(&fx.scratch, &["push", "--quiet", "origin", "main"]);
+            let line = fx.line();
+            assert!(line.contains(&format!("git-blob {} —", blob_of(newer))), "local {local}, pushed {pushed}: {line}");
+        }
+    }
+
+    #[test]
+    fn a_copy_read_from_an_origin_that_could_not_be_fetched_says_so() {
+        let mut git = |a: &[&str]| match (a.first().copied(), a.last().copied()) {
+            (Some("fetch"), _) => Ok(GitOut { code: 1, stdout: String::new() }),
+            (Some("rev-parse"), Some(spec)) if spec.starts_with("origin/main:") => Ok(GitOut { code: 0, stdout: format!("{}\n", "a".repeat(40)) }),
+            (Some("rev-parse"), _) => Ok(GitOut { code: 1, stdout: String::new() }),
+            (Some("cat-file"), _) if a.get(1) == Some(&"-t") => Ok(GitOut { code: 0, stdout: "blob\n".into() }),
+            (Some("cat-file"), _) => Ok(GitOut { code: 0, stdout: "7\n".into() }),
+            _ => Err(format!("not scripted: {a:?}")),
+        };
+        let d = match digest_gate(RING, Some(Path::new("no-such-checkout")), &mut git) {
+            DigestVerdict::Deliver(d) => d,
+            DigestVerdict::Refuse(m) => panic!("refused, expected delivery: {m}"),
+        };
+        let line = d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("");
+        assert!(line.contains(&"a".repeat(40)) && line.contains("not fetched"), "a cached ref was certified as fetched at ring: {line}");
     }
 
     #[test]
