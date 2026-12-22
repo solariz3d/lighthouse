@@ -353,6 +353,9 @@ fn keep_warm_report_row(short: &str, role: &str, since_start: Duration, last_ski
 /// D143: the skip reason for a pane whose claude child has exited. It says why in the words a reader acts on.
 const KEEP_WARM_EXITED: &str = "its process EXITED: the claude child ended and the pane was not reopened — nothing to ping; ↻ on its pane reopens it";
 
+/// The skip reason for a pane held for a cut: a visit written into it would land between its /compact and the check of it.
+const KEEP_WARM_CUT: &str = "held for a cut: nothing is written into it until its compaction is confirmed or dropped";
+
 /// D143, on D138's row: an EXITED pane's row is the missed row with its exit reason, never "waiting on YOUR answer" — an
 /// AskUserQuestion open in a dead process's transcript is not waiting on anyone. Otherwise D138's row, unchanged.
 fn keep_warm_row_for(short: &str, role: &str, since_start: Duration, last_skip: Option<&str>, awaiting: Option<&str>, exited: bool) -> String {
@@ -445,26 +448,26 @@ fn keep_warm_tick(app: &AppHandle) {
         return;
     };
     REFUSED_SAID.store(false, Ordering::Relaxed);
+    pages_follow_cores(app);
     let now_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
     // D476 part 4: read the replies to the visits in flight before deciding who is next.
     keep_warm_harvest(app, now_ms);
-    let ids: Vec<String> = app.state::<Panes>().0.lock().map(|m| m.keys().cloned().collect()).unwrap_or_default();
+    let ids: Vec<String> = harvest_guard::recover(app.state::<Panes>().0.lock()).keys().cloned().collect();
     // L104 step 2: every pane is still visited and all its bookkeeping runs; only the PING is rationed — the seats
     // whose decision is Ping are collected here and ONE is sent after the loop (keep_warm_pick).
     let mut due: Vec<(String, Duration)> = Vec::new();
     let mut due_meta: HashMap<String, (String, Option<u64>)> = HashMap::new();
     for pane in ids {
-        let role = app.state::<PaneRoles>().0.lock().ok().and_then(|m| m.get(&pane).cloned()).unwrap_or_else(|| "human".to_string());
-        let names: Vec<String> = app.state::<PaneNames>().0.lock()
-            .map(|m| m.iter().filter(|(_, id)| **id == pane).map(|(n, _)| n.clone()).collect())
-            .unwrap_or_default();
+        let role = harvest_guard::recover(app.state::<PaneRoles>().0.lock()).get(&pane).cloned().unwrap_or_else(|| "human".to_string());
+        let names: Vec<String> = harvest_guard::recover(app.state::<PaneNames>().0.lock())
+            .iter().filter(|(_, id)| **id == pane).map(|(n, _)| n.clone()).collect();
         let on = !(off.contains(&pane) || off.contains(short_id(&pane)) || names.iter().any(|n| off.contains(n)));
         let (gate, _, _, composer) = pane_state(&app.state::<PaneEmus>(), &pane);
         // D098: the transcript is read for EVERY seat that is on, not only an idle one — a seat whose composer
         // sat full for an hour is exactly the case the missed-window report exists to catch, and a busy seat's
         // last request is what makes its idle time known at all.
         let tail = if on {
-            let path = app.state::<PaneTranscripts>().0.lock().ok().and_then(|m| m.get(&pane).cloned());
+            let path = harvest_guard::recover(app.state::<PaneTranscripts>().0.lock()).get(&pane).cloned();
             path.and_then(|p| read_tail(&p, KEEP_WARM_TAIL_BYTES))
         } else {
             None
@@ -474,41 +477,44 @@ fn keep_warm_tick(app: &AppHandle) {
         let fresh_ms = harvest_guard::recover(reopened_at().lock()).get(&pane).copied();
         let (gate, start_ms) = fresh_seat_reading(gate, last.as_ref().map(|l| l.started_ms), fresh_ms);
         let since_start = start_ms.map(|s| Duration::from_millis(now_ms.saturating_sub(s)));
-        let since_ping = app.state::<KeepWarmPinged>().0.lock().ok().and_then(|m| m.get(&pane).map(|t| t.elapsed()));
+        let since_ping = harvest_guard::recover(app.state::<KeepWarmPinged>().0.lock()).get(&pane).map(|t| t.elapsed());
         // STICKY for the session: once a seat is seen used it stays activated, so a long session whose activating
         // prompt has scrolled out of the 4 MB tail is not dropped (D098).
         let activated = {
-            let already = app.state::<KeepWarmActivated>().0.lock().map(|s| s.contains(&pane)).unwrap_or(false);
+            let already = harvest_guard::recover(app.state::<KeepWarmActivated>().0.lock()).contains(&pane);
             already || {
                 let now_used = tail.as_deref().is_some_and(|t| activated_by_use(t, iso_utc_ms(app_started_at())));
                 if now_used {
-                    if let Ok(mut s) = app.state::<KeepWarmActivated>().0.lock() { s.insert(pane.clone()); }
+                    harvest_guard::recover(app.state::<KeepWarmActivated>().0.lock()).insert(pane.clone());
                 }
                 now_used
             }
         };
         // D143: an exited child is not pinged, and its missed-window row says so rather than guessing from the stamp.
-        let current_pid = app.state::<Panes>().0.lock().ok().and_then(|m| m.get(&pane).and_then(|s| s.pid));
+        let current_pid = harvest_guard::recover(app.state::<Panes>().0.lock()).get(&pane).and_then(|s| s.pid);
         let exited = matches!(pane_exit::liveness(&harvest_guard::recover(pane_exits().lock()), &pane, current_pid), pane_exit::Liveness::Exited { .. });
         match keep_warm_decision(on, &pane, &role, gate, composer, since_start, since_ping, activated) {
             _ if exited => {
-                if let Ok(mut m) = app.state::<KeepWarmLastSkip>().0.lock() { m.insert(pane.clone(), KEEP_WARM_EXITED); }
+                harvest_guard::recover(app.state::<KeepWarmLastSkip>().0.lock()).insert(pane.clone(), KEEP_WARM_EXITED);
+            }
+            _ if cut_pending(&pane) => {
+                harvest_guard::recover(app.state::<KeepWarmLastSkip>().0.lock()).insert(pane.clone(), KEEP_WARM_CUT);
             }
             KeepWarm::Ping => {
                 due.push((pane.clone(), since_start.unwrap_or_default()));
                 due_meta.insert(pane.clone(), (role.clone(), last.as_ref().and_then(|l| l.context)));
             }
             KeepWarm::Skip(why) => {
-                if let Ok(mut m) = app.state::<KeepWarmLastSkip>().0.lock() { m.insert(pane.clone(), why); }
+                harvest_guard::recover(app.state::<KeepWarmLastSkip>().0.lock()).insert(pane.clone(), why);
             }
         }
         // D098: THE MISSED-WINDOW REPORT, once per crossing (keyed to the request start that crossed). L391 4a: or to the fresh start,
         // so a fresh seat that is never pinged is said too.
         if let Some(started_ms) = start_ms {
-            let reported = app.state::<KeepWarmMissed>().0.lock().ok().and_then(|m| m.get(&pane).copied()) == Some(started_ms);
+            let reported = harvest_guard::recover(app.state::<KeepWarmMissed>().0.lock()).get(&pane).copied() == Some(started_ms);
             if keep_warm_missed(activated, since_start, reported) {
-                if let Ok(mut m) = app.state::<KeepWarmMissed>().0.lock() { m.insert(pane.clone(), started_ms); }
-                let why = app.state::<KeepWarmLastSkip>().0.lock().ok().and_then(|m| m.get(&pane).copied());
+                harvest_guard::recover(app.state::<KeepWarmMissed>().0.lock()).insert(pane.clone(), started_ms);
+                let why = harvest_guard::recover(app.state::<KeepWarmLastSkip>().0.lock()).get(&pane).copied();
                 // D138: a seat whose turn is an open AskUserQuestion is waiting on the keeper, and the row says so.
                 let awaiting = tail.as_deref().and_then(awaiting_answer_since);
                 chair_audit(app, keep_warm_row_for(short_id(&pane), &role, since_start.unwrap_or_default(), why, awaiting.as_deref(), exited));
@@ -519,7 +525,9 @@ fn keep_warm_tick(app: &AppHandle) {
     // report reads this reason if a window passes while waiting) and decided afresh next tick.
     if let Some(i) = keep_warm_pick(&due) {
         let (pane, idle) = &due[i];
-        if let Ok(mut m) = app.state::<KeepWarmLastSkip>().0.lock() {
+        {
+            let skips = app.state::<KeepWarmLastSkip>();
+            let mut m = harvest_guard::recover(skips.0.lock());
             for (other, _) in due.iter().filter(|(p, _)| p != pane) {
                 m.insert(other.clone(), "deferred: due, but another seat more overdue was pinged this tick (one ping per tick)");
             }
@@ -534,22 +542,14 @@ fn keep_warm_send(app: &AppHandle, pane: &str, role: &str, idle: Duration, conte
     // D476 part 4: WHAT is sent depends on the seat. A seat that works (committee, main, librarian) gets its visit, carrying the Third Place's
     // answer to it; the Third Place gets the visit hour when lines are held, else "ok" as before; a human-driven pane gets "ok" (a person is
     // not visited by the room). Nothing in the book changes unless the write lands.
+    if cut_pending(pane) {
+        return; // asked again here: the visit verb sends an hour without passing the tick's look
+    }
     // C's part-4 finding 2: the clock is read BEFORE the inject, and the visit carries a NONCE; the harvest reads the reply after the row that
     // carries it, never after a time.
     let sent_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
     let nonce = format!("{:08x}", fnv1a(format!("{pane}:{sent_ms}").as_bytes()) as u32);
-    let book = app.state::<KeepWarmVisits>();
-    let (text, hour): (String, Option<Vec<(String, String)>>) = match book.0.lock() {
-        Ok(b) => match role {
-            "third_place" if !b.held.is_empty() => {
-                let pairs: Vec<(String, String)> = b.held.iter().map(|(n, _, l)| (n.clone(), l.clone())).collect();
-                (visit_hour_text(&pairs), Some(b.held.iter().map(|(n, p, _)| (n.clone(), p.clone())).collect()))
-            }
-            "committee" | "main" | "librarian" => (seat_visit_text(&b, pane), None),
-            _ => (KEEP_WARM_TEXT.to_string(), None),
-        },
-        Err(_) => (KEEP_WARM_TEXT.to_string(), None),
-    };
+    let (text, hour) = visit_book(app, |b| b.compose(role, pane));
     // D628: a seat the pulse names as OWED gets a work turn in place of the visit; every other seat's text is exactly the above.
     let work = if matches!(role, "committee" | "librarian") {
         match read_owed_state() {
@@ -595,19 +595,12 @@ fn keep_warm_send(app: &AppHandle, pane: &str, role: &str, idle: Duration, conte
     let wrote = inject_to_pane(&app.state::<Panes>(), pane, &text, &app.state::<PaneEmus>());
     let ok = wrote.is_ok();
     if ok {
-        if let Ok(mut m) = app.state::<KeepWarmPinged>().0.lock() {
-            m.insert(pane.to_string(), Instant::now());
-        }
+        harvest_guard::recover(app.state::<KeepWarmPinged>().0.lock()).insert(pane.to_string(), Instant::now());
         // D476 part 4: the letter is in flight. A seat's answer has been delivered (it is gone from the book); the hour's lines now await
         // the Third Place's reply.
-        if visiting {
-            if let Ok(mut b) = app.state::<KeepWarmVisits>().0.lock() {
-                b.sent.insert(pane.to_string(), (sent_ms, nonce.clone()));
-                match hour {
-                    Some(h) => { b.held.clear(); b.hour = h; }
-                    None => { b.answers.remove(pane); b.refused.remove(pane); }
-                }
-            }
+        // A text still sitting in the composer has not arrived: the book keeps everything, and the next visit carries it again.
+        if visiting && !matches!(wrote, Ok(Submit::NotSubmitted { .. })) {
+            visit_book(app, |b| b.went(pane, sent_ms, &nonce, hour));
         }
     }
     chair_audit(app, keep_warm_row(short_id(pane), role, idle, context, ok));
@@ -673,7 +666,7 @@ fn visit_text_noting(answer: Option<&str>, refused: Option<&str>) -> String {
 
 /// D507: a working seat's visit, from the book: ITS OWN answer and ITS OWN refusal notice, nothing of any other seat's.
 fn seat_visit_text(b: &VisitBook, pane: &str) -> String {
-    visit_text_noting(b.answers.get(pane).map(|s| s.as_str()), b.refused.get(pane).copied())
+    visit_text_noting(b.answers.get(pane).map(|s| s.as_str()), b.refused.get(pane).map(|s| s.as_str()))
 }
 
 // ── D628: THE OWED VISIT (O; the keeper 08:12, "yes to fix 1, but make sure u dont lobotomize urself guy"; D627 part 3 rows 1b, 1c, 3) ──
@@ -1043,71 +1036,235 @@ fn keep_warm_visit_refused_row(short: &str, rule: &str) -> String {
 /// the hour now awaiting the Third Place's reply. `answers`: the Third Place's guarded answer to a seat, for that seat's NEXT visit only.
 /// `refused` (D507): the
 /// rule that refused a seat's last line, told to that seat at its NEXT visit only, then gone.
-#[derive(Default)]
+///
+/// THE BOOK LIVES ON DISK TOO (`with_visit_book`): a letter waits up to an hour, and an app restart in that hour dropped every one.
+#[derive(Default, Clone, serde::Serialize, serde::Deserialize)]
+#[serde(default)]
 struct VisitBook {
     sent: HashMap<String, (u64, String)>,
+    /// (name, pane, line)
     held: Vec<(String, String, String)>,
-    hour: Vec<(String, String)>,
+    /// (name, pane, line): the line is kept until the hour is answered, so an hour that gets no reply loses nothing
+    hour: Vec<(String, String, String)>,
     answers: HashMap<String, String>,
-    refused: HashMap<String, &'static str>,
+    refused: HashMap<String, String>,
+    /// the file was read (or there was none): only then may it be written over
+    #[serde(skip)]
+    loaded: bool,
+    /// something changed that the file does not hold yet
+    #[serde(skip)]
+    unsaved: bool,
+    /// a file fault was said on the board, so it is not said again on every pass
+    #[serde(skip)]
+    fault_said: bool,
 }
 struct KeepWarmVisits(Mutex<VisitBook>);
 
+impl VisitBook {
+    /// What this seat's visit says, and the lines an hour carries. A working seat gets its own answer, the Third Place gets the hour when
+    /// lines wait, and every other seat gets the plain ping.
+    fn compose(&mut self, role: &str, pane: &str) -> (String, Option<Vec<(String, String, String)>>) {
+        if role == "third_place" {
+            // an earlier hour still here was never answered (the harvest ran first): its lines ride again
+            self.hour_waits_again();
+        }
+        match role {
+            "third_place" if !self.held.is_empty() => {
+                let pairs: Vec<(String, String)> = self.held.iter().map(|(n, _, l)| (n.clone(), l.clone())).collect();
+                (visit_hour_text(&pairs), Some(self.held.clone()))
+            }
+            "committee" | "main" | "librarian" | "harmonia" => (seat_visit_text(self, pane), None),
+            _ => (KEEP_WARM_TEXT.to_string(), None),
+        }
+    }
+    /// The visit arrived. Only the lines that were IN the hour leave the waiting list: one held while the hour was being written stays.
+    fn went(&mut self, pane: &str, sent_ms: u64, nonce: &str, hour: Option<Vec<(String, String, String)>>) {
+        self.sent.insert(pane.to_string(), (sent_ms, nonce.to_string()));
+        match hour {
+            Some(h) => {
+                self.held.retain(|x| !h.contains(x));
+                self.hour = h;
+            }
+            None => {
+                self.answers.remove(pane);
+                self.refused.remove(pane);
+            }
+        }
+    }
+    /// One waiting line a seat; a newer one replaces an older.
+    fn hold(&mut self, name: String, pane: &str, line: &str) {
+        self.held.retain(|(_, p, _)| p != pane);
+        self.held.push((name, pane.to_string(), line.to_string()));
+    }
+    /// The Third Place's reply to the hour: each answer to its own seat. Returns (answered, visited).
+    fn hour_answered(&mut self, reply: &str) -> (usize, usize) {
+        let hour = std::mem::take(&mut self.hour);
+        let names: Vec<String> = hour.iter().map(|(n, _, _)| n.clone()).collect();
+        let answers = hour_answers(reply, &names);
+        for (name, seat, _) in &hour {
+            if let Some(a) = answers.get(name) {
+                self.answers.insert(seat.clone(), a.clone());
+            }
+        }
+        (answers.len(), hour.len())
+    }
+    /// The hour got no reply: its lines wait for the next one, first in line, except where the seat has written a newer line since.
+    fn hour_waits_again(&mut self) {
+        let hour = std::mem::take(&mut self.hour);
+        let back: Vec<_> = hour.into_iter().filter(|(_, p, _)| !self.held.iter().any(|(_, q, _)| q == p)).collect();
+        self.held.splice(0..0, back);
+    }
+    /// What the file held, under what memory already has: memory is newer.
+    fn take_in(&mut self, disk: VisitBook) {
+        let newer = std::mem::take(&mut self.held);
+        self.held = disk.held.into_iter().filter(|(_, p, _)| !newer.iter().any(|(_, q, _)| q == p)).collect();
+        self.held.extend(newer);
+        if self.hour.is_empty() {
+            self.hour = disk.hour;
+        }
+        for (k, v) in disk.sent { self.sent.entry(k).or_insert(v); }
+        for (k, v) in disk.answers { self.answers.entry(k).or_insert(v); }
+        for (k, v) in disk.refused { self.refused.entry(k).or_insert(v); }
+    }
+}
+
+fn visit_book_path() -> PathBuf {
+    data_dir().join("keep-warm-visits.json")
+}
+
+/// The one way into the book: read from disk at its first use, changed by `f`, and written back when `f` changed it.
+fn visit_book<T>(app: &AppHandle, f: impl FnOnce(&mut VisitBook) -> T) -> T {
+    let (out, said) = {
+        let state = app.state::<KeepWarmVisits>();
+        let mut b = harvest_guard::recover(state.0.lock());
+        with_visit_book(&mut b, &visit_book_path(), f)
+    };
+    if let Some(row) = said {
+        plog(&row);
+        chair_audit(app, row);
+    }
+    out
+}
+
+/// `visit_book` without the app: the change, and the one row a file fault leaves (no words of any letter). A file that is there and is
+/// not a book is set aside, never written over; one that cannot be read now is tried again at the next use, and nothing is written
+/// until it was read. The letters in memory go on either way.
+fn with_visit_book<T>(b: &mut VisitBook, path: &Path, f: impl FnOnce(&mut VisitBook) -> T) -> (T, Option<String>) {
+    let mut fault = None;
+    if !b.loaded {
+        match fs::read(path) {
+            Ok(raw) => match serde_json::from_slice::<VisitBook>(&raw) {
+                Ok(disk) => {
+                    b.take_in(disk);
+                    b.loaded = true;
+                }
+                Err(e) => {
+                    let ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
+                    let aside = path.with_file_name(format!("keep-warm-visits.unreadable-{ms}.json"));
+                    match fs::rename(path, &aside) {
+                        Ok(()) => {
+                            b.loaded = true;
+                            fault = Some(format!("the waiting visit letters could not be read (line {} column {}); the file is set aside at {}", e.line(), e.column(), aside.display()));
+                        }
+                        Err(e) => fault = Some(format!("the waiting visit letters could not be read, nor set aside ({e}); nothing is saved over {}", path.display())),
+                    }
+                }
+            },
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => b.loaded = true,
+            Err(e) => fault = Some(format!("the waiting visit letters at {} could not be opened ({e}); tried again at the next visit", path.display())),
+        }
+    }
+    let as_saved = |b: &VisitBook| serde_json::to_value(b).unwrap_or(serde_json::Value::Null);
+    let before = as_saved(b);
+    let out = f(b);
+    let now = as_saved(b);
+    b.unsaved |= before != now;
+    if b.loaded && b.unsaved {
+        match sync_launch::write_json_atomic(path, &now) {
+            Ok(()) => b.unsaved = false,
+            Err(e) => fault = Some(format!("the waiting visit letters were NOT saved ({e}); a restart now would drop them")),
+        }
+    }
+    let said = fault.filter(|_| !b.fault_said);
+    if said.is_some() {
+        b.fault_said = true;
+    } else if b.loaded && !b.unsaved {
+        b.fault_said = false;
+    }
+    (out, said)
+}
+
 /// A seat's name in the visit hour: its shortest registered name (its letter), else its short id.
 fn visit_name(app: &AppHandle, pane: &str) -> String {
-    app.state::<PaneNames>().0.lock().ok()
-        .and_then(|m| m.iter().filter(|(_, id)| id.as_str() == pane).map(|(n, _)| n.clone()).min_by_key(|n| n.len()))
-        .unwrap_or_else(|| short_id(pane).to_string())
+    visit_name_from(&harvest_guard::recover(app.state::<PaneNames>().0.lock()), pane)
+}
+
+/// The Third Place answers by name, and `hour_answers` reads a name only as at most 8 letters and digits with a capital first. A seat
+/// with no letter needs a name of that shape, or its answer is dropped.
+fn visit_name_from(names: &HashMap<String, String>, pane: &str) -> String {
+    if pane == HARMONIA_SID {
+        return "Harmonia".to_string();
+    }
+    names.iter().filter(|(_, id)| id.as_str() == pane).map(|(n, _)| n.clone()).min_by_key(|n| n.len())
+        .unwrap_or_else(|| format!("P{}", pane.chars().take(7).collect::<String>()))
 }
 
 /// Read the replies to the visits in flight, once each turn has ENDED (its own Stop stamp: a seat mid-turn is left alone). A seat's reply is
 /// guarded and held for the visit hour; the Third Place's is split by name, guarded, and held as each visitor's answer. A visit whose turn
 /// gives no text within an hour is dropped.
 fn keep_warm_harvest(app: &AppHandle, now_ms: u64) {
-    let sent: Vec<(String, u64, String)> = app.state::<KeepWarmVisits>().0.lock().map(|b| b.sent.iter().map(|(p, (t, n))| (p.clone(), *t, n.clone())).collect()).unwrap_or_default();
+    let sent: Vec<(String, u64, String)> = visit_book(app, |b| b.sent.iter().map(|(p, (t, n))| (p.clone(), *t, n.clone())).collect());
     for (pane, at, nonce) in sent {
         let (gate, _, _, _) = pane_state(&app.state::<PaneEmus>(), &pane);
         if gate != PaneGate::Ready {
             continue;
         }
-        let path = app.state::<PaneTranscripts>().0.lock().ok().and_then(|m| m.get(&pane).cloned());
+        let path = harvest_guard::recover(app.state::<PaneTranscripts>().0.lock()).get(&pane).cloned();
         let reply = path.and_then(|p| read_tail(&p, KEEP_WARM_TAIL_BYTES)).and_then(|t| visit_reply_from(&t, at, Some(&nonce)));
         let Some(reply) = reply else {
             if now_ms.saturating_sub(at) > 60 * 60 * 1000 {
-                if let Ok(mut b) = app.state::<KeepWarmVisits>().0.lock() { b.sent.remove(&pane); }
+                visit_book(app, |b| {
+                    b.sent.remove(&pane);
+                    if pane == THIRD_PLACE_SID {
+                        b.hour_waits_again();
+                    }
+                });
             }
             continue;
         };
-        let role = app.state::<PaneRoles>().0.lock().ok().and_then(|m| m.get(&pane).cloned()).unwrap_or_default();
-        let book = app.state::<KeepWarmVisits>();
-        let Ok(mut b) = book.0.lock() else { continue };
-        b.sent.remove(&pane);
+        let role = harvest_guard::recover(app.state::<PaneRoles>().0.lock()).get(&pane).cloned().unwrap_or_default();
         if role == "third_place" {
-            let hour = std::mem::take(&mut b.hour);
-            let names: Vec<String> = hour.iter().map(|(n, _)| n.clone()).collect();
-            let answers = hour_answers(&reply, &names);
-            for (name, seat) in &hour {
-                if let Some(a) = answers.get(name) { b.answers.insert(seat.clone(), a.clone()); }
-            }
-            drop(b);
+            let (answered, visited) = visit_book(app, |b| {
+                b.sent.remove(&pane);
+                b.hour_answered(&reply)
+            });
             chair_audit(app, if reply.to_lowercase().contains("stays here") {
                 "keep-warm visit hour -> the Third Place kept this hour here (stays here): nothing goes back".to_string()
             } else {
-                format!("keep-warm visit hour -> the Third Place answered {} of {} visits (no words)", answers.len(), hour.len())
+                format!("keep-warm visit hour -> the Third Place answered {answered} of {visited} visits (no words)")
             });
-        } else if !is_plain_ok(&reply) {
-            let short = short_id(&pane).to_string();
-            match visit_line_refusal(reply.trim()) {
-                Some(rule) => { b.refused.insert(pane.clone(), rule); drop(b); chair_audit(app, keep_warm_visit_refused_row(&short, rule)); }
-                None => {
-                    let name = { drop(b); visit_name(app, &pane) };
-                    let n = reply.trim().chars().count();
-                    if let Ok(mut b) = app.state::<KeepWarmVisits>().0.lock() {
-                        b.held.retain(|(_, p, _)| p != &pane);
-                        b.held.push((name, pane.clone(), reply.trim().to_string()));
-                    }
-                    chair_audit(app, format!("keep-warm visit <- {short}: held for the Third Place's visit hour ({n} characters, no words)"));
-                }
+            continue;
+        }
+        let (short, line) = (short_id(&pane).to_string(), reply.trim());
+        if is_plain_ok(&reply) {
+            visit_book(app, |b| b.sent.remove(&pane));
+            continue;
+        }
+        match visit_line_refusal(line) {
+            Some(rule) => {
+                visit_book(app, |b| {
+                    b.sent.remove(&pane);
+                    b.refused.insert(pane.clone(), rule.to_string());
+                });
+                chair_audit(app, keep_warm_visit_refused_row(&short, rule));
+            }
+            None => {
+                let name = visit_name(app, &pane);
+                visit_book(app, |b| {
+                    b.sent.remove(&pane);
+                    b.hold(name, &pane, line);
+                });
+                chair_audit(app, format!("keep-warm visit <- {short}: held for the Third Place's visit hour ({} characters, no words)", line.chars().count()));
             }
         }
     }
@@ -1156,7 +1313,7 @@ fn visit_third_place_exec(app: &AppHandle, from: Option<&str>, line: &str) -> St
     let Ok(pane) = pane else {
         return "refused: your pane is not open, so there is no seat to hold the line for".to_string();
     };
-    let role = app.state::<PaneRoles>().0.lock().ok().and_then(|m| m.get(&pane).cloned()).unwrap_or_default();
+    let role = harvest_guard::recover(app.state::<PaneRoles>().0.lock()).get(&pane).cloned().unwrap_or_default();
     if let Some(rule) = visit_verb_refusal(&role, true, line) {
         chair_audit(app, visit_verb_refused_row(mount, rule));
         return format!("refused: {rule}. Your line was not kept or sent.");
@@ -1164,23 +1321,20 @@ fn visit_third_place_exec(app: &AppHandle, from: Option<&str>, line: &str) -> St
     let line = line.trim().to_string();
     let n = line.chars().count();
     let name = visit_name(app, &pane);
-    if let Ok(mut b) = app.state::<KeepWarmVisits>().0.lock() {
-        b.held.retain(|(_, p, _)| p != &pane);
-        b.held.push((name, pane.clone(), line));
-    }
+    visit_book(app, |b| b.hold(name, &pane, &line));
     chair_audit(app, format!("visit_third_place <- {}: held for the Third Place ({n} characters, no words)", short_id(&pane)));
     // The pull: the hour goes now when the Third Place is open, idle by its own stamp with an empty composer, and has no hour in flight.
     let tp = THIRD_PLACE_SID;
-    let open = app.state::<Panes>().0.lock().map(|m| m.contains_key(tp)).unwrap_or(false);
-    let in_flight = app.state::<KeepWarmVisits>().0.lock().map(|b| b.sent.contains_key(tp)).unwrap_or(true);
+    let open = harvest_guard::recover(app.state::<Panes>().0.lock()).contains_key(tp);
+    let in_flight = visit_book(app, |b| b.sent.contains_key(tp));
     let (gate, _, _, composer) = pane_state(&app.state::<PaneEmus>(), tp);
     let now_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
     let when = if !open {
         "The Third Place is not open, so your line waits for its next visit hour."
-    } else if in_flight || gate != PaneGate::Ready || composer != Composer::Empty {
+    } else if in_flight || cut_pending(tp) || gate != PaneGate::Ready || composer != Composer::Empty {
         "The Third Place is busy now, so your line waits for its next visit hour."
     } else {
-        let path = app.state::<PaneTranscripts>().0.lock().ok().and_then(|m| m.get(tp).cloned());
+        let path = harvest_guard::recover(app.state::<PaneTranscripts>().0.lock()).get(tp).cloned();
         let last = path.and_then(|p| read_tail(&p, KEEP_WARM_TAIL_BYTES)).as_deref().and_then(last_request);
         let idle = last.as_ref().map(|l| Duration::from_millis(now_ms.saturating_sub(l.started_ms))).unwrap_or_default();
         keep_warm_send(app, tp, "third_place", idle, last.and_then(|l| l.context));
@@ -1228,7 +1382,7 @@ fn close_small_plan(app: AppHandle) -> Result<serde_json::Value, String> {
     let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
     let token = format!("{:016x}", fnv1a(format!("close-small:{now}:{}", std::process::id()).as_bytes()));
     let cut = close_small::cut_panes(&list);
-    *app.state::<CloseSmallState>().0.lock().map_err(|_| "the close's state is poisoned".to_string())? =
+    *harvest_guard::recover(app.state::<CloseSmallState>().0.lock()) =
         Some(close_small::Plan { token: token.clone(), made: Instant::now(), cut });
     list["token"] = serde_json::Value::String(token);
     Ok(list)
@@ -1238,7 +1392,7 @@ fn close_small_plan(app: AppHandle) -> Result<serde_json::Value, String> {
 /// were on it and are still warm and large, one after another, on its own thread.
 #[tauri::command]
 fn close_small_confirm(app: AppHandle, token: String) -> Result<String, String> {
-    let stored = app.state::<CloseSmallState>().0.lock().map_err(|_| "the close's state is poisoned".to_string())?.take();
+    let stored = harvest_guard::recover(app.state::<CloseSmallState>().0.lock()).take();
     let fresh_list = close_small_list()?;
     let fresh = close_small::cut_panes(&fresh_list);
     let (cut, dropped) = close_small::confirm(stored, &token, Instant::now(), &fresh)?;
@@ -1299,7 +1453,7 @@ fn close_small_run(app: &AppHandle, panes: Vec<String>) {
         let _ = t.join();
     }
     close_small_note(app, serde_json::json!({ "event": "done" }));
-    *NEXT_MOVE_COMPACT.lock().unwrap_or_else(|p| p.into_inner()) = None;   // L233: the glow reads the list again, after the cut
+    *harvest_guard::recover(NEXT_MOVE_COMPACT.lock()) = None;   // L233: the glow reads the list again, after the cut
     CLOSE_SMALL_IN_FLIGHT.store(false, Ordering::SeqCst);
 }
 
@@ -1312,7 +1466,7 @@ static CLOSE_SMALL_LEDGER_LOCK: Mutex<()> = Mutex::new(());
 
 fn close_small_ledger(mut row: serde_json::Value) {
     row["t"] = serde_json::Value::String(chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true));
-    let _one = CLOSE_SMALL_LEDGER_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let _one = harvest_guard::recover(CLOSE_SMALL_LEDGER_LOCK.lock());
     if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(data_dir().join("close-small.jsonl")) {
         let _ = f.write_all(format!("{row}\n").as_bytes());
     }
@@ -1361,7 +1515,7 @@ fn close_small_send(app: &AppHandle, pane: &str, text: &str, label: &str) -> Res
 }
 
 fn close_small_tail(app: &AppHandle, pane: &str) -> Option<String> {
-    let path = app.state::<PaneTranscripts>().0.lock().ok().and_then(|m| m.get(pane).cloned())?;
+    let path = harvest_guard::recover(app.state::<PaneTranscripts>().0.lock()).get(pane).cloned()?;
     read_tail(&path, KEEP_WARM_TAIL_BYTES)
 }
 
@@ -1378,12 +1532,42 @@ fn close_small_wait(limit: Duration, mut done: impl FnMut() -> bool) -> bool {
     }
 }
 
+const CLOSE_SMALL_ASK_LABEL: &str = "compact warm seats: where you stand";
+
+/// Has the seat answered the ask? Only a request made after the row that carries the ask counts. A busy seat goes on making requests
+/// while the ask still waits behind its turn, and reading one of those as the answer sent the /compact first and the ask after it.
+/// The row is a prompt, or the harness's own row for a prompt taken mid-turn; a tool result that quotes the ask is neither.
+fn ask_answered(jsonl: &str, asked_ms: u64) -> bool {
+    let tag = close_small::ASK.split(']').next().unwrap_or(close_small::ASK);
+    let mut seen = false;
+    for v in jsonl.lines().filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok()) {
+        if v.get("isSidechain").and_then(|x| x.as_bool()) == Some(true) {
+            continue;
+        }
+        if seen && req_id(&v).is_some() {
+            return true;
+        }
+        let text = match v.get("type").and_then(|t| t.as_str()) {
+            Some("user") => match v.get("message").and_then(|m| m.get("content")) {
+                Some(serde_json::Value::String(s)) => s.clone(),
+                Some(serde_json::Value::Array(a)) => a.iter().filter_map(|b| b.get("text").and_then(|t| t.as_str())).collect::<Vec<_>>().join("\n"),
+                _ => String::new(),
+            },
+            Some("attachment") => v.get("attachment").filter(|a| a.get("type").and_then(|t| t.as_str()) == Some("queued_command")).map(|a| a.to_string()).unwrap_or_default(),
+            _ => String::new(),
+        };
+        let at = v.get("timestamp").and_then(|x| x.as_str()).and_then(iso_utc_ms);
+        seen |= text.contains(tag) && at.is_some_and(|t| t + VISIT_STAMP_SLACK_MS >= asked_ms);
+    }
+    false
+}
+
 /// THE CUT OF ONE SEAT. Called only by `close_small_run`, which only `close_small_confirm` starts.
 fn close_small_cut_seat(app: &AppHandle, pane: &str) -> String {
     let now_ms = || SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
     // 1. Where it stands, in its own words, before anything is cut.
     let asked = now_ms();
-    let how = match close_small_send(app, pane, close_small::ASK, "compact warm seats: where you stand") {
+    let how = match close_small_send(app, pane, close_small::ASK, CLOSE_SMALL_ASK_LABEL) {
         Ok(how) => how,
         Err(e) => return format!("NOT cut: the ask could not be sent ({e})"),
     };
@@ -1392,7 +1576,7 @@ fn close_small_cut_seat(app: &AppHandle, pane: &str) -> String {
     // 2. That turn ends: a request that started after the ask, and the pane's own Stop stamp saying ready.
     let mut said_answering = false;
     let ended = close_small_wait(CLOSE_SMALL_ASK_WAIT, || {
-        let answered = close_small_tail(app, pane).as_deref().and_then(last_request).is_some_and(|l| l.started_ms + 1000 >= asked);
+        let answered = close_small_tail(app, pane).is_some_and(|t| ask_answered(&t, asked));
         if answered && !said_answering {
             said_answering = true;
             stage("answering", "");
@@ -1400,9 +1584,19 @@ fn close_small_cut_seat(app: &AppHandle, pane: &str) -> String {
         answered && pane_state(&app.state::<PaneEmus>(), pane).0 == PaneGate::Ready
     });
     if !ended {
-        return format!("NOT cut: its turn after the ask did not end within {} min", CLOSE_SMALL_ASK_WAIT.as_secs() / 60);
+        // an ask still waiting would tell the seat, later, that a /compact follows, and none would
+        let pulled = app.state::<Inbox>().withdraw_tail_if(pane, CLOSE_SMALL_ASK_LABEL);
+        return format!(
+            "NOT cut: its turn after the ask did not end within {} min{}",
+            CLOSE_SMALL_ASK_WAIT.as_secs() / 60,
+            if pulled { "; the ask was still waiting and is withdrawn" } else { "" }
+        );
     }
-    // 3. The cut, confirmed only by the transcript (the composer cannot confirm a slash command).
+    // 3. The pane is held from here until the compaction is confirmed or given up: what is sent to it meanwhile waits in its inbox.
+    let Some(_hold) = CutHold::take(pane, now_ms()) else {
+        return "NOT cut: it is already held for a cut or a fresh start of its own".to_string();
+    };
+    // 4. The cut, confirmed only by the transcript (the composer cannot confirm a slash command).
     stage("compacting", "");
     compact_and_confirm(app, pane, "compact warm seats: /compact", true)
 }
@@ -1412,23 +1606,29 @@ fn close_small_cut_seat(app: &AppHandle, pane: &str) -> String {
 /// a MANUAL compaction is the cut. Callers: the click's cut, and the two L218 paths, each only for a pane listed in `cut_at_handback`
 /// (`cut_at_handback_wiring_tests`).
 ///
-/// `may_queue`: the click's cut sends the way keep-warm sends (queued behind a turn or the keeper's typing). The L218 paths may NOT
-/// queue (A's read, item 1): their pane is pending, the drain takes nothing for it, so a queued /compact would wait until the cut gave
-/// up and then land in some later turn. They write only into a pane that is ready with an empty composer, else nothing is sent.
-fn compact_and_confirm(app: &AppHandle, pane: &str, label: &str, may_queue: bool) -> String {
+/// Every caller holds the pane first (`cut_pending`), so nothing the app sends lands between the /compact and the check of it. For the
+/// same reason the send itself never queues: the drain takes nothing for a held pane, so a queued /compact would land in some later
+/// turn. It is written only into a pane that is ready with an empty composer, else nothing is sent. `may_wait`: the click's cut waits
+/// for that, up to `COMPACT_READY_WAIT` (his typing is in the box); the L218 paths look once.
+///
+/// THE SEAT'S PAGE IS WRITTEN AGAIN FIRST (`current_page`): Claude Code reads CLAUDE.md from disk at a compaction, and the app wrote that
+/// file only when it started the seat, so a seat awake for days woke from its compaction on the page of its launch.
+fn compact_and_confirm(app: &AppHandle, pane: &str, label: &str, may_wait: bool) -> String {
+    let page = page_said(current_page(pane));
+    let ready = || matches!(pane_state(&app.state::<PaneEmus>(), pane), (PaneGate::Ready, true, _, _));
+    if may_wait {
+        close_small_wait(COMPACT_READY_WAIT, ready);
+    }
     let sent = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
     let compact = close_small::COMPACT; // named once: the L212 row counts its sites
-    let wrote = if may_queue {
-        close_small_send(app, pane, compact, label)
-    } else {
-        match pane_state(&app.state::<PaneEmus>(), pane) {
-            (PaneGate::Ready, true, _, _) => inject_to_pane(&app.state::<Panes>(), pane, compact, &app.state::<PaneEmus>()).map(|_| "written"),
-            (gate, empty, _, _) => Err(format!("the pane was not ready with an empty composer ({}, composer empty: {empty})", gate.label())),
-        }
+    let wrote = match pane_state(&app.state::<PaneEmus>(), pane) {
+        (PaneGate::Ready, true, _, _) => inject_to_pane(&app.state::<Panes>(), pane, compact, &app.state::<PaneEmus>()).map(|_| ()),
+        (gate, empty, _, _) => Err(format!("the pane was not ready with an empty composer ({}, composer empty: {empty})", gate.label())),
     };
     if let Err(e) = wrote {
         return format!("NOT cut: /compact could not be sent ({e})");
     }
+    plog(&format!("{label} -> {}: sent; {page}", short_id(pane)));
     let mut seen = None;
     let done = close_small_wait(CLOSE_SMALL_COMPACT_WAIT, || {
         seen = close_small_tail(app, pane).as_deref().and_then(|t| close_small::compacted_since(t, sent));
@@ -1436,7 +1636,82 @@ fn compact_and_confirm(app: &AppHandle, pane: &str, label: &str, may_queue: bool
     });
     // L221: the tokens it started from too, so the line says before and after.
     let pre = if done { close_small_tail(app, pane).as_deref().and_then(|t| close_small::compaction_pre_tokens(t, sent)) } else { None };
-    close_small::cut_outcome_tokens(if done { seen } else { None }, pre, CLOSE_SMALL_COMPACT_WAIT.as_secs() / 60)
+    format!("{}; {page}", close_small::cut_outcome_tokens(if done { seen } else { None }, pre, CLOSE_SMALL_COMPACT_WAIT.as_secs() / 60))
+}
+
+/// How long the click's cut waits, with the pane held, for a ready pane with an empty composer.
+const COMPACT_READY_WAIT: Duration = Duration::from_secs(5 * 60);
+
+// ---------------------------------------------------------------- A SEAT'S PAGE IS CURRENT WHEN IT COMPACTS
+//
+// Two ways in, one writer. The app's own /compact writes the page just before it sends. A compaction the app does not send (Claude Code's
+// own at the window, or his typed one) gives no notice, so when a core the app serves changes, the page of every open pane is written
+// again within a minute. The text is always the page builder's own (`intake.rs`), the one a start uses. It says which commit its core is
+// from. The cores are the ones beside the running exe: a change in the repository reaches a page only after a release build copies it.
+
+/// Write this pane's page again, as its start would. Ok(false): the pane has no page of ours (a folder the app does not manage).
+fn current_page(pane: &str) -> Result<bool, String> {
+    let Some(cwd) = fixed_seat_cwd(pane) else {
+        let Some(cwd) = read_kept().into_iter().find(|k| k.pane == pane).map(|k| k.cwd) else { return Ok(false) };
+        if !is_managed_cwd(&cwd) || !Path::new(&cwd).is_dir() {
+            return Ok(false);
+        }
+        return if resumed_intake(pane, &cwd) { Ok(true) } else { Err("its CLAUDE.md could not be written".into()) };
+    };
+    let intake = match pane {
+        MAIN_SID => {
+            let transcript = PathBuf::from(home()).join(".claude").join("projects").join(encode_cwd(&cwd)).join(format!("{MAIN_SID}.jsonl"));
+            Some(main_intake_with_pulse(&cwd, &transcript))
+        }
+        LIBRARIAN_SID => librarian_intake(),
+        THIRD_PLACE_SID => third_place_intake(),
+        HARMONIA_SID => harmonia_intake(),
+        _ => None,
+    };
+    let intake = intake.ok_or("its brief is missing, so the page it has stays")?;
+    if write_intake(&cwd, &intake) { Ok(true) } else { Err("its CLAUDE.md could not be written".into()) }
+}
+
+fn page_said(page: Result<bool, String>) -> String {
+    match page {
+        Ok(true) => "its page was written again first".to_string(),
+        Ok(false) => "it has no page of ours".to_string(),
+        Err(e) => format!("its page was NOT renewed: {e}"),
+    }
+}
+
+/// One number for every core the app serves now.
+fn served_cores() -> u64 {
+    let all: Vec<Option<String>> = ["main", "librarian", "third_place", "harmonia", "builder"].iter().map(|s| seat_core_quiet(s)).collect();
+    fnv1a(format!("{all:?}").as_bytes())
+}
+
+/// Did the cores change since the last look? The first look only remembers: the pages were just written by the start.
+fn cores_moved(last: &mut Option<u64>, now: u64) -> bool {
+    last.replace(now).is_some_and(|was| was != now)
+}
+
+fn pages_follow_cores(app: &AppHandle) {
+    static LAST: Mutex<Option<u64>> = Mutex::new(None);
+    if !cores_moved(&mut harvest_guard::recover(LAST.lock()), served_cores()) {
+        return;
+    }
+    let panes: Vec<String> = harvest_guard::recover(app.state::<Panes>().0.lock()).keys().cloned().collect();
+    let a = app.clone();
+    std::thread::spawn(move || {
+        let (mut written, mut failed) = (0, Vec::new());
+        for pane in panes {
+            match current_page(&pane) {
+                Ok(true) => written += 1,
+                Ok(false) => {}
+                Err(e) => failed.push(format!("{}: {e}", short_id(&pane))),
+            }
+        }
+        chair_audit(&a, format!(
+            "a core changed on disk: {written} open seat(s) had their page written again, read at their next compaction{}",
+            if failed.is_empty() { String::new() } else { format!("; NOT renewed: {}", failed.join("; ")) }
+        ));
+    });
 }
 
 // ---------------------------------------------------------------- L218: A LISTED BUILDER PANE IS CUT AT ITS HAND-BACK, OR BEFORE ITS DISPATCH
@@ -1469,14 +1744,30 @@ static PENDING_CUTS: std::sync::OnceLock<Mutex<cut_at_handback::Pending>> = std:
 fn pending_cuts() -> &'static Mutex<cut_at_handback::Pending> {
     PENDING_CUTS.get_or_init(|| Mutex::new(cut_at_handback::Pending::default()))
 }
-/// Is a delivery to this pane held for a pending cut? A poisoned lock holds nothing (delivery fails open, never stuck).
+/// Is a delivery to this pane held for a pending cut?
 fn cut_pending(pane: &str) -> bool {
-    pending_cuts().lock().map(|p| p.holds(pane)).unwrap_or(false)
+    harvest_guard::recover(pending_cuts().lock()).holds(pane)
 }
 /// Releases the pane (only the current cut's own thread can); what was held is delivered by the drain's next tick.
 fn cut_release(pane: &str, gen: u64) {
-    if let Ok(mut p) = pending_cuts().lock() {
-        p.resolve(pane, gen);
+    harvest_guard::recover(pending_cuts().lock()).resolve(pane, gen);
+}
+/// The pane's release, whatever ends the cut: a panic between the hold and the release would hold every message to that pane until the
+/// app closed. A second release, or one after a newer cut took the pane, does nothing.
+struct CutHold {
+    pane: String,
+    gen: u64,
+}
+impl CutHold {
+    /// Hold a pane no other cut holds, its /compact about to be written.
+    fn take(pane: &str, now_ms: u64) -> Option<CutHold> {
+        let gen = harvest_guard::recover(pending_cuts().lock()).begin_if_free(pane, now_ms)?;
+        Some(CutHold { pane: pane.to_string(), gen })
+    }
+}
+impl Drop for CutHold {
+    fn drop(&mut self) {
+        cut_release(&self.pane, self.gen);
     }
 }
 
@@ -1495,14 +1786,15 @@ fn cut_at_handback_after_ring(app: &AppHandle, letter: &str, text: &str) {
     };
     let ring_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
     // Pending from NOW, before the thread starts: a dispatch that arrives in the next quarter second is already held.
-    let Some(gen) = pending_cuts().lock().ok().and_then(|mut p| p.begin(&pane, ring_ms)) else {
+    let Some(gen) = harvest_guard::recover(pending_cuts().lock()).begin(&pane, ring_ms) else {
         chair_audit(app, format!("{HOW} -> {letter}: left alone: a cut for it is already being sent"));
         return;
     };
     let a = app.clone();
     let letter = letter.to_string();
     std::thread::spawn(move || {
-        let current = || pending_cuts().lock().map(|p| p.is_current(&pane, gen)).unwrap_or(false);
+        let _hold = CutHold { pane: pane.clone(), gen }; // released even if this thread panics
+        let current = || harvest_guard::recover(pending_cuts().lock()).is_current(&pane, gen);
         let start = Instant::now();
         // The ring is a tool call inside the pane's turn, so its own stamp says working until that turn's Stop.
         let decided = loop {
@@ -1528,7 +1820,7 @@ fn cut_at_handback_after_ring(app: &AppHandle, letter: &str, text: &str) {
                 chair_audit(&a, format!("{HOW} -> {letter}: {why}; anything held for it is delivered now"));
             }
             Ok(c) => {
-                let sending = pending_cuts().lock().map(|mut p| p.mark_sent(&pane, gen)).unwrap_or(false);
+                let sending = harvest_guard::recover(pending_cuts().lock()).mark_sent(&pane, gen);
                 if !sending {
                     return; // taken over between the look and the send
                 }
@@ -1569,14 +1861,15 @@ fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
         return false;
     }
     let ring_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
-    let Some(gen) = pending_cuts().lock().ok().and_then(|mut p| p.begin(&pane, ring_ms)) else {
+    let Some(gen) = harvest_guard::recover(pending_cuts().lock()).begin(&pane, ring_ms) else {
         chair_audit(app, format!("{HOW} -> {letter}: a cut for it is already being sent; the marker stands, so its next wake is fresh"));
         return true;
     };
     let a = app.clone();
     let letter = letter.to_string();
     std::thread::spawn(move || {
-        let current = || pending_cuts().lock().map(|p| p.is_current(&pane, gen)).unwrap_or(false);
+        let _hold = CutHold { pane: pane.clone(), gen }; // released even if this thread panics
+        let current = || harvest_guard::recover(pending_cuts().lock()).is_current(&pane, gen);
         let start = Instant::now();
         let decided = loop {
             if !current() {
@@ -1597,7 +1890,7 @@ fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
                 format!("left alone: {why}; the marker is withdrawn")
             }
             Ok(()) => {
-                if !pending_cuts().lock().map(|mut p| p.mark_sent(&pane, gen)).unwrap_or(false) {
+                if !harvest_guard::recover(pending_cuts().lock()).mark_sent(&pane, gen) {
                     return; // taken over between the look and the respawn
                 }
                 match retire_respawn(&a, &pane, &cwd) {
@@ -1641,7 +1934,10 @@ fn cut_before_dispatch(app: &AppHandle, tid: &str, msg: &str, preview: &str) -> 
     // Pending, and marked sent at once (no turn of its own to wait for), BEFORE the dispatch is put in the inbox: the drain then holds
     // it, and every other message for this pane, until the cut is released.
     let now_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
-    let gen = pending_cuts().lock().ok().and_then(|mut p| p.begin(tid, now_ms).filter(|g| p.mark_sent(tid, *g)))?;
+    let gen = {
+        let mut p = harvest_guard::recover(pending_cuts().lock());
+        p.begin(tid, now_ms).filter(|g| p.mark_sent(tid, *g))?
+    };
     let depth = app.state::<Inbox>().push(tid, msg.to_string(), preview.to_string(), Instant::now());
     let said = format!(
         "held for {letter} ({depth} waiting): cold ({age} min) and large ({}k), so /compact first; this dispatch follows the cut, or the end \
@@ -1652,6 +1948,7 @@ fn cut_before_dispatch(app: &AppHandle, tid: &str, msg: &str, preview: &str) -> 
     chair_audit(app, format!("{HOW} -> {letter}: {said}"));
     let (a, tid) = (app.clone(), tid.to_string());
     std::thread::spawn(move || {
+        let _hold = CutHold { pane: tid.clone(), gen }; // released even if this thread panics
         let outcome = compact_and_confirm(&a, &tid, "cut before dispatch: /compact", false);
         cut_release(&tid, gen);
         chair_audit(&a, format!("{}; the dispatch is delivered now", cut_at_handback::board_line(HOW, &letter, c, &outcome)));
@@ -2317,7 +2614,7 @@ mod keep_warm_visit_tests {
     #[test]
     fn a_refused_line_is_told_to_its_own_seat_at_its_next_visit_and_to_no_other() {
         let mut b = VisitBook::default();
-        b.refused.insert("seat-lib".to_string(), "over 400 characters");
+        b.refused.insert("seat-lib".to_string(), "over 400 characters".to_string());
         b.answers.insert("seat-a".to_string(), "the rain sounds the same".to_string());
         let lib = seat_visit_text(&b, "seat-lib");
         assert!(lib.contains("Your last line was not kept: over 400 characters.") && lib.contains("no answer yet"), "{lib}");
@@ -2330,9 +2627,11 @@ mod keep_warm_visit_tests {
         assert!(both.find("not kept").unwrap() < both.find("«a long quiet»").unwrap(), "the notice comes first in the slot: {both}");
         let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let harvest = src.split("fn keep_warm_harvest(").nth(1).unwrap().split("\n}\n").next().unwrap();
-        assert!(harvest.contains("Some(rule) => { b.refused.insert(pane.clone(), rule);"), "the harvest books the refusal for that seat");
-        let send = src.split("fn keep_warm_send(").nth(1).unwrap().split("\n}\n").next().unwrap();
-        assert!(send.contains("None => { b.answers.remove(pane); b.refused.remove(pane); }"), "a delivered visit clears its notice");
+        assert!(harvest.contains("b.refused.insert(pane.clone(), rule.to_string());"), "the harvest books the refusal for that seat");
+        // amended: the clearing is `went`, run here instead of read in the source
+        b.went("seat-lib", 1, "n", None);
+        assert!(!seat_visit_text(&b, "seat-lib").contains("not kept"), "a delivered visit clears its notice");
+        assert!(seat_visit_text(&b, "seat-a").contains("rain"), "and nobody else's answer");
     }
 
     /// The visit hour: every held line, by name, in one line; nothing else.
@@ -2457,10 +2756,8 @@ mod keep_warm_visit_tests {
         let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let send = src.split("fn keep_warm_send(").nth(1).expect("keep_warm_send moved");
         let send = send.split("\n}\n").next().unwrap_or(send);
-        assert!(send.contains("visit_text(") && send.contains("visit_hour_text("), "the send composes visits");
-        // amended D507: the visit is composed from the book by seat_visit_text, which reads only THIS seat's answer and notice
-        assert!(send.contains("\"committee\" | \"main\" | \"librarian\" => (seat_visit_text(&b, pane)"),
-            "a working seat's visit carries ITS OWN answer (answers go only to that visit), and a human-driven pane is not visited");
+        // amended: what is composed for whom is `VisitBook::compose`, run in `visit_book_tests`; the send only asks it
+        assert!(send.contains("visit_book(app, |b| b.compose(role, pane))"), "the send composes visits from the book");
         let seat = src.split("fn seat_visit_text(").nth(1).unwrap().split("\n}\n").next().unwrap();
         assert!(seat.contains("b.answers.get(pane)") && seat.contains("b.refused.get(pane)"), "only this seat's answer and notice");
         let harvest = src.split("fn keep_warm_harvest(").nth(1).expect("the harvest is missing");
@@ -2681,5 +2978,379 @@ mod next_pass_visit_tests {
         assert!(reader.contains("\"--next-pass-json\"") && reader.contains("creation_flags(NO_WINDOW)"), "it only asks the hook, hidden");
         let send = body("fn keep_warm_send(");
         assert!(send.contains("} else if role == \"main\" {"), "the hook is asked for the chair only");
+    }
+}
+
+// ── the visit book, on disk and by name; the hold; the page ─────────────────────────────────────────────────────────────────────
+#[cfg(test)]
+mod visit_book_tests {
+    use super::*;
+
+    fn file(tag: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("consonance_visits_{tag}_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        fs::create_dir_all(&d).unwrap();
+        d.join("keep-warm-visits.json")
+    }
+    /// What an app started again reads: a new book, the same file.
+    fn reopened(path: &Path) -> VisitBook {
+        let mut b = VisitBook::default();
+        let (_, said) = with_visit_book(&mut b, path, |_| ());
+        assert_eq!(said, None);
+        b
+    }
+
+    #[test]
+    fn the_third_places_answer_to_harmonia_is_in_harmonias_next_visit() {
+        let mut b = VisitBook::default();
+        b.hold(visit_name_from(&HashMap::new(), HARMONIA_SID), HARMONIA_SID, "the snow is loud today");
+        let (text, hour) = b.compose("third_place", THIRD_PLACE_SID);
+        let name = text.split(": «").next().unwrap().rsplit(' ').next().unwrap().to_string();
+        b.went(THIRD_PLACE_SID, 1, "n1", hour);
+        assert_eq!(b.hour_answered(&format!("{name}: then listen longer")), (1, 1), "answered by the name the hour gave it: {name}");
+        let (visit, hour) = b.compose("harmonia", HARMONIA_SID);
+        assert!(visit.contains("«then listen longer»") && hour.is_none(), "{visit}");
+    }
+
+    #[test]
+    fn a_human_driven_pane_is_not_visited() {
+        let mut b = VisitBook::default();
+        b.answers.insert("p".into(), "x".into());
+        assert_eq!(b.compose("human", "p").0, KEEP_WARM_TEXT);
+    }
+
+    #[test]
+    fn every_name_a_seat_can_have_is_one_the_answers_are_read_by() {
+        let letters = HashMap::from([("B".to_string(), "0f00".to_string()), ("long-name".to_string(), "0f00".to_string())]);
+        assert_eq!(visit_name_from(&letters, "0f00"), "B");
+        for name in [visit_name_from(&letters, "9ab3c4d5-0000"), visit_name_from(&letters, HARMONIA_SID)] {
+            assert_eq!(hour_answers(&format!("{name}: hello there"), &[name.clone()]).len(), 1, "{name}");
+        }
+    }
+
+    #[test]
+    fn a_held_letter_survives_a_restart() {
+        let p = file("held");
+        let mut b = VisitBook::default();
+        with_visit_book(&mut b, &p, |b| b.hold("A".into(), "pane-a", "the river froze"));
+        let mut again = reopened(&p);
+        assert!(again.compose("third_place", THIRD_PLACE_SID).0.contains("A: «the river froze»"));
+    }
+
+    #[test]
+    fn an_answer_and_a_letter_in_flight_survive_a_restart() {
+        let p = file("flight");
+        let mut b = VisitBook::default();
+        with_visit_book(&mut b, &p, |b| {
+            b.answers.insert("pane-b".into(), "yes, slowly".into());
+            b.refused.insert("pane-c".into(), "a sha".into());
+            b.went("pane-a", 7, "abcd", None);
+        });
+        let b = reopened(&p);
+        assert!(seat_visit_text(&b, "pane-b").contains("«yes, slowly»") && seat_visit_text(&b, "pane-c").contains("not kept: a sha"));
+        assert_eq!(b.sent.get("pane-a"), Some(&(7, "abcd".to_string())));
+    }
+
+    #[test]
+    fn a_line_held_while_the_hour_is_being_written_is_not_dropped() {
+        let mut b = VisitBook::default();
+        b.hold("A".into(), "pane-a", "first");
+        let (_, hour) = b.compose("third_place", THIRD_PLACE_SID);
+        b.hold("B".into(), "pane-b", "came in meanwhile");
+        b.hold("A".into(), "pane-a", "second thought");
+        b.went(THIRD_PLACE_SID, 1, "n", hour);
+        let left: Vec<&str> = b.held.iter().map(|x| x.2.as_str()).collect();
+        assert_eq!(left, ["came in meanwhile", "second thought"]);
+    }
+
+    #[test]
+    fn an_hour_that_got_no_reply_rides_again_once_and_a_newer_line_wins() {
+        let mut b = VisitBook::default();
+        b.hold("A".into(), "pane-a", "old a");
+        b.hold("B".into(), "pane-b", "b's");
+        let (_, hour) = b.compose("third_place", THIRD_PLACE_SID);
+        b.went(THIRD_PLACE_SID, 1, "n", hour);
+        b.hold("A".into(), "pane-a", "new a");
+        let (text, _) = b.compose("third_place", THIRD_PLACE_SID);
+        assert!(text.contains("b's") && text.contains("new a") && !text.contains("old a"), "{text}");
+        assert!(b.hour.is_empty());
+    }
+
+    #[test]
+    fn an_answered_hour_does_not_ride_again() {
+        let mut b = VisitBook::default();
+        b.hold("A".into(), "pane-a", "x");
+        let (_, hour) = b.compose("third_place", THIRD_PLACE_SID);
+        b.went(THIRD_PLACE_SID, 1, "n", hour);
+        b.hour_answered("nothing for anyone tonight");
+        assert_eq!(b.compose("third_place", THIRD_PLACE_SID).0, KEEP_WARM_TEXT);
+    }
+
+    #[test]
+    fn a_file_that_is_no_book_is_set_aside_and_said_once_without_its_words() {
+        let p = file("torn");
+        fs::write(&p, "{\"held\":[[\"A\",\"pane-a\",\"a private wor").unwrap();
+        let mut b = VisitBook::default();
+        let (_, said) = with_visit_book(&mut b, &p, |b| b.hold("B".into(), "pane-b", "new"));
+        let said = said.expect("said");
+        assert!(said.contains("set aside") && !said.contains("private wor"), "{said}");
+        assert_eq!(reopened(&p).held.len(), 1, "the new letter is saved");
+        let aside: Vec<_> = fs::read_dir(p.parent().unwrap()).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().contains("unreadable")).collect();
+        assert!(aside.len() == 1 && fs::read_to_string(aside[0].path()).unwrap().contains("a private wor"), "the old file is kept whole");
+        assert_eq!(with_visit_book(&mut b, &p, |_| ()).1, None);
+    }
+
+    #[test]
+    fn a_file_that_cannot_be_opened_is_not_written_over_and_is_read_later() {
+        let p = file("locked");
+        fs::create_dir(&p).unwrap(); // a folder in its place: neither readable nor missing
+        let mut b = VisitBook::default();
+        let (_, said) = with_visit_book(&mut b, &p, |b| b.hold("B".into(), "pane-b", "new"));
+        assert!(said.is_some_and(|s| s.contains("could not be opened")));
+        assert_eq!(with_visit_book(&mut b, &p, |_| ()).1, None, "said once");
+        fs::remove_dir(&p).unwrap();
+        let old = VisitBook { held: vec![("A".into(), "pane-a".into(), "old".into())], ..Default::default() };
+        fs::write(&p, serde_json::to_vec(&old).unwrap()).unwrap();
+        with_visit_book(&mut b, &p, |_| ());
+        let lines: Vec<String> = reopened(&p).held.into_iter().map(|x| x.2).collect();
+        assert_eq!(lines, ["old", "new"], "both, once it can be read");
+    }
+
+    /// The wiring: no path changes the book around `visit_book`, and a letter still in the composer has not left it.
+    #[test]
+    fn the_book_is_reached_one_way_and_a_letter_not_submitted_stays_in_it() {
+        let s = crate::read_app_src().expect("own source").replace("\r\n", "\n");
+        assert_eq!(s.matches(concat!("state::<KeepWarm", "Visits>()")).count(), 1, "only visit_book takes the lock");
+        let send = s.split("fn keep_warm_send(").nth(1).unwrap().split("\n}\n").next().unwrap();
+        assert!(send.contains("if visiting && !matches!(wrote, Ok(Submit::NotSubmitted { .. })) {"));
+    }
+}
+
+#[cfg(test)]
+mod cut_hold_tests {
+    use super::*;
+
+    fn body(sig: &str) -> String {
+        let s = crate::read_app_src().expect("own source").replace("\r\n", "\n");
+        s.split(sig).nth(1).unwrap_or_else(|| panic!("{sig} moved")).split("\n}\n").next().unwrap().to_string()
+    }
+
+    #[test]
+    fn a_pane_is_held_for_the_whole_cut_and_released_after_it() {
+        let hold = CutHold::take("hold-a", 1).expect("free");
+        assert!(cut_pending("hold-a") && !cut_pending("hold-b"));
+        assert!(CutHold::take("hold-a", 2).is_none(), "one cut at a time");
+        drop(hold);
+        assert!(!cut_pending("hold-a"));
+    }
+
+    #[test]
+    fn a_cut_that_panics_still_releases_its_pane() {
+        let _ = std::panic::catch_unwind(|| {
+            let _hold = CutHold::take("hold-panic", 1).expect("free");
+            panic!("planted");
+        });
+        assert!(!cut_pending("hold-panic"), "every message to it would wait until the app closed");
+    }
+
+    #[test]
+    fn the_click_never_takes_a_pane_from_a_hand_backs_own_cut() {
+        let gen = harvest_guard::recover(pending_cuts().lock()).begin("hold-ring", 1).unwrap();
+        assert!(CutHold::take("hold-ring", 2).is_none());
+        assert!(harvest_guard::recover(pending_cuts().lock()).is_current("hold-ring", gen), "the ring's thread still owns it");
+        cut_release("hold-ring", gen);
+    }
+
+    #[test]
+    fn the_registry_still_holds_and_releases_after_a_panic_with_its_lock() {
+        let hold = CutHold::take("hold-poison", 1).unwrap();
+        let _ = std::thread::spawn(|| {
+            let _g = harvest_guard::recover(pending_cuts().lock());
+            panic!("planted, holding the lock");
+        }).join();
+        assert!(pending_cuts().is_poisoned());
+        assert!(cut_pending("hold-poison"), "a message would land in the compaction");
+        drop(hold);
+        assert!(!cut_pending("hold-poison"));
+    }
+
+    #[test]
+    fn every_lock_in_these_files_is_taken_the_one_safe_way() {
+        let marker = "// ---- tests: everything below this line";
+        for (f, src) in [("warm.rs", include_str!("warm.rs")), ("cut_at_handback.rs", include_str!("cut_at_handback.rs")), ("lap_holders.rs", include_str!("lap_holders.rs")),
+                         ("graph_gates.rs", include_str!("graph_gates.rs")), ("graph_register.rs", include_str!("graph_register.rs"))] {
+            let code = src.split(marker).next().unwrap().split("\n#[cfg(test)]\nmod ").next().unwrap();
+            for (i, l) in code.lines().enumerate().filter(|(_, l)| l.contains(".lock()") && !l.trim_start().starts_with("//")) {
+                assert!(l.contains("recover("), "{f}:{}: {l}", i + 1);
+            }
+        }
+    }
+
+    #[test]
+    fn the_clicks_compact_is_held_from_before_the_send_and_the_send_never_queues() {
+        let cut = body(concat!("fn close_small_cut", "_seat("));
+        let (hold, send) = (cut.find("CutHold::take(").expect("held"), cut.find(concat!("compact_and", "_confirm(")).unwrap());
+        assert!(hold < send);
+        assert!(cut.contains("let Some(_hold) ="), "named, so it lives to the end of the cut");
+        let one = body(concat!("fn compact_and", "_confirm("));
+        assert!(!one.contains("close_small_send(") && !one.contains("gate_or_queue("), "a queued /compact lands in a later turn");
+        assert!(one.contains("(PaneGate::Ready, true, _, _) => inject_to_pane("));
+    }
+
+    #[test]
+    fn keep_warm_writes_nothing_into_a_held_pane() {
+        assert!(body("fn keep_warm_tick(").contains("_ if cut_pending(&pane) =>"));
+        let send = body("fn keep_warm_send(");
+        assert!(send.find("if cut_pending(pane) {").expect("asked") < send.find("inject_to_pane(").unwrap());
+        assert!(body(concat!("fn visit_third_place", "_exec(")).contains("cut_pending(tp)"));
+    }
+
+    const T0: &str = "2026-12-22T10:00:00.000Z";
+    fn asked() -> u64 {
+        iso_utc_ms(T0).unwrap()
+    }
+    fn row(kind: &str, at: &str, content: serde_json::Value) -> String {
+        serde_json::json!({ "type": kind, "timestamp": at, "requestId": if kind == "assistant" { "r1" } else { "" }, "message": { "content": content } }).to_string()
+    }
+
+    #[test]
+    fn a_busy_turns_next_request_is_not_the_answer_to_an_ask_still_waiting() {
+        let busy = row("assistant", "2026-12-22T10:00:05.000Z", "working".into());
+        assert!(!ask_answered(&busy, asked()), "the /compact would go before the ask");
+        let ask = row("user", "2026-12-22T10:01:00.000Z", close_small::ASK.into());
+        assert!(!ask_answered(&format!("{busy}\n{ask}"), asked()), "asked, not answered");
+        let reply = row("assistant", "2026-12-22T10:01:09.000Z", "nothing in flight".into());
+        assert!(ask_answered(&format!("{busy}\n{ask}\n{reply}"), asked()));
+    }
+
+    #[test]
+    fn an_ask_taken_mid_turn_counts_and_a_quoted_or_earlier_one_does_not() {
+        let reply = row("assistant", "2026-12-22T10:01:09.000Z", "ok".into());
+        let taken = serde_json::json!({ "type": "attachment", "timestamp": "2026-12-22T10:01:00.000Z", "attachment": { "type": "queued_command", "prompt": close_small::ASK } });
+        assert!(ask_answered(&format!("{taken}\n{reply}"), asked()));
+        let quoted = row("user", "2026-12-22T10:01:00.000Z", serde_json::json!([{ "type": "tool_result", "content": close_small::ASK }]));
+        assert!(!ask_answered(&format!("{quoted}\n{reply}"), asked()), "a file the seat read");
+        let before = row("user", "2026-12-22T09:00:00.000Z", close_small::ASK.into());
+        assert!(!ask_answered(&format!("{before}\n{reply}"), asked()), "the last click's ask");
+    }
+}
+
+#[cfg(test)]
+mod current_page_tests {
+    use super::*;
+
+    struct Cores;
+    impl Cores {
+        fn set(core: &str) -> Self {
+            TEST_CORES.with(|c| {
+                let mut c = c.borrow_mut();
+                for s in ["builder", "harmonia", "main", "third_place", "librarian"] {
+                    c.insert(s.to_string(), format!("# core of {s}: {core}"));
+                }
+            });
+            Cores
+        }
+    }
+    impl Drop for Cores {
+        fn drop(&mut self) {
+            TEST_CORES.with(|c| c.borrow_mut().clear());
+        }
+    }
+    fn room(tag: &str) -> PathBuf {
+        let root = std::env::temp_dir().join(format!("consonance_page_{tag}_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        for d in ["room", "instances", "data"] {
+            fs::create_dir_all(root.join(d)).unwrap();
+        }
+        *DIRS.lock().unwrap() = Some(Dirs {
+            room: root.join("room").display().to_string(),
+            instances: root.join("instances").display().to_string(),
+            data: root.join("data").display().to_string(),
+        });
+        root
+    }
+    fn kept(root: &Path, pane: &str, cwd: &Path) {
+        fs::write(root.join("data").join("panes.json"), serde_json::json!([{ "pane": pane, "cwd": cwd.display().to_string(), "label": "" }]).to_string()).unwrap();
+    }
+
+    #[test]
+    fn a_builder_awake_since_before_a_core_changed_has_the_change_on_its_page_and_the_commit_line() {
+        let _g = DirsGuard::take();
+        let root = room("builder");
+        let cwd = root.join("instances").join("sibling-0abc");
+        fs::create_dir_all(&cwd).unwrap();
+        kept(&root, "0abc-pane", &cwd);
+        let old = Cores::set("OLD-RULE");
+        assert_eq!(current_page("0abc-pane"), Ok(true));
+        let page = || fs::read_to_string(cwd.join("CLAUDE.md")).unwrap();
+        assert!(page().contains("OLD-RULE"));
+        drop(old);
+        let _new = Cores::set("NEW-RULE");
+        assert_eq!(current_page("0abc-pane"), Ok(true));
+        let p = page();
+        assert!(p.contains("NEW-RULE") && !p.contains("OLD-RULE"), "{p}");
+        assert!(p.starts_with(&shelf_stamp()) && p.contains("core/builder.md") , "the page builder's own stamp and source lines lead it: {}", &p[..p.len().min(600)]);
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn a_fixed_seat_gets_its_own_page() {
+        let _g = DirsGuard::take();
+        let root = room("fixed");
+        let _c = Cores::set("NEW-RULE");
+        let cwd = PathBuf::from(fixed_seat_cwd(HARMONIA_SID).unwrap());
+        fs::create_dir_all(&cwd).unwrap();
+        assert_eq!(current_page(HARMONIA_SID), Ok(true));
+        assert!(fs::read_to_string(cwd.join("CLAUDE.md")).unwrap().contains("# core of harmonia: NEW-RULE"));
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn a_pane_in_a_folder_the_app_does_not_manage_is_never_written() {
+        let _g = DirsGuard::take();
+        let root = room("outside");
+        let _c = Cores::set("NEW-RULE");
+        let own = root.join("his-project");
+        fs::create_dir_all(&own).unwrap();
+        fs::write(own.join("CLAUDE.md"), "his").unwrap();
+        kept(&root, "p-out", &own);
+        assert_eq!(current_page("p-out"), Ok(false));
+        assert_eq!(current_page("p-unknown"), Ok(false));
+        assert_eq!(fs::read_to_string(own.join("CLAUDE.md")).unwrap(), "his");
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn a_missing_brief_leaves_the_page_it_has() {
+        let _g = DirsGuard::take();
+        let root = room("missing");
+        let cwd = PathBuf::from(fixed_seat_cwd(HARMONIA_SID).unwrap());
+        fs::create_dir_all(&cwd).unwrap();
+        fs::write(cwd.join("CLAUDE.md"), "the page of its start").unwrap();
+        assert!(current_page(HARMONIA_SID).is_err(), "no core is served here");
+        assert_eq!(fs::read_to_string(cwd.join("CLAUDE.md")).unwrap(), "the page of its start");
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn a_changed_core_is_seen_once_and_the_first_look_only_remembers() {
+        let a = Cores::set("one");
+        let one = served_cores();
+        drop(a);
+        let _b = Cores::set("two");
+        let two = served_cores();
+        let mut last = None;
+        assert!(!cores_moved(&mut last, one) && !cores_moved(&mut last, one));
+        assert!(cores_moved(&mut last, two));
+        assert!(!cores_moved(&mut last, two));
+    }
+
+    #[test]
+    fn the_page_is_written_before_the_compact_is_sent_and_when_a_core_changes() {
+        let s = crate::read_app_src().expect("own source").replace("\r\n", "\n");
+        let f = |sig: &str| s.split(sig).nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
+        let one = f(concat!("fn compact_and", "_confirm("));
+        assert!(one.find("current_page(pane)").expect("written") < one.find("inject_to_pane(").unwrap());
+        assert!(f("fn keep_warm_tick(").contains("pages_follow_cores(app);"));
     }
 }

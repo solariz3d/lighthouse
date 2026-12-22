@@ -1389,10 +1389,14 @@ pub(crate) const FORM_RETURNS: u32 = 2;
 
 static FORM_RETURNED: Mutex<Option<std::collections::HashMap<String, u32>>> = Mutex::new(None);
 
-/// The gates hand_on runs before its reply: every gate but `tests`, which counts as passed here (the thread runs it).
+/// The gates hand_on runs before its reply: every gate but `tests`, which the thread runs. Of `tests` only its form fault is asked
+/// here (a file never added to git, a BASE: line missing); anything else counts as passed until the thread runs it.
 pub(crate) fn quick_gate(name: &str, ctx: &GateCtx) -> GateResult {
     if name == "tests" {
-        return GateResult { ok: true, name: name.to_string(), out: "not run before the reply".to_string() };
+        return match crate::graph_gates::tests_form_red(&gate_input(ctx)) {
+            Some(r) => GateResult { ok: r.ok, name: r.name, out: r.out },
+            None => GateResult { ok: true, name: name.to_string(), out: "not run before the reply".to_string() },
+        };
     }
     run_gate(name, ctx)
 }
@@ -1407,7 +1411,7 @@ pub(crate) fn form_return(lap: &str, from: &str, results: &[GateResult], returne
     let each: Vec<String> = reds.iter().map(|r| format!("- {}: {}", r.name, r.out)).collect();
     Some(format!(
         "returned to you (form only, {} of {FORM_RETURNS}): lap {lap} {from}'s hand-back is red only on its form, so nothing was recorded \
-         and nothing went down the graph. Fix these in the hand-back (not the work), then hand_on again:\n{}\nPast {FORM_RETURNS} \
+         and nothing went down the graph. Fix each as its line says (the work itself stands), then hand_on again:\n{}\nPast {FORM_RETURNS} \
          returns a form red takes the red route.",
         returned + 1,
         each.join("\n")
@@ -3724,6 +3728,41 @@ mod tests {
         let r = quick_gate("tests", &ctx);
         assert!(r.ok && r.out == "not run before the reply", "{r:?}");
         assert!(!quick_gate("no-such-gate", &ctx).ok, "every other name runs the real gate");
+    }
+
+    /// A real checkout and the real gates: the edge n2→n3 has only the `tests` gate, which the thread runs, so a file never added was
+    /// first seen there, after the reply, and cost the node its pass.
+    #[test]
+    fn a_forgotten_git_add_is_returned_to_the_pane_even_when_tests_is_the_only_gate() {
+        let d = std::env::temp_dir().join(format!("consonance_form_add_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("exo_memory/handback")).unwrap();
+        let git = |a: &[&str]| {
+            let o = std::process::Command::new("git").args(["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]).args(a).current_dir(&d).output().expect("git runs");
+            assert!(o.status.success(), "{a:?}: {}", String::from_utf8_lossy(&o.stderr));
+            String::from_utf8_lossy(&o.stdout).trim().to_string()
+        };
+        git(&["init", "-q"]);
+        std::fs::write(d.join("t.js"), "1").unwrap();
+        git(&["add", "t.js"]);
+        git(&["commit", "-q", "-m", "base"]);
+        let sha = git(&["rev-parse", "HEAD"]);
+        let co = d.display().to_string().replace('\\', "/");
+        let hb = d.join("exo_memory/handback/h2.md");
+        std::fs::write(&hb, format!("VERDICT: GREEN\nBRIEF: held\n\nBASE: {co} {sha}\nNEXT: a b when c\n")).unwrap();
+        git(&["add", "exo_memory/handback/h2.md"]);
+        git(&["commit", "-q", "-m", "hand-back"]);
+        let g = parse_graph(&G.replace("C:/r", &co).replace("\"abc\"", &format!("\"{sha}\""))).unwrap();
+        let path = hb.display().to_string();
+        let ctx = GateCtx { graph: &g, edge: &g.edges[1], node: &g.nodes[1], handback: &path };
+        let r = quick_gate("tests", &ctx);
+        assert!(r.ok, "the control: nothing left out: {r:?}");
+        std::fs::write(d.join("new.js"), "1").unwrap();
+        let r = quick_gate("tests", &ctx);
+        let back = form_return("D900", "n2", &[r.clone()], 0).unwrap_or_else(|| panic!("not returned: {r:?}"));
+        assert!(back.contains("new.js") && back.contains("Add and commit each"), "{back}");
+        assert_eq!(form_return("D900", "n2", &[r], FORM_RETURNS), None, "twice at most");
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     /// The wiring, read from the source as this module's other `hand_on_exec` checks are (it takes an AppHandle): the form check runs

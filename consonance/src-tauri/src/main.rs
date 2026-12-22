@@ -776,7 +776,7 @@ mod next_move_tests {
     #[test]
     fn a_compact_run_clears_the_cached_list_when_it_ends() {
         let b = body_of(concat!("fn close_small_", "run("));
-        let clear = b.find(concat!("*NEXT_MOVE_COMPACT", ".lock()")).expect("the cache is cleared");
+        let clear = b.find(concat!("(NEXT_MOVE_COMPACT", ".lock())")).expect("the cache is cleared");
         assert!(clear < b.find("CLOSE_SMALL_IN_FLIGHT.store(false").unwrap(), "cleared before the run is marked over");
     }
 
@@ -850,9 +850,9 @@ mod cut_at_handback_wiring_tests {
         let hold = inject.find("hold_for_pending_cut(").expect("the dispatch asks the registry");
         assert!(hold < inject.find("cut_before_dispatch(").unwrap() && hold < inject.find("gate_or_queue(").unwrap());
         let ring = body(&s, "fn cut_at_handback_after_ring(");
-        let begin = ring.find("p.begin(&pane, ring_ms)").expect("pending from the ring");
+        let begin = ring.find(".begin(&pane, ring_ms)").expect("pending from the ring");
         assert!(begin < ring.find("std::thread::spawn").unwrap(), "set before the thread starts");
-        let sent = ring.find("p.mark_sent(&pane, gen)").expect("marked sent");
+        let sent = ring.find(".mark_sent(&pane, gen)").expect("marked sent");
         let send = ring.find("compact_and_confirm(&a, &pane, \"cut at hand-back: /compact\", false)").expect("the one send, never queued");
         let release = ring.rfind("cut_release(&pane, gen)").unwrap();
         assert!(sent < send && send < release, "marked sent, then sent, then released");
@@ -864,8 +864,8 @@ mod cut_at_handback_wiring_tests {
         assert!(marked < push && push < cold.find("std::thread::spawn").unwrap());
         assert!(cold.contains("compact_and_confirm(&a, &tid, \"cut before dispatch: /compact\", false)") && cold.contains("cut_release(&tid, gen)"));
         let one = body(&s, concat!("fn compact_and", "_confirm("));
-        let q = one.find("if may_queue {").expect("the queue is the click's only");
-        assert!(one[q..].find("close_small_send(").unwrap() < one[q..].find("} else {").unwrap(), "only the may_queue arm queues");
+        // AMENDED: the click's cut holds its pane too, so no caller queues; the click only waits for a ready pane first.
+        assert!(one.contains("if may_wait {") && !one.contains("close_small_send("), "the one send never queues");
     }
 }
 

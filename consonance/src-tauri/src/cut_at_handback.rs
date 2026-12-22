@@ -181,6 +181,15 @@ impl Pending {
         self.cuts.insert(pane.to_string(), Cut { gen: self.next_gen, ring_ms, sent: false });
         Some(self.next_gen)
     }
+    /// The click's cut: the pane is pending with its /compact about to be written. None while any other cut holds it, sent or not: a
+    /// hand-back's own cut or fresh start owns the pane, and taking it over would end that thread without a word.
+    pub fn begin_if_free(&mut self, pane: &str, now_ms: u64) -> Option<u64> {
+        if self.holds(pane) {
+            return None;
+        }
+        let gen = self.begin(pane, now_ms)?;
+        self.mark_sent(pane, gen).then_some(gen)
+    }
     /// Is a delivery to this pane held?
     pub fn holds(&self, pane: &str) -> bool {
         self.cuts.contains_key(pane)
@@ -442,14 +451,14 @@ pub fn begun_by_delivery(jsonl: &str, marked_ms: u64, delivered: &[(u64, String)
 /// over it is never helped by the same-lap exception: past the hard window the pane is cut whatever the lap.
 pub const HARD_WINDOW: u64 = 600_000;
 
-/// The lap id a dispatch or ring names: the first token `L` followed by 3 or 4 digits, among the first 160 characters (the chair writes
+/// The lap id a dispatch or ring names: the first token `L` or `D` (the machine that minted it) followed by 3 or 4 digits, among the first 160 characters (the chair writes
 /// it first: "L229 addendum 3", "L232 amendment"). Letters or digits glued on either side are not a lap id ("ML229", "L2290x").
 pub fn lap_id(text: &str) -> Option<String> {
     let head: Vec<char> = text.chars().take(160).collect();
     let mut i = 0;
     while i < head.len() {
         let boundary = i == 0 || !head[i - 1].is_alphanumeric();
-        if head[i] == 'L' && boundary {
+        if matches!(head[i], 'L' | 'D') && boundary {
             let n = head[i + 1..].iter().take_while(|c| c.is_ascii_digit()).count();
             let after = head.get(i + 1 + n).copied();
             if (3..=4).contains(&n) && !after.is_some_and(|c| c.is_alphanumeric()) {
@@ -642,6 +651,15 @@ mod tests {
         assert!(!before_dispatch_in_lap(true, Some(90), Some(450_000), DIAL, true));
     }
     #[test]
+    fn the_same_lap_marker_takes_the_desktops_id_and_the_laptops_alike() {
+        let tail = |id: &str| serde_json::json!({ "type": "user", "message": { "content": format!("[chair:MAIN] {id}, yours: the packet") } }).to_string();
+        for id in ["L741", "D741"] {
+            assert!(dispatch_same_lap(Some(&tail(id)), &format!("[chair:MAIN] {id} same lap: addendum")), "{id}");
+        }
+        assert!(!dispatch_same_lap(Some(&tail("L741")), "[chair:MAIN] D741 same lap: addendum"), "the same number on the other machine is another lap");
+        assert!(!dispatch_same_lap(Some(&tail("D741")), "[chair:MAIN] D741: a new packet"), "no marker, cut as before");
+    }
+    #[test]
     fn a_new_lap_id_is_cut_as_today() {
         assert!(!same_lap(Some("L229"), lap_id("L232, yours, after his restart").as_deref()));
         assert!(before_dispatch_in_lap(true, Some(90), Some(450_000), DIAL, false));
@@ -657,6 +675,8 @@ mod tests {
         assert_eq!(lap_id(" L235, yours: skip the cut").as_deref(), Some("L235"));
         assert_eq!(lap_id("ML229 x"), None);
         assert_eq!(lap_id("L22 x L2290x"), None);
+        assert_eq!(lap_id("D741 same lap: addendum").as_deref(), Some("D741"));
+        assert_eq!(lap_id("MD229 D22 D2290x D: drive"), None);
         assert_eq!(lap_id(""), None);
     }
     #[test]
