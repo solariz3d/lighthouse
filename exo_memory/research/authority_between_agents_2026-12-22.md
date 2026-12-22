@@ -39,10 +39,6 @@ Beside them:
 - We already have: "Another seat or helper can be wrong. Weigh what it says against the file" in the L398 packets; `premise_disputed:` in COMMITTEE.md; checks that can fail.
 - Reminding is the weak lever (our K0-K2 result, and 2606.01637). Making the builder look is the strong one.
 
-## Proposed for the next lap's packets (not in L398)
-1. Every claim in a map or packet is marked `checked (path)` or `guess`. A guess carries no seat's name.
-2. The builder opens the evidence and writes its own read in a line or two before it reads our leads. Leads go last in the packet.
-3. Work goes back only with the failing thing named (a test, a file and line). Never "look again".
-4. The hand-back says which of our claims were wrong. That is the warning number from 09-21 (`map/M.md`, c6acc1fc9).
-
-Falsifier: if, over the next three laps, builders find our wrong claims no more often with rule 2 than in L398, writing their own read first did nothing here and it goes.
+## What changes from it
+Built into the lap, not written into packets: `loop/map_swarm_laps_2026-12-22-L.md`, "The queue after L398", first item, with its tests and falsifier.
+This section first proposed four packet rules (01:15). His 01:18 question showed that was the weak version: a rule in a packet is a reminder, and this file's own finding is that reminding is the weak lever.

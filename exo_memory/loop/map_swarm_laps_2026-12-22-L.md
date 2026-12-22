@@ -46,7 +46,7 @@ Why, from outside (abstracts read, not the full papers):
 - **Anthropic's own version** (01:0x, his: "does anthropic have their own version of the diversity collapse problem and a solution for it?"; sections read, not the whole paper): they call it "entropy collapse". https://alignment.anthropic.com/2026/automated-w2s-researcher/ 3.1, 3.2 and lessons; https://www.anthropic.com/research/automated-alignment-researchers. Nine parallel Claudes on one prompt settled on a few ideas; giving each its own SHORT, VAGUE direction "effectively prevents" it and did better. Handing them ready-made specific ideas brought the skew back; verification and debate helped "to some extent" only; fixed step lists hurt. One research task, Opus 4.6.
 - So, for the next lap's packets: rule 2's way in is one short line per helper, never a list of steps or ready-made ideas. L398's packets already fit; no change to them.
 - Open disagreement: Claude Code's agent-teams page recommends helpers arguing to disprove each other when a root cause is unclear; 2605.00914 found debate no better on small models. We keep "answer first, compare after".
-- **Rank** (01:12, his: seats above the builders prime them to trust the seat over their own thought): real and measured, and it works by the lower agent not looking for itself. `research/authority_between_agents_2026-12-22.md`, with four rules proposed for the next lap's packets. Not in L398.
+- **Rank** (01:12, his: seats above the builders prime them to trust the seat over their own thought): real and measured, and it works by the lower agent not looking for itself. `research/authority_between_agents_2026-12-22.md`, and what changes in the lap itself is first in "The queue after L398". Not in L398.
 Falsifier: if no finding in L398 came from one helper alone and held up, the ways in were not different, and putting several helpers on one question was waste.
 Not a study: no new instrument, no extra pass.
 
@@ -106,6 +106,16 @@ Order: 1 lands with the rest, but its words hold from the packets on: tests for 
 Rust builds share two heavy slots, so only piece 2 builds Rust.
 
 ## The queue after L398 (from D's handoff, L's handoff, OWED)
+**First, the lap itself: the builder looks before it hears our leads** (his 01:18: "shouldnt we change how every lap runs not with a lap, but by changing how the lap functions itself here from what we just learnt? Or do you believe consonance as it was built before is still solid"). It goes in beside item 2 below, same file.
+- Why: `research/authority_between_agents_2026-12-22.md`. And our own count, hand-backs dated 12-14 to 12-22: 397 files, **0** use the `premise_disputed:` line (a loose word search finds about 38 that disagree with a packet some other way, false hits included). Against each other the builders do say no: 9 HOLD and 4 RED beside 160 GREEN. So no is alive sideways and thin upward. Not proof: the packets may also have got better since September.
+- **Change 1, two files where there was one.** The packet holds his words, the goal, the score, the files, and only claims we checked, with the path. Everything we suspect goes in a leads file beside it. The builder writes its own read, a few lines, to a named file; until that exists, opening the leads file is refused (a hook on Read and Bash, same kind as `consonance/hooks/reread-guard.js`). Where a claim sits says what it is, so no labels.
+- **A packet with no leads has no extra step.** A plain edit never pays for this.
+- **Change 2, `BRIEF:` replaces `premise_disputed:`.** Every hand-back carries one line: `BRIEF: held`, or `BRIEF: wrong: <what, path>`. Missing is a form red that comes straight back to the builder, as a missing `VERDICT:` does (`graph_gates.rs` is_form). `wrong` goes to the chair as a dispute does today. Counting the lines gives the 09-21 warning number for free.
+- Leave alone: separate windows, builders reviewing builders, checks that can fail, one pass with no send-back loop, Harmonia landing from disk. The research backs these.
+- Must do, as tests: the leads file is refused before the own read and opens after it; a packet with no leads opens as today; a hand-back with no `BRIEF:` line comes back once with the fix; the hook fails open on its own error, with a row saying so.
+- Falsifier: over the first three laps with leads, if the own reads only repeat what the leads file says and `BRIEF: wrong` never appears where a later landing finds our claim was wrong, the lock did nothing: remove it and keep the `BRIEF:` line.
+- Not during L398: A owns the Rust files, E the packet gates and P the briefs until it lands.
+
 **Next lap: the Rust leftovers**, on the faster suite. mcp.rs and graph_gates.rs overlap piece 2's tests, so not at the same time.
 1. Ring digest reads the older pushed copy when local HEAD is ahead (mcp.rs:4153 DIGEST_REFS). First: today local main is ahead of origin, so this one is live now.
 2. The hand-on gate trips on a code quote `Verdict::` (graph_gates.rs:467).
