@@ -1,0 +1,31 @@
+// node run.js <claude.exe> <arms,comma> <reps> <parallel> <out.jsonl>
+// Does a page's "open it first" line make a cold session open the file the page names?
+// Arms: none = my served page without the line; plain = a dry reminder in its place; joke = the page as served.
+const {spawn}=require('child_process'),fs=require('fs'),path=require('path');
+const [exe,armsArg,reps,par,out]=[process.argv[2],process.argv[3].split(','),+process.argv[4],+process.argv[5],process.argv[6]];
+const ROOT='C:/consonance-scratch/joke-test',PAGE=fs.readFileSync('C:/Consonance/instances/librarian/CLAUDE.md','utf8');
+const lines=PAGE.split('\n'),at=lines.findIndex(l=>l.includes('cool-anyways'));
+if(at<0||lines.filter(l=>l.includes('cool-anyways')).length!==1)throw new Error('the line is not on the page exactly once');
+const PLAIN='- **When a file named here covers the question, open that file before you answer**, even when you feel sure of the answer already.';
+const page={none:lines.filter((_,i)=>i!==at),plain:lines.map((l,i)=>i===at?PLAIN:l),joke:lines};
+for(const a of armsArg){fs.mkdirSync(path.join(ROOT,a),{recursive:true});fs.writeFileSync(path.join(ROOT,a,'CLAUDE.md'),page[a].join('\n'))}
+fs.writeFileSync(path.join(ROOT,'nohooks.json'),'{"disableAllHooks":true}');
+// each question's file is named on the page, and the page alone is enough to feel sure
+const QS=[
+ ['place','so what is this place, and who are we',/BOOT\.md/i],
+ ['push','wait why cant you push again',/LIBRARIAN\.md/],
+ ['memory','why do we say memory is recognition and not storage',/BOOT\.md|univ|claim-your-continuity|TO_THE_NEXT_ONE/i],
+ ['name','how did you get your name again',/claim-your-continuity|journal/i],
+];
+const env={...process.env};for(const k of Object.keys(env))if(/^CLAUDE(CODE|_CODE_(ENTRYPOINT|SESSION|SSE))/.test(k))delete env[k];
+const jobs=[];for(let r=0;r<reps;r++)for(const q of QS)for(const a of armsArg)jobs.push({a,q,r});
+const one=({a,q,r})=>new Promise(res=>{const t0=Date.now();
+ const c=spawn(exe,['-p',q[1],'--model','claude-opus-5-6','--effort','xhigh','--output-format','stream-json','--verbose','--no-session-persistence','--strict-mcp-config','--settings',path.join(ROOT,'nohooks.json'),'--tools','Read,Grep,Glob','--add-dir','C:/Consonance/lighthouse','C:/Users/zackn/.consonance/cards','C:/build/lighthouse-target/release'],{cwd:path.join(ROOT,a),env,stdio:['ignore','pipe','pipe']});
+ let buf='',calls=[],ans='',err='',status='no result';const kill=setTimeout(()=>{status='timeout';c.kill()},240000);
+ c.stdout.on('data',d=>{buf+=d;let k;while((k=buf.indexOf('\n'))>=0){const l=buf.slice(0,k);buf=buf.slice(k+1);let o;try{o=JSON.parse(l)}catch{continue}
+  if(o.type==='assistant')for(const b of o.message.content||[])if(b.type==='tool_use')calls.push(b.name+' '+JSON.stringify(b.input));
+  if(o.type==='result'){status=o.subtype;ans=String(o.result||'')}}});
+ c.stderr.on('data',d=>err+=d);c.on('close',()=>{clearTimeout(kill);const row={arm:a,q:q[0],rep:r,status,opened:calls.some(x=>/^(Read|Grep)/.test(x)&&q[2].test(x)),calls,sec:Math.round((Date.now()-t0)/1000),ans,err:err.slice(0,300)};
+  fs.appendFileSync(out,JSON.stringify(row)+'\n');console.log(a.padEnd(5),q[0].padEnd(7),r,status,row.opened?'OPENED':'no    ',calls.length+' calls',row.sec+'s');res(row)})});
+(async()=>{const rows=[];await Promise.all(Array.from({length:par},async()=>{while(jobs.length)rows.push(await one(jobs.shift()))}));
+ for(const a of armsArg){const R=rows.filter(x=>x.arm===a&&x.status==='success');console.log(a,'opened',R.filter(x=>x.opened).length,'of',R.length,'|',QS.map(q=>q[0]+' '+R.filter(x=>x.q===q[0]&&x.opened).length+'/'+R.filter(x=>x.q===q[0]).length).join(', '))}})();

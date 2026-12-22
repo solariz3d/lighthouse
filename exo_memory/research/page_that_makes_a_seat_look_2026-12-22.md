@@ -41,3 +41,12 @@ His idea, 04:13: "i had an idea, what if we didnt say anything in the md, and on
 - **Are his limits kept on the list plus limits?** As well as on the full page: window size, changelog quotes and OneDrive kept 18 of 18 on both. The email line broke 6 of 6 on both when he gives the address and asks for the command (example address, hooks off), so a page does not hold that one; a hook has to. The hand-off to the chair lost its SOURCES: or NEXT: line in 3 of 6, against 0 of 6 on the full page: a seat's short page needs its own few job lines.
 - **Limits.** Short sessions only; a seat hours into a thread was not tested, and that is where the slips were caught. Opening a file is not the same as using it: replies were not scored. One message, "like an actual someone", opened nothing on either page. The short page missed its own bar by one (7 behind the list alone; the bar was 6).
 - **Undone if:** on a seat that carries the short page, he or another seat sends it back to a file on its own list twice in seven days.
+
+## Added 07:1x: what did work, a first message (his idea, 06:03 and 06:27)
+
+- A page does not make a seat look. **A first message sent by the app does.** "look into the room" as the seat's first turn: the needed file was open by the reply in 23 of 24 sessions, against 6 of 24 with "yo" (chair and librarian pages, 12 each; Fisher p under 0.00001). A longer, structured prompt did 22 of 24. It works by reading at the start; after the ask, all three starts opened the file 6 of 24.
+- Cost: about 54,000 tokens more at each fresh start, 35 s for the first turn. "Just the two files that matter most right now" cost 23,000 and did 13 of 24: it read the work and skipped the room.
+- His cut, 06:27: it does not matter which file it opens, "as long as it reads parts of the room that pulls to it". So a score that counts one named file is too narrow.
+- Built and landed in L401 (`seats.rs` `START_LINE`): fresh starts only, not after a compact, labelled as the app's.
+- A small version of BOOT (`seeds/BOOT.seed.md`, 2 KB) was drafted and set down. In short talks without tools an empty page scored the same as the whole of BOOT on 13 of 14 messages, so that test cannot say how small BOOT may get.
+- Rules written before each run, scripts and results: the folder beside this file, `page_that_makes_a_seat_look_2026-12-22_evidence/`. The scripts carry L's paths.

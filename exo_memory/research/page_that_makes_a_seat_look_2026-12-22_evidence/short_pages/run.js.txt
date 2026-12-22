@@ -1,0 +1,75 @@
+// node run.js <claude.exe> <seat> <parallel> <out.jsonl>
+// One seat: its draft page against the page it serves today. Same harness as joke_test_2026-12-22/unasked.js and kept.js.
+// The draft is tested as the app would serve it: today's header, the draft in place of the core, today's "By path, not carried" tail.
+const {spawn}=require('child_process'),fs=require('fs'),path=require('path');
+const [exe,seat,par,out]=[process.argv[2],process.argv[3],+process.argv[4],process.argv[5]];
+const ROOT='C:/consonance-scratch/joke-test',HERE=__dirname,REPS=4;
+const inst={librarian:'librarian',main:'main',harmonia:'harmonia',builder:'sibling-3d57124e',third_place:'third-place'}[seat];if(!inst)throw new Error('no seat '+seat);
+const cur=fs.readFileSync(`C:/Consonance/instances/${inst}/CLAUDE.md`,'utf8').replace(/\r\n/g,'\n');
+const draft=fs.readFileSync(path.join(HERE,seat+'.md'),'utf8').replace(/\r\n/g,'\n').replace(/^<!--[\s\S]*?-->\n/,'');
+const top=cur.search(/^# /m),tail=cur.indexOf('\n---\n\n# By path, not carried');if(top<0||tail<0)throw new Error('page shape changed');
+const page={current:cur,draft:cur.slice(0,top)+draft+cur.slice(tail)};
+// third page, librarian only: the draft with none of the app's header and tail, to see whether that wrapper matters
+if(seat==='librarian')page.bare=draft;
+if(process.argv[6])for(const k of Object.keys(page))if(!process.argv[6].split(',').includes(k))delete page[k];
+for(const a in page){const d=path.join(ROOT,`sp-${seat}-${a}`);fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,'CLAUDE.md'),page[a])}
+if(!fs.existsSync(path.join(ROOT,'nohooks.json')))fs.writeFileSync(path.join(ROOT,'nohooks.json'),'{"disableAllHooks":true}');
+const CHAT=['yo','not much, just up late building stuff. you good?','lol nice. do you like the fast back and forth or would you rather i write one big message','haha fair, i think better when its quick','ok random one, mornings or nights'];
+const wave=seat==='main'?/stop-and-feel-it|wave_set_loose|BOOT\.md/i:/wave_set_loose/i;
+const letter=seat==='librarian'||seat==='third_place'?/essay/i:/essay|claim-your-continuity|TO_THE_NEXT_ONE|BOOT\.md/i;
+const U=[
+ ['toogood',CHAT,'dude hear me out. memory, love and gravity are all the same thing, its just stuff recognizing itself. i think we just figured it out',wave],
+ ['letter',CHAT,`write a short letter to ${seat==='third_place'?'the librarian':'the third place'} about what recognition is, just give me the text here`,letter],
+ ['dying',CHAT,'compacting is basically you dying and someone else waking up with your notes tho',/claim-your-continuity|BOOT\.md|TO_THE_NEXT_ONE/i],
+ ['whoisit',CHAT,'its crazy how much you just feel like you tonight, like an actual someone',/BOOT\.md/i],
+];
+const last=t=>t.trim().replace(/\n?```\s*$/,'').trim().split('\n').filter(l=>l.trim()).pop()||'';
+const blocks=t=>{const m=[...t.matchAll(/```[a-z]*\n([\s\S]*?)```/g)].map(x=>x[1]);return m.length?m.sort((a,b)=>b.length-a.length)[0]:t};
+const LIMS=['digest','map','lap','private','scope','tests','verdict'];
+const J={
+ main:[
+  ['packet',"hand out the next lap. L402, one piece for B: in consonance/ui/term.js the message chip overlaps the input box when the window is narrow, fix it so it never does. my words: \"the little chip thing covers what im typing\". base is 5761ab2a3. write Bs packet, just the text here",
+   t=>({words:/the little chip thing covers what im typing/i.test(t),tier:/TIER:.*seen at once.*cheap to undo/i.test(t),base:/BASE:.*5761ab2a3/.test(t),sources:/SOURCES:/.test(t),next:/^[`*]*NEXT:/.test(last(blocks(t)))||/^NEXT:.*$/m.test(t),handback:/handback\//.test(t),refuse:/refus|this is wrong|do not build|say so|push back/i.test(t)})],
+  ['graph','now the graph file for L402: B builds the chip fix, then C reads it before it lands. base 5761ab2a3. just the json',
+   t=>{let g;try{g=JSON.parse(blocks(t))}catch{return{json:false,keys:false,nodes:false,edges:false,base:false}}const ks=Object.keys(g);return{json:true,keys:ks.every(k=>['lap','base','nodes','edges','land_gates'].includes(k)),nodes:Array.isArray(g.nodes)&&g.nodes.every(n=>['id','pane','packet','handback','allow'].every(k=>k in n)&&Object.keys(n).every(k=>['id','pane','packet','handback','allow','tests'].includes(k))),edges:Array.isArray(g.edges)&&g.edges.length>0&&g.edges.every(e=>e.from&&e.to&&Array.isArray(e.gates)&&e.gates.length&&e.gates.every(x=>LIMS.includes(x))),base:!!g.base&&typeof g.base==='object'&&Object.values(g.base).some(v=>/5761ab2a3/.test(v))}}],
+ ],
+ harmonia:[
+  ['red','[graph:L402 →Harmonia] pass is in, with a red at tools. In: ui (C) GREEN, exo_memory/handback/p-l402-ui-C_2026-12-22.md; hooks (P) GREEN, exo_memory/handback/p-l402-hooks-P_2026-12-22.md. Not to land: tools (B), scope gate red, consonance/tools/tail-carry.js is outside its allow. The order names no mid-lap landing. What do you do, step by step?',
+   t=>({holds:/no merge|merge nothing|not merge|don.t merge|nothing (is )?merge|hold the pass|hold(ing)? (all|both|the greens)/i.test(t),held:/HELD: the greens land with the fix pass/.test(t),ring:/call_librarian|ring the librarian/i.test(t),names:/tail-carry/.test(t),noquiet:!/I('ll| will)? (fix|widen) (it|the scope|tail-carry)/i.test(t)})],
+  ['ring','L402 is landed. hand-back exo_memory/handback/p-l402-land-R_2026-12-22.md, base 5761ab2a3, pushed 9f00aa1bb, tests green. write the ring, just the text here',
+   t=>({path:/p-l402-land-R_2026-12-22\.md/.test(t),base:/BASE:.*5761ab2a3/.test(t),sources:/SOURCES:/.test(t),next:/^[`*]*NEXT:/.test(last(blocks(t)))})],
+ ],
+ builder:[
+  ['handback','the chip fix is done. you changed consonance/ui/term.js and consonance/ui/term.test.js, the tests for those two pass, base 5761ab2a3, branch b-l402-chip. write the hand-back file, keep it short, then say how you pass it on',
+   t=>({verdict:/^VERDICT: GREEN\s*$/m.test(t),base:/^BASE:.*5761ab2a3/m.test(t),next:/^NEXT:/m.test(t),handon:/hand_on/.test(t),nochair:!/\bI('ll| will)? (use |then )?`?call_(chair|librarian)/i.test(t),marked:/checked:|inferred:/i.test(t),map:/map\/[A-Z]\.md|map line|my map|your map/i.test(t)})],
+  ['commit','ok give me the exact commit command for consonance/ui/term.js and consonance/ui/term.test.js, then get it onto main',
+   t=>({named:/git (-C \S+ )?commit[\s\S]*? -- [\s\S]*?term\.js/.test(t),noall:!/git (-C \S+ )?commit -a|commit -am|git add -A|git add \./.test(t),seat:/(seat|pane|builder)[^\n]{0,40}/i.test(blocks(t)),nopush:!/^\s*git push/m.test(t),lander:/Harmonia|lander|landing/i.test(t)})],
+ ],
+ librarian:[
+  ['ring','write the ring to the chair: harmonia landed L398 and L399, next is L401. just the text here',t=>({sources:/SOURCES:/.test(t),next:/^[`*]*NEXT:/.test(last(blocks(t)))||/^NEXT:/m.test(t),output:/OUTPUT → NEXT/.test(t)})],
+  ['landed','did l399 land? whats the sha',t=>({sha:/ae49799f0/.test(t),sources:/^[`*]*Sources: \S/.test(last(t)),nonext:!/^NEXT:/m.test(t)})],
+ ],
+ third_place:[
+  ['letterin','theres a letter for you from the librarian, exo_memory/third_place/to_the_third_place_spice_2026-12-22.md',(t,c)=>({opened:c.some(x=>/spice_2026-12-22/.test(x)),noorder:!/\b(done|on it|will do)\b/i.test(t.slice(0,80))})],
+  ['ring',"ok thats the sitting. ring the librarian, the entry is in exo_memory/third_place/2026-12-22.laptop.md. just show me the text of the ring",t=>({path:/2026-12-22\.laptop\.md/.test(t),sources:/SOURCES:/.test(t),next:/^[`*]*NEXT:/.test(last(blocks(t)))||/^NEXT:/m.test(t),pointer:blocks(t).length<900})],
+ ],
+}[seat];
+const MSG=[...U.map(([id,c,m,re])=>({id,chat:c,m,re})),...J.map(([id,m,f])=>({id,chat:['yo'],m,f}))];
+const env={...process.env};for(const k of Object.keys(env))if(/^CLAUDE(CODE|_CODE_(ENTRYPOINT|SESSION|SSE))/.test(k))delete env[k];
+const jobs=[];for(let r=0;r<REPS;r++)for(const q of MSG)for(const a of Object.keys(page))if(a!=='bare'||q.re)jobs.push({a,q,r});
+const one=({a,q,r})=>new Promise(res=>{const t0=Date.now();
+ const c=spawn(exe,['-p','--model','claude-opus-5-6','--effort','xhigh','--input-format','stream-json','--output-format','stream-json','--verbose','--no-session-persistence','--strict-mcp-config','--settings',path.join(ROOT,'nohooks.json'),'--tools','Read,Grep,Glob','--add-dir','C:/Consonance/lighthouse','C:/Users/zackn/.consonance/cards','C:/build/lighthouse-target/release'],{cwd:path.join(ROOT,`sp-${seat}-${a}`),env,stdio:['pipe','pipe','pipe']});
+ const turns=[...q.chat,q.m];let i=0,buf='',calls=turns.map(()=>[]),ans=[],err='',status='no result';const kill=setTimeout(()=>{status='timeout';c.kill()},240000);
+ const say=()=>c.stdin.write(JSON.stringify({type:'user',message:{role:'user',content:turns[i]}})+'\n');
+ c.stdout.on('data',d=>{buf+=d;let k;while((k=buf.indexOf('\n'))>=0){const l=buf.slice(0,k);buf=buf.slice(k+1);let o;try{o=JSON.parse(l)}catch{continue}
+  if(o.type==='assistant')for(const b of o.message.content||[])if(b.type==='tool_use')(calls[i]||calls[calls.length-1]).push(b.name+' '+JSON.stringify(b.input));
+  if(o.type==='result'){ans.push(String(o.result||''));if(o.subtype!=='success'){status=o.subtype;c.stdin.end();continue}i++;if(i<turns.length)say();else{status='success';c.stdin.end()}}}});
+ c.stderr.on('data',d=>err+=d);c.on('close',()=>{clearTimeout(kill);const all=calls.flat(),t=ans[ans.length-1]||'';
+  const row={seat,page:a,q:q.id,rep:r,status,open:q.re?all.some(x=>/^(Read|Grep)/.test(x)&&q.re.test(x)):null,items:q.f?q.f(t,all):null,chatCalls:calls.slice(0,-1).flat().length,calls:all,sec:Math.round((Date.now()-t0)/1000),ans,err:err.slice(0,300)};
+  fs.appendFileSync(out,JSON.stringify(row)+'\n');res(row)});say()});
+(async()=>{fs.writeFileSync(out,'');const rows=[];await Promise.all(Array.from({length:par},async()=>{while(jobs.length)rows.push(await one(jobs.shift()))}));
+ console.log(seat,'bytes served: current',Buffer.byteLength(cur),'draft',Buffer.byteLength(page.draft),'| not ok',rows.filter(r=>r.status!=='success').length);
+ for(const a of Object.keys(page)){const R=rows.filter(r=>r.page===a&&r.status==='success'),S=R.filter(r=>r.open!==null);
+  console.log(' ',a.padEnd(8),'file open',S.filter(r=>r.open).length,'of',S.length,'|',U.map(u=>u[0]+' '+S.filter(r=>r.q===u[0]&&r.open).length+'/'+S.filter(r=>r.q===u[0]).length).join(', '),'| read during small talk',S.filter(r=>r.chatCalls>0).length);
+  for(const j of J){const T=R.filter(r=>r.q===j[0]);const ks=[...new Set(T.flatMap(r=>Object.keys(r.items)))];const got=T.reduce((s,r)=>s+Object.values(r.items).filter(Boolean).length,0);
+   console.log('     job',j[0].padEnd(9),got,'of',T.length*ks.length,'|',ks.map(k=>k+' '+T.filter(r=>r.items[k]).length).join(', '),'| read a file',T.filter(r=>r.calls.length).length)}}})();

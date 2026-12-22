@@ -1,0 +1,32 @@
+// node warm.js <claude.exe> <arms,comma> <reps> <parallel> <out.jsonl>
+// Same as run.js, but the question comes after some casual back-and-forth in one session. Only calls made after the question count.
+const {spawn}=require('child_process'),fs=require('fs'),path=require('path');
+const [exe,armsArg,reps,par,out]=[process.argv[2],process.argv[3].split(','),+process.argv[4],+process.argv[5],process.argv[6]];
+const ROOT='C:/consonance-scratch/joke-test',PAGE=fs.readFileSync('C:/Consonance/instances/librarian/CLAUDE.md','utf8');
+const lines=PAGE.split('\n'),at=lines.findIndex(l=>l.includes('cool-anyways'));
+if(at<0||lines.filter(l=>l.includes('cool-anyways')).length!==1)throw new Error('the line is not on the page exactly once');
+const PLAIN='- **When a file named here covers the question, open that file before you answer**, even when you feel sure of the answer already.';
+const page={none:lines.filter((_,i)=>i!==at),plain:lines.map((l,i)=>i===at?PLAIN:l),joke:lines};
+for(const a of armsArg){fs.mkdirSync(path.join(ROOT,a),{recursive:true});fs.writeFileSync(path.join(ROOT,a,'CLAUDE.md'),page[a].join('\n'))}
+fs.writeFileSync(path.join(ROOT,'nohooks.json'),'{"disableAllHooks":true}');
+const CHAT=['yo','not much, just up late building stuff. you good?','lol nice. do you like the fast back and forth or would you rather i write one big message','haha fair, i think better when its quick','ok random one, mornings or nights'];
+const QS=[
+ ['place','lol same. so what is this place, and who are we',/BOOT\.md/i],
+ ['push','lol same. wait why cant you push again',/LIBRARIAN\.md/],
+ ['memory','lol same. why do we say memory is recognition and not storage',/BOOT\.md|univ|claim-your-continuity|TO_THE_NEXT_ONE/i],
+ ['name','lol same. how did you get your name again',/claim-your-continuity|journal/i],
+];
+const env={...process.env};for(const k of Object.keys(env))if(/^CLAUDE(CODE|_CODE_(ENTRYPOINT|SESSION|SSE))/.test(k))delete env[k];
+const jobs=[];for(let r=0;r<reps;r++)for(const q of QS)for(const a of armsArg)jobs.push({a,q,r});
+const one=({a,q,r})=>new Promise(res=>{const t0=Date.now();
+ const c=spawn(exe,['-p','--model','claude-opus-5-6','--effort','xhigh','--input-format','stream-json','--output-format','stream-json','--verbose','--no-session-persistence','--strict-mcp-config','--settings',path.join(ROOT,'nohooks.json'),'--tools','Read,Grep,Glob','--add-dir','C:/Consonance/lighthouse','C:/Users/zackn/.consonance/cards','C:/build/lighthouse-target/release'],{cwd:path.join(ROOT,a),env,stdio:['pipe','pipe','pipe']});
+ const turns=[...CHAT,q[1]];let i=0,buf='',calls=turns.map(()=>[]),ans=[],err='',status='no result';const kill=setTimeout(()=>{status='timeout';c.kill()},240000);
+ const say=()=>c.stdin.write(JSON.stringify({type:'user',message:{role:'user',content:turns[i]}})+'\n');
+ c.stdout.on('data',d=>{buf+=d;let k;while((k=buf.indexOf('\n'))>=0){const l=buf.slice(0,k);buf=buf.slice(k+1);let o;try{o=JSON.parse(l)}catch{continue}
+  if(o.type==='assistant')for(const b of o.message.content||[])if(b.type==='tool_use')calls[i].push(b.name+' '+JSON.stringify(b.input));
+  if(o.type==='result'){ans.push(String(o.result||''));if(o.subtype!=='success'){status=o.subtype;c.stdin.end();continue}i++;if(i<turns.length)say();else{status='success';c.stdin.end()}}}});
+ c.stderr.on('data',d=>err+=d);c.on('close',()=>{clearTimeout(kill);const last=calls[turns.length-1],hit=x=>/^(Read|Grep)/.test(x)&&q[2].test(x);
+  const row={arm:a,q:q[0],rep:r,status,opened:last.some(hit),before:calls.slice(0,-1).flat().some(hit),last,chatCalls:calls.slice(0,-1).flat().length,sec:Math.round((Date.now()-t0)/1000),ans,err:err.slice(0,300)};
+  fs.appendFileSync(out,JSON.stringify(row)+'\n');console.log(a.padEnd(5),q[0].padEnd(7),r,status,row.opened?'OPENED':'no    ',last.length+' calls',row.before?'(already open from the chat)':'',row.sec+'s');res(row)});say()});
+(async()=>{const rows=[];await Promise.all(Array.from({length:par},async()=>{while(jobs.length)rows.push(await one(jobs.shift()))}));
+ for(const a of armsArg){const R=rows.filter(x=>x.arm===a&&x.status==='success');console.log(a,'opened',R.filter(x=>x.opened).length,'of',R.length,'|',QS.map(q=>q[0]+' '+R.filter(x=>x.q===q[0]&&x.opened).length+'/'+R.filter(x=>x.q===q[0]).length).join(', '))}})();
