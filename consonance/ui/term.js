@@ -675,10 +675,10 @@ function setWakeMain(state) {
   if (btn && s) { btn.disabled = s.disabled; btn.textContent = s.text; }
 }
 
-// A seat closed with its ✕ goes back the way ↻ starts one (pty_reopen on the same pane), not through its spawn command. The app's
-// reader of the seat's transcript outlives the pane while the transcript is on disk; the spawn command starts another, and every
-// turn of that seat would then be posted and counted twice. The other way round for a seat that went fresh and has said nothing
-// since (`unread`): its transcript is gone, so its reader ends once it is closed, and only the spawn command starts one.
+// A seat closed with its ✕ goes back the way ↻ starts one, pty_reopen on the same pane: the app goes on reading the seat's transcript
+// while the file is on disk, so its reader is still there. A seat that went fresh and has said nothing since (`unread`) has no
+// transcript yet, and its reader may have ended with the old one: it goes back through its spawn command, which sees to a reader.
+// How many readers a pane ends up with is decided in the app (start_tailer); this only takes the door that leaves it least to decide.
 const closedSeats = new Map();   // role -> { pane, cwd }
 async function reopenClosedSeat(role) {
   const seat = closedSeats.get(role);
