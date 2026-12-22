@@ -29,6 +29,7 @@ Hard part of piece 1: 29 places in main.rs read main.rs as text, and so do JS te
 **Also open from L398:** E's packet gate (`e-l398-refusals`) was left out for one line. The librarian fixed it and brought the branch up to main (ad629e6fb; 152 of 152 green in the three test files that read it), so it merges clean. **The chair rules first:** E's open question 1, "check it" with a "no" would pass silently for geometry, stored data, deletes and concurrency, which today's gate refuses. Then it lands in piece 6.
 
 ## Lap 2: nothing gets lost (on the new files, side by side)
+**Add to the waiting-messages piece:** the seats' letters held for the Third Place's visit hour live in memory too (main.rs `b.held`, KeepWarmVisits), so a restart drops them. Seen 12-22: six were waiting at the restart, saved by hand.
 | Piece | Files | Done when |
 |---|---|---|
 | 1. Waiting messages | delivery.rs, graph.rs | the list is on disk; a message leaves it only after it arrived; close, crash or a seat restart, then reopen: each arrives, a possible repeat says so. A `/` he is typing counts as text. A chair ring to the librarian waits for the turn to end. A message a seat never read is noticed and said. |
