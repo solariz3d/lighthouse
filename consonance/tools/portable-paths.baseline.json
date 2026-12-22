@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 523,
+    "BENIGN-TEST": 524,
     "BENIGN-FIXTURE": 14,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -2212,6 +2212,13 @@
       "verdict": "BENIGN-TEST",
       "text": "let ctx = GateCtx { graph: &g, edge: &g.edges[0], node: &g.nodes[0], handback: \"C:/w/exo_memory/handback/h1.md\" };",
       "key": "consonance/src-tauri/src/graph.rs\u0000let ctx = GateCtx { graph: &g, edge: &g.edges[0], node: &g.nodes[0], handback: \"C:/w/exo_memory/handback/h1.md\" };\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let g = parse_graph(&G.replace(\"C:/r\", &co).replace(\"\\\"abc\\\"\", &format!(\"\\\"{sha}\\\"\"))).unwrap();",
+      "key": "consonance/src-tauri/src/graph.rs\u0000let g = parse_graph(&G.replace(\"C:/r\", &co).replace(\"\\\"abc\\\"\", &format!(\"\\\"{sha}\\\"\"))).unwrap();\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/graph.rs",
