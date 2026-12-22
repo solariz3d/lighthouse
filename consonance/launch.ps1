@@ -78,7 +78,7 @@ function Notify($message, $title, $seconds, $colour) {
 # NOT COVERED, named: one path starts the app without this script - consonance\restore-main.ps1:155. (The USB mode's
 # three, its arrive and take scripts and its applier, went with that mode.) The one place every path passes through is the app's setup hook beside sync_at_launch()
 # (main.rs:16403); that is the fuse's proper home once it can be built and cargo-tested there
-# (handback/p-l101-fuse-B_2026-09-23.md §2). (Pointers re-read 2026-11-13, Lap W F3; they had drifted from :132, :12549
+# (handback/p-l101-fuse-B_2026-09-23.md section 2). (Pointers re-read 2026-11-13, Lap W F3; they had drifted from :132, :12549
 # and :13253.)
 function Test-ConsonanceRunning { [bool](Get-Process -Name 'consonance' -ErrorAction SilentlyContinue) }
 function Get-ClaudeProcessCount { @(Get-Process -Name 'claude' -ErrorAction SilentlyContinue).Count }
@@ -120,7 +120,7 @@ function Get-ClaudeVersion([string]$claude) {
 # consonance/state-manifest.json has no row for makes `close.js --check` REFUSE (REFUSED_UNPLACED, L066 - jev-ask.js:28
 # says the same of its own store), so a receipt there would have turned the keeper's next close into a refusal. The
 # version is machine-local anyway: each machine has its own claude.exe. The jev-shadow store lives beside it for the
-# same reason. (This was first written to the data dir and moved before landing; handback §5.)
+# same reason. (This was first written to the data dir and moved before landing; handback section 5.)
 function Get-FuseReceiptDir {
   $dir = Join-Path $env:LOCALAPPDATA 'consonance'
   try { if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null } } catch { }
@@ -424,19 +424,54 @@ function Resolve-ConsonanceHolder {
   }
 }
 
-# The rebuild branch's dialog (further down) told a windowless process's keeper "The window you have is running the
-# OLD build" - a window that does not exist. It asks here instead, so the two checks cannot disagree about what is
-# running, and a ghost the pull already announced is not announced twice in one click. $null means "say nothing".
-function Get-RunningNotice {
+# WHAT A CLICK SAYS WHEN CONSONANCE ALREADY RUNS. $null means "say nothing": the window came forward and it runs the current build, or
+# the pull already named this windowless process in the same click. $old: a file the exe is built from is newer than it (Test-BuildOld).
+function Get-RunningNotice([bool]$old) {
   $procs = Get-ConsonanceProcesses
+  $pids = (@($procs | ForEach-Object { $_.Id }) -join ', ')
   if ((Test-GhostOnly $procs)) {
     if ($script:ghostNotified) { return $null }
-    $pids = (@($procs | ForEach-Object { $_.Id }) -join ', ')
+    $why = if ($old) { "Your code changed, but a Consonance with NO WINDOW (pid $pids) is running and holds the exe, so the new build cannot be written." }
+      else { "A Consonance with NO WINDOW (pid $pids) is running, so a second copy was not started." }
     return @{ Title = 'a Consonance with no window is running';
-      Text = "Your code changed, but a Consonance with NO WINDOW (pid $pids) is running and holds the exe, so the new build cannot be written.`n`nThere is no window to close. End consonance.exe in Task Manager, then click the shortcut once." }
+      Text = "$why`n`nThere is no window to close. End consonance.exe in Task Manager, then click the shortcut once." }
   }
+  if ($procs -and -not @($procs | Where-Object { $_.HasWindow }).Count) {
+    return @{ Title = 'Consonance is still starting';
+      Text = "Consonance (pid $pids) was started a moment ago and has no window yet, so a second copy was not started.`n`nIf no window appears within half a minute, click the shortcut once more." }
+  }
+  if (-not $old) { return $null }
   return @{ Title = 'already running - still on the old build';
     Text = "Your code changed, but Consonance is already open, and Windows locks a running exe so the new build cannot be written while it is up.`n`nThe window you have is running the OLD build. Close it completely, then click the shortcut once to get the latest.`n`nNOT opening a second copy: two instances means two MCP servers, which is what broke the chair verbs on 2026-07-28." }
+}
+
+# A Consonance without a window is starting or closing, and either ends in seconds: wait for it, GhostWaitSeconds at most (not at all
+# when the pull already did). $true when one is still there; $false when none is, so the click can open the app.
+function Test-StillRunning {
+  $deadline = (Get-Date).AddSeconds($script:GhostWaitSeconds)
+  while ($true) {
+    $procs = Get-ConsonanceProcesses
+    if (-not $procs -or @($procs).Count -eq 0) { return $false }
+    if ($script:ghostNotified -or @($procs | Where-Object { $_.HasWindow }).Count -or (Get-Date) -ge $deadline) { return $true }
+    Start-Sleep -Milliseconds 500
+  }
+}
+
+# Bring the open window to the front; a minimised one is restored first, because AppActivate leaves it on the taskbar.
+function Show-RunningWindow {
+  try {
+    $id = @(Get-ConsonanceProcesses | Where-Object { $_.HasWindow } | ForEach-Object { $_.Id })[0]
+    if (-not $id) { return }
+    try {
+      Add-Type -Namespace Consonance -Name Win -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
+[DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr h, int how);
+'@ -ErrorAction Stop
+      $h = (Get-Process -Id $id -ErrorAction Stop).MainWindowHandle
+      if ([Consonance.Win]::IsIconic($h)) { [Consonance.Win]::ShowWindowAsync($h, 9) | Out-Null }   # 9 = SW_RESTORE
+    } catch { }
+    (New-Object -ComObject WScript.Shell).AppActivate($id) | Out-Null
+  } catch { }
 }
 
 # --- PARK, DON'T REFUSE (L073, pane A, 2026-09-22) -------------------------------------------
@@ -474,14 +509,60 @@ function Get-ParkMachine {
   return $env:COMPUTERNAME
 }
 
-# One JSON line per park, UTF-8 without a BOM (a BOM would make the first line unreadable to JSON.parse).
+# One JSON line per park, UTF-8 without a BOM (a BOM would make the first line unreadable to JSON.parse). A last line that a power cut
+# left half-written is closed first, or the new record would be glued to it and lost.
 function Save-ParkRecord($git, $repo, $record) {
   try {
     $dir = & $git -C $repo rev-parse --absolute-git-dir 2>$null
     if ($LASTEXITCODE -ne 0 -or -not $dir) { return }
+    $file = Join-Path "$dir".Trim() 'consonance-parked.jsonl'
     $line = (ConvertTo-Json -InputObject $record -Compress -Depth 4) + "`n"
-    [System.IO.File]::AppendAllText((Join-Path "$dir".Trim() 'consonance-parked.jsonl'), $line, (New-Object System.Text.UTF8Encoding $false))
+    try { $was = [System.IO.File]::ReadAllText($file); if ($was -and -not $was.EndsWith("`n")) { $line = "`n" + $line } } catch { }
+    [System.IO.File]::AppendAllText($file, $line, (New-Object System.Text.UTF8Encoding $false))
   } catch { }
+}
+
+# A PARK NO LAUNCH REPORTED. The record is written last, so a launch cut off after its stash, or a `stash push` that made a stash and
+# still ended with an error, leaves work in `git stash` that nothing names. This says every such park in one dialog and then records
+# it, so it is said once. It only reads the stash: never applies, drops or changes one. The cut may also have come after the work was
+# put back and before the drop, so the words do not claim it is missing.
+# A stash belongs to every worktree of the repo while a record sits in the git dir of the one that parked, so all of them are read.
+function Show-UnreportedParks($git, $repo) {
+  try {
+    $list = Get-GitLines $git $repo @('stash', 'list', '--format=%H %gs')
+    $parks = @($list | ForEach-Object {
+      if ($_ -cmatch '^([0-9a-f]{40,64}) On (?:\(no branch\)|[^: ]+): (park (\S.*) (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) behind=(\d+))$') {
+        [pscustomobject]@{ stash = $Matches[1]; message = $Matches[2]; machine = $Matches[3]; at = $Matches[4]; behind = [int]$Matches[5]; paths = [string[]]@() }
+      }
+    })
+    if (-not $parks.Count) { return }
+
+    $common = "$(& $git -C $repo rev-parse --git-common-dir 2>$null)".Trim()
+    if (-not $common) { return }
+    if (-not [System.IO.Path]::IsPathRooted($common)) { $common = Join-Path $repo $common }
+    $known = @{}
+    foreach ($dir in @($common) + @(Get-ChildItem -LiteralPath (Join-Path $common 'worktrees') -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })) {
+      $lines = @()
+      try { $lines = [System.IO.File]::ReadAllLines((Join-Path $dir 'consonance-parked.jsonl')) } catch { }
+      foreach ($line in $lines) {
+        try { $was = ConvertFrom-Json $line -ErrorAction Stop; if ($was.stash) { $known["$($was.stash)"] = $true } } catch { }   # a line that cannot be read records nothing
+      }
+    }
+    $parks = @($parks | Where-Object { -not $known.ContainsKey($_.stash) })
+    if (-not $parks.Count) { return }
+
+    $say = foreach ($p in $parks) {
+      $paths = Get-GitLines $git $repo @('diff', '--name-only', "$($p.stash)^1", $p.stash)
+      if ($paths) { $p.paths = [string[]]$paths }
+      $files = if (-not $p.paths.Count) { '(git could not list them)' } else { (@($p.paths | Select-Object -First 15) -join ', ') + $(if ($p.paths.Count -gt 15) { " and $($p.paths.Count - 15) more" }) }
+      "  stash $($p.stash)`n  $($p.message)`n  Files: $files`n  To bring them back: git stash apply --index $($p.stash)"
+    }
+    Notify "A launch parked local changes in git stash and did not get to say so (it was cut off, or git ended with an error).`n`nThe work may already be back in your files, so check them first. The stash is kept as it is.`n`n$($say -join "`n`n")" 'parked local changes, not reported before' 30 'Yellow'
+    foreach ($p in $parks) {
+      Save-ParkRecord $git $repo ([ordered]@{ at = $p.at; machine = $p.machine; behind = $p.behind; stash = $p.stash; message = $p.message;
+        paths = $p.paths; overlap = [string[]]@(); outcome = 'found-unreported' })
+    }
+  } catch { }   # a warning must never be able to break a launch
 }
 
 # --- THE PULL'S RECEIPT, AND A WAIT THAT LETS A LARGE CATCH-UP FINISH (W5, Lap W, pane B, 2026-11-13) ------------
@@ -606,6 +687,7 @@ function Update-FromOrigin {
     last_progress = $null; why = $null
   }
   $git = $null
+  $readable = $false   # a checkout git can read, with no Consonance running
   try {
     try { $rc.machine = Get-ParkMachine } catch { $rc.machine = $env:COMPUTERNAME }
     $holder = Resolve-ConsonanceHolder
@@ -641,6 +723,7 @@ function Update-FromOrigin {
       Notify "Could not check for a newer version: this folder is not a git checkout.`n  $repo`n`nOpening what is on this disk." 'not updated' 8 'Yellow'
       return
     }
+    $readable = $true
     $rc.head_before = "$(& $git -C $repo rev-parse HEAD 2>$null)".Trim()
     if ("$branch".Trim() -ne 'main') {
       $rc.outcome = 'skipped-branch'; $rc.why = "on '$("$branch".Trim())', not main"
@@ -719,7 +802,7 @@ function Update-FromOrigin {
       return
     }
     if ($dirty) {
-      # PARK, DON'T REFUSE (L073) — see the block above Get-GitLines. Every early exit below leaves the checkout exactly
+      # PARK, DON'T REFUSE (L073) - see the block above Get-GitLines. Every early exit below leaves the checkout exactly
       # as it was and says the original sentence, so a park that cannot be done safely is the old refusal, never a half.
       $refuse = "origin/main has $behind new commit(s), but files in this checkout have local changes, so NOT pulling - local work is never merged over.`n`nOpening what is on this disk, which is OLDER than origin."
 
@@ -759,10 +842,10 @@ function Update-FromOrigin {
         $reason = (@($why) | ForEach-Object { "$_".Trim() } | Where-Object { $_ } | Select-Object -First 1)
         & $git -C $repo stash apply --index --quiet $sha 2>$null | Out-Null
         if ($LASTEXITCODE -eq 0) { & $dropPark; $record.outcome = 'restored-not-pulled' } else { $record.outcome = 'parked-not-pulled' }
-        Save-ParkRecord $git $repo $record
         $rc.outcome = 'ff-refused'; $rc.why = "$reason"; if ($record.outcome -eq 'parked-not-pulled') { $rc.why += " (local changes parked in stash $sha)" }
         $kept = if ($record.outcome -eq 'parked-not-pulled') { "`n`nYour local changes are PARKED in stash $sha ($message): git stash apply --index $sha" } else { '' }
         Notify "origin/main has $behind new commit(s), but git refused to fast-forward to it, so nothing was merged or overwritten.`n`ngit said: $reason$kept`n`nOpening what is on this disk." 'not updated' 12 'Yellow'
+        Save-ParkRecord $git $repo $record
         return
       }
 
@@ -785,10 +868,10 @@ function Update-FromOrigin {
       } else {
         $record.outcome = 'parked'
       }
-      Save-ParkRecord $git $repo $record
       $rc.outcome = 'parked'; $rc.why = "local changes parked in stash $sha ($($record.outcome))"
       $overlapText = if ($record.overlap.Count) { "These parked files were also changed by what arrived: " + ($record.overlap -join ', ') } else { "Putting them back failed, so the tree is exactly the pulled commit." }
       Notify "Fast-forwarded $behind commit(s) from origin/main. Your local changes were PARKED, not merged, and are still parked:`n  stash $sha`n  $message`n`n$overlapText`n`nParked files: $($paths -join ', ')`nTo bring them back after checking: git stash apply --index $sha" 'updated - local changes parked' 20 'Yellow'
+      Save-ParkRecord $git $repo $record   # after the dialog: a launch cut off before it leaves the park for the next one to say
       return
     }
 
@@ -809,6 +892,7 @@ function Update-FromOrigin {
     if (-not $rc.outcome) { $rc.outcome = 'error'; $rc.why = 'a return named no outcome' }
     if ($git) { try { $h = "$(& $git -C $repo rev-parse HEAD 2>$null)".Trim(); if ($h) { $rc.head_after = $h } } catch { } }
     Save-PullReceipt $ReceiptDir $rc
+    if ($readable) { Show-UnreportedParks $git $repo }   # after this launch's own park has its record
   }
 }
 # One id per launch, in this process's environment so the app started below inherits it; the receipt carries the same id.
@@ -830,107 +914,6 @@ try {
   $hcTool = Join-Path $root 'tools\handoff-check.js'
   if ($hcNode -and (Test-Path $hcTool)) { Start-Process -FilePath $hcNode -ArgumentList @("`"$hcTool`"") -WindowStyle Hidden | Out-Null }
 } catch { }
-
-# --- Is the built exe already newer than every source file? -----------------------------------
-$sources = @(
-  (Join-Path $root 'src-tauri\src'),
-  (Join-Path $root 'ui'),
-  # brief/ ADDED 2026-09-01, and its absence was a silent one-way valve.
-  # The briefs are bundle RESOURCES: tauri.conf.json:35 copies them next to the exe at build
-  # time, and room_brief() (main.rs:2818) serves tier 2 -- "beside BOOT.md" -- from that copy,
-  # because BOOT.md IS beside the exe. So the repo file is NOT what a pane reads; the build
-  # directory's copy is, and only a build refreshes it.
-  # brief/ was not on this list, so a brief-only edit changed nothing a seat could see AND
-  # could not trigger the rebuild that is the only thing which ships it. A one-way valve:
-  # edit, relaunch, observe no change, with every instrument green.
-  # Found the hard way at 07:36 -- the librarian was told in LIBRARIAN.md to open its own map,
-  # the shell regenerated, and the instruction was absent because the bundled copy was still
-  # the 04:17 version. The chair had twice told the keeper "brief changes need no rebuild".
-  (Join-Path $root 'src-tauri\brief'),
-  (Join-Path $root 'src-tauri\Cargo.toml'),
-  (Join-Path $root 'src-tauri\Cargo.lock'),
-  (Join-Path $root 'src-tauri\tauri.conf.json')
-)
-$newestSrc = [datetime]::MinValue
-foreach ($s in $sources) {
-  Get-ChildItem -Path $s -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object {
-    if ($_.LastWriteTime -gt $newestSrc) { $newestSrc = $_.LastWriteTime }
-  }
-}
-$exeExists = Test-Path $exe
-$exeTime   = if ($exeExists) { (Get-Item $exe).LastWriteTime } else { [datetime]::MinValue }
-
-if ($exeExists -and $exeTime -ge $newestSrc) {
-  # Up to date - open immediately, no compile, no build screen.
-  Invoke-FuseOnce   # L101: before any seat starts; bounded, never blocks the launch past its timeout
-  $app = $null
-  $refused = $null
-  try {
-    $app = Start-Process $exe -PassThru -ErrorAction Stop
-  } catch { $refused = $_ }
-  # Before anything that waits: a click made while this script still holds the lock is told the app "is already starting".
-  $launchMutex.ReleaseMutex()
-  $launchMutex.Dispose()
-  if ($refused) { Show-StartRefused $refused; exit 1 }
-  Watch-FirstSeconds $app
-  Invoke-HookCheck   # after the app has started, so it never delays it
-  exit 0
-}
-
-# --- Source changed (or first run) - compile the latest, clearly, then launch. ----------------
-# A running Consonance holds a lock on its own exe, so the relink CANNOT succeed and the
-# fallback below would quietly open a SECOND copy of the stale build - which is exactly how
-# the exe sat twelve days behind its source while every click looked like it worked. Say it
-# out loud instead of falling back silently.
-$running = Get-Process -Name 'consonance' -ErrorAction SilentlyContinue
-if ($running) {
-  # CHANGED 2026-08-10: this branch used to Start-Process $exe anyway, deliberately opening a
-  # SECOND copy of the stale build. That is the whole 2026-07-28 failure in one line - two
-  # Consonance processes means two MCP servers, the second writes the port config and the chair
-  # token and then dies, and the chair verbs address a server that is gone. The old behaviour
-  # was chosen so a click never leaves you with nothing; the existing window IS something, so
-  # bring it forward instead of duplicating it.
-  $host.UI.RawUI.WindowTitle = 'Consonance - already running'
-  try { (New-Object -ComObject WScript.Shell).AppActivate($running[0].Id) | Out-Null } catch { }
-  # D072: which dialog, if any, is Get-RunningNotice's call (inside the pull block above) - a windowless holder is
-  # not "the window you have", and a ghost the pull already named is not named twice in one click.
-  $notice = Get-RunningNotice
-  if ($notice) { Notify $notice.Text $notice.Title 12 'Yellow' }
-  exit 0
-}
-
-if (Test-Path $cargo) {
-  $host.UI.RawUI.WindowTitle = 'Consonance - compiling latest'
-  Write-Host ''
-  Write-Host '  Your code changed - compiling the latest Consonance build.' -ForegroundColor Cyan
-  Write-Host '  This can take 30s-2min. Leave this window open; it launches automatically' -ForegroundColor DarkGray
-  Write-Host '  the moment the build finishes.' -ForegroundColor DarkGray
-  Write-Host ''
-  $buildStart = Get-Date
-  $global:LASTEXITCODE = -1   # a cargo Windows will not run sets none, and git's 0 from the pull would read as a build
-  $cargoSaid = & $cargo build --release --message-format=json-render-diagnostics --manifest-path $manifest
-  if ($LASTEXITCODE -ne 0) {
-    Notify "The build FAILED. Opening the last good build instead, so what you get is older than your source.`n`n(If Consonance was already open, that is the cause: a running exe cannot be relinked.)" 'build failed' 10 'Yellow'
-  } else {
-    # A SUCCESSFUL BUILD IS NOT EVIDENCE THE EXE WE ARE ABOUT TO LAUNCH IS THE ONE IT WROTE.
-    # That was exactly the failure above: cargo succeeded, and the file at $exe was untouched.
-    # Refuse to print the green line unless the binary is genuinely newer than the build we
-    # just ran, or cargo itself names this file as the one it holds current (Get-BuiltExe).
-    # Delivery is not receipt, applied to a build. (Bravo, repo-move procedure arm.)
-    $fresh = (Test-Path $exe) -and (((Get-Item $exe).LastWriteTime -ge $buildStart.AddSeconds(-2)) -or
-      ((Get-BuiltExe $cargoSaid 'consonance.exe') -eq [System.IO.Path]::GetFullPath($exe)))
-    if ($fresh) {
-      Write-Host '  Build ready - launching.' -ForegroundColor Green
-    } else {
-      # This is the one that MOST needed a dialog: it is the only path that exits without
-      # starting anything at all, so with a hidden console the click looked like it did nothing.
-      Notify "BUILD SUCCEEDED BUT THE EXE DID NOT CHANGE - refusing to launch a stale binary.`n`ncargo says its target directory is:`n  $targetDir`n`nexpected the binary at:`n  $exe`n`nThat means cargo wrote somewhere else, or the exe is locked by a running copy. Close Consonance and click once more; if this repeats, the target path is wrong.`n`nNothing has been started." 'refusing to launch a stale binary' 20 'Red'
-      exit 1
-    }
-  }
-} else {
-  Notify "cargo was not found at`n  $cargo`n`nOpening the existing build without compiling, so what you get may be older than your source." 'cargo not found' 10 'Yellow'
-}
 
 # --- THE INTERRUPTED DREAM, RETRIED ------------------------------------------------------------
 # Dream-at-close fired correctly on 2026-08-10 and produced nothing. The shim's own log says why:
@@ -965,6 +948,20 @@ if (Test-Path $cargo) {
 #   any cycle the current session will trigger - verified against the real log: the 07:58 orphan
 #   was still the last line at 00:59:31 when the app launched, and the 01:01 scheduled run that
 #   buried it came afterwards. If a timer ever fires while the app is closed, that orphan is lost.
+# Is the dream's shim running now? It waits for its dream, so while a dream runs there is a wscript.exe whose command line names it.
+# $true, $false, or $null when that cannot be told (the question failed, or a wscript.exe hides its command line).
+function Test-DreamRunning([string]$shim) {
+  try {
+    $hidden = $false
+    foreach ($p in @(Get-CimInstance Win32_Process -Filter "Name='wscript.exe'" -OperationTimeoutSec 5 -ErrorAction Stop)) {
+      if (-not $p.CommandLine) { $hidden = $true }
+      elseif ($p.CommandLine.Replace('/', '\').IndexOf($shim, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) { return $true }
+    }
+    if ($hidden) { return $null }
+    return $false
+  } catch { return $null }
+}
+
 function Resume-InterruptedDream {
   try {
     $log = Join-Path $env:LOCALAPPDATA 'Consonance\dream_launch.log'
@@ -972,36 +969,10 @@ function Resume-InterruptedDream {
     if (-not (Test-Path $log) -or -not (Test-Path $shim)) { return }
     $last = (Get-Content $log | Where-Object { $_.Trim() } | Select-Object -Last 1)
     if (-not $last -or $last -notmatch '\blaunch\s*$') { return }
+    if ((Test-DreamRunning $shim) -ne $false) { return }   # still running, or no way to tell: never a second dream beside one
     Add-Content $log ((Get-Date).ToString('yyyy-MM-dd h:mm:ss tt') + "  retry: previous cycle left no exit line")
     Start-Process -FilePath 'wscript.exe' -ArgumentList @('//B', '//Nologo', "`"$shim`"") -WindowStyle Hidden
   } catch { }   # a dream must never be able to break a launch, in either direction
-}
-Resume-InterruptedDream
-Invoke-FuseOnce   # L101: the post-build launch path, same fuse, same bound
-
-$app = $null
-$refused = $null
-try {
-  if (Test-Path $exe) {
-    try {
-      $app = Start-Process $exe -PassThru -ErrorAction Stop
-    } catch { $refused = $_ }
-  } else {
-    $host.UI.RawUI.WindowTitle = 'Consonance - no build'
-    Notify "No consonance.exe at`n  $exe`n`nand the build did not produce one. Nothing has been started." 'nothing to start' 15 'Red'
-  }
-} finally {
-  # Released here rather than left to process exit, so a click immediately after this one is not
-  # rejected by a mutex whose owner has already finished its work. It MUST come before the wait
-  # below: this script now outlives the launch, and holding the mutex for a whole session would
-  # make every later click report "already starting" forever.
-  $launchMutex.ReleaseMutex()
-  $launchMutex.Dispose()
-}
-if ($refused) { Show-StartRefused $refused }
-if ($app) {
-  Watch-FirstSeconds $app
-  Invoke-HookCheck   # after the app has started and the mutex is free, so it never delays a launch or a click
 }
 
 # --- DREAM AT CLOSE ---------------------------------------------------------------------------
@@ -1058,4 +1029,168 @@ function Invoke-DreamAtClose($proc) {
     Start-Process -FilePath 'wscript.exe' -ArgumentList @('//B', '//Nologo', "`"$shim`"") -WindowStyle Hidden
   } catch { }   # a dream must never be able to break a launch, in either direction
 }
+
+# --- IS THE BUILD REALLY OLD? -----------------------------------------------------------------
+# A newer file under $sources can be one the app is not built from (a map, a note). cargo writes what it built from beside the exe, in
+# consonance.d: one line, "<exe>: <path> <path> ...", a space inside a path written "\ ". An entry can be a folder.
+# Get-CargoInputs hands back those paths, whole and case-blind, or $null when the list cannot be trusted: missing, cut short (no line
+# end), about another exe, or about another checkout (nothing of this one's src-tauri\src in it).
+function Get-CargoInputs([string]$exe, [string]$root) {
+  try {
+    $text = [System.IO.File]::ReadAllText([System.IO.Path]::ChangeExtension($exe, '.d'))
+    if (-not $text.EndsWith("`n")) { return $null }
+    $whole = [System.IO.Path]::GetFullPath($exe)
+    $here = [System.IO.Path]::GetFullPath((Join-Path $root 'src-tauri\src')) + '\'
+    $set = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    $mine = $false
+    foreach ($line in ($text -split "\r?\n")) {
+      $at = $line.IndexOf(': ')
+      if ($at -lt 0 -or [System.IO.Path]::GetFullPath($line.Substring(0, $at).Replace('\ ', ' ')) -ne $whole) { continue }
+      foreach ($p in [regex]::Split($line.Substring($at + 2), '(?<!\\) +')) {
+        if (-not $p) { continue }
+        $full = [System.IO.Path]::GetFullPath($p.Replace('\ ', ' ')).TrimEnd('\')
+        [void]$set.Add($full)
+        if ($full.StartsWith($here, [System.StringComparison]::OrdinalIgnoreCase)) { $mine = $true }
+      }
+    }
+    if ($mine) { return ,$set }
+  } catch { }
+  $null
+}
+
+# $newer: the files under $sources that are newer than the exe. With no list to trust, any of them makes the build old.
+function Test-BuildOld([string]$exe, [string]$root, [string[]]$newer) {
+  if (-not $newer) { return $false }
+  $inputs = Get-CargoInputs $exe $root
+  if ($null -eq $inputs) { return $true }
+  foreach ($f in $newer) {
+    $p = [System.IO.Path]::GetFullPath($f)
+    if (@('Cargo.toml', 'Cargo.lock') -contains [System.IO.Path]::GetFileName($p)) { return $true }   # cargo leaves these two out of its list
+    while ($p) {
+      if ($inputs.Contains($p)) { return $true }
+      $p = [System.IO.Path]::GetDirectoryName($p)
+    }
+  }
+  $false
+}
+
+# --- Is the built exe already newer than every source file? -----------------------------------
+$sources = @(
+  (Join-Path $root 'src-tauri\src'),
+  (Join-Path $root 'ui'),
+  # brief/ ADDED 2026-09-01, and its absence was a silent one-way valve.
+  # The briefs are bundle RESOURCES: tauri.conf.json:35 copies them next to the exe at build
+  # time, and room_brief() (main.rs:2818) serves tier 2 -- "beside BOOT.md" -- from that copy,
+  # because BOOT.md IS beside the exe. So the repo file is NOT what a pane reads; the build
+  # directory's copy is, and only a build refreshes it.
+  # brief/ was not on this list, so a brief-only edit changed nothing a seat could see AND
+  # could not trigger the rebuild that is the only thing which ships it. A one-way valve:
+  # edit, relaunch, observe no change, with every instrument green.
+  # Found the hard way at 07:36 -- the librarian was told in LIBRARIAN.md to open its own map,
+  # the shell regenerated, and the instruction was absent because the bundled copy was still
+  # the 04:17 version. The chair had twice told the keeper "brief changes need no rebuild".
+  (Join-Path $root 'src-tauri\brief'),
+  (Join-Path $root 'src-tauri\Cargo.toml'),
+  (Join-Path $root 'src-tauri\Cargo.lock'),
+  (Join-Path $root 'src-tauri\tauri.conf.json')
+)
+$exeExists = Test-Path $exe
+$exeTime   = if ($exeExists) { (Get-Item $exe).LastWriteTime } else { [datetime]::MinValue }
+$newer = [string[]]@(foreach ($s in $sources) {
+  Get-ChildItem -Path $s -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt $exeTime } | ForEach-Object { $_.FullName }
+})
+
+# --- Consonance is open: bring it forward, start nothing. -------------------------------------
+# A running Consonance holds a lock on its own exe, so a relink CANNOT succeed, and a second copy is never the answer: two processes
+# mean two MCP servers, and the second overwrites the port config and the chair token. The dream is not retried here either: its
+# runner stands down while the app is up.
+if ((Get-Process -Name 'consonance' -ErrorAction SilentlyContinue) -and (Test-StillRunning)) {
+  $host.UI.RawUI.WindowTitle = 'Consonance - already running'
+  Show-RunningWindow
+  $notice = Get-RunningNotice (Test-BuildOld $exe $root $newer)
+  if ($notice) { Notify $notice.Text $notice.Title 12 'Yellow' }
+  exit 0
+}
+
+if ($exeExists -and -not $newer.Count) {
+  # Up to date - open immediately, no compile, no build screen.
+  Resume-InterruptedDream
+  Invoke-FuseOnce   # L101: before any seat starts; bounded, never blocks the launch past its timeout
+  $app = $null
+  $refused = $null
+  try {
+    $app = Start-Process $exe -PassThru -ErrorAction Stop
+  } catch { $refused = $_ }
+  # Before anything that waits: a click made while this script still holds the lock is told the app "is already starting".
+  $launchMutex.ReleaseMutex()
+  $launchMutex.Dispose()
+  if ($refused) { Show-StartRefused $refused; exit 1 }
+  Watch-FirstSeconds $app
+  Invoke-HookCheck   # after the app has started, so it never delays it
+  Invoke-DreamAtClose $app   # last: it waits for the app to close
+  exit 0
+}
+
+# --- Source changed (or first run) - compile the latest, clearly, then launch. ----------------
+if (Test-Path $cargo) {
+  $host.UI.RawUI.WindowTitle = 'Consonance - compiling latest'
+  Write-Host ''
+  Write-Host '  Your code changed - compiling the latest Consonance build.' -ForegroundColor Cyan
+  Write-Host '  This can take 30s-2min. Leave this window open; it launches automatically' -ForegroundColor DarkGray
+  Write-Host '  the moment the build finishes.' -ForegroundColor DarkGray
+  Write-Host ''
+  $buildStart = Get-Date
+  $global:LASTEXITCODE = -1   # a cargo Windows will not run sets none, and git's 0 from the pull would read as a build
+  $cargoSaid = & $cargo build --release --message-format=json-render-diagnostics --manifest-path $manifest
+  if ($LASTEXITCODE -ne 0) {
+    Notify "The build FAILED. Opening the last good build instead, so what you get is older than your source.`n`n(If Consonance was already open, that is the cause: a running exe cannot be relinked.)" 'build failed' 10 'Yellow'
+  } else {
+    # A SUCCESSFUL BUILD IS NOT EVIDENCE THE EXE WE ARE ABOUT TO LAUNCH IS THE ONE IT WROTE.
+    # That was exactly the failure above: cargo succeeded, and the file at $exe was untouched.
+    # Refuse to print the green line unless the binary is genuinely newer than the build we
+    # just ran, or cargo itself names this file as the one it holds current (Get-BuiltExe).
+    # Delivery is not receipt, applied to a build. (Bravo, repo-move procedure arm.)
+    $fresh = (Test-Path $exe) -and (((Get-Item $exe).LastWriteTime -ge $buildStart.AddSeconds(-2)) -or
+      ((Get-BuiltExe $cargoSaid 'consonance.exe') -eq [System.IO.Path]::GetFullPath($exe)))
+    if ($fresh) {
+      Write-Host '  Build ready - launching.' -ForegroundColor Green
+    } else {
+      # This is the one that MOST needed a dialog: it is the only path that exits without
+      # starting anything at all, so with a hidden console the click looked like it did nothing.
+      Notify "BUILD SUCCEEDED BUT THE EXE DID NOT CHANGE - refusing to launch a stale binary.`n`ncargo says its target directory is:`n  $targetDir`n`nexpected the binary at:`n  $exe`n`nThat means cargo wrote somewhere else, or the exe is locked by a running copy. Close Consonance and click once more; if this repeats, the target path is wrong.`n`nNothing has been started." 'refusing to launch a stale binary' 20 'Red'
+      exit 1
+    }
+  }
+} else {
+  Notify "cargo was not found at`n  $cargo`n`nOpening the existing build without compiling, so what you get may be older than your source." 'cargo not found' 10 'Yellow'
+}
+
+Resume-InterruptedDream
+Invoke-FuseOnce   # L101: the post-build launch path, same fuse, same bound
+
+$app = $null
+$refused = $null
+try {
+  if (Test-Path $exe) {
+    try {
+      $app = Start-Process $exe -PassThru -ErrorAction Stop
+    } catch { $refused = $_ }
+  } else {
+    $host.UI.RawUI.WindowTitle = 'Consonance - no build'
+    Notify "No consonance.exe at`n  $exe`n`nand the build did not produce one. Nothing has been started." 'nothing to start' 15 'Red'
+  }
+} finally {
+  # Released here rather than left to process exit, so a click immediately after this one is not
+  # rejected by a mutex whose owner has already finished its work. It MUST come before the wait
+  # below: this script now outlives the launch, and holding the mutex for a whole session would
+  # make every later click report "already starting" forever.
+  $launchMutex.ReleaseMutex()
+  $launchMutex.Dispose()
+}
+if ($refused) { Show-StartRefused $refused }
+if ($app) {
+  Watch-FirstSeconds $app
+  Invoke-HookCheck   # after the app has started and the mutex is free, so it never delays a launch or a click
+}
+
 Invoke-DreamAtClose $app

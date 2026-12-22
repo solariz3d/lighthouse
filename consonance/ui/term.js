@@ -87,10 +87,13 @@ function ensureListeners() {
     if (!p) return;
     p.term.write('\r\n\x1b[2m— process exited —\x1b[0m\r\n');
     markDead(e.payload);
+    programGone(e.payload);
   });
   // D143: what the backend decided the exit means (pane_exit.rs), and the one automatic reopen of a fixed seat.
-  listen('pane-exit', (e) => onPaneExit(e.payload));
-  listen('pane-reopened', (e) => onPaneReopened(e.payload));
+  // Both also mean that the program a convene asked is gone: a respawn the app makes sends no pty-exit, only one of these at its end.
+  const programGone = (payload) => { const id = String((payload && payload.pane) || payload); stopWaitingFor(id, 'pane ' + id.slice(0, 8) + ' ended'); };
+  listen('pane-exit', (e) => { onPaneExit(e.payload); programGone(e.payload); });
+  listen('pane-reopened', (e) => { onPaneReopened(e.payload); programGone(e.payload); });
   listen('pane-respawning', (e) => onPaneRespawning(e.payload));
   listen('sysmeter', (e) => {
     const m = e.payload;
@@ -840,6 +843,9 @@ function setFocus(id) {
 // Who Convene asks: the builders, less the one in focus. Never a fixed seat, and never a person's own pane.
 function buildersToAsk() { return [...panes].filter(([id, p]) => id !== focusPaneId && p.role === 'committee'); }
 
+// The ones that can answer: a pane whose program has ended cannot.
+function buildersAlive() { return buildersToAsk().filter(([, p]) => !p.el.classList.contains('dead')); }
+
 function updateConveneBtn() {
   const b = document.getElementById('convene');
   if (b) b.disabled = !(focusPaneId && buildersToAsk().length);
@@ -947,7 +953,7 @@ function notSentWords(pane, out) {
 
 function openConvene() {
   if (!focusPaneId) { setStatus('◎ a pane first to set the committee focus'); return; }
-  if (!buildersToAsk().length) { setStatus('need at least one other builder to convene'); return; }
+  if (!buildersAlive().length) { setStatus('need at least one other builder to convene'); return; }
   const lt = lastTurn.get(focusPaneId);
   document.getElementById('convtext').value = lt ? lt.text : '';
   document.getElementById('convbar').classList.add('show');
@@ -963,7 +969,7 @@ function broadcast() {
   const msg = '[Consonance committee — the focus instance is working on the thread below. Add your input from your own vantage and current context, briefly and concretely. Do not restate it; contribute or push back.]\n\nFOCUS THREAD:\n' + question.slice(0, 4000);
   // a convene that never completed (contributor pane lost its watcher) leaves stale glow behind
   panes.forEach((p) => p.el.classList.remove('convening'));
-  const expecting = new Set(), builders = buildersToAsk();
+  const expecting = new Set(), got = new Map(), builders = buildersAlive();
   builders.forEach(([pid, p]) => {
     const lt = lastTurn.get(pid);
     if (lt && lt.role === 'user') return;          // busy: awaiting its own reply — skip
@@ -972,19 +978,27 @@ function broadcast() {
     p.el.classList.add('convening');
     // D423: a pane whose box held other text got nothing, so it is not waited for; one left NOT SUBMITTED still is (an Enter there sends it)
     sent.then((out) => {
-      const why = notSentWords(pid, out); if (!why) return;
-      const c = convene && convene.expecting === expecting ? convene : null;
-      if (out.outcome === 'occupied') {
-        expecting.delete(pid); p.el.classList.remove('convening');
-        if (c && !expecting.size) { convene = null; setStatus(why + '; nobody left to convene'); return; }
-        if (c && c.got.size >= expecting.size) { finishConvene(); return; }
-      }
-      setStatus(why);
+      const why = notSentWords(pid, out);
+      if (!why || !convene || convene.expecting !== expecting || !expecting.has(pid) || got.has(pid)) return;   // it answered, or is no longer waited for
+      if (out.outcome === 'occupied') stopWaitingFor(pid, why);
+      else setStatus(why);
     });
   });
   if (!expecting.size) { setStatus(builders.length ? 'all other builders are busy — try again shortly' : 'no other builder to convene'); return; }
-  convene = { question, expecting, got: new Map() };
+  convene = { question, expecting, got };
   setStatus('convening… 0/' + expecting.size + ' (the panes are answering live)');
+}
+
+// A builder that cannot answer any more (closed, ended, started again, or never given the question) is not waited for. One that has
+// answered stays counted, on both sides, so its going neither loses the answer nor ends the convene for the others.
+function stopWaitingFor(id, why) {
+  if (!convene || !convene.expecting.has(id) || convene.got.has(id)) return;
+  const { expecting, got } = convene, p = panes.get(id);
+  expecting.delete(id);
+  if (p) p.el.classList.remove('convening');
+  if (!expecting.size) { convene = null; setStatus(why + '; nobody left to convene'); return; }
+  if (got.size >= expecting.size) { finishConvene(); return; }
+  setStatus(why + '; convening… ' + got.size + '/' + expecting.size + ' contributed');
 }
 
 async function finishConvene() {
@@ -1122,6 +1136,7 @@ async function closePane(id) {
   updateConveneBtn();
   renderTapPanes();
   setStatus(panes.size + ' pane' + (panes.size === 1 ? '' : 's'));
+  stopWaitingFor(id, 'pane ' + id.slice(0, 8) + ' was closed');
   setTimeout(fitAll, 80);
 }
 
@@ -1172,8 +1187,17 @@ function resetForReopen(p, resume) {
   p.sentCols = undefined;
   p.written = false;
   p.respawn = false;
+  if (!resume) clearGauges(p);
   p.unread = !resume;   // no transcript to resume: none until this session's first turn
   endStartHold(p);
+}
+
+// The gauges read the session that was here; a new one has no reading until its first turn.
+function clearGauges(p) {
+  for (const cls of ['pctx', 'ptether']) {
+    const el = p.el.querySelector('.' + cls);
+    if (el) { el.textContent = ''; el.className = cls; }
+  }
 }
 
 // The line between the kept screen and the session after it. keptScreen keeps only what is below the last one, so a

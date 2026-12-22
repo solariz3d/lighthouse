@@ -34,6 +34,7 @@ mod nowplaying;  // what is actually playing, from Windows' own media session �
 mod harvest_guard;  // the capture watcher's recovery + liveness policy; one mutex, one policy (E, L043)
 mod sync_launch;  // pull-verify-then-start, and the retire rule for a second machine (C, L052)
 mod pane_exit;  // a pane's claude process ending by itself: shown, recorded, a fixed seat reopened ONCE (A, D143)
+mod closing;  // what keeps a stuck part of the app from holding the close: limits, the deadline, the question's words
 mod close_small;  // "Compact warm seats" (was "Close for the night"): the click's check, the ask, the compaction read from the transcript (B, L212)
 mod graph;  // L370 piece 2: hand_on, the pane verb whose destination is the registered graph, not the address table (O)
 mod retire;  // L368 piece 2: the retire marker, read at a spawn before the resume decision; a builder's hand-back writes it (O)
@@ -179,7 +180,7 @@ fn audio_sources() -> serde_json::Value {
 
 #[tauri::command]
 fn audio_status(svc: State<cochlea_service::Service>) -> serde_json::Value {
-    let g = svc.0.lock().unwrap();
+    let g = harvest_guard::recover(svc.0.lock());
     serde_json::json!({ "listening": g.stop.is_some(), "source": g.source })
 }
 
@@ -193,7 +194,7 @@ fn audio_start(
     {
         // Idempotent rather than stacking: a second start would open a second tap on the same
         // tree and every event would arrive twice, which reads as the music being frantic.
-        let g = svc.0.lock().unwrap();
+        let g = harvest_guard::recover(svc.0.lock());
         if g.stop.is_some() { return Err("already listening — stop first".into()); }
     }
     let app_ev = app.clone();
@@ -214,12 +215,12 @@ fn audio_start(
         },
         move |s| {
             if let Some(svc) = app_fr.try_state::<cochlea_service::Service>() {
-                *svc.1.lock().unwrap() = s.clone();
+                *harvest_guard::recover(svc.1.lock()) = s.clone();
             }
             // Twice a second to disk, every frame to the tab. A reader who samples does not need
             // twelve rewrites a second, and the canvas does need every one.
             let now = std::time::Instant::now();
-            let mut last = FIELD_WRITE.lock().unwrap();
+            let mut last = harvest_guard::recover(FIELD_WRITE.lock());
             if last.map_or(true, |t: std::time::Instant| now.duration_since(t).as_millis() >= 500) {
                 *last = Some(now);
                 cochlea_service::write_field(&dir_fr, &s);
@@ -228,7 +229,7 @@ fn audio_start(
             let _ = app_fr.emit("spectrum", &s);
         },
     )?;
-    let mut g = svc.0.lock().unwrap();
+    let mut g = harvest_guard::recover(svc.0.lock());
     g.stop = Some(stop);
     g.source = Some(label.clone());
     Ok(label)
@@ -245,12 +246,12 @@ fn audio_start(
 /// in them.
 #[tauri::command]
 fn audio_snapshot(svc: State<cochlea_service::Service>) -> cochlea_service::Snapshot {
-    svc.1.lock().unwrap().clone()
+    harvest_guard::recover(svc.1.lock()).clone()
 }
 
 #[tauri::command]
 fn audio_stop(svc: State<cochlea_service::Service>) -> bool {
-    let mut g = svc.0.lock().unwrap();
+    let mut g = harvest_guard::recover(svc.0.lock());
     if let Some(s) = g.stop.take() {
         s.store(true, std::sync::atomic::Ordering::Relaxed);
         g.source = None;
@@ -529,7 +530,7 @@ static NEXT_MOVE_COMPACT: Mutex<Option<(Instant, serde_json::Value)>> = Mutex::n
 /// per distinct error and gives no list (nothing glows rather than a guess).
 fn next_move_compact() -> serde_json::Value {
     static LAST_ERR: Mutex<String> = Mutex::new(String::new());
-    let mut cache = NEXT_MOVE_COMPACT.lock().unwrap_or_else(|p| p.into_inner());
+    let mut cache = harvest_guard::recover(NEXT_MOVE_COMPACT.lock());
     if let Some((at, v)) = cache.as_ref() {
         if at.elapsed() < NEXT_MOVE_COMPACT_EVERY {
             return v.clone();
@@ -550,7 +551,7 @@ fn next_move_compact() -> serde_json::Value {
             serde_json::json!({ "compactList": names, "big": list.get("big"), "warmMin": list.get("warmMin") })
         }
         Err(e) => {
-            let mut last = LAST_ERR.lock().unwrap_or_else(|p| p.into_inner());
+            let mut last = harvest_guard::recover(LAST_ERR.lock());
             if *last != e {
                 plog(&format!("NEXT MOVE the compact list could not be read, so Compact does not glow: {e}"));
                 *last = e;
@@ -1399,6 +1400,21 @@ impl LeaveBounds {
             // block with the push still running and read the close as unfinished.
             + self.publish.unwrap_or(Duration::ZERO)
     }
+
+    /// When the Leave is ended whatever it is stuck on: its two waits and a grace. Not `worst_case`, whose publish the Leave does
+    /// not run.
+    fn stuck_after(&self) -> Duration {
+        SPAWN_FLIGHT_POLL * self.flight_polls + SEAT_TEARDOWN_POLL * self.seat_polls + closing::STUCK_GRACE
+    }
+}
+
+/// End this process now, with nothing run on the way out: an ordinary exit can wait on the very thing that is stuck. A seat not yet
+/// ended loses its console with the process.
+fn end_process() {
+    use windows::Win32::System::Threading::{GetCurrentProcess, TerminateProcess};
+    unsafe {
+        let _ = TerminateProcess(GetCurrentProcess(), 0);
+    }
 }
 
 /// The main window's close request (`WindowEvent::CloseRequested`), already prevented by the caller. The first request
@@ -1464,54 +1480,161 @@ static CLOSE_ASKED_AT: Mutex<Option<Instant>> = Mutex::new(None);
 /// Every seat's gate, the way the inbox and keep-warm read it (`pane_state`), labelled by the seat's name when it has one
 /// (PaneNames), else its short id. Sorted, so the question lists the seats in a stable order.
 fn close_seat_gates(app: &AppHandle) -> Vec<(String, PaneGate)> {
-    let mut ids: Vec<String> = app.state::<Panes>().0.lock().map(|m| m.keys().cloned().collect()).unwrap_or_default();
+    seat_gates(&app.state::<Panes>().0, &app.state::<PaneNames>(), &app.state::<PaneEmus>(), closing::ANSWER_LIMIT)
+}
+
+/// The label a seat gets when it, or the list of seats, cannot be read in time.
+fn not_answering(what: &str) -> String {
+    format!("{what} (not answering)")
+}
+
+/// `close_seat_gates` over its three locks. A seat's screen lock, or the seats' own, can be held for good behind a write that never
+/// returns, so none is waited for past `limit`: that seat is named as not answering, and counts as working (Unstamped, unknown).
+fn seat_gates<S>(panes: &Mutex<HashMap<String, S>>, names: &PaneNames, emus: &PaneEmus, limit: Duration) -> Vec<(String, PaneGate)> {
+    let Some(mut ids) = closing::lock_within(panes, limit).map(|m| m.keys().cloned().collect::<Vec<String>>()) else {
+        return vec![(not_answering("the seats"), PaneGate::Unstamped)];
+    };
     ids.sort();
+    let names = closing::lock_within(&names.0, limit).map(|m| m.clone()).unwrap_or_default();
+    let end = Instant::now() + limit;   // one limit for every screen together: two stuck seats are not two waits
     ids.into_iter()
         .map(|pane| {
-            let mut names: Vec<String> = app.state::<PaneNames>().0.lock()
-                .map(|m| m.iter().filter(|(_, id)| **id == pane).map(|(n, _)| n.clone()).collect())
-                .unwrap_or_default();
-            names.sort();
-            let label = names.into_iter().next().unwrap_or_else(|| short_id(&pane).to_string());
-            (label, pane_state(&app.state::<PaneEmus>(), &pane).0)
+            let label = names.iter().filter(|(_, id)| **id == pane).map(|(n, _)| n.clone()).min().unwrap_or_else(|| short_id(&pane).to_string());
+            let left = || end.saturating_duration_since(Instant::now());
+            let free = closing::lock_within(&emus.0, left())
+                .map(|m| m.get(&pane).cloned())
+                .is_some_and(|emu| emu.map_or(true, |e| closing::lock_within(&e, left()).is_some()));
+            if free { (label, pane_state(emus, &pane).0) } else { (not_answering(&label), PaneGate::Unstamped) }
         })
         .collect()
+}
+
+/// A line in the app's log, written apart: a disk that hangs, or a data folder that cannot be named, must not hold the close.
+fn close_log(line: String) {
+    drop(closing::read_apart(move || plog(&line)));
+}
+
+/// Run the page's commands off the main thread, in the order they came. One of them can block for good (a write to a seat that has
+/// stopped reading), and the window's X is delivered on the main thread. The question's own two commands are answered at once.
+fn off_the_main_thread(handler: impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Send + Sync + 'static) -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Send + Sync + 'static {
+    let handler = Arc::new(handler);
+    let apart = handler.clone();
+    let line = closing::Line::new(
+        move |invoke: tauri::ipc::Invoke<tauri::Wry>| {
+            let (name, resolver) = (invoke.message.command().to_string(), invoke.resolver.clone());
+            match harvest_guard::guarded(|| apart(invoke)) {
+                Ok(true) => {}
+                Ok(false) => resolver.reject(format!("Command {name} not found")),
+                Err(why) => {
+                    resolver.reject(format!("{name} failed: {why}"));
+                    close_log(format!("COMMAND {name} PANICKED: {why}"));
+                }
+            }
+        },
+        |why| close_log(format!("COMMAND LINE PANICKED: {why}")),
+    );
+    let line = PAGE_COMMANDS.get_or_init(|| line);
+    move |invoke| {
+        if CLOSE_COMMANDS.contains(&invoke.message.command()) {
+            return handler(invoke);
+        }
+        line.put(invoke);
+        true
+    }
+}
+static PAGE_COMMANDS: std::sync::OnceLock<closing::Line<tauri::ipc::Invoke<tauri::Wry>>> = std::sync::OnceLock::new();
+const CLOSE_COMMANDS: [&str; 2] = ["leave_confirmed", "close_confirm_shown"];
+
+/// The question the page was last sent, and the last one it said it is showing (`close_confirm_shown`).
+static CLOSE_ASK: AtomicU64 = AtomicU64::new(0);
+static CLOSE_ASK_SHOWN: AtomicU64 = AtomicU64::new(0);
+
+/// The page shows question `ask`: its buttons answer it, so the box is not needed.
+#[tauri::command]
+fn close_confirm_shown(ask: u64) {
+    CLOSE_ASK_SHOWN.fetch_max(ask, Ordering::SeqCst);
+}
+
+/// The question in a box of Windows' own, for when the page does not show it. It needs neither the page nor the event loop.
+/// None: the box could not be shown.
+fn close_box(words: &str) -> Option<bool> {
+    use windows::core::PCWSTR;
+    use windows::Win32::UI::WindowsAndMessaging::{MessageBoxW, IDYES, MB_DEFBUTTON2, MB_ICONWARNING, MB_SETFOREGROUND, MB_TOPMOST, MB_YESNO};
+    let wide = |s: &str| s.encode_utf16().chain(std::iter::once(0)).collect::<Vec<u16>>();
+    let (body, title) = (wide(words), wide("Close Consonance?"));
+    let r = unsafe { MessageBoxW(None, PCWSTR(body.as_ptr()), PCWSTR(title.as_ptr()), MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2 | MB_SETFOREGROUND | MB_TOPMOST) };
+    if r.0 == 0 { None } else { Some(r == IDYES) }
 }
 
 /// THE MAIN WINDOW'S X (D317), already prevented by the caller. During a Leave: today's path ("busy"). Otherwise read every
 /// seat's gate OFF the event loop (the emulators' locks are the PTY readers' too) and either ask with `close-confirm` or, when
 /// nothing is working, run today's Leave. A second X while the check runs, or just after the question, adds nothing.
 fn close_on_x(app: &AppHandle) {
-    let since = CLOSE_ASKED_AT.lock().ok().and_then(|g| g.map(|t| t.elapsed()));
+    let since = harvest_guard::recover(CLOSE_ASKED_AT.lock()).map(|t| t.elapsed());
     match close_route(LEAVE_PHASE.load(Ordering::SeqCst) == LEAVE_IDLE, CLOSE_CHECKING.load(Ordering::SeqCst), since) {
         CloseRoute::Leave => leave_close_requested(app),
-        CloseRoute::Swallow => plog("CLOSE X — swallowed: the question is being asked or was just asked"),
+        CloseRoute::Swallow => close_log("CLOSE X — swallowed: the question is being asked or was just asked".into()),
         CloseRoute::Check => {
             if CLOSE_CHECKING.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst).is_err() {
                 return;
             }
             let app = app.clone();
             std::thread::spawn(move || {
-                let seats = close_seat_gates(&app);
+                // Whatever happens in here, a panic included, the next X is heard.
+                let _over = sync_launch::OnDrop::new(|| CLOSE_CHECKING.store(false, Ordering::SeqCst));
+                // Read apart and side by side: nothing below can keep the question from being asked.
+                let (a, b) = (app.clone(), app.clone());
+                let seats = closing::read_apart(move || close_seat_gates(&a));
+                let waiting = closing::read_apart(move || messages_waiting(b.state::<Inbox>(), b.state::<PaneNames>()).into_iter().map(|r| (r.label, r.count)).collect::<Vec<_>>());
+                let compacting = closing::read_apart(move || {
+                    close_small::close_compacting(close_small_read_progress().map(|p| close_small::to_go(&p)), CLOSE_SMALL_IN_FLIGHT.load(Ordering::SeqCst))
+                });
+                let seats = seats.within(closing::READING_LIMIT).unwrap_or_else(|| vec![(not_answering("the seats"), PaneGate::Unstamped)]);
                 // L221: a compaction run with seats to go asks too, even with every seat ready ("Compacting is still running").
                 // A's read, line (b), ruled 13:28Z: a run this session started and has not ended asks even when its ledger cannot be read.
-                let compacting = close_small::close_compacting(close_small_read_progress().map(|p| close_small::to_go(&p)), CLOSE_SMALL_IN_FLIGHT.load(Ordering::SeqCst));
+                // A ledger that does not answer says nothing about a run: then only the app's own flag counts.
+                let compacting = compacting.within(closing::ANSWER_LIMIT).unwrap_or_else(|| close_small::close_compacting(None, CLOSE_SMALL_IN_FLIGHT.load(Ordering::SeqCst)));
                 let working = close_needs_confirm(&seats);
-                match close_small::close_must_ask(working.is_some(), compacting) {
-                    false => {
-                        plog(&format!("CLOSE X — {} seat(s), none working: the Leave runs as before", seats.len()));
-                        CLOSE_CHECKING.store(false, Ordering::SeqCst);
-                        leave_close_requested(&app);
+                let going = closing::Going {
+                    working: working.iter().flatten().map(|(l, g)| (l.clone(), gate_word(*g))).collect(),
+                    compacting,
+                    waiting: waiting.within(closing::ANSWER_LIMIT),
+                };
+                if !(close_small::close_must_ask(working.is_some(), compacting) || going.messages_must_ask()) {
+                    close_log(format!("CLOSE X — {} seat(s), none working, no message waiting: the Leave runs as before", seats.len()));
+                    leave_close_requested(&app);
+                    return;
+                }
+                *harvest_guard::recover(CLOSE_ASKED_AT.lock()) = Some(Instant::now());
+                close_log(format!(
+                    "CLOSE X — asked: {} working ({}); compacting to go {} (unknown: a run in flight the ledger cannot count); messages waiting {}",
+                    going.working.len(),
+                    going.working.iter().map(|(l, g)| format!("{l}={g}")).collect::<Vec<_>>().join(", "),
+                    compacting.map_or("unknown".to_string(), |n| n.to_string()),
+                    going.waiting.as_ref().map_or("unread".to_string(), |w| w.iter().map(|(l, n)| format!("{l}={n}")).collect::<Vec<_>>().join(", "))
+                ));
+                let ask = CLOSE_ASK.fetch_add(1, Ordering::SeqCst) + 1;
+                let rows: Vec<serde_json::Value> = going.working.iter().map(|(l, g)| serde_json::json!({ "label": l, "gate": g })).collect();
+                let show = || {
+                    let _ = app.emit("close-confirm", serde_json::json!({ "working": rows, "compacting": compacting, "waiting": going.waiting_json(), "ask": ask }));
+                    // An X from the taskbar can come while the window is minimised: the question must be where he can see it.
+                    if let Some(w) = app.get_webview_window("main") {
+                        let _ = w.unminimize();
+                        let _ = w.set_focus();
                     }
-                    true => {
-                        let working = working.unwrap_or_default();
-                        if let Ok(mut g) = CLOSE_ASKED_AT.lock() {
-                            *g = Some(Instant::now());
-                        }
-                        let rows: Vec<serde_json::Value> = working.iter().map(|(l, g)| serde_json::json!({ "label": l, "gate": gate_word(*g) })).collect();
-                        plog(&format!("CLOSE X — asked: {} working ({}); compacting to go {} (None: a run in flight the ledger cannot count)", working.len(), working.iter().map(|(l, g)| format!("{l}={}", gate_word(*g))).collect::<Vec<_>>().join(", "), compacting.map_or("unknown".to_string(), |n| n.to_string())));
-                        let _ = app.emit("close-confirm", serde_json::json!({ "working": rows, "compacting": compacting }));
-                        CLOSE_CHECKING.store(false, Ordering::SeqCst);
+                };
+                // [Close] on the page starts the Leave, so a Leave under way has been answered too.
+                let shown = || CLOSE_ASK_SHOWN.load(Ordering::SeqCst) >= ask || LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_IDLE;
+                let box_answer = || {
+                    close_log("CLOSE X — the page did not show the question: Windows' own box asks it".into());
+                    close_box(&going.words())
+                };
+                match closing::ask(show, shown, closing::PAGE_LIMIT, box_answer) {
+                    closing::Asked::OnPage => {}
+                    closing::Asked::Keep => close_log("CLOSE X — the box: keep working".into()),
+                    closing::Asked::Close => {
+                        close_log("CLOSE X — the box: close".into());
+                        leave_close_requested(&app);
                     }
                 }
             });
@@ -1522,7 +1645,7 @@ fn close_on_x(app: &AppHandle) {
 /// [Close] in the question (D317): today's Leave path, unchanged. A second call meets the Leave already running ("busy").
 #[tauri::command]
 fn leave_confirmed(app: AppHandle) {
-    plog("CLOSE CONFIRMED — the keeper chose [Close] with seats working");
+    close_log("CLOSE CONFIRMED — the keeper chose [Close] with seats working".into());
     leave_close_requested(&app);
 }
 
@@ -1541,6 +1664,12 @@ fn gate_word(g: PaneGate) -> &'static str {
 /// §2.2, in order: wait for spawns in flight (0), end every seat and wait (1), exit (2). D757 removed what followed the
 /// wait (find the stick, save, write the result, show it, publish at close), which only ever ran past a stick.
 fn leave_run(app: &AppHandle, b: LeaveBounds) {
+    // Before anything that can stick: a lock never released, a console that will not close, an event loop that no longer turns.
+    closing::end_by(b.stuck_after(), move || {
+        let said = closing::read_apart(move || plog(&format!("LEAVE({}) STUCK — not over after {} s: the process is ended as it stands", b.label, b.stuck_after().as_secs())));
+        let _ = said.within(Duration::from_secs(1));   // the log's disk may be what is stuck
+        end_process();
+    });
     // 0 · §2.9 B2-1: THE PHASE IS ALREADY SET (leave_close_requested), so no new spawn can pass the funnel. Wait for the
     //     ones that passed before it to land in Panes, THEN drain — or the drain misses a seat still being started.
     let in_flight = sync_launch::await_flights(&SPAWNS_IN_FLIGHT, b.flight_polls, &mut || std::thread::sleep(SPAWN_FLIGHT_POLL));
@@ -1548,15 +1677,17 @@ fn leave_run(app: &AppHandle, b: LeaveBounds) {
         plog(&format!("LEAVE({}) SPAWNS {in_flight} still in flight at the {} ms bound — the drain goes on without them, so a seat still starting may outlive this close", b.label, b.flight_polls as u64 * SPAWN_FLIGHT_POLL.as_millis() as u64));
     }
     // 1 · END EVERY SEAT. Out of the map, killed, and DROPPED before the wait: a held killer is an open handle to the
-    //     process. The kill's return value is discarded unread — on Windows it is inverted (§2.7 D-1).
+    //     process. Every seat is killed before any is dropped, and each is dropped apart: one console that blocks as it
+    //     closes keeps neither the other seats alive nor the app open. The kill's return value is discarded unread — on Windows it is inverted (§2.7 D-1).
     // B7: NOT `.unwrap()`. Row 5 already treats this same mutex as poisonable, and a panic here on the shutdown path
     // would kill the Leave thread with the block reason still held. One mutex, one policy: harvest_guard::recover.
-    let sessions: Vec<(String, PtySession)> = harvest_guard::recover(app.state::<Panes>().0.lock()).drain().collect();
+    let mut sessions: Vec<(String, PtySession)> = harvest_guard::recover(app.state::<Panes>().0.lock()).drain().collect();
     let mut seats = Vec::with_capacity(sessions.len());
-    for (pane, mut s) in sessions {
+    for (pane, s) in sessions.iter_mut() {
         let _ = s.killer.kill();
-        seats.push(sync_launch::SeatProc { pane, pid: s.pid, image: s.image.take() });
+        seats.push(sync_launch::SeatProc { pane: pane.clone(), pid: s.pid, image: s.image.take() });
     }
+    closing::drop_apart(sessions);
     let t0 = Instant::now();
     let alive = sync_launch::await_seats(&seats, b.seat_polls, &proc_listed, &mut || std::thread::sleep(SEAT_TEARDOWN_POLL));
     plog(&format!(
@@ -1566,6 +1697,11 @@ fn leave_run(app: &AppHandle, b: LeaveBounds) {
         t0.elapsed().as_millis(),
         if alive.is_empty() { String::new() } else { format!(": {}", alive.join(", ")) }
     ));
+
+    // What the page asked for before the close is still done (a save can stand behind a slow command); a stuck one is not waited out.
+    if !PAGE_COMMANDS.get().map_or(true, |l| l.settled(closing::COMMANDS_LIMIT)) {
+        plog(&format!("LEAVE({}) COMMANDS — not all of the page's commands had run after {} s", b.label, closing::COMMANDS_LIMIT.as_secs()));
+    }
 
     // 2 · D757: there is no stick and so no save. With every seat ended, exit as an ordinary close always has.
     app.exit(0);
@@ -1791,8 +1927,8 @@ unsafe extern "system" fn session_end_proc(
             LRESULT(0)
         }
         WM_ENDSESSION => {
-            // The session IS ending. Nothing may block now; the Leave either finished or is about to be killed, and
-            // LEAVE_STARTED on disk is what tells the next launch which of the two it was.
+            // The session IS ending. Nothing may block now; the Leave either finished or is about to be killed. Nothing tells the
+            // next launch which: the one trace is whether persist.log has this Leave's LEAVE SEATS row.
             plog(&format!("SHUTDOWN WM_ENDSESSION ending={} — the session is over", wparam.0 != 0));
             // R4-3 (B3): tao handles this message (tao-0.35.3 event_loop.rs:2384-2392, loop_destroyed on wParam
             // TRUE). This subclass runs BEFORE tao's proc, so swallowing it would skip that teardown.
@@ -1853,11 +1989,10 @@ fn keep_awake_thread(app: AppHandle) {
     use windows::Win32::System::Power::{SetThreadExecutionState, ES_CONTINUOUS, ES_SYSTEM_REQUIRED, EXECUTION_STATE};
     let mut held = false;
     loop {
-        let seats = app.try_state::<Panes>().map(|p| p.0.lock().map(|m| m.len()).unwrap_or(0)).unwrap_or(0);
+        let seats = app.try_state::<Panes>().map_or(0, |p| harvest_guard::recover(p.0.lock()).len());
         // A RUNNING LEAVE COUNTS AS WORK. leave_run drains Panes before it saves, so seats reach 0 at the moment the
         // export starts — and that export is the longest thing this app does. Without this line the hold would be
-        // dropped exactly when it is most needed. (A poisoned lock reads 0 seats and releases: it fails toward the
-        // OS's own policy, never toward holding a machine awake on a guess.)
+        // dropped exactly when it is most needed.
         // R5-2: EVERY POLL, so unplugging releases the hold and plugging in re-takes it while the seats are live.
         // The latency is one KEEP_AWAKE_POLL (2 s), which is the re-evaluation this ruling asks for.
         let ac = ac_line_status();
@@ -1954,6 +2089,125 @@ mod close_confirm_tests {
     fn the_gate_words_are_the_contracts() {
         let w: Vec<_> = [PaneGate::Ready, PaneGate::Working, PaneGate::Stale, PaneGate::Unstamped, PaneGate::Contradicted].into_iter().map(gate_word).collect();
         assert_eq!(w, ["ready", "working", "stale", "unstamped", "contradicted"]);
+    }
+
+    // ---- the seats' gates, when something is stuck ----
+    const LIMIT: Duration = Duration::from_millis(100);
+
+    /// Three seats, one named, over the real locks. A seat with no screen reads as unknown, which counts as working.
+    struct Seats { panes: Arc<Mutex<HashMap<String, ()>>>, names: Arc<PaneNames>, emus: Arc<PaneEmus> }
+    fn three_seats() -> Seats {
+        let ids = ["close-test-1", "close-test-2", "close-test-3"];
+        let emu = || Arc::new(Mutex::new(EmuState { parser: vt100::Parser::new(EMU_ROWS, EMU_COLS, 0), last_byte: Instant::now() }));
+        Seats {
+            panes: Arc::new(Mutex::new(ids.iter().map(|i| (i.to_string(), ())).collect())),
+            names: Arc::new(PaneNames(Mutex::new([("bravo".to_string(), ids[1].to_string())].into()))),
+            emus: Arc::new(PaneEmus(Mutex::new(ids.iter().map(|i| (i.to_string(), emu())).collect()))),
+        }
+    }
+    /// The labels, or None when the reading itself never came back.
+    fn labels(s: &Seats) -> Option<Vec<String>> {
+        let (p, n, e) = (s.panes.clone(), s.names.clone(), s.emus.clone());
+        closing::read_apart(move || seat_gates(&p, &n, &e, LIMIT)).within(Duration::from_secs(10)).map(|v| v.into_iter().map(|(l, _)| l).collect())
+    }
+    fn poison<T: Send + 'static>(m: &Arc<Mutex<T>>) {
+        let m = m.clone();
+        let _ = std::thread::spawn(move || { let _g = m.lock().unwrap(); panic!("poison it") }).join();
+    }
+
+    #[test]
+    fn every_seat_is_read_under_its_name_or_its_short_id() {
+        let s = three_seats();
+        assert_eq!(labels(&s), Some(vec![short_id("close-test-1").to_string(), "bravo".into(), short_id("close-test-3").to_string()]));
+    }
+
+    #[test]
+    fn a_seat_whose_screen_is_held_for_good_is_named_and_the_others_are_still_read() {
+        let s = three_seats();
+        let stuck = s.emus.0.lock().unwrap()["close-test-2"].clone();
+        let _held = stuck.lock().unwrap();
+        assert_eq!(labels(&s), Some(vec![short_id("close-test-1").to_string(), "bravo (not answering)".into(), short_id("close-test-3").to_string()]));
+    }
+
+    #[test]
+    fn seats_that_cannot_be_listed_are_asked_about_and_never_read_as_none() {
+        let s = three_seats();
+        let _held = s.panes.lock().unwrap();
+        let (p, n, e) = (s.panes.clone(), s.names.clone(), s.emus.clone());
+        let got = closing::read_apart(move || seat_gates(&p, &n, &e, LIMIT)).within(Duration::from_secs(10));
+        assert_eq!(got.as_deref().and_then(close_needs_confirm), Some(seats(&[("the seats (not answering)", PaneGate::Unstamped)])));
+    }
+
+    #[test]
+    fn a_seat_list_poisoned_by_a_panic_is_still_read() {
+        let s = three_seats();
+        poison(&s.panes);
+        assert_eq!(labels(&s).map(|l| l.len()), Some(3), "working seats would be closed without a question");
+    }
+
+    #[test]
+    fn a_leave_is_ended_only_after_its_own_waits_could_have_run() {
+        for b in [LeaveBounds::NORMAL, LeaveBounds::SHUTDOWN] {
+            let waits = SPAWN_FLIGHT_POLL * b.flight_polls + SEAT_TEARDOWN_POLL * b.seat_polls;
+            assert!(b.stuck_after() > waits && b.stuck_after() <= Duration::from_secs(30), "{}: {:?}", b.label, b.stuck_after());
+        }
+    }
+
+    #[test]
+    fn the_leaves_deadline_is_set_before_anything_that_can_stick() {
+        let b = body_of(&src(), concat!("fn leave_", "run(app: &AppHandle, b: LeaveBounds)"));
+        let set = b.find("closing::end_by(b.stuck_after()").expect("the Leave sets no deadline");
+        for sticks in ["await_flights(", "harvest_guard::recover(", "drop_apart(", "app.exit("] {
+            assert!(set < b.find(sticks).unwrap_or_else(|| panic!("no {sticks} — re-point this test")), "{sticks} comes before the deadline");
+        }
+        assert!(b.contains("end_process()"), "the deadline does not end the process");
+    }
+
+    #[test]
+    fn the_x_reads_the_waiting_messages_apart_and_the_page_can_say_it_asks() {
+        let s = src();
+        let b = body_of(&s, "fn close_on_x(app: &AppHandle)");
+        assert!(b.contains("read_apart(move || messages_waiting(") && b.contains("going.messages_must_ask()") && b.contains("\"waiting\": going.waiting_json()"), "{b}");
+        assert!(b.contains("sync_launch::OnDrop::new(|| CLOSE_CHECKING.store(false"), "a panic in the check would leave every later X unheard:\n{b}");
+        assert!(b.contains("closing::ask(show, shown, closing::PAGE_LIMIT, box_answer)"), "{b}");
+        let list = &s[s.rfind("tauri::generate_handler![").expect("handler list")..];
+        assert!(list[..list.find("])").unwrap()].contains("close_confirm_shown"), "the page cannot say it shows the question");
+    }
+
+    #[test]
+    fn nothing_between_the_x_and_the_leave_waits_for_the_log() {
+        for f in ["fn close_on_x(app: &AppHandle)", "fn leave_confirmed("] {
+            assert!(!body_of(&src(), f).contains(concat!("plo", "g(")), "{f} writes the log itself: a stuck disk would hold the close");
+        }
+    }
+
+    #[test]
+    fn the_leave_waits_for_the_pages_commands_before_it_exits() {
+        let b = body_of(&src(), concat!("fn leave_", "run(app: &AppHandle, b: LeaveBounds)"));
+        let waits = b.find(".settled(closing::COMMANDS_LIMIT)").expect("a save still in line is lost at the exit");
+        assert!(waits < b.find("app.exit(").unwrap());
+    }
+
+    #[test]
+    fn a_seat_that_blocks_a_command_does_not_block_the_x() {
+        let s = src();
+        assert!(s.contains(concat!(".invoke_handler(off_the_", "main_thread(tauri::generate_handler![")), "the page's commands run on the thread the X is delivered on");
+        assert_eq!(CLOSE_COMMANDS, ["leave_confirmed", "close_confirm_shown"]);
+        // Answered on the main thread, so nothing in them may wait.
+        for f in ["fn leave_confirmed(", "fn close_confirm_shown("] {
+            let b = body_of(&s, f);
+            assert!(!b.contains(".lock()") && !b.contains(".recv"), "{b}");
+        }
+    }
+
+    #[test]
+    fn every_lock_in_this_file_is_taken_through_the_one_policy() {
+        let s = fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap();
+        let bad: Vec<&str> = s.lines()
+            .filter(|l| l.contains(concat!(".lo", "ck()")) && !l.contains(concat!("harvest_guard::recover", "(")))
+            .filter(|l| !l.trim_start().starts_with("//") && !["assert", "concat!", "*DIRS.", "let _held = ", "let stuck = ", "let _g = ", "= pgate.", "= ccost."].iter().any(|t| l.contains(t)))
+            .collect();
+        assert!(bad.is_empty(), "locks taken another way:\n{}", bad.join("\n"));
     }
 
     // THE WIRING, read at the one place it can be: the window event, the handler list and the two new functions.
@@ -2054,19 +2308,19 @@ fn main() {
             // Resolve the BOOT.md bundled with the app (installer resource) so a fresh
             // install has a working default startup brief instead of a hardcoded dev path.
             if let Ok(p) = app.path().resolve("BOOT.md", tauri::path::BaseDirectory::Resource) {
-                *RESOURCE_ROOM.lock().unwrap() = Some(p);
+                *harvest_guard::recover(RESOURCE_ROOM.lock()) = Some(p);
             }
             if let Ok(p) = app.path().resolve("cards", tauri::path::BaseDirectory::Resource) {
-                *RESOURCE_CARDS.lock().unwrap() = Some(p);
+                *harvest_guard::recover(RESOURCE_CARDS.lock()) = Some(p);
             }
             if let Ok(p) = app.path().resolve("spread", tauri::path::BaseDirectory::Resource) {
-                *RESOURCE_SPREAD.lock().unwrap() = Some(p);
+                *harvest_guard::recover(RESOURCE_SPREAD.lock()) = Some(p);
             }
             if let Ok(p) = app.path().resolve("research", tauri::path::BaseDirectory::Resource) {
-                *RESOURCE_RESEARCH.lock().unwrap() = Some(p);
+                *harvest_guard::recover(RESOURCE_RESEARCH.lock()) = Some(p);
             }
             if let Ok(p) = app.path().resolve("record", tauri::path::BaseDirectory::Resource) {
-                *RESOURCE_RECORD.lock().unwrap() = Some(p);
+                *harvest_guard::recover(RESOURCE_RECORD.lock()) = Some(p);
             }
             set_dirs(&get_state()); // resolve configurable dirs before anything reads them
             // P-LEAVE §2.7 D-4: stale LEAVE_* files, after the resolver and BEFORE this launch's waiter starts, so a
@@ -2124,7 +2378,7 @@ fn main() {
             {
                 BACKFILL_ACTIVE.store(!offsets_path().exists(), Ordering::Relaxed);
                 let loaded = load_offsets();
-                *app.state::<TailerOffsets>().0.lock().unwrap() = loaded;
+                *harvest_guard::recover(app.state::<TailerOffsets>().0.lock()) = loaded;
             }
             gc_captures(); // drop own-capture logs for panes that are no longer kept
             // the messages the last run was holding, before the drain below can give one, and the hand_ons it dropped
@@ -2321,7 +2575,7 @@ fn main() {
                 let bboard = app.state::<Board>().0.clone();
                 std::thread::spawn(move || {
                     std::thread::sleep(BACKFILL_ANNOUNCE_AFTER);
-                    let panes = BACKFILL_PANES.lock().unwrap().as_ref().map_or(0, |s| s.len());
+                    let panes = harvest_guard::recover(BACKFILL_PANES.lock()).as_ref().map_or(0, |s| s.len());
                     let turns = BACKFILL_TURNS.load(Ordering::Relaxed);
                     if panes == 0 {
                         return; // nothing was backfilled; a line about it would be noise
@@ -2509,7 +2763,7 @@ fn main() {
                     // shared watermark, not a private counter — a manual ⟳ advances it too,
                     // so the worker never re-fires on turns the button already distilled.
                     let new = {
-                        let q = dboard.lock().unwrap();
+                        let q = harvest_guard::recover(dboard.lock());
                         undistilled_len(BOARD_PUSHED.load(Ordering::Relaxed), DISTILLED_MARK.load(Ordering::Relaxed), q.len())
                     };
                     let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
@@ -2523,7 +2777,7 @@ fn main() {
             });
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![
+        .invoke_handler(off_the_main_thread(tauri::generate_handler![
             get_state, save_config, config_exists,
             pty_spawn, pty_write, pty_resize, pty_kill, pty_reopen, get_board, chain_state,
             scribe_distill, set_auto_distill, clipboard_read, clipboard_write, spawn_sibling, spawn_fresh, committee_form,
@@ -2539,9 +2793,9 @@ fn main() {
             pane_scrollback,
             messages_waiting,
             audio_sources, audio_start, audio_stop, audio_status, audio_snapshot,
-            leave_confirmed,
+            leave_confirmed, close_confirm_shown,
             next_move_facts, restart_app
-        ])
+        ]))
         // P-LEAVE §2.2: the main window's close is PREVENTED and becomes the Leave (D317: after the question, when a seat is working). `app.exit` (the applier's confirm,
         // the Leave's own button) raises ExitRequested, not CloseRequested, so it does not come back through here —
         // which is §2.4's first guard: the applier never runs a Leave.
