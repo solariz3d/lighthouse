@@ -2298,25 +2298,81 @@
       "key": "consonance/src-tauri/src/graph.rs\u0000row(\"D999\", \"n3\", true, \"d1\", \"C:/other/handback/h3.md\"),\u0000#1"
     },
     {
-      "file": "consonance/src-tauri/src/main.rs",
+      "file": "consonance/src-tauri/src/intake.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
       "text": "assert_eq!(g(r\"\\\\?\\C:\\a\\core\\main.md\"), r\"C:\\a\\core\\main.md\", \"a verbatim drive path\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(g(r\"\\\\?\\C:\\a\\core\\main.md\"), r\"C:\\a\\core\\main.md\", \"a verbatim drive path\");\u0000#1"
+      "key": "consonance/src-tauri/src/intake.rs\u0000assert_eq!(g(r\"\\\\?\\C:\\a\\core\\main.md\"), r\"C:\\a\\core\\main.md\", \"a verbatim drive path\");\u0000#1"
     },
     {
-      "file": "consonance/src-tauri/src/main.rs",
+      "file": "consonance/src-tauri/src/intake.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
       "text": "assert_eq!(g(r\"C:\\a\\core\\main.md\"), r\"C:\\a\\core\\main.md\", \"a plain path is untouched\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(g(r\"C:\\a\\core\\main.md\"), r\"C:\\a\\core\\main.md\", \"a plain path is untouched\");\u0000#1"
+      "key": "consonance/src-tauri/src/intake.rs\u0000assert_eq!(g(r\"C:\\a\\core\\main.md\"), r\"C:\\a\\core\\main.md\", \"a plain path is untouched\");\u0000#1"
     },
     {
-      "file": "consonance/src-tauri/src/main.rs",
+      "file": "consonance/src-tauri/src/intake.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
       "text": "assert_eq!(gates_doc_from(Some(Path::new(\"C:/r\")), |_: &Path| false), fallback, \"a missing file is not named as if it were there\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(gates_doc_from(Some(Path::new(\"C:/r\")), |_: &Path| false), fallback, \"a missing file is not named as if it were there\");\u0000#1"
+      "key": "consonance/src-tauri/src/intake.rs\u0000assert_eq!(gates_doc_from(Some(Path::new(\"C:/r\")), |_: &Path| false), fallback, \"a missing file is not named as if it were there\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/intake.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(p, vec![PathBuf::from(\"C:\\\\Users\\\\u\\\\Downloads\\\\t180-wt-o581\"), PathBuf::from(\"C:/Users/u/Desktop/lighthouse/MAP.md\"), PathBuf::from(\"C:/Users/u/x/y\")]);",
+      "key": "consonance/src-tauri/src/intake.rs\u0000assert_eq!(p, vec![PathBuf::from(\"C:\\\\Users\\\\u\\\\Downloads\\\\t180-wt-o581\"), PathBuf::from(\"C:/Users/u/Desktop/lighthouse/MAP.md\"), PathBuf::from(\"C:/Users/u/x/y\")]);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/intake.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert!(s.contains(\"# The map of what you are about to change\") && s.contains(\"## t180 — `C:/x/t180/MAP.md`\") && s.contains(\"WHOLE-BODY\"));",
+      "key": "consonance/src-tauri/src/intake.rs\u0000assert!(s.contains(\"# The map of what you are about to change\") && s.contains(\"## t180 — `C:/x/t180/MAP.md`\") && s.contains(\"WHOLE-BODY\"));\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/intake.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert!(small.contains(\"- `C:/x/t180/MAP.md` (\") && small.contains(\"the t180 map did not fit this shell\"), \"{small}\");",
+      "key": "consonance/src-tauri/src/intake.rs\u0000assert!(small.contains(\"- `C:/x/t180/MAP.md` (\") && small.contains(\"the t180 map did not fit this shell\"), \"{small}\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/intake.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let cap = \"❯ [chair:MAIN] the first packet\\n[sent 2026-10-30]\\n\\ndone\\n\\n❯ [chair:MAIN] the second packet, on t180\\nSOURCES: x\\n[sent 2026-10-31]\\n\\nI read it and wrote C:\\\\a\\\\b\\n\\n❯ [keep-warm visit — not work] reply ok\\n\\nok\\n\\n\";",
+      "key": "consonance/src-tauri/src/intake.rs\u0000let cap = \"❯ [chair:MAIN] the first packet\\n[sent 2026-10-30]\\n\\ndone\\n\\n❯ [chair:MAIN] the second packet, on t180\\nSOURCES: x\\n[sent 2026-10-31]\\n\\nI read it and wrote C:\\\\a\\\\b\\n\\n❯ [keep-warm visit — not work] reply ok\\n\\nok\\n\\n\";\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/intake.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let m = RepoMap { label: \"lighthouse\", map: PathBuf::from(\"C:/x/lh/consonance/src-tauri/src/MAP.md\"), text: \"# Map\\nD585-MAP-IN-THE-WAKE\\n\".to_string() };",
+      "key": "consonance/src-tauri/src/intake.rs\u0000let m = RepoMap { label: \"lighthouse\", map: PathBuf::from(\"C:/x/lh/consonance/src-tauri/src/MAP.md\"), text: \"# Map\\nD585-MAP-IN-THE-WAKE\\n\".to_string() };\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/intake.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let m = RepoMap { label: \"t180\", map: PathBuf::from(\"C:/x/t180/MAP.md\"), text: \"# Map — t180\\nWHOLE-BODY\\n\".to_string() };",
+      "key": "consonance/src-tauri/src/intake.rs\u0000let m = RepoMap { label: \"t180\", map: PathBuf::from(\"C:/x/t180/MAP.md\"), text: \"# Map — t180\\nWHOLE-BODY\\n\".to_string() };\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/intake.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let p = packet_paths(\"Work in C:\\\\Users\\\\u\\\\Downloads\\\\t180-wt-o581, and see `C:/Users/u/Desktop/lighthouse/MAP.md`. Bash: /c/Users/u/x/y.\");",
+      "key": "consonance/src-tauri/src/intake.rs\u0000let p = packet_paths(\"Work in C:\\\\Users\\\\u\\\\Downloads\\\\t180-wt-o581, and see `C:/Users/u/Desktop/lighthouse/MAP.md`. Bash: /c/Users/u/x/y.\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/intake.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let repo = PathBuf::from(\"C:/r\");",
+      "key": "consonance/src-tauri/src/intake.rs\u0000let repo = PathBuf::from(\"C:/r\");\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2324,13 +2380,6 @@
       "verdict": "BENIGN-TEST",
       "text": "assert_eq!(latest_packet(cap), Some(\"[graph:D716 n1→n2] the second node's packet, C:\\\\a\"));",
       "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(latest_packet(cap), Some(\"[graph:D716 n1→n2] the second node's packet, C:\\\\a\"));\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(p, vec![PathBuf::from(\"C:\\\\Users\\\\u\\\\Downloads\\\\t180-wt-o581\"), PathBuf::from(\"C:/Users/u/Desktop/lighthouse/MAP.md\"), PathBuf::from(\"C:/Users/u/x/y\")]);",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(p, vec![PathBuf::from(\"C:\\\\Users\\\\u\\\\Downloads\\\\t180-wt-o581\"), PathBuf::from(\"C:/Users/u/Desktop/lighthouse/MAP.md\"), PathBuf::from(\"C:/Users/u/x/y\")]);\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2448,20 +2497,6 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "assert!(s.contains(\"# The map of what you are about to change\") && s.contains(\"## t180 — `C:/x/t180/MAP.md`\") && s.contains(\"WHOLE-BODY\"));",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert!(s.contains(\"# The map of what you are about to change\") && s.contains(\"## t180 — `C:/x/t180/MAP.md`\") && s.contains(\"WHOLE-BODY\"));\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert!(small.contains(\"- `C:/x/t180/MAP.md` (\") && small.contains(\"the t180 map did not fit this shell\"), \"{small}\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert!(small.contains(\"- `C:/x/t180/MAP.md` (\") && small.contains(\"the t180 map did not fit this shell\"), \"{small}\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "const FILE: &str = \"C:/room/exo_memory/research/zz_update.md\";",
       "key": "consonance/src-tauri/src/main.rs\u0000const FILE: &str = \"C:/room/exo_memory/research/zz_update.md\";\u0000#1"
     },
@@ -2471,13 +2506,6 @@
       "verdict": "BENIGN-TEST",
       "text": "let cap = \"❯ [chair:MAIN] the first node's packet\\n[sent 2026-12-14]\\n\\ndone\\n\\n❯ [graph:D716 n1→n2] the second node's packet, C:\\\\a\\n[sent 2026-12-14]\\n\\nreply\\n\\n\";",
       "key": "consonance/src-tauri/src/main.rs\u0000let cap = \"❯ [chair:MAIN] the first node's packet\\n[sent 2026-12-14]\\n\\ndone\\n\\n❯ [graph:D716 n1→n2] the second node's packet, C:\\\\a\\n[sent 2026-12-14]\\n\\nreply\\n\\n\";\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let cap = \"❯ [chair:MAIN] the first packet\\n[sent 2026-10-30]\\n\\ndone\\n\\n❯ [chair:MAIN] the second packet, on t180\\nSOURCES: x\\n[sent 2026-10-31]\\n\\nI read it and wrote C:\\\\a\\\\b\\n\\n❯ [keep-warm visit — not work] reply ok\\n\\nok\\n\\n\";",
-      "key": "consonance/src-tauri/src/main.rs\u0000let cap = \"❯ [chair:MAIN] the first packet\\n[sent 2026-10-30]\\n\\ndone\\n\\n❯ [chair:MAIN] the second packet, on t180\\nSOURCES: x\\n[sent 2026-10-31]\\n\\nI read it and wrote C:\\\\a\\\\b\\n\\n❯ [keep-warm visit — not work] reply ok\\n\\nok\\n\\n\";\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2525,29 +2553,8 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "let m = RepoMap { label: \"lighthouse\", map: PathBuf::from(\"C:/x/lh/consonance/src-tauri/src/MAP.md\"), text: \"# Map\\nD585-MAP-IN-THE-WAKE\\n\".to_string() };",
-      "key": "consonance/src-tauri/src/main.rs\u0000let m = RepoMap { label: \"lighthouse\", map: PathBuf::from(\"C:/x/lh/consonance/src-tauri/src/MAP.md\"), text: \"# Map\\nD585-MAP-IN-THE-WAKE\\n\".to_string() };\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let m = RepoMap { label: \"t180\", map: PathBuf::from(\"C:/x/t180/MAP.md\"), text: \"# Map — t180\\nWHOLE-BODY\\n\".to_string() };",
-      "key": "consonance/src-tauri/src/main.rs\u0000let m = RepoMap { label: \"t180\", map: PathBuf::from(\"C:/x/t180/MAP.md\"), text: \"# Map — t180\\nWHOLE-BODY\\n\".to_string() };\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "let out = \"consonance close · D · C:\\\\data -> C:\\\\state\\n published: main 1a2b3c4 -> origin (was 9486b30)\\n remote confirms: refs/heads/main = 1a2b3c4 (asked the remote, not the push)\\n\";",
       "key": "consonance/src-tauri/src/main.rs\u0000let out = \"consonance close · D · C:\\\\data -> C:\\\\state\\n published: main 1a2b3c4 -> origin (was 9486b30)\\n remote confirms: refs/heads/main = 1a2b3c4 (asked the remote, not the push)\\n\";\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let p = packet_paths(\"Work in C:\\\\Users\\\\u\\\\Downloads\\\\t180-wt-o581, and see `C:/Users/u/Desktop/lighthouse/MAP.md`. Bash: /c/Users/u/x/y.\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000let p = packet_paths(\"Work in C:\\\\Users\\\\u\\\\Downloads\\\\t180-wt-o581, and see `C:/Users/u/Desktop/lighthouse/MAP.md`. Bash: /c/Users/u/x/y.\");\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2562,13 +2569,6 @@
       "verdict": "BENIGN-TEST",
       "text": "let rec = [kept(\"c88002b1-74d8\", \"C:/Consonance/instances/sibling-a\"), kept(\"blank\", \" \"), kept(\"room\", \"C:/rooms/x\")];",
       "key": "consonance/src-tauri/src/main.rs\u0000let rec = [kept(\"c88002b1-74d8\", \"C:/Consonance/instances/sibling-a\"), kept(\"blank\", \" \"), kept(\"room\", \"C:/rooms/x\")];\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let repo = PathBuf::from(\"C:/r\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000let repo = PathBuf::from(\"C:/r\");\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",

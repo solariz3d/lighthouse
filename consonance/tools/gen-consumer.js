@@ -565,7 +565,7 @@ const WORKSHOP = {
     'consonance/src-tauri/src/base.rs': [
       ['the_map_walk_reaches_the_repo_maps_when_no_data_dir_map_exists', 'asserts the committed seat maps of this room'],
     ],
-    'consonance/src-tauri/src/main.rs': [
+    'consonance/src-tauri/src/intake.rs': [
       ['the_index_window_is_a_prefix_so_its_date_range_is_not_a_lie', 'the shelf is built from the room record'],
       ['the_index_window_is_newest_first_by_date_not_by_path', 'the shelf is built from the room record'],
       ['the_librarian_intake_names_its_own_map_by_path', 'reads the librarian map file of this room'],
