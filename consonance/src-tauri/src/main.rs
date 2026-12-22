@@ -8876,7 +8876,7 @@ fn ensure_resume_cwd(pane: &str, cwd: &str) -> Result<ResumeCwd, String> {
 /// P1, D058 — where a seat lives, and the one keep predicate. Against the real functions and a
 /// scratch data + instances root of their own; `resume_pane` and `pty_kill` are `#[tauri::command]`s
 /// taking `State`s, so their WIRING is asserted against the source, the method
-/// `the_seat_refusal_sits_at_the_one_funnel_and_before_the_pty` already uses.
+/// `no_seat_wakes_once_the_close_has_begun` also uses (D758: the row this first named went with READ-ONLY).
 #[cfg(test)]
 mod where_a_seat_lives_tests {
     use super::*;
@@ -29571,25 +29571,8 @@ mod no_console_tests {
 
 }
 
-/// **P-DIVERGED — the app's wiring.** D757 removed the stick's commands these rows read; the withheld-seat line's
-/// wiring is what is left, and `sync_launch::withheld_tests` tests the line itself.
-#[cfg(test)]
-mod diverged_wiring_tests {
-    use std::fs;
-
-    fn body_of(src: &str, sig: &str) -> String {
-        let after = src.split(sig).nth(1).unwrap_or_else(|| panic!("no {sig} — re-point this test"));
-        after[..after.find("\n}\n").expect("no end of function")].to_string()
-    }
-
-    /// (e) The withheld-seat line is chosen by the one formatter that knows a stick hold from READ-ONLY.
-    #[test]
-    fn the_withheld_seat_line_says_why_the_seats_are_withheld() {
-        let src = fs::read_to_string("src/main.rs").unwrap();
-        let body = body_of(&src, concat!("fn seats", "_withheld("));
-        assert!(body.contains(concat!("sync_launch::withheld", "_line(")), "a stick hold still reads READ-ONLY");
-    }
-}
+// P-DIVERGED's wiring rows: D757 removed the stick's commands they read, and D758 the withheld-seat line's wiring
+// (`seats_withheld`, `withheld_line`), the last thing the module pinned; the module went with it.
 
 #[cfg(test)]
 mod leave_wiring_tests {
