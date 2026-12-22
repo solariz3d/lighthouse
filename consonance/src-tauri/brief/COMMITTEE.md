@@ -72,6 +72,14 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
   checkout; own only the files your packet names.
   Why: a shared index let a commit carry another seat's staged files at `38ae5c2` (2026-09-04,
   `exo_memory/handback/p-d007-smallfixes_2026-09-04.md` §10), and K registered per-seat worktrees as the answer.
+- When the packet names a leads file (`LEADS: exo_memory/loop/leads_…`: what the planning seats suspect), look before you hear it. Open
+  the files the packet names, write a few lines to the `read_…` path on the same line (what is there, what you would do, what could break), in
+  your worktree, and commit it. Then open the leads, and drop any of them freely. Until your read is on disk
+  `consonance/hooks/leads-lock.js` refuses you the file and says what to write. No leads file: no read is owed.
+  - Your helpers are under the same rule: give one the goal, the score and its files, never the leads or your read before its own answer
+    is in. When you want a guess checked, say it to the helper in your own words as a guess; it cannot open the file.
+  - The hand-back says in one line what the leads changed in your plan: nothing, or what.
+  Why: `BUILDING.md`, "What a dispatch carries", item 11.
 - Copy live data into a worktree; do not link it. If a link is unavoidable, remove it yourself before you hand the
   tree over, and say so in the hand-back.
   Why: removing a worktree can delete a junction's target; t180's `reads/` was emptied that way, cause inferred
