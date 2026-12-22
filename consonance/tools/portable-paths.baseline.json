@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 528,
+    "BENIGN-TEST": 523,
     "BENIGN-FIXTURE": 14,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -62,90 +62,6 @@
       "verdict": "BENIGN-TEST",
       "text": "assert.deepEqual(G.words('rm -rf \"C:/a b\"/* \\'q r\\''), ['rm', '-rf', 'C:/a b/*', 'q r'], 'a quoted piece and the glob after it are ONE word');",
       "key": "consonance/hooks/delete-gate.test.js\u0000assert.deepEqual(G.words('rm -rf \"C:/a b\"/* \\'q r\\''), ['rm', '-rf', 'C:/a b/*', 'q r'], 'a quoted piece and the glob after it are ONE word');\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/dirs.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert.deepStrictEqual(run(HOOKS[2], ['DATA', 'RETURNS', 'STATEDIR'], { USERPROFILE: h, VANTAGE_DATA: 'E:\\\\v', RETURN_LEDGER: 'E:\\\\r.jsonl', RETURN_STATE_DIR: 'E:\\\\s' }), { DATA: 'E:\\\\v', RETURNS: 'E:\\\\r.jsonl', STATEDIR: 'E:\\\\s' });",
-      "key": "consonance/hooks/dirs.test.js\u0000assert.deepStrictEqual(run(HOOKS[2], ['DATA', 'RETURNS', 'STATEDIR'], { USERPROFILE: h, VANTAGE_DATA: 'E:\\\\v', RETURN_LEDGER: 'E:\\\\r.jsonl', RETURN_STATE_DIR: 'E:\\\\s' }), { DATA: 'E:\\\\v', RETURNS: 'E:\\\\r.jsonl', STATEDIR: 'E:\\\\s' });\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/dirs.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert.strictEqual(run(HOOKS[1], ['DATA'], { USERPROFILE: h, CONSONANCE_DATA: 'E:\\\\ov' }).DATA, 'E:\\\\ov');",
-      "key": "consonance/hooks/dirs.test.js\u0000assert.strictEqual(run(HOOKS[1], ['DATA'], { USERPROFILE: h, CONSONANCE_DATA: 'E:\\\\ov' }).DATA, 'E:\\\\ov');\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/dirs.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert.strictEqual(run(HOOKS[2], ['DATA', 'RETURNS'], { USERPROFILE: h, VANTAGE_DATA: 'E:\\\\v' }).RETURNS, `${h}\\\\.consonance\\\\return_ledger.jsonl`);",
-      "key": "consonance/hooks/dirs.test.js\u0000assert.strictEqual(run(HOOKS[2], ['DATA', 'RETURNS'], { USERPROFILE: h, VANTAGE_DATA: 'E:\\\\v' }).RETURNS, `${h}\\\\.consonance\\\\return_ledger.jsonl`);\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/dirs.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert.strictEqual(run(HOOKS[3], ['LEDGER'], { USERPROFILE: h, SOURCED_LEDGER: 'E:\\\\l.jsonl' }).LEDGER, 'E:\\\\l.jsonl');",
-      "key": "consonance/hooks/dirs.test.js\u0000assert.strictEqual(run(HOOKS[3], ['LEDGER'], { USERPROFILE: h, SOURCED_LEDGER: 'E:\\\\l.jsonl' }).LEDGER, 'E:\\\\l.jsonl');\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/dirs.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert.strictEqual(run(HOOKS[4], ['DATA'], { USERPROFILE: h, CONSONANCE_DATA: 'E:\\\\ov' }).DATA, 'E:\\\\ov');",
-      "key": "consonance/hooks/dirs.test.js\u0000assert.strictEqual(run(HOOKS[4], ['DATA'], { USERPROFILE: h, CONSONANCE_DATA: 'E:\\\\ov' }).DATA, 'E:\\\\ov');\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/dirs.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert.strictEqual(run(HOOKS[5], ['DATA'], { USERPROFILE: h }).DATA, `${h}\\\\.consonance`, 'blind.js without the override: the app\\'s default, never C:\\\\Consonance');",
-      "key": "consonance/hooks/dirs.test.js\u0000assert.strictEqual(run(HOOKS[5], ['DATA'], { USERPROFILE: h }).DATA, `${h}\\\\.consonance`, 'blind.js without the override: the app\\'s default, never C:\\\\Consonance');\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/dirs.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert.strictEqual(run(HOOKS[5], ['DATA'], { USERPROFILE: h, CONSONANCE_DATA: 'E:\\\\ov' }).DATA, 'E:\\\\ov');",
-      "key": "consonance/hooks/dirs.test.js\u0000assert.strictEqual(run(HOOKS[5], ['DATA'], { USERPROFILE: h, CONSONANCE_DATA: 'E:\\\\ov' }).DATA, 'E:\\\\ov');\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/dirs.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "const named = home({ '.consonance.json': '\\uFEFF' + JSON.stringify({ data_dir: ' D:\\\\X\\\\data ', instances_dir: 'D:\\\\X\\\\inst' }) });",
-      "key": "consonance/hooks/dirs.test.js\u0000const named = home({ '.consonance.json': '\\uFEFF' + JSON.stringify({ data_dir: ' D:\\\\X\\\\data ', instances_dir: 'D:\\\\X\\\\inst' }) });\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/dirs.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "for (const h of HOOKS) { const f = resolver(h, { USERPROFILE: named }); assert.strictEqual(f('data_dir', '.consonance'), 'D:\\\\X\\\\data', h); assert.strictEqual(f('instances_dir', 'claude-instances'), 'D:\\\\X\\\\inst', h); }",
-      "key": "consonance/hooks/dirs.test.js\u0000for (const h of HOOKS) { const f = resolver(h, { USERPROFILE: named }); assert.strictEqual(f('data_dir', '.consonance'), 'D:\\\\X\\\\data', h); assert.strictEqual(f('instances_dir', 'claude-instances'), 'D:\\\\X\\\\inst', h); }\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/dirs.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "for (const h of HOOKS) assert.ok(!/['\"]C:(\\\\\\\\|\\/)Consonance|path\\.join\\('C:'/.test(text(h).replace(/^\\s*(\\/\\/|\\*).*$/gm, '')), `${h} names no C:\\\\Consonance path in its code`);",
-      "key": "consonance/hooks/dirs.test.js\u0000for (const h of HOOKS) assert.ok(!/['\"]C:(\\\\\\\\|\\/)Consonance|path\\.join\\('C:'/.test(text(h).replace(/^\\s*(\\/\\/|\\*).*$/gm, '')), `${h} names no C:\\\\Consonance path in its code`);\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/dirs.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "test('row 1: one rule — the D273 block is the same text in all five hooks, and none still names C:\\\\Consonance', () => {",
-      "key": "consonance/hooks/dirs.test.js\u0000test('row 1: one rule — the D273 block is the same text in all five hooks, and none still names C:\\\\Consonance', () => {\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/dirs.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "test('row 5: a real hook in a stranger\\'s home (sourced-stop, no override) writes its ledger under THAT home, never C:\\\\Consonance', () => {",
-      "key": "consonance/hooks/dirs.test.js\u0000test('row 5: a real hook in a stranger\\'s home (sourced-stop, no override) writes its ledger under THAT home, never C:\\\\Consonance', () => {\u0000#1"
     },
     {
       "file": "consonance/hooks/dispatch-gate.test.js",
@@ -424,6 +340,13 @@
       "file": "consonance/hooks/push-gate.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "assert.deepEqual(G.pushTargets(c, 'C:/x'), [], `not read as a push: ${c}`);",
+      "key": "consonance/hooks/push-gate.test.js\u0000assert.deepEqual(G.pushTargets(c, 'C:/x'), [], `not read as a push: ${c}`);\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/push-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "assert.deepEqual(G.pushTargets(c, 'C:/x'), [], c);",
       "key": "consonance/hooks/push-gate.test.js\u0000assert.deepEqual(G.pushTargets(c, 'C:/x'), [], c);\u0000#1"
     },
@@ -438,6 +361,13 @@
       "file": "consonance/hooks/push-gate.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "assert.equal(G.pushTargets('git -C \"(\" push', 'C:/x')[0].dir, path.resolve('C:/x', '('), 'a folder named with a bracket is still the folder');",
+      "key": "consonance/hooks/push-gate.test.js\u0000assert.equal(G.pushTargets('git -C \"(\" push', 'C:/x')[0].dir, path.resolve('C:/x', '('), 'a folder named with a bracket is still the folder');\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/push-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "assert.equal(G.pushTargets('git push origin :old', 'C:/x')[0].deleting, true, 'a delete of a remote ref sends nothing of ours');",
       "key": "consonance/hooks/push-gate.test.js\u0000assert.equal(G.pushTargets('git push origin :old', 'C:/x')[0].deleting, true, 'a delete of a remote ref sends nothing of ours');\u0000#1"
     },
@@ -447,6 +377,13 @@
       "verdict": "BENIGN-TEST",
       "text": "const one = (c) => G.pushTargets(c, 'C:/x').length;",
       "key": "consonance/hooks/push-gate.test.js\u0000const one = (c) => G.pushTargets(c, 'C:/x').length;\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/push-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const shape = (c) => G.pushTargets(c, 'C:/x').map((t) => `${t.remote}/${t.src}`);",
+      "key": "consonance/hooks/push-gate.test.js\u0000const shape = (c) => G.pushTargets(c, 'C:/x').map((t) => `${t.remote}/${t.src}`);\u0000#1"
     },
     {
       "file": "consonance/hooks/release-chime.test.js",
@@ -475,27 +412,6 @@
       "verdict": "BENIGN-TEST",
       "text": "const cmds = ['git push origin main', 'git -C C:/Users/x/lighthouse push origin main', 'cd /c/repo && git push origin main', 'git push origin HEAD:main', 'git push -u origin main', 'git push', 'git push origin main 2>&1 | tail -3',",
       "key": "consonance/hooks/release-chime.test.js\u0000const cmds = ['git push origin main', 'git -C C:/Users/x/lighthouse push origin main', 'cd /c/repo && git push origin main', 'git push origin HEAD:main', 'git push -u origin main', 'git push', 'git push origin main 2>&1 | tail -3',\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/release-chime.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "delete process.env.CONSONANCE_DATA; assert.equal(C.dataDir({ data_dir: ' C:\\\\cfg ' }), 'C:\\\\cfg');",
-      "key": "consonance/hooks/release-chime.test.js\u0000delete process.env.CONSONANCE_DATA; assert.equal(C.dataDir({ data_dir: ' C:\\\\cfg ' }), 'C:\\\\cfg');\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/release-chime.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "process.env.CONSONANCE_DATA = ' C:\\\\envdata '; assert.equal(C.dataDir({ data_dir: 'C:\\\\cfg' }), 'C:\\\\envdata');",
-      "key": "consonance/hooks/release-chime.test.js\u0000process.env.CONSONANCE_DATA = ' C:\\\\envdata '; assert.equal(C.dataDir({ data_dir: 'C:\\\\cfg' }), 'C:\\\\envdata');\u0000#1"
-    },
-    {
-      "file": "consonance/hooks/release-chime.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "process.env.USERPROFILE = 'C:\\\\Users\\\\someone'; assert.equal(C.dataDir({}).replace(/\\\\/g, '/'), 'C:/Users/someone/.consonance');",
-      "key": "consonance/hooks/release-chime.test.js\u0000process.env.USERPROFILE = 'C:\\\\Users\\\\someone'; assert.equal(C.dataDir({}).replace(/\\\\/g, '/'), 'C:/Users/someone/.consonance');\u0000#1"
     },
     {
       "file": "consonance/hooks/reply-slot.js",
@@ -1640,6 +1556,13 @@
       "key": "consonance/hooks/tier-gate.test.js\u0000for (const body of ['- CM reads the sizes the app writes (src/export/trackfiles.js:179-194)', 'BASE: C:/t180 2406936 (src/export/layouts.js:76-77)',\u0000#1"
     },
     {
+      "file": "consonance/hooks/tier-gate.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "for (const item of ['research/x.md', '`exo_memory/research/x_2026-12-22.md:40-54`: when a review stops', 'C:/room/exo_memory/research/x.md', 'C:\\\\room\\\\exo_memory\\\\research\\\\x.md', '[the read](research/x.md)', '\"research/sub/x.md\"',",
+      "key": "consonance/hooks/tier-gate.test.js\u0000for (const item of ['research/x.md', '`exo_memory/research/x_2026-12-22.md:40-54`: when a review stops', 'C:/room/exo_memory/research/x.md', 'C:\\\\room\\\\exo_memory\\\\research\\\\x.md', '[the read](research/x.md)', '\"research/sub/x.md\"',\u0000#1"
+    },
+    {
       "file": "consonance/import-instance.ps1",
       "detector": "DRIVE",
       "verdict": "REVIEW",
@@ -2072,6 +1995,13 @@
       "verdict": "BENIGN-TEST",
       "text": "base: vec![(\"C:/w/lighthouse\".into(), B7.into())],",
       "key": "consonance/src-tauri/src/graph_gates.rs\u0000base: vec![(\"C:/w/lighthouse\".into(), B7.into())],\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph_gates.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const OLDER: &str = \"# hand-back\\nVERDICT: HOLD\\nBASE: V abcdef1\\nsee C:\\\\Consonance\\\\private\\\\notes.md\\nNEXT: y when z\\n\";",
+      "key": "consonance/src-tauri/src/graph_gates.rs\u0000const OLDER: &str = \"# hand-back\\nVERDICT: HOLD\\nBASE: V abcdef1\\nsee C:\\\\Consonance\\\\private\\\\notes.md\\nNEXT: y when z\\n\";\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/graph_gates.rs",
@@ -3788,6 +3718,41 @@
       "verdict": "BENIGN-TEST",
       "text": "assert.strictEqual(stringish({ data_dir: ' C:\\\\x ' }, 'data_dir'), 'C:\\\\x');",
       "key": "consonance/tools/tell-index.test.js\u0000assert.strictEqual(stringish({ data_dir: ' C:\\\\x ' }, 'data_dir'), 'C:\\\\x');\u0000#1"
+    },
+    {
+      "file": "consonance/ui/pane-buttons.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const KEPT = [{ pane: 'pane-a', cwd: 'C:/i/sibling-a', label: 'a' }, { pane: 'pane-b', cwd: 'C:/i/sibling-b', label: 'b' }, { pane: 'pane-r', cwd: 'C:/rooms/r', label: 'room' }];",
+      "key": "consonance/ui/pane-buttons.test.js\u0000const KEPT = [{ pane: 'pane-a', cwd: 'C:/i/sibling-a', label: 'a' }, { pane: 'pane-b', cwd: 'C:/i/sibling-b', label: 'b' }, { pane: 'pane-r', cwd: 'C:/rooms/r', label: 'room' }];\u0000#1"
+    },
+    {
+      "file": "consonance/ui/pane-buttons.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "harmonia: { spawn: 'spawn_harmonia', pane: 'harm-0000', cwd: 'C:/i/harmonia', words: 'Harmonia is already awake', button: 'wakeharmonia', box: 'harmoniapane' },",
+      "key": "consonance/ui/pane-buttons.test.js\u0000harmonia: { spawn: 'spawn_harmonia', pane: 'harm-0000', cwd: 'C:/i/harmonia', words: 'Harmonia is already awake', button: 'wakeharmonia', box: 'harmoniapane' },\u0000#1"
+    },
+    {
+      "file": "consonance/ui/pane-buttons.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "librarian: { spawn: 'spawn_librarian', pane: 'lib-00000', cwd: 'C:/i/librarian', words: 'the Librarian is already awake', button: 'wakelibrarian', box: 'librarianpane' },",
+      "key": "consonance/ui/pane-buttons.test.js\u0000librarian: { spawn: 'spawn_librarian', pane: 'lib-00000', cwd: 'C:/i/librarian', words: 'the Librarian is already awake', button: 'wakelibrarian', box: 'librarianpane' },\u0000#1"
+    },
+    {
+      "file": "consonance/ui/pane-buttons.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "main: { spawn: 'spawn_main', pane: 'main-0000', cwd: 'C:/i/main', words: 'the Main instance is already awake', button: 'wakemain', box: 'mainpane' },",
+      "key": "consonance/ui/pane-buttons.test.js\u0000main: { spawn: 'spawn_main', pane: 'main-0000', cwd: 'C:/i/main', words: 'the Main instance is already awake', button: 'wakemain', box: 'mainpane' },\u0000#1"
+    },
+    {
+      "file": "consonance/ui/pane-buttons.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "third_place: { spawn: 'spawn_third_place', pane: 'third-000', cwd: 'C:/i/third', words: 'the Third Place is already open', button: 'wakethirdplace', box: 'thirdplacepane' },",
+      "key": "consonance/ui/pane-buttons.test.js\u0000third_place: { spawn: 'spawn_third_place', pane: 'third-000', cwd: 'C:/i/third', words: 'the Third Place is already open', button: 'wakethirdplace', box: 'thirdplacepane' },\u0000#1"
     },
     {
       "file": "consonance/ui/pane-reopen.test.js",
