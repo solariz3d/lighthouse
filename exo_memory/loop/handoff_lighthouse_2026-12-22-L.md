@@ -14,14 +14,17 @@
 - **Open by default** (his 06:42): our work and notes stay public, gaps in our own guards included. Held back: a real way into his machines until fixed, passwords, his email, other people's work.
 - **L's app is not on tonight's last build.** His restart, after the Third Place is done. If it did not happen before he left, L's first launch next time builds it.
 
+## The other repo: carry-the-flame (PRIVATE)
+The Third Place's film work of tonight: episode one's intro. `solariz3d/carry-the-flame` main 39ae421 is pushed. Pull it on D. Whether its last open files of the night came in is said at the end of this file.
+
 ## The private carry
 Private release `l-to-d-private-2026-12-22` on solariz3d/t180-ai-driver (PRIVATE), as on 12-14. Check the zip against its `.sha256`, unzip, check `SHA256SUMS`, then:
 - `private\third_place\` into `C:\Consonance\private\third_place\`. Copy what D lacks; where both have a file, compare first.
 - `instances\librarian\notes\audit_code_2026-12-22\` into the librarian's notes: the faults held back for lap 2, never to be committed.
-- `memory_from_L\`: this seat's memory files on L. Add what D's lacks, with their lines in MEMORY.md; where both have one, keep the newer by its text. New tonight: `open-by-default`, `plan-after-the-landing`, `monthly-api-credit`; changed: `no-email-in-commands`, `usage-settings-stay-tight`, `opinions-get-the-check`, `opus-5-6-wager`.
+- `memory_from_L\<seat>\`: every seat's memory files on L (the folder is the seat's name on L; a sibling's is its folder id). Each goes to the same seat on D: add what it lacks, with its line in MEMORY.md; where both have one, keep the newer by its text. Changed tonight: the librarian's (below), builder A's (`sibling-3d57124e`: two), the Third Place's (three, `open-the-essay-before-mapping` among them). The librarian's new ones: `open-by-default`, `plan-after-the-landing`, `monthly-api-credit`; changed: `no-email-in-commands`, `usage-settings-stay-tight`, `opinions-get-the-check`, `opus-5-6-wager`.
 
 ## D must apply
-1. **Compaction windows, permanent (his 00:51, below).** In each seat's `.claude/settings.local.json` under D's instances folder: librarian `autoCompactWindow` 400000; O and P 600000. Read D's A, B, C, E values and bring them to 600000 if lower. The chair and Harmonia stay on the machine-wide 250000. The Third Place keeps `autoCompactEnabled: false` (his 12-06 09:58: "It should only be the third place with 1 mill limit no auto compact"); check that D has it.
+1. **Compaction windows, permanent (his 00:51, below).** In each seat's `.claude/settings.local.json` under D's instances folder: librarian `autoCompactWindow` 400000; O and P 600000. Read D's A, B, C, E values and bring them to 600000 if lower. The chair and Harmonia stay on the machine-wide 250000. The Third Place keeps `autoCompactEnabled: false` and, as on L, `idleCompaction: false` (his 12-06 09:58: "It should only be the third place with 1 mill limit no auto compact"); check that D has it.
    His words: "well lets keep it like that no matter what then, if you believe it could benefit us even if it costs us more, but in reality, i only ever talk to you as the lib, the orch doesnt need that big of a window as well since i dont talk to them, and they compact after every forward motion through the graph. They do not need to remember the details of the previous loop in their context because you as the lib send them all they need to know from it if it needs to be tweaked on the next pass. Same for harmonia, but third place and lib are different because the user talks to them the most."
 2. **Models.** `seat_models` in `~/.consonance.json`: E and O `fable` (he moved both on L, 00:46). His to confirm for D.
 3. **Effort.** He set every seat to xhigh on L with /effort. That is saved per machine; his to repeat on D.
