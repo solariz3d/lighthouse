@@ -13,11 +13,12 @@ in the public lighthouse repository):
 
 **Where they apply.** The six hook gates are Claude Code hooks registered in `%USERPROFILE%\.claude\settings.json`, which every Claude Code
 session on your machine reads, inside Consonance or not. The SOURCES gate, the reply slot, the dispatch gate and the wake gate only ever act on Consonance's own
-verbs and seats, so outside Consonance they do nothing. **The push gate and the delete gate are machine-wide:** they check every `git push` and every
-recursive delete that any Claude Code session runs, in any project.
+verbs and seats, so outside Consonance they do nothing. **The push gate, the delete gate and the address gate are machine-wide:** they check every `git push`,
+every recursive delete, and every command for the account's address, in any Claude Code session and any project.
 
-Every gate **fails open on its own error** (a broken hook never traps a seat), except two: the map gate in strict mode, which refuses
-rather than pass a hand-back it could not check (section 7); and the **push gate, which FAILS CLOSED on a push** (D677, 2026-11-15:
+Every gate **fails open on its own error** (a broken hook never traps a seat), except four: the map gate in strict mode, which refuses
+rather than pass a hand-back it could not check (section 7); the **delete gate**, for a delete it could not check (section 6); the
+**address gate**, for a command it could not check; and the **push gate, which FAILS CLOSED on a push** (D677, 2026-11-15:
 it once let a push through unscanned on "not a git repo"). A push it cannot scan, an error or a hang in the scan, is refused with the
 reason; what is not a push still passes. And no gate reads or logs a secret. The SOURCES gate and
 the reply slot check only that a source was OPENED in this turn — never whether it backs the claim. That part stays with the seat,
@@ -152,8 +153,8 @@ refusal names the file, the line, the commit and the kind of key, and **never th
 key cannot be taken back.
 
 **What counts as a push (L401).** A push is read when `git` is the command word, also after a keyword, a bracket standing alone, or
-`timeout` / `env` / `nohup` (`timeout 60 git push`, `if ($?) { git push }`). A redirection where the remote goes is taken for the
-remote and the whole history is scanned: write `git push origin 2>&1 | tail`.
+`timeout` / `env` / `nohup` (`timeout 60 git push`, `if ($?) { git push }`). A redirection, a lone `&` or a comment is
+never taken for the remote: `git push 2>&1 | tail` is scanned as a plain `git push`.
 
 **A refusal looks like:** `push refused (G1, credentials before a push): 1 line(s) this push would publish look like a credential …`.
 
@@ -189,8 +190,11 @@ target is held: a `LAP.json` hold on it, on a folder above it, or on a folder an
 hold with no reason, counts as held (it fails closed). Why: on 2026-12-13 three folders a hand-back said to leave were thinned by a
 hand pass, not a tool (`exo_memory/third_place/plan_sealed_scratch_2026-12-13.md` §6). The refusal reads `delete refused (L363, a
 hold): …` and names the folder, the reason and the `LAP.json`. **How to answer it:** leave the folder; only the seat that placed the
-hold releases it, by editing that `LAP.json`'s `hold` list and saying so in a hand-back. The walk for holds shares the gate's limits;
-past them the delete is allowed and recorded as unfinished, as the junction walk is.
+hold releases it, by editing that `LAP.json`'s `hold` list and saying so in a hand-back. The walk for holds shares the gate's limits.
+
+**It fails closed for a delete.** A tree too large to walk to the end, an error of the gate's own, and a `scratch.js` missing beside the
+hook refuse the delete and say which. **How to answer it:** delete the folders inside a large tree one at a time, then the folder itself;
+for a missing `scratch.js`, run `dev\shell\install.ps1 -Only delete-gate.js,scratch.js`.
 
 **To turn it off:** remove the `delete-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 
@@ -596,6 +600,23 @@ registered (`graph.rs`).
 your hand-back; the chair rewrites it and registers it again.
 
 **To turn it off:** remove the `graph-write-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
+
+## The address gate: the account's address stays out of commands
+
+**What.** A `PreToolUse` hook (`consonance/hooks/address-gate.js`) refuses a Bash, PowerShell or Monitor command that carries the
+address of the account signed in on this machine. A command lands in transcripts, logs and process lists, and often goes on to an
+outside service. The address is read from Claude Code's own account file each time and is written nowhere: not in the refusal, not in
+`<data>/address-gate.jsonl`, not in the repository.
+
+**It fails closed.** When the account file cannot be read, a command holding any mail address is refused, except `git@` and
+`noreply@` ones. A command with no address in it passes.
+
+**How to answer it:** leave the address out. A tool that needs it should read it from its own settings. If a command truly has to
+carry it, the person whose address it is runs it.
+
+**What it does not see:** an address inside a file the command reads, or one a script puts together as it runs.
+
+**To turn it off:** remove the `address-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 
 ## The leads lock: a builder looks before it hears our guesses
 
