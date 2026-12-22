@@ -20,7 +20,7 @@
 //   Bash / PowerShell    a command that names it (or a glob that matches it) and can show it. Listing, testing, staging or committing it,
 //                        a search for its name, and text that mentions it (a quoted message, a here-document) are not.
 //   Grep, grep -r, rg, git grep, and a listing piped into a reader   a search that prints lines and starts at or above the folder, unless its
-//                        globs leave the file out; a wide glob (loop/*.md) counts as one. Held only for a pane whose own piece is waiting;
+//                        globs leave the file out; a wide glob (all .md files) counts as one. Held only for a pane whose own piece is waiting;
 //                        the refusal gives the flag.
 // A HELPER (agent_id) may not open it by name while the seat's piece is open, even after the seat's read: a helper's answer is its last
 // message, so any time it can open the file is before its answer.

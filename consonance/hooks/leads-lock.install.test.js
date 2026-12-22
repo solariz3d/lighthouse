@@ -19,13 +19,13 @@ for (const [how, mark] of [['', ''], [' that starts with a byte order mark', '\u
     try {
       const file = path.join(home, '.claude', 'settings.json');
       fs.mkdirSync(path.dirname(file));
-      fs.writeFileSync(file, mark + JSON.stringify({ note: TEXT, env: { 'clé': TEXT }, hooks: { Stop: [{ hooks: [{ type: 'command', command: `node "C:/${TEXT}/mine.js"` }] }] } }, null, 2));
+      fs.writeFileSync(file, mark + JSON.stringify({ note: TEXT, env: { 'clé': TEXT }, hooks: { Stop: [{ hooks: [{ type: 'command', command: `node "/opt/${TEXT}/mine.js"` }] }] } }, null, 2));
       const r = spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', SCRIPT, '-Only', 'leads-lock.js'], { encoding: 'utf8', timeout: 100000, env: { ...process.env, USERPROFILE: home, HOME: home } });
       assert.strictEqual(r.status, 0, (r.stdout + r.stderr).slice(-2000));
       const s = JSON.parse(fs.readFileSync(file, 'utf8'));
       const mine = (s.hooks.PreToolUse || []).filter((g) => g.hooks.some((h) => JSON.stringify(h).includes('leads-lock.js')));
       assert.deepStrictEqual(mine.map((g) => g.matcher), [MATCHER], 'the hook was registered, so the file was written back');
-      assert.deepStrictEqual([s.note, s.env['clé'], s.hooks.Stop[0].hooks[0].command], [TEXT, TEXT, `node "C:/${TEXT}/mine.js"`]);
+      assert.deepStrictEqual([s.note, s.env['clé'], s.hooks.Stop[0].hooks[0].command], [TEXT, TEXT, `node "/opt/${TEXT}/mine.js"`]);
     } finally { fs.rmSync(home, { recursive: true, force: true }); }
   });
 }
