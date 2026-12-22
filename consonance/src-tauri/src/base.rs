@@ -145,18 +145,22 @@ fn get_state() -> Config {
     get_state_at(&config_path())
 }
 
-/// The settings at a given path (the command's is config_path(); the rows give a temp file, never the live one).
-fn get_state_at(path: &Path) -> Config {
+/// The settings file's text. Another program may hold it for a moment, so a read that fails is tried a few times; a missing file is not.
+fn read_settings_text(path: &Path) -> std::io::Result<String> {
     let mut read = fs::read_to_string(path);
     for _ in 0..4 {
-        // another program may hold it for a moment
         if !matches!(&read, Err(e) if e.kind() != std::io::ErrorKind::NotFound) {
             break;
         }
         std::thread::sleep(Duration::from_millis(40));
         read = fs::read_to_string(path);
     }
-    let s = match read {
+    read
+}
+
+/// The settings at a given path (the command's is config_path(); the rows give a temp file, never the live one).
+fn get_state_at(path: &Path) -> Config {
+    let s = match read_settings_text(path) {
         Ok(s) => s,
         // No file at all is a fresh machine, not a failure — defaults are correct and stay quiet.
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Config::default(),
@@ -222,7 +226,7 @@ fn save_config(cfg: Config) -> Result<(), String> {
 
 /// The save, at a given path (the command's is config_path(); the rows give a temp file, never the live one).
 fn save_config_at(path: &Path, cfg: &Config) -> Result<(), String> {
-    let existing = match fs::read_to_string(path) {
+    let existing = match read_settings_text(path) {
         Ok(s) => Some(s),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
         Err(e) => return Err(refuse_save(path, &format!("it could not be read ({e}), so it was NOT overwritten"))),
@@ -251,7 +255,7 @@ fn backup_before_save(path: &Path, old: &str) -> Result<PathBuf, String> {
     for n in 1..1000 {
         let p = path.with_file_name(if n == 1 { base.clone() } else { format!("{base}-{n}") });
         match fs::OpenOptions::new().write(true).create_new(true).open(&p) {
-            Ok(mut f) => return f.write_all(old.as_bytes()).map(|_| p.clone()).map_err(|e| format!("the backup {} could not be written ({e}), so it was NOT overwritten", p.display())),
+            Ok(mut f) => return f.write_all(old.as_bytes()).and_then(|_| f.sync_all()).map(|_| p.clone()).map_err(|e| format!("the backup {} could not be written ({e}), so it was NOT overwritten", p.display())),
             Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
             Err(e) => return Err(format!("the backup {} could not be made ({e}), so it was NOT overwritten", p.display())),
         }
@@ -783,7 +787,15 @@ fn apply_seed(
 ) -> Option<SeedOutcome> {
     let bytes = fs::read(src).ok()?;
     let bundled = content_fingerprint(&bytes);
-    let local = fs::read(target).ok().map(|b| content_fingerprint(&b));
+    let local = match fs::read(target) {
+        Ok(b) => Some(content_fingerprint(&b)),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+        // there and not readable now: it may be the keeper's edit, so nothing is written over it, and the next launch looks again
+        Err(e) => {
+            say_unsaved(Err(format!("{key} was not seeded: the copy in place could not be read ({e})")));
+            return None;
+        }
+    };
     let recorded = manifest.get(&key).and_then(|v| v.as_str()).and_then(|s| s.parse::<u64>().ok());
     let outcome = seed_decision(bundled, local, recorded);
     match outcome {
@@ -1289,7 +1301,7 @@ fn keep_newborn(pane: &str, cwd: &str, label: &str) {
 /// One change to the kept list: read, edit, write, under the one lock. A list that cannot be used is not edited and not
 /// written, and the error says why.
 fn edit_kept(edit: impl FnOnce(&mut Vec<KeptPane>)) -> Result<(), String> {
-    let _one = REGISTRY_WRITE.lock().unwrap_or_else(|e| e.into_inner());
+    let _one = harvest_guard::recover(REGISTRY_WRITE.lock());
     let mut kept = kept_checked()?;
     edit(&mut kept);
     write_registry(&kept_path(), &kept)
@@ -1366,7 +1378,7 @@ fn third_place_letter_at_open() -> Option<String> {
 /// A letters file that cannot be used assigns nothing and is not written (the error says why, and it is said on the board
 /// too); a letter that could not be saved is an error as well, because a letter held only in memory is handed out again.
 fn pane_letter(pane: &str) -> Result<String, String> {
-    let _one = REGISTRY_WRITE.lock().unwrap_or_else(|e| e.into_inner());
+    let _one = harvest_guard::recover(REGISTRY_WRITE.lock());
     let mut m = letters_checked().inspect_err(|why| registry_unusable(why))?;
     if let Some(l) = m.get(pane) {
         return Ok(l.clone());
@@ -3144,6 +3156,45 @@ mod whole_state_tests {
         let _ = fs::remove_dir_all(&d);
     }
 
+    /// An editor holds the card while the seeder looks, and lets go a moment later: a card that cannot be read is not a missing one.
+    #[cfg(windows)]
+    #[test]
+    fn an_edited_card_another_program_holds_for_a_moment_is_not_seeded_over() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let d = dir("seed_held");
+        let (src, target) = (d.join("bundled.md"), d.join("card.md"));
+        fs::write(&src, "the bundled card").unwrap();
+        fs::write(&target, "the edited card").unwrap();
+        let held = fs::OpenOptions::new().read(true).share_mode(0).open(&target).unwrap();
+        let free = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(60));
+            drop(held);
+        });
+        apply_seed(&src, &target, "cards/card.md".into(), &mut serde_json::Map::new());
+        free.join().unwrap();
+        assert_eq!(fs::read_to_string(&target).unwrap(), "the edited card");
+        let _ = fs::remove_dir_all(d);
+    }
+
+    /// Held for a moment by another program: the save waits it out, as the swap does.
+    #[cfg(windows)]
+    #[test]
+    fn a_save_waits_out_a_program_that_holds_the_settings_for_a_moment() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let d = dir("settings_moment");
+        let p = d.join(".consonance.json");
+        fs::write(&p, GOOD).unwrap();
+        let held = fs::OpenOptions::new().read(true).share_mode(0).open(&p).unwrap();
+        let free = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(60));
+            drop(held);
+        });
+        let got = save_config_at(&p, &Config { data_dir: "C:/other".into(), ..Config::default() });
+        free.join().unwrap();
+        assert_eq!(got, Ok(()));
+        let _ = fs::remove_dir_all(d);
+    }
+
     #[test]
     fn a_capture_whose_last_turn_grows_is_swapped_in_whole() {
         let d = dir("capture");
@@ -3235,12 +3286,23 @@ mod whole_state_tests {
         panic!("the fixture crash\nits second line");
     }
 
+    /// Run only by its row below: one place panics and is caught, over and over, and then another thread crashes.
     #[test]
-    fn a_crash_leaves_a_row_with_the_place_even_when_the_crashed_thread_holds_the_folders_lock() {
-        let d = dir("crash");
+    #[ignore = "the crashes themselves; the row below starts it"]
+    fn crash_child_after_a_loop() {
+        let Ok(data) = std::env::var(CRASH_CHILD) else { return };
+        set_dirs(&Config { data_dir: data, ..Config::default() });
+        for _ in 0..400 {
+            let _ = harvest_guard::guarded(|| -> () { panic!("the repeating one") });
+        }
+        panic!("the later crash");
+    }
+
+    /// The crash rows a child process leaves; a child that hangs fails the row.
+    fn rows_of_a_crash(d: &Path, child: &str) -> Vec<String> {
         let mut child = std::process::Command::new(std::env::current_exe().unwrap())
-            .args(["--ignored", "--exact", "whole_state_tests::crash_child"])
-            .env(CRASH_CHILD, &d)
+            .args(["--ignored", "--exact", &format!("whole_state_tests::{child}")])
+            .env(CRASH_CHILD, d)
             .creation_flags(NO_WINDOW)
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::null())
@@ -3255,8 +3317,23 @@ mod whole_state_tests {
             std::thread::sleep(Duration::from_millis(20));
         }
         let log = fs::read_to_string(d.join("persist.log")).unwrap_or_default();
-        let rows: Vec<&str> = log.lines().filter(|l| l.contains("CRASH")).collect();
-        assert_eq!(rows.len(), 1, "{log}");
+        log.lines().filter(|l| l.contains("CRASH")).map(String::from).collect()
+    }
+
+    #[test]
+    fn a_panic_caught_over_and_over_does_not_use_up_the_row_of_a_later_crash() {
+        let d = dir("crash_loop");
+        let rows = rows_of_a_crash(&d, "crash_child_after_a_loop");
+        assert_eq!(rows.iter().filter(|r| r.contains("the later crash")).count(), 1, "{} rows and none is the crash", rows.len());
+        assert!(rows.len() < 100, "{} rows: the repeating one fills the log", rows.len());
+        let _ = fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn a_crash_leaves_a_row_with_the_place_even_when_the_crashed_thread_holds_the_folders_lock() {
+        let d = dir("crash");
+        let rows = rows_of_a_crash(&d, "crash_child");
+        assert_eq!(rows.len(), 1, "{rows:?}");
         assert!(rows[0].contains("base.rs:") && rows[0].contains("the fixture crash") && rows[0].contains("its second line"), "{}", rows[0]);
         let _ = fs::remove_dir_all(&d);
     }
