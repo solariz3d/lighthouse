@@ -19,11 +19,9 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 ## Owed, held for his word (no busywork)
 - D724 leftovers: the soundrender guard leak, the stale "no water" row, the tower's in-frame pipeline flag, the trace's 120 s timers.
-- Owed on L: lap-open should take a t180 sha for a t180 lap (lap-open.js:20). WebView2 caret browsing vs t180 CHANGELOG:104.
 - The librarian carries: E §3(b), mcp board tests write the LIVE board; E §3(a), throttle order-dependence; A's welded board lines; D's 53 JS reds of 12-14.
 
 ## State, 12-19 11:3x D (D734-D739 detail is in this file's git history)
-- Held for his word (D739 land :93-96): P's 18 prose-reader probe rows, heavy-run exit 0 with cargo off PATH (O §5), the graph-write hook's false match, BUILDING.md per-node heading (O §4).
 - Lessons held: check every path a packet asks a node to write against its allow + hand-back + evidence + map/<L>.md; any src-creating node holds MAP.md; a second node on a shared branch inherits the first's hand-back (use a new branch); reviews of the private gate keep probe paths in evidence.
 - Going fresh at BUILDING.md:177-189’s triggers is his standing word (12-19 09:42; again 12-20 02:4x). Only a cut outside them (mid-lap, /compact, a test) needs his word for that seat.
 - D733 stays open, parked at his order (map_recall_lighthouse_2026-12-18-D.md:10); its STALE line in check 7 is true.
@@ -39,7 +37,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - CLEAR-OUT, his yes 14:40 (librarian/2026-12-22.md, section 14:40): 23 extra build folders (94.2 GB), 133 clean worktrees already on GitHub (81.7 GB). LIST FIRST (14:49): one line per folder, what it was for and set up with; it feeds the bench design. Then take P lists again (p-d761-lists-P), look inside each, check for junctions, plain git worktree remove. NOT: the 30 with changes or a commit only here, holds, .build/<letter>, the 5.4 GB stand-in game folder. With it: the janitor fix (prove it) and his bench SYSTEM: not a set of benches, a way of making them so any bench serves every later job; its first build covers every variation of its purpose (14:47, 14:49).
 - Asked, no answer yet, so neither goes ahead: raw pane log trim (256 MB a pane); programs left running when a seat closes.
 - Later laps: builders clean transcripts stop before their latest turns (C, F10); registration should refuse a folder entry without /**.
-- PAUSED: D760, the round hub, at his 13:22 word: lighthouse first. He said yes to the look at 13:23 (E_out). Graph at fdeee713a, landing packet packet_d760_landing_. No graph pass has rung. Work saved: A 271eeccd9 (spiral proven), B 791185c, C notes 67403e844, O c6f71e0ef, E C:/consonance-scratch/e-d760-eyes, P d9a376e on p-d760-land (canyon done). On resuming: the way in needs 21 to 23 m between two bays, and the ring grows a little from 14 cars (C's sums; A's S-bend not laid). Rulings: B draws the roof's top face, A the landing, C the underside and edge.
+- PAUSED: D760, LAST in his order. Since 15:01 it is the whole hub world, pass after pass: loop/map_hub_world_all_out_2026-12-22-D.md (READ FIRST into every packet). Its engine start button is HELD: nobody builds it before he has talked about it. Graph at fdeee713a, landing packet packet_d760_landing_. No graph pass has rung. Work saved: A 271eeccd9 (spiral proven), B 791185c, C notes 67403e844, O c6f71e0ef, E C:/consonance-scratch/e-d760-eyes, P d9a376e on p-d760-land (canyon done). On resuming: the way in needs 21 to 23 m between two bays, and the ring grows a little from 14 cars (C's sums; A's S-bend not laid). Rulings: B draws the roof's top face, A the landing, C the underside and edge.
 - His, open: Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48). backup/pre-redact-73e1429: never push; keep or delete is his.
 - Open by default (his 06:42): held back only a real way into his machines until fixed, passwords, his email, other people's work.
 
