@@ -366,7 +366,9 @@ const running = new Set();
 process.on('exit', () => { for (const c of running) { try { c.kill(); } catch (_) { /* already gone */ } } });
 function spawnFile(f, env) {
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, [f], { cwd: path.dirname(f), stdio: ['ignore', 'pipe', 'pipe'], env });
+    let child;
+    try { child = spawn(process.execPath, [f], { cwd: path.dirname(f), stdio: ['ignore', 'pipe', 'pipe'], env }); }
+    catch (e) { resolve({ code: 'timeout/signal', out: '', err: `the test file could not be started: ${e.message}` }); return; }   // this file's verdict, not the run's end
     running.add(child);
     const text = { stdout: '', stderr: '' };
     let stopped = false, failure = '';
@@ -522,7 +524,7 @@ async function classify(f, i) {
 //   // JS-SUITE: LONG                         one of the longest files: started first, so the run does not end waiting on it
 //
 // Neither changes how a file is classified. LONG is only an order: a wrong one costs seconds, never a verdict.
-// JOBS: --jobs N, else JS_SUITE_JOBS, else this machine's heavy-run concurrency, else half its logical CPUs. --jobs 1 is the old one-by-one run.
+// JOBS: --jobs N, else JS_SUITE_JOBS, else this machine's heavy-run concurrency, else half its logical CPUs. --jobs 1 runs them one by one, the LONG ones first.
 const SHARES = /^\s*(?:\/\/|#)\s*JS-SUITE:\s*SHARES\s+(.+)$/m;
 const LONG = /^\s*(?:\/\/|#)\s*JS-SUITE:\s*LONG\b/m;
 const relName = (f) => path.relative(ROOT, f).replace(/\\/g, '/');

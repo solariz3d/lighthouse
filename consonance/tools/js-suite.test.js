@@ -683,6 +683,19 @@ test('a file past its time limit is CRASHED and the files beside it keep their v
   assert.match(r.out, /1 green · 1 failed · 1 crashed/, r.out + r.err);
 });
 
+test('a file that cannot be started is CRASHED, and the files beside it keep their verdict', () => {
+  // Some start failures are thrown by spawn itself and not reported as an event; this makes b's one of them.
+  const pre = path.join(require('./scratch.js').mkdtemp('jssuite-pre-'), 'pre.js');
+  fs.writeFileSync(pre, 'const cp=require("child_process"),s=cp.spawn;cp.spawn=function(c,a,o){if(/b\\.test\\.js$/.test(String(a&&a[0])))throw new Error("spawn UNKNOWN");return s.call(this,c,a,o)};');
+  const was = process.env.NODE_OPTIONS;
+  process.env.NODE_OPTIONS = `--require "${pre.replace(/\\/g, '/')}"`;
+  let r;
+  try { r = run(tree({ 'a.test.js': GREEN, 'b.test.js': GREEN, 'c.test.js': FAILING })); } finally { if (was === undefined) delete process.env.NODE_OPTIONS; else process.env.NODE_OPTIONS = was; }
+  assert.strictEqual(r.code, 1, r.out + r.err);
+  assert.match(r.out, /1 green · 1 failed · 1 crashed/, r.out + r.err);
+  assert.match(r.out, /spawn UNKNOWN/, 'the reason must reach the reader');
+});
+
 test('--jobs that is not a whole number from 1 is refused', () => {
   for (const bad of ['0', 'x', '']) {
     const r = run(tree({ 'a.test.js': GREEN }), ['--jobs', bad]);
