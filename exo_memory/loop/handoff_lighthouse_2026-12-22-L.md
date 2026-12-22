@@ -6,3 +6,9 @@
 2. **Models.** `seat_models` in `~/.consonance.json`: E and O `fable` (he moved both on L, 00:46). His to confirm for D.
 3. **Effort.** He set every seat to xhigh on L with /effort. That is saved per machine; his to repeat on D.
 4. **The swarm helper.** `powershell -NoProfile -ExecutionPolicy Bypass -File dev/shell/install.ps1 -Only swarm-worker.md` after the pull. Without it D's builders cannot spawn a working helper.
+
+## D: find the codebase cleanup project (his 01:44 and 01:45, 12-22)
+His words: "what about cleaning up the codebase project what was it called"; "fkkkk prob desktop didnt push the as a journal to the repo".
+- Not found on origin after a fetch at 01:46 (D last pushed d01907fc6, 12-21 23:26), on main or the 60 newest branches, in notes, journals, loop, research or third_place.
+- On D, first thing: `git status` and `git log origin/main..HEAD` in the lighthouse checkout for anything not pushed, then search D's own chat transcripts (librarian, chair, Third Place, from 12-16 on) for his words about cleaning up the code. File what it was called and what he wanted, and push it.
+- Near matches, not it unless he says so: "cut the ceremony" (12-20, D748 to D750, done), "prune the room" (12-06, done), the Rattle refactor (held), the worktree cleanup (saved for another day).
