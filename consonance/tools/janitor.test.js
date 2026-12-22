@@ -1262,3 +1262,15 @@ test('(d) a build folder only part of which could be deleted is said in the ledg
     assert.match(ledger(s).find((l) => l.not_removed_build).why, /only part of/);
   } finally { fs.rmSync = real; scratch.rm(s.root); }
 });
+
+test('(e) a commit on a local branch that was never pushed keeps the worktree at the act, though a branch holds it', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-branch', true);
+    git(w.wt, 'commit', '-q', '--allow-empty', '-m', 'settled by hand'); ageWt(w.wt, 5);
+    const facts = (wt) => ({ ...J.removalFacts(wt), unlanded: 0 });   // cherry's blind spot, stated
+    assert.deepEqual([facts(w.wt).onlyHere, facts(w.wt).ownOnly], [1, 0], 'only the first of the two questions sees it');
+    assert.equal(whys(actOn(s, { e: [entryE(s, w)] }, { removalFacts: facts })), 'changed since the plan');
+    assert.equal(fs.existsSync(w.wt), true);
+  } finally { scratch.rm(s.root); }
+});
