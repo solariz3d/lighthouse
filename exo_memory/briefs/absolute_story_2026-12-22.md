@@ -1,6 +1,6 @@
 # The Absolute: the story, refreshed and drafted to the end (the Third Place, D, 2026-12-22)
 
-**Third pass, 14:0x.** The first version (13:2x) was too thin and got attributions wrong. His catch, 13:25: "i think you
+**Third pass, 13:4x.** The first version (13:2x) was too thin and got attributions wrong. His catch, 13:25: "i think you
 forgot a lot of the story already". A critic agent found lines I had credited to him that were the librarian's. The second
 version carried the whole record area by area. A second critic then confirmed the quotes and found hedges I had flattened, a pick
 he had reopened, and draft lines still wearing the wrong mark. Those are fixed in this pass. The marks below are my best effort,
