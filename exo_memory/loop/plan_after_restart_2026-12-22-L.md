@@ -4,12 +4,12 @@ His words, 02:21: "so besides whats in motion, maybe we should make a comprehens
 This file is the one list. It replaces the "Order" in map_code_audit_2026-12-22-L.md and "The queue after L398" in map_swarm_laps_2026-12-22-L.md; both stay as the detail behind it. The chair splits.
 
 ## READ FIRST (copy into every packet, the landing packet too)
-The list at the top of `exo_memory/loop/map_code_audit_2026-12-22-L.md`, plus this file's "Standard ways". Each builder also gets its own rows from `audit_full.json` on L, by path. The security rows stay on L until they are fixed; this repo is public.
+The list at the top of `exo_memory/loop/map_code_audit_2026-12-22-L.md`, plus this file's "Standard ways". **Our findings are claims, so they come second** (the leads lock): the packet gives the files and "Done when"; the piece's leads file, `loop/leads_<lap>_<node>_<date>.md`, only names the path of its findings on L: `C:\Consonance\instances\librarian\notes\audit_code_2026-12-22\piece_1.md` to `piece_6.md` (76, 23, 10, 8, 7 and 18 rows). Leave the patterns list in map_code_audit_2026-12-22-L.md (:21-32) out of the packets for the same reason. Nine security rows are held back for lap 2; this repo is public.
 
 ## 0. Before anything new
 1. L398 lands. 2. L399 lands. 3. Both pushed, checked on disk by the librarian. 4. Hooks installing themselves: his yes, 02:24, "Yes, let it". 5. One restart, hub closed.
-**After the restart, checked before lap 1 opens:** the running exe is built from the landed commit; a landed hook installed itself and left a row; each seat has its model, effort and window; one test message arrives in a pane.
-What it brings: Rust tests in 83.2 s, from 1,178.9 s (A, p-l398-rustsuite-A, GREEN, not landed yet). So a full Rust run stops being the thing a lap waits on.
+**All done. Restarted 03:31, checked 03:3x:** the running app was built 03:31:39 and holds the direct line (`change, pane, path`, asked of the app itself); hooks 42 of 43 live, owed none; models as he set them, librarian window 400k, builders 600k, all ten seats awake. The test message is the ring that opens lap 1.
+What it brings: at the landing, Rust in 138 s and JS in 150 s side by side (p-l398-land-R), from 1,178.9 s and 2,177.5 s. So a full Rust run stops being the thing a lap waits on.
 
 ## The order, and why it changed
 At 02:14 the order was: fixes, then the split. Better: **a few small fixes, the split, then the big fixes.** 58 of the 114 findings that break or risk something are in main.rs, and only one builder can hold that file. Fixes first means five builders wait on one. Split first means the big fixes go side by side. The cost: the waiting-messages fault lives one lap longer. No failed delivery is on the board since 12-01, but a message dropped by closing the app leaves no row, so nobody can say it has not happened. Until lap 2: close the app only when nothing is waiting.
@@ -26,7 +26,7 @@ At 02:14 the order was: fixes, then the split. Better: **a few small fixes, the 
 **The direct line: done before the restart** (his 02:48; built by the librarian, main 4887caa34, live once the app is rebuilt). `send_to_pane` with `change: true`: main.rs `pane_change_plan`, graph.rs `change_target`. First real use is its live test. Falsifier: over the next five laps, a change sent this way is built against the old packet, or a landing checks the old target.
 Hard part of piece 1: 29 places in main.rs read main.rs as text, and so do JS tests (send-gate, graph-write-gate, gen-consumer, jev-module, lap-row and maybe more). Give them one helper that reads all the app's files, first, or the move breaks tests while the app still works.
 
-**Also open from L398:** E's packet gate (`e-l398-refusals`) was left out for one line. The librarian fixed it and brought the branch up to main (ad629e6fb; 152 of 152 green in the three test files that read it), so it merges clean. **The chair rules first:** E's open question 1, "check it" with a "no" would pass silently for geometry, stored data, deletes and concurrency, which today's gate refuses. Then it lands in piece 6.
+**Also open from L398:** E's packet gate (`e-l398-refusals`) was left out for one line. The librarian fixed it and brought the branch up to main (ad629e6fb; 152 of 152 green in the three test files that read it), so it merges clean. **The chair rules first:** E's open question 1, "check it" with a "no" would pass silently for geometry, stored data, deletes and concurrency, which today's gate refuses. Then it lands in piece 6. The librarian's lean, not a ruling: keep today's refusal for those four, by E's own fix (refuse when the title names one of them).
 
 ## Lap 2: nothing gets lost (on the new files, side by side)
 **Add to the waiting-messages piece:** the seats' letters held for the Third Place's visit hour live in memory too (main.rs `b.held`, KeepWarmVisits), so a restart drops them. Seen 12-22: six were waiting at the restart, saved by hand.
