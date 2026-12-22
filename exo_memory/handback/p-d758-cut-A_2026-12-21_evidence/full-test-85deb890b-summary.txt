@@ -1,0 +1,5 @@
+warning: `consonance` (bin "consonance" test) generated 8 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 4 suggestions)
+test diverged_wiring_tests::the_withheld_seat_line_says_why_the_seats_are_withheld ... FAILED
+---- diverged_wiring_tests::the_withheld_seat_line_says_why_the_seats_are_withheld stdout ----
+thread 'diverged_wiring_tests::the_withheld_seat_line_says_why_the_seats_are_withheld' (22876) panicked at src\main.rs:29581:61:
+test result: FAILED. 1931 passed; 1 failed; 8 ignored; 0 measured; 0 filtered out; finished in 874.98s

@@ -1,0 +1,26 @@
+   Compiling consonance v0.2.0 (C:\consonance-scratch\a-d758-cut\consonance\src-tauri)
+src\main.rs:551:4: warning: function `sysdrive` is never used
+src\main.rs:962:4: warning: function `plog_skips` is never used
+src\main.rs:1332:4: warning: function `seat_launch_args` is never used
+src\main.rs:3622:4: warning: function `map_allowance_mode` is never used
+src\main.rs:7029:4: warning: function `map_allowance` is never used
+src\main.rs:7067:4: warning: function `map_reserve` is never used
+src\main.rs:7098:8: warning: methods `is_empty_body` and `label` are never used
+src\main.rs:7193:4: warning: function `map_section` is never used
+src\main.rs:8733:7: warning: constant `SLOWEST_RESUME_REFUSAL_MS` is never used
+src\main.rs:14988:8: warning: method `is_stamped` is never used
+src\main.rs:15810:8: warning: method `take_ready` is never used
+src\main.rs:16828:4: warning: function `delivery_note` is never used
+src\main.rs:18618:4: warning: function `visit_text` is never used
+src\main.rs:18935:4: warning: function `turn_reply_after` is never used
+src\mcp.rs:464:5: warning: field `tool_router` is never read
+src\mcp.rs:1091:8: warning: associated function `station_allows` is never used
+src\cochlea.rs:1974:8: warning: function `replay` is never used
+src\cochlea.rs:2034:12: warning: struct `Frame` is never constructed
+src\nowplaying.rs:107:12: warning: method `elapsed` is never used
+src\harvest_guard.rs:205:12: warning: methods `attempts`, `records`, `consecutive_panics`, and `last_attempt_ms` are never used
+src\graph.rs:295:8: warning: function `run_edge` is never used
+src\graph.rs:307:8: warning: function `packet_message` is never used
+src\graph.rs:364:8: warning: function `end_message` is never used
+warning: `consonance` (bin "consonance") generated 23 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.94s

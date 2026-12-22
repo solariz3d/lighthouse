@@ -1,0 +1,2 @@
+warning: `consonance` (bin "consonance" test) generated 8 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 4 suggestions)
+test result: ok. 1931 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 868.91s
