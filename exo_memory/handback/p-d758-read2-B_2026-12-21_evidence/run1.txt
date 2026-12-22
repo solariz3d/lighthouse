@@ -1,0 +1,4 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+together B1+B2b+B7+B8: rc 101 | test result: FAILED. 1932 passed; 4 failed; 8 ignored; 0 measured; 0 filtered out; finished in 869.17s | failed: l370_fixed_seat_retire_tests::each_fixed_seat_resumes_from_its_own_transcript_and_passes_that_decision_to_its_pane; l370_fixed_seat_retire_tests::the_spawn_funnel_opens_the_pty_straight_after_its_flight; leave_wiring_tests::a_session_end_during_the_keepers_close_joins_it_and_does_not_exit_on_the_shutdown_bound; leave_wiring_tests::the_shutdown_block_reason_says_the_app_is_closing_its_seats
+restored: 59d7f7961aae595b7e7b86c5450a67953e92225c
+rc=0

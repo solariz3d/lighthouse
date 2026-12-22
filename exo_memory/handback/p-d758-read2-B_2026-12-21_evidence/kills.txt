@@ -1,0 +1,19 @@
+== together-B1-B2b-B7-B8.txt: 1 Compiling consonance
+test l370_fixed_seat_retire_tests::each_fixed_seat_resumes_from_its_own_transcript_and_passes_that_decision_to_its_pane ... FAILED
+test l370_fixed_seat_retire_tests::the_spawn_funnel_opens_the_pty_straight_after_its_flight ... FAILED
+test leave_wiring_tests::a_session_end_during_the_keepers_close_joins_it_and_does_not_exit_on_the_shutdown_bound ... FAILED
+test leave_wiring_tests::the_shutdown_block_reason_says_the_app_is_closing_its_seats ... FAILED
+test result: FAILED. 1932 passed; 4 failed; 8 ignored; 0 measured; 0 filtered out; finished in 869.17s
+thread 'l370_fixed_seat_retire_tests::each_fixed_seat_resumes_from_its_own_transcript_and_passes_that_decision_to_its_pane' (15896) panicked at src\main.rs:33625:13:
+fn spawn_main( does not pass its resume decision to its pane
+thread 'l370_fixed_seat_retire_tests::the_spawn_funnel_opens_the_pty_straight_after_its_flight' (16596) panicked at src\main.rs:33638:9:
+something runs between the flight and the PTY: "    if std::env::var_os(\"ZZ_MUTANT_B1\").is_none() { drop(flight); plog(\"MUTANT-B1\"); return Err(\"withheld\".into()); }\n    "
+thread 'leave_wiring_tests::a_session_end_during_the_keepers_close_joins_it_and_does_not_exit_on_the_shutdown_bound' (28492) panicked at src\main.rs:29710:9:
+the join does not wait out the running Leave's bound
+thread 'leave_wiring_tests::the_shutdown_block_reason_says_the_app_is_closing_its_seats' (27548) panicked at src\main.rs:29683:9:
+the shutdown screen's reason is not the close's own words
+== together-B4.txt: 1 Compiling consonance
+test l370_fixed_seat_retire_tests::each_fixed_seat_resumes_from_its_own_transcript_and_passes_that_decision_to_its_pane ... FAILED
+test result: FAILED. 1935 passed; 1 failed; 8 ignored; 0 measured; 0 filtered out; finished in 863.50s
+thread 'l370_fixed_seat_retire_tests::each_fixed_seat_resumes_from_its_own_transcript_and_passes_that_decision_to_its_pane' (26100) panicked at src\main.rs:33622:13:
+fn spawn_librarian( reads another seat's transcript for its resume

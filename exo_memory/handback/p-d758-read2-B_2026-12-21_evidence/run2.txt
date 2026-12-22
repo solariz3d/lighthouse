@@ -1,0 +1,4 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+together B4: rc 101 | test result: FAILED. 1935 passed; 1 failed; 8 ignored; 0 measured; 0 filtered out; finished in 863.50s | failed: l370_fixed_seat_retire_tests::each_fixed_seat_resumes_from_its_own_transcript_and_passes_that_decision_to_its_pane
+restored: 59d7f7961aae595b7e7b86c5450a67953e92225c
+rc=0
