@@ -406,6 +406,8 @@
   <script src="close-small.js"></script>
   <!-- next-move.js AFTER term.js: it calls escapeHtml, in one function scope. -->
   <script src="next-move.js"></script>
+  <!-- message-waiting.js AFTER term.js, in one function scope: the chip that shows a message is waiting for a pane, and for what. -->
+  <script src="message-waiting.js"></script>
   <!-- chain-indicator.js LAST, and for the same reason the two above are ordered. It reads term.js's
        `paneLetters` to name a pane by its letter, and `typeof` on a `let` still in its temporal dead
        zone THROWS rather than returning "undefined" — so the guard in that file only holds once

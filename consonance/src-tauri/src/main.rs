@@ -15624,6 +15624,92 @@ fn dialog_holds(reading: Option<Composer>) -> bool {
     reading.and_then(Composer::dialog).is_some()
 }
 
+/// True when a reading saw text in the input box: hold, without the bound. PURE. A box the gate could not read is not this: that is
+/// unknown, and unknown keeps its bound.
+fn text_holds(reading: Option<Composer>) -> bool {
+    reading == Some(Composer::HasText)
+}
+
+/// The board row for one text hold. Posted once, when the box has read as text for a whole bound with a message waiting
+/// (`Inbox::text_hold_to_tell`). It is also how a WRONG reading is found: the row names a box that reads as text, and a box that
+/// looks empty to him is then a reading to mend, not a message lost.
+fn text_hold_row(short: &str, waiting: usize, held: Duration) -> String {
+    format!(
+        "WAITING ON TEXT IN THE INPUT BOX -> {short} ({waiting} waiting): its input box has read as text for {} s. Nothing is pasted \
+         into a box that holds text: a paste joins what is there, and the next Enter sends both. It delivers when the box reads \
+         empty: send or clear what is in it. If the box looks empty, the reading is wrong, and this row is how that is known. One \
+         row a hold, not one a tick",
+        held.as_secs()
+    )
+}
+
+/// What the head of a pane's queue is waiting on, for the strip that shows him a message is waiting.
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+enum WaitsOn {
+    /// Text in the input box: his line, or a reading that takes something else for one.
+    Text,
+    /// An open dialog on the pane.
+    Dialog,
+    /// The pane itself: its turn to end, its signal, a screen the gate cannot read yet.
+    Pane,
+}
+
+impl WaitsOn {
+    fn word(self) -> &'static str {
+        match self {
+            WaitsOn::Text => "text",
+            WaitsOn::Dialog => "dialog",
+            WaitsOn::Pane => "pane",
+        }
+    }
+}
+
+/// The name a waiting row shows for its pane: a fixed seat's own, else the name the pane was given, else its letter, else its
+/// short id. PURE.
+fn waiting_label(pane: &str, given: Option<&str>, letter: Option<&str>) -> String {
+    let fixed = [(MAIN_SID, "Main"), (LIBRARIAN_SID, "librarian"), (HARMONIA_SID, "Harmonia"), (THIRD_PLACE_SID, "Third Place")];
+    if let Some((_, name)) = fixed.iter().find(|(sid, _)| *sid == pane) {
+        return name.to_string();
+    }
+    given.or(letter).map(str::to_string).unwrap_or_else(|| short_id(pane).to_string())
+}
+
+/// One row of what is waiting, as the page reads it.
+#[derive(Serialize, Clone, Debug, PartialEq, Eq)]
+struct WaitingRow {
+    pane: String,
+    /// What to call the pane (`waiting_label`).
+    label: String,
+    /// How many messages wait for this pane.
+    count: usize,
+    /// How long the oldest of them has waited, in seconds.
+    seconds: u64,
+    /// "text", "dialog" or "pane" (`WaitsOn`).
+    on: &'static str,
+}
+
+/// Every pane with a message waiting. The page asks this on a timer and shows a small strip while the list is not empty
+/// (`ui/message-waiting.js`). It reads the inbox and changes nothing.
+#[tauri::command]
+fn messages_waiting(inbox: State<Inbox>, names: State<PaneNames>) -> Vec<WaitingRow> {
+    let rows = inbox.waiting(Instant::now());
+    if rows.is_empty() {
+        return Vec::new();
+    }
+    let letters = read_letters();
+    let given = |pane: &str| {
+        let mut names: Vec<String> = names.0.lock().map(|m| m.iter().filter(|(_, id)| *id == pane).map(|(n, _)| n.clone()).collect()).unwrap_or_default();
+        names.sort();
+        names.into_iter().next()
+    };
+    rows.into_iter()
+        .map(|(pane, count, waited, on)| {
+            let label = waiting_label(&pane, given(&pane).as_deref(), letters.get(&pane).map(String::as_str));
+            WaitingRow { pane, label, count, seconds: waited.as_secs(), on: on.word() }
+        })
+        .collect()
+}
+
 /// The board row for one dialog hold. Posted once, when the hold begins (`Inbox::note_reading`).
 fn dialog_hold_row(short: &str, d: Dialog, waiting: usize) -> String {
     format!(
@@ -15933,9 +16019,9 @@ enum Forced {
 /// The 240-second bound survives for exactly two cases, both of which are the gate GUESSING from a
 /// picture: no stamp at all, and a stamp contradicted by the screen. Both say so on the board.
 ///
-/// THE ONE PLACE A READY PANE IS STILL BOUNDED is the keeper typing into it. The composer holds
-/// the message whatever the stamp says (his rule, 2026-09-02), and an indefinite hold there would
-/// be a mute room by another door — so that hold keeps the bound it already had.
+/// A READY PANE IS STILL BOUNDED when its composer does not read empty, and since the inbox asks `text_holds` before it asks this,
+/// what reaches that bound is a composer the gate could NOT READ: unknown, which must not hold for ever. Text in the box never
+/// reaches it (`Inbox::take_ready_read`): the bound used to end that hold too, by pasting onto his line.
 fn drain_decision(
     gate: PaneGate,
     box_empty: bool,
@@ -15985,6 +16071,10 @@ struct Queued {
     reads: Reads,
     /// The last reading of its pane saw an open dialog. One hold is one board row (`Inbox::note_reading`), not one a tick.
     in_dialog: bool,
+    /// Since when every reading of its pane's input box has been text (`text_holds`); None when the last reading was not text.
+    text_since: Option<Instant>,
+    /// This text hold has passed the bound and its one board row is written (`Inbox::text_hold_to_tell`).
+    text_told: bool,
     /// WITHDRAWN: the chair cancelled this before the pane was ready for it. It is NOT removed
     /// here -- it stays in the queue until the drain steps over it and writes the row that says
     /// it never arrived. A cancellation that silently vaporises a queued packet is worse than the
@@ -16048,7 +16138,7 @@ impl Inbox {
     fn push(&self, pane: &str, text: String, label: String, now: Instant) -> usize {
         let mut m = self.0.lock().unwrap();
         let q = m.entry(pane.to_string()).or_default();
-        q.push_back(Queued { text, label, queued_at: now, wait_from: now, reads: Reads::default(), in_dialog: false, withdrawn: false, ring_from: None });
+        q.push_back(Queued { text, label, queued_at: now, wait_from: now, reads: Reads::default(), in_dialog: false, text_since: None, text_told: false, withdrawn: false, ring_from: None });
         q.len()
     }
     /// Is the message at the head of this pane's queue a slash command (`native_door::is_command`)? An empty queue is not; a
@@ -16114,6 +16204,10 @@ impl Inbox {
     }
     /// `note_reading`, at `now`. When a reading without a dialog ends a hold, each message the dialog held starts its bounded
     /// wait again from `now`, so a message held behind a long dialog gets its whole bound after the dialog closes.
+    ///
+    /// The same for text in the box (`text_holds`): the first reading of text starts the hold, and the first reading that is not
+    /// text ends it and starts the bounded wait again. So a forced delivery takes a whole bound with no text read in it, and one
+    /// frame the gate could not read, caught while he types, forces nothing.
     fn note_reading_at(&self, pane: &str, c: Composer, now: Instant) -> Option<Dialog> {
         let mut m = self.0.lock().ok()?;
         let q = m.get_mut(pane)?;
@@ -16124,8 +16218,54 @@ impl Inbox {
                 it.wait_from = now;
             }
             it.in_dialog = c.dialog().is_some();
+            match (text_holds(Some(c)), it.text_since) {
+                (true, None) => it.text_since = Some(now),
+                (false, Some(_)) => {
+                    it.text_since = None;
+                    it.text_told = false;
+                    it.wait_from = now;
+                }
+                _ => {}
+            }
         }
         begins
+    }
+    /// The text hold at the head of this pane's queue that has just passed the bound: (how many wait, how long the box has read
+    /// as text). Some once a hold, when the box has read as text for a whole `MAX_HOLD_MS` with a message waiting; None on every
+    /// tick before and after. This is the one board row that hold gets (`text_hold_row`).
+    fn text_hold_to_tell(&self, pane: &str, now: Instant) -> Option<(usize, Duration)> {
+        let mut m = self.0.lock().ok()?;
+        let q = m.get_mut(pane)?;
+        let depth = q.len();
+        let head = q.front_mut()?;
+        let held = now.saturating_duration_since(head.text_since?);
+        if head.withdrawn || head.text_told || held < Duration::from_millis(MAX_HOLD_MS) {
+            return None;
+        }
+        head.text_told = true;
+        Some((depth, held))
+    }
+    /// What is waiting, a row a pane: (pane, how many, how long the oldest has waited, what the head waits on). For the strip that
+    /// shows him a message is waiting (`messages_waiting`); withdrawn messages are not counted, and a pane with none is left out.
+    fn waiting(&self, now: Instant) -> Vec<(String, usize, Duration, WaitsOn)> {
+        let Ok(m) = self.0.lock() else { return Vec::new() };
+        let mut out: Vec<_> = m
+            .iter()
+            .filter_map(|(pane, q)| {
+                let mut live = q.iter().filter(|it| !it.withdrawn);
+                let head = live.next()?;
+                let on = if head.in_dialog {
+                    WaitsOn::Dialog
+                } else if head.text_since.is_some() {
+                    WaitsOn::Text
+                } else {
+                    WaitsOn::Pane
+                };
+                Some((pane.clone(), 1 + live.count(), now.saturating_duration_since(head.queued_at), on))
+            })
+            .collect();
+        out.sort_by(|a, b| a.0.cmp(&b.0));
+        out
     }
     /// Mark EVERY message currently queued for this pane as withdrawn, and report what was marked
     /// so the caller can write a row per message. Nothing is removed: see `Queued::withdrawn`.
@@ -16242,6 +16382,12 @@ impl Inbox {
         // AN OPEN DIALOG HOLDS, without the bound and whatever the gate or its switch says: the pane is waiting on his answer, and
         // a write would give one. The reading is the one `drain_inboxes` noted on this message this tick.
         if dialog_holds(head.reads.last) {
+            return None;
+        }
+        // TEXT IN THE BOX HOLDS, without the bound too. A paste joins what is in the box, and his next Enter sends both in his name,
+        // so no length of wait makes it right. The hold is said when it passes the bound (`text_hold_to_tell`) and shown on the
+        // strip (`messages_waiting`); it ends when the box reads empty. The switch is his: with the gate off nothing holds.
+        if enabled && text_holds(head.reads.last) {
             return None;
         }
         let waited = now.saturating_duration_since(head.wait_from);
@@ -17462,6 +17608,10 @@ fn drain_inboxes(app: &AppHandle) {
         // One row when a dialog hold begins, none on the ticks after it (`Inbox::note_reading`).
         if let Some(d) = app.state::<Inbox>().note_reading(&pane, composer) {
             chair_audit(app, dialog_hold_row(short_id(&pane), d, app.state::<Inbox>().depth(&pane)));
+        }
+        // One row when a hold on text in the box passes the bound, none on the ticks after it (`Inbox::text_hold_to_tell`).
+        if let Some((waiting, held)) = app.state::<Inbox>().text_hold_to_tell(&pane, Instant::now()) {
+            chair_audit(app, text_hold_row(short_id(&pane), waiting, held));
         }
         // L295: a STOP or HOLD that waited (for his draft, or an unreadable composer) is taken before the FIFO head, by the same rule
         // as at the door; one that ever saw his draft is never sent with Esc (`interrupt_take`).
@@ -23088,6 +23238,7 @@ fn main() {
             restart_line_to_main,
             close_small_plan, close_small_confirm, close_small_progress,
             pane_scrollback,
+            messages_waiting,
             audio_sources, audio_start, audio_stop, audio_status, audio_snapshot,
             leave_confirmed,
             next_move_facts, restart_app
@@ -29177,7 +29328,8 @@ mod composer_tristate_tests {
         for c in [NO_ROW, Composer::HasText, NO_ROW] {
             inbox.note_reading("p", c);
         }
-        let later = t0 + Duration::from_millis(MAX_HOLD_MS);
+        // AMENDED, because its rule changed: the bound starts again when a reading of text ends, so it is counted from the last reading
+        let later = Instant::now() + Duration::from_millis(MAX_HOLD_MS);
         let (_, _, why, r, _) = inbox
             .take_ready_read("p", PaneGate::Ready, false, false, later, true)
             .expect("the bound releases it");
@@ -29933,8 +30085,11 @@ mod inbox_tests {
     fn a_message_held_behind_a_dialog_gets_a_fresh_bound_when_it_closes() {
         let open = composer_state(&permission_prompt(), &permission_prompt());
         let busy = busy_no_dialog_wide();
-        let closed = composer_state(&busy, &busy);
-        assert_eq!(closed.dialog(), None, "the control screen shows no dialog");
+        // AMENDED, because text in the box now holds: the control's "Press up to edit queued messages" is the TUI's own grey text, so the
+        // typed grid has that row blank, as it is on a live pane. Read as typed, it was his line, and his line is no longer forced.
+        let typed: Vec<String> = busy.iter().map(|l| if l.starts_with('❯') { "❯".to_string() } else { l.clone() }).collect();
+        let closed = composer_state(&busy, &typed);
+        assert_eq!(closed, Composer::Empty, "the control screen shows no dialog and no typed text");
         let (t0, closes) = (Instant::now(), Duration::from_secs(230));
         let inbox = Inbox::new();
         inbox.push("p", "a ring".into(), "a ring".into(), t0);
@@ -29983,16 +30138,184 @@ mod inbox_tests {
         assert!(!drain_writes(&s, &s, PaneGate::Working, Duration::ZERO, true), "a working pane holds, as before");
     }
 
+    /// AMENDED, because its rule changed: his draft held to the bound and was then pasted onto. It holds now for as long as it is
+    /// there (the rows above), and a message nobody read a box for keeps the bound.
     #[test]
-    fn his_draft_still_holds_as_it_always_has() {
+    fn his_draft_holds_and_no_bound_ends_that_hold() {
         let s = screen("❯ we need to get that solid before 8am", false);
         assert!(!drain_writes(&s, &s, PaneGate::Ready, Duration::ZERO, true), "his draft holds the ring");
         let inbox = Inbox::new();
         let t0 = Instant::now();
         inbox.push("p", "a ring".into(), "a ring".into(), t0);
         inbox.note_reading("p", composer_state(&s, &s));
-        let forced = inbox.take_ready("p", PaneGate::Ready, false, false, t0 + PAST_THE_BOUND, true).and_then(|(_, _, f)| f);
-        assert_eq!(forced, Some(Forced::SignalOutranked), "the draft's hold keeps the bound it has always had");
+        assert!(inbox.take_ready("p", PaneGate::Ready, false, false, t0 + PAST_THE_BOUND, true).is_none(), "the bound ended the draft's hold");
+        let unread = Inbox::new();
+        unread.push("p", "a ring".into(), "a ring".into(), t0);
+        let forced = unread.take_ready("p", PaneGate::Ready, false, false, t0 + PAST_THE_BOUND, true).and_then(|(_, _, f)| f);
+        assert_eq!(forced, Some(Forced::SignalOutranked), "with no reading of the box, the bound is what it was");
+    }
+
+    /// He is told, once a hold: when the box has read as text for a whole bound with a message waiting, and not again until the
+    /// box has cleared and filled again. That row is also how a wrong reading is found.
+    #[test]
+    fn a_text_hold_that_passes_the_bound_is_said_once() {
+        let inbox = Inbox::new();
+        let t0 = Instant::now();
+        let at = |s: u64| t0 + Duration::from_secs(s);
+        let bound = MAX_HOLD_MS / 1000;
+        inbox.push("p", "a ring".into(), "a ring".into(), t0);
+        inbox.push("p", "another".into(), "another".into(), t0);
+        assert_eq!(inbox.text_hold_to_tell("p", at(bound * 3)), None, "no text read, nothing to say");
+        inbox.note_reading_at("p", Composer::HasText, at(600));
+        assert_eq!(inbox.text_hold_to_tell("p", at(600 + bound - 1)), None, "said before the box had read as text for a bound");
+        assert_eq!(inbox.text_hold_to_tell("p", at(600 + bound)), Some((2, Duration::from_secs(bound))), "both waiting, and how long the box has read as text");
+        assert_eq!(inbox.text_hold_to_tell("p", at(600 + bound * 9)), None, "one row a hold, not one a tick");
+        // the box clears while the pane works, then fills again: a new hold, said again when it too passes the bound
+        inbox.note_reading_at("p", Composer::Empty, at(3000));
+        inbox.note_reading_at("p", Composer::HasText, at(3010));
+        assert_eq!(inbox.text_hold_to_tell("p", at(3010 + bound - 1)), None);
+        assert_eq!(inbox.text_hold_to_tell("p", at(3010 + bound)).map(|(n, _)| n), Some(2));
+        let row = text_hold_row("0c0c0c0b", 2, Duration::from_secs(bound));
+        assert!(row.starts_with("WAITING ON TEXT IN THE INPUT BOX -> 0c0c0c0b (2 waiting)") && row.contains("240 s") && row.contains("Nothing is pasted"), "{row}");
+    }
+
+    /// What the strip is given: a row a pane with something waiting, the count, the oldest wait, and what the head waits on.
+    #[test]
+    fn the_waiting_list_names_each_pane_its_count_and_what_it_waits_on() {
+        let inbox = Inbox::new();
+        let t0 = Instant::now();
+        assert!(inbox.waiting(t0).is_empty(), "nothing queued, nothing shown");
+        inbox.push("b-typing", "a ring".into(), "a ring".into(), t0);
+        inbox.push("b-typing", "a second".into(), "a second".into(), t0 + Duration::from_secs(5));
+        inbox.push("a-busy", "a ring".into(), "a ring".into(), t0 + Duration::from_secs(10));
+        inbox.push("c-dialog", "a ring".into(), "a ring".into(), t0 + Duration::from_secs(20));
+        inbox.push("d-withdrawn", "a ring".into(), "gone".into(), t0);
+        inbox.withdraw_all("d-withdrawn", t0);
+        inbox.note_reading_at("b-typing", Composer::HasText, t0 + Duration::from_secs(30));
+        inbox.note_reading_at("a-busy", Composer::Empty, t0 + Duration::from_secs(30));
+        inbox.note_reading_at("c-dialog", Composer::Unreadable(Unreadable::Dialog(Dialog::Permission)), t0 + Duration::from_secs(30));
+        let rows = inbox.waiting(t0 + Duration::from_secs(60));
+        assert_eq!(rows, vec![
+            ("a-busy".to_string(), 1, Duration::from_secs(50), WaitsOn::Pane),
+            ("b-typing".to_string(), 2, Duration::from_secs(60), WaitsOn::Text),
+            ("c-dialog".to_string(), 1, Duration::from_secs(40), WaitsOn::Dialog),
+        ], "sorted by pane, the withdrawn message left out");
+        assert_eq!([WaitsOn::Text.word(), WaitsOn::Dialog.word(), WaitsOn::Pane.word()], ["text", "dialog", "pane"], "the words the page reads");
+        assert_eq!(waiting_label(MAIN_SID, Some("anything"), Some("M")), "Main", "a fixed seat by its own name");
+        assert_eq!(waiting_label("11111111-1111-4111-8111-111111111111", Some("ECHO"), Some("E")), "ECHO", "then the name it was given");
+        assert_eq!(waiting_label("11111111-1111-4111-8111-111111111111", None, Some("E")), "E", "then its letter");
+        assert_eq!(waiting_label("11111111-1111-4111-8111-111111111111", None, None), "11111111", "then its short id");
+        let row = serde_json::to_value(WaitingRow { pane: "p".into(), label: "Main".into(), count: 2, seconds: 61, on: WaitsOn::Text.word() }).unwrap();
+        assert_eq!(row, serde_json::json!({"pane": "p", "label": "Main", "count": 2, "seconds": 61, "on": "text"}), "the row as the page gets it");
+    }
+
+    // ---- Text in the input box: nothing is pasted into it, however long the message has waited.
+
+    /// The row seen live, by its shape: a ring waits out a long turn with the box empty (a reading every tick), he starts a line as
+    /// the turn ends, and the pane's signal turns ready with his text in the box, the bound long spent. It was forced: pasted
+    /// onto his line, and his next Enter sent both.
+    #[test]
+    fn a_ring_long_past_the_bound_is_never_pasted_into_a_box_that_reads_as_text() {
+        let draft = screen("❯ a line he has not sent", false);
+        let (text, empty) = (composer_state(&draft, &draft), Composer::Empty);
+        assert_eq!(text, Composer::HasText, "the fixture: a box with his line in it");
+        let inbox = Inbox::new();
+        let t0 = Instant::now();
+        inbox.push("p", "[harmonia:HAR] it is landed".into(), "a ring".into(), t0);
+        // the turn, 13 minutes of it: the pane says working and the box reads empty
+        for k in 0..40u64 {
+            let now = t0 + Duration::from_secs(k * 20);
+            inbox.note_reading_at("p", empty, now);
+            assert!(inbox.take_ready_read("p", PaneGate::Working, true, false, now, true).is_none(), "a working pane holds");
+        }
+        // he types as the turn ends: fifteen readings of text on a pane that now says ready
+        let typing = t0 + Duration::from_secs(796);
+        for k in 0..15u64 {
+            let now = typing + Duration::from_millis(k * 250);
+            inbox.note_reading_at("p", text, now);
+            let took = inbox.take_ready_read("p", PaneGate::Ready, false, false, now, true);
+            assert!(took.is_none(), "reading {k}, {} s after it was queued: written into a box that reads as text", now.duration_since(t0).as_secs());
+        }
+        // and for as long as he leaves the line there
+        for bounds in [2u64, 10, 100] {
+            let now = typing + Duration::from_millis(MAX_HOLD_MS * bounds);
+            inbox.note_reading_at("p", text, now);
+            assert!(inbox.take_ready_read("p", PaneGate::Ready, false, false, now, true).is_none(), "{bounds} bounds on: written into his text");
+        }
+        assert_eq!(inbox.depth("p"), 1, "the ring is still waiting: held, not lost");
+        // he sends his line: the box reads empty and the ring goes at once, as an ordinary delivery
+        let cleared = typing + Duration::from_millis(MAX_HOLD_MS * 100) + Duration::from_secs(1);
+        inbox.note_reading_at("p", empty, cleared);
+        let (_, _, forced, reads, _) = inbox.take_ready_read("p", PaneGate::Ready, true, true, cleared, true).expect("a ready pane with an empty box takes it");
+        assert_eq!(forced, None, "it went because the box cleared, not because a bound ran out");
+        assert_eq!((reads.text, reads.empty), (18, 41), "every reading of the hold is on the message");
+    }
+
+    #[test]
+    fn text_in_the_box_holds_past_the_bound_whatever_the_pane_says() {
+        let draft = screen("❯ we need to get that solid before 8am", false);
+        for gate in GATES {
+            for waited in [Duration::ZERO, PAST_THE_BOUND, PAST_THE_BOUND * 50] {
+                assert!(!drain_writes(&draft, &draft, gate, waited, true), "{gate:?} after {} s: written into his text", waited.as_secs());
+            }
+        }
+    }
+
+    /// The bound was there for a box the gate cannot read: not knowing must not mute the room, so that hold still ends. But one
+    /// frame that cannot be read, caught while he types, is not the box clearing. After text the bound starts again, so a forced
+    /// delivery takes a whole bound with no text read in it.
+    #[test]
+    fn a_box_that_cannot_be_read_is_forced_only_after_a_whole_bound_with_no_text_read_in_it() {
+        let no_row = Composer::Unreadable(Unreadable::NoRow);
+        let inbox = Inbox::new();
+        let t0 = Instant::now();
+        let at = |s: u64| t0 + Duration::from_secs(s);
+        let bound = MAX_HOLD_MS / 1000;
+        inbox.push("p", "a ring".into(), "a ring".into(), t0);
+        inbox.note_reading_at("p", Composer::HasText, t0);
+        inbox.note_reading_at("p", Composer::HasText, at(bound - 1));
+        inbox.note_reading_at("p", no_row, at(bound)); // one frame caught mid-repaint, just as the old bound ran out
+        assert!(inbox.take_ready("p", PaneGate::Ready, false, false, at(bound), true).is_none(), "one unreadable frame forced it onto his text");
+        inbox.note_reading_at("p", Composer::HasText, at(bound + 1));
+        assert!(inbox.take_ready("p", PaneGate::Ready, false, false, at(bound + 1), true).is_none());
+        // from here the box is never read again: a whole bound later the hold ends, forced and said
+        inbox.note_reading_at("p", no_row, at(300));
+        inbox.note_reading_at("p", no_row, at(300 + bound - 1));
+        assert!(inbox.take_ready("p", PaneGate::Ready, false, false, at(300 + bound - 1), true).is_none(), "forced before a whole bound without text");
+        inbox.note_reading_at("p", no_row, at(300 + bound));
+        let forced = inbox.take_ready("p", PaneGate::Ready, false, false, at(300 + bound), true).and_then(|(_, _, f)| f);
+        assert_eq!(forced, Some(Forced::SignalOutranked), "a box nobody can read still ends its hold at the bound");
+    }
+
+    /// A STOP is under the same rule. With his text in the box it sends no Esc and is not pasted, at the bound or past it; when the
+    /// box reads empty it goes, plain.
+    #[test]
+    fn a_stop_is_never_pasted_into_his_text_either() {
+        let draft = screen("❯ a line he has not sent", false);
+        let c = composer_state(&draft, &draft);
+        for gate in GATES {
+            let inbox = Inbox::new();
+            let t0 = Instant::now();
+            inbox.push("p", "[chair:MAIN] STOP: the run".into(), "STOP".into(), t0);
+            for waited in [Duration::ZERO, PAST_THE_BOUND, PAST_THE_BOUND * 50] {
+                inbox.note_reading_at("p", c, t0 + waited);
+                let d = interrupt_decision(gate, c, false, true);
+                assert!(inbox.take_interrupt("p", d, t0 + waited).is_none(), "{gate:?} after {} s: taken over his text", waited.as_secs());
+                assert!(inbox.take_ready("p", gate, false, false, t0 + waited, true).is_none(), "{gate:?} after {} s: a STOP pasted onto his text", waited.as_secs());
+            }
+            let cleared = t0 + PAST_THE_BOUND * 51;
+            inbox.note_reading_at("p", Composer::Empty, cleared);
+            let d = interrupt_decision(PaneGate::Ready, Composer::Empty, true, true);
+            let (_, _, esc, _) = inbox.take_interrupt("p", d, cleared).expect("an empty box on a ready pane takes the STOP");
+            assert!(!esc, "it saw his line, so it never sends Esc");
+        }
+    }
+
+    /// The switch is his: with the gate off the app writes as it did before there was a gate, text in the box or not.
+    #[test]
+    fn with_the_gate_switched_off_text_does_not_hold() {
+        let draft = screen("❯ a line he has not sent", false);
+        assert!(drain_writes(&draft, &draft, PaneGate::Ready, Duration::ZERO, false));
     }
 
     // ---- The guard's own rows: the detector on each kind and on the controls, one board row a hold, and the wiring.
