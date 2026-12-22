@@ -4,7 +4,8 @@
 const fs = require('fs'), path = require('path');
 const [SRC, WORLD] = process.argv.slice(2), text = fs.readFileSync(SRC, 'utf8'), EOL = text.includes('\r\n') ? '\r\n' : '\n';
 const all = text.replace(/\r\n/g, '\n').split('\n'), used = new Set();
-const L = (a, b = a) => { const o = []; for (let i = a; i <= b; i++) { used.add(i); o.push(all[i - 1]); } return o.join('\n'); };
+const at = (n) => (n <= 81 ? n : n <= 466 ? n + 3 : n === 467 ? n + 7 : n + 8);   // the numbers below are an older copy's; at() is this copy's line
+const L = (a0, b0 = a0) => { const a = at(a0), b = at(b0), o = []; for (let i = a; i <= b; i++) { used.add(i); o.push(all[i - 1]); } return o.join('\n'); };
 const sub = (s, ...pairs) => { for (let i = 0; i < pairs.length; i += 2) { const n = s.split(pairs[i]).length - 1; if (n !== 1) throw new Error(`seam found ${n} times: ${pairs[i]}`); s = s.replace(pairs[i], () => pairs[i + 1]); } return s; };
 const THREE_ = `import * as THREE from '../../../vendor/three/build/three.webgpu.js';`, TSL_ = `import * as TSL from '../../../vendor/three/build/three.tsl.js';`;
 const MERGE_ = `import { mergeGeometries } from '../../../vendor/three/addons/utils/BufferGeometryUtils.js';`;
@@ -124,7 +125,7 @@ sub(L(428), '    room.add(', '  const buildWell = (room, mats) => room.add(', 't
 sub(L(520), '  { const geo', '    const geo'), L(521, 557), sub(L(558), 'room.add(im); }', 'room.add(im); };'),
 `  return { L, trees, tTrees, planters, wellTrees, WELL, WH, buildBeds, buildWell, buildLeaves };
 }
-`].join('\n'); used.add(386); used.add(429);
+`].join('\n'); used.add(at(386)); used.add(at(429));
 
 // ---------------------------------------------------------------- floor.js
 out['hub/floor.js'] = [`// app/home/world/hub/floor.js: THE FLOOR. layFloor(ctx, S, mats, rigL) finds og's floor in the scene and lays it again as this deck's concrete: its slab
@@ -145,8 +146,8 @@ ${MERGE_}
 import { buildSlot, R as TT_R, H as TT_H } from '../ringlayout.js';
 import { fallTo } from './sun.js';
 import { strip } from './materials.js';
-const { Fn, float, vec3, positionWorld, normalize, normalWorld, abs, fract, length, smoothstep, mix, mx_noise_float, atan, max, min, step, positionLocal, lights: lightsOf } = TSL;
-`, L(81), '', `export function dressBays(ctx, S, mats, room, w) {
+const { Fn, float, vec3, positionWorld, normalize, normalWorld, abs, fract, length, smoothstep, mix, mx_noise_float, atan, max, min, step, positionLocal, dot, pow, normalView, positionViewDirection, lights: lightsOf } = TSL;
+`, L(81), all.slice(81, 84).map((x, i) => { used.add(82 + i); return x; }).join('\n'), '', `export function dressBays(ctx, S, mats, room, w) {
   const { scene } = ctx, { CEIL } = S, { concrete, sun: { haze, lightOf } } = mats;`, L(432, 444), `  const steel = mats.steelMat();`, L(446, 486), `  return rigL;
 }
 `].join('\n');

@@ -1,0 +1,14 @@
+// node --expose-internals scope.cjs <files>: names used but bound nowhere in the file (nor a global); names bound at the top or by a destructure and never used; imports checked against the exporter
+const acorn=require('internal/deps/acorn/acorn/dist/acorn'),fs=require('fs'),path=require('path');
+const G=new Set('self performance Worker URL URLSearchParams location console Math Number Array Float32Array Uint8Array Set Map Infinity Error Promise Date undefined Object JSON String OffscreenCanvas'.split(' '));let bad=0;
+const exportsOf=(f)=>{const a=acorn.parse(fs.readFileSync(f,'utf8'),{ecmaVersion:'latest',sourceType:'module'}),o=new Set();for(const n of a.body)if(n.type==='ExportNamedDeclaration'){if(n.declaration)for(const d of n.declaration.declarations||[n.declaration])o.add(d.id.name);for(const s of n.specifiers)o.add(s.exported.name);}return o;};
+for(const f of process.argv.slice(2)){const ast=acorn.parse(fs.readFileSync(f,'utf8'),{ecmaVersion:'latest',sourceType:'module'}),decl=new Map(),use=new Map(),exp=new Set();
+const D=(n)=>{if(!n)return;if(n.type==='Identifier')decl.set(n.name,(decl.get(n.name)||0)+1);else if(n.type==='ObjectPattern')n.properties.forEach(p=>D(p.type==='RestElement'?p.argument:p.value));else if(n.type==='ArrayPattern')n.elements.forEach(D);else if(n.type==='AssignmentPattern'){D(n.left);V(n.right);}else if(n.type==='RestElement')D(n.argument);};
+const U=(x)=>use.set(x,(use.get(x)||0)+1);
+const V=(n)=>{if(!n||typeof n!=='object')return;if(Array.isArray(n))return n.forEach(V);if(!n.type)return;switch(n.type){
+case'Identifier':return U(n.name);case'MemberExpression':V(n.object);if(n.computed)V(n.property);return;case'Property':if(n.computed)V(n.key);V(n.value);return;
+case'VariableDeclarator':D(n.id);V(n.init);return;case'FunctionDeclaration':case'FunctionExpression':case'ArrowFunctionExpression':D(n.id);n.params.forEach(D);V(n.body);return;case'CatchClause':D(n.param);V(n.body);return;
+case'ImportDeclaration':n.specifiers.forEach(s=>D(s.local));if(n.source.value.includes('/hub/')||/^\.\/\w+\.js$/.test(n.source.value)&&f.includes('hub')){const e=exportsOf(path.join(path.dirname(f),n.source.value));for(const s of n.specifiers)if(!e.has(s.imported.name)){bad++;console.log(f,'imports',s.imported.name,'which is not exported by',n.source.value);}}return;
+case'ExportNamedDeclaration':if(n.declaration){V(n.declaration);for(const d of n.declaration.declarations||[n.declaration])exp.add(d.id.name);}else if(!n.source)n.specifiers.forEach(s=>U(s.local.name));return;default:for(const k in n)if(k!=='type'&&k!=='start'&&k!=='end')V(n[k]);}};
+V(ast);const un=[...use.keys()].filter(x=>!decl.has(x)&&!G.has(x)),idle=[...decl.keys()].filter(x=>!use.has(x)&&!exp.has(x));bad+=un.length;console.log(path.basename(f),'| UNBOUND:',un.join(' ')||'none','| never used:',idle.join(' ')||'none');}
+process.exitCode=bad?1:0;
