@@ -1,0 +1,32 @@
+# Leads, lap 2, piece "tools" (D, 2026-12-22, the librarian)
+Leads, not checked facts. Open after your own read. pN#M is finding M in piece_N.md, in the private folder C:\Consonance\instances\librarian\notes\audit_code_2026-12-22\. Its line numbers are from before the split (1eacb3ed2); where_now_D_2026-12-22.md there gives today's place, matched by the old line's text. Never copy that folder into a commit.
+
+- ui/term.js: p3#1 (breaks), p3#2 (breaks), p3#3 (breaks), p3#4, p3#5, p3#9
+- launch.ps1: p4#1 (breaks), p4#2, p4#3, p4#4, p4#5, p4#6
+- tools/landing-train.js: p5#1, p5#4, p5#7
+- hooks/reread-guard.js: p6#3, p6#9, p6#18
+- tools/state-sync.js: p5#2, p5#3
+- hooks/push-gate.js: p6#1, p6#14
+- hooks/delete-gate.js: p6#2, p6#15
+- hooks/blind.js: p6#7, p6#8
+- tools/chain-status.js: p0#1
+- cochlea_service.rs: p0#2
+- tools/swell-head.test.js: p0#3
+- tools/open-items-build.test.js: p0#4
+- ui/app.js: p3#6
+- ui/chain-indicator.test.js: p3#7
+- ui/chain-indicator.js: p3#8
+- ui/close-small.js: p3#10
+- restore-main.ps1: p4#7
+- dev/rebuild-on-close.ps1: p4#8
+- tools/janitor.js: p5#5
+- tools/scratch.js: p5#6
+- hooks/tier-gate.js: p6#4
+- dev/shell/lib/ready.js: p6#5
+- hooks/seal-reminder.js: p6#6
+- dev/shell/lib/fresh-guard.js: p6#10
+- dev/shell/install.ps1: p6#11
+- hooks/reply-slot.js: p6#12
+- hooks/board-digest.js: p6#13
+- hooks/sources-gate.js: p6#16
+- dev/shell/hooks/precompact.js: p6#17
