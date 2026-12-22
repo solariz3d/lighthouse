@@ -42,16 +42,16 @@ Each piece also switches its own file to the one safe lock (114 places in all), 
 3. Tests that cannot fail: fix or delete, by name.
 4. Compiler warnings to zero, so a new one is seen.
 5. A second, smaller audit: the 60 findings left out and the parts nobody read. **With planted false findings, so the critic can be scored.** Tonight's refuted 0 of 155.
-6. The credit lane, if he sent the key. Small words: MAP.md:111, the installed SEED.md.
+6. Small words: MAP.md:111, the installed SEED.md.
 
 7. Clear the leftovers: 89 evidence paths that are only on L, each kept on a release or dropped; the word he does not like ("retire") in the code's own names, which is cheap once the file is split.
 
 ## Found 02:3x at his "what about other lighthouse work that still isnt done or built"
-**Needs his yes, then it is small:**
-- Builders start each job carrying tools they never use. Turning those off cuts the start from about 28.9k to about 25k tokens on every request (p-l395-fixedstart-E, proposed_settings.json; settings only).
-- A hard block on git commands that cannot be undone. The settings have no such rule today (map_all_lighthouse_2026-12-19-D.md item 15).
-- Archive the 16 branches marked for it; clean the 109 worktrees (his 12-16: save that for another day).
-**Waits on his API key, before 12-27:** Haiku trims long output by itself; Haiku does the big reads; cheap background jobs, such as a nightly check of the notes (map_credit_lane_2026-12-21-L.md pieces 3 to 5).
+**Settled with him, 02:37:**
+- **Lighter builders: dropped.** His question, "who dictates which tools are never used?", was the right one. The list came from one 7-day count that put PowerShell at 0; a recount over the threads we still have shows builders used it 4 times, the last tonight. PowerShell is most of the saving, and the whole saving is about 2% of a builder's usual request (p-l395-fixedstart-E). Not worth losing a tool for.
+- **Git block: done on L.** `permissions.deny` in ~/.claude/settings.json: forced pushes, throwing away uncommitted work (`reset --hard`, `clean -f`), erasing the undo history. Tested live: 4 of 4 refused, one inside a loop and one in PowerShell; ordinary git and `--force-with-lease` pass. The docs say such rules hold in bypass mode, and that they are not a wall. D needs the same.
+- **16 branches: moved to archive/ on origin,** same commits. The 109 worktrees stay for another day.
+**The API key and the Haiku work: after all lighthouse work, once the double week is over** (his 02:37: "we will then set up the api key and haiku setup, since we get 200 every month refreshed"). December's $200 lapses about 12-27. Then: Haiku trims long output by itself; Haiku does the big reads; cheap background jobs, such as a nightly check of the notes (map_credit_lane_2026-12-21-L.md pieces 3 to 5).
 **Tried, and did not work:** old notes that come up by themselves when he talks. Four passes; the last found 0 of 3 (D745, librarian/2026-12-18.md:84). It needs a new idea, not another pass.
 **Parked or waiting:** the desktop hand (native computer use); Rattle (Windows); the version for everyone, behind on purpose until this one is stable; the Third Place's fused sense, his word to plan it.
 
@@ -73,8 +73,8 @@ Pull and rebuild; windows, models and effort (handoff_lighthouse_2026-12-22-L.md
 
 ## His to answer
 - Answered 02:24: hooks yes, plan go, builders stay on xhigh.
-- Before 12-27: the API key screenshot, and yes or no on the Agent SDK.
-- Any time: archive 18 finished branches; delete the old exes on D; delete the unused publish step; slider; launcher six; R3; fused sense; design/films.
+- After lap 3 and the double week: the API key, and yes or no on the Agent SDK.
+- Any time: delete the old exes on D; delete the unused publish step; slider; launcher six; R3; fused sense; design/films.
 - Before the hub: spiral grade (11.76% today) and lane width (4.6 m).
 
 ## Dates

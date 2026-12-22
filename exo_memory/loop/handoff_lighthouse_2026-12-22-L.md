@@ -7,6 +7,8 @@
 3. **Effort.** He set every seat to xhigh on L with /effort. That is saved per machine; his to repeat on D.
 4. **The swarm helper.** `powershell -NoProfile -ExecutionPolicy Bypass -File dev/shell/install.ps1 -Only swarm-worker.md` after the pull. Without it D's builders cannot spawn a working helper.
 
+5. **The git block** (his 02:37). Copy the `permissions.deny` list from L's settings, below, into D's ~/.claude/settings.json, merged with what is there, backup first. Each form, once as `Bash(git X)`, once as `Bash(git -C * X)`, and the same two for `PowerShell(...)`: `push --force *`, `push -f *`, `push * --force`, `push * --force *`, `push * -f`, `push * -f *`, `push --mirror *`, `push * --mirror`, `reset --hard *`, `clean -f*`, `clean -df*`, `clean -xdf*`, `clean -xf*`, `clean --force*`, `reflog expire *`, `reflog delete *`, `stash clear`. Then try `git reset --hard` in a throwaway repo: it must be refused.
+
 ## D: find the codebase cleanup project (his 01:44 and 01:45, 12-22)
 His words: "what about cleaning up the codebase project what was it called"; "fkkkk prob desktop didnt push the as a journal to the repo".
 - Not found on origin after a fetch at 01:46 (D last pushed d01907fc6, 12-21 23:26), on main or the 60 newest branches, in notes, journals, loop, research or third_place.
