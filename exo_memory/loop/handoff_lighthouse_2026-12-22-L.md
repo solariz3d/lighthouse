@@ -15,7 +15,7 @@
 - **L's app is not on tonight's last build.** His restart, after the Third Place is done. If it did not happen before he left, L's first launch next time builds it.
 
 ## The other repo: carry-the-flame (PRIVATE)
-The Third Place's film work of tonight: episode one's intro. `solariz3d/carry-the-flame` main 39ae421 is pushed. Pull it on D. Whether its last open files of the night came in is said at the end of this file.
+The Third Place's film work of tonight: episode one's intro. `solariz3d/carry-the-flame` main 39ae421 is pushed. Pull it on D. It was still working at 07:21 and pushes its own handoff (his word, 07:21): read that one for the rest, here and under `exo_memory/third_place/`.
 
 ## The private carry
 Private release `l-to-d-private-2026-12-22` on solariz3d/t180-ai-driver (PRIVATE), as on 12-14. Check the zip against its `.sha256`, unzip, check `SHA256SUMS`, then:
