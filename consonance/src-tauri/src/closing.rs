@@ -67,6 +67,28 @@ pub fn drop_apart<T: Send + 'static>(items: impl IntoIterator<Item = T>) {
     }
 }
 
+/// A queue with a thread of its own: `put` returns at once, and the items are run one after another, in the order they came. One that
+/// panics is given to `panicked`, and the next still runs.
+pub struct Line<T>(std::sync::mpsc::Sender<T>);
+
+impl<T: Send + 'static> Line<T> {
+    pub fn new(run: impl Fn(T) + Send + 'static, panicked: impl Fn(String) + Send + 'static) -> Self {
+        let (tx, rx) = channel::<T>();
+        std::thread::spawn(move || {
+            for item in rx {
+                if let Err(why) = crate::harvest_guard::guarded(|| run(item)) {
+                    panicked(why);
+                }
+            }
+        });
+        Line(tx)
+    }
+
+    pub fn put(&self, item: T) {
+        let _ = self.0.send(item);
+    }
+}
+
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub enum Asked {
     /// The page shows the question, and its buttons answer it.
@@ -236,6 +258,25 @@ mod tests {
         drop_apart([Seat(true, tx.clone()), Seat(false, tx)]);
         assert!(rx.recv_timeout(LONG / 4).is_ok(), "the seat behind the stuck one was never dropped");
         assert!(t.elapsed() < LONG / 4);
+    }
+
+    #[test]
+    fn a_command_that_hangs_does_not_hold_whoever_put_it() {
+        let line = Line::new(|_: u8| never(), |_| ());
+        let t = Instant::now();
+        line.put(1);
+        line.put(2);
+        assert!(t.elapsed() < LONG / 4);
+    }
+
+    #[test]
+    fn commands_run_in_the_order_they_came_and_a_panic_does_not_end_the_line() {
+        let (tx, rx) = channel();
+        let said = tx.clone();
+        let line = Line::new(move |n: u8| { if n == 2 { panic!("two") } let _ = tx.send(n.to_string()); }, move |why| { let _ = said.send(why); });
+        (1..=4).for_each(|n| line.put(n));
+        let got: Vec<String> = (0..4).map(|_| rx.recv_timeout(LONG).expect("the line ended")).collect();
+        assert_eq!(got, ["1", "two", "3", "4"]);
     }
 
     #[test]

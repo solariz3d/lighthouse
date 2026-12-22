@@ -1508,6 +1508,40 @@ fn seat_gates<S>(panes: &Mutex<HashMap<String, S>>, names: &PaneNames, emus: &Pa
         .collect()
 }
 
+/// A line in the app's log, written apart: a disk that hangs, or a data folder that cannot be named, must not hold the close.
+fn close_log(line: String) {
+    drop(closing::read_apart(move || plog(&line)));
+}
+
+/// Run the page's commands off the main thread, in the order they came. One of them can block for good (a write to a seat that has
+/// stopped reading), and the window's X is delivered on the main thread. The question's own two commands are answered at once.
+fn off_the_main_thread(handler: impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Send + Sync + 'static) -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Send + Sync + 'static {
+    let handler = Arc::new(handler);
+    let apart = handler.clone();
+    let line = closing::Line::new(
+        move |invoke: tauri::ipc::Invoke<tauri::Wry>| {
+            let (name, resolver) = (invoke.message.command().to_string(), invoke.resolver.clone());
+            match harvest_guard::guarded(|| apart(invoke)) {
+                Ok(true) => {}
+                Ok(false) => resolver.reject(format!("Command {name} not found")),
+                Err(why) => {
+                    resolver.reject(format!("{name} failed: {why}"));
+                    close_log(format!("COMMAND {name} PANICKED: {why}"));
+                }
+            }
+        },
+        |why| close_log(format!("COMMAND LINE PANICKED: {why}")),
+    );
+    move |invoke| {
+        if CLOSE_COMMANDS.contains(&invoke.message.command()) {
+            return handler(invoke);
+        }
+        line.put(invoke);
+        true
+    }
+}
+const CLOSE_COMMANDS: [&str; 2] = ["leave_confirmed", "close_confirm_shown"];
+
 /// The question the page was last sent, and the last one it said it is showing (`close_confirm_shown`).
 static CLOSE_ASK: AtomicU64 = AtomicU64::new(0);
 static CLOSE_ASK_SHOWN: AtomicU64 = AtomicU64::new(0);
@@ -1536,7 +1570,7 @@ fn close_on_x(app: &AppHandle) {
     let since = harvest_guard::recover(CLOSE_ASKED_AT.lock()).map(|t| t.elapsed());
     match close_route(LEAVE_PHASE.load(Ordering::SeqCst) == LEAVE_IDLE, CLOSE_CHECKING.load(Ordering::SeqCst), since) {
         CloseRoute::Leave => leave_close_requested(app),
-        CloseRoute::Swallow => plog("CLOSE X — swallowed: the question is being asked or was just asked"),
+        CloseRoute::Swallow => close_log("CLOSE X — swallowed: the question is being asked or was just asked".into()),
         CloseRoute::Check => {
             if CLOSE_CHECKING.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst).is_err() {
                 return;
@@ -1564,12 +1598,12 @@ fn close_on_x(app: &AppHandle) {
                     waiting: waiting.within(closing::ANSWER_LIMIT),
                 };
                 if !(close_small::close_must_ask(working.is_some(), compacting) || going.messages_must_ask()) {
-                    plog(&format!("CLOSE X — {} seat(s), none working, no message waiting: the Leave runs as before", seats.len()));
+                    close_log(format!("CLOSE X — {} seat(s), none working, no message waiting: the Leave runs as before", seats.len()));
                     leave_close_requested(&app);
                     return;
                 }
                 *harvest_guard::recover(CLOSE_ASKED_AT.lock()) = Some(Instant::now());
-                plog(&format!(
+                close_log(format!(
                     "CLOSE X — asked: {} working ({}); compacting to go {} (unknown: a run in flight the ledger cannot count); messages waiting {}",
                     going.working.len(),
                     going.working.iter().map(|(l, g)| format!("{l}={g}")).collect::<Vec<_>>().join(", "),
@@ -1589,14 +1623,14 @@ fn close_on_x(app: &AppHandle) {
                 // [Close] on the page starts the Leave, so a Leave under way has been answered too.
                 let shown = || CLOSE_ASK_SHOWN.load(Ordering::SeqCst) >= ask || LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_IDLE;
                 let box_answer = || {
-                    plog("CLOSE X — the page did not show the question: Windows' own box asks it");
+                    close_log("CLOSE X — the page did not show the question: Windows' own box asks it".into());
                     close_box(&going.words())
                 };
                 match closing::ask(show, shown, closing::PAGE_LIMIT, box_answer) {
                     closing::Asked::OnPage => {}
-                    closing::Asked::Keep => plog("CLOSE X — the box: keep working"),
+                    closing::Asked::Keep => close_log("CLOSE X — the box: keep working".into()),
                     closing::Asked::Close => {
-                        plog("CLOSE X — the box: close");
+                        close_log("CLOSE X — the box: close".into());
                         leave_close_requested(&app);
                     }
                 }
@@ -1608,7 +1642,7 @@ fn close_on_x(app: &AppHandle) {
 /// [Close] in the question (D317): today's Leave path, unchanged. A second call meets the Leave already running ("busy").
 #[tauri::command]
 fn leave_confirmed(app: AppHandle) {
-    plog("CLOSE CONFIRMED — the keeper chose [Close] with seats working");
+    close_log("CLOSE CONFIRMED — the keeper chose [Close] with seats working".into());
     leave_close_requested(&app);
 }
 
@@ -2133,11 +2167,30 @@ mod close_confirm_tests {
     }
 
     #[test]
+    fn nothing_between_the_x_and_the_leave_waits_for_the_log() {
+        for f in ["fn close_on_x(app: &AppHandle)", "fn leave_confirmed("] {
+            assert!(!body_of(&src(), f).contains(concat!("plo", "g(")), "{f} writes the log itself: a stuck disk would hold the close");
+        }
+    }
+
+    #[test]
+    fn a_seat_that_blocks_a_command_does_not_block_the_x() {
+        let s = src();
+        assert!(s.contains(concat!(".invoke_handler(off_the_", "main_thread(tauri::generate_handler![")), "the page's commands run on the thread the X is delivered on");
+        assert_eq!(CLOSE_COMMANDS, ["leave_confirmed", "close_confirm_shown"]);
+        // Answered on the main thread, so nothing in them may wait.
+        for f in ["fn leave_confirmed(", "fn close_confirm_shown("] {
+            let b = body_of(&s, f);
+            assert!(!b.contains(".lock()") && !b.contains(".recv"), "{b}");
+        }
+    }
+
+    #[test]
     fn every_lock_in_this_file_is_taken_through_the_one_policy() {
         let s = fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap();
         let bad: Vec<&str> = s.lines()
             .filter(|l| l.contains(concat!(".lo", "ck()")) && !l.contains(concat!("harvest_guard::recover", "(")))
-            .filter(|l| !["//", "assert", "concat!", "*DIRS.", "let _held = ", "let stuck = ", "let _g = ", "= pgate.", "= ccost."].iter().any(|t| l.contains(t)))
+            .filter(|l| !l.trim_start().starts_with("//") && !["assert", "concat!", "*DIRS.", "let _held = ", "let stuck = ", "let _g = ", "= pgate.", "= ccost."].iter().any(|t| l.contains(t)))
             .collect();
         assert!(bad.is_empty(), "locks taken another way:\n{}", bad.join("\n"));
     }
@@ -2717,7 +2770,7 @@ fn main() {
             });
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![
+        .invoke_handler(off_the_main_thread(tauri::generate_handler![
             get_state, save_config, config_exists,
             pty_spawn, pty_write, pty_resize, pty_kill, pty_reopen, get_board, chain_state,
             scribe_distill, set_auto_distill, clipboard_read, clipboard_write, spawn_sibling, spawn_fresh, committee_form,
@@ -2735,7 +2788,7 @@ fn main() {
             audio_sources, audio_start, audio_stop, audio_status, audio_snapshot,
             leave_confirmed, close_confirm_shown,
             next_move_facts, restart_app
-        ])
+        ]))
         // P-LEAVE §2.2: the main window's close is PREVENTED and becomes the Leave (D317: after the question, when a seat is working). `app.exit` (the applier's confirm,
         // the Leave's own button) raises ExitRequested, not CloseRequested, so it does not come back through here —
         // which is §2.4's first guard: the applier never runs a Leave.
