@@ -649,6 +649,15 @@ function chainLaps(rows) {
   return out.sort((a, b) => b.at - a.at);
 }
 
+/** Where a lap's round starts: the newest `filed` row before the lap's own FIRST row, 0 when there is none. Not before its newest row: another
+ *  lap filed in the middle would then cut off the dispatches made before that filing, and the count would read all in while those panes
+ *  still owe. `chain` is the ledger's chain rows (chainLaps' `rows`, any order). */
+function roundStart(chain, lap) {
+  const at = (r) => r.at || 0;
+  const first = Math.min(...chain.filter(r => r.lap === lap).map(at));
+  return chain.filter(r => r.chain === 'filed' && at(r) < first).reduce((m, r) => Math.max(m, at(r)), 0);
+}
+
 /**
  * Filed laps carrying no work-attesting row, newest first.
  *
@@ -803,11 +812,11 @@ const MAIN_SID = '0c0c0c0a-0000-4000-8000-000000000a01';   // the chair's fixed 
 //     seat for a wait the app ends by itself — a reminder that prints every turn is wallpaper (BUILDING.md, the 345 prints).
 //     So they print only past the bound plus one drain tick, when the forced delivery should already have happened.
 //
-// A RESTART DROPS THE QUEUE WITH NO ROW. The inbox is in memory, so a ring queued before the app last started will never
-// drain and never be recorded as lost. The last launch is read from the app's own launch stamp,
-// `<data>/app-started.json` (`at`: APP_STARTED_AT, RFC 3339 with ms, UTC; `pid`), which the app writes once at
-// startup. QUEUED rows older than it are not reported as waiting. If the stamp is absent or unreadable, nothing is
-// excluded: the error then runs toward printing, never toward silence.
+// A RESTART KEEPS WHAT WAS WAITING, in `<data>/waiting-messages.json` (waiting.rs), and writes no row for each message. So a row older
+// than the last launch still waits only while that list holds its message (`keptWaiting`); a row from before the list existed, or of a
+// message a restart does not keep, will never drain. The last launch is the app's own stamp, `<data>/app-started.json` (`at`:
+// APP_STARTED_AT, RFC 3339 with ms, UTC; `pid`), written once at startup. If the stamp is absent, or the stamp or the list is
+// unreadable, nothing is excluded: the error then runs toward printing, never toward silence.
 const QUEUED_WORKING_MS = 3 * 60 * 1000;
 const HOLD_BOUND_MS = 240 * 1000;                  // main.rs MAX_HOLD_MS — a copy; if that constant moves, move this
 const QUEUED_BOUNDED_MS = HOLD_BOUND_MS + 60 * 1000;
@@ -848,8 +857,9 @@ const ends = (o, q, text) => o.who === q.who && (o.label === q.label || text.end
  * delivery's time, or the wait's own while `pending`. A graph edge and the librarian's change to a piece wait at the same doors and are
  * not the chair's dispatch, as they are not when they go at once. A plain QUEUED row names no sender, so an order that waited only under
  * one is seen here when its delivery says "a waiting order", and not otherwise. Withdrawn, refused, unwritten or lost at a launch: none.
+ * One the app kept across the launch (`kept`, keptWaiting) still waits.
  */
-function waitedOrders(rows, now, launched) {
+function waitedOrders(rows, now, launched, kept = () => false) {
   const sorted = rows.filter(e => e && e.pane === 'chair' && e.role === 'committee' && e.ts && e.ts <= now).sort((a, b) => a.ts - b.ts);
   const change = sorted.map(e => String(e.text || '')).filter(t => /^send_to_pane LIB -> \S+ (?:QUEUED|HELD) /.test(t));
   const notChair = (label) => label.startsWith('[graph:') || change.some(t => t.endsWith(': "' + label + '"'));
@@ -868,7 +878,7 @@ function waitedOrders(rows, now, launched) {
     if (note.includes(' [WRITE FAILED]')) continue;                 // it never reached the pane
     out.push({ who: q.who, at: e.ts, pending: false, unconfirmed: /\[(?:NOT SUBMITTED|SUBMIT UNCONFIRMED) /.test(note) });
   }
-  for (const o of open) if (o.at >= launched || launched > now) out.push({ who: o.who, at: o.at, pending: true, unconfirmed: false });
+  for (const o of open) if (o.at >= launched || launched > now || kept(o)) out.push({ who: o.who, at: o.at, pending: true, unconfirmed: false });
   return out;
 }
 
@@ -878,6 +888,7 @@ function waitedOrders(rows, now, launched) {
  */
 function queuedWaiting(rows, now, opts = {}) {
   const launchedAt = opts.launchedAt || 0;
+  const kept = opts.kept || (() => false);
   const letters = opts.letters || {};
   const open = [];
   const sorted = rows.filter(e => e && e.pane === 'chair' && e.role === 'committee' && e.ts)
@@ -891,7 +902,7 @@ function queuedWaiting(rows, now, opts = {}) {
   }
   const bySeat = new Map();
   for (const o of open) {
-    if (o.ts < launchedAt) continue;                       // died with the process that held it
+    if (o.ts < launchedAt && !kept(o)) continue;           // the launch did not keep it
     const limit = o.gate === 'stamp=working' ? QUEUED_WORKING_MS : QUEUED_BOUNDED_MS;
     const cur = bySeat.get(o.who);
     if (cur) { cur.waiting++; if (o.ts < cur.since) { cur.since = o.ts; cur.gate = o.gate; } }
@@ -915,6 +926,17 @@ function launchedAt(store) {
   catch (_) { return 0; }
 }
 
+/** Which waits the app still holds, from its own list (`waiting-messages.json`): a test on { who, label }. No list is nothing kept; a list
+ *  that does not read or parse keeps everything, so a real wait is never hidden. A withdrawn message is not waiting. */
+function keptWaiting(store) {
+  let list;
+  try { list = JSON.parse(fs.readFileSync(path.join(store, 'waiting-messages.json'), 'utf8').replace(/^\ufeff/, '')); }
+  catch (e) { return e.code === 'ENOENT' ? () => false : () => true; }
+  if (!Array.isArray(list)) return () => true;
+  const held = list.filter(m => m && !m.withdrawn);
+  return (o) => held.some(m => String(m.pane).startsWith(o.who) && m.label === o.label);
+}
+
 /**
  * Clause 4 against a store: the board and letters.json BESIDE THE LEDGER IN USE (this file's rule, never the module-level
  * data dir), the blind window honoured exactly as `collation` honours it. `{ list, why }` — `why` set when it could not
@@ -934,7 +956,7 @@ function queuedScan(store, now, opts = {}) {
   catch (_) { /* seats print by id instead of letter — never a reason to go quiet */ }
   const rows = [];
   for (const raw of t.lines) { const p = parseBoardLine(raw); if (p) for (const e of p.rows) rows.push(e); }
-  return { list: queuedWaiting(rows, now, { letters, launchedAt: launchedAt(path.dirname(board)) }),
+  return { list: queuedWaiting(rows, now, { letters, launchedAt: launchedAt(path.dirname(board)), kept: keptWaiting(path.dirname(board)) }),
     unreceived: unreceived(rows, now),                                // clause 5 reads the same rows (D137)
     waiting: waitingOnAnswer(rows, { letters, launchedAt: launchedAt(path.dirname(board)), projectsDir: opts.projectsDir }),
     rows,                                                             // D675: the idle clause reads the same rows
@@ -1310,7 +1332,7 @@ function collation(opts = {}) {
   }
 
   // An order that waited in the inbox is a dispatch when it is delivered. Until then its pane owes, whatever it posts: that answers older work.
-  for (const o of waitedOrders(rows, now, launchedAt(path.dirname(boardPath)))) {
+  for (const o of waitedOrders(rows, now, launchedAt(path.dirname(boardPath)), keptWaiting(path.dirname(boardPath)))) {
     if (o.at <= anchor) continue;
     const L = toLetter(o.who, letters);
     if (!L) { unresolved++; continue; }
@@ -1411,9 +1433,7 @@ function owedVisit(opts = {}) {
   const board = opts.board !== undefined ? opts.board : path.join(store, 'board.jsonl');
   const letters = opts.letters !== undefined ? opts.letters : path.join(store, 'letters.json');
   if (!board || !fs.existsSync(board)) return { state: 'n/a', lap: head.lap, holder: head.holder, why: 'no board.jsonl in ' + store };
-  const prevFiled = chainLaps(led.rows).filter(L => L.filed).map(L => L.newest)
-    .filter(r => r.at < (head.at || 0)).sort((a, b) => b.at - a.at)[0];
-  const col = collation({ now, anchor: prevFiled ? prevFiled.at : 0, board, letters, withPointers: true, blindState: opts.blindState });
+  const col = collation({ now, anchor: roundStart(chainLaps(led.rows).flatMap(L => L.rows), head.lap), board, letters, withPointers: true, blindState: opts.blindState });
   return { lap: head.lap, holder: head.holder, ...col };
 }
 
@@ -1531,11 +1551,9 @@ function line(opts = {}) {
     const store = path.dirname(opts.ledger || LEDGER || '.');
     const board = opts.board !== undefined ? opts.board : path.join(store, 'board.jsonl');
     const letters = opts.letters !== undefined ? opts.letters : path.join(store, 'letters.json');
-    const prevFiled = cl.filter(L => L.filed).map(L => L.newest)
-      .filter(r => r.at < (head.at || 0)).sort((a, b) => b.at - a.at)[0];
     if (opts.collation !== undefined) col = opts.collation;
     else if (!board || !fs.existsSync(board)) col = { state: 'n/a', why: 'no board.jsonl in ' + store };
-    else col = collation({ now, anchor: prevFiled ? prevFiled.at : 0, board, letters });
+    else col = collation({ now, anchor: roundStart(cl.flatMap(L => L.rows), head.lap), board, letters });
   }
   // The collation question is meaningless when the panes are not the holder; clause 3's is not.
   const showCollation = Boolean(head && head.holder === 'panes' && !headUnwitnessed);
@@ -1651,8 +1669,7 @@ function replay(opts = {}, out = console.log) {
     if (!seen.length) return null;
     const head = seen[seen.length - 1];
     if (head.holder !== 'panes') return { fire: false };
-    const prev = seen.filter(r => r.chain === 'filed').pop();
-    const c = collation({ now: T, anchor: prev ? prev.at : 0, board, letters });
+    const c = collation({ now: T, anchor: roundStart(seen, head.lap), board, letters });
     return { fire: c.state === 'all-in', c };
   };
   const STEP = 30000;
@@ -1707,7 +1724,7 @@ if (require.main === module) process.exit(main(process.argv.slice(2)));
 
 module.exports = {
   line, openLaps, headLap, fanoutCount, staleLaps, STALE_MS, chainLaps, unwitnessed, readLedger, dirtyCount, tree, ago, main, collation, toLetter, tail, replay, owedVisit,
-  queueRow, queuedWaiting, queuedScan, QUEUED_WORKING_MS, QUEUED_BOUNDED_MS, idleHolders, idlePart, IDLE_PREFIX,
+  queueRow, queuedWaiting, keptWaiting, roundStart, queuedScan, QUEUED_WORKING_MS, QUEUED_BOUNDED_MS, idleHolders, idlePart, IDLE_PREFIX,
   ringRow, unreceived, UNRECEIVED_MS, UNRECEIVED_LOOKBACK_MS,
   openQuestion, waitingOnAnswer, findTranscript,
   LEDGER, REPO, BOARD, LETTERS, WORK_ATTESTING, EVENT_CHAINS, WINDOW, LIST_CAP, BOARD_TAIL_BYTES, DISPATCH_RE, REFUSED_RE,
