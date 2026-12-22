@@ -48,6 +48,6 @@
   {"name":"map-across","group":"map","cam":[-5200,900,-600],"look":[1400,0,500],"lens":24},
   {"name":"map-south","group":"map","cam":[-1500,1500,-5600],"look":[200,0,600],"lens":24},
   {"name":"map-north","group":"map","cam":[-2100,1300,5400],"look":[200,0,-300],"lens":24},
-  {"name":"map-rim","group":"map","cam":[450,319.9,1950],"look":[-100,0,-200],"lens":28},
+  {"name":"map-rim","group":"map","cam":[300,330,1788],"look":[-100,0,-100],"lens":28},
   {"name":"map-gate","group":"map","cam":[-250,5,980],"look":[0,12,0],"lens":50}
 ]

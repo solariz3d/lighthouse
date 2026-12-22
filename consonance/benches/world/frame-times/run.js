@@ -31,7 +31,7 @@ async function one(root, { inputs, spike }) {
     const { page } = hub, want = T.list(inputs.phases), phase = (p) => page.evaluate((x) => { window.__rec.phase = x; }, p), out = {};
     const opened = await page.evaluate(() => Math.round(window.__openMs));
     await phase('after');   // the areas load once the hub is drawn: this is where they would be felt
-    await page.evaluate(async () => { const D = window.__desert; if (D && D.areas && D.areas.settled) await D.areas.settled(); }); await sleep(3000);
+    await page.evaluate(async () => { const W = window.__W, D = window.__desert; await Promise.all([W.sharpDone, W.looksWarm]); if (D && D.areas && D.areas.settled) await D.areas.settled(); }); await sleep(3000);   // the cars' full pictures and looks too: their loading belongs here, not to the turn
     if (want.includes('turn')) {
       await phase('turn');
       if (spike) await page.evaluate((ms) => setTimeout(() => { const t = performance.now(); while (performance.now() - t < ms); }, 1500), spike);

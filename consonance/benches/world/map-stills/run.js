@@ -6,7 +6,7 @@ const path = require('path');
 const { openHub, isHub, launch } = require('../../lib/hubworld.js');
 const T = require('../../lib/tree.js');
 
-const LIGHTS = { noon: '2026-12-21T12:00:00', low: '2026-12-21T15:00:00', dusk: '2026-12-21T16:10:00', night: '2026-12-21T22:00:00' };   // the sun 22 deg up, 10 deg up, just gone, and a near-full moon
+const LIGHTS = { noon: '2026-12-21T12:00:00', low: '2026-12-21T15:00:00', dusk: '2026-12-21T16:28:00', night: '2026-12-21T22:00:00' };   // the sun 22 deg up, 10 deg up, 1.6 deg under the horizon, and a near-full moon 66 deg up
 const PX = [1600, 900], GATE = 105, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PLACES = JSON.parse(fs.readFileSync(path.join(__dirname, 'places.json'), 'utf8'));
 const IDLE = Array.from({ length: 12 }, (_, i) => ({ name: 'shot' + String(i + 1).padStart(2, '0'), group: 'hub', idle: i }));
@@ -107,7 +107,8 @@ async function run({ inputs, out, log }) {
       if (D) { rec.areas = D; log('areas standing: ' + (Object.keys(D.areas || {}).join(', ') || 'none') + (Object.keys(D.failed || {}).length ? '; LEFT OUT: ' + Object.entries(D.failed).map(([n, w]) => n + ' (' + w + ')').join(', ') : '')); }
       for (const r of new Set(await hub.refused())) faults.push('the content policy refused ' + r);
       for (const m of new Set(hub.missing)) faults.push('not found: ' + m);
-      rec.faults = faults; rec.notes = [...notes]; fs.writeFileSync(path.join(out, 'stills.json'), JSON.stringify(rec, null, 1));
+      rec.faults = faults; rec.notes = [...notes]; const now = record(out);   // read again: another run may have added to this pass meanwhile
+      fs.writeFileSync(path.join(out, 'stills.json'), JSON.stringify({ ...now, ...rec, shots: { ...now.shots, ...rec.shots } }, null, 1));
     } else browser = await launch(PX);
     const every = Object.keys(LIGHTS), groups = GROUPS.filter((g) => places.some((p) => p.group === g));
     for (const g of groups) {
