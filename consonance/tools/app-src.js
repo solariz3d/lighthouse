@@ -18,7 +18,7 @@ const path = require('path');
 const SRC_DIR = path.join(__dirname, '..', 'src-tauri', 'src');
 
 // The files, in the order they are joined. A file named here that is missing is an error, never skipped.
-const APP_FILES = ['base.rs', 'intake.rs', 'record.rs', 'warm.rs', 'seats.rs', 'main.rs'];
+const APP_FILES = ['base.rs', 'intake.rs', 'record.rs', 'warm.rs', 'seats.rs', 'delivery.rs', 'main.rs'];
 
 /** The files' paths under `srcDir` (default: this checkout's consonance/src-tauri/src). */
 function appFiles(srcDir) {
