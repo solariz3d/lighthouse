@@ -188,7 +188,7 @@ function plan({ repo, home, until = Date.now() + 2 * CHILD_MS }) {
     for (const e of entries.filter((x) => x.action === 'install')) {
       // the installer is asked by name, so one source installed in several folders goes in everywhere at once: a copy left alone keeps the others out
       const mate = entries.find((x) => x.byHand && (leafOf(x.file) === leafOf(e.file) || e.requires.includes(key(x.file)) || (x.live && x.requires.includes(key(e.file)))));
-      if (mate) { leave(e, `it goes in together with ${mate.file}, which is left alone`, { byHand: true, wire: false }); moved = true; }
+      if (mate) { leave(e, `it goes in together with ${mate.file}, which is left alone`, { byHand: true, wire: false, waits: true }); moved = true; }
     }
   }
   return { head, machine, tree, man, last, entries };
@@ -256,7 +256,8 @@ function install(p, { home, until }) {
     const seen = Object.fromEntries(p.last.files), registered = new Set(p.last.registered);
     for (const e of p.entries) {
       const k = key(e.file), blob = e.done ? e.now : e.was;
-      if (e.byHand) seen[k] = seen[k] || blob || 'removed'; else if (blob) seen[k] = blob;
+      // one that only waits for another file was never here, so it was not removed: the next launch brings it once that file is level
+      if (e.byHand) seen[k] = seen[k] || blob || (e.waits ? undefined : 'removed'); else if (blob) seen[k] = blob;
       if (e.runs || (e.done && installed.find((f) => f.file === e.file).registered)) registered.add(k);
     }
     const f = statePath(home), text = JSON.stringify({ at: new Date().toISOString(), machine: p.machine, head: failed.length ? p.last.head : p.head, files: seen, registered: [...registered] }, null, 1);
