@@ -1649,6 +1649,11 @@ const COMPACT_READY_WAIT: Duration = Duration::from_secs(5 * 60);
 // again within a minute. The text is always the page builder's own (`intake.rs`), the one a start uses. It says which commit its core is
 // from. The cores are the ones beside the running exe: a change in the repository reaches a page only after a release build copies it.
 
+/// Where the chair's pulse begins, to the page's end (`main_intake_with_pulse`).
+const PULSE_SECTION: &str = "\n\n---\n\n# THE PULSE\n\n";
+/// The head of a conversation restored from the app's own capture (`warm_resume_brief`).
+const CAPTURED_TALK: &str = "\n# PRIOR CONVERSATION — you have been here before\n";
+
 /// Write this pane's page again, as its start would. Ok(false): the pane has no page of ours (a folder the app does not manage).
 fn current_page(pane: &str) -> Result<bool, String> {
     let Some(cwd) = fixed_seat_cwd(pane) else {
@@ -1656,12 +1661,21 @@ fn current_page(pane: &str) -> Result<bool, String> {
         if !is_managed_cwd(&cwd) || !Path::new(&cwd).is_dir() {
             return Ok(false);
         }
+        if fs::read_to_string(Path::new(&cwd).join("CLAUDE.md")).is_ok_and(|p| p.contains(CAPTURED_TALK)) {
+            return Err("it holds the seat's only copy of its earlier conversation, so it stays".into());
+        }
         return if resumed_intake(pane, &cwd) { Ok(true) } else { Err("its CLAUDE.md could not be written".into()) };
     };
     let intake = match pane {
         MAIN_SID => {
             let transcript = PathBuf::from(home()).join(".claude").join("projects").join(encode_cwd(&cwd)).join(format!("{MAIN_SID}.jsonl"));
-            Some(main_intake_with_pulse(&cwd, &transcript))
+            let had = fs::read_to_string(Path::new(&cwd).join("CLAUDE.md")).unwrap_or_default();
+            // The pulse and the night's list are read at a start, against when the chair last settled. Read again mid-session they would
+            // say it had been away for seconds and list nothing, so the start's own are carried over.
+            Some(match had.find(PULSE_SECTION) {
+                Some(at) => format!("{}{}", main_intake(), &had[at..]),
+                None => main_intake_with_pulse(&cwd, &transcript),
+            })
         }
         LIBRARIAN_SID => librarian_intake(),
         THIRD_PLACE_SID => third_place_intake(),
@@ -1680,10 +1694,18 @@ fn page_said(page: Result<bool, String>) -> String {
     }
 }
 
-/// One number for every core the app serves now.
+/// One number for the text of every core file a page is built from. The files alone, never a seat's whole core (`seat_core_quiet`): that
+/// one runs git for each file and names HEAD, so asking it every minute would start git all day and call every commit a changed core.
 fn served_cores() -> u64 {
-    let all: Vec<Option<String>> = ["main", "librarian", "third_place", "harmonia", "builder"].iter().map(|s| seat_core_quiet(s)).collect();
-    fnv1a(format!("{all:?}").as_bytes())
+    served_cores_mark(|name| match name {
+        "librarian" => repo_root().and_then(|r| fs::read_to_string(r.join("exo_memory").join("librarian").join("core.md")).ok()),
+        n => room_brief(n).ok(),
+    })
+}
+
+fn served_cores_mark(read: impl Fn(&str) -> Option<String>) -> u64 {
+    let names = ["main", "third_place", "builder", "harmonia"].into_iter().filter_map(seat_core_name).chain([SHARED_CORE, "librarian"]);
+    fnv1a(format!("{:?}", names.map(read).collect::<Vec<_>>()).as_bytes())
 }
 
 /// Did the cores change since the last look? The first look only remembers: the pages were just written by the start.
@@ -2762,7 +2784,9 @@ mod keep_warm_visit_tests {
         assert!(seat.contains("b.answers.get(pane)") && seat.contains("b.refused.get(pane)"), "only this seat's answer and notice");
         let harvest = src.split("fn keep_warm_harvest(").nth(1).expect("the harvest is missing");
         let harvest = harvest.split("\n}\n").next().unwrap_or(harvest);
-        assert!(harvest.contains("visit_line_refusal(") && harvest.contains("hour_answers("), "every line is guarded");
+        // amended: the hour's reply is split and guarded in `VisitBook::hour_answered`
+        let hour = src.split("fn hour_answered(").nth(1).unwrap().split("\n    }\n").next().unwrap();
+        assert!(harvest.contains("visit_line_refusal(") && harvest.contains("b.hour_answered(") && hour.contains("hour_answers("), "every line is guarded");
         assert!(src.contains("fn keep_warm_visit_refused_row(") && !src.split("fn keep_warm_visit_refused_row(").nth(1).unwrap().split("\n}\n").next().unwrap().contains("line"),
             "the refusal row is built from the seat and the rule, never the line");
         let tick = src.split("fn keep_warm_tick(").nth(1).unwrap().split("\n}\n").next().unwrap();
@@ -3289,7 +3313,7 @@ mod current_page_tests {
         assert_eq!(current_page("0abc-pane"), Ok(true));
         let p = page();
         assert!(p.contains("NEW-RULE") && !p.contains("OLD-RULE"), "{p}");
-        assert!(p.starts_with(&shelf_stamp()) && p.contains("core/builder.md") , "the page builder's own stamp and source lines lead it: {}", &p[..p.len().min(600)]);
+        assert!(p.starts_with(&shelf_stamp()) && shelf_stamp().contains("from HEAD "), "the page builder's stamp, naming the commit, leads it: {p}");
         let _ = fs::remove_dir_all(root);
     }
 
@@ -3321,6 +3345,43 @@ mod current_page_tests {
     }
 
     #[test]
+    fn the_chairs_page_keeps_the_pulse_and_the_nights_list_of_its_start() {
+        let _g = DirsGuard::take();
+        let root = room("chair");
+        let cwd = PathBuf::from(fixed_seat_cwd(MAIN_SID).unwrap());
+        fs::create_dir_all(&cwd).unwrap();
+        let start = format!("{}\nIt is the morning.\n\nA-DREAM-OF-THE-NIGHT\n", PULSE_SECTION.trim_end_matches('\n').to_string() + "\n");
+        fs::write(cwd.join("CLAUDE.md"), format!("# core of main: OLD-RULE{start}")).unwrap();
+        let _c = Cores::set("NEW-RULE");
+        for _ in 0..2 {
+            assert_eq!(current_page(MAIN_SID), Ok(true));
+        }
+        let p = fs::read_to_string(cwd.join("CLAUDE.md")).unwrap();
+        assert!(p.contains("NEW-RULE") && !p.contains("OLD-RULE") && p.ends_with(&start), "{p}");
+        assert_eq!(p.matches("# THE PULSE").count(), 1);
+        fs::remove_file(cwd.join("CLAUDE.md")).unwrap();
+        assert_eq!(current_page(MAIN_SID), Ok(true));
+        assert!(fs::read_to_string(cwd.join("CLAUDE.md")).unwrap().contains(PULSE_SECTION), "the builder still writes the section this looks for");
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn a_page_holding_a_restored_conversation_is_left_as_it_is() {
+        let _g = DirsGuard::take();
+        let root = room("restored");
+        let _c = Cores::set("NEW-RULE");
+        let cwd = root.join("instances").join("fresh-0abc");
+        fs::create_dir_all(&cwd).unwrap();
+        kept(&root, "p-fresh", &cwd);
+        fs::write(capture_text_path("p-fresh"), "an old talk\n").unwrap();
+        assert!(warm_resume_brief("p-fresh", &cwd.display().to_string()), "the restore writes it");
+        let had = fs::read_to_string(cwd.join("CLAUDE.md")).unwrap();
+        assert!(current_page("p-fresh").is_err());
+        assert_eq!(fs::read_to_string(cwd.join("CLAUDE.md")).unwrap(), had);
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
     fn a_missing_brief_leaves_the_page_it_has() {
         let _g = DirsGuard::take();
         let root = room("missing");
@@ -3334,11 +3395,11 @@ mod current_page_tests {
 
     #[test]
     fn a_changed_core_is_seen_once_and_the_first_look_only_remembers() {
-        let a = Cores::set("one");
-        let one = served_cores();
-        drop(a);
-        let _b = Cores::set("two");
-        let two = served_cores();
+        let one = served_cores_mark(|n| Some(format!("{n} one")));
+        for changed in ["core/shared.md", "core/builder.md", "core/main.md", "core/third_place.md", "core/harmonia.md", "librarian"] {
+            assert_ne!(one, served_cores_mark(|n| Some(format!("{n} {}", if n == changed { "two" } else { "one" }))), "{changed}");
+        }
+        let two = served_cores_mark(|n| Some(format!("{n} two")));
         let mut last = None;
         assert!(!cores_moved(&mut last, one) && !cores_moved(&mut last, one));
         assert!(cores_moved(&mut last, two));
@@ -3352,5 +3413,7 @@ mod current_page_tests {
         let one = f(concat!("fn compact_and", "_confirm("));
         assert!(one.find("current_page(pane)").expect("written") < one.find("inject_to_pane(").unwrap());
         assert!(f("fn keep_warm_tick(").contains("pages_follow_cores(app);"));
+        assert_eq!(served_cores(), served_cores(), "nothing changed on disk");
+        assert!(!f("fn served_cores(").contains("seat_core_quiet("), "asked every minute, so it starts no git");
     }
 }

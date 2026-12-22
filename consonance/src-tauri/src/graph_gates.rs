@@ -423,7 +423,7 @@ fn never_added(checkout: &str, env: &mut dyn Env) -> Result<(), String> {
         return Ok(());
     }
     Err(form(format!(
-        "{checkout} holds {} file(s) never added to git, so the commit handed on does not carry them: {}. Add and commit each, or remove it; a file git ignores does not count",
+        "{checkout} holds {} file(s) never added to git, so the commit handed on does not carry them: {}. Add and commit each that is yours, or remove it; a file git ignores does not count",
         new.len(),
         listed(new)
     )))
