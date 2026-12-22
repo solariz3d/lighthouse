@@ -289,13 +289,21 @@ test('an option of git that takes its value as the next word does not hide the p
   fs.writeFileSync(path.join(work, 'k.txt'), `${FAKE_VCK}\n`); git(work, 'add', 'k.txt'); git(work, 'commit', '-q', '-m', 'k');
   assert.equal(runHook(push(work, 'git --git-dir .git push'), data).deny, true);
 });
+test('a redirection, a lone & or a comment is never the remote, so the scan stays on what the remote does not have', () => {
+  for (const [c, want] of [['git push 2>&1 | tail -3', 'null/null'], ['git push > log', 'null/null'], ['git push 2> err.txt origin wip', 'origin/wip'], ['git push >& log origin wip', 'origin/wip'], ['git push origin >>log 2>&1 wip', 'origin/wip'],
+    ['git push *> log.txt', 'null/null'], ['git push *>&1', 'null/null'], ['git push &> log', 'null/null'], ['git push < /dev/null', 'null/null'], ['git push & wait', 'null/null'], ['git push # later', 'null/null'], ["git push origin '#12'", 'origin/#12']]) assert.deepEqual(shape(c), [want], c);
+  const { work } = repo(), data = tmp('pgd-');   // an old key the remote already has, then a clean commit
+  fs.writeFileSync(path.join(work, 'old.txt'), `${FAKE_VCK}\n`); git(work, 'add', 'old.txt'); git(work, 'commit', '-q', '-m', 'old'); git(work, 'push', '-q', 'origin', 'HEAD:main');
+  fs.writeFileSync(path.join(work, 'new.txt'), 'clean\n'); git(work, 'add', 'new.txt'); git(work, 'commit', '-q', '-m', 'new');
+  assert.equal(runHook(push(work, 'git push 2>&1 | tail -3'), data).out, '');
+  fs.writeFileSync(path.join(work, 'bad.txt'), `${FAKE_SKANT}\n`); git(work, 'add', 'bad.txt'); git(work, 'commit', '-q', '-m', 'bad');
+  assert.match(runHook(push(work, 'git push 2>&1 | tail -3'), data).reason, /bad\.txt:1/);
+});
 test('a push the gate read before is read exactly as it was, and words that only spell a push are still no push', () => {
   for (const [c, want] of [['git push', 'null/null'], ['git push origin', 'origin/null'], ['git push origin wip', 'origin/wip'], ['GIT_SSH=x git push origin wip', 'origin/wip'], ['git push -u origin HEAD:refs/heads/new', 'origin/HEAD'],
     ['git push --force-with-lease origin +topic:main', 'origin/topic'], ['git push origin main other', 'origin/main'], ['git push --all', 'null/null'], ['git push --tags --no-tags', 'null/null'], ['git push --help', 'null/null'],
     ['git push -o "" origin leak', 'origin/leak'], ["git push origin 'solo)'", 'origin/solo)'], ["git push origin '}'", 'origin/}'], ["git push origin ')' x", 'origin/)'], ['git push origin --delete gone leak', 'origin/gone'],
-    ['git push origin wip & df -h', 'origin/wip'], ['git push origin wip -h', 'origin/wip'], ['git push origin main 2>&1 | tail -3', 'origin/main'], ['git push origin 2>&1 main wip', 'origin/2>&1'],
-    // known misreads, unchanged: what stands where the remote goes is taken for the remote, and the whole history is scanned
-    ['git push 2>&1 | tail -3', '2>&1/null'], ['git push >& log origin wip', '>&/log'], ['git push & wait', '&/wait'], ['git push # later', '#/later']]) {
+    ['git push origin wip & df -h', 'origin/wip'], ['git push origin wip -h', 'origin/wip'], ['git push origin main 2>&1 | tail -3', 'origin/main'], ['git push origin 2>&1 main wip', 'origin/main']]) {
     assert.deepEqual(shape(c), [want], c);
   }
   assert.equal(G.pushTargets('git -C "(" push', 'C:/x')[0].dir, path.resolve('C:/x', '('), 'a folder named with a bracket is still the folder');
