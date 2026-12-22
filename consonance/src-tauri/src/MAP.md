@@ -3,9 +3,14 @@
 What each file does and where to look for things. Anchors are **function names**, not line numbers (lines move every lap;
 `grep -n "fn <name>"` finds them). Read from the code itself, 2026-10-30. When you add or move a module, update its line here.
 
-**Size, so you know what you are opening** (re-count with `wc -l *.rs`): 22 `.rs` files and `bin/` (11 probes). `main.rs` is
-about 24,400 lines, and **its non-test code ends with `fn main()` at about line 16,100**; everything after it, and about 46 % of
-the file in all, is `#[cfg(test)]` modules. `mcp.rs` ~4,400, `cochlea.rs` ~4,100, `sync_launch.rs` ~1,300 (3,776 before D757 piece 3); the rest are under 800.
+**Size, so you know what you are opening** (re-count with `wc -l *.rs`): 35 `.rs` files and `bin/` (11 probes). Since L401 the
+crate root is seven files: `main.rs` (about 3,700 lines) pulls in `base.rs` (~3,000), `intake.rs` (~8,900), `record.rs` (~2,900),
+`warm.rs` (~2,700), `seats.rs` (~4,400) and `delivery.rs` (~9,900) with `include!`, so they are parts of the crate root, not modules.
+In each part the `#[cfg(test)]` modules sit below one fixed line. `mcp.rs` ~7,200, `cochlea.rs` ~4,100, `graph.rs` ~4,000,
+`graph_gates.rs` ~1,600, `graph_register.rs` ~1,200, `sync_launch.rs` ~1,100 (3,776 before D757 piece 3), `cut_at_handback.rs` ~1,100; the rest are under 800.
+
+**A row below that names a function "in `main.rs`" means the crate root.** `grep -n "^fn <name>" consonance/src-tauri/src/*.rs`
+names its file now.
 
 ## Where to look for X
 
@@ -59,7 +64,13 @@ the file in all, is `#[cfg(test)]` modules. `mcp.rs` ~4,400, `cochlea.rs` ~4,100
 
 | file | what it does |
 |---|---|
-| `main.rs` | The app: the Tauri commands, the pane processes, delivery, the board, intake, capture, keep-warm, launch and leave. Sections below. |
+| `main.rs` | The app's crate root: `main()`, the command list, launch and close, audio and clipboard, and the helper for tests that read the source as text (`read_app_src`, `APP_FILES`). Since L401 the rest of the app is in the six files below, each pulled in with `include!` as part of the crate root, not a module. Sections below. |
+| `base.rs` | Part of the crate root by `include!`. Settings (`Config`, `parse_config`), folders (`Dirs`), seeds, captures, `plog`, the registries (`read_registry`, `write_registry`, `pane_letter`, `pane_letters`, `list_kept_panes`), small helpers. |
+| `intake.rs` | Same. The text a seat wakes with: room, core, maps, shelf, stamp. |
+| `record.rs` | Same. `Board`, the transcript reader (`start_tailer`, `Tailers`), offsets, cost, scribe. |
+| `warm.rs` | Same. Keep-warm, visits, close-small, the cut at hand-back. |
+| `seats.rs` | Same. `spawn_claude_pane`, the spawn commands, resume, `pty_reopen`, the respawns, exits. |
+| `delivery.rs` | Same. `composer_state`, `Inbox`, `gate_or_queue`, `drain_inboxes`, `deliver`, `messages_waiting`, the chair and call verbs. |
 | `mcp.rs` | The one shared MCP control plane over loopback HTTP: the tools every seat's claude calls (`post_board`, `read_board`, `raise_pull`, `call_librarian`, `call_chair`, `chair_*`), their auth by token and by mount, and four gates (trailer, digest, map, seal). `register_graph` asks the actuator for ROOT DELIVERY (`ChairCmd::RootDeliver`) after an Ok registration (L383); `refuse_retired_ring` / `USE_HAND_ON`: a committee pane's `call_chair` / `call_librarian` refused and posted (L383). `register_graph` takes `extend` (D738): true → `graph::extend_graph_here`; else `graph::root_packets_here` then `register_graph_here`. |
 | `trailer.rs` | The pure check behind the NEXT-trailer gate: is the last non-empty line of a message a `NEXT:` hand-off, by verb policy. |
 | `gate.rs` | The ask-first gate for raised pulls (control plane only; it holds no actuator, and delivering an approved pull is `main.rs`'s). |
@@ -90,6 +101,7 @@ the file in all, is `#[cfg(test)]` modules. `mcp.rs` ~4,400, `cochlea.rs` ~4,100
 
 ## `main.rs`, by area
 
+Since L401 these areas are spread over `main.rs` and its six parts (the table above); the grep at the top names a function's file.
 The file has `// ----` and `// ──` banners, but they mark when an area began, not everything under them: grouped here by what
 the functions do. Functions marked * are `#[tauri::command]`.
 
@@ -101,7 +113,7 @@ the functions do. Functions marked * are `#[tauri::command]`.
 - **The board.** `struct Board`, `board_push`, `board_path`, `dedup_key`, `blind_lock`, `resonance_window`; `get_board`*.
 - **Intake (what a seat wakes on).** Since L368 every seat wakes on its core when it has one (`seat_core`, `seat_core_quiet`, `seat_core_name`, `seat_core_raw`, `intake_mode`/`intake_mode_from`, `core_by_path_block`, `core_brief`; the early return is in each caller, never in `assemble_intake_for`; a builder on its core skips `builder_floor_for` and `warm_resume_brief`'s capture; no core is today's bytes plus one board row, `CORE INTAKE FALLBACK`; the cores ship by `tauri.conf.json`'s `brief/core/*.md` line, which `brief/core/README.md` keeps from matching nothing; rows `l368_core_intake_tests`; since L391 the stamp names HEAD and the core under it names the copy it was read from, path, mtime and blob, with `BEHIND HEAD` when an install copy predates HEAD's `brief/core`: `served_core_at`, rows `l391_core_source_tests`). Since L294 a pane and the chair carry no BOOT: a pane gets the one-line pointer, the deck as card paths and its own map as a path line (`map_pointer_section`); the chair gets BUILDING and `chair_with_him_block`; the librarian and the Third Place still carry the room. Every seat's intake opens with the stamp of what it was built from (Lap W W1: `shelf_stamp`, `shelf_stamp_line`, `shelf_built_from_at` asking origin by `ls-remote`, `launch_pull_line` reading launch.ps1's `launch-pull.json`, `launch_id` taken once and removed from the environment). `assemble_intake_for` (and its no-maps wrapper `assemble_intake_within`); the repositories the packet names and their maps, ahead of the deck (D585: `packet_maps_for`, `latest_packet` (a chair packet, or since L370 a graph-delivered one), `packet_paths`, `packet_repo_maps`, `repo_map_section`); `intake_light`, `optional_budget`, `fit_optional`, `optional_index`, `source_index`, `map_section`, `map_index`, `own_map_path`; curated resonance (`curated_resonance`, `tail_resonance`); the builder floor (Q2: a `sibling-` seat wakes without the memory, the not-carried index and the references, each a trigger line, after the whole brief is budgeted; `builder_floor_for`, `builder_floor_text`, `floor_lines`, `builder_floor_on`, switch `"builder_floor": false`). The housed seats' shelves (L237): the Third Place's and the librarian's budgets count `~/.claude/CLAUDE.md` (`global_claude_md_len`, `global_claude_md_len_at`), and record/, spread/ and research/ are indexed, never carried (`third_place_shelf`, the `order` table in `corpus_shelf_at_with_index`); rows `shelf_ceiling_tests`.
 - **Seats.** Siblings and fresh panes (`spawn_sibling`*, `prepare_sibling_dir`, `spawn_fresh`*), rooms (`new_room`*, `room_brief`; each claims its letter with `pane_letter` BEFORE its first `spawn_claude_pane`, L247, so the first spawn reads its seat model), the sandboxed body (`spawn_body`*), the housed seats (`spawn_main`*, `spawn_librarian`*, `spawn_third_place`*, `main_intake`, `librarian_intake`, `third_place_intake`, `librarian_shelf`, `librarian_shelf_light_at` with the newest entries of a note over the cap (`newest_entries`, `NEWEST_NOTE_RESERVE`, within `NOTES_WITH_TAIL_CAP` together with the window) and the pinned letter (`LIBRARIAN_PINNED`, `PINNED_CAP`), `handback_index`), the single-instance guard (`claim_single_instance`).
-- **Pane identity and persistence.** Letters (`pane_letter`, `read_letters`, `seat_role_for_letter`), kept panes (`read_kept`, `write_kept`, `set_pane_kept`*, `list_kept_panes`*), names and roles (`set_pane_name`*, `set_pane_role`*), resume (`resume_pane`*, `plan_resume`, `warm_resume_brief`), scrollback (`pane_scrollback`*, `scrollback_tail`).
+- **Pane identity and persistence.** Letters (`pane_letter`, `read_letters`, `seat_role_for_letter`), kept panes (`read_kept`, `set_pane_kept`*, `list_kept_panes`*), names and roles (`set_pane_name`*, `set_pane_role`*), resume (`resume_pane`*, `plan_resume`, `warm_resume_brief`), scrollback (`pane_scrollback`*, `scrollback_tail`).
 - **The committee and the chain.** `committee_form`*, `chain_state`*, `chain_state_from` (L282: the head-lap floor, `HEAD_FLOOR_MS`, the same rule as `consonance/tools/chain-status.js` `headLap`, tested on the shapes the Rust row reads and chain-status.js agrees with, `headlap_shapes.json`), `chain_holders`; the dyad (`set_spot_pair`*, `dyad_spot`*, `resolve_pane`, `match_prefix`).
 - **The Scribe.** `scribe_distill`*, `run_distill`, `parse_atoms`, `set_auto_distill`*.
 - **Pane exits.** `on_pane_exit`, `reopen_seat`, `exit_gate_for`, `pane_exits`.
@@ -315,3 +327,10 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/tools/heavy-run.js` and `heavy-run.test.js` (L098): one heavy runner per tree (`consonance/GATES.md`, "The heavy-run
   lock"). Since D745 `--run` writes the pid it starts and when into its own lock (`recordStarted`), and a lock whose holder is gone stays
   held while that work, or a child of it created after it began, still runs, or when that cannot be read (`startedWork`; fails closed).
+- `consonance/launch.open.test.js` (L401): runs `launch.ps1`, `restore-main.ps1` and `dev/rebuild-on-close.ps1` whole, in made-up
+  folders with a made-up cargo and app: what a click ends in.
+- `consonance/ui/pane-buttons.test.js` (L401): loads the whole `term.js` over a made-up app that outlives the page: the role chip, ✕
+  and wake, Convene, F5.
+- `consonance/tools/app-src.js` and `app-src.test.js` (L401): the JS readers' one way to the app's source, now seven files. The test
+  holds the file list equal in all three readers (this one, `read_app_src` in `main.rs`, `app_src` in the arch test).
+- `consonance/ui/message-waiting.js` and `message-waiting.test.js` (L401): the chip in the bottom bar while a message waits.
