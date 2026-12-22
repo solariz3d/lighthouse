@@ -1,0 +1,354 @@
+// delete-gate.test.js - node --test consonance/hooks/delete-gate.test.js   (D248, G2; under the heavy-run lock, --test-concurrency=1)
+//
+// Real junctions, in temp dirs only (fs.symlinkSync with type 'junction': no admin rights needed on Windows). The hook is run as it is installed. It never
+// deletes anything; every test also checks the junction's TARGET is untouched.
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const HOOK = path.join(__dirname, 'delete-gate.js');
+const G = require('./delete-gate.js');
+// D287: OS_TMP is the machine's REAL temp dir (js-suite hands each file a redirected TEMP and passes the real one as CONSONANCE_OS_TMP), ON PURPOSE (the MSYS /tmp/... row below needs the folder where Git Bash maps /tmp); still removed at exit.
+const OS_TMP = process.env.CONSONANCE_OS_TMP || os.tmpdir();
+const tmp = (p) => require('../tools/scratch.js').mkdtemp(p, OS_TMP);
+// D454 (B, from E's stranger run): ENV-ONLY for the /tmp/... form. Git Bash maps /tmp from the ACCOUNT's profile, not from %TEMP%; in a real account
+// (and under js-suite, which passes the real one as CONSONANCE_OS_TMP) the two agree. A contained run that moves TEMP off the profile separates
+// them, and then the /tmp form names a different folder. Said, not failed; the /c/... form still runs everywhere.
+const GIT_BASH_TMP = (() => { if (process.platform !== 'win32') return null; const r = spawnSync('cygpath', ['-w', '/tmp'], { encoding: 'utf8' }); return r.status === 0 && r.stdout.trim() ? r.stdout.trim() : null; })();
+const TMP_APART = (() => { try { return GIT_BASH_TMP && fs.realpathSync(GIT_BASH_TMP).toLowerCase() !== fs.realpathSync(OS_TMP).toLowerCase() && `needs a set-up account: Git Bash maps /tmp to ${GIT_BASH_TMP}, not to this run's temp dir ${OS_TMP}; they agree in a real account, and a run that moves TEMP off the profile separates them`; } catch (_) { return false; } })();
+/** A tree to delete with a junction inside it, pointing at a precious directory outside it. */
+function tree({ link = true } = {}) {
+  const root = tmp('dg-'), wt = path.join(root, 'worktree'), precious = path.join(root, 'precious');
+  fs.mkdirSync(path.join(wt, 'src'), { recursive: true }); fs.writeFileSync(path.join(wt, 'src', 'a.js'), 'x');
+  fs.mkdirSync(precious); fs.writeFileSync(path.join(precious, 'keep.txt'), 'irreplaceable');
+  if (link) fs.symlinkSync(precious, path.join(wt, 'reads'), 'junction');
+  return { root, wt, precious, link: path.join(wt, 'reads') };
+}
+function runHook(payload, dataDir) {
+  const r = spawnSync(process.execPath, [HOOK], { input: typeof payload === 'string' ? payload : JSON.stringify(payload), encoding: 'utf8', env: { ...process.env, CONSONANCE_DATA: dataDir, CONSONANCE_DREAM: '' } });
+  const out = r.stdout.trim(); let j = null; try { j = out ? JSON.parse(out) : null; } catch (_) { /* not JSON */ }
+  return { code: r.status, out, deny: !!(j && j.hookSpecificOutput && j.hookSpecificOutput.permissionDecision === 'deny'), reason: j && j.hookSpecificOutput && j.hookSpecificOutput.permissionDecisionReason };
+}
+const cmd = (command, cwd, tool = 'Bash') => ({ tool_name: tool, tool_input: { command }, cwd, session_id: 'test' });
+
+test('RED: every packet form of a recursive delete of a tree holding a junction is refused, naming the junction and where it points', () => {
+  const t = tree(), data = tmp('dgd-');
+  for (const [c, tool] of [[`git worktree remove --force "${t.wt}"`, 'Bash'], [`rm -rf "${t.wt}"`, 'Bash'], [`rm -r ${t.wt.replace(/\\/g, '/')}`, 'Bash'],
+    [`Remove-Item -Recurse -Force "${t.wt}"`, 'PowerShell'], [`Remove-Item -LiteralPath "${t.wt}" -Recurse`, 'PowerShell'], [`rm -Recurse "${t.wt}"`, 'PowerShell'], [`ri -rec "${t.wt}"`, 'PowerShell']]) {
+    const r = runHook(cmd(c, t.root, tool), data);
+    assert.equal(r.deny, true, `${c}\n${r.out}`); assert.ok(r.reason.includes(t.link), `names the junction: ${r.reason}`); assert.ok(r.reason.includes('precious'), 'and where it points');
+  }
+  assert.equal(fs.readFileSync(path.join(t.precious, 'keep.txt'), 'utf8'), 'irreplaceable', 'the hook deletes nothing');
+});
+test('RED: a relative target is read from the cwd, and from `git -C <dir>`; a wildcard is checked at its parent', () => {
+  const t = tree(), data = tmp('dgd-');
+  assert.equal(runHook(cmd('rm -rf worktree', t.root), data).deny, true);
+  assert.equal(runHook(cmd(`git -C "${t.root}" worktree remove worktree`, os.tmpdir()), data).deny, true);
+  assert.equal(runHook(cmd(`rm -rf "${t.wt}"/*`, t.root), data).deny, true);
+});
+test('RED: the Bash tool\'s MSYS paths are read as Git Bash means them: /c/Users/... and /tmp/... (the push gate\'s live failure, 2026-10-06)', { skip: process.platform !== 'win32' && 'MSYS paths are a Windows matter' }, (tc) => {
+  const t = tree(), data = tmp('dgd-');
+  const msys = t.wt.replace(/^([A-Za-z]):/, (_, d) => `/${d.toLowerCase()}`).replace(/\\/g, '/');
+  assert.equal(runHook(cmd(`rm -rf ${msys}`, os.homedir()), data).deny, true, 'the /c/... form');
+  if (TMP_APART) return tc.skip(TMP_APART);
+  const viaTmp = '/tmp/' + path.relative(fs.realpathSync(OS_TMP), fs.realpathSync(t.wt)).replace(/\\/g, '/');
+  assert.equal(runHook(cmd(`git worktree remove ${viaTmp}`, os.homedir()), data).deny, true, 'the /tmp/... form');
+});
+test('RED: an environment variable in the target is expanded ($env:NAME, ${NAME}, $NAME) (found live: "$env:TEMP\\x" was read as a literal path)', () => {
+  const t = tree(), data = tmp('dgd-');
+  const r = spawnSync(process.execPath, [HOOK], { input: JSON.stringify(cmd(`Remove-Item -Recurse -Force "$env:E_GATE_ROOT\\${path.basename(t.wt)}"`, os.homedir(), 'PowerShell')), encoding: 'utf8', env: { ...process.env, CONSONANCE_DATA: data, E_GATE_ROOT: t.root } });
+  assert.match(r.stdout, /"permissionDecision":"deny"/, r.stdout);
+  process.env.E_GATE_ROOT = t.root;
+  try { for (const form of ['$env:E_GATE_ROOT', '${E_GATE_ROOT}', '$E_GATE_ROOT']) assert.equal(G.expandEnv(`${form}/worktree`), `${t.root}/worktree`, form); }
+  finally { delete process.env.E_GATE_ROOT; }
+  assert.equal(G.expandEnv('$NO_SUCH_VAR_E_GATE/x'), '$NO_SUCH_VAR_E_GATE/x', 'an unknown variable stays as written');
+});
+// ── the fix lap, from A's look (exo_memory/handback/p-gates-A_2026-10-06.md) ──
+test('RED (A F1): a relative target after `cd <dir> &&` is read against the cd, not the session cwd', () => {
+  const t = tree(), data = tmp('dgd-'), elsewhere = tmp('dge-');
+  assert.equal(runHook(cmd(`cd "${t.root}" && rm -rf worktree`, elsewhere), data).deny, true, 'bash cd');
+  assert.equal(runHook(cmd(`Set-Location "${t.root}"; Remove-Item -Recurse worktree`, elsewhere, 'PowerShell'), data).deny, true, 'PowerShell Set-Location');
+  fs.mkdirSync(path.join(elsewhere, 'worktree'));   // the false-positive side: a same-named, link-free dir in the session cwd must not be what is read
+  const clean = tree({ link: false });
+  assert.equal(runHook(cmd(`cd "${clean.root}" && rm -rf worktree`, t.root), data).out, '', 'the cd\'s worktree (clean) is checked, not the session cwd\'s (linked)');
+});
+test('pass (A F2): a wildcard checks the entries it MATCHES, not the whole folder', () => {
+  const t = tree(), data = tmp('dgd-');
+  fs.writeFileSync(path.join(t.wt, 'a.log'), 'x'); fs.writeFileSync(path.join(t.wt, 'b.log'), 'y');
+  assert.equal(runHook(cmd(`rm -rf "${t.wt}"/*.log`, t.root), data).out, '', '*.log matches two files; the junction "reads" is not matched');
+  assert.equal(runHook(cmd(`rm -rf "${t.wt}"/rea*`, t.root), data).deny, true, 'a glob that matches the junction is refused');
+  assert.equal(runHook(cmd(`rm -rf "${t.wt}"/*`, t.root), data).deny, true, '* matches everything, the junction included');
+});
+test('pass (A F3): a heredoc BODY is text being written, not a command', () => {
+  const t = tree(), data = tmp('dgd-');
+  assert.equal(runHook(cmd(`cat > clean.sh <<'EOF'\nrm -rf "${t.wt}"\nEOF\necho done`, t.root), data).out, '', 'bash heredoc');
+  assert.equal(runHook(cmd(`@'\nRemove-Item -Recurse "${t.wt}"\n'@ | Set-Content clean.ps1`, t.root, 'PowerShell'), data).out, '', 'PowerShell here-string');
+  assert.equal(runHook(cmd(`cat > a <<'EOF'\nx\nEOF\nrm -rf "${t.wt}"`, t.root), data).deny, true, 'a delete AFTER the heredoc is still a command');
+});
+test('RED: the target itself being a junction is refused (a recursive delete of the link can empty what it points to)', () => {
+  const t = tree(), data = tmp('dgd-');
+  assert.equal(runHook(cmd(`Remove-Item -Recurse "${t.link}"`, t.root, 'PowerShell'), data).deny, true);
+});
+test('pass: the same deletes of a tree with no junction are allowed, silently', () => {
+  const t = tree({ link: false }), data = tmp('dgd-');
+  for (const c of [`rm -rf "${t.wt}"`, `git worktree remove "${t.wt}"`, `Remove-Item -Recurse -Force "${t.wt}"`]) assert.equal(runHook(cmd(c, t.root), data).out, '', c);
+  assert.match(fs.readFileSync(path.join(data, G.LEDGER), 'utf8'), /"decision":"allow"/);
+});
+test('pass: removing the LINK itself without recursing is what the reason asks for, and is allowed', () => {
+  const t = tree(), data = tmp('dgd-');
+  for (const [c, tool] of [[`Remove-Item "${t.link}"`, 'PowerShell'], [`cmd /c rmdir "${t.link}"`, 'Bash'], [`rm "${t.link}"`, 'Bash']]) assert.equal(runHook(cmd(c, t.root, tool), data).out, '', c);
+});
+test('fails OPEN: a missing target, a malformed payload, another tool, a non-delete command: allowed with no output', () => {
+  const data = tmp('dgd-');
+  assert.equal(runHook(cmd('rm -rf /no/such/dir/anywhere', os.tmpdir()), data).out, '');
+  assert.equal(runHook('{nope', data).out, '');
+  assert.equal(runHook({ tool_name: 'Read', tool_input: { file_path: 'rm -rf x' } }, data).out, '');
+  assert.equal(runHook(cmd('git status', os.tmpdir()), data).out, '');
+});
+test('the parser: recursive deletes are found, non-recursive ones are not', () => {
+  const kinds = (c) => G.deleteTargets(c).map((x) => `${x.how}:${x.target}`);
+  assert.deepEqual(kinds('rm -rf a b'), ['rm -r:a', 'rm -r:b']);
+  assert.deepEqual(kinds('rm a.txt'), []);
+  assert.deepEqual(kinds('Remove-Item x'), []);
+  assert.deepEqual(kinds('Remove-Item -Path a,b -Recurse'), ['Remove-Item -Recurse:a', 'Remove-Item -Recurse:b']);
+  assert.deepEqual(kinds('git worktree remove -f wt'), ['git worktree remove:wt']);
+  assert.deepEqual(kinds('cd x && rm -fr y'), ['rm -r:y']);
+  assert.deepEqual(G.words('rm -rf "C:/a b"/* \'q r\''), ['rm', '-rf', 'C:/a b/*', 'q r'], 'a quoted piece and the glob after it are ONE word');
+});
+
+// D273 devreds: portable-paths.js flagged the two literal `C:/Program Files...` cygpath fallbacks (REVIEW). They are now read from the variables Windows sets.
+test('cygpath is looked for on PATH, then under this machine\'s own Program Files folders, never a drive letter written into the hook', () => {
+  assert.deepEqual(G.cygpathCandidates({ ProgramFiles: 'D:\\Prog', 'ProgramFiles(x86)': 'D:\\Prog86' }),
+    ['cygpath', 'D:\\Prog\\Git\\usr\\bin\\cygpath.exe', 'D:\\Prog86\\Git\\usr\\bin\\cygpath.exe'], 'a Program Files on another drive is found');
+  assert.deepEqual(G.cygpathCandidates({ ProgramFiles: 'E:\\P', ProgramW6432: 'E:\\P' }), ['cygpath', 'E:\\P\\Git\\usr\\bin\\cygpath.exe'], 'the same folder named twice is looked in once');
+  assert.deepEqual(G.cygpathCandidates({}), ['cygpath'], 'no variable set: PATH only, no invented drive');
+  const here = G.cygpathCandidates();
+  assert.strictEqual(here[0], 'cygpath', 'PATH first');
+  if (process.platform === 'win32' && process.env.ProgramFiles) assert.ok(here.includes(path.win32.join(process.env.ProgramFiles, 'Git', 'usr', 'bin', 'cygpath.exe')), 'and this machine\'s own Program Files after it');
+});
+
+// D454 part 3 (pane E): the data dir by the app's rule (main.rs data_dir: data_dir from ~/.consonance.json when set, else %USERPROFILE%\.consonance).
+// A new user who keeps the default Data folder saves data_dir "" and panes get no CONSONANCE_DATA, so this gate denied but kept no ledger: a refusal with no record.
+test('APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, a delete through a junction is still refused and recorded under USERPROFILE/.consonance', () => {
+  const h = require('../tools/scratch.js').mkdtemp('app-rule-home-'), def = path.join(h, '.consonance'); fs.mkdirSync(def); fs.writeFileSync(path.join(h, '.consonance.json'), JSON.stringify({ data_dir: '' }));
+  const strangerEnv = (extra = {}) => { const e = { ...process.env, USERPROFILE: h, HOME: h, CONSONANCE_DREAM: '', ...extra }; delete e.CONSONANCE_DATA; return e; };
+  const t = tree();
+  const r = spawnSync(process.execPath, [HOOK], { input: JSON.stringify(cmd(`rm -rf "${t.wt}"`, t.root)), encoding: 'utf8', env: strangerEnv() });
+  const j = r.stdout.trim() ? JSON.parse(r.stdout) : null;
+  assert.equal(r.status, 0); assert.equal(j && j.hookSpecificOutput.permissionDecision, 'deny', r.stdout);
+  const lp = path.join(def, G.LEDGER);
+  assert.ok(fs.existsSync(lp) && fs.readFileSync(lp, 'utf8').includes('"decision":"deny"'), 'the deny is recorded under the default data dir');
+  assert.equal(fs.readFileSync(path.join(t.precious, 'keep.txt'), 'utf8'), 'irreplaceable', 'the hook deletes nothing');
+});
+
+// ---- L363 part C (D714): a HAND-TYPED recursive delete of a held folder is refused (exo_memory/third_place/plan_sealed_scratch_2026-12-13.md
+// §6: today's loss came through a hand pass, not a tool). The hold is scratch.js's LAP.json; holdOf() decides. No junction is in these trees,
+// so a refusal here is the hold's alone.
+const scratchJs = require('../tools/scratch.js');
+/** A lap tree with a file inside: { root, lap, deep }. */
+function lapTree() {
+  const root = tmp('dgh-'), lap = path.join(root, 'e-d693'), deep = path.join(lap, 'p4', 'run1', 'before');
+  fs.mkdirSync(deep, { recursive: true }); fs.writeFileSync(path.join(deep, 'race.ini'), 'x');
+  return { root, lap, deep };
+}
+
+test('RED (L363): a recursive delete of a HELD folder is refused, in every packet form, naming the reason and the LAP.json', () => {
+  const t = lapTree(), data = tmp('dgd-');
+  scratchJs.hold(t.lap, 'restore read NOT THE SAME');
+  for (const [c, tool] of [[`rm -rf "${t.lap}"`, 'Bash'], [`Remove-Item -Recurse -Force "${t.lap}"`, 'PowerShell'], [`git worktree remove "${t.lap}"`, 'Bash']]) {
+    const r = runHook(cmd(c, t.root, tool), data);
+    assert.equal(r.deny, true, `${c}\n${r.out}`);
+    assert.ok(r.reason.includes('restore read NOT THE SAME'), 'names the reason: ' + r.reason);
+    assert.ok(r.reason.includes(path.join(t.lap, 'LAP.json')), 'names the LAP.json');
+  }
+  assert.equal(fs.existsSync(path.join(t.deep, 'race.ini')), true, 'the hook deletes nothing');
+});
+
+test('RED (L363): a held PARENT refuses the delete of a folder inside it', () => {
+  const t = lapTree(), data = tmp('dgd-');
+  scratchJs.hold(t.lap, 'the whole lap is evidence');
+  const r = runHook(cmd(`rm -rf "${t.deep}"`, t.root), data);
+  assert.equal(r.deny, true, r.out); assert.ok(r.reason.includes('the whole lap is evidence'));
+});
+
+test('RED (L363): a NESTED hold refuses the delete of the folder holding it', () => {
+  const t = lapTree(), data = tmp('dgd-');
+  scratchJs.hold(t.deep, 'the one kept snapshot');
+  const r = runHook(cmd(`rm -rf "${t.root}"`, os.tmpdir()), data);
+  assert.equal(r.deny, true, r.out); assert.ok(r.reason.includes('the one kept snapshot'));
+});
+
+test('RED (L363): a LAP.json that is not valid fails CLOSED: the delete is refused and says the file is not valid', () => {
+  const t = lapTree(), data = tmp('dgd-');
+  fs.writeFileSync(path.join(t.deep, 'LAP.json'), '{ broken');
+  const r = runHook(cmd(`rm -rf "${t.lap}"`, t.root), data);
+  assert.equal(r.deny, true, r.out); assert.match(r.reason, /LAP\.json is not valid/);
+});
+
+test('pass (L363): a lap with no hold, and a held folder\'s unheld SIBLING, are deleted as before (allowed, no output); the refusal is recorded', () => {
+  const t = lapTree(), data = tmp('dgd-');
+  const free = scratchJs.lap('O', 'l999', { root: t.root }).dir;
+  assert.equal(runHook(cmd(`rm -rf "${free}"`, t.root), data).out, '');
+  const sib = path.join(t.lap, 'p5'); fs.mkdirSync(sib); scratchJs.hold(t.deep, 'kept');
+  assert.equal(runHook(cmd(`rm -rf "${sib}"`, t.root), data).out, '');
+  assert.equal(runHook(cmd(`rm -rf "${t.deep}"`, t.root), data).deny, true);
+  const rows = fs.readFileSync(path.join(data, 'delete-gate.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
+  const denied = rows.filter((x) => x.decision === 'deny');
+  assert.equal(denied.length, 1); assert.equal(denied[0].holds[0].why, 'kept'); assert.equal(denied[0].holds[0].target, t.deep);
+});
+
+test('pass (L369): a worktree holding picture data named lap.json (not a LAP.json) is removed as before; a real bad LAP.json beside it still refuses', () => {
+  const t = lapTree(), data = tmp('dgd-');
+  const ev = path.join(t.root, 'wt', 'exo_memory', 'handback', 'p-x_evidence'); fs.mkdirSync(ev, { recursive: true });
+  fs.writeFileSync(path.join(ev, 'lap.json'), '{\n  "lead": "two moments from a drive",\n  "frames": []\n}\n');
+  for (const [c, tool] of [[`git worktree remove "${path.join(t.root, 'wt')}"`, 'Bash'], [`Remove-Item -Recurse -Force "${path.join(t.root, 'wt')}"`, 'PowerShell']]) {
+    const r = runHook(cmd(c, t.root, tool), data);
+    assert.equal(r.out, '', c + '\n' + r.out);
+  }
+  fs.writeFileSync(path.join(t.deep, 'LAP.json'), JSON.stringify({ schema: 1, hold: 'yes' }));
+  const r = runHook(cmd(`rm -rf "${t.lap}"`, t.root), data);
+  assert.equal(r.deny, true, r.out); assert.match(r.reason, /hold is not a list/);
+});
+
+test('L363: a hold walk past its limit is UNFINISHED, allowed and recorded as such, as G2\'s own walk is (the gate fails open on its own limits)', () => {
+  const t = lapTree();
+  for (let i = 0; i < 6; i++) fs.mkdirSync(path.join(t.lap, 'd' + i));
+  const d = G.decide(`rm -rf "${t.lap}"`, t.root, { holdCap: 2 });
+  assert.equal(d.decision, 'allow-unfinished');
+  assert.match(d.checked[0].holdUnfinished, /too large to check for holds/);
+  assert.equal(G.decide(`rm -rf "${t.lap}"`, t.root).decision, 'allow', 'with the real limits the same tree finishes, unheld');
+});
+
+// ── COMMANDS INSIDE COMMANDS ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// The flat reading (deleteTargets) is the measure throughout: these rows hold the added reading to it, and never the other way round.
+/** tree() with a second, clean `worktree` under other/, and a folder whose name holds a space beside a junction-holding near-namesake. */
+function nestTree() {
+  const t = tree();
+  fs.mkdirSync(path.join(t.root, 'other', 'worktree', 'src'), { recursive: true });
+  fs.mkdirSync(path.join(t.root, 'nm old')); fs.mkdirSync(path.join(t.root, 'nm')); fs.symlinkSync(t.precious, path.join(t.root, 'nm', 'ln'), 'junction');
+  return t;
+}
+const shellOf = (tool) => (tool === 'PowerShell' ? 'powershell' : 'bash');
+const names = (list) => list.map((x) => `${x.how}:${x.target}@${x.base}`);
+const added = (c, cwd, tool = 'Bash') => names(G.allTargets(c, cwd, shellOf(tool)).slice(G.deleteTargets(c, cwd).length));
+
+test('a recursive delete inside a subshell, a block, a substitution or a command string is refused, naming the junction', () => {
+  const t = nestTree(), data = tmp('dgd-');
+  for (const [c, tool] of [
+    ['(rm -rf worktree)', 'Bash'], ['{ rm -rf worktree; }', 'Bash'], ['echo "$(rm -rf worktree)"', 'Bash'], ['x=`rm -rf worktree`', 'Bash'], ['diff <(rm -rf worktree) a', 'Bash'],
+    ['bash -c "rm -rf worktree"', 'Bash'], ["bash -lc 'rm -rf worktree'", 'Bash'], [String.raw`sh -c "rm -rf \"worktree\""`, 'Bash'], ['X=1 bash -o pipefail -c "rm -rf worktree"', 'Bash'],
+    ['powershell -NoProfile -ExecutionPolicy Bypass -Command "Remove-Item -Recurse -Force worktree"', 'Bash'], ['if true; then (rm -rf worktree); fi', 'Bash'],
+    ['if (Test-Path worktree) { Remove-Item -Recurse -Force worktree }', 'PowerShell'], ['& { Remove-Item -Recurse worktree }', 'PowerShell'], ['$x = (Remove-Item -Recurse worktree)', 'PowerShell'],
+    ['Write-Output "$(Remove-Item -Recurse worktree)"', 'PowerShell'], ['pwsh -NoProfile -Command "& { Remove-Item -Recurse worktree }"', 'PowerShell'], ["bash -c 'rm -rf worktree'", 'PowerShell'],
+    ['powershell -Command Remove-Item -Recurse worktree', 'PowerShell'], ['bash -c "(rm -rf worktree)"', 'Bash'], ['try { if ($true) { Remove-Item -Recurse worktree } } catch { }', 'PowerShell'],
+  ]) {
+    const r = runHook(cmd(c, t.root, tool), data);
+    assert.equal(r.deny, true, `${tool}: ${c}`); assert.ok(r.reason.includes(t.link), `${c} names the junction`);
+  }
+  assert.equal(fs.readFileSync(path.join(t.precious, 'keep.txt'), 'utf8'), 'irreplaceable');
+});
+test('a nested delete is read in the folder the commands before it set, and a cd inside a subshell or a command string ends with it', () => {
+  const t = nestTree(), data = tmp('dgd-');
+  const ask = (c, tool = 'Bash') => runHook(cmd(c, t.root, tool), data).deny;
+  for (const [c, tool] of [['(cd other && rm -rf worktree)'], ['cd other && (rm -rf worktree)'], [`bash -c "cd 'other' && (rm -rf worktree)"`], ['cd other; if ($true) { Remove-Item -Recurse worktree }', 'PowerShell'],
+    ['& { cd other; if ($true) { Remove-Item -Recurse worktree } }', 'PowerShell']]) assert.equal(ask(c, tool), false, `the clean tree under other/: ${c}`);
+  for (const [c, tool] of [['(cd other/.. && rm -rf worktree)'], ['(cd other && ls); (rm -rf worktree)'], ['bash -c "cd other && ls"; (rm -rf worktree)'], ['x=$(cd other && pwd); (rm -rf worktree)'],
+    ['cd other; cd ..; if ($true) { Remove-Item -Recurse worktree }', 'PowerShell']]) assert.equal(ask(c, tool), true, `the junction-holding tree here: ${c}`);
+});
+test('a command with nothing nested gets the flat reading exactly, and the flat targets always come first, unchanged', () => {
+  const cwd = path.resolve('C:/x/y');
+  for (const [c, tool] of [['rm -rf a b'], ['cd sub && rm -fr y'], ['git -C repo worktree remove -f wt'], ['rm -rf "a b"/*'], ['Remove-Item -Path a,b -Recurse', 'PowerShell'], ['Set-Location sub; Remove-Item -Recurse x', 'PowerShell'],
+    ['rm -rf $HOME/x'], ['echo "a; rm -rf q"'], ['rm -rf nm\\ old'], ['rm -rf wt[12]*'], ['FOO="1" rm -rf "nm old"'], ['git status']]) {
+    assert.deepEqual(G.allTargets(c, cwd, shellOf(tool)), G.deleteTargets(c, cwd), c);
+  }
+  for (const [c, tool] of [['rm -rf a; (rm -rf b); rm -rf c'], ['cd s && rm -rf a && bash -c "rm -rf b"'], ['Remove-Item -Recurse a; if ($x) { Remove-Item -Recurse b }', 'PowerShell'], ['(echo; cd a; make); rm -rf b; (rm -rf c)']]) {
+    const flat = G.deleteTargets(c, cwd);
+    assert.ok(flat.length > 0, c); assert.deepEqual(G.allTargets(c, cwd, shellOf(tool)).slice(0, flat.length), flat, c);
+  }
+  assert.deepEqual(G.allTargets('(rm -rf b)', cwd), [], 'with no shell named, nothing is added');
+  assert.equal(G.decide('(rm -rf b)', cwd).decision, 'not-a-delete', 'and decide() without a shell is the flat decision');
+});
+test('a nested delete is named as the flat reading names it alone, in each form of nesting', () => {
+  const cwd = path.resolve('C:/x/y'), alone = (c) => names(G.deleteTargets(c, cwd)).map((n) => n.replace(':', ', nested:'));
+  const bash = ['rm -rf a', 'rm -r a b', 'rm -rf "a b"', "rm -rf 'a b'/*", 'rm -rf ./a/*.log', 'rm -rf $HOME/x', 'git worktree remove -f wt', 'git -C repo worktree remove wt', 'cd sub && rm -rf a', 'rm -rf a 2>/dev/null'];
+  const dq = (c) => c.replace(/[\\"$`]/g, '\\$&');
+  for (const c of bash) {
+    for (const [form, wrapped] of [['( )', `(${c})`], ['{ }', `{ ${c}; }`], ['$( )', `echo "$(${c})"`], ['`', `x=\`${c}\``], ['bash -c ""', `bash -c "${dq(c)}"`], ["sh -lc ''", c.includes("'") ? null : `sh -lc '${c}'`], ['after a cd', `cd . && (${c})`]]) {
+      if (wrapped) assert.deepEqual(added(wrapped, cwd), alone(c), `${form}: ${wrapped}`);
+    }
+  }
+  const pwsh = ['Remove-Item -Recurse a', 'Remove-Item a -Recurse -Force', 'rm -Recurse "a b"', 'Remove-Item -Path a,b -Recurse', 'Remove-Item -Recurse $env:TEMP\\x', 'Set-Location sub; Remove-Item -Recurse a', 'git worktree remove wt'];
+  for (const c of pwsh) {
+    for (const [form, wrapped] of [['( )', `(${c})`], ['{ }', `& { ${c} }`], ['if { }', `if ($x) { ${c} }`], ['$( )', `"$(${c})"`], ['pwsh -Command ""', `pwsh -NoProfile -Command "${c.replace(/[`"$]/g, '`$&')}"`], ["powershell -c ''", `powershell -c '${c}'`]]) {
+      assert.deepEqual(added(wrapped, cwd, 'PowerShell'), alone(c), `${form}: ${wrapped}`);
+    }
+  }
+});
+test('the flat reader is not handed what it would misread: an escape, a separator inside quotes, a comment, an argument that is itself a command', () => {
+  const t = nestTree(), data = tmp('dgd-');
+  for (const [c, tool] of [[String.raw`(rm -rf nm\ old)`], ['(rm -rf "nm old" # nm stays\n)'], [String.raw`bash -c 'rm -rf nm\ old'`], ['if ($x) { Remove-Item -Recurse nm` old }', 'PowerShell'],
+    ['if ($x) { Remove-Item -Recurse (Join-Path other "worktree") }', 'PowerShell'], ['(rm -rf other/"wor;ktree"; ls)'], ['(echo "x; y" worktree; rm -rf "other/a;b" worktree)']]) {
+    assert.equal(runHook(cmd(c, t.root, tool), data).out, '', `allowed, as the flat reading allows it: ${c}`);
+  }
+  assert.deepEqual(added('(rm -rf build # worktree stays\n)', t.root), [`rm -r, nested:build@${t.root}`], 'a comment after a nested delete names nothing');
+  assert.deepEqual(added(String.raw`(rm -rf a\ b; rm -rf c)`, t.root), [`rm -r, nested:c@${t.root}`], 'only the segment with the escape is left out');
+});
+test('where the folder is in doubt nothing nested is read from there on: a cd in a block, after another word, undone, or with an argument that is not one plain path', () => {
+  const t = nestTree(), cwd = t.root;
+  for (const [c, tool] of [['{ pushd other; make; popd; (rm -rf worktree); }'], ['pushd other; make; popd; (rm -rf worktree)'], ['cd -; (rm -rf worktree)'], ['cd other*; (rm -rf worktree)'], ['cd "$(pwd)/other" && (rm -rf worktree)'],
+    ['if true; then cd other; fi; (rm -rf worktree)'], ['echo x & cd other; (rm -rf worktree)'], [String.raw`cd other\ dir && (rm -rf worktree)`], ['builtin cd other && (rm -rf worktree)'], ['sl other; (rm -rf worktree)'],
+    ['Push-Location other; if ($x) { Remove-Item -Recurse worktree }', 'PowerShell'], ['if ($y) { cd other }; if ($x) { Remove-Item -Recurse worktree }', 'PowerShell'], ['Set-Location -Path:"other"; if ($x) { Remove-Item -Recurse worktree }', 'PowerShell'],
+    ['cd; if ($x) { Remove-Item -Recurse worktree }', 'PowerShell'], ['if ($x) { pushd other; npm run build; popd; if ($z) { Remove-Item -Recurse worktree } }', 'PowerShell'], ['echo "a; cd other; b"; (rm -rf worktree)']]) {
+    assert.deepEqual(added(c, cwd, tool), [], c);
+  }
+  assert.deepEqual(added('pushd other; (rm -rf a); popd; (rm -rf b)', cwd), [`rm -r, nested:a@${path.join(cwd, 'other')}`], 'what stands before the doubt is still read');
+  assert.deepEqual(added('git commit -m "cd fix" && (rm -rf a)', cwd), [`rm -r, nested:a@${cwd}`], 'the word cd inside quoted text is no cd');
+});
+test('text is not a command: a message, a pattern, a string for another machine, an array, a heredoc body', () => {
+  const t = nestTree(), data = tmp('dgd-');
+  for (const [c, tool] of [['git commit -m "rm -rf worktree is refused now"'], ['git commit -m "guard: never (rm -rf worktree)"'], ["grep -rn '(rm -rf worktree)' ."], ['echo "bash -c \'rm -rf worktree\'"'],
+    ['MSYS_NO_PATHCONV=1 docker exec web sh -c "rm -rf worktree"'], ['wsl bash -c "rm -rf worktree"'], ['ssh host "(rm -rf worktree)"'], ['x=(rm -rf worktree)'], ['bash build.sh -c "rm -rf worktree"'],
+    ["cat > notes.md <<'EOF'\n(rm -rf worktree)\nbash -c \"rm -rf worktree\"\nEOF"], ['echo done # (rm -rf worktree)'], ['Write-Host "(Remove-Item -Recurse worktree)"', 'PowerShell'], ["Write-Host 'it''s (Remove-Item -Recurse worktree)'", 'PowerShell'],
+    ['$h = @{ note = "x" }; Write-Host "{ Remove-Item -Recurse worktree }"', 'PowerShell'], ["$s = @'\n{ Remove-Item -Recurse worktree }\n'@", 'PowerShell'], ['pwsh -File clean.ps1 -Command "Remove-Item -Recurse worktree"', 'PowerShell']]) {
+    assert.deepEqual(added(c, t.root, tool), [], c);
+    assert.equal(runHook(cmd(c, t.root, tool), data).out, '', `allowed: ${c}`);
+  }
+});
+test('a command the scan cannot read adds nothing: the flat answer stands', () => {
+  const cwd = path.resolve('C:/x/y');
+  for (const [c, tool] of [["echo $'a\\'b'; (rm -rf wt)"], ['echo "open; (rm -rf wt)'], ['(rm -rf wt'], ['echo `date; (rm -rf wt)'], ['Write-Host \u201Cx\u201D; if ($x) { Remove-Item -Recurse wt }', 'PowerShell'],
+    ['git commit --% -m "x"; if ($x) { Remove-Item -Recurse wt }', 'PowerShell'], ['Write-Host "a"#b; if ($x) { Remove-Item -Recurse wt }', 'PowerShell'], ['Get-X <# open; if ($x) { Remove-Item -Recurse wt }', 'PowerShell']]) {
+    assert.equal(G.nested(c, shellOf(tool)), null, c);
+    assert.deepEqual(G.allTargets(c, cwd, shellOf(tool)), G.deleteTargets(c, cwd), c);
+  }
+});
+test('the added reading has limits: a depth, a count, and a time that stays small on a long line', () => {
+  const cwd = path.resolve('C:/x/y'), deep = (n) => '( '.repeat(n) + 'rm -rf wt' + ' )'.repeat(n);
+  assert.equal(added(deep(G.NEST_DEPTH), cwd).length, 1, 'at the depth limit it is read');
+  assert.equal(added(deep(G.NEST_DEPTH + 1), cwd).length, 0, 'past it, it is not');
+  assert.equal(G.nestedTexts(Array.from({ length: G.NEST_MAX + 40 }, (_, i) => `(rm -rf d${i})`).join('; '), cwd, 'bash').length, G.NEST_MAX);
+  const long = Array.from({ length: 4000 }, (_, i) => `(echo ${i}; "q ${i}")`).join('\n') + '\n(rm -rf wt)', t0 = Date.now();
+  G.allTargets(long, cwd, 'bash');
+  assert.ok(Date.now() - t0 < 1500, `a 90 KB line with 4,000 brackets took ${Date.now() - t0} ms`);
+});
+test('the eight ways the first rework went wrong each get the flat decision', () => {
+  const t = nestTree(), data = tmp('dgd-'), home = path.join(t.root, 'home'), sib = path.join(t.root, 'sib'), clean = path.join(t.root, 'clean'), busy = path.join(t.root, 'busy');
+  const link = (...p) => { fs.mkdirSync(path.join(...p.slice(0, -1)), { recursive: true }); fs.symlinkSync(t.precious, path.join(...p), 'junction'); };
+  link(home, 'hw', 'ln'); link(home, 'Application Data'); link(sib, 'dist', 'ln'); link(busy, 'wt1', 'ln'); link(busy, 'nm', 'ln'); link(busy, 'wt', 'ln');
+  for (const d of [[clean, 'dist'], [clean, 'clean', 'build'], [clean, 'nm old'], [busy, 'nm old']]) fs.mkdirSync(path.join(...d), { recursive: true });
+  const ask = (c, cwd, tool = 'Bash') => { const r = spawnSync(process.execPath, [HOOK], { input: JSON.stringify(cmd(c, cwd, tool)), encoding: 'utf8', env: { ...process.env, USERPROFILE: home, HOME: home, CONSONANCE_DATA: data, CONSONANCE_DREAM: '' } }); return /"permissionDecision":"deny"/.test(r.stdout); };
+  for (const [c, cwd, tool] of [
+    [String.raw`bash -c "cd \"\$DIR\" && rm -rf *"`, clean], [String.raw`bash -c "cd \$DIR && rm -rf *"`, clean],                         // 1: an escaped word in a command string is no bare cd
+    ['Remove-Item -Recurse -Force .\\dist\\\nGet-ChildItem ~', clean, 'PowerShell'],                                                 // 2: a line ending in a backslash does not take the next line
+    ['FOO="1" rm -rf "nm old"', busy], [String.raw`(rm -rf nm\ old)`, busy], ['if (Test-Path x) { Remove-Item -Recurse .\\nm` old }', busy, 'PowerShell'],   // 5: a name with a space is not cut at the space
+    ["# don't touch sib\n(cd ../sib && npm run build)\nrm -rf dist", clean], ["# it's stale\nROOT=$(cd ../sib && pwd)\nrm -rf dist", clean],                  // 6: an apostrophe in a comment; a cd in a subshell ends with it
+    ['if (Test-Path ..\\sib) { pushd ..\\sib; npm run build; popd }; Remove-Item -Recurse -Force dist', clean, 'PowerShell'], ['(pushd ../sib && make; popd; rm -rf dist)', clean],   // 7: pushd, then popd
+    ['MSYS_NO_PATHCONV=1 docker exec web sh -c "rm -rf wt"', busy], ['wsl bash -c "rm -rf ~/*"', clean], ['ssh host "rm -rf wt"', busy],            // 8: a string run on another machine
+    ['git commit -m "rm -rf wt is refused now"', busy], ['grep -rn "rm -rf ~/" hooks', clean],                                                                 // and: text that spells a delete
+  ]) assert.equal(ask(c, cwd, tool), false, `allowed, as the flat reading allows it: ${c}`);
+  for (const [c, cwd] of [['rm -rf wt[12]*', busy], ['echo "HOME=$HOME"; rm -rf "$HOME/hw"', clean]]) assert.equal(ask(c, cwd), true, `refused, as the flat reading refuses it: ${c}`);   // 3 and 4: nothing it catches is lost
+});

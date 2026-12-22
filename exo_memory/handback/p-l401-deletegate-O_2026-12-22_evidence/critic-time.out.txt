@@ -1,0 +1,11 @@
+"rm -rf wt; (rm -rf logs/[z-a]*)" -> THROWS Invalid regular expression: /^[z-a].*$/i: Range out of order in character class
+"rm -rf wt" -> deny
+ledger: {"t":"2026-12-22T10:19:32.531Z","seat":"8bcb0f46-5279-406c-9bac-2ee3a83b1e0e","decision":"error","error":"Invalid regular expression: /^[z-a].*$/i: Range out of order in character class"}
+6 cd /tmp/.. then 64 subshells, 705 chars: base D 249 ms
+6 cd /tmp/.. then 64 subshells, 705 chars: c1 D 16239 ms
+escaped quotes, 12017 chars: base deny 4 ms
+escaped quotes, 12017 chars: c1 deny 131 ms
+escaped quotes, 36017 chars: base deny 3 ms
+escaped quotes, 36017 chars: c1 deny 1437 ms
+escaped quotes, 72017 chars: base deny 3 ms
+escaped quotes, 72017 chars: c1 deny 6694 ms
