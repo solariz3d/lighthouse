@@ -1030,7 +1030,7 @@ fn room_brief_at(name: &str) -> Result<(PathBuf, String), String> {
     if editable.exists() {
         return fs::read_to_string(&editable).map(|t| (editable, t)).map_err(|e| e.to_string());
     }
-    if let Some(boot) = RESOURCE_ROOM.lock().unwrap().as_ref() {
+    if let Some(boot) = harvest_guard::recover(RESOURCE_ROOM.lock()).as_ref() {
         if let Some(dir) = boot.parent() {
             let p = dir.join(name);
             if p.exists() {
@@ -2026,16 +2026,10 @@ fn resumed_intake(pane: &str, cwd: &str) -> bool {
 /// holding an empty or partial room — the failure the chair priced when it said a stale brief read
 /// once is cheaper than a torn one. Writing beside it and renaming over it closes that window:
 /// `std::fs::rename` is `MoveFileExW` with `MOVEFILE_REPLACE_EXISTING` on Windows, so a reader
-/// sees the old file or the new one and never half of either. Falls back to a direct write if the
-/// temp cannot be made, because a torn window is still better than no intake at all.
+/// sees the old file or the new one and never half of either. When it cannot be swapped in, the old
+/// brief stays whole, the log says so, and the answer is false.
 fn write_intake(cwd: &str, brief: &str) -> bool {
-    let target = PathBuf::from(cwd).join("CLAUDE.md");
-    let tmp = PathBuf::from(cwd).join("CLAUDE.md.new");
-    if fs::write(&tmp, brief).is_ok() && fs::rename(&tmp, &target).is_ok() {
-        return true;
-    }
-    let _ = fs::remove_file(&tmp);
-    fs::write(&target, brief).is_ok()
+    say_unsaved(sync_launch::write_text_atomic(&PathBuf::from(cwd).join("CLAUDE.md"), brief))
 }
 
 // warm-resume: when claude can't --resume a kept pane, bake the pane's OWN captured transcript
@@ -2109,17 +2103,18 @@ fn warm_resume_brief(pane: &str, cwd: &str) -> bool {
             let _ = fs::create_dir_all(&attic);
             let stamp = chrono::Local::now().format("%Y-%m-%d");
             let attic_name = format!("capture-evicted-{stamp}.md");
-            if let Ok(mut f) =
-                fs::OpenOptions::new().create(true).append(true).open(attic.join(&attic_name))
-            {
-                let _ = write!(
-                    f,
-                    "\n## evicted {} — oldest exchanges windowed out of the shell (ore, not a daily cue)\n\n```\n{}\n```\n",
-                    chrono::Local::now().format("%Y-%m-%d %H:%M"),
-                    evicted.trim_end()
-                );
-                // shrink the capture master only once the ore is safely in the attic
-                let _ = fs::write(capture_text_path(pane), &kept);
+            let ore = format!(
+                "\n## evicted {} — oldest exchanges windowed out of the shell (ore, not a daily cue)\n\n```\n{}\n```\n",
+                chrono::Local::now().format("%Y-%m-%d %H:%M"),
+                evicted.trim_end()
+            );
+            let shed = fs::OpenOptions::new().create(true).append(true).open(attic.join(&attic_name)).and_then(|mut f| {
+                f.write_all(ore.as_bytes())?;
+                f.sync_all()
+            });
+            // shrink the capture master only once the ore is safely in the attic
+            if say_unsaved(shed.map_err(|e| format!("attic/{attic_name} of pane {pane} could not be written ({e}); its capture is not shortened"))) {
+                say_unsaved(sync_launch::write_text_atomic(&capture_text_path(pane), &kept));
                 brief.push_str(&format!(
                     "Housekeeping: the earliest exchanges of this thread were moved to \
                      attic/{attic_name} to stay under the shell ceiling — preserved ore, \
@@ -3729,13 +3724,13 @@ type LsRemoteAnswer = (Instant, PathBuf, String, Result<Option<String>, String>)
 static LS_REMOTE_LAST: Mutex<Option<LsRemoteAnswer>> = Mutex::new(None);
 
 fn ls_remote_cached(repo: &Path, branch: &str) -> Result<Option<String>, String> {
-    if let Some((at, r, b, answer)) = LS_REMOTE_LAST.lock().unwrap().as_ref() {
+    if let Some((at, r, b, answer)) = harvest_guard::recover(LS_REMOTE_LAST.lock()).as_ref() {
         if at.elapsed() < LS_REMOTE_CACHE && r == repo && b == branch {
             return answer.clone();
         }
     }
     let answer = ls_remote_at(repo, branch);
-    *LS_REMOTE_LAST.lock().unwrap() = Some((Instant::now(), repo.to_path_buf(), branch.to_string(), answer.clone()));
+    *harvest_guard::recover(LS_REMOTE_LAST.lock()) = Some((Instant::now(), repo.to_path_buf(), branch.to_string(), answer.clone()));
     answer
 }
 
@@ -8930,5 +8925,84 @@ mod gates_doc_tests {
         let fallback = "consonance/GATES.md (in the Consonance repository)";
         assert_eq!(gates_doc_from(None, |_: &Path| true), fallback);
         assert_eq!(gates_doc_from(Some(Path::new("C:/r")), |_: &Path| false), fallback, "a missing file is not named as if it were there");
+    }
+}
+
+/// What a warm resume and a wake leave on disk when a write fails or is cut off.
+#[cfg(test)]
+mod intake_whole_tests {
+    use super::*;
+
+    const PANE: &str = "99999999-9999-4999-8999-999999999999";
+
+    /// A managed folder and a capture too long for the shell, so a warm resume moves its oldest exchanges to the attic.
+    fn long_capture(tag: &str) -> (DirsGuard<'static>, PathBuf, PathBuf) {
+        let g = DirsGuard::take();
+        let root = std::env::temp_dir().join(format!("consonance_intake_{tag}_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let cwd = root.join("instances").join("a-pane");
+        fs::create_dir_all(&cwd).unwrap();
+        fs::write(root.join("BOOT.md"), "# boot\n").unwrap();
+        *DIRS.lock().unwrap() = Some(Dirs {
+            room: root.join("BOOT.md").display().to_string(),
+            instances: root.join("instances").display().to_string(),
+            data: root.join("data").display().to_string(),
+        });
+        let turns: String = (0..400).map(|n| format!("❯ prompt {n}\n\nanswer {n} {}\n\n", "words ".repeat(200))).collect();
+        assert!(turns.len() > SHELL_SOFT_CEILING, "control: the capture is over the ceiling");
+        fs::write(capture_text_path(PANE), turns).unwrap();
+        (g, root, cwd)
+    }
+
+    #[test]
+    fn a_capture_is_shortened_by_a_swap_and_never_in_place() {
+        let (_g, root, cwd) = long_capture("trim");
+        let second = root.join("second-name");
+        fs::hard_link(capture_text_path(PANE), &second).unwrap();
+        let before = fs::read(&second).unwrap();
+        assert!(warm_resume_brief(PANE, &cwd.display().to_string()));
+        assert!(fs::metadata(capture_text_path(PANE)).unwrap().len() < before.len() as u64, "control: the capture was shortened");
+        assert!(fs::read(&second).unwrap() == before, "the old capture was emptied and refilled in place");
+        let _ = fs::remove_dir_all(root);
+    }
+
+    /// The attic file opens and refuses the write, as a full disk does: another handle holds its bytes.
+    #[cfg(windows)]
+    #[test]
+    fn a_capture_keeps_its_oldest_turns_when_the_attic_cannot_take_them() {
+        let (_g, root, cwd) = long_capture("attic");
+        fs::create_dir_all(cwd.join("attic")).unwrap();
+        let day = |d: i64| (chrono::Local::now() + chrono::Duration::days(d)).format("%Y-%m-%d").to_string();
+        let held: Vec<fs::File> = [day(0), day(1)]
+            .iter()
+            .map(|d| {
+                let f = fs::File::create(cwd.join("attic").join(format!("capture-evicted-{d}.md"))).unwrap();
+                f.lock().unwrap();
+                f
+            })
+            .collect();
+        let before = fs::read(capture_text_path(PANE)).unwrap();
+        warm_resume_brief(PANE, &cwd.display().to_string());
+        drop(held);
+        assert!(fs::read(capture_text_path(PANE)).unwrap() == before, "the oldest turns are in neither file");
+        let brief = fs::read_to_string(cwd.join("CLAUDE.md")).unwrap();
+        assert!(!brief.contains("preserved ore"), "the pane is told its turns were kept in the attic");
+        let _ = fs::remove_dir_all(root);
+    }
+
+    /// Held open by a program that lets others write but not replace: the brief is not poured into the old file.
+    #[cfg(windows)]
+    #[test]
+    fn a_brief_that_cannot_be_swapped_in_leaves_the_old_one_whole_and_says_so() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let (_g, root, cwd) = long_capture("brief");
+        let target = cwd.join("CLAUDE.md");
+        fs::write(&target, "the old brief").unwrap();
+        let held = fs::OpenOptions::new().read(true).share_mode(1 | 2).open(&target).unwrap();
+        let wrote = write_intake(&cwd.display().to_string(), "the new brief");
+        drop(held);
+        assert_eq!((wrote, fs::read_to_string(&target).unwrap().as_str()), (false, "the old brief"));
+        assert!(fs::read_to_string(data_dir().join("persist.log")).unwrap_or_default().contains("CLAUDE.md"));
+        let _ = fs::remove_dir_all(root);
     }
 }

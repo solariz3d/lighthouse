@@ -522,16 +522,48 @@ pub fn await_flights(count: &std::sync::atomic::AtomicUsize, polls: u32, sleep: 
     0
 }
 
-/// Write `value` to `path` tmp-then-rename (§2.1), so a reader never sees half a record.
+/// Write `value` to `path` tmp-then-rename (§2.1), so a reader never sees half a record (`write_text_atomic`).
 pub fn write_json_atomic(path: &Path, value: &serde_json::Value) -> Result<(), String> {
+    let body = serde_json::to_string_pretty(value).map_err(|e| format!("{} could not be encoded ({e})", path.display()))?;
+    write_text_atomic(path, body)
+}
+
+/// How many times the swap is tried while another program holds the file, and the pause between two tries.
+const SWAP_TRIES: u32 = 5;
+const SWAP_PAUSE: std::time::Duration = std::time::Duration::from_millis(40);
+
+/// THE ONE WAY A STATE FILE IS WRITTEN: beside it, flushed, then renamed over it. A reader sees the old file or the new one, and so does
+/// the next start after a crash or a power cut.
+///
+/// **The flush is needed.** `File::sync_all` is what puts the bytes on the disk; closing a file does not, and says nothing of an error.
+/// Without it the rename can reach the disk before the bytes do, and a power cut then leaves the new name over an empty file.
+///
+/// The name beside it is this write's own, so two writers of one file never share it. The rename fails while another program holds the
+/// file, so it is tried a few times; a write that fails names the file and leaves nothing beside it.
+pub fn write_text_atomic(path: &Path, body: impl AsRef<[u8]>) -> Result<(), String> {
+    use std::io::Write;
+    static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-    let tmp = path.with_file_name(format!("{name}.tmp"));
-    let body = serde_json::to_string_pretty(value).map_err(|e| format!("could not encode {name} ({e})"))?;
-    std::fs::write(&tmp, body).map_err(|e| format!("could not write {name} ({e})"))?;
-    std::fs::rename(&tmp, path).map_err(|e| {
+    let nth = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let tmp = path.with_file_name(format!("{name}.{}-{nth}.tmp", std::process::id()));
+    let written = std::fs::File::create(&tmp).and_then(|mut f| {
+        f.write_all(body.as_ref())?;
+        f.sync_all()
+    });
+    if let Err(e) = written {
         let _ = std::fs::remove_file(&tmp);
-        format!("could not put {name} in place ({e})")
-    })
+        return Err(format!("{name} could not be written ({e}); the file is as it was"));
+    }
+    let mut tries = 1;
+    while let Err(e) = std::fs::rename(&tmp, path) {
+        if tries == SWAP_TRIES {
+            let _ = std::fs::remove_file(&tmp);
+            return Err(format!("{name} could not be put in place ({e}); the file is as it was"));
+        }
+        tries += 1;
+        std::thread::sleep(SWAP_PAUSE);
+    }
+    Ok(())
 }
 
 /// What the launch does with LEAVE_* files it finds (§2.7 D-4).
@@ -1145,5 +1177,81 @@ mod leave_tests {
         let c = leave_cleanup(&data, &probe);
         assert_eq!((c.remove.len(), c.keep.len()), (0, 2), "{c:?}");
         let _ = fs::remove_dir_all(data);
+    }
+}
+
+/// The one way a state file is written: beside it, then swapped.
+#[cfg(test)]
+mod whole_file_tests {
+    use super::*;
+
+    fn dir(tag: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("consonance_whole_{tag}_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    fn names(d: &Path) -> Vec<String> {
+        std::fs::read_dir(d).unwrap().flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect()
+    }
+
+    #[cfg(windows)]
+    fn hold(p: &Path) -> std::fs::File {
+        use std::os::windows::fs::OpenOptionsExt;
+        std::fs::OpenOptions::new().read(true).share_mode(0).open(p).unwrap()
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn a_file_another_program_holds_for_a_moment_is_still_written() {
+        let d = dir("moment");
+        let p = d.join("state.json");
+        std::fs::write(&p, "{}").unwrap();
+        let held = hold(&p);
+        let free = std::thread::spawn(move || {
+            std::thread::sleep(std::time::Duration::from_millis(60));
+            drop(held);
+        });
+        let got = write_json_atomic(&p, &serde_json::json!({ "a": 1 }));
+        free.join().unwrap();
+        assert_eq!(got, Ok(()));
+        assert!(std::fs::read_to_string(&p).unwrap().contains("\"a\""));
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn a_file_held_throughout_is_left_as_it_was_and_the_error_names_it() {
+        let d = dir("held");
+        let p = d.join("state.json");
+        std::fs::write(&p, "the old one").unwrap();
+        let held = hold(&p);
+        let got = write_json_atomic(&p, &serde_json::json!({ "a": 1 }));
+        drop(held);
+        assert!(got.as_ref().is_err_and(|why| why.contains("state.json")), "{got:?}");
+        assert_eq!(std::fs::read_to_string(&p).unwrap(), "the old one");
+        assert_eq!(names(&d), ["state.json"], "something was left beside it");
+        let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn writers_of_one_file_at_once_each_leave_a_whole_file() {
+        let d = dir("together");
+        let p = d.join("state.json");
+        let writers: Vec<_> = (0..6u32)
+            .map(|n| {
+                let p = p.clone();
+                std::thread::spawn(move || {
+                    let long = "x".repeat(20_000 * (n as usize + 1));
+                    (0..15).filter_map(|_| write_json_atomic(&p, &serde_json::json!({ "n": n, "long": long })).err()).collect::<Vec<_>>()
+                })
+            })
+            .collect();
+        let refused: Vec<String> = writers.into_iter().flat_map(|w| w.join().unwrap()).collect();
+        assert!(refused.is_empty(), "{} writes failed, the first: {}", refused.len(), refused[0]);
+        serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&p).unwrap()).expect("the file is two writers' halves");
+        assert_eq!(names(&d), ["state.json"]);
+        let _ = std::fs::remove_dir_all(d);
     }
 }
