@@ -328,6 +328,7 @@ test('a cd inside a subshell moves the push beside it and nothing after the brac
   assert.deepEqual(at('(cd r && git push origin main) && git push'), ['r:origin/main', 'x:null/null']);
   assert.deepEqual(at('cd r && (git push)'), ['r:null/null']);
   assert.deepEqual(at('if ($?) {cd r; git push}'), ['r:null/null']);
+  assert.deepEqual(at('if ($?) {cd r}; git push'), ['r:null/null'], 'a block is no subshell: its cd stays');
 });
 test('brackets that hold no command, or only text, are no push, and do not change one beside them', () => {
   for (const c of ["echo '(git push)'", "echo '$(git push)'", 'git commit -m "docs (git push) is gated"', 'gp() {git push;}', 'gp(){ git push; }', 'function gp {git push}', 'function gp() {git push}', 'ls # (git push)', 'echo \\(git push\\)', '(git stash push)',
@@ -336,6 +337,8 @@ test('brackets that hold no command, or only text, are no push, and do not chang
 });
 test('FAILS CLOSED: a bracket or a quote left open can only make the gate see more pushes, never fewer', () => {
   for (const c of ['echo ( ; git push', 'echo "$( ; git push', 'echo { ; git push', ') ; git push', 'echo "(; git push', '(git push', 'echo ` ; git push']) assert.ok(G.pushTargets(c, ROOT_X).length >= 1, c);
+  assert.deepEqual(at('(cd r; git push origin main'), ['x:origin/main', 'r:origin/main'], 'with a bracket left open, both readings are scanned');
+  assert.deepEqual(shape('echo #1 ; if ($?) { git push origin main }'), ['origin/main'], 'what one reading takes for a comment, the other still reads');
 });
 test('a key is refused through the hook when the push stands in brackets, and a clean one still passes', () => {
   const { root, work } = repo(), data = tmp('pgd-'), name = path.basename(work);
