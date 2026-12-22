@@ -1,10 +1,9 @@
 // leave.test.js — run with: node leave.test.js
 //
 // The close window (P-LEAVE, pane E), run for real: the actual leave.js in a vm, against a stub DOM, a stub `inv` and a
-// stub event bus that delivers the payloads Rust's `leave_run` emits. It pins what the keeper sees: nothing until the
-// save starts; "don't unplug" while it runs, with no way out; DONE says the stick can come out and names the folder;
-// NOT DONE names every reason; and the Close button exists only when Rust says the result is written.
-// D317 part 2: the question the window's X asks when seats are working (the `close-confirm` event), in the same panel.
+// stub event bus that delivers the payloads Rust emits. It pins what the keeper sees: nothing on an ordinary close (the
+// stick's save screen, its result and its Close button are removed, D758); the D133 publish outcome, kept for the
+// keeper's word; and, D317 part 2, the question the window's X asks when seats are working (`close-confirm`), in the same panel.
 
 const assert = require('assert');
 const fs = require('fs');
@@ -65,14 +64,6 @@ function load(answers) {
   return { root, body, calls, emit, ask, key, keys, els, text, listening: () => typeof handlers.leave === 'function', asking: () => typeof handlers['close-confirm'] === 'function' };
 }
 
-const FOLDER = 'D:\\consonance-L-20260911';
-const DONE = { outcome: 'DONE', stick: FOLDER, code: 0, why: null, rows: [] };
-const NOT_DONE = {
-  outcome: 'NOT_DONE', stick: FOLDER, code: 1,
-  why: 'pane a (aaaaaaaa) stopped: UNIMPORTED_TAIL — the stick still carries an unimported tail from D; 1 seat had not ended when the save began, so what it writes next is not on the stick: 0c0c0c0b-0000-4000-8000-00000000115b',
-  rows: [{ seat: 'pane a', sid: 'aaaaaaaa-1111-4111-8111-111111111111', verdict: 'REFUSED', reason: 'UNIMPORTED_TAIL', why: 'the stick still carries an unimported tail from D', stops: true }],
-};
-
 console.log('ui/leave');
 
 test('nothing shows until the close has something to say', () => {
@@ -81,58 +72,29 @@ test('nothing shows until the close has something to say', () => {
   assert.strictEqual(r.root.hidden, true);
 });
 
-test('a second close before any Leave screen shows nothing — it may still be a no-stick close', () => {
+test('a second close with no panel up shows nothing: an ordinary close has no screen', () => {
   const r = load();
   r.emit({ phase: 'busy' });
   assert.strictEqual(r.root.hidden, true);
 });
 
-test("while the save runs the screen says don't unplug, names the folder, and offers no way out", () => {
+// D758: the stick half is removed. An older build's stick phases show nothing, and no result offers a Close button
+// (its command, leave_exit, is gone from Rust).
+test("the stick's save screen and its result are gone: 'saving' and 'use-button' show nothing, and a result has no Close button", () => {
   const r = load();
-  r.emit({ phase: 'saving', folder: FOLDER });
-  assert.deepStrictEqual([r.root.hidden, /don't unplug/.test(r.text()), r.text().includes(FOLDER), /<button/.test(r.body.innerHTML)], [false, true, true, false]);
+  r.emit({ phase: 'saving', folder: 'the-stick-folder' });
+  r.emit({ phase: 'use-button' });
+  assert.deepStrictEqual([r.root.hidden, r.body.innerHTML], [true, '']);
+  r.emit({ phase: 'result', result: { outcome: 'DONE', stick: 'the-stick-folder' }, can_exit: true });
+  assert.deepStrictEqual([r.body.querySelector('#leave-close'), /unplug|the-stick-folder/.test(r.text())], [null, false], r.text());
 });
 
-test('a second close while the save runs says it is still running', () => {
+test('a second close after [Close] in the question says Consonance is already closing', async () => {
   const r = load();
-  r.emit({ phase: 'saving', folder: FOLDER });
+  r.ask({ working: [{ label: 'pane E', gate: 'Working' }] });
+  await r.body.querySelector('#closeconfirm-close').onclick();
   r.emit({ phase: 'busy' });
-  assert.match(r.text(), /still running/);
-});
-
-test('DONE says the stick can come out, with the folder, and the button closes through leave_exit', async () => {
-  const r = load({ leave_exit: null });
-  r.emit({ phase: 'result', result: DONE, write_error: null, can_exit: true });
-  assert.ok(/you can unplug it now/.test(r.text()) && r.text().includes(FOLDER), r.text());
-  await r.body.querySelector('#leave-close').onclick();
-  assert.strictEqual(JSON.stringify(r.calls.map((c) => c.cmd)), JSON.stringify(['leave_exit']));
-});
-
-test('NOT DONE names every reason and the seat that stopped, and never says unplug', () => {
-  const r = load();
-  r.emit({ phase: 'result', result: NOT_DONE, write_error: null, can_exit: true });
-  const t = r.text();
-  assert.deepStrictEqual([/NOT DONE/.test(t), t.includes('UNIMPORTED_TAIL'), t.includes('0c0c0c0b-0000-4000-8000-00000000115b'), /unplug it now/.test(t)], [true, true, true, false]);
-});
-
-test('with the result not yet written there is no Close button, and the write error is shown', () => {
-  const r = load();
-  r.emit({ phase: 'result', result: DONE, write_error: 'could not write stick-leave.result.json (access denied)', can_exit: false });
-  assert.deepStrictEqual([r.body.querySelector('#leave-close'), /access denied/.test(r.text())], [null, true]);
-});
-
-test('a refused close from the button stays on the screen with the reason', async () => {
-  const r = load({ leave_exit: new Error('the save to the stick is still running') });
-  r.emit({ phase: 'result', result: DONE, write_error: null, can_exit: true });
-  await r.body.querySelector('#leave-close').onclick();
-  assert.match(r.text(), /still running/);
-});
-
-test('seat names and reasons are escaped, never markup', () => {
-  const r = load();
-  const evil = Object.assign({}, NOT_DONE, { why: '<img src=x onerror=alert(1)>', rows: [{ seat: '<b>x</b>', reason: 'R', why: 'w', stops: true }] });
-  r.emit({ phase: 'result', result: evil, write_error: null, can_exit: true });
-  assert.ok(!/<img|<b>x/.test(r.body.innerHTML), r.body.innerHTML);
+  assert.ok(/already closing/.test(r.text()) && !/save/i.test(r.text()), r.text());
 });
 
 // ── D134 (pane E): THE PUBLISH OUTCOME, beside the stick result. The contract is A's `publish_outcome` in main.rs (D133):
@@ -141,7 +103,7 @@ test('seat names and reasons are escaped, never markup', () => {
 // words; the file and row count are named only when the text carries them (see the hand-back §2 for why it may not).
 const PUB_REFUSED_TEXT = "consonance close · D · <data> -> <state>\n\nNOT CLOSED — the state set was not prepared: REFUSED_DIVERGED\n  state-sync exited 1\n  Nothing was published.";
 const DIVERGED_WITH_FILES = PUB_REFUSED_TEXT + "\nDIVERGED — 1 travelling append-only file(s) in the state tree hold rows this machine's copy lacks.\n  lap.jsonl  37 row(s) only in the state copy (the first at its line 1204)";
-const publishedAt = (publish) => { const r = load(); r.emit({ phase: 'result', result: DONE, publish, write_error: null, can_exit: true }); return r.text(); };
+const publishedAt = (publish) => { const r = load(); r.emit({ phase: 'result', publish }); return r.text(); };
 
 test('PUBLISHED: the CLOSED line names the branch and the sha moved from → to', () => {
   const t = publishedAt({ outcome: 'PUBLISHED', branch: 'main', from: '9486b30', to: '1a2b3c4', text: 'published: main 1a2b3c4 -> origin (was 9486b30)' });
@@ -206,15 +168,16 @@ test('publish null (the unattended path) renders nothing new', () => {
 
 test('the publish field ABSENT renders exactly what the window rendered before D134', () => {
   const r = load();
-  r.emit({ phase: 'result', result: DONE, write_error: null, can_exit: true });
+  r.emit({ phase: 'result' });
   assert.ok(!/CLOSED|publish/i.test(r.text()), r.text());
 });
 
-test('while publishing: the stick result stays, the publish is said to be running, and there is no Close button', () => {
+// D758: was 'while publishing: the stick result stays, …'. The stick result is removed, so that clause is dropped; the rest stands.
+test('while publishing: the publish is said to be running, and there is no Close button', () => {
   const r = load();
-  r.emit({ phase: 'publishing', result: DONE });
+  r.emit({ phase: 'publishing' });
   const t = r.text();
-  assert.deepStrictEqual([/unplug it now/.test(t), /[Pp]ublishing/.test(t), r.body.querySelector('#leave-close')], [true, true, null]);
+  assert.deepStrictEqual([/[Pp]ublishing/.test(t), r.body.querySelector('#leave-close')], [true, null]);
 });
 
 test('publish text is escaped, never markup', () => {
@@ -304,27 +267,29 @@ test('a refused leave_confirmed says why and lets [Close] be pressed again', asy
   assert.deepStrictEqual([/already running/.test(r.text()), r.calls.length], [true, 2], r.text());
 });
 
+// D758: this row and the two below used the stick's save screen as "a Leave screen"; it is removed, so they use the
+// publish screen, the one Leave screen left. Their rule is unchanged.
 test('the Leave screens take over the panel from the question', async () => {
   const r = load();
   r.ask(WORKING);
   await r.body.querySelector('#closeconfirm-close').onclick();
-  r.emit({ phase: 'saving', folder: FOLDER });
-  assert.ok(/don't unplug/.test(r.text()) && !/seats are working/.test(r.body.innerHTML), r.body.innerHTML);
+  r.emit({ phase: 'publishing' });
+  assert.ok(/Publishing this machine/.test(r.text()) && !/seats are working/.test(r.body.innerHTML), r.body.innerHTML);
 });
 
 test('a Leave screen that arrives while the question is up cannot be taken away by Escape', () => {
   const r = load();
   r.ask(WORKING);
-  r.emit({ phase: 'saving', folder: FOLDER });
+  r.emit({ phase: 'publishing' });
   r.key('Escape');
-  assert.deepStrictEqual([r.root.hidden, /don't unplug/.test(r.text()), r.keys.size], [false, true, 0]);
+  assert.deepStrictEqual([r.root.hidden, /Publishing this machine/.test(r.text()), r.keys.size], [false, true, 0]);
 });
 
 test('a question while a Leave screen shows is ignored', () => {
   const r = load();
-  r.emit({ phase: 'saving', folder: FOLDER });
+  r.emit({ phase: 'publishing' });
   r.ask(WORKING);
-  assert.ok(/don't unplug/.test(r.text()) && !/seats are working/.test(r.text()), r.text());
+  assert.ok(/Publishing this machine/.test(r.text()) && !/seats are working/.test(r.text()), r.text());
 });
 
 // D317 amendment (the chair, 14:21; B's hand-back :33-41): the contract has no dismiss signal, so B's guard holds a repeat X

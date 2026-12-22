@@ -65,101 +65,39 @@
 //! the decision (`decide` and its facts, the completion, the promotion journal, the live-host read),
 //! the stick's arrival, its setup window and the close's save to the stick are deleted. What stays
 //! is what a Standalone launch and an ordinary close still use: the verdict and its seam line, the
-//! retire's outcome type, the prior-conversation text, the close's seat wait and spawn flights, the
-//! keep-awake rule, and the launch's tidy-up of LEAVE_* files an older build left behind.
+//! retire's outcome type, the close's seat wait and spawn flights, the keep-awake rule, and the
+//! launch's tidy-up of LEAVE_* files an older build left behind. D758 removed what only the sync
+//! built: the four other verdicts, the withheld-seat line and the prior-conversation text.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-/// What the house IS when the window opens. **None of these is a lockout.**
+/// What the house IS when the window opens. **None of these is a lockout.** D758: only `Standalone` is left; the four
+/// verdicts the launch sync built (Resume, Migrate, LocalHouse, ReadOnly) went with the sync, which D757 removed.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Verdict {
     /// Not in the sync. Exactly today's behaviour, and the only verdict that changes nothing.
     Standalone { why: String },
-    /// The record arrived and this machine already holds it. Resume as normal.
-    Resume { why: String, adopt: Option<String> },
-    /// The record advanced somewhere that is not this machine's last adoption. Retire this
-    /// machine's transcripts for the fixed-id seats and wake them from the synced tails.
-    Migrate { why: String, adopt: Option<String> },
-    /// The record did not arrive, and the local house is intact. Start AS THIS MACHINE — its own
-    /// seats, its own transcripts — and say so. Read-write, because this is not a chimera: it is
-    /// the pre-sync world, whose divergence is an append-merge and is what the room lives with now.
-    LocalHouse { why: String },
-    /// The data dir may be half-promoted. Open the window; wake nothing.
-    ReadOnly { why: String },
 }
 
 impl Verdict {
-    pub fn is_migrate(&self) -> bool {
-        matches!(self, Verdict::Migrate { .. })
-    }
-    pub fn is_read_only(&self) -> bool {
-        matches!(self, Verdict::ReadOnly { .. })
-    }
     /// The short tag that leads the board row and the log line.
     pub fn tag(&self) -> &'static str {
         match self {
             Verdict::Standalone { .. } => "STANDALONE",
-            Verdict::Resume { .. } => "RESUME",
-            Verdict::Migrate { .. } => "MIGRATE",
-            Verdict::LocalHouse { .. } => "LOCAL HOUSE",
-            Verdict::ReadOnly { .. } => "READ-ONLY",
         }
     }
     pub fn why(&self) -> &str {
         match self {
-            Verdict::Standalone { why }
-            | Verdict::Resume { why, .. }
-            | Verdict::Migrate { why, .. }
-            | Verdict::LocalHouse { why }
-            | Verdict::ReadOnly { why } => why,
+            Verdict::Standalone { why } => why,
         }
     }
 }
 
-/// The one line that goes to the board, in the `backfill` announcement's old slot.
-///
-/// It states the verdict, the reason, and — for a migrate — what was moved and where, because a
-/// row that says "retired" without naming the file is a row nobody can undo.
-pub fn seam_line(v: &Verdict, retired: &[RetireOutcome]) -> String {
-    let mut s = format!("sync at launch — {}: {}", v.tag(), v.why());
-    if v.is_migrate() {
-        let moved: Vec<&RetireOutcome> = retired.iter().filter(|r| r.moved).collect();
-        let failed: Vec<&RetireOutcome> = retired.iter().filter(|r| r.error.is_some()).collect();
-        let kept: Vec<&RetireOutcome> = retired.iter().filter(|r| r.kept_carried).collect();
-        let absent = retired.len() - moved.len() - failed.len() - kept.len();
-        s.push_str(&format!(
-            " RETIRED {} transcript(s), {absent} seat(s) had none here",
-            moved.len()
-        ));
-        for r in &moved {
-            s.push_str(&format!("; {} -> {}", r.seat, r.to.display()));
-        }
-        for r in moved.iter().filter(|r| r.prune_error.is_some()) {
-            // The retire stands and nothing is lost: the older attic copy just stays beside the new one.
-            s.push_str(&format!(
-                "; ATTIC PRUNE FAILED for {} ({}) — the older attic copy stays",
-                r.seat,
-                r.prune_error.as_deref().unwrap_or("unknown")
-            ));
-        }
-        if !kept.is_empty() {
-            s.push_str(&format!("; KEPT {} the stick placed", kept.len()));
-            for r in &kept {
-                s.push_str(&format!("; {} resumes {}", r.seat, r.from.display()));
-            }
-        }
-        for r in &failed {
-            // A retire that failed is the dangerous one: the seat will resume the wrong thread and
-            // the row must say so in the words that make it findable, not as a soft note.
-            s.push_str(&format!(
-                "; RETIRE FAILED for {} ({}) — that seat will resume THIS machine's transcript",
-                r.seat,
-                r.error.as_deref().unwrap_or("unknown")
-            ));
-        }
-    }
-    s
+/// The one line that goes to the board, in the `backfill` announcement's old slot: the verdict and the reason.
+/// D758: the migrate's list of retired transcripts went with the migrate; `sync_at_launch` hands an empty list.
+pub fn seam_line(v: &Verdict, _retired: &[RetireOutcome]) -> String {
+    format!("sync at launch — {}: {}", v.tag(), v.why())
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -373,55 +311,6 @@ pub fn apply_retire(plan: &[SeatTranscript], carried: &HashMap<String, String>) 
         .collect()
 }
 
-// ---------------------------------------------------------------------------------------------
-// THE PRIOR-CONVERSATION SECTION for a retired fixed-id seat.
-//
-// After a retire the seat spawns FRESH (`--session-id`), so its window is empty. The thread is
-// carried by the synced capture tail (`captures/<sid>.txt`, A's manifest: TRAVELS, "THE WARM-RESUME
-// CARRIERS — this is the thread"). Without this section a migrate produces three amnesiac seats
-// and the desktop's first words come from nowhere at all, which is a different failure from the
-// one the packet named but no better.
-//
-// The wording is `warm_resume_brief`'s, deliberately unchanged: a seat that reads two different
-// framings of the same event across two paths has been told the room is inconsistent about what a
-// restore IS.
-
-/// `transcript` must already be trimmed to fit — the caller owns the budget, because only the
-/// caller knows how big the seat's intake already is. `settled`/`now` are formatted by the caller
-/// for the same reason: this module takes no clock.
-pub fn prior_conversation_section(transcript: &str, interval: Option<&str>) -> String {
-    let mut s = String::from(
-        "\n\n---\n\n# PRIOR CONVERSATION — you have been here before\n\nConsonance restored this \
-         seat from its own capture: the record moved to this machine, and the session file that \
-         was here belongs to this machine's own past, not to your thread. It has been retired \
-         (moved aside, revivable), not deleted. The exchange below IS your conversation so far — \
-         you lived it. Read it as your own memory, not a transcript handed to a stranger, then \
-         continue the thread when the user next speaks. Do not re-greet, summarize, or announce \
-         that you were restored.\n\n",
-    );
-    if let Some(i) = interval {
-        s.push_str(i);
-        s.push_str("\n\n");
-    }
-    s.push_str("```\n");
-    s.push_str(transcript);
-    s.push_str("\n```\n");
-    s
-}
-
-/// When the tail could not ride at all, the seat is told where it is rather than left to wake
-/// believing it has no past. Absent-is-silent is the failure this room keeps paying for.
-pub fn prior_conversation_pointer(path: &Path, bytes: usize) -> String {
-    format!(
-        "\n\n---\n\n# PRIOR CONVERSATION — on disk, not in this shell\n\nThe record moved to this \
-         machine and the session file that was here has been retired (moved aside, revivable). \
-         Your thread is carried by the synced capture tail, and it did NOT fit in this shell: \
-         {bytes} bytes at `{}`. Open it before you answer — you have a past here and this shell \
-         is not it.\n",
-        path.display()
-    )
-}
-
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
 // WHAT IS LEFT OF THE STICK'S HALF (L059, pane E): D757 removed the stick's arrival, its setup window and
 // its applier handshake. What stays here is pure and used by an ordinary launch and close: the process
@@ -504,17 +393,6 @@ pub fn or_kill<T, E: std::fmt::Display>(r: Result<T, E>, kill: &mut dyn FnMut())
 pub fn kill_replaced<V>(replaced: Option<V>, kill: &mut dyn FnMut(&mut V)) {
     if let Some(mut old) = replaced {
         kill(&mut old);
-    }
-}
-
-/// **P-DIVERGED (e): why the seats are not waking.** The spawn funnel refuses on one flag for two reasons, and it said
-/// READ-ONLY for both — so a stick hold sent the keeper looking for a half-promoted data dir that was never there.
-pub fn withheld_line(read_only: bool, verdict_why: &str) -> String {
-    if read_only {
-        format!("Consonance opened READ-ONLY and is not waking seats. {verdict_why}")
-    } else {
-        "The seats are waiting for the transfer window: they wake when you carry, or continue without carrying."
-            .to_string()
     }
 }
 
@@ -930,47 +808,6 @@ mod tests {
             out[0]
         );
         let _ = std::fs::remove_dir_all(&home);
-    }
-
-    // ---- reading the facts -------------------------------------------------------------------
-
-    /// The seat must never be told it has no past when it has one it could not carry.
-    #[test]
-    fn a_tail_that_could_not_ride_becomes_a_pointer_not_a_silence() {
-        let p = PathBuf::from("C:\\Consonance\\data\\captures\\main.txt");
-        let s = prior_conversation_pointer(&p, 240_000);
-        assert!(s.contains("240000") && s.contains("captures"));
-        assert!(s.contains("you have a past here and this shell is not it"));
-    }
-
-    /// The restore wording is shared with `warm_resume_brief` on purpose — a seat that meets two
-    /// framings of one event has been told the room disagrees with itself about what a restore is.
-    #[test]
-    fn the_prior_conversation_section_keeps_the_rooms_restore_wording() {
-        let s = prior_conversation_section("❯ hi\n\n● hello\n", Some("The interval, witnessed: ..."));
-        assert!(s.contains("Read it as your own memory, not a transcript handed to a stranger"));
-        assert!(s.contains("Do not re-greet, summarize, or announce that you were restored"));
-        assert!(s.contains("retired (moved aside, revivable), not deleted"));
-        assert!(s.contains("❯ hi"));
-    }
-}
-
-#[cfg(test)]
-mod withheld_tests {
-    use super::*;
-
-    // ── (e) the withheld-seat line ─────────────────────────────────────────────────────────────────
-
-    #[test]
-    fn a_read_only_launch_says_read_only() {
-        assert!(withheld_line(true, "the data dir may be half-promoted").contains("READ-ONLY"));
-    }
-
-    /// A stick hold is not READ-ONLY, and saying so sent the keeper looking for a broken data dir.
-    #[test]
-    fn a_stick_hold_says_the_seats_are_waiting_for_the_transfer_window() {
-        let line = withheld_line(false, "");
-        assert!(line.contains("transfer window") && !line.contains("READ-ONLY"), "{line}");
     }
 }
 
