@@ -427,6 +427,21 @@ pub struct PullRequest {
 /// no pane name or id can resolve to it.
 pub const UNADDRESSED: &str = "(unaddressed)";
 
+/// The seat this target names, when it is one no raised hand is delivered into (`pull_role_allowed`).
+fn seat_no_hand_reaches(target: &str) -> Option<&'static str> {
+    let named = crate::seat_alias::candidates(target);
+    let is = |words: &[&str], sid: &str| named.iter().any(|n| words.contains(&n.as_str())) || target.trim().eq_ignore_ascii_case(sid);
+    if is(&["LIB"], crate::LIBRARIAN_SID) {
+        Some("the librarian")
+    } else if is(&["HARMONIA", "HAR"], crate::HARMONIA_SID) {
+        Some("Harmonia")
+    } else if is(&["THIRD PLACE", "THE THIRD PLACE"], crate::THIRD_PLACE_SID) {
+        Some("the Third Place")
+    } else {
+        None
+    }
+}
+
 /// `raise_pull`'s boundary: an omitted target is UNADDRESSED, and a passed one is kept as passed
 /// (blank included, so `deliver_pull` can still tell a lost address apart).
 pub fn target_or_unaddressed(target: Option<String>) -> String {
@@ -669,8 +684,9 @@ pub struct RegisterGraphArgs {
 
 #[derive(serde::Deserialize, schemars::JsonSchema)]
 pub struct RaisePullArgs {
-    /// who you want to engage, if any: a committee letter (A, B, C…), a raw pane id, or a
-    /// seat — M (the orchestrator, also "Main") or LIB (the librarian). Case-insensitive.
+    /// who you want to engage, if any. Case-insensitive. No raised hand reaches the
+    /// librarian, Harmonia or the Third Place. Name one of: a committee letter
+    /// (A, B, C…), a raw pane id, or M (the orchestrator, also "Main").
     target: Option<String>,
     /// the kind of pull: "novel" | "wrong" | "interesting"
     kind: Option<String>,
@@ -829,7 +845,7 @@ impl ConsonanceMcp {
                     return Ok(CallToolResult::success(vec![Content::text(refusal)]));
                 }
                 // D749 pass 3: the board line waits for the delivery; a gate below may still refuse, and then the lap is handed back.
-                retake_line = Some(format!("chair_inject -> {target}: lap {l} was held by {}; the app retook its baton for the chair and delivers", from.as_deref().unwrap_or("nobody")));
+                retake_line = Some(format!("chair_inject -> {target}: lap {l} was held by {}; the app retook its baton for the chair", from.as_deref().unwrap_or("nobody")));
                 retaken = from.map(|f| (l, f));
             }
             crate::lap_holders::ChairDispatch::Refuse => {
@@ -896,8 +912,10 @@ impl ConsonanceMcp {
         // Stamped whatever the actuator reported, because a delivery that FAILED still means the
         // chair believes it woke someone, and the refusal it produces downstream is the same one.
         mark_rung(&target, now_ms());
-        // D749 pass 3: the retake's board line, once the dispatch has gone out.
-        if let Some(text) = retake_line {
+        // D749 pass 3: the retake's board line, once the dispatch has gone out, with what became of it.
+        if let Some(line) = retake_line {
+            let became: String = out.lines().next().unwrap_or("").chars().take(200).collect();
+            let text = format!("{line}; the dispatch: {became}");
             board_push(&self.board, BoardEntry {
                 pane: "chair".to_string(),
                 role: "committee".to_string(),
@@ -1649,12 +1667,18 @@ impl ConsonanceMcp {
         Ok(CallToolResult::success(vec![Content::text(said)]))
     }
 
-    #[tool(description = "Raise your hand to the committee chair: signal that another instance's thread is novel / wrong / interesting and you want to engage. This never acts by itself: it queues a request. WHAT GOES WITH NO CLICK, decided by your MOUNT and by nothing you can pass: a hand raised at M (the orchestrator) from the LIBRARIAN's seat or from a builder's; and a builder's hand at another live builder is delivered with no click, up to a bound on how many go in a short time; over the bound it goes to M as a raised hand, and the board says so. Every other pull waits for the human: a librarian's at any seat but M, a builder's at a seat that is not a live builder, and any pull from a connection with no mount. Whoever you ring, the name shown is your connection's; the `from` field is accepted and ignored.")]
+    #[tool(description = "Raise your hand to the committee chair: signal that another instance's thread is novel / wrong / interesting and you want to engage. This never acts by itself: it queues a request. WHAT GOES WITH NO CLICK, decided by your MOUNT and by nothing you can pass: a hand raised at M (the orchestrator) from the LIBRARIAN's seat or from a builder's; and a builder's hand at another live builder is delivered with no click, up to a bound on how many go in a short time; over the bound it goes to M as a raised hand, and the board says so. Every other pull waits for the human: a librarian's at any seat but M, a builder's at a seat that is not a live builder, and any pull from a connection with no mount. A hand raised at the librarian, Harmonia or the Third Place is refused at once: none reaches them. Whoever you ring, the name shown is your connection's; the `from` field is accepted and ignored.")]
     async fn raise_pull(
         &self,
         Parameters(RaisePullArgs { target, kind, intensity, why, from }): Parameters<RaisePullArgs>,
     ) -> Result<CallToolResult, McpError> {
         let _ = from; // kept in the arguments for callers that pass it; it names nobody
+        // Refused here, not on a card: he would approve it and the delivery would refuse it (`pull_role_allowed`).
+        if let Some(who) = target.as_deref().and_then(seat_no_hand_reaches) {
+            return Ok(CallToolResult::success(vec![Content::text(format!(
+                "not raised: a raised hand does not reach {who}. Raise it at M, or at a builder by letter; a hand-back goes with hand_on."
+            ))]));
+        }
         let mut pr = PullRequest {
             // The name the message and the board show: the connection's, as `post_board` does it below. A builder's pull at a builder
             // is read by nobody before it goes; the name shown is the mount's.
@@ -2185,7 +2209,7 @@ mod tests {
             "order must be chair_dispatch < write_retake < its refusal < retaken kept < delivery < hand back");
         // D749 pass 3 (rule changed): the retake's board line goes out once the dispatch has, no longer before the gates.
         let post = &b[send..back];
-        assert!(post.contains("board_push(&self.board, BoardEntry {") && b[fail..keep].contains("the app retook its baton for the chair and delivers"),
+        assert!(post.contains("board_push(&self.board, BoardEntry {") && b[fail..keep].contains("the app retook its baton for the chair\""),
             "a retake is posted to the board once the delivery went out");
         assert!(refuse_arm < refuse && refuse < send, "the old refusal is asked in the Refuse arm only, before the delivery");
     }
@@ -2271,7 +2295,7 @@ mod tests {
             // The call alone is not the hand-back: given None in place of the retake, it drops the lap (and the debt gate has no behaviour test).
             assert!(r.contains(", retaken, now_ms())"), "a return after the retake hands back without the retake: {r}");
         }
-        assert!(!span.contains("retake_line") && b.find("if let Some(text) = retake_line {").map_or(false, |k| k > to),
+        assert!(!span.contains("retake_line") && b.find("if let Some(line) = retake_line {").map_or(false, |k| k > to),
             "the retake's board line goes out only once the dispatch has gone out");
     }
 
@@ -4219,7 +4243,8 @@ enum DigestVerdict {
     Refuse(String),
 }
 
-/// Every repo-relative `*.md` token in the call, first appearance order, each once. Surrounding punctuation is
+/// Every repo-relative `*.md` token in the call, first appearance order, each once, with `/` for a separator however it was
+/// written. Surrounding punctuation is
 /// trimmed, because rings write `at exo_memory/handback/x.md (uncommitted;` and the path is the token, not the prose —
 /// and so is a sentence's FULL STOP (L069): B's L060 ring wrote `filed: exo_memory/handback/p-l060-….md. Changed: …`,
 /// the old trim kept the `.` a path may contain, the token ended `.md.`, and the ring hashed the next `.md` instead.
@@ -4229,10 +4254,11 @@ fn pointers_in(text: &str) -> Vec<String> {
     for t in text.split_whitespace() {
         let t = t
             .trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '/' && c != '.' && c != '_' && c != '-')
-            .trim_end_matches('.');
+            .trim_end_matches('.')
+            .replace('\\', "/");
         let low = t.to_ascii_lowercase();
-        if low.ends_with(".md") && t.contains('/') && !low.contains("://") && !out.iter().any(|o| o == t) {
-            out.push(t.to_string());
+        if low.ends_with(".md") && t.contains('/') && !low.contains("://") && !out.contains(&t) {
+            out.push(t);
         }
     }
     out
@@ -7829,5 +7855,66 @@ mod haiku_read_tests {
         };
         let has = |s: &ConsonanceMcp| s.tool_router.list_all().iter().any(|t| t.name == "haiku_read");
         assert_eq!((has(&server(Some("C"))), has(&server(None)), has(&server(Some(THIRD_PLACE_MOUNT)))), (true, true, false));
+    }
+}
+
+/// What a caller is told: a path however it is spelled, a hand that can arrive, a delivery only once it is known.
+#[cfg(test)]
+mod said_as_it_is_tests {
+    use super::*;
+
+    #[test]
+    fn a_hand_back_named_with_backslashes_is_the_pointer() {
+        let new = "exo_memory/handback/new.md";
+        assert_eq!(pointer_in(r"filed exo_memory\handback\new.md and changed docs/README.md").as_deref(), Some(new));
+        let drive = "C:"; // apart from the path, so no machine's own path stands in the source
+        assert_eq!(pointer_in(&format!(r"filed {drive}\w\exo_memory\handback\new.md.")), Some(format!("{drive}/w/exo_memory/handback/new.md")));
+        assert_eq!(pointers_in(r"exo_memory\handback\new.md, again exo_memory/handback/new.md"), vec![new], "one file, spelled two ways");
+    }
+
+    fn raise(target: &str) -> (String, bool) {
+        let _room = super::BoardRoom::take();
+        let (p, mut rx) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), Some("Q".to_string()), Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let args = RaisePullArgs { target: Some(target.into()), kind: None, intensity: None, why: "look".into(), from: None };
+        let r = rt.block_on(s.raise_pull(Parameters(args))).unwrap();
+        (r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect(), rx.try_recv().is_ok())
+    }
+
+    #[test]
+    fn a_hand_raised_at_a_seat_no_hand_reaches_is_refused_at_once() {
+        for seat in ["LIB", "librarian", crate::LIBRARIAN_SID, "Harmonia", crate::HARMONIA_SID, crate::THIRD_PLACE_SID] {
+            let (said, queued) = raise(seat);
+            assert!(!queued, "{seat}: a card he can approve and nothing can deliver");
+            assert!(said.starts_with("not raised"), "{seat}: {said}");
+        }
+        for seat in ["M", "Main", "B"] {
+            assert!(raise(seat).1, "{seat} is still reached");
+        }
+    }
+
+    #[test]
+    fn the_tool_offers_no_seat_a_hand_does_not_reach() {
+        let src = include_str!("mcp.rs").replace("\r\n", "\n");
+        let args = src.split("pub struct RaisePullArgs {").nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
+        assert!(!args.contains("or LIB (the librarian)"), "{args}");
+    }
+
+    /// The channel's far end is gone, so nothing was delivered, and the line must not say it was.
+    #[test]
+    fn the_retakes_line_says_what_became_of_the_dispatch() {
+        let room = super::BoardRoom::take();
+        std::fs::write(room.data.join("lap.jsonl"), format!("{}\n", crate::lap_holders::return_row("D9761", "panes", 1000))).unwrap();
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), None, Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        let args = ChairInjectArgs { token: "t".into(), target: "zz-d761".into(), text: "zz-d761 probe\nNEXT: A hand_on when done".into(), seal: None, lap: Some("D9761".into()) };
+        tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap().block_on(s.chair_inject(Parameters(args))).unwrap();
+        let board = std::fs::read_to_string(room.data.join("board.jsonl")).unwrap_or_default();
+        let line = board.lines().find(|l| l.contains("retook its baton")).expect("the retake's line").to_string();
+        assert!(!line.contains("and delivers"), "{line}");
+        assert!(line.contains("chair actuator channel is down"), "{line}");
     }
 }

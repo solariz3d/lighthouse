@@ -104,62 +104,6 @@ fn ring_door(in_map: bool, respawning: bool) -> RingDoor {
     }
 }
 
-/// L371 (A's read §4): the board row for a ring held through a fresh start that FAILED. It begins `REFUSED NOT DELIVERED -> <id8>`
-/// as `pane_exit::refused_row` does, so chain-status.js pairs it with its QUEUED row; it names the failed start, not an exit.
-fn failed_respawn_refused_row(short: &str, queued_s: u64, label: &str) -> String {
-    format!("REFUSED NOT DELIVERED -> {short} (queued {queued_s}s ago; its fresh start FAILED and it is not being reopened, so nothing was written into it — ↻ on its pane reopens it): {label}")
-}
-
-/// L371: the note its sender is told, in `pane_exit::refusal_notice`'s shape (so `refusal_recipient` reads it as Nobody's).
-fn failed_respawn_notice(short: &str, label: &str) -> String {
-    format!("[delivery, from the app — not the keeper] REFUSED: your message to {short} was not delivered. Its fresh start failed, and it is not being reopened, so nothing was written into it. ↻ on its pane reopens it. The message: {label}")
-}
-
-/// L371: what becomes of each message held for a seat whose fresh start failed: a withdrawn one is named WITHDRAWN, as the drain
-/// names it; every other one is REFUSED by name, with the note its sender is told.
-#[derive(Debug, Clone, PartialEq)]
-enum HeldAfterFailure {
-    Withdrawn(String),
-    Refused { row: String, text: String, note: String },
-}
-
-fn refusals_after_failed_respawn(short: &str, held: Vec<(String, String, Duration, bool)>) -> Vec<HeldAfterFailure> {
-    held.into_iter()
-        .map(|(text, label, waited, withdrawn)| {
-            if withdrawn {
-                HeldAfterFailure::Withdrawn(format!(
-                    "WITHDRAWN NOT DELIVERED -> {short} (queued {}s ago, cancelled before this pane was ready for it): {label}",
-                    waited.as_secs()
-                ))
-            } else {
-                HeldAfterFailure::Refused {
-                    row: failed_respawn_refused_row(short, waited.as_secs(), &label),
-                    note: failed_respawn_notice(short, &label),
-                    text,
-                }
-            }
-        })
-        .collect()
-}
-
-/// L371 (A's read §4): a fixed seat whose fresh start FAILED is out of the pane map with nothing reopening it, so what was held for
-/// it would wait out the drain's 240 s and be forced into nothing ("WRITE FAILED"), its sender never told. It is refused now, each
-/// message by name on the board and told to its sender, as D424's exit gate refuses a dead child's queue.
-fn refuse_held_after_failed_respawn(app: &AppHandle, sid: &str) {
-    let gate = pane_exit::ExitGate::Refuse(pane_exit::PaneExit { pid: None, code: None, at_ms: 0 });
-    let held = app.state::<Inbox>().take_refused(sid, gate, Instant::now());
-    for step in refusals_after_failed_respawn(short_id(sid), held) {
-        match step {
-            HeldAfterFailure::Withdrawn(row) => chair_audit(app, row),
-            HeldAfterFailure::Refused { row, text, note } => {
-                plog(&row);
-                chair_audit(app, row);
-                tell_refused_sender(app, sid, &text, note);
-            }
-        }
-    }
-}
-
 /// A pane that was closed for good with messages still waiting: each is refused by name on the board and told to its sender.
 fn refuse_for_a_closed_pane(app: &AppHandle, pane: &str) {
     let gate = pane_exit::ExitGate::Refuse(pane_exit::PaneExit { pid: None, code: None, at_ms: 0 });
@@ -291,7 +235,8 @@ fn parse_json_object(s: &str) -> serde_json::Value {
 }
 
 // the focus's current thread + the live contributors' input -> triangulated guidance for the focus
-#[tauri::command]
+// Off the window's thread: it asks a model, and a plain command keeps every later one waiting, typing among them.
+#[tauri::command(async)]
 fn committee_form(
     app: AppHandle,
     question: String,
@@ -432,7 +377,9 @@ fn set_spot_pair(pairs: State<SpotPairs>, roles: State<PaneRoles>, panes: State<
 // THE AUDIT ROW SURVIVES BOTH OUTCOMES. An early return on the queued path would have bought the
 // gate at the price of a spot that happened with no board line — trading a splice for a silent
 // act, which is this room's other standing failure. The row says which happened.
-#[tauri::command]
+//
+// Off the window's thread, for a delivery can take seconds.
+#[tauri::command(async)]
 fn dyad_spot(app: AppHandle, panes: State<Panes>, names: State<PaneNames>, board: State<Board>,
              pairs: State<SpotPairs>, target: String) -> Result<String, String> {
     let tid = resolve_pane(&panes, &names, &target)?;
@@ -850,10 +797,16 @@ fn deliver_only_when_idle() -> bool {
 /// ONE COLOUR MORE COUNTS AS TYPED: a line that starts with `/`. Claude Code draws a command he is typing in its own colour, so
 /// that row read empty and a delivery was pasted onto it. On a `❯` row whose first character is a `/` not drawn in the prediction's
 /// grey, every cell that is not that grey is kept. A predicted command is all grey and still reads empty.
+///
+/// AND ONE LINE LESS: `QUEUED_LINE`, which Claude Code draws in the empty box while messages wait behind a turn. It is dim, and the
+/// emulator does not track dim, so its cells read as default like his (`claudes_own_line`).
 fn typed_only(screen: &vt100::Screen) -> Vec<String> {
     let (rows, cols) = screen.size();
     (0..rows)
         .map(|r| {
+            if claudes_own_line(screen, r, cols) {
+                return " ".repeat(cols as usize);
+            }
             let command = command_being_typed(screen, r, cols);
             (0..cols)
                 .map(|c| match screen.cell(r, c) {
@@ -866,6 +819,19 @@ fn typed_only(screen: &vt100::Screen) -> Vec<String> {
                 .collect::<String>()
         })
         .collect()
+}
+
+/// What Claude Code draws in an empty input box while messages are queued behind its turn (read from a pane's own bytes, 2026-12-22).
+const QUEUED_LINE: &str = "Press up to edit queued messages";
+
+/// Is this row `QUEUED_LINE`, drawn by Claude Code, and not the same words typed by him? The whole line must be those words, and the
+/// cursor tells the two apart: Claude leaves it at the start of its line, and typing leaves it after what was typed.
+fn claudes_own_line(screen: &vt100::Screen, r: u16, cols: u16) -> bool {
+    let row: String = (0..cols).filter_map(|c| screen.cell(r, c)).map(|cell| cell.contents()).map(|s| if s.is_empty() { " ".to_string() } else { s }).collect();
+    let Some((before, line)) = row.split_once('\u{276f}') else { return false };
+    let starts = (before.chars().count() + 1 + line.chars().take_while(|c| c.is_whitespace()).count()) as u16;
+    let (at_row, at_col) = screen.cursor_position();
+    before.trim().is_empty() && line.trim() == QUEUED_LINE && !(at_row == r && at_col > starts)
 }
 
 /// The grey Claude Code draws a predicted line and its hints in.
@@ -1504,6 +1470,8 @@ enum Unwritten {
     Nothing(String),
     /// Nothing was pasted: the input box held text, or a dialog was open, when it was read just before the paste.
     Taken(Composer),
+    /// Nothing was pasted: the pane is being started again, so what is written now ends with the old session.
+    Restarting,
     /// Some of it may have reached the pane.
     Partly(String),
 }
@@ -1512,6 +1480,7 @@ impl Unwritten {
     fn said(self) -> String {
         match self {
             Unwritten::Nothing(e) | Unwritten::Partly(e) => e,
+            Unwritten::Restarting => "nothing was written: the pane is being started again".to_string(),
             Unwritten::Taken(c) => format!(
                 "nothing was written: {} just before the paste",
                 c.dialog().map_or("its input box held text", |_| "a dialog was open")
@@ -1653,6 +1622,10 @@ impl Inbox {
         self.save(&m, &s);
         rows
     }
+    /// Has a message been given to this pane that has not been seen in its transcript yet? One already said to be unread is not counted.
+    fn in_hand(&self, pane: &str) -> bool {
+        self.shelf().given.iter().any(|g| g.pane == pane && !g.told)
+    }
     /// Is another message for this pane still to go in: queued and not withdrawn, or being written now?
     fn others_first(&self, pane: &str) -> bool {
         let m = self.queues();
@@ -1692,7 +1665,7 @@ impl Inbox {
     }
     /// The write is over. Written: it stays on the shelf until its transcript carries it (one with no send stamp, or no transcript
     /// to look in, is done now). Box taken: back to the front of its queue, whoever was writing it. Failed: back to the front if it
-    /// came from the queue, else let go, because its sender is told.
+    /// came from the queue, else let go, because its sender is told. Pane being started again: back to the front, for the new session.
     fn end_write(&self, id: u64, out: &Result<Submit, Unwritten>, now: Instant) {
         let mut m = self.queues();
         let mut s = self.shelf();
@@ -1715,6 +1688,7 @@ impl Inbox {
                         g.it.not_before = Some(now + BOX_AGAIN);
                         Self::put_front(&mut m, &g.pane, g.it, now);
                     }
+                    Unwritten::Restarting => Self::put_front(&mut m, &g.pane, g.it, now),
                     _ if !g.from_queue => {}
                     failed => {
                         if matches!(failed, Unwritten::Partly(_)) {
@@ -2226,10 +2200,15 @@ fn passes_a_pending_cut(msg: &str, gate: PaneGate) -> bool {
     interrupt_marker(msg).is_some() && gate == PaneGate::Working
 }
 
-/// What a sender is told, and the board, when text or a dialog appeared in the input box between the gate's reading and the paste.
+/// What a sender is told, and the board, when text or a dialog appeared in the input box between the gate's reading and the paste, or
+/// the pane began to be started again.
 /// The message is already back at the front of its queue (`Inbox::end_write`).
 fn still_waiting(app: &AppHandle, pane: &str, preview: &str) -> String {
     let short = short_id(pane);
+    if respawning(pane) {
+        chair_audit(app, format!("QUEUED -> {short} ({} waiting, it is being started again; nothing was pasted): {preview}", app.state::<Inbox>().depth(pane)));
+        return format!("queued for {short} — it is being started again; it delivers when the new session is ready");
+    }
     chair_audit(app, format!("QUEUED -> {short} ({} waiting, its input box was taken just before the paste; nothing was pasted): {preview}", app.state::<Inbox>().depth(pane)));
     format!("queued for {short} — its input box was taken just before the paste, so nothing was pasted; it delivers when the box is clear")
 }
@@ -2251,6 +2230,10 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
             return Some(format!("queued for {} — its child exited and the app is reopening it once; it delivers when the reopened pane is ready", short_id(pane_id)));
         }
         pane_exit::ExitGate::Open => {}
+    }
+    // Its session may still be running, while its new brief is built; what is written into it now ends with it.
+    if respawning(pane_id) {
+        return hold_for_respawn(app, RingDoor::Hold, pane_id, msg, preview);
     }
     // Nothing is written into a pane that is about to be compacted, or is being: every road below would, once its stamp says ready and
     // its box is empty. The one exception is a STOP for a turn that is still running (`passes_a_pending_cut`).
@@ -2399,11 +2382,10 @@ const INTERRUPT_SETTLE_MS: u64 = 3_000;
 fn send_esc_and_settle(app: &AppHandle, pane_id: &str) -> Result<(Duration, bool), String> {
     let t0 = Instant::now();
     {
-        let panes = app.state::<Panes>();
-        let mut map = harvest_guard::recover(panes.0.lock());
-        let sess = map.get_mut(pane_id).ok_or_else(|| "pane not found".to_string())?;
-        sess.writer.write_all(b"\x1b").map_err(|e| e.to_string())?;
-        sess.writer.flush().map_err(|e| e.to_string())?;
+        let writer = pane_writer(&app.state::<Panes>(), pane_id)?;
+        let mut w = harvest_guard::recover(writer.lock());
+        w.write_all(b"\x1b").map_err(|e| e.to_string())?;
+        w.flush().map_err(|e| e.to_string())?;
         // D694 (his ruling 1): the STOP's write that follows this Esc may go natively at `now` (`native_door::priority_for`).
         native_door::note_esc(pane_id);
     }
@@ -3143,7 +3125,7 @@ fn write_followed(inbox: &Inbox, pane: &str, text: &str, point: WritePoint, writ
         inbox.end_write(id, &out, Instant::now());
     }
     match out {
-        Err(Unwritten::Taken(_)) if followed.is_some() => Ok(Submit::Waiting),
+        Err(Unwritten::Taken(_) | Unwritten::Restarting) if followed.is_some() => Ok(Submit::Waiting),
         out => out.map_err(Unwritten::said),
     }
 }
@@ -3193,6 +3175,9 @@ fn deliver_if_clear(
 }
 
 fn write_into_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEmus) -> Result<Submit, Unwritten> {
+    if respawning(pane_id) {
+        return Err(Unwritten::Restarting);
+    }
     if !harvest_guard::recover(panes.0.lock()).contains_key(pane_id) {
         return Err(Unwritten::Nothing("pane not found".to_string()));
     }
@@ -3226,11 +3211,18 @@ fn write_into_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneE
             }
         }
     }
+    // The hold on a seat going fresh may have begun since the look above. Asked again with the pane's writer in hand: whoever ends the
+    // session takes that writer after the hold (`still_quiet`), so either this sees the hold or that waits for this.
+    let (first, held) = (std::cell::Cell::new(true), std::cell::Cell::new(false));
     deliver_if_clear(
         &mut |f| {
-            let mut map = harvest_guard::recover(panes.0.lock());
-            let sess = map.get_mut(pane_id).ok_or_else(|| "pane not found".to_string())?;
-            f(&mut *sess.writer)
+            let writer = pane_writer(panes, pane_id)?;
+            let mut w = harvest_guard::recover(writer.lock());
+            if first.replace(false) && respawning(pane_id) {
+                held.set(true);
+                return Err("the pane is being started again".to_string());
+            }
+            f(&mut **w)
         },
         &mut || live_screen(emus, pane_id).map(|(rendered, typed, _)| (rendered, typed)),
         &mut |d| std::thread::sleep(d),
@@ -3243,6 +3235,7 @@ fn write_into_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneE
             note_delivered(pane_id, wrote_at, text);
         }
     })
+    .map_err(|e| if held.get() { Unwritten::Restarting } else { e })
 }
 
 // ---------------------------------------------------------------- THE SUBMIT CHECK (D415, 2026-10-19)
@@ -3269,8 +3262,8 @@ const SUBMIT_CHECK_GAPS_MS: [u64; 4] = [200, 300, 600, 1_200];
 
 /// R2 (pane O, 2026-11-25): before the first Enter, the composer is read this often until our paste is drawn in it…
 const PASTE_SEEN_POLL_MS: u64 = 50;
-/// …for at most this long. THE NUMBER: the paste is held on the pane map's lock (no keystroke may land between it and the
-/// Enter), so every other pane's typing waits this long in the worst case; 1.5 s is under twice the old 900 ms ceiling, and a
+/// …for at most this long. THE NUMBER: the paste holds its own pane's writer (no keystroke may land between it and the Enter), so
+/// keys typed into that pane are drawn this much later in the worst case; 1.5 s is under twice the old 900 ms ceiling, and a
 /// TUI slower than that still gets its paste confirmed by the readings after the Enter, which no longer count an unseen empty
 /// box as a submit. A fast TUI is seen on the first poll and pays nothing (the Enter still waits `submit_delay_ms`).
 const PASTE_SEEN_MAX_MS: u64 = 1_500;
@@ -3671,7 +3664,8 @@ fn deliver_unclicked_pull(app: &AppHandle, pull: &mcp::PullRequest, resolved: &s
 
 // The chair decides a surfaced pull. Removing it from `pending` is what keeps a pull from ever
 // reaching the Actuator without an explicit human decision.
-#[tauri::command]
+// Off the window's thread, for a delivery can take seconds.
+#[tauri::command(async)]
 fn gate_decide(app: AppHandle, gate: State<Gate>, board: State<Board>, id: String, approve: bool) -> Result<String, String> {
     let pull = harvest_guard::recover(gate.0.lock()).pending.remove(&id);
     let pull = pull.ok_or("no such pending pull (already decided?)")?;
@@ -4213,6 +4207,17 @@ fn chair_decide_exec(app: &AppHandle, id: &str, approve: bool) -> String {
     format!("approved + {outcome}")
 }
 
+/// How `pane_exit::refused_row` begins: the one reply of `gate_or_queue` that means the message is in no queue.
+const REFUSED_HEAD: &str = "REFUSED NOT DELIVERED -> ";
+
+/// A ring the door REFUSED was no hand-off, so the marker written for it is withdrawn. One that was queued or held is a hand-off, and a
+/// marker an earlier ring of the same turn made (`had`) stands. `reply` is `gate_or_queue`'s.
+fn unmark_if_refused(data: &Path, sid: &str, had: bool, reply: &str) {
+    if !had && reply.starts_with(REFUSED_HEAD) {
+        retire::unmark(data, sid);
+    }
+}
+
 /// The librarian speaking into Main. The narrow half of the 2026-08-24 widening.
 ///
 /// No target: the destination is `MAIN_SID` and nothing else, so this cannot misdeliver and does
@@ -4248,6 +4253,7 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
     }
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
     if let Some(queued) = hold_for_respawn(app, door, MAIN_SID, &msg, &preview).or_else(|| gate_or_queue(app, MAIN_SID, &msg, &preview)) {
+        unmark_if_refused(&data_dir(), LIBRARIAN_SID, had_mark, &queued);
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -4311,9 +4317,7 @@ fn fanout_collect_at(lap_path: &Path, store: &Path, letter: &str, text: &str, no
     }
     let have: Vec<String> = mine.iter().filter_map(|r| r.get("letter").and_then(|v| v.as_str()).map(|s| s.to_string())).collect();
     let step = lap_holders::collect_step(&round.to, &have, letter);
-    let append = |row: serde_json::Value| -> bool {
-        fs::OpenOptions::new().create(true).append(true).open(store).and_then(|mut f| writeln!(f, "{row}")).is_ok()
-    };
+    let append = |row: serde_json::Value| -> bool { graph::append_row(store, &row).is_ok() };
     let up = letter.to_ascii_uppercase();
     if !append(serde_json::json!({ "lap": round.lap, "round": round.at, "letter": up, "text": text, "at": now })) {
         return FanoutStep::Deliver;
@@ -4455,7 +4459,7 @@ fn route_premise_on(app: &AppHandle, letter: &str, text: &str, lap: Option<&str>
     let lap = lap.map(str::to_string).or_else(|| premise::dispute_lap(&rows, text)).unwrap_or_else(|| premise::NO_LAP.to_string());
     let at = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
     let row = premise::row(&lap, &up, &note, at);
-    if let Err(e) = fs::OpenOptions::new().create(true).append(true).open(&ledger).and_then(|mut f| writeln!(f, "{row}")) {
+    if let Err(e) = graph::append_row(&ledger, &row) {
         chair_audit(app, format!("premise-disputed {lap} {up}→MAIN: THE LEDGER ROW WAS NOT WRITTEN ({e}); the dispute goes to MAIN anyway"));
     }
     let msg = premise::message(&up, &lap, &note);
@@ -4803,7 +4807,8 @@ fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
         return out;
     }
     // A landing ring marks Harmonia, and its watch starts it fresh once the ringing turn has ended. Here, before the queue return,
-    // so a ring held or queued at a busy librarian marks it too; a refused ring (above) marks nothing.
+    // so a ring held or queued at a busy librarian marks it too; a refused ring (above, or at the gate below) marks nothing.
+    let had_mark = retire::marked_at(&data_dir(), HARMONIA_SID).is_some();
     if retire::enabled(fs::read_to_string(config_path()).ok().as_deref()) && retire::is_handback_ring(text) {
         if let Err(e) = retire::mark(&data_dir(), HARMONIA_SID, "landing ring") {
             chair_audit(app, format!("call_librarian [harmonia]: the landing marker could not be written ({e}); Harmonia goes fresh at lap close instead"));
@@ -4818,6 +4823,7 @@ fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
     }
     // L034: THE GATE. Nothing renders into a pane whose prompt is not idle.
     if let Some(queued) = hold_for_respawn(app, door, dest, &msg, &preview).or_else(|| gate_or_queue(app, dest, &msg, &preview)) {
+        unmark_if_refused(&data_dir(), HARMONIA_SID, had_mark, &queued);
         return queued;
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
@@ -4835,6 +4841,10 @@ fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
             ring_reply("the librarian", receipt)
         }
         Err(e) => {
+            // it never reached the librarian, so it was no hand-off, as in `librarian_call_exec`
+            if !had_mark {
+                retire::unmark(&data_dir(), HARMONIA_SID);
+            }
             chair_audit(app, format!("call_librarian [harmonia] -> LIB FAILED: {e}"));
             format!("delivery failed: {e}")
         }
@@ -5615,8 +5625,8 @@ mod chair_tests {
     #[test]
     fn the_chair_inject_receipt_reads_the_board_first() {
         let src = crate::app_src();
-        assert!(src.contains("let (render, on_board) = await_receipt(&app.state::<Board>().0, &cap, before, since, &tid,"), "chair_inject's delivery must read the board");
-        assert!(src.contains("inject_receipt(render, on_board, submit)"));
+        assert!(src.contains(concat!("let (render, on_board) = await_", "receipt(&app.state::<Board>().0, &cap, before, since, &tid,")), "chair_inject's delivery must read the board");
+        assert!(src.contains(concat!("inject_", "receipt(render, on_board, submit)")));
     }
 
     /// Boundary: a message too short to be distinctive declines to confirm rather than matching
@@ -6269,7 +6279,7 @@ mod pane_verb_row_tests {
         let exec = body("fn librarian_send_to_pane_exec(");
         assert!(exec.contains("graph::live_graphs()") && exec.contains("graph::held_by(&live, &ledger, &letter)"), "{exec}");
         let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
-        assert!(src.contains("mcp::ChairCmd::SendToPane { pane, path, change, reply } => {") && src.contains("librarian_send_to_pane_exec(&chair_handle, &pane, &path, change)"), "the actuator dispatches it");
+        assert!(src.contains(concat!("mcp::ChairCmd::", "SendToPane { pane, path, change, reply } => {")) && src.contains(concat!("librarian_send_to_pane_", "exec(&chair_handle, &pane, &path, change)")), "the actuator dispatches it");
     }
 
     // ── A CHANGE (`change: true`) ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -6457,7 +6467,7 @@ mod workchain_row_tests {
         let (c, g) = (exec.find("fanout_collect_at(").expect("the executor collects under fanout"), exec.find("gate_or_queue(").expect("the idle gate"));
         assert!(c < g, "collect before the gate, so a held ring never renders");
         let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
-        assert!(src.contains("mcp::ChairCmd::PaneCallChair { from, text, reply } => {"), "the actuator dispatches it");
+        assert!(src.contains(concat!("mcp::ChairCmd::", "PaneCallChair { from, text, reply } => {")), "the actuator dispatches it");
     }
 
     /// Row 2: a pane's call_chair cannot be pointed anywhere else. The verb has no target argument; the executor has no literal
@@ -6509,8 +6519,6 @@ mod workchain_row_tests {
 
 #[cfg(test)]
 mod pane_call_tests {
-    use super::*;
-
     fn body() -> String {
         let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn pane_call_librarian_exec(").nth(1).expect("pane_call_librarian_exec moved — re-point this test").to_string();
@@ -6965,7 +6973,10 @@ mod librarian_channel_tests {
                                writes nothing otherwise; the click's cut (may_queue) still goes through the gate"),
         ];
 
-        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
+        // graph.rs is a module of its own, not in `read_app_src`, and writes into panes too. Ahead of the rest: its tests are skipped here,
+        // and a `fn` searched for below is found at its definition.
+        let graph = fs::read_to_string("src/graph.rs").expect("read graph.rs").replace("\r\n", "\n").replace("crate::", "");
+        let src = format!("{graph}\n{}", crate::read_app_src().expect("read own source").replace("\r\n", "\n"));
         let lines: Vec<&str> = src.lines().collect();
 
         // Walk once: track whether we are inside a `#[cfg(test)]` module, and which top-level fn
@@ -7019,7 +7030,7 @@ mod librarian_channel_tests {
         // POSITIVE CONTROL FOR THE DERIVATION, not a return of the old list: at least these.
         let derived: Vec<&str> = sites.iter().map(|(f, _)| f.as_str()).collect();
         for known in ["dyad_spot", "drain_inboxes", "deliver_pull", "chair_inject_exec",
-                      "librarian_call_exec", "pane_call_librarian_exec", "inject_to_pane"] {
+                      "librarian_call_exec", "pane_call_librarian_exec", "inject_to_pane", "deliver_to_pane", "ring_main"] {
             assert!(derived.contains(&known),
                 "the derivation lost a call site it must find ({known}); it found {derived:?}. A \
                  derived oracle that silently narrows is worse than the list it replaced");
@@ -7039,7 +7050,10 @@ mod librarian_channel_tests {
             let part = src.split(&format!("\nfn {f}(")).nth(1)
                 .unwrap_or_else(|| panic!("could not re-find fn {f} to read its body"));
             let body = part.split("\n}\n").next().unwrap_or(part);
-            assert!(body.contains("gate_or_queue("),
+            // the pane is the second argument of both calls
+            let pane = |call: &str| body.split(call).skip(1).map(|c| c.split(',').nth(1).unwrap_or("").trim().trim_start_matches('&').to_string()).collect::<Vec<_>>();
+            let (asked, written) = (pane("gate_or_queue("), pane("inject_to_pane("));
+            assert!(body.find("gate_or_queue(") < body.find("inject_to_pane(") && !asked.is_empty() && written.iter().all(|w| asked.contains(w)),
                 "fn {f} (line {line}) writes into a pane without asking the inbox. That is the \
                  splice the keeper reported on 2026-09-02 — mid-word, in the message reporting it. \
                  If this bypass is deliberate, put {f} in ALLOWED_TO_BYPASS with its reason: a \
@@ -10099,7 +10113,7 @@ mod native_door_wiring_tests {
         let s = src();
         let b = body_of(&s, "fn send_esc_and_settle(");
         let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("send_esc_and_settle has no {n}"));
-        let (esc, flush, mark) = (at("sess.writer.write_all(b\"\\x1b\")"), at("sess.writer.flush()"), at("native_door::note_esc(pane_id);"));
+        let (esc, flush, mark) = (at("w.write_all(b\"\\x1b\")"), at("w.flush()"), at("native_door::note_esc(pane_id);"));
         assert!(esc < flush && flush < mark, "the Esc is marked before it is written");
         assert!(mark < at("while t0.elapsed()"), "the mark waits for the settle");
         assert_eq!(live(&s).matches("native_door::note_esc(").count(), 1, "an Esc is marked outside send_esc_and_settle");
@@ -11169,5 +11183,131 @@ mod builder_to_builder_pull_tests {
         let consumer = src.split("while let Some(pr) = pull_rx.blocking_recv()").nth(1).unwrap();
         let (rule, card) = (consumer.find("deliver_unclicked_pull(").unwrap(), consumer.find("pull_threshold").unwrap());
         assert!(rule < card, "before the threshold and the card");
+    }
+}
+
+/// Claude's own line in the input box is not his draft.
+#[cfg(test)]
+mod queued_line_tests {
+    use super::*;
+
+    const LINE: &str = "Press up to edit queued messages";
+
+    /// The input box as Claude draws it, with `inside` after the marker and the cursor put at `cursor` (row;col, from 1).
+    fn read_box(inside: &str, cursor: &str) -> Composer {
+        let rule = format!("\x1b[38;2;136;136;136m{}", "\u{2500}".repeat(60));
+        let mut p = vt100::Parser::new(8, 60, 0);
+        p.process(format!("\r\n{rule}\x1b[38;2;168;168;168m\u{276f} \x1b[m{inside}\x1b[K\r\n{rule}\x1b[m\x1b[{cursor}H").as_bytes());
+        let rendered: Vec<String> = p.screen().rows(0, 60).collect();
+        assert!(composer_row(&rendered).is_some(), "premise: the box is found: {rendered:?}");
+        composer_state(&rendered, &typed_only(p.screen()))
+    }
+
+    /// The bytes are the ones Claude Code drew in a real pane on 2026-12-22 at 13:26: dim, at the default colour, the cursor left at the start.
+    #[test]
+    fn claudes_line_about_queued_messages_is_not_his_draft() {
+        let c = read_box(&format!("\x1b[2m{LINE}\x1b[22m"), "3;3");
+        assert_eq!(c, Composer::Empty);
+        assert_eq!(interrupt_decision(PaneGate::Working, c, false, true), Interrupt::EscThenDeliver, "a STOP waited for a draft nobody typed");
+    }
+
+    #[test]
+    fn what_he_types_still_holds_even_in_the_same_words() {
+        for (typed, col) in [(LINE.to_string(), 3 + LINE.len()), (format!("{LINE}, he wrote"), 3), (format!("{LINE}."), 3), ("Press up".to_string(), 3), (format!("so: {LINE}"), 3)] {
+            assert_eq!(read_box(&typed, &format!("3;{col}")), Composer::HasText, "{typed:?} with the cursor at {col}");
+        }
+    }
+}
+
+/// A message that reaches the write while its pane is being started again waits for the new session.
+#[cfg(test)]
+mod restarting_write_tests {
+    use super::*;
+
+    const RING: &str = "[pane:B] a hand-back\n[sent 2026-12-22T19:00:00Z · Dec 22, 1:00 PM local]";
+
+    #[test]
+    fn it_goes_back_in_its_queue_and_the_sender_is_told_it_waits() {
+        let inbox = Inbox::new();
+        let point = WritePoint { from: 0, transcript: None, pid: Some(1) };
+        let out = write_followed(&inbox, "seat", RING, point, || {
+            assert!(inbox.in_hand("seat"), "a write under way is not seen by whoever would end the session");
+            Err(Unwritten::Restarting)
+        });
+        assert_eq!(out, Ok(Submit::Waiting));
+        assert_eq!(inbox.depth("seat"), 1, "the message is lost with the old session");
+        assert!(!inbox.in_hand("seat"), "a message that is only waiting keeps the seat from going fresh");
+    }
+
+    /// Whoever ends the session takes the writer after the hold; the write asks for the hold with that writer in hand.
+    #[test]
+    fn the_hold_is_asked_for_again_with_the_panes_writer_in_hand() {
+        let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
+        let b = src.split("\nfn write_into_pane(").nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
+        let lock = b.find("recover(writer.lock())").expect("the writer");
+        let ask = lock + b[lock..].find("respawning(pane_id)").expect("not asked with the writer in hand");
+        assert!(ask < lock + b[lock..].find("f(&mut **w)").unwrap(), "asked after the paste");
+        assert!(b.find("respawning(pane_id)").unwrap() < b.find("native_door::native_first(").unwrap(), "a native post is not held");
+    }
+}
+
+/// A ring the door refuses is no hand-off.
+#[cfg(test)]
+mod refused_ring_marker_tests {
+    use super::*;
+
+    fn marked_after(reply: &str, had: bool) -> bool {
+        let data = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_refused_ring_{}_{}", std::process::id(), Uuid::new_v4())));
+        fs::create_dir_all(&*data).unwrap();
+        retire::mark(&data, "seat", "hand-off").unwrap();
+        unmark_if_refused(&data, "seat", had, reply);
+        retire::marked_at(&data, "seat").is_some()
+    }
+
+    #[test]
+    fn a_ring_refused_at_the_door_leaves_its_sender_unmarked() {
+        let refused = pane_exit::refused_row("0c0c0c0a", &pane_exit::PaneExit { pid: Some(1), code: Some(1), at_ms: 0 }, None, "a ring");
+        assert!(!marked_after(&refused, false), "the sender goes fresh though its ring was refused");
+        assert!(marked_after(&refused, true), "a marker an earlier ring made is not this ring's to take");
+    }
+
+    #[test]
+    fn a_ring_that_is_queued_or_waiting_keeps_the_marker() {
+        for reply in ["queued for 0c0c0c0a — working; it delivers when it is ready", "STOP waiting for 0c0c0c0a — his draft", "order waiting for 0c0c0c0a — a git step"] {
+            assert!(marked_after(reply, false), "{reply}");
+        }
+    }
+
+    #[test]
+    fn both_rings_that_mark_their_sender_ask() {
+        let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
+        for (f, sid) in [("librarian_call_exec", "LIBRARIAN_SID"), ("harmonia_call_librarian_exec", "HARMONIA_SID")] {
+            let b = src.split(&format!("\nfn {f}(")).nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
+            assert!(b.contains(&format!("unmark_if_refused(&data_dir(), {sid}, had_mark, &queued);\n        return queued;")), "{f}");
+        }
+    }
+}
+
+/// A row reaches a file other writers append to in one write, and a long command never runs where typing is handled.
+#[cfg(test)]
+mod one_write_and_off_the_window_tests {
+    fn code() -> String {
+        let src = std::fs::read_to_string("src/delivery.rs").unwrap().replace("\r\n", "\n");
+        src.split("\n// ---- tests: everything below").next().unwrap().to_string()
+    }
+
+    #[test]
+    fn no_ledger_row_is_written_in_pieces() {
+        let many: Vec<String> = code().lines().filter(|l| l.contains("writeln!(")).map(|l| l.trim().to_string()).collect();
+        assert!(many.is_empty(), "writeln! on a file is several writes, so another writer's row can land inside this one: {many:#?}");
+    }
+
+    /// A plain command runs on the window's own thread, one after another with the typing command.
+    #[test]
+    fn a_command_that_delivers_or_asks_a_model_runs_off_the_windows_thread() {
+        let code = code();
+        for f in ["committee_form", "gate_decide", "dyad_spot"] {
+            assert!(code.contains(&format!("#[tauri::command(async)]\nfn {f}(")), "{f} runs where typing is handled");
+        }
     }
 }
