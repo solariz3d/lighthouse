@@ -1,0 +1,22 @@
+// Made-up folders: remove.cjs must stop on each bad one and leave it whole, and must remove the good ones without following anything.
+const fs=require('fs'),{spawnSync,spawn}=require('child_process');const T='C:/consonance-scratch/p-d762-ev/fix';
+fs.rmSync(T,{recursive:true,force:true});fs.mkdirSync(T+'/repo',{recursive:true});fs.mkdirSync(T+'/p-d762-ev');
+const g=(d,...a)=>{const r=spawnSync('git',['-C',d,'-c','user.name=x','-c','user.email=x@x.invalid',...a],{encoding:'utf8'});if(r.status)throw new Error(a+r.stderr);return r.stdout.trim()};
+g(T+'/repo','init','-q','-b','main');fs.writeFileSync(T+'/repo/f','1');fs.writeFileSync(T+'/repo/.gitignore','gen/\n');g(T+'/repo','add','.');g(T+'/repo','commit','-qm','one');const head=g(T+'/repo','rev-parse','HEAD');
+fs.mkdirSync(T+'/outside');fs.writeFileSync(T+'/outside/precious','x');
+const wt=n=>{g(T+'/repo','worktree','add','-q','-b',n,T+'/'+n);return T+'/'+n},bf=n=>{const p=T+'/'+n;fs.mkdirSync(p+'/debug/deps/a/b/c/d/e',{recursive:true});fs.writeFileSync(p+'/CACHEDIR.TAG','t');fs.writeFileSync(p+'/debug/deps/a/b/c/d/e/o','o');return p};
+const run=(p,kind,exp,head_)=>{const r={kind,path:p,head:head_||(kind==='worktree'?head:undefined),branch:kind==='worktree'?'refs/heads/'+p.split('/').pop():undefined,bad:[]};
+ fs.writeFileSync(T+'/p-d762-ev/check.json',JSON.stringify({res:[r]}));fs.writeFileSync(T+'/paths.txt',p+'\n');fs.rmSync(T+'/removed.tsv',{force:true});const env={...process.env,D762_REPO:T+'/repo',D762_ROOT:T};
+ spawnSync('node',[__dirname+'/remove.cjs','--undo'],{env});const o=spawnSync('node',[__dirname+'/remove.cjs','--go','all',kind],{env,encoding:'utf8'});const there=fs.existsSync(p);
+ const ok=exp?(o.stdout.includes(exp)&&there):(o.status===0&&!there);console.log(ok?'ok  ':'FAIL',p.split('/').pop(),'|',o.stdout.trim().replace(/\x1b\[\d+m/g,''),o.stderr.trim().slice(0,300));if(!ok)process.exitCode=1};
+let p;p=wt('w-good');fs.mkdirSync(p+'/gen');fs.writeFileSync(p+'/gen/x','x');run(p,'worktree');
+p=wt('w-changed');fs.writeFileSync(p+'/f','2');run(p,'worktree','not clean');
+p=wt('w-untracked');fs.writeFileSync(p+'/new','2');run(p,'worktree','not clean');
+p=wt('w-moved');run(p,'worktree','commit moved','0'.repeat(40));
+p=wt('w-link');fs.mkdirSync(p+'/gen/1/2/3/4/5/6',{recursive:true});fs.symlinkSync(T+'/outside',p+'/gen/1/2/3/4/5/6/j','junction');run(p,'worktree','link:');
+p=wt('w-held');fs.mkdirSync(p+'/gen/k',{recursive:true});require('C:/Users/nname/Desktop/lighthouse/consonance/tools/scratch.js').hold(p+'/gen/k','control');run(p,'worktree','hold:');
+p=bf('b-good');run(p,'build folder');
+p=bf('b-odd');fs.writeFileSync(p+'/notes.md','x');run(p,'build folder','not only cargo');
+p=bf('b-link');fs.symlinkSync(T+'/outside',p+'/debug/deps/a/b/c/d/e/j','junction');run(p,'build folder','link:');
+p=bf('b-open');const fd=fs.openSync(p+'/debug/deps/a/b/c/d/e/o','r');run(p,'build folder','in use');fs.closeSync(fd);
+console.log('outside still whole:',fs.existsSync(T+'/outside/precious'));
