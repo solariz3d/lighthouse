@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 534,
+    "BENIGN-TEST": 537,
     "BENIGN-FIXTURE": 15,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -1997,6 +1997,13 @@
       "key": "consonance/src-tauri/src/delivery.rs\u0000let private = plan(BUILDER, \"consonance/private/zz_secret.md\", Some(\"C:/r/consonance/private/zz_secret.md\"), &held()).expect_err(\"private\");\u0000#1"
     },
     {
+      "file": "consonance/src-tauri/src/fresh_start.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")",
+      "key": "consonance/src-tauri/src/fresh_start.rs\u0000PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")\u0000#1"
+    },
+    {
       "file": "consonance/src-tauri/src/graph_gates.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
@@ -2079,6 +2086,13 @@
       "verdict": "BENIGN-TEST",
       "text": "let e = blob_of(Path::new(\"C:/w\"), \"x\", &mut |_| Err(\"git could not run: x\".to_string())).unwrap_err();",
       "key": "consonance/src-tauri/src/graph_register.rs\u0000let e = blob_of(Path::new(\"C:/w\"), \"x\", &mut |_| Err(\"git could not run: x\".to_string())).unwrap_err();\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph_register.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let graph = |second: &str| serde_json::json!({ \"lap\": \"D901\", \"base\": { \"C:/r\": \"abcdef1\" }, \"edges\": [], \"nodes\": [",
+      "key": "consonance/src-tauri/src/graph_register.rs\u0000let graph = |second: &str| serde_json::json!({ \"lap\": \"D901\", \"base\": { \"C:/r\": \"abcdef1\" }, \"edges\": [], \"nodes\": [\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/graph_register.rs",
@@ -2175,6 +2189,13 @@
       "file": "consonance/src-tauri/src/graph.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "const FAN: &str = r#\"{\"lap\":\"D901\",\"base\":{\"C:/r\":\"abcdef1\"},",
+      "key": "consonance/src-tauri/src/graph.rs\u0000const FAN: &str = r#\"{\"lap\":\"D901\",\"base\":{\"C:/r\":\"abcdef1\"},\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "const G: &str = r#\"{\"lap\":\"D900\",\"base\":{\"C:/r\":\"abc\"},",
       "key": "consonance/src-tauri/src/graph.rs\u0000const G: &str = r#\"{\"lap\":\"D900\",\"base\":{\"C:/r\":\"abc\"},\u0000#1"
     },
@@ -2233,6 +2254,13 @@
       "verdict": "BENIGN-TEST",
       "text": "let given: BTreeMap<String, String> = [(\"n2\".to_string(), \"C:/s/o/wt/handback/h2.md\".to_string())].into_iter().collect();",
       "key": "consonance/src-tauri/src/graph.rs\u0000let given: BTreeMap<String, String> = [(\"n2\".to_string(), \"C:/s/o/wt/handback/h2.md\".to_string())].into_iter().collect();\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let graph = serde_json::json!({ \"lap\": \"D997\", \"base\": { \"C:/r\": \"abcdef1\" }, \"edges\": [],",
+      "key": "consonance/src-tauri/src/graph.rs\u0000let graph = serde_json::json!({ \"lap\": \"D997\", \"base\": { \"C:/r\": \"abcdef1\" }, \"edges\": [],\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/graph.rs",
@@ -2590,13 +2618,6 @@
       "verdict": "BENIGN-TEST",
       "text": "assert_eq!(read_last_record(std::path::Path::new(\"Z:\\\\does\\\\not\\\\exist.txt\")), None);",
       "key": "consonance/src-tauri/src/record.rs\u0000assert_eq!(read_last_record(std::path::Path::new(\"Z:\\\\does\\\\not\\\\exist.txt\")), None);\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/retire.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")",
-      "key": "consonance/src-tauri/src/retire.rs\u0000PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/seats.rs",
