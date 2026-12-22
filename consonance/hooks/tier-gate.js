@@ -698,12 +698,13 @@ function addArgs(text) {
 }
 /** How a `git commit` chooses: { all } for -a, { only } when it names paths and so leaves the rest of the index behind. */
 function commitArgs(text) {
-  let all = false, include = false, only = false;
+  let all = false, include = false, only = false, dry = false;
   const words = argWords(text);
   for (let i = 0; i < words.length; i++) {
     const w = words[i];
     if (w === '--') { only = only || i + 1 < words.length; break; }
     if (!w.startsWith('-')) { only = only || w !== ''; continue; }
+    if (w === '--dry-run') dry = true;   // nothing is committed, so nothing it would stage is judged
     if (w === '--all' || short(w, 'a', /[mFCctSu].*$/)) all = true;
     if (w === '--include' || short(w, 'i', /[mFCctSu].*$/)) include = true;
     if (/^--(?:message|file|author|date|template|reuse-message|reedit-message|fixup|squash|cleanup|trailer|pathspec-from-file)$/.test(w) || /^-[A-Za-z]*[mFCct]$/.test(w)) {
@@ -711,13 +712,13 @@ function commitArgs(text) {
       if (/^<<|^\$\(/.test(words[i] || '')) break;   // the message is text from elsewhere, and its words are not this command's
     }
   }
-  return { all, only: only && !include };
+  return { all: all && !dry, only: dry || (only && !include) };
 }
 /** The packets and the ledger among what git status lists as changed for these paths, still on disk, from the top of the repo. */
 const changedPackets = (dir, specs, tracked) => gitOut(dir, ['--no-optional-locks', 'status', '--porcelain', '-z', '--no-renames', tracked ? '--untracked-files=no' : '--untracked-files=all', '--', ...specs])
   .split('\0').filter((l) => l && l[1] !== ' ' && l[1] !== 'D').map((l) => l.slice(3)).filter((p) => isPacket(p) || isLedger(p));
-// a command that may write the file it names, so what is on disk now is not what it will commit
-const MAY_WRITE = />|\b(?:sed|perl|py|python3?|node|cp|mv|tee|copy-item|move-item|set-content|add-content|out-file)\b/i;
+// a command that may write, move or delete the file it names, so what is on disk now is not what it will commit
+const MAY_WRITE = />|\b(?:sed|perl|py|python3?|node|cp|mv|tee|copy-item|move-item|set-content|add-content|out-file|rm|del|erase|ri|unlink|remove-item)\b/i;
 
 /** For a command that commits: [{ name, text }] for each packet it would carry, and the lap ledger. [] when none; throws on what it cannot read (the caller fails open). */
 function packetsInCommit(command, cwd) {

@@ -13,7 +13,7 @@
 // WHEN IT IS NOT KNOWN. Nobody signed in: there is nothing to look for, and every command passes. The file missing or not readable: the address may
 // be in the command and this gate could not tell, so a command that holds ANY address is refused, and every other one runs. git@ and noreply@ name nobody.
 //
-// NOT CAUGHT, and said so: a command that makes the address when it runs (it reads git's config, a file or a variable, or decodes it from base64), and
+// NOT CAUGHT, and said so: a command that makes the address when it runs (from git's config, a file, a variable or a format, or from another code), and
 // what a script it starts sends.
 'use strict';
 

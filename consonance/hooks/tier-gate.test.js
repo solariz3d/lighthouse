@@ -607,6 +607,13 @@ test('a commit that does not carry the unstaged packet is not refused for it', (
   assert.strictEqual(run(`git -C '${other.root}' add . && git commit -q -m x`), null, 'staged in another repo');
 });
 
+test('a packet the command itself deletes or moves away before it stages is not in the commit, and a dry run commits nothing', () => {
+  const { rel, run } = addRepo();
+  for (const c of [`rm ${rel} && git add -A && git commit -q -m x`, `rm -f "${rel}"; git add . && git commit -q -m x`, `mv ${rel} ../ && git add -A && git commit -q -m x`, 'git add -A && git commit --dry-run', 'git commit -a --dry-run -m x']) assert.strictEqual(run(c), null, c);
+  assert.strictEqual(run(`Remove-Item ${rel}; git add -A; git commit -q -m x`, 'PowerShell'), null, 'Remove-Item');
+  assert.ok(denied(run('rm a.txt && git add -A && git commit -q -m x')), 'another file deleted');
+});
+
 test('a good packet the same command stages passes, a deleted one is not read, and one the command rewrites first is not judged by its old text', () => {
   const { root, at, rel, run } = addRepo();
   assert.strictEqual(run(`sed -i 's/^/x/' ${rel} && git add ${rel} && git commit -q -m x`), null, 'rewritten in the command');
