@@ -531,15 +531,19 @@ const cutPull = async (w) => {
   await w.upstream('z-last.slow', 'arrived\n');
   await git(w.l, 'fetch', '-q', 'origin');
   const marker = path.join(w.root, 'half-way'), stall = path.join(w.root, 'stall.js');
-  fs.writeFileSync(stall, "require('fs').writeFileSync(process.argv[2], ''); setTimeout(() => {}, 60000);");
+  fs.writeFileSync(stall, "const fs = require('fs'); fs.writeFileSync(process.argv[2] + '.tmp', String(process.pid)); fs.renameSync(process.argv[2] + '.tmp', process.argv[2]); setTimeout(() => {}, 60000);");
   const q = (p) => `"${p.replace(/\\/g, '/')}"`;
   await git(w.l, 'config', 'filter.stall.smudge', [process.execPath, stall, marker].map(q).join(' '));
   fs.writeFileSync(path.join(w.l, '.git', 'info', 'attributes'), '*.slow filter=stall\n');
-  const merge = execFile('git', ['-C', w.l, 'merge', '--ff-only', '--quiet', 'origin/main'], { windowsHide: true }, () => {});
+  // git itself, not the wrapper on PATH that starts it, and killed before the helper it waits for: a git whose helper dies first writes the rest.
+  const real = path.join(await git(null, '--exec-path'), '..', '..', 'bin', 'git.exe');
+  const merge = execFile(real, ['-C', w.l, 'merge', '--ff-only', '--quiet', 'origin/main'], { windowsHide: true }, () => {});
   const over = new Promise((done) => merge.on('close', done));
   for (let i = 0; i < 200 && !fs.existsSync(marker); i++) await new Promise((r) => setTimeout(r, 50));
   assert.ok(fs.existsSync(marker), 'the merge never got half-way, so this proves nothing');
-  await run('taskkill.exe', ['/PID', String(merge.pid), '/T', '/F']);
+  merge.kill();
+  await new Promise((done) => (merge.exitCode === null && merge.signalCode === null ? merge.on('exit', done) : done()));
+  process.kill(Number(fs.readFileSync(marker, 'utf8')));
   await over;
   await git(w.l, 'config', '--remove-section', 'filter.stall');
   fs.unlinkSync(path.join(w.l, '.git', 'info', 'attributes'));
