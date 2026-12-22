@@ -410,7 +410,8 @@ pub enum ChairCmd {
     VisitThirdPlace { from: Option<String>, line: String, reply: tokio::sync::oneshot::Sender<String> },
     /// L397 (B): the LIBRARIAN's update to a builder pane (`send_to_pane`): a pointer to a file, to a pane the live registered graph gave
     /// a packet it still holds. The pane is named; the executor (main.rs `librarian_send_to_pane_exec`) refuses any other.
-    SendToPane { pane: String, path: String, reply: tokio::sync::oneshot::Sender<String> },
+    /// `change`: the file replaces lines of that packet, and goes in as a newer order.
+    SendToPane { pane: String, path: String, change: bool, reply: tokio::sync::oneshot::Sender<String> },
 }
 
 #[derive(Clone)]
@@ -531,13 +532,16 @@ pub struct CallLibrarianArgs {
     text: String,
 }
 
-/// L397 (B): `send_to_pane`'s two arguments. No text: the system writes the message, which names the file and the lap.
+/// L397 (B): `send_to_pane`'s arguments. No text: the system writes the message, which names the file and the lap.
 #[derive(serde::Deserialize, schemars::JsonSchema)]
 pub struct SendToPaneArgs {
     /// the builder pane's letter (A, B, …): it must hold a packet in an open lap's registered graph, still unhanded
     pane: String,
-    /// the file you wrote (research, a correction): repo-relative from the lighthouse checkout, or absolute. One path, never prose
+    /// the file you wrote (research, a correction, a change): repo-relative from the lighthouse checkout, or absolute. One path, never prose
     path: String,
+    /// true when the file CHANGES the piece the pane holds: it needs a `REPLACES:` line (the packet lines it replaces) and a `FILES:` line (the files the changed work touches, parted by `·`). Left out: an update, and the packet stands
+    #[serde(default)]
+    change: bool,
 }
 
 /// L391 4b (O): `visit_third_place`'s one argument.
@@ -1386,10 +1390,10 @@ impl ConsonanceMcp {
         )])
     }
 
-    #[tool(description = "LIBRARIAN VERB (mount-gated by the address table: the librarian seat only): send an UPDATE straight to a builder pane, without ringing the chair: a POINTER to a file you wrote (research, a correction), never a new work order and never the finding in prose. `pane` is the builder's letter; it must hold a packet in an open lap's registered graph that it has not handed on yet. MAIN, the librarian, Harmonia, the Third Place, a human-driven pane and a pane with no live packet are refused. The system writes the message (\"[librarian:LIB update]\", naming the file and the lap, and saying the pane's packet and graph are unchanged); it queues behind the pane's turn and never cuts it. Every send and every refusal is posted to the board, so the chair sees it without a turn. A change to what a pane builds is the chair's: re-plan, not this.")]
+    #[tool(description = "LIBRARIAN VERB (mount-gated by the address table: the librarian seat only): send an UPDATE or a CHANGE straight to a builder pane, without ringing the chair: a POINTER to a file you wrote, never the finding in prose. `pane` is the builder's letter; it must hold a packet in an open lap's registered graph that it has not handed on yet. MAIN, the librarian, Harmonia, the Third Place, a human-driven pane and a pane with no live packet are refused. An UPDATE (research, a correction) leaves the packet unchanged and queues behind the pane's turn. A CHANGE (`change`: true) replaces the packet lines the file names under `REPLACES:`; it comes in as the chair's newer order does, so the pane does not finish the old version first, and Harmonia's landing ring names the file under that piece. Its `FILES:` must be inside the piece's own files: a new piece, a new split or another pane's files is refused, and is the chair's (call_chair). The system writes the message, naming the file and the lap. Every send and every refusal is posted to the board, so the chair sees it without a turn.")]
     async fn send_to_pane(
         &self,
-        Parameters(SendToPaneArgs { pane, path }): Parameters<SendToPaneArgs>,
+        Parameters(SendToPaneArgs { pane, path, change }): Parameters<SendToPaneArgs>,
     ) -> Result<CallToolResult, McpError> {
         // THE TABLE IS THE GATE: one row, (librarian, send_to_pane). Every refusal is posted, not through the one-a-minute throttle.
         let seat = self.seat();
@@ -1397,7 +1401,7 @@ impl ConsonanceMcp {
             return Ok(self.refuse_send_to_pane(&seat, &pane, &path));
         }
         let (tx, rx) = tokio::sync::oneshot::channel();
-        let out = self.send_chair(ChairCmd::SendToPane { pane, path, reply: tx }, rx).await;
+        let out = self.send_chair(ChairCmd::SendToPane { pane, path, change, reply: tx }, rx).await;
         Ok(CallToolResult::success(vec![Content::text(out)]))
     }
 
@@ -6719,7 +6723,7 @@ mod send_to_pane_tests {
         std::fs::write(room.data.join("letters.json"), serde_json::Value::Object(m).to_string()).expect("the room's letters");
     }
     fn args(pane: &str, path: &str) -> Parameters<SendToPaneArgs> {
-        Parameters(SendToPaneArgs { pane: pane.into(), path: path.into() })
+        Parameters(SendToPaneArgs { pane: pane.into(), path: path.into(), change: false })
     }
     fn text_of(r: CallToolResult) -> String {
         r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect()
@@ -6753,7 +6757,7 @@ mod send_to_pane_tests {
             // bounded: a gate that refuses sends nothing, and an unbounded wait would hang the run holding the board room
             let actuator = async {
                 match tokio::time::timeout(std::time::Duration::from_secs(5), rx.recv()).await.ok().flatten() {
-                    Some(ChairCmd::SendToPane { pane, path, reply }) => {
+                    Some(ChairCmd::SendToPane { pane, path, reply, .. }) => {
                         let _ = reply.send("delivered (actuator stand-in)".to_string());
                         Some((pane, path))
                     }

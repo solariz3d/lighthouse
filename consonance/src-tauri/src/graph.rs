@@ -362,7 +362,7 @@ pub fn end_label(lap: &str) -> String {
 /// repository, forward slashes, so a reader finds the name after `handback/`), the gates that read each (D735, gap 8), the graph's
 /// base, and a NEXT line. A pass with no red: `pass_message` with no records.
 pub fn end_message(lap: &str, g: &Graph, root: Option<&Path>, given: &BTreeMap<String, String>) -> String {
-    pass_message(lap, g, root, given, &BTreeMap::new())
+    pass_message(lap, g, root, given, &BTreeMap::new(), &BTreeMap::new())
 }
 
 /// D735 (O), gap 8: the gates that read a node's hand-back at its hand_on, from the graph: each out-edge's (`n1→n2: digest, scope`),
@@ -377,8 +377,9 @@ fn gates_named(g: &Graph, id: &str) -> String {
 
 /// D735 (O): the pass's one ring to Harmonia. All green, it is `end_message` (gap 8: each node's line names the gates that read it).
 /// With a red: which nodes are red and which are downstream of one, each named NOT TO LAND (their record only: the hand-back and the
-/// gate output, branch kept), the red's gate output under its line, and every hand-back in the graph's order.
-pub fn pass_message(lap: &str, g: &Graph, root: Option<&Path>, given: &BTreeMap<String, String>, reds: &BTreeMap<String, RedRecord>) -> String {
+/// gate output, branch kept), the red's gate output under its line, and every hand-back in the graph's order. A node changed mid-lap
+/// (`changes`) names the change file under its line, so the landing checks the work against the change and not the packet it replaced.
+pub fn pass_message(lap: &str, g: &Graph, root: Option<&Path>, given: &BTreeMap<String, String>, reds: &BTreeMap<String, RedRecord>, changed: &BTreeMap<String, Vec<String>>) -> String {
     let red: Vec<String> = g.nodes.iter().filter(|n| reds.contains_key(&n.id)).map(|n| n.id.clone()).collect();
     let below = downstream(g, &red);
     let mut given = given.clone();
@@ -414,6 +415,12 @@ pub fn pass_message(lap: &str, g: &Graph, root: Option<&Path>, given: &BTreeMap<
             None => format!("gates passed ({})", gates_named(g, &n.id)),
         };
         s.push_str(&format!("\n  {} (pane {}): {} — {state}", n.id, n.pane.trim().to_ascii_uppercase(), where_back(n, &given, root)));
+        for path in changed.get(&n.id).into_iter().flatten() {
+            s.push_str(&format!(
+                "\n      CHANGED mid-lap by the librarian: {path}. It replaces the packet lines it names. A hand-back that does not name \
+                 this file was built to the old packet: do not land its code, and ring the librarian."
+            ));
+        }
     }
     for (repo, sha) in &g.base {
         s.push_str(&format!("\nBASE: {repo} {sha}"));
@@ -786,7 +793,7 @@ pub(crate) fn pass_once(
         let now = std::fs::read_to_string(ledger).unwrap_or_default();
         let records = red_records(&now, lap, digest);
         reds = red_nodes(&now, lap, g, digest);
-        text = pass_message(lap, g, root, &handed_back_now(ledger, lap, p), &records);
+        text = pass_message(lap, g, root, &handed_back_now(ledger, lap, p), &records, &changes(&now, lap));
         let reply = harmonia(&text);
         match end_outcome(&reply) {
             // D736 (O): MAIN is rung here, under the lock, so its ring is settled with the marker (B's hole: a late hand_on rang
@@ -938,6 +945,80 @@ pub fn held_by(live: &[(Registration, Graph)], ledger: &str, letter: &str) -> Ve
                 && !reds.contains_key(&n.id)
             {
                 out.push(Held { lap: reg.lap.clone(), node: n.id.clone() });
+            }
+        }
+    }
+    out
+}
+
+// ── A CHANGE TO A PIECE A PANE HOLDS (`send_to_pane` with `change`) ────────────────────────────────────────────────────────────────
+// The librarian writes a file that says which packet lines it replaces and which files the new work touches. It goes straight to the
+// pane when those files are inside that piece's own write set. A new piece, or a file outside the set, is a new split: the chair's.
+
+/// The files a change names, from its `FILES:` line, or why the file is not a change. Both lines are needed: `REPLACES:` (the packet
+/// lines that no longer hold; the rest stands) and `FILES:` (paths, parted by `·` or a comma). A list mark or bold is allowed.
+pub fn change_files(text: &str) -> Result<Vec<String>, String> {
+    let value = |key: &str| -> Option<String> {
+        text.lines().find_map(|l| {
+            let rest = l.trim_start_matches(|c: char| c.is_whitespace() || c == '-' || c == '*').strip_prefix(key)?;
+            let v = rest.trim_matches(|c: char| c.is_whitespace() || c == '*').to_string();
+            (!v.is_empty()).then_some(v)
+        })
+    };
+    if value("REPLACES:").is_none() {
+        return Err("the change file has no `REPLACES:` line (the packet lines it replaces; the rest of the packet stands)".to_string());
+    }
+    let files: Vec<String> = value("FILES:")
+        .unwrap_or_default()
+        .split(|c| c == '·' || c == ',')
+        .map(|p| p.trim().trim_matches('`').trim().replace('\\', "/"))
+        .filter(|p| !p.is_empty())
+        .collect();
+    if files.is_empty() {
+        return Err("the change file has no `FILES:` line (the files the changed work touches, parted by `·`)".to_string());
+    }
+    Ok(files)
+}
+
+/// The one held piece whose write set (`graph_gates::write_set`, the list the scope gate reads) holds every file of the change. None:
+/// refused, naming the files outside, because work outside a piece is a new split. More than one: refused, never guessed.
+pub fn change_target(live: &[(Registration, Graph)], held: &[Held], files: &[String]) -> Result<Held, String> {
+    let mut fits = Vec::new();
+    let mut outside: Vec<String> = Vec::new();
+    for h in held {
+        let Some(n) = live.iter().filter(|(r, _)| r.lap == h.lap).find_map(|(_, g)| g.nodes.iter().find(|n| n.id == h.node)) else { continue };
+        let set = crate::graph_gates::write_set(&n.handback, n.pane.trim(), &n.allow);
+        let out: Vec<String> = files.iter().filter(|f| !set.iter().any(|g| crate::graph_gates::glob_match(g, f))).cloned().collect();
+        if out.is_empty() {
+            fits.push(h.clone());
+        } else {
+            outside.push(format!("lap {} ({}): {}", h.lap, h.node, out.join(", ")));
+        }
+    }
+    match fits.len() {
+        1 => Ok(fits.remove(0)),
+        0 => Err(format!("the change touches files outside the piece this pane holds ({}); that is a new split, so ring the chair", outside.join("; "))),
+        _ => Err("the change fits more than one piece this pane holds; ring the chair".to_string()),
+    }
+}
+
+/// The ledger row of a change sent. Its stage is its own, never `chain`, so it moves no baton.
+pub fn change_row(to: &Held, pane: &str, path: &str, at: u64) -> serde_json::Value {
+    serde_json::json!({ "lap": to.lap, "stage": "pane-change", "node": to.node, "pane": pane, "path": path, "at": at, "by": "librarian" })
+}
+
+/// Every change sent into a lap, by node, oldest first, each file once.
+pub fn changes(ledger: &str, lap: &str) -> BTreeMap<String, Vec<String>> {
+    let mut out: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    for r in ledger.lines().filter_map(|l| serde_json::from_str::<serde_json::Value>(l).ok()) {
+        let s = |k: &str| r.get(k).and_then(|v| v.as_str());
+        if s("stage") != Some("pane-change") || s("lap") != Some(lap) {
+            continue;
+        }
+        if let (Some(node), Some(path)) = (s("node"), s("path")) {
+            let v = out.entry(node.to_string()).or_default();
+            if !v.iter().any(|p| p == path) {
+                v.push(path.to_string());
             }
         }
     }
@@ -3764,6 +3845,81 @@ mod held_by_tests {
     #[test]
     fn a_root_whose_packet_went_out_is_held_by_its_pane() {
         assert_eq!(held_by(&live(), &rows(&roots_out()), "E"), vec![Held { lap: "L900".into(), node: "n1".into() }]);
+    }
+
+    // ── a change to a held piece ──
+
+    fn two_pieces() -> Vec<(Registration, Graph)> {
+        let mut v = live();
+        v[0].1.nodes[0].allow = vec!["consonance/ui/**".to_string()];
+        v[0].1.nodes[4].allow = vec!["consonance/launch.ps1".to_string()];
+        v
+    }
+    fn holds(node: &str) -> Held {
+        Held { lap: "L900".into(), node: node.into() }
+    }
+
+    #[test]
+    fn a_change_file_names_its_files_with_list_marks_bold_and_backslashes_read() {
+        let text = "# a change\n- **REPLACES:** lines 4 to 9\n- **FILES:** `consonance/ui/term.js` · consonance\\ui\\app.js, consonance/ui/x.css\n";
+        assert_eq!(change_files(text).unwrap(), vec!["consonance/ui/term.js", "consonance/ui/app.js", "consonance/ui/x.css"]);
+    }
+
+    #[test]
+    fn a_file_with_no_replaces_line_or_no_files_line_is_not_a_change() {
+        for (text, missing) in [
+            ("FILES: a.js", "REPLACES:"),
+            ("REPLACES:\nFILES: a.js", "REPLACES:"),
+            ("REPLACES: line 4", "FILES:"),
+            ("REPLACES: line 4\nFILES: · ,", "FILES:"),
+            ("", "REPLACES:"),
+        ] {
+            let err = change_files(text).expect_err(text);
+            assert!(err.contains(&format!("no `{missing}` line")), "{text:?}: {err}");
+        }
+    }
+
+    #[test]
+    fn a_change_goes_to_the_held_piece_that_owns_every_file() {
+        let files = ["consonance/ui/term.js".to_string()];
+        assert_eq!(change_target(&two_pieces(), &[holds("n1"), holds("n5")], &files), Ok(holds("n1")));
+    }
+
+    #[test]
+    fn a_file_another_pane_holds_is_refused_and_named() {
+        let files = ["consonance/ui/term.js".to_string(), "consonance/launch.ps1".to_string()];
+        let err = change_target(&two_pieces(), &[holds("n1")], &files).expect_err("went to a pane that does not own the file");
+        assert!(err.contains("(n1): consonance/launch.ps1)") && err.contains("ring the chair"), "{err}");
+    }
+
+    #[test]
+    fn a_change_that_fits_two_held_pieces_is_never_guessed() {
+        let mut v = two_pieces();
+        v[0].1.nodes[4].allow = vec!["consonance/ui/**".to_string()];
+        let err = change_target(&v, &[holds("n1"), holds("n5")], &["consonance/ui/term.js".to_string()]).expect_err("guessed");
+        assert!(err.contains("more than one piece"), "{err}");
+    }
+
+    #[test]
+    fn harmonias_ring_names_a_change_under_its_own_piece_only() {
+        let ledger = rows(&[
+            change_row(&holds("n1"), "E", "loop/change.md", 5),
+            change_row(&holds("n1"), "E", "loop/change.md", 6),
+            change_row(&Held { lap: "L901".into(), node: "n5".into() }, "P", "loop/other.md", 7),
+        ]);
+        let g = parse_graph(FAN).unwrap();
+        let m = pass_message("L900", &g, None, &BTreeMap::new(), &BTreeMap::new(), &changes(&ledger, "L900"));
+        assert_eq!(m.matches("CHANGED mid-lap").count(), 1, "{m}");
+        assert!(m.find("  n1 (pane E)").unwrap() < m.find("loop/change.md").unwrap() && m.find("loop/change.md").unwrap() < m.find("  n2 (pane O)").unwrap(), "{m}");
+        assert!(!m.contains("other.md"), "another lap's change: {m}");
+    }
+
+    #[test]
+    fn a_change_moves_no_baton_and_leaves_the_piece_held() {
+        let mut r = roots_out();
+        r.push(change_row(&holds("n1"), "E", "loop/change.md", 5));
+        assert_ne!(r[2]["stage"], "chain");
+        assert_eq!(nodes(&held_by(&live(), &rows(&r), "E")), vec!["n1"]);
     }
 
     #[test]

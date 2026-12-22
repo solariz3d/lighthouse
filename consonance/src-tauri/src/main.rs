@@ -16421,9 +16421,11 @@ fn with_interrupt_note(msg: String) -> String {
  * running on screen (`running_git_step`): no Esc until the step ends, so a merge, a commit or a push is never cut half-done. */
 const ORDER_TAG: &str = "[chair:MAIN] ";
 
-/// True for a chair order by the rule above; false for a STOP or HOLD, a ring, a visit, a notice. PURE.
+/// True for a chair order by the rule above, and for the librarian's change to a piece the pane holds (`PANE_CHANGE_HEAD`, written only
+/// by `librarian_send_to_pane_exec`), which takes the same path with the same guards; false for a STOP or HOLD, a ring, the
+/// librarian's update, a visit, a notice. PURE.
 fn supersedes(msg: &str) -> bool {
-    msg.starts_with(ORDER_TAG) && interrupt_marker(msg).is_none()
+    (msg.starts_with(ORDER_TAG) || msg.starts_with(PANE_CHANGE_HEAD)) && interrupt_marker(msg).is_none()
 }
 
 /// The git steps an Esc must not cut: each can leave a half-done state behind (a merge head, an index lock, a push the remote saw
@@ -20969,6 +20971,24 @@ const PANE_SEND_PATH_MAX: usize = 400;
 /// sends Esc) and not `[chair:MAIN] ` (an order, `supersedes`): an update queues behind the pane's turn and never cuts it.
 const PANE_SEND_HEAD: &str = "[librarian:LIB update] ";
 
+/// The head the system writes on a CHANGE to a piece the pane holds. `supersedes` knows it, so it comes in as the chair's newer order
+/// does (at the next tool step, or Esc where that is allowed; never into his draft, a dialog or a git step), not behind the turn.
+const PANE_CHANGE_HEAD: &str = "[librarian:LIB change] ";
+
+/// WHAT A CHANGE WILL SAY, decided with no app, after `pane_send_plan` let the send through. Ok: (the message, the board preview, the
+/// piece it changes). Err: the refusal: not a change file (`graph::change_files`), or work outside the piece (`graph::change_target`).
+fn pane_change_plan(letter: &str, file: &str, text: &str, live: &[(graph::Registration, graph::Graph)], held: &[graph::Held]) -> Result<(String, String, graph::Held), String> {
+    let to = graph::change_target(live, held, &graph::change_files(text)?)?;
+    let message = format!(
+        "{PANE_CHANGE_HEAD}For lap {} ({}), pane {letter}: read {file} now. It changes the piece you hold: it replaces the packet lines it \
+         names under REPLACES, and the rest of your packet stands. Build to it from here, and name this file in your hand-back: Harmonia \
+         has it too, and checks your work against it.",
+        to.lap, to.node
+    );
+    let preview = format!("CHANGE lap {} ({}): {file}", to.lap, to.node);
+    Ok((message, preview, to))
+}
+
 /// L397 (B): WHAT `send_to_pane` WILL DO, decided with no app (`pane_verb_row_tests`). Ok: (the message the pane receives, the board
 /// preview). Err: the refusal, which the executor posts and returns. Checked in order:
 ///   1. the table's row for (librarian, send_to_pane) is `GRAPH_PANE` (the gate's own row, read again here: a table without it refuses);
@@ -21022,7 +21042,9 @@ fn pane_send_plan(row: Option<&str>, letter: &str, target: Option<(&str, &str)>,
 /// `pane_send_plan`'s; here are the doors a packet takes, less the cut before dispatch (an update never cuts a working session): a pending
 /// cut holds it, a busy pane queues it, else the write and its receipt. Every send and every refusal is posted to the board, so the
 /// chair sees it without a turn.
-fn librarian_send_to_pane_exec(app: &AppHandle, pane: &str, path: &str) -> String {
+/// With `change`, the file replaces lines of the packet the pane holds (`pane_change_plan`). It is written to the ledger BEFORE it is
+/// sent, so Harmonia's ring can never miss a change a pane was given; a row that cannot be written sends nothing.
+fn librarian_send_to_pane_exec(app: &AppHandle, pane: &str, path: &str, change: bool) -> String {
     let refuse = |why: String| -> String {
         chair_audit(app, format!("send_to_pane REFUSED — {why}"));
         format!("refused: {why} (the attempt was posted to the board)")
@@ -21050,7 +21072,24 @@ fn librarian_send_to_pane_exec(app: &AppHandle, pane: &str, path: &str) -> Strin
     if !panes.0.lock().unwrap().contains_key(&tid) {
         return refuse(format!("pane {letter} is not awake"));
     }
-    let stamped = with_send_stamp(&msg, chrono::Utc::now());
+    let (msg, preview) = if change {
+        let file = resolved.as_deref().expect("pane_send_plan refuses a path that is not a file");
+        let text = match fs::read_to_string(file) {
+            Ok(t) => t,
+            Err(e) => return refuse(format!("{file} could not be read ({e})")),
+        };
+        let (msg, preview, to) = match pane_change_plan(&letter, file, &text, &live, &held) {
+            Ok(p) => p,
+            Err(why) => return refuse(why),
+        };
+        if let Err(e) = graph::append_row(&data_dir().join("lap.jsonl"), &graph::change_row(&to, &letter, file, chrono::Utc::now().timestamp_millis() as u64)) {
+            return refuse(format!("the change could not be written to the lap's ledger ({e}), so Harmonia would not see it; nothing was delivered"));
+        }
+        (msg, preview)
+    } else {
+        (msg, preview)
+    };
+    let stamped = with_send_stamp(&with_order_note(msg.clone()), chrono::Utc::now()); // the note is a change's only; an update comes back as it was
     if let Some(held) = hold_for_pending_cut(app, &tid, &stamped, &preview) {
         chair_audit(app, format!("send_to_pane LIB -> {letter} HELD for a pending cut ({held}): \"{preview}\""));
         return format!("held for pane {letter}'s pending cut ({held}); it is delivered after (posted to the board)");
@@ -22515,13 +22554,13 @@ fn main() {
                             }
                             let _ = reply.send(visit_third_place_exec(&chair_handle, from.as_deref(), &line));
                         }
-                        mcp::ChairCmd::SendToPane { pane, path, reply } => {
+                        mcp::ChairCmd::SendToPane { pane, path, change, reply } => {
                             // L397 (B): the librarian's update to a pane. Same expiry rule: never fire late, drop LOUD.
                             if reply.is_closed() {
                                 chair_audit(&chair_handle, format!("send_to_pane {pane}: EXPIRED unexecuted (caller timed out before the actuator ran)"));
                                 continue;
                             }
-                            let _ = reply.send(librarian_send_to_pane_exec(&chair_handle, &pane, &path));
+                            let _ = reply.send(librarian_send_to_pane_exec(&chair_handle, &pane, &path, change));
                         }
                         mcp::ChairCmd::RootDeliver { lap, reply } => {
                             // L383 (O): root delivery after a registration. Same expiry rule; the deliveries run on their own thread.
@@ -26574,7 +26613,48 @@ mod pane_verb_row_tests {
         let exec = body("fn librarian_send_to_pane_exec(");
         assert!(exec.contains("graph::live_graphs()") && exec.contains("graph::held_by(&live, &ledger, &letter)"), "{exec}");
         let src = fs::read_to_string("src/main.rs").unwrap().replace("\r\n", "\n");
-        assert!(src.contains("mcp::ChairCmd::SendToPane { pane, path, reply } => {") && src.contains("librarian_send_to_pane_exec(&chair_handle, &pane, &path)"), "the actuator dispatches it");
+        assert!(src.contains("mcp::ChairCmd::SendToPane { pane, path, change, reply } => {") && src.contains("librarian_send_to_pane_exec(&chair_handle, &pane, &path, change)"), "the actuator dispatches it");
+    }
+
+    // ── A CHANGE (`change: true`) ──────────────────────────────────────────────────────────────────────────────────────────────
+
+    fn live() -> Vec<(graph::Registration, graph::Graph)> {
+        let g = graph::parse_graph(r#"{"lap":"L900","nodes":[{"id":"n2","pane":"B","packet":"p.md","handback":"exo_memory/handback/p-l900-n2-B.md","allow":["consonance/ui/**"]}],"edges":[],"land_gates":["digest"]}"#).expect("the graph");
+        vec![(graph::Registration { lap: "L900".into(), path: "g.json".into(), digest: "d".into() }, g)]
+    }
+    const CHANGE: &str = "# change\nREPLACES: lines 4 to 9\nFILES: consonance/ui/term.js\n";
+
+    #[test]
+    fn a_change_names_the_piece_and_the_file_and_leaves_the_rest_of_the_packet_standing() {
+        let (msg, preview, to) = pane_change_plan("B", FILE, CHANGE, &live(), &held()).expect("refused");
+        assert!(msg.starts_with(PANE_CHANGE_HEAD) && msg.contains(FILE) && msg.contains("lap L900 (n2)"), "{msg}");
+        assert!(msg.contains("the rest of your packet stands") && msg.contains("name this file in your hand-back"), "{msg}");
+        assert_eq!((preview, to.node.as_str()), (format!("CHANGE lap L900 (n2): {FILE}"), "n2"));
+    }
+
+    #[test]
+    fn a_change_comes_in_as_a_newer_order_and_is_no_stop() {
+        let (msg, _, _) = pane_change_plan("B", FILE, CHANGE, &live(), &held()).unwrap();
+        assert!(supersedes(&msg), "the pane would finish the old version first");
+        assert_eq!(interrupt_marker(&msg), None);
+        assert!(with_order_note(msg).contains("stopped at:"));
+    }
+
+    #[test]
+    fn a_change_outside_the_piece_is_refused_and_sent_to_the_chair() {
+        let text = "REPLACES: line 4\nFILES: consonance/ui/term.js · consonance/launch.ps1";
+        let err = pane_change_plan("B", FILE, text, &live(), &held()).expect_err("a new split went to a pane");
+        assert!(err.contains("consonance/launch.ps1") && !err.contains("term.js") && err.contains("ring the chair"), "{err}");
+    }
+
+    #[test]
+    fn a_change_is_on_the_ledger_before_it_is_sent() {
+        let exec = body("fn librarian_send_to_pane_exec(");
+        let row = exec.find("graph::append_row(").expect("the change is not written to the ledger");
+        for send in ["hold_for_pending_cut(", "gate_or_queue(", "inject_to_pane("] {
+            assert!(row < exec.find(send).unwrap(), "{send} before the row");
+        }
+        assert!(exec.contains("so Harmonia would not see it; nothing was delivered"), "an unwritten row must send nothing");
     }
 }
 
