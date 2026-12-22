@@ -26,7 +26,7 @@ At 02:14 the order was: fixes, then the split. Better: **a few small fixes, the 
 **The direct line: done before the restart** (his 02:48; built by the librarian, main 4887caa34, live once the app is rebuilt). `send_to_pane` with `change: true`: main.rs `pane_change_plan`, graph.rs `change_target`. First real use is its live test. Falsifier: over the next five laps, a change sent this way is built against the old packet, or a landing checks the old target.
 Hard part of piece 1: 29 places in main.rs read main.rs as text, and so do JS tests (send-gate, graph-write-gate, gen-consumer, jev-module, lap-row and maybe more). Give them one helper that reads all the app's files, first, or the move breaks tests while the app still works.
 
-**Also open from L398:** E's packet gate (`e-l398-refusals`) was left out for one line: its refusal names the section "The packet gate", and the heading in GATES.md is longer. Make the two the same, keep both new sections where GATES.md conflicts, then land it with lap 1.
+**Also open from L398:** E's packet gate (`e-l398-refusals`) was left out for one line. The librarian fixed it and brought the branch up to main (ad629e6fb; 152 of 152 green in the three test files that read it), so it merges clean. **The chair rules first:** E's open question 1, "check it" with a "no" would pass silently for geometry, stored data, deletes and concurrency, which today's gate refuses. Then it lands in piece 6.
 
 ## Lap 2: nothing gets lost (on the new files, side by side)
 | Piece | Files | Done when |
