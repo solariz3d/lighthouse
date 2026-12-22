@@ -7,7 +7,7 @@
     "lights": { "what": "noon, low, dusk, night, with commas, or all", "default": "noon" },
     "against": { "what": "the folder of an earlier pass; every picture that is in both is laid side by side" },
     "cars": { "what": "how many grey stand-in cars stand on the ring", "default": "14" },
-    "scale": { "what": "pixels for each of 1600 x 900; 1.2 gives 1920 x 1080", "default": "1.2" }
+    "scale": { "what": "how finely the page is drawn; the pictures are 1600 x 900 whatever it is", "default": "1.2" }
   },
   "out": "In the folder you give with out: <light>_<place>.jpg, a contact sheet for each group (sheet_<group>), side by side sheets (beside_<group>), and stills.json. A second run into the same folder adds to the pass. Exit 1 if the page complained; each fault names the picture it came with.",
   "reset": "Nothing is left in the station; the browser and the server end with the run. The checkout is never written.",
