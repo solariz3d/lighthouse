@@ -4,7 +4,7 @@
 1. Pull main, then `node consonance/tools/handoff-check.js --fast`. Main holds everything of tonight.
 2. Do "D must apply", in order. Tick each with its sha before any new work.
 3. Open `loop/collate_l401_2026-12-22-L.md`: what landed, and what is held for lap 2.
-- **No lap is open. All work is held** (his 07:08, below). The next is lap 2 of `loop/plan_after_restart_2026-12-22-L.md`; it is not planned. Its pieces come from the collation's "Held for lap 2" and that plan's lap 2 rows. Plan it from the landed files, at his word.
+- **No lap is open. All work is held** (his 07:08, below). The next is lap 2 of `loop/plan_after_restart_2026-12-22-L.md`; it is not planned. Its pieces come from the collation's "Held for lap 2" and that plan's lap 2 rows. Plan it from the landed files, at his word. One thing to change in it: the lander checks the pieces before merging them all; merging first cost a rebuilt branch on L398 and on L401.
 - His 07:08: "damn that was a good 7 hours of work, happy we landed it all before 8am when i have to go home, third place is busy working so after they are done we can restart, but since we are nearing the end of the night on L, we will hold all work here. But make sure right now you do all the proper handoffs and commit and push all to D"
 
 ## What L did tonight
@@ -14,8 +14,8 @@
 - **Open by default** (his 06:42): our work and notes stay public, gaps in our own guards included. Held back: a real way into his machines until fixed, passwords, his email, other people's work.
 - **L's app is not on tonight's last build.** His restart, after the Third Place is done. If it did not happen before he left, L's first launch next time builds it.
 
-## The other repo: carry-the-flame (PRIVATE)
-The Third Place's film work of tonight: episode one's intro. `solariz3d/carry-the-flame` main 39ae421 is pushed. Pull it on D. It was still working at 07:21 and pushes its own handoff (his word, 07:21): read that one for the rest, here and under `exo_memory/third_place/`.
+## The Third Place, and the other repo: carry-the-flame (PRIVATE)
+Closed and pushed 07:33. Its night: `third_place/2026-12-22.laptop.md` (b7dc458d9). The film: pull `solariz3d/carry-the-flame` main (f7a4817) and read `handoffs/HANDOFF_2026-12-22-L.md` there. Both are for the Third Place on D. Rendered pictures and videos stay on L.
 
 ## The private carry
 Private release `l-to-d-private-2026-12-22` on solariz3d/t180-ai-driver (PRIVATE), as on 12-14. Check the zip against its `.sha256`, unzip, check `SHA256SUMS`, then:
