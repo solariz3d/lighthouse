@@ -122,6 +122,7 @@ Rust builds share two heavy slots, so only piece 2 builds Rust.
 3. "Did not reply" on a slow send that did go (N3); a board line when the reader falls back (N1); effort as a parameter of `ask`.
 4. heavy-run: work that outlives a stopped holder can share a slot (OWED, held).
 5. A landed hook installs itself on the other machine at launch, so his start-up hook dialog stops coming back (his 12-21 09:5x: "i am sick of these hook errors popping up on startup"). launch.ps1:186 only reports today. Must keep: never overwrite a local edit.
+7. A chair ring to the librarian waits for the end of the turn instead of sending Esc (main.rs, NEWER ORDER). Why: 12-22 01:44 a status ring cut off this seat mid-answer to him. A new order to a builder keeps cutting in. Must do, as a test: a ring to the librarian mid-turn is queued and arrives when the turn ends.
 6. Words: src-tauri/src/MAP.md:111 files machine_identity under Launch. The installed SEED.md matches no commit: diff before any install.
 Then one restart on L, hub closed.
 
