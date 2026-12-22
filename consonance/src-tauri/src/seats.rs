@@ -249,6 +249,7 @@ fn seat_launch_from(raw: Option<&str>, pane_id: &str, letter: Option<&str>, buil
 }
 
 /// The arguments a launch adds, in the order spawn_claude_pane adds them.
+#[cfg(test)]
 fn seat_launch_args(l: &SeatLaunch) -> Vec<String> {
     let mut a = Vec::new();
     if let Some(m) = &l.model {
@@ -1101,12 +1102,6 @@ fn no_prompt_for(skip_perms: bool, managed: bool, builder_name: bool, raw_config
 /// L374 (3): not under load. On 2026-12-14 a refusal took up to 1285 ms (`SLOWEST_RESUME_REFUSAL_MS`) and passed the 1000 ms
 /// window, so a dead pane was taken in as running. 3000 ms is over twice that; the cost is 2 s more per resumed pane.
 const RESUME_CONFIRM: Duration = Duration::from_millis(3000);
-
-/// L374 (3): the slowest `--resume` refusal measured on D (ms, an upper bound). At 23:20:28Z on 2026-12-14 the librarian's resume
-/// read "confirm held after=1002ms window=1000ms" (persist.log, second 1797290429) and its exit was recorded at 1797290429283 ms
-/// (board.jsonl, "pane EXITED -> 0c0c0c0b"), so it exited between 1002 and 1285 ms after the spawn: past the window. The retry's
-/// refusal took 902 ms (persist.log, "RESUME_REFUSED ... after=902ms").
-const SLOWEST_RESUME_REFUSAL_MS: u128 = 1285;
 
 /// **The refusal row, as a value rather than a format string buried in a match arm.**
 ///
@@ -5017,6 +5012,11 @@ mod l374_seat_close_tests {
     /// (3) The window covers the slowest refusal measured, with the margin the window was first written with ("several times").
     #[test]
     fn the_resume_window_covers_the_slowest_refusal_seen_twice_over() {
+        // L374 (3): the slowest `--resume` refusal measured on D (ms, an upper bound). At 23:20:28Z on 2026-12-14 the librarian's resume
+        // read "confirm held after=1002ms window=1000ms" (persist.log, second 1797290429) and its exit was recorded at 1797290429283 ms
+        // (board.jsonl, "pane EXITED -> 0c0c0c0b"), so it exited between 1002 and 1285 ms after the spawn: past the window. The retry's
+        // refusal took 902 ms (persist.log, "RESUME_REFUSED ... after=902ms").
+        const SLOWEST_RESUME_REFUSAL_MS: u128 = 1285;
         assert!(
             RESUME_CONFIRM.as_millis() >= 2 * SLOWEST_RESUME_REFUSAL_MS,
             "a {} ms window passed a resume the vendor refused up to {} ms in (23:20:28Z): a dead pane read as running",

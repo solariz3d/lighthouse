@@ -657,6 +657,7 @@ impl PaneGate {
         }
     }
     /// True when the pane's own signal is carrying the decision. False means the screen is.
+    #[cfg(test)]
     fn is_stamped(&self) -> bool {
         matches!(self, PaneGate::Ready | PaneGate::Working)
     }
@@ -2016,6 +2017,7 @@ impl Inbox {
 
     /// Take the head IF the decision says it may go. Returns the message and whether it was forced.
     /// Leaves the queue untouched on HOLD — bar 4: a queued message must never be lost.
+    #[cfg(test)]
     fn take_ready(
         &self,
         pane: &str,
@@ -2651,6 +2653,7 @@ fn graph_delivery_row(to_main: bool, lap: &str, from: &str, to: &str, letter: &s
 /// *the keeper had something in the composer for four minutes* rather than *the ready signal is
 /// broken*. Deleting a true fact to stop it from being misread is how the row lost its meaning in
 /// the first place.
+#[cfg(test)]
 fn delivery_note(gate: PaneGate, forced: Option<Forced>) -> String {
     delivery_note_with(gate, forced, None)
 }

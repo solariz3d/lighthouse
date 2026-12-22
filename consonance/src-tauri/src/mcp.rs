@@ -1843,7 +1843,7 @@ impl ConsonanceMcp {
     }
 }
 
-#[tool_handler]
+#[tool_handler(router = self.tool_router)] // the list this connection was given; left out, it answers with every verb
 impl ServerHandler for ConsonanceMcp {
     fn get_info(&self) -> ServerInfo {
         // ServerInfo is #[non_exhaustive] — build from Default, then set fields.
@@ -6950,6 +6950,17 @@ mod third_place_mount_tests {
     #[test]
     fn the_third_place_mount_carries_only_the_return_leg() {
         assert_eq!(tools(&server(Some(THIRD_PLACE_MOUNT))), vec!["call_librarian".to_string()]);
+    }
+
+    /// What the server answers with, asked the way a client's list and call are answered. The row above reads the list the connection was
+    /// given; this one reads the list its handler uses.
+    #[test]
+    fn a_connection_answers_with_the_verbs_it_was_given_and_no_others() {
+        let has = |s: &ConsonanceMcp, n: &str| ServerHandler::get_tool(s, n).is_some();
+        let (third, pane) = (server(Some(THIRD_PLACE_MOUNT)), server(Some("C")));
+        assert!(has(&third, "call_librarian") && has(&pane, "read_board"), "control: both answer with their own");
+        let extra: Vec<String> = tools(&pane).into_iter().filter(|n| n != "call_librarian" && has(&third, n)).collect();
+        assert!(extra.is_empty(), "the one-verb connection answers with: {extra:?}");
     }
 
     /// Control: a pane's lettered mount still carries every verb, call_librarian among them.

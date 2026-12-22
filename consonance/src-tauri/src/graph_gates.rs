@@ -184,7 +184,6 @@ pub const NOT_RUN: &str = "[not run] ";
 
 /// The tests gate is not green, and no test was run: nothing is known about the work. For graph.rs `finish`, which decides what a
 /// node whose only reds are these is told.
-#[allow(dead_code)]
 pub fn is_not_run(ok: bool, out: &str) -> bool {
     !ok && out.starts_with(NOT_RUN)
 }

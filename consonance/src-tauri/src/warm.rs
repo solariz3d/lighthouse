@@ -641,6 +641,7 @@ const VISIT_MAX_CHARS: usize = 400;
 
 /// The visit a seat receives in place of "ok". One line, no NEXT:, said to be not work; it carries the Third Place's last answer to THIS
 /// seat when there is one, and nothing of anyone else's.
+#[cfg(test)]
 fn visit_text(answer: Option<&str>) -> String {
     visit_text_noting(answer, None)
 }
@@ -958,6 +959,7 @@ const VISIT_STAMP_SLACK_MS: u64 = 10_000;
 /// The reply is the last assistant text after the first visit-framed prompt stamped at or after `since_ms − VISIT_STAMP_SLACK_MS`, up to
 /// the next prompt (a user row whose content is text; a tool_result is not a prompt). A subagent's (sidechain) lines are not the seat's.
 /// None while the turn has given no text, and None when no visit-framed row is there: an unframed prompt is never an anchor.
+#[cfg(test)]
 fn turn_reply_after(jsonl: &str, since_ms: u64) -> Option<String> {
     visit_reply_from(jsonl, since_ms, None)
 }

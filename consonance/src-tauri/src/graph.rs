@@ -293,6 +293,7 @@ pub(crate) fn run_each(p: &Prepared, handback: &str, gate: &dyn Fn(&str, &GateCt
 /// Step 2, on the thread: every gate of every edge the node runs (L378: all out-edges first, a fan-out; a sink's land gates), in
 /// order, all run (the red output names each one). Green only when there is an edge and every edge is green: an edge with no gates
 /// is not run green, and one red edge holds them all.
+#[cfg(test)]
 pub fn run_edge(p: &Prepared, handback: &str, gate: &dyn Fn(&str, &GateCtx) -> GateResult) -> (bool, Vec<GateResult>) {
     let runs = run_each(p, handback, gate);
     let ok = !runs.is_empty() && runs.iter().all(|(_, ok, _)| *ok);
@@ -305,6 +306,7 @@ pub fn label(lap: &str, from: &str, to: &str) -> String {
 }
 
 /// What the next pane receives. The packet path is made absolute against the repository so the pane's map reader finds it.
+#[cfg(test)]
 pub fn packet_message(lap: &str, from: &Node, to: &Node, root: Option<&Path>) -> String {
     join_packet_message(lap, from, &[from], to, root, &BTreeMap::new())
 }
@@ -362,6 +364,7 @@ pub fn end_label(lap: &str) -> String {
 /// What Harmonia, the lander, receives once every sink is green: every node's hand-back in the graph's order (absolute against the
 /// repository, forward slashes, so a reader finds the name after `handback/`), the gates that read each (D735, gap 8), the graph's
 /// base, and a NEXT line. A pass with no red: `pass_message` with no records.
+#[cfg(test)]
 pub fn end_message(lap: &str, g: &Graph, root: Option<&Path>, given: &BTreeMap<String, String>) -> String {
     pass_message(lap, g, root, given, &BTreeMap::new(), &BTreeMap::new())
 }
@@ -2824,7 +2827,8 @@ mod tests {
         let table = m.split("pub const ADDRESS_TABLE: &[AddressRow] = &[").nth(1).unwrap().split("\n];").next().unwrap().to_string();
         assert!(!table.contains("hand_on"), "{table}");
         let g = src("src/graph.rs");
-        let code = g.split("#[cfg(test)]").next().unwrap();
+        let code = g.split("\n#[cfg(test)]\nmod ").next().unwrap();
+        assert!(code.contains("\nfn finish("), "the code is cut short, so this looks at part of it");
         assert!(!code.contains("address_row("), "the destination is the registered graph's");
     }
 
