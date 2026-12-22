@@ -2,8 +2,8 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 523,
-    "BENIGN-FIXTURE": 14,
+    "BENIGN-TEST": 524,
+    "BENIGN-FIXTURE": 15,
     "REVIEW": 8,
     "DISGUISED": 15,
     "BENIGN-MESSAGE": 4,
@@ -1575,6 +1575,13 @@
       "verdict": "REVIEW",
       "text": "$INSTANCES = 'C:\\Consonance\\instances'",
       "key": "consonance/import-instance.ps1\u0000$INSTANCES = 'C:\\Consonance\\instances'\u0000#1"
+    },
+    {
+      "file": "consonance/launch.ps1",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-FIXTURE",
+      "text": "if ($_ -cmatch '^([0-9a-f]{40,64}) On (?:\\(no branch\\)|[^: ]+): (park (\\S.*) (\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ) behind=(\\d+))$') {",
+      "key": "consonance/launch.ps1\u0000if ($_ -cmatch '^([0-9a-f]{40,64}) On (?:\\(no branch\\)|[^: ]+): (park (\\S.*) (\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ) behind=(\\d+))$') {\u0000#1"
     },
     {
       "file": "consonance/restore-main.ps1",
@@ -3725,6 +3732,13 @@
       "verdict": "BENIGN-TEST",
       "text": "const KEPT = [{ pane: 'pane-a', cwd: 'C:/i/sibling-a', label: 'a' }, { pane: 'pane-b', cwd: 'C:/i/sibling-b', label: 'b' }, { pane: 'pane-r', cwd: 'C:/rooms/r', label: 'room' }];",
       "key": "consonance/ui/pane-buttons.test.js\u0000const KEPT = [{ pane: 'pane-a', cwd: 'C:/i/sibling-a', label: 'a' }, { pane: 'pane-b', cwd: 'C:/i/sibling-b', label: 'b' }, { pane: 'pane-r', cwd: 'C:/rooms/r', label: 'room' }];\u0000#1"
+    },
+    {
+      "file": "consonance/ui/pane-buttons.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const THREE = ['a', 'b', 'c'].map((x) => ({ pane: 'pane-' + x, cwd: 'C:/i/sibling-' + x, label: x }));",
+      "key": "consonance/ui/pane-buttons.test.js\u0000const THREE = ['a', 'b', 'c'].map((x) => ({ pane: 'pane-' + x, cwd: 'C:/i/sibling-' + x, label: x }));\u0000#1"
     },
     {
       "file": "consonance/ui/pane-buttons.test.js",

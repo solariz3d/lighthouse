@@ -41,11 +41,12 @@ const HARNESS = `
 param($launch, $repo, $notifyLog, $receiptDir)
 $ErrorActionPreference = 'Stop'
 $ast = [System.Management.Automation.Language.Parser]::ParseFile($launch, [ref]$null, [ref]$null)
-$want = @('Update-FromOrigin', 'Get-ParkMachine', 'Save-ParkRecord', 'Get-GitLines', 'Save-PullReceipt', 'Get-NewTmpPackBytes', 'Wait-FetchChild', 'Get-FetchStderrLines')
+$want = @('Update-FromOrigin', 'Get-ParkMachine', 'Save-ParkRecord', 'Get-GitLines', 'Save-PullReceipt', 'Get-NewTmpPackBytes', 'Wait-FetchChild', 'Get-FetchStderrLines', 'Show-UnreportedParks')
 $defs = $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $want -contains $n.Name }, $true)
 foreach ($d in $defs) { . ([scriptblock]::Create($d.Extent.Text)) }
 function Notify($message, $title, $seconds, $colour) { Add-Content -LiteralPath $notifyLog -Value ("NOTIFY [" + $title + "] " + $message) -Encoding UTF8 }
-function Resolve-ConsonanceHolder { @{ State = 'none'; Pids = @() } }
+function Resolve-ConsonanceHolder { @{ State = $(if ($env:TEST_HOLDER) { $env:TEST_HOLDER } else { 'none' }); Pids = @() } }
+if ($env:TEST_HOLD_FILE) { $held = [System.IO.File]::Open($env:TEST_HOLD_FILE, 'Open', 'Read', 'Read') }
 # W5: the receipt goes to the test's temp dir, never %LOCALAPPDATA% (the live receipt the shelf reads). Passed only when
 # the function takes it, so the tests can be run against a launch.ps1 from before W5 and go red for the cause.
 $opts = @{}
@@ -71,9 +72,9 @@ async function world() {
   fs.mkdirSync(receiptDir);
   /** D commits and pushes: origin moves ahead of L. */
   const upstream = async (file, body) => { fs.writeFileSync(path.join(d, file), body); await git(d, 'add', '--', file); await git(d, 'commit', '-q', '-m', `upstream ${file}`); await git(d, 'push', '-q', 'origin', 'main'); };
-  const launch = async (env = {}) => {
+  const launch = async (env = {}, repo = l) => {
     const t0 = Date.now();
-    const r = await run('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', harness, LAUNCH, l, notifyLog, receiptDir],
+    const r = await run('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', harness, LAUNCH, repo, notifyLog, receiptDir],
       { env: { ...process.env, CONSONANCE_MACHINE: 'TESTL', ...env }, timeout: 180000 });
     return { code: r.status, ms: Date.now() - t0, out: (r.stdout || '') + (r.stderr || ''), notify: fs.existsSync(notifyLog) ? fs.readFileSync(notifyLog, 'utf8') : '' };
   };
@@ -390,6 +391,117 @@ quick('the pull fetches every origin head, not main alone: a branch pushed to or
   await w.launch();
   assert.strictEqual(await w.head(), await w.originHead());
   assert.strictEqual(await git(w.l, 'for-each-ref', '--format=%(objectname)', 'refs/remotes/origin/side'), await git(w.d, 'rev-parse', 'side'));
+});
+
+// --- a park that no launch reported: the stash is there, its record is not ---------------------------------------------
+const PARK = 'park TESTL 2026-01-02T03:04:05Z behind=1';
+/** What a launch cut off right after its stash leaves: the park's stash, and no record. Hands back its sha. */
+const cutPark = async (w, file = 'mine.txt', message = PARK) => {
+  fs.writeFileSync(path.join(w.l, file), 'work of ' + message + '\n');
+  await git(w.l, 'stash', 'push', '-q', '-m', message);
+  return git(w.l, 'rev-parse', 'refs/stash');
+};
+const said = (r) => r.notify.split('NOTIFY [').slice(1);
+const jsonl = (w) => path.join(w.l, '.git', 'consonance-parked.jsonl');
+
+for (const [when, set] of [
+  ['nothing to pull', async () => {}],
+  ['something to pull', (w) => w.upstream('other.txt', 'new\n')],
+  ['offline', (w) => git(w.l, 'remote', 'set-url', 'origin', path.join(w.root, 'no-such-origin.git'))],
+  ['on a branch other than main', (w) => git(w.l, 'checkout', '-q', '-b', 'side')],
+]) {
+  quick(`an UNREPORTED PARK is said (${when}): the sha, the message, the file, the way back, and that it may already be back`, async () => {
+    const w = await world();
+    const sha = await cutPark(w);
+    await set(w);
+    const r = await w.launch(), about = said(r).filter((n) => n.includes(sha));
+    assert.strictEqual(about.length, 1, r.notify + r.out);
+    for (const s of [PARK, 'mine.txt', `git stash apply --index ${sha}`, 'may already be back']) assert.ok(about[0].includes(s), `it does not say "${s}": ${about[0]}`);
+  });
+}
+
+quick('an UNREPORTED PARK is recorded, so the next launch does not say it again', async () => {
+  const w = await world();
+  const sha = await cutPark(w);
+  await w.launch();
+  const r = await w.launch();
+  assert.strictEqual(said(r).length, 1, r.notify);
+  const [rec] = w.records();
+  assert.deepStrictEqual([rec.stash, rec.message, rec.at, rec.behind, rec.paths], [sha, PARK, '2026-01-02T03:04:05Z', 1, ['mine.txt']]);
+});
+
+quick('TWO UNREPORTED PARKS are said in one dialog', async () => {
+  const w = await world();
+  const a = await cutPark(w), b = await cutPark(w, 'shared.txt', 'park TESTL 2026-01-03T03:04:05Z behind=2');
+  const r = await w.launch();
+  assert.strictEqual(said(r).length, 1, r.notify);
+  assert.ok(r.notify.includes(a) && r.notify.includes(b), r.notify);
+});
+
+quick('an UNREPORTED PARK is only told: the stash is not applied, dropped or changed', async () => {
+  const w = await world();
+  const sha = await cutPark(w);
+  const r = await w.launch();
+  assert.strictEqual(said(r).length, 1, r.notify);
+  assert.deepStrictEqual([await git(w.l, 'stash', 'list', '--format=%H'), w.read('mine.txt')], [sha, 'base\n']);
+});
+
+quick('a stash the user made is never mentioned, whatever its words, beside a park that is', async () => {
+  const w = await world();
+  const own = [await cutPark(w, 'shared.txt', 'park the car behind=1'), await cutPark(w, 'shared.txt', 'my ' + PARK)];
+  fs.writeFileSync(path.join(w.l, 'shared.txt'), 'no message\n');
+  await git(w.l, 'stash', 'push', '-q'); own.push(await git(w.l, 'rev-parse', 'refs/stash'));
+  const sha = await cutPark(w);
+  const r = await w.launch();
+  assert.ok(r.notify.includes(sha), r.notify);
+  for (const o of own) assert.ok(!r.notify.includes(o), r.notify);
+});
+
+quick('a half-written last record hides neither itself nor the records before it', async () => {
+  const w = await world();
+  const a = await cutPark(w), b = await cutPark(w, 'shared.txt', 'park TESTL 2026-01-03T03:04:05Z behind=2');
+  fs.writeFileSync(jsonl(w), JSON.stringify({ stash: a, message: PARK }) + '\n' + `{"at":"2026-01-03T03:04:05Z","stash":"${b}","mess`);
+  const r = await w.launch();
+  assert.ok(r.notify.includes(b), 'the park whose record is cut short was not said: ' + r.notify);
+  assert.ok(!r.notify.includes(a), 'the park with a whole record was said: ' + r.notify);
+});
+
+quick('a record written after a half-written line can be read: the park is not said a second time', async () => {
+  const w = await world();
+  const sha = await cutPark(w);
+  fs.writeFileSync(jsonl(w), '{"at":"2026-01-03T03:04:05Z","sta');
+  await w.launch();
+  const r = await w.launch();
+  assert.strictEqual(said(r).filter((n) => n.includes(sha)).length, 1, r.notify);
+});
+
+quick('with the app running an UNREPORTED PARK waits: nothing is said or recorded, and the next launch without it says it', async () => {
+  const w = await world();
+  const sha = await cutPark(w);
+  const during = await w.launch({ TEST_HOLDER: 'windowed' });
+  assert.deepStrictEqual([said(during), w.records()], [[], []]);
+  assert.ok((await w.launch()).notify.includes(sha));
+});
+
+quick('a park recorded in the main checkout is not said from a worktree of it, and one with no record is', async () => {
+  const w = await world();
+  const a = await cutPark(w), b = await cutPark(w, 'shared.txt', 'park TESTL 2026-01-03T03:04:05Z behind=2');
+  fs.writeFileSync(jsonl(w), JSON.stringify({ stash: a, message: PARK }) + '\n');
+  const tree = path.join(w.root, 'tree');
+  await git(w.l, 'worktree', 'add', '-q', '-b', 'side', tree);
+  const r = await w.launch({}, tree);
+  assert.deepStrictEqual([r.notify.includes(a), r.notify.includes(b)], [false, true], r.notify);
+});
+
+quick('a stash that was made although git ended with an error is said in that same launch', async () => {
+  const w = await world();
+  fs.writeFileSync(path.join(w.l, 'mine.txt'), 'my in-flight edit\n');
+  await w.upstream('shared.txt', 'upstream change\n');
+  const before = await w.head();
+  const r = await w.launch({ TEST_HOLD_FILE: path.join(w.l, 'mine.txt') });   // git can read the file, not replace it
+  const sha = await git(w.l, 'rev-parse', 'refs/stash');
+  assert.strictEqual(await w.head(), before, 'the stash did not fail, so this proves nothing: ' + r.notify);
+  assert.ok(r.notify.includes(`git stash apply --index ${sha}`), r.notify);
 });
 
 const register = (list) => { for (const [name, fn] of list) test(name, fn); };
