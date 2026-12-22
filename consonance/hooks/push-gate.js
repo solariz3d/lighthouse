@@ -20,7 +20,12 @@
 // push and says why. What is not a push (another tool, a command that does not push, a payload it does not recognise) passes: nothing to gate. Every decision is logged to <data dir>/push-gate.jsonl when there is one, with the file, line, commit and kind, never the line.
 //
 // NOT CAUGHT, and said so: a push run inside a script or a `node -e` string; a `cd` to a variable the command itself sets; a key shape not in KEYS; a key added
-// in a merge commit's own resolution (merges are diffed against their first parent only).
+// in a merge commit's own resolution (merges are diffed against their first parent only). Of what a push sends, only its FIRST ref is scanned (`git push
+// origin a b` leaves b unread), and `--all`, `--tags` and `--mirror` scan HEAD alone. A push is not seen when it is glued to a bracket (`(git push)`,
+// `$(git push)`), handed to another shell (`bash -c "git push"`), run through a path to git, or after a program other than timeout, env and nohup.
+// A KNOWN MISREAD: a redirection, a lone `&` or a `#` comment written where the remote goes is taken for the remote. `git push 2>&1 | tail` is read as a
+// push to a remote named `2>&1`; no remote-tracking ref matches it, so the WHOLE history is scanned and a clean push can be refused for an old commit or
+// for the scan's time limit. Name the remote: `git push origin 2>&1 | tail`.
 'use strict';
 
 if (process.env.CONSONANCE_DREAM) process.exit(0);   // THE DREAM GATE (dream-gate.test.js): the gap-dream gets no hooks
@@ -137,18 +142,40 @@ function segments(command, cwd) {
   return out;
 }
 
+const TWO_WORD = /^--(?:git-dir|work-tree|namespace|super-prefix|config-env|attr-source)$/;   // options of git itself whose value is the next word
+const ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/;                                              // NAME=value before a command
+/**
+ * Where the command starts in a segment's words: past what can stand before a command and still run it. Before this the command word had to be the
+ * segment's first after NAME=value words, and each of these pushes went out unscanned:
+ *   - a shell keyword or an opening bracket standing alone: `then git push`, `do git push`, `else`, `!`, `time`, `{ git push; }`, `( git push )`, PowerShell's `& git push`;
+ *   - `if` / `elif` / `while` / `until`: up to the brace when one follows (PowerShell's `if ($?) { git push }`, its usual chain where there is no &&), else that word
+ *     alone (Bash runs the condition: `if git push; then`);
+ *   - `timeout`, `env`, `nohup`, with their flags, numbers and NAME=value words: `timeout 60 git push`, `env X=1 git push`.
+ * It only ever moves PAST such words to the command word. A push that was read before starts with `git` after NAME=value words, which is where this
+ * stops too: it is read exactly as it was.
+ */
+function commandStart(w) {
+  let i = 0;
+  for (;;) {
+    const x = w[i] || '';
+    if (ASSIGNMENT.test(x) || /^(?:then|do|else|!|time|\{|\(|&)$/.test(x)) { i++; continue; }
+    if (/^(?:if|elif|while|until)$/i.test(x)) { const brace = w.indexOf('{', i); i = brace > i ? brace + 1 : i + 1; continue; }
+    if (/^(?:timeout|env|nohup)$/.test(x)) { i++; while (i < w.length && (/^-/.test(w[i]) || /^\d+(?:\.\d+)?[smhd]?$/.test(w[i]) || ASSIGNMENT.test(w[i]))) i++; continue; }
+    return i;
+  }
+}
 /** The `git push` segments: [{ dir (the repo it runs in), remote (null: the default), src (null: HEAD) }]. */
 function pushTargets(command, cwd) {
   const out = [];
   for (const s of segments(command, cwd)) {
-    const w = s.words; let i = 0;
-    while (i < w.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(w[i])) i++;   // VAR=x git push
+    const w = s.words, start = commandStart(w); let i = start;
+    const wrapped = !w.slice(0, start).every((x) => ASSIGNMENT.test(x));   // found past a keyword, a bracket or a runner: a push that was not seen before
     if (!/^git(?:\.exe)?$/i.test(w[i] || '')) continue;
     let dir = s.dir; i++;
-    while (i < w.length && w[i].startsWith('-')) { if (w[i] === '-C' && w[i + 1]) { dir = path.resolve(dir, toPath(w[i + 1])); i += 2; } else if (w[i] === '-c' && w[i + 1]) i += 2; else i++; }
+    while (i < w.length && w[i].startsWith('-')) { if (w[i] === '-C' && w[i + 1]) { dir = path.resolve(dir, toPath(w[i + 1])); i += 2; } else if ((w[i] === '-c' || TWO_WORD.test(w[i])) && w[i + 1]) i += 2; else i++; }
     if (w[i] !== 'push') continue;
     const rest = [];
-    for (let k = i + 1; k < w.length; k++) { if (/^(?:-o|--push-option|--repo|--receive-pack|--exec)$/.test(w[k])) { k++; continue; } if (!w[k].startsWith('-')) rest.push(w[k]); }
+    for (let k = i + 1; k < w.length; k++) { if (/^(?:-o|--push-option|--repo|--receive-pack|--exec)$/.test(w[k])) { k++; continue; } if (!w[k].startsWith('-') && !(wrapped && /^[)}]+$/.test(w[k]))) rest.push(w[k]); }   // the bracket that closes a block around the push is no remote
     const src = rest[1] ? (rest[1].replace(/^\+/, '').split(':')[0] || null) : null;   // `:dst` deletes a remote ref: nothing of ours is sent
     out.push({ dir, remote: rest[0] || null, src, deleting: !!(rest[1] && /^\+?:/.test(rest[1])) });
   }
@@ -250,4 +277,4 @@ function main() {
 // A throw anywhere: a push is refused (fails CLOSED, D677); anything else passes, since there is nothing to gate.
 if (require.main === module) { try { main(); } catch (e) { if (pushSeen) emitDeny(errorReasonOf('the gate itself failed: ' + String(e && e.message || e).slice(0, 120))); else process.exit(0); } }
 
-module.exports = { KEYS, LEDGER, MAX_FILE_BYTES, pushTargets, segments, splitOutsideQuotes, stripHeredocs, words, remoteOf, findKeys, largeFiles, decide, reasonOf, largeReasonOf, nativePath, cygpathCandidates, expandEnv };
+module.exports = { KEYS, LEDGER, MAX_FILE_BYTES, pushTargets, commandStart, segments, splitOutsideQuotes, stripHeredocs, words, remoteOf, findKeys, largeFiles, decide, reasonOf, largeReasonOf, nativePath, cygpathCandidates, expandEnv };
