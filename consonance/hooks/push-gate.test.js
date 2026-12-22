@@ -339,6 +339,7 @@ test('FAILS CLOSED: a bracket or a quote left open can only make the gate see mo
   for (const c of ['echo ( ; git push', 'echo "$( ; git push', 'echo { ; git push', ') ; git push', 'echo "(; git push', '(git push', 'echo ` ; git push']) assert.ok(G.pushTargets(c, ROOT_X).length >= 1, c);
   assert.deepEqual(at('(cd r; git push origin main'), ['x:origin/main', 'r:origin/main'], 'with a bracket left open, both readings are scanned');
   assert.deepEqual(shape('echo #1 ; if ($?) { git push origin main }'), ['origin/main'], 'what one reading takes for a comment, the other still reads');
+  assert.deepEqual(shape('echo #1 ; if ($?) { git push }'), ['null/null'], 'and there too the closing bracket is no remote');
 });
 test('a key is refused through the hook when the push stands in brackets, and a clean one still passes', () => {
   const { root, work } = repo(), data = tmp('pgd-'), name = path.basename(work);
