@@ -2,6 +2,8 @@
 
 His words, 01:47: "the idea came from how stupid we are building shit in the right way???" (question marks cut) "If you want, check how the integrity of the code is". 01:44: "what about cleaning up the codebase project what was it called". What it was called is on D, if anywhere (handoff_lighthouse_2026-12-22-L.md).
 
+**READ FIRST:** the list at the top of `exo_memory/loop/map_code_audit_2026-12-22-L.md`; one list serves both maps.
+
 ## Answer
 It works and it is well tested. It is not built well: we add and patch, and almost never reshape.
 

@@ -10,6 +10,7 @@ OPENED as L398 at his 00:52 "\"unlock the swarms\" lol do it". A map: the chair 
 - The guide, opened and read by this seat: https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
 - `research/token_plumbing_outside_2026-12-21.md:77-85`: helpers cost more in total. This week that is accepted.
 - `librarian/2026-12-22.laptop.md`: usage terms and meter.
+- Added 02:2x, missed when this map was written: `exo_memory/research/review_convergence_2026-12-06.md:40-54` (when a review stops), `running_only_the_tests_a_change_needs_2026-11-25.md:74-114`, `mutation_testing_at_scale_2026-12-03.md:29-34`. For the landing packet and the next pass.
 
 ## Blocker, before any swarm
 Builder panes deny `Agent(general-purpose)`, `claude`, `critic`, `Plan` and the Workflow tool (main.rs:6093, 6098-6112). They keep web-fetch, researcher, room-reader, Explore, claude-code-guide (:6218), which read and do not build. So a builder cannot spawn a working helper today.
@@ -126,6 +127,7 @@ Rust builds share two heavy slots, so only piece 2 builds Rust.
 5. A landed hook installs itself on the other machine at launch, so his start-up hook dialog stops coming back (his 12-21 09:5x: "i am sick of these hook errors popping up on startup"). launch.ps1:186 only reports today. Must keep: never overwrite a local edit.
 7. A chair ring to the librarian waits for the end of the turn instead of sending Esc (main.rs, NEWER ORDER). Why: 12-22 01:44 a status ring cut off this seat mid-answer to him. A new order to a builder keeps cutting in. Must do, as a test: a ring to the librarian mid-turn is queued and arrives when the turn ends.
 6. Words: src-tauri/src/MAP.md:111 files machine_identity under Launch. The installed SEED.md matches no commit: diff before any install.
+8. A map or packet whose READ FIRST names no research file is refused, unless it says `research: none, searched <words>`. The rule was words only, and L398's packets named the index alone while three files on its own subject sat unopened. Falsifier: over the next five laps, a hand-back finds a research file on its subject that the list left out.
 Then one restart on L, hub closed.
 
 **D only:** swap in its staged exe or rebuild; carrier-drift rows 17/22/37 and sourced row 7; why C: still fills; the 12 TB drive move.

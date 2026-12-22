@@ -3,6 +3,16 @@
 His words, 01:50: "bro if you want super ultra mega swarm the audit, dont blow up my laptop tho". 01:47: "check how the integrity of the code is".
 Line numbers are at commit 1eacb3ed2. All 155 findings with their steps and fixes: `C:\Consonance\instances\librarian\notes\audit_code_2026-12-22\audit_full.json` on L. The security part is beside it and stays out of this repo, which is public, until it is fixed. Give a builder its rows by path.
 
+## READ FIRST (copy into every packet, the landing packet too; each hand-back says what it opened)
+1. His words: this map's top and "Order".
+2. `exo_memory/research/review_convergence_2026-12-06.md:40-54`: when a review stops. Two read rounds, only BLOCKING reopens work, growth is a stop signal.
+3. `exo_memory/research/running_only_the_tests_a_change_needs_2026-11-25.md:74-114`: which tests are worth keeping and running.
+4. `exo_memory/research/mutation_testing_at_scale_2026-12-03.md:29-34` and `:44-60`: mutants only on changed code, few of them.
+5. `exo_memory/research/authority_between_agents_2026-12-22.md`: read the code before you read our claim about it.
+6. Messages: `exo_memory/research/room_vs_native_match_2026-12-02.md:44-63` and `:182`; `exo_memory/research/codex_learn_2026-12-02.md:54-57` (another tool keeps queued replies through an interrupt).
+7. `exo_memory/loop/map_code_integrity_2026-12-22-L.md`: the shape of the code.
+**Absent:** nothing in research/ on a message list that survives a restart, on safe file writes, or on splitting a very large Rust file. The librarian looks these up and adds them here before any packet goes out.
+
 ## How it was done, and how far to trust it
 - 20 readers (16 areas, then 4 gaps), a Fable critic on each list, a second trace on what was said to break. 47 helpers, 1,248 reads and searches, five at a time, on a copy.
 - 155 kept: 10 break, 104 risk, 41 mess. 60 more were left out by the limit of 8 per reader. Many are the same fault found from different sides.
