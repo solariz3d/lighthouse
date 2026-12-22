@@ -40,6 +40,9 @@ Why, from outside (abstracts read, not the full papers):
 - Independence matters more than headcount: arXiv 2604.18005 (collapse comes mainly from how agents interact), 2605.00914 (small 7-8B models: debate cost 2.1-3.4x the tokens for equal or lower accuracy).
 - Picking beats blending: 2603.20324 (a diverse team with a judge won 0.810 against one model; a same-model team 0.512).
 - On mixing models the papers DISAGREE: 2602.03794 has 2 diverse agents matching 16 alike; 2610.09824 finds mixed models do not reduce the risk; 2506.07962 finds stronger models share errors even across makers. So rule 3 is an extra; rules 1, 2 and 4 carry the weight.
+- **Anthropic's own version** (01:0x, his: "does anthropic have their own version of the diversity collapse problem and a solution for it?"; sections read, not the whole paper): they call it "entropy collapse". https://alignment.anthropic.com/2026/automated-w2s-researcher/ 3.1, 3.2 and lessons; https://www.anthropic.com/research/automated-alignment-researchers. Nine parallel Claudes on one prompt settled on a few ideas; giving each its own SHORT, VAGUE direction "effectively prevents" it and did better. Handing them ready-made specific ideas brought the skew back; verification and debate helped "to some extent" only; fixed step lists hurt. One research task, Opus 4.6.
+- So, for the next lap's packets: rule 2's way in is one short line per helper, never a list of steps or ready-made ideas. L398's packets already fit; no change to them.
+- Open disagreement: Claude Code's agent-teams page recommends helpers arguing to disprove each other when a root cause is unclear; 2605.00914 found debate no better on small models. We keep "answer first, compare after".
 Falsifier: if no finding in L398 came from one helper alone and held up, the ways in were not different, and putting several helpers on one question was waste.
 Not a study: no new instrument, no extra pass.
 
