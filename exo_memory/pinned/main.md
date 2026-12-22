@@ -32,7 +32,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 ## State, 12-22 13:3x D
 - FILED: D759 (647bf58ee), D761 (d82c88d12, all-clear 15:10). App changes go live at his restart, hub closed; then look at typing in a pane, the X with a message waiting, one ordinary close.
-- OPEN: D762, the clear-out, the janitor fix and the bench system. Graph_D762 at 05efc5b86, base 420e83049, 9 nodes: listB C E then clear (P deletes) and bench (O, after benchread) then try (C); janitor (A) then janread (E). A red at try: extend with a fix node for O. Then R by packet_d762_landing_2026-12-22.md, NOT WRITTEN YET.
+- OPEN: D762, the clear-out, the janitor fix and the bench system. Graph_D762 at 05efc5b86, base 420e83049, 9 nodes: listB C E then clear (P deletes) and bench (O, after benchread) then try (C); janitor (A) then janread (E). A red at try: extend with a fix node for O. Then R by packet_d762_landing_2026-12-22.md.
 - NEXT, on its all-clear: D760 (his order, 14:47). No app restart, no AC run while he is away.
 - CLEAR-OUT, his yes 14:40: only the 156 folders named in loop/d762_shares_2026-12-22.tsv. NOT: the 30 worktrees with changes or a commit only here, holds, .build/<letter>, the 5.4 GB stand-in game folder. A bench is built for a purpose, not a job, and its first build covers every variation (14:47, 14:49).
 - Asked, no answer yet, so neither goes ahead: raw pane log trim (256 MB a pane); programs left running when a seat closes.
