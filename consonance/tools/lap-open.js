@@ -177,16 +177,23 @@ const carriesWords = (line) => WORDED.some((re) => [...line.matchAll(re)].some((
 /** The rows a write of the ledger may not leave, from its text before and after, matched by id: [{ id, machine, kind, other, row }], row as
  *  parseLaps gives it. 'second-open': the write opens the row while another row (other, its id) is open on its machine. openSet keeps only the
  *  newest open row, so the first lap would be shut and its orders refused later, with nothing said here. 'parallel-unworded': the write makes the
- *  row parallel and it does not carry the words. Only what the write opens is judged; what the ledger already held is not. The status WORD is
+ *  row parallel and it does not carry the words. Only what the write opens is judged; what the ledger already held is not, and a row moved to
+ *  another machine is opened there. The status WORD is
  *  read alone: a landed sha is not on origin/main yet when its row closes, and closing one lap and opening the next is one edit. */
 function rowWriteFaults(beforeText, afterText) {
-  const key = (r) => r.id.toLowerCase();
-  const had = new Set(parseLaps(beforeText).map((r) => `${r.status} ${key(r)}`));
+  const low = (s) => String(s).toLowerCase();
+  // A row is one the ledger already held when its status, id and machine are as they were; or when only its id differs, which is a corrected
+  // id and not a new row. Each held row answers for one row of the write, so a second row under an id already open is an added row.
+  const same = (a, b) => a.status === b.status && low(a.id) === low(b.id) && low(a.machine) === low(b.machine);
+  const reIded = (a, b) => a.status === b.status && low(a.machine) === low(b.machine) && a.chunk === b.chunk && a.opened === b.opened;
+  const held = parseLaps(beforeText).map((row) => ({ row, taken: false }));
+  const take = (is, row) => { const h = held.find((x) => !x.taken && is(x.row, row)); if (h) h.taken = true; return !!h; };
   const after = tableRows(afterText), open = after.map((r) => r.row).filter((r) => r.status === 'open');
-  return after.filter(({ row }) => !had.has(`${row.status} ${key(row)}`)).map(({ row, line }) => {
+  const added = after.filter(({ row }) => !take(same, row)).filter(({ row }) => !take(reIded, row));
+  return added.map(({ row, line }) => {
     const fault = (kind, other) => ({ id: row.id, machine: row.machine, kind, other, row });
     if (row.status === 'parallel') return carriesWords(line) ? null : fault('parallel-unworded', null);
-    const beside = row.status === 'open' && open.find((r) => key(r) !== key(row) && onMachine(r, row.machine));
+    const beside = row.status === 'open' && open.find((r) => r !== row && onMachine(r, row.machine));
     return beside ? fault('second-open', beside.id) : null;
   }).filter(Boolean);
 }

@@ -1,4 +1,4 @@
-packets 360; refused as existing 0; refused as new 301; of those, with a READ FIRST list 16
+packets 360; refused as existing 0; refused as new 300; of those, with a READ FIRST list 16
   packet_d757_dev_O_2026-12-21.md | research files named anywhere in the packet: none
   packet_d757_land4_2026-12-21.md | research files named anywhere in the packet: none
   packet_d757_prose_P_2026-12-21.md | research files named anywhere in the packet: none

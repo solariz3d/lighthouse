@@ -124,6 +124,8 @@ const MUTANTS = [
   ["none found passes without what was searched", SRC, "  return (where.match(/\\w/g) || []).length >= 3 && !SPLIT_EMPTY.test(where);", "  return NONE_FOUND.test(l);"],
   ["a list written before the READ FIRST rule is re-judged", SRC, "  if (prior != null && !passes(prior)) return", "  if (false) return"],
   ["a fenced list counts", SRC, "    if (!fence && !/^\\s*>/.test(l)) said.push(l);", "    if (!/^\\s*>/.test(l)) said.push(l);"],
+  ["the list's heading is read in upper case only", SRC, "(?:\\*\\*)?READ FIRST\\b/i;", "(?:\\*\\*)?READ FIRST\\b/;"],
+  ["none found and what was searched must share a line", SRC, "block.some((l) => NONE_FOUND.test(l)) && block.some((l) => {", "block.some((l) => { if (!NONE_FOUND.test(l)) return false;"],
   // ---- second round: a new packet written already Amended; the advice names a third test file ----
   ["a new packet may be written already Amended to an unnamed prove it", SRC, "      if (byName && prior === null && t.tier === 'prove it' && rank(t.tier) > rank(tierNow.tier) && !namesCategory(t.category)) return refuse(", "      if (false) return refuse("],
   ["a raise after a miss on a packet that exists must name one too", SRC, "      if (byName && prior === null && t.tier === 'prove it' && rank(t.tier) > rank(tierNow.tier) && !namesCategory(t.category)) return refuse(", "      if (byName && t.tier === 'prove it' && rank(t.tier) > rank(tierNow.tier) && !namesCategory(t.category)) return refuse("],

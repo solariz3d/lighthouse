@@ -411,9 +411,10 @@ fn listed(paths: Vec<&str>) -> String {
 /// A FILE NEVER ADDED TO GIT IS IN NO COMMIT. Scope and map read the committed diff and the tests gate runs in the tree, so a node
 /// that made a new file and never ran `git add` passed all three with that file left behind at the land. The checkout must hold
 /// none (`git ls-files --others --exclude-standard`: untracked, and not ignored), or map, scope and tests are red, naming them. A
-/// file git ignores does not count; a listing that cannot run is red (fail closed).
+/// file git ignores does not count; a listing that cannot run is red (fail closed). The listing is of the whole tree (`:/`), as the
+/// diff and the status beside it are: a BASE line may name a folder inside the checkout, and git lists only below where it stands.
 fn never_added(checkout: &str, env: &mut dyn Env) -> Result<(), String> {
-    let o = env.git(checkout, &["-c", "core.quotePath=false", "ls-files", "--others", "--exclude-standard"])?;
+    let o = env.git(checkout, &["-c", "core.quotePath=false", "ls-files", "--others", "--exclude-standard", "--full-name", "--", ":/"])?;
     if o.code != 0 {
         return Err(format!("git ls-files failed in {checkout} (exit {}), so its files are not known to be in the commit handed on", o.code));
     }
@@ -512,11 +513,27 @@ fn verdict_shaped(line: &str) -> bool {
 }
 
 /// A LINE OF CODE IS NOT A VERDICT LINE. `Verdict::Hold => …` quoted from a source file is a path, not a verdict: two colons with
-/// the next name (or `{`, `<`, `*`) hard against them. A hand-back that quoted one was read as carrying a second, malformed
-/// verdict line. Anything looser stays a near miss and is red: `verdict :: hold`, `Verdict::` with nothing after it, and the
-/// machine word itself in upper case (`VERDICT::HOLD`), which no source path spells.
+/// the next name (or `{`, `<`, `*`) hard against them. So is a field or binding named verdict whose VALUE opens with a path:
+/// `verdict: Verdict::Pass,`, `verdict: Some(Verdict::Hold)`, `verdict: &Verdict::Red`. A hand-back that quoted either was read
+/// as carrying a second, malformed verdict line. Anything looser stays a near miss and is red: `verdict :: hold`, `Verdict::` with
+/// nothing after it, a verdict word followed by a path (`verdict: hold (Verdict::Hold)`), and the machine word itself in upper
+/// case (`VERDICT::HOLD`, `VERDICT: Verdict::Hold`), which no source line spells.
 fn code_path(rest: &str) -> bool {
-    rest.strip_prefix("::").and_then(|r| r.chars().next()).is_some_and(|c| c.is_ascii_alphanumeric() || "_{<*".contains(c))
+    let opens = |r: &str| r.chars().next().is_some_and(|c| c.is_ascii_alphanumeric() || "_{<*".contains(c));
+    let Some(after) = rest.strip_prefix(':') else { return false };
+    if let Some(r) = after.strip_prefix(':') {
+        return opens(r);
+    }
+    let mut value = after.trim_start().trim_start_matches(['&', '*']);
+    loop {
+        let name = value.len() - value.trim_start_matches(|c: char| c.is_ascii_alphanumeric() || c == '_').len();
+        match &value[name..] {
+            _ if name == 0 => return false,
+            r if r.starts_with("::") => return opens(&r[2..]),
+            r if r.starts_with('(') => value = &r[1..],
+            _ => return false,
+        }
+    }
 }
 
 /// The machine line's word: `VERDICT:` at the line's start, blanks, one of `VERDICTS`, then only blanks. None for anything else.
@@ -1308,7 +1325,7 @@ mod graph_gates_tests {
 
     // ── a file never added to git ───────────────────────────────────────────────────────────────────────────────────────────────
 
-    const UNTRACKED: &str = "W|-c core.quotePath=false ls-files --others --exclude-standard";
+    const UNTRACKED: &str = "W|-c core.quotePath=false ls-files --others --exclude-standard --full-name -- :/";
 
     /// A hand-back whose map, scope and tests gates are green, in a tree where git lists `untracked` as never added.
     fn with_untracked(untracked: GitOut) -> Fake {
@@ -1361,6 +1378,42 @@ mod graph_gates_tests {
         for bad in ["VERDICT:: HOLD", "verdict :: hold", "Verdict::", "**Verdict**:: RED", "VERDICT::HOLD"] {
             let r = verdict_of(&format!("# hand-back\nVERDICT: GREEN\nBRIEF: held\n\n{bad}\nNEXT: y when z\n"));
             assert!(!r.ok && r.out.contains("line 5"), "{bad:?} hid beside a GREEN line: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_quoted_field_named_verdict_whose_value_is_a_path_is_not_a_verdict_line() {
+        let r = verdict_of("# hand-back\nVERDICT: GREEN\nBRIEF: held\n```\n    verdict: Verdict::Pass,\n    verdict: Verdict::Hold,\n+    verdict: Verdict::Pass,\n    verdict: Some(Verdict::Hold),\n    verdict: &Verdict::Red,\n```\n- `verdict: Verdict::Pass` in x.rs\nNEXT: y when z\n");
+        assert!(r.ok, "{r:?}");
+    }
+
+    #[test]
+    fn a_near_miss_that_names_a_path_after_its_own_word_is_still_red() {
+        for bad in ["verdict: hold (Verdict::Hold)", "Verdict: HOLD, see graph_gates::verdict", "VERDICT: Verdict::Hold", "verdict: red; Verdict::Red in x.rs"] {
+            let r = verdict_of(&format!("# hand-back\nVERDICT: GREEN\nBRIEF: held\n\n{bad}\nNEXT: y when z\n"));
+            assert!(!r.ok && r.out.contains("line 5"), "{bad:?} hid beside a GREEN line: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_file_never_added_is_found_from_a_folder_inside_the_checkout_too() {
+        let dir = crate::test_scratch::root().join(format!("graph-gates-sub-{}-{}", std::process::id(), std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
+        let _s = crate::test_scratch::Scratch::owning(dir.clone());
+        let repo = dir.join("repo");
+        std::fs::create_dir_all(repo.join("src")).unwrap();
+        let git = |a: &[&str]| {
+            let o = std::process::Command::new("git").args(["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]).args(a).current_dir(&repo).limited().output().unwrap();
+            assert!(o.status.success(), "git {a:?}: {}", String::from_utf8_lossy(&o.stderr));
+        };
+        git(&["init", "-q"]);
+        std::fs::write(repo.join("src/a.rs"), "a\n").unwrap();
+        git(&["add", "."]);
+        git(&["commit", "-qm", "base"]);
+        std::fs::write(repo.join("new.txt"), "left behind\n").unwrap();
+        let co = repo.to_string_lossy().replace('\\', "/");
+        for at in [co.clone(), format!("{co}/src")] {
+            let r = never_added(&at, &mut Real(repo.clone()));
+            assert!(r.as_ref().is_err_and(|e| e.contains("new.txt")), "asked from {at}: {r:?}");
         }
     }
 

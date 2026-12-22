@@ -386,6 +386,19 @@ test('an edit is judged only by what it opens: closing, rewording or re-ordering
   assert.deepStrictEqual(faults(before, table(old[0])), [], 'rows taken out');
 });
 
+test('correcting the id of a row that was already open, or already parallel, is an edit of an old row and no fault', () => {
+  const old = [lap('D1', 'D', 'open', 'the first'), lap('D2', 'D', 'open', 'the second'), lap('D3', 'D', 'parallel', 'beside them')], before = table(...old);
+  assert.deepStrictEqual(faults(before, table(old[0], lap('D2b', 'D', 'open', 'the second'), old[2])), [], 'an open row beside another');
+  assert.deepStrictEqual(faults(before, table(old[0], old[1], lap('D3b', 'D', 'parallel', 'beside them'))), [], 'a parallel row without the words');
+});
+
+test('what a write adds is judged whatever id it carries: a second row under an id already open, a copy of an open row under a new id, an open row moved to a machine with a lap open', () => {
+  assert.deepStrictEqual(faults(table(L1), table(L1, L1)), [['L1', 'second-open', 'L1']], 'the same id twice');
+  assert.deepStrictEqual(faults(table(L1), table(L1, lap('L2', 'L', 'open'))), [['L2', 'second-open', 'L1']], 'the row copied under a new id, the first kept');
+  assert.deepStrictEqual(faults(table(L1, lap('D1', 'D', 'open')), table(L1, lap('D1', 'L', 'open'))), [['D1', 'second-open', 'L1']], 'the machine cell changed');
+  assert.deepStrictEqual(faults(table(L1, lap('D1', 'D', 'open')), table(lap('L1', 'L', 'landed 1a2b3c4d5'), lap('D1', 'L', 'open'))), [], 'moved to a machine whose lap closes in the same write');
+});
+
 test('a write is read with CRLF line ends, and one that leaves no table is no fault', () => {
   assert.deepStrictEqual(faults(table(L1).replace(/\n/g, '\r\n'), table(L1, lap('L2', 'L', 'open')).replace(/\n/g, '\r\n')), [['L2', 'second-open', 'L1']]);
   for (const text of ['', '# LAP\n', undefined, null]) assert.deepStrictEqual(faults(table(L1), text), []);

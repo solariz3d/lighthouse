@@ -709,7 +709,21 @@ test('a list that says none was found and not what was searched is refused, and 
   for (const line of [NONE_FORM, 'READ FIRST: no research found', 'READ FIRST: no research found — searched:', 'READ FIRST: nothing found, searched: n/a', 'READ FIRST: nothing found, searched: none', 'READ FIRST: searched the whole room', 'READ FIRST: none']) {
     assert.strictEqual(readDecide(READ(line)).decision, 'deny', line);
   }
-  assert.strictEqual(readDecide(READ('## READ FIRST\n- nothing found\n- searched the room')).decision, 'deny', 'the two are said together');
+  assert.strictEqual(readDecide(READ('## READ FIRST\n- nothing found\n- searched the room')).decision, 'allow', 'the two may be two items of the list');
+});
+
+test('none found and what was searched pass as two items of the list, and with the search said first', () => {
+  for (const block of ['## READ FIRST\n- No research found.\n- Searched: exo_memory/research and arXiv, for lap gates.',
+    '## READ FIRST\n1. Research: nothing was found.\n2. What was searched: exo_memory/research/INDEX.md, grep "lap gate".',
+    '## READ FIRST\n- Searched exo_memory/research for "ledger": nothing.',
+    '## READ FIRST\n- No research on this exists (searches: INDEX.md, arXiv).']) assert.strictEqual(readDecide(READ(block)).decision, 'allow', block);
+  assert.strictEqual(readDecide(READ('## READ FIRST\n- his words\n- Searched: exo_memory/research, for lap gates')).decision, 'deny', 'a search with nothing said of what it found');
+});
+
+test('the list is found under its name in any case, numbered, or as a bold line of its own', () => {
+  for (const block of ['## Read first\n- exo_memory/research/x.md', '## 1. READ FIRST\n- exo_memory/research/x.md', '**READ FIRST**\n- exo_memory/research/x.md', '**Read first**\n- research/x.md',
+    'Read first, so this does not repeat it: `research/x.md`', '1. READ FIRST: research/x.md']) assert.strictEqual(readDecide(READ(block)).decision, 'allow', block);
+  for (const block of ['## Read first\n- the map', '**READ FIRST**\n- the map', 'read first the map, then research/x.md', '- Read first opened: research/x.md']) assert.strictEqual(readDecide(READ(block)).decision, 'deny', block);
 });
 
 test('the READ FIRST rule reads CRLF line ends the same', () => {

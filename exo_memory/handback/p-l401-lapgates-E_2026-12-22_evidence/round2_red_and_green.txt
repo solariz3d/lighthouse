@@ -1,0 +1,22 @@
+# round 2 (after the fresh reader): cargo test --bin consonance -- graph_gates digest_committed, the three new rows on the round-one gates
+test graph_gates::graph_gates_tests::a_quoted_field_named_verdict_whose_value_is_a_path_is_not_a_verdict_line ... FAILED
+test graph_gates::graph_gates_tests::a_file_never_added_is_found_from_a_folder_inside_the_checkout_too ... FAILED
+test mcp::digest_committed_tests::a_newer_copy_committed_on_another_branch_wins_over_the_older_pushed_one ... FAILED
+test result: FAILED. 86 passed; 3 failed; 0 ignored; 0 measured; 1892 filtered out; finished in 6.29s
+
+# after the round-two fixes: cargo test --bin consonance -- graph digest
+test result: ok. 362 passed; 0 failed; 0 ignored; 0 measured; 1619 filtered out; finished in 10.32s
+
+# node --test, the four new JS rows on the round-one rules
+not ok 72 - none found and what was searched pass as two items of the list, and with the search said first
+not ok 73 - the list is found under its name in any case, numbered, or as a bold line of its own
+not ok 137 - correcting the id of a row that was already open, or already parallel, is an edit of an old row and no fault
+not ok 138 - what a write adds is judged whatever id it carries: a second row under an id already open, a copy of an open row under a new id, an open row moved to a machine with a lap open
+# tests 140
+# pass 136
+# fail 4
+
+# after: node --test --test-reporter=tap consonance/hooks/tier-gate.test.js consonance/hooks/tier-gate.lap.test.js consonance/tools/lap-open.test.js
+# tests 173
+# pass 173
+# fail 0

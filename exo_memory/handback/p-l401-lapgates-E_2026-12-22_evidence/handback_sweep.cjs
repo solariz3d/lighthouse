@@ -10,7 +10,21 @@ function head(line) {
   return { word: t.slice(0, 7), rest: t.slice(7).replace(/^[\s*_`]+/, '') };
 }
 const shapedOld = (l) => { const h = head(l); return !!h && h.rest.startsWith(':'); };
-const codePath = (rest) => /^::[A-Za-z0-9_{<*]/.test(rest);
+const opens = (r) => /^[A-Za-z0-9_{<*]/.test(r);
+function codePath(rest) {
+  if (!rest.startsWith(':')) return false;
+  const after = rest.slice(1);
+  if (after.startsWith(':')) return opens(after.slice(1));
+  let v = after.replace(/^\s+/, '').replace(/^[&*]+/, '');
+  for (;;) {
+    const name = /^[A-Za-z0-9_]*/.exec(v)[0];
+    if (!name) return false;
+    const r = v.slice(name.length);
+    if (r.startsWith('::')) return opens(r.slice(2));
+    if (!r.startsWith('(')) return false;
+    v = r.slice(1);
+  }
+}
 const shapedNew = (l) => { const h = head(l); return !!h && h.rest.startsWith(':') && !(h.word !== 'VERDICT' && codePath(h.rest)); };
 function brief(text) {
   const lines = text.split('\n');
@@ -26,6 +40,8 @@ function brief(text) {
 const must = (c, m) => { if (!c) { console.error('CONTROL FAILED: ' + m); process.exit(2); } };
 must(!shapedNew('  - `Verdict::Migrate { why:` built: 0.') && shapedOld('  - `Verdict::Migrate { why:` built: 0.'), 'code quote');
 for (const l of ['VERDICT:: HOLD', 'verdict :: hold', 'Verdict::', '**Verdict**:: RED', 'VERDICT::HOLD', '10. **Verdict:** hold', '+1.VERDICT: HOLD']) must(shapedNew(l), l);
+for (const l of ['    verdict: Verdict::Pass,', '+    verdict: Verdict::Pass,', '    verdict: Some(Verdict::Hold),', '    verdict: &Verdict::Red,', '- `verdict: Verdict::Pass` in x.rs']) must(!shapedNew(l) && shapedOld(l), l);
+for (const l of ['verdict: hold (Verdict::Hold)', 'Verdict: HOLD, see graph_gates::verdict', 'VERDICT: Verdict::Hold', 'verdict: red; Verdict::Red in x.rs']) must(shapedNew(l), l);
 for (const l of ['Verdict::Hold => red(),', '    verdict::word(line)', '> Verdict::<T>', '1. The verdict: none.', '2026 verdict: pending']) must(!shapedNew(l), l);
 for (const b of ['BRIEF: held', 'BRIEF: held.', 'BRIEF:held', 'BRIEF: Held (x)', 'BRIEF: WRONG: row 4, a.rs:1']) must(brief('x\n' + b + '\n') === 'ok', b);
 for (const b of ['BRIEF:', 'BRIEF: wrong', 'BRIEF: wrong:  ', 'BRIEF: wrong: <what in this packet, path>', 'BRIEF: heldover', 'BRIEF: mostly held']) must(brief('x\n' + b + '\n').startsWith('bad'), b);

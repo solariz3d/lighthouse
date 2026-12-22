@@ -207,8 +207,10 @@ const MUTANTS = [
   ["A a staged ledger a commit leaves behind is judged", A, " && !(naming && isLedger(p)));", ");"],
   ["A a commit's ledger is judged as if HEAD had none", A, "ledgerFaultsOf(c.prior === null ? '' : c.prior, c.text)", "ledgerFaultsOf('', c.text)"],
   ["C a second open row is no fault", C, "    return beside ? fault('second-open', beside.id) : null;", "    return null;"],
-  ["C an open row on another machine is a fault", C, " && open.find((r) => key(r) !== key(row) && onMachine(r, row.machine));", " && open.find((r) => key(r) !== key(row));"],
-  ["C what the ledger already held is judged again", C, "after.filter(({ row }) => !had.has(", "after.filter(({ row }) => true || !had.has("],
+  ["C an open row on another machine is a fault", C, " && open.find((r) => r !== row && onMachine(r, row.machine));", " && open.find((r) => r !== row);"],
+  ["C what the ledger already held is judged again", C, "const added = after.filter(({ row }) => !take(same, row)).filter(({ row }) => !take(reIded, row));", "const added = after;"],
+  ["C a corrected id is a new row", C, ".filter(({ row }) => !take(reIded, row));", ";"],
+  ["C a held row answers for every row of the write", C, "if (h) h.taken = true; return !!h;", "return !!h;"],
   ["C a parallel row needs no words", C, "return carriesWords(line) ? null : fault('parallel-unworded', null);", "return null;"],
   ["C the words need no path", C, " && /[\\\\/]|\\.md\\b/i.test(m[2]))", ")"],
 ];

@@ -4153,7 +4153,7 @@ fn is_object_id(s: &str) -> bool {
 enum CommittedBlob {
     /// In this ref: its blob id and its size in bytes. `over`: the other ref holds a different copy, and this one is the newer
     /// (`newer_ref`). `fetched`: origin/main was fetched at this ring; when it was not, the ref is whatever the last fetch left.
-    At { rf: &'static str, id: String, len: u64, over: Option<&'static str>, fetched: bool },
+    At { rf: String, id: String, len: u64, over: Option<&'static str>, fetched: bool },
     /// In no ref, and origin/main was just fetched (or there is no repository, so no ref to miss): the working file is all there is.
     Untracked,
     /// In no local ref, and origin could not be fetched: nothing proves the path untracked, so the working file is not trusted.
@@ -4189,6 +4189,37 @@ fn newer_ref(p: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String>) ->
     }
 }
 
+/// A committed copy of `p` newer than either of DIGEST_REFS holds: the newest commit of the path in ANY ref (a pane's or the
+/// lander's branch, committed in its worktree and in neither origin/main nor the checkout's HEAD yet), when that commit is in
+/// neither ref's history and its file is not the one chosen. A held landing that is tried again writes its hand-back under the
+/// same name, and the older pushed copy was certified in its place. (where it is, its blob id, its size); None when there is none,
+/// when that commit removed the path, or when git cannot say.
+fn newer_elsewhere(p: &str, chosen: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String>) -> Option<(String, String, u64)> {
+    let newest = match git(&["log", "-1", "--all", "--format=%H", "--", p]) {
+        Ok(o) if o.code == 0 && is_object_id(o.stdout.trim()) => o.stdout.trim().to_string(),
+        _ => return None,
+    };
+    for rf in DIGEST_REFS {
+        match git(&["merge-base", "--is-ancestor", &newest, rf]) {
+            Ok(o) if o.code == 1 => {}
+            _ => return None,
+        }
+    }
+    let spec = format!("{newest}:{p}");
+    let id = match git(&["rev-parse", "--verify", "--quiet", &spec]) {
+        Ok(o) if o.code == 0 && is_object_id(o.stdout.trim()) && o.stdout.trim() != chosen => o.stdout.trim().to_string(),
+        _ => return None,
+    };
+    if !matches!(git(&["cat-file", "-t", &id]), Ok(o) if o.code == 0 && o.stdout.trim() == "blob") {
+        return None;
+    }
+    let len = match git(&["cat-file", "-s", &id]) {
+        Ok(o) if o.code == 0 => o.stdout.trim().parse::<u64>().ok()?,
+        _ => return None,
+    };
+    Some((format!("{}, a commit in neither origin/main nor HEAD", &newest[..9]), id, len))
+}
+
 fn committed_blob(p: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String>) -> CommittedBlob {
     let fetched = matches!(git(&["fetch", "--quiet", "origin", "main"]), Ok(o) if o.code == 0);
     let mut found: Vec<(&'static str, String, u64)> = Vec::new();
@@ -4213,15 +4244,22 @@ fn committed_blob(p: &str, git: &mut dyn FnMut(&[&str]) -> Result<GitOut, String
             _ => return CommittedBlob::Unknown(format!("git could not read the size of {spec}")),
         }
     }
-    if found.len() == 2 && found[0].1 != found[1].1 {
+    let chosen = if found.len() == 2 && found[0].1 != found[1].1 {
         let pick = newer_ref(p, git);
         let older = found[1 - pick].0;
         let (rf, id, len) = found.swap_remove(pick);
-        return CommittedBlob::At { rf, id, len, over: Some(older), fetched };
-    }
-    if !found.is_empty() {
+        Some((rf, id, len, Some(older)))
+    } else if found.is_empty() {
+        None
+    } else {
         let (rf, id, len) = found.swap_remove(0);
-        return CommittedBlob::At { rf, id, len, over: None, fetched };
+        Some((rf, id, len, None))
+    };
+    if let Some((rf, id, len, over)) = chosen {
+        return match newer_elsewhere(p, &id, git) {
+            Some((at, id, len)) => CommittedBlob::At { rf: at, id, len, over: Some(rf), fetched },
+            None => CommittedBlob::At { rf: rf.to_string(), id, len, over, fetched },
+        };
     }
     if fetched {
         return CommittedBlob::Untracked;
@@ -4866,6 +4904,17 @@ mod digest_committed_tests {
             let line = fx.line();
             assert!(line.contains(&format!("git-blob {} —", blob_of(newer))), "local {local}, pushed {pushed}: {line}");
         }
+    }
+
+    #[test]
+    fn a_newer_copy_committed_on_another_branch_wins_over_the_older_pushed_one() {
+        let fx = Fx::new();
+        fx.land(STALE);
+        let wt = fx.worktree("pane-a");
+        commit_at(&wt, P, PUSHED, "2031-01-01T10:00:00Z");
+        let line = fx.line();
+        assert!(line.contains(&format!("git-blob {} —", blob_of(PUSHED))), "a worktree's branch holds the newer commit of the path: {line}");
+        assert!(line.contains("origin/main holds an older one"), "the line must say which copy was passed over: {line}");
     }
 
     #[test]

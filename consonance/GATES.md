@@ -519,8 +519,10 @@ its 68 "no readable file" refusals were files that sat in a worktree and landed 
   two files differ, the ring hashes the newer: the copy in whichever of the two contains the other (a checkout ahead of origin holds
   the later file; one that has not pulled holds the earlier), and on lines that have split, the one committed later. The line says
   which: `committed at HEAD, the newer of two copies (origin/main holds an older one)`. Until 2026-12-22 `origin/main` won outright,
-  so a checkout ahead of origin had its older pushed copy certified. When origin could not be fetched and the copy comes from
-  `origin/main`, the line says the ref is the cached one.
+  so a checkout ahead of origin had its older pushed copy certified. A newer commit of the path on another branch (a worktree's,
+  in neither `origin/main` nor `HEAD` yet) wins over both, and the line names the commit. When origin could not be fetched and
+  the copy comes from `origin/main`, the line says the ref is the cached one. An uncommitted copy never outranks a committed
+  one: point at it by its absolute path.
 
 **How to answer it:** write the file where the pointer says, or correct the pointer, then ring again.
 
@@ -661,9 +663,10 @@ who needs the landing before the lap's end:
   pass is over. Only a Write of a new file is judged against the pass; an edit, and a first commit, are not.
 
 **READ FIRST names research.** A new packet carries a READ FIRST list: a heading `## READ FIRST …` (the list runs to the next
-heading of its level; a sub-heading stays inside it), or a line `READ FIRST: …` (to the next blank line). The list names the
-research the work rests on: a file under `research/` other than its index, a web address, or an arXiv id. A lap with none says
-so, and what was searched, on one line of the list:
+heading of its level; a sub-heading stays inside it), or a line `READ FIRST: …` (to the next blank line). The name is read in
+any case, after a list number, and as a bold line of its own. The list names the research the work rests on: a file under
+`research/` other than its index, a web address, or an arXiv id. A lap with none says so, and what was searched, on one line of
+the list or as two of its items:
 
     READ FIRST: no research found — searched: <where, and for what>
 
@@ -678,8 +681,9 @@ machine is `open`**, or **makes a row `parallel` without the words in the row**:
 
     PARALLEL: "<his words>" (<YYYY-MM-DD>, <the path that records them>)
 
-Only what the write itself opens is judged, by the file before and after: closing a row, editing an old one, and a ledger that
-already held two open rows are never refused. The status word alone is read, so closing one lap as `landed <sha>` and opening
+Only what the write itself opens is judged, by the file before and after: closing a row, editing an old one (its words, or a
+corrected id), and a ledger that already held two open rows are never refused. A second row under an id already open, and an
+open row moved to a machine where a lap is open, are rows the write opens. The status word alone is read, so closing one lap as `landed <sha>` and opening
 the next is one edit, whether or not that sha is on origin yet. Why: the reader keeps only the newest open row, so a second
 `open` row shut the first lap without a word, and its orders were refused later by gates that could not say why. Replayed over
 the ledger's 105 commits it refuses 13: nine second opens (eight on one machine in two days, unseen), one `parallel` with no

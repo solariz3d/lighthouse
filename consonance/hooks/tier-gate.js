@@ -563,20 +563,21 @@ function passState(id) {
 // THE RULE (decideReadFirst). The packet has a READ FIRST list: a heading (its block runs to the next heading of its own level or above, so a
 // sub-heading stays inside it), else a line "READ FIRST: …" (its block runs to a blank line or a heading; a bare "READ FIRST:" starts at its
 // first line that says anything). The block names research: a file in research/ that is not its index, a web address, or an arXiv id.
-// Or one line of it says none was found and what was searched. Fenced and ">"-quoted lines are shown, not said, as in the other rules.
+// Or the list says none was found and what was searched, on one line or as two of its items. The name is read in any case ("Read first"),
+// after a list number, and as a bold line of its own. Fenced and ">"-quoted lines are shown, not said, as in the other rules.
 // NOT RE-JUDGED: a packet that exists under an earlier date, and one whose text before this write the rule would itself have refused.
 // WHAT IT CANNOT KNOW, AND ALLOWS. Whether the research named is the right research, or exists; whether the search was made.
 const READ_SINCE = '2026-12-22';
 const NONE_FORM = 'READ FIRST: no research found — searched: <where, and for what>';
-const READ_HEAD = /^\s*#{1,6}\s*READ FIRST\b/;
+const READ_HEAD = /^\s*#{1,6}\s*(?:\d+[.)]\s*)?(?:\*\*)?READ FIRST\b/i;
 // "READ FIRST, every seat: …" is a list too; "READ FIRST opened: …" is what a hand-back answers
-const READ_LINE = /^\s*(?:[-*]\s*)?(?:\*\*)?READ FIRST\b(?!\s+opened)[^:]{0,60}:/;
+const READ_LINE = /^\s*(?:[-*]\s*|\d+[.)]\s*)?(?:\*\*)?READ FIRST\b(?!\s+opened)(?:[^:]{0,60}:|\s*\*\*\s*$)/i;
 const RESEARCH_FILE = /(?:^|[\s`"'“‘(\[/\\])research[/\\]([^\s`"'“”‘’()\[\]<>|]+?\.md)\b/gi;
 // the folder, then its files by their bare names: "in exo_memory/research/: a.md, b.md"
 const RESEARCH_FOLDER = /(?:^|[\s`"'“‘(\[/\\])research[/\\][`"'”’]?\s*:(.*)$/i;
 const PAPER = /\bhttps?:\/\/\w|\barXiv(?::\s*|\s+)\d+\.\d+/i;
-const NONE_FOUND = /\bno\s+research\b|\bnone\s+in\b[^.;]{0,60}\bresearch\b|\bno\b[^.;]{0,80}\bresearch\b[^.;]{0,80}\bfound\b|\b(?:nothing|none)\s+(?:was\s+|were\s+)?found\b|\bfound\s+(?:nothing|none)\b/i;
-const SEARCHED = /\b(?:searched|looked\s+(?:in|at|for|through)|grepped)\b[\s:]*(.*)$/i;
+const NONE_FOUND = /\bno\s+research\b|\bnone\s+in\b[^.;]{0,60}\bresearch\b|\bno\b[^.;]{0,80}\bresearch\b[^.;]{0,80}\b(?:found|exists?)\b|\bnothing\b|\bnone\s+(?:was\s+|were\s+)?found\b|\bfound\s+none\b/i;
+const SEARCHED = /\b(?:searched|searches|looked\s+(?:in|at|for|through)|grepped)\b[\s:]*(.*)$/i;
 /** The lines of the packet's READ FIRST list, wrapped lines joined, or null when it has none. */
 function readFirstBlock(text) {
   const said = [];
@@ -601,8 +602,9 @@ function readFirstBlock(text) {
 const isResearch = (p) => { const file = path.basename(p.replace(/\\/g, '/')); return /\w[^.]*\.md$/.test(file) && !/^index\.md$/i.test(file); };
 const namesResearch = (block) => block.some((l) => PAPER.test(l) || [...l.matchAll(RESEARCH_FILE)].some((m) => isResearch(m[1]))
   || ((RESEARCH_FOLDER.exec(l) || ['', ''])[1].match(/(?<![\w./\\-])[\w.-]+\.md\b/g) || []).some(isResearch));
-const saysNoneFound = (block) => block.some((l) => {
-  const m = NONE_FOUND.test(l) && SEARCHED.exec(l), where = m ? m[1].replace(/<[^>]*>/g, ' ').trim() : '';
+// the two may be one line of the list or two of its items: what counts is that the list says both
+const saysNoneFound = (block) => block.some((l) => NONE_FOUND.test(l)) && block.some((l) => {
+  const m = SEARCHED.exec(l), where = m ? m[1].replace(/<[^>]*>/g, ' ').trim() : '';
   return (where.match(/\w/g) || []).length >= 3 && !SPLIT_EMPTY.test(where);
 });
 /** The READ FIRST rule. text: the packet as it would be; name: its file name; prior: its text before this write (null for a new packet, left out
