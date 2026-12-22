@@ -12,7 +12,7 @@
 - L401 a749e16ab, two landings (`handback/p-l401-land-R_2026-12-22.md`, `handback/p-l401-land2-R_2026-12-22.md`): main.rs 34,460 lines to 3,676 in seven files; a message no longer pasted onto text in a box, with a waiting sign; the open and close buttons; the tools that delete or replace; the hook faults; the two gates.
 - **A first message for fresh seats** (his idea, 06:03): the app tells a seat that starts fresh to "look into the room" before anyone types. Why and how it did: `research/page_that_makes_a_seat_look_2026-12-22.md`, last section. Watch for the falsifier in `librarian/2026-12-22.laptop.md` (06:4x).
 - **Open by default** (his 06:42): our work and notes stay public, gaps in our own guards included. Held back: a real way into his machines until fixed, passwords, his email, other people's work.
-- **L's app is not on tonight's last build.** His restart, after the Third Place is done. If it did not happen before he left, L's first launch next time builds it.
+- **L's app is not on tonight's last build, on purpose.** He restarts L at the next work session on L (his 07:36), after pulling whatever D pushed. Until then L runs the build from before L401: no first message there yet.
 
 ## The Third Place, and the other repo: carry-the-flame (PRIVATE)
 Closed and pushed 07:33. Its night: `third_place/2026-12-22.laptop.md` (b7dc458d9). The film: pull `solariz3d/carry-the-flame` main (f7a4817) and read `handoffs/HANDOFF_2026-12-22-L.md` there. Both are for the Third Place on D. Rendered pictures and videos stay on L.
