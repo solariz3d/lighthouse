@@ -1,0 +1,6 @@
+warning: `consonance` (bin "consonance" test) generated 8 warnings (run `cargo fix --bin "consonance" -p consonance --tests` to apply 4 suggestions)
+test result: ok. 1936 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 863.65s
+test l370_fixed_seat_retire_tests::each_fixed_seat_resumes_from_its_own_transcript_and_passes_that_decision_to_its_pane ... ok
+test l370_fixed_seat_retire_tests::the_spawn_funnel_opens_the_pty_straight_after_its_flight ... ok
+test leave_wiring_tests::a_session_end_during_the_keepers_close_joins_it_and_does_not_exit_on_the_shutdown_bound ... ok
+test leave_wiring_tests::the_shutdown_block_reason_says_the_app_is_closing_its_seats ... ok
