@@ -8,7 +8,7 @@
  *
  *   node consonance/benches/bench.js find [what you want to do]       the fitting benches, best first; with no words, all of them by group
  *   node consonance/benches/bench.js show <name>                      its card: when to use it, settings, what comes out, past variations
- *   node consonance/benches/bench.js use <name> --<setting> <value>   run it in your own station
+ *   node consonance/benches/bench.js use <name> --<setting> <value>   run it in your own station; every bench also takes --out <folder> for the results and --seat <letter>
  *   node consonance/benches/bench.js new <group>/<name> [--card <file>]   make one: without a card it writes the form to fill in
  *   node consonance/benches/bench.js check [<name>]                   the card is whole and every variation's short example passes
  *   node consonance/benches/bench.js reset <name>                     clear your station of that bench, and nothing else
@@ -22,7 +22,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 const scratch = require('../tools/scratch.js');
 const { pidAlive } = require('../tools/heavy-run.js');
-const { cutLinks, isLink, refuse } = require('./lib/tree.js');
+const { cutLinks, isLink, ownEnv, refuse } = require('./lib/tree.js');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const CARDS = __dirname;
@@ -132,8 +132,10 @@ function find(cards, query) {
 }
 function show(c) {
   const set = Object.entries(c.inputs).map(([k, v]) => '  --' + k.padEnd(14) + v.what + (v.values ? ' [' + v.values.join(' | ') + ']' : '') + (v.required ? ' (needed)' : v.default !== undefined && v.default !== '' ? ' (else: ' + v.default + ')' : ''));
+  // Every bench takes these two; bench.js reads them itself, so they are on no card.
+  const both = [['out', 'the folder results go to (else: a dated one in your station, which reset clears)'], ['seat', 'your letter (else: read from the build folder the app gives you)']].map(([k, what]) => '  --' + k.padEnd(14) + what);
   const vs = c.variations.map((v) => '  ' + v.id.padEnd(18) + v.what + '\n' + ' '.repeat(20) + Object.entries(v.set).map(([k, x]) => '--' + k + ' ' + x).join(' '));
-  return [c.group + '/' + c.name, 'Use when: ' + c.use_when, '', 'Settings', ...set, '', 'Variations it covers', ...vs, '', 'Out: ' + c.out, 'Reset: ' + c.reset, ...(c.notes || []).map((n) => 'Note: ' + n), '', example(c)].join('\n');
+  return [c.group + '/' + c.name, 'Use when: ' + c.use_when, '', 'Settings', ...set, ...both, '', 'Variations it covers', ...vs, '', 'Out: ' + c.out, 'Reset: ' + c.reset, ...(c.notes || []).map((n) => 'Note: ' + n), '', example(c)].join('\n');
 }
 
 // ---- using ----
@@ -205,12 +207,12 @@ function reset(name, seat, { root, alive = pidAlive } = {}) {
     const was = readState(s);
     if (was && was.state === 'running' && alive(was.pid)) throw refuse('not cleared: this station is in use (process ' + was.pid + ')');
     const checkouts = fs.readdirSync(s.dir).map((n) => path.join(s.dir, n)).filter((d) => { try { return fs.statSync(path.join(d, '.git')).isFile(); } catch { return false; } });
-    const repos = checkouts.map((d) => { const r = spawnSync('git', ['-C', d, 'rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8', windowsHide: true }); return r.status === 0 ? r.stdout.trim() : null; });
+    const repos = checkouts.map((d) => { const r = spawnSync('git', ['-C', d, 'rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8', env: ownEnv(), windowsHide: true }); return r.status === 0 ? r.stdout.trim() : null; });
     const r = scratch.removeLooked(s.dir, (aside) => { const h = scratch.holdOf(aside); if (h) return 'it is held: ' + h.why; cutLinks(aside); return null; });
     if (!r.removed) throw refuse('not cleared: ' + r.why);
     // git still lists the checkout that stood here; take that one entry away, never "prune", which would drop other seats' too.
     // Forward slashes: git finds the entry of a folder that is gone only when the path is spelled its way.
-    const kept = checkouts.filter((d, i) => repos[i] && spawnSync('git', ['--git-dir', repos[i], 'worktree', 'remove', '--force', d.replace(/\\/g, '/')], { windowsHide: true }).status !== 0);
+    const kept = checkouts.filter((d, i) => repos[i] && spawnSync('git', ['--git-dir', repos[i], 'worktree', 'remove', '--force', d.replace(/\\/g, '/')], { env: ownEnv(), windowsHide: true }).status !== 0);
     return 'cleared ' + s.dir + (kept.length ? '; git still lists ' + kept.join(', ') : '');
   });
 }
@@ -218,7 +220,7 @@ function reset(name, seat, { root, alive = pidAlive } = {}) {
 // ---- making ----
 const FORM = {
   use_when: '', words: [], inputs: { example: { what: '', required: true } }, out: '', reset: '',
-  variations: [{ id: '', what: 'what is different in it', set: { example: '' }, job: 'the past job that needed it: its hand-back' }, { id: '', what: '', set: {}, job: '' }],
+  variations: [{ id: '', what: 'what is different in it', set: { example: '' }, job: 'the past job that needed it: the name of its file in exo_memory/handback' }, { id: '', what: '', set: {}, job: '' }],
   different_because: '',
 };
 const RUN = `'use strict';
@@ -236,7 +238,7 @@ const { test } = require('node:test');
 const assert = require('node:assert');
 ${ids.map((id) => `\ntest('${id}: say what must come out', () => { assert.fail('not written yet'); });`).join('')}
 `;
-function make(where, cardFile, { dir = CARDS, root = scratch.scratchRoot(), seat = '' } = {}) {
+function make(where, cardFile, { dir = CARDS, root = scratch.scratchRoot(), seat = '', handbacks = path.join(REPO, 'exo_memory', 'handback') } = {}) {
   const [group, name, more] = String(where).split('/');
   if (more !== undefined || !NAME.test(group || '') || !NAME.test(name || '')) throw refuse('new takes <group>/<name>, lower-case words joined by -');
   const t = tied(group + ' ' + name); if (t.length) throw refuse('the name holds ' + t.join(', ') + '; name the purpose');
@@ -250,6 +252,8 @@ function make(where, cardFile, { dir = CARDS, root = scratch.scratchRoot(), seat
   }
   let card; try { card = JSON.parse(fs.readFileSync(cardFile, 'utf8')); } catch (e) { throw refuse('the card could not be read: ' + e.message); }
   const wrong = problems(card);
+  const real = (job) => (String(job).match(/[\w.-]+/g) || []).some((w) => fs.existsSync(path.join(handbacks, w.replace(/(\.md)?\.?$/, '') + '.md')));
+  for (const v of Array.isArray(card.variations) ? card.variations : []) if (v && v.job && !real(v.job)) wrong.push('variations (' + v.id + '): its past job names no file in ' + handbacks + ', got ' + JSON.stringify(v.job));
   if (wrong.length) throw refuse('not made yet. The card still needs:\n  ' + wrong.join('\n  '));
   const near = twins(card, cards);
   if (near.length && !String(card.different_because || '').trim()) throw refuse('not made: this is close to\n' + near.map((n) => line(n.card)).join('\n') + '\nIf the purpose is the same, add your variation to that card, its script and its check. If it is different, say how in different_because.');
@@ -267,7 +271,7 @@ function make(where, cardFile, { dir = CARDS, root = scratch.scratchRoot(), seat
 function check(card) {
   const wrong = problems(card, card.dir);
   if (wrong.length) return { ok: false, text: card.name + ' is not whole:\n  ' + wrong.join('\n  ') };
-  const env = { ...process.env }; delete env.NODE_TEST_CONTEXT;
+  const env = ownEnv(); delete env.NODE_TEST_CONTEXT;
   const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', path.join(card.dir, 'check.test.js')], { encoding: 'utf8', env, windowsHide: true, maxBuffer: 1 << 26 });
   const ran = new Set([...r.stdout.matchAll(/^\s*ok \d+ - ([a-z0-9-]+):.*$/gm)].filter((m) => !/# (SKIP|TODO)/i.test(m[0])).map((m) => m[1])), missing = card.variations.filter((v) => !ran.has(v.id)).map((v) => v.id);
   const ok = r.status === 0 && !missing.length;
@@ -279,7 +283,7 @@ const monday = (d) => { const x = new Date(d); x.setUTCDate(x.getUTCDate() - ((x
 function report({ repo = REPO, dir = CARDS, root = scratch.scratchRoot(), now = Date.now(), weeks = 8 } = {}) {
   const since = monday(now - (weeks - 1) * 7 * 864e5);
   const added = (args) => {
-    const r = spawnSync('git', ['-C', repo, 'log', '--no-renames', '--diff-filter=A', '--format=@%cI', '--name-only', ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true });
+    const r = spawnSync('git', ['-C', repo, 'log', '--no-renames', '--diff-filter=A', '--format=@%cI', '--name-only', ...args], { encoding: 'utf8', env: ownEnv(), maxBuffer: 1 << 28, windowsHide: true });
     if (r.status !== 0) throw new Error('git log failed: ' + r.stderr);
     const first = new Map(); let at = '';
     for (const l of r.stdout.split(/\r?\n/)) { if (l.startsWith('@')) at = l.slice(1); else if (l) first.set(l, at); }   // newest first, so the last one kept is the first time
@@ -324,7 +328,7 @@ async function cli(argv) {
   if (cmd === 'new' && words[0]) return say(make(words[0], o.card, { seat: o.seat || '' }).text);
   if (cmd === 'check') { let bad = 0; for (const c of words[0] ? [cardCalled(words[0])] : readCards()) { const r = check(c); console.log(r.text); if (!r.ok) bad++; } return bad ? 1 : 0; }
   if (cmd === 'report') return say(reportText(report()));
-  console.error('bench.js: find [words] | show <name> | use <name> --<setting> <value> | new <group>/<name> [--card <file>] | check [<name>] | reset <name> | report');
+  console.error('bench.js: find [words] | show <name> | use <name> --<setting> <value> [--out <folder>] [--seat <letter>] | new <group>/<name> [--card <file>] | check [<name>] | reset <name> [--seat <letter>] | report');
   return 2;
 }
 module.exports = { readCards, problems, rank, twins, find, show, settings, seatLetter, stationOf, claim, use, reset, make, check, report, reportText, flags };

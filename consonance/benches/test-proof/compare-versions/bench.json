@@ -9,7 +9,7 @@
     "take": { "what": "<commit>:<file>,<file>: put these files on every version as they are at that commit, such as the new tests on the old code" },
     "append": { "what": "<file in the project>=<file holding the text>, with commas: add your own test rows at the end of a file" },
     "overlay": { "what": "a folder laid over every version" },
-    "repo": { "what": "a folder in the project's checkout; it is only read", "default": "." },
+    "repo": { "what": "a folder in the project's checkout; your files are not changed, and a first use adds a worktree entry to its .git", "default": "." },
     "cargo-dir": { "what": "the folder holding Cargo.toml, when it is not the usual one" },
     "home": { "what": "the home folder the tests see: real, empty, or a folder to copy", "default": "real" },
     "minutes": { "what": "stop one run after this long", "default": "30" }

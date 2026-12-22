@@ -68,6 +68,11 @@ test('named-test: caught by another test than the one written for it is said', a
   assert.strictEqual(r.exit, 1);
 });
 
+test('the example row on the card works as written', async () => {
+  const row = JSON.parse(require('./bench.json').notes.find((n) => n.startsWith('Example row: ')).slice(13));
+  const r = await use({ rows: P.file('f11.json', [row]), node: 'sum.test.js' });
+  assert.match(r.said, /caught +two swaps +\(2 red\)/);
+});
 test('nothing runs when a row does not fit, and every such row is named', async () => {
   await assert.rejects(use({ rows: P.file('g1.json', [ADD, ['gone', 'sum.js', 'no such text', 'x'], ['no file', 'nope.js', 'a', 'b']]), node: 'sum.test.js' }), (e) => /gone[\s\S]*not there[\s\S]*no file[\s\S]*there is no nope\.js/.test(e.message) && !/add takes/.test(e.message));
 });

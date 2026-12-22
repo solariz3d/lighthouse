@@ -7,13 +7,14 @@ const path = require('path');
 const { execFileSync, spawnSync } = require('child_process');
 const scratch = require('../tools/scratch.js');
 const B = require('./bench.js');
+const { ownEnv } = require('./lib/tree.js');
 
 const card = (over = {}) => ({
   use_when: 'You want to time how long a command takes, several times over, on a quiet machine.',
   words: ['how long does it take', 'measure speed', 'is it faster than before'],
   inputs: { command: { what: 'the command to time', required: true }, runs: { what: 'how many times', default: '5' }, warm: { what: 'run once first', values: ['yes', 'no'], default: 'yes' } },
   out: 'the times, and their middle', reset: 'nothing is kept',
-  variations: [{ id: 'plain', what: 'one command', set: { command: 'x' }, job: 'D751 slots' }, { id: 'cold', what: 'without a warm run', set: { command: 'x', warm: 'no' }, job: 'D729' }],
+  variations: [{ id: 'plain', what: 'one command', set: { command: 'x' }, job: 'p-one, the slots' }, { id: 'cold', what: 'without a warm run', set: { command: 'x', warm: 'no' }, job: 'p-two.md' }],
   ...over,
 });
 const RUN = "exports.run = async ({ inputs, station, log }) => { require('fs').writeFileSync(require('path').join(station, 'f.txt'), inputs.command); log('ran ' + inputs.command); if (inputs.command === 'boom') throw new Error('boom'); return 0; };\n";
@@ -21,14 +22,16 @@ const RUN = "exports.run = async ({ inputs, station, log }) => { require('fs').w
 function room(t, cards = { 'timing/time-it': card() }) {
   const base = scratch.mkdtemp('bench-test-'), dir = path.join(base, 'cards'), root = path.join(base, 'root');
   t.after(() => scratch.rm(base));
-  fs.mkdirSync(dir); fs.mkdirSync(root);
+  const handbacks = path.join(base, 'handback');
+  for (const d of [dir, root, handbacks]) fs.mkdirSync(d);
+  for (const f of ['p-one.md', 'p-two.md']) fs.writeFileSync(path.join(handbacks, f), 'x');
   for (const [at, c] of Object.entries(cards)) {
     fs.mkdirSync(path.join(dir, at), { recursive: true });
     fs.writeFileSync(path.join(dir, at, 'bench.json'), JSON.stringify(c)); fs.writeFileSync(path.join(dir, at, 'run.js'), RUN);
     fs.writeFileSync(path.join(dir, at, 'check.test.js'), "const { test } = require('node:test');\n" + c.variations.map((v) => `test('${v.id}: works', () => {});\n`).join(''));
   }
   const file = (o) => { const p = path.join(base, 'card.json'); fs.writeFileSync(p, JSON.stringify(o)); return p; };
-  return { base, dir, root, file, station: path.join(root, 'benches', 'time-it', 'T') };
+  return { base, dir, root, handbacks, file, station: path.join(root, 'benches', 'time-it', 'T') };
 }
 const quiet = { log: () => {} };
 
@@ -86,6 +89,11 @@ test('new shows a near-twin and stops, until the maker says how it differs', (t)
   assert.throws(() => B.make('timing/clock', r.file(twin), r), /close to\n {2}time-it/);
   assert.ok(!fs.existsSync(path.join(r.dir, 'timing/clock')));
   assert.strictEqual(B.make('timing/clock', r.file({ ...twin, different_because: 'it times a page' }), r).made, true);
+});
+test('new refuses a past job that names no file among the hand-backs, and says which', (t) => {
+  const r = room(t, {}), [one, two] = card().variations;
+  for (const job of ['x', 'p-nine.md', '..', 'handback']) assert.throws(() => B.make('timing/time-it', r.file(card({ variations: [one, { ...two, job }] })), r), /\(cold\): its past job names no file/, job);
+  assert.ok(!fs.existsSync(path.join(r.dir, 'timing')));
 });
 test('a new bench is not whole until its script and examples are written, and its making is recorded', (t) => {
   const r = room(t, {});
@@ -168,7 +176,7 @@ test('reset leaves a held station, and one in use, as they are', (t) => {
   assert.ok(fs.existsSync(path.join(r.station, 'deep', 'keep.txt')));
 });
 test('reset takes its own checkout off git\'s list and leaves the others on it', (t) => {
-  const r = filled(t), repo = path.join(r.base, 'repo'), git = (...a) => execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@localhost', ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const r = filled(t), repo = path.join(r.base, 'repo'), git = (...a) => execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@localhost', ...a], { encoding: 'utf8', env: ownEnv(), stdio: ['ignore', 'pipe', 'pipe'] });
   fs.mkdirSync(repo); git('init', '-q'); git('commit', '-q', '--allow-empty', '-m', 'x');
   git('worktree', 'add', '-q', '--detach', path.join(r.station, 'tree-1')); git('worktree', 'add', '-q', '--detach', path.join(r.base, 'away'));
   fs.renameSync(path.join(r.base, 'away'), path.join(r.base, 'on-a-drive-not-plugged-in'));
@@ -178,6 +186,19 @@ test('reset takes its own checkout off git\'s list and leaves the others on it',
   assert.match(left, /away/);
 });
 
+test('show names the two settings every bench takes', () => {
+  for (const c of B.readCards()) { const s = B.show(c); assert.match(s, /^ {2}--out .*results/m); assert.match(s, /^ {2}--seat .*letter/m); }
+});
+test('check and report ask about their own project when git\'s variables name another', (t) => {
+  const r = room(t), other = path.join(r.base, 'other'), was = process.env.GIT_DIR;
+  execFileSync('git', ['init', '-q', other], { env: ownEnv() });
+  fs.writeFileSync(path.join(r.dir, 'timing/time-it/check.test.js'), "const { test } = require('node:test');\nfor (const id of ['plain:', 'cold:']) test(id + ' no GIT_DIR', () => require('assert').ok(!process.env.GIT_DIR));\n// 'plain: 'cold:\n");
+  process.env.GIT_DIR = path.join(other, '.git');
+  try {
+    assert.strictEqual(B.check(B.readCards(r.dir)[0]).ok, true);
+    assert.ok(B.report({ dir: r.dir, root: r.root }).table.some(([, , jobs]) => jobs > 0), 'an empty project has no jobs, and no log either');
+  } finally { if (was === undefined) delete process.env.GIT_DIR; else process.env.GIT_DIR = was; }
+});
 test('the seat is read from the build folder the app gives it, and never guessed', () => {
   assert.strictEqual(B.seatLetter({ CARGO_TARGET_DIR: path.join('/s', '.build', 'q') }), 'Q');
   assert.strictEqual(B.seatLetter({}, 'b'), 'B');
@@ -186,7 +207,7 @@ test('the seat is read from the build folder the app gives it, and never guessed
 });
 test('report counts new benches, jobs and uses by week, and names a bench unused for four weeks', (t) => {
   const r = room(t), repo = path.join(r.base, 'repo'), dir = path.join(repo, 'consonance/benches');
-  const git = (at, ...a) => execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@localhost', ...a], { env: { ...process.env, GIT_COMMITTER_DATE: at, GIT_AUTHOR_DATE: at }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const git = (at, ...a) => execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@localhost', ...a], { env: { ...ownEnv(), GIT_COMMITTER_DATE: at, GIT_AUTHOR_DATE: at }, stdio: ['ignore', 'pipe', 'pipe'] });
   fs.mkdirSync(path.join(repo, 'exo_memory/handback'), { recursive: true }); git('2026-01-05T12:00:00Z', 'init', '-q');
   const add = (at, files) => { for (const f of files) { const p = path.join(repo, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(card())); } git(at, 'add', '-A'); git(at, 'commit', '-q', '-m', 'x'); };
   add('2026-01-06T12:00:00Z', ['consonance/benches/g/old-one/bench.json', 'exo_memory/handback/a.md', 'exo_memory/handback/b.md']);

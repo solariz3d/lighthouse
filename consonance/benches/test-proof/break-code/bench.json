@@ -2,12 +2,12 @@
   "use_when": "You want to know whether the tests would notice if this code were wrong: plant faults one at a time and see which go red.",
   "words": ["mutation run, mutants, mutate", "does the test catch it, killed or survived", "break the code on purpose, broken versions", "prove a new test bites", "check somebody's tests in a review"],
   "inputs": {
-    "rows": { "what": "a .json or .js file listing the faults: [name, file, from, to], or { name, file, from, to, nth, also, node, cargo, expect }", "required": true, "like": "faults.json" },
+    "rows": { "what": "a .json file holding the list of faults, or a .js file that exports it: [name, file, from, to], or an object as in the example row below", "required": true, "like": "faults.json" },
     "node": { "what": "test files to run, with commas, as paths in the project" },
     "cargo": { "what": "the words after cargo, in quotes, such as \"test --bin app -- graph::\"" },
     "ref": { "what": "the commit or branch to break, or several joined with +", "default": "HEAD" },
     "working": { "what": "lay your uncommitted files over HEAD first", "values": ["no", "yes"], "default": "no" },
-    "repo": { "what": "a folder in the project's checkout; it is only read", "default": "." },
+    "repo": { "what": "a folder in the project's checkout; your files are not changed, and a first use adds a worktree entry to its .git", "default": "." },
     "file": { "what": "the file for every row that names none" },
     "only": { "what": "run only these rows: numbers, or the first word of the name, with commas" },
     "cargo-dir": { "what": "the folder holding Cargo.toml, when it is not the usual one" },
@@ -17,6 +17,8 @@
   "out": "One line per fault: caught, SURVIVED, WRONG TEST or DID NOT RUN. faults.tsv names the red tests, with a log per run beside it. Exit 0 only when every fault was caught.",
   "reset": "Each fault is taken out before the next, and the checkout is put back on its commit. Your own files are never written.",
   "notes": [
+    "Example row: {\"name\": \"two swaps\", \"file\": \"sum.js\", \"from\": \"(a, b) =>\", \"to\": \"(a) =>\", \"nth\": 1, \"also\": [{\"from\": \"a === b\", \"to\": \"false\"}], \"expect\": \"adds\"}",
+    "In a row: nth says which one, when the text is there more than once; also is more swaps made at the same time, in the same file unless one names its own; expect is part of the name of the test that must go red; node or cargo are that row's own tests.",
     "The tests run on the unbroken code first. If they are not green there, or match no test, nothing else runs.",
     "A fault that does not build is DID NOT RUN, never caught. Reword it so that it builds.",
     "Rows that do not fit the code are all named before anything runs."

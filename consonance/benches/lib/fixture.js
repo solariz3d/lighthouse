@@ -5,6 +5,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const scratch = require('../../tools/scratch.js');
 const bench = require('../bench.js');
+const { ownEnv } = require('./tree.js');
 
 const FILES = {
   'sum.js': "exports.sum = (a, b) => a + b;\nexports.same = (a, b) => a === b;\nexports.home = () => require('os').homedir();\n",
@@ -16,7 +17,7 @@ const FILES = {
   '.gitignore': 'target/\nCargo.lock\n',
 };
 function write(dir, files) { for (const [f, t] of Object.entries(files)) { const p = path.join(dir, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); } }
-const git = (dir, ...a) => execFileSync('git', ['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@localhost', '-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false', ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+const git = (dir, ...a) => execFileSync('git', ['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@localhost', '-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false', ...a], { encoding: 'utf8', env: ownEnv(), stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 function commit(repo, files, message = 'x') { write(repo, files); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', message); return git(repo, 'rev-parse', 'HEAD'); }
 
 /** { root, repo, run }: run(name, settings) uses a bench in a scratch root of its own, with a lock folder of its own, and returns { exit, said, out, station }. */

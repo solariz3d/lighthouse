@@ -16,8 +16,21 @@ const { tempEnv } = require(path.join(TOOLS, 'scratch.js'));
 const refuse = (why) => Object.assign(new Error(why), { refused: true });
 const list = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
 
+/** The environment without git's own variables. Git sets GIT_DIR and others for whatever a hook starts, and they beat -C and the current folder: a bench
+ *  started from a hook would work on the caller's checkout. Git names them itself, so a new one is covered. Windows reads names in any case. */
+let gitsOwn;
+function ownEnv(env = process.env) {
+  if (!gitsOwn) {
+    const r = spawnSync('git', ['rev-parse', '--local-env-vars'], { encoding: 'utf8', windowsHide: true });
+    if (r.error) throw r.error;
+    const names = r.stdout.split(/\s+/).filter(Boolean);
+    if (r.status !== 0 || !names.includes('GIT_DIR')) throw new Error('git did not name its own variables, so nothing was started: ' + r.stderr);
+    gitsOwn = new Set(names);
+  }
+  return Object.fromEntries(Object.entries(env).filter(([k]) => !gitsOwn.has(k.toUpperCase())));
+}
 function tryGit(dir, args) {
-  return spawnSync('git', ['-C', dir, '-c', 'core.longpaths=true', '-c', 'core.hooksPath=' + path.join(__dirname, 'no-hooks'), ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true });
+  return spawnSync('git', ['-C', dir, '-c', 'core.longpaths=true', '-c', 'core.hooksPath=' + path.join(__dirname, 'no-hooks'), ...args], { encoding: 'utf8', env: ownEnv(), maxBuffer: 1 << 28, windowsHide: true });
 }
 function git(dir, args) {
   const r = tryGit(dir, args);
@@ -79,6 +92,7 @@ const commitOf = (repo, ref) => {
 function openTree(station, repo) {
   const { top, common } = repoOf(repo);
   const tree = path.join(station, 'tree-' + crypto.createHash('sha1').update(path.resolve(common).toLowerCase()).digest('hex').slice(0, 6));
+  if (isLink(tree)) throw refuse(tree + ' is a link, so the bench will not work in it. Take it away: bench.js reset, with this bench\'s name');
   let made = false;
   if (!fs.existsSync(path.join(tree, '.git'))) { git(top, ['worktree', 'add', '--detach', '-q', tree, 'HEAD']); made = true; }
   return { tree, top, made };
@@ -181,7 +195,7 @@ async function runTests(spec, { tree, station, logDir, label }) {
   removeInside(station, work);
   fs.mkdirSync(path.join(work, 'tmp'), { recursive: true });
   fs.mkdirSync(logDir, { recursive: true });
-  const env = { ...process.env, ...tempEnv(path.join(work, 'tmp')) };
+  const env = { ...ownEnv(), ...tempEnv(path.join(work, 'tmp')) };
   delete env.NODE_TEST_CONTEXT;   // a test file started below a test runner prints no names when it inherits this
   if (spec.home !== 'real') {
     const home = path.join(work, 'home');
@@ -214,4 +228,4 @@ async function runTests(spec, { tree, station, logDir, label }) {
   return { state: none.length ? 'none' : parts.some((p) => p.state === 'red') ? 'red' : 'green', why: none.map((p) => p.why).join('; '), results, ok: names('ok'), fails: names('fail'), seconds: Math.round((Date.now() - t0) / 100) / 10 };
 }
 
-module.exports = { refuse, list, git, repoOf, commitOf, isLink, cutLinks, removeInside, dirt, leftIn, clean, openTree, stand, layWorking, insideTree, readNode, readCargo, testSpec, beHeavy, runTests };
+module.exports = { refuse, list, ownEnv, git, repoOf, commitOf, isLink, cutLinks, removeInside, dirt, leftIn, clean, openTree, stand, layWorking, insideTree, readNode, readCargo, testSpec, beHeavy, runTests };
