@@ -1097,3 +1097,168 @@ test('(e) a commit that is only on this machine keeps the worktree, at the plan 
     assert.equal(J.removalFacts(w.wt).onlyHere, 0, 'control: on a remote branch it is not only here');
   } finally { scratch.rm(s.root); }
 });
+
+// ---- D762 janfix: what only a worktree remembers, a note in its build folder, one unreadable folder, the ledger line before the act ----
+const OWN = 'a commit only its own history names';
+/** The act, asked about `x` though no plan of now would name it: what it does alone. */
+const actOn = (s, x, extra = {}) => J.apply({ at: new Date(NOW).toISOString(), classes: x }, s.opts(extra));
+const entryE = (s, w) => ({ path: w.wt, root: s.wts, lap: path.basename(w.wt), bytes: 1, main: w.repo });
+/** A commit made in the worktree that no branch, tag or remote holds. */
+function looseCommit(w) {
+  git(w.wt, 'checkout', '-q', '--detach'); put(path.join(w.wt, 'draft.txt')); git(w.wt, 'add', '.'); git(w.wt, 'commit', '-q', '-m', 'draft');
+  return git(w.wt, 'rev-parse', 'HEAD');
+}
+
+test('(e) a commit only the worktree\'s own history names keeps it, at the plan and at the act', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-moved', true), c = looseCommit(w);
+    git(w.wt, 'checkout', '-q', '--detach', 'main'); ageWt(w.wt, 5);
+    const p = J.plan(s.opts());
+    assert.deepEqual([paths(p.classes.e), p.kept.e[OWN]], [[], [w.wt]]);
+    const r = actOn(s, { e: [entryE(s, w)] });
+    assert.equal(r.done.e.n, 0); assert.equal(whys(r), 'changed since the plan');
+    git(w.repo, 'tag', 'kept', c);
+    assert.deepEqual(paths(J.plan(s.opts()).classes.e), [w.wt], 'control: a tag holds the commit, so the worktree may go');
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a commit only a ref of the worktree\'s own names keeps it', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-ref', true);
+    git(w.wt, 'update-ref', 'refs/worktree/kept', git(w.wt, 'commit-tree', '-m', 'aside', 'HEAD^{tree}')); ageWt(w.wt, 5);
+    assert.deepEqual(J.plan(s.opts()).kept.e[OWN], [w.wt]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a worktree whose history was cut short keeps a commit only the start of its first line names', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-cut', true); looseCommit(w); git(w.wt, 'checkout', '-q', '--detach', 'main');
+    const log = path.join(git(w.wt, 'rev-parse', '--absolute-git-dir'), 'logs', 'HEAD'), lines = fs.readFileSync(log, 'utf8').trim().split('\n');
+    fs.writeFileSync(log, lines.at(-1) + '\n'); ageWt(w.wt, 5);
+    assert.deepEqual(J.plan(s.opts()).kept.e[OWN], [w.wt]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a worktree whose own history cannot be read is kept', () => {
+  const s = sandbox(), real = fs.readFileSync;
+  try {
+    const w = repoWithWorktree(s, 'lap-shut', true); ageWt(w.wt, 5);
+    fs.readFileSync = (p, ...a) => { if (/[\\/]logs[\\/]HEAD$/.test(String(p))) throw Object.assign(new Error('shut'), { code: 'EACCES' }); return real(p, ...a); };
+    const p = J.plan(s.opts()); fs.readFileSync = real;
+    assert.deepEqual([paths(p.classes.e), p.kept.e[OWN]], [[], [w.wt]]);
+    assert.deepEqual(paths(J.plan(s.opts()).classes.e), [w.wt], 'control: readable, it goes');
+  } finally { fs.readFileSync = real; scratch.rm(s.root); }
+});
+
+test('GUARD (e) a commit git has already tidied away does not keep a worktree for ever', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-gone', true), log = path.join(git(w.wt, 'rev-parse', '--absolute-git-dir'), 'logs', 'HEAD');
+    fs.appendFileSync(log, `${'ab'.repeat(20)} ${git(w.wt, 'rev-parse', 'HEAD')} t <t@t> 1700000000 +0000\tcheckout: back\n`); ageWt(w.wt, 5);
+    assert.deepEqual(paths(J.plan(s.opts()).classes.e), [w.wt]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a note saved in a worktree\'s build folder keeps the worktree, and the report names the note', () => {
+  const s = sandbox();
+  try {
+    const w = ignoringWorktree(s, 'lap-note'), note = put(path.join(target(path.join(w.wt, 'target')), 'findings.md'), 'the only copy'); ageWt(w.wt, 5);
+    const p = J.plan(s.opts()), lines = []; J.report(p, (l) => lines.push(l));
+    assert.deepEqual(paths(p.classes.e), []);
+    assert.ok(lines.some((l) => l.includes('target/findings.md') && !l.includes('a.rlib')), lines.join('\n'));
+    const r = actOn(s, { e: [entryE(s, w)] });
+    assert.equal(fs.existsSync(note), true); assert.match(whys(r), /findings\.md/);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(d) a note saved in the build folder of a worktree that stays keeps the build folder, at the plan and at the act', () => {
+  const s = sandbox();
+  try {
+    const w = ignoringWorktree(s, 'lap-stays'), t = target(path.join(w.wt, 'target')); put(path.join(w.wt, 'loose.txt')); ageWt(w.wt, 5);
+    const before = J.plan(s.opts()); assert.deepEqual(paths(before.classes.d), [t], 'control: without a note it goes');
+    const note = put(path.join(t, 'findings.md'), 'the only copy'); ageWt(w.wt, 5);
+    assert.deepEqual(J.plan(s.opts()).kept.d['something in it that cargo did not write'], [t]);
+    const r = J.apply(before, s.opts());
+    assert.equal(fs.existsSync(note), true); assert.match(whys(r), /did not write/);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(d)(e) a build folder that cannot be read keeps itself and its worktree, and the rest of the plan stands', () => {
+  const s = sandbox(), real = fs.readdirSync;
+  try {
+    const [shut, stays, free] = ['lap-shut', 'lap-stays', 'lap-free'].map((n) => ignoringWorktree(s, n));
+    const t = [shut, stays].map((w) => target(path.join(w.wt, 'target'))); put(path.join(stays.wt, 'loose.txt')); for (const w of [shut, stays, free]) ageWt(w.wt, 5);
+    fs.readdirSync = (p, ...rest) => { if (t.includes(path.resolve(String(p)))) throw Object.assign(new Error('shut'), { code: 'EACCES' }); return real(p, ...rest); };
+    const p = J.plan(s.opts());
+    assert.deepEqual([paths(p.classes.e), paths(p.classes.d)], [[free.wt], []]);
+    assert.match(J.removalFacts(shut.wt).ignored.join(), /target.*could not be read/);
+  } finally { fs.readdirSync = real; scratch.rm(s.root); }
+});
+
+/** What the ledger says of one kind of removal, in order: [[key, path], ...]. */
+const told = (s, kind) => ledger(s).flatMap((l) => Object.keys(l).filter((k) => k.endsWith('_' + kind)).map((k) => [k, l[k]]));
+
+test('(e) git refusing a removal leaves two ledger lines: what was to go with its HEAD, and that it did not', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-refused', true); put(path.join(w.wt, 'wip.txt')); ageWt(w.wt, 5);
+    const r = actOn(s, { e: [entryE(s, w)] }, { removalFacts: (wt) => ({ ...J.removalFacts(wt), clean: true }) });
+    assert.equal(r.errors.length, 1);
+    assert.deepEqual(told(s, 'worktree'), [['removing_worktree', w.wt], ['not_removed_worktree', w.wt]]);
+    const [before, after] = ledger(s);
+    assert.deepEqual([before.head, before.branch], [git(w.wt, 'rev-parse', 'HEAD'), 'b-lap-refused']);
+    assert.equal(after.still_listed, true); assert.ok(after.why);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a removal that fails half-way can be undone from the ledger', { skip: process.platform !== 'win32' && 'only Windows holds a folder a program stands in' }, async () => {
+  const s = sandbox(); let child;
+  try {
+    const w = repoWithWorktree(s, 'lap-half', true), sub = path.join(w.wt, 'sub');
+    put(path.join(sub, 't.txt')); git(w.wt, 'add', '.'); git(w.wt, 'commit', '-q', '-m', 'sub'); git(w.repo, 'merge', '-q', 'b-lap-half'); ageWt(w.wt, 5);
+    child = require('child_process').spawn(process.execPath, ['-e', 'console.log(1); setTimeout(() => {}, 60000)'], { cwd: sub, stdio: ['ignore', 'pipe', 'ignore'] });
+    await new Promise((go) => child.stdout.once('data', go));
+    const r = J.apply(J.plan(s.opts()), s.opts());
+    assert.match(r.errors[0].error, /part of it is gone/);
+    const line = ledger(s).find((l) => l.not_removed_worktree); assert.equal(line.still_listed, false);
+    child.kill(); await new Promise((go) => child.once('exit', go)); scratch.rm(w.wt);
+    git(line.repo, 'worktree', 'add', '-q', '--detach', line.not_removed_worktree, line.head);
+    assert.equal(fs.existsSync(path.join(sub, 't.txt')), true);
+  } finally { if (child) child.kill(); scratch.rm(s.root); }
+});
+
+test('(d)(f) the ledger names a build folder and a blob before they go, and says after what came of it', () => {
+  const s = sandbox();
+  try {
+    const t = target(path.join(s.wts, 'lap-t', 'target')); age(t, 5); const b = blobOf(s, 'told', { unlinked: true });
+    let atD, atF;
+    justBefore(t, () => { atD = told(s, 'build'); }, () => J.apply(J.plan(s.opts()), s.opts()));
+    justBefore(b.blob, () => { atF = told(s, 'blob'); }, () => actOn(s, { f: J.plan(s.opts({ now: FNOW })).classes.f }, { now: FNOW }));
+    assert.deepEqual([atD, atF], [[['removing_build', t]], [['removing_blob', b.blob]]]);
+    assert.deepEqual([told(s, 'build').at(-1), told(s, 'blob').at(-1)], [['removed_build', t], ['removed_blob', b.blob]]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(d) a build folder that changed at the last moment is put back, and the ledger says it was not removed', () => {
+  const s = sandbox();
+  try {
+    const t = target(path.join(s.wts, 'lap-back', 'target')); age(t, 5);
+    justBefore(t, () => put(path.join(t, 'debug', 'new.o')), () => J.apply(J.plan(s.opts()), s.opts()));
+    assert.equal(fs.existsSync(t), true);
+    assert.deepEqual(told(s, 'build'), [['removing_build', t], ['not_removed_build', t]]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(d) a build folder only part of which could be deleted is said in the ledger', () => {
+  const s = sandbox(), real = fs.rmSync;
+  try {
+    const t = target(path.join(s.wts, 'lap-part', 'target')); age(t, 5); const p = J.plan(s.opts());
+    fs.rmSync = (q, ...a) => { if (String(q).startsWith(t + '.removing-')) throw Object.assign(new Error('busy'), { code: 'EBUSY' }); return real(q, ...a); };
+    const r = J.apply(p, s.opts()); fs.rmSync = real;
+    assert.equal(r.errors.length, 1);
+    assert.match(ledger(s).find((l) => l.not_removed_build).why, /only part of/);
+  } finally { fs.rmSync = real; scratch.rm(s.root); }
+});

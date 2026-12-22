@@ -26,12 +26,14 @@
 //   (d) BUILDS   cargo's build folders in the owned folders (e): in a worktree whose HEAD is already in its repository's main, and standing outside
 //                any worktree (<lap>-target, <lap>/target: 94 GB on 2026-12-22). Idle more than 24 h. Never a main checkout's; never one a
 //                heavy-run lock is held in (or any, while a lock records no tree); never one somebody works in. Known by the CACHEDIR.TAG cargo
-//                writes, never by its name; outside a worktree, one with anything at its top that cargo did not write is kept.
+//                writes, never by its name; one with anything at its top that cargo did not write is kept, and so is the worktree it stands in.
 //   (e) WORKTREE the worktree ITSELF, in one of the OWNED folders (D319, exo_memory/loop/plan_worktree_cleanup_2026-10-13.md:33-38), when it is
 //       REMOVED  clean (no change, no untracked file), every patch of its HEAD is in main (`git cherry`: landed by cherry-pick under a new id
-//                counts), no commit of it is only on this machine, idle more than 24 h, holds no heavy-run lock, holds no link, and nobody works in
+//                counts), no commit of it is only on this machine, none is named only by the worktree's own history (its
+//                reflog goes with it), idle more than 24 h, holds no heavy-run lock, holds no link, and nobody works in
 //                it (IN USE, below). Found up to three folders down (<lap>/wt). Plain `git worktree remove`, NEVER --force; the
-//                branch is kept, and each removal is logged to <data>/janitor.jsonl with its HEAD, so `git worktree add` undoes it. A worktree of
+//                branch is kept, and each removal is logged to <data>/janitor.jsonl with its HEAD BEFORE it is made, and what came of it after, so
+//                `git worktree add` undoes it, one that failed half-way too. A worktree of
 //                the room's repository OUTSIDE every owned folder is never removed: the report lists it as a stray. An IGNORED file is not in git's
 //                word "clean", and git deletes it with the worktree: one that no build makes again keeps the worktree, and the report names it.
 //                THE OWNED FOLDERS (D319 amendment, the librarian's ruling under the keeper's 15:31 word): worktrees_dirs in ~/.consonance.json
@@ -159,6 +161,10 @@ function notCargos(dir) {
   const made = (p) => fs.existsSync(path.join(p, '.fingerprint'));
   return fs.readdirSync(dir).find((n) => { const p = path.join(dir, n); return !CARGO_OWN.test(n) && !made(p) && !safeDirs(p).some(made); }) || null;
 }
+/** Why a build folder is not cargo's alone, or null. One that cannot be read keeps itself, never stops the plan. */
+function strangerWhy(dir) {
+  try { return notCargos(dir) ? 'something in it that cargo did not write' : null; } catch (_) { return 'it could not be read'; }
+}
 /** Is p a standing folder of the room's (STANDING), or inside one, under any of `roots`? */
 const standing = (p, roots) => roots.some((r) => r && STANDING.some((n) => { const q = path.join(r, n); return norm(p) === norm(q) || within(p, q); }));
 const standingRoots = (o) => [o.scratchDir, o.worktreesDir, ...(o.worktreesDirs || [])];
@@ -226,7 +232,7 @@ function heldLocks(dataDir) {
   return { trees, untreed };
 }
 
-const git = (cwd, args) => { const r = spawnSync('git', ['-C', cwd, ...args], { encoding: 'utf8', timeout: 20000, windowsHide: true }); return { ok: r.status === 0, out: String(r.stdout || '').trim() }; };
+const git = (cwd, args, input = '') => { const r = spawnSync('git', ['-C', cwd, ...args], { input, encoding: 'utf8', timeout: 20000, windowsHide: true }); return { ok: r.status === 0, out: String(r.stdout || '').trim() }; };
 /** What a worktree is: its repo's main checkout, whether HEAD is in main, and when git last touched it. */
 function worktreeFacts(wt) {
   const top = git(wt, ['rev-parse', '--show-toplevel']);
@@ -238,7 +244,7 @@ function worktreeFacts(wt) {
   const gd = git(wt, ['rev-parse', '--absolute-git-dir']);
   let touched = 0;
   for (const f of ['HEAD', 'index', path.join('logs', 'HEAD')]) { try { touched = Math.max(touched, fs.statSync(path.join(gd.out, f)).mtimeMs); } catch (_) {} }
-  return { git: true, mainCheckout, branch, merged, touched };
+  return { git: true, mainCheckout, branch, merged, touched, gitDir: gd.ok ? gd.out : null };
 }
 
 /** Why a heavy-run lock keeps a worktree, or null. */
@@ -251,16 +257,32 @@ function ignoredKept(wt) {
   const out = [];
   const look = (rel) => {   // git names a folder once when everything in it is ignored, so a rebuilt folder can sit deeper than the name
     const p = path.join(wt, rel);
-    if (out.length >= 20 || /(^|\/)(node_modules|__pycache__|src-tauri\/gen|Thumbs\.db|desktop\.ini|\.DS_Store)$|\.pyc$/i.test(rel) || isCargoTarget(p) || fs.existsSync(path.join(p, 'CMakeCache.txt'))) return;
+    if (out.length >= 20 || /(^|\/)(node_modules|__pycache__|src-tauri\/gen|Thumbs\.db|desktop\.ini|\.DS_Store)$|\.pyc$/i.test(rel) || fs.existsSync(path.join(p, 'CMakeCache.txt'))) return;
+    if (isCargoTarget(p)) { let n; try { n = notCargos(p); } catch (_) { n = '(it could not be read)'; } if (n) out.push(rel + '/' + n); return; }
     let es = null; try { if (fs.lstatSync(p).isDirectory()) es = fs.readdirSync(p); } catch (e) { if (e.code === 'ENOENT') return; }
     if (es) for (const n of es) look(rel + '/' + n); else out.push(rel);
   };
   for (const x of r.out.split('\0').filter(Boolean)) look(x.replace(/\/$/, ''));
   return out;
 }
+/** (e) How many commits only a linked worktree's own history names (its reflog, its own refs, ORIG_HEAD and the like), held by no branch, tag or
+ *  remote: removing the worktree deletes that history, and git may then tidy them away. A commit already gone is not counted. null when it cannot
+ *  be read, which keeps the worktree. */
+function ownOnly(wt, gitDir) {
+  if (!gitDir || !fs.existsSync(path.join(gitDir, 'commondir'))) return null;   // not a linked worktree
+  const ids = new Set();
+  const read = (f) => { for (const m of fs.readFileSync(f, 'utf8').matchAll(/^([0-9a-f]{40,64})(?: ([0-9a-f]{40,64}))?/gm)) for (const id of m.slice(1)) if (id && !/^0+$/.test(id)) ids.add(id); };   // a reflog line names the commit before and the one after
+  const walk = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) walk(p); else read(p); } };
+  try {
+    for (const n of fs.readdirSync(gitDir)) if (/^[A-Z_]*HEAD$/.test(n)) read(path.join(gitDir, n)); else if (n === 'logs' || n === 'refs') walk(path.join(gitDir, n));
+  } catch (_) { return null; }
+  if (!ids.size) return 0;
+  const r = git(wt, ['rev-list', '--count', '--ignore-missing', '--stdin', '--not', '--branches', '--tags', '--remotes'], [...ids].join('\n') + '\n');
+  return r.ok && /^\d+$/.test(r.out) ? Number(r.out) : null;
+}
 /** (e) What a worktree's removal needs: worktreeFacts, plus HEAD, whether it is clean (untracked files count), its ignored files, and how many of
  *  its patches are NOT in main (`git cherry main HEAD`: a '+' line; null when git cannot say, which keeps it), and how many of its commits are
- *  only here (`onlyHere`: in neither main nor any remote branch; cherry never counts a merge). Unreadable to git: { git: false }. */
+ *  only here (`onlyHere`: in neither main nor any remote branch; cherry never counts a merge; `ownOnly`, above). Unreadable to git: { git: false }. */
 function removalFacts(wt) {
   const f = worktreeFacts(wt);
   if (!f.git) return f;
@@ -270,7 +292,7 @@ function removalFacts(wt) {
   const unlanded = ch.ok ? ch.out.split('\n').filter((l) => l.startsWith('+')).length : null;
   const only = f.branch ? git(wt, ['rev-list', '--count', 'HEAD', '--not', f.branch, '--remotes']) : { ok: false };
   const onlyHere = only.ok && /^\d+$/.test(only.out) ? Number(only.out) : null;
-  return { ...f, onlyHere, head, clean: st.ok && st.out === '', unlanded, ignored: ignoredKept(wt) };
+  return { ...f, onlyHere, ownOnly: ownOnly(wt, f.gitDir), head, clean: st.ok && st.out === '', unlanded, ignored: ignoredKept(wt) };
 }
 /** (e) The worktrees git knows of in a repository: [{ path, head, branch }], the main checkout first, as git lists it. */
 function listWorktrees(repo) {
@@ -397,7 +419,7 @@ function looseWhy(t, folder, lap, locks) {
   const held = lockWhy(locks, path.join(folder, lap));
   if (held) return held;
   if (!isCargoTarget(t)) return 'no marker of cargo\'s in it';
-  try { return notCargos(t) ? 'something in it that cargo did not write' : null; } catch (_) { return 'it could not be read'; }
+  return strangerWhy(t);
 }
 
 /** The plan: every candidate of every class, what would happen to it, and what is kept and why. Changes nothing. */
@@ -480,6 +502,7 @@ function plan(opts = {}) {
       : !f.clean ? 'not clean'
       : f.unlanded !== 0 ? 'patches not in main'
       : f.onlyHere !== 0 ? 'a commit only on this machine'
+      : f.ownOnly !== 0 ? 'a commit only its own history names'
       : (s = survey(wt)).links ? 'a link inside'
       : now - Math.max(s.newest, f.touched || 0) < REMOVE_MIN_IDLE ? 'young'
       : null;
@@ -497,6 +520,8 @@ function plan(opts = {}) {
     const newest = Math.max(s.newest, touched);
     if (now - newest < WORKTREE_MIN_IDLE) { keep('d', 'young', t); return; }
     if (onHold('d', t)) return;
+    const other = strangerWhy(t);   // after the hold, whose own file is a stranger too
+    if (other) { keep('d', other, t); return; }
     out.classes.d.push({ path: t, ...x, bytes: s.bytes, newest, act: 'delete' });
   };
   for (const folder of ownedFolders([o.worktreesDir, ...(o.worktreesDirs || [])], [], roots)) {
@@ -609,10 +634,16 @@ function apply(p, opts = {}) {
   const skip = (x, why) => { res.skipped.push({ path: x.path, why }); };
   /** removeLooked's answer: true when it is gone; else skipped, or an error when it could not be put back where it was. */
   const removed = (x, r) => { if (r.removed) return true; if (r.at === null || r.at === x.path) skip(x, r.why); else res.errors.push({ path: x.path, error: r.why }); return false; };
-  const ledgerOpens = () => {   // throws: a removal that could not be ledgered is not made
-    if (!o.dataDir) return;
-    const file = path.join(o.dataDir, 'janitor.jsonl'), fd = fs.openSync(file, 'a');
-    try { if (!fs.fstatSync(fd).isFile()) throw new Error(file + ' is not a file, so no removal can be written to it'); } finally { fs.closeSync(fd); }
+  // Written BEFORE a removal (removing_*) and again after it (removed_* or not_removed_*): one that fails half-way, or is killed, can still be traced
+  // and undone. It throws when it cannot write, so a removal that could not be ledgered is not made.
+  const ledger = (line) => { if (o.dataDir) fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), ...line }) + '\n'); };
+  /** removeLooked with its two ledger lines, `kind` naming them; true when it is gone. */
+  const takeLedgered = (x, kind, facts, look, before) => {
+    ledger({ ['removing_' + kind]: x.path, ...facts });
+    const not = (why) => ledger({ ['not_removed_' + kind]: x.path, ...facts, why });
+    let r; try { r = removeLooked(x.path, look, before); } catch (e) { not(e.message); throw e; }
+    if (r.removed) ledger({ ['removed_' + kind]: x.path, ...facts }); else not(r.why);
+    return removed(x, r);
   };
   for (const cls of ['a', 'b', 'c', 'd', 'e', 'f']) for (const x of p.classes[cls] || []) {
     try {
@@ -634,38 +665,40 @@ function apply(p, opts = {}) {
         if (st.nlink > 1 || now - blobChanged(st) < minAge.f) { res.skipped.push({ path: x.path, why: 'changed since the plan' }); continue; }
         if (!o.dataDir) throw new Error('no data folder for the ledger; the blob is kept');
         if (fs.existsSync(path.join(o.dataDir, 'heavy-run.hold'))) { skip(x, 'heavy-run.hold came since the plan'); continue; }
-        ledgerOpens();
         // the store keeps blobs read-only; the mode is the file's, so it is changed only once no lap links to it
-        if (!removed(x, removeLooked(x.path, (at) => (fs.statSync(at).nlink > 1 ? 'linked again since the plan' : null), (at) => fs.chmodSync(at, 0o644)))) continue;
-        fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), removed_blob: x.path, sha256: x.sha256, bytes: x.bytes }) + '\n');
+        if (!takeLedgered(x, 'blob', { sha256: x.sha256, bytes: x.bytes }, (at) => (fs.statSync(at).nlink > 1 ? 'linked again since the plan' : null), (at) => fs.chmodSync(at, 0o644))) continue;
       } else if (cls === 'e') {
         // the act re-reads what the plan decided on; git itself refuses a worktree that is not clean, and nothing here can force it
         const s = survey(x.path), f = (o.removalFacts || removalFacts)(x.path), locks = heldLocks(o.dataDir);
-        const changed = !f.git || !f.clean || f.unlanded !== 0 || f.onlyHere !== 0 || s.links || now - Math.max(s.newest, f.touched || 0) < minAge.e || lockWhy(locks, x.path);
+        const changed = !f.git || !f.clean || f.unlanded !== 0 || f.onlyHere !== 0 || f.ownOnly !== 0 || s.links || now - Math.max(s.newest, f.touched || 0) < minAge.e || lockWhy(locks, x.path);
         if (changed) { res.skipped.push({ path: x.path, why: 'changed since the plan' }); continue; }
         if (!f.ignored || f.ignored.length) { skip(x, 'holds ignored files git would delete with it: ' + (f.ignored || ['(git could not list them)']).slice(0, 3).join(', ')); continue; }
         const busy = usedSince(x);
         if (busy) { skip(x, busy + ' since the plan'); continue; }
-        ledgerOpens();
         const main = f.mainCheckout || x.main;
         const branch = git(main, ['for-each-ref', '--points-at', f.head, '--format=%(refname:short)', 'refs/heads']).out.split('\n')[0] || null;
+        const facts = { head: f.head, branch, repo: main };
+        ledger({ removing_worktree: x.path, ...facts });
         const r = spawnSync('git', ['-C', main, 'worktree', 'remove', x.path], { encoding: 'utf8', timeout: 60000, windowsHide: true });
-        if (r.status !== 0) throw new Error('git worktree remove refused: ' + String(r.stderr || '').trim());
-        if (o.dataDir) fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), removed_worktree: x.path, head: f.head, branch, repo: main }) + '\n');
+        if (r.status !== 0) {
+          // git deletes the files first and forgets the worktree even when it could not delete them all
+          const why = String(r.stderr || '').trim() || (r.error ? r.error.message : 'git was stopped'), left = listWorktrees(main), still = left.length ? left.some((w) => norm(w.path) === norm(x.path)) : null;
+          ledger({ not_removed_worktree: x.path, ...facts, why, still_listed: still });
+          throw new Error('git worktree remove refused: ' + why + (still === false ? '. git no longer lists it, so part of it is gone: its line in janitor.jsonl holds the HEAD to bring it back from' : ''));
+        }
+        ledger({ removed_worktree: x.path, ...facts });
       } else {
         if (cls === 'd') {   // the plan's own questions about the worktree, asked again
           const locks = heldLocks(o.dataDir), f = x.loose ? null : (o.worktreeFacts || worktreeFacts)(x.root);
-          const why = x.loose ? looseWhy(x.path, x.root, x.lap, locks) : lockWhy(locks, x.root) || (!f.git || !f.merged ? 'HEAD is not in main' : now - (f.touched || 0) < minAge.d ? 'changed since the plan' : null);
+          const why = x.loose ? looseWhy(x.path, x.root, x.lap, locks) : lockWhy(locks, x.root) || (!f.git || !f.merged ? 'HEAD is not in main' : now - (f.touched || 0) < minAge.d ? 'changed since the plan' : strangerWhy(x.path));
           if (why) { skip(x, why); continue; }
           const busy = usedSince(x);
           if (busy) { skip(x, busy + ' since the plan'); continue; }
-          ledgerOpens();
         }
         const s = survey(x.path);
         if (s.links || now - s.newest < minAge[cls]) { res.skipped.push({ path: x.path, why: s.links ? 'a link inside' : 'changed since the plan' }); continue; }
         const again = (at) => { const held = holdOf(at), t = survey(at); return held ? 'a hold: ' + held.why : t.links || t.newest !== s.newest || t.files !== s.files || t.bytes !== s.bytes ? 'changed since the plan' : null; };
-        if (!removed(x, removeLooked(x.path, again))) continue;
-        if (cls === 'd' && o.dataDir) fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), removed_build: x.path, bytes: x.bytes }) + '\n');
+        if (!(cls === 'd' ? takeLedgered(x, 'build', { bytes: x.bytes }, again) : removed(x, removeLooked(x.path, again)))) continue;
       }
       res.done[cls].n++; res.done[cls].bytes += x.bytes;
     } catch (e) { res.errors.push({ path: x.path, error: e.message }); }

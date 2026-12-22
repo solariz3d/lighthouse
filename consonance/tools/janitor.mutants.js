@@ -55,7 +55,7 @@ const MUTANTS = [
   ['(e) status rewrites the index (no --no-optional-locks): the plan makes every worktree young', SRC, "['--no-optional-locks', 'status',", "['status',"],
   ['(e) act: no re-check before the removal', SRC, "        if (changed) { res.skipped.push({ path: x.path, why: 'changed since the plan' }); continue; }", ''],
   ['(e) act: the removal is FORCED', SRC, "'worktree', 'remove', x.path]", "'worktree', 'remove', '--force', x.path]"],
-  ['(e) act: a removal is not logged', SRC, "        if (o.dataDir) fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), removed_worktree:", "        if (false) fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), removed_worktree:"],
+  ['(e) act: a removal is not logged', SRC, '        ledger({ removed_worktree: x.path, ...facts });\n', ''],
   ['(e) strays are not listed', SRC, '    out.strays.push(w);', ''],
   ['(e) a worktree inside an owned folder is listed as a stray too', SRC, '    if (owned.some((d) => within(w.path, d))) continue;\n', ''],
   ['(e) a drive root in the list is owned (not refused)', SRC, '    if (norm(r) === norm(path.parse(r).root)) { notes.push(', '    if (false) { notes.push('],
@@ -64,11 +64,11 @@ const MUTANTS = [
   ['(e) a malformed worktrees_dirs is guessed at, not refused', SRC, ' ? cfg[key].map((x) => String(x).trim()).filter(Boolean) : [];', ' ? cfg[key].map((x) => String(x).trim()).filter(Boolean) : [String(cfg[key])];'],
   // ---- the act ----
   ['act: no re-check (a folder that turned young is deleted)', SRC, "if (s.links || now - s.newest < minAge[cls]) { res.skipped.push", "if (false) { res.skipped.push"],
-  ['act (a)(c)(d): the folder is deleted by its path, without the look at what was moved aside', SRC, "        if (!removed(x, removeLooked(x.path, again))) continue;", "        fs.rmSync(x.path, { recursive: true, force: true });"],
+  ['act (a)(c)(d): the folder is deleted by its path, without the look at what was moved aside', SRC, "        if (!(cls === 'd' ? takeLedgered(x, 'build', { bytes: x.bytes }, again) : removed(x, removeLooked(x.path, again)))) continue;", "        fs.rmSync(x.path, { recursive: true, force: true });"],
   ['act (b): a log that grew while it was archived is removed', SRC, "s.size !== st.size || s.mtimeMs !== st.mtimeMs ? 'written to while it was being archived' : null", "null"],
   ['act (d): the locks are not asked again', SRC, " : lockWhy(locks, x.root) || (!f.git", " : (!f.git"],
-  ['act (e): a pane that came since the plan is not asked about', SRC, "if (busy) { skip(x, busy + ' since the plan'); continue; }\n        ledgerOpens();\n        const main", "ledgerOpens();\n        const main"],
-  ['act (e)(f): a removal is made though its ledger cannot be written', SRC, "if (!fs.fstatSync(fd).isFile()) throw", "if (false) throw"],
+  ['act (e): a pane that came since the plan is not asked about', SRC, "if (busy) { skip(x, busy + ' since the plan'); continue; }\n        const main", "const main"],
+  ['act (d)(e)(f): a removal is made though its ledger cannot be written', SRC, 'const ledger = (line) => { if (o.dataDir) ', "const ledger = (line) => { if (o.dataDir && !fs.existsSync(path.join(o.dataDir, 'janitor.jsonl', '.'))) "],
   ['(e) ignored files do not keep the worktree', SRC, "    if (!f.ignored || f.ignored.length) { keep('e'", "    if (false) { keep('e'"],
   ['act: assertSafe is not called', SRC, '      assertSafe(x.path, x.root, roots);\n      if (cls === \'b\') {', "      if (cls === 'b') {"],
   // ---- D762: in use, the build folders outside a worktree, benches and .build, a commit only here ----
@@ -89,19 +89,38 @@ const MUTANTS = [
   ['(d) a loose build folder in use is not kept', SRC, 'looseWhy(t, folder, lap, locks) || inUse(t, lap, o.paneDirs, uses())', 'looseWhy(t, folder, lap, locks)'],
   ['(d) a loose build folder: the lock is not asked', SRC, "  if (held) return held;\n", ''],
   ['(d) another tool\'s marker passes for cargo\'s', SRC, " && t.includes('created by cargo')", ''],
-  ['(d) a file cargo did not write does not keep it', SRC, "return notCargos(t) ? 'something in it that cargo did not write' : null;", 'return null;'],
+  ['(d) a file cargo did not write does not keep it', SRC, '  return strangerWhy(t);\n', '  return null;\n'],
   ['(d) a young loose build folder is not kept', SRC, "    if (now - newest < WORKTREE_MIN_IDLE) { keep('d', 'young', t); return; }\n", ''],
   ['(d) a link inside a loose build folder does not keep it', SRC, "    if (s.links) { keep('d', 'a link inside', t); return; }\n", ''],
   ['act (d) loose: the marker, the lock and the notes are not asked again', SRC, 'x.loose ? looseWhy(x.path, x.root, x.lap, locks)', 'x.loose ? null'],
-  ['act (d): work there since the plan is not asked about', SRC, "          if (busy) { skip(x, busy + ' since the plan'); continue; }\n          ledgerOpens();", '          ledgerOpens();'],
-  ['act (d): a removal is not ledgered', SRC, "if (cls === 'd' && o.dataDir)", 'if (false)'],
+  ['act (d): work there since the plan is not asked about', SRC, "          if (busy) { skip(x, busy + ' since the plan'); continue; }\n        }", '        }'],
+  ['act (d): a removal is not ledgered', SRC, "cls === 'd' ? takeLedgered(x, 'build', { bytes: x.bytes }, again) : removed(", 'removed('],
   ['benches and .build: the plan looks inside them', SRC, 'findWork(folder, (p) => standing(p, roots))', 'findWork(folder, () => false)'],
   ['benches and .build: one can be an owned folder', SRC, '    if (standing(r, roots)) { notes.push(', '    if (false) { notes.push('],
   ['benches and .build: the act does not refuse them', SRC, '  if (standing(a, roots)) throw', '  if (false) throw'],
   ['benches: not a standing folder', SRC, "const STANDING = ['benches', '.build'];", "const STANDING = ['.build'];"],
   ['.build: not a standing folder', SRC, "const STANDING = ['benches', '.build'];", "const STANDING = ['benches'];"],
   ['(e) a commit only here does not keep it, at the plan', SRC, "      : f.onlyHere !== 0 ? 'a commit only on this machine'\n", ''],
-  ['(e) a commit only here does not keep it, at the act', SRC, ' || f.onlyHere !== 0 || s.links', ' || s.links'],
+  ['(e) a commit only here does not keep it, at the act', SRC, ' || f.onlyHere !== 0 || f.ownOnly', ' || f.ownOnly'],
+  // ---- D762 janfix: the worktree's own history, a note in its build folder, one unreadable folder, the ledger before the act ----
+  ['(e) own history: not asked at the plan', SRC, "      : f.ownOnly !== 0 ? 'a commit only its own history names'\n", ''],
+  ['(e) own history: not asked at the act', SRC, ' || f.ownOnly !== 0 || s.links', ' || s.links'],
+  ['(e) own history: only the commit after is read from a line, not the one before', SRC, 'for (const id of m.slice(1))', 'for (const id of m.slice(-1))'],
+  ['(e) own history: the worktree\'s own refs are not read', SRC, "n === 'logs' || n === 'refs'", "n === 'logs'"],
+  ['(e) own history: the reflog is not read', SRC, "n === 'logs' || n === 'refs'", "n === 'refs'"],
+  ['(e) own history: unreadable is taken for nothing there', SRC, '  } catch (_) { return null; }\n  if (!ids.size)', '  } catch (_) { return 0; }\n  if (!ids.size)'],
+  ['(e) own history: a commit already gone keeps the worktree for ever', SRC, "'--ignore-missing', ", ''],
+  ['(e) own history: a tag does not hold a commit', SRC, "'--branches', '--tags', '--remotes']", "'--branches', '--remotes']"],
+  ['(e) a note in a worktree\'s build folder is not asked about', SRC, "if (n) out.push(rel + '/' + n); return; }", 'return; }'],
+  ['(e) an unreadable build folder stops the plan', SRC, "let n; try { n = notCargos(p); } catch (_) { n = '(it could not be read)'; }", 'const n = notCargos(p);'],
+  ['(d) a note in a staying worktree\'s build folder: the plan does not ask', SRC, "    if (other) { keep('d', other, t); return; }\n", ''],
+  ['(d) a note in a staying worktree\'s build folder: the act does not ask', SRC, "'changed since the plan' : strangerWhy(x.path));", "'changed since the plan' : null);"],
+  ['ledger (e): no line before the act', SRC, '        ledger({ removing_worktree: x.path, ...facts });\n', ''],
+  ['ledger (e): a refused removal is not said', SRC, '          ledger({ not_removed_worktree: x.path, ...facts, why, still_listed: still });\n', ''],
+  ['ledger (e): a half-made removal is not told from a refused one', SRC, 'left.some((w) => norm(w.path) === norm(x.path))', 'true'],
+  ['ledger (d)(f): no line before the act', SRC, "    ledger({ ['removing_' + kind]: x.path, ...facts });\n", ''],
+  ['ledger (d)(f): one put back is not said', SRC, ' else not(r.why);', ''],
+  ['ledger (d)(f): one partly deleted is not said', SRC, 'catch (e) { not(e.message); throw e; }', 'catch (e) { throw e; }'],
   // ---- the refusals ----
   ['refusal: D: is allowed', SRC, "if (driveOf(a) === 'D:\\\\') throw new Error(`janitor: refusing ${a}: D: is the USB stick`);", ''],
   ['refusal: a drive root is allowed', SRC, "if (!path.isAbsolute(a) || norm(a) === norm(path.parse(a).root)) throw", 'if (!path.isAbsolute(a)) throw'],
@@ -133,7 +152,7 @@ const MUTANTS = [
   ['(f) a blob outside its own two-digit folder is a candidate', SRC, ' || !e.name.startsWith(path.basename(sub))) continue;', ') continue;'],
   ['(f) any store subfolder is read, not only two hex digits', SRC, "filter((d) => /^[0-9a-f]{2}$/.test(path.basename(d)))", 'filter(() => true)'],
   ['(f) the act does not re-check the link count', SRC, 'if (st.nlink > 1 || now - blobChanged(st) < minAge.f)', 'if (now - blobChanged(st) < minAge.f)'],
-  ['(f) a removal is not ledgered', SRC, "        fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), removed_blob:", '        void ({ at: new Date(now).toISOString(), removed_blob:'],
+  ['(f) a removal is not ledgered', SRC, "takeLedgered(x, 'blob', { sha256: x.sha256, bytes: x.bytes }, (at) => (fs.statSync(at).nlink > 1 ? 'linked again since the plan' : null), (at) => fs.chmodSync(at, 0o644))", "removed(x, removeLooked(x.path, (at) => (fs.statSync(at).nlink > 1 ? 'linked again since the plan' : null), (at) => fs.chmodSync(at, 0o644)))"],
   ['hold (f): the plan does not ask', SRC, "      if (onHold('f', p)) continue;\n", ''],
   ['(g) a lap written yesterday is listed as idle', SRC, 'LAP_IDLE = 3 * DAY;', 'LAP_IDLE = 0;'],
   ['(g) a folder with no LAP.json is listed', SRC, "    if (r.state !== 'ok' || (r.record.state || 'open') !== 'open') continue;", "    if (r.state !== 'ok') { out.idle.push({ path: d, pane: '?', bytes: 0, newest: 0 }); continue; }"],
@@ -160,7 +179,7 @@ async function main() {
   console.log(`control (unmutated copy)                                        pass ${control.pass} fail ${control.fail}`);
   if (!(control.fail === 0 && control.pass > 0)) { console.log('CONTROL NOT GREEN - no mutant result means anything'); process.exitCode = 1; return; }
   let applied = 0, caught = 0, notApplied = 0;
-  // SIDE BY SIDE (D762): each mutant has its own tree and its own sandboxes, so four run at once; one at a time took over half an hour
+  // SIDE BY SIDE (D762): each mutant has its own tree and its own sandboxes, so several run at once, half the cores and never over eight
   const one = async ([name, file, anchor, repl], i) => {
     if (only != null && only !== i + 1) return;
     const src = read(file), hits = src.split(anchor).length - 1, label = `${String(i + 1).padStart(2)} ${name}`.padEnd(100);
@@ -174,7 +193,7 @@ async function main() {
     } finally { fs.rmSync(d, { recursive: true, force: true }); }
   };
   let next = 0;
-  await Promise.all(Array.from({ length: 4 }, async () => { while (next < MUTANTS.length) { const i = next++; await one(MUTANTS[i], i); } }));
+  await Promise.all(Array.from({ length: Math.min(8, Math.ceil(require('os').cpus().length / 2)) }, async () => { while (next < MUTANTS.length) { const i = next++; await one(MUTANTS[i], i); } }));
   console.log(`\n${applied} applied · ${caught} caught · ${applied - caught} survived · ${notApplied} NOT APPLIED`);
   if (applied - caught > 0 || notApplied > 0) process.exitCode = 1;
 }
