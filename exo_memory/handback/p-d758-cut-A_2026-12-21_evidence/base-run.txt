@@ -1,0 +1,8 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+R2 | the stamp is written in place, not temp-then-rename | SURVIVED (rc 0) | test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 1748 filtered out; finished in 0.09s | 
+R6 | the launch starts the waiter BEFORE its verdict (outside the row's region), name split | SURVIVED (rc 0) | test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 1748 filtered out; finished in 0.10s | 
+S4 | the spawn funnel withholds every seat again, in a new form (no SEATS_WITHHELD) | SURVIVED (rc 0) | test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 1748 filtered out; finished in 0.08s | 
+
+R2 | the stamp is written in place, not temp-then-rename | SURVIVED (rc 0) | test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 1748 filtered out; finished in 0.09s | 
+R6 | the launch starts the waiter BEFORE its verdict (outside the row's region), name split | SURVIVED (rc 0) | test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 1748 filtered out; finished in 0.10s | 
+S4 | the spawn funnel withholds every seat again, in a new form (no SEATS_WITHHELD) | SURVIVED (rc 0) | test result: ok. 201 passed; 0 failed; 0 ignored; 0 measured; 1748 filtered out; finished in 0.08s | 

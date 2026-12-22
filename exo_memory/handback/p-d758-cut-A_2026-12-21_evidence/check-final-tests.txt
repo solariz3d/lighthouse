@@ -1,0 +1,39 @@
+    Checking consonance v0.2.0 (C:\consonance-scratch\a-d758-cut\consonance\src-tauri)
+src\bin\..\cochlea.rs:3004:13: warning: unused variable: `ratio`: help: if this is intentional, prefix it with an underscore: `_ratio`
+src\bin\..\cochlea.rs:3157:13: warning: unused variable: `sr`: help: if this is intentional, prefix it with an underscore: `_sr`
+warning: `consonance` (bin "cochlea_replay" test) generated 2 warnings (run `cargo fix --bin "cochlea_replay" -p consonance --tests` to apply 2 suggestions)
+warning: `consonance` (bin "conf_sweep" test) generated 2 warnings (2 duplicates)
+src\main.rs:551:4: warning: function `sysdrive` is never used
+src\main.rs:962:4: warning: function `plog_skips` is never used
+src\main.rs:1332:4: warning: function `seat_launch_args` is never used
+src\main.rs:3622:4: warning: function `map_allowance_mode` is never used
+src\main.rs:7029:4: warning: function `map_allowance` is never used
+src\main.rs:7067:4: warning: function `map_reserve` is never used
+src\main.rs:7098:8: warning: methods `is_empty_body` and `label` are never used
+src\main.rs:7193:4: warning: function `map_section` is never used
+src\main.rs:8733:7: warning: constant `SLOWEST_RESUME_REFUSAL_MS` is never used
+src\main.rs:14988:8: warning: method `is_stamped` is never used
+src\main.rs:15810:8: warning: method `take_ready` is never used
+src\main.rs:16828:4: warning: function `delivery_note` is never used
+src\main.rs:18618:4: warning: function `visit_text` is never used
+src\main.rs:18935:4: warning: function `turn_reply_after` is never used
+src\mcp.rs:464:5: warning: field `tool_router` is never read
+src\mcp.rs:1091:8: warning: associated function `station_allows` is never used
+src\cochlea.rs:1974:8: warning: function `replay` is never used
+src\cochlea.rs:2034:12: warning: struct `Frame` is never constructed
+src\nowplaying.rs:107:12: warning: method `elapsed` is never used
+src\harvest_guard.rs:205:12: warning: methods `attempts`, `records`, `consecutive_panics`, and `last_attempt_ms` are never used
+src\graph.rs:295:8: warning: function `run_edge` is never used
+src\graph.rs:307:8: warning: function `packet_message` is never used
+src\graph.rs:364:8: warning: function `end_message` is never used
+warning: `consonance` (bin "consonance") generated 23 warnings
+src\main.rs:10119:1: warning: unused doc comment
+src\main.rs:22695:28: warning: unused import: `HashMap`
+src\main.rs:29613:30: warning: unused import: `SEAT_TEARDOWN_POLL`
+src\cochlea.rs:3004:13: warning: unused variable: `ratio`: help: if this is intentional, prefix it with an underscore: `_ratio`
+src\cochlea.rs:3157:13: warning: unused variable: `sr`: help: if this is intentional, prefix it with an underscore: `_sr`
+src\main.rs:22953:14: warning: unused variable: `rows`: help: if this is intentional, prefix it with an underscore: `_rows`
+src\main.rs:7103:8: warning: method `label` is never used
+src\main.rs:21108:4: warning: function `machine_identity` is never used
+warning: `consonance` (bin "consonance" test) generated 9 warnings (1 duplicate) (run `cargo fix --bin "consonance" -p consonance --tests` to apply 5 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.48s
