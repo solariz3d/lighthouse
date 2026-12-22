@@ -1,0 +1,8 @@
+const fs=require('fs'),path=require('path'),{spawn}=require('child_process'),os=require('os');   // each fault in its own small copy, all at once
+const SRC='C:/consonance-scratch/c-d760-shell/app',T='C:/consonance-scratch/c-d760-shell-ev/plant';
+const M=[['clean','',''],['rib narrower than column','w = Math.max(w, half + (wide - half) * Math.exp(-((d / 1.9) ** 2)))','w = d > 0 ? half : wide'],['no widening at all','wide = RIB.colHalf','wide = half'],['column too fat','colHalf: 0.4','colHalf: 0.5'],['springs too low','spring: 3.7','spring: 1.6'],['pillar short','const NECK = 0.07','const NECK = 0.4'],['lintel low','y = G.lintelY0, t','y = G.lintelY0 - 0.5, t'],['lip in the opening','[S.openR, 6.66]','[S.openR - 0.2, 6.66]']];
+if(fs.existsSync(T))throw Error(T+' is there already');
+Promise.all(M.map(([n,a,b],i)=>new Promise(r=>{const d=T+'/'+i+'/app';for(const f of ['home/world/hub/sizes.js','home/world/hub/shell_geo.js','home/world/hub/shell.js','test/hub-shell.test.js']){fs.mkdirSync(path.dirname(d+'/'+f),{recursive:true});fs.copyFileSync(SRC+'/'+f,d+'/'+f)}
+ fs.symlinkSync(SRC+'/vendor',d+'/vendor','junction');
+ if(a){const F=d+'/home/world/hub/shell_geo.js',s=fs.readFileSync(F,'utf8');if(s.split(a).length!==2)throw Error('anchor '+n);fs.writeFileSync(F,s.replace(a,()=>b))}
+ let o='';const c=spawn(process.execPath,['--test','--test-reporter=tap',d+'/test/hub-shell.test.js'],{windowsHide:true});c.stdout.on('data',x=>o+=x);c.on('close',k=>r(n.padEnd(26)+k+' '+(o.match(/^not ok.*/gm)||[]).map(x=>x.slice(9,60)).join(' | ')+' '+((o.match(/\d+ cars.*|head at.*/)||[''])[0]).slice(0,90)))}))).then(x=>{console.log(x.join('\n'));for(const i in M)fs.unlinkSync(T+'/'+i+'/app/vendor');fs.rmSync(T,{recursive:true,force:true})});
