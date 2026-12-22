@@ -43,6 +43,10 @@ struct Config {
     // the key is absent, false, or any other type (named as bad); a save of a file that never had the key adds none while it is OFF.
     #[serde(default)]
     api_credit_helpers: bool,
+    // Not a setting and never written to the file: these are defaults, because the file was there and could not be read. The page sends
+    // back what it was given, so a save carrying this is refused while there is a file to lose (`save_config_at`).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    unread: bool,
 }
 
 fn home() -> String {
@@ -89,12 +93,12 @@ fn parse_config(s: &str) -> (Config, Vec<String>) {
         Ok(v) => v,
         Err(e) => {
             bad.push(format!("not valid JSON ({e})"));
-            return (Config::default(), bad);
+            return (Config { unread: true, ..Config::default() }, bad);
         }
     };
     if !v.is_object() {
         bad.push("top level is not a JSON object".into());
-        return (Config::default(), bad);
+        return (Config { unread: true, ..Config::default() }, bad);
     }
     // A field present as an array/object has no sane text reading — name it rather than swallow it.
     for k in CONFIG_FIELDS {
@@ -116,6 +120,7 @@ fn parse_config(s: &str) -> (Config, Vec<String>) {
         ambient_tz: stringish(&v, "ambient_tz"),
         run_preset: stringish(&v, "run_preset"),
         api_credit_helpers: matches!(v.get("api_credit_helpers"), Some(serde_json::Value::Bool(true))),
+        unread: false,
     };
     (cfg, bad)
 }
@@ -125,26 +130,44 @@ fn parse_config(s: &str) -> (Config, Vec<String>) {
 fn complain(path: &Path, bad: &[String]) {
     let msg = format!(
         "[consonance] CONFIG PROBLEM in {}: {} — those settings fall back to built-in defaults, \
-         which CHANGES WHERE YOUR INSTANCES LIVE. Fix the file or re-save from the Settings tab.",
+         which CHANGES WHERE YOUR INSTANCES LIVE. Fix the file, then close and open Consonance.",
         path.display(),
         bad.join(", ")
     );
     eprintln!("{msg}");
-    if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(PathBuf::from(home()).join(".consonance.log")) {
+    if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(path.with_file_name(".consonance.log")) {
         let _ = writeln!(f, "{msg}");
     }
 }
 
 #[tauri::command]
 fn get_state() -> Config {
-    let path = config_path();
-    // No file at all is a fresh machine, not a failure — defaults are correct and stay quiet.
-    let Ok(s) = fs::read_to_string(&path) else {
-        return Config::default();
+    get_state_at(&config_path())
+}
+
+/// The settings at a given path (the command's is config_path(); the rows give a temp file, never the live one).
+fn get_state_at(path: &Path) -> Config {
+    let mut read = fs::read_to_string(path);
+    for _ in 0..4 {
+        // another program may hold it for a moment
+        if !matches!(&read, Err(e) if e.kind() != std::io::ErrorKind::NotFound) {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(40));
+        read = fs::read_to_string(path);
+    }
+    let s = match read {
+        Ok(s) => s,
+        // No file at all is a fresh machine, not a failure — defaults are correct and stay quiet.
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Config::default(),
+        Err(e) => {
+            complain(path, &[format!("it could not be read ({e})")]);
+            return Config { unread: true, ..Config::default() };
+        }
     };
     let (cfg, bad) = parse_config(&s);
     if !bad.is_empty() {
-        complain(&path, &bad);
+        complain(path, &bad);
     }
     cfg
 }
@@ -172,6 +195,10 @@ fn merged_config_text(existing: Option<&str>, cfg: &Config) -> Result<String, St
     let owned = serde_json::to_value(cfg).map_err(|e| format!("the settings could not be written as JSON ({e})"))?;
     for k in SETTINGS_KEYS {
         if let Some(v) = owned.get(*k) {
+            // a list or an object reached the page as an empty text (`stringish`), so an empty answer is not an edit of it
+            if v.as_str() == Some("") && matches!(obj.get(*k), Some(serde_json::Value::Array(_) | serde_json::Value::Object(_))) {
+                continue;
+            }
             obj.insert((*k).to_string(), v.clone());
         }
     }
@@ -201,11 +228,18 @@ fn save_config_at(path: &Path, cfg: &Config) -> Result<(), String> {
         Err(e) => return Err(refuse_save(path, &format!("it could not be read ({e}), so it was NOT overwritten"))),
     };
     let text = merged_config_text(existing.as_deref(), cfg).map_err(|why| refuse_save(path, &why))?;
+    if existing.is_some() && cfg.unread {
+        return Err(refuse_save_until(
+            path,
+            "the file could not be read when this page opened, so the page holds defaults and the file was NOT overwritten",
+            "Close and open Consonance, then change the setting again",
+        ));
+    }
     // L247: a save that changes the file backs it up first (the run preset's packet: "Back up the file first, the way the seat_models edit did")
     if let Some(old) = existing.as_deref().filter(|old| *old != text) {
         backup_before_save(path, old).map_err(|why| refuse_save(path, &why))?;
     }
-    fs::write(path, text).map_err(|e| refuse_save(path, &format!("it could not be written ({e})")))
+    sync_launch::write_text_atomic(path, text).map_err(|why| refuse_save(path, &why))
 }
 
 /// L247: the file as it was, beside it, as `<name>.bak-<YYYYMMDD-HHMMSS>-settings` (the shape of the seat_models edit's
@@ -227,9 +261,13 @@ fn backup_before_save(path: &Path, old: &str) -> Result<PathBuf, String> {
 
 /// A refused save is LOUD: stderr, the log beside the config (a release build has no console), and the message the Settings tab shows.
 fn refuse_save(path: &Path, why: &str) -> String {
-    let msg = format!("[consonance] SETTINGS NOT SAVED to {}: {why}. Fix the file by hand (or move it aside), then save again.", path.display());
+    refuse_save_until(path, why, "Fix the file by hand (or move it aside), then save again")
+}
+
+fn refuse_save_until(path: &Path, why: &str, next: &str) -> String {
+    let msg = format!("[consonance] SETTINGS NOT SAVED to {}: {why}. {next}.", path.display());
     eprintln!("{msg}");
-    if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(PathBuf::from(home()).join(".consonance.log")) {
+    if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(path.with_file_name(".consonance.log")) {
         let _ = writeln!(f, "{msg}");
     }
     msg
@@ -590,14 +628,14 @@ fn default_room() -> String {
     let dev_master = dev_master_path();
 
     let sibling = |name: &str| {
-        RESOURCE_ROOM.lock().unwrap().as_ref()
+        harvest_guard::recover(RESOURCE_ROOM.lock()).as_ref()
             .and_then(|b| b.parent().map(|d| d.join(name)))
             .and_then(|q| if q.exists() { Some(q.to_string_lossy().into_owned()) } else { None })
     };
     let editable_seed = ex(format!("{}\\SEED.md", default_data()));
     let bundled_seed = sibling("SEED.md");
     let editable_boot = ex(format!("{}\\BOOT.md", default_data()));
-    let bundled_boot = RESOURCE_ROOM.lock().unwrap().as_ref()
+    let bundled_boot = harvest_guard::recover(RESOURCE_ROOM.lock()).as_ref()
         .and_then(|q| if q.exists() { Some(q.to_string_lossy().into_owned()) } else { None });
 
     pick_default_room(dev_master, editable_seed, bundled_seed, editable_boot, bundled_boot)
@@ -622,7 +660,7 @@ fn sysdrive() -> String {
 // through the same diff-before-overwrite policy as the deck — an untouched copy moves forward, an
 // edited one stands and gets BOOT.md.new written beside it.
 fn seed_room() {
-    let Some(src) = RESOURCE_ROOM.lock().unwrap().clone() else { return };
+    let Some(src) = harvest_guard::recover(RESOURCE_ROOM.lock()).clone() else { return };
     if !src.exists() {
         return;
     }
@@ -639,9 +677,7 @@ fn seed_room() {
             )),
             SeedOutcome::Installed | SeedOutcome::Current => {}
         }
-        if let Ok(s) = serde_json::to_string_pretty(&serde_json::Value::Object(manifest)) {
-            let _ = fs::write(seed_manifest_path(), s);
-        }
+        write_seed_manifest(manifest);
     }
 }
 // The muscle-card deck a sibling loads alongside the room. Editable copy in the data dir
@@ -651,7 +687,7 @@ fn cards_dir() -> PathBuf {
     if editable.is_dir() {
         return editable;
     }
-    if let Some(p) = RESOURCE_CARDS.lock().unwrap().as_ref() {
+    if let Some(p) = harvest_guard::recover(RESOURCE_CARDS.lock()).as_ref() {
         if p.is_dir() {
             return p.clone();
         }
@@ -714,6 +750,10 @@ fn read_seed_manifest() -> serde_json::Map<String, serde_json::Value> {
         .unwrap_or_default()
 }
 
+fn write_seed_manifest(manifest: serde_json::Map<String, serde_json::Value>) {
+    say_unsaved(sync_launch::write_json_atomic(&seed_manifest_path(), &serde_json::Value::Object(manifest)));
+}
+
 /// The outcome of seeding one file. Returned so it can be counted and logged rather than
 /// happening invisibly, which is how the old behaviour hid for a month.
 #[derive(Debug, PartialEq, Eq)]
@@ -741,13 +781,17 @@ fn apply_seed(
     key: String,
     manifest: &mut serde_json::Map<String, serde_json::Value>,
 ) -> Option<SeedOutcome> {
-    let bundled = content_fingerprint(&fs::read(src).ok()?);
+    let bytes = fs::read(src).ok()?;
+    let bundled = content_fingerprint(&bytes);
     let local = fs::read(target).ok().map(|b| content_fingerprint(&b));
     let recorded = manifest.get(&key).and_then(|v| v.as_str()).and_then(|s| s.parse::<u64>().ok());
     let outcome = seed_decision(bundled, local, recorded);
     match outcome {
         SeedOutcome::Installed | SeedOutcome::Upgraded => {
-            fs::copy(src, target).ok()?;
+            // swapped in whole: half a card matches neither the bundle nor the record, so it would stand for good as the keeper's edit
+            if !say_unsaved(sync_launch::write_text_atomic(target, &bytes)) {
+                return None;
+            }
             manifest.insert(key, serde_json::Value::String(bundled.to_string()));
         }
         SeedOutcome::Current => {
@@ -764,7 +808,7 @@ fn apply_seed(
             beside.push(".new");
             let beside = PathBuf::from(beside);
             if fs::read(&beside).ok().map(|b| content_fingerprint(&b)) != Some(bundled) {
-                let _ = fs::copy(src, &beside);
+                say_unsaved(sync_launch::write_text_atomic(&beside, &bytes));
             }
         }
     }
@@ -801,7 +845,7 @@ fn seed_decision(bundled: u64, local: Option<u64>, recorded: Option<u64>) -> See
 /// them as `<name>.new`. Nothing is ever clobbered and nothing is silently withheld.
 fn seed_md_dir(res: &Mutex<Option<PathBuf>>, name: &str) {
     let dest = PathBuf::from(default_data()).join(name);
-    let Some(src) = res.lock().unwrap().clone() else { return };
+    let Some(src) = harvest_guard::recover(res.lock()).clone() else { return };
     if !src.is_dir() {
         return;
     }
@@ -840,9 +884,7 @@ fn seed_md_dir(res: &Mutex<Option<PathBuf>>, name: &str) {
             }
         ));
     }
-    if let Ok(s) = serde_json::to_string_pretty(&serde_json::Value::Object(manifest)) {
-        let _ = fs::write(seed_manifest_path(), s);
-    }
+    write_seed_manifest(manifest);
 }
 
 fn seed_cards() {
@@ -909,21 +951,27 @@ fn default_data() -> String {
 
 fn set_dirs(cfg: &Config) {
     let pick = |v: &str, d: fn() -> String| if v.trim().is_empty() { d() } else { v.trim().to_string() };
-    *DIRS.lock().unwrap() = Some(Dirs {
+    *harvest_guard::recover(DIRS.lock()) = Some(Dirs {
         room: pick(&cfg.room_path, default_room),
         instances: pick(&cfg.instances_dir, default_instances),
         data: pick(&cfg.data_dir, default_data),
     });
+    // a test's own panics are its fixtures: only the crash row's child process arms this
+    #[cfg(test)]
+    if std::env::var_os("CONSONANCE_CRASH_ROW_TEST_DIR").is_none() {
+        return;
+    }
+    harvest_guard::crash_rows_to(&data_dir().join("persist.log"));
 }
 
 fn room_file() -> PathBuf {
-    PathBuf::from(DIRS.lock().unwrap().as_ref().map(|d| d.room.clone()).unwrap_or_else(default_room))
+    PathBuf::from(harvest_guard::recover(DIRS.lock()).as_ref().map(|d| d.room.clone()).unwrap_or_else(default_room))
 }
 fn instances_root() -> PathBuf {
-    PathBuf::from(DIRS.lock().unwrap().as_ref().map(|d| d.instances.clone()).unwrap_or_else(default_instances))
+    PathBuf::from(harvest_guard::recover(DIRS.lock()).as_ref().map(|d| d.instances.clone()).unwrap_or_else(default_instances))
 }
 fn data_dir() -> PathBuf {
-    let p = PathBuf::from(DIRS.lock().unwrap().as_ref().map(|d| d.data.clone()).unwrap_or_else(default_data));
+    let p = PathBuf::from(harvest_guard::recover(DIRS.lock()).as_ref().map(|d| d.data.clone()).unwrap_or_else(default_data));
     let _ = fs::create_dir_all(&p);
     p
 }
@@ -985,7 +1033,7 @@ fn rewrite_last_record(path: &std::path::Path, prompt: &str, old: &str, merged: 
         // one duplicate is recoverable, a dropped record is not
         None => format!("{txt}❯ {prompt}\n\n{merged}\n\n"),
     };
-    let _ = fs::write(path, new_txt);
+    say_unsaved(sync_launch::write_text_atomic(path, new_txt));
 }
 // a distinctive seam written at each (re)spawn; the extractor treats a line carrying it as chrome,
 // the history band renders it as a divider. Matches the restore band's "─── … ───" divider style.
@@ -1037,9 +1085,30 @@ fn plog(msg: &str) {
     }
     let ts = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(data_dir().join("persist.log")) {
-        let _ = writeln!(f, "{ts} {msg}");
+        let _ = f.write_all(format!("{ts} {msg}\n").as_bytes()); // one write, so two threads' lines never join
     }
 }
+
+/// Whether a state file was saved; one that was not is SAID in the log, the same reason at most once a minute. For the writers whose
+/// caller goes on either way.
+fn say_unsaved(saved: Result<(), String>) -> bool {
+    static SAID: Mutex<BTreeMap<String, Instant>> = Mutex::new(BTreeMap::new());
+    let Err(why) = saved else { return true };
+    let due = {
+        let mut said = harvest_guard::recover(SAID.lock());
+        said.retain(|_, at| at.elapsed() < Duration::from_secs(60));
+        let due = !said.contains_key(&why);
+        if due {
+            said.insert(why.clone(), Instant::now());
+        }
+        due
+    };
+    if due {
+        plog(&format!("NOT SAVED: {why}"));
+    }
+    false
+}
+
 /// **THE ONE KEEP PREDICATE** (P1, D058, the chair's `keep_test_predicate_2026-09-09.md`).
 ///
 /// A fixed-id seat is never in `panes.json`, so every roster-based keep test fails for it unless
@@ -1157,29 +1226,11 @@ fn read_registry<T: serde::de::DeserializeOwned + Default>(path: &Path) -> Resul
     }
 }
 
-/// The registry written whole: beside the file, then renamed over it, so a reader never sees half of it and a crash mid-write
-/// leaves the old file. The rename can fail while another program holds the file, so it is tried a few times. A write that
-/// fails is an error and leaves no half file behind.
+/// The registry written whole (`write_text_atomic`): a crash mid-write leaves the old file, and a write that fails is an error.
 fn write_registry<T: Serialize + ?Sized>(path: &Path, value: &T) -> Result<(), String> {
     let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let body = serde_json::to_string_pretty(value).map_err(|e| format!("{name} could not be encoded ({e})"))?;
-    let tmp = path.with_file_name(format!("{name}.tmp"));
-    if let Err(e) = fs::write(&tmp, body) {
-        let _ = fs::remove_file(&tmp);
-        return Err(format!("{name} could not be written ({e})"));
-    }
-    let mut last = String::new();
-    for attempt in 0..5 {
-        match fs::rename(&tmp, path) {
-            Ok(()) => return Ok(()),
-            Err(e) => last = e.to_string(),
-        }
-        if attempt < 4 {
-            std::thread::sleep(Duration::from_millis(40));
-        }
-    }
-    let _ = fs::remove_file(&tmp);
-    Err(format!("{name} could not be put in place ({last}); the file is as it was"))
+    sync_launch::write_text_atomic(path, body)
 }
 
 /// One writer at a time over both registries: each change is a read, an edit and a write, and two of them interleaved lose one.
@@ -1190,16 +1241,14 @@ static REGISTRY_WRITE: Mutex<()> = Mutex::new(());
 fn registry_unusable(why: &str) {
     static SAID: Mutex<Option<(String, Instant)>> = Mutex::new(None);
     let now = Instant::now();
-    let due = SAID
-        .lock()
-        .map(|mut said| {
-            let due = said.as_ref().map_or(true, |(w, t)| w != why || now.saturating_duration_since(*t) >= Duration::from_secs(60));
-            if due {
-                *said = Some((why.to_string(), now));
-            }
-            due
-        })
-        .unwrap_or(true);
+    let due = {
+        let mut said = harvest_guard::recover(SAID.lock());
+        let due = said.as_ref().map_or(true, |(w, t)| w != why || now.saturating_duration_since(*t) >= Duration::from_secs(60));
+        if due {
+            *said = Some((why.to_string(), now));
+        }
+        due
+    };
     if !due {
         return;
     }
@@ -1592,7 +1641,7 @@ fn harvest_dir() -> PathBuf {
 /// sharing one path would put a node hook and a Rust thread on it unsynchronised, which is the
 /// two-writers window this same lap fixed in the librarian's shelf.
 fn write_harvest_stamp(pane: &str, hg: &harvest_guard::HarvestGuard) {
-    let _ = fs::write(harvest_dir().join(format!("{pane}.json")), hg.stamp_json(pane));
+    say_unsaved(sync_launch::write_text_atomic(&harvest_dir().join(format!("{pane}.json")), hg.stamp_json(pane)));
 }
 
 /// One harvest pass. Returns whether a turn was appended or stitched.
@@ -1789,6 +1838,11 @@ mod registry_file_tests {
         assert_eq!(pane_letters().map(|letters| letters.len()), Ok(1), "the letters are readable; only the backfill from the kept list is skipped");
     }
 
+    /// What a write left beside its file.
+    fn temps(data: &Path) -> Vec<PathBuf> {
+        fs::read_dir(data).unwrap().flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "tmp")).collect()
+    }
+
     #[test]
     fn a_letters_file_that_does_not_parse_is_never_written_over() {
         let (_serial, _root, data) = scratch_dirs("letters_broken");
@@ -1797,7 +1851,7 @@ mod registry_file_tests {
             let got = pane_letter("11111111-1111-4111-8111-111111111111");
             assert_eq!(fs::read_to_string(data.join("letters.json")).unwrap(), broken, "the file was written over: every letter in it is gone");
             assert!(got.as_ref().is_err_and(|why| why.contains("letters.json") && why.contains("does not parse")), "no letter is assigned, and the error names the file: {got:?}");
-            assert!(!data.join("letters.json.tmp").exists(), "a half-written file was left beside it");
+            assert!(temps(&data).is_empty(), "a half-written file was left beside it");
         }
     }
 
@@ -1841,7 +1895,7 @@ mod registry_file_tests {
         set_pane_kept("66666666-6666-4666-8666-666666666666".into(), "C:\\somewhere".into(), "a pane".into(), true);
         let kept: Vec<KeptPane> = serde_json::from_str(&fs::read_to_string(data.join("panes.json")).unwrap()).expect("the kept list parses");
         assert_eq!(kept.len(), 1);
-        assert!(!data.join("letters.json.tmp").exists() && !data.join("panes.json.tmp").exists());
+        assert!(temps(&data).is_empty());
     }
 
     #[test]
@@ -3037,5 +3091,197 @@ mod config_merge_tests {
         let mut owned = SETTINGS_KEYS.to_vec();
         owned.sort();
         assert_eq!(fields, owned);
+    }
+}
+
+/// A cut-off write leaves the old file or the new one, settings that could not be read are not saved over, and a crash leaves a row.
+#[cfg(test)]
+mod whole_state_tests {
+    use super::*;
+
+    fn dir(tag: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("consonance_state_{tag}_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    fn dirs_at(data: &Path) -> DirsGuard {
+        let g = DirsGuard::take();
+        *DIRS.lock().unwrap() = Some(Dirs { room: String::new(), instances: String::new(), data: data.display().to_string() });
+        g
+    }
+
+    /// `write` changes the file at `p` by swapping in a new one: a second name for the old file still reads the old bytes.
+    fn swapped(p: &Path, write: impl FnOnce()) {
+        let second = p.with_file_name("second-name");
+        fs::hard_link(p, &second).unwrap();
+        let old = fs::read(&second).unwrap();
+        write();
+        assert!(fs::read(p).unwrap() != old, "control: nothing was written");
+        assert!(fs::read(&second).unwrap() == old, "{} was emptied and refilled in place", p.display());
+    }
+
+    #[test]
+    fn the_settings_are_swapped_in_whole() {
+        let d = dir("settings");
+        let p = d.join(".consonance.json");
+        fs::write(&p, r#"{"machine_tag":"D"}"#).unwrap();
+        swapped(&p, || save_config_at(&p, &Config { data_dir: "C:/data".into(), ..Config::default() }).unwrap());
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn a_seeded_card_is_swapped_in_whole() {
+        let d = dir("seed");
+        let (src, target) = (d.join("bundled.md"), d.join("card.md"));
+        fs::write(&src, "the new card").unwrap();
+        fs::write(&target, "the old card").unwrap();
+        let ours = content_fingerprint(b"the old card").to_string();
+        let mut manifest = serde_json::Map::from_iter([("cards/card.md".to_string(), serde_json::Value::String(ours))]);
+        swapped(&target, || assert_eq!(apply_seed(&src, &target, "cards/card.md".into(), &mut manifest), Some(SeedOutcome::Upgraded)));
+        assert_eq!(fs::read_to_string(&target).unwrap(), "the new card");
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn a_capture_whose_last_turn_grows_is_swapped_in_whole() {
+        let d = dir("capture");
+        let p = d.join("pane.txt");
+        fs::write(&p, "❯ q\n\nold\n\n").unwrap();
+        swapped(&p, || rewrite_last_record(&p, "q", "old", "old and more"));
+        assert_eq!(fs::read_to_string(&p).unwrap(), "❯ q\n\nold and more\n\n");
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn the_watchers_stamp_is_swapped_in_whole() {
+        let d = dir("stamp");
+        let _g = dirs_at(&d);
+        let p = harvest_dir().join("pane.json");
+        fs::write(&p, "the last stamp").unwrap();
+        swapped(&p, || write_harvest_stamp("pane", &harvest_guard::HarvestGuard::new()));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn log_lines_written_by_many_threads_at_once_stay_one_to_a_line() {
+        let d = dir("log");
+        let _g = dirs_at(&d);
+        let writers: Vec<_> = (0..8).map(|_| std::thread::spawn(|| (0..150).for_each(|_| plog("a line of the log")))).collect();
+        writers.into_iter().for_each(|w| w.join().unwrap());
+        let text = fs::read_to_string(d.join("persist.log")).unwrap();
+        let whole = text.lines().filter(|l| l.matches("a line of the log").count() == 1).count();
+        assert_eq!((whole, text.lines().count()), (1200, 1200));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    const GOOD: &str = r#"{"room_path":"C:/room/BOOT.md","instances_dir":"C:/instances","data_dir":"C:/data"}"#;
+
+    /// The page opened while the file could not be read, so it holds defaults; the file is fine again by the time it saves.
+    #[cfg(windows)]
+    #[test]
+    fn settings_the_page_never_read_are_not_saved_over_the_file() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let d = dir("unread");
+        let p = d.join(".consonance.json");
+        fs::write(&p, GOOD).unwrap();
+        let held = fs::OpenOptions::new().read(true).share_mode(0).open(&p).unwrap();
+        let page = serde_json::to_value(get_state_at(&p)).unwrap();
+        drop(held);
+        let sent: Config = serde_json::from_value(page).unwrap();
+        let got = save_config_at(&p, &sent);
+        assert_eq!(fs::read_to_string(&p).unwrap(), GOOD, "the folders were blanked");
+        assert!(got.as_ref().is_err_and(|why| why.contains("SETTINGS NOT SAVED")), "{got:?}");
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    /// The same, for a file that did not parse when the page opened and was mended by hand after.
+    #[test]
+    fn a_file_mended_after_the_page_opened_is_not_saved_over_with_defaults() {
+        let d = dir("mended");
+        let p = d.join(".consonance.json");
+        fs::write(&p, "{ half").unwrap();
+        let page: Config = serde_json::from_value(serde_json::to_value(get_state_at(&p)).unwrap()).unwrap();
+        fs::write(&p, GOOD).unwrap();
+        assert!(save_config_at(&p, &page).is_err());
+        assert_eq!(fs::read_to_string(&p).unwrap(), GOOD);
+        fs::remove_file(&p).unwrap();
+        assert_eq!(save_config_at(&p, &page), Ok(()), "a file moved aside, as the refusal asks, leaves nothing to save over");
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn one_setting_of_a_kind_the_page_cannot_show_is_kept_as_it_was() {
+        let d = dir("field");
+        let p = d.join(".consonance.json");
+        fs::write(&p, r#"{"room_path":["C:/room/BOOT.md"],"data_dir":"C:/data"}"#).unwrap();
+        let page = get_state_at(&p);
+        save_config_at(&p, &page).unwrap();
+        let after: serde_json::Value = serde_json::from_str(&fs::read_to_string(&p).unwrap()).unwrap();
+        assert_eq!(after["room_path"], serde_json::json!(["C:/room/BOOT.md"]));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    const CRASH_CHILD: &str = "CONSONANCE_CRASH_ROW_TEST_DIR";
+
+    /// Run only by the row below, in its own process: it crashes holding the lock on the folders.
+    #[test]
+    #[ignore = "the crash itself; the row below starts it"]
+    fn crash_child() {
+        let Ok(data) = std::env::var(CRASH_CHILD) else { return };
+        set_dirs(&Config { data_dir: data, ..Config::default() });
+        let _held = DIRS.lock().unwrap();
+        panic!("the fixture crash\nits second line");
+    }
+
+    #[test]
+    fn a_crash_leaves_a_row_with_the_place_even_when_the_crashed_thread_holds_the_folders_lock() {
+        let d = dir("crash");
+        let mut child = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--ignored", "--exact", "whole_state_tests::crash_child"])
+            .env(CRASH_CHILD, &d)
+            .creation_flags(NO_WINDOW)
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        let end = Instant::now() + Duration::from_secs(20);
+        while child.try_wait().unwrap().is_none() {
+            if Instant::now() > end {
+                let _ = child.kill();
+                panic!("the crash hung: something waits for a lock the crashed thread holds");
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        let log = fs::read_to_string(d.join("persist.log")).unwrap_or_default();
+        let rows: Vec<&str> = log.lines().filter(|l| l.contains("CRASH")).collect();
+        assert_eq!(rows.len(), 1, "{log}");
+        assert!(rows[0].contains("base.rs:") && rows[0].contains("the fixture crash") && rows[0].contains("its second line"), "{}", rows[0]);
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    /// The shipped code of these files takes every lock through `harvest_guard::recover`, so one dead thread stops no other.
+    #[test]
+    fn every_shipped_lock_here_is_taken_the_safe_way() {
+        let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+        let mut bare = Vec::new();
+        for (name, tests_at) in [
+            ("base.rs", "// ---- tests: everything below"),
+            ("intake.rs", "// ---- tests: everything below"),
+            ("record.rs", "// ---- tests: everything below"),
+            ("sync_launch.rs", "\n#[cfg(test)]\nmod "),
+            ("cochlea_service.rs", "\n#[cfg(test)]\nmod "),
+        ] {
+            let text = fs::read_to_string(src.join(name)).unwrap().replace("\r\n", "\n");
+            let code = &text[..text.find(tests_at).unwrap_or_else(|| panic!("{name} has no tests line"))];
+            for (n, line) in code.lines().enumerate() {
+                let line = line.split("//").next().unwrap();
+                if line.contains(".lock()") && !line.contains("recover(") && !line.contains("into_inner()") {
+                    bare.push(format!("{name}:{}: {}", n + 1, line.trim()));
+                }
+            }
+        }
+        assert!(bare.is_empty(), "{} bare locks:\n{}", bare.len(), bare.join("\n"));
     }
 }

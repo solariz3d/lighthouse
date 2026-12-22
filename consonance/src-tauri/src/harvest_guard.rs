@@ -97,6 +97,56 @@ where
     })
 }
 
+/// The log the crash rows go to: set once the folders are known, and read by a crashing thread with no lock.
+static CRASH_LOG: std::sync::atomic::AtomicPtr<std::path::PathBuf> = std::sync::atomic::AtomicPtr::new(std::ptr::null_mut());
+
+/// How many crash rows one run writes. A caught panic can repeat several times a second, and the first ones say what is wrong.
+pub const CRASH_ROWS_MAX: u32 = 200;
+
+/// From here on, a panic on any thread leaves a row in `log`, caught or not. Called again, it changes the log.
+///
+/// The app's stderr goes to no file, so without this a crash leaves nothing.
+pub fn crash_rows_to(log: &std::path::Path) {
+    static ARMED: std::sync::Once = std::sync::Once::new();
+    // The path before this one is never freed: a crashing thread may be reading it. It changes only when the folders do.
+    CRASH_LOG.store(Box::into_raw(Box::new(log.to_path_buf())), std::sync::atomic::Ordering::Release);
+    ARMED.call_once(|| {
+        let before = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            leave_crash_row(info);
+            before(info);
+        }));
+    });
+}
+
+/// One row: the second, the place, the thread and the words. **It takes none of the app's locks**, because the crashing thread may hold
+/// any of them, and it reports no failure of its own: a panic in here ends the process.
+fn leave_crash_row(info: &std::panic::PanicHookInfo<'_>) {
+    use std::io::Write;
+    static ROWS: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+    let nth = ROWS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    if nth >= CRASH_ROWS_MAX {
+        return;
+    }
+    // SAFETY: null, or a box from `crash_rows_to` that is never freed.
+    let Some(log) = (unsafe { CRASH_LOG.load(std::sync::atomic::Ordering::Acquire).as_ref() }) else { return };
+    let place = info.location().map_or_else(|| "an unknown place".to_string(), |l| l.to_string());
+    let words = info
+        .payload()
+        .downcast_ref::<&str>()
+        .copied()
+        .or_else(|| info.payload().downcast_ref::<String>().map(String::as_str))
+        .unwrap_or("no words");
+    let words: String = words.chars().take(2_000).map(|c| if c.is_control() { ' ' } else { c }).collect();
+    let thread = std::thread::current();
+    let last = if nth + 1 == CRASH_ROWS_MAX { " (the last crash row of this run)" } else { "" };
+    let row = format!("{} CRASH at {place} on thread {}: {words}{last}\n", now_ms() / 1000, thread.name().unwrap_or("without a name"));
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(log) {
+        let _ = f.write_all(row.as_bytes());
+        let _ = f.sync_all();
+    }
+}
+
 /// Milliseconds since the epoch. Separated so every policy method can be driven deterministically
 /// from a test rather than from the clock.
 pub fn now_ms() -> u64 {

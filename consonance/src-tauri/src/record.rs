@@ -206,14 +206,11 @@ fn load_offsets_from(p: &std::path::Path) -> HashMap<String, OffsetRecord> {
         .unwrap_or_default()
 }
 
-/// Atomic: several tailer threads write this, and a half-written map read at next launch would
-/// resume from a garbage offset. temp + rename is atomic on NTFS.
+/// Swapped in whole (`write_text_atomic`): several tailer threads write this, and a half-written map read at next
+/// launch would resume from a garbage offset.
 fn save_offsets_to(p: &std::path::Path, map: &HashMap<String, OffsetRecord>) {
     if let Ok(s) = serde_json::to_string(map) {
-        let tmp = p.with_extension(format!("tmp{}", std::process::id()));
-        if fs::write(&tmp, s).is_ok() {
-            let _ = fs::rename(&tmp, p);
-        }
+        say_unsaved(sync_launch::write_text_atomic(p, s));
     }
 }
 
@@ -243,13 +240,13 @@ fn backfill_note_pane(pane: &str) {
     if !BACKFILL_ACTIVE.load(Ordering::Relaxed) {
         return;
     }
-    let mut g = BACKFILL_PANES.lock().unwrap();
+    let mut g = harvest_guard::recover(BACKFILL_PANES.lock());
     g.get_or_insert_with(HashSet::new).insert(pane.to_string());
 }
 
 fn backfill_is_pane(pane: &str) -> bool {
     BACKFILL_ACTIVE.load(Ordering::Relaxed)
-        && BACKFILL_PANES.lock().unwrap().as_ref().is_some_and(|s| s.contains(pane))
+        && harvest_guard::recover(BACKFILL_PANES.lock()).as_ref().is_some_and(|s| s.contains(pane))
 }
 
 /// The line itself, pure so its wording is testable — this is the one artifact a reader six
@@ -352,7 +349,7 @@ fn note_unseen_in(s: &mut SeenTurns, key: u64, cap: usize) -> bool {
 }
 
 fn note_unseen(key: u64) -> bool {
-    let mut guard = SEEN.lock().unwrap();
+    let mut guard = harvest_guard::recover(SEEN.lock());
     let s = guard.get_or_insert_with(|| SeenTurns { order: VecDeque::new(), set: HashSet::new() });
     note_unseen_in(s, key, DEDUP_MAX)
 }
@@ -406,6 +403,15 @@ fn resonance_window<'a>(lines: Vec<&'a str>, lock: Option<usize>) -> Vec<&'a str
     }
 }
 
+/// One row, in ONE write: many threads append here at once, and a row and its line end written apart let another row in between.
+fn append_board_row(entry: &BoardEntry) {
+    if let Ok(line) = serde_json::to_string(entry) {
+        if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(board_path()) {
+            let _ = f.write_all(format!("{line}\n").as_bytes());
+        }
+    }
+}
+
 fn board_push(ring: &Arc<Mutex<VecDeque<BoardEntry>>>, entry: BoardEntry) {
     // The blind window gate, before dedup and before the file append. Transition detection
     // lives here because this is the one funnel every writer passes through — a declared line
@@ -418,12 +424,8 @@ fn board_push(ring: &Arc<Mutex<VecDeque<BoardEntry>>>, entry: BoardEntry) {
             text: "blind window OPEN — board pushes muted and counted until the lock lifts; resonance frozen at the lock's line count".to_string(),
             ts: entry.ts, ts_source: TsSource::Push,
         };
-        if let Ok(line) = serde_json::to_string(&note) {
-            if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(board_path()) {
-                let _ = writeln!(f, "{}", line);
-            }
-        }
-        ring.lock().unwrap().push_back(note);
+        append_board_row(&note);
+        harvest_guard::recover(ring.lock()).push_back(note);
     }
     if !locked && prev == 2 {
         let n = BLIND_MUTED.swap(0, Ordering::Relaxed);
@@ -432,12 +434,8 @@ fn board_push(ring: &Arc<Mutex<VecDeque<BoardEntry>>>, entry: BoardEntry) {
             text: format!("blind window CLOSED — {n} entr{} muted during the window, deliberately not recorded", if n == 1 { "y" } else { "ies" }),
             ts: entry.ts, ts_source: TsSource::Push,
         };
-        if let Ok(line) = serde_json::to_string(&note) {
-            if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(board_path()) {
-                let _ = writeln!(f, "{}", line);
-            }
-        }
-        ring.lock().unwrap().push_back(note);
+        append_board_row(&note);
+        harvest_guard::recover(ring.lock()).push_back(note);
     }
     if locked {
         BLIND_MUTED.fetch_add(1, Ordering::Relaxed);
@@ -450,12 +448,8 @@ fn board_push(ring: &Arc<Mutex<VecDeque<BoardEntry>>>, entry: BoardEntry) {
         BOARD_DEDUPED.fetch_add(1, Ordering::Relaxed);
         return;
     }
-    if let Ok(line) = serde_json::to_string(&entry) {
-        if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(board_path()) {
-            let _ = writeln!(f, "{}", line);
-        }
-    }
-    let mut q = ring.lock().unwrap();
+    append_board_row(&entry);
+    let mut q = harvest_guard::recover(ring.lock());
     BOARD_PUSHED.fetch_add(1, Ordering::Relaxed); // inside the lock, so distill snapshots stay consistent
     q.push_back(entry);
     while q.len() > BOARD_MAX {
@@ -880,9 +874,7 @@ fn start_tailer(
         .join(encode_cwd(&cwd))
         .join(format!("{pane_id}.jsonl"));
     // L067: keep-warm reads the last request's start from this same file; the path is built here once.
-    if let Ok(mut m) = app.state::<PaneTranscripts>().0.lock() {
-        m.insert(pane_id.clone(), path.clone());
-    }
+    harvest_guard::recover(app.state::<PaneTranscripts>().0.lock()).insert(pane_id.clone(), path.clone());
     // ONE READER A PANE (`Tailers`): a reader already running for this transcript is told it is wanted, and no second one starts.
     let Some(reader) = tailers().claim(&pane_id, &path) else { return };
     std::thread::spawn(move || {
@@ -902,10 +894,10 @@ fn start_tailer(
             // A seat going fresh moves its transcript to the attic, and the new session writes the same path only at its first
             // record, often past the reaper: so the tailer ends only for a pane that is closed, not for one being started again.
             let live = || {
-                let in_map = app.state::<Panes>().0.lock().map(|m| m.contains_key(&pane_id)).unwrap_or(false);
+                let in_map = harvest_guard::recover(app.state::<Panes>().0.lock()).contains_key(&pane_id);
                 seat_still_live(in_map, harvest_guard::recover(reopening().lock()).contains(&pane_id))
             };
-            let (first, data) = match cursor.look(&path, || offsets.lock().unwrap().get(&pane_id).cloned(), live) {
+            let (first, data) = match cursor.look(&path, || harvest_guard::recover(offsets.lock()).get(&pane_id).cloned(), live) {
                 // it ends only if no wake has counted on it since it last asked; else it waits the reaper out again
                 TailLook::Stop if tailers().release(&pane_id, reader) => break,
                 TailLook::Stop => {
@@ -931,7 +923,7 @@ fn start_tailer(
                 // make the worst case a re-push of the batch on next launch, which is the
                 // silent duplication this whole change exists to end.
                 {
-                    let mut m = offsets.lock().unwrap();
+                    let mut m = harvest_guard::recover(offsets.lock());
                     m.insert(pane_id.clone(), OffsetRecord { offset: cursor.offset, head: cursor.head });
                     save_offsets(&m);
                 }
@@ -951,7 +943,7 @@ fn start_tailer(
                             let (ts, ts_source) = stamp_for(&v, now);
                             // tether proxy (zero-token, lexical) vs the recent board window — numbers, not a verdict
                             let recent: Vec<String> = {
-                                let q = board.lock().unwrap();
+                                let q = harvest_guard::recover(board.lock());
                                 q.iter().rev().take(20).map(|e| e.text.clone()).collect()
                             };
                             let tr = tether::read(&text, &recent);
@@ -988,10 +980,10 @@ fn start_tailer(
                             // chair-analyst surface. Empty is skipped rather than stored — an absent
                             // field must not overwrite a known-good reading with a blank.
                             if !model.is_empty() {
-                                models.lock().unwrap().insert(pane_id.clone(), model.clone());
+                                harvest_guard::recover(models.lock()).insert(pane_id.clone(), model.clone());
                             }
                             let snapshot = {
-                                let mut c = cost.lock().unwrap();
+                                let mut c = harvest_guard::recover(cost.lock());
                                 c.input += inp;
                                 c.output += out;
                                 c.cache_read += cr;
@@ -1011,13 +1003,13 @@ fn start_tailer(
                             // pane's last-known model. The key is resolved BEFORE taking the ctx_high
                             // lock so the two maps are never locked nested.
                             let last_known = if model.is_empty() {
-                                models.lock().unwrap().get(&pane_id).cloned()
+                                harvest_guard::recover(models.lock()).get(&pane_id).cloned()
                             } else {
                                 None // non-empty model keys as itself; no lookup needed
                             };
                             let key = context_key(&model, last_known.as_deref());
                             let limit = {
-                                let mut hw = ctx_high.lock().unwrap();
+                                let mut hw = harvest_guard::recover(ctx_high.lock());
                                 let (updated, limit) = context_window(hw.get(&key).cloned(), &model, ctx);
                                 hw.insert(key, updated);
                                 limit
@@ -1033,7 +1025,7 @@ fn start_tailer(
 
 #[tauri::command]
 fn get_board(board: State<Board>) -> Vec<BoardEntry> {
-    board.0.lock().unwrap().iter().cloned().collect()
+    harvest_guard::recover(board.0.lock()).iter().cloned().collect()
 }
 
 /// Where the chain says it is, read from the `lap.jsonl` ledger for the UI.
@@ -1518,7 +1510,7 @@ fn undistilled_len(pushed: u64, marked: u64, ring_len: usize) -> usize {
 // the 40-atom intake tail (the curate-below-capacity law, violated mechanically).
 fn run_distill(board: &Arc<Mutex<VecDeque<BoardEntry>>>, app: &AppHandle, auto: bool) -> Result<usize, String> {
     let (entries, pushed_snapshot) = {
-        let q = board.lock().unwrap();
+        let q = harvest_guard::recover(board.lock());
         let pushed = BOARD_PUSHED.load(Ordering::Relaxed);
         let new = undistilled_len(pushed, DISTILLED_MARK.load(Ordering::Relaxed), q.len());
         let entries: Vec<BoardEntry> = q.iter().skip(q.len() - new).cloned().collect();
@@ -1572,7 +1564,7 @@ fn set_auto_distill(on: bool) {
 #[tauri::command]
 fn set_breaker_ceiling(app: AppHandle, cost: State<Cost>, out: u64) {
     let snap = {
-        let mut c = cost.0.lock().unwrap();
+        let mut c = harvest_guard::recover(cost.0.lock());
         c.ceiling_out = out;
         c.tripped = out > 0 && c.output >= out;
         c.clone()
@@ -1583,7 +1575,7 @@ fn set_breaker_ceiling(app: AppHandle, cost: State<Cost>, out: u64) {
 #[tauri::command]
 fn reset_breaker(app: AppHandle, cost: State<Cost>) {
     let snap = {
-        let mut c = cost.0.lock().unwrap();
+        let mut c = harvest_guard::recover(cost.0.lock());
         c.ceiling_out = 0;
         c.tripped = false;
         c.clone()
@@ -2885,5 +2877,90 @@ mod chain_state_tests {
         for word in ["stalled", "stuck", "dead", "hung", "late", "overdue"] {
             assert!(!json.contains(word), "the shape reached a verdict: {word}");
         }
+    }
+}
+
+/// What the board and the reader offsets do beside other writers, other programs and a thread that died.
+#[cfg(test)]
+mod record_whole_tests {
+    use super::*;
+
+    fn dirs(tag: &str) -> (DirsGuard, PathBuf) {
+        let g = DirsGuard::take();
+        let root = std::env::temp_dir().join(format!("consonance_record_{tag}_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(&root).unwrap();
+        *DIRS.lock().unwrap() = Some(Dirs { room: String::new(), instances: String::new(), data: root.display().to_string() });
+        (g, root)
+    }
+
+    fn row(n: u64) -> BoardEntry {
+        BoardEntry { pane: "whole-rows".into(), role: "committee".into(), text: format!("row {n}"), ts: n, ts_source: TsSource::Push }
+    }
+
+    #[test]
+    fn rows_pushed_by_many_threads_at_once_stay_one_to_a_line() {
+        let (_g, root) = dirs("rows");
+        let ring = Arc::new(Mutex::new(VecDeque::new()));
+        let pushers: Vec<_> = (0..8u64)
+            .map(|t| {
+                let ring = ring.clone();
+                std::thread::spawn(move || (0..150u64).for_each(|n| board_push(&ring, row(7_000_000 + t * 1000 + n))))
+            })
+            .collect();
+        pushers.into_iter().for_each(|p| p.join().unwrap());
+        let text = fs::read_to_string(root.join("board.jsonl")).unwrap();
+        let whole = text.lines().filter(|l| serde_json::from_str::<serde_json::Value>(l).is_ok()).count();
+        assert_eq!((whole, text.lines().count()), (1200, 1200), "rows were joined on one line");
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn a_thread_that_died_holding_the_board_leaves_the_board_working() {
+        let (_g, root) = dirs("poison");
+        let ring = Arc::new(Mutex::new(VecDeque::new()));
+        let held = ring.clone();
+        let _ = std::thread::spawn(move || {
+            let _q = held.lock().unwrap();
+            panic!("the fixture: a thread dies holding the board");
+        })
+        .join();
+        assert!(ring.lock().is_err(), "control: the lock is poisoned");
+        let pushed = harvest_guard::guarded(|| board_push(&ring, row(8_000_001)));
+        assert_eq!(pushed, Ok(()));
+        assert_eq!(harvest_guard::recover(ring.lock()).len(), 1);
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn the_offsets_are_saved_once_the_program_holding_them_lets_go() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let (_g, root) = dirs("offsets");
+        let p = root.join("tailer-offsets.json");
+        fs::write(&p, "{}").unwrap();
+        let held = fs::OpenOptions::new().read(true).share_mode(0).open(&p).unwrap();
+        let free = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(60));
+            drop(held);
+        });
+        save_offsets_to(&p, &HashMap::from([("a".to_string(), OffsetRecord { offset: 9, head: 1 })]));
+        free.join().unwrap();
+        assert_eq!(load_offsets_from(&p).get("a").map(|r| r.offset), Some(9));
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn offsets_that_cannot_be_saved_are_said_in_the_log() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let (_g, root) = dirs("offsets_said");
+        let p = root.join("tailer-offsets.json");
+        fs::write(&p, "{}").unwrap();
+        let held = fs::OpenOptions::new().read(true).share_mode(0).open(&p).unwrap();
+        save_offsets_to(&p, &HashMap::from([("a".to_string(), OffsetRecord { offset: 9, head: 1 })]));
+        drop(held);
+        assert!(fs::read_to_string(root.join("persist.log")).unwrap_or_default().contains("tailer-offsets.json"));
+        let _ = fs::remove_dir_all(root);
     }
 }
