@@ -5,7 +5,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## Standing
 - After any restart, re-read C:\Consonance\instances\main\.chair-token before any inject. Every send has three steps: retake, inject, hand back (lap-row.js; the core's three-step ledger).
 - Tier check before every dispatch, mine and not only the librarian's: visible work is "just do it"; raise the tier only after a miss. Prove it stays for export, core geometry, saved formats, installs, pushes, releases, credentials, hooks/gates (consonance/hooks/tier-gate.js).
-- Batch my own steps: every chair call re-sends the whole context. (The USAGE packet block was dropped at D749's close, item 2.)
 - No busywork: leftovers outside the keeper's ask are held for his word, not routed to an idle pane.
 - His game never pauses a run. Take no frame-time figure while it runs, and never close it. G: is read-only. Scratch and worktrees go under C:\consonance-scratch.
 - Report in plain words: judgment first, never end on "want me to…", and no remarks on his hours or rest. Check a figure before relaying it; correct my own wrong statement out loud.
@@ -22,14 +21,11 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - D724 leftovers: the soundrender guard leak, the stale "no water" row, the tower's in-frame pipeline flag, the trace's 120 s timers.
 - Owed on L: lap-open should take a t180 sha for a t180 lap (lap-open.js:20). WebView2 caret browsing vs t180 CHANGELOG:104.
 - The librarian carries: E §3(b), mcp board tests write the LIVE board; E §3(a), throttle order-dependence; A's welded board lines; D's 53 JS reds of 12-14.
-- Worktree cleanup: with him via LIB; nothing moves until he says go.
 
 ## State, 12-19 11:3x D (D734-D739 detail is in this file's git history)
 - Held for his word (D739 land :93-96): P's 18 prose-reader probe rows, heavy-run exit 0 with cargo off PATH (O §5), the graph-write hook's false match, BUILDING.md per-node heading (O §4).
 - Lessons held: check every path a packet asks a node to write against its allow + hand-back + evidence + map/<L>.md; any src-creating node holds MAP.md; a second node on a shared branch inherits the first's hand-back (use a new branch); reviews of the private gate keep probe paths in evidence.
-- Wide reads go to room-reader (the small bench).
 - Going fresh at BUILDING.md:177-189’s triggers is his standing word (12-19 09:42; again 12-20 02:4x). Only a cut outside them (mid-lap, /compact, a test) needs his word for that seat.
-- A keep-warm visit is not a reason to say "ok" while my carry's NEXT is unopened. The [next pass] wake line is live; the work visit lands at his relaunch.
 - D733 stays open, parked at his order (map_recall_lighthouse_2026-12-18-D.md:10); its STALE line in check 7 is true.
 - A widening given on the board re-registers the graph in the same turn: the scope gate reads the graph, not the board (D745).
 - Held behind the pass loop, his order: recall pass 3 (meaning-based routes, his choice), D733 (5b minus piece 5), the two merges, lap 6's owed checks. E's C:/consonance-scratch/e-d734/replay/ delete is his word.
@@ -39,9 +35,11 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 ## State, 12-22 13:3x D
 - FILED: D759 (lap 2, nothing gets lost), 647bf58ee on origin/main; librarian's all-clear 13:28. Its app changes go live at his restart, hub closed; then look at typing in a pane, the X with a message waiting, one ordinary close.
-- OPEN: D761, lighthouse lap 3. Round 1 (six reads) is green but for P lists. Round 2 went out 13:38 by extending graph_D761.json (d0a6562a6): fixA fixB fixC fixE fixO now, fixP after P lists, then names (O merges the six, reads five, renames retire), then Harmonia by packet_d761_landing_2026-12-22.md. One landing.
-- NEXT: answer raised hands; after names, the pass rings Harmonia, then the librarian. On the all-clear: file D761, resume D760. Never merge a-, b-, c-, o-d761 (red on purpose).
-- With him through LIB, holding nothing: how much raw pane log to keep (5 GB now; my advice 256 MB a pane); whether closing a seat ends what it started (my advice no, name it in the close window).
+- OPEN: D761, lighthouse lap 3. Both rounds done: reads green, fixA B C E O P green (14:35). O is on names (o-d761-names: merges six, renames retire), then Harmonia by packet_d761_landing_2026-12-22.md. One landing. Never merge a-, b-, c-, o-d761 (red on purpose).
+- NEXT, on the all-clear: file D761; open the clear-out piece (new lap); resume D760.
+- CLEAR-OUT, his yes 14:40 (librarian/2026-12-22.md, section 14:40): 23 extra build folders (94.2 GB), 133 clean worktrees already on GitHub (81.7 GB). Take P lists again then (p-d761-lists-P), look inside each, check for junctions, plain git worktree remove. NOT: the 30 with changes or a commit only here, holds, .build/<letter>, the 5.4 GB stand-in game folder. With it: the janitor fix (prove it) and his bench design (one purpose each, reused, new only when none fits; finding them is the hard part).
+- Asked, no answer yet, so neither goes ahead: raw pane log trim (256 MB a pane); programs left running when a seat closes.
+- Later laps: builders clean transcripts stop before their latest turns (C, F10); registration should refuse a folder entry without /**.
 - PAUSED: D760, the round hub, at his 13:22 word: lighthouse first. He said yes to the look at 13:23 (E_out). Graph at fdeee713a, landing packet packet_d760_landing_. No graph pass has rung. Work saved: A 271eeccd9 (spiral proven), B 791185c, C notes 67403e844, O c6f71e0ef, E C:/consonance-scratch/e-d760-eyes, P d9a376e on p-d760-land (canyon done). On resuming: the way in needs 21 to 23 m between two bays, and the ring grows a little from 14 cars (C's sums; A's S-bend not laid). Rulings: B draws the roof's top face, A the landing, C the underside and edge.
 - His, open: Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48). backup/pre-redact-73e1429: never push; keep or delete is his.
 - Open by default (his 06:42): held back only a real way into his machines until fixed, passwords, his email, other people's work.
