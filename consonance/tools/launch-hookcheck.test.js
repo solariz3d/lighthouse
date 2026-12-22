@@ -3,6 +3,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
+const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const H = require('./launch-hookcheck.js');
@@ -62,7 +63,55 @@ test('REPORT: a check that could not run is said, never silent', () => {
 });
 
 test('NEVER BLOCKS: run against a folder with neither check in it, the tool exits 0 and says what it could not read', () => {
-  const r = spawnSync(process.execPath, [path.join(__dirname, 'launch-hookcheck.js'), '--repo', require('./scratch.js').mkdtemp('lhc-')], { encoding: 'utf8', timeout: 60000 });
+  const home = require('./scratch.js').mkdtemp('lhc-home-');   // the tool installs into the home it is given, so a test always names a made-up one
+  const r = spawnSync(process.execPath, [path.join(__dirname, 'launch-hookcheck.js'), '--repo', require('./scratch.js').mkdtemp('lhc-')], { encoding: 'utf8', timeout: 60000, env: { ...process.env, USERPROFILE: home, HOME: home } });
   assert.strictEqual(r.status, 0, r.stderr);
   assert.ok(/Could not run: install\.ps1 -Check: not found/.test(r.stdout) && /Could not run: landed-live\.js --all: not found/.test(r.stdout), r.stdout);
+});
+
+// ── the launcher's half: launch.ps1's own two functions, lifted by the parser and run against a made-up tool; Notify writes to stdout ──
+const LAUNCH = path.join(__dirname, '..', 'launch.ps1');
+const HARNESS = `
+param($launch, $root, $bound, $before)
+$ast = [System.Management.Automation.Language.Parser]::ParseFile($launch, [ref]$null, [ref]$null)
+$want = @('Start-HookCheck', 'Invoke-HookCheck')
+$defs = $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $want -contains $n.Name }, $true)
+if (@($defs).Count -ne $want.Count) { Write-Output ("LIFT-FAILED " + @($defs).Count); exit 9 }
+foreach ($d in $defs) { . ([scriptblock]::Create($d.Extent.Text)) }
+function Notify($message, $title, $seconds, $colour) { Write-Output ("NOTIFY " + $message) }
+$script:hookCheck = $null
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
+Start-HookCheck
+Write-Output ("STARTED-IN " + $sw.ElapsedMilliseconds)
+if ($before -eq 'gone') { Start-Sleep -Milliseconds 1500 }
+Invoke-HookCheck -BoundSec ([int]$bound)
+Write-Output ("LAUNCH-CONTINUES " + $sw.ElapsedMilliseconds)
+`;
+function launcher(tool, { bound = 20, before = '' } = {}) {
+  const root = require('./scratch.js').mkdtemp('lhc-root-'), h = path.join(root, 'harness.ps1');
+  fs.mkdirSync(path.join(root, 'tools')); fs.writeFileSync(path.join(root, 'tools', 'launch-hookcheck.js'), tool); fs.writeFileSync(h, HARNESS);
+  const r = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', h, LAUNCH, root, String(bound), before], { encoding: 'utf8', timeout: 60000, windowsHide: true });
+  return { root, out: r.stdout, started: Number((/STARTED-IN (\d+)/.exec(r.stdout) || [])[1]), went: Number((/LAUNCH-CONTINUES (\d+)/.exec(r.stdout) || [])[1]), notes: (r.stdout.match(/NOTIFY /g) || []).length };
+}
+
+test('LAUNCHER: starting the check does not wait for it, and what it printed is shown once it is done', () => {
+  const r = launcher("setTimeout(() => console.log('one hook is left'), 2000);");
+  assert.ok(r.started < 1500, r.out); assert.ok(r.went >= 2000, r.out); assert.match(r.out, /NOTIFY one hook is left/);
+});
+
+test('LAUNCHER: a check that prints nothing shows nothing, also when it finished long before it is asked', () => {
+  const r = launcher('', { before: 'gone' }); assert.strictEqual(r.notes, 0, r.out); assert.ok(r.went, r.out);
+});
+
+test('LAUNCHER: a check that hangs is stopped at the bound, the launch goes on, and the dialog says it was stopped', () => {
+  const r = launcher("const fs = require('fs'), path = require('path'); setTimeout(() => fs.writeFileSync(path.join(__dirname, 'late'), ''), 5000);", { bound: 2 });
+  assert.ok(r.went >= 1900 && r.went < 4500, r.out); assert.match(r.out, /NOTIFY The hook check did not finish within 2 s and was stopped/);
+  spawnSync(process.execPath, ['-e', 'setTimeout(() => {}, 3500)']); assert.ok(!fs.existsSync(path.join(r.root, 'tools', 'late')), 'its process is gone, not only unread');
+});
+
+test('LAUNCHER: the check starts after the pull and before anything starts the app, and each start of the app is followed by its answer', () => {
+  const code = fs.readFileSync(LAUNCH, 'utf8').split(/\r?\n/).map((l) => l.replace(/\s+#.*$/, '')), at = (re) => code.flatMap((l, i) => (re.test(l) ? [i] : []));
+  const [pull] = at(/^Update-FromOrigin \$root$/), starts = at(/^Start-HookCheck$/), apps = at(/^\s*(\$app = )?Start-Process \$exe\b/), asks = at(/^(\s*|if \(\$app\) \{ )Invoke-HookCheck\b/);
+  assert.strictEqual(starts.length, 1); assert.strictEqual(apps.length, 2); assert.strictEqual(asks.length, 2);
+  assert.ok(pull < starts[0] && starts[0] < apps[0] && apps[0] < asks[0] && asks[0] < apps[1] && apps[1] < asks[1], JSON.stringify({ pull, starts, apps, asks }));
 });
