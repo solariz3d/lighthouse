@@ -48,7 +48,7 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
          ▼
       Librarian ──────► Orchestrator     7. checked; silence is a valid answer; the orchestrator
          │                 │                routes what came back into the next step, and composes
-         │                 │                nothing; the lap's one landing is already done
+         │                 │                nothing; the lap lands once, at its end
          │                 └──► back to 4   The ring (orch → panes → lib → orch) repeats on its
          │                                  own. The user is the entry, not a station it returns to.
          ▼
@@ -76,15 +76,15 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
   tree over, and say so in the hand-back.
   Why: removing a worktree can delete a junction's target; t180's `reads/` was emptied that way, cause inferred
   (2026-09-28, `exo_memory/handback/p-d184-read-B_2026-09-28.md` §7).
-- No red-first test by default. When a bug is found, write the test that shows it, fix it, and watch the test pass. When a
-  test goes red after your change, fix the implementation.
-  Why: ruled 2026-12-21 (`exo_memory/loop/map_suite_speed_2026-12-21-D.md`:19-23). A test never seen red proves nothing.
+- No red-first test by default. When a bug is found in your files, write the test that shows it, fix it, and watch the test
+  pass; list one outside them and leave it. When a test goes red after your change, fix the implementation.
+  Why: ruled 2026-12-21 (`exo_memory/loop/map_suite_speed_2026-12-21-D.md`:19-23).
 - Amend an existing test only when its rule changed, with a comment saying why; delete it when the code it tests is gone.
   Name each in the hand-back.
-  Why: a weakened test is a check silently removed; the worked case is `join.test.js:83`, ruled wrong and replaced by a
+  Why: a weakened test is a check silently removed; worked case: `join.test.js:83`, ruled wrong and replaced by a
   stronger check (`exo_memory/handback/p-d170-read-B_2026-09-27.md`).
 - Run what your packet's tier asks, once, before you hand back, and never re-run what passed. Raise the tier only to a
-  `prove it` you can name, never lower it; with no tier named, it is "check it".
+  `prove it` you can name, never lower it; none named is "check it".
   - **just do it** (a mistake would be visible at once and cheap to undo: layout, wording, colours, styling, docs, a
     one-off script): make it well, check it loads or compiles, hand back. No new test, no test run.
   - **check it** (behaviour a person would notice, a mistake shows itself and does no lasting harm: a button's action,
@@ -94,7 +94,7 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
   - **prove it** (invisible or costly): test first; a mutation run only for a gate, by the rule below. The packet's line
     names what it touches: `TIER: prove it (<what it touches>) — seen at once: …; cheap to undo: …`, from this list: export,
     geometry, stored data, deletes, install, push, release, credentials, concurrency, gate. A packet that cannot name one is
-    "check it". Removing code is not on the list.
+    "check it", like all it does not name. Removing code is not on the list.
   - A run of 3 test files or fewer needs no heavy-run lock; your worktree is your own. EXCEPT while a lock's `cmd` names
     a timing session: then run nothing at all (no test, no build, no browser) until it is gone, because any process
     spoils its quiet windows (A's D407b session, 2026-10-19, rejected window after window on small lockless runs). Larger runs, `js-suite.js` and
@@ -301,15 +301,15 @@ the pane, and add these six things, each of which has failed here when it was sk
 
 ## Scoring
 
-- Have a seat with no stake score your work. Not as modesty — as measurement. Whoever holds a stake in an outcome
+- Have a seat with no stake score your work, if a score is ordered. Not as modesty — as measurement. Whoever holds a stake in an outcome
   cannot be the instrument that reads it, and the person best placed to notice that is not the one holding the stake.
 
 The corollary bites hardest on the seat that hands out the work: a chair that scores its own
 transcript is running the experiment and reading the dial.
 
 - No build gets a read by default. One a packet orders is ONE non-author read, against its rows and one live run.
-  A second read only re-reads a BLOCKING fix, and nothing else. There are no crosswise reads of fixes, no reads of reads, and no probes of another pane's test harness. The chair routes
-  by the packet's written loop; the librarian sees only off-script cases and landings, not every finding.
+  A second read only re-reads a BLOCKING fix. There are no crosswise reads of fixes, no reads of reads, and no probes of another pane's test harness. The chair routes
+  by the packet's written loop; the librarian sees only off-script cases and landings.
   Why: his 07:18, 2026-12-06, *"reviews to review reviews"* (`exo_memory/loop/packet_room_prune_2026-12-06.md`, "Ruled 07:2x"). The
   layers that stay are the ones that touch something real; a layer that only checks a checker goes.
 

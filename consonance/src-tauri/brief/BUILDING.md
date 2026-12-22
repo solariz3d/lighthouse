@@ -27,7 +27,7 @@ chair, do. It began from measurements taken on 2026-08-23; where a rule rests on
          ▼
       Librarian ──────► Orchestrator     7. checked; silence is a valid answer; the orchestrator
          │                 │                routes what came back into the next step, and composes
-         │                 │                nothing; the lap's one landing is already done
+         │                 │                nothing; the lap lands once, at its end
          │                 └──► back to 4   The ring (orch → panes → lib → orch) repeats on its
          │                                  own. The user is the entry, not a station it returns to.
          ▼
@@ -445,14 +445,14 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
   order's base sha>`, with `CARGO_TARGET_DIR` set as for the full check, so cargo's build is reused. It prints each
   selected test with the reason, runs the JS ones through `js-suite.js --files-from`, then the cargo filters it printed,
   and takes the heavy-run lock itself when it runs more than 3 files or any cargo (`--list` selects and runs nothing).
-  Exit 0 green, 1 a red, 2 usage or git, 3 it checked nothing (an empty diff, or no test reads a changed file). A change no
-  test reads still lands: report it as untested, never as green. It does not run the base, so read each red against the
+  Exit 0 green, 1 a red, 2 usage or git, 3 it checked nothing (an empty diff: wrong base; or no test reads a changed file). A change no
+  test reads still lands and is pushed: report it as untested, never as green. It does not run the base, so read each red against the
   base's standing reds before you call it the merge's. A red here goes back as a finding at once. It misses a test that
   sweeps a directory without naming the file, and a main.rs test that reads a brief; the release batch's full check has them.
   Why (D751, lever 4, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:22): on D750's merged tree it chose 41 test
   files of 228 and ran in 628 s with cargo (`exo_memory/handback/p-d751-named-A_2026-12-20.md`).
-- **The full check, once per release batch.** Before the release, or when the order names it, in place of the named
-  tests: the full JS suite plus TAP
+- **The full check, once per release batch,** when the order names it (the release's order always does), in place of the
+  named tests: the full JS suite plus TAP
   (`node consonance/tools/js-suite.js`) and `cargo test --no-fail-fast` (cargo by its full path,
   `~/.cargo/bin/cargo.exe`), on the merged tree, in the background, under ONE heavy-run lock at BelowNormal:
   `node consonance/tools/heavy-run.js --run --priority belownormal --cmd "<lap> landing: js-suite + cargo test side by
@@ -467,7 +467,7 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
   on main, because <why>`. When a pass has a red in it, Harmonia merges nothing: the hand-back names each red with the line
   `HELD: the greens land with the fix pass`, and rings the librarian. When the fix pass's ring comes, the held
   greens and the fixes land together. The app's ring ("Land the nodes whose gates passed") names what may land, not when.
-  Greens land beside a red only when the order ends the lap there: then the red leaves its record only.
+  Greens land beside a red only when the order ends the lap there or carries that line: then the red leaves its record only.
   Why (D751, lever 3, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:21): at D749 pass 1 landed one item, and pass 2
   ran the same check again for two one-line fixes (map :9, :11-12).
 
@@ -484,7 +484,6 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
 - Keep one brief per thing being built in `exo_memory/briefs/`: his words and pictures go into the brief in the turn they arrive; the state half is updated in the same turn as the work.
   Why: transcripts no longer travel between machines, so the repo is the handoff, and a summary of the problem is the step that loses it (`exo_memory/loop/handoff_how_handoffs_work_2026-11-04.md`).
 - The librarian's collation ring to you says whether the output changed the next step; that rule lives in `LIBRARIAN.md`.
-- Your part is the order for the lap's one landing ("Landings go to a pane" above).
 
 ---
 

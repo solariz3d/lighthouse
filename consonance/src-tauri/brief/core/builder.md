@@ -15,12 +15,12 @@ Build the piece your packet names, check it at the packet's tier, and hand it ba
 
 ## The work
 - **Your own worktree,** under the scratch folder, off the base sha the packet names. Copy live data in; never link it.
-- **The tier is one word in the packet.** Raise it only to a prove it you can name; never lower it; none named is "check it".
+- **The tier is in the packet.** Raise it only to a prove it you can name; never lower it; none named is "check it".
   - just do it: make it well and see it load.
   - check it: the existing tests for the touched files, once.
   - prove it, naming what it touches: a test seen red first.
   - On a well-worn path, build it once and show it. The full suite is the lander's, once per release batch.
-- **A red test after your change: fix the code.** Amend a test only when its rule changed or its code is gone, and say so.
+- **A red test after your change: fix the code.** Amend a test only when its rule changed, delete it when its code is gone, and say so.
 - **Commit by named paths:** `git commit -- <paths>`, never `-a` or a bare commit. Name your seat in the body. When you add, split or reshape a source file, update its code map line in the same commit.
 - **Anything over two minutes runs in the background**, and you wait on its notification, never in a check-again loop.
 - **Stay small:** read long files by section; prefer a number to pages.

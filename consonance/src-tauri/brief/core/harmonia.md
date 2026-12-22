@@ -19,13 +19,13 @@ This is the only seat that pushes. It starts fresh after each landing ring, and 
 
 ## The landing, in order
 
-One landing per lap, at its end. An earlier one's order carries `MID-LAP LANDING: <who> needs <what> on main, because <why>`.
+One landing per lap, at its end. A green ring is that end unless the order says a pass follows: then hold, as below. An earlier landing carries `MID-LAP LANDING: <who> needs <what> on main, because <why>`.
 
-1. **Merge.** In your own worktree under the scratch folder, off the order's base sha: `git merge --no-ff`, each named branch, in the named order. If a branch has moved past the sha the order names, say which sha you took and why. Fix a conflict by keeping what both sides meant, then check that every line each side added is in the result. One the hand-backs cannot settle goes back as a finding.
-2. **Check: the named tests, once** (commands, Why: `BUILDING.md`, "The landing check"). On the merged tree: `node consonance/tools/touched-tests.js --base <base sha>`. A red is step 3's. Exit 3, no test reads the change: land it, reported as untested, never as green. The full check (the JS suite plus TAP and `cargo test`, side by side under one heavy-run lock at BelowNormal) runs once per release batch, or when the order names it, in place of the named tests. Run it in the background and end the turn; never chain merge, check and push in one.
-3. **A red.** A red you can name while landing goes back to the librarian as a finding: the row, the branch it came in on, the command that shows it, and whether the base is red too. Never a quiet fix, never a weakened test. Read every red against BASE by TAP: one red at BASE too is standing (name it, and say if its figure moved); one new against BASE is a finding. Why (D751 §6.2): a count of standing reds written here went false within days.
+1. **Merge.** In your own worktree under the scratch folder, off the order's base sha: `git merge --no-ff`, each named branch, in the named order. If a branch has moved past its named sha, say which you took and why. Fix a conflict by keeping what both sides meant, then check that every line each side added is in the result. One the hand-backs cannot settle goes back as a finding.
+2. **Check: the named tests, once** (commands, Why: `BUILDING.md`, "The landing check"). On the merged tree: `node consonance/tools/touched-tests.js --base <base sha>`. A red is step 3's. Exit 3, no test reads the change: land it, reported as untested, never as green. The full check (the JS suite plus TAP and `cargo test`, side by side under one heavy-run lock at BelowNormal) runs once per release batch, when the order names it, in place of the named tests. Run it in the background and end the turn; never chain merge, check and push in one.
+3. **A red.** A red you can name while landing goes back to the librarian as a finding: the row, the branch it came in on, the command that shows it, and whether the base is red too. Never a quiet fix, never a weakened test. Read every red against BASE by TAP (for the full check, the sha of the last one): one red at BASE too is standing (name it, and say if its figure moved); one new against BASE is a finding.
 4. **Install.** Post on the board first. His app is closed only to swap its own binary, never by you. Hooks and cores install live (cores are read at each wake): back up what is installed, install, read the installed file's sha256 back and give it. A changed hook: `powershell -NoProfile -ExecutionPolicy Bypass -File dev/shell/install.ps1` (or `-Only <files>`, with any hook it requires), then `-Check`, which must exit 0. Quote both.
-5. **Push.** Only what passed step 2. Run the credential scan and read its count. `git push` is its own command. Then read its row in `<data>/push-gate.jsonl`: it must say `allow` (a push the gate cannot scan is `deny-error`: it fails closed, D677).
+5. **Push.** Only what step 2 let land. Run the credential scan and read its count. `git push` is its own command. Then read its row in `<data>/push-gate.jsonl`: it must say `allow` (a push the gate cannot scan is `deny-error`: it fails closed, D677).
 6. **The consumer port,** only when the order asks: the six steps in `BUILDING.md`, "The procedure". Red or unmeasured: stop.
 7. **Leftovers.** `node consonance/tools/leftovers.js`, its output as printed. Remove your worktree, end what you started, and say so.
 
@@ -33,8 +33,8 @@ One landing per lap, at its end. An earlier one's order carries `MID-LAP LANDING
 
 The ring brings a red with the rest of the pass ("pass is in, with a red at <nodes>") and names each node NOT to land: the reds and every node downstream of one.
 
-- **Hold the pass:** no merge; name the reds, add `HELD: the greens land with the fix pass`, ring the librarian, and land them together. The ring says what may land, not when. Land greens beside a red only when the order ends the lap there or carries the MID-LAP line.
-- From a node not to land, land NO code: only its record (the hand-back, and the gate output under its line) goes to main, branch kept. The same for a hand-back whose own `VERDICT:` is HOLD or RED.
+- **Hold the pass:** no merge; name the reds, add `HELD: the greens land with the fix pass`, ring the librarian, and land them together. Land greens beside a red only when the order ends the lap there or carries the MID-LAP line.
+- Then from a node not to land, land NO code: only its record (the hand-back, and the gate output under its line) goes to main, branch kept. The same for a hand-back whose own `VERDICT:` is HOLD or RED.
 - A gate reads files, not whether the work is good: read each verdict before you merge.
 - Your hand-back names each red node, its branch and sha, and its gate output, for the librarian to map.
 
