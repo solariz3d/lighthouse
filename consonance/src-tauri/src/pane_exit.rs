@@ -121,15 +121,21 @@ pub fn stamp_predates_reopen(stamp_at_ms: Option<u64>, reopened_at_ms: Option<u6
 /// Who sent a queued message, read from the provenance label the APP writes at its head (the sender cannot choose it):
 /// `[chair:MAIN]` is the chair, `[librarian:LIB]` the librarian, `[pane:X]` the pane lettered X. Anything else (a
 /// keep-warm, a pull, a dyad line, this module's own notice) has no sender to tell, and only the board hears.
+///
+/// A graph's packet and its pass's ring are the app's own, so no seat sent them: the chair, who registered the graph, stands as their
+/// sender, or a lap would wait on a packet nobody has and nobody would know.
 pub fn sender_of(text: &str) -> Option<&str> {
-    if text.starts_with("[chair:MAIN] ") {
+    if text.starts_with("[chair:MAIN] ") || text.starts_with("[graph:") {
         return Some("M");
     }
-    if text.starts_with("[librarian:LIB] ") {
+    if ["[librarian:LIB] ", "[librarian:LIB update] ", "[librarian:LIB change] "].iter().any(|l| text.starts_with(l)) {
         return Some("LIB");
     }
     let rest = text.strip_prefix("[pane:")?;
-    let (letter, _) = rest.split_once("] ")?;
+    let (letter, said) = rest.split_once("] ")?;
+    if said.starts_with("[graph:") {
+        return Some("M");
+    }
     (!letter.is_empty() && letter.chars().all(|c| c.is_ascii_alphanumeric())).then_some(letter)
 }
 
@@ -192,10 +198,16 @@ pub fn refused_row(short: &str, e: &PaneExit, queued_s: Option<u64>, label: &str
 }
 
 /// The note to the sender of a message refused in the queue. It carries the app's own provenance, so it has no sender of
-/// its own (`sender_of` is None for it) and a refused note can never be refused back.
+/// its own (`sender_of` is None for it) and a refused note can never be refused back. A graph's packet is down on the ledger as
+/// delivered, so its note says what does and does not send it again.
 pub fn refusal_notice(to_short: &str, e: &PaneExit, label: &str) -> String {
+    let packet = if label.starts_with("[graph:") {
+        " It is a graph's packet, and the lap waits on it: the ledger has it as delivered, so registering the graph again does not send it. Once the pane is awake, send it the packet yourself (its path is below), and it hands on as usual."
+    } else {
+        ""
+    };
     format!(
-        "[delivery, from the app — not the keeper] REFUSED: your message to {to_short} was not delivered. {}, and it is not being reopened, so nothing was written into it. ↻ on its pane reopens it. Why: consonance/GATES.md, \"The app's delivery refusal\". The message: {label}",
+        "[delivery, from the app — not the keeper] REFUSED: your message to {to_short} was not delivered. {}, and it is not being reopened, so nothing was written into it. ↻ on its pane reopens it.{packet} Why: consonance/GATES.md, \"The app's delivery refusal\". The message: {label}",
         exit_words(e)
     )
 }

@@ -73,7 +73,16 @@ pub fn handback_names(text: &str) -> Vec<String> {
 
 /// The dispute in the first pointed-at hand-back (in `dir`, the hand-back folder) that carries one. An unreadable, missing or
 /// oversized file is skipped: the ring's own text was read first, and the ring is delivered either way.
+///
+/// A text that IS an absolute path (what `hand_on` gives) is that one file, wherever it is: a builder's worktree has it and the room does
+/// not until the landing, and an older file of the same name in the room is somebody else's word.
 pub fn from_handbacks(text: &str, dir: &Path) -> Option<String> {
+    let one = Path::new(text.trim());
+    if one.is_absolute() {
+        let named = one.extension().is_some_and(|x| x.eq_ignore_ascii_case("md")) && !crate::mcp::points_into_private(text.trim());
+        let fits = std::fs::metadata(one).is_ok_and(|m| m.is_file() && m.len() <= HANDBACK_MAX_BYTES);
+        return if named && fits { std::fs::read_to_string(one).ok().and_then(|t| disputed(&t)) } else { None };
+    }
     for name in handback_names(text) {
         let p = dir.join(&name);
         match std::fs::metadata(&p) {

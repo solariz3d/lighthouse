@@ -724,8 +724,8 @@ fn owed_work_text(letter: &str, role: &str, s: &OwedState, now_ms: u64) -> Optio
     match (role, s.state.as_str()) {
         ("committee", "owing") if s.owing.iter().any(|l| l == letter) => Some(format!(
             "[work turn — from the room, not the keeper, and not a keep-warm] Lap {lap}: the pulse has you owing a hand-back ({got} of \
-             {n} in). Finish the packet's work, write the hand-back to the path your packet names, append your map line, and ring \
-             call_librarian with the pointer. If you are blocked or waiting on something, ring call_librarian saying what.",
+             {n} in). Finish the packet's work, write the hand-back to the path your packet names, append your map line, and call \
+             hand_on with its path. If you are blocked or waiting on something, raise_pull saying what.",
             lap = s.lap, got = s.got, n = s.examined,
         )),
         ("librarian", "all-in") if !s.round.is_empty() => {
@@ -1532,15 +1532,26 @@ fn close_small_wait(limit: Duration, mut done: impl FnMut() -> bool) -> bool {
     }
 }
 
-/// STUB: today's behaviour.
 #[derive(Debug, PartialEq)]
 enum Waited {
     Done,
+    /// the seat closed first: what is waited for can no longer come
     Closed,
     TimedOut,
 }
-fn wait_while_open(limit: Duration, _open: impl Fn() -> bool, done: impl FnMut() -> bool) -> Waited {
-    if close_small_wait(limit, done) { Waited::Done } else { Waited::TimedOut }
+/// `close_small_wait` for something a seat must do itself: it ends as soon as the seat is gone.
+fn wait_while_open(limit: Duration, open: impl Fn() -> bool, mut done: impl FnMut() -> bool) -> Waited {
+    let mut out = Waited::TimedOut;
+    close_small_wait(limit, || {
+        out = if done() { Waited::Done } else if open() { Waited::TimedOut } else { Waited::Closed };
+        out != Waited::TimedOut
+    });
+    out
+}
+/// Is there a live session in this pane's place? One that exited with nothing starting it again is not.
+fn seat_is_open(app: &AppHandle, pane: &str) -> bool {
+    let held = harvest_guard::recover(app.state::<Panes>().0.lock()).contains_key(pane); // let go here: the exit gate takes this lock too
+    held && !matches!(exit_gate_for(app, pane), pane_exit::ExitGate::Refuse(_))
 }
 
 const CLOSE_SMALL_ASK_LABEL: &str = "compact warm seats: where you stand";
@@ -1586,7 +1597,7 @@ fn close_small_cut_seat(app: &AppHandle, pane: &str) -> String {
     stage("asked", if how == "queued" { "queued behind its current turn or his typing" } else { "" });
     // 2. That turn ends: a request that started after the ask, and the pane's own Stop stamp saying ready.
     let mut said_answering = false;
-    let ended = close_small_wait(CLOSE_SMALL_ASK_WAIT, || {
+    let ended = wait_while_open(CLOSE_SMALL_ASK_WAIT, || seat_is_open(app, pane), || {
         let answered = close_small_tail(app, pane).is_some_and(|t| ask_answered(&t, asked));
         if answered && !said_answering {
             said_answering = true;
@@ -1594,7 +1605,10 @@ fn close_small_cut_seat(app: &AppHandle, pane: &str) -> String {
         }
         answered && pane_state(&app.state::<PaneEmus>(), pane).0 == PaneGate::Ready
     });
-    if !ended {
+    if ended == Waited::Closed {
+        return "NOT cut: it was closed before it answered".to_string();
+    }
+    if ended == Waited::TimedOut {
         // an ask still waiting would tell the seat, later, that a /compact follows, and none would
         let pulled = app.state::<Inbox>().withdraw_tail_if(pane, CLOSE_SMALL_ASK_LABEL);
         return format!(
@@ -1628,7 +1642,7 @@ fn compact_and_confirm(app: &AppHandle, pane: &str, label: &str, may_wait: bool)
     let page = page_said(current_page(pane));
     let ready = || matches!(pane_state(&app.state::<PaneEmus>(), pane), (PaneGate::Ready, true, _, _));
     if may_wait {
-        close_small_wait(COMPACT_READY_WAIT, ready);
+        wait_while_open(COMPACT_READY_WAIT, || seat_is_open(app, pane), ready);
     }
     let sent = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
     let compact = close_small::COMPACT; // named once: the L212 row counts its sites
@@ -1641,10 +1655,14 @@ fn compact_and_confirm(app: &AppHandle, pane: &str, label: &str, may_wait: bool)
     }
     plog(&format!("{label} -> {}: sent; {page}", short_id(pane)));
     let mut seen = None;
-    let done = close_small_wait(CLOSE_SMALL_COMPACT_WAIT, || {
+    let waited = wait_while_open(CLOSE_SMALL_COMPACT_WAIT, || seat_is_open(app, pane), || {
         seen = close_small_tail(app, pane).as_deref().and_then(|t| close_small::compacted_since(t, sent));
         seen.is_some()
     });
+    if waited == Waited::Closed {
+        return format!("/compact was sent and the seat closed before its compaction was seen; {page}");
+    }
+    let done = waited == Waited::Done;
     // L221: the tokens it started from too, so the line says before and after.
     let pre = if done { close_small_tail(app, pane).as_deref().and_then(|t| close_small::compaction_pre_tokens(t, sent)) } else { None };
     format!("{}; {page}", close_small::cut_outcome_tokens(if done { seen } else { None }, pre, CLOSE_SMALL_COMPACT_WAIT.as_secs() / 60))
@@ -1817,7 +1835,7 @@ fn cut_at_handback_after_ring(app: &AppHandle, letter: &str, text: &str) {
         chair_audit(app, format!("{HOW} -> {letter}: left alone: no pane has that letter in the letter table"));
         return;
     };
-    let ring_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+    let ring_ms = handed_back_ms();
     // Pending from NOW, before the thread starts: a dispatch that arrives in the next quarter second is already held.
     let Some(gen) = harvest_guard::recover(pending_cuts().lock()).begin(&pane, ring_ms) else {
         chair_audit(app, format!("{HOW} -> {letter}: left alone: a cut for it is already being sent"));
@@ -1865,20 +1883,49 @@ fn cut_at_handback_after_ring(app: &AppHandle, letter: &str, text: &str) {
     });
 }
 
-/// When the hand-back this thread is finishing was made. STUB: today's behaviour (now).
-struct AsOfHandOn;
+thread_local! {
+    static HANDED_ON_MS: std::cell::Cell<Option<u64>> = const { std::cell::Cell::new(None) };
+}
+/// While this lives, a hand-back finished on this thread is timed from the `hand_on` that made it. The gates can run for many minutes
+/// after that call, the pane is free all that time, and a turn it began meanwhile is newer work: timed from the green, it was not seen.
+pub(crate) struct AsOfHandOn;
 impl AsOfHandOn {
-    fn begin(_at_ms: u64) -> AsOfHandOn {
+    pub(crate) fn begin(at_ms: u64) -> AsOfHandOn {
+        HANDED_ON_MS.with(|c| c.set(Some(at_ms)));
         AsOfHandOn
     }
 }
+impl Drop for AsOfHandOn {
+    fn drop(&mut self) {
+        HANDED_ON_MS.with(|c| c.set(None));
+    }
+}
+/// When the hand-back being finished on this thread was made: its `hand_on`'s call, or now for a ring that is its own hand-back.
 fn handed_back_ms() -> u64 {
-    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)
+    HANDED_ON_MS
+        .with(|c| c.get())
+        .unwrap_or_else(|| SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0))
 }
 
-/// STUB: today's behaviour.
-fn retire_look(ended: bool, newer: bool, _open: Option<&[String]>, _box_empty: bool, waited: Duration, limit: Duration) -> cut_at_handback::Poll {
-    cut_at_handback::poll(ended, newer, waited, limit)
+/// One look at a pane that handed back: end its session now, wait, or leave it alone. Ending it loses whatever is only in that session,
+/// so it is left alone when someone spoke to it since (`newer`), when a run of its own is still going (`open`, by id; None: its
+/// transcript could not be read, so nobody knows), and it is waited for while there is text in its box: sent, that text is newer work;
+/// cleared, the pane goes fresh; still there at the limit, the pane is left alone. PURE.
+fn retire_look(ended: bool, newer: bool, open: Option<&[String]>, box_empty: bool, waited: Duration, limit: Duration) -> cut_at_handback::Poll {
+    use cut_at_handback::Poll;
+    if newer {
+        return Poll::Drop("it was given newer work since it handed on".to_string());
+    }
+    match cut_at_handback::poll(ended, false, waited, limit) {
+        Poll::Go => match open {
+            None => Poll::Drop("its transcript could not be read, so what it still has running is not known".to_string()),
+            Some(ids) if !ids.is_empty() => Poll::Drop(format!("{} background task(s) of its own still running ({})", ids.len(), ids.join(", "))),
+            Some(_) if box_empty => Poll::Go,
+            Some(_) if waited >= limit => Poll::Drop(format!("text stood unsent in its box for {} min", limit.as_secs() / 60)),
+            Some(_) => Poll::Wait,
+        },
+        other => other,
+    }
 }
 
 /// L368 piece 2: a builder's hand-back ring retires it (plan :47, :50). Called after a delivered ring in both ring executors. A
@@ -1888,7 +1935,7 @@ fn retire_look(ended: bool, newer: bool, _open: Option<&[String]>, _box_empty: b
 /// The marker is written at once, so a pane whose app closes before its turn ends still wakes fresh. Then, on its own thread, the
 /// ringing turn is waited out exactly as the cut waits for it, with the pane's deliveries held in the cut's own `pending_cuts` (a
 /// dispatch never lands in a session being retired), and the pane is started fresh on its own id (`retire_respawn`). A turn that
-/// never ends, or a later turn that begins first, withdraws the marker, with a row. The fixed seats are never retired here: they
+/// never ends, newer work, a run of its own or a draft left in its box (`retire_look`) withdraws the marker, with a row. The fixed seats are never retired here: they
 /// retire at lap close and at the end of the sitting (the librarian rings `call_chair` too). Off under `"intake": "full"`.
 fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
     const HOW: &str = "fresh at hand-back";
@@ -1909,7 +1956,7 @@ fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
         chair_audit(app, format!("{HOW} -> {letter}: the marker could not be written ({e}); left to the cut"));
         return false;
     }
-    let ring_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+    let ring_ms = handed_back_ms();
     let Some(gen) = harvest_guard::recover(pending_cuts().lock()).begin(&pane, ring_ms) else {
         chair_audit(app, format!("{HOW} -> {letter}: a cut for it is already being sent; the marker stands, so its next wake is fresh"));
         return true;
@@ -1924,10 +1971,12 @@ fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
             if !current() {
                 return; // a newer hand-back took the pane over; its own thread reports
             }
+            // the pane first, its transcript after: a turn that begins between the two is in the transcript
+            let (gate, box_empty, _, _) = pane_state(&a.state::<PaneEmus>(), &pane);
             let tail = close_small_tail(&a, &pane);
-            let later = tail.as_deref().is_some_and(|t| cut_at_handback::later_turn_began(t, ring_ms));
-            let ended = pane_state(&a.state::<PaneEmus>(), &pane).0 == PaneGate::Ready;
-            match cut_at_handback::poll(ended, later, start.elapsed(), CUT_TURN_WAIT) {
+            let newer = tail.as_deref().is_some_and(|t| cut_at_handback::spoken_after(t, ring_ms));
+            let open = tail.as_deref().map(cut_at_handback::open_background_tasks);
+            match retire_look(gate == PaneGate::Ready, newer, open.as_deref(), box_empty, start.elapsed(), CUT_TURN_WAIT) {
                 cut_at_handback::Poll::Wait => std::thread::sleep(CLOSE_SMALL_POLL),
                 cut_at_handback::Poll::Drop(why) => break Err(why),
                 cut_at_handback::Poll::Go => break Ok(()),
@@ -3517,6 +3566,16 @@ mod nothing_lost_at_the_hand_back_tests {
             let b = s.split(f).nth(1).expect(f).split("\n}\n").next().unwrap();
             assert!(b.contains("let ring_ms = handed_back_ms();"), "{f}");
         }
+    }
+
+    /// A pane being compacted now is being given newer work, or he compacted it: nothing may stand that sets its session aside at its
+    /// next start.
+    #[test]
+    fn a_pane_being_compacted_keeps_no_marker_of_a_fresh_start() {
+        let s = crate::read_app_src().expect("own source").replace("\r\n", "\n");
+        let b = s.split("\nfn retire_after_ring(").nth(1).unwrap().split("\n}\n").next().unwrap();
+        let arm = b.split(".begin(&pane, ring_ms) else {").nth(1).expect("the arm").split("return true;").next().unwrap();
+        assert!(arm.contains("retire::unmark(&data_dir(), &pane);"), "{arm}");
     }
 
     /// A seat closed while its compaction is waited for ends the wait at once.
