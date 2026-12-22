@@ -1918,7 +1918,12 @@ fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
                 match retire_respawn(&a, &pane, &cwd) {
                     Ok(true) => "started fresh on its own id (same letter); its thread is in the attic".to_string(),
                     Ok(false) => "its transcript could not be moved aside, so it RESUMED (see persist.log)".to_string(),
-                    Err(e) => format!("the respawn FAILED: {e} — ↻ on its pane retries it by hand"),
+                    Err(e) => {
+                        // The error says what became of the pane and of what waits for it, so the line below, with its tail, is not said.
+                        cut_release(&pane, gen);
+                        chair_audit(&a, format!("{HOW} -> {letter}: {e}"));
+                        return;
+                    }
                 }
             }
         };
