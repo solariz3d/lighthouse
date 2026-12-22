@@ -1,0 +1,92 @@
+who	want	tool	base	mid	pre2	fin	fin ok	command (JSON)	fin names
+E	allow	Bash	allow	DENY	allow	allow	ok	"rm -rf ~/\"a b\""	
+H1.1	allow	Bash	allow	DENY	DENY	allow	ok	"(cd ../sib && npm run build); rm -rf node_modules"	
+H1.1	allow	Bash	allow	DENY	DENY	allow	ok	"(cd ../sib && git pull)\nrm -rf node_modules dist\nnpm ci"	
+H1.1	allow	Bash	allow	DENY	DENY	allow	ok	"OTHER=$(cd ../sib && pwd); rm -rf node_modules"	
+H1.1	allow	Bash	allow	DENY	DENY	allow	ok	"bash -c 'cd ../sib && git status'; rm -rf dist"	
+H1.1	allow	Bash	allow	DENY	DENY	allow	ok	"(cd ~ && ls); rm -rf ./dist"	
+H1.1	?	Bash	allow	DENY	DENY	DENY	-	"cd ../sib & rm -rf dist"	sib\dist\ln
+H1.1	allow	PowerShell	allow	DENY	DENY	allow	ok	"pwsh -c 'cd ..\\sib; ls'; Remove-Item node_modules -Recurse"	
+H1.1	?	PowerShell	allow	DENY	DENY	DENY	-	"Start-Job { cd ..\\sib; npm ci }; Remove-Item -Recurse dist"	sib\dist\ln
+H1.1	allow	Bash	allow	DENY	DENY	allow	ok	"ROOT=$(cd .. && pwd); rm -rf cwd"	
+H1.2	allow	Bash	allow	allow	DENY	allow	ok	"grep -rn \"cd ../sib\" . ; rm -rf dist"	
+H1.2	allow	Bash	allow	allow	DENY	allow	ok	"git commit -m \"run (cd ../sib) first\"; rm -rf dist"	
+H1.2	allow	Bash	allow	allow	DENY	allow	ok	"# (cd ../sib)\nrm -rf dist"	
+H1.2	allow	PowerShell	allow	allow	DENY	allow	ok	"Write-Host \"cd ~ to start\"; Remove-Item dist -Recurse -Force"	
+H1.3	allow	Bash	allow	allow	DENY	allow	ok	"tmp=$(mktemp -d); trap 'rm -rf \"$tmp\"' EXIT; cp a.txt \"$tmp\""	
+H1.3	allow	Bash	allow	allow	DENY	allow	ok	"cleanup() { rm -rf \"$tmp\"; }; tmp=$(mktemp -d); cleanup"	
+H1.3	allow	PowerShell	allow	DENY	DENY	allow	ok	"$tmp = Join-Path $env:TEMP \"probe\"; try { mkdir $tmp } finally { Remove-Item -Recurse -Force $tmp }"	
+H2.B	allow	Bash	allow	allow	DENY	allow	ok	"tmp=$(mktemp -d)\ncleanup() { rm -rf \"$tmp\"; }\ntrap cleanup EXIT"	
+guard	deny	Bash	DENY	DENY	DENY	DENY	ok	"rm -rf \"$TMP\""	temp\other\ln
+H1.4	allow	PowerShell	allow	DENY	DENY	allow	ok	"if (Test-Path clean) { Remove-Item -Path clean, clean2 -Recurse -Force }"	
+H1.4	allow	PowerShell	allow	allow	DENY	allow	ok	"try { Remove-Item -Path \"clean\", \"my dir\" -Recurse -Force -ErrorAction Stop } catch { Write-Warning $_ }"	
+H3.3	allow	PowerShell	allow	allow	DENY	allow	ok	"if (Test-Path \"a\") { Remove-Item -Recurse -Force -Path \"a\", \"b\" }"	
+H3.3	allow	PowerShell	allow	DENY	DENY	allow	ok	"if (Test-Path a) { Remove-Item -Recurse -Force -Path a, b }"	
+H3.3	allow	PowerShell	DENY	DENY	DENY	allow	ok	"Remove-Item -Recurse -Path a, b"	
+H1.5	allow	Bash	allow	DENY	DENY	allow	ok	"docker exec web sh -c 'rm -rf app'"	
+H1.5	allow	Bash	allow	DENY	DENY	allow	ok	"docker compose exec web sh -c 'rm -rf app'"	
+H1.5	allow	Bash	allow	DENY	DENY	allow	ok	"kubectl exec pod -- sh -c 'rm -rf app'"	
+H1.5	allow	Bash	allow	DENY	DENY	allow	ok	"ssh host 'rm -rf ~/dproj'"	
+H2.E	allow	Bash	allow	DENY	DENY	allow	ok	"ssh box 'rm -rf ~/build'"	
+H2.E	allow	Bash	allow	DENY	DENY	allow	ok	"ssh box \"rm -rf ~/*\""	
+H2.E	allow	Bash	allow	DENY	DENY	allow	ok	"docker exec web sh -c \"rm -rf node_modules build wt\""	
+H1.5	?	Bash	allow	DENY	DENY	DENY	-	"wsl bash -lc 'rm -rf app'"	cwd\app\ln
+H2.E	?	PowerShell	allow	DENY	DENY	DENY	-	"wsl -- bash -c \"rm -rf ~/build\""	home\build\j
+H1.5	?	Bash	allow	DENY	DENY	DENY	-	"adb shell 'rm -rf app'"	cwd\app\ln
+guard	deny	Bash	allow	DENY	DENY	DENY	ok	"ssh host 'ls'; bash -c 'rm -rf app'"	cwd\app\ln
+H1.6	allow	Bash	allow	allow	DENY	allow	ok	"(rm -rf \"${HOME:?}/tmp\")"	
+H1.6	?	Bash	allow	DENY	DENY	DENY	-	"(rm -rf dirty\\ dir2)"	cwd\dirty\ln
+H1.6	?	Bash	allow	allow	DENY	DENY	-	"(rm -rf '' clean)"	cwd\wt\reads | cwd\sub\node_modules\j | cwd\routes\other\j | cwd\R\j | cwd\my wt\reads | cwd\dirty\ln | cwd\app\ln
+H2.A	allow	Bash	allow	DENY	DENY	allow	ok	"(cd sub && npm run build) && rm -rf node_modules"	
+H2.A	allow	Bash	allow	DENY	DENY	allow	ok	"ROOT=$(cd .. && pwd); rm -rf build"	
+H2.A	allow	Bash	allow	DENY	DENY	allow	ok	"(cd .. && npm run build); rm -rf build"	
+H2.A	deny	PowerShell	allow	DENY	DENY	DENY	ok	"& { Set-Location ..; npm test }; Remove-Item -Recurse build"	build\j
+H2.A	allow	Bash	allow	DENY	DENY	allow	ok	"bash -c \"cd sub && npm test\"; rm -rf node_modules"	
+H2.A	allow	Bash	allow	DENY	DENY	allow	ok	"(cd; ls); rm -rf build"	
+H2.A	allow	Bash	allow	DENY	DENY	allow	ok	"cd sub && npm test && cd - && rm -rf node_modules"	
+H2.A	allow	Bash	allow	allow	DENY	allow	ok	"echo \"cd .. first\"; rm -rf build"	
+H2.A	allow	Bash	allow	allow	DENY	allow	ok	"echo \"cd ~ to start\"; rm -rf build"	
+H2.A	allow	Bash	allow	allow	DENY	DENY	WRONG	"grep -nE \"cd|pushd\" run.sh; rm -rf build"	home\build\j
+H2.A	allow	Bash	allow	allow	outside:C:\build	DENY	WRONG	"grep -n \"cd \\|pushd\" run.sh; rm -rf build"	home\build\j
+H2.C	allow	Bash	allow	outside:C:\	outside:C:\	allow	ok	"grep -n \"rm -rf \\|Remove-Item\" run.sh"	
+H2.C	allow	Bash	allow	outside:C:\	outside:C:\	allow	ok	"grep -rn \"rm -rf \\.\" hooks"	
+H2.C	allow	Bash	allow	outside:C:\*	outside:C:\*	allow	ok	"grep -n \"rm -rf \\*\" run.sh"	
+H2.C	allow	Bash	allow	outside:C:\	outside:C:\	allow	ok	"bash -c \"rm -rf \\\n  build\""	
+H2.C	allow	Bash	allow	outside:C:\	outside:C:\	allow	ok	"(rm -rf \\\n  build \\\n  dist)"	
+H2.C	deny	Bash	allow	outside:C:\	outside:C:\	DENY	ok	"(rm -rf \\\n  build \\\n  wt)"	cwd\wt\reads
+H2.D	allow	Bash	allow	allow	DENY	allow	ok	"cleanup() { rm -rf \"${OUT:?}\"/*; }; cleanup"	
+H2.F	allow	PowerShell	allow	DENY	DENY	allow	ok	"Remove-Item -Recurse -Force .\\routes\\`$id"	
+H2.F	allow	PowerShell	allow	DENY	DENY	allow	ok	"Remove-Item -Recurse ~\\`$old"	
+H2.F	allow	Bash	allow	DENY	DENY	allow	ok	"rm -rf R\\&D"	
+H2.F	allow	Bash	allow	DENY	DENY	allow	ok	"rm -rf ~/\\&old"	
+H2.F	allow	PowerShell	allow	allow	DENY	allow	ok	"cd routes\\`$id; Remove-Item -Recurse *"	
+H2.G	allow	PowerShell	allow	DENY	DENY	allow	ok	"Remove-Item -Recurse .\\\"clean dir\", .\\\"clean wt\""	
+H2.I	deny	Bash	DENY	DENY	allow	DENY	ok	"rm -rf wt; bash -c \"rm -rf 'logs[1'*\""	cwd\wt\reads
+H2.3	deny	Bash	allow	allow	allow	DENY	ok	"(rm -rf ${HOME}/build)"	home\build\j
+H3.5	deny	Bash	allow	allow	allow	DENY	ok	"(rm -rf ${HOME}/hw)"	home\hw\reads
+H3.5	deny	Bash	allow	allow	allow	DENY	ok	"bash -c 'rm -rf ${HOME}/hw'"	home\hw\reads
+H3.5	deny	Bash	allow	allow	allow	DENY	ok	"x=$(rm -rf ${HOME}/hw)"	home\hw\reads
+H2.3	deny	Bash	allow	allow	allow	DENY	ok	"(cd clean && ls); (rm -rf wt)"	cwd\wt\reads
+H3.2	deny	Bash	allow	DENY	allow	DENY	ok	"(cd \"clean\" && ls); (rm -rf wt)"	cwd\wt\reads
+H3.2	deny	Bash	allow	allow	allow	DENY	ok	"x=$(cd clean && pwd); bash -c 'rm -rf wt'"	cwd\wt\reads
+H3.2	deny	Bash	allow	allow	allow	DENY	ok	"(cd clean && ls) & rm -rf wt"	cwd\wt\reads
+H2.3	?	PowerShell	allow	allow	allow	allow	-	"pushd clean; ls; popd; & { Remove-Item -Recurse wt }"	
+H3.1	allow	Bash	allow	DENY	DENY	allow	ok	"(cd ~/app && git pull); rm -rf node_modules"	
+H3.1	allow	Bash	allow	DENY	DENY	allow	ok	"ROOT=$(cd ~/app && pwd); rm -rf dist"	
+H3.1	allow	Bash	allow	DENY	DENY	allow	ok	"HERE=$(cd ~ && pwd); rm -rf ./*"	
+H3.1	allow	Bash	allow	DENY	DENY	allow	ok	"bash -c 'cd ~/app && npm test'; rm -rf dist"	
+H3.1	allow	Bash	allow	allow	DENY	allow	ok	"(cd \"$HOME/app\" && git pull); rm -rf dist"	
+H3.1	allow	Bash	allow	allow	DENY	allow	ok	"(cd ~/app && git pull); git worktree remove \"wt\""	
+H3.1	allow	Bash	allow	allow	DENY	allow	ok	"echo \"cd ~\" >> notes.md; rm -rf ./*"	
+H3.1	allow	Bash	allow	allow	DENY	allow	ok	"# first (cd ~)\nrm -rf ./*"	
+H3.1	deny	PowerShell	allow	DENY	DENY	DENY	ok	"& { Set-Location ~/app; npm test }; Remove-Item -Recurse dist"	home\app\dist\pkg
+hole	?	Bash	allow	allow	allow	allow	-	"(rm -rf \"$(pwd)/app\")"	
+hole	?	Bash	allow	outside:C:\C:\consonance-scratch\o-l398-deletegate-ev\probe\fx-FRcJm5\home\hw	outside:C:\C:\consonance-scratch\o-l398-deletegate-ev\probe\fx-FRcJm5\home\hw	allow	-	"bash -c \"rm -rf \\$HOME/hw\""	
+hole	?	Bash	allow	allow	allow	allow	-	"pwsh -c 'Remove-Item ''my wt'' -Recurse'"	
+hole	?	Bash	allow	allow	allow	allow	-	"pwsh -Command Remove-Item -Recurse wt"	
+hole	?	PowerShell	allow	allow	allow	allow	-	"if ($true) { Remove-Item (Join-Path $HOME \"dproj\") -Recurse }"	
+hole	?	PowerShell	allow	allow	allow	allow	-	"& { Remove-Item -Recurse ${env:TEMP}\\other }"	
+
+rows 87 · with a claim 73 · fin differs from want in 2 · wrong on pre2 and right on fin: 56 refusals gone, 10 misses closed · keep intact true
+WRONG: "grep -nE \"cd|pushd\" run.sh; rm -rf build"
+WRONG: "grep -n \"cd \\|pushd\" run.sh; rm -rf build"

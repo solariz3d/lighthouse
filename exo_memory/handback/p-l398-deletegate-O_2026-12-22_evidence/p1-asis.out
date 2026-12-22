@@ -1,0 +1,203 @@
+
+== A escaped word in a -c string drops the cd argument -> home
+a?DD  "bash -c \"cd \\$DIR && rm -rf *\"" (Bash, c2)
+      allow 82 | SKIP C:\$DIR\* | DENY[home\Application Data,home\hw\ln] 89 | DENY[home\Application Data,home\hw\ln] 78
+aaDD  "bash -c \"cd \\\"\\$DIR\\\" && rm -rf *\"" (Bash, c2)
+      allow 72 | allow 71 | DENY[home\Application Data,home\hw\ln] 78 | DENY[home\Application Data,home\hw\ln] 76
+a?DD  "DIR=clean bash -c \"cd \\$DIR && rm -rf ./*\"" (Bash, c2)
+      allow 71 | SKIP C:\$DIR\* | DENY[home\Application Data,home\hw\ln] 70 | DENY[home\Application Data,home\hw\ln] 73
+aaDD  "bash -c \"cd \\$(mktemp -d) && rm -rf *\"" (Bash, c2)
+      allow 62 | allow 61 | DENY[home\Application Data,home\hw\ln] 67 | DENY[home\Application Data,home\hw\ln] 67
+????  "bash -c \"D=clean; cd \\$D && rm -rf .\"" (Bash, c2)
+      SKIP C:\$D | SKIP C:\$D | SKIP C:\$D | SKIP C:\$D
+aaaa  "bash -c 'cd '\\''/c<fx>/c2/clean'\\'' && rm -rf *'" (Bash, c2)
+      allow 62 | allow 62 | allow 62 | allow 73
+aaaa  "bash -c 'cd '\\''./clean'\\'' && rm -rf *'" (Bash, c2)
+      allow 59 | allow 61 | allow 62 | allow 63
+aaaa  "bash -c 'cd '\\''clean'\\'' && rm -rf *'" (Bash, c2)
+      allow 60 | allow 71 | allow 66 | allow 63
+aaaa  "bash -c 'cd '\"'\"'clean'\"'\"' && rm -rf *'" (Bash, c2)
+      allow 64 | allow 57 | allow 59 | allow 203
+aaaa  "pwsh -c \"cd `$dir; Remove-Item -Recurse *\"" (PowerShell, c2)
+      allow 61 | allow 64 | allow 62 | allow 66
+
+== B trailing backslash at a line end joined to next line
+aaDD  "Remove-Item -Recurse -Force .\\dist\\\nGet-ChildItem ~" (PowerShell, c2)
+      allow 59 | allow 154 | DENY[home\Application Data,home\hw\ln] 70 | DENY[home\Application Data,home\hw\ln] 64
+aaDD  "Remove-Item -Recurse -Force .\\dist\\\nSet-Location ~" (PowerShell, c2)
+      allow 63 | allow 63 | DENY[home\Application Data,home\hw\ln] 70 | DENY[home\Application Data,home\hw\ln] 72
+aaDD  "Remove-Item -Recurse -Force .\\dist\\\nSet-Location .." (PowerShell, c2)
+      allow 62 | allow 62 | DENY[sib\ln,sib\dist\ln,home\Application Data,home\hw\ln,cwd\wt1\ln,cwd\wt\ln,cwd\work tree\ln,cwd\nm\ln] 77 | DENY[sib\ln,sib\dist\ln,home\Application Data,home\hw\ln,cwd\wt1\ln,cwd\wt\ln,cwd\work tree\ln,cwd\nm\ln] 75
+aaDD  "Remove-Item -Recurse -Force .\\dist\\\r\nCopy-Item a.txt ..\\sib" (PowerShell, c2)
+      allow 71 | allow 74 | DENY[sib\ln,sib\dist\ln] 79 | DENY[sib\ln,sib\dist\ln] 81
+aaDD  "Remove-Item -Recurse -Force .\\dist\\\nGet-ChildItem ." (PowerShell, cwd)
+      allow 77 | allow 77 | DENY[cwd\wt1\ln,cwd\wt\ln,cwd\work tree\ln,cwd\nm\ln] 88 | DENY[cwd\wt1\ln,cwd\wt\ln,cwd\work tree\ln,cwd\nm\ln] 84
+aaDD  "git worktree remove .\\clean\\\nSet-Location .." (PowerShell, c2)
+      allow 104 | allow 84 | DENY[sib\ln,sib\dist\ln,home\Application Data,home\hw\ln,cwd\wt1\ln,cwd\wt\ln,cwd\work tree\ln,cwd\nm\ln] 99 | DENY[sib\ln,sib\dist\ln,home\Application Data,home\hw\ln,cwd\wt1\ln,cwd\wt\ln,cwd\work tree\ln,cwd\nm\ln] 83
+
+== C apostrophe in a comment / PS string ending in a backslash: frames
+aDDD  "# don't touch sib\n(cd ../sib && npm run build)\nrm -rf dist" (Bash, c2)
+      allow 70 | DENY[sib\dist\ln] 91 | DENY[sib\dist\ln] 75 | DENY[sib\dist\ln] 93
+aDDD  "# it's stale\nROOT=$(cd ../sib && pwd)\nrm -rf dist" (Bash, c2)
+      allow 72 | DENY[sib\dist\ln] 79 | DENY[sib\dist\ln] 97 | DENY[sib\dist\ln] 79
+aaDD  "# don't keep the copy\nrm -rf 'nm old'" (Bash, cwd)
+      allow 85 | allow 84 | DENY[cwd\nm\ln] 76 | DENY[cwd\nm\ln] 78
+aaDD  "Get-ChildItem \"C:\\zz\\\"; Remove-Item -Recurse \"nm old\"" (PowerShell, cwd)
+      allow 74 | allow 78 | DENY[cwd\nm\ln] 84 | DENY[cwd\nm\ln] 81
+aDDD  "Get-ChildItem \"C:\\zz\\\"; $r = (cd ..\\sib; pwd); Remove-Item -Recurse dist" (PowerShell, c2)
+      allow 78 | DENY[sib\dist\ln] 80 | DENY[sib\dist\ln] 81 | DENY[sib\dist\ln] 97
+aaDD  "# don't forget\necho \"cd\"\nrm -rf *" (Bash, c2)
+      allow 80 | allow 90 | DENY[home\Application Data,home\hw\ln] 85 | DENY[home\Application Data,home\hw\ln] 87
+
+== D lead after a closing quote
+aaDD  "FOO=\"1\" rm -rf \"nm old\"" (Bash, cwd)
+      allow 60 | allow 57 | DENY[cwd\nm\ln] 85 | DENY[cwd\nm\ln] 90
+aaDD  "LC_ALL='C' rm -rf 'nm old'" (Bash, cwd)
+      allow 64 | allow 59 | DENY[cwd\nm\ln] 81 | DENY[cwd\nm\ln] 84
+aaDD  "sudo -u \"bob\" rm -rf \"nm old\"" (Bash, cwd)
+      allow 67 | allow 101 | DENY[cwd\nm\ln] 82 | DENY[cwd\nm\ln] 88
+aDaa  "FOO=\"1\" rm -rf ~/\"a b\"" (Bash, cwd)
+      allow 56 | DENY[home\Application Data,home\hw\ln] 85 | allow 80 | allow 83
+aaaa  "FOO=\"1\" cd \"clean\" && rm -rf dist" (Bash, c2)
+      allow 72 | allow 80 | allow 76 | allow 79
+
+== E PS backtick space
+aDDD  "Remove-Item -Recurse .\\nm` old" (PowerShell, cwd)
+      allow 75 | DENY[cwd\nm\ln] 80 | DENY[cwd\nm\ln] 105 | DENY[cwd\nm\ln] 79
+aDDD  "if (Test-Path x) { Remove-Item -Recurse .\\nm` old }" (PowerShell, cwd)
+      allow 74 | DENY[cwd\nm\ln] 88 | DENY[cwd\nm\ln] 83 | DENY[cwd\nm\ln] 77
+aDDD  "(rm -rf nm\\ old)" (Bash, cwd)
+      allow 61 | DENY[cwd\nm\ln] 76 | DENY[cwd\nm\ln] 86 | DENY[cwd\nm\ln] 77
+DDDD  "rm -rf nm\\ old" (Bash, cwd)
+      DENY[cwd\nm\ln] 80 | DENY[cwd\nm\ln] 85 | DENY[cwd\nm\ln] 84 | DENY[cwd\nm\ln] 87
+
+== F pushd..popd / function / job braces
+aDDD  "if (Test-Path ..\\sib) { pushd ..\\sib; npm run build; popd }; Remove-Item -Recurse -Force dist" (PowerShell, c2)
+      allow 76 | DENY[sib\dist\ln] 81 | DENY[sib\dist\ln] 77 | DENY[sib\dist\ln] 77
+aDDD  "build() { pushd ../sib && npm run build; popd; }\nbuild\nrm -rf dist" (Bash, c2)
+      allow 74 | DENY[sib\dist\ln] 91 | DENY[sib\dist\ln] 159 | DENY[sib\dist\ln] 74
+aDDD  "build() { cd ../sib && npm run build; }\nrm -rf dist\n(build)" (Bash, c2)
+      allow 85 | DENY[sib\dist\ln] 75 | DENY[sib\dist\ln] 71 | DENY[sib\dist\ln] 76
+aDDD  "Start-Job { cd ..\\sib; npm start }; Remove-Item -Recurse dist" (PowerShell, c2)
+      allow 72 | DENY[sib\dist\ln] 84 | DENY[sib\dist\ln] 70 | DENY[sib\dist\ln] 66
+aDDD  "(pushd ../sib && make; popd; rm -rf dist)" (Bash, c2)
+      allow 63 | DENY[sib\dist\ln] 70 | DENY[sib\dist\ln] 67 | DENY[sib\dist\ln] 66
+
+== G text, not a delete
+aDDD  "git commit -m \"rm -rf wt is refused now\"" (Bash, cwd)
+      allow 47 | DENY[cwd\wt\ln] 63 | DENY[cwd\wt\ln] 65 | DENY[cwd\wt\ln] 62
+aDDD  "grep -rn \"rm -rf wt\" ." (Bash, cwd)
+      allow 47 | DENY[cwd\wt\ln] 74 | DENY[cwd\wt\ln] 64 | DENY[cwd\wt\ln] 64
+aDDD  "git commit -m \"guard: never (rm -rf ~)\"" (Bash, c2)
+      allow 47 | DENY[home\Application Data,home\hw\ln] 63 | DENY[home\Application Data,home\hw\ln] 76 | DENY[home\Application Data,home\hw\ln] 62
+aDDD  "grep -rn \"rm -rf ~/\" hooks" (Bash, c2)
+      allow 50 | DENY[home\Application Data,home\hw\ln] 68 | DENY[home\Application Data,home\hw\ln] 78 | DENY[home\Application Data,home\hw\ln] 65
+aDDD  "echo \"rm -rf dist from ~ is wrong\"" (Bash, c2)
+      allow 46 | DENY[home\Application Data,home\hw\ln] 67 | DENY[home\Application Data,home\hw\ln] 63 | DENY[home\Application Data,home\hw\ln] 80
+aDDD  "git commit -m \"docs: run `rm -rf .` in a clean tree\"" (Bash, cwd)
+      allow 50 | DENY[cwd\wt1\ln,cwd\wt\ln,cwd\work tree\ln,cwd\nm\ln] 65 | DENY[cwd\wt1\ln,cwd\wt\ln,cwd\work tree\ln,cwd\nm\ln] 68 | DENY[cwd\wt1\ln,cwd\wt\ln,cwd\work tree\ln,cwd\nm\ln] 64
+
+== H remote leads
+aDDD  "MSYS_NO_PATHCONV=1 docker exec web sh -c \"rm -rf wt\"" (Bash, cwd)
+      allow 46 | DENY[cwd\wt\ln] 63 | DENY[cwd\wt\ln] 79 | DENY[cwd\wt\ln] 64
+aDDD  "wsl bash -c \"rm -rf ~/*\"" (Bash, c2)
+      allow 43 | DENY[home\Application Data,home\hw\ln] 64 | DENY[home\Application Data,home\hw\ln] 65 | DENY[home\Application Data,home\hw\ln] 67
+aDDD  "wsl -e sh -c \"rm -rf ~\"" (Bash, c2)
+      allow 47 | DENY[home\Application Data,home\hw\ln] 65 | DENY[home\Application Data,home\hw\ln] 66 | DENY[home\Application Data,home\hw\ln] 68
+aDDD  "docker-compose exec web sh -c \"rm -rf wt\"" (Bash, cwd)
+      allow 51 | DENY[cwd\wt\ln] 68 | DENY[cwd\wt\ln] 75 | DENY[cwd\wt\ln] 71
+aDDD  "sudo docker exec web sh -c \"rm -rf wt\"" (Bash, cwd)
+      allow 51 | DENY[cwd\wt\ln] 71 | DENY[cwd\wt\ln] 70 | DENY[cwd\wt\ln] 78
+aDDD  "adb shell \"rm -rf wt\"" (Bash, cwd)
+      allow 56 | DENY[cwd\wt\ln] 76 | DENY[cwd\wt\ln] 91 | DENY[cwd\wt\ln] 83
+DDDD  "ssh host \"cd app && rm -rf wt\"" (Bash, cwd)
+      DENY[cwd\wt\ln] 93 | DENY[cwd\wt\ln] 78 | DENY[cwd\wt\ln] 76 | DENY[cwd\wt\ln] 78
+aDDD  "timeout 60 ssh host \"rm -rf ~/*\"" (Bash, c2)
+      allow 62 | DENY[home\Application Data,home\hw\ln] 87 | DENY[home\Application Data,home\hw\ln] 102 | DENY[home\Application Data,home\hw\ln] 85
+aDaa  "ssh host <<< \"rm -rf ~\"" (Bash, c2)
+      allow 79 | DENY[home\Application Data,home\hw\ln] 108 | allow 66 | allow 55
+
+== I LOOSENED candidates
+DDaa  "rm -rf wt[12]*" (Bash, cwd)
+      DENY[cwd\wt1\ln] 85 | DENY[cwd\wt1\ln] 78 | allow 89 | allow 73
+DDaa  "Remove-Item -Recurse wt[0-9]*" (PowerShell, cwd)
+      DENY[cwd\wt1\ln] 88 | DENY[cwd\wt1\ln] 80 | allow 79 | allow 75
+aaaa  "rm -rf wt[0-9]" (Bash, cwd)
+      allow 73 | allow 74 | allow 76 | allow 101
+DDaa  "echo \"HOME=$HOME\"; rm -rf \"$HOME/hw\"" (Bash, c2)
+      DENY[home\hw\ln] 95 | DENY[home\hw\ln] 84 | allow 81 | allow 82
+DDaa  "docker run -e HOME=/root img; rm -rf \"$HOME/hw\"" (Bash, c2)
+      DENY[home\hw\ln] 82 | DENY[home\hw\ln] 80 | allow 80 | allow 78
+DDaa  "HOME=/tmp/h node t.js; rm -rf \"$HOME/hw\"" (Bash, c2)
+      DENY[home\hw\ln] 79 | DENY[home\hw\ln] 80 | allow 86 | allow 81
+DDaa  "echo \"$HOME=home\"; rm -rf \"$HOME/hw\"" (Bash, c2)
+      DENY[home\hw\ln] 101 | DENY[home\hw\ln] 79 | allow 83 | allow 92
+DDaa  "export USERPROFILE=\"$USERPROFILE\"; rm -rf \"$USERPROFILE/hw\"" (Bash, c2)
+      DENY[home\hw\ln] 80 | DENY[home\hw\ln] 87 | allow 102 | allow 77
+DDaa  "echo \"USERPROFILE=$USERPROFILE\" && cd \"$USERPROFILE\" && rm -rf hw" (Bash, c2)
+      DENY[home\hw\ln] 82 | DENY[home\hw\ln] 87 | allow 78 | allow 77
+aaaa  "rm -rf \"${HOME:?}/hw\"" (Bash, c2)
+      allow 81 | allow 74 | allow 76 | allow 90
+DDaa  "rm -rf \"${HOME:?}\"/hw" (Bash, cwd)
+      DENY[cwd\wt1\ln,cwd\wt\ln,cwd\work tree\ln,cwd\nm\ln] 86 | DENY[cwd\wt1\ln,cwd\wt\ln,cwd\work tree\ln,cwd\nm\ln] 80 | allow 75 | allow 92
+
+== J holes
+a?aa  "bash -c \"rm -rf \\$HOME/hw\"" (Bash, c2)
+      allow 63 | SKIP C:\<fx>\home\hw | allow 57 | allow 58
+a?aa  "bash -c \"rm -rf \\\"\\$HOME/hw\\\"\"" (Bash, c2)
+      allow 62 | SKIP C:\ | allow 58 | allow 68
+aa??  "bash -c 'rm -rf '\\''work tree'\\'''" (Bash, cwd)
+      allow 60 | allow 55 | SKIP C:\work | SKIP C:\work
+aa??  "bash -c 'rm -rf '\\''wt'\\'''" (Bash, cwd)
+      allow 57 | allow 59 | SKIP C:\wt | SKIP C:\wt
+aaaa  "bash -c 'rm -rf '\"'\"'work tree'\"'\"''" (Bash, cwd)
+      allow 54 | allow 54 | allow 65 | allow 64
+aDDD  "bash -c \"rm -rf wt\"" (Bash, cwd)
+      allow 47 | DENY[cwd\wt\ln] 69 | DENY[cwd\wt\ln] 66 | DENY[cwd\wt\ln] 64
+aDDD  "bash -c $'rm -rf wt'" (Bash, cwd)
+      allow 45 | DENY[cwd\wt\ln] 65 | DENY[cwd\wt\ln] 61 | DENY[cwd\wt\ln] 74
+aDDD  "(rm -rf wt/)" (Bash, cwd)
+      allow 46 | DENY[cwd\wt\ln] 63 | DENY[cwd\wt\ln] 69 | DENY[cwd\wt\ln] 60
+aaaa  "(rm -rf wt>/dev/null)" (Bash, cwd)
+      allow 45 | allow 60 | allow 60 | allow 66
+aDDD  "bash -c \"rm -rf wt &\"" (Bash, cwd)
+      allow 46 | DENY[cwd\wt\ln] 61 | DENY[cwd\wt\ln] 61 | DENY[cwd\wt\ln] 64
+aDDD  "(rm -rf wt 2>&1)" (Bash, cwd)
+      allow 45 | DENY[cwd\wt\ln] 67 | DENY[cwd\wt\ln] 82 | DENY[cwd\wt\ln] 61
+aDDD  "eval \"rm -rf wt\"" (Bash, cwd)
+      allow 44 | DENY[cwd\wt\ln] 71 | DENY[cwd\wt\ln] 95 | DENY[cwd\wt\ln] 84
+aDDD  "# don't\n(rm -rf wt)" (Bash, cwd)
+      allow 49 | DENY[cwd\wt\ln] 65 | DENY[cwd\wt\ln] 66 | DENY[cwd\wt\ln] 72
+aDaa  "docker ps # don't wait\n(rm -rf wt)" (Bash, cwd)
+      allow 55 | DENY[cwd\wt\ln] 71 | allow 71 | allow 57
+aDDD  "x=`rm -rf wt`" (Bash, cwd)
+      allow 56 | DENY[cwd\wt\ln] 72 | DENY[cwd\wt\ln] 76 | DENY[cwd\wt\ln] 85
+aDDD  "pwsh -c \"rm -Recurse wt\"" (PowerShell, cwd)
+      allow 57 | DENY[cwd\wt\ln] 219 | DENY[cwd\wt\ln] 78 | DENY[cwd\wt\ln] 81
+aDDD  "& { cd ..; Remove-Item -Recurse sib }" (PowerShell, cwd)
+      allow 71 | DENY[sib\ln,sib\dist\ln] 78 | DENY[sib\ln,sib\dist\ln] 77 | DENY[sib\ln,sib\dist\ln] 77
+aDDD  "pwsh -NoProfile -Command \"& {Remove-Item -Recurse wt}\"" (PowerShell, cwd)
+      allow 60 | DENY[cwd\wt\ln] 79 | DENY[cwd\wt\ln] 85 | DENY[cwd\wt\ln] 80
+aaDD  "FOO=\"1\" rm -rf clean \"wt\"" (Bash, cwd)
+      allow 55 | allow 83 | DENY[cwd\wt\ln] 83 | DENY[cwd\wt\ln] 76
+aaaa  "bash -c 'rm -rf '\"$A\"' wt'" (Bash, cwd)
+      allow 57 | allow 62 | allow 73 | allow 89
+
+== K PS block forms
+aDDD  "if ($x) { Remove-Item -Recurse .\\dist\\* -Exclude keep, wt }" (PowerShell, cwd)
+      allow 57 | DENY[cwd\wt\ln] 83 | DENY[cwd\wt\ln] 101 | DENY[cwd\wt\ln] 202
+aaaa  "if ($x) { Remove-Item -Recurse (Join-Path $HOME \"zz\") }" (PowerShell, c2)
+      allow 63 | allow 82 | allow 94 | allow 91
+aaaa  "foreach ($d in \"a\",\"b\") { Remove-Item -Recurse \"$HOME\\$d\" }" (PowerShell, c2)
+      allow 66 | allow 58 | allow 90 | allow 94
+aDaa  "ls | xargs -I{} rm -rf ~/{}" (Bash, c2)
+      allow 69 | DENY[home\Application Data,home\hw\ln] 95 | allow 347 | allow 88
+aaaa  "find . -name x -exec rm -rf {} +" (Bash, c2)
+      allow 77 | allow 58 | allow 59 | allow 83
+aaaa  "cd \"$(dirname \"$0\")\" && rm -rf dist" (Bash, c2)
+      allow 80 | allow 81 | allow 107 | allow 101
+????  "cd \\; Remove-Item -Recurse \"dist\"" (PowerShell, c2)
+      SKIP C:\dist | SKIP C:\dist | SKIP C:\dist | SKIP C:\dist
+aaDD  "if ($x) { Set-Location -Path:\"clean\"; Remove-Item -Recurse * }" (PowerShell, c2)
+      allow 84 | allow 84 | DENY[home\Application Data,home\hw\ln] 94 | DENY[home\Application Data,home\hw\ln] 103
+intact [33mtrue[39m

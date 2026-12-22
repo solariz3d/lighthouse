@@ -51,7 +51,7 @@ function record(dir, row) {
 /** Shell-ish words of one segment: a word is a run of quoted and unquoted pieces with no space between them (`"a b"/*` is ONE word, `a b/*`), quotes stripped. */
 function words(seg) { return (String(seg).match(/(?:"[^"]*"|'[^']*'|[^\s"'])+/g) || []).map((w) => w.replace(/"([^"]*)"|'([^']*)'/g, (_, a, b) => (a !== undefined ? a : b))); }
 /** A path as written in the command, made one this process can open: environment variables, ~, and Git Bash's MSYS form (nativePath, expandEnv below). */
-function toPath(p) { return nativePath(expandEnv(p).replace(/^~(?=$|[\\/])/, os.homedir())); }
+function toPath(p, own) { return nativePath(expandEnv(p, own).replace(/^~(?=$|[\\/])/, os.homedir())); }
 /**
  * The command with heredoc and here-string BODIES taken out (A's F3: `cat > f.sh <<'EOF' … rm -rf … EOF` is a script being written, not a delete). Bash `<<WORD`,
  * `<<'WORD'`, `<<-WORD` (the body ends at a line that is the word, leading tabs allowed for <<-); PowerShell `@'` / `@"` at a line's end (the body ends at a line
@@ -70,32 +70,156 @@ function stripHeredocs(command) {
 /**
  * The command's segments in order, each with the directory it runs in (A's F1: the Bash tool resets its cwd every call, so `cd <dir> && rm -rf build` is how a
  * seat deletes, and `build` is the cd's, not the session's). A `cd` / `pushd` / `Set-Location` / `sl` / `chdir` moves the segments after it. Split on && || ; |
- * and newlines. The same function as push-gate.js.
+ * and newlines, INSIDE quotes too: a quoted string may be a `bash -c` / `pwsh -c` script, and Bash, PowerShell and a `#` comment pair quotes differently, so
+ * the gate does not read quotes (a split that read them let through deletes this one refused; a grep whose pattern spells a delete is refused).
+ *
+ * Then the command is read a SECOND time, for the deletes the first reading cannot see as commands: one that opens a quoted string (`pwsh -c 'Remove-Item
+ * -Recurse x'`), sits inside $( ) / `…` / { }, or follows a lone & (Bash's background, PowerShell's call). In the second reading a command may START after
+ * any quote, backtick, bracket, brace or &, as well as where a segment starts. More segments, never fewer: the first reading is the split as it always was.
+ * Each reading starts from the session's cwd and follows its own cds.
+ *
+ * The second reading finds where a command starts. It does NOT cut the command's words there: each word is read WHOLE from the text as written (wholeWords).
+ * A part of a path names the folder ABOVE the one meant. When this reading cut words at every quote and brace and kept the part before the cut,
+ * `rm -rf ~/"a b"` was refused as a delete of the home folder, for the junctions every Windows profile holds, with a reason telling the seat to remove them;
+ * and `cd "<dir>"` read as a bare cd, which is home. So the rule for a reading added here: it may add a command the first reading missed, never a target or
+ * a folder that no whole word of the command names.
+ *
+ * A cd the second reading finds inside ( ), $( ), backticks or a quoted string moves the commands after it in there, and no further: a subshell, or the
+ * process a -c string runs in, gives the folder back when it ends, and `(cd sub && npm run build) && rm -rf node_modules` deletes in the session's folder.
+ * So the reading keeps a frame for each of those it is inside, and leaves the innermost one, back to the folder it was entered with, at its own closing
+ * character. Inside single quotes nothing else opens or closes; inside double quotes only $( and a backtick do, and a quote after a backslash or a
+ * backtick is an escaped one; inside $( ) the quotes pair afresh, as the shells have it. A cd inside { } stays in force after the brace, as it does in both
+ * shells. A cd the FIRST reading follows too (one at a segment's start) is never undone here, so the two readings agree on every cd the gate always
+ * followed; but when the closing character of the frame it is in ends that cd (`grep -E "cd|pushd" f`, `(make; cd sub)`), it goes with the frame. Frames place hidden
+ * commands and decide nothing else: every start is still read, and a frame read wrongly (an apostrophe in a comment) leaves a hidden cd in force for
+ * longer, as it was before there were frames.
+ *
+ * A quoted string after ssh, docker, podman or kubectl runs on another machine or in a container, where this machine's folders are not: the second reading
+ * reads nothing inside it. A line ending in a backslash goes on in the next line: the second reading joins the two before it splits.
+ *
+ * The second reading stops adding past READ_MAX characters read: a line built so that thousands of starts each read far would otherwise hold the hook for
+ * many seconds, and the watchdog cannot stop a loop that never yields. What both readings found up to there stands: the gate fails open on its own limits.
  */
-function segments(command, cwd) {
-  const out = []; let dir = path.resolve(cwd || process.cwd());
-  for (const seg of stripHeredocs(command).split(/&&|\|\||[;|\n]/)) {
-    const w = words(seg.trim()); if (!w.length) continue;
-    const lead = w[0].toLowerCase();
-    if (['cd', 'pushd', 'set-location', 'sl', 'chdir'].includes(lead)) {
-      let arg = null;
-      for (let i = 1; i < w.length; i++) { if (/^-(?:path|literalpath|lp)$/i.test(w[i])) { arg = w[i + 1]; break; } if (!w[i].startsWith('-')) { arg = w[i]; break; } }
-      if (arg === null) dir = os.homedir(); else if (arg !== '-') dir = path.resolve(dir, toPath(arg));
-      continue;
+const SEP = /&&|\|\||[;|\n]/, STARTS = /[`(){}&'"]/g, READ_MAX = 2000000;
+const CD = ['cd', 'pushd', 'set-location', 'sl', 'chdir'], REMOTE = ['ssh', 'docker', 'podman', 'kubectl'];
+/** At a start of the second reading: is the first word there, as written, one this gate acts on? Only then is the command read (a line of 100,000 characters holds thousands of starts). */
+const LEAD = /\s*["']?(?:cd|pushd|set-location|sl|chdir|git|rm|\/bin\/rm|\/usr\/bin\/rm|remove-item|ri|del|erase|rd|rmdir)["']?(?=\s|$)/iy;
+/**
+ * The variables a command sets itself: `name=` (the shell's, by its exact name) and `$name =` (PowerShell's, in any case). Such a name is the command's own,
+ * whatever the environment holds under it: `tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT` does not delete the machine's TEMP folder, though Windows has a
+ * TMP and matches names without case.
+ */
+function assigned(text) {
+  return { sh: new Set([...text.matchAll(/(?:^|[\s;&|(){}'"`])([A-Za-z_][A-Za-z0-9_]*)=/g)].map((m) => m[1])),
+    ps: new Set([...text.matchAll(/\$([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=)/g)].map((m) => m[1].toLowerCase())) };
+}
+/**
+ * One command's words in the second reading, read whole from `from` in a segment: { words, end }. `end` is where the reading stopped. The character before
+ * `from` is what opened this command (a quote, a backtick, a bracket), when anything did. `top` is the closing character of the innermost frame the command is in
+ * (segments, below): '"' inside a double-quoted string, "'", '`', ')', or '' outside all of them.
+ *   - A quote with a partner later in the segment is read with it, as one piece of the word it is in: `~/"a b"` is `~/a b`, as the first reading has it.
+ *   - A quote that closes the string the command is in, or has no partner in the segment, closes the command: `bash -c 'rm -rf wt'` ends at wt. When text
+ *     follows that quote with no space (`'rm -rf ~/'"$X"`: the shell joins the two), the word goes on to the next space and the command ends there.
+ *   - Inside a double-quoted string, `\"` (or PowerShell's backtick and quote) is an escaped quote: it is read with the next one of its kind when there is
+ *     one (`bash -c "rm -rf \"a b\""` is `a b`), else as any other quote (`pwsh -c "Remove-Item -Recurse C:\x\"` ends at C:\x\).
+ *   - `${NAME}` is a variable, read as part of its word. Any other ( or {, or a backtick with a partner, opens what this reader cannot follow ($( ), a brace
+ *     list, a script block): the word it is in is kept as written up to the next space, which names no folder that is there, and the command ends. The
+ *     text inside is a command start of its own.
+ *   - ) } & and the backtick that closes the command's own substitution close the command. After a backslash they are part of the word (`R\&D`), and
+ *     so is a lone backtick with text right after it (PowerShell's escape, as in a folder named `$id): a word is never cut there and left naming the
+ *     folder above.
+ *   - A word that begins with a backslash and no name after it (`\`, `\.`, `\*`, `\$x`) is an escaped character, in a search pattern or a script's text,
+ *     and not a path from the drive's root: it is not kept.
+ */
+function wholeWords(seg, from, top) {
+  const w = []; let own = from > 0 ? seg[from - 1] : '', cur = null, tail = false, i = from;
+  const keep = () => { if (cur !== null && !/^\\(?![A-Za-z0-9\\])/.test(cur)) w.push(cur); cur = null; };
+  for (; i < seg.length; i++) {
+    const c = seg[i], next = seg[i + 1];
+    if (/\s/.test(c)) { if (tail) break; keep(); continue; }
+    if (c === '\\' && next !== undefined && '`(){}&'.includes(next)) { cur = (cur || '') + c + next; i++; continue; }
+    if (top === '"' && next === '"' && (c === '\\' || (c === '`' && c !== own))) {
+      const k = seg.indexOf(c + next, i + 2);
+      if (k >= 0) { cur = (cur || '') + seg.slice(i + 2, k); i = k + 1; continue; }
     }
-    out.push({ words: w, dir });
+    if (c === '"' || c === "'") {
+      const j = c === own || c === top ? -1 : seg.indexOf(c, i + 1);
+      if (j >= 0) { cur = (cur || '') + seg.slice(i + 1, j); i = j; continue; }
+      if (next === undefined || /[\s<>]/.test(next)) break;
+      own = top = ''; tail = true; continue;
+    }
+    if (c === '{' && seg[i - 1] === '$') {
+      let e = i + 1; while (e < seg.length && seg[e] !== '}' && !/\s/.test(seg[e])) e++;
+      if (seg[e] === '}') { cur = (cur || '') + seg.slice(i, e + 1); i = e; continue; }
+    }
+    if (c === '`' && (c === own || c === top)) break;
+    if (c === '`' && next !== undefined && !/\s/.test(next) && seg.indexOf('`', i + 1) < 0) { cur = (cur || '') + c; continue; }
+    if (c === '(' || c === '{' || (c === '`' && seg.indexOf('`', i + 1) >= 0)) {
+      let e = i; while (e < seg.length && !/\s/.test(seg[e])) e++;
+      cur = (cur || '') + seg.slice(i, e); i = e; break;
+    }
+    if (c === ')' || c === '}' || c === '&' || c === '`') break;
+    cur = (cur || '') + c;
+  }
+  keep();
+  return { words: w, end: i };
+}
+/** The folder a cd's words name, as written: the value of -Path, else the first word that is no flag. null: a bare cd. `-` counts as a word only where asked. */
+function cdArg(w, dash) {
+  for (let i = 1; i < w.length; i++) { if (/^-(?:path|literalpath|lp)$/i.test(w[i])) return w[i + 1]; if (!w[i].startsWith('-') || (dash && w[i] === '-')) return w[i]; }
+  return null;
+}
+function segments(command, cwd, own) {
+  const out = [], text = stripHeredocs(command), start = path.resolve(cwd || process.cwd());
+  own = own || assigned(text);
+  let dir = start;
+  for (const seg of text.split(SEP)) {
+    const w = words(seg.trim()); if (!w.length) continue;
+    if (!CD.includes(w[0].toLowerCase())) { out.push({ words: w, dir }); continue; }
+    const arg = cdArg(w, false);   // `cd -` reads as a bare cd here, which is home: as this reading always had it
+    if (arg === null) dir = os.homedir(); else if (arg !== '-') dir = path.resolve(dir, toPath(arg, own));
+  }
+  if (text.search(STARTS) < 0 && !/\\\r?\n/.test(text)) return out;
+  const at = { dir: start, prev: null }, frames = [], joined = text.replace(/\\\r?\n/g, ' '); let read = 0, remote = 0, ticks = joined.split('`').length - 1;
+  for (const seg of joined.split(SEP)) {
+    const lead = (words(seg.trim())[0] || '').toLowerCase().replace(/\.exe$/, '');
+    for (const from of [0, ...[...seg.matchAll(STARTS)].map((m) => m.index + 1)]) {
+      const ch = from ? seg[from - 1] : '', before = from > 1 ? seg[from - 2] : '';
+      let top = frames.length ? frames[frames.length - 1].close : '';
+      const escaped = top !== "'" && (before === '\\' || (before === '`' && (ch === '"' || ch === "'")));
+      const opens = top === "'" ? false : top === '"' ? (ch === '(' && before === '$') || ch === '`' : ch === '(' || ch === '"' || ch === "'" || ch === '`';
+      if (ch === '`') ticks--;   // a backtick opens a substitution only when another one follows somewhere in the command
+      if (ch && ch === top && !escaped) { const f = frames.pop(); remote -= f.remote; at.dir = f.dir; at.prev = f.prev; }
+      else if (opens && !escaped && (ch !== '`' || ticks > 0)) {
+        const f = { close: ch === '(' ? ')' : ch, dir: at.dir, prev: at.prev, remote: ch !== '(' && ch !== '`' && REMOTE.includes(lead) ? 1 : 0 };
+        frames.push(f); remote += f.remote;
+      }
+      top = frames.length ? frames[frames.length - 1].close : '';
+      LEAD.lastIndex = from; if (remote || !LEAD.test(seg)) continue;
+      if (read > READ_MAX) return out;
+      const { words: w, end } = wholeWords(seg, from, top); read += end - from;
+      if (!w.length) continue;
+      if (!CD.includes(w[0].toLowerCase())) { out.push({ words: w, dir: at.dir }); continue; }
+      const arg = cdArg(w, true), to = arg === '-' ? at.prev || at.dir : arg === null ? os.homedir() : path.resolve(at.dir, toPath(arg, own));
+      at.prev = at.dir; at.dir = to;
+      if (!from && CD.includes(lead) && !(top && seg[end] === top)) for (const f of frames) { f.dir = at.dir; f.prev = at.prev; }
+    }
   }
   return out;
 }
-/** The trees a command deletes recursively: [{ how, target, base }]. `base` is the directory a relative target is read from: the segment's cd, then `git -C`. */
-function deleteTargets(command, cwd) {
+/**
+ * The trees a command deletes recursively: [{ how, target, base }]. `base` is the directory a relative target is read from: the segment's cd, then `git -C`.
+ * A target both readings of segments() find is listed once.
+ */
+function deleteTargets(command, cwd, own) {
   const out = [];
-  for (const s of segments(command, cwd)) {
+  own = own || assigned(stripHeredocs(command));
+  for (const s of segments(command, cwd, own)) {
     const w = s.words, lead = w[0].toLowerCase();
     // git [-C dir] worktree remove [-f|--force] <path>
     if (lead === 'git') {
       let i = 1, base = s.dir;
-      while (i < w.length && w[i].startsWith('-')) { if (w[i] === '-C' && w[i + 1]) { base = path.resolve(s.dir, toPath(w[i + 1])); i += 2; } else i++; }
+      while (i < w.length && w[i].startsWith('-')) { if (w[i] === '-C' && w[i + 1]) { base = path.resolve(s.dir, toPath(w[i + 1], own)); i += 2; } else i++; }
       if (w[i] === 'worktree' && w[i + 1] === 'remove') for (const a of w.slice(i + 2)) if (!a.startsWith('-')) out.push({ how: 'git worktree remove', target: a, base });
       continue;
     }
@@ -113,25 +237,27 @@ function deleteTargets(command, cwd) {
       if (!recursive) continue;
       for (let i = 1; i < w.length; i++) {
         const a = w[i];
-        if (/^-(?:path|literalpath|lp)$/i.test(a) && w[i + 1]) { for (const p of w[i + 1].split(',')) out.push({ how: 'Remove-Item -Recurse', target: p.trim(), base: s.dir }); i++; continue; }
+        if (/^-(?:path|literalpath|lp)$/i.test(a) && w[i + 1]) { for (const p of w[i + 1].split(',')) if (p.trim()) out.push({ how: 'Remove-Item -Recurse', target: p.trim(), base: s.dir }); i++; continue; }
         if (a.startsWith('-')) { if (/^-(?:filter|include|exclude)$/i.test(a)) i++; continue; }
         for (const p of a.split(',')) if (p.trim()) out.push({ how: 'Remove-Item -Recurse', target: p.trim(), base: s.dir });
       }
     }
   }
-  return out;
+  const seen = new Set();
+  return out.filter((t) => { const k = `${t.how}\0${t.target}\0${t.base}`; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 /**
  * The paths a target names (A's F2: `rm -rf logs/*.log` was refused for an unrelated junction elsewhere in logs/). A wildcard in the LAST part is matched against
  * that folder's entries, dot-entries included (PowerShell's * matches them), and only the matches are checked. A wildcard in an earlier part checks the deepest
  * folder above it, as before: rare, and the safe direction.
  */
-function expandTarget(t, base) {
-  const p = path.resolve(base || process.cwd(), toPath(t));
-  if (!/[*?]/.test(p)) return [p];
+function expandTarget(t, base, own) {
+  const p = path.resolve(base || process.cwd(), toPath(t, own));
+  const wild = (s) => /[*?]/.test(s.replace(/\$\{[^}]*\}/g, ''));   // the ? in ${NAME:?} is the shell's guard against an unset name, not a wildcard
+  if (!wild(p)) return [p];
   const dir = path.dirname(p), leaf = path.basename(p);
-  if (/[*?]/.test(dir)) { let d = dir; while (/[*?]/.test(d)) d = path.dirname(d); return [d]; }
-  const re = new RegExp('^' + leaf.replace(/[.+^${}()|\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$', 'i');
+  if (wild(dir)) { let d = dir; while (wild(d)) d = path.dirname(d); return [d]; }
+  const re = new RegExp('^' + leaf.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$', 'i');
   let names; try { names = fs.readdirSync(dir); } catch (_) { return []; }
   return names.filter((n) => re.test(n)).map((n) => path.join(dir, n));
 }
@@ -181,20 +307,21 @@ function nativePath(p) {
 /**
  * Environment variables in a target, expanded from the hook's own environment (the same user's): PowerShell's $env:NAME and the shell's ${NAME} and $NAME.
  * Found live on 2026-10-06: `Remove-Item -Recurse "$env:TEMP\x"` was read as a literal path that did not exist, and allowed unchecked. A variable the command
- * itself sets (`d=...; rm -rf $d`) is not in the environment and stays as written (NOT CAUGHT, in the header).
+ * itself sets (`d=...; rm -rf $d`) is not in the environment and stays as written (NOT CAUGHT, in the header), also when the environment holds a variable
+ * of that name: `own` is what assigned() found in the command. $env:NAME is always the environment's.
  */
-const expandEnv = (p) => String(p).replace(/\$env:([A-Za-z_][A-Za-z0-9_]*)|\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)/gi, (m, a, b, c) => { const k = a || b || c, v = process.env[k] !== undefined ? process.env[k] : process.env[Object.keys(process.env).find((x) => x.toLowerCase() === k.toLowerCase())]; return v !== undefined ? v : m; });
+const expandEnv = (p, own) => String(p).replace(/\$env:([A-Za-z_][A-Za-z0-9_]*)|\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)/gi, (m, a, b, c) => { const k = a || b || c; if (!a && own && (own.sh.has(k) || own.ps.has(k.toLowerCase()))) return m; const v = process.env[k] !== undefined ? process.env[k] : process.env[Object.keys(process.env).find((x) => x.toLowerCase() === k.toLowerCase())]; return v !== undefined ? v : m; });
 
 /** L363 C: scratch.js's holdOf, or null when it is not beside this hook (then no hold is checked, and that is recorded). */
 function holdCheckFn() { try { return require('../tools/scratch.js').holdOf; } catch (_) { return null; } }
 /** opts.holdCap: the hold walk's entry limit (default WALK_MAX); a test passes a small one to reach the limit. */
 function decide(command, cwd, opts = {}) {
-  const targets = deleteTargets(command, cwd);
+  const own = assigned(stripHeredocs(command)), targets = deleteTargets(command, cwd, own);
   if (!targets.length) return { decision: 'not-a-delete' };
   const t0 = Date.now(), hits = [], checked = [], holds = [], holdOf = holdCheckFn();
   for (const t of targets) {
     let stop = false;
-    for (const abs of expandTarget(t.target, t.base)) {
+    for (const abs of expandTarget(t.target, t.base, own)) {
       const h = holdOf ? holdOf(abs, { cap: opts.holdCap || WALK_MAX, deadline: t0 + HOLD_MS, openOnLimit: true }) : null;
       if (h && !h.unfinished) holds.push({ how: t.how, target: abs, why: h.why, lap: h.lap, where: h.where });
       const r = reparsePoints(abs, t0);
