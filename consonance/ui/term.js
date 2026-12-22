@@ -1577,8 +1577,8 @@ async function restoreKeptPanes() {
 // circumstances". So ONLY on a launch started with CONSONANCE_WAKE_ALL=1 (main.rs WAKE_ALL_ENV, answered by wake_all_at_launch):
 // after the kept panes, Main, then the librarian, then Harmonia (L369), then the Third Place, one at a time, with the functions their
 // buttons call.
-// Any other launch, and an app without the command, leaves them to their buttons, as before. Here rather than at the call below
-// so the stick's release (stick.js, which calls restoreKeptPanes once the transfer window lets the seats go) wakes them too. A
+// Any other launch, and an app without the command, leaves them to their buttons, as before. Called from the end of
+// restoreKeptPanes, so the seats wake after the kept panes have resumed (its one caller is the launch call below). A
 // seat already running is a no-op (see AT_LAUNCH); one seat's failure is shown and the next is still woken (each catches its own).
 async function wakeSeatsAtLaunch() {
   let asked = false;

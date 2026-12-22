@@ -1764,9 +1764,9 @@ function reportReconcile(rec) {
 // EVERY LAUNCH LEAVES A TRIP ROW (L091; C's D112 §5 item 2, owed so the keeper's "a clean week" — seven days with no
 // bad trip — can be read back). Before this the file was OVERWRITTEN, so a week of launches left one record and every
 // earlier refusal vanished under the next clean pull. Now:
-//   · the TOP LEVEL is still the latest record, field for field — sync_launch.rs `read_completion`, trip-check's
-//     reader and this suite's tests read it unchanged. The file is still ONE JSON object: appending JSONL lines to it
-//     would make every one of those readers see nothing.
+//   · the TOP LEVEL is still the latest record, field for field — trip-check's `installRow` and this suite's tests
+//     read it unchanged (the launcher read it too, until moving seats between computers was removed). The file is
+//     still ONE JSON object: appending JSONL lines to it would make every one of those readers see nothing.
 //   · `trips` is APPEND-ONLY: every earlier trip is carried forward and this launch's compact row is added last. A
 //     trip keeps the fields trip-check reads (at, machine, stage, verified, installed, installed_files, head, why and
 //     the refusal COUNTS) — not the per-line lists, which stay on the top-level record of their own launch.
