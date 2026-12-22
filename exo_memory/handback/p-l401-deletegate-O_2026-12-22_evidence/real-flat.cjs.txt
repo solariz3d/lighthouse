@@ -1,0 +1,13 @@
+// The real-lines count for the flat faults: every Bash / PowerShell line from the session logs, installed reading against the branch's. Parse only.
+'use strict';
+const fs = require('fs'), path = require('path');
+const EV = __dirname, B = require(path.join(EV, 'trees/base/hooks/delete-gate.js')), N = require(path.join(EV, 'trees/flat/hooks/delete-gate.js'));
+const rows = fs.readFileSync(path.join(EV, 'corpus.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const pre = /\b(?:rm|worktree|remove-item|ri|del|erase|rd|rmdir)\b/i, c = { lines: rows.length, prefilter: 0, same: 0, differ: 0, threw: 0 }, diff = [];
+for (const r of rows) {
+  if (!pre.test(r.command)) continue; c.prefilter++;
+  const cwd = r.cwd || 'C:/nowhere'; let a, b;
+  try { a = JSON.stringify(B.deleteTargets(r.command, cwd)); b = JSON.stringify(N.deleteTargets(r.command, cwd)); } catch (e) { c.threw++; continue; }
+  if (a === b) c.same++; else { c.differ++; diff.push({ tool: r.tool, n: r.n, installed: JSON.parse(a).map((t) => t.target), branch: JSON.parse(b).map((t) => t.target), command: r.command.slice(0, 200) }); }
+}
+console.log(JSON.stringify(c)); for (const d of diff) console.log(JSON.stringify(d));

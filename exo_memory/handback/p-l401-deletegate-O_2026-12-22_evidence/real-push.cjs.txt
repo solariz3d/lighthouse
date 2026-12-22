@@ -1,0 +1,19 @@
+// The real-lines count for the push gate: every Bash / PowerShell line from the session logs, installed reading against the branch's. Parse only: no git is run.
+'use strict';
+const fs = require('fs'), path = require('path');
+const EV = __dirname, B = require(path.join(EV, 'trees/base/hooks/push-gate.js')), N = require(path.join(EV, 'trees/flat/hooks/push-gate.js'));
+const rows = fs.readFileSync(path.join(EV, 'corpus.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const c = { lines: rows.length, prefilter: 0, pushInstalled: 0, pushBranch: 0, same: 0, newlySeen: 0, noLongerSeen: 0, readDifferently: 0 }, out = { newlySeen: [], noLongerSeen: [], readDifferently: [] };
+const show = (t) => t.map((x) => `${x.remote}/${x.revs ? x.revs.join('+') : x.src}${x.deleting ? '(del)' : ''}@${path.basename(x.dir)}`).join(' ; ');
+for (const r of rows) {
+  if (!/\bgit\b/.test(r.command) || !/\bpush\b/.test(r.command)) continue;
+  c.prefilter++;
+  const cwd = r.cwd || 'C:/nowhere', a = B.pushTargets(r.command, cwd), b = N.pushTargets(r.command, cwd);
+  if (a.length) c.pushInstalled++; if (b.length) c.pushBranch++;
+  if (JSON.stringify(a) === JSON.stringify(b)) { c.same++; continue; }
+  const k = !a.length ? 'newlySeen' : !b.length ? 'noLongerSeen' : 'readDifferently';
+  c[k]++; out[k].push({ tool: r.tool, n: r.n, installed: show(a), branch: show(b), command: r.command });
+}
+console.log(JSON.stringify(c));
+fs.writeFileSync(path.join(EV, 'out/real-push.json'), JSON.stringify(out, null, 1));
+for (const k of Object.keys(out)) for (const x of out[k]) { const m = /.{0,60}\bgit\b[^\n]{0,20}\bpush\b[^\n]{0,70}/.exec(x.command.replace(/<<'?(\w+)'?[^]*?\n\1\n/g, '<<heredoc>> ')); console.log(`${k} [${x.tool} x${x.n}] installed: ${x.installed || '-'} | branch: ${x.branch || '-'}\n     ${JSON.stringify(m ? m[0] : x.command.slice(0, 150))}`); }

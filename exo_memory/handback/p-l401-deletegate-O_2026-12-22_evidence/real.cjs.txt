@@ -1,0 +1,26 @@
+// The real-lines count: every Bash / PowerShell line from the session logs through the installed reading and the new one. Parse only: no tree is walked.
+// usage: node real.cjs [--list]
+'use strict';
+const fs = require('fs'), path = require('path');
+const EV = __dirname, B = require(path.join(EV, 'trees/base/hooks/delete-gate.js')), N = require(path.join(EV, 'trees/new/hooks/delete-gate.js'));
+const rows = fs.readFileSync(path.join(EV, 'corpus.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const pre = /\b(?:rm|worktree|remove-item|ri|del|erase|rd|rmdir)\b/i, key = (t) => [t.how, t.base, t.target].join('|');
+const c = { lines: rows.length, bash: 0, powershell: 0, prefilter: 0, flatTargets: 0, sameAsInstalled: 0, withMore: 0, moreTargets: 0, lost: 0, unread: 0, withNested: 0, ms: 0 }, more = [];
+for (const r of rows) {
+  const shell = N.shellOfTool(r.tool), cwd = r.cwd || 'C:/nowhere';
+  c[shell]++;
+  if (!pre.test(r.command)) continue;
+  c.prefilter++;
+  const flat = B.deleteTargets(r.command, cwd), t0 = process.hrtime.bigint(), all = N.allTargets(r.command, cwd, shell);
+  c.ms += Number(process.hrtime.bigint() - t0) / 1e6;
+  if (flat.length) c.flatTargets++;
+  if (JSON.stringify(all.slice(0, flat.length)) !== JSON.stringify(flat)) c.lost++;
+  const n = N.nested(r.command, shell); if (!n) c.unread++; else if (n.regions.length) c.withNested++;
+  if (all.length === flat.length) { c.sameAsInstalled++; continue; }
+  c.withMore++; c.moreTargets += all.length - flat.length;
+  more.push({ tool: r.tool, n: r.n, cwd, more: all.slice(flat.length), command: r.command });
+}
+c.ms = Math.round(c.ms);
+console.log(JSON.stringify(c));
+fs.writeFileSync(path.join(EV, 'out/real-more.json'), JSON.stringify(more, null, 1));
+if (process.argv.includes('--list')) for (const m of more) console.log(`\n[${m.tool} x${m.n}] ` + m.more.map((t) => `${t.how}: ${t.target} @ ${t.base}`).join(' ; ') + '\n   ' + JSON.stringify(m.command.slice(0, 260)));
