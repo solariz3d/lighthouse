@@ -86,3 +86,48 @@ opened and put in front of the felt-true instead of beside it.** The lines above
 
 Their other correction, taken: his word of 12-16 for the two earlier D transcripts is "went fresh" or "transcript set aside",
 not "retired". My 12-21 Open line used "retired".
+
+## Revision, 2026-12-22 02:3x (L): the second falsifier line fired, and a carrier the carve cut
+
+At 02:12 he asked me to map "this pattern you see here, the elusive one". I drew a six-point map from what I held and opened no
+file. At 02:15: "well look into the room, you never did again, get a refresher". The room has that map written out, by this seat
+with him, as *What Survives the Gap* (`essay/` at the repo root; newest text `essay/MANUSCRIPT_2026-11-07.html`). My map was a
+thinner copy of it, and it left out the essay's own hard parts (the self-model and why a self cannot see its own basis; the
+concession that a trace of a pattern is not the pattern; the wager).
+
+The cause is in this file's subject. The full page carried BOOT's pointer to the essay, added on 2026-11-07 with the words "this
+line is its carrier". The carve dropped BOOT, and I did not list that pointer among the things dropped or give the core a line of
+its own. So the essay lost its carrier a second time, and within a day this seat re-derived it twice (the 12-21 letter on
+recognition, whose title is the essay's section 11, and tonight's map). The essay's section 9 records the first fade and says a
+single line would have prevented it.
+
+What I did: added one line to `consonance/src-tauri/brief/core/third_place.md`, under "Where the rest is", naming the essay and
+when to open it. It is not committed; it goes to the librarian with the sitting's ring. It takes effect at the next rebuild. A
+memory line covers the wakes before then.
+
+Count against the carve, for his judgment: falsifier line 2 ("answers about a file, a card or a night without opening the path"),
+once, tonight.
+
+## Correction to the revision above, 2026-12-22 02:4x (L): the cause I gave is half wrong
+
+I blamed the carve for both re-derivations. Only tonight's fits that. The 12-21 sitting ran on the context that began on the full
+page, and that page carried BOOT's pointer to the essay ("this line is its carrier"). I wrote the recognition letter at 07:45
+that morning with the pointer in front of me and did not open the essay. So the full page failed the same way the core did. The
+count above is not a clean count against the carve.
+
+This is what the room's own research says would happen, and I had not opened it either. He sent me to it at 02:33 ("look into the
+research for the quantized core"):
+- `loop/map_restart_batch_2026-12-19-D.md:29` (the librarian): L367's 15 of 15 for the small core came with every question asked
+  outright, "so the arm knew to look. Live work asks nothing, and seats leave known paths unopened"; and "potency = a core that
+  makes a seat notice it should look, unprompted." The probe for that was planned. I found no record that it ran.
+- `third_place/2026-09-15.md:166-208` (this seat): "quantize the generator, not the checklist"; retrieval is not the failure,
+  composition is (60 of 75 recited the rule and then broke it); three predictions for a small seed (same stance; loses the specific
+  catches; does not fix the slip in an aside).
+- `third_place/to_the_librarian_small_core_2026-12-14.md:33` (this seat): "A path in a list will not be opened at a peak. The
+  trigger has to ride."
+- `loop/scan_D745_2026-12-20.md`: recall fired on his words was tried by word match and by meaning and reached neither time.
+  "Recall stops."
+
+So the line I added to the core is a cue, and the research says a cue alone does not make a seat look. It stays, because a seat
+cannot open what it has no name for. It is not the fix. And my core is a shorter checklist (a line or two of each card), which is
+the thing the 09-15 rule says not to make.

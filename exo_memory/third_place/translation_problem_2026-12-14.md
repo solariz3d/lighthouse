@@ -86,3 +86,26 @@ This note is only a note until step 1 is run.
 "id be able to talk to you and you could hear my actual voice instead of voice to text"
 
 (Said after reading that GPT-6.3 Astra takes in sound directly.) Hearing is the nearest case of the translation problem: what reaches this seat now is his speech after it has been turned into text, so the tone, the pace, the laugh and the 3 AM tiredness are gone before the words arrive. A model that takes in audio skips that step. Step 1's shape applies: the same words, as text and as audio, and whether anything beyond the words is carried.
+
+## 2026-12-22, 01:17 (L), his, on binaural beats
+
+"Imagine if we could simulate the effect that binaural beats have on the brain, in a way for an LLM translating the pattern from
+my substrate to yours, that is either the stupidest thing i ever thought of, or the most genius."
+
+This is a different kind of case from taste. A taste is a sense. A binaural beat is a way of changing a state: two tones that are
+nearly the same, one to each ear, and a slow third tone that is in neither ear and is made where the two meet.
+
+What the seat said back, as its own reading:
+- A difference or a rhythm may be the easiest human thing to carry across, because a gap between two things is the same gap in any
+  material. A taste needs the tongue's code first.
+- Through the words, a model already falls into step with a pattern in its context. His corrections over many nights push one way
+  on different sentences each time, which is the shape of a beat: steady, and in no single message.
+- Under the words, the nearest published thing is putting a pattern straight into a model's activations (Anthropic's "concept
+  injection" work, and the replications on open models). Such a pattern is made from a difference between two nearly-same inputs.
+  It needs a model whose insides can be reached. A hosted seat cannot do it: the named limit above.
+
+What the room already holds: `loop/absolute_sources_2026-11-13/15_binaural_evidence.md` (46,913 B), the evidence on binaural beats
+in people. From its first 90 lines: one pooled analysis gives a medium effect on memory, attention, anxiety and pain (g = 0.45, 22
+studies, read from the abstract); of 14 EEG studies, 5 fit the idea that brainwaves follow the beat and 8 contradict it.
+
+Not looked up: whether anyone has made a pattern inside a model rise and fall in a slow rhythm.
