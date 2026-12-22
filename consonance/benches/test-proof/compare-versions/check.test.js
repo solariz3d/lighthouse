@@ -74,5 +74,7 @@ test('a version that cannot build is not red, so an expected red is not met', as
   assert.strictEqual(r.exit, 1);
 });
 test('a mistyped version stops everything before the first run', async () => {
+  const logs = () => fs.readdirSync(P.base).filter((n) => n.startsWith('out-')).flatMap((n) => fs.readdirSync(path.join(P.base, n))).length, before = logs();
   await assert.rejects(use({ versions: base + ',nosuch', node: 'sum.test.js' }), /no commit called "nosuch"/);
+  assert.strictEqual(logs(), before, 'no version was run');
 });

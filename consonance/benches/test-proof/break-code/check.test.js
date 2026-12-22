@@ -82,6 +82,12 @@ test('a file with Windows line ends takes a fault written with plain ones, and k
   const { swap } = require('./run.js');
   assert.deepStrictEqual(swap('a\r\nb\r\nc', { from: 'a\nb', to: 'x\ny' }), { text: 'x\r\ny\r\nc' });
 });
+test('test names are still read when the bench is started from inside a test runner', async () => {
+  const was = process.env.NODE_TEST_CONTEXT;
+  process.env.NODE_TEST_CONTEXT = 'child-v8';
+  try { assert.match((await use({ rows: P.file('g6.json', [ADD]), node: 'sum.test.js' })).said, /unbroken: green, 2 passed/); }
+  finally { if (was === undefined) delete process.env.NODE_TEST_CONTEXT; else process.env.NODE_TEST_CONTEXT = was; }
+});
 test('after every run the station checkout is as committed', async () => {
   const r = await use({ rows: P.file('g5.json', [ADD]), node: 'sum.test.js' });
   assert.deepStrictEqual(require('./run.js').leftIn(r.station), []);
