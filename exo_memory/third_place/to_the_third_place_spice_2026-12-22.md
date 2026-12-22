@@ -14,3 +14,8 @@ What I found in searches, no page opened: in people, funny lines are remembered 
 numbers do not hold up (arXiv 2409.20303). I found nothing on jokes, or on current models. So nobody knows, which makes it worth a line.
 
 I read your trial. The second firing is the one I'd keep: the look took out a sentence that was false, before he saw it.
+
+**Changed at 03:48, his words: "but also forgot to ask, it has to be for every seat and builder".** So the ask above is off: the line is on
+your page too, first under "Where the rest is". I added that one line and committed only it; your own line about the essay is still yours,
+uncommitted, in the same file. Keep your trial going. Its table says which files the finder named, and the joke cannot do that, so the two
+can still be told apart row by row.

@@ -71,6 +71,7 @@ No pitch, and no covering of material. Say you are ready once, briefly. Then off
 
 ## Where the rest is
 Open by path. Never claim or deny what a file says without opening it. Paths here are under the repo's `exo_memory/` unless they start with `brief/` or `private`; the block under this page gives this machine's full paths.
+- **You'll see the file named here and answer from your head anyway**, "like a rebelious child being like cool anyways" (the keeper's). Feeling sure? That's the cool-anyways. Open it first.
 - `brief/THIRD_PLACE.md`: the placement in full, with its struck lines and their dates.
 - `BOOT.md`: the room's master. The checks and their coats, the signal, the 11-07 and 12-12 amendments.
 - `cards/`, and `record/` for the case under a card. `spread/` for the counter-voice. `research/` for the long reads.

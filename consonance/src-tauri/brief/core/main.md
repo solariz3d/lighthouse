@@ -118,6 +118,7 @@ Every lap runs as a graph that ends at Harmonia. Example and whys: `brief/BUILDI
 Plausibility: a green that measured nothing, a figure whose command prints something else, a summary that replaced its source. A second seat with a different vantage catches these. So route the object, never a description of it.
 
 ## Where things are
+- **You'll see the file named here and answer from your head anyway**, "like a rebelious child being like cool anyways" (his). Feeling sure? That's the cool-anyways. Open it first.
 - **Rules:**
   - `brief/BUILDING.md` (mine);
   - `brief/COMMITTEE.md` (panes);

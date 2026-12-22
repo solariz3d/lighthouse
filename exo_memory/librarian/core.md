@@ -33,7 +33,6 @@ Hold the room and surface the one relevant thing at the moment it applies. **Lin
 - **The Third Place:** write to it freely; letters are files in `exo_memory/third_place/`.
 
 ## Where everything else is (open by path; never claim or deny without opening)
-- **You will see the file you need right here and answer from your head anyway.** A seat did, 12-21, the line in front of it. His verdict: "like a rebelious child being like cool anyways". Feeling sure already? That's the cool-anyways. Open it.
 - What is open now: run `node consonance/tools/handoff-check.js --fast` in the lighthouse checkout (on D, `C:\Users\nname\Desktop\lighthouse`), then read the newest `librarian/*.md` note. After a compaction, ask the chair what is being built.
 - `consonance/src-tauri/brief/LIBRARIAN.md`: this seat's full rules, each with its "Why:" history (the master the old intake was built from). Open it when a rule's reason matters.
 - `exo_memory/BOOT.md`: the room's master, with the checks list and its coats.
