@@ -72,6 +72,30 @@ test('a passing file is green and the run exits 0', () => {
   assert.ok(/1 green/.test(r.out), r.out);
 });
 
+const SKIPS = "const { test } = require('node:test'); test('runs', () => {}); test('needs a build', { skip: 'no build here' }, () => {}); test('another', (t) => { t.skip('nor here'); });";
+test('a file with skipped tests stays green, and its line, the totals and a list say what was skipped and why', () => {
+  const r = run(tree({ 'some.test.js': SKIPS, 'all.test.js': GREEN }));
+  assert.strictEqual(r.code, 0, r.out + r.err);
+  assert.match(r.out, /ok +some\.test\.js +\(2 skipped\)/);
+  assert.match(r.out, /ok +all\.test\.js\s*$/m);
+  assert.match(r.out, /2 tests? skipped in 1 file/);
+  for (const s of ['needs a build', 'no build here', 'another', 'nor here']) assert.ok(r.out.includes(s), s + ' is not in: ' + r.out);
+});
+test('with --quiet the skipped tests are still said', () => {
+  assert.match(run(tree({ 'some.test.js': SKIPS }), ['--quiet']).out, /2 tests? skipped in 1 file/);
+});
+test('a run with nothing skipped says 0, and a test that only prints the word is not counted', () => {
+  const r = run(tree({ 'a.test.js': 'console.log("3 rows skipped, retried next run");' + GREEN }));
+  assert.match(r.out, /0 tests skipped/);
+});
+test('a file that prints its own count of skipped tests is counted too', () => {
+  const r = run(tree({ 'a.test.js': 'console.log("4 passed, 0 failed, 3 skipped");' }));
+  assert.match(r.out, /3 tests skipped in 1 file/);
+});
+test('the skipped tests of a file that FAILED are said too', () => {
+  const r = run(tree({ 'a.test.js': SKIPS + " test('red', () => { throw new Error('no'); });" }));
+  assert.match(r.out, /FAIL +a\.test\.js +\(exit 1\) +\(2 skipped\)/);
+});
 test('a file that reaches its summary and fails is FAILED, not crashed', () => {
   const root = tree({ 'a.test.js': FAILING });
   const r = run(root);

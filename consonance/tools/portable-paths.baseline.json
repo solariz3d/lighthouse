@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 530,
+    "BENIGN-TEST": 534,
     "BENIGN-FIXTURE": 15,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -3099,15 +3099,15 @@
       "file": "consonance/tools/install-only.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "{ type: 'command', command: '\"node\" \"X:\\\\old\\\\ready-stop.js\"' },",
-      "key": "consonance/tools/install-only.test.js\u0000{ type: 'command', command: '\"node\" \"X:\\\\old\\\\ready-stop.js\"' },\u0000#1"
+      "text": "{ type: 'command', command: '\"node\" \"X:\\\\old\\\\consonance\\\\hooks\\\\sourced-stop.js\"' },",
+      "key": "consonance/tools/install-only.test.js\u0000{ type: 'command', command: '\"node\" \"X:\\\\old\\\\consonance\\\\hooks\\\\sourced-stop.js\"' },\u0000#1"
     },
     {
       "file": "consonance/tools/install-only.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "{ type: 'command', command: '\"node\" \"X:\\\\old\\\\sourced-stop.js\"' },",
-      "key": "consonance/tools/install-only.test.js\u0000{ type: 'command', command: '\"node\" \"X:\\\\old\\\\sourced-stop.js\"' },\u0000#1"
+      "text": "{ type: 'command', command: '\"node\" \"X:\\\\old\\\\dev\\\\shell\\\\hooks\\\\ready-stop.js\"' },",
+      "key": "consonance/tools/install-only.test.js\u0000{ type: 'command', command: '\"node\" \"X:\\\\old\\\\dev\\\\shell\\\\hooks\\\\ready-stop.js\"' },\u0000#1"
     },
     {
       "file": "consonance/tools/install-only.test.js",
@@ -4041,6 +4041,34 @@
       "verdict": "BENIGN-TEST",
       "text": "tpSubUp: 'C:\\\\Consonance\\\\instances\\\\third-place\\\\sub\\\\..',",
       "key": "dev/shell/hooks/third-place-gate.test.js\u0000tpSubUp: 'C:\\\\Consonance\\\\instances\\\\third-place\\\\sub\\\\..',\u0000#1"
+    },
+    {
+      "file": "dev/shell/install-own-hook.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const own = '\"node\" \"D:\\\\mine\\\\session-start.js\"', h = home({ hooks: { SessionStart: [{ hooks: [hook(own)] }] } });",
+      "key": "dev/shell/install-own-hook.test.js\u0000const own = '\"node\" \"D:\\\\mine\\\\session-start.js\"', h = home({ hooks: { SessionStart: [{ hooks: [hook(own)] }] } });\u0000#1"
+    },
+    {
+      "file": "dev/shell/install-own-hook.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const own = 'node \"D:\\\\mine\\\\usage-ledger.js\"', h = home({ statusLine: { type: 'command', command: own } });",
+      "key": "dev/shell/install-own-hook.test.js\u0000const own = 'node \"D:\\\\mine\\\\usage-ledger.js\"', h = home({ statusLine: { type: 'command', command: own } });\u0000#1"
+    },
+    {
+      "file": "dev/shell/install-own-hook.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "for (const g of s.hooks.SessionStart) for (const x of g.hooks || []) if (room(h, 'session-start.js')(x.command)) x.command = '\"node\" \"D:\\\\mine\\\\session-start.js\"';",
+      "key": "dev/shell/install-own-hook.test.js\u0000for (const g of s.hooks.SessionStart) for (const x of g.hooks || []) if (room(h, 'session-start.js')(x.command)) x.command = '\"node\" \"D:\\\\mine\\\\session-start.js\"';\u0000#1"
+    },
+    {
+      "file": "dev/shell/install-own-hook.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "for (const was of ['X:\\\\old\\\\dev\\\\shell\\\\hooks\\\\session-start.js', 'X:/old/dev/shell/hooks/session-start.js', 'X:\\\\Users\\\\before\\\\.claude\\\\shell\\\\session-start.js', '~/.claude/shell/hooks/session-start.js']) {",
+      "key": "dev/shell/install-own-hook.test.js\u0000for (const was of ['X:\\\\old\\\\dev\\\\shell\\\\hooks\\\\session-start.js', 'X:/old/dev/shell/hooks/session-start.js', 'X:\\\\Users\\\\before\\\\.claude\\\\shell\\\\session-start.js', '~/.claude/shell/hooks/session-start.js']) {\u0000#1"
     },
     {
       "file": "dev/shell/lib/ready.test.js",

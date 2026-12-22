@@ -341,6 +341,12 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/tools/push-gate.mutants.js` (L401): 11 mutants of where the push gate looks for the command word; takes the heavy-run lock itself.
 - `consonance/launch.open.test.js` (L401): runs `launch.ps1`, `restore-main.ps1` and `dev/rebuild-on-close.ps1` whole, in made-up
   folders with a made-up cargo and app: what a click ends in.
+- `consonance/launch.park.test.js`: the pull in `launch.ps1`: parking local work, the wait for a large fetch, the receipt, and a pull that was
+  cut off half-way (D761: `Repair-CutPull`, `Find-CutPull`, `Get-LockHolders`; copies go to `<git dir>/consonance-cut-pull/`).
+- `dev/migrate/place-pack.test.js` (D761): the scripts that carry seats between machines, on made-up homes; and every script there parses in
+  Windows PowerShell 5.1.
+- `dev/shell/install-own-hook.test.js` (D761): `install.ps1` `Test-RoomHook`, which hook is the room's and which is a person's own.
+- `dev/dream/shim-path.test.js` (D761): the three scheduled tasks' `.vbs` shims, run from a folder with an accented letter.
 - `consonance/ui/pane-buttons.test.js` (L401): loads the whole `term.js` over a made-up app that outlives the page: the role chip, ✕
   and wake, Convene, F5.
 - `consonance/tools/app-src.js` and `app-src.test.js` (L401): the JS readers' one way to the app's source, now seven files. The test

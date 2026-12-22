@@ -670,6 +670,183 @@ function Get-FetchStderrLines([string]$text) {
   @{ lastProgress = $(if ($progress.Count) { $progress[-1] } else { $null }); why = $why }
 }
 
+# --- A PULL THAT WAS CUT OFF HALF-WAY ------------------------------------------------------------
+# The power goes, or the machine is shut down, while git is fast-forwarding: some files are already the new ones, HEAD is still the old commit
+# and git's index.lock is left behind. Every later launch then saw "local changes", could not park them past the lock, and refused, naming files
+# nobody had touched. So before the fetch this looks for that state and puts the checkout back to its own commit; the pull below then runs as ever.
+#
+# HOW IT TELLS A CUT PULL FROM SOMEONE'S WORK: by content. A pull can only have been going to a commit origin/main pointed at (its reflog). A file
+# that differs from HEAD is the pull's when its bytes are that commit's, or, under a lock, the first part of them (git was writing it), or when it
+# is gone (git removes before it writes). A file the pull does not touch is someone's work and is left alone. A file the pull DOES touch whose
+# content is neither is not guessed at: nothing at all is changed, and the dialog names it.
+# Every file is copied to <git dir>\consonance-cut-pull\<time>\files before it is put back, and the copies stay.
+
+# git with raw bytes both ways: PowerShell 5.1 would read and pipe paths in the console's code page. $null when it failed.
+function Invoke-GitRaw([string]$git, [string]$repo, [string]$arguments, [string]$stdin = '') {
+  $psi = New-Object System.Diagnostics.ProcessStartInfo
+  $psi.FileName = $git
+  $psi.Arguments = "-C `"$repo`" $arguments"
+  $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true
+  $psi.RedirectStandardInput = $true; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true
+  $psi.EnvironmentVariables['GIT_LITERAL_PATHSPECS'] = '1'
+  $p = [System.Diagnostics.Process]::Start($psi)
+  $out = New-Object System.IO.MemoryStream
+  $copy = $p.StandardOutput.BaseStream.CopyToAsync($out)
+  $err = $p.StandardError.ReadToEndAsync()
+  $in = (New-Object System.Text.UTF8Encoding $false).GetBytes($stdin)
+  try { $p.StandardInput.BaseStream.Write($in, 0, $in.Length); $p.StandardInput.BaseStream.Close() } catch { }   # git ended first: its exit code says why
+  $copy.Wait(); $p.WaitForExit()
+  if ($p.ExitCode -ne 0) { $script:gitRawError = "$($err.Result)".Trim(); return $null }
+  return ,$out.ToArray()
+}
+
+# A --raw -z listing as path -> { status, mode, old, new }, or $null when git failed.
+function Get-RawDiff([string]$git, [string]$repo, [string]$arguments) {
+  $bytes = Invoke-GitRaw $git $repo $arguments
+  if ($null -eq $bytes) { return $null }
+  $map = New-Object 'System.Collections.Generic.Dictionary[string,object]' ([System.StringComparer]::Ordinal)
+  $t = [System.Text.Encoding]::UTF8.GetString($bytes).Split([char]0)
+  for ($i = 0; $i + 1 -lt $t.Length; $i += 2) {
+    $f = $t[$i].TrimStart(':').Split(' ')
+    $map[$t[$i + 1]] = @{ mode = $f[1]; old = $f[2]; new = $f[3]; status = $f[4].Substring(0, 1) }
+  }
+  return $map
+}
+
+# The pids of the gits that may still be at work behind this index.lock; 'unknown' when that cannot be told, nothing when it was left behind.
+# A commit waiting in its editor holds the lock with the file closed, so the processes are asked too. The holder started before it wrote its lock,
+# so a later git does not count; nor does one told to work in another folder, or one that never takes this lock. A git that names no folder may be
+# at work anywhere, so it is given $waitSeconds to end.
+function Get-LockHolders([string]$repo, [string]$lock, [int]$waitSeconds = 10) {
+  try {
+    $was = Get-Item -LiteralPath $lock -Force -ErrorAction Stop
+    $here = $repo.Replace('\', '/').TrimEnd('/')
+    $until = (Get-Date).AddSeconds($waitSeconds)
+    Start-Sleep -Seconds 2
+    while ($true) {
+      $now = Get-Item -LiteralPath $lock -Force -ErrorAction Stop
+      if ($now.LastWriteTimeUtc -ne $was.LastWriteTimeUtc -or $now.Length -ne $was.Length) { return 'unknown' }
+      $h = [System.IO.File]::Open($lock, 'Open', 'ReadWrite', 'None'); $h.Dispose()
+      $holders = @()
+      foreach ($p in @(Get-CimInstance Win32_Process -Filter "Name='git.exe'" -OperationTimeoutSec 5 -ErrorAction Stop)) {
+        if ($p.CreationDate -and $p.CreationDate.ToUniversalTime() -gt $now.LastWriteTimeUtc) { continue }
+        $c = "$($p.CommandLine)".Replace('\', '/')
+        if ($c -match '\s(fetch|push|clone|init|upload-pack|receive-pack|index-pack|pack-objects|unpack-objects|rev-list|cat-file|credential\S*|remote-\S+|fsmonitor--daemon|maintenance|gc|repack)(\s|$)') { continue }
+        if ($c -match '\s-C\s+(?:"([^"]+)"|(\S+))') {
+          $at = "$($Matches[1])$($Matches[2])".TrimEnd('/')
+          if ([System.IO.Path]::IsPathRooted($at) -and $at -ine $here -and -not $at.StartsWith("$here/", [System.StringComparison]::OrdinalIgnoreCase)) { continue }
+        }
+        $holders += $p.ProcessId
+      }
+      if (-not $holders.Count -or (Get-Date) -ge $until) { return $holders }
+      Start-Sleep -Milliseconds 500
+    }
+  } catch { return 'unknown' }
+}
+
+# Is this file the first part of what the commit holds at this path? A power cut can leave the rest of it as zero bytes.
+function Test-CutWrite([string]$git, [string]$repo, [string]$file, [string]$commit, [string]$path) {
+  $want = Invoke-GitRaw $git $repo "cat-file --filters `"${commit}:$path`""
+  if ($null -eq $want) { return $false }
+  $latin = [System.Text.Encoding]::GetEncoding(28591)
+  $has = $latin.GetString([System.IO.File]::ReadAllBytes($file)).TrimEnd([char]0)
+  return $latin.GetString($want).StartsWith($has, [System.StringComparison]::Ordinal)
+}
+
+# What a cut pull to $commit would explain here. mine: paths the pull touches with content that is not the pull's. restore: paths of HEAD to put
+# back. added: paths HEAD does not have. inIndex: those of them the index holds. $null when git could not say.
+function Find-CutPull([string]$git, [string]$repo, [string]$commit, $staged, $changed, [bool]$locked) {
+  $pull = Get-RawDiff $git $repo "diff-tree -r -z --raw --no-renames --no-abbrev HEAD $commit"
+  if ($null -eq $pull) { return $null }
+  $r = @{ mine = @(); restore = @(); added = @(); inIndex = @(); whole = $true }
+  $look = @()
+  foreach ($path in $pull.Keys) {
+    $d = $pull[$path]; $s = $staged[$path]
+    if (-not $s -or $s.status -ne $d.status -or $s.new -ne $d.new) { $r.whole = $false; if ($s) { $r.mine += $path; continue } }
+    $there = [System.IO.File]::Exists((Join-Path $repo $path))
+    if ($d.status -eq 'A') { if (-not $there -and -not $s) { continue } } elseif (-not $s -and -not $changed.Contains($path)) { continue }
+    if ($there) { $look += $path }
+    elseif ($d.status -ne 'D' -and -not $locked) { $r.mine += $path; continue }
+    if ($d.status -eq 'A') { $r.added += $path; if ($s) { $r.inIndex += $path } } else { $r.restore += $path }
+  }
+  if ($look.Count) {
+    $hashes = Invoke-GitRaw $git $repo 'hash-object --stdin-paths' (($look -join "`n") + "`n")
+    if ($null -eq $hashes) { return $null }
+    $hashes = [System.Text.Encoding]::ASCII.GetString($hashes).Trim() -split "\r?\n"
+    if ($hashes.Count -ne $look.Count) { return $null }
+    for ($i = 0; $i -lt $look.Count; $i++) {
+      $d = $pull[$look[$i]]
+      if ($hashes[$i] -eq $d.new -or $hashes[$i] -eq $d.old) { continue }
+      if ($locked -and $d.status -ne 'D' -and $d.mode -like '100*' -and (Test-CutWrite $git $repo (Join-Path $repo $look[$i]) $commit $look[$i])) { continue }
+      $r.mine += $look[$i]
+    }
+  }
+  return $r
+}
+
+# state: 'none' (nothing to repair), 'repaired' (files, kept), 'busy' (holders), 'unclear' (mine), or 'failed' (why, kept).
+function Repair-CutPull([string]$git, [string]$repo) {
+  $dir = "$(& $git -C $repo rev-parse --absolute-git-dir 2>$null)".Trim()
+  if (-not $dir) { return @{ state = 'none' } }
+  $lock = Join-Path $dir 'index.lock'
+  $locked = Test-Path -LiteralPath $lock
+  $staged = Get-RawDiff $git $repo 'diff-index --cached -r -z --raw --no-renames --no-abbrev HEAD'
+  # Without a lock only one state is a cut pull: the index is already the new commit's, whole, and HEAD is not.
+  if ($null -eq $staged -or (-not $locked -and -not $staged.Count)) { return @{ state = 'none' } }
+
+  $head = "$(& $git -C $repo rev-parse HEAD 2>$null)".Trim()
+  $now = Get-GitLines $git $repo @('rev-parse', '-q', '--verify', 'refs/remotes/origin/main')
+  $was = Get-GitLines $git $repo @('reflog', 'show', '--format=%H', 'refs/remotes/origin/main')
+  $goals = @(@($now; $was) |
+    Where-Object { $_ -and $_ -ne $head } | Select-Object -Unique -First 20 | Where-Object { & $git -C $repo merge-base --is-ancestor $head $_ 2>$null; $LASTEXITCODE -eq 0 })
+  if (-not $goals.Count) { return @{ state = 'none' } }
+  if ($locked) { $holders = @(Get-LockHolders $repo $lock); if ($holders.Count) { return @{ state = 'busy'; holders = $holders } } }
+
+  $changed = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+  $status = Invoke-GitRaw $git $repo '--no-optional-locks status --porcelain -z --untracked-files=no --no-renames'
+  if ($null -eq $status) { return @{ state = 'none' } }
+  foreach ($line in [System.Text.Encoding]::UTF8.GetString($status).Split([char]0)) { if ($line.Length -gt 3) { [void]$changed.Add($line.Substring(3)) } }
+
+  $cut = $null; $mine = $null
+  foreach ($goal in $goals) {
+    $found = Find-CutPull $git $repo $goal $staged $changed $locked
+    if ($null -eq $found) { continue }
+    if (-not $locked -and -not $found.whole) { continue }
+    if (-not $found.mine.Count) { $cut = $found; break }
+    if ($null -eq $mine -or $found.mine.Count -lt $mine.Count) { $mine = $found.mine }
+  }
+  if (-not $cut) { if ($mine) { return @{ state = 'unclear'; mine = $mine } } else { return @{ state = 'none' } } }
+
+  $keep = Join-Path $dir ('consonance-cut-pull\' + (Get-Date).ToUniversalTime().ToString('yyyyMMdd-HHmmss-fff'))
+  $files = @($cut.restore + $cut.added)
+  try {
+    New-Item -ItemType Directory -Force -Path $keep -ErrorAction Stop | Out-Null
+    [System.IO.File]::Copy((Join-Path $dir 'index'), (Join-Path $keep 'index'))
+    foreach ($path in $files) {
+      $from = Join-Path $repo $path
+      if (-not [System.IO.File]::Exists($from)) { continue }
+      $to = Join-Path (Join-Path $keep 'files') $path
+      [void][System.IO.Directory]::CreateDirectory([System.IO.Path]::GetDirectoryName($to))
+      [System.IO.File]::Copy($from, $to)
+      if ((Get-FileHash -LiteralPath $from -ErrorAction Stop).Hash -ne (Get-FileHash -LiteralPath $to -ErrorAction Stop).Hash) { throw "the copy of $path does not match it" }
+    }
+    if ($locked) { [System.IO.File]::Move($lock, (Join-Path $keep 'index.lock')) }
+  } catch { return @{ state = 'failed'; why = "keeping a copy failed, so nothing was changed: $($_.Exception.Message)"; kept = $keep } }
+
+  $why = $null
+  try {
+    if ($cut.inIndex.Count -and $null -eq (Invoke-GitRaw $git $repo 'reset -q HEAD --pathspec-from-file=- --pathspec-file-nul' ($cut.inIndex -join "`0"))) { throw $script:gitRawError }
+    if ($cut.restore.Count -and $null -eq (Invoke-GitRaw $git $repo 'checkout -q HEAD --pathspec-from-file=- --pathspec-file-nul' ($cut.restore -join "`0"))) { throw $script:gitRawError }
+    foreach ($path in $cut.added) { [System.IO.File]::Delete((Join-Path $repo $path)) }
+  } catch { $why = "$($_.Exception.Message)" }
+  if ($null -ne $why) {
+    # The lock goes back, so the next launch sees the same thing and tries again.
+    if ($locked) { try { [System.IO.File]::Copy((Join-Path $keep 'index.lock'), $lock) } catch { } }
+    return @{ state = 'failed'; why = $why; kept = $keep }
+  }
+  return @{ state = 'repaired'; files = $files.Count; kept = $keep }
+}
+
 function Update-FromOrigin {
   param(
     [string]$repo,
@@ -688,6 +865,7 @@ function Update-FromOrigin {
   }
   $git = $null
   $readable = $false   # a checkout git can read, with no Consonance running
+  $repaired = $null
   try {
     try { $rc.machine = Get-ParkMachine } catch { $rc.machine = $env:COMPUTERNAME }
     $holder = Resolve-ConsonanceHolder
@@ -728,6 +906,25 @@ function Update-FromOrigin {
     if ("$branch".Trim() -ne 'main') {
       $rc.outcome = 'skipped-branch'; $rc.why = "on '$("$branch".Trim())', not main"
       Write-Host "  pull: on '$("$branch".Trim())', not main - not pulling." -ForegroundColor DarkGray
+      return
+    }
+
+    $cut = Repair-CutPull $git $repo
+    if ($cut.state -eq 'repaired') {
+      $repaired = "an earlier update was cut off half-way; $($cut.files) file(s) were put back, with copies in $($cut.kept)"
+      Write-Host "  pull: $repaired." -ForegroundColor Yellow
+    } elseif ($cut.state -eq 'busy') {
+      $rc.outcome = 'refused-dirty'; $rc.why = "git's index.lock is there and a git may be at work (pid $($cut.holders -join ', '))"
+      Notify "Not checked for a newer version: git may be at work in this checkout (its index.lock is there; git pid $($cut.holders -join ', ')).`n`nWhen that git has ended, click the shortcut again. If it was an update that was cut off, the click finishes it.`n`nOpening what is on this disk." 'not updated - git is at work' 12 'Yellow'
+      return
+    } elseif ($cut.state -eq 'unclear') {
+      $rc.outcome = 'refused-dirty'; $rc.why = 'an earlier update was cut off half-way, and these files hold something else: ' + ($cut.mine -join ', ')
+      $named = (@($cut.mine | Select-Object -First 15) -join "`n  ") + $(if ($cut.mine.Count -gt 15) { "`n  and $($cut.mine.Count - 15) more" })
+      Notify "An earlier update of this checkout was cut off half-way (git left its index.lock behind). It was not repaired, because these files are neither the old version nor the new one, so they may hold your own changes:`n  $named`n`nNothing was touched. Move your version of them somewhere else, then click the shortcut again and the update finishes.`n`nOpening what is on this disk, which may be part old and part new." 'not updated - an earlier update was cut off' 30 'Yellow'
+      return
+    } elseif ($cut.state -eq 'failed') {
+      $rc.outcome = 'refused-dirty'; $rc.why = "an earlier update was cut off half-way, and repairing it failed: $($cut.why)"
+      Notify "An earlier update of this checkout was cut off half-way, and putting it right failed:`n  $($cut.why)`n`nCopies of the files it was about are in:`n  $($cut.kept)`n`nThe next click tries again. Opening what is on this disk, which may be part old and part new." 'not updated - an earlier update was cut off' 30 'Yellow'
       return
     }
 
@@ -890,6 +1087,7 @@ function Update-FromOrigin {
   } finally {
     # Every return above passes here, so every launch leaves a receipt (F1).
     if (-not $rc.outcome) { $rc.outcome = 'error'; $rc.why = 'a return named no outcome' }
+    if ($repaired) { $rc.why = if ($rc.why) { "$($rc.why); $repaired" } else { $repaired } }
     if ($git) { try { $h = "$(& $git -C $repo rev-parse HEAD 2>$null)".Trim(); if ($h) { $rc.head_after = $h } } catch { } }
     Save-PullReceipt $ReceiptDir $rc
     if ($readable) { Show-UnreportedParks $git $repo }   # after this launch's own park has its record

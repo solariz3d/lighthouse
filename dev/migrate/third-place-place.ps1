@@ -1,4 +1,4 @@
-# third-place-place.ps1 — RUN ON THE DESTINATION (machine D).
+﻿# third-place-place.ps1 — RUN ON THE DESTINATION (machine D).
 #
 # One-off migration aid, written by the librarian seat 2026-09-09 at the keeper's ask.
 # Companion: third-place-pack.ps1, run on the source.
@@ -11,7 +11,8 @@
 #   2. retires THIS machine's Third Place transcript and capture to STAMPED paths
 #      (attic + backups). NEVER to data/captures/archive/ — that name is fixed and a retire
 #      there overwrites the previous archive (main.rs:835-836, the 12:25 finding).
-#   3. places the incoming four items at the identical paths
+#   3. places the incoming four items at the identical paths. A file of this machine that is still there with other
+#      text (its own notes) is copied to the backup folder first, and the copy is checked, before it is replaced
 #   4. verifies every placed file against the manifest's sha256
 #
 # Nothing is deleted at any point: the local seat is moved aside, not removed, and the source
@@ -111,6 +112,19 @@ foreach ($f in $man.files) {
         $src = Join-Path $From $f.rel; $dst = "$DataDir\captures\$($f.rel)"
     }
     Write-Host ("    {0,-12} -> {1}  ({2} bytes)" -f $f.item, $dst, $f.bytes)
+    # The transcript and captures were moved aside in step 2, so in a dry run they are still here and are not named twice.
+    if ($f.item -eq 'notes' -and (Test-Path -LiteralPath $dst)) {
+        $mine = (Get-FileHash -LiteralPath $dst -Algorithm SHA256).Hash
+        if ($mine -ne $f.sha256) {
+            $to = Join-Path (Join-Path $backupDir 'third_place') $f.rel
+            Write-Host "                 this machine's own is different, copied first -> $to"
+            if ($Apply) {
+                New-Item -ItemType Directory -Force -Path (Split-Path $to) | Out-Null
+                Copy-Item -LiteralPath $dst -Destination $to
+                if ((Get-FileHash -LiteralPath $to -Algorithm SHA256).Hash -ne $mine) { throw "the backup copy does not match, so $dst was not replaced" }
+            }
+        }
+    }
     if ($Apply) {
         New-Item -ItemType Directory -Force -Path (Split-Path $dst) | Out-Null
         Copy-Item -LiteralPath $src -Destination $dst -Force
