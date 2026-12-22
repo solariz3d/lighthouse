@@ -1,0 +1,75 @@
+{
+ "lap": "D761",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "d6c873a61314d33249148435907a68422c084d42"
+ },
+ "nodes": [
+  {
+   "id": "openA",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d761_openA_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d761-openA-A_2026-12-22.md",
+   "allow": [
+    "exo_memory/loop/"
+   ],
+   "tests": []
+  },
+  {
+   "id": "openB",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d761_openB_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d761-openB-B_2026-12-22.md",
+   "allow": [
+    "exo_memory/loop/"
+   ],
+   "tests": []
+  },
+  {
+   "id": "openC",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d761_openC_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d761-openC-C_2026-12-22.md",
+   "allow": [
+    "exo_memory/loop/"
+   ],
+   "tests": []
+  },
+  {
+   "id": "openO",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d761_openO_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d761-openO-O_2026-12-22.md",
+   "allow": [
+    "exo_memory/loop/"
+   ],
+   "tests": []
+  },
+  {
+   "id": "audit2",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d761_audit2_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d761-audit2-E_2026-12-22.md",
+   "allow": [
+    "exo_memory/loop/"
+   ],
+   "tests": []
+  },
+  {
+   "id": "lists",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d761_lists_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d761-lists-P_2026-12-22.md",
+   "allow": [
+    "exo_memory/loop/"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "verdict"
+ ]
+}
