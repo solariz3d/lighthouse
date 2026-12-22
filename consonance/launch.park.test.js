@@ -44,7 +44,7 @@ $ast = [System.Management.Automation.Language.Parser]::ParseFile($launch, [ref]$
 $want = @('Update-FromOrigin', 'Get-ParkMachine', 'Save-ParkRecord', 'Get-GitLines', 'Save-PullReceipt', 'Get-NewTmpPackBytes', 'Wait-FetchChild', 'Get-FetchStderrLines', 'Show-UnreportedParks')
 $defs = $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $want -contains $n.Name }, $true)
 foreach ($d in $defs) { . ([scriptblock]::Create($d.Extent.Text)) }
-function Notify($message, $title, $seconds, $colour) { Add-Content -LiteralPath $notifyLog -Value ("NOTIFY [" + $title + "] " + $message) -Encoding UTF8 }
+function Notify($message, $title, $seconds, $colour) { if ($env:TEST_CUT_AT_DIALOG) { [Environment]::Exit(9) }; Add-Content -LiteralPath $notifyLog -Value ("NOTIFY [" + $title + "] " + $message) -Encoding UTF8 }
 function Resolve-ConsonanceHolder { @{ State = $(if ($env:TEST_HOLDER) { $env:TEST_HOLDER } else { 'none' }); Pids = @() } }
 if ($env:TEST_HOLD_FILE) { $held = [System.IO.File]::Open($env:TEST_HOLD_FILE, 'Open', 'Read', 'Read') }
 # W5: the receipt goes to the test's temp dir, never %LOCALAPPDATA% (the live receipt the shelf reads). Passed only when
@@ -428,6 +428,16 @@ quick('an UNREPORTED PARK is recorded, so the next launch does not say it again'
   assert.strictEqual(said(r).length, 1, r.notify);
   const [rec] = w.records();
   assert.deepStrictEqual([rec.stash, rec.message, rec.at, rec.behind, rec.paths], [sha, PARK, '2026-01-02T03:04:05Z', 1, ['mine.txt']]);
+});
+
+quick('a launch cut off before its own dialog about a park leaves the next launch to say it', async () => {
+  const w = await world();
+  fs.writeFileSync(path.join(w.l, 'shared.txt'), 'my edit to the shared file\n');
+  await w.upstream('shared.txt', 'upstream edit to the shared file\n');
+  const cut = await w.launch({ TEST_CUT_AT_DIALOG: '1' });
+  assert.deepStrictEqual([cut.code, cut.notify, (await w.stashes()).length], [9, '', 1], 'cut after the stash, with nothing said: ' + cut.out);
+  const next = await w.launch();
+  assert.match(next.notify, /parked local changes, not reported before/, next.out);
 });
 
 quick('TWO UNREPORTED PARKS are said in one dialog', async () => {

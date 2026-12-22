@@ -842,10 +842,10 @@ function Update-FromOrigin {
         $reason = (@($why) | ForEach-Object { "$_".Trim() } | Where-Object { $_ } | Select-Object -First 1)
         & $git -C $repo stash apply --index --quiet $sha 2>$null | Out-Null
         if ($LASTEXITCODE -eq 0) { & $dropPark; $record.outcome = 'restored-not-pulled' } else { $record.outcome = 'parked-not-pulled' }
-        Save-ParkRecord $git $repo $record
         $rc.outcome = 'ff-refused'; $rc.why = "$reason"; if ($record.outcome -eq 'parked-not-pulled') { $rc.why += " (local changes parked in stash $sha)" }
         $kept = if ($record.outcome -eq 'parked-not-pulled') { "`n`nYour local changes are PARKED in stash $sha ($message): git stash apply --index $sha" } else { '' }
         Notify "origin/main has $behind new commit(s), but git refused to fast-forward to it, so nothing was merged or overwritten.`n`ngit said: $reason$kept`n`nOpening what is on this disk." 'not updated' 12 'Yellow'
+        Save-ParkRecord $git $repo $record
         return
       }
 
@@ -868,10 +868,10 @@ function Update-FromOrigin {
       } else {
         $record.outcome = 'parked'
       }
-      Save-ParkRecord $git $repo $record
       $rc.outcome = 'parked'; $rc.why = "local changes parked in stash $sha ($($record.outcome))"
       $overlapText = if ($record.overlap.Count) { "These parked files were also changed by what arrived: " + ($record.overlap -join ', ') } else { "Putting them back failed, so the tree is exactly the pulled commit." }
       Notify "Fast-forwarded $behind commit(s) from origin/main. Your local changes were PARKED, not merged, and are still parked:`n  stash $sha`n  $message`n`n$overlapText`n`nParked files: $($paths -join ', ')`nTo bring them back after checking: git stash apply --index $sha" 'updated - local changes parked' 20 'Yellow'
+      Save-ParkRecord $git $repo $record   # after the dialog: a launch cut off before it leaves the park for the next one to say
       return
     }
 
