@@ -7,6 +7,7 @@ WHO HAS WHAT: A delivery, seats, mcp. B graph, graph_register, pane_exit, premis
 
 ## The job
 You get this once all six fix pieces are in. It is the last work before Harmonia.
+0. The graph was registered afresh at 14:3x without E's piece, because it was already green. Its branch `e-d761-fix` (3d199773b) belongs in the merge all the same.
 1. **Merge** the six fix branches (`a-d761-fix` … `p-d761-fix`) into a new branch `o-d761-names`, one at a time, `--no-ff`, and stop on a conflict you cannot settle by reading both sides. Rebuild `portable-paths.baseline.json` with its tool once, at the end.
    Right after the merges, two seams:
    - **F3, the graph.rs half:** apply `C:/consonance-scratch/e-d761-fix/exo_memory/handback/p-d761-fixE-E_2026-12-22_evidence/graph_rs_for_the_merge.patch` (E wrote it, I read it). It needs both B and E in. If B has changed `finish`, place it by hand: no row is written, the claim is given up, and any real red beside it still counts. Run its test.

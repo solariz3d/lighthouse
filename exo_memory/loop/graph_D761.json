@@ -5,66 +5,6 @@
  },
  "nodes": [
   {
-   "id": "openA",
-   "pane": "A",
-   "packet": "exo_memory/loop/packet_d761_openA_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d761-openA-A_2026-12-22.md",
-   "allow": [
-    "exo_memory/loop/"
-   ],
-   "tests": []
-  },
-  {
-   "id": "openB",
-   "pane": "B",
-   "packet": "exo_memory/loop/packet_d761_openB_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d761-openB-B_2026-12-22.md",
-   "allow": [
-    "exo_memory/loop/"
-   ],
-   "tests": []
-  },
-  {
-   "id": "openC",
-   "pane": "C",
-   "packet": "exo_memory/loop/packet_d761_openC_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d761-openC-C_2026-12-22.md",
-   "allow": [
-    "exo_memory/loop/"
-   ],
-   "tests": []
-  },
-  {
-   "id": "openO",
-   "pane": "O",
-   "packet": "exo_memory/loop/packet_d761_openO_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d761-openO-O_2026-12-22.md",
-   "allow": [
-    "exo_memory/loop/"
-   ],
-   "tests": []
-  },
-  {
-   "id": "audit2",
-   "pane": "E",
-   "packet": "exo_memory/loop/packet_d761_audit2_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d761-audit2-E_2026-12-22.md",
-   "allow": [
-    "exo_memory/loop/"
-   ],
-   "tests": []
-  },
-  {
-   "id": "lists",
-   "pane": "P",
-   "packet": "exo_memory/loop/packet_d761_lists_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d761-lists-P_2026-12-22.md",
-   "allow": [
-    "exo_memory/loop/"
-   ],
-   "tests": []
-  },
-  {
    "id": "fixA",
    "pane": "A",
    "packet": "exo_memory/loop/packet_d761_fixA_2026-12-22.md",
@@ -116,27 +56,6 @@
    "tests": []
   },
   {
-   "id": "fixE",
-   "pane": "E",
-   "packet": "exo_memory/loop/packet_d761_fixE_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d761-fixE-E_2026-12-22.md",
-   "allow": [
-    "consonance/src-tauri/src/intake.rs",
-    "consonance/src-tauri/src/graph_gates.rs",
-    "consonance/src-tauri/src/lap_holders.rs",
-    "consonance/src-tauri/src/cut_at_handback.rs",
-    "consonance/tools/lap-row.js",
-    "dev/mutation/",
-    "consonance/tools/portable-paths.baseline.json",
-    "consonance/tools/*.test.js",
-    "consonance/tools/*.mutants.js",
-    "consonance/src-tauri/src/MAP.md"
-   ],
-   "tests": [
-    "consonance/tools/lap-row.test.js"
-   ]
-  },
-  {
    "id": "fixO",
    "pane": "O",
    "packet": "exo_memory/loop/packet_d761_fixO_2026-12-22.md",
@@ -144,11 +63,11 @@
    "allow": [
     "consonance/launch.ps1",
     "consonance/*.test.js",
-    "consonance/ui/",
-    "dev/migrate/",
-    "dev/dream/",
-    "dev/headwatch/",
-    "dev/vantage/",
+    "consonance/ui/**",
+    "dev/migrate/**",
+    "dev/dream/**",
+    "dev/headwatch/**",
+    "dev/vantage/**",
     "dev/shell/install.ps1",
     "dev/shell/*.test.js",
     "consonance/tools/js-suite.js",
@@ -170,7 +89,7 @@
    "packet": "exo_memory/loop/packet_d761_fixP_2026-12-22.md",
    "handback": "exo_memory/handback/p-d761-fixP-P_2026-12-22.md",
    "allow": [
-    "consonance/hooks/",
+    "consonance/hooks/**",
     "consonance/state-manifest.json",
     "consonance/tools/state-manifest.js",
     "consonance/tools/state-sync.js",
@@ -196,24 +115,14 @@
    "packet": "exo_memory/loop/packet_d761_names_2026-12-22.md",
    "handback": "exo_memory/handback/p-d761-names-O_2026-12-22.md",
    "allow": [
-    "consonance/",
-    "dev/",
-    "exo_memory/"
+    "consonance/**",
+    "dev/**",
+    "exo_memory/**"
    ],
    "tests": []
   }
  ],
  "edges": [
-  {
-   "from": "lists",
-   "to": "fixP",
-   "gates": [
-    "lap",
-    "digest",
-    "private",
-    "verdict"
-   ]
-  },
   {
    "from": "fixA",
    "to": "names",
@@ -248,19 +157,6 @@
     "verdict",
     "map",
     "scope"
-   ]
-  },
-  {
-   "from": "fixE",
-   "to": "names",
-   "gates": [
-    "lap",
-    "digest",
-    "private",
-    "verdict",
-    "map",
-    "scope",
-    "tests"
    ]
   },
   {

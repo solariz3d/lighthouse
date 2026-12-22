@@ -13,6 +13,7 @@ The app rings you once, when every piece is in. Graph: `exo_memory/loop/graph_D7
 All of these paths are under `exo_memory/` unless they begin with a drive.
 
 ## The landing
+The graph was registered afresh at 14:3x, by my fault: its folder entries matched nothing. So your ring lists only fixA, fixB, fixC, fixO, fixP and names. Round 1's six reads and fixE (`e-d761-fix`, 3d199773b) were green under the first registration, and belong to this landing. An older red for fixO is from the first registration: judge it by its last hand-on.
 1. **Code comes from one branch only: `o-d761-names`.** If "names" is red or never came, merge the green fix branches yourself (`a-d761-fix` … `p-d761-fix`) and leave the renaming out.
 2. **Records of round 1, by path only:** the hand-back, evidence and map line from `a-d761`, `b-d761`, `c-d761`, `o-d761`, `e-d761` and `p-d761`. **Never merge those branches:** four of them carry tests that are red on purpose (4f5665d1f, 059b54b42, 6e39988c0, 31a4c98da).
 3. **Read O's own fix (`o-d761-fix`)** as its second reader: the launcher's repair of a half-done pull, and the set-up scripts. O reads the other five.
