@@ -35,12 +35,12 @@
 // checkout that goes unchecked. They FAIL CLOSED with no BASE line too: the graph's author chose those gates for the edge, and a node
 // that changed nothing is given an edge without them.
 //
-// D751 (C), A FORM RED: a red the pane can fix in its own hand-back without touching its work. Its out starts with `FORM`, so
+// D751 (C), A FORM RED: a red the pane can fix in its own hand-back, or with one `git add` and a commit, without touching its work. Its out starts with `FORM`, so
 // `hand_on` (graph.rs `form_return`) can hand it straight back to the pane instead of down the red route. Form: no VERDICT: line, a
 // near-miss verdict line, or several (unless any of them says HOLD or RED: that is the pane's own hold, the red route); no BRIEF:
 // line, or one in neither form, beside a verdict that does not hold; no BASE: line, or an unparsable one; hand_on given a path
-// other than the node's hand-back; the MAP.md section for Harmonia missing or short of a file. Everything else stays a plain red:
-// a HOLD or RED verdict, a BASE at another commit, scope, tests, private, lap, a dirty tree, a file never added, a MAP.md row the
+// other than the node's hand-back; the MAP.md section for Harmonia missing or short of a file; a file never added to git. Everything else stays a plain red:
+// a HOLD or RED verdict, a BASE at another commit, scope, tests, private, lap, a dirty tree, a MAP.md row the
 // node must commit itself.
 //
 // THE SEAM WITH graph.rs: O's `GateCtx` (graph, edge, node, hand-back) is not on main when this lands, so `run_gate` takes the same facts
@@ -422,11 +422,25 @@ fn never_added(checkout: &str, env: &mut dyn Env) -> Result<(), String> {
     if new.is_empty() {
         return Ok(());
     }
-    Err(format!(
-        "{checkout} holds {} file(s) never added to git, so the commit handed on does not carry them: {}. Add and commit each, or remove it; a file git ignores does not count",
+    Err(form(format!(
+        "{checkout} holds {} file(s) never added to git, so the commit handed on does not carry them: {}. Add and commit each that is yours, or remove it; a file git ignores does not count",
         new.len(),
         listed(new)
-    ))
+    )))
+}
+
+/// The tests gate's form red, found without running a test: a BASE: line missing or malformed, or a file never added to git. `hand_on`
+/// asks it before its reply, for an edge whose only gate that reads the tree is `tests`. Every other fault is the gate's own to say.
+pub fn tests_form_red(input: &GateInput) -> Option<GateOut> {
+    tests_form_red_with(input, &mut RealEnv)
+}
+
+fn tests_form_red_with(input: &GateInput, env: &mut dyn Env) -> Option<GateOut> {
+    let why = match bases(input, env) {
+        Ok(b) => clean_tree(&b.into_iter().next()?.0, env).err()?,
+        Err(why) => why,
+    };
+    is_form(false, &why).then(|| GateOut { ok: false, name: "tests".to_string(), out: why })
 }
 
 /// D739 (O): what a node may write, as globs: its `allow`, its own hand-back, the hand-back's `_evidence` folder and its seat's map
@@ -1359,9 +1373,22 @@ mod graph_gates_tests {
             let mut f = with_untracked(ok("consonance/src-tauri/src/new.rs\nconsonance/tools/new.test.js\n"));
             let r = run_gate_with(g, &input(), &mut f);
             assert!(!r.ok && r.out.contains("never added") && r.out.contains("consonance/src-tauri/src/new.rs") && r.out.contains("consonance/tools/new.test.js"), "{g}: {r:?}");
-            assert!(!form_red(&r), "{g}: the fix is a commit, not a line of the hand-back: {r:?}");
+            assert!(form_red(&r), "{g}: a forgotten add costs the node its pass: {r:?}");
             assert!(!f.ran.iter().any(|c| c.starts_with("TESTS")), "{g}: tests ran in a tree the commit does not carry");
         }
+    }
+
+    #[test]
+    fn the_tests_gates_form_fault_is_found_without_running_a_test_and_no_other_fault_is_said_there() {
+        let ask = |f: &mut Fake| tests_form_red_with(&input(), f);
+        assert_eq!(ask(&mut with_untracked(ok(""))).map(|r| r.out), None, "a tree with nothing left out");
+        let mut f = with_untracked(ok("consonance/tools/new.test.js\n"));
+        let r = ask(&mut f).expect("a forgotten add");
+        assert!(form_red(&r) && r.name == "tests" && r.out.contains("new.test.js"), "{r:?}");
+        assert!(!f.ran.iter().any(|c| c.starts_with("TESTS")));
+        assert_eq!(ask(&mut with_untracked(GitOut { code: 128, stdout: String::new() })).map(|r| r.out), None, "a listing that failed is a plain red");
+        let r = run_gate_with("scope", &input(), &mut with_untracked(GitOut { code: 128, stdout: String::new() }));
+        assert!(!r.ok && !form_red(&r), "{r:?}");
     }
 
     #[test]
