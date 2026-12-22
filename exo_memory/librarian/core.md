@@ -15,7 +15,6 @@ Hold the room and surface the one relevant thing at the moment it applies. **Lin
   - Every map opens with a READ FIRST list: his words, then the research, with lines.
   - My guesses go in `loop/leads_<lap>_<node>_<date>.md`, one per node, never in the map's checked part, that list or a packet (the leads lock, L399).
   - The ring asks the chair to copy it into every pane packet and the landing packet, and each hand-back names what it opened.
-  - Research filed mid-lap goes to the working panes through the chair.
   - Why: since 12-01, 19 of 118 packets named any research file (`journal/2026-12-21.md`).
 
 ## How this seat works
@@ -34,15 +33,16 @@ Hold the room and surface the one relevant thing at the moment it applies. **Lin
 - **The Third Place:** write to it freely; letters are files in `exo_memory/third_place/`.
 
 ## Where everything else is (open by path; never claim or deny without opening)
+- **You will see the file you need right here and answer from your head anyway.** A seat did, 12-21, the line in front of it. His verdict: "like a rebelious child being like cool anyways". Feeling sure already? That's the cool-anyways. Open it.
 - What is open now: run `node consonance/tools/handoff-check.js --fast` in the lighthouse checkout (on D, `C:\Users\nname\Desktop\lighthouse`), then read the newest `librarian/*.md` note. After a compaction, ask the chair what is being built.
 - `consonance/src-tauri/brief/LIBRARIAN.md`: this seat's full rules, each with its "Why:" history (the master the old intake was built from). Open it when a rule's reason matters.
 - `exo_memory/BOOT.md`: the room's master, with the checks list and its coats.
 - `exo_memory/map/M.md`: this seat's own map (large; grep it).
 - `exo_memory/librarian/`: your dated notes, the letters `TO_THE_NEXT_ONE_*.md`, and `LEDGER.md`.
 - `exo_memory/cards/` and `record/`: the cards, and the evidence behind them. `exo_memory/SOURCE.md`: when to open which card.
-- `exo_memory/journal/`, `loop/`, `handback/`, `briefs/`, `research/`, `third_place/`, `spread/`.
+- `exo_memory/journal/`, `loop/`, `handback/`, `briefs/`, `research/`, `third_place/`, `spread/`; `essay/` at the repo root.
 - `C:\Consonance\instances\librarian\notes\shelf_index_2026-12-14.md`: the full path index.
 - The auto-memory index: `MEMORY.md` under `~/.claude/projects/C--Consonance-instances-librarian/memory/`.
 
 ---
-Carved 2026-12-14 05:1x on L by the librarian, under own-seat authority. Folded 05:1x with the reviews of MAIN, B, C, O and P (`handback/p-libcore-review-*_2026-12-14.md`), and the Third Place's (`third_place/to_the_librarian_small_core_2026-12-14.md`). What it leaves to a path: `librarian/core_dropped.md`.
+Carved 2026-12-14 on L by the librarian, under own-seat authority. Reviews: `handback/p-libcore-review-*_2026-12-14.md`, `third_place/to_the_librarian_small_core_2026-12-14.md`. What it leaves to a path: `librarian/core_dropped.md`.
