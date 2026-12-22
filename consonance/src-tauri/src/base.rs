@@ -3363,3 +3363,68 @@ mod whole_state_tests {
         assert!(bare.is_empty(), "{} bare locks:\n{}", bare.len(), bare.join("\n"));
     }
 }
+
+/// Faults still open: each row fails on today's code and starts its fix.
+#[cfg(test)]
+mod open_fault_tests {
+    use super::*;
+
+    const PANE: &str = "44444444-4444-4444-8444-444444444444";
+
+    /// The seat of a lettered pane whose kept folder is `folder`, beside the instances folder of a scratch data folder.
+    fn seat_of_a_pane_in(folder: &str) -> &'static str {
+        let _serial = DirsGuard::take();
+        let root = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_open_{folder}_{}", std::process::id())));
+        let data = root.join("data");
+        fs::create_dir_all(&data).unwrap();
+        *DIRS.lock().unwrap() = Some(Dirs {
+            room: root.join("BOOT.md").display().to_string(),
+            instances: root.join("instances").display().to_string(),
+            data: data.display().to_string(),
+        });
+        let letter = pane_letter(PANE).unwrap();
+        keep_newborn(PANE, &root.join(folder).join("one").display().to_string(), "a pane");
+        assert_eq!(read_kept().len(), 1, "control: the pane is on the kept list");
+        seat_role_for_letter(&letter)
+    }
+
+    #[test]
+    fn a_private_rooms_connection_is_not_a_builders() {
+        assert_eq!(seat_of_a_pane_in("instances"), "committee", "control: a builder's is");
+        assert_eq!(rooms_root_name(), "rooms", "control: where private rooms are made");
+        assert_eq!(seat_of_a_pane_in("rooms"), "human");
+    }
+    fn rooms_root_name() -> String {
+        rooms_root().file_name().unwrap().to_string_lossy().into_owned()
+    }
+
+    /// A settled screen: each prompt with its reply, then an empty input box.
+    fn screen(turns: &[(&str, &str)]) -> Arc<Mutex<EmuState>> {
+        let mut parser = vt100::Parser::new(30, 100, 0);
+        for (prompt, reply) in turns {
+            parser.process(format!("❯ {prompt}\r\n\r\n● {reply}\r\n\r\n").as_bytes());
+        }
+        let line = "─".repeat(40);
+        parser.process(format!("{line}\r\n❯ \r\n{line}\r\n").as_bytes());
+        Arc::new(Mutex::new(EmuState { parser, last_byte: Instant::now() - Duration::from_secs(2) }))
+    }
+
+    /// The transcript after the watcher saw the first turn settle, and then the second.
+    fn transcript_of(tag: &str, first: (&str, &str), second: (&str, &str)) -> String {
+        let root = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_turns_{tag}_{}", std::process::id())));
+        fs::create_dir_all(&*root).unwrap();
+        let (path, mut last) = (root.join("pane.txt"), None);
+        harvest_once(&screen(&[first]), &path, &mut last);
+        harvest_once(&screen(&[first, second]), &path, &mut last);
+        fs::read_to_string(&path).unwrap()
+    }
+
+    #[test]
+    fn the_same_prompt_sent_twice_keeps_both_replies() {
+        let (a, b) = ("The first reply names the red door.", "Second: the blue window is open, and it is the longer of the two.");
+        let other = transcript_of("other", ("go on", a), ("and then", b));
+        assert!(other.contains(a) && other.contains(b), "control: two different prompts keep both\n{other}");
+        let same = transcript_of("same", ("go on", a), ("go on", b));
+        assert!(same.contains(b) && same.contains(a), "a reply is gone from the transcript:\n{same}");
+    }
+}
