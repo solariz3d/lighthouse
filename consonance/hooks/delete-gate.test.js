@@ -222,3 +222,35 @@ test('L363: a hold walk past its limit is UNFINISHED, allowed and recorded as su
   assert.match(d.checked[0].holdUnfinished, /too large to check for holds/);
   assert.equal(G.decide(`rm -rf "${t.lap}"`, t.root).decision, 'allow', 'with the real limits the same tree finishes, unheld');
 });
+
+// Three faults of the flat reading, each shown here before its fix.
+test('a PowerShell list written with a space after the comma names its own items, not the folder the command runs in', () => {
+  const t = tree(), data = tmp('dgd-');
+  for (const d of ['a', 'b']) fs.mkdirSync(path.join(t.root, d));
+  const kinds = (c) => G.deleteTargets(c, t.root).map((x) => x.target);
+  assert.deepEqual(kinds('Remove-Item -Recurse -Path a, b'), ['a', 'b']);
+  assert.deepEqual(kinds('Remove-Item -Recurse -LiteralPath a,'), ['a']);
+  assert.equal(runHook(cmd('Remove-Item -Recurse -Path a, b', t.root, 'PowerShell'), data).out, '', 'two clean folders beside a junction-holding tree are deleted without a refusal');
+  assert.equal(runHook(cmd('Remove-Item -Recurse -Path a, worktree', t.root, 'PowerShell'), data).deny, true, 'a list that does name the tree is still refused');
+});
+test('Remove-Item -r is a recursive delete: PowerShell reads -r and -re as -Recurse', () => {
+  const t = tree(), data = tmp('dgd-');
+  for (const c of ['Remove-Item -r worktree', 'Remove-Item worktree -r -Force', 'ri -re worktree', 'rd -R worktree', 'rmdir worktree -r']) {
+    const r = runHook(cmd(c, t.root, 'PowerShell'), data);
+    assert.equal(r.deny, true, c); assert.ok(r.reason.includes(t.link), `${c} names the junction`);
+  }
+  const kinds = (c) => G.deleteTargets(c).map((x) => `${x.how}:${x.target}`);
+  assert.deepEqual(kinds('Remove-Item -rf x'), [], '-rf is no parameter of Remove-Item');
+  assert.deepEqual(kinds('Remove-Item -Force x'), [], 'and a delete without it is still not recursive');
+});
+test('a target whose wildcard is no valid pattern does not let the whole command through', () => {
+  const t = tree(), data = tmp('dgd-');
+  for (const c of ['rm -rf worktree "x["*', 'rm -rf logs/[z-a]* worktree', 'rm -rf "x["* && rm -rf worktree']) {
+    const r = runHook(cmd(c, t.root), data);
+    assert.equal(r.deny, true, c); assert.ok(r.reason.includes(t.link), `${c} names the junction`);
+  }
+  fs.mkdirSync(path.join(t.root, 'x[1')); fs.mkdirSync(path.join(t.root, 'x[2')); fs.symlinkSync(t.precious, path.join(t.root, 'x[2', 'ln'), 'junction');
+  assert.deepEqual(G.expandTarget('x[*', t.root).map((p) => path.basename(p)).sort(), ['x[1', 'x[2'], 'a bracket that opens no class is read as itself');
+  assert.equal(runHook(cmd('rm -rf "x["*', t.root), data).deny, true, 'and what it matches is checked');
+  assert.ok(!fs.readFileSync(path.join(data, G.LEDGER), 'utf8').includes('"decision":"error"'), 'no decision was lost to an error');
+});
