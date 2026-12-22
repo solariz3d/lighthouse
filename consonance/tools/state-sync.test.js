@@ -1586,9 +1586,9 @@ test('D114 an UNVERIFIED union is never merged, whatever PHASE 2 says (it surviv
 });
 
 // ── L091: every launch leaves a trip row (C's D112 §5 item 2; the keeper's "solid", 2026-09-23 02:5x) ───────────────
-// sync-completion.json stays ONE JSON object whose top level is the latest record, exactly as the launcher
-// (sync_launch.rs read_completion) and trip-check's installRow read it. Each write also APPENDS a compact row to its
-// `trips` list, so a week of launches can be read back.
+// sync-completion.json stays ONE JSON object whose top level is the latest record, exactly as trip-check's installRow
+// reads it (the launcher read it too, until moving seats between computers was removed). Each write also APPENDS a
+// compact row to its `trips` list, so a week of launches can be read back.
 const completionDir = () => require('./scratch.js').mkdtemp('l091-completion-');
 const readCompletion = (d) => JSON.parse(fs.readFileSync(path.join(d, M.COMPLETION_NAME), 'utf8'));
 

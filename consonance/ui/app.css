@@ -625,18 +625,18 @@ dl.glossary dd { margin: 0 0 0 16px; color: var(--text); font-size: 13.5px; }
 #cost { font-family: "Consolas", monospace; font-size: 11px; color: var(--muted); white-space: nowrap; }
 #cost .usd { color: var(--aqua); }
 
-/* L059 · the setup window for the transfer (stick.js). Beneath the intro (9999), above everything else. */
-#stick-setup, #leave { position: fixed; inset: 0; z-index: 9000; background: #0B0E14; color: #d8dde6; overflow: auto; padding: 28px 36px; font-size: 13px; }
+/* The close window's frame (leave.js); its z-index is raised just below. */
+#leave { position: fixed; inset: 0; z-index: 9000; background: #0B0E14; color: #d8dde6; overflow: auto; padding: 28px 36px; font-size: 13px; }
 /* P-LEAVE · the close window (leave.js): the same family, above the intro (9999) — a close can come at any moment. */
 #leave { z-index: 10000; }
-#stick-setup[hidden], #leave[hidden] { display: none; }
+#leave[hidden] { display: none; }
 /* L233 · Restart's question (next-move.js): the same family, below a Leave, which takes over once the restart starts. */
 #restart-ask { position: fixed; inset: 0; z-index: 9995; background: #0B0E14; color: #d8dde6; overflow: auto; padding: 28px 36px; font-size: 13px; }
 #restart-ask[hidden] { display: none; }
 #restart-ask h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
-#stick-setup h2, #leave h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
-#stick-setup h3, #leave h3 { margin: 18px 0 6px; font-size: 14px; }
-#stick-setup code, #leave code { font-size: 12px; }
+#leave h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+#leave h3 { margin: 18px 0 6px; font-size: 14px; }
+#leave code { font-size: 12px; }
 /* L212 · close for the night (close-small.js): the same family, above the intro, below a Leave. */
 #close-small { position: fixed; inset: 0; z-index: 9990; background: #0B0E14; color: #d8dde6; overflow: auto; padding: 28px 36px; font-size: 13px; }
 #close-small[hidden] { display: none; }
