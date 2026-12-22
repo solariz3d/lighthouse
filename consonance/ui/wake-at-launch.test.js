@@ -15,7 +15,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const term = fs.readFileSync(path.join(__dirname, 'term.js'), 'utf8');
-const rs = fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'src', 'main.rs'), 'utf8');
+const rs = require('../tools/app-src.js').readAppSrc();
 
 let pass = 0, fail = 0;
 const queue = [];

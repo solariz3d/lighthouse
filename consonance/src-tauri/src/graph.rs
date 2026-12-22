@@ -2517,7 +2517,7 @@ mod tests {
     }
 
     fn src(f: &str) -> String {
-        std::fs::read_to_string(f).unwrap_or_else(|e| panic!("{f}: {e}")).replace("\r\n", "\n")
+        crate::read_src(f).unwrap_or_else(|e| panic!("{f}: {e}")).replace("\r\n", "\n")
     }
     fn body(s: &str, header: &str) -> String {
         let f = s.split(header).nth(1).unwrap_or_else(|| panic!("{header} moved")).to_string();

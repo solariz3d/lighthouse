@@ -33,8 +33,11 @@
 //     runs, never fewer.
 //
 // RUST (consonance/src-tauri). A changed src/<m>.rs gives the libtest filter `<m>::` for `--bin consonance`; a src
-// file other than main.rs that names a changed file's basename (an include_str!, a path) adds its own filter. A changed
+// file other than the app's own that names a changed file's basename (an include_str!, a path) adds its own filter. A changed
 // src/bin/<b>.rs, or one that names a changed file (its #[path]), gives `--bin <b>`; tests/<t>.rs gives `--test <t>`.
+// THE APP'S OWN FILES are main.rs and the files split out of it (APP_FILES in app-src.js; main.rs includes them, so their
+// modules sit at the crate root). "main.rs" below means each of them. A JS test that reads them through app-src.js names
+// none of them, so a changed app file counts as one app-src.js requires: the readers of app-src.js are selected.
 // main.rs is narrowed by its top-level test modules (`#[cfg(test)] mod <name> {`, where most of the crate's tests live):
 //   - a test module that names a changed file in a string literal ("COMMITTEE.md", "brief/COMMITTEE.md") adds `<name>::`;
 //   - a changed main.rs adds `<name>::` for each test module whose line range holds a changed hunk (head-side lines).
@@ -70,6 +73,8 @@ const EVIDENCE_SUFFIX = '_evidence';
 const JS_EXT = /\.(c|m)?js$/;
 const CRATE = 'consonance/src-tauri';
 const CRATE_BIN = 'consonance';
+const APP_SRC = 'consonance/tools/app-src.js';
+const APP_RS = require('./app-src.js').APP_FILES.map((f) => CRATE + '/src/' + f);   // the app's own files, one treatment
 
 function fail(msg) { process.stderr.write('touched-tests: ' + msg + '\n'); process.exit(2); }
 
@@ -155,6 +160,7 @@ function requires(rel, exists) {
     const hit = [p, p + '.js', p + '.mjs', p + '.cjs', p + '/index.js'].find((c) => exists.has(c));
     if (hit) out.push(hit);
   }
+  if (rel === APP_SRC) out.push(...APP_RS);   // it reads each of them, by a path it builds
   return out;
 }
 
@@ -208,20 +214,20 @@ function testsNaming(affected, testFiles) {
   return out;
 }
 
-// The cargo target and filter a Rust-side file gives, or null when it is not narrowed (main.rs, Cargo.toml, build.rs).
+// The cargo target and filter a Rust-side file gives, or null when it is not narrowed (the app's own files, Cargo.toml, build.rs).
 function rustTarget(rel) {
   if (!rel.startsWith(CRATE + '/')) return null;
   const r = rel.slice(CRATE.length + 1);
   let m;
   if ((m = /^src\/bin\/([^/]+)\.rs$/.exec(r))) return { args: ['--bin', m[1]], filter: null };
   if ((m = /^tests\/([^/]+)\.rs$/.exec(r))) return { args: ['--test', m[1]], filter: null };
-  if (r === 'src/main.rs' || r === 'src/lib.rs') return null;
+  if (APP_RS.includes(rel) || r === 'src/lib.rs') return null;
   if ((m = /^src\/(?:.*\/)?([^/]+)\/mod\.rs$/.exec(r))) return { args: ['--bin', CRATE_BIN], filter: m[1] + '::' };
   if ((m = /^src\/(?:.*\/)?([^/]+)\.rs$/.exec(r))) return { args: ['--bin', CRATE_BIN], filter: m[1] + '::' };
   return null;
 }
 
-// main.rs's top-level test modules, [{ name, start, end }] with 1-based inclusive line ranges: `mod <name> {` in column 0
+// An app file's top-level test modules, [{ name, start, end }] with 1-based inclusive line ranges: `mod <name> {` in column 0
 // under a #[cfg(test)] attribute, closed by the first line that is `}` alone in column 0. A block that never closes ends
 // the reading: nothing after it is placed in a module.
 function testModules(src) {
@@ -306,50 +312,53 @@ function main() {
   }
 
   // Rust: the changed files' own targets, and the src/tests files that name a changed file.
-  const rsFiles = all.filter((f) => f.startsWith(CRATE + '/') && f.endsWith('.rs') && f !== CRATE + '/src/main.rs');
+  const rsFiles = all.filter((f) => f.startsWith(CRATE + '/') && f.endsWith('.rs') && !APP_RS.includes(f));
   const cargo = new Map();   // target args joined -> { args, filters:Set|null }
   const rustCovered = new Set();
   const notNarrowed = [];   // [{ path, why }]
-  const namedOutside = [];  // [{ path, lines }]: changed files main.rs names outside its test modules
+  const namedOutside = [];  // [{ path, lines }]: changed files the app's own files name outside their test modules
   const addTarget = (t) => {
     const key = t.args.join(' ');
     if (!cargo.has(key)) cargo.set(key, { args: t.args, filters: t.filter ? new Set() : null });
     const e = cargo.get(key);
     if (t.filter && e.filters) e.filters.add(t.filter);
   };
-  // main.rs as it is at the head, the side the hunks' line numbers are on; none in a tree without it.
-  const MAIN_RS = CRATE + '/src/main.rs';
-  const mainLines = git(['ls-tree', '--name-only', opts.head, '--', MAIN_RS]).trim() ? git(['show', `${opts.head}:${MAIN_RS}`]).split('\n') : null;
-  const mods = mainLines ? testModules(mainLines.join('\n')) : [];
-  const modAt = (n) => mods.find((m) => m.start <= n && n <= m.end);
-  // main.rs's lines that name main.rs in a string literal: a test reading main.rs as text (include_str!("main.rs"), then a find of
-  // a signature), which an edit in any module can change. With any, a main.rs change is not narrowed to its modules.
-  const selfReads = mainLines ? mainLines.map((l, i) => (rustLiteral(MAIN_RS).test(l) ? i + 1 : 0)).filter(Boolean) : [];
+  // The app's own files as they are at the head, the side the hunks' line numbers are on; one the tree does not have is left out.
+  const apps = APP_RS.filter((p) => git(['ls-tree', '--name-only', opts.head, '--', p]).trim()).map((p) => {
+    const lines = git(['show', `${opts.head}:${p}`]).split('\n'), mods = testModules(lines.join('\n'));
+    return { path: p, name: path.posix.basename(p), lines, mods, modAt: (n) => mods.find((m) => m.start <= n && n <= m.end) };
+  });
+  // Their lines that name one of them in a string literal: a test reading the app's source as text (include_str!("main.rs"), then a
+  // find of a signature), which an edit in any module can change. With any, a change to an app file is not narrowed to its modules.
+  // The include!("x.rs"); line that compiles a file in reads no text and is not one.
+  const appLits = APP_RS.map(rustLiteral);
+  const selfReads = apps.flatMap((a) => a.lines.map((l, i) => (!/^include!\(/.test(l) && appLits.some((re) => re.test(l)) ? `${a.name}:${i + 1}` : '')).filter(Boolean));
   const readsItself = [];   // [{ path, lines }]
   const WHOLE = '(its own tests are not narrowed here: the full cargo test covers them)';
   for (const c of changed) {
     if (isSkipped(c.path)) continue;
     const t = rustTarget(c.path);
+    const own = apps.find((a) => a.path === c.path);
     if (t && c.status !== 'D') { addTarget(t); rustCovered.add(c.path); }
-    else if (c.path === MAIN_RS && c.status !== 'D' && mainLines) {
+    else if (own && c.status !== 'D') {
       const outside = [];
       for (const [lo, hi] of hunks(opts.base, opts.head, c.path)) {
-        for (const m of mods) if (m.start <= hi && lo <= m.end) addTarget({ args: ['--bin', CRATE_BIN], filter: m.name + '::' });
-        const m = modAt(lo);
+        for (const m of own.mods) if (m.start <= hi && lo <= m.end) addTarget({ args: ['--bin', CRATE_BIN], filter: m.name + '::' });
+        const m = own.modAt(lo);
         if (!m || hi > m.end) outside.push(lo);
       }
       if (outside.length) notNarrowed.push({ path: c.path, why: `(${outside.length} changed hunk${outside.length === 1 ? '' : 's'} outside every test module, at ${outside.slice(0, 8).map((n) => ':' + n).join(' ')}${outside.length > 8 ? ' …' : ''}: the tests of that code are not narrowed here; the full cargo test covers them)` });
       else if (selfReads.length) readsItself.push({ path: c.path, lines: selfReads });
       else rustCovered.add(c.path);
     }
-    else if (c.path.startsWith(CRATE + '/') && /(^|\/)(src\/main\.rs|src\/lib\.rs|Cargo\.toml|build\.rs)$/.test(c.path)) notNarrowed.push({ path: c.path, why: WHOLE });
-    if (mainLines && c.path !== MAIN_RS) {
+    else if (APP_RS.includes(c.path) || (c.path.startsWith(CRATE + '/') && /(^|\/)(src\/lib\.rs|Cargo\.toml|build\.rs)$/.test(c.path))) notNarrowed.push({ path: c.path, why: WHOLE });
+    if (!APP_RS.includes(c.path)) {
       const lit = rustLiteral(c.path), outsideLines = [];
-      for (let i = 0; i < mainLines.length; i++) {
-        if (!lit.test(mainLines[i])) continue;
-        const m = modAt(i + 1);
+      for (const a of apps) for (let i = 0; i < a.lines.length; i++) {
+        if (!lit.test(a.lines[i])) continue;
+        const m = a.modAt(i + 1);
         if (m) { addTarget({ args: ['--bin', CRATE_BIN], filter: m.name + '::' }); rustCovered.add(c.path); }
-        else outsideLines.push(i + 1);
+        else outsideLines.push(`${a.name}:${i + 1}`);
       }
       if (outsideLines.length) namedOutside.push({ path: c.path, lines: outsideLines });
     }
@@ -368,8 +377,8 @@ function main() {
   for (const t of deletedTests) console.log(`deleted test  ${t}  (not run: it is gone at ${opts.head})`);
   for (const u of unread) console.log(`unread  ${u.path}`);
   for (const n of notNarrowed) console.log(`whole crate  ${n.path}  ${n.why}`);
-  for (const n of readsItself) console.log(`not narrowed  ${n.path}  (its tests read main.rs as text, at ${n.lines.slice(0, 8).map((l) => 'main.rs:' + l).join(' ')}${n.lines.length > 8 ? ' …' : ''}: an edit in one test module can change what another module's test reads, so the module filters are not the whole check; the full cargo test covers them)`);
-  for (const n of namedOutside) console.log(`not narrowed  ${n.path}  (main.rs names it outside every test module, at ${n.lines.slice(0, 8).map((l) => 'main.rs:' + l).join(' ')}${n.lines.length > 8 ? ' …' : ''}: the tests of that code are not selected here; the full cargo test covers them)`);
+  for (const n of readsItself) console.log(`not narrowed  ${n.path}  (the app's tests read its source as text, at ${n.lines.slice(0, 8).join(' ')}${n.lines.length > 8 ? ' …' : ''}: an edit in one test module can change what another module's test reads, so the module filters are not the whole check; the full cargo test covers them)`);
+  for (const n of namedOutside) console.log(`not narrowed  ${n.path}  (the app's source names it outside every test module, at ${n.lines.slice(0, 8).join(' ')}${n.lines.length > 8 ? ' …' : ''}: the tests of that code are not selected here; the full cargo test covers them)`);
   // Two commands at most: --bin consonance with its module filters, and every unfiltered target (a probe bin, an
   // integration test) in one invocation, since a filter applies to every target in a command.
   const manifest = path.join(ROOT, CRATE, 'Cargo.toml');

@@ -1223,7 +1223,7 @@ test('gate/delivery: a graph edge is a delivery to the panes, and a graph red ri
   cleanup();
 });
 test('gate/delivery: the graph row shapes are the ones main.rs writes', () => {
-  const rs = fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'src', 'main.rs'), 'utf8');
+  const rs = require('./app-src.js').readAppSrc();
   assert.ok(rs.includes('"graph-edge {lap} {from}→{to} -> {letter} [{receipt}]: \\"{preview}\\""'), 'the edge row moved in main.rs');
   assert.ok(rs.includes('"graph-red {lap} {from}→{to} -> Main [{receipt}]: \\"{preview}\\""'), 'the red row moved in main.rs');
 });

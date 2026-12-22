@@ -270,7 +270,7 @@ t('a tab with no button does not throw — the terminal stack has one, a future 
 // ---------------------------------------------------------------- the boundary the DOM cannot see
 t('the card carries a RESOLVED pane and the UI never re-resolves it', () => {
   const gate = fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'src', 'gate.rs'), 'utf8');
-  const main = fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'src', 'main.rs'), 'utf8');
+  const main = require('../tools/app-src.js').readAppSrc();
   assert.match(gate, /pub target_pane: String/, 'GateCard must carry the resolved target');
   assert.match(main, /target_pane: resolved/, 'the pull consumer must fill it from resolve_pane');
   assert.match(term, /gateCardHost\(c\.target_pane\)/, 'the UI must route on the resolved id');

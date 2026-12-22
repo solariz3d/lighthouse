@@ -893,7 +893,7 @@ mod tests {
     /// Each label is the head its writer writes, read from the writer's own source: a writer that changes its label turns this red.
     #[test]
     fn every_delivery_label_is_the_head_its_writer_writes() {
-        let main = include_str!("main.rs");
+        let main = crate::app_src();
         let graph = include_str!("graph.rs");
         let premise = include_str!("premise.rs");
         let exit = include_str!("pane_exit.rs");
@@ -926,7 +926,7 @@ mod tests {
     #[test]
     fn every_bracketed_message_head_is_sorted() {
         let left_out = ["[consonance]", "[dyad-spot]"]; // a settings line printed, never written to a seat; his dyad click
-        let main = include_str!("main.rs");
+        let main = crate::app_src();
         let mut seen = 0;
         for (i, _) in main.match_indices("let msg = format!(\"[") {
             let rest = &main[i + "let msg = format!(\"".len()..];

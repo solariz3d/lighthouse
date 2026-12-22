@@ -49,7 +49,7 @@ test('the chair is allowed only when its session id and its seat env are both th
 });
 
 test('MAIN_SID is the app\'s own fixed id for the chair', () => {
-  const src = fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'src', 'main.rs'), 'utf8');
+  const src = require('../tools/app-src.js').readAppSrc();
   assert.ok(src.includes(`const MAIN_SID: &str = "${G.MAIN_SID}";`), 'main.rs MAIN_SID moved or changed');
 });
 

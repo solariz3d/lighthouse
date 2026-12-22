@@ -49,11 +49,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const MAIN_RS = path.join(REPO, 'consonance/src-tauri/src/main.rs');
+const { readAppSrc } = require('./app-src.js');
 const MCP_RS = path.join(REPO, 'consonance/src-tauri/src/mcp.rs');
 const ALIAS_RS = path.join(REPO, 'consonance/src-tauri/src/seat_alias.rs');
 
 const read = (p) => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
+const appSrc = () => readAppSrc().replace(/\r\n/g, '\n');
 
 /** The body of a named Rust fn, brace-matched. Source-reading is the established technique here —
  *  `resolve_pane_delegates_and_never_matches_prefixes_itself` in main.rs does the same thing, and
@@ -86,7 +87,7 @@ test('the alias module exists and covers every target the board recorded failing
 test('LIB is NOT part of this defect and the fix must not disturb it', () => {
   // The packet expected LIB to be red. It is not: spawn_librarian registers it at spawn, and the
   // board has zero LIB failures in 298 MB. Pinned so a future "fix" cannot quietly re-route it.
-  assert.match(read(MAIN_RS), /names\.0\.lock\(\)\.unwrap\(\)\.insert\("LIB"/,
+  assert.match(appSrc(), /names\.0\.lock\(\)\.unwrap\(\)\.insert\("LIB"/,
     'the librarian no longer registers LIB at spawn — that WOULD be a defect, and a new one');
   const alias = read(ALIAS_RS);
   const mainClass = (alias.match(/"MAIN"[^\n]*=>\s*&\[([^\]]*)\]/) || [])[1] || '';
@@ -102,7 +103,7 @@ test('MIKE must never resolve to the orchestrator — the load-bearing hole in t
   const alias = read(ALIAS_RS);
   assert.ok(!/"MIKE"\s*=>\s*&\[[^\]]*"M"/.test(alias),
     'MIKE is aliased to M — this is the 2026-08-24 address capture, re-entering as a convenience');
-  assert.match(read(MAIN_RS), /RESERVED_SEAT_NAMES/,
+  assert.match(appSrc(), /RESERVED_SEAT_NAMES/,
     'the reserved-name guard is gone; the alias table above assumes it exists');
 });
 
@@ -119,7 +120,7 @@ test('main.rs declares the alias module', () => {
    * that block carries a trailing comment — `mod cochlea;   // audio as relationships…`,
    * `mod lap_holders;  // whose turn it is…`. A test that forbids the house style is the defective
    * half. Anchored at line start still, so a commented-out `// mod seat_alias;` cannot satisfy it. */
-  assert.match(read(MAIN_RS), /^mod seat_alias;/m,
+  assert.match(appSrc(), /^mod seat_alias;/m,
     'seat_alias.rs is not compiled into the binary, so the table is inert — a fix nothing calls');
 });
 
@@ -128,7 +129,7 @@ test('resolve_from consults the alias layer, so ALL FIVE callers get the fix', (
    * deliver_pull, chair_inject, chair_scrollback, dyad_spot and the gate path. Fixing the label in
    * mcp.rs's raise_pull would repair ONE of them and leave four with the identical defect, which
    * is the same shape as fixing a symptom where the cause is upstream. */
-  const body = fnBody(read(MAIN_RS), 'fn resolve_from(');
+  const body = fnBody(appSrc(), 'fn resolve_from(');
   assert.match(body, /seat_alias::candidates\(/,
     'RED UNTIL THE PATCH LANDS: resolve_from still looks up only the raw typed token, so "Main" — '
     + '51 recorded failures — still resolves to nothing.');

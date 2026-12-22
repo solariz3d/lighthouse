@@ -7,7 +7,7 @@
 // stopped, a block printed while the slot is still in shadow, or reply text or a key written to the ledger.
 //
 // (Lives in consonance/tools, not consonance/hooks: install.ps1 audits every non-test file in a manifest directory, and a mutants harness is not a hook.)
-// THE TRACKED SOURCES ARE NEVER WRITTEN. A temp tree mirrors what the suite reads (the hook, the sources-gate it requires, install.ps1, main.rs, the plan); the copy is mutated,
+// THE TRACKED SOURCES ARE NEVER WRITTEN. A temp tree mirrors what the suite reads (the hook, the sources-gate it requires, install.ps1, the app's source files, the plan); the copy is mutated,
 // the copy's suite runs, the tree is removed. Every anchor must occur EXACTLY ONCE or the row is NOT APPLIED (counted as such, never as a catch). No model is ever called.
 const fs = require('fs');
 const os = require('os');
@@ -16,7 +16,8 @@ const { spawnSync } = require('child_process');
 
 const HERE = path.join(__dirname, '..', 'hooks'), REPO = path.join(__dirname, '..', '..');
 const HOOK = 'reply-slot.js', SUITE = 'reply-slot.test.js', SIBLINGS = ['sources-gate.js'];
-const PLAN = path.join('exo_memory', 'loop', 'plan_finish_retrieval_2026-10-03.md'), INSTALL = path.join('dev', 'shell', 'install.ps1'), MAIN_RS = path.join('consonance', 'src-tauri', 'src', 'main.rs');
+const PLAN = path.join('exo_memory', 'loop', 'plan_finish_retrieval_2026-10-03.md'), INSTALL = path.join('dev', 'shell', 'install.ps1');
+const APP_SRC = require('./app-src.js').appFiles().map((p) => path.relative(REPO, p));
 
 const dropKind = (k) => ['tokens: the ' + k + ' kind is not detected', HOOK, 'for (const [kind, re] of TOKEN_KINDS) {', "for (const [kind, re] of TOKEN_KINDS.filter((k) => k[0] !== '" + k + "')) {"];
 const MUTANTS = [
@@ -129,9 +130,9 @@ function tree() {
   const dir = require('./scratch.js').mkdtemp('rs-mut-');
   fs.mkdirSync(path.join(dir, 'consonance', 'hooks'), { recursive: true });
   for (const f of [HOOK, SUITE, ...SIBLINGS]) fs.copyFileSync(path.join(HERE, f), path.join(dir, 'consonance', 'hooks', f));
-  // scratch.js: the suite makes its temp folders through it (D287 part 1); without it the control is red at load
-  fs.mkdirSync(path.join(dir, 'consonance', 'tools'), { recursive: true }); fs.copyFileSync(path.join(HERE, '..', 'tools', 'scratch.js'), path.join(dir, 'consonance', 'tools', 'scratch.js'));
-  for (const rel of [INSTALL, MAIN_RS, PLAN]) { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.copyFileSync(path.join(REPO, rel), path.join(dir, rel)); }
+  // scratch.js: the suite makes its temp folders through it (D287 part 1); app-src.js: it reads the app's source through it. Without either the control is red
+  fs.mkdirSync(path.join(dir, 'consonance', 'tools'), { recursive: true }); for (const f of ['scratch.js', 'app-src.js']) fs.copyFileSync(path.join(HERE, '..', 'tools', f), path.join(dir, 'consonance', 'tools', f));
+  for (const rel of [INSTALL, ...APP_SRC, PLAN]) { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.copyFileSync(path.join(REPO, rel), path.join(dir, rel)); }
   return dir;
 }
 function run(dir) {

@@ -92,7 +92,7 @@ test('D124: the room config without LOCALAPPDATA is REFUSED loudly, naming the v
 });
 
 test('the room config\'s sessions ARE the three fixed seats in main.rs — a changed id there turns this red', () => {
-  const rs = fs.readFileSync(path.join(REPO, 'consonance', 'src-tauri', 'src', 'main.rs'), 'utf8');
+  const rs = require('./app-src.js').readAppSrc();
   const ids = ['MAIN_SID', 'LIBRARIAN_SID', 'THIRD_PLACE_SID'].map((n) => new RegExp(`const ${n}: &str = "([0-9a-f-]+)"`).exec(rs)[1]);
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(ROOM_CONFIG, 'utf8')).sessions, ids);
 });

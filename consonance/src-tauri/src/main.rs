@@ -44,6 +44,59 @@ mod premise;  // L370 piece 5: a ring's or hand-back's `premise_disputed:` line,
 #[cfg(test)]
 mod test_scratch;  // test folders that remove themselves on drop (A, D299)
 
+// ── the app's own source, as the tests read it ──
+//
+// This crate root's code is in main.rs and the files split out of it by job, each pulled in below with `include!`: one
+// namespace, one set of `use` lines (those above), so a moved item reads and compiles exactly as it did here. Hundreds of
+// tests read that source as TEXT, to find a function, a string or a count. One that still read main.rs alone would pass by
+// finding nothing once the code it looks for had moved, so every such reader asks here.
+
+/// The files, in the order the readers join them: the files split out, then main.rs LAST. `fn main()` was the end of the one
+/// file, and a reader that slices from it to the end still gets main and what follows it. `tools/app-src.js` holds the same
+/// list for the JS readers, and its test holds the two lists and the `include!` lines equal.
+#[cfg(test)]
+const APP_FILES: &[&str] = &["main.rs"];
+
+/// The app's own source read from disk: every file in `APP_FILES`, joined in that order.
+#[cfg(test)]
+fn read_app_src() -> std::io::Result<String> {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let mut all = String::new();
+    for f in APP_FILES {
+        all.push_str(&fs::read_to_string(dir.join(f))?);
+        if !all.ends_with('\n') {
+            all.push('\n');
+        }
+    }
+    Ok(all)
+}
+
+/// `read_app_src`, read once: for the readers that used to take the file at compile time.
+#[cfg(test)]
+fn app_src() -> &'static str {
+    static SRC: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    SRC.get_or_init(|| read_app_src().expect("read the app's own source"))
+}
+
+/// A source file by the path a test names it with: `src/main.rs` is the app's own source, all of it (`read_app_src`); any
+/// other path is that one file.
+#[cfg(test)]
+fn read_src(file: &str) -> std::io::Result<String> {
+    if file == "src/main.rs" {
+        read_app_src()
+    } else {
+        fs::read_to_string(file)
+    }
+}
+
+/// The app's files as paths from the crate folder (`src/<name>`), for a test that walks them one by one and names the file
+/// a finding is in.
+#[cfg(test)]
+fn app_paths() -> &'static [String] {
+    static PATHS: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    PATHS.get_or_init(|| APP_FILES.iter().map(|f| format!("src/{f}")).collect())
+}
+
 // the shared MCP control-plane port (0 = not started); read when launching panes
 static MCP_PORT: AtomicU16 = AtomicU16::new(0);
 
@@ -1246,7 +1299,7 @@ mod suggestion_off_tests {
     /// the first match in the file, and the first run of this test passed against its own text with no wiring at all.
     #[test]
     fn the_seat_spawn_applies_it_before_the_command_is_spawned() {
-        let src = std::fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let body = src.split(concat!("fn spawn_claude_", "pane(app: AppHandle")).nth(1).expect("spawn_claude_pane moved");
         let body = body.split("\n}\n").next().unwrap();
         let call = body.find("suppress_prompt_suggestions(&mut cmd);").expect("the seat spawn never applies the switch");
@@ -1262,7 +1315,7 @@ mod suggestion_off_tests {
     /// The anchors are built with `concat!` for the same reason as the test above: this test sits above the function.
     #[test]
     fn the_seat_spawn_keeps_every_seat_off_the_alternate_screen() {
-        let src = std::fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let body = src.split(concat!("fn spawn_claude_", "pane(app: AppHandle")).nth(1).expect("spawn_claude_pane moved");
         let body = body.split("\n}\n").next().unwrap();
         let line = concat!("\n    cmd.env(\"CLAUDE_CODE_DISABLE_", "ALTERNATE_SCREEN\", \"1\");");
@@ -1288,7 +1341,7 @@ mod suggestion_off_tests {
     /// The ↻ (`pty_reopen`) returns that bool. Anchors built with `concat!` because this test sits above the functions it reads.
     #[test]
     fn every_reopen_tells_the_ui_the_spawn_s_own_resume_decision() {
-        let src = std::fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         assert_eq!(src.matches(concat!("emit(\"pane-", "reopened\", reopened_payload(")).count(), 4, "each of the four reopens sends the payload");
         assert_eq!(src.matches(concat!("emit(\"pane-", "reopened\",")).count(), 4, "a pane-reopened emit that does not send the payload");
         for (f, spawn, emit) in [
@@ -2583,7 +2636,7 @@ mod offset_tests {
         // it is visible. The needles are assembled by `concat!` so THIS test's own text cannot
         // satisfy the scan — the hazard carried by the other source-reading test in this file,
         // where the literal it searches for is the literal it is written with.
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let decision = concat!("BACKFILL_ACTIVE", ".store(");
         let resolve = concat!("set_dirs(&", "get_state());");
         let line_of = |needle: &str| {
@@ -3595,7 +3648,7 @@ mod one_reader_tests {
     // The wiring, read from the source as the other wiring rows are: every way a child gets into the pane map asks for a reader.
     #[test]
     fn every_way_back_asks_for_a_reader_before_the_child_is_in() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         // each name is put together here, never written whole, so this test's own text is not a match for a search of the source
         let body = |name: &str| {
             let sig = format!("\nfn {name}(");
@@ -5649,7 +5702,7 @@ mod l368_core_intake_tests {
     #[test]
     fn the_core_path_keeps_the_refusal_when_the_brief_is_missing() {
         // The refusal reads LIBRARIAN.md and THIRD_PLACE.md through room_brief; the bodies show the check comes before the core.
-        let src = std::fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         // The needles are split so this row's own text is never the first match.
         for (f, brief) in [(concat!("fn librarian_", "intake()"), concat!("room_brief(\"LIBRARIAN", ".md\").ok()?;")), (concat!("fn third_place_", "intake()"), concat!("room_brief(\"THIRD_PLACE", ".md\").ok()?;"))] {
             let body = src.split(f).nth(1).expect("intake moved").split("\nfn ").next().unwrap();
@@ -6660,7 +6713,7 @@ mod builder_floor_tests {
     // The wiring: both writers of a builder's CLAUDE.md pass the WHOLE brief through the floor, after the own map is seated.
     #[test]
     fn r1_both_builder_intake_writers_pass_through_the_floor() {
-        let s = include_str!("main.rs");
+        let s = crate::app_src();
         let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
         let m = body(concat!("fn intake_with", "_map("));
         // AMENDED (L294): the own map is seated as a path line (map_pointer_section), not a body; the order checked is the same
@@ -7025,7 +7078,7 @@ mod seat_launch_floor_tests {
     }
     #[test]
     fn the_spawn_names_the_housed_seats_file_at_its_one_settings_site() {
-        let s = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap();
+        let s = crate::read_app_src().unwrap();
         let spawn = &s[s.find("fn spawn_claude_pane(").expect("the spawn")..];
         let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
         assert_eq!(spawn.matches("\"--settings\"").count(), 1, "one site: the last --settings given is the only one applied");
@@ -7082,7 +7135,7 @@ mod one_settings_tests {
     }
     #[test]
     fn a_builder_spawn_passes_exactly_one_settings() {
-        let s = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap();
+        let s = crate::read_app_src().unwrap();
         let spawn = &s[s.find("fn spawn_claude_pane(").expect("the spawn")..];
         let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
         assert_eq!(spawn.matches("\"--settings\"").count(), 1, "one --settings site: the last one given is the only one applied");
@@ -7135,7 +7188,7 @@ mod floor_launch_tests {
     }
     #[test]
     fn r1_the_spawn_passes_the_floor_rule_exactly_what_it_read() {
-        let s = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap();
+        let s = crate::read_app_src().unwrap();
         let spawn = &s[s.find("fn spawn_claude_pane(").expect("the spawn")..];
         let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
         // AMENDED BY NAME (L225, pane A's read): the floor no longer passes its own `--settings` (a second one replaced the
@@ -7205,7 +7258,7 @@ mod no_prompt_tests {
         // Amended before it went green: its first form counted `"--settings"` over all the code above fn main(), which holds this
         // module's own strings and the Scribe's unrelated `disableAllHooks` spawn, so it read 3 against the stub for the wrong reason.
         // It now reads the spawn alone.
-        let s = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap();
+        let s = crate::read_app_src().unwrap();
         let spawn = &s[s.find("fn spawn_claude_pane(").expect("the spawn")..];
         let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
         // AMENDED BY NAME, twice. L225 B1 counted 2 (a second site for the floor). L225 pane A's read: the second `--settings`
@@ -7222,7 +7275,7 @@ mod no_prompt_tests {
     // S2 and S4 would deny the housed seats' prompts, the dispatch gate's ask among them. This row pins the call's exact text.
     #[test]
     fn the_spawn_passes_the_rule_exactly_what_it_read() {
-        let s = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap();
+        let s = crate::read_app_src().unwrap();
         let spawn = &s[s.find("fn spawn_claude_pane(").expect("the spawn")..];
         let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
         // AMENDED BY NAME (L225, pane A's read): the ask now reads the config once (shared with the floor's ask) and the file is the
@@ -7943,7 +7996,7 @@ mod fresh_permission_tests {
     /// after the resume / session-id arguments, so a resume carries it too.
     #[test]
     fn the_seat_model_is_passed_on_spawn_and_resume() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn spawn_claude_pane(").nth(1).expect("spawn_claude_pane moved");
         let body = f.split("\n}\n").next().unwrap_or(f);
         let resume = body.find("cmd.args([\"--resume\", &pane_id]);").expect("the resume argument moved");
@@ -7954,7 +8007,7 @@ mod fresh_permission_tests {
 
     #[test]
     fn elevated_panes_do_not_also_get_the_allowlist() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let spawn = src
             .split("fn spawn_claude_pane(")
             .nth(1)
@@ -8054,7 +8107,7 @@ mod run_preset_tests {
         let models = r#"{"seat_models":{"O":"opus"}}"#;
         assert_eq!(seat_launch_args(&seat_launch_from(Some(models), "pane-o", None, true)), Vec::<String>::new(), "control: with no letter yet the seat's model is missed (what O and P got)");
         assert_eq!(seat_launch_args(&seat_launch_from(Some(models), "pane-o", Some("O"), true)), vec!["--model".to_string(), "opus".to_string()]);
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let body_of = |sig: &str| {
             let f = src.split(sig).nth(1).unwrap_or_else(|| panic!("{sig} moved"));
             f.split("\n}\n").next().unwrap_or(f).to_string()
@@ -8086,7 +8139,7 @@ mod run_preset_tests {
             assert!(line.starts_with("RUN PRESET REFUSED pane=pane-a") && line.contains(&one_line(&serde_json::from_str::<serde_json::Value>(p).unwrap().to_string(), 80)), "{line}");
         }
         // and the refusal reaches plog, once per spawn
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn seat_launch(pane_id: &str)").nth(1).expect("seat_launch moved");
         let body = f.split("\n}\n").next().unwrap_or(f);
         assert!(body.contains("plog(&run_preset_refusal(pane_id, v));"), "the refusal is not logged");
@@ -8095,7 +8148,7 @@ mod run_preset_tests {
     /// Row 4 (wiring): spawn_claude_pane takes its model and effort from seat_launch, once each, after the resume / session-id arguments.
     #[test]
     fn the_spawn_takes_the_launch_once() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn spawn_claude_pane(").nth(1).expect("spawn_claude_pane moved");
         let body = f.split("\n}\n").next().unwrap_or(f);
         let resume = body.find("cmd.args([\"--resume\", &pane_id]);").expect("the resume argument moved");
@@ -8173,7 +8226,7 @@ mod dirs_guard_tests {
     /// writes `DIRS` goes through it rather than locking by hand.
     #[test]
     fn every_dirs_writer_goes_through_the_guard() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let writes: Vec<&str> = src
             .lines()
             .filter(|l| l.contains("*DIRS.lock()") && !l.trim_start().starts_with("//"))
@@ -9106,7 +9159,7 @@ mod shell_budget_order_tests {
     /// real committee and index sizes exist, and the MAP CARRY log reports the reserve actually taken.
     #[test]
     fn l129_the_intake_takes_its_reserve_through_intake_reserve() {
-        let src = std::fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let body = src.split(concat!("fn assemble_intake_", "for(")).nth(1).expect("assemble moved").split("\nfn ").next().unwrap().to_string();
         assert!(body.contains("intake_reserve("), "the intake does not take its reserve through intake_reserve");
         assert!(body.contains("optional_budget_mode(core_len, map_reserve, light)"), "the seat must be computed from the reserve actually taken");
@@ -9706,7 +9759,7 @@ mod where_a_seat_lives_tests {
     /// `resume_pane` un-keeps the pane.
     #[test]
     fn the_resume_guard_precedes_every_side_effect_and_keeps_the_roster_row() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let body = fn_body(&src, concat!("fn resume", "_pane("));
         let guard = body
             .find(concat!("ensure_resume", "_cwd("))
@@ -9736,7 +9789,7 @@ mod where_a_seat_lives_tests {
     /// board row beside it.
     #[test]
     fn a_kept_pane_whose_transcript_is_on_disk_attempts_a_real_resume() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let body = fn_body(&src, concat!("fn resume", "_pane("));
         assert!(
             body.contains(concat!("spawn_claude", "_pane(app.clone(), pane.clone(), cwd.clone(), true,")),
@@ -9761,7 +9814,7 @@ mod where_a_seat_lives_tests {
     /// needed on the fallback, so it has to come SECOND.
     #[test]
     fn the_orphan_rename_is_reachable_only_through_the_fallback() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let body = fn_body(&src, concat!("fn resume", "_pane("));
         // CONTAINMENT, not source position. The fallback is a closure, so its body is written
         // above the attempt that may never call it — definition order is not execution order,
@@ -9789,7 +9842,7 @@ mod where_a_seat_lives_tests {
     /// work — it was that the pane DIED. A refusal must fall back, not propagate.
     #[test]
     fn a_refused_resume_falls_back_to_a_fresh_pane_and_every_other_error_still_propagates() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let body = fn_body(&src, concat!("fn resume", "_pane("));
         let arm = body
             .find(concat!("Err(why) if why.starts_with(RESUME", "_REFUSED)"))
@@ -9815,7 +9868,7 @@ mod where_a_seat_lives_tests {
     /// caught at all: the pane would sit on an error message and be counted as running.
     #[test]
     fn a_refused_resume_is_caught_from_the_childs_exit_while_it_is_still_reachable() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let body = fn_body(&src, concat!("fn spawn_claude", "_pane("));
         // Two `if resume {` blocks live in this function -- the first only chooses `--resume`
         // over `--session-id`. Anchoring on that one let mutant M4 disable the gate and survive.
@@ -10007,7 +10060,7 @@ OLD-SCREEN-BYTES
     /// `intake_rewritten=` field on the RESUMED row in `data/persist.log`.
     #[test]
     fn the_resume_arm_rewrites_the_intake_before_the_pane_that_reads_it_exists() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let body = fn_body(&src, concat!("fn resume", "_pane("));
         let rewrite = body
             .find(concat!("resumed", "_intake(&pane, &cwd)"))
@@ -10028,7 +10081,7 @@ OLD-SCREEN-BYTES
     /// second spelling of it appearing in the spawn funnel.
     #[test]
     fn the_refusal_row_has_exactly_one_author() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let body = fn_body(&src, concat!("fn spawn_claude", "_pane("));
         assert!(
             body.contains(concat!("resume_refused", "_row(&pane_id, exit, after)")),
@@ -10089,7 +10142,7 @@ OLD-SCREEN-BYTES
     /// seat caught at one site and missed at the other, which only a second hand-kept list allows.
     #[test]
     fn both_roster_keep_sites_decide_through_the_one_predicate() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let kill = fn_body(&src, concat!("fn pty", "_kill("));
         assert!(kill.contains(concat!("retire_capture", "_unless_kept(")), "pty_kill does not decide through the predicate");
         assert!(!kill.contains(concat!("MAIN", "_SID")), "pty_kill names a seat by hand again");
@@ -10428,7 +10481,7 @@ mod second_instance_tests {
     /// copy of the words inlined into the MessageBox caller, would otherwise go unseen.
     #[test]
     fn the_dialog_shows_the_pinned_message() {
-        let src = std::fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let body = src.split("fn warn_second_instance() {").nth(1).expect("warn_second_instance moved");
         let body = body.split("\n}\n").next().unwrap();
         assert!(body.contains("second_instance_message()"), "the dialog does not use the pinned message");
@@ -10528,7 +10581,7 @@ mod l294_slim_seats_tests {
         let s = map_pointer_section(&p, 681_913);
         assert!(s.contains(&format!("`{}` (681913 characters)", p.display().to_string().replace('\\', "/"))), "{s}");
         assert!(!s.contains("YOUR OWN MAP"), "a pointer must not count as a carried map");
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let body = src.split(concat!("fn intake_with_", "map(")).nth(1).expect("intake_with_map").split("\n}\n").next().unwrap();
         assert!(body.contains("map_pointer_section(&path, own.len())"), "the pane's map is not given as a path line");
         assert!(!body.contains(concat!("map_", "section(own")), "the pane's map body is carried again");
@@ -12469,7 +12522,7 @@ mod shelf_stamp_tests {
         std::env::set_var(&name, " 1 ");
         assert!(wake_all_value(take_env_var(&name).as_deref()), "a padded 1 read as off");
         assert!(std::env::var(&name).is_err(), "still in this process's environment");
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let main_fn = &src[src.find("\nfn main() {").expect("fn main")..];   // the newline escape: this test's own text never matches
         let (take, build) = (main_fn.find("let _ = wake_all();").expect("main() never takes the flag"), main_fn.find("tauri::Builder").expect("the builder"));
         assert!(take < build, "the flag is taken after the app starts, where a seat could already inherit it");
@@ -12494,7 +12547,7 @@ mod shelf_stamp_tests {
     // D696 amendment 2: the line is fixed text, goes to Main and to no other seat, through the door, and the UI can ask for it.
     #[test]
     fn the_restart_line_is_fixed_text_to_main_only_through_the_door() {
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         assert!(RESTART_LINE.starts_with("[restart] Consonance was rebuilt and restarted by the librarian's restart script ("));
         assert!(RESTART_LINE.ends_with("). Read the librarian's newest note, exo_memory/librarian/2026-12-05.md, its last entries, and continue."));
         assert!(RESTART_LINE.contains(r"(\consonance-scratch\restart-d696\restart.log)") && !RESTART_LINE.contains('\n'), "one line, naming the restart log");
@@ -14875,7 +14928,7 @@ mod provenance_tests {
         // STRUCTURAL, a source sweep: run_distill needs a live app and a model call, so no unit test can run it. This
         // reads its body instead (mutant P14 — the call replaced — survived every behavioural test). It fails if the
         // call goes, or if run_distill grows its own write to atoms.jsonl around the check.
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let start = src.find("fn run_distill(").expect("run_distill exists");
         let body = &src[start..start + src[start..].find("\n}\n").expect("run_distill ends")];
         assert!(body.contains("keep_distilled(&out, &entries, &dir, ts)?"), "the output must go through the check");
@@ -17264,7 +17317,7 @@ mod newest_order_tests {
     fn row2_a_second_order_to_a_busy_native_seat_goes_through_its_open_door_without_esc() {
         assert!(native_door::skips_turn_wait(true, true), "an open door with an empty composer skips the wait");
         assert_eq!(native_door::priority_for(false, false), native_door::Priority::Plain, "an order is plain, never `now`");
-        let s = include_str!("main.rs");
+        let s = crate::app_src();
         let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
         let door = body(concat!("fn gate_or_", "queue("));
         let at = |n: &str| door.find(n).unwrap_or_else(|| panic!("the door has no {n}"));
@@ -17337,7 +17390,7 @@ mod newest_order_tests {
 
     #[test]
     fn the_door_the_drain_and_the_chair_ask_the_order_rule() {
-        let s = include_str!("main.rs");
+        let s = crate::app_src();
         let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
         let door = body(concat!("fn gate_or_", "queue("));
         let at = |n: &str| door.find(n).unwrap_or_else(|| panic!("the door has no {n}"));
@@ -17365,7 +17418,7 @@ mod newest_order_tests {
         for w in [Interrupt::DeliverPlain, Interrupt::WaitForDraft, Interrupt::WaitUnreadable, Interrupt::WaitForDialog, Interrupt::WaitForGit] {
             assert_eq!(seat_order(w, false), w, "a wait stays a wait: {w:?}");
         }
-        let s = include_str!("main.rs");
+        let s = crate::app_src();
         let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
         let door = body(concat!("fn gate_or_", "queue("));
         let (stop, order) = (door.find("interrupt_decision(gate, composer").expect("the STOP rule"), door.find(concat!("if supersedes(msg) && !cut_", "pending(pane_id) {")).expect("the order"));
@@ -17405,7 +17458,7 @@ fn graph_delivery_row(to_main: bool, lap: &str, from: &str, to: &str, letter: &s
 #[cfg(test)]
 mod l370_graph_fixes_tests {
     use super::*;
-    fn src() -> String { std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap() }
+    fn src() -> String { crate::read_app_src().unwrap() }
     fn body<'a>(s: &'a str, f: &str) -> &'a str {
         let b = &s[s.find(f).unwrap_or_else(|| panic!("{f} moved"))..];
         &b[..b.find("\n}\n").unwrap()]
@@ -17473,7 +17526,7 @@ mod l370_graph_fixes_tests {
 /// L370 piece 5 (pane C): `premise_disputed:` reaches MAIN from both rings, at once, and is counted on both delivery paths.
 #[cfg(test)]
 mod l370_premise_wiring_tests {
-    fn src() -> String { std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap() }
+    fn src() -> String { crate::read_app_src().unwrap() }
     fn body<'a>(s: &'a str, f: &str) -> &'a str {
         let b = &s[s.find(f).unwrap_or_else(|| panic!("{f} moved"))..];
         &b[..b.find("\n}\n").unwrap()]
@@ -17617,7 +17670,7 @@ mod l295_interrupt_rule_tests {
     // ordinary FIFO take. Read from the source, as the other gate wiring rows here are.
     #[test]
     fn the_door_and_the_drain_ask_the_interrupt_rule() {
-        let s = include_str!("main.rs");
+        let s = crate::app_src();
         let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
         let door = body(concat!("fn gate_or_", "queue("));
         let (rule, queue) = (door.find("interrupt_decision(").expect("the door asks the rule"), door.rfind(".push(pane_id").expect("the queue"));
@@ -17662,7 +17715,7 @@ mod l295_interrupt_rule_tests {
             let r = counted_ring_row("P", receipt, "exo_memory/handback/p-x.md");
             assert!(r.contains("-> Harmonia [") && !r.contains("LIB") && !r.contains("librarian"), "{r}");
         }
-        let s = include_str!("main.rs");
+        let s = crate::app_src();
         let at = s.find(concat!("\nfn pane_call_librarian", "_exec(")).expect("the end ring's exec");
         let exec = &s[at..at + s[at..].find("\n}\n").unwrap()];
         assert!(exec.contains("let dest = HARMONIA_SID;"), "the end ring's destination is Harmonia");
@@ -17674,7 +17727,7 @@ mod l295_interrupt_rule_tests {
     }
     #[test]
     fn row5_counted_once_on_delivery_never_at_queue_time() {
-        let s = include_str!("main.rs");
+        let s = crate::app_src();
         let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
         assert!(!body(concat!("fn gate_or_", "queue(")).contains("counted_ring_row("), "the door must not count");
         let ring = body(concat!("fn pane_call_librarian", "_exec("));
@@ -20387,7 +20440,7 @@ mod next_move_tests {
     }
 
     fn src() -> &'static str {
-        include_str!("main.rs")
+        crate::app_src()
     }
     fn body_of(sig: &str) -> &'static str {
         let s = src();
@@ -20848,7 +20901,7 @@ fn hold_for_pending_cut(app: &AppHandle, tid: &str, msg: &str, preview: &str) ->
 mod cut_at_handback_wiring_tests {
     // R2/R3 (the wiring half, read at the source as the codebase does for wiring): the two L218 paths reach the one /compact send
     // only through the key, from the two places named, and nothing else gained a way to it.
-    fn src() -> String { std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap() }
+    fn src() -> String { crate::read_app_src().unwrap() }
     fn body<'a>(s: &'a str, f: &str) -> &'a str {
         let b = &s[s.find(f).unwrap_or_else(|| panic!("{f} moved"))..];
         &b[..b.find("\n}\n").unwrap()]
@@ -20928,7 +20981,7 @@ mod cut_at_handback_wiring_tests {
 #[cfg(test)]
 mod close_small_wiring_tests {
     // R5 (the wiring half): the cut is reachable only from his click. Read at the source, the codebase's way for wiring.
-    fn src() -> String { std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap() }
+    fn src() -> String { crate::read_app_src().unwrap() }
     /// The non-test code: everything before the first #[cfg(test)] module of this file that follows `fn main()`.
     fn live(s: &str) -> String {
         let main_at = s.find("\nfn main()").expect("fn main");
@@ -22127,7 +22180,7 @@ mod sync_launch_wiring_tests {
     use super::*;
 
     fn source() -> String {
-        fs::read_to_string("src/main.rs").expect("read own source")
+        crate::read_app_src().expect("read own source")
     }
 
     /// The needles are assembled by `concat!` for the reason the offsets test gives: a scan whose
@@ -22958,7 +23011,7 @@ mod close_confirm_tests {
     }
 
     // THE WIRING, read at the one place it can be: the window event, the handler list and the two new functions.
-    fn src() -> String { std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap() }
+    fn src() -> String { crate::read_app_src().unwrap() }
     fn body_of(src: &str, sig: &str) -> String {
         let after = src.split(sig).nth(1).unwrap_or_else(|| panic!("no {sig} — re-point this test"));
         after[..after.find("\n}\n").expect("no end of function")].to_string()
@@ -24314,7 +24367,7 @@ mod chair_tests {
     /// asserted non-trivial before anything is read from it.
     #[test]
     fn the_unconfirmed_arm_actually_calls_that_function() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let start = src.find("fn chair_inject_exec").expect("chair_inject_exec must exist");
         let body = &src[start..];
         let end = body[1..].find("\nfn ").map(|i| i + 1).unwrap_or(body.len());
@@ -24450,7 +24503,7 @@ mod chair_tests {
     /// The wiring: chair_inject's delivery takes its receipt through the board-first wait.
     #[test]
     fn the_chair_inject_receipt_reads_the_board_first() {
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         assert!(src.contains("let (render, on_board) = await_receipt(&app.state::<Board>().0, &cap, before, since, &tid,"), "chair_inject's delivery must read the board");
         assert!(src.contains("inject_receipt(render, on_board, submit)"));
     }
@@ -26162,7 +26215,7 @@ mod shelf_tests {
     /// matched by the comment removing it and a test satisfied by the sentence retiring its claim.
     #[test]
     fn the_third_place_transcript_never_reaches_the_board() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let start = src.find("fn start_tailer").expect("start_tailer must exist");
         let body = &src[start..];
         let end = body[1..].find("\nfn ").map(|i| i + 1).unwrap_or(body.len());
@@ -26995,7 +27048,7 @@ mod seat_role_tests {
     /// librarian's verb belongs to whichever pane inherited M.
     #[test]
     fn the_reader_delegates_and_hardcodes_no_letter() {
-        let src = fs::read_to_string("src/main.rs")
+        let src = crate::read_app_src()
             .expect("read own source")
             .replace("\r\n", "\n");
         let f = src
@@ -27031,7 +27084,7 @@ mod librarian_call_tests {
     /// hold is structural, and structure is readable from the source — the same way
     /// `resolve_pane` is pinned above.
     fn body() -> String {
-        let src = fs::read_to_string("src/main.rs")
+        let src = crate::read_app_src()
             .expect("read own source")
             .replace("\r\n", "\n");
         let f = src
@@ -27148,7 +27201,7 @@ mod address_table_tests {
     /// branch refuses. This test pins that the source has no second path to the librarian.
     #[test]
     fn the_pane_executor_has_no_destination_but_the_table() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn pane_call_librarian_exec(").nth(1).expect("pane_call_librarian_exec moved — re-point this test");
         let body = f.split("\n}\n").next().unwrap_or(f);
         // AMENDED L383 (pane O), by rule: no mount reaches this executor (the row is out and the verb is refused before it); it is the app's end ring, and
@@ -27162,7 +27215,7 @@ mod address_table_tests {
     /// agree with the live verb's code path, or the table lies about the one edge it does not drive.
     #[test]
     fn row_one_agrees_with_the_live_verb() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn librarian_call_exec(").nth(1).expect("librarian_call_exec moved");
         let body = f.split("\n}\n").next().unwrap_or(f);
         assert!(body.contains("MAIN_SID"), "call_chair delivers to MAIN_SID");
@@ -27179,7 +27232,7 @@ mod harmonia_row_tests {
     use super::*;
 
     fn body(file: &str, head: &str) -> String {
-        let src = fs::read_to_string(file).expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_src(file).expect("read own source").replace("\r\n", "\n");
         let f = src.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test")).to_string();
         f.split("\n}\n").next().unwrap_or(&f).to_string()
     }
@@ -27208,7 +27261,7 @@ mod harmonia_row_tests {
     fn harmonia_s_mount_resolves_to_her_seat_and_her_ring_to_her_executor() {
         let seat = body("src/mcp.rs", "    fn seat(&self) -> String {");
         assert!(seat.contains("Some(m) if m == HARMONIA_MOUNT => \"harmonia\".to_string()"), "the mount names the seat");
-        let src = fs::read_to_string("src/main.rs").unwrap().replace("\r\n", "\n");
+        let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
         let route = src.split("mcp::ChairCmd::CallLibrarian { from, text, reply } => {").nth(1).expect("dispatch moved");
         let route = route.split("\n                        }\n").next().unwrap_or(route);
         assert!(route.contains("Some(mcp::HARMONIA_MOUNT)") && route.contains("harmonia_call_librarian_exec("),
@@ -27229,7 +27282,7 @@ mod pane_verb_row_tests {
     use super::*;
 
     fn body(head: &str) -> String {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test")).to_string();
         f.split("\n}\n").next().unwrap_or(&f).to_string()
     }
@@ -27339,7 +27392,7 @@ mod pane_verb_row_tests {
     fn the_executor_reads_the_live_graph_for_the_holder() {
         let exec = body("fn librarian_send_to_pane_exec(");
         assert!(exec.contains("graph::live_graphs()") && exec.contains("graph::held_by(&live, &ledger, &letter)"), "{exec}");
-        let src = fs::read_to_string("src/main.rs").unwrap().replace("\r\n", "\n");
+        let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
         assert!(src.contains("mcp::ChairCmd::SendToPane { pane, path, change, reply } => {") && src.contains("librarian_send_to_pane_exec(&chair_handle, &pane, &path, change)"), "the actuator dispatches it");
     }
 
@@ -27393,7 +27446,7 @@ mod old_loop_out_tests {
     use super::*;
 
     fn body(file: &str, head: &str, end: &str) -> String {
-        let src = fs::read_to_string(file).expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_src(file).expect("read own source").replace("\r\n", "\n");
         let f = src.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test")).to_string();
         f.split(end).next().unwrap_or(&f).to_string()
     }
@@ -27504,7 +27557,7 @@ mod workchain_row_tests {
     use super::*;
 
     fn body(file: &str, head: &str, end: &str) -> String {
-        let src = fs::read_to_string(file).expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_src(file).expect("read own source").replace("\r\n", "\n");
         let f = src.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test")).to_string();
         f.split(end).next().unwrap_or(&f).to_string()
     }
@@ -27527,7 +27580,7 @@ mod workchain_row_tests {
         // must sit before the idle gate and the inject (a held ring that still rendered would wake MAIN N times).
         let (c, g) = (exec.find("fanout_collect_at(").expect("the executor collects under fanout"), exec.find("gate_or_queue(").expect("the idle gate"));
         assert!(c < g, "collect before the gate, so a held ring never renders");
-        let src = fs::read_to_string("src/main.rs").unwrap().replace("\r\n", "\n");
+        let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
         assert!(src.contains("mcp::ChairCmd::PaneCallChair { from, text, reply } => {"), "the actuator dispatches it");
     }
 
@@ -27583,7 +27636,7 @@ mod pane_call_tests {
     use super::*;
 
     fn body() -> String {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn pane_call_librarian_exec(").nth(1).expect("pane_call_librarian_exec moved — re-point this test").to_string();
         f.split("\n}\n").next().unwrap_or(&f).to_string()
     }
@@ -27623,7 +27676,7 @@ mod pane_call_tests {
         // is counted in the same bytes; this row now pins the call and the shape where it lives.
         let b = body();
         assert!(b.contains("counted_ring_row(letter, &format!(\"{receipt:?}\"), &preview)"), "the direct path writes the counted row through the one shape");
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let f = &src[src.find(concat!("fn counted_ring", "_row(")).expect("the shape")..];
         // AMENDED (D746, by rule: gap 8's label): was `call_librarian {letter} -> LIB [{receipt}]`; CALL_LIB_RE reads both.
         assert!(f[..f.find("\n}\n").unwrap()].contains("\"landing-ring {letter} -> Harmonia [{receipt}]"), "chain-status.js CALL_LIB_RE reads exactly this shape");
@@ -27748,7 +27801,7 @@ mod resolve_pane_tests {
         // version of this test failed on a doc comment two hundred lines away rather than on the
         // function. The same latent flaw sits in `elevated_panes_do_not_also_get_the_allowlist`
         // (main.rs, the spawn tests) — reported, not fixed here.
-        let src = fs::read_to_string("src/main.rs")
+        let src = crate::read_app_src()
             .expect("read own source")
             .replace("\r\n", "\n");
         let f = src
@@ -27823,7 +27876,7 @@ mod resolve_pane_tests {
     /// does one screen up.
     #[test]
     fn set_pane_name_delegates_to_the_guard_and_does_not_check_the_constant_itself() {
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let body = src
             .split("fn set_pane_name(")
             .nth(1)
@@ -28079,7 +28132,7 @@ mod librarian_channel_tests {
     /// a committee call_chair row would reopen the ring a pane is refused on.
     #[test]
     fn the_committee_destination_is_its_own_raise_pull_row() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn pull_delivers_without_a_click(").nth(1).expect("moved — re-point");
         let body = f.split("\n}\n").next().unwrap_or(f);
         assert!(body.contains("address_row(\"committee\", \"raise_pull\")"), "the committee's address must come from the one table");
@@ -28094,7 +28147,7 @@ mod librarian_channel_tests {
     /// `tag` defect ("an attributed name was not evidence of anything") through a new door.
     #[test]
     fn the_channel_keys_on_the_mount_and_never_on_what_the_caller_typed() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("while let Some(pr) = pull_rx.blocking_recv()").nth(1)
             .expect("the pull consumer moved — re-point this test");
         let body = f.split("\n                }\n").next().unwrap_or(f);
@@ -28113,7 +28166,7 @@ mod librarian_channel_tests {
     /// this channel's cannot drift apart, and removing the row closes both.
     #[test]
     fn the_destination_is_the_table_row_and_the_absence_of_a_row_is_a_refusal() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn pull_delivers_without_a_click(").nth(1).expect("moved — re-point");
         let body = f.split("\n}\n").next().unwrap_or(f);
         assert!(body.contains("address_row(\"librarian\", \"call_chair\")"),
@@ -28170,7 +28223,7 @@ mod librarian_channel_tests {
                                writes nothing otherwise; the click's cut (may_queue) still goes through the gate"),
         ];
 
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let lines: Vec<&str> = src.lines().collect();
 
         // Walk once: track whether we are inside a `#[cfg(test)]` module, and which top-level fn
@@ -29454,7 +29507,7 @@ mod composer_tristate_tests {
     /// tick's reading is recorded BEFORE the take, and the row is built from the readings.
     #[test]
     fn drain_inboxes_records_each_reading_and_builds_the_row_from_them() {
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let body = src
             .split("fn drain_inboxes(")
             .nth(1)
@@ -29476,7 +29529,7 @@ mod composer_tristate_tests {
     /// the defect). The BEHAVIOUR of the sweep is unit-tested against `Inbox` directly.
     #[test]
     fn drain_inboxes_steps_over_withdrawn_heads_before_it_delivers_and_says_so() {
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let body = src
             .split("fn drain_inboxes(")
             .nth(1)
@@ -29497,7 +29550,7 @@ mod composer_tristate_tests {
     /// AND THE CHAIR'S SIDE WRITES ITS OWN ROW, including when it REFUSES to withdraw.
     #[test]
     fn the_chair_says_what_it_withdrew_and_says_when_it_withdrew_nothing() {
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let body = src
             .split("fn chair_inject_exec(")
             .nth(1)
@@ -30131,7 +30184,7 @@ mod inbox_tests {
     /// drain THREAD's loop is guarded too — the unguarded `drain_inboxes(&h);` statement is gone.
     #[test]
     fn the_drain_loop_and_each_pane_in_it_run_guarded() {
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let body = src
             .split("fn drain_inboxes(")
             .nth(1)
@@ -30689,7 +30742,7 @@ mod inbox_tests {
 
     #[test]
     fn the_door_and_the_drain_both_ask_for_a_dialog_before_they_write() {
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let body = |sig: &str| {
             let rest = &src[src.find(sig).unwrap_or_else(|| panic!("no {sig}"))..];
             rest[..rest.find("\n}\n").expect("no end of function")].to_string()
@@ -30715,7 +30768,7 @@ mod inbox_tests {
             assert!(!drain_writes(&r, &t, PaneGate::Ready, PAST_THE_BOUND, true), "{what}: the drain's native arm wrote into it");
         }
         assert_eq!(crate::native_door::priority_for(true, false), crate::native_door::Priority::Plain, "no Esc, no `now`");
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let door = &src[src.find(concat!("fn gate_or", "_queue(")).expect("the door")..];
         let door = &door[..door.find("\n}\n").expect("its end")];
         let ask = door.find(concat!("dialog_holds(Some(com", "poser))")).expect("the door never asks for a dialog");
@@ -30764,7 +30817,7 @@ mod no_console_tests {
     #[test]
     fn every_process_the_app_starts_is_started_with_no_window() {
         let mut all = Vec::new();
-        for file in ["src/main.rs", "src/sync_launch.rs"] {
+        for file in crate::app_paths().iter().map(String::as_str).chain(["src/sync_launch.rs"]) {
             for (line, b) in builders(file) {
                 all.push((file, line, b));
             }
@@ -30787,7 +30840,7 @@ mod no_console_tests {
     #[test]
     fn no_process_is_started_detached() {
         let detached = concat!("DETACHED", "_PROCESS");
-        for file in ["src/main.rs", "src/sync_launch.rs"] {
+        for file in crate::app_paths().iter().map(String::as_str).chain(["src/sync_launch.rs"]) {
             let src = fs::read_to_string(file).unwrap();
             assert!(!src.contains(&format!("const {detached}")), "{file} defines the detached-process flag again");
             for (line, b) in builders(file) {
@@ -30809,7 +30862,7 @@ mod leave_wiring_tests {
     use std::fs;
 
     fn src() -> String {
-        fs::read_to_string("src/main.rs").expect("read own source")
+        crate::read_app_src().expect("read own source")
     }
 
     fn body_of(src: &str, sig: &str) -> String {
@@ -31645,7 +31698,7 @@ mod keep_warm_tests {
     fn the_tick_rations_only_the_ping_every_pane_is_still_visited() {
         // STRUCTURAL, a source sweep over keep_warm_tick: the per-pane loop must never stop early (activation, the
         // last-skip reason and the missed-window report run for EVERY pane), and the one send happens after it.
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let start = src.find(concat!("fn keep_warm_", "tick(app: &AppHandle)")).expect("keep_warm_tick exists");
         let body = &src[start..start + src[start..].find("\n}\n").expect("it ends")];
         let lp = body.find("for pane in ids {").expect("the per-pane loop");
@@ -31662,7 +31715,7 @@ mod keep_warm_tests {
     fn the_keep_warm_pass_hands_the_decision_the_pane_id_not_the_role() {
         // STRUCTURAL, a source sweep (L104 mutant K8 survived every behavioural test): the pass needs a live app, so no
         // unit test can run it. A role as the seat would give every committee pane the SAME offset — the burst, back.
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         // Split with concat! so this test does not itself hold the text it looks for (the sweep would find itself).
         let call = concat!("match keep_warm_decision(on, &pa", "ne, &role, gate, composer, since_start, since_ping, activated)");
         assert_eq!(src.matches(call).count(), 1, "the one keep-warm pass must pass the pane id as the seat");
@@ -32130,7 +32183,7 @@ mod jev_shadow_start_tests {
     fn the_app_no_longer_starts_the_jev_shadow_runner_and_the_old_site_says_why() {
         // Every needle is split with concat! so this test's own text never matches what it searches for (D104's
         // lesson: an unsplit needle, or this comment spelling a statement out, counts itself).
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         assert_eq!(
             src.matches(concat!("start_jev", "_shadow")).count(),
             1,
@@ -32360,7 +32413,7 @@ mod ring_reply_tests {
     /// string is built in either body.
     #[test]
     fn both_rings_gate_first_and_reply_only_through_ring_reply() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         for sig in [concat!("fn librarian_call", "_exec("), concat!("fn pane_call_librarian", "_exec(")] {
             let body = body_of(&src, sig);
             let gate = body.find(concat!("gate_or", "_queue(")).unwrap_or_else(|| panic!("{sig}: no gate"));
@@ -32534,7 +32587,7 @@ mod submit_check_tests {
     }
     #[test]
     fn l225_the_drain_row_carries_the_note() {
-        let s = include_str!("main.rs");
+        let s = crate::app_src();
         let at = s.find("fn drain_inboxes(").expect("the drain");
         let body = &s[at..at + s[at..].find("\n}\n").expect("its end")];
         let row = body.find("\"DELIVERED -> {} {}{}{}: {}\"").expect("the DELIVERED row");
@@ -32728,7 +32781,7 @@ mod submit_check_tests {
     /// anywhere outside the tests.
     #[test]
     fn the_source_writes_one_paste_and_no_clear_or_delete_key() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         // The live code: every line outside a `#[cfg(test)] mod`, which ends at its column-0 `}` (the walk
         // `every_write_into_a_pane_asks_the_inbox_first` uses, for the reason it gives).
         let (mut live, mut in_test, mut pending, mut skipped) = (String::new(), false, false, 0);
@@ -32771,7 +32824,7 @@ mod native_door_wiring_tests {
     use super::*;
 
     fn src() -> String {
-        fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n")
+        crate::read_app_src().expect("read own source").replace("\r\n", "\n")
     }
     fn body_of(src: &str, sig: &str) -> String {
         let after = src.split(sig).nth(1).unwrap_or_else(|| panic!("no {sig} — re-point this test"));
@@ -33007,7 +33060,7 @@ mod pane_exit_wiring_tests {
         after[..after.find("\n}\n").expect("no end of function")].to_string()
     }
     fn src() -> String {
-        fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n")
+        crate::read_app_src().expect("read own source").replace("\r\n", "\n")
     }
 
     fn kept(pane: &str, cwd: &str) -> KeptPane {
@@ -33193,7 +33246,7 @@ mod fork_note_tests {
 
     #[test]
     fn the_intake_cuts_the_note_from_the_bundled_brief_after_the_header_and_before_the_room() {
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         // AMENDED (D585): the intake's body moved into assemble_intake_for (assemble_intake_within is now its no-maps wrapper); the
         // rule read here is unchanged, so the slice follows the body
         let body = src.split("fn assemble_intake_for(").nth(1).expect("assemble_intake_for");
@@ -33272,7 +33325,7 @@ mod usb_mode_removed_tests {
         assert!(!SETTINGS_KEYS.contains(&KEY), "SETTINGS_KEYS still owns {KEY}");
         let fields = serde_json::to_value(Config::default()).unwrap();
         assert!(fields.get(KEY).is_none(), "Config still has a {KEY} field");
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         for reader in [format!("{KEY}_on("), format!(".{KEY}"), concat!("USB_OFF", "_WHY").to_string(), concat!("start_exit", "_waiter(").to_string()] {
             assert_eq!(src.matches(reader.as_str()).count(), 0, "the app still reads the mode: {reader}");
         }
@@ -33317,7 +33370,7 @@ mod usb_mode_removed_tests {
     /// gone; and no code line in this file names a dev/ script the stick used (comments may keep the history).
     #[test]
     fn the_close_and_the_launch_reach_for_no_stick_no_waiter_and_no_hold() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let close = body_of(&src, concat!("fn leave", "_run("));
         assert!(close.contains(concat!("sync_launch::await", "_seats(")), "control: this is the close");
         for needle in [concat!("find_", "stick("), concat!("Stick", "Find"), concat!("sysinfo::", "Disks")] {
@@ -33371,7 +33424,7 @@ mod usb_mode_removed_tests {
         let names: Vec<String> = fs::read_dir(&dir).unwrap().flatten().map(|e| e.file_name().to_string_lossy().to_string()).collect();
         assert_eq!(names, vec![LAUNCH_STAMP_FILE.to_string()], "something besides the stamp was left");
         assert!(write_launch_stamp(&dir.join("no-such-dir"), &at, 1).is_err(), "a write into a missing dir did not fail");
-        assert!(body_of(&fs::read_to_string("src/main.rs").unwrap(), concat!("fn write_launch", "_stamp(")).contains(concat!("write_json", "_atomic(")), "the stamp is not written temp-then-rename");
+        assert!(body_of(&crate::read_app_src().unwrap(), concat!("fn write_launch", "_stamp(")).contains(concat!("write_json", "_atomic(")), "the stamp is not written temp-then-rename");
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -33379,7 +33432,7 @@ mod usb_mode_removed_tests {
     /// and a failed write is logged, never returned or unwrapped (the launch must not stop on it).
     #[test]
     fn the_launch_stamp_is_written_after_the_resolver_and_never_stops_the_launch() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let src = crate::read_app_src().expect("read own source");
         let call = concat!("            launch_stamp_at", "_launch();\n");
         assert_eq!(src.matches(call).count(), 1, "the stamp is not written exactly once");
         let at = src.find(call).unwrap();
@@ -33696,7 +33749,7 @@ mod ring_stamp_tests {
 
     #[test]
     fn the_three_ring_senders_stamp_the_message_after_writing_the_label_and_before_the_gate() {
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         for (func, label) in [("fn chair_inject_exec(", "format!(\"[chair:MAIN] {text}\")"), ("fn librarian_call_exec(", "format!(\"[librarian:LIB] {text}\")"), ("fn pane_call_librarian_exec(", "format!(\"[pane:{letter}] {text}\")")] {
             let b = body_of(src, func);
             let l = b.find(&format!("let msg = {label};")).unwrap_or_else(|| panic!("{func}: the label line is gone or changed (the mutation harness anchors on it)"));
@@ -33708,7 +33761,7 @@ mod ring_stamp_tests {
 
     #[test]
     fn the_drain_rewrites_the_stamp_to_say_delivered_just_before_it_writes() {
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let b = body_of(src, "fn drain_inboxes(");
         let w = b.find("with_delivery_stamp(&text, chrono::Utc::now())").expect("the drain stamps the delivery time");
         let i = b.find("inject_to_pane(&app.state::<Panes>(), &pane, &text").expect("the drain writes");
@@ -33755,7 +33808,7 @@ mod third_place_return_tests {
         for r in ADDRESS_TABLE { assert_ne!(r.to, THIRD_PLACE_SID, "{} -> {} leads into the Third Place", r.from_seat, r.verb); }
         assert!(chair_target_guard(THIRD_PLACE_SID, "third_place").is_err());
         assert!(!pull_role_allowed("third_place"));
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn third_place_call_librarian_exec(").nth(1).expect("the Third Place's executor is missing");
         let body = f.split("\n}\n").next().unwrap_or(f);
         for reader in ["pane_scrollback(", "read_tail(", "capture_text", "fs::read_to_string("] {
@@ -33768,7 +33821,7 @@ mod third_place_return_tests {
     /// or the librarian's. Its audit row carries no preview of the text: the Third Place's record stays off the shared board.
     #[test]
     fn the_third_place_speaks_under_its_own_name_and_the_table_is_its_only_destination() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn third_place_call_librarian_exec(").nth(1).expect("the Third Place's executor is missing");
         let body = f.split("\n}\n").next().unwrap_or(f);
         assert!(body.contains("address_row(\"third_place\", \"call_librarian\")"), "the destination must come from the table");
@@ -33783,7 +33836,7 @@ mod third_place_return_tests {
     /// The Third Place is launched WITH its mount (no longer mute), and with that mount only.
     #[test]
     fn the_third_place_is_launched_with_its_own_mount() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn spawn_claude_pane(").nth(1).expect("spawn_claude_pane moved");
         let body = f.split("\n}\n").next().unwrap_or(f);
         assert!(body.contains("mcp::config_path_third_place()"), "the Third Place must be given its own config");
@@ -33794,7 +33847,7 @@ mod third_place_return_tests {
     /// unidentified /mcp, and its call_librarian (the landing's ring, row 5) would be refused there.
     #[test]
     fn harmonia_is_launched_with_its_own_mount() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let f = src.split("fn spawn_claude_pane(").nth(1).expect("spawn_claude_pane moved");
         let body = f.split("\n}\n").next().unwrap_or(f);
         assert!(body.contains("else if pane_id == HARMONIA_SID { mcp::config_path_harmonia() }"), "Harmonia must be given its own config");
@@ -33899,7 +33952,7 @@ mod keep_warm_visit_tests {
         b.answers.insert("seat-lib".to_string(), "a long quiet".to_string());
         let both = seat_visit_text(&b, "seat-lib");
         assert!(both.find("not kept").unwrap() < both.find("«a long quiet»").unwrap(), "the notice comes first in the slot: {both}");
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let harvest = src.split("fn keep_warm_harvest(").nth(1).unwrap().split("\n}\n").next().unwrap();
         assert!(harvest.contains("Some(rule) => { b.refused.insert(pane.clone(), rule);"), "the harvest books the refusal for that seat");
         let send = src.split("fn keep_warm_send(").nth(1).unwrap().split("\n}\n").next().unwrap();
@@ -33975,7 +34028,7 @@ mod keep_warm_visit_tests {
         let after_work = [user(&format!("{} (letter 0a1b2c3d)", visit_text(None))), asst("ok"), user("[chair:MAIN] the next packet")].join("\n");
         let mut st = tail_visit_resume(&after_work);
         assert_eq!(extract_turn_tracked(&reply, &mut st).map(|(_, t)| t).as_deref(), Some("rain on the window"));
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let tailer = src.split("fn start_tailer(").nth(1).unwrap().split("\n}\n").next().unwrap();
         assert!(tailer.contains("visit_state = tail_visit_resume(&read_before(&path, offset));"), "the tailer derives its visit memory when it resumes");
     }
@@ -34005,7 +34058,7 @@ mod keep_warm_visit_tests {
     /// WIRING for finding 2: the clock is read BEFORE the inject, the visit carries the nonce, and the harvest reads by the nonce.
     #[test]
     fn the_send_carries_a_nonce_and_the_harvest_reads_by_it() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let send = src.split("fn keep_warm_send(").nth(1).unwrap().split("\n}\n").next().unwrap();
         let clock = send.find("let sent_ms = ").expect("the send reads its clock");
         assert!(clock < send.find("inject_to_pane(").unwrap(), "the clock is read before the inject");
@@ -34025,7 +34078,7 @@ mod keep_warm_visit_tests {
     /// WIRING: keep_warm_send sends a seat its visit and the Third Place its hour, and every refusal row carries no words.
     #[test]
     fn keep_warm_sends_visits_and_its_refusal_rows_carry_no_words() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let send = src.split("fn keep_warm_send(").nth(1).expect("keep_warm_send moved");
         let send = send.split("\n}\n").next().unwrap_or(send);
         assert!(send.contains("visit_text(") && send.contains("visit_hour_text("), "the send composes visits");
@@ -34049,7 +34102,7 @@ mod keep_warm_visit_tests {
     /// (`let go: fn(..) = <name>;`) names it with no `(` after. src/bin/* are other binaries and cannot reach it.
     #[test]
     fn visit_third_place_has_one_caller_and_the_tick_never_starts_it() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let exec = concat!("visit_third_place", "_exec(");
         let name = concat!("visit_third_place", "_exec");
         let mut named = Vec::new();
@@ -34059,7 +34112,9 @@ mod keep_warm_visit_tests {
             let text = fs::read_to_string(&p).unwrap_or_else(|err| panic!("read {}: {err}", p.display()));
             for _ in text.matches(name) { named.push(p.file_name().unwrap().to_string_lossy().into_owned()); }
         }
-        assert_eq!(named, ["main.rs", "main.rs"], "the bare name in src/*.rs: the fn itself and exactly one caller");
+        // AMENDED, by the split: the fn and its one caller are each in one of the app's own files, which need not be the same file
+        assert_eq!(named.len(), 2, "the bare name in src/*.rs: the fn itself and exactly one caller, found in {named:?}");
+        assert!(named.iter().all(|n| APP_FILES.contains(&n.as_str())), "named outside the app's own files: {named:?}");
         let arm = src.split(concat!("mcp::ChairCmd::", "VisitThirdPlace { from, line, reply } => {")).nth(1).expect("no arm for the verb");
         assert!(arm.split("\n                        }\n").next().unwrap().contains(exec), "the one caller is the verb's arm");
         let tick = src.split("fn keep_warm_tick(").nth(1).unwrap().split("\n}\n").next().unwrap();
@@ -34137,7 +34192,7 @@ mod owed_visit_tests {
     /// pane is the one inject of `text`, and every text it can carry is a plain line that is not a slash command.
     #[test]
     fn the_guard_the_visit_path_only_changes_what_a_visit_says() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let body = |sig: &str| src.split(sig).nth(1).unwrap_or_else(|| panic!("{sig} moved")).split("\n}\n").next().unwrap().to_string();
         let send = body("fn keep_warm_send(");
         let path = [send.clone(), body("fn owed_work_text("), body("fn owed_visit_choice("), body("fn owed_state_from_json("), body("fn read_owed_state(")].join("\n");
@@ -34239,7 +34294,7 @@ mod next_pass_visit_tests {
     /// The D628 guard, held for this path too: the chair's work turn changes only what the one inject SAYS.
     #[test]
     fn the_guard_the_next_pass_path_only_changes_what_the_chairs_visit_says() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
         let body = |sig: &str| src.split(sig).nth(1).unwrap_or_else(|| panic!("{sig} moved")).split("\n}\n").next().unwrap().to_string();
         let path = [body("fn next_pass_work_for("), body("fn next_pass_from_json("), body("fn read_next_pass(")].join("\n");
         for banned in ["/compact", "/clear", "/resume", "restart", "respawn", "relaunch", "kill_pane", "close_pane", "spawn_claude_pane",
@@ -34323,7 +34378,7 @@ mod interrupted_status_tests {
 
     #[test]
     fn the_live_paths_read_it_the_tailer_notes_the_line_and_pane_state_relabels() {
-        let src = include_str!("main.rs");
+        let src = crate::app_src();
         let body = |name: &str| { let at = src.find(name).expect(name); &src[at..at + src[at..].find("\n}\n").expect("end")] };
         assert!(body("fn start_tailer(").contains("note_interrupt(&pane_id, &v)"), "the tailer notes the transcript's interrupt line");
         let ps = body("fn pane_state(");
@@ -34373,7 +34428,7 @@ mod pane_build_dir_tests {
     }
     #[test]
     fn the_spawn_sets_cargo_target_dir_from_the_pane_letter_and_never_over_one_already_set() {
-        let s = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap();
+        let s = crate::read_app_src().unwrap();
         let spawn = &s[s.find("fn spawn_claude_pane(").expect("the spawn")..];
         let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
         let block = "    let scratch = scratch_root();\n    if std::env::var_os(\"CARGO_TARGET_DIR\").is_none() {\n        if let Some(dir) = pane_build_dir(scratch.as_deref(), read_letters().get(&pane_id).map(String::as_str)) {\n            cmd.env(\"CARGO_TARGET_DIR\", &dir);";
@@ -34385,7 +34440,7 @@ mod pane_build_dir_tests {
         let root = Path::new(r"C:\consonance-scratch");
         assert_eq!(shared_tools_dir(Some(root)), Some(root.join(".tools").join("node_modules")));
         assert_eq!(shared_tools_dir(None), None, "no scratch root, no NODE_PATH");
-        let s = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap();
+        let s = crate::read_app_src().unwrap();
         let spawn = &s[s.find("fn spawn_claude_pane(").expect("the spawn")..];
         let spawn = &spawn[..spawn.find("\n}\n").unwrap()];
         assert!(spawn.contains("    if std::env::var_os(\"NODE_PATH\").is_none() {\n        if let Some(dir) = shared_tools_dir(scratch.as_deref()) {\n            cmd.env(\"NODE_PATH\", &dir);"), "every seat, guarded by an existing NODE_PATH");
@@ -34398,7 +34453,7 @@ mod pane_build_dir_tests {
 #[cfg(test)]
 mod retire_wiring_tests {
     fn src() -> String {
-        std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap().replace("\r\n", "\n")
+        crate::read_app_src().unwrap().replace("\r\n", "\n")
     }
     fn body(s: &str, head: &str) -> String {
         let f = s.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test"));
@@ -34597,7 +34652,7 @@ mod harmonia_tests {
     use super::*;
     const CORE: &str = "# Harmonia core (fixture)\n\nThe lander's verbs and its one ring.\n";
     fn src() -> String {
-        std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/main.rs")).unwrap().replace("\r\n", "\n")
+        crate::read_app_src().unwrap().replace("\r\n", "\n")
     }
     fn body(s: &str, head: &str) -> String {
         let f = s.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test"));
@@ -34786,7 +34841,7 @@ mod l370_fixed_seat_retire_tests {
     use super::*;
 
     fn src() -> String {
-        fs::read_to_string("src/main.rs").expect("read main.rs").replace("\r\n", "\n")
+        crate::read_app_src().expect("read main.rs").replace("\r\n", "\n")
     }
     fn body(s: &str, header: &str) -> String {
         // anchored at a line start: the definition, never this module's own text naming it (the first red run passed 2 rows that way)
@@ -35013,7 +35068,7 @@ mod d740_talk_wiring_tests {
     use super::*;
 
     fn src() -> String {
-        fs::read_to_string("src/main.rs").expect("read main.rs").replace("\r\n", "\n")
+        crate::read_app_src().expect("read main.rs").replace("\r\n", "\n")
     }
     fn body(s: &str, header: &str) -> String {
         let f = s.split(&format!("\n{header}")).nth(1).unwrap_or_else(|| panic!("{header} is not defined")).to_string();
@@ -35130,7 +35185,7 @@ mod d739_hand_off_tests {
     use super::*;
 
     fn src() -> String {
-        fs::read_to_string("src/main.rs").expect("read main.rs").replace("\r\n", "\n")
+        crate::read_app_src().expect("read main.rs").replace("\r\n", "\n")
     }
     fn body(s: &str, header: &str) -> String {
         let f = s.split(&format!("\n{header}")).nth(1).unwrap_or_else(|| panic!("{header} is not defined")).to_string();
@@ -35285,7 +35340,7 @@ mod l374_seat_close_tests {
     use super::*;
 
     fn src() -> String {
-        fs::read_to_string("src/main.rs").expect("read main.rs").replace("\r\n", "\n")
+        crate::read_app_src().expect("read main.rs").replace("\r\n", "\n")
     }
     fn body(s: &str, head: &str) -> String {
         let f = s.split(head).nth(1).unwrap_or_else(|| panic!("{head} moved — re-point this test"));

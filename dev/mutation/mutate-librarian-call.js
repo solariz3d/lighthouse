@@ -9,7 +9,7 @@
  *   gated       — only the librarian's mount may call it, and refusals are audited
  *   attributed  — "[librarian:LIB]", never "[chair:MAIN]" (the 2026-08-22 incident, as a rule)
  *
- * Spans main.rs AND mcp.rs, because the guards do. Anchors are normalised to LF before matching.
+ * Spans the app's own files (app-src.js) AND mcp.rs, because the guards do. Anchors are normalised to LF before matching.
  *
  * BASELINE: this harness does NOT require a green suite. `shelf_tests::the_shelf_reaches_the_intake`
  * is red at HEAD for an unrelated reason (the librarian intake orders the shelf before the room it
@@ -25,10 +25,11 @@ const { spawnSync } = require('child_process');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const TAURI = path.join(REPO, 'consonance', 'src-tauri');
-const FILES = {
-  main: path.join(TAURI, 'src', 'main.rs'),
-  mcp: path.join(TAURI, 'src', 'mcp.rs'),
-};
+const SRC_DIR = path.join(TAURI, 'src');
+const { APP_FILES } = require('../../consonance/tools/app-src.js');
+// A mutant's `file` is 'mcp', or 'main' for the app's own files: the one of them that holds the anchor is found below.
+const FILES = { mcp: path.join(SRC_DIR, 'mcp.rs') };
+for (const f of APP_FILES) FILES[f] = path.join(SRC_DIR, f);
 
 const MUTANTS = [
   // ---- gated ----
@@ -111,20 +112,21 @@ try {
   console.log('baseline: ' + base.how + (base.failed ? '  [' + base.failed + ' pre-existing red, mutants must beat this]' : '') + '\n');
 
   for (const mut of MUTANTS) {
-    const src = ORIGINAL[mut.file].lf;
-    if (!src.includes(mut.from)) {
+    const holds = (mut.file === 'main' ? APP_FILES : [mut.file]).filter((k) => ORIGINAL[k].lf.includes(mut.from));
+    if (holds.length !== 1) {
       notApplied++;
       console.log('NOT APPLIED  [' + mut.file + '] ' + mut.name);
-      console.log('             anchor absent — proves NOTHING, do not count it as a pass');
+      console.log('             anchor in ' + holds.length + ' files, not one — proves NOTHING, do not count it as a pass');
       continue;
     }
-    writeMutated(mut.file, src.replace(mut.from, mut.to));
+    const file = holds[0];
+    writeMutated(file, ORIGINAL[file].lf.replace(mut.from, mut.to));
     applied++;
     const r = runSuite();
     if (r.failed === null) { unclassified++; console.log('UNCLASSIFIED ' + mut.name + '  (' + r.how + ')'); }
     else if (r.failed > base.failed) { caught++; console.log('caught       ' + mut.name + '  (' + r.how + ')'); }
     else { console.log('SURVIVED     ' + mut.name + '  (' + r.how + ')'); }
-    restore(mut.file);
+    restore(file);
   }
 } finally {
   for (const k of Object.keys(FILES)) restore(k);

@@ -26,7 +26,7 @@ const path = require('node:path');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const BRIEF = path.join(REPO, 'consonance', 'src-tauri', 'brief', 'LIBRARIAN.md');
-const MAIN_RS = path.join(REPO, 'consonance', 'src-tauri', 'src', 'main.rs');
+const { readAppSrc } = require('./app-src.js');
 const NOTES_DIR = path.join(REPO, 'exo_memory', 'librarian');
 
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -59,7 +59,7 @@ test('the brief points the seat at exo_memory/librarian/, not at an instance-loc
 });
 
 test('corpus_shelf() carries the librarian directory, so a fresh wake holds its own last notes', () => {
-  const src = read(MAIN_RS);
+  const src = readAppSrc();
   const order = src.match(/let order: \[\(&str, bool, bool\); \d+\] = \[([\s\S]*?)\];/);
   assert.ok(order, 'could not find corpus_shelf order[] in main.rs');
   assert.ok(order[1].includes('"librarian"'),
@@ -67,7 +67,7 @@ test('corpus_shelf() carries the librarian directory, so a fresh wake holds its 
 });
 
 test('the librarian directory is carried NEWEST-FIRST — an inheritance is the most recent one', () => {
-  const src = read(MAIN_RS);
+  const src = readAppSrc();
   const order = src.match(/let order: \[\(&str, bool, bool\); \d+\] = \[([\s\S]*?)\];/);
   assert.match(order[1], /\("librarian",\s*true,\s*true\)/,
     'librarian must be (newest-first, carried): it is the seat\'s own restore point');
@@ -76,7 +76,7 @@ test('the librarian directory is carried NEWEST-FIRST — an inheritance is the 
 test('the declared arity of order[] matches the number of entries in it', () => {
   // A stale `; 9]` against 10 entries does not compile, but the reverse -- adding an entry and
   // bumping the count without adding the directory -- is a silent no-op. Count them.
-  const src = read(MAIN_RS);
+  const src = readAppSrc();
   const m = src.match(/let order: \[\(&str, bool, bool\); (\d+)\] = \[([\s\S]*?)\];/);
   const declared = parseInt(m[1], 10);
   const actual = (m[2].match(/\(\s*"[^"]*"\s*,\s*(?:true|false)\s*,\s*(?:true|false)\s*\)/g) || []).length;
