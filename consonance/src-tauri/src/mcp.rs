@@ -2861,12 +2861,12 @@ mod tests {
 }
 
 /// The path one seat's connection comes in on, made at this run and given in the config written for that seat. Used by the config and
-/// the route alike. Any other path under `/mcp` is the unidentified mount.
+/// the route alike; one plain word for a letter, which is the shape tools/heavy-run.js posts through. Any other path under `/mcp` is the unidentified mount.
 fn seat_route(mount: &str) -> String {
     static KEYS: std::sync::OnceLock<Mutex<HashMap<String, String>>> = std::sync::OnceLock::new();
     let mut keys = crate::harvest_guard::recover(KEYS.get_or_init(|| Mutex::new(HashMap::new())).lock());
     let key = keys.entry(mount.to_string()).or_insert_with(|| uuid::Uuid::new_v4().simple().to_string());
-    format!("/mcp/{mount}/{key}")
+    format!("/mcp/{mount}{key}")
 }
 
 #[cfg(test)]
@@ -2877,9 +2877,10 @@ mod seat_route_tests {
     fn a_seats_path_is_made_at_this_run_and_is_its_own() {
         let a = seat_route("A");
         assert_eq!(a, seat_route("A"), "the config and the route must name one path");
-        assert!(a.starts_with("/mcp/A/") && a.len() >= "/mcp/A/".len() + 32, "{a}");
-        let key = |p: &str| p.rsplit('/').next().unwrap().to_string();
-        assert_ne!(key(&a), key(&seat_route("B")), "one seat's path gives another's");
+        assert!(a.starts_with("/mcp/A") && a.len() >= "/mcp/A".len() + 32, "{a}");
+        assert_ne!(a["/mcp/A".len()..], seat_route("B")["/mcp/B".len()..], "one seat's path gives another's");
+        // tools/heavy-run.js posts through a waiting seat's own path, and takes one that is a single plain word after /mcp/
+        assert!(a["/mcp/".len()..].chars().all(|c| c.is_ascii_alphanumeric()), "{a}: a waiting seat could not post through it");
     }
 
     #[test]
@@ -7471,13 +7472,17 @@ mod pull_seat_tests {
     }
 
     fn raised_at(identity: Option<&str>, target: Option<&str>) -> PullRequest {
+        raised_as(identity, target, Some("librarian"))
+    }
+
+    fn raised_as(identity: Option<&str>, target: Option<&str>, from: Option<&str>) -> PullRequest {
         let _room = BoardRoom::take();
         let (p, mut rx) = tokio::sync::mpsc::unbounded_channel();
         let (c, _) = tokio::sync::mpsc::unbounded_channel();
         let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
             Arc::new(std::sync::atomic::AtomicBool::new(false)));
         let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
-        let args = RaisePullArgs { target: target.map(|t| t.into()), kind: None, intensity: None, why: "a question for the chair".into(), from: Some("librarian".into()) };
+        let args = RaisePullArgs { target: target.map(|t| t.into()), kind: None, intensity: None, why: "a question for the chair".into(), from: from.map(|f| f.into()) };
         rt.block_on(s.raise_pull(Parameters(args))).expect("raise_pull refused");
         rx.try_recv().expect("the pull was not queued")
     }
@@ -7499,6 +7504,7 @@ mod pull_seat_tests {
     #[test]
     fn a_pull_shows_the_name_of_its_connection_never_the_typed_one() {
         assert_eq!(raised(Some("Q")).from, "Q", "the typed name reached the board and the message");
+        assert_eq!(raised_as(Some("Q"), Some("M"), None).from, "Q", "a name left out is the connection's too");
         assert_eq!(raised(Some(HARMONIA_MOUNT)).from, "harmonia");
         assert_eq!(raised(None).from, "unattributed", "a connection with no mount has no name to show");
     }

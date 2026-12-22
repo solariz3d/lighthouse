@@ -1269,6 +1269,10 @@ fn resume_pane(
         }
         plog(&format!("resume pane={pane} warmed={warmed} jsonl_existed={jsonl_existed} -> fresh"));
         let session = spawn_claude_pane(app, pane.clone(), cwd.clone(), false, skip_perms)?;
+        let session = match refused {
+            Some(_) => still_up(session)?,
+            None => session,
+        };
         // a pane that went fresh on purpose has nothing to explain; any other one says what it woke without
         if refused.is_some() || !retired {
             if let Some(text) = came_up_fresh_row(&letter, refused, capture_rides(&cwd, warmed), &capture_text_path(&pane)) {
@@ -2198,7 +2202,7 @@ fn retire_respawn(app: &AppHandle, pane: &str, cwd: &str) -> Result<bool, String
             drop(attempt); // the thread, the marker and the waiting messages, before the hold on the pane is let go
             // the pane lets go of its hold, back to dead with its ↻ (ui/term.js `onPaneExit`)
             let _ = app.emit("pane-exit", serde_json::json!({ "pane": pane, "code": serde_json::Value::Null, "action": "reopen_failed" }));
-            Err(e)
+            Err(format!("its fresh start failed: {e}; its thread is back where it was and what waits for it is kept, and ↻ on its pane starts it"))
         }
     };
     harvest_guard::recover(reopening().lock()).remove(pane);
@@ -2232,7 +2236,7 @@ fn claim_start(pane: &str) -> Option<StartClaim> {
 impl StartClaim {
     /// Was the pane closed since this start began?
     fn closed(&self) -> bool {
-        harvest_guard::recover(starting().lock()).get(&self.pane).copied().unwrap_or(false)
+        closed_meanwhile(&self.pane)
     }
 }
 impl Drop for StartClaim {
@@ -2245,6 +2249,9 @@ fn note_closed(pane: &str) {
     if let Some(closed) = harvest_guard::recover(starting().lock()).get_mut(pane) {
         *closed = true;
     }
+}
+fn closed_meanwhile(pane: &str) -> bool {
+    harvest_guard::recover(starting().lock()).get(pane).copied().unwrap_or(false)
 }
 fn start_under_way(pane: &str) -> bool {
     harvest_guard::recover(starting().lock()).contains_key(pane)
@@ -2267,6 +2274,11 @@ fn set_aside() -> &'static Mutex<HashMap<String, SetAside>> {
 static START_FAILED: std::sync::OnceLock<Mutex<HashSet<String>>> = std::sync::OnceLock::new();
 fn failed_starts() -> &'static Mutex<HashSet<String>> {
     START_FAILED.get_or_init(|| Mutex::new(HashSet::new()))
+}
+/// The panes whose retire marker a failed start put back.
+static PUT_BACK: std::sync::OnceLock<Mutex<HashSet<String>>> = std::sync::OnceLock::new();
+fn markers_put_back() -> &'static Mutex<HashSet<String>> {
+    PUT_BACK.get_or_init(|| Mutex::new(HashSet::new()))
 }
 
 /// The retire marker read and spent, the conversation moved, and both remembered so a failed start can put them back. True when the
@@ -2329,18 +2341,26 @@ fn put_back(data: &Path, pane: &str) -> Vec<String> {
         let m = retire::marker_path(data, pane);
         if !m.exists() {
             let put = retire::mark(data, pane, &why).and_then(|()| fs::OpenOptions::new().write(true).open(&m)?.set_modified(at));
-            if let Err(e) = put {
-                said.push(format!("its go-fresh marker could not be put back ({e}), so it resumes"));
+            match put {
+                Ok(()) => {
+                    harvest_guard::recover(markers_put_back().lock()).insert(pane.to_string());
+                }
+                Err(e) => said.push(format!("its go-fresh marker could not be put back ({e}), so it resumes")),
             }
         }
     }
     said
 }
 
-/// A start of this pane is in: what it set aside stays aside, and nothing waits for another start.
+/// A start of this pane is in: what it set aside stays aside, and nothing waits for another start. A marker an earlier failure put
+/// back goes too: either this start spent it, or the seat resumed and its newer work must not be set aside by the old go-fresh.
 fn forget_failed_start(pane: &str) {
     harvest_guard::recover(set_aside().lock()).remove(pane);
     harvest_guard::recover(failed_starts().lock()).remove(pane);
+    if harvest_guard::recover(markers_put_back().lock()).remove(pane) && retire::marker_path(&data_dir(), pane).exists() {
+        retire::unmark(&data_dir(), pane);
+        plog(&format!("goes fresh pane={pane} dropped: it resumed after the fresh start failed"));
+    }
 }
 fn note_failed_start(pane: &str) {
     harvest_guard::recover(failed_starts().lock()).insert(pane.to_string());
@@ -2374,6 +2394,9 @@ impl Drop for StartAttempt {
 fn start_failed(app: &AppHandle, pane: &str) {
     for line in put_back(&data_dir(), pane) {
         chair_audit(app, format!("{}: its start failed, and {line}", short_id(pane)));
+    }
+    if closed_meanwhile(pane) {
+        return refuse_waiting_at_close(app, pane);
     }
     note_failed_start(pane);
     let waiting = app.state::<Inbox>().depth(pane);
@@ -2423,9 +2446,7 @@ fn closed_while_starting(app: &AppHandle, pane: &str, claim: &StartClaim) -> boo
 
 /// A closed pane has no next start to wait for, so what waited is refused by name and each sender told.
 fn refuse_waiting_at_close(app: &AppHandle, pane: &str) {
-    if harvest_guard::recover(failed_starts().lock()).remove(pane) {
-        return refuse_held_after_failed_respawn(app, pane); // the same refusal, in the words of a start that failed
-    }
+    harvest_guard::recover(failed_starts().lock()).remove(pane);
     let gate = pane_exit::ExitGate::Refuse(pane_exit::PaneExit { pid: None, code: None, at_ms: 0 });
     let short = short_id(pane);
     for (text, label, waited, withdrawn) in app.state::<Inbox>().take_refused(pane, gate, Instant::now()) {
@@ -2447,12 +2468,33 @@ fn fresh_after_refusal(app: &AppHandle, pane: &str, cwd: &str, skip_perms: bool,
     let jsonl = pane_jsonl(pane, cwd);
     let kept_at = if jsonl.exists() { set_aside_refused(pane, &jsonl)?.display().to_string() } else { "nowhere: it is gone from disk".to_string() };
     let rides = fixed_seat_cwd(pane).is_none() && capture_rides(cwd, warm_resume_brief(pane, cwd));
-    let session = spawn_claude_pane(app.clone(), pane.to_string(), cwd.to_string(), false, skip_perms)?;
+    let session = still_up(spawn_claude_pane(app.clone(), pane.to_string(), cwd.to_string(), false, skip_perms)?)?;
     let name = read_letters().get(pane).cloned().unwrap_or_else(|| short_id(pane).to_string());
     if let Some(row) = came_up_fresh_row(&name, Some(&why), rides, &capture_text_path(pane)) {
         chair_audit(app, format!("{row}. The refused conversation is kept at {kept_at}"));
     }
     Ok(session)
+}
+
+/// Is a child still running at the end of the window? `ended` is asked all through it.
+fn stays_up(ended: &mut dyn FnMut() -> bool, window: Duration) -> bool {
+    let t0 = Instant::now();
+    while t0.elapsed() < window {
+        if ended() {
+            return false;
+        }
+        std::thread::sleep(Duration::from_millis(100).min(window));
+    }
+    true
+}
+/// The fresh start behind a refused resume counts only once it has stayed up for the same window. One that ends too shows the trouble
+/// was not the conversation, so it is a failed start and the conversation goes back. A child that cannot be looked up is let live.
+fn still_up(session: PtySession) -> Result<PtySession, String> {
+    let Some(pid) = session.pid else { return Ok(session) };
+    if stays_up(&mut || matches!(proc_listed(pid), sync_launch::Listing::Gone), RESUME_CONFIRM) {
+        return Ok(session);
+    }
+    Err("it could not resume, and the fresh start after that ended at once too".into())
 }
 
 /// Did the brief just written carry the pane's captured conversation? A builder on its core gets the core alone.
@@ -4641,7 +4683,7 @@ mod l370_fixed_seat_retire_tests {
         assert!(at("(format!(\"the respawn FAILED") < at("), true)"), "the Err arm says it failed");
         assert!(at("drop(attempt);") < at("reopening().lock()).remove(sid)"));
         assert!(!b.contains("refuse_held_after_failed_respawn("), "what waited is refused instead of kept");
-        assert!(body(&s, "fn refuse_waiting_at_close(").contains("return refuse_held_after_failed_respawn(app, pane);"));
+        assert!(body(&s, "fn refuse_waiting_at_close(").contains(".take_refused("), "a close after it refuses what waited");
         let r = body(&s, "fn refuse_held_after_failed_respawn(");
         assert!(r.contains(".take_refused(sid, gate, Instant::now())"), "it takes what was held");
         assert!(r.contains("refusals_after_failed_respawn(short_id(sid), held)"));
@@ -5169,6 +5211,53 @@ mod failed_start_tests {
         assert!(r.contains(".take_refused(") && r.contains("tell_refused_sender("), "{r}");
         // tools/chain-status.js pairs a message's last row with its QUEUED row by these openings
         assert!(r.contains("WITHDRAWN NOT DELIVERED -> {short} (queued ") && r.contains("REFUSED NOT DELIVERED -> {short} (queued "), "{r}");
+    }
+
+    /// The pane is gone, so its senders are not sent to a button on it.
+    #[test]
+    fn a_closed_panes_senders_are_told_it_was_closed() {
+        let r = body(&src(), "fn refuse_waiting_at_close(");
+        assert!(!r.contains("refuse_held_after_failed_respawn("), "the senders are told to reopen a pane that is closed");
+        assert!(r.contains("failed_starts().lock()).remove(pane)"), "the closed pane still counts as waiting for its next start");
+    }
+
+    /// A pane closed while a start ran that then failed has no next start either.
+    #[test]
+    fn a_failed_start_of_a_closed_pane_keeps_nothing_waiting() {
+        let b = body(&src(), "fn start_failed(");
+        assert!(at(&b, "if closed_meanwhile(pane) {\n        return refuse_waiting_at_close(app, pane);") < at(&b, "note_failed_start("), "{b}");
+    }
+
+    /// A seat that resumes the conversation a failed fresh start gave back goes on working in it, so the old go-fresh is over.
+    #[test]
+    fn a_marker_put_back_does_not_outlive_the_resume_that_follows() {
+        let _g = DirsGuard::take();
+        let root = scratch("resumed");
+        let (cwd, transcript, data) = marked_seat(&root, "pane-resumed");
+        retire_in(&data, &root, "pane-resumed", &cwd);
+        put_back(&data, "pane-resumed");
+        assert!(retire::marker_path(&data, "pane-resumed").exists(), "premise: the marker is back");
+        forget_failed_start("pane-resumed");
+        assert!(!retire::marker_path(&data, "pane-resumed").exists(), "the next launch would set the newer work aside");
+        assert!(transcript.exists());
+        // a marker no failed start put back is left alone
+        retire::mark(&data, "pane-resumed", "hand-off").unwrap();
+        forget_failed_start("pane-resumed");
+        assert!(retire::marker_path(&data, "pane-resumed").exists(), "a go-fresh still asked for was dropped");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    /// An early end of a resume may have nothing to do with the conversation. The fresh start behind it then ends as well.
+    #[test]
+    fn a_fresh_start_that_ends_at_once_is_a_failed_start() {
+        let mut looks = 0;
+        assert!(!stays_up(&mut || { looks += 1; looks > 2 }, Duration::from_secs(5)), "a child that ended counts as up");
+        assert!(stays_up(&mut || false, Duration::from_millis(20)));
+        let s = src();
+        let b = body(&s, "fn fresh_after_refusal(");
+        assert!(b.contains("still_up(spawn_claude_pane("), "the conversation stays set aside behind a seat that is not up");
+        let r = body(&s, "fn resume_pane(");
+        assert!(r.contains("Some(_) => still_up(") , "the launch's own fallback does not ask");
     }
 
     #[test]
