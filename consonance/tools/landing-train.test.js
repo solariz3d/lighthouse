@@ -698,3 +698,21 @@ test('the worktree: when git cannot say what is in it, nothing is reset', () => 
   fs.writeFileSync(path.join(path.resolve(w.wt, git(w.wt, 'rev-parse', '--git-dir')), 'index'), 'not an index');
   const r = run1(w); assert.equal(fs.readFileSync(path.join(w.wt, 'f.txt'), 'utf8'), 'by hand\n'); assert.match(r.stopped || '', /git/);
 });
+
+test('promotion: when an old file cannot be deleted after the new ones are in place, every new file stays and what is left over is named', async () => {
+  const { w, app, r, game } = await waiting('an old build\n', (x) => during(x, `fs.mkdirSync('build/bin',{recursive:true});fs.writeFileSync('build/bin/z.dll','new');`)); const z = path.join(path.dirname(app), 'z.dll'); await game.end();
+  const p = withFs('rmSync', (real, f, ...rest) => { if (/app\.bin\.replaced-/.test(String(f))) throw Object.assign(new Error('EPERM: in use'), { code: 'EPERM' }); return real(f, ...rest); }, () => T.promote(w.cfg, w.data, { wait: true }));
+  assert.deepEqual([fs.readFileSync(app, 'utf8').trim(), fs.readFileSync(z, 'utf8')], [r.sha, 'new'], J(p)); assert.deepEqual([p.done, /app\.bin\.replaced-/.test(J(p))], [true, true]);
+});
+
+test('promotion refused over a newer build goes through once that build is deleted, as the refusal says', async () => {
+  const { w, app, r, game } = await waiting('an old build\n'); fs.writeFileSync(app, 'built here just now\n'); await game.end();
+  assert.match(T.promote(w.cfg, w.data, { wait: true }).error, /delete it and run promote again/); fs.rmSync(app);
+  const p = T.promote(w.cfg, w.data, { wait: true }); assert.deepEqual([p.done, fs.readFileSync(app, 'utf8').trim()], [true, r.sha], J(p));
+});
+
+test('promotion whose launch check fails is not reported as done', async () => {
+  const { w, game } = await waiting('an old build\n'); await game.end();
+  const p = T.promote({ ...w.cfg, promote: { ...w.cfg.promote, launch_check: [process.execPath, '-e', "console.log('LAUNCH FAILED');process.exit(1)"] } }, w.data, { wait: true });
+  assert.deepEqual([p.done, /LAUNCH FAILED/.test(p.error || '')], [false, true], J(p));
+});

@@ -824,7 +824,7 @@ test('seal() leaves a lap that was held while it was being copied', async () => 
 test('seal() leaves a lap whole while a program has a file in it open', { skip: process.platform !== 'win32' && 'only Windows refuses to move a folder in use' }, async () => withRootAsync(async (root) => {
   const f = sealFixture(root), before = filesUnder(f.dir); let fd = null;
   try {
-    await assert.rejects(scratch.seal(f.dir, sealOpts(root, f, { afterCopy: () => { fd = fs.openSync(path.join(f.dir, 'out', 'trace.log'), 'a'); } })), /open/);
+    await assert.rejects(scratch.seal(f.dir, sealOpts(root, f, { afterCopy: () => { fd = fs.openSync(path.join(f.dir, 'out', 'trace.log'), 'a'); } })), /open in a program.*shell/);
     assert.deepStrictEqual(filesUnder(f.dir), before);
   } finally { if (fd !== null) fs.closeSync(fd); }
 }));

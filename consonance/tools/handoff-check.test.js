@@ -536,6 +536,12 @@ test('owed: list rows marked done with no sha read STALE in one line that names 
   assert.match(stale[0].text, /^2 list row\(s\).*L: read the settings.*L: carry the files/);
 });
 
+test('owed: a list row that is indented is read like the others', () => {
+  const work = room();
+  owedWithList(work, ['  - **L: an indented one** (L) owed: his word']);
+  assert.ok(find(hc.checkOwed(work), 'owed', 'OWED', 'L: an indented one (L) owed'), JSON.stringify(hc.checkOwed(work)));
+});
+
 test('owed: a list item this check cannot read as a row is said with its line number, never skipped', () => {
   const work = room();
   owedWithList(work, ['- remember to look at the other thing']);

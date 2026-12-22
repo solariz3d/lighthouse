@@ -221,7 +221,7 @@ function checkHooks(repo) {
 
 // ---- 5. owed ----------------------------------------------------------------------------------------------------------------------
 const LIST_ITEM = /^(?:[-*+]|\d+[.)])\s+/;
-const LIST_ROW = /^[-*+]\s+\*\*(.+?)\*\*\s*\(([^)]*)\)\s+(owed|building|done|declined|held|open)\b(.*)$/i;
+const LIST_ROW = /^\s*[-*+]\s+\*\*(.+?)\*\*\s*\(([^)]*)\)\s+(owed|building|done|declined|held|open)\b(.*)$/i;
 /** The rows of OWED.md in the file's order, and the list items after the table's start that do not read as rows: { rows, unread: [{ line, text }] }.
  *  Bullets above the table explain it. A list row's sha is the first one its text names, before any "Was:". */
 function readOwed(text) {

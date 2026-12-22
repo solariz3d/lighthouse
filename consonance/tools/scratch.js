@@ -186,7 +186,7 @@ function putBack(aside, p) {
 function removeLooked(p, look, before = () => {}) {
   const aside = asideName(p);
   try { renameSoon(p, aside); } catch (e) {
-    return e.code === 'ENOENT' ? { removed: false, why: 'gone already', at: null } : { removed: false, why: 'it, or a file in it, is open in a program (' + e.code + ')', at: p };
+    return e.code === 'ENOENT' ? { removed: false, why: 'gone already', at: null } : { removed: false, why: 'it, or something in it, is open in a program, or a shell is standing in it (' + e.code + ')', at: p };
   }
   const stay = (why) => { const no = putBack(aside, p); return { removed: false, why: no ? why + '; it is now at ' + aside + ', because it could not be put back (' + no + ')' : why, at: no ? aside : p }; };
   let why; try { why = look(aside); } catch (e) { why = 'it could not be read again (' + (e.code || e.message) + ')'; }

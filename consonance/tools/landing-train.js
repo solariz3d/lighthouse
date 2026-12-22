@@ -507,15 +507,17 @@ function promote(cfg, data, { wait = false, say = () => {} } = {}) {
   const head = sha(cfg.repo, cfg.base || 'main');
   const no = (error) => { const out = { done: false, error }; appendLog(data, { event: 'not-promoted', ...out }); say(error); return out; };
   if (head !== staged.sha) return no(`main has moved to ${String(head).slice(0, 7)} past the staged build of ${staged.sha.slice(0, 7)}; nothing promoted (the next landing stages its own)`);
-  let mismatched;
-  try { mismatched = putInPlace(cfg, dir, staged.files); } catch (e) { return no(`nothing promoted: ${e.message}`); }
+  let mismatched, leftover;
+  try { ({ mismatched, leftover } = putInPlace(cfg, dir, staged.files)); } catch (e) { return no(`nothing promoted: ${e.message}`); }
   let unstamped = null;
   if (p.stamp && !mismatched.length) {
     try { const at = path.join(cfg.repo, p.stamp); fs.mkdirSync(path.dirname(at), { recursive: true }); fs.writeFileSync(at, `${p.stamp_text || 'built by the landing train'} (${staged.sha.slice(0, 7)}, ${new Date().toISOString()})\n`); } catch (e) { unstamped = `the build is in place, and its stamp ${p.stamp} could not be written (${e.code || e.message}), so the launcher will build again`; }
   }
   const lc = p.launch_check && !mismatched.length ? run(p.launch_check, cfg.repo) : null;
-  const error = mismatched.length ? 'a copy was not byte-identical, so nothing was replaced' : unstamped;
-  const out = { done: !error, ...(error ? { error } : {}), files: staged.files.length, mismatched, built: staged.sha, head, launch_check: lc ? lc.text.trim().split(/\r?\n/).slice(-1)[0] : null };
+  const last = lc ? lc.text.trim().split(/\r?\n/).slice(-1)[0] : null;
+  const error = mismatched.length ? 'a copy was not byte-identical, so nothing was replaced' : unstamped || (lc && lc.code !== 0 ? `the build is in place, and its launch check failed (exit ${lc.code}): ${last}` : null);
+  const out = { done: !error, ...(error ? { error } : {}), files: staged.files.length, mismatched, built: staged.sha, head, launch_check: last, ...(leftover.length ? { leftover } : {}) };
+  if (leftover.length) say(`the build is in place; ${leftover.length} replaced file(s) could not be deleted and can go by hand: ${some(leftover)}`);
   appendLog(data, { event: 'promoted', ...out });
   say(`promoted ${staged.files.length} file(s)${mismatched.length ? `, ${mismatched.length} NOT byte-identical (no stamp written)` : ', byte-identical'}${out.launch_check ? `; launch check: ${out.launch_check}` : ''}`);
   return out;
@@ -523,11 +525,12 @@ function promote(cfg, data, { wait = false, say = () => {} } = {}) {
 
 /** Put the staged files in the main checkout, all of them or none: each is copied beside its place first, then what is there is moved aside, looked at,
  *  and the copy takes its name. Throws, with everything put back, when a file there changed since the landing (someone built it again, so it is newer),
- *  is in use, or cannot be written. -> the files whose copy was not byte-identical (nothing is replaced then) */
+ *  is in use, or cannot be written. Once every file is in place there is no way back and none is needed: an old file that cannot be deleted then is
+ *  only left over. -> { mismatched: the files whose copy was not byte-identical (nothing is replaced then), leftover: old files still on disk } */
 function putInPlace(cfg, dir, files) {
   const xs = files.map((f) => { const to = path.join(cfg.repo, f.rel); return { ...f, to, copy: `${to}.promoting-${process.pid}`, old: `${to}.replaced-${process.pid}` }; }), done = [];
-  /** Is what stands at `at` still what the landing saw there (or this very build already)? */
-  const newer = (x, at) => x.was !== undefined && !sameStat(statOf(at), x.was) && !(fs.existsSync(at) && digest(at) === x.sha256);
+  /** Does something stand at `at` that is not what the landing saw there, nor this very build? Nothing there is nothing to lose. */
+  const newer = (x, at) => x.was !== undefined && statOf(at) !== null && !sameStat(statOf(at), x.was) && digest(at) !== x.sha256;
   const changed = (rels) => new Error(`${some(rels)} changed in the main checkout after the landing, so it is newer than the staged build and stays. To put the staged build there all the same, delete it and run promote again`);
   try {
     const late = xs.filter((x) => newer(x, x.to)); if (late.length) throw changed(late.map((x) => x.rel));
@@ -537,20 +540,21 @@ function putInPlace(cfg, dir, files) {
       if (fs.existsSync(x.to)) fs.closeSync(fs.openSync(x.to, 'r+'));   // refused while a program runs from it
     }
     const mismatched = xs.filter((x) => digest(x.copy) !== x.sha256).map((x) => x.rel);
-    if (mismatched.length) return mismatched;
+    if (mismatched.length) return { mismatched, leftover: [] };
     for (const x of xs) {
       done.push(x);
       if (fs.existsSync(x.to)) { renameSoon(x.to, x.old); x.moved = true; if (newer(x, x.old)) throw changed([x.rel]); }
       renameSoon(x.copy, x.to); x.placed = true;
     }
-    for (const x of xs) if (x.moved) fs.rmSync(x.old, { force: true });
-    return [];
   } catch (e) {
     const stuck = [];
     for (const x of done.reverse()) { try { if (x.placed) renameSoon(x.to, x.copy); if (x.moved) renameSoon(x.old, x.to); } catch (_) { stuck.push(`${x.rel} is at ${x.old}`); } }
     e.message += stuck.length ? `. NOT put back: ${stuck.join('; ')}` : '. The main checkout\'s files are as they were';
     throw e;
   } finally { for (const x of xs) fs.rmSync(x.copy, { force: true }); }
+  const leftover = [];
+  for (const x of xs) if (x.moved) { try { fs.rmSync(x.old, { force: true }); } catch (_) { leftover.push(x.old); } }
+  return { mismatched: [], leftover };
 }
 
 /** After a kill between the fast-forward and the push: push what main already holds (after the scan), or clear a marker that is already true. */
