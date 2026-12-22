@@ -152,11 +152,16 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host ''
 Write-Host '  [3/3] Starting it...' -ForegroundColor Cyan
 try {
-  Start-Process $exe
+  $app = Start-Process $exe -PassThru
 } catch {
   Write-Host "  Windows would not start $exe" -ForegroundColor Red
   Write-Host "  $($_.Exception.Message)" -ForegroundColor Red
   Write-Host '  Nothing was launched.' -ForegroundColor Red
+  exit 1
+}
+# An exe that starts and dies at once has launched nothing either (launch.ps1's Watch-FirstSeconds).
+if ($app.WaitForExit(5000) -and $app.ExitCode -ne 0) {
+  Write-Host "  It started and closed again at once, with code $('0x{0:X8}' -f $app.ExitCode): $exe" -ForegroundColor Red
   exit 1
 }
 Write-Host '  Launched.' -ForegroundColor Green

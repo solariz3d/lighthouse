@@ -43,7 +43,7 @@ const CLOSABLE = ['librarian', 'harmonia', 'third_place'];
 
 /** The app: what runs behind the page. */
 function makeApp({ kept = [] } = {}) {
-  const app = { running: new Set(), readers: {}, roles: {}, calls: [], kept: [...kept], history: {} };
+  const app = { unread: new Set(), running: new Set(), readers: {}, roles: {}, calls: [], kept: [...kept], history: {} };
   const reads = (pane) => { app.readers[pane] = (app.readers[pane] || 0) + 1; };   // one per spawn; it outlives the pane while the transcript is on disk
   app.invoke = async (cmd, a = {}) => {
     app.calls.push([cmd, a]);
@@ -57,7 +57,7 @@ function makeApp({ kept = [] } = {}) {
     switch (cmd) {
       case 'list_kept_panes': return app.kept.map((k) => ({ ...k }));
       case 'resume_pane': if (app.running.has(a.pane)) throw 'pane already running'; app.running.add(a.pane); reads(a.pane); return { pane: a.pane, cwd: a.cwd, role: a.cwd.includes('sibling') ? 'committee' : 'human' };
-      case 'pty_kill': app.running.delete(a.pane); return null;
+      case 'pty_kill': app.running.delete(a.pane); if (app.unread.has(a.pane)) { app.readers[a.pane] = 0; app.unread.delete(a.pane); } return null;
       case 'pty_reopen': app.running.add(a.pane); return true;
       case 'set_pane_kept': app.kept = app.kept.filter((k) => k.pane !== a.pane); return null;
       case 'set_pane_role': app.roles[a.pane] = a.role; return null;
@@ -76,7 +76,7 @@ function makeApp({ kept = [] } = {}) {
 const settle = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setImmediate(r)); };
 
 /** One page load over `app`. `store` is the tab's sessionStorage; `type` is how the browser says the page came. */
-async function load(app, { store = new Map(), type = 'navigate', noStore = false } = {}) {
+async function load(app, { store = new Map(), type = 'navigate', noStore = false, ready = settle } = {}) {
   const ids = {}, listeners = {}, win = {}, asked = [];
   app.emit = (event, payload) => listeners[event] && listeners[event]({ payload });
   const byId = (id) => (ids[id] ||= new El());
@@ -95,7 +95,7 @@ async function load(app, { store = new Map(), type = 'navigate', noStore = false
       : { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) } };
   vm.createContext(ctx);
   vm.runInContext(TERM, ctx, { filename: 'term.js' });
-  await settle();
+  await ready();
   const panes = vm.runInContext('panes', ctx);
   const page = {
     panes, asked, listeners, ctx,
@@ -106,7 +106,7 @@ async function load(app, { store = new Map(), type = 'navigate', noStore = false
     press: async (pane, cls) => { const e = panes.get(pane).el.querySelector(cls); if (e.onclick) e.onclick(); await settle(); },
     chip: (pane) => panes.get(pane).el.querySelector('.prole'),
     /** F5: the page goes away and is loaded again; the app behind it does not notice. */
-    reload: async () => { for (const f of win.pagehide || []) f({}); const calls = app.calls.length; const next = await load(app, { store, type: 'reload', noStore }); next.calls = app.calls.slice(calls); return next; },
+    reload: async (o = {}) => { for (const f of win.pagehide || []) f({}); const calls = app.calls.length; const next = await load(app, { store, type: 'reload', noStore, ...o }); next.calls = app.calls.slice(calls); return next; },
     inBox: (id) => byId(id).kids.length,
   };
   return page;
@@ -154,6 +154,29 @@ t('✕ and wake work a second time too', async () => {
   await page.wake('librarian');
   for (let i = 0; i < 2; i++) { await page.press(s.pane, '.pclose'); await page.wake('librarian'); }
   assert.ok(app.running.has(s.pane) && page.panes.has(s.pane));
+  assert.strictEqual(app.readers[s.pane], 1);
+});
+for (const f5 of [false, true]) {
+  t(`a seat that went fresh and has said nothing since has lost its reader when it is closed: its wake button starts one${f5 ? ', also after F5' : ''}`, async () => {
+    const app = makeApp(), s = SEATS.harmonia;
+    let page = await load(app);
+    await page.wake('harmonia');
+    app.unread.add(s.pane);   // its transcript was set aside a while ago: main.rs ends the reader once the pane is closed too
+    page.listeners['pane-reopened']({ payload: { pane: s.pane, resume: false } });
+    if (f5) page = await page.reload();
+    await page.press(s.pane, '.pclose');
+    await page.wake('harmonia');
+    assert.ok(app.running.has(s.pane) && page.panes.has(s.pane));
+    assert.strictEqual(app.readers[s.pane], 1);
+  });
+}
+t('a seat that went fresh and has spoken since keeps its reader: its wake button starts no second one', async () => {
+  const app = makeApp(), page = await load(app), s = SEATS.harmonia;
+  await page.wake('harmonia');
+  page.listeners['pane-reopened']({ payload: { pane: s.pane, resume: false } });
+  page.listeners.turn({ payload: { pane: s.pane, role: 'assistant', text: 'hello' } });
+  await page.press(s.pane, '.pclose');
+  await page.wake('harmonia');
   assert.strictEqual(app.readers[s.pane], 1);
 });
 t('a seat that cannot be opened again leaves its button ready for another try', async () => {
@@ -256,12 +279,14 @@ t('F5: the live screen is drawn again, under the history, also when it arrives b
 });
 t('F5: a pane whose process had ended comes back ended, with its ↻, and its seat\'s button says so', async () => {
   const { page } = await reloaded({ before: async (app, p) => {
+    app.history['lib-00000'] = 'what it said';
     p.listeners['pty-exit']({ payload: 'lib-00000' }); p.listeners['pane-exit']({ payload: { pane: 'lib-00000', action: 'exited_again' } });
   } });
   const { el } = page.panes.get('lib-00000');
   assert.ok(el.classList.contains('dead') && el.querySelector('.preopen'), 'it looks alive');
   assert.match(page.label('librarian'), /EXITED/);
   assert.ok(!page.panes.get('pane-a').el.classList.contains('dead'));
+  assert.doesNotMatch(page.panes.get('lib-00000').term.text, /goes on below/, 'nothing goes on below an ended session');
 });
 t('F5 after ✕ on a seat: it stays closed, and its wake button still adds no second reader', async () => {
   const { app, page } = await reloaded({ before: (a, p) => p.press('lib-00000', '.pclose') });
@@ -278,6 +303,22 @@ t('F5 twice works as once', async () => {
   const { page } = await reloaded();
   assert.strictEqual((await page.reload()).panes.size, 7);
 });
+for (const [when, stuck, answered] of [['before the first pane is back', 'pane_letters', 0], ['half way through', 'pane_scrollback', 2]]) {
+  t(`F5 again while the page is still putting panes back (${when}): none is lost, and a closed seat is still known as closed`, async () => {
+    const { app, page } = await everyone(), real = app.invoke;
+    await page.press('lib-00000', '.pclose');
+    // the first reload never gets past this command
+    let left = answered;
+    app.invoke = (cmd, a) => (cmd === stuck && left-- <= 0 ? new Promise(() => {}) : real(cmd, a));
+    const half = await page.reload();
+    assert.ok(half.panes.size < 6, 'precondition: it is not finished, ' + half.panes.size);
+    app.invoke = real;
+    const last = await half.reload();
+    assert.deepStrictEqual([...last.panes.keys()].sort(), ['harm-0000', 'main-0000', 'pane-a', 'pane-b', 'pane-r', 'third-000']);
+    await last.wake('librarian');
+    assert.strictEqual(app.readers['lib-00000'], 1, 'the closed seat was forgotten');
+  });
+}
 t('F5 with no notes from the page before: the kept panes still come back', async () => {
   const app = makeApp({ kept: KEPT }), page = await load(app, { noStore: true });
   assert.strictEqual(page.panes.size, 3, 'precondition');

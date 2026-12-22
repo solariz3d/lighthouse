@@ -236,6 +236,14 @@ describe('restore-main.ps1', { concurrency: 4 }, () => {
     assert.match(r.stdout, /Windows would not start/);
   });
 
+  test('it does not say it launched when the app ends at once with a failure', async () => {
+    const w = world({ build: 'builds', appExit: -1073741515 });
+    const r = await restore(w);
+    assert.match(r.stdout, /0xC0000135/);
+    assert.doesNotMatch(r.stdout, /Launched\.|should resume/);
+    assert.strictEqual(r.status, 1);
+  });
+
   test('it does not say the kept thread comes back when there was none to keep', async () => {
     const w = world({ build: 'builds' });
     const r = await restore(w);

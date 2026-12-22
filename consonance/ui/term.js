@@ -197,6 +197,7 @@ function ensureListeners() {
   listen('turn', (e) => {
     const { pane, role, text } = e.payload;
     lastTurn.set(pane, { role, text });
+    if (panes.has(pane)) panes.get(pane).unread = false;   // it came out of the pane's transcript, so there is one
     // committee: capture a conscripted contributor's first assistant turn after broadcast
     if (convene && role === 'assistant' && convene.expecting.has(pane) && !convene.got.has(pane)) {
       convene.got.set(pane, text);
@@ -676,7 +677,8 @@ function setWakeMain(state) {
 
 // A seat closed with its ✕ goes back the way ↻ starts one (pty_reopen on the same pane), not through its spawn command. The app's
 // reader of the seat's transcript outlives the pane while the transcript is on disk; the spawn command starts another, and every
-// turn of that seat would then be posted and counted twice.
+// turn of that seat would then be posted and counted twice. The other way round for a seat that went fresh and has said nothing
+// since (`unread`): its transcript is gone, so its reader ends once it is closed, and only the spawn command starts one.
 const closedSeats = new Map();   // role -> { pane, cwd }
 async function reopenClosedSeat(role) {
   const seat = closedSeats.get(role);
@@ -1111,7 +1113,10 @@ async function closePane(id) {
   if (p) { try { p.term.dispose(); } catch (_) {} p.el.remove(); panes.delete(id); }
   // A seat gone by any path: hand its wake button back. It is disabled on wake and never
   // re-enabled on success, so without this a closed seat is unreachable until an app restart.
-  if (seat) { closedSeats.set(before.role, { pane: id, cwd: before.cwd || '' }); setSeatWake(before.role, 'idle'); }
+  if (seat) {
+    if (!before.unread) closedSeats.set(before.role, { pane: id, cwd: before.cwd || '' });
+    setSeatWake(before.role, 'idle');
+  }
   if (id === focusPaneId) focusPaneId = null;
   lastTurn.delete(id);
   updateConveneBtn();
@@ -1167,6 +1172,7 @@ function resetForReopen(p, resume) {
   p.sentCols = undefined;
   p.written = false;
   p.respawn = false;
+  p.unread = !resume;   // no transcript to resume: none until this session's first turn
   endStartHold(p);
 }
 
@@ -1547,8 +1553,10 @@ const cvs = document.getElementById('convsend'); if (cvs) cvs.onclick = broadcas
 // tab, so a new launch has none; the browser's own word that this load is a reload is asked as well, because a pane put back over
 // no process would look alive.
 const PANE_NOTES = 'consonance.panes';
+let notYetBack = [];   // panes noted by the page before this one and not on this page yet: a second F5 meanwhile must not lose them
 function notePanes() {
-  const list = [...panes].map(([pane, p]) => ({ pane, label: p.label, cwd: p.cwd, role: p.role, container: p.container, kept: p.kept, dead: p.el.classList.contains('dead') }));
+  const list = [...panes].map(([pane, p]) => ({ pane, label: p.label, cwd: p.cwd, role: p.role, container: p.container, kept: p.kept, dead: p.el.classList.contains('dead'), unread: !!p.unread }))
+    .concat(notYetBack);
   try { sessionStorage.setItem(PANE_NOTES, JSON.stringify({ panes: list, closed: [...closedSeats] })); } catch (_) { /* no notes: the kept panes still come back, see restoreKeptPanes */ }
 }
 window.addEventListener('pagehide', notePanes);
@@ -1565,7 +1573,7 @@ window.addEventListener('pagehide', notePanes);
 //
 // Cosmetic only, and labelled so it can never be read as live output: this is the record
 // of what was said, above a pane that is genuinely new below the divider.
-async function paintScrollback(id, reload) {
+async function paintScrollback(id, since = 'restart', now = 'the session below is new') {
   const p = panes.get(id);
   if (!p) return;
   let text = '';
@@ -1573,19 +1581,20 @@ async function paintScrollback(id, reload) {
   if (!text || !text.trim()) return;
   const dim = '\x1b[2m';
   const off = '\x1b[0m';
-  p.term.write(`${dim}── restored from capture · what was said before the ${reload ? 'page was reloaded' : 'restart'} ──${off}\r\n\r\n`);
+  p.term.write(`${dim}── restored from capture · what was said before the ${since} ──${off}\r\n\r\n`);
   // the capture is plain text with \n; a terminal needs \r\n or every line staircases
   p.term.write(text.replace(/\r?\n/g, '\r\n'));
-  p.term.write(`\r\n${dim}── end of history · the ${reload ? 'same session goes on below' : 'session below is new'} ──${off}\r\n\r\n`);
+  p.term.write(`\r\n${dim}── end of history · ${now} ──${off}\r\n\r\n`);
 }
 
 async function restoreKeptPanes() {
   const notes = notesOfReload();
+  if (notes) { notYetBack = notes.panes; for (const [role, seat] of notes.closed) closedSeats.set(role, seat); }   // before anything is waited for
   let kept;
   // Letters first: a restored pane must come back wearing the letter it was born with,
   // not whatever position it happens to take in the restore loop.
   await refreshPaneLetters();
-  if (notes) await putPanesBack(notes);
+  while (notes && notYetBack.length) await putBack(notYetBack.shift());
   // D696: an unreadable kept list skips the kept panes only (it used to return here); the three seats below still wake.
   try { kept = await inv('list_kept_panes'); } catch (e) { kept = null; }
   for (const k of (kept || [])) {
@@ -1620,11 +1629,6 @@ function notesOfReload() {
   return { panes: notes && Array.isArray(notes.panes) ? notes.panes : [], closed: notes && Array.isArray(notes.closed) ? notes.closed : [] };
 }
 
-async function putPanesBack(notes) {
-  for (const [role, seat] of notes.closed) closedSeats.set(role, seat);
-  for (const n of notes.panes) await putBack(n);
-}
-
 // One pane back on the page over the process it already has: what was said, then the live screen. The live screen comes by itself:
 // fitPane sends the pane's size once it is on the page, and the console draws its whole screen again on any size it is sent, the one
 // it already had included. That drawing is held until the history is written, or it would land first and the history over it; and it
@@ -1635,8 +1639,9 @@ async function putBack(n) {
   if (n.dead) markDead(n.pane);
   setSeatWake(n.role, n.dead ? 'exited' : 'awake');
   const p = panes.get(n.pane);
+  p.unread = !!n.unread;
   holdOutput(p);
-  await paintScrollback(n.pane, true);
+  await paintScrollback(n.pane, 'page was reloaded', n.dead ? 'its process has ended' : 'the same session goes on below');
   if (!n.dead) p.term.write('\r\n'.repeat(Math.ceil(window.innerHeight / (p.term.options.fontSize * p.term.options.lineHeight))));
   releaseOutput(p);
 }
