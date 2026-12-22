@@ -8,6 +8,9 @@ WHO HAS WHAT: A delivery, seats, mcp. B graph, graph_register, pane_exit, premis
 ## The job
 You get this once all six fix pieces are in. It is the last work before Harmonia.
 1. **Merge** the six fix branches (`a-d761-fix` … `p-d761-fix`) into a new branch `o-d761-names`, one at a time, `--no-ff`, and stop on a conflict you cannot settle by reading both sides. Rebuild `portable-paths.baseline.json` with its tool once, at the end.
+   Right after the merges, two seams:
+   - **F3, the graph.rs half:** apply `C:/consonance-scratch/e-d761-fix/exo_memory/handback/p-d761-fixE-E_2026-12-22_evidence/graph_rs_for_the_merge.patch` (E wrote it, I read it). It needs both B and E in. If B has changed `finish`, place it by hand: no row is written, the claim is given up, and any real red beside it still counts. Run its test.
+   - **p3#5, your page with C's record.rs:** a question queued in the middle of a job is seen as taken, and words about the old job are not its answer. If C lists its half as open, your time limit stands.
 2. **Read the five you did not write,** as a second reader: does each fix do what its finding needs, and does anything get worse? Only something that breaks or loses work goes back, to me. The rest is listed as open. Say that nobody has yet read yours; Harmonia will.
 3. **C5: take "retire" out of the code's own names** (58 .rs and .js files said it). Pick one plain word for each meaning and say which. Saved files, ledgers and logs keep their old words and are still read: a test holds that. Do it by script, in its own commit, so it can be undone alone.
 4. **C4:** compiler warnings to zero. Remove dead code only after looking for its callers; never just silence a warning.
