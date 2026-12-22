@@ -1,0 +1,107 @@
+{
+  "lap": "L398",
+  "base": {
+    "C:/Consonance/lighthouse": "521656c9bc41d145d531e4faeb5cdae2f29e07bf"
+  },
+  "nodes": [
+    {
+      "id": "rules",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l398_rules_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l398-rules-P_2026-12-22.md",
+      "allow": [
+        "consonance/src-tauri/brief/BUILDING.md",
+        "consonance/src-tauri/brief/COMMITTEE.md",
+        "consonance/src-tauri/brief/core/main.md",
+        "consonance/src-tauri/brief/core/shared.md",
+        "consonance/src-tauri/brief/core/builder.md",
+        "consonance/src-tauri/brief/core/harmonia.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "rustsuite",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_l398_rustsuite_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l398-rustsuite-A_2026-12-22.md",
+      "allow": [
+        "consonance/src-tauri/src/*.rs",
+        "consonance/src-tauri/src/bin/*.rs",
+        "consonance/src-tauri/tests/*.rs",
+        "consonance/src-tauri/Cargo.toml"
+      ],
+      "tests": []
+    },
+    {
+      "id": "jssuite",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_l398_jssuite_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l398-jssuite-B_2026-12-22.md",
+      "allow": [
+        "consonance/tools/js-suite.js",
+        "consonance/tools/suite-*.js",
+        "consonance/*.test.js",
+        "consonance/tools/*.test.js",
+        "consonance/hooks/*.test.js",
+        "consonance/ui/*.test.js",
+        "dev/**/*.test.js",
+        "jev/test/*.test.js"
+      ],
+      "tests": []
+    },
+    {
+      "id": "refusals",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_l398_refusals_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l398-refusals-E_2026-12-22.md",
+      "allow": [
+        "consonance/hooks/tier-gate.js",
+        "consonance/hooks/tier-gate.test.js",
+        "consonance/hooks/tier-gate.lap.test.js",
+        "consonance/tools/tier-gate.mutants.js",
+        "consonance/tools/lap-gate.mutants.js",
+        "consonance/GATES.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "deletegate",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_l398_deletegate_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l398-deletegate-O_2026-12-22.md",
+      "allow": [
+        "consonance/hooks/delete-gate.js",
+        "consonance/hooks/delete-gate.test.js"
+      ],
+      "tests": []
+    },
+    {
+      "id": "leftovers",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l398_leftovers_2026-12-22.md",
+      "handback": "exo_memory/handback/p-l398-leftovers-C_2026-12-22.md",
+      "allow": [
+        "consonance/hooks/usage-ledger.js",
+        "consonance/tools/usage-ledger.test.js",
+        "consonance/tools/credit-pace.js",
+        "consonance/tools/credit-pace.test.js",
+        "consonance/tools/haiku-reader.js",
+        "consonance/tools/haiku-reader.test.js",
+        "consonance/ui/app.js",
+        "consonance/hooks/dream-gate.test.js",
+        "consonance/hooks/claim-check.test.js",
+        "dev/shell/install.ps1"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "verdict"
+  ]
+}

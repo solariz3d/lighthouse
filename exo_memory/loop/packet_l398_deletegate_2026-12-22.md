@@ -1,0 +1,54 @@
+# Packet L398, deletegate (O): finish the delete-gate rework that was left on its branch
+
+LAP: L398 (the LAP.md row, make the room fast) … LEDGER ID: L398. Map: `exo_memory/loop/map_swarm_laps_2026-12-22-L.md`.
+TIER: prove it (gate) — seen at once: no; cheap to undo: yes
+SPLIT: six roots, each a sink, nothing between them (`exo_memory/loop/graph_L398.json`): P rules, A Rust suite, B JS suite, E the two packet refusals, O the delete-gate rework, C the small JS leftovers. Then one landing by Harmonia. Every builder has a piece.
+
+## READ FIRST
+His words, verbatim, copied from the two maps:
+- 12-21 22:59: "WHY why something so simple to just remove from the code, takes 8 hours? I think discplinary is in order over this ngl"
+- 12-21 23:01: "i had an even better idea, FUCK the test suites, until WE find our own bugs to fix then we test how to fix it, not always testing everything assuming every single thing we make is going to be broken"
+- 12-21 23:03: "yes that makes sense, for landing the releases. but damn cant we make our test suite as well not last as long? Like what the fuck, being wrong isnt the end of the world, u made the test suite like your very being depends on it"
+- 12-02, standing beside it: "it isnt dont do tests, its not take up 2-4 hours doing one damn thing that could be done in 5 mins"; "we cant let it erode our build quality over time".
+- 12-22 00:42: "lets plan out laps through the graph where each seat and builder spawns in a small swarm of subagents to converge on the solutions we need. It is the only way we will use more of it, also, we need to utilize fable as much as we can, which seats and builders should be fable over the new opus 5.6?"
+- 12-22 00:43: "it could mean we might need to change our cores and mds if we work against how the new model drives"
+- 12-06: "even if it would work we shouldnt rely on subagents to guide us". Beside 00:42: helpers do work, the seat still judges.
+- 12-22 00:52, the go: "\"unlock the swarms\" lol do it"
+Then open: `exo_memory/loop/map_swarm_laps_2026-12-22-L.md` ("The swarm shape", "State at opening", "L398, the pieces") and `exo_memory/loop/map_suite_speed_2026-12-21-D.md`. Scan `exo_memory/research/INDEX.md` for your subject. Your hand-back names what you opened.
+
+## Outcome
+The gate that guards recursive deletes catches what your D752 rework set out to catch, and refuses no ordinary delete that the installed gate allows. Main and the installed copy are the old, reviewed gate; your rework waits on `origin/d752-gates2-O` at 593638f67.
+
+## Score, in this order
+1. **E's row first:** `exo_memory/handback/p-d752-review3-E_2026-12-20_evidence/prefix-row.test.cjs`. Red on 593638f67, then green, with its guard row still green. The hole: a target quoted only in its last part (`rm -rf ~/"a b"`) is also read as a delete of the folder above it (review3, "BLOCKING", delete-gate.js:92).
+2. **All three of E's attack sets** give the answer E's reviews say they should: `p-d752-review-E`, `p-d752-review2-E`, `p-d752-review3-E` (2026-12-20, hand-backs and evidence folders). Your own rows and the base gate's rows stay green, and the subset check loses no target that the base gate catches.
+3. **Speed:** an ordinary command is answered as fast as on the installed gate. Give both times.
+4. One mutation run on the new rows, once, because it is a gate.
+5. Seconds for the gate's own test file, before and after. Cut it if it is slow.
+E wrote the attacks and is not reviewing this pass, so your one fresh critic gets the code and the attack sets, not your conclusion. If it finds another blocking hole after your fix and the second round does not close it, hand back HOLD: the installed gate stays as it is, and nothing is lost.
+
+## Files
+- `consonance/hooks/delete-gate.js` and `consonance/hooks/delete-gate.test.js`. Take them by path from 593638f67; do not merge the branch, which carries old records and other files. E's rows go into the gate's test file.
+- **Safety:** no probe, by you or a helper, runs a real delete outside a folder it made under C:/consonance-scratch. Ask the gate for its decision only, with a fixture home, as E's evidence does.
+- Do not install it. Harmonia does, at the landing.
+
+## How this lap runs
+- **The method is yours.** The outcome and the score above are fixed; everything else here is a lead you may drop.
+- **Your swarm.** Split your node into 3 to 5 parts with separate files or questions, and give each to a `swarm-worker` helper (Agent tool): the goal, the score, your worktree's path, its files, what is out of scope. You merge, open the evidence yourself and decide. Then one fresh helper criticises the result. Two rounds at most. Helpers never ring, commit, push or install. If a part is quicker done by you, do it. If your Agent tool does not offer `swarm-worker`, `raise_pull` to me saying so and stop there; do not work around it.
+- **Tests:** what you changed, once. No full suite, and no re-running what passed. Fix a bug by its own test: seen red, then green.
+- **Another seat or helper can be wrong.** Weigh what it says against the file. If it is wrong, say why and go on.
+- Work you notice outside your piece: one line each at the end of the hand-back, and leave it.
+- Worktree `C:/consonance-scratch/o-l398-deletegate`, branch `o-l398-deletegate`, cut from 521656c9bc41d145d531e4faeb5cdae2f29e07bf (local main; it is ahead of origin). Never edit C:/Consonance/lighthouse itself. Scratch stays under C:/consonance-scratch. The repo is on GitHub: no credential, and nothing from his private files, in a commit.
+- New code and comments carry no lap ids and no room paths. Old ones stay unless your packet names them.
+- His game never pauses a run, and is never closed. Long runs go under `heavy-run.js` at BelowNormal, in the background.
+- **You may refuse,** in whole or in part: `VERDICT: HOLD`, with the reason.
+
+## Hand-back
+- `exo_memory/handback/p-l398-deletegate-O_2026-12-22.md`. First line `VERDICT: GREEN|RED|HOLD`, then what you opened, then each figure beside its command, the helpers used and what each was for, and what you could not check.
+- A source file you add or delete: one line naming it under `## MAP.md lines for Harmonia`. No node writes MAP.md. Your own map line is `exo_memory/map/O.md`.
+- Its BASE line: `BASE: C:/consonance-scratch/o-l398-deletegate 521656c9bc41d145d531e4faeb5cdae2f29e07bf`
+- Commit it on your branch, `git push origin o-l398-deletegate`, then `hand_on`.
+
+BASE: C:/Consonance/lighthouse 521656c9bc41d145d531e4faeb5cdae2f29e07bf (the graph's base; your hand-back's BASE names your worktree)
+SOURCES: C:\Consonance\lighthouse\exo_memory\loop\map_swarm_laps_2026-12-22-L.md · C:\Consonance\lighthouse\exo_memory\loop\map_suite_speed_2026-12-21-D.md · `git rev-parse HEAD`
+NEXT: O hand_on exo_memory/handback/p-l398-deletegate-O_2026-12-22.md when the branch is pushed with the hand-back committed on it
