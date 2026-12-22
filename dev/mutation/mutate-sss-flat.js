@@ -24,7 +24,7 @@ const summarise = (r) => {
 
 const MUTANTS = [
   ['delete the fromConfig() candidate', s => s.replace(/^.*fromConfig\(\),.*$/m, '')],
-  ['make fromConfig() ignore room_path', s => s.replace(/if \(!cfg\.room_path\) return null;/, 'if (!cfg.room_path) return null; return null;')],
+  ['make fromConfig() ignore room_path', s => s.replace('return room && path.join(', 'return null && path.join(')],
 ];
 
 console.log('baseline:', summarise(suite()));

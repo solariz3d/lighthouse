@@ -96,13 +96,13 @@ describe('install.ps1 runs', { skip, concurrency: Math.max(1, Math.min(6, os.ava
   });
 
   test('where node is not found, no registration is written: a hook that works keeps its command, and the run fails and says why', async () => {
-    const h = home({ hooks: { PreToolUse: [{ matcher: 'Bash|PowerShell', hooks: [{ type: 'command', command: `"${process.execPath}" "C:\\x\\push-gate.js"`, timeout: 10 }] }] } }), before = raw(h);
-    const sys = process.env.SystemRoot || 'C:\\Windows', r = await install(h, [], { env: { PATH: [path.join(sys, 'System32'), sys, path.join(sys, 'System32', 'WindowsPowerShell', 'v1.0')].join(';') } });
+    const h = home({ hooks: { PreToolUse: [{ matcher: 'Bash|PowerShell', hooks: [{ type: 'command', command: `"${process.execPath}" "${path.join(root, 'push-gate.js')}"`, timeout: 10 }] }] } }), before = raw(h);
+    const sys = process.env.SystemRoot, r = await install(h, [], { env: { PATH: [path.join(sys, 'System32'), sys, path.join(sys, 'System32', 'WindowsPowerShell', 'v1.0')].join(';') } });
     assert.strictEqual(raw(h), before); assert.strictEqual(r.code, 1, r.out.slice(-1500)); assert.match(r.out, /node was not found on PATH/);
   });
 
   test('where Python is not found, the Python hook is left out and said, and the others go in', async () => {
-    const h = home(), sys = process.env.SystemRoot || 'C:\\Windows';
+    const h = home(), sys = process.env.SystemRoot;
     const r = await install(h, [], { env: { PATH: [path.dirname(process.execPath), path.join(sys, 'System32'), sys, path.join(sys, 'System32', 'WindowsPowerShell', 'v1.0')].join(';'), LOCALAPPDATA: path.join(h, 'none') } });
     assert.deepStrictEqual(wired(h, 'userprompt_pulse.py'), []); assert.match(r.out, /userprompt_pulse\.py\s+no python\.exe was found/); assert.deepStrictEqual(count(h), once);
   });

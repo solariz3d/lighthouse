@@ -24,7 +24,7 @@ const ask = (h, expr, more) => { const r = spawnSync(process.execPath, ['-e', `c
 
 // ── 1. the answers ──
 // `differed`: the copies that answered otherwise before there was one file, each run from its own old text over these same settings (33 copies).
-const D = 'D:\\X\\data';
+const D = path.join(root, 'named', 'data'), OV = path.join(root, 'override'), INST = path.join(root, 'named', 'inst');
 const NONE = 'dispatch-gate, live-mirror-stop, reply-slot, tier-gate, transcript-watch: no folder. Kept: the default, where the app itself writes';
 const CASES = [
   ['a settings file that names the folder', { data_dir: D }, {}, D],
@@ -36,7 +36,7 @@ const CASES = [
   ['spaces around the folder', { data_dir: `  ${D} ` }, {}, D, 'board-digest, dream-watch: kept the spaces. Kept: trimmed, as the app does'],
   ['a bare number', { data_dir: 7 }, {}, '7', 'the nine with the pasted block: the default. Kept: its text, as the app reads it'],
   ['a list', { data_dir: ['a'] }, {}, '~', 'the 22 with their own dataDir(): its text. Kept: the default, as the app reads it'],
-  ['CONSONANCE_DATA over the file', { data_dir: D }, { CONSONANCE_DATA: ' E:\\ov ' }, 'E:\\ov', 'the pasted block: untrimmed. Kept: trimmed'],
+  ['CONSONANCE_DATA over the file', { data_dir: D }, { CONSONANCE_DATA: ` ${OV} ` }, OV, 'the pasted block: untrimmed. Kept: trimmed'],
   ['a blank CONSONANCE_DATA', { data_dir: D }, { CONSONANCE_DATA: '  ' }, D, 'the pasted block: a folder named with spaces. Kept: as if it were not set'],
 ];
 for (const [name, config, env, want, differed] of CASES) {
@@ -46,8 +46,8 @@ for (const [name, config, env, want, differed] of CASES) {
   });
 }
 test('the instances folder and one setting as text follow the same rule', () => {
-  const h = home({ instances_dir: ' D:\\X\\inst ', flag: true, list: [1] }), none = home(null);
-  assert.deepStrictEqual(ask(h, "[here.instancesDir(), here.text('flag'), here.text('list'), here.text('absent')]"), ['D:\\X\\inst', 'true', '', '']);
+  const h = home({ instances_dir: ` ${INST} `, flag: true, list: [1] }), none = home(null);
+  assert.deepStrictEqual(ask(h, "[here.instancesDir(), here.text('flag'), here.text('list'), here.text('absent')]"), [INST, 'true', '', '']);
   assert.strictEqual(ask(none, 'here.instancesDir()'), path.join(none, 'claude-instances'));
 });
 test('the settings are the whole file, and {} when there is none to read', () => {

@@ -43,7 +43,7 @@ const MUTANTS = [
   ['falsifiers: the original wording is no longer demanded', HOOK, 'in its original', 'from its original'],
   ['trigger: not carried into the directive', HOOK, "(trigger: ${trigger || 'unknown'})", "(trigger: manual)"],
   ['payload: a malformed one throws (a compaction blocked)', HOOK, "try { payload = JSON.parse(raw || '{}'); } catch (_) { /* keep going: a bad payload must not block a compaction */ }", "payload = JSON.parse(raw || '{}');"],
-  ['ledger: CONSONANCE_DATA is not honoured (tests pollute production)', HOOK, 'const DATA = process.env.CONSONANCE_DATA || consonanceDir', 'const DATA = consonanceDir'],
+  ['ledger: CONSONANCE_DATA is not honoured (tests pollute production)', HOOK, "const DATA = require('./here.js').dataDir()", "const DATA = require('./here.js').appDataDir()"],
   ['ledger: an attempt is recorded as a compaction', HOOK, "event: 'precompact-attempt',", "event: 'compaction',"],
 ];
 
