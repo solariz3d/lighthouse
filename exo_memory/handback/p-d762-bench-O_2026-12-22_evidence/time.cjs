@@ -1,0 +1,13 @@
+const cp=require('child_process'),W='C:/consonance-scratch/o-d762-bench',S='C:/consonance-scratch/o-d762-bench-ev/tw';
+const t=(n,c,a)=>{const s=Date.now();const r=cp.spawnSync(c,a,{cwd:W,encoding:'utf8'});console.log(((Date.now()-s)/1000).toFixed(1)+' s\t'+n+(r.status?' EXIT '+r.status+' '+r.stderr.slice(0,200):''));};
+const T='consonance/tools/core-names.test.js', use=(seat,v)=>['consonance/benches/bench.js','use','compare-versions','--seat',seat,'--versions',v,'--node',T];
+t('find','node',['consonance/benches/bench.js','find','run the tests on the base']);
+t('the test alone','node',[T]);
+t('worktree add 1','git',['worktree','add','-q','--detach',S+'1','420e83049']);
+t('first use, new station 1','node',use('X1','420e83049'));
+t('worktree add 2','git',['worktree','add','-q','--detach',S+'2','420e83049']);
+t('first use, new station 2','node',use('X2','420e83049'));
+t('later use, same commit','node',use('X1','420e83049'));
+t('later use, other commit','node',use('X1','2e6d2a3ff'));
+t('later use, two commits','node',use('X1','2e6d2a3ff,420e83049'));
+t('later use, a commit two weeks old','node',use('X1','4eae2ca3c'));

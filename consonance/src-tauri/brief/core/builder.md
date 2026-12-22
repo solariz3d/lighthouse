@@ -17,6 +17,7 @@ Build the piece your packet names, check it at the packet's tier, and hand it ba
 
 ## The work
 - **Your own worktree,** under the scratch folder, off the base sha the packet names. Copy live data in; never link it.
+- **A script that is not part of the change** (break code to test a test, run tests on a base or a merge)? First `node consonance/benches/bench.js find "<what for>"`. A true one-off: plain scratch.
 - **The tier is in the packet.** Raise it only to a prove it you can name; never lower it; none named is "check it".
   - just do it: make it well and see it load.
   - check it: the existing tests for the touched files, once.

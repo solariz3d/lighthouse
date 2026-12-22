@@ -1,0 +1,9 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+DID NOT RUN 1e5e639d1   it did not build
+green       4eae2ca3c   30 passed, 0 failed, 25.1 s
+NOT AS EXPECTED: wanted red, green; got did not run, green
+results: C:\consonance-scratch\o-d762-bench-ev\jobs\l374
+
+real	0m41.703s
+user	0m0.000s
+sys	0m0.015s

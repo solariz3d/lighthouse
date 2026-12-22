@@ -1,0 +1,38 @@
+{
+  "use_when": "You want to know whether the tests would notice if this code were wrong: plant faults one at a time and see which go red.",
+  "words": ["mutation run, mutants, mutate", "does the test catch it, killed or survived", "break the code on purpose, broken versions", "prove a new test bites", "check somebody's tests in a review"],
+  "inputs": {
+    "rows": { "what": "a .json file holding the list of faults, or a .js file that exports it: [name, file, from, to], or an object as in the example row below", "required": true, "like": "faults.json" },
+    "node": { "what": "test files to run, with commas, as paths in the project" },
+    "cargo": { "what": "the words after cargo, in quotes, such as \"test --bin app -- graph::\"" },
+    "ref": { "what": "the commit or branch to break, or several joined with +", "default": "HEAD" },
+    "working": { "what": "lay your uncommitted files over HEAD first", "values": ["no", "yes"], "default": "no" },
+    "repo": { "what": "a folder in the project's checkout; your files are not changed, and a first use adds a worktree entry to its .git", "default": "." },
+    "file": { "what": "the file for every row that names none" },
+    "only": { "what": "run only these rows: numbers, or the first word of the name, with commas" },
+    "cargo-dir": { "what": "the folder holding Cargo.toml, when it is not the usual one" },
+    "home": { "what": "the home folder the tests see: real, empty, or a folder to copy", "default": "real" },
+    "minutes": { "what": "stop one run after this long", "default": "30" }
+  },
+  "out": "One line per fault: caught, SURVIVED, WRONG TEST or DID NOT RUN. faults.tsv names the red tests, with a log per run beside it. Exit 0 only when every fault was caught.",
+  "reset": "Each fault is taken out before the next, and the checkout is put back on its commit. Your own files are never written.",
+  "notes": [
+    "Example row: {\"name\": \"two swaps\", \"file\": \"sum.js\", \"from\": \"(a, b) =>\", \"to\": \"(a) =>\", \"nth\": 1, \"also\": [{\"from\": \"a === b\", \"to\": \"false\"}], \"expect\": \"adds\"}",
+    "In a row: nth says which one, when the text is there more than once; also is more swaps made at the same time, in the same file unless one names its own; expect is part of the name of the test that must go red; node or cargo are that row's own tests.",
+    "The tests run on the unbroken code first. If they are not green there, or match no test, nothing else runs.",
+    "A fault that does not build is DID NOT RUN, never caught. Reword it so that it builds.",
+    "Rows that do not fit the code are all named before anything runs."
+  ],
+  "variations": [
+    { "id": "node-tests", "what": "a hook or tool and its node test file", "set": { "rows": "faults.json", "node": "a.test.js" }, "job": "p-d749-graphwrite-P_2026-12-20.md, 36 mutants; p-d752-gates2-O" },
+    { "id": "rust-tests", "what": "Rust code and a cargo filter", "set": { "rows": "faults.json", "cargo": "test --bin app -- graph::" }, "job": "D740 fresh2, C, 28 mutants; D741 cut, C, 11" },
+    { "id": "own-tests-per-row", "what": "several files, each fault with its own test file or cargo filter", "set": { "rows": "faults-with-tests.json" }, "job": "D745 rust, P: mutants on the Rust and on five node scripts" },
+    { "id": "plain-scripts", "what": "test files that are plain scripts and print PASS and FAIL themselves", "set": { "rows": "faults.json", "node": "plain.test.js" }, "job": "D745 rust, P: chain-status and lap-row" },
+    { "id": "many-places", "what": "one fault that needs several swaps, or the second of two equal lines", "set": { "rows": "faults-in-two-places.json", "node": "a.test.js" }, "job": "D751 review, E: base; L370 read, A: mutate-nth" },
+    { "id": "one-row", "what": "run one fault again after changing a test", "set": { "rows": "faults.json", "node": "a.test.js", "only": "2" }, "job": "D752 gates, O: mutate.js took ids" },
+    { "id": "somebodys-branch", "what": "break a branch under review without touching its checkout", "set": { "rows": "faults.json", "node": "a.test.js", "ref": "their-branch" }, "job": "D751 review, E; D739 to D743 reviews, B" },
+    { "id": "uncommitted", "what": "break work that is not committed yet", "set": { "rows": "faults.json", "node": "a.test.js", "working": "yes" }, "job": "D081, A: the harness copied the live file's working text" },
+    { "id": "pretend-home", "what": "tests that read the home folder, given an empty one or a copy", "set": { "rows": "faults.json", "node": "a.test.js", "home": "empty" }, "job": "D752 review2, E; L361 installer, C" },
+    { "id": "named-test", "what": "the fault must be caught by the test written for it, not by another", "set": { "rows": "faults-with-expect.json", "node": "a.test.js" }, "job": "D412 suite speed, O: caughtBy" }
+  ]
+}
