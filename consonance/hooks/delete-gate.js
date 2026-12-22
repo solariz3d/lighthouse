@@ -138,10 +138,10 @@ function expandTarget(t, base) {
   if (!/[*?]/.test(p)) return [p];
   const dir = path.dirname(p), leaf = path.basename(p);
   if (/[*?]/.test(dir)) { let d = dir; while (/[*?]/.test(d)) d = path.dirname(d); return [d]; }
-  // A bracket that opens no valid class (`x[*`, `[z-a]`) is read as itself, as the shell reads it. It used to throw, and the throw let the WHOLE command
-  // through: every other target went unchecked.
+  // A pattern that is no valid class used to throw, and the throw let the WHOLE command through: every other target went unchecked. A bracket that is
+  // never closed (`x[*`) is read as itself, as Bash reads it; any other bad class (`[z-a]`) matches nothing, as in Bash.
   const pattern = (esc) => new RegExp('^' + leaf.replace(esc, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$', 'i');
-  let re; try { re = pattern(/[.+^${}()|\\]/g); } catch (_) { re = pattern(/[.+^${}()|\\[\]]/g); }
+  let re; try { re = pattern(/[.+^${}()|\\]/g); } catch (_) { if (/\[[^\]]*$/.test(leaf)) re = pattern(/[.+^${}()|\\[\]]/g); else return []; }
   let names; try { names = fs.readdirSync(dir); } catch (_) { return []; }
   return names.filter((n) => re.test(n)).map((n) => path.join(dir, n));
 }

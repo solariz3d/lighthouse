@@ -16,8 +16,9 @@ const MUTANTS = [
   ['the empty item of `-Path a, b` is a target again (the folder the command runs in)', "for (const p of w[i + 1].split(',')) if (p.trim()) out.push(", "for (const p of w[i + 1].split(',')) out.push("],
   ['Remove-Item -r is not recursive again', '/^-r(?:e(?:c(?:u(?:r(?:s(?:e)?)?)?)?)?)?$/i.test(a));\n      if (!recursive) continue;', '/^-rec(?:u(?:r(?:s(?:e)?)?)?)?$/i.test(a));\n      if (!recursive) continue;'],
   ['-re is not counted, only -r', '/^-r(?:e(?:c(?:u(?:r(?:s(?:e)?)?)?)?)?)?$/i.test(a));\n      if (!recursive) continue;', '/^-r(?:ec(?:u(?:r(?:s(?:e)?)?)?)?)?$/i.test(a));\n      if (!recursive) continue;'],
-  ['a bracket that opens no class throws again, and the whole command passes', 'catch (_) { re = pattern(/[.+^${}()|\\\\[\\]]/g); }', 'catch (e) { throw e; }'],
-  ['a bracket that opens no class matches nothing', 'catch (_) { re = pattern(/[.+^${}()|\\\\[\\]]/g); }', 'catch (_) { re = /^$/; }'],
+  ['a pattern that is no valid class throws again, and the whole command passes', "catch (_) { if (/\\[[^\\]]*$/.test(leaf)) re = pattern(/[.+^${}()|\\\\[\\]]/g); else return []; }", 'catch (e) { throw e; }'],
+  ['a bracket that is never closed matches nothing', "catch (_) { if (/\\[[^\\]]*$/.test(leaf)) re = pattern(/[.+^${}()|\\\\[\\]]/g); else return []; }", 'catch (_) { return []; }'],
+  ['a class with its range the wrong way round is read as itself', "catch (_) { if (/\\[[^\\]]*$/.test(leaf)) re = pattern(/[.+^${}()|\\\\[\\]]/g); else return []; }", 'catch (_) { re = pattern(/[.+^${}()|\\\\[\\]]/g); }'],
 ];
 
 function tree() {

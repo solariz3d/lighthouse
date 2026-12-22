@@ -252,5 +252,8 @@ test('a target whose wildcard is no valid pattern does not let the whole command
   fs.mkdirSync(path.join(t.root, 'x[1')); fs.mkdirSync(path.join(t.root, 'x[2')); fs.symlinkSync(t.precious, path.join(t.root, 'x[2', 'ln'), 'junction');
   assert.deepEqual(G.expandTarget('x[*', t.root).map((p) => path.basename(p)).sort(), ['x[1', 'x[2'], 'a bracket that opens no class is read as itself');
   assert.equal(runHook(cmd('rm -rf "x["*', t.root), data).deny, true, 'and what it matches is checked');
+  fs.mkdirSync(path.join(t.root, '[z-a]q')); fs.symlinkSync(t.precious, path.join(t.root, '[z-a]q', 'ln'), 'junction');
+  assert.deepEqual(G.expandTarget('[z-a]*', t.root), [], 'a class with its range the wrong way round matches nothing, as in Bash');
+  assert.equal(runHook(cmd('rm -rf [z-a]*', t.root), data).out, '', 'so a folder that only looks like the pattern is not a target');
   assert.ok(!fs.readFileSync(path.join(data, G.LEDGER), 'utf8').includes('"decision":"error"'), 'no decision was lost to an error');
 });
