@@ -11,11 +11,14 @@
 // held to it, so a commit touching an old packet is not refused for a rule it predates.
 //
 // THE RULE (decide):
-// - Near the top (the first 15 lines): `TIER: just do it | check it | prove it — seen at once: yes/no; cheap to undo: yes/no`.
-// - A "no" in either answer is prove it; a lower tier with a "no" is refused.
-// - prove it with two "yes" answers is refused at the top unless it names its prove-it category, `prove it (install)` (ruled 11:0x): escalate on
-//   failure, never by default. A section headed "Amended" may carry a new TIER
-//   line, with a sentence saying what went wrong, and that raise is allowed whatever the answers (his "if its wrong do more tests").
+// - Near the top (the first 15 lines): `TIER: just do it | check it | prove it (<what it touches>) — seen at once: yes/no; cheap to undo: yes/no`.
+// - PROVE IT NAMES WHAT IT TOUCHES (packets from NAMED_SINCE): the name in brackets is from CATEGORIES, whatever the two answers say. Without
+//   one the packet is refused and told the line that would pass: check it, or the name. A packet that cannot name one is check it, so check it
+//   may carry a "no"; just do it may not. Removing code is not on the list.
+// - Packets that exist under an earlier date keep the rule they were written under: a "no" in either answer is prove it, a lower tier with a
+//   "no" is refused, and prove it with two "yes" answers stands only by its category (ruled 11:0x).
+// - Escalate on failure, never by default. A section headed "Amended" may carry a new TIER line, with a sentence saying what went wrong, and
+//   that raise is allowed whatever the answers and without a name (his "if its wrong do more tests"); a name it does give is held to the list.
 // - just do it carries no heavy check: a check set, a picture round to the librarian, mutants or a mutation harness, a full suite, a step that waits
 //   on a review. check it may name one or two test files and no harness. prove it carries anything. A heavy check that is negated on its line
 //   ("no check set") or sits inside quotation marks (his words) does not count.
@@ -28,12 +31,16 @@
 //
 // THE LAP RULE (L306, 2026-12-06): the same packets also name their lap, and one whose lap is not in the open set is refused; see decideLap.
 // THE SPLIT RULE (D729, 2026-12-16): and they carry a SPLIT line (each idle pane's piece, or why none); see decideSplit.
+// THE ONE-LANDING RULE: a landing packet for a lap that has already had a landing carries a MID-LAP LANDING line; see decideLanding.
+// A DATE EXEMPTS ONLY A PACKET THAT EXISTS: a new one is judged whatever date its name carries. At a commit, a packet not at HEAD may be an
+// older one reaching its first commit, so there the date decides alone.
 // A commit is judged in the dir it runs in: a `cd`, or PowerShell's Set-Location/Push-Location and their aliases, earlier in the command moves it.
 //
 // DENY, NOT ASK: bypass-permissions mode overrides "ask" (dispatch-gate.js, KNOWN LIMIT), and the deny carries the reason and the line.
 // FAILS OPEN, as dispatch-gate does: an unreadable payload, a file it cannot read, an Edit it cannot apply, a git error, a throw: allow. The gate
 // may only refuse a packet it has read whole.
 'use strict';
+const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -43,17 +50,25 @@ if (process.env.CONSONANCE_DREAM) process.exit(0);   // the dream gets no hooks 
 
 const GATE_SINCE = '2026-12-02';
 const TOP_LINES = 15;
-const FORM = 'TIER: just do it | check it | prove it — seen at once: yes/no; cheap to undo: yes/no';
+const FORM = 'TIER: just do it | check it | prove it (<what it touches>) — seen at once: yes/no; cheap to undo: yes/no';
 const TIERS = ['just do it', 'check it', 'prove it'];
 const TIER_RE = /^\s*(?:[-*>]\s*)?(?:\*\*)?TIER:?(?:\*\*)?:?\s*(just do it|check it|prove it(?:\s*\(([^)]*)\))?)\s*(?:\*\*)?\s*[—–-]+\s*seen at once:\s*(yes|no)\b(?:\s*\([^)]*\))?\s*[;,]\s*cheap to undo:\s*(yes|no)\b/i;
 // Ruled 11:0x (packet_room_tier_gate_2026-12-02.md): prove it with "yes; yes" stands when the line names its prove-it category, because the
 // CLAUDE.md tiers put installs, pushes and releases in prove it by category even when a backup makes them cheap to undo.
-const CATEGORIES = ['export', 'geometry', 'stored data', 'install', 'push', 'release', 'credentials', 'concurrency', 'gate'];
+const CATEGORIES = ['export', 'geometry', 'stored data', 'deletes', 'install', 'push', 'release', 'credentials', 'concurrency', 'gate'];
+// From this day "prove it" names what it touches from CATEGORIES, whatever its two answers say, and a packet that cannot name one is check it.
+// The rule in prose had been written five times and had not held: a "no" in either answer let any packet through as prove it. A packet that
+// exists under an earlier date keeps the rule it was written under; a new packet is judged whatever date its name carries.
+const NAMED_SINCE = '2026-12-22';
+const NAMED_FORM = 'TIER: prove it (<what it touches>) — seen at once: yes/no; cheap to undo: yes/no';
 const isCategory = (s) => {
-  const w = String(s).trim().toLowerCase().replace(/^(?:an?|the)\s+/, '');
-  return CATEGORIES.includes(w) || CATEGORIES.includes(w.replace(/s$/, '')) || CATEGORIES.includes(w.replace(/es$/, ''));   // "gates", "pushes"
+  // "stored-data" is stored data, and the room says "a hook" for a gate it installs (the under-tiering area is "a hook or gate")
+  const w = String(s).trim().toLowerCase().replace(/^(?:an?|the)\s+/, '').replace(/-/g, ' ').replace(/^hooks?$/, 'gate');
+  return CATEGORIES.includes(w) || CATEGORIES.includes(w.replace(/s$/, '')) || CATEGORIES.includes(w.replace(/es$/, '')) || CATEGORIES.includes(w + 's');   // "gates", "pushes", "a delete"
 };
-const namesCategory = (c) => c != null && c.trim() !== '' && c.split(/\s*(?:,|\band\b|\+|\/)\s*/).filter(Boolean).every(isCategory);
+const categoryParts = (c) => String(c == null ? '' : c).split(/\s*(?:,|;|&|\band\b|\bor\b|\+|\/)\s*/).filter(Boolean);
+// at least one name: brackets that hold only a separator name nothing
+const namesCategory = (c) => categoryParts(c).length > 0 && categoryParts(c).every(isCategory);
 const TIER_START = /^\s*(?:[-*>]\s*)?(?:\*\*)?TIER(?:\*\*)?\s*:/i;
 const AMENDED = /^\s*#{1,6}\s*Amended\b/i;
 const HEADING = /^\s*#{1,6}\s/;
@@ -169,6 +184,9 @@ function areasTouched(title, body) {
   return out;
 }
 
+/** The test files a body names, each once by its base name; a row taken from a hand-back's evidence is cited, not run. */
+const testFilesIn = (body) => [...new Set(body.map(unquoted).flatMap((l) => (l.match(TEST_FILE) || []).filter((p) => !/(?:^|[\\/])handback[\\/]/i.test(p))).map((f) => path.basename(f.replace(/\\/g, '/'))))];
+
 /** The date in a packet's file name (YYYY-MM-DD), or null. */
 const dateOf = (name) => { const m = /(\d{4}-\d{2}-\d{2})/.exec(String(name || '')); return m ? m[1] : null; };
 
@@ -176,9 +194,12 @@ const dateOf = (name) => { const m = /(\d{4}-\d{2}-\d{2})/.exec(String(name || '
  * The rule. text: the packet as it would be; name: its file name. Returns { decision: 'allow' | 'deny', reason?, tier?, why? }.
  * Pure: no file system, no clock.
  */
-function decide(text, { name } = {}) {
+function decide(text, { name, prior } = {}) {
   const d = dateOf(name);
-  if (d && d < GATE_SINCE) return { decision: 'allow', why: 'dated before the gate' };
+  // prior: the packet's text before this write, null for a new packet, left out when not said (the date then decides alone). A date exempts
+  // only a packet that exists: a new one is judged whatever date its name carries.
+  if (d && d < GATE_SINCE && prior !== null) return { decision: 'allow', why: 'dated before the gate' };
+  const byName = !(d && d < NAMED_SINCE && prior !== null);
   const lines = String(text).split(/\r?\n/);
   const refuse = (msg) => ({ decision: 'deny', reason: `tier gate (D688): ${name || 'this packet'} is refused. ${msg}\nWhy: consonance/src-tauri/brief/COMMITTEE.md, the tiers; the packet states its tier once, and the gate keeps it.` });
 
@@ -189,9 +210,26 @@ function decide(text, { name } = {}) {
   const t0 = parseTier(topLine);
   if (!t0) return refuse(`Its TIER line is not in the form the gate reads:\n  ${topLine.trim()}\nWrite it as:\n  ${FORM}`);
   const anyNo = (t) => t.seen === 'no' || t.cheap === 'no';
-  if (anyNo(t0) && t0.tier !== 'prove it') return refuse(`It says "${t0.tier}", but a mistake that is not seen at once or not cheap to undo is prove it:\n  ${t0.line}`);
-  if (!anyNo(t0) && t0.tier === 'prove it' && t0.category != null && !namesCategory(t0.category)) return refuse(`It says prove it (${t0.category}), and "${t0.category}" is not a prove-it category. With "seen at once: yes; cheap to undo: yes", prove it stands only by its category, one of: ${CATEGORIES.slice(0, -1).join(', ')}, a gate (~/.claude/CLAUDE.md, the tiers):\n  ${t0.line}`);
-  if (!anyNo(t0) && t0.tier === 'prove it' && !namesCategory(t0.category)) return refuse(`It says prove it, yet a mistake would be seen at once and is cheap to undo:\n  ${t0.line}\nEscalate on failure, never by default: start at just do it or check it, and raise it in a section headed "Amended" that says what went wrong. Prove it by category (export, geometry, stored data, install, push, release, credentials, concurrency, a gate) names it: TIER: prove it (install) — seen at once: yes; cheap to undo: yes`);
+  const body = logical(lines.filter((l) => !TIER_START.test(l) && !/^\s*(?:[-*>]\s*)?(?:\*\*)?TOUCHES(?:\*\*)?\s*:/i.test(l)));
+  const titleLine = lines.slice(0, TOP_LINES).find((l) => /^\s*#\s/.test(l)) || null;
+  if (byName) {
+    if (t0.tier === 'prove it' && !namesCategory(t0.category)) {
+      const said = t0.category ? `It says prove it (${t0.category}), and "${t0.category}" is not on the list of what prove it is for` : 'It says prove it, and names nothing it touches from the list of what prove it is for';
+      // the advice is the line that would pass: check it is refused for a prove-it area, and may carry no harness
+      const touched = areasTouched(titleLine, body), heavy = firstHit(body, HARNESS), run = testFilesIn(body);
+      const nameIt = `name what it touches:\n  ${NAMED_FORM}`, asCheck = `write it as check it:\n  TIER: check it — seen at once: ${t0.seen}; cheap to undo: ${t0.cheap}`;
+      const advice = touched.length ? `It touches a prove-it area (${touched.map((h) => h.area).join(', ')}), which check it may not, so ${nameIt}`
+        : (t0.category ? `Either ${nameIt}\nor, if it touches none of them, ${asCheck}` : `Either ${asCheck}\nor, if it does touch one of those, ${nameIt}`)
+          + (heavy ? `\nAs check it, it drops ${heavy.what} (check it runs the touched files' own tests, one or two):\n  ${heavy.line}` : '')
+          + (run.length > 2 ? `\nAs check it, it names one or two test files, not ${run.length} (${run.join(', ')}).` : '');
+      return refuse(`${said}: ${CATEGORIES.join(', ')}.\n  ${t0.line}\n${advice}\nRemoving code is not on the list; deletes are deletes of data.${prior === null ? '' : ' After a miss, a section headed "Amended" may raise the tier, saying what went wrong.'}`);
+    }
+    if (anyNo(t0) && t0.tier === 'just do it') return refuse(`It says "just do it", but a mistake that is not seen at once or not cheap to undo is check it:\n  ${t0.line}\nIt is prove it only when it touches one of: ${CATEGORIES.join(', ')}.`);
+  } else {
+    if (anyNo(t0) && t0.tier !== 'prove it') return refuse(`It says "${t0.tier}", but a mistake that is not seen at once or not cheap to undo is prove it:\n  ${t0.line}`);
+    if (!anyNo(t0) && t0.tier === 'prove it' && t0.category != null && !namesCategory(t0.category)) return refuse(`It says prove it (${t0.category}), and "${t0.category}" is not a prove-it category. With "seen at once: yes; cheap to undo: yes", prove it stands only by its category, one of: ${CATEGORIES.slice(0, -1).join(', ')}, a gate (~/.claude/CLAUDE.md, the tiers):\n  ${t0.line}`);
+    if (!anyNo(t0) && t0.tier === 'prove it' && !namesCategory(t0.category)) return refuse(`It says prove it, yet a mistake would be seen at once and is cheap to undo:\n  ${t0.line}\nEscalate on failure, never by default: start at just do it or check it, and raise it in a section headed "Amended" that says what went wrong. Prove it by category (export, geometry, stored data, install, push, release, credentials, concurrency, a gate) names it: TIER: prove it (install) — seen at once: yes; cheap to undo: yes`);
+  }
 
   // Amended sections: the last TIER line in them is the tier now; a TOUCHES line in them is the under-tiering override
   let tierNow = t0, amendedAt = lines.findIndex((l) => AMENDED.test(l));
@@ -212,25 +250,26 @@ function decide(text, { name } = {}) {
       if (!t) return refuse(`Its Amended TIER line is not in the form the gate reads:\n  ${tl.trim()}\nWrite it as:\n  ${FORM}`);
       const said = sec.filter((l) => l.trim() && !TIER_START.test(l));
       if (rank(t.tier) > rank(tierNow.tier) && said.length === 0) return refuse(`Its Amended section raises the tier to ${t.tier} without saying what went wrong. A raise follows a miss: name it.`);
-      if (rank(t.tier) < rank(tierNow.tier) && anyNo(t) && t.tier !== 'prove it') return refuse(`Its Amended section lowers the tier to ${t.tier}, but says a mistake is not seen at once or not cheap to undo:\n  ${t.line}`);
+      if (rank(t.tier) < rank(tierNow.tier) && anyNo(t) && (byName ? t.tier === 'just do it' : t.tier !== 'prove it')) return refuse(`Its Amended section lowers the tier to ${t.tier}, but says a mistake is not seen at once or not cheap to undo:\n  ${t.line}`);
+      // a raise without a name follows a miss, and a new packet has had none
+      if (byName && prior === null && t.tier === 'prove it' && rank(t.tier) > rank(tierNow.tier) && !namesCategory(t.category)) return refuse(`Its Amended section raises it to prove it${t.category ? ` (${t.category})` : ''}, and names nothing from the list of what prove it is for: ${CATEGORIES.join(', ')}.\n  ${t.line}\nA raise without a name follows a miss, and a new packet has had none. Name what it touches, or leave it ${tierNow.tier}.`);
+      // on a packet that exists, a raise after a miss needs no name; a name it does give is held to the list
+      if (byName && t.tier === 'prove it' && t.category && !namesCategory(t.category)) return refuse(`Its Amended section says prove it (${t.category}), and "${t.category}" is not on the list of what prove it is for: ${CATEGORIES.join(', ')}.\n  ${t.line}\nName one of those, or leave the brackets out: a raise after a miss says what went wrong, and needs no name.`);
       tierNow = t;
     }
   }
-
-  const body = logical(lines.filter((l) => !TIER_START.test(l) && !/^\s*(?:[-*>]\s*)?(?:\*\*)?TOUCHES(?:\*\*)?\s*:/i.test(l)));
-  const titleLine = lines.slice(0, TOP_LINES).find((l) => /^\s*#\s/.test(l)) || null;
 
   // Amended 11:4x: under-tiering. A prove-it area touched by a lower tier is refused unless an Amended TOUCHES line names it with both reasons.
   if (tierNow.tier !== 'prove it') {
     const open = areasTouched(titleLine, body).filter((h) => !overrides.some((o) => AREAS.find((a) => a[0] === h.area)[3].test(o)));
     if (open.length) {
       const named = open.map((h) => h.area).join(', ');
-      return refuse(`It is ${tierNow.tier}, and it touches a prove-it area: ${named}.\n${open.map((h) => `  ${h.area}: ${h.line}`).join('\n')}\nRaise it to prove it (${open[0].area.replace(/^a /, '')}), or, if the touched part is genuinely visible and cheap to undo, say why in a section headed "Amended":\n  ${TOUCHES_FORM.replace('<area>', open[0].area)}`);
+      return refuse(`It is ${tierNow.tier}, and it touches a prove-it area: ${named}.\n${open.map((h) => `  ${h.area}: ${h.line}`).join('\n')}\nRaise it to prove it, naming what it touches (one of: ${CATEGORIES.join(', ')}):\n  ${NAMED_FORM}\nor, if the touched part is genuinely visible and cheap to undo, say why in a section headed "Amended":\n  ${TOUCHES_FORM.replace('<area>', open[0].area)}`);
     }
   }
 
   // Amended 11:4x: the review net. A release packet names its review of the just-do-it and check-it diffs since the last review.
-  const releaseByTier = [t0, tierNow].some((t) => t.category && t.category.split(/\s*(?:,|\band\b|\+|\/)\s*/).some((c) => isCategory(c) && /releas/i.test(c)));
+  const releaseByTier = [t0, tierNow].some((t) => t.category && categoryParts(t.category).some((c) => isCategory(c) && /releas/i.test(c)));
   if ((titleLine && RELEASE_TITLE.test(unquoted(titleLine))) || releaseByTier) {
     if (!lines.some((l) => REVIEW_RE.test(unquoted(l)))) return refuse(`It is a release packet and names no review of the just-do-it and check-it diffs since the last review (COMMITTEE.md:103). Add:\n  ${REVIEW_FORM}\nThe release still runs the full suite once.`);
   }
@@ -241,7 +280,7 @@ function decide(text, { name } = {}) {
   } else if (tierNow.tier === 'check it') {
     const hit = firstHit(body, HARNESS);
     if (hit) return refuse(`It is check it, and carries ${hit.what}:\n  ${hit.line}\nCheck it runs the touched files' own tests, one or two, and no harness.`);
-    const files = [...new Set(body.map(unquoted).flatMap((l) => (l.match(TEST_FILE) || []).filter((p) => !/(?:^|[\\/])handback[\\/]/i.test(p))).map((f) => path.basename(f.replace(/\\/g, '/'))))];
+    const files = testFilesIn(body);
     if (files.length > 2) return refuse(`It is check it, and names ${files.length} test files (${files.join(', ')}); check it runs one or two, the touched files' own.`);
   }
   return { decision: 'allow', tier: tierNow.tier };
@@ -361,6 +400,147 @@ function decideSplit(text, { name, prior } = {}) {
   return { decision: 'allow' };
 }
 
+// ── THE ONE-LANDING RULE ───────────────────────────────────────────────────────────────────────────────────────────────
+// WHY. One landing per lap, at its end: green work waits on its branch and the lander lands once. The rule was prose, and one removal took seven
+// passes and six full landings in a day. A landing before the lap's end says who needs it on main, on the packet that orders it.
+// WHAT IT READS. The app has no notion of a landing packet, so the gate reads the room's own convention: a packet named
+// packet_<lap>_land<n>_… (or _reland<n>_), the landing straight after the lap id, whose title is addressed to the lander.
+// A LAP HAS HAD A LANDING when, in the packet's own tree, (1) another landing packet carries the same lap id, or (2) a landing hand-back of that
+// lap is in (handback/p-<lap>-land<n>-<seat>_<date>.md) that is not this packet's own. Its own is read from its file name:
+// packet_<lap>_land<n>_… hands back as p-<lap>-land<n>-<seat>, on or after the packet's date. A landing that carries the MID-LAP LANDING
+// line, and its hand-back, do not count against the lap's one. A packet whose own hand-back is in has landed and is not judged again; nor is
+// an edit to a packet that was already the lap's landing, for (1): a later sibling does not un-admit the first.
+// ITS OTHER WORK IS STILL OUT when a landing packet is written NEW into a pass this machine's ledger shows as partly in and partly out: the
+// graph registered last for the lap, read as the app reads it (passState). The packet written as a pass opens passes: nothing is in yet. One
+// written when the pass is over passes too.
+// WHAT IT CANNOT KNOW, AND ALLOWS. A landing ordered by a message, by a section inside a lap packet, or by a landed packet used again, writes
+// no landing packet. A pass on the other machine is not in this ledger. Whether a hand-back that is in says the landing was held: a verdict
+// line of HOLD has been written over a landing that was pushed, so the gate reads names only, and a retry goes on the landing's own packet.
+const LANDING_SINCE = '2026-12-22';
+const MIDLAP_FORM = 'MID-LAP LANDING: <who> needs <what> on main, because <why>';
+const LANDING_NAME = /^packet_([a-z]+\d+[a-z0-9]*)_((?:re)?land\d*)[_.]/i;
+const LANDER = /\bharmonia\b|\bthe lander\b/i;
+const MIDLAP_START = /^\s*(?:[-*]\s*)?(?:\*\*)?MID-LAP LANDING(?::(?:\*\*)?|(?:\*\*)?\s*:)\s*/i;
+// "on origin/main" is read, and so are words between "main" and "because"
+const MIDLAP_RE = /^(.+?)\s+needs?\s+(.+?)\s+on\s+(?:origin\/)?main\b.*?\bbecause\s+(.+)$/i;
+const landingDue = (name) => { const d = dateOf(name); return !(d && d < LANDING_SINCE); };
+/** Whether a packet is a landing packet: named so, and its title (its first # heading near the top, else the first line that says anything)
+ * addressed to the lander. */
+const isLanding = (name, text) => {
+  if (!LANDING_NAME.test(String(name || ''))) return false;
+  const lines = String(text).split(/\r?\n/);
+  return LANDER.test(lines.slice(0, TOP_LINES).find((l) => /^\s*#\s/.test(l)) || lines.find((l) => l.trim()) || '');
+};
+/** The packet's MID-LAP LANDING lines outside fenced blocks: { ok, line } (ok when who, what and why are each said), or null when it has none. */
+function midLapLine(lines) {
+  const said = [];
+  let fence = null;
+  for (const l of lines) {
+    const f = FENCE.exec(l);
+    if (f && !fence) { fence = f[1]; continue; }
+    if (f && f[1][0] === fence[0] && f[1].length >= fence.length) { fence = null; continue; }
+    if (!fence && MIDLAP_START.test(l)) said.push(l);
+  }
+  for (const l of said) {
+    const m = MIDLAP_RE.exec(l.replace(MIDLAP_START, '').replace(/\*\*/g, '').trim());
+    if (m && m.slice(1).every((part) => !SPLIT_EMPTY.test(part.trim().replace(/\.+$/, '')))) return { ok: true, line: l.trim() };
+  }
+  return said.length ? { ok: false, line: said[0].trim() } : null;
+}
+/** A landing read from a hand-back's file name: { stem, lap, date }, lower case, for p-<lap>-land<n>-<seat>_<date>.md or a re-landing; null
+ * for any other file or folder. The seat is one letter straight after it, so a piece whose name starts the same way (landing-<piece>,
+ * land-read-<seat>, landmark) is not one. */
+function landingOf(file) {
+  const m = /^(p-([a-z]+\d+[a-z0-9]*)-(?:re)?land\d*-[a-z])(?![a-z0-9])(?:_(\d{4}-\d{2}-\d{2}))?[^/\\-]*\.md$/i.exec(String(file || ''));
+  return m ? { stem: m[1].toLowerCase(), lap: m[2].toLowerCase(), date: m[3] || null } : null;
+}
+/** Whether a landing hand-back is a landing packet's own, by the packet's file name. One dated before the packet is an earlier landing's. */
+const ownLanding = (name) => {
+  const m = LANDING_NAME.exec(String(name || '')), since = dateOf(name);
+  if (!m) return () => false;
+  const stem = new RegExp(`^p-${m[1].toLowerCase()}-${m[2].toLowerCase()}-[a-z]$`);
+  return (h) => stem.test(h.stem) && !(h.date && since && h.date < since);
+};
+
+/**
+ * The one-landing rule. text: the packet as it would be; name: its file name; prior: its text before this write (null for a new packet, left
+ * out when not said); lapLine: the room's reader; others: the landing-named packets in its folder, [{ name, text }]; handbacks: the file names
+ * in the hand-back folder of its tree; pass: the lap's pass in this machine's ledger, { in: [pieces], out: [pieces] }, or null when it is not
+ * known. Returns { decision: 'allow' | 'deny', reason?, lap?, why? }. Pure.
+ */
+function decideLanding(text, { name, prior, lapLine, others, handbacks, pass } = {}) {
+  if (!isLanding(name, text)) return { decision: 'allow', why: 'not a landing packet' };
+  if (!landingDue(name) && prior !== null) return { decision: 'allow', why: 'dated before the rule' };
+  const lap = typeof lapLine === 'function' ? lapLine(String(text)) : null;
+  if (!lap) return { decision: 'allow', why: 'no lap read' };
+  const mid = midLapLine(String(text).split(/\r?\n/));
+  if (mid && mid.ok) return { decision: 'allow', lap: lap.id, why: 'mid-lap landing, named' };
+  const landed = (Array.isArray(handbacks) ? handbacks : []).map(landingOf).filter(Boolean);
+  // a new file cannot have landed yet: a hand-back that reads as its own is an earlier landing's
+  if (prior !== null && landed.some(ownLanding(name))) return { decision: 'allow', lap: lap.id, why: 'its own landing is in' };
+  const beside = (Array.isArray(others) ? others : [])
+    .filter((o) => o && String(o.name).toLowerCase() !== String(name || '').toLowerCase() && isLanding(o.name, o.text))
+    .filter((o) => { const l = lapLine(String(o.text)); return l && sameLap(l.id, lap.id); })
+    .map((o) => ({ name: o.name, named: !!(midLapLine(String(o.text).split(/\r?\n/)) || {}).ok, own: ownLanding(o.name) }));
+  const was = prior == null ? null : lapLine(String(prior));
+  const admitted = !!was && sameLap(was.id, lap.id) && isLanding(name, prior) && !(midLapLine(String(prior).split(/\r?\n/)) || {}).ok;
+  const had = [];
+  if (!admitted) had.push(...beside.filter((o) => !o.named).map((o) => o.name));
+  had.push(...landed.filter((h) => h.lap === lap.id.toLowerCase() && !beside.some((o) => o.named && o.own(h))).map((h) => `the hand-back ${h.stem}`));
+  // written new into a pass that is partly in: a landing now is before the lap's end
+  const early = prior === null && pass && Array.isArray(pass.in) && Array.isArray(pass.out) && pass.in.length > 0 && pass.out.length > 0;
+  if (!had.length && !early) return { decision: 'allow', lap: lap.id };
+  const why = had.length ? `${lap.id} has already had a landing (${had.join(', ')}).` : `${lap.id}'s other work is still out (out: ${pass.out.join(', ')}; in: ${pass.in.join(', ')}).`;
+  const form = mid ? `Its MID-LAP LANDING line is not in the form the gate reads (who, what and why, each said):\n  ${mid.line}\nWrite it as:` : 'A landing before the lap\'s end says who needs it. Add, outside any fenced block:';
+  const where = had.length && beside.some((o) => !o.named) ? '\non this packet, or on the earlier landing\'s packet if that one was the early landing.' : (had.length ? '' : '\nor write the lap\'s landing packet when the rest is in.');
+  return { decision: 'deny', lap: lap.id, reason: `landing gate: ${name || 'this packet'} is refused. ${why} One landing per lap, at its end: green work waits on its branch and the lander lands once. ${form}\n  ${MIDLAP_FORM}${where}\nWhy: consonance/GATES.md, "The packet gate".` };
+}
+/** What decideLanding reads from a packet's own tree: the landing-named packets in its folder and the hand-back folder's file names. A folder
+ * it cannot read gives none (the rule then allows). */
+function landingContext(loopDir) {
+  const others = [], handbacks = [];
+  try {
+    for (const f of fs.readdirSync(loopDir)) {
+      if (!LANDING_NAME.test(f)) continue;
+      try { others.push({ name: f, text: fs.readFileSync(path.join(loopDir, f), 'utf8') }); } catch (_) { /* unread: not counted */ }
+    }
+  } catch (_) { /* no folder: none beside it */ }
+  try { handbacks.push(...fs.readdirSync(path.join(loopDir, '..', 'handback'))); } catch (_) { /* no hand-backs */ }
+  return { others, handbacks };
+}
+/** The id the app's ledger files a packet's pass under: its LEDGER ID where the packet gives one near the top, else its lap id. */
+const ledgerId = (text, lapId) => (/\bLEDGER ID:\s*\**\s*([A-Za-z]+\d+[A-Za-z0-9]*)/.exec(String(text).split(/\r?\n/).slice(0, TOP_LINES).join('\n')) || [null, lapId])[1];
+/** A lap's pass as this machine's ledger has it, read as the app reads it: { in, out } over the pieces of the graph registered last for the
+ * lap. in: the pieces that have handed on under that registration, green or red. out: the pieces the pass still waits for: no hand-on under
+ * that registration or one it extends, and not below a red (what sits below a red never hands on, and the app does not wait for it). null when
+ * it cannot be read: no data folder, no room, no registration here, or a graph file that is not the one registered (the rule then allows). */
+function passState(id) {
+  try {
+    const data = dataDir(), room = repoRoot();
+    if (!data || !room || !id) return null;
+    const rows = (file, has) => fs.readFileSync(path.join(data, file), 'utf8').split('\n').filter((l) => l.includes(has))
+      .map((l) => { try { return JSON.parse(l); } catch (_) { return null; } }).filter((r) => r && sameLap(r.lap, id));
+    const registered = rows('graph-registry.jsonl', '"digest"'), last = registered[registered.length - 1];
+    if (!last || typeof last.path !== 'string' || !last.digest) return null;
+    const raw = fs.readFileSync(path.join(room, last.path));
+    // a registration's digest is its graph file's git blob id: a file saved since, and not yet registered, is not this pass's graph
+    if (crypto.createHash('sha1').update(`blob ${raw.length}\0`).update(raw).digest('hex') !== String(last.digest)) return null;
+    const graph = JSON.parse(raw.toString('utf8'));
+    const pieces = (graph.nodes || []).map((n) => n && n.id).filter((n) => typeof n === 'string');
+    if (!pieces.length) return null;
+    const digests = new Set([last.digest]);
+    for (let r = last; r && r.extends && !digests.has(r.extends);) { digests.add(r.extends); r = registered.find((x) => x.digest === r.extends); }
+    const handed = rows('lap.jsonl', '"graph-edge"').filter((r) => r.chain === 'graph-edge' && digests.has(r.digest) && pieces.includes(r.from));
+    const red = new Set(handed.filter((r) => r.ok === false).map((r) => r.from)), below = new Set();
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const e of graph.edges || []) if (e && (red.has(e.from) || below.has(e.from)) && !below.has(e.to)) { below.add(e.to); grew = true; }
+    }
+    const now = new Set(handed.filter((r) => r.digest === last.digest).map((r) => r.from)), ever = new Set(handed.map((r) => r.from));
+    return { in: pieces.filter((n) => now.has(n)), out: pieces.filter((n) => !ever.has(n) && !below.has(n)) };
+  } catch (_) { return null; }
+}
+
 // ── the hook ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const isPacket = (p) => { const n = String(p || '').replace(/\\/g, '/'); return /(?:^|\/)exo_memory\/loop\/packet_[^/]*\.md$/i.test(n); };
@@ -409,8 +589,8 @@ function packetsInCommit(command, cwd) {
       .map((p) => path.relative(top, path.resolve(dir, p)).replace(/\\/g, '/'))
       .filter((p) => gitOut(top, ['status', '--porcelain', '--', p]).trim() !== '');
     const atHead = (p) => { try { return gitOut(top, ['show', `HEAD:${p}`]); } catch (_) { return null; } };   // the lap rule's prior (L306)
-    for (const p of named) out.push({ name: path.basename(p), text: fs.readFileSync(path.join(top, p), 'utf8'), prior: atHead(p) });
-    for (const p of staged) if (!named.includes(p)) out.push({ name: path.basename(p), text: gitOut(top, ['show', `:${p}`]), prior: atHead(p) });
+    for (const p of named) out.push({ name: path.basename(p), text: fs.readFileSync(path.join(top, p), 'utf8'), prior: atHead(p), dir: path.dirname(path.join(top, p)) });
+    for (const p of staged) if (!named.includes(p)) out.push({ name: path.basename(p), text: gitOut(top, ['show', `:${p}`]), prior: atHead(p), dir: path.dirname(path.join(top, p)) });
   }
   return out;
 }
@@ -489,7 +669,7 @@ function main() {
       : applyEdits(input.file_path, tool === 'Edit' ? [input] : (Array.isArray(input.edits) ? input.edits : []));
     if (text === null) { record({ tool, file: path.basename(input.file_path), decision: 'allow-unread' }); return process.exit(0); }
     let prior = null; try { prior = fs.readFileSync(input.file_path, 'utf8'); } catch (_) { /* a new packet */ }
-    cases = [{ name: path.basename(input.file_path), text, prior }];
+    cases = [{ name: path.basename(input.file_path), text, prior, dir: path.dirname(input.file_path) }];
   } else if (tool === 'Bash' || tool === 'PowerShell') {
     const command = input.command;
     if (typeof command !== 'string' || !/\bgit\b/.test(command) || !/\bcommit\b/.test(command)) return process.exit(0);
@@ -498,8 +678,12 @@ function main() {
   } else return process.exit(0);
 
   const denials = [];
+  // A date exempts only a packet that exists. On a Write, one not on disk is new. On a commit, one not at HEAD may be an older packet reaching
+  // its first commit, so there the date decides alone.
+  const fromCommit = tool === 'Bash' || tool === 'PowerShell';
   for (const c of cases) {
-    const d = decide(c.text, { name: c.name });
+    const dated = fromCommit && c.prior === null ? undefined : c.prior;
+    const d = decide(c.text, { name: c.name, prior: dated });
     record({ tool, file: c.name, decision: d.decision, tier: d.tier || null, ...(d.why ? { why: d.why } : {}) });
     if (d.decision === 'deny') denials.push(d.reason);
     const s = decideSplit(c.text, { name: c.name, prior: c.prior });   // D729
@@ -511,6 +695,11 @@ function main() {
     const l = decideLap(c.text, { name: c.name, set: L.set, lapLine: L.lapLine, prior: c.prior, machine: L.machine == null ? null : L.machine, faults: L.faults });
     record({ tool, file: c.name, rule: 'lap', decision: l.decision, lap: l.lap || null, open: L.set.map((r) => r.id).join(',') || null, machine: L.machine || null, ...(l.why ? { why: l.why } : {}) });
     if (l.decision === 'deny') denials.push(l.reason);
+    if (!isLanding(c.name, c.text)) continue;
+    const fresh = !fromCommit && c.prior === null;   // a Write of a file not on disk: the one moment a landing packet is new
+    const n = decideLanding(c.text, { name: c.name, prior: dated, lapLine: L.lapLine, ...landingContext(c.dir), pass: fresh ? passState(ledgerId(c.text, (L.lapLine(c.text) || {}).id)) : null });
+    record({ tool, file: c.name, rule: 'landing', decision: n.decision, lap: n.lap || null, ...(n.why ? { why: n.why } : {}) });
+    if (n.decision === 'deny') denials.push(n.reason);
   }
   if (denials.length) return emitDeny(denials.join('\n\n'));
   if (OFF_NOTE) return emitNote(OFF_NOTE);
@@ -519,4 +708,4 @@ function main() {
 
 if (require.main === module) { try { main(); } catch (e) { record({ decision: 'allow-error', error: String(e && e.message || e).slice(0, 160) }); process.exit(0); } }
 
-module.exports = { decide, decideLap, decideSplit, SPLIT_FORM, lapDue, parallelLine, isPacket, applyEdits, packetsInCommit, parseTier, firstHit, FORM, GATE_SINCE, TOP_LINES, LAP_SINCE, PARALLEL_FORM };
+module.exports = { decide, decideLap, decideSplit, decideLanding, isLanding, midLapLine, landingContext, passState, MIDLAP_FORM, NAMED_FORM, NAMED_SINCE, LANDING_SINCE, SPLIT_FORM, lapDue, parallelLine, isPacket, applyEdits, packetsInCommit, parseTier, firstHit, FORM, GATE_SINCE, TOP_LINES, LAP_SINCE, PARALLEL_FORM };

@@ -24,7 +24,9 @@ const git = (cwd, ...args) => {
 const NAME = 'packet_room_thing_2026-12-02.md';
 const tier = (t, seen, cheap) => `TIER: ${t} — seen at once: ${seen}; cheap to undo: ${cheap}`;
 const packet = (tierLine, body = '') => `# Packet: a thing (D, 2026-12-02)\n\n${tierLine}\n\n**His words:**\n- 10:32: "make it so"\n\n## What to build\n${body}\n`;
-const JUST = tier('just do it', 'yes', 'yes'), CHECK = tier('check it', 'yes', 'yes'), PROVE = tier('prove it', 'no', 'yes');
+// AMENDED (prove it names what it touches): a new packet is held to that rule whatever date its name carries, so the fixtures' prove-it line names
+// a category. The rules these rows test are unchanged.
+const JUST = tier('just do it', 'yes', 'yes'), CHECK = tier('check it', 'yes', 'yes'), PROVE = tier('prove it (gate)', 'no', 'yes');
 
 // ── the rule, on text ───────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -140,7 +142,7 @@ test('prove it with "yes; yes" is allowed when it names its prove-it category, a
   const vague = G.decide(packet('TIER: prove it (to be safe) — seen at once: yes; cheap to undo: yes', '- draw'), { name: NAME });
   assert.strictEqual(vague.decision, 'deny');
   assert.match(vague.reason, /to be safe/);
-  assert.match(vague.reason, /export, geometry, stored data, install, push, release, credentials, concurrency, a gate/);
+  assert.match(vague.reason, /export, geometry, stored data, deletes, install, push, release, credentials, concurrency, a gate/);   // AMENDED: the list gained deletes
 });
 
 test('an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed', () => {
@@ -186,6 +188,113 @@ test('a packet dated before the gate is not held to it', () => {
 test('the room\'s own D688 packet passes its gate', () => {
   const p = path.join(__dirname, '..', '..', 'exo_memory', 'loop', 'packet_room_tier_gate_2026-12-02.md');
   assert.strictEqual(G.decide(fs.readFileSync(p, 'utf8'), { name: path.basename(p) }).decision, 'allow');
+});
+
+// ── prove it names what it touches (packets from 2026-12-22) ──────────────────────────────────────────────────────
+
+const NAMED = 'packet_room_thing_2026-12-22.md';
+const LIST = 'export, geometry, stored data, deletes, install, push, release, credentials, concurrency, gate';
+
+test('prove it that names nothing from the list is refused, also with a "no" in its answers; the refusal says to write it as check it', () => {
+  for (const t of [tier('prove it', 'no', 'yes'), tier('prove it', 'yes', 'no'), tier('prove it', 'no', 'no'), tier('prove it', 'yes', 'yes')]) {
+    const d = G.decide(packet(t, '- take the old switch out'), { name: NAMED });
+    assert.strictEqual(d.decision, 'deny', t);
+    assert.ok(d.reason.includes(LIST), `the list, in: ${d.reason}`);
+    assert.match(d.reason, /TIER: check it — /, 'the line to write instead');
+    assert.match(d.reason, /Removing code is not on the list/);
+  }
+});
+
+test('prove it that names what it touches passes whatever its answers: each name on the list, with an article, in the plural, or several joined', () => {
+  const review = '\nREVIEW: exo_memory/handback/p-review-B_2026-12-22.md — the just-do-it and check-it diffs since 0.4.43';   // a release names its review
+  for (const cat of [...LIST.split(', '), 'a gate', 'gates', 'pushes', 'a delete', 'a credential', 'install, push, gate', 'stored data and deletes', 'export + geometry',
+    'a hook', 'hooks', 'a hook or gate', 'push & install', 'install; push', 'stored-data', 'install, push, or gate']) {
+    for (const [seen, cheap] of [['no', 'yes'], ['yes', 'yes']]) {
+      const d = G.decide(packet(tier(`prove it (${cat})`, seen, cheap), '- the mutation harness' + (/release/.test(cat) ? review : '')), { name: NAMED });
+      assert.strictEqual(d.decision, 'allow', `${cat} (${seen}; ${cheap}): ${d.reason}`);
+      assert.strictEqual(d.tier, 'prove it', cat);
+    }
+  }
+});
+
+test('a name that is not on the list is refused with the name quoted: removing code, a sentence that holds a list word, empty brackets, brackets holding only a separator, one bad name among good', () => {
+  for (const cat of ['removing code', 'the removal deletes shipped code', 'a gate at the door', 'to be safe', '', 'gate, to be safe', ',', '/', 'and', ', and']) {
+    const d = G.decide(packet(tier(`prove it (${cat})`, 'no', 'no'), '- take it out'), { name: NAMED });
+    assert.strictEqual(d.decision, 'deny', cat);
+    if (cat) assert.ok(d.reason.includes(`"${cat}" is not on the list`), `${cat}, in: ${d.reason}`);
+    assert.match(d.reason, /Removing code is not on the list/);
+  }
+});
+
+test('a packet that cannot name one is check it: check it with a "no" in its answers passes; just do it with a "no" is still refused, and told check it', () => {
+  for (const t of [tier('check it', 'no', 'yes'), tier('check it', 'yes', 'no'), tier('check it', 'no', 'no')]) {
+    const d = G.decide(packet(t, '- take the old switch out and run a.test.js'), { name: NAMED });
+    assert.strictEqual(d.decision, 'allow', `${t}: ${d.reason}`);
+    assert.strictEqual(d.tier, 'check it');
+  }
+  const just = G.decide(packet(tier('just do it', 'no', 'yes'), '- take it out'), { name: NAMED });
+  assert.strictEqual(just.decision, 'deny');
+  assert.match(just.reason, /is check it/);
+  assert.doesNotMatch(just.reason, /not cheap to undo is prove it/, 'the old advice, which the gate would now refuse');
+});
+
+test('the advice is a line that would pass: a named-wrong packet is told to name it first, one that touches a prove-it area is not told check it, and a heavy check is named', () => {
+  const lines = (r) => r.split('\n');
+  const plain = G.decide(packet(tier('prove it', 'no', 'yes'), '- take the old switch out'), { name: NAMED }).reason;
+  assert.ok(plain.indexOf('TIER: check it — ') < plain.indexOf(G.NAMED_FORM), 'unnamed: check it first');
+  const wrong = G.decide(packet(tier('prove it (to be safe)', 'no', 'yes'), '- take the old switch out'), { name: NAMED }).reason;
+  assert.ok(wrong.indexOf(G.NAMED_FORM) < wrong.indexOf('TIER: check it — '), 'a wrong name: name it first');
+  const hook = G.decide(packet(tier('prove it', 'no', 'yes'), '- edit consonance/hooks/tier-gate.js'), { name: NAMED }).reason;
+  assert.match(hook, /a hook or gate/);
+  assert.ok(!hook.includes('TIER: check it — '), 'check it would be refused for the area, so it is not offered');
+  assert.ok(hook.includes(G.NAMED_FORM));
+  const heavy = G.decide(packet(tier('prove it', 'no', 'yes'), '- take the old switch out\n- then the full suite with TAP'), { name: NAMED }).reason;
+  assert.ok(lines(heavy).some((l) => /As check it, it drops a full suite/.test(l)), heavy);
+  assert.ok(heavy.includes('- then the full suite with TAP'));
+  const three = G.decide(packet(tier('prove it', 'no', 'yes'), '- run a.test.js, b.test.js and c.test.js'), { name: NAMED }).reason;
+  assert.match(three, /As check it, it names one or two test files, not 3 \(a\.test\.js, b\.test\.js, c\.test\.js\)/);
+  // and following the advice does pass
+  const offered = /^ {2}(TIER: check it — .*)$/m.exec(plain)[1];
+  assert.strictEqual(G.decide(packet(offered, '- take the old switch out'), { name: NAMED }).decision, 'allow');
+});
+
+test('a check-it packet that touches a prove-it area is still refused, and the refusal gives the list to name it from', () => {
+  const d = G.decide(packet(tier('check it', 'no', 'yes'), '- edit consonance/hooks/tier-gate.js and run tier-gate.test.js'), { name: NAMED });
+  assert.strictEqual(d.decision, 'deny');
+  assert.match(d.reason, /a hook or gate/);
+  assert.ok(d.reason.includes(LIST), `the list, in: ${d.reason}`);
+});
+
+test('older packets are not re-judged: one that exists under an earlier date keeps the rule it was written under; a new packet given an earlier date does not', () => {
+  const old = 'packet_room_thing_2026-12-21.md', unnamed = packet(tier('prove it', 'no', 'yes'), '- take it out'), low = packet(tier('check it', 'no', 'yes'), '- take it out');
+  assert.strictEqual(G.decide(unnamed, { name: old, prior: unnamed }).decision, 'allow', 'an existing packet, unnamed prove it');
+  assert.strictEqual(G.decide(unnamed, { name: old }).decision, 'allow', 'prior not said: the date decides');
+  assert.strictEqual(G.decide(low, { name: old, prior: low }).decision, 'deny', 'and it still holds the rule it was written under');
+  assert.strictEqual(G.decide(unnamed, { name: old, prior: null }).decision, 'deny', 'a new packet, whatever its date');
+  assert.strictEqual(G.decide(unnamed, { name: NAMED, prior: unnamed }).decision, 'deny', 'dated on the day or after, existing or not');
+  assert.strictEqual(G.decide(unnamed, { name: 'packet_room_thing.md', prior: unnamed }).decision, 'deny', 'an undated packet is held to it');
+  assert.strictEqual(G.decide(packet('', '- check set'), { name: 'packet_old_2026-11-30.md', prior: null }).decision, 'deny', 'nor does a date before the gate exempt a new packet');
+  assert.strictEqual(G.decide(packet('', '- check set'), { name: 'packet_old_2026-11-30.md', prior: packet('', '- check set') }).decision, 'allow', 'it exempts one that exists');
+});
+
+test('after a miss an Amended section may still raise to prove it without a name; a cut-down to check it may keep a "no", one to just do it may not', () => {
+  const raise = packet(tier('check it', 'yes', 'yes'), '- take it out') + '\n## Amended\n' + tier('prove it', 'no', 'yes') + '\nWhat went wrong: the first pass left a row behind.\n- a test seen red first\n';
+  assert.strictEqual(G.decide(raise, { name: NAMED }).decision, 'allow');
+  const cut = (to) => packet(tier('prove it (gate)', 'no', 'yes'), '- the row') + '\n## Amended\n' + tier(to, 'no', 'yes') + '\nWhat went wrong: hours on one row.\n';
+  assert.strictEqual(G.decide(cut('check it'), { name: NAMED }).decision, 'allow');
+  const d = G.decide(cut('just do it'), { name: NAMED });
+  assert.strictEqual(d.decision, 'deny');
+  assert.match(d.reason, /lowers the tier/);
+  const badName = G.decide(raise.replace(tier('prove it', 'no', 'yes'), tier('prove it (removing code)', 'no', 'yes')), { name: NAMED });
+  assert.strictEqual(badName.decision, 'deny', 'a name the raise does give is held to the list');
+  assert.ok(badName.reason.includes('"removing code" is not on the list'), badName.reason);
+  assert.strictEqual(G.decide(raise.replace(tier('prove it', 'no', 'yes'), tier('prove it (gate)', 'no', 'yes')), { name: NAMED }).decision, 'allow');
+  // a new packet has had no miss: written already Amended, its raise names what it touches
+  const born = G.decide(raise, { name: NAMED, prior: null });
+  assert.strictEqual(born.decision, 'deny');
+  assert.match(born.reason, /a new packet has had none/);
+  assert.strictEqual(G.decide(raise.replace(tier('prove it', 'no', 'yes'), tier('prove it (gate)', 'no', 'yes')), { name: NAMED, prior: null }).decision, 'allow', 'named, it passes new too');
+  assert.strictEqual(G.decide(raise, { name: NAMED, prior: packet(tier('check it', 'yes', 'yes'), '- take it out') }).decision, 'allow', 'on a packet that exists, the raise follows its miss');
 });
 
 // ── Amended 11:4x: under-tiering, the override, the review net ────────────────────────────────────────────────────
@@ -292,6 +401,28 @@ test('the hook denies a Write of a packet without TIER, and allows one with it',
   assert.strictEqual(runHook({ tool_name: 'Write', tool_input: { file_path: file, content: lapped(packet(JUST, '- draw')) } }, root), null);   // AMENDED (B1): lapped
   const rows = fs.readFileSync(path.join(root, 'tier-gate.jsonl'), 'utf8').trim().split('\n').map(JSON.parse).filter((r) => !r.rule);   // AMENDED (B1): the tier rows; (D729) the split rule's rows are not the tier's either
   assert.deepStrictEqual(rows.map((r) => r.decision), ['deny', 'allow']);
+});
+
+test('the hook holds a new packet to naming what its prove it touches, whatever date its name carries, and leaves an existing earlier packet alone', () => {
+  const { root, loop } = loopDir();
+  const file = path.join(loop, 'packet_room_thing_2026-12-21.md'), unnamed = lapped(packet(tier('prove it', 'no', 'yes'), '- take it out'));
+  const out = runHook({ tool_name: 'Write', tool_input: { file_path: file, content: unnamed } }, root);
+  assert.ok(denied(out), JSON.stringify(out));
+  assert.match(out.hookSpecificOutput.permissionDecisionReason, /names nothing it touches/);
+  fs.writeFileSync(file, unnamed);
+  assert.strictEqual(runHook({ tool_name: 'Edit', tool_input: { file_path: file, old_string: '- take it out', new_string: '- take it out, and its row' } }, root), null);
+});
+
+test('at a commit an older packet reaching HEAD for the first time is not re-judged; one dated on the day is', () => {
+  const root = tmp('tgn-'), loop = path.join(root, 'exo_memory', 'loop');
+  git(root, 'init', '-q'); fs.mkdirSync(loop, { recursive: true });
+  fs.writeFileSync(path.join(root, 'a.txt'), 'a'); git(root, 'add', 'a.txt'); git(root, 'commit', '-q', '-m', 'a');
+  const unnamed = lapped(packet(tier('prove it', 'no', 'yes'), '- take it out'));
+  for (const [name, refused] of [['packet_room_thing_2026-12-21.md', false], [NAMED, true]]) {
+    fs.writeFileSync(path.join(loop, name), unnamed);
+    const out = runHook({ tool_name: 'Bash', cwd: root, tool_input: { command: `git commit -q -m x -- exo_memory/loop/${name}` } }, root);
+    assert.strictEqual(denied(out), refused, `${name}: ${JSON.stringify(out)}`);
+  }
 });
 
 test('the hook leaves every other file alone', () => {
@@ -565,7 +696,9 @@ test('F7: a PARALLEL line inside a fenced block does not count', () => {
 });
 
 // ── the LAP rule, through the hook as installed, over a fixture room ──────────────────────────────────────────────────
-function lapRoom(rows, { originAtRoom = false, lapOpen = true, machine = 'L' } = {}) {
+// A room is a git repository only where the row needs one: its rows name the room's commit, origin/main is set, or the test commits into it
+// (repo: true). The others read LAP.md from a plain folder, which is what the hook does on a Write or an Edit.
+function lapRoom(rows, { originAtRoom = false, lapOpen = true, machine = 'L', repo = originAtRoom || rows.length > 0 } = {}) {
   const root = tmp('tgl-'), loop = path.join(root, 'exo_memory', 'loop'), tools = path.join(root, 'consonance', 'tools');
   fs.mkdirSync(loop, { recursive: true }); fs.mkdirSync(tools, { recursive: true });
   fs.writeFileSync(path.join(root, 'exo_memory', 'BOOT.md'), '# boot\n');
@@ -574,8 +707,8 @@ function lapRoom(rows, { originAtRoom = false, lapOpen = true, machine = 'L' } =
     if (LO_IS_REAL) fs.copyFileSync(REAL_LAP_OPEN, path.join(tools, 'lap-open.js'));
     else fs.writeFileSync(path.join(tools, 'lap-open.js'), `'use strict';\nmodule.exports = (${stubLapOpen.toString()})();\n`);
   }
-  git(root, 'init', '-q'); git(root, 'add', '-A'); git(root, 'commit', '-q', '-m', 'room');
-  const sha = git(root, 'rev-parse', 'HEAD').trim();
+  let sha = null;
+  if (repo) { git(root, 'init', '-q'); git(root, 'add', '-A'); git(root, 'commit', '-q', '-m', 'room'); sha = git(root, 'rev-parse', 'HEAD').trim(); }
   if (originAtRoom) git(root, 'update-ref', 'refs/remotes/origin/main', sha);
   fs.writeFileSync(path.join(loop, 'LAP.md'), `# LAP\n\n| id | machine | chunk | opened | status | sha |\n|---|---|---|---|---|---|\n${rows(sha).join('\n')}\n`);
   const home = tmp('tgh-');
@@ -657,7 +790,7 @@ test('the hook as installed, from a folder with no tools folder beside it, still
 
 test('a pane\'s worktree whose LAP.md differs from the room\'s still reads the room\'s, by room_path and by FERRY_REPO', () => {
   const r = lapRoom(OPEN_306);
-  const pane = lapRoom(() => ['| L306 | L | the LAP gate | 2026-12-06 04:2x L | dropped | - |', '| L307 | L | the four gate and tool defects | 2026-12-06 | open | - |']);
+  const pane = lapRoom(() => ['| L306 | L | the LAP gate | 2026-12-06 04:2x L | dropped | - |', '| L307 | L | the four gate and tool defects | 2026-12-06 | open | - |'], { repo: true });
   const content = lapPacket('LAP: L307 — the four gate and tool defects');
   const write = { tool_name: 'Write', cwd: pane.root, tool_input: { file_path: path.join(pane.loop, LAP_NAME), content } };
   const byRoomPath = runHookAt(write, r);
@@ -704,7 +837,7 @@ test('B1: a NEW packet whose name carries an earlier date is judged; the date ex
   assert.strictEqual(fresh.decision, 'deny', 'new, pure');
   assert.match(fresh.reason, /open its row in LAP\.md first/);
   assert.strictEqual(G.decideLap(lapPacket(''), { name: 'packet_2026-12-01_redo_2026-12-06.md', set: OPEN, lapLine: LO.lapLine, prior: null }).decision, 'deny', 'the first date in the name, new file');
-  const r = lapRoom(OPEN_306);
+  const r = lapRoom(OPEN_306, { repo: true });
   const out = runHookAt({ tool_name: 'Write', tool_input: { file_path: path.join(r.loop, name), content: lapPacket('LAP: L999 — a lap with no row') } }, r);
   assert.ok(denied(out), 'new, through the hook');
   fs.writeFileSync(path.join(r.loop, name), lapPacket(''));   // an old packet with no LAP line, already on disk

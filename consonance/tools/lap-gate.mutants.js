@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// lap-gate.mutants.js - run with: node consonance/tools/lap-gate.mutants.js [--only <n>]     (L306; holds the heavy-run lock itself)
+// lap-gate.mutants.js - run with: node consonance/tools/lap-gate.mutants.js [--only <n> | <n>,<m> | <n>-<m>]     (L306; holds the heavy-run lock itself)
 //
 // THE LAP RULE IS TWO GATES READING ONE LEDGER. A's half refuses a packet whose lap is not in the open set (tier-gate.js decideLap and its wiring
 // in the hook); B's half refuses an order for one (dispatch-gate.js lapDecision, headLap, lapCheck, isStopOrder and their wiring). Each line of
@@ -149,6 +149,58 @@ const MUTANTS = [
   ['B CONSONANCE_MACHINE is ignored', B, MACHINE_ENV, ''],
   ['B machine_tag is ignored', B, MACHINE_TAG, ''],
   ['B a reader with no openSet is not off', B, "typeof reader.openSet !== 'function' || ", ''],
+  // ---- the one-landing rule (A's file; its rows are in tier-gate.lap.test.js) ----
+  ["A the landing rule holds no dated packet", A, "const LANDING_SINCE = '2026-12-22';", "const LANDING_SINCE = '2099-01-01';"],
+  ["A a new landing packet given an earlier date is not judged", A, "  if (!landingDue(name) && prior !== null) return { decision: 'allow', why: 'dated before the rule' };", "  if (!landingDue(name)) return { decision: 'allow', why: 'dated before the rule' };"],
+  ["A an existing earlier landing packet is re-judged", A, "  if (!landingDue(name) && prior !== null) return { decision: 'allow', why: 'dated before the rule' };", "  if (false) return { decision: 'allow', why: 'dated before the rule' };"],
+  ["A the title is not read: any packet named for a landing is one", A, "const LANDER = /\\bharmonia\\b|\\bthe lander\\b/i;", "const LANDER = /(?:)/;"],
+  ["A a piece's own packet named for its landing is a landing packet", A, "const LANDING_NAME = /^packet_([a-z]+\\d+[a-z0-9]*)_((?:re)?land\\d*)[_.]/i;", "const LANDING_NAME = /^packet_([a-z]+\\d+[a-z0-9]*)_(?:.*_)?((?:re)?land\\d*)[_.]/i;"],
+  ["A no packet is a landing packet", A, "  if (!LANDING_NAME.test(String(name || ''))) return false;", "  return false;"],
+  ["A a re-landing is not read", A, "_((?:re)?land\\d*)[_.]/i;", "_(land\\d*)[_.]/i;"],
+  ["A only the first line is the title", A, "  return LANDER.test(lines.slice(0, TOP_LINES).find((l) => /^\\s*#\\s/.test(l)) || lines.find((l) => l.trim()) || '');", "  return LANDER.test(lines.find((l) => l.trim()) || '');"],
+  ["A the MID-LAP LANDING line does not let it through", A, "  if (mid && mid.ok) return { decision: 'allow', lap: lap.id, why: 'mid-lap landing, named' };\n", ""],
+  ["A any MID-LAP LANDING line passes", A, "    if (m && m.slice(1).every((part) => !SPLIT_EMPTY.test(part.trim().replace(/\\.+$/, '')))) return { ok: true, line: l.trim() };", "    return { ok: true, line: l.trim() };"],
+  ["A the form's own blanks pass", A, "m.slice(1).every((part) => !SPLIT_EMPTY.test(part.trim().replace(/\\.+$/, '')))", "true"],
+  ["A a fenced MID-LAP LANDING line counts", A, "    if (!fence && MIDLAP_START.test(l)) said.push(l);", "    if (MIDLAP_START.test(l)) said.push(l);"],
+  ["A \"on origin/main\" and words before \"because\" are not read", A, "\\s+on\\s+(?:origin\\/)?main\\b.*?\\bbecause\\s+(.+)$/i;", "\\s+on\\s+main\\s*,?\\s*because\\s+(.+)$/i;"],
+  ["A a landing with the line still counts against the lap", A, "had.push(...beside.filter((o) => !o.named).map((o) => o.name));", "had.push(...beside.map((o) => o.name));"],
+  ["A the hand-back of a landing with the line still counts", A, " && !beside.some((o) => o.named && o.own(h))", ""],
+  ["A other landing packets are not read", A, "  if (!admitted) had.push(", "  if (false) had.push("],
+  ["A an edit is judged against later siblings again", A, "  if (!admitted) had.push(", "  if (true) had.push("],
+  ["A an edit that only now makes it the landing is admitted", A, " && isLanding(name, prior) && !(midLapLine(String(prior).split(/\\r?\\n/)) || {}).ok;", ";"],
+  ["A landing hand-backs are not read", A, "  had.push(...landed.filter(", "  had.push(...[].filter("],
+  ["A a hand-back of another lap counts", A, "(h) => h.lap === lap.id.toLowerCase() && !beside", "(h) => !beside"],
+  ["A its own landing in is not history", A, "  if (prior !== null && landed.some(ownLanding(name))) return { decision: 'allow', lap: lap.id, why: 'its own landing is in' };\n", ""],
+  ["A a new file may have landed already", A, "  if (prior !== null && landed.some(ownLanding(name))) return", "  if (landed.some(ownLanding(name))) return"],
+  ["A a hand-back dated before the packet is its own", A, " && !(h.date && since && h.date < since);", ";"],
+  ["A another lap's landing packet counts", A, "    .filter((o) => { const l = lapLine(String(o.text)); return l && sameLap(l.id, lap.id); })\n", ""],
+  ["A the packet is its own sibling", A, "o && String(o.name).toLowerCase() !== String(name || '').toLowerCase() && isLanding(o.name, o.text)", "o && isLanding(o.name, o.text)"],
+  ["A a landing packet with no lap read is refused", A, "  if (!lap) return { decision: 'allow', why: 'no lap read' };", "  if (!lap) return { decision: 'deny', reason: 'no lap read' };"],
+  ["A a hand-back whose name only starts like a landing counts", A, "-[a-z])(?![a-z0-9])(?:_(", "-[a-z])(?:_("],
+  ["A a re-landing's hand-back is not read", A, "-(?:re)?land\\d*-[a-z])", "-land\\d*-[a-z])"],
+  ["A the hook does not run the landing rule", A, "    if (!isLanding(c.name, c.text)) continue;\n    const fresh = ", "    continue;\n    const fresh = "],
+  ["A the hook does not pass the prior to the landing rule", A, "decideLanding(c.text, { name: c.name, prior: dated, lapLine", "decideLanding(c.text, { name: c.name, lapLine"],
+  ["A the hook reads no folder on a Write or an Edit", A, "text, prior, dir: path.dirname(input.file_path) }];", "text, prior, dir: path.join(path.dirname(input.file_path), 'nowhere') }];"],
+  ["A the hook reads no folder for a packet named at a commit", A, "fs.readFileSync(path.join(top, p), 'utf8'), prior: atHead(p), dir: path.dirname(path.join(top, p)) });", "fs.readFileSync(path.join(top, p), 'utf8'), prior: atHead(p), dir: path.join(top, 'nowhere') });"],
+  ["A the hook reads no folder for a packet staged at a commit", A, "gitOut(top, ['show', `:${p}`]), prior: atHead(p), dir: path.dirname(path.join(top, p)) });", "gitOut(top, ['show', `:${p}`]), prior: atHead(p), dir: path.join(top, 'nowhere') });"],
+  // ---- the one-landing rule, second round: a held landing, and a pass partly in ----
+  ["A a landing packet written new into a pass partly in is allowed", A, "  const early = prior === null && pass && ", "  const early = false && pass && "],
+  ["A an edit, or a first commit, is judged against the pass", A, "  const early = prior === null && pass && ", "  const early = pass && "],
+  ["A the packet written as the lap opens is refused", A, "pass.in.length > 0 && pass.out.length > 0;", "pass.out.length > 0;"],
+  ["A a landing packet written when everything is in is refused", A, "pass.in.length > 0 && pass.out.length > 0;", "pass.in.length > 0;"],
+  ["A the hook does not read the pass", A, "pass: fresh ? passState(", "pass: false ? passState("],
+  ["A the pass is read under the lap id, not the packet's ledger id", A, "passState(ledgerId(c.text, (L.lapLine(c.text) || {}).id))", "passState((L.lapLine(c.text) || {}).id)"],
+  ["A a red hand-on leaves its piece out", A, "r.chain === 'graph-edge' && digests.has(r.digest) && pieces.includes(r.from)", "r.chain === 'graph-edge' && r.ok !== false && digests.has(r.digest) && pieces.includes(r.from)"],
+  ["A hand-ons under an earlier registration of the lap count", A, "r.chain === 'graph-edge' && digests.has(r.digest) && pieces.includes(r.from)", "r.chain === 'graph-edge' && pieces.includes(r.from)"],
+  ["A the registrations a graph extends are not followed", A, "    for (let r = last; r && r.extends && !digests.has(r.extends);) { digests.add(r.extends); r = registered.find((x) => x.digest === r.extends); }\n", ""],
+  ["A another lap's registration and hand-ons are read", A, ".filter((r) => r && sameLap(r.lap, id));", ".filter((r) => r);"],
+  // ---- third round: the pass read as the app reads it ----
+  ["A a graph file saved since its registration is read as the pass", A, "    if (crypto.createHash('sha1').update(`blob ${raw.length}\\0`).update(raw).digest('hex') !== String(last.digest)) return null;\n", ""],
+  ["A a piece below a red is waited for", A, " && !below.has(n)) };", ") };"],
+  ["A only the first piece below a red is dropped", A, "(red.has(e.from) || below.has(e.from))", "(red.has(e.from))"],
+  ["A what handed on before an extension counts as in now", A, "handed.filter((r) => r.digest === last.digest).map((r) => r.from)", "handed.map((r) => r.from)"],
+  ["A what handed on before an extension is waited for again", A, "!ever.has(n) && !below.has(n)", "!now.has(n) && !below.has(n)"],
+  ["A the registrations a graph extends are followed one step only", A, "digests.add(r.extends); r = registered.find((x) => x.digest === r.extends); }", "digests.add(r.extends); r = null; }"],
 ];
 
 function tree() {
@@ -167,7 +219,9 @@ const suitesOf = (file) => HOME[file][1].map((s) => path.join(HOME[file][0], s))
 
 function main() {
   require('./heavy-run.js').hold({ cmd: 'lap-gate.mutants' });   // ONE HEAVY RUNNER PER TREE
-  const onlyAt = process.argv.indexOf('--only'), only = onlyAt > 0 ? Number(process.argv[onlyAt + 1]) : null;
+  const onlyAt = process.argv.indexOf('--only'), onlyArg = onlyAt > 0 ? String(process.argv[onlyAt + 1]) : null;
+  // one row, a list or a range: 64, 64,70 or 64-83
+  const only = onlyArg == null ? null : new Set(onlyArg.split(',').flatMap((p) => { const [a, b = a] = p.split('-').map(Number); return Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i); }));
   const read = (f) => fs.readFileSync(path.join(REPO, HOME[f][0], f), 'utf8').replace(/\r\n/g, '\n');
   // the control runs the suites a mutant is judged by, each file's on an unmutated copy
   for (const file of Object.keys(HOME)) {
@@ -177,7 +231,7 @@ function main() {
   }
   let applied = 0, caught = 0, notApplied = 0;
   MUTANTS.forEach(([name, file, anchor, repl], i) => {
-    if (only != null && only !== i + 1) return;
+    if (only != null && !only.has(i + 1)) return;
     const src = read(file), hits = src.split(anchor).length - 1, label = `${String(i + 1).padStart(2)} ${name}`.padEnd(70);
     if (hits !== 1) { notApplied++; console.log(`${label} NOT APPLIED (anchor found ${hits} times)`); return; }
     applied++;

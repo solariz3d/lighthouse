@@ -571,13 +571,91 @@ would do, what could break), and commit it. The file opens as soon as your read 
 
 **To turn it off:** remove the `leads-lock.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 
+## The packet gate
+
+What an order states before it goes out.
+
+**What.** A packet is the file an order is written in (`exo_memory/loop/packet_*.md`). `tier-gate.js` reads one whole when it is
+written or edited (Write, Edit, MultiEdit) and when a `git commit` carries it, and **refuses** it when:
+
+- it has no `TIER:` line in its first 15 lines, or carries checks its tier does not allow (*just do it*: no check set, picture
+  round, mutants, full suite or wait on a review; *check it*: one or two test files, no harness);
+- a lower tier touches a prove-it area (export, core, a saved-track format, install, push, release, credentials, a hook or gate),
+  unless a section headed "Amended" says why with a `TOUCHES:` line;
+- it names no lap that is open (`LAP:`), or carries no `SPLIT:` line;
+- **its "prove it" does not name what it touches**, or **it orders a second landing for its lap**. These two are below.
+
+**Prove it names what it touches.** The line is
+
+    TIER: prove it (<what it touches>) — seen at once: yes/no; cheap to undo: yes/no
+
+and what it touches is from this list: **export, geometry, stored data, deletes, install, push, release, credentials, concurrency,
+gate**. An article, a plural, and several names joined by a comma, `and`, `or`, `;`, `&`, `+` or `/` are read; a hook is read as a
+gate. Without a name from the list the packet is refused, whatever its two answers say. **A packet that cannot name one is
+*check it***, so *check it* may carry a "no" in its answers; *just do it* may not. Removing code is not on the list, and deletes
+are deletes of data. Why: "do simple things simply" had been written down five times and had not held, because a "no" in either
+answer let any packet through as *prove it*.
+
+- **After a miss** a section headed "Amended" may raise a packet that exists to *prove it* without a name, if it says what went
+  wrong. A name the raise does give is held to the list. A new packet has had no miss: written already "Amended", its raise
+  names what it touches like any other.
+- The gate cannot tell whether a name is **true**. `prove it (deletes)` on a change that deletes no data passes.
+
+**One landing per lap.** Green work waits on its branch and the lander lands once, at the lap's end. A landing packet is one named
+`packet_<lap>_land<n>_…` (or `_reland<n>_`) whose title is addressed to the lander. It is refused when its lap **has already had a
+landing**, which the gate reads from the packet's own tree: another landing packet with the same `LAP:` id beside it, or a landing
+hand-back of that lap in `exo_memory/handback/` (`p-<lap>-land<n>-<seat>_<date>.md`, the seat one letter; a re-landing,
+`…-reland<n>-…`, is read too) that is not this packet's own. It is also refused when **its other work is still
+out**: it is written new into a pass that this machine's ledger shows as partly in and partly out (`<data>/graph-registry.jsonl`
+and `lap.jsonl`: the graph registered last for the lap, read as the app reads it. A piece is in once it has handed on under that
+registration, green or red; a piece below a red is not waited for; a graph file changed since its registration is not read). To pass, it says
+who needs the landing before the lap's end:
+
+    MID-LAP LANDING: <who> needs <what> on main, because <why>
+
+- A landing that carries the line, and its hand-back, do not count against the lap's one. So the line can go on the early
+  landing's packet, and the lap's end landing then needs none.
+- A packet's own hand-back is read from its name: `packet_<lap>_land<n>_…` hands back as `p-<lap>-land<n>-<seat>`, dated on or
+  after the packet. A packet that exists and whose own hand-back is in has landed, and is not judged again.
+- The gate reads hand-back **names, not verdicts**: a landing that was held still counts as the lap's landing, because a verdict
+  line of HOLD has been written over a landing that was pushed. Order a held landing's retry on its own packet, which is not
+  judged again once its hand-back is in, or add the line.
+- The packet written as a pass opens passes: nothing has handed on under that registration yet. So does one written when the
+  pass is over. Only a Write of a new file is judged against the pass; an edit, and a first commit, are not.
+
+**What it cannot know, and allows.** A landing ordered by a message, by a section inside a lap packet, or by a landed packet used
+again, writes no landing packet and is not seen. A pass on the other machine is not in this machine's ledger. A second pass
+opened under a new lap id is a new lap to it.
+
+**A refusal looks like:** `tier gate (D688): packet_….md is refused. It says prove it, and names nothing it touches from the list of what
+prove it is for: export, geometry, … Either write it as check it: … or, if it does touch one of those, name what it touches: …`,
+or `landing gate: packet_…_land2_….md is refused. L400 has already had a landing (packet_l400_land_….md). One landing per lap, at
+its end: … MID-LAP LANDING: <who> needs <what> on main, because <why>`.
+
+**How to answer it:** write the line the refusal gives. It says what would stop the line it offers: a packet that touches a
+prove-it area is told to name it, not to write *check it*; one that carries a harness, a full suite or a third test file is told
+what *check it* drops.
+
+**Older packets.** Each rule holds from the day it landed (the two above from 2026-12-22), by the date in the packet's file name.
+A date exempts only a packet that exists: a new one is judged whatever date its name carries. At a commit, a packet not yet at
+HEAD may be an older one reaching its first commit, so there the date decides alone.
+
+**What it does not see.** The hook judges a Write, an Edit, and a commit whose packets are already staged or named on the command
+line. A packet copied into place by a shell command, or added and committed in one command (`git add … && git commit`), reaches
+the repository unread. A script that writes packets should hand each to the hook.
+
+**Fails open** on its own error. When it cannot load the room's `lap-open.js`, the lap rule and the one-landing rule are both off,
+and it prints one visible line, which names the lap gate. Every decision is a row in `<data>/tier-gate.jsonl`.
+
+**To turn it off:** remove the `tier-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
+
 ## Rules that are not gates
 
 These are written rules. Nothing refuses you for breaking them, and the census above says how often that kind of rule is followed.
 They live in the seats' briefs:
 
 - **How much checking a change gets**: the three tiers, *just do it*, *check it* and *prove it*, are in `COMMITTEE.md`, "Run what
-  your packet's tier asks".
+  your packet's tier asks". That a packet states its tier, and what *prove it* may be, is gated: see "The packet gate" above.
 - **The machine is the person's**: in `BUILDING.md`, "Leave the machine as you found it". Heavy runs at BelowNormal priority, and
   disk-heavy ones at low I/O priority too. Headless browsers run muted, never take focus, and are titled `zz-headless-test`. Runs end
   what they start. The landing hand-back carries the output of `node consonance/tools/leftovers.js`, and a proxy count it cannot
