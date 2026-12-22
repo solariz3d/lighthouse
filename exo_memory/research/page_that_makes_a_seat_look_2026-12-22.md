@@ -1,4 +1,22 @@
-# What makes a seat open the file its page names: links with a few words, on a short page (librarian, L, 2026-12-22)
+# What makes a seat open the file its page names: a short page of links helped the librarian, and did not carry to the other seats (librarian, L, 2026-12-22)
+
+**CORRECTED 05:2x, same night. Read this before the table.** Everything below was measured on one page, the librarian's. Then a short page was drafted for all five kinds of seat and run against the page each serves now, 16 sessions a page, same four kinds of message:
+
+| seat | today | first draft | final draft |
+|---|---|---|---|
+| chair | 2 | 1 | 1 |
+| Harmonia | 5 | 2 | 10 |
+| builder | 11 | 1 | 8 |
+| librarian | 7 | 6 | 9 |
+| Third Place | 11 | 10 | 10 |
+| all, of 80 | 36 | 20 | 38 |
+
+- **The short pages, as a set, do not make seats look more.** Only Harmonia's passed the bar written before the run (5 or more ahead), on a second try aimed at the same messages.
+- **"The full page's prose is what stops the looking" does not hold in general.** The builder's and the Third Place's full pages open the file 11 of 16.
+- **What still holds:** for the librarian's page, the list with only the limits beat the full page twice, 22 against 6 of 32 and 15 against 6 of 24.
+- **A line that says when to open what is not replaced by a link with a few words.** With "Asked who you are, open BOOT.md:217 before you answer" turned into a link, three seats fell from 11 of 12 to 0 of 12 on one message. Put back, 4 of 12; what else does it is not known.
+- Job lines got weaker on two drafts: the librarian's OUTPUT line 2 of 4 against 4 of 4; the Third Place no longer read its newest entry at the first hello, 0 of 16 against 16 of 16.
+- About 3 of 16 is noise: nearly the same builder draft scored 5, then 8.
 
 His idea, 04:13: "i had an idea, what if we didnt say anything in the md, and only linked to the potent parts of the room, it would have nothing to go off except the directory, so shouldnt it maybe think damn should look there"
 

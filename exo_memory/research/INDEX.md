@@ -65,7 +65,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `openrig_against_consonance_2026-10-30.md`: OpenRig against Consonance: what the reader's "just use this" would buy, cost, and teach. Librarian, 2026-10-30 17:4x
 - `outside_controller_review_2026-12-07.md`: Outside controller review, 2026-12-07 ~16:50 D
 - `outside_reader_agent_maps_2026-10-30.md`: An outside reader on documentation for agents: every pointer, what the room has, what it lacks, and the lap for each. Librarian, 2026-10-30 16:5x
-- `page_that_makes_a_seat_look_2026-12-22.md`: What makes a seat open the file its page names: links with a few words, on a short page (librarian, L, 2026-12-22)
+- `page_that_makes_a_seat_look_2026-12-22.md`: What makes a seat open the file its page names: a short page of links helped the librarian, and did not carry to the other seats (librarian, L, 2026-12-22)
 - `path_following_with_inertia_on_a_navmesh_2026-11-15.md`: Following a path with inertia on a navigation mesh: published and open-source methods (a research agent's report, 2026-11-15)
 - `path_forward_2026-12-06.md`: The path forward: three primed research agents (librarian, L, 2026-12-06 07:0x)
 - `procedural_animation_techniques_open_materials_2026-11-15.md`: Procedural animation techniques from open materials: rules and numbers (a research agent's report, 2026-11-15)
