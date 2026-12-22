@@ -1,0 +1,137 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy)                                        pass 87 fail 0
+ 5 (a) the Claude Code temp root is not excluded                                                     pass 86 fail 1  CAUGHT
+ 1 (a) TEMP_MIN_AGE is zero: a young folder is deleted                                               pass 86 fail 1  CAUGHT
+ 7 (b) a cited log is not kept                                                                       pass 86 fail 1  CAUGHT
+ 8 (b) the archive is not written: a log is DELETED, not moved                                       pass 85 fail 2  CAUGHT
+ 6 (b) LOG_MIN_AGE is zero: a young log is moved                                                     pass 86 fail 1  CAUGHT
+ 4 (a) any name with a room prefix matches (no mkdtemp suffix shape)                                 pass 86 fail 1  CAUGHT
+ 3 (a) a link inside does not keep the folder                                                        pass 86 fail 1  CAUGHT
+ 2 (a) only the folder's own mtime counts, not the newest thing inside                               pass 86 fail 1  CAUGHT
+15 (d)(e) a lock with no tree does not keep anything                                                 pass 85 fail 2  CAUGHT
+16 (d) a main checkout is not kept                                                                   pass 86 fail 1  CAUGHT
+ 9 (c) SCRATCH_MIN_IDLE is zero: a target in use is deleted                                          pass 86 fail 1  CAUGHT
+11 (b)(c) every Claude project, not only the room's                                                  pass 86 fail 1  CAUGHT
+13 (d) an unmerged worktree is not kept                                                              pass 86 fail 1  CAUGHT
+10 (c) any target-named folder is a cargo target (cargo's tag not read)                              pass 84 fail 3  CAUGHT
+12 (d) WORKTREE_MIN_IDLE is zero                                                                     pass 85 fail 2  CAUGHT
+14 (d) a held lock does not keep its worktree                                                        pass 85 fail 2  CAUGHT
+23 (e) landed means an ancestor of main only (git cherry not read)                                   pass 85 fail 2  CAUGHT
+18 (d) an unreadable lock is not counted as untreed                                                  pass 86 fail 1  CAUGHT
+20 (e) a worktree that is not clean is not kept                                                      pass 85 fail 2  CAUGHT
+21 (e) untracked files do not count as unclean                                                       pass 85 fail 2  CAUGHT
+17 (d) idle ignores git: only the target's own age counts                                            pass 86 fail 1  CAUGHT
+24 (e) a link inside does not keep the worktree                                                      pass 86 fail 1  CAUGHT
+22 (e) a worktree with patches not in main is not kept                                               pass 86 fail 1  CAUGHT
+19 (e) REMOVE_MIN_IDLE is zero: a worktree worked in an hour ago is removed                          pass 85 fail 2  CAUGHT
+29 (e) status rewrites the index (no --no-optional-locks): the plan makes every worktree young       pass 68 fail 19  CAUGHT
+26 (e) a main checkout is not kept                                                                   pass 86 fail 1  CAUGHT
+30 (e) act: no re-check before the removal                                                           pass 84 fail 3  CAUGHT
+25 (e) a held or untreed heavy-run lock does not keep it                                             pass 85 fail 2  CAUGHT
+31 (e) act: the removal is FORCED                                                                    pass 85 fail 2  CAUGHT
+32 (e) act: a removal is not logged                                                                  pass 85 fail 2  CAUGHT
+28 (e) the transcripts are not read for the worktree's path                                          pass 74 fail 13  CAUGHT
+27 (e) a live pane does not keep it                                                                  pass 75 fail 12  CAUGHT
+33 (e) strays are not listed                                                                         pass 85 fail 2  CAUGHT
+34 (e) a worktree inside an owned folder is listed as a stray too                                    pass 85 fail 2  CAUGHT
+36 (e) only the first listed folder is walked                                                        pass 86 fail 1  CAUGHT
+37 (e) strays are judged against the first folder only                                               pass 86 fail 1  CAUGHT
+38 (e) a malformed worktrees_dirs is guessed at, not refused                                         pass 86 fail 1  CAUGHT
+40 act (a)(c)(d): the folder is deleted by its path, without the look at what was moved aside        pass 81 fail 6  CAUGHT
+39 act: no re-check (a folder that turned young is deleted)                                          pass 86 fail 1  CAUGHT
+41 act (b): a log that grew while it was archived is removed                                         pass 86 fail 1  CAUGHT
+42 act (d): the locks are not asked again                                                            pass 86 fail 1  CAUGHT
+43 act (e): a pane that came since the plan is not asked about                                       pass 86 fail 1  CAUGHT
+44 act (d)(e)(f): a removal is made though its ledger cannot be written                              pass 77 fail 10  CAUGHT
+45 (e) ignored files do not keep the worktree                                                        pass 85 fail 2  CAUGHT
+47 in use: a printed name counts again                                                               pass 86 fail 1  CAUGHT
+46 act: assertSafe is not called                                                                     pass 85 fail 2  CAUGHT
+48 in use: the folder a shell stands in does not count                                               pass 86 fail 1  CAUGHT
+51 in use: a longer name keeps a shorter one                                                         pass 86 fail 1  CAUGHT
+50 in use: a written file does not count                                                             pass 86 fail 1  CAUGHT
+49 in use: a command does not count                                                                  pass 78 fail 9  CAUGHT
+52 in use: a pattern in a command does not count                                                     pass 86 fail 1  CAUGHT
+53 in use: a seat quiet for two days is forgotten                                                    pass 86 fail 1  CAUGHT
+35 (e) a drive root in the list is owned (not refused)                                               pass 86 fail 1  CAUGHT
+54 in use: only what the current thread did in the last 24 h counts                                  pass 86 fail 1  CAUGHT
+55 in use: a helper's thread is not read                                                             pass 86 fail 1  CAUGHT
+56 in use: a thread set aside is not read                                                            pass 86 fail 1  CAUGHT
+57 in use: a half-written line is dropped                                                            pass 86 fail 1  CAUGHT
+58 in use: an unreadable transcript is passed over                                                   pass 86 fail 1  CAUGHT
+59 in use: no transcripts at all is taken for nobody working                                         pass 86 fail 1  CAUGHT
+61 (d) a loose build folder in use is not kept                                                       pass 85 fail 2  CAUGHT
+60 (d) a worktree in use: its build folder is not kept                                               pass 86 fail 1  CAUGHT
+62 (d) a loose build folder: the lock is not asked                                                   pass 85 fail 2  CAUGHT
+63 (d) another tool's marker passes for cargo's                                                      pass 86 fail 1  CAUGHT
+64 (d) a file cargo did not write does not keep it                                                   pass 86 fail 1  CAUGHT
+65 (d) a young loose build folder is not kept                                                        pass 84 fail 3  CAUGHT
+66 (d) a link inside a loose build folder does not keep it                                           pass 86 fail 1  CAUGHT
+67 act (d) loose: the marker, the lock and the notes are not asked again                             pass 86 fail 1  CAUGHT
+68 act (d): work there since the plan is not asked about                                             pass 86 fail 1  CAUGHT
+69 act (d): a removal is not ledgered                                                                pass 83 fail 4  CAUGHT
+70 benches and .build: the plan looks inside them                                                    pass 86 fail 1  CAUGHT
+71 benches and .build: one can be an owned folder                                                    pass 86 fail 1  CAUGHT
+72 benches and .build: the act does not refuse them                                                  pass 86 fail 1  CAUGHT
+74 .build: not a standing folder                                                                     pass 86 fail 1  CAUGHT
+73 benches: not a standing folder                                                                    pass 86 fail 1  CAUGHT
+75 (e) a commit only here does not keep it, at the plan                                              pass 86 fail 1  CAUGHT
+77 (e) own history: not asked at the plan                                                            pass 83 fail 4  CAUGHT
+76 (e) a commit only here does not keep it, at the act                                               pass 87 fail 0  SURVIVED
+78 (e) own history: not asked at the act                                                             pass 86 fail 1  CAUGHT
+79 (e) own history: only the commit after is read from a line, not the one before                    pass 85 fail 2  CAUGHT
+81 (e) own history: the reflog is not read                                                           pass 84 fail 3  CAUGHT
+80 (e) own history: the worktree's own refs are not read                                             pass 86 fail 1  CAUGHT
+82 (e) own history: unreadable is taken for nothing there                                            pass 86 fail 1  CAUGHT
+84 (e) own history: a tag does not hold a commit                                                     pass 86 fail 1  CAUGHT
+83 (e) own history: a commit already gone keeps the worktree for ever                                pass 86 fail 1  CAUGHT
+85 (e) a note in a worktree's build folder is not asked about                                        pass 85 fail 2  CAUGHT
+86 (e) an unreadable build folder stops the plan                                                     pass 86 fail 1  CAUGHT
+87 (d) a note in a staying worktree's build folder: the plan does not ask                            pass 86 fail 1  CAUGHT
+88 (d) a note in a staying worktree's build folder: the act does not ask                             pass 86 fail 1  CAUGHT
+89 ledger (e): no line before the act                                                                pass 85 fail 2  CAUGHT
+90 ledger (e): a refused removal is not said                                                         pass 85 fail 2  CAUGHT
+91 ledger (e): a half-made removal is not told from a refused one                                    pass 86 fail 1  CAUGHT
+92 ledger (d)(f): no line before the act                                                             pass 84 fail 3  CAUGHT
+93 ledger (d)(f): one put back is not said                                                           pass 86 fail 1  CAUGHT
+94 ledger (d)(f): one partly deleted is not said                                                     pass 86 fail 1  CAUGHT
+95 refusal: D: is allowed                                                                            pass 86 fail 1  CAUGHT
+96 refusal: a drive root is allowed                                                                  pass 86 fail 1  CAUGHT
+97 refusal: the keeper's folders are allowed                                                         pass 86 fail 1  CAUGHT
+98 refusal: outside the class root is allowed                                                        pass 85 fail 2  CAUGHT
+99 dry run: plan() deletes what it finds                                                             pass 83 fail 4  CAUGHT
+100 hold (a): the plan does not ask                                                                  pass 83 fail 4  CAUGHT
+101 hold (b): the plan does not ask                                                                  pass 86 fail 1  CAUGHT
+102 hold (c): the plan does not ask                                                                  pass 86 fail 1  CAUGHT
+103 hold (d): the plan does not ask                                                                  pass 85 fail 2  CAUGHT
+104 hold (e): the plan does not ask                                                                  pass 86 fail 1  CAUGHT
+107 hold, scratch.js: a LAP.json that is not valid does not hold (fails open)                        pass 86 fail 1  CAUGHT
+106 hold, act: a held skip is not ledgered                                                           pass 86 fail 1  CAUGHT
+105 hold, act: a hold placed since the plan is not asked again                                       pass 86 fail 1  CAUGHT
+109 (f) a blob a lap still links is not kept                                                         pass 86 fail 1  CAUGHT
+108 hold, scratch.js: a hold ABOVE the candidate is not seen                                         pass 84 fail 3  CAUGHT
+110 (f) a blob a young seal names is not kept                                                        pass 85 fail 2  CAUGHT
+111 (f) the day of grace after a blob's last change is gone                                          pass 86 fail 1  CAUGHT
+112 (f) every seal counts, however old (store_days ignored)                                          pass 85 fail 2  CAUGHT
+114 (f) heavy-run.hold is not stood aside for                                                        pass 86 fail 1  CAUGHT
+113 (f) a seal that does not read is skipped (fails open)                                            pass 86 fail 1  CAUGHT
+115 (f) an archive that cannot be read is run anyway                                                 pass 86 fail 1  CAUGHT
+117 (f) store_days is not checked                                                                    pass 86 fail 1  CAUGHT
+116 (f) no data folder for the ledger is run anyway                                                  pass 86 fail 1  CAUGHT
+118 (f) a file not named like a blob is a candidate                                                  pass 86 fail 1  CAUGHT
+119 (f) a blob outside its own two-digit folder is a candidate                                       pass 86 fail 1  CAUGHT
+120 (f) any store subfolder is read, not only two hex digits                                         pass 86 fail 1  CAUGHT
+123 hold (f): the plan does not ask                                                                  pass 86 fail 1  CAUGHT
+121 (f) the act does not re-check the link count                                                     pass 86 fail 1  CAUGHT
+122 (f) a removal is not ledgered                                                                    pass 84 fail 3  CAUGHT
+125 (g) a folder with no LAP.json is listed                                                          pass 87 fail 0  SURVIVED
+124 (g) a lap written yesterday is listed as idle                                                    pass 85 fail 2  CAUGHT
+126 hold, scratch.js: a hold NESTED below the candidate is not seen                                  pass 86 fail 1  CAUGHT
+
+126 applied · 124 caught · 2 survived · 0 NOT APPLIED
+
+--- after one more test, row 76 alone:
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy)                                        pass 88 fail 0
+76 (e) a commit only here does not keep it, at the act                                               pass 87 fail 1  CAUGHT
+
+1 applied · 1 caught · 0 survived · 0 NOT APPLIED
