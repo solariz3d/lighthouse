@@ -46,21 +46,12 @@ const { execFileSync } = require('child_process');
 
 const LH = require(path.join(__dirname, '..', 'tools', 'live-host.js'));
 
-// WHERE THINGS LIVE: env, then ~/.consonance.json, then NOTHING (L062 R-C1, pane E). These three were
-// literal C:\Consonance\… defaults — correct on the box that wrote them and silently another disk on
-// the next (portable-paths FATAL-DEFAULT). Same shape as transcript-watch.js dataDir(). A null here
-// is not an error to paper over: main() skips and says which setting is missing.
-function configKey(key) {
-  try {
-    const v = JSON.parse(fs.readFileSync(path.join(require('os').homedir(), '.consonance.json'), 'utf8')
-      .replace(/^\uFEFF/, ''));
-    const d = v && v[key] != null ? String(v[key]).trim() : '';
-    return d || null;
-  } catch (_) { return null; }
-}
-const envOr = (name, key) => (process.env[name] || '').trim() || configKey(key);
-const DATA_DIR = envOr('CONSONANCE_DATA', 'data_dir');
-const underData = (name) => (DATA_DIR ? path.join(DATA_DIR, name) : null);
+// WHERE THINGS LIVE: env, then ~/.consonance.json. The ledger and the observations go in the data folder, which always has an answer (here.js). The
+// state repository has no default: a null there is not an error to paper over, main() skips and says which setting is missing.
+const here = require('./here.js');
+const envOr = (name, key) => (process.env[name] || '').trim() || here.text(key) || null;
+const DATA_DIR = here.dataDir();
+const underData = (name) => path.join(DATA_DIR, name);
 
 // ONE NAME (L069): CONSONANCE_STATE, as state-sync.js and close.js read it; CONSONANCE_STATE_REPO is retired.
 const STATE_REPO = envOr('CONSONANCE_STATE', 'state_dir');
@@ -101,11 +92,6 @@ const CONFIG = Object.freeze({
 });
 
 function row(obj) {
-  if (!LEDGER) {
-    // No ledger declared: stderr is the only place left to be loud, and a Stop hook must still exit 0.
-    try { process.stderr.write('live-mirror-stop: ' + JSON.stringify(obj) + ' (no ledger: set data_dir in ~/.consonance.json or CONSONANCE_MIRROR_LEDGER)\n'); } catch (_) {}
-    return;
-  }
   try {
     fs.mkdirSync(path.dirname(LEDGER), { recursive: true });
     fs.appendFileSync(LEDGER, JSON.stringify({ ts: new Date().toISOString(), ...obj }) + '\n');
@@ -259,10 +245,6 @@ function main() {
   if (!seat) { row({ kind: 'skip', reason: 'no usable seat name from cwd', cwd: input.cwd }); return; }
   if (!STATE_REPO) {
     row({ kind: 'skip', seat, reason: 'no state repo declared: set state_dir in ~/.consonance.json or CONSONANCE_STATE' });
-    return;
-  }
-  if (!OBS_DIR) {
-    row({ kind: 'skip', seat, reason: 'no observation dir declared: set data_dir in ~/.consonance.json or CONSONANCE_MIRROR_OBS' });
     return;
   }
   if (!fs.existsSync(path.join(STATE_REPO, '.git'))) {

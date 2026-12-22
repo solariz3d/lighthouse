@@ -155,7 +155,9 @@ test('I7 every Lib row says which hooks need it (By), and each named hook is a $
   // (By delete-gate.js): the installed gate requires ../tools/scratch.js for holdOf, and without the row it failed open. The By check is unchanged.
   // AMENDED (2026-12-22): nine became ten by design. The tenth is tools\credit-pace.js (By usage-ledger.js), which the installed status line needs for
   // the API credit figure. The By check is unchanged.
-  assert.strictEqual(libs.length, 10, 'the ten Lib rows');
+  // AMENDED (2026-12-22): ten became thirteen by design: here.js, the one file that answers where the data folder is, goes to each of the three folders
+  // hooks and libraries are installed in. The By check is unchanged.
+  assert.strictEqual(libs.length, 13, 'the thirteen Lib rows');
   for (const f of libs) {
     assert.ok(typeof f.By === 'string' && f.By.trim(), `${f.To} has By`);
     for (const b of f.By.split(',').map((x) => x.trim().toLowerCase())) assert.ok(leaves.has(b), `${f.To}: By names ${b}, which is a $files row`);

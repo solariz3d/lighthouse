@@ -34,20 +34,10 @@
 if (process.env.CONSONANCE_DREAM) process.exit(0);   // THE DREAM GATE (dream-gate.test.js): the gap-dream gets no hooks
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 
-// D273 dirs: begin. The Consonance data and instances folders by THE APP'S OWN RULE (consonance/src-tauri/src/main.rs set_dirs and default_data /
-// default_instances): ~/.consonance.json's data_dir / instances_dir when set, else %USERPROFILE%\.consonance and %USERPROFILE%\claude-instances.
-// Never a hard-coded C:\Consonance: on a stranger's machine that wrote where the app never reads. One text in the five hooks that need it
-// (session-start, sessionstart-state, findings-return, sourced-stop, precompact-preserve); consonance/hooks/dirs.test.js holds them to it.
-function consonanceDir(key, under) {
-  const home = process.env.USERPROFILE || '.';
-  try { const v = JSON.parse(fs.readFileSync(path.join(home, '.consonance.json'), 'utf8').replace(/^\uFEFF/, ''))[key]; if (typeof v === 'string' && v.trim()) return v.trim(); } catch (e) { /* no config, or not JSON: the default, as the app */ }
-  return `${home}\\${under}`;
-}
-// D273 dirs: end
-const DATA = process.env.CONSONANCE_DATA || consonanceDir('data_dir', '.consonance');
+const here = require('./here.js');
+const DATA = here.dataDir();
 const LEDGER = path.join(DATA, 'sessionstart-pinned.jsonl');
 const CAP = 2000;                        // bytes, the packet's cap
 const SOURCES = ['compact', 'resume'];   // the packet: after every compaction and at every resume
@@ -64,20 +54,13 @@ const SEAT_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 const LETTER = /^[A-Z]\d{0,2}$/;   // a pane letter as the app gives it (A..Z, then A1..); the app's '#' (letters ran out) is none
 
 /** The room's repo: ~/.consonance.json room_path (…/exo_memory/BOOT.md), two levels up; null when there is none (sessionstart-body.js's roomRepo). */
-function roomRepo() {
-  try {
-    const cfg = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^\uFEFF/, ''));
-    if (!cfg.room_path) return null;
-    const r = path.resolve(String(cfg.room_path), '..', '..');
-    return fs.existsSync(r) ? r : null;
-  } catch (_) { return null; }
-}
+const roomRepo = () => here.room();
 
 /** The seat: the cwd's own folder name when it sits directly under the instances folder, else null. */
 function seatOf(cwd) {
   if (typeof cwd !== 'string' || !cwd || !path.isAbsolute(cwd)) return null;
   const p = path.resolve(cwd).replace(/[\\/]+$/, '');
-  const inst = path.resolve(consonanceDir('instances_dir', 'claude-instances'));
+  const inst = path.resolve(here.instancesDir());
   if (path.dirname(p).toLowerCase() !== inst.toLowerCase()) return null;
   const name = path.basename(p);
   return SEAT_NAME.test(name) ? name : null;

@@ -20,7 +20,6 @@
 if (process.env.CONSONANCE_DREAM) process.exit(0);   // THE DREAM GATE (dream-gate.test.js)
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 
 const RING_TOOLS = new Set(['mcp__consonance__call_chair']);   // D631, amended: the note is ON for call_chair rings only, the one ring the reader reads
@@ -32,16 +31,7 @@ const TAIL_BYTES = 256 * 1024;
 const SHOW = 5;
 const FINAL = new Set(['ok', 'error', 'skipped-class', 'skipped-busy', 'skipped-no-text']);
 
-function dataDir() {   // the same resolution as second-reader.js
-  const env = (process.env.CONSONANCE_DATA || '').trim();
-  if (env) return env;
-  try {
-    const raw = fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '');
-    const d = String((JSON.parse(raw) || {}).data_dir || '').trim();
-    if (d) return d;
-  } catch (_) { /* no config, or no data_dir in it: the app's default below */ }
-  return path.join(os.homedir(), '.consonance');
-}
+const dataDir = () => require('./here.js').dataDir();
 
 /** This ring's final row in the ledger tail, or null. Never throws. */
 function findRow(dir, toolUseId) {

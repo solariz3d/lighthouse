@@ -39,7 +39,6 @@
 if (process.env.CONSONANCE_DREAM) process.exit(0);
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 
@@ -55,16 +54,8 @@ try { G = require('./sources-gate.js'); } catch (e) { GATE_ERR = String((e && e.
 
 const clip = (s, n) => (s.length > n ? s.slice(0, n) + '…' : s);
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
-function dataDir() {
-  const env = (process.env.CONSONANCE_DATA || '').trim();
-  if (env) return env;
-  try {
-    const raw = fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '');
-    const d = String((JSON.parse(raw) || {}).data_dir || '').trim();
-    if (d) return d;
-  } catch (_) { /* no config: no data dir: nothing is logged */ }
-  return null;
-}
+// an override needs no lookup, so the row that says a file is missing beside this hook can still be written
+const dataDir = () => (process.env.CONSONANCE_DATA || '').trim() || require('./here.js').dataDir();
 // D277 part 2: { mode: 'light' } while gates_mode is light, so every row of a light room says so; EMPTY when strict, so a strict row is today's row byte for byte.
 let MODE_FIELDS = {};
 function record(dir, row) { try { fs.appendFileSync(path.join(dir, LEDGER), JSON.stringify({ ts: new Date().toISOString(), ...row, ...MODE_FIELDS }) + '\n'); return true; } catch (_) { return false; } }

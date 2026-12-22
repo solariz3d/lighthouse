@@ -40,7 +40,8 @@ function install(hooksDir) {   // hooksDir: where the five hooks are taken from 
   for (const f of ['session-start.js', 'userprompt-submit.js', 'precompact.js']) cp(path.join(hooksDir.shell, f), path.join(shell, 'hooks', f));
   for (const f of ['sessionstart-state.js']) cp(path.join(hooksDir.consonance, f), path.join(shell, f));
   cp(path.join(hooksDir.consonance, 'ask-surface.js'), path.join(repo, 'consonance', 'hooks', 'ask-surface.js'));
-  for (const f of ['ambient.js', 'fresh-guard.js']) cp(path.join(SHELLSRC, 'lib', f), path.join(shell, 'lib', f));
+  for (const f of ['ambient.js', 'fresh-guard.js', 'here.js']) cp(path.join(SHELLSRC, 'lib', f), path.join(shell, 'lib', f));
+  cp(path.join(SHELLSRC, 'lib', 'here.js'), path.join(shell, 'here.js'));   // and beside the hooks installed flat
   mk(path.join(shell, 'digests', '2026-10-04.md'), '# 2026-10-04 Digest\n\n## 12 sessions\n\n### C:\\Consonance\\instances\\main\n- 01:00:00 UTC\n');
   mk(path.join(shell, 'digests', '2026-10-03.md'), '# 2026-10-03 Digest\n\n## 9 sessions\n');
   mk(path.join(shell, 'event_log.jsonl'), Object.values(CWD).filter(Boolean).map((cwd) => JSON.stringify({ type: 'session_stop', timestamp: STOP_AT, cwd, session_id: 'earlier' })).join('\n') + '\n');

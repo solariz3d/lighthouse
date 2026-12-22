@@ -59,7 +59,7 @@ function withFakeSync(body, fn) {
   const hooks = path.join(dir, 'hooks');
   fs.mkdirSync(tools); fs.mkdirSync(hooks);
   fs.writeFileSync(path.join(tools, 'state-sync.js'), body);
-  fs.copyFileSync(path.join(__dirname, 'live-mirror-stop.js'), path.join(hooks, 'live-mirror-stop.js'));
+  fs.copyFileSync(path.join(__dirname, 'live-mirror-stop.js'), path.join(hooks, 'live-mirror-stop.js')); fs.copyFileSync(path.join(__dirname, '..', '..', 'dev', 'shell', 'lib', 'here.js'), path.join(hooks, 'here.js'));
   fs.mkdirSync(path.join(dir, 'tools_link'), { recursive: true });
   fs.copyFileSync(path.join(__dirname, '..', 'tools', 'live-host.js'), path.join(tools, 'live-host.js'));
   try { return fn(path.join(hooks, 'live-mirror-stop.js')); } finally {
@@ -103,7 +103,7 @@ test('a missing state-sync.js is an error and NEVER a silent success', () => {
   try {
     const hooks = path.join(dir, 'hooks'); const tools = path.join(dir, 'tools');
     fs.mkdirSync(hooks); fs.mkdirSync(tools);
-    fs.copyFileSync(path.join(__dirname, 'live-mirror-stop.js'), path.join(hooks, 'live-mirror-stop.js'));
+    fs.copyFileSync(path.join(__dirname, 'live-mirror-stop.js'), path.join(hooks, 'live-mirror-stop.js')); fs.copyFileSync(path.join(__dirname, '..', '..', 'dev', 'shell', 'lib', 'here.js'), path.join(hooks, 'here.js'));
     fs.copyFileSync(path.join(__dirname, '..', 'tools', 'live-host.js'), path.join(tools, 'live-host.js'));
     const r = callPushState(path.join(hooks, 'live-mirror-stop.js'));
     assert.strictEqual(r.pushed, false);
@@ -144,13 +144,13 @@ function resolved(env) {
   return JSON.parse(out.trim().split('\n').pop());
 }
 
-test('R-C1: nothing declared -> no state repo, ledger or obs dir is invented', () => {
+test('R-C1: nothing declared -> no state repo is invented, and the ledger and obs dir are in the app\'s default folder under this home', () => {
   const home = require('../tools/scratch.js').mkdtemp('mirror-home-');
   try {
     const r = resolved(bareEnv(home));
-    assert.deepStrictEqual(r, { s: null, l: null, o: null },
-      'with no env and no ~/.consonance.json the hook must resolve NOTHING; a literal drive-letter default is ' +
-      'another machine\'s disk the moment this file leaves the one it was written on');
+    const dd = path.join(home, '.consonance');
+    assert.deepStrictEqual(r, { s: null, l: path.join(dd, 'live-mirror.jsonl'), o: path.join(dd, 'live-mirror') },
+      'a literal drive-letter default is another machine\'s disk the moment this file leaves the one it was written on');
   } finally { fs.rmSync(home, { recursive: true, force: true }); }
 });
 

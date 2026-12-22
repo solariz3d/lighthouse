@@ -13,7 +13,7 @@
 //   - a registration somebody changed: another matcher or event than main declared at the last launch, a timeout or setting of its own, another copy
 //     of the file, or one taken off;
 //   - a dated hold for this machine, and an Excluded entry (unless its LiveOn names this machine);
-//   - a file that requires, or is required by, one of those by hand: the two go in together or not at all.
+//   - a file that requires, or is required by, one of those by hand, or is the same file in another folder: they go in together or not at all.
 // Nothing at all is installed when the checkout is not on main (committed is not landed), when settings.json cannot be read, or when no hook of
 // this repository runs here yet: a first install stays a person's act. What was taken out before this tool first ran here cannot be known.
 //
@@ -186,7 +186,8 @@ function plan({ repo, home, until = Date.now() + 2 * CHILD_MS }) {
   for (let moved = true; moved;) {
     moved = false;
     for (const e of entries.filter((x) => x.action === 'install')) {
-      const mate = entries.find((x) => x.byHand && (e.requires.includes(key(x.file)) || (x.live && x.requires.includes(key(e.file)))));
+      // the installer is asked by name, so one source installed in several folders goes in everywhere at once: a copy left alone keeps the others out
+      const mate = entries.find((x) => x.byHand && (leafOf(x.file) === leafOf(e.file) || e.requires.includes(key(x.file)) || (x.live && x.requires.includes(key(e.file)))));
       if (mate) { leave(e, `it goes in together with ${mate.file}, which is left alone`, { byHand: true, wire: false }); moved = true; }
     }
   }
