@@ -211,3 +211,12 @@ test('a folder that cannot be listed keeps the worktree: a junction may be in it
     const o = run(f, false); assert.equal(cls(o, f.landed), 'HELD'); assert.match(W.report(o), /could not be read/);
   } finally { fs.readdirSync = real; cleanup(f); }
 });
+test('a lock that cannot be read any more, or that comes and names no tree, stops the removals after the first look', () => {
+  for (const change of [(d) => fs.rmSync(d, { recursive: true }), (d) => fs.writeFileSync(path.join(d, 'heavy-run.lock'), '{}')]) {
+    const f = fixture(), data = path.join(f.root, 'late'); fs.mkdirSync(data);
+    try {
+      const o = W.sweep({ repo: f.repo, data, apply: true, listProcesses: () => { change(data); return f.procs; } });
+      assert.equal(o.removed.length, 0); assert.match(o.refusedAll || '', /locks no longer/); assert.ok(fs.existsSync(f.landed));
+    } finally { cleanup(f); }
+  }
+});
