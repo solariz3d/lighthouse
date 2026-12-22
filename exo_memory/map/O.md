@@ -793,3 +793,9 @@ General form: stop your own job by the handle or the exact PIDs you started; nev
 2026-12-22, D, D760 split, branch o-d760-split `4cd55d8` (hand-back `exo_memory/handback/p-d760-split-O_2026-12-22.md`; tools in its evidence folder).
 All six files parsed, with one name not imported, one not exported, and a worker URL (`new URL('./x.js', import.meta.url)`) pointing into the old folder. `scope.cjs` (node's own acorn, `--expose-internals`) finds the first two; the third needs the worker actually run (`REBAKE=1`).
 General form: to prove "nothing changed" in a drawn world, compare the scene's objects, the shader texts and the baked maps by hash, then the stills, and run the base against itself first: shot 12 differs by 0.24 % with no change at all.
+
+### For a building with arches, one depth picture from the sun beats a formula for where a ray leaves the room
+2026-12-22, D, D760 light, branch o-d760-light (hand-back `exo_memory/handback/p-d760-light-O_2026-12-22.md`; tools and `asks.md` in its evidence folder).
+Three builders had each written their own sun test (shell, roof, roads). One picture of the real shapes (`hub/sun_shadow.js`) replaced all three and gave the roof, the sand and the moon's shadows unasked.
+General forms: look at what the neighbours already built before writing the packet's method. A test that holds a number copied from a table goes red when the table is tuned; work the number out from the table.
+Git Bash's grep, sed and cat hide a checkout's CRLF, so a multi-line text edit misses; normalise on read. Could be wrong on cost: no timing was taken.
