@@ -393,19 +393,20 @@ fn dirs_serial() -> (HoldMark, std::sync::MutexGuard<'static, ()>) {
     (HoldMark::set(), lock)
 }
 
-/// Which test holds `DIRS_SERIAL`, and since when: what the watch reads.
+/// Which hold of `DIRS_SERIAL` is live (each hold has its own number) and which test has it: what the watch reads.
 #[cfg(test)]
-static DIRS_HELD: Mutex<Option<(Instant, String)>> = Mutex::new(None);
+static DIRS_HELD: Mutex<Option<(u64, String)>> = Mutex::new(None);
 
-/// The longest one test may hold `DIRS_SERIAL`. An honest hold is seconds, so only a test that waits for good reaches this.
+/// The longest one test may hold `DIRS_SERIAL`, in seconds the watch itself saw pass. An honest hold is seconds, so only a
+/// test that waits for good reaches this.
 #[cfg(test)]
-const DIRS_HOLD_LIMIT: Duration = Duration::from_secs(300);
+const DIRS_HOLD_LIMIT_SECS: u64 = 300;
 
 /// The mark that this thread holds `DIRS_SERIAL`, cleared when it is dropped.
 ///
 /// Every guarded test queues behind the holder, so one holder waiting for good used to stop the whole run with nothing said:
 /// the run showed many tests "running for over 60 seconds" and no failure. The first mark starts a watch thread, which ends
-/// the run and names the holder once a hold passes `DIRS_HOLD_LIMIT`.
+/// the run and names the holder once one hold has lasted past `DIRS_HOLD_LIMIT_SECS`.
 #[cfg(test)]
 struct HoldMark;
 
@@ -414,20 +415,31 @@ impl HoldMark {
     /// Call with `DIRS_SERIAL` already held.
     fn set() -> Self {
         static WATCH: std::sync::Once = std::sync::Once::new();
+        static NEXT_HOLD: AtomicU64 = AtomicU64::new(1);
         WATCH.call_once(|| {
-            std::thread::spawn(|| loop {
-                std::thread::sleep(Duration::from_secs(1));
-                let held = DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()).clone();
-                if let Some(line) = hold_past_limit(held.as_ref(), Instant::now(), DIRS_HOLD_LIMIT) {
-                    // To the process's own stderr: a thread started inside a test inherits that test's captured output,
-                    // and a captured line would die with the process.
-                    let _ = writeln!(std::io::stderr(), "\n{line}");
-                    std::process::exit(124);
+            std::thread::spawn(|| {
+                // The watch counts its own one-second looks at the same hold, not a clock: a machine that slept through a
+                // hold, or a run paused under a debugger, took no looks and is not a hang.
+                let (mut seen, mut looks) = (None, 0u64);
+                loop {
+                    std::thread::sleep(Duration::from_secs(1));
+                    let held = DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()).clone();
+                    let now = held.as_ref().map(|(hold, _)| *hold);
+                    looks = looks_at_one_hold(seen, now, looks);
+                    seen = now;
+                    if let Some(line) = hold_past_limit(held.as_ref().map(|(_, who)| who.as_str()), looks, DIRS_HOLD_LIMIT_SECS) {
+                        // To the process's own stderr: a thread started inside a test inherits that test's captured
+                        // output, and a captured line would die with the process.
+                        let _ = writeln!(std::io::stderr(), "\n{line}");
+                        // The holder's children go too: one left alive keeps a piped run's output open after the exit.
+                        crate::test_scratch::end_tree(std::process::id());
+                        std::process::exit(124);
+                    }
                 }
             });
         });
         let who = std::thread::current().name().unwrap_or("an unnamed thread").to_string();
-        *DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()) = Some((Instant::now(), who));
+        *DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()) = Some((NEXT_HOLD.fetch_add(1, Ordering::Relaxed), who));
         HoldMark
     }
 }
@@ -439,14 +451,22 @@ impl Drop for HoldMark {
     }
 }
 
+/// How many looks in a row the watch has had at one and the same hold: one more when this look finds the hold the last look
+/// found, and none when the lock is free or another hold has it.
+#[cfg(test)]
+fn looks_at_one_hold(last: Option<u64>, now: Option<u64>, looks: u64) -> u64 {
+    match (last, now) {
+        (Some(a), Some(b)) if a == b => looks + 1,
+        _ => 0,
+    }
+}
+
 /// The line the watch prints, or None while the hold is inside the limit. Pure, so the rule is tested without waiting.
 #[cfg(test)]
-fn hold_past_limit(held: Option<&(Instant, String)>, now: Instant, limit: Duration) -> Option<String> {
-    let (since, who) = held?;
-    let held_for = now.saturating_duration_since(*since);
-    (held_for > limit).then(|| format!(
-        "TEST HUNG: `{who}` has held the tests' directory lock for {} s (the limit is {} s). Every guarded test waits behind it, so the run ends here.",
-        held_for.as_secs(), limit.as_secs()
+fn hold_past_limit(holder: Option<&str>, seconds: u64, limit: u64) -> Option<String> {
+    let who = holder?;
+    (seconds > limit).then(|| format!(
+        "TEST HUNG: `{who}` has held the tests' directory lock for {seconds} s (the limit is {limit} s). Every guarded test waits behind it, so the run ends here."
     ))
 }
 
@@ -4942,6 +4962,7 @@ fn core_source_text(head: Option<&str>, from: &[CoreRead], seen: &[CoreSeen]) ->
 /// L391 (P) rows: a served core names the file it was read from and its content hash, and a copy older than HEAD's says so.
 #[cfg(test)]
 mod l391_core_source_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
     #[allow(unused_imports)]
     use std::os::windows::process::CommandExt;
@@ -4951,7 +4972,7 @@ mod l391_core_source_tests {
     const SHARED: &str = "# shared, one text in both\n";
 
     fn git(cwd: &Path, args: &[&str]) -> String {
-        let o = Command::new("git").arg("-C").arg(cwd).args(args).creation_flags(NO_WINDOW).output().expect("git");
+        let o = Command::new("git").arg("-C").arg(cwd).args(args).creation_flags(NO_WINDOW).limited().output().expect("git");
         assert!(o.status.success(), "git {args:?}: {}", String::from_utf8_lossy(&o.stderr));
         String::from_utf8_lossy(&o.stdout).trim().to_string()
     }
@@ -7638,29 +7659,37 @@ mod dirs_guard_tests {
 
     #[test]
     fn a_hold_inside_the_limit_says_nothing_and_one_past_it_names_the_holder() {
-        let since = Instant::now();
-        let limit = Duration::from_secs(300);
-        let held = (since, "some_tests::a_waiting_test".to_string());
-        assert_eq!(hold_past_limit(None, since + Duration::from_secs(900), limit), None, "nobody holds the lock");
-        assert_eq!(hold_past_limit(Some(&held), since + Duration::from_secs(299), limit), None);
-        assert_eq!(hold_past_limit(Some(&held), since + limit, limit), None, "at the limit is not past it");
-        let line = hold_past_limit(Some(&held), since + Duration::from_secs(301), limit).expect("past the limit");
+        let who = Some("some_tests::a_waiting_test");
+        assert_eq!(hold_past_limit(None, 900, 300), None, "nobody holds the lock");
+        assert_eq!(hold_past_limit(who, 299, 300), None);
+        assert_eq!(hold_past_limit(who, 300, 300), None, "at the limit is not past it");
+        let line = hold_past_limit(who, 301, 300).expect("past the limit");
         assert!(line.contains("`some_tests::a_waiting_test`") && line.contains("301 s") && line.contains("300 s"), "{line}");
-        // a hold stamped after `now` (the watch read its clock first) is no hold at all, not a huge one
-        assert_eq!(hold_past_limit(Some(&held), since - Duration::from_secs(1), limit), None);
+    }
+
+    #[test]
+    fn the_watch_counts_its_looks_at_one_hold_and_starts_again_at_the_next() {
+        assert_eq!(looks_at_one_hold(None, None, 7), 0, "a free lock");
+        assert_eq!(looks_at_one_hold(None, Some(4), 7), 0, "a hold seen for the first time");
+        assert_eq!(looks_at_one_hold(Some(4), Some(4), 7), 8, "the same hold, seen again");
+        assert_eq!(looks_at_one_hold(Some(4), Some(5), 299), 0, "many short holds in a row are not one long hold");
+        assert_eq!(looks_at_one_hold(Some(4), None, 299), 0, "the hold ended");
     }
 
     #[test]
     fn both_ways_of_taking_the_lock_mark_their_holder_for_the_watch() {
         let me = std::thread::current().name().unwrap_or("an unnamed thread").to_string();
         let holder = || DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|(_, who)| who.clone());
-        {
+        let hold = || DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|(hold, _)| *hold);
+        let first = {
             let _g = DirsGuard::take();
             assert_eq!(holder(), Some(me.clone()), "the guard did not mark its holder");
-        }
+            hold()
+        };
         {
             let _g = dirs_serial();
             assert_eq!(holder(), Some(me.clone()), "the bare lock did not mark its holder");
+            assert_ne!(hold(), first, "two holds carry one number, so the watch would count them as one long hold");
         }
         // A guard on any other lock (the rows above use their own) must leave no mark. Checked with the real lock held, so
         // no neighbour can set one meanwhile, and on a pair of this row's own, by the rule at the head of this module.
@@ -7677,13 +7706,25 @@ mod dirs_guard_tests {
     /// No test takes the real lock by hand: a hold the watch cannot see is a hang it cannot name.
     #[test]
     fn no_test_takes_the_serial_lock_without_the_mark() {
-        let src = fs::read_to_string("src/main.rs").expect("read own source");
-        let by_hand: Vec<(usize, &str)> = src
-            .lines()
-            .enumerate()
-            .filter(|(_, l)| l.contains(&["DIRS_SERIAL", ".lock()"].concat()) && !l.trim_start().starts_with("//"))
-            .collect();
-        assert_eq!(by_hand.len(), 1, "only `dirs_serial` itself locks it: {by_hand:?}");
+        // Every code line in the crate that names the lock at all, in any spelling of a call on it. The name is put together
+        // here so this row's own lines are not among them.
+        let name = ["DIRS", "_SERIAL"].concat();
+        let mut named: Vec<String> = Vec::new();
+        for e in fs::read_dir("src").expect("read src/").flatten() {
+            let p = e.path();
+            if p.extension().and_then(|x| x.to_str()) != Some("rs") { continue; }
+            let src = fs::read_to_string(&p).expect("read a source file");
+            for l in src.lines().filter(|l| l.contains(&name) && !l.trim_start().starts_with("//")) {
+                named.push(l.trim().to_string());
+            }
+        }
+        named.sort();
+        let want = [
+            format!("let lock = {name}.lock().unwrap_or_else(|e| e.into_inner());"),
+            format!("let mut g = Self::on(&{name}, &DIRS);"),
+            format!("static {name}: Mutex<()> = Mutex::new(());"),
+        ];
+        assert_eq!(named, want, "the lock is named somewhere other than its definition, `DirsGuard::take` and `dirs_serial`");
     }
 }
 
@@ -9847,6 +9888,20 @@ fn second_instance_message() -> (&'static str, &'static str) {
     )
 }
 
+#[cfg(test)]
+mod second_instance_tests {
+    /// WIRING: a refused second launch shows the dialog, and the dialog shows the message's text. An emptied body, or a second
+    /// copy of the words inlined into the MessageBox caller, would otherwise go unseen.
+    #[test]
+    fn the_dialog_shows_the_pinned_message() {
+        let src = std::fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        let body = src.split("fn warn_second_instance() {").nth(1).expect("warn_second_instance moved");
+        let body = body.split("\n}\n").next().unwrap();
+        assert!(body.contains("second_instance_message()"), "the dialog does not use the pinned message");
+        assert!(!body.contains("already running"), "the dialog carries its own copy of the words again");
+    }
+}
+
 /// L294: what the chair carries of the room once BOOT is gone (the packet, piece 2: "only how to be with him"), and where the rest is.
 /// The cards are `exo_memory/cards/` beside the room master.
 fn chair_with_him_block(master: &Path) -> String {
@@ -11754,12 +11809,13 @@ fn shelf_stamp() -> String {
 
 #[cfg(test)]
 mod shelf_stamp_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
     #[allow(unused_imports)]
     use std::os::windows::process::CommandExt;
 
     fn git(cwd: &Path, args: &[&str]) -> String {
-        let o = Command::new("git").arg("-C").arg(cwd).args(args).creation_flags(NO_WINDOW).output().expect("git");
+        let o = Command::new("git").arg("-C").arg(cwd).args(args).creation_flags(NO_WINDOW).limited().output().expect("git");
         assert!(o.status.success(), "git {args:?}: {}", String::from_utf8_lossy(&o.stderr));
         String::from_utf8_lossy(&o.stdout).trim().to_string()
     }
@@ -11856,7 +11912,7 @@ mod shelf_stamp_tests {
         std::env::set_var(&name, "launch-e3");
         assert_eq!(take_env_var(&name).as_deref(), Some("launch-e3"));
         assert!(std::env::var(&name).is_err(), "still in this process's environment");
-        let child = Command::new("cmd").args(["/C", "set", name.as_str()]).creation_flags(NO_WINDOW).output().expect("cmd");
+        let child = Command::new("cmd").args(["/C", "set", name.as_str()]).creation_flags(NO_WINDOW).limited().output().expect("cmd");
         let seen = String::from_utf8_lossy(&child.stdout);
         assert!(!child.status.success() && !seen.contains("launch-e3"), "a child process inherited it: {seen}");
     }
@@ -12112,6 +12168,7 @@ fn librarian_shelf_light_at(root: &Path, today: chrono::NaiveDate) -> String {
 /// D277 part 6 (C): the light intake's rows. They read the live room on this machine, as the shelf tests beside them do.
 #[cfg(test)]
 mod intake_light_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
 
     /// D454: the bytes of the consumer's fork note inside an intake, 0 when it carries none (every dev tree). The note arrives once, either inside
@@ -12528,7 +12585,7 @@ mod intake_light_tests {
         use std::os::windows::process::CommandExt;
         let repo = repo_root().expect("repo");
         let o = Command::new("git").arg("-C").arg(&repo).args(["show", "8fd453c6:exo_memory/librarian/2026-11-13.md"])
-            .creation_flags(NO_WINDOW).output().expect("git show");
+            .creation_flags(NO_WINDOW).limited().output().expect("git show");
         assert!(o.status.success(), "git show 8fd453c6: {}", String::from_utf8_lossy(&o.stderr));
         let (_s, root) = w1_room("replay");
         fs::write(root.join("librarian").join("2026-11-13.md"), &o.stdout).unwrap();
@@ -29852,6 +29909,14 @@ mod leave_wiring_tests {
         assert!(body.find(concat!("WM_LEAVE_DONE", " =>")).unwrap() < destroy, "the block is released outside the WM_LEAVE_DONE arm");
     }
 
+    /// The reason goes to Windows as a pointer to wide characters, read up to a zero, and the zero written in the literal is
+    /// the only one there is: without it Windows reads past the buffer. The sentence is free to change; its end is not.
+    #[test]
+    fn the_shutdown_block_reason_is_handed_to_windows_ending_in_a_zero() {
+        let b = body_of(&src(), concat!("fn block_shutdown", "("));
+        assert!(b.contains(concat!("\\0\"", ".encode_utf16()")), "the reason's wide string has lost the zero that ends it");
+    }
+
     /// **ROW 4: the fast Leave is the SAME Leave on shorter bounds**, not a second one.
     #[test]
     fn the_shutdown_leave_is_the_ordinary_leave_on_shorter_bounds() {
@@ -33098,6 +33163,7 @@ mod owed_visit_tests {
 // reader as the chair's wake line, so the visit and the wake cannot disagree.
 #[cfg(test)]
 mod next_pass_visit_tests {
+    use crate::test_scratch::Limited as _;
     use super::*;
 
     fn np(json: &str) -> NextPass { next_pass_from_json(json).expect("the fixture parses") }
@@ -33162,7 +33228,7 @@ mod next_pass_visit_tests {
         fs::write(home.join(".consonance.json"), serde_json::json!({ "room_path": boot.to_string_lossy(), "machine_tag": "D" }).to_string()).unwrap();
         let out = Command::new("node").arg(root.join("consonance").join("hooks").join("sessionstart-body.js")).arg("--next-pass-json")
             .env("USERPROFILE", &home).env("HOME", &home).env_remove("CONSONANCE_MACHINE").env_remove("CONSONANCE_DREAM")
-            .creation_flags(NO_WINDOW).output().expect("node runs");
+            .creation_flags(NO_WINDOW).limited().output().expect("node runs");
         let _ = fs::remove_dir_all(&home);
         let raw = String::from_utf8_lossy(&out.stdout);
         let n = next_pass_from_json(&raw).unwrap_or_else(|| panic!("the hook's answer parses: {raw}"));

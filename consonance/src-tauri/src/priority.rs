@@ -352,9 +352,14 @@ mod tests {
         let r = read_back(h).expect("read the child");
         unsafe { let _ = CloseHandle(h); }
         assert!(is_as_wanted(r), "the child reads High and opted out: {r:?}");
-        // Another test's cmd or ping may be born between two sweeps and be set by the later one; this row's own child is
-        // there in every one of them, so a sweep that set a process already as wanted would never come back with 0.
-        assert!((0..10).any(|_| sweep_once(root, &ours, &mut failed) == 0), "ten more sweeps each set something: a sweep only sets where a process differs");
+        // Another test's cmd or ping may be born between two sweeps and be set by the later one, so a lone sweep may come back
+        // with 1. This row's own child is there for every sweep: a sweep that set a process already as wanted, even every
+        // other time, could not come back with 0 twice running.
+        let counts: Vec<usize> = (0..10).map(|_| sweep_once(root, &ours, &mut failed)).collect();
+        assert!(counts.windows(2).any(|w| w == [0, 0]), "no two sweeps running found nothing to set ({counts:?}): a sweep only sets where a process differs");
+        // and those zeroes were sweeps that read the table and could set this child, not sweeps that could do nothing
+        let own = format!("{pid}:");
+        assert!(!failed.iter().any(|f| f.starts_with("table:") || f.starts_with(&own)), "a sweep could not read the table, or was refused by this row's own child: {failed:?}");
         let _ = child.kill();
         let _ = child.wait();
     }

@@ -64,6 +64,71 @@ impl Drop for Scratch {
     }
 }
 
+/// How long a test waits for one child process (git, node, cmd) before it gives up on it. These finish in well under a
+/// second; the room is for a loaded machine.
+pub const CHILD_LIMIT: std::time::Duration = std::time::Duration::from_secs(60);
+
+/// A limit on the child processes tests start: `cmd.limited().output()` in place of `cmd.output()`.
+///
+/// A child that waits for good (a prompt nobody answers, a signing agent's window) used to stop the whole run with nothing
+/// said. Past `CHILD_LIMIT` the child and whatever it started are ended, and the test fails saying which command it waited for.
+pub trait Limited {
+    fn limited(&mut self) -> LimitedCommand<'_>;
+}
+
+impl Limited for std::process::Command {
+    fn limited(&mut self) -> LimitedCommand<'_> {
+        LimitedCommand(self)
+    }
+}
+
+pub struct LimitedCommand<'a>(&'a mut std::process::Command);
+
+impl LimitedCommand<'_> {
+    /// `Command::output`, with the limit.
+    pub fn output(self) -> std::io::Result<std::process::Output> {
+        output_within(self.0, CHILD_LIMIT)
+    }
+    /// `Command::status`, with the limit. The child's output is collected and dropped, not shown.
+    pub fn status(self) -> std::io::Result<std::process::ExitStatus> {
+        self.output().map(|o| o.status)
+    }
+}
+
+/// Run `cmd` to its end and return its output, or end it and panic once `limit` has passed. Stdin is closed and both
+/// streams are collected, as `Command::output` does.
+pub fn output_within(cmd: &mut std::process::Command, limit: std::time::Duration) -> std::io::Result<std::process::Output> {
+    use std::process::Stdio;
+    let what = format!("{cmd:?}");
+    let child = cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()?;
+    let pid = child.id();
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let _ = tx.send(child.wait_with_output());
+    });
+    match rx.recv_timeout(limit) {
+        Ok(out) => out,
+        Err(_) => {
+            end_tree(pid);
+            panic!("waited {:?} for a child process that did not finish, and ended it: {what}", limit);
+        }
+    }
+}
+
+/// End a process and everything it started. Used on a child past its limit, and by the lock watch on the test process itself.
+pub fn end_tree(pid: u32) {
+    use std::os::windows::process::CommandExt;
+    use std::process::Stdio;
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    let _ = std::process::Command::new("taskkill")
+        .args(["/PID", &pid.to_string(), "/T", "/F"])
+        .creation_flags(CREATE_NO_WINDOW)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status();
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -117,6 +182,29 @@ mod tests {
         fn takes_path(p: &Path) -> bool { p.is_absolute() }
         assert!(takes_path(&s));
         assert_eq!(s.join("x"), unique("deref").join("x"));
+    }
+
+    #[test]
+    fn a_child_that_finishes_gives_what_output_and_status_give() {
+        use std::process::Command;
+        let o = Command::new("cmd").args(["/C", "echo hello& exit 3"]).limited().output().expect("cmd starts");
+        assert_eq!(String::from_utf8_lossy(&o.stdout).trim(), "hello");
+        assert_eq!(o.status.code(), Some(3));
+        assert_eq!(Command::new("cmd").args(["/C", "exit 5"]).limited().status().expect("cmd starts").code(), Some(5));
+        assert!(Command::new("no-such-program-zz").limited().output().is_err(), "a program that cannot start is an error, as it was, not a panic");
+    }
+
+    #[test]
+    fn a_child_past_its_limit_is_ended_and_the_test_fails_naming_the_command() {
+        use std::process::Command;
+        let started = std::time::Instant::now();
+        let r = std::panic::catch_unwind(|| {
+            output_within(Command::new("cmd").args(["/C", "ping -n 30 127.0.0.1 >nul"]), std::time::Duration::from_millis(400))
+        });
+        let said = r.expect_err("a child past its limit must fail the test");
+        let said = said.downcast_ref::<String>().cloned().unwrap_or_default();
+        assert!(said.contains("did not finish") && said.contains("ping -n 30"), "the failure does not name the command: {said:?}");
+        assert!(started.elapsed() < std::time::Duration::from_secs(20), "the wait was not cut at its limit: {:?}", started.elapsed());
     }
 
     #[test]
