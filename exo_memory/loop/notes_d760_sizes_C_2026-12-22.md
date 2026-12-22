@@ -25,7 +25,7 @@ Packet: `packet_d760_sizes_2026-12-22.md`. The chair's additions below came afte
 | 18 | 40.31 | 21.7 m (30.8 deg) | 13.63 m |
 | 24 | 53.63 | 20.8 m (22.2 deg) | 13.75 m |
 
-- So from N = 14 up, either rr grows a little to keep 14 m between the other bays, or they stand slightly closer. I would grow rr (about 1.3 m at N = 14, inferred): the next line is already tight.
+- So from N = 14 up, either rr grows a little to keep 14 m between the other bays, or they stand slightly closer. I would grow rr (about 1.1 m at N = 14: (14 x 13 + 22.6) / 2 pi = 32.56): the next line is already tight.
 - **Inner columns midway between bays, at rr - 6.8, only just clear the blade feet** with even spacing and a 1.05 m column: 0.73 m at N = 12, 0.38 at 14, 0.40 at 18, 0.48 at 24. Closer bays would use that up.
 - The S-bend was not checked against the blades, only the straight radial part.
 - **Uneven bays reach further than `slotPhi`.** Its callers: themes/og.js:242, 298, 310, 318; themes/solar_carpark.js:125, 199, 210, 270, 681; tests home-drive-arrows:187, home-world-ringlight:63, 131. og.js:310 also counts slots by dividing by an even step, and solar_carpark.js:125 and 210 assume the middle of a gap is PI / N past a bay: changing `slotPhi` alone will not fix those three.
