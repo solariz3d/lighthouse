@@ -1,0 +1,14 @@
+# mut2: BUILD_WALL 16.8 RUN_WALL 2.0  exit 101
+test shelf_handback_tests::on_the_live_record_the_unmapped_list_is_the_one_a_search_per_hand_back_gave ... ignored, slow by design: one search of the live map text per live hand-back; run it by name after changing found_in
+test shelf_handback_tests::the_one_pass_search_answers_as_contains_does_at_every_edge ... FAILED <0.001s>
+test shelf_handback_tests::the_one_pass_search_answers_as_contains_does_on_a_generated_sweep ... FAILED <0.001s>
+test shelf_handback_tests::the_unmapped_list_is_the_one_a_search_per_hand_back_gave ... ok <0.015s>
+thread 'shelf_handback_tests::the_one_pass_search_answers_as_contains_does_at_every_edge' (18056) panicked at src\main.rs:24685:9:
+assertion `left == right` failed
+  left: [true, true, true, true, true, false, false, true, true, false, false, true, false, true, false]
+ right: [true, true, true, true, true, false, false, true, true, false, true, true, false, true, false]
+thread 'shelf_handback_tests::the_one_pass_search_answers_as_contains_does_on_a_generated_sweep' (33760) panicked at src\main.rs:24714:13:
+assertion `left == right` failed: round 1
+  left: [true, true, true, false, true, true, false, false, false, false, false, true, true, false, true, true, true, false, true, false, true, true, false, true, true, true, true, true, true, true, true, true, false, true, true, true, true, false, true, true,
+ right: [true, true, true, false, true, true, false, false, false, false, false, true, true, false, true, true, true, false, true, false, true, true, false, true, true, true, true, true, true, true, true, true, false, true, true, true, true, false, true, true,
+test result: FAILED. 1 passed; 2 failed; 1 ignored; 0 measured; 1947 filtered out; finished in 0.02s

@@ -1,0 +1,8 @@
+# The same unchanged tests across the runs (seconds), to tell machine load from a slower tree. Command: awk over each *-times.tsv.
+test                                                                              serial    after1    after2    after3    after4
+librarian_tests::the_brief_precedes_the_room                                       1.942     4.618     6.523     9.141    21.157
+chair_tests::only_bytes_after_the_write_count_as_evidence                          1.808     1.809     1.811     1.823     1.844
+mcp::seal_gate_tests::f1_a_row_committed_and_pushed_with_the_key_off_the_rep       1.499     1.460     2.271     3.384     1.885
+mcp::digest_committed_tests::a_newer_pushed_blob_wins_over_an_older_one_in_t       2.332     2.440     3.910     5.972     2.848
+l368_core_intake_tests::no_core_and_the_kill_switch_are_byte_identical_to_to       5.768    23.789    31.082    60.340    50.931
+graph::tests::an_extension_with_no_registration_to_extend_is_refused               3.981     0.553     0.930     1.193     0.582

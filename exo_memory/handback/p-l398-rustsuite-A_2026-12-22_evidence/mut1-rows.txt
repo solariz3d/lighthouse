@@ -1,0 +1,22 @@
+# mut1: BUILD_WALL 21.6 RUN_WALL 2.4  exit 101
+test shelf_handback_tests::on_the_live_record_the_unmapped_list_is_the_one_a_search_per_hand_back_gave ... ignored, slow by design: one search of the live map text per live hand-back; run it by name after changing found_in
+test second_instance_tests::the_two_mcp_servers_reason_is_kept ... ok <0.000s>
+test second_instance_tests::no_sentence_asserts_that_a_window_exists ... ok <0.000s>
+test second_instance_tests::ending_the_process_comes_after_a_wait ... ok <0.000s>
+test second_instance_tests::the_dialog_text_is_ascii ... ok <0.000s>
+test second_instance_tests::the_windowless_case_names_task_manager_and_the_process ... ok <0.000s>
+test singleton_tests::an_unrelated_name_is_not_blocked_by_a_held_one ... ok <0.000s>
+test singleton_tests::a_second_claim_on_the_same_name_is_refused ... ok <0.000s>
+test shelf_handback_tests::the_one_pass_search_answers_as_contains_does_at_every_edge ... FAILED <0.001s>
+test second_instance_tests::the_dialog_shows_the_pinned_message ... ok <0.004s>
+test leave_wiring_tests::the_shutdown_block_reason_says_the_app_is_closing_its_seats ... ok <0.004s>
+test leave_wiring_tests::a_session_end_during_the_keepers_close_joins_it_and_does_not_exit_on_the_shutdown_bound ... ok <0.007s>
+test shelf_handback_tests::the_one_pass_search_answers_as_contains_does_on_a_generated_sweep ... ok <0.012s>
+test leave_wiring_tests::the_os_end_of_session_is_handled_on_the_apps_own_visible_window ... FAILED <0.036s>
+test shelf_handback_tests::the_unmapped_list_is_the_one_a_search_per_hand_back_gave ... ok <0.288s>
+thread 'shelf_handback_tests::the_one_pass_search_answers_as_contains_does_at_every_edge' (25220) panicked at src\main.rs:24688:13:
+assertion `left == right` failed: text "p-last_2"
+  left: [false, false, false, false, false, false, false, false, false, false, false, false, false, true, false]
+ right: [false, false, false, false, false, false, false, false, false, false, true, false, false, true, false]
+thread 'leave_wiring_tests::the_os_end_of_session_is_handled_on_the_apps_own_visible_window' (30452) panicked at src\main.rs:29941:68:
+test result: FAILED. 12 passed; 2 failed; 1 ignored; 0 measured; 1936 filtered out; finished in 0.29s

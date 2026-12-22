@@ -1,0 +1,14 @@
+# mut5: BUILD_WALL 9.2 RUN_WALL 6.8  exit 101
+test leave_wiring_tests::the_shutdown_block_reason_is_handed_to_windows_ending_in_a_zero ... FAILED <0.000s>
+test test_scratch::tests::a_child_the_test_feeds_is_waited_for_with_the_same_limit ... ok <0.013s>
+test test_scratch::tests::a_child_that_finishes_gives_what_output_and_status_give ... ok <0.050s>
+test test_scratch::tests::a_child_past_its_limit_is_ended_and_the_test_fails_naming_the_command ... FAILED <5.422s>
+thread 'leave_wiring_tests::the_shutdown_block_reason_is_handed_to_windows_ending_in_a_zero' (29192) panicked at src\main.rs:29931:9:
+assertion `left == right` failed: the reason's wide string has lost the zero that ends it
+  left: Some(46)
+ right: Some(0)
+thread 'test_scratch::tests::a_child_past_its_limit_is_ended_and_the_test_fails_naming_the_command' (36744) panicked at src\test_scratch.rs:122:13:
+waited 400ms for a child process that did not finish, and could not end it (a process it started still holds its output): "cmd" "/C" "ping -n 30 127.0.0.1 >nul"
+thread 'test_scratch::tests::a_child_past_its_limit_is_ended_and_the_test_fails_naming_the_command' (36744) panicked at src\test_scratch.rs:237:9:
+the child's tree was not ended: "waited 400ms for a child process that did not finish, and could not end it (a process it started still holds its output): \"cmd\" \"/C\" \"ping -n 30 127.0.0.1 >nul\""
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 1943 filtered out; finished in 5.42s

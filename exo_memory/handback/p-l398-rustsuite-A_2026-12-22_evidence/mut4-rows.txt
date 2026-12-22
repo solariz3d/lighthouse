@@ -1,0 +1,6 @@
+# mut4: BUILD_WALL 13.5 RUN_WALL 6.1  exit 101
+TEST HUNG: `zz_watch_live::zz_a_holder_that_waits_for_good` has held the tests' directory lock for 3 s (the limit is 2 s). Every guarded test waits behind it, so the run ends here.
+# chain.sh said: == 2. live watch check
+# chain.sh said: pings before: 0
+# chain.sh said: RUN_WALL 6.1
+# chain.sh said: pings after: 0
