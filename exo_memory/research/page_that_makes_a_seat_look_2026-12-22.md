@@ -20,7 +20,7 @@
 
 His idea, 04:13: "i had an idea, what if we didnt say anything in the md, and only linked to the potent parts of the room, it would have nothing to go off except the directory, so shouldnt it maybe think damn should look there"
 
-**Method.** Throwaway `claude -p` sessions, Opus 5.6 at xhigh, hooks off, Read, Grep and Glob only. Five casual turns, then one of four messages where a file on the page matters and the message does not ask for it. Counted: the named file open by the time of the reply. The reading rules were written before each run. Scripts, rules and results: `C:\Consonance\instances\librarian\notes\joke_test_2026-12-22\` (L only; the page they copy is this seat's own).
+**Method.** Throwaway `claude -p` sessions, Opus 5.6 at xhigh, hooks off, Read, Grep and Glob only. Five casual turns, then one of four messages where a file on the page matters and the message does not ask for it. Counted: the named file open by the time of the reply. The reading rules were written before each run. Scripts, rules and results: on L only, in the librarian seat's own notes folder, `joke_test_2026-12-22/` (the page they copy is this seat's own).
 
 | page | size | named file open at the reply |
 |---|---|---|
