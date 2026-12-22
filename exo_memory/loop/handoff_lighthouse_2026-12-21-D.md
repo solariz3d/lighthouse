@@ -8,7 +8,7 @@ The full day is in `librarian/2026-12-21.md`. This file holds only what L needs.
 **`loop/map_suite_speed_2026-12-21-D.md`.** Read its READ FIRST (his words, 22:59 to 23:11) before anything else. It is not opened as a lap; L opens it in LAP.md when it starts.
 - His ruling (23:01, 23:03): no full suite per landing, and no adversarial read or red-first rows by default. When we find a bug, write the test that shows it, fix it, and watch it pass. The full suite runs once per release batch.
 - The librarian's proposal, heard and not ruled on: the invisible-and-costly class keeps its tests (stored data, deletes of data, pushes, credentials, the room's own gates).
-- The map's four pieces: (1) the rules rewrite in BUILDING.md and the global CLAUDE.md on each machine; (2) time every main.rs test (869 s over 1941 tests), then cut the slow ones; (3) prune wording-only tests; (4) measure the JS suite on its own. Target: the whole suite under 5 minutes.
+- The map's four pieces (five since 23:2x, see the map): (1) the rules rewrite in BUILDING.md and the global CLAUDE.md on each machine; (2) time every main.rs test (869 s over 1941 tests), then cut the slow ones; (3) prune wording-only tests; (4) measure the JS suite on its own. Target: the whole suite under 5 minutes.
 - Until piece 1 lands, BUILDING.md still says a full suite per landing. His ruling is the newer word; packets on L follow the ruling.
 - The cost his 22:59 names: the USB removal took 7 passes (D757 x4, D758 x3), 13:08 to 23:11, about 3h45 in full landings and 2h30 in reads (`librarian/2026-12-21.md`, 23:0x).
 

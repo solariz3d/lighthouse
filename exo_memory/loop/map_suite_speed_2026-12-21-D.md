@@ -28,6 +28,10 @@ Research and record:
 3. **Prune.** Delete tests that only pin wording, such as log lines and screen text (D758's B8 "the shutdown screen's reason is the close's own words" is one), and tests for things he has dropped. A deleted test is listed in the hand-back by name, with the reason in one clause.
 4. **The JS side.** Measure the js-suite wall time on its own (`consonance/tools/js-suite.js`). The number above is the whole landing, not the JS run.
 
+5. **The gate, not another note** (the librarian's proposal at 22:59, which he heard and did not veto). The "do simple things simply" rule has been written in memory five times (10-27, 10-28, 11-15, 12-12, 12-21), and the text has not held. Two refusals:
+   (a) A packet's `TIER: prove it` must name what it touches from the costly list: geometry, export, stored data, deletes of data, pushes, credentials, concurrency, the room's gates. Otherwise the packet gate sends it back as "check it". Removing code is not on that list.
+   (b) One landing per lap. Green passes wait on their branches and Harmonia lands once, at the lap's end. A mid-lap landing names who needs it on main.
+
 Target: the whole suite in under 5 minutes.
 
 ## Live falsifiers
