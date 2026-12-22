@@ -7,7 +7,7 @@ WHO HAS WHAT: B, C, E the folder list. P the deleting, after the list. A the jan
 ## The job
 Build on your own first half, and on the three lists: `C:/consonance-scratch/b-d762-list/exo_memory/handback/p-d762-listB-B_2026-12-22_evidence/folders.tsv`, `C:/consonance-scratch/c-d762-list/exo_memory/handback/p-d762-listC-C_2026-12-22_evidence/folders.tsv`, `C:/consonance-scratch/e-d762-list/exo_memory/handback/p-d762-listE-E_2026-12-22_evidence/folders.tsv`.
 1. **Group the rows by purpose.** Each group is a possible bench, and its rows are the variations it has to cover. Correct the lists' words where two purposes are really one, or one is really two. The edge of a bench is its purpose.
-2. **The system,** so that:
+2. **The system, built on `consonance/tools/scratch.js`, not beside it:** it already has lap folders with holds, keeps and seals (L363). So that:
    - a builder with a job finds the fitting bench in one step, from one index line that says when to use it, grouped so it still works with a hundred;
    - when none fits, making one asks for the purpose, the inputs, what comes out, how it is reset, and **the variations the room has really needed**, and will not finish without them. Lap, branch, page and file are inputs: a bench that names one is refused;
    - a near-twin is pointed out before a second is made;
