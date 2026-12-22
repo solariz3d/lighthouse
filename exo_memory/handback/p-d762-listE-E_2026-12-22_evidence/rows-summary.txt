@@ -1,0 +1,54 @@
+rows 49
+27 change the code and run its tests | a-d750-slot c-d750-tailer a-d751-named c-d751-form a-d752-logtrim a-d752-reds-a c-d752-folds o-d752-gates o-d752-gates2 p-d752-reds-p c-d757-order o-d757-forget a-l361s c-l361p/wt c-l369/cm c-l369/wt o-l369/wt a-l370core c-l370/wt e-l370 o-l370/wt o-l370/wt8 o-l371/wt p-l374 a-l397-fix m-route o-harmonia/wt
+6 check somebody's branch without touching it | e-d750-review e-d751-review e-d752-review e-d752-review2 e-d752-review3 a-l370read
+6 change the rules or notes and check their size and pinned lines | b-d751-briefs b-d752-briefs b-d753-card a-d755-brief p-d757-briefs a-l369harm
+1 measure how long a run takes | o-d751-slots
+4 sort what is on disk into keep, push or drop | b-d755-wt c-d755-wt e-d755-wt p-d755-records
+2 join several branches and test the result | o-l370/wt10 o-l370/wt9
+3 run an older commit to compare against | p-l370-base p-l374-base p-l374-red
+build mismatch [
+  'a-d751-named build=.build/A (real runs, from the detached copies) gen=false',
+  'e-d751-review build=c-d751-form-target (reused, from the detached copy) gen=false'
+]
+bases {
+  '4c016d6c7': 3,
+  b070cd9ee: 5,
+  fa5f71b24: 2,
+  ff275775e: 6,
+  '4b392bf21': 1,
+  fb5e663a7: 1,
+  a7df3793f: 1,
+  '002a8bf3c': 5,
+  '1036e1e39': 3,
+  a3aa5f349: 1,
+  '91ad535c5': 1,
+  '1a8195ed4': 1,
+  a3d2dda15: 1,
+  '4688b00d4': 1,
+  a8d684b1a: 1,
+  '912d7bf23': 4,
+  f8352b9a3: 1,
+  ab13e0c90: 1,
+  ccdf5a55b: 1,
+  '60f416ed8': 1,
+  b9bd3fe9c: 1,
+  '9b29a2b8e': 1,
+  '4eb1052af': 2,
+  '1e5e639d1': 1,
+  '3fa54a453': 1,
+  e700a0151: 1,
+  '4ff5b9f1d': 1
+}
+targets {
+  '.build/C': 5,
+  '.build/A': 2,
+  'c-d751-form-target': 3,
+  'o-d738-target': 1,
+  'e-d752-target': 1,
+  '.build/P': 1,
+  'a-l370core-target': 2,
+  '.build/E': 1,
+  'o-d707/target': 6,
+  'p-l369/target': 3,
+  not: 1
+}

@@ -1,0 +1,34 @@
+{
+  "use_when": "You want to know which version of the code a test fails on: run the same tests on a branch, its base, an old commit or a trial merge.",
+  "words": ["is this red mine or was it red before", "run the tests without the fix, red first", "try somebody's branch without touching it", "compare two commits, base against branch", "test several branches merged together", "add probe rows to somebody's tests"],
+  "inputs": {
+    "versions": { "what": "commits or branches with commas, oldest first; join several with + for a trial merge", "required": true, "like": "base,branch" },
+    "node": { "what": "test files to run, with commas, as paths in the project" },
+    "cargo": { "what": "the words after cargo, in quotes, such as \"test --no-fail-fast\"" },
+    "expect": { "what": "red or green for each version, with commas; anything else is an exit of 1" },
+    "take": { "what": "<commit>:<file>,<file>: put these files on every version as they are at that commit, such as the new tests on the old code" },
+    "append": { "what": "<file in the project>=<file holding the text>, with commas: add your own test rows at the end of a file" },
+    "overlay": { "what": "a folder laid over every version" },
+    "repo": { "what": "a folder in the project's checkout; your files are not changed, and a first use adds a worktree entry to its .git", "default": "." },
+    "cargo-dir": { "what": "the folder holding Cargo.toml, when it is not the usual one" },
+    "home": { "what": "the home folder the tests see: real, empty, or a folder to copy", "default": "real" },
+    "minutes": { "what": "stop one run after this long", "default": "30" }
+  },
+  "out": "One line per version, then every test whose result differs, by name. tests.tsv has all of them, with a log per run beside it. Exit 1 when a version did not run or was not as expected.",
+  "reset": "The checkout is cleaned between versions and after the last. Your own files are never written.",
+  "notes": [
+    "A version that does not build is DID NOT RUN, never red.",
+    "A test missing from a version is 'not there', which is not a failure."
+  ],
+  "variations": [
+    { "id": "branch-against-base", "what": "tell new reds from old ones, by test name", "set": { "versions": "base,branch", "node": "a.test.js" }, "job": "L370 base, P; L372 landing, Harmonia" },
+    { "id": "tests-without-the-fix", "what": "the new tests on the old code, to see them fail for the right reason", "set": { "versions": "base,branch", "take": "branch:a.test.js", "node": "a.test.js", "expect": "red,green" }, "job": "L374 red, P: the tests-only commit did not compile and showed nothing" },
+    { "id": "three-or-more", "what": "the same test on several commits", "set": { "versions": "one,two,three", "node": "a.test.js" }, "job": "D727, P: one red on three commits; D752 review3, E" },
+    { "id": "one-branch", "what": "run somebody's branch once without touching their checkout", "set": { "versions": "their-branch", "node": "a.test.js" }, "job": "D698 read, E; D727, A" },
+    { "id": "probe-rows", "what": "add your own rows to somebody's tests", "set": { "versions": "their-branch", "append": "tests.js=my-rows.js", "node": "tests.js" }, "job": "D740, D741 and D742 cut reviews, E: 15, 28 and 46 rows" },
+    { "id": "trial-merge", "what": "several branches joined, and where they conflict", "set": { "versions": "main,main+one+two", "node": "a.test.js" }, "job": "D727, A: four branches; D752 review, E" },
+    { "id": "rust-tests", "what": "a cargo command, one filter or the whole set", "set": { "versions": "base,branch", "cargo": "test --no-fail-fast" }, "job": "D726, E: the full set; L372 landing: without --no-fail-fast only 6 of 14 programs ran" },
+    { "id": "pretend-home", "what": "tests that read the home folder, given an empty one or a copy", "set": { "versions": "base,branch", "node": "a.test.js", "home": "empty" }, "job": "D729, E; D752 review2, E" },
+    { "id": "laid-over", "what": "a folder of changed files laid over each version", "set": { "versions": "base,branch", "overlay": "my-files", "node": "a.test.js" }, "job": "D743, A: the old function put back under the new row" }
+  ]
+}

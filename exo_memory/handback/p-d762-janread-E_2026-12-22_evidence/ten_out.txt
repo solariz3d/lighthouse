@@ -1,0 +1,80 @@
+C:\consonance-scratch\c-l362c\carpark
+   HEAD d24df34 2026-12-13
+   branch c-l362-carpark
+   repo t180-fresh
+   on remote: origin/a-d725-noclip
+   changed or ignored: none
+   reflog 4, held by no ref: 0
+   files on disk 898, not tracked: 0
+C:\consonance-scratch\e-d707\base
+   HEAD 7d32915 2026-12-09
+   branch HEAD
+   repo t180-fresh
+   on remote: origin/a-d725-noclip
+   changed or ignored: none
+   reflog 1, held by no ref: 0
+   files on disk 786, not tracked: 0
+C:\consonance-scratch\e-l361-glow\before
+   HEAD cdd5924 2026-12-13
+   branch HEAD
+   repo t180-fresh
+   on remote: origin/a-d725-noclip
+   changed or ignored: none
+   reflog 1, held by no ref: 0
+   files on disk 897, not tracked: 0
+C:\consonance-scratch\e-l361-load\t30
+   HEAD 90c5218 2026-12-13
+   branch HEAD
+   repo t180-fresh
+   on remote: origin/a-d725-noclip
+   changed or ignored: none
+   reflog 1, held by no ref: 0
+   files on disk 896, not tracked: 0
+C:\consonance-scratch\e-l361-switch\main60
+   HEAD 354fda8 2026-12-13
+   branch HEAD
+   repo t180-fresh
+   on remote: origin/a-d725-noclip
+   changed or ignored: none
+   reflog 2, held by no ref: 0
+   files on disk 896, not tracked: 0
+C:\consonance-scratch\e-l362-outlets\before
+   HEAD 1ac6731 2026-12-13
+   branch HEAD
+   repo t180-fresh
+   on remote: origin/a-d725-noclip
+   changed or ignored: none
+   reflog 1, held by no ref: 0
+   files on disk 897, not tracked: 0
+C:\consonance-scratch\lib-arrows
+   HEAD 7551f02 2026-12-12
+   branch lib-no-arrows
+   repo t180-fresh
+   on remote: origin/a-d725-noclip
+   changed or ignored: none
+   reflog 4, held by no ref: 0
+   files on disk 888, not tracked: 0
+C:\consonance-scratch\o-l361\sunset
+   HEAD f84b597 2026-12-13
+   branch o-l361-sunset
+   repo t180-fresh
+   on remote: origin/a-d725-noclip
+   changed or ignored: none
+   reflog 4, held by no ref: 0
+   files on disk 897, not tracked: 0
+C:\consonance-scratch\o-l361\turbine2
+   HEAD b2b086f 2026-12-12
+   branch o-l361-turbine2
+   repo t180-fresh
+   on remote: origin/a-d725-noclip
+   changed or ignored: none
+   reflog 7, held by no ref: 1
+   files on disk 896, not tracked: 0
+C:\consonance-scratch\o-l372\t-4da9526
+   HEAD 4da9526 2026-12-12
+   branch HEAD
+   repo t180-fresh
+   on remote: origin/a-d725-noclip
+   changed or ignored: none
+   reflog 1, held by no ref: 0
+   files on disk 885, not tracked: 0

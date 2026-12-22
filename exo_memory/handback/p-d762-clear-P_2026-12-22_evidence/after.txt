@@ -1,0 +1,19 @@
+removed rows: 156  stopped rows: 0
+listed folders still on disk: 0
+worktrees before 176 after 47
+worktrees gone but not on the list:
+top-level entries gone but not on the list:
+C:/consonance-scratch/jan-mut-7csp5O
+C:/consonance-scratch/jan-mut-GipogA
+C:/consonance-scratch/jan-mut-WZSwji
+C:/consonance-scratch/jan-mut-x0Piu6
+C:/consonance-scratch/janitor-test-9LDwlI
+C:/consonance-scratch/janitor-test-Gh0V0Y
+C:/consonance-scratch/janitor-test-PTqL5f
+C:/consonance-scratch/janitor-test-nlh67O
+half-removed names:
+branches missing since before:
+fsck exit 0
+fsck before:       7 dangling blob;    134 dangling commit;     45 dangling tree;
+fsck after:       7 dangling blob;    176 dangling commit;     45 dangling tree;
+C:             999057330176 770441953280 228615376896  78% /c

@@ -1,0 +1,30 @@
+'use strict';
+const file = 'consonance/tools/haiku-reader.js';
+const GIVEN = "  if (pointsIntoPrivate(given)) throw new Refusal('the path points into the private folder (the path is not echoed)');\n";
+const REAL = "  if (pointsIntoPrivate(real)) throw new Refusal('the path resolves into the private folder (the path is not echoed)');\n";
+const GUARD = [
+  '  try { privateGuard(given, root); } catch (e) {',
+  '    if (e instanceof Refusal) return { text: `haiku-reader REFUSED: ${e.message}`, exitCode: 2 };',
+  '    throw e;',
+  '  }',
+  '',
+].join('\n');
+const SWITCH = [
+  '  const sw = readSwitch(credit);',
+  '  if (!sw.on) return { text: `haiku-reader ${OFF_TEXT} (${sw.why})`, exitCode: 2 };',
+  '',
+].join('\n');
+
+module.exports = [
+  { name: 'A switch check above the private guard', file, from: GUARD + SWITCH, to: SWITCH + GUARD },
+  {
+    name: 'B all four private refusals removed', file,
+    from: GIVEN + '  let real;\n', to: '  let real;\n',
+    also: [
+      { file, from: REAL + '}\n', to: '}\n' },
+      { file, from: GIVEN + '  const abs', to: '  const abs' },
+      { file, from: REAL + '  const buf', to: '  const buf' },
+    ],
+  },
+  { name: 'C guard real-path check removed', file, from: REAL + '}\n', to: '}\n' },
+];

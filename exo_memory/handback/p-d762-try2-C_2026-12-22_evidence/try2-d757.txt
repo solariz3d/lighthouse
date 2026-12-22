@@ -1,0 +1,10 @@
+unbroken: green, 37 passed, 0 failed, 0.2 s
+caught      A switch check above the private guard   (2 red)
+caught      B all four private refusals removed   (5 red)
+caught      C guard real-path check removed   (1 red)
+3 faults: 3 caught, 0 survived, 0 caught by another test, 0 did not run
+results: C:\consonance-scratch\c-d762-try-ev\try2-d757
+
+real	0m18.115s
+user	0m0.000s
+sys	0m0.015s

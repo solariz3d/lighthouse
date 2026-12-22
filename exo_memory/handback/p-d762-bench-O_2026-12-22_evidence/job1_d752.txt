@@ -1,0 +1,31 @@
+unbroken: green, 23 passed, 0 failed, 3.6 s
+unbroken: green, 32 passed, 0 failed, 23.4 s
+caught      D1 the old quote-blind split back in segments   (1 red)
+caught      D2 the wrapper splits quote-blind   (1 red)
+caught      D3 push-gate stops exporting the split   (20 red)
+caught      T1 #[cfg(test)] never seen   (5 red)
+caught      T2 every mod block is a test module   (1 red)
+caught      T3 a block closes at any lone }   (1 red)
+caught      T4 a deletion is its line, not its gap   (1 red)
+caught      T5 a hunk is its first line   (1 red)
+caught      T6 hunk modules never added   (4 red)
+caught      T7 a hunk past its module end is not outside   (2 red)
+caught      T8 all-inside main.rs left unread   (1 red)
+caught      T9 a naming module adds no filter   (1 red)
+caught      T10 a naming module does not cover the file   (1 red)
+caught      T11 a name outside a module is dropped   (1 red)
+caught      T12 a backtick span is a read   (1 red)
+caught      T13 the old whole-crate rule for main.rs   (5 red)
+caught      P1 quotes not honoured   (1 red)
+caught      P2 no fallback on a quote left open   (1 red)
+caught      P3 no escape outside quotes   (1 red)
+caught      P4 no escape inside a string   (1 red)
+caught      P5 no backtick escape inside a string   (1 red)
+caught      P6 a single quote never closes   (1 red)
+caught      P7 && is not a separator   (3 red)
+23 faults: 23 caught, 0 survived, 0 caught by another test, 0 did not run
+results: C:\consonance-scratch\o-d762-bench-ev\jobs\d752
+
+real	6m23.040s
+user	0m0.016s
+sys	0m0.015s

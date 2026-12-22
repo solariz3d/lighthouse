@@ -1,0 +1,106 @@
+{
+ "lap": "D762",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "420e8304967a048b78f617a172bb425fbad9e1f1"
+ },
+ "nodes": [
+  {
+   "id": "janfix",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d762_janfix_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d762-janfix-A_2026-12-22.md",
+   "allow": [
+    "consonance/tools/janitor.js",
+    "consonance/tools/janitor.test.js",
+    "consonance/tools/janitor.mutants.js",
+    "consonance/tools/janitor-task.ps1",
+    "consonance/tools/worktree-sweep.js",
+    "consonance/tools/worktree-sweep.test.js",
+    "consonance/tools/scratch.js",
+    "consonance/tools/scratch.test.js",
+    "consonance/tools/portable-paths.baseline.json",
+    "consonance/GATES.md",
+    "consonance/src-tauri/brief/BUILDING.md",
+    "consonance/src-tauri/brief/core/main.md",
+    "exo_memory/handback/p-d762-janitor-A_2026-12-22.md",
+    "exo_memory/handback/p-d762-janitor-A_2026-12-22_evidence/**"
+   ],
+   "tests": [
+    "consonance/tools/janitor.test.js"
+   ]
+  },
+  {
+   "id": "janread2",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d762_janread2_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d762-janread2-E_2026-12-22.md",
+   "allow": [
+    "exo_memory/handback/**"
+   ],
+   "tests": []
+  },
+  {
+   "id": "benchfix",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d762_benchfix_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d762-benchfix-O_2026-12-22.md",
+   "allow": [
+    "consonance/benches/**",
+    "consonance/tools/bench.js",
+    "consonance/tools/bench*.test.js",
+    "consonance/tools/bench*.mutants.js",
+    "consonance/tools/portable-paths.baseline.json",
+    "consonance/GATES.md",
+    "consonance/state-manifest.json",
+    "consonance/src-tauri/brief/COMMITTEE.md",
+    "consonance/src-tauri/brief/core/builder.md",
+    "exo_memory/handback/p-d762-bench-O_2026-12-22.md",
+    "exo_memory/handback/p-d762-bench-O_2026-12-22_evidence/**"
+   ],
+   "tests": []
+  },
+  {
+   "id": "try2",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d762_try2_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d762-try2-C_2026-12-22.md",
+   "allow": [
+    "exo_memory/handback/**"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "janfix",
+   "to": "janread2",
+   "gates": [
+    "digest",
+    "lap",
+    "private",
+    "verdict",
+    "scope",
+    "map",
+    "tests"
+   ]
+  },
+  {
+   "from": "benchfix",
+   "to": "try2",
+   "gates": [
+    "digest",
+    "lap",
+    "private",
+    "verdict",
+    "scope",
+    "map"
+   ]
+  }
+ ],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "verdict"
+ ]
+}
