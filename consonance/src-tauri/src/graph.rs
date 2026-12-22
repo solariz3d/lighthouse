@@ -1838,6 +1838,33 @@ pub(crate) fn deliver_roots_exec(app: &tauri::AppHandle, lap: &str) -> String {
     reply
 }
 
+/// Is every red of this hand_on a tests gate that never got its turn on a busy machine? Then nothing is known against the work. An
+/// edge with no gates is not such a red.
+fn only_not_run(runs: &[(Edge, bool, Vec<GateResult>)]) -> bool {
+    runs.iter().filter(|(_, ok, _)| !ok).all(|(_, _, r)| {
+        let mut reds = r.iter().filter(|g| !g.ok).peekable();
+        reds.peek().is_some() && reds.all(|g| crate::graph_gates::is_not_run(g.ok, &g.out))
+    })
+}
+
+/// The tests never started: no row is written, nothing goes down the graph, the pane keeps its thread and is told to hand on again.
+fn ask_again(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared) {
+    use tauri::Manager;
+    let key = format!("{}/{}", p.reg.lap, p.from);
+    let told = match crate::read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(letter)) {
+        Some((pane, _)) => {
+            let text = format!(
+                "[delivery, from the app — not the keeper] Your hand_on of {handback} ({key}) went nowhere yet: the machine was busy and its tests \
+                 never started. Nothing is wrong with the work and nothing was recorded. Call hand_on again with the same path."
+            );
+            app.state::<crate::Inbox>().push(&pane, crate::with_send_stamp(&text, chrono::Utc::now()), format!("hand on again: {key}"), std::time::Instant::now());
+            "its pane is told to hand on again"
+        }
+        None => "no pane has that letter, so nobody is told but this row",
+    };
+    crate::chair_audit(app, format!("hand_on {letter}: {key} NOT RUN — the machine was busy and its tests never started; no red is recorded; {told}"));
+}
+
 /// Steps 2-4, on the thread. Every edge's gates first (a sink's land gates); any red → `red` (the pass goes on without this node)
 /// and nothing is delivered from it. Then a sink joins at Harmonia (`land_sink`); any other node delivers each edge (`fan_out`)
 /// and retires once, or goes `red` naming every edge that was not delivered. D735: a green node in a pass that already has a red
@@ -1847,6 +1874,10 @@ fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, ro
     let runs = run_each(p, handback, &run_gate);
     let results: Vec<GateResult> = runs.iter().flat_map(|(_, _, r)| r.clone()).collect();
     let red_edge = runs.iter().find(|(_, ok, _)| !ok).map(|(e, _, _)| e);
+    if red_edge.is_some() && only_not_run(&runs) {
+        ask_again(app, letter, handback, p);
+        return;
+    }
     if runs.is_empty() || red_edge.is_some() {
         let why = match (&p.ready, red_edge) {
             (Ready::NoEdge { why }, _) => why.clone(),
@@ -3922,6 +3953,17 @@ mod tests {
     }
 
     // ── D751 lever 1: a form-only red goes back to the pane ──────────────────────────────────────────────────────────────────────
+
+    #[test]
+    fn a_red_that_is_only_a_run_that_never_started_is_told_from_every_other() {
+        let e = || Edge { from: "n1".into(), to: "n2".into(), gates: vec![] };
+        let busy = || gr(false, "tests", &format!("{}busy", crate::graph_gates::NOT_RUN));
+        let run = |ok: bool, r: Vec<GateResult>| (e(), ok, r);
+        assert!(only_not_run(&[run(false, vec![gr(true, "scope", "ok"), busy()]), run(true, vec![gr(true, "digest", "ok")])]));
+        assert!(!only_not_run(&[run(false, vec![busy(), gr(false, "scope", "outside")])]), "a scope red beside it");
+        assert!(!only_not_run(&[run(false, vec![busy()]), run(false, vec![gr(false, "tests", "exit 1")])]), "a failed test on another edge");
+        assert!(!only_not_run(&[run(false, vec![])]), "an edge with no gates");
+    }
 
     fn gr(ok: bool, name: &str, out: &str) -> GateResult {
         GateResult { ok, name: name.to_string(), out: out.to_string() }
