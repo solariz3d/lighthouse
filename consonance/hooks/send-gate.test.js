@@ -118,7 +118,7 @@ test('app delivery is untouched: the registration\'s matcher names only the two 
   for (const n of ['SendMessage', 'ListAgents']) assert.ok(re.test(n), n);
   for (const n of ['mcp__consonance__chair_inject', 'mcp__consonance__call_librarian', 'mcp__x__SendMessage', 'SendMessageX', 'Agent']) assert.ok(!re.test(n), n);
   const main = readAppSrc();
-  const at = main.indexOf('fn inject_to_pane(');
+  const at = main.indexOf('fn write_into_pane(');
   assert.ok(at > 0, 'premise: inject_to_pane is in main.rs');
   const body = main.slice(at, main.indexOf('\n}\n', at));
   assert.match(body, /sess\.writer/, 'it writes into the pane\'s PTY');
