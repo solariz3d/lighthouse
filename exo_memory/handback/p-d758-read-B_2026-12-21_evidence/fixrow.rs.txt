@@ -1,0 +1,35 @@
+
+// B's D758 read, SCRATCH ONLY: the candidate rows for the RED. Never committed by B; A writes the real ones.
+#[cfg(test)]
+mod b_d758_fix_rows {
+    fn src() -> String {
+        std::fs::read_to_string("src/main.rs").unwrap()
+    }
+    fn body_of(s: &str, sig: &str) -> String {
+        let a = s.split(sig).nth(1).unwrap_or_else(|| panic!("no {sig} — re-point this test"));
+        a[..a.find("\n}\n").expect("no end of function")].to_string()
+    }
+
+    /// Each fixed seat decides its resume from ITS OWN transcript and hands that decision to its pane.
+    #[test]
+    fn each_fixed_seat_resumes_from_its_own_transcript_and_passes_that_decision_to_its_pane() {
+        let s = src();
+        for (f, sid) in [("fn spawn_third_place(", "THIRD_PLACE_SID"), ("fn spawn_harmonia(", "HARMONIA_SID"), ("fn spawn_librarian(", "LIBRARIAN_SID"), ("fn spawn_main(", "MAIN_SID")] {
+            let b = body_of(&s, f);
+            assert!(b.contains(&format!(".join(format!(\"{{{sid}}}.jsonl\"));")), "{f} reads another seat's transcript for its resume");
+            assert!(b.contains(concat!("let resume = transcript", ".exists();")), "{f}: its resume decision is not its transcript's presence");
+            assert!(b.contains(&format!("spawn_claude_pane(app.clone(), {sid}.to_string(), cwd.clone(), resume, true)")), "{f} does not pass its resume decision to its pane");
+        }
+    }
+
+    /// Nothing runs between the funnel's flight and its PTY: a refusal there would withhold every seat.
+    #[test]
+    fn the_spawn_funnel_opens_the_pty_straight_after_its_flight() {
+        let f = body_of(&src(), "fn spawn_claude_pane(");
+        let flight = f.find(concat!("sync_launch::enter", "_flight(")).expect("no flight in the funnel");
+        let close = "\n    };\n";
+        let end = flight + f[flight..].find(close).expect("no end of the flight's let-else") + close.len();
+        let pty = f.find(concat!("let pair = native_pty", "_system()")).expect("no pty in the funnel");
+        assert!(f[end..pty].trim().is_empty(), "something runs between the flight and the PTY: {:?}", &f[end..pty]);
+    }
+}

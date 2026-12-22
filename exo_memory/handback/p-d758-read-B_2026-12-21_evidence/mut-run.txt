@@ -1,0 +1,13 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+C0 | control: no change | GREEN (rc 0) | test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 1818 filtered out; finished in 0.09s | 
+R2 | the stamp is written in place, not temp-then-rename | KILLED (rc 101) | test result: FAILED. 122 passed; 1 failed; 0 ignored; 0 measured; 1818 filtered out; finished in 0.09s | usb_mode_removed_tests::the_launch_stamp_is_at_and_pid_written_whole
+R6 | the launch starts the waiter before its verdict, name split | KILLED (rc 101) | test result: FAILED. 121 passed; 2 failed; 0 ignored; 0 measured; 1818 filtered out; finished in 0.09s | usb_mode_removed_tests::the_close_and_the_launch_reach_for_no_stick_no_waiter_and_no_hold; no_console_tests::every_process_the_app_starts_is_started_with_no_window
+B1 | the spawn funnel refuses every seat just AFTER its flight (before the PTY) | SURVIVED (rc 0) | test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 1818 filtered out; finished in 0.09s | 
+B2 | Main never resumes its thread | SURVIVED (rc 0) | test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 1818 filtered out; finished in 0.09s | 
+B3 | the Third Place never resumes its thread | SURVIVED (rc 0) | test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 1818 filtered out; finished in 0.09s | 
+B4 | the librarian's resume reads Main's transcript | SURVIVED (rc 0) | test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 1818 filtered out; finished in 0.08s | 
+B5 | Main decides resume BEFORE reading its retire marker | SURVIVED (rc 0) | test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 1818 filtered out; finished in 0.09s | 
+B6 | the flight admits only while closing: every ordinary spawn refused | KILLED (rc 101) | test result: FAILED. 122 passed; 1 failed; 0 ignored; 0 measured; 1818 filtered out; finished in 0.09s | leave_wiring_tests::no_seat_wakes_once_the_close_has_begun
+B7 | the shutdown join waits nothing: releases the block at once, mid keeper's close | SURVIVED (rc 0) | test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 1818 filtered out; finished in 0.09s | 
+B8 | the shutdown-block reason names the stick again | SURVIVED (rc 0) | test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 1818 filtered out; finished in 0.09s | 
+rc=0

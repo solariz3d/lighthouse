@@ -1,0 +1,4 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+together B1+B2b+B3+B4+B5+B7+B8: rc 101 | test result: FAILED. 1932 passed; 1 failed; 8 ignored; 0 measured; 0 filtered out; finished in 858.57s | failed: retire_wiring_tests::every_seat_spawn_reads_the_marker_before_it_decides_to_resume
+restored: b6c7bb6161c11b64be405e7f88684b9461b86b05
+rc=0
