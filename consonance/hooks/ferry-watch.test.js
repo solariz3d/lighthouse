@@ -67,3 +67,12 @@ test('D273: with no FERRY_REPO and no room_path it is silent and exits 0 (a nag 
     assert.match(hook(w, { FERRY_REPO: w.repo, FERRY_LEDGER: path.join(w.data, 'none.jsonl') }).out, /\[ferry\] 1 claim-bearing/);
   } finally { w.done(); }
 });
+
+test('the age is how long ago it was committed here, not when it was first written', () => {
+  const w = world();
+  try {
+    execFileSync('git', ['commit', '-q', '--amend', '--no-edit', '--date', new Date(Date.now() - 5 * 864e5).toISOString()], { cwd: w.repo });
+    const out = hook(w, { FERRY_REPO: w.repo, FERRY_LEDGER: path.join(w.data, 'none.jsonl') }).out;
+    assert.match(out, /oldest \d{1,2}m\W/, 'a commit made just now from five-day-old work: ' + out.split('\n')[0]);
+  } finally { w.done(); }
+});

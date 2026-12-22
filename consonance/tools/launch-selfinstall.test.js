@@ -20,12 +20,13 @@ const block = (text, name, rows) => { const out = text.replace(new RegExp(`^\\$$
 /**
  * files: name -> { v: [bytes at each commit], live: an index into v | a string | absent, wired: registered (for Bash, or { event, matcher, at: another
  * path, ...entry keys }), reg: its $register row, row: more $files keys, lib, agent, bak: bytes of a .bak left beside it, dirty: an uncommitted edit
- * in the checkout, movedFrom: the source folder it had before the last commit }. HEAD holds the last v.
+ * in the checkout, movedFrom: the source folder it had before the last commit, from and to:
+ * its own source and installed path }. HEAD holds the last v.
  */
 function world(files, { mutate = (s) => s, branch = 'main', keep = 'me' } = {}) {
   const repo = tmp('lsi-repo-'), home = tmp('lsi-home-'), names = Object.keys(files);
-  const from = (n) => (files[n].agent ? `dev\\shell\\agents\\${n}` : files[n].lib ? `dev\\shell\\lib\\${n}` : `consonance\\hooks\\${n}`);
-  const to = (n) => (files[n].lib ? `lib\\${n}` : `hooks\\${n}`), live = (n) => path.join(home, '.claude', ...(files[n].agent ? ['agents', n] : ['shell', to(n)]));
+  const from = (n) => (files[n].from ? files[n].from : files[n].agent ? `dev\\shell\\agents\\${n}` : files[n].lib ? `dev\\shell\\lib\\${n}` : `consonance\\hooks\\${n}`);
+  const to = (n) => (files[n].to ? files[n].to : files[n].lib ? `lib\\${n}` : `hooks\\${n}`), live = (n) => path.join(home, '.claude', ...(files[n].agent ? ['agents', n] : ['shell', to(n)]));
   const put = (f, b) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, b); };
   const git = (...a) => { const r = spawnSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.autocrlf=false', ...a], { encoding: 'utf8', windowsHide: true }); assert.strictEqual(r.status, 0, a.join(' ') + r.stderr); return r.stdout.trim(); };
   const hooks = names.filter((n) => !files[n].agent), installer = path.join(repo, 'dev', 'shell', 'install.ps1');
@@ -205,6 +206,20 @@ const backAndForth = (async () => {   // the checkout goes back past the commit 
   await launch(w); w.unhook('x.js'); w.git('reset', '-q', '--hard', 'HEAD~1'); await launch(w); w.git('reset', '-q', '--hard', sha); return { w, r: await launch(w) };
 })();
 
+// one library, the same source installed in two folders, and a hook in each that starts to load it at the commit that adds it
+const HERE = { lib: true, from: 'dev\\shell\\lib\\here.js' }, loads = (n) => ['// ' + n + ' 1\n', '// ' + n + " 2\nrequire('./here.js');\n"];
+const pairFiles = (flat = {}, inner = {}) => ({
+  'steady.js': steady,
+  'here-flat': { ...HERE, v: [null, '// here 2\n', '// here 3\n'], to: 'here.js', row: { By: 'flat.js' }, ...flat }, 'here-inner': { ...HERE, v: [null, '// here 2\n', '// here 3\n'], to: 'hooks\\here.js', row: { By: 'inner.js' }, ...inner },
+  'flat.js': { v: loads('flat'), live: 0, wired: true, reg: { Matcher: 'Bash' }, to: 'flat.js' }, 'inner.js': { v: loads('inner'), live: 0, wired: true, reg: { Matcher: 'Bash' } },
+});
+const pair = (async () => { const w = world(pairFiles()); return { w, r: await launch(w) }; })();
+const pairFails = (async () => {   // the installer stops at the library
+  let broken = true; const w = world(pairFiles(), { mutate: (s) => (broken ? s.replace('      Copy-Item $src $dst -Force\n', () => "      if ($f.To -like '*here.js') { throw 'disk full' }\n      Copy-Item $src $dst -Force\n") : s) }), r = await launch(w);
+  const after = ['flat.js', 'inner.js', 'here-flat', 'here-inner'].map(w.read); broken = false; w.land(); return { r, after, w, next: await launch(w) };
+})();
+const pairEdited = (async () => { const w = world(pairFiles({ live: '// here, changed by a person\n' }, { live: 1 })); return { w, r: await launch(w) }; })();
+
 const slowGit = (async () => {   // git.exe is a copy of node, which runs the script named by git's own first word: one that sleeps
   const w = world({ 'steady.js': steady }), bin = tmp('lsi-bin-'); fs.copyFileSync(process.execPath, path.join(bin, 'git.exe')); fs.writeFileSync(path.join(bin, 'symbolic-ref'), 'setTimeout(() => {}, 60000)');
   const js = `process.chdir(process.argv[2]); process.env.PATH = process.argv[2] + ';' + process.env.PATH; try { require(${JSON.stringify(path.join(__dirname, 'launch-selfinstall.js'))}).plan({ repo: process.argv[1], home: require('os').homedir(), until: Date.now() + 1500 }); } catch (e) { console.log(e.message); }`;
@@ -379,3 +394,16 @@ test('when a file fails to go in, no new hook is registered beside it, and that 
   const { w, r } = await failed; assert.strictEqual(w.read('fresh.js'), null); assert.deepStrictEqual(w.slots('fresh.js'), []); assert.match(r.out, /installing hooks\\fresh\.js: not tried/, r.out);
 });
 test('a git that hangs is stopped at the time limit', async () => { const r = await slowGit; assert.match(r.out, /git symbolic-ref: ETIMEDOUT/, r.out); assert.ok(r.ms < 8000, `${r.ms} ms`); });
+
+// ── one library installed in two folders ──
+test('a library that is new on main and the hooks that load it reach the machine in one launch, in both folders', async () => {
+  const { w, r } = await pair; assert.strictEqual(r.out, ''); assert.deepStrictEqual(['here-flat', 'here-inner', 'flat.js', 'inner.js'].map(w.read), ['// here 3\n', '// here 3\n', loads('flat')[1], loads('inner')[1]]);
+});
+test('when that library does not go in, no hook that loads it does, and the next launch brings them all', async () => {
+  const { r, after, w, next } = await pairFails; assert.deepStrictEqual(after, [loads('flat')[0], loads('inner')[0], null, null], r.out); assert.match(r.out, /here\.js/);
+  assert.deepStrictEqual(['here-flat', 'here-inner', 'flat.js', 'inner.js'].map(w.read), ['// here 3\n', '// here 3\n', loads('flat')[1], loads('inner')[1]], next.out);
+});
+test('a copy of it a person changed is not written over because the copy in the other folder is behind, and nothing that loads either goes in', async () => {
+  const { w, r } = await pairEdited; assert.strictEqual(w.read('here-flat'), '// here, changed by a person\n', r.out);
+  assert.deepStrictEqual(['here-inner', 'flat.js', 'inner.js'].map(w.read), ['// here 2\n', loads('flat')[0], loads('inner')[0]], r.out); assert.match(r.out, /edited by hand here/);
+});

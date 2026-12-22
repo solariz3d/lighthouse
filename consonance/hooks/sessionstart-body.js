@@ -7,7 +7,7 @@
  * origin was. This line says it, each field with its source when it is not first-hand, and fails each field on its own to "not readable".
  *
  *   [body] machine <tag> · model <id>[ (last reply)] · effort <level> (<env|last reply|saved>)|not readable · context <N>k <to resend|at last reply
- *   HH:MM|before compaction> · HEAD <sha> · origin/main last synced <age> ago, <b> behind by that copy · shelf built at <sha>[, <n> commits behind HEAD]
+ *   HH:MM|before compaction> · HEAD <sha> · origin/main last moved <age> ago, <b> behind by that copy · shelf built at <sha>[, <n> commits behind HEAD]
  *   · source <source>
  *   [map] exo_memory/map/<letter>.md, your last line (line <n>):   (D730: a seat only, by sessionstart-pinned.js's seatOf and letterOf)
  *   <that line, at most 1,000 characters>
@@ -22,7 +22,7 @@
  * SOURCES, in order. machine: CONSONANCE_MACHINE, ~/.consonance.json machine_tag, the hostname (state-sync.js's machineTag, pinned by a test). model:
  * the input's `model`, else the last non-synthetic assistant row of the transcript. effort: CLAUDE_CODE_EFFORT_LEVEL, CLAUDE_EFFORT, the last reply's
  * `effort`, ~/.claude/settings.json modelSettings[<model>].effortLevel "(saved)". context: the input's `context_tokens`, else the last reply's input +
- * cache read + cache write. origin: the origin/main REFLOG ENTRY's time (never the commit's: a fetch of an old commit is still a fresh sync) and
+ * cache read + cache write. origin: the origin/main REFLOG ENTRY's time (never the commit's), which is when that copy last MOVED: a fetch that finds nothing new writes no entry; and
  * `git rev-list --count HEAD..origin/main` (true only of that copy, so it says so). shelf: W1's stamp `Built <date> <time> on <m> from HEAD <sha>`, else
  * the shelf's mtime through HEAD@{<mtime>}.
  *
@@ -39,32 +39,13 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-// D273 dirs: begin. The Consonance data and instances folders by THE APP'S OWN RULE (consonance/src-tauri/src/main.rs set_dirs and default_data /
-// default_instances): ~/.consonance.json's data_dir / instances_dir when set, else %USERPROFILE%\.consonance and %USERPROFILE%\claude-instances.
-// Never a hard-coded C:\Consonance: on a stranger's machine that wrote where the app never reads. One text in the five hooks that need it
-// (session-start, sessionstart-state, findings-return, sourced-stop, precompact-preserve); consonance/hooks/dirs.test.js holds them to it.
-function consonanceDir(key, under) {
-  const home = process.env.USERPROFILE || '.';
-  try { const v = JSON.parse(fs.readFileSync(path.join(home, '.consonance.json'), 'utf8').replace(/^\uFEFF/, ''))[key]; if (typeof v === 'string' && v.trim()) return v.trim(); } catch (e) { /* no config, or not JSON: the default, as the app */ }
-  return `${home}\\${under}`;
-}
-// D273 dirs: end
-const DATA = process.env.CONSONANCE_DATA || consonanceDir('data_dir', '.consonance');
+const here = require('./here.js');
+const DATA = here.dataDir();
 const LEDGER = path.join(DATA, 'sessionstart-body.jsonl');
 const WATCHDOG_MS = 6000;
 const HANDOFF_CHECK_MS = 3500;   // L305: the librarian's handoff check (--fast reads git only; 1.3 s on L) must finish inside the watchdog
 
-function machineTag() {
-  const env = (process.env.CONSONANCE_MACHINE || '').trim();
-  if (env) return env;
-  try {
-    const cfg = JSON.parse(
-      fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^\ufeff/, '')
-    );
-    if (cfg.machine_tag) return String(cfg.machine_tag);
-  } catch (_) { /* fall through */ }
-  return os.hostname();
-}
+const machineTag = () => here.machine();
 
 const now = () => { const e = process.env.BODY_NOW; const t = e ? new Date(e) : new Date(); return Number.isNaN(t.getTime()) ? new Date() : t; };
 const tpNorm = (cwd) => { let c = String(cwd || ''); if (c && path.isAbsolute(c)) c = path.resolve(c); return c.replace(/(?:[\\/]+\.)+[\\/]*$/, '').replace(/[\\/]+$/, ''); };
@@ -72,18 +53,11 @@ const isThirdPlaceCwd = (cwd) => /[\\/]third-place[\\/]?$/i.test(tpNorm(cwd));
 // the same seat test as precompact-preserve.js (W2): a folder that merely ends in "librarian" inside exo_memory is a session opened in the notes
 const isLibrarianCwd = (cwd) => { const c = tpNorm(cwd); return /[\\/]librarian$/i.test(c) && !/[\\/]exo_memory[\\/]librarian$/i.test(c); };
 // lib/fresh-guard.js's rule (the pane's OWN folder is fresh-*, directly under the instances folder), with the instances folder by the app's rule
-const isFreshCwd = (cwd) => { if (!cwd) return false; try { const p = path.resolve(String(cwd)); return path.basename(p).startsWith('fresh-') && path.dirname(p).toLowerCase() === path.resolve(consonanceDir('instances_dir', 'claude-instances')).toLowerCase(); } catch (_) { return false; } };
+const isFreshCwd = (cwd) => { if (!cwd) return false; try { const p = path.resolve(String(cwd)); return path.basename(p).startsWith('fresh-') && path.dirname(p).toLowerCase() === path.resolve(here.instancesDir()).toLowerCase(); } catch (_) { return false; } };
 
 const git = (dir, args) => { const r = spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8', timeout: 3000, windowsHide: true }); return r.status === 0 ? r.stdout.trim() : null; };
 /** The room's repo: ~/.consonance.json room_path (…/exo_memory/BOOT.md), two levels up; null when there is none. */
-function roomRepo() {
-  try {
-    const cfg = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, ''));
-    if (!cfg.room_path) return null;
-    const r = path.resolve(String(cfg.room_path), '..', '..');
-    return fs.existsSync(r) ? r : null;
-  } catch (_) { return null; }
-}
+const roomRepo = () => here.room();
 
 /** The last non-synthetic assistant row of the transcript: { model, effort, ctx, at } or null. Reads a tail, 4 MB doubling to 64 MB. */
 function lastReply(file) {
@@ -114,7 +88,7 @@ function lastReply(file) {
 const hhmm = (d) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 const age = (ms) => (ms < 3600e3 ? `${Math.max(0, Math.round(ms / 60e3))} min` : `${(ms / 3600e3).toFixed(1)} h`);
 
-/** The time of origin/main's newest reflog entry (a push or a fetch), from the reflog file itself: never the commit's time. */
+/** The time of origin/main's newest reflog entry (a push, or a fetch that brought something), from the reflog file itself: never the commit's time. */
 function originSynced(repo) {
   const common = git(repo, ['rev-parse', '--git-common-dir']);
   if (!common) return null;
@@ -321,7 +295,7 @@ function build(payload, t) {
   const originText = (repo && field(() => {
     const at = originSynced(repo); if (!at) return null;
     const behind = git(repo, ['rev-list', '--count', 'HEAD..refs/remotes/origin/main']);
-    return behind === null ? null : `last synced ${age(t - at)} ago, ${behind} behind by that copy`;
+    return behind === null ? null : `last moved ${age(t - at)} ago, ${behind} behind by that copy`;
   })) || 'not readable';
   const shelfText = (repo && head && field(() => {
     const md = path.join(String(payload.cwd || ''), 'CLAUDE.md');

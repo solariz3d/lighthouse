@@ -69,12 +69,7 @@ const LOCAL_PIPE = /^\\\\\.\\pipe\\[^\\/]+(\\[^\\/]+)*$/;
 const ROOM_WAYS = 'To reach another seat, use the room\'s ways: mcp__consonance__call_chair (to the chair), mcp__consonance__call_librarian (to the librarian), '
   + 'or the board (mcp__consonance__post_board). They are gated and recorded; this door is not.';
 
-function dataDir() {
-  const env = (process.env.CONSONANCE_DATA || '').trim();
-  if (env) return env;
-  try { const d = String((JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '')) || {}).data_dir || '').trim(); if (d) return d; } catch (_) { /* no config */ }
-  return path.join(os.homedir(), '.consonance');
-}
+const dataDir = () => require('./here.js').dataDir();   // loaded here and not at the top: without that file this gate still decides, and refuses what it refuses
 function record(row) {
   try { const dir = dataDir(); fs.mkdirSync(dir, { recursive: true }); fs.appendFileSync(path.join(dir, LEDGER), JSON.stringify({ t: new Date().toISOString(), ...row }) + '\n'); } catch (_) { /* the gate's job is the decision, not the bookkeeping */ }
 }

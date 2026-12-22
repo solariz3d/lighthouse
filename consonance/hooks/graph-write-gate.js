@@ -42,7 +42,6 @@
 if (process.env.CONSONANCE_DREAM) process.exit(0);   // THE DREAM GATE (dream-gate.test.js): the gap-dream gets no hooks
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 
 const LEDGER = 'graph-write-gate.jsonl';
@@ -93,23 +92,33 @@ const CODE_WRITES = [
 
 /** The command's top-level clauses, as { text, body }: split at `;`, `&&`, `||` and line ends outside quotes; a pipeline stays one clause,
  *  and an escaped line end (\ in Bash, ` in PowerShell) does not split. A Bash here-document's lines are its clause's `body`, not clauses:
- *  they are data unless the clause hands them to a shell or an interpreter. */
+ *  they are data unless the clause hands them to a shell or an interpreter. A comment is left out, but only where a `#` can be nothing else:
+ *  at the start of a word, outside every quote, bracket and backtick, and in a command with none of the forms in UNSURE. */
+const UNSURE = { Bash: /\$'|\$"/, PowerShell: /@['"]|<#|--%|[\u2018-\u201e]/ };   // quoting this reader does not follow, so a # after it may be text
 function clauseList(cmd, tool) {
   const ps = tool === 'PowerShell';
   const esc = ps ? '`' : '\\';
   const out = [];
   let cur = { text: '', body: null }, q = null, pending = [];
+  let sure = !UNSURE[ps ? 'PowerShell' : 'Bash'].test(cmd), depth = 0, tick = false, fresh = true;   // fresh: the next character starts a word
   const push = () => { if (cur.text.trim()) out.push(cur); cur = { text: '', body: null }; };
   for (let i = 0; i < cmd.length; i++) {
     const c = cmd[i], two = cmd.slice(i, i + 2);
+    const starts = fresh;
+    fresh = !q && /[ \t\n;&|]/.test(c);
     if (c === esc && q !== "'" && i + 1 < cmd.length) { cur.text += two; i++; continue; }
     if (q) { if (c === q) q = null; cur.text += c; continue; }
+    if (c === '#' && starts && sure && depth === 0 && !tick) { while (i + 1 < cmd.length && cmd[i + 1] !== '\n') i++; continue; }
+    if (c === '`') tick = !tick;
+    if ('({['.includes(c)) depth++;
+    if (')}]'.includes(c) && --depth < 0) sure = false;
     if (c === "'" || c === '"') { q = c; cur.text += c; continue; }
     if (!ps && two === '<<' && cmd[i + 2] !== '<') {
       const m = /^<<[-~]?\s*(['"]?)([A-Za-z_][\w.-]*)\1/.exec(cmd.slice(i));
       if (m) { pending.push({ delim: m[2], into: cur }); cur.text += m[0]; i += m[0].length - 1; continue; }
+      sure = false;   // a here-document this does not read: its lines are not commands
     }
-    if (two === '&&' || two === '||') { push(); i++; continue; }
+    if (two === '&&' || two === '||') { push(); i++; fresh = true; continue; }
     if (c === ';' || c === '\n') {
       push();
       if (c === '\n' && pending.length) {
@@ -128,6 +137,7 @@ function clauseList(cmd, tool) {
         }
         i = j - 1;
         pending = [];
+        fresh = true;
       }
       continue;
     }
@@ -226,6 +236,18 @@ function assignments(list, tool, vars = new Map()) {
     if (c.body != null && SHELL_CMDS.has(commandOf(segments(lex(c.text, tool))[0]?.words || []).cmd)) assignments(clauseList(c.body, tool), tool, vars);
   }
   return vars;
+}
+
+const TEMP = '/tmp/a-folder-mktemp-made';
+/** A variable whose one value in the command is a plain mktemp's gets a made-up temp path, so removing it is not a write that cannot be read.
+ *  Only when it is set once, as a command of its own, and nothing in the command could set it another way. */
+function tempVars(cmd, vars) {
+  if (/\b(eval|source|read|mapfile|readarray|printf)\b|(^|[\s;&|(])\.\s|mktemp\s*\(|\bfunction\b|\balias\b/.test(cmd)) return;
+  for (const [k, vals] of vars) {
+    if (vals.length !== 1 || !/^\$\(\s*mktemp(\s+-d)?\s*\)$/.test(vals[0])) continue;
+    const bare = cmd.replace(/\$\{(\w+)\}|\$(\w+)/g, ' ').match(new RegExp('\\b' + k + '\\b', 'gi')) || [];
+    if (bare.length === 1 && new RegExp('(^|[;\\n])[ \\t]*' + k + '="?\\$\\(', 'i').test(cmd)) vars.set(k, [TEMP]);
+  }
 }
 
 /** The values a target can take with the command's own variables put in (at most 16; a variable it does not set stays). */
@@ -458,6 +480,7 @@ function writesGraph(cmd, tool, paths, depth = 3) {
   const lower = paths.map((p) => norm(p));
   const list = clauseList(cmd, tool);
   const ctx = { paths: lower, names: lower.map((p) => path.posix.basename(p)), vars: assignments(list, tool) };
+  if (tool !== 'PowerShell') tempVars(cmd, ctx.vars);
   for (const c of list) {
     const s = c.text.replace(HARMLESS, ' ');
     if (/\[(System\.)?IO\.File\]::/i.test(s) && codeWrites(s, ctx)) return true;
@@ -481,12 +504,7 @@ function globHits(lc, rows) {
   return rows.filter((r) => toks.some((t) => sameTail(t.replace(/\/+$/, ''), r.path)));
 }
 
-function dataDir() {
-  const env = (process.env.CONSONANCE_DATA || '').trim();
-  if (env) return env;
-  try { const d = String((JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '')) || {}).data_dir || '').trim(); if (d) return d; } catch (_) { /* no config */ }
-  return path.join(os.homedir(), '.consonance');
-}
+const dataDir = () => require('./here.js').dataDir();   // loaded here and not at the top: without that file this gate still decides, and refuses what it refuses
 function record(row) {
   try { const dir = dataDir(); fs.mkdirSync(dir, { recursive: true }); fs.appendFileSync(path.join(dir, LEDGER), JSON.stringify({ t: new Date().toISOString(), ...row }) + '\n'); } catch (_) { /* the gate's job is the decision, not the bookkeeping */ }
 }

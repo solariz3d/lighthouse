@@ -19,8 +19,12 @@ function world() {
   fs.writeFileSync(path.join(data, 'letters.json'), JSON.stringify({ [PANE_ID]: 'O', 'other-pane': 'E' }));
   return { base, root, data };
 }
-function run(w, { tool = 'mcp__consonance__call_librarian', pane = PANE_ID, stdin, env = {} } = {}) {
-  const input = stdin !== undefined ? stdin : JSON.stringify({ tool_name: tool, tool_use_id: 'toolu_1', tool_input: { text: 'exo_memory/handback/x.md' } });
+// An MCP tool's reply reaches a PostToolUse hook as a bare array of content blocks (measured on Claude Code 2.1.355 with a throwaway server).
+const reply = (text) => [{ type: 'text', text }];
+const DELIVERED = 'delivered to the librarian and submitted (rendered in its pane — not proof it was read)';   // main.rs ring_reply
+const ACCEPTED = 'accepted: lap L1 A→B. Every out-edge\'s gates run now';   // graph.rs hand_on_exec
+function run(w, { tool = 'mcp__consonance__call_librarian', resp = reply(DELIVERED), pane = PANE_ID, stdin, env = {} } = {}) {
+  const input = stdin !== undefined ? stdin : JSON.stringify({ tool_name: tool, tool_use_id: 'toolu_1', tool_input: { text: 'exo_memory/handback/x.md' }, tool_response: resp });
   const e = { ...process.env, CONSONANCE_SCRATCH: w.root, CONSONANCE_DATA: w.data, CONSONANCE_PANE: pane, ...env };
   if (pane === null) delete e.CONSONANCE_PANE;
   delete e.CONSONANCE_DREAM;
@@ -130,4 +134,40 @@ test('more than eight open laps: eight are named and the rest counted, so the no
   assert.match(t, /11 lap folder\(s\) of yours/);
   assert.ok(t.includes('o-n08') && !t.includes('o-n09'), t);
   assert.match(t, /and 3 more/);
+}));
+
+test('a ring that was refused or not delivered gets no note and no ledger row, whatever words the app refused it in', () => withWorld((w) => {
+  scratch.lap('O', 'l1', { root: w.root });
+  const LIB = 'mcp__consonance__call_librarian', CHAIR = 'mcp__consonance__call_chair', HAND = 'mcp__consonance__hand_on';
+  for (const [tool, text] of [
+    [LIB, 'refused: use hand_on: your lap\'s graph carries your hand-back (the attempt was posted to the board)'],
+    [CHAIR, 'refused: use hand_on: your lap\'s graph carries your hand-back (the attempt was posted to the board)'],
+    [CHAIR, 'the Main orchestrator is not awake — nothing was delivered'],
+    [LIB, 'delivery failed: the pipe is closed'],
+    [LIB, 'chair actuator did not reply within 15s'],
+    [LIB, 'queued for 1111 — waiting on an open dialog'],
+    [LIB, 'written to the librarian — UNCONFIRMED (no render yet, or its input box could not be read; verify before treating as delivered)'],
+    [HAND, 'refused: x.md is not a file — write your hand-back first, then hand it on'],
+    [HAND, 'no graph is registered for this lap: the chair registers one (graph-registry.jsonl is empty or missing)'],
+    [HAND, 'returned to you (form only, 1 of 2): lap L1 A\'s hand-back is red only on its form, so nothing was recorded'],
+  ]) {
+    const r = run(w, { tool, resp: reply(text) });
+    assert.deepStrictEqual([r.status, r.out], [0, ''], text);
+  }
+  for (const resp of [null, [], {}, 7, [null]]) assert.strictEqual(run(w, { resp }).out, '', 'a reply that says nothing');
+  assert.deepStrictEqual(ledger(w), []);
+}));
+
+test('an accepted hand_on is a ring: the note names the open lap, and says accepted, not delivered', () => withWorld((w) => {
+  scratch.lap('O', 'l1', { root: w.root });
+  const t = run(w, { tool: 'mcp__consonance__hand_on', resp: reply(ACCEPTED) }).note.additionalContext;
+  assert.match(t, /o-l1/);
+  assert.match(t, /Your hand_on was accepted/);
+  assert.doesNotMatch(t, /delivered/);
+  assert.strictEqual(ledger(w)[0].tool, 'mcp__consonance__hand_on');
+}));
+
+test('the reply is read as a string or as { content: [...] } too', () => withWorld((w) => {
+  scratch.lap('O', 'l1', { root: w.root });
+  for (const resp of [DELIVERED, { content: reply(DELIVERED) }]) assert.match(run(w, { resp }).note.additionalContext, /Your ring was delivered/);
 }));

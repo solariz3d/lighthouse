@@ -16,11 +16,11 @@ const { spawnSync } = require('child_process');
 const HOOK = path.join(__dirname, 'precompact.js');
 const mk = (p, s) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
 
-/** A temp home with a fake `py` (node), and the hook copied in with fresh-guard beside it as installed. */
+/** A temp home with a fake `py` (node), and the hook copied in with fresh-guard and here.js beside it as installed. */
 function world() {
   const root = require('../../../consonance/tools/scratch.js').mkdtemp('pc-repo-'), home = path.join(root, 'home');
   mk(path.join(root, 'shell', 'hooks', 'precompact.js'), fs.readFileSync(HOOK));
-  mk(path.join(root, 'shell', 'lib', 'fresh-guard.js'), fs.readFileSync(path.join(__dirname, '..', 'lib', 'fresh-guard.js')));
+  for (const f of ['fresh-guard.js', 'here.js']) mk(path.join(root, 'shell', 'lib', f), fs.readFileSync(path.join(__dirname, '..', 'lib', f)));
   fs.mkdirSync(path.join(root, 'bin'), { recursive: true });
   fs.copyFileSync(process.execPath, path.join(root, 'bin', 'py.exe'));
   fs.mkdirSync(home, { recursive: true });

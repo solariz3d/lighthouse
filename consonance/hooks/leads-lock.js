@@ -56,16 +56,11 @@ const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/,
 const slash = (p) => String(p).replace(/\\/g, '/');
 const baseOf = (p) => slash(p).split('/').pop();
 
-function dataDir(env = process.env) {
-  if ((env.CONSONANCE_DATA || '').trim()) return env.CONSONANCE_DATA.trim();
-  try { const d = String((readJson(path.join(os.homedir(), '.consonance.json')) || {}).data_dir || '').trim(); if (d) return d; } catch (_) { /* no config */ }
-  return path.join(os.homedir(), '.consonance');
-}
+const dataDir = (env) => require('./here.js').dataDir(env);
 /** The room's checkout, as dispatch-gate.js resolves it. Throws when there is none: that is this hook's error, not a pass. */
 function roomDir(env) {
   if ((env.FERRY_REPO || '').trim()) return env.FERRY_REPO.trim();
-  let room = '';
-  try { room = String((readJson(path.join(os.homedir(), '.consonance.json')) || {}).room_path || '').trim(); } catch (_) { /* said below */ }
+  const room = require('./here.js').text('room_path');
   if (room) return path.dirname(path.dirname(room));
   throw new Error('no room: set FERRY_REPO, or room_path in ~/.consonance.json');
 }
@@ -410,6 +405,7 @@ function shellOpens(cmd, ps, ctx, depth = 3) {
       for (const w of [...files, ...seg.input]) {
         if (code.includes(w)) continue;
         names.push(...wordNames(w, at));
+        if (ps && isFact(w)) continue;
         // what a substitution prints may be the file's name; a bare (…) that starts a command is only run
         if (w !== words[0] || w.t || piped) for (const s of w.subs) names.push(...mentions(s, ps, at));
       }
@@ -418,12 +414,33 @@ function shellOpens(cmd, ps, ctx, depth = 3) {
   return { names, swept, how };
 }
 
+// A file object's size or date, asked of the file by name: (Get-Item <file>).Length. Nothing of what is in it.
+const FACT = /^\.(length|lastwritetime|creationtime|exists)$/i, ITEM = /^\s*(get-item|gi)\s+(-(literal)?path\s+)?('[^']*'|"[^"$`]*"|[^\s'"(){}|;&$`<>,@]+)\s*$/i;
+// The commands a path held in a variable may be handed to: they say that a file is there, its size or its date, and take no list of files from it.
+const LOOKS = new Set(['ls', 'stat', 'test', '[', 'echo', 'test-path', 'get-item', 'gi']);
+const isFact = (w) => FACT.test(w.t) && w.subs.length === 1 && ITEM.test(w.subs[0]);
+/** A command that puts the leads file's path in a variable and then only runs commands that look at the file from outside (LOOKS): the same command with the path
+ *  spelled out, for shellOpens to judge. null when it is anything else: any other command, any other variable or
+ *  substitution. That one is judged as it stands, where the assignment itself counts as opening the file. */
+function spelled(cmd, ps) {
+  const m = (ps ? /^\s*\$([a-z]\w*)\s*=\s*(['"]?)([\w.\/:\\-]+)\2[ \t]*(?:;|\r?\n)/i : /^\s*([a-z]\w*)=(['"]?)([\w.\/:-]+)\2[ \t]*(?:;|&&|\r?\n)/i).exec(cmd);
+  if (!m || !m[3].match(NAME)) return null;
+  const rest = cmd.slice(m[0].length), use = new RegExp('\\$(?:\\{' + m[1] + '\\}|' + m[1] + '\\b)', ps ? 'gi' : 'g');
+  if (/[$`]/.test(rest.replace(use, ' '))) return null;
+  const out = rest.replace(use, () => m[3]);
+  const quiet = (g) => g.words.length > 0 && !g.input.length && !g.body && (ps && isFact(g.words[0]) ? g.words.length === 1 : LOOKS.has(baseOf(g.words[0].t).toLowerCase()) && g.words.every((w) => !w.subs.length));
+  return parse(out, ps).every((pipe) => pipe.every(quiet)) ? out : null;
+}
+
 /** What a call opens, as shellOpens gives it. `ctx.leads(folder)` is the leads files in a loop folder, or in the
  *  room's when the folder is not known or not there; it is read only when a glob or a search needs it. */
 function opens(payload, ctx) {
   const input = payload.tool_input || {}, none = { names: [], swept: [], how: null };
   if (payload.tool_name === 'Read') return { ...none, names: (baseOf(input.file_path || '').match(NAME) || []).map((n) => n.toLowerCase()) };
-  if (payload.tool_name === 'Bash' || payload.tool_name === 'PowerShell') return shellOpens(String(input.command || ''), payload.tool_name === 'PowerShell', ctx);
+  if (payload.tool_name === 'Bash' || payload.tool_name === 'PowerShell') {
+    const cmd = String(input.command || ''), ps = payload.tool_name === 'PowerShell';
+    return shellOpens(spelled(cmd, ps) || cmd, ps, ctx);
+  }
   if (payload.tool_name !== 'Grep' || input.output_mode !== 'content') return none;
   const at = input.path ? resolveIn(ctx.cwd, String(input.path)) : ctx.cwd;
   const named = (baseOf(at || '').match(NAME) || []).map((n) => n.toLowerCase()), folder = loopUnder(at);

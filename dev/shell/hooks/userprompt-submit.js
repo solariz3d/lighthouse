@@ -255,11 +255,11 @@ function buildBeacon(state, noChain) {
     let chain = '';
     try {
       const cp = require('child_process');
-      const os2 = require('os'), path2 = require('path');
-      const cfg = JSON.parse(fs.readFileSync(path2.join(os2.homedir(), '.consonance.json'), 'utf8'));
-      if (cfg.room_path && !noChain) {
+      const path2 = require('path');
+      const roomPath = require('../lib/here.js').text('room_path');
+      if (roomPath && !noChain) {
         // room_path is <repo>/exo_memory/BOOT.md; the reader is <repo>/consonance/tools/
-        const repo = path2.dirname(path2.dirname(cfg.room_path));
+        const repo = path2.dirname(path2.dirname(roomPath));
         const reader = path2.join(repo, 'consonance', 'tools', 'chain-status.js');
         if (fs.existsSync(reader)) {
           const r = cp.spawnSync(process.execPath, [reader], { encoding: 'utf8', timeout: 3000 });

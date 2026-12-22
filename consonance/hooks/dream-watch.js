@@ -31,7 +31,6 @@
 'use strict';
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
@@ -211,12 +210,16 @@ function scanDreams(instancesDir, now) {
 function buildLine(m) {
   const parts = [];
 
+  // A task is only missing where dreams once ran: a dream or a runner log on disk. Anywhere else it was never set up, and nothing is wrong.
+  if (m.taskMissing && !m.newestDream && !m.newestLog) return null;
+
   if (m.taskMissing) {
     parts.push(`no "${TASK_NAME.replace(/^\\/, '')}" task is registered on this machine`);
   } else if (m.resultText) {
     const when = m.lastRun && m.lastRun !== 'N/A' ? `, last run ${m.lastRun}` : '';
     parts.push(`the scheduled task returned ${m.resultText}${when}`);
   }
+  if (m.taskDisabled) parts.push('the scheduled task is Disabled');
 
   if (m.newestDream === 0 && m.instances > 0) {
     parts.push('no dream has ever been written on this bed');
@@ -226,12 +229,16 @@ function buildLine(m) {
      * has nothing to report. Saying otherwise on a machine whose keeper works overnight is the
      * cry-wolf failure, and on 2026-08-24 it fed a false finding to the librarian: 'the one
      * consolidation organ is broken right now'. 21 of 21 skips on that machine were the guard. */
-    const deliberate = m.lastEvent === 'skip'
+    // Only while it is recent: an old skip says nothing about the time since, when the runner has not run at all.
+    const runnerQuiet = m.dreamAgeMs - (m.newestLog - m.newestDream) > m.thresholdMs;
+    const deliberate = !runnerQuiet && m.lastEvent === 'skip'
       && /someone is here|live |on battery|idle/i.test(m.lastReason || '');
     if (!deliberate) {
       let s = `no dream in ${humanAge(m.dreamAgeMs)} (newest ${stamp(m.newestDream)})`;
       // runner alive + no dream = the guards are eating it; that is a different first move
-      if (m.newestLog > m.newestDream + 3600000) {
+      if (m.newestLog > m.newestDream + 3600000 && runnerQuiet) {
+        s += `, and the runner has logged nothing since ${stamp(m.newestLog)}`;
+      } else if (m.newestLog > m.newestDream + 3600000) {
         s += `, though the runner logged activity as recently as ${stamp(m.newestLog)} — it is firing and skipping, not silent`;
       }
       parts.push(s);
@@ -253,6 +260,7 @@ function shouldEmit(state, line, now, cooldownMs) {
 
 function writeStateAtomic(p, obj) {
   try {
+    fs.mkdirSync(path.dirname(p), { recursive: true });   // not there yet on a new machine: unsaved, the line came back at every prompt
     const tmp = `${p}.tmp${process.pid}`;
     fs.writeFileSync(tmp, JSON.stringify(obj));
     fs.renameSync(tmp, p); // rename is atomic on NTFS; two panes racing can't interleave a half file
@@ -275,10 +283,8 @@ function envOverride(name) {
 }
 
 function main(input) {
-  const home = process.env.USERPROFILE || os.homedir();
-  const cfg = readJson(path.join(home, '.consonance.json'), {});
-  const dataDir = envOverride('CONSONANCE_DATA') || cfg.data_dir || path.join(home, '.consonance');
-  const instancesDir = envOverride('CONSONANCE_INSTANCES') || cfg.instances_dir || path.join(home, 'claude-instances');
+  const here = require('./here.js'), cfg = here.settings(), dataDir = here.dataDir();
+  const instancesDir = envOverride('CONSONANCE_INSTANCES') || here.instancesDir();
 
   const cwd = input && input.cwd ? input.cwd : process.cwd();
   if (!underDir(cwd, instancesDir)) emit(null); // outside an instance there is no bed to report
@@ -310,6 +316,7 @@ function main(input) {
   const scan = scanDreams(instancesDir, now);
   const line = buildLine({
     taskMissing,
+    taskDisabled: !!task && /^disabled$/i.test(task.state),
     resultText: task ? classifyResult(task.lastResult) : null,
     lastRun: task ? task.lastRun : '',
     newestDream: scan.newestDream,

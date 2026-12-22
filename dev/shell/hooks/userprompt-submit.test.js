@@ -34,11 +34,14 @@ const ROOM_CWD = path.join('C:', path.sep, 'Consonance', 'instances', 'sibling-d
 const SEED = JSON.stringify({ last_surfaced_job_ids: ['seed-job'], first_seen_iso: '2026-08-15T00:00:00.000Z',
   last_prompt_iso: '2026-08-15T00:00:00.000Z' });
 
-function runHook(cwd) {
+/** config: the made-up home's ~/.consonance.json, as text; null for none. */
+function runHook(cwd, config = JSON.stringify({ instances_dir: path.dirname(FRESH_CWD) })) {
   const data = require('../../../consonance/tools/scratch.js').mkdtemp('ups-d097-');
+  if (config !== null) fs.writeFileSync(path.join(data, '.consonance.json'), typeof config === 'function' ? config(data) : config);
+  if (typeof cwd === 'function') cwd = cwd(data);
   const statePath = path.join(data, 'userprompt_state.json');
   fs.writeFileSync(statePath, SEED);
-  const env = { ...process.env, CONSONANCE_SHELL_DIR: data };
+  const env = { ...process.env, CONSONANCE_SHELL_DIR: data, USERPROFILE: data, HOME: data };
   delete env.CONSONANCE_DREAM;
   delete env.CLAUDE_OVERSEER_RUN;
   const payload = JSON.stringify({ session_id: 'd097-test', cwd, prompt: 'hello', hook_event_name: 'UserPromptSubmit' });
@@ -75,4 +78,20 @@ test('a PARENT named fresh-* does not unbrief a room beneath it (the guard match
   const nested = path.join('C:', path.sep, 'Consonance', 'instances', 'fresh-parent', 'sibling-child');
   const r = runHook(nested);
   assert.ok(r.stdout.length > 0, 'a room under a fresh-named parent was silenced');
+});
+
+
+test('a FRESH pane is known in the app\'s default instances folder and in the one the settings name, not in one machine\'s folder', () => {
+  const fresh = (dir) => (home) => path.join(home, dir, 'fresh-1');
+  assert.strictEqual(runHook(fresh('claude-instances'), null).stdout, '', 'the default folder, no settings file');
+  assert.strictEqual(runHook(fresh('mine'), (home) => JSON.stringify({ instances_dir: path.join(home, 'mine') })).stdout, '', 'the folder the settings name');
+  assert.ok(runHook(fresh('elsewhere'), null).stdout.length > 0, 'a folder that is not the instances folder');
+});
+
+test('a settings file with a byte-order mark still gives the prompt its chain line', () => {
+  const room = (mark) => (home) => {
+    const tools = path.join(home, 'repo', 'consonance', 'tools'); fs.mkdirSync(tools, { recursive: true }); fs.writeFileSync(path.join(tools, 'chain-status.js'), "console.log('chain: STUB');");
+    fs.mkdirSync(path.join(home, 'repo', 'exo_memory')); return mark + JSON.stringify({ room_path: path.join(home, 'repo', 'exo_memory', 'BOOT.md') });
+  };
+  for (const mark of ['', '\uFEFF']) assert.match(runHook(ROOM_CWD, room(mark)).stdout, /chain: STUB/, mark ? 'with the mark' : 'control: without it');
 });

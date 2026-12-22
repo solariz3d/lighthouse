@@ -252,3 +252,43 @@ test('a row with no id is watermarked by content hash — it still cannot loop',
   assert.strictEqual(second.stdout, '');
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+
+// The host hands a seat only a short preview of a hook string over this many characters, so a block past it is not a delivery.
+const HOST_CAP = 10000;
+/** Prompt after prompt until the hook is quiet: every block it handed over. */
+function drain(tmp) {
+  const blocks = [];
+  for (let i = 0; i < 20; i++) { const r = runHook(tmp); if (!r.stdout) return blocks; blocks.push(context(r)); }
+  assert.fail('the hook never went quiet');
+}
+
+test('long rows never make a block over the host\'s cap, and every row still arrives exactly once', () => {
+  const tmp = tmpdir();
+  writeFindings(tmp, Array.from({ length: 5 }, (_, i) => row({ id: `long-${i}`, claim: `F0 claim ${i}`, command: 'c'.repeat(900), derived: 'e'.repeat(1400) })));
+  const blocks = drain(tmp);
+  for (const b of blocks) assert.ok(b.length <= HOST_CAP, `a block of ${b.length} characters is over the host's ${HOST_CAP}`);
+  const all = blocks.join('\n');
+  for (let i = 0; i < 5; i++) assert.strictEqual(all.split(`id: long-${i}`).length - 1, 1, `long-${i} arrives once`);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('one row longer than the cap by itself is cut, says so, and is delivered', () => {
+  const tmp = tmpdir();
+  writeFindings(tmp, [row({ id: 'huge', command: 'c'.repeat(9000), derived: 'e'.repeat(9000) })]);
+  const blocks = drain(tmp);
+  assert.strictEqual(blocks.length, 1);
+  assert.ok(blocks[0].length <= HOST_CAP, `${blocks[0].length} characters`);
+  assert.ok(blocks[0].includes('id: huge') && blocks[0].includes('[truncated; full row in ledger]'), 'the cut is said');
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('hundreds of held rows are announced over several prompts, each once, never over the cap', () => {
+  const tmp = tmpdir();
+  writeFindings(tmp, Array.from({ length: 400 }, (_, i) => row({ id: `held-${String(i).padStart(12, '0')}`, audited: false })));
+  const first = context(runHook(tmp)), second = context(runHook(tmp));
+  assert.ok(first.length <= HOST_CAP, `${first.length} characters`);
+  const ids = (s) => s.match(/held-\d{12}/g) || [];
+  assert.ok(ids(first).length > 0 && ids(second).length > 0, 'the rest ride the next prompt');
+  assert.ok(!ids(second).some((x) => ids(first).includes(x)), 'and none twice');
+  fs.rmSync(tmp, { recursive: true, force: true });
+});

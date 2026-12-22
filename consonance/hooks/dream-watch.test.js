@@ -482,6 +482,62 @@ t('E2E: the same bed whose last act is a cycle that started and made nothing sti
   });
 });
 
+// ── a skip explains a quiet cycle only while it is recent ─────────────────────
+const SKIP = '2026-12-03 04:30:19  skip: someone is here (Consonance open, idle 0.0 min < 20)\n';
+function skipBed(taskText, dreamAgeH, logAgeH, fn) {
+  withFixture(dreamAgeH, logAgeH, taskText, (fx, tf) => {
+    const log = path.join(fx.instances, 'sibling-fixture', 'dreams', 'dream.log'), at = (Date.now() - logAgeH * H) / 1000;
+    fs.writeFileSync(log, SKIP); fs.utimesSync(log, at, at);
+    fn(fx, tf);
+  });
+}
+const textOf = (out) => (out.trim() ? JSON.parse(out).hookSpecificOutput.additionalContext : '');
+
+t('E2E: a skip logged 20 days ago does not explain a cycle that has been silent since', () => {
+  skipBed(TASK_OK, 21 * 24, 20 * 24, (fx, tf) => {
+    const line = textOf(runHook(fx, tf));
+    assert.ok(/no dream in 21d/.test(line), `a stopped cycle went unreported: ${JSON.stringify(line)}`);
+    assert.ok(!/firing and skipping/.test(line), `a runner silent for 20 days is not firing: ${line}`);
+  });
+});
+
+t('E2E: a Disabled task is reported, even while the last skip is recent', () => {
+  skipBed(TASK_OK + 'Scheduled Task State: Disabled\n', 6 * 24, 1, (fx, tf) => {
+    assert.ok(/task is Disabled/.test(textOf(runHook(fx, tf))), 'a task that will not run again was not reported');
+  });
+  skipBed(TASK_OK + 'Scheduled Task State: Enabled\n', 6 * 24, 1, (fx, tf) => assert.strictEqual(textOf(runHook(fx, tf)), ''));
+});
+
+// ── a machine where dreams were never set up ──────────────────────────────────
+function neverDreamed(withFolder, fn) {
+  const root = require('../tools/scratch.js').mkdtemp('dreamwatch-none-');
+  try {
+    const instances = path.join(root, 'instances');
+    fs.mkdirSync(path.join(instances, 'sibling-fixture', ...(withFolder ? ['dreams'] : [])), { recursive: true });
+    fn({ instances, data: path.join(root, 'data') });
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+}
+
+t('E2E: no task and no trace of a dream says nothing: nothing is missing where nothing was set up', () => {
+  neverDreamed(false, (fx) => assert.strictEqual(textOf(runHook(fx, 'MISSING')), ''));
+  neverDreamed(true, (fx) => assert.strictEqual(textOf(runHook(fx, 'MISSING')), '', 'an empty dreams folder is no trace'));
+});
+
+t('E2E: a runner log without a dream is a trace: the missing task is still reported', () => {
+  neverDreamed(true, (fx) => {
+    fs.writeFileSync(path.join(fx.instances, 'sibling-fixture', 'dreams', 'dream.log'), 'x');
+    assert.ok(/no "Consonance Dream Cycle" task is registered/.test(textOf(runHook(fx, 'MISSING'))));
+  });
+});
+
+t('E2E: with no data folder yet the second prompt is quiet all the same', () => {
+  withFixture(3, 3, 'MISSING', (fx, tf) => {
+    fs.rmSync(fx.data, { recursive: true, force: true });
+    assert.ok(textOf(runHook(fx, tf)), 'control: the first prompt speaks');
+    assert.strictEqual(textOf(runHook(fx, tf)), '', 'the line repeated because its state had nowhere to go');
+  });
+});
+
 console.log(`\ndream-watch: ${pass} passed, ${fails.length} failed`);
 if (fails.length) {
   for (const f of fails) console.log('  FAIL  ' + f);

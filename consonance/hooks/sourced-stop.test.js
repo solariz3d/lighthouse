@@ -265,3 +265,27 @@ test('v2: no reachable repo -> heads is {} — absent, never guessed', () => {
   assert.deepStrictEqual(ledgerRows(tmp)[0].heads, {});
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+
+// ---- the whole turn, from its prompt ----
+const rowOf = (records) => {
+  const tmp = tmpdir();
+  try { runHook(JSON.stringify({ session_id: 's', transcript_path: fixtureTranscript(tmp, records), cwd: tmp }), {}, tmp); return ledgerRows(tmp)[0]; } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+};
+const bigResult = (bytes) => ({ type: 'user', message: { role: 'user', content: [{ type: 'tool_result', content: 'A'.repeat(bytes) }] } });
+
+test('a row the harness adds in mid-turn does not start a new turn: the read before it still counts', () => {
+  const row = rowOf([user('how many?'), assistant('looking', ['Read']), toolResult(), { ...user('text the harness added'), isMeta: true }, assistant('It holds 45 files.')]);
+  assert.deepStrictEqual([row.values, row.sourced, row.tools], [['count'], true, 1]);
+});
+
+test('a result larger than the first read of the transcript does not hide the calls before it', () => {
+  for (const bytes of [900 * 1024, 5 * 1024 * 1024]) {
+    const row = rowOf([user('how many?'), assistant('looking', ['Read']), toolResult(), assistant('and a picture', ['Read']), bigResult(bytes), assistant('noting it', ['Write']), toolResult(), assistant('It holds 45 files.')]);
+    assert.deepStrictEqual([row.sourced, row.tools], [true, 3], String(bytes));
+  }
+});
+
+test('the turn before this one never sources it, however long the transcript is', () => {
+  const row = rowOf([user('first'), assistant('looking', ['Read']), bigResult(900 * 1024), assistant('done'), user('how many?'), assistant('It holds 45 files.')]);
+  assert.deepStrictEqual([row.sourced, row.tools], [false, 0]);
+});

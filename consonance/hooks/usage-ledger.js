@@ -20,7 +20,6 @@
 //   row (kind 'wake'): v t kind seat session source seconds_since context_tokens cache_expired est_cache_write_usd
 'use strict';
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 
 if (process.env.CONSONANCE_DREAM) process.exit(0);   // the gap-dream gets no hooks (consonance/hooks/dream-gate.test.js)
@@ -29,14 +28,8 @@ const LEDGER = 'usage-ledger.jsonl';
 const STATE = 'usage-ledger-state';
 const WATCHDOG_MS = 3000;   // a hook never waits on a stdin that does not end
 
-function config() {
-  try { return JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^\uFEFF/, '')) || {}; } catch (_) { return {}; /* no config */ }
-}
-function dataDir(env = process.env) {
-  const e = String(env.CONSONANCE_DATA || '').trim();
-  if (e) return e;
-  return String(config().data_dir || '').trim() || path.join(os.homedir(), '.consonance');
-}
+const config = () => require('./here.js').settings();
+const dataDir = (env) => require('./here.js').dataDir(env);
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const short = (v, n) => (typeof v === 'string' && v ? v.slice(0, n) : null);
 const seatOf = (env) => short(String(env.CONSONANCE_PANE || '').trim(), 8);
