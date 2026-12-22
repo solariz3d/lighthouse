@@ -56,7 +56,7 @@ Keep the cores the same size: replace lines, do not stack them.
 - e. Time the JS suite and cut it.
 - f. The two refusals (suite map piece 5).
 c and d both touch main.rs: one owner, or in sequence. One landing at the end, one full suite.
-**Lap 2: the T-180 hub.** PARKED by him until lighthouse work is done (map_blender_world:374), so it opens on his word after lap 1. Brief: map_blender_world:375. His numbers needed: spiral grade (10% = 13.1 m radius, 8% = 16.2 m, 6% = 21.4 m; today 11.76% at 11.2 m) and lane width (today 4.6 m).
+**Lap 2: the T-180 hub.** PARKED by him until lighthouse work is done (map_blender_world:373), so it opens on his word after lap 1. Brief: map_blender_world:375. His numbers needed: spiral grade (10% = 13.1 m radius, 8% = 16.2 m, 6% = 21.4 m; today 11.76% at 11.2 m) and lane width (today 4.6 m).
 
 ## Falsifiers
 - A swarm is waste if the seat redoes its helpers' work, or first-pass greens fall against 12-21.
