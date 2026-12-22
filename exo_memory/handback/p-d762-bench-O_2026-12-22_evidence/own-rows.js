@@ -1,0 +1,31 @@
+const B='consonance/benches/bench.js',T='consonance/benches/lib/tree.js',K='consonance/benches/test-proof/break-code/run.js',V='consonance/benches/test-proof/compare-versions/run.js';
+const bt='consonance/benches/bench.test.js',bc='consonance/benches/test-proof/break-code/check.test.js',cv='consonance/benches/test-proof/compare-versions/check.test.js';
+const R=(node,name,file,from,to)=>({name,file,from,to,node});
+module.exports=[
+R(bt,'B1 reset leaves the links in place',B,"cutLinks(aside); return null;","return null;"),
+R(bt,'B2 reset ignores holds',B,"if (h) return 'it is held: ' + h.why;",""),
+R(bt,'B3 reset clears a station in use',B,"if (was && was.state === 'running' && alive(was.pid)) throw refuse('not cleared","if (false) throw refuse('not cleared"),
+R(bt,'B4 a link as the station is accepted',B,"if (isLink(d)) throw","if (false) throw"),
+R(bt,'B5 a busy station is taken',B,"if (was && was.state === 'running' && alive(was.pid)) throw refuse('this","if (false) throw refuse('this"),
+R(bt,'B6 a stopped run is taken for clean',B,"ended ? { state: 'clean'","true ? { state: 'clean'"),
+R(bt,'B7 the script is not asked what is left',B,"if (left.length) throw","if (false) throw"),
+R(bt,'B8 twins are not shown',B,"if (near.length && !String","if (false && !String"),
+R(bt,'B9 a skipped example counts',B,".filter((m) => !/# (SKIP|TODO)/i.test(m[0]))",""),
+R(bt,'B10 unknown settings pass',B,"if (!Object.hasOwn(card.inputs, k)) bad.push","if (false) bad.push"),
+R(bt,'B11 one variation is enough',B,"vs.length < 2","vs.length < 1"),
+R(bt,'B12 reset prunes nothing',B,"d.replace(/\\\\/g, '/')","d"),
+R(bt,'B13 never-used benches are not idle',B,"last || made.get(c.name)","last"),
+R(bc,'T1 a failed build is a red',T,"return { state: 'none', why: 'it did not build', results };","return { state: 'red', results };"),
+R(bc,'T2 a filter that matches nothing is green',T,"if (!ran) return","if (false) return"),
+R(bc,'T3 a file outside the project is reached',T,"if (!r || r.startsWith('..') || path.isAbsolute(r)) throw refuse('a file","if (false) throw refuse('a file"),
+R(bc,'T4 the real home is used',T,"Object.assign(env, { HOME: home, USERPROFILE: home,","Object.assign(env, {"),
+R(bc,'T5 NODE_TEST_CONTEXT is passed on',T,"delete env.NODE_TEST_CONTEXT;",""),
+R(cv,'T6 extra files stay between versions',T,"if (d.state === '??' || d.state === '!!') removeInside","if (false) removeInside"),
+R(cv,'T7 changed files stay after a run',T,"if (left.some((d) => d.state !== '??' && d.state !== '!!')) git","if (false) git"),
+R(bc,'K1 a fault is not taken out',K,"finally { for (const [p, x] of texts) fs.writeFileSync(p, x.was); }","finally { }"),
+R(bc,'K2 red on unbroken code is ignored',K,"if (b.state !== 'green') throw","if (false) throw"),
+R(bc,'K3 a misfit row is skipped in silence',K,"if (misfits.length) throw","if (false) throw"),
+R(bc,'K4 the wrong test counts',K,"r.expect && !t.fails","false && !t.fails"),
+R(cv,'V1 did-not-run is as good as red',V,"got[i].state !== w","(got[i].state === 'none' ? 'red' : got[i].state) !== w"),
+R(cv,'V2 a mistyped version is found late',V,"for (const v of versions) for (const ref of v.split('+')) T.commitOf(top, ref.trim());",""),
+];

@@ -2,7 +2,6 @@
 'use strict';
 // mutant-harness.js — pane A's mutant harness, tracked (D081, P-MUTANT-HARNESS-CHECK). Until this lap it lived only in
 // a scratchpad, one copy per lap, each edited from the last.
-// For new work use the break-code bench (node consonance/benches/bench.js show break-code): node tests too, several files, a warm build.
 //
 //   node consonance/tools/mutant-harness.js <rows.js> [--only <n>] [--audit]
 //

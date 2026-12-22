@@ -1,0 +1,13 @@
+each version also gets: append consonance/src-tauri/src/retire.rs=C:/consonance-scratch/e-d742-cut-review-evid/e742_probe.rs
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+red         3e3fe9663   209 passed, 5 failed, 38.9 s
+  fail   retire::e740_probe::e740_a_delivery_first_line_he_retypes_within_the_window_is_talk
+  fail   retire::e740_probe::e740_a_delivery_queued_into_his_turn_is_still_his_turn
+  fail   retire::e740_probe::e740_real_landing_recorded_after_a_slow_submit_check_still_matches
+  fail   retire::e740_probe::e742_his_prompt_command_with_words_inside_a_whole_frame
+  fail   retire::e740_probe::e742_his_skill_echo_message_first_inside_a_frame
+results: C:\consonance-scratch\o-d762-bench-ev\jobs\d742
+
+real	1m1.389s
+user	0m0.015s
+sys	0m0.000s
