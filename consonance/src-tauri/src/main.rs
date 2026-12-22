@@ -30134,6 +30134,16 @@ mod leave_wiring_tests {
         assert!(wait < out && run.matches(concat!("app.", "exit(")).count() == 1, "the close exits before the seats are waited for, or in more than one place");
     }
 
+    /// D758 (A's cut, whose mutants found it unpinned): a second close request meets the close already running. It
+    /// answers "busy" and starts no second Leave.
+    #[test]
+    fn a_second_close_request_answers_busy_and_starts_no_second_leave() {
+        let body = body_of(&src(), concat!("fn leave_close", "_requested("));
+        assert_eq!(body.matches(concat!("leave_run", "(")).count(), 1, "a close request can start a second Leave");
+        let running = body.find("Err(_) =>").expect("no arm for a close already running");
+        assert!(body[running..].contains(concat!("\"phase\": ", "\"busy\"")), "a second close request says nothing");
+    }
+
     /// A seat spawned once the close has begun would outlive it (once: write under the save, F1). §2.9 B2-1: the spawn funnel enters a
     /// FLIGHT — the count raised before the phase is read — before anything is opened, and the session carries it.
     #[test]
@@ -33577,6 +33587,19 @@ mod l370_fixed_seat_retire_tests {
         // D758: was `let mut intake`; the `mut` was only for the migrate branch that went with the launch verdict
         assert!(body(&s, "fn spawn_main(").contains("let intake = main_intake_with_pulse(&cwd, &transcript);"));
         assert!(body(&s, "fn main_intake_with_pulse(").contains("night_table(cwd, settled)"));
+    }
+
+    /// D758 (A's cut, whose mutants found it unpinned): each fixed seat's spawn writes the CLAUDE.md it built, and before
+    /// its pane is spawned — a seat woken without it reads the room it was last given.
+    #[test]
+    fn each_fixed_seat_spawn_writes_its_claude_md_before_its_pane() {
+        let s = src();
+        for f in ["fn spawn_third_place(", "fn spawn_harmonia(", "fn spawn_librarian(", "fn spawn_main("] {
+            let b = body(&s, f);
+            let w = b.find(concat!("join(\"CLAUDE.md\"), ", "intake);")).unwrap_or_else(|| panic!("{f} does not write its CLAUDE.md"));
+            let p = b.find(concat!("spawn_claude", "_pane(")).unwrap_or_else(|| panic!("{f} spawns no pane — re-point this test"));
+            assert!(w < p, "{f} writes its CLAUDE.md after its pane is spawned");
+        }
     }
 
     /// L370 (chair 17:15Z; premisecall hand-back §4): a premise_disputed back-edge that falls in the chair's lap-close respawn gap is
