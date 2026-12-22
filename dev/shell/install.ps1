@@ -92,6 +92,13 @@ $agentFiles = @(
 # requiring hooks look; hooks land in `hooks\` because that is where the registered ones already
 # were and moving a running system to satisfy a convention is how you break it.
 $files = @(
+  # HERE.JS: the one file that says where the data folder is, what ~/.consonance.json says and which machine this is. Hooks load it from the folder
+  # they are installed in, so the one source goes to all three. FIRST in the list, so it is on the disk before any hook that needs it. Along = $true:
+  # an -Only run that names a file its By lists brings it too when it is missing, so no run leaves a hook without it.
+  @{ From = 'dev\shell\lib\here.js';                     To = 'here.js';            Lib = $true; Along = $true; By = 'board-digest.js,blind.js,carrier-drift-watch.js,dream-watch.js,ferry-watch.js,findings-return.js,model-switch-note.js,precompact-preserve.js,sessionstart-ambient.js,sessionstart-body.js,sessionstart-pinned.js,sessionstart-state.js,sourced-stop.js,transcript-watch.js,usage-ledger.js' }
+  @{ From = 'dev\shell\lib\here.js';                     To = 'hooks\here.js';      Lib = $true; Along = $true; By = 'ask-ending.js,graph-write-gate.js,leads-lock.js,log-trim.js,release-chime.js,reply-slot.js,reread-guard.js,seal-reminder.js,second-reader.js,second-reader-note.js,send-gate.js,sources-gate.js,wake-gate.js' }
+  @{ From = 'dev\shell\lib\here.js';                     To = 'lib\here.js';        Lib = $true; Along = $true; By = 'session-start.js,precompact.js,userprompt-submit.js,fresh-guard.js' }
+
   @{ From = 'dev\shell\lib\ambient.js';                  To = 'lib\ambient.js';     Lib = $true; By = 'session-start.js,sessionstart-ambient.js,stop.js' }
   @{ From = 'dev\shell\lib\fresh-guard.js';              To = 'lib\fresh-guard.js'; Lib = $true; By = 'session-start.js,userprompt-submit.js,precompact.js' }
 
@@ -141,8 +148,7 @@ $files = @(
   @{ From = 'dev\shell\hooks\l3-overseer.js';            To = 'hooks\l3-overseer.js' }
   @{ From = 'dev\shell\hooks\l3-overseer-worker.js';     To = 'hooks\l3-overseer-worker.js'; Lib = $true; By = 'l3-overseer.js' }
 
-  @{ From = 'dev\shell\hooks\sessionstart-ambient.js';   To = 'sessionstart-ambient.js';
-     Wiring = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:204 - not wired: the ambient block reaches every seat through session-start.js' }
+  @{ From = 'dev\shell\hooks\sessionstart-ambient.js';   To = 'sessionstart-ambient.js' }
   @{ From = 'dev\shell\hooks\userprompt_pulse.py';       To = 'userprompt_pulse.py' }
   # Lib = $true: a library REQUIRED BY a hook, not a hook the host runs. It receives no stdin and
   # emits nothing, so the dream-gate invariant does not apply and dream-gate.test.js skips it.
@@ -156,16 +162,11 @@ $files = @(
   # "Cannot find module './blind.js'" to the keeper. A fresh install on any other machine would have
   # done the same on its first prompt.
   @{ From = 'consonance\hooks\blind.js';                 To = 'blind.js'; Lib = $true; By = 'board-digest.js' }
-  @{ From = 'consonance\hooks\board-digest.js';          To = 'board-digest.js';
-     Wiring = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:168 - K4: board-digest.js stays unregistered on D' }
-  # Lap I, E3, ruled 2026-11-13 (plan_room_stretch_2026-11-13.md:195): these three, and sessionstart-ambient.js above, are installed as FILES
-  # and not wired by this installer; no $register line. Nothing is unregistered anywhere by the ruling.
-  @{ From = 'consonance\hooks\transcript-watch.js';      To = 'transcript-watch.js';
-     Wiring = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:206 - not wired by default: Main only, wired by hand where he wants it' }
-  @{ From = 'consonance\hooks\dream-watch.js';           To = 'dream-watch.js';
-     Wiring = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:208 - not wired: its every-turn line was one no seat could act on' }
-  @{ From = 'consonance\hooks\ferry-watch.js';           To = 'ferry-watch.js';
-     Wiring = 'exo_memory/loop/plan_room_stretch_2026-11-13.md:210 - not wired by default: D runs without it' }
+  @{ From = 'consonance\hooks\board-digest.js';          To = 'board-digest.js' }
+  # These three, sessionstart-ambient.js and board-digest.js are registered on every machine but D: see their $register rows.
+  @{ From = 'consonance\hooks\transcript-watch.js';      To = 'transcript-watch.js' }
+  @{ From = 'consonance\hooks\dream-watch.js';           To = 'dream-watch.js' }
+  @{ From = 'consonance\hooks\ferry-watch.js';           To = 'ferry-watch.js' }
   @{ From = 'consonance\hooks\sourced-stop.js';          To = 'sourced-stop.js' }
   @{ From = 'consonance\hooks\findings-return.js';       To = 'findings-return.js' }
   # L213 (pane A): the usage ledger. ONE file, TWO registrations: a SessionStart hook (the wake row) and settings.statusLine (the turn rows: the status line is the only
@@ -230,11 +231,11 @@ $files = @(
   @{ From = 'consonance\hooks\log-trim.js';                To = 'hooks\log-trim.js' }
   # Added 2026-12-21 (L395, the token plumbing lap, M2) with its registration below, same commit. REREAD-GUARD: a PreToolUse hook on Read that, for a
   # lettered committee pane only, refuses a second whole read of a file unchanged since (size and mtime) with no compaction since, and tells the
-  # seat to read a line range. It requires nothing outside node's own modules. Fails open. Install with -Only reread-guard.js.
+  # seat to read a line range. It requires nothing but here.js. Fails open. Install with -Only reread-guard.js.
   @{ From = 'consonance\hooks\reread-guard.js';            To = 'hooks\reread-guard.js' }
   # Added 2026-12-22 with its registration below, same commit. LEADS-LOCK: a PreToolUse hook on Read, Grep and the two shell tools that, for a lettered
   # committee pane only, refuses to open a leads file (what the planning seats suspect) until the pane's own read is written, and says what to write and
-  # where. It requires nothing outside node's own modules. Fails open, with a row. Install with -Only leads-lock.js.
+  # where. It requires nothing but here.js. Fails open, with a row. Install with -Only leads-lock.js.
   @{ From = 'consonance\hooks\leads-lock.js';              To = 'hooks\leads-lock.js' }
   # Added 2026-10-02 (D212, the keeper's approval 13:42) with its registration below, same commit, same reason as the entries above. THE SOURCES GATE: a PreToolUse hook
   # on the same two hand-back verbs that DENIES a ring with no SOURCES: line or an item no call of this turn backs, fails open, logs every decision. Plan:
@@ -248,7 +249,7 @@ $files = @(
   # no longer copied; its registration is Excluded below. The entry was:
   #   @{ From = 'consonance\hooks\ring-status.js';             To = 'hooks\ring-status.js' }
   # Lap W, W4 (2026-11-13): the wake gate. The librarian's first call_chair after a wake is refused, on D, until today's note and the other machine's
-  # newest handoffs were opened whole (ruling 2, exo_memory/loop/plan_room_stretch_2026-11-13.md:96). Self-contained; its registration ships below.
+  # newest handoffs were opened whole (ruling 2, exo_memory/loop/plan_room_stretch_2026-11-13.md:96). It requires nothing but here.js; its registration ships below.
   # Install with -Only wake-gate.js.
   @{ From = 'consonance\hooks\wake-gate.js';               To = 'hooks\wake-gate.js' }
   # Added 2026-10-03 (D218, the keeper: "lets finish it all") with its registration below, same commit, same reason as the entries above. THE REPLY SLOT, LIVE since D220 (built in SHADOW at D218; SHADOW = false in
@@ -330,6 +331,14 @@ $register = @(
   @{ Event = 'UserPromptSubmit'; Rel = 'hooks\userprompt-submit.js';  Runner = 'node'; On = @('D');
      Conflicts = @('userprompt_pulse.py') }
   @{ Event = 'UserPromptSubmit'; Rel = 'findings-return.js';          Runner = 'node' }
+  # THE FIVE THAT RAN ON L AND THAT NO INSTALL WIRED. They were registered there by hand, so a fresh machine got the files and none of them ever fired.
+  # Every machine but D: the ruling of 2026-11-13 (exo_memory/loop/plan_room_stretch_2026-11-13.md:168 and :195-213) keeps them off D, and without
+  # NotOn the next launch there would register them, as it does any row that is new on main.
+  @{ Event = 'SessionStart';     Rel = 'sessionstart-ambient.js';     Runner = 'node'; NotOn = @('D') }
+  @{ Event = 'UserPromptSubmit'; Rel = 'board-digest.js';             Runner = 'node'; NotOn = @('D') }
+  @{ Event = 'UserPromptSubmit'; Rel = 'transcript-watch.js';         Runner = 'node'; NotOn = @('D') }
+  @{ Event = 'UserPromptSubmit'; Rel = 'dream-watch.js';              Runner = 'node'; NotOn = @('D') }
+  @{ Event = 'UserPromptSubmit'; Rel = 'ferry-watch.js';              Runner = 'node'; NotOn = @('D') }
   # RETIRED, 2026-10-08 (D273 ruling 5: "drop the jev-flags.js registration from install.ps1 (Jev is retired in dev too)"; Jev off since D164).
   # Excluded, not deleted, by the D105 precedent below: no write path registers it, and -Check reports EXCLUDED BUT LIVE on any machine where an older
   # run left it registered (this script never unregisters). Its file is no longer copied. The entry as it stood, verbatim:
@@ -395,7 +404,8 @@ $register = @(
   @{ Event = 'Stop';             Rel = 'hooks\ready-stop.js';         Runner = 'node' }
   @{ Event = 'UserPromptSubmit'; Rel = 'hooks\ready-prompt.js';       Runner = 'node' }
   @{ Event = 'SessionEnd';       Rel = 'hooks\session-end.js';        Runner = 'node' }
-  @{ Event = 'PreCompact';       Rel = 'hooks\precompact.js';         Runner = 'node' }
+  # 40 s: the hook gives its checkpoint 30 s, and at the default 10 the host stopped it first and the summary got no checkpoint, with nothing said.
+  @{ Event = 'PreCompact';       Rel = 'hooks\precompact.js';         Runner = 'node'; Timeout = 40 }
   # Added 2026-08-18, AFTER the manifest entries above shipped without them. Both hooks were in
   # $files from the start, so a fresh install copied the .js and registered neither: the desktop
   # would have pulled the repo, run this script, and received two files that never fire. Found by
@@ -476,9 +486,9 @@ $register = @(
   # the worker's row (7.1 s median, 10.3 s p90), so it carries its own Timeout; every entry without one is registered at 10 s as before.
   @{ Event = 'PostToolUse';      Rel = 'hooks\second-reader-note.js'; Runner = 'node';
      Matcher = 'mcp__consonance__call_chair'; Timeout = 30; Excluded = 'R1 2026-11-25: keeper 09:33 green light; 9 of its newest 20 flags right (exo_memory/handback/p-r1-C_2026-11-25.md)' }
-  # The seal reminder (L363): a note on both hand-back rings, never a block. One readdir of the scratch root; the default 10 s.
+  # The seal reminder (L363): a note on the hand-back rings and on hand_on, a pane's own way back, never a block. One readdir of the scratch root; the default 10 s.
   @{ Event = 'PostToolUse';      Rel = 'hooks\seal-reminder.js';    Runner = 'node';
-     Matcher = 'mcp__consonance__call_librarian|mcp__consonance__call_chair' }
+     Matcher = 'mcp__consonance__call_librarian|mcp__consonance__call_chair|mcp__consonance__hand_on' }
   # LOG-TRIM (D737; widened at L395 to any command): after a Bash or PowerShell call that succeeded. It exits at once with no output unless the seat is
   # a lettered pane and the output runs over its cap (CAP in the hook, 150 lines); it never blocks and fails open (output whole, a line on stderr). The default 10 s.
   @{ Event = 'PostToolUse';      Rel = 'hooks\log-trim.js';         Runner = 'node';
@@ -520,6 +530,8 @@ $register = @(
 # roster to cover unmanaged hooks may well be right; it is a decision for whoever owns that file,
 # made on purpose, not a consequence of a variable name.
 $unmanaged = @(
+  @{ Src = 'consonance\hooks\here.js';
+     Why  = 'One line, for the repository only: it hands on dev\shell\lib\here.js, so a hook run from a checkout finds it at the name it has once installed. The installer puts that file itself at this name, by its three $files rows.' }
   @{ Src = 'consonance\hooks\ask-surface.js';
      Why  = 'UserPromptSubmit surface for unread ASK questions. Built and unwired; wiring a third hook onto that event is a keeper decision, not an installer default. No ruling yet. PRECONDITION, measured 2026-09-08: it carries NO CONSONANCE_DREAM guard (grep -c -> 0, where every managed hook has one) and dream-gate proved it SPEAKS INTO A DREAM. Wiring it before that guard exists ships a hook the dream runner cannot switch off.' }
   @{ Src = 'consonance\hooks\baton-wake-stop.js';
@@ -638,6 +650,20 @@ function Get-EolBlindHash([string]$p) {
   try { return [BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-', '') } finally { $sha.Dispose() }
 }
 $holdExpired = 0   # Lap I, I7: a dated hold past its date; red in -Check's exit
+# -Only and a library marked Along: brought with the file that needs it when it is missing, never written over when it is here and differs (a person may
+# have changed it, and launch-selfinstall.js counts on -Only leaving it), but said.
+if ($Only -and -not $GatesOpen) {
+  $named = @($syncFiles | ForEach-Object { (Split-Path -Leaf $_.To).ToLower() })
+  $along = @()
+  foreach ($f in @($files | Where-Object { $_.Along -and $named -notcontains (Split-Path -Leaf $_.To).ToLower() })) {
+    $for = @(($f.By -split ',') | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $named -contains $_ })
+    if (-not $for.Count) { continue }
+    $dst = Join-Path $dest $f.To
+    if (-not (Test-Path $dst)) { $along += $f; Write-Host ("-Only: {0} comes too: {1} cannot run without it and it is not here." -f $f.To, ($for -join ', ')) -ForegroundColor Cyan }
+    elseif ((Get-EolBlindHash (Join-Path $repo $f.From)) -ne (Get-EolBlindHash $dst)) { Write-Host ("-Only: {0}, which {1} needs, is not the repository's copy. Left as it is; add {2} to -Only to sync it." -f $f.To, ($for -join ', '), (Split-Path -Leaf $f.To)) -ForegroundColor Yellow }
+  }
+  $syncFiles = @($along) + @($syncFiles)
+}
 # A DATED HOLD HAS ITS OWN COUNT (the librarian's ruling, 2026-11-13): `$held` is the two-way conflict alone, and its summary line tells the
 # reader to resolve by hand and drop Hold, which, said of a dated hold, read as an order to drop K3's ruled holds on D.
 $heldDated = @()   # "<leaf> until <date>", one per dated hold in force here
@@ -1052,7 +1078,8 @@ if ($Check) {
 }
 
 $node = (Get-Command node -ErrorAction SilentlyContinue).Source
-if (-not $node) { $node = '<path to node.exe>' }
+$noNode = -not $node
+if ($noNode) { $node = '<path to node.exe>' }
 
 # Get-Command python on Windows usually resolves to the Microsoft Store stub
 # under WindowsApps, which is an installer shim rather than an interpreter — a
@@ -1074,7 +1101,8 @@ if (-not $py) {
                        Descending = $true } |
         Select-Object -First 1 -ExpandProperty FullName
 }
-if (-not $py) { $py = '<path to python.exe — none found outside the Store stub>' }
+$noPy = -not $py
+if ($noPy) { $py = '<path to python.exe — none found outside the Store stub>' }
 
 
 # ── REGISTRATION ────────────────────────────────────────────────────────────────────────────
@@ -1127,6 +1155,12 @@ if ($NoRegister) {
 }
 
 $settingsPath = Join-Path $env:USERPROFILE '.claude\settings.json'
+# NO NODE, NO REGISTRATION. Every command below would name a file that is not there, and each hook already registered would be re-pointed at it: the
+# gates among them would stop running. Nothing in settings.json is touched. -GatesOpen writes no command, so it still works.
+if ($noNode -and -not $GatesOpen) {
+  Write-Host "`nnode was not found on PATH, so no hook can be registered. settings.json is unchanged. Open a terminal where 'node --version' answers and run this again." -ForegroundColor Red
+  exit 1
+}
 # D273 (a stranger's first install): a fresh home has no settings.json yet, and refusing there stopped every new user at this line. An EMPTY file
 # is the one thing it can create without inventing the user's settings: `{}` (no BOM, as below), said out loud, and then merged into like any other.
 # A settings.json that exists is never replaced; one that does not parse still stops the script (next block).
@@ -1163,6 +1197,12 @@ foreach ($e in $regEntries) {
   if ($heldLeaf.ContainsKey((Split-Path -Leaf $e.Rel).ToLower())) {
     Write-Host ("  {0,-17} {1}" -f $e.Event, (Format-Hold $e.Rel $heldLeaf[(Split-Path -Leaf $e.Rel).ToLower()])) -ForegroundColor Magenta
     $skipped++
+    continue
+  }
+  # A Python row with no Python here is left out and said, never written as a command that cannot start; one already registered keeps its command.
+  if ($e.Runner -eq 'py' -and $noPy) {
+    Write-Host ("  REFUSED  {0,-17} {1}   no python.exe was found outside the Store stub; install Python, then run this again." -f $e.Event, (Split-Path -Leaf $e.Rel)) -ForegroundColor Magenta
+    $refused++
     continue
   }
   $want = New-HookCommand $e
@@ -1222,6 +1262,12 @@ foreach ($e in $regEntries) {
           $h.command = $want
           $repointed++
         } else { $already++ }
+        # A row that declares its own Timeout reaches an entry this script wrote at the default 10; any other number is a person's and stays.
+        if ($e.Timeout -and [int]$e.Timeout -ne 10 -and $h.timeout -eq 10) {
+          $changes += ("  RETIME   {0,-17} {1}   timeout 10 -> {2}" -f $ev, (Split-Path -Leaf $e.Rel), $e.Timeout)
+          $h.timeout = [int]$e.Timeout
+          $repointed++
+        }
       }
       $keep += $h
     }
@@ -1454,14 +1500,10 @@ another machine are dropped once, where the machine tag is read, so registration
 see this machine's row only. Each row names the other in Conflicts, so a machine already running
 the other pulse is REFUSED a second one. Pinned by dev/shell/install-pulse-machine.test.js.
 
-OUT OF SCOPE OF THAT CHANGE AND STILL RED on this machine, so nobody reads the pulse line as a
-green -Check: five hooks remain REGISTERED, NOT DECLARED — sessionstart-ambient.js (SessionStart),
-board-digest.js, transcript-watch.js, dream-watch.js, ferry-watch.js (all UserPromptSubmit). Each
-is one `$register line AND a decision about whether a fresh install should wire it; the pulse was
-the only one of the six with a same-event twin, which is why it was the one taken alone. The
-eleven ABSENT hooks/ and lib/ files are ruled DO NOT INSTALL in loop/absent_hooks_ruling_2026-08-25.md
-and stay declared-not-registered until someone acts on that ruling; findings-return.js is absent
-for its own reason. -Check exits 1 until all of that is resolved, and it should.
+The five hooks that ran on L by hand and that no install wired (sessionstart-ambient.js on SessionStart;
+board-digest.js, transcript-watch.js, dream-watch.js and ferry-watch.js on UserPromptSubmit) have
+their `$register rows since 2026-12-22, on every machine but D. A machine that already runs them
+gets nothing twice. Pinned by dev/shell/install-here.test.js.
 
 The desktop is NOT verifiable from here, which is why nothing has been deleted. See
 dev/shell/README.md.

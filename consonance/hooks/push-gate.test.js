@@ -262,3 +262,46 @@ test('RED (ruling 6): a key and a large file in one push are both named; the key
   assert.match(r.reason, /push refused \(G1, credentials before a push\)/); assert.match(r.reason, /k\.txt:1/);
   assert.match(r.reason, /big\.bin/); assert.ok(!r.reason.includes(FAKE_VCK));
 });
+
+// ── Pushes the reading did not see. The first two rows failed on the gate as installed before their fix; the third holds on both, on purpose: a push that
+// was read before is read exactly as it was, known misreads included. ──
+const shape = (c) => G.pushTargets(c, 'C:/x').map((t) => `${t.remote}/${t.src}`);
+
+test('a push is seen after what can stand before a command: a keyword, a bracket, a call operator, timeout, env, nohup', () => {
+  for (const c of ['timeout 60 git push', 'timeout -k 5 100s git push', 'env GIT_TRACE=1 git push', 'nohup git push', 'time git push', '! git push', 'for i in 1; do git push; done', 'if true; then git push; fi',
+    'if false; then :; else git push; fi', 'if git push; then echo ok; fi', 'while git push; do sleep 1; done', '& git push', '{ git push; }', '( git push )', 'if ($LASTEXITCODE -eq 0) { git push }',
+    'git status; if ($?) { git push }', 'while ($true) { git push }', 'X=1 timeout 60 env Y=2 git push']) {
+    assert.deepEqual(shape(c), ['null/null'], c);
+  }
+  assert.deepEqual(shape('for i in 1; do git push origin main --force; done'), ['origin/main']);
+  assert.deepEqual(shape('if ($?) { git push origin main }'), ['origin/main'], 'the bracket that closes the block is no ref');
+  const { work } = repo(), data = tmp('pgd-');
+  fs.writeFileSync(path.join(work, 'k.txt'), `${FAKE_VCK}\n`); git(work, 'add', 'k.txt'); git(work, 'commit', '-q', '-m', 'k');
+  for (const [c, tool] of [['timeout 60 git push'], ['for i in 1; do git push origin main; done'], ['git status; if ($?) { git push }', 'PowerShell'], ['if git push origin; then echo ok; fi']]) {
+    const r = runHook({ ...push(work, c), tool_name: tool || 'Bash' }, data);
+    assert.equal(r.deny, true, c); assert.match(r.reason, /k\.txt:1/, c); assert.ok(!r.reason.includes(FAKE_VCK));
+  }
+});
+test('an option of git that takes its value as the next word does not hide the push', () => {
+  for (const c of ['git --git-dir .git push', 'git --work-tree . --git-dir .git push', 'git --namespace ns push']) assert.deepEqual(shape(c), ['null/null'], c);
+  assert.deepEqual(shape('git --git-dir .git push origin main'), ['origin/main']);
+  const { work } = repo(), data = tmp('pgd-');
+  fs.writeFileSync(path.join(work, 'k.txt'), `${FAKE_VCK}\n`); git(work, 'add', 'k.txt'); git(work, 'commit', '-q', '-m', 'k');
+  assert.equal(runHook(push(work, 'git --git-dir .git push'), data).deny, true);
+});
+test('a push the gate read before is read exactly as it was, and words that only spell a push are still no push', () => {
+  for (const [c, want] of [['git push', 'null/null'], ['git push origin', 'origin/null'], ['git push origin wip', 'origin/wip'], ['GIT_SSH=x git push origin wip', 'origin/wip'], ['git push -u origin HEAD:refs/heads/new', 'origin/HEAD'],
+    ['git push --force-with-lease origin +topic:main', 'origin/topic'], ['git push origin main other', 'origin/main'], ['git push --all', 'null/null'], ['git push --tags --no-tags', 'null/null'], ['git push --help', 'null/null'],
+    ['git push -o "" origin leak', 'origin/leak'], ["git push origin 'solo)'", 'origin/solo)'], ["git push origin '}'", 'origin/}'], ["git push origin ')' x", 'origin/)'], ['git push origin --delete gone leak', 'origin/gone'],
+    ['git push origin wip & df -h', 'origin/wip'], ['git push origin wip -h', 'origin/wip'], ['git push origin main 2>&1 | tail -3', 'origin/main'], ['git push origin 2>&1 main wip', 'origin/2>&1'],
+    // known misreads, unchanged: what stands where the remote goes is taken for the remote, and the whole history is scanned
+    ['git push 2>&1 | tail -3', '2>&1/null'], ['git push >& log origin wip', '>&/log'], ['git push & wait', '&/wait'], ['git push # later', '#/later']]) {
+    assert.deepEqual(shape(c), [want], c);
+  }
+  assert.equal(G.pushTargets('git -C "(" push', 'C:/x')[0].dir, path.resolve('C:/x', '('), 'a folder named with a bracket is still the folder');
+  for (const c of [String.raw`git commit -m "docs: \"git push origin main\" is gated"`, String.raw`curl -s localhost -d "{\"cmd\":\"git push origin main\"}"`, String.raw`grep -n "\"git push origin" notes.md`, 'man git push', 'ssh box git push',
+    'echo next: git push origin main', 'echo then git push', 'Write-Host Done, now run git push', 'gp() { git push; }', 'function gp { git push }', 'command -v git push', 'time -p git push', 'timeout 60 echo git push', 'env | grep git push',
+    'timeout -s KILL 60 git push', "# don't push yet\ngit commit -m \"docs\n\nrun git push origin main afterwards\"", '<#\nlater we git push\n#>\nGet-Date', 'git stash push -m x', 'git log --grep push', '(git push)', 'echo "$(git push)"',
+    'bash -c "git push"', 'if grep -q "git push" n.md; then echo y; fi'])
+    assert.deepEqual(G.pushTargets(c, 'C:/x'), [], `not read as a push: ${c}`);
+});

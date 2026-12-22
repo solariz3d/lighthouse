@@ -145,6 +145,7 @@ function tree() {
   const dir = require('./scratch.js').mkdtemp('sg-mut-');
   fs.mkdirSync(path.join(dir, 'consonance', 'hooks'), { recursive: true });
   for (const f of [HOOK, SUITE, ...SIBLINGS]) fs.copyFileSync(path.join(HERE, f), path.join(dir, 'consonance', 'hooks', f));
+  fs.copyFileSync(path.join(HERE, '..', '..', 'dev', 'shell', 'lib', 'here.js'), path.join(dir, 'consonance', 'hooks', 'here.js'));   // every hook loads it
   // scratch.js: the suite makes its temp folders through it (D287 part 1); without it the control is red at load
   fs.mkdirSync(path.join(dir, 'consonance', 'tools'), { recursive: true }); fs.copyFileSync(path.join(HERE, '..', 'tools', 'scratch.js'), path.join(dir, 'consonance', 'tools', 'scratch.js'));
   fs.mkdirSync(path.join(dir, 'dev', 'shell'), { recursive: true }); fs.copyFileSync(path.join(REPO, INSTALL), path.join(dir, INSTALL));

@@ -28,7 +28,6 @@
 if (process.env.CONSONANCE_DREAM) process.exit(0);
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 
 const SHELL_TOOLS = new Set(['Bash', 'PowerShell']);
@@ -72,12 +71,7 @@ const SUMMARY = [
 // A command that names a full log under trimlog/ is the pane asking for the whole text, so it is never cut.
 const READS_LOG = new RegExp(`${LOG_DIR}[\\\\/]`, 'i');
 
-function dataDir() {
-  const env = (process.env.CONSONANCE_DATA || '').trim();
-  if (env) return env;
-  try { const d = String((JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^\uFEFF/, '')) || {}).data_dir || '').trim(); if (d) return d; } catch (_) { /* no config */ }
-  return path.join(os.homedir(), '.consonance');
-}
+const dataDir = () => require('./here.js').dataDir();
 
 /** The pane's letter, or null for any seat that is not a lettered committee pane. */
 function paneLetter(seat, dir) {

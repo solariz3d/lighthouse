@@ -176,13 +176,6 @@ test('the parsing, directly', () => {
   for (const l of [' ! abc1234..def5678  main -> main', ' = abc1234..def5678  main -> main', ' - abc1234..def5678  main -> main', '   abc1234..def5678  main -> main (fetch first)', '   abc1234..def5678  main -> main (stale info)', ' * [new tag]         main -> main', ' ! [rejected]        main -> main (non-fast-forward)', ' = [up to date]      main -> main']) assert.equal(C.refUpdates('To u\n' + l + '\n')[0].ok, false, l);
   for (const l of ['   abc1234..def5678  main -> main', ' + abc1234...def5678 main -> main (forced update)', ' * [new branch]      main -> main', ' * [new reference]   main -> main']) assert.equal(C.refUpdates('To u\n' + l + '\n')[0].ok, true, l);
   assert.equal(C.refUpdates('To u\n   abc1234..def5678  HEAD -> refs/heads/main\n')[0].dst, 'main', 'refs/heads/ is dropped from the destination');
-  // the data dir, by the app's rule: CONSONANCE_DATA, then the config's data_dir, then ~/.consonance
-  const keep = { d: process.env.CONSONANCE_DATA, u: process.env.USERPROFILE };
-  try {
-    process.env.CONSONANCE_DATA = ' C:\\envdata '; assert.equal(C.dataDir({ data_dir: 'C:\\cfg' }), 'C:\\envdata');
-    delete process.env.CONSONANCE_DATA; assert.equal(C.dataDir({ data_dir: ' C:\\cfg ' }), 'C:\\cfg');
-    process.env.USERPROFILE = 'C:\\Users\\someone'; assert.equal(C.dataDir({}).replace(/\\/g, '/'), 'C:/Users/someone/.consonance');
-  } finally { if (keep.d === undefined) delete process.env.CONSONANCE_DATA; else process.env.CONSONANCE_DATA = keep.d; process.env.USERPROFILE = keep.u; }
   assert.equal(C.failureOf({ exit_code: 0 }), null); assert.equal(C.failureOf({ code: 1 }), 'code 1'); assert.equal(C.failureOf('plain text'), null);
   for (const v of [false, 0, 'false', 'OFF', ' no ']) assert.equal(C.isOff(v), true, String(v)); for (const v of [undefined, null, true, 1, 'on', '', 'yes']) assert.equal(C.isOff(v), false, String(v));
 });
@@ -198,4 +191,21 @@ test('row 12 (D454): with no chime_repos a push chimes for the room\'s own repos
   const d = room({ room_path: '' }); run(d, call('gh release create v1', OK('', REL))); assert.equal(chimes(d).length, 1, 'a release chimes whatever the room');
   assert.deepEqual(C.defaultRepos({ room_path: path.join('x', 'Some Repo', 'exo_memory', 'BOOT.md') }), ['some repo']);
   for (const cfg of [{}, { room_path: '' }, { room_path: 7 }, null]) assert.deepEqual(C.defaultRepos(cfg), [], JSON.stringify(cfg));
+});
+
+/** What PowerShell 5.1 makes of `git push 2>&1`: the first stderr line becomes an error record that starts `git : `. */
+const PS51 = (line, rest = '') => `git : ${line}\r\nAt line:1 char:1\r\n+ git push origin main 2>&1\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (${line}:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n${rest}`;
+test('row 13: a push reported through PowerShell 5.1\'s 2>&1 chimes for the product\'s main, and for nothing else', () => {
+  const url = (repo) => `To https://github.com/acme/${repo}.git`, ref = (b) => `   a1b2c3d..e4f5a6b  ${b} -> ${b}\r\n`;
+  const go = (out) => { const e = room(); run(e, call('git push origin main 2>&1', OK('', out), 'PowerShell')); return chimes(e).length; };
+  assert.equal(go(PS51(url('lighthouse'), ref('main'))), 1);
+  assert.equal(go(PS51(url('dotfiles'), ref('main'))), 0, 'another repo');
+  assert.equal(go(PS51(url('lighthouse'), ref('feature'))), 0, 'another branch');
+  assert.equal(go(PS51(url('lighthouse'), ' ! [rejected]        main -> main (fetch first)\r\n')), 0, 'rejected');
+  assert.equal(go(PS51('Everything up-to-date')), 0, 'nothing sent');
+});
+test('row 14: a comment with an apostrophe does not hide the push under it, and a push inside a comment is not a push', () => {
+  const go = (c) => { const e = room(); run(e, call(c, OK(PUSH()))); return chimes(e).length; };
+  for (const c of ["# don't force it\ngit push origin main", "git fetch # it's quick\ngit push origin main", 'git commit -m "fix #12" && git push origin main', 'echo a#b; git push origin main']) assert.equal(go(c), 1, c);
+  for (const c of ['# git push origin main', "git status # don't; git push origin main", 'echo "# note"; echo "git push origin main"', "echo '\n# x\ngit push origin main'"]) assert.equal(go(c), 0, c);
 });

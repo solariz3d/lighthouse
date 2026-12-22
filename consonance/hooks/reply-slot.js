@@ -39,7 +39,6 @@
 if (process.env.CONSONANCE_DREAM) process.exit(0);
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 
@@ -55,16 +54,8 @@ try { G = require('./sources-gate.js'); } catch (e) { GATE_ERR = String((e && e.
 
 const clip = (s, n) => (s.length > n ? s.slice(0, n) + '…' : s);
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
-function dataDir() {
-  const env = (process.env.CONSONANCE_DATA || '').trim();
-  if (env) return env;
-  try {
-    const raw = fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '');
-    const d = String((JSON.parse(raw) || {}).data_dir || '').trim();
-    if (d) return d;
-  } catch (_) { /* no config: no data dir: nothing is logged */ }
-  return null;
-}
+// an override needs no lookup, so the row that says a file is missing beside this hook can still be written
+const dataDir = () => (process.env.CONSONANCE_DATA || '').trim() || require('./here.js').dataDir();
 // D277 part 2: { mode: 'light' } while gates_mode is light, so every row of a light room says so; EMPTY when strict, so a strict row is today's row byte for byte.
 let MODE_FIELDS = {};
 function record(dir, row) { try { fs.appendFileSync(path.join(dir, LEDGER), JSON.stringify({ ts: new Date().toISOString(), ...row, ...MODE_FIELDS }) + '\n'); return true; } catch (_) { return false; } }
@@ -113,7 +104,7 @@ function tokensIn(reply) {
 
 const WRAPPERS = [/<system-reminder>[\s\S]*?<\/system-reminder>/g, /<([a-z-]*hook[a-z-]*)>[\s\S]*?<\/\1>/gi];
 const PASTE_OPEN = /<pasted_content id="?[^">]*"?>/g;
-const RING = /^\s*\[(chair:|pane:|librarian:|keep-warm|sync|lap |orchestrator|graph:|harmonia:)/i;   // L370: `[graph:<lap> <from>→<to>]` (graph.rs, its red ring into MAIN) and `[harmonia:HAR]` (main.rs) are the system's labels, not the keeper's words
+const RING = /^\s*\[(chair:|pane:|librarian:|keep-warm|sync|lap |orchestrator|graph:|harmonia:|start,)/i;   // L370: `[graph:<lap> <from>→<to>]` (graph.rs, its red ring into MAIN) and `[harmonia:HAR]` (main.rs) are the system's labels, not the keeper's words
 const PANE_RING = /^\s*\[pane:/i;   // the ring a committee pane sends the librarian (call_librarian renders it as `[pane:<letter>] ...`)
 const KEEPWARM = /^\s*\[keep-warm|reply with exactly: ok\s*$/i;
 // D199's keeper.js MACHINE forms (the prompts that are NOT a keeper's turn): task notification, local-command echo, interrupt, compaction preamble, overseer, system banner, a bare slash command, the gap-dream preamble.

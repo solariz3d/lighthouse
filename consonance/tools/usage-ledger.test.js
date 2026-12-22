@@ -266,7 +266,7 @@ test('installed away from the repo, with only the files install.ps1 lists for it
 
 test('a hook with no pace tool beside it still writes its row and prints the rest of the line', () => {
   const home = creditHome({ api_credit_helpers: true }, [0.0035]), alone = path.join(home, 'alone', 'usage-ledger.js');
-  fs.mkdirSync(path.dirname(alone)); fs.copyFileSync(HOOK, alone);
+  fs.mkdirSync(path.dirname(alone)); fs.copyFileSync(HOOK, alone); fs.copyFileSync(path.join(__dirname, '..', '..', 'dev', 'shell', 'lib', 'here.js'), path.join(path.dirname(alone), 'here.js'));
   assert.strictEqual(statusLine(home, alone), '7d 2% · cache warm');
   assert.ok(fs.existsSync(path.join(home, 'data', 'usage-ledger.jsonl')));
 });

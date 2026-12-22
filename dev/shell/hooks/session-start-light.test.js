@@ -34,7 +34,7 @@ const LIB = CWDS[1], TP = CWDS[0];
 function install({ config = {}, digests = true, l3 = false, knock = false, extra = {} } = {}) {
   const root = require('../../../consonance/tools/scratch.js').mkdtemp('ss-light-'), shell = path.join(root, 'shell'), home = path.join(root, 'home'), inst = path.join(root, 'instances');
   cp(HOOK, path.join(shell, 'hooks', 'session-start.js'));
-  for (const f of ['ambient.js', 'fresh-guard.js']) cp(path.join(SHELLSRC, 'lib', f), path.join(shell, 'lib', f));
+  for (const f of ['ambient.js', 'fresh-guard.js', 'here.js']) cp(path.join(SHELLSRC, 'lib', f), path.join(shell, 'lib', f));
   if (digests) for (const d of Object.keys(COUNTS)) mk(path.join(shell, 'digests', d + '.md'), digest(d));
   // the seat's own recent sessions (and, for the night table, a stop by someone else before the dark)
   mk(path.join(shell, 'event_log.jsonl'), [LIB, TP].flatMap((cwd) => ['2026-10-09T10:00:00.000Z', '2026-10-09T11:00:00.000Z', '2026-10-09T12:00:00.000Z', '2026-10-09T13:00:00.000Z'].map((t, i) => JSON.stringify({ type: 'session_stop', timestamp: t, cwd, session_id: 'earlier' + i }))).join('\n') + '\n');

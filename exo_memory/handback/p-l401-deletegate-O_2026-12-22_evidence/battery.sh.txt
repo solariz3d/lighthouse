@@ -1,0 +1,11 @@
+#!/bin/bash
+# E's three attack sets, last lap's 90 critic rows and the real-lines count, installed gate against trees/new. usage: bash battery.sh
+EV=C:/consonance-scratch/o-l401-deletegate-ev; OLD=C:/consonance-scratch/o-l398-deletegate-ev; H=$OLD/harness; T=$EV/trees
+export TEMP='C:\consonance-scratch\o-l401-deletegate-ev\tmp' TMP='C:\consonance-scratch\o-l401-deletegate-ev\tmp'
+cd $EV
+echo "== real lines"; node real.cjs
+echo "== E set 1 (attack)"; node $H/attack.cjs $T/base/hooks $T/new/hooks > out/attack1.out 2>&1; awk '{print $1,$2,$3,$4}' out/attack1.out | sort | uniq -c
+echo "== e-vary"; node $H/e-vary.cjs $T/base/hooks $T/new/hooks > out/e-vary.out 2>&1; grep -c "base=DENY  installed=DENY" out/e-vary.out; grep -c LOOSENED out/e-vary.out
+echo "== E set 2 (attack2)"; node $H/attack2.cjs $T/base $T/new > out/attack2.out 2>&1; cut -c1-10 out/attack2.out | sort | uniq -c
+echo "== E set 3 (attack3)"; node $H/attack3.cjs $T/base $OLD/trees/mid $T/new > out/attack3.out 2>&1; cut -c1-14 out/attack3.out | sort | uniq -c; grep -c "fix=DENY" out/attack3.out
+echo "== the 90 rows"; node p90.cjs > out/p90.out 2>&1; grep -E "^[aD?]{2}  " out/p90.out | cut -c1-2 | sort | uniq -c

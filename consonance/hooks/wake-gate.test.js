@@ -301,12 +301,6 @@ test('W3 and W4 hold the seat to ONE list: required() is the same text in both h
   assert.deepStrictEqual(require('./wake-gate.js').required(repo, 'D', today), require('./sessionstart-body.js').required(repo, 'D', today));
 });
 
-test('W4 machineTag is state-sync.js\'s, text for text', () => {
-  const text = (f) => fs.readFileSync(path.join(REPO, f), 'utf8').replace(/\r\n/g, '\n');
-  const fn = (t) => { const a = t.indexOf('function machineTag() {'); return a < 0 ? null : t.slice(a, t.indexOf('\n}\n', a) + 2); };
-  assert.strictEqual(fn(text('consonance/hooks/wake-gate.js')), fn(text('consonance/tools/state-sync.js')));
-});
-
 // ── The wake gate's ruled bar (exo_memory/loop/plan_room_stretch_2026-11-13.md:215, 441bcc67; registered in
 // handback/p-wakegate-S-register-P_2026-11-13.md; pane P, 2026-11-13) ──
 // Before the first ring after a wake the seat has had RETURNED to it every line the dated note gained since its previous wake, through to the
@@ -473,4 +467,50 @@ test('D-ONLY --replay on D judges by D\'s list: the note returned whole is an al
     [{ type: 'assistant', timestamp: '2026-12-20T10:39:00Z', message: { role: 'assistant', content: [{ type: 'tool_use', id: 'toolu_ring', name: 'mcp__consonance__call_chair', input: { text: 'x' } }] } }]];
   const out = await require('./wake-gate.js').replay(transcriptFile(rows), repo, 'D');
   assert.deepStrictEqual(out.tally, { 'allow opened': 1 });
+});
+
+// ---- a whole read after a cd into the note's folder ----
+/** A ring after one shell read: `make(room folder)` is the command, `result` what it printed. */
+function afterRead(make, { tool = 'Bash', result = textOf(4) } = {}) {
+  n = 0;
+  const repo = roomD();
+  const g = gate([wakeRow('2026-12-20T10:30:00Z', 'resume'), call('2026-12-20T10:31:00Z', tool, { command: make(repo.replace(/\\/g, '/')) }, { text: result })], { repo, now: DAWN });
+  return g.deny ? 'deny' : g.row.decision;
+}
+const NOTES = 'exo_memory/librarian', LEAF = path.basename(NOTE20);
+
+test('CD a note printed whole after a cd into its folder counts, in both shells', () => {
+  for (const [make, tool] of [
+    [(r) => `cd "${r}/${NOTES}" && cat ${LEAF}`],
+    [(r) => `cd ${r} && cd ${NOTES}; cat ./${LEAF}`],
+    [(r) => `cd ${r}/exo_memory/loop; cat ../librarian/${LEAF}`],
+    [(r) => `Set-Location "${r}/${NOTES}"; Get-Content ${LEAF}`, 'PowerShell'],
+    [(r) => `Set-Location -LiteralPath '${r.replace(/\//g, '\\')}\\exo_memory\\librarian'\ngc .\\${LEAF}`, 'PowerShell'],
+  ]) assert.strictEqual(afterRead(make, { tool }), 'allow', make('R'));
+});
+
+test('CD the same leaf name in another folder is still refused, whatever it printed', () => {
+  for (const [make, tool] of [
+    [(r) => `cat ${LEAF}`],
+    [(r) => `cd ${r}/exo_memory/loop && cat ${LEAF}`],
+    [(r) => `cd ${r}/${NOTES} && cd /tmp && cat ${LEAF}`],
+    [(r) => `cd ${r}/${NOTES}; cd ..; cat ${LEAF}`],
+    [(r) => `cd ${r}/${NOTES}; cd -; cat ${LEAF}`],
+    [(r) => `cd ${r}/${NOTES}; cd; cat ${LEAF}`],
+    [(r) => `cd ${r}/${NOTES}; cd "$(mktemp -d)"; cat ${LEAF}`],
+    [(r) => `cd ${r}/${NOTES}; pushd /tmp; cat ${LEAF}`],
+    [(r) => `cd ${r}/${NOTES}; (cd /tmp; cat ${LEAF}; ls)`],
+    [(r) => `cd /tmp || cd ${r}/${NOTES}; cat ${LEAF}`],
+    [(r) => `cd ${r}/${NOTES} | cat; cat ${LEAF}`],
+    [(r) => `cd ${r}/${NOTES}; cat /tmp/${LEAF}`],
+    [(r) => `Set-Location ${r}/${NOTES}; Set-Location ..\\other; Get-Content ${LEAF}`, 'PowerShell'],
+    [(r) => `Set-Location ${r}/${NOTES}; Pop-Location; Get-Content ${LEAF}`, 'PowerShell'],
+  ]) assert.strictEqual(afterRead(make, { tool }), 'deny', make('R'));
+});
+
+test('CD after a cd into the folder a part of the note is still a part, and other text is nothing', () => {
+  const at = (cmd) => (r) => `cd ${r}/${NOTES} && ${cmd}`;
+  assert.strictEqual(afterRead(at(`cat ${LEAF}`), { result: textOf(3) }), 'deny', 'three lines of four');
+  assert.strictEqual(afterRead(at(`cat ${LEAF}`), { result: 'another file\n' }), 'deny', 'not the note\'s text');
+  for (const cmd of [`head -4 ${LEAF}`, `cat ${LEAF} | cut -c1-200`, `cat ${LEAF} > /tmp/x`]) assert.strictEqual(afterRead(at(cmd)), 'deny', cmd);
 });

@@ -231,6 +231,8 @@ const SIB_TEXT = /from a pane that is not the reader/;
 const ring = (b, letter, { ts = Date.now() + 1000, text } = {}) => fs.appendFileSync(path.join(b.data, 'board.jsonl'),
   JSON.stringify({ pane: LIB, role: 'user', text: text || `<pasted_content id="d7d4">\n[pane:${letter}] hand-back: exo_memory/handback/x.md`, ts }) + '\n');
 const sealedFile = (b) => path.join(b.data, 'sealed.json');
+const ownFile = (b, sid = READER) => path.join(b.data, `sealed-${sid}.json`); // what a seat writes; sealed.json is only read
+const noSealed = (b) => !fs.readdirSync(b.data).some((f) => f.startsWith('sealed'));
 const boardRows = (b) => fs.readFileSync(path.join(b.data, 'board.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 
 test('SEALED: the dispatching prompt itself is muted, declared, and carries no sibling text', () => {
@@ -244,7 +246,7 @@ test('SEALED: the dispatching prompt itself is muted, declared, and carries no s
 test('SEALED: the window is recorded on disk and on the board', () => {
   const b = sealedBed();
   runAs(b, READER, SEALED_PACKET);
-  const w = JSON.parse(fs.readFileSync(sealedFile(b), 'utf8')).windows[READER];
+  const w = JSON.parse(fs.readFileSync(ownFile(b), 'utf8')).windows[READER];
   assert.strictEqual(w.letter, 'R');
   assert.ok(boardRows(b).some((r) => /^sealed window OPEN — for R/.test(r.text)), 'the OPEN must reach the board');
 });
@@ -280,7 +282,7 @@ test('SEALED END: the ended window is removed and CLOSED on the board', () => {
   runAs(b, READER, SEALED_PACKET);
   ring(b, 'R');
   runAs(b, READER, KEEPWARM);
-  assert.deepStrictEqual(JSON.parse(fs.readFileSync(sealedFile(b), 'utf8')).windows, {});
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(ownFile(b), 'utf8')).windows, {});
   assert.ok(boardRows(b).some((r) => /^sealed window CLOSED — for R — its hand-back rang/.test(r.text)));
 });
 
@@ -326,7 +328,7 @@ for (const [who, sid] of [['the chair', MAIN], ['the librarian', LIB]]) {
     const b = sealedBed();
     const out = runAs(b, sid, SEALED_PACKET);
     assert.match(out, /\[panes\]/);
-    assert.ok(!fs.existsSync(sealedFile(b)), `${who} must never get a window`);
+    assert.ok(noSealed(b), `${who} must never get a window`);
   });
 }
 
@@ -337,6 +339,16 @@ test('SEALED DAMAGE: an unreadable sealed file mutes a pane, fails CLOSED, and s
   assert.match(out, /sealed-read file is present but unreadable, so this failed CLOSED/);
   assert.match(out, /Fix or remove/);
   assert.doesNotMatch(out, SIB_TEXT);
+});
+
+test('SEALED DAMAGE: a seat\'s own unreadable file mutes that seat, names the file, and leaves the others alone', () => {
+  const b = sealedBed();
+  fs.writeFileSync(ownFile(b), '{"windows": {"torn');
+  const out = runAs(b, READER, KEEPWARM);
+  assert.match(out, /sealed-read file is present but unreadable, so this failed CLOSED for this seat/);
+  assert.ok(out.includes(ownFile(b)));
+  assert.doesNotMatch(out, SIB_TEXT);
+  assert.match(runAs(b, 'eeeeeeee-3333-4000-8000-00000000000e', KEEPWARM), /\[panes\]/);
 });
 
 test('SEALED DAMAGE: the chair keeps its view even when the sealed file is unreadable', () => {
@@ -358,7 +370,7 @@ test('SEALED: a prompt that only QUOTES a sealed read but is not a chair dispatc
   const b = sealedBed();
   const out = runAs(b, READER, 'This session is being continued from a previous conversation. [chair:MAIN] B — L113: you are one of TWO SEALED READERS');
   assert.match(out, /\[panes\]/);
-  assert.ok(!fs.existsSync(sealedFile(b)));
+  assert.ok(noSealed(b));
 });
 
 // D309 (seat A): a hand-back ring that ends on the app's send line still ends the reader's own sealed window.
@@ -516,4 +528,65 @@ test('ready stamp: a recent pane keeps "last", whatever its stamp says', () => {
   const out = runAt(b, at);
   assert.match(out, /exch today · last 1m/, out);
   assert.doesNotMatch(out, /working, no text/, out);
+});
+
+// ── A SEALED READ SENT THROUGH A LAP GRAPH, end to end: the order names the packet file, and the hand-back is the app's hand_on row.
+test('SEALED, by a graph order: the packet file opens the window, a refused hand_on keeps it, an accepted one ends it', () => {
+  const b = sealedBed();
+  const packet = path.join(b.data, 'packet.md');
+  fs.writeFileSync(packet, 'Pane R: you are the sealed reader.\n');
+  const first = runAs(b, READER, `[graph:T9 →n1] Your packet: ${packet}. Yours is a first step of this lap's graph. When you finish, write your hand-back to h.md and call hand_on.`);
+  assert.match(first, /\[blind\] pane activity withheld — this prompt is a sealed read/);
+  assert.doesNotMatch(first, SIB_TEXT);
+  const chair = (text) => fs.appendFileSync(path.join(b.data, 'board.jsonl'), JSON.stringify({ pane: 'chair', role: 'committee', text, ts: Date.now() + 1000 }) + '\n');
+  chair('hand_on R REFUSED — refused: h.md is not a file');
+  assert.match(runAs(b, READER, KEEPWARM), /a sealed window is open for R/);
+  chair('hand_on R: lap T9 n1→n2 accepted; gates running');
+  const out = runAs(b, READER, KEEPWARM);
+  assert.match(out, /sealed window for R ended/);
+  assert.match(out, /\[panes\]/);
+});
+
+// ── A PANE WITH NO ROW SINCE LOCAL MIDNIGHT. The digest counts today's rows only, so just after midnight a pane that spoke at 23:50
+// was listed as "idle since launch", and a reader took a seat inside a long tool call as free. The clock is 30 s after midnight.
+const MIN = 60_000;
+/** One roster pane, S. `rows` and `stamp.at` and `launch` are minutes before the digest's clock. */
+function silentRow({ rows = [], stamp, launch } = {}) {
+  const at = justAfterMidnight(), b = bed();
+  const iso = (m) => new Date(at - m * MIN).toISOString();
+  fs.writeFileSync(path.join(b.data, 'board.jsonl'), rows.map(([m, role]) => JSON.stringify({ pane: SIBLING, role, text: 'a line on the board', ts: at - m * MIN })).join('\n') + '\n');
+  fs.writeFileSync(path.join(b.data, 'letters.json'), JSON.stringify({ [SIBLING]: 'S' }));
+  fs.writeFileSync(path.join(b.data, 'panes.json'), JSON.stringify([{ pane: SIBLING }]));
+  if (stamp) {
+    fs.mkdirSync(path.join(b.data, 'ready'));
+    fs.writeFileSync(path.join(b.data, 'ready', `${SIBLING}.json`), JSON.stringify({ ready: stamp.ready, at: iso(stamp.at) }));
+  }
+  if (launch !== undefined) fs.writeFileSync(path.join(b.data, 'app-started.json'), JSON.stringify({ at: iso(launch), pid: 1 }));
+  return runAt(b, at);
+}
+const SPOKE = [[12, 'user'], [11, 'assistant']];
+
+test('just after midnight: a pane inside a turn that began before it reads "working", not "idle since launch"', () => {
+  assert.match(silentRow({ rows: SPOKE, stamp: { ready: false, at: 12 }, launch: 600 }), /SIERRA\s+0 exch today · working, no text 11m$/);
+});
+
+test('just after midnight: a pane whose turn ended before it reads when it last spoke', () => {
+  assert.match(silentRow({ rows: SPOKE, stamp: { ready: true, at: 11 }, launch: 600 }), /SIERRA\s+0 exch today · idle 11m$/);
+  assert.match(silentRow({ rows: SPOKE }), /SIERRA\s+0 exch today · idle 11m$/, 'with no stamp too');
+  assert.match(silentRow({ rows: [[2, 'assistant']] }), /SIERRA\s+0 exch today · last 2m$/, 'a recent one reads "last", as the other rows do');
+});
+
+test('a silent pane with no row in reach is described by its stamp', () => {
+  assert.match(silentRow({ stamp: { ready: false, at: 12 }, launch: 600 }), /SIERRA\s+0 exch today · working 12m$/);
+  assert.match(silentRow({ stamp: { ready: true, at: 200 }, launch: 600 }), /SIERRA\s+0 exch today · idle 3h 20m$/);
+});
+
+test('a pane that has not spoken since launch still says so, and a stamp from before the launch does not make it "working"', () => {
+  assert.match(silentRow({ launch: 60 }), /SIERRA\s+0 exch · idle since launch$/);
+  assert.match(silentRow({ stamp: { ready: false, at: 300 }, launch: 60 }), /SIERRA\s+0 exch · idle since launch$/);
+  assert.match(silentRow({ rows: [[300, 'assistant']], stamp: { ready: false, at: 301 }, launch: 60 }), /SIERRA\s+0 exch · idle since launch, last spoke 5h 0m ago$/);
+});
+
+test('a silent pane\'s replayed history is not read as when it last spoke', () => {
+  assert.match(silentRow({ rows: Array.from({ length: 30 }, () => [11, 'assistant']) }), /SIERRA\s+0 exch · idle since launch$/);
 });

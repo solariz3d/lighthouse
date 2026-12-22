@@ -177,3 +177,57 @@ test('another tool, another event, bad JSON and the dream all pass with no outpu
     assert.strictEqual(r.out, '', label);
   }
 }));
+
+/** One read of w.file as the transcript records it: the call, then its result with `file` as toolUseResult.file (none when it says nothing). */
+function readLines(w, id, input, file, at = new Date(Date.now() + 1000)) {
+  const base = { isSidechain: false, timestamp: at.toISOString(), sessionId: PANE_ID };
+  return [
+    { ...base, type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', id, name: 'Read', input: { file_path: w.file, ...input } }] } },
+    { ...base, type: 'user', message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: id, content: 'text' }] }, ...(file ? { toolUseResult: { type: 'text', file: { filePath: w.file, content: 'text', ...file } } } : {}) },
+  ].map((e) => JSON.stringify(e) + '\n').join('');
+}
+const PAGE = { numLines: 330, startLine: 1, totalLines: 1469 }, ALL = { numLines: 1469, startLine: 1, totalLines: 1469 };
+
+test('a read that returned only the first page is not a whole read: the next read passes, with allow_large or without', () => withWorld((w) => {
+  for (const input of [{}, { allow_large: true }]) {
+    run(w, payload(w));
+    fs.writeFileSync(w.transcript, readLines(w, 'toolu_page', {}, PAGE));
+    assert.strictEqual(run(w, payload(w, { input })).out, '', `passes: ${JSON.stringify(input)}`);
+  }
+}));
+
+test('a read whose record does not say how much came back is not taken as whole', () => withWorld((w) => {
+  for (const file of [null, {}, { numLines: 3 }, { totalLines: 3 }]) {
+    run(w, payload(w));
+    fs.writeFileSync(w.transcript, readLines(w, 'toolu_unsaid', {}, file));
+    assert.strictEqual(run(w, payload(w)).out, '', `passes: ${JSON.stringify(file)}`);
+  }
+}));
+
+test('a read that reached the end is whole, asked with allow_large or not, and a later first page does not undo it', () => withWorld((w) => {
+  run(w, payload(w));
+  for (const input of [{}, { allow_large: true }]) {
+    fs.writeFileSync(w.transcript, readLines(w, 'toolu_all', input, ALL) + readLines(w, 'toolu_page', {}, PAGE));
+    for (const again of [{}, { allow_large: true }]) assert.ok(run(w, payload(w, { input: again })).denied, `refused: ${JSON.stringify([input, again])}`);
+  }
+}));
+
+const pad = (bytes) => JSON.stringify({ type: 'user', message: { role: 'user', content: 'x'.repeat(bytes) } }) + '\n';
+test('only the end of a long transcript is read: a whole read further back than the bound passes, one inside it is refused', () => withWorld((w) => {
+  const far = pad(9 * 1024 * 1024);
+  run(w, payload(w));
+  fs.writeFileSync(w.transcript, far + readLines(w, 'toolu_all', {}, ALL));
+  assert.ok(run(w, payload(w)).denied, 'a read inside the bound is seen in a long transcript');
+  fs.writeFileSync(w.transcript, readLines(w, 'toolu_all', {}, ALL) + far);
+  assert.strictEqual(run(w, payload(w)).out, '', 'a read before the bound cannot be seen, so the next one passes');
+}));
+
+test('the bound cuts at any byte: a read counts only when its call and its result are both inside, and a compaction after it still undoes it', () => withWorld((w) => {
+  const { lastWholeRead, keyOf } = require('./reread-guard.js');
+  const read = readLines(w, 'toolu_all', {}, ALL), tail = pad(10), key = keyOf(w.file);
+  const seen = (text, bound) => { fs.writeFileSync(w.transcript, text); return !!lastWholeRead(w.transcript, key, bound); };
+  const inside = Buffer.byteLength(read + tail);
+  assert.strictEqual(seen(pad(500) + read + tail, inside + 1), true, 'both lines inside');
+  for (const cut of [1, 40, read.indexOf('\n') + 10, inside - 5]) assert.strictEqual(seen(pad(500) + read + tail, inside - cut), false, `cut ${cut} bytes into the read`);
+  assert.strictEqual(seen(pad(500) + read + JSON.stringify({ type: 'system', subtype: 'compact_boundary' }) + '\n', 1e6), false, 'a compaction after it');
+}));

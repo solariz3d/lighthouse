@@ -25,6 +25,11 @@
 // NOT CAUGHT, and said so: a delete inside a script or a `node -e` string; a variable the command itself sets (`d=x; rm -rf $d`: environment variables ARE
 // expanded, $env:NAME, ${NAME}, $NAME); cmd's `rmdir /s`; other deleting tools (robocopy /MIR, rimraf, fs.rmSync in code). A wildcard in an EARLIER part of a
 // target checks the deepest folder above it. A chain that removes a link and then the tree in ONE command is refused (it is checked before any part runs).
+//
+// NOT CAUGHT, A NAMED GAP: a delete NESTED in the command. The reading is flat: a segment counts only when its FIRST word is the delete. So `(rm -rf x)`,
+// `{ rm -rf x; }`, `$(rm -rf x)`, a Bash backtick, `bash -c "rm -rf x"`, `pwsh -Command "..."`, PowerShell's `if (Test-Path x) { Remove-Item -Recurse x }`,
+// and a delete after `then`, `do`, `env`, `time`, `xargs` or a lone `&` are not seen. Two attempts to read them were dropped: each needed its own reading of
+// quotes, escapes, comments and cd for two shells, and each refused harmless commands this reading allows. Write a delete as its own command.
 'use strict';
 
 if (process.env.CONSONANCE_DREAM) process.exit(0);   // THE DREAM GATE (dream-gate.test.js): the gap-dream gets no hooks
@@ -107,13 +112,15 @@ function deleteTargets(command, cwd) {
       if (posixRecursive || psRecursive) for (const a of w.slice(1)) if (!a.startsWith('-')) out.push({ how: psRecursive ? 'Remove-Item -Recurse' : 'rm -r', target: a, base: s.dir });
       continue;
     }
-    // PowerShell Remove-Item and its aliases, with -Recurse (any unique prefix: -r is ambiguous in PowerShell, so it is not counted; -rec and longer are)
+    // PowerShell Remove-Item and its aliases, with -Recurse or any prefix of it: PowerShell resolves -r and -re to -Recurse too (no other parameter of
+    // Remove-Item starts with r), so `Remove-Item -r x` is a recursive delete.
     if (['remove-item', 'ri', 'del', 'erase', 'rd', 'rmdir'].includes(lead)) {
-      const recursive = w.slice(1).some((a) => /^-rec(?:u(?:r(?:s(?:e)?)?)?)?$/i.test(a));
+      const recursive = w.slice(1).some((a) => /^-r(?:e(?:c(?:u(?:r(?:s(?:e)?)?)?)?)?)?$/i.test(a));
       if (!recursive) continue;
       for (let i = 1; i < w.length; i++) {
         const a = w[i];
-        if (/^-(?:path|literalpath|lp)$/i.test(a) && w[i + 1]) { for (const p of w[i + 1].split(',')) out.push({ how: 'Remove-Item -Recurse', target: p.trim(), base: s.dir }); i++; continue; }
+        // `-Path a, b` reaches here as the word `a,`: its empty last part is no target (it used to be read as the folder the command runs in)
+        if (/^-(?:path|literalpath|lp)$/i.test(a) && w[i + 1]) { for (const p of w[i + 1].split(',')) if (p.trim()) out.push({ how: 'Remove-Item -Recurse', target: p.trim(), base: s.dir }); i++; continue; }
         if (a.startsWith('-')) { if (/^-(?:filter|include|exclude)$/i.test(a)) i++; continue; }
         for (const p of a.split(',')) if (p.trim()) out.push({ how: 'Remove-Item -Recurse', target: p.trim(), base: s.dir });
       }
@@ -131,7 +138,11 @@ function expandTarget(t, base) {
   if (!/[*?]/.test(p)) return [p];
   const dir = path.dirname(p), leaf = path.basename(p);
   if (/[*?]/.test(dir)) { let d = dir; while (/[*?]/.test(d)) d = path.dirname(d); return [d]; }
-  const re = new RegExp('^' + leaf.replace(/[.+^${}()|\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$', 'i');
+  // A pattern that is no valid class used to throw, and the throw let the WHOLE command through: every other target went unchecked. Now a bracket
+  // that is never closed is read as itself (Bash matches `x[1` with `x[*`), and any other pattern that cannot be built (`[z-a]*`) matches nothing.
+  // This is not Bash's reading of every bad class (`[[z-a]*`, `x[]*`, `[z-a]x[*` differ); it is enough to keep the other targets checked.
+  const pattern = (esc) => new RegExp('^' + leaf.replace(esc, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$', 'i');
+  let re; try { re = pattern(/[.+^${}()|\\]/g); } catch (_) { if (/\[[^\]]*$/.test(leaf)) re = pattern(/[.+^${}()|\\[\]]/g); else return []; }
   let names; try { names = fs.readdirSync(dir); } catch (_) { return []; }
   return names.filter((n) => re.test(n)).map((n) => path.join(dir, n));
 }

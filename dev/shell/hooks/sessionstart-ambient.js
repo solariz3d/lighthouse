@@ -10,37 +10,25 @@
 // wake sky at all — the exact repo/disk drift the install script now exists to
 // prevent. Resolution order below is first-hit-wins and needs no editing:
 //
-//   1. ./ambient.js            — next to this hook (what install.ps1 sets up)
-//   2. ../lib/ambient.js       — running straight from a repo checkout
-//   3. AMBIENT_LIB env var     — an explicit override
-//   4. ~/.consonance.json      → shell_lib
+//   1. ./ambient.js            — next to this hook
+//   2. ./lib/ambient.js        — in lib/ beside this hook (what install.ps1 sets up)
+//   3. ../lib/ambient.js       — running straight from a repo checkout
+//   4. AMBIENT_LIB env var     — an explicit override
+//   5. ~/.consonance.json      → shell_lib, read through here.js, found in the same three places
 //
 // If none resolve, the hook emits {} and the session wakes without a sky.
 'use strict';
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 
-function resolveAmbient() {
-  const home = process.env.USERPROFILE || os.homedir();
-  const candidates = [
-    path.join(__dirname, 'ambient.js'),
-    path.join(__dirname, '..', 'lib', 'ambient.js'),
-    process.env.AMBIENT_LIB,
-  ];
-  try {
-    const cfg = JSON.parse(
-      fs.readFileSync(path.join(home, '.consonance.json'), 'utf8').replace(/^﻿/, '')
-    );
-    if (cfg.shell_lib) candidates.push(cfg.shell_lib);
-  } catch (_) { /* no config, no override */ }
+const places = (name) => [[], ['lib'], ['..', 'lib']].map((at) => path.join(__dirname, ...at, name));
+const firstThere = (files) => files.find((f) => f && fs.existsSync(f)) || null;
 
-  for (const c of candidates) {
-    if (!c) continue;
-    try { if (fs.existsSync(c)) return c; } catch (_) {}
-  }
-  return null;
+function resolveAmbient() {
+  let named = null;
+  try { named = require(firstThere(places('here.js'))).text('shell_lib'); } catch (_) { /* no shared file, no override */ }
+  return firstThere([...places('ambient.js'), process.env.AMBIENT_LIB, named]);
 }
 
 // THE DREAM GATE. dev/dream/dream_cycle.ps1 sets CONSONANCE_DREAM=1 in the `claude -p`

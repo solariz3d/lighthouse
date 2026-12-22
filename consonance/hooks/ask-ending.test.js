@@ -42,6 +42,7 @@ test('pass: an ending that states the judgment is logged as not matched, without
 });
 test('the row says whether the turn was the user\'s (M1 counts only those) and whether it asked with AskUserQuestion', () => {
   assert.equal(run([user('[keep-warm, from the chair] Reply with exactly: ok'), assistant(T('ok'))]).rows[0].promptKind, 'relay');
+  assert.equal(run([user('[start, from the app — not the keeper] look into the room'), assistant(T('I looked.'))]).rows[0].promptKind, 'relay');
   const q = run([user('which db?'), assistant({ type: 'tool_use', id: 'u1', name: 'AskUserQuestion', input: {} }, T('Should I use Postgres?'))]);
   assert.equal(q.rows[0].auq, true); assert.equal(q.rows[0].matched, true);
 });
@@ -66,4 +67,11 @@ test('APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, an ending 
   assert.equal(r.status, 0); assert.equal(r.stdout, '', 'shadow: nothing printed');
   const lp = path.join(def, G.LEDGER), rows = fs.existsSync(lp) ? fs.readFileSync(lp, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [];
   assert.equal(rows.length, 1, 'one row under the default data dir'); assert.equal(rows[0].matched, true);
+});
+
+test('a packet the app delivers along a graph edge is a relay; a prompt that only mentions the label is the user\'s', () => {
+  const kind = (t) => run([user(t), assistant(T('Done. Want me to push it?'))]).rows[0].promptKind;
+  assert.equal(kind('[graph:L9 n1→n2] the packet'), 'relay');
+  assert.equal(kind('what does [graph:L9 n1→n2] mean?'), 'user');
+  assert.equal(kind('[graphs] draw two'), 'user');
 });

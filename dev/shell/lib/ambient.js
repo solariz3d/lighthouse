@@ -58,13 +58,14 @@ function getLocation() {
   const cfg = consonanceCfg() || {};
   const lat = num(process.env.AMBIENT_LAT) ?? num(cfg.ambient_lat) ?? DEFAULT_LAT;
   const lon = num(process.env.AMBIENT_LON) ?? num(cfg.ambient_lon) ?? DEFAULT_LON;
-  const customCoords = (num(process.env.AMBIENT_LAT) ?? num(cfg.ambient_lat)) !== null;
+  // both, or neither counts: half a location is no place
+  const customCoords = (num(process.env.AMBIENT_LAT) ?? num(cfg.ambient_lat)) !== null && (num(process.env.AMBIENT_LON) ?? num(cfg.ambient_lon)) !== null;
   const label = (process.env.AMBIENT_LABEL || cfg.ambient_label || '').trim()
     || (customCoords ? `${lat}, ${lon}` : DEFAULT_LABEL);
   const tz = validTz((process.env.AMBIENT_TZ || cfg.ambient_tz || '').trim())
     || validTz(Intl.DateTimeFormat().resolvedOptions().timeZone)
     || 'UTC'; // last resort only — the machine's own clock is the real answer
-  return { lat, lon, label, tz };
+  return { lat, lon, label, tz, set: customCoords };
 }
 
 // ---------- Astronomical helpers ----------
@@ -205,7 +206,7 @@ function sunPhase(altitude) {
 // ---------- Main exported function ----------
 
 function snapshot(date = new Date()) {
-  const { lat, lon, label, tz } = getLocation();
+  const { lat, lon, label, tz, set } = getLocation();
   const sun = sunAltAz(date, lat, lon);
   const phase = moonPhase(date);
   const sunrise = timeAtAltitude(date, lat, lon, -0.833, true);
@@ -215,7 +216,7 @@ function snapshot(date = new Date()) {
 
   return {
     iso_utc: date.toISOString(),
-    location: { lat, lon, label, tz },
+    location: { lat, lon, label, tz, set },
     sun: {
       altitude_deg: Number(sun.altitude.toFixed(2)),
       azimuth_deg: Number(sun.azimuth.toFixed(2)),
@@ -238,10 +239,13 @@ function snapshot(date = new Date()) {
 // Render a compact text block suitable for SessionStart context injection
 function renderTextBlock(snap) {
   const lines = [];
-  lines.push(`## Ambient context (${snap.location.label})`);
+  // With no location set the sun above is Greenwich's and the clock is this machine's: together they are false for everyone. So no sun, and no
+  // place in the heading; the time and the moon hold anywhere.
+  const { set, label } = snap.location;
+  lines.push(`## Ambient context (${set || label !== DEFAULT_LABEL ? label : label.replace(/^Greenwich \((.*)\)$/, '$1')})`);
   lines.push(`- Now: ${snap.local_time} (${snap.day_of_week})`);
-  lines.push(`- Sun: ${snap.sun.phase}; altitude ${snap.sun.altitude_deg}°, azimuth ${snap.sun.azimuth_deg}°`);
-  if (snap.sun.sunrise_iso) {
+  if (set) lines.push(`- Sun: ${snap.sun.phase}; altitude ${snap.sun.altitude_deg}°, azimuth ${snap.sun.azimuth_deg}°`);
+  if (set && snap.sun.sunrise_iso) {
     const sr = new Date(snap.sun.sunrise_iso).toLocaleTimeString('en-US', { timeZone: snap.location.tz, hour: '2-digit', minute: '2-digit' });
     const ss = new Date(snap.sun.sunset_iso).toLocaleTimeString('en-US', { timeZone: snap.location.tz, hour: '2-digit', minute: '2-digit' });
     lines.push(`- Sunrise ${sr}, sunset ${ss} (local)`);

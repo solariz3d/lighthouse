@@ -48,7 +48,6 @@
 if (process.env.CONSONANCE_DREAM) process.exit(0);
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 
@@ -67,30 +66,19 @@ function envOverride(name) {
   return v && String(v).trim() ? String(v).trim() : null;
 }
 
-let CFG = {};
-try {
-  CFG = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^\uFEFF/, ''));
-} catch (_) { /* no local config: env or nothing */ }
+const here = require('./here.js');
 
 // room_path names the wake document INSIDE the repo (<repo>/exo_memory/BOOT.md), so the repo is
 // two levels up from it. Deriving beats a second config key nobody would remember to set.
 function repoRoot() {
   const env = envOverride('CARRIER_DRIFT_REPO');
   if (env) return env;
-  const room = CFG && CFG.room_path != null ? String(CFG.room_path).trim() : '';
+  const room = here.text('room_path');
   if (room) return path.resolve(path.dirname(room), '..');
   return null;
 }
 
-function dataDir() {
-  const env = envOverride('CONSONANCE_DATA');
-  if (env) return env;
-  const d = CFG && CFG.data_dir != null ? String(CFG.data_dir).trim() : '';
-  if (d) return d;
-  return path.join(os.homedir(), '.consonance');
-}
-
-const DATA = dataDir();
+const DATA = here.dataDir();
 const STATE = path.join(DATA, 'carrier-drift.state.json');
 const LEDGER = path.join(DATA, 'carrier-drift.jsonl');
 const COOLDOWN_H = 6;
@@ -156,5 +144,6 @@ function main() {
   });
 }
 
-try { main(); } catch (_) { /* a sensor must never break a turn */ }
+// a sensor must never break a turn; a scan that failed is a firing too, so it leaves its row
+try { main(); } catch (e) { ledger({ verdict: 'ERROR', why: String((e && e.message) || e).slice(0, 120) }); }
 process.exit(0);

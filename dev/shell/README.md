@@ -76,7 +76,8 @@ Resolution order, first hit wins:
 
 1. `AMBIENT_LAT` / `AMBIENT_LON` / `AMBIENT_LABEL` / `AMBIENT_TZ` env vars
 2. `~/.consonance.json` → `ambient_lat`, `ambient_lon`, `ambient_label`, `ambient_tz`
-3. built-in default: **Greenwich** — the honest "no location set"
+3. built-in default: **Greenwich** — the honest "no location set". The block then gives only the time and the moon: Greenwich's sun on
+   your clock would be wrong for you both
 
 ```json
 {

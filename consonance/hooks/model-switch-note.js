@@ -11,7 +11,6 @@
 // seat has nothing to lose, a small one little. Output is {"systemMessage": "..."}.
 'use strict';
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 
 if (process.env.CONSONANCE_DREAM) process.exit(0);   // the gap-dream gets no hooks (consonance/hooks/dream-gate.test.js)
@@ -20,12 +19,7 @@ const LEDGER = 'model-switch.jsonl';
 const WATCHDOG_MS = 3000;
 const DEFAULT_MIN = 50000;
 
-function dataDir(env = process.env) {
-  const e = String(env.CONSONANCE_DATA || '').trim();
-  if (e) return e;
-  try { const d = String((JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '')) || {}).data_dir || '').trim(); if (d) return d; } catch (_) { /* no config */ }
-  return path.join(os.homedir(), '.consonance');
-}
+const dataDir = (env) => require('./here.js').dataDir(env);
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const short = (v, n) => (typeof v === 'string' && v ? v.slice(0, n) : null);
 

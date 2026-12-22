@@ -11,16 +11,14 @@
 // with it, it correctly reported the ~39KB these hooks had injected.
 const path = require('path');
 
-const INSTANCES_DIR = path.join('C:', path.sep, 'Consonance', 'instances');
-
 function isFreshCwd(cwd) {
   if (!cwd) return false;
   let p;
   try { p = path.resolve(String(cwd)); } catch (e) { return false; }
+  if (!path.basename(p).startsWith('fresh-')) return false;
   // component match, not substring: the pane's OWN dir must be fresh-*, directly
   // under the instances root — a parent named fresh-x must not unbrief a sibling
-  return path.basename(p).startsWith('fresh-') &&
-    path.dirname(p).toLowerCase() === INSTANCES_DIR.toLowerCase();
+  return path.dirname(p).toLowerCase() === path.resolve(require('./here.js').instancesDir()).toLowerCase();
 }
 
 module.exports = { isFreshCwd };

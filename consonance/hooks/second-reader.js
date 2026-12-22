@@ -21,7 +21,6 @@
 if (process.env.CONSONANCE_DREAM) process.exit(0);
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const { spawn } = require('child_process');
@@ -31,16 +30,7 @@ const RUN_ENV = 'CONSONANCE_SECOND_READER_RUN';
 const LOCK_STALE_MS = 180000;   // the worker's own limit is 120 s; a lock older than this is dead whatever its pid says
 const WORKER = process.env.CONSONANCE_SECOND_READER_WORKER || path.join(__dirname, 'second-reader-worker.js');   // the override is the tests' seam: no real model call
 
-function dataDir() {
-  const env = (process.env.CONSONANCE_DATA || '').trim();
-  if (env) return env;
-  try {
-    const raw = fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '');
-    const d = String((JSON.parse(raw) || {}).data_dir || '').trim();
-    if (d) return d;
-  } catch (_) { /* no config, or no data_dir in it: the app's default below */ }
-  return path.join(os.homedir(), '.consonance');   // D454: the app's third step (main.rs default_data), so a new user's default Data folder has this gate's record
-}
+const dataDir = () => require('./here.js').dataDir();
 
 /** One ledger row. Never throws, never blocks a ring. Never carries message text: callers pass a sha. */
 function record(dir, row) {

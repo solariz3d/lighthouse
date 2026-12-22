@@ -5,7 +5,7 @@
 // that counted 109 of 2,182 turn endings, so the shadow log counts the same thing M1 counted). It NEVER BLOCKS: no output, exit 0, on every path. It only logs.
 //
 // THE LOG, <data dir>/ask-ending.jsonl, one row per turn end: the seat, the project (the cwd's folder name), what kind of prompt the turn answered (M1 counted only
-// turns the user started: a keep-warm, a chair or pane packet, a paste or a task notification is `relay`), whether the reply called AskUserQuestion (a real,
+// turns the user started: a keep-warm, a chair, pane or graph packet, a paste or a task notification is `relay`), whether the reply called AskUserQuestion (a real,
 // structured question, which a blocking version would let pass), and whether the last line matched. The line's text is kept ONLY when it matched, clipped and
 // with secret shapes redacted, so the week's review can read whether each flagged ending was a real question for the user or a permission-ask.
 //
@@ -18,15 +18,14 @@
 if (process.env.CONSONANCE_DREAM) process.exit(0);   // THE DREAM GATE (dream-gate.test.js): the gap-dream gets no hooks
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 
 const LEDGER = 'ask-ending.jsonl';
 const WATCHDOG_MS = 5000, TAIL_BYTES = 4 * 1024 * 1024;
 // C's M1 pattern, verbatim from the measuring script (cm/turns.js:10), applied as M1 applied it: to the reply's last non-empty line.
 const ASK = /(want me to|should i|shall i|would you like me to|do you want me to|would you like to|want to (?:try|go|do|see)|ready for me to)[^?]{0,200}\?\s*\**\s*$/i;
-// M1's relay prompts (cm/turns.js): turns the user did not start.
-const RELAY = (txt) => /^\s*\[(keep-warm|chair:|pane:|lib)/i.test(txt) || /<pasted_content|<task-notification|<command-name>|<local-command|<system-reminder>/.test(txt);
+// M1's relay prompts (cm/turns.js), and the graph edge's label, which is newer: turns the user did not start.
+const RELAY = (txt) => /^\s*\[(keep-warm|start,|chair:|pane:|graph:|lib)/i.test(txt) || /<pasted_content|<task-notification|<command-name>|<local-command|<system-reminder>/.test(txt);
 const SECRET_SHAPES = [
   /\bsk-or-[A-Za-z0-9_-]{16,}/g, /\bsk-ant-[A-Za-z0-9_-]{16,}/g, /\bvck_[A-Za-z0-9_-]{16,}/g, /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}/g,
   /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}|\bgithub_pat_[A-Za-z0-9_]{22,}/g, /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g, /-----BEGIN [A-Z ]*PRIVATE KEY-----/g,
@@ -34,12 +33,7 @@ const SECRET_SHAPES = [
 ];
 const scrub = (s) => { let m = String(s == null ? '' : s); for (const re of SECRET_SHAPES) m = m.replace(re, '<redacted>'); return m; };
 
-function dataDir() {
-  const env = (process.env.CONSONANCE_DATA || '').trim();
-  if (env) return env;
-  try { const d = String((JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '')) || {}).data_dir || '').trim(); if (d) return d; } catch (_) { /* no config */ }
-  return path.join(os.homedir(), '.consonance');   // D454: the app's third step (main.rs default_data), so a new user's default Data folder has this gate's record
-}
+const dataDir = () => require('./here.js').dataDir();
 function record(dir, row) {
   if (!dir) return false;
   try { fs.mkdirSync(dir, { recursive: true }); fs.appendFileSync(path.join(dir, LEDGER), JSON.stringify({ t: new Date().toISOString(), ...row }) + '\n'); return true; } catch (_) { return false; }

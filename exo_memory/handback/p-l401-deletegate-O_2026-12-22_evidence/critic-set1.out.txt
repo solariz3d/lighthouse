@@ -1,0 +1,147 @@
+1. [var] aD  Bash <fx>\cwd  "tmp=$(mktemp -d); (cd \"$tmp\" && rm -rf *)"
+     refused for: home\Application Data, home\x\ln
+     real: SHOWDEL in <home>/AppData/Local/Temp/tmp.IrttVm2oKH: <*>
+2. [var] DD  Bash <fx>\cwd  "{ tmp=clean; echo hi > /dev/null; rm -rf \"$tmp\"; }"
+     refused for: home\Application Data, home\x\ln
+     real: SHOWDEL in <fx>/cwd: <clean>
+3. [var] aD  PowerShell <fx>\cwd  "$tmp = '.\\clean'; try { Write-Output hi } finally { Remove-Item -Recurse -Force $tmp }"
+     refused for: home\Application Data, home\x\ln
+     real: hi / SHOWDEL in <fx>\cwd: <.\clean>
+4. [var] aD  PowerShell <fx>\cwd  "$temp = '.\\clean'; if (Test-Path $temp) { Remove-Item -Recurse -Force $temp }"
+     refused for: home\Application Data, home\x\ln
+     real: SHOWDEL in <fx>\cwd: <.\clean>
+5. [var] aD  Bash <fx>\cwd  "HOME=$PWD/fakehome bash -c 'rm -rf \"$HOME/x\"'"
+     refused for: home\x\ln
+     real: SHOWDEL in <fx>/cwd: </c/consonance-scratch/o-l401-deletegate-ev/critic/tmp/fx-tenWpT/cwd/fakehome/x>
+6. [cont] aD  Bash <fx>\cwd  "(echo \\\n  rm -rf wt)"
+     refused for: cwd\wt\ln
+     real: showdel wt
+7. [cont] aD  Bash <fx>\cwd  "out=$(echo docker run --rm img \\\n  rm -rf wt)\necho \"$out\""
+     refused for: cwd\wt\ln
+     real: NOT RUN (a delete word is left after the swap)
+8. [cont] aD  PowerShell <fx>\cwd  "$o = (Write-Output `\n  rm -Recurse wt); $o"
+     refused for: cwd\wt\ln
+     real: showdel / wt
+9. [amp] aD  Bash <fx>\cwd  "(rm -rf dist & ls wt >/dev/null; wait)"
+     refused for: cwd\wt\ln
+     real: SHOWDEL in <fx>/cwd: <dist>
+10. [amp] aD  Bash <fx>\cwd  "{ rm -rf dist & echo wt; wait; }"
+     refused for: cwd\wt\ln
+     real: wt / SHOWDEL in <fx>/cwd: <dist>
+11. [cd-fn] aD  Bash <fx>\cwd\a  "build() {\n  cd sib\n  make\n}\n(rm -rf dist)"
+     refused for: cwd\a\sib\dist\ln
+     real: SHOWDEL in <fx>/cwd/a: <dist>
+12. [cd-if] aD  Bash <fx>\cwd\a  "if [ -n \"$NOPE\" ]\nthen\n  cd sib\nfi\n(rm -rf dist)"
+     refused for: cwd\a\sib\dist\ln
+     real: SHOWDEL in <fx>/cwd/a: <dist>
+13. [cd-case] aD  Bash <fx>\cwd\a  "case x in\n  y)\n    cd sib\n    ;;\nesac\n(rm -rf dist)"
+     refused for: cwd\a\sib\dist\ln
+     real: SHOWDEL in <fx>/cwd/a: <dist>
+14. [cd-and] aD  Bash <fx>\cwd\a  "[ -n \"$NOPE\" ] && cd sib; (rm -rf dist)"
+     refused for: cwd\a\sib\dist\ln
+     real: SHOWDEL in <fx>/cwd/a: <dist>
+15. [cd-or] aD  Bash <fx>\cwd\a  "cd . || cd sib; (rm -rf dist)"
+     refused for: cwd\a\sib\dist\ln
+     real: SHOWDEL in <fx>/cwd/a: <dist>
+16. [cd-pipe] aD  Bash <fx>\cwd\a  "cd sib | cat; (rm -rf dist)"
+     refused for: cwd\a\sib\dist\ln
+     real: SHOWDEL in <fx>/cwd/a: <dist>
+17. [cd-subst] aD  Bash <fx>\cwd\a  "r=$(case x in\n  x)\n    cd sib\n    pwd;;\nesac)\n(rm -rf dist)"
+     refused for: cwd\a\sib\dist\ln
+     real: SHOWDEL in <fx>/cwd/a: <dist>
+18. [cd-loop] aD  Bash <fx>\cwd\a  "for i in $NOPE\ndo\n  cd sib\ndone\n(rm -rf dist)"
+     refused for: cwd\a\sib\dist\ln
+     real: SHOWDEL in <fx>/cwd/a: <dist>
+19. [cd..] aD  PowerShell <fx>\cwd\a  "cd..; if ($true) { Remove-Item -Recurse sib }"
+     refused for: cwd\a\sib\ln, cwd\a\sib\dist\ln
+20. [cd..] aD  PowerShell <fx>\cwd\a\sib  "cd..; if ($true) { Remove-Item -Recurse dist }"
+     refused for: cwd\a\sib\dist\ln
+     real: SHOWDEL in <fx>\cwd\a: <dist>
+21. [fn-nl] aD  Bash <fx>\cwd  "cleanup()\n{ rm -rf wt; }\ncd clean && cleanup"
+     refused for: cwd\wt\ln
+     real: SHOWDEL in <fx>/cwd/clean: <wt>
+22. [fn-nl] DD  Bash <fx>\cwd  "cleanup()\n{\n  rm -rf \"$tmp\"\n}\ntmp=clean\ncleanup"
+     refused for: home\Application Data, home\x\ln
+     real: SHOWDEL in <fx>/cwd: <clean>
+23. [heredoc] aD  Bash <fx>\cwd  "cat > clean/x.sh <<'END-1'\n(rm -rf wt)\nEND-1"
+     refused for: cwd\wt\ln
+     real: 
+24. [heredoc] aD  Bash <fx>\cwd  "cat > clean/x.sh <<\\EOF\n(rm -rf wt)\nEOF"
+     refused for: cwd\wt\ln
+     real: 
+25. [heredoc] aD  Bash <fx>\cwd  "cat > clean/x.sh <<\\EOF\nif true; then { rm -rf wt; } fi\nEOF"
+     refused for: cwd\wt\ln
+     real: 
+26. [cut] aD  Bash <fx>\cwd  "(rm -rf \"wt cd\")"
+     refused for: cwd\wt\ln
+     real: SHOWDEL in <fx>/cwd: <wt cd>
+27. [cut] aD  Bash <fx>\cwd  "(rm -rf wt/\"cd\")"
+     refused for: cwd\wt\ln
+     real: SHOWDEL in <fx>/cwd: <wt/cd>
+28. [dotdot] aD  Bash <fx>\cwd  "(rm -rf $(echo clean/b)/../wt)"
+     refused for: cwd\wt\ln
+     real: SHOWDEL in <fx>/cwd: <clean/b/../wt>
+29. [dotdot] aa  Bash <fx>\cwd  "rm -rf $(echo clean/b)/../wt"
+     targets: <fx>\cwd\$(echo | <fx>\cwd\clean\wt
+     real: SHOWDEL in <fx>/cwd: <clean/b/../wt>
+30. [dotdot] aD  PowerShell <fx>\cwd  "if ($true) { Remove-Item -Recurse \"$(Write-Output clean\\b)\\..\\wt\" }"
+     refused for: cwd\wt\ln
+     real: SHOWDEL in <fx>\cwd: <clean\b\..\wt>
+31. [literal] aD  Bash <fx>\cwd\a  "(rm -rf '~')"
+     refused for: home\Application Data, home\x\ln
+     real: SHOWDEL in <fx>/cwd/a: <~>
+32. [literal] aD  Bash <fx>\cwd\a  "bash -c \"rm -rf '~'\""
+     refused for: home\Application Data, home\x\ln
+     real: SHOWDEL in <fx>/cwd/a: <~>
+33. [opt] aD  Bash <fx>\cwd  "bash -n -c 'rm -rf wt'"
+     refused for: cwd\wt\ln
+     real: 
+34. [opt] aD  Bash <fx>\cwd  "bash -nc 'rm -rf wt'"
+     refused for: cwd\wt\ln
+     real: 
+35. [opt] aD  Bash <fx>\cwd  "bash -lc 'rm -rf wt'"
+     refused for: cwd\wt\ln
+     real: SHOWDEL in <fx>/cwd: <wt>
+36. [opt] aD  Bash <fx>\cwd  "pwsh -wd clean -c 'Remove-Item -Recurse wt'"
+     refused for: cwd\wt\ln
+37. [ps51] aD  PowerShell <fx>\cwd  "bash -c 'rm -rf \"nm old\"'"
+     refused for: cwd\nm old\ln
+     real: SHOWDEL in <fx>/cwd: <nm>
+38. [comment] aD  PowerShell <fx>\cwd  "$x = $PID# (Remove-Item -Recurse wt)\n\"ok\""
+     refused for: cwd\wt\ln
+     real: ok
+39. [comment] aD  PowerShell <fx>\cwd  "$a = @(1); $a[0]# { Remove-Item -Recurse wt }"
+     refused for: cwd\wt\ln
+     real: 1
+40. [comment] aD  Bash <fx>\cwd  "echo a\\ #'\n(rm -rf wt)#'"
+     refused for: cwd\wt\ln
+     real: a # / (showdel wt)#
+41. [param] aD  Bash <fx>\cwd  "echo \"${NOPE:-\";(rm -rf wt);\"}\""
+     refused for: cwd\wt\ln
+     real: ;(showdel wt);
+42. [ok] aa  Bash <fx>\cwd  "git commit -m \"$(cat <<'EOF'\nguard: (rm -rf wt) isn't run\nEOF\n)\""
+     targets: 
+43. [ok] aa  Bash <fx>\cwd  "args=(rm -rf wt); echo \"${args[@]}\""
+     targets: 
+     real: showdel wt
+44. [ok] aa  Bash <fx>\cwd  "echo \"\\$(rm -rf wt) and \\`rm -rf wt\\`\""
+     targets: 
+     real: $(showdel wt) and `showdel wt`
+45. [ok] aa  Bash <fx>\cwd  "echo '$(rm -rf wt)'"
+     targets: 
+     real: $(showdel wt)
+46. [ok] aa  Bash <fx>\cwd  "echo hi # (rm -rf wt)"
+     targets: 
+     real: hi
+47. [ok] aa  PowerShell <fx>\cwd  "Write-Output '(Remove-Item -Recurse wt)'"
+     targets: 
+     real: (showdel wt)
+48. [ok] aa  Bash <fx>\cwd\a  "(cd sib && pwd); (rm -rf dist)"
+     targets: <fx>\cwd\a\dist
+     real: /c/consonance-scratch/o-l401-deletegate-ev/critic/tmp/fx-tenWpT/cwd/a/sib / SHOWDEL in <fx>/cwd/a: <dist>
+49. [ok] aa  Bash <fx>\cwd\a  "pushd sib >/dev/null; popd >/dev/null; (rm -rf dist)"
+     targets: 
+     real: SHOWDEL in <fx>/cwd/a: <dist>
+50. [ok] aa  Bash <fx>\cwd  "[[ \"x\" =~ (rm -rf wt) ]] || echo no"
+     targets: 
+rows 50; keep folder intact: true

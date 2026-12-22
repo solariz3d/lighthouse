@@ -32,26 +32,14 @@
 
 const fs = require('fs');
 const path = require('path');
-const os = require('os');
 const { execFileSync } = require('child_process');
 
 // THE DREAM GATE, same rule as every hook here: the gap-dream is an anti-instruction and gets no
 // instrumentation. A state block is the most instruction-shaped thing this room emits.
 if (process.env.CONSONANCE_DREAM) process.exit(0);
 
-// D273 dirs: begin. The Consonance data and instances folders by THE APP'S OWN RULE (consonance/src-tauri/src/main.rs set_dirs and default_data /
-// default_instances): ~/.consonance.json's data_dir / instances_dir when set, else %USERPROFILE%\.consonance and %USERPROFILE%\claude-instances.
-// Never a hard-coded C:\Consonance: on a stranger's machine that wrote where the app never reads. One text in the five hooks that need it
-// (session-start, sessionstart-state, findings-return, sourced-stop, precompact-preserve); consonance/hooks/dirs.test.js holds them to it.
-function consonanceDir(key, under) {
-  const home = process.env.USERPROFILE || '.';
-  try { const v = JSON.parse(fs.readFileSync(path.join(home, '.consonance.json'), 'utf8').replace(/^\uFEFF/, ''))[key]; if (typeof v === 'string' && v.trim()) return v.trim(); } catch (e) { /* no config, or not JSON: the default, as the app */ }
-  return `${home}\\${under}`;
-}
-// D273 dirs: end
-const DATA = process.env.CONSONANCE_DATA || consonanceDir('data_dir', '.consonance');
+const DATA = require('./here.js').dataDir();
 const LEDGER = process.env.CONSONANCE_SESSIONSTATE_LOG || path.join(DATA, 'sessionstart-state.jsonl');
-const CONFIG_NAME = '.consonance.json';
 
 // D245 item 3 (the Third Place's own return, 2026-10-05): the state block is the BUILD's state (HEAD, the dirty files, the instruments, the room's triggers) and "This seat is not the build".
 // The same cwd test as board-digest.js:302, matched on the seat's directory.
@@ -59,7 +47,6 @@ const CONFIG_NAME = '.consonance.json';
 // (C:\...\third-place\., C:/.../third-place/./) is the seat too. A RELATIVE cwd is left as it is: resolving it would make the answer depend on this process's cwd.
 const tpNorm = (cwd) => { let c = String(cwd || ''); if (c && path.isAbsolute(c)) c = path.resolve(c); return c.replace(/(?:[\\/]+\.)+[\\/]*$/, '').replace(/[\\/]+$/, ''); };
 const isThirdPlaceCwd = (cwd) => /[\\/]third-place[\\/]?$/i.test(tpNorm(cwd));
-const BOM = /^﻿/;
 
 /* Which sources get the block. `compact` is the one the plan exists for; `startup` and `resume`
  * are the carrier problem proper — an instance that wakes without state. Overridable so the set
@@ -89,12 +76,8 @@ const SOURCES = (process.env.CONSONANCE_STATE_SOURCES || 'compact')
  * `__dirname/../..`; installed flat that becomes the user home, and it would emit a confident
  * block about the wrong tree — the same wrong-referent defect one layer deeper, and silent. */
 function fromConfig() {
-  try {
-    const raw = fs.readFileSync(path.join(os.homedir(), CONFIG_NAME), "utf8").replace(BOM, "");
-    const cfg = JSON.parse(raw);
-    if (!cfg.room_path) return null;
-    return path.resolve(cfg.room_path, '..', '..', 'consonance', 'tools', 'state-block.js');
-  } catch (_) { return null; }
+  const room = require('./here.js').room();
+  return room && path.join(room, 'consonance', 'tools', 'state-block.js');
 }
 
 function findGenerator() {
@@ -120,11 +103,15 @@ function findGenerator() {
   return null;
 }
 
+/* The host kills this hook at 10 s, and a killed hook prints nothing: a generator that hangs would take the FAILED line down with it.
+ * So the generator is stopped first, with time left to print. The variable is a test's way to a short limit. */
+const GENERATOR_MS = Number(process.env.CONSONANCE_STATE_TIMEOUT_MS) > 0 ? Number(process.env.CONSONANCE_STATE_TIMEOUT_MS) : 8000;
+
 function buildBlock() {
   const gen = findGenerator();
   if (!gen) return '[state-block FAILED: generator not found on any known path]';
   try {
-    return execFileSync(process.execPath, [gen], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return execFileSync(process.execPath, [gen], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: GENERATOR_MS }).trim();
   } catch (e) {
     return '[state-block FAILED: generator did not run (' + (e.code || 'error') + ')]';
   }
@@ -176,6 +163,6 @@ function main() {
   } catch (_) { /* never break a session start over a ledger write */ }
 }
 
-module.exports = { findGenerator, buildBlock, SOURCES };
+module.exports = { findGenerator, buildBlock, SOURCES, GENERATOR_MS };
 
 if (require.main === module) main();

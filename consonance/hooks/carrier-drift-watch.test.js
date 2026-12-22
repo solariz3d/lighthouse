@@ -154,3 +154,14 @@ test('no repo at the configured path is silent and harmless', () => {
   assert.strictEqual(r.out.trim(), '');
   assert.strictEqual(r.rows.length, 0);
 });
+
+test('a scan that throws leaves a row that says so, and stays silent and harmless', () => {
+  for (const [what, src] of [['a scan that throws', "exports.scan = () => { throw new Error('registry gone'); };"], ['a tool that does not load', 'this is not javascript']]) {
+    const b = bed({ marker: true });
+    fs.writeFileSync(path.join(b.repo, 'consonance', 'tools', 'carrier-drift.js'), src);
+    const r = fire(b);
+    assert.deepStrictEqual([r.status, r.out], [0, ''], what);
+    assert.deepStrictEqual(r.rows.map((x) => x.verdict), ['ERROR'], what);
+    assert.ok(r.rows[0].why, what);
+  }
+});

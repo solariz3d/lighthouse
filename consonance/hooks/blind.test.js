@@ -265,3 +265,117 @@ test('SEALED DETECTOR: a packet that ends on the send line is still detected, an
   assert.ok(isSealedDispatch('[chair:MAIN] D117 packet B — the second blind read, and it is your kind of question.' + SENT));
   assert.ok(!isSealedDispatch('[chair:MAIN] E — D125, on D: FIX THE README the stranger couldn\'t follow.' + SENT));
 });
+
+// ── WORK THAT TRAVELS THROUGH A LAP GRAPH. The app's order is one line that names a packet FILE, so the sealing words are in the
+// file and not in the prompt; and the hand-back is a `hand_on` row, not a `[pane:X]` ring. The texts below are the ones graph.rs
+// builds (label, root_packet_message, join_packet_message, hand_on_exec), with a file of this test's own as the packet.
+const mk = (p) => require('../tools/scratch.js').mkdtemp(p);
+const packetFile = (text) => { const f = path.join(mk('sealed packet v1. draft-'), 'packet_n2.md'); fs.writeFileSync(f, text); return f; };
+const rootOrder = (packet) => `[graph:T9 →n1] Your packet: ${packet}. Yours is a first step of this lap's graph. When you finish, write your hand-back to handback/h.md and call hand_on with its absolute path where you wrote it (a worktree's file reaches the room's checkout only at the land).`;
+const edgeOrder = (packet) => `[graph:T9 n1→n2] Your packet: ${packet}. The step before yours handed back handback/h1.md. When you finish, write your hand-back to handback/h.md and call hand_on with its absolute path where you wrote it (a worktree's file reaches the room's checkout only at the land).`;
+const SEALED_PACKET = '# The packet\n\nPane R: you are one of two sealed readers.\n';
+
+test('SEALED DETECTOR: a graph order whose packet file carries the sealing words is a sealed dispatch', () => {
+  const f = packetFile(SEALED_PACKET);
+  assert.ok(isSealedDispatch(rootOrder(f)), 'a first step');
+  assert.ok(isSealedDispatch(edgeOrder(f)), 'a later step');
+  assert.ok(isSealedDispatch(`\n\n<pasted_content id="465e">\n${rootOrder(f)}\n[sent 2026-10-12T07:25:51Z · Oct 12, 1:25 AM local]`), 'pasted, with the send line');
+});
+
+test('SEALED DETECTOR: a graph order is judged by its packet file, not by its own words or paths', () => {
+  const f = path.join(mk('blind-read-'), 'packet_sealed-read.md');
+  fs.writeFileSync(f, '# The packet\n\nBuild the README.\n');
+  assert.ok(!isSealedDispatch(rootOrder(f)));
+});
+
+test('SEALED DETECTOR: a graph order whose packet cannot be read is not sealed, and does not throw', () => {
+  assert.ok(!isSealedDispatch(rootOrder(path.join(mk('gone-'), 'sealed read.md'))), 'no such file');
+  assert.ok(!isSealedDispatch(rootOrder(mk('folder-'))), 'a folder');
+  assert.ok(!isSealedDispatch('[graph:T9 →n1] Your packet: '), 'a cut-off order');
+});
+
+test('SEALED DETECTOR: the packet read is bounded', () => {
+  assert.ok(!isSealedDispatch(rootOrder(packetFile(' '.repeat(1024 * 1024) + SEALED_PACKET))));
+});
+
+test('SEALED DETECTOR: a prompt that only quotes a graph order is not a dispatch', () => {
+  assert.ok(!isSealedDispatch('He pasted this: ' + rootOrder(packetFile(SEALED_PACKET))));
+});
+
+const chairRow = (text, ts) => JSON.stringify({ pane: 'chair', role: 'committee', text, ts, ts_source: 'push' });
+/** One seat, R, with a window opened at 1000; the gate's answer to its next ordinary prompt, given these board rows. */
+function afterRows(...lines) {
+  const file = path.join(mk('sealed-'), 'sealed.json'), boardPath = path.join(path.dirname(file), 'b.jsonl');
+  const seat = { sessionId: 'aaaaaaaa-1111-4000-8000-000000000009', letter: 'R', file, boardPath };
+  assert.strictEqual(sealedGate({ ...seat, prompt: '[chair:MAIN] a sealed read', now: 1000 }).mute, true);
+  return sealedGate({ ...seat, prompt: 'ok', lines, now: 3000 });
+}
+
+test('SEALED END: an accepted hand_on by the seat ends its window, for a middle step and for a last one', () => {
+  for (const text of [
+    'hand_on R: lap T9 n1→n2, n3 accepted; gates running',
+    'hand_on R: lap T9 n4→Harmonia accepted; a sink, its land gates running',
+  ]) {
+    const g = afterRows(chairRow(text, 2000));
+    assert.strictEqual(g.mute, false, text);
+    assert.match(g.notice, /sealed window for R ended/);
+  }
+});
+
+test('SEALED: a hand_on that was refused or returned, another seat\'s, an old one, or a quoted one does not end the window', () => {
+  for (const [why, line] of [
+    ['refused', chairRow('hand_on R REFUSED — refused: lap T9 n1 is being handed on now (an earlier call is running its gates)', 2000)],
+    ['returned', chairRow('hand_on R RETURNED (form only) — returned: lap T9 n1→n2 accepted; no', 2000)],
+    ['another seat', chairRow('hand_on S: lap T9 n1→n2 accepted; gates running', 2000)],
+    ['a letter that starts the same', chairRow('hand_on R2: lap T9 n1→n2 accepted; gates running', 2000)],
+    ['before the window', chairRow('hand_on R: lap T9 n1→n2 accepted; gates running', 500)],
+    ['quoted', chairRow('see hand_on R: lap T9 n1→n2 accepted; gates running', 2000)],
+    ['said by a pane, not posted by the app', JSON.stringify({ pane: 'aaaaaaaa-1111-4000-8000-000000000009', role: 'assistant', text: 'hand_on R: lap T9 n1→n2 accepted; gates running', ts: 2000 })],
+  ]) assert.strictEqual(afterRows(line).mute, true, why);
+});
+
+// ── TWO SEATS AT ONCE. The other seat's whole turn is run at the instant the first seat's write is about to land, after its read.
+function interleave(first, second) {
+  const real = fs.renameSync, pid = Object.getOwnPropertyDescriptor(process, 'pid');
+  let ran = false;
+  // Each seat's hook is its own process, so the second runs under its own pid (the temp file is named by it).
+  const asOther = () => {
+    Object.defineProperty(process, 'pid', { value: process.pid + 1, configurable: true });
+    try { second(); } finally { Object.defineProperty(process, 'pid', pid); }
+  };
+  fs.renameSync = (...a) => { if (!ran) { ran = true; asOther(); } return real(...a); };
+  try { first(); } finally { fs.renameSync = real; }
+  assert.ok(ran, 'the second seat must have run inside the first seat\'s write');
+}
+function twoSeats() {
+  const file = path.join(mk('sealed-'), 'sealed.json'), boardPath = path.join(path.dirname(file), 'b.jsonl');
+  const seat = (sessionId, letter) => (prompt, lines = [], now = 1000) => sealedGate({ sessionId, letter, prompt, lines, file, boardPath, now });
+  return { file, r: seat('aaaaaaaa-1111-4000-8000-000000000001', 'R'), s: seat('aaaaaaaa-1111-4000-8000-000000000002', 'S') };
+}
+
+test('SEALED: two seats sealed at the same moment both keep their windows', () => {
+  const { r, s } = twoSeats();
+  interleave(() => r('[chair:MAIN] a sealed read'), () => s('[chair:MAIN] a sealed read'));
+  assert.strictEqual(r('ok').mute, true, 'R');
+  assert.strictEqual(s('ok').mute, true, 'S, whose write came inside R\'s');
+});
+
+test('SEALED: a seat whose window ends does not drop one that another seat opens at that moment', () => {
+  const { r, s } = twoSeats();
+  r('[chair:MAIN] a sealed read');
+  interleave(() => r('ok', [chairRow('[pane:R] hand-back: x.md', 2000)], 3000), () => s('[chair:MAIN] a sealed read', [], 3000));
+  assert.strictEqual(r('ok', [], 3001).mute, false, 'R ended');
+  assert.strictEqual(s('ok', [], 3001).mute, true, 'S is still reading');
+});
+
+test('SEALED: windows an older version left in the one shared file still hold, and ending one leaves that file as it was', () => {
+  const { file, r, s } = twoSeats();
+  const w = (letter) => ({ letter, opened: 1000, until: 9e12 });
+  const shared = JSON.stringify({ windows: { 'aaaaaaaa-1111-4000-8000-000000000001': w('R'), 'aaaaaaaa-1111-4000-8000-000000000002': w('S') } });
+  fs.writeFileSync(file, shared);
+  assert.strictEqual(r('ok').mute, true);
+  assert.strictEqual(r('ok', [chairRow('[pane:R] hand-back: x.md', 2000)], 3000).mute, false);
+  assert.strictEqual(r('ok', [], 3001).mute, false, 'the ended window does not come back from the shared file');
+  assert.strictEqual(s('ok', [], 3001).mute, true);
+  assert.strictEqual(fs.readFileSync(file, 'utf8'), shared);
+});

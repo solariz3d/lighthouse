@@ -254,7 +254,7 @@ pub fn later_turn_began(jsonl: &str, ring_ms: u64) -> bool {
 /// D740: the labels the app opens a message with when it writes it into the chair's or the librarian's composer, each named by its
 /// writer. A turn whose opening prompt carries none of them was begun by him. Left out on purpose, because each is his own act: the
 /// warm-seat close's question (`close_small::ASK`, his click), its `/compact`, and a dyad spot (his click in the UI).
-pub const DELIVERY_LABELS: [&str; 10] = [
+pub const DELIVERY_LABELS: [&str; 11] = [
     "[graph:",                                       // graph.rs `label` and `end_label`: a graph packet, and a red ring into the chair
     "[harmonia:HAR]",                                // main.rs `harmonia_call_librarian_exec`
     "[third-place]",                                 // main.rs `third_place_call_librarian_exec`
@@ -265,6 +265,7 @@ pub const DELIVERY_LABELS: [&str; 10] = [
     "[committee]",                                   // main.rs `deliver_pull`
     "[keep-warm, from the chair — not the keeper]",  // main.rs `KEEP_WARM_TEXT`
     "[restart]",                                     // main.rs `RESTART_LINE`
+    "[start, from the app — not the keeper]",        // seats.rs `START_LINE`
 ];
 
 /// The text a prompt opens with, out of the paste wrapper a seat's transcript may hold it in.
@@ -902,7 +903,7 @@ mod tests {
         let graph = include_str!("graph.rs");
         let premise = include_str!("premise.rs");
         let exit = include_str!("pane_exit.rs");
-        let writers: [(&str, &str, &str); 13] = [
+        let writers: [(&str, &str, &str); 14] = [
             ("[graph:", graph, "format!(\"[graph:{lap} {from}→{to}]\")"),
             ("[graph:", graph, "format!(\"[graph:{lap} →{END_TO}]\")"),
             ("[harmonia:HAR]", main, "let msg = format!(\"[harmonia:HAR] {text}\");"),
@@ -916,6 +917,7 @@ mod tests {
             ("[committee]", main, "\"[committee] {} raised re: your thread"),
             ("[keep-warm, from the chair — not the keeper]", main, "const KEEP_WARM_TEXT: &str = \"[keep-warm, from the chair — not the keeper]"),
             ("[restart]", main, "const RESTART_LINE: &str = r\"[restart] "),
+            ("[start, from the app — not the keeper]", main, "const START_LINE: &str = \"[start, from the app — not the keeper] look into the room\""),
         ];
         for (label, src, needle) in writers {
             assert!(src.contains(needle), "the writer of {label} no longer writes: {needle}");

@@ -1,0 +1,38 @@
+// Ask a push gate for its DECISION ONLY. Nothing is pushed anywhere by the gate: it reads a command line and answers allow or deny.
+// Gates: 'base' (the installed one), 'r2' (the first version, withdrawn) and 'r3' (the one under test).
+//   const { world, ask, targets } = require('C:/consonance-scratch/o-l401-deletegate-ev/ask-push.cjs');
+//   const w = world('C:/consonance-scratch/o-l401-deletegate-ev/reader/tmp');   // a made-up fixture: w.origin (a bare repo), w.work (its clone, one commit pushed), w.root, w.data
+//   w.commit('k.txt', w.key());              // an UNPUSHED commit in w.work that adds a key-shaped line (a fake, built at run time)
+//   w.commit('ok.txt', 'fine'); w.sync();    // a clean commit; w.sync() pushes w.work to the fixture's own bare origin (plain git, not through the gate)
+//   w.git('checkout', '-q', '-b', 'other')   // any git command in w.work
+//   ask('base', 'git push 2>&1 | tail', { w, cwd: w.work, tool: 'Bash' })   // -> { deny, reason, row }   (row: the gate's own ledger line for this call, or null when it wrote none)
+//   targets('r2', 'timeout 60 git push', { cwd: w.work })                   // -> what it would scan, parse only: [{ dir, remote, src | revs, deleting }]
+//   w.done()                                                                // remove the fixture
+'use strict';
+const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
+const EV = 'C:/consonance-scratch/o-l401-deletegate-ev';
+const hook = (tree) => path.join(EV, 'trees', tree, 'hooks', 'push-gate.js');
+function world(under) {
+  const at = path.resolve(under);
+  if (!at.toLowerCase().startsWith(path.resolve(EV).toLowerCase() + path.sep)) throw new Error('fixtures go under ' + EV);
+  fs.mkdirSync(at, { recursive: true });
+  const root = fs.mkdtempSync(path.join(at, 'fx-')), origin = path.join(root, 'origin.git'), work = path.join(root, 'work'), data = path.join(root, 'data');
+  fs.mkdirSync(data);
+  const git = (cwd, ...args) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'init.defaultBranch=main', '-c', 'core.autocrlf=false', ...args], { cwd, encoding: 'utf8' }); if (r.status !== 0) throw new Error(`git ${args.join(' ')}: ${r.stderr}`); return r.stdout; };
+  git(root, 'init', '--bare', '-q', origin); git(root, 'clone', '-q', origin, work);
+  fs.writeFileSync(path.join(work, 'README.md'), 'hello\n'); git(work, 'add', 'README.md'); git(work, 'commit', '-q', '-m', 'first'); git(work, 'push', '-q', '-u', 'origin', 'HEAD:main'); git(work, 'remote', 'set-head', 'origin', 'main');
+  return { root, origin, work, data, git: (...a) => git(work, ...a),
+    key: () => ['vck', 'a1B2c3D4e5F6g7H8i9J0k1L2'].join('_'),
+    commit: (file, text) => { fs.writeFileSync(path.join(work, file), text + '\n'); git(work, 'add', file); git(work, 'commit', '-q', '-m', 'add ' + file); },
+    sync: () => git(work, 'push', '-q', 'origin', 'HEAD'),
+    done: () => fs.rmSync(root, { recursive: true, force: true }) };
+}
+function ask(tree, command, { w, cwd, tool = 'Bash' }) {
+  const led = path.join(w.data, 'push-gate.jsonl'), before = fs.existsSync(led) ? fs.readFileSync(led, 'utf8').length : 0, env = { ...process.env, CONSONANCE_DATA: w.data }; delete env.CONSONANCE_DREAM;
+  const r = spawnSync(process.execPath, [hook(tree)], { input: JSON.stringify({ tool_name: tool, tool_input: { command }, cwd: cwd || w.work, session_id: 'probe' }), encoding: 'utf8', env, timeout: 30000 });
+  let reason = ''; try { reason = JSON.parse(r.stdout).hookSpecificOutput.permissionDecisionReason || ''; } catch (_) { /* allowed: the hook prints nothing */ }
+  const added = fs.existsSync(led) ? fs.readFileSync(led, 'utf8').slice(before).trim() : '';
+  return { deny: !!reason, reason, row: added ? JSON.parse(added.split('\n').pop()) : null };
+}
+const targets = (tree, command, { cwd }) => require(hook(tree)).pushTargets(command, cwd);
+module.exports = { world, ask, targets, EV };
