@@ -1,4 +1,4 @@
-# Plan: after the restart (L, 2026-12-22 02:2x, the librarian). Waits on his go.
+# Plan: after the restart (L, 2026-12-22 02:2x, the librarian). **His go: 02:24, "Go".**
 
 His words, 02:21: "so besides whats in motion, maybe we should make a comprehensive plan for after restart". 02:17: "shouldnt we wait for the fast efficiency update and restart before starting this massive job? Its still taking way too long, not the swarms".
 This file is the one list. It replaces the "Order" in map_code_audit_2026-12-22-L.md and "The queue after L398" in map_swarm_laps_2026-12-22-L.md; both stay as the detail behind it. The chair splits.
@@ -7,7 +7,7 @@ This file is the one list. It replaces the "Order" in map_code_audit_2026-12-22-
 The list at the top of `exo_memory/loop/map_code_audit_2026-12-22-L.md`, plus this file's "Standard ways". Each builder also gets its own rows from `audit_full.json` on L, by path. The security rows stay on L until they are fixed; this repo is public.
 
 ## 0. Before anything new
-1. L398 lands. 2. L399 lands. 3. Both pushed, checked on disk by the librarian. 4. His yes or no on hooks installing themselves, before 2. 5. One restart, hub closed.
+1. L398 lands. 2. L399 lands. 3. Both pushed, checked on disk by the librarian. 4. Hooks installing themselves: his yes, 02:24, "Yes, let it". 5. One restart, hub closed.
 **After the restart, checked before lap 1 opens:** the running exe is built from the landed commit; a landed hook installed itself and left a row; each seat has its model, effort and window; one test message arrives in a pane.
 What it brings: Rust tests in 83.2 s, from 1,178.9 s (A, p-l398-rustsuite-A, GREEN, not landed yet). So a full Rust run stops being the thing a lap waits on.
 
@@ -18,7 +18,7 @@ At 02:14 the order was: fixes, then the split. Better: **a few small fixes, the 
 | Piece | Files | Done when |
 |---|---|---|
 | 1. Small fixes, then the split | main.rs, cut_at_handback.rs | **Fixes first, a test each:** never paste into a box that holds text, however long it waits, and show him that a message is waiting; STOP works from a D lap; a letters or panes file that cannot be read stops, and is never treated as empty; settings load with a byte-order mark. **Then moves only,** a commit per file: base, intake, record, warm, seats, delivery last. Same tests pass before and after; no moved line changed except its visibility. |
-| 2. Lap gates | graph_gates.rs, graph_register.rs, lap_holders.rs, the digest and seal parts of mcp.rs | `BRIEF:` line on every hand-back; a list with no research is refused; the gate reads the hand-back it was handed; files never added fail; `Verdict::` in a code quote passes; the digest reads the newer copy. |
+| 2. Lap gates | graph_gates.rs, graph_register.rs, lap_holders.rs, the digest and seal parts of mcp.rs | `BRIEF:` line on every hand-back; a list with no research is refused; the gate reads the hand-back it was handed; files never added fail; `Verdict::` in a code quote passes; the digest reads the newer copy; a second lap row without his words is refused when the librarian writes it, not later when the chair sends an order. |
 | 3. Buttons | ui/term.js, ui/app.js | the role chip leaves the fixed seats alone; ✕ then wake works; Convene asks only the builders; F5 brings the panes back. |
 | 4. Launcher | launch.ps1, restore-main.ps1, rebuild-on-close.ps1 | a changed map file never blocks opening; a damaged exe says so. |
 | 5. Tools that delete or replace | landing-train, scratch, janitor, state-sync, heavy-run | each looks before it removes, and refuses when what it finds is newer than its list. |
@@ -47,7 +47,7 @@ Each piece also switches its own file to the one safe lock (114 places in all), 
 ## How these laps run
 - Two review rounds, then land with the rest listed as open. Only a failing case reopens work.
 - Tests for what changed; the full set once, at the landing.
-- No measuring the score does not ask for. Builder effort by his word (open).
+- No measuring the score does not ask for. Builders stay on xhigh, his 02:24 word, so the time has to come out of rounds and measuring.
 - The builder reads the code before it reads our guesses (L399).
 - A fix starts with a test that shows the fault. If it cannot be shown, it is dropped.
 
@@ -61,8 +61,7 @@ Each piece also switches its own file to the one safe lock (114 places in all), 
 Pull and rebuild; windows, models and effort (handoff_lighthouse_2026-12-22-L.md, "D must apply"); the swarm helper; look for the cleanup project in its own chats and push it; why C: still fills, then the 12 TB drive; carrier-drift rows. D opens no Rust lap while L is in laps 1 or 2.
 
 ## His to answer
-- Before L399 lands: hooks installing themselves, yes or no.
-- Before lap 1: go on this plan; builder effort.
+- Answered 02:24: hooks yes, plan go, builders stay on xhigh.
 - Before 12-27: the API key screenshot, and yes or no on the Agent SDK.
 - Any time: archive 18 finished branches; delete the old exes on D; delete the unused publish step; slider; launcher six; R3; fused sense; design/films.
 - Before the hub: spiral grade (11.76% today) and lane width (4.6 m).
