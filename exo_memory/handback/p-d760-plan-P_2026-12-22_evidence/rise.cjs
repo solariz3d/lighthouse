@@ -1,0 +1,2 @@
+const fs=require('fs'),L=require('C:/consonance-scratch/p-d760-plan/app/home/world/outside/land.js');const f=fs.readFileSync('C:/consonance-scratch/p-d760-plan/app/home/world/outside/land.bin'),l=L.parseLand(f.buffer.slice(f.byteOffset,f.byteOffset+f.byteLength));
+let s='';for(let a=0;a<360;a+=3){let b=-90,at=0;for(let r=300;r<6350;r+=10){const e=Math.atan2(l.at(r*Math.cos(a/57.29578),r*Math.sin(a/57.29578))-2,r)*57.29578;if(e>b){b=e;at=r}}s+=`${a}:${b.toFixed(1)}@${at} `}console.log(s);
