@@ -232,6 +232,10 @@ $files = @(
   # lettered committee pane only, refuses a second whole read of a file unchanged since (size and mtime) with no compaction since, and tells the
   # seat to read a line range. It requires nothing outside node's own modules. Fails open. Install with -Only reread-guard.js.
   @{ From = 'consonance\hooks\reread-guard.js';            To = 'hooks\reread-guard.js' }
+  # Added 2026-12-22 with its registration below, same commit. LEADS-LOCK: a PreToolUse hook on Read, Grep and the two shell tools that, for a lettered
+  # committee pane only, refuses to open a leads file (what the planning seats suspect) until the pane's own read is written, and says what to write and
+  # where. It requires nothing outside node's own modules. Fails open, with a row. Install with -Only leads-lock.js.
+  @{ From = 'consonance\hooks\leads-lock.js';              To = 'hooks\leads-lock.js' }
   # Added 2026-10-02 (D212, the keeper's approval 13:42) with its registration below, same commit, same reason as the entries above. THE SOURCES GATE: a PreToolUse hook
   # on the same two hand-back verbs that DENIES a ring with no SOURCES: line or an item no call of this turn backs, fails open, logs every decision. Plan:
   # exo_memory/loop/plan_sources_gate_d212_2026-10-02.md. Install it with -Only sources-gate.js.
@@ -483,6 +487,10 @@ $register = @(
   # whole; it reads the session transcript only when its own record says the file is unchanged since a whole read it passed. Fails open. The default 10 s.
   @{ Event = 'PreToolUse';       Rel = 'hooks\reread-guard.js';     Runner = 'node';
      Matcher = '^Read$' }
+  # LEADS-LOCK: before a Read, a Grep or a shell call, anchored (the hook's own MATCHER). It exits at once with no output unless the seat is a lettered
+  # pane, and reads the lap's graph only when the call opens a leads file. Fails open. The default 10 s.
+  @{ Event = 'PreToolUse';       Rel = 'hooks\leads-lock.js';       Runner = 'node';
+     Matcher = '^(Read|Grep|Bash|PowerShell)$' }
 )
 
 # DELIBERATELY UNMANAGED -- the THIRD STATE, named. A file in a manifest source directory that is
@@ -1131,7 +1139,9 @@ if (-not (Test-Path $settingsPath)) {
 
 # Parse before touching anything. A settings.json that does not parse must not be backed up over
 # or written to — the failure is the user's to see, not this script's to paper over.
-try   { $settings = Get-Content $settingsPath -Raw | ConvertFrom-Json }
+# -Encoding UTF8 because this is the read that is written back below: without it Windows PowerShell 5.1 reads the file as ANSI, and every accented
+# or non-English character in it came back as two or three others (consonance/hooks/leads-lock.install.test.js).
+try   { $settings = Get-Content $settingsPath -Raw -Encoding UTF8 | ConvertFrom-Json }
 catch { Write-Host "`nsettings.json DOES NOT PARSE — changing nothing. Fix it first:`n  $_" -ForegroundColor Red; exit 1 }
 
 if (-not $settings.hooks) { $settings | Add-Member -NotePropertyName hooks -NotePropertyValue ([pscustomobject]@{}) -Force }

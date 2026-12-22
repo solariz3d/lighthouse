@@ -182,20 +182,47 @@ function Invoke-ClaudeUpdateFuse {
 $script:fuseRan = $false
 function Invoke-FuseOnce { if (-not $script:fuseRan) { $script:fuseRan = $true; try { Invoke-ClaudeUpdateFuse | Out-Null } catch { } } }
 
-# --- THE HOOK CHECK (L304, item 4b of his 12-02 approval; pane A, 2026-12-06) ---------------------------------------
-# Once the app has started, consonance/tools/launch-hookcheck.js runs install.ps1 -Check and landed-live.js --all and prints only
-# what is not clean: DRIFT, ABSENT, DECLARED NOT REGISTERED, EXCLUDED BUT LIVE, and landed-live's failing states. A clean machine
-# shows nothing. It WARNS AND NEVER BLOCKS: it runs after Start-Process, it is bounded, its dialog closes itself, and any failure
-# is swallowed. Why: 7 of 9 recorded returns of drift were a hook change that landed with no install step (landed-live.js:6-7),
-# and nothing ran either check at launch. The approval wrapper is NOT built (exo_memory/handback/p-l304-scope-A_2026-12-06.md, 4b).
-function Invoke-HookCheck {
+# --- THE HOOK CHECK: INSTALL WHAT LANDED, SAY WHAT IS LEFT ----------------------------------------------------------
+# consonance/tools/launch-hookcheck.js installs the hooks that landed on main and that nobody changed on this machine, then runs
+# install.ps1 -Check and landed-live.js --all and prints only what is still not clean. A launch that settled everything shows
+# nothing; the dialog is for what a person has to look at.
+#
+# TWO HALVES, so the app never waits and the seats still get the new hooks. Start-HookCheck runs right after the pull and returns
+# at once; the fuse and the app's own start come after it, and in the usual case the install is done before the first seat reads
+# its hooks (a session may not run a hook registered after it began). Invoke-HookCheck runs once the app has started, waits for
+# the answer and shows it. IT NEVER BLOCKS: 120 s from the start at most, then its process tree is stopped and the dialog says so.
+# Why at all: 7 of 9 recorded returns of drift were a hook change that landed with no install step (landed-live.js:6-7).
+$script:hookCheck = $null
+function Start-HookCheck {
+  if ($script:hookCheck) { return }
+  $node = (Get-Command node -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+  $tool = Join-Path $root 'tools\launch-hookcheck.js'
+  if (-not $node -or -not (Test-Path $tool)) { return }
+  $h = @{ process = $null; out = $null; err = $null; error = $null; since = [System.Diagnostics.Stopwatch]::StartNew() }
   try {
-    $node = (Get-Command node -ErrorAction SilentlyContinue | Select-Object -First 1).Source
-    $tool = Join-Path $root 'tools\launch-hookcheck.js'
-    if (-not $node -or -not (Test-Path $tool)) { return }
-    $r = Invoke-Bounded $node @($tool) 120
-    if ($r.timedOut -or -not "$($r.out)".Trim()) { return }
-    Notify "$($r.out)" 'hooks not as the repo declares' 20 'Yellow'
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = $node
+    $psi.Arguments = "`"$tool`""
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $h.process = [System.Diagnostics.Process]::Start($psi)
+    $h.out = $h.process.StandardOutput.ReadToEndAsync(); $h.err = $h.process.StandardError.ReadToEndAsync()
+  } catch { $h.error = $_.Exception.Message }
+  $script:hookCheck = $h
+}
+function Invoke-HookCheck([int]$BoundSec = 120) {
+  try {
+    Start-HookCheck   # nothing to do when the pull already started it
+    $h = $script:hookCheck
+    if (-not $h) { return }
+    $say = if ($h.error) { "The hook check could not be started: $($h.error)" }
+    elseif (-not $h.process.WaitForExit([int][Math]::Max(0, $BoundSec * 1000 - $h.since.ElapsedMilliseconds))) {
+      & taskkill.exe /PID $h.process.Id /T /F 2>&1 | Out-Null
+      "The hook check did not finish within $BoundSec s and was stopped, so a hook that landed may not be installed here.`n`nTo run it by hand: node consonance\tools\launch-hookcheck.js"
+    } else { ("$($h.out.Result)" + "$($h.err.Result)").Trim() }
+    if ($say) { Notify $say 'hooks not as the repo declares' 20 'Yellow' }
   } catch { }   # a warning must never be able to break a launch
 }
 
@@ -756,6 +783,10 @@ $env:CONSONANCE_LAUNCH_ID = [guid]::NewGuid().ToString()
 Update-FromOrigin $root
 # --- PULL BEFORE THE REBUILD CHECK -- END -----------------------------------------------------
 
+# What the pull brought may include hooks: they go in from here, before a seat is up. A click on a running app pulls nothing, so there it
+# only brings the hooks level with the commit this checkout already holds.
+Start-HookCheck
+
 # --- THE HANDOFF CHECK (L305, pane C): warn only, never waited on --------------------------------
 # tools\handoff-check.js reads what this machine owes the other (main against origin, unlanded branches, the exe against landed app
 # code, install.ps1 -Check, exo_memory\loop\OWED.md, the releases the handoffs name) and writes its lines to <data>\handoff-check.json,
@@ -800,7 +831,7 @@ if ($exeExists -and $exeTime -ge $newestSrc) {
   # Up to date - open immediately, no compile, no build screen.
   Invoke-FuseOnce   # L101: before any seat starts; bounded, never blocks the launch past its timeout
   Start-Process $exe
-  Invoke-HookCheck   # L304: after the app has started, so it never delays it
+  Invoke-HookCheck   # after the app has started, so it never delays it
   exit 0
 }
 
@@ -919,7 +950,7 @@ try {
   $launchMutex.ReleaseMutex()
   $launchMutex.Dispose()
 }
-if ($app) { Invoke-HookCheck }   # L304: after the app has started and the mutex is free, so it never delays a launch or a click
+if ($app) { Invoke-HookCheck }   # after the app has started and the mutex is free, so it never delays a launch or a click
 
 # --- DREAM AT CLOSE ---------------------------------------------------------------------------
 # Why this exists, measured 2026-08-10: the dream had not run in 27 days on this machine, and the

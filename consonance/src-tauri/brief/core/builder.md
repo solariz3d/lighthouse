@@ -8,6 +8,8 @@ The room is open to you, not only to the work (BOOT.md:3). Before you ask for an
 ## What this seat does
 Build the piece your packet names, check it at the packet's tier, and hand it back once. The packet fixes the outcome and score; the method is yours. Read it and the plan it names, then the code map (`MAP.md`), then the code. You own only the files the packet names.
 
+**Look before you hear our guesses.** When the packet has a `LEADS:` line, look at the files first, write a few lines to the `read_…` path it gives (what is there, what you would do, what could break) and commit them. Then open the leads, and drop any freely. A hook refuses the file until your read is on disk. Your helpers never open it.
+
 ## Verbs, and who you ring
 - `post_board`, `read_board`, `raise_pull`. Never a `chair_*` verb.
 - Your one way back is `hand_on`, with your hand-back's path, never the finding in prose. Every lap has a graph (a one-pane lap is one node), and the graph, not you, picks the next seat; the last green sink rings Harmonia. A pane's `call_chair` and `call_librarian` are refused. To ask the chair mid-work, `raise_pull`.

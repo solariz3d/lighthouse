@@ -36,7 +36,8 @@ The Third Place is open to you: visit_third_place, yours to use when you want to
 - **Seal my guess before the map.** Forward his words verbatim, never my paraphrase.
 - **Every packet carries:**
   - his words verbatim and their source;
-  - the outcome and its score, with each figure's command. The method is the pane's; the rest is a lead;
+  - the outcome and its score, with each figure's command, and what we checked, with paths. The method is the pane's;
+  - `LEADS: exo_memory/loop/leads_<lap>_<node>_<date>.md, after your own read: …/read_<lap>_<node>_<date>.md`, when we suspect anything. Guesses go there only, no path above that line leads to one (the map and READ FIRST items included), and the node's `allow` lists the read;
   - disjoint named file ownership (a removal's includes its tests);
   - permission to refuse;
   - `TIER: prove it (<what it touches>) — seen at once: …; cheap to undo: …` (yes or no), naming export, geometry, stored data, deletes, install, push, release, credentials, concurrency or gate. None to name: check it or just do it, same form. Removing code is not listed;

@@ -233,6 +233,9 @@ const ENTRY = {
   // Added 2026-12-21 (L395, pane A's readguard, landed by Harmonia) with reread-guard.js, in the same change as its install.ps1 entry; this
   // suite refused it by name. Call site, not definition: `try { main(); }` under require.main.
   'reread-guard.js': 'try { main(); }',
+  // Added 2026-12-22 (pane P) with leads-lock.js, in the same change as its install.ps1 entry. The CONSONANCE_DREAM guard is above every require,
+  // `function main()` and the call site, which is the entry marker (`try { main(); }` under require.main). Call site, not definition.
+  'leads-lock.js': 'try { main(); }',
   // Added 2026-10-03 (D218) with reply-slot.js, in the same change as its install.ps1 entry. Call site, not definition, per this table's header.
   'reply-slot.js': 'try { main(); }',
   // Added 2026-09-06 with the ready stamp's two hooks (P-READY-SIGNAL), in the same change as

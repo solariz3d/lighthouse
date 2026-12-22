@@ -557,6 +557,20 @@ your hand-back; the chair rewrites it and registers it again.
 
 **To turn it off:** remove the `graph-write-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 
+## The leads lock: a builder looks before it hears our guesses
+
+**What.** A `PreToolUse` hook (`consonance/hooks/leads-lock.js`) refuses a lettered pane its lap's leads file
+(`exo_memory/loop/leads_<lap>_<node>_<date>.md`) until the pane's own read is on disk in any checkout. Read, Grep, Bash and PowerShell.
+A search that would print its lines is refused with the flag that leaves it out. A helper is never let in while the piece is open. The
+chair, the librarian, Harmonia and the Third Place are never refused. It fails open, with a row in `<data>/leads-lock.jsonl`.
+
+**How to answer it:** look at the files your packet names, write a few lines to the path the refusal gives (what is there, what you
+would do, what could break), and commit it. The file opens as soon as your read is on disk.
+
+**What it does not see:** a script file that opens the leads, `git show <commit>`, `git log -p` with no path, a path built at run time.
+
+**To turn it off:** remove the `leads-lock.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
+
 ## Rules that are not gates
 
 These are written rules. Nothing refuses you for breaking them, and the census above says how often that kind of rule is followed.

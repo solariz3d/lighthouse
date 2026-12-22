@@ -79,24 +79,31 @@ function tables(lines) {
   }
   return out;
 }
+/** install.ps1's text -> its tables. `agents` (the agent definitions, synced beside the hooks) may be empty: an older installer has none. */
+function parseManifest(text) {
+  const f = blockLines(text, 'files'), r = blockLines(text, 'register'), a = blockLines(text, 'agentFiles');
+  const files = f ? tables(f).filter((x) => x.From && x.To) : [], register = r ? tables(r).filter((x) => x.Rel) : [];
+  if (!files.length || !register.length) return { error: 'not readable (install.ps1 changed shape)' };
+  return { files, register, agents: a ? tables(a).filter((x) => x.Src && x.Name) : [] };
+}
 function readManifest(repo) {
   const file = path.join(repo, 'dev', 'shell', 'install.ps1');
   let text; try { text = fs.readFileSync(file, 'utf8'); } catch (_) { return { error: `not readable (${file})` }; }
-  const f = blockLines(text, 'files'), r = blockLines(text, 'register');
-  const files = f ? tables(f).filter((x) => x.From && x.To) : [], register = r ? tables(r).filter((x) => x.Rel) : [];
-  if (!files.length || !register.length) return { error: 'not readable (install.ps1 changed shape)' };
-  return { files, register };
+  return parseManifest(text);
 }
+/** A dated hold (its ruling is a string) that names this machine, or names none and so holds everywhere. */
+const heldOn = (f, machine) => !!f.Hold && typeof f.Hold === 'string' && (!f.HoldOn || [].concat(f.HoldOn).length === 0 || [].concat(f.HoldOn).includes(machine));
 
 // ── settings.json: what runs on this machine ──
+/** The file a hook's command runs: its last quoted path, or the whole command when nothing is quoted. */
+const commandPath = (command) => { const qs = [...String(command).matchAll(/"([^"]*)"/g)]; return qs.length ? qs[qs.length - 1][1] : String(command).trim(); };
 function commands(home) {
   const f = path.join(home, '.claude', 'settings.json');
   let s; try { s = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); } catch (_) { return null; }
   const out = [];
   for (const [event, groups] of Object.entries((s && s.hooks) || {})) for (const g of [].concat(groups || [])) for (const h of [].concat((g && g.hooks) || [])) {
     if (!h || !h.command) continue;
-    const qs = [...String(h.command).matchAll(/"([^"]*)"/g)];
-    out.push({ event, path: qs.length ? qs[qs.length - 1][1] : String(h.command).trim() });
+    out.push({ event, path: commandPath(h.command), matcher: g.matcher || '', entry: h });
   }
   return out;
 }
@@ -181,7 +188,7 @@ function classify(opts = {}) {
     const neighbours = [...new Set(me.requires)].filter((r) => byTo.has(r)).map((r) => byTo.get(r));   // a file required twice is one neighbour
     const row = { leaf: lf, from: f.From, to: f.To, state: null, detail: '', neighbours: neighbours.map((n) => leaf(n.To)),
       bytes: !me.present ? 'ABSENT' : me.same ? 'ok' : 'DRIFT' };   // install.ps1 -Check's own three words, for the agreement test
-    const holdHere = f.Hold && typeof f.Hold === 'string' && (!f.HoldOn || [].concat(f.HoldOn).length === 0 || [].concat(f.HoldOn).includes(machine));
+    const holdHere = heldOn(f, machine);
     const elsewhere = cmds.find((c) => leaf(c.path) === lf && normPath(c.path) !== installedAt(f.To));
     if (holdHere) {
       const until = f.HoldUntil ? new Date(`${f.HoldUntil}T23:59:59`) : null;
@@ -279,6 +286,6 @@ function main(argv) {
   return range && rows.some((r) => FAILING.has(r.state)) ? 1 : 0;
 }
 
-module.exports = { classify, summary, scope, tables, blockLines, readManifest, commands, blobOf, requiresOf, machineTag, FAILING };
+module.exports = { classify, summary, scope, tables, blockLines, parseManifest, readManifest, heldOn, commandPath, commands, blobOf, requiresOf, machineTag, FAILING };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
