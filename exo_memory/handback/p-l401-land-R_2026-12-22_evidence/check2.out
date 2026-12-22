@@ -1,0 +1,19 @@
+tree: 3a3a517922e1f4a0c5398fc5fa09d2fb77a6316b on r-l401-land2 dirty=0
+CARGO_TARGET_DIR=C:\consonance-scratch\.build\R CONSONANCE_DREAM=unset
+start 06:14:43
+STEP cargo-no-run RC 0 SECS 26 (06:15:09)
+halves start 06:15:09
+STEP cargo-test RC 0 SECS 113 (06:17:02)
+STEP touched-js RC 1 SECS 173 (06:18:02)
+TAP actors.evidence rc=1 secs=1 ok=5 notok=2
+TAP carrier-drift rc=1 secs=28 ok=57 notok=3
+TAP consumer-relabel rc=0 secs=2 ok=34 notok=0
+TAP heavy-run rc=0 secs=56 ok=153 notok=0
+TAP portable-paths rc=1 secs=6 ok=41 notok=2
+WALL 266s (halves only)
+tree after halves: dirty=0
+STEP cargo-release RC 0 SECS 52 (06:20:27)
+-rwxr-xr-x 2 - - 17235968 Dec 22 06:20 C:/consonance-scratch/.build/R/release/consonance.exe
+tree after build: dirty=0
+WORST 1
+heavy-run exit 1

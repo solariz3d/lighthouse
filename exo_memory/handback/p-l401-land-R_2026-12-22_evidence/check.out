@@ -1,0 +1,14 @@
+tree: aa5d6d713ffc431fa2e58996525bc758773911b8 dirty=0
+CARGO_TARGET_DIR=C:\consonance-scratch\.build\R CONSONANCE_DREAM=unset
+start 05:52:09
+STEP cargo-no-run RC 0 SECS 40 (05:52:49)
+halves start 05:52:49
+STEP cargo-test RC 0 SECS 149 (05:55:18)
+STEP js-suite RC 1 SECS 214 (05:56:23)
+WALL 214s (halves only)
+tree after halves: dirty=0
+STEP cargo-release RC 0 SECS 97 (05:58:00)
+-rwxr-xr-x 2 - - 17235968 Dec 22 05:58 C:/consonance-scratch/.build/R/release/consonance.exe
+tree after build: dirty=0
+WORST 1
+heavy-run exit 1

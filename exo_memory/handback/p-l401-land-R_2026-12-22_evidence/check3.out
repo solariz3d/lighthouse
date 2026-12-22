@@ -1,0 +1,6 @@
+tree: 45ce515a1b3837cce79c68297492511084a321c1 on r-l401-land2 dirty=0 start 06:21:54
+STEP touched RC 0 SECS 26 (06:22:20)
+TAP portable-paths rc=1 secs=4 ok=41 notok=2
+TAP carrier-drift rc=1 secs=25 ok=57 notok=3
+tree after: dirty=0 end 06:22:51
+heavy-run exit 0
