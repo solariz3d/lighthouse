@@ -4,21 +4,32 @@
 // actuator"). Run with `cargo test`.
 use std::fs;
 
-/// The app's own source. The crate root's code is in main.rs and the files it pulls in with `include!("<name>.rs");`: those
-/// files first, in the order main.rs names them, then main.rs last, which is the order the crate's own tests join them in. A
-/// check that read main.rs alone would pass by finding nothing once the code it looks for had moved.
+/// The app's own source. The crate root's code is in main.rs and the files it pulls in with `include!("<name>.rs");`. It is
+/// joined as the crate's own tests join it (`read_app_src` in main.rs): each of those files' code, in the order main.rs names
+/// them, then main.rs whole, then each file's tests (what is below its tests line). A check that read main.rs alone would pass
+/// by finding nothing once the code it looks for had moved.
 fn app_src() -> String {
+    const TESTS_BELOW: &str = "// ---- tests: everything below this line is the tests of this file's code. A reader of the app's source joins it after all the code. ----";
     let main = fs::read_to_string("src/main.rs").expect("read src/main.rs");
-    let mut all = String::new();
+    let cut = format!("\n{TESTS_BELOW}\n");
+    let (mut code, mut tests) = (String::new(), String::new());
     for line in main.lines() {
         if let Some(name) = line.strip_prefix("include!(\"").and_then(|l| l.strip_suffix("\");")) {
-            all.push_str(&fs::read_to_string(format!("src/{name}")).unwrap_or_else(|e| panic!("read src/{name}: {e}")));
-            if !all.ends_with('\n') {
-                all.push('\n');
+            let mut text = fs::read_to_string(format!("src/{name}")).unwrap_or_else(|e| panic!("read src/{name}: {e}"));
+            if !text.ends_with('\n') {
+                text.push('\n');
+            }
+            match text.split_once(&cut) {
+                Some((above, below)) => {
+                    code.push_str(above);
+                    code.push('\n');
+                    tests.push_str(below);
+                }
+                None => code.push_str(&text),
             }
         }
     }
-    all + &main
+    code + &main + &tests
 }
 
 /// Source files that live in the Control or Sensor planes and must hold no actuator handle.

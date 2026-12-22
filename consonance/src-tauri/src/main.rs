@@ -51,24 +51,45 @@ mod test_scratch;  // test folders that remove themselves on drop (A, D299)
 // tests read that source as TEXT, to find a function, a string or a count. One that still read main.rs alone would pass by
 // finding nothing once the code it looks for had moved, so every such reader asks here.
 
-/// The files, in the order the readers join them: the files split out, then main.rs LAST. `fn main()` was the end of the one
-/// file, and a reader that slices from it to the end still gets main and what follows it. `tools/app-src.js` holds the same
-/// list for the JS readers, and its test holds the two lists and the `include!` lines equal.
+/// The files, in the order the readers join their code (`read_app_src`): the files split out, then main.rs LAST. `fn main()` was
+/// the end of the one file, and a reader that slices from it to the end still gets main and the tests that follow it, not six
+/// files of other code. `tools/app-src.js` holds the same list for the JS readers, and its test holds the two lists and the
+/// `include!` lines equal.
 #[cfg(test)]
 const APP_FILES: &[&str] = &["main.rs"];
 
-/// The app's own source read from disk: every file in `APP_FILES`, joined in that order.
+/// The line in a split-out file that its tests are below. The code is above it, in the order it stood in main.rs; the test modules
+/// below it, in theirs.
+#[cfg(test)]
+const TESTS_BELOW: &str = "// ---- tests: everything below this line is the tests of this file's code. A reader of the app's source joins it after all the code. ----";
+
+/// The app's own source read from disk, joined CODE FIRST, TESTS LAST: each split-out file's code in the order of `APP_FILES`,
+/// then main.rs whole, then each split-out file's tests.
+///
+/// WHY NOT FILE AFTER FILE. A test that searches the source for `fn name(` takes the first match, and the test's own text holds
+/// that string. In the one file every definition stood before the tests that quote it. Joined file after file, a test in one
+/// file would come before the code of the next, find itself, and pass or fail on its own text. With all code before all moved
+/// tests, a test can live in the file of the code it tests and still find any function of any file first.
 #[cfg(test)]
 fn read_app_src() -> std::io::Result<String> {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
-    let mut all = String::new();
+    let cut = format!("\n{TESTS_BELOW}\n");
+    let (mut code, mut tests) = (String::new(), String::new());
     for f in APP_FILES {
-        all.push_str(&fs::read_to_string(dir.join(f))?);
-        if !all.ends_with('\n') {
-            all.push('\n');
+        let mut text = fs::read_to_string(dir.join(f))?;
+        if !text.ends_with('\n') {
+            text.push('\n');
+        }
+        match text.split_once(&cut) {
+            Some((above, below)) if *f != "main.rs" => {
+                code.push_str(above);
+                code.push('\n');
+                tests.push_str(below);
+            }
+            _ => code.push_str(&text),
         }
     }
-    Ok(all)
+    Ok(code + &tests)
 }
 
 /// `read_app_src`, read once: for the readers that used to take the file at compile time.
@@ -95,6 +116,37 @@ fn read_src(file: &str) -> std::io::Result<String> {
 fn app_paths() -> &'static [String] {
     static PATHS: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
     PATHS.get_or_init(|| APP_FILES.iter().map(|f| format!("src/{f}")).collect())
+}
+
+#[cfg(test)]
+mod app_src_tests {
+    /// Code first, tests last, and every line of every file once: the two things every reader of the source leans on.
+    #[test]
+    fn the_join_puts_a_split_out_files_tests_after_all_the_code_and_loses_no_line() {
+        let joined = crate::read_app_src().expect("read the app's source");
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+        let cut = format!("\n{}\n", crate::TESTS_BELOW);
+        let main_at = joined.find("\nfn main() {").expect("fn main is in the joined text");
+        let mut lines = 0usize;
+        for f in crate::APP_FILES {
+            let text = std::fs::read_to_string(dir.join(f)).expect("read a listed file");
+            if *f == "main.rs" {
+                lines += text.lines().count();
+                continue;
+            }
+            lines += text.lines().filter(|l| *l != crate::TESTS_BELOW).count();
+            match text.split_once(&cut) {
+                Some((above, below)) => {
+                    assert!(!above.contains("\n#[cfg(test)]\nmod "), "{f}: a test module is above its tests line, so it is joined as code");
+                    let first = below.lines().find(|l| l.starts_with("mod ")).unwrap_or_else(|| panic!("{f}: a tests line with no test module below it"));
+                    let at = joined.find(&format!("\n{first}\n")).unwrap_or_else(|| panic!("{f}: `{first}` is not in the joined text"));
+                    assert!(at > main_at, "{f}: `{first}` is joined before main.rs's code, where it can be found ahead of the code a test looks for");
+                }
+                None => assert!(!text.contains("\n#[cfg(test)]\nmod "), "{f}: test modules and no tests line, so they are joined as code"),
+            }
+        }
+        assert_eq!(joined.lines().count(), lines, "the joined text is not the files' own lines, each once");
+    }
 }
 
 // the shared MCP control-plane port (0 = not started); read when launching panes

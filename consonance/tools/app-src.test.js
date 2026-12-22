@@ -37,15 +37,56 @@ function assertSameList(mainText, list) {
   }
 }
 
-test('the text is each file\'s text, in the order of the list', () => {
+test('the text is every file\'s text: the code in the order of the list, then the tests', () => {
   const real = A.APP_FILES.map((f) => fs.readFileSync(path.join(A.SRC_DIR, f), 'utf8')).map((s) => (s.endsWith('\n') ? s : s + '\n'));
-  assert.ok(A.readAppSrc() === real.join(''), 'readAppSrc() is not the listed files joined in order');
-  assert.match(A.readAppSrc(), /^fn main\(\)/m, 'the app\'s own source has no fn main: this is not the app');
+  const joined = A.readAppSrc();
+  // every line of every file is in it, once, and nothing else: only the tests lines are gone
+  const lines = (t) => t.split('\n').filter((l) => l.replace(/\r$/, '') !== A.TESTS_BELOW).sort();
+  assert.deepStrictEqual(lines(joined), lines(real.join('')), 'readAppSrc() is not the listed files\' lines');
+  assert.match(joined, /^fn main\(\)/m, 'the app\'s own source has no fn main: this is not the app');
   const dir = srcDir({ 'zeta.rs': 'fn z() {}', 'alpha.rs': 'fn a() {}\n', 'main.rs': 'fn main() {}\n', 'other.rs': 'fn unlisted() {}\n' });
   withFiles(['zeta.rs', 'alpha.rs', 'main.rs'], () => {
-    assert.strictEqual(A.readAppSrc(dir), 'fn z() {}\nfn a() {}\nfn main() {}\n');
+    assert.strictEqual(A.readAppSrc(dir), 'fn z() {}\nfn a() {}\nfn main() {}\n', 'with no tests line a file is all code, in list order');
     assert.deepStrictEqual(A.appFiles(dir), ['zeta.rs', 'alpha.rs', 'main.rs'].map((f) => path.join(dir, f)));
   });
+});
+
+test('code first, tests last: a file\'s tests are joined after every file\'s code, main.rs whole', () => {
+  const T = A.TESTS_BELOW;
+  const dir = srcDir({
+    'one.rs': 'fn one() {}\n' + T + '\nmod one_tests { "fn two(" }\n',
+    'two.rs': 'fn two() {}\n' + T + '\nmod two_tests { "fn main(" }\n',
+    'plain.rs': 'fn plain() {}\n',
+    'main.rs': 'fn main() {}\nmod main_tests {}\n',
+  });
+  withFiles(['one.rs', 'two.rs', 'plain.rs', 'main.rs'], () => {
+    const s = A.readAppSrc(dir);
+    assert.strictEqual(s, 'fn one() {}\nfn two() {}\nfn plain() {}\nfn main() {}\nmod main_tests {}\nmod one_tests { "fn two(" }\nmod two_tests { "fn main(" }\n');
+    // the point of it: the first match of a signature is its definition, not the test of another file that quotes it
+    assert.ok(s.indexOf('fn two(') < s.indexOf('one_tests') && s.indexOf('fn main(') < s.indexOf('two_tests'));
+  });
+  // CRLF on disk: the cut is the same, and the line endings stay as they are
+  const crlf = srcDir({ 'one.rs': 'fn one() {}\r\n' + T + '\r\nmod one_tests {}\r\n', 'main.rs': 'fn main() {}\r\n' });
+  withFiles(['one.rs', 'main.rs'], () => assert.strictEqual(A.readAppSrc(crlf), 'fn one() {}\r\nfn main() {}\r\nmod one_tests {}\r\n'));
+  // a tests line in main.rs cuts nothing: main.rs is taken whole
+  const inMain = srcDir({ 'main.rs': 'fn main() {}\n' + T + '\nmod t {}\n' });
+  withFiles(['main.rs'], () => assert.strictEqual(A.readAppSrc(inMain), 'fn main() {}\n' + T + '\nmod t {}\n'));
+});
+
+test('the tests line is the same one in main.rs, in the arch test and here', () => {
+  const quoted = JSON.stringify(A.TESTS_BELOW);
+  const main = fs.readFileSync(path.join(A.SRC_DIR, 'main.rs'), 'utf8');
+  const arch = fs.readFileSync(path.join(A.SRC_DIR, '..', 'tests', 'arch_test.rs'), 'utf8');
+  assert.ok(main.includes('const TESTS_BELOW: &str = ' + quoted + ';'), 'main.rs cuts on another line');
+  assert.ok(arch.includes('const TESTS_BELOW: &str = ' + quoted + ';'), 'arch_test.rs cuts on another line');
+  // and every split-out file that has test modules has the line, once, as a whole line
+  for (const f of A.APP_FILES.filter((f) => f !== 'main.rs')) {
+    const text = fs.readFileSync(path.join(A.SRC_DIR, f), 'utf8');
+    const n = text.split(/\r?\n/).filter((l) => l === A.TESTS_BELOW).length;
+    const hasTests = /^#\[cfg\(test\)\]\r?\nmod \w+ \{/m.test(text);
+    assert.strictEqual(n, hasTests ? 1 : 0, f + ': ' + n + ' tests line(s) for a file that ' + (hasTests ? 'has' : 'has no') + ' test modules');
+    if (n) assert.ok(!/^#\[cfg\(test\)\]\r?\nmod \w+ \{/m.test(text.slice(0, text.indexOf(A.TESTS_BELOW))), f + ': a test module is above the tests line');
+  }
 });
 
 test('main.rs is the last file, and no file is listed twice', () => {
