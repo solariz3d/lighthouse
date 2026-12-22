@@ -2385,20 +2385,6 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(reopen_seat(None, \"committee\", &rec, \"c88002b1-74d8\"), (pane_exit::Seat::Committee, Some(\"C:/Consonance/instances/sibling-a\".to_string())));",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(reopen_seat(None, \"committee\", &rec, \"c88002b1-74d8\"), (pane_exit::Seat::Committee, Some(\"C:/Consonance/instances/sibling-a\".to_string())));\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(reopen_seat(Some(\"C:/main\".to_string()), \"main\", &[], MAIN_SID), (pane_exit::Seat::Fixed, Some(\"C:/main\".to_string())));",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(reopen_seat(Some(\"C:/main\".to_string()), \"main\", &[], MAIN_SID), (pane_exit::Seat::Fixed, Some(\"C:/main\".to_string())));\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "assert_eq!(role_for_kept(r\"C:\\Consonance\\instances-evil\\x\", inst), \"human\");",
       "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(role_for_kept(r\"C:\\Consonance\\instances-evil\\x\", inst), \"human\");\u0000#1"
     },
@@ -2427,34 +2413,6 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(scratch_root_from(None, Some(&format!(\"\\u{feff}{cfg}\"))), Some(PathBuf::from(r\"C:\\consonance-scratch\")), \"a BOM is read past\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(scratch_root_from(None, Some(&format!(\"\\u{feff}{cfg}\"))), Some(PathBuf::from(r\"C:\\consonance-scratch\")), \"a BOM is read past\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(scratch_root_from(None, Some(cfg)), Some(PathBuf::from(r\"C:\\consonance-scratch\")));",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(scratch_root_from(None, Some(cfg)), Some(PathBuf::from(r\"C:\\consonance-scratch\")));\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(scratch_root_from(Some(\" \".into()), Some(cfg)), Some(PathBuf::from(r\"C:\\consonance-scratch\")), \"a blank env is unset\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(scratch_root_from(Some(\" \".into()), Some(cfg)), Some(PathBuf::from(r\"C:\\consonance-scratch\")), \"a blank env is unset\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(scratch_root_from(Some(r\"D:\\s\".into()), Some(cfg)), Some(PathBuf::from(r\"D:\\s\")));",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(scratch_root_from(Some(r\"D:\\s\".into()), Some(cfg)), Some(PathBuf::from(r\"D:\\s\")));\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "assert!(!is_fresh_dir_name(r\"C:\\Consonance\\instances\\fresh-x\\sibling-a\"));",
       "key": "consonance/src-tauri/src/main.rs\u0000assert!(!is_fresh_dir_name(r\"C:\\Consonance\\instances\\fresh-x\\sibling-a\"));\u0000#1"
     },
@@ -2464,13 +2422,6 @@
       "verdict": "BENIGN-TEST",
       "text": "assert!(!is_fresh_dir_name(r\"C:\\Consonance\\instances\\sibling-0845a868\"));",
       "key": "consonance/src-tauri/src/main.rs\u0000assert!(!is_fresh_dir_name(r\"C:\\Consonance\\instances\\sibling-0845a868\"));\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert!(!super::reopen_resumes(\"00000000-dead-4000-8000-no-such-pane\", \"C:\\\\no\\\\such\\\\dir\\\\for\\\\a\\\\test\"));",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert!(!super::reopen_resumes(\"00000000-dead-4000-8000-no-such-pane\", \"C:\\\\no\\\\such\\\\dir\\\\for\\\\a\\\\test\"));\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2497,20 +2448,6 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "let cfg = r#\"{\"scratch_dir\":\"C:\\\\consonance-scratch\",\"data_dir\":\"C:\\\\Consonance\\\\data\"}\"#;",
-      "key": "consonance/src-tauri/src/main.rs\u0000let cfg = r#\"{\"scratch_dir\":\"C:\\\\consonance-scratch\",\"data_dir\":\"C:\\\\Consonance\\\\data\"}\"#;\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let cwd = \"C:\\\\Consonance\\\\instances\\\\sibling-07b8a48f\";",
-      "key": "consonance/src-tauri/src/main.rs\u0000let cwd = \"C:\\\\Consonance\\\\instances\\\\sibling-07b8a48f\";\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "let inst = Path::new(r\"C:\\Consonance\\instances\");",
       "key": "consonance/src-tauri/src/main.rs\u0000let inst = Path::new(r\"C:\\Consonance\\instances\");\u0000#1"
     },
@@ -2532,13 +2469,6 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "let kept = vec![KeptPane { pane: \"k1\".into(), cwd: \"C:\\\\x\".into(), label: String::new() }];",
-      "key": "consonance/src-tauri/src/main.rs\u0000let kept = vec![KeptPane { pane: \"k1\".into(), cwd: \"C:\\\\x\".into(), label: String::new() }];\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "let out = \"consonance close · D · C:\\\\data -> C:\\\\state\\n published: main 1a2b3c4 -> origin (was 9486b30)\\n remote confirms: refs/heads/main = 1a2b3c4 (asked the remote, not the push)\\n\";",
       "key": "consonance/src-tauri/src/main.rs\u0000let out = \"consonance close · D · C:\\\\data -> C:\\\\state\\n published: main 1a2b3c4 -> origin (was 9486b30)\\n remote confirms: refs/heads/main = 1a2b3c4 (asked the remote, not the push)\\n\";\u0000#1"
     },
@@ -2548,34 +2478,6 @@
       "verdict": "BENIGN-TEST",
       "text": "let private = plan(BUILDER, \"consonance/private/zz_secret.md\", Some(\"C:/r/consonance/private/zz_secret.md\"), &held()).expect_err(\"private\");",
       "key": "consonance/src-tauri/src/main.rs\u0000let private = plan(BUILDER, \"consonance/private/zz_secret.md\", Some(\"C:/r/consonance/private/zz_secret.md\"), &held()).expect_err(\"private\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let rec = [kept(\"c88002b1-74d8\", \"C:/Consonance/instances/sibling-a\"), kept(\"blank\", \" \"), kept(\"room\", \"C:/rooms/x\")];",
-      "key": "consonance/src-tauri/src/main.rs\u0000let rec = [kept(\"c88002b1-74d8\", \"C:/Consonance/instances/sibling-a\"), kept(\"blank\", \" \"), kept(\"room\", \"C:/rooms/x\")];\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let root = Path::new(r\"C:\\consonance-scratch\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000let root = Path::new(r\"C:\\consonance-scratch\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let root = Path::new(r\"C:\\consonance-scratch\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000let root = Path::new(r\"C:\\consonance-scratch\");\u0000#2"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let root = Path::new(r\"C:\\consonance-scratch\");",
-      "key": "consonance/src-tauri/src/main.rs\u0000let root = Path::new(r\"C:\\consonance-scratch\");\u0000#3"
     },
     {
       "file": "consonance/src-tauri/src/mcp.rs",
@@ -2744,6 +2646,104 @@
       "verdict": "BENIGN-TEST",
       "text": "PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")",
       "key": "consonance/src-tauri/src/retire.rs\u0000PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(reopen_seat(None, \"committee\", &rec, \"c88002b1-74d8\"), (pane_exit::Seat::Committee, Some(\"C:/Consonance/instances/sibling-a\".to_string())));",
+      "key": "consonance/src-tauri/src/seats.rs\u0000assert_eq!(reopen_seat(None, \"committee\", &rec, \"c88002b1-74d8\"), (pane_exit::Seat::Committee, Some(\"C:/Consonance/instances/sibling-a\".to_string())));\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(reopen_seat(Some(\"C:/main\".to_string()), \"main\", &[], MAIN_SID), (pane_exit::Seat::Fixed, Some(\"C:/main\".to_string())));",
+      "key": "consonance/src-tauri/src/seats.rs\u0000assert_eq!(reopen_seat(Some(\"C:/main\".to_string()), \"main\", &[], MAIN_SID), (pane_exit::Seat::Fixed, Some(\"C:/main\".to_string())));\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(scratch_root_from(None, Some(&format!(\"\\u{feff}{cfg}\"))), Some(PathBuf::from(r\"C:\\consonance-scratch\")), \"a BOM is read past\");",
+      "key": "consonance/src-tauri/src/seats.rs\u0000assert_eq!(scratch_root_from(None, Some(&format!(\"\\u{feff}{cfg}\"))), Some(PathBuf::from(r\"C:\\consonance-scratch\")), \"a BOM is read past\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(scratch_root_from(None, Some(cfg)), Some(PathBuf::from(r\"C:\\consonance-scratch\")));",
+      "key": "consonance/src-tauri/src/seats.rs\u0000assert_eq!(scratch_root_from(None, Some(cfg)), Some(PathBuf::from(r\"C:\\consonance-scratch\")));\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(scratch_root_from(Some(\" \".into()), Some(cfg)), Some(PathBuf::from(r\"C:\\consonance-scratch\")), \"a blank env is unset\");",
+      "key": "consonance/src-tauri/src/seats.rs\u0000assert_eq!(scratch_root_from(Some(\" \".into()), Some(cfg)), Some(PathBuf::from(r\"C:\\consonance-scratch\")), \"a blank env is unset\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(scratch_root_from(Some(r\"D:\\s\".into()), Some(cfg)), Some(PathBuf::from(r\"D:\\s\")));",
+      "key": "consonance/src-tauri/src/seats.rs\u0000assert_eq!(scratch_root_from(Some(r\"D:\\s\".into()), Some(cfg)), Some(PathBuf::from(r\"D:\\s\")));\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert!(!super::reopen_resumes(\"00000000-dead-4000-8000-no-such-pane\", \"C:\\\\no\\\\such\\\\dir\\\\for\\\\a\\\\test\"));",
+      "key": "consonance/src-tauri/src/seats.rs\u0000assert!(!super::reopen_resumes(\"00000000-dead-4000-8000-no-such-pane\", \"C:\\\\no\\\\such\\\\dir\\\\for\\\\a\\\\test\"));\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let cfg = r#\"{\"scratch_dir\":\"C:\\\\consonance-scratch\",\"data_dir\":\"C:\\\\Consonance\\\\data\"}\"#;",
+      "key": "consonance/src-tauri/src/seats.rs\u0000let cfg = r#\"{\"scratch_dir\":\"C:\\\\consonance-scratch\",\"data_dir\":\"C:\\\\Consonance\\\\data\"}\"#;\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let cwd = \"C:\\\\Consonance\\\\instances\\\\sibling-07b8a48f\";",
+      "key": "consonance/src-tauri/src/seats.rs\u0000let cwd = \"C:\\\\Consonance\\\\instances\\\\sibling-07b8a48f\";\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let kept = vec![KeptPane { pane: \"k1\".into(), cwd: \"C:\\\\x\".into(), label: String::new() }];",
+      "key": "consonance/src-tauri/src/seats.rs\u0000let kept = vec![KeptPane { pane: \"k1\".into(), cwd: \"C:\\\\x\".into(), label: String::new() }];\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let rec = [kept(\"c88002b1-74d8\", \"C:/Consonance/instances/sibling-a\"), kept(\"blank\", \" \"), kept(\"room\", \"C:/rooms/x\")];",
+      "key": "consonance/src-tauri/src/seats.rs\u0000let rec = [kept(\"c88002b1-74d8\", \"C:/Consonance/instances/sibling-a\"), kept(\"blank\", \" \"), kept(\"room\", \"C:/rooms/x\")];\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let root = Path::new(r\"C:\\consonance-scratch\");",
+      "key": "consonance/src-tauri/src/seats.rs\u0000let root = Path::new(r\"C:\\consonance-scratch\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let root = Path::new(r\"C:\\consonance-scratch\");",
+      "key": "consonance/src-tauri/src/seats.rs\u0000let root = Path::new(r\"C:\\consonance-scratch\");\u0000#2"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let root = Path::new(r\"C:\\consonance-scratch\");",
+      "key": "consonance/src-tauri/src/seats.rs\u0000let root = Path::new(r\"C:\\consonance-scratch\");\u0000#3"
     },
     {
       "file": "consonance/tools/agreement-spread.js",
