@@ -293,6 +293,7 @@ test('(e) a clean worktree whose every patch is in main, idle over 24 h, is remo
     const cp = repoWithWorktree(s, 'picked', false);   // its one commit lands on main under a NEW id, the way the chair lands: not an ancestor, but git cherry says every patch is in
     put(path.join(cp.repo, 'other.txt')); git(cp.repo, 'add', 'other.txt'); git(cp.repo, 'commit', '-q', '-m', 'main moved on');   // else the pick, same second and parent, is the SAME commit
     git(cp.repo, 'cherry-pick', git(cp.wt, 'rev-parse', 'HEAD'));
+    git(cp.repo, 'update-ref', 'refs/remotes/origin/b-picked', git(cp.wt, 'rev-parse', 'HEAD'));   // D762: pushed; a commit only on this machine keeps its worktree
     assert.notEqual(spawnSync('git', ['-C', cp.wt, 'merge-base', '--is-ancestor', 'HEAD', 'main']).status, 0, 'the row needs a HEAD that is NOT an ancestor of main');
     for (const w of [anc, cp]) ageWt(w.wt, 3);
     const p = J.plan(s.opts());
@@ -318,7 +319,7 @@ test('(e) kept, each with its reason and still on disk: dirty, untracked, unland
     fs.writeFileSync(path.join(w.dirty.wt, 'a.txt'), 'changed');
     put(path.join(w.untracked.wt, 'new.txt'));
     const outside = put(path.join(s.root, 'shared-reads', 'keep.txt'));
-    fs.symlinkSync(path.dirname(outside), path.join(w.linked.wt, 'reads'), 'junction');
+    fs.symlinkSync(path.dirname(outside), path.join(w.linked.wt, 'reads'), 'junction'); put(path.join(w.linked.repo, '.git', 'info', 'exclude'), 'reads\n');   // ignored, so the link is the only reason
     for (const k of Object.keys(w)) ageWt(w[k].wt, 3);
     put(path.join(w.young.wt, 'fresh.txt'), 'x'); git(w.young.wt, 'add', 'fresh.txt'); git(w.young.wt, 'commit', '-q', '-m', 'fresh');
     git(w.young.repo, 'merge', '-q', '--ff-only', 'b-young');   // landed, clean, but worked in an hour ago
@@ -893,4 +894,206 @@ test('GUARD (a) a folder with a part inside that cannot be read is kept', () => 
     const p = J.plan(s.opts()); fs.readdirSync = real;
     assert.deepEqual(paths(p.classes.a), []);
   } finally { fs.readdirSync = real; scratch.rm(s.root); }
+});
+
+// ---- D762: in use means somebody works there; build folders outside any worktree; what is never the janitor's ----
+/** Fake Claude folders: thread(rel, daysOld, entries) writes one transcript. An entry is { cmd | write | cwd | printed | said, days }. */
+function threads(s) {
+  const projects = path.join(s.root, 'claude-projects'), attic = path.join(s.root, 'claude-attic');
+  for (const d of [projects, attic]) fs.mkdirSync(d, { recursive: true });
+  const line = (e) => {
+    const tool = (name, input) => ({ type: 'assistant', message: { content: [{ type: 'tool_use', name, input }] } });
+    const j = e.cmd ? tool('Bash', { command: e.cmd }) : e.write ? tool('Write', { file_path: e.write, content: 'x' }) : e.cwd ? { type: 'user', cwd: e.cwd, message: { content: 'go' } }
+      : e.said ? { type: 'assistant', message: { content: [{ type: 'text', text: 'a tool_use later, ' + e.said }] } }
+      : { type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 't', content: e.printed }] }, toolUseResult: { stdout: e.printed } };
+    return JSON.stringify({ timestamp: new Date(NOW - (e.days || 0) * DAY).toISOString(), ...j });
+  };
+  const thread = (root, rel, days, entries) => { const f = put(path.join(root, ...rel.split('/')), entries.map(line).join('\n') + '\n'); age(f, days); return f; };
+  return { projects, attic, thread, opts: (x = {}) => s.opts({ paneText: null, claudeProjects: projects, claudeAttic: attic, ...x }) };
+}
+const LIVE = 'C--Consonance-instances-x/s1.jsonl';
+
+test('(e) a worktree whose path was only printed or spoken of is not in use, and is removed', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-shown', true), T = threads(s); ageWt(w.wt, 3);
+    T.thread(T.projects, LIVE, 0.1, [{ printed: `worktree ${w.wt}\nHEAD abc` }, { said: w.wt }]);
+    const r = J.apply(J.plan(T.opts()), T.opts());
+    assert.deepEqual([r.errors, fs.existsSync(w.wt)], [[], false]);
+  } finally { scratch.rm(s.root); }
+});
+
+for (const [what, entry] of [['a command run in it', (p) => ({ cmd: `cd "${p}" && git log` })], ['a Git Bash path in a command', (p) => ({ cmd: 'ls /' + p[0].toLowerCase() + p.slice(2).replace(/\\/g, '/') })], ['a file written in it', (p) => ({ write: path.join(p, 'a.txt') })], ['a shell standing in it', (p) => ({ cwd: path.join(p, 'src') })], ['a pattern that covers it', (p) => ({ cmd: `ls ${p.slice(0, -2)}*` })]]) {
+  test('(e) in use: ' + what + ' keeps the worktree', () => {
+    const s = sandbox();
+    try {
+      const w = repoWithWorktree(s, 'lap-used', true), T = threads(s); ageWt(w.wt, 3);
+      T.thread(T.projects, LIVE, 0.1, [entry(w.wt)]);
+      assert.deepEqual(J.plan(T.opts()).kept.e['a live pane is working in it'], [w.wt]);
+    } finally { scratch.rm(s.root); }
+  });
+}
+
+test('(e) in use: work in lap-10 does not keep lap-1', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-1', true), T = threads(s); ageWt(w.wt, 3);
+    T.thread(T.projects, LIVE, 0.1, [{ cmd: `cd ${w.wt}0 && git log; cd ${w.wt}-target` }]);
+    assert.deepEqual(paths(J.plan(T.opts()).classes.e), [w.wt]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) in use: a builder quiet for two days keeps the folder its current thread works in', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-quiet', true), T = threads(s); ageWt(w.wt, 4);
+    const f = T.thread(T.projects, LIVE, 2, [{ cmd: `cd ${w.wt}`, days: 2.5 }]);
+    assert.deepEqual(J.plan(T.opts()).kept.e['a live pane is working in it'], [w.wt]);
+    age(f, 4);
+    assert.deepEqual(paths(J.plan(T.opts()).classes.e), [w.wt], 'control: a thread nobody has written to for four days keeps nothing');
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) in use: what a helper did, in its own transcript, keeps the worktree', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-helper', true), T = threads(s); ageWt(w.wt, 3);
+    T.thread(T.projects, 'C--Consonance-instances-x/s1/subagents/agent-1.jsonl', 0.1, [{ cmd: `cd ${w.wt}` }]);
+    assert.deepEqual(J.plan(T.opts()).kept.e['a live pane is working in it'], [w.wt]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) in use: a thread set aside when its seat started fresh counts for 24 h, and no longer', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-attic', true), old = repoWithWorktree(s, 'lap-attic-old', true), T = threads(s); for (const x of [w, old]) ageWt(x.wt, 3);
+    T.thread(T.attic, 'C--Consonance-instances-x/s1.20261010-010101-1.jsonl', 0.1, [{ cmd: `cd ${old.wt}`, days: 1.5 }, { cmd: `cd ${w.wt}`, days: 0.5 }]);
+    const p = J.plan(T.opts());
+    assert.deepEqual(p.kept.e['a live pane is working in it'], [w.wt]); assert.deepEqual(paths(p.classes.e), [old.wt]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) in use: a transcript line half written at that moment counts whole', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-half', true), T = threads(s); ageWt(w.wt, 3);
+    const f = T.thread(T.projects, LIVE, 0.1, []); fs.writeFileSync(f, `{"cwd":"x","message":{"content":[{"type":"tool_use","input":{"command":"cd ${w.wt.replace(/\\/g, '\\\\')}`); age(f, 0.1);
+    assert.deepEqual(J.plan(T.opts()).kept.e['a live pane is working in it'], [w.wt]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(d)(e) when a transcript cannot be read, or there are none where they should be, nothing is removed', () => {
+  const s = sandbox(), real = fs.readFileSync;
+  try {
+    const w = repoWithWorktree(s, 'lap-blind', true), b = target(path.join(s.wts, 'lap-blind-target')), T = threads(s); ageWt(w.wt, 3); age(b, 3);
+    const f = T.thread(T.projects, LIVE, 0.1, [{ cmd: 'ls' }]);
+    fs.readFileSync = (p, ...a) => { if (p === f) { const e = new Error('no'); e.code = 'EPERM'; throw e; } return real(p, ...a); };
+    const p = J.plan(T.opts()); fs.readFileSync = real;
+    assert.deepEqual([p.classes.d, p.classes.e], [[], []]); assert.ok(Object.keys(p.kept.e).some((k) => /could not be read/.test(k)));
+    const q = J.plan(T.opts({ claudeProjects: path.join(s.root, 'nowhere') })); assert.deepEqual([q.classes.d, q.classes.e], [[], []]);
+    assert.equal(J.plan(T.opts()).classes.e.length, 1, 'control: readable, it goes');
+  } finally { fs.readFileSync = real; scratch.rm(s.root); }
+});
+
+test('(d) an idle build folder outside any worktree is deleted, whatever its name and up to three folders down, and each removal is a ledger line', () => {
+  const s = sandbox();
+  try {
+    const xs = [['lap-a-target'], ['lap-b', 'target'], ['lap-c', 'part', 'out']].map((p) => target(path.join(s.wts, ...p)));
+    const deep = target(path.join(s.wts, 'lap-d', '1', '2', 'target')), log = put(path.join(s.wts, 'lap-b', 'run.log'));
+    for (const x of [...xs, deep]) age(x, 3);
+    const p = J.plan(s.opts()), r = J.apply(p, s.opts());
+    assert.deepEqual(r.errors, []);
+    for (const x of xs) assert.equal(fs.existsSync(x), false, x);
+    assert.ok(fs.existsSync(deep) && fs.existsSync(log), 'too deep to look, and the lap folder\'s own files stay');
+    assert.deepEqual(ledger(s).map((l) => l.removed_build).filter(Boolean).sort(), xs.sort());
+  } finally { scratch.rm(s.root); }
+});
+
+test('(d) a build folder outside any worktree is kept, each for its reason: no marker, another tool\'s marker, a file cargo did not write, young, a link, a hold, a lock, in use', () => {
+  const s = sandbox();
+  try {
+    const T = threads(s), at = (n) => path.join(s.wts, n, 'target'), x = {};
+    for (const k of ['nomark', 'pytest', 'notes', 'young', 'linked', 'held', 'locked', 'used', 'free']) x[k] = target(at('lap-' + k));
+    fs.rmSync(path.join(x.nomark, 'CACHEDIR.TAG'));
+    fs.writeFileSync(path.join(x.pytest, 'CACHEDIR.TAG'), J.CARGO_TAG + '\n# This file is a cache directory tag created by pytest.\n');
+    put(path.join(x.notes, 'results.md'));
+    put(path.join(x.free, 'x86_64-pc-windows-msvc', 'debug', '.fingerprint', 'a')); put(path.join(x.free, 'fast', '.fingerprint', 'a'));   // a triple and a custom profile are cargo's
+    const out = put(path.join(s.root, 'precious', 'keep.txt')); fs.symlinkSync(path.dirname(out), path.join(x.linked, 'debug', 'l'), 'junction');
+    scratch.hold(path.dirname(x.held), 'the build is the evidence');
+    for (const [k, p] of Object.entries(x)) age(p, k === 'young' ? 0.5 : 3);
+    fs.writeFileSync(path.join(s.data, 'heavy-run.lock'), JSON.stringify({ pid: 1, tree: path.dirname(x.locked), token: 't' }));
+    T.thread(T.projects, LIVE, 0.1, [{ cmd: `CARGO_TARGET_DIR=${x.used} cargo test` }]);
+    const p = J.plan(T.opts());
+    assert.deepEqual(paths(p.classes.d), [x.free]);
+    const why = Object.fromEntries(Object.entries(p.kept.d).flatMap(([r, ps]) => ps.map((q) => [q, r])));
+    assert.match(why[x.notes], /did not write/); assert.match(why[x.young], /young/); assert.match(why[x.linked], /link/); assert.match(why[x.held], /hold/); assert.match(why[x.locked], /lock/); assert.match(why[x.used], /live pane/);
+    J.apply(p, T.opts());
+    for (const k of Object.keys(x)) assert.equal(fs.existsSync(x[k]), k !== 'free', k);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(d) a build folder that changes between the plan and the act is kept: work there since, a lock, a note put in it, its marker gone', () => {
+  const s = sandbox();
+  try {
+    const T = threads(s), x = {}; for (const k of ['used', 'locked', 'noted', 'nomark']) { x[k] = target(path.join(s.wts, 'lap-' + k, 'target')); age(x[k], 3); }
+    const p = J.plan(T.opts()); assert.equal(p.classes.d.length, 4);
+    T.thread(T.projects, LIVE, 0, [{ cmd: `cd ${path.dirname(x.used)} && ls` }]);
+    fs.writeFileSync(path.join(s.data, 'heavy-run.lock'), JSON.stringify({ pid: 1, tree: path.dirname(x.locked), token: 't' }));
+    put(path.join(x.noted, 'n.md')); fs.rmSync(path.join(x.nomark, 'CACHEDIR.TAG')); for (const k of ['noted', 'nomark']) age(x[k], 3);
+    const r = J.apply(p, T.opts());
+    assert.equal(r.done.d.n, 0); for (const k of Object.keys(x)) assert.equal(fs.existsSync(x[k]), true, k);
+    assert.match(whys(r), /live pane/);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(d) the build folder of a worktree somebody works in is kept', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-dw', true), t = target(path.join(w.wt, 'target')), T = threads(s); ageGit(w.wt, 3); age(t, 3);
+    T.thread(T.projects, LIVE, 0.1, [{ cmd: `cd ${w.wt}` }]);
+    assert.deepEqual(J.plan(T.opts()).kept.d['a live pane is working in it'], [t]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('benches and .build are never the janitor\'s: not planned under an owned folder, not as an owned folder, and refused at the act', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'plain', true), at = (...p) => path.join(s.wts, ...p);
+    const bwt = at('benches', 'merge', 'wt'); git(w.repo, 'worktree', 'add', '-q', '-b', 'bench', bwt); ageWt(bwt, 9);
+    const keepers = [target(at('.build', 'A')), target(at('benches', 'cargo', 'target')), target(path.join(s.scr, 'benches', 'x'))]; for (const k of keepers) age(k, 9);
+    ageWt(w.wt, 9);
+    const o = s.opts({ worktreesDirs: [s.wts, s.scr, at('benches'), path.join(s.scr, 'benches', 'x')] }), p = J.plan(o);
+    assert.deepEqual([paths(p.classes.d), paths(p.classes.e)], [[], [w.wt]]);
+    assert.ok(p.notes.some((n) => /benches/.test(n)), 'an owned folder that is a bench is refused and said');
+    const forged = { at: p.at, classes: { a: [], b: [], c: [], d: keepers.map((k) => ({ path: k, root: path.dirname(k), lap: 'x', loose: true, bytes: 1 })), e: [{ path: bwt, root: s.wts, lap: 'benches', bytes: 1 }] } };
+    const r = J.apply(forged, o);
+    assert.equal(r.errors.length, 4); assert.ok(r.errors.every((e) => /never the janitor/.test(e.error)), JSON.stringify(r.errors));
+    for (const k of [...keepers, bwt]) assert.equal(fs.existsSync(k), true, k);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a landed, idle worktree inside a lap folder is removed, and the lap folder with its notes stays', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'home', true), inner = path.join(s.wts, 'lap-n', 'wt'), note = put(path.join(s.wts, 'lap-n', 'notes.md'));
+    git(w.repo, 'worktree', 'add', '-q', '-b', 'inner', inner); ageWt(inner, 3);
+    J.apply(J.plan(s.opts()), s.opts());
+    assert.deepEqual([fs.existsSync(inner), fs.existsSync(note)], [false, true]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a commit that is only on this machine keeps the worktree, at the plan and at the act: a detached merge, whose patches git cherry calls landed', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-only', true);
+    git(w.wt, 'checkout', '-q', '--detach'); git(w.wt, 'commit', '-q', '--allow-empty', '-m', 'side'); const side = git(w.wt, 'rev-parse', 'HEAD');
+    git(w.wt, 'checkout', '-q', '--detach', 'main'); git(w.wt, 'merge', '-q', '--no-ff', '--no-commit', side); put(path.join(w.wt, 'a.txt'), 'settled by hand in the merge'); git(w.wt, 'add', 'a.txt'); git(w.wt, 'commit', '-q', '-m', 'merge');
+    ageWt(w.wt, 3);
+    const p = J.plan(s.opts({ removalFacts: (wt) => ({ ...J.removalFacts(wt), unlanded: 0 }) }));   // cherry's blind spot, stated
+    assert.deepEqual(p.kept.e['a commit only on this machine'], [w.wt]);
+    const e = { path: w.wt, root: s.wts, lap: 'lap-only', bytes: 1, main: w.repo }, r = J.apply({ at: p.at, classes: { e: [e] } }, s.opts({ removalFacts: (wt) => ({ ...J.removalFacts(wt), unlanded: 0 }) }));
+    assert.equal(r.done.e.n, 0); assert.equal(fs.existsSync(w.wt), true);
+    git(w.repo, 'update-ref', 'refs/remotes/origin/pushed', git(w.wt, 'rev-parse', 'HEAD'));
+    assert.equal(J.removalFacts(w.wt).onlyHere, 0, 'control: on a remote branch it is not only here');
+  } finally { scratch.rm(s.root); }
 });

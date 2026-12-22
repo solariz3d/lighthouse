@@ -23,19 +23,27 @@
 //   (c) SCRATCH  cargo `target*` folders inside Claude scratchpads, idle more than 2 days. A folder is a cargo target only if it carries cargo's
 //                CACHEDIR.TAG; nothing else in a scratchpad is touched (scratchpads themselves are NOT a class this lap: the ruling on C's 75
 //                cited directories archives them later, after C's copy is checked).
-//   (d) WORKTREE the cargo `target*` of a worktree under the worktrees folder (worktrees_dir in ~/.consonance.json, or CONSONANCE_WORKTREES; none
-//                configured: not run, said) whose HEAD is already in its repository's main and which has been idle
-//                more than 24 h. Never a main checkout; never a worktree a heavy-run lock is held in (or any, while a lock records no tree).
+//   (d) BUILDS   cargo's build folders in the owned folders (e): in a worktree whose HEAD is already in its repository's main, and standing outside
+//                any worktree (<lap>-target, <lap>/target: 94 GB on 2026-12-22). Idle more than 24 h. Never a main checkout's; never one a
+//                heavy-run lock is held in (or any, while a lock records no tree); never one somebody works in. Known by the CACHEDIR.TAG cargo
+//                writes, never by its name; outside a worktree, one with anything at its top that cargo did not write is kept.
 //   (e) WORKTREE the worktree ITSELF, in one of the OWNED folders (D319, exo_memory/loop/plan_worktree_cleanup_2026-10-13.md:33-38), when it is
 //       REMOVED  clean (no change, no untracked file), every patch of its HEAD is in main (`git cherry`: landed by cherry-pick under a new id
-//                counts), idle more than 24 h, holds no heavy-run lock, holds no link, and no live pane works in it (a pane's own folder under
-//                instances_dir, or a path a room transcript written in the last 24 h names). Plain `git worktree remove`, NEVER --force; the
+//                counts), no commit of it is only on this machine, idle more than 24 h, holds no heavy-run lock, holds no link, and nobody works in
+//                it (IN USE, below). Found up to three folders down (<lap>/wt). Plain `git worktree remove`, NEVER --force; the
 //                branch is kept, and each removal is logged to <data>/janitor.jsonl with its HEAD, so `git worktree add` undoes it. A worktree of
 //                the room's repository OUTSIDE every owned folder is never removed: the report lists it as a stray. An IGNORED file is not in git's
 //                word "clean", and git deletes it with the worktree: one that no build makes again keeps the worktree, and the report names it.
 //                THE OWNED FOLDERS (D319 amendment, the librarian's ruling under the keeper's 15:31 word): worktrees_dirs in ~/.consonance.json
 //                (an array; CONSONANCE_WORKTREES_DIRS overrides, a path-delimiter list), else [worktrees_dir]. A drive root in the list is
 //                refused and said, never read: the janitor never owns a drive root.
+//
+// IN USE (paneUses): a seat's own folder under instances_dir; or a transcript that shows somebody working there: the folder it stood in, a command
+// it typed, a file it opened or wrote, that names the lap folder (the first folder under the owned one). A name that was only PRINTED does not
+// count: one `git worktree list` kept 125 of 143 unused worktrees (2026-12-22). Read whole: every thread, a helper's too, written to in the
+// last 3 days, so a builder who has gone quiet keeps its folder; and the last 24 h of the threads set aside when a seat started fresh. A
+// transcript that cannot be read keeps everything.
+// NEVER, whatever a list or a setting says: <owned>/benches (the bench system looks after its own) and <owned>/.build (the seats' shared builds).
 //
 // SAFETY, in order of what would hurt most. Never on D: (the USB stick). Never Downloads, Documents, app data, or a main checkout. Never a
 // drive root. Never through a link: a candidate with a symlink or junction anywhere inside is KEPT and named, because removing a junction can
@@ -75,7 +83,10 @@ const REMOVE_MIN_IDLE = 1 * DAY;   // (e): a worktree is removed only when nothi
 const STORE_DAYS = 30, STORE_MIN_IDLE = 1 * DAY, LAP_IDLE = 3 * DAY;   // (f): N's default (§8), the grace after a blob's last change; (g)
 const BLOB_NAME = /^[0-9a-f]{64}$/;
 const UNLAPPED_OWNER = /^([A-Za-z]\d{0,2})-./;   // (g): a seat's folder is named <letter>[digits]-<lap>, as scratch.js lap() names one   // (f): a blob is named by its sha256 and sits in the folder named by its first two hex digits
-const PANE_TAIL = 4 * 1024 * 1024;   // (e): how much of each room transcript written in the last 24 h is read for a worktree's path
+const THREAD_IDLE = 3 * DAY;   // a thread written to since then is somebody's current work, and all of it is read
+const STANDING = ['benches', '.build'];   // under an owned folder or the scratch root: never the janitor's
+const WORK_DEPTH = 3;   // how far under an owned folder a worktree or a build folder is looked for (<lap>/<part>/target)
+const CARGO_OWN = /^(CACHEDIR\.TAG|\.rustc_info\.json|\.rustdoc_fingerprint\.json|\.future-incompat-report\.json|\.cargo-lock|debug|release|doc|tmp|package|flycheck\d*)$/;
 const MKDTEMP_SUFFIX = /^[A-Za-z0-9]{6}$/;   // Node's mkdtemp appends exactly six of these
 const CARGO_TAG = 'Signature: 8a477f597d28d172789f06886806bc55';   // the first line of the CACHEDIR.TAG cargo writes in every target dir
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', 'exo_memory']);
@@ -141,8 +152,32 @@ function survey(dir) {
   }
   return { bytes, newest, links, files };
 }
-const isCargoTarget = (dir) => { try { return fs.readFileSync(path.join(dir, 'CACHEDIR.TAG'), 'utf8').startsWith(CARGO_TAG); } catch (_) { return false; } };
-/** cargo target* folders under `root`, to `depth`, not descending into a found target, node_modules, .git or a link. */
+/** Cargo's own marker. The signature line alone is every tool's (pytest and uv write it too); the second line says who made the folder. */
+const isCargoTarget = (dir) => { try { const t = fs.readFileSync(path.join(dir, 'CACHEDIR.TAG'), 'utf8'); return t.startsWith(CARGO_TAG) && t.includes('created by cargo'); } catch (_) { return false; } };
+/** What lies at the top of a build folder that cargo did not write (a profile or a target triple is cargo's: it holds .fingerprint), or null. */
+function notCargos(dir) {
+  const made = (p) => fs.existsSync(path.join(p, '.fingerprint'));
+  return fs.readdirSync(dir).find((n) => { const p = path.join(dir, n); return !CARGO_OWN.test(n) && !made(p) && !safeDirs(p).some(made); }) || null;
+}
+/** Is p a standing folder of the room's (STANDING), or inside one, under any of `roots`? */
+const standing = (p, roots) => roots.some((r) => r && STANDING.some((n) => { const q = path.join(r, n); return norm(p) === norm(q) || within(p, q); }));
+const standingRoots = (o) => [o.scratchDir, o.worktreesDir, ...(o.worktreesDirs || [])];
+/** The worktrees, and the build folders outside any worktree, under an owned folder: [{ path, lap }], lap being the first folder down. */
+function findWork(folder, skip, depth = WORK_DEPTH) {
+  const worktrees = [], builds = [];
+  const go = (dir, d, top) => {
+    for (const p of safeDirs(dir)) {
+      const name = path.basename(p), lap = top || name;
+      if (name === 'node_modules' || name === '.git' || skip(p)) continue;
+      if (fs.existsSync(path.join(p, '.git'))) worktrees.push({ path: p, lap });
+      else if (isCargoTarget(p)) builds.push({ path: p, lap });
+      else if (d > 1) go(p, d - 1, lap);
+    }
+  };
+  go(folder, depth, null);
+  return { worktrees, builds };
+}
+/** cargo's build folders under `root`, to `depth`, not descending into a found target, node_modules, .git or a link. */
 function findTargets(root, depth = 6) {
   const out = [];
   const go = (dir, d) => {
@@ -150,8 +185,9 @@ function findTargets(root, depth = 6) {
     for (const e of es) {
       if (!e.isDirectory() || e.isSymbolicLink()) continue;
       const p = path.join(dir, e.name);
-      if (/^target/.test(e.name) && isCargoTarget(p)) { out.push(p); continue; }
-      if (d > 0 && e.name !== 'node_modules' && e.name !== '.git') go(p, d - 1);
+      if (e.name === 'node_modules' || e.name === '.git') continue;
+      if (isCargoTarget(p)) { out.push(p); continue; }
+      if (d > 0) go(p, d - 1);
     }
   };
   go(root, depth);
@@ -223,7 +259,8 @@ function ignoredKept(wt) {
   return out;
 }
 /** (e) What a worktree's removal needs: worktreeFacts, plus HEAD, whether it is clean (untracked files count), its ignored files, and how many of
- *  its patches are NOT in main (`git cherry main HEAD`: a '+' line; null when git cannot say, which keeps it). Unreadable to git: { git: false }. */
+ *  its patches are NOT in main (`git cherry main HEAD`: a '+' line; null when git cannot say, which keeps it), and how many of its commits are
+ *  only here (`onlyHere`: in neither main nor any remote branch; cherry never counts a merge). Unreadable to git: { git: false }. */
 function removalFacts(wt) {
   const f = worktreeFacts(wt);
   if (!f.git) return f;
@@ -231,7 +268,9 @@ function removalFacts(wt) {
   const st = git(wt, ['--no-optional-locks', 'status', '--porcelain', '--untracked-files=all']);   // --no-optional-locks: a plain status REWRITES the index, which made every worktree young to the next run
   const ch = f.branch ? git(wt, ['cherry', f.branch, 'HEAD']) : { ok: false, out: '' };
   const unlanded = ch.ok ? ch.out.split('\n').filter((l) => l.startsWith('+')).length : null;
-  return { ...f, head, clean: st.ok && st.out === '', unlanded, ignored: ignoredKept(wt) };
+  const only = f.branch ? git(wt, ['rev-list', '--count', 'HEAD', '--not', f.branch, '--remotes']) : { ok: false };
+  const onlyHere = only.ok && /^\d+$/.test(only.out) ? Number(only.out) : null;
+  return { ...f, onlyHere, head, clean: st.ok && st.out === '', unlanded, ignored: ignoredKept(wt) };
 }
 /** (e) The worktrees git knows of in a repository: [{ path, head, branch }], the main checkout first, as git lists it. */
 function listWorktrees(repo) {
@@ -243,30 +282,42 @@ function listWorktrees(repo) {
   }).filter((x) => x.path);
 }
 const slashes = (t) => String(t).toLowerCase().replace(/\\+/g, '/');
-/** (e) The tails of the room's Claude transcripts written in the last 24 h (or since `since`), as one lower-cased text with every backslash run as '/'. */
-function recentPaneText(projectsDir, now, since = now - REMOVE_MIN_IDLE) {
-  let text = '';
-  for (const proj of safeDirs(projectsDir).filter((d) => ROOM_PROJECT.test(path.basename(d)))) {
-    let es; try { es = fs.readdirSync(proj, { withFileTypes: true }); } catch (_) { continue; }
-    for (const e of es) {
-      if (!e.isFile() || !e.name.endsWith('.jsonl')) continue;
-      const f = path.join(proj, e.name);
-      try {
-        const st = fs.statSync(f); if (st.mtimeMs < since) continue;
-        const n = Math.min(st.size, PANE_TAIL), buf = Buffer.alloc(n), fd = fs.openSync(f, 'r');
-        try { fs.readSync(fd, buf, 0, n, st.size - n); } finally { fs.closeSync(fd); }
-        text += buf.toString('utf8') + '\n';
-      } catch (_) { /* a transcript mid-rotation: the idle rule still guards */ }
+/** Where somebody WORKED, from the transcripts (IN USE, above): { text: one use a line, lower-cased, every backslash run a '/', unread: a
+ *  transcript that could not be read, or null }. With `since`: only what was done since then. */
+function paneUses(projectsDir, atticDir, now, since = null) {
+  const uses = new Set(); let unread = null;
+  const file = (f, from) => {
+    for (const line of fs.readFileSync(f, 'utf8').split('\n')) {
+      if (!line.includes('"cwd"') && !line.includes('tool_use')) continue;
+      let j; try { j = JSON.parse(line); } catch (_) { uses.add(line); continue; }   // a line half written now: all of it counts
+      if (Date.parse(j.timestamp) < from) continue;   // no time on it: it counts
+      if (typeof j.cwd === 'string') uses.add(j.cwd);
+      const c = j.type === 'assistant' && j.message && Array.isArray(j.message.content) ? j.message.content : [];
+      for (const x of c) if (x && x.type === 'tool_use' && x.input) for (const k of ['command', 'file_path', 'notebook_path', 'path']) if (typeof x.input[k] === 'string') uses.add(x.input[k]);
     }
-  }
-  return slashes(text);
+  };
+  const walk = (dir, written, from, must) => {
+    let es; try { es = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { if (must || e.code !== 'ENOENT') unread = dir; return; }
+    for (const e of es) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(p, written, from); continue; }   // a helper's thread sits in <session>/subagents
+      if (!e.isFile() || !e.name.endsWith('.jsonl')) continue;
+      try { if (fs.statSync(p).mtimeMs >= written) file(p, from); } catch (err) { if (err.code !== 'ENOENT') unread = p; }   // gone: it went to the attic, read next
+    }
+  };
+  if (projectsDir) walk(projectsDir, since === null ? now - THREAD_IDLE : since, since === null ? -Infinity : since, true);
+  if (atticDir) walk(atticDir, since === null ? now - REMOVE_MIN_IDLE : since, since === null ? now - REMOVE_MIN_IDLE : since);
+  return { text: slashes([...uses].join('\n')), unread };
 }
-/** (e) Does a pane work in `wt`: its own folder is wt or inside it, or the recent transcript text names wt (as c:/…, or Git Bash's /c/…). */
-function paneIn(wt, paneDirs, text) {
-  if ((paneDirs || []).some((d) => norm(d) === norm(wt) || within(d, wt))) return true;
-  if (!text) return false;
-  const w = slashes(path.resolve(wt)), bash = w.replace(/^([a-z]):/, '/$1');
-  return text.includes(w) || text.includes(bash);
+/** Why somebody's work keeps `p`, or null: a seat's own folder is p or inside it, or a use names `lap` (whole, or as the start of a pattern
+ *  or a name built in the shell: a-d7*, a-d7$n). */
+function inUse(p, lap, paneDirs, uses) {
+  if ((paneDirs || []).some((d) => norm(d) === norm(p) || within(d, p))) return 'a live pane is working in it';
+  if (uses.unread) return 'a transcript could not be read, so who works in it is not known';
+  const name = lap.toLowerCase(), esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (new RegExp('(^|[^a-z0-9._-])' + esc + '(?![a-z0-9_-])', 'm').test(uses.text)) return 'a live pane is working in it';
+  for (const m of uses.text.matchAll(/(?:^|[^a-z0-9._-])([a-z0-9][a-z0-9._-]{3,})[*?${]/gm)) if (name.startsWith(m[1])) return 'a live pane is working in it';
+  return null;
 }
 
 /** The real roots. Every one can be replaced (the tests run on fake trees, never the real disk). */
@@ -295,6 +346,7 @@ function defaults() {
     worktreeRepos: [REPO],
     paneDirs: safeDirs(setting('CONSONANCE_INSTANCES', 'instances_dir', cfg)),
     claudeProjects: path.join(os.homedir(), '.claude', 'projects'),
+    claudeAttic: path.join(os.homedir(), '.claude', 'consonance-attic'),   // where the app sets a seat's thread aside when it starts fresh (sync_launch.rs attic_for)
   };
 }
 /** A LIST setting: the env override (split on the path delimiter), else the ~/.consonance.json array, else [fallback] (none: []). A value that
@@ -306,12 +358,13 @@ function listSetting(env, key, cfg = config(), fallback = null) {
   return fallback ? [fallback] : [];
 }
 /** (e) The owned folders: the list, deduplicated, with every drive root refused (and said in the notes). */
-function ownedFolders(list, notes) {
+function ownedFolders(list, notes, roots = []) {
   const out = [];
   for (const d of list || []) {
     if (!d) continue;
     const r = path.resolve(d);
     if (norm(r) === norm(path.parse(r).root)) { notes.push(`(e) refuses ${d}: a drive root is never an owned folder (its worktrees are listed as strays)`); continue; }
+    if (standing(r, roots)) { notes.push(`(d)(e) refuse ${d}: the benches and the shared builds are never the janitor's`); continue; }
     if (!out.some((x) => norm(x) === norm(r))) out.push(r);
   }
   return out;
@@ -330,12 +383,21 @@ function setting(env, key, cfg = config()) {
 }
 
 /** Throws unless `p` may be acted on by class `cls` under `root`. The last line of defence: every act calls it again. */
-function assertSafe(p, root) {
+function assertSafe(p, root, roots = []) {
   const a = path.resolve(p);
   if (!path.isAbsolute(a) || norm(a) === norm(path.parse(a).root)) throw new Error(`janitor: refusing ${a}: a drive root`);
   if (driveOf(a) === 'D:\\') throw new Error(`janitor: refusing ${a}: D: is the USB stick`);
   if (FORBIDDEN.some((re) => re.test(a))) throw new Error(`janitor: refusing ${a}: the keeper's own folders are never a class`);
+  if (standing(a, roots)) throw new Error(`janitor: refusing ${a}: the benches and the shared builds are never the janitor's`);
   if (!within(a, root)) throw new Error(`janitor: refusing ${a}: not under its class root ${root}`);
+}
+
+/** Why a build folder outside any worktree stays, or null. Asked by the plan and again by the act. */
+function looseWhy(t, folder, lap, locks) {
+  const held = lockWhy(locks, path.join(folder, lap));
+  if (held) return held;
+  if (!isCargoTarget(t)) return 'no marker of cargo\'s in it';
+  try { return notCargos(t) ? 'something in it that cargo did not write' : null; } catch (_) { return 'it could not be read'; }
 }
 
 /** The plan: every candidate of every class, what would happen to it, and what is kept and why. Changes nothing. */
@@ -401,51 +463,62 @@ function plan(opts = {}) {
     }
   }
 
-  // (d) WORKTREE
-  const locks = heldLocks(o.dataDir);
-  for (const wt of safeDirs(o.worktreesDir)) {
-    const targets = findTargets(wt, 4);
-    if (!targets.length) continue;
-    const f = (o.worktreeFacts || worktreeFacts)(wt);
-    const why = !f.git ? 'not a git worktree'
-      : (o.mainCheckouts.concat(f.mainCheckout ? [f.mainCheckout] : []).some((m) => norm(m) === norm(wt))) ? 'a main checkout'
-      : lockWhy(locks, wt) ? lockWhy(locks, wt)
-      : !f.merged ? 'HEAD is not in main'
-      : null;
-    if (why) { for (const t of targets) keep('d', why, t); continue; }
-    for (const t of targets) {
-      const s = survey(t);
-      if (s.links) { keep('d', 'a link inside', t); continue; }
-      const idle = now - Math.max(s.newest, f.touched || 0);
-      if (idle < WORKTREE_MIN_IDLE) { keep('d', 'young', t); continue; }
-      if (onHold('d', t)) continue;
-      out.classes.d.push({ path: t, root: wt, bytes: s.bytes, newest: Math.max(s.newest, f.touched || 0), act: 'delete' });
-    }
-  }
-
-  // (e) WORKTREE REMOVED: the worktree itself; then every worktree of the room's repositories outside the folder, listed as a stray
-  let paneText = null;
-  const panes = () => { if (paneText === null) paneText = o.paneText ? slashes(o.paneText()) : (o.claudeProjects ? recentPaneText(o.claudeProjects, now) : ''); return paneText; };
-  const owned = ownedFolders(o.worktreesDirs || (o.worktreesDir ? [o.worktreesDir] : []), out.notes);
-  for (const folder of owned) for (const wt of safeDirs(folder)) {
-    const f = (o.removalFacts || removalFacts)(wt);
-    const s = f.git ? survey(wt) : null;
-    const isMain = f.git && o.mainCheckouts.concat(f.mainCheckout ? [f.mainCheckout] : []).some((m) => norm(m) === norm(wt));
-    const held = lockWhy(locks, wt);
-    const why = !f.git ? 'not a git worktree'
-      : isMain ? 'a main checkout'
-      : held ? held
-      : s.links ? 'a link inside'
+  // (e) WORKTREE REMOVED: the worktree itself. The cheap questions first: git status and the walk of its files are asked only of what is left.
+  const locks = heldLocks(o.dataDir), roots = standingRoots(o);
+  let used = null;
+  const uses = () => (used = used || (o.paneText ? { text: slashes(o.paneText()), unread: null } : paneUses(o.claudeProjects, o.claudeAttic, now)));
+  const owned = ownedFolders(o.worktreesDirs || (o.worktreesDir ? [o.worktreesDir] : []), out.notes, roots);
+  const work = new Map(), workIn = (folder) => { if (!work.has(folder)) work.set(folder, findWork(folder, (p) => standing(p, roots))); return work.get(folder); };
+  const going = new Set();
+  for (const folder of owned) for (const { path: wt, lap } of workIn(folder).worktrees) {
+    let s = null;
+    const before = lockWhy(locks, wt) || inUse(wt, lap, o.paneDirs, uses());
+    const f = before ? null : (o.removalFacts || removalFacts)(wt);
+    const why = before ? before
+      : !f.git ? 'not a git worktree'
+      : o.mainCheckouts.concat(f.mainCheckout ? [f.mainCheckout] : []).some((m) => norm(m) === norm(wt)) ? 'a main checkout'
       : !f.clean ? 'not clean'
       : f.unlanded !== 0 ? 'patches not in main'
+      : f.onlyHere !== 0 ? 'a commit only on this machine'
+      : (s = survey(wt)).links ? 'a link inside'
       : now - Math.max(s.newest, f.touched || 0) < REMOVE_MIN_IDLE ? 'young'
-      : paneIn(wt, o.paneDirs, panes()) ? 'a live pane is working in it'
       : null;
     if (why) { keep('e', why, wt); continue; }
     if (onHold('e', wt)) continue;
     if (!f.ignored || f.ignored.length) { keep('e', 'ignored files git would delete with it', wt); out.ignored.push({ path: wt, files: f.ignored || ['(git could not list them)'] }); continue; }
-    out.classes.e.push({ path: wt, root: folder, bytes: s.bytes, newest: Math.max(s.newest, f.touched || 0), act: 'remove', main: f.mainCheckout, head: f.head });
+    going.add(wt);
+    out.classes.e.push({ path: wt, root: folder, lap, bytes: s.bytes, newest: Math.max(s.newest, f.touched || 0), act: 'remove', main: f.mainCheckout, head: f.head });
   }
+
+  // (d) BUILDS: cargo's folders in the worktrees that stay, and the ones that stand outside any worktree
+  const idleBuild = (t, x, touched = 0) => {
+    const s = survey(t);
+    if (s.links) { keep('d', 'a link inside', t); return; }
+    const newest = Math.max(s.newest, touched);
+    if (now - newest < WORKTREE_MIN_IDLE) { keep('d', 'young', t); return; }
+    if (onHold('d', t)) return;
+    out.classes.d.push({ path: t, ...x, bytes: s.bytes, newest, act: 'delete' });
+  };
+  for (const folder of ownedFolders([o.worktreesDir, ...(o.worktreesDirs || [])], [], roots)) {
+    for (const { path: wt, lap } of workIn(folder).worktrees) {
+      if (going.has(wt)) continue;   // it goes with its worktree, and is counted there
+      const targets = findTargets(wt, 4);
+      if (!targets.length) continue;
+      const before = lockWhy(locks, wt) || inUse(wt, lap, o.paneDirs, uses());
+      const f = before ? null : (o.worktreeFacts || worktreeFacts)(wt);
+      const why = before ? before
+        : !f.git ? 'not a git worktree'
+        : o.mainCheckouts.concat(f.mainCheckout ? [f.mainCheckout] : []).some((m) => norm(m) === norm(wt)) ? 'a main checkout'
+        : !f.merged ? 'HEAD is not in main'
+        : null;
+      for (const t of targets) if (why) keep('d', why, t); else idleBuild(t, { root: wt, lap }, f.touched || 0);
+    }
+    for (const { path: t, lap } of workIn(folder).builds) {
+      const why = looseWhy(t, folder, lap, locks) || inUse(t, lap, o.paneDirs, uses());
+      if (why) keep('d', why, t); else idleBuild(t, { root: folder, lap, loose: true });
+    }
+  }
+
   for (const repo of o.worktreeRepos || []) for (const w of listWorktrees(repo).slice(1)) {
     if (owned.some((d) => within(w.path, d))) continue;
     out.strays.push(w);
@@ -525,7 +598,9 @@ function archiveReady(root) { try { return fs.existsSync(path.parse(path.resolve
 
 /** Do what the plan says. Each act re-checks its target first (still under its root, still old, still no link); a failure is recorded, never fatal. */
 function apply(p, opts = {}) {
-  const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now();
+  const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now(), roots = standingRoots(o);
+  // only what somebody did since the plan: the plan read the rest
+  const usedSince = (x) => inUse(x.path, x.lap || path.basename(x.path), o.paneDirs, o.paneText ? { text: slashes(o.paneText()), unread: null } : paneUses(o.claudeProjects, o.claudeAttic, now, Date.parse(p.at) || null));
   const res = { done: { a: { n: 0, bytes: 0 }, b: { n: 0, bytes: 0 }, c: { n: 0, bytes: 0 }, d: { n: 0, bytes: 0 }, e: { n: 0, bytes: 0 }, f: { n: 0, bytes: 0 } }, skipped: [], errors: [] };
   const minAge = { a: TEMP_MIN_AGE, b: LOG_MIN_AGE, c: SCRATCH_MIN_IDLE, d: WORKTREE_MIN_IDLE, e: REMOVE_MIN_IDLE, f: STORE_MIN_IDLE };
   // L363 C: one ledger line per held path, the plan's and any held since; a ledger that cannot be written is an error, never silent
@@ -543,7 +618,7 @@ function apply(p, opts = {}) {
     try {
       const h = holdOf(x.path);   // L363 C: the act asks again; a hold placed since the plan wins
       if (h) { res.skipped.push({ path: x.path, why: 'a hold: ' + h.why, lap: h.lap }); ledgerHeld(cls, x, h); continue; }
-      assertSafe(x.path, x.root);
+      assertSafe(x.path, x.root, roots);
       if (cls === 'b') {
         const st = fs.statSync(x.path);
         if (now - st.mtimeMs < minAge.b) { res.skipped.push({ path: x.path, why: 'changed since the plan' }); continue; }
@@ -566,11 +641,11 @@ function apply(p, opts = {}) {
       } else if (cls === 'e') {
         // the act re-reads what the plan decided on; git itself refuses a worktree that is not clean, and nothing here can force it
         const s = survey(x.path), f = (o.removalFacts || removalFacts)(x.path), locks = heldLocks(o.dataDir);
-        const changed = !f.git || !f.clean || f.unlanded !== 0 || s.links || now - Math.max(s.newest, f.touched || 0) < minAge.e || lockWhy(locks, x.path);
+        const changed = !f.git || !f.clean || f.unlanded !== 0 || f.onlyHere !== 0 || s.links || now - Math.max(s.newest, f.touched || 0) < minAge.e || lockWhy(locks, x.path);
         if (changed) { res.skipped.push({ path: x.path, why: 'changed since the plan' }); continue; }
         if (!f.ignored || f.ignored.length) { skip(x, 'holds ignored files git would delete with it: ' + (f.ignored || ['(git could not list them)']).slice(0, 3).join(', ')); continue; }
-        // only what a pane wrote since the plan: the plan read the rest
-        if (paneIn(x.path, o.paneDirs, o.paneText ? slashes(o.paneText()) : o.claudeProjects ? recentPaneText(o.claudeProjects, now, Date.parse(p.at) || undefined) : '')) { skip(x, 'a live pane is working in it since the plan'); continue; }
+        const busy = usedSince(x);
+        if (busy) { skip(x, busy + ' since the plan'); continue; }
         ledgerOpens();
         const main = f.mainCheckout || x.main;
         const branch = git(main, ['for-each-ref', '--points-at', f.head, '--format=%(refname:short)', 'refs/heads']).out.split('\n')[0] || null;
@@ -579,13 +654,18 @@ function apply(p, opts = {}) {
         if (o.dataDir) fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), removed_worktree: x.path, head: f.head, branch, repo: main }) + '\n');
       } else {
         if (cls === 'd') {   // the plan's own questions about the worktree, asked again
-          const f = (o.worktreeFacts || worktreeFacts)(x.root), why = lockWhy(heldLocks(o.dataDir), x.root) || (!f.git || !f.merged ? 'HEAD is not in main' : now - (f.touched || 0) < minAge.d ? 'changed since the plan' : null);
+          const locks = heldLocks(o.dataDir), f = x.loose ? null : (o.worktreeFacts || worktreeFacts)(x.root);
+          const why = x.loose ? looseWhy(x.path, x.root, x.lap, locks) : lockWhy(locks, x.root) || (!f.git || !f.merged ? 'HEAD is not in main' : now - (f.touched || 0) < minAge.d ? 'changed since the plan' : null);
           if (why) { skip(x, why); continue; }
+          const busy = usedSince(x);
+          if (busy) { skip(x, busy + ' since the plan'); continue; }
+          ledgerOpens();
         }
         const s = survey(x.path);
         if (s.links || now - s.newest < minAge[cls]) { res.skipped.push({ path: x.path, why: s.links ? 'a link inside' : 'changed since the plan' }); continue; }
         const again = (at) => { const held = holdOf(at), t = survey(at); return held ? 'a hold: ' + held.why : t.links || t.newest !== s.newest || t.files !== s.files || t.bytes !== s.bytes ? 'changed since the plan' : null; };
         if (!removed(x, removeLooked(x.path, again))) continue;
+        if (cls === 'd' && o.dataDir) fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), removed_build: x.path, bytes: x.bytes }) + '\n');
       }
       res.done[cls].n++; res.done[cls].bytes += x.bytes;
     } catch (e) { res.errors.push({ path: x.path, error: e.message }); }
@@ -594,7 +674,7 @@ function apply(p, opts = {}) {
 }
 
 function report(p, log = console.log) {
-  const name = { a: '(a) temp test folders (%TEMP%, scratch root), older than 2 days', b: '(b) task-output logs older than 7 days, MOVED to the archive', c: '(c) cargo targets in Claude scratchpads, idle over 2 days', d: '(d) cargo targets of merged worktrees idle over 24 h', e: '(e) worktrees REMOVED: clean, every patch in main, idle over 24 h' };
+  const name = { a: '(a) temp test folders (%TEMP%, scratch root), older than 2 days', b: '(b) task-output logs older than 7 days, MOVED to the archive', c: '(c) cargo targets in Claude scratchpads, idle over 2 days', d: '(d) cargo build folders idle over 24 h: of merged worktrees, and outside any worktree', e: '(e) worktrees REMOVED: clean, every patch in main, idle over 24 h' };
   name.f = '(f) store blobs nothing links and no young seal names';
   log(`janitor ${p.at}`);
   for (const cls of ['a', 'b', 'c', 'd', 'e', 'f']) {
@@ -634,4 +714,4 @@ function main(argv = process.argv.slice(2)) {
 }
 
 if (require.main === module) main();
-module.exports = { plan, apply, report, setting, listSetting, ownedFolders, removalFacts, listWorktrees, recentPaneText, paneIn, sourcePrefixes, roomTempName, survey, findTargets, citedTokens, heldLocks, worktreeFacts, assertSafe, isCargoTarget, TEMP_MIN_AGE, LOG_MIN_AGE, SCRATCH_MIN_IDLE, WORKTREE_MIN_IDLE, CARGO_TAG };
+module.exports = { plan, apply, report, setting, listSetting, ownedFolders, removalFacts, listWorktrees, paneUses, inUse, findWork, sourcePrefixes, roomTempName, survey, findTargets, citedTokens, heldLocks, worktreeFacts, assertSafe, isCargoTarget, TEMP_MIN_AGE, LOG_MIN_AGE, SCRATCH_MIN_IDLE, WORKTREE_MIN_IDLE, CARGO_TAG };
