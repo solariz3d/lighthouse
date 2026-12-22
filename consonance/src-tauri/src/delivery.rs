@@ -1618,7 +1618,7 @@ impl Inbox {
         s.file = file;
         let (mut rows, mut kept, mut repeats) = (Vec::new(), BTreeMap::<String, usize>::new(), 0);
         for w in saved {
-            if w.withdrawn || w.label == KEEP_WARM_LABEL || w.label == CLOSE_SMALL_ASK_LABEL || w.text == RESTART_LINE || native_door::is_command(&w.text) {
+            if w.withdrawn || w.label == KEEP_WARM_LABEL || w.text == close_small::ASK || w.text == RESTART_LINE || native_door::is_command(&w.text) {
                 rows.push(format!("NOT KEPT ACROSS THE RESTART -> {} ({}): {}", short_id(&w.pane), if w.withdrawn { "withdrawn before it was given" } else { "it was for the run that queued it" }, w.label));
                 continue;
             }
@@ -10760,12 +10760,12 @@ mod waiting_list_tests {
     #[test]
     fn the_last_run_s_own_lines_and_withdrawn_messages_are_let_go_and_said() {
         let r = room("stale");
-        r.inbox.push(PANE, "[keep-warm visit] hello".into(), KEEP_WARM_LABEL.into(), Instant::now());
-        r.inbox.push(PANE, "/compact".into(), "compact".into(), Instant::now());
-        r.inbox.push(PANE, "where do you stand?".into(), CLOSE_SMALL_ASK_LABEL.into(), Instant::now());
-        r.inbox.push(PANE, RESTART_LINE.into(), "restart".into(), Instant::now());
         r.push(&msg(1));
         r.inbox.withdraw_all(PANE, Instant::now());
+        r.inbox.push(PANE, "[keep-warm visit] hello".into(), KEEP_WARM_LABEL.into(), Instant::now());
+        r.inbox.push(PANE, "/compact".into(), "compact".into(), Instant::now());
+        r.inbox.push(PANE, close_small::ASK.into(), "ask".into(), Instant::now());
+        r.inbox.push(PANE, RESTART_LINE.into(), "restart".into(), Instant::now());
         r.push(&msg(2));
         let (r, rows) = r.reopen();
         assert_eq!(r.take(), Some(msg(2)));
