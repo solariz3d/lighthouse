@@ -1611,14 +1611,14 @@ impl Inbox {
     }
     /// Take the last run's list, and keep this run's in `file`. Returns the rows to say. A message that had been given is checked
     /// against its transcript (`look`): dropped if it was read, else queued again saying it may be a repeat. The app's own passing
-    /// lines (a keep-warm, a slash command, the restart line) are for the run that queued them and are let go.
+    /// lines (a keep-warm, the compact's question, a slash command, the restart line) are for the run that queued them and are let go.
     fn restore(&self, saved: Vec<waiting::Saved>, file: Option<PathBuf>, now: Instant, wall_ms: u64, look: &mut dyn FnMut(&Path, &mut u64, &str) -> bool) -> Vec<String> {
         let mut m = self.queues();
         let mut s = self.shelf();
         s.file = file;
         let (mut rows, mut kept, mut repeats) = (Vec::new(), BTreeMap::<String, usize>::new(), 0);
         for w in saved {
-            if w.withdrawn || w.label == KEEP_WARM_LABEL || w.text == RESTART_LINE || native_door::is_command(&w.text) {
+            if w.withdrawn || w.label == KEEP_WARM_LABEL || w.label == CLOSE_SMALL_ASK_LABEL || w.text == RESTART_LINE || native_door::is_command(&w.text) {
                 rows.push(format!("NOT KEPT ACROSS THE RESTART -> {} ({}): {}", short_id(&w.pane), if w.withdrawn { "withdrawn before it was given" } else { "it was for the run that queued it" }, w.label));
                 continue;
             }
@@ -1869,12 +1869,14 @@ impl Inbox {
     fn take_order(&self, pane: &str, decision: Interrupt, now: Instant) -> Option<(String, String, bool, Duration)> {
         let mut m = self.queues();
         let q = m.get_mut(pane)?;
-        let (i, esc) = q.iter().enumerate().find_map(|(i, it)| {
-            if it.held_back(now) || it.withdrawn || !supersedes(&it.text) {
+        let first = q.iter().enumerate().find_map(|(i, it)| {
+            if it.withdrawn || !supersedes(&it.text) {
                 return None;
             }
-            interrupt_take(decision, it.reads.text > 0).map(|esc| (i, esc))
+            Some((i, interrupt_take(decision, it.reads.text > 0), it.held_back(now)))
         })?;
+        // The oldest order decides. One waiting to be tried again is not passed: it would arrive after the newer one and read as newest.
+        let (i, Some(esc), false) = first else { return None };
         let it = q.remove(i)?;
         let out = (it.text.clone(), it.label.clone(), esc, now.saturating_duration_since(it.queued_at));
         self.hand_out(&m, pane, it, now);
@@ -2401,6 +2403,7 @@ fn send_esc_and_settle(app: &AppHandle, pane_id: &str) -> Result<(Duration, bool
         sess.writer.flush().map_err(|e| e.to_string())?;
         // D694 (his ruling 1): the STOP's write that follows this Esc may go natively at `now` (`native_door::priority_for`).
         native_door::note_esc(pane_id);
+        harvest_guard::recover(ESC_SENT.lock()).insert(pane_id.to_string(), Instant::now());
     }
     while t0.elapsed() < Duration::from_millis(INTERRUPT_SETTLE_MS) {
         std::thread::sleep(Duration::from_millis(150));
@@ -3148,13 +3151,13 @@ const LOOK_SETTLE_MS: u64 = 60;
 
 /// `deliver`, with the input box read ONCE MORE under the pane's lock, just before the paste. The gate's own reading is older than
 /// the write by an Esc, a file or a queue; a line he began in between is seen here, and nothing is pasted. An unreadable box is not
-/// text: the gate already decided on it. `holds_text` is the gate's switch, which text obeys and a dialog does not.
+/// text: the gate already decided on it. `holds_text` says, of the box as drawn, whether text in it holds the write; a dialog always does.
 fn deliver_if_clear(
     with_writer: &mut dyn FnMut(&mut dyn FnMut(&mut dyn Write) -> Result<(), String>) -> Result<(), String>,
     read: &mut dyn FnMut() -> Option<(Vec<String>, Vec<String>)>,
     sleep: &mut dyn FnMut(Duration),
     text: &str,
-    holds_text: bool,
+    holds_text: &dyn Fn(&[String]) -> bool,
 ) -> Result<Submit, Unwritten> {
     let (read, sleep) = (std::cell::RefCell::new(read), std::cell::RefCell::new(sleep));
     let (mut began, mut taken) = (false, None);
@@ -3163,8 +3166,9 @@ fn deliver_if_clear(
             with_writer(&mut |w| {
                 if !began {
                     (sleep.borrow_mut())(Duration::from_millis(LOOK_SETTLE_MS));
-                    let now = (read.borrow_mut())().map(|(rendered, typed)| composer_state(&rendered, &typed));
-                    if dialog_holds(now) || (holds_text && text_holds(now)) {
+                    let seen = (read.borrow_mut())();
+                    let now = seen.as_ref().map(|(rendered, typed)| composer_state(rendered, typed));
+                    if dialog_holds(now) || (text_holds(now) && seen.is_some_and(|(rendered, _)| holds_text(&rendered))) {
                         taken = now;
                         return Err("the input box was taken".to_string());
                     }
@@ -3182,6 +3186,20 @@ fn deliver_if_clear(
         None if began => Unwritten::Partly(e),
         None => Unwritten::Nothing(e),
     })
+}
+
+/// When the app last sent an Esc into each pane.
+static ESC_SENT: Mutex<BTreeMap<String, Instant>> = Mutex::new(BTreeMap::new());
+
+fn esc_since(pane: &str) -> Option<Duration> {
+    harvest_guard::recover(ESC_SENT.lock()).get(pane).map(|t| t.elapsed())
+}
+
+/// Is the text in the box a message of ours that our own Esc put back? Claude Code returns a prompt it had not answered yet to the box
+/// when it is interrupted. The box read empty before that Esc, so the STOP that sent it goes in after the text, as one prompt; held for
+/// it, the STOP would wait on a pane that is idle and that nobody is typing in. Anything else in the box is his, and holds. PURE.
+fn our_esc_put_it_back(since_esc: Option<Duration>, rendered: &[String], ours: &[(u64, String)]) -> bool {
+    since_esc.is_some_and(|t| t < Duration::from_millis(INTERRUPT_SETTLE_MS * 2)) && ours.iter().any(|(_, head)| ours_in_box(rendered, head))
 }
 
 fn write_into_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEmus) -> Result<Submit, Unwritten> {
@@ -3227,7 +3245,7 @@ fn write_into_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneE
         &mut || live_screen(emus, pane_id).map(|(rendered, typed, _)| (rendered, typed)),
         &mut |d| std::thread::sleep(d),
         text,
-        deliver_only_when_idle(),
+        &|rendered| deliver_only_when_idle() && !our_esc_put_it_back(esc_since(pane_id), rendered, &delivered_into(pane_id)),
     )
     .inspect(|s| {
         // D740: the app's own record of what it wrote; a composer holding his typing took nothing of ours
@@ -10744,6 +10762,7 @@ mod waiting_list_tests {
         let r = room("stale");
         r.inbox.push(PANE, "[keep-warm visit] hello".into(), KEEP_WARM_LABEL.into(), Instant::now());
         r.inbox.push(PANE, "/compact".into(), "compact".into(), Instant::now());
+        r.inbox.push(PANE, "where do you stand?".into(), CLOSE_SMALL_ASK_LABEL.into(), Instant::now());
         r.inbox.push(PANE, RESTART_LINE.into(), "restart".into(), Instant::now());
         r.push(&msg(1));
         r.inbox.withdraw_all(PANE, Instant::now());
@@ -10751,7 +10770,7 @@ mod waiting_list_tests {
         let (r, rows) = r.reopen();
         assert_eq!(r.take(), Some(msg(2)));
         assert_eq!(r.take(), None);
-        assert_eq!(rows.iter().filter(|x| x.starts_with("NOT KEPT ACROSS THE RESTART")).count(), 4, "{rows:?}");
+        assert_eq!(rows.iter().filter(|x| x.starts_with("NOT KEPT ACROSS THE RESTART")).count(), 5, "{rows:?}");
     }
 
     #[test]
@@ -10779,6 +10798,20 @@ mod waiting_list_tests {
             assert_eq!(r.take_at(later), Some(again));
             assert_eq!(r.take_at(later), Some(msg(2)));
         }
+    }
+
+    #[test]
+    fn a_newer_order_does_not_pass_one_waiting_to_be_tried_again() {
+        let r = room("orders");
+        let order = |n| format!("[chair:MAIN] order {n}, a piece of work\n[sent 2026-12-22T18:00:0{n}Z]");
+        r.push(&order(1));
+        let take = |now| r.inbox.take_order(PANE, Interrupt::DeliverPlain, now).map(|t| t.0);
+        let first = take(Instant::now()).unwrap();
+        assert!(write_followed(&r.inbox, PANE, &first, r.point(7), || Err(Unwritten::Nothing("gone".into()))).is_err());
+        r.push(&order(2));
+        assert_eq!(take(Instant::now()), None);
+        let later = Instant::now() + WRITE_AGAIN * 2;
+        assert_eq!((take(later), take(later)), (Some(order(1)), Some(order(2))));
     }
 
     #[test]
@@ -10987,7 +11020,7 @@ mod look_before_paste_tests {
             },
             &mut |_| {},
             MSG,
-            holds_text,
+            &|_| holds_text,
         );
         (out, String::from_utf8(bytes.into_inner()).unwrap(), looked_locked.get())
     }
@@ -11020,9 +11053,21 @@ mod look_before_paste_tests {
     }
 
     #[test]
+    fn only_our_own_message_put_back_by_our_own_esc_lets_a_stop_through() {
+        let ours = vec![(1, "[librarian:LIB] a message the seat had not answered yet".to_string())];
+        let (back, his) = (screen(&["\u{276f} [librarian:LIB] a message the seat had not answered yet"]).0, screen(&["\u{276f} a line of his own, typed just now"]).0);
+        let just_now = Some(Duration::from_secs(1));
+        assert!(our_esc_put_it_back(just_now, &back, &ours));
+        assert!(!our_esc_put_it_back(just_now, &his, &ours), "his line");
+        assert!(!our_esc_put_it_back(None, &back, &ours), "no Esc: another write's text, not yet sent");
+        assert!(!our_esc_put_it_back(Some(Duration::from_secs(60)), &back, &ours), "an old Esc");
+        assert!(!our_esc_put_it_back(just_now, &back, &[]), "not a message of ours");
+    }
+
+    #[test]
     fn a_pane_that_is_gone_is_told_from_a_write_cut_half_way() {
         let read = &mut || Some(screen(&["\u{276f} "]));
-        let gone = deliver_if_clear(&mut |_| Err("pane not found".into()), read, &mut |_| {}, MSG, true);
+        let gone = deliver_if_clear(&mut |_| Err("pane not found".into()), read, &mut |_| {}, MSG, &|_| true);
         assert_eq!(gone, Err(Unwritten::Nothing("pane not found".into())));
         struct Cut;
         impl Write for Cut {
@@ -11033,7 +11078,7 @@ mod look_before_paste_tests {
                 Ok(())
             }
         }
-        let cut = deliver_if_clear(&mut |f| f(&mut Cut), read, &mut |_| {}, MSG, true);
+        let cut = deliver_if_clear(&mut |f| f(&mut Cut), read, &mut |_| {}, MSG, &|_| true);
         assert!(matches!(cut, Err(Unwritten::Partly(_))), "{cut:?}");
     }
 }
