@@ -1,0 +1,8 @@
+leftovers · 2026-12-22T03:25:44.914Z · read-only
+tab proxies          UNCALIBRATED (read 0, and the control made none (0 → 0 → 0))
+worktrees            Desktop/lighthouse 145 linked + main
+strays               not scanned (give --strays <folder> --prefix <name>-)
+fake roots           0
+orphan browsers      0 headless roots whose parent is gone
+our long-running     1 (older than 120 min, or 15 min when its parent is gone; infrastructure left out)
+  pid 16016  11h 32m  node.exe  C:\Program Files\nodejs\node.exe "node" %USERPROFILE%\Desktop\lighthouse\dev\stick-waiter.js --data C:\Consonance\data --app-pid 15488 --ap…
