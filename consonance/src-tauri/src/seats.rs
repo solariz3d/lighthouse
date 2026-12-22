@@ -22,6 +22,8 @@ struct PtySession {
     pid: Option<u32>,
     /// The image that pid ran at spawn, so a reused pid is not mistaken for the seat.
     image: Option<String>,
+    /// Did this session resume the pane's conversation? A start that asked to and was refused comes up fresh.
+    resumed: bool,
     /// §2.9 B2-1: this session still counts as a spawn in flight until `insert_pane` has put it in Panes.
     flight: Option<sync_launch::Flight>,
 }
@@ -32,7 +34,7 @@ struct Panes(Mutex<HashMap<String, PtySession>>);
 /// that already holds this seat.
 fn insert_pane(panes: &Panes, id: String, mut session: PtySession) {
     let flight = session.flight.take();
-    let mut map = panes.0.lock().unwrap();
+    let mut map = harvest_guard::recover(panes.0.lock());
     // P-LEAVE-2 (b) 2: a live session already under this id (pty_reopen does not check) is killed, not dropped unkilled.
     sync_launch::kill_replaced(map.insert(id, session), &mut |old: &mut PtySession| {
         let _ = old.killer.kill();
@@ -567,7 +569,7 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
         last_byte: Instant::now(),
     }));
     if let Some(map) = app.try_state::<PaneEmus>() {
-        map.0.lock().unwrap().insert(pane_id.clone(), emu.clone());
+        harvest_guard::recover(map.0.lock()).insert(pane_id.clone(), emu.clone());
     }
     // alive gates the watcher: flipped false when the reader ends, so the watcher stops instead of
     // spinning on a frozen emulator forever (the old tailer's leaked-loop, avoided).
@@ -683,11 +685,16 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
 
     std::thread::spawn(move || {
         let code = child.wait().ok().map(|st| st.exit_code());
+        // A child that ends while its own start is still being finished is judged once that start is over: before then the map does not
+        // hold it, and its end would be read as an old child's and never told.
+        while start_under_way(&pane_id) {
+            std::thread::sleep(Duration::from_millis(50));
+        }
         // A REPLACED child's late exit (a lap-close respawn, a ↻, a retire): the pane already belongs to the new session, or is
         // being started again. Its exit must not drop the new session's emulator or dim the live pane (2026-12-14, D).
         if !exit_of_replaced_child(&app, &pane_id, pid) {
             if let Some(map) = app.try_state::<PaneEmus>() {
-                map.0.lock().unwrap().remove(&pane_id);
+                harvest_guard::recover(map.0.lock()).remove(&pane_id);
             }
             let _ = app.emit("pty-exit", &pane_id);
         }
@@ -695,7 +702,7 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
         on_pane_exit(&app, &pane_id, pid, code);
     });
 
-    Ok(PtySession { writer, master: pair.master, killer, pid, image, flight: Some(flight) })
+    Ok(PtySession { writer, master: pair.master, resumed: resume, killer, pid, image, flight: Some(flight) })
 }
 
 #[derive(Clone, Serialize)]
@@ -717,6 +724,7 @@ fn pty_spawn(
 ) -> Result<String, String> {
     let pane_id = Uuid::new_v4().to_string();
     let resolved_cwd = if cwd.trim().is_empty() { home() } else { cwd };
+    let _claim = claim_start(&pane_id);
     let session = spawn_claude_pane(app.clone(), pane_id.clone(), resolved_cwd.clone(), false, true)?;
     start_tailer(app, pane_id.clone(), resolved_cwd, cost.0.clone(), board.0.clone());
     insert_pane(&panes, pane_id.clone(), session);
@@ -740,35 +748,36 @@ fn role_for_kept(cwd: &str, instances: &Path) -> &'static str {
     if Path::new(cwd).starts_with(instances) { "committee" } else { "human" }
 }
 
-fn prepare_sibling_dir() -> Result<String, String> {
+fn prepare_sibling_dir(pane: &str) -> Result<String, String> {
     let id = Uuid::new_v4().to_string();
     let dir = instances_root().join(format!("sibling-{}", &id[..8]));
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    // L368 piece 1: a new builder wakes on the builder core when there is one (the floor keys on the full brief's headers, so the core
-    // skips it). Q2: a new sibling is a builder folder; its first brief takes the floor as its resumes do
-    let brief = match seat_core("builder") {
-        Some(core) => core_brief("builder", &core),
-        None => builder_floor_for(&dir.to_string_lossy(), assemble_intake()),
-    };
-    fs::write(dir.join("CLAUDE.md"), format!("{}{}", shelf_stamp(), brief)).map_err(|e| e.to_string())?;   // W1 (a)
-    dir.to_str().map(|s| s.to_string()).ok_or_else(|| "bad sibling path".into())
+    // the brief a resume writes (`intake_with_map`), so the pane is told where its map is from its first wake
+    let cwd = dir.to_str().map(|s| s.to_string()).ok_or("bad sibling path")?;
+    let brief = intake_with_map(pane, &cwd);
+    if !write_intake(&cwd, &brief) {
+        return Err(format!("{}: its CLAUDE.md could not be written", dir.display()));
+    }
+    Ok(cwd)
 }
 
 #[tauri::command]
 fn spawn_sibling(app: AppHandle, panes: State<Panes>, cost: State<Cost>, board: State<Board>, roles: State<PaneRoles>) -> Result<SiblingInfo, String> {
-    let cwd = prepare_sibling_dir()?;
+    kept_checked()?;   // first: a pane is not born while the list that keeps it cannot be read
     let pane_id = Uuid::new_v4().to_string();
     // claim the letter at birth, not at first render: it is the pane's identity on every
     // surface (pulls, dyad inputs, the digest), so it must exist before anything can ask.
     // L247 (the chair, 09:00Z): and BEFORE the first spawn, which reads it for the seat's model and the run preset's role.
     // O and P were born on L with no SEAT MODEL line, because the letter came 13 lines after the spawn.
     let letter = pane_letter(&pane_id)?;
-    kept_checked()?;   // before the spawn: a pane is not born while the list that keeps it cannot be read
+    let born = Newborn::of(&pane_id);
+    let cwd = prepare_sibling_dir(&pane_id)?;
     let session = spawn_claude_pane(app.clone(), pane_id.clone(), cwd.clone(), false, true)?;
     start_tailer(app, pane_id.clone(), cwd.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, pane_id.clone(), session);
+    born.lived();
     // a briefed sibling is committee from birth — addressable by the gate and the chair
-    roles.0.lock().unwrap().insert(pane_id.clone(), "committee".to_string());
+    harvest_guard::recover(roles.0.lock()).insert(pane_id.clone(), "committee".to_string());
     // siblings persist by default — born kept, like the Orchestrator. No opt-in pin: persistence is
     // the default, and removing a pane is the explicit act. The chair drops the ones they don't want.
     keep_newborn(&pane_id, &cwd, "✦ brief");
@@ -793,18 +802,20 @@ fn prepare_fresh_dir() -> Result<String, String> {
 
 #[tauri::command]
 fn spawn_fresh(app: AppHandle, panes: State<Panes>, cost: State<Cost>, board: State<Board>, roles: State<PaneRoles>) -> Result<SiblingInfo, String> {
-    let cwd = prepare_fresh_dir()?;
+    kept_checked()?;
     let pane_id = Uuid::new_v4().to_string();
     let letter = pane_letter(&pane_id)?;   // L247: before the first spawn, which reads it for the seat's model (spawn_sibling says why)
-    kept_checked()?;
+    let born = Newborn::of(&pane_id);
+    let cwd = prepare_fresh_dir()?;
     // skip_perms=false: a legit fresh spawn asks permission like anyone's claude. The chair
     // answers its prompts in the pane — same hands that click approve everywhere else.
     let session = spawn_claude_pane(app.clone(), pane_id.clone(), cwd.clone(), false, false)?;
     start_tailer(app, pane_id.clone(), cwd.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, pane_id.clone(), session);
+    born.lived();
     // committee, like siblings: addressable by the gate and the chair. What it lacks is the room
     // and the board — a vanilla mind on committee plumbing.
-    roles.0.lock().unwrap().insert(pane_id.clone(), "committee".to_string());
+    harvest_guard::recover(roles.0.lock()).insert(pane_id.clone(), "committee".to_string());
     keep_newborn(&pane_id, &cwd, "○ fresh");
     plog(&format!("born-kept fresh pane={pane_id} letter={letter} cwd={cwd}"));
     Ok(SiblingInfo { pane: pane_id, cwd, role: "committee".to_string() })
@@ -835,38 +846,28 @@ fn prepare_room_dir(name: Option<String>) -> Result<String, String> {
 
 // Without this flag Claude Code silently ignores the room's scoped permissions
 // and every trace-write fails. Found the hard way, 2026-07-12.
-fn set_workspace_trust(dir: &str) {
-    let cfg_path = format!("{}\\.claude.json", home());
-    let Ok(raw) = fs::read_to_string(&cfg_path) else { return };
-    let Ok(mut v) = serde_json::from_str::<serde_json::Value>(&raw) else { return };
-    let key = dir.replace('\\', "/");
-    let projects = v.as_object_mut()
-        .map(|o| o.entry("projects").or_insert_with(|| serde_json::json!({})));
-    if let Some(serde_json::Value::Object(obj)) = projects {
-        let entry = obj.entry(key).or_insert_with(|| serde_json::json!({}));
-        if let Some(e) = entry.as_object_mut() {
-            e.insert("hasTrustDialogAccepted".into(), serde_json::Value::Bool(true));
-        }
-    }
-    if let Ok(out) = serde_json::to_string_pretty(&v) {
-        let _ = fs::write(&cfg_path, out);
-    }
+fn set_workspace_trust(dir: &str) -> Result<(), String> {
+    trust_in(&PathBuf::from(home()).join(".claude.json"), dir, &mut || {})
 }
 
 #[tauri::command]
 fn new_room(app: AppHandle, panes: State<Panes>, cost: State<Cost>, board: State<Board>,
             name: Option<String>) -> Result<SiblingInfo, String> {
-    let cwd = prepare_room_dir(name)?;
-    set_workspace_trust(&cwd);
+    kept_checked()?;
     let pane_id = Uuid::new_v4().to_string();
     let letter = pane_letter(&pane_id)?;   // L247: before the first spawn, which reads it for the seat's model (spawn_sibling says why)
-    kept_checked()?;
+    let born = Newborn::of(&pane_id);
+    let cwd = prepare_room_dir(name)?;
+    if let Err(e) = set_workspace_trust(&cwd) {
+        chair_audit(&app, format!("room {cwd}: it could not be marked trusted ({e}), so Claude Code will ignore its scoped permissions until its trust prompt is answered"));
+    }
     // skip_perms = FALSE, always: the room's safety design IS the scoped permissions —
     // the AI writes pending/ and journal/ and nothing else; canon is unreachable
     // except through the person's seal. Never bypass here.
     let session = spawn_claude_pane(app.clone(), pane_id.clone(), cwd.clone(), false, false)?;
     start_tailer(app, pane_id.clone(), cwd.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, pane_id.clone(), session);
+    born.lived();
     // rooms are born kept — a room that vanished on restart would betray its premise
     keep_newborn(&pane_id, &cwd, "⌂ room");
     plog(&format!("room opened pane={pane_id} letter={letter} cwd={cwd}"));
@@ -1119,19 +1120,7 @@ fn pane_jsonl(pane: &str, cwd: &str) -> PathBuf {
 /// to the attic, so the `exists()` its caller reads next is false and the spawn is fresh on the same id. Returns whether it retired.
 /// A failed move is a row and a resume: the seat wakes as it would have, never blank by accident.
 fn retire_on_spawn(pane: &str, cwd: &str) -> bool {
-    // milliseconds: two retirements of one seat in one second must not share an attic name (a rename onto it would replace it)
-    let stamp = chrono::Local::now().format("%Y%m%d-%H%M%S-%3f").to_string();
-    match retire::on_spawn(&data_dir(), Path::new(&home()), &encode_cwd(cwd), pane, &stamp) {
-        retire::OnSpawn::Kept => false,
-        retire::OnSpawn::Retired(to) => {
-            plog(&format!("goes fresh pane={pane} -> fresh on the same id; transcript set aside to {}", to.map(|p| p.display().to_string()).unwrap_or_else(|| "none on disk".into())));
-            true
-        }
-        retire::OnSpawn::MoveFailed(e) => {
-            plog(&format!("goes fresh pane={pane} FAILED to set its transcript aside ({e}) -> it resumes"));
-            false
-        }
-    }
+    retire_in(&data_dir(), Path::new(&home()), pane, cwd)
 }
 
 /// What `ensure_resume_cwd` found, when it let the resume through.
@@ -1214,7 +1203,8 @@ fn resume_pane(
     pane: String,
     cwd: String,
 ) -> Result<SiblingInfo, String> {
-    if panes.0.lock().unwrap().contains_key(&pane) {
+    let _claim = claim_start(&pane).ok_or("pane already running: it is being started")?;
+    if harvest_guard::recover(panes.0.lock()).contains_key(&pane) {
         return Err("pane already running".into());
     }
     // BEFORE ANY WRITE. `warm_resume_brief` writes CLAUDE.md into this cwd (and may window the
@@ -1260,26 +1250,36 @@ fn resume_pane(
     // not also be handed a summary of what it remembers.
     // L368 piece 2: a retired pane's transcript goes to the attic BEFORE the plan, so the plan reads Fresh and the fallback below
     // has nothing to rename. Same id, so the same letter.
-    retire_on_spawn(&pane, &cwd);
+    let attempt = StartAttempt::begin(&app, &pane);
+    let retired = retire_on_spawn(&pane, &cwd);
     let jsonl = pane_jsonl(&pane, &cwd);
     let plan = plan_resume(&jsonl);
-    // a fresh pane keeps stock permissions across restarts too — resuming must not quietly
+    // a pane opened with its prompts on keeps them across restarts too: resuming must not quietly
     // grant it the bypass its birth deliberately withheld
-    let skip_perms = !is_fresh_cwd(&cwd);
+    let skip_perms = !keeps_prompts(&cwd);
     // The fallback, and the ONLY writer of the orphan rename. It runs after a refusal, never
     // before an attempt: that rename is what makes a resume impossible, so it has to come second.
     // (L368: a RETIRED pane is the one deliberate exception, and it does not pass through here: `retire_on_spawn` above moves
     // its transcript to the attic, timestamped, before the plan is read, so it is a fresh start by decision, not a lost resume.)
-    let fresh = |app: AppHandle| -> Result<PtySession, String> {
+    let fresh = |app: AppHandle, refused: Option<&str>| -> Result<PtySession, String> {
         let warmed = warm_resume_brief(&pane, &cwd);
         let jsonl_existed = jsonl.exists();
         if jsonl_existed {
-            let orphan = jsonl.with_file_name(format!("{pane}.jsonl.orphaned"));
-            let _ = fs::remove_file(&orphan); // Windows rename fails if dest exists
-            let _ = fs::rename(&jsonl, &orphan);
+            set_aside_refused(&pane, &jsonl)?;
         }
         plog(&format!("resume pane={pane} warmed={warmed} jsonl_existed={jsonl_existed} -> fresh"));
-        spawn_claude_pane(app, pane.clone(), cwd.clone(), false, skip_perms)
+        let session = spawn_claude_pane(app, pane.clone(), cwd.clone(), false, skip_perms)?;
+        let session = match refused {
+            Some(_) => still_up(session)?,
+            None => session,
+        };
+        // a pane that went fresh on purpose has nothing to explain; any other one says what it woke without
+        if refused.is_some() || !retired {
+            if let Some(text) = came_up_fresh_row(&letter, refused, capture_rides(&cwd, warmed), &capture_text_path(&pane)) {
+                row(text);
+            }
+        }
+        Ok(session)
     };
     let session = match plan {
         ResumePlan::Resume => {
@@ -1306,28 +1306,25 @@ fn resume_pane(
                 s
             }
             Err(why) if why.starts_with(RESUME_REFUSED) => {
-                row(format!(
-                    "pane {} — its transcript was on disk but the vendor refused it ({why}); \
-                     came up FRESH from its capture instead",
-                    letter
-                ));
-                fresh(app.clone())?
+                fresh(app.clone(), Some(&why))?
             }
             // Not a refusal: a withheld seat, a pty that would not open. No fallback — the caller
             // gets it, exactly as it did before this path existed.
             Err(why) => return Err(why),
             }
         }
-        ResumePlan::Fresh => fresh(app.clone())?,
+        ResumePlan::Fresh => fresh(app.clone(), None)?,
     };
+    app.state::<Inbox>().restart_wait(&pane, Instant::now()); // what waited through a failed start waits for this child
     start_tailer(app, pane.clone(), cwd.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, pane.clone(), session);
+    attempt.landed();
     // kept panes resume with the role their HOME decides: instance dirs are committee siblings,
     // rooms (and anything else) stay human — the injection plane must know who is who after a
     // restart, not only at first spawn (the gap the chair's first status read found, 2026-07-27)
     let role = role_for_kept(&cwd, &instances_root());
     if role == "committee" {
-        roles.0.lock().unwrap().insert(pane.clone(), role.to_string());
+        harvest_guard::recover(roles.0.lock()).insert(pane.clone(), role.to_string());
     }
     Ok(SiblingInfo { pane, cwd, role: role.to_string() })
 }
@@ -1402,11 +1399,12 @@ fn spawn_body(
     let pane_id = Uuid::new_v4().to_string();
     // a body keeps permission prompts ON: they are the only thing confining its local tool use to
     // the sandbox worktree (the gate governs cross-pane injection, not the body's own bash/writes)
+    let _claim = claim_start(&pane_id);
     let session = spawn_claude_pane(app.clone(), pane_id.clone(), sandbox.clone(), false, false)?;
     start_tailer(app, pane_id.clone(), sandbox.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, pane_id.clone(), session);
-    roles.0.lock().unwrap().insert(pane_id.clone(), "committee".to_string());
-    sandboxes.0.lock().unwrap().insert(pane_id.clone(), (sandbox.clone(), is_wt, parent));
+    harvest_guard::recover(roles.0.lock()).insert(pane_id.clone(), "committee".to_string());
+    harvest_guard::recover(sandboxes.0.lock()).insert(pane_id.clone(), (sandbox.clone(), is_wt, parent));
     Ok(BodyInfo { pane: pane_id, cwd: sandbox, worktree: is_wt })
 }
 
@@ -1433,8 +1431,9 @@ fn spawn_third_place(
     board: State<Board>,
     roles: State<PaneRoles>,
 ) -> Result<SiblingInfo, String> {
+    let _claim = claim_start(THIRD_PLACE_SID).ok_or_else(|| being_started("the Third Place", "open"))?;
     // L374 (2): a dead child in the map is not awake (its exit recorded, nothing reopening it): the spawn takes the seat over
-    let in_map = panes.0.lock().unwrap().contains_key(THIRD_PLACE_SID);
+    let in_map = harvest_guard::recover(panes.0.lock()).contains_key(THIRD_PLACE_SID);
     if seat_awake(in_map, exit_gate_for(&app, THIRD_PLACE_SID)) {
         return Err("the Third Place is already open".into());
     }
@@ -1447,17 +1446,22 @@ fn spawn_third_place(
         .join("projects")
         .join(encode_cwd(&cwd))
         .join(format!("{THIRD_PLACE_SID}.jsonl"));
-    let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    let attempt = StartAttempt::begin(&app, THIRD_PLACE_SID);
     // L368 piece 2: a retired seat wakes fresh on its fixed id; its thread goes to the attic (`retire_on_spawn`)
-    retire_on_spawn(THIRD_PLACE_SID, &cwd);
+    if write_seat_intake(&app, THIRD_PLACE_SID, &cwd, &intake) {
+        retire_on_spawn(THIRD_PLACE_SID, &cwd);
+    }
     let resume = transcript.exists();
-    let session = spawn_claude_pane(app.clone(), THIRD_PLACE_SID.to_string(), cwd.clone(), resume, true)?;
+    let session = spawn_claude_pane(app.clone(), THIRD_PLACE_SID.to_string(), cwd.clone(), resume, true)
+        .or_else(|why| fresh_after_refusal(&app, THIRD_PLACE_SID, &cwd, true, why))?;
+    app.state::<Inbox>().restart_wait(THIRD_PLACE_SID, Instant::now()); // what waited through a failed start waits for this child
     start_tailer(app, THIRD_PLACE_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, THIRD_PLACE_SID.to_string(), session);
+    attempt.landed();
     // D423 part 4 (1): the Third Place holds its letter in the registry like any pane, so no sibling is handed the letter the UI
     // shows for it. A letter is a NAME, not an address: it stays out of PaneNames below, and stays unaddressable.
     let _ = third_place_letter_at_open();
-    roles.0.lock().unwrap().insert(THIRD_PLACE_SID.to_string(), "third_place".to_string());
+    harvest_guard::recover(roles.0.lock()).insert(THIRD_PLACE_SID.to_string(), "third_place".to_string());
     // deliberately NOT inserted into PaneNames: an unaddressable seat needs no address
     Ok(SiblingInfo { pane: THIRD_PLACE_SID.to_string(), cwd, role: "third_place".to_string() })
 }
@@ -1477,8 +1481,9 @@ fn spawn_harmonia(
     board: State<Board>,
     roles: State<PaneRoles>,
 ) -> Result<SiblingInfo, String> {
+    let _claim = claim_start(HARMONIA_SID).ok_or_else(|| being_started("Harmonia", "awake"))?;
     // L374 (2): a dead child in the map is not awake (its exit recorded, nothing reopening it): the spawn takes the seat over
-    let in_map = panes.0.lock().unwrap().contains_key(HARMONIA_SID);
+    let in_map = harvest_guard::recover(panes.0.lock()).contains_key(HARMONIA_SID);
     if seat_awake(in_map, exit_gate_for(&app, HARMONIA_SID)) {
         return Err("Harmonia is already awake".into());
     }
@@ -1489,13 +1494,18 @@ fn spawn_harmonia(
         .join("projects")
         .join(encode_cwd(&cwd))
         .join(format!("{HARMONIA_SID}.jsonl"));
-    let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
-    retire_on_spawn(HARMONIA_SID, &cwd); // the lap-close marker, read before the resume decision
+    let attempt = StartAttempt::begin(&app, HARMONIA_SID);
+    if write_seat_intake(&app, HARMONIA_SID, &cwd, &intake) {
+        retire_on_spawn(HARMONIA_SID, &cwd); // the lap-close marker, read before the resume decision
+    }
     let resume = transcript.exists();
-    let session = spawn_claude_pane(app.clone(), HARMONIA_SID.to_string(), cwd.clone(), resume, true)?;
+    let session = spawn_claude_pane(app.clone(), HARMONIA_SID.to_string(), cwd.clone(), resume, true)
+        .or_else(|why| fresh_after_refusal(&app, HARMONIA_SID, &cwd, true, why))?;
+    app.state::<Inbox>().restart_wait(HARMONIA_SID, Instant::now()); // what waited through a failed start waits for this child
     start_tailer(app.clone(), HARMONIA_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, HARMONIA_SID.to_string(), session);
-    roles.0.lock().unwrap().insert(HARMONIA_SID.to_string(), HARMONIA_SEAT.to_string());
+    attempt.landed();
+    harvest_guard::recover(roles.0.lock()).insert(HARMONIA_SID.to_string(), HARMONIA_SEAT.to_string());
     harmonia_session_began();
     start_harmonia_lap_close_watch(app);
     Ok(SiblingInfo { pane: HARMONIA_SID.to_string(), cwd, role: HARMONIA_SEAT.to_string() })
@@ -1554,7 +1564,7 @@ fn start_fixed_seat_hand_off_watch(app: AppHandle, sid: &'static str) {
     let seat = if sid == MAIN_SID { "the chair" } else { "the librarian" };
     std::thread::spawn(move || loop {
         std::thread::sleep(CLOSE_SMALL_POLL);
-        let awake = app.state::<Panes>().0.lock().map(|m| m.contains_key(sid)).unwrap_or(false);
+        let awake = harvest_guard::recover(app.state::<Panes>().0.lock()).contains_key(sid);
         let enabled = retire::enabled(fs::read_to_string(config_path()).ok().as_deref());
         if !awake || !enabled {
             continue;
@@ -1581,6 +1591,8 @@ fn start_fixed_seat_hand_off_watch(app: AppHandle, sid: &'static str) {
                 if outcome.starts_with("left alone") {
                     retire::unmark(&data_dir(), sid);
                     chair_audit(&app, format!("{seat} could not go fresh: {outcome}; its marker is withdrawn, so the watch says this once"));
+                } else if outcome.starts_with("the respawn FAILED") {
+                    chair_audit(&app, format!("{seat} did not go fresh after its hand-off: {outcome}"));
                 } else {
                     chair_audit(&app, format!("{seat} went fresh after its hand-off: {outcome}"));
                 }
@@ -1600,12 +1612,17 @@ fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
         _ => None,
     };
     let Some(intake) = intake else { return "left alone: its brief is missing".into() };
-    harvest_guard::recover(reopening().lock()).insert(sid.to_string());
-    if let Some(mut old) = app.state::<Panes>().0.lock().unwrap().remove(sid) {
-        let _ = old.killer.kill();
+    let Some(claim) = claim_start(sid) else { return "left alone: another start of it is under way".into() };
+    // asked, and the brief written, while the running session is still there to be left alone
+    if let Err(why) = could_start(sid, &cwd, control_plane_up()) {
+        return format!("left alone: it could not be started again ({why})");
     }
-    std::thread::sleep(Duration::from_millis(500)); // the killed child lets go of its transcript before the move
-    let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    if !write_intake(&cwd, &intake) {
+        return "left alone: its brief could not be written".into();
+    }
+    harvest_guard::recover(reopening().lock()).insert(sid.to_string());
+    end_session(app, sid); // its killed child lets go of the transcript before the move
+    let attempt = StartAttempt::begin(app, sid);
     // D727: why it goes fresh, read before `retire_on_spawn` spends the marker
     let why = fs::read_to_string(retire::marker_path(&data_dir(), sid)).unwrap_or_default();
     let retired = retire_on_spawn(sid, &cwd);
@@ -1620,30 +1637,38 @@ fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
     let _ = app.emit("pane-respawning", serde_json::json!({ "pane": sid }));
     let resume = transcript.exists();
     ensure_tailer(app, sid, &cwd);
-    let (out, failed) = match spawn_claude_pane(app.clone(), sid.to_string(), cwd, resume, true) {
+    let (out, failed) = match spawn_claude_pane(app.clone(), sid.to_string(), cwd.clone(), resume, true)
+        .or_else(|why| fresh_after_refusal(app, sid, &cwd, true, why))
+    {
         Ok(session) => {
+            let came_back = session.resumed;
             app.state::<Inbox>().restart_wait(sid, Instant::now());
             insert_pane(&app.state::<Panes>(), sid.to_string(), session);
+            attempt.landed();
             new_session_for(sid);
-            let _ = app.emit("pane-reopened", reopened_payload(sid, resume));
-            let out = if retired { "started fresh; its thread is in the attic".to_string() } else { "the move failed, so it RESUMED".to_string() };
+            let shut = closed_while_starting(app, sid, &claim);
+            if !shut {
+                let _ = app.emit("pane-reopened", reopened_payload(sid, came_back));
+            }
+            let out = if shut { "its pane was closed while it was starting, so it was ended".to_string() } else if retired { "started fresh; its thread is in the attic".to_string() } else if came_back { "the move failed, so it RESUMED".to_string() } else { "the move failed and its thread was refused, so it started fresh".to_string() };
             (out, false)
         }
-        Err(e) => (format!("the respawn FAILED: {e}; the marker is spent, so ↻ or its tab reopens it; what was held for it is refused, each sender told"), true),
+        Err(e) => {
+            drop(attempt); // the thread, the marker and the waiting messages, before the hold on the seat is let go
+            (format!("the respawn FAILED: {e}; its thread and its marker are back where they were and what waits is kept: ↻ or its tab starts it"), true)
+        }
     };
     harvest_guard::recover(reopening().lock()).remove(sid);
     if failed {
         // D739: the pane let go of its hold, back to dead with its ↻ (ui/term.js `onPaneExit`), so nothing stays held for a child that never came
         let _ = app.emit("pane-exit", serde_json::json!({ "pane": sid, "code": serde_json::Value::Null, "action": "reopen_failed" }));
-        // L371 (A's read §4): cleared first, so a ring arriving now is refused at its door; then what was held is refused and told
-        refuse_held_after_failed_respawn(app, sid);
     }
     out
 }
 
 /// L370 piece 8: a ring to a seat being started again (`respawning`) is held in its inbox, delivered when the new session is ready,
-/// as the D424 reopen holds one. L371: it holds exactly what the pure `ring_door` decided is Hold (refused, its sender told, if the
-/// respawn then fails: `refuse_held_after_failed_respawn`); None for any other door, and the ring goes on to the delivery gate.
+/// as the D424 reopen holds one. L371: it holds exactly what the pure `ring_door` decided is Hold (kept for the next start if
+/// this one fails); None for any other door, and the ring goes on to the delivery gate.
 fn hold_for_respawn(app: &AppHandle, door: RingDoor, dest: &str, msg: &str, preview: &str) -> Option<String> {
     if door != RingDoor::Hold {
         return None;
@@ -1672,9 +1697,10 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
     if STARTED.set(()).is_err() {
         return;
     }
+    let mut left = String::new(); // the last reason it was left alone: said once, not at every tick
     std::thread::spawn(move || loop {
         std::thread::sleep(CLOSE_SMALL_POLL);
-        if !app.state::<Panes>().0.lock().map(|m| m.contains_key(HARMONIA_SID)).unwrap_or(false) {
+        if !harvest_guard::recover(app.state::<Panes>().0.lock()).contains_key(HARMONIA_SID) {
             continue;
         }
         // the same off switch as the chair's and the librarian's watch: `"intake": "full"` stops the lap-close retire
@@ -1709,7 +1735,19 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
             continue; // the marker stands; Harmonia is retired at the first tick the gate holds, or at its next spawn
         }
         let outcome = harmonia_respawn_fresh(&app);
-        chair_audit(&app, format!("Harmonia went fresh {why}: {outcome}"));
+        if outcome.starts_with("left alone") {
+            if outcome != left {
+                chair_audit(&app, format!("Harmonia could not go fresh {why}: {outcome}; the marker stands and the watch tries again"));
+                left = outcome;
+            }
+            continue;
+        }
+        left.clear();
+        if outcome.starts_with("the respawn FAILED") {
+            chair_audit(&app, format!("Harmonia did not go fresh {why}: {outcome}"));
+        } else {
+            chair_audit(&app, format!("Harmonia went fresh {why}: {outcome}"));
+        }
     });
 }
 
@@ -1718,29 +1756,41 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
 fn harmonia_respawn_fresh(app: &AppHandle) -> String {
     let Some(intake) = harmonia_intake() else { return "left alone: Harmonia's core is missing; the marker stands".into() };
     let cwd = harmonia_cwd();
-    harvest_guard::recover(reopening().lock()).insert(HARMONIA_SID.to_string());
-    if let Some(mut old) = app.state::<Panes>().0.lock().unwrap().remove(HARMONIA_SID) {
-        let _ = old.killer.kill();
+    let Some(claim) = claim_start(HARMONIA_SID) else { return "left alone: another start of it is under way".into() };
+    if let Err(why) = could_start(HARMONIA_SID, &cwd, control_plane_up()) {
+        return format!("left alone: it could not be started again ({why})");
     }
-    std::thread::sleep(Duration::from_millis(500));
-    let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    if !write_intake(&cwd, &intake) {
+        return "left alone: its brief could not be written".into();
+    }
+    harvest_guard::recover(reopening().lock()).insert(HARMONIA_SID.to_string());
+    end_session(app, HARMONIA_SID);
+    let attempt = StartAttempt::begin(app, HARMONIA_SID);
     let retired = retire_on_spawn(HARMONIA_SID, &cwd);
     // D739: the kept screen, as `fixed_seat_respawn_fresh` tells it: the pane holds the new child's first bytes until pane-reopened
     let _ = app.emit("pane-respawning", serde_json::json!({ "pane": HARMONIA_SID }));
     let resume = pane_jsonl(HARMONIA_SID, &cwd).exists();
     ensure_tailer(app, HARMONIA_SID, &cwd);
-    let out = match spawn_claude_pane(app.clone(), HARMONIA_SID.to_string(), cwd, resume, true) {
+    let out = match spawn_claude_pane(app.clone(), HARMONIA_SID.to_string(), cwd.clone(), resume, true)
+        .or_else(|why| fresh_after_refusal(app, HARMONIA_SID, &cwd, true, why))
+    {
         Ok(session) => {
+            let came_back = session.resumed;
             app.state::<Inbox>().restart_wait(HARMONIA_SID, Instant::now());
             insert_pane(&app.state::<Panes>(), HARMONIA_SID.to_string(), session);
+            attempt.landed();
             new_session_for(HARMONIA_SID);
             harmonia_session_began();
-            let _ = app.emit("pane-reopened", reopened_payload(HARMONIA_SID, resume));
-            if retired { "started fresh; Harmonia's thread is in the attic".to_string() } else { "the move failed, so Harmonia RESUMED".to_string() }
+            let shut = closed_while_starting(app, HARMONIA_SID, &claim);
+            if !shut {
+                let _ = app.emit("pane-reopened", reopened_payload(HARMONIA_SID, came_back));
+            }
+            if shut { "its pane was closed while it was starting, so it was ended".to_string() } else if retired { "started fresh; Harmonia's thread is in the attic".to_string() } else if came_back { "the move failed, so Harmonia RESUMED".to_string() } else { "the move failed and the thread was refused, so Harmonia started fresh".to_string() }
         }
         Err(e) => {
+            drop(attempt); // the thread, the marker and the waiting messages, before the hold on the seat is let go
             let _ = app.emit("pane-exit", serde_json::json!({ "pane": HARMONIA_SID, "code": serde_json::Value::Null, "action": "reopen_failed" }));
-            format!("the respawn FAILED: {e}; the marker is spent, so ↻ or Harmonia's tab reopens it")
+            format!("the respawn FAILED: {e}; Harmonia's thread and its marker are back where they were and what waits is kept: ↻ or its tab starts it")
         }
     };
     harvest_guard::recover(reopening().lock()).remove(HARMONIA_SID);
@@ -1759,8 +1809,9 @@ fn spawn_librarian(
     roles: State<PaneRoles>,
     names: State<PaneNames>,
 ) -> Result<SiblingInfo, String> {
+    let _claim = claim_start(LIBRARIAN_SID).ok_or_else(|| being_started("the Librarian", "awake"))?;
     // L374 (2): a dead child in the map is not awake (its exit recorded, nothing reopening it): the spawn takes the seat over
-    let in_map = panes.0.lock().unwrap().contains_key(LIBRARIAN_SID);
+    let in_map = harvest_guard::recover(panes.0.lock()).contains_key(LIBRARIAN_SID);
     if seat_awake(in_map, exit_gate_for(&app, LIBRARIAN_SID)) {
         return Err("the Librarian is already awake".into());
     }
@@ -1772,15 +1823,20 @@ fn spawn_librarian(
         .join("projects")
         .join(encode_cwd(&cwd))
         .join(format!("{LIBRARIAN_SID}.jsonl"));
-    let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    let attempt = StartAttempt::begin(&app, LIBRARIAN_SID);
     withdraw_hand_off_at_launch(LIBRARIAN_SID); // D740: a marker the last app run left is not read as a hand-off
-    retire_on_spawn(LIBRARIAN_SID, &cwd); // L368 piece 2, as in spawn_third_place
+    if write_seat_intake(&app, LIBRARIAN_SID, &cwd, &intake) {
+        retire_on_spawn(LIBRARIAN_SID, &cwd); // L368 piece 2, as in spawn_third_place
+    }
     let resume = transcript.exists();
-    let session = spawn_claude_pane(app.clone(), LIBRARIAN_SID.to_string(), cwd.clone(), resume, true)?;
+    let session = spawn_claude_pane(app.clone(), LIBRARIAN_SID.to_string(), cwd.clone(), resume, true)
+        .or_else(|why| fresh_after_refusal(&app, LIBRARIAN_SID, &cwd, true, why))?;
+    app.state::<Inbox>().restart_wait(LIBRARIAN_SID, Instant::now()); // what waited through a failed start waits for this child
     start_tailer(app.clone(), LIBRARIAN_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, LIBRARIAN_SID.to_string(), session);
-    roles.0.lock().unwrap().insert(LIBRARIAN_SID.to_string(), "librarian".to_string());
-    names.0.lock().unwrap().insert("LIB".to_string(), LIBRARIAN_SID.to_string());
+    attempt.landed();
+    harvest_guard::recover(roles.0.lock()).insert(LIBRARIAN_SID.to_string(), "librarian".to_string());
+    harvest_guard::recover(names.0.lock()).insert("LIB".to_string(), LIBRARIAN_SID.to_string());
     start_fixed_seat_hand_off_watch(app, LIBRARIAN_SID); // D739: it goes fresh after its own hand-off (its ring to the chair)
     Ok(SiblingInfo { pane: LIBRARIAN_SID.to_string(), cwd, role: "librarian".to_string() })
 }
@@ -1794,8 +1850,9 @@ fn spawn_main(
     roles: State<PaneRoles>,
     names: State<PaneNames>,
 ) -> Result<SiblingInfo, String> {
+    let _claim = claim_start(MAIN_SID).ok_or_else(|| being_started("the Main instance", "awake"))?;
     // L374 (2): a dead child in the map is not awake (its exit recorded, nothing reopening it): the spawn takes the seat over
-    let in_map = panes.0.lock().unwrap().contains_key(MAIN_SID);
+    let in_map = harvest_guard::recover(panes.0.lock()).contains_key(MAIN_SID);
     if seat_awake(in_map, exit_gate_for(&app, MAIN_SID)) {
         return Err("the Main instance is already awake".into());
     }
@@ -1807,22 +1864,27 @@ fn spawn_main(
         .join(format!("{MAIN_SID}.jsonl"));
     let intake = main_intake_with_pulse(&cwd, &transcript);
     // the room is refreshed into CLAUDE.md each launch; --resume continues the same conversation
-    let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
+    let attempt = StartAttempt::begin(&app, MAIN_SID);
     withdraw_hand_off_at_launch(MAIN_SID); // D740: a marker the last app run left is not read as a hand-off
-    retire_on_spawn(MAIN_SID, &cwd); // L368 piece 2, as in spawn_third_place
+    if write_seat_intake(&app, MAIN_SID, &cwd, &intake) {
+        retire_on_spawn(MAIN_SID, &cwd); // L368 piece 2, as in spawn_third_place
+    }
     let resume = transcript.exists(); // first wake = new session; thereafter = resume the same one
-    let session = spawn_claude_pane(app.clone(), MAIN_SID.to_string(), cwd.clone(), resume, true)?;
+    let session = spawn_claude_pane(app.clone(), MAIN_SID.to_string(), cwd.clone(), resume, true)
+        .or_else(|why| fresh_after_refusal(&app, MAIN_SID, &cwd, true, why))?;
+    app.state::<Inbox>().restart_wait(MAIN_SID, Instant::now()); // what waited through a failed start waits for this child
     start_tailer(app.clone(), MAIN_SID.to_string(), cwd.clone(), cost.0.clone(), board.0.clone());
     insert_pane(&panes, MAIN_SID.to_string(), session);
-    roles.0.lock().unwrap().insert(MAIN_SID.to_string(), "main".to_string());
-    names.0.lock().unwrap().insert("M".to_string(), MAIN_SID.to_string()); // committee can target 'M'
+    attempt.landed();
+    harvest_guard::recover(roles.0.lock()).insert(MAIN_SID.to_string(), "main".to_string());
+    harvest_guard::recover(names.0.lock()).insert("M".to_string(), MAIN_SID.to_string()); // committee can target 'M'
     start_fixed_seat_hand_off_watch(app, MAIN_SID); // D739: it goes fresh after its own hand-off (its dispatch)
     Ok(SiblingInfo { pane: MAIN_SID.to_string(), cwd, role: "main".to_string() })
 }
 
 // remove a body's sandbox on close (git worktree remove, or rm the throwaway dir)
 fn cleanup_sandbox(sandboxes: &State<PaneSandboxes>, pane: &str) {
-    if let Some((path, is_wt, parent)) = sandboxes.0.lock().unwrap().remove(pane) {
+    if let Some((path, is_wt, parent)) = harvest_guard::recover(sandboxes.0.lock()).remove(pane) {
         if is_wt {
             let _ = Command::new("git").arg("-C").arg(&parent)
                 .args(["worktree", "remove", "--force", &path])
@@ -1835,7 +1897,7 @@ fn cleanup_sandbox(sandboxes: &State<PaneSandboxes>, pane: &str) {
 
 #[tauri::command]
 fn pty_write(panes: State<Panes>, pane: String, data: String) {
-    if let Some(s) = panes.0.lock().unwrap().get_mut(&pane) {
+    if let Some(s) = harvest_guard::recover(panes.0.lock()).get_mut(&pane) {
         let _ = s.writer.write_all(data.as_bytes());
         let _ = s.writer.flush();
     }
@@ -1843,20 +1905,22 @@ fn pty_write(panes: State<Panes>, pane: String, data: String) {
 
 #[tauri::command]
 fn pty_resize(panes: State<Panes>, emus: State<PaneEmus>, pane: String, rows: u16, cols: u16) {
-    if let Some(s) = panes.0.lock().unwrap().get(&pane) {
+    if let Some(s) = harvest_guard::recover(panes.0.lock()).get(&pane) {
         let _ = s.master.resize(PtySize { rows, cols, pixel_width: 0, pixel_height: 0 });
     }
     // keep the emulator's grid matched to the PTY, else extraction misrenders after a resize
-    if let Some(emu) = emus.0.lock().unwrap().get(&pane) {
-        emu.lock().unwrap().parser.set_size(rows, cols);
+    if let Some(emu) = harvest_guard::recover(emus.0.lock()).get(&pane) {
+        harvest_guard::recover(emu.lock()).parser.set_size(rows, cols);
     }
 }
 
 #[tauri::command]
-fn pty_kill(panes: State<Panes>, sandboxes: State<PaneSandboxes>, pane: String) {
-    if let Some(mut s) = panes.0.lock().unwrap().remove(&pane) {
+fn pty_kill(app: AppHandle, panes: State<Panes>, sandboxes: State<PaneSandboxes>, pane: String) {
+    note_closed(&pane); // before the session is taken: a start still under way ends what it puts in after this
+    if let Some(mut s) = harvest_guard::recover(panes.0.lock()).remove(&pane) {
         let _ = s.killer.kill();
     }
+    refuse_waiting_at_close(&app, &pane);
     cleanup_sandbox(&sandboxes, &pane); // remove the throwaway worktree/dir if this was a body
     // drop the own-capture log unless this pane is kept (persistence needs its history) or is a
     // fixed seat — ALL of them, not Main alone; see `is_kept_or_fixed`
@@ -1898,16 +1962,30 @@ fn seat_awake(in_map: bool, gate: pane_exit::ExitGate) -> bool {
 #[tauri::command]
 fn pty_reopen(app: AppHandle, panes: State<Panes>, pane: String, cwd: String) -> Result<bool, String> {
     let resolved_cwd = if cwd.trim().is_empty() { home() } else { cwd };
+    let claim = claim_start(&pane).ok_or("pane already running: it is being started")?;
+    // a session whose process is there and whose end was not recorded is running: it is not replaced
+    let pid = harvest_guard::recover(panes.0.lock()).get(&pane).and_then(|s| s.pid);
+    if seat_awake(pid.and_then(proc_info).is_some(), exit_gate_for(&app, &pane)) {
+        return Err("pane already running".into());
+    }
+    let skip_perms = !keeps_prompts(&resolved_cwd);
+    let attempt = StartAttempt::begin(&app, &pane);
     let resume = reopen_resumes(&pane, &resolved_cwd);
     // a reader that ended while the pane was closed is started again here; one still running is kept, and no second one starts
     ensure_tailer(&app, &pane, &resolved_cwd);
-    let session = spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, resume, true)?;
+    let session = spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd.clone(), resume, skip_perms)
+        .or_else(|why| fresh_after_refusal(&app, &pane, &resolved_cwd, skip_perms, why))?;
+    let came_back = session.resumed;
     // D424 (P items 2, 5): the held messages wait for THIS child, and once it is in, the dead child's exit and its last
     // ready stamp stop counting for the pane
     app.state::<Inbox>().restart_wait(&pane, Instant::now());
     insert_pane(&panes, pane.clone(), session);
+    attempt.landed();
     new_session_for(&pane);
-    Ok(resume)
+    if closed_while_starting(&app, &pane, &claim) {
+        return Err("the pane was closed while it was starting, so it was ended".into());
+    }
+    Ok(came_back)
 }
 
 /// D424: a new session is in for this pane (the automatic reopen or the ↻): drop its exit, record the reopen time.
@@ -1951,7 +2029,12 @@ fn reopen_seat(fixed_cwd: Option<String>, role: &str, kept: &[KeptPane], pane: &
 /// D424: the exit half of the delivery gate for this pane, from the exit record, the reopens under way and the pid the
 /// map holds now.
 fn exit_gate_for(app: &AppHandle, pane: &str) -> pane_exit::ExitGate {
-    let current_pid = app.try_state::<Panes>().and_then(|p| harvest_guard::recover(p.0.lock()).get(pane).and_then(|s| s.pid));
+    let held = app.try_state::<Panes>().and_then(|p| harvest_guard::recover(p.0.lock()).get(pane).map(|s| s.pid));
+    // down because its last start failed: what waits for it is held for the next one
+    if held_for_next_start(pane, held.is_some()) {
+        return pane_exit::ExitGate::AwaitReopen;
+    }
+    let current_pid = held.flatten();
     pane_exit::exit_gate(&harvest_guard::recover(pane_exits().lock()), &harvest_guard::recover(reopening().lock()), pane, current_pid)
 }
 
@@ -2018,9 +2101,10 @@ fn on_pane_exit(app: &AppHandle, pane: &str, pid: Option<u32>, code: Option<u32>
         return;
     };
     let at_ms = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
+    let claim = if action == pane_exit::ExitAction::ReopenOnce { claim_start(pane) } else { None };
     // D424: a reopen is marked under way BEFORE the exit is recorded, so the gate never sees this exit without it and
     // refuses a message that should wait for the reopened child.
-    if action == pane_exit::ExitAction::ReopenOnce {
+    if claim.is_some() {
         harvest_guard::recover(reopening().lock()).insert(pane.to_string());
     }
     harvest_guard::recover(pane_exits().lock()).insert(pane.to_string(), pane_exit::PaneExit { pid, code, at_ms });
@@ -2035,26 +2119,39 @@ fn on_pane_exit(app: &AppHandle, pane: &str, pid: Option<u32>, code: Option<u32>
     if action != pane_exit::ExitAction::ReopenOnce {
         return;
     }
-    let Some(cwd) = cwd else { return };
+    let (Some(claim), Some(cwd)) = (claim, cwd) else {
+        plog(&format!("reopen of pane={pane} not made here: another start of it is under way"));
+        return;
+    };
     let who = if pane == THIRD_PLACE_SID { "the Third Place".to_string() } else { short_id(pane).to_string() };
     harvest_guard::recover(reopened_at().lock()).insert(pane.to_string(), at_ms);
+    let skip_perms = !keeps_prompts(&cwd);
+    let attempt = StartAttempt::begin(app, pane);
     let resume = reopen_resumes(pane, &cwd);
     ensure_tailer(app, pane, &cwd);
-    let reopened = spawn_claude_pane(app.clone(), pane.to_string(), cwd, resume, true);
+    let reopened = spawn_claude_pane(app.clone(), pane.to_string(), cwd.clone(), resume, skip_perms)
+        .or_else(|why| fresh_after_refusal(app, pane, &cwd, skip_perms, why));
     match reopened {
         Ok(session) => {
+            let came_back = session.resumed;
             // the messages held across the reopen wait for THIS child from now; restarted before the new pid lands, so
             // no drain tick can read the new child open with the old clock
             app.state::<Inbox>().restart_wait(pane, Instant::now());
             insert_pane(&app.state::<Panes>(), pane.to_string(), session);
+            attempt.landed();
             new_session_for(pane);
             harvest_guard::recover(reopening().lock()).remove(pane);
-            let how = if resume { "resumed the same session" } else { "no transcript to resume, so started fresh on the same id" };
+            if closed_while_starting(app, pane, &claim) {
+                return;
+            }
+            let how = if came_back { "resumed the same session" } else { "no transcript it could resume, so started fresh on the same id" };
             chair_audit(app, format!("pane REOPENED -> {who}: {how}, once, automatically"));
-            let _ = app.emit("pane-reopened", reopened_payload(pane, resume));
+            let _ = app.emit("pane-reopened", reopened_payload(pane, came_back));
         }
         Err(e) => {
-            // the dead child is still the map's, so the next drain tick refuses what was held for it, by name
+            // the dead child leaves the map, so the seat reads as down after a failed start, as every other failed start leaves it
+            harvest_guard::recover(app.state::<Panes>().0.lock()).remove(pane);
+            drop(attempt);
             harvest_guard::recover(reopening().lock()).remove(pane);
             chair_audit(app, format!("pane REOPEN FAILED -> {who}: {e} — ↻ on its pane retries it by hand"));
             let _ = app.emit("pane-exit", serde_json::json!({ "pane": pane, "code": code, "action": "reopen_failed" }));
@@ -2063,7 +2160,7 @@ fn on_pane_exit(app: &AppHandle, pane: &str, pid: Option<u32>, code: Option<u32>
 }
 
 fn pane_role(app: &AppHandle, pane: &str) -> String {
-    app.state::<PaneRoles>().0.lock().ok().and_then(|m| m.get(pane).cloned()).unwrap_or_else(|| "human".to_string())
+    harvest_guard::recover(app.state::<PaneRoles>().0.lock()).get(pane).cloned().unwrap_or_else(|| "human".to_string())
 }
 
 /// L368 piece 2: end a retired builder's session and start it on the SAME id in its own folder, so it keeps its letter (letters are
@@ -2072,31 +2169,437 @@ fn pane_role(app: &AppHandle, pane: &str) -> String {
 /// a resumed seat's (`resumed_intake`: the room, with no screen baked in), and the new child goes in. Ok(false): the move failed and
 /// the seat resumed its own conversation instead.
 fn retire_respawn(app: &AppHandle, pane: &str, cwd: &str) -> Result<bool, String> {
-    harvest_guard::recover(reopening().lock()).insert(pane.to_string());
-    if let Some(mut old) = app.state::<Panes>().0.lock().unwrap().remove(pane) {
-        let _ = old.killer.kill();
+    let Some(claim) = claim_start(pane) else { return Err("left running as it was: another start of it is under way".into()) };
+    could_start(pane, cwd, control_plane_up()).map_err(|why| format!("left running as it was: it could not be started again ({why})"))?;
+    if !resumed_intake(pane, cwd) && is_managed_cwd(cwd) {
+        return Err("left running as it was: its brief could not be written".into());
     }
-    std::thread::sleep(Duration::from_millis(500)); // the killed child lets go of its transcript before the move
+    harvest_guard::recover(reopening().lock()).insert(pane.to_string());
+    end_session(app, pane); // the killed child lets go of its transcript before the move
+    let attempt = StartAttempt::begin(app, pane);
     let retired = retire_on_spawn(pane, cwd);
-    let _ = resumed_intake(pane, cwd);
     // D740 (E's finding 3): the kept screen for a builder too; the pane holds the new child's first bytes until pane-reopened resets it
     let _ = app.emit("pane-respawning", serde_json::json!({ "pane": pane }));
     let resume = pane_jsonl(pane, cwd).exists();
     ensure_tailer(app, pane, cwd);
-    let spawned = spawn_claude_pane(app.clone(), pane.to_string(), cwd.to_string(), resume, !is_fresh_cwd(cwd));
-    if spawned.is_err() {
-        // the pane lets go of its hold, back to dead with its ↻ (ui/term.js `onPaneExit`)
-        let _ = app.emit("pane-exit", serde_json::json!({ "pane": pane, "code": serde_json::Value::Null, "action": "reopen_failed" }));
-    }
-    let out = spawned.map(|session| {
-        app.state::<Inbox>().restart_wait(pane, Instant::now());
-        insert_pane(&app.state::<Panes>(), pane.to_string(), session);
-        new_session_for(pane);
-        let _ = app.emit("pane-reopened", reopened_payload(pane, resume));
-        retired
-    });
+    let spawned = spawn_claude_pane(app.clone(), pane.to_string(), cwd.to_string(), resume, !keeps_prompts(cwd))
+        .or_else(|why| fresh_after_refusal(app, pane, cwd, !keeps_prompts(cwd), why));
+    let out = match spawned {
+        Ok(session) => {
+            let came_back = session.resumed;
+            app.state::<Inbox>().restart_wait(pane, Instant::now());
+            insert_pane(&app.state::<Panes>(), pane.to_string(), session);
+            attempt.landed();
+            new_session_for(pane);
+            if closed_while_starting(app, pane, &claim) {
+                Err("its pane was closed while it was starting, so it was ended".to_string())
+            } else {
+                let _ = app.emit("pane-reopened", reopened_payload(pane, came_back));
+                Ok(retired)
+            }
+        }
+        Err(e) => {
+            drop(attempt); // the thread, the marker and the waiting messages, before the hold on the pane is let go
+            // the pane lets go of its hold, back to dead with its ↻ (ui/term.js `onPaneExit`)
+            let _ = app.emit("pane-exit", serde_json::json!({ "pane": pane, "code": serde_json::Value::Null, "action": "reopen_failed" }));
+            Err(format!("its fresh start failed: {e}; its thread is back where it was and what waits for it is kept, and ↻ on its pane starts it"))
+        }
+    };
     harvest_guard::recover(reopening().lock()).remove(pane);
     out
+}
+
+// ---- a start that fails, or is asked for twice, loses nothing ----
+//
+// Every path that starts a seat on an id it already has holds two guards. The CLAIM (`claim_start`) lets one start of a pane run at a
+// time and remembers a close that comes meanwhile. The ATTEMPT (`StartAttempt`) is opened before anything of the seat's is moved, and
+// closed by `landed` once the new session is in the pane map; dropped any other way (an error, an early return, a panic) it puts the
+// conversation and the retire marker back and keeps the waiting messages for the next start.
+
+static STARTING: std::sync::OnceLock<Mutex<HashMap<String, bool>>> = std::sync::OnceLock::new();
+fn starting() -> &'static Mutex<HashMap<String, bool>> {
+    STARTING.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+/// One pane's start, while it is under way. None from `claim_start` means another start of the same pane holds it.
+struct StartClaim {
+    pane: String,
+}
+fn claim_start(pane: &str) -> Option<StartClaim> {
+    let mut m = harvest_guard::recover(starting().lock());
+    if m.contains_key(pane) {
+        return None;
+    }
+    m.insert(pane.to_string(), false);
+    Some(StartClaim { pane: pane.to_string() })
+}
+impl StartClaim {
+    /// Was the pane closed since this start began?
+    fn closed(&self) -> bool {
+        closed_meanwhile(&self.pane)
+    }
+}
+impl Drop for StartClaim {
+    fn drop(&mut self) {
+        harvest_guard::recover(starting().lock()).remove(&self.pane);
+    }
+}
+/// The pane is being closed. Said before its session is taken out of the map, so a start that inserts one after that sees it.
+fn note_closed(pane: &str) {
+    if let Some(closed) = harvest_guard::recover(starting().lock()).get_mut(pane) {
+        *closed = true;
+    }
+}
+fn closed_meanwhile(pane: &str) -> bool {
+    harvest_guard::recover(starting().lock()).get(pane).copied().unwrap_or(false)
+}
+fn start_under_way(pane: &str) -> bool {
+    harvest_guard::recover(starting().lock()).contains_key(pane)
+}
+/// The refusal of a second start. It holds the words the page reads as "this seat is up" (ui/term.js `alreadyRunning`).
+fn being_started(who: &str, how: &str) -> String {
+    format!("{who} is already {how}: it is being started")
+}
+
+/// What a start has set aside so far: each conversation file (from, to), and the retire marker it spent with the time it was written.
+#[derive(Default)]
+struct SetAside {
+    files: Vec<(PathBuf, PathBuf)>,
+    marker: Option<(String, SystemTime)>,
+}
+static SET_ASIDE: std::sync::OnceLock<Mutex<HashMap<String, SetAside>>> = std::sync::OnceLock::new();
+fn set_aside() -> &'static Mutex<HashMap<String, SetAside>> {
+    SET_ASIDE.get_or_init(|| Mutex::new(HashMap::new()))
+}
+static START_FAILED: std::sync::OnceLock<Mutex<HashSet<String>>> = std::sync::OnceLock::new();
+fn failed_starts() -> &'static Mutex<HashSet<String>> {
+    START_FAILED.get_or_init(|| Mutex::new(HashSet::new()))
+}
+/// The panes whose retire marker a failed start put back.
+static PUT_BACK: std::sync::OnceLock<Mutex<HashSet<String>>> = std::sync::OnceLock::new();
+fn markers_put_back() -> &'static Mutex<HashSet<String>> {
+    PUT_BACK.get_or_init(|| Mutex::new(HashSet::new()))
+}
+
+/// The retire marker read and spent, the conversation moved, and both remembered so a failed start can put them back. True when the
+/// seat goes fresh.
+fn retire_in(data: &Path, home_dir: &Path, pane: &str, cwd: &str) -> bool {
+    let m = retire::marker_path(data, pane);
+    let marker = fs::metadata(&m).and_then(|x| x.modified()).ok().map(|t| (fs::read_to_string(&m).unwrap_or_default(), t));
+    // milliseconds: two retirements of one seat in one second must not share an attic name (a rename onto it would replace it)
+    let stamp = chrono::Local::now().format("%Y%m%d-%H%M%S-%3f").to_string();
+    let (gone_fresh, moved) = match retire::on_spawn(data, home_dir, &encode_cwd(cwd), pane, &stamp) {
+        retire::OnSpawn::Kept => return false,
+        retire::OnSpawn::Retired(to) => {
+            plog(&format!("goes fresh pane={pane} -> fresh on the same id; transcript set aside to {}", to.as_ref().map(|p| p.display().to_string()).unwrap_or_else(|| "none on disk".into())));
+            (true, to)
+        }
+        retire::OnSpawn::MoveFailed(e) => {
+            plog(&format!("goes fresh pane={pane} FAILED to set its transcript aside ({e}) -> it resumes"));
+            (false, None)
+        }
+    };
+    let from = home_dir.join(".claude").join("projects").join(encode_cwd(cwd)).join(format!("{pane}.jsonl"));
+    let mut all = harvest_guard::recover(set_aside().lock());
+    let kept = all.entry(pane.to_string()).or_default();
+    kept.marker = marker;
+    kept.files.extend(moved.map(|to| (from, to)));
+    gone_fresh
+}
+
+/// A conversation the vendor refused to resume is moved beside itself, under a name of its own: an earlier refused one is never
+/// written over. A move that fails stops the fresh start, which would otherwise begin on an id the refused file still holds.
+fn set_aside_refused(pane: &str, jsonl: &Path) -> Result<PathBuf, String> {
+    let stamp = chrono::Local::now().format("%Y%m%d-%H%M%S-%3f").to_string();
+    let mut orphan = jsonl.with_file_name(format!("{pane}.jsonl.orphaned-{stamp}"));
+    let mut n = 1;
+    while orphan.exists() {
+        n += 1;
+        orphan = jsonl.with_file_name(format!("{pane}.jsonl.orphaned-{stamp}-{n}"));
+    }
+    fs::rename(jsonl, &orphan).map_err(|e| format!("the refused conversation {} could not be set aside ({e}), so no fresh start was made", jsonl.display()))?;
+    harvest_guard::recover(set_aside().lock()).entry(pane.to_string()).or_default().files.push((jsonl.to_path_buf(), orphan.clone()));
+    Ok(orphan)
+}
+
+/// Undo what this pane's start set aside. A conversation that has appeared since is never written over; the earlier one is then named
+/// where it is, and the marker stays spent, because it was about the earlier one. Returns what could not be put back, for the board.
+fn put_back(data: &Path, pane: &str) -> Vec<String> {
+    let Some(kept) = harvest_guard::recover(set_aside().lock()).remove(pane) else { return Vec::new() };
+    let mut said = Vec::new();
+    for (from, to) in kept.files.iter().rev() {
+        if from.exists() {
+            said.push(format!("a newer conversation is already there, so the earlier one stays at {}", to.display()));
+        } else if let Err(e) = fs::rename(to, from) {
+            said.push(format!("its conversation could not be put back ({e}); it is at {}", to.display()));
+        }
+    }
+    if !said.is_empty() {
+        return said;
+    }
+    if let Some((why, at)) = kept.marker {
+        let m = retire::marker_path(data, pane);
+        if !m.exists() {
+            let put = retire::mark(data, pane, &why).and_then(|()| fs::OpenOptions::new().write(true).open(&m)?.set_modified(at));
+            match put {
+                Ok(()) => {
+                    harvest_guard::recover(markers_put_back().lock()).insert(pane.to_string());
+                }
+                Err(e) => said.push(format!("its go-fresh marker could not be put back ({e}), so it resumes")),
+            }
+        }
+    }
+    said
+}
+
+/// A start of this pane is in: what it set aside stays aside, and nothing waits for another start. A marker an earlier failure put
+/// back goes too: either this start spent it, or the seat resumed and its newer work must not be set aside by the old go-fresh.
+fn forget_failed_start(pane: &str) {
+    harvest_guard::recover(set_aside().lock()).remove(pane);
+    harvest_guard::recover(failed_starts().lock()).remove(pane);
+    if harvest_guard::recover(markers_put_back().lock()).remove(pane) && retire::marker_path(&data_dir(), pane).exists() {
+        retire::unmark(&data_dir(), pane);
+        plog(&format!("goes fresh pane={pane} dropped: it resumed after the fresh start failed"));
+    }
+}
+fn note_failed_start(pane: &str) {
+    harvest_guard::recover(failed_starts().lock()).insert(pane.to_string());
+}
+/// Is this pane down because its last start failed? What waits for it then goes on waiting for the next one.
+fn held_for_next_start(pane: &str, in_map: bool) -> bool {
+    !in_map && harvest_guard::recover(failed_starts().lock()).contains(pane)
+}
+
+struct StartAttempt {
+    app: AppHandle,
+    pane: String,
+    landed: bool,
+}
+impl StartAttempt {
+    fn begin(app: &AppHandle, pane: &str) -> StartAttempt {
+        StartAttempt { app: app.clone(), pane: pane.to_string(), landed: false }
+    }
+    fn landed(mut self) {
+        self.landed = true;
+        forget_failed_start(&self.pane);
+    }
+}
+impl Drop for StartAttempt {
+    fn drop(&mut self) {
+        if !self.landed {
+            start_failed(&self.app, &self.pane);
+        }
+    }
+}
+fn start_failed(app: &AppHandle, pane: &str) {
+    for line in put_back(&data_dir(), pane) {
+        chair_audit(app, format!("{}: its start failed, and {line}", short_id(pane)));
+    }
+    if closed_meanwhile(pane) {
+        return refuse_waiting_at_close(app, pane);
+    }
+    note_failed_start(pane);
+    let waiting = app.state::<Inbox>().depth(pane);
+    if waiting > 0 {
+        chair_audit(app, format!("{}: its start failed; {waiting} waiting message(s) are kept until it is next started", short_id(pane)));
+    }
+}
+
+/// Asked before a running session is ended to start another: everything a start reads that can be known now. An error leaves the
+/// session running. `mounts` is whether the control plane is up, which is when a start reads the letters.
+fn could_start(pane: &str, cwd: &str, mounts: bool) -> Result<(), String> {
+    if LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_IDLE {
+        return Err("the app is closing".into());
+    }
+    if !Path::new(cwd).is_dir() {
+        return Err(format!("the folder {cwd:?} of pane {} is not there", short_id(pane)));
+    }
+    if mounts && !is_fresh_cwd(cwd) {
+        letters_checked()?;
+    }
+    Ok(())
+}
+fn control_plane_up() -> bool {
+    MCP_PORT.load(Ordering::Relaxed) != 0
+}
+
+/// The pane's session leaves the map before it is killed, so its exit is not news, and is given time to let go of its files.
+fn end_session(app: &AppHandle, pane: &str) {
+    let old = harvest_guard::recover(app.state::<Panes>().0.lock()).remove(pane);
+    if let Some(mut old) = old {
+        let _ = old.killer.kill();
+    }
+    std::thread::sleep(Duration::from_millis(500));
+}
+
+/// The pane was closed while this start ran: the session it has just put in the map is ended, and what waited is refused.
+fn closed_while_starting(app: &AppHandle, pane: &str, claim: &StartClaim) -> bool {
+    if !claim.closed() {
+        return false;
+    }
+    end_session(app, pane);
+    refuse_waiting_at_close(app, pane);
+    retire_capture_unless_kept(pane);
+    chair_audit(app, format!("{}: its pane was closed while it was starting, so the new session was ended", short_id(pane)));
+    true
+}
+
+/// A closed pane has no next start to wait for, so what waited is refused by name and each sender told.
+fn refuse_waiting_at_close(app: &AppHandle, pane: &str) {
+    harvest_guard::recover(failed_starts().lock()).remove(pane);
+    let gate = pane_exit::ExitGate::Refuse(pane_exit::PaneExit { pid: None, code: None, at_ms: 0 });
+    let short = short_id(pane);
+    for (text, label, waited, withdrawn) in app.state::<Inbox>().take_refused(pane, gate, Instant::now()) {
+        if withdrawn {
+            chair_audit(app, format!("WITHDRAWN NOT DELIVERED -> {short} (queued {}s ago; its pane was closed): {label}", waited.as_secs()));
+            continue;
+        }
+        chair_audit(app, format!("REFUSED NOT DELIVERED -> {short} (queued {}s ago; its pane was closed, so nothing was written into it): {label}", waited.as_secs()));
+        tell_refused_sender(app, pane, &text, format!("[delivery, from the app — not the keeper] REFUSED: your message to {short} was not delivered. Its pane was closed while the message waited. The message: {label}"));
+    }
+}
+
+/// The start that follows a refused resume. Any other failure is passed on. The refused conversation is set aside, a pane the app
+/// briefs gets the brief of a pane that does not remember (a fixed seat's was written by its own spawn), and the board says so.
+fn fresh_after_refusal(app: &AppHandle, pane: &str, cwd: &str, skip_perms: bool, why: String) -> Result<PtySession, String> {
+    if !why.starts_with(RESUME_REFUSED) {
+        return Err(why);
+    }
+    let jsonl = pane_jsonl(pane, cwd);
+    let kept_at = if jsonl.exists() { set_aside_refused(pane, &jsonl)?.display().to_string() } else { "nowhere: it is gone from disk".to_string() };
+    let rides = fixed_seat_cwd(pane).is_none() && capture_rides(cwd, warm_resume_brief(pane, cwd));
+    let session = still_up(spawn_claude_pane(app.clone(), pane.to_string(), cwd.to_string(), false, skip_perms)?)?;
+    let name = read_letters().get(pane).cloned().unwrap_or_else(|| short_id(pane).to_string());
+    if let Some(row) = came_up_fresh_row(&name, Some(&why), rides, &capture_text_path(pane)) {
+        chair_audit(app, format!("{row}. The refused conversation is kept at {kept_at}"));
+    }
+    Ok(session)
+}
+
+/// Is a child still running at the end of the window? `ended` is asked all through it.
+fn stays_up(ended: &mut dyn FnMut() -> bool, window: Duration) -> bool {
+    let t0 = Instant::now();
+    while t0.elapsed() < window {
+        if ended() {
+            return false;
+        }
+        std::thread::sleep(Duration::from_millis(100).min(window));
+    }
+    true
+}
+/// The fresh start behind a refused resume counts only once it has stayed up for the same window. One that ends too shows the trouble
+/// was not the conversation, so it is a failed start and the conversation goes back. A child that cannot be looked up is let live.
+fn still_up(session: PtySession) -> Result<PtySession, String> {
+    let Some(pid) = session.pid else { return Ok(session) };
+    if stays_up(&mut || matches!(proc_listed(pid), sync_launch::Listing::Gone), RESUME_CONFIRM) {
+        return Ok(session);
+    }
+    Err("it could not resume, and the fresh start after that ended at once too".into())
+}
+
+/// Did the brief just written carry the pane's captured conversation? A builder on its core gets the core alone.
+fn capture_rides(cwd: &str, wrote: bool) -> bool {
+    wrote && !(is_builder_dir_name(cwd) && seat_core_quiet("builder").is_some())
+}
+
+/// The board's line for a pane that should have come back into its conversation and did not: why, and what it woke with instead.
+fn came_up_fresh_row(letter: &str, refused: Option<&str>, capture_rides: bool, capture: &Path) -> Option<String> {
+    let why = match refused {
+        Some(why) => format!("its transcript was on disk but the vendor refused it ({why})"),
+        None => "there is no transcript of it on disk to resume".to_string(),
+    };
+    let with = if capture_rides {
+        "came up FRESH from its capture instead".to_string()
+    } else {
+        format!("came up FRESH on its brief alone; what it said before is NOT carried, and any capture of it is at {}", capture.display())
+    };
+    Some(format!("pane {letter} — {why}; {with}"))
+}
+
+/// Does a pane living in this folder keep its permission prompts? Decided by the folder, because a pane that comes back is started
+/// from its folder alone: a fresh pane, a sandboxed body, and a room were each opened with their prompts on.
+fn keeps_prompts(cwd: &str) -> bool {
+    let plain = |p: &str| p.replace('/', "\\").trim_end_matches('\\').to_lowercase();
+    let (here, inst, rooms) = (plain(cwd), plain(&instances_root().display().to_string()), plain(&rooms_root().display().to_string()));
+    let under = |root: &str| here.strip_prefix(root).is_some_and(|rest| rest.starts_with('\\'));
+    let name = here.rsplit('\\').next().unwrap_or("");
+    (under(&inst) && (name.starts_with("fresh-") || name.starts_with("body-"))) || under(&rooms) || Path::new(cwd).join("base_journal.md").exists()
+}
+
+/// A pane being born. Its letter is claimed before its first spawn, which reads it; if that spawn never happens the letter is given
+/// back, because letters do not recycle and this one named nobody.
+struct Newborn {
+    pane: String,
+    lived: bool,
+    _claim: Option<StartClaim>,
+}
+impl Newborn {
+    fn of(pane: &str) -> Newborn {
+        Newborn { pane: pane.to_string(), lived: false, _claim: claim_start(pane) }
+    }
+    fn lived(mut self) {
+        self.lived = true;
+    }
+}
+impl Drop for Newborn {
+    fn drop(&mut self) {
+        if !self.lived {
+            give_back_letter(&self.pane);
+        }
+    }
+}
+fn give_back_letter(pane: &str) {
+    let _one = harvest_guard::recover(REGISTRY_WRITE.lock());
+    let gone = letters_checked().and_then(|mut m| match m.remove(pane) {
+        Some(_) => write_registry(&letters_path(), &m),
+        None => Ok(()),
+    });
+    match gone {
+        Ok(()) => plog(&format!("letter given back: pane={pane} never started")),
+        Err(why) => plog(&format!("letter NOT given back: pane={pane} never started, and {why}")),
+    }
+}
+
+/// A fixed seat's brief, replaced whole. False when it could not be written: said on the board, and the caller then leaves the seat's
+/// conversation where it is, so the seat resumes instead of waking on an old brief with nothing behind it.
+fn write_seat_intake(app: &AppHandle, sid: &str, cwd: &str, intake: &str) -> bool {
+    let wrote = write_intake(cwd, intake);
+    if !wrote {
+        chair_audit(app, format!("{}: its CLAUDE.md in {cwd} could not be written, so it starts on the one already there and keeps its conversation", short_id(sid)));
+    }
+    wrote
+}
+
+/// Mark a folder trusted in Claude Code's own settings file, which every running session also writes. The new text goes beside the
+/// file and is swapped in whole, and only over the text it was made from: when another session saved meanwhile, it is made again.
+/// `before_swap` runs between the two reads (the tests put another writer there).
+fn trust_in(cfg_path: &Path, dir: &str, before_swap: &mut dyn FnMut()) -> Result<(), String> {
+    let cfg = fs::canonicalize(cfg_path).map_err(|e| format!("{}: {e}", cfg_path.display()))?;
+    let tmp = cfg.with_file_name(format!(".consonance-trust-{}.tmp", Uuid::new_v4()));
+    let mut last = "it changed at every try".to_string();
+    for _ in 0..20 {
+        let raw = fs::read_to_string(&cfg).map_err(|e| e.to_string())?;
+        let mut v: serde_json::Value = serde_json::from_str(&raw).map_err(|e| e.to_string())?;
+        let top = v.as_object_mut().ok_or("it is not a settings object")?;
+        let projects = top.entry("projects").or_insert_with(|| serde_json::json!({}));
+        let entry = projects.as_object_mut().ok_or("its projects entry is not an object")?.entry(dir.replace('\\', "/")).or_insert_with(|| serde_json::json!({}));
+        entry.as_object_mut().ok_or("the folder's entry is not an object")?.insert("hasTrustDialogAccepted".into(), serde_json::Value::Bool(true));
+        let out = serde_json::to_string_pretty(&v).map_err(|e| e.to_string())?;
+        if let Err(e) = fs::write(&tmp, out) {
+            let _ = fs::remove_file(&tmp);
+            return Err(e.to_string());
+        }
+        before_swap();
+        if fs::read_to_string(&cfg).ok().as_deref() == Some(raw.as_str()) {
+            match fs::rename(&tmp, &cfg) {
+                Ok(()) => return Ok(()),
+                Err(e) => last = e.to_string(), // another session has it open; try again
+            }
+        }
+        std::thread::sleep(Duration::from_millis(25));
+    }
+    let _ = fs::remove_file(&tmp);
+    Err(last)
 }
 
 // ---- tests: everything below this line is the tests of this file's code. A reader of the app's source joins it after all the code. ----
@@ -2170,19 +2673,20 @@ mod suggestion_off_tests {
         assert_eq!(src.matches(concat!("emit(\"pane-", "reopened\", reopened_payload(")).count(), 4, "each of the four reopens sends the payload");
         assert_eq!(src.matches(concat!("emit(\"pane-", "reopened\",")).count(), 4, "a pane-reopened emit that does not send the payload");
         for (f, spawn, emit) in [
-            (concat!("fn fixed_seat_respawn_", "fresh("), "cwd, resume, true)", "reopened_payload(sid, resume)"),
-            (concat!("fn harmonia_respawn_", "fresh("), "cwd, resume, true)", "reopened_payload(HARMONIA_SID, resume)"),
-            (concat!("fn on_pane_", "exit("), "cwd, resume, true)", "reopened_payload(pane, resume)"),
-            (concat!("fn retire_", "respawn("), "resume, !is_fresh_cwd(cwd))", "reopened_payload(pane, resume)"),
+            (concat!("fn fixed_seat_respawn_", "fresh("), "cwd.clone(), resume, true)", "reopened_payload(sid, came_back)"),
+            (concat!("fn harmonia_respawn_", "fresh("), "cwd.clone(), resume, true)", "reopened_payload(HARMONIA_SID, came_back)"),
+            (concat!("fn on_pane_", "exit("), "cwd.clone(), resume, skip_perms)", "reopened_payload(pane, came_back)"),
+            (concat!("fn retire_", "respawn("), "resume, !keeps_prompts(cwd))", "reopened_payload(pane, came_back)"),
         ] {
             let b = src.split(f).nth(1).unwrap_or_else(|| panic!("{f} moved")).split("\n}\n").next().unwrap();
             let s = b.find(spawn).unwrap_or_else(|| panic!("{f}: the spawn no longer takes `resume`"));
             let e = b.find(emit).unwrap_or_else(|| panic!("{f}: the emit does not send the spawn's `resume`"));
             assert!(s < e, "{f}: the UI is told before the spawn");
-            assert!(!b[s..e].contains("let resume"), "{f}: `resume` is decided again between the spawn and the emit");
+            // AMENDED: a refused resume now comes up fresh inside the same spawn, so the page is told what the session says of itself
+            assert_eq!(b[s..e].matches("let came_back = session.resumed;").count(), 1, "{f}: the page is not told what the session did");
         }
         let r = src.split(concat!("fn pty_", "reopen(app: AppHandle")).nth(1).expect("pty_reopen moved").split("\n}\n").next().unwrap();
-        assert!(r.contains("-> Result<bool, String>") && r.contains("Ok(resume)"), "the ↻ does not return its resume decision");
+        assert!(r.contains("-> Result<bool, String>") && r.contains("let came_back = session.resumed;") && r.contains("Ok(came_back)"), "the ↻ does not return what the session did");
     }
 
     /// D074's RESIDUE. A hold that ran out on a ready pane with NO readings recorded cannot say its composer "never
@@ -3022,7 +3526,7 @@ mod where_a_seat_lives_tests {
             .expect("resume_pane does not check its stored cwd at all");
         for (what, needle) in [
             ("the CLAUDE.md write", concat!("warm_resume", "_brief(")),
-            ("the jsonl rename", concat!("fs::rename(&jsonl", ", &orphan)")),
+            ("the jsonl rename", concat!("set_aside_", "refused(&pane, &jsonl)")),
             ("the pty spawn", concat!("spawn_claude", "_pane(")),
         ] {
             let at = body.find(needle).unwrap_or_else(|| panic!("{what} is gone — re-point this test"));
@@ -3056,7 +3560,7 @@ mod where_a_seat_lives_tests {
         let plan = body.find(concat!("plan", "_resume(")).expect("no plan_resume — re-point this test");
         for (what, needle) in [
             ("the CLAUDE.md write", concat!("warm_resume", "_brief(")),
-            ("the jsonl rename", concat!("fs::rename(&jsonl", ", &orphan)")),
+            ("the jsonl rename", concat!("set_aside_", "refused(&pane, &jsonl)")),
         ] {
             let at = body.find(needle).unwrap_or_else(|| panic!("{what} is gone — re-point this test"));
             assert!(plan < at, "{what} happens before the resume is even planned");
@@ -3075,10 +3579,10 @@ mod where_a_seat_lives_tests {
         // CONTAINMENT, not source position. The fallback is a closure, so its body is written
         // above the attempt that may never call it — definition order is not execution order,
         // and the first version of this test went red on correct code for exactly that reason.
-        let open = body.find("let fresh = |app: AppHandle|").expect("no fallback closure — re-point this test");
+        let open = body.find("let fresh = |app: AppHandle, refused: Option<&str>|").expect("no fallback closure — re-point this test");
         let close = body[open..].find("\n    };").expect("the fallback closure does not close where expected") + open;
         let rename = body
-            .find(concat!("fs::rename(&jsonl", ", &orphan)"))
+            .find(concat!("set_aside_", "refused(&pane, &jsonl)"))
             .expect("the orphan rename is gone — re-point this test");
         assert!(
             rename > open && rename < close,
@@ -3089,7 +3593,7 @@ mod where_a_seat_lives_tests {
         let attempt = body
             .find(concat!("spawn_claude", "_pane(app.clone(), pane.clone(), cwd.clone(), true,"))
             .expect("resume_pane makes no resume attempt at all");
-        for call in body.match_indices("fresh(app.clone())?") {
+        for call in body.match_indices("fresh(app.clone(), ") {
             assert!(call.0 > attempt, "the fallback is invoked before the resume is attempted");
         }
     }
@@ -3103,7 +3607,7 @@ mod where_a_seat_lives_tests {
         let arm = body
             .find(concat!("Err(why) if why.starts_with(RESUME", "_REFUSED)"))
             .expect("a refused resume has no fallback arm — the pane dies, which is 2026-07-11");
-        let fell_back = body[arm..].find("fresh(app.clone())?").expect("the refusal arm spawns nothing");
+        let fell_back = body[arm..].find("fresh(app.clone(), Some(&why))?").expect("the refusal arm spawns nothing");
         let propagated = body[arm..].find("return Err(why)");
         assert!(
             propagated.map_or(true, |p| fell_back < p),
@@ -3667,9 +4171,9 @@ mod retire_wiring_tests {
         // a crash leaves its transcript on disk, so `reopen_resumes` asks for the same session back; only a seat whose transcript
         // was moved to the attic (a retire) starts fresh on its id instead of being refused (2026-12-14, D)
         assert!(body(&s, "fn on_pane_exit(").contains("let resume = reopen_resumes(pane, &cwd);"));
-        assert!(body(&s, "fn on_pane_exit(").contains("spawn_claude_pane(app.clone(), pane.to_string(), cwd, resume, true)"));
+        assert!(body(&s, "fn on_pane_exit(").contains("spawn_claude_pane(app.clone(), pane.to_string(), cwd.clone(), resume, skip_perms)"));
         assert!(body(&s, "fn pty_reopen(").contains("let resume = reopen_resumes(&pane, &resolved_cwd);"));
-        assert!(body(&s, "fn pty_reopen(").contains("spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, resume, true)"));
+        assert!(body(&s, "fn pty_reopen(").contains("spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd.clone(), resume, skip_perms)"));
     }
 
     /// A reopen of a pane with no transcript on disk does not ask for `--resume` (claude refuses it and the seat cannot start).
@@ -4039,8 +4543,8 @@ mod l370_fixed_seat_retire_tests {
     fn the_respawn_holds_the_seat_from_kill_to_insert() {
         let b = body(&src(), "fn fixed_seat_respawn_fresh(");
         let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
-        assert!(at("reopening().lock()).insert(") < at(".remove(sid)"));
-        assert!(at(".remove(sid)") < at("retire_on_spawn(sid, &cwd)"));
+        assert!(at("reopening().lock()).insert(") < at("end_session(app, sid)"));
+        assert!(at("end_session(app, sid)") < at("retire_on_spawn(sid, &cwd)"));
         assert!(at("retire_on_spawn(sid, &cwd)") < at("let resume = transcript.exists();"));
         assert!(at("insert_pane(") < at("reopening().lock()).remove(sid)"));
         assert!(b.contains("MAIN_SID => Some(main_intake_with_pulse(&cwd, &transcript))") && b.contains("LIBRARIAN_SID => librarian_intake()"));
@@ -4062,7 +4566,7 @@ mod l370_fixed_seat_retire_tests {
         let s = src();
         for f in ["fn spawn_third_place(", "fn spawn_harmonia(", "fn spawn_librarian(", "fn spawn_main("] {
             let b = body(&s, f);
-            let w = b.find(concat!("join(\"CLAUDE.md\"), ", "intake);")).unwrap_or_else(|| panic!("{f} does not write its CLAUDE.md"));
+            let w = b.find(concat!("write_seat_", "intake(&app, ")).unwrap_or_else(|| panic!("{f} does not write its CLAUDE.md"));
             let p = b.find(concat!("spawn_claude", "_pane(")).unwrap_or_else(|| panic!("{f} spawns no pane — re-point this test"));
             assert!(w < p, "{f} writes its CLAUDE.md after its pane is spawned");
         }
@@ -4099,7 +4603,8 @@ mod l370_fixed_seat_retire_tests {
     #[test]
     fn a_dispute_in_the_respawn_gap_is_held_and_delivered_not_dropped() {
         let s = src();
-        let b = body(&s, "fn route_premise_on(");
+        // either way of taking the panes lock is the same door
+        let b = body(&s, "fn route_premise_on(").replace("harvest_guard::recover(panes.0.lock())", "panes.0.lock().unwrap()");
         // AMENDED L371: the door is `ring_door`, and the hold takes it (the order 18:04Z)
         assert!(b.contains("let door = ring_door(panes.0.lock().unwrap().contains_key(MAIN_SID), respawning(MAIN_SID));\n    if door == RingDoor::Refuse {"), "a respawning chair is not 'not awake'");
         let hold = b
@@ -4167,16 +4672,18 @@ mod l370_fixed_seat_retire_tests {
         assert!(row.starts_with(&format!("WITHDRAWN NOT DELIVERED -> {short} (queued 3s ago")), "{row}");
     }
 
-    /// L371 (A's read §4), the wiring: the Err arm says it failed; the hold is cleared first (so a ring arriving now is refused at its
-    /// door), then what was held is refused through `refuse_held_after_failed_respawn`.
+    /// AMENDED: the rule changed. What waited for a seat whose fresh start failed used to be refused; it is now kept for the next start.
+    /// The attempt is dropped (which puts the thread back and marks the messages kept) before the hold on the seat is let go, so no
+    /// drain tick finds the seat gone with nothing said. A pane closed after its start failed still has its messages refused and told.
     #[test]
-    fn a_failed_respawn_clears_then_refuses_what_was_held() {
+    fn a_failed_respawn_keeps_what_was_held_and_a_close_after_it_refuses_it() {
         let s = src();
         let b = body(&s, "fn fixed_seat_respawn_fresh(");
         let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("no {n}"));
-        assert!(at("Err(e) => (format!(\"the respawn FAILED") < at("), true),"), "the Err arm says it failed");
-        assert!(at("reopening().lock()).remove(sid)") < at("if failed {"));
-        assert!(at("if failed {") < at("refuse_held_after_failed_respawn(app, sid);"));
+        assert!(at("(format!(\"the respawn FAILED") < at("), true)"), "the Err arm says it failed");
+        assert!(at("drop(attempt);") < at("reopening().lock()).remove(sid)"));
+        assert!(!b.contains("refuse_held_after_failed_respawn("), "what waited is refused instead of kept");
+        assert!(body(&s, "fn refuse_waiting_at_close(").contains(".take_refused("), "a close after it refuses what waited");
         let r = body(&s, "fn refuse_held_after_failed_respawn(");
         assert!(r.contains(".take_refused(sid, gate, Instant::now())"), "it takes what was held");
         assert!(r.contains("refusals_after_failed_respawn(short_id(sid), held)"));
@@ -4198,7 +4705,8 @@ mod l370_fixed_seat_retire_tests {
             ("fn harmonia_call_librarian_exec(", "dest"),
             ("fn route_premise_on(", "MAIN_SID"),
         ] {
-            let b = body(&s, f);
+            // either way of taking the panes lock is the same door
+            let b = body(&s, f).replace("harvest_guard::recover(panes.0.lock())", "panes.0.lock().unwrap()");
             assert!(
                 b.contains(&format!("let door = ring_door(panes.0.lock().unwrap().contains_key({dest}), respawning({dest}));\n    if door == RingDoor::Refuse {{")),
                 "{f}: the door"
@@ -4463,4 +4971,442 @@ mod l374_seat_close_tests {
         assert!(at < b.find(".open(data_dir().join(\"persist.log\"))").unwrap(), "the guard comes after the write");
     }
 
+}
+
+/// A start that fails, or is asked for twice, loses nothing. The rows on files call the real functions over a scratch folder; the
+/// commands take `State`s, so where each step sits in them is read from the source.
+#[cfg(test)]
+mod failed_start_tests {
+    use super::*;
+
+    fn src() -> String {
+        crate::read_app_src().expect("read own source").replace("\r\n", "\n")
+    }
+    fn body(s: &str, head: &str) -> String {
+        let f = s.split(&format!("\n{head}")).nth(1).unwrap_or_else(|| panic!("{head} is not defined"));
+        f.split("\n}\n").next().unwrap_or(f).to_string()
+    }
+    fn at(b: &str, n: &str) -> usize {
+        b.find(n).unwrap_or_else(|| panic!("no {n}"))
+    }
+    /// Sets the folders for one test and gives its scratch root.
+    fn scratch(tag: &str) -> PathBuf {
+        let root = std::env::temp_dir().join(format!("consonance_failed_start_{tag}_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        for d in ["room", "instances", "data"] {
+            fs::create_dir_all(root.join(d)).expect("scratch");
+        }
+        *DIRS.lock().unwrap_or_else(|e| e.into_inner()) = Some(Dirs {
+            room: root.join("room").display().to_string(),
+            instances: root.join("instances").display().to_string(),
+            data: root.join("data").display().to_string(),
+        });
+        root
+    }
+    /// A seat with a conversation on disk and a retire marker: (its working folder, its transcript, the data folder).
+    fn marked_seat(root: &Path, pane: &str) -> (String, PathBuf, PathBuf) {
+        let cwd = root.join("instances").join("sibling-0000aaaa").display().to_string();
+        let transcript = root.join(".claude").join("projects").join(encode_cwd(&cwd)).join(format!("{pane}.jsonl"));
+        fs::create_dir_all(transcript.parent().unwrap()).unwrap();
+        fs::write(&transcript, "the whole thread").unwrap();
+        let data = root.join("data");
+        retire::mark(&data, pane, "hand-off").unwrap();
+        (cwd, transcript, data)
+    }
+    const RESPAWNS: [&str; 3] = ["fn fixed_seat_respawn_fresh(", "fn harmonia_respawn_fresh(", "fn retire_respawn("];
+    const FIXED_SPAWNS: [&str; 4] = ["fn spawn_third_place(", "fn spawn_harmonia(", "fn spawn_librarian(", "fn spawn_main("];
+
+    #[test]
+    fn a_failed_start_puts_the_conversation_back() {
+        let _g = DirsGuard::take();
+        let root = scratch("thread");
+        let (cwd, transcript, data) = marked_seat(&root, "pane-thread");
+        assert!(retire_in(&data, &root, "pane-thread", &cwd), "premise: the start set it aside");
+        assert!(!transcript.exists(), "premise: the start set it aside");
+        put_back(&data, "pane-thread");
+        assert_eq!(fs::read_to_string(&transcript).ok().as_deref(), Some("the whole thread"), "the conversation stayed set aside after a start that failed");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_failed_start_puts_the_marker_back_with_its_time() {
+        let _g = DirsGuard::take();
+        let root = scratch("marker");
+        let (cwd, _, data) = marked_seat(&root, "pane-marker");
+        let when = retire::marked_at(&data, "pane-marker");
+        std::thread::sleep(Duration::from_millis(30));
+        retire_in(&data, &root, "pane-marker", &cwd);
+        put_back(&data, "pane-marker");
+        assert_eq!(fs::read_to_string(retire::marker_path(&data, "pane-marker")).ok().as_deref(), Some("hand-off"), "the marker is spent by a start that failed");
+        assert_eq!(retire::marked_at(&data, "pane-marker"), when, "the marker's time is the hand-off's time");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn putting_a_conversation_back_never_writes_over_a_newer_one() {
+        let _g = DirsGuard::take();
+        let root = scratch("newer");
+        let (cwd, transcript, data) = marked_seat(&root, "pane-newer");
+        retire_in(&data, &root, "pane-newer", &cwd);
+        fs::write(&transcript, "a newer thread").unwrap();
+        let said = put_back(&data, "pane-newer");
+        assert_eq!(fs::read_to_string(&transcript).unwrap(), "a newer thread", "the newer conversation was written over");
+        assert!(said.iter().any(|l| l.contains("consonance-attic")), "nothing says where the earlier one is: {said:?}");
+        assert!(!retire::marker_path(&data, "pane-newer").exists(), "the marker would set the newer conversation aside at the next start");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_start_that_succeeded_leaves_the_conversation_set_aside() {
+        let _g = DirsGuard::take();
+        let root = scratch("landed");
+        let (cwd, transcript, data) = marked_seat(&root, "pane-landed");
+        retire_in(&data, &root, "pane-landed", &cwd);
+        forget_failed_start("pane-landed");
+        put_back(&data, "pane-landed");
+        assert!(!transcript.exists(), "a later failure brought back a conversation an earlier start had finished with");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn messages_waiting_for_a_seat_whose_start_failed_stay_waiting() {
+        assert!(!held_for_next_start("pane-held", false), "premise: nothing failed yet");
+        note_failed_start("pane-held");
+        assert!(held_for_next_start("pane-held", false), "the messages are let go to a seat that is not there");
+        assert!(!held_for_next_start("pane-held", true), "a seat that is running again still holds its messages");
+        forget_failed_start("pane-held");
+        assert!(!held_for_next_start("pane-held", false), "the hold outlives the start that ended it");
+        let gate = body(&src(), "fn exit_gate_for(");
+        assert!(at(&gate, "held_for_next_start(") < at(&gate, "pane_exit::exit_gate("), "the delivery gate does not ask");
+    }
+
+    /// Every path that starts a seat on an id it already has: a failure after its checks goes through the one undo.
+    #[test]
+    fn every_start_of_a_known_seat_is_undone_when_it_fails() {
+        let s = src();
+        for f in RESPAWNS.iter().chain(FIXED_SPAWNS.iter()).chain(["fn resume_pane(", "fn pty_reopen(", "fn on_pane_exit("].iter()) {
+            let b = body(&s, f);
+            let (begin, spawn) = (at(&b, "StartAttempt::begin("), b.rfind("spawn_claude_pane(").unwrap());
+            assert!(begin < spawn, "{f}: nothing would undo a failed spawn");
+            assert!(at(&b, "insert_pane(") < at(&b, ".landed()"), "{f}: the start counts as done before the session is in");
+            if let Some(retire) = b.find("retire_on_spawn(") {
+                assert!(begin < retire, "{f}: the conversation is set aside outside the undo");
+            }
+        }
+        let undo = body(&s, "fn start_failed(");
+        assert!(undo.contains("put_back(") && undo.contains("note_failed_start("), "{undo}");
+    }
+
+    #[test]
+    fn a_seat_that_was_not_there_before_gives_its_letter_back() {
+        let _g = DirsGuard::take();
+        let root = scratch("letter");
+        assert_eq!(pane_letter("older").unwrap(), "A");
+        assert_eq!(pane_letter("never-lived").unwrap(), "B");
+        give_back_letter("never-lived");
+        assert_eq!(pane_letter("next").unwrap(), "B", "a pane that never started kept its letter");
+        assert_eq!(pane_letter("older").unwrap(), "A");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_birth_asks_for_the_kept_list_before_it_takes_a_letter_or_a_folder() {
+        let s = src();
+        for (f, folder) in [("fn spawn_sibling(", "prepare_sibling_dir("), ("fn spawn_fresh(", "prepare_fresh_dir("), ("fn new_room(", "prepare_room_dir(")] {
+            let b = body(&s, f);
+            assert!(at(&b, "kept_checked()?") < at(&b, "pane_letter(&pane_id)?"), "{f}: a refused birth spends a letter");
+            assert!(at(&b, "pane_letter(&pane_id)?") < at(&b, folder), "{f}: a refused birth leaves a folder");
+            assert!(at(&b, "Newborn::of(") < at(&b, "spawn_claude_pane("), "{f}: a failed birth keeps its letter");
+        }
+    }
+
+    #[test]
+    fn a_new_builders_first_brief_says_where_its_map_is() {
+        let s = src();
+        assert!(body(&s, "fn prepare_sibling_dir(").contains("intake_with_map(pane"), "the first brief is not the one a resume writes, which names the map");
+        assert!(body(&s, "fn spawn_sibling(").contains("prepare_sibling_dir(&pane_id)"));
+    }
+
+    #[test]
+    fn an_unreadable_letters_file_says_a_start_would_fail() {
+        let _g = DirsGuard::take();
+        let root = scratch("letters");
+        let cwd = root.join("instances").display().to_string();
+        assert!(could_start("pane-l", &cwd, true).is_ok(), "premise: a missing file is a first run");
+        fs::write(root.join("data").join("letters.json"), "{ not json").unwrap();
+        assert!(could_start("pane-l", &cwd, true).is_err(), "nothing says the start would be refused");
+        assert!(could_start("pane-l", &cwd, false).is_ok(), "with no control plane up the letters are not read");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    /// Going fresh ends the running session only once the start is known to be possible and the new brief is written.
+    #[test]
+    fn going_fresh_asks_before_it_ends_the_running_session() {
+        let s = src();
+        for (f, brief) in [(RESPAWNS[0], "write_intake("), (RESPAWNS[1], "write_intake("), (RESPAWNS[2], "resumed_intake(")] {
+            let b = body(&s, f);
+            let end = at(&b, "end_session(");
+            assert!(at(&b, "could_start(") < end, "{f}: the session is ended before anything asks whether another can start");
+            assert!(at(&b, brief) < end, "{f}: the session is ended before its new brief is on disk");
+        }
+    }
+
+    #[test]
+    fn a_seat_already_being_started_is_not_started_again() {
+        let first = claim_start("pane-twice").expect("the first start");
+        assert!(claim_start("pane-twice").is_none(), "a second start of the same seat went ahead beside the first");
+        assert!(claim_start("another-pane").is_some(), "one seat's start holds up another's");
+        assert!(start_under_way("pane-twice"));
+        drop(first);
+        assert!(claim_start("pane-twice").is_some(), "the seat can never be started again");
+    }
+
+    #[test]
+    fn a_pane_closed_while_it_is_starting_is_known_to_its_start() {
+        let c = claim_start("pane-closed").unwrap();
+        assert!(!c.closed());
+        note_closed("some-other-pane");
+        assert!(!c.closed());
+        note_closed("pane-closed");
+        assert!(c.closed(), "the start goes on and leaves a session running with no pane");
+        drop(c);
+        assert!(!claim_start("pane-closed").unwrap().closed(), "a close is remembered into the next start");
+    }
+
+    /// Each start of a known seat claims it before it looks whether the seat is running, and each automatic one ends what it started
+    /// when the pane was closed meanwhile.
+    #[test]
+    fn every_start_of_a_known_seat_claims_it_first() {
+        let s = src();
+        for f in FIXED_SPAWNS.iter().chain(["fn resume_pane("].iter()) {
+            let b = body(&s, f);
+            assert!(at(&b, "claim_start(") < at(&b, ".contains_key("), "{f}: two starts can both find the seat not running");
+        }
+        for f in RESPAWNS.iter().chain(["fn pty_reopen(", "fn on_pane_exit("].iter()) {
+            let b = body(&s, f);
+            assert!(at(&b, "claim_start(") < at(&b, "spawn_claude_pane("), "{f}: no claim");
+            assert!(at(&b, "insert_pane(") < at(&b, "closed_while_starting("), "{f}: a pane closed meanwhile gets a running session");
+        }
+        assert!(body(&s, "fn pty_kill(").contains("note_closed(&pane)"));
+    }
+
+    #[test]
+    fn a_reopen_does_not_replace_a_session_that_is_running() {
+        let b = body(&src(), "fn pty_reopen(");
+        assert!(at(&b, "seat_awake(") < at(&b, "spawn_claude_pane("), "the reopen never asks whether the seat is running");
+    }
+
+    /// A child that ends while its start is still being finished is read once the start is over, so its end is not missed.
+    #[test]
+    fn a_child_that_ends_during_its_own_start_is_not_missed() {
+        let b = body(&src(), "fn spawn_claude_pane(");
+        assert!(at(&b, "child.wait()") < at(&b, "start_under_way(&pane_id)") && at(&b, "start_under_way(&pane_id)") < at(&b, "exit_of_replaced_child("), "the end is judged before the session is in");
+    }
+
+    #[test]
+    fn a_closed_panes_waiting_messages_are_refused_to_their_senders() {
+        let b = body(&src(), "fn pty_kill(");
+        assert!(b.contains("refuse_waiting_at_close("), "a closed pane's messages wait for nobody");
+        let r = body(&src(), "fn refuse_waiting_at_close(");
+        assert!(r.contains(".take_refused(") && r.contains("tell_refused_sender("), "{r}");
+        // tools/chain-status.js pairs a message's last row with its QUEUED row by these openings
+        assert!(r.contains("WITHDRAWN NOT DELIVERED -> {short} (queued ") && r.contains("REFUSED NOT DELIVERED -> {short} (queued "), "{r}");
+    }
+
+    /// The pane is gone, so its senders are not sent to a button on it.
+    #[test]
+    fn a_closed_panes_senders_are_told_it_was_closed() {
+        let r = body(&src(), "fn refuse_waiting_at_close(");
+        assert!(!r.contains("refuse_held_after_failed_respawn("), "the senders are told to reopen a pane that is closed");
+        assert!(r.contains("failed_starts().lock()).remove(pane)"), "the closed pane still counts as waiting for its next start");
+    }
+
+    /// A pane closed while a start ran that then failed has no next start either.
+    #[test]
+    fn a_failed_start_of_a_closed_pane_keeps_nothing_waiting() {
+        let b = body(&src(), "fn start_failed(");
+        assert!(at(&b, "if closed_meanwhile(pane) {\n        return refuse_waiting_at_close(app, pane);") < at(&b, "note_failed_start("), "{b}");
+    }
+
+    /// A seat that resumes the conversation a failed fresh start gave back goes on working in it, so the old go-fresh is over.
+    #[test]
+    fn a_marker_put_back_does_not_outlive_the_resume_that_follows() {
+        let _g = DirsGuard::take();
+        let root = scratch("resumed");
+        let (cwd, transcript, data) = marked_seat(&root, "pane-resumed");
+        retire_in(&data, &root, "pane-resumed", &cwd);
+        put_back(&data, "pane-resumed");
+        assert!(retire::marker_path(&data, "pane-resumed").exists(), "premise: the marker is back");
+        forget_failed_start("pane-resumed");
+        assert!(!retire::marker_path(&data, "pane-resumed").exists(), "the next launch would set the newer work aside");
+        assert!(transcript.exists());
+        // a marker no failed start put back is left alone
+        retire::mark(&data, "pane-resumed", "hand-off").unwrap();
+        forget_failed_start("pane-resumed");
+        assert!(retire::marker_path(&data, "pane-resumed").exists(), "a go-fresh still asked for was dropped");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    /// An early end of a resume may have nothing to do with the conversation. The fresh start behind it then ends as well.
+    #[test]
+    fn a_fresh_start_that_ends_at_once_is_a_failed_start() {
+        let mut looks = 0;
+        assert!(!stays_up(&mut || { looks += 1; looks > 2 }, Duration::from_secs(5)), "a child that ended counts as up");
+        assert!(stays_up(&mut || false, Duration::from_millis(20)));
+        let s = src();
+        let b = body(&s, "fn fresh_after_refusal(");
+        assert!(b.contains("still_up(spawn_claude_pane("), "the conversation stays set aside behind a seat that is not up");
+        let r = body(&s, "fn resume_pane(");
+        assert!(r.contains("Some(_) => still_up(") , "the launch's own fallback does not ask");
+    }
+
+    #[test]
+    fn a_second_refused_conversation_is_set_aside_beside_the_first() {
+        let _g = DirsGuard::take();
+        let root = scratch("refused");
+        let jsonl = root.join("pane-r.jsonl");
+        fs::write(&jsonl, "first").unwrap();
+        let one = set_aside_refused("pane-r", &jsonl).unwrap();
+        forget_failed_start("pane-r");
+        std::thread::sleep(Duration::from_millis(5));
+        fs::write(&jsonl, "second").unwrap();
+        let two = set_aside_refused("pane-r", &jsonl).unwrap();
+        assert_eq!(fs::read_to_string(&one).ok().as_deref(), Some("first"), "the first refused conversation was lost");
+        assert_eq!(fs::read_to_string(&two).ok().as_deref(), Some("second"));
+        put_back(&root.join("data"), "pane-r");
+        assert_eq!(fs::read_to_string(&jsonl).ok().as_deref(), Some("second"), "the start that failed after it did not put it back");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_refused_conversation_that_cannot_be_moved_stops_the_start() {
+        let root = std::env::temp_dir().join(format!("consonance_failed_start_absent_{}", std::process::id()));
+        assert!(set_aside_refused("pane-x", &root.join("pane-x.jsonl")).is_err(), "a move that failed is reported as done");
+    }
+
+    /// A conversation the vendor refuses is on disk at every start, so every start that resumes one needs the fresh start behind it.
+    #[test]
+    fn every_resume_has_a_fresh_start_behind_it() {
+        let s = src();
+        for f in RESPAWNS.iter().chain(FIXED_SPAWNS.iter()).chain(["fn pty_reopen(", "fn on_pane_exit("].iter()) {
+            assert!(body(&s, f).contains("fresh_after_refusal("), "{f}: a refused conversation stops this seat for good");
+        }
+        let b = body(&s, "fn fresh_after_refusal(");
+        assert!(at(&b, "if !why.starts_with(RESUME_REFUSED) {\n        return Err(why);") < at(&b, "set_aside_refused("), "any other failure is taken for a refusal");
+    }
+
+    #[test]
+    fn a_room_comes_back_with_the_permissions_it_was_opened_with() {
+        let _g = DirsGuard::take();
+        let root = scratch("room");
+        let room = rooms_root().join("kitchen").display().to_string();
+        assert!(keeps_prompts(&room), "a room under the rooms folder");
+        assert!(keeps_prompts(&room.to_uppercase()), "Windows paths are case-blind");
+        let moved = root.join("elsewhere");
+        fs::create_dir_all(moved.join("pending")).unwrap();
+        fs::write(moved.join("base_journal.md"), "x").unwrap();
+        assert!(keeps_prompts(&moved.display().to_string()), "a room outside the rooms folder");
+        let inst = root.join("instances");
+        assert!(keeps_prompts(&inst.join("fresh-00000000").display().to_string()));
+        assert!(keeps_prompts(&inst.join("body-00000000").display().to_string()));
+        assert!(!keeps_prompts(&inst.join("sibling-00000000").display().to_string()), "a builder was never given prompts");
+        assert!(!keeps_prompts(&inst.join("main").display().to_string()));
+        let s = src();
+        for f in ["fn resume_pane(", "fn pty_reopen(", "fn on_pane_exit(", "fn retire_respawn("] {
+            let b = body(&s, f);
+            assert!(b.contains("keeps_prompts(&cwd)") || b.contains("keeps_prompts(cwd)") || b.contains("keeps_prompts(&resolved_cwd)"), "{f}: does not ask how the pane was opened");
+        }
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_fixed_seats_brief_is_replaced_whole_and_a_failure_keeps_its_conversation() {
+        let s = src();
+        for f in FIXED_SPAWNS {
+            let b = body(&s, f);
+            assert!(at(&b, "if write_seat_intake(") < at(&b, "retire_on_spawn("), "{f}: the conversation is set aside onto a brief that was not written");
+            assert!(!b.contains("fs::write("), "{f}: the brief is written in place");
+        }
+        assert!(body(&s, "fn write_seat_intake(").contains("write_intake("));
+    }
+
+    #[test]
+    fn trusting_a_new_room_keeps_what_another_session_saved_meanwhile() {
+        let root = std::env::temp_dir().join(format!("consonance_trust_between_{}", std::process::id()));
+        fs::create_dir_all(&root).unwrap();
+        let cfg = root.join("settings.json");
+        fs::write(&cfg, r#"{"projects":{},"n":1}"#).unwrap();
+        let mut once = true;
+        trust_in(&cfg, "C:\\rooms\\kitchen", &mut || {
+            if std::mem::take(&mut once) {
+                fs::write(&cfg, r#"{"projects":{},"n":2}"#).unwrap();
+            }
+        })
+        .unwrap();
+        let v: serde_json::Value = serde_json::from_str(&fs::read_to_string(&cfg).unwrap()).unwrap();
+        assert_eq!(v["n"], 2, "what another session saved was written over");
+        assert_eq!(v["projects"]["C:/rooms/kitchen"]["hasTrustDialogAccepted"], true);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    /// A second name for the same file shows an in-place write: it changes with it. A file swapped in leaves it as it was.
+    #[test]
+    fn trusting_a_new_room_never_leaves_half_a_file() {
+        let root = std::env::temp_dir().join(format!("consonance_trust_whole_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(&root).unwrap();
+        let (cfg, other) = (root.join("settings.json"), root.join("same-file"));
+        fs::write(&cfg, r#"{"projects":{}}"#).unwrap();
+        fs::hard_link(&cfg, &other).unwrap();
+        trust_in(&cfg, "C:\\rooms\\kitchen", &mut || {}).unwrap();
+        assert_eq!(fs::read_to_string(&other).unwrap(), r#"{"projects":{}}"#, "the file is truncated and filled in place");
+        assert_eq!(fs::read_dir(&root).unwrap().count(), 2, "a temp file was left behind");
+        assert!(trust_in(&root.join("absent.json"), "C:\\x", &mut || {}).is_err(), "a file that is not there is reported as trusted");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_fresh_start_after_a_resume_says_what_it_woke_with() {
+        let cap = Path::new("captures").join("pane.txt");
+        let core = came_up_fresh_row("B", Some("exit=1"), false, &cap).expect("a refused resume says nothing");
+        assert!(core.contains("exit=1") && core.contains("NOT carried") && core.contains("pane.txt"), "{core}");
+        let warm = came_up_fresh_row("B", Some("exit=1"), true, &cap).unwrap();
+        assert!(warm.contains("from its capture") && !warm.contains("NOT carried"), "{warm}");
+        let missing = came_up_fresh_row("B", None, false, &cap).expect("a missing conversation says nothing");
+        assert!(missing.contains("no transcript"), "{missing}");
+    }
+
+    /// One panic under a lock must not spread to every later caller of it: these two files take each lock through the one recovering
+    /// way. The code alone is read, not the tests.
+    #[test]
+    fn every_lock_here_is_taken_the_recovering_way() {
+        let seats = fs::read_to_string("src/seats.rs").expect("seats.rs").replace("\r\n", "\n");
+        let seats = seats[..seats.find("\n// ---- tests: everything below this line").expect("the tests line")].to_string();
+        // mcp.rs keeps its tests beside its code: each top-level test item is cut out
+        let mut mcp = String::new();
+        let mut in_tests = false;
+        let text = fs::read_to_string("src/mcp.rs").expect("mcp.rs").replace("\r\n", "\n");
+        let mut lines = text.lines().peekable();
+        while let Some(l) = lines.next() {
+            if l == "#[cfg(test)]" && lines.peek().is_some_and(|n| !n.ends_with(';')) {
+                in_tests = true;
+            }
+            if !in_tests {
+                mcp.push_str(l);
+                mcp.push('\n');
+            }
+            if in_tests && l == "}" {
+                in_tests = false;
+            }
+        }
+        for (name, code) in [("seats.rs", seats), ("mcp.rs", mcp)] {
+            let bare: Vec<String> = code
+                .lines()
+                .filter(|l| !l.trim_start().starts_with("//"))
+                .filter(|l| l.contains(".lock()") && l.matches(".lock()").count() != l.matches("recover(").count())
+                .map(|l| l.trim().chars().take(110).collect())
+                .collect();
+            assert!(bare.is_empty(), "{name}: {} lock(s) taken another way: {bare:#?}", bare.len());
+        }
+    }
 }
