@@ -1532,6 +1532,7 @@ fn off_the_main_thread(handler: impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool 
         },
         |why| close_log(format!("COMMAND LINE PANICKED: {why}")),
     );
+    let line = PAGE_COMMANDS.get_or_init(|| line);
     move |invoke| {
         if CLOSE_COMMANDS.contains(&invoke.message.command()) {
             return handler(invoke);
@@ -1540,6 +1541,7 @@ fn off_the_main_thread(handler: impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool 
         true
     }
 }
+static PAGE_COMMANDS: std::sync::OnceLock<closing::Line<tauri::ipc::Invoke<tauri::Wry>>> = std::sync::OnceLock::new();
 const CLOSE_COMMANDS: [&str; 2] = ["leave_confirmed", "close_confirm_shown"];
 
 /// The question the page was last sent, and the last one it said it is showing (`close_confirm_shown`).
@@ -1694,6 +1696,11 @@ fn leave_run(app: &AppHandle, b: LeaveBounds) {
         t0.elapsed().as_millis(),
         if alive.is_empty() { String::new() } else { format!(": {}", alive.join(", ")) }
     ));
+
+    // What the page asked for before the close is still done (a save can stand behind a slow command); a stuck one is not waited out.
+    if !PAGE_COMMANDS.get().map_or(true, |l| l.settled(closing::COMMANDS_LIMIT)) {
+        plog(&format!("LEAVE({}) COMMANDS — not all of the page's commands had run after {} s", b.label, closing::COMMANDS_LIMIT.as_secs()));
+    }
 
     // 2 · D757: there is no stick and so no save. With every seat ended, exit as an ordinary close always has.
     app.exit(0);
@@ -2171,6 +2178,13 @@ mod close_confirm_tests {
         for f in ["fn close_on_x(app: &AppHandle)", "fn leave_confirmed("] {
             assert!(!body_of(&src(), f).contains(concat!("plo", "g(")), "{f} writes the log itself: a stuck disk would hold the close");
         }
+    }
+
+    #[test]
+    fn the_leave_waits_for_the_pages_commands_before_it_exits() {
+        let b = body_of(&src(), concat!("fn leave_", "run(app: &AppHandle, b: LeaveBounds)"));
+        let waits = b.find(".settled(closing::COMMANDS_LIMIT)").expect("a save still in line is lost at the exit");
+        assert!(waits < b.find("app.exit(").unwrap());
     }
 
     #[test]

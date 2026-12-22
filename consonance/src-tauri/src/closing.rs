@@ -6,7 +6,8 @@
 //! the tests below. `main.rs` does the wiring.
 
 use std::sync::mpsc::{channel, Receiver};
-use std::sync::{Mutex, MutexGuard, TryLockError};
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard, TryLockError};
 use std::time::{Duration, Instant};
 
 /// How long one part may take to answer the close before it is named as not answering. A lock here is held for microseconds.
@@ -17,6 +18,9 @@ pub const READING_LIMIT: Duration = Duration::from_secs(4);
 pub const PAGE_LIMIT: Duration = Duration::from_secs(3);
 /// What the close may take beyond its own waits before the process is ended whatever is stuck.
 pub const STUCK_GRACE: Duration = Duration::from_secs(10);
+
+/// How long the close waits for the page's commands that came before it (a save behind a slow one). Shorter than `STUCK_GRACE`.
+pub const COMMANDS_LIMIT: Duration = Duration::from_secs(5);
 
 const LOOK_AGAIN: Duration = Duration::from_millis(10);
 
@@ -69,23 +73,42 @@ pub fn drop_apart<T: Send + 'static>(items: impl IntoIterator<Item = T>) {
 
 /// A queue with a thread of its own: `put` returns at once, and the items are run one after another, in the order they came. One that
 /// panics is given to `panicked`, and the next still runs.
-pub struct Line<T>(std::sync::mpsc::Sender<T>);
+pub struct Line<T> {
+    to: std::sync::mpsc::Sender<T>,
+    left: Arc<AtomicUsize>,
+}
 
 impl<T: Send + 'static> Line<T> {
     pub fn new(run: impl Fn(T) + Send + 'static, panicked: impl Fn(String) + Send + 'static) -> Self {
-        let (tx, rx) = channel::<T>();
+        let (to, rx) = channel::<T>();
+        let left = Arc::new(AtomicUsize::new(0));
+        let done = left.clone();
         std::thread::spawn(move || {
             for item in rx {
                 if let Err(why) = crate::harvest_guard::guarded(|| run(item)) {
                     panicked(why);
                 }
+                done.fetch_sub(1, Ordering::SeqCst);
             }
         });
-        Line(tx)
+        Line { to, left }
     }
 
     pub fn put(&self, item: T) {
-        let _ = self.0.send(item);
+        self.left.fetch_add(1, Ordering::SeqCst);
+        let _ = self.to.send(item);
+    }
+
+    /// Wait until all that was put has been run, `limit` at most. Whether it has.
+    pub fn settled(&self, limit: Duration) -> bool {
+        let end = Instant::now() + limit;
+        while self.left.load(Ordering::SeqCst) > 0 {
+            if Instant::now() >= end {
+                return false;
+            }
+            std::thread::sleep(LOOK_AGAIN);
+        }
+        true
     }
 }
 
@@ -158,8 +181,7 @@ impl Going {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::sync::atomic::{AtomicBool, Ordering};
-    use std::sync::Arc;
+    use std::sync::atomic::AtomicBool;
 
     const SHORT: Duration = Duration::from_millis(80);
     /// Far past any limit used here, and far short of for ever.
@@ -277,6 +299,28 @@ mod tests {
         (1..=4).for_each(|n| line.put(n));
         let got: Vec<String> = (0..4).map(|_| rx.recv_timeout(LONG).expect("the line ended")).collect();
         assert_eq!(got, ["1", "two", "3", "4"]);
+    }
+
+    #[test]
+    fn the_close_waits_for_commands_already_put_a_panicking_one_included() {
+        let ran = Arc::new(AtomicUsize::new(0));
+        let seen = ran.clone();
+        let line = Line::new(move |n: u8| { std::thread::sleep(SHORT); seen.fetch_add(1, Ordering::SeqCst); if n == 1 { panic!("one") } }, |_| ());
+        assert!(line.settled(SHORT), "nothing was put");
+        line.put(1);
+        line.put(2);
+        assert!(line.settled(LONG));
+        assert_eq!(ran.load(Ordering::SeqCst), 2);
+    }
+
+    #[test]
+    fn the_close_waits_for_a_stuck_command_only_so_long() {
+        let line = Line::new(|_: u8| never(), |_| ());
+        line.put(1);
+        let t = Instant::now();
+        assert!(!line.settled(SHORT));
+        assert!(t.elapsed() < LONG / 4);
+        assert!(COMMANDS_LIMIT < STUCK_GRACE, "the deadline would end the process during an ordinary wait");
     }
 
     #[test]
