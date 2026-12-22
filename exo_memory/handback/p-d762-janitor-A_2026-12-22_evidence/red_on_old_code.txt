@@ -1,0 +1,22 @@
+ℹ fail 14
+ℹ pass 5
+✔ (e) in use: a Git Bash path in a command keeps the worktree (569.4041ms)
+✔ (e) in use: a command run in it keeps the worktree (546.1453ms)
+✔ (e) in use: a file written in it keeps the worktree (582.9497ms)
+✔ (e) in use: a shell standing in it keeps the worktree (558.2563ms)
+✔ (e) in use: a transcript line half written at that moment counts whole (503.7727ms)
+✖ (d) a build folder outside any worktree is kept, each for its reason: no marker, another tool's marker, a file cargo did not write, young, a link, a hold, a lock, in use (614.2765ms)
+✖ (d) a build folder that changes between the plan and the act is kept: work there since, a lock, a note put in it, its marker gone (214.037ms)
+✖ (d) an idle build folder outside any worktree is deleted, whatever its name and up to three folders down, and each removal is a ledger line (202.6148ms)
+✖ (d) the build folder of a worktree somebody works in is kept (689.9156ms)
+✖ (d)(e) when a transcript cannot be read, or there are none where they should be, nothing is removed (613.4133ms)
+✖ (e) a commit that is only on this machine keeps the worktree, at the plan and at the act: a detached merge, whose patches git cherry calls landed (865.0584ms)
+✖ (e) a landed, idle worktree inside a lap folder is removed, and the lap folder with its notes stays (653.1235ms)
+✖ (e) a worktree whose path was only printed or spoken of is not in use, and is removed (580.0686ms)
+✖ (e) in use: a builder quiet for two days keeps the folder its current thread works in (509.7758ms)
+✖ (e) in use: a pattern that covers it keeps the worktree (510.5227ms)
+✖ (e) in use: a thread set aside when its seat started fresh counts for 24 h, and no longer (1017.41ms)
+✖ (e) in use: what a helper did, in its own transcript, keeps the worktree (511.0135ms)
+✖ (e) in use: work in lap-10 does not keep lap-1 (508.4012ms)
+✖ benches and .build are never the janitor's: not planned under an owned folder, not as an owned folder, and refused at the act (854.2ms)
+✖ failing tests:

@@ -1,0 +1,69 @@
+'use strict';
+/* replay-inputs: run one script on each of several inputs, in a throwaway home, and say what it printed and how long it took. See bench.json. */
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+const T = require('../../lib/tree.js');
+const { tempEnv } = require('../../../tools/scratch.js');
+
+/** The bench's own clone of the project. Not lib's openTree: that one enters a worktree in the project's own .git, and here nothing there is written. */
+function openClone(station, repo) {
+  const { top, common } = T.repoOf(repo);
+  const tree = path.join(station, 'tree-' + require('crypto').createHash('sha1').update(path.resolve(common).toLowerCase()).digest('hex').slice(0, 6));
+  if (!fs.existsSync(path.join(tree, '.git'))) T.git(top, ['clone', '--quiet', '--shared', '--no-checkout', top, tree]);
+  return { tree, top };
+}
+function makeHome(home, from, tree) {
+  if (!from) { fs.mkdirSync(home); return; }
+  fs.cpSync(from, home, { recursive: true });
+  for (const n of fs.readdirSync(home).filter((f) => f.endsWith('.json'))) {
+    const p = path.join(home, n), t = fs.readFileSync(p, 'utf8');
+    fs.writeFileSync(p, t.replaceAll('{home}', home.replace(/\\/g, '/')).replaceAll('{tree}', tree.replace(/\\/g, '/')));
+  }
+}
+const filesIn = (dir) => fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.relative(dir, path.join(e.parentPath || e.path, e.name)).replace(/\\/g, '/'));
+
+async function run({ inputs, station, out, log }) {
+  const list = JSON.parse(fs.readFileSync(inputs.inputs, 'utf8').replace(/^\uFEFF/, ''));
+  if (!Array.isArray(list) || !list.length) throw T.refuse('inputs is a file holding a list with at least one entry');
+  const times = Number(inputs.times), timeout = Number(inputs.minutes) * 60000;
+  if (!Number.isInteger(times) || times < 1) throw T.refuse('times is a whole number, 1 or more');
+  if (!(timeout > 0)) throw T.refuse('minutes must be a number above 0');
+  if (inputs.home && !(fs.existsSync(inputs.home) && fs.statSync(inputs.home).isDirectory())) throw T.refuse('there is no folder ' + inputs.home);
+  const { tree, top } = openClone(station, inputs.repo), home = path.join(out, 'home'), answers = [];
+  if (fs.existsSync(home)) throw T.refuse(home + ' is there already; give another --out');
+  try {
+    const no = T.stand(tree, top, inputs.ref);
+    if (no) throw T.refuse(no);
+    const script = T.insideTree(tree, inputs.script);
+    if (!fs.existsSync(script)) throw T.refuse('there is no ' + inputs.script + ' in ' + inputs.ref);
+    makeHome(home, inputs.home, tree);
+    const before = filesIn(home), tmp = path.join(out, 'tmp');
+    fs.mkdirSync(tmp);
+    const env = { ...process.env, ...tempEnv(tmp), HOME: home, USERPROFILE: home, APPDATA: path.join(home, 'AppData', 'Roaming'), LOCALAPPDATA: path.join(home, 'AppData', 'Local') };
+    for (const k of Object.keys(env)) if (/^CONSONANCE_/i.test(k) || k === 'NODE_TEST_CONTEXT') delete env[k];
+    for (const input of list) {
+      const text = typeof input === 'string' ? input : JSON.stringify(input), args = [script, ...inputs.before.split(/\s+/).filter(Boolean)];
+      if (inputs.way === 'argument') args.push(text);
+      const a = { input, runs: [] };
+      for (let i = 0; i < times; i++) {
+        const t0 = process.hrtime.bigint();
+        const r = spawnSync(process.execPath, args, { cwd: tree, env, input: inputs.way === 'stdin' ? text : '', encoding: 'utf8', timeout, windowsHide: true, maxBuffer: 1 << 28 });
+        a.runs.push({ ms: Math.round(Number(process.hrtime.bigint() - t0) / 1e6), exit: r.error ? r.error.code : r.status, stdout: r.stdout || '', stderr: r.stderr || '' });
+      }
+      a.ok = a.runs.every((r) => r.exit === 0);
+      a.same = a.runs.every((r) => r.stdout === a.runs[0].stdout);
+      answers.push(a);
+      const one = a.runs[0];
+      log('> ' + text.slice(0, 200));
+      log('  exit ' + [...new Set(a.runs.map((r) => r.exit))].join(', ') + '; ' + a.runs.map((r) => r.ms).join(', ') + ' ms' + (a.same ? '' : '; THE RUNS PRINTED DIFFERENT THINGS, the first is shown'));
+      log((one.stdout.trimEnd() || '(nothing)').replace(/^/gm, '  | '));
+      if (one.stderr.trim()) log(one.stderr.trimEnd().replace(/^/gm, '  stderr | '));
+    }
+    const wrote = filesIn(home).filter((f) => !before.includes(f));
+    log('new files in the home: ' + (wrote.join(', ') || 'none'));
+  } finally { T.clean(tree); }
+  fs.writeFileSync(path.join(out, 'answers.json'), JSON.stringify(answers, null, 2) + '\n');
+  return answers.every((a) => a.ok) ? 0 : 1;
+}
+module.exports = { leftIn: T.leftIn, run };

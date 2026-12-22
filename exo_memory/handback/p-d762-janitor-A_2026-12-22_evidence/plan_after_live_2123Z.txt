@@ -1,0 +1,43 @@
+a 19 0.13 GB {"young":2348}
+b 0 0.00 GB {}
+c 0 0.00 GB {}
+d 0 0.00 GB {"a live pane is working in it":22}
+e 21 0.72 GB {"patches not in main":42,"not clean":9,"a main checkout":48,"a live pane is working in it":176,"a heavy-run lock is held in it":1,"ignored files git would delete with it":3,"a commit only on this machine":3,"not a git worktree":1}
+f 0 0.00 GB {}
+TOTAL 0.85 GB at 2026-12-22T21:23:06.977Z
+(e) planned, not on P's could-go list: [
+  'c-l362c/carpark',       'e-d705/wt',
+  'e-d707/base',           'e-l361/base',
+  'e-l361-glow/before',    'e-l361-load/t29',
+  'e-l361-load/t30',       'e-l361-load/t33',
+  'e-l361-switch/main60',  'e-l362-load/before',
+  'e-l362-outlets/before', 'e-l372',
+  'lib-arrows',            'lib-trail4',
+  'o-l361/sunset',         'o-l361/sunset-base',
+  'o-l361/turbine2',       'o-l372/t-0c34de7',
+  'o-l372/t-4da9526',      'o-l372/t-f204673',
+  'o-l372/wt'
+]
+(e) planned, among the ones P named as not on the list: []
+(d) planned, not in P's build list: []
+P's 133 worktrees: { 'a live pane is working in it': '133' }
+P's build folders: {
+  'a live pane is working in it': '22: o-d707/target p-d707/target o-d738-target r-l372/target r-d727/target e-d726/target r-d724i/target a-d739-target p-d727/target e-d752-target b-d739-target c-d751-form-target c-d737-target r-d732-target p-d732-target a-l370core-target e-d727/target o-d727/target p-l369/target a-d727/target r-d725i/target b-d738-trim2-review-evidence/brk-target',
+  'not seen': '9: .build/r .build/c .build/e .build/p .build/b .build/a .build/m .build/o b-d727/target'
+}
+the named ones: {
+  'a-d685/base': 'not clean',
+  'a-l361rp-base': 'not clean',
+  'a-l361sk-dbg': 'not clean',
+  'b-d706/wt': 'not clean',
+  'b-l374': 'not clean',
+  'e-d680/wt-census': 'not clean',
+  'o-d707/wt': 'a live pane is working in it',
+  'a-d727/merge': 'a live pane is working in it',
+  'b-d757-read4-m': 'a commit only on this machine',
+  'c-d738-floor': 'patches not in main',
+  'e-d739-fresh-review-ev': 'a live pane is working in it',
+  'p-d707/trial': 'a live pane is working in it',
+  'p-d738-g2probe': 'a live pane is working in it'
+}
+of the 133, not on disk now: 5

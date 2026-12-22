@@ -1,0 +1,22 @@
+ok   | paused rebase, uncommitted edit in rebase-merge/autostash | want kept | got kept | planned 0 | a commit only its own history names | status: "" | edit unreachable after: true | ledger ENOENT
+ok   | merge --autostash --no-commit, tree clean, MERGE_AUTOSTASH | want kept | got kept | planned 0 | a commit only its own history names | status: "" | edit unreachable after: true
+ok   | stopped git am, the patch only in rebase-apply/ | want kept | got kept | planned 0 | a commit only its own history names | status: ""
+ok   | a commit named only by refs/bisect | want kept | got kept | planned 0 | a commit only its own history names
+ok   | a commit reset away on a branch, then the branch moved on | want kept | got kept | planned 0 | a commit only its own history names
+ok   | an initialised submodule with its own commit | want kept | got kept | planned 1 | ERROR: git worktree remove refused: fatal: working trees containing submodules cannot be moved or removed | status: ""
+ok   | logs/ cannot be read | want kept | got kept | planned 0 | a commit only its own history names
+ok   | after the plan: logs/ cannot be read | want kept | got kept | planned 1 | act: changed since the plan
+ok   | a history line naming an object that is damaged | want kept | got kept | planned 0 | a commit only its own history names | child c26da64
+ok   | target/ cannot be read, worktree | want kept | got kept | planned 1 | a hold | the other worktree is gone
+ok   | target/debug cannot be read, worktree | want kept | got kept | planned 1 | a hold | the other worktree is gone
+ok   | loose build cannot be read | want kept | got kept | planned 1 | it could not be read | the other worktree is gone
+ok   | ledger is a folder: worktree | want kept | got kept | planned 1 | ERROR: EISDIR: illegal operation on a directory, write
+ok   | ledger is a folder: loose build | want kept | got kept | planned 1 | ERROR: EISDIR: illegal operation on a directory, write
+ok   | ledger is read-only: worktree | want kept | got kept | planned 1 | ERROR: EPERM: operation not permitted, open '<box>\data\janitor.jsonl'
+ok   | git refuses after the first line (worktree locked) | want kept | got kept | planned 1 | ERROR: git worktree remove refused: fatal: cannot remove a locked working tree;
+use 'remove -f -f' to override or unlock first | ledger removing_worktree>not_removed_worktree
+ok   | loose build, a file held open by a program | want kept | got kept | planned 1 | act: it, or something in it, is open in a program, or a shell is standing in it (EPERM) | ledger removing_build>not_removed_build
+ok   | CONTROL worktree goes, two lines | want gone | got gone | planned 1 | ledger removing_worktree>removed_worktree
+ok   | CONTROL loose build goes, two lines | want gone | got gone | planned 1 | ledger removing_build>removed_build
+ok   | CONTROL worktree with a plain cargo target goes | want gone | got gone | planned 1
+20 rows, 0 not as wanted

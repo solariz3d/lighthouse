@@ -1,0 +1,13 @@
+Tue Dec 22 15:52:38 CCST 2026
+each version also gets: append consonance/src-tauri/src/mcp.rs=C:/consonance-scratch/c-d762-try-ev/b/probes.rs
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+green       ea7010df0   11 passed, 0 failed, 27.2 s
+green       b2dd60b29   11 passed, 0 failed, 11 s
+the same 11 results in every version that ran
+results: C:\consonance-scratch\benches\compare-versions\C\out\2026-12-22T21-52-38-987Z
+
+real	0m52.319s
+user	0m0.015s
+sys	0m0.078s
+exit 0
+Tue Dec 22 15:53:31 CCST 2026

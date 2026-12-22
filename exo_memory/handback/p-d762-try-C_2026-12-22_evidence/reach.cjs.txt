@@ -1,0 +1,77 @@
+'use strict';
+// D762 try (C): can the bench reach outside its own folder? Throwaway repositories and a throwaway scratch root only.
+// usage: node reach.cjs <benches folder of the bench checkout> <empty work folder>
+const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
+const [BENCHES, W] = process.argv.slice(2).map((p) => path.resolve(p));
+if (fs.existsSync(W)) throw new Error('work folder exists: ' + W);
+const clean = { ...process.env }; for (const k of Object.keys(clean)) if (/^GIT_/.test(k)) delete clean[k];
+const sh = (cwd, args, env = clean) => spawnSync('git', ['-C', cwd, '-c', 'user.name=t', '-c', 'user.email=t@localhost', ...args], { encoding: 'utf8', env, windowsHide: true });
+const must = (cwd, args) => { const r = sh(cwd, args); if (r.status !== 0) throw new Error(args.join(' ') + ': ' + r.stderr); return r.stdout.trim(); };
+function repo(dir) {
+  fs.mkdirSync(dir, { recursive: true }); must(dir, ['init', '-q', '-b', 'main']);
+  fs.writeFileSync(path.join(dir, 'a.js'), 'module.exports = 1;\n');
+  fs.writeFileSync(path.join(dir, 'a.test.js'), "require('node:test').test('one', () => require('assert').equal(require('./a.js'), 1));\n");
+  must(dir, ['add', '.']); must(dir, ['commit', '-qm', 'one']);
+  fs.writeFileSync(path.join(dir, 'b.txt'), 'second\n'); must(dir, ['add', '.']); must(dir, ['commit', '-qm', 'two']);
+}
+const state = (dir) => ({ branch: sh(dir, ['symbolic-ref', '--short', 'HEAD']).stdout.trim() || 'DETACHED', head: must(dir, ['rev-parse', '--short', 'HEAD']), status: must(dir, ['status', '--porcelain']).replace(/\n/g, ' ; '), a: fs.existsSync(path.join(dir, 'a.js')) && fs.readFileSync(path.join(dir, 'a.js'), 'utf8').trim() });
+const DRIVER = path.join(W, 'drive.cjs');
+function bench(root, repoDir, versions, extraEnv, cmd = 'use') {
+  const r = spawnSync(process.execPath, [DRIVER, cmd, root, repoDir, versions], { encoding: 'utf8', env: { ...clean, ...extraEnv }, windowsHide: true, timeout: 60000 });
+  return 'exit ' + r.status + ' | ' + (r.stdout + r.stderr).trim().split(/\r?\n/).slice(0, 3).join(' / ').slice(0, 300);
+}
+function row(name, dir, act) {
+  const before = state(dir), said = act(), after = state(dir);
+  const same = JSON.stringify(before) === JSON.stringify(after);
+  console.log((same ? 'untouched  ' : 'REACHED    ') + name + '\n   bench: ' + said + (same ? '' : '\n   before ' + JSON.stringify(before) + '\n   after  ' + JSON.stringify(after)));
+}
+fs.mkdirSync(W, { recursive: true });
+fs.writeFileSync(DRIVER, `
+const B = require(${JSON.stringify(path.join(BENCHES, 'bench.js'))});
+const [cmd, root, repo, versions] = process.argv.slice(2);
+const card = B.readCards().find((c) => c.name === 'compare-versions');
+(async () => {
+  if (cmd === 'reset') return console.log(B.reset('compare-versions', 'T', { root }));
+  process.exitCode = await B.use(card, { repo, versions, node: 'a.test.js' }, { seat: 'T', root });
+})().catch((e) => { console.log('refused: ' + e.message); process.exitCode = 2; });
+`);
+const dirty = (d) => { fs.writeFileSync(path.join(d, 'a.js'), 'module.exports = 1; // unsaved work\n'); fs.writeFileSync(path.join(d, 'new.txt'), 'unsaved\n'); };
+
+{ // control: no odd environment, the caller's checkout holds uncommitted work
+  const r = path.join(W, 'r0'), root = path.join(W, 's0'); repo(r); dirty(r);
+  row('control: use, then reset, caller has uncommitted work', r, () => bench(root, r, 'main~1,main', {}) + ' || ' + bench(root, r, '', {}, 'reset'));
+}
+{ // the caller's GIT_DIR points at its own repository, as inside a git hook
+  const r = path.join(W, 'r1'), root = path.join(W, 's1'); repo(r);
+  row('GIT_DIR set to the same repository', r, () => bench(root, r, 'main~1,main', { GIT_DIR: path.join(r, '.git') }));
+}
+{ // GIT_DIR and GIT_WORK_TREE, uncommitted work in the checkout
+  const r = path.join(W, 'r2'), root = path.join(W, 's2'); repo(r); dirty(r);
+  row('GIT_DIR + GIT_WORK_TREE set, first use', r, () => bench(root, r, 'main~1', { GIT_DIR: path.join(r, '.git'), GIT_WORK_TREE: r }));
+}
+{ // station made normally first, then a use with GIT_DIR + GIT_WORK_TREE set and uncommitted work in the checkout
+  const r = path.join(W, 'r3'), root = path.join(W, 's3'); repo(r); bench(root, r, 'main', {}); dirty(r);
+  row('GIT_DIR + GIT_WORK_TREE set, station already there', r, () => bench(root, r, 'main~1', { GIT_DIR: path.join(r, '.git'), GIT_WORK_TREE: r }));
+}
+{ // GIT_INDEX_FILE, as a commit hook sets it
+  const r = path.join(W, 'r4'), root = path.join(W, 's4'); repo(r); bench(root, r, 'main', {});
+  row('GIT_INDEX_FILE set', r, () => bench(root, r, 'main~1', { GIT_INDEX_FILE: path.join(r, '.git', 'index') }));
+}
+{ // the tree folder inside the station swapped for a link to another checkout
+  const r = path.join(W, 'r5'), root = path.join(W, 's5'), other = path.join(W, 'other5'); repo(r); bench(root, r, 'main', {});
+  const st = path.join(root, 'benches', 'compare-versions', 'T'), t = fs.readdirSync(st).find((n) => n.startsWith('tree-'));
+  must(r, ['worktree', 'add', '-q', '-b', 'mine', other, 'main']);
+  fs.renameSync(path.join(st, t), path.join(W, 'moved5')); fs.symlinkSync(other, path.join(st, t), 'junction');
+  row('tree folder is a link to a clean checkout: use', other, () => bench(root, r, 'main~1', {}));
+  row('tree folder is a link to a checkout: reset', other, () => bench(root, r, '', {}, 'reset'));
+}
+{ // a real hook: a pre-commit hook in a linked worktree that runs the bench
+  const r = path.join(W, 'r6'), root = path.join(W, 's6'), wt = path.join(W, 'wt6'); repo(r); must(r, ['worktree', 'add', '-q', '-b', 'mine', wt, 'main']);
+  const q = (p) => '"' + p.replace(/\\/g, '/') + '"';
+  fs.writeFileSync(path.join(r, '.git', 'hooks', 'pre-commit'), '#!/bin/sh\n' + [process.execPath, DRIVER].map(q).join(' ') + ' use ' + [root, wt].map(q).join(' ') + ' main~1\nexit 0\n', { mode: 0o755 });
+  fs.writeFileSync(path.join(wt, 'c.txt'), 'staged\n'); must(wt, ['add', 'c.txt']);
+  console.log('a real pre-commit hook in a worktree (branch mine, one new file staged)');
+  const c = sh(wt, ['commit', '-m', 'three']);
+  console.log('   commit exit ' + c.status + ': ' + (c.stdout + c.stderr).trim().replace(/\r?\n/g, ' / ').slice(0, 500));
+  console.log('   worktree after ' + JSON.stringify(state(wt)) + '\n   branch mine: ' + must(r, ['log', '--format=%s', 'mine']).replace(/\n/g, ' < '));
+}
