@@ -341,6 +341,10 @@ async function letterFor(id) {
 }
 const NO_LETTER = '–';   // shown for a pane the backend gave no letter; never sent as its name
 
+// A pane a person may set to either role is a builder ('committee') or their own ('human'). Any other role is a fixed seat's: Main, the
+// librarian, Harmonia, the Third Place. Asked this way round, a seat added later is fixed without being listed here.
+const isFixedSeat = (role) => role !== 'committee' && role !== 'human';
+
 function makePaneEl(id, name, cwd, container, role) {
   const el = document.createElement('div');
   el.className = 'pane';
@@ -352,7 +356,7 @@ function makePaneEl(id, name, cwd, container, role) {
       '<span class="pname" title="pane name — raise_pull targets this letter · ' + id.slice(0, 8) + '">' + (name || '?') + '</span>' +
       '<span class="pfocus" title="make this the committee focus">◎</span>' +
       '<span class="pcwd" title="' + escapeHtml(cwd || '~') + '">' + escapeHtml(shortCwd) + '</span>' +
-      '<span class="prole" title="role — click to toggle; only committee panes can receive a gated inject">human</span>' +
+      '<span class="prole" title="' + (isFixedSeat(role) ? 'role — fixed: this seat keeps its own' : 'role — click to toggle; only committee panes can receive a gated inject') + '">human</span>' +
       '<span class="ptether" title="groundedness: external referents · novelty vs the board — numbers, not a verdict"></span>' +
       '<span class="pctx" title="context window used"></span>' +
       '<span class="ppaste" title="paste the clipboard into this pane&#39;s input">⎘</span>' +
@@ -365,11 +369,11 @@ function makePaneEl(id, name, cwd, container, role) {
   const closeBtn = el.querySelector('.pclose'); // absent on Main
   if (closeBtn) closeBtn.onclick = () => closePane(id);
   el.querySelector('.pfocus').onclick = () => setFocus(id);
-  // Main's role chip is a readout, not a control — same reasoning as the ✕ above. `role` governs
-  // committee inject-assertion, so a button that mutates it sits next to the one pane whose role
+  // A fixed seat's role chip is a readout, not a control — same reasoning as the ✕ above. `role` governs
+  // committee inject-assertion, so a button that mutates it sits next to the panes whose role
   // must not move. Unbound here AND guarded in toggleRole: the guard is the load-bearing half,
   // since anything can call toggleRole directly.
-  if (role !== 'main') el.querySelector('.prole').onclick = () => toggleRole(id);
+  if (!isFixedSeat(role)) el.querySelector('.prole').onclick = () => toggleRole(id);
   el.querySelector('.pcopy').onclick = () => copyPaneOutput(id);
   el.querySelector('.ppaste').onclick = () => pastePaneInput(id);
   return el;
@@ -550,7 +554,7 @@ function attachPane(id, label, cwd, role, container, kept) {
     else pasteInto();
   }, true);
 
-  panes.set(id, { term, fit, el, cwd, role, name, label: label || '', kept: !!kept });
+  panes.set(id, { term, fit, el, cwd, role, name, label: label || '', kept: !!kept, container: container || 'panes' });
   if (name !== NO_LETTER) inv('set_pane_name', { pane: id, name }).catch(() => {});
   else letterFor(id).then((l) => {   // D423: not in the cached registry yet: the backend's letter, once read
     const p = panes.get(id), tag = el.querySelector('.pname');
@@ -670,8 +674,17 @@ function setWakeMain(state) {
   if (btn && s) { btn.disabled = s.disabled; btn.textContent = s.text; }
 }
 
-// Kept as a named entry point: closePane hands the button back when Main is removed.
-function resetWakeMain() { setWakeMain('idle'); }
+// A seat closed with its ✕ goes back the way ↻ starts one (pty_reopen on the same pane), not through its spawn command. The app's
+// reader of the seat's transcript outlives the pane while the transcript is on disk; the spawn command starts another, and every
+// turn of that seat would then be posted and counted twice.
+const closedSeats = new Map();   // role -> { pane, cwd }
+async function reopenClosedSeat(role) {
+  const seat = closedSeats.get(role);
+  if (!seat) return null;
+  await inv('pty_reopen', { pane: seat.pane, cwd: seat.cwd });
+  closedSeats.delete(role);
+  return seat;
+}
 
 // D696: the three seats wake at launch with these same functions (restoreKeptPanes → wakeSeatsAtLaunch). Each spawn command
 // refuses a second seat in main.rs's words ("the Main instance is already awake", "the Librarian is already awake", "the Third
@@ -684,7 +697,7 @@ const alreadyRunning = (e) => /\balready (awake|open)\b/.test(String(e));
 async function wakeMain(how) {
   setWakeMain('waking');
   try {
-    const r = await inv('spawn_main');
+    const r = (await reopenClosedSeat('main')) || await inv('spawn_main');
     attachPane(r.pane, '★ Main', r.cwd, 'main', 'mainpane');
     setWakeMain('awake');
     setStatus('the Main instance is awake — talk to it here');
@@ -725,7 +738,7 @@ function resetWakeLibrarian() { setWakeLibrarian('idle'); }
 async function wakeLibrarian(how) {
   setWakeLibrarian('waking');
   try {
-    const r = await inv('spawn_librarian');
+    const r = (await reopenClosedSeat('librarian')) || await inv('spawn_librarian');
     attachPane(r.pane, '▤ Librarian', r.cwd, 'librarian', 'librarianpane');
     setWakeLibrarian('awake');
     setStatus('the librarian is awake — it holds the room; ask it for a path, not an opinion');
@@ -784,7 +797,7 @@ function setWakeHarmonia(state) {
 async function wakeHarmonia(how) {
   setWakeHarmonia('waking');
   try {
-    const r = await inv('spawn_harmonia');
+    const r = (await reopenClosedSeat('harmonia')) || await inv('spawn_harmonia');
     attachPane(r.pane, '◈ Harmonia', r.cwd, 'harmonia', 'harmoniapane');
     setWakeHarmonia('awake');
     setStatus('Harmonia is awake — they join the pieces and land them');
@@ -798,7 +811,7 @@ async function wakeHarmonia(how) {
 async function wakeThirdPlace(how) {
   setWakeThirdPlace('waking');
   try {
-    const r = await inv('spawn_third_place');
+    const r = (await reopenClosedSeat('third_place')) || await inv('spawn_third_place');
     attachPane(r.pane, '◇ Third Place', r.cwd, 'third_place', 'thirdplacepane');
     setWakeThirdPlace('awake');
     setStatus('the third place is open — it reaches nothing else here, and nothing reaches it');
@@ -822,24 +835,27 @@ function setFocus(id) {
   setStatus(focusPaneId ? ('focus: ' + focusPaneId.slice(0, 8) + ' — ⛬ convene to gather the others') : 'focus cleared');
 }
 
+// Who Convene asks: the builders, less the one in focus. Never a fixed seat, and never a person's own pane.
+function buildersToAsk() { return [...panes].filter(([id, p]) => id !== focusPaneId && p.role === 'committee'); }
+
 function updateConveneBtn() {
   const b = document.getElementById('convene');
-  if (b) b.disabled = !(focusPaneId && panes.size >= 2);
+  if (b) b.disabled = !(focusPaneId && buildersToAsk().length);
 }
 
 function toggleRole(id) {
   const p = panes.get(id);
   if (!p) return;
-  /* Main's role does not toggle. The ternary below reads "committee ? human : committee", so from
-   * 'main' the FIRST click lands on 'committee' — not 'human' — which makes the room's own thread
-   * chair-addressable and inject-assertable, and set_pane_role persists it. The ✕ cannot come back
-   * (wakeMain hardcodes 'main' on restart, deliberately), so this never resurrects the close
-   * control — but role is a safety-relevant field and it had a button wired to it. */
-  if (p.role === 'main') { setStatus('Main’s role is fixed — it is the room’s own thread'); return; }
+  /* A fixed seat's role does not toggle. The ternary below reads "committee ? human : committee", so from
+   * a seat's own role the FIRST click lands on 'committee' — not 'human' — which makes the seat
+   * chair-addressable and inject-assertable, and set_pane_role persists it. No click leads back to the
+   * seat's own role, and its wake button and gauges stop knowing it. */
+  if (isFixedSeat(p.role)) { setStatus('this seat’s role is fixed'); return; }
   p.role = p.role === 'committee' ? 'human' : 'committee';
   inv('set_pane_role', { pane: id, role: p.role }).catch(() => {});
   const el = p.el.querySelector('.prole');
   if (el) { el.textContent = p.role; el.classList.toggle('committee', p.role === 'committee'); }
+  updateConveneBtn();
   setStatus('pane ' + id.slice(0, 8) + ' → ' + p.role);
 }
 
@@ -929,7 +945,7 @@ function notSentWords(pane, out) {
 
 function openConvene() {
   if (!focusPaneId) { setStatus('◎ a pane first to set the committee focus'); return; }
-  if (panes.size < 2) { setStatus('need at least one other pane to convene'); return; }
+  if (!buildersToAsk().length) { setStatus('need at least one other builder to convene'); return; }
   const lt = lastTurn.get(focusPaneId);
   document.getElementById('convtext').value = lt ? lt.text : '';
   document.getElementById('convbar').classList.add('show');
@@ -945,9 +961,8 @@ function broadcast() {
   const msg = '[Consonance committee — the focus instance is working on the thread below. Add your input from your own vantage and current context, briefly and concretely. Do not restate it; contribute or push back.]\n\nFOCUS THREAD:\n' + question.slice(0, 4000);
   // a convene that never completed (contributor pane lost its watcher) leaves stale glow behind
   panes.forEach((p) => p.el.classList.remove('convening'));
-  const expecting = new Set();
-  panes.forEach((p, pid) => {
-    if (pid === focusPaneId) return;
+  const expecting = new Set(), builders = buildersToAsk();
+  builders.forEach(([pid, p]) => {
     const lt = lastTurn.get(pid);
     if (lt && lt.role === 'user') return;          // busy: awaiting its own reply — skip
     const sent = injectAndSend(pid, msg);
@@ -965,7 +980,7 @@ function broadcast() {
       setStatus(why);
     });
   });
-  if (!expecting.size) { setStatus('all other panes are busy — try again shortly'); return; }
+  if (!expecting.size) { setStatus(builders.length ? 'all other builders are busy — try again shortly' : 'no other builder to convene'); return; }
   convene = { question, expecting, got: new Map() };
   setStatus('convening… 0/' + expecting.size + ' (the panes are answering live)');
 }
@@ -1066,6 +1081,7 @@ function fitAll() { panes.forEach((_p, id) => fitPane(id)); }
 async function closePane(id) {
   const before = panes.get(id);
   const kept = !!(before && before.kept);
+  const seat = !!before && isFixedSeat(before.role);
   /* A rejection here is NOT a "no". `dialog:allow-ask` is compiled into the exe from
    * capabilities/default.json at build time, so running this file against a binary built before
    * that permission landed makes ask() reject — and the old `.catch(() => false)` turned that
@@ -1076,10 +1092,12 @@ async function closePane(id) {
   let ok = false;
   try {
     ok = await window.__TAURI__.dialog.ask(
-      kept
+      seat
+        ? 'Close this seat? Its conversation and its log stay on disk, and its wake button opens it again.'
+        : kept
         ? 'Remove this pane? Its own-capture log is dropped and it will not be restored on next launch.'
         : 'Remove this pane? Its own-capture log is dropped.',
-      { title: 'Remove pane', kind: 'warning' }
+      { title: seat ? 'Close seat' : 'Remove pane', kind: 'warning' }
     );
   } catch (e) {
     setStatus('pane not removed — the confirm dialog is unavailable (' + e + '). Rebuild: ' +
@@ -1091,9 +1109,9 @@ async function closePane(id) {
   const p = panes.get(id);
   if (p && p.kept) inv('set_pane_kept', { pane: id, cwd: p.cwd || '', label: '', kept: false }).catch(() => {});
   if (p) { try { p.term.dispose(); } catch (_) {} p.el.remove(); panes.delete(id); }
-  // Main gone by any path: hand the Wake button back. It is disabled on wake and never
-  // re-enabled on success, so without this a removed Main is unreachable until an app restart.
-  if ((before && before.role === 'main') || (p && p.role === 'main')) resetWakeMain();
+  // A seat gone by any path: hand its wake button back. It is disabled on wake and never
+  // re-enabled on success, so without this a closed seat is unreachable until an app restart.
+  if (seat) { closedSeats.set(before.role, { pane: id, cwd: before.cwd || '' }); setSeatWake(before.role, 'idle'); }
   if (id === focusPaneId) focusPaneId = null;
   lastTurn.delete(id);
   updateConveneBtn();
@@ -1524,6 +1542,17 @@ if (adb) adb.onchange = (e) => inv('set_auto_distill', { on: e.target.checked })
 const cvb = document.getElementById('convene'); if (cvb) cvb.onclick = openConvene;
 const cvs = document.getElementById('convsend'); if (cvs) cvs.onclick = broadcast;
 
+// A page reload (F5) empties this page while every process behind it runs on, and the app has no command that lists them. So the
+// page notes its panes as it goes away, and the next page puts them back and starts nothing. sessionStorage belongs to this window's
+// tab, so a new launch has none; the browser's own word that this load is a reload is asked as well, because a pane put back over
+// no process would look alive.
+const PANE_NOTES = 'consonance.panes';
+function notePanes() {
+  const list = [...panes].map(([pane, p]) => ({ pane, label: p.label, cwd: p.cwd, role: p.role, container: p.container, kept: p.kept, dead: p.el.classList.contains('dead') }));
+  try { sessionStorage.setItem(PANE_NOTES, JSON.stringify({ panes: list, closed: [...closedSeats] })); } catch (_) { /* no notes: the kept panes still come back, see restoreKeptPanes */ }
+}
+window.addEventListener('pagehide', notePanes);
+
 // Restore kept instances on launch — they survive app close/crash and resume their own session.
 // Repaint a restored pane's conversation.
 //
@@ -1536,7 +1565,7 @@ const cvs = document.getElementById('convsend'); if (cvs) cvs.onclick = broadcas
 //
 // Cosmetic only, and labelled so it can never be read as live output: this is the record
 // of what was said, above a pane that is genuinely new below the divider.
-async function paintScrollback(id) {
+async function paintScrollback(id, reload) {
   const p = panes.get(id);
   if (!p) return;
   let text = '';
@@ -1544,20 +1573,23 @@ async function paintScrollback(id) {
   if (!text || !text.trim()) return;
   const dim = '\x1b[2m';
   const off = '\x1b[0m';
-  p.term.write(`${dim}── restored from capture · what was said before the restart ──${off}\r\n\r\n`);
+  p.term.write(`${dim}── restored from capture · what was said before the ${reload ? 'page was reloaded' : 'restart'} ──${off}\r\n\r\n`);
   // the capture is plain text with \n; a terminal needs \r\n or every line staircases
   p.term.write(text.replace(/\r?\n/g, '\r\n'));
-  p.term.write(`\r\n${dim}── end of history · the session below is new ──${off}\r\n\r\n`);
+  p.term.write(`\r\n${dim}── end of history · the ${reload ? 'same session goes on below' : 'session below is new'} ──${off}\r\n\r\n`);
 }
 
 async function restoreKeptPanes() {
+  const notes = notesOfReload();
   let kept;
   // Letters first: a restored pane must come back wearing the letter it was born with,
   // not whatever position it happens to take in the restore loop.
   await refreshPaneLetters();
+  if (notes) await putPanesBack(notes);
   // D696: an unreadable kept list skips the kept panes only (it used to return here); the three seats below still wake.
   try { kept = await inv('list_kept_panes'); } catch (e) { kept = null; }
   for (const k of (kept || [])) {
+    if (notes && panes.has(k.pane)) continue;
     try {
       const r = await inv('resume_pane', { pane: k.pane, cwd: k.cwd });
       // role comes from the backend: instance-dir siblings resume as committee, rooms stay human
@@ -1567,10 +1599,46 @@ async function restoreKeptPanes() {
       // in xterm's scrollback (2J clears the screen, not the buffer) — scroll up and it
       // is there.
       await paintScrollback(r.pane);
-    } catch (e) { /* already running, or resume failed — skip */ }
+    } catch (e) {
+      // Already running, or the resume failed: skip. After a reload, "already running" is a pane this page has no note of, so it is
+      // shown; the app does not say its role here, and 'human' is the one that nothing is sent to.
+      if (notes && /already running/.test(String(e))) await putBack({ pane: k.pane, label: k.label || '✦ kept', cwd: k.cwd, role: 'human', container: 'panes', kept: true });
+    }
   }
+  if (notes) { setStatus(panes.size + ' pane' + (panes.size === 1 ? '' : 's') + ' back after the page was reloaded'); return; }   // the seats are as they were: none is woken here
   if (kept && kept.length) setStatus(kept.length + ' kept instance' + (kept.length === 1 ? '' : 's') + ' resumed');
   await wakeSeatsAtLaunch();
+}
+
+// What the page before this one noted, when this load is a reload: { panes, closed }, empty when it left nothing readable. Else null.
+function notesOfReload() {
+  let nav;
+  try { nav = performance.getEntriesByType('navigation')[0]; } catch (_) { return null; }
+  if (!nav || nav.type !== 'reload') return null;
+  let notes = null;
+  try { notes = JSON.parse(sessionStorage.getItem(PANE_NOTES)); } catch (_) { /* unreadable is the same as none */ }
+  return { panes: notes && Array.isArray(notes.panes) ? notes.panes : [], closed: notes && Array.isArray(notes.closed) ? notes.closed : [] };
+}
+
+async function putPanesBack(notes) {
+  for (const [role, seat] of notes.closed) closedSeats.set(role, seat);
+  for (const n of notes.panes) await putBack(n);
+}
+
+// One pane back on the page over the process it already has: what was said, then the live screen. The live screen comes by itself:
+// fitPane sends the pane's size once it is on the page, and the console draws its whole screen again on any size it is sent, the one
+// it already had included. That drawing is held until the history is written, or it would land first and the history over it; and it
+// starts at the top of the visible screen, so blank lines move the history's end up out of its way: as many as a pane can be tall in this
+// window, because a pane just put back has not been fitted yet, and one in a tab not shown is fitted only when it is.
+async function putBack(n) {
+  attachPane(n.pane, n.label, n.cwd, n.role, n.container, n.kept);
+  if (n.dead) markDead(n.pane);
+  setSeatWake(n.role, n.dead ? 'exited' : 'awake');
+  const p = panes.get(n.pane);
+  holdOutput(p);
+  await paintScrollback(n.pane, true);
+  if (!n.dead) p.term.write('\r\n'.repeat(Math.ceil(window.innerHeight / (p.term.options.fontSize * p.term.options.lineHeight))));
+  releaseOutput(p);
 }
 
 // D696, the keeper (13:47): "just make it so it opens and they r awake"; amended at 13:51, "only used for very niche

@@ -1,0 +1,314 @@
+// pane-buttons.test.js — run with: node pane-buttons.test.js (the js-suite finds it by name).
+//
+// Four controls on the panes do what they say: the role chip, ✕ with the wake button after it, Convene, and a page reload (F5).
+// This loads the REAL term.js, whole, over a small page and a made-up app. The app outlives the page, as the real one does: a
+// reload throws the page away and loads term.js again over the same seats. It refuses what main.rs refuses, in its words.
+'use strict';
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const TERM = fs.readFileSync(path.join(__dirname, 'term.js'), 'utf8');
+let pass = 0, fail = 0;
+const queue = [];
+const t = (name, fn) => queue.push([name, fn]);
+
+/** An element: classes, text, children, and enough of innerHTML that a class written there can be found again. */
+class El {
+  constructor(cls = '') { this.names = new Set(cls.split(' ').filter(Boolean)); this.kids = []; this.dataset = {}; this.style = {}; this.on = {}; this.textContent = ''; this.value = ''; this.disabled = false; }
+  get className() { return [...this.names].join(' '); }
+  set className(v) { this.names = new Set(String(v).split(' ').filter(Boolean)); }
+  get classList() { const n = this.names; return { add: (c) => n.add(c), remove: (c) => n.delete(c), contains: (c) => n.has(c), toggle: (c, on = !n.has(c)) => { on ? n.add(c) : n.delete(c); } }; }
+  set innerHTML(h) { this.kids = [...String(h).matchAll(/<\w+ class="([^"]*)"(?: title="([^"]*)")?[^>]*>([^<]*)/g)].map((m) => Object.assign(new El(m[1]), { title: m[2] || '', textContent: m[3], parent: this })); }
+  get childNodes() { return this.kids; }
+  get firstChild() { return this.kids[0]; }
+  appendChild(k) { k.parent = this; this.kids.push(k); return k; }
+  insertBefore(k) { return this.appendChild(k); }
+  removeChild(k) { this.kids = this.kids.filter((x) => x !== k); }
+  remove() { if (this.parent) this.parent.removeChild(this); }
+  querySelector(sel) { const c = sel.replace(/^\./, ''); for (const k of this.kids) { if (k.names.has(c)) return k; const d = k.querySelector(sel); if (d) return d; } return null; }
+  querySelectorAll() { return []; }
+  addEventListener(type, f) { (this.on[type] ||= []).push(f); }
+  getAttribute() { return null; } setAttribute() {} focus() {} closest() { return null; }
+}
+
+const SEATS = {
+  main: { spawn: 'spawn_main', pane: 'main-0000', cwd: 'C:/i/main', words: 'the Main instance is already awake', button: 'wakemain', box: 'mainpane' },
+  librarian: { spawn: 'spawn_librarian', pane: 'lib-00000', cwd: 'C:/i/librarian', words: 'the Librarian is already awake', button: 'wakelibrarian', box: 'librarianpane' },
+  harmonia: { spawn: 'spawn_harmonia', pane: 'harm-0000', cwd: 'C:/i/harmonia', words: 'Harmonia is already awake', button: 'wakeharmonia', box: 'harmoniapane' },
+  third_place: { spawn: 'spawn_third_place', pane: 'third-000', cwd: 'C:/i/third', words: 'the Third Place is already open', button: 'wakethirdplace', box: 'thirdplacepane' },
+};
+const CLOSABLE = ['librarian', 'harmonia', 'third_place'];
+
+/** The app: what runs behind the page. */
+function makeApp({ kept = [] } = {}) {
+  const app = { running: new Set(), readers: {}, roles: {}, calls: [], kept: [...kept], history: {} };
+  const reads = (pane) => { app.readers[pane] = (app.readers[pane] || 0) + 1; };   // one per spawn; it outlives the pane while the transcript is on disk
+  app.invoke = async (cmd, a = {}) => {
+    app.calls.push([cmd, a]);
+    const seat = Object.entries(SEATS).find(([, s]) => s.spawn === cmd);
+    if (seat) {
+      const [role, s] = seat;
+      if (app.running.has(s.pane)) throw s.words;
+      app.running.add(s.pane); reads(s.pane); app.roles[s.pane] = role;
+      return { pane: s.pane, cwd: s.cwd, role };
+    }
+    switch (cmd) {
+      case 'list_kept_panes': return app.kept.map((k) => ({ ...k }));
+      case 'resume_pane': if (app.running.has(a.pane)) throw 'pane already running'; app.running.add(a.pane); reads(a.pane); return { pane: a.pane, cwd: a.cwd, role: a.cwd.includes('sibling') ? 'committee' : 'human' };
+      case 'pty_kill': app.running.delete(a.pane); return null;
+      case 'pty_reopen': app.running.add(a.pane); return true;
+      case 'set_pane_kept': app.kept = app.kept.filter((k) => k.pane !== a.pane); return null;
+      case 'set_pane_role': app.roles[a.pane] = a.role; return null;
+      case 'pane_letters': return {};
+      case 'pane_scrollback': if (app.slowHistory) for (let i = 0; i < 6; i++) await new Promise((r) => setImmediate(r)); return app.history[a.pane] || '';
+      case 'pty_resize': if (app.redraws) app.emit('pty-output', { pane: a.pane, data: Buffer.from(app.redraws) }); return null;
+      case 'wake_all_at_launch': return !!app.wakeAll;
+      case 'get_board': return [];
+      default: return null;
+    }
+  };
+  app.of = (cmd) => app.calls.filter(([c]) => c === cmd).map(([, a]) => a);
+  return app;
+}
+
+const settle = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setImmediate(r)); };
+
+/** One page load over `app`. `store` is the tab's sessionStorage; `type` is how the browser says the page came. */
+async function load(app, { store = new Map(), type = 'navigate', noStore = false } = {}) {
+  const ids = {}, listeners = {}, win = {}, asked = [];
+  app.emit = (event, payload) => listeners[event] && listeners[event]({ payload });
+  const byId = (id) => (ids[id] ||= new El());
+  class Terminal {
+    constructor(options) { this.options = options; this.rows = 24; this.cols = 80; this.text = ''; this.buffer = { active: { length: 0, baseY: 0, getLine: () => null } }; }
+    write(d, cb) { this.text += typeof d === 'string' ? d : Buffer.from(d).toString(); if (cb) cb(); }
+    loadAddon() {} open() {} onKey() {} onData() {} onSelectionChange() {} attachCustomKeyEventHandler() {} focus() {} dispose() {} hasSelection() { return false; } getSelection() { return ''; } scrollToLine() {} scrollToBottom() {} reset() { this.text = ''; }
+  }
+  const document = { getElementById: byId, querySelector: () => null, querySelectorAll: () => [], createElement: () => new El(), addEventListener() {} };
+  const window = { innerHeight: 700, addEventListener: (k, f) => { (win[k] ||= []).push(f); },
+    __TAURI__: { core: { invoke: app.invoke }, event: { listen: (k, f) => { listeners[k] = f; } }, dialog: { ask: async (words) => { asked.push(words); return true; } } } };
+  const ctx = { window, document, Terminal, FitAddon: { FitAddon: class { fit() {} } }, console, Uint8Array,
+    setTimeout: (f) => setImmediate(f), clearTimeout() {},
+    performance: { getEntriesByType: (k) => (k === 'navigation' ? [{ type }] : []) },
+    sessionStorage: noStore ? { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); }, removeItem() { throw new Error('denied'); } }
+      : { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) } };
+  vm.createContext(ctx);
+  vm.runInContext(TERM, ctx, { filename: 'term.js' });
+  await settle();
+  const panes = vm.runInContext('panes', ctx);
+  const page = {
+    panes, asked, listeners, ctx,
+    label: (role) => byId(SEATS[role].button).textContent,
+    status: () => byId('status').textContent,
+    click: async (id) => { const b = byId(id); assert.ok(!b.disabled, `${id} is disabled ("${b.textContent}")`); b.onclick({}); await settle(); },
+    wake: (role) => page.click(SEATS[role].button),
+    press: async (pane, cls) => { const e = panes.get(pane).el.querySelector(cls); if (e.onclick) e.onclick(); await settle(); },
+    chip: (pane) => panes.get(pane).el.querySelector('.prole'),
+    /** F5: the page goes away and is loaded again; the app behind it does not notice. */
+    reload: async () => { for (const f of win.pagehide || []) f({}); const calls = app.calls.length; const next = await load(app, { store, type: 'reload', noStore }); next.calls = app.calls.slice(calls); return next; },
+    inBox: (id) => byId(id).kids.length,
+  };
+  return page;
+}
+const KEPT = [{ pane: 'pane-a', cwd: 'C:/i/sibling-a', label: 'a' }, { pane: 'pane-b', cwd: 'C:/i/sibling-b', label: 'b' }, { pane: 'pane-r', cwd: 'C:/rooms/r', label: 'room' }];
+
+// ── the role chip ──
+for (const role of Object.keys(SEATS)) {
+  t(`the role chip leaves ${role} as it is, on the screen and in the app`, async () => {
+    const app = makeApp(), page = await load(app), { pane } = SEATS[role];
+    await page.wake(role);
+    await page.press(pane, '.prole');
+    page.ctx.toggleRole(pane);   // anything can call it, not only the chip
+    await settle();
+    assert.deepStrictEqual(app.of('set_pane_role'), []);
+    assert.strictEqual(page.panes.get(pane).role, role);
+    assert.strictEqual(page.chip(pane).textContent, role);
+    assert.doesNotMatch(page.chip(pane).title, /click/, 'the chip offers a click that does nothing');
+  });
+}
+t('POSITIVE CONTROL: the chip still turns a builder into human and back', async () => {
+  const app = makeApp({ kept: KEPT }), page = await load(app);
+  await page.press('pane-a', '.prole');
+  await page.press('pane-a', '.prole');
+  assert.deepStrictEqual(app.of('set_pane_role').map((a) => a.role), ['human', 'committee']);
+});
+
+// ── ✕, then the wake button ──
+for (const role of CLOSABLE) {
+  t(`✕ on ${role}, then its wake button: the seat is open again, with one transcript reader`, async () => {
+    const app = makeApp(), page = await load(app), s = SEATS[role];
+    await page.wake(role);
+    await page.press(s.pane, '.pclose');
+    assert.ok(!app.running.has(s.pane) && !page.panes.has(s.pane), 'the ✕ did not close it');
+    await page.wake(role);
+    assert.ok(app.running.has(s.pane), 'the app did not start it again');
+    assert.strictEqual(page.inBox(s.box), 1, 'no pane in its tab');
+    assert.strictEqual(page.panes.get(s.pane).role, role);
+    // a second reader would post and count every turn of the seat twice
+    assert.strictEqual(app.readers[s.pane], 1, app.readers[s.pane] + ' transcript readers');
+  });
+}
+t('✕ and wake work a second time too', async () => {
+  const app = makeApp(), page = await load(app), s = SEATS.librarian;
+  await page.wake('librarian');
+  for (let i = 0; i < 2; i++) { await page.press(s.pane, '.pclose'); await page.wake('librarian'); }
+  assert.ok(app.running.has(s.pane) && page.panes.has(s.pane));
+  assert.strictEqual(app.readers[s.pane], 1);
+});
+t('a seat that cannot be opened again leaves its button ready for another try', async () => {
+  const app = makeApp(), page = await load(app), s = SEATS.harmonia, real = app.invoke;
+  await page.wake('harmonia');
+  await page.press(s.pane, '.pclose');
+  page.ctx.window.__TAURI__.core.invoke = async (cmd, a) => { if (cmd === 'pty_reopen') throw 'no pty'; return real(cmd, a); };
+  await page.wake('harmonia');
+  assert.match(page.status(), /no pty/);
+  page.ctx.window.__TAURI__.core.invoke = real;
+  await page.wake('harmonia');
+  assert.ok(app.running.has(s.pane) && page.panes.has(s.pane));
+});
+t('the question before ✕ on a seat does not say its log is dropped: the app keeps it', async () => {
+  const app = makeApp({ kept: KEPT }), page = await load(app);
+  await page.wake('librarian');
+  await page.press(SEATS.librarian.pane, '.pclose');
+  await page.press('pane-a', '.pclose');
+  assert.doesNotMatch(page.asked[0], /dropped/);
+  assert.match(page.asked[1], /dropped/, 'a builder\'s question changed');
+});
+
+// ── Convene ──
+const pasted = (app) => [...new Set(app.of('pty_write').map((a) => a.pane))].sort();
+async function everyone() {
+  const app = makeApp({ kept: KEPT }), page = await load(app);
+  for (const role of Object.keys(SEATS)) await page.wake(role);
+  return { app, page };
+}
+t('Convene writes to the builders and to nobody else', async () => {
+  const { app, page } = await everyone();
+  page.ctx.setFocus('main-0000');
+  await page.click('convene');
+  page.ctx.document.getElementById('convtext').value = 'a question';
+  await page.click('convsend');
+  assert.deepStrictEqual(pasted(app), ['pane-a', 'pane-b']);
+});
+t('a builder in focus is not written to; the other one is', async () => {
+  const { app, page } = await everyone();
+  page.ctx.setFocus('pane-a');
+  page.ctx.document.getElementById('convtext').value = 'a question';
+  await page.click('convsend');
+  assert.deepStrictEqual(pasted(app), ['pane-b']);
+});
+t('Convene is off when there is no builder to ask, and on again once there is one', async () => {
+  const app = makeApp({ kept: KEPT.slice(0, 1) }), page = await load(app), button = page.ctx.document.getElementById('convene');
+  await page.wake('main'); await page.wake('librarian');
+  page.ctx.setFocus('pane-a');
+  assert.strictEqual(button.disabled, true, 'only seats are left to ask');
+  page.ctx.setFocus('main-0000');
+  assert.strictEqual(button.disabled, false);
+  await page.press('pane-a', '.prole');           // the builder becomes human
+  assert.strictEqual(button.disabled, true, 'the button did not follow the role');
+});
+
+// ── F5 ──
+async function reloaded(opts) {
+  const { app, page } = await everyone();
+  app.history = { 'pane-a': 'what a said\nbefore' };
+  if (opts && opts.before) await opts.before(app, page);
+  const running = [...app.running].sort();
+  return { app, was: page, page: await page.reload(), running };
+}
+t('F5 brings back every pane, in its tab, under its role and label', async () => {
+  const { was, page } = await reloaded();
+  const look = (p) => [...p.panes].map(([id, x]) => [id, x.role, x.label, x.cwd, x.kept]).sort();
+  assert.strictEqual(page.panes.size, 7);
+  assert.deepStrictEqual(look(page), look(was));
+  assert.deepStrictEqual(Object.values(SEATS).map((s) => page.inBox(s.box)), [1, 1, 1, 1]);
+  assert.strictEqual(page.inBox('panes'), 3);
+});
+t('F5 starts nothing, stops nothing, and adds no transcript reader', async () => {
+  const { app, page, running } = await reloaded();
+  assert.deepStrictEqual([...app.running].sort(), running);
+  assert.deepStrictEqual(page.calls.filter(([c]) => /^(spawn_|pty_kill|pty_reopen|set_pane_role|set_pane_kept)/.test(c)), []);
+  assert.ok(Object.values(app.readers).every((n) => n === 1), JSON.stringify(app.readers));
+});
+t('F5: each seat\'s button says it is awake, and stays off', async () => {
+  const { page } = await reloaded();
+  assert.deepStrictEqual(Object.keys(SEATS).map((r) => page.label(r)), ['Main is awake', 'the librarian is awake', 'Harmonia is awake', 'the third place is open']);
+});
+t('F5: what the seat writes next is on the pane, under what it said before, and nothing calls it a new session', async () => {
+  const { page } = await reloaded();
+  page.listeners['pty-output']({ payload: { pane: 'pane-a', data: Buffer.from('and after') } });
+  const text = page.panes.get('pane-a').term.text;
+  assert.match(text, /what a said\r\nbefore[\s\S]*and after$/);
+  assert.doesNotMatch(text, /restart|session below is new/);
+});
+t('F5: the live screen is drawn again, under the history, also when it arrives before the history does', async () => {
+  // the console draws its whole screen again on any size it is sent, the same one included
+  const { page } = await reloaded({ before: (app) => { app.redraws = 'LIVE SCREEN'; app.slowHistory = true; } });
+  const text = page.panes.get('pane-a').term.text;
+  assert.strictEqual(text.split('LIVE SCREEN').length - 1, 1, 'drawn ' + (text.split('LIVE SCREEN').length - 1) + ' times');
+  assert.ok(text.indexOf('before') >= 0 && text.indexOf('before') < text.indexOf('LIVE SCREEN'), JSON.stringify(text.replace(/(\r\n)+/g, ' ')));
+  // a redraw starts at the top of the visible screen: the history's last lines must be above it by then, also in a pane that is fitted
+  // to the whole window only later (700 px here, 40 rows)
+  const between = text.slice(text.lastIndexOf('──', text.indexOf('LIVE SCREEN')), text.indexOf('LIVE SCREEN'));
+  assert.ok(between.split('\r\n').length > 40, 'the redraw would cover the end of the history');
+});
+t('F5: a pane whose process had ended comes back ended, with its ↻, and its seat\'s button says so', async () => {
+  const { page } = await reloaded({ before: async (app, p) => {
+    p.listeners['pty-exit']({ payload: 'lib-00000' }); p.listeners['pane-exit']({ payload: { pane: 'lib-00000', action: 'exited_again' } });
+  } });
+  const { el } = page.panes.get('lib-00000');
+  assert.ok(el.classList.contains('dead') && el.querySelector('.preopen'), 'it looks alive');
+  assert.match(page.label('librarian'), /EXITED/);
+  assert.ok(!page.panes.get('pane-a').el.classList.contains('dead'));
+});
+t('F5 after ✕ on a seat: it stays closed, and its wake button still adds no second reader', async () => {
+  const { app, page } = await reloaded({ before: (a, p) => p.press('lib-00000', '.pclose') });
+  assert.ok(!page.panes.has('lib-00000'));
+  await page.wake('librarian');
+  assert.ok(app.running.has('lib-00000') && page.panes.has('lib-00000'));
+  assert.strictEqual(app.readers['lib-00000'], 1);
+});
+t('F5 on an app that wakes every seat at launch wakes none again', async () => {
+  const { page } = await reloaded({ before: async (app, p) => { app.wakeAll = true; await p.press('lib-00000', '.pclose'); } });
+  assert.deepStrictEqual(page.calls.filter(([c]) => /^spawn_|restart_line/.test(c)), []);
+});
+t('F5 twice works as once', async () => {
+  const { page } = await reloaded();
+  assert.strictEqual((await page.reload()).panes.size, 7);
+});
+t('F5 with no notes from the page before: the kept panes still come back', async () => {
+  const app = makeApp({ kept: KEPT }), page = await load(app, { noStore: true });
+  assert.strictEqual(page.panes.size, 3, 'precondition');
+  assert.deepStrictEqual([...(await page.reload()).panes.keys()].sort(), ['pane-a', 'pane-b', 'pane-r']);
+});
+t('F5 while the launch was still resuming: the panes it had not reached are resumed', async () => {
+  const app = makeApp({ kept: KEPT.slice(0, 1) }), page = await load(app);
+  app.kept = KEPT;
+  assert.deepStrictEqual([...(await page.reload()).panes].map(([id, p]) => [id, p.role]).sort(), [['pane-a', 'committee'], ['pane-b', 'committee'], ['pane-r', 'human']]);
+});
+t('a new launch never puts back panes from notes: nothing runs behind them', async () => {
+  const app = makeApp(), store = new Map(), page = await load(app, { store });
+  await page.wake('librarian');
+  await page.reload();
+  const next = await load(makeApp(), { store, type: 'navigate' });
+  assert.strictEqual(next.panes.size, 0);
+  assert.notStrictEqual(next.label('librarian'), 'the librarian is awake');
+});
+for (const bad of ['{', 'null', '{"panes":7}', '[]']) {
+  t(`notes that cannot be read (${bad}) are no notes, and the page still loads`, async () => {
+    const app = makeApp({ kept: KEPT }), store = new Map(), page = await load(app, { store });
+    page.ctx.sessionStorage.setItem = (k) => store.set(k, bad);
+    assert.strictEqual((await page.reload()).panes.size, 3);
+  });
+}
+
+(async () => {
+  console.log('ui/pane-buttons');
+  for (const [name, fn] of queue) {
+    try { await fn(); console.log(`  ok   ${name}`); pass++; }
+    catch (e) { console.log(`  FAIL ${name}\n       ${String(e.message).split('\n').slice(0, 12).join('\n       ')}`); fail++; }
+  }
+  console.log(`\n${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+})();
