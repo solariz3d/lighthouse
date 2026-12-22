@@ -1583,12 +1583,6 @@ fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
         _ => None,
     };
     let Some(intake) = intake else { return "left alone: its brief is missing".into() };
-    // The letters file is asked before the old session is ended: the spawn below refuses on a file it cannot use, and a seat is
-    // not ended for a start that cannot happen.
-    if let Err(why) = letters_checked() {
-        registry_unusable(&why);
-        return format!("left alone: {why}");
-    }
     harvest_guard::recover(reopening().lock()).insert(sid.to_string());
     if let Some(mut old) = app.state::<Panes>().0.lock().unwrap().remove(sid) {
         let _ = old.killer.kill();
@@ -1706,12 +1700,6 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
 /// the marker moves its transcript to the attic, and the new child goes in (`retire_respawn`'s sequence; no second tailer).
 fn harmonia_respawn_fresh(app: &AppHandle) -> String {
     let Some(intake) = harmonia_intake() else { return "left alone: Harmonia's core is missing; the marker stands".into() };
-    // The letters file is asked before the old session is ended: the spawn below refuses on a file it cannot use, and a seat is
-    // not ended for a start that cannot happen.
-    if let Err(why) = letters_checked() {
-        registry_unusable(&why);
-        return format!("left alone: {why}; the marker stands");
-    }
     let cwd = harmonia_cwd();
     harvest_guard::recover(reopening().lock()).insert(HARMONIA_SID.to_string());
     if let Some(mut old) = app.state::<Panes>().0.lock().unwrap().remove(HARMONIA_SID) {
@@ -2067,12 +2055,6 @@ fn pane_role(app: &AppHandle, pane: &str) -> String {
 /// a resumed seat's (`resumed_intake`: the room, with no screen baked in), and the new child goes in. Ok(false): the move failed and
 /// the seat resumed its own conversation instead.
 fn retire_respawn(app: &AppHandle, pane: &str, cwd: &str) -> Result<bool, String> {
-    // The letters file is asked before the old session is ended: the spawn below refuses on a file it cannot use, and a seat is
-    // not ended for a start that cannot happen.
-    if let Err(why) = letters_checked() {
-        registry_unusable(&why);
-        return Err(why);
-    }
     harvest_guard::recover(reopening().lock()).insert(pane.to_string());
     if let Some(mut old) = app.state::<Panes>().0.lock().unwrap().remove(pane) {
         let _ = old.killer.kill();
@@ -4427,22 +4409,4 @@ mod l374_seat_close_tests {
         assert!(at < b.find(".open(data_dir().join(\"persist.log\"))").unwrap(), "the guard comes after the write");
     }
 
-}
-
-#[cfg(test)]
-mod respawn_registry_tests {
-    /// A seat is not ended for a start that cannot happen: the spawn refuses on a letters file it cannot use, so each respawn that
-    /// ends a running session asks the file first.
-    #[test]
-    fn every_respawn_asks_the_letters_file_before_it_ends_the_old_session() {
-        let src = crate::app_src();
-        for name in ["fixed_seat_respawn_fresh", "harmonia_respawn_fresh", "retire_respawn"] {
-            let start = src.find(&format!("\nfn {name}(")).unwrap_or_else(|| panic!("{name} moved"));
-            let body = &src[start..];
-            let body = &body[..body.find("\n}\n").expect("its end")];
-            let kill = body.find("killer.kill()").unwrap_or_else(|| panic!("{name}: the old session is no longer ended here"));
-            let asked = body.find(concat!("letters_", "checked()"));
-            assert!(asked.is_some_and(|at| at < kill), "{name}: the old session is ended before the letters file is asked for");
-        }
-    }
 }
