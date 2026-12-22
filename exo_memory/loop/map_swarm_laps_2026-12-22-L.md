@@ -23,6 +23,26 @@ Builder panes deny `Agent(general-purpose)`, `claude`, `critic`, `Plan` and the 
 4. One hand-back per seat, naming the helpers used. Helpers never ring, commit or push.
 - Machine limit: 32 threads, 32 GB, two heavy-run slots by default. Rust builds queue, so helpers read, time, draft and review; the seat builds.
 
+## Keeping a swarm from thinking alike (added 01:0x, his 00:58: "did we account for diversity collapse"; it had not been)
+His, 09-20: "Diversity collapse are the models working correctly, they are just brain dead and converge on the wrong answer." So agreement is not the failure. Agreeing on something wrong is.
+**Where it applies:** only where several helpers answer the SAME question: why the suite is slow (pieces 2, 3), which tests to delete (2), attacks on the two gates (4, 5), and every critic. Helpers on separate files need none of this.
+1. **Answer first, compare after.** Helpers on one question do not see each other's answers, or the seat's own guess, until theirs is written.
+2. **Give each a different way in, not a different personality.** One runs it, one reads the code, one reads the history. On pieces 2 and 3 one helper gets none of this map's leads, including "real waits" and `install-only`.
+3. **The critic runs on the other model.** Fable seats use an Opus critic; Opus seats use a Fable one (`swarm-worker` with `model: fable`; tested on L 12-22 under a builder's launch settings: it ran on claude-fable-5-2). It gets the result and the goal, not the reasoning.
+4. **Pick on evidence. Never vote or blend.** A finding only one helper had is opened before it is dropped.
+5. **One line in the hand-back:** which findings came from one helper only, and which of those held up. A check that found nothing says what it tried.
+
+Why, from our own runs:
+- `loop/l045_score_2026-09-08.md:100, :120`: 8 of 15 real extra defects were found by exactly one reader; "the vantage was the condition, not the pane".
+- `loop/l039_score_2026-09-07.md:39-40`: two readers on one brief each found 23 of 24 and missed the same one.
+- `journal/2026-08-11.md:90-95`: 45 of 45 "confirmed" on a set about 18% wrong.
+Why, from outside (abstracts read, not the full papers):
+- Independence matters more than headcount: arXiv 2604.18005 (collapse comes mainly from how agents interact), 2605.00914 (small 7-8B models: debate cost 2.1-3.4x the tokens for equal or lower accuracy).
+- Picking beats blending: 2603.20324 (a diverse team with a judge won 0.810 against one model; a same-model team 0.512).
+- On mixing models the papers DISAGREE: 2602.03794 has 2 diverse agents matching 16 alike; 2610.09824 finds mixed models do not reduce the risk; 2506.07962 finds stronger models share errors even across makers. So rule 3 is an extra; rules 1, 2 and 4 carry the weight.
+Falsifier: if no finding in L398 came from one helper alone and held up, the ways in were not different, and putting several helpers on one question was waste.
+Not a study: no new instrument, no extra pass.
+
 ## Models (his to rule; the change takes a config edit and a relaunch of the seat)
 The guide: Fable 5.2 to lead other agents and for days unattended; Opus 5.6 for drawings, 3D and screenshots, for open problems with a score, and at medium for common features and fixes. It says nothing on review.
 | Seat | Model | Why |
