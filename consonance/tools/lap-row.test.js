@@ -1368,6 +1368,33 @@ test('gate: a hand-off PRECEDED by an audited ring is written, and carries gate:
   fx.cleanup();
 });
 
+test('gate: a note row that keeps the holder does not hide the ring before it', () => {
+  const chair = (at) => ({ lap: 'L001', stage: 'chain', chain: 'inquiry', holder: 'chair', at });
+  const fx = armed([OPENED, chair(2000), chair(2600), chair(2700)], [INJECT(2500, LIBSID.slice(0, 8))]);
+  assert.strictEqual(fx.mod.chain('L001', 'map', 'librarian', null, 3000, null, 'chair').gate, 'rung');
+  fx.cleanup();
+});
+
+test('gate: a ring from before the holder took the baton still does not count, note row or not', () => {
+  const row = (holder, at) => ({ lap: 'L001', stage: 'chain', chain: 'inquiry', holder, at });
+  const fx = armed([OPENED, row('chair', 1500), row('librarian', 1800), row('chair', 2000), row('chair', 2700)], [INJECT(1700, LIBSID.slice(0, 8))]);
+  assert.throws(() => fx.mod.chain('L001', 'map', 'librarian', null, 3000, null, 'chair'), /RING FIRST/);
+  fx.cleanup();
+});
+
+test('a clock that steps back never dates a row before the newest row of its lap', () => {
+  const fx = fixture();
+  const put = (r) => fs.appendFileSync(fx.ledger, JSON.stringify(r) + '\n');
+  put(OPENED);
+  put({ lap: 'L001', stage: 'chain', chain: 'inquiry', holder: 'chair', at: 9000 });
+  put({ lap: 'L002', stage: 'open', at: 50000, initiator: 'chair', entry: 'orch', inquiry: 'x', guess: [] });
+  assert.strictEqual(fx.mod.chain('L001', 'map', 'librarian', null, 3000, null, 'chair').at, 9000, 'the later hand-over must not read as the older row');
+  assert.strictEqual(fx.mod.chain('L001', 'map', 'chair', null, 9500, null, 'chair').at, 9500, 'a clock that is right is used as it is, whatever another lap says');
+  const last = fs.readFileSync(fx.ledger, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).pop();
+  assert.strictEqual(last.at, 9500, 'the row on disk carries the time returned');
+  fx.cleanup();
+});
+
 test('gate: a RE-TAKE is written with no ring at all - the room cannot be wedged', () => {
   const fx = armed([OPENED, { lap: 'L001', stage: 'chain', chain: 'inquiry', holder: 'panes', at: 2000 }], []);
   const r = fx.mod.chain('L001', 'working', 'chair', null, 3000, null, 'chair');

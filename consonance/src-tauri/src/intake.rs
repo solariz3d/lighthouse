@@ -102,6 +102,7 @@ fn journal_pointer_index(tail: &str, master: &Path) -> String {
     )
 }
 
+#[cfg(test)]
 fn assemble_intake() -> String {
     assemble_intake_within(0)
 }
@@ -200,6 +201,7 @@ fn optional_budget_mode(core_len: usize, map_reserve: usize, light: bool) -> usi
 /// A pane's own-map allowance under the mode. Strict: the remainder after the brief (`map_allowance`), today's. Light: no more than
 /// the map's own stated need (`map_reserve`: its newest entry plus the wrapper, at least SHELL_MAP_FLOOR), because the remainder
 /// would otherwise grow by exactly what the light brief freed and the map would backfill it.
+#[cfg(test)]
 fn map_allowance_mode(fixed_brief_len: usize, reserve: usize, light: bool) -> usize {
     let a = map_allowance(fixed_brief_len);
     if light { a.min(reserve) } else { a }
@@ -233,6 +235,7 @@ fn memory_pointer(atoms: &Path, atom_count: usize, topics: Option<&Path>) -> Str
     s
 }
 
+#[cfg(test)]
 fn assemble_intake_within(map_reserve: usize) -> String {
     assemble_intake_for(map_reserve, None, &[], &[]).0
 }
@@ -1225,11 +1228,17 @@ fn core_seen_at(repo: &Path, r: &CoreRead) -> CoreSeen {
 /// The source lines over a served core: each file read, its content hash, and what it is against this checkout's HEAD. With no
 /// checkout, or a HEAD git cannot read, every file says it was not checked; never "the same".
 fn core_source_lines(repo: Option<&Path>, from: &[CoreRead]) -> String {
+    let (head, seen) = seen_against_head(repo, from);
+    core_source_text(head.as_deref(), from, &seen)
+}
+
+/// HEAD's short sha (None when there is no checkout, or git cannot read it) and what each file is against it.
+fn seen_against_head(repo: Option<&Path>, from: &[CoreRead]) -> (Option<String>, Vec<CoreSeen>) {
     let head = match repo {
         None => Err("no checkout resolved".to_string()),
         Some(r) => git_out(r, &["rev-parse", "--short", "HEAD"], STAMP_GIT_BOUND).map(|s| s.trim().to_string()),
     };
-    let seen: Vec<CoreSeen> = from
+    let seen = from
         .iter()
         .map(|f| match (&head, repo) {
             (Ok(_), Some(r)) => core_seen_at(r, f),
@@ -1237,7 +1246,7 @@ fn core_source_lines(repo: Option<&Path>, from: &[CoreRead]) -> String {
             (Ok(_), None) => CoreSeen::NotChecked("no checkout resolved".into()),
         })
         .collect();
-    core_source_text(head.ok().as_deref(), from, &seen)
+    (head.ok(), seen)
 }
 
 /// A served file's mtime, local, to the second: the install copy's age reads at a glance beside its blob (map :83).
@@ -1248,31 +1257,35 @@ fn core_mtime(p: &Path) -> String {
     }
 }
 
+/// What one file is against HEAD, in words, to follow the file's name. `r` is where HEAD holds it.
+fn seen_text(head: Option<&str>, r: &str, seen: &CoreSeen) -> String {
+    let b8 = |s: &str| s.chars().take(8).collect::<String>();
+    let h = head.unwrap_or("?");
+    match seen {
+        CoreSeen::Same { blob } => format!(" (blob {}): the same as HEAD's {r}.", b8(blob)),
+        CoreSeen::Behind { blob, head } => format!(
+            " (blob {}): BEHIND HEAD {h}, whose {r} is blob {}; this is an older text the checkout holds, and an install copy refreshes only at a rebuild.",
+            b8(blob),
+            b8(head)
+        ),
+        CoreSeen::Apart { blob, head } => format!(
+            " (blob {}): DIFFERS from HEAD {h}, whose {r} is blob {}; no text this checkout holds matches it.",
+            b8(blob),
+            b8(head)
+        ),
+        CoreSeen::NotInHead { blob } => format!(" (blob {}): HEAD {h} has no {r}.", b8(blob)),
+        CoreSeen::NotChecked(why) => format!(": not checked against HEAD ({}).", one_line(why, 160)),
+    }
+}
+
 /// The lines themselves, from what was seen (and each file's mtime). Ends in a blank line so the core's own first line follows.
 fn core_source_text(head: Option<&str>, from: &[CoreRead], seen: &[CoreSeen]) -> String {
-    let b8 = |s: &str| s.chars().take(8).collect::<String>();
     let mut s = match head {
         Some(h) => format!("The core below was read from these files, each checked against HEAD {h}:\n"),
         None => "The core below was read from these files:\n".to_string(),
     };
-    let h = head.unwrap_or("?");
     for (f, w) in from.iter().zip(seen) {
-        let (p, r) = (format!("`{}`, modified {}", f.path.display(), core_mtime(&f.path)), &f.in_repo);
-        let line = match w {
-            CoreSeen::Same { blob } => format!("{p} (blob {}): the same as HEAD's {r}.", b8(blob)),
-            CoreSeen::Behind { blob, head } => format!(
-                "{p} (blob {}): BEHIND HEAD {h}, whose {r} is blob {}; this is an older text the checkout holds, and an install copy refreshes only at a rebuild.",
-                b8(blob),
-                b8(head)
-            ),
-            CoreSeen::Apart { blob, head } => format!(
-                "{p} (blob {}): DIFFERS from HEAD {h}, whose {r} is blob {}; no text this checkout holds matches it.",
-                b8(blob),
-                b8(head)
-            ),
-            CoreSeen::NotInHead { blob } => format!("{p} (blob {}): HEAD {h} has no {r}.", b8(blob)),
-            CoreSeen::NotChecked(why) => format!("{p}: not checked against HEAD ({}).", one_line(why, 160)),
-        };
+        let line = format!("`{}`, modified {}{}", f.path.display(), core_mtime(&f.path), seen_text(head, &f.in_repo, w));
         s.push_str("- ");
         s.push_str(&line);
         s.push('\n');
@@ -1329,8 +1342,13 @@ fn seat_core(seat: &str) -> Option<String> {
 }
 
 /// The short by-path block under a core: where the rest is, one Read away. Each brief is named by the path it resolves to, or said
-/// missing; never a body. It carries no `Built ` line and no `YOUR OWN MAP` (the stamp test and the map-carry audits count them).
+/// missing, and says what that copy is against HEAD (an install copy refreshes only at a rebuild, so a pull can leave it behind);
+/// never a body. It carries no `Built ` line and no `YOUR OWN MAP` (the stamp test and the map-carry audits count them).
 fn core_by_path_block(seat: &str) -> String {
+    core_by_path_block_at(seat, repo_root().as_deref(), |b| room_brief_at(b))
+}
+
+fn core_by_path_block_at(seat: &str, repo: Option<&Path>, resolve: impl Fn(&str) -> Result<(PathBuf, String), String>) -> String {
     let briefs: &[&str] = match seat {
         "librarian" => &["LIBRARIAN.md"],
         "third_place" => &["THIRD_PLACE.md"],
@@ -1343,8 +1361,12 @@ fn core_by_path_block(seat: &str) -> String {
     );
     s.push_str(&format!("- The room: `{}` (the librarian holds it).\n", room_master_path().display()));
     for b in briefs {
-        match room_brief_at(b) {
-            Ok((p, _)) => s.push_str(&format!("- {b} in full: `{}`\n", p.display())),
+        match resolve(b) {
+            Ok((path, _)) => {
+                let f = CoreRead { path, in_repo: format!("consonance/src-tauri/brief/{b}") };
+                let (head, seen) = seen_against_head(repo, std::slice::from_ref(&f));
+                s.push_str(&format!("- {b} in full: `{}`{}\n", f.path.display(), seen_text(head.as_deref(), &f.in_repo, &seen[0])));
+            }
             Err(e) => s.push_str(&format!("- {b}: not found ({e})\n")),
         }
     }
@@ -1431,6 +1453,15 @@ fn map_pointer_section(path: &Path, master_len: usize) -> String {
     format!(
         "\n---\n\n# Your map: by path, not carried\n\nYour findings live at `{}` ({master_len} characters). Append there and nowhere \
          else, in the shape `exo_memory/map/README.md` states; open it when a job needs what you knew before.\n",
+        path.display().to_string().replace('\\', "/")
+    )
+}
+
+/// What a pane is told whose map file is there and does not read (one byte that is not UTF-8 is enough, or a lock, or a permission).
+fn unread_map_section(path: &Path, e: &std::io::Error) -> String {
+    format!(
+        "\n---\n\n# Your map: there, and it could not be read\n\nYour findings live at `{}`, and reading it failed: {e}. It is NOT empty and \
+         NOT unwritten: do not start it again. Look at the file, repair what stops it reading, and until then append to it only.\n",
         path.display().to_string().replace('\\', "/")
     )
 }
@@ -1685,6 +1716,7 @@ const SHELL_TRANSCRIPT_FLOOR: usize = 30_000;
 /// `split_off_oldest_records` finds no boundary past the excess, returns None, and NOTHING is
 /// evicted — the ceiling stopped working silently at exactly the moment it was needed, and the
 /// only symptom was a warning banner inside the pane.
+#[cfg(test)]
 fn map_allowance(fixed_brief_len: usize) -> usize {
     SHELL_SOFT_CEILING
         .saturating_sub(fixed_brief_len)
@@ -1723,6 +1755,7 @@ const MAP_SECTION_OVERHEAD: usize = 1_200;
 /// new room's shell is byte-identical to what it was before this ordering existed. Otherwise: the
 /// newest whole entry plus the wrapper, never less than the floor and never more than the cap, and
 /// never more than the whole master (a 500-byte map does not get 8,000 characters of the deck).
+#[cfg(test)]
 fn map_reserve(own: Option<&str>) -> usize {
     let Some(map) = own.filter(|m| !m.is_empty()) else { return 0 };
     let newest = map.len() - last_heading(map);
@@ -1754,18 +1787,9 @@ enum MapTier {
 
 impl MapTier {
     /// True when no prose from the master rode — the case that must never read as success.
+    #[cfg(test)]
     fn is_empty_body(&self) -> bool {
         matches!(self, MapTier::IndexOnly { .. } | MapTier::Nothing)
-    }
-    /// One word for the log, so the tier is legible from OUTSIDE the pane. The 2026-09-06 defect
-    /// was found by hand-measuring four shells; nothing in any log said a carry had failed.
-    fn label(&self) -> &'static str {
-        match self {
-            MapTier::Whole => "whole",
-            MapTier::Newest { .. } => "newest",
-            MapTier::IndexOnly { .. } => "index-only",
-            MapTier::Nothing => "nothing",
-        }
     }
 }
 
@@ -1849,6 +1873,7 @@ fn map_carry(map: &str, budget: usize) -> (MapTier, String) {
 /// COMPOSED HERE AND NOT AT THE CALL SITE so that bar 3 is testable: the claim that an empty body
 /// cannot read as a successful carry is a claim about this string, and a claim about a string that
 /// only exists inside a 200-line function is a claim nothing can check.
+#[cfg(test)]
 fn map_section(own: &str, path: &Path, allowance: usize) -> (MapTier, String) {
     let (tier, carried) = map_carry(own, allowance);
     let mut s = String::from("\n---\n\n# YOUR OWN MAP — ");
@@ -1948,7 +1973,7 @@ fn intake_with_map(pane: &str, cwd: &str) -> String {
     // the optional briefs are seated in what is left (`assemble_intake_within`).
     // no letter (a fresh pane, or a registry that cannot be used, which `pane_letter` has said): no map is named
     let letter = if is_fresh_cwd(cwd) { None } else { pane_letter(pane).ok() };
-    let own_map = letter.as_deref().and_then(|l| fs::read_to_string(own_map_path(l)).ok());
+    let own_map = letter.as_deref().map(|l| fs::read_to_string(own_map_path(l)));
     // L294: the map's body no longer rides (below), so it reserves nothing: 0 asked and no newest entry.
     // D585: the code maps of the repositories this pane's newest packet names ride ahead of the deck
     // L368 piece 1: a builder folder wakes on the builder core when there is one; this is both builder writers (`resumed_intake` and
@@ -1968,14 +1993,19 @@ fn intake_with_map(pane: &str, cwd: &str) -> String {
     // the whole reason the map went multi-writer. The transcript below is what happened; the
     // map is what it learned. Absent file = no section: a pane with no findings yet wakes
     // without a scaffold pretending otherwise.
-    if let Some(letter) = letter.as_deref() {
-        if let Some(own) = own_map.as_deref() {
+    if let (Some(letter), Some(own)) = (letter.as_deref(), own_map) {
+        if let Ok(own) = own {
             /* L294 (his words, 2026-12-05 00:54, approved 00:5x): a pane's own map rides as a PATH LINE, not a body. The master is
              * untouched and still the pane's alone to append; only the copy in the shell is gone (7,884 B on one pane, packet
              * "Measured before"). The heading is not "YOUR OWN MAP": `grep -c "YOUR OWN MAP"` counts carried maps. */
             let path = own_map_path(letter);
             plog(&format!("MAP POINTER pane={pane} master={} — the body is not carried (L294); the pane is given its path", own.len()));
             brief.push_str(&map_pointer_section(&path, own.len()));
+        } else if let Some(e) = own.err().filter(|e| e.kind() != std::io::ErrorKind::NotFound) {
+            // a map that is there is never called unwritten: the seat would start it again over what it has recorded
+            let path = own_map_path(letter);
+            plog(&format!("MAP UNREAD pane={pane} path={} — it is there and could not be read ({e})", path.display()));
+            brief.push_str(&unread_map_section(&path, &e));
         } else {
             // D423 part 5: no map file yet. Say so in the pane and outside it, as the carry above does.
             let path = own_map_path(letter);
@@ -2234,6 +2264,7 @@ fn third_place_shelf(used: usize) -> String {
     let mut s = String::from("\n\n---\n\n# WHAT YOU ARE HOLDING\n\n");
     let mut carried: Vec<String> = Vec::new();
     let mut indexed: Vec<String> = Vec::new();
+    let mut unread: Vec<String> = Vec::new();
     let mut bytes = 0usize;
     // Priority order: instruments first, long-form last. Everything that does not fit INDEXES.
     //
@@ -2254,7 +2285,7 @@ fn third_place_shelf(used: usize) -> String {
         };
         names.sort();
         for name in names {
-            let Ok(body) = fs::read_to_string(d.join(&name)) else { continue };
+            let Some(body) = read_for_shelf(&d.join(&name), &format!("{dir}/{name}"), &mut unread) else { continue };
             let cost = body.len() + name.len() + 16;
             if carry_tier && cost <= budget {
                 s.push_str(&format!("\n\n## {dir}/{name}\n\n"));
@@ -2292,6 +2323,7 @@ fn third_place_shelf(used: usize) -> String {
          ~/.claude/CLAUDE.md ({global} bytes), which the host loads beside this file\n",
         carried.len(), indexed.len()
     ));
+    s.push_str(&unread_line(&unread));
     if !indexed.is_empty() {
         s.push_str(
             "\nNOT IN YOUR CONTEXT — open them, they are one read away. The record, the spread \
@@ -2323,9 +2355,7 @@ fn third_place_intake() -> Option<String> {
     s.push_str("# The Third Place\n\n");
     s.push_str(&brief);
     s.push_str("\n\n---\n\n# THE ROOM you are in\n\n");
-    if let Ok(boot) = fs::read_to_string(room_master_path()) {
-        s.push_str(&boot);
-    }
+    s.push_str(&room_for_intake());
     // The shelf is told what the brief and the room already spent. Measured HERE rather than
     // guessed inside the shelf: BOOT is the largest single item and it grows, so a constant
     // reservation would have been wrong by the next append.
@@ -2334,11 +2364,11 @@ fn third_place_intake() -> Option<String> {
     Some(s)
 }
 
-/// L237 call 1 (packet_intake_ceiling_BC_2026-11-25.md): THE GLOBAL FILE COUNTS. Claude Code loads `~/.claude/CLAUDE.md`
-/// beside a seat's own CLAUDE.md and now warns on the two together, so a shelf budgeted to the single-file cap landed over it
-/// at every launch (the Third Place at 152,320 with the global file's 7,479 B). Both shelves subtract this from their budget.
-/// Read at each build, 0 when absent. Bytes, so it is never smaller than the host's character count.
-/// Under `cargo test` the host's file is NOT read (as `~/.consonance.json` is not, `intake_light`): a row sets the size it means.
+// L237 call 1 (packet_intake_ceiling_BC_2026-11-25.md): THE GLOBAL FILE COUNTS. Claude Code loads `~/.claude/CLAUDE.md`
+// beside a seat's own CLAUDE.md and now warns on the two together, so a shelf budgeted to the single-file cap landed over it
+// at every launch (the Third Place at 152,320 with the global file's 7,479 B). Both shelves subtract this from their budget.
+// Read at each build, 0 when absent. Bytes, so it is never smaller than the host's character count.
+// Under `cargo test` the host's file is NOT read (as `~/.consonance.json` is not, `intake_light`): a row sets the size it means.
 #[cfg(test)]
 thread_local! { static TEST_GLOBAL_CLAUDE_MD: std::cell::Cell<usize> = const { std::cell::Cell::new(0) }; }
 fn global_claude_md_len() -> usize {
@@ -3223,6 +3253,7 @@ fn corpus_shelf_at_with_index(budget: usize, index_budget: usize) -> String {
         ("map", false, false), ("journal", true, false), ("loop", true, false),
     ];
 
+    let mut unread: Vec<String> = Vec::new();
     for (dir, newest_first, carry) in order {
         // THE TIER'S OWN FLAG, captured before `carry` is shadowed twice below (librarian's
         // window, then CLAUDE.global.md). The window keys off the TIER, not off the per-file
@@ -3281,7 +3312,7 @@ fn corpus_shelf_at_with_index(budget: usize, index_budget: usize) -> String {
                 run_artifacts_excluded += 1;
                 continue;
             }
-            let Ok(body) = fs::read_to_string(&f) else { continue };
+            let Some(body) = read_for_shelf(&f, &label, &mut unread) else { continue };
             // THE WINDOW. `librarian/` is the one carried tier that grows every night with the
             // seat's own writing, so its tier flag alone is not enough: today + yesterday are
             // carried, older dated notes are indexed. Every other directory keeps the flat rule.
@@ -3379,9 +3410,9 @@ fn corpus_shelf_at_with_index(budget: usize, index_budget: usize) -> String {
     let unmapped = unmapped_handbacks(&root);
     let handbacks_unmapped = unmapped.len();
     for f in &unmapped {
-        let Ok(body) = fs::read_to_string(f) else { continue };
         let name = f.file_name().and_then(|x| x.to_str()).unwrap_or("?").to_string();
         let label = format!("handback/{name}");
+        let Some(body) = read_for_shelf(f, &label, &mut unread) else { continue };
         let line = index_entry_line(&label, &body);
         index_tier.push(IndexEntry { group: 1, date: label_date(&label), seq: index_seq, label, line });
         index_seq += 1;
@@ -3396,9 +3427,9 @@ fn corpus_shelf_at_with_index(budget: usize, index_budget: usize) -> String {
     if handback_index() {
         for f in top_level_handbacks(&root) {
             if unmapped.contains(&f) { continue; }
-            let Ok(body) = fs::read_to_string(&f) else { continue };
             let name = f.file_name().and_then(|x| x.to_str()).unwrap_or("?").to_string();
             let label = format!("handback/{name}");
+            let Some(body) = read_for_shelf(&f, &label, &mut unread) else { continue };
             let line = index_entry_line(&label, &body);
             let date = label_date(&label);
             let group = if date.is_some() { 2 } else { 3 };
@@ -3450,6 +3481,7 @@ fn corpus_shelf_at_with_index(budget: usize, index_budget: usize) -> String {
         carried.len(), spent, budget, indexed.len()
     ));
     s.push_str("attic/ is excluded on purpose -- raw archive, never a daily cue (law 3).\n");
+    s.push_str(&unread_line(&unread));
     // THE THIRD REASON A PATH IS ABSENT, said out loud for the same reason as the other two. An
     // exclusion that is not reported is indistinguishable from a directory that was never walked.
     if run_artifacts_excluded > 0 {
@@ -3865,8 +3897,9 @@ fn librarian_shelf_light_at(root: &Path, today: chrono::NaiveDate) -> String {
     let mut cards: Vec<PathBuf> = Vec::new();
     collect_md(&root.join("cards"), true, &mut cards);
     cards.sort();
+    let mut unread: Vec<String> = Vec::new();
     for f in &cards {
-        if let Ok(body) = fs::read_to_string(f) {
+        if let Some(body) = read_for_shelf(f, &rel(f), &mut unread) {
             carried.push((rel(f), body));
         }
     }
@@ -3886,7 +3919,7 @@ fn librarian_shelf_light_at(root: &Path, today: chrono::NaiveDate) -> String {
     // note, and the window and the tails together never pass NOTES_WITH_TAIL_CAP (the worst case, ruled 2026-11-13 21:11Z).
     let mut too_big: Vec<(PathBuf, String)> = Vec::new();
     for f in notes {
-        let Ok(body) = fs::read_to_string(&f) else { continue };
+        let Some(body) = read_for_shelf(&f, &rel(&f), &mut unread) else { continue };
         if spent + body.len() <= LIGHT_NOTES_CAP {
             spent += body.len();
             carried.push((rel(&f), body));
@@ -3920,6 +3953,7 @@ fn librarian_shelf_light_at(root: &Path, today: chrono::NaiveDate) -> String {
                     pinned.push((format!("librarian/{name} (pinned)"), body));
                 }
                 Ok(body) => pin_lines.push(format!("- pinned, NOT carried: `{}` ({} bytes, over its {PINNED_CAP}-byte cap). Open it.", p.display(), body.len())),
+                Err(e) if e.kind() != std::io::ErrorKind::NotFound => pin_lines.push(format!("- pinned, NOT carried: `{}` is there and could not be read ({e}).", p.display())),
                 // No backticked path for a file that is not there: every backticked path on this shelf must exist.
                 Err(_) => pin_lines.push(format!("- pinned, MISSING: librarian/{name} is not in this room's librarian directory.")),
             }
@@ -3935,6 +3969,7 @@ fn librarian_shelf_light_at(root: &Path, today: chrono::NaiveDate) -> String {
         carried.len(),
         carried.len() - n_cards
     ));
+    s.push_str(&unread_line(&unread));
     if !tails.is_empty() {
         s.push_str(&format!(
             "\nToo large to carry whole, so riding as their NEWEST WHOLE ENTRIES, verbatim, from a reserve of up to {NEWEST_NOTE_RESERVE} bytes, the window and the tails within {NOTES_WITH_TAIL_CAP} together \
@@ -3986,6 +4021,27 @@ fn librarian_shelf_light_at(root: &Path, today: chrono::NaiveDate) -> String {
     s
 }
 
+/// A file for a shelf, or None with its name and the reason added to `unread`, so a file that is there never drops off unsaid.
+fn read_for_shelf(f: &Path, label: &str, unread: &mut Vec<String>) -> Option<String> {
+    fs::read_to_string(f).map_err(|e| unread.push(format!("{label} ({e})"))).ok()
+}
+
+/// The shelf's line for the files `read_for_shelf` could not read; empty when it read them all.
+fn unread_line(unread: &[String]) -> String {
+    if unread.is_empty() {
+        return String::new();
+    }
+    format!("\n{} FILE(S) COULD NOT BE READ, so nothing of them is on this shelf; each is on disk: {}.\n", unread.len(), unread.join("; "))
+}
+
+/// The room's master for an intake that carries it whole, or the line that says it could not be read.
+fn room_for_intake() -> String {
+    let p = room_master_path();
+    fs::read_to_string(&p).unwrap_or_else(|e| {
+        format!("**THE ROOM COULD NOT BE READ ({e}).** It should be here, from `{}`. Open it by path, and say so.\n", p.display())
+    })
+}
+
 /// The Librarian's intake. Its brief FIRST, then the room -- the order matters: this seat needs to
 /// know what it is for before it reads what it is holding, or it starts working on the contents.
 ///
@@ -4021,9 +4077,7 @@ fn librarian_intake_head() -> Option<String> {
     s.push_str("# The Librarian tab\n\n");
     s.push_str(&brief);
     s.push_str("\n\n---\n\n# THE ROOM you are holding\n\n");
-    if let Ok(boot) = fs::read_to_string(room_master_path()) {
-        s.push_str(&boot);
-    }
+    s.push_str(&room_for_intake());
     s.push_str(&librarian_map_pointer());
     Some(s)
 }
@@ -4414,6 +4468,50 @@ mod l391_core_source_tests {
         let (_s, repo, inst) = fixture("verbatim-gone");
         let r = CoreRead { path: verbatim(&inst.join("core").join("main.md")), in_repo: "consonance/src-tauri/brief/core/main.md".into() };
         assert!(matches!(core_seen_at(&repo, &r), CoreSeen::NotChecked(_)), "a file that is not there read as checked");
+    }
+
+    /// The builder's by-path block over an install copy whose COMMITTEE.md is `text`, in a checkout where it went V1 then V2.
+    fn by_path(name: &str, text: Option<&str>) -> (String, String) {
+        let (_s, repo, inst) = fixture(name);
+        let brief = repo.join("consonance").join("src-tauri").join("brief");
+        for (v, m) in [(V1, "b1"), (V2, "b2")] {
+            fs::write(brief.join("COMMITTEE.md"), v).unwrap();
+            fs::write(brief.join("BUILDING.md"), SHARED).unwrap();
+            git(&repo, &["add", "."]);
+            git(&repo, &["commit", "-q", "-m", m]);
+        }
+        fs::write(inst.join("BUILDING.md"), SHARED).unwrap();
+        if let Some(t) = text {
+            fs::write(inst.join("COMMITTEE.md"), t).unwrap();
+        }
+        let block = core_by_path_block_at("builder", Some(&repo), |b| from_dir(&inst)(b).ok_or_else(|| "no such file".to_string()));
+        let line = |b: &str| block.lines().find(|l| l.starts_with(&format!("- {b}"))).unwrap_or_else(|| panic!("no line for {b}: {block}")).to_string();
+        (line("COMMITTEE.md"), line("BUILDING.md"))
+    }
+
+    #[test]
+    fn a_brief_given_by_path_says_when_it_is_behind_head() {
+        let (old, same) = by_path("bypath-old", Some(V1));
+        assert!(old.contains("BEHIND HEAD"), "an older rule file is given with no warning: {old}");
+        assert!(!same.contains("BEHIND"), "a brief that is HEAD's reads as behind: {same}");
+    }
+
+    #[test]
+    fn a_brief_given_by_path_that_is_heads_says_so_and_one_no_commit_holds_differs() {
+        let (same, _) = by_path("bypath-same", Some(V2));
+        assert!(same.contains("the same as HEAD") && !same.contains("BEHIND"), "{same}");
+        let (apart, _) = by_path("bypath-apart", Some("# edited apart\n"));
+        assert!(apart.contains("DIFFERS from HEAD"), "{apart}");
+        let (gone, _) = by_path("bypath-gone", None);
+        assert!(gone.contains("not found"), "{gone}");
+    }
+
+    #[test]
+    fn a_brief_given_by_path_with_no_checkout_is_not_called_the_same() {
+        let (_s, _repo, inst) = fixture("bypath-norepo");
+        fs::write(inst.join("COMMITTEE.md"), V1).unwrap();
+        let block = core_by_path_block_at("builder", None, |b| from_dir(&inst)(b).ok_or_else(|| "no such file".to_string()));
+        assert!(block.contains("not checked against HEAD") && !block.contains("the same as HEAD"), "{block}");
     }
 
     #[test]
@@ -6335,7 +6433,7 @@ mod intake_light_tests {
 #[cfg(test)]
 mod curated_intake_tests {
     use super::{curated_resonance, tail_resonance, Curation, LIVE_EDGE};
-    use std::collections::{HashMap, HashSet};
+    use std::collections::HashSet;
     use std::path::PathBuf;
 
     fn atom(kind: &str, claim: &str) -> String {
@@ -7960,6 +8058,37 @@ mod shelf_tests {
         }
     }
 
+    /// How many `board_push(` calls in a function's source stand outside every `if pane_id != THIRD_PLACE_SID` block.
+    fn unguarded_pushes(body: &str) -> usize {
+        const GUARD: &str = "if pane_id != THIRD_PLACE_SID {";
+        let mut blocks: Vec<(usize, usize)> = Vec::new();
+        for (at, _) in body.match_indices(GUARD) {
+            let mut depth = 0usize;
+            for (i, ch) in body[at..].char_indices() {
+                match ch {
+                    '{' => depth += 1,
+                    '}' => depth -= 1,
+                    _ => continue,
+                }
+                if depth == 0 {
+                    blocks.push((at, at + i));
+                    break;
+                }
+            }
+        }
+        body.match_indices("board_push(").filter(|(p, _)| !blocks.iter().any(|(from, to)| from < p && p < to)).count()
+    }
+
+    #[test]
+    fn a_second_board_push_outside_the_guard_is_seen() {
+        const GUARDED: &str = "if pane_id != THIRD_PLACE_SID {\n board_push(&board, BoardEntry { a });\n}\n";
+        assert_eq!(unguarded_pushes(GUARDED), 0);
+        assert_eq!(unguarded_pushes(&format!("{GUARDED}{GUARDED}")), 0, "two guarded pushes");
+        assert_eq!(unguarded_pushes(&format!("{GUARDED}board_push(&board, b);\n")), 1, "a push after the guarded block");
+        assert_eq!(unguarded_pushes(&format!("board_push(&board, b);\n{GUARDED}")), 1, "a push before it");
+        assert_eq!(unguarded_pushes("board_push(&board, b);\n"), 1, "no guard at all");
+    }
+
     /// THE THIRD PLACE NEVER REACHES THE BOARD — asserted on the SOURCE, because the leak was in a
     /// call site and no unit test of the tailer would have seen it.
     ///
@@ -7980,12 +8109,12 @@ mod shelf_tests {
         assert!(body.len() > 500, "the slice must be a real function body, got {}", body.len());
         assert!(!body.contains("fn the_third_place_transcript"), "the slice must not include this test");
 
-        let push = body.find("board_push(").expect("the tailer must still push to the board");
-        let guard = body.find("if pane_id != THIRD_PLACE_SID");
-        assert!(
-            guard.is_some() && guard.unwrap() < push,
-            "board_push in the tailer is not guarded by THIRD_PLACE_SID — a private seat's \
-             transcript will be written to the shared committee board"
+        assert!(body.contains("board_push("), "the tailer must still push to the board");
+        assert_eq!(
+            unguarded_pushes(body),
+            0,
+            "a board_push in the tailer is outside the THIRD_PLACE_SID guard: a private seat's transcript will be written to the \
+             shared committee board"
         );
     }
 
@@ -9005,5 +9134,99 @@ mod intake_whole_tests {
         assert_eq!((wrote, fs::read_to_string(&target).unwrap().as_str()), (false, "the old brief"));
         assert!(fs::read_to_string(data_dir().join("persist.log")).unwrap_or_default().contains("CLAUDE.md"));
         let _ = fs::remove_dir_all(root);
+    }
+}
+
+/// A file that is there and cannot be read is said to be so, never left out and never called absent. One byte that is not UTF-8 is
+/// enough to make a read fail.
+#[cfg(test)]
+mod unread_file_tests {
+    use super::*;
+
+    const BAD: &[u8] = b"# a title\n\na caf\xe9, saved in an old code page\n";
+    const PANE: &str = "77777777-7777-4777-8777-777777777777";
+
+    /// The app's folders pointed at a scratch room of this test's own.
+    fn scratch(tag: &str) -> (DirsGuard<'static>, crate::test_scratch::Scratch) {
+        let serial = DirsGuard::take();
+        let root = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_unread_{tag}_{}", std::process::id())));
+        for d in ["room/cards", "room/librarian", "room/loop", "instances", "data/map"] {
+            fs::create_dir_all(root.join(d)).expect("scratch");
+        }
+        fs::write(root.join("room").join("BOOT.md"), "# boot\n").unwrap();
+        *DIRS.lock().unwrap_or_else(|e| e.into_inner()) = Some(Dirs {
+            room: root.join("room").join("BOOT.md").display().to_string(),
+            instances: root.join("instances").display().to_string(),
+            data: root.join("data").display().to_string(),
+        });
+        (serial, root)
+    }
+
+    #[test]
+    fn a_map_that_is_there_and_cannot_be_read_is_never_called_unwritten() {
+        let (_serial, root) = scratch("map");
+        fs::write(data_dir().join("letters.json"), format!("{{\"{PANE}\": \"A\"}}")).unwrap();
+        let cwd = root.join("instances").join("sibling-7777");
+        fs::create_dir_all(&cwd).unwrap();
+        let brief = || intake_with_map(PANE, &cwd.display().to_string());
+        let map = own_map_path("A");
+        assert!(map.starts_with(root.join("data")), "the map is not the scratch one: {}", map.display());
+        assert!(brief().contains("not written yet"), "a map that is not there is no longer called unwritten");
+        fs::write(&map, "# A's map\n").unwrap();
+        assert!(brief().contains("Your map: by path"), "a readable map is not named, so the row below would prove nothing");
+        fs::write(&map, BAD).unwrap();
+        let b = brief();
+        assert!(!b.contains("not written yet"), "one byte that is not UTF-8, and the seat is told it has recorded no findings");
+        assert!(b.contains("could not be read") && b.contains(&map.display().to_string().replace('\\', "/")), "the seat is not told which file");
+    }
+
+    #[test]
+    fn a_note_that_cannot_be_read_is_named_on_every_shelf() {
+        let (_serial, root) = scratch("note");
+        let room = root.join("room");
+        let today = chrono::NaiveDate::from_ymd_opt(2026, 12, 22).unwrap();
+        fs::write(room.join("cards").join("a.md"), "# a card\n").unwrap();
+        let shelves = || [("strict", corpus_shelf_at_with_index(100_000, 100_000)), ("light", librarian_shelf_light_at(&room, today)), ("third place", third_place_shelf(0))];
+        for (which, s) in shelves() {
+            assert!(!s.contains("COULD NOT BE READ"), "{which}: every file reads, and the shelf says one did not");
+        }
+        fs::write(room.join("cards").join("bad.md"), BAD).unwrap();
+        fs::write(room.join("librarian").join("2026-12-22.md"), BAD).unwrap();
+        fs::write(room.join("loop").join("plan_bad_2026-12-22.md"), BAD).unwrap();
+        for (which, s) in shelves() {
+            let said = s.split("COULD NOT BE READ").nth(1).unwrap_or_else(|| panic!("{which}: a card dropped off the shelf unsaid"));
+            let want: &[&str] = match which {
+                "strict" => &["cards/bad.md", "librarian/2026-12-22.md", "loop/plan_bad_2026-12-22.md"],
+                "light" => &["cards/bad.md", "librarian/2026-12-22.md"],
+                _ => &["cards/bad.md"],
+            };
+            for w in want {
+                assert!(said.contains(w), "{which}: {w} is not named");
+            }
+        }
+    }
+
+    #[test]
+    fn a_pinned_letter_that_cannot_be_read_is_not_called_missing() {
+        let (_serial, root) = scratch("pinned");
+        let room = root.join("room");
+        fs::write(room.join("librarian").join(LIBRARIAN_PINNED[0]), BAD).unwrap();
+        let s = librarian_shelf_light_at(&room, chrono::NaiveDate::from_ymd_opt(2026, 12, 22).unwrap());
+        assert!(!s.contains(&format!("MISSING: librarian/{}", LIBRARIAN_PINNED[0])), "a letter that is there is called missing");
+        assert!(s.contains("could not be read"), "and nothing says it could not be read");
+    }
+
+    #[test]
+    fn a_room_that_cannot_be_read_is_named() {
+        let (_serial, root) = scratch("room");
+        let boot = root.join("room").join("BOOT.md");
+        let intakes = || [("librarian", librarian_intake_head().expect("the librarian's head")), ("third place", third_place_intake().expect("the Third Place's intake"))];
+        for (who, s) in intakes() {
+            assert!(!s.contains("THE ROOM COULD NOT BE READ"), "{who}: the room reads, and the seat is told it did not");
+        }
+        fs::write(&boot, BAD).unwrap();
+        for (who, s) in intakes() {
+            assert!(s.contains("THE ROOM COULD NOT BE READ") && s.contains(&boot.display().to_string()), "{who}: the room is gone from its shell and nothing says so");
+        }
     }
 }

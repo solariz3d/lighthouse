@@ -263,7 +263,7 @@ pub fn later_turn_began(jsonl: &str, ring_ms: u64) -> bool {
 /// D740: the labels the app opens a message with when it writes it into the chair's or the librarian's composer, each named by its
 /// writer. A turn whose opening prompt carries none of them was begun by him. Left out on purpose, because each is his own act: the
 /// warm-seat close's question (`close_small::ASK`, his click), its `/compact`, and a dyad spot (his click in the UI).
-pub const DELIVERY_LABELS: [&str; 11] = [
+pub const DELIVERY_LABELS: [&str; 12] = [
     "[graph:",                                       // graph.rs `label` and `end_label`: a graph packet, and a red ring into the chair
     "[harmonia:HAR]",                                // main.rs `harmonia_call_librarian_exec`
     "[third-place]",                                 // main.rs `third_place_call_librarian_exec`
@@ -273,6 +273,7 @@ pub const DELIVERY_LABELS: [&str; 11] = [
     "[delivery, from the app — not the keeper]",     // pane_exit.rs `refusal_notice`; main.rs `failed_respawn_notice`
     "[committee]",                                   // main.rs `deliver_pull`
     "[keep-warm, from the chair — not the keeper]",  // main.rs `KEEP_WARM_TEXT`
+    "[work turn — from the room, not the keeper, and not a keep-warm]", // warm.rs `owed_work_text` and `next_pass_work_for`
     "[restart]",                                     // main.rs `RESTART_LINE`
     "[start, from the app — not the keeper]",        // seats.rs `START_LINE`
 ];
@@ -923,7 +924,8 @@ mod tests {
         let graph = include_str!("graph.rs");
         let premise = include_str!("premise.rs");
         let exit = include_str!("pane_exit.rs");
-        let writers: [(&str, &str, &str); 14] = [
+        let warm = include_str!("warm.rs");
+        let writers: [(&str, &str, &str); 17] = [
             ("[graph:", graph, "format!(\"[graph:{lap} {from}→{to}]\")"),
             ("[graph:", graph, "format!(\"[graph:{lap} →{END_TO}]\")"),
             ("[harmonia:HAR]", main, "let msg = format!(\"[harmonia:HAR] {text}\");"),
@@ -936,6 +938,9 @@ mod tests {
             ("[delivery, from the app — not the keeper]", main, "format!(\"[delivery, from the app — not the keeper] REFUSED: your message to {short}"),
             ("[committee]", main, "\"[committee] {} raised re: your thread"),
             ("[keep-warm, from the chair — not the keeper]", main, "const KEEP_WARM_TEXT: &str = \"[keep-warm, from the chair — not the keeper]"),
+            ("[work turn — from the room, not the keeper, and not a keep-warm]", warm, "\"[work turn — from the room, not the keeper, and not a keep-warm] Lap {lap}: the pulse"),
+            ("[work turn — from the room, not the keeper, and not a keep-warm]", warm, "\"[work turn — from the room, not the keeper, and not a keep-warm] Lap {lap}: every hand-back"),
+            ("[work turn — from the room, not the keeper, and not a keep-warm]", warm, "\"[work turn — from the room, not the keeper, and not a keep-warm] The pass loop: {scan}"),
             ("[restart]", main, "const RESTART_LINE: &str = r\"[restart] "),
             ("[start, from the app — not the keeper]", main, "const START_LINE: &str = \"[start, from the app — not the keeper] look into the room\""),
         ];
@@ -1000,6 +1005,22 @@ mod tests {
         let dequeued = r#"{"type":"queue-operation","operation":"dequeue","timestamp":"2026-12-19T16:34:23Z"}"#;
         assert!(spoken_after(enqueued, t), "the Enter itself");
         assert!(!spoken_after(dequeued, t));
+    }
+
+    /// The app's own work turn (warm.rs: owed work, and the chair's next pass) opens a turn no one typed, so a hand-off in it is the
+    /// app's. Typed by him, with no delivery of it on record, the same words are his.
+    #[test]
+    fn a_hand_off_in_the_apps_own_work_turn_is_not_him_talking() {
+        let ms = |t: &str| chrono::DateTime::parse_from_rfc3339(t).unwrap().timestamp_millis() as u64;
+        let heads: Vec<&str> = include_str!("warm.rs").split("format!(\n").skip(1).filter_map(|f| f.trim_start().strip_prefix('"')).filter(|f| f.starts_with("[work turn")).map(|f| f.split_once(']').unwrap().0).collect();
+        assert_eq!(heads.len(), 3, "warm.rs writes three work turns: {heads:?}");
+        for head in heads {
+            let text = format!("{head}] Lap D761: the pulse has you owing a hand-back.");
+            let row = serde_json::json!({"type": "user", "timestamp": "2026-12-19T16:00:00Z", "message": {"content": text}}).to_string();
+            let at = ms("2026-12-19T16:06:00Z");
+            assert!(begun_by_delivery(&row, at, &[(ms("2026-12-19T15:59:59Z"), head_line(&text))]), "read as him talking: {text}");
+            assert!(!begun_by_delivery(&row, at, &[]), "the app wrote no such turn, and it is not read as his");
+        }
     }
 
     /// The opening prompt steps over rows that are no one's words: a hook's meta row, a background task's notice. His message is
