@@ -33,7 +33,7 @@ async function load() {
   if ($('#ambientlat')) $('#ambientlat').value = state.ambient_lat || '';
   if ($('#ambientlon')) $('#ambientlon').value = state.ambient_lon || '';
   if ($('#ambienttz')) $('#ambienttz').value = state.ambient_tz || '';
-  if ($('#apicredithelpers')) $('#apicredithelpers').checked = state.api_credit_helpers === true;   // L397: the API credit switch, OFF unless the config says true
+  if ($('#apicredithelpers')) $('#apicredithelpers').checked = state.api_credit_helpers === true;   // the API credit switch, OFF unless the config says true
   if ($('#runpreset')) $('#runpreset').value = state.run_preset || 'normal';   // L247: the run preset, Normal when the key is missing or empty
   // fresh machine (no saved config) → land on Settings so directories are the first thing chosen
   try {
@@ -56,7 +56,7 @@ async function persist() {
   if ($('#ambientlon')) state.ambient_lon = $('#ambientlon').value.trim();
   if ($('#ambienttz')) state.ambient_tz = $('#ambienttz').value.trim();
   if ($('#runpreset') && $('#runpreset').value) state.run_preset = $('#runpreset').value;   // L247: a value the select cannot show (a hand-written one) is kept as written
-  if ($('#apicredithelpers')) state.api_credit_helpers = !!$('#apicredithelpers').checked;   // L397: saved as a boolean; Config carries the field (main.rs)
+  if ($('#apicredithelpers')) state.api_credit_helpers = !!$('#apicredithelpers').checked;   // saved as a boolean; Config carries the field (main.rs)
   await invoke('save_config', { cfg: state });
 }
 

@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-/* haiku-reader.js — an EXTRACTIVE reader: Haiku chooses the lines, this code quotes them. Piece 6 of the token-plumbing map
- * (L395 node `reader`).
+/* haiku-reader.js — an EXTRACTIVE reader: Haiku chooses the lines, this code quotes them.
  *
  *   node consonance/tools/haiku-reader.js --path <file> --question <text> [--root <dir>] [--ledger <file>]
  *

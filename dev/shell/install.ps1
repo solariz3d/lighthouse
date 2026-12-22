@@ -171,6 +171,8 @@ $files = @(
   # L213 (pane A): the usage ledger. ONE file, TWO registrations: a SessionStart hook (the wake row) and settings.statusLine (the turn rows: the status line is the only
   # place the harness hands a script rate_limits and prompt_cache). Numbers only; see the file's header. The statusLine half is the block after the hook loop below.
   @{ From = 'consonance\hooks\usage-ledger.js';           To = 'usage-ledger.js' }
+  # The API credit's figure in that status line. The hook looks for it in tools\ beside itself, and shows no figure without it. Install with -Only usage-ledger.js,credit-pace.js.
+  @{ From = 'consonance\tools\credit-pace.js';             To = 'tools\credit-pace.js'; Lib = $true; By = 'usage-ledger.js'; NoWalk = 'one library from the tools directory, not a hook source' }
   # L214 (pane A): the model-switch note. A PreModelSwitch hook that WARNS how many tokens a switch will rewrite in a warm seat; never blocks; one numbers-only row per switch.
   @{ From = 'consonance\hooks\model-switch-note.js';      To = 'model-switch-note.js' }
   # WIRED 2026-09-23 (L089), the keeper's authorization by name: "the settings edit for Jev flags"
