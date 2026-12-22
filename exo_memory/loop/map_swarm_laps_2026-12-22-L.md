@@ -43,7 +43,7 @@ Helpers: Opus 5.6 at medium by default, Sonnet for plain reading.
 3. **Over-specified packets.** It does best with the outcome, a score and an open method. main.md's packet list has a measure but does not say to leave the method open.
 4. **Scope.** Add: list other work at the end and leave it.
 5. **Asking first.** `~/.claude/CLAUDE.md`, "Task Decomposition", asks clarifying questions before non-trivial work; builders in a lap cannot ask him. Scope that to seats he is talking to.
-6. **Effort.** Medium is the default and none is saved for 5.6, so nothing to undo. The old "high" was for 5.5.
+6. **Effort.** His, 00:45: "i turned everyones effort to xhigh too" (saved for opus-5-6 and fable-5-2). The guide starts at medium and says 5.6 already checks more, so item 1 matters more at xhigh. Helpers stay at medium (CLAUDE_CODE_SUBAGENT_EFFORT in ~/.claude/settings.json).
 Already right: key rules sit in each seat's core, not relayed; the "one check per change" rule.
 Keep the cores the same size: replace lines, do not stack them.
 
