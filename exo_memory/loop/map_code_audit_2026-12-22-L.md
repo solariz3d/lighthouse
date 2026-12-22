@@ -11,7 +11,7 @@ Line numbers are at commit 1eacb3ed2. All 155 findings with their steps and fixe
 5. `exo_memory/research/authority_between_agents_2026-12-22.md`: read the code before you read our claim about it.
 6. Messages: `exo_memory/research/room_vs_native_match_2026-12-02.md:44-63` and `:182`; `exo_memory/research/codex_learn_2026-12-02.md:54-57` (another tool keeps queued replies through an interrupt).
 7. `exo_memory/loop/map_code_integrity_2026-12-22-L.md`: the shape of the code.
-**Absent:** nothing in research/ on a message list that survives a restart, on safe file writes, or on splitting a very large Rust file. The librarian looks these up and adds them here before any packet goes out.
+**Absent:** nothing in research/ on a message list that survives a restart, on safe file writes, or on splitting a very large Rust file. Looked up 02:2x: plan_after_restart_2026-12-22-L.md, "Standard ways".
 
 ## How it was done, and how far to trust it
 - 20 readers (16 areas, then 4 gaps), a Fable critic on each list, a second trace on what was said to break. 47 helpers, 1,248 reads and searches, five at a time, on a copy.
@@ -32,6 +32,8 @@ Line numbers are at commit 1eacb3ed2. All 155 findings with their steps and fixe
 11. **The split of main.rs.** Six files with line ranges and shared state: delivery, seats, warm, intake, record, base (area "shape" in the full list).
 
 ## Order
+**The order now lives in `exo_memory/loop/plan_after_restart_2026-12-22-L.md`: small fixes, the split, then the big fixes. The list below is the 02:14 one, kept as the detail.**
+
 **His, 02:17: "yes but also, shouldnt we wait for the fast efficiency update and restart before starting this massive job? Its still taking way too long, not the swarms".** So the split has his yes, and nothing below starts until: L398 has landed, L399 has landed, and the app has restarted on them with the hub closed. The fixes below need a second restart to go live.
 
 **Where the time goes, L398 from 01:02 to 02:18** (each builder's own transcript, its helpers left out): running commands 4 to 11 minutes. Thinking and writing: O 66, E 47, A 38 (all Fable, xhigh); P 20, C 18, B 15 (all Opus 5.6, xhigh). Waiting on helpers or a slot: B 50, A 33, E 20. Not a fair race between the models: E and O had the two gates. The 5.6 guide says to start at medium (map_swarm_laps_2026-12-22-L.md, "Where our cores and rules work against Opus 5.6", item 6).

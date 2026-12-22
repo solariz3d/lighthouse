@@ -107,6 +107,7 @@ Order: 1 lands with the rest, but its words hold from the packets on: tests for 
 Rust builds share two heavy slots, so only piece 2 builds Rust.
 
 ## The queue after L398 (from D's handoff, L's handoff, OWED)
+**The one list is now `exo_memory/loop/plan_after_restart_2026-12-22-L.md`; what follows is the detail behind it.**
 **First, the lap itself: the builder looks before it hears our leads** (his 01:18: "shouldnt we change how every lap runs not with a lap, but by changing how the lap functions itself here from what we just learnt? Or do you believe consonance as it was built before is still solid"). It goes in beside item 2 below, same file.
 - Why: `research/authority_between_agents_2026-12-22.md`. And our own count, hand-backs dated 12-14 to 12-22: 397 files, **0** use the `premise_disputed:` line (a loose word search finds about 38 that disagree with a packet some other way, false hits included). Against each other the builders do say no: 9 HOLD and 4 RED beside 160 GREEN. So no is alive sideways and thin upward. Not proof: the packets may also have got better since September.
 - **Change 1, two files where there was one.** The packet holds his words, the goal, the score, the files, and only claims we checked, with the path. Everything we suspect goes in a leads file beside it. The builder writes its own read, a few lines, to a named file; until that exists, opening the leads file is refused (a hook on Read and Bash, same kind as `consonance/hooks/reread-guard.js`). Where a claim sits says what it is, so no labels.
