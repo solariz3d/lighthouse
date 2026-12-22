@@ -273,3 +273,25 @@ mod tests {
         assert_eq!(board_row("D716", "C", "Received", "p"), "premise-disputed D716 C→MAIN -> Main [Received]: \"p\"");
     }
 }
+
+#[cfg(test)]
+mod worktree_hand_back_tests {
+    use super::from_handbacks;
+
+    /// A builder hands on the file where it wrote it, in its own worktree, which the room's checkout does not have until the landing.
+    /// That file is the one read, never an older one of the same name in the room.
+    #[test]
+    fn a_dispute_is_read_from_the_file_that_was_handed_on() {
+        let base = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("premise tree-{}", std::process::id())));
+        let (room, tree) = (base.join("room/handback"), base.join("tree/exo_memory/handback"));
+        std::fs::create_dir_all(&room).unwrap();
+        std::fs::create_dir_all(&tree).unwrap();
+        std::fs::write(tree.join("p-a.md"), "# a\npremise_disputed: the packet names a file that is gone\n").unwrap();
+        std::fs::write(tree.join("p-b.md"), "# b\nall well\n").unwrap();
+        std::fs::write(room.join("p-b.md"), "# old\npremise_disputed: last month's\n").unwrap();
+        let at = |n: &str| tree.join(n).display().to_string().replace('\\', "/");
+        assert_eq!(from_handbacks(&at("p-a.md"), &room).as_deref(), Some("the packet names a file that is gone"));
+        assert_eq!(from_handbacks(&at("p-b.md"), &room), None, "an older file of the same name was read");
+        assert_eq!(from_handbacks("exo_memory/handback/p-b.md", &room).as_deref(), Some("last month's"), "control: a room path is read in the room");
+    }
+}

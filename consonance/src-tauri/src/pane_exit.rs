@@ -413,3 +413,38 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod refused_and_told_tests {
+    use super::*;
+
+    /// The librarian's three labels are one sender.
+    #[test]
+    fn the_librarian_hears_of_a_refused_update_and_a_refused_change() {
+        for head in ["[librarian:LIB]", "[librarian:LIB update]", "[librarian:LIB change]"] {
+            assert_eq!(refusal_recipient(&format!("{head} read x.md")), Recipient::Tell("LIB"), "{head}");
+        }
+        assert_eq!(refusal_recipient("[librarian:LIBRARY] x"), Recipient::Nobody, "another word is not the label");
+    }
+
+    /// A graph packet has no seat behind it, so the chair, who registered the graph, is told. The pass's ring is the app's own too: the
+    /// letter at its head is the pane whose hand_on made it, which is gone by then.
+    #[test]
+    fn the_chair_hears_of_a_refused_graph_packet_and_a_refused_landing_ring() {
+        for text in ["[graph:D901 n1\u{2192}n2] Your packet: p.md.", "[pane:B] [graph:D901 \u{2192}Harmonia] Lap D901's pass is in"] {
+            assert_eq!(refusal_recipient(text), Recipient::Tell("M"), "{text}");
+        }
+        assert_eq!(refusal_recipient("[pane:B] about [graph:D901 n1\u{2192}n2]"), Recipient::NotTold("B"), "a pane's own words that name a graph");
+    }
+
+    /// The note says what the chair must do: the ledger has the packet as delivered, so registering again would send nothing.
+    #[test]
+    fn a_refused_packet_s_note_says_registering_again_does_not_send_it() {
+        let e = PaneExit { pid: Some(1), code: Some(3), at_ms: 0 };
+        let note = refusal_notice("c88002b1", &e, "[graph:D901 n1\u{2192}n2] Your packet: p.md.");
+        assert!(note.contains("registering the graph again does not send it"), "{note}");
+        assert!(note.ends_with("The message: [graph:D901 n1\u{2192}n2] Your packet: p.md."), "the message stays last: {note}");
+        assert_eq!(sender_of(&note), None);
+        assert!(!refusal_notice("c88002b1", &e, "a chair order").contains("registering"));
+    }
+}

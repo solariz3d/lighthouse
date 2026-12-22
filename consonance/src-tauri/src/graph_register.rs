@@ -1201,3 +1201,17 @@ mod graph_register_tests {
         assert!(packet_write_problem(&g, Some(&["b".to_string()]), &mut |_| Some(p.clone())).is_some());
     }
 }
+
+#[cfg(test)]
+mod one_hand_back_each_tests {
+    /// A hand_on is matched to its node by the hand-back's path, so two nodes with one path leave the second unable to hand on.
+    #[test]
+    fn two_nodes_with_one_hand_back_are_refused() {
+        let graph = |second: &str| serde_json::json!({ "lap": "D901", "base": { "C:/r": "abcdef1" }, "edges": [], "nodes": [
+            { "id": "n1", "pane": "A", "packet": "exo_memory/loop/p.md", "handback": "exo_memory/handback/h.md", "allow": [], "tests": [] },
+            { "id": "n2", "pane": "B", "packet": "exo_memory/loop/p.md", "handback": second, "allow": [], "tests": [] }] });
+        assert!(super::validate(&graph("exo_memory/handback/h2.md")).is_ok(), "control");
+        let e = super::validate(&graph("exo_memory/handback/H.md")).unwrap_err();
+        assert!(e.contains("n1") && e.contains("n2"), "{e}");
+    }
+}

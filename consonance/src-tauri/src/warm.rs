@@ -1532,6 +1532,17 @@ fn close_small_wait(limit: Duration, mut done: impl FnMut() -> bool) -> bool {
     }
 }
 
+/// STUB: today's behaviour.
+#[derive(Debug, PartialEq)]
+enum Waited {
+    Done,
+    Closed,
+    TimedOut,
+}
+fn wait_while_open(limit: Duration, _open: impl Fn() -> bool, done: impl FnMut() -> bool) -> Waited {
+    if close_small_wait(limit, done) { Waited::Done } else { Waited::TimedOut }
+}
+
 const CLOSE_SMALL_ASK_LABEL: &str = "compact warm seats: where you stand";
 
 /// Has the seat answered the ask? Only a request made after the row that carries the ask counts. A busy seat goes on making requests
@@ -1852,6 +1863,22 @@ fn cut_at_handback_after_ring(app: &AppHandle, letter: &str, text: &str) {
             }
         }
     });
+}
+
+/// When the hand-back this thread is finishing was made. STUB: today's behaviour (now).
+struct AsOfHandOn;
+impl AsOfHandOn {
+    fn begin(_at_ms: u64) -> AsOfHandOn {
+        AsOfHandOn
+    }
+}
+fn handed_back_ms() -> u64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)
+}
+
+/// STUB: today's behaviour.
+fn retire_look(ended: bool, newer: bool, _open: Option<&[String]>, _box_empty: bool, waited: Duration, limit: Duration) -> cut_at_handback::Poll {
+    cut_at_handback::poll(ended, newer, waited, limit)
 }
 
 /// L368 piece 2: a builder's hand-back ring retires it (plan :47, :50). Called after a delivered ring in both ring executors. A
@@ -2841,9 +2868,11 @@ mod owed_visit_tests {
     #[test]
     fn an_owed_pane_gets_a_work_turn_naming_its_lap_and_the_action() {
         let t = owed_work_text("O", "committee", &owed(OWING), NOW).expect("O is owing on D628");
-        for want in ["D628", "owing a hand-back", "1 of 2", "the path your packet names", "map line", "call_librarian"] {
+        for want in ["D628", "owing a hand-back", "1 of 2", "the path your packet names", "map line", "hand_on", "raise_pull"] {
             assert!(t.contains(want), "missing {want:?} in {t}");
         }
+        // AMENDED, because the rule changed: a builder's call_librarian is refused, so its work turn must not send it there
+        assert!(!t.contains("call_librarian"), "it is told to use a call that refuses it: {t}");
         assert!(!t.starts_with("[keep-warm visit"), "a work turn must not wear the keep-warm frame (the tailer would hide it as a letter): {t}");
         let (text, visiting) = owed_visit_choice(visit_text(None), Some(t.clone()));
         assert_eq!(text, t, "the owed seat is sent the work turn, not the visit");
@@ -3431,9 +3460,73 @@ mod current_page_tests {
     }
 }
 
-/// A fault still open: this row fails on today's code and starts its fix.
+/// A builder is started fresh after its hand-back only when nothing would be lost by it.
 #[cfg(test)]
-mod open_fault_hand_back_tests {
+mod nothing_lost_at_the_hand_back_tests {
+    use super::*;
+    use cut_at_handback::Poll;
+
+    const LIMIT: Duration = Duration::from_secs(1800);
+    fn look(ended: bool, newer: bool, open: Option<&[String]>, box_empty: bool, waited_s: u64) -> Poll {
+        retire_look(ended, newer, open, box_empty, Duration::from_secs(waited_s), LIMIT)
+    }
+
+    #[test]
+    fn it_goes_fresh_once_its_turn_is_over_with_nothing_running_and_nothing_typed() {
+        assert_eq!(look(true, false, Some(&[]), true, 5), Poll::Go);
+        assert_eq!(look(false, false, Some(&[]), true, 5), Poll::Wait, "its turn still runs");
+        assert!(matches!(look(false, false, Some(&[]), true, 1800), Poll::Drop(_)));
+    }
+
+    #[test]
+    fn newer_work_leaves_it_alone() {
+        for ended in [true, false] {
+            assert!(matches!(look(ended, true, Some(&[]), true, 5), Poll::Drop(_)));
+        }
+    }
+
+    #[test]
+    fn a_background_run_leaves_it_alone_and_is_named() {
+        let Poll::Drop(why) = look(true, false, Some(&["b7x".to_string()]), true, 5) else { panic!("its run's result would have nobody to go to") };
+        assert!(why.contains("b7x"), "{why}");
+    }
+
+    /// His words in the box are waited for: sent, they are newer work; cleared, it goes fresh; left there, it is left alone.
+    #[test]
+    fn a_draft_in_the_box_is_waited_for_and_never_ended() {
+        assert_eq!(look(true, false, Some(&[]), false, 5), Poll::Wait);
+        assert!(matches!(look(true, false, Some(&[]), false, 1800), Poll::Drop(_)));
+    }
+
+    #[test]
+    fn a_transcript_that_cannot_be_read_is_not_an_idle_one() {
+        assert!(matches!(look(true, false, None, true, 5), Poll::Drop(_)));
+    }
+
+    /// The gates can run for minutes after a hand_on. A turn begun meanwhile is after the hand_on and before the green, so everything
+    /// done on that hand_on's thread is timed from the hand_on; any other ring is timed from itself.
+    #[test]
+    fn a_hand_on_is_timed_from_its_call_and_not_from_its_green() {
+        {
+            let _as_of = AsOfHandOn::begin(1_000);
+            assert_eq!(handed_back_ms(), 1_000);
+        }
+        assert!(handed_back_ms() > 1_000_000_000_000, "over, the clock is read again");
+        let s = crate::read_app_src().expect("own source").replace("\r\n", "\n");
+        for f in ["\nfn retire_after_ring(", "\nfn cut_at_handback_after_ring("] {
+            let b = s.split(f).nth(1).expect(f).split("\n}\n").next().unwrap();
+            assert!(b.contains("let ring_ms = handed_back_ms();"), "{f}");
+        }
+    }
+
+    /// A seat closed while its compaction is waited for ends the wait at once.
+    #[test]
+    fn a_seat_that_closes_ends_the_wait_for_it() {
+        assert_eq!(wait_while_open(Duration::ZERO, || false, || false), Waited::Closed);
+        assert_eq!(wait_while_open(Duration::ZERO, || true, || false), Waited::TimedOut);
+        assert_eq!(wait_while_open(Duration::ZERO, || false, || true), Waited::Done, "seen, and then closed");
+    }
+
     /// Read from the source, because the wait runs on a thread that needs the app's window.
     #[test]
     fn a_builder_with_a_background_task_running_is_not_ended_at_its_hand_back() {
