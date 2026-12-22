@@ -1139,7 +1139,9 @@ if (-not (Test-Path $settingsPath)) {
 
 # Parse before touching anything. A settings.json that does not parse must not be backed up over
 # or written to — the failure is the user's to see, not this script's to paper over.
-try   { $settings = Get-Content $settingsPath -Raw | ConvertFrom-Json }
+# -Encoding UTF8 because this is the read that is written back below: without it Windows PowerShell 5.1 reads the file as ANSI, and every accented
+# or non-English character in it came back as two or three others (consonance/hooks/leads-lock.install.test.js).
+try   { $settings = Get-Content $settingsPath -Raw -Encoding UTF8 | ConvertFrom-Json }
 catch { Write-Host "`nsettings.json DOES NOT PARSE — changing nothing. Fix it first:`n  $_" -ForegroundColor Red; exit 1 }
 
 if (-not $settings.hooks) { $settings | Add-Member -NotePropertyName hooks -NotePropertyValue ([pscustomobject]@{}) -Force }
