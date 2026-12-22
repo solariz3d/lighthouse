@@ -63,7 +63,10 @@ function world(files, { mutate = (s) => s, branch = 'main', keep = 'me' } = {}) 
   w.baks = (f) => fs.readdirSync(path.dirname(f)).filter((x) => x.startsWith(path.basename(f) + '.bak-')).map((x) => path.join(path.dirname(f), x));
   w.settings = path.join(home, '.claude', 'settings.json');
   w.slots = (n) => Object.entries(JSON.parse(fs.readFileSync(w.settings, 'utf8')).hooks).flatMap(([event, gs]) => gs.flatMap((g) => g.hooks.filter((h) => h.command.includes('\\' + n)).map((h) => ({ event, matcher: g.matcher, ...h }))));
-  w.land = () => { tables(); git('commit', '-q', '-am', 'the manifest changed on main'); };
+  w.land = (bytes = {}) => { for (const n of Object.keys(bytes)) put(path.join(repo, from(n)), bytes[n]); tables(); git('commit', '-q', '-am', 'main moved on'); };
+  w.state = path.join(home, 'AppData', 'Local', 'consonance', 'hook-state.json');
+  /** a person takes a hook's registration off by hand */
+  w.unhook = (n) => { const s = JSON.parse(fs.readFileSync(w.settings, 'utf8')); for (const gs of Object.values(s.hooks)) for (const g of gs) g.hooks = g.hooks.filter((h) => !h.command.includes('\\' + n)); fs.writeFileSync(w.settings, JSON.stringify(s, null, 2)); };
   w.ledger = () => { try { return lines(fs.readFileSync(path.join(home, 'AppData', 'Local', 'consonance', 'hook-installs.jsonl'), 'utf8')).map((l) => JSON.parse(l)); } catch (_) { return []; } };
   return w;
 }
@@ -125,6 +128,9 @@ const left = (async () => {   // a person's hand is on each of these, beside one
     'unhooked.js': { v: V('unhooked'), live: 0, reg: { Matcher: 'Bash' } },
     'twin.js': { v: V('twin'), reg: { Matcher: 'Bash', Conflicts: ['steady.js'] } },
     'devcopy.js': { v: V('devcopy'), wired: { at: 'checkout' }, reg: { Matcher: 'Bash' } },
+    'emptied.js': { v: V('emptied'), live: '', wired: true, reg: { Matcher: 'Bash' } },
+    'aside.txt.js': { v: ['', '// aside 2\n'], live: 1, wired: true, reg: { Matcher: 'Bash' } },
+    'overwritten.js': { v: V('overwritten'), live: V('steady')[0], wired: true, reg: { Matcher: 'Bash' } },
     'needs.js': { v: V('needs', "require('../lib/mended.js');\n"), live: 0, wired: true, reg: { Matcher: 'Bash' } },
     'mended.js': { v: V('mended'), live: '// mended by hand\n', lib: true, row: { By: 'needs.js' } },
     'dirtybehind.js': { v: V('dirtybehind'), live: 0, wired: true, reg: { Matcher: 'Bash' }, dirty: '// dirtybehind 3, not committed\n' },
@@ -161,20 +167,42 @@ const accents = (async () => { const w = world({ 'steady.js': steady, 'missing.j
 const rewired = (async () => {   // one launch, then the manifest changes on main and a person changes this machine, then another launch
   const files = {
     'steady.js': steady,
-    'rematch.js': { v: V('rematch'), live: 1, wired: true, reg: { Matcher: 'Bash' } },
+    'rematch.js': { v: V('rematch'), live: 1, wired: { timeout: 10 }, reg: { Matcher: 'Bash' } },
+    'patient.js': { v: V('patient'), live: 1, wired: { timeout: 99 }, reg: { Matcher: 'Bash' } },
+    'stepback.js': { v: V('stepback'), live: 1, wired: true, reg: { Matcher: 'Bash' } },
     'late.js': { v: V('late'), live: 1 },
-    'own.js': { v: V('own'), live: 1, wired: { onFailure: 'block' }, reg: { Matcher: 'Bash' } },
+    'own.js': { v: V('own'), live: 1, wired: { onFailure: 'block', timeout: 10 }, reg: { Matcher: 'Bash' } },
     'handmoved.js': { v: V('handmoved'), live: 1, wired: true, reg: { Matcher: 'Bash' } },
     'takenout.js': { v: V('takenout'), live: 1, wired: true, reg: { Matcher: 'Bash' } },
     'unhooked.js': { v: V('unhooked'), live: 1, wired: true, reg: { Matcher: 'Bash' } },
   };
   const w = world(files), first = await launch(w);
-  for (const n of ['rematch.js', 'own.js', 'late.js']) files[n].reg = { Matcher: 'Read' };
+  for (const n of ['rematch.js', 'patient.js', 'own.js', 'late.js']) files[n].reg = { Matcher: 'Read' };
   w.land();
   const s = JSON.parse(fs.readFileSync(w.settings, 'utf8')), g = s.hooks.PreToolUse[0], cmd = (n) => g.hooks.find((h) => h.command.includes('\\' + n));
   s.hooks.PreToolUse.push({ matcher: 'Write', hooks: [cmd('handmoved.js')] }); g.hooks = g.hooks.filter((h) => ![cmd('handmoved.js'), cmd('takenout.js'), cmd('unhooked.js')].includes(h));
-  fs.writeFileSync(w.settings, JSON.stringify(s, null, 2)); fs.unlinkSync(w.live('takenout.js'));
+  fs.writeFileSync(w.settings, JSON.stringify(s, null, 2)); fs.unlinkSync(w.live('takenout.js')); fs.writeFileSync(w.live('stepback.js'), files['stepback.js'].v[0]);
   return { w, first, second: await launch(w), third: await launch(w) };
+})();
+
+const stumble = (async () => {   // a launch where the files go in and the registrations are refused, then one where nothing is wrong any more
+  let meddle = false; const files = { 'steady.js': steady, 'both.js': { v: V('both'), live: 1, wired: { timeout: 10 }, reg: { Matcher: 'Bash' } }, 'late.js': { v: V('late'), live: 1 } };
+  const w = world(files, { mutate: (s) => (meddle ? s.replace('$settings.hooks.$ev = $groups\n}', () => "$settings.hooks.$ev = $groups\n  $settings.keep = 'yours'\n}") : s) }); await launch(w);
+  meddle = true; files['both.js'].reg = files['late.js'].reg = { Matcher: 'Read' }; w.land({ 'both.js': '// both 3\n' });
+  const second = await launch(w), at2 = { ledger: w.ledger(), slots: w.slots('both.js').map((c) => c.matcher), read: w.read('both.js'), baks: w.baks(w.settings) };
+  meddle = false; w.land(); return { w, second, at2, third: await launch(w) };
+})();
+
+const lost = (async () => {   // the record of the last launch is cut short, then gone, after a person took a hook out
+  const w = world({ 'steady.js': steady, 'behind.js': { v: V('behind'), live: 0, wired: true, reg: { Matcher: 'Bash' } }, 'takenout.js': { v: V('takenout'), live: 1, wired: true, reg: { Matcher: 'Bash' } } });
+  await launch(w); w.unhook('takenout.js'); fs.unlinkSync(w.live('takenout.js'));
+  fs.writeFileSync(w.state, fs.readFileSync(w.state, 'utf8').slice(0, 60)); const cut = await launch(w), next = await planned(w);
+  fs.unlinkSync(w.state); return { w, cut, next, gone: await planned(w) };
+})();
+
+const backAndForth = (async () => {   // the checkout goes back past the commit that declared a hook, and forward again
+  const files = { 'steady.js': steady, 'x.js': { v: V('x'), live: 1, wired: true } }, w = world(files); files['x.js'].reg = { Matcher: 'Bash' }; w.land(); const sha = w.git('rev-parse', 'HEAD');
+  await launch(w); w.unhook('x.js'); w.git('reset', '-q', '--hard', 'HEAD~1'); await launch(w); w.git('reset', '-q', '--hard', sha); return { w, r: await launch(w) };
 })();
 
 const slowGit = (async () => {   // git.exe is a copy of node, which runs the script named by git's own first word: one that sleeps
@@ -293,9 +321,10 @@ test('a matcher that changed on main since the last launch reaches this machine 
 test('a registration that arrived on main for a file already here goes in', async () => {
   const { w } = await rewired; assert.deepStrictEqual(w.slots('late.js').map((c) => c.matcher), ['Read']);
 });
-test('a registration a person changed, or that carries a setting of its own, stays as it is, and each launch says what main declares', async () => {
+test('a registration a person changed, or that carries a timeout or a setting of its own, stays as it is, and each launch says what main declares', async () => {
   const { w, second, third } = await rewired; assert.deepStrictEqual(w.slots('handmoved.js').map((c) => c.matcher), ['Write']); assert.deepStrictEqual(w.slots('own.js').map((c) => [c.matcher, c.onFailure]), [['Bash', 'block']]);
-  for (const r of [second, third]) for (const n of ['handmoved.js', 'own.js']) assert.match(r.out, new RegExp(`NOT AS DECLARED +hooks.${n} +\\(registered on PreToolUse for \\w+; main declares PreToolUse for \\w+\\)`), r.out);
+  assert.deepStrictEqual(w.slots('patient.js').map((c) => [c.matcher, c.timeout]), [['Bash', 99]]);
+  for (const r of [second, third]) for (const n of ['handmoved.js', 'own.js', 'patient.js']) assert.match(r.out, new RegExp(`NOT AS DECLARED +hooks.${n} +\\(registered on PreToolUse for \\w+; main declares PreToolUse for \\w+\\)`), r.out);
 });
 test('a hook a person took out whole after a launch stays out, with no .bak and no row to say it was ever here', async () => {
   const { w, second, third } = await rewired; assert.strictEqual(w.read('takenout.js'), null); assert.deepStrictEqual(w.slots('takenout.js'), []);
@@ -310,6 +339,27 @@ test('a hook a person registered from another copy is not pointed back at the in
 });
 test('a hook whose twin already runs on the same event is not brought in beside it', async () => {
   const { w, r } = await left; assert.strictEqual(w.read('twin.js'), null); assert.match(lineOf(r.out, 'twin.js'), /steady\.js runs here on the same event/, r.out);
+});
+test('a hook a person emptied to switch it off, or overwrote with some other committed text, is not refilled', async () => {
+  const { files, w, r } = await left; for (const n of ['emptied.js', 'overwritten.js']) { assert.strictEqual(w.read(n), files[n].live, n); assert.notStrictEqual(lineOf(r.out, n), '', n + r.out); }
+});
+test('an older version somebody put back is left at every launch after it, with only the record of the last launch to go by', async () => {
+  const { w, second, third } = await rewired; assert.strictEqual(w.read('stepback.js'), V('stepback')[0]); assert.deepStrictEqual(w.baks(w.live('stepback.js')), []);
+  for (const r of [second, third]) assert.match(lineOf(r.out, 'stepback.js'), /put back by hand/, r.out);
+});
+test('when the record of the last launch is damaged or gone, a missing hook is not brought in, and that is said', async () => {
+  const { w, cut, next, gone } = await lost; assert.strictEqual(w.read('takenout.js'), null); assert.deepStrictEqual(w.slots('takenout.js'), []);
+  assert.match(lineOf(cut.out, 'takenout.js'), /the record .* cannot be read/, cut.out); assert.match(lineOf(next.out, 'takenout.js'), /^leave .*has been removed/, next.out); assert.match(lineOf(gone.out, 'takenout.js'), /^leave .*cannot be read/, gone.out);
+});
+test('a hook a person unregistered stays off when the checkout goes back past its commit and forward again', async () => {
+  const { w, r } = await backAndForth; assert.deepStrictEqual(w.slots('x.js'), [], r.out); assert.match(r.out, /DECLARED, NOT REGISTERED PreToolUse hooks\\x\.js/, r.out);
+});
+test('a file that went in while its registration did not is recorded as installed, and the registration as failed', async () => {
+  const { second, at2 } = await stumble; const [row] = at2.ledger; assert.strictEqual(at2.read, '// both 3\n'); assert.deepStrictEqual([row.installed.map((f) => [f.file, f.registered]), row.failed.map((f) => f.file).sort()], [[['hooks\\both.js', false]], ['hooks\\both.js', 'hooks\\late.js']]);
+  assert.match(second.out, /Installed at this launch: hooks\\both\.js/, second.out); assert.deepStrictEqual(at2.slots, ['Bash']); assert.deepStrictEqual(at2.baks, [], 'a refused registration leaves no .bak behind');
+});
+test('a registration that failed at one launch goes in at the next one that can', async () => {
+  const { w, third } = await stumble; assert.strictEqual(third.out, ''); assert.deepStrictEqual([w.slots('both.js').map((c) => c.matcher), w.slots('late.js').map((c) => c.matcher)], [['Read'], ['Read']]);
 });
 test('when registering a hook changes anything else in settings.json, settings.json is put back whole, the hook stays out, and the next launch tries again', async () => {
   const { w, before, r, again } = await meddled; assert.strictEqual(fs.readFileSync(w.settings, 'utf8'), before); assert.strictEqual(w.read('missing.js'), null);
