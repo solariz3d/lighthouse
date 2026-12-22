@@ -188,6 +188,27 @@ if VAR=='A':   # one ribbon: sand -> roof -> canopy
     solar(EDGE-5.6,EDGE+7.5,lambda a:z(a)+.45,.45,60,S0+T*1.2,S0+T*turns)
     planter(R_OUT+.6,R_OUT+2.2,lambda a:FTF,0,T,130,.6,7,.9)
     solar(11.5,21.5,FTF+4.6,1.5,24)
+elif VAR=='D':  # stacked terraces that are one road, wound twice
+    S0=math.radians(-88); H2=6.6
+    def z(a):
+        t=(a-S0)/T; return FTF*min(1,t/.94) if t<1 else FTF+H2*sm((t-1)/.55)*.55+H2*.45*(t-1)
+    rr=lambda a:EDGE+9-10.5*sm(((a-S0)/T-1.0)/.3)
+    band=lambda a:[(rr(a)-9,z(a)-.45),(rr(a)-1.6,z(a)-1.1),(rr(a),z(a)-.75),(rr(a),z(a)+1.35),(rr(a)-.4,z(a)+1.35),(rr(a)-.4,z(a)),(rr(a)-9,z(a))]
+    sweep('sp',band,S0,S0+2*T*.985,620,CON)
+    sweep('rd',lambda a:[(rr(a)-8.8,z(a)+.01),(rr(a)-2.2,z(a)+.01),(rr(a)-2.2,z(a)+.03),(rr(a)-8.8,z(a)+.03)],S0,S0+2*T*.98,600,ROAD)
+    nb=560
+    for i in range(nb*2):
+        a=S0+T*(.05+1.92*random.random()); put(random.choice(CL),P(rr(a)-1.15+random.uniform(-.3,.3),a,z(a)+1.05),random.uniform(.45,.95))
+        if i%2==0: put(random.choice(VI),P(rr(a)+.1,a,z(a)+1.35),random.uniform(.7,1.6))
+    for i in range(38):
+        a=S0+T*(.08+1.88*(i+random.uniform(.2,.8))/38); tree(P(rr(a)-1.3,a,z(a)+.5),random.uniform(3.2,5))
+    for i in range(60):
+        a=S0+T*(i+.5)/60; zt=z(a)-1
+        if zt>1.4: fin('f1',[(EDGE+3.4,-.6),(EDGE+5.2,-.6),(EDGE+5.8,zt*.55),(EDGE+8.4,zt),(EDGE+1.5,zt+.35),(EDGE+3.2,zt*.6)],a,.55,CON)
+        a+=T; zt=z(a)-1; r=rr(a)
+        if zt-FTF>1.2 and i<58: fin("f2",[(r-6.6,FTF),(r-4.6,FTF),(r-4,FTF+(zt-FTF)*.5),(r-.7,zt),(r-8,zt+.3),(r-6.2,FTF+(zt-FTF)*.55)],a,.45,CON)
+    planter(R_OUT+.6,R_OUT+2.2,lambda a:FTF,0,T,130,.6,7,.9)
+    solar(11.5,22,FTF+4.6,1.5,24)
 elif VAR=='B': # stacked round terraces with deep radial fins
     for r,zb,h in((EDGE+5,FTF-1.1,2.3),(EDGE-4,FTF*2-2.6,1.9)):
         sweep('band',lambda a,r=r,zb=zb,h=h:[(r-9,zb+.7),(r-1.6,zb),(r,zb+.35),(r,zb+h),(r-.4,zb+h),(r-.4,zb+1.1),(r-9,zb+1.1)],0,T,240,CON,False)
@@ -208,8 +229,8 @@ else:          # the bloom: ribs rise, open out, carry a dished roof edge
     for i in range(300): put(random.choice(VI),P(EDGE+12.75,random.random()*T,14.5),random.uniform(.8,1.7))
     planter(EDGE-6,EDGE-3.5,lambda a:FTF,0,T,240,0,24,1.0)
     solar(11.5,24,FTF+4.5,3.0,24)
-if VAR!='A': planter(EDGE-1.2,EDGE+.4,lambda a:0,0,T,170,0,10,.8)
-elif VIEW=='in': planter(EDGE-1.2,EDGE+.4,lambda a:0,S0+T*.3,S0+T*1.0,150,0,9,.8)
+if VAR in 'BC': planter(EDGE-1.2,EDGE+.4,lambda a:0,0,T,170,0,10,.8)
+elif VIEW=='in' and VAR=='A': planter(EDGE-1.2,EDGE+.4,lambda a:0,S0+T*.3,S0+T*1.0,150,0,9,.8)
 # ---------- canyon
 G=520; W=3400
 def H(x,y):

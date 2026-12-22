@@ -45,3 +45,20 @@ The slab half-width, ring radius, bake and idle cameras all assume today's squar
 
 ## Landing
 TIER: check it for the look; prove it for the two road surfaces. Harmonia lands. Back up the current exe, install only when no hub process runs, headless and muted throughout. No public release until he has looked. No AC run.
+
+## 13:12 to 13:15, the shape and the world (this section wins over the ribbon above)
+- HIS, 13:12: "SHIT i am tornm i like the stacked rings more i thinkl"
+- **Shape: stacked rings that are one road wound twice.** Pictures `loop/hub_round_concept_2026-12-22/D_out.jpg`, `D_top.jpg`, `D_in.jpg`. He has been shown it and has not said yes or no; I told him it goes ahead unless he says otherwise. About 114 m across.
+- R2 now reads: the road leaves the sand, climbs one lap to the roof, then a second, narrower lap above it to a lookout over the canyon. Planted outer edge with hanging vines, deep fins under both laps. From the front it must read as two stacked rings. The solar canopy goes; the panels round the garden stay. R1 and R3 to R10 stand.
+- HIS, 13:15: "the track can also flow into the other set pieces in and around them in cool ways if you have like intentional design thinking about me placing and bending tracks around the environment before, but you dont have to think too hard about that, thats my job when the time comes placing the tracks, just make a cool and developed environement that plays off each themed area with amazing set pieces, you have the ability to make your own props with blender or do you believe raw code is good enough now to make both the textures and assets"
+
+### The themed areas (a second lap, after the hub, unless seats are free)
+- W1 Each area gets one set piece you would remember, plus the smaller things that make it feel used. Areas: solar tower and field, solar farm, nuclear plant, secret base, UFO cave, dam and aqueduct, cliff dwellings, terraced farms, grandstand butte.
+- W2 Leave places a road could go: through, under, over or around the set piece, at true size. Do not draw the track or mark a route. That is his.
+- W3 Neighbours connect: water from the dam feeds the aqueduct and farms, power lines run from the plants, the base sits apart on its dry lake.
+- W4 True size against the car ruler, spaced on the 12 km map (12 km is my lean; he has not ruled on it).
+
+### How props are made (my answer to him; a lean, not weighed against a run)
+- Shapes: Blender run by scripts, exported as geometry-only .glb. Plain hub code for what repeats or is simple: panels, fins, scatter, roads.
+- Textures: real scanned CC0 sets for anything the camera gets close to; code for big rock layers, dust and variation. Blender's procedural materials do not export, so they are baked.
+- Test it on one prop first, both ways, same camera in the hub, before making the rest.
