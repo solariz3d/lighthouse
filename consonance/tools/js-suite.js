@@ -400,7 +400,8 @@ async function runFile(f, extraEnv) {
   const tmp = scratch.mkdtemp('js-suite-tmp-');
   let r;
   try {
-    r = await spawnFile(f, { ...process.env, CONSONANCE_OS_TMP: process.env.CONSONANCE_OS_TMP || os.tmpdir(), ...scratch.tempEnv(tmp), CONSONANCE_SCRATCH: tmp, ...(extraEnv || {}) });
+    // Without NODE_TEST_CONTEXT: a file that inherits it from a `node --test` around this runner prints no summary, and would read as silent.
+    r = await spawnFile(f, { ...process.env, NODE_TEST_CONTEXT: undefined, CONSONANCE_OS_TMP: process.env.CONSONANCE_OS_TMP || os.tmpdir(), ...scratch.tempEnv(tmp), CONSONANCE_SCRATCH: tmp, ...(extraEnv || {}) });
   } finally {
     // The bulk of the folder goes without blocking the other files; scratch.rm then takes what is left and stops tracking it.
     try { await fs.promises.rm(tmp, { recursive: true, force: true }); scratch.rm(tmp); } catch (_) { /* a folder still held open: the exit hook and the janitor try again */ }
