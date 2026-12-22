@@ -87,7 +87,7 @@ test('the alias module exists and covers every target the board recorded failing
 test('LIB is NOT part of this defect and the fix must not disturb it', () => {
   // The packet expected LIB to be red. It is not: spawn_librarian registers it at spawn, and the
   // board has zero LIB failures in 298 MB. Pinned so a future "fix" cannot quietly re-route it.
-  assert.match(appSrc(), /names\.0\.lock\(\)\.unwrap\(\)\.insert\("LIB"/,
+  assert.match(appSrc(), /names\.0\.lock\(\)(?:\.unwrap\(\)|\))\.insert\("LIB"/,
     'the librarian no longer registers LIB at spawn — that WOULD be a defect, and a new one');
   const alias = read(ALIAS_RS);
   const mainClass = (alias.match(/"MAIN"[^\n]*=>\s*&\[([^\]]*)\]/) || [])[1] || '';

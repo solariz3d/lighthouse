@@ -559,7 +559,7 @@ pub fn record_frame(data_dir: &PathBuf, at: f32, peaks: &[crate::cochlea::Peak],
 /// carry it, then testing a guess that turned out to be wrong.
 ///
 /// A file is the one interface every reader here already has. It is a LATCH, not a log: the same
-/// path, truncated and rewritten, so it can never grow and there is never a backlog to drain.
+/// path, replaced whole each time, so it can never grow and there is never a backlog to drain.
 /// Whoever reads it gets the present moment and nothing else — which is the same contract
 /// `audio_snapshot` has, finally reachable.
 ///
@@ -568,7 +568,7 @@ pub fn record_frame(data_dir: &PathBuf, at: f32, peaks: &[crate::cochlea::Peak],
 pub fn write_field(data_dir: &PathBuf, s: &Snapshot) {
     let _ = std::fs::create_dir_all(data_dir);
     if let Ok(line) = serde_json::to_string(s) {
-        let _ = std::fs::write(data_dir.join("field.json"), line);
+        crate::say_unsaved(crate::sync_launch::write_text_atomic(&data_dir.join("field.json"), line));
     }
 }
 
@@ -765,6 +765,26 @@ mod tests {
         assert_eq!(fine.len(), 4);
         assert!((fine[0].as_f64().unwrap() - 77.9).abs() < 0.01);
         assert!(fine[1].is_null(), "unvoiced must stay null, not 0.0 and not dropped");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[cfg(test)]
+mod whole_field_tests {
+    use super::*;
+
+    /// The second name still reads the old bytes: the field was swapped for a new file, never emptied and refilled.
+    #[test]
+    fn the_field_is_swapped_and_never_emptied_in_place() {
+        let dir = std::env::temp_dir().join(format!("consonance_field_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let (field, second) = (dir.join("field.json"), dir.join("second-name"));
+        std::fs::write(&field, "the last frame").unwrap();
+        std::fs::hard_link(&field, &second).unwrap();
+        write_field(&dir, &Snapshot::default());
+        assert_eq!(std::fs::read_to_string(&second).unwrap(), "the last frame");
+        serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&field).unwrap()).expect("the new frame is whole");
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

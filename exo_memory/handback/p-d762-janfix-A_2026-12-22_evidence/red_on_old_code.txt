@@ -1,0 +1,15 @@
+not ok 75 - (e) a commit only the worktree's own history names keeps it, at the plan and at the act
+not ok 76 - (e) a commit only a ref of the worktree's own names keeps it
+not ok 77 - (e) a worktree whose history was cut short keeps a commit only the start of its first line names
+not ok 78 - (e) a worktree whose own history cannot be read is kept
+not ok 80 - (e) a note saved in a worktree's build folder keeps the worktree, and the report names the note
+not ok 81 - (d) a note saved in the build folder of a worktree that stays keeps the build folder, at the plan and at the act
+not ok 82 - (d)(e) a build folder that cannot be read keeps itself and its worktree, and the rest of the plan stands
+not ok 83 - (e) git refusing a removal leaves two ledger lines: what was to go with its HEAD, and that it did not
+not ok 84 - (e) a removal that fails half-way can be undone from the ledger
+not ok 85 - (d)(f) the ledger names a build folder and a blob before they go, and says after what came of it
+not ok 86 - (d) a build folder that changed at the last moment is put back, and the ledger says it was not removed
+not ok 87 - (d) a build folder only part of which could be deleted is said in the ledger
+# tests 87
+# pass 75
+# fail 12

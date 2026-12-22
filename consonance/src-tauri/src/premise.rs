@@ -73,7 +73,16 @@ pub fn handback_names(text: &str) -> Vec<String> {
 
 /// The dispute in the first pointed-at hand-back (in `dir`, the hand-back folder) that carries one. An unreadable, missing or
 /// oversized file is skipped: the ring's own text was read first, and the ring is delivered either way.
+///
+/// A text that IS an absolute path (what `hand_on` gives) is that one file, wherever it is: a builder's worktree has it and the room does
+/// not until the landing, and an older file of the same name in the room is somebody else's word.
 pub fn from_handbacks(text: &str, dir: &Path) -> Option<String> {
+    let one = Path::new(text.trim());
+    if one.is_absolute() {
+        let named = one.extension().is_some_and(|x| x.eq_ignore_ascii_case("md")) && !crate::mcp::points_into_private(text.trim());
+        let fits = std::fs::metadata(one).is_ok_and(|m| m.is_file() && m.len() <= HANDBACK_MAX_BYTES);
+        return if named && fits { std::fs::read_to_string(one).ok().and_then(|t| disputed(&t)) } else { None };
+    }
     for name in handback_names(text) {
         let p = dir.join(&name);
         match std::fs::metadata(&p) {
@@ -271,5 +280,27 @@ mod tests {
     #[test]
     fn l370_premise_the_board_row_has_one_shape() {
         assert_eq!(board_row("D716", "C", "Received", "p"), "premise-disputed D716 C→MAIN -> Main [Received]: \"p\"");
+    }
+}
+
+#[cfg(test)]
+mod worktree_hand_back_tests {
+    use super::from_handbacks;
+
+    /// A builder hands on the file where it wrote it, in its own worktree, which the room's checkout does not have until the landing.
+    /// That file is the one read, never an older one of the same name in the room.
+    #[test]
+    fn a_dispute_is_read_from_the_file_that_was_handed_on() {
+        let base = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("premise tree-{}", std::process::id())));
+        let (room, tree) = (base.join("room/handback"), base.join("tree/exo_memory/handback"));
+        std::fs::create_dir_all(&room).unwrap();
+        std::fs::create_dir_all(&tree).unwrap();
+        std::fs::write(tree.join("p-a.md"), "# a\npremise_disputed: the packet names a file that is gone\n").unwrap();
+        std::fs::write(tree.join("p-b.md"), "# b\nall well\n").unwrap();
+        std::fs::write(room.join("p-b.md"), "# old\npremise_disputed: last month's\n").unwrap();
+        let at = |n: &str| tree.join(n).display().to_string().replace('\\', "/");
+        assert_eq!(from_handbacks(&at("p-a.md"), &room).as_deref(), Some("the packet names a file that is gone"));
+        assert_eq!(from_handbacks(&at("p-b.md"), &room), None, "an older file of the same name was read");
+        assert_eq!(from_handbacks("exo_memory/handback/p-b.md", &room).as_deref(), Some("last month's"), "control: a room path is read in the room");
     }
 }

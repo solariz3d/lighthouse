@@ -181,6 +181,15 @@ impl Pending {
         self.cuts.insert(pane.to_string(), Cut { gen: self.next_gen, ring_ms, sent: false });
         Some(self.next_gen)
     }
+    /// The click's cut: the pane is pending with its /compact about to be written. None while any other cut holds it, sent or not: a
+    /// hand-back's own cut or fresh start owns the pane, and taking it over would end that thread without a word.
+    pub fn begin_if_free(&mut self, pane: &str, now_ms: u64) -> Option<u64> {
+        if self.holds(pane) {
+            return None;
+        }
+        let gen = self.begin(pane, now_ms)?;
+        self.mark_sent(pane, gen).then_some(gen)
+    }
     /// Is a delivery to this pane held?
     pub fn holds(&self, pane: &str) -> bool {
         self.cuts.contains_key(pane)
@@ -254,7 +263,7 @@ pub fn later_turn_began(jsonl: &str, ring_ms: u64) -> bool {
 /// D740: the labels the app opens a message with when it writes it into the chair's or the librarian's composer, each named by its
 /// writer. A turn whose opening prompt carries none of them was begun by him. Left out on purpose, because each is his own act: the
 /// warm-seat close's question (`close_small::ASK`, his click), its `/compact`, and a dyad spot (his click in the UI).
-pub const DELIVERY_LABELS: [&str; 11] = [
+pub const DELIVERY_LABELS: [&str; 12] = [
     "[graph:",                                       // graph.rs `label` and `end_label`: a graph packet, and a red ring into the chair
     "[harmonia:HAR]",                                // main.rs `harmonia_call_librarian_exec`
     "[third-place]",                                 // main.rs `third_place_call_librarian_exec`
@@ -264,6 +273,7 @@ pub const DELIVERY_LABELS: [&str; 11] = [
     "[delivery, from the app — not the keeper]",     // pane_exit.rs `refusal_notice`; main.rs `failed_respawn_notice`
     "[committee]",                                   // main.rs `deliver_pull`
     "[keep-warm, from the chair — not the keeper]",  // main.rs `KEEP_WARM_TEXT`
+    "[work turn — from the room, not the keeper, and not a keep-warm]", // warm.rs `owed_work_text` and `next_pass_work_for`
     "[restart]",                                     // main.rs `RESTART_LINE`
     "[start, from the app — not the keeper]",        // seats.rs `START_LINE`
 ];
@@ -442,14 +452,14 @@ pub fn begun_by_delivery(jsonl: &str, marked_ms: u64, delivered: &[(u64, String)
 /// over it is never helped by the same-lap exception: past the hard window the pane is cut whatever the lap.
 pub const HARD_WINDOW: u64 = 600_000;
 
-/// The lap id a dispatch or ring names: the first token `L` followed by 3 or 4 digits, among the first 160 characters (the chair writes
+/// The lap id a dispatch or ring names: the first token `L` or `D` (the machine that minted it) followed by 3 or 4 digits, among the first 160 characters (the chair writes
 /// it first: "L229 addendum 3", "L232 amendment"). Letters or digits glued on either side are not a lap id ("ML229", "L2290x").
 pub fn lap_id(text: &str) -> Option<String> {
     let head: Vec<char> = text.chars().take(160).collect();
     let mut i = 0;
     while i < head.len() {
         let boundary = i == 0 || !head[i - 1].is_alphanumeric();
-        if head[i] == 'L' && boundary {
+        if matches!(head[i], 'L' | 'D') && boundary {
             let n = head[i + 1..].iter().take_while(|c| c.is_ascii_digit()).count();
             let after = head.get(i + 1 + n).copied();
             if (3..=4).contains(&n) && !after.is_some_and(|c| c.is_alphanumeric()) {
@@ -642,6 +652,15 @@ mod tests {
         assert!(!before_dispatch_in_lap(true, Some(90), Some(450_000), DIAL, true));
     }
     #[test]
+    fn the_same_lap_marker_takes_the_desktops_id_and_the_laptops_alike() {
+        let tail = |id: &str| serde_json::json!({ "type": "user", "message": { "content": format!("[chair:MAIN] {id}, yours: the packet") } }).to_string();
+        for id in ["L741", "D741"] {
+            assert!(dispatch_same_lap(Some(&tail(id)), &format!("[chair:MAIN] {id} same lap: addendum")), "{id}");
+        }
+        assert!(!dispatch_same_lap(Some(&tail("L741")), "[chair:MAIN] D741 same lap: addendum"), "the same number on the other machine is another lap");
+        assert!(!dispatch_same_lap(Some(&tail("D741")), "[chair:MAIN] D741: a new packet"), "no marker, cut as before");
+    }
+    #[test]
     fn a_new_lap_id_is_cut_as_today() {
         assert!(!same_lap(Some("L229"), lap_id("L232, yours, after his restart").as_deref()));
         assert!(before_dispatch_in_lap(true, Some(90), Some(450_000), DIAL, false));
@@ -657,6 +676,8 @@ mod tests {
         assert_eq!(lap_id(" L235, yours: skip the cut").as_deref(), Some("L235"));
         assert_eq!(lap_id("ML229 x"), None);
         assert_eq!(lap_id("L22 x L2290x"), None);
+        assert_eq!(lap_id("D741 same lap: addendum").as_deref(), Some("D741"));
+        assert_eq!(lap_id("MD229 D22 D2290x D: drive"), None);
         assert_eq!(lap_id(""), None);
     }
     #[test]
@@ -903,7 +924,8 @@ mod tests {
         let graph = include_str!("graph.rs");
         let premise = include_str!("premise.rs");
         let exit = include_str!("pane_exit.rs");
-        let writers: [(&str, &str, &str); 14] = [
+        let warm = include_str!("warm.rs");
+        let writers: [(&str, &str, &str); 17] = [
             ("[graph:", graph, "format!(\"[graph:{lap} {from}→{to}]\")"),
             ("[graph:", graph, "format!(\"[graph:{lap} →{END_TO}]\")"),
             ("[harmonia:HAR]", main, "let msg = format!(\"[harmonia:HAR] {text}\");"),
@@ -916,6 +938,9 @@ mod tests {
             ("[delivery, from the app — not the keeper]", main, "format!(\"[delivery, from the app — not the keeper] REFUSED: your message to {short}"),
             ("[committee]", main, "\"[committee] {} raised re: your thread"),
             ("[keep-warm, from the chair — not the keeper]", main, "const KEEP_WARM_TEXT: &str = \"[keep-warm, from the chair — not the keeper]"),
+            ("[work turn — from the room, not the keeper, and not a keep-warm]", warm, "\"[work turn — from the room, not the keeper, and not a keep-warm] Lap {lap}: the pulse"),
+            ("[work turn — from the room, not the keeper, and not a keep-warm]", warm, "\"[work turn — from the room, not the keeper, and not a keep-warm] Lap {lap}: every hand-back"),
+            ("[work turn — from the room, not the keeper, and not a keep-warm]", warm, "\"[work turn — from the room, not the keeper, and not a keep-warm] The pass loop: {scan}"),
             ("[restart]", main, "const RESTART_LINE: &str = r\"[restart] "),
             ("[start, from the app — not the keeper]", main, "const START_LINE: &str = \"[start, from the app — not the keeper] look into the room\""),
         ];
@@ -980,6 +1005,22 @@ mod tests {
         let dequeued = r#"{"type":"queue-operation","operation":"dequeue","timestamp":"2026-12-19T16:34:23Z"}"#;
         assert!(spoken_after(enqueued, t), "the Enter itself");
         assert!(!spoken_after(dequeued, t));
+    }
+
+    /// The app's own work turn (warm.rs: owed work, and the chair's next pass) opens a turn no one typed, so a hand-off in it is the
+    /// app's. Typed by him, with no delivery of it on record, the same words are his.
+    #[test]
+    fn a_hand_off_in_the_apps_own_work_turn_is_not_him_talking() {
+        let ms = |t: &str| chrono::DateTime::parse_from_rfc3339(t).unwrap().timestamp_millis() as u64;
+        let heads: Vec<&str> = include_str!("warm.rs").split("format!(\n").skip(1).filter_map(|f| f.trim_start().strip_prefix('"')).filter(|f| f.starts_with("[work turn")).map(|f| f.split_once(']').unwrap().0).collect();
+        assert_eq!(heads.len(), 3, "warm.rs writes three work turns: {heads:?}");
+        for head in heads {
+            let text = format!("{head}] Lap D761: the pulse has you owing a hand-back.");
+            let row = serde_json::json!({"type": "user", "timestamp": "2026-12-19T16:00:00Z", "message": {"content": text}}).to_string();
+            let at = ms("2026-12-19T16:06:00Z");
+            assert!(begun_by_delivery(&row, at, &[(ms("2026-12-19T15:59:59Z"), head_line(&text))]), "read as him talking: {text}");
+            assert!(!begun_by_delivery(&row, at, &[]), "the app wrote no such turn, and it is not read as his");
+        }
     }
 
     /// The opening prompt steps over rows that are no one's words: a hook's meta row, a background task's notice. His message is

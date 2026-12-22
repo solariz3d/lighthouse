@@ -220,6 +220,12 @@ const pairFails = (async () => {   // the installer stops at the library
 })();
 const pairEdited = (async () => { const w = world(pairFiles({ live: '// here, changed by a person\n' }, { live: 1 })); return { w, r: await launch(w) }; })();
 
+const waited = (async () => {   // a new hook waits for a library a person changed here; then the library is put back to main's
+  const w = world({ 'steady.js': steady, 'mended.js': { v: V('mended'), lib: true, live: '// mended here by a person\n' }, 'newcomer.js': { v: V('newcomer', "require('../lib/mended.js');\n"), reg: { Matcher: 'Read' } } });
+  const first = await launch(w), said = await planned(w); fs.writeFileSync(w.live('mended.js'), V('mended')[1]);
+  return { w, first, said, r: await launch(w) };
+})();
+
 const slowGit = (async () => {   // git.exe is a copy of node, which runs the script named by git's own first word: one that sleeps
   const w = world({ 'steady.js': steady }), bin = tmp('lsi-bin-'); fs.copyFileSync(process.execPath, path.join(bin, 'git.exe')); fs.writeFileSync(path.join(bin, 'symbolic-ref'), 'setTimeout(() => {}, 60000)');
   const js = `process.chdir(process.argv[2]); process.env.PATH = process.argv[2] + ';' + process.env.PATH; try { require(${JSON.stringify(path.join(__dirname, 'launch-selfinstall.js'))}).plan({ repo: process.argv[1], home: require('os').homedir(), until: Date.now() + 1500 }); } catch (e) { console.log(e.message); }`;
@@ -394,6 +400,12 @@ test('when a file fails to go in, no new hook is registered beside it, and that 
   const { w, r } = await failed; assert.strictEqual(w.read('fresh.js'), null); assert.deepStrictEqual(w.slots('fresh.js'), []); assert.match(r.out, /installing hooks\\fresh\.js: not tried/, r.out);
 });
 test('a git that hangs is stopped at the time limit', async () => { const r = await slowGit; assert.match(r.out, /git symbolic-ref: ETIMEDOUT/, r.out); assert.ok(r.ms < 8000, `${r.ms} ms`); });
+
+test('a new hook held back only by a library somebody changed was never here: it is not called removed, and it goes in once the library is level', async () => {
+  const { w, first, said, r } = await waited;
+  assert.match(lineOf(first.out, 'newcomer.js'), /goes in together with lib\\mended\.js/, first.out); assert.doesNotMatch(said.out, /newcomer\.js.*removed/, said.out);
+  assert.strictEqual(w.read('newcomer.js'), V('newcomer', "require('../lib/mended.js');\n")[1], r.out); assert.strictEqual(w.slots('newcomer.js').length, 1);
+});
 
 // ── one library installed in two folders ──
 test('a library that is new on main and the hooks that load it reach the machine in one launch, in both folders', async () => {

@@ -1,0 +1,7 @@
+const fs=require('fs');const rd=f=>JSON.parse(fs.readFileSync(f,'utf8'));const a=rd('audit.json');
+for(const k of ['live','asof']){const p=rd(k+'.json');console.log('\n##',k,p.at,(p.total/1e9).toFixed(2)+' GB','d',p.classes.d.length,'e',p.classes.e.length,'kept d',Object.entries(p.kept.d).map(([w,v])=>w+' '+v.length).join('; '),'| kept e',Object.entries(p.kept.e).map(([w,v])=>w+' '+v.length).join('; '));
+for(const x of [...p.classes.d,...p.classes.e]){const w=a.worktrees.find(y=>y.path===x.path||x.path.startsWith(y.path+'\\')),b=a.builds.find(y=>y.path===x.path),t=w||b||{};console.log(x.act,(x.bytes/1e9).toFixed(2),x.path,'idle d',((Date.parse(p.at)-x.newest)/864e5).toFixed(1),'reflogOnly',Array.isArray(t.reflogOnly)?t.reflogOnly.length:'-','hidden',t.hidden??'-','inT',(t.inTargets||[]).length)}}
+const W=a.worktrees;console.log('\nall worktrees',W.length,'builds',a.builds.length,'errs',W.filter(w=>w.err).length);
+console.log('with reflog-only commits',W.filter(w=>Array.isArray(w.reflogOnly)&&w.reflogOnly.length).length,'errors',W.filter(w=>typeof w.reflogOnly==='string').map(w=>w.reflogOnly).slice(0,2));
+for(const w of W)if((Array.isArray(w.reflogOnly)&&w.reflogOnly.length)||w.hidden||w.inTargets?.length)console.log(w.path,'|',Array.isArray(w.reflogOnly)?w.reflogOnly.map(s=>s.slice(0,110)).slice(0,4).join(' // '):w.reflogOnly,'| hidden',w.hidden,'| inT',w.inTargets.length,w.inTargets.slice(0,3).join(' ; '));
+for(const b of a.builds)if(b.inTargets.length)console.log('BUILD',b.path,b.inTargets.length,b.inTargets.slice(0,4).join(' ; '))

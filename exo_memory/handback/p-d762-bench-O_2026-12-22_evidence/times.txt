@@ -1,0 +1,10 @@
+0.1 s	find
+0.1 s	the test alone
+15.6 s	worktree add 1
+15.7 s	first use, new station 1
+14.6 s	worktree add 2
+16.8 s	first use, new station 2
+0.6 s	later use, same commit
+0.6 s	later use, other commit
+1.0 s	later use, two commits
+1.6 s	later use, a commit two weeks old EXIT 1 

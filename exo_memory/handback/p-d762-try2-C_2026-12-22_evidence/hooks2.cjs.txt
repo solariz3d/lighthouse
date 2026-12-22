@@ -1,0 +1,45 @@
+'use strict';
+// D762 try2 (C): break-code (it writes faults) started by real git hooks, with unsaved work in the caller's worktree. Throwaway repositories only.
+// usage: node hooks2.cjs <benches folder> <empty work folder>
+const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
+const [BENCHES, W] = process.argv.slice(2).map((p) => path.resolve(p));
+if (fs.existsSync(W)) throw new Error('work folder exists: ' + W);
+fs.mkdirSync(W, { recursive: true });
+const clean = { ...process.env }; for (const k of Object.keys(clean)) if (/^GIT_/i.test(k)) delete clean[k];
+const sh = (cwd, args) => spawnSync('git', ['-C', cwd, '-c', 'user.name=t', '-c', 'user.email=t@localhost', '-c', 'core.autocrlf=false', ...args], { encoding: 'utf8', env: clean, windowsHide: true, timeout: 90000 });
+const must = (cwd, args) => { const r = sh(cwd, args); if (r.status !== 0) throw new Error(args.join(' ') + ': ' + r.stderr); return r.stdout.trim(); };
+const DRIVER = path.join(W, 'drive.cjs'), ROWS = path.join(W, 'rows.json');
+fs.writeFileSync(ROWS, JSON.stringify([['one', 'a.js', '= 1', '= 2']]));
+fs.writeFileSync(DRIVER, `
+const fs = require('fs'), B = require(${JSON.stringify(path.join(BENCHES, 'bench.js'))});
+const [root, repo, log, working] = process.argv.slice(2);
+const seen = Object.keys(process.env).filter((k) => /^GIT_(DIR|INDEX_FILE|WORK_TREE)$/i.test(k)).join(',');
+const lines = []; for (const n of ['log', 'error']) console[n] = (...a) => lines.push(a.join(' '));
+(async () => { let code; try { code = await B.use(B.readCards().find((c) => c.name === 'break-code'), { repo, rows: ${JSON.stringify(ROWS)}, node: 'a.test.js', working }, { seat: 'T', root }); } catch (e) { code = 'threw ' + e.message; }
+  fs.writeFileSync(log, 'git variables the hook had: ' + (seen || 'none') + '\\nexit ' + code + ' | ' + lines.join(' / ').slice(0, 260)); })();
+`);
+const q = (p) => '"' + p.replace(/\\/g, '/') + '"';
+const read = (d, f) => { try { return fs.readFileSync(path.join(d, f), 'utf8'); } catch { return null; } };
+let n = 0, bad = 0;
+function one(hook, working, act, wantBranch = 'mine') {
+  const d = path.join(W, 'c' + n++), r = path.join(d, 'r'), wt = path.join(d, 'wt'), log = path.join(d, 'log.txt'), up = path.join(d, 'up.git');
+  fs.mkdirSync(r, { recursive: true }); must(r, ['init', '-q', '-b', 'main']);
+  fs.writeFileSync(path.join(r, 'a.js'), 'module.exports = 1;\n');
+  fs.writeFileSync(path.join(r, 'a.test.js'), "require('node:test').test('one', () => require('assert').equal(require('./a.js'), 1));\n");
+  must(r, ['add', '.']); must(r, ['commit', '-qm', 'one']); must(r, ['branch', 'other']); must(d, ['init', '-q', '--bare', up]);
+  must(r, ['remote', 'add', 'up', up]); must(r, ['worktree', 'add', '-q', '-b', 'mine', wt, 'main']);
+  fs.writeFileSync(path.join(wt, 'c.txt'), 'staged\n'); must(wt, ['add', 'c.txt']);
+  fs.writeFileSync(path.join(wt, 'a.js'), 'module.exports = 1; // unsaved\n'); fs.writeFileSync(path.join(wt, 'new.txt'), 'unsaved\n');
+  fs.writeFileSync(path.join(r, '.git', 'hooks', hook), '#!/bin/sh\n' + [process.execPath, DRIVER, path.join(d, 's'), wt, log, working].map(q).join(' ') + '\nexit 0\n', { mode: 0o755 });
+  const g = act(wt), said = read(d, 'log.txt') || 'THE HOOK DID NOT RUN';
+  const ok = { git: g.status === 0, ran: /exit 0 \|/.test(said) && /caught/.test(said), edit: read(wt, 'a.js') === 'module.exports = 1; // unsaved\n', untracked: read(wt, 'new.txt') === 'unsaved\n', staged: must(wt, ['ls-files', 'c.txt']) === 'c.txt', branch: sh(wt, ['symbolic-ref', '--short', 'HEAD']).stdout.trim() === wantBranch, main: must(r, ['status', '--porcelain']) === '' };
+  const fails = Object.keys(ok).filter((k) => !ok[k]); if (fails.length) bad++;
+  console.log((fails.length ? 'REACHED or FAILED (' + fails + ')' : 'untouched, job ran') + '  ' + hook + ', working ' + working + '\n   ' + said.replace(/\n/g, '\n   ') + (g.status ? '\n   git: ' + g.stderr.slice(0, 300) : ''));
+}
+one('pre-commit', 'no', (w) => sh(w, ['commit', '-m', 'x']));
+one('pre-commit', 'yes', (w) => sh(w, ['commit', '-m', 'x']));
+one('pre-commit', 'yes', (w) => sh(w, ['commit', '-m', 'x', '--', 'c.txt']));
+one('post-commit', 'no', (w) => sh(w, ['commit', '-m', 'x']));
+one('pre-push', 'yes', (w) => sh(w, ['push', 'up', 'mine']));
+one('post-checkout', 'no', (w) => sh(w, ['checkout', 'other']), 'other');
+console.log(bad ? bad + ' BAD' : 'all 6 untouched and the job ran'); process.exitCode = bad ? 1 : 0;

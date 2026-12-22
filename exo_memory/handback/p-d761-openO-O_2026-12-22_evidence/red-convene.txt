@@ -1,0 +1,62 @@
+ui/pane-buttons
+  ok   the role chip leaves main as it is, on the screen and in the app
+  ok   the role chip leaves librarian as it is, on the screen and in the app
+  ok   the role chip leaves harmonia as it is, on the screen and in the app
+  ok   the role chip leaves third_place as it is, on the screen and in the app
+  ok   POSITIVE CONTROL: the chip still turns a builder into human and back
+  ok   ✕ on librarian, then its wake button: the seat is open again, with one transcript reader
+  ok   ✕ on harmonia, then its wake button: the seat is open again, with one transcript reader
+  ok   ✕ on third_place, then its wake button: the seat is open again, with one transcript reader
+  ok   ✕ and wake work a second time too
+  ok   a seat that went fresh and has said nothing since has lost its reader when it is closed: its wake button starts one
+  ok   a seat that went fresh and has said nothing since has lost its reader when it is closed: its wake button starts one, also after F5
+  ok   a seat that went fresh and has spoken since keeps its reader: its wake button starts no second one
+  ok   a seat that cannot be opened again leaves its button ready for another try
+  ok   the question before ✕ on a seat does not say its log is dropped: the app keeps it
+  ok   Convene writes to the builders and to nobody else
+  ok   a builder in focus is not written to; the other one is
+  ok   Convene is off when there is no builder to ask, and on again once there is one
+  ok   a convene finishes with the answers it has when the last builder still answering is closed
+  ok   a convene finishes with the answers it has when the last builder still answering ends
+  ok   a convene nobody is left to answer ends, and the status says so
+  ok   an answer counts after its builder closes, and that close does not end the convene while another still answers
+  ok   a builder that ended and was reopened is not waited for again
+  ok   a builder the app starts again, with no pty-exit told, is not waited for (pane-reopened)
+  ok   a builder the app starts again, with no pty-exit told, is not waited for (pane-exit)
+  ok   a builder closed while the question is still being sent is not waited for, and the status does not go back to it
+  ok   a builder whose input box had text in it is not waited for, and the status says how many are left
+  ok   a builder whose program had already ended is not asked
+  FAIL what a builder says about the job it was already on is not taken as its answer to the convene
+       the old job's words were taken as its answer
+       [32m+ actual[39m [31m- expected[39m
+       
+       [32m+[39m [
+       [32m+[39m   [
+       [32m+[39m     'pane-a'
+       [32m+[39m   ]
+       [32m+[39m ]
+       [31m-[39m []
+       
+  ok   the Convene button's tooltip says it asks the other builders
+  ok   the context and groundedness gauges are cleared when a seat starts a new session, and kept when it resumes the same one
+  ok   F5 brings back every pane, in its tab, under its role and label
+  ok   F5 starts nothing, stops nothing, and adds no transcript reader
+  ok   F5: each seat's button says it is awake, and stays off
+  ok   F5: what the seat writes next is on the pane, under what it said before, and nothing calls it a new session
+  ok   F5: the live screen is drawn again, under the history, also when it arrives before the history does
+  ok   F5: a pane whose process had ended comes back ended, with its ↻, and its seat's button says so
+  ok   F5 after ✕ on a seat: it stays closed, and its wake button still adds no second reader
+  ok   F5 on an app that wakes every seat at launch wakes none again
+  ok   F5 twice works as once
+  ok   F5 again while the page is still putting panes back (before the first pane is back): none is lost, and a closed seat is still known as closed
+  ok   F5 again while the page is still putting panes back (half way through): none is lost, and a closed seat is still known as closed
+  ok   F5 with no notes from the page before: the kept panes still come back
+  ok   F5 while the launch was still resuming: the panes it had not reached are resumed
+  ok   a new launch never puts back panes from notes: nothing runs behind them
+  ok   notes that cannot be read ({) are no notes, and the page still loads
+  ok   notes that cannot be read (null) are no notes, and the page still loads
+  ok   notes that cannot be read ({"panes":7}) are no notes, and the page still loads
+  ok   notes that cannot be read ([]) are no notes, and the page still loads
+
+47 passed, 1 failed
+exit 1

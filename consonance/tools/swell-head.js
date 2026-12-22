@@ -248,25 +248,28 @@ const REPLAY_LINE = new RegExp(
 function findReplay() {
   const src = path.join(SRC_TAURI, 'src', 'cochlea.rs');
   const srcMtime = fs.existsSync(src) ? fs.statSync(src).mtimeMs : 0;
-  const found = ['release', 'debug']
-    .map(p => path.join(SRC_TAURI, 'target', p, 'cochlea_replay.exe'))
-    .concat(['release', 'debug'].map(p => path.join(SRC_TAURI, 'target', p, 'cochlea_replay')))
+  // cargo builds into CARGO_TARGET_DIR when it is set, so a build there is not "never built".
+  const own = path.join(SRC_TAURI, 'target');
+  const roots = [process.env.CARGO_TARGET_DIR, own].filter(Boolean);
+  const all = roots.flatMap(r => ['release', 'debug'].flatMap(p => ['cochlea_replay.exe', 'cochlea_replay'].map(n => path.join(r, p, n))))
     .filter(fs.existsSync)
     .map(p => ({ path: p, mtime: fs.statSync(p).mtimeMs }))
-    .sort((a, b) => b.mtime - a.mtime)[0];
+    .sort((a, b) => b.mtime - a.mtime);
+  const found = all[0];
   // MISSING and STALE are different facts and callers must be able to tell them apart. A fresh
   // clone has no target/ and legitimately cannot run these checks — that is a skip. A binary
   // present but older than the source means someone edited cochlea.rs and did not rebuild, so
   // every number below is about code that is no longer in the tree — that is a failure, and it is
   // the exact drift this tool stopped causing when it dropped its own mirror.
   if (!found) {
-    return { error: 'cochlea_replay is not built. cargo build --release --bin cochlea_replay', missing: true };
+    return { error: `cochlea_replay is not built (looked in ${roots.join(' , ')}). cargo build --release --bin cochlea_replay`, missing: true };
   }
   if (found.mtime < srcMtime) {
     return {
       error: 'cochlea_replay is older than cochlea.rs — refusing to read a stale detector.\n' +
              '  rebuild: cargo build --release --bin cochlea_replay',
       stale: true,
+      shared: !all.some(f => path.resolve(f.path).startsWith(path.resolve(own) + path.sep)),   // this tree has no build of its own
     };
   }
   return found;

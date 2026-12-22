@@ -184,7 +184,7 @@ landing check, installs, scans and pushes, and hands back like any pane.
   triggers, each at a safe turn end:
   - a builder, at its hand-back ring, delivered or queued, once the turn that rang has ended (`COMMITTEE.md`, "The hand-back");
   - the chair and the librarian, at each lap close (a settled `chain: filed` row) and when the last request is at or over 150k
-    (`retire.rs` `FRESH_LINE`), once Ready with nothing waiting, the app not leaving, and for the 150k line no background task;
+    (`fresh_start.rs` `FRESH_LINE`), once Ready with nothing waiting, the app not leaving, and for the 150k line no background task;
   - Harmonia, after each landing ring and at each lap close, once Ready.
   What carries: the intake, the seat's map, the librarian's notes and [restore], and the chair's carry
   (`exo_memory/pinned/main.md`, served at the start whole up to 12,000 B). The chair writes its carry at each lap close and
@@ -706,7 +706,7 @@ checks it passed (no instrument records pushes; the check is the keeper noticing
 - The work checks for a push: for the source, the landing check on what the landing pane landed; for the
   consumer, step 4 of the procedure above. Why: they are what makes "correct" checkable before a push that cannot be taken back.
 - Run the credential scan before any push, to either repository. `consonance/hooks/push-gate.js` scans every commit the
-  remote does not have and denies the push on a key shape; it fails open on its own errors, so the landing pane confirms its
+  remote does not have and denies the push on a key shape; it fails closed: a push it cannot scan is refused, saying why. The landing pane confirms its
   decision for this push in `<data>/push-gate.jsonl` and names it, with the pushed sha, in its hand-back.
   Why: a published key cannot be recalled; remember-to-scan rules were followed 0.000–0.052 in the D210 census (the hook's header, D248).
 - Committing by named paths in your own worktree is authorised for every lap (`COMMITTEE.md`); pushing follows the standing

@@ -369,6 +369,62 @@ test('a run in flight whose count could not be read asks, and says the count is 
   assert.ok(r.text().includes('Compacting is still running (how many seats are left could not be read). Close anyway?'), r.text());
 });
 
+test('waiting messages alone ask, by seat and by count', () => {
+  const r = load();
+  r.ask({ working: [], compacting: 0, waiting: [{ label: 'C', count: 2 }, { label: 'Main', count: 1 }] });
+  const t = r.text();
+  assert.ok(t.includes('3 messages are waiting: 2 for C, 1 for Main. Close Consonance anyway?') && !/seats may be working/.test(t), t);
+});
+
+test('one waiting message reads as one message', () => {
+  const r = load();
+  r.ask({ working: [], compacting: 0, waiting: [{ label: 'C', count: 1 }] });
+  assert.ok(r.text().includes('1 message is waiting: 1 for C.'), r.text());
+});
+
+test('with a seat working too, the seat is the question and the messages are in its list', () => {
+  const r = load();
+  r.ask({ working: [{ label: 'pane B', gate: 'working' }], compacting: 0, waiting: [{ label: 'C', count: 2 }] });
+  const list = r.body.querySelector('#closeconfirm-list').innerHTML;
+  assert.deepStrictEqual([/1 seat is working: pane B/.test(r.text()), list.includes('<li>C: 2 messages waiting</li>')], [true, true], r.text());
+});
+
+test('messages that could not be read are said to be unread', () => {
+  const alone = load();
+  alone.ask({ working: [], compacting: 0, waiting: null });
+  const beside = load();
+  beside.ask({ working: [{ label: 'pane B', gate: 'working' }], compacting: 0, waiting: null });
+  for (const r of [alone, beside]) assert.ok(/[Ww]hether messages are waiting could not be read/.test(r.text()), r.text());
+});
+
+test('a waiting seat name is shown as text, never as markup', () => {
+  const r = load();
+  r.ask({ working: [], compacting: 0, waiting: [{ label: '<img src=x>', count: 1 }] });
+  assert.ok(!r.text().includes('<img') && r.text().includes('&lt;img'), r.text());
+});
+
+test('the page tells the app which question it shows, once it is on screen', () => {
+  const r = load();
+  r.ask({ ...WORKING, ask: 4 });
+  r.ask({ ...WORKING, ask: 5 });
+  assert.deepStrictEqual(r.calls.map((c) => [c.cmd, c.args && c.args.ask]), [['close_confirm_shown', 4], ['close_confirm_shown', 5]]);
+});
+
+test('a question that is not drawn is not reported as shown', () => {
+  const r = load();
+  r.emit({ phase: 'publishing' });
+  r.ask({ ...WORKING, ask: 4 });
+  assert.deepStrictEqual(r.calls, []);
+});
+
+test('a refused report leaves the question up and usable', async () => {
+  const r = load({ close_confirm_shown: new Error('no such command') });
+  r.ask({ ...WORKING, ask: 4 });
+  await new Promise((done) => setTimeout(done, 0));
+  await r.body.querySelector('#closeconfirm-keep').onclick();
+  assert.strictEqual(r.root.hidden, true);
+});
+
 Promise.all(pending).then(() => {
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

@@ -77,7 +77,7 @@ const settle = async () => { for (let i = 0; i < 40; i++) await new Promise((r) 
 
 /** One page load over `app`. `store` is the tab's sessionStorage; `type` is how the browser says the page came. */
 async function load(app, { store = new Map(), type = 'navigate', noStore = false, ready = settle } = {}) {
-  const ids = {}, listeners = {}, win = {}, asked = [];
+  const ids = {}, listeners = {}, win = {}, asked = [], held = [];
   app.emit = (event, payload) => listeners[event] && listeners[event]({ payload });
   const byId = (id) => (ids[id] ||= new El());
   class Terminal {
@@ -89,7 +89,7 @@ async function load(app, { store = new Map(), type = 'navigate', noStore = false
   const window = { innerHeight: 700, addEventListener: (k, f) => { (win[k] ||= []).push(f); },
     __TAURI__: { core: { invoke: app.invoke }, event: { listen: (k, f) => { listeners[k] = f; } }, dialog: { ask: async (words) => { asked.push(words); return true; } } } };
   const ctx = { window, document, Terminal, FitAddon: { FitAddon: class { fit() {} } }, console, Uint8Array,
-    setTimeout: (f) => setImmediate(f), clearTimeout() {},
+    setTimeout: (f, ms) => (ms >= 60000 ? held.push(f) : setImmediate(f)), clearTimeout() {},   // a wait of minutes ends when the test says so
     performance: { getEntriesByType: (k) => (k === 'navigation' ? [{ type }] : []) },
     sessionStorage: noStore ? { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); }, removeItem() { throw new Error('denied'); } }
       : { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) } };
@@ -108,6 +108,8 @@ async function load(app, { store = new Map(), type = 'navigate', noStore = false
     /** F5: the page goes away and is loaded again; the app behind it does not notice. */
     reload: async (o = {}) => { for (const f of win.pagehide || []) f({}); const calls = app.calls.length; const next = await load(app, { store, type: 'reload', noStore, ...o }); next.calls = app.calls.slice(calls); return next; },
     inBox: (id) => byId(id).kids.length,
+    takeHeld: () => held.splice(0),
+    minutesPass: async () => { for (const f of held.splice(0)) f(); await settle(); },
   };
   return page;
 }
@@ -231,6 +233,168 @@ t('Convene is off when there is no builder to ask, and on again once there is on
   assert.strictEqual(button.disabled, false);
   await page.press('pane-a', '.prole');           // the builder becomes human
   assert.strictEqual(button.disabled, true, 'the button did not follow the role');
+});
+
+// ── a convene that is running ──
+const THREE = ['a', 'b', 'c'].map((x) => ({ pane: 'pane-' + x, cwd: 'C:/i/sibling-' + x, label: x }));
+/** A pane's screen with `typed` in its input box ('' is an empty box). */
+function box(page, pane, typed = '') {
+  const rows = ['─'.repeat(40), '❯ ' + typed, '─'.repeat(40)];
+  const { term } = page.panes.get(pane);
+  term.rows = rows.length;
+  term.buffer.active = { length: rows.length, baseY: 0, getLine: (y) => rows[y] && { length: rows[y].length, getCell: (x) => ({ getWidth: () => 1, getChars: () => rows[y][x], isFgDefault: () => true }) } };
+}
+async function convening(builders, { occupied, send = true } = {}) {
+  const app = makeApp({ kept: THREE.slice(0, builders) }), page = await load(app);
+  await page.wake('main');
+  for (const { pane } of app.kept) box(page, pane, pane === occupied ? 'his own words' : '');
+  page.ctx.setFocus('main-0000');
+  page.ctx.document.getElementById('convtext').value = 'a question';
+  if (send) await page.click('convsend');
+  const turn = async (pane, role, text) => { page.listeners.turn({ payload: { pane, role, text } }); await settle(); };
+  /** The question comes up in the builder's transcript, as it does when the builder gets to it. */
+  const reaches = (pane) => turn(pane, 'user', app.of('pty_write').filter((a) => a.pane === pane).map((a) => a.data).find((d) => d.includes('FOCUS THREAD')).replace(/\x1b\[20[01]~/g, ''));
+  const says = async (pane) => { await reaches(pane); await turn(pane, 'assistant', pane + ' says'); };
+  const ends = async (pane) => { page.listeners['pty-exit']({ payload: pane }); await settle(); };
+  const formed = () => app.of('committee_form').map((a) => Array.from(a.contributions, (c) => c.who));
+  const glows = (pane) => page.panes.get(pane).el.classList.contains('convening');
+  return { app, page, turn, reaches, says, ends, formed, glows };
+}
+t('a convene finishes with the answers it has when the last builder still answering is closed', async () => {
+  const { page, says, formed } = await convening(2);
+  await says('pane-a');
+  await page.press('pane-b', '.pclose');
+  assert.deepStrictEqual(formed(), [['pane-a']]);
+});
+t('a convene finishes with the answers it has when the last builder still answering ends', async () => {
+  const { says, ends, formed, glows } = await convening(2);
+  await says('pane-a');
+  await ends('pane-b');
+  assert.deepStrictEqual(formed(), [['pane-a']]);
+  assert.strictEqual(glows('pane-b'), false);
+});
+t('a convene nobody is left to answer ends, and the status says so', async () => {
+  const { page, ends, formed } = await convening(2);
+  await ends('pane-a');
+  await page.press('pane-b', '.pclose');
+  assert.match(page.status(), /nobody left to convene/);
+  assert.deepStrictEqual(formed(), []);
+});
+t('an answer counts after its builder closes, and that close does not end the convene while another still answers', async () => {
+  const { page, says, ends, formed } = await convening(3);
+  await says('pane-a');
+  await page.press('pane-a', '.pclose');
+  await ends('pane-c');
+  assert.deepStrictEqual(formed(), [], 'it finished while pane-b was still answering');
+  assert.match(page.status(), /1\/2/);
+  await says('pane-b');
+  assert.deepStrictEqual(formed(), [['pane-a', 'pane-b']]);
+});
+t('a builder that ended and was reopened is not waited for again', async () => {
+  const { page, says, ends, formed } = await convening(2);
+  await ends('pane-b');
+  page.listeners['pane-reopened']({ payload: { pane: 'pane-b', resume: true } });
+  await says('pane-a');
+  assert.deepStrictEqual(formed(), [['pane-a']]);
+});
+for (const [event, payload] of [['pane-reopened', { pane: 'pane-b', resume: false }], ['pane-exit', { pane: 'pane-b', action: 'reopen_failed' }]]) {
+  t(`a builder the app starts again, with no pty-exit told, is not waited for (${event})`, async () => {
+    const { page, says, formed } = await convening(2);
+    await says('pane-a');
+    page.listeners['pane-respawning']({ payload: { pane: 'pane-b' } });
+    page.listeners[event]({ payload });
+    await settle();
+    assert.deepStrictEqual(formed(), [['pane-a']]);
+  });
+}
+t('a builder closed while the question is still being sent is not waited for, and the status does not go back to it', async () => {
+  const { page, says, formed } = await convening(2, { send: false });
+  page.ctx.broadcast();
+  page.ctx.closePane('pane-b');
+  await settle();
+  assert.match(page.status(), /0\/1/);
+  await says('pane-a');
+  assert.deepStrictEqual(formed(), [['pane-a']]);
+});
+t('a builder whose input box had text in it is not waited for, and the status says how many are left', async () => {
+  const { page, says, formed, glows } = await convening(2, { occupied: 'pane-b' });
+  assert.match(page.status(), /NOT DELIVERED.*0\/1/);
+  assert.strictEqual(glows('pane-b'), false);
+  await says('pane-a');
+  assert.deepStrictEqual(formed(), [['pane-a']]);
+});
+t('a builder whose program had already ended is not asked', async () => {
+  const { app, page, ends } = await convening(2, { send: false });
+  await ends('pane-b');
+  await page.click('convsend');
+  assert.deepStrictEqual(pasted(app), ['pane-a']);
+});
+t('what a builder says about the job it was already on is not taken as its answer to the convene', async () => {
+  const { app, turn, says, formed } = await convening(1);
+  await turn('pane-a', 'assistant', 'the old job: 12 tests pass');   // it was mid-job, so the question waits in its queue
+  assert.deepStrictEqual(formed(), [], 'the old job\'s words were taken as its answer');
+  await says('pane-a');
+  assert.deepStrictEqual(app.of('committee_form').map((a) => a.contributions[0].text), ['pane-a says']);
+});
+t('another message reaching a builder first does not open its answer to the convene', async () => {
+  const { turn, says, formed } = await convening(1);
+  await turn('pane-a', 'user', 'something else you typed');
+  await turn('pane-a', 'assistant', 'an answer to that');
+  assert.deepStrictEqual(formed(), []);
+  await says('pane-a');
+  assert.deepStrictEqual(formed(), [['pane-a']]);
+});
+t('the question is known when the transcript holds it wrapped and laid out differently', async () => {
+  const { app, turn, formed } = await convening(1);
+  const sent = app.of('pty_write').map((a) => a.data).find((d) => d.includes('FOCUS THREAD')).replace(/\x1b\[20[01]~/g, '');
+  await turn('pane-a', 'user', '<pasted_content id="1">\n' + sent.replace(/\n/g, '\r\n ') + '\n</pasted_content id="1">');
+  await turn('pane-a', 'assistant', 'my view');
+  assert.deepStrictEqual(formed(), [['pane-a']]);
+});
+t('a builder that never gets to the question is let go after a while, and the convene ends with the others\' answers', async () => {
+  const { page, says, turn, formed, glows } = await convening(2);
+  await says('pane-a');
+  await turn('pane-b', 'assistant', 'still on the old job');
+  assert.deepStrictEqual(formed(), []);
+  await page.minutesPass();
+  assert.deepStrictEqual([formed(), glows('pane-b')], [[['pane-a']], false]);
+});
+t('a builder that has the question and is still working on it is waited for, however long', async () => {
+  const { page, reaches, turn, formed } = await convening(1);
+  await reaches('pane-a');
+  await page.minutesPass();
+  await turn('pane-a', 'assistant', 'done thinking');
+  assert.deepStrictEqual(formed(), [['pane-a']]);
+});
+t('the wait of an earlier convene does not let a builder go from a later one', async () => {
+  const { page, says, formed } = await convening(1);
+  await page.ctx.stopWaitingFor('pane-a', 'gone');
+  const first = page.takeHeld();
+  page.ctx.document.getElementById('convtext').value = 'a question';
+  await page.click('convsend');
+  for (const f of first) f();
+  await says('pane-a');
+  assert.deepStrictEqual(formed(), [['pane-a']]);
+});
+t('the Convene button\'s tooltip says it asks the other builders', () => {
+  const tip = /<button id="convene"[^>]*title="([^"]*)"/.exec(fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'))[1];
+  assert.match(tip, /the other builders/);
+  assert.doesNotMatch(tip, /other live panes/);
+});
+
+// ── the gauges in the header ──
+t('the context and groundedness gauges are cleared when a seat starts a new session, and kept when it resumes the same one', async () => {
+  const app = makeApp(), page = await load(app), { pane } = SEATS.librarian;
+  await page.wake('librarian');
+  page.listeners.context({ payload: { pane, ctx: 900000, limit: 1000000 } });
+  page.listeners.tether({ payload: { pane, referents: 4, novelty: 0.5 } });
+  const gauges = () => ['.pctx', '.ptether'].map((c) => page.panes.get(pane).el.querySelector(c).textContent);
+  page.listeners['pane-reopened']({ payload: { pane, resume: true } });
+  assert.deepStrictEqual(gauges(), ['ctx 90% · 900k', 'ref 4 · nov 0.50']);
+  const ctx = page.panes.get(pane).el.querySelector('.pctx');
+  page.listeners['pane-reopened']({ payload: { pane, resume: false } });
+  assert.deepStrictEqual(gauges(), ['', '']);
+  assert.strictEqual(ctx.className, 'pctx', 'the warning colour stayed');
 });
 
 // ── F5 ──

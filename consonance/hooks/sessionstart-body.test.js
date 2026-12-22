@@ -353,14 +353,51 @@ test('RESTORE is held under the hook\'s 10,000-character cap with the lines abov
   assert.strictEqual(r.body[r.body.length - 1], lines[lines.length - 1]);
 });
 
-test('RESTORE with no room left under the cap is one line naming the note', () => {
-  const repo = withCheck(withNote(['# note', ...section(1, 3, 40)].join('\n') + '\n'), Array.from({ length: 100 }, (_, i) => `[handoff-check] ${i} `.padEnd(99, '.')).join('\n'));
+// The list above the note is shortened by a known order, never the whole start swapped for a preview: STALE rows go first, then worktrees, then
+// branches, then the rest from the end, and one line counts what went and names the command that shows it.
+const NOTE = ['# note', ...section(1, 3, 40)].join('\n') + '\n';
+const rows = (n, head) => Array.from({ length: n }, (_, i) => `${head} ${i} `.padEnd(99, '.'));
+const contextOf = (w) => JSON.parse(w.out).hookSpecificOutput.additionalContext;
+test('CAP a 12,000-character check still gives a start under the cap that carries the note and says what was left out', () => {
+  const list = ['[handoff-check] machine D', ...rows(30, 'OWED  main    '), ...rows(90, 'STALE owed    ')].join('\n');
+  assert.ok(list.length > 12000);
+  const w = wake({ repo: withCheck(withNote(NOTE), list), cwd: seat('librarian') });
+  const ctx = contextOf(w);
+  assert.ok(ctx.length <= 10000, `the whole start stays under the cap: ${ctx.length}`);
+  assert.ok(ctx.includes('OWED  main     29 '), 'every OWED row is there: the STALE rows went first');
+  const shown = ctx.split('\n').filter((l) => l.startsWith('STALE ')).length;
+  assert.ok(ctx.includes(`left out, over the hook cap: ${90 - shown} STALE`), ctx.slice(0, 400));
+  assert.ok(ctx.includes('node consonance/tools/handoff-check.js --fast --not-ok'), 'and the command that shows them');
+  assert.ok(restoreOf(w.out).body.includes('## 01:00 section 1'), 'the note is still carried');
+});
+test('CAP past the STALE rows, worktrees go before branches and branches before the rest', () => {
+  const list = ['[handoff-check] machine D', ...rows(40, 'OWED  branches'), ...rows(40, 'OWED  worktrees'), ...rows(40, 'OWED  owed    '), ...rows(5, 'STALE owed    ')].join('\n');
+  const ctx = contextOf(wake({ repo: withCheck(withNote(NOTE), list), cwd: seat('librarian') }));
+  const n = (h) => ctx.split('\n').filter((l) => l.startsWith(h)).length;
+  assert.ok(ctx.length <= 10000, String(ctx.length));
+  assert.deepStrictEqual([n('STALE '), n('OWED  worktrees'), n('OWED  owed')], [0, 0, 40]);
+  assert.ok(n('OWED  branches') > 0 && n('OWED  branches') < 40, String(n('OWED  branches')));
+});
+test('CAP a check under the cap is carried whole, with no line about leaving anything out', () => {
+  const list = ['[handoff-check] machine D', ...rows(3, 'STALE owed    ')].join('\n');
+  const ctx = contextOf(wake({ repo: withCheck(withNote(NOTE), list), cwd: seat('librarian') }));
+  assert.ok(ctx.includes(list) && !ctx.includes('left out'), ctx);
+});
+test('CAP one check line longer than the whole cap is cut and said, and the note is still carried', () => {
+  const w = wake({ repo: withCheck(withNote(NOTE), '[handoff-check] ' + 'y'.repeat(20000)), cwd: seat('librarian') });
+  const ctx = contextOf(w);
+  assert.ok(ctx.length <= 10000, String(ctx.length));
+  assert.match(ctx, /\[cut at \d+ of 200\d\d characters\]/);
+  assert.ok(restoreOf(w.out).body.includes('## 01:00 section 1'), ctx.slice(-300));
+});
+test('CAP lines above the list that fill the cap by themselves are cut and said, never swapped', () => {
+  const repo = withNote(NOTE);
+  const dir = path.join(repo.dir, 'exo_memory', 'loop'); fs.mkdirSync(dir, { recursive: true });
+  for (let i = 0; i < 130; i++) fs.writeFileSync(path.join(dir, `handoff_${'n'.repeat(60)}${i}_2026-11-13-L.md`), 'x\n');
   const w = wake({ repo, cwd: seat('librarian') });
-  assert.strictEqual(w.status, 0);
-  const r = restoreOf(w.out);
-  assert.ok(r, w.out);
-  assert.match(r.label, /^\[restore\] not carried\b.*exo_memory\/librarian\/2026-11-13\.md/, r.label);
-  assert.deepStrictEqual(r.body, []);
+  const ctx = contextOf(w);
+  assert.ok(ctx.length <= 10000, String(ctx.length));
+  assert.match(ctx, /\[start cut\] .* of \d+ characters/);
 });
 
 // ── D730: the seat's own last map line (wake tip 4, exo_memory/loop/map_wake_tips_2026-12-16.md:9) ──

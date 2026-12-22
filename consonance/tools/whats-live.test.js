@@ -54,20 +54,20 @@ test('missing inputs never manufacture a RED', () => {
   assert.deepStrictEqual(staleness({ ...base, srcTs: 9 * MIN, built: 0, started: 0 }), []);
 });
 
-test('the live dream set is the per-instance one, never the retired repo pool', () => {
+test('the live dream set is the per-instance one, never the retired repo pool', (t) => {
   // Finding 2 in assertion form. The pool was retired 2026-07-15; reading its age and calling
   // the system "two weeks dark" was wrong by a whole artifact.
   const d = dreams();
-  if (d.live === 0 && d.poolCount === 0) return;          // other machine
+  if (d.live === 0 && d.poolCount === 0) return t.skip('no dreams on this machine');
   assert.ok(d.live >= d.poolCount,
     `live dreams (${d.live}) must not be fewer than the retired pool (${d.poolCount}) — ` +
     'if this trips, the pool is being read as the live set again');
   if (d.live) assert.ok(d.where && d.where.includes('dreams'), 'the live set reports where it lives');
 });
 
-test('check() names the profile that is NOT running, so nobody measures it', () => {
+test('check() names the profile that is NOT running, so nobody measures it', (t) => {
   const c = check();
-  if (!c.app) return;                                     // app closed: nothing to name
+  if (!c.app) return t.skip('the app is closed: nothing to name');
   const notRunning = c.rows.find(r => String(r[2]).includes('NOT RUNNING'));
   if (notRunning) {
     assert.ok(/debug|release/.test(notRunning[0]),

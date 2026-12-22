@@ -174,6 +174,20 @@ pub fn latest_prompt(lines: &[String], wrapped: &[bool]) -> String {
     String::new()
 }
 
+// Does the latest prompt stand below the reply already recorded? Then it is a new prompt, even when its words are the same as
+// the last one's: what stands above it on the screen, back to the prompt before it or to the top row, ends as that reply ends.
+pub fn follows_reply(lines: &[String], wrapped: &[bool], reply: &str) -> bool {
+    let Some(at) = lines.iter().rposition(|l| is_prompt(l)) else { return false };
+    let from = lines[..at].iter().rposition(|l| is_prompt(l)).map_or(0, |i| fold_end(lines, wrapped, i) + 1);
+    let mut above = &lines[from.min(at)..at];
+    while above.last().is_some_and(|l| is_chrome(l)) {
+        above = &above[..above.len() - 1];
+    }
+    let mut shown = above.iter().rev().map(|l| l.trim()).filter(|l| !l.is_empty()).peekable();
+    let said = reply.lines().rev().map(|l| l.trim()).filter(|l| !l.is_empty());
+    shown.peek().is_some() && shown.zip(said).all(|(a, b)| a == b)
+}
+
 // Overlay chrome claude paints over the bottom-right of a content row while scrolled up
 // ("Jump to bottom (ctrl-…)") or when a background result lands ("1 new message (ctrl-…)").
 // It overwrites the tail of a real line, so the honest capture is the line truncated at the

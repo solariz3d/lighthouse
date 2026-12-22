@@ -423,6 +423,52 @@ test('L074: no rule outside TRAVELS declares an install mode — a file that nev
   for (const r of SHIPPED().rules) if (r.install) assert.strictEqual(r.class, 'TRAVELS', `${r.glob} declares install on a ${r.class} rule`);
 });
 
+// Every file the app and its tools write in the data folder in ordinary use has a row, so a push does not refuse on one. Each name
+// below was traced to its writer. A message, a mark or a lock that travelled would act a second time on the other machine: all stay.
+const WRITTEN_HERE = [
+  // the hooks' ledgers and their state
+  'ask-ending.jsonl', 'baton_wake.jsonl', 'claim-check.jsonl', 'delete-gate.jsonl', 'graph-write-gate.jsonl', 'leads-lock.jsonl',
+  'live-mirror.jsonl', 'live-mirror/A.json', 'log-trim.jsonl', 'model-switch.jsonl', 'push-gate.jsonl', 'release-chime.json',
+  'release-chime.jsonl', 'reread-guard.jsonl', 'reread-guard/6fe15f0a.json', 'seal-reminder.jsonl', 'send-gate.jsonl',
+  'sessionstart-body.jsonl', 'sessionstart-pinned.jsonl', 'tier-gate.jsonl', 'usage-ledger.jsonl', 'usage-ledger-state/6fe15f0a.txt',
+  'usage-ledger-state/credit-mark.json', 'wake-gate.jsonl', 'blind.lock', 'sealed.json', 'sealed-6fe15f0a.json',
+  'digest_state.json.tmp4242', 'dream-watch.state.json.tmp4242',
+  // the app
+  'close-small.jsonl', 'fanout-collect.jsonl', 'graph-registry.jsonl', 'inbox-token/6fe15f0a.json', 'inbox-token/6fe15f0a.json.4242.tmp',
+  'keep-warm-off.json', 'relaunch.jsonl', 'resonance/atoms_held.jsonl', 'retire/6fe15f0a', 'stick-leave.started.json',
+  'builder-launch.settings.json', 'builder-no-prompt.settings.json', 'builder-floor.settings.json', 'harmonia-launch.settings.json',
+  'librarian-launch.settings.json', 'main-launch.settings.json',
+  // the tools
+  'handoff-check.json', 'heavy-run.hold', 'heavy-run.hold.stale-1-2', 'heavy-run.hold.ignored-1-2', 'heavy-run.lock.stale-1-2',
+  'heavy-run.2.lock.stale-1-2', 'landing-ready.lock', 'librarian_cite.jsonl', 'union.lock', 'union_receipts.jsonl',
+  'resonance/atoms.jsonl.union-2026-09-22T11-00-00-000Z.tmp', 'letters.json.bak-d423-2026-10-20T16-52-15-502Z', 'd423-letters-note.txt',
+];
+
+test('every file the app and its tools write in ordinary use is placed, and none of these travels', () => {
+  const files = {};
+  for (const n of WRITTEN_HERE) files[n] = 'x\n';
+  const r = runJson(fixture(files, SHIPPED())).json;
+  assert.deepStrictEqual(r.unplaced, [], 'a push would refuse on these');
+  assert.strictEqual(r.totals.TRAVELS.files, 0, 'one of these would be carried to the other machine');
+});
+
+test('the ledger every hook names in its own source is placed', () => {
+  const dir = path.join(__dirname, '..', 'hooks'), files = {};
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.js') && !x.endsWith('.test.js'))) {
+    const m = fs.readFileSync(path.join(dir, f), 'utf8').match(/^const LEDGER = '([^']+)'/m);
+    if (m) files[m[1]] = f;
+  }
+  assert.ok(Object.keys(files).length >= 15, 'the scan found the hooks\' ledgers');
+  assert.deepStrictEqual(runJson(fixture(files, SHIPPED())).json.unplaced, []);
+});
+
+test('a file nothing declares is still UNPLACED beside the new rows', () => {
+  const strangers = ['new-gate.jsonl', 'heavy-run.note', 'retire.json', 'resonance/other.jsonl', 'someone-launch.settings.json'];
+  const files = {};
+  for (const n of strangers) files[n] = 'x';
+  assert.deepStrictEqual(runJson(fixture(files, SHIPPED())).json.unplaced.sort(), strangers.sort());
+});
+
 // THE SUMMARY STAYS LAST. This runner exits here, so any test written below this line never runs and never fails —
 // L071's two tests were appended below it first and reported "30 passed" while not having run at all.
 console.log(`\n${pass} passed, ${fail} failed`);

@@ -1,0 +1,37 @@
+NOT-MATCHED	046d8f43d336217dcf973024105934f6958e795b	2026-12-09 23:09:51 -0600	C (D): L319 the intro and the mount, handed back; the header's T-180 track count
+NOT-MATCHED	05efc5b864b737da43aba5bb635dd7746e25445c	2026-12-22 15:13:50 -0600	D762: packets and graph for the clear-out, the janitor fix and the bench system
+same-change-pushed	0f9cacb690564d1a0392f69033c312cfb0c5e982	2026-12-03 21:49:56 -0600	pane B: D693 stop note at the end of the air-run hand-back
+NOT-MATCHED	13d47cf4dee8fa36759f5dfab6a9217fc82a94c4	2026-12-07 01:02:13 -0600	pane P (D): D705 lighthouse main pushed for L, with the handoff readable at origin/main
+same-change-pushed	1a7907693403ccdb9ddf62e57c2b3c9e8b6fb7d6	2026-12-14 10:04:06 -0600	L369 on D: L368's landing has one red that is not red at base; not merged
+same-change-pushed	22747dd400e200eaa45c9154441d9076074e48f2	2026-12-03 12:21:49 -0600	pane P (D): D692 Part 4, his jump on TH read the same way as L-S4's
+same-change-pushed	25360b4fa8d53b1ae1ef96bdc178ee1ab97f79f8	2026-12-07 11:57:27 -0600	C (D): D706 steerport: his steering controller spec'd from its file, and a port plan to the AI car's scripted 
+NOT-MATCHED	2e6d2a3fffaac3c44c1db99fbad6b51d311a7c69	2026-12-22 15:10:07 -0600	D761 landed and checked: close its row
+same-change-pushed	3238f596e4e42b8add9139e303db3a1d41c19759	2026-12-02 10:19:04 -0600	P (D): D687 Part 1 hand-back amended: O's stroke maps need a multi-line layout first
+NOT-MATCHED	398ff1e36333a0ea86f7ba1918ffedea3660fd61	2026-12-06 10:05:25 -0600	D698 piece 1: the full Rust set at eb0245c34 on D, 1458 passed, the one red the known intake row
+same-change-pushed	3a545d3af2fa505956d5e304c7195b0d64242ad9	2026-12-03 17:24:52 -0600	D693 air control: steer is the AI's unused roll input; the wheel gyro rolls it
+same-change-pushed	412020eed9593ec210c9daaed8ee5f634b6d1f45	2026-12-07 19:40:40 -0600	D706 C: why car21's full-gas slides shed speed, and the one change for car21b with its measurement against lap
+same-change-pushed	41bb9f94dfab321a8b21a0ff9ad392ffe5839c12	2026-12-03 15:39:15 -0600	handback: D693 P2 (L-S4 pit line) and P5 (carout-flick) (pane B)
+NOT-MATCHED	420e8304967a048b78f617a172bb425fbad9e1f1	2026-12-22 15:12:16 -0600	D762 opened: the clear-out, the janitor fix and the bench system
+EMPTY	46222b5c8806a068ded785bf956416634ac23a93	2026-12-22 15:29:32 -0600	d762 control
+same-change-pushed	497b92454af39ddef0cce18d87ecb146c52f62dc	2026-12-06 18:06:27 -0600	pane C (D): D701 read of B §4.4: the launch gas is not smoothed; the engine takes p201's flips
+same-change-pushed	4f1ebd3caef953a042a61aa8a780dce27ddb0089	2026-12-03 21:55:26 -0600	pane B: D693 driver/ pushed to the private repo, recorded in the air-run hand-back
+NOT-MATCHED	5189c6b9e2781119e51b43efacbf3c73b8c61410	2026-12-22 15:14:30 -0600	D762: P asks holdOf before deleting; the benches build on scratch.js
+same-change-pushed	56b4e3a65c094a19de41f38eb7d1e7a03589280d	2026-12-13 00:33:23 -0600	L361 trains 18-24: landed on builder main 61a4687bc, one install on D read back
+same-change-pushed	6ac682f63254b3f085fd4456f18ef7c19aefe614	2026-12-06 09:50:48 -0600	C (D): D698 piece 2, the one non-author read of b-l307-native c36c38295: nothing blocking
+same-change-pushed	6fb8c82476fb0059cf9808cfc39a07a25234b444	2026-12-13 20:28:58 -0600	L363 live landing hand-back: the installer's scratch.js fix merged at 52606d4a6
+same-change-pushed	71736ad01f79c2eb49d9ab682ece98a57a04deba	2026-12-12 18:53:09 -0600	L361 depth: pane C hand-back (the wake, 35 m/s, the moving floor, no horizon)
+NOT-MATCHED	7b325b5d324c8df605291a65d59746fd2b61be05	2026-12-09 23:10:01 -0600	C (D): L319 the intro and the mount, handed back; the header's T-180 track count
+same-change-pushed	839f250548d3fb7224444ad0ad92882603434cc2	2026-12-03 13:58:04 -0600	handback: D693 P4 cycle 2, the settings snapshot and the pit-lane gate (pane E)
+NOT-MATCHED	85e7870e0428f1cfd09565c65aa95622b8ab5bf3	2026-12-22 15:14:01 -0600	Chair carry: D761 filed, D762 running
+same-change-pushed	8dac149e2223931e2b3fe8b1c7217eef8b048348	2026-12-02 10:18:24 -0600	P (D): D687 Part 1, the Light drawing smooth at 200, 600 and 2400 px
+same-change-pushed	8eb3714c5074ab4238b386710b5db38330572b2c	2026-12-03 13:26:56 -0600	D693 P5 hand-back: the flight model's force law holds held-out, its pitch law does not identify
+NOT-MATCHED	95ca0308220c82d64c9f2e43251f285584476222	2026-12-03 12:37:12 -0600	pane P (D): D692 Part 4b §6, the kick detection as one script
+same-change-pushed	95d45339b90f38e1581abbdd08873d2f6f8740e4	2026-12-14 11:07:27 -0600	L370 piece 5: premise_disputed, hand-back and map line (pane C)
+NOT-MATCHED	a4b34c6071802dd5ca4e5b84e0905a46cfab1af0	2026-12-22 15:14:14 -0600	D762: the landing packet; the janitor's plan is checked on the real disk before it goes on main
+NOT-MATCHED	a63f26b71bcc80109117f012486e28a4c4c281cb	2026-12-03 16:17:50 -0600	handback: D693 the abort on contact with his car (red on the control record, green after)
+same-change-pushed	b3bd91fc23c225bae43f54b4cad110598efabded	2026-12-14 10:04:09 -0600	L369 on D: L368's landing has one red that is not red at base; not merged
+NOT-MATCHED	d6eb9c6e393fbddf292b8c2121b52cb64c623df7	2026-12-12 18:53:00 -0600	L361 depth: pane C hand-back (the wake, 35 m/s, the moving floor, no horizon)
+same-change-pushed	e40d17349c6757eb2f941cb4040f78cd2b6611b6	2026-12-13 01:26:34 -0600	pane C (D): L361 billow hand-back and map line
+same-change-pushed	ef727d7681046f4a7fd8b13c95451bd9661673d1	2026-12-14 10:04:24 -0600	L369 hand-back: E's base table is in and agrees with the compare
+same-change-pushed	f7d19e1201645083db21a5bd5fb2288c47a47c5f	2026-12-02 13:42:06 -0600	P (D690 R5): learned drivers for the T-180: later, not now
+same-change-pushed	fe1db1c1723f75f7340df2b73faedc92fc7884be	2026-12-12 15:06:17 -0600	handback (C): L361 pulse per machine, install.ps1 on branch c-l361-pulse

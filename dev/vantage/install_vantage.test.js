@@ -53,9 +53,9 @@ t('the shim stamps a heartbeat BEFORE launching', () => {
   assert.ok(launchIdx < runIdx, 'the heartbeat must precede the launch, or it proves nothing');
 });
 
-t('the shim is written WITHOUT a BOM and contains no non-ASCII', () => {
-  // Opposite rule from the .ps1: wscript treats a BOM as stray characters and refuses the file.
-  assert.ok(/UTF8Encoding\]::new\(\$false\)/.test(SRC), 'shim must be written BOM-less');
+t('the shim is written as UTF-16 and its own words are ASCII', () => {
+  // Not UTF-8: wscript reads that as ANSI and refuses its mark. UTF-16 with its mark it reads, whatever the paths in it hold.
+  assert.ok(/WriteAllText\(\$vbs, \$vbsBody, \[System\.Text\.Encoding\]::Unicode\)/.test(SRC), 'shim must be written as UTF-16');
   const body = SRC.split('$vbsBody = @"')[1].split('"@')[0];
   const nonAscii = [...body].filter((c) => c.charCodeAt(0) > 126);
   assert.strictEqual(nonAscii.length, 0,

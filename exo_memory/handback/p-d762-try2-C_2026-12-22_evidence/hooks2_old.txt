@@ -1,0 +1,19 @@
+REACHED or FAILED (staged,branch)  pre-commit, working no
+   git variables the hook had: GIT_DIR,GIT_INDEX_FILE
+   exit 0 | unbroken: green, 1 passed, 0 failed, 0.1 s / caught      one   (1 red) / 1 faults: 1 caught, 0 survived, 0 caught by another test, 0 did not run / results: C:\consonance-scratch\c-d762-try-ev\w-h2old\c0\s\benches\break-code\T\out\2026-12-22T22-11-48-414Z
+REACHED or FAILED (staged,branch)  pre-commit, working yes
+   git variables the hook had: GIT_DIR,GIT_INDEX_FILE
+   exit 0 | unbroken: green, 1 passed, 0 failed, 0.1 s / caught      one   (1 red) / 1 faults: 1 caught, 0 survived, 0 caught by another test, 0 did not run / results: C:\consonance-scratch\c-d762-try-ev\w-h2old\c1\s\benches\break-code\T\out\2026-12-22T22-11-49-512Z
+REACHED or FAILED (branch)  pre-commit, working yes
+   git variables the hook had: GIT_DIR,GIT_INDEX_FILE
+   exit 0 | unbroken: green, 1 passed, 0 failed, 0.1 s / caught      one   (1 red) / 1 faults: 1 caught, 0 survived, 0 caught by another test, 0 did not run / results: C:\consonance-scratch\c-d762-try-ev\w-h2old\c2\s\benches\break-code\T\out\2026-12-22T22-11-50-831Z
+REACHED or FAILED (branch)  post-commit, working no
+   git variables the hook had: GIT_DIR,GIT_INDEX_FILE
+   exit 0 | unbroken: green, 1 passed, 0 failed, 0.1 s / caught      one   (1 red) / 1 faults: 1 caught, 0 survived, 0 caught by another test, 0 did not run / results: C:\consonance-scratch\c-d762-try-ev\w-h2old\c3\s\benches\break-code\T\out\2026-12-22T22-11-52-089Z
+REACHED or FAILED (staged,branch)  pre-push, working yes
+   git variables the hook had: GIT_DIR
+   exit 0 | unbroken: green, 1 passed, 0 failed, 0.1 s / caught      one   (1 red) / 1 faults: 1 caught, 0 survived, 0 caught by another test, 0 did not run / results: C:\consonance-scratch\c-d762-try-ev\w-h2old\c4\s\benches\break-code\T\out\2026-12-22T22-11-53-197Z
+REACHED or FAILED (staged,branch)  post-checkout, working no
+   git variables the hook had: GIT_DIR
+   exit 0 | unbroken: green, 1 passed, 0 failed, 0.1 s / caught      one   (1 red) / 1 faults: 1 caught, 0 survived, 0 caught by another test, 0 did not run / results: C:\consonance-scratch\c-d762-try-ev\w-h2old\c5\s\benches\break-code\T\out\2026-12-22T22-11-54-554Z
+6 BAD

@@ -682,9 +682,9 @@ fn the_shipped_room_carries_every_section_of_the_maintained_room() {
 /// WHAT THIS CANNOT SEE: a fresh restatement in words not listed here. It pins the specific
 /// sentences that were on the page, not the idea. A guard on prose is a tripwire, not a proof.
 #[test]
-fn the_retired_diversity_claim_does_not_return_unmarked() {
+fn the_withdrawn_diversity_claim_does_not_return_unmarked() {
     // (claim as it was written, marker that means the line is discussing rather than asserting it)
-    const RETIRED: &[(&str, &[&str])] = &[
+    const WITHDRAWN: &[(&str, &[&str])] = &[
         ("agreement means something because the perspectives are real",
          &["stood here", "was not supported", "used to", "retired", "no longer"]),
         ("Differentiated vantages, not clones",
@@ -702,7 +702,7 @@ fn the_retired_diversity_claim_does_not_return_unmarked() {
         let Ok(text) = fs::read_to_string(path) else { continue };
         for (n, line) in text.lines().enumerate() {
             let lower = line.to_lowercase();
-            for (claim, markers) in RETIRED {
+            for (claim, markers) in WITHDRAWN {
                 if lower.contains(&claim.to_lowercase())
                     && !markers.iter().any(|m| lower.contains(&m.to_lowercase()))
                 {

@@ -1,0 +1,15 @@
+not ok 1 - use with GIT_DIR set leaves the caller's uncommitted work alone, on a first use
+not ok 2 - use with GIT_DIR set leaves the caller's uncommitted work alone, with the station there
+not ok 3 - use with GIT_DIR and GIT_WORK_TREE set leaves the caller's uncommitted work alone, on a first use
+not ok 4 - use with GIT_DIR and GIT_WORK_TREE set leaves the caller's uncommitted work alone, with the station there
+ok 5 - use with GIT_INDEX_FILE set leaves the caller's uncommitted work alone, on a first use
+ok 6 - use with GIT_INDEX_FILE set leaves the caller's uncommitted work alone, with the station there
+not ok 7 - use with git_dir and git_work_tree in small letters set leaves the caller's uncommitted work alone, on a first use
+not ok 8 - use with git_dir and git_work_tree in small letters set leaves the caller's uncommitted work alone, with the station there
+not ok 9 - a commit whose hook runs a bench goes through, on its branch, with what was staged
+not ok 10 - the tests a bench runs do not see git's variables either
+not ok 11 - reset with GIT_DIR set to another project still takes its own checkout off the list, and that project keeps its own
+not ok 12 - a tree folder that is a link to somebody's checkout is refused, and reset takes only the link
+# tests 12
+# pass 2
+# fail 10

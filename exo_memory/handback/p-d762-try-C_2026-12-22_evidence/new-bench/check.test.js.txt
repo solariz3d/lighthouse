@@ -1,0 +1,51 @@
+'use strict';
+// One short example for each variation the card lists, on a tiny real project. bench.js check runs this file.
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const { project } = require('../../lib/fixture.js');
+const P = project();
+const HOOK = `const fs = require('fs'), path = require('path');
+const home = process.env.USERPROFILE;
+if (process.argv[2] === '--replay') {
+  fs.appendFileSync(path.join(home, 'seen.txt'), process.argv[3] + '\\n');
+  let word = 'heard';
+  try { word = fs.readFileSync(JSON.parse(fs.readFileSync(path.join(home, 'conf.json'), 'utf8')).word_file, 'utf8'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  if (process.argv[3] !== 'quiet') console.log(word + ' ' + process.argv[3] + ' ' + (process.env.CONSONANCE_DATA || 'no live data'));
+  process.exit(process.argv[3] === 'bad' ? 3 : 0);
+}
+console.log('prompt was ' + JSON.parse(fs.readFileSync(0, 'utf8')).prompt);
+`;
+const old = P.commit({ 'hook.js': HOOK });
+P.commit({ 'hook.js': "console.log('the new one');\n" });
+const use = (set) => P.run('replay-inputs', { script: 'hook.js', ref: old, ...set });
+const messages = P.file('messages.json', ['two words', 'quiet']);
+
+test('words-as-argument: each message is answered by the old commit, silence is said, and writes stay in the home', async () => {
+  const r = await use({ inputs: messages, before: '--replay', times: '2' });
+  assert.match(r.said, /> two words\n {2}exit 0; \d+, \d+ ms\n {2}\| heard two words no live data/);
+  assert.match(r.said, /> quiet\n {2}exit 0; \d+, \d+ ms\n {2}\| \(nothing\)/);
+  assert.match(r.said, /new files in the home: seen\.txt/);
+  assert.strictEqual(fs.readFileSync(path.join(r.out, 'home', 'seen.txt'), 'utf8'), 'two words\ntwo words\nquiet\nquiet\n');
+  assert.strictEqual(r.exit, 0);
+});
+test('home-with-data: the script finds its settings in a copy of the folder, with the paths filled in', async () => {
+  P.file('my-home/conf.json', { word_file: '{home}/word.txt' }); P.file('my-home/word.txt', 'told');
+  const r = await use({ inputs: messages, before: '--replay', home: path.join(P.base, 'my-home') });
+  assert.match(r.said, /\| told two words/);
+  assert.deepStrictEqual(fs.readdirSync(path.join(P.base, 'my-home')).sort(), ['conf.json', 'word.txt']);
+});
+test('payload-on-stdin: an entry that is not text arrives as JSON on standard input', async () => {
+  const r = await use({ inputs: P.file('payloads.json', [{ prompt: 'hello' }]), way: 'stdin' });
+  assert.match(r.said, /\| prompt was hello/);
+});
+
+test('a script that fails is said, and the bench exits 1', async () => {
+  const r = await use({ inputs: P.file('bad.json', ['bad']), before: '--replay' });
+  assert.match(r.said, /exit 3;/);
+  assert.strictEqual(r.exit, 1);
+});
+test('the project gets no entry in its own .git', () => {
+  assert.strictEqual(P.git('worktree', 'list').split('\n').length, 1);
+});

@@ -97,6 +97,71 @@ where
     })
 }
 
+/// The log the crash rows go to: set once the folders are known, and read by a crashing thread with no lock.
+static CRASH_LOG: std::sync::atomic::AtomicPtr<std::path::PathBuf> = std::sync::atomic::AtomicPtr::new(std::ptr::null_mut());
+
+/// How many crash rows ONE PLACE writes in a run. A caught panic can repeat several times a second, and its first rows say what is
+/// wrong. The count is each place's own, so a repeating one never uses up the row of another crash.
+pub const CRASH_ROWS_A_PLACE: u32 = 20;
+
+/// Which row from `place` this is, counted from 1. No lock: a table of places, each slot claimed once by the hash of its place.
+/// A run that panics in more places than the table holds goes on writing rows uncounted.
+fn nth_crash_at(place: &str) -> u32 {
+    use std::sync::atomic::{AtomicU32, AtomicU64, Ordering::Relaxed};
+    static PLACES: [(AtomicU64, AtomicU32); 64] = [const { (AtomicU64::new(0), AtomicU32::new(0)) }; 64];
+    let hash = place.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x0000_0100_0000_01b3)).max(1);
+    for (slot, count) in &PLACES {
+        let was = slot.compare_exchange(0, hash, Relaxed, Relaxed).unwrap_or_else(|there| there);
+        if was == 0 || was == hash {
+            return count.fetch_add(1, Relaxed) + 1;
+        }
+    }
+    1
+}
+
+/// From here on, a panic on any thread leaves a row in `log`, caught or not. Called again, it changes the log.
+///
+/// The app's stderr goes to no file, so without this a crash leaves nothing.
+pub fn crash_rows_to(log: &std::path::Path) {
+    static ARMED: std::sync::Once = std::sync::Once::new();
+    // The path before this one is never freed: a crashing thread may be reading it. It changes only when the folders do.
+    CRASH_LOG.store(Box::into_raw(Box::new(log.to_path_buf())), std::sync::atomic::Ordering::Release);
+    ARMED.call_once(|| {
+        let before = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            leave_crash_row(info);
+            before(info);
+        }));
+    });
+}
+
+/// One row: the second, the place, the thread and the words. **It takes none of the app's locks**, because the crashing thread may hold
+/// any of them, and it reports no failure of its own: a panic in here ends the process.
+fn leave_crash_row(info: &std::panic::PanicHookInfo<'_>) {
+    use std::io::Write;
+    // SAFETY: null, or a box from `crash_rows_to` that is never freed.
+    let Some(log) = (unsafe { CRASH_LOG.load(std::sync::atomic::Ordering::Acquire).as_ref() }) else { return };
+    let place = info.location().map_or_else(|| "an unknown place".to_string(), |l| l.to_string());
+    let nth = nth_crash_at(&place);
+    if nth > CRASH_ROWS_A_PLACE {
+        return;
+    }
+    let words = info
+        .payload()
+        .downcast_ref::<&str>()
+        .copied()
+        .or_else(|| info.payload().downcast_ref::<String>().map(String::as_str))
+        .unwrap_or("no words");
+    let words: String = words.chars().take(2_000).map(|c| if c.is_control() { ' ' } else { c }).collect();
+    let thread = std::thread::current();
+    let last = if nth == CRASH_ROWS_A_PLACE { " (the last row this place writes in this run)" } else { "" };
+    let row = format!("{} CRASH at {place} on thread {}: {words}{last}\n", now_ms() / 1000, thread.name().unwrap_or("without a name"));
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(log) {
+        let _ = f.write_all(row.as_bytes());
+        let _ = f.sync_all();
+    }
+}
+
 /// Milliseconds since the epoch. Separated so every policy method can be driven deterministically
 /// from a test rather than from the clock.
 pub fn now_ms() -> u64 {
@@ -202,15 +267,19 @@ impl HarvestGuard {
         self.exited = true;
     }
 
+    #[cfg(test)]
     pub fn attempts(&self) -> u64 {
         self.attempts
     }
+    #[cfg(test)]
     pub fn records(&self) -> u64 {
         self.records
     }
+    #[cfg(test)]
     pub fn consecutive_panics(&self) -> u32 {
         self.consecutive_panics
     }
+    #[cfg(test)]
     pub fn last_attempt_ms(&self) -> u64 {
         self.last_attempt_ms
     }

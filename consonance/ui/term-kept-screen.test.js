@@ -74,7 +74,7 @@ const conptyStart = (rows) => '\x1b[?9001h\x1b[?1004h\x1b[?25l\x1b[2J\x1b[m\x1b[
 // A start the pane cannot recognise as a new process: the same clear, without the win32-input-mode bytes in front.
 const bareStart = (rows) => '\x1b[2J\x1b[m\x1b[H' + '\x1b[K\r\n'.repeat(rows - 1) + '\x1b[K\x1b[H';
 const oldSession = Array.from({ length: 24 }, (_, i) => 'earlier line ' + i).join('\r\n') + '\r\nthe last reply: D739 fresh handed on\r\n';
-// retire.rs `fresh_notice`'s shape: a dim line of its own.
+// fresh_start.rs `fresh_notice`'s shape: a dim line of its own.
 const notice = '\r\n\x1b[2m— the app started this seat fresh: it went fresh (hand-off: D739 dispatched). Its whole thread is kept in the attic: C:/attic —\x1b[0m\r\n';
 
 /** The backend's fresh start after a hand-off, in its order, with the new child's first bytes `start`. */

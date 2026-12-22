@@ -21,11 +21,8 @@
 //
 // NOT CAUGHT, and said so: a push run inside a script or a `node -e` string; a `cd` to a variable the command itself sets; a key shape not in KEYS; a key added
 // in a merge commit's own resolution (merges are diffed against their first parent only). Of what a push sends, only its FIRST ref is scanned (`git push
-// origin a b` leaves b unread), and `--all`, `--tags` and `--mirror` scan HEAD alone. A push is not seen when it is glued to a bracket (`(git push)`,
-// `$(git push)`), handed to another shell (`bash -c "git push"`), run through a path to git, or after a program other than timeout, env and nohup.
-// A KNOWN MISREAD: a redirection, a lone `&` or a `#` comment written where the remote goes is taken for the remote. `git push 2>&1 | tail` is read as a
-// push to a remote named `2>&1`; no remote-tracking ref matches it, so the WHOLE history is scanned and a clean push can be refused for an old commit or
-// for the scan's time limit. Name the remote: `git push origin 2>&1 | tail`.
+// origin a b` leaves b unread), and `--all`, `--tags` and `--mirror` scan HEAD alone. A push is not seen when it is handed to another shell (`bash -c "git push"`), run through
+// a path to git, or after a program other than timeout, env and nohup. A key inside a compressed file (a zip, a .png) is not text, and is not found.
 'use strict';
 
 if (process.env.CONSONANCE_DREAM) process.exit(0);   // THE DREAM GATE (dream-gate.test.js): the gap-dream gets no hooks
@@ -125,24 +122,26 @@ function splitOutsideQuotes(text) {
   out.push(cur);
   return out;
 }
-/** The command's segments in order, each with the directory it runs in: a `cd` / `pushd` / `Set-Location` / `sl` / `chdir` moves the ones after it. */
+/** Where these words move the directory (`cd` / `pushd` / `Set-Location` / `sl` / `chdir`), or null when they are no such command. */
+function movedTo(w, dir) {
+  if (!['cd', 'pushd', 'set-location', 'sl', 'chdir'].includes((w[0] || '').toLowerCase())) return null;
+  let arg = null;
+  for (let i = 1; i < w.length; i++) { if (/^-(?:path|literalpath|lp)$/i.test(w[i])) { arg = w[i + 1]; break; } if (!w[i].startsWith('-')) { arg = w[i]; break; } }
+  return arg === null ? os.homedir() : arg !== '-' ? path.resolve(dir, toPath(arg)) : dir;
+}
+/** The command's segments in order, each with the directory it runs in: a `cd` moves the ones after it. */
 function segments(command, cwd) {
   const out = []; let dir = path.resolve(cwd || process.cwd());
   for (const seg of splitOutsideQuotes(stripHeredocs(command))) {
     const w = words(seg.trim()); if (!w.length) continue;
-    const lead = w[0].toLowerCase();
-    if (['cd', 'pushd', 'set-location', 'sl', 'chdir'].includes(lead)) {
-      let arg = null;
-      for (let i = 1; i < w.length; i++) { if (/^-(?:path|literalpath|lp)$/i.test(w[i])) { arg = w[i + 1]; break; } if (!w[i].startsWith('-')) { arg = w[i]; break; } }
-      if (arg === null) dir = os.homedir(); else if (arg !== '-') dir = path.resolve(dir, toPath(arg));
-      continue;
-    }
+    const to = movedTo(w, dir); if (to !== null) { dir = to; continue; }
     out.push({ words: w, dir });
   }
   return out;
 }
 
 const TWO_WORD = /^--(?:git-dir|work-tree|namespace|super-prefix|config-env|attr-source)$/;   // options of git itself whose value is the next word
+const REDIRECTION = /^(?:\d*|[*&])(?:>>|>\||>|<)(&?.*)$/;                                      // 2>&1, >log, < file: what stands after the arrow, or ''
 const ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/;                                              // NAME=value before a command
 /**
  * Where the command starts in a segment's words: past what can stand before a command and still run it. Before this the command word had to be the
@@ -164,10 +163,75 @@ function commandStart(w) {
     return i;
   }
 }
-/** The `git push` segments: [{ dir (the repo it runs in), remote (null: the default), src (null: HEAD) }]. */
+/**
+ * The pushes of a command that has brackets, each command inside them read on its own: `( )` and `$( )` are a subshell (a `cd` in one ends with it),
+ * `{ }` is a block (a `cd` in one stays), a pair of backticks is a command when its text holds a push. Inside "..." only `$( )` and backticks run;
+ * inside '...' nothing does. A function's body runs when it is called, not here. { pushes, clean, brackets }: `clean` is false when a bracket or a quote
+ * was left open or a `)` closed nothing, so the caller does not rest on this reading alone.
+ */
+function bracketPushes(text, cwd) {
+  const pushes = []; let clean = true, brackets = 0;
+  // one frame per open bracket or quote: `end` closes it, `at.dir` is where its commands run, `body` marks a function's body
+  const stack = [{ end: null, at: { dir: path.resolve(cwd || process.cwd()) }, cur: '', body: false }];
+  const top = () => stack[stack.length - 1];
+  const finish = (fr) => {
+    const w = words(fr.cur.trim()); fr.cur = ''; if (!w.length || fr.body) return;
+    const to = movedTo(w, fr.at.dir); if (to !== null) { fr.at.dir = to; return; }
+    pushes.push(...pushesOf([{ words: w, dir: fr.at.dir }]));
+  };
+  const open = (end, at, body) => { brackets++; stack.push({ end, at, cur: '', body }); };
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], fr = top(), inQuote = fr.end === '"';
+    if ((c === '\\' || c === '`') && i + 1 < text.length) {
+      const close = c === '`' ? text.indexOf('`', i + 1) : -1;
+      const inner = close > 0 ? bracketPushes(text.slice(i + 1, close), fr.at.dir) : null;
+      if (inner && inner.pushes.length) { brackets++; if (!fr.body) pushes.push(...inner.pushes); fr.cur += '\u0001'; i = close; continue; }
+      if (inQuote || /["'\\(){}]/.test(text[i + 1])) { fr.cur += c + text[++i]; continue; }
+      fr.cur += c; continue;
+    }
+    if (inQuote && c === '"') { stack.pop(); top().cur += fr.cur + '"'; continue; }
+    if (c === '$' && text[i + 1] === '(') { open(')', { ...fr.at }, fr.body); i++; continue; }
+    if (inQuote) { fr.cur += c; continue; }
+    if (c === '"') { stack.push({ end: '"', at: fr.at, cur: '"', body: fr.body }); continue; }
+    if (c === "'") { const e = text.indexOf("'", i + 1); if (e < 0) { clean = false; fr.cur += c; continue; } fr.cur += text.slice(i, e + 1); i = e; continue; }
+    const fresh = !fr.cur || /[\s\u0001\u0002]$/.test(fr.cur);   // a new word begins here
+    if (c === '#' && fresh) { const e = text.indexOf('\n', i); if (e < 0) break; i = e - 1; continue; }
+    if (c === '$' && text[i + 1] === '{') { const e = text.indexOf('}', i); if (e > 0) { fr.cur += text.slice(i, e + 1); i = e; continue; } }
+    if (c === '(') { open(')', { ...fr.at }, fr.body); continue; }
+    if (c === '{' && (fresh || /[&=@]$/.test(fr.cur)) && !(/@$/.test(fr.cur) && !/(?:^|[\s=])@$/.test(fr.cur))) {
+      const body = fr.body || /^\s*(?:function\s+[\w:-]+\s*[\u0001\u0002]?|[\w:-]+\s*\u0002)\s*$/i.test(fr.cur);
+      finish(fr); open('}', fr.at, body); continue;
+    }
+    if (c === ')' || (c === '}' && fr.end === '}')) {
+      if (fr.end !== c) { clean = false; finish(fr); continue; }
+      const empty = !fr.cur.trim() && text[i - 1] === '('; finish(fr); stack.pop();
+      if (c === ')') top().cur += empty ? '\u0002' : '\u0001';   // what the bracket gives back stands where it stood; \u0002 is `()`, a definition's
+      continue;
+    }
+    const sep = /^(?:&&|\|\||[;|\n])/.exec(text.slice(i, i + 2));
+    if (sep) { finish(fr); i += sep[0].length - 1; continue; }
+    fr.cur += c;
+  }
+  if (stack.length > 1) clean = false;
+  while (stack.length) finish(stack.pop());
+  return { pushes, clean, brackets };
+}
+/**
+ * The `git push` commands: [{ dir (the repo it runs in), remote (null: the default), src (null: HEAD) }]. A command with no bracket is read by its
+ * segments alone. With brackets the bracket reading stands when it closed cleanly and lost no push; otherwise both readings count, so a misread bracket
+ * can only make the gate see more pushes, never fewer.
+ */
 function pushTargets(command, cwd) {
+  const plain = pushesOf(segments(command, cwd)), b = bracketPushes(stripHeredocs(command), cwd);
+  if (b.clean && !b.brackets) return plain;
+  if (b.clean && b.pushes.length >= plain.length) return b.pushes;
+  const key = (t) => [t.dir, t.remote, t.src].join('\n'), seen = new Set(plain.map(key));
+  return [...plain, ...b.pushes.filter((t) => !seen.has(key(t)))];
+}
+/** The pushes among segments (words and the directory they run in). */
+function pushesOf(segs) {
   const out = [];
-  for (const s of segments(command, cwd)) {
+  for (const s of segs) {
     const w = s.words, start = commandStart(w); let i = start;
     const wrapped = !w.slice(0, start).every((x) => ASSIGNMENT.test(x));   // found past a keyword, a bracket or a runner: a push that was not seen before
     if (!/^git(?:\.exe)?$/i.test(w[i] || '')) continue;
@@ -175,28 +239,35 @@ function pushTargets(command, cwd) {
     while (i < w.length && w[i].startsWith('-')) { if (w[i] === '-C' && w[i + 1]) { dir = path.resolve(dir, toPath(w[i + 1])); i += 2; } else if ((w[i] === '-c' || TWO_WORD.test(w[i])) && w[i + 1]) i += 2; else i++; }
     if (w[i] !== 'push') continue;
     const rest = [];
-    for (let k = i + 1; k < w.length; k++) { if (/^(?:-o|--push-option|--repo|--receive-pack|--exec)$/.test(w[k])) { k++; continue; } if (!w[k].startsWith('-') && !(wrapped && /^[)}]+$/.test(w[k]))) rest.push(w[k]); }   // the bracket that closes a block around the push is no remote
+    for (let k = i + 1; k < w.length; k++) {
+      if (!rest.length && /^(?:&$|#)/.test(w[k])) break;   // the push ends here: what follows runs beside it, or is a comment
+      const into = REDIRECTION.exec(w[k]); if (into) { if (!into[1] || into[1] === '&') k++; continue; }   // no remote and no ref; a file named in the next word goes with it
+      if (/^(?:-o|--push-option|--repo|--receive-pack|--exec)$/.test(w[k])) { k++; continue; }
+      if (!w[k].startsWith('-') && !(wrapped && /^[)}]+$/.test(w[k]))) rest.push(w[k]);   // the bracket that closes a block around the push is no remote
+    }
     const src = rest[1] ? (rest[1].replace(/^\+/, '').split(':')[0] || null) : null;   // `:dst` deletes a remote ref: nothing of ours is sent
     out.push({ dir, remote: rest[0] || null, src, deleting: !!(rest[1] && /^\+?:/.test(rest[1])) });
   }
   return out;
 }
-const git = (dir, args) => { const r = spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8', timeout: 6000, windowsHide: true, maxBuffer: 256 * 1024 * 1024 }); return r.status === 0 ? r.stdout : null; };
+const git = (dir, args, encoding = 'utf8', maxBuffer = 256 * 1024 * 1024) => { const r = spawnSync('git', ['-C', dir, ...args], { encoding, timeout: 6000, windowsHide: true, maxBuffer }); return r.status === 0 ? r.stdout : null; };
 /** The remote a push goes to: the one written, else the upstream's, else origin (git's own default). */
 function remoteOf(dir, written) {
   if (written) return written;
   const up = (git(dir, ['rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{upstream}']) || '').trim();
   return up.includes('/') ? up.split('/')[0] : 'origin';
 }
-/** The added lines of every commit the remote does not have that match a key shape: [{ file, line, commit, kind }]. Never the text. */
+/** The added lines of every commit the remote does not have that match a key shape: [{ file, line, commit, kind }]. Never the text. `log` holds one
+ *  character per byte (latin1). A line is read as it stands and, when it holds zero bytes, without them: that is how a UTF-16 file spells its text. */
 function findKeys(log) {
-  const hits = []; let commit = null, file = null, line = 0;
+  const hits = []; let commit = null, file = null, line = 0, left = 0;   // `left`: added lines still to come in this hunk, so "+++ x" there is a line
+  const keyIn = (t) => KEYS.find((x) => x.re.test(t)) || (t.includes('\u0000') ? KEYS.find((x) => x.re.test(t.replace(/\u0000/g, ''))) : undefined);
   for (const raw of String(log || '').split('\n')) {
     const l = raw.replace(/\r$/, '');
+    if (left > 0 && l.startsWith('+')) { left--; const k = file && keyIn(l.slice(1)); if (k) hits.push({ file, line, commit, kind: k.kind }); line++; continue; }
     if (l.startsWith('\u0000')) { commit = l.slice(1).trim(); file = null; continue; }
-    if (l.startsWith('+++ ')) { file = l === '+++ /dev/null' ? null : l.replace(/^\+\+\+ (?:b\/)?/, ''); continue; }
-    const h = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(l); if (h) { line = Number(h[1]); continue; }
-    if (l.startsWith('+') && file) { const k = KEYS.find((x) => x.re.test(l.slice(1))); if (k) hits.push({ file, line, commit, kind: k.kind }); line++; continue; }
+    if (l.startsWith('+++ ')) { file = l === '+++ /dev/null' ? null : Buffer.from(l.replace(/^\+\+\+ (?:b\/)?/, '').replace(/\t$/, ''), 'latin1').toString('utf8'); continue; }
+    const h = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/.exec(l); if (h) { line = Number(h[1]); left = h[2] === undefined ? 1 : Number(h[2]); continue; }
     if (l.startsWith(' ')) line++;
   }
   return hits;
@@ -221,6 +292,9 @@ function largeFiles(dir, src, notArgs) {
   return out;
 }
 
+// Every file is read as text (--text), whatever git takes it for, and never through a converter. One character per byte: 160 MB of pictures took 1.2 s
+// this way and 3.4 s as UTF-8 (D, 2026-12-22), under a watchdog of 8 s. What does not fit in LOG_MAX cannot be scanned, and is refused like any other error.
+const LOG_MAX = 480 * 1024 * 1024;
 function decide(command, cwd) {
   const targets = pushTargets(command, cwd);
   if (!targets.length) return { decision: 'not-a-push' };
@@ -229,8 +303,8 @@ function decide(command, cwd) {
     if (t.deleting) continue;
     if (git(t.dir, ['rev-parse', '--git-dir']) === null) return { decision: 'allow-error', error: 'not a git repo', dir: t.dir };
     const remote = remoteOf(t.dir, t.remote), src = t.src && git(t.dir, ['rev-parse', '-q', '--verify', `${t.src}^{commit}`]) !== null ? t.src : 'HEAD';
-    const log = git(t.dir, ['log', '-p', '--no-color', '--no-ext-diff', '-U0', '--diff-merges=first-parent', '--format=%x00%h', src, '--not', `--remotes=${remote}`]);
-    if (log === null) return { decision: 'allow-error', error: 'git log failed', dir: t.dir };
+    const log = git(t.dir, ['log', '-p', '--text', '--no-textconv', '--no-color', '--no-ext-diff', '-U0', '--diff-merges=first-parent', '--format=%x00%h', src, '--not', `--remotes=${remote}`], 'latin1', LOG_MAX);
+    if (log === null) return { decision: 'allow-error', error: `git log failed, took over 6 s, or gave more than ${LOG_MAX / 1048576} MB to read; push fewer commits at a time if it is the size`, dir: t.dir };
     const big = largeFiles(t.dir, src, [`--remotes=${remote}`]);
     if (big === null) return { decision: 'allow-error', error: 'git rev-list failed', dir: t.dir };
     scanned.push({ dir: t.dir, remote, src });
@@ -277,4 +351,4 @@ function main() {
 // A throw anywhere: a push is refused (fails CLOSED, D677); anything else passes, since there is nothing to gate.
 if (require.main === module) { try { main(); } catch (e) { if (pushSeen) emitDeny(errorReasonOf('the gate itself failed: ' + String(e && e.message || e).slice(0, 120))); else process.exit(0); } }
 
-module.exports = { KEYS, LEDGER, MAX_FILE_BYTES, pushTargets, commandStart, segments, splitOutsideQuotes, stripHeredocs, words, remoteOf, findKeys, largeFiles, decide, reasonOf, largeReasonOf, nativePath, cygpathCandidates, expandEnv };
+module.exports = { KEYS, LEDGER, MAX_FILE_BYTES, pushTargets, bracketPushes, commandStart, segments, splitOutsideQuotes, stripHeredocs, words, remoteOf, findKeys, largeFiles, decide, reasonOf, largeReasonOf, nativePath, cygpathCandidates, expandEnv };

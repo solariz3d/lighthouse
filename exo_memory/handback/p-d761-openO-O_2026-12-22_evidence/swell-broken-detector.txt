@@ -1,0 +1,11 @@
+not ok 1 - the Bernstein's real crescendo is not indicted
+not ok 2 - no full-window report in any fixture is indicted
+not ok 5 - the truncated clause is load-bearing — without it a threshold-marginal swell is indicted
+not ok 8 - the family is not confined to track starts — the grand pause produces one too
+not ok 9 - exactly two reports across every levelled fixture are head-carried
+not ok 11 - every reconstructed window opens on the head level the binary printed
+not ok 15 - this file's refit agrees with the detector's own, at the detector's trim
+# tests 27
+# pass 20
+# fail 7
+# skipped 0

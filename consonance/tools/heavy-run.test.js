@@ -952,8 +952,8 @@ test('REAL (this machine): the OS topology tiles the machine: every core has a m
   assert.strictEqual(all, (1n << BigInt(os.cpus().length)) - 1n);
   assert.ok(cores.every((c) => bits(c).length === bits(cores[0]).length), 'every core has the same thread count here');
 });
-test('REAL (this machine): hold() with CONSONANCE_HEAVY_CPUS=4 pins the holder and a child to FOUR DIFFERENT CORES (spread), and shape lowest to the lowest four CPUs', { skip: !WIN && 'affinity is the Windows one', timeout: 120000 }, () => {
-  const cores = H.coreMasks(); if (!cores || cores.length < 5) return;
+test('REAL (this machine): hold() with CONSONANCE_HEAVY_CPUS=4 pins the holder and a child to FOUR DIFFERENT CORES (spread), and shape lowest to the lowest four CPUs', { skip: !WIN && 'affinity is the Windows one', timeout: 120000 }, (t) => {
+  const cores = H.coreMasks(); if (!cores || cores.length < 5) return t.skip(`${cores ? cores.length : 'no'} core(s) read; four different ones of at least five are needed`);
   const top = `const H=require(${JSON.stringify(HELPER)});H.hold({cmd:'spread-proof'});` +
     `const q=(pid)=>require('child_process').execFileSync('powershell',['-NoProfile','-Command','(Get-Process -Id '+pid+').ProcessorAffinity.ToInt64()'],{encoding:'utf8'}).trim();` +
     `console.log('holder='+q(process.pid));` +

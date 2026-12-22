@@ -1,0 +1,9 @@
+A fixA | first edit = call 66 at 4.8 min | tools running 0.8 min, model 4.0 min | Bash {"command":"cd /c/consonance-scratch/a-d761-fix && node /c/consonance-scratch/a-d761-fix-work/step1_tests.cjs consonance/src-tauri/src && gi
+   read packet and reports: 7 calls, 34 s; read source: 53 calls, 9 s; check machine: 1 calls, 20 s; make worktree: 1 calls, 14 s; write a probe script: 3 calls, 0 s
+   whole job: 105 calls, 53 min, 8 calls writing a throwaway script; cargo runs 2
+C fixC | first edit = call 34 at 2.7 min | tools running 0.7 min, model 2.0 min | Bash {"command":"cd C:/consonance-scratch/c-d761-fix; git show 6e39988c0 -- consonance/src-tauri/src/base.rs | git apply && git status --short; c
+   read packet and reports: 5 calls, 54 s; make worktree: 1 calls, 28 s; read source: 24 calls, 19 s; write a probe script: 3 calls, 7 s
+   whole job: 87 calls, 57 min, 17 calls writing a throwaway script; cargo runs 3
+E fixE | first edit = call 45 at 3.5 min | tools running 0.6 min, model 2.8 min | Bash {"command":"mkdir -p /c/consonance-scratch/e-d761-fix-work && cat > /c/consonance-scratch/e-d761-fix-work/red.py <<'EOF'\nimport io\nR='C:/c
+   read packet and reports: 8 calls, 29 s; make worktree: 1 calls, 28 s; read source: 34 calls, 7 s; start a build: 1 calls, 0 s
+   whole job: 71 calls, 45 min, 7 calls writing a throwaway script; cargo runs 3

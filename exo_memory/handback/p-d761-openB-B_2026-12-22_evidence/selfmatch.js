@@ -1,0 +1,4 @@
+// p1#64: does each wiring needle occur in the app's CODE (tests cut off), and in the test text that looks for it? usage: node selfmatch.js <src dir>
+const fs=require('fs'),p=require('path'),d=process.argv[2];const cut='// ---- tests: everything below this line is the tests of this file\'s code.';
+const N=['let (render, on_board) = await_receipt(&app.state::<Board>().0, &cap, before, since, &tid,','mcp::ChairCmd::SendToPane { pane, path, change, reply } => {','mcp::ChairCmd::PaneCallChair { from, text, reply } => {'];
+for(const n of N){const at={code:[],tests:[]};for(const f of ['delivery.rs','main.rs']){const t=fs.readFileSync(p.join(d,f),'utf8').replace(/\r\n/g,'\n');const c=f==='main.rs'?t.length:t.indexOf('\n'+cut);let i=-1;while((i=t.indexOf(n,i+1))>=0)(i<c?at.code:at.tests).push(f+':'+t.slice(0,i).split('\n').length);}console.log(n.slice(0,46),JSON.stringify(at));}

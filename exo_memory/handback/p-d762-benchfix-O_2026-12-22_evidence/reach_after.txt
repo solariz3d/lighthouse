@@ -1,0 +1,18 @@
+untouched  control: use, then reset, caller has uncommitted work
+   bench: exit 0 | green       main~1   1 passed, 0 failed, 0.1 s / green       main   1 passed, 0 failed, 0.1 s / the same 1 results in every version that ran || exit 0 | cleared C:\consonance-scratch\o-d762-benchfix-ev\reach-work\s0\benches\compare-versions\T
+untouched  GIT_DIR set to the same repository
+   bench: exit 0 | green       main~1   1 passed, 0 failed, 0.1 s / green       main   1 passed, 0 failed, 0.1 s / the same 1 results in every version that ran
+untouched  GIT_DIR + GIT_WORK_TREE set, first use
+   bench: exit 0 | green       main~1   1 passed, 0 failed, 0.1 s / results: C:\consonance-scratch\o-d762-benchfix-ev\reach-work\s2\benches\compare-versions\T\out\2026-12-22T22-06-58-942Z
+untouched  GIT_DIR + GIT_WORK_TREE set, station already there
+   bench: exit 0 | green       main~1   1 passed, 0 failed, 0.1 s / results: C:\consonance-scratch\o-d762-benchfix-ev\reach-work\s3\benches\compare-versions\T\out\2026-12-22T22-07-00-147Z
+untouched  GIT_INDEX_FILE set
+   bench: exit 0 | green       main~1   1 passed, 0 failed, 0.1 s / results: C:\consonance-scratch\o-d762-benchfix-ev\reach-work\s4\benches\compare-versions\T\out\2026-12-22T22-07-01-287Z
+untouched  tree folder is a link to a clean checkout: use
+   bench: exit 2 | refused: C:\consonance-scratch\o-d762-benchfix-ev\reach-work\s5\benches\compare-versions\T\tree-8834bd is a link, so the bench will not work in it. Take it away: bench.js reset, with this bench's name
+untouched  tree folder is a link to a checkout: reset
+   bench: exit 0 | cleared C:\consonance-scratch\o-d762-benchfix-ev\reach-work\s5\benches\compare-versions\T
+a real pre-commit hook in a worktree (branch mine, one new file staged)
+   commit exit 0: [mine f57955b] three /  1 file changed, 1 insertion(+) /  create mode 100644 c.txt / green       main~1   1 passed, 0 failed, 0.1 s / results: C:\consonance-scratch\o-d762-benchfix-ev\reach-work\s6\benches\compare-versions\T\out\2026-12-22T22-07-03-496Z
+   worktree after {"branch":"mine","head":"f57955b","status":"","a":"module.exports = 1;"}
+   branch mine: three < two < one

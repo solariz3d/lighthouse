@@ -1,0 +1,41 @@
+unbroken: green, 15 passed, 0 failed, 9.2 s
+caught      T1 a failed build is a red   (1 red)
+caught      T2 a filter that matches nothing is green   (1 red)
+caught      T3 a file outside the project is reached   (1 red)
+caught      T4 the real home is used   (1 red)
+SURVIVED    T5 NODE_TEST_CONTEXT is passed on
+caught      K1 a fault is not taken out   (3 red)
+caught      K2 red on unbroken code is ignored   (1 red)
+caught      K3 a misfit row is skipped in silence   (2 red)
+caught      K4 the wrong test counts   (1 red)
+9 faults: 8 caught, 1 survived, 0 caught by another test, 0 did not run
+results: C:\consonance-scratch\o-d762-bench-ev\own\a
+unbroken: green, 11 passed, 0 failed, 8.5 s
+caught      T6 extra files stay between versions   (4 red)
+caught      T7 changed files stay after a run   (7 red)
+caught      V1 did-not-run is as good as red   (1 red)
+SURVIVED    V2 a mistyped version is found late
+4 faults: 3 caught, 1 survived, 0 caught by another test, 0 did not run
+results: C:\consonance-scratch\o-d762-bench-ev\own\b
+unbroken: green, 38 passed, 0 failed, 1.3 s
+SURVIVED    B1 reset leaves the links in place
+caught      B2 reset ignores holds   (1 red)
+caught      B3 reset clears a station in use   (1 red)
+caught      B4 a link as the station is accepted   (1 red)
+caught      B5 a busy station is taken   (1 red)
+caught      B6 a stopped run is taken for clean   (1 red)
+caught      B7 the script is not asked what is left   (1 red)
+caught      B8 twins are not shown   (1 red)
+caught      B9 a skipped example counts   (1 red)
+caught      B10 unknown settings pass   (1 red)
+caught      B11 one variation is enough   (1 red)
+caught      B12 reset prunes nothing   (1 red)
+caught      B13 never-used benches are not idle   (1 red)
+13 faults: 12 caught, 1 survived, 0 caught by another test, 0 did not run
+results: C:\consonance-scratch\o-d762-bench-ev\own\c
+unbroken: green, 16 passed, 0 failed, 9.4 s
+unbroken: green, 11 passed, 0 failed, 8.8 s
+caught      T5 NODE_TEST_CONTEXT is passed on   (1 red)
+caught      V2 a mistyped version is found late   (1 red)
+2 faults: 2 caught, 0 survived, 0 caught by another test, 0 did not run
+results: C:\consonance-scratch\o-d762-bench-ev\own\d

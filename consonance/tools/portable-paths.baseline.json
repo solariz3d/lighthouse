@@ -2,8 +2,8 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 523,
-    "BENIGN-FIXTURE": 14,
+    "BENIGN-TEST": 537,
+    "BENIGN-FIXTURE": 15,
     "REVIEW": 8,
     "DISGUISED": 15,
     "BENIGN-MESSAGE": 4,
@@ -1577,6 +1577,13 @@
       "key": "consonance/import-instance.ps1\u0000$INSTANCES = 'C:\\Consonance\\instances'\u0000#1"
     },
     {
+      "file": "consonance/launch.ps1",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-FIXTURE",
+      "text": "if ($_ -cmatch '^([0-9a-f]{40,64}) On (?:\\(no branch\\)|[^: ]+): (park (\\S.*) (\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ) behind=(\\d+))$') {",
+      "key": "consonance/launch.ps1\u0000if ($_ -cmatch '^([0-9a-f]{40,64}) On (?:\\(no branch\\)|[^: ]+): (park (\\S.*) (\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ) behind=(\\d+))$') {\u0000#1"
+    },
+    {
       "file": "consonance/restore-main.ps1",
       "detector": "DISGUISED",
       "verdict": "DISGUISED",
@@ -1990,6 +1997,13 @@
       "key": "consonance/src-tauri/src/delivery.rs\u0000let private = plan(BUILDER, \"consonance/private/zz_secret.md\", Some(\"C:/r/consonance/private/zz_secret.md\"), &held()).expect_err(\"private\");\u0000#1"
     },
     {
+      "file": "consonance/src-tauri/src/fresh_start.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")",
+      "key": "consonance/src-tauri/src/fresh_start.rs\u0000PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")\u0000#1"
+    },
+    {
       "file": "consonance/src-tauri/src/graph_gates.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
@@ -2072,6 +2086,13 @@
       "verdict": "BENIGN-TEST",
       "text": "let e = blob_of(Path::new(\"C:/w\"), \"x\", &mut |_| Err(\"git could not run: x\".to_string())).unwrap_err();",
       "key": "consonance/src-tauri/src/graph_register.rs\u0000let e = blob_of(Path::new(\"C:/w\"), \"x\", &mut |_| Err(\"git could not run: x\".to_string())).unwrap_err();\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph_register.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let graph = |second: &str| serde_json::json!({ \"lap\": \"D901\", \"base\": { \"C:/r\": \"abcdef1\" }, \"edges\": [], \"nodes\": [",
+      "key": "consonance/src-tauri/src/graph_register.rs\u0000let graph = |second: &str| serde_json::json!({ \"lap\": \"D901\", \"base\": { \"C:/r\": \"abcdef1\" }, \"edges\": [], \"nodes\": [\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/graph_register.rs",
@@ -2168,6 +2189,13 @@
       "file": "consonance/src-tauri/src/graph.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "const FAN: &str = r#\"{\"lap\":\"D901\",\"base\":{\"C:/r\":\"abcdef1\"},",
+      "key": "consonance/src-tauri/src/graph.rs\u0000const FAN: &str = r#\"{\"lap\":\"D901\",\"base\":{\"C:/r\":\"abcdef1\"},\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "const G: &str = r#\"{\"lap\":\"D900\",\"base\":{\"C:/r\":\"abc\"},",
       "key": "consonance/src-tauri/src/graph.rs\u0000const G: &str = r#\"{\"lap\":\"D900\",\"base\":{\"C:/r\":\"abc\"},\u0000#1"
     },
@@ -2217,8 +2245,22 @@
       "file": "consonance/src-tauri/src/graph.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "let g = parse_graph(&G.replace(\"C:/r\", &co).replace(\"\\\"abc\\\"\", &format!(\"\\\"{sha}\\\"\"))).unwrap();",
+      "key": "consonance/src-tauri/src/graph.rs\u0000let g = parse_graph(&G.replace(\"C:/r\", &co).replace(\"\\\"abc\\\"\", &format!(\"\\\"{sha}\\\"\"))).unwrap();\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "let given: BTreeMap<String, String> = [(\"n2\".to_string(), \"C:/s/o/wt/handback/h2.md\".to_string())].into_iter().collect();",
       "key": "consonance/src-tauri/src/graph.rs\u0000let given: BTreeMap<String, String> = [(\"n2\".to_string(), \"C:/s/o/wt/handback/h2.md\".to_string())].into_iter().collect();\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/graph.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let graph = serde_json::json!({ \"lap\": \"D997\", \"base\": { \"C:/r\": \"abcdef1\" }, \"edges\": [],",
+      "key": "consonance/src-tauri/src/graph.rs\u0000let graph = serde_json::json!({ \"lap\": \"D997\", \"base\": { \"C:/r\": \"abcdef1\" }, \"edges\": [],\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/graph.rs",
@@ -2469,6 +2511,13 @@
       "file": "consonance/src-tauri/src/mcp.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "format!(\"BASE: C:/w/git-blob-fix {c}\"),",
+      "key": "consonance/src-tauri/src/mcp.rs\u0000format!(\"BASE: C:/w/git-blob-fix {c}\"),\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/mcp.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "let ring = \"hand-back at exo_memory/handback/p-x-A_2026-09-20.md\\nSOURCES: /c/Users/n/lighthouse/exo_memory/loop/plan_x.md · C:\\\\Users\\\\n\\\\other.md\\nNEXT: librarian x\";",
       "key": "consonance/src-tauri/src/mcp.rs\u0000let ring = \"hand-back at exo_memory/handback/p-x-A_2026-09-20.md\\nSOURCES: /c/Users/n/lighthouse/exo_memory/loop/plan_x.md · C:\\\\Users\\\\n\\\\other.md\\nNEXT: librarian x\";\u0000#1"
     },
@@ -2571,13 +2620,6 @@
       "key": "consonance/src-tauri/src/record.rs\u0000assert_eq!(read_last_record(std::path::Path::new(\"Z:\\\\does\\\\not\\\\exist.txt\")), None);\u0000#1"
     },
     {
-      "file": "consonance/src-tauri/src/retire.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")",
-      "key": "consonance/src-tauri/src/retire.rs\u0000PathBuf::from(\"C:/Users/x/.claude/consonance-attic/C--Consonance-instances-librarian\")\u0000#1"
-    },
-    {
       "file": "consonance/src-tauri/src/seats.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
@@ -2623,8 +2665,22 @@
       "file": "consonance/src-tauri/src/seats.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(v[\"projects\"][\"C:/rooms/kitchen\"][\"hasTrustDialogAccepted\"], true);",
+      "key": "consonance/src-tauri/src/seats.rs\u0000assert_eq!(v[\"projects\"][\"C:/rooms/kitchen\"][\"hasTrustDialogAccepted\"], true);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "assert!(!super::reopen_resumes(\"00000000-dead-4000-8000-no-such-pane\", \"C:\\\\no\\\\such\\\\dir\\\\for\\\\a\\\\test\"));",
       "key": "consonance/src-tauri/src/seats.rs\u0000assert!(!super::reopen_resumes(\"00000000-dead-4000-8000-no-such-pane\", \"C:\\\\no\\\\such\\\\dir\\\\for\\\\a\\\\test\"));\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert!(trust_in(&root.join(\"absent.json\"), \"C:\\\\x\", &mut || {}).is_err(), \"a file that is not there is reported as trusted\");",
+      "key": "consonance/src-tauri/src/seats.rs\u0000assert!(trust_in(&root.join(\"absent.json\"), \"C:\\\\x\", &mut || {}).is_err(), \"a file that is not there is reported as trusted\");\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/seats.rs",
@@ -2674,6 +2730,20 @@
       "verdict": "BENIGN-TEST",
       "text": "let root = Path::new(r\"C:\\consonance-scratch\");",
       "key": "consonance/src-tauri/src/seats.rs\u0000let root = Path::new(r\"C:\\consonance-scratch\");\u0000#3"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "trust_in(&cfg, \"C:\\\\rooms\\\\kitchen\", &mut || {}).unwrap();",
+      "key": "consonance/src-tauri/src/seats.rs\u0000trust_in(&cfg, \"C:\\\\rooms\\\\kitchen\", &mut || {}).unwrap();\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/seats.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "trust_in(&cfg, \"C:\\\\rooms\\\\kitchen\", &mut || {",
+      "key": "consonance/src-tauri/src/seats.rs\u0000trust_in(&cfg, \"C:\\\\rooms\\\\kitchen\", &mut || {\u0000#1"
     },
     {
       "file": "consonance/tools/agreement-spread.js",
@@ -3050,15 +3120,15 @@
       "file": "consonance/tools/install-only.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "{ type: 'command', command: '\"node\" \"X:\\\\old\\\\ready-stop.js\"' },",
-      "key": "consonance/tools/install-only.test.js\u0000{ type: 'command', command: '\"node\" \"X:\\\\old\\\\ready-stop.js\"' },\u0000#1"
+      "text": "{ type: 'command', command: '\"node\" \"X:\\\\old\\\\consonance\\\\hooks\\\\sourced-stop.js\"' },",
+      "key": "consonance/tools/install-only.test.js\u0000{ type: 'command', command: '\"node\" \"X:\\\\old\\\\consonance\\\\hooks\\\\sourced-stop.js\"' },\u0000#1"
     },
     {
       "file": "consonance/tools/install-only.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "{ type: 'command', command: '\"node\" \"X:\\\\old\\\\sourced-stop.js\"' },",
-      "key": "consonance/tools/install-only.test.js\u0000{ type: 'command', command: '\"node\" \"X:\\\\old\\\\sourced-stop.js\"' },\u0000#1"
+      "text": "{ type: 'command', command: '\"node\" \"X:\\\\old\\\\dev\\\\shell\\\\hooks\\\\ready-stop.js\"' },",
+      "key": "consonance/tools/install-only.test.js\u0000{ type: 'command', command: '\"node\" \"X:\\\\old\\\\dev\\\\shell\\\\hooks\\\\ready-stop.js\"' },\u0000#1"
     },
     {
       "file": "consonance/tools/install-only.test.js",
@@ -3730,6 +3800,13 @@
       "file": "consonance/ui/pane-buttons.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "const THREE = ['a', 'b', 'c'].map((x) => ({ pane: 'pane-' + x, cwd: 'C:/i/sibling-' + x, label: x }));",
+      "key": "consonance/ui/pane-buttons.test.js\u0000const THREE = ['a', 'b', 'c'].map((x) => ({ pane: 'pane-' + x, cwd: 'C:/i/sibling-' + x, label: x }));\u0000#1"
+    },
+    {
+      "file": "consonance/ui/pane-buttons.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "harmonia: { spawn: 'spawn_harmonia', pane: 'harm-0000', cwd: 'C:/i/harmonia', words: 'Harmonia is already awake', button: 'wakeharmonia', box: 'harmoniapane' },",
       "key": "consonance/ui/pane-buttons.test.js\u0000harmonia: { spawn: 'spawn_harmonia', pane: 'harm-0000', cwd: 'C:/i/harmonia', words: 'Harmonia is already awake', button: 'wakeharmonia', box: 'harmoniapane' },\u0000#1"
     },
@@ -3985,6 +4062,34 @@
       "verdict": "BENIGN-TEST",
       "text": "tpSubUp: 'C:\\\\Consonance\\\\instances\\\\third-place\\\\sub\\\\..',",
       "key": "dev/shell/hooks/third-place-gate.test.js\u0000tpSubUp: 'C:\\\\Consonance\\\\instances\\\\third-place\\\\sub\\\\..',\u0000#1"
+    },
+    {
+      "file": "dev/shell/install-own-hook.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const own = '\"node\" \"D:\\\\mine\\\\session-start.js\"', h = home({ hooks: { SessionStart: [{ hooks: [hook(own)] }] } });",
+      "key": "dev/shell/install-own-hook.test.js\u0000const own = '\"node\" \"D:\\\\mine\\\\session-start.js\"', h = home({ hooks: { SessionStart: [{ hooks: [hook(own)] }] } });\u0000#1"
+    },
+    {
+      "file": "dev/shell/install-own-hook.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const own = 'node \"D:\\\\mine\\\\usage-ledger.js\"', h = home({ statusLine: { type: 'command', command: own } });",
+      "key": "dev/shell/install-own-hook.test.js\u0000const own = 'node \"D:\\\\mine\\\\usage-ledger.js\"', h = home({ statusLine: { type: 'command', command: own } });\u0000#1"
+    },
+    {
+      "file": "dev/shell/install-own-hook.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "for (const g of s.hooks.SessionStart) for (const x of g.hooks || []) if (room(h, 'session-start.js')(x.command)) x.command = '\"node\" \"D:\\\\mine\\\\session-start.js\"';",
+      "key": "dev/shell/install-own-hook.test.js\u0000for (const g of s.hooks.SessionStart) for (const x of g.hooks || []) if (room(h, 'session-start.js')(x.command)) x.command = '\"node\" \"D:\\\\mine\\\\session-start.js\"';\u0000#1"
+    },
+    {
+      "file": "dev/shell/install-own-hook.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "for (const was of ['X:\\\\old\\\\dev\\\\shell\\\\hooks\\\\session-start.js', 'X:/old/dev/shell/hooks/session-start.js', 'X:\\\\Users\\\\before\\\\.claude\\\\shell\\\\session-start.js', '~/.claude/shell/hooks/session-start.js']) {",
+      "key": "dev/shell/install-own-hook.test.js\u0000for (const was of ['X:\\\\old\\\\dev\\\\shell\\\\hooks\\\\session-start.js', 'X:/old/dev/shell/hooks/session-start.js', 'X:\\\\Users\\\\before\\\\.claude\\\\shell\\\\session-start.js', '~/.claude/shell/hooks/session-start.js']) {\u0000#1"
     },
     {
       "file": "dev/shell/lib/ready.test.js",

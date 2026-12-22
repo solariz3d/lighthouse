@@ -25,6 +25,7 @@
 //! on disk predates that.
 
 #[path = "../cochlea.rs"]
+#[allow(dead_code)] // the app uses the whole file; this probe uses part of it
 mod cochlea;
 
 use cochlea::*;
