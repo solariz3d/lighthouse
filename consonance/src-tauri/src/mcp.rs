@@ -7831,3 +7831,62 @@ mod haiku_read_tests {
         assert_eq!((has(&server(Some("C"))), has(&server(None)), has(&server(Some(THIRD_PLACE_MOUNT)))), (true, true, false));
     }
 }
+
+/// What a caller is told: a path however it is spelled, a hand that can arrive, a delivery only once it is known.
+#[cfg(test)]
+mod said_as_it_is_tests {
+    use super::*;
+
+    #[test]
+    fn a_hand_back_named_with_backslashes_is_the_pointer() {
+        let new = "exo_memory/handback/new.md";
+        assert_eq!(pointer_in(r"filed exo_memory\handback\new.md and changed docs/README.md").as_deref(), Some(new));
+        assert_eq!(pointer_in(r"filed C:\w\exo_memory\handback\new.md.").as_deref(), Some("C:/w/exo_memory/handback/new.md"));
+        assert_eq!(pointers_in(r"exo_memory\handback\new.md, again exo_memory/handback/new.md"), vec![new], "one file, spelled two ways");
+    }
+
+    fn raise(target: &str) -> (String, bool) {
+        let (p, mut rx) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), Some("Q".to_string()), Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let args = RaisePullArgs { target: Some(target.into()), kind: None, intensity: None, why: "look".into(), from: None };
+        let r = rt.block_on(s.raise_pull(Parameters(args))).unwrap();
+        (r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect(), rx.try_recv().is_ok())
+    }
+
+    #[test]
+    fn a_hand_raised_at_a_seat_no_hand_reaches_is_refused_at_once() {
+        for seat in ["LIB", "librarian", crate::LIBRARIAN_SID, "Harmonia", crate::HARMONIA_SID, crate::THIRD_PLACE_SID] {
+            let (said, queued) = raise(seat);
+            assert!(!queued, "{seat}: a card he can approve and nothing can deliver");
+            assert!(said.starts_with("not raised"), "{seat}: {said}");
+        }
+        for seat in ["M", "Main", "B"] {
+            assert!(raise(seat).1, "{seat} is still reached");
+        }
+    }
+
+    #[test]
+    fn the_tool_offers_no_seat_a_hand_does_not_reach() {
+        let src = include_str!("mcp.rs").replace("\r\n", "\n");
+        let args = src.split("pub struct RaisePullArgs {").nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
+        assert!(!args.contains("or LIB (the librarian)"), "{args}");
+    }
+
+    /// The channel's far end is gone, so nothing was delivered, and the line must not say it was.
+    #[test]
+    fn the_retakes_line_says_what_became_of_the_dispatch() {
+        let room = super::BoardRoom::take();
+        std::fs::write(room.data.join("lap.jsonl"), format!("{}\n", crate::lap_holders::return_row("D9761", "panes", 1000))).unwrap();
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), None, Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        let args = ChairInjectArgs { token: "t".into(), target: "zz-d761".into(), text: "zz-d761 probe\nNEXT: A hand_on when done".into(), seal: None, lap: Some("D9761".into()) };
+        tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap().block_on(s.chair_inject(Parameters(args))).unwrap();
+        let board = std::fs::read_to_string(room.data.join("board.jsonl")).unwrap_or_default();
+        let line = board.lines().find(|l| l.contains("retook its baton")).expect("the retake's line").to_string();
+        assert!(!line.contains("and delivers"), "{line}");
+        assert!(line.contains("chair actuator channel is down"), "{line}");
+    }
+}

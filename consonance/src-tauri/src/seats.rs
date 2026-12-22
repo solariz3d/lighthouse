@@ -5410,3 +5410,62 @@ mod failed_start_tests {
         }
     }
 }
+
+/// A pane's keys, and a message that arrives while a seat is being started fresh.
+#[cfg(test)]
+mod keys_and_fresh_start_tests {
+    use super::*;
+
+    fn src() -> String {
+        crate::read_app_src().expect("read own source").replace("\r\n", "\n")
+    }
+    fn body(head: &str) -> String {
+        src().split(&format!("\n{head}")).nth(1).unwrap_or_else(|| panic!("{head} is not defined")).split("\n}\n").next().unwrap().to_string()
+    }
+
+    /// The time is counted by running the real paste with a counted sleep; which lock it holds and how the typing command runs are
+    /// read from the source, because both take the app's own state. A plain command runs where the window's messages are handled.
+    #[test]
+    fn typing_never_waits_on_a_message_being_pasted_into_a_pane() {
+        let held = std::cell::Cell::new(false);
+        let waited = std::cell::Cell::new(0u128);
+        let mut out: Vec<u8> = Vec::new();
+        let _ = deliver_if_clear(
+            &mut |f| {
+                held.set(true);
+                let r = f(&mut out);
+                held.set(false);
+                r
+            },
+            &mut || None,
+            &mut |d| if held.get() { waited.set(waited.get() + d.as_millis()) },
+            &"a line of a message\n".repeat(300),
+            true,
+        );
+        assert!(!out.is_empty(), "nothing was pasted, so nothing was timed");
+        let holds_every_pane = body("fn write_into_pane(").split("deliver_if_clear(").nth(1).expect("the paste").contains("recover(panes.0.lock())");
+        let typing_on_the_window = src().contains("#[tauri::command]\nfn pty_write(") && body("fn pty_write(").contains("recover(panes.0.lock())");
+        assert!(
+            waited.get() < 100 || !(holds_every_pane && typing_on_the_window),
+            "the paste keeps the lock on every pane for up to {} ms, and a key typed in any pane waits for that lock on the window's own thread",
+            waited.get()
+        );
+    }
+
+    /// The brief is built with several git commands, one over the network. A message that arrives meanwhile must find the seat already
+    /// marked as being started again, and one that got in first must be seen before the session is ended.
+    #[test]
+    fn a_seat_going_fresh_is_held_before_its_brief_is_built_and_looked_at_again_before_it_is_ended() {
+        for (f, brief, end) in [
+            ("fn fixed_seat_respawn_fresh(", "main_intake_with_pulse(", "end_session(app, sid)"),
+            ("fn harmonia_respawn_fresh(", "harmonia_intake()", "end_session(app, HARMONIA_SID)"),
+        ] {
+            let b = body(f);
+            let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{f} has no {n}"));
+            assert!(at("SeatHold::on(") < at(brief), "{f}: a message is written into the session that is about to be ended");
+            assert!(at(brief) < at("still_quiet(app, ") && at("still_quiet(app, ") < at(end), "{f}: what reached it meanwhile is not looked for");
+        }
+        let door = body("fn gate_or_queue(");
+        assert!(door.find("if respawning(pane_id) {").expect("the door does not ask") < door.find("return None;").unwrap(), "after a road that writes");
+    }
+}

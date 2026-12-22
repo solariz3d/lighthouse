@@ -4213,6 +4213,10 @@ fn chair_decide_exec(app: &AppHandle, id: &str, approve: bool) -> String {
     format!("approved + {outcome}")
 }
 
+/// A ring the door REFUSED was no hand-off, so the marker written for it is withdrawn. One that was queued or held is a hand-off, and a
+/// marker an earlier ring of the same turn made (`had`) stands. `reply` is `gate_or_queue`'s.
+fn unmark_if_refused(_data: &Path, _sid: &str, _had: bool, _reply: &str) {}
+
 /// The librarian speaking into Main. The narrow half of the 2026-08-24 widening.
 ///
 /// No target: the destination is `MAIN_SID` and nothing else, so this cannot misdeliver and does
@@ -11169,5 +11173,99 @@ mod builder_to_builder_pull_tests {
         let consumer = src.split("while let Some(pr) = pull_rx.blocking_recv()").nth(1).unwrap();
         let (rule, card) = (consumer.find("deliver_unclicked_pull(").unwrap(), consumer.find("pull_threshold").unwrap());
         assert!(rule < card, "before the threshold and the card");
+    }
+}
+
+/// Claude's own line in the input box is not his draft.
+#[cfg(test)]
+mod queued_line_tests {
+    use super::*;
+
+    const LINE: &str = "Press up to edit queued messages";
+
+    /// The input box as Claude draws it, with `inside` after the marker and the cursor put at `cursor` (row;col, from 1).
+    fn read_box(inside: &str, cursor: &str) -> Composer {
+        let rule = format!("\x1b[38;2;136;136;136m{}", "\u{2500}".repeat(60));
+        let mut p = vt100::Parser::new(8, 60, 0);
+        p.process(format!("\r\n{rule}\x1b[38;2;168;168;168m\u{276f} \x1b[m{inside}\x1b[K\r\n{rule}\x1b[m\x1b[{cursor}H").as_bytes());
+        let rendered: Vec<String> = p.screen().rows(0, 60).collect();
+        assert!(composer_row(&rendered).is_some(), "premise: the box is found: {rendered:?}");
+        composer_state(&rendered, &typed_only(p.screen()))
+    }
+
+    /// The bytes are the ones Claude Code drew in a real pane on 2026-12-22 at 13:26: dim, at the default colour, the cursor left at the start.
+    #[test]
+    fn claudes_line_about_queued_messages_is_not_his_draft() {
+        let c = read_box(&format!("\x1b[2m{LINE}\x1b[22m"), "3;3");
+        assert_eq!(c, Composer::Empty);
+        assert_eq!(interrupt_decision(PaneGate::Working, c, false, true), Interrupt::EscThenDeliver, "a STOP waited for a draft nobody typed");
+    }
+
+    #[test]
+    fn what_he_types_still_holds_even_in_the_same_words() {
+        for (typed, col) in [(LINE.to_string(), 3 + LINE.len()), (format!("{LINE}, he wrote"), 3), (format!("{LINE}."), 3), ("Press up".to_string(), 3), (format!("so: {LINE}"), 3)] {
+            assert_eq!(read_box(&typed, &format!("3;{col}")), Composer::HasText, "{typed:?} with the cursor at {col}");
+        }
+    }
+}
+
+/// A ring the door refuses is no hand-off.
+#[cfg(test)]
+mod refused_ring_marker_tests {
+    use super::*;
+
+    fn marked_after(reply: &str, had: bool) -> bool {
+        let data = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_refused_ring_{}_{}", std::process::id(), Uuid::new_v4())));
+        fs::create_dir_all(&*data).unwrap();
+        retire::mark(&data, "seat", "hand-off").unwrap();
+        unmark_if_refused(&data, "seat", had, reply);
+        retire::marked_at(&data, "seat").is_some()
+    }
+
+    #[test]
+    fn a_ring_refused_at_the_door_leaves_its_sender_unmarked() {
+        let refused = pane_exit::refused_row("0c0c0c0a", &pane_exit::PaneExit { pid: Some(1), code: Some(1), at_ms: 0 }, None, "a ring");
+        assert!(!marked_after(&refused, false), "the sender goes fresh though its ring was refused");
+        assert!(marked_after(&refused, true), "a marker an earlier ring made is not this ring's to take");
+    }
+
+    #[test]
+    fn a_ring_that_is_queued_or_waiting_keeps_the_marker() {
+        for reply in ["queued for 0c0c0c0a — working; it delivers when it is ready", "STOP waiting for 0c0c0c0a — his draft", "order waiting for 0c0c0c0a — a git step"] {
+            assert!(marked_after(reply, false), "{reply}");
+        }
+    }
+
+    #[test]
+    fn both_rings_that_mark_their_sender_ask() {
+        let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
+        for (f, sid) in [("librarian_call_exec", "LIBRARIAN_SID"), ("harmonia_call_librarian_exec", "HARMONIA_SID")] {
+            let b = src.split(&format!("\nfn {f}(")).nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
+            assert!(b.contains(&format!("unmark_if_refused(&data_dir(), {sid}, had_mark, &queued);\n        return queued;")), "{f}");
+        }
+    }
+}
+
+/// A row reaches a file other writers append to in one write, and a long command never runs where typing is handled.
+#[cfg(test)]
+mod one_write_and_off_the_window_tests {
+    fn code() -> String {
+        let src = std::fs::read_to_string("src/delivery.rs").unwrap().replace("\r\n", "\n");
+        src.split("\n// ---- tests: everything below").next().unwrap().to_string()
+    }
+
+    #[test]
+    fn no_ledger_row_is_written_in_pieces() {
+        let many: Vec<String> = code().lines().filter(|l| l.contains("writeln!(")).map(|l| l.trim().to_string()).collect();
+        assert!(many.is_empty(), "writeln! on a file is several writes, so another writer's row can land inside this one: {many:#?}");
+    }
+
+    /// A plain command runs on the window's own thread, one after another with the typing command.
+    #[test]
+    fn a_command_that_delivers_or_asks_a_model_runs_off_the_windows_thread() {
+        let code = code();
+        for f in ["committee_form", "gate_decide", "dyad_spot"] {
+            assert!(code.contains(&format!("#[tauri::command(async)]\nfn {f}(")), "{f} runs where typing is handled");
+        }
     }
 }
