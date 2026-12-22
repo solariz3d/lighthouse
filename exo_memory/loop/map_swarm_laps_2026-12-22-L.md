@@ -36,6 +36,9 @@ Why, from our own runs:
 - `loop/l045_score_2026-09-08.md:100, :120`: 8 of 15 real extra defects were found by exactly one reader; "the vantage was the condition, not the pane".
 - `loop/l039_score_2026-09-07.md:39-40`: two readers on one brief each found 23 of 24 and missed the same one.
 - `journal/2026-08-11.md:90-95`: 45 of 45 "confirmed" on a set about 18% wrong.
+- `loop/third_run_result_2026-09-20.md:11, :80, :86`: three readers, same object, different ACCESS. The most restricted one (text only) found 5 real items the two better-equipped readers missed (4 by a looser unit; not audited against A's list; one object, one reader per condition). Two earlier runs that varied instructions hit the ceiling. The rule it tested: "Diversity of inputs decorrelates retrieval; diversity of instructions does not."
+- `map/M.md`, 09-21 (c6acc1fc9): "AVOIDED, not explained". The warning number kept that night: per lap, packets where the pane contradicted its brief and was right. Toward zero while everything stays green = collapse. No count found since 09-21.
+- So, for the next lap's packets: rule 2's way in is first a difference in what the helper is GIVEN (files, a run, the history, or only the text), then the one short line. And the librarian counts the warning number at L398's collation, from the hand-backs; nobody runs anything for it.
 Why, from outside (abstracts read, not the full papers):
 - Independence matters more than headcount: arXiv 2604.18005 (collapse comes mainly from how agents interact), 2605.00914 (small 7-8B models: debate cost 2.1-3.4x the tokens for equal or lower accuracy).
 - Picking beats blending: 2603.20324 (a diverse team with a judge won 0.810 against one model; a same-model team 0.512).
