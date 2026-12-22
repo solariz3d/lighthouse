@@ -129,7 +129,7 @@ const MUTANTS = [
   ['install overwrites without keeping what it displaces', '  fs.unlinkSync(fresh);\n  return null;', '  fs.unlinkSync(fresh); if (cur) fs.unlinkSync(kept);\n  return null;'],
   ['install: what was moved aside is not compared with what was read', 'if (!readIfThere(kept).equals(cur)) {', 'if (false) {'],
   ['install: a file that cannot be read counts as missing', "      if (e.code === 'ENOENT') return null;\n      if (i >= 5)", "      return null;\n      if (i >= 5)"],
-  ['push: "nothing changed" is read from the index in the working tree', "const r = gitTry(STATE, ['show', `HEAD:${INDEX_NAME}`]);", "const r = { ok: true, out: fs.readFileSync(path.join(STATE, INDEX_NAME), 'utf8') };"],
+  ['push: "nothing changed" is read from the index in the working tree', "const r = gitTry(STATE, ['show', `HEAD:${INDEX_NAME}`]);", "const r = { ok: false, out: '' }; try { r.out = fs.readFileSync(path.join(STATE, INDEX_NAME), 'utf8'); r.ok = true; } catch (_) { /* none yet */ }"],
   ['push: a commit an earlier push left here is not pushed', 'const owed = noRemote ? 0 : unpushed(STATE);', 'const owed = 0;'],
   ['push: a set that was pulled and never installed is not asked about', 'const other = notInstalled(DATA, STATE);', 'const other = null;'],
   ['push: a path that cannot be read is not asked about', '  if (unread.length) {', '  if (false) {'],
