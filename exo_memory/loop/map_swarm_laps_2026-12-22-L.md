@@ -116,7 +116,7 @@ Rust builds share two heavy slots, so only piece 2 builds Rust.
 - Falsifier: over the first three laps with leads, if the own reads only repeat what the leads file says and `BRIEF: wrong` never appears where a later landing finds our claim was wrong, the lock did nothing: remove it and keep the `BRIEF:` line.
 - Split 01:4x: the lock (change 1) and item 5 below opened as L399, map_look_first_2026-12-22-L.md, on the free panes. Change 2 (`BRIEF:`) needs graph_gates.rs, which L398 reserves, so it goes first in the Rust lap.
 
-**The code itself** (his 01:44, 01:47, 01:50): map_code_audit_2026-12-22-L.md has the faults by pattern and the order; map_code_integrity_2026-12-22-L.md has the shape. "Nothing gets lost" leads the Rust lap below. The split of main.rs runs alone right after it, on his go.
+**The code itself** (his 01:44, 01:47, 01:50): map_code_audit_2026-12-22-L.md has the faults by pattern and the order; map_code_integrity_2026-12-22-L.md has the shape. "Nothing gets lost" leads the Rust lap below. The split of main.rs runs alone right after it (his yes, 02:17). None of it starts before L398 and L399 have landed and the app has restarted.
 
 **Next lap: the Rust leftovers**, on the faster suite. mcp.rs and graph_gates.rs overlap piece 2's tests, so not at the same time.
 1. Ring digest reads the older pushed copy when local HEAD is ahead (mcp.rs:4153 DIGEST_REFS). First: today local main is ahead of origin, so this one is live now.

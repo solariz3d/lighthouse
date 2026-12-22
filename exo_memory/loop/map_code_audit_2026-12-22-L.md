@@ -22,6 +22,11 @@ Line numbers are at commit 1eacb3ed2. All 155 findings with their steps and fixe
 11. **The split of main.rs.** Six files with line ranges and shared state: delivery, seats, warm, intake, record, base (area "shape" in the full list).
 
 ## Order
+**His, 02:17: "yes but also, shouldnt we wait for the fast efficiency update and restart before starting this massive job? Its still taking way too long, not the swarms".** So the split has his yes, and nothing below starts until: L398 has landed, L399 has landed, and the app has restarted on them with the hub closed. The fixes below need a second restart to go live.
+
+**Where the time goes, L398 from 01:02 to 02:18** (each builder's own transcript, its helpers left out): running commands 4 to 11 minutes. Thinking and writing: O 66, E 47, A 38 (all Fable, xhigh); P 20, C 18, B 15 (all Opus 5.6, xhigh). Waiting on helpers or a slot: B 50, A 33, E 20. Not a fair race between the models: E and O had the two gates. The 5.6 guide says to start at medium (map_swarm_laps_2026-12-22-L.md, "Where our cores and rules work against Opus 5.6", item 6).
+For this job's packets: effort by his word; one critic round, a second only for a fault it found; no measuring run that the score does not ask for.
+
 1. **Nothing gets lost:** patterns 1, 2, 3, 4 and 5, plus the security part. All in the app's Rust, so after L398. Each with its failing test first.
 2. **The split,** alone in its lap, right after.
 3. Then side by side: buttons, launcher, deleting tools, lap gates, tests that cannot fail, the shared JS helper, dead code from a list he sees.
