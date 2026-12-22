@@ -557,6 +557,87 @@ test('the hook does not judge a packet named on a commit that leaves it unchange
   assert.strictEqual(runHook({ tool_name: 'Bash', cwd: root, tool_input: { command: `git commit -q -m b -- b.txt ${rel}` } }, root), null);
 });
 
+// The hook runs before the command does, so a packet that the same command stages is not in the index yet.
+/** A repo whose HEAD holds a.txt and a packet that passes, with a second packet, untracked, that has no TIER line. */
+function addRepo() {
+  const root = tmp('tga-'), loop = path.join(root, 'exo_memory', 'loop'), at = 'exo_memory/loop/packet_room_kept_2026-12-02.md', rel = `exo_memory/loop/${NAME}`;
+  git(root, 'init', '-q'); fs.mkdirSync(loop, { recursive: true });
+  fs.writeFileSync(path.join(root, 'a.txt'), 'a'); fs.writeFileSync(path.join(root, at), lapped(packet(JUST, '- draw')));
+  git(root, 'add', '-A'); git(root, 'commit', '-q', '-m', 'a');
+  fs.writeFileSync(path.join(root, rel), packet('', '- draw'));
+  const data = tmp('tgd-');   // the ledger is kept out of the repo, which some rows stage whole
+  const run = (command, tool = 'Bash', cwd = root) => runHook({ tool_name: tool, cwd, tool_input: { command } }, data);
+  return { root, at, rel, run, data };
+}
+
+test('a packet the same command stages before its commit is judged: by path, folder, glob or everything', () => {
+  const { root, rel, run } = addRepo();
+  for (const command of [`git add ${rel} && git commit -q -m x`, `git add "${rel}"; git commit -q -m x`, `git add -- ${rel}\ngit commit -q -m x`, `git stage ${rel} && git commit -q -m x`,
+    'git add -A && git commit -q -m x', 'git add --all && git commit -q -m x', 'git add . && git commit -q -m x', 'git add -Av && git commit -q -m "one; two"', 'git add exo_memory && git commit -q -m x',
+    'git add exo_memory/loop/*.md && git commit -q -m x', `cd exo_memory/loop && git add ${NAME} && git commit -q -m x`, `(git add ${rel} && git commit -q -m x)`,
+    'git add . && git commit -q -m x 2>&1 | tail -1', 'git add . && git commit -q --author "A B <a@b.c>" -m x', `git add . && git commit -q -m "$(cat <<'EOF'\nit's a "title"\nEOF\n)"`,
+    'git add a.txt && git add exo_memory && git commit -q -m x', `git commit -q --allow-empty -m "it's one" && git add . && git commit -q -m x`]) {
+    const out = run(command);
+    assert.ok(denied(out), command);
+    assert.match(out.hookSpecificOutput.permissionDecisionReason, new RegExp(NAME), command);
+  }
+  assert.ok(denied(run(`git -C '${root}' add -A; git -C '${root}' commit -q -m x`, 'PowerShell', os.tmpdir())), 'git -C');
+  assert.ok(denied(run('git add -A; if ($?) { git commit -q -m x }', 'PowerShell')), 'PowerShell\'s own chain');
+  assert.ok(denied(run('git add . && GIT_EDITOR=true git commit -q -m x')), 'a variable set for the commit');
+});
+
+test('a commit of every tracked change judges a changed packet, and leaves an untracked one behind', () => {
+  const { root, at, rel, run } = addRepo();
+  const all = ['git commit -am x', 'git commit -a -m x', 'git commit --all -m x', 'git commit -qam "a message"', 'git add -u && git commit -q -m x'];
+  for (const command of all) assert.strictEqual(run(command), null, `untracked: ${command}`);
+  fs.unlinkSync(path.join(root, rel)); fs.writeFileSync(path.join(root, at), packet('', '- draw'));
+  for (const command of all) assert.ok(denied(run(command)), command);
+});
+
+test('a commit that does not carry the unstaged packet is not refused for it', () => {
+  const { root, at, rel, run } = addRepo();
+  fs.writeFileSync(path.join(root, 'b.txt'), 'b'); fs.writeFileSync(path.join(root, at), packet('', '- draw'));
+  for (const command of ['git add b.txt && git commit -q -m x', 'git commit -q -m x', 'git add . && git commit -q -m x -- b.txt', 'git add . && git commit -q -m x b.txt', 'git add -n . && git commit -q -m x',
+    'git add --dry-run . && git commit -q -m x', 'git add -N . && git commit -q -m x', 'git add . && git reset -q exo_memory && git commit -q -m x', 'git add . && git restore --staged exo_memory; git commit -q -m x',
+    'git commit -q -m x && git add .', `git add ${rel}`, 'echo "git add ." && git commit -q -m x', 'git commit -q -m "never git add -A; never commit -a" -- a.txt', 'git commit -q -m "-a"', 'git commit -q -m -a',
+    'git commit -q -m "a note\ngit add -A\ngit commit -am wip\n"', `cat > notes.md <<'EOF'\ngit add -A\ngit commit -am "wip"\nEOF`, `git commit -q -m "$(cat <<'EOF'\ntitle "one"\n\ngit add -A\ngit commit -am wip\nEOF\n)"`,
+    'git add . && git status && echo "ready to git commit"', 'git add . ; grep -rn "git commit" a.txt', 'grep -rn "git commit -a" a.txt', 'echo git commit -am x',
+    '# git add .\ngit commit -q -m x', 'git add ../outside && git commit -q -m x', 'git add nowhere.md && git commit -q -m x', 'git add "$f" && git commit -q -m x']) assert.strictEqual(run(command), null, command);
+  const other = addRepo();
+  assert.strictEqual(run(`git -C '${other.root}' add . && git commit -q -m x`), null, 'staged in another repo');
+});
+
+test('a good packet the same command stages passes, a deleted one is not read, and one the command rewrites first is not judged by its old text', () => {
+  const { root, at, rel, run } = addRepo();
+  assert.strictEqual(run(`sed -i 's/^/x/' ${rel} && git add ${rel} && git commit -q -m x`), null, 'rewritten in the command');
+  assert.strictEqual(run(`cat > ${rel} <<'EOF'\ntext\nEOF\ngit add ${rel} && git commit -q -m x`), null, 'written in the command');
+  assert.ok(denied(run(`cat ${rel} && git add ${rel} && git commit -q -m x`)), 'only read');
+  git(root, 'add', rel);   // the index holds the text without a TIER line; the command stages the good one over it
+  fs.writeFileSync(path.join(root, rel), lapped(packet(PROVE, '- the full suite')));
+  assert.strictEqual(run(`git add ${rel} && git commit -q -m x`), null, 'a good packet, over a staged one that was not');
+  git(root, 'reset', '-q'); fs.unlinkSync(path.join(root, at));
+  assert.strictEqual(run('git add -A && git commit -q -m x'), null, 'a deleted packet beside it');
+  assert.strictEqual(run('git commit -qam x'), null, 'a deleted packet');
+});
+
+test('a command that stages what git cannot list is still judged by what was staged before it, and the ledger says why', () => {
+  const { root, rel, run, data } = addRepo();
+  git(root, 'add', rel);
+  assert.ok(denied(run('git add ../outside; git commit -q -m x')));
+  assert.match(fs.readFileSync(path.join(data, 'tier-gate.jsonl'), 'utf8'), /"decision":"allow-error"/);
+});
+
+test('with no settings file the ledger lands in the folder the app uses there', () => {
+  const { root, loop } = loopDir(), home = tmp('tgh-');
+  fs.mkdirSync(path.join(home, '.consonance'));
+  const env = { ...process.env, HOME: home, USERPROFILE: home }; delete env.CONSONANCE_DATA; delete env.FERRY_REPO; delete env.CONSONANCE_MACHINE;
+  const r = spawnSync(process.execPath, [HOOK], { input: JSON.stringify({ tool_name: 'Write', tool_input: { file_path: path.join(loop, NAME), content: packet('', '- draw') } }), cwd: root, encoding: 'utf8', windowsHide: true, env });
+  assert.ok(denied(JSON.parse(r.stdout)));
+  const ledger = path.join(home, '.consonance', 'tier-gate.jsonl');
+  assert.ok(fs.existsSync(ledger), 'no ledger row');
+  assert.strictEqual(JSON.parse(fs.readFileSync(ledger, 'utf8').split('\n')[0]).decision, 'deny');
+});
+
 // D729: a commit through PowerShell after `Set-Location <dir>;` is judged in that dir, as one after `cd <dir> &&` is (p-l306-read-O F9). The
 // payload's cwd is a folder with no repo, so a commit the gate did not follow into the pane's dir would fail open and pass.
 test('a commit after PowerShell\'s Set-Location, or its aliases and Push-Location, is judged in the dir it moved to', () => {

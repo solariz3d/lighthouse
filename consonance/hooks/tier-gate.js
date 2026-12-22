@@ -7,7 +7,7 @@
 // thing that could be done in 5 mins". Packet: exo_memory/loop/packet_room_tier_gate_2026-12-02.md.
 //
 // WHAT IT GATES. A Write, Edit or MultiEdit of exo_memory/loop/packet_*.md (judged by the file it would leave), and a git commit that carries one
-// (a staged packet, or a packet named on the command line that differs from HEAD). Packets dated before 2026-12-02 by their file name are not
+// (a staged packet, one the same command stages first, or a packet named on the command line that differs from HEAD). Packets dated before 2026-12-02 by their file name are not
 // held to it, so a commit touching an old packet is not refused for a rule it predates.
 //
 // THE RULE (decide):
@@ -654,8 +654,8 @@ function dataDir() {
     const raw = fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '');
     const d = String((JSON.parse(raw) || {}).data_dir || '').trim();
     if (d) return d;
-  } catch (_) { /* no config: no ledger */ }
-  return null;
+  } catch (_) { /* no config: the app's default folder */ }
+  return path.join(os.homedir(), '.consonance');   // the app's own last step (main.rs default_data)
 }
 function record(row) {
   try { const dir = dataDir(); if (dir) fs.appendFileSync(path.join(dir, 'tier-gate.jsonl'), JSON.stringify({ ts: new Date().toISOString(), seat: (process.env.CONSONANCE_PANE || '').trim() || null, ...row }) + '\n'); } catch (_) { /* the gate's job is the decision */ }
@@ -673,27 +673,99 @@ function applyEdits(file, edits) {
 
 const gitOut = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8', timeout: 5000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 16 * 1024 * 1024 });
 
+/** The stretches of a command that are shown and not run, as [from, to]: quoted text, the body of a heredoc or a here-string, a comment. */
+const SHOWN = /"\$\(cat\s+<<-?\s*(['"]?)([A-Za-z_]\w*)\1[^\n]*\n[^]*?\n[ \t]*\2\s*\)"|<<-?\s*(['"]?)([A-Za-z_]\w*)\3[^\n]*\n(?:[^]*?\n)?[ \t]*\4(?=\s|$)|@(['"])\r?\n[^]*?\n\5@|(?<=^|\s)#[^\n]*|'[^']*'|"(?:[^"\\]|\\[^])*"|\\./g;
+const shownIn = (command) => [...command.matchAll(SHOWN)].map((m) => [m.index + (m[4] ? m[0].indexOf('\n') : 1), m.index + m[0].length]);
+/** The words of a git command's arguments, unquoted, up to a pipe, a redirection, a comment or a closing bracket. */
+function argWords(text) {
+  const out = [];
+  for (const w of text.match(/(?:"(?:[^"\\]|\\.)*"?|'[^']*'?|[^\s"'])+/g) || []) {
+    if (/^(?:\d*[<>|]|[&#)}])/.test(w)) break;
+    out.push(w.replace(/["']/g, '').replace(/[)}]+$/, ''));
+  }
+  return out;
+}
+// what may stand before git in a part that runs it: brackets, PowerShell's `if ($?) {`, a keyword, a variable set for it
+const RUNS_GIT = /^[\s({&!]*(?:if\s*\([^)]*\)\s*\{\s*)?(?:(?:[A-Za-z_]\w*=\S*|time|command|then|do|else)\s+)*git\b/;
+const short = (w, letter, takesValue) => { const m = /^-([A-Za-z]+)/.exec(w); return !!m && m[1].replace(takesValue, '').includes(letter); };
+/** What a `git add` puts in the index: { specs, tracked }, tracked for -u (no new files). null when it stages nothing, or not in a way read here. */
+function addArgs(text) {
+  const words = argWords(text), end = words.indexOf('--'), opts = (end < 0 ? words : words.slice(0, end)).filter((w) => w.startsWith('-'));
+  if (opts.some((w) => /^--(?:dry-run|intent-to-add|patch|interactive|edit|refresh|pathspec-from-file)/.test(w) || ['n', 'N', 'p', 'i', 'e'].some((c) => short(w, c, '')))) return null;
+  const specs = words.filter((w, i) => w && w !== '--' && ((end >= 0 && i > end) || !w.startsWith('-'))).map((w) => w.replace(/^\/([a-z])\//i, '$1:/'));
+  const tracked = opts.some((w) => w === '--update' || short(w, 'u', '')), all = opts.some((w) => w === '--all' || short(w, 'A', ''));
+  return specs.length || tracked || all ? { specs: specs.length ? specs : [':/'], tracked } : null;
+}
+/** How a `git commit` chooses: { all } for -a, { only } when it names paths and so leaves the rest of the index behind. */
+function commitArgs(text) {
+  let all = false, include = false, only = false;
+  const words = argWords(text);
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (w === '--') { only = only || i + 1 < words.length; break; }
+    if (!w.startsWith('-')) { only = only || w !== ''; continue; }
+    if (w === '--all' || short(w, 'a', /[mFCctSu].*$/)) all = true;
+    if (w === '--include' || short(w, 'i', /[mFCctSu].*$/)) include = true;
+    if (/^--(?:message|file|author|date|template|reuse-message|reedit-message|fixup|squash|cleanup|trailer|pathspec-from-file)$/.test(w) || /^-[A-Za-z]*[mFCct]$/.test(w)) {
+      i++;
+      if (/^<<|^\$\(/.test(words[i] || '')) break;   // the message is text from elsewhere, and its words are not this command's
+    }
+  }
+  return { all, only: only && !include };
+}
+/** The packets and the ledger among what git status lists as changed for these paths, still on disk, from the top of the repo. */
+const changedPackets = (dir, specs, tracked) => gitOut(dir, ['--no-optional-locks', 'status', '--porcelain', '-z', '--no-renames', tracked ? '--untracked-files=no' : '--untracked-files=all', '--', ...specs])
+  .split('\0').filter((l) => l && l[1] !== ' ' && l[1] !== 'D').map((l) => l.slice(3)).filter((p) => isPacket(p) || isLedger(p));
+// a command that may write the file it names, so what is on disk now is not what it will commit
+const MAY_WRITE = />|\b(?:sed|perl|py|python3?|node|cp|mv|tee|copy-item|move-item|set-content|add-content|out-file)\b/i;
+
 /** For a command that commits: [{ name, text }] for each packet it would carry, and the lap ledger. [] when none; throws on what it cannot read (the caller fails open). */
 function packetsInCommit(command, cwd) {
-  const out = [];
-  for (const seg of command.split(/&&|\|\||;|\r?\n/)) {
+  const out = [], shown = shownIn(command);
+  const before = [];
+  let added = [], from = 0;   // added: { top, path } of what an earlier `git add` in this command stages, which the index does not hold yet
+  for (const part of command.split(/(&&|\|\||;|\r?\n)/)) {
+    const at = from; from += part.length;
+    if (/^(?:&&|\|\||;|\r?\n)?$/.test(part)) continue;
+    const seg = part, live = !shown.some(([a, b]) => at >= a && at < b), runs = live && RUNS_GIT.test(seg);
     // D729: PowerShell's Set-Location (sl, chdir) and Push-Location (pushd), with or without -Path/-LiteralPath, move it as cd does (F9)
     const cd = /^\s*(?:cd|chdir|sl|set-location|pushd|push-location)\s+(?:-(?:literal)?path\s+)?(?:"([^"]+)"|'([^']+)'|(\S+))\s*$/i.exec(seg);
     if (cd) { const d = cd[1] || cd[2] || cd[3]; cwd = path.resolve(cwd, d.replace(/^\/([a-z])\//i, '$1:/')); continue; }
+    const dirOf = (opts) => {
+      let dir = cwd;
+      const c = /-C\s+(?:"([^"]+)"|'([^']+)'|(\S+))/.exec(opts);
+      if (c) dir = path.resolve(cwd, (c[1] || c[2] || c[3]).replace(/^\/([a-z])\//i, '$1:/'));
+      return dir;
+    };
+    // what this part stages: judged with the commit after it, by the file on disk. Not judged when an earlier part may write that file.
+    const stage = (dir, top, specs, tracked) => {
+      try {
+        for (const p of changedPackets(dir, specs, tracked)) if (!before.some((b) => b.includes(path.posix.basename(p)) && MAY_WRITE.test(b))) added.push({ top, path: p });
+      } catch (e) { record({ decision: 'allow-error', error: `what the command stages: ${String(e && e.message || e).slice(0, 120)}` }); }
+    };
+    const s = runs && /\bgit\b((?:\s+-C\s+(?:"[^"]+"|'[^']+'|\S+)|\s+-c\s+\S+)*)\s+(add|stage|reset|restore|stash|rm)\b(.*)$/.exec(seg);
+    if (s) {
+      const args = /^(?:add|stage)$/.test(s[2]) ? addArgs(s[3]) : null;
+      if (args) { try { stage(dirOf(s[1]), gitOut(dirOf(s[1]), ['rev-parse', '--show-toplevel']).trim(), args.specs, args.tracked); } catch (_) { /* no repo there: nothing is staged */ } }
+      else if (!/^(?:add|stage)$/.test(s[2])) added = [];   // it may take back what was staged
+      continue;
+    }
     const m = /\bgit\b((?:\s+-C\s+(?:"[^"]+"|'[^']+'|\S+)|\s+-c\s+\S+)*)\s+commit\b(.*)$/.exec(seg);
-    if (!m) continue;
-    let dir = cwd;
-    const c = /-C\s+(?:"([^"]+)"|'([^']+)'|(\S+))/.exec(m[1]);
-    if (c) dir = path.resolve(cwd, (c[1] || c[2] || c[3]).replace(/^\/([a-z])\//i, '$1:/'));
+    if (!m) { if (live) before.push(seg); continue; }
+    const dir = dirOf(m[1]);
     const top = gitOut(dir, ['rev-parse', '--show-toplevel']).trim();
     const judged = (p) => isPacket(p) || isLedger(p);
     // a commit that names its files after "--" leaves what else is staged behind: a staged ledger is not in it
     const naming = /\s--\s/.test(m[2].replace(/"[^"]*"|'[^']*'/g, 'q'));
+    const how = runs ? commitArgs(m[2]) : { all: false, only: false };
+    if (how.all) stage(top, top, [':/'], true);
+    const carried = how.only || !runs ? [] : [...new Set(added.filter((a) => a.top === top).map((a) => a.path))];
     const staged = gitOut(top, ['diff', '--cached', '--name-only', '-z']).split('\0').filter((p) => judged(p) && !(naming && isLedger(p)));
     const named = (m[2].match(/(?:"[^"]+"|'[^']+'|\S+)/g) || []).map((w) => w.replace(/^["']|["']$/g, '')).filter(judged)
       .map((p) => path.relative(top, path.resolve(dir, p)).replace(/\\/g, '/'))
       .filter((p) => gitOut(top, ['status', '--porcelain', '--', p]).trim() !== '');
     const atHead = (p) => { try { return gitOut(top, ['show', `HEAD:${p}`]); } catch (_) { return null; } };   // the lap rule's prior (L306)
+    for (const p of carried) if (!named.includes(p)) named.push(p);
     for (const p of named) out.push({ name: path.basename(p), text: fs.readFileSync(path.join(top, p), 'utf8'), prior: atHead(p), dir: path.dirname(path.join(top, p)) });
     for (const p of staged) if (!named.includes(p)) out.push({ name: path.basename(p), text: gitOut(top, ['show', `:${p}`]), prior: atHead(p), dir: path.dirname(path.join(top, p)) });
   }

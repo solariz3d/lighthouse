@@ -1413,6 +1413,18 @@ test('ranged pointers: the hook prints the warning beside the order and never as
   assert.strictEqual(ok.stdout, '', 'a ranged pointer prints nothing: ' + ok.stdout);
 });
 
+test('with no settings file the ledger lands in the folder the app uses there', () => {
+  const home = require('../tools/scratch.js').mkdtemp('dg-home-');
+  fs.mkdirSync(path.join(home, '.consonance'));
+  const env = Object.assign({}, process.env, { HOME: home, USERPROFILE: home, FERRY_REPO: SANDBOX_REPO });
+  delete env.CONSONANCE_DATA;
+  const r = spawnSync(process.execPath, [HOOK], { input: JSON.stringify({ tool_name: 'mcp__consonance__call_chair', tool_input: { text: 'hello' } }), encoding: 'utf8', env });
+  assert.strictEqual(r.status, 0, r.stderr);
+  const ledger = path.join(home, '.consonance', 'dispatch-gate.jsonl');
+  assert.ok(fs.existsSync(ledger), 'no ledger row');
+  assert.strictEqual(fs.readFileSync(ledger, 'utf8').trim().split('\n').length, 1);
+});
+
 test('RESTORED — the gate source is byte-identical to what was loaded; no mutant touched it', () => {
   const now = crypto.createHash('sha256').update(fs.readFileSync(HOOK)).digest('hex');
   assert.strictEqual(now, SOURCE_SHA_AT_START, 'dispatch-gate.js changed on disk during the run');

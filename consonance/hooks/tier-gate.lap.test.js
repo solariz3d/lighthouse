@@ -222,6 +222,11 @@ test('the hook refuses a commit that carries a second open row, staged or named,
   assert.ok(denied(commit('')), 'staged');
   fs.writeFileSync(path.join(r.root, 'b.txt'), 'b');
   assert.strictEqual(commit(' -- b.txt'), null, 'staged, and the commit names only another file');
+  git(r.root, 'reset', '-q');
+  const adding = (what) => runHook({ tool_name: 'Bash', cwd: r.root, tool_input: { command: `git add ${what} && git commit -q -m x` } }, r);
+  for (const what of [rel, '-A']) assert.ok(denied(adding(what)), `staged by the same command: ${what}`);
+  assert.strictEqual(adding('b.txt'), null, 'the command stages only another file');
+  git(r.root, 'add', rel);
   fs.writeFileSync(ledgerOf(r), fs.readFileSync(ledgerOf(r), 'utf8').replace('| open | - |', '| dropped | - |')); git(r.root, 'add', rel);
   assert.strictEqual(commit(''), null, 'the first lap closed in the same commit');
   fs.appendFileSync(ledgerOf(r), OPEN_306()[0].replace('L306', 'L305') + '\n'); git(r.root, 'add', rel); git(r.root, 'commit', '-q', '-m', 'two open, before the rule');
