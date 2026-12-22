@@ -8673,7 +8673,7 @@ mod inbox_tests {
 
     #[test]
     fn text_in_the_box_holds_past_the_bound_whatever_the_pane_says() {
-        let draft = screen("❯ we need to get that solid before 8am", false);
+        let draft = screen("❯ a line still being typed", false);
         for gate in GATES {
             for waited in [Duration::ZERO, PAST_THE_BOUND, PAST_THE_BOUND * 50] {
                 assert!(!drain_writes(&draft, &draft, gate, waited, true), "{gate:?} after {} s: written into his text", waited.as_secs());
