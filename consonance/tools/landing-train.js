@@ -211,7 +211,7 @@ function placeProblem(cfg) {
 /** What git answers about the worktree; no answer is not "nothing there". */
 function gitSays(dir, args) {
   const r = git(dir, args);
-  if (r.code !== 0) throw refused(`git cannot say what is in ${dir} (git ${args[0]}: ${r.err.slice(0, 200)}), so nothing there was touched; it has to be put right by hand`);
+  if (r.code !== 0) throw refused(`git cannot say what is in ${dir} (git ${args[0]}: ${r.err.slice(0, 200)}), so nothing there was touched. See what git says: git -C "${dir}" status`);
   return r.out;
 }
 /** The files in the worktree git neither tracks nor ignores, each with its size and time. */
@@ -241,11 +241,11 @@ function cleanWorktree(cfg, baseSha, own = {}) {
   git(wt, ['merge', '--abort']);
   for (const f of (own.left || new Map()).keys()) {
     const to = path.join(own.leftTo, f);
-    try { fs.mkdirSync(path.dirname(to), { recursive: true }); renameSoon(path.join(wt, f), to); } catch (e) { if (e.code !== 'ENOENT') throw refused(`${f} could not be moved out of the train's worktree ${wt} (${e.code}); it is left there`); }
+    try { fs.mkdirSync(path.dirname(to), { recursive: true }); renameSoon(path.join(wt, f), to); } catch (e) { if (e.code !== 'ENOENT') throw refused(`${f} could not be moved out of the train's worktree ${wt} (${e.code}: a program may have it open); it is left there. When it is free, move it out yourself: git -C "${wt}" stash push --include-untracked, then run the train again`); }
   }
   // No reset --hard and no clean: nothing here is the train's to throw away any more, and a plain checkout keeps what it does not know
   const r = git(wt, ['checkout', '-q', '--detach', baseSha]);
-  if (r.code !== 0) throw refused(`the train's worktree ${wt} could not be put at ${baseSha.slice(0, 7)} (git checkout: ${r.err.slice(0, 200)})`);
+  if (r.code !== 0) throw refused(`the train's worktree ${wt} could not be put at ${baseSha.slice(0, 7)} (git checkout: ${r.err.slice(0, 200)}); nothing there was thrown away. See what is in the way: git -C "${wt}" status`);
   noStrangers(cfg, { head: baseSha });   // something that came in between the look and here
 }
 
@@ -366,7 +366,7 @@ function passes(cfg, data, { hold, logDir, say, result, own }) {
       if (own.left.size) say(`after the check the worktree holds ${own.left.size} new file(s) git does not ignore: ${some([...own.left.keys()])}. They are moved to ${own.leftTo}; if the check makes them, ignore them in git`);
       const now = sha(cfg.worktree, 'HEAD'), edited = changedTracked(cfg);
       if (now !== own.head || edited.length) {
-        throw refused(`the worktree ${cfg.worktree} changed while the check ran (${now !== own.head ? `it is at ${String(now).slice(0, 7)}, and the train merged ${own.head.slice(0, 7)}` : some(edited)}), so what was checked is not what would land. Nothing landed and nothing was reset. Run the train again when that work is out of its worktree`);
+        throw refused(`the worktree ${cfg.worktree} changed while the check ran (${now !== own.head ? `it is at ${String(now).slice(0, 7)}, and the train merged ${own.head.slice(0, 7)}` : some(edited)}), so what was checked is not what would land. Nothing landed and nothing was reset. Keep that work: git -C "${cfg.worktree}" ${now !== own.head ? `branch kept-${String(now).slice(0, 7)} ${now}` : 'stash push --include-untracked'}, then run the train again`);
       }
       if (c.green) {
         const landed = land(cfg, data, { baseSha, trainSha: own.head, rows: merged, say, result, reread: c.reread });
