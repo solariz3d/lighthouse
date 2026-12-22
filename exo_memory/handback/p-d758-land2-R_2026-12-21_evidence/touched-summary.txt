@@ -1,0 +1,11 @@
+1:touched-tests: 3945e9e88912783a358deb41bbbfc5c2f6c86169..HEAD in C:\consonance-scratch\r-d758-land2
+267:touched-tests: 106 files changed · 65 test files selected of 229 · 2 cargo commands · 88 changed files read by no test
+270:== js-suite on the 65 selected test files
+337:js-suite: 64 green · 1 failed · 0 crashed · 0 silent · 0 canary · 0 sang · 0 not-run · 0 class-error  (of 65)
+348:FAILED: consonance\tools\carrier-drift.test.js
+353:touched-tests: js-suite exit 1
+355:== %USERPROFILE%\.cargo\bin\cargo.exe test --manifest-path C:\consonance-scratch\r-d758-land2\consonance\src-tauri\Cargo.toml --bin consonance -- chair_tests:: cut_at_handback:: graph:: graph_gates:: graph_register:: harvest_guard:: l294_slim_seats_tests:: l368_core_intake_tests:: l370_fixed_seat_retire_tests:: l391_core_source_tests:: leave_wiring_tests:: managed_cwd_tests:: mcp:: migrate_tail_and_sweep_tests:: native_door:: no_console_tests:: premise:: publish_at_close_tests:: repo_map_tests:: seat_alias:: shelf_stamp_tests:: shell_budget_tests:: sync_launch:: sync_launch_wiring_tests:: trailer:: usb_mode_removed_tests::
+356:  test result: ok. 839 passed; 0 failed; 0 ignored; 0 measured; 1105 filtered out; finished in 173.95s
+358:== %USERPROFILE%\.cargo\bin\cargo.exe test --manifest-path C:\consonance-scratch\r-d758-land2\consonance\src-tauri\Cargo.toml --test arch_test
+359:  test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.78s
+361:touched-tests: RED over 65 test files and 2 cargo command(s).

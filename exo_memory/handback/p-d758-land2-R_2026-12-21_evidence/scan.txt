@@ -1,0 +1,6 @@
+lines: 1505
+ipv4         0
+email        0
+keyshape     0
+assign       0
+passw        0

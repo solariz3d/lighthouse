@@ -1,0 +1,5 @@
+rows before 632, after 630 · added 0, removed 2, changed 0 · kept order same: true · other fields changed: 0
+  removed consonance/src-tauri/src/sync_launch.rs BENIGN-TEST let p = PathBuf::from("C:\\Consonance\\data\\captures\\main.txt");
+  removed consonance/ui/leave.test.js BENIGN-TEST const FOLDER = 'D:\\consonance-L-20260911';
+counts before {"BENIGN-TEST":520,"BENIGN-FIXTURE":14,"REVIEW":8,"DISGUISED":15,"BENIGN-MESSAGE":4,"FATAL-USER":7,"FATAL-DEFAULT":8,"FATAL-TEST-READ":2,"FATAL-SHIPPED-INSTRUCTION":6,"BENIGN-RECORD":48} 
+counts after  {"BENIGN-TEST":518,"BENIGN-FIXTURE":14,"REVIEW":8,"DISGUISED":15,"BENIGN-MESSAGE":4,"FATAL-USER":7,"FATAL-DEFAULT":8,"FATAL-TEST-READ":2,"FATAL-SHIPPED-INSTRUCTION":6,"BENIGN-RECORD":48}
