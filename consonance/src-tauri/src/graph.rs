@@ -1545,6 +1545,11 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
         )
     };
     let (a, hb) = (app.clone(), handback.to_string());
+    // on disk from here until it is finished: an app that closes with the gates running says so at its next launch
+    let running = crate::waiting::Running { key: key.clone(), letter: letter.clone(), handback: handback.to_string() };
+    if let Err(e) = note_running(&data.join(crate::waiting::RUNNING_FILE), Some(running), &key) {
+        crate::chair_audit(app, format!("hand_on {letter}: {key} could not be written to the list of running hand_ons ({e}); if the app closes before its gates finish, nothing will say so"));
+    }
     std::thread::spawn(move || {
         // L370 piece 5 (C's §4.1): a `premise_disputed:` in this hand-back goes to MAIN as its own counted back-edge, with the
         // registered graph's lap (two open pane-held laps cannot be told apart from the ledger). A dispute is not a replan, so the
@@ -1554,9 +1559,51 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
         // forward slashes: premise::handback_names finds the name after `handback/`, which a Windows absolute path would not carry
         crate::route_premise_on(&a, &letter, &hb.replace('\\', "/"), Some(&p.reg.lap));
         finish(&a, &letter, &hb, &p, root.as_deref());
+        if let Err(e) = note_running(&crate::data_dir().join(crate::waiting::RUNNING_FILE), None, &key) {
+            crate::chair_audit(&a, format!("hand_on {letter}: {key} is finished and could not be taken off the list of running hand_ons ({e}); the next launch will say it was dropped"));
+        }
         unclaim(&key);
     });
     reply
+}
+
+/// The list of hand_ons whose gates are running: `key`'s entry out, and `add` in. One writer at a time.
+fn note_running(path: &Path, add: Option<crate::waiting::Running>, key: &str) -> Result<(), String> {
+    static WRITE: Mutex<()> = Mutex::new(());
+    let _one = crate::harvest_guard::recover(WRITE.lock());
+    let mut all: Vec<crate::waiting::Running> = crate::read_registry(path)?;
+    all.retain(|r| r.key != key);
+    all.extend(add);
+    crate::write_registry(path, &all)
+}
+
+/// At launch: every hand_on the last run accepted and did not finish. Each is said on the board and its pane is told to hand on
+/// again, which is safe: one that did go on is refused as already handed on. The list is then emptied.
+pub(crate) fn dropped_hand_ons_at_launch(app: &tauri::AppHandle) {
+    use tauri::Manager;
+    let path = crate::data_dir().join(crate::waiting::RUNNING_FILE);
+    let dropped: Vec<crate::waiting::Running> = match crate::read_registry(&path) {
+        Ok(d) => d,
+        Err(e) => return crate::chair_audit(app, format!("the list of running hand_ons could not be read ({e}): a hand_on the last run dropped is not named here")),
+    };
+    if dropped.is_empty() {
+        return;
+    }
+    let letters = crate::read_letters();
+    for r in &dropped {
+        let told = match letters.iter().find(|(_, l)| l.eq_ignore_ascii_case(&r.letter)) {
+            Some((pane, _)) => {
+                let text = crate::with_send_stamp(&crate::waiting::dropped_hand_on(r), chrono::Utc::now());
+                app.state::<crate::Inbox>().push(pane, text, format!("hand on again: {}", r.key), std::time::Instant::now());
+                "its pane is told to hand on again"
+            }
+            None => "no pane has that letter, so nobody is told but this row"
+        };
+        crate::chair_audit(app, format!("hand_on {}: {} was accepted and the app closed before its gates finished, so nothing went on from it; {told}", r.letter, r.key));
+    }
+    if let Err(e) = crate::write_registry(&path, &Vec::<crate::waiting::Running>::new()) {
+        crate::chair_audit(app, format!("the list of running hand_ons could not be emptied ({e}); the next launch will name these again"));
+    }
 }
 
 /// L383 (O), ROOT DELIVERY's executor, asked by `register_graph` once a registration succeeded: the lap's newest registered graph,
@@ -1766,29 +1813,47 @@ fn deliver_to_pane(app: &tauri::AppHandle, lap: &str, from: &str, to: &Node, tex
     let tid = crate::read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(&want)).map(|(id, _)| id)
         .ok_or_else(|| format!("no pane has the letter {want}"))?;
     let panes = app.state::<crate::Panes>();
-    if !panes.0.lock().unwrap().contains_key(&tid) {
+    // a builder being started again is out of the pane list for a second or two: its packet is held, not refused
+    let door = crate::ring_door(crate::harvest_guard::recover(panes.0.lock()).contains_key(&tid), crate::respawning(&tid));
+    if door == crate::RingDoor::Refuse {
         return Err(format!("pane {want} is not awake"));
     }
-    let role = app.state::<crate::PaneRoles>().0.lock().unwrap().get(&tid).cloned().unwrap_or_else(|| "human".to_string());
+    let role = crate::harvest_guard::recover(app.state::<crate::PaneRoles>().0.lock()).get(&tid).cloned().unwrap_or_else(|| "human".to_string());
     crate::chair_target_guard(&tid, &role).map_err(|e| format!("pane {want}: {e}"))?;
     let msg = crate::with_send_stamp(&text, chrono::Utc::now());
     let pv = preview(&text);
+    if let Some(held) = crate::hold_for_respawn(app, door, &tid, &msg, &pv) {
+        return Ok(format!("queued ({held})"));
+    }
     if let Some(held) = crate::hold_for_pending_cut(app, &tid, &msg, &pv) {
         return Ok(format!("held for a pending cut ({held})"));
     }
     if let Some(held) = crate::cut_before_dispatch(app, &tid, &msg, &pv) {
         return Ok(format!("held for a cut before dispatch ({held})"));
     }
-    if let Some(queued) = crate::gate_or_queue(app, &tid, &msg, &pv) {
-        return Ok(format!("queued ({queued})"));
+    if let Some(reply) = crate::gate_or_queue(app, &tid, &msg, &pv) {
+        return queued_or_refused(reply);
     }
     let cap = crate::capture_path(&tid);
     let before = std::fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
     let submit = crate::inject_to_pane(&panes, &tid, &msg, &app.state::<crate::PaneEmus>())?;
+    if submit == crate::Submit::Waiting {
+        return Ok(format!("queued ({})", crate::still_waiting(app, &tid, &pv)));
+    }
     let receipt = crate::delivery_receipt(crate::await_render(&cap, before, &crate::receipt_needle(&text), &crate::receipt_needle_tail(&text)), submit);
     // C's §4: the counted row in the one shape, so lap-row's gate and the chip count a direct edge (the drain writes a queued one)
     crate::chair_audit(app, crate::graph_delivery_row(false, lap, from, &to.id, &want, &format!("{receipt:?}"), &pv));
     Ok(format!("delivered [{receipt:?}]"))
+}
+
+/// What the gate's reply means for a packet: in the queue, or refused, with nothing written (the pane's child exited). A refusal taken
+/// for a queued packet would put the node down as delivered when nobody has it. PURE.
+fn queued_or_refused(reply: String) -> Result<String, String> {
+    if end_outcome(&reply) == EndRing::Queued {
+        Ok(format!("queued ({reply})"))
+    } else {
+        Err(reply)
+    }
 }
 
 /// Red or no edge (D735, O; D733 piece 1: was "MAIN is rung with the output"): the red is the PASS's, not the chair's. The board
@@ -1823,15 +1888,18 @@ fn ring_main(app: &tauri::AppHandle, letter: &str, p: &Prepared, text: &str) -> 
     let pv = preview(text);
     let panes = app.state::<crate::Panes>();
     // L370 piece 8: a chair being started again at lap close is out of the pane map for a second or two; its ring is held, not refused
-    let door = crate::ring_door(panes.0.lock().unwrap().contains_key(crate::MAIN_SID), crate::respawning(crate::MAIN_SID));
+    let door = crate::ring_door(crate::harvest_guard::recover(panes.0.lock()).contains_key(crate::MAIN_SID), crate::respawning(crate::MAIN_SID));
     let rung: Result<String, String> = if door == crate::RingDoor::Refuse {
         Err("the Main orchestrator is not awake".to_string())
-    } else if let Some(queued) = crate::hold_for_respawn(app, door, crate::MAIN_SID, &msg, &pv).or_else(|| crate::gate_or_queue(app, crate::MAIN_SID, &msg, &pv)) {
-        Ok(format!("queued ({queued})"))
+    } else if let Some(reply) = crate::hold_for_respawn(app, door, crate::MAIN_SID, &msg, &pv).or_else(|| crate::gate_or_queue(app, crate::MAIN_SID, &msg, &pv)) {
+        queued_or_refused(reply)
     } else {
         let cap = crate::capture_path(crate::MAIN_SID);
         let before = std::fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
         crate::inject_to_pane(&panes, crate::MAIN_SID, &msg, &app.state::<crate::PaneEmus>()).map(|submit| {
+            if submit == crate::Submit::Waiting {
+                return format!("queued ({})", crate::still_waiting(app, crate::MAIN_SID, &pv));
+            }
             let r = crate::delivery_receipt(crate::await_render(&cap, before, &crate::receipt_needle(text), &crate::receipt_needle_tail(text)), submit);
             // C's §4: the red ring's counted row in the one shape (the drain writes a queued one)
             crate::chair_audit(app, crate::graph_delivery_row(true, lap, &p.from, "MAIN", letter, &format!("{r:?}"), &pv));
@@ -2646,7 +2714,7 @@ mod tests {
         assert!(spawned < at, "off the verb's reply");
         let rest = &x[at + call.len()..];
         assert!(
-            rest.trim_start().starts_with("finish(&a, &letter, &hb, &p, root.as_deref());\n        unclaim(&key);"),
+            rest.trim_start().starts_with("finish(&a, &letter, &hb, &p, root.as_deref());\n        if let Err(e) = note_running("),
             "the edges, or the sink, run right after"
         );
     }
@@ -2769,7 +2837,7 @@ mod tests {
         let g = src("src/graph.rs");
         let r = body(&g, "\nfn ring_main("); // AMENDED D735 (pane O), by move: the door to MAIN moved from `red` into `ring_main` unchanged
         // AMENDED L371: the door is `crate::ring_door`, and the hold takes it (the order 18:04Z)
-        assert!(r.contains("let door = crate::ring_door(panes.0.lock().unwrap().contains_key(crate::MAIN_SID), crate::respawning(crate::MAIN_SID));\n    let rung: Result<String, String> = if door == crate::RingDoor::Refuse {"), "a respawning chair is not 'not awake'");
+        assert!(r.contains("let door = crate::ring_door(crate::harvest_guard::recover(panes.0.lock()).contains_key(crate::MAIN_SID), crate::respawning(crate::MAIN_SID));\n    let rung: Result<String, String> = if door == crate::RingDoor::Refuse {"), "a respawning chair is not 'not awake'");
         let hold = r
             .find("crate::hold_for_respawn(app, door, crate::MAIN_SID, &msg, &pv).or_else(|| crate::gate_or_queue(app, crate::MAIN_SID, &msg, &pv))")
             .expect("the hold before the gate");
@@ -3983,5 +4051,54 @@ mod held_by_tests {
 
     fn ids(v: &[&str]) -> Vec<String> {
         v.iter().map(|s| s.to_string()).collect()
+    }
+}
+
+/// A packet that was refused, and a hand_on the app closed on.
+#[cfg(test)]
+mod delivery_kept_tests {
+    use super::*;
+
+    /// One function's text, from its name to its closing brace.
+    fn body_text<'a>(s: &'a str, f: &str) -> &'a str {
+        let at = s.find(&format!("\n{f}")).unwrap_or_else(|| panic!("{f} is gone"));
+        &s[at..at + s[at..].find("\n}\n").unwrap()]
+    }
+
+    /// A packet the gate refused (its pane's child exited) is not a queued one: the edge fails and the node is not put down as sent.
+    #[test]
+    fn a_refused_packet_is_a_failed_delivery_and_a_queued_one_is_not() {
+        let e = crate::pane_exit::PaneExit { pid: Some(1), code: Some(1), at_ms: 0 };
+        let refused = crate::pane_exit::refused_row("aaaaaaaa", &e, None, "packet");
+        assert_eq!(queued_or_refused(refused.clone()), Err(refused));
+        for reply in ["queued for aaaaaaaa — busy; it delivers when it is ready", "STOP waiting for aaaaaaaa — a dialog is open"] {
+            assert_eq!(queued_or_refused(reply.to_string()), Ok(format!("queued ({reply})")));
+        }
+        let src = crate::read_src("src/graph.rs").unwrap().replace("\r\n", "\n");
+        for f in ["fn deliver_to_pane(", "fn ring_main("] {
+            assert!(body_text(&src, f).contains("queued_or_refused(reply)"), "{f}");
+        }
+        assert!(body_text(&src, "fn deliver_to_pane(").contains("hold_for_respawn(app, door, &tid"), "a builder being started again is held for");
+    }
+
+    /// An accepted hand_on is on disk until it is finished, so a launch can name the ones a close dropped.
+    #[test]
+    fn a_running_hand_on_is_on_disk_until_it_is_finished() {
+        let d = crate::test_scratch::root().join(format!("consonance_running_{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        let d = crate::test_scratch::Scratch::owning(d);
+        let path = d.join(crate::waiting::RUNNING_FILE);
+        let r = |k: &str| crate::waiting::Running { key: k.into(), letter: "A".into(), handback: format!("{k}.md") };
+        let now = || crate::read_registry::<Vec<crate::waiting::Running>>(&path).unwrap();
+        note_running(&path, Some(r("L1/a")), "L1/a").unwrap();
+        note_running(&path, Some(r("L1/b")), "L1/b").unwrap();
+        note_running(&path, Some(r("L1/a")), "L1/a").unwrap();
+        assert_eq!(now(), vec![r("L1/b"), r("L1/a")], "once each");
+        note_running(&path, None, "L1/a").unwrap();
+        assert_eq!(now(), vec![r("L1/b")]);
+        let src = crate::read_src("src/graph.rs").unwrap().replace("\r\n", "\n");
+        let f = body_text(&src, "pub(crate) fn hand_on_exec(");
+        let (on, fin, off) = (f.find("Some(running), &key)").unwrap(), f.find("finish(&a,").unwrap(), f.find("RUNNING_FILE), None, &key)").unwrap());
+        assert!(on < fin && fin < off, "on before the gates run, off after");
     }
 }

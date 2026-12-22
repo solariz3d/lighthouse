@@ -9,7 +9,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 // Windows: spawn child processes with no console window (CREATE_NO_WINDOW)
 const NO_WINDOW: u32 = 0x0800_0000;
-use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::sync::atomic::{AtomicBool, AtomicU16, AtomicU64, AtomicU8, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
@@ -41,6 +41,7 @@ mod cut_at_handback;  // a listed builder pane cut at its hand-back, or before i
 mod priority;  // High class and no EcoQoS for this process and its WebView2 children, set at startup and kept (A, D338)
 mod native_door;  // ONE seat's rings posted into its own inbox pipe instead of pasted, the paste kept as the fallback (B, D694)
 mod premise;  // L370 piece 5: a ring's or hand-back's `premise_disputed:` line, routed to MAIN as its own counted back-edge (C)
+mod waiting;  // the waiting messages on disk, and how a transcript shows that one was read
 #[cfg(test)]
 mod test_scratch;  // test folders that remove themselves on drop (A, D299)
 
@@ -2126,6 +2127,9 @@ fn main() {
                 *app.state::<TailerOffsets>().0.lock().unwrap() = loaded;
             }
             gc_captures(); // drop own-capture logs for panes that are no longer kept
+            // the messages the last run was holding, before the drain below can give one, and the hand_ons it dropped
+            restore_waiting_at_launch(app.handle());
+            graph::dropped_hand_ons_at_launch(app.handle());
             // L034: ONE thread for every queue, not one per pane. The per-pane capture watcher was
             // the obvious host and is the wrong one — it breaks on a poisoned lock and did so
             // silently on all four panes for four hours tonight. A gate hosted in a thread that can
@@ -2359,27 +2363,16 @@ fn main() {
                     // silently drops the librarian's returns below a number it does not know about
                     // is the ferry problem with an extra failure mode. This edge is a return leg,
                     // not a hand raised for attention, so intensity is not its unit.
-                    if pull_delivers_without_a_click(&pr.seat, &resolved) {
+                    // The same for a committee pane's raised hand at the chair, or at another builder (bounded there).
+                    let target_role = pane_role(&phandle, &resolved);
+                    if pull_delivers_without_a_click(&pr.seat, &resolved, &target_role) {
                         // The gate mutex is deliberately NOT taken on this path: nothing here
                         // reads or writes gate state, and `deliver_pull` can block on a PTY write.
-                        let outcome = deliver_pull(&phandle, &pr);
+                        let text = deliver_unclicked_pull(&phandle, &pr, &resolved, &target_role, ts);
                         board_push(&pboard, BoardEntry {
                             pane: "gate".to_string(),
                             role: "committee".to_string(),
-                            text: if pr.seat == "librarian" {
-                                format!(
-                                    "librarian channel — {outcome} (no gate card: the librarian's \
-                                     return leg to the orchestrator delivers unclicked; the inbox \
-                                     still decides WHEN)"
-                                )
-                            } else {
-                                format!(
-                                    "pane channel ({}) — {outcome} (no gate card: a committee pane's \
-                                     raised hand to the chair delivers unclicked; the inbox still \
-                                     decides WHEN)",
-                                    pr.from
-                                )
-                            },
+                            text,
                             ts,
                             ts_source: TsSource::Push,
                         });

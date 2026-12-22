@@ -58,7 +58,7 @@ fn restart_line_decision(flag: bool, main_awake: bool, sent: &AtomicBool) -> Res
 /// the drain delivers it when Main is ready; never forced.
 #[tauri::command]
 fn restart_line_to_main(app: AppHandle) -> String {
-    let awake = app.state::<Panes>().0.lock().unwrap().contains_key(MAIN_SID);
+    let awake = harvest_guard::recover(app.state::<Panes>().0.lock()).contains_key(MAIN_SID);
     match restart_line_decision(wake_all(), awake, &RESTART_LINE_SENT) {
         RestartLine::NoFlag => return "no restart line: this launch was not started with CONSONANCE_WAKE_ALL=1".into(),
         RestartLine::MainNotAwake => return "no restart line yet: Main is not awake".into(),
@@ -157,6 +157,38 @@ fn refuse_held_after_failed_respawn(app: &AppHandle, sid: &str) {
                 tell_refused_sender(app, sid, &text, note);
             }
         }
+    }
+}
+
+/// A pane that was closed for good with messages still waiting: each is refused by name on the board and told to its sender.
+fn refuse_for_a_closed_pane(app: &AppHandle, pane: &str) {
+    let gate = pane_exit::ExitGate::Refuse(pane_exit::PaneExit { pid: None, code: None, at_ms: 0 });
+    let short = short_id(pane);
+    for (text, label, waited, withdrawn) in app.state::<Inbox>().take_refused(pane, gate, Instant::now()) {
+        let secs = waited.as_secs();
+        if withdrawn {
+            chair_audit(app, format!("WITHDRAWN NOT DELIVERED -> {short} (queued {secs}s ago, cancelled before this pane was ready for it): {label}"));
+            continue;
+        }
+        let row = format!("REFUSED NOT DELIVERED -> {short} (queued {secs}s ago; the pane was closed and is not kept, so nothing was written into it): {label}");
+        plog(&row);
+        chair_audit(app, row);
+        tell_refused_sender(app, pane, &text, format!("[delivery, from the app — not the keeper] REFUSED: your message to {short} was not delivered. That pane was closed. The message: {label}"));
+    }
+}
+
+/// At launch: the messages the last run was still holding go back in the queue (`Inbox::restore`), and this run keeps its list in the
+/// same file. A file that cannot be used is said, and is never written over.
+fn restore_waiting_at_launch(app: &AppHandle) {
+    let file = data_dir().join(waiting::FILE);
+    let last = waiting::load(&file, now_ms());
+    if let Some(said) = last.said {
+        plog(&said);
+        chair_audit(app, said);
+    }
+    for row in app.state::<Inbox>().restore(last.messages, last.usable.then_some(file), Instant::now(), now_ms(), &mut waiting::seen) {
+        plog(&row);
+        chair_audit(app, row);
     }
 }
 
@@ -282,7 +314,7 @@ fn committee_form(
     let _ = app.emit("spread", serde_json::json!({ "spread": spread, "grounded": grounded }));
     // Stage 8: lap-over-lap Delta vs the previous forming — numbers the chair reads, never a verdict
     {
-        let mut prev = last.0.lock().unwrap();
+        let mut prev = harvest_guard::recover(last.0.lock());
         if let Some(p) = prev.as_ref() {
             let _ = app.emit("delta", tether::delta(p, &forming));
         }
@@ -320,7 +352,7 @@ fn raise_from_forming(forming: &serde_json::Value, pulls: &tokio::sync::mpsc::Un
 
 #[tauri::command]
 fn set_pane_role(roles: State<PaneRoles>, pane: String, role: String) {
-    roles.0.lock().unwrap().insert(pane, role);
+    harvest_guard::recover(roles.0.lock()).insert(pane, role);
 }
 
 /// The two SEATS' addresses, registered at spawn (`spawn_main`, `spawn_librarian`). A pane may
@@ -358,7 +390,7 @@ fn set_pane_name(names: State<PaneNames>, pane: String, name: String) {
         plog(&format!("set_pane_name REFUSED — '{n}' is a seat address (pane={pane})"));
         return;
     }
-    names.0.lock().unwrap().insert(n, pane);
+    harvest_guard::recover(names.0.lock()).insert(n, pane);
 }
 
 // ---- the dyad (RECONCEPTION.md "mutual-spot"): two panes at OPPOSITE lenses spot each other ----
@@ -375,11 +407,11 @@ fn set_spot_pair(pairs: State<SpotPairs>, roles: State<PaneRoles>, panes: State<
         return Err("a dyad needs two different panes".into());
     }
     {
-        let mut r = roles.0.lock().unwrap();
+        let mut r = harvest_guard::recover(roles.0.lock());
         r.insert(t.clone(), "committee".to_string());
         r.insert(d.clone(), "committee".to_string());
     }
-    let mut p = pairs.0.lock().unwrap();
+    let mut p = harvest_guard::recover(pairs.0.lock());
     p.insert(t.clone(), (d.clone(), "trust".to_string()));
     p.insert(d.clone(), (t.clone(), "doubt".to_string()));
     Ok(format!("dyad paired: {} = trust-forward, {} = doubt-forward",
@@ -404,10 +436,10 @@ fn set_spot_pair(pairs: State<SpotPairs>, roles: State<PaneRoles>, panes: State<
 fn dyad_spot(app: AppHandle, panes: State<Panes>, names: State<PaneNames>, board: State<Board>,
              pairs: State<SpotPairs>, target: String) -> Result<String, String> {
     let tid = resolve_pane(&panes, &names, &target)?;
-    let (partner, partner_lens) = pairs.0.lock().unwrap().get(&tid).cloned()
+    let (partner, partner_lens) = harvest_guard::recover(pairs.0.lock()).get(&tid).cloned()
         .ok_or("that pane is not in a dyad — pair it first")?;
     let posted = {
-        let ring = board.0.lock().unwrap();
+        let ring = harvest_guard::recover(board.0.lock());
         ring.iter().rev().find(|e| e.pane == tid).map(|e| e.text.clone())
             .ok_or("the pane hasn't posted a turn to the board yet")?
     };
@@ -514,8 +546,8 @@ fn resolve_from(names: &HashMap<String, String>, live: &[String], target: &str) 
 
 /// Lock, snapshot, delegate. Deliberately holds no logic of its own — see `resolve_from`.
 fn resolve_pane(panes: &State<Panes>, names: &State<PaneNames>, target: &str) -> Result<String, String> {
-    let live: Vec<String> = panes.0.lock().unwrap().keys().cloned().collect();
-    let n = names.0.lock().unwrap().clone();
+    let live: Vec<String> = harvest_guard::recover(panes.0.lock()).keys().cloned().collect();
+    let n = harvest_guard::recover(names.0.lock()).clone();
     resolve_from(&n, &live, target)
 }
 
@@ -721,7 +753,8 @@ fn interrupted_at() -> &'static Mutex<HashMap<String, u64>> {
 }
 fn note_interrupt(pane_id: &str, v: &serde_json::Value) {
     if let Some(at) = interrupt_record_at(v) {
-        if let Ok(mut m) = interrupted_at().lock() {
+        {
+        let mut m = harvest_guard::recover(interrupted_at().lock());
             m.insert(pane_id.to_string(), at);
         }
     }
@@ -813,13 +846,18 @@ fn deliver_only_when_idle() -> bool {
 ///
 /// MEASURED on the chair's own capture, 4 MB replayed in 256-byte chunks: at 43x200 the composer
 /// sat at row ≥34 in **944 of 1024 sampled frames**. Not an edge case — 92% of that pane's life.
+///
+/// ONE COLOUR MORE COUNTS AS TYPED: a line that starts with `/`. Claude Code draws a command he is typing in its own colour, so
+/// that row read empty and a delivery was pasted onto it. On a `❯` row whose first character is a `/` not drawn in the prediction's
+/// grey, every cell that is not that grey is kept. A predicted command is all grey and still reads empty.
 fn typed_only(screen: &vt100::Screen) -> Vec<String> {
     let (rows, cols) = screen.size();
     (0..rows)
         .map(|r| {
+            let command = command_being_typed(screen, r, cols);
             (0..cols)
                 .map(|c| match screen.cell(r, c) {
-                    Some(cell) if cell.fgcolor() == vt100::Color::Default => {
+                    Some(cell) if cell.fgcolor() == vt100::Color::Default || (command && cell.fgcolor() != PREDICTION_GREY) => {
                         let s = cell.contents();
                         if s.is_empty() { " ".to_string() } else { s }
                     }
@@ -828,6 +866,16 @@ fn typed_only(screen: &vt100::Screen) -> Vec<String> {
                 .collect::<String>()
         })
         .collect()
+}
+
+/// The grey Claude Code draws a predicted line and its hints in.
+const PREDICTION_GREY: vt100::Color = vt100::Color::Rgb(153, 153, 153);
+
+/// Is this row a `❯` with a command he is typing after it: the first character past the marker a `/`, and not in the grey?
+fn command_being_typed(screen: &vt100::Screen, r: u16, cols: u16) -> bool {
+    let mut drawn = (0..cols).filter_map(|c| screen.cell(r, c)).filter(|cell| !cell.contents().trim().is_empty());
+    drawn.next().is_some_and(|m| m.contents() == "\u{276f}")
+        && drawn.next().is_some_and(|f| f.contents() == "/" && f.fgcolor() != PREDICTION_GREY)
 }
 
 /// The full-width rule Claude Code draws directly above the composer: a row that is `─` and
@@ -991,7 +1039,7 @@ fn messages_waiting(inbox: State<Inbox>, names: State<PaneNames>) -> Vec<Waiting
     }
     let letters = read_letters();
     let given = |pane: &str| {
-        let mut names: Vec<String> = names.0.lock().map(|m| m.iter().filter(|(_, id)| *id == pane).map(|(n, _)| n.clone()).collect()).unwrap_or_default();
+        let mut names: Vec<String> = harvest_guard::recover(names.0.lock()).iter().filter(|(_, id)| *id == pane).map(|(n, _)| n.clone()).collect();
         names.sort();
         names.into_iter().next()
     };
@@ -1026,16 +1074,10 @@ fn dialog_hold_row(short: &str, d: Dialog, waiting: usize) -> String {
 /// needs no such trade: `typed_only` stays a pure colour reduction and never has to preserve
 /// chrome it was written to remove.
 ///
-/// THE ASSUMPTION THAT IS LEFT IS ALREADY BROKEN, AND KNOWINGLY SO. This asks `typed` for
-/// emptiness, so it assumes the keeper's own text is drawn at DEFAULT foreground. Measured across
-/// four panes at their own geometries: 12,366 composer rows carried content and **30 of them had
-/// no Default cell at all** — every one of those thirty the keeper typing a SLASH COMMAND, which
-/// Claude Code draws in Rgb(177,185,249). On those frames this returns EMPTY over a row he is
-/// typing into. The shipped rule did the same on 29 of them, so the anchor neither caused it nor
-/// cured it; it is pinned by `a_slash_command_in_the_composer_reads_empty_and_this_is_the_defect`
-/// and its `#[ignore]`d acceptance test, and it wants the reduction inverted from an allow-list of
-/// Default to a deny-list of the chrome greys — a change with its own blast radius and its own
-/// packet.
+/// THE ASSUMPTION THAT IS LEFT. This asks `typed` for emptiness, so it assumes the keeper's own text is drawn at DEFAULT
+/// foreground. Measured across four panes at their own geometries: 12,366 composer rows carried content and 30 of them had no
+/// Default cell at all, every one of those thirty a SLASH COMMAND being typed, which `typed_only` now keeps. Other text Claude Code
+/// may colour as it is typed is not measured and still reads empty.
 ///
 /// ONE BIT OF `composer_state` (D074). Everything above is still true of it; what changed is that
 /// its `false` is no longer the only answer anyone can get — see `Composer`.
@@ -1377,7 +1419,115 @@ struct Queued {
     /// `pane_call_librarian_exec` (`Inbox::mark_ring`), so the drain can write the counted row when it delivers it. None for
     /// everything else. Never read from the text.
     ring_from: Option<String>,
+    /// When it was queued, on the wall clock, for the file.
+    queued_ms: u64,
+    /// It may already have been read, and its text says so (`waiting::REPEAT_NOTE`).
+    repeat: bool,
+    /// Not taken again before this: its last write did not go through.
+    not_before: Option<Instant>,
 }
+
+impl Queued {
+    fn new(text: String, label: String, now: Instant) -> Self {
+        Queued {
+            text, label, queued_at: now, wait_from: now, reads: Reads::default(), in_dialog: false, text_since: None, text_told: false,
+            withdrawn: false, ring_from: None, queued_ms: now_ms(), repeat: false, not_before: None,
+        }
+    }
+    fn held_back(&self, now: Instant) -> bool {
+        self.not_before.is_some_and(|t| now < t)
+    }
+    /// It may already have been read, so it says so. Once, and never on a slash command, which a second line would break.
+    fn may_be_a_repeat(&mut self) {
+        if !self.repeat && !native_door::is_command(&self.text) {
+            self.repeat = true;
+            self.text = waiting::with_repeat_note(&self.text);
+        }
+    }
+    fn saved(&self, pane: &str, given: Option<waiting::SavedGiven>) -> waiting::Saved {
+        waiting::Saved {
+            pane: pane.to_string(), text: self.text.clone(), label: self.label.clone(), queued_ms: self.queued_ms, withdrawn: self.withdrawn,
+            ring_from: self.ring_from.clone(), saw_text: self.reads.text > 0, repeat: self.repeat, given,
+        }
+    }
+}
+
+/// Where a write into a pane can be checked: the pane's transcript, its length before the write, and the child it went to.
+#[derive(Clone, Debug, Default)]
+struct WritePoint {
+    transcript: Option<PathBuf>,
+    from: u64,
+    pid: Option<u32>,
+}
+
+/// A message out of the queue, being written or written, and not yet shown to have been read.
+struct Given {
+    id: u64,
+    pane: String,
+    it: Queued,
+    /// It came from the queue, so a write that fails puts it back there. A direct write that fails is its sender's to hear.
+    from_queue: bool,
+    /// When it was taken, then when it was written.
+    at: Instant,
+    /// Set as its write begins. None: no byte of it has gone anywhere.
+    point: Option<WritePoint>,
+    written: bool,
+    /// Since when its pane has not been in a turn, with the message still unread.
+    quiet_since: Option<Instant>,
+    /// The row that it was not read is written.
+    told: bool,
+}
+
+/// The file the waiting list is kept in, and the messages that are out of the queue and not yet known to have arrived.
+#[derive(Default)]
+struct Shelf {
+    file: Option<PathBuf>,
+    given: Vec<Given>,
+    next_id: u64,
+}
+
+/// What `Inbox::follow` found about a message already given.
+#[derive(Debug, PartialEq)]
+enum Followed {
+    /// Written this long ago, its pane is in no turn, and its transcript does not carry it.
+    NotRead { label: String, secs: u64 },
+    /// It was said to be unread, and has now been read.
+    ReadLate { label: String },
+    /// Its session ended before the message was seen in its transcript: queued again.
+    Again { label: String },
+}
+
+/// Why a message was not written, or may not have been.
+#[derive(Debug, PartialEq)]
+enum Unwritten {
+    /// Nothing reached the pane.
+    Nothing(String),
+    /// Nothing was pasted: the input box held text, or a dialog was open, when it was read just before the paste.
+    Taken(Composer),
+    /// Some of it may have reached the pane.
+    Partly(String),
+}
+
+impl Unwritten {
+    fn said(self) -> String {
+        match self {
+            Unwritten::Nothing(e) | Unwritten::Partly(e) => e,
+            Unwritten::Taken(c) => format!(
+                "nothing was written: {} just before the paste",
+                c.dialog().map_or("its input box held text", |_| "a dialog was open")
+            ),
+        }
+    }
+}
+
+/// A message whose write failed is tried again after this long.
+const WRITE_AGAIN: Duration = Duration::from_secs(60);
+/// A message whose pane's box was taken as it was being written is tried again after this long, once the box reads clear.
+const BOX_AGAIN: Duration = Duration::from_secs(1);
+/// A message written into a pane that is in no turn, and not in its transcript after this long, was not read, and that is said.
+const NOT_READ_AFTER: Duration = Duration::from_secs(90);
+/// A message taken from the queue whose write never reported back (its thread died) is queued again after this long.
+const UNFINISHED_AFTER: Duration = Duration::from_secs(120);
 
 /// THE DIRECTIVE, and it is deliberately hard to trip by accident.
 ///
@@ -1422,72 +1572,313 @@ fn withdraw_directive(text: &str) -> Option<(usize, String)> {
 
 /// Per-pane FIFO. FIFO matters: two rings queued behind a busy pane must arrive in the order they
 /// were sent, or the gate has traded a splice for a reordering.
-struct Inbox(Mutex<HashMap<String, VecDeque<Queued>>>);
+///
+/// THE LIST IS ON DISK (`waiting.rs`), written on every change. Taking a message moves it to the shelf (`Given`), and it leaves the
+/// file only when its pane's transcript carries it (`follow`), so a close, a crash or a restart between the two loses nothing. The
+/// shelf's lock is taken inside the queue's, never the other way round.
+struct Inbox(Mutex<HashMap<String, VecDeque<Queued>>>, Mutex<Shelf>);
 
 impl Inbox {
     fn new() -> Self {
-        Inbox(Mutex::new(HashMap::new()))
+        Inbox(Mutex::new(HashMap::new()), Mutex::new(Shelf::default()))
+    }
+    fn queues(&self) -> std::sync::MutexGuard<'_, HashMap<String, VecDeque<Queued>>> {
+        harvest_guard::recover(self.0.lock())
+    }
+    fn shelf(&self) -> std::sync::MutexGuard<'_, Shelf> {
+        harvest_guard::recover(self.1.lock())
+    }
+    /// Write the list: for each pane what is given first, then its queue, which is the order they go in. No file (a test, or a file
+    /// this run must not write over): nothing.
+    fn save(&self, m: &HashMap<String, VecDeque<Queued>>, s: &Shelf) {
+        let Some(file) = s.file.as_deref() else { return };
+        let mut all: Vec<waiting::Saved> = s
+            .given
+            .iter()
+            .map(|g| {
+                let point = g.point.clone();
+                g.it.saved(&g.pane, point.map(|p| waiting::SavedGiven { transcript: p.transcript, from: p.from }))
+            })
+            .collect();
+        let mut panes: Vec<&String> = m.keys().collect();
+        panes.sort();
+        for pane in panes {
+            all.extend(m[pane].iter().map(|it| it.saved(pane, None)));
+        }
+        if let Err(e) = write_registry(file, &all) {
+            registry_unusable(&format!("a waiting message is not on disk: {e}; it is still held here, and a restart now would lose it"));
+        }
+    }
+    /// Take the last run's list, and keep this run's in `file`. Returns the rows to say. A message that had been given is checked
+    /// against its transcript (`look`): dropped if it was read, else queued again saying it may be a repeat. The app's own passing
+    /// lines (a keep-warm, a slash command, the restart line) are for the run that queued them and are let go.
+    fn restore(&self, saved: Vec<waiting::Saved>, file: Option<PathBuf>, now: Instant, wall_ms: u64, look: &mut dyn FnMut(&Path, &mut u64, &str) -> bool) -> Vec<String> {
+        let mut m = self.queues();
+        let mut s = self.shelf();
+        s.file = file;
+        let (mut rows, mut kept, mut repeats) = (Vec::new(), BTreeMap::<String, usize>::new(), 0);
+        for w in saved {
+            if w.withdrawn || w.label == KEEP_WARM_LABEL || w.text == RESTART_LINE || native_door::is_command(&w.text) {
+                rows.push(format!("NOT KEPT ACROSS THE RESTART -> {} ({}): {}", short_id(&w.pane), if w.withdrawn { "withdrawn before it was given" } else { "it was for the run that queued it" }, w.label));
+                continue;
+            }
+            let began = w.given.as_ref().is_some_and(|g| g.transcript.is_some());
+            if let Some(waiting::SavedGiven { transcript: Some(t), mut from }) = w.given.clone() {
+                if look(&t, &mut from, &w.text) {
+                    continue;
+                }
+            }
+            let mut it = Queued::new(w.text, w.label, now);
+            it.queued_ms = w.queued_ms;
+            it.queued_at = now.checked_sub(Duration::from_millis(wall_ms.saturating_sub(w.queued_ms))).unwrap_or(now);
+            it.ring_from = w.ring_from;
+            it.reads.text = u32::from(w.saw_text);
+            it.repeat = w.repeat;
+            if began {
+                it.may_be_a_repeat();
+            }
+            repeats += usize::from(it.repeat);
+            *kept.entry(w.pane.clone()).or_default() += 1;
+            m.entry(w.pane).or_default().push_back(it);
+        }
+        if !kept.is_empty() {
+            let each: Vec<String> = kept.iter().map(|(p, n)| format!("{n} for {}", short_id(p))).collect();
+            rows.push(format!(
+                "KEPT ACROSS THE RESTART: {} waiting ({}); each is given when its pane is awake and ready{}",
+                kept.values().sum::<usize>(),
+                each.join(", "),
+                if repeats > 0 { format!("; {repeats} may be a repeat and say so") } else { String::new() }
+            ));
+        }
+        self.save(&m, &s);
+        rows
+    }
+    /// Is another message for this pane still to go in: queued and not withdrawn, or being written now?
+    fn others_first(&self, pane: &str) -> bool {
+        let m = self.queues();
+        m.get(pane).is_some_and(|q| q.iter().any(|it| !it.withdrawn)) || self.shelf().given.iter().any(|g| g.pane == pane && !g.written)
+    }
+    /// Take one message out of the queue and onto the shelf, on disk before it is handed out.
+    fn hand_out(&self, m: &HashMap<String, VecDeque<Queued>>, pane: &str, it: Queued, now: Instant) {
+        let mut s = self.shelf();
+        let id = s.next_id;
+        s.next_id += 1;
+        s.given.push(Given { id, pane: pane.to_string(), it, from_queue: true, at: now, point: None, written: false, quiet_since: None, told: false });
+        self.save(m, &s);
+    }
+    /// A write is about to start. The message the drain took is found by its text; a message written directly is put on the shelf
+    /// here, if it is one a seat sent. None: nothing follows this write.
+    fn begin_write(&self, pane: &str, text: &str, point: WritePoint, now: Instant) -> Option<u64> {
+        let m = self.queues();
+        let mut s = self.shelf();
+        let head = waiting::head(text);
+        let i = match s.given.iter().position(|g| g.pane == pane && g.from_queue && g.point.is_none() && waiting::head(&g.it.text) == head) {
+            Some(i) => i,
+            None if waiting::from_a_seat(text) => {
+                let id = s.next_id;
+                s.next_id += 1;
+                let label = text.chars().take(110).collect();
+                let it = Queued::new(text.to_string(), label, now);
+                s.given.push(Given { id, pane: pane.to_string(), it, from_queue: false, at: now, point: None, written: false, quiet_since: None, told: false });
+                s.given.len() - 1
+            }
+            None => return None,
+        };
+        s.given[i].point = Some(point);
+        s.given[i].at = now;
+        let id = s.given[i].id;
+        self.save(&m, &s);
+        Some(id)
+    }
+    /// The write is over. Written: it stays on the shelf until its transcript carries it (one with no send stamp, or no transcript
+    /// to look in, is done now). Box taken: back to the front of its queue, whoever was writing it. Failed: back to the front if it
+    /// came from the queue, else let go, because its sender is told.
+    fn end_write(&self, id: u64, out: &Result<Submit, Unwritten>, now: Instant) {
+        let mut m = self.queues();
+        let mut s = self.shelf();
+        let Some(i) = s.given.iter().position(|g| g.id == id) else { return };
+        match out {
+            Ok(_) => {
+                let g = &mut s.given[i];
+                if waiting::from_a_seat(&g.it.text) && g.point.as_ref().is_some_and(|p| p.transcript.is_some()) {
+                    g.written = true;
+                    g.at = now;
+                } else {
+                    s.given.remove(i);
+                }
+            }
+            Err(why) => {
+                let mut g = s.given.remove(i);
+                match why {
+                    Unwritten::Taken(c) => {
+                        g.it.reads.note(*c);
+                        g.it.not_before = Some(now + BOX_AGAIN);
+                        Self::put_front(&mut m, &g.pane, g.it, now);
+                    }
+                    _ if !g.from_queue => {}
+                    failed => {
+                        if matches!(failed, Unwritten::Partly(_)) {
+                            g.it.may_be_a_repeat();
+                        }
+                        g.it.not_before = Some(now + WRITE_AGAIN);
+                        Self::put_front(&mut m, &g.pane, g.it, now);
+                    }
+                }
+            }
+        }
+        self.save(&m, &s);
+    }
+    fn put_front(m: &mut HashMap<String, VecDeque<Queued>>, pane: &str, mut it: Queued, now: Instant) {
+        it.wait_from = now;
+        it.in_dialog = false;
+        it.text_since = None;
+        it.text_told = false;
+        m.entry(pane.to_string()).or_default().push_front(it);
+    }
+    /// The drain panicked on this pane: what it had taken and not finished writing goes back to the front.
+    fn put_back_unfinished(&self, pane: &str, now: Instant) {
+        self.put_back_where(now, &|g| g.pane == pane && g.from_queue && !g.written);
+    }
+    fn put_back_where(&self, now: Instant, which: &dyn Fn(&Given) -> bool) -> Vec<String> {
+        let mut m = self.queues();
+        let mut s = self.shelf();
+        let (back, stay): (Vec<Given>, Vec<Given>) = std::mem::take(&mut s.given).into_iter().partition(|g| which(g));
+        s.given = stay;
+        let labels: Vec<String> = back.iter().map(|g| g.it.label.clone()).collect();
+        // last first, so the first given is the first in the queue again
+        for mut g in back.into_iter().rev() {
+            if g.point.is_some() {
+                g.it.may_be_a_repeat();
+            }
+            Self::put_front(&mut m, &g.pane, g.it, now);
+        }
+        if !labels.is_empty() {
+            self.save(&m, &s);
+        }
+        labels
+    }
+    /// Look for every message given to this pane in its transcript (`look`, asked with no lock held). `child` is the pane's live
+    /// child: None when it has none, Some(pid) otherwise. A message whose child is gone and whose transcript does not carry it was
+    /// lost with that session, so it is queued again.
+    fn follow(&self, pane: &str, child: Option<Option<u32>>, working: bool, now: Instant, look: &mut dyn FnMut(&Path, &mut u64, &str) -> bool) -> Vec<Followed> {
+        let asked: Vec<(u64, PathBuf, u64, String)> = self
+            .shelf()
+            .given
+            .iter()
+            .filter(|g| g.pane == pane && g.written)
+            .filter_map(|g| g.point.as_ref().and_then(|p| Some((g.id, p.transcript.clone()?, p.from, g.it.text.clone()))))
+            .collect();
+        let answers: Vec<(u64, u64, bool)> = asked
+            .into_iter()
+            .map(|(id, t, mut from, text)| {
+                let seen = look(&t, &mut from, &text);
+                (id, from, seen)
+            })
+            .collect();
+        let mut out = Vec::new();
+        let mut lost = Vec::new();
+        {
+            let m = self.queues();
+            let mut s = self.shelf();
+            let before = s.given.len();
+            for (id, from, seen) in answers {
+                let Some(i) = s.given.iter().position(|g| g.id == id) else { continue };
+                if seen {
+                    let g = s.given.remove(i);
+                    if g.told {
+                        out.push(Followed::ReadLate { label: g.it.label });
+                    }
+                    continue;
+                }
+                let g = &mut s.given[i];
+                let pid = g.point.as_mut().map(|p| {
+                    p.from = from;
+                    p.pid
+                });
+                if child != pid {
+                    lost.push(id);
+                    continue;
+                }
+                g.quiet_since = if working { None } else { g.quiet_since.or(Some(now)) };
+                if !g.told && g.quiet_since.is_some_and(|t| now.saturating_duration_since(t) >= NOT_READ_AFTER) {
+                    g.told = true;
+                    out.push(Followed::NotRead { label: g.it.label.clone(), secs: now.saturating_duration_since(g.at).as_secs() });
+                }
+            }
+            if s.given.len() != before {
+                self.save(&m, &s);
+            }
+        }
+        let again = self.put_back_where(now, &|g| {
+            lost.contains(&g.id) || (g.pane == pane && !g.written && now.saturating_duration_since(g.at) >= UNFINISHED_AFTER)
+        });
+        out.extend(again.into_iter().map(|label| Followed::Again { label }));
+        out
     }
     fn push(&self, pane: &str, text: String, label: String, now: Instant) -> usize {
-        let mut m = self.0.lock().unwrap();
+        let mut m = self.queues();
         let q = m.entry(pane.to_string()).or_default();
-        q.push_back(Queued { text, label, queued_at: now, wait_from: now, reads: Reads::default(), in_dialog: false, text_since: None, text_told: false, withdrawn: false, ring_from: None });
-        q.len()
+        q.push_back(Queued::new(text, label, now));
+        let depth = q.len();
+        self.save(&m, &self.shelf());
+        depth
     }
-    /// Is the message at the head of this pane's queue a slash command (`native_door::is_command`)? An empty queue is not; a
-    /// lock that cannot be taken answers yes, so the drain holds rather than skips.
+    /// Is the message at the head of this pane's queue a slash command (`native_door::is_command`)? An empty queue is not.
     fn head_is_command(&self, pane: &str) -> bool {
-        let Ok(m) = self.0.lock() else { return true };
+        let m = self.queues();
         m.get(pane).and_then(|q| q.front()).is_some_and(|h| native_door::is_command(&h.text))
     }
     fn depth(&self, pane: &str) -> usize {
-        self.0.lock().map(|m| m.get(pane).map_or(0, |q| q.len())).unwrap_or(0)
+        self.queues().get(pane).map_or(0, |q| q.len())
     }
+    /// Every pane with a queue, or with a message given to it and not yet shown to have been read.
     fn panes(&self) -> Vec<String> {
-        self.0.lock().map(|m| m.keys().cloned().collect()).unwrap_or_default()
+        let m = self.queues();
+        let all: BTreeSet<String> = m.keys().cloned().chain(self.shelf().given.iter().map(|g| g.pane.clone())).collect();
+        all.into_iter().collect()
     }
     /// L295: marks the queued message whose text is exactly `msg` as a pane's call_librarian ring from `letter`. The newest match
     /// wins (the text carries its send stamp to the second, so two equal texts are one sender's same second). Returns whether one was found.
     fn mark_ring(&self, pane: &str, msg: &str, letter: &str) -> bool {
-        let Ok(mut m) = self.0.lock() else { return false };
-        let Some(q) = m.get_mut(pane) else { return false };
-        match q.iter_mut().rev().find(|it| it.text == msg) {
-            Some(it) => {
-                it.ring_from = Some(letter.to_string());
-                true
-            }
-            None => false,
-        }
+        let mut m = self.queues();
+        let Some(it) = m.get_mut(pane).and_then(|q| q.iter_mut().rev().find(|it| it.text == msg)) else { return false };
+        it.ring_from = Some(letter.to_string());
+        self.save(&m, &self.shelf());
+        true
     }
     /// L295: the first queued STOP or HOLD for this pane that `interrupt_take` says to take now, removed from the queue wherever it
     /// sits (a STOP does not wait behind the FIFO head). Returns (text, label, send Esc first, how long it waited). Withdrawn
     /// messages are never taken.
     fn take_interrupt(&self, pane: &str, decision: Interrupt, now: Instant) -> Option<(String, String, bool, Duration)> {
-        let mut m = self.0.lock().ok()?;
+        let mut m = self.queues();
         let q = m.get_mut(pane)?;
         let (i, esc) = q.iter().enumerate().find_map(|(i, it)| {
-            if it.withdrawn || interrupt_marker(&it.text).is_none() {
+            if it.held_back(now) || it.withdrawn || interrupt_marker(&it.text).is_none() {
                 return None;
             }
             interrupt_take(decision, it.reads.text > 0).map(|esc| (i, esc))
         })?;
         let it = q.remove(i)?;
-        Some((it.text, it.label, esc, now.saturating_duration_since(it.queued_at)))
+        let out = (it.text.clone(), it.label.clone(), esc, now.saturating_duration_since(it.queued_at));
+        self.hand_out(&m, pane, it, now);
+        Some(out)
     }
     /// Newest order wins: the first queued chair order (`supersedes`) for this pane that `interrupt_take` says to take now, by the
     /// rule `supersede_decision` gave, removed from the queue wherever it sits. The same shape as `take_interrupt`. A ring, a visit
     /// or a notice is never taken here. Returns (text, label, send Esc first, how long it waited).
     fn take_order(&self, pane: &str, decision: Interrupt, now: Instant) -> Option<(String, String, bool, Duration)> {
-        let mut m = self.0.lock().ok()?;
+        let mut m = self.queues();
         let q = m.get_mut(pane)?;
         let (i, esc) = q.iter().enumerate().find_map(|(i, it)| {
-            if it.withdrawn || !supersedes(&it.text) {
+            if it.held_back(now) || it.withdrawn || !supersedes(&it.text) {
                 return None;
             }
             interrupt_take(decision, it.reads.text > 0).map(|esc| (i, esc))
         })?;
         let it = q.remove(i)?;
-        Some((it.text, it.label, esc, now.saturating_duration_since(it.queued_at)))
+        let out = (it.text.clone(), it.label.clone(), esc, now.saturating_duration_since(it.queued_at));
+        self.hand_out(&m, pane, it, now);
+        Some(out)
     }
     /// Record one composer reading against every message waiting for this pane. Returns the dialog when this reading BEGINS a
     /// dialog hold: it saw one, and the head of the queue had not. That is the one board row a hold gets; every later tick of the
@@ -1502,9 +1893,11 @@ impl Inbox {
     /// text ends it and starts the bounded wait again. So a forced delivery takes a whole bound with no text read in it, and one
     /// frame the gate could not read, caught while he types, forces nothing.
     fn note_reading_at(&self, pane: &str, c: Composer, now: Instant) -> Option<Dialog> {
-        let mut m = self.0.lock().ok()?;
+        let mut m = self.queues();
         let q = m.get_mut(pane)?;
         let begins = c.dialog().filter(|_| q.front().is_some_and(|h| !h.in_dialog));
+        // the first reading of text is on disk too: a message that waited behind his line never sends Esc, across a restart as well
+        let first_text = text_holds(Some(c)) && q.iter().any(|it| it.reads.text == 0);
         for it in q.iter_mut() {
             it.reads.note(c);
             if it.in_dialog && c.dialog().is_none() {
@@ -1521,13 +1914,16 @@ impl Inbox {
                 _ => {}
             }
         }
+        if first_text {
+            self.save(&m, &self.shelf());
+        }
         begins
     }
     /// The text hold at the head of this pane's queue that has just passed the bound: (how many wait, how long the box has read
     /// as text). Some once a hold, when the box has read as text for a whole `MAX_HOLD_MS` with a message waiting; None on every
     /// tick before and after. This is the one board row that hold gets (`text_hold_row`).
     fn text_hold_to_tell(&self, pane: &str, now: Instant) -> Option<(usize, Duration)> {
-        let mut m = self.0.lock().ok()?;
+        let mut m = self.queues();
         let q = m.get_mut(pane)?;
         let depth = q.len();
         let head = q.front_mut()?;
@@ -1540,25 +1936,25 @@ impl Inbox {
     }
     /// What is waiting, a row a pane: (pane, how many, how long the oldest has waited, what the head waits on). For the strip that
     /// shows him a message is waiting (`messages_waiting`); withdrawn messages are not counted, and a pane with none is left out.
+    /// A message given and not yet shown to have been read is counted, as it is on disk, and waits on its pane.
     fn waiting(&self, now: Instant) -> Vec<(String, usize, Duration, WaitsOn)> {
-        let Ok(m) = self.0.lock() else { return Vec::new() };
-        let mut out: Vec<_> = m
-            .iter()
-            .filter_map(|(pane, q)| {
-                let mut live = q.iter().filter(|it| !it.withdrawn);
-                let head = live.next()?;
-                let on = if head.in_dialog {
-                    WaitsOn::Dialog
-                } else if head.text_since.is_some() {
-                    WaitsOn::Text
-                } else {
-                    WaitsOn::Pane
+        let m = self.queues();
+        let s = self.shelf();
+        let panes: BTreeSet<&String> = m.keys().chain(s.given.iter().map(|g| &g.pane)).collect();
+        panes
+            .into_iter()
+            .filter_map(|pane| {
+                let queued: Vec<&Queued> = m.get(pane).map(|q| q.iter().filter(|it| !it.withdrawn).collect()).unwrap_or_default();
+                let given: Vec<&Queued> = s.given.iter().filter(|g| g.pane == *pane).map(|g| &g.it).collect();
+                let oldest = given.iter().chain(&queued).map(|it| it.queued_at).min()?;
+                let on = match queued.first() {
+                    Some(head) if head.in_dialog => WaitsOn::Dialog,
+                    Some(head) if head.text_since.is_some() => WaitsOn::Text,
+                    _ => WaitsOn::Pane,
                 };
-                Some((pane.clone(), 1 + live.count(), now.saturating_duration_since(head.queued_at), on))
+                Some((pane.clone(), queued.len() + given.len(), now.saturating_duration_since(oldest), on))
             })
-            .collect();
-        out.sort_by(|a, b| a.0.cmp(&b.0));
-        out
+            .collect()
     }
     /// Mark EVERY message currently queued for this pane as withdrawn, and report what was marked
     /// so the caller can write a row per message. Nothing is removed: see `Queued::withdrawn`.
@@ -1567,16 +1963,12 @@ impl Inbox {
     /// of wrongness this room keeps finding under rocks.
     fn withdraw_all(&self, pane: &str, now: Instant) -> Vec<(String, Duration)> {
         let mut out = Vec::new();
-        if let Ok(mut m) = self.0.lock() {
-            if let Some(q) = m.get_mut(pane) {
-                for it in q.iter_mut() {
-                    if !it.withdrawn {
-                        it.withdrawn = true;
-                        out.push((it.label.clone(), now.saturating_duration_since(it.queued_at)));
-                    }
-                }
-            }
+        let mut m = self.queues();
+        for it in m.get_mut(pane).into_iter().flatten().filter(|it| !it.withdrawn) {
+            it.withdrawn = true;
+            out.push((it.label.clone(), now.saturating_duration_since(it.queued_at)));
         }
+        self.save(&m, &self.shelf());
         out
     }
 
@@ -1585,12 +1977,13 @@ impl Inbox {
     /// message: it would take every other seat's queued packet for that pane down with it. The tail is
     /// the only place a message pushed a moment ago can be, since `push` appends under the same lock.
     fn withdraw_tail_if(&self, pane: &str, label: &str) -> bool {
-        let Ok(mut m) = self.0.lock() else { return false };
+        let mut m = self.queues();
         let Some(it) = m.get_mut(pane).and_then(|q| q.back_mut()) else { return false };
         if it.withdrawn || it.label != label {
             return false;
         }
         it.withdrawn = true;
+        self.save(&m, &self.shelf());
         true
     }
 
@@ -1604,12 +1997,13 @@ impl Inbox {
     /// AN UN-WITHDRAWN HEAD IS NEVER TOUCHED. That is constraint 2 and it outranks the fix: this
     /// is the queue every dispatch uses.
     fn take_withdrawn(&self, pane: &str, now: Instant) -> Option<(String, Duration)> {
-        let mut m = self.0.lock().ok()?;
+        let mut m = self.queues();
         let q = m.get_mut(pane)?;
         if !q.front()?.withdrawn {
             return None;
         }
         let it = q.pop_front()?;
+        self.save(&m, &self.shelf());
         Some((it.label, now.saturating_duration_since(it.queued_at)))
     }
 
@@ -1620,21 +2014,24 @@ impl Inbox {
         if !matches!(exit, pane_exit::ExitGate::Refuse(_)) {
             return Vec::new();
         }
-        let Ok(mut m) = self.0.lock() else { return Vec::new() };
-        m.remove(pane)
+        let mut m = self.queues();
+        let Some(gone) = m.remove(pane) else { return Vec::new() };
+        self.save(&m, &self.shelf());
+        Some(gone)
             .map(|q| q.into_iter().map(|it| (it.text, it.label, now.saturating_duration_since(it.queued_at), it.withdrawn)).collect())
             .unwrap_or_default()
+    }
+
+    /// How long the message at the head has waited since its wait last began. Nothing queued: no time.
+    fn head_waited(&self, pane: &str, now: Instant) -> Duration {
+        self.queues().get(pane).and_then(|q| q.front()).map_or(Duration::ZERO, |h| now.saturating_duration_since(h.wait_from))
     }
 
     /// D424: the pane's one automatic reopen is done. Every message waiting for it starts its bounded hold again from now,
     /// so the reopened child is waited for on its own terms.
     fn restart_wait(&self, pane: &str, now: Instant) {
-        if let Ok(mut m) = self.0.lock() {
-            if let Some(q) = m.get_mut(pane) {
-                for it in q.iter_mut() {
-                    it.wait_from = now;
-                }
-            }
+        for it in self.queues().get_mut(pane).into_iter().flatten() {
+            it.wait_from = now;
         }
     }
 
@@ -1662,14 +2059,14 @@ impl Inbox {
         now: Instant,
         enabled: bool,
     ) -> Option<(String, String, Option<Forced>, Reads, Option<String>)> {
-        let mut m = self.0.lock().ok()?;
+        let mut m = self.queues();
         let q = m.get_mut(pane)?;
         let head = q.front()?;
         // DEFENCE IN DEPTH. `drain_inboxes` clears withdrawn heads before it ever gets here, so
         // this is unreachable in the shipped path -- and it is the guard that makes "a withdrawn
         // message cannot be delivered" a property of the INBOX rather than of one caller
         // remembering to ask first. The drain is not the only thing that has ever called this.
-        if head.withdrawn {
+        if head.withdrawn || head.held_back(now) {
             return None;
         }
         // AN OPEN DIALOG HOLDS, without the bound and whatever the gate or its switch says: the pane is waiting on his answer, and
@@ -1692,7 +2089,9 @@ impl Inbox {
                     Drain::Forced(why) => Some(why),
                     _ => None,
                 };
-                Some((it.text, it.label, why, it.reads, it.ring_from))
+                let out = (it.text.clone(), it.label.clone(), why, it.reads, it.ring_from.clone());
+                self.hand_out(&m, pane, it, now);
+                Some(out)
             }
         }
     }
@@ -1700,8 +2099,8 @@ impl Inbox {
 
 /// The live screen, or None. None is UNKNOWN and unknown holds (bounded) — never "ready".
 fn live_screen(emus: &PaneEmus, pane_id: &str) -> Option<(Vec<String>, Vec<String>, Duration)> {
-    let arc = { emus.0.lock().ok()?.get(pane_id).cloned()? };
-    let e = arc.lock().ok()?;
+    let arc = { harvest_guard::recover(emus.0.lock()).get(pane_id).cloned()? };
+    let e = harvest_guard::recover(arc.lock());
     let screen = e.parser.screen();
     // BOTH VIEWS COME FROM ONE LOCK AND ONE SCREEN. Reading the grid twice would let a redraw land
     // between them, and the whole point here is to compare what was drawn against what was typed.
@@ -1737,7 +2136,7 @@ fn pane_state(emus: &PaneEmus, pane_id: &str) -> (PaneGate, bool, bool, Composer
                 interrupted_reading(
                     pane_gate(read_stamp(pane_id), Some((&lines, quiet))),
                     stamp_written_at(pane_id),
-                    interrupted_at().lock().ok().and_then(|m| m.get(pane_id).copied()),
+                    harvest_guard::recover(interrupted_at().lock()).get(pane_id).copied(),
                 ),
                 composer.is_empty(),
                 pane_idle_for_delivery(&lines, &typed, quiet),
@@ -1809,6 +2208,27 @@ fn native_holds_anyway(cut_pending: bool, command: bool) -> bool {
 /// D694 item 1: what a drain row adds when a ring went through an open native door without waiting for the turn to end.
 const NATIVE_NO_WAIT: &str = " [native door: the end of its turn was not waited for]";
 
+/// Does this message cut into a running turn as a newer order? Never at the librarian: a ring there waits for its turn to end, as
+/// every other ring does. A STOP or HOLD is not decided here and still goes at once. PURE.
+fn cuts_in(pane: &str, msg: &str) -> bool {
+    supersedes(msg) && pane != LIBRARIAN_SID
+}
+
+/// Does this message pass a cut that is pending on the pane? Only a STOP or HOLD, and only while a turn is running: the cut is then
+/// still waiting for that turn to end, and the STOP is meant for that turn. `Working` is a prompt's own stamp and never a /compact's,
+/// so a STOP never lands in a compact that is running. PURE.
+fn passes_a_pending_cut(msg: &str, gate: PaneGate) -> bool {
+    interrupt_marker(msg).is_some() && gate == PaneGate::Working
+}
+
+/// What a sender is told, and the board, when text or a dialog appeared in the input box between the gate's reading and the paste.
+/// The message is already back at the front of its queue (`Inbox::end_write`).
+fn still_waiting(app: &AppHandle, pane: &str, preview: &str) -> String {
+    let short = short_id(pane);
+    chair_audit(app, format!("QUEUED -> {short} ({} waiting, its input box was taken just before the paste; nothing was pasted): {preview}", app.state::<Inbox>().depth(pane)));
+    format!("queued for {short} — its input box was taken just before the paste, so nothing was pasted; it delivers when the box is clear")
+}
+
 /// The one call every delivery site makes before it writes. `Some(reply)` means the message was
 /// QUEUED and the caller must return that reply instead of writing; `None` means go ahead.
 fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Option<String> {
@@ -1826,6 +2246,14 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
             return Some(format!("queued for {} — its child exited and the app is reopening it once; it delivers when the reopened pane is ready", short_id(pane_id)));
         }
         pane_exit::ExitGate::Open => {}
+    }
+    // Nothing is written into a pane that is about to be compacted, or is being: every road below would, once its stamp says ready and
+    // its box is empty. The one exception is a STOP for a turn that is still running (`passes_a_pending_cut`).
+    if !passes_a_pending_cut(msg, pane_state(&app.state::<PaneEmus>(), pane_id).0) {
+        if let Some(held) = hold_for_pending_cut(app, pane_id, msg, preview) {
+            // a caller reads "queued for" as in the queue, and anything else as refused
+            return Some(format!("queued for {} — {held}", short_id(pane_id)));
+        }
     }
     // L295: a STOP or HOLD from the chair or the librarian (`interrupt_marker`) is decided by `interrupt_decision`, never queued
     // behind a running turn. Every other message goes on below exactly as before.
@@ -1889,12 +2317,14 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
     }
     // D694 item 1: an open native door with an empty composer does not wait for the seat's turn to end; the write goes now.
     // A cut pending on the seat, or a slash command (which is pasted), still waits (`native_holds_anyway`).
-    if native_skips_wait(pane_id, box_empty) && !native_holds_anyway(cut_pending(pane_id), native_door::is_command(msg)) {
+    // Nor does it pass a message that is still to go in: two for one pane arrive in the order they were sent. A newer order may.
+    let behind = !cuts_in(pane_id, msg) && app.state::<Inbox>().others_first(pane_id);
+    if !behind && native_skips_wait(pane_id, box_empty) && !native_holds_anyway(cut_pending(pane_id), native_door::is_command(msg)) {
         return None;
     }
     // Newest order wins: a chair order that the open native door above did not take is not queued behind a busy turn. The Esc path,
     // with every guard a STOP has and one more: a git step running on screen is never cut (`supersede_decision`). A cut pending waits.
-    if supersedes(msg) && !cut_pending(pane_id) {
+    if cuts_in(pane_id, msg) && !cut_pending(pane_id) {
         let short = short_id(pane_id);
         // L307: no Esc to a native seat for an ordinary order (`esc_allowed`); a STOP above keeps its Esc
         let letter = read_letters().get(pane_id).cloned();
@@ -1923,7 +2353,7 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
         }
     }
     // waited = 0 at the door, so this can only ever say Deliver or Hold here
-    if drain_decision(gate, box_empty, screen_idle, Duration::ZERO, enabled) == Drain::Deliver {
+    if !behind && drain_decision(gate, box_empty, screen_idle, Duration::ZERO, enabled) == Drain::Deliver {
         return None;
     }
     let depth = app.state::<Inbox>().push(pane_id, msg.to_string(), preview.to_string(), Instant::now());
@@ -1965,7 +2395,7 @@ fn send_esc_and_settle(app: &AppHandle, pane_id: &str) -> Result<(Duration, bool
     let t0 = Instant::now();
     {
         let panes = app.state::<Panes>();
-        let mut map = panes.0.lock().map_err(|_| "the pane table is poisoned".to_string())?;
+        let mut map = harvest_guard::recover(panes.0.lock());
         let sess = map.get_mut(pane_id).ok_or_else(|| "pane not found".to_string())?;
         sess.writer.write_all(b"\x1b").map_err(|e| e.to_string())?;
         sess.writer.flush().map_err(|e| e.to_string())?;
@@ -2369,28 +2799,82 @@ fn drain_panic_due(last: Option<Instant>, now: Instant) -> bool {
 static DRAIN_PANIC_LAST: std::sync::OnceLock<Mutex<HashMap<String, Instant>>> = std::sync::OnceLock::new();
 
 /// A caught drain panic, said where it can be read: the persist log and the board, rate-limited per
-/// pane. The queue itself is untouched: the message that was being handled stays queued (a panic
-/// before the take leaves it; one after the write has already written its row or not), and the next
-/// tick tries again.
+/// pane. No message is lost to it: a panic before the take leaves the message queued, and one after it puts the message back
+/// (`Inbox::put_back_unfinished`), and the next tick tries again.
 fn report_drain_panic(app: &AppHandle, pane: &str, why: &str) {
     let now = Instant::now();
-    let due = DRAIN_PANIC_LAST
-        .get_or_init(|| Mutex::new(HashMap::new()))
-        .lock()
-        .map(|mut m| {
-            let due = drain_panic_due(m.get(pane).copied(), now);
-            if due {
-                m.insert(pane.to_string(), now);
-            }
-            due
-        })
-        .unwrap_or(true);
+    let due = {
+        let mut m = harvest_guard::recover(DRAIN_PANIC_LAST.get_or_init(|| Mutex::new(HashMap::new())).lock());
+        let due = drain_panic_due(m.get(pane).copied(), now);
+        if due {
+            m.insert(pane.to_string(), now);
+        }
+        due
+    };
     if due {
         plog(&format!("DRAIN PANICKED pane={pane} — {why}; caught, the drain goes on with the other panes and retries this one next tick"));
         chair_audit(app, format!(
             "DRAIN PANICKED -> {} (caught; its queue is kept and retried every tick; said at most once a minute): {}",
             short_id(pane), why
         ));
+    }
+}
+
+/// What the drain does for a pane that is not awake. PURE. One being started again, one that is kept, and a fixed seat will be back:
+/// their messages wait. So do they when the kept list cannot be read (`kept` None). Any other pane was closed for good.
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
+enum Absent {
+    Awake,
+    Wait,
+    Closed,
+}
+
+fn absent_pane(in_map: bool, respawning: bool, kept: Option<bool>) -> Absent {
+    if respawning {
+        Absent::Wait
+    } else if in_map {
+        Absent::Awake
+    } else if kept == Some(false) {
+        Absent::Closed
+    } else {
+        Absent::Wait
+    }
+}
+
+/// How long a pane that is not kept may be out of the pane list before its messages are refused: a restart by hand takes it out and
+/// puts it back.
+const CLOSED_AFTER: Duration = Duration::from_secs(30);
+
+/// The row for a message from the queue that was not written, in place of the DELIVERED row. None: it was written.
+fn unwritten_row(short: &str, wrote: &Result<Submit, String>, label: &str) -> Option<String> {
+    match wrote {
+        Ok(Submit::Waiting) => Some(format!(
+            "STILL WAITING -> {short} (its input box was taken just before the paste; nothing was pasted, and it goes when the box is clear): {label}"
+        )),
+        Err(e) => Some(format!("NOT DELIVERED -> {short} (the write failed: {e}; the message is kept and tried again in {} s): {label}", WRITE_AGAIN.as_secs())),
+        Ok(_) => None,
+    }
+}
+
+/// The board row for what `Inbox::follow` found. PURE.
+fn followed_row(short: &str, f: &Followed) -> String {
+    match f {
+        Followed::NotRead { label, secs } => format!(
+            "NOT READ -> {short}: written into the pane {secs} s ago and not in its transcript, and the pane is in no turn. Look at its \
+             input box: if the text is there, press Enter; do not send it again. It is kept, and is given again if the session restarts: {label}"
+        ),
+        Followed::ReadLate { label } => format!("READ AFTER ALL -> {short}: {label}"),
+        Followed::Again { label } => format!(
+            "QUEUED AGAIN -> {short}: its session ended before the message was seen in its transcript, so it is given again and says it may be a repeat: {label}"
+        ),
+    }
+}
+
+/// One look at every message given to this pane, and a board row for each that was not read or was lost with its session.
+fn follow_given(app: &AppHandle, pane: &str, child: Option<Option<u32>>) {
+    let working = pane_state(&app.state::<PaneEmus>(), pane).0 == PaneGate::Working;
+    for f in app.state::<Inbox>().follow(pane, child, working, Instant::now(), &mut waiting::seen) {
+        chair_audit(app, followed_row(short_id(pane), &f));
     }
 }
 
@@ -2426,6 +2910,13 @@ fn drain_inboxes(app: &AppHandle) {
         // D424: THE EXIT GATE, before any reading: a child that exited with nothing reopening it has every message refused
         // by name and told to its sender; one whose reopen is running holds, and nothing is taken for it this tick.
         let exit = exit_gate_for(app, &pane);
+        let child = harvest_guard::recover(app.state::<Panes>().0.lock()).get(&pane).map(|s| s.pid);
+        let refused = matches!(exit, pane_exit::ExitGate::Refuse(_));
+        // what was given to this pane: read, unread, or lost with its session. Before the refusal, so a lost one is refused by name
+        // too, and never while a reopen is running, whose child is not the one it will have.
+        if exit != pane_exit::ExitGate::AwaitReopen {
+            follow_given(app, &pane, child.filter(|_| !refused));
+        }
         for (text, label, waited, withdrawn) in app.state::<Inbox>().take_refused(&pane, exit, Instant::now()) {
             if withdrawn {
                 chair_audit(app, format!(
@@ -2442,6 +2933,21 @@ fn drain_inboxes(app: &AppHandle) {
         }
         if exit != pane_exit::ExitGate::Open {
             return;
+        }
+        // A pane that is not awake: nothing can be written, and nothing is lost for it. The wait is not counted.
+        let kept = || kept_checked().ok().map(|k| is_kept_or_fixed(&pane, &k));
+        match absent_pane(child.is_some(), respawning(&pane), if child.is_some() { None } else { kept() }) {
+            Absent::Awake => {}
+            Absent::Wait => {
+                app.state::<Inbox>().restart_wait(&pane, Instant::now());
+                return;
+            }
+            Absent::Closed => {
+                if app.state::<Inbox>().head_waited(&pane, Instant::now()) >= CLOSED_AFTER {
+                    refuse_for_a_closed_pane(app, &pane);
+                }
+                return;
+            }
         }
         // L218 (A's read, item 1): a pane with a cut pending takes nothing from its inbox until the cut is confirmed or dropped.
         if cut_pending(&pane) {
@@ -2463,16 +2969,19 @@ fn drain_inboxes(app: &AppHandle) {
             let settled = if esc { Some(send_esc_and_settle(app, &pane)) } else { None };
             let text = with_delivery_stamp(&text, chrono::Utc::now());
             let wrote = inject_to_pane(&app.state::<Panes>(), &pane, &text, &app.state::<PaneEmus>());
+            if let Some(row) = unwritten_row(short_id(&pane), &wrote, &label) {
+                chair_audit(app, row);
+                return;
+            }
             let how = match settled {
                 None => "no Esc".to_string(),
                 Some(Ok((took, back))) => format!("Esc sent, {} in {} ms", if back { "prompt back" } else { "prompt NOT back" }, took.as_millis()),
                 Some(Err(e)) => format!("Esc could NOT be written ({e})"),
             };
             chair_audit(app, format!(
-                "DELIVERED -> {} (a waiting STOP/HOLD, after {} s; {how}){}{}: {}",
+                "DELIVERED -> {} (a waiting STOP/HOLD, after {} s; {how}){}: {}",
                 short_id(&pane),
                 waited.as_secs(),
-                if wrote.is_ok() { "" } else { " [WRITE FAILED]" },
                 submit_note(&wrote),
                 label,
             ));
@@ -2483,22 +2992,25 @@ fn drain_inboxes(app: &AppHandle) {
         let native = native_skips_wait(&pane, box_empty) && !native_holds_anyway(cut_pending(&pane), app.state::<Inbox>().head_is_command(&pane));
         // Newest order wins, in the drain: a chair order that waited (his draft, a git step, a composer it could not read) is taken
         // before the FIFO head by the door's rule, on a seat whose open native door does not take it as it comes.
-        if !native_skips_wait(&pane, box_empty) {
+        if pane != LIBRARIAN_SID && !native_skips_wait(&pane, box_empty) {
             if let Some((text, label, esc, waited)) = app.state::<Inbox>().take_order(&pane, supersede_decision(gate, composer, screen_idle, enabled, pane_git_step(&app.state::<PaneEmus>(), &pane)), Instant::now()) {
                 // L307: no Esc to a native seat for an ordinary order; the order is delivered plain
                 let settled = if esc && esc_allowed(read_letters().get(&pane).map(|s| s.as_str())) { Some(send_esc_and_settle(app, &pane)) } else { None };
                 let text = with_delivery_stamp(&text, chrono::Utc::now());
                 let wrote = inject_to_pane(&app.state::<Panes>(), &pane, &text, &app.state::<PaneEmus>());
+                if let Some(row) = unwritten_row(short_id(&pane), &wrote, &label) {
+                    chair_audit(app, row);
+                    return;
+                }
                 let how = match settled {
                     None => "no Esc".to_string(),
                     Some(Ok((took, back))) => format!("Esc sent, {} in {} ms", if back { "prompt back" } else { "prompt NOT back" }, took.as_millis()),
                     Some(Err(e)) => format!("Esc could NOT be written ({e})"),
                 };
                 chair_audit(app, format!(
-                    "DELIVERED -> {} (a waiting order, after {} s; {how}; the newest order wins){}{}: {}",
+                    "DELIVERED -> {} (a waiting order, after {} s; {how}; the newest order wins){}: {}",
                     short_id(&pane),
                     waited.as_secs(),
-                    if wrote.is_ok() { "" } else { " [WRITE FAILED]" },
                     submit_note(&wrote),
                     label,
                 ));
@@ -2517,28 +3029,30 @@ fn drain_inboxes(app: &AppHandle) {
             // anything else queued is returned unchanged).
             let text = with_delivery_stamp(&text, chrono::Utc::now());
             let wrote = inject_to_pane(&app.state::<Panes>(), &pane, &text, &app.state::<PaneEmus>());
-            let ok = wrote.is_ok();
+            if let Some(row) = unwritten_row(short_id(&pane), &wrote, &label) {
+                chair_audit(app, row);
+                return;
+            }
             chair_audit(app, format!(
-                "DELIVERED -> {} {}{}{}: {}",
+                "DELIVERED -> {} {}{}: {}",
                 short_id(&pane),
                 format!("{}{}", delivery_note_with(gate, forced, Some(&reads)), if native { NATIVE_NO_WAIT } else { "" }),
-                if ok { "" } else { " [WRITE FAILED]" },
                 submit_note(&wrote),
                 label,
             ));
             // L295 (B's trace): a pane's call_librarian ring that waited in the queue is COUNTED here, on delivery, in the row
             // chain-status.js reads as that pane's hand-back. Nothing is counted at queue time, so a ring is counted once on either path.
-            if let (Some(letter), true) = (ring_from.as_deref(), ok) {
+            if let Some(letter) = ring_from.as_deref() {
                 chair_audit(app, counted_ring_row(letter, "DeliveredFromQueue", &label));
             }
             // L370 (pane C, piece 4 fix 6): a graph delivery that waited in the queue is counted here too, on delivery, in its own row
             // (`graph_delivery_row`): an edge to the receiving pane's letter, or the red ring when it went to MAIN.
-            if let (Some((lap, from, to)), true) = (cut_at_handback::graph_label(&text), ok) {
+            if let Some((lap, from, to)) = cut_at_handback::graph_label(&text) {
                 let letter = read_letters().get(&pane).cloned().unwrap_or_else(|| short_id(&pane).to_string());
                 chair_audit(app, graph_delivery_row(pane == MAIN_SID, &lap, &from, &to, &letter, "DeliveredFromQueue", &label));
             }
             // L370 piece 5: a premise_disputed back-edge that waited is counted on delivery, in `premise::board_row`'s one shape.
-            if let (Some((letter, lap)), true, true) = (premise::of_message(&text), ok, pane == MAIN_SID) {
+            if let (Some((letter, lap)), true) = (premise::of_message(&text), pane == MAIN_SID) {
                 chair_audit(app, premise::board_row(&lap, &letter, "DeliveredFromQueue", &label));
             }
             /* THE FALLBACK MUST SAY IT FIRED. A forced delivery on an UNSTAMPED pane is the
@@ -2585,6 +3099,7 @@ fn drain_inboxes(app: &AppHandle) {
         }
         });
         if let Some(why) = caught {
+            app.state::<Inbox>().put_back_unfinished(&pane, Instant::now());
             report_drain_panic(app, &pane, &why);
         }
     }
@@ -2598,9 +3113,80 @@ fn drain_inboxes(app: &AppHandle) {
 /// nothing has been written and the paste runs as before. A write that breaks after the pipe opened is an error, never a paste.
 /// A slash command to a native door is pasted too (`native_door::is_command`), and every paste to a native door posts its row.
 /// Every gate is the caller's, unchanged: this decides how the message is written, never whether.
+///
+/// The message is on disk as given before the first byte (`write_followed`). If the input box is taken when it is read just before the
+/// paste, nothing is written: a message a seat sent, or one from the queue, is back in the queue (`Submit::Waiting`); the app's own
+/// ping or command is an error, and its caller lets it go.
 fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEmus) -> Result<Submit, String> {
-    if panes.0.lock().unwrap().get(pane_id).is_none() {
-        return Err("pane not found".to_string());
+    let Some(app) = SHUTDOWN_APP.get() else {
+        return write_into_pane(panes, pane_id, text, emus).map_err(Unwritten::said);
+    };
+    let transcript = harvest_guard::recover(app.state::<PaneTranscripts>().0.lock()).get(pane_id).cloned();
+    let point = WritePoint {
+        from: transcript.as_deref().and_then(|t| fs::metadata(t).ok()).map_or(0, |m| m.len()),
+        transcript,
+        pid: harvest_guard::recover(panes.0.lock()).get(pane_id).and_then(|s| s.pid),
+    };
+    write_followed(&app.state::<Inbox>(), pane_id, text, point, || write_into_pane(panes, pane_id, text, emus))
+}
+
+/// One write, with the list told before it and after it. Apart from the panes, so a test can drive every way a write can end.
+fn write_followed(inbox: &Inbox, pane: &str, text: &str, point: WritePoint, write: impl FnOnce() -> Result<Submit, Unwritten>) -> Result<Submit, String> {
+    let followed = inbox.begin_write(pane, text, point, Instant::now());
+    let out = write();
+    if let Some(id) = followed {
+        inbox.end_write(id, &out, Instant::now());
+    }
+    match out {
+        Err(Unwritten::Taken(_)) if followed.is_some() => Ok(Submit::Waiting),
+        out => out.map_err(Unwritten::said),
+    }
+}
+
+/// How long the input box is given to draw the last key before it is read. The pane is locked, so no key reaches it in that time.
+const LOOK_SETTLE_MS: u64 = 60;
+
+/// `deliver`, with the input box read ONCE MORE under the pane's lock, just before the paste. The gate's own reading is older than
+/// the write by an Esc, a file or a queue; a line he began in between is seen here, and nothing is pasted. An unreadable box is not
+/// text: the gate already decided on it. `holds_text` is the gate's switch, which text obeys and a dialog does not.
+fn deliver_if_clear(
+    with_writer: &mut dyn FnMut(&mut dyn FnMut(&mut dyn Write) -> Result<(), String>) -> Result<(), String>,
+    read: &mut dyn FnMut() -> Option<(Vec<String>, Vec<String>)>,
+    sleep: &mut dyn FnMut(Duration),
+    text: &str,
+    holds_text: bool,
+) -> Result<Submit, Unwritten> {
+    let (read, sleep) = (std::cell::RefCell::new(read), std::cell::RefCell::new(sleep));
+    let (mut began, mut taken) = (false, None);
+    let out = deliver(
+        &mut |f| {
+            with_writer(&mut |w| {
+                if !began {
+                    (sleep.borrow_mut())(Duration::from_millis(LOOK_SETTLE_MS));
+                    let now = (read.borrow_mut())().map(|(rendered, typed)| composer_state(&rendered, &typed));
+                    if dialog_holds(now) || (holds_text && text_holds(now)) {
+                        taken = now;
+                        return Err("the input box was taken".to_string());
+                    }
+                    began = true;
+                }
+                f(w)
+            })
+        },
+        &mut || (read.borrow_mut())(),
+        &mut |d| (sleep.borrow_mut())(d),
+        text,
+    );
+    out.map_err(|e| match taken {
+        Some(c) => Unwritten::Taken(c),
+        None if began => Unwritten::Partly(e),
+        None => Unwritten::Nothing(e),
+    })
+}
+
+fn write_into_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEmus) -> Result<Submit, Unwritten> {
+    if !harvest_guard::recover(panes.0.lock()).contains_key(pane_id) {
+        return Err(Unwritten::Nothing("pane not found".to_string()));
     }
     // READ, never allocated: `pane_letter` would hand a letter to Main, the librarian and every pane a message reaches.
     let letter = read_letters().get(pane_id).cloned();
@@ -2618,7 +3204,7 @@ fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEm
     match first {
         native_door::Outcome::Posted => return Ok(Submit::Posted(priority)),
         native_door::Outcome::Broken(e) => {
-            return Err(format!("{e}; NOT pasted, because part of it may already be in the seat and a paste could deliver it twice"))
+            return Err(Unwritten::Partly(format!("{e}; NOT pasted, because part of it may already be in the seat and a paste could deliver it twice")))
         }
         native_door::Outcome::Paste(why) => {
             if native_door::is_native_door(letter.as_deref()) {
@@ -2632,15 +3218,16 @@ fn inject_to_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEm
             }
         }
     }
-    deliver(
+    deliver_if_clear(
         &mut |f| {
-            let mut map = panes.0.lock().unwrap();
+            let mut map = harvest_guard::recover(panes.0.lock());
             let sess = map.get_mut(pane_id).ok_or_else(|| "pane not found".to_string())?;
             f(&mut *sess.writer)
         },
         &mut || live_screen(emus, pane_id).map(|(rendered, typed, _)| (rendered, typed)),
         &mut |d| std::thread::sleep(d),
         text,
+        deliver_only_when_idle(),
     )
     .inspect(|s| {
         // D740: the app's own record of what it wrote; a composer holding his typing took nothing of ours
@@ -2697,6 +3284,8 @@ enum Submit {
     /// right after its Esc). The composer was never touched and has nothing to read; the seat reads the message at its next tool
     /// boundary, framed as a peer's.
     Posted(native_door::Priority),
+    /// Nothing was written: the input box was taken just before the paste, and the message is back at the front of its queue.
+    Waiting,
 }
 
 /// One reading's decision. Pure, the way `submit_delay_ms` and `ring_reply` are, so every row is a
@@ -2954,27 +3543,33 @@ fn deliver_pull(app: &AppHandle, pull: &mcp::PullRequest) -> String {
         Err(e) => return e,
     };
     let short = &tid[..8.min(tid.len())];
-    let role = app.state::<PaneRoles>().0.lock().unwrap().get(&tid).cloned().unwrap_or_else(|| "human".to_string());
+    let role = harvest_guard::recover(app.state::<PaneRoles>().0.lock()).get(&tid).cloned().unwrap_or_else(|| "human".to_string());
     if !pull_role_allowed(&role) {
-        return format!("NOT delivered — pane {short} is HUMAN-DRIVEN (never inject into a person)");
+        return if role == "human" {
+            format!("NOT delivered — pane {short} is HUMAN-DRIVEN (never inject into a person)")
+        } else {
+            format!("NOT delivered — pane {short} is the {role} seat, which a raised hand does not reach")
+        };
     }
     let msg = format!(
         "[committee] {} raised re: your thread — {}: \"{}\". Respond on the board (consonance/post_board) if you engage; you may decline.",
         pull.from, pull.kind, pull.why
     );
+    let msg = with_send_stamp(&msg, chrono::Utc::now());
     let preview = format!("pull from {} -> {}: {}", pull.from, short, pull.kind);
     if let Some(queued) = gate_or_queue(app, &tid, &msg, &preview) {
         return queued;
     }
     match inject_to_pane(&panes, &tid, &msg, &app.state::<PaneEmus>()) {
+        Ok(Submit::Waiting) => still_waiting(app, &tid, &preview),
         Ok(Submit::NotSubmitted { .. }) => not_submitted_line(short),
         Ok(_) => format!("delivered to {short}"),
         Err(e) => format!("delivery failed: {e}"),
     }
 }
 
-/// DOES THIS PULL DELIVER WITHOUT THE CLICK? The librarian's channel to the chair, and nothing
-/// else. (P-LIB-CHANNEL piece 2; the keeper, 04:00: *"It shouldn't be gated, it should auto
+/// DOES THIS PULL DELIVER WITHOUT THE CLICK? The librarian's channel to the chair, a committee pane's to the chair, and a committee
+/// pane's to another builder. Nothing else. (The first, P-LIB-CHANNEL piece 2; the keeper, 04:00: *"It shouldn't be gated, it should auto
 /// send"*, and 04:32: *"there should be no gate for you to send to the orch"*.)
 ///
 /// PURE, so the whole matrix is a unit test rather than a night of watching the board — the same
@@ -2994,9 +3589,17 @@ fn deliver_pull(app: &AppHandle, pull: &mcp::PullRequest) -> String {
 /// address exists in exactly one place and this cannot drift away from `call_chair`'s.
 ///
 /// A SECOND CHANNEL, AS NARROW: a committee pane's raised hand at the chair. It has its own row, keyed on `raise_pull` and never on
-/// `call_chair` (a committee `call_chair` row would reopen the ring a pane is refused on). Only the chair: a committee pane's pull at
-/// any other seat waits for the click. A pull with no mount carries an empty seat (`mcp.rs` `raise_pull`), so it matches neither.
-fn pull_delivers_without_a_click(seat: &str, resolved_target: &str) -> bool {
+/// `call_chair` (a committee `call_chair` row would reopen the ring a pane is refused on). A pull with no mount carries an empty seat
+/// (`mcp.rs` `raise_pull`), so it matches nothing here.
+///
+/// A THIRD, WITH NO ROW: a committee pane's raised hand at another builder (`pull_reaches_a_builder`). Its destination is any live
+/// builder pane, which is a role and not one address, so the table cannot carry it. It is bounded (`pane_pull_within_bound`), because
+/// two panes could otherwise raise hands at each other without end. A human-driven pane, the librarian, Harmonia and the Third Place
+/// still wait for the click.
+fn pull_delivers_without_a_click(seat: &str, resolved_target: &str, target_role: &str) -> bool {
+    if seat == "committee" && pull_reaches_a_builder(resolved_target, target_role) {
+        return true;
+    }
     let row = match seat {
         "librarian" => address_row("librarian", "call_chair"),
         "committee" => address_row("committee", "raise_pull"),
@@ -3008,11 +3611,61 @@ fn pull_delivers_without_a_click(seat: &str, resolved_target: &str) -> bool {
     }
 }
 
+/// Is this pane a builder: awake (its id resolved), its role `committee`, and none of the fixed seats? PURE.
+fn pull_reaches_a_builder(resolved_target: &str, target_role: &str) -> bool {
+    let fixed = [MAIN_SID, LIBRARIAN_SID, HARMONIA_SID, THIRD_PLACE_SID];
+    !resolved_target.is_empty() && target_role == "committee" && !fixed.contains(&resolved_target)
+}
+
+/// When the builders' raised hands at each other went, for the bound. Its own window, so they never close the chair's open channel.
+static PANE_PULLS: Mutex<VecDeque<u64>> = Mutex::new(VecDeque::new());
+
+/// May one more builder's raised hand go straight to another builder at `ts`? At most `gate::RATE_CAP` in any
+/// `gate::RATE_WINDOW_MS`, the bound the open channel has. A yes is counted. PURE over the window it is given.
+fn pane_pull_within_bound(sent: &mut VecDeque<u64>, ts: u64) -> bool {
+    sent.retain(|t| ts.saturating_sub(*t) <= gate::RATE_WINDOW_MS);
+    if sent.len() as u32 >= gate::RATE_CAP {
+        return false;
+    }
+    sent.push_back(ts);
+    true
+}
+
+/// A builder's raised hand over the bound: the same hand, raised at the chair instead, saying who it was for. PURE.
+fn pull_over_bound(pull: &mcp::PullRequest) -> mcp::PullRequest {
+    mcp::PullRequest {
+        from: pull.from.clone(),
+        seat: pull.seat.clone(),
+        target: MAIN_SID.to_string(),
+        kind: pull.kind.clone(),
+        intensity: pull.intensity,
+        why: format!("(for {}; sent to you because the builders raised more than {} hands at each other in {} s) {}", pull.target, gate::RATE_CAP, gate::RATE_WINDOW_MS / 1000, pull.why),
+    }
+}
+
+/// Delivers a pull `pull_delivers_without_a_click` let through, and returns its board row.
+fn deliver_unclicked_pull(app: &AppHandle, pull: &mcp::PullRequest, resolved: &str, target_role: &str, ts: u64) -> String {
+    if pull.seat == "librarian" {
+        let outcome = deliver_pull(app, pull);
+        return format!("librarian channel — {outcome} (no gate card: the librarian's return leg to the orchestrator delivers unclicked; the inbox still decides WHEN)");
+    }
+    if !pull_reaches_a_builder(resolved, target_role) {
+        let outcome = deliver_pull(app, pull);
+        return format!("pane channel ({}) — {outcome} (no gate card: a committee pane's raised hand to the chair delivers unclicked; the inbox still decides WHEN)", pull.from);
+    }
+    if pane_pull_within_bound(&mut harvest_guard::recover(PANE_PULLS.lock()), ts) {
+        let outcome = deliver_pull(app, pull);
+        return format!("pane channel ({} -> {}) — {outcome} (no gate card: a builder's raised hand at another builder delivers unclicked; the inbox still decides WHEN)", pull.from, pull.target);
+    }
+    let outcome = deliver_pull(app, &pull_over_bound(pull));
+    format!("pane channel ({} -> {}) OVER THE BOUND ({} in {} s) — sent to the chair instead, not to a card: {outcome}", pull.from, pull.target, gate::RATE_CAP, gate::RATE_WINDOW_MS / 1000)
+}
+
 // The chair decides a surfaced pull. Removing it from `pending` is what keeps a pull from ever
 // reaching the Actuator without an explicit human decision.
 #[tauri::command]
 fn gate_decide(app: AppHandle, gate: State<Gate>, board: State<Board>, id: String, approve: bool) -> Result<String, String> {
-    let pull = gate.0.lock().unwrap().pending.remove(&id);
+    let pull = harvest_guard::recover(gate.0.lock()).pending.remove(&id);
     let pull = pull.ok_or("no such pending pull (already decided?)")?;
     let ts = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
     if !approve {
@@ -3086,6 +3739,8 @@ pub const ADDRESS_TABLE: &[AddressRow] = &[
     AddressRow { from_seat: "harmonia", verb: "call_librarian", to: LIBRARIAN_SID },
     // A committee pane's raised hand at the chair delivers without the click (`pull_delivers_without_a_click`). Keyed on raise_pull,
     // which no verb gate reads, so it opens no ring: a pane's call_chair stays refused and its hand-back still goes through the graph.
+    // Its raised hand at another builder delivers without the click too, and has no row: its target is any live builder, not one address
+    // (`pull_reaches_a_builder`).
     AddressRow { from_seat: "committee", verb: "raise_pull", to: MAIN_SID },
     // L397 (B), approved by him 2026-12-21 05:3x ("yes new tool to send directly to a pane"): the librarian's update to a builder, a POINTER to a file
     // and never a work order. Its `to` is GRAPH_PANE, not a session: the one executor that reads this row (`librarian_send_to_pane_exec`) resolves
@@ -3311,7 +3966,7 @@ fn board_receipt<'a, I: IntoIterator<Item = &'a BoardEntry>>(rows: I, pane: &str
 /// The receipt wait for a chair inject: on every poll the board first (the pane's own user row), then the capture, as
 /// `await_render`. Returns the render-path receipt and whether the board row was found.
 fn await_receipt(board: &Arc<Mutex<VecDeque<BoardEntry>>>, path: &Path, from: u64, since: u64, pane: &str, needle: &str, tail_needle: &str) -> (Receipt, bool) {
-    let on_board = || board.lock().map(|q| board_receipt(q.iter().rev().take(400), pane, since, needle, tail_needle)).unwrap_or(false);
+    let on_board = || board_receipt(harvest_guard::recover(board.lock()).iter().rev().take(400), pane, since, needle, tail_needle);
     if needle.is_empty() {
         return (Receipt::Unconfirmed, false);
     }
@@ -3407,9 +4062,12 @@ fn chair_inject_exec(app: &AppHandle, target: &str, text: &str) -> String {
     let names = app.state::<PaneNames>();
     let tid = match resolve_pane(&panes, &names, target) {
         Ok(t) => t,
-        Err(e) => return e,
+        Err(e) => {
+            chair_audit(app, chair_inject_refusal_line(target, &chair_model(app), &e));
+            return e;
+        }
     };
-    let role = app.state::<PaneRoles>().0.lock().unwrap().get(&tid).cloned().unwrap_or_else(|| "human".to_string());
+    let role = harvest_guard::recover(app.state::<PaneRoles>().0.lock()).get(&tid).cloned().unwrap_or_else(|| "human".to_string());
     let chair_model = chair_model(app);
     if let Err(e) = chair_target_guard(&tid, &role) {
         chair_audit(app, chair_inject_refusal_line(short_id(&tid), &chair_model, &e));
@@ -3467,8 +4125,11 @@ fn chair_inject_exec(app: &AppHandle, target: &str, text: &str) -> String {
         preview.push('…');
     }
     // L218 (A's read, item 1): a pane with a hand-back cut pending gets nothing until the cut resolves; this dispatch waits in its inbox.
-    if let Some(held) = hold_for_pending_cut(app, &tid, &msg, &preview) {
-        return held;
+    // A STOP for a turn that is still running does not wait for the cut that waits for that turn.
+    if !passes_a_pending_cut(&msg, pane_state(&app.state::<PaneEmus>(), &tid).0) {
+        if let Some(held) = hold_for_pending_cut(app, &tid, &msg, &preview) {
+            return held;
+        }
     }
     // L218: a listed pane that is cold and large is cut first, and this dispatch follows the cut (None with the key empty).
     if let Some(held) = cut_before_dispatch(app, &tid, &msg, &preview) {
@@ -3481,6 +4142,9 @@ fn chair_inject_exec(app: &AppHandle, target: &str, text: &str) -> String {
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
     let since = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
     let delivered = inject_to_pane(&panes, &tid, &msg, &app.state::<PaneEmus>());
+    if let Ok(Submit::Waiting) = delivered {
+        return still_waiting(app, &tid, &preview);
+    }
     // D621: the receipt reads the pane's own user row on the board first, the render after (await_receipt)
     let receipt = match delivered {
         Ok(submit) => {
@@ -3516,10 +4180,7 @@ fn chair_inject_exec(app: &AppHandle, target: &str, text: &str) -> String {
 /// is indistinguishable from one where the rank was equal, and that is the confusion item 4 exists
 /// to end.
 fn chair_model(app: &AppHandle) -> String {
-    app.state::<PaneModels>()
-        .0
-        .lock()
-        .unwrap()
+    harvest_guard::recover(app.state::<PaneModels>().0.lock())
         .get(MAIN_SID)
         .cloned()
         .unwrap_or_else(|| "unobserved".to_string())
@@ -3530,7 +4191,7 @@ fn chair_model(app: &AppHandle) -> String {
 // card is safe: pending.remove is the arbiter, second decider gets "already decided".
 fn chair_decide_exec(app: &AppHandle, id: &str, approve: bool) -> String {
     let gate = app.state::<Gate>();
-    let pull = gate.0.lock().unwrap().pending.remove(id);
+    let pull = harvest_guard::recover(gate.0.lock()).pending.remove(id);
     let pull = match pull {
         Some(p) => p,
         None => return "no such pending pull (already decided?)".to_string(),
@@ -3556,7 +4217,7 @@ fn chair_decide_exec(app: &AppHandle, id: &str, approve: bool) -> String {
 /// someone else's context needs a name on it or it is eventually mistaken for the person.
 fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
     let panes = app.state::<Panes>();
-    let door = ring_door(panes.0.lock().unwrap().contains_key(MAIN_SID), respawning(MAIN_SID));
+    let door = ring_door(harvest_guard::recover(panes.0.lock()).contains_key(MAIN_SID), respawning(MAIN_SID));
     if door == RingDoor::Refuse {
         let out = "the Main orchestrator is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_chair REFUSED — {out}"));
@@ -3583,6 +4244,9 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
     let delivered = inject_to_pane(&panes, MAIN_SID, &msg, &app.state::<PaneEmus>());
+    if let Ok(Submit::Waiting) = delivered {
+        return still_waiting(app, MAIN_SID, &preview);
+    }
     let receipt = match delivered {
         Ok(submit) => delivery_receipt(await_render(&cap, before, &receipt_needle(text), &receipt_needle_tail(text)), submit),
         Err(_) => Receipt::NotAttempted,
@@ -3688,7 +4352,7 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
         return out;
     };
     let panes = app.state::<Panes>();
-    let door = ring_door(panes.0.lock().unwrap().contains_key(dest), respawning(dest));
+    let door = ring_door(harvest_guard::recover(panes.0.lock()).contains_key(dest), respawning(dest));
     if door == RingDoor::Refuse {
         let out = "the Main orchestrator is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_chair {letter} REFUSED — {out}"));
@@ -3737,6 +4401,9 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
     let delivered = inject_to_pane(&panes, dest, &msg, &app.state::<PaneEmus>());
+    if let Ok(Submit::Waiting) = delivered {
+        return still_waiting(app, dest, &preview);
+    }
     let receipt = match delivered {
         Ok(submit) => delivery_receipt(await_render(&cap, before, &receipt_needle(text), &receipt_needle_tail(text)), submit),
         Err(_) => Receipt::NotAttempted,
@@ -3790,7 +4457,7 @@ fn route_premise_on(app: &AppHandle, letter: &str, text: &str, lap: Option<&str>
     }
     let panes = app.state::<Panes>();
     // L370 piece 8: a chair being started again at lap close is out of the pane map for a second or two; the dispute is held, not dropped
-    let door = ring_door(panes.0.lock().unwrap().contains_key(MAIN_SID), respawning(MAIN_SID));
+    let door = ring_door(harvest_guard::recover(panes.0.lock()).contains_key(MAIN_SID), respawning(MAIN_SID));
     if door == RingDoor::Refuse {
         chair_audit(app, format!("{} — the Main orchestrator is not awake; the ledger row stands", premise::board_row(&lap, &up, "NotAttempted", &preview)));
         return;
@@ -3803,6 +4470,10 @@ fn route_premise_on(app: &AppHandle, letter: &str, text: &str, lap: Option<&str>
     let cap = capture_path(MAIN_SID);
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
     let delivered = inject_to_pane(&panes, MAIN_SID, &stamped, &app.state::<PaneEmus>());
+    if let Ok(Submit::Waiting) = delivered {
+        still_waiting(app, MAIN_SID, &preview);
+        return;
+    }
     match delivered {
         Ok(submit) => {
             let receipt = delivery_receipt(await_render(&cap, before, &receipt_needle(&msg), &receipt_needle_tail(&msg)), submit);
@@ -3854,7 +4525,7 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
     };
     let dest = HARMONIA_SID;
     let panes = app.state::<Panes>();
-    let door = ring_door(panes.0.lock().unwrap().contains_key(dest), respawning(dest));
+    let door = ring_door(harvest_guard::recover(panes.0.lock()).contains_key(dest), respawning(dest));
     if door == RingDoor::Refuse {
         let out = "Harmonia (the lander) is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("landing-ring {letter} REFUSED — {out}"));
@@ -3881,6 +4552,11 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
     let delivered = inject_to_pane(&panes, dest, &msg, &app.state::<PaneEmus>());
+    if let Ok(Submit::Waiting) = delivered {
+        app.state::<Inbox>().mark_ring(dest, &msg, letter);
+        retire_after_ring(app, letter, text);
+        return still_waiting(app, dest, &preview);
+    }
     let receipt = match delivered {
         Ok(submit) => delivery_receipt(await_render(&cap, before, &receipt_needle(text), &receipt_needle_tail(text)), submit),
         Err(_) => Receipt::NotAttempted,
@@ -3916,7 +4592,7 @@ fn third_place_call_librarian_exec(app: &AppHandle, text: &str) -> String {
         return out;
     };
     let panes = app.state::<Panes>();
-    let door = ring_door(panes.0.lock().unwrap().contains_key(dest), respawning(dest));
+    let door = ring_door(harvest_guard::recover(panes.0.lock()).contains_key(dest), respawning(dest));
     if door == RingDoor::Refuse {
         let out = "the librarian is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_librarian [third-place] REFUSED — {out}"));
@@ -3932,6 +4608,9 @@ fn third_place_call_librarian_exec(app: &AppHandle, text: &str) -> String {
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
     let delivered = inject_to_pane(&panes, dest, &msg, &app.state::<PaneEmus>());
+    if let Ok(Submit::Waiting) = delivered {
+        return still_waiting(app, dest, &preview);
+    }
     let receipt = match delivered {
         Ok(submit) => delivery_receipt(await_render(&cap, before, &receipt_needle(text), &receipt_needle_tail(text)), submit),
         Err(_) => Receipt::NotAttempted,
@@ -4035,7 +4714,7 @@ fn librarian_send_to_pane_exec(app: &AppHandle, pane: &str, path: &str, change: 
     };
     let letter = pane.trim().to_ascii_uppercase();
     let tid = read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(&letter)).map(|(id, _)| id);
-    let role = tid.as_ref().map(|t| app.state::<PaneRoles>().0.lock().unwrap().get(t).cloned().unwrap_or_else(|| "human".to_string()));
+    let role = tid.as_ref().map(|t| harvest_guard::recover(app.state::<PaneRoles>().0.lock()).get(t).cloned().unwrap_or_else(|| "human".to_string()));
     let raw = path.trim();
     let resolved = match repo_root() {
         Some(r) if !Path::new(raw).is_absolute() => r.join(raw),
@@ -4053,7 +4732,7 @@ fn librarian_send_to_pane_exec(app: &AppHandle, pane: &str, path: &str, change: 
     };
     let tid = tid.expect("pane_send_plan refuses a letter with no pane");
     let panes = app.state::<Panes>();
-    if !panes.0.lock().unwrap().contains_key(&tid) {
+    if !harvest_guard::recover(panes.0.lock()).contains_key(&tid) {
         return refuse(format!("pane {letter} is not awake"));
     }
     let (msg, preview) = if change {
@@ -4085,6 +4764,7 @@ fn librarian_send_to_pane_exec(app: &AppHandle, pane: &str, path: &str, change: 
     let cap = capture_path(&tid);
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
     match inject_to_pane(&panes, &tid, &stamped, &app.state::<PaneEmus>()) {
+        Ok(Submit::Waiting) => format!("{} (posted to the board)", still_waiting(app, &tid, &preview)),
         Ok(submit) => {
             let receipt = delivery_receipt(await_render(&cap, before, &receipt_needle(&msg), &receipt_needle_tail(&msg)), submit);
             chair_audit(app, format!("send_to_pane LIB -> {letter} [{receipt:?}]: \"{preview}\""));
@@ -4108,7 +4788,7 @@ fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
         return out;
     };
     let panes = app.state::<Panes>();
-    let door = ring_door(panes.0.lock().unwrap().contains_key(dest), respawning(dest));
+    let door = ring_door(harvest_guard::recover(panes.0.lock()).contains_key(dest), respawning(dest));
     if door == RingDoor::Refuse {
         let out = "the librarian is not awake — nothing was delivered".to_string();
         chair_audit(app, format!("call_librarian [harmonia] REFUSED — {out}"));
@@ -4134,6 +4814,9 @@ fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
     }
     let before = fs::metadata(&cap).map(|m| m.len()).unwrap_or(0);
     let delivered = inject_to_pane(&panes, dest, &msg, &app.state::<PaneEmus>());
+    if let Ok(Submit::Waiting) = delivered {
+        return still_waiting(app, dest, &preview);
+    }
     let receipt = match delivered {
         Ok(submit) => delivery_receipt(await_render(&cap, before, &receipt_needle(text), &receipt_needle_tail(text)), submit),
         Err(_) => Receipt::NotAttempted,
@@ -4180,21 +4863,13 @@ fn status_pane_obj(id: &str, name: &str, role: &str, model: Option<&str>) -> ser
 }
 
 fn chair_status_exec(app: &AppHandle) -> String {
-    let letters: HashMap<String, String> = app
-        .state::<PaneNames>()
-        .0
-        .lock()
-        .unwrap()
+    let letters: HashMap<String, String> = harvest_guard::recover(app.state::<PaneNames>().0.lock())
         .iter()
         .map(|(n, id)| (id.clone(), n.clone()))
         .collect();
-    let role_map: HashMap<String, String> = app.state::<PaneRoles>().0.lock().unwrap().clone();
-    let model_map: HashMap<String, String> = app.state::<PaneModels>().0.lock().unwrap().clone();
-    let pane_list: Vec<serde_json::Value> = app
-        .state::<Panes>()
-        .0
-        .lock()
-        .unwrap()
+    let role_map: HashMap<String, String> = harvest_guard::recover(app.state::<PaneRoles>().0.lock()).clone();
+    let model_map: HashMap<String, String> = harvest_guard::recover(app.state::<PaneModels>().0.lock()).clone();
+    let pane_list: Vec<serde_json::Value> = harvest_guard::recover(app.state::<Panes>().0.lock())
         .keys()
         .map(|id| {
             status_pane_obj(
@@ -4207,7 +4882,7 @@ fn chair_status_exec(app: &AppHandle) -> String {
         .collect();
     let gate = app.state::<Gate>();
     let (mode, pending) = {
-        let g = gate.0.lock().unwrap();
+        let g = harvest_guard::recover(gate.0.lock());
         let pending: Vec<serde_json::Value> = g
             .pending
             .iter()
@@ -4216,7 +4891,7 @@ fn chair_status_exec(app: &AppHandle) -> String {
         (g.mode_label(), pending)
     };
     let cost = app.state::<Cost>();
-    let c = cost.0.lock().unwrap().clone();
+    let c = harvest_guard::recover(cost.0.lock()).clone();
     serde_json::json!({
         "panes": pane_list,
         "gate": mode,
@@ -4231,7 +4906,7 @@ fn chair_status_exec(app: &AppHandle) -> String {
 #[tauri::command]
 fn open_channel(app: AppHandle, gate: State<Gate>, exchanges: u32, ttl: u64) -> String {
     let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0);
-    let mut g = gate.0.lock().unwrap();
+    let mut g = harvest_guard::recover(gate.0.lock());
     g.mode = gate::GateMode::OpenChannel;
     g.envelope = Some(gate::Envelope { remaining_exchanges: exchanges, deadline_ms: now + ttl * 1000 });
     let label = g.mode_label();
@@ -4242,7 +4917,7 @@ fn open_channel(app: AppHandle, gate: State<Gate>, exchanges: u32, ttl: u64) -> 
 
 #[tauri::command]
 fn close_channel(app: AppHandle, gate: State<Gate>) -> String {
-    let mut g = gate.0.lock().unwrap();
+    let mut g = harvest_guard::recover(gate.0.lock());
     g.mode = gate::GateMode::AskEach;
     g.envelope = None;
     let label = g.mode_label();
@@ -4309,10 +4984,10 @@ mod newest_order_tests {
         let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
         let door = body(concat!("fn gate_or_", "queue("));
         let at = |n: &str| door.find(n).unwrap_or_else(|| panic!("the door has no {n}"));
-        let (skip, order) = (at("if native_skips_wait(pane_id, box_empty)"), at(concat!("if supersedes(msg) && !cut_", "pending(pane_id) {")));
+        let (skip, order) = (at("if !behind && native_skips_wait(pane_id, box_empty)"), at(concat!("if cuts_in(pane_id, msg) && !cut_", "pending(pane_id) {")));
         assert!(skip < order, "the open native door is asked before the order rule");
         let drain = body(concat!("fn drain_", "inboxes("));
-        let guard = drain.find(concat!("if !native_skips_wait(&pane, ", "box_empty) {\n")).expect("the drain's order take is not guarded by the open door");
+        let guard = drain.find(concat!("if pane != LIBRARIAN_SID && !native_skips_wait(&pane, ", "box_empty) {\n")).expect("the drain's order take is not guarded by the open door");
         let take = drain.find(concat!(".take_", "order(")).expect("the drain takes no order");
         assert!(guard < take, "the order take is asked only where the native door does not take it");
     }
@@ -4382,7 +5057,7 @@ mod newest_order_tests {
         let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
         let door = body(concat!("fn gate_or_", "queue("));
         let at = |n: &str| door.find(n).unwrap_or_else(|| panic!("the door has no {n}"));
-        let (order, rule, ready) = (at(concat!("if supersedes(msg) && !cut_", "pending(pane_id) {")), at("supersede_decision(gate, composer, screen_idle, enabled, pane_git_step("), at("if drain_decision("));
+        let (order, rule, ready) = (at(concat!("if cuts_in(pane_id, msg) && !cut_", "pending(pane_id) {")), at("supersede_decision(gate, composer, screen_idle, enabled, pane_git_step("), at("if !behind && drain_decision("));
         assert!(order < rule && rule < ready, "the order rule is asked before the turn wait");
         assert!(door[rule..ready].contains("Interrupt::DeliverPlain => return None,\n            Interrupt::EscThenDeliver => match send_esc_and_settle(app, pane_id) {"), "the door sends no Esc for an order to a busy pane");
         let drain = body(concat!("fn drain_", "inboxes("));
@@ -4409,7 +5084,7 @@ mod newest_order_tests {
         let s = crate::app_src();
         let body = |name: &str| { let at = s.find(name).expect(name); &s[at..at + s[at..].find("\n}\n").unwrap()] };
         let door = body(concat!("fn gate_or_", "queue("));
-        let (stop, order) = (door.find("interrupt_decision(gate, composer").expect("the STOP rule"), door.find(concat!("if supersedes(msg) && !cut_", "pending(pane_id) {")).expect("the order"));
+        let (stop, order) = (door.find("interrupt_decision(gate, composer").expect("the STOP rule"), door.find(concat!("if cuts_in(pane_id, msg) && !cut_", "pending(pane_id) {")).expect("the order"));
         assert!(door[order..].contains(concat!("seat_order(supersede_", "decision(")), "the door's order rule is not asked per seat");
         assert!(!door[stop..order].contains(concat!("seat_", "order(")) && !door[stop..order].contains(concat!("esc_", "allowed(")), "a STOP at the door lost its Esc");
         let drain = body(concat!("fn drain_", "inboxes("));
@@ -6131,7 +6806,7 @@ mod librarian_channel_tests {
     /// THE POINT OF THE PACKET, as one assertion.
     #[test]
     fn the_librarian_return_leg_delivers_without_a_click() {
-        assert!(pull_delivers_without_a_click("librarian", MAIN_SID),
+        assert!(pull_delivers_without_a_click("librarian", MAIN_SID, "main"),
             "the librarian's pull at the orchestrator must not wait for a human");
     }
 
@@ -6140,12 +6815,12 @@ mod librarian_channel_tests {
     /// condition would hand the librarian an unclicked write into every pane in the room.
     #[test]
     fn the_librarian_may_not_write_unclicked_into_a_pane() {
-        assert!(!pull_delivers_without_a_click("librarian", A_PANE),
+        assert!(!pull_delivers_without_a_click("librarian", A_PANE, "committee"),
             "a librarian pull at a PANE is an ordinary raised hand and still waits for the human — \
              an exemption that reaches further than call_chair could is not this exemption");
-        assert!(!pull_delivers_without_a_click("librarian", LIBRARIAN_SID),
+        assert!(!pull_delivers_without_a_click("librarian", LIBRARIAN_SID, "librarian"),
             "not even at itself");
-        assert!(!pull_delivers_without_a_click("librarian", ""),
+        assert!(!pull_delivers_without_a_click("librarian", "", "human"),
             "an unresolved target is not the orchestrator; it becomes a card the human can read");
     }
 
@@ -6157,7 +6832,7 @@ mod librarian_channel_tests {
         // AMENDED, by rule: a committee pane's raised hand to MAIN is now a channel of its own (its own row of the table, and the
         // tests below), so "committee" leaves this list; every seat that is neither the librarian nor a committee pane stays in it.
         for seat in ["main", "human", "third_place", "harmonia", "", "LIBRARIAN", "librarian ", "Committee", "committee "] {
-            assert!(!pull_delivers_without_a_click(seat, MAIN_SID),
+            assert!(!pull_delivers_without_a_click(seat, MAIN_SID, "main"),
                 "{seat:?} must not deliver into the orchestrator unclicked");
         }
     }
@@ -6165,17 +6840,17 @@ mod librarian_channel_tests {
     /// A committee pane's raised hand aimed at the chair goes straight through: no card, no click. The inbox still decides when.
     #[test]
     fn a_committee_pane_s_raise_to_main_delivers_without_a_click() {
-        assert!(pull_delivers_without_a_click("committee", MAIN_SID),
+        assert!(pull_delivers_without_a_click("committee", MAIN_SID, "main"),
             "a committee pane's raised hand to the chair must not wait for a click");
     }
 
-    /// The narrowness: only the chair. A committee pane's raised hand at any other seat, or at a target that did not resolve, is an
-    /// ordinary card and still waits for a person.
+    /// AMENDED, by rule: a builder pane left this list (`builder_to_builder_pull_tests`). A committee pane's raised hand at the
+    /// librarian, Harmonia or the Third Place, or at a target that did not resolve, is an ordinary card and still waits for a person.
     #[test]
     fn a_committee_pane_s_raise_to_any_other_seat_still_waits() {
-        for target in [A_PANE, LIBRARIAN_SID, HARMONIA_SID, THIRD_PLACE_SID, ""] {
-            assert!(!pull_delivers_without_a_click("committee", target),
-                "{target:?}: a committee pane's raised hand at a seat other than the chair must wait for the click");
+        for (target, role) in [(LIBRARIAN_SID, "librarian"), (HARMONIA_SID, "harmonia"), (THIRD_PLACE_SID, "third_place"), ("", "human")] {
+            assert!(!pull_delivers_without_a_click("committee", target, role),
+                "{target:?}: a committee pane's raised hand at a seat other than the chair or a builder must wait for the click");
         }
     }
 
@@ -6183,7 +6858,7 @@ mod librarian_channel_tests {
     #[test]
     fn an_unknown_seat_s_raise_to_main_still_waits() {
         for seat in ["", "unknown", "unattributed", "a pane", "COMMITTEE", " committee"] {
-            assert!(!pull_delivers_without_a_click(seat, MAIN_SID), "{seat:?} must not deliver into the chair unclicked");
+            assert!(!pull_delivers_without_a_click(seat, MAIN_SID, "main"), "{seat:?} must not deliver into the chair unclicked");
         }
     }
 
@@ -6878,7 +7553,7 @@ mod ready_signal_tests {
     /// **157,946 anchored frames; the anchor correct on 157,916 and the shipped rule on 19,159.**
     /// 138,758 frames held a pane whose composer was empty. The anchor's 30 misses and 29 of the
     /// shipped rule's are one frame type, and it is the defect this packet found and did not fix —
-    /// see `a_slash_command_in_the_composer_reads_empty_and_this_is_the_defect`.
+    /// see `a_slash_command_in_the_composer_reads_as_text`.
     const COMPOSER_ANCHOR_EVIDENCE: &str = "fixtures/screens/composer_empty_reads_busy_2026-09-09.bin";
 
     /// A composer row as the emulator receives it, WITH THE FRAME IT IS ACTUALLY DRAWN IN.
@@ -7109,7 +7784,7 @@ mod ready_signal_tests {
     ///
     /// AND THE FRAME THE REFUSAL WANTED NOW EXISTS — it was found while measuring for this one, and
     /// it is `composer_slash_command_reads_empty_2026-09-09.bin`. It does not defend the anchor; it
-    /// indicts both. See `a_slash_command_in_the_composer_reads_empty_and_this_is_the_defect`.
+    /// indicts both. See `a_slash_command_in_the_composer_reads_as_text`.
     ///
     /// SYNTHETIC, AND SAYING SO. This is a contract test, not a capture. It pins what the predicate
     /// promises on a screen shaped like a restored pane's scrollback; the capture-backed claims all
@@ -7139,20 +7814,11 @@ mod ready_signal_tests {
     /// an EMPTY composer over a row he is in the middle of typing. That is the splice L050 declined
     /// to trade a four-minute hold for, and the trade was already on the books: the SHIPPED rule
     /// reads these frames empty too (29 of 75,876 anchored frames on that pane; the anchor, 30).
-    /// **The anchor did not cause it and does not fix it.** It is recorded here, executable, so it
-    /// cannot be lost between packets — this test asserts the DEFECT and must be inverted, not
-    /// deleted, by whatever closes it.
-    ///
-    /// WHAT WOULD EARN THE `#[ignore]`d test below, and it is a small change with a real blast
-    /// radius, which is why it is not in this packet: `typed_only` keeps DEFAULT and drops
-    /// everything else — an allow-list, so any colour Claude Code invents reads as chrome and
-    /// vanishes. Inverted to a DENY-list of the chrome greys actually measured — Rgb(153,153,153),
-    /// the prediction and the hints, and Rgb(136,136,136), the rule — an unknown colour would read
-    /// as TYPING and HOLD. Same reduction, opposite failure direction: today an unrecognised colour
-    /// splices, then it would stall, and a bounded stall is the recoverable one. It needs its own
-    /// colour census across every pane before it lands.
+    /// **The anchor did not cause it and does not fix it.** INVERTED now that `typed_only` keeps a command he is typing
+    /// (`command_being_typed`): this asserted the defect, and asserts the fix. Only a line that starts with `/` gained a colour;
+    /// any other text drawn off the default still reads as chrome, because no census of those colours has been made.
     #[test]
-    fn a_slash_command_in_the_composer_reads_empty_and_this_is_the_defect() {
+    fn a_slash_command_in_the_composer_reads_as_text() {
         let data = fs::read("fixtures/screens/composer_slash_command_reads_empty_2026-09-09.bin")
             .expect("the slash-command fixture");
         let mut p = vt100::Parser::new(21, 98, 0);
@@ -7168,20 +7834,29 @@ mod ready_signal_tests {
         );
         let m = rendered[i].chars().position(|c| c == '\u{276f}').expect("premise: a marker");
         assert!(
-            typed[i].chars().skip(m + 1).collect::<String>().trim().is_empty(),
-            "premise: the reduction blanked HIS OWN TEXT, because it is not Default — {:?}",
+            typed[i].chars().skip(m + 1).collect::<String>().trim().starts_with("/model"),
+            "the reduction keeps the command he is typing — {:?}",
             typed[i].trim_end()
         );
-        assert!(
-            input_box_empty(&rendered, &typed),
-            "THE DEFECT: a composer he is typing into reads empty, and a delivery splices his line"
-        );
+        assert_eq!(composer_state(&rendered, &typed), Composer::HasText);
     }
 
-    /// The acceptance test for the defect above, `#[ignore]`d exactly as L050 ignored this
-    /// packet's — written red before the fix exists, so the fix has a bar it did not choose.
+    /// A PREDICTED command is grey all through and is not his: the box is empty, as it is for any prediction.
     #[test]
-    #[ignore = "acceptance test for the slash-command splice; see the test above before un-ignoring"]
+    fn a_predicted_slash_command_still_reads_empty() {
+        let rule = "\u{2500}".repeat(40);
+        let box_with = |colour: &str| {
+            let mut p = vt100::Parser::new(5, 40, 0);
+            p.process(format!("\r\n{rule}\u{276f} \x1b[38;2;{colour}m/compact\x1b[0m\r\n{rule}").as_bytes());
+            let rendered: Vec<String> = p.screen().rows(0, 40).collect();
+            composer_state(&rendered, &typed_only(p.screen()))
+        };
+        assert_eq!(box_with("153;153;153"), Composer::Empty);
+        assert_eq!(box_with("177;185;249"), Composer::HasText, "premise: the same line in the command's colour is his");
+    }
+
+    /// The acceptance test for the defect above, written before the fix.
+    #[test]
     fn the_keeper_typing_a_slash_command_must_hold_a_delivery() {
         let data = fs::read("fixtures/screens/composer_slash_command_reads_empty_2026-09-09.bin")
             .expect("the slash-command fixture");
@@ -7382,7 +8057,7 @@ mod composer_tristate_tests {
     //! REPLAYED AT 43x99, and the width is read off the frames, not guessed: the separator rule on
     //! each is at most 99 cells, and at 94 the placeholder frame tears. A width that is wrong for a
     //! frame manufactures screens that never existed — L053's lesson, and the one thing that makes
-    //! `a_slash_command_in_the_composer_reads_empty_and_this_is_the_defect` red on this machine.
+    //! `a_slash_command_in_the_composer_reads_as_text` red on this machine.
     //! That test is the known long-standing red. It is not touched here.
     use super::*;
 
@@ -8831,7 +9506,7 @@ mod inbox_tests {
         let door = &src[src.find(concat!("fn gate_or", "_queue(")).expect("the door")..];
         let door = &door[..door.find("\n}\n").expect("its end")];
         let ask = door.find(concat!("dialog_holds(Some(com", "poser))")).expect("the door never asks for a dialog");
-        let native = door.find(concat!("if native_skips", "_wait(pane_id, box_empty)")).expect("the door's native skip");
+        let native = door.find(concat!("if !behind && native_skips", "_wait(pane_id, box_empty)")).expect("the door's native skip");
         assert!(ask < native, "the door lets the native skip go before it asks for a dialog");
     }
 }
@@ -9060,7 +9735,7 @@ mod submit_check_tests {
     fn l225_a_submitted_or_failed_write_still_carries_no_note() {
         assert_eq!(submit_note(&Ok(Submit::Submitted { retries: 0 })), "");
         assert_eq!(submit_note(&Ok(Submit::Submitted { retries: 2 })), "");
-        assert_eq!(submit_note(&Err("pane not found".into())), "", "a failed write is the row's own [WRITE FAILED]");
+        assert_eq!(submit_note(&Err("pane not found".into())), "", "a failed write has its own row (`unwritten_row`)");
         assert!(submit_note(&Ok(Submit::NotSubmitted { retries: 3 })).contains("NOT SUBMITTED"), "unchanged");
     }
     #[test]
@@ -9068,7 +9743,7 @@ mod submit_check_tests {
         let s = crate::app_src();
         let at = s.find("fn drain_inboxes(").expect("the drain");
         let body = &s[at..at + s[at..].find("\n}\n").expect("its end")];
-        let row = body.find("\"DELIVERED -> {} {}{}{}: {}\"").expect("the DELIVERED row");
+        let row = body.find("\"DELIVERED -> {} {}{}: {}\"").expect("the DELIVERED row");
         assert!(body[row..].contains("submit_note(&wrote)"), "the drain's DELIVERED row is built with the submit note");
     }
 
@@ -9336,16 +10011,16 @@ mod native_door_wiring_tests {
     /// would hand a letter to Main, the librarian and every pane a message reaches.
     #[test]
     fn inject_to_pane_tries_the_native_door_first_and_keeps_the_paste() {
-        let b = body_of(&src(), "fn inject_to_pane(");
+        let b = body_of(&src(), "fn write_into_pane(");
         let native = b.find("native_door::native_first(").expect("inject_to_pane does not try the native door");
-        let paste = b.find("deliver(").expect("the paste is gone: it is the fallback");
+        let paste = b.find("deliver_if_clear(").expect("the paste is gone: it is the fallback");
         assert!(native < paste, "the paste runs before the native attempt");
         assert!(b.contains("native_door::Outcome::Posted => return Ok(Submit::Posted(priority)),"), "a native post is not returned as Posted, with its priority");
         let (broken, paste_arm) = (b.find("native_door::Outcome::Broken(").expect("no Broken arm"), b.find("native_door::Outcome::Paste(").expect("no Paste arm"));
         assert!(broken < paste_arm && b[broken..paste_arm].contains("return Err("), "a broken native write is not an error");
         assert!(paste_arm < paste && !b[paste_arm..paste].contains("return"), "the Paste arm does not fall through to the paste");
         assert!(b.contains("read_letters().get(pane_id)") && !b.contains("pane_letter("), "the letter is allocated, not read");
-        let found = b.find(".get(pane_id).is_none()").expect("the pane-not-found check is gone");
+        let found = b.find(".contains_key(pane_id)").expect("the pane-not-found check is gone");
         assert!(found < native, "a pane that is not open is posted to");
     }
 
@@ -9357,8 +10032,9 @@ mod native_door_wiring_tests {
         let l = live(&s);
         assert_eq!(l.matches("native_door::native_first(").count(), 1, "one native write in the live code");
         assert_eq!(l.matches("native_door::open_pipe").count(), 1, "one live opener");
-        let b = body_of(&s, "fn inject_to_pane(");
-        assert!(b.contains("native_door::native_first(") && b.contains("native_door::open_pipe"), "the native write is outside inject_to_pane");
+        let b = body_of(&s, "fn write_into_pane(");
+        assert!(b.contains("native_door::native_first(") && b.contains("native_door::open_pipe"), "the native write is outside write_into_pane");
+        assert_eq!(l.matches("write_into_pane(").count(), 3, "its one caller is inject_to_pane, with the app and without it");
     }
 
     /// A native post is Received only with the render check, like a submitted paste, and its note says what the seat was given:
@@ -9399,7 +10075,7 @@ mod native_door_wiring_tests {
     /// before the native write, and the write and the Posted both carry it.
     #[test]
     fn a_stop_right_after_its_esc_is_posted_at_now_and_every_other_ring_plain() {
-        let b = body_of(&src(), "fn inject_to_pane(");
+        let b = body_of(&src(), "fn write_into_pane(");
         let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("inject_to_pane has no {n}"));
         let rule = at("let priority = native_door::priority_for(stop, stop && native_door::take_esc(pane_id));");
         assert!(at("let stop = interrupt_marker(text).is_some();") < rule, "the STOP test is not the door's own rule");
@@ -9430,7 +10106,7 @@ mod native_door_wiring_tests {
         let at = |n: &str| door.find(n).unwrap_or_else(|| panic!("gate_or_queue has no {n}"));
         // AMENDED BY NAME: the skip's rule changed. A cut pending or a slash command now holds an open door too
         // (`native_holds_anyway`), so the needle is the skip with that condition; the order it checks is unchanged.
-        let (exit, stop, skip, ready) = (at("exit_gate_for(app, pane_id)"), at("if let Some(kind) = interrupt_marker(msg)"), at("if native_skips_wait(pane_id, box_empty) && !native_holds_anyway(cut_pending(pane_id), native_door::is_command(msg)) {\n        return None;\n    }"), at("if drain_decision("));
+        let (exit, stop, skip, ready) = (at("exit_gate_for(app, pane_id)"), at("if let Some(kind) = interrupt_marker(msg)"), at("if !behind && native_skips_wait(pane_id, box_empty) && !native_holds_anyway(cut_pending(pane_id), native_door::is_command(msg)) {\n        return None;\n    }"), at("if !behind && drain_decision("));
         assert!(exit < stop && stop < skip && skip < ready, "exit gate -> STOP rule -> native skip -> turn wait is out of order");
         assert_eq!(door.matches("native_skips_wait(").count(), 1, "the door asks twice");
     }
@@ -9458,7 +10134,7 @@ mod native_door_wiring_tests {
     fn native_skips_wait_reads_what_the_native_write_reads() {
         let s = src();
         let ask = body_of(&s, "fn native_skips_wait(");
-        let write = body_of(&s, "fn inject_to_pane(");
+        let write = body_of(&s, "fn write_into_pane(");
         for both in ["read_letters().get(pane_id)", "native_door::token_path(&data_dir(), pane_id).and_then(|p| fs::read_to_string(p).ok())"] {
             assert!(ask.contains(both) && write.contains(both), "the ask and the write do not both read {both}");
         }
@@ -9489,7 +10165,7 @@ mod native_door_wiring_tests {
     #[test]
     fn the_door_holds_an_open_native_door_for_a_cut_or_a_slash_command() {
         let door = body_of(&src(), "fn gate_or_queue(");
-        assert!(door.contains("if native_skips_wait(pane_id, box_empty) && !native_holds_anyway(cut_pending(pane_id), native_door::is_command(msg)) {\n        return None;\n    }"), "the door skips without asking the cut and the command");
+        assert!(door.contains("if !behind && native_skips_wait(pane_id, box_empty) && !native_holds_anyway(cut_pending(pane_id), native_door::is_command(msg)) {\n        return None;\n    }"), "the door skips without asking the cut and the command");
     }
 
     /// IN THE DRAIN: the same rule, asked with the cut registry and the message at the head of the queue, the one the take takes.
@@ -9516,12 +10192,12 @@ mod native_door_wiring_tests {
     /// THE FALLBACK SAYS SO ON THE BOARD: a native door's paste posts `native_door::pasted_row` to the board, not only to the log.
     #[test]
     fn a_paste_to_a_native_door_posts_a_board_row() {
-        let b = body_of(&src(), "fn inject_to_pane(");
+        let b = body_of(&src(), "fn write_into_pane(");
         let arm = b.find("native_door::Outcome::Paste(why) => {").expect("no Paste arm");
         let door = arm + b[arm..].find("if native_door::is_native_door(letter.as_deref()) {").expect("the arm does not ask for the door");
         let row = door + b[door..].find("let row = native_door::pasted_row(short_id(pane_id), &why);").expect("no fallback row");
         let post = row + b[row..].find("chair_audit(app, row);").expect("the fallback row is not posted to the board");
-        let paste = b.find("    deliver(").expect("the paste");
+        let paste = b.find("    deliver_if_clear(").expect("the paste");
         assert!(post < paste, "the row is posted after the paste, or outside the arm");
         assert!(b[row..post].contains("if let Some(app) = SHUTDOWN_APP.get() {"), "the board row does not use the app handle set at setup");
     }
@@ -9830,21 +10506,21 @@ mod d740_talk_wiring_tests {
     /// holding his typing).
     #[test]
     fn every_write_into_a_seat_is_recorded() {
-        let b = body(&src(), "fn inject_to_pane(");
+        let b = body(&src(), "fn write_into_pane(");
         let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
         assert!(at("if matches!(first, native_door::Outcome::Posted) {\n        note_delivered(pane_id, wrote_at, text);\n    }") < at("match first {"), "the native door");
-        assert!(at("    deliver(") < at(".inspect(|s| {"), "the paste");
+        assert!(at("    deliver_if_clear(") < at(".inspect(|s| {"), "the paste");
         assert!(b.contains("if *s != Submit::NotOurs {\n            note_delivered(pane_id, wrote_at, text);"), "the paste, never his typing");
     }
 
     /// A write is stamped before either door writes, so a slow submit check cannot push the record past the seat's own row.
     #[test]
     fn a_write_is_stamped_before_either_door_writes() {
-        let b = body(&src(), "fn inject_to_pane(");
+        let b = body(&src(), "fn write_into_pane(");
         let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
         let stamp = at("let wrote_at = now_ms();");
         assert!(stamp < at("native_door::native_first("), "before the native post");
-        assert!(stamp < at("    deliver("), "before the paste");
+        assert!(stamp < at("    deliver_if_clear("), "before the paste");
         assert_eq!(b.matches("note_delivered(pane_id, wrote_at, text);").count(), 2, "both records carry the stamp");
         assert_eq!(b.matches("now_ms()").count(), 1, "one clock reading");
     }
@@ -9919,5 +10595,556 @@ mod d740_talk_wiring_tests {
         assert!(at("retire_on_spawn(pane, cwd)") < at("app.emit(\"pane-respawning\""));
         assert!(at("app.emit(\"pane-respawning\"") < at("spawn_claude_pane("));
         assert!(b.contains("\"action\": \"reopen_failed\""), "a failed spawn");
+    }
+}
+
+/// The waiting list: on disk, in order, and out of it only when the message was read.
+#[cfg(test)]
+mod waiting_list_tests {
+    use super::*;
+
+    const PANE: &str = "aaaaaaaa-0000-4000-8000-00000000000a";
+    const OTHER: &str = "bbbbbbbb-0000-4000-8000-00000000000b";
+
+    struct Room {
+        dir: crate::test_scratch::Scratch,
+        inbox: Inbox,
+    }
+    fn room(name: &str) -> Room {
+        let d = crate::test_scratch::root().join(format!("consonance_list_{name}_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        fs::create_dir_all(&d).unwrap();
+        let r = Room { dir: crate::test_scratch::Scratch::owning(d), inbox: Inbox::new() };
+        assert!(r.inbox.restore(Vec::new(), Some(r.dir.join(waiting::FILE)), Instant::now(), now_ms(), &mut |_, _, _| false).is_empty());
+        r
+    }
+    impl Room {
+        fn on_disk(&self) -> Vec<waiting::Saved> {
+            waiting::load(&self.dir.join(waiting::FILE), 0).messages
+        }
+        /// The app closes, however it closes, and opens again: a new list from the file alone, read by the real transcript check.
+        fn reopen(self) -> (Room, Vec<String>) {
+            let inbox = Inbox::new();
+            let file = self.dir.join(waiting::FILE);
+            let last = waiting::load(&file, 0);
+            assert!(last.usable && last.said.is_none(), "{:?}", last.said);
+            let rows = inbox.restore(last.messages, Some(file), Instant::now(), now_ms(), &mut waiting::seen);
+            (Room { dir: self.dir, inbox }, rows)
+        }
+        fn point(&self, pid: u32) -> WritePoint {
+            let t = self.dir.join("t.jsonl");
+            WritePoint { from: fs::metadata(&t).map_or(0, |m| m.len()), transcript: Some(t), pid: Some(pid) }
+        }
+        fn reads(&self, text: &str) {
+            let row = serde_json::json!({"type": "user", "message": {"content": text}});
+            let mut f = fs::OpenOptions::new().create(true).append(true).open(self.dir.join("t.jsonl")).unwrap();
+            writeln!(f, "{row}").unwrap();
+        }
+        fn push(&self, text: &str) -> usize {
+            self.inbox.push(PANE, text.to_string(), text.chars().take(20).collect(), Instant::now())
+        }
+        fn take(&self) -> Option<String> {
+            self.take_at(Instant::now())
+        }
+        fn take_at(&self, now: Instant) -> Option<String> {
+            self.inbox.take_ready(PANE, PaneGate::Ready, true, true, now, true).map(|(t, _, _)| t)
+        }
+        fn follow(&self, child: Option<Option<u32>>, working: bool, now: Instant) -> Vec<Followed> {
+            self.inbox.follow(PANE, child, working, now, &mut waiting::seen)
+        }
+    }
+    fn msg(n: u32) -> String {
+        format!("[chair:MAIN] order number {n}, long enough to be told apart\n[sent 2026-12-22T18:00:0{n}Z · Tue 12:00 local]")
+    }
+    const WROTE: Result<Submit, Unwritten> = Ok(Submit::Submitted { retries: 0 });
+
+    #[test]
+    fn what_was_waiting_at_a_close_arrives_after_it_in_order_and_unmarked() {
+        let r = room("order");
+        for n in 1..=3 {
+            r.push(&msg(n));
+        }
+        r.inbox.push(OTHER, msg(9), "other".into(), Instant::now());
+        let (r, rows) = r.reopen();
+        assert_eq!((1..=3).map(|_| r.take().unwrap()).collect::<Vec<_>>(), vec![msg(1), msg(2), msg(3)]);
+        assert_eq!(r.inbox.depth(OTHER), 1, "and the other pane's is its own");
+        assert!(rows.iter().any(|x| x.starts_with("KEPT ACROSS THE RESTART: 4 waiting")), "{rows:?}");
+    }
+
+    #[test]
+    fn a_message_taken_and_not_yet_written_at_a_crash_arrives_and_is_no_repeat() {
+        let r = room("taken");
+        r.push(&msg(1));
+        assert!(r.take().is_some());
+        assert_eq!(r.on_disk().len(), 1, "it is out of the queue and still on disk");
+        let (r, _) = r.reopen();
+        assert_eq!(r.take(), Some(msg(1)));
+    }
+
+    #[test]
+    fn a_message_written_and_not_read_at_a_crash_arrives_first_and_says_it_may_be_a_repeat() {
+        let r = room("written");
+        r.push(&msg(1));
+        r.push(&msg(2));
+        let text = r.take().unwrap();
+        assert_eq!(write_followed(&r.inbox, PANE, &text, r.point(7), || WROTE), Ok(Submit::Submitted { retries: 0 }));
+        let (r, _) = r.reopen();
+        assert_eq!(r.take(), Some(waiting::with_repeat_note(&msg(1))));
+        assert_eq!(r.take(), Some(msg(2)));
+    }
+
+    #[test]
+    fn a_message_read_before_the_crash_is_not_given_again() {
+        let r = room("read");
+        r.push(&msg(1));
+        let text = r.take().unwrap();
+        write_followed(&r.inbox, PANE, &text, r.point(7), || WROTE).unwrap();
+        r.reads(&text);
+        let (r, _) = r.reopen();
+        assert_eq!(r.take(), None);
+        assert!(r.on_disk().is_empty());
+    }
+
+    #[test]
+    fn a_message_written_straight_into_a_pane_is_on_disk_before_its_first_byte_and_until_it_is_read() {
+        let r = room("direct");
+        write_followed(&r.inbox, PANE, &msg(1), r.point(7), || {
+            assert_eq!(r.on_disk().len(), 1, "before the write");
+            WROTE
+        })
+        .unwrap();
+        assert_eq!(r.on_disk().len(), 1, "after the write");
+        assert!(r.follow(Some(Some(7)), false, Instant::now()).is_empty());
+        assert_eq!(r.on_disk().len(), 1, "unread");
+        r.reads(&msg(1));
+        assert!(r.follow(Some(Some(7)), false, Instant::now()).is_empty());
+        assert!(r.on_disk().is_empty(), "read");
+    }
+
+    #[test]
+    fn a_seat_restarted_before_it_read_a_message_is_given_it_again() {
+        let r = room("restart");
+        write_followed(&r.inbox, PANE, &msg(1), r.point(7), || WROTE).unwrap();
+        r.push(&msg(2));
+        for child in [None, Some(Some(8))] {
+            let got = r.follow(child, false, Instant::now());
+            if child.is_none() {
+                assert_eq!(got.len(), 1, "{got:?}");
+                assert!(matches!(got[0], Followed::Again { .. }));
+            } else {
+                assert!(got.is_empty(), "queued again once");
+            }
+        }
+        assert_eq!(r.take(), Some(waiting::with_repeat_note(&msg(1))), "ahead of the one sent after it");
+        assert_eq!(r.take(), Some(msg(2)));
+    }
+
+    #[test]
+    fn the_last_run_s_own_lines_and_withdrawn_messages_are_let_go_and_said() {
+        let r = room("stale");
+        r.inbox.push(PANE, "[keep-warm visit] hello".into(), KEEP_WARM_LABEL.into(), Instant::now());
+        r.inbox.push(PANE, "/compact".into(), "compact".into(), Instant::now());
+        r.inbox.push(PANE, RESTART_LINE.into(), "restart".into(), Instant::now());
+        r.push(&msg(1));
+        r.inbox.withdraw_all(PANE, Instant::now());
+        r.push(&msg(2));
+        let (r, rows) = r.reopen();
+        assert_eq!(r.take(), Some(msg(2)));
+        assert_eq!(r.take(), None);
+        assert_eq!(rows.iter().filter(|x| x.starts_with("NOT KEPT ACROSS THE RESTART")).count(), 4, "{rows:?}");
+    }
+
+    #[test]
+    fn a_ring_s_letter_and_a_message_that_waited_behind_his_line_keep_that_across_a_restart() {
+        let r = room("fields");
+        r.push(&msg(1));
+        assert!(r.inbox.mark_ring(PANE, &msg(1), "A"));
+        r.inbox.note_reading(PANE, Composer::HasText);
+        let (r, _) = r.reopen();
+        assert!(r.inbox.take_order(PANE, Interrupt::EscThenDeliver, Instant::now()).is_none(), "it saw his line, so it never sends Esc");
+        let got = r.inbox.take_ready_read(PANE, PaneGate::Ready, true, true, Instant::now(), true).unwrap();
+        assert_eq!(got.4.as_deref(), Some("A"));
+    }
+
+    #[test]
+    fn a_failed_write_puts_a_queued_message_back_at_the_front_and_waits_before_the_next_try() {
+        let r = room("failed");
+        for (why, again) in [(Unwritten::Nothing("gone".into()), msg(1)), (Unwritten::Partly("cut".into()), waiting::with_repeat_note(&msg(1)))] {
+            r.push(&msg(1));
+            r.push(&msg(2));
+            let text = r.take().unwrap();
+            assert!(write_followed(&r.inbox, PANE, &text, r.point(7), || Err(why)).is_err());
+            assert_eq!(r.take(), None, "not at once, and the one behind it does not pass it");
+            let later = Instant::now() + WRITE_AGAIN + Duration::from_secs(1);
+            assert_eq!(r.take_at(later), Some(again));
+            assert_eq!(r.take_at(later), Some(msg(2)));
+        }
+    }
+
+    #[test]
+    fn a_failed_direct_write_is_its_sender_s_to_hear_and_leaves_nothing_behind() {
+        let r = room("direct_failed");
+        let out = write_followed(&r.inbox, PANE, &msg(1), r.point(7), || Err(Unwritten::Nothing("pane not found".into())));
+        assert_eq!(out, Err("pane not found".to_string()));
+        assert!(r.on_disk().is_empty() && r.inbox.depth(PANE) == 0);
+    }
+
+    #[test]
+    fn a_box_taken_at_the_paste_puts_any_message_back_in_the_queue_and_lets_a_ping_go() {
+        let r = room("taken_box");
+        let taken = || Err(Unwritten::Taken(Composer::HasText));
+        assert_eq!(write_followed(&r.inbox, PANE, &msg(1), r.point(7), taken), Ok(Submit::Waiting));
+        assert_eq!(r.inbox.depth(PANE), 1);
+        assert!(write_followed(&r.inbox, PANE, "a ping with no stamp", r.point(7), taken).is_err());
+        assert_eq!(r.inbox.depth(PANE), 1);
+        r.inbox.note_reading(PANE, Composer::Empty);
+        assert_eq!(r.take_at(Instant::now() + BOX_AGAIN * 2), Some(msg(1)), "as it was: no byte of it was written");
+    }
+
+    #[test]
+    fn a_drain_that_panics_with_a_message_in_hand_puts_it_back() {
+        let r = room("panic");
+        r.push(&msg(1));
+        assert!(guarded(|| {
+            r.take().unwrap();
+            panic!("mid-delivery");
+        })
+        .is_some());
+        r.inbox.put_back_unfinished(PANE, Instant::now());
+        assert_eq!(r.take(), Some(msg(1)));
+    }
+
+    #[test]
+    fn a_message_never_read_is_said_once_and_only_when_the_pane_is_in_no_turn() {
+        let r = room("unread");
+        write_followed(&r.inbox, PANE, &msg(1), r.point(7), || WROTE).unwrap();
+        let t0 = Instant::now();
+        let at = |s: u64| t0 + Duration::from_secs(s);
+        let child = Some(Some(7));
+        assert!(r.follow(child, true, at(600)).is_empty(), "its turn is running: it reads it after");
+        assert!(r.follow(child, false, at(601)).is_empty(), "the turn has only just ended");
+        let told = r.follow(child, false, at(601) + NOT_READ_AFTER);
+        assert!(matches!(told[..], [Followed::NotRead { secs, .. }] if secs >= 600), "{told:?}");
+        assert!(followed_row("aaaaaaaa", &told[0]).starts_with("NOT READ -> aaaaaaaa"));
+        assert!(r.follow(child, false, at(2_000)).is_empty(), "once");
+        assert_eq!(r.inbox.waiting(at(2_000)).len(), 1, "and it is still shown as waiting");
+        r.reads(&msg(1));
+        assert!(matches!(r.follow(child, false, at(2_001))[..], [Followed::ReadLate { .. }]));
+        assert!(r.inbox.waiting(at(2_002)).is_empty());
+    }
+
+    #[test]
+    fn what_the_page_is_told_counts_everything_on_disk() {
+        let r = room("count");
+        write_followed(&r.inbox, PANE, &msg(1), r.point(7), || WROTE).unwrap();
+        r.push(&msg(2));
+        r.push(&msg(3));
+        let w = r.inbox.waiting(Instant::now());
+        assert_eq!(w.iter().map(|x| (x.0.as_str(), x.1)).collect::<Vec<_>>(), vec![(PANE, 3)]);
+        assert_eq!(r.on_disk().len(), 3);
+        assert_eq!(serde_json::to_value(WaitingRow { pane: "p".into(), label: "l".into(), count: 1, seconds: 2, on: "pane" }).unwrap(),
+            serde_json::json!({"pane": "p", "label": "l", "count": 1, "seconds": 2, "on": "pane"}), "the page's shape");
+    }
+
+    #[test]
+    fn a_new_message_does_not_pass_one_still_to_go_in() {
+        let r = room("ahead");
+        assert!(!r.inbox.others_first(PANE));
+        r.push(&msg(1));
+        assert!(r.inbox.others_first(PANE) && !r.inbox.others_first(OTHER));
+        let text = r.take().unwrap();
+        assert!(r.inbox.others_first(PANE), "being written");
+        write_followed(&r.inbox, PANE, &text, r.point(7), || WROTE).unwrap();
+        assert!(!r.inbox.others_first(PANE), "written");
+        r.push(&msg(2));
+        r.inbox.withdraw_all(PANE, Instant::now());
+        assert!(!r.inbox.others_first(PANE), "a withdrawn one holds nobody");
+    }
+
+    #[test]
+    fn a_pane_that_is_away_keeps_its_messages_and_a_closed_one_is_refused() {
+        assert_eq!(absent_pane(true, false, None), Absent::Awake);
+        assert_eq!(absent_pane(true, true, None), Absent::Wait, "in the list, its old child about to go");
+        assert_eq!(absent_pane(false, true, Some(false)), Absent::Wait);
+        assert_eq!(absent_pane(false, false, Some(true)), Absent::Wait, "kept: it wakes later");
+        assert_eq!(absent_pane(false, false, None), Absent::Wait, "the kept list could not be read");
+        assert_eq!(absent_pane(false, false, Some(false)), Absent::Closed);
+    }
+
+    #[test]
+    fn a_write_that_failed_is_never_a_delivered_row() {
+        let failed = unwritten_row("aaaaaaaa", &Err("pane not found".into()), "l").unwrap();
+        let taken = unwritten_row("aaaaaaaa", &Ok(Submit::Waiting), "l").unwrap();
+        assert!(failed.starts_with("NOT DELIVERED -> ") && taken.starts_with("STILL WAITING -> "));
+        assert_eq!(unwritten_row("aaaaaaaa", &Ok(Submit::Unknown), "l"), None);
+    }
+
+    /// A crash while a lock is held: the list goes on, for the pane the crash was on and for every other.
+    #[test]
+    fn a_crash_while_a_lock_is_held_leaves_every_pane_working() {
+        let r = room("poison");
+        r.push(&msg(1));
+        assert!(guarded(|| {
+            let _q = r.inbox.0.lock().unwrap();
+            let _s = r.inbox.1.lock().unwrap();
+            panic!("while holding both");
+        })
+        .is_some());
+        assert!(r.inbox.0.is_poisoned() && r.inbox.1.is_poisoned(), "premise");
+        r.inbox.push(OTHER, msg(2), "x".into(), Instant::now());
+        assert_eq!(r.inbox.panes().len(), 2);
+        assert_eq!(r.inbox.waiting(Instant::now()).len(), 2);
+        assert_eq!(r.take(), Some(msg(1)));
+    }
+
+    /// The pane list and every other lock these two files take go through the one safe lock. A lock taken any other way either
+    /// panics for good after one crash (`unwrap`) or quietly does nothing (`if let Ok`).
+    #[test]
+    fn delivery_and_graph_take_every_lock_through_the_safe_one() {
+        for file in ["src/delivery.rs", "src/graph.rs"] {
+            let src = fs::read_to_string(file).unwrap().replace("\r\n", "\n");
+            let end = if file.ends_with("graph.rs") { "\n#[cfg(test)]\nmod tests {" } else { "\n// ---- tests: everything below" };
+            let code = src.split(end).next().unwrap();
+            assert!(code.len() < src.len(), "{file}: the end of its code moved");
+            let unsafe_ones: Vec<&str> = code
+                .lines()
+                .filter(|l| l.contains(concat!(".lock", "()")) && !l.trim_start().starts_with("//"))
+                .filter(|l| !l.contains("recover(") && !l.contains("into_inner()"))
+                // one line another file's test holds word for word; it reads the queue and fails to a no
+                .filter(|l| !l.contains("app.state::<Inbox>().0.lock().is_ok_and("))
+                .collect();
+            assert!(unsafe_ones.is_empty(), "{file}: {unsafe_ones:#?}");
+        }
+    }
+
+    /// The drain asks in this order: what was given, the exit gate, the pane that is away, then the gate that lets a write go.
+    #[test]
+    fn the_drain_looks_for_the_pane_before_it_takes_a_message() {
+        let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
+        let body = src.split("\nfn drain_inboxes(").nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
+        let at = |s: &str| body.find(s).unwrap_or_else(|| panic!("{s} is gone from the drain"));
+        assert!(at("follow_given(") < at("take_refused(") && at("take_refused(") < at("absent_pane("));
+        for take in ["take_interrupt(", "take_order(", "take_ready_read("] {
+            assert!(at("absent_pane(") < at(take), "{take}");
+        }
+        assert!(body.contains("put_back_unfinished("), "a caught panic puts its message back");
+        let main = fs::read_to_string("src/main.rs").unwrap();
+        let at = |s: &str| main.find(s).unwrap_or_else(|| panic!("{s} is gone from main.rs"));
+        let restore = "restore_waiting_at_launch(app.handle());";
+        assert_eq!(main.matches(restore).count(), 1, "the list is read once, at launch");
+        assert!(at("set_dirs(") < at(restore), "after the data dir is known");
+        assert!(at(restore) < at("drain_inboxes(&"), "before the drain starts");
+    }
+}
+
+/// The input box read once more, under the pane's lock, just before the paste.
+#[cfg(test)]
+mod look_before_paste_tests {
+    use super::*;
+
+    const MSG: &str = "[chair:MAIN] a message long enough to be found in the box\n[sent x]";
+    type Screen = (Vec<String>, Vec<String>);
+
+    fn screen(rows: &[&str]) -> Screen {
+        let rule = "\u{2500}".repeat(40);
+        let mut s = vec!["● an earlier reply".to_string(), rule.clone()];
+        s.extend(rows.iter().map(|r| r.to_string()));
+        s.push(rule);
+        (s.clone(), s)
+    }
+    /// Runs the write with `at_the_look` on screen until the paste, then a box that draws the paste and takes the Enter.
+    fn run(at_the_look: Option<Screen>, holds_text: bool) -> (Result<Submit, Unwritten>, String, bool) {
+        let bytes = std::cell::RefCell::new(Vec::<u8>::new());
+        let locked = std::cell::Cell::new(false);
+        let looked_locked = std::cell::Cell::new(false);
+        struct W<'a>(&'a std::cell::RefCell<Vec<u8>>);
+        impl Write for W<'_> {
+            fn write(&mut self, b: &[u8]) -> std::io::Result<usize> {
+                self.0.borrow_mut().extend_from_slice(b);
+                Ok(b.len())
+            }
+            fn flush(&mut self) -> std::io::Result<()> {
+                Ok(())
+            }
+        }
+        let out = deliver_if_clear(
+            &mut |f| {
+                locked.set(true);
+                let r = f(&mut W(&bytes));
+                locked.set(false);
+                r
+            },
+            &mut || {
+                let b = bytes.borrow();
+                if b.is_empty() {
+                    looked_locked.set(locked.get());
+                    at_the_look.clone()
+                } else if b.contains(&b'\r') {
+                    Some(screen(&["\u{276f} "]))
+                } else {
+                    Some(screen(&["\u{276f} [chair:MAIN] a message long enough to be found in the box"]))
+                }
+            },
+            &mut |_| {},
+            MSG,
+            holds_text,
+        );
+        (out, String::from_utf8(bytes.into_inner()).unwrap(), looked_locked.get())
+    }
+
+    #[test]
+    fn a_line_begun_after_the_gate_s_look_is_not_pasted_onto() {
+        let (out, bytes, locked) = run(Some(screen(&["\u{276f} he began to ty"])), true);
+        assert_eq!(out, Err(Unwritten::Taken(Composer::HasText)));
+        assert_eq!(bytes, "", "not one byte: no paste, no Enter");
+        assert!(locked, "read with the pane locked, so no key can follow the reading");
+    }
+
+    #[test]
+    fn a_dialog_opened_after_the_gate_s_look_is_not_written_into_even_with_the_gate_off() {
+        let dialog = screen(&["Do you want to proceed?", "\u{276f} 1. Yes", "  2. No"]);
+        for on in [true, false] {
+            let (out, bytes, _) = run(Some(dialog.clone()), on);
+            assert!(matches!(out, Err(Unwritten::Taken(c)) if c.dialog().is_some()), "{out:?}");
+            assert_eq!(bytes, "");
+        }
+    }
+
+    #[test]
+    fn a_clear_box_an_unreadable_one_and_the_gate_off_are_written_as_before() {
+        for (at, on) in [(Some(screen(&["\u{276f} "])), true), (None, true), (Some(screen(&["\u{276f} he began"])), false)] {
+            let (out, bytes, _) = run(at, on);
+            assert_eq!(out, Ok(Submit::Submitted { retries: 0 }));
+            assert_eq!(bytes, format!("\x1b[200~{MSG}\x1b[201~\r"));
+        }
+    }
+
+    #[test]
+    fn a_pane_that_is_gone_is_told_from_a_write_cut_half_way() {
+        let read = &mut || Some(screen(&["\u{276f} "]));
+        let gone = deliver_if_clear(&mut |_| Err("pane not found".into()), read, &mut |_| {}, MSG, true);
+        assert_eq!(gone, Err(Unwritten::Nothing("pane not found".into())));
+        struct Cut;
+        impl Write for Cut {
+            fn write(&mut self, _: &[u8]) -> std::io::Result<usize> {
+                Err(std::io::Error::new(std::io::ErrorKind::BrokenPipe, "cut"))
+            }
+            fn flush(&mut self) -> std::io::Result<()> {
+                Ok(())
+            }
+        }
+        let cut = deliver_if_clear(&mut |f| f(&mut Cut), read, &mut |_| {}, MSG, true);
+        assert!(matches!(cut, Err(Unwritten::Partly(_))), "{cut:?}");
+    }
+}
+
+/// Who may cut into whose turn.
+#[cfg(test)]
+mod cutting_in_tests {
+    use super::*;
+
+    const ORDER: &str = "[chair:MAIN] read the file";
+    const STOP: &str = "[chair:MAIN] STOP, wait";
+
+    #[test]
+    fn a_chair_ring_to_the_librarian_waits_for_its_turn_and_one_to_a_builder_does_not() {
+        assert!(!cuts_in(LIBRARIAN_SID, ORDER));
+        assert!(cuts_in("aaaaaaaa-0000-4000-8000-00000000000a", ORDER));
+        let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
+        let part = |f: &str| src.split(&format!("\nfn {f}(")).nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
+        assert!(part("gate_or_queue").contains("if cuts_in(pane_id, msg) && !cut_pending(pane_id) {"), "the door");
+        assert!(part("drain_inboxes").contains("if pane != LIBRARIAN_SID && !native_skips_wait(&pane, box_empty) {"), "the drain");
+    }
+
+    #[test]
+    fn a_stop_to_the_librarian_still_goes_at_once() {
+        assert_eq!(interrupt_marker(STOP), Some("STOP"));
+        assert_eq!(interrupt_decision(PaneGate::Working, Composer::Empty, false, true), Interrupt::EscThenDeliver);
+        let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
+        let door = src.split("\nfn gate_or_queue(").nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
+        assert!(door.find("interrupt_marker(msg)").unwrap() < door.find("cuts_in(").unwrap(), "a STOP is decided before the order rule");
+        assert!(!door.split("cuts_in(").next().unwrap().contains("LIBRARIAN_SID"), "and with no exception for a seat");
+    }
+
+    /// Every road of the door that writes comes after the pending cut is asked, and what it holds reads as queued to every caller.
+    #[test]
+    fn the_door_holds_everything_for_a_pending_cut_before_any_road_that_writes() {
+        let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
+        let door = src.split("\nfn gate_or_queue(").nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
+        let hold = door.find("hold_for_pending_cut(app, pane_id, msg, preview)").expect("the door does not ask");
+        assert!(door.find("exit_gate_for(").unwrap() < hold && hold < door.find("return None;").unwrap());
+        assert!(door[..hold].contains("if !passes_a_pending_cut(msg, "));
+        assert!(door[hold..].split("return ").nth(1).unwrap().starts_with("Some(format!(\"queued for {}"), "the reply must read as queued");
+    }
+
+    #[test]
+    fn a_stop_for_a_running_turn_does_not_wait_for_the_cut_that_waits_for_that_turn() {
+        assert!(passes_a_pending_cut(STOP, PaneGate::Working));
+        assert!(!passes_a_pending_cut(STOP, PaneGate::Ready), "no turn: the cut may be under way");
+        assert!(!passes_a_pending_cut(ORDER, PaneGate::Working));
+    }
+}
+
+/// A builder's raised hand at another builder, with no click, and its bound.
+#[cfg(test)]
+mod builder_to_builder_pull_tests {
+    use super::*;
+
+    const B_PANE: &str = "bbbbbbbb-0000-4000-8000-00000000000b";
+
+    #[test]
+    fn a_builder_s_raised_hand_at_another_builder_delivers_without_a_click() {
+        assert!(pull_delivers_without_a_click("committee", B_PANE, "committee"));
+    }
+
+    #[test]
+    fn a_pull_with_no_mount_still_waits() {
+        for seat in ["", "unknown", "human", "Committee", "committee ", "harmonia", "third_place", "main"] {
+            assert!(!pull_delivers_without_a_click(seat, B_PANE, "committee"), "{seat:?}");
+        }
+    }
+
+    #[test]
+    fn a_human_driven_pane_is_never_reached_without_a_click() {
+        assert!(!pull_delivers_without_a_click("committee", B_PANE, "human"));
+    }
+
+    #[test]
+    fn the_librarian_harmonia_and_the_third_place_are_not_reached_whatever_their_role_reads() {
+        for (sid, role) in [(LIBRARIAN_SID, "librarian"), (HARMONIA_SID, "harmonia"), (THIRD_PLACE_SID, "third_place")] {
+            assert!(!pull_delivers_without_a_click("committee", sid, role));
+            assert!(!pull_delivers_without_a_click("committee", sid, "committee"), "the id decides, not the role: {role}");
+        }
+    }
+
+    #[test]
+    fn a_target_that_did_not_resolve_becomes_a_card() {
+        assert!(!pull_delivers_without_a_click("committee", "", "committee"));
+    }
+
+    #[test]
+    fn over_the_bound_a_raised_hand_goes_to_the_chair_and_says_who_it_was_for() {
+        let mut sent = VecDeque::new();
+        for i in 0..gate::RATE_CAP as u64 {
+            assert!(pane_pull_within_bound(&mut sent, 1_000 + i), "{i}");
+        }
+        assert!(!pane_pull_within_bound(&mut sent, 1_010), "one too many");
+        assert!(pane_pull_within_bound(&mut sent, 1_010 + gate::RATE_WINDOW_MS), "a refused one is not counted, and the window passes");
+        let pull = mcp::PullRequest { from: "E".into(), seat: "committee".into(), target: "A".into(), kind: "wrong".into(), intensity: 0.5, why: "look".into() };
+        let over = pull_over_bound(&pull);
+        assert_eq!((over.target.as_str(), over.from.as_str()), (MAIN_SID, "E"));
+        assert!(over.why.starts_with("(for A;") && over.why.ends_with("look"), "{}", over.why);
+        assert!(pull_delivers_without_a_click(&over.seat, &over.target, "main"), "and no card for that either");
+    }
+
+    #[test]
+    fn the_consumer_asks_the_bound_and_the_board_says_when_it_was_passed() {
+        let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
+        let f = src.split("\nfn deliver_unclicked_pull(").nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
+        let (bound, over) = (f.find("pane_pull_within_bound(").unwrap(), f.find("pull_over_bound(pull)").unwrap());
+        assert!(bound < over && f[over..].contains("OVER THE BOUND"), "{f}");
+        let consumer = src.split("while let Some(pr) = pull_rx.blocking_recv()").nth(1).unwrap();
+        let (rule, card) = (consumer.find("deliver_unclicked_pull(").unwrap(), consumer.find("pull_threshold").unwrap());
+        assert!(rule < card, "before the threshold and the card");
     }
 }
