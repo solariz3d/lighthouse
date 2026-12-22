@@ -122,7 +122,9 @@ const CONFIG_FIELDS: &[&str] = &[
 /// Returns (config, complaints); `complaints` names anything present but unusable.
 fn parse_config(s: &str) -> (Config, Vec<String>) {
     let mut bad = Vec::new();
-    let v: serde_json::Value = match serde_json::from_str(s) {
+    // A byte-order mark at the start is read past, as every other reader of this file does: it is what a script or an editor left,
+    // and taking it for a broken file sent every folder back to its default.
+    let v: serde_json::Value = match serde_json::from_str(s.trim_start_matches('\u{feff}')) {
         Ok(v) => v,
         Err(e) => {
             bad.push(format!("not valid JSON ({e})"));
@@ -23502,6 +23504,30 @@ mod config_parse_tests {
 
         assert!(!parse_config("not json at all").1.is_empty(), "invalid JSON must complain");
         assert!(!parse_config("[1,2,3]").1.is_empty(), "a non-object top level must complain");
+    }
+
+    /// A byte-order mark at the start is what an editor or a script left, not a broken file: every setting behind it loads, and
+    /// nothing is complained of. Without this the whole file read as "not valid JSON" and every folder fell back to its default.
+    #[test]
+    fn a_byte_order_mark_at_the_start_costs_no_setting() {
+        let json = r#"{"room_path":"C:\\room\\BOOT.md","instances_dir":"C:\\Consonance\\instances","data_dir":"C:\\Consonance\\data","ambient_lat":"50.4452","ambient_lon":"-104.6189","ambient_label":"Regina, Saskatchewan","ambient_tz":"America/Regina","run_preset":"turbo","api_credit_helpers":true}"#;
+        let (plain, plain_bad) = parse_config(json);
+        let (cfg, bad) = parse_config(&format!("\u{feff}{json}"));
+        assert!(bad.is_empty(), "a byte-order mark is not a complaint: {bad:?}");
+        assert_eq!(serde_json::to_value(&cfg).unwrap(), serde_json::to_value(&plain).unwrap(), "every setting, as without the mark");
+        assert!(plain_bad.is_empty());
+        assert_eq!(cfg.instances_dir, r"C:\Consonance\instances");
+        assert_eq!(cfg.data_dir, r"C:\Consonance\data");
+        assert_eq!(cfg.room_path, r"C:\room\BOOT.md");
+        assert_eq!(cfg.run_preset, "turbo");
+        assert!(cfg.api_credit_helpers);
+    }
+    /// Boundary: the mark alone, or the mark before something that is not JSON, still complains.
+    #[test]
+    fn a_byte_order_mark_does_not_excuse_a_broken_file() {
+        assert!(!parse_config("\u{feff}").1.is_empty(), "the mark and nothing else is not a config");
+        assert!(!parse_config("\u{feff}not json").1.is_empty());
+        assert!(!parse_config("\u{feff}[1]").1.is_empty(), "a non-object top level still complains");
     }
 
     /// Whitespace around a hand-edited path must not become part of the path.

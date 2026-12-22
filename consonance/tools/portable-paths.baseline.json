@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 518,
+    "BENIGN-TEST": 522,
     "BENIGN-FIXTURE": 14,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -2140,8 +2140,22 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");",
+      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.data_dir, r\"C:\\Consonance\\data\");\u0000#3"
+    },
+    {
+      "file": "consonance/src-tauri/src/main.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
       "text": "assert_eq!(cfg.instances_dir, r\"C:\\Consonance\\instances\");",
       "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.instances_dir, r\"C:\\Consonance\\instances\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/main.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(cfg.instances_dir, r\"C:\\Consonance\\instances\");",
+      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.instances_dir, r\"C:\\Consonance\\instances\");\u0000#2"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2156,6 +2170,13 @@
       "verdict": "BENIGN-TEST",
       "text": "assert_eq!(cfg.room_path, r\"C:\\room\\BOOT.md\");",
       "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.room_path, r\"C:\\room\\BOOT.md\");\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/main.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(cfg.room_path, r\"C:\\room\\BOOT.md\");",
+      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(cfg.room_path, r\"C:\\room\\BOOT.md\");\u0000#2"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
@@ -2429,6 +2450,13 @@
       "verdict": "BENIGN-TEST",
       "text": "let json = r#\"{\"instances_dir\":\"C:\\\\keep\\\\me\",\"ambient_lat\":{\"nested\":\"nonsense\"}}\"#;",
       "key": "consonance/src-tauri/src/main.rs\u0000let json = r#\"{\"instances_dir\":\"C:\\\\keep\\\\me\",\"ambient_lat\":{\"nested\":\"nonsense\"}}\"#;\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/main.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "let json = r#\"{\"room_path\":\"C:\\\\room\\\\BOOT.md\",\"instances_dir\":\"C:\\\\Consonance\\\\instances\",\"data_dir\":\"C:\\\\Consonance\\\\data\",\"ambient_lat\":\"50.4452\",\"ambient_lon\":\"-104.6189\",\"ambient_label\":\"Regina, Saskatchewan\",\"ambient_tz\":\"America/Regina\",\"run_preset\":\"turbo\",\"api_credit_helpers\":true}\"#;",
+      "key": "consonance/src-tauri/src/main.rs\u0000let json = r#\"{\"room_path\":\"C:\\\\room\\\\BOOT.md\",\"instances_dir\":\"C:\\\\Consonance\\\\instances\",\"data_dir\":\"C:\\\\Consonance\\\\data\",\"ambient_lat\":\"50.4452\",\"ambient_lon\":\"-104.6189\",\"ambient_label\":\"Regina, Saskatchewan\",\"ambient_tz\":\"America/Regina\",\"run_preset\":\"turbo\",\"api_credit_helpers\":true}\"#;\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/main.rs",
