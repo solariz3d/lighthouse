@@ -42,12 +42,9 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - D749-D755 FILED 12-20 (detail in git history). The delete-gate rework is owed from d752-gates2-O 593638f67, with E's review1-3 as its attack set. Queue (3) is PARKED on his hand: he types `who are you` after a closed-app relaunch (falsifier_wake_who_2026-12-16.md). His, not routed: slider, launcher six, R3 STOP, fused-sense, design/films, harmonia/ ship-or-private, P's 122 evidence files on origin, all deletes and worktree cleanup.
 - Lessons: a record already on main is what the gates read; after a pass's one ring a later red is ledger-only, so look at the panes; two read rounds, then pull the item.
 
-## State, 12-21 L (morning; check the ledger before acting on it)
-- L393 FILED; the hub is PARKED at his word (map_blender_world "05:05 L"). L395 token plumbing and L397 credit lane: as at the 07:48 L stop, L397 part 2 (B paneverb, Rust) was NOT landed, with E's read RED and one BLOCKING; Harmonia's land2 branch holds 6bbd3a4f9 + 3fa54a453 (handoff_lighthouse_2026-12-21-L.md). His word is pending on MAX_TOKENS 32000, the credential line and the switch.
-- Lessons: the lap gate refuses an inject naming a lap with no LAP.md row (the librarian opens it). Harmonia's letter is Q. Before copying a packet in, pipe a simulated Write to tier-gate.js; a deny is JSON with exit 0.
-
-## State, 12-21 18:5x D
-- D757 FILED (USB removal, his "might as well remove that one completely", map_l397_fix_2026-12-21-D.md:31). Pass 4 ALL-CLEAR (LIB 18:58): code dd84b47df, record 3945e9e88. .incoming-d757-pass4 (d36a2ff9) is staged; it installs at a restart with no hub. The pass3 and pass1 .incoming exes are his deletes.
-- D758 OPEN (entry ring, guess sealed): Harmonia's land4 Owed 1-7 (p-d757-land4-R:84-95). Map holder: librarian, rung 18:5x. Held for him, as questions: run_publish/publish_outcome, the git state set, the app.css #stick-setup / term.js:1581 leftovers (A's wake hand-back).
-- Lessons: a test file in no node's allow → extend with a sink node on its own branch, not a re-registration (P's green survived). Between commit and extend, hand_on refuses on the changed blob; tell the pane to retry, never re-register. The tier gate refuses "check it" when seen-at-once is no.
-- NEXT: route the librarian's D758 map when it rings.
+## State, 12-21 23:2x D (closed for the move to L)
+- D756-D758 FILED (L397 part 2 landed on D; D757 USB removal; D758 its leftovers, code 7a30378af, origin 47e69b633). No lap open. .incoming-d758 (0709f4fe) staged, not installed.
+- His 23:11 stop: no new lap on D; handoff for L is loop/handoff_lighthouse_2026-12-21-D.md. L's first job: loop/map_suite_speed_2026-12-21-D.md (his 23:01 ruling: no full suite per landing; test when we find a bug; full suite once per release batch). Until BUILDING.md says so, packets follow his ruling, not the old rule.
+- His, open: Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48); the Opus 5.6 switch (librarian's word, source not opened by me); the reader's numbers and credential line.
+- Lessons: seven passes for one removal was the room's ceremony, not the work (his 22:59); a simple cut is one pane, one landing. Correction: Harmonia's letter is R, not Q (chair_status 23:1x D). The NEXT-trailer gate flagged plain stop rings with a NEXT line; delivered anyway, not chased.
+- NEXT: on L, route the suite map once the librarian opens its lap.
