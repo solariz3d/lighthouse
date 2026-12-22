@@ -226,6 +226,39 @@ function Invoke-HookCheck([int]$BoundSec = 120) {
   } catch { }   # a warning must never be able to break a launch
 }
 
+# --- WHAT CARGO BUILT, AND WHETHER THE APP STARTED -------------------------------------------------------------------
+# The newest file on disk can be one cargo does not compile (a map, a test, a note). Cargo then has nothing to do, exits 0 and leaves
+# the exe's time as it was - and a build that went to another folder looks exactly the same from here. The exe's time cannot tell the
+# two apart; cargo can: with --message-format=json-render-diagnostics it prints one line per artifact, those it had no work for
+# included, and a program's line names the executable it holds as current. (Its errors still go to stderr as readable text.)
+# A list of files to skip was the other way, and a wrong entry in it would open an old build with nothing said.
+function Get-BuiltExe($lines, [string]$name) {
+  $built = $null
+  foreach ($line in @($lines)) {
+    if ("$line" -notmatch '"reason":"compiler-artifact"' -or "$line" -notmatch '"executable":"') { continue }
+    try {
+      $path = [System.IO.Path]::GetFullPath((ConvertFrom-Json "$line" -ErrorAction Stop).executable)
+      if ([System.IO.Path]::GetFileName($path) -eq $name) { $built = $path }
+    } catch { }   # a line that cannot be read names nothing, and a build that names nothing is judged by the exe's time
+  }
+  $built
+}
+
+# Both starts below come here when Windows refuses the exe: damaged, blocked, or not a program at all.
+function Show-StartRefused($err) {
+  Notify "Windows would not start Consonance.`n`nThe file:`n  $exe`n`nWindows said: $("$($err.Exception.Message)".Trim())`n`nThe file is probably damaged, or an antivirus is blocking it. If it is damaged, delete it and`n  $(Join-Path $targetDir 'release\deps\consonance.exe')`nand the next click builds a new one.`n`nNothing has been started." 'Windows would not start the app' 60 'Red'
+}
+
+# An exe that starts and dies at once (a missing DLL, a crash before its window) is also a click that opened nothing. Exit code 0 is
+# not a failure: the app closed by hand, or a second copy that stood down and said so in its own dialog.
+$script:FirstSeconds = 5
+function Watch-FirstSeconds($proc) {
+  try {
+    if (-not $proc.WaitForExit($script:FirstSeconds * 1000) -or $proc.ExitCode -eq 0) { return }
+    Notify "Consonance started and closed again at once.`n`nThe file:`n  $exe`n`nIt ended with code $('0x{0:X8}' -f $proc.ExitCode)." 'the app closed at once' 60 'Red'
+  } catch { }   # a warning must never be able to break a launch
+}
+
 # --- ONE LAUNCHER AT A TIME -------------------------------------------------------------------
 # The second half of the same incident: nothing stopped several copies of this script running
 # concurrently, each racing to build and start the app. A named mutex makes a second click a
@@ -830,7 +863,16 @@ $exeTime   = if ($exeExists) { (Get-Item $exe).LastWriteTime } else { [datetime]
 if ($exeExists -and $exeTime -ge $newestSrc) {
   # Up to date - open immediately, no compile, no build screen.
   Invoke-FuseOnce   # L101: before any seat starts; bounded, never blocks the launch past its timeout
-  Start-Process $exe
+  $app = $null
+  $refused = $null
+  try {
+    $app = Start-Process $exe -PassThru -ErrorAction Stop
+  } catch { $refused = $_ }
+  # Before anything that waits: a click made while this script still holds the lock is told the app "is already starting".
+  $launchMutex.ReleaseMutex()
+  $launchMutex.Dispose()
+  if ($refused) { Show-StartRefused $refused; exit 1 }
+  Watch-FirstSeconds $app
   Invoke-HookCheck   # after the app has started, so it never delays it
   exit 0
 }
@@ -865,15 +907,18 @@ if (Test-Path $cargo) {
   Write-Host '  the moment the build finishes.' -ForegroundColor DarkGray
   Write-Host ''
   $buildStart = Get-Date
-  & $cargo build --release --manifest-path $manifest
+  $global:LASTEXITCODE = -1   # a cargo Windows will not run sets none, and git's 0 from the pull would read as a build
+  $cargoSaid = & $cargo build --release --message-format=json-render-diagnostics --manifest-path $manifest
   if ($LASTEXITCODE -ne 0) {
     Notify "The build FAILED. Opening the last good build instead, so what you get is older than your source.`n`n(If Consonance was already open, that is the cause: a running exe cannot be relinked.)" 'build failed' 10 'Yellow'
   } else {
     # A SUCCESSFUL BUILD IS NOT EVIDENCE THE EXE WE ARE ABOUT TO LAUNCH IS THE ONE IT WROTE.
     # That was exactly the failure above: cargo succeeded, and the file at $exe was untouched.
     # Refuse to print the green line unless the binary is genuinely newer than the build we
-    # just ran. Delivery is not receipt, applied to a build. (Bravo, repo-move procedure arm.)
-    $fresh = (Test-Path $exe) -and ((Get-Item $exe).LastWriteTime -ge $buildStart.AddSeconds(-2))
+    # just ran, or cargo itself names this file as the one it holds current (Get-BuiltExe).
+    # Delivery is not receipt, applied to a build. (Bravo, repo-move procedure arm.)
+    $fresh = (Test-Path $exe) -and (((Get-Item $exe).LastWriteTime -ge $buildStart.AddSeconds(-2)) -or
+      ((Get-BuiltExe $cargoSaid 'consonance.exe') -eq [System.IO.Path]::GetFullPath($exe)))
     if ($fresh) {
       Write-Host '  Build ready - launching.' -ForegroundColor Green
     } else {
@@ -935,9 +980,12 @@ Resume-InterruptedDream
 Invoke-FuseOnce   # L101: the post-build launch path, same fuse, same bound
 
 $app = $null
+$refused = $null
 try {
   if (Test-Path $exe) {
-    $app = Start-Process $exe -PassThru
+    try {
+      $app = Start-Process $exe -PassThru -ErrorAction Stop
+    } catch { $refused = $_ }
   } else {
     $host.UI.RawUI.WindowTitle = 'Consonance - no build'
     Notify "No consonance.exe at`n  $exe`n`nand the build did not produce one. Nothing has been started." 'nothing to start' 15 'Red'
@@ -950,7 +998,11 @@ try {
   $launchMutex.ReleaseMutex()
   $launchMutex.Dispose()
 }
-if ($app) { Invoke-HookCheck }   # after the app has started and the mutex is free, so it never delays a launch or a click
+if ($refused) { Show-StartRefused $refused }
+if ($app) {
+  Watch-FirstSeconds $app
+  Invoke-HookCheck   # after the app has started and the mutex is free, so it never delays a launch or a click
+}
 
 # --- DREAM AT CLOSE ---------------------------------------------------------------------------
 # Why this exists, measured 2026-08-10: the dream had not run in 27 days on this machine, and the

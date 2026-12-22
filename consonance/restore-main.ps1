@@ -135,7 +135,11 @@ Write-Host ''
 Write-Host '  [2/3] Rebuilding (the config fix is in main.rs)...' -ForegroundColor Cyan
 $cargo    = Join-Path $env:USERPROFILE '.cargo\bin\cargo.exe'
 $manifest = Join-Path $root 'src-tauri\Cargo.toml'
-$exe      = Join-Path $root 'src-tauri\target\release\consonance.exe'
+# Asked, not assumed, as launch.ps1 does: CARGO_TARGET_DIR and .cargo\config.toml both move the build out of src-tauri\target,
+# and an old exe can still be lying at the usual place.
+$meta     = & $cargo metadata --format-version 1 --no-deps --manifest-path $manifest | ConvertFrom-Json
+if (-not $meta.target_directory) { throw "cargo did not say where it builds, so there is no exe to start. Nothing was rebuilt or launched." }
+$exe      = Join-Path $meta.target_directory 'release\consonance.exe'
 
 & $cargo build --release --manifest-path $manifest
 if ($LASTEXITCODE -ne 0) {
@@ -146,8 +150,17 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host ''
-Write-Host '  [3/3] Launching.' -ForegroundColor Green
+Write-Host '  [3/3] Starting it...' -ForegroundColor Cyan
+try {
+  Start-Process $exe
+} catch {
+  Write-Host "  Windows would not start $exe" -ForegroundColor Red
+  Write-Host "  $($_.Exception.Message)" -ForegroundColor Red
+  Write-Host '  Nothing was launched.' -ForegroundColor Red
+  exit 1
+}
+Write-Host '  Launched.' -ForegroundColor Green
 Write-Host '        Main should resume its real thread at C:\Consonance\instances\main' -ForegroundColor DarkGray
-Write-Host '        and the kept fork restores as its own lettered pane.' -ForegroundColor DarkGray
+if (Test-Path $dst) { Write-Host '        and the kept fork restores as its own lettered pane.' -ForegroundColor DarkGray }
 Write-Host ''
-Start-Process $exe
+exit 0

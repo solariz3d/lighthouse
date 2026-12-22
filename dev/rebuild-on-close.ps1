@@ -71,7 +71,9 @@ while ((Get-Date) -lt $deadline) {
   $attempt++
   Say "attempt ${attempt}: building release..."
   Push-Location $tauri
+  $global:LASTEXITCODE = -1   # a cargo that is missing or will not run sets none, and must not read as a build
   $out = & $cargo build --release --bins 2>&1
+  $code = $LASTEXITCODE
   Pop-Location
 
   $locked = $out | Where-Object { $_ -match 'Access is denied|used by another process|os error 5' }
@@ -79,14 +81,16 @@ while ((Get-Date) -lt $deadline) {
   $err = $out | Where-Object { $_ -match '^error' }
   if ($err) { Say ("attempt ${attempt}: REAL BUILD ERROR - " + ($err | Select-Object -First 1)); exit 1 }
 
+  if ($code -ne 0) { Say "attempt ${attempt}: BUILD FAILED - cargo did not run or gave no reason (exit code $code, $cargo). Nothing was rebuilt"; exit 1 }
+
   $after = (Get-Item $exe).LastWriteTime
-  Say ("build ok; exe {0} -> {1}" -f $before, $after)
   if ($before -eq $after) {
-    # build.rs now declares rerun-if-changed on icons/, so this should not happen. If it does,
-    # say it plainly rather than let a no-op read as success -- that failure already shipped
-    # once today wearing a green result.
-    Say "WARNING: exe timestamp unchanged - the build did nothing and the icon is NOT embedded"
+    # Cargo exits 0 when it has nothing to compile, or when it built into another folder. Either way this exe is the old one,
+    # so say that and stop: a no-op must not read as success.
+    Say "NOT REBUILT: cargo finished, but $exe is still the one from $before. Nothing it compiles has changed since, or it builds into another folder"
+    exit 1
   }
+  Say ("build ok; exe {0} -> {1}" -f $before, $after)
   Say "flushing icon cache (ie4uinit -show)"
   Start-Process -FilePath "$env:SystemRoot\System32\ie4uinit.exe" -ArgumentList '-show' -Wait -NoNewWindow
   Say "DONE - relaunch Consonance from the desktop shortcut"
