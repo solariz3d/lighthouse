@@ -47,7 +47,7 @@ Each piece also switches its own file to the one safe lock (114 places in all), 
 ## How these laps run
 - Two review rounds, then land with the rest listed as open. Only a failing case reopens work.
 - Tests for what changed; the full set once, at the landing.
-- No measuring the score does not ask for. Builders stay on xhigh, his 02:24 word, so the time has to come out of rounds and measuring.
+- No measuring the score does not ask for. Builders stay on xhigh, his 02:24 word. The time comes out of the test runs (his 02:25), which L398 fixes, and out of extra rounds.
 - The builder reads the code before it reads our guesses (L399).
 - A fix starts with a test that shows the fault. If it cannot be shown, it is dropped.
 
