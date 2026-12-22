@@ -8,7 +8,7 @@
 // since L363 part C, the hold, in every class, at the act, and the three ways scratch.js's holdOf() finds one) is broken here one at a time, and janitor.test.js must go RED for each. heavy-run.mutants.js is the pattern.
 //
 // THE TRACKED SOURCES ARE NEVER WRITTEN. A temp tree mirrors what the suite reads (janitor.js, its test, scratch.js, state-manifest.js, and the
-// sources its prefix row reads: gen-consumer.js, main.rs and mcp.rs); the copy is mutated, the copy's suite runs, the tree is removed. Every anchor
+// sources its prefix row reads: gen-consumer.js, the app's own files (app-src.js's list) and mcp.rs); the copy is mutated, the copy's suite runs, the tree is removed. Every anchor
 // must occur EXACTLY ONCE or the row is NOT APPLIED (counted as such, never as a catch).
 const fs = require('fs');
 const path = require('path');
@@ -16,7 +16,7 @@ const { spawnSync } = require('child_process');
 
 const HERE = __dirname, REPO = path.resolve(HERE, '..', '..');
 const SRC = 'janitor.js', SUITE = 'janitor.test.js';
-const COPY = [['consonance/tools', [SRC, SUITE, 'scratch.js', 'state-manifest.js', 'gen-consumer.js']], ['consonance/src-tauri/src', ['main.rs', 'mcp.rs']]];
+const COPY = [['consonance/tools', [SRC, SUITE, 'scratch.js', 'state-manifest.js', 'gen-consumer.js']], ['consonance/src-tauri/src', [...require('./app-src.js').APP_FILES, 'mcp.rs']]];
 
 const MUTANTS = [
   // ---- (a) temp ----

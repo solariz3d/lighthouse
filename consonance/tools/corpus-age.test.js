@@ -14,7 +14,8 @@ const test = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
 const { corpusSize, review, mdFiles, intakeCap, ageDaysMap,
-        CARRY_TIERS, INDEX_TIERS, EXCLUDED_PREFIXES, MAIN_RS } = require('./corpus-age.js');
+        CARRY_TIERS, INDEX_TIERS, EXCLUDED_PREFIXES } = require('./corpus-age.js');
+const { readAppSrc } = require('./app-src.js');   // the shelf may sit in any of the app's own files
 
 /* The real review of loop/ at age 0, made once. Two tests ask for it with the same arguments, and one call
  * searches the text of the whole repo for every file name in loop/. */
@@ -35,9 +36,9 @@ function withNothingCited(fn) {
  * became indexed-never-carried -- while the tool counted all three as carried. A membership test
  * cannot see a flag flip. */
 function shelfTiers() {
-  const src = fs.readFileSync(MAIN_RS, 'utf8');
+  const src = readAppSrc();
   const order = src.match(/let order: \[\(&str, bool, bool\); \d+\] = \[([\s\S]*?)\];/);
-  assert.ok(order, 'could not find corpus_shelf order[] in main.rs');
+  assert.ok(order, 'could not find corpus_shelf order[] in the app\'s source');
   const carry = [], index = [];
   const re = /\("([^"]*)",\s*(true|false),\s*(true|false)\)/g;
   let m;
@@ -60,7 +61,7 @@ test('the capacity number counts the SAME set the librarian carries', () => {
 test('the by-name exclusions match the ones the shelf actually drops', () => {
   // These files are on disk and are not in the shelf at all. Counting them reports pressure the
   // seat does not feel -- 246 files and 385,574 bytes of it on 2026-09-02.
-  const src = fs.readFileSync(MAIN_RS, 'utf8');
+  const src = readAppSrc();
   for (const p of EXCLUDED_PREFIXES) {
     assert.ok(src.includes(`label.starts_with("${p}")`),
       `the tool excludes ${p} but the shelf does not — the two sets have drifted`);

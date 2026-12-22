@@ -68,9 +68,9 @@ function repo(change, baseExtra) {
   if (change) { write(root, change); git(root, 'add', '-A'); git(root, 'commit', '-q', '--allow-empty', '-m', 'change'); }
   return { root, base };
 }
-function run(root, args) {
+function run(root, args, nodeArgs = []) {
   try {
-    const out = execFileSync(process.execPath, [TOOL, ...args], {
+    const out = execFileSync(process.execPath, [...nodeArgs, TOOL, ...args], {
       env: { ...process.env, JS_SUITE_ROOT: root }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
     });
     return { code: 0, out, err: '' };
@@ -338,6 +338,53 @@ test('a main.rs that no test reads as text stays narrowed: a test-module change 
   const r = run(root, ['--base', base, '--list']);
   assert.doesNotMatch(r.out, /^not narrowed\s+consonance\/src-tauri\/src\/main\.rs/m, r.out);
   assert.match(cargoLine(r.out), / -- other_tests::$/, r.out);
+});
+
+// The app's own files are the list in app-src.js. These rows run the tool with that list set to base.rs and main.rs, so they
+// say the same thing whatever the real list holds. base.rs: production code at line 1, a test module at lines 2-6.
+const BASE_RS = 'consonance/src-tauri/src/base.rs';
+const BASE_LINES = [
+  'fn low() -> u32 { 1 }',
+  '#[cfg(test)]',
+  'mod base_tests {',
+  '    #[test]',
+  '    fn reads() { let _ = std::fs::read_to_string("docs/room.md"); }',
+  '}',
+];
+const SPLIT = { ...MAIN, 'consonance/src-tauri/src/main.rs': 'include!("base.rs");\n' + MAIN_LINES.join('\n') + '\n', [BASE_RS]: BASE_LINES.join('\n') + '\n' };
+const baseWith = (edit) => { const l = [...BASE_LINES]; edit(l); return { [BASE_RS]: l.join('\n') + '\n' }; };
+function runSplit(root, args) {
+  const pre = path.join(require('./scratch.js').mkdtemp('touched-list-'), 'list.js');
+  fs.writeFileSync(pre, `const a = require(${JSON.stringify(path.join(__dirname, 'app-src.js'))}).APP_FILES;\na.splice(0, a.length, 'base.rs', 'main.rs');\n`);
+  return run(root, args, ['--require', pre]);
+}
+
+test('a changed app file other than main.rs gets main.rs\'s treatment: whole crate outside a test module, that module\'s filter inside one, never a filter of its own name', () => {
+  const out = repo(baseWith((l) => { l[0] = 'fn low() -> u32 { 2 }'; }), SPLIT);
+  const o = runSplit(out.root, ['--base', out.base, '--list']);
+  assert.match(o.out, /^whole crate\s+consonance\/src-tauri\/src\/base\.rs\s.*:1\b/m, o.out + o.err);
+  assert.doesNotMatch(o.out, /base::/, o.out);
+  const inside = repo(baseWith((l) => { l[4] = '    fn reads() { let _ = std::fs::read("docs/room.md"); }'; }), SPLIT);
+  const i = runSplit(inside.root, ['--base', inside.base, '--list']);
+  assert.match(cargoLine(i.out), / -- base_tests::$/, i.out + i.err);
+  assert.doesNotMatch(i.out, /^(whole crate|not narrowed|unread)\s/m, i.out);
+  // a file that test modules of both app files name gives both filters
+  const doc = repo({ 'docs/room.md': 'changed\n' }, SPLIT);
+  const d = runSplit(doc.root, ['--base', doc.base, '--list']);
+  assert.match(cargoLine(d.out), / -- base_tests:: brief_tests::$/, d.out + d.err);
+});
+
+test('a changed app file selects the tests that read the app\'s source through app-src.js, and says so; another Rust file does not', () => {
+  const extra = { ...SPLIT, 'consonance/tools/app-src.js': 'module.exports = 1;\n', 'tools/reader.test.js': `require('../consonance/tools/app-src.js');\n${GREEN}\n` };
+  const main = 'consonance/src-tauri/src/main.rs';
+  for (const [rel, change] of [[BASE_RS, baseWith((l) => { l[0] = 'fn low() -> u32 { 2 }'; })], [main, { [main]: SPLIT[main].replace('fn more() {}', 'fn more() { }') }]]) {
+    const { root, base } = repo(change, extra);
+    const r = runSplit(root, ['--base', base, '--list']);
+    assert.deepStrictEqual(selected(r.out), ['tools/reader.test.js'], rel + ':\n' + r.out + r.err);
+    assert.ok(r.out.includes('<- requires consonance/tools/app-src.js <- requires ' + rel), 'the reason must name the chain:\n' + r.out);
+  }
+  const { root, base } = repo({ 'consonance/src-tauri/src/lonely.rs': '// changed\n' }, extra);
+  assert.deepStrictEqual(selected(runSplit(root, ['--base', base, '--list']).out), []);
 });
 
 test('a Rust-only change is not "checked nothing": the cargo filter is its check', () => {

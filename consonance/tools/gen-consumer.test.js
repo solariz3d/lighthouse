@@ -35,6 +35,7 @@ const { spawn, spawnSync } = require('node:child_process');
 const REPO = path.resolve(__dirname, '..', '..');
 const G = require('./gen-consumer.js');
 const scratch = require('./scratch.js');
+const { APP_FILES, readAppSrc } = require('./app-src.js');   // the app's own Rust files: main.rs and those split out of it
 
 /* ONE DRY TREE FOR THE TESTS THAT ONLY READ IT. A build takes seconds and most tests here ask one question of the same output, so they share
  * the first one. The report is frozen, so a test that changes it throws there. After each test that read the tree, every file's size and write
@@ -414,7 +415,7 @@ test('scan() does not flag a capability identifier, which is legitimately not re
  */
 
 test('a test file is classified as a fixture', () => {
-  for (const f of ['consonance/tools/x.test.js', 'consonance/src-tauri/src/main.rs',
+  for (const f of ['consonance/tools/x.test.js', ...APP_FILES.map((n) => 'consonance/src-tauri/src/' + n),
                    'consonance/src-tauri/tests/arch.rs']) {
     assert.ok(G.isFixture(f), f + ' must be treated as a fixture');
   }
@@ -702,8 +703,7 @@ test('RESIDUAL: the private tree\'s path with the drive TEMPLATED out is caught 
 
 test('RESIDUAL: the generated main.rs carries neither half of that sentence\'s private paths', () => {
   // The output is what matters; a rule that failed to fire is invisible from the input side.
-  const src = fs.readFileSync(path.join(REPO, 'consonance/src-tauri/src/main.rs'), 'utf8');
-  const t = G.transform(src, 'rust');
+  const t = G.transform(readAppSrc(), 'rust');
   assert.ok(!/\{sysdrive\}\\Consonance/i.test(t.body), 'the templated literal survived');
   assert.ok(!/OneDrive\\Desktop\\projects/i.test(t.body), 'and the OneDrive half must stay rewritten');
 });
@@ -1893,7 +1893,7 @@ test('D273 lap 6 (A5): the unshipped names the cold read listed are linked to th
   const cut = read('exo_memory/CUTOFF.md');
   assert.doesNotMatch(cut, /The tree this was generated from holds the command/, 'CUTOFF still points at a tree the reader does not have');
   assert.ok(cut.includes('`consonance/tools/gen-consumer.js`') && cut.includes('public source repository (github.com/solariz3d/lighthouse)'), 'CUTOFF does not say where the command is');
-  assert.match(read('consonance/src-tauri/src/main.rs'), /consumer-relabel\.js`? \(in the source repository/, 'main.rs names consumer-relabel.js as if it were in this tree');
+  assert.match(readAppSrc(path.join(r.staging, 'consonance/src-tauri/src')), /consumer-relabel\.js`? \(in the source repository/, 'the app\'s source names consumer-relabel.js as if it were in this tree');
 });
 
 test('D273 lap 6 (LICENSE): the MIT LICENSE ships at the consumer root byte for byte, the copyright holder intact (the keeper\'s choice)', () => {

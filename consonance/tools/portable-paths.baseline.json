@@ -2861,13 +2861,6 @@
       "file": "consonance/tools/gen-consumer.fixture-scope.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "const machine = (rs.match(/OneDrive|C:\\\\{1,4}Consonance\\\\{1,4}lighthouse/gi) || []).length;",
-      "key": "consonance/tools/gen-consumer.fixture-scope.test.js\u0000const machine = (rs.match(/OneDrive|C:\\\\{1,4}Consonance\\\\{1,4}lighthouse/gi) || []).length;\u0000#1"
-    },
-    {
-      "file": "consonance/tools/gen-consumer.fixture-scope.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "const machineLine = '/// see C:\\\\Consonance\\\\lighthouse\\\\exo_memory\\\\map\\\\\\n';",
       "key": "consonance/tools/gen-consumer.fixture-scope.test.js\u0000const machineLine = '/// see C:\\\\Consonance\\\\lighthouse\\\\exo_memory\\\\map\\\\\\n';\u0000#1"
     },
@@ -2875,8 +2868,15 @@
       "file": "consonance/tools/gen-consumer.fixture-scope.test.js",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "const priv = (rs.match(/C:\\\\{1,4}Consonance\\\\{1,4}lighthouse/gi) || []).length;",
-      "key": "consonance/tools/gen-consumer.fixture-scope.test.js\u0000const priv = (rs.match(/C:\\\\{1,4}Consonance\\\\{1,4}lighthouse/gi) || []).length;\u0000#1"
+      "text": "const privHits = hitsIn(/C:\\\\{1,4}Consonance\\\\{1,4}lighthouse/gi), priv = total(privHits);",
+      "key": "consonance/tools/gen-consumer.fixture-scope.test.js\u0000const privHits = hitsIn(/C:\\\\{1,4}Consonance\\\\{1,4}lighthouse/gi), priv = total(privHits);\u0000#1"
+    },
+    {
+      "file": "consonance/tools/gen-consumer.fixture-scope.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "for (const { rel, n: machine } of hitsIn(/OneDrive|C:\\\\{1,4}Consonance\\\\{1,4}lighthouse/gi)) {",
+      "key": "consonance/tools/gen-consumer.fixture-scope.test.js\u0000for (const { rel, n: machine } of hitsIn(/OneDrive|C:\\\\{1,4}Consonance\\\\{1,4}lighthouse/gi)) {\u0000#1"
     },
     {
       "file": "consonance/tools/gen-consumer.js",
