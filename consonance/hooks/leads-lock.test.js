@@ -90,6 +90,16 @@ test('a pane whose own lap has no leads is not slowed by another lap\'s leads fi
   for (const p of [bash(w, `grep -rn guess "${w.room.replace(/\\/g, '/')}"`), call(w, 'Grep', { pattern: 'guess', path: w.room, output_mode: 'content' }), read(w)]) assert.strictEqual(run(w, B, p).out, '');
 }));
 
+test('a builder with no leads of its own is not slowed by a file named for another piece of its lap', () => withWorld((w) => {
+  fs.renameSync(w.leads, path.join(w.room, 'exo_memory', 'loop', 'leads_l900_axle_2030-01-02.md'));
+  const search = [bash(w, 'grep -rn guess .', { cwd: w.room }), call(w, 'Grep', { pattern: 'guess', path: w.room, output_mode: 'content' }), bash(w, 'cat exo_memory/loop/*.md', { cwd: w.room })];
+  for (const p of search) {
+    assert.ok(!denies(w, C, p), 'the other piece: ' + JSON.stringify(p.tool_input));
+    assert.ok(denies(w, A, p), 'the piece it is named for: ' + JSON.stringify(p.tool_input));
+  }
+  assert.ok(denies(w, C, read(w, path.join(w.room, 'exo_memory', 'loop', 'leads_l900_axle_2030-01-02.md'))), 'opened by name it is still a leads file');
+}));
+
 test('the chair, the librarian, Harmonia and the Third Place are never refused', () => withWorld((w) => {
   for (const [who, id] of Object.entries(FIXED)) for (const p of [read(w), bash(w, `cat ${LEADS}`), read(w, w.leads, { agent_id: 'h1' })]) assert.strictEqual(run(w, id, p).out, '', who);
 }));
@@ -299,7 +309,7 @@ test('a search that would print the leads file\'s lines is refused with the flag
 
 test('more ways to spell a search that walks the folder', () => withWorld((w) => {
   const at = { cwd: w.room };
-  for (const c of ['rg guess --color never', 'rg -M 200 guess', 'rg --sort path guess', 'rg -n guess -j 2', "git grep -n guess -- '*.md'", 'rg -l guess exo_memory | xargs cat', "find . -name '*.md' | xargs grep guess", "find exo_memory -name '*.md' -exec grep guess {} +"]) assert.ok(denies(w, A, bash(w, c, at)), c);
+  for (const c of ['rg guess --color never', 'rg -M 200 guess', 'rg --sort path guess', 'rg -n guess -j 2', "git grep -n guess -- '*.md'", 'rg -l guess exo_memory | xargs cat', "find . -name '*.md' | xargs grep guess", "find exo_memory -name '*.md' -exec grep guess {} +", 'grep -r -g a b .']) assert.ok(denies(w, A, bash(w, c, at)), c);
   for (const c of ['Get-ChildItem -Recurse exo_memory | Select-String guess', 'gci -r | sls guess', 'Get-ChildItem exo_memory\\loop | Get-Content', "gci exo_memory -Recurse | ForEach-Object { gc $_.FullName }"]) {
     const d = L.decide(call(w, 'PowerShell', { command: c }, at), envOf(w, A));
     assert.ok(d && d.deny.includes("-Exclude 'leads_*'"), c);
@@ -309,7 +319,7 @@ test('more ways to spell a search that walks the folder', () => withWorld((w) =>
 test('a search that leaves the folder out another way passes, and so does a listing', () => withWorld((w) => {
   const at = { cwd: w.room };
   for (const c of ['grep -rn foo . --exclude-dir=exo_memory', "rg -n foo -g '!exo_memory'", "rg foo -g '!exo_memory/**'", "git grep -n foo -- ':!exo_memory'", "git grep -n foo -- '*.js'", 'rg -l guess exo_memory', "find . -name '*.js' | xargs grep foo", "find . -name '*.md' | wc -l", 'ls exo_memory/loop | head']) assert.ok(!denies(w, A, bash(w, c, at)), c);
-  for (const c of ["Get-ChildItem -Recurse -Exclude 'leads_*' | Select-String guess", 'gci -r -Filter *.js | sls guess', 'gci exo_memory\\loop | ForEach-Object { $_.Name }', 'gci exo_memory -Recurse | Select-Object Name']) assert.ok(!denies(w, A, call(w, 'PowerShell', { command: c }, at)), c);
+  for (const c of ["Get-ChildItem -Recurse -Exclude 'leads_*' | Select-String guess", 'gci -r -Filter *.js | sls guess', 'gci exo_memory\\loop | ForEach-Object { $_.Name }', 'gci exo_memory -Recurse | Select-Object Name', 'git ls-files | Select-String hooks']) assert.ok(!denies(w, A, call(w, 'PowerShell', { command: c }, at)), c);
 }));
 
 test('a search that cannot print them passes: file names only, other file types, another folder', () => withWorld((w) => {
@@ -326,6 +336,24 @@ test('the Grep tool: its content mode is held on the file and on a folder above 
 test('a search is free again once the own read is written', () => withWorld((w) => {
   w.put(w.tree, READ_A);
   assert.ok(!denies(w, A, call(w, 'Grep', { pattern: 'guess', path: w.room, output_mode: 'content' })));
+}));
+
+test('a search reads each graph and each checkout once, however many old leads files there are', () => withWorld((w) => {
+  const loop = path.join(w.room, 'exo_memory', 'loop');
+  for (let i = 0; i < 12; i++) {
+    fs.writeFileSync(path.join(loop, `leads_l8${10 + i}_2029-01-02.md`), 'old');
+    fs.writeFileSync(path.join(loop, `graph_L8${10 + i}.json`), JSON.stringify({ lap: `L8${10 + i}`, nodes: [{ id: 'n', pane: 'B', packet: 'x', handback: BACK_A }] }));
+  }
+  w.put(w.tree, BACK_A);
+  const real = fs.readFileSync, seen = new Map();
+  fs.readFileSync = (f, ...a) => { const k = path.basename(String(f)); if (/^graph_|^gitdir$/.test(k)) seen.set(k, (seen.get(k) || 0) + 1); return real(f, ...a); };
+  try { assert.ok(!denies(w, B, bash(w, 'grep -rn guess .', { cwd: w.room }))); } finally { fs.readFileSync = real; }
+  assert.deepStrictEqual([...seen].filter(([, n]) => n > 1), []);
+  assert.ok(seen.has('gitdir') && seen.has('graph_L810.json'), 'they were read');
+}));
+
+test('a refused command is told of the tool that always writes the read', () => withWorld((w) => {
+  assert.match(L.decide(bash(w, `node -e "require('fs').writeFileSync('${READ_A}', 'before ${LEADS}')"`), envOf(w, A)).deny, /Write tool/);
 }));
 
 test('a very long or deeply nested command is answered, not hung on', () => withWorld((w) => {

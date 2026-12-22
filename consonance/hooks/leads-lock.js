@@ -13,13 +13,15 @@
 // packet's name (several pieces can share one). A piece that has handed back is done: it holds nothing any more.
 //   no piece in that lap        passes: another lap's guesses, or an old one's
 //   a lap that no graph names   refused by name until read_<lap>_<LETTER>_<date>.md is there, so a misnamed file cannot turn the lock off
+//   a file named for another piece   refused by name like any other, and not held against a search: a builder with no leads of its own owes nothing
 //
 // WHAT COUNTS AS OPENING IT:
 //   Read                 the file, in any folder
 //   Bash / PowerShell    a command that names it (or a glob that matches it) and can show it. Listing, testing, staging or committing it,
 //                        a search for its name, and text that mentions it (a quoted message, a here-document) are not.
 //   Grep, grep -r, rg, git grep, and a listing piped into a reader   a search that prints lines and starts at or above the folder, unless its
-//                        globs leave the file out. Held only for a pane whose own piece is waiting; the refusal gives the flag.
+//                        globs leave the file out; a wide glob (loop/*.md) counts as one. Held only for a pane whose own piece is waiting;
+//                        the refusal gives the flag.
 // A HELPER (agent_id) may not open it by name while the seat's piece is open, even after the seat's read: a helper's answer is its last
 // message, so any time it can open the file is before its answer.
 //
@@ -83,48 +85,62 @@ function checkouts(room) {
   return out;
 }
 
-/** The pieces a pane has in a lap: { known: a graph names the lap, mine: [{ read, handback }] }. A graph that names the lap and cannot be read
- *  is passed over when another gives the pane its piece, and is this hook's error when none does. */
+const once = (fn) => { let got; return () => (got = got || { v: fn() }).v; };
+/** What the room holds, each part read once per call and only when asked for: every graph file, and every checkout's folder. */
+function roomOf(room) {
+  const there = new Map();
+  const r = {
+    graphs: once(() => fs.readdirSync(path.join(room, LOOP)).filter((x) => /^graph_.*\.json$/i.test(x)).map((f) => {
+      const text = fs.readFileSync(path.join(room, LOOP, f), 'utf8');
+      return { f, low: text.toLowerCase(), nodes: once(() => { const g = JSON.parse(text.replace(/^\uFEFF/, '')); return g.nodes.map((n) => ({ ...n, lap: g.lap, pane: n.pane, allow: (n.allow || []).map(slash) })); }) };
+    })),
+    roots: once(() => checkouts(room)),
+    has: (rel) => { if (!there.has(rel)) there.set(rel, !!rel && r.roots().some((d) => fs.existsSync(path.join(d, rel)))); return there.get(rel); },
+  };
+  return r;
+}
+
+/** The pieces a pane has in a lap: { known: a graph names the lap, mine: [{ read, handback }], others: the file is named for a piece that is not
+ *  the pane's }. A graph that names the lap and cannot be read is passed over when another gives the pane its piece, and is this hook's error
+ *  when none does. */
 function piecesOf(room, letter, leads) {
   const lap = lapOf(leads), date = (/\d{4}-\d\d-\d\d/.exec(leads) || [])[0];
   const named = (l, id) => `${LOOP}/read_${l}_${id}${date ? `_${date}` : ''}.md`;
   const tokenOf = (rel) => ((/^[a-z]+_([a-z0-9]+)_/i.exec(baseOf(rel || '')) || [])[1] || '').toLowerCase();
-  const mine = [];
+  const mine = [], ids = { mine: new Set(), others: new Set() };
   let known = false, bad = null;
-  for (const f of fs.readdirSync(path.join(room, LOOP)).filter((x) => /^graph_.*\.json$/i.test(x))) {
-    const text = fs.readFileSync(path.join(room, LOOP, f), 'utf8');
-    if (!text.toLowerCase().includes(lap.replace(/r\d+$/, ''))) continue;
+  for (const g of room.graphs()) {
+    if (!g.low.includes(lap.replace(/r\d+$/, ''))) continue;
     try {
-      const g = JSON.parse(text.replace(/^\uFEFF/, ''));
-      for (const n of g.nodes) {
+      for (const n of g.nodes()) {
         const packet = tokenOf(n.packet);
-        if (!sameLap(g.lap, lap) && !sameLap(packet, lap)) continue;
+        if (!sameLap(n.lap, lap) && !sameLap(packet, lap)) continue;
         known = true;
-        if (String(n.pane).toUpperCase() !== letter) continue;
-        const listed = (n.allow || []).find((a) => /^read_[^*?]*\.md$/i.test(baseOf(a)) && sameLap(tokenOf(a), lap));
-        mine.push({ read: slash(listed || named(sameLap(packet, lap) ? packet : lap, n.id)), handback: n.handback });
+        const own = String(n.pane).toUpperCase() === letter;
+        ids[own ? 'mine' : 'others'].add(String(n.id).toLowerCase());
+        if (!own) continue;
+        const listed = n.allow.find((a) => /^read_[^*?]*\.md$/i.test(baseOf(a)) && sameLap(tokenOf(a), lap));
+        mine.push({ read: listed || named(sameLap(packet, lap) ? packet : lap, n.id), handback: n.handback });
       }
-    } catch (e) { bad = new Error(`${f}: ${e.message}`); }
+    } catch (e) { bad = new Error(`${g.f}: ${e.message}`); }
   }
   if (bad && !mine.length) throw bad;
-  return { known, mine: known ? mine : [{ read: named(lap, letter), handback: null }] };
+  const piece = leads.slice(`leads_${lap}_`.length).replace(/(^|_)\d{4}-\d\d-\d\d.*$|\.md$/, '');
+  return { known, others: ids.others.has(piece) && !ids.mine.has(piece), mine: known ? mine : [{ read: named(lap, letter), handback: null }] };
 }
 
 /** Where a pane stands with a leads file: 'free' (no open piece in its lap), 'read' (its own read is there), or 'held', with the reads owed. */
 function standing(room, letter, leads) {
-  const { known, mine } = piecesOf(room, letter, leads);
-  if (!mine.length) return { state: 'free', known, reads: [] };
-  const roots = checkouts(room);
-  const there = (rel) => !!rel && roots.some((r) => fs.existsSync(path.join(r, rel)));
-  const open = mine.filter((p) => !there(p.handback));
-  if (!open.length) return { state: 'free', known, reads: [] };
+  const { known, others, mine } = piecesOf(room, letter, leads);
+  const open = mine.filter((p) => !room.has(p.handback));
+  if (!open.length) return { state: 'free', known, others, reads: [] };
   let blank = false;
-  for (const p of open) for (const r of roots) {
-    let text; try { text = fs.readFileSync(path.join(r, p.read), 'utf8'); } catch (e) { if (e.code === 'ENOENT' || e.code === 'ENOTDIR') continue; throw e; }
-    if (text.trim()) return { state: 'read', known, reads: [p.read] };
+  for (const p of open) for (const d of room.roots()) {
+    let text; try { text = fs.readFileSync(path.join(d, p.read), 'utf8'); } catch (e) { if (e.code === 'ENOENT' || e.code === 'ENOTDIR') continue; throw e; }
+    if (text.trim()) return { state: 'read', known, others, reads: [p.read] };
     blank = true;
   }
-  return { state: 'held', known, reads: open.map((p) => p.read), blank };
+  return { state: 'held', known, others, reads: open.map((p) => p.read), blank };
 }
 
 // ---- What a call opens ----
@@ -160,14 +176,19 @@ function loopUnder(dir) {
   return fs.existsSync(sub) ? sub : null;
 }
 
-/** The leads files a piece of text names: spelled out anywhere in it, or matched by a path glob. */
+/** The leads files a piece of text names: spelled out anywhere in it, or matched by a leads_… glob. What a wider glob takes in goes to
+ *  `ctx.wide`, as a search's do. */
 function namesIn(text, ctx) {
   const out = (text.match(NAME) || []).map((n) => n.toLowerCase());
   if (out.length || !/[*?[{]/.test(text) || /\s/.test(text)) return out;
   const p = slash(text), glob = baseOf(p), dir = p.slice(0, p.length - glob.length), at = resolveIn(ctx.cwd, dir.split('/**')[0] || '.');
   const folder = isLoop(at) ? at : dir.includes('**') ? loopUnder(at) : null;
-  if (!folder && !/^\{?leads/i.test(glob) && !/(^|\/)exo_memory\/loop\/$/i.test(dir)) return out;
-  return ctx.leads(folder).filter((n) => globHits(glob, n));
+  const asked = /^\{?leads/i.test(glob);
+  if (!folder && !asked && !/(^|\/)exo_memory\/loop\/$/i.test(dir)) return out;
+  const hits = ctx.leads(folder).filter((n) => globHits(glob, n));
+  if (asked) return hits;
+  ctx.wide.push(...hits);
+  return out;
 }
 /** The same for one word of a command. A word with spaces in it is prose (a message, a note), unless it is a path that ends on the file. */
 const wordNames = (w, ctx) => (/\s/.test(w.t) && !/^(?:[a-z]:|[\\/~$.])[^\n]*[\\/]leads_[\w.-]*\.md$/i.test(w.t) ? [] : namesIn(w.t, ctx));
@@ -269,8 +290,8 @@ function searchOf(cmd, args) {
     if (val === null && cmd === 'rg' && /^-[gt]./.test(a)) [flag, val] = [a.slice(0, 2), a.slice(2)];
     if (val === null && valued.test(a)) { const v = args[++i]; val = v ? v.t : ''; if (/^-(literal)?path$/i.test(a) && v) r.files.push(v); }
     if (/^(-e|-f|--regexp|--file)$/.test(flag) || /^-pattern$/i.test(flag)) pattern = true;
-    if (/^(-g|--i?glob|--include|-include)$/i.test(flag)) r.globs.push(val);
-    if (/^(--exclude(-dir)?|-exclude)$/i.test(flag)) r.globs.push('!' + val);
+    if (val !== null && /^(-g|--i?glob|--include|-include)$/i.test(flag)) r.globs.push(val);
+    if (val !== null && /^(--exclude(-dir)?|-exclude)$/i.test(flag)) r.globs.push('!' + val);
     if (/^(-t|--type)$/.test(flag)) r.types.push(val);
     if (val !== null || ps) continue;
     if (/^--(files-with(out)?-match(es)?|files|count|quiet|name-only)$/.test(flag) || /^-[a-zA-Z]*[lcq]/.test(flag) || (cmd !== 'rg' && /^-[a-zA-Z]*L/.test(flag))) r.lines = false;
@@ -317,7 +338,7 @@ function takesNames(g, ps) {
     return SEARCH.test(cmd) ? searchOf(cmd, w.slice(k + 1)).lines : !QUIET.has(cmd);
   }
   if (/^(%|foreach|foreach-object)$/.test(name)) return w.some((x) => READS_PS.test(` ${x.t} ${x.subs.join(' ')}`));
-  return (ps ? /^(get-content|gc|cat|type|select-string|sls)$/ : /^(while|bash|sh)$/).test(name);
+  return (ps ? /^(get-content|gc|cat|type)$/ : /^(while|bash|sh)$/).test(name);
 }
 /** Would a search with these globs and types read a file of this name? */
 function searched(name, globs, types) {
@@ -338,6 +359,7 @@ function shellOpens(cmd, ps, ctx, depth = 3) {
   };
   for (const pipe of parse(cmd, ps)) {
     const reader = pipe.map((g) => takesNames(g, ps)).lastIndexOf(true);   // the last segment that opens the names it is sent
+    const sls = pipe.map((g) => ps && g.words.length > 0 && /^(select-string|sls)$/i.test(g.words[0].t)).lastIndexOf(true);   // it opens files, and only searches text
     pipe.forEach((seg, k) => {
       const words = seg.words.slice();
       while (words.length && (LEAD.has(words[0].t) || (words.length > 1 && /^[A-Za-z_]\w*=/.test(words[0].t) && words[1].t !== '='))) words.shift();
@@ -353,7 +375,7 @@ function shellOpens(cmd, ps, ctx, depth = 3) {
         else if (verb === 'log') quiet = !args.some((a) => /^(-p|-u|--patch|-L.*)$/.test(a.t));
         else quiet = QUIET_GIT.has(verb) || (/^(show|diff)$/.test(verb) && args.some((a) => /^--(stat|shortstat|numstat|name-only|name-status)\b/.test(a.t)));
       }
-      const at = { ...ctx, cwd }, piped = reader > k;
+      const at = { ...ctx, cwd }, piped = reader > k || (sls > k && /^(gci|get-childitem|gi|get-item|dir|ls)$/.test(name));
       const walk = (s, key) => {
         for (const dir of s.files.length ? s.files.map((f) => resolveIn(cwd, f.t)) : [cwd]) {
           const folder = isLoop(dir) ? dir : s.deep ? loopUnder(dir) : null;
@@ -413,10 +435,10 @@ function opens(payload, ctx) {
 // ---- The decision ----
 
 const WRITE = 'what is there, what you would do, what could break';
-function refusal(leads, s) {
+function refusal(leads, s, tool) {
   const which = s.reads.length > 1 ? `${s.reads.join(' or ')} (the one for the piece you are on)` : s.reads[0];
   return `${leads} holds the lap's guesses, and your own read comes first. Look at the files your packet names, then write a few lines to ${which} `
-    + `in your worktree of this repository: ${WRITE}. ${s.blank ? 'That file is there, and it is empty. ' : ''}Commit it. The leads file opens as soon as your read is on disk.`;
+    + `in your worktree of this repository: ${WRITE}. ${s.blank ? 'That file is there, and it is empty. ' : ''}Commit it. The leads file opens as soon as your read is on disk.${/^(Bash|PowerShell)$/.test(tool) ? ' If this command only mentions the file, use the Write tool: it is never held.' : ''}`;
 }
 const helperRefusal = (leads) => `${leads} holds the lap's guesses, and a helper does not open it: finish your own answer from the files and report it. `
   + 'The seat that sent you holds the guesses, and gives you one in its own words when it wants it checked.';
@@ -429,27 +451,27 @@ function decide(payload, env = process.env) {
   const dir = dataDir(env);
   const letter = readJson(path.join(dir, 'letters.json'))[seat];
   if (typeof letter !== 'string' || !LETTER.test(letter)) return null;
-  const seen = new Map();
+  const seen = new Map(), room = once(() => roomOf(roomDir(env)));
   const leads = (folder) => {
     const at = folder && fs.existsSync(folder) ? folder : path.join(roomDir(env), LOOP);
     if (!seen.has(at)) seen.set(at, fs.readdirSync(at).map((f) => f.toLowerCase()).filter((f) => (f.match(NAME) || [])[0] === f));
     return seen.get(at);
   };
-  const ctx = { cwd: payload.cwd || null, leads };
+  const ctx = { cwd: payload.cwd || null, leads, wide: [] };
   const o = opens(payload, ctx);
   const row = { seat, letter, tool: payload.tool_name, helper: payload.agent_id || undefined };
   for (const file of new Set(o.names)) {
-    const s = standing(roomDir(env), letter, file);
+    const s = standing(room(), letter, file);
     if (s.state === 'free') continue;
-    const deny = s.state === 'held' ? (payload.agent_id ? helperRefusal(file) : refusal(file, s)) : payload.agent_id ? helperRefusal(file) : null;
+    const deny = s.state === 'held' ? (payload.agent_id ? helperRefusal(file) : refusal(file, s, payload.tool_name)) : payload.agent_id ? helperRefusal(file) : null;
     record(dir, { decision: deny ? 'refuse' : 'opened', ...row, leads: file, reads: s.reads });
     if (deny) return { deny };
   }
-  for (const file of new Set(o.swept)) {
-    const s = standing(roomDir(env), letter, file);
-    if (s.state !== 'held' || !s.known) continue;
+  for (const file of new Set([...o.swept, ...ctx.wide])) {
+    const s = standing(room(), letter, file);
+    if (s.state !== 'held' || !s.known || s.others) continue;
     record(dir, { decision: 'refuse', ...row, leads: file, reads: s.reads, search: true });
-    return { deny: searchRefusal(file, s, o.how) };
+    return { deny: searchRefusal(file, s, o.how || 'a narrower path') };
   }
   return null;
 }
@@ -470,4 +492,4 @@ if (require.main === module) {
   process.exitCode = 0;
 }
 
-module.exports = { MATCHER, LEDGER, decide, opens, standing, parse };
+module.exports = { MATCHER, LEDGER, decide, opens, parse };
