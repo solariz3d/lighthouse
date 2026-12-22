@@ -884,6 +884,7 @@ function stationOfPaneCwd(cwd) {
  *   main.rs:6917  call_librarian {letter} -> LIB [Received|Unconfirmed]: "..."
  *   counted_ring_row  landing-ring {letter} -> Harmonia [..]: "..."   (D746: the line above's new shape; harmonia, no baton)
  *   gate_or_queue QUEUED -> {id} ...   queued behind a busy pane; it lands, so it counts
+ *   gate_or_queue ORDER WAITING -> {id} ...   (also STOP, HOLD) and hold_for_pending_cut HELD -> held for {id} ...   the same inbox
  *
  * `call_librarian`'s success shape has NEVER appeared on this board (0 lines, all time) — every
  * `call_librarian` on record is a refusal. So that branch is contracted against the source string
@@ -923,7 +924,7 @@ function deliveryStation(text, panes) {
   if (/^graph-(?:edge|red) \S+ \S+→\S+ -> \S+ \[NotAttempted\]/.test(t)) return null;
   if (/^graph-red \S+ \S+→\S+ -> Main \[/.test(t)) return 'chair';
   if (/^graph-edge \S+ \S+→\S+ -> \S+ \[/.test(t)) return 'panes';
-  const m = t.match(/^(?:chair injected \(chair: [^)]*\) -> |QUEUED -> )([0-9a-f]{4,})/);
+  const m = t.match(/^(?:chair injected \(chair: [^)]*\) -> |(?:QUEUED|(?:ORDER|STOP|HOLD) WAITING) -> |HELD -> held for )([0-9a-f]{4,})/);
   if (!m) return null;
   /* AMBIGUITY IS UNKNOWN, NEVER A GUESS. MAIN_SID and LIBRARIAN_SID share their first seven
    * characters (main.rs:4551 says so), so a prefix matching both must not resolve to whichever was

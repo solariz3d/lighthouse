@@ -102,7 +102,7 @@ test('pass: removing the LINK itself without recursing is what the reason asks f
   const t = tree(), data = tmp('dgd-');
   for (const [c, tool] of [[`Remove-Item "${t.link}"`, 'PowerShell'], [`cmd /c rmdir "${t.link}"`, 'Bash'], [`rm "${t.link}"`, 'Bash']]) assert.equal(runHook(cmd(c, t.root, tool), data).out, '', c);
 });
-test('fails OPEN: a missing target, a malformed payload, another tool, a non-delete command: allowed with no output', () => {
+test('nothing to gate: a missing target, a malformed payload, another tool, a non-delete command: allowed with no output', () => {
   const data = tmp('dgd-');
   assert.equal(runHook(cmd('rm -rf /no/such/dir/anywhere', os.tmpdir()), data).out, '');
   assert.equal(runHook('{nope', data).out, '');
@@ -214,11 +214,11 @@ test('pass (L369): a worktree holding picture data named lap.json (not a LAP.jso
   assert.equal(r.deny, true, r.out); assert.match(r.reason, /hold is not a list/);
 });
 
-test('L363: a hold walk past its limit is UNFINISHED, allowed and recorded as such, as G2\'s own walk is (the gate fails open on its own limits)', () => {
+test('a hold walk past its limit is refused, saying the tree was not looked at whole', () => {
   const t = lapTree();
   for (let i = 0; i < 6; i++) fs.mkdirSync(path.join(t.lap, 'd' + i));
   const d = G.decide(`rm -rf "${t.lap}"`, t.root, { holdCap: 2 });
-  assert.equal(d.decision, 'allow-unfinished');
+  assert.equal(d.decision, 'deny-unfinished');
   assert.match(d.checked[0].holdUnfinished, /too large to check for holds/);
   assert.equal(G.decide(`rm -rf "${t.lap}"`, t.root).decision, 'allow', 'with the real limits the same tree finishes, unheld');
 });
@@ -256,4 +256,26 @@ test('a target whose wildcard is no valid pattern does not let the whole command
   assert.deepEqual(G.expandTarget('[z-a]*', t.root), [], 'a class with its range the wrong way round matches nothing, as in Bash');
   assert.equal(runHook(cmd('rm -rf [z-a]*', t.root), data).out, '', 'so a folder that only looks like the pattern is not a target');
   assert.ok(!fs.readFileSync(path.join(data, G.LEDGER), 'utf8').includes('"decision":"error"'), 'no decision was lost to an error');
+});
+
+// ── a delete it cannot check is refused ──
+test('git worktree remove is seen after an option of git that takes its value as the next word', () => {
+  const t = tree(), data = tmp('dgd-');
+  for (const c of [`git -c core.longpaths=true worktree remove "${t.wt}"`, `git --git-dir .git worktree remove --force "${t.wt}"`, `git -c a=b -C "${t.root}" worktree remove worktree`]) assert.equal(runHook(cmd(c, t.root), data).deny, true, c);
+});
+test('a tree it cannot walk to the end is refused, naming it', () => {
+  const t = tree({ link: false }); for (let i = 0; i < 6; i++) fs.mkdirSync(path.join(t.wt, 'd' + i));
+  const d = G.decide(`rm -rf "${t.wt}"`, t.root, { walkMax: 2 });
+  assert.equal(d.decision, 'deny-unfinished'); assert.match(G.unfinishedReasonOf(d.checked), /worktree/);
+  assert.equal(G.decide(`rm -rf "${t.wt}"`, t.root).decision, 'allow', 'within the real limits the same tree is allowed');
+});
+test('an error of its own on a delete is refused, saying the gate failed; on a command that deletes nothing it is not', () => {
+  const data = tmp('dgd-'), r = runHook({ ...cmd('rm -rf build'), cwd: 7 }, data);
+  assert.equal(r.deny, true, r.out); assert.match(r.reason, /the gate itself failed/);
+  assert.equal(runHook({ ...cmd('echo rm'), cwd: 7 }, data).out, '');
+});
+test('with no scratch.js beside it, holds cannot be asked: a delete of something that is there is refused, one of nothing is not', () => {
+  const dir = tmp('dg-alone-'), alone = path.join(dir, 'hooks', 'delete-gate.js'); fs.mkdirSync(path.dirname(alone)); fs.copyFileSync(HOOK, alone);
+  const t = tree({ link: false }), ask = (command) => spawnSync(process.execPath, [alone], { input: JSON.stringify(cmd(command, t.root)), encoding: 'utf8', env: { ...process.env, CONSONANCE_DATA: tmp('dgd-'), CONSONANCE_DREAM: '' } }).stdout;
+  assert.match(ask('rm -rf worktree'), /"deny".*scratch\.js/); assert.equal(ask('rm -rf not-there'), '');
 });

@@ -1228,6 +1228,25 @@ test('gate/delivery: the graph row shapes are the ones main.rs writes', () => {
   assert.ok(rs.includes('"graph-red {lap} {from}→{to} -> Main [{receipt}]: \\"{preview}\\""'), 'the red row moved in main.rs');
 });
 
+// A chair order that cannot go at once waits in the pane's inbox with a row of its own instead of QUEUED, and no `chair injected` row follows.
+test('gate/delivery: an order that waits (ORDER WAITING, or HELD behind a pending cut) is a ring to its pane, as a QUEUED one is', () => {
+  const { mod, cleanup } = fixture();
+  const panes = [{ pane: 'abcd1234-0000', cwd: 'instances\\sibling-x' }], d = (t) => mod.deliveryStation(t, panes);
+  const why = 'the composer could not be read, and unknown waits; no Esc was sent. It goes when the composer reads empty';
+  for (const kind of ['ORDER', 'STOP', 'HOLD']) assert.strictEqual(d(`${kind} WAITING -> abcd1234 (1 waiting): ${why}: hi`), 'panes', kind);
+  assert.strictEqual(d('HELD -> held for abcd1234 (1 waiting): a hand-back cut is pending for it; this delivers when the cut is confirmed or dropped: hi'), 'panes');
+  assert.strictEqual(d('prose that quotes ORDER WAITING -> abcd1234 (1 waiting)'), null, 'anchored at the head');
+  cleanup();
+});
+test('gate/end to end: the chair hands the baton to the panes after an order that waits, and is not told to ring again', () => {
+  const fx = armed([OPENED], [{ pane: 'chair', role: 'committee', ts: 2000, text: 'ORDER WAITING -> abcd1234 (1 waiting): a git push is running on the pane; no Esc is sent until it ends, so it is not cut half-done. It is decided again every tick: hi' }]);
+  try {
+    fs.writeFileSync(path.join(fx.dir, 'panes.json'), JSON.stringify([{ pane: 'abcd1234-0000', cwd: 'instances\\sibling-x' }]));
+    const row = fx.mod.chain('L001', 'working', 'panes', null, 3000, null, 'chair');
+    assert.strictEqual(row.gate, 'rung');
+  } finally { fx.cleanup(); }
+});
+
 test('gate/delivery: a REAL delivery whose PREVIEW quotes a failure still counts', () => {
   /* THE MUTANT THAT SURVIVED, and it was not a missing test — it was a real defect. The first
    * draft opened with a keyword guard, `/REFUSED|FAILED|NotAttempted/`. Deleting it changed

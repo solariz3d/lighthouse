@@ -16,6 +16,7 @@
 //   GIT-LOCKED `git worktree lock` was put on it. Kept.
 //   LOCK       a heavy-run lock names it (any lock file present counts, alive or not: the safe side). While any lock records no tree, --apply
 //              refuses to remove anything.
+//   HELD       a LAP.json hold on it, above it or inside it (scratch.js holdOf), or a folder in it that cannot be listed. Kept.
 //   DIRTY      `git status --porcelain` is not empty (untracked files included). Kept; its files are listed.
 //   UNLANDED   HEAD is not in main and `git cherry main HEAD` has a patch not in main. Kept; each commit is listed with its subject.
 //   LINK       a junction or symlink (a reparse point) anywhere inside it. Kept; each link is named. On 2026-09-28 a --force removal of a worktree
@@ -24,6 +25,7 @@
 //   PROCESS    a running process names the worktree in its command line or executable path (a live seat, a server, a build). Kept.
 //              A process whose working directory is inside it without naming it cannot be seen here; Windows then refuses the removal, and the
 //              refusal is listed (REFUSED), never forced.
+//   IGNORED    it holds ignored files no build makes again, and `git worktree remove` would delete them. Kept; they are listed. The janitor's own rule.
 //   REMOVE     clean, and HEAD in main or every patch in main by `git cherry`. Removed with `git worktree remove` (never --force, never rm -rf).
 // Branches are kept, so any removal is undone by `git worktree add <path> <branch or sha>`.
 //
@@ -34,6 +36,8 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { holdOf } = require('./scratch.js');
+const { removalFacts } = require('./janitor.js');
 
 const norm = (p) => path.resolve(p).replace(/[\\/]+$/, '').toLowerCase();
 const inside = (p, dir) => norm(p) === norm(dir) || norm(p).startsWith(norm(dir) + path.sep.toLowerCase());
@@ -60,11 +64,11 @@ function listWorktrees(repo) {
   return out;
 }
 
-/** The heavy-run lock files: { trees: [normalised], untreed: bool }. Present counts as held (the janitor's rule, janitor.js heldLocks). */
+/** The heavy-run lock files: { trees: [normalised], untreed: bool, unknown: why the folder that holds them could not be read }. Present counts as held (the janitor's rule, janitor.js heldLocks). */
 function heldLocks(dataDir) {
   const trees = []; let untreed = false;
-  if (!dataDir) return { trees, untreed };
-  let es; try { es = fs.readdirSync(dataDir); } catch (_) { return { trees, untreed }; }
+  if (!dataDir) return { trees, untreed, unknown: 'no data folder is known' };
+  let es; try { es = fs.readdirSync(dataDir); } catch (e) { return { trees, untreed, unknown: `${dataDir} cannot be listed (${e.code || e.message})` }; }
   for (const n of es) {
     if (!/^heavy-run(\.\d+)?\.lock$/.test(n)) continue;
     let h; try { h = JSON.parse(fs.readFileSync(path.join(dataDir, n), 'utf8')); } catch (_) { untreed = true; continue; }
@@ -104,12 +108,14 @@ function survey(dir) {
 
 /** Classify one worktree. ctx = { repo, mainRef, mainPath, locks, procs }. */
 function classify(wt, ctx) {
-  const r = { path: wt.path, branch: wt.branch, head: wt.head, class: null, reasons: [], dirty: [], unlanded: [], links: [], pids: [], bytes: 0 };
+  const r = { path: wt.path, branch: wt.branch, head: wt.head, class: null, reasons: [], dirty: [], unlanded: [], links: [], ignored: [], pids: [], bytes: 0 };
   const set = (c, why) => { if (!r.class) r.class = c; r.reasons.push(why); };
   if (norm(wt.path) === norm(ctx.mainPath)) { r.class = 'MAIN'; r.reasons.push('the main checkout'); return r; }
   if (wt.prunable || !fs.existsSync(wt.path)) { r.class = 'MISSING'; r.reasons.push('its folder is gone; git worktree prune clears it'); return r; }
   if (wt.locked) set('GIT-LOCKED', 'git worktree lock is on it');
   if (ctx.locks.trees.some((t) => inside(t, wt.path))) set('LOCK', 'a heavy-run lock names it');
+  const h = holdOf(wt.path);
+  if (h) set('HELD', `held: ${h.why}`);
   const st = git(wt.path, ['status', '--porcelain']);
   if (!st.ok) set('DIRTY', `git status failed: ${st.err}`);
   else if (st.out) { r.dirty = st.out.split(/\r?\n/); set('DIRTY', `${r.dirty.length} changed or untracked path(s)`); }
@@ -135,6 +141,10 @@ function classify(wt, ctx) {
   const lp = norm(wt.path);
   r.pids = ctx.procs.filter((p) => p.text.includes(lp)).map((p) => p.pid).filter((pid) => pid !== process.pid);
   if (r.pids.length) set('PROCESS', `a running process names it (pid ${r.pids.join(', ')})`);
+  if (!r.class) {
+    const kept = removalFacts(wt.path).ignored;
+    if (!kept || kept.length) { r.ignored = kept || ['(git could not list them)']; set('IGNORED', `${r.ignored.length} ignored path(s) git would delete with it`); }
+  }
   if (!r.class) { r.class = 'REMOVE'; r.reasons.push(inMain ? `clean; HEAD is in ${ctx.mainRef}` : r.heldBy ? 'clean; its commits stay on the branch above' : `clean; every patch is in ${ctx.mainRef} (git cherry)`); }
   return r;
 }
@@ -158,11 +168,14 @@ function sweep(opts) {
   const rows = chosen.map((wt) => classify(wt, ctx));
   const out = { apply: !!opts.apply, repo: mainPath, only: !!only, notFound: only ? opts.only.filter((p) => !all.some((wt) => norm(wt.path) === norm(p))) : [], untreedLock: locks.untreed, rows, removed: [], refused: [], prune: null, freedBytes: 0 };
   if (!opts.apply) return out;
+  if (locks.unknown) { out.refusedAll = `the heavy-run locks cannot be read (${locks.unknown}), so any worktree may be in use: nothing removed`; return out; }
   if (locks.untreed) { out.refusedAll = 'a heavy-run lock records no tree, so any worktree may hold it: nothing removed'; return out; }
   for (const r of rows.filter((x) => x.class === 'REMOVE')) {
     // classified again just before the removal: nothing from the first pass is trusted for the act
+    const now = heldLocks(opts.data);
+    if (now.unknown || now.untreed) { out.refusedAll = `the heavy-run locks no longer say which worktrees are in use (${now.unknown || 'one records no tree'}): nothing more removed`; break; }
     const wt = listWorktrees(mainPath).find((w) => norm(w.path) === norm(r.path));
-    const again = wt ? classify(wt, { ...ctx, locks: heldLocks(opts.data), procs: (opts.listProcesses || listProcesses)() }) : null;
+    const again = wt ? classify(wt, { ...ctx, locks: now, procs: (opts.listProcesses || listProcesses)() }) : null;
     if (!again || again.class !== 'REMOVE') { out.refused.push({ path: r.path, why: again ? `now ${again.class}: ${again.reasons.join('; ')}` : 'no longer listed by git' }); continue; }
     const rm = removeOne(mainPath, r.path);
     if (rm.ok) { out.removed.push({ path: r.path, branch: r.branch, head: r.head, bytes: again.bytes }); out.freedBytes += again.bytes; }
@@ -187,6 +200,7 @@ function report(o) {
     for (const f of r.dirty) L.push(`             dirty: ${f}`);
     for (const c of r.unlanded) L.push(`             unlanded: ${c.sha} ${c.subject}`);
     for (const l of r.links) L.push(`             link: ${l}`);
+    for (const g of r.ignored) L.push(`             ignored: ${g}`);
   }
   if (o.apply) {
     if (o.refusedAll) L.push(`REFUSED ALL: ${o.refusedAll}`);

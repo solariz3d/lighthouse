@@ -813,9 +813,18 @@ const HOLD_BOUND_MS = 240 * 1000;                  // main.rs MAX_HOLD_MS — a 
 const QUEUED_BOUNDED_MS = HOLD_BOUND_MS + 60 * 1000;
 // D424: a ring refused in the queue because its pane exited ends its wait too (main.rs `pane_exit::refused_row`).
 const QUEUE_ROW_RE = /^(QUEUED|DELIVERED|WITHDRAWN NOT DELIVERED|REFUSED NOT DELIVERED) -> ([0-9a-f]{8})/;
+// The same wait under another name: an order that waits for a draft, a dialog, a git step or an unreadable composer, or a delivery held
+// for a pending cut (delivery.rs `gate_or_queue`, warm.rs `hold_for_pending_cut`). The reason stands before the label, and holds no ": ".
+const WAIT_ROW_RE = /^(?:((?:ORDER|STOP|HOLD) WAITING) -> |(HELD) -> held for )([0-9a-f]{8}) \(\d+ waiting\): /;
+const WAIT_KINDS = new Set(['QUEUED', 'ORDER WAITING', 'STOP WAITING', 'HOLD WAITING', 'HELD']);
 
-/** One of the three queue rows, split into kind, receiver (8 hex), gate (QUEUED only) and label; or null. */
+/** One of the queue rows, split into kind, receiver (8 hex), gate (QUEUED only) and label; or null. */
 function queueRow(text) {
+  const w = WAIT_ROW_RE.exec(String(text || ''));
+  if (w) {
+    const why = text.slice(w[0].length), at = why.indexOf(': ');
+    return at < 0 ? null : { kind: w[1] || w[2], who: w[3], gate: null, label: why.slice(at + 2) };
+  }
   const m = QUEUE_ROW_RE.exec(String(text || ''));
   if (!m) return null;
   const rest = text.slice(m[0].length);
@@ -827,6 +836,40 @@ function queueRow(text) {
   const i = after.indexOf(': ');
   if (i < 0) return null;
   return { kind: m[1], who: m[2], gate, label: after.slice(i + 2) };
+}
+
+/** Does this drain row (`q`, from `text`) end the wait `o`? A FORCED drain row's note has its own ": " ("; composer: …") before the
+ *  label, so `q.label` can be the wrong cut. The drain row always ENDS with ": " + the queued label (main.rs writes the same label), so
+ *  that pairs it too. */
+const ends = (o, q, text) => o.who === q.who && (o.label === q.label || text.endsWith(': ' + o.label));
+
+/**
+ * The chair's orders that waited in a pane's inbox, which leave no `chair injected` row: [{ who, at, pending, unconfirmed }], `at` the
+ * delivery's time, or the wait's own while `pending`. A graph edge and the librarian's change to a piece wait at the same doors and are
+ * not the chair's dispatch, as they are not when they go at once. A plain QUEUED row names no sender, so an order that waited only under
+ * one is seen here when its delivery says "a waiting order", and not otherwise. Withdrawn, refused, unwritten or lost at a launch: none.
+ */
+function waitedOrders(rows, now, launched) {
+  const sorted = rows.filter(e => e && e.pane === 'chair' && e.role === 'committee' && e.ts && e.ts <= now).sort((a, b) => a.ts - b.ts);
+  const change = sorted.map(e => String(e.text || '')).filter(t => /^send_to_pane LIB -> \S+ (?:QUEUED|HELD) /.test(t));
+  const notChair = (label) => label.startsWith('[graph:') || change.some(t => t.endsWith(': "' + label + '"'));
+  const open = [], out = [];
+  for (const e of sorted) {
+    const q = queueRow(e.text);
+    if (!q) continue;
+    if (WAIT_KINDS.has(q.kind)) {
+      if ((q.kind === 'ORDER WAITING' || q.kind === 'HELD') && !notChair(q.label)) open.push({ who: q.who, label: q.label, at: e.ts });
+      continue;
+    }
+    const i = open.findIndex(o => ends(o, q, e.text)), o = i >= 0 ? open.splice(i, 1)[0] : null;
+    if (q.kind !== 'DELIVERED') continue;
+    if (!o && (!/^DELIVERED -> \S+ \(a waiting order,/.test(e.text) || notChair(q.label))) continue;
+    const note = e.text.slice(0, e.text.length - (o || q).label.length);
+    if (note.includes(' [WRITE FAILED]')) continue;                 // it never reached the pane
+    out.push({ who: q.who, at: e.ts, pending: false, unconfirmed: /\[(?:NOT SUBMITTED|SUBMIT UNCONFIRMED) /.test(note) });
+  }
+  for (const o of open) if (o.at >= launched || launched > now) out.push({ who: o.who, at: o.at, pending: true, unconfirmed: false });
+  return out;
 }
 
 /**
@@ -842,10 +885,8 @@ function queuedWaiting(rows, now, opts = {}) {
   for (const e of sorted) {
     const q = queueRow(e.text);
     if (!q) continue;
-    if (q.kind === 'QUEUED') { open.push({ ...q, ts: e.ts }); continue; }
-    // D130: a FORCED drain row's note has its own ": " ("; composer: …") before the label, so `q.label` can be the wrong
-    // cut. The drain row always ENDS with ": " + the queued label (main.rs writes the same label), so that pairs it too.
-    const i = open.findIndex(o => o.who === q.who && (o.label === q.label || e.text.endsWith(': ' + o.label)));
+    if (WAIT_KINDS.has(q.kind)) { open.push({ ...q, ts: e.ts }); continue; }
+    const i = open.findIndex(o => ends(o, q, e.text));
     if (i >= 0) open.splice(i, 1);
   }
   const bySeat = new Map();
@@ -1266,6 +1307,17 @@ function collation(opts = {}) {
     if (String(e.pane) === 'chair') continue;   // the chair's own traffic is not a hand-back
     const L = toLetter(e.pane, letters);
     if (L && e.ts > (posted.get(L) || 0)) posted.set(L, e.ts);
+  }
+
+  // An order that waited in the inbox is a dispatch when it is delivered. Until then its pane owes, whatever it posts: that answers older work.
+  for (const o of waitedOrders(rows, now, launchedAt(path.dirname(boardPath)))) {
+    if (o.at <= anchor) continue;
+    const L = toLetter(o.who, letters);
+    if (!L) { unresolved++; continue; }
+    if (librarianLetter && L === librarianLetter) continue;
+    if (o.unconfirmed) unconfirmed++;
+    const at = o.pending ? now : o.at;
+    if (at > (dispatched.get(L) || 0)) dispatched.set(L, at);
   }
 
   /* CLAUSE 3's verdict, computed before the collation returns so it can ride EVERY one of them.

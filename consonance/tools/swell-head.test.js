@@ -37,14 +37,12 @@ const built = () => !S.findReplay().error;
 // f04dd42 landed, twelve of these tests skipped on a stale binary and the suite reported
 // 23/23 green. A skip that reads as a pass is the coverage illusion covgap exists to name, and it
 // happened here, in the file whose subject is measurements that mean less than they look like.
-let skipsAnnounced = 0;
-const needBinary = () => {
+const needBinary = (t) => {
   const bin = S.findReplay();
-  if (bin.stale) assert.fail(bin.error);
-  if (bin.missing) {
-    if (skipsAnnounced++ === 0) console.log(`  !! SKIPPING every fixture check — ${bin.error}`);
-    return false;
-  }
+  // The one stale build that skips: this tree has none of its own, and the old one is in a shared CARGO_TARGET_DIR. Another tree made it,
+  // and a fresh checkout stamps cochlea.rs later than any build, so its age says nothing about an edit here. It is still never read.
+  if (bin.stale && !bin.shared) assert.fail(bin.error);
+  if (bin.error) { t.skip(bin.error); return false; }
   return true;
 };
 
@@ -57,8 +55,8 @@ const at = (rs, t) => {
 
 /* ---------------- the negative control, which is the whole point ---------------- */
 
-test("the Bernstein's real crescendo is not indicted", () => {
-  if (!needBinary()) return;
+test("the Bernstein's real crescendo is not indicted", (t) => {
+  if (!needBinary(t)) return;
   // 3:07 into the Adagio, the climb the piece is famous for. +19.8 dB across a full window.
   // If this ever flags, the analysis has failed its own control and the tool is worthless.
   const climax = at(reports('fixture-adagio-op11-956.jsonl'), 187.2);
@@ -70,8 +68,8 @@ test("the Bernstein's real crescendo is not indicted", () => {
     `a real crescendo must survive its head being removed: ${climax.db} -> ${h.refit}`);
 });
 
-test('no full-window report in any fixture is indicted', () => {
-  if (!needBinary()) return;
+test('no full-window report in any fixture is indicted', (t) => {
+  if (!needBinary(t)) return;
   // The population the control is really about: every report the music's own dynamics produced,
   // across every recording that carries a level. A single flag here is a false positive.
   let full = 0; const flagged = [];
@@ -86,8 +84,8 @@ test('no full-window report in any fixture is indicted', () => {
   assert.deepEqual(flagged, []);
 });
 
-test("Fratres' opening crescendo off the floor is not indicted", () => {
-  if (!needBinary()) return;
+test("Fratres' opening crescendo off the floor is not indicted", (t) => {
+  if (!needBinary(t)) return;
   // The case that kills the obvious rule. Truncated window, head near the silence guard,
   // +30.3 dB — the exact shape of the artifact — and it is real music: Fratres begins that way.
   // This is why `headCarried` requires the refit to COLLAPSE and not merely to shrink.
@@ -98,16 +96,16 @@ test("Fratres' opening crescendo off the floor is not indicted", () => {
   assert.equal(S.headCarried(opening).flagged, false);
 });
 
-test('the collapse clause is load-bearing — shrink-only would indict Fratres', () => {
-  if (!needBinary()) return;
+test('the collapse clause is load-bearing — shrink-only would indict Fratres', (t) => {
+  if (!needBinary(t)) return;
   const opening = reports('fixture-partt-fratres.jsonl')[0];
   const refit = S.refitWithoutHead(opening, 5);
   assert.ok(refit < opening.db, 'the refit does shrink');
   assert.ok(Math.abs(refit) >= S.SWELL_DB, 'and it does not collapse — which is why it is kept');
 });
 
-test('the truncated clause is load-bearing — without it a threshold-marginal swell is indicted', () => {
-  if (!needBinary()) return;
+test('the truncated clause is load-bearing — without it a threshold-marginal swell is indicted', (t) => {
+  if (!needBinary(t)) return;
   // The Adagio at 4:50: a legitimate mid-track +5.0 dB that refits to -0.2 because it sits on the
   // threshold. The full-length window is the only thing keeping it out of the report.
   const marginal = at(reports('fixture-adagio-op11-956.jsonl'), 290.4);
@@ -117,8 +115,8 @@ test('the truncated clause is load-bearing — without it a threshold-marginal s
   assert.equal(S.headCarried(marginal).flagged, false);
 });
 
-test('the head level alone cannot order these — it interleaves', () => {
-  if (!needBinary()) return;
+test('the head level alone cannot order these — it interleaves', (t) => {
+  if (!needBinary(t)) return;
   // A's field is NECESSARY and NOT sufficient, and this is the evidence rather than the assertion.
   // Sorted by head level, the four floor-opening reports alternate artifact / real / artifact /
   // real. No threshold on the head separates them; only the refit does.
@@ -137,8 +135,8 @@ test('the head level alone cannot order these — it interleaves', () => {
 
 /* ---------------- the positive side ---------------- */
 
-test("the Adagio's opening report is carried by its own first seconds, and reverses", () => {
-  if (!needBinary()) return;
+test("the Adagio's opening report is carried by its own first seconds, and reverses", (t) => {
+  if (!needBinary(t)) return;
   const opening = reports('fixture-adagio-op11-956.jsonl')[0];
   assert.ok(Math.abs(opening.at - 116.75) < 0.3);
   assert.ok(opening.db > 10 && opening.db < 12, `expected ~+11.0 dB, got ${opening.db}`);
@@ -148,8 +146,8 @@ test("the Adagio's opening report is carried by its own first seconds, and rever
   assert.equal(h.reverses, true, 'the 43s of music it describes are actually falling');
 });
 
-test('the family is not confined to track starts — the grand pause produces one too', () => {
-  if (!needBinary()) return;
+test('the family is not confined to track starts — the grand pause produces one too', (t) => {
+  if (!needBinary(t)) return;
   // 8:08 into the Adagio: silence, then an onset, then a window that opens on the re-entry. This
   // appeared only after f04dd42 routed Onset to sound_began — the guard that stops the window
   // spanning the pause also gives the next window a head made of the re-entry. Same arithmetic,
@@ -162,8 +160,8 @@ test('the family is not confined to track starts — the grand pause produces on
   assert.ok(Math.abs(h.refit) < 1, `the 43s after the re-entry are flat: ${h.refit}`);
 });
 
-test('exactly two reports across every levelled fixture are head-carried', () => {
-  if (!needBinary()) return;
+test('exactly two reports across every levelled fixture are head-carried', (t) => {
+  if (!needBinary(t)) return;
   const flagged = []; let total = 0;
   for (const name of fs.readdirSync(FIX).filter(f => f.endsWith('.jsonl'))) {
     for (const r of S.reportsFor(fx(name)).reports) {
@@ -178,8 +176,8 @@ test('exactly two reports across every levelled fixture are head-carried', () =>
   ]);
 });
 
-test('a track-start report can be real — skinshine is pinned and not head-carried', () => {
-  if (!needBinary()) return;
+test('a track-start report can be real — skinshine is pinned and not head-carried', (t) => {
+  if (!needBinary(t)) return;
   // The live ledger's `+12.2 dB over 48s` at 00:33:53, recorded. Same shape as the artifact, same
   // pinning to a track start, and it holds: the track goes from digital silence to -34 dB almost
   // at once and then genuinely builds. Pinning alone is not evidence of an artifact.
@@ -191,8 +189,8 @@ test('a track-start report can be real — skinshine is pinned and not head-carr
 
 /* ---------------- the detector is read, not reimplemented ---------------- */
 
-test('every reconstructed window opens on the head level the binary printed', () => {
-  if (!needBinary()) return;
+test('every reconstructed window opens on the head level the binary printed', (t) => {
+  if (!needBinary(t)) return;
   // The check that replaced the mirror. It cannot be satisfied by this file agreeing with itself:
   // the head comes from cochlea.rs and the window comes from the fixture.
   let checked = 0;
@@ -224,6 +222,27 @@ test('a stale or missing binary is refused, not worked around', () => {
     'the binary in the tree is older than cochlea.rs — rebuild before trusting any number here');
 });
 
+test('the binary is found where CARGO_TARGET_DIR put it, and one older than the source there is still refused', () => {
+  const dir = require('./scratch.js').mkdtemp('swell-target-'), was = process.env.CARGO_TARGET_DIR;
+  const exe = path.join(dir, 'release', 'cochlea_replay.exe'), late = new Date(Date.now() + 60000);
+  try {
+    fs.mkdirSync(path.dirname(exe), { recursive: true });
+    fs.writeFileSync(exe, '');
+    fs.utimesSync(exe, late, late);   // the newest build on this machine, whatever else is built
+    process.env.CARGO_TARGET_DIR = dir;
+    assert.equal(S.findReplay().path, exe, S.findReplay().error);
+    fs.utimesSync(exe, new Date(0), new Date(0));
+    const old = S.findReplay();
+    assert.notEqual(old.path, exe, 'a stale detector was accepted');
+    const own = ['release', 'debug'].some(p => ['cochlea_replay.exe', 'cochlea_replay'].some(n =>
+      fs.existsSync(path.join(__dirname, '..', 'src-tauri', 'target', p, n))));
+    assert.equal(Boolean(old.shared), !own, 'only a tree with no build of its own is told the old one is shared');
+  } finally {
+    if (was === undefined) delete process.env.CARGO_TARGET_DIR; else process.env.CARGO_TARGET_DIR = was;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('replay output is parsed across all three eras of the swell line', () => {
   // THIS TEST IS WHY THE SUITE WENT RED RATHER THAN QUIET. c032a27 added `, -4.8 past 6s` inside
   // the parenthesis and the old pattern stopped matching the whole clause — so `from` became null,
@@ -246,8 +265,8 @@ test('replay output is parsed across all three eras of the swell line', () => {
   assert.equal(got[2].refit, null);
 });
 
-test("this file's refit agrees with the detector's own, at the detector's trim", () => {
-  if (!needBinary()) return;
+test("this file's refit agrees with the detector's own, at the detector's trim", (t) => {
+  if (!needBinary(t)) return;
   // The mirror is gone, but a second computation of a shipped number is still a second copy, and
   // this is the only thing that keeps it honest. Compared at `trim_s` off the event — a 5 s refit
   // and a 6 s refit of one window are different quantities, and comparing them would produce a
@@ -265,8 +284,8 @@ test("this file's refit agrees with the detector's own, at the detector's trim",
   assert.equal(checked, 83);
 });
 
-test('a refit with too little window left is null, not zero', () => {
-  if (!needBinary()) return;
+test('a refit with too little window left is null, not zero', (t) => {
+  if (!needBinary(t)) return;
   // An absent measurement must not wear the shape of a flat one — the rule Frame.db follows.
   const opening = reports('fixture-adagio-op11-956.jsonl')[0];
   assert.equal(S.refitWithoutHead(opening, 1000), null);
@@ -408,7 +427,7 @@ test('a track too short to produce a report is not counted in the denominator', 
   assert.equal(a.produced, 1);
 });
 
-test('the live ledger, current era: the pinning holds as the file grows', () => {
+test('the live ledger, current era: the pinning holds as the file grows', (t) => {
   // The count the brief asked for was 10 of 16 eligible when it was measured at 00:54. By 02:07
   // the app was still listening and it was 11 of 19. THE COUNT IS NOT ASSERTED, because pinning a
   // moving number would make this suite go red every time the keeper plays a song — which is the
@@ -418,7 +437,7 @@ test('the live ledger, current era: the pinning holds as the file grows', () => 
   // Skipped rather than failed when the ledger is absent — it is gitignored, and this suite must
   // run on a fresh clone.
   const p = 'C:/Consonance/data/heard.jsonl';
-  if (!fs.existsSync(p)) return;
+  if (!fs.existsSync(p)) return t.skip('no live ledger at ' + p);
   const parts = S.eras(S.readLedger(fs.readFileSync(p, 'utf8')));
   const era = parts[parts.length - 1];
   const a = S.pinAnalysis(era.events);

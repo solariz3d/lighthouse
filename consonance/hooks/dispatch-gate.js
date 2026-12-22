@@ -66,8 +66,8 @@ function repoRoot() {
 
 const REPO = repoRoot();
 
-/// Where the gate records that it ran. Same resolution order as the repo, and it degrades to null
-/// rather than guessing - a ledger written somewhere unexpected is worse than none.
+/// Where the gate records that it ran. Same resolution order as the repo, and it ends where the app's
+/// own does (main.rs default_data): with no data_dir named, the app's folder is ~/.consonance.
 function dataDir() {
   const env = (process.env.CONSONANCE_DATA || '').trim();
   if (env) return env;
@@ -76,7 +76,7 @@ function dataDir() {
     const d = String((JSON.parse(raw) || {}).data_dir || '').trim();
     if (d) return d;
   } catch (_) {}
-  return null;
+  return path.join(os.homedir(), '.consonance');
 }
 
 /// Write one row per firing. THE POINT: an uncited dispatch went through with no prompt on

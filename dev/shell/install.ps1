@@ -96,7 +96,7 @@ $files = @(
   # they are installed in, so the one source goes to all three. FIRST in the list, so it is on the disk before any hook that needs it. Along = $true:
   # an -Only run that names a file its By lists brings it too when it is missing, so no run leaves a hook without it.
   @{ From = 'dev\shell\lib\here.js';                     To = 'here.js';            Lib = $true; Along = $true; By = 'board-digest.js,blind.js,carrier-drift-watch.js,dream-watch.js,ferry-watch.js,findings-return.js,model-switch-note.js,precompact-preserve.js,sessionstart-ambient.js,sessionstart-body.js,sessionstart-pinned.js,sessionstart-state.js,sourced-stop.js,transcript-watch.js,usage-ledger.js' }
-  @{ From = 'dev\shell\lib\here.js';                     To = 'hooks\here.js';      Lib = $true; Along = $true; By = 'ask-ending.js,graph-write-gate.js,leads-lock.js,log-trim.js,release-chime.js,reply-slot.js,reread-guard.js,seal-reminder.js,second-reader.js,second-reader-note.js,send-gate.js,sources-gate.js,wake-gate.js' }
+  @{ From = 'dev\shell\lib\here.js';                     To = 'hooks\here.js';      Lib = $true; Along = $true; By = 'address-gate.js,ask-ending.js,graph-write-gate.js,leads-lock.js,log-trim.js,release-chime.js,reply-slot.js,reread-guard.js,seal-reminder.js,second-reader.js,second-reader-note.js,send-gate.js,sources-gate.js,wake-gate.js' }
   @{ From = 'dev\shell\lib\here.js';                     To = 'lib\here.js';        Lib = $true; Along = $true; By = 'session-start.js,precompact.js,userprompt-submit.js,fresh-guard.js' }
 
   @{ From = 'dev\shell\lib\ambient.js';                  To = 'lib\ambient.js';     Lib = $true; By = 'session-start.js,sessionstart-ambient.js,stop.js' }
@@ -237,6 +237,10 @@ $files = @(
   # committee pane only, refuses to open a leads file (what the planning seats suspect) until the pane's own read is written, and says what to write and
   # where. It requires nothing but here.js. Fails open, with a row. Install with -Only leads-lock.js.
   @{ From = 'consonance\hooks\leads-lock.js';              To = 'hooks\leads-lock.js' }
+  # Added 2026-12-22 with its registration below, same commit. ADDRESS-GATE: a PreToolUse hook on the tools that run a command, for every session, that
+  # refuses a command holding the signed-in account's e-mail address before it runs. It reads the address from this machine at each call; no file here
+  # holds it. It requires nothing but here.js, and refuses without it too. Install with -Only address-gate.js.
+  @{ From = 'consonance\hooks\address-gate.js';            To = 'hooks\address-gate.js' }
   # Added 2026-10-02 (D212, the keeper's approval 13:42) with its registration below, same commit, same reason as the entries above. THE SOURCES GATE: a PreToolUse hook
   # on the same two hand-back verbs that DENIES a ring with no SOURCES: line or an item no call of this turn backs, fails open, logs every decision. Plan:
   # exo_memory/loop/plan_sources_gate_d212_2026-10-02.md. Install it with -Only sources-gate.js.
@@ -501,6 +505,10 @@ $register = @(
   # pane, and reads the lap's graph only when the call opens a leads file. Fails open. The default 10 s.
   @{ Event = 'PreToolUse';       Rel = 'hooks\leads-lock.js';       Runner = 'node';
      Matcher = '^(Read|Grep|Bash|PowerShell)$' }
+  # ADDRESS-GATE: before a command runs, anchored (the hook's own MATCHER). It exits at once with no output unless the command holds an at sign. An error
+  # of its own refuses. The default 10 s.
+  @{ Event = 'PreToolUse';       Rel = 'hooks\address-gate.js';     Runner = 'node';
+     Matcher = '^(Bash|PowerShell|Monitor)$' }
 )
 
 # DELIBERATELY UNMANAGED -- the THIRD STATE, named. A file in a manifest source directory that is
