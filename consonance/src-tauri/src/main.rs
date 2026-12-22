@@ -3333,11 +3333,299 @@ mod tailer_fresh_tests {
     }
 }
 
+/// THE READERS THAT ARE RUNNING, one a pane. A pane whose process is running has exactly one reader of its transcript: never
+/// two (each turn posted and counted twice), never none (its turns reach neither the board nor the cost).
+///
+/// A reader used to be started by every spawn command, asking nothing first, and by no reopen at all. Closing a pane left its
+/// reader running for as long as the transcript stayed on disk, so the seat's wake button made a second; and a reader that had
+/// ended (its transcript gone about three minutes, its pane closed) was not replaced by a reopen. Every way a child gets into
+/// the pane map now asks here first (`start_tailer`, `ensure_tailer`), and a reader keeps its place here until it ends.
+#[derive(Default)]
+struct Tailers(Mutex<(u64, HashMap<String, TailerSlot>)>);
+
+struct TailerSlot {
+    id: u64,
+    path: PathBuf,
+    /// A wake asked for this reader since it last asked to end: it is counted on, so it does not end on that ask.
+    wanted: bool,
+}
+
+impl Tailers {
+    /// A wake asks for a reader of this pane's transcript. `Some(id)`: none is running for it, and the caller starts one under
+    /// that id. `None`: one is running; it is marked wanted and no second one starts. A reader of ANOTHER path is not this
+    /// transcript's (the pane was started in another folder): it loses the pane, and ends at its next look (`holds`).
+    fn claim(&self, pane: &str, path: &Path) -> Option<u64> {
+        let mut g = harvest_guard::recover(self.0.lock());
+        if let Some(slot) = g.1.get_mut(pane).filter(|slot| slot.path == path) {
+            slot.wanted = true;
+            return None;
+        }
+        g.0 += 1;
+        let id = g.0;
+        g.1.insert(pane.to_string(), TailerSlot { id, path: path.to_path_buf(), wanted: false });
+        Some(id)
+    }
+    /// Is this reader still the pane's own? False once another reader has the pane.
+    fn holds(&self, pane: &str, id: u64) -> bool {
+        harvest_guard::recover(self.0.lock()).1.get(pane).is_some_and(|slot| slot.id == id)
+    }
+    /// A reader whose transcript is gone past the reaper, on a seat that is not live, asks to end. True: its place is given up
+    /// and it ends. False: a wake asked for it since its last ask, so it stays and waits the reaper out again. The wake's
+    /// `claim` and this are under one lock, so whichever comes first, the pane is left with one reader: this one kept, or a
+    /// new one started.
+    fn release(&self, pane: &str, id: u64) -> bool {
+        let mut g = harvest_guard::recover(self.0.lock());
+        match g.1.get_mut(pane) {
+            Some(slot) if slot.id == id && slot.wanted => {
+                slot.wanted = false;
+                false
+            }
+            Some(slot) if slot.id == id => {
+                g.1.remove(pane);
+                true
+            }
+            _ => true,
+        }
+    }
+    /// A reader's thread is over, however it ended: its place is given up if it is still its own.
+    fn gone(&self, pane: &str, id: u64) {
+        let mut g = harvest_guard::recover(self.0.lock());
+        if g.1.get(pane).is_some_and(|slot| slot.id == id) {
+            g.1.remove(pane);
+        }
+    }
+    /// How many readers this pane has: one or none.
+    #[cfg(test)]
+    fn running(&self, pane: &str) -> usize {
+        usize::from(harvest_guard::recover(self.0.lock()).1.contains_key(pane))
+    }
+}
+
+static TAILERS: std::sync::OnceLock<Tailers> = std::sync::OnceLock::new();
+fn tailers() -> &'static Tailers {
+    TAILERS.get_or_init(Tailers::default)
+}
+
+/// A reader's place, held by its thread and given up when the thread ends: on its own, or by a panic. Without this a reader that
+/// died kept the pane, and every wake after it started none.
+struct TailerSeat<'a> {
+    tailers: &'a Tailers,
+    pane: String,
+    id: u64,
+}
+
+impl Drop for TailerSeat<'_> {
+    fn drop(&mut self) {
+        self.tailers.gone(&self.pane, self.id);
+    }
+}
+
+/// A reader for a pane that is being started again on its own id (a reopen, a respawn, a seat going fresh): the same ask every
+/// spawn command makes, with the cost and the board taken off the handle. It starts one only when the pane has none.
+fn ensure_tailer(app: &AppHandle, pane: &str, cwd: &str) {
+    start_tailer(app.clone(), pane.to_string(), cwd.to_string(), app.state::<Cost>().0.clone(), app.state::<Board>().0.clone());
+}
+
+#[cfg(test)]
+mod one_reader_tests {
+    use super::*;
+
+    const PANE: &str = "77777777-7777-4777-8777-777777777777";
+
+    fn transcript(name: &str, lines: &[&str]) -> (crate::test_scratch::Scratch, PathBuf) {
+        let dir = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_onereader_{name}_{}", std::process::id())));
+        fs::create_dir_all(&*dir).unwrap();
+        let path = dir.join(format!("{PANE}.jsonl"));
+        // a first record longer than the head the cursor fingerprints (`HEAD_BYTES`), as a real transcript's is: a file that
+        // grows is then read on from where the reader was, not taken for another file and read again
+        let head = format!("#{}\n", "h".repeat(HEAD_BYTES + 64));
+        fs::write(&path, head + &lines.iter().map(|l| format!("{l}\n")).collect::<String>()).unwrap();
+        (dir, path)
+    }
+
+    /// One reader's thread, as `start_tailer` runs it, over a real file: its place in the registry and its cursor. `tick` is one
+    /// pass of the loop; it returns the complete lines it read, or None once the reader has ended.
+    struct Reader<'a> {
+        tailers: &'a Tailers,
+        id: u64,
+        cursor: TailCursor,
+        path: PathBuf,
+        ended: bool,
+    }
+    impl<'a> Reader<'a> {
+        fn tick(&mut self, live: bool) -> Option<Vec<String>> {
+            if self.ended || !self.tailers.holds(PANE, self.id) {
+                self.ended = true;
+                return None;
+            }
+            match self.cursor.look(&self.path, || None, || live) {
+                TailLook::Stop => {
+                    if self.tailers.release(PANE, self.id) {
+                        self.ended = true;
+                        return None;
+                    }
+                    self.cursor.misses = 0;
+                    Some(Vec::new())
+                }
+                TailLook::Read { data, .. } => Some(String::from_utf8(data).unwrap().lines().filter(|l| !l.starts_with('#')).map(str::to_string).collect()),
+            }
+        }
+    }
+    /// A wake: the seat's spawn command and `pty_reopen` both ask the registry, and start a reader only when it says so.
+    fn wake<'a>(tailers: &'a Tailers, path: &Path) -> Option<Reader<'a>> {
+        tailers.claim(PANE, path).map(|id| Reader { tailers, id, cursor: TailCursor::default(), path: path.to_path_buf(), ended: false })
+    }
+    /// The reader's cursor put where three minutes of looking at a missing file leave it: one more miss is past the reaper.
+    fn at_the_reaper(r: &mut Reader) {
+        r.cursor.misses = TAIL_REAP_MISSES;
+    }
+
+    #[test]
+    fn row1_closed_and_woken_with_the_transcript_on_disk_one_reader_and_each_turn_once() {
+        let (_dir, path) = transcript("row1", &["one", "two"]);
+        let tailers = Tailers::default();
+        let mut a = wake(&tailers, &path).expect("the first wake starts the reader");
+        assert_eq!(a.tick(true), Some(vec!["one".to_string(), "two".to_string()]));
+        // closed: the pane is out of the map, and its transcript stays on disk, so its reader goes on
+        assert_eq!(a.tick(false), Some(vec![]));
+        // woken again: by its spawn command, and again by the reopen
+        let second = wake(&tailers, &path);
+        let third = wake(&tailers, &path);
+        assert!(second.is_none() && third.is_none(), "a second reader was started on a transcript that already has one");
+        assert_eq!(tailers.running(PANE), 1);
+        fs::OpenOptions::new().append(true).open(&path).unwrap().write_all(b"three\n").unwrap();
+        assert_eq!(a.tick(true), Some(vec!["three".to_string()]), "the turn is read");
+        assert_eq!(a.tick(true), Some(vec![]), "and read once");
+    }
+
+    #[test]
+    fn row2_closed_and_woken_with_the_transcript_gone_and_the_old_reader_not_ended_yet_one_reader() {
+        let (_dir, path) = transcript("row2", &["one"]);
+        let tailers = Tailers::default();
+        let mut a = wake(&tailers, &path).unwrap();
+        assert_eq!(a.tick(true), Some(vec!["one".to_string()]));
+        fs::remove_file(&path).unwrap();
+        assert_eq!(a.tick(false), Some(vec![]), "gone for one look: far short of the reaper, the reader goes on");
+        assert!(wake(&tailers, &path).is_none(), "a second reader was started beside one that had not ended");
+        assert_eq!(tailers.running(PANE), 1);
+        fs::write(&path, "fresh\n").unwrap();
+        assert_eq!(a.tick(true), Some(vec!["fresh".to_string()]), "the same reader takes the new session's first record");
+    }
+
+    #[test]
+    fn row3_closed_and_woken_after_the_old_reader_ended_one_reader() {
+        let (_dir, path) = transcript("row3", &["one"]);
+        let tailers = Tailers::default();
+        let mut a = wake(&tailers, &path).unwrap();
+        assert_eq!(a.tick(true), Some(vec!["one".to_string()]));
+        fs::remove_file(&path).unwrap();
+        at_the_reaper(&mut a);
+        assert_eq!(a.tick(false), None, "gone past the reaper on a closed pane: the reader ends");
+        assert_eq!(tailers.running(PANE), 0);
+        let mut b = wake(&tailers, &path).expect("the wake after it starts a reader: the pane must not be left with none");
+        assert_eq!(tailers.running(PANE), 1);
+        fs::write(&path, "fresh\n").unwrap();
+        assert_eq!(b.tick(true), Some(vec!["fresh".to_string()]));
+    }
+
+    /// The two orders the wake and the reader's last decision can fall in. Either way there is one reader after it.
+    #[test]
+    fn row4_woken_as_the_old_reader_decides_to_end_one_reader_not_none() {
+        // the wake first: the reader was about to end, is told it is wanted, and stays
+        let (_dir, path) = transcript("row4a", &["one"]);
+        let tailers = Tailers::default();
+        let mut a = wake(&tailers, &path).unwrap();
+        a.tick(true);
+        fs::remove_file(&path).unwrap();
+        at_the_reaper(&mut a);
+        assert!(wake(&tailers, &path).is_none(), "one is running, so none is started");
+        assert_eq!(a.tick(false), Some(vec![]), "the reader a wake just counted on ended, and the pane has none");
+        assert_eq!(tailers.running(PANE), 1);
+        // the reader first: it ends, and the wake starts another
+        at_the_reaper(&mut a);
+        assert_eq!(a.tick(false), None, "nobody asked again, so this time it ends");
+        assert!(wake(&tailers, &path).is_some(), "the reader had ended, and the wake started none");
+        assert_eq!(tailers.running(PANE), 1);
+    }
+
+    /// The same, raced: a wake and a reader's ending on two threads, many times. Never none, never two.
+    #[test]
+    fn row4_raced_on_two_threads_there_is_always_exactly_one() {
+        let path = PathBuf::from("a-transcript-nobody-opens.jsonl");
+        for round in 0..400 {
+            let tailers = Tailers::default();
+            let old = tailers.claim(PANE, &path).unwrap();
+            std::thread::scope(|s| {
+                s.spawn(|| { tailers.release(PANE, old); });
+                s.spawn(|| { tailers.claim(PANE, &path); });
+            });
+            assert_eq!(tailers.running(PANE), 1, "round {round}");
+        }
+    }
+
+    #[test]
+    fn row5_a_reader_that_panics_does_not_leave_its_pane_without_one_at_the_next_wake() {
+        let path = PathBuf::from("a-transcript-nobody-opens.jsonl");
+        let tailers = std::sync::Arc::new(Tailers::default());
+        let id = tailers.claim(PANE, &path).unwrap();
+        let registry = tailers.clone();
+        let died = std::thread::spawn(move || {
+            let _seat = TailerSeat { tailers: &registry, pane: PANE.to_string(), id };
+            panic!("the reader's thread dies mid-read");
+        })
+        .join();
+        assert!(died.is_err(), "the fixture: the thread panicked");
+        assert!(tailers.claim(PANE, &path).is_some(), "the dead reader still holds the pane, so the wake started none");
+        assert_eq!(tailers.running(PANE), 1);
+    }
+
+    /// A pane started in another folder writes another transcript: the reader of the old path gives way to one for the new.
+    #[test]
+    fn a_pane_whose_transcript_moved_gets_a_reader_for_the_new_path_and_the_old_one_ends() {
+        let tailers = Tailers::default();
+        let (old_path, new_path) = (PathBuf::from("old/p.jsonl"), PathBuf::from("new/p.jsonl"));
+        let old = tailers.claim(PANE, &old_path).unwrap();
+        let new = tailers.claim(PANE, &new_path).expect("another path is another transcript");
+        assert!(!tailers.holds(PANE, old) && tailers.holds(PANE, new));
+        assert_eq!(tailers.running(PANE), 1);
+        assert!(tailers.release(PANE, old), "a reader that no longer holds the pane ends when it asks");
+        assert_eq!(tailers.running(PANE), 1, "and takes nothing of the new reader's with it");
+    }
+
+    // The wiring, read from the source as the other wiring rows are: every way a child gets into the pane map asks for a reader.
+    #[test]
+    fn every_way_back_asks_for_a_reader_before_the_child_is_in() {
+        let src = fs::read_to_string("src/main.rs").expect("read own source").replace("\r\n", "\n");
+        // each name is put together here, never written whole, so this test's own text is not a match for a search of the source
+        let body = |name: &str| {
+            let sig = format!("\nfn {name}(");
+            src.split(&sig).nth(1).unwrap_or_else(|| panic!("fn {name} moved")).split("\n}\n").next().unwrap().to_string()
+        };
+        let insert = concat!("insert_", "pane(");
+        for name in ["pty_reopen", "on_pane_exit", "fixed_seat_respawn_fresh", "harmonia_respawn_fresh", "retire_respawn"] {
+            let b = body(name);
+            let ask = b.find(concat!("ensure_", "tailer(")).unwrap_or_else(|| panic!("{name}: a child is started and no reader is asked for"));
+            assert!(ask < b.find(insert).unwrap_or_else(|| panic!("{name}: no insert")), "{name}: the reader is asked for after the child is in");
+        }
+        for name in ["pty_spawn", "spawn_sibling", "spawn_fresh", "new_room", "resume_pane", "spawn_body", "spawn_third_place", "spawn_harmonia", "spawn_librarian", "spawn_main"] {
+            let b = body(name);
+            assert!(b.find(concat!("start_", "tailer(")).is_some_and(|ask| ask < b.find(insert).unwrap()), "{name}: no reader asked for before the insert");
+        }
+        // and nowhere else: every place a child is put in the map is one of the fifteen above
+        assert_eq!(src.lines().filter(|l| l.trim_start().starts_with(insert)).count(), 15, "a new way into the pane map: does it ask for a reader?");
+        let t = body("start_tailer");
+        let (claim, thread) = (t.find(concat!("tailers().", "claim(")).expect("start_tailer starts a thread without asking"), t.find("std::thread::spawn(").unwrap());
+        assert!(claim < thread, "the thread is started before the registry is asked");
+        assert!(t.contains(concat!("tailers().", "holds(")) && t.contains(concat!("tailers().", "release(")) && t.contains(concat!("TailerSeat ", "{")), "the reader's loop does not keep its place");
+    }
+}
+
 // poll the transcript (250ms + a size watermark) and emit each new complete turn.
 // v1 simplification: the tailer thread runs until the file is gone for ~3 min and its pane is
 // closed (`seat_still_live`); it does not yet stop on pane close while the file stays (a
 // sleeping loop, negligible for a handful of panes). A seat started again on its own id (going
-// fresh, a retire, a ↻) keeps this one tailer: its new transcript is the same path.
+// fresh, a retire, a ↻) keeps this one tailer: its new transcript is the same path. Calling this
+// again for a pane whose reader is running starts nothing (`Tailers`), so every wake may call it.
 // The 3-min reaper only arms AFTER the file has existed once: a fresh spawn writes its
 // transcript on the first exchange, which can come minutes after launch — a tailer that
 // died waiting for the birth left the pane invisible to the board/committee (2026-07-13).
@@ -3363,7 +3651,11 @@ fn start_tailer(
     if let Ok(mut m) = app.state::<PaneTranscripts>().0.lock() {
         m.insert(pane_id.clone(), path.clone());
     }
+    // ONE READER A PANE (`Tailers`): a reader already running for this transcript is told it is wanted, and no second one starts.
+    let Some(reader) = tailers().claim(&pane_id, &path) else { return };
     std::thread::spawn(move || {
+        // its place is given up when this thread ends, a panic included
+        let _seat = TailerSeat { tailers: tailers(), pane: pane_id.clone(), id: reader };
         // Cycle 3b: resolved from the persisted map on the first sighting, not assumed to be 0.
         // Deferred until the file exists so the fingerprint is taken from the real transcript
         // rather than from an absent one.
@@ -3371,6 +3663,10 @@ fn start_tailer(
         let mut visit_state = TailVisit::default(); // D476: is the last prompt a keep-warm visit?
         loop {
             std::thread::sleep(Duration::from_millis(250));
+            // another reader has the pane (it was started again in another folder): this one is done
+            if !tailers().holds(&pane_id, reader) {
+                break;
+            }
             // A seat going fresh moves its transcript to the attic, and the new session writes the same path only at its first
             // record, often past the reaper: so the tailer ends only for a pane that is closed, not for one being started again.
             let live = || {
@@ -3378,7 +3674,12 @@ fn start_tailer(
                 seat_still_live(in_map, harvest_guard::recover(reopening().lock()).contains(&pane_id))
             };
             let (first, data) = match cursor.look(&path, || offsets.lock().unwrap().get(&pane_id).cloned(), live) {
-                TailLook::Stop => break,
+                // it ends only if no wake has counted on it since it last asked; else it waits the reaper out again
+                TailLook::Stop if tailers().release(&pane_id, reader) => break,
+                TailLook::Stop => {
+                    cursor.misses = 0;
+                    continue;
+                }
                 TailLook::Read { first, data } => (first, data),
             };
             if let Some((offset, len)) = first {
@@ -13415,6 +13716,7 @@ fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
     // bytes begin with never lands on the last reply (ui/term.js `onPaneRespawning`); after the notice, which belongs above the divider.
     let _ = app.emit("pane-respawning", serde_json::json!({ "pane": sid }));
     let resume = transcript.exists();
+    ensure_tailer(app, sid, &cwd);
     let (out, failed) = match spawn_claude_pane(app.clone(), sid.to_string(), cwd, resume, true) {
         Ok(session) => {
             app.state::<Inbox>().restart_wait(sid, Instant::now());
@@ -13523,6 +13825,7 @@ fn harmonia_respawn_fresh(app: &AppHandle) -> String {
     // D739: the kept screen, as `fixed_seat_respawn_fresh` tells it: the pane holds the new child's first bytes until pane-reopened
     let _ = app.emit("pane-respawning", serde_json::json!({ "pane": HARMONIA_SID }));
     let resume = pane_jsonl(HARMONIA_SID, &cwd).exists();
+    ensure_tailer(app, HARMONIA_SID, &cwd);
     let out = match spawn_claude_pane(app.clone(), HARMONIA_SID.to_string(), cwd, resume, true) {
         Ok(session) => {
             app.state::<Inbox>().restart_wait(HARMONIA_SID, Instant::now());
@@ -14708,11 +15011,14 @@ fn seat_awake(in_map: bool, gate: pane_exit::ExitGate) -> bool {
 }
 
 // crash-recovery: relaunch a dead pane against the SAME session via --resume (same
-// transcript continues, so the still-running tailer keeps catching turns) — or fresh on the same id when there is no transcript.
+// transcript continues, and its reader, kept or started again by `ensure_tailer`, catches its turns) — or fresh on the same id
+// when there is no transcript.
 #[tauri::command]
 fn pty_reopen(app: AppHandle, panes: State<Panes>, pane: String, cwd: String) -> Result<bool, String> {
     let resolved_cwd = if cwd.trim().is_empty() { home() } else { cwd };
     let resume = reopen_resumes(&pane, &resolved_cwd);
+    // a reader that ended while the pane was closed is started again here; one still running is kept, and no second one starts
+    ensure_tailer(&app, &pane, &resolved_cwd);
     let session = spawn_claude_pane(app.clone(), pane.clone(), resolved_cwd, resume, true)?;
     // D424 (P items 2, 5): the held messages wait for THIS child, and once it is in, the dead child's exit and its last
     // ready stamp stop counting for the pane
@@ -14851,6 +15157,7 @@ fn on_pane_exit(app: &AppHandle, pane: &str, pid: Option<u32>, code: Option<u32>
     let who = if pane == THIRD_PLACE_SID { "the Third Place".to_string() } else { short_id(pane).to_string() };
     harvest_guard::recover(reopened_at().lock()).insert(pane.to_string(), at_ms);
     let resume = reopen_resumes(pane, &cwd);
+    ensure_tailer(app, pane, &cwd);
     let reopened = spawn_claude_pane(app.clone(), pane.to_string(), cwd, resume, true);
     match reopened {
         Ok(session) => {
@@ -20460,6 +20767,7 @@ fn retire_respawn(app: &AppHandle, pane: &str, cwd: &str) -> Result<bool, String
     // D740 (E's finding 3): the kept screen for a builder too; the pane holds the new child's first bytes until pane-reopened resets it
     let _ = app.emit("pane-respawning", serde_json::json!({ "pane": pane }));
     let resume = pane_jsonl(pane, cwd).exists();
+    ensure_tailer(app, pane, cwd);
     let spawned = spawn_claude_pane(app.clone(), pane.to_string(), cwd.to_string(), resume, !is_fresh_cwd(cwd));
     if spawned.is_err() {
         // the pane lets go of its hold, back to dead with its ↻ (ui/term.js `onPaneExit`)
