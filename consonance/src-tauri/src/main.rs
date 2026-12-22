@@ -21086,10 +21086,11 @@ fn reset_breaker(app: AppHandle, cost: State<Cost>) {
 
 /// THIS MACHINE'S IDENTITY, resolved BY `state-sync.js`'s OWN RULE and not by a better one.
 ///
-/// The value this returns is compared for equality against `pushed_by` in `sync-completion.json`,
-/// which A writes from `machineTag()`. Two resolvers that disagree would make every launch read
-/// FOREIGN and retire the seats on every start, forever, with nothing anywhere naming the cause —
-/// so this mirrors A's cascade exactly: `CONSONANCE_MACHINE`, then `machine_tag` from
+/// D758: its one caller now is `shelf_stamp`, which names the machine. The launcher once compared this
+/// value for equality against `pushed_by` in `sync-completion.json` (state-sync.js writes it from
+/// `machineTag()`); that read went with moving seats between computers. Two resolvers that disagreed
+/// made every launch read FOREIGN and retire the seats on every start, with nothing naming the cause,
+/// so this mirrors that cascade exactly: `CONSONANCE_MACHINE`, then `machine_tag` from
 /// `~/.consonance.json`, then the hostname.
 ///
 /// I WANTED `install_id` FIRST and took it out. E is right that a one-character machine tag is too
@@ -21775,7 +21776,7 @@ fn block_shutdown(hwnd: windows::Win32::Foundation::HWND) {
     let reason: Vec<u16> = "Consonance is closing its seats.\0".encode_utf16().collect();
     unsafe {
         if windows::Win32::System::Shutdown::ShutdownBlockReasonCreate(hwnd, windows::core::PCWSTR(reason.as_ptr())).is_err() {
-            plog("SHUTDOWN the block reason was refused — the save runs anyway, with no claim on the OS");
+            plog("SHUTDOWN the block reason was refused — the close runs anyway, with no claim on the OS");
         }
     }
 }
@@ -21821,7 +21822,7 @@ fn shutdown_leave(hwnd_raw: isize) {
             }
         }
     } else {
-        plog("SHUTDOWN no app handle yet — nothing to save");
+        plog("SHUTDOWN no app handle yet — no seats to close");
     }
 }
 
@@ -21866,7 +21867,7 @@ unsafe extern "system" fn session_end_proc(
             // ...and this session end is OVER, so the next one must be able to ask again. Without this the guard
             // stays latched: every later WM_QUERYENDSESSION would be answered FALSE with no block and no way out.
             SHUTDOWN_LEAVING.store(false, Ordering::SeqCst);
-            plog("SHUTDOWN block released, but the close that was already running is still saving — NOT exiting; a later session end will ask again");
+            plog("SHUTDOWN block released, but the close that was already running has not exited — NOT exiting; a later session end will ask again");
             LRESULT(0)
         }
         WM_ENDSESSION => {
@@ -29674,6 +29675,13 @@ mod leave_wiring_tests {
         assert!(body.find(concat!("WM_LEAVE_DONE", " =>")).unwrap() < destroy, "the block is released outside the WM_LEAVE_DONE arm");
     }
 
+    /// D758 (B's read): the reason Windows shows on the shutdown screen says what the app is doing now, closing its seats.
+    #[test]
+    fn the_shutdown_block_reason_says_the_app_is_closing_its_seats() {
+        let b = body_of(&src(), concat!("fn block_shutdown", "("));
+        assert!(b.contains(concat!("\"Consonance is closing ", "its seats.\\0\"")), "the shutdown screen's reason is not the close's own words");
+    }
+
     /// **ROW 4: the fast Leave is the SAME Leave on shorter bounds**, not a second one.
     #[test]
     fn the_shutdown_leave_is_the_ordinary_leave_on_shorter_bounds() {
@@ -29697,6 +29705,8 @@ mod leave_wiring_tests {
         // it waits on THAT Leave's worst case, not on the shutdown's own bound
         assert!(body.contains(concat!("LeaveBounds::NORMAL.worst", "_case()")), "the join is not bounded by the running Leave's own bound");
         assert!(!body.contains(concat!("LeaveBounds::SHUTDOWN.worst", "_case()")), "the join cuts at the shutdown's own bound");
+        // D758 (B's read): and it really waits on that bound; a loop that never runs releases the block mid-close
+        assert!(body.contains(concat!("while t0.elapsed() < ", "bound {")), "the join does not wait out the running Leave's bound");
         // and the exit is a DECISION carried in the message, not unconditional
         assert!(body.contains(concat!("WPARAM(u32::from(exit_after.get()) as ", "usize)")), "the post does not carry whether to exit");
         // D758 (was: the join exits only when the phase reads SHOWN, a phase the stick's result screen set and that is removed)
@@ -33600,6 +33610,31 @@ mod l370_fixed_seat_retire_tests {
             let p = b.find(concat!("spawn_claude", "_pane(")).unwrap_or_else(|| panic!("{f} spawns no pane — re-point this test"));
             assert!(w < p, "{f} writes its CLAUDE.md after its pane is spawned");
         }
+    }
+
+    /// D758 (B's read; its mutants survived the whole bin): each fixed seat decides its resume from ITS OWN transcript and
+    /// hands that decision to its pane. Silent if broken: the seat wakes fresh, or resumes another seat's thread.
+    #[test]
+    fn each_fixed_seat_resumes_from_its_own_transcript_and_passes_that_decision_to_its_pane() {
+        let s = src();
+        for (f, sid) in [("fn spawn_third_place(", "THIRD_PLACE_SID"), ("fn spawn_harmonia(", "HARMONIA_SID"), ("fn spawn_librarian(", "LIBRARIAN_SID"), ("fn spawn_main(", "MAIN_SID")] {
+            let b = body(&s, f);
+            assert!(b.contains(&format!(".join(format!(\"{{{sid}}}.jsonl\"));")), "{f} reads another seat's transcript for its resume");
+            assert!(b.contains(concat!("let resume = transcript", ".exists();")), "{f}: its resume decision is not its transcript's presence");
+            assert!(b.contains(&format!("spawn_claude_pane(app.clone(), {sid}.to_string(), cwd.clone(), resume, true)")), "{f} does not pass its resume decision to its pane");
+        }
+    }
+
+    /// D758 (B's read): nothing runs between the funnel's flight and its PTY. A refusal there would withhold every seat,
+    /// the shape the flight's own row catches one block higher.
+    #[test]
+    fn the_spawn_funnel_opens_the_pty_straight_after_its_flight() {
+        let f = body(&src(), "fn spawn_claude_pane(");
+        let flight = f.find(concat!("sync_launch::enter", "_flight(")).expect("no flight in the funnel");
+        let close = "\n    };\n";
+        let end = flight + f[flight..].find(close).expect("no end of the flight's let-else") + close.len();
+        let pty = f.find(concat!("let pair = native_pty", "_system()")).expect("no pty in the funnel");
+        assert!(f[end..pty].trim().is_empty(), "something runs between the flight and the PTY: {:?}", &f[end..pty]);
     }
 
     /// L370 (chair 17:15Z; premisecall hand-back §4): a premise_disputed back-edge that falls in the chair's lap-close respawn gap is
