@@ -236,6 +236,9 @@ pub fn validate(v: &Value) -> Result<Graph, String> {
         }
         let packet = str_of(no, "packet", &what)?;
         let handback = str_of(no, "handback", &what)?;
+        if let Some(n) = nodes.iter().find(|n| crate::graph::same_path(&n.handback, &handback)) {
+            return Err(format!("{what} and node \"{}\" name one hand-back ({handback}): a hand_on is matched to its node by that path, so the second could never hand on", n.id));
+        }
         let allow = list_of(no, "allow", &what)?;
         let tests = list_of(no, "tests", &what)?;
         for (k, p) in [("packet", &packet), ("handback", &handback)].into_iter().chain(allow.iter().map(|a| ("allow", a))) {
@@ -362,14 +365,25 @@ pub fn register_at(
     let bytes = text.len() as u64;
     // EXACTLY the seam's shape (O, handback/p-l370-handon-O_2026-12-14.md:46): no other key.
     let row = serde_json::json!({ "lap": lap, "path": rel, "digest": blob, "at": now, "by": "chair" });
-    std::fs::create_dir_all(data).map_err(|e| format!("the data dir could not be made ({e})"))?;
-    use std::io::Write;
-    std::fs::OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(data.join(REGISTRY))
-        .and_then(|mut f| f.write_all(format!("{row}\n").as_bytes()))
-        .map_err(|e| format!("the registry row could not be written ({e})"))?;
+    let write = || {
+        std::fs::create_dir_all(data).map_err(|e| format!("the data dir could not be made ({e})"))?;
+        use std::io::Write;
+        std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(data.join(REGISTRY))
+            .and_then(|mut f| f.write_all(format!("{row}\n").as_bytes()))
+            .map_err(|e| format!("the registry row could not be written ({e})"))
+    };
+    // A changed file is a new graph, and a hand_on running under the old one would still deliver its next packet and write its green
+    // where the new graph never looks. The same file again changes nothing for it, and is how a root's packet is sent a second time.
+    let registered = crate::graph::registrations(&std::fs::read_to_string(data.join(REGISTRY)).unwrap_or_default());
+    if registered.iter().any(|r| r.lap == lap && r.digest.eq_ignore_ascii_case(&blob)) {
+        write()?;
+    } else {
+        crate::graph::while_none_hands_on(&lap, write)
+            .map_err(|n| format!("a hand_on of lap {lap} is running its gates now ({}): register once it has settled (the board says when)", n.join(", ")))??;
+    }
     Ok(format!(
         "register_graph: {lap} {rel} registered, git-blob {blob}, {bytes} bytes, {} node(s), {} edge(s); hand_on refuses it if the file changes",
         graph.nodes.len(),
@@ -758,6 +772,7 @@ mod graph_register_tests {
                 let mut n = n0.clone();
                 n["id"] = format!("n{i}").into();
                 n["pane"] = ((b'A' + i as u8 - 1) as char).to_string().into();
+                n["handback"] = format!("exo_memory/handback/p-n{i}_2026-12-14.md").into(); // each its own: one path for two nodes is refused
                 n
             })
             .collect();
@@ -1199,5 +1214,19 @@ mod graph_register_tests {
         let p = PACKET.replace("Read a.", "Write `exo_memory/pinned/B.md`.");
         assert_eq!(packet_write_problem(&g, Some(&["a".to_string()]), &mut |_| Some(p.clone())), None);
         assert!(packet_write_problem(&g, Some(&["b".to_string()]), &mut |_| Some(p.clone())).is_some());
+    }
+}
+
+#[cfg(test)]
+mod one_hand_back_each_tests {
+    /// A hand_on is matched to its node by the hand-back's path, so two nodes with one path leave the second unable to hand on.
+    #[test]
+    fn two_nodes_with_one_hand_back_are_refused() {
+        let graph = |second: &str| serde_json::json!({ "lap": "D901", "base": { "C:/r": "abcdef1" }, "edges": [], "nodes": [
+            { "id": "n1", "pane": "A", "packet": "exo_memory/loop/p.md", "handback": "exo_memory/handback/h.md", "allow": [], "tests": [] },
+            { "id": "n2", "pane": "B", "packet": "exo_memory/loop/p.md", "handback": second, "allow": [], "tests": [] }] });
+        assert!(super::validate(&graph("exo_memory/handback/h2.md")).is_ok(), "control");
+        let e = super::validate(&graph("exo_memory/handback/H.md")).unwrap_err();
+        assert!(e.contains("n1") && e.contains("n2"), "{e}");
     }
 }
