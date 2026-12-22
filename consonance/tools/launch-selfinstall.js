@@ -35,15 +35,18 @@ const key = (p) => path.win32.normalize(String(p)).toLowerCase();
 const has = (v, x) => [].concat(v == null ? [] : v).includes(x);
 const ledgerPath = (home) => path.join(home, 'AppData', 'Local', 'consonance', 'hook-installs.jsonl');
 
-function git(repo, args, { input, encoding = 'utf8' } = {}) {
-  const r = spawnSync('git', ['-C', repo, ...args], { encoding, input: input == null ? undefined : Buffer.from(input), windowsHide: true, maxBuffer: 1 << 28, timeout: CHILD_MS });
+/** What is left of the run for one child process: never past `until`, never more than CHILD_MS, and always enough to fail by itself. */
+const timeFor = (until) => Math.max(1000, Math.min(CHILD_MS, until - Date.now()));
+
+function git({ repo, until }, args, { input, encoding = 'utf8' } = {}) {
+  const r = spawnSync('git', ['-C', repo, ...args], { encoding, input: input == null ? undefined : Buffer.from(input), windowsHide: true, maxBuffer: 1 << 28, timeout: timeFor(until) });
   if (r.error || r.status !== 0) throw new Error(`git ${args[0]}: ${r.error ? r.error.code || r.error.message : String(r.stderr).trim().split('\n')[0] || 'exit ' + r.status}`);
   return r.stdout;
 }
 
 /** The committed bytes of each path at `sha`, from one git call: Map path -> Buffer, or null where the commit has no such file. */
-function committed(repo, sha, paths) {
-  const out = git(repo, ['cat-file', '--batch'], { input: paths.map((p) => `${sha}:${p}\n`).join(''), encoding: 'buffer' }), got = new Map();
+function committed(where, sha, paths) {
+  const out = git(where, ['cat-file', '--batch'], { input: paths.map((p) => `${sha}:${p}\n`).join(''), encoding: 'buffer' }), got = new Map();
   let at = 0;
   for (const p of paths) {
     const eol = out.indexOf(10, at), m = /^[0-9a-f]+ (\w+) (\d+)$/.exec(out.toString('latin1', at, eol));
@@ -56,10 +59,10 @@ function committed(repo, sha, paths) {
 }
 
 /** Every version each path has had in `sha`'s history, newest first: Map path -> [blob]. */
-function versions(repo, sha, paths) {
+function versions(at, sha, paths) {
   const got = new Map(paths.map((p) => [p, []]));
   if (!paths.length) return got;
-  for (const l of git(repo, ['log', '--topo-order', '--full-history', '-m', '--raw', '--no-abbrev', '--no-renames', '--format=', sha, '--', ...paths]).split('\n')) {
+  for (const l of git(at, ['log', '--topo-order', '--full-history', '-m', '--raw', '--no-abbrev', '--no-renames', '--format=', sha, '--', ...paths]).split('\n')) {
     const m = /^:\d+ \d+ [0-9a-f]+ ([0-9a-f]+) \w+\t(.+)$/.exec(l);
     if (m && got.has(m[2])) got.get(m[2]).push(m[1]);
   }
@@ -88,13 +91,14 @@ function lastInstalled(home) {
  * { file, from, dst, action: 'same' | 'install' | 'leave', why, wire, quiet }. `wire`: its registration is missing and goes in with it.
  * `quiet`: left by a ruling and run by nothing here, so nobody has to look at it.
  */
-function plan({ repo, home }) {
-  let branch; try { branch = git(repo, ['symbolic-ref', '--short', '-q', 'HEAD']).trim(); } catch (_) { branch = 'no branch'; }
+function plan({ repo, home, until = Date.now() + 2 * CHILD_MS }) {
+  const at = { repo, until };
+  let branch; try { branch = git(at, ['symbolic-ref', '--short', '-q', 'HEAD']).trim(); } catch (e) { if (!/exit 1$/.test(e.message)) throw e; branch = 'no branch'; }   // 1: a detached HEAD
   if (branch !== 'main') return { skipped: `the checkout is on ${branch}, not main` };
   const cmds = L.commands(home);
   if (cmds === null) return { skipped: 'settings.json is missing or not JSON' };
-  const head = git(repo, ['rev-parse', 'HEAD']).trim(), machine = L.machineTag();
-  const installer = committed(repo, head, [INSTALLER]).get(INSTALLER);
+  const head = git(at, ['rev-parse', 'HEAD']).trim(), machine = L.machineTag();
+  const installer = committed(at, head, [INSTALLER]).get(INSTALLER);
   const man = installer ? L.parseManifest(installer.toString('utf8')) : { error: `${INSTALLER} is not in HEAD` };
   if (man.error) return { skipped: man.error };
 
@@ -103,7 +107,7 @@ function plan({ repo, home }) {
     ...man.files.map((f) => ({ file: f.To, from: slash(f.From), dst: path.join(shell, f.To), row: f })),
     ...man.agents.map((a) => ({ file: 'agents\\' + a.Name, from: slash(a.Src), dst: path.join(home, '.claude', 'agents', a.Name), row: {} })),
   ];
-  const tree = committed(repo, head, [...new Set(entries.map((e) => e.from))]);
+  const tree = committed(at, head, [...new Set(entries.map((e) => e.from))]);
   tree.set(INSTALLER, installer);
 
   const registered = new Set(cmds.map((c) => key(c.path))), rows = (leaf) => man.register.filter((r) => leafOf(r.Rel) === leaf);
@@ -118,8 +122,8 @@ function plan({ repo, home }) {
   }
   if (!entries.some((e) => e.runs && e.live)) return { skipped: 'no hook of this repository runs here yet; a first install is run by hand (dev\\shell\\install.ps1)' };
 
-  const differs = entries.filter((e) => e.live && e.now && e.was !== e.now), hist = versions(repo, head, [...new Set(differs.map((e) => e.from))]);
-  const known = new Set(differs.length ? git(repo, ['cat-file', '--batch-check'], { input: differs.map((e) => e.was + '\n').join('') }).split('\n').filter((l) => / blob \d+$/.test(l)).map((l) => l.split(' ')[0]) : []);
+  const differs = entries.filter((e) => e.live && e.now && e.was !== e.now), hist = versions(at, head, [...new Set(differs.map((e) => e.from))]);
+  const known = new Set(differs.length ? git(at, ['cat-file', '--batch-check'], { input: differs.map((e) => e.was + '\n').join('') }).split('\n').filter((l) => / blob \d+$/.test(l)).map((l) => l.split(' ')[0]) : []);
   const mine = lastInstalled(home);
   const leave = (e, why, more = {}) => Object.assign(e, { action: 'leave', why }, more);
   for (const e of entries) {
@@ -172,7 +176,7 @@ function install(p, { home, until }) {
   for (const [items, flags] of [[todo.filter((e) => !e.wire), ['-NoRegister']], [todo.filter((e) => e.wire), []]]) {
     if (!items.length) continue;
     const r = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(dir, INSTALLER), ...flags, '-Only', items.map((e) => leafOf(e.file)).join(',')],
-      { cwd: dir, encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 24, timeout: Math.max(1000, Math.min(CHILD_MS, until - Date.now())), env: { ...process.env, USERPROFILE: home, HOME: home, CONSONANCE_MACHINE: p.machine } });
+      { cwd: dir, encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 24, timeout: timeFor(until), env: { ...process.env, USERPROFILE: home, HOME: home, CONSONANCE_MACHINE: p.machine } });
     const last = `${r.stdout || ''}\n${r.stderr || ''}`.split(/\r?\n/).filter((l) => l.trim()).pop() || '';
     for (const e of items) said.set(e, r.error ? `the installer: ${r.error.code || r.error.message}` : r.status !== 0 ? `the installer exited ${r.status}: ${last.trim().slice(0, 160)}` : 'the installer finished and the file is not the committed one');
   }

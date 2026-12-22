@@ -93,7 +93,7 @@ function main(argv) {
   let plan = {}, did = {};
   try {
     const S = require('./launch-selfinstall.js');
-    plan = S.plan({ repo, home });
+    plan = S.plan({ repo, home, until });
     if (!plan.skipped) did = S.install(plan, { home, until });
   } catch (e) { errors.push(`the self-install: ${String(e && e.message || e).slice(0, 200)}`); }
   for (const f of did.failed || []) errors.push(`installing ${f.file}: ${f.why}`);
