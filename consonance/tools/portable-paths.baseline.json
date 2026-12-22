@@ -2385,20 +2385,6 @@
       "file": "consonance/src-tauri/src/main.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(read_head(std::path::Path::new(\"C:\\\\definitely\\\\not\\\\here.jsonl\")), 0);",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(read_head(std::path::Path::new(\"C:\\\\definitely\\\\not\\\\here.jsonl\")), 0);\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(read_last_record(std::path::Path::new(\"Z:\\\\does\\\\not\\\\exist.txt\")), None);",
-      "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(read_last_record(std::path::Path::new(\"Z:\\\\does\\\\not\\\\exist.txt\")), None);\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/main.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "assert_eq!(reopen_seat(None, \"committee\", &rec, \"c88002b1-74d8\"), (pane_exit::Seat::Committee, Some(\"C:/Consonance/instances/sibling-a\".to_string())));",
       "key": "consonance/src-tauri/src/main.rs\u0000assert_eq!(reopen_seat(None, \"committee\", &rec, \"c88002b1-74d8\"), (pane_exit::Seat::Committee, Some(\"C:/Consonance/instances/sibling-a\".to_string())));\u0000#1"
     },
@@ -2737,6 +2723,20 @@
       "verdict": "BENIGN-TEST",
       "text": "let t = \"see exo_memory/handback/p-l370-premise-C_2026-12-14.md, and (C:/lh/exo_memory/handback/p-b_2026.md). once: handback/p-b_2026.md\";",
       "key": "consonance/src-tauri/src/premise.rs\u0000let t = \"see exo_memory/handback/p-l370-premise-C_2026-12-14.md, and (C:/lh/exo_memory/handback/p-b_2026.md). once: handback/p-b_2026.md\";\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/record.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(read_head(std::path::Path::new(\"C:\\\\definitely\\\\not\\\\here.jsonl\")), 0);",
+      "key": "consonance/src-tauri/src/record.rs\u0000assert_eq!(read_head(std::path::Path::new(\"C:\\\\definitely\\\\not\\\\here.jsonl\")), 0);\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/record.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert_eq!(read_last_record(std::path::Path::new(\"Z:\\\\does\\\\not\\\\exist.txt\")), None);",
+      "key": "consonance/src-tauri/src/record.rs\u0000assert_eq!(read_last_record(std::path::Path::new(\"Z:\\\\does\\\\not\\\\exist.txt\")), None);\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/retire.rs",
