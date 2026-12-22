@@ -52,6 +52,12 @@ function stamp(ready, meta) {
     if (!dir || !pane) return;
     // The pane id keys a filename; anything that is not a plain id is not one of ours.
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(pane)) return;
+    // NOR A `claude -p` THE PANE RAN IN ITS OWN SHELL: it inherits both variables too, and carries no overseer mark. Two signs are
+    // needed, because silencing the real pane would be worse than this fault. The session is not the pane's own (the app starts a
+    // pane with its pane id as the session id) - not enough alone, since /clear gives the live pane a new id. And Claude Code calls
+    // itself 'sdk-cli', which it sets for a -p run even over an inherited 'cli'; a pane is 'cli'. CLAUDE_CODE_CHILD_SESSION is no
+    // use here: it is set for every session's hooks, the pane's own included.
+    if (process.env.CLAUDE_CODE_ENTRYPOINT === 'sdk-cli' && (meta && meta.session_id) !== pane) return;
 
     fs.mkdirSync(dir, { recursive: true });
     const body = JSON.stringify({

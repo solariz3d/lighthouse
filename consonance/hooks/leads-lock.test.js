@@ -292,6 +292,28 @@ test('the same in PowerShell', () => withWorld((w) => {
   ]) assert.ok(!ps(c), c);
 }));
 
+// ---- the file's name held in a variable ----
+
+test('a command that lists or tests the file through its own variable is not an opening', () => withWorld((w) => {
+  const f = `exo_memory/loop/${LEADS}`;
+  for (const c of [`F=${f}; ls -la "$F"`, `F="${f}" && test -s "$F" && echo yes`, `f='${f}'\nstat \${f}; [ -f $f ]`]) assert.ok(!denies(w, A, bash(w, c)), c);
+  for (const c of [`$f = '${f}'; Test-Path $f`, `$F = "${f.replace(/\//g, '\\')}"\nGet-Item $f`, `(Get-Item ${f}).Length`, `(gi '${f}').LastWriteTime`, `$f = '${f}'; (Get-Item $f).Length`]) assert.ok(!denies(w, A, call(w, 'PowerShell', { command: c })), c);
+}));
+
+test('a variable that is read, set again, handed on or mixed with another is still an opening', () => withWorld((w) => {
+  const f = `exo_memory/loop/${LEADS}`;
+  for (const c of [
+    `F=${f}; ls "$F"; cat "$F"`, `F=${f}; ls $F | xargs cat`, `F=${f}; ls $F; cat $_`, `F=notes.md; F=${f}; cat $F`, `F=${f}; F=$F; cat $F`, `F=${f}; G=$F; ls $F; cat $G`,
+    `F=${f}; ls -la $F; head -5 \${F}`, `F=${f}; echo "$(cat $F)"`, `F=${f}; echo \`cat $F\``, `F=${f}; find . -path "$F" -exec cat {} +`, `F=${f}; ls $F; node show.js`, `export F=${f}; ls $F; node show.js`,
+    `F=${f}; ls $F; eval 'cat $F'`, `F=${f}; file -f $F`, `F=${f}; ls $F; . $F`, `F=${f}; cd x; ls $F; cat *`, `F=${f}; ls \${F}; cat \${F%x}`, `F=${f}; test -f $F && cat < $F`, `F=${f}; ls $F; cat ${f}`, `F=${f}; echo ok < <(cat $F)`,
+  ]) assert.ok(denies(w, A, bash(w, c)), c);
+  for (const c of [
+    `$f = '${f}'; Test-Path $f; gc $f`, `$f = '${f}'; Get-Item $f | Get-Content`, `$f = '${f}'; $f | gc`, `$f = '${f}'; $g = $F; Test-Path $f; gc $g`, `$f = '${f}'; echo (gc $f)`,
+    `$f = '${f}'; Test-Path $f; [IO.File]::ReadAllText($f)`, `$f = '${f}'; Test-Path $f; gc (gv f -ValueOnly)`,
+    `(Get-Content ${f}).Length`, `(gc ${f})[0]`, `(Get-Item ${f}).OpenText().ReadToEnd()`, `gc (Get-Item ${f}).FullName`, `(Get-Item ${f} | select @{n='Length';e={gc ${f}}}).Length`, `(Get-Item ${f} | select @{n='Length';e={gc $_}}).Length`,
+  ]) assert.ok(denies(w, A, call(w, 'PowerShell', { command: c })), c);
+}));
+
 // ---- a search that would print its lines ----
 
 test('a search that would print the leads file\'s lines is refused with the flag that leaves it out, and that flag passes', () => withWorld((w) => {

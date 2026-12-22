@@ -80,7 +80,7 @@ test('W3 (RED FIRST) the recorded 14:42:47Z wake: model, effort and context from
   assert.strictEqual(o.hookSpecificOutput.hookEventName, 'SessionStart');
   const line = lineOf(w.out);
   for (const must of ['[body] machine D', 'model claude-opus-5-5 (last reply)', 'effort high (last reply)', 'context 277k at last reply',
-    `HEAD ${w.repo.base.slice(0, 8)}`, 'origin/main last synced 33.2 h ago, 0 behind by that copy', `shelf built at ${w.repo.base.slice(0, 8)}`, 'source resume'])
+    `HEAD ${w.repo.base.slice(0, 8)}`, 'origin/main last moved 33.2 h ago, 0 behind by that copy', `shelf built at ${w.repo.base.slice(0, 8)}`, 'source resume'])
     assert.ok(line.includes(must), `the line has "${must}": ${line}`);
   assert.ok(Buffer.byteLength(line) <= 300, `at most 300 bytes (${Buffer.byteLength(line)})`);
   assert.doesNotMatch(line, /\$|usd/i, 'never dollars');
@@ -98,7 +98,17 @@ test('W3 a copy of origin 3 commits ahead of HEAD says "3 behind by that copy"',
   for (let i = 0; i < 3; i++) tip = git(repo.dir, ['commit-tree', `${repo.base}^{tree}`, '-p', tip, '-m', `ahead ${i}`], who);
   git(repo.dir, ['update-ref', '-m', 'fetch', 'refs/remotes/origin/main', tip], { ...who, GIT_COMMITTER_DATE: '2026-11-13T08:43:39-06:00' });
   const line = lineOf(wake({ repo }).out);
-  assert.ok(line.includes('origin/main last synced 0 min ago, 3 behind by that copy'), line);
+  assert.ok(line.includes('origin/main last moved 0 min ago, 3 behind by that copy'), line);
+});
+
+test('a fetch that finds nothing new is not dated by the old entry as a sync: the line says when the copy last MOVED', () => {
+  const repo = repoAt({ commitAt: '2026-11-11T18:00:00-06:00', syncedAt: '2026-11-11T23:32:51-06:00' });
+  git(repo.dir, ['remote', 'add', 'origin', repo.dir]);
+  git(repo.dir, ['fetch', '-q', 'origin', 'main:refs/remotes/origin/main']);
+  assert.ok(fs.existsSync(path.join(repo.dir, '.git', 'FETCH_HEAD')), 'control: the fetch ran, just now');
+  const line = lineOf(wake({ repo }).out);
+  assert.doesNotMatch(line, /synced/, `a copy checked a moment ago is called synced 33.2 h ago: ${line}`);
+  assert.ok(line.includes('origin/main last moved 33.2 h ago, 0 behind by that copy'), line);
 });
 
 test('W3 the payload\'s model wins over the transcript, and is not marked "(last reply)"', () => {
@@ -222,16 +232,6 @@ test('L305 a build seat\'s wake does not run the handoff check', () => {
   const repo = withCheck(repoAt({ commitAt: '2026-11-11T18:00:00-06:00', syncedAt: '2026-11-11T23:32:51-06:00' }), '[handoff-check] a stand-in line');
   const out = JSON.parse(wake({ repo }).out).hookSpecificOutput.additionalContext;
   assert.ok(!out.includes('[handoff-check]'), out);
-});
-
-test('W3 pinned copies: machineTag is state-sync.js\'s, and the D273 dirs block is sessionstart-state.js\'s, text for text', () => {
-  const text = (f) => fs.readFileSync(path.join(REPO, f), 'utf8').replace(/\r\n/g, '\n');
-  const fn = (t) => { const a = t.indexOf('function machineTag() {'); return a < 0 ? null : t.slice(a, t.indexOf('\n}\n', a) + 2); };
-  const block = (t) => { const a = t.indexOf('// D273 dirs: begin'), b = t.indexOf('// D273 dirs: end'); return a < 0 || b < 0 ? null : t.slice(a, b); };
-  const mine = text('consonance/hooks/sessionstart-body.js');
-  assert.ok(fn(mine), 'the hook carries machineTag');
-  assert.strictEqual(fn(mine), fn(text('consonance/tools/state-sync.js')));
-  assert.strictEqual(block(mine), block(text('consonance/hooks/sessionstart-state.js')));
 });
 
 // ── The wake gate's ruled bar (plan_room_stretch_2026-11-13.md:215; registered in handback/p-wakegate-S-register-P_2026-11-13.md; pane P) ──

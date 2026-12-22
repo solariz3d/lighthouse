@@ -32,7 +32,6 @@
 'use strict';
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 // The blind window — a global, fail-closed file marker. See blind.js for why it is a file and
 // not an env var, and why an unreadable marker mutes rather than passes.
@@ -267,8 +266,6 @@ function main(input) {
   const sessionId = String(input.session_id || '');
   const cwd = String(input.cwd || process.cwd());
 
-  const home = process.env.USERPROFILE || os.homedir();
-  const cfg = readJson(path.join(home, '.consonance.json'), {});
   // Test seams, same convention as dream-watch.js:249 and tools/tell-index.js. Added 2026-07-27
   // for a specific reason, not for symmetry: without them this hook cannot be run end to end
   // against a fixture, so the dream-gate suite could only check that its gate EXISTS in the
@@ -278,8 +275,8 @@ function main(input) {
   // the live committee board onto a prompt. A hook that cannot be exercised cannot be trusted
   // to be gated.
   const envOverride = (n) => (process.env[n] && String(process.env[n]).trim() ? String(process.env[n]).trim() : null);
-  const dataDir = envOverride('CONSONANCE_DATA') || cfg.data_dir || path.join(home, '.consonance');
-  const instancesDir = envOverride('CONSONANCE_INSTANCES') || cfg.instances_dir || path.join(home, 'claude-instances');
+  const here = require('./here.js'), home = here.home(), dataDir = here.dataDir();
+  const instancesDir = envOverride('CONSONANCE_INSTANCES') || here.instancesDir();
 
   // Safe to install globally: outside a Consonance instance there is no board to
   // report and the hook says nothing at all.
@@ -357,6 +354,7 @@ function main(input) {
   // timestamp into BoardEntry. See AUTONOMY.md.)
   const parsed = [];
   const perSecond = new Map();
+  const older = [];   // rows from before local midnight: never counted, only read for when a silent pane last spoke
   let earliest = Infinity;
   const windowRows = [], windowPerSecond = new Map();   // the API-error line's rolling day (above), under the same filters as below
 
@@ -375,12 +373,12 @@ function main(input) {
         if (e.role === 'assistant') windowRows.push({ pane: wp, ts, key: wk, text: String(e.text || '').replace(/\s+/g, ' ').trim() });
       }
     }
-    if (ts < dayStart) continue;
     const pane = String(e.pane || '');
     if (!UUID_RE.test(pane)) continue;   // gate/dyad/main are events, not instances
     if (pane === sessionId) continue;    // never report the reader to itself
     const key = `${pane}@${Math.floor(ts / 1000)}`;
     perSecond.set(key, (perSecond.get(key) || 0) + 1);
+    if (ts < dayStart) { older.push({ pane, ts, key }); continue; }
     parsed.push({ pane, ts, key, role: e.role, text: String(e.text || '') });
   }
   // Each pane's newest line in the rolling day (replayed history skipped, as below); a pane is down when that line is an API error.
@@ -520,8 +518,29 @@ function main(input) {
     return lines.join(indent);
   });
   // Silent seats last, one line each: nothing was asked of them today and they have said nothing,
-  // so there is no asked, said or hands line to show — only that the seat exists.
-  for (const pane of silent) body.push(`${(names[pane] || '?').padEnd(width)}  0 exch · idle since launch`);
+  // so there is no asked, said or hands line to show — only that the seat exists, and whether it is at work.
+  // "Today" began at local midnight, so just after it a pane inside a long turn is on this list too. It is
+  // described as the rows above are, from its newest row before midnight and its ready stamp. A stamp older
+  // than the app's launch belongs to a process that is gone, so it never says "working".
+  const lastBefore = new Map();
+  for (const o of older) {
+    if (perSecond.get(o.key) > BURST_THRESHOLD) continue; // replayed history
+    if (o.ts > (lastBefore.get(o.pane) || 0)) lastBefore.set(o.pane, o.ts);
+  }
+  const atOf = (o) => (o && typeof o === 'object' && Date.parse(o.at)) || 0;
+  const launched = atOf(readJson(path.join(dataDir, 'app-started.json'), null));
+  const silentAge = (pane) => {
+    const last = lastBefore.get(pane) || 0;
+    const stamp = readJson(path.join(dataDir, 'ready', `${pane}.json`), null);
+    const stampAt = atOf(stamp);
+    const live = !!stamp && typeof stamp === 'object' && !(stampAt && stampAt < launched);
+    if (last && now - last <= 5 * 60 * 1000) return `0 exch today · last ${span(now - last)}`;
+    if (live && stamp.ready === false) return `0 exch today · working${last ? `, no text ${span(now - last)}` : stampAt ? ` ${span(now - stampAt)}` : ''}`;
+    const spoke = last || (live && stamp.ready === true ? stampAt : 0);
+    if (!spoke) return '0 exch · idle since launch';
+    return spoke < launched ? `0 exch · idle since launch, last spoke ${span(now - spoke)} ago` : `0 exch today · idle ${span(now - spoke)}`;
+  };
+  for (const pane of silent) body.push(`${(names[pane] || '?').padEnd(width)}  ${silentAge(pane)}`);
 
   // A run with no session_id (a hand-test, a harness) still reports, but must
   // not persist a watermark under "" — that key belongs to no reader and would

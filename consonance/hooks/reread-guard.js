@@ -10,7 +10,8 @@
 //     and it is none of the four fixed seats), and the call is not inside a subagent (`agent_id` in the input: a subagent's context is its own);
 //   - the read is whole: no offset, no limit, no pages;
 //   - this hook passed a whole read of the same file earlier this session and recorded its size and mtime then, and both are the same now;
-//   - the session's transcript shows that whole read returned without error, no earlier than the record, and no compaction after it.
+//   - the last TAIL_BYTES of the session's transcript show that whole read returned without error and reached the end of the file (a long file comes
+//     back as its first page only), no earlier than the record, and no compaction after it.
 // The size and mtime come from this hook's own record (<data>/reread-guard/<session>.json), taken when it passed the first read: the
 // transcript keeps the text a read returned, not the file's stat.
 // FAILS OPEN: a transcript it cannot read, a record it cannot parse, or any error lets the read through, with a row in <data>/reread-guard.jsonl
@@ -32,13 +33,9 @@ const FIXED_SEATS = new Set([
 const LETTER = /^[A-Z]\d{0,2}$/;
 const STATE_DIR = 'reread-guard';
 const LEDGER = 'reread-guard.jsonl';
+const TAIL_BYTES = 8 * 1024 * 1024;   // how much of the transcript's end is read: a long session's runs to hundreds of MB, and a read further back lets the next one through
 
-function dataDir() {
-  const env = (process.env.CONSONANCE_DATA || '').trim();
-  if (env) return env;
-  try { const d = String((JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^\uFEFF/, '')) || {}).data_dir || '').trim(); if (d) return d; } catch (_) { /* no config */ }
-  return path.join(os.homedir(), '.consonance');
-}
+const dataDir = () => require('./here.js').dataDir();
 
 /** The pane's letter, or null for any seat that is not a lettered committee pane. */
 function paneLetter(seat, dir) {
@@ -68,11 +65,18 @@ function record(dir, row) {
 }
 
 /**
- * The last whole read of `key` that returned without error and has no compaction after it: { at: Date, lines } or null.
- * Throws when the transcript cannot be read.
+ * The last whole read of `key` that returned the file to its end without error and has no compaction after it: { at: Date, lines } or null.
+ * Only the transcript's last `bound` bytes are looked at. Throws when the transcript cannot be read.
  */
-function lastWholeRead(transcript, key) {
-  const text = fs.readFileSync(transcript, 'utf8');
+function lastWholeRead(transcript, key, bound = TAIL_BYTES) {
+  const fd = fs.openSync(transcript, 'r');
+  let text;
+  try {
+    const size = fs.fstatSync(fd).size, start = Math.max(0, size - bound), buf = Buffer.alloc(size - start);
+    if (fs.readSync(fd, buf, 0, buf.length, start) !== buf.length) throw new Error('short read');   // the missing end could hold a compaction
+    text = buf.toString('utf8');
+    if (start > 0) text = text.slice(text.indexOf('\n') + 1);   // the first line may be cut
+  } finally { fs.closeSync(fd); }
   const asked = new Set();   // tool_use ids of whole reads of this file
   let last = null;
   for (const line of text.split('\n')) {
@@ -88,7 +92,9 @@ function lastWholeRead(transcript, key) {
       else if (b && b.type === 'tool_result' && asked.has(b.tool_use_id) && !b.is_error) {
         const at = new Date(e.timestamp);
         const file = e.toolUseResult && e.toolUseResult.file;
-        if (!Number.isNaN(at.getTime())) last = { at, lines: file && Number.isFinite(file.totalLines) ? file.totalLines : null };
+        // the record says which lines came back; one that stops short of the end, or does not say, is no whole read
+        const toEnd = file && Number.isFinite(file.numLines) && Number.isFinite(file.totalLines) && (file.startLine || 1) + file.numLines - 1 >= file.totalLines;
+        if (toEnd && !Number.isNaN(at.getTime())) last = { at, lines: file.totalLines };
       }
     }
   }

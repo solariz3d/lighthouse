@@ -85,18 +85,9 @@ const { spawnSync } = require('child_process');
 // gets no instrumentation.
 if (process.env.CONSONANCE_DREAM) process.exit(0);
 
-// D273 dirs: begin. The Consonance data and instances folders by THE APP'S OWN RULE (consonance/src-tauri/src/main.rs set_dirs and default_data /
-// default_instances): ~/.consonance.json's data_dir / instances_dir when set, else %USERPROFILE%\.consonance and %USERPROFILE%\claude-instances.
-// Never a hard-coded C:\Consonance: on a stranger's machine that wrote where the app never reads. One text in the five hooks that need it
-// (session-start, sessionstart-state, findings-return, sourced-stop, precompact-preserve); consonance/hooks/dirs.test.js holds them to it.
-function consonanceDir(key, under) {
-  const home = process.env.USERPROFILE || '.';
-  try { const v = JSON.parse(fs.readFileSync(path.join(home, '.consonance.json'), 'utf8').replace(/^\uFEFF/, ''))[key]; if (typeof v === 'string' && v.trim()) return v.trim(); } catch (e) { /* no config, or not JSON: the default, as the app */ }
-  return `${home}\\${under}`;
-}
-// D273 dirs: end
-const LEDGER = process.env.SOURCED_LEDGER || path.join(consonanceDir('data_dir', '.consonance'), 'sourced_ledger.jsonl');
-const TAIL_BYTES = 768 * 1024;
+const LEDGER = process.env.SOURCED_LEDGER || path.join(require('./here.js').appDataDir(), 'sourced_ledger.jsonl');
+const TAIL_BYTES = 768 * 1024;            // the first read; it doubles until the turn's prompt is in it
+const TAIL_MAX = 64 * 1024 * 1024;
 const SENTENCE_CAP = 240;
 const CLAIMS_CAP = 8;
 const PATHS_CAP = 16;
@@ -125,29 +116,33 @@ function readStdin() {
 
 // Tail-read the transcript and return the last completed assistant turn: every assistant record
 // after the last non-tool-result user record. A tool_result arrives as a user-type record inside
-// a continuing turn; a real user record ends one (board-digest's counting lesson).
+// a continuing turn; so does a row the harness adds (isMeta); a real user record ends one (board-digest's counting lesson).
 function lastTurn(transcriptPath) {
   const fd = fs.openSync(transcriptPath, 'r');
-  let text;
   try {
     const size = fs.fstatSync(fd).size;
-    const start = Math.max(0, size - TAIL_BYTES);
-    const buf = Buffer.alloc(size - start);
-    fs.readSync(fd, buf, 0, buf.length, start);
-    text = buf.toString('utf8');
+    for (let want = TAIL_BYTES; ; want *= 2) {
+      const start = Math.max(0, size - want);
+      const buf = Buffer.alloc(size - start);
+      fs.readSync(fd, buf, 0, buf.length, start);
+      const lines = buf.toString('utf8').split(/\r?\n/);
+      if (start > 0) lines.shift();                               // first line may be a partial record
+      const turn = turnOf(lines);
+      if (turn.prompted || start === 0 || want >= TAIL_MAX) return turn;
+    }
   } finally { fs.closeSync(fd); }
+}
 
-  const lines = text.split(/\r?\n/);
-  if (lines.length && text.length >= TAIL_BYTES) lines.shift();   // first line may be a partial record
-  const fresh = () => ({ text: '', tools: [], paths: [], writes: [], ts: null });
-  let turn = fresh();
+function turnOf(lines) {
+  const fresh = (prompted) => ({ text: '', tools: [], paths: [], writes: [], ts: null, prompted });
+  let turn = fresh(false);
   for (const line of lines) {
     if (!line.trim()) continue;
     let r; try { r = JSON.parse(line); } catch { continue; }
     const c = (r.message || {}).content;
     if (r.type === 'user') {
       const isToolResult = Array.isArray(c) && c.some(b => b.type === 'tool_result');
-      if (!isToolResult) turn = fresh();                          // a real user turn resets
+      if (!isToolResult && !r.isMeta) turn = fresh(true);         // a real user turn resets
       continue;
     }
     if (r.type !== 'assistant' || !Array.isArray(c)) continue;

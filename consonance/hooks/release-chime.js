@@ -43,15 +43,10 @@ function defaultRepos(cfg) {
 const DEFAULT_SOUNDS = ['chimes.wav', 'Windows Notify System Generic.wav', 'notify.wav', 'ding.wav'];   // in %SystemRoot%\Media
 
 const homeDir = () => process.env.USERPROFILE || os.homedir();
-function config() { try { return JSON.parse(fs.readFileSync(path.join(homeDir(), '.consonance.json'), 'utf8').replace(/^\uFEFF/, '')) || {}; } catch (_) { return {}; } }
+const config = () => require('./here.js').settings();
 /** `"chime": false` (also 0, "false", "off", "no") is off; absent, true or anything else is on. */
 const isOff = (v) => v === false || v === 0 || (typeof v === 'string' && ['false', 'off', '0', 'no'].includes(v.trim().toLowerCase()));
-/** The data dir by the app's rule: CONSONANCE_DATA, else ~/.consonance.json's data_dir, else %USERPROFILE%\.consonance. */
-function dataDir(cfg) {
-  const env = (process.env.CONSONANCE_DATA || '').trim(); if (env) return env;
-  const d = typeof cfg.data_dir === 'string' ? cfg.data_dir.trim() : ''; if (d) return d;
-  return path.join(homeDir(), '.consonance');
-}
+const dataDir = () => require('./here.js').dataDir();
 function record(dir, row) {
   try { fs.mkdirSync(dir, { recursive: true }); fs.appendFileSync(path.join(dir, LEDGER), JSON.stringify({ t: new Date().toISOString(), ...row }) + '\n'); return true; } catch (_) { return false; }
 }
@@ -70,7 +65,7 @@ function stripHeredocs(command) {
   }
   return out.join('\n');
 }
-/** Split on `&&`, `||`, `;`, `|` and newlines that are NOT inside single or double quotes (a backslash or a backtick escapes the next character inside double quotes). */
+/** Split on `&&`, `||`, `;`, `|` and newlines that are NOT inside single or double quotes, leaving out a comment (a # that starts a word, to its line's end) (a backslash or a backtick escapes the next character inside double quotes). */
 function splitSegments(command) {
   const segs = []; let cur = '', q = null;
   const s = String(command || '');
@@ -78,6 +73,7 @@ function splitSegments(command) {
     const c = s[i];
     if (q) { cur += c; if (q === '"' && (c === '\\' || c === '`') && i + 1 < s.length) { cur += s[++i]; continue; } if (c === q) q = null; continue; }
     if (c === '"' || c === "'") { q = c; cur += c; continue; }
+    if (c === '#' && /(^|\s)$/.test(cur)) { while (i + 1 < s.length && s[i + 1] !== '\n') i++; continue; }
     if (c === ';' || c === '\n' || c === '|' || (c === '&' && s[i + 1] === '&')) { if (c === '|' && s[i + 1] === '|') i++; else if (c === '&') i++; segs.push(cur); cur = ''; continue; }
     cur += c;
   }
@@ -136,12 +132,13 @@ const exitZero = (resp) => !!resp && typeof resp === 'object' && ['exit_code', '
  * The ref updates git reports for a push, each with the remote it went to: [{ url, dst, ok }]. git prints "To <url>" and then one line per ref:
  *     abc1234..def5678  main -> main        fast-forward         + abc...def main -> main (forced update)     * [new branch]  main -> main
  *   ! [rejected]  main -> main (fetch first)     - [deleted]  main     = [up to date]  main -> main
+ * PowerShell 5.1 prints the first line of a merged stderr as an error record, so there "To <url>" comes after "git : ".
  * `ok` is a ref that really moved (a range, or a new branch/reference); a tag, a deletion, a rejection, "up to date" and "Everything up-to-date" are not.
  */
 function refUpdates(output) {
   const out = []; let url = null;
   for (const raw of String(output || '').split(/\r?\n/)) {
-    const to = /^To\s+(\S+)/.exec(raw); if (to) { url = to[1]; continue; }
+    const to = /^(?:git(?:\.exe)? : )?To\s+(\S+)/i.exec(raw); if (to) { url = to[1]; continue; }
     const m = /^\s*([ +*!=-])?\s*(?:([0-9a-f]{7,40})(\.\.\.?)([0-9a-f]{7,40})|\[(new branch|new reference|new tag|forced update|up to date|rejected|remote rejected|deleted)\])\s+(\S+)\s+->\s+(\S+)(?:\s+\((.*)\))?\s*$/.exec(raw);
     if (!m) continue;
     const flag = m[1] || ' ', range = !!m[2], kind = m[5] || '', paren = (m[8] || '').toLowerCase();
@@ -207,7 +204,7 @@ function main() {
   const command = payload.tool_input && payload.tool_input.command;
   if (typeof command !== 'string' || !/\brelease\b|\bpush\b/.test(command)) return process.exit(0);
   const cfg = config(); const ship = shipOf(command, payload.tool_response, cfg); if (!ship) return process.exit(0);
-  const dir = dataDir(cfg), now = Date.now(), seat = (process.env.CONSONANCE_PANE || '').trim() || null, base = { seat, kind: ship.kind, repo: ship.repo };
+  const dir = dataDir(), now = Date.now(), seat = (process.env.CONSONANCE_PANE || '').trim() || null, base = { seat, kind: ship.kind, repo: ship.repo };
   if (isOff(cfg.chime)) { record(dir, { ...base, decision: 'silenced', why: 'chime is off' }); return process.exit(0); }
   const last = lastChime(dir);
   if (now - last < DEBOUNCE_MS) { record(dir, { ...base, decision: 'debounced', sinceLastMs: now - last }); return process.exit(0); }
@@ -221,4 +218,4 @@ function main() {
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }   // fail silent, without exception
 
-module.exports = { DEBOUNCE_MS, defaultRepos, DEFAULT_SOUNDS, words, stripHeredocs, splitSegments, commandsOf, outputOf, failureOf, refUpdates, shipOf, soundCandidates, playerArgs, powershell, isOff, dataDir };
+module.exports = { DEBOUNCE_MS, defaultRepos, DEFAULT_SOUNDS, words, stripHeredocs, splitSegments, commandsOf, outputOf, failureOf, refUpdates, shipOf, soundCandidates, playerArgs, powershell, isOff };

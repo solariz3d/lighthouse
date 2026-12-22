@@ -101,6 +101,29 @@ test('a failed generator is recorded as failed in the ledger, not as a clean emi
   assert.strictEqual(rows[0].failed, true, 'the ledger must distinguish a failed block from a good one');
 });
 
+test('a generator that HANGS is stopped, and the FAILED line still prints', () => {
+  // The host kills this hook at 10 s, and a killed hook prints nothing. The generator here answers after 4 s, so without a limit the
+  // hook waits and emits its text; it ends by itself, so a red run leaves nothing behind.
+  const dir = tmp('sss-hang-'), data = tmp('sss-hang-data-');
+  try {
+    const slow = path.join(dir, 'slow.js');
+    fs.writeFileSync(slow, "setTimeout(() => console.log('late block'), 4000);\n");
+    const o = JSON.parse(run({ source: 'compact' }, { CONSONANCE_DATA: data, CONSONANCE_STATE_BLOCK: slow, CONSONANCE_STATE_TIMEOUT_MS: '300' }));
+    assert.match(o.hookSpecificOutput.additionalContext, /state-block FAILED: generator did not run \(ETIMEDOUT\)/);
+    const rows = fs.readFileSync(path.join(data, 'sessionstart-state.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
+    assert.strictEqual(rows[0].failed, true);
+  } finally { for (const d of [dir, data]) fs.rmSync(d, { recursive: true, force: true }); }
+});
+
+test('the generator limit nobody set, or set to nonsense, leaves the hook time to print before the host\'s 10 s', () => {
+  for (const v of [undefined, '', 'soon', '0', '-5']) {
+    const env = { ...process.env, CONSONANCE_STATE_TIMEOUT_MS: v };
+    if (v === undefined) delete env.CONSONANCE_STATE_TIMEOUT_MS;
+    const ms = Number(execFileSync(process.execPath, ['-e', 'process.stdout.write(String(require(process.argv[1]).GENERATOR_MS))', HOOK], { encoding: 'utf8', env }));
+    assert.ok(ms > 0 && ms <= 8000, `${v}: ${ms}`);
+  }
+});
+
 test('a malformed payload does not break a session start', () => {
   const out = execFileSync(process.execPath, [HOOK], {
     input: 'not json', env: { ...process.env, CONSONANCE_DATA: tmp('sss-bad-') }, encoding: 'utf8',
@@ -138,7 +161,7 @@ test('the emitted block is ledgered with its size and whether it failed', { skip
  * tests above stay green. */
 test('resolves the generator when installed FLAT, which is how it actually runs', () => {
   const shell = tmp('sss-flat-');
-  fs.copyFileSync(HOOK, path.join(shell, 'sessionstart-state.js'));
+  fs.copyFileSync(HOOK, path.join(shell, 'sessionstart-state.js')); fs.copyFileSync(path.join(__dirname, '..', '..', 'dev', 'shell', 'lib', 'here.js'), path.join(shell, 'here.js'));
 
   const home = tmp('sss-home-');
   const roomPath = path.join(__dirname, '..', '..', 'exo_memory', 'BOOT.md');
@@ -156,7 +179,7 @@ test('resolves the generator when installed FLAT, which is how it actually runs'
 
 test('a HOME with no .consonance.json degrades to null rather than throwing', () => {
   const shell = tmp('sss-flat2-');
-  fs.copyFileSync(HOOK, path.join(shell, 'sessionstart-state.js'));
+  fs.copyFileSync(HOOK, path.join(shell, 'sessionstart-state.js')); fs.copyFileSync(path.join(__dirname, '..', '..', 'dev', 'shell', 'lib', 'here.js'), path.join(shell, 'here.js'));
   const home = tmp('sss-nohome-');
 
   const found = execFileSync(process.execPath, [

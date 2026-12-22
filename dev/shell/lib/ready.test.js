@@ -51,6 +51,40 @@ check('an overseer child writes nothing, though it carries the parent pane in it
   assert.deepStrictEqual(wrote(dir), [], 'the overseer child stamped the parent pane');
 });
 
+// What each session's hooks carry was measured, not assumed: a throwaway `claude -p` started with CLAUDE_CODE_ENTRYPOINT=cli in its
+// environment still handed its own hooks 'sdk-cli', and an interactive pane's processes carry 'cli'. CLAUDE_CODE_CHILD_SESSION is '1'
+// in EVERY session's hooks, the top one's too, so it cannot tell the two apart.
+check('a `claude -p` the pane ran in its own shell does not stamp for the pane, on stop or on prompt', (dir) => {
+  process.env.CONSONANCE_READY_DIR = dir;
+  process.env.CONSONANCE_PANE = 'parent-pane';
+  process.env.CLAUDE_CODE_CHILD_SESSION = '1';
+  process.env.CLAUDE_CODE_ENTRYPOINT = 'cli';
+  stamp(false, { session_id: 'parent-pane' });
+  process.env.CLAUDE_CODE_ENTRYPOINT = 'sdk-cli';
+  stamp(false, { session_id: 'the-child-session' });
+  stamp(true, { session_id: 'the-child-session' });
+  const s = read(dir, 'parent-pane');
+  assert.strictEqual(s.ready, false, 'the child stamped its parent ready in the middle of the parent\'s turn');
+  assert.strictEqual(s.session_id, 'parent-pane', 'the child took over the parent\'s stamp');
+});
+
+check('the real pane still stamps after /clear gives it a new session id', (dir) => {
+  process.env.CONSONANCE_READY_DIR = dir;
+  process.env.CONSONANCE_PANE = 'pane-5';
+  process.env.CLAUDE_CODE_CHILD_SESSION = '1';
+  process.env.CLAUDE_CODE_ENTRYPOINT = 'cli';
+  stamp(true, { session_id: 'the-id-after-clear' });
+  assert.strictEqual(read(dir, 'pane-5').ready, true, 'the pane can no longer say it is ready');
+});
+
+check('the pane\'s own session id always stamps, whatever the entrypoint says', (dir) => {
+  process.env.CONSONANCE_READY_DIR = dir;
+  process.env.CONSONANCE_PANE = 'pane-6';
+  process.env.CLAUDE_CODE_ENTRYPOINT = 'sdk-cli';
+  stamp(true, { session_id: 'pane-6' });
+  assert.strictEqual(read(dir, 'pane-6').ready, true, 'the pane\'s own session was taken for a child');
+});
+
 check('a real pane stamps ready true on stop', (dir) => {
   process.env.CONSONANCE_READY_DIR = dir;
   process.env.CONSONANCE_PANE = 'pane-1';

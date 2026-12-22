@@ -16,7 +16,7 @@
  * other machine's handoffs not asked for there (the ceremony cut, 2026-12-20: 45 of 51 refusals named them, none caught); off D the note and the
  * other machine's newest handoffs. OPENED WHOLE: a Read with
  * no offset and no limit (allow_large fine), or a shell segment that is one stage (no `|`, no stdout redirect) of cat / type / Get-Content / gc naming
- * the file with no -TotalCount, -Head, -Tail, -First or -Last; in both cases a result without the <persisted-output> tag. Paths are compared with
+ * the file (by its path, or by its name after a cd into its folder) with no -TotalCount, -Head, -Tail, -First or -Last; in both cases a result without the <persisted-output> tag. Paths are compared with
  * backslashes as slashes, case-folded. On a RESUME wake an open after the last compaction counts when the file's mtime is older than the open (the
  * conversation still holds it); on a COMPACT wake nothing before the wake counts. `[interrupt]` in the ring's text passes and is recorded.
  *
@@ -28,7 +28,6 @@
 if (process.env.CONSONANCE_DREAM) process.exit(0);   // THE DREAM GATE (dream-gate.test.js): the gap-dream gets no hooks
 
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
 
 const LIBRARIAN_SID = '0c0c0c0b-0000-4000-8000-00000000115b';   // consonance/src-tauri/src/main.rs, const LIBRARIAN_SID
@@ -40,35 +39,13 @@ const PERSISTED = '<persisted-output>';
 const WHOLE_READERS = new Set(['cat', 'type', 'get-content', 'gc']);
 const PARTIAL_FLAGS = /^-(totalcount|head|tail|first|last)$/i;
 
-function dataDir() {
-  const env = (process.env.CONSONANCE_DATA || '').trim();
-  if (env) return env;
-  try { const d = String((JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '')) || {}).data_dir || '').trim(); if (d) return d; } catch (_) { /* no config */ }
-  return path.join(os.homedir(), '.consonance');   // the app's third step (main.rs default_data)
-}
-function roomRepo() {
-  try {
-    const cfg = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, ''));
-    if (!cfg.room_path) return null;
-    const r = path.resolve(String(cfg.room_path), '..', '..');
-    return fs.existsSync(r) ? r : null;
-  } catch (_) { return null; }
-}
+const dataDir = () => require('./here.js').dataDir();
+const roomRepo = () => require('./here.js').room();
 const now = () => { const e = process.env.WAKE_NOW; const t = e ? new Date(e) : new Date(); return Number.isNaN(t.getTime()) ? new Date() : t; };
 const tpNorm = (cwd) => { let c = String(cwd || ''); if (c && path.isAbsolute(c)) c = path.resolve(c); return c.replace(/(?:[\\/]+\.)+[\\/]*$/, '').replace(/[\\/]+$/, ''); };
 const isLibrarianCwd = (cwd) => { const c = tpNorm(cwd); return /[\\/]librarian$/i.test(c) && !/[\\/]exo_memory[\\/]librarian$/i.test(c); };
 
-function machineTag() {
-  const env = (process.env.CONSONANCE_MACHINE || '').trim();
-  if (env) return env;
-  try {
-    const cfg = JSON.parse(
-      fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^\ufeff/, '')
-    );
-    if (cfg.machine_tag) return String(cfg.machine_tag);
-  } catch (_) { /* fall through */ }
-  return os.hostname();
-}
+const machineTag = () => require('./here.js').machine();
 
 // W3/W4 required: begin
 /** What the librarian is held to at a wake (W4) and pointed at (W3), by the date in each name, none more than a day ahead of `today`. A note is
@@ -128,6 +105,22 @@ function wakeIndex(rows) {
 }
 const normP = (p) => String(p || '').replace(/^["']|["']$/g, '').replace(/\\/g, '/').replace(/\/+/g, '/').toLowerCase();
 const names = (p, rel) => { const n = normP(p), r = normP(rel); return n === r || n.endsWith('/' + r); };
+/** A command's segments, each as { seg, dir }: the folder a cd earlier in the same command left it in, or null when that is not known: before any
+ * cd, and after one that is not a plain cd to a spelled folder. A command with || runs only some of its segments, so there it is never known. */
+function inFolders(command) {
+  const known = !command.includes('||');
+  let dir = null;
+  return command.split(/&&|\|\||;|\r?\n/).map((seg) => {
+    const out = { seg, dir };
+    if (!/(^|[\s({&])(cd|chdir|sl|pushd|popd|(set|push|pop)-location)(?=$|[\s)}&|])/i.test(seg)) return out;
+    const m = /^\s*(?:cd|chdir|sl|set-location)\s+(?:-(?:literal)?path\s+)?("[^"]+"|'[^']+'|[^\s"']+)\s*$/i.exec(seg), to = m && normP(m[1]);
+    if (!known || !to || /^-|[()|&<>*?;`{}]/.test(to) || (to.includes('$') && to.includes('..'))) { dir = null; return out; }
+    dir = /^([a-z]:|[/~$])/.test(to) ? to : dir === null ? (to.startsWith('.') ? null : to) : path.posix.normalize(dir + '/' + to);
+    return out;
+  });
+}
+/** Does a word of a segment name the file: by its path, or relative to the folder the segment runs in? */
+const namesIn = (word, dir, rel) => names(word, rel) || (dir !== null && !/^([a-z]:|[/~$])/.test(normP(word)) && names(path.posix.normalize(dir + '/' + normP(word)), rel));
 /* THE BAR, RULED 2026-11-13 (exo_memory/loop/plan_room_stretch_2026-11-13.md:215; registered in handback/p-wakegate-S-register-P_2026-11-13.md):
  * what counts is the LINES A CALL RETURNED, never the call's form. At the librarian's 16:46 wake a Read with no offset or limit returned lines
  * 1-183 of 754 and v1 counted the note whole. A Read's result carries each returned line's number (`N\t`, from line 1 or from its offset); a
@@ -146,11 +139,11 @@ function returnedLines(rel, call, fileLines) {
     return out;
   }
   if (call.name !== 'Bash' && call.name !== 'PowerShell') return out;
-  const reads = String(i.command || '').split(/&&|\|\||;|\r?\n/).some((seg) => {
+  const reads = inFolders(String(i.command || '')).some(({ seg, dir }) => {
     if (seg.includes('|') || /(^|[^2&])>/.test(seg) || /\b(out-file|set-content|add-content|tee-object)\b/i.test(seg)) return false;
     const w = (seg.match(/"[^"]*"|'[^']*'|\S+/g) || []);
     if (!w.length || !WHOLE_READERS.has(w[0].toLowerCase()) || w.some((x) => PARTIAL_FLAGS.test(x))) return false;
-    return w.slice(1).some((x) => !x.startsWith('-') && names(x, rel));
+    return w.slice(1).some((x) => !x.startsWith('-') && namesIn(x, dir, rel));
   });
   if (!reads || !fileLines || !fileLines.length) return out;
   const got = res.replace(/\r\n/g, '\n').split('\n');

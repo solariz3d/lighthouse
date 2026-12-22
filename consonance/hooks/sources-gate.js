@@ -23,7 +23,9 @@
 //     only stat-ed by an ls does not count. Segments split on && || ; | and newlines.
 //   - only calls that COMPLETED in this turn count (a call with no recorded result, or an errored one, did not open anything), and only calls after
 //     the seat's last prompt (a user message with text and no tool result).
-// NOT CAUGHT, and said so: a path printed by `node -e`, `python -c` or inside a wrapper shell string; a listed item that opens but does not back
+//   - a file a command only WROTE is not opened by it: a redirection's target (`cat a > b` opens a, not b), and what touch, rm, mkdir, git add and the
+//     like are given (WRITERS). A quoted command still matches as it ran, its writes included.
+// NOT CAUGHT, and said so: the target of cp, mv, tee, sed -i or an -o flag, which still counts as opened; a path printed by `node -e`, `python -c` or inside a wrapper shell string; a listed item that opens but does not back
 // the claim (the second reader's half, not this gate's).
 'use strict';
 
@@ -47,6 +49,9 @@ const TAIL_START = 4 * 1024 * 1024, TAIL_MAX = 64 * 1024 * 1024;   // read the t
 const PRINTERS = ['echo', 'printf', 'write-host', 'write-output', 'write-verbose', 'write-warning', 'write-error', 'write-information', 'true', ':'];
 const METADATA = ['ls', 'll', 'la', 'dir', 'stat', 'test', '[', '[[', 'file', 'du', 'tree', 'get-item', 'get-childitem', 'gci', 'test-path', 'resolve-path'];
 const NON_OPENING = new Set([...PRINTERS, ...METADATA]);
+// Leading words that make, fill or remove the file they are given and show none of it. DELIBERATELY NOT here: `tee` (what it writes is also what the seat is shown).
+const WRITERS = new Set(['touch', 'rm', 'rmdir', 'unlink', 'mkdir', 'truncate', 'del', 'erase', 'rd', 'md', 'ri', 'ni', 'new-item', 'remove-item', 'set-content', 'add-content', 'clear-content', 'out-file']);
+const GIT_WRITES = /^git\s+(?:-[cC]\s+(?:"[^"]*"|'[^']*'|\S+)\s+)*(?:add|stage|rm)(?:\s|$)/;
 const FORMAT = 'SOURCES: <path> · <path> · `<command>`   (one line, above the NEXT: line; or  SOURCES: none (no state claims)  when the message states nothing about state)';
 
 /* THE SECRET SCAN, self-contained (an installed hook cannot require the repo's tools); second-reader.test.js-style drift guard in sources-gate.test.js. */
@@ -69,18 +74,7 @@ function scrub(s) { let m = String(s == null ? '' : s); for (const re of SECRET_
 function redactToken(s, token) { const m = String(s == null ? '' : s); return typeof token === 'string' && token.length >= 4 ? m.split(token).join('<redacted-token>') : m; }
 const clip = (s, n) => (s.length > n ? s.slice(0, n) + '…' : s);
 
-function dataDir() {
-  const env = (process.env.CONSONANCE_DATA || '').trim();
-  if (env) return env;
-  try {
-    const raw = fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^﻿/, '');
-    const d = String((JSON.parse(raw) || {}).data_dir || '').trim();
-    if (d) return d;
-  } catch (_) { /* no config, or no data_dir in it: the app's default below */ }
-  // D454: the app's third step (main.rs default_data). A new user who keeps the default Data folder saves data_dir "", and without this the
-  // gate had no ledger and allowed every ring. A default folder the app has not made yet is an unwritable ledger, and that still allows.
-  return path.join(os.homedir(), '.consonance');
-}
+const dataDir = () => require('./here.js').dataDir();
 /* D277 part 2 (plan: exo_memory/loop/plan_lighten_the_load_2026-10-09.md): ONE switch for the three paperwork gates, `gates_mode` in ~/.consonance.json.
  * Absent, unreadable, or anything but "light" (trimmed, any case) is "strict", which is TODAY's behaviour, byte for byte. "light": this gate matches what
  * was actually run or fetched (lightMatch, below) instead of the item's exact wording; the reply slot and the NEXT trailer warn instead of blocking.
@@ -92,7 +86,7 @@ function gatesModeFrom(raw) {
   } catch (_) { return 'strict'; }
 }
 function gatesMode() {
-  try { return gatesModeFrom(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8')); } catch (_) { return 'strict'; }
+  try { return gatesModeFrom(JSON.stringify(require('./here.js').settings())); } catch (_) { return 'strict'; }
 }
 /** One ledger row. Returns true only when it is on disk. Never carries the message text: a sha, and for a deny the scrubbed pointer line. */
 /* D273 (the consumer): every refusal names GATES.md, the one page that explains the gates, at the path it has on THIS machine. The repo is the
@@ -111,7 +105,7 @@ function gatesDocFrom(roomPath, exists) {
   return GATES_REL + ' (in the Consonance repository)';
 }
 function gatesDoc() {
-  try { return gatesDocFrom(String((JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^\uFEFF/, '')) || {}).room_path || ''), fs.existsSync); } catch (_) { return gatesDocFrom('', () => false); }
+  try { return gatesDocFrom(require('./here.js').text('room_path'), fs.existsSync); } catch (_) { return gatesDocFrom('', () => false); }
 }
 function record(dir, row) {
   try { fs.appendFileSync(path.join(dir, LEDGER), JSON.stringify({ ts: new Date().toISOString(), ...row }) + '\n'); return true; } catch (_) { return false; }
@@ -186,7 +180,57 @@ function leadingWord(seg) {
   while (/^[A-Za-z_][A-Za-z0-9_]*=\S*\s+/.test(s)) s = s.replace(/^[A-Za-z_][A-Za-z0-9_]*=\S*\s+/, '');
   return (s.split(/\s+/)[0] || '').toLowerCase();
 }
+/**
+ * The command without the parts that only write, for matching a bare path: the target of an output redirection, a sub-command led by a writer, and, when the
+ * item is itself a redirection's target, the heredoc body on that line (the text being written often names its own file). Quotes, comments and other heredoc
+ * bodies are kept as they are (a script body may be what opens the file). When it cannot tell, it keeps the text: a missed write costs less than a refused read.
+ */
+function withoutWrites(command, itemN) {
+  const src = String(command || '');
+  if (/\s/.test(itemN)) return src;   // a quoted command, matched as it ran
+  let out = '', from = 0, quote = '', docs = [], targets = [];   // from: where the current sub-command starts in out
+  const end = () => { const sub = out.slice(from); if ((WRITERS.has(leadingWord(sub)) || GIT_WRITES.test(sub.trim())) && !/[(`<]/.test(sub)) out = out.slice(0, from); };   // a substitution or an input may read
+  const isItem = (t) => { const n = norm(t.replace(/["']/g, '')).replace(/^\.\//, ''); return n === itemN || n.endsWith('/' + itemN) || (n.includes('/') && itemN.endsWith('/' + n)); };
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i], rest = () => src.slice(i, i + 1000);
+    if (quote) { out += c; if (c === '\\' && quote === '"' && i + 1 < src.length) out += src[++i]; else if (c === quote) quote = ''; continue; }
+    if (c === '\\' && i + 1 < src.length && !/[;|&]/.test(src[i + 1])) { out += c + src[++i]; continue; }   // before a separator it ends a Windows path
+    if (c === '"' || c === "'") { quote = c; out += c; continue; }
+    if (c === '#' && /(^|\s)$/.test(out.slice(-1))) { while (i < src.length && src[i] !== '\n') out += src[i++]; i--; continue; }
+    if (c === '<') {
+      const m = rest().match(/^(?:<<<|<<(-?)\s*(['"]?)([A-Za-z_][\w-]*)\2)/);
+      if (m && m[3]) docs.push({ word: m[3], tabs: m[1] === '-' });
+      out += m ? m[0] : c; i += m ? m[0].length - 1 : 0; continue;
+    }
+    if (c === '>' && !/[=-]$/.test(out.slice(-1))) {
+      const m = rest().match(/^>[>|&]?[ \t]*((?:"[^"]*"|'[^']*'|\\.|[^\s;|&<>()"'\\])+)/);
+      if (m) { targets.push(m[1]); if (/^\d$|\s\d$/.test(out.slice(-2))) out = out.slice(0, -1); out += ' '; i += m[0].length - 1; continue; }
+    }
+    if (c === '\n') {
+      end(); out += c;
+      for (const d of docs) {   // each heredoc opened on this line: its body, then its terminator line
+        const body = i + 1; let at = body, closed = false;
+        while (at < src.length && !closed) {
+          let nl = src.indexOf('\n', at); if (nl < 0) nl = src.length;
+          const line = src.slice(at, nl).replace(/\r$/, '');
+          closed = (d.tabs ? line.replace(/^\t+/, '') : line) === d.word;
+          if (closed) out += (targets.some(isItem) ? '' : src.slice(body, at)) + src.slice(at, nl + 1);
+          at = nl + 1;
+        }
+        if (!closed) return src;
+        i = at - 1;
+      }
+      docs = []; targets = []; from = out.length; continue;
+    }
+    if (c === ';' || c === '|' || (c === '&' && src[i + 1] !== '>')) { end(); out += c; from = out.length; continue; }
+    out += c;
+  }
+  if (quote) return src;   // the quotes do not pair up, so what is a write is not known
+  end();
+  return out;
+}
 function opensInSegment(command, itemN) {
+  command = withoutWrites(command, itemN);
   for (const seg of String(command || '').split(/&&|\|\||;|\||\r?\n/)) {
     const lead = leadingWord(seg);
     if (lead === '#' || NON_OPENING.has(lead)) continue;
@@ -273,7 +317,7 @@ function lightMatch(item, calls) {
     if ((c.name === 'Bash' || c.name === 'PowerShell') && inp.command) {
       const cmd = norm(inp.command), cmdC = stripCd(cmd);
       // the same segment split as opensInSegment, its alternatives written in another order on purpose: the mutation harness anchors on that line's text
-      const segs = cmd.split(/\r?\n|&&|\|\||;|\|/).map((s) => s.trim()).filter((s) => s && leadingWord(s) !== '#' && !NON_OPENING.has(leadingWord(s)));
+      const segs = norm(withoutWrites(inp.command, itemN)).split(/\r?\n|&&|\|\||;|\|/).map((s) => s.trim()).filter((s) => s && leadingWord(s) !== '#' && !NON_OPENING.has(leadingWord(s)));
       if (itemC && (cmdC === itemC || segs.some((s) => stripCd(s).includes(itemC)))) return 'light-command';
       if (segs.some((s) => s.length >= 8 && itemC.includes(s))) return 'light-chain';
       if (lead && files.length && segs.some((s) => leadingWord(s) === lead && files.some((f) => s.includes(f)))) return 'light-described';
@@ -360,7 +404,7 @@ function cdRelativeMatch(item, calls) {
   if (!/^[a-z]:\//.test(itemN)) return null;   // a relative item is the sources gate's, by its tails
   for (const c of shellCalls(calls)) {
     let base = null;
-    for (const sub of splitTop(c.input.command)) {
+    for (const sub of splitTop(withoutWrites(c.input.command, itemN))) {
       const lead = leadingWord(sub);
       if (CD_WORDS.test(lead)) { base = cdTarget(sub, base); continue; }
       if (lead === 'popd') { base = null; continue; }

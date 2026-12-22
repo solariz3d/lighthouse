@@ -788,3 +788,48 @@ test('GUARD: the cd-relative match leaves the file unknown after a later cd else
     'cd /c/scratch/c-l315/sub && cat ../rerun.log',              // a ../ name is not resolved
   ]) assert.strictEqual(G.itemMatches(item, ran(cmd), '', 'strict'), null, cmd);
 });
+
+// A file a shell command only WROTE was never opened: the refusal's own text asks for a read-back. Each row is [item, command], run in both modes, since light
+// matches a bare path only where strict does.
+const rowsAre = (want, list) => { for (const [item, cmd] of list) for (const mode of ['strict', 'light']) assert.strictEqual(decideIn(mode, 'SOURCES: ' + item, bashCall('t1', cmd)).decision, want, `${mode}: ${item} by ${JSON.stringify(cmd)}`); };
+const AT = 'C' + ':/work/sub/a.md', BT = 'C' + ':/work/sub/b.md';
+
+test('WRITE: a file that is only the target of a redirection is not opened', () => rowsAre('deny', [
+  [AT, `cat > ${AT} <<'EOF'\nsome text, don't mind the quote\nEOF`],
+  [AT, `cat > "${AT}" <<EOF\nx\nEOF`],
+  [BT, `cat ${AT} > ${BT}`], [BT, `cat ${AT} >> ${BT}`], [BT, `cat ${AT} >${BT} 2>&1`], [BT, `node tool.js 2> ${BT}`], [BT, `node tool.js &> ${BT}`], [BT, `node tool.js >| ${BT}`],
+  [AT, 'cd /c/work/sub && node x.js > a.md'],
+]));
+
+test('WRITE: a written file whose own text names it is not opened by that text', () => rowsAre('deny', [
+  [AT, `cat > ${AT} <<'EOF'\n# ${AT}: a file that names itself\nEOF\necho done`],
+  [AT, `cd /c/work && cat > sub/a.md <<'EOF'\nrun: node sub/a.md\nEOF`],
+]));
+
+test('WRITE: a command that only makes, stages, fills or removes a file does not open it', () => rowsAre('deny', [
+  [AT, `git add ${AT}`], [AT, `git -C /c/work add -- ${AT}`], [AT, `git rm --cached ${AT}`],
+  [AT, `touch ${AT}`], [AT, `rm -f ${AT}`], [AT, `mkdir -p ${AT}`], [AT, `true && rm ${AT}; pwd`],
+  [AT, 'cd /c/work/sub && touch a.md'], [AT, 'cd /c/work && git add sub/a.md'],
+  [AT, `Set-Content -Path ${AT} -Value x`], [AT, `New-Item ${AT}`], [AT, `Get-Date | Out-File ${AT}`], [AT, `Remove-Item ${AT}`],
+]));
+
+test('WRITE: a real read still opens the file: beside a write, inside quotes, in a script body, or after its own write', () => rowsAre('allow', [
+  [AT, `cat ${AT}`], [AT, `sed -n 1,5p ${AT}`], [AT, `node tool.js ${AT}`], [AT, `cat ${AT} > ${BT}`], [AT, `cat < ${AT} > ${BT}`], [AT, `> ${BT} cat ${AT}`],
+  [AT, `cat > ${AT} <<'EOF'\nit's text\nEOF\ncat ${AT}`], [AT, `node x.js > ${AT}; tail -5 ${AT}`], [AT, `touch ${AT} && cat ${AT}`], [AT, `rm ${BT} & cat ${AT}`], [AT, `cat ${AT} && rm ${AT}`],
+  [AT, `rm ${BT}\ncat ${AT}`], [AT, `git add ${BT} && git diff --cached ${AT}`], [AT, `git log --oneline -- ${AT}`],
+  [AT, `node -e "[1].map(x => require('fs').readFileSync('${AT}'))"`], [AT, `node -e "const y=1; [1].map(x => '${AT}')"`], [AT, `awk '$1 > 5' ${AT}`], [AT, `grep -c "> ${AT}" ${AT}`],
+  [AT, `grep -E 'mkdir x|rm y' ${AT}`], [AT, `grep "touch|rm " ${AT}`], [AT, `diff <(sort ${AT}) ${BT}`], [AT, `node x.js > >(grep y ${AT})`],
+  [AT, `python - <<'EOF'\nprint(open('${AT}').read())\nEOF`], [AT, `python - <<'EOF' > ${BT}\nprint(1 > 0, open('${AT}').read())\nEOF`],
+  [AT, `cat > ${BT} <<'EOF'\nconsole.log(require('fs').readFileSync('${AT}'))\nEOF\nnode ${BT}`],
+  [AT, `# don't write it\ncat ${AT} > ${BT}`], [AT, `rm $(cat ${AT})`], [AT, `Set-Content ${BT} (Get-Content ${AT})`], [AT, `Get-Content ${AT} | Set-Content ${BT}`],
+  [AT, `Remove-Item .\\old\\; Get-Content ${AT}`], [AT, `node x.js | tee ${AT}`],
+  [AT, `cd /c/work/sub && cat > b.md <<'EOF'\nx\nEOF\ncat ${AT}`],
+]));
+
+test('WRITE: the cd-relative match still finds a read after a write in the same command', () => {
+  const m = (command) => G.itemMatches(AT, [{ name: 'Bash', input: { command }, result: '' }], '', 'strict');
+  for (const cmd of ['cd /c/work/sub && rm b.md; cat a.md', "cd /c/work/sub && cat > b.md <<'EOF'\nx\nEOF\ncat a.md", "cd /c/work/sub && cat > a.md <<'EOF'\nx\nEOF\ncat a.md", 'cd /c/work/sub && cat a.md > b.md']) assert.strictEqual(m(cmd), 'cd-relative', cmd);
+});
+
+test('WRITE: a quoted command that ran is still matched as it ran, its writes included', () => rowsAre('allow',
+  [`node tool.js > ${AT}`, `git add ${AT}`, `touch ${AT}`, `rm -f ${AT}`, `mkdir -p ${AT}`].map((cmd) => ['`' + cmd + '`', cmd])));

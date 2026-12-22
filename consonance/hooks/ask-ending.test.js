@@ -67,3 +67,10 @@ test('APP RULE (D454): with CONSONANCE_DATA unset and data_dir empty, an ending 
   const lp = path.join(def, G.LEDGER), rows = fs.existsSync(lp) ? fs.readFileSync(lp, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [];
   assert.equal(rows.length, 1, 'one row under the default data dir'); assert.equal(rows[0].matched, true);
 });
+
+test('a packet the app delivers along a graph edge is a relay; a prompt that only mentions the label is the user\'s', () => {
+  const kind = (t) => run([user(t), assistant(T('Done. Want me to push it?'))]).rows[0].promptKind;
+  assert.equal(kind('[graph:L9 n1→n2] the packet'), 'relay');
+  assert.equal(kind('what does [graph:L9 n1→n2] mean?'), 'user');
+  assert.equal(kind('[graphs] draw two'), 'user');
+});

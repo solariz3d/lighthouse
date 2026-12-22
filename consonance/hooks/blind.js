@@ -54,18 +54,8 @@
 const fs = require('fs');
 const path = require('path');
 
-// D273 dirs: begin. The Consonance data and instances folders by THE APP'S OWN RULE (consonance/src-tauri/src/main.rs set_dirs and default_data /
-// default_instances): ~/.consonance.json's data_dir / instances_dir when set, else %USERPROFILE%\.consonance and %USERPROFILE%\claude-instances.
-// Never a hard-coded C:\Consonance: on a stranger's machine that wrote where the app never reads. One text in the five hooks that need it
-// (session-start, sessionstart-state, findings-return, sourced-stop, precompact-preserve); consonance/hooks/dirs.test.js holds them to it.
-function consonanceDir(key, under) {
-  const home = process.env.USERPROFILE || '.';
-  try { const v = JSON.parse(fs.readFileSync(path.join(home, '.consonance.json'), 'utf8').replace(/^\uFEFF/, ''))[key]; if (typeof v === 'string' && v.trim()) return v.trim(); } catch (e) { /* no config, or not JSON: the default, as the app */ }
-  return `${home}\\${under}`;
-}
-// D273 dirs: end
 // D273 lap 5 (cold read 2, B9): the default used to be C:\Consonance\data, which on a stranger's machine is a folder the app never writes.
-const DATA = process.env.CONSONANCE_DATA || consonanceDir('data_dir', '.consonance');
+const DATA = require('./here.js').dataDir();
 const LOCK = path.join(DATA, 'blind.lock');
 const BOARD = path.join(DATA, 'board.jsonl');
 
@@ -197,11 +187,18 @@ function clearBlind(lockPath = LOCK, boardPath = BOARD) {
 //   OPEN   a prompt that is a CHAIR dispatch (`[chair:…]` at its head) and names a sealed or blind
 //          read/reader/pair. Over-muting is the safe direction: a packet that only DISCUSSES sealed
 //          reads mutes its own pane's digest until that pane rings, and says so.
+//          A lap graph's order (`[graph:<lap> →<node>] Your packet: <path>. …`) only names a file, so the
+//          same words are looked for in that file. One that cannot be read is not a sealed read.
 //   END    that seat's own ring (`[pane:<letter>]`) on the board, after the window opened. A refused
 //          ring is posted as `call_librarian REFUSED…` and does not match, so it does not end it.
+//          Or that seat's hand_on, once the app posts it as accepted: a refused or returned one is still owed.
 //   CRASH  the window is a file; a pane that dies mid-read comes back still muted, and declared.
-//   DAMAGE a sealed file that cannot be read mutes EVERY seat except the chair and the librarian,
-//          declared with how to clear it (decision 3 above: damage is closed).
+//   DAMAGE a seat's own file that cannot be read mutes that seat; the shared file, when it cannot be read,
+//          mutes every seat with no file of its own. Never the chair or the librarian. Declared with how
+//          to clear it (decision 3 above: damage is closed).
+//   ALONE  each seat writes only its own file, beside sealed.json. When all seats shared that one file, two
+//          sealed at the same moment each read it and wrote it back, and the later write dropped the other's
+//          window. sealed.json is still read, for a window an older version left there, and never written.
 //   EXPIRY a 12-hour backstop, so a reader that never rings does not mute forever; the expiry is
 //          declared in the turn it is found (decision 4 above: expiry is open, and says so).
 //   EXEMPT the chair and the librarian never get a window and are never muted by this file.
@@ -215,17 +212,42 @@ const EXEMPT = new Set([MAIN_SID, LIBRARIAN_SID]);
 const CHAIR_HEAD = /^\s*(?:<pasted_content[^>]*>\s*)?\[chair:[A-Za-z]+\]/;
 const SEALED_WORDS = /\b(?:sealed|blind)[ -]?(?:read|reader|readers|reading|pair)\b/i;
 
-/** Is this prompt a chair dispatch of a sealed or blind read? */
+// graph.rs root_packet_message and join_packet_message: the label, the packet's path, then one of two sentences. The path may hold
+// spaces and dots, so it ends where that sentence begins.
+const GRAPH_ORDER = /^\s*(?:<pasted_content[^>]*>\s*)?\[graph:[^\]\n]*→[^\]\n]*\] Your packet: ([^\n]+?)\. (?:Yours is a first step|The steps? before yours) /;
+const PACKET_BYTES = 1024 * 1024;
+
+/** The first PACKET_BYTES of a packet file, or '' for anything that is not a readable file. */
+function packetHead(file) {
+  let fd;
+  try {
+    if (!fs.statSync(file).isFile()) return '';
+    fd = fs.openSync(file, 'r');
+    const buf = Buffer.alloc(Math.min(fs.fstatSync(fd).size, PACKET_BYTES));
+    return buf.toString('utf8', 0, fs.readSync(fd, buf, 0, buf.length, 0));
+  } catch { return ''; } finally {
+    if (fd !== undefined) { try { fs.closeSync(fd); } catch { /* nothing to do */ } }
+  }
+}
+
+/** Is this prompt a dispatch of a sealed or blind read: the chair's, by its words, or a lap graph's, by its packet file? */
 function isSealedDispatch(prompt) {
   const p = String(prompt || '');
-  return CHAIR_HEAD.test(p) && SEALED_WORDS.test(p);
+  if (CHAIR_HEAD.test(p)) return SEALED_WORDS.test(p);
+  const order = GRAPH_ORDER.exec(p);
+  return !!order && SEALED_WORDS.test(packetHead(order[1]));
+}
+
+/** The one file a seat's window is written to: beside the shared file, named by the session. */
+function ownSealed(file, sid) {
+  return `${file.replace(/\.json$/, '')}-${sid.replace(/[^A-Za-z0-9-]/g, '_')}.json`;
 }
 
 /** Read the sealed file. Absent → no windows. Present and not a { windows: {…} } object → damaged. */
 function readSealed(file) {
   let raw;
   try { raw = fs.readFileSync(file, 'utf8'); } catch (e) {
-    if (e && e.code === 'ENOENT') return { ok: true, windows: {} };
+    if (e && e.code === 'ENOENT') return { ok: true, absent: true, windows: {} };
     return { ok: false, raw: String(e && e.message || e) };
   }
   try {
@@ -242,17 +264,22 @@ function writeSealed(file, windows) {
   fs.renameSync(tmp, file);
 }
 
-/** When did <letter> ring the librarian after `since`? A ring lands on the board as a row whose text
- *  starts `[pane:<letter>]`, sometimes inside a pasted_content tag. Returns the ts, or 0. */
+/** When did <letter> hand back after `since`? A ring lands on the board as a row whose text starts
+ *  `[pane:<letter>]`, sometimes inside a pasted_content tag. A hand_on is the app's own row (pane "chair"), and only
+ *  `hand_on <letter>: lap <lap> <from>→<to> accepted; …` counts: refused and returned ones have no colon after the
+ *  letter, and the later green and red rows do not say "lap". Returns the ts, or 0. */
 function ringAfter(lines, letter, since) {
   if (!letter) return 0;
-  const re = new RegExp(`^\\s*(?:<pasted_content[^>]*>\\s*)?\\[pane:${letter.replace(/[^A-Za-z0-9]/g, '')}\\]`);
+  const l = letter.replace(/[^A-Za-z0-9]/g, '');
+  const re = new RegExp(`^\\s*(?:<pasted_content[^>]*>\\s*)?\\[pane:${l}\\]`);
+  const handOn = new RegExp(`^hand_on ${l}: lap [^\\n]*→[^\\n]* accepted;`);
   for (const raw of lines || []) {
-    if (!raw || raw.indexOf(`[pane:${letter}]`) < 0) continue;
+    if (!raw || (raw.indexOf(`[pane:${letter}]`) < 0 && raw.indexOf(`hand_on ${letter}: lap `) < 0)) continue;
     let e;
     try { e = JSON.parse(raw); } catch { continue; }
     const ts = Number(e && e.ts);
-    if (ts > since && re.test(String(e.text || ''))) return ts;
+    const text = String((e && e.text) || '');
+    if (ts > since && (re.test(text) || (e.pane === 'chair' && handOn.test(text)))) return ts;
   }
   return 0;
 }
@@ -269,27 +296,31 @@ function sealedGate({ sessionId, prompt, letter, lines = [], file = SEALED, boar
   if (!sid || EXEMPT.has(sid)) return { mute: false };
   const who = letter || sid.slice(0, 8);
 
-  const st = readSealed(file);
+  // This seat's own file, once it has one, is the whole record of its windows: an ended window stays there as an empty
+  // record, so a copy an older version left in the shared file does not come back.
+  const own = ownSealed(file, sid);
+  let st = readSealed(own), from = own;
+  if (st.absent) { st = readSealed(file); from = file; }
   if (!st.ok) {
     return { mute: true, line: `[blind] pane activity withheld — the sealed-read file is present but unreadable, `
-      + `so this failed CLOSED for every seat but the chair and the librarian. Fix or remove ${file}. `
+      + `so this failed CLOSED for ${from === own ? 'this seat' : 'every seat with no sealed file of its own but the chair and the librarian'}. Fix or remove ${from}. `
       + `(raw: ${String(st.raw).slice(0, 80)})` };
   }
-  const windows = { ...st.windows };
+  const windows = st.windows[sid] ? { [sid]: st.windows[sid] } : {};
 
   if (isSealedDispatch(prompt)) {
     const head = String(prompt).replace(/<pasted_content[^>]*>/, '').replace(/\s+/g, ' ').trim().slice(0, 80);
     windows[sid] = { letter: letter || null, opened: now, until: now + SEALED_HOURS * 3600e3, why: head };
     let recorded = true;
-    try { writeSealed(file, windows); } catch (e) {
+    try { writeSealed(own, windows); } catch (e) {
       recorded = false;
-      process.stderr.write(`[blind] a sealed dispatch arrived but ${file} could not be written: ${e.message}\n`);
+      process.stderr.write(`[blind] a sealed dispatch arrived but ${own} could not be written: ${e.message}\n`);
     }
     if (recorded) markBoard(`sealed window OPEN — for ${who}, until ${new Date(now + SEALED_HOURS * 3600e3).toISOString()} — ${head}`, boardPath);
     return { mute: true, line: `[blind] pane activity withheld — this prompt is a sealed read, so a sealed window is open `
-      + `for ${who} until its hand-back rings (${letter ? `a [pane:${letter}] ring` : 'no letter is registered for this pane, so only the backstop'}`
+      + `for ${who} until its hand-back rings (${letter ? `a [pane:${letter}] ring or an accepted hand_on` : 'no letter is registered for this pane, so only the backstop'}`
       + ` or ${iso(now + SEALED_HOURS * 3600e3)}).`
-      + (recorded ? '' : ` The window could NOT be recorded (${file}), so later turns of this read are NOT protected.`)
+      + (recorded ? '' : ` The window could NOT be recorded (${own}), so later turns of this read are NOT protected.`)
       + ' This line exists so the gap is declared rather than silent.' };
   }
 
@@ -300,10 +331,10 @@ function sealedGate({ sessionId, prompt, letter, lines = [], file = SEALED, boar
   const rang = ringAfter(lines, w.letter || letter, opened);
   const close = (why, notice) => {
     delete windows[sid];
-    try { writeSealed(file, windows); } catch (e) {
+    try { writeSealed(own, windows); } catch (e) {
       // Could not close: stay muted rather than resume on a window the file still says is open.
       return { mute: true, line: `[blind] pane activity withheld — the sealed window for ${who} has ended (${why}) but `
-        + `${file} could not be updated (${e.message}), so it stays CLOSED until it can.` };
+        + `${own} could not be updated (${e.message}), so it stays CLOSED until it can.` };
     }
     markBoard(`sealed window CLOSED — for ${who} — ${why}`, boardPath);
     return { mute: false, notice };
@@ -311,7 +342,7 @@ function sealedGate({ sessionId, prompt, letter, lines = [], file = SEALED, boar
   if (rang) return close(`its hand-back rang at ${iso(rang)}`, `[blind] sealed window for ${who} ended — its hand-back rang at ${iso(rang)}; pane activity resumes below.`);
   if (!isFinite(until)) {
     return { mute: true, line: `[blind] pane activity withheld — the sealed window for ${who} has no usable expiry, `
-      + `so this failed CLOSED. Fix or remove ${file}.` };
+      + `so this failed CLOSED. Fix or remove ${from}.` };
   }
   if (now > until) return close(`expired at ${iso(until)} with no ring`, `[blind] sealed window for ${who} EXPIRED at ${iso(until)} with no hand-back rung — pane activity resumes below.`);
   return { mute: true, line: `[blind] pane activity withheld — a sealed window is open for ${who} since ${iso(opened)}, `
