@@ -244,8 +244,8 @@ his process list or his disk is ours to clean, and he should never be the one to
 
 ## What a dispatch carries
 
-1. The outcome and its score: the thing to measure against (the description, the diff, the claim), not only a question. The
-   method stays the pane's; anything more is a lead it may drop. The tier line is in `COMMITTEE.md`'s form.
+1. His words, the outcome and its score: the thing to measure against (the description, the diff, the claim), not only a question. The
+   method stays the pane's; what we suspect goes in the leads file (item 11), not here. The tier line is in `COMMITTEE.md`'s form.
    Why: reaching is unreliable; checking is not (above).
 2. Each figure with the command that produces it.
    Why: a number with no command is unverifiable, and one whose command prints something else reads as already checked.
@@ -297,15 +297,29 @@ his process list or his disk is ours to clean, and he should never be the one to
     and a wrong skip is the one harmful case. Falsifier (the librarian's): a pane that skipped a cut by the marker makes more re-reads
     in its next lap than the cut panes (`usage-ledger.js --rereads`; the app writes a "cut skipped by same lap" board row at each skip).
 
-11. The map's READ FIRST block, word for word. When the lap's map carries a READ FIRST list (the research the design stands on),
-    the chair copies it unchanged into every pane packet and into Harmonia's landing packet, and each hand-back names, by item
-    number, which of those it opened and which it did not.
-    Why: research read only by the seat that planned the lap never reaches the seats that build and judge it; the keeper asked
-    that the builders, the chair and Harmonia see it too (`exo_memory/loop/map_blender_world_2026-12-21-L.md`:218). L393 was
-    the first lap to carry it. Falsifier: three laps on, a lap whose map has a READ FIRST block and whose hand-backs carry no
-    `READ FIRST opened:` line (`grep -L "READ FIRST opened" exo_memory/handback/p-<lap>-*`).
+11. What we checked, in the packet; what we suspect, in a leads file beside it. The packet holds his words, the goal, the score, the
+    files and what we checked, each with its path. A suspected cause, a likely fix, a place to look goes in
+    `exo_memory/loop/leads_<lap>_<node>_<date>.md`: one per node, because one file for the lap shows each builder the others' guesses, and
+    with `<lap>` as the packet's name spells it, a letter and a number (`l401`, `d760r2`); the lock reads no other form. The packet then carries one line, `LEADS: <that path>, after your own read:
+    exo_memory/loop/read_<lap>_<node>_<date>.md`, and the node's `allow` in the graph lists the read, or committing it is out of scope.
+    No guesses: no leads file, no line, and the builder owes nothing more than today.
+    - **No path a packet names leads to our guesses before the own read.** The lap's map and the librarian's notes hold them, so a packet
+      with a `LEADS:` line quotes what it needs from those and names neither above that line; below it, it may.
+    - **The READ FIRST block is under the same rule.** The chair copies the map's READ FIRST list (the research the design stands on) into
+      every pane packet and Harmonia's landing packet, item by item, not word for word: an item with a guess of ours in its lines is
+      quoted without the guess, and its path goes below the `LEADS:` line. Harmonia's may name everything. Each hand-back names, by item number,
+      which it opened.
+    - `consonance/hooks/leads-lock.js` refuses a builder the leads file until its read is on disk. It locks leads files and nothing else: every
+      other path is the packet writer's to check.
+    Why: in the study closest to this room, a reviewer who had opened no evidence repeated its superior's false claim 88.5% of the
+    time, and 1.1% once it had (not randomised; `exo_memory/research/authority_between_agents_2026-12-22.md`:20-23). And the copy
+    word for word leaked: L399's map listed a note whose same line held a suggestion of ours. The list itself stays: research
+    read only by the seat that planned the lap never reaches the seats that build and judge it, and the keeper asked that they all
+    see it (`exo_memory/loop/map_blender_world_2026-12-21-L.md`:219). Falsifiers: over the first three laps with leads, own reads only repeat the
+    leads file, and no hand-back finds our claim wrong where a later landing does; then the lock goes. And a lap whose map has a READ
+    FIRST block and whose hand-backs carry no `READ FIRST opened:` line (`grep -L "READ FIRST opened" exo_memory/handback/p-<lap>-*`).
 
-12. Every room document by its lines. A pointer to the lap's map (`exo_memory/loop/map_*.md`), research
+12. Every room document by its lines. A pointer to the lap's map (`exo_memory/loop/map_*.md`; below the `LEADS:` line, if there is one), research
     (`exo_memory/research/`) or a hand-back gives the lines the pane needs, as `path:N-M` or with the range on the same line
     (`map.md — the finding :18-22`), never "read the map". `research/INDEX.md` is the one to scan whole. The dispatch gate
     (`consonance/hooks/dispatch-gate.js`, RANGED POINTERS) warns, and never holds an order back, on a bare pointer in the order
