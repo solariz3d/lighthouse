@@ -1,0 +1,90 @@
+{
+  "use_when": "You want to see what a script or hook prints for each of several inputs, and how long each takes, without it touching live data.",
+  "words": [
+    "replay sample messages through a hook",
+    "what does this hook say for these messages",
+    "run an old commit's script in a throwaway home",
+    "time a script on each input",
+    "feed payloads to a hook"
+  ],
+  "inputs": {
+    "script": {
+      "what": "the node script to run, as a path in the project",
+      "required": true,
+      "like": "hook.js"
+    },
+    "inputs": {
+      "what": "a .json file holding a list; the script is run for each entry (an entry that is not text is handed over as JSON)",
+      "required": true,
+      "like": "inputs.json"
+    },
+    "way": {
+      "what": "how an input reaches the script: as its last argument, or on its standard input",
+      "values": [
+        "argument",
+        "stdin"
+      ],
+      "default": "argument"
+    },
+    "before": {
+      "what": "the words between the script and the input, such as \"--replay\""
+    },
+    "ref": {
+      "what": "the commit or branch the script is taken from, or several joined with +",
+      "default": "HEAD"
+    },
+    "repo": {
+      "what": "a folder in the project's checkout; it is only read",
+      "default": "."
+    },
+    "home": {
+      "what": "a folder to copy as the throwaway home; {home} and {tree} in its top .json files become the home's and the checkout's paths (else: an empty home)"
+    },
+    "times": {
+      "what": "how often each input is run, for the timing",
+      "default": "1"
+    },
+    "minutes": {
+      "what": "stop one run after this long",
+      "default": "2"
+    }
+  },
+  "out": "For each input: exit code, milliseconds for every run (starting node included) and what was printed, or (nothing). answers.json has all of it; home/ is the throwaway home as the script left it, with whatever it wrote.",
+  "reset": "The checkout is a clone of the bench's own, cleaned after each use. The home is made new in the results folder each time.",
+  "notes": [
+    "Settings named CONSONANCE_* are taken out of what the script sees, so they cannot point it at live data. A path written into the script itself can still reach live files.",
+    "The home is one for the whole use: what the script writes for one input is there for the next."
+  ],
+  "variations": [
+    {
+      "id": "words-as-argument",
+      "what": "a script that takes a message on its command line, in an empty home",
+      "set": {
+        "script": "hook.js",
+        "inputs": "messages.json",
+        "before": "--replay"
+      },
+      "job": "D762 trial, C: three sample messages through the recall hook at 30525abce"
+    },
+    {
+      "id": "home-with-data",
+      "what": "a script that reads its settings and its data through the home folder",
+      "set": {
+        "script": "hook.js",
+        "inputs": "messages.json",
+        "home": "my-home"
+      },
+      "job": "commit 0582e4e8f (D742 recall, P): a scratch-home replay; the D762 trial, C, needed it too"
+    },
+    {
+      "id": "payload-on-stdin",
+      "what": "a hook fed the payload the app would hand it",
+      "set": {
+        "script": "hook.js",
+        "inputs": "payloads.json",
+        "way": "stdin"
+      },
+      "job": "recall.test.js at 30525abce: the hook's own answer held against its --replay"
+    }
+  ]
+}
