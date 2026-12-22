@@ -51,5 +51,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## State, 12-22 01:0x L
 - L398 OPEN, make the room fast: graph_L398.json, base bb6badbb8, packets at 639117366. Six roots, no edges: P rules, A Rust suite, B JS suite, E packet refusals, O delete-gate, C JS leftovers. Harmonia (Q) has packet_l398_land; one landing, one full suite. All six panes list swarm-worker.
 - Re-open the map just before committing packets: the librarian adds to it while I draft (12-22, the thinking-alike section landed after my first commit).
+- L399 OPEN beside it (ledger L400, graph_L400.json, base l399-base d030d925f, packets at 2d9c19189): P leads lock, C hook self-install. Lands after L398; if L398 leaves out p-l398-rules or c-l398-leftovers, L399 stops. A LAP.md row written before lap-row --open makes the ledger skip a number.
 - Not to dispatch until L398 lands: the queue in map_swarm_laps_2026-12-22-L.md, "The queue after L398".
 - NEXT: when the librarian rings L398 landed, file it and route the Rust leftovers lap.
