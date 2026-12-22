@@ -1,7 +1,7 @@
 {
   "lap": "L401",
   "base": {
-    "C:/Consonance/lighthouse": "e20df81d9f943e574b1f95ef171825eecac2b1fe"
+    "C:/Consonance/lighthouse": "ebc09cb275ab64da835e625574c50cfafd8ce82b"
   },
   "nodes": [
     {
@@ -20,7 +20,11 @@
         "dev/mutation/*.js",
         "dev/shell/**",
         "exo_memory/loop/read_l401_hooks_2026-12-22.md",
-        "exo_memory/handback/p-l401-hooks-P_2026-12-22.md"
+        "exo_memory/handback/p-l401-hooks-P_2026-12-22.md",
+        "exo_memory/handback/p-l401-deletegate-O_2026-12-22.md",
+        "exo_memory/handback/p-l401-deletegate-O_2026-12-22_evidence/**",
+        "exo_memory/loop/read_l401_deletegate_2026-12-22.md",
+        "exo_memory/map/O.md"
       ],
       "tests": [
         "consonance/tools/consumer-relabel.test.js",
@@ -30,5 +34,13 @@
     }
   ],
   "edges": [],
-  "land_gates": ["lap", "digest", "private", "map", "scope", "tests", "verdict"]
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+  ]
 }
