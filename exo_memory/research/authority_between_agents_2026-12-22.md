@@ -6,7 +6,7 @@ His, 12-09 05:31, the same ask: `journal/2026-12-09.md:27`. What was found then:
 **Read:** abstracts, results and the named sections below, from arXiv's HTML. Not whole papers. **None of the four main studies ran a Claude model**, so the size of this in our room is unmeasured.
 
 ## Answer
-Yes, it is real and measured. The harm comes through one door: the lower agent stops looking for itself. Where it looked, rank did almost nothing.
+Yes, it is real and measured. In the study closest to our setup (3 below), most of the harm came when the lower agent did not look for itself; where it did look, it almost never repeated the false claim. That split was not randomised, so it is a strong lead, not proof.
 
 ## The papers
 1. **"Belief in Authority"**, Junhyuk Choi and six others, Chung-Ang University, arXiv 2601.04790, Findings of ACL 2026. Probably the one he means.
