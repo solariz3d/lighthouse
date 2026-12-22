@@ -21,14 +21,14 @@ At 02:14 the order was: fixes, then the split. Better: **a few small fixes, the 
 | 2. Lap gates | graph_gates.rs, graph_register.rs, lap_holders.rs, the digest and seal parts of mcp.rs | `BRIEF:` line on every hand-back; a list with no research is refused; the gate reads the hand-back it was handed; files never added fail; `Verdict::` in a code quote passes; the digest reads the newer copy; a second lap row without his words is refused when the librarian writes it, not later when the chair sends an order. |
 | 3. Buttons | ui/term.js, ui/app.js | the role chip leaves the fixed seats alone; ✕ then wake works; Convene asks only the builders; F5 brings the panes back. |
 | 4. Launcher | launch.ps1, restore-main.ps1, rebuild-on-close.ps1 | a changed map file never blocks opening; a damaged exe says so. |
-| 5. Tools that delete or replace | landing-train, scratch, janitor, state-sync, heavy-run | each looks before it removes, and refuses when what it finds is newer than its list. |
-| 6. Hooks and the shared helper | consonance/hooks, dev/shell, install.ps1 | one file for the data folder, settings and machine name, carried by the installer; the gaps listed in the full findings, each with a row that shows it. The delete gate, held out of L398 with 8 blocking cases: O's smaller design, starting from those cases. |
+| 5. Tools that delete or replace | landing-train, scratch, janitor, state-sync, handoff-check | each looks before it removes, and refuses when what it finds is newer than its list. handoff-check also reads the owed list's second section, or refuses a list that has one. (heavy-run is out: fixed 12-19, 4c079a7be.) |
+| 6. Hooks and the shared helper | consonance/hooks, dev/shell, install.ps1 | one file for the data folder, settings and machine name, carried by the installer; the gaps listed in the full findings, each with a row that shows it. The delete gate, held out of L398 with 8 blocking cases: O's smaller design, starting from those cases. Five hooks run here that the installer does not wire on a fresh machine. |
 Hard part of piece 1: 29 places in main.rs read main.rs as text, and so do JS tests (send-gate, graph-write-gate, gen-consumer, jev-module, lap-row and maybe more). Give them one helper that reads all the app's files, first, or the move breaks tests while the app still works.
 
 ## Lap 2: nothing gets lost (on the new files, side by side)
 | Piece | Files | Done when |
 |---|---|---|
-| 1. Waiting messages | delivery.rs, graph.rs | the list is on disk; a message leaves it only after it arrived; close, crash or a seat restart, then reopen: each arrives, a possible repeat says so. A `/` he is typing counts as text. A chair ring to the librarian waits for the turn to end. |
+| 1. Waiting messages | delivery.rs, graph.rs | the list is on disk; a message leaves it only after it arrived; close, crash or a seat restart, then reopen: each arrives, a possible repeat says so. A `/` he is typing counts as text. A chair ring to the librarian waits for the turn to end. A message a seat never read is noticed and said. |
 | 2. Security and seats | seats.rs, mcp.rs | the list in the private file on L, each with its test. |
 | 3. Files and crashes | base.rs, intake.rs, record.rs | every state file is written beside, then swapped; a crash leaves a row on disk. |
 | 4. Compact, visits, warm | warm.rs | nothing lands between a compact and its check; the Third Place's answer to Harmonia arrives. |
@@ -43,6 +43,17 @@ Each piece also switches its own file to the one safe lock (114 places in all), 
 4. Compiler warnings to zero, so a new one is seen.
 5. A second, smaller audit: the 60 findings left out and the parts nobody read. **With planted false findings, so the critic can be scored.** Tonight's refuted 0 of 155.
 6. The credit lane, if he sent the key. Small words: MAP.md:111, the installed SEED.md.
+
+7. Clear the leftovers: 89 evidence paths that are only on L, each kept on a release or dropped; the word he does not like ("retire") in the code's own names, which is cheap once the file is split.
+
+## Found 02:3x at his "what about other lighthouse work that still isnt done or built"
+**Needs his yes, then it is small:**
+- Builders start each job carrying tools they never use. Turning those off cuts the start from about 28.9k to about 25k tokens on every request (p-l395-fixedstart-E, proposed_settings.json; settings only).
+- A hard block on git commands that cannot be undone. The settings have no such rule today (map_all_lighthouse_2026-12-19-D.md item 15).
+- Archive the 16 branches marked for it; clean the 109 worktrees (his 12-16: save that for another day).
+**Waits on his API key, before 12-27:** Haiku trims long output by itself; Haiku does the big reads; cheap background jobs, such as a nightly check of the notes (map_credit_lane_2026-12-21-L.md pieces 3 to 5).
+**Tried, and did not work:** old notes that come up by themselves when he talks. Four passes; the last found 0 of 3 (D745, librarian/2026-12-18.md:84). It needs a new idea, not another pass.
+**Parked or waiting:** the desktop hand (native computer use); Rattle (Windows); the version for everyone, behind on purpose until this one is stable; the Third Place's fused sense, his word to plan it.
 
 ## How these laps run
 - Two review rounds, then land with the rest listed as open. Only a failing case reopens work.
