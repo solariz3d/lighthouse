@@ -254,7 +254,7 @@ if (timesAt !== -1 && (!timesTo || timesTo.startsWith('--'))) { console.error('j
 const green = [], failed = [], crashed = [], silent = [], canary = [], canarySang = [];
 // The MACHINE-BOUND buckets. notRunFiles is the ONLY non-failing addition: classErr exists so that
 // misuse of the exemption is louder than the thing it exempts, not quieter.
-const notRunFiles = [], classErr = [];
+const notRunFiles = [], classErr = [], skips = [];
 
 // The summary line, in the shapes this repo actually emits - MEASURED, not assumed. The first
 // version of this regex knew only the hand-rolled "N passed, M failed" form and filed fifteen
@@ -387,6 +387,15 @@ function spawnFile(f, env) {
   });
 }
 
+// SKIPPED TESTS. A file whose tests were skipped is still green, so it has to say so, or a machine with no build to test reads like one that tested it.
+// Counted off the file's own summary (node:test's "ℹ skipped N", or "N passed, M failed, K skipped"), never off the word in its other output. The
+// names and reasons come from node:test's lines for them; a file with its own harness gives the number alone.
+function skippedIn(clean) {
+  const own = /^\s*[ℹ#]\s*skipped\s+(\d+)\s*$/im.exec(clean) || /\d+\s+passed,\s*\d+\s+failed,\s*(\d+)\s+skipped/i.exec(clean);
+  const names = [...clean.matchAll(/^\s*﹣\s+(.*?)\s+\([\d.]+ms\)(?:\s+#\s*(.*?))?\s*$/gm)].map((m) => m[1] + (m[2] && m[2] !== 'SKIP' ? ': ' + m[2] : ''));
+  return { count: own ? Number(own[1]) : 0, names };
+}
+
 async function runFile(f, extraEnv) {
   const tmp = scratch.mkdtemp('js-suite-tmp-');
   let r;
@@ -412,6 +421,8 @@ async function classify(f, i) {
   const declaredBound = !!decl;
   const r = await runFile(f);
   const { code, out, err, clean, completed } = r;
+  const skipped = skippedIn(clean);
+  if (skipped.count) skips.push({ i, rel, ...skipped });
   const entry = { i, rel, code, out, err, completed };
   let tag;
   if (declaredRed && declaredBound) {
@@ -513,7 +524,7 @@ async function classify(f, i) {
   } else {
     crashed.push(entry); tag = 'CRASH';
   }
-  return `${tag}  ${rel}${code === 0 ? '' : '  (exit ' + code + ')'}`;
+  return `${tag}  ${rel}${code === 0 ? '' : '  (exit ' + code + ')'}${skipped.count ? `  (${skipped.count} skipped)` : ''}`;
 }
 
 // SIDE BY SIDE. Every file already has a TEMP and a scratch folder of its own, so most of them share nothing and run together, JOBS at a time.
@@ -569,7 +580,7 @@ async function runAll() {
     };
     next();
   });
-  for (const b of [green, failed, crashed, silent, canary, canarySang, notRunFiles, classErr]) b.sort((x, y) => x.i - y.i);
+  for (const b of [green, failed, crashed, silent, canary, canarySang, notRunFiles, classErr, skips]) b.sort((x, y) => x.i - y.i);
   return { JOBS, secs };
 }
 
@@ -614,6 +625,13 @@ function report() {
   console.log('        counted apart from NOT-RUN because declining is a decision and dying is not.');
   if (!notRunFiles.length) {
     console.log('        0 NOT-RUN here, which is a claim about THIS machine and not about the files.');
+  }
+
+  const skippedCount = skips.reduce((n, e) => n + e.count, 0);
+  console.log(`\n${skippedCount} test${skippedCount === 1 ? '' : 's'} skipped${skips.length ? ` in ${skips.length} file${skips.length === 1 ? '' : 's'}: they did not run, so a green file here says nothing about them` : ''}`);
+  for (const e of skips) {
+    console.log(`  ${e.rel}  (${e.count})`);
+    [...new Set(e.names)].forEach((n) => console.log('    ' + n));
   }
 
   for (const e of crashed) {

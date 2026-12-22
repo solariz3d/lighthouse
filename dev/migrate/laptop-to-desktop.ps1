@@ -70,10 +70,10 @@ function Add-Src($full, $rel) { $items.Add([pscustomobject]@{ Full = $full; Rel 
 
 # THE SEATS, not every session. Each seat folder also holds hundreds of one-shot background runs
 # (entrypoint sdk-cli, started by hooks) - on the desktop 1,543 in the chair's folder alone. Those are
-# not seats and are left behind unless -All is passed. A seat is: the three fixed ids (main.rs:5512,
-# :5642, :5652), every id lettered in letters.json, and every pane in panes.json.
+# not seats and are left behind unless -All is passed. A seat is: the four fixed ids (main.rs, MAIN_SID,
+# LIBRARIAN_SID, HARMONIA_SID, THIRD_PLACE_SID), every id lettered in letters.json, and every pane in panes.json.
 $seats = @{}
-foreach ($id in '0c0c0c0a-0000-4000-8000-000000000a01', '0c0c0c0b-0000-4000-8000-00000000115b', '3d000000-0000-4000-8000-000000003d00') { $seats[$id] = $true }
+foreach ($id in '0c0c0c0a-0000-4000-8000-000000000a01', '0c0c0c0b-0000-4000-8000-00000000115b', '4a000000-0000-4000-8000-0000004a4a01', '3d000000-0000-4000-8000-000000003d00') { $seats[$id] = $true }
 try { (Get-Content -LiteralPath (Join-Path $data 'letters.json') -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $seats[$_.Name] = $true } } catch { }
 try { Get-Content -LiteralPath (Join-Path $data 'panes.json') -Raw | ConvertFrom-Json | ForEach-Object { if ($_.pane) { $seats[$_.pane] = $true } } } catch { }
 function Is-Seat($name) { $id = ($name -split '\.')[0]; return $All -or $seats.ContainsKey($id) }

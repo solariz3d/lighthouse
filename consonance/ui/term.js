@@ -5,7 +5,7 @@ const panes = new Map(); // id -> { term, fit, el }
 let listenersReady = false;
 let focusPaneId = null;       // the committee's focus pane
 const lastTurn = new Map();   // pane -> { role, text } — most recent completed turn
-let convene = null;           // active convene: { question, expecting:Set, got:Map }
+let convene = null;           // active convene: { question, expecting:Set, reached:Set, got:Map }
 let lastForming = null;       // last committee synthesis (for "give to focus")
 
 function inv(cmd, args) { return window.__TAURI__.core.invoke(cmd, args); }
@@ -201,8 +201,10 @@ function ensureListeners() {
     const { pane, role, text } = e.payload;
     lastTurn.set(pane, { role, text });
     if (panes.has(pane)) panes.get(pane).unread = false;   // it came out of the pane's transcript, so there is one
-    // committee: capture a conscripted contributor's first assistant turn after broadcast
-    if (convene && role === 'assistant' && convene.expecting.has(pane) && !convene.got.has(pane)) {
+    // committee: capture a conscripted contributor's first assistant turn after the question came up in its transcript. What it says before that is
+    // about the job it was already on: the question waits in its queue until it gets there.
+    if (convene && role === 'user' && convene.expecting.has(pane) && isConveneQuestion(text, convene.question)) convene.reached.add(pane);
+    if (convene && role === 'assistant' && convene.reached.has(pane) && convene.expecting.has(pane) && !convene.got.has(pane)) {
       convene.got.set(pane, text);
       const p = panes.get(pane);
       if (p) p.el.classList.remove('convening');
@@ -962,6 +964,11 @@ function openConvene() {
 
 function cancelConvene() { document.getElementById('convbar').classList.remove('show'); }
 
+// A builder that has not got to the question by then is let go, so one long job cannot hold the convene open for good. One that has it is waited for.
+const CONVENE_REACH_MIN = 10;
+/** Is this message, as a builder's transcript holds it (it may be wrapped, and its line ends changed), the convene's question? */
+function isConveneQuestion(text, question) { return squeezeText(text).includes('FOCUSTHREAD:' + squeezeText(question.slice(0, 4000)).slice(0, RECEIPT_NEEDLE_CHARS)); }
+
 function broadcast() {
   const question = document.getElementById('convtext').value.trim();
   if (!question) { setStatus('nothing to convene around'); return; }
@@ -985,7 +992,13 @@ function broadcast() {
     });
   });
   if (!expecting.size) { setStatus(builders.length ? 'all other builders are busy — try again shortly' : 'no other builder to convene'); return; }
-  convene = { question, expecting, got };
+  const reached = new Set();
+  convene = { question, expecting, got, reached };
+  setTimeout(() => {
+    for (const pid of [...expecting]) {
+      if (convene && convene.expecting === expecting && !reached.has(pid)) stopWaitingFor(pid, 'pane ' + pid.slice(0, 8) + ' did not get to the question in ' + CONVENE_REACH_MIN + ' minutes');
+    }
+  }, CONVENE_REACH_MIN * 60000);
   setStatus('convening… 0/' + expecting.size + ' (the panes are answering live)');
 }
 

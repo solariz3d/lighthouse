@@ -698,8 +698,8 @@ t('a command that is defined but left out of the handler list reads as not regis
 });
 
 const CHAIN_FIELDS = ['open', 'lap', 'holder', 'age_ms', 'self_reported', 'also_open', 'unreadable'];
-/** Does the app's ChainState carry this field? */
-const carriesField = (rs, f) => new RegExp('\\b' + f + ':').test(rs);
+/** Does the app's ChainState carry this field? Read in the struct itself: other code has fields with these names. */
+const carriesField = (rs, f) => new RegExp('^\\s*(?:pub(?:\\([a-z]+\\))?\\s+)?' + f + ':', 'm').test((/\bstruct ChainState \{([\s\S]*?)\n\}/.exec(rs) || ['', ''])[1]);
 
 t('main.rs still exposes chain_state as a command with the fields this reads', () => {
   const rs = readAppSrc();

@@ -581,6 +581,14 @@ function Format-Hold($leaf, $h) {
   if ($h.Expired) { return ("HOLD EXPIRED {0}: {1} until {2} -- nothing written for it; renew it with a ruling or lift it" -f $leaf, $h.Ruling, $h.Until) }
   return ("HELD     {0}: {1}{2}" -f $leaf, $h.Ruling, $(if ($h.Until) { " until $($h.Until)" } else { '' }))
 }
+# IS THIS COMMAND ONE OF THE ROOM'S HOOKS? By where its file is, not by its name alone: session-start.js or stop.js is a name a person's own hook can
+# have, and that one was re-pointed at the room's copy, or dropped from its group, and stopped running. The room's files are only ever in an install
+# (.claude\shell, whatever folder in it) or in a checkout (consonance\hooks, dev\shell), on this path or an older one, with either slash.
+# The separator before the name matters: stop.js is the end of sourced-stop.js (2026-08-17 11:59, a destroyed registration).
+function Test-RoomHook([string]$command, [string]$leaf) {
+  return ($command -match ('[\\/](?:\.claude[\\/]shell[\\/](?:[^"\\/]+[\\/])*|consonance[\\/]hooks[\\/]|dev[\\/]shell[\\/](?:(?:hooks|lib)[\\/])?)' + [regex]::Escape($leaf) + '(?![\w.-])'))
+}
+
 $heldLeaf = @{}   # leaf -> its hold here, read by the file loop, both registration loops and the -Check report
 foreach ($f in $files) { $hh = Get-HoldHere $f; if ($hh) { $heldLeaf[(Split-Path -Leaf $f.To).ToLower()] = $hh } }
 
@@ -944,6 +952,7 @@ if ($Check) {
             $qs = [regex]::Matches($h.command, '"([^"]*)"')
             if ($qs.Count -gt 0) { $sp2 = $qs[$qs.Count - 1].Groups[1].Value } else { $sp2 = $h.command.Trim() }
             $lf = (Split-Path -Leaf $sp2).ToLower()
+            if ($lf -and $mfToLeaf.ContainsKey($lf) -and -not (Test-RoomHook $h.command $lf)) { continue }   # a person's own hook with that name
             if ($lf) { $liveLeaf[$lf] = ("{0,-16} {1}" -f $p.Name, $sp2) }
           }
         }
@@ -1131,8 +1140,8 @@ function New-HookCommand($entry) {
   return ('"{0}" "{1}"' -f $exe, $path)
 }
 
-# Does an existing command line refer to this managed FILE, wherever it currently points?
-# Matched on the leaf name so a registration aimed at the repo working tree — or at the old flat
+# Does an existing command line refer to this managed FILE, in an install or a checkout, wherever that is (Test-RoomHook)?
+# Matched on the leaf name there so a registration aimed at the repo working tree — or at the old flat
 # layout — is recognised as the same hook and RE-POINTED rather than duplicated. That case is
 # real: sourced-stop.js and findings-return.js were hand-registered at repo paths on 2026-08-15.
 # THE SEPARATOR IS LOAD-BEARING. The first version matched the bare leaf name and shipped a real
@@ -1147,7 +1156,7 @@ function New-HookCommand($entry) {
 # managed filename is a suffix of another is now safe by construction rather than by luck.
 function Test-SameHook($command, $entry) {
   $leaf = Split-Path -Leaf $entry.Rel
-  return ($command -match ('[\\/]' + [regex]::Escape($leaf)))
+  return (Test-RoomHook $command $leaf)
 }
 
 if ($NoRegister) {
