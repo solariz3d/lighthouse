@@ -5410,3 +5410,85 @@ mod failed_start_tests {
         }
     }
 }
+
+/// Faults that are open: each row is red until its fault is fixed.
+#[cfg(test)]
+mod open_fault_tests {
+    use super::*;
+
+    /// The app's folders pointed at a scratch root of this test's own.
+    fn scratch(tag: &str) -> (DirsGuard<'static>, crate::test_scratch::Scratch) {
+        let serial = DirsGuard::take();
+        let root = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_open_fault_{tag}_{}", std::process::id())));
+        for d in ["room", "instances", "data"] {
+            fs::create_dir_all(root.join(d)).expect("scratch");
+        }
+        *DIRS.lock().unwrap_or_else(|e| e.into_inner()) = Some(Dirs {
+            room: root.join("room").join("BOOT.md").display().to_string(),
+            instances: root.join("instances").display().to_string(),
+            data: root.join("data").display().to_string(),
+        });
+        (serial, root)
+    }
+    const PANE: &str = "77777777-7777-4777-8777-777777777777";
+
+    /// The time is counted by running the real paste with a counted sleep; which lock it holds and how the typing command runs are
+    /// read from the source, because both take the app's own state. A plain command runs where the window's messages are handled.
+    #[test]
+    fn typing_never_waits_on_a_message_being_pasted_into_a_pane() {
+        let held = std::cell::Cell::new(false);
+        let waited = std::cell::Cell::new(0u128);
+        let mut out: Vec<u8> = Vec::new();
+        let _ = deliver_if_clear(
+            &mut |f| {
+                held.set(true);
+                let r = f(&mut out);
+                held.set(false);
+                r
+            },
+            &mut || None,
+            &mut |d| if held.get() { waited.set(waited.get() + d.as_millis()) },
+            &"a line of a message\n".repeat(300),
+            true,
+        );
+        assert!(!out.is_empty(), "nothing was pasted, so nothing was timed");
+        let src = crate::read_app_src().expect("read own source").replace("\r\n", "\n");
+        let body = |head: &str| src.split(&format!("\n{head}")).nth(1).unwrap_or_else(|| panic!("{head} is not defined")).split("\n}\n").next().unwrap().to_string();
+        let holds_every_pane = body("fn write_into_pane(").split("deliver_if_clear(").nth(1).expect("the paste").contains("recover(panes.0.lock())");
+        let typing_on_the_window = src.contains("#[tauri::command]\nfn pty_write(") && body("fn pty_write(").contains("recover(panes.0.lock())");
+        assert!(
+            waited.get() < 100 || !(holds_every_pane && typing_on_the_window),
+            "the paste keeps the lock on every pane for up to {} ms, and a key typed in any pane waits for that lock on the window's own thread",
+            waited.get()
+        );
+    }
+
+    /// The length is set, not written: the file only has to be as long as one that has grown for weeks.
+    #[test]
+    fn the_launch_sweep_leaves_no_kept_panes_raw_log_at_a_quarter_gigabyte() {
+        const LONG: u64 = 256 * 1024 * 1024;
+        let (_serial, _root) = scratch("raw_log");
+        set_pane_kept(PANE.into(), "C:\\somewhere".into(), "a pane".into(), true);
+        fs::create_dir_all(capture_dir()).unwrap();
+        fs::File::create(capture_path(PANE)).unwrap().set_len(LONG).unwrap();
+        gc_captures();
+        let now = fs::metadata(capture_path(PANE)).map(|m| m.len()).unwrap_or(0);
+        assert!(now < LONG, "a kept pane's raw log is still {now} bytes after the launch sweep, and nothing else in the app shortens it");
+    }
+
+    #[test]
+    fn a_map_that_is_there_and_cannot_be_read_is_never_called_unwritten() {
+        let (_serial, root) = scratch("map");
+        fs::write(data_dir().join("letters.json"), format!("{{\"{PANE}\": \"A\"}}")).unwrap();
+        fs::create_dir_all(data_dir().join("map")).unwrap();
+        let cwd = root.join("instances").join("sibling-7777");
+        fs::create_dir_all(&cwd).unwrap();
+        let brief = || intake_with_map(PANE, &cwd.display().to_string());
+        let map = own_map_path("A");
+        assert!(map.starts_with(root.join("data")), "the map is not the scratch one: {}", map.display());
+        fs::write(&map, "# A's map\n").unwrap();
+        assert!(brief().contains("Your map: by path"), "a readable map is not named, so the row below would prove nothing");
+        fs::write(&map, b"# A's map\n\na caf\xe9, saved in an old code page\n").unwrap();
+        assert!(!brief().contains("not written yet"), "one byte that is not UTF-8, and the seat is told it has recorded no findings");
+    }
+}
