@@ -16321,8 +16321,8 @@ fn send_esc_and_settle(app: &AppHandle, pane_id: &str) -> Result<(Duration, bool
 fn interrupt_marker(msg: &str) -> Option<&'static str> {
     let rest = INTERRUPT_TAGS.iter().find_map(|t| msg.strip_prefix(t))?;
     let mut rest = rest.trim_start();
-    // an optional lap id: `L` and 3 or 4 digits, whole
-    if let Some(after_l) = rest.strip_prefix('L') {
+    // an optional lap id: `L` or `D` (the machine that minted it) and 3 or 4 digits, whole
+    if let Some(after_l) = rest.strip_prefix('L').or_else(|| rest.strip_prefix('D')) {
         let n = after_l.chars().take_while(|c| c.is_ascii_digit()).count();
         if (3..=4).contains(&n) && !after_l[n..].starts_with(|c: char| c.is_alphanumeric()) {
             rest = &after_l[n..];
@@ -16858,6 +16858,24 @@ mod l295_interrupt_rule_tests {
         assert_eq!(interrupt_marker("[librarian:LIB] L295, STOP the run"), Some("STOP"));
         assert_eq!(interrupt_marker("[chair:MAIN] L295 — HOLD"), Some("HOLD"));
         assert_eq!(interrupt_marker("[chair:MAIN] —é STOP"), None, "a multibyte head neither panics nor matches past a non-word");
+    }
+
+    // A lap id opens with the letter of the machine that minted it, so a desktop lap's order opens with D. It is a STOP all the
+    // same, and to a busy pane with an empty composer it is Esc, then the message.
+    #[test]
+    fn a_stop_that_opens_with_a_desktop_lap_id_interrupts_a_busy_pane() {
+        assert_eq!(interrupt_marker("[chair:MAIN] D123 STOP the push"), Some("STOP"));
+        assert_eq!(interrupt_marker("[librarian:LIB] D123 same lap: HOLD the merge"), Some("HOLD"));
+        assert_eq!(interrupt_marker("[chair:MAIN] D1234, STOP"), Some("STOP"), "four digits, as with L");
+        let stop = "[chair:MAIN] D123 STOP the push";
+        assert!(interrupt_marker(stop).is_some() && !supersedes(stop), "a STOP, never an ordinary order that waits for a git step");
+        assert_eq!(interrupt_decision(PaneGate::Working, Composer::Empty, false, true), Interrupt::EscThenDeliver);
+    }
+    #[test]
+    fn an_id_of_any_other_shape_is_still_the_first_word() {
+        for m in ["[chair:MAIN] D12 STOP", "[chair:MAIN] D12345 STOP", "[chair:MAIN] X123 STOP", "[chair:MAIN] D123x STOP", "[chair:MAIN] d123 STOP"] {
+            assert_eq!(interrupt_marker(m), None, "{m}");
+        }
     }
 
     #[test]
