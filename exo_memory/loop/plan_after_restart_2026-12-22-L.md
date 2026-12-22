@@ -12,7 +12,7 @@ The list at the top of `exo_memory/loop/map_code_audit_2026-12-22-L.md`, plus th
 What it brings: Rust tests in 83.2 s, from 1,178.9 s (A, p-l398-rustsuite-A, GREEN, not landed yet). So a full Rust run stops being the thing a lap waits on.
 
 ## The order, and why it changed
-At 02:14 the order was: fixes, then the split. Better: **a few small fixes, the split, then the big fixes.** 58 of the 114 findings that break or risk something are in main.rs, and only one builder can hold that file. Fixes first means five builders wait on one. Split first means the big fixes go side by side. The cost: the waiting-messages fault lives one lap longer. It has not been seen here since 12-01.
+At 02:14 the order was: fixes, then the split. Better: **a few small fixes, the split, then the big fixes.** 58 of the 114 findings that break or risk something are in main.rs, and only one builder can hold that file. Fixes first means five builders wait on one. Split first means the big fixes go side by side. The cost: the waiting-messages fault lives one lap longer. No failed delivery is on the board since 12-01, but a message dropped by closing the app leaves no row, so nobody can say it has not happened. Until lap 2: close the app only when nothing is waiting.
 
 ## Lap 1: open the code up (six pieces, no shared files)
 | Piece | Files | Done when |
