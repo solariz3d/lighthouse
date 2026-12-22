@@ -22,7 +22,7 @@ At 02:14 the order was: fixes, then the split. Better: **a few small fixes, the 
 | 3. Buttons | ui/term.js, ui/app.js | the role chip leaves the fixed seats alone; ✕ then wake works; Convene asks only the builders; F5 brings the panes back. |
 | 4. Launcher | launch.ps1, restore-main.ps1, rebuild-on-close.ps1 | a changed map file never blocks opening; a damaged exe says so. |
 | 5. Tools that delete or replace | landing-train, scratch, janitor, state-sync, heavy-run | each looks before it removes, and refuses when what it finds is newer than its list. |
-| 6. Hooks and the shared helper | consonance/hooks, dev/shell, install.ps1 | one file for the data folder, settings and machine name, carried by the installer; the gaps listed in the full findings, each with a row that shows it. |
+| 6. Hooks and the shared helper | consonance/hooks, dev/shell, install.ps1 | one file for the data folder, settings and machine name, carried by the installer; the gaps listed in the full findings, each with a row that shows it. The delete gate, held out of L398 with 8 blocking cases: O's smaller design, starting from those cases. |
 Hard part of piece 1: 29 places in main.rs read main.rs as text, and so do JS tests (send-gate, graph-write-gate, gen-consumer, jev-module, lap-row and maybe more). Give them one helper that reads all the app's files, first, or the move breaks tests while the app still works.
 
 ## Lap 2: nothing gets lost (on the new files, side by side)
