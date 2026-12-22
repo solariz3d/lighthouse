@@ -1,0 +1,6 @@
+not ok 1 - a landing hand-back of the lap that is not this packet's own is a landing had, on an edit too; its own hand-back in means it has 
+not ok 2 - the pass is read from this machine's ledger as the app reads it: a piece is in once it has handed on, green or red, under the reg
+not ok 3 - a second pass starts with nothing in; one that extends the first neither waits for its pieces again nor counts them as in; a piec
+# tests 3
+# pass 0
+# fail 3

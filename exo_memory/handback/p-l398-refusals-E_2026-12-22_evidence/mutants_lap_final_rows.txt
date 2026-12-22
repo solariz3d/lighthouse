@@ -1,0 +1,58 @@
+control (unmutated copy) tier-gate.test.js + tier-gate.lap.test.js     pass 108 fail 0
+control (unmutated copy) dispatch-gate.test.js                         pass 81 fail 0
+96 A the landing rule holds no dated packet                            pass 103 fail 5  CAUGHT by 5 direct row(s), e.g. "a landing that carries the line does not count against the lap's one: the end la"
+97 A a new landing packet given an earlier date is not judged          pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "older landing packets are not re-judged: one that exists under an earlier date p"
+98 A an existing earlier landing packet is re-judged                   pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "older landing packets are not re-judged: one that exists under an earlier date p"
+99 A the title is not read: any packet named for a landing is one      pass 106 fail 2  CAUGHT by 2 direct row(s), e.g. "near misses pass: another lap's landing packet beside it, and a builder's packet"
+100 A a piece's own packet named for its landing is a landing packet   pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "near misses pass: another lap's landing packet beside it, and a builder's packet"
+101 A no packet is a landing packet                                    pass 95 fail 13  CAUGHT by 13 direct row(s), e.g. "a lap's first landing packet passes; a second one beside it is refused, naming t"
+102 A a re-landing is not read                                         pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a landing packet is read by its name and its title: a re-landing is one, and a l"
+103 A only the first line is the title                                 pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a landing packet is read by its name and its title: a re-landing is one, and a l"
+104 A the MID-LAP LANDING line does not let it through                 pass 105 fail 3  CAUGHT by 3 direct row(s), e.g. "the MID-LAP LANDING line lets a second landing through; the form's own blanks, a"
+105 A any MID-LAP LANDING line passes                                  pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "the MID-LAP LANDING line lets a second landing through; the form's own blanks, a"
+106 A the form's own blanks pass                                       pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "the MID-LAP LANDING line lets a second landing through; the form's own blanks, a"
+107 A a fenced MID-LAP LANDING line counts                             pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "the MID-LAP LANDING line lets a second landing through; the form's own blanks, a"
+108 A "on origin/main" and words before "because" are not read         pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "the MID-LAP LANDING line lets a second landing through; the form's own blanks, a"
+109 A a landing with the line still counts against the lap             pass 106 fail 2  CAUGHT by 2 direct row(s), e.g. "a landing that carries the line does not count against the lap's one: the end la"
+110 A the hand-back of a landing with the line still counts            pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a landing that carries the line does not count against the lap's one: the end la"
+111 A other landing packets are not read                               pass 100 fail 8  CAUGHT by 8 direct row(s), e.g. "a lap's first landing packet passes; a second one beside it is refused, naming t"
+112 A an edit is judged against later siblings again                   pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "an edit to a packet that was already the lap's landing is not un-admitted by a l"
+113 A an edit that only now makes it the landing is admitted           pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "an edit to a packet that was already the lap's landing is not un-admitted by a l"
+114 A landing hand-backs are not read                                  pass 104 fail 4  CAUGHT by 4 direct row(s), e.g. "a landing that carries the line does not count against the lap's one: the end la"
+115 A a hand-back of another lap counts                                pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a landing hand-back of the lap that is not this packet's own is a landing had, o"
+116 A its own landing in is not history                                pass 106 fail 2  CAUGHT by 2 direct row(s), e.g. "a landing hand-back of the lap that is not this packet's own is a landing had, o"
+117 A a new file may have landed already                               pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "the hook judges an Edit of a landing packet once an early landing's hand-back is"
+118 A a hand-back dated before the packet is its own                   pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a hand-back that reads as a new landing packet's own is an earlier landing's: a "
+119 A another lap's landing packet counts                              pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "near misses pass: another lap's landing packet beside it, and a builder's packet"
+120 A the packet is its own sibling                                    pass 105 fail 3  CAUGHT by 3 direct row(s), e.g. "near misses pass: another lap's landing packet beside it, and a builder's packet"
+121 A a landing packet with no lap read is refused                     pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "where the rule cannot know, it allows: a landing packet whose LAP line is not re"
+122 A a hand-back whose name only starts like a landing counts         pass 108 fail 0  SURVIVED
+123 A a re-landing's hand-back is not read                             pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a landing hand-back of the lap that is not this packet's own is a landing had, o"
+124 A the hook does not run the landing rule                           pass 105 fail 3  CAUGHT by 3 direct row(s), e.g. "the hook refuses a Write of a second landing packet beside the lap's first, and "
+125 A the hook does not pass the prior to the landing rule             pass 106 fail 2  CAUGHT by 2 direct row(s), e.g. "the hook refuses a Write of a new landing packet into a pass its ledger shows pa"
+126 A the hook reads no folder on a Write or an Edit                   pass 106 fail 2  CAUGHT by 2 direct row(s), e.g. "the hook refuses a Write of a second landing packet beside the lap's first, and "
+127 A the hook reads no folder for a packet named at a commit          pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "the hook judges an Edit of a landing packet once an early landing's hand-back is"
+128 A the hook reads no folder for a packet staged at a commit         pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "the hook judges an Edit of a landing packet once an early landing's hand-back is"
+129 A a landing packet written new into a pass partly in is allowed    pass 106 fail 2  CAUGHT by 2 direct row(s), e.g. "its other work is still out: a landing packet written new into a pass that is pa"
+130 A an edit, or a first commit, is judged against the pass           pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "its other work is still out: a landing packet written new into a pass that is pa"
+131 A the packet written as the lap opens is refused                   pass 106 fail 2  CAUGHT by 2 direct row(s), e.g. "its other work is still out: a landing packet written new into a pass that is pa"
+132 A a landing packet written when everything is in is refused        pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "its other work is still out: a landing packet written new into a pass that is pa"
+133 A the hook does not read the pass                                  pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "the hook refuses a Write of a new landing packet into a pass its ledger shows pa"
+134 A the pass is read under the lap id, not the packet's ledger id    pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "the hook refuses a Write of a new landing packet into a pass its ledger shows pa"
+135 A a red hand-on leaves its piece out                               pass 106 fail 2  CAUGHT by 2 direct row(s), e.g. "the pass is read from this machine's ledger as the app reads it: a piece is in o"
+136 A hand-ons under an earlier registration of the lap count          pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a second pass starts with nothing in; one that extends the first neither waits f"
+137 A the registrations a graph extends are not followed               pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a second pass starts with nothing in; one that extends the first neither waits f"
+138 A another lap's registration and hand-ons are read                 pass 106 fail 2  CAUGHT by 2 direct row(s), e.g. "the pass is read from this machine's ledger as the app reads it: a piece is in o"
+139 A a graph file saved since its registration is read as the pass    pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "the pass is read from this machine's ledger as the app reads it: a piece is in o"
+140 A a piece below a red is waited for                                pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a second pass starts with nothing in; one that extends the first neither waits f"
+141 A only the first piece below a red is dropped                      pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a second pass starts with nothing in; one that extends the first neither waits f"
+142 A what handed on before an extension counts as in now              pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a second pass starts with nothing in; one that extends the first neither waits f"
+143 A what handed on before an extension is waited for again           pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a second pass starts with nothing in; one that extends the first neither waits f"
+144 A the registrations a graph extends are followed one step only     pass 107 fail 1  CAUGHT by 1 direct row(s), e.g. "a second pass starts with nothing in; one that extends the first neither waits f"
+
+applied 49 / caught 48 / NOT APPLIED 0   (1 survived)
+lap exit 1
+
+--- row 122 again, after its row in tier-gate.lap.test.js was strengthened (the piece name now reads as a foreign landing without the seat rule) ---
+122 A a hand-back whose name only starts like a landing counts         pass 107 fail 1  CAUGHT by 1 direct row(s)
+applied 1 / caught 1 / NOT APPLIED 0   (0 survived)

@@ -1,0 +1,81 @@
+L382 12-15T11:50:42 open / app open | out axle,reflectread,reflect,desert | app left axle,reflectread,reflect,desert 
+L385 12-16T07:00:43 open / app open | out spawn,keptscreen | app left spawn,keptscreen 
+L385 12-16T07:05:10 REFUSE / app partly | out spawn | app left spawn 
+L385 12-16T07:18:49 all-in / app PASS-OVER | out  | app left  
+L385 12-16T09:06:58 open / app open | out band-scout,resume-field,keptscreen-2 | app left band-scout,resume-field,keptscreen-2 
+L385 12-16T09:07:07 REFUSE / app partly | out resume-field,keptscreen-2 | app left resume-field,keptscreen-2 
+L385 12-16T09:14:16 open / app open | out band-scout,resume-field,keptscreen-2,intake-caps | app left band-scout,resume-field,keptscreen-2,intake-caps 
+L385 12-16T09:14:31 REFUSE / app partly | out resume-field,keptscreen-2,intake-caps | app left resume-field,keptscreen-2,intake-caps 
+L385 12-16T09:15:51 REFUSE / app partly | out keptscreen-2,intake-caps | app left keptscreen-2,intake-caps 
+L385 12-16T09:20:07 open / app open | out band-scout,resume-field,keptscreen-2,intake-caps,guards,portable,unaddressed | app left band-scout,resume-field,keptscreen-2,intake-caps,guards,portable,unaddressed 
+L385 12-16T09:23:21 REFUSE / app partly | out band-scout,resume-field,keptscreen-2,intake-caps,guards,unaddressed | app left band-scout,resume-field,keptscreen-2,intake-caps,guards,unaddressed 
+L385 12-16T09:25:51 REFUSE / app partly | out band-scout,resume-field,keptscreen-2,intake-caps,guards | app left band-scout,resume-field,keptscreen-2,intake-caps,guards 
+L385 12-16T09:27:08 REFUSE / app partly | out band-scout,resume-field,keptscreen-2,guards | app left band-scout,resume-field,keptscreen-2,guards 
+L385 12-16T09:27:57 REFUSE / app partly | out band-scout,resume-field,guards | app left band-scout,resume-field,guards 
+L385 12-16T09:29:06 REFUSE / app partly | out band-scout,resume-field | app left band-scout,resume-field 
+L386 12-16T11:11:04 open / app open | out ringtexts,sweep | app left ringtexts,sweep 
+L386 12-16T11:15:57 REFUSE / app partly | out ringtexts | app left ringtexts 
+L386 12-16T11:17:16 all-in / app PASS-OVER | out  | app left  
+L388 12-16T11:49:02 open / app open | out tips,letters,baseline,briefs,mapform,carry | app left tips,letters,baseline,briefs,mapform,carry 
+L388 12-16T11:51:55 REFUSE / app partly | out letters,baseline,briefs,mapform,carry | app left letters,baseline,briefs,mapform,carry 
+L388 12-16T11:53:19 REFUSE / app partly | out letters,briefs,mapform,carry | app left letters,briefs,mapform,carry 
+L388 12-16T11:53:49 REFUSE / app partly | out briefs,mapform,carry | app left briefs,mapform,carry 
+L388 12-16T11:55:40 REFUSE / app partly | out briefs,carry | app left briefs,carry 
+L388 12-16T11:57:12 REFUSE / app partly | out carry | app left carry 
+L388 12-16T12:04:54 all-in / app PASS-OVER | out  | app left  
+L388 12-16T12:13:43 open / app open | out briefs-2 | app left briefs-2 
+L388 12-16T12:15:11 all-in / app PASS-OVER | out  | app left  
+L389 12-16T12:18:41 open / app open | out follow,band | app left follow,band 
+L389 12-16T12:27:34 REFUSE / app partly | out follow | app left follow 
+L389 12-16T12:31:55 all-in / app PASS-OVER | out  | app left  
+L390 12-16T12:38:10 open / app open | out pin | app left pin 
+L390 12-16T12:39:39 all-in / app PASS-OVER | out  | app left  
+L391 12-16T13:15:55 open / app open | out stamp,names,cap,digest,visit,falsifier | app left stamp,names,cap,digest,visit,falsifier 
+L391 12-16T13:19:20 REFUSE / app partly | out stamp,cap,digest,visit,falsifier | app left stamp,cap,digest,visit,falsifier 
+L391 12-16T13:21:48 REFUSE / app partly | out stamp,digest,visit,falsifier | app left stamp,digest,visit,falsifier 
+L391 12-16T13:22:36 REFUSE / app partly | out stamp,digest,visit | app left stamp,digest,visit 
+L391 12-16T13:26:36 REFUSE / app partly | out digest,visit | app left digest,visit 
+L391 12-16T13:27:43 REFUSE / app partly | out visit | app left visit 
+L391 12-16T13:28:01 all-in / app PASS-OVER | out  | app left  
+L392 12-21T06:45:01 open / app open | out axle,reflection,landed-pair,soundrender,tower,trace-read | app left axle,reflection,landed-pair,soundrender,tower,trace-read 
+L392 12-21T06:47:38 REFUSE / app partly | out axle,reflection,landed-pair,soundrender,tower | app left axle,reflection,landed-pair,soundrender,tower 
+L392 12-21T06:48:11 REFUSE / app partly | out axle,reflection,soundrender,tower | app left axle,reflection,soundrender,tower 
+L392 12-21T06:57:48 REFUSE / app partly | out axle,reflection,soundrender | app left axle,reflection,soundrender 
+L392 12-21T06:58:20 REFUSE / app partly | out reflection,soundrender | app left reflection,soundrender 
+L392 12-21T07:40:10 REFUSE / app partly | out soundrender | app left soundrender 
+L392 12-21T07:41:08 all-in / app PASS-OVER | out  | app left  
+L393 12-21T07:47:14 open / app open | out frame,tools,testpiece,readfirst,blockout,stills | app left frame,tools,testpiece,readfirst,blockout,stills 
+L393 12-21T08:17:59 REFUSE / app partly | out frame,tools,testpiece,blockout,stills | app left frame,tools,testpiece,blockout,stills 
+L393 12-21T08:19:47 REFUSE / app partly | out tools,testpiece,blockout,stills | app left tools,testpiece,blockout,stills 
+L393 12-21T08:20:20 open / app partly | out tools,testpiece,blockout,stills,hubstills,driveread | app left tools,testpiece,blockout,stills,hubstills,driveread 
+L393 12-21T08:20:31 REFUSE / app partly | out testpiece,hubstills,driveread | app left testpiece,hubstills,driveread 
+L393 12-21T08:39:16 REFUSE / app partly | out hubstills,driveread | app left hubstills,driveread 
+L393 12-21T08:42:04 REFUSE / app partly | out driveread | app left driveread 
+L393 12-21T08:48:43 open / app partly | out driveread,seam,blockout2,stills2 | app left driveread,seam,blockout2,stills2 
+L393 12-21T08:52:43 open / app partly | out driveread,seam,blockout2,stills2,drivetest | app left driveread,seam,blockout2,stills2,drivetest 
+L393 12-21T08:52:47 REFUSE / app partly | out driveread,blockout2,stills2,drivetest | app left driveread,blockout2,stills2,drivetest 
+L393 12-21T08:54:25 REFUSE / app partly | out blockout2,stills2,drivetest | app left blockout2,stills2,drivetest 
+L393 12-21T09:17:14 REFUSE / app partly | out blockout2,stills2 | app left blockout2,stills2 
+L393 12-21T09:54:56 REFUSE / app partly | out stills2 | app left stills2 
+L393 12-21T10:14:48 all-in / app PASS-OVER | out  | app left  
+L393 12-21T10:56:38 open / app open | out relabel | app left relabel 
+L393 12-21T10:58:07 all-in / app PASS-OVER | out  | app left  
+L395 12-21T11:21:28 open / app open | out meter,readguard,handbar,fixedstart,masking,reader | app left meter,readguard,handbar,fixedstart,masking,reader 
+L395 12-21T11:29:14 REFUSE / app partly | out meter,readguard,handbar,fixedstart,reader | app left meter,readguard,handbar,fixedstart,reader 
+L395 12-21T11:29:42 REFUSE / app partly | out meter,readguard,handbar,reader | app left meter,readguard,handbar,reader 
+L395 12-21T11:31:22 REFUSE / app partly | out meter,readguard,handbar | app left meter,readguard,handbar 
+L395 12-21T11:31:39 REFUSE / app partly | out readguard,handbar | app left readguard,handbar 
+L395 12-21T11:35:29 REFUSE / app partly | out handbar | app left handbar 
+L395 12-21T11:45:12 all-in / app PASS-OVER | out  | app left  
+L396 12-21T12:44:59 open / app open | out meterfix,readerfix | app left meterfix,readerfix 
+L396 12-21T12:46:18 REFUSE / app partly | out readerfix | app left readerfix 
+L396 12-21T12:47:23 all-in / app PASS-OVER | out  | app left  
+L397 12-21T12:59:30 open / app open | out switch,client,paneverb,read | app left switch,client,paneverb,read 
+L397 12-21T13:03:04 REFUSE / app partly | out client,paneverb,read | app left client,paneverb,read 
+L397 12-21T13:04:47 REFUSE / app partly | out paneverb,read | app left paneverb,read 
+L397 12-21T13:27:51 REFUSE / app partly | out read | app left read 
+L397 12-21T13:37:02 all-in / app PASS-OVER | out  | app left  
+L398 12-22T07:02:18 open / app open | out rules,rustsuite,jssuite,refusals,deletegate,leftovers | app left rules,rustsuite,jssuite,refusals,deletegate,leftovers 
+L398 12-22T07:20:38 REFUSE / app partly | out rustsuite,jssuite,refusals,deletegate,leftovers | app left rustsuite,jssuite,refusals,deletegate,leftovers 
+L398 12-22T07:25:08 REFUSE / app partly | out rustsuite,jssuite,refusals,deletegate | app left rustsuite,jssuite,refusals,deletegate 
+L400 12-22T07:43:53 open / app open | out lock,selfinstall | app left lock,selfinstall 

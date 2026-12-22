@@ -1,0 +1,8 @@
+ON DISK: 144 packets dated 2026-12-08 or later; old gate deny 32, new gate deny 32; tier answer changed 0 (allow->deny 0, deny->allow 0); landing packets 13, landing rule deny 0
+  packet_l398_deletegate_2026-12-22.md: old allow, new tier allow, landing allow (not a landing packet)
+  packet_l398_jssuite_2026-12-22.md: old allow, new tier allow, landing allow (not a landing packet)
+  packet_l398_land_2026-12-22.md: old allow, new tier allow, landing allow
+  packet_l398_leftovers_2026-12-22.md: old allow, new tier allow, landing allow (not a landing packet)
+  packet_l398_refusals_2026-12-22.md: old allow, new tier allow, landing allow (not a landing packet)
+  packet_l398_rules_2026-12-22.md: old allow, new tier allow, landing allow (not a landing packet)
+  packet_l398_rustsuite_2026-12-22.md: old allow, new tier allow, landing allow (not a landing packet)

@@ -1,0 +1,12 @@
+ok 1 - a landing packet is read by its name and its title: a re-landing is one, and a line above the title does not hide it
+not ok 2 - a landing hand-back of the lap that is not this packet's own is a landing had, on an edit too; its own hand-back in means it has landed
+not ok 3 - a landing that landed nothing is not the lap's landing: a hand-back that says HOLD does not count, nor does the packet it belongs to
+not ok 4 - its other work is still out: a landing packet written new into a pass that is partly in is refused, naming what is out; the lap's opening p
+not ok 5 - the pass is read from this machine's ledger: a piece is in once it has handed on, green or red, under the lap's newest registration or one 
+not ok 6 - the hook refuses a Write of a new landing packet into a pass its ledger shows partly in, and does not judge a commit of one by the pass
+not ok 7 - the hook judges an Edit of a landing packet once an early landing's hand-back is in, and a commit that carries a second landing packet
+not ok 8 - the advice is a line that would pass: a named-wrong packet is told to name it first, one that touches a prove-it area is not told check it,
+not ok 9 - after a miss an Amended section may still raise to prove it without a name; a cut-down to check it may keep a "no", one to just do it may n
+# tests 9
+# pass 1
+# fail 8
