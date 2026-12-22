@@ -6,25 +6,11 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const { project } = require('../../lib/fixture.js');
-const { FRAME } = require('../../lib/hubworld.js');
+const { HUB } = require('../../lib/standinhub.js');
 const { pick, lightsOf, ALL } = require('./run.js');
 
 const P = project();
 process.env.CONSONANCE_HEAVY_RUN_TOKEN = 'check';   // a stand-in hub is no heavy run
-const HUB = {
-  'src/export/kn5write.js': 'exports.writeKn5 = () => Buffer.from("car");\n',
-  'app/home/controller.js': 'window.T180Home = { createHomeController: () => ({ state: { cars: [{ id: "a" }] }, scan: async () => {}, selectCar() {} }) };\n',
-  'app/home/demo.js': 'window.T180HomeDemo = () => ({ invoke: async () => ({}) });\n',
-  'app/home/world/idlecam.js': 'export function make(shots, base) {\n  const room = () => 0, ctxNow = () => 0, measuresOf = () => 0, evOf = () => 0, poseOf = (s) => ({ pos: [s.at, 0, 0], dir: [0, 0, 1], fov: 40 });\n' + FRAME + '    return null; };\n  return frame;\n}\n',
-  'app/home/world/outside/desert.js': 'export function build(shade) {\n  const group = 1, land = { at: () => 5 }, areas = { settled: async () => { window.__settled = (window.__settled || 0) + 1; }, info: () => ({ areas: { dam: {} }, failed: {} }) };\n  return { group, areas, land, };\n}\n',
-  'app/home/world/world.js': `import { make } from './idlecam.js'; import { build } from './outside/desert.js';
-build({ busy: () => false }); let clock = new URLSearchParams(location.search).get('solarClock');
-const frame = make(Array.from({ length: 12 }, (_, i) => ({ name: 's' + i, at: i })));
-customElements.define('t180-world', class extends HTMLElement { async connect() {
-  const c = document.createElement('canvas'); c.width = 320; c.height = 180; c.style.width = '100%'; this.append(c); const g = c.getContext('2d'), W = this.W = { n: 14, restDone: 1, drawnWhole: 1, camera: { position: { toArray: () => this.at || [0, 0, 0] }, fov: 40 }, solar: { info: () => ({}), clock: (d) => { clock = d; } } };
-  const draw = () => { const p = frame(0, 0, 1); if (p) { this.at = p.pos; g.fillStyle = 'rgb(' + (new Date(clock).getHours() * 10) + ',' + (Math.abs(Math.round(p.pos[0])) % 200) + ',90)'; g.fillRect(0, 0, 320, 180); } requestAnimationFrame(draw); }; draw(); } });
-`,
-};
 P.commit(HUB, 'hub');
 const has = (dir, f) => fs.existsSync(path.join(dir, f)) && fs.statSync(path.join(dir, f)).size > 500;
 
