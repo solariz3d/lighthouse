@@ -14,7 +14,7 @@ fn claude_bin() -> String {
 
 // ---- embedded interactive claude panes (Stage 2: multi-pane workspace) ----
 struct PtySession {
-    writer: Box<dyn Write + Send>,
+    input: PaneInput,
     master: Box<dyn MasterPty + Send>,
     killer: Box<dyn portable_pty::ChildKiller + Send + Sync>,
     /// P-LEAVE §2.7 D-1: the seat's process, kept so the close can WAIT on it. The killer's return value is not
@@ -28,6 +28,54 @@ struct PtySession {
     flight: Option<sync_launch::Flight>,
 }
 struct Panes(Mutex<HashMap<String, PtySession>>);
+
+/// One pane's terminal, for whoever writes into it. A message holds it from its paste to its Enter, so no key lands between them; it
+/// is this pane's alone, so nothing else waits on that.
+type SharedWriter = Arc<Mutex<Box<dyn Write + Send>>>;
+
+/// One pane's way in: its terminal, and the line of keys waiting to go into it. The typing command puts keys in the line and returns
+/// at once, whatever the terminal is doing (a message being pasted, a child that has stopped reading). One thread writes them, in the
+/// order they were typed. It ends with the session, which holds the only sender.
+struct PaneInput {
+    writer: SharedWriter,
+    keys: std::sync::mpsc::Sender<(String, Instant)>,
+}
+
+/// An Enter that waited in the line keeps its distance from the keys before it, up to this. The page sends a paste and, after a pause,
+/// its Enter; written together, the Enter is eaten.
+const ENTER_KEEPS_BACK: Duration = Duration::from_millis(100);
+
+impl PaneInput {
+    fn new(writer: Box<dyn Write + Send>) -> PaneInput {
+        let writer: SharedWriter = Arc::new(Mutex::new(writer));
+        let (keys, line) = std::sync::mpsc::channel::<(String, Instant)>();
+        let terminal = writer.clone();
+        std::thread::spawn(move || {
+            let mut before: Option<(Instant, Instant)> = None; // the keys before these: when typed, when written
+            for (data, typed) in line {
+                if let (true, Some((was_typed, was_written))) = (data == "\r", before) {
+                    let back = typed.saturating_duration_since(was_typed).min(ENTER_KEEPS_BACK);
+                    std::thread::sleep(back.saturating_sub(was_written.elapsed()));
+                }
+                {
+                    let mut w = harvest_guard::recover(terminal.lock());
+                    let _ = w.write_all(data.as_bytes());
+                    let _ = w.flush();
+                }
+                before = Some((typed, Instant::now()));
+            }
+        });
+        PaneInput { writer, keys }
+    }
+    fn type_keys(&self, data: String) {
+        let _ = self.keys.send((data, Instant::now()));
+    }
+}
+
+/// This pane's terminal. The pane list is held only to find it, never while anything is written.
+fn pane_writer(panes: &Panes, pane: &str) -> Result<SharedWriter, String> {
+    harvest_guard::recover(panes.0.lock()).get(pane).map(|s| s.input.writer.clone()).ok_or_else(|| "pane not found".to_string())
+}
 
 /// §2.9 B2-1: the ONE way a spawned session reaches Panes. The flight is taken out, the session inserted, the lock
 /// released, and only then the flight dropped — so a close waiting for the in-flight count to reach zero drains a map
@@ -702,7 +750,7 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
         on_pane_exit(&app, &pane_id, pid, code);
     });
 
-    Ok(PtySession { writer, master: pair.master, resumed: resume, killer, pid, image, flight: Some(flight) })
+    Ok(PtySession { input: PaneInput::new(writer), master: pair.master, resumed: resume, killer, pid, image, flight: Some(flight) })
 }
 
 #[derive(Clone, Serialize)]
@@ -1588,7 +1636,9 @@ fn start_fixed_seat_hand_off_watch(app: AppHandle, sid: &'static str) {
             }
             retire::AfterHandOff::Fresh => {
                 let outcome = fixed_seat_respawn_fresh(&app, sid);
-                if outcome.starts_with("left alone") {
+                if outcome.starts_with(NOT_NOW) {
+                    // something reached it while its brief was built: its session runs on, and the next tick decides again
+                } else if outcome.starts_with("left alone") {
                     retire::unmark(&data_dir(), sid);
                     chair_audit(&app, format!("{seat} could not go fresh: {outcome}; its marker is withdrawn, so the watch says this once"));
                 } else if outcome.starts_with("the respawn FAILED") {
@@ -1601,10 +1651,52 @@ fn start_fixed_seat_hand_off_watch(app: AppHandle, sid: &'static str) {
     });
 }
 
-/// L370 piece 8: end a fixed seat's session and start it fresh on its fixed id, `harmonia_respawn_fresh`'s sequence. The seat is in
-/// `reopening` from before the kill until the new session is in, so a ring to it then is held in its inbox (`hold_for_respawn`).
+/// A seat is being started again from `on` until this is dropped: it is in `reopening`, and every message for it is held in its inbox.
+/// Taken before the brief is built, which runs several git commands, one of them over the network. Dropped with the session still
+/// running (the start was called off), what it held goes in by the ordinary gate.
+struct SeatHold(String);
+impl SeatHold {
+    fn on(pane: &str) -> SeatHold {
+        harvest_guard::recover(reopening().lock()).insert(pane.to_string());
+        SeatHold(pane.to_string())
+    }
+}
+impl Drop for SeatHold {
+    fn drop(&mut self) {
+        harvest_guard::recover(reopening().lock()).remove(&self.0);
+    }
+}
+
+/// How an outcome begins when the start was called off because something reached the seat meanwhile.
+const NOT_NOW: &str = "not now";
+
+/// Asked with the seat held (`SeatHold`), just before its session is ended: is it still as its watch found it? A message that passed the
+/// gate before the hold may be going in, or he may have typed; ending the session then would lose it. What the hold itself keeps
+/// waiting does not count: it is for the new session.
+fn still_quiet(app: &AppHandle, sid: &str) -> bool {
+    // a paste under way ends before this lock is given, and any later one sees the hold
+    if let Ok(writer) = pane_writer(&app.state::<Panes>(), sid) {
+        drop(harvest_guard::recover(writer.lock()));
+    }
+    let (gate, composer_empty, _, _) = pane_state(&app.state::<PaneEmus>(), sid);
+    if gate != PaneGate::Ready || app.state::<Inbox>().in_hand(sid) {
+        return false;
+    }
+    let Some(tail) = close_small_tail(app, sid) else { return false };
+    if sid == HARMONIA_SID {
+        return harmonia_respawn_gate(true, 0, cut_at_handback::open_background_tasks(&tail).len());
+    }
+    let Some(marked) = retire::marked_at(&data_dir(), sid) else { return false };
+    let leaving = LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_IDLE;
+    retire::after_hand_off_in(&tail, marked, stamp_written_at(sid), composer_empty, 0, leaving, &delivered_into(sid)) == retire::AfterHandOff::Fresh
+}
+
+/// L370 piece 8: end a fixed seat's session and start it fresh on its fixed id, `harmonia_respawn_fresh`'s sequence. The seat is held
+/// (`SeatHold`) from before its brief is built until the new session is in, so a message to it then waits in its inbox.
 fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
     let Some(cwd) = fixed_seat_cwd(sid) else { return "left alone: not a fixed seat".into() };
+    let Some(claim) = claim_start(sid) else { return "left alone: another start of it is under way".into() };
+    let hold = SeatHold::on(sid);
     let transcript = PathBuf::from(home()).join(".claude").join("projects").join(encode_cwd(&cwd)).join(format!("{sid}.jsonl"));
     let intake = match sid {
         MAIN_SID => Some(main_intake_with_pulse(&cwd, &transcript)),
@@ -1612,7 +1704,6 @@ fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
         _ => None,
     };
     let Some(intake) = intake else { return "left alone: its brief is missing".into() };
-    let Some(claim) = claim_start(sid) else { return "left alone: another start of it is under way".into() };
     // asked, and the brief written, while the running session is still there to be left alone
     if let Err(why) = could_start(sid, &cwd, control_plane_up()) {
         return format!("left alone: it could not be started again ({why})");
@@ -1620,7 +1711,9 @@ fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
     if !write_intake(&cwd, &intake) {
         return "left alone: its brief could not be written".into();
     }
-    harvest_guard::recover(reopening().lock()).insert(sid.to_string());
+    if !still_quiet(app, sid) {
+        return format!("{NOT_NOW}: something reached it while its brief was built");
+    }
     end_session(app, sid); // its killed child lets go of the transcript before the move
     let attempt = StartAttempt::begin(app, sid);
     // D727: why it goes fresh, read before `retire_on_spawn` spends the marker
@@ -1658,7 +1751,7 @@ fn fixed_seat_respawn_fresh(app: &AppHandle, sid: &'static str) -> String {
             (format!("the respawn FAILED: {e}; its thread and its marker are back where they were and what waits is kept: ↻ or its tab starts it"), true)
         }
     };
-    harvest_guard::recover(reopening().lock()).remove(sid);
+    drop(hold);
     if failed {
         // D739: the pane let go of its hold, back to dead with its ↻ (ui/term.js `onPaneExit`), so nothing stays held for a child that never came
         let _ = app.emit("pane-exit", serde_json::json!({ "pane": sid, "code": serde_json::Value::Null, "action": "reopen_failed" }));
@@ -1754,16 +1847,19 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
 /// End Harmonia's session and start it fresh on its fixed id: the old child leaves the map and is killed, the intake is rewritten,
 /// the marker moves its transcript to the attic, and the new child goes in (`retire_respawn`'s sequence; no second tailer).
 fn harmonia_respawn_fresh(app: &AppHandle) -> String {
+    let Some(claim) = claim_start(HARMONIA_SID) else { return "left alone: another start of it is under way".into() };
+    let hold = SeatHold::on(HARMONIA_SID); // before its brief is built, as `fixed_seat_respawn_fresh`
     let Some(intake) = harmonia_intake() else { return "left alone: Harmonia's core is missing; the marker stands".into() };
     let cwd = harmonia_cwd();
-    let Some(claim) = claim_start(HARMONIA_SID) else { return "left alone: another start of it is under way".into() };
     if let Err(why) = could_start(HARMONIA_SID, &cwd, control_plane_up()) {
         return format!("left alone: it could not be started again ({why})");
     }
     if !write_intake(&cwd, &intake) {
         return "left alone: its brief could not be written".into();
     }
-    harvest_guard::recover(reopening().lock()).insert(HARMONIA_SID.to_string());
+    if !still_quiet(app, HARMONIA_SID) {
+        return "left alone: something reached it while its brief was built".into();
+    }
     end_session(app, HARMONIA_SID);
     let attempt = StartAttempt::begin(app, HARMONIA_SID);
     let retired = retire_on_spawn(HARMONIA_SID, &cwd);
@@ -1793,7 +1889,7 @@ fn harmonia_respawn_fresh(app: &AppHandle) -> String {
             format!("the respawn FAILED: {e}; Harmonia's thread and its marker are back where they were and what waits is kept: ↻ or its tab starts it")
         }
     };
-    harvest_guard::recover(reopening().lock()).remove(HARMONIA_SID);
+    drop(hold);
     out
 }
 
@@ -1897,9 +1993,8 @@ fn cleanup_sandbox(sandboxes: &State<PaneSandboxes>, pane: &str) {
 
 #[tauri::command]
 fn pty_write(panes: State<Panes>, pane: String, data: String) {
-    if let Some(s) = harvest_guard::recover(panes.0.lock()).get_mut(&pane) {
-        let _ = s.writer.write_all(data.as_bytes());
-        let _ = s.writer.flush();
+    if let Some(s) = harvest_guard::recover(panes.0.lock()).get(&pane) {
+        s.input.type_keys(data);
     }
 }
 
@@ -4543,10 +4638,10 @@ mod l370_fixed_seat_retire_tests {
     fn the_respawn_holds_the_seat_from_kill_to_insert() {
         let b = body(&src(), "fn fixed_seat_respawn_fresh(");
         let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
-        assert!(at("reopening().lock()).insert(") < at("end_session(app, sid)"));
+        assert!(at("SeatHold::on(sid)") < at("end_session(app, sid)"));
         assert!(at("end_session(app, sid)") < at("retire_on_spawn(sid, &cwd)"));
         assert!(at("retire_on_spawn(sid, &cwd)") < at("let resume = transcript.exists();"));
-        assert!(at("insert_pane(") < at("reopening().lock()).remove(sid)"));
+        assert!(at("insert_pane(") < at("drop(hold);"));
         assert!(b.contains("MAIN_SID => Some(main_intake_with_pulse(&cwd, &transcript))") && b.contains("LIBRARIAN_SID => librarian_intake()"));
     }
 
@@ -4639,37 +4734,8 @@ mod l370_fixed_seat_retire_tests {
     fn the_respawn_clears_its_hold_after_the_match_on_both_arms() {
         let s = src();
         let b = body(&s, "fn fixed_seat_respawn_fresh(");
-        assert_eq!(b.matches("reopening().lock()).remove(sid)").count(), 1, "one clear");
-        assert!(b.contains("    };\n    harvest_guard::recover(reopening().lock()).remove(sid);\n"), "the clear is the statement after the match");
-    }
-
-    /// L371 (A's read §4): a ring held through a fresh start that FAILS is refused by name and told to its sender, now, not forced
-    /// into nothing after the drain's 240 s. A lettered sender is named on the board (NotTold, D423), as the drain's refusals are.
-    #[test]
-    fn a_ring_held_through_a_failed_respawn_is_refused_and_its_sender_told() {
-        let t0 = Instant::now();
-        let i = Inbox::new();
-        i.push(MAIN_SID, "[librarian:LIB] L371 filed".into(), "L371 filed".into(), t0);
-        i.push(MAIN_SID, "[pane:C] p-x.md".into(), "p-x.md".into(), t0);
-        i.push(MAIN_SID, "[librarian:LIB] gone".into(), "gone".into(), t0);
-        assert!(i.withdraw_tail_if(MAIN_SID, "gone"));
-        let gate = pane_exit::ExitGate::Refuse(pane_exit::PaneExit { pid: None, code: None, at_ms: 0 });
-        let short = short_id(MAIN_SID);
-        let steps = refusals_after_failed_respawn(short, i.take_refused(MAIN_SID, gate, t0 + Duration::from_secs(3)));
-        assert_eq!(i.depth(MAIN_SID), 0, "nothing is left for the drain to force");
-        assert_eq!(steps.len(), 3, "{steps:?}");
-        let HeldAfterFailure::Refused { row, text, note } = &steps[0] else { panic!("{:?}", steps[0]) };
-        assert!(row.starts_with(&format!("REFUSED NOT DELIVERED -> {short} (queued 3s ago;")), "{row}");
-        // AMENDED D739 (the rule changed): a fresh start is no longer a lap close's, so the row no longer says "at lap close"
-        assert!(row.contains("its fresh start FAILED") && row.ends_with(": L371 filed"), "{row}");
-        assert_eq!(pane_exit::refusal_recipient(text), pane_exit::Recipient::Tell("LIB"), "its sender is told");
-        assert!(note.starts_with(&format!("[delivery, from the app — not the keeper] REFUSED: your message to {short} was not delivered.")), "{note}");
-        assert!(note.ends_with("The message: L371 filed"), "{note}");
-        assert_eq!(pane_exit::refusal_recipient(note), pane_exit::Recipient::Nobody, "a refusal note is never refused back");
-        let HeldAfterFailure::Refused { text, .. } = &steps[1] else { panic!("{:?}", steps[1]) };
-        assert_eq!(pane_exit::refusal_recipient(text), pane_exit::Recipient::NotTold("C"));
-        let HeldAfterFailure::Withdrawn(row) = &steps[2] else { panic!("{:?}", steps[2]) };
-        assert!(row.starts_with(&format!("WITHDRAWN NOT DELIVERED -> {short} (queued 3s ago")), "{row}");
+        assert_eq!(b.matches("drop(hold)").count(), 1, "one clear");
+        assert!(b.contains("    };\n    drop(hold);\n"), "the clear is the statement after the match");
     }
 
     /// AMENDED: the rule changed. What waited for a seat whose fresh start failed used to be refused; it is now kept for the next start.
@@ -4681,13 +4747,9 @@ mod l370_fixed_seat_retire_tests {
         let b = body(&s, "fn fixed_seat_respawn_fresh(");
         let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("no {n}"));
         assert!(at("(format!(\"the respawn FAILED") < at("), true)"), "the Err arm says it failed");
-        assert!(at("drop(attempt);") < at("reopening().lock()).remove(sid)"));
-        assert!(!b.contains("refuse_held_after_failed_respawn("), "what waited is refused instead of kept");
+        assert!(at("drop(attempt);") < at("drop(hold);"));
+        assert!(!b.contains("take_refused(") && !b.contains("refuse_"), "what waited is refused instead of kept");
         assert!(body(&s, "fn refuse_waiting_at_close(").contains(".take_refused("), "a close after it refuses what waited");
-        let r = body(&s, "fn refuse_held_after_failed_respawn(");
-        assert!(r.contains(".take_refused(sid, gate, Instant::now())"), "it takes what was held");
-        assert!(r.contains("refusals_after_failed_respawn(short_id(sid), held)"));
-        assert!(r.contains("tell_refused_sender(app, sid, &text, note);"), "its sender is told");
     }
 
     /// Every ring into the chair or the librarian holds for a respawn instead of refusing it as asleep.
@@ -5217,7 +5279,7 @@ mod failed_start_tests {
     #[test]
     fn a_closed_panes_senders_are_told_it_was_closed() {
         let r = body(&src(), "fn refuse_waiting_at_close(");
-        assert!(!r.contains("refuse_held_after_failed_respawn("), "the senders are told to reopen a pane that is closed");
+        assert!(!r.contains("its fresh start FAILED and it is not being reopened"), "the senders are told to reopen a pane that is closed");
         assert!(r.contains("failed_starts().lock()).remove(pane)"), "the closed pane still counts as waiting for its next start");
     }
 
@@ -5450,6 +5512,94 @@ mod keys_and_fresh_start_tests {
             "the paste keeps the lock on every pane for up to {} ms, and a key typed in any pane waits for that lock on the window's own thread",
             waited.get()
         );
+    }
+
+    /// A terminal that keeps what is written into it, each write with its time.
+    #[derive(Clone, Default)]
+    struct Kept(Arc<Mutex<Vec<(Instant, String)>>>);
+    impl Write for Kept {
+        fn write(&mut self, b: &[u8]) -> std::io::Result<usize> {
+            self.0.lock().unwrap().push((Instant::now(), String::from_utf8_lossy(b).into_owned()));
+            Ok(b.len())
+        }
+        fn flush(&mut self) -> std::io::Result<()> {
+            Ok(())
+        }
+    }
+    impl Kept {
+        /// What was written, once there are `n` writes.
+        fn after(&self, n: usize) -> Vec<(Instant, String)> {
+            let t0 = Instant::now();
+            while self.0.lock().unwrap().len() < n && t0.elapsed() < Duration::from_secs(10) {
+                std::thread::sleep(Duration::from_millis(5));
+            }
+            self.0.lock().unwrap().clone()
+        }
+    }
+
+    /// Types from a thread of its own, so typing that waits fails here and does not hang the run.
+    fn types(input: &Arc<PaneInput>, keys: &[&str]) {
+        let (done, wait) = std::sync::mpsc::channel();
+        let (input, keys) = (input.clone(), keys.iter().map(|k| k.to_string()).collect::<Vec<_>>());
+        std::thread::spawn(move || {
+            keys.into_iter().for_each(|k| input.type_keys(k));
+            let _ = done.send(());
+        });
+        assert!(wait.recv_timeout(Duration::from_secs(5)).is_ok(), "typing waited for the terminal");
+    }
+    fn pane(kept: &Kept) -> Arc<PaneInput> {
+        Arc::new(PaneInput::new(Box::new(kept.clone())))
+    }
+
+    #[test]
+    fn keys_typed_during_a_paste_do_not_wait_and_go_in_after_it_in_order() {
+        let kept = Kept::default();
+        let input = pane(&kept);
+        let mut paste = input.writer.lock().unwrap();
+        types(&input, &["h", "e", "l", "l", "o"]);
+        std::thread::sleep(Duration::from_millis(50));
+        assert!(kept.0.lock().unwrap().is_empty(), "a key went in during the paste");
+        paste.write_all(b"[the message]").unwrap();
+        drop(paste);
+        let all: String = kept.after(6).into_iter().map(|(_, s)| s).collect();
+        assert_eq!(all, "[the message]hello");
+    }
+
+    #[test]
+    fn a_pane_that_stopped_reading_holds_up_no_other_pane() {
+        let (stuck, kept) = (pane(&Kept::default()), Kept::default());
+        let other = pane(&kept);
+        let _never_read = stuck.writer.lock().unwrap();
+        types(&stuck, &["a"]);
+        types(&other, &["b"]);
+        assert_eq!(kept.after(1).len(), 1, "the other pane's key never went in");
+    }
+
+    /// The page pastes, waits, then sends the Enter. Both waited in the line here, and the Enter still comes after a pause.
+    #[test]
+    fn an_enter_that_waited_keeps_its_distance_from_the_paste_before_it() {
+        let kept = Kept::default();
+        let input = pane(&kept);
+        let busy = input.writer.lock().unwrap();
+        types(&input, &["\x1b[200~a line\x1b[201~"]);
+        std::thread::sleep(Duration::from_millis(80));
+        types(&input, &["\r"]);
+        std::thread::sleep(Duration::from_millis(30));
+        drop(busy);
+        let w = kept.after(2);
+        assert_eq!(w[1].1, "\r");
+        assert!(w[1].0.duration_since(w[0].0) >= Duration::from_millis(60), "the Enter came {:?} after the paste", w[1].0.duration_since(w[0].0));
+    }
+
+    #[test]
+    fn a_seat_is_held_until_the_hold_is_dropped_however_the_start_ends() {
+        let p = "d761-hold-seat";
+        let called_off = || {
+            let _hold = SeatHold::on(p);
+            assert!(respawning(p));
+        };
+        called_off();
+        assert!(!respawning(p), "a start that was called off holds the seat's messages for ever");
     }
 
     /// The brief is built with several git commands, one over the network. A message that arrives meanwhile must find the seat already
