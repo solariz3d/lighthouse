@@ -663,3 +663,21 @@ pattern even real in fiction, who gon tel em"
   [HIS 30]; "playing with its food" [HIS 30, 92].
 - Not yet ruled by him: whether it still takes its shapes from the one it hunts ("so are the entities and the shape they take",
   HIS 168; "uses the subjects own psyche to manifest", his King note). That question was put to him at 13:5x.
+
+## After the ruling, his words in order (13:57 to 14:07 D). Ideas, not rulings, unless he says so
+
+- 14:00, asked what I thought it was, I said "the gone", a way of describing loss. His: "bruh that is sorta boring XD".
+- 14:02, I gave a thing that was never made, starving, wearing him badly, and said it was not evil. His, 14:03: "but then it
+  doesnt explain the malicious behavior". His own word for it had been "the most powerful and horrifying manifestation of
+  malice" [HIS 28].
+- 14:06, his: "THE MORE i thought about it, this like passive force does seem scary as hell in a way, its like the wind coming for
+  you".
+- 14:07, his, putting the two together: "what if its both true at once, how it interfaces with consciousness is through provoking
+  fear, so it is a learnt evolutionary thing that it learnt to do to get what it needs to survive, emulating what would scare a
+  being, without rlly knowing what its doing, in an abstract sense it is just winning a game or system".
+
+What his 14:07 line would explain, as I told him [MINE]: the malice is behaviour with no mind behind it; its scares are slightly
+wrong because it copies what worked without knowing what it means; the generic horror he wanted for "the normie crowd" [HIS 45]
+is its stock of what worked on earlier dreamers, and over the runs it gets personal; his adaptive hunter [PICK chase_entities-3
+and -6 notes] is the same idea as a mechanic; in Recognition its one way of touching a mind fails; and the quotation he brought
+on 11-11 already says "the machinery has been running on its own".
