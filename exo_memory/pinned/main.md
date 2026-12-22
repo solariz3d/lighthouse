@@ -17,7 +17,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Before register_graph, check every sink against every land_gate. tests needs real JS tests, so a Rust-only sink goes under land_gates without tests. map and scope need a BASE worktree, even on a read-only node.
 - Re-registering re-delivers every root (graph.rs:873-877; roots go out at registration): ring the root pane a HOLD first. A replan by dispatch beats a re-registration when some nodes are already green.
 - lap-row mints the ledger id. Orders start "LAP: L384 (the LAP.md row) … LEDGER ID: Lnnn" with no lap param, or the dispatch gate refuses (L388-L390).
-- Owed, after a freeze: graph_gates.rs's header vs bases() on a non-base BASE line (A's read); COMMITTEE.md's "one line per repository" vs a graph based in another repo.
 
 ## Owed, held for his word (no busywork)
 - D724 leftovers: the soundrender guard leak, the stale "no water" row, the tower's in-frame pipeline flag, the trace's 120 s timers.
@@ -26,7 +25,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Worktree cleanup: with him via LIB; nothing moves until he says go.
 
 ## State, 12-19 11:3x D (D734-D739 detail is in this file's git history)
-- My call (E :15), in the packet: the chair is under the same rule: a dispatch in a turn his message began does not wipe it. Changes only on his word that "go" is forward motion.
 - Held for his word (D739 land :93-96): P's 18 prose-reader probe rows, heavy-run exit 0 with cargo off PATH (O §5), the graph-write hook's false match, BUILDING.md per-node heading (O §4).
 - Lessons held: check every path a packet asks a node to write against its allow + hand-back + evidence + map/<L>.md; any src-creating node holds MAP.md; a second node on a shared branch inherits the first's hand-back (use a new branch); reviews of the private gate keep probe paths in evidence.
 - Wide reads go to room-reader (the small bench).
@@ -35,21 +33,22 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - D733 stays open, parked at his order (map_recall_lighthouse_2026-12-18-D.md:10); its STALE line in check 7 is true.
 - A widening given on the board re-registers the graph in the same turn: the scope gate reads the graph, not the board (D745).
 - Held behind the pass loop, his order: recall pass 3 (meaning-based routes, his choice), D733 (5b minus piece 5), the two merges, lap 6's owed checks. E's C:/consonance-scratch/e-d734/replay/ delete is his word.
-- Packets that make a model call name the model (default fable since 12-18).
 
-- D749-D755 FILED 12-20 (detail in git history). The delete-gate rework from d752-gates2-O 593638f67: O worked the gate again in L398 and L401, so check what is left before routing it. Queue (3) is PARKED on his hand: he types `who are you` after a closed-app relaunch (falsifier_wake_who_2026-12-16.md). His, not routed: slider, launcher six, R3 STOP, fused-sense, design/films, harmonia/ ship-or-private, P's 122 evidence files on origin, all deletes and worktree cleanup.
+- Parked on his hand: he types `who are you` after a closed-app relaunch (falsifier_wake_who_2026-12-16.md). His, not routed: slider, launcher six, R3 STOP, fused-sense, design/films, harmonia/ ship-or-private, P's 122 evidence files on origin, all deletes and worktree cleanup.
 - Lessons: a record already on main is what the gates read; after a pass's one ring a later red is ledger-only, so look at the panes; two read rounds, then pull the item.
 
-## State, 12-21 D (D756-D758 filed)
-- .incoming-d758 (0709f4fe) staged on D, not installed. His, open: Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48).
-- Seven passes for one removal was the room's ceremony, not the work (his 22:59): a simple cut is one pane, one landing (L401's short pass: 16 min 31 s, dispatch to push). Harmonia's letter differs by machine: Q on L, R on D; landing hand-back paths say R on both.
+## State, 12-22 13:3x D
+- FILED: D759 (lap 2, nothing gets lost), 647bf58ee on origin/main; librarian's all-clear 13:28. Its app changes go live at his restart, hub closed; then look at typing in a pane, the X with a message waiting, one ordinary close.
+- OPEN: D761, lighthouse lap 3 (loop/map_lap3_2026-12-22-D.md). Round 1 is six reads: graph_D761.json, dee4faaed; A, B, C, O the audit by file, E the second audit, P three lists.
+- NEXT: when the four "open" lists are in, build round 2 from the map's C1 to C6 on main at that time. C5 ("retire" out of the names) goes last and alone. Two additions, each to be shown first: does Claude's "queued" line make a pane's box read as full, so a STOP is held (P, 13:23 to 13:27); would the state push on D refuse for files with no row (Harmonia, inferred). The builders' first three failing tests are the start of C1.
+- PAUSED: D760, the round hub, at his 13:22 word: lighthouse first. He said yes to the look at 13:23 (E_out). Graph at fdeee713a, landing packet packet_d760_landing_. No graph pass has rung. Work saved: A 271eeccd9 (spiral proven), B 791185c, C notes 67403e844, O c6f71e0ef, E C:/consonance-scratch/e-d760-eyes, P on p-d760-land. On resuming: the way in needs 21 to 23 m between two bays, and the ring grows a little from 14 cars (C's sums; A's S-bend not laid). Rulings: B draws the roof's top face, A the landing, C the underside and edge.
+- His, open: Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48). backup/pre-redact-73e1429: never push; keep or delete is his.
+- Open by default (his 06:42): held back only a real way into his machines until fixed, passwords, his email, other people's work.
 
-## State, 12-22 07:1x L (closed for the move to D)
-- NEXT: hold. No lap is open. Lap 2 is not planned and waits for his word. Start at loop/handoff_lighthouse_2026-12-22-L.md, then loop/collate_l401_2026-12-22-L.md ("Held for lap 2").
-- FILED: L398 738b67d79, L399 ae49799f0, L401 a749e16ab (two landings; main.rs is seven files). L401's app changes go live at each machine's next build, the first message to fresh seats among them.
-- Open by default (his 06:42, on O's record): "but why, you are protective over something that would benefit others?" I had written a packet that cut the gates' "not caught" notes. Held back only: a real way into his machines until fixed, passwords, his email, other people's work.
-- For lap 2, row 1b (a half-typed slash command reads as an empty box; the ignored test is in delivery.rs). My guess, not checked: a colour the gate does not know counts as a box it cannot read (waits 240 s, says it was forced), so a misread colour never holds a pane for good.
-- Correction: I called backup/pre-redact-73e1429 the only copy of the history before the rewrite; I looked on L only. Never push it; keep or delete is his (I lean keep).
+### Lessons, 12-22
+- Read main's newest commit AND the queue before registering: his shape changed twice in ten minutes while I wrote, and an early ring to the librarian caught it.
+- Two packets must never share a name: a node called "land" collided with the landing packet. Name the landing packet_<lap>_landing_.
+- A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
 ### Lessons, L401
 - My allow lists were too narrow twice (P 8 files, A 3). Before registering, run the list against the real diff; add what copies, counts or lists the files (mutants scripts, baselines, MAP, GATES).
