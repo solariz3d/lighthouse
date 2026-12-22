@@ -4141,3 +4141,57 @@ mod delivery_kept_tests {
         assert!(on < fin && fin < off, "on before the gates run, off after");
     }
 }
+
+/// Open faults, each shown by a test that is red until its fix lands.
+#[cfg(test)]
+mod still_open_tests {
+    use super::*;
+
+    /// A pane's gates can run for minutes after it was told "accepted", and it is free in that time: a new packet can start a turn in it.
+    /// When the gates then go green the pane is started fresh, and the turn begun since it handed on must stop that. The rule asks
+    /// "did a turn begin after the ring", so the ring's time has to be the hand_on's. `retire_after_ring` takes the time of the green.
+    #[test]
+    fn a_green_that_arrives_late_does_not_end_the_work_begun_since_the_hand_on() {
+        let (handed_on, green) = (1_797_966_000_000u64, 1_797_966_600_000u64); // ten minutes of gates
+        let began = chrono::DateTime::from_timestamp_millis(handed_on as i64 + 120_000).unwrap().to_rfc3339();
+        let newer = serde_json::json!({ "type": "user", "timestamp": began, "message": { "content": "[graph:D997 a→b] Your packet: p.md." } }).to_string();
+        assert!(crate::cut_at_handback::later_turn_began(&newer, handed_on), "control: timed from the hand_on, the newer work is seen");
+        assert!(!crate::cut_at_handback::later_turn_began(&newer, green), "control: timed from the green, it is not");
+        let warm = crate::read_src("src/warm.rs").unwrap().replace("\r\n", "\n");
+        let at = warm.find("\nfn retire_after_ring(").expect("retire_after_ring is gone");
+        let body = &warm[at..at + warm[at..].find("\n}\n").unwrap()];
+        assert!(!body.contains("let ring_ms = SystemTime::now()"), "the fresh start is timed from the green, so a turn begun while the gates ran is not seen and its session is ended");
+    }
+
+    /// An extension is refused while a hand_on of the lap runs its gates (`extension_ledger_problem`). A plain registration must be too:
+    /// the running hand_on would go on under the old file, deliver its next packet and write its green under a digest the new one never reads.
+    #[test]
+    fn a_lap_is_not_registered_again_while_a_hand_on_of_it_runs() {
+        let d = crate::test_scratch::root().join(format!("consonance_reregister_{}", std::process::id()));
+        std::fs::create_dir_all(d.join("exo_memory/loop")).unwrap();
+        let d = crate::test_scratch::Scratch::owning(d);
+        let rel = "exo_memory/loop/graph_D997.json";
+        let graph = serde_json::json!({ "lap": "D997", "base": { "C:/r": "abcdef1" }, "edges": [],
+            "nodes": [{ "id": "n1", "pane": "B", "packet": "exo_memory/loop/p.md", "handback": "exo_memory/handback/h.md", "allow": [], "tests": [] }] });
+        std::fs::write(d.join(rel), graph.to_string()).unwrap();
+        let open = serde_json::json!({ "lap": "D997", "stage": "chain", "chain": "dispatched", "holder": "panes", "at": 1 }).to_string();
+        let mut register = |at: u64| crate::graph_register::register_at(Some(&d), rel, Some(&open), &d, at, &mut |_: &[&str]| Ok("a".repeat(40)));
+        register(1).expect("control: with no hand_on running it registers");
+        assert!(claim("D997/n1"), "control: the hand_on is claimed");
+        let again = register(2);
+        unclaim("D997/n1");
+        assert!(again.is_err(), "registered beside a running hand_on: {again:?}");
+    }
+
+    /// A packet that is queued is put down as delivered. If its pane then exits with nothing reopening it, the queue refuses it, the
+    /// ledger still says delivered, and registering again sends nothing. Somebody has to be told, or the lap waits on it for ever.
+    #[test]
+    fn a_graph_packet_refused_after_it_was_queued_is_told_to_someone() {
+        use crate::pane_exit::{refusal_recipient, Recipient};
+        let n = |id: &str| Node { id: id.into(), pane: "B".into(), packet: "exo_memory/loop/p.md".into(), handback: "exo_memory/handback/h.md".into(), allow: vec![], tests: vec![] };
+        assert_eq!(refusal_recipient("[chair:MAIN] go"), Recipient::Tell("M"), "control: a refused chair order is told to the chair");
+        for text in [root_packet_message("D997", &n("a"), None), packet_message("D997", &n("a"), &n("b"), None)] {
+            assert_ne!(refusal_recipient(&text), Recipient::Nobody, "nobody hears that this was refused: {text}");
+        }
+    }
+}
