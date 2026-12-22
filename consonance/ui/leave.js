@@ -92,7 +92,7 @@
   // D317 part 2, pane E: THE X ASKS FIRST. The keeper, 2026-10-13 14:08: "if any seat or shell is working, and X is pressed,
   // ask again yes or no you know before close" (plan: exo_memory/loop/plan_close_confirm_2026-10-13.md). Rust decides WHETHER to
   // ask (B, main.rs): a seat whose gate is not Ready counts as working, and then the X emits `close-confirm`
-  //   { working: [{ label, gate }] }
+  //   { working: [{ label, gate }], compacting, waiting: [{ label, count }] or null (could not be read), ask: the question's number }
   // instead of starting the Leave. The question is shown in this same panel, so if the keeper closes, the Leave's own
   // screens take it over from here. [Keep working] is the default (focused, and what Escape does): it hides the question and
   // invokes nothing. [Close] invokes `leave_confirmed`, today's Leave unchanged, once however often it is pressed; refused, it
@@ -105,6 +105,10 @@
     if (asking) document.removeEventListener('keydown', asking.keydown);
     asking = null;
   }
+  // The app puts up a box of its own unless the page says, by number, that the question is on screen.
+  function shown(p) {
+    if (p && Number.isInteger(p.ask)) inv('close_confirm_shown', { ask: p.ask }).catch((e) => console.error('close_confirm_shown:', e));
+  }
   // the question's words and its list, written into their own elements, so a refresh rewrites them and nothing else
   function fill(p) {
     const list = p && Array.isArray(p.working) ? p.working.filter((w) => w && typeof w === 'object') : [];
@@ -115,19 +119,29 @@
     // An empty or malformed list still asks: Rust prevented the close, so showing nothing would leave the X doing nothing.
     // A's read (ruled 13:28Z): null is a run in flight whose seats to go Rust could not read from its ledger; it asks, and says so.
     const unknown = !!p && p.compacting === null;
+    const waiting = p && Array.isArray(p.waiting) ? p.waiting.filter((w) => w && Number.isInteger(w.count) && w.count > 0) : [];
+    const total = waiting.reduce((n, w) => n + w.count, 0);
+    const unread = !!p && p.waiting === null;
     body.querySelector('#closeconfirm-q').innerHTML = unknown
       ? 'Compacting is still running (how many seats are left could not be read). Close anyway?'
       : compacting
       ? `Compacting is still running (${compacting} ${compacting === 1 ? 'seat' : 'seats'} to go). Close anyway?`
       : list.length
       ? `${list.length} ${list.length === 1 ? 'seat is' : 'seats are'} working: ${labels.join(', ')}. Close Consonance and end ${list.length === 1 ? 'it' : 'them'}?`
+      : total
+      ? `${total} ${total === 1 ? 'message is' : 'messages are'} waiting: ${waiting.map((w) => `${w.count} for ${E(w.label || '(unnamed seat)')}`).join(', ')}. Close Consonance anyway?`
+      : unread
+      ? 'Whether messages are waiting could not be read. Close Consonance anyway?'
       : 'Some seats may be working. Close Consonance and end them?';
-    body.querySelector('#closeconfirm-list').innerHTML = list.map((w) => `<li>${E(w.label || '(unnamed seat)')}: ${E(w.gate || 'unknown')}</li>`).join('');
+    body.querySelector('#closeconfirm-list').innerHTML = list.map((w) => `<li>${E(w.label || '(unnamed seat)')}: ${E(w.gate || 'unknown')}</li>`)
+      .concat(waiting.map((w) => `<li>${E(w.label || '(unnamed seat)')}: ${w.count} ${w.count === 1 ? 'message' : 'messages'} waiting</li>`))
+      .concat(unread ? ['<li>Whether messages are waiting could not be read</li>'] : []).join('');
   }
   function ask(p) {
     if (asking) {   // already on screen: the list as it is now, in place
       fill(p);
       body.querySelector('#closeconfirm-keep').focus();
+      shown(p);
       return;
     }
     if (!root.hidden) return;   // a Leave screen is up: the Leave's own "busy" answers a second close
@@ -168,6 +182,7 @@
     asking = me;
     document.addEventListener('keydown', me.keydown);
     keep.focus();
+    shown(p);
   }
   window.__TAURI__.event.listen('close-confirm', (e) => ask(e.payload));
 
