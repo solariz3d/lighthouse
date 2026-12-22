@@ -30,7 +30,8 @@
 //   (e) WORKTREE the worktree ITSELF, in one of the OWNED folders (D319, exo_memory/loop/plan_worktree_cleanup_2026-10-13.md:33-38), when it is
 //       REMOVED  clean (no change, no untracked file), every patch of its HEAD is in main (`git cherry`: landed by cherry-pick under a new id
 //                counts), no commit of it is only on this machine, none is named only by the worktree's own history (its
-//                reflog goes with it), idle more than 24 h, holds no heavy-run lock, holds no link, and nobody works in
+//                reflog goes with it), its git folder holds only what git normally has there (GIT_OWN), idle more than 24 h,
+//                holds no heavy-run lock, holds no link, and nobody works in
 //                it (IN USE, below). Found up to three folders down (<lap>/wt). Plain `git worktree remove`, NEVER --force; the
 //                branch is kept, and each removal is logged to <data>/janitor.jsonl with its HEAD BEFORE it is made, and what came of it after, so
 //                `git worktree add` undoes it, one that failed half-way too. A worktree of
@@ -91,6 +92,11 @@ const WORK_DEPTH = 3;   // how far under an owned folder a worktree or a build f
 const CARGO_OWN = /^(CACHEDIR\.TAG|\.rustc_info\.json|\.rustdoc_fingerprint\.json|\.future-incompat-report\.json|\.cargo-lock|debug|release|doc|tmp|package|flycheck\d*)$/;
 const MKDTEMP_SUFFIX = /^[A-Za-z0-9]{6}$/;   // Node's mkdtemp appends exactly six of these
 const CARGO_TAG = 'Signature: 8a477f597d28d172789f06886806bc55';   // the first line of the CACHEDIR.TAG cargo writes in every target dir
+// (e) All that git normally has in a linked worktree's own folder. Whatever is not here keeps the worktree, so a state nobody thought of does too.
+// `refs` counts only while it is empty: git 2.40 makes none, newer git makes an empty one in every new worktree.
+const GIT_OWN = /^(HEAD|ORIG_HEAD|FETCH_HEAD|COMMIT_EDITMSG|index|gitdir|commondir|config\.worktree|logs\/HEAD|info\/sparse-checkout)$/;
+const GIT_OWN_DIRS = new Set(['logs', 'info', 'refs']);
+const ODD = 'something unusual in its git folder';
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', 'exo_memory']);
 // (b) and (c) are the ROOM's Claude projects only: the first dry run would have moved two logs of another project of the keeper's (brain-rot)
 const ROOM_PROJECT = /consonance|claude-instances/i;
@@ -280,9 +286,23 @@ function ownOnly(wt, gitDir) {
   const r = git(wt, ['rev-list', '--count', '--ignore-missing', '--stdin', '--not', '--branches', '--tags', '--remotes'], [...ids].join('\n') + '\n');
   return r.ok && /^\d+$/.test(r.out) ? Number(r.out) : null;
 }
+/** (e) The first thing in a linked worktree's own git folder that git does not normally keep there, by name, or null. A stopped rebase, merge or am
+ *  holds the only copy of an edit or a patch in such a thing, and git still calls the worktree clean. Unreadable counts as unusual. */
+function oddInGit(gitDir) {
+  const look = (dir, rel) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const name = rel + e.name;
+      if (!e.isDirectory()) { if (!GIT_OWN.test(name)) return name; continue; }
+      if (!GIT_OWN_DIRS.has(name)) return name;
+      const inside = look(path.join(dir, e.name), name + '/'); if (inside) return inside;
+    }
+    return null;
+  };
+  try { return look(gitDir, ''); } catch (_) { return '(it could not be read)'; }
+}
 /** (e) What a worktree's removal needs: worktreeFacts, plus HEAD, whether it is clean (untracked files count), its ignored files, and how many of
  *  its patches are NOT in main (`git cherry main HEAD`: a '+' line; null when git cannot say, which keeps it), and how many of its commits are
- *  only here (`onlyHere`: in neither main nor any remote branch; cherry never counts a merge; `ownOnly`, above). Unreadable to git: { git: false }. */
+ *  only here (`onlyHere`: in neither main nor any remote branch; cherry never counts a merge; `ownOnly`, above), and `odd`, above. Unreadable to git: { git: false }. */
 function removalFacts(wt) {
   const f = worktreeFacts(wt);
   if (!f.git) return f;
@@ -292,7 +312,7 @@ function removalFacts(wt) {
   const unlanded = ch.ok ? ch.out.split('\n').filter((l) => l.startsWith('+')).length : null;
   const only = f.branch ? git(wt, ['rev-list', '--count', 'HEAD', '--not', f.branch, '--remotes']) : { ok: false };
   const onlyHere = only.ok && /^\d+$/.test(only.out) ? Number(only.out) : null;
-  return { ...f, onlyHere, ownOnly: ownOnly(wt, f.gitDir), head, clean: st.ok && st.out === '', unlanded, ignored: ignoredKept(wt) };
+  return { ...f, onlyHere, ownOnly: ownOnly(wt, f.gitDir), odd: oddInGit(f.gitDir), head, clean: st.ok && st.out === '', unlanded, ignored: ignoredKept(wt) };
 }
 /** (e) The worktrees git knows of in a repository: [{ path, head, branch }], the main checkout first, as git lists it. */
 function listWorktrees(repo) {
@@ -425,7 +445,7 @@ function looseWhy(t, folder, lap, locks) {
 /** The plan: every candidate of every class, what would happen to it, and what is kept and why. Changes nothing. */
 function plan(opts = {}) {
   const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now();
-  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [], f: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {}, f: {} }, strays: [], ignored: [], unmatched: {}, notes: [], held: [], idle: [], unlapped: [] };
+  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [], f: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {}, f: {} }, strays: [], ignored: [], odd: [], unmatched: {}, notes: [], held: [], idle: [], unlapped: [] };
   const keep = (cls, why, p) => { (out.kept[cls][why] = out.kept[cls][why] || []).push(p); };
   // L363 C: asked last, of a candidate every other rule would act on, so `held` lists exactly what a hold saved
   const onHold = (cls, p) => { const h = holdOf(p); if (!h) return false; keep(cls, 'a hold', p); out.held.push({ cls, path: p, why: h.why, lap: h.lap, where: h.where }); return true; };
@@ -503,10 +523,11 @@ function plan(opts = {}) {
       : f.unlanded !== 0 ? 'patches not in main'
       : f.onlyHere !== 0 ? 'a commit only on this machine'
       : f.ownOnly !== 0 ? 'a commit only its own history names'
+      : f.odd !== null ? ODD
       : (s = survey(wt)).links ? 'a link inside'
       : now - Math.max(s.newest, f.touched || 0) < REMOVE_MIN_IDLE ? 'young'
       : null;
-    if (why) { keep('e', why, wt); continue; }
+    if (why) { keep('e', why, wt); if (why === ODD) out.odd.push({ path: wt, name: f.odd }); continue; }
     if (onHold('e', wt)) continue;
     if (!f.ignored || f.ignored.length) { keep('e', 'ignored files git would delete with it', wt); out.ignored.push({ path: wt, files: f.ignored || ['(git could not list them)'] }); continue; }
     going.add(wt);
@@ -672,6 +693,7 @@ function apply(p, opts = {}) {
         const s = survey(x.path), f = (o.removalFacts || removalFacts)(x.path), locks = heldLocks(o.dataDir);
         const changed = !f.git || !f.clean || f.unlanded !== 0 || f.onlyHere !== 0 || f.ownOnly !== 0 || s.links || now - Math.max(s.newest, f.touched || 0) < minAge.e || lockWhy(locks, x.path);
         if (changed) { res.skipped.push({ path: x.path, why: 'changed since the plan' }); continue; }
+        if (f.odd !== null) { skip(x, `its git folder holds ${f.odd}, which git does not normally keep there`); continue; }
         if (!f.ignored || f.ignored.length) { skip(x, 'holds ignored files git would delete with it: ' + (f.ignored || ['(git could not list them)']).slice(0, 3).join(', ')); continue; }
         const busy = usedSince(x);
         if (busy) { skip(x, busy + ' since the plan'); continue; }
@@ -716,6 +738,7 @@ function report(p, log = console.log) {
     const kept = Object.entries(p.kept[cls] || {}).map(([why, v]) => `${why} ${v.length}`).join(', ');
     if (kept) log(`      kept: ${kept}`);
     if (cls === 'e') for (const g of p.ignored || []) log(`      kept ${g.path}: ignored files git would delete with it: ${g.files.slice(0, 5).join(', ')}${g.files.length > 5 ? `, and ${g.files.length - 5} more` : ''}  (move them out, or remove the worktree by hand)`);
+    if (cls === 'e') for (const g of p.odd || []) log(`      kept ${g.path}: its git folder holds ${g.name}, which git does not normally keep there  (it can be the only copy of an edit, as when a rebase or merge stopped half-way: look before removing the worktree by hand)`);
     for (const h of (p.held || []).filter((y) => y.cls === cls)) log(`      held ${h.path}: ${h.why}${h.lap ? `  [${h.lap}]` : ''}`);
     for (const x of cls === 'a' ? [] : xs) log(`      ${x.act === 'move' ? 'move' : x.act === 'remove' ? 'git worktree remove' : 'delete'} ${x.path}  (${gb(x.bytes)} GB)${x.to ? ' → ' + x.to : ''}`);
   }

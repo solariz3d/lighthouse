@@ -121,6 +121,16 @@ const MUTANTS = [
   ['ledger (d)(f): no line before the act', SRC, "    ledger({ ['removing_' + kind]: x.path, ...facts });\n", ''],
   ['ledger (d)(f): one put back is not said', SRC, ' else not(r.why);', ''],
   ['ledger (d)(f): one partly deleted is not said', SRC, 'catch (e) { not(e.message); throw e; }', 'catch (e) { throw e; }'],
+  // ---- D763: only what git normally has in the worktree's own folder ----
+  ['(e) git folder: the plan does not ask what is unusual there', SRC, "      : f.odd !== null ? ODD\n", ''],
+  ['(e) git folder: the act does not ask', SRC, "        if (f.odd !== null) { skip(x, ", "        if (false) { skip(x, "],
+  ['(e) git folder: only names known to be dangerous count, not every other name', SRC, 'if (!GIT_OWN.test(name)) return name; continue; }', 'if (/AUTOSTASH/.test(name)) return name; continue; }'],
+  ['(e) git folder: an unusual folder does not count', SRC, 'if (!GIT_OWN_DIRS.has(name)) return name;', 'if (!GIT_OWN_DIRS.has(name)) continue;'],
+  ['(e) git folder: logs, info and refs are not looked into', SRC, "const inside = look(path.join(dir, e.name), name + '/'); if (inside) return inside;", ''],
+  ['(e) git folder: unreadable is taken for nothing unusual', SRC, "catch (_) { return '(it could not be read)'; }\n}\n/** (e) What a worktree's", "catch (_) { return null; }\n}\n/** (e) What a worktree's"],
+  ['(e) git folder: an empty refs keeps every worktree newer git makes', SRC, "new Set(['logs', 'info', 'refs'])", "new Set(['logs', 'info'])"],
+  ['(e) git folder: a sparse checkout keeps the worktree', SRC, '|info\\/sparse-checkout)$/', ')$/'],
+  ['(e) git folder: the report does not name what was found', SRC, 'if (why === ODD) out.odd.push({ path: wt, name: f.odd }); ', ''],
   // ---- the refusals ----
   ['refusal: D: is allowed', SRC, "if (driveOf(a) === 'D:\\\\') throw new Error(`janitor: refusing ${a}: D: is the USB stick`);", ''],
   ['refusal: a drive root is allowed', SRC, "if (!path.isAbsolute(a) || norm(a) === norm(path.parse(a).root)) throw", 'if (!path.isAbsolute(a)) throw'],

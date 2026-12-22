@@ -1274,3 +1274,80 @@ test('(e) a commit on a local branch that was never pushed keeps the worktree at
     assert.equal(fs.existsSync(w.wt), true);
   } finally { scratch.rm(s.root); }
 });
+
+// ---- D763: the worktree's own git folder may hold only what git normally has there ----
+const ODD = 'something unusual in its git folder';
+const gitDirOf = (w) => git(w.wt, 'rev-parse', '--absolute-git-dir');
+/** Kept at the plan and at the act, though git calls it clean; and both name `name`, the thing in the folder. */
+function keptFor(s, w, name) {
+  assert.equal(git(w.wt, 'status', '--porcelain'), '', 'control: git calls it clean'); ageWt(w.wt, 5);   // in this order: a status rewrites the index, which makes it young
+  const p = J.plan(s.opts()), lines = []; J.report(p, (l) => lines.push(l));
+  assert.deepEqual([paths(p.classes.e), p.kept.e[ODD]], [[], [w.wt]]);
+  assert.ok(lines.some((l) => l.includes(w.wt) && l.includes(name)), lines.join('\n'));
+  const r = actOn(s, { e: [entryE(s, w)] });
+  assert.equal(fs.existsSync(w.wt), true); assert.ok(whys(r).includes(name), whys(r));
+}
+
+test('(e) a rebase stopped with an autostash keeps the worktree: the edit is named only in its git folder', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-rebase', false); git(w.repo, 'merge', '-q', 'b-lap-rebase'); fs.writeFileSync(path.join(w.wt, 'a.txt'), 'my uncommitted edit');
+    git(w.wt, '-c', "sequence.editor=sed -i '1i break'", 'rebase', '-q', '-i', '--autostash', 'HEAD~1');
+    assert.equal(fs.existsSync(path.join(gitDirOf(w), 'rebase-merge', 'autostash')), true, 'control: the edit is set aside there');
+    keptFor(s, w, 'rebase-merge');
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a merge stopped with an autostash keeps the worktree', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-merge', true);
+    git(w.repo, 'checkout', '-q', '-b', 'side'); put(path.join(w.repo, 'side.txt')); git(w.repo, 'add', '.'); git(w.repo, 'commit', '-q', '-m', 'side'); git(w.repo, 'checkout', '-q', 'main');
+    git(w.wt, 'commit', '-q', '--allow-empty', '-m', 'own'); git(w.repo, 'merge', '-q', 'b-lap-merge'); fs.writeFileSync(path.join(w.wt, 'a.txt'), 'my uncommitted edit');
+    git(w.wt, 'merge', '-q', '--autostash', '--no-commit', '-s', 'ours', 'side');
+    assert.equal(fs.existsSync(path.join(gitDirOf(w), 'MERGE_AUTOSTASH')), true, 'control: the edit is set aside there');
+    keptFor(s, w, 'MERGE_AUTOSTASH');
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a git am that stopped on a patch keeps the worktree: the patch may be nowhere else', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-am', true), patch = path.join(s.root, 'x.patch');
+    fs.writeFileSync(patch, 'From ' + '0'.repeat(40) + ' Mon Sep 17 00:00:00 2001\nFrom: t <t@t>\nDate: Mon, 1 Jan 2024 00:00:00 +0000\nSubject: [PATCH] x\n\n---\n a.txt | 2 +-\n\ndiff --git a/a.txt b/a.txt\n--- a/a.txt\n+++ b/a.txt\n@@ -1 +1 @@\n-nomatch\n+b\n');
+    assert.throws(() => git(w.wt, 'am', '-q', patch)); fs.rmSync(patch);
+    assert.equal(fs.existsSync(path.join(gitDirOf(w), 'rebase-apply', '0001')), true, 'control: the patch is there');
+    keptFor(s, w, 'rebase-apply');
+  } finally { scratch.rm(s.root); }
+});
+
+for (const name of ['NAME_NOBODY_KNOWS', 'info/a-note.txt', 'logs/a-note.txt', 'refs/a-note.txt', 'an-empty-folder/']) test(`(e) a name nobody has heard of in its git folder keeps the worktree: ${name}`, () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-odd', true), at = path.join(gitDirOf(w), name);
+    if (name.endsWith('/')) fs.mkdirSync(at); else put(at);
+    keptFor(s, w, name.replace(/\/$/, ''));
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a git folder part of which cannot be read keeps the worktree', () => {
+  const s = sandbox(), real = fs.readdirSync;
+  try {
+    const w = repoWithWorktree(s, 'lap-shut-info', true), info = path.join(gitDirOf(w), 'info'); fs.mkdirSync(info); ageWt(w.wt, 5);
+    fs.readdirSync = (p, ...rest) => { if (path.resolve(String(p)) === path.resolve(info)) throw Object.assign(new Error('shut'), { code: 'EACCES' }); return real(p, ...rest); };
+    const p = J.plan(s.opts()); fs.readdirSync = real;
+    assert.deepEqual([paths(p.classes.e), p.kept.e[ODD]], [[], [w.wt]]);
+    assert.deepEqual(paths(J.plan(s.opts()).classes.e), [w.wt], 'control: readable, it goes');
+  } finally { fs.readdirSync = real; scratch.rm(s.root); }
+});
+
+test('GUARD (e) what git normally has in a worktree\'s folder does not keep it: a sparse checkout, a fetch, and the empty refs newer git makes', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-plain', true), gd = gitDirOf(w);
+    git(w.wt, 'sparse-checkout', 'set', '--no-cone', '/a.txt'); git(w.wt, 'fetch', '-q', w.repo, 'main'); git(w.wt, 'reset', '-q', '--hard'); fs.mkdirSync(path.join(gd, 'refs'), { recursive: true });
+    git(w.wt, 'commit', '-q', '--allow-empty', '-m', 'mine'); git(w.repo, 'merge', '-q', 'b-lap-plain'); ageWt(w.wt, 5);
+    for (const n of ['info/sparse-checkout', 'config.worktree', 'FETCH_HEAD', 'ORIG_HEAD', 'COMMIT_EDITMSG', 'refs']) assert.equal(fs.existsSync(path.join(gd, n)), true, 'control: ' + n);
+    assert.deepEqual(paths(J.plan(s.opts()).classes.e), [w.wt]);
+  } finally { scratch.rm(s.root); }
+});
