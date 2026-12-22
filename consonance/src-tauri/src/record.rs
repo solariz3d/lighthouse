@@ -2474,7 +2474,7 @@ mod one_reader_tests {
             src.split(&sig).nth(1).unwrap_or_else(|| panic!("fn {name} moved")).split("\n}\n").next().unwrap().to_string()
         };
         let insert = concat!("insert_", "pane(");
-        for name in ["pty_reopen", "on_pane_exit", "fixed_seat_respawn_fresh", "harmonia_respawn_fresh", "retire_respawn"] {
+        for name in ["pty_reopen", "on_pane_exit", "fixed_seat_respawn_fresh", "harmonia_respawn_fresh", "builder_respawn_fresh"] {
             let b = body(name);
             let ask = b.find(concat!("ensure_", "tailer(")).unwrap_or_else(|| panic!("{name}: a child is started and no reader is asked for"));
             assert!(ask < b.find(insert).unwrap_or_else(|| panic!("{name}: no insert")), "{name}: the reader is asked for after the child is in");

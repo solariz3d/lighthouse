@@ -422,7 +422,7 @@ pub fn register_graph_here(rel: &str, now: u64) -> Result<String, String> {
 // written, so it matches no allow and is refused (fail closed). A packet not on disk is skipped here: a root's is refused by
 // graph.rs `root_packet_problem`, and a later node's may be written before its delivery.
 // WHY THIS READ, and not the Allow: line alone: trim2's write was in prose, in a section every builder reads, so the Allow: lines
-// would have passed it. Not read: a bare file name with no folder (`retire.rs`), a path outside backticks, and a verb that follows
+// would have passed it. Not read: a bare file name with no folder (`fresh_start.rs`), a path outside backticks, and a verb that follows
 // its path; a review that finds a packet writing that way names it, and the scope gate still stands behind this check.
 
 const WRITE_VERBS: [&str; 14] = ["write", "commit", "append", "create", "add", "edit", "update", "put", "save", "copy", "move", "overwrite", "modify", "apply"];

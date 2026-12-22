@@ -4214,7 +4214,7 @@ const REFUSED_HEAD: &str = "REFUSED NOT DELIVERED -> ";
 /// marker an earlier ring of the same turn made (`had`) stands. `reply` is `gate_or_queue`'s.
 fn unmark_if_refused(data: &Path, sid: &str, had: bool, reply: &str) {
     if !had && reply.starts_with(REFUSED_HEAD) {
-        retire::unmark(data, sid);
+        fresh_start::unmark(data, sid);
     }
 }
 
@@ -4238,7 +4238,7 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
     }
     // D739: the librarian's ring to the chair is its hand-off forward; its watch starts it fresh once this turn has ended. Here,
     // before the queue return, so a ring held or queued at a busy chair is a hand-off too; a refused ring (above) marks nothing.
-    let had_mark = retire::marked_at(&data_dir(), LIBRARIAN_SID).is_some();
+    let had_mark = fresh_start::marked_at(&data_dir(), LIBRARIAN_SID).is_some();
     mark_after_hand_off(app, LIBRARIAN_SID, "hand-off: its ring to the chair");
     let msg = format!("[librarian:LIB] {text}");
     let msg = with_interrupt_note(msg); // L295: a STOP or HOLD asks the chair to say what was cut
@@ -4273,7 +4273,7 @@ fn librarian_call_exec(app: &AppHandle, text: &str) -> String {
         Err(e) => {
             // D740 (E's finding 1): the ring never reached the chair, so it was no hand-off; a mark an earlier ring of this turn made stands
             if !had_mark {
-                retire::unmark(&data_dir(), LIBRARIAN_SID);
+                fresh_start::unmark(&data_dir(), LIBRARIAN_SID);
             }
             chair_audit(app, format!("call_chair -> Main FAILED: {e}"));
             format!("delivery failed: {e}")
@@ -4385,7 +4385,7 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
                 p.push('…');
             }
             chair_audit(app, format!("call_chair {letter} -> COLLECTED (fanout, MAIN not woken): \"{p}\""));
-            retire_after_ring(app, letter, ring); // L368 landing, B's seam 2<->3: a held hand-back has landed, so it retires too
+            fresh_after_ring(app, letter, ring); // L368 landing, B's seam 2<->3: a held hand-back has landed, so it retires too
             return reply;
         }
         FanoutStep::Release(all) => {
@@ -4407,7 +4407,7 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
         // delivered one does, timed from this ring. Only when the ring is in the inbox: the gate's refusal of an exited seat returns
         // here too, and queues nothing.
         if app.state::<Inbox>().0.lock().is_ok_and(|m| m.get(dest).is_some_and(|q| q.iter().any(|it| it.text == msg))) {
-            retire_after_ring(app, letter, ring);
+            fresh_after_ring(app, letter, ring);
         }
         return queued;
     }
@@ -4423,7 +4423,7 @@ fn pane_call_chair_exec(app: &AppHandle, from: Option<&str>, text: &str) -> Stri
     match delivered {
         Ok(_) => {
             chair_audit(app, format!("call_chair {letter} -> Main [{receipt:?}]: \"{preview}\""));
-            retire_after_ring(app, letter, ring); // L368 piece 2: a builder's hand-back to the chair retires it (seam 2<->3)
+            fresh_after_ring(app, letter, ring); // L368 piece 2: a builder's hand-back to the chair retires it (seam 2<->3)
             ring_reply("Main", receipt)
         }
         Err(e) => {
@@ -4558,7 +4558,7 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
         if app.state::<Inbox>().mark_ring(dest, &msg, letter) {
             // Found in the inbox, so queued and not refused: a queued hand-back retires its builder as a delivered one does, timed
             // from this ring.
-            retire_after_ring(app, letter, text);
+            fresh_after_ring(app, letter, text);
         }
         return queued;
     }
@@ -4566,7 +4566,7 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
     let delivered = inject_to_pane(&panes, dest, &msg, &app.state::<PaneEmus>());
     if let Ok(Submit::Waiting) = delivered {
         app.state::<Inbox>().mark_ring(dest, &msg, letter);
-        retire_after_ring(app, letter, text);
+        fresh_after_ring(app, letter, text);
         return still_waiting(app, dest, &preview);
     }
     let receipt = match delivered {
@@ -4580,7 +4580,7 @@ fn pane_call_librarian_exec(app: &AppHandle, from: Option<&str>, text: &str) -> 
             chair_audit(app, counted_ring_row(letter, &format!("{receipt:?}"), &preview));
             // L218: a listed builder pane over the dial is cut once this hand-back's turn ends (nothing at all with the key empty).
             // L368 piece 2: unless the hand-back retires it: retire wins over the cut (the session is ending anyway).
-            if !retire_after_ring(app, letter, text) {
+            if !fresh_after_ring(app, letter, text) {
                 cut_at_handback_after_ring(app, letter, text);
             }
             ring_reply("Harmonia", receipt)
@@ -4808,9 +4808,9 @@ fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
     }
     // A landing ring marks Harmonia, and its watch starts it fresh once the ringing turn has ended. Here, before the queue return,
     // so a ring held or queued at a busy librarian marks it too; a refused ring (above, or at the gate below) marks nothing.
-    let had_mark = retire::marked_at(&data_dir(), HARMONIA_SID).is_some();
-    if retire::enabled(fs::read_to_string(config_path()).ok().as_deref()) && retire::is_handback_ring(text) {
-        if let Err(e) = retire::mark(&data_dir(), HARMONIA_SID, "landing ring") {
+    let had_mark = fresh_start::marked_at(&data_dir(), HARMONIA_SID).is_some();
+    if fresh_start::enabled(fs::read_to_string(config_path()).ok().as_deref()) && fresh_start::is_handback_ring(text) {
+        if let Err(e) = fresh_start::mark(&data_dir(), HARMONIA_SID, "landing ring") {
             chair_audit(app, format!("call_librarian [harmonia]: the landing marker could not be written ({e}); Harmonia goes fresh at lap close instead"));
         }
     }
@@ -4843,7 +4843,7 @@ fn harmonia_call_librarian_exec(app: &AppHandle, text: &str) -> String {
         Err(e) => {
             // it never reached the librarian, so it was no hand-off, as in `librarian_call_exec`
             if !had_mark {
-                retire::unmark(&data_dir(), HARMONIA_SID);
+                fresh_start::unmark(&data_dir(), HARMONIA_SID);
             }
             chair_audit(app, format!("call_librarian [harmonia] -> LIB FAILED: {e}"));
             format!("delivery failed: {e}")
@@ -6457,7 +6457,7 @@ mod workchain_row_tests {
         assert_eq!(address_row("committee", "call_chair"), None);
         let gate = body("src/mcp.rs", "async fn call_chair(", "\n    }\n");
         assert!(gate.contains("self.auth_address(\"call_chair\")"), "a pane is admitted only by an address row");
-        let refuse = gate.find("return Ok(self.refuse_retired_ring(\"call_chair\", &text));").expect("a pane is refused and told");
+        let refuse = gate.find("return Ok(self.refuse_withdrawn_ring(\"call_chair\", &text));").expect("a pane is refused and told");
         assert!(refuse < gate.find("ChairCmd::PaneCallChair { from: self.identity.clone()").unwrap(), "refused before the actuator");
         let exec = body("src/main.rs", "fn pane_call_chair_exec(", "\n}\n");
         assert!(exec.contains("address_row(\"committee\", \"call_chair\")"), "the destination is the table's");
@@ -6509,7 +6509,7 @@ mod workchain_row_tests {
         // seat with no row; the actuator refuses a pane's ring too, and the executor is the app's end ring alone.
         assert_eq!(address_row("committee", "call_librarian"), None);
         let gate = body("src/mcp.rs", "async fn call_librarian(", "\n    }\n");
-        let refuse = gate.find("return Ok(self.refuse_retired_ring(\"call_librarian\", &text));").expect("a pane is refused and told");
+        let refuse = gate.find("return Ok(self.refuse_withdrawn_ring(\"call_librarian\", &text));").expect("a pane is refused and told");
         assert!(refuse < gate.find("if !self.auth_address(\"call_librarian\") {").unwrap());
         assert!(gate.contains("ChairCmd::CallLibrarian { from: self.identity.clone(), text, reply: tx }"));
         let exec = body("src/main.rs", "fn pane_call_librarian_exec(", "\n}\n");
@@ -10500,10 +10500,10 @@ mod interrupted_status_tests {
 
 /// D739 (C): his 10:28 model. The chair and the librarian go fresh after their own hand-off (the chair's dispatch, the librarian's
 /// ring to the chair), at the end of the turn that sent it; talk never wipes them, the size never does, and the Third Place is never
-/// cut. The decision is `retire::after_hand_off` (its rows are in retire.rs); these pin who writes the marker and what the watch reads.
+/// cut. The decision is `fresh_start::after_hand_off` (its rows are in fresh_start.rs); these pin who writes the marker and what the watch reads.
 #[cfg(test)]
 mod d740_talk_wiring_tests {
-    //! D740: the hand-off watch reads what began the work (`retire::after_hand_off_in`, whose rows are `retire::d740_talk_tests`),
+    //! D740: the hand-off watch reads what began the work (`fresh_start::after_hand_off_in`, whose rows are `fresh_start::d740_talk_tests`),
     //! from the app's own record of what it wrote into each seat; and E's smaller findings in this file.
     use super::*;
 
@@ -10520,8 +10520,8 @@ mod d740_talk_wiring_tests {
     fn the_watch_reads_what_began_the_hand_off() {
         let b = body(&src(), "fn start_fixed_seat_hand_off_watch(");
         assert!(b.contains("let delivered = delivered_into(sid);"), "the record is read");
-        assert!(b.contains("retire::after_hand_off_in(&tail, marked, ended, composer_empty, inbox, leaving, &delivered)"), "the decision");
-        assert!(!b.contains("retire::after_hand_off(Some("), "a second decision beside it");
+        assert!(b.contains("fresh_start::after_hand_off_in(&tail, marked, ended, composer_empty, inbox, leaving, &delivered)"), "the decision");
+        assert!(!b.contains("fresh_start::after_hand_off(Some("), "a second decision beside it");
     }
 
     /// Every write the app makes into a seat is recorded, by either door, and only one whose text is the app's (never a composer
@@ -10572,9 +10572,9 @@ mod d740_talk_wiring_tests {
     fn a_ring_that_failed_to_reach_the_chair_takes_its_mark_back() {
         let b = body(&src(), "fn librarian_call_exec(");
         let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
-        assert!(at("let had_mark = retire::marked_at(&data_dir(), LIBRARIAN_SID).is_some();") < at("mark_after_hand_off(app, LIBRARIAN_SID,"));
+        assert!(at("let had_mark = fresh_start::marked_at(&data_dir(), LIBRARIAN_SID).is_some();") < at("mark_after_hand_off(app, LIBRARIAN_SID,"));
         let err = &b[at("Err(e) => {")..];
-        assert!(err.contains("if !had_mark {\n                retire::unmark(&data_dir(), LIBRARIAN_SID);"), "the failed write's arm");
+        assert!(err.contains("if !had_mark {\n                fresh_start::unmark(&data_dir(), LIBRARIAN_SID);"), "the failed write's arm");
     }
 
     /// E's finding 2: a marker standing when the app closed is withdrawn at the next launch: after a restart the app has no record
@@ -10585,16 +10585,16 @@ mod d740_talk_wiring_tests {
         for (f, sid) in [("fn spawn_main(", "MAIN_SID"), ("fn spawn_librarian(", "LIBRARIAN_SID")] {
             let b = body(&s, f);
             let w = b.find(&format!("withdraw_hand_off_at_launch({sid});")).unwrap_or_else(|| panic!("{f}"));
-            let r = b.find(&format!("retire_on_spawn({sid}, &cwd);")).unwrap();
+            let r = b.find(&format!("fresh_on_spawn({sid}, &cwd);")).unwrap();
             assert!(w < r, "{f}: withdrawn before the spawn reads the marker");
         }
         let data = std::env::temp_dir().join(format!("consonance-d740-launch-{}", std::process::id()));
         let _ = fs::remove_dir_all(&data);
         fs::create_dir_all(&data).unwrap();
         assert!(!withdraw_standing_marker(&data, "sid-l"), "no marker, nothing withdrawn");
-        retire::mark(&data, "sid-l", "hand-off: its ring to the chair").unwrap();
+        fresh_start::mark(&data, "sid-l", "hand-off: its ring to the chair").unwrap();
         assert!(withdraw_standing_marker(&data, "sid-l"));
-        assert_eq!(retire::marked_at(&data, "sid-l"), None);
+        assert_eq!(fresh_start::marked_at(&data, "sid-l"), None);
         let _ = fs::remove_dir_all(&data);
     }
 
@@ -10603,8 +10603,8 @@ mod d740_talk_wiring_tests {
     #[test]
     fn a_seat_left_alone_is_unmarked_once() {
         let b = body(&src(), "fn start_fixed_seat_hand_off_watch(");
-        let fresh = &b[b.find("retire::AfterHandOff::Fresh => {").unwrap()..];
-        assert!(fresh.contains("if outcome.starts_with(\"left alone\") {\n                    retire::unmark(&data_dir(), sid);"), "{fresh}");
+        let fresh = &b[b.find("fresh_start::AfterHandOff::Fresh => {").unwrap()..];
+        assert!(fresh.contains("if outcome.starts_with(\"left alone\") {\n                    fresh_start::unmark(&data_dir(), sid);"), "{fresh}");
         assert!(!body(&src(), "fn fixed_seat_respawn_fresh(").contains("the marker stands"), "the left-alone text says it stands");
     }
 
@@ -10612,9 +10612,9 @@ mod d740_talk_wiring_tests {
     /// spawn lets the pane's hold go.
     #[test]
     fn a_builders_fresh_start_tells_the_pane_before_the_new_child() {
-        let b = body(&src(), "fn retire_respawn(");
+        let b = body(&src(), "fn builder_respawn_fresh(");
         let at = |n: &str| b.find(n).unwrap_or_else(|| panic!("{n}"));
-        assert!(at("retire_on_spawn(pane, cwd)") < at("app.emit(\"pane-respawning\""));
+        assert!(at("fresh_on_spawn(pane, cwd)") < at("app.emit(\"pane-respawning\""));
         assert!(at("app.emit(\"pane-respawning\"") < at("spawn_claude_pane("));
         assert!(b.contains("\"action\": \"reopen_failed\""), "a failed spawn");
     }
@@ -11259,9 +11259,9 @@ mod refused_ring_marker_tests {
     fn marked_after(reply: &str, had: bool) -> bool {
         let data = crate::test_scratch::Scratch::owning(crate::test_scratch::root().join(format!("consonance_refused_ring_{}_{}", std::process::id(), Uuid::new_v4())));
         fs::create_dir_all(&*data).unwrap();
-        retire::mark(&data, "seat", "hand-off").unwrap();
+        fresh_start::mark(&data, "seat", "hand-off").unwrap();
         unmark_if_refused(&data, "seat", had, reply);
-        retire::marked_at(&data, "seat").is_some()
+        fresh_start::marked_at(&data, "seat").is_some()
     }
 
     #[test]

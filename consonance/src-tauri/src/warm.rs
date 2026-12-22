@@ -201,7 +201,7 @@ fn keep_warm_decision(
     KeepWarm::Ping
 }
 
-/// L391 4a: A SEAT THAT WENT FRESH IS STILL ON. Seats go fresh at hand-back and at lap close (`retire_respawn`): the same pane id,
+/// L391 4a: A SEAT THAT WENT FRESH IS STILL ON. Seats go fresh at hand-back and at lap close (`builder_respawn_fresh`): the same pane id,
 /// a new session with nothing said in it yet. Its transcript has no request, so it had no idle clock, and its last Stop stamp is the
 /// dead child's (older than the reopen, `gate_stamp`), so it read Unstamped: it was never pinged, and never visited. Its activation
 /// is the sticky `KeepWarmActivated`, keyed by pane id, so that part survives the respawn untouched. What it gets here, PURE:
@@ -1908,7 +1908,7 @@ fn handed_back_ms() -> u64 {
 /// so it is left alone when someone spoke to it since (`newer`), when a run of its own is still going (`open`, by id; None: its
 /// transcript could not be read, so nobody knows), and it is waited for while there is text in its box: sent, that text is newer work;
 /// cleared, the pane goes fresh; still there at the limit, the pane is left alone. PURE.
-fn retire_look(ended: bool, newer: bool, open: Option<&[String]>, box_empty: bool, waited: Duration, limit: Duration) -> cut_at_handback::Poll {
+fn fresh_look(ended: bool, newer: bool, open: Option<&[String]>, box_empty: bool, waited: Duration, limit: Duration) -> cut_at_handback::Poll {
     use cut_at_handback::Poll;
     if newer {
         return Poll::Drop("it was given newer work since it handed on".to_string());
@@ -1926,17 +1926,17 @@ fn retire_look(ended: bool, newer: bool, open: Option<&[String]>, box_empty: boo
 }
 
 /// L368 piece 2: a builder's hand-back ring retires it (plan :47, :50). Called after a delivered ring in both ring executors. A
-/// hand-back is told from a question by the L218 cut's own rule (`retire::is_handback_ring` is `cut_at_handback::at_ring`). Returns
+/// hand-back is told from a question by the L218 cut's own rule (`fresh_start::is_handback_ring` is `cut_at_handback::at_ring`). Returns
 /// true when the ring retired the pane, and the caller then skips the L218 cut: retire wins (the session is ending anyway).
 ///
 /// The marker is written at once, so a pane whose app closes before its turn ends still wakes fresh. Then, on its own thread, the
 /// ringing turn is waited out exactly as the cut waits for it, with the pane's deliveries held in the cut's own `pending_cuts` (a
-/// dispatch never lands in a session being retired), and the pane is started fresh on its own id (`retire_respawn`). A turn that
-/// never ends, newer work, a run of its own or a draft left in its box (`retire_look`) withdraws the marker, with a row. The fixed seats are never retired here: they
+/// dispatch never lands in a session being retired), and the pane is started fresh on its own id (`builder_respawn_fresh`). A turn that
+/// never ends, newer work, a run of its own or a draft left in its box (`fresh_look`) withdraws the marker, with a row. The fixed seats are never retired here: they
 /// retire at lap close and at the end of the sitting (the librarian rings `call_chair` too). Off under `"intake": "full"`.
-fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
+fn fresh_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
     const HOW: &str = "fresh at hand-back";
-    if !retire::enabled(fs::read_to_string(config_path()).ok().as_deref()) || !retire::is_handback_ring(text) {
+    if !fresh_start::enabled(fs::read_to_string(config_path()).ok().as_deref()) || !fresh_start::is_handback_ring(text) {
         return false;
     }
     let Some(pane) = read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(letter)).map(|(p, _)| p) else {
@@ -1949,14 +1949,14 @@ fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
         chair_audit(app, format!("{HOW} -> {letter}: left alone: no kept record, so no folder to wake it fresh in"));
         return false;
     };
-    if let Err(e) = retire::mark(&data_dir(), &pane, &format!("{HOW} -> {letter}")) {
+    if let Err(e) = fresh_start::mark(&data_dir(), &pane, &format!("{HOW} -> {letter}")) {
         chair_audit(app, format!("{HOW} -> {letter}: the marker could not be written ({e}); left to the cut"));
         return false;
     }
     let ring_ms = handed_back_ms();
     let Some(gen) = harvest_guard::recover(pending_cuts().lock()).begin(&pane, ring_ms) else {
         // it is being compacted before newer work, or by his click: a marker left standing would set that session aside at its next start
-        retire::unmark(&data_dir(), &pane);
+        fresh_start::unmark(&data_dir(), &pane);
         chair_audit(app, format!("{HOW} -> {letter}: left alone: a cut for it is already being sent"));
         return true;
     };
@@ -1975,7 +1975,7 @@ fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
             let tail = close_small_tail(&a, &pane);
             let newer = tail.as_deref().is_some_and(|t| cut_at_handback::spoken_after(t, ring_ms));
             let open = tail.as_deref().map(cut_at_handback::open_background_tasks);
-            match retire_look(gate == PaneGate::Ready, newer, open.as_deref(), box_empty, start.elapsed(), CUT_TURN_WAIT) {
+            match fresh_look(gate == PaneGate::Ready, newer, open.as_deref(), box_empty, start.elapsed(), CUT_TURN_WAIT) {
                 cut_at_handback::Poll::Wait => std::thread::sleep(CLOSE_SMALL_POLL),
                 cut_at_handback::Poll::Drop(why) => break Err(why),
                 cut_at_handback::Poll::Go => break Ok(()),
@@ -1983,14 +1983,14 @@ fn retire_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
         };
         let outcome = match decided {
             Err(why) => {
-                retire::unmark(&data_dir(), &pane);
+                fresh_start::unmark(&data_dir(), &pane);
                 format!("left alone: {why}; the marker is withdrawn")
             }
             Ok(()) => {
                 if !harvest_guard::recover(pending_cuts().lock()).mark_sent(&pane, gen) {
                     return; // taken over between the look and the respawn
                 }
-                match retire_respawn(&a, &pane, &cwd) {
+                match builder_respawn_fresh(&a, &pane, &cwd) {
                     Ok(true) => "started fresh on its own id (same letter); its thread is in the attic".to_string(),
                     Ok(false) => "its transcript could not be moved aside, so it RESUMED (see persist.log)".to_string(),
                     Err(e) => {
@@ -3517,7 +3517,7 @@ mod nothing_lost_at_the_hand_back_tests {
 
     const LIMIT: Duration = Duration::from_secs(1800);
     fn look(ended: bool, newer: bool, open: Option<&[String]>, box_empty: bool, waited_s: u64) -> Poll {
-        retire_look(ended, newer, open, box_empty, Duration::from_secs(waited_s), LIMIT)
+        fresh_look(ended, newer, open, box_empty, Duration::from_secs(waited_s), LIMIT)
     }
 
     #[test]
@@ -3562,7 +3562,7 @@ mod nothing_lost_at_the_hand_back_tests {
         }
         assert!(handed_back_ms() > 1_000_000_000_000, "over, the clock is read again");
         let s = crate::read_app_src().expect("own source").replace("\r\n", "\n");
-        for f in ["\nfn retire_after_ring(", "\nfn cut_at_handback_after_ring("] {
+        for f in ["\nfn fresh_after_ring(", "\nfn cut_at_handback_after_ring("] {
             let b = s.split(f).nth(1).expect(f).split("\n}\n").next().unwrap();
             assert!(b.contains("let ring_ms = handed_back_ms();"), "{f}");
         }
@@ -3573,9 +3573,9 @@ mod nothing_lost_at_the_hand_back_tests {
     #[test]
     fn a_pane_being_compacted_keeps_no_marker_of_a_fresh_start() {
         let s = crate::read_app_src().expect("own source").replace("\r\n", "\n");
-        let b = s.split("\nfn retire_after_ring(").nth(1).unwrap().split("\n}\n").next().unwrap();
+        let b = s.split("\nfn fresh_after_ring(").nth(1).unwrap().split("\n}\n").next().unwrap();
         let arm = b.split(".begin(&pane, ring_ms) else {").nth(1).expect("the arm").split("return true;").next().unwrap();
-        assert!(arm.contains("retire::unmark(&data_dir(), &pane);"), "{arm}");
+        assert!(arm.contains("fresh_start::unmark(&data_dir(), &pane);"), "{arm}");
     }
 
     /// A seat closed while its compaction is waited for ends the wait at once.
@@ -3593,8 +3593,8 @@ mod nothing_lost_at_the_hand_back_tests {
         let body = |sig: &str| s.split(sig).nth(1).unwrap_or_else(|| panic!("{sig} moved")).split("\n}\n").next().unwrap().to_string();
         let asks = "cut_at_handback::open_background_tasks";
         assert!(body(concat!("fn cut_at_handback_after", "_ring(")).contains(asks), "control: the compact at a hand-back asks");
-        let retire = body(concat!("fn retire_after", "_ring("));
-        let ends = retire.find("retire_respawn(").expect("control: it ends the session here");
-        assert!(retire[..ends].contains(asks), "the session is ended without asking whether a task of its own still runs");
+        let after_ring = body(concat!("fn fresh_after", "_ring("));
+        let ends = after_ring.find("builder_respawn_fresh(").expect("control: it ends the session here");
+        assert!(after_ring[..ends].contains(asks), "the session is ended without asking whether a task of its own still runs");
     }
 }

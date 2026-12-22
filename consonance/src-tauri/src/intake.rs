@@ -1072,7 +1072,7 @@ enum IntakeMode {
     Core,
     Full,
 }
-/// The ONE reader for the switch: `retire::enabled` calls it too (L368 landing). Read past a BOM, as the retire's own reader did.
+/// The ONE reader for the switch: `fresh_start::enabled` calls it too (L368 landing). Read past a BOM, as the retire's own reader did.
 fn intake_mode_from(raw: &str) -> IntakeMode {
     let v = serde_json::from_str::<serde_json::Value>(raw.trim_start_matches('\u{feff}')).ok();
     match v.as_ref().and_then(|v| v.get("intake")).and_then(|x| x.as_str()) {

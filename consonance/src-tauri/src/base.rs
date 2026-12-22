@@ -1048,7 +1048,7 @@ const CAPTURE_SEAM: &str = "─── consonance ·";
 // so a removal or a transient un-keep is recoverable — never silently shred history, which is what
 // bit a kept sibling on 2026-07-11. Trivial/empty captures (ephemeral panes, no settled turns) are
 // just dropped. Best-effort: a live open handle blocks the move on Windows; the startup GC retries.
-fn retire_capture(pane: &str) {
+fn set_aside_capture(pane: &str) {
     let txt = capture_text_path(pane);
     let log = capture_path(pane);
     let has_history = fs::metadata(&txt).map(|m| m.len() > 200).unwrap_or(false);
@@ -1065,7 +1065,7 @@ fn retire_capture(pane: &str) {
     }
 }
 fn clear_capture(pane: &str) {
-    retire_capture(pane); // archive real history, drop trivial — removal must be recoverable
+    set_aside_capture(pane); // archive real history, drop trivial — removal must be recoverable
 }
 // A durable persistence-lifecycle trace (data_dir/persist.log), so a future "it came back
 // blank/errored" is diagnosable from the record — not reconstructed from file timestamps, which is
@@ -1134,7 +1134,7 @@ fn is_kept_or_fixed(pane: &str, kept: &[KeptPane]) -> bool {
 /// What closing a pane does to its capture: retire it unless the pane is kept or a fixed seat.
 /// Split out of `pty_kill` (a `#[tauri::command]` taking `State`s, which no test can call) so the
 /// decision is tested against the real capture directory rather than against the source text.
-fn retire_capture_unless_kept(pane: &str) {
+fn set_aside_capture_unless_kept(pane: &str) {
     // a list that cannot be read keeps everything: nothing is retired on a guess (`kept_checked`)
     match kept_checked() {
         Ok(kept) if !is_kept_or_fixed(pane, &kept) => clear_capture(pane),
@@ -1163,7 +1163,7 @@ fn gc_captures() {
         Ok(kept) => kept,
         Err(why) => return registry_unusable(&why),
     };
-    let mut retire: std::collections::HashSet<String> = std::collections::HashSet::new();
+    let mut aside: std::collections::HashSet<String> = std::collections::HashSet::new();
     if let Ok(rd) = fs::read_dir(capture_dir()) {
         for e in rd.flatten() {
             let p = e.path();
@@ -1171,14 +1171,14 @@ fn gc_captures() {
             if ext == Some("log") || ext == Some("txt") {
                 if let Some(stem) = p.file_stem().and_then(|s| s.to_str()) {
                     if !is_kept_or_fixed(stem, &kept) {
-                        retire.insert(stem.to_string());
+                        aside.insert(stem.to_string());
                     }
                 }
             }
         }
     }
-    for pane in retire {
-        retire_capture(&pane);
+    for pane in aside {
+        set_aside_capture(&pane);
     }
 }
 
@@ -1911,14 +1911,14 @@ mod registry_file_tests {
 
     /// A pane that could not be taken off the list is still on it, so its capture is not retired.
     #[test]
-    fn an_unkeep_that_cannot_be_recorded_retires_nothing() {
+    fn an_unkeep_that_cannot_be_recorded_sets_nothing_aside() {
         let (_serial, _root, data) = scratch_dirs("unkeep");
         let pane = "44444444-4444-4444-8444-444444444444";
         fs::write(data.join("panes.json"), "[{").unwrap();
         fs::create_dir_all(capture_dir()).unwrap();
         fs::write(capture_path(pane), "x".repeat(4096)).unwrap();
         set_pane_kept(pane.into(), "C:\\somewhere".into(), "a pane".into(), false);
-        retire_capture_unless_kept(pane);
+        set_aside_capture_unless_kept(pane);
         assert!(capture_path(pane).exists(), "the capture was retired though the list still could not say the pane was let go");
     }
 
@@ -1949,7 +1949,7 @@ mod registry_file_tests {
     }
 
     #[test]
-    fn the_launch_sweep_retires_no_capture_while_the_kept_list_cannot_be_read() {
+    fn the_launch_sweep_sets_no_capture_aside_while_the_kept_list_cannot_be_read() {
         let (_serial, _root, data) = scratch_dirs("sweep");
         let pane = "22222222-2222-4222-8222-222222222222";
         fs::write(data.join("panes.json"), "[{\"pane\": \"22222222-2222-4222-8222-222222222222\", \"cwd\": \"C:\\\\x\", \"la").unwrap();

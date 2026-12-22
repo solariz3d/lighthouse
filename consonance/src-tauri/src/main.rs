@@ -37,7 +37,7 @@ mod pane_exit;  // a pane's claude process ending by itself: shown, recorded, a 
 mod closing;  // what keeps a stuck part of the app from holding the close: limits, the deadline, the question's words
 mod close_small;  // "Compact warm seats" (was "Close for the night"): the click's check, the ask, the compaction read from the transcript (B, L212)
 mod graph;  // L370 piece 2: hand_on, the pane verb whose destination is the registered graph, not the address table (O)
-mod retire;  // L368 piece 2: the retire marker, read at a spawn before the resume decision; a builder's hand-back writes it (O)
+mod fresh_start;  // L368 piece 2: the fresh-start marker, read at a spawn before the resume decision; a builder's hand-back writes it (O)
 mod cut_at_handback;  // a listed builder pane cut at its hand-back, or before its dispatch when cold and large; the key is empty by default (B, L218)
 mod priority;  // High class and no EcoQoS for this process and its WebView2 children, set at startup and kept (A, D338)
 mod native_door;  // ONE seat's rings posted into its own inbox pipe instead of pasted, the paste kept as the fallback (B, D694)
@@ -1053,7 +1053,7 @@ fn machine_identity() -> Option<String> {
 /// the stick's arrival, the retire and adopt effects). Standalone is the verdict that changes nothing: exactly
 /// what every launch with the mode off returned, and it withholds no seat. D758: the verdict is only logged and posted;
 /// nothing stores it, so no spawn reads it.
-fn sync_at_launch() -> (sync_launch::Verdict, Vec<sync_launch::RetireOutcome>) {
+fn sync_at_launch() -> (sync_launch::Verdict, Vec<sync_launch::SetAsideOutcome>) {
     (sync_launch::Verdict::Standalone { why: "no launch sync: moving seats between computers was removed".to_string() }, Vec::new())
 }
 
@@ -2356,7 +2356,7 @@ fn main() {
             // not two: RESOLVE (where the data dir is), FILL (put the record there), READ
             // (offsets, seeds, seats). L051's defect was a READ before the RESOLVE; a pull landing
             // after the first read would be the same hazard with a network in the middle.
-            let (launch_verdict, retired) = sync_at_launch();
+            let (launch_verdict, set_aside) = sync_at_launch();
             // D164, 2026-09-27: the Jev shadow runner is no longer started here. The keeper, 11:34:
             // "just dont use jev, revoke key" (exo_memory/loop/plan_jev_off_2026-09-27.md). Its start function is kept
             // as a dated trace and is called from nowhere; the runner script stays on disk and nothing here starts it.
@@ -2583,7 +2583,7 @@ fn main() {
                 board_push(&app.state::<Board>().0.clone(), BoardEntry {
                     pane: "sync".to_string(),
                     role: "committee".to_string(),
-                    text: sync_launch::seam_line(&launch_verdict, &retired),
+                    text: sync_launch::seam_line(&launch_verdict, &set_aside),
                     ts,
                     ts_source: TsSource::Push,
                 });
@@ -3707,7 +3707,7 @@ mod leave_wiring_tests {
         assert_eq!(s.matches(concat!("leave_cleanup_at", "_launch();")).count(), 1);
         let clean = s.find(concat!("            leave_cleanup_at", "_launch();")).unwrap();
         let dirs = s.find(concat!("set_dirs(&get_state()); // resolve ", "configurable")).unwrap();
-        let verdict = s.find(concat!("            let (launch_verdict, retired) = sync_at", "_launch();")).unwrap();
+        let verdict = s.find(concat!("            let (launch_verdict, set_aside) = sync_at", "_launch();")).unwrap();
         assert!(dirs < clean && clean < verdict);
     }
 }
@@ -3810,7 +3810,7 @@ mod jev_shadow_start_tests {
         );
         let site = src
             // D757: anchored on the launch verdict's line; the exit waiter's call that stood after it is removed with the USB mode
-            .split(concat!("let (launch_verdict, retired) = sync_at", "_launch();\n"))
+            .split(concat!("let (launch_verdict, set_aside) = sync_at", "_launch();\n"))
             .nth(1)
             .and_then(|s| s.split(concat!("let _ = SHUTDOWN", "_APP.set(")).next())
             .expect("the launch site after the launch verdict");
@@ -3934,7 +3934,7 @@ mod usb_mode_removed_tests {
         for needle in [concat!("stick-", "waiter"), concat!("waiter", "_args"), concat!("Command::", "new(")] {
             assert!(!setup.contains(needle), "the launch starts something between its resolver and the shutdown hook: {needle}");
         }
-        let verdict = body_of(&src, concat!("fn sync_at", "_launch() -> (sync_launch::Verdict, Vec<sync_launch::RetireOutcome>) {"));
+        let verdict = body_of(&src, concat!("fn sync_at", "_launch() -> (sync_launch::Verdict, Vec<sync_launch::SetAsideOutcome>) {"));
         assert_eq!(
             verdict.trim(),
             concat!("(sync_launch::Verdict::Standalone { why: \"no launch sync: moving seats between computers was removed\".to_string() }, ", "Vec::new())"),
@@ -3989,7 +3989,7 @@ mod usb_mode_removed_tests {
         assert_eq!(src.matches(call).count(), 1, "the stamp is not written exactly once");
         let at = src.find(call).unwrap();
         let resolver = src.find(concat!("            set_dirs(&get", "_state());")).expect("no resolver in .setup()");
-        let verdict = src.find(concat!("let (launch_verdict, retired) = sync_at", "_launch();\n")).unwrap();
+        let verdict = src.find(concat!("let (launch_verdict, set_aside) = sync_at", "_launch();\n")).unwrap();
         assert!(resolver < at && at < verdict, "the stamp is not between the resolver and the launch verdict");
         let body = body_of(&src, concat!("fn launch_stamp_at", "_launch() {"));
         assert!(body.contains("plog(") && body.contains("app_started_at()") && !body.contains(".unwrap()") && !body.contains("?;"), "{body}");

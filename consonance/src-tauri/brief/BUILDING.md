@@ -184,7 +184,7 @@ landing check, installs, scans and pushes, and hands back like any pane.
   triggers, each at a safe turn end:
   - a builder, at its hand-back ring, delivered or queued, once the turn that rang has ended (`COMMITTEE.md`, "The hand-back");
   - the chair and the librarian, at each lap close (a settled `chain: filed` row) and when the last request is at or over 150k
-    (`retire.rs` `FRESH_LINE`), once Ready with nothing waiting, the app not leaving, and for the 150k line no background task;
+    (`fresh_start.rs` `FRESH_LINE`), once Ready with nothing waiting, the app not leaving, and for the 150k line no background task;
   - Harmonia, after each landing ring and at each lap close, once Ready.
   What carries: the intake, the seat's map, the librarian's notes and [restore], and the chair's carry
   (`exo_memory/pinned/main.md`, served at the start whole up to 12,000 B). The chair writes its carry at each lap close and

@@ -118,7 +118,7 @@ fn refused_address_row(who: &str, text: &str) -> String {
 pub const USE_HAND_ON: &str = "use hand_on: your lap's graph carries your hand-back";
 
 /// The board row for that refusal, KEEPING the pointer as D077/D078's rows do: the attempt was a hand-back, and it is not delivered.
-fn retired_ring_row(verb: &str, who: &str, text: &str) -> String {
+fn withdrawn_ring_row(verb: &str, who: &str, text: &str) -> String {
     refused_row_labelled(&format!("{verb} REFUSED ({USE_HAND_ON})"), who, text)
 }
 
@@ -1026,7 +1026,7 @@ impl ConsonanceMcp {
             if !self.auth_address("call_chair") {
                 // L383 (O): a committee pane's row is out; it is told its one way back, and its pointer is kept on the board.
                 if self.seat() == "committee" {
-                    return Ok(self.refuse_retired_ring("call_chair", &text));
+                    return Ok(self.refuse_withdrawn_ring("call_chair", &text));
                 }
                 return Ok(CallToolResult::success(vec![Content::text(
                     "refused: no address row from this mount's seat to the chair (the attempt was posted to the board)",
@@ -1095,12 +1095,12 @@ impl ConsonanceMcp {
     /// L383 (O): the refusal of a committee pane's old ring (call_chair or call_librarian), whose rows are out of the table. Posted on
     /// EVERY refusal with its pointer kept (not through the one-a-minute throttle `auth_address` uses for its own row), and the pane is
     /// told `USE_HAND_ON`.
-    fn refuse_retired_ring(&self, verb: &str, text: &str) -> CallToolResult {
+    fn refuse_withdrawn_ring(&self, verb: &str, text: &str) -> CallToolResult {
         let who = self.identity.clone().unwrap_or_else(|| "unattributed".to_string());
         board_push(&self.board, BoardEntry {
             pane: "chair".to_string(),
             role: "committee".to_string(),
-            text: retired_ring_row(verb, &who, text),
+            text: withdrawn_ring_row(verb, &who, text),
             ts: now_ms(),
             ts_source: crate::TsSource::Push,
         });
@@ -1284,7 +1284,7 @@ impl ConsonanceMcp {
     ) -> Result<CallToolResult, McpError> {
         // L383 (O): a committee pane's row is out; it is told its one way back, and its pointer is kept on the board.
         if self.seat() == "committee" && !self.auth_address("call_librarian") {
-            return Ok(self.refuse_retired_ring("call_librarian", &text));
+            return Ok(self.refuse_withdrawn_ring("call_librarian", &text));
         }
         if !self.auth_address("call_librarian") {
             // THE POINTER IS KEPT HERE TOO (D078), for the reason and on the terms of the out-of-turn branch below: every
@@ -7408,7 +7408,7 @@ mod register_graph_tests {
 // of the address table; its hand-back goes by `hand_on`, through the lap's registered graph. Driven through the verbs themselves: the
 // pane is refused, the refusal tells it the one way back, and the attempt is on the board with its pointer kept.
 #[cfg(test)]
-mod retired_ring_tests {
+mod withdrawn_ring_tests {
     use super::*;
 
     fn server(identity: Option<&str>) -> ConsonanceMcp {

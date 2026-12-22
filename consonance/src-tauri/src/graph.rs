@@ -8,7 +8,7 @@
 //!      `run_gate` (piece 3's fixed list). Any red: MAIN, and nothing is delivered from that node;
 //!   3. GREEN: delivers each next node's packet labelled `[graph:<lap> <from>→<to>]` (queued behind the pane's turn, never Esc-cut,
 //!      no `with_order_note`: it is not an order), posts the board, writes the `graph-edge` row, and retires the sender once, as a
-//!      delivered hand-back does (`retire_after_ring`, else `cut_at_handback_after_ring`). A node with several in-edges (a JOIN) is
+//!      delivered hand-back does (`fresh_after_ring`, else `cut_at_handback_after_ring`). A node with several in-edges (a JOIN) is
 //!      delivered once, when its LAST in-edge goes green; the state is the ledger's `graph-edge` rows under the registration's digest;
 //!   4. RED, or an edge to nowhere (D735, D733 piece 1; was: rings MAIN and hands the chair the baton): the red's text goes to the
 //!      board and its `graph-edge` row (ok false, carrying its record) to the ledger, and the pass goes on without it. No replan in
@@ -1734,7 +1734,7 @@ fn cut_off(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, w
         Passed::Harmonia { .. } | Passed::Main { .. } | Passed::Failed(_) => return,
     }
     let ring = format!("hand_on {}", norm(handback));
-    if !crate::retire_after_ring(app, letter, &ring) {
+    if !crate::fresh_after_ring(app, letter, &ring) {
         crate::cut_at_handback_after_ring(app, letter, &ring);
     }
 }
@@ -1922,7 +1922,7 @@ fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, ro
         return; // the ring retired the sender (delivered: the exec; queued: `settle`)
     }
     let ring = format!("hand_on {}", norm(handback));
-    if !crate::retire_after_ring(app, letter, &ring) {
+    if !crate::fresh_after_ring(app, letter, &ring) {
         crate::cut_at_handback_after_ring(app, letter, &ring);
     }
 }
@@ -1938,7 +1938,7 @@ fn settle(app: &tauri::AppHandle, letter: &str, p: &Prepared, root: Option<&Path
     match &out {
         Passed::Harmonia { reply, text, queued } => {
             crate::chair_audit(app, format!("hand_on {letter}: {} {reply}", end_label(lap)));
-            if *queued && !crate::retire_after_ring(app, letter, text) {
+            if *queued && !crate::fresh_after_ring(app, letter, text) {
                 crate::cut_at_handback_after_ring(app, letter, text);
             }
         }
@@ -1978,13 +1978,13 @@ fn land_sink(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared,
     match settle(app, letter, p, root, Some(&own)) {
         Passed::Waiting(left) => {
             crate::chair_audit(app, waiting_line(letter, lap, &p.from, END_TO, &left));
-            if !crate::retire_after_ring(app, letter, &ring) {
+            if !crate::fresh_after_ring(app, letter, &ring) {
                 crate::cut_at_handback_after_ring(app, letter, &ring);
             }
         }
         Passed::Done => {
             crate::chair_audit(app, format!("hand_on {letter}: {} green; the pass's one ring went out already ({END_TO}, or MAIN when {END_TO} was not awake)", label(lap, &p.from, END_TO)));
-            if !crate::retire_after_ring(app, letter, &ring) {
+            if !crate::fresh_after_ring(app, letter, &ring) {
                 crate::cut_at_handback_after_ring(app, letter, &ring);
             }
         }
@@ -2079,7 +2079,7 @@ fn red(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, edge:
     };
     crate::chair_audit(app, said);
     let ring = format!("hand_on {}", norm(handback));
-    if !crate::retire_after_ring(app, letter, &ring) {
+    if !crate::fresh_after_ring(app, letter, &ring) {
         crate::cut_at_handback_after_ring(app, letter, &ring);
     }
 }
@@ -2755,7 +2755,7 @@ mod tests {
         assert!(!m.contains("C:/repo/handback/h2.md"), "not the room's path, where it is not yet: {m}");
         let e = end_message("D901", &g, root, &given);
         assert!(e.contains("n2 (pane O): C:/s/o/wt/handback/h2.md") && e.contains("n3 (pane C): C:/repo/handback/h3.md"), "{e}");
-        assert!(crate::retire::is_handback_ring(&e), "still a hand-back by the cut's rule: {e}");
+        assert!(crate::fresh_start::is_handback_ring(&e), "still a hand-back by the cut's rule: {e}");
         let none = end_message("D901", &g, root, &BTreeMap::new());
         assert!(none.contains("n2 (pane O): C:/repo/handback/h2.md"), "no ledger path: the room's, as before: {none}");
     }
@@ -2851,12 +2851,12 @@ mod tests {
     /// AMENDED D735 (pane O), by rule: `red` takes the room's root (the pass's ring names hand-backs against it) and no longer
     /// rings MAIN; a green that ends the pass is retired by that ring, so `finish` asks the pass before its one retire.
     #[test]
-    fn green_retires_the_sender_as_a_delivered_hand_back_does() {
+    fn green_starts_the_sender_fresh_as_a_delivered_hand_back_does() {
         let g = src("src/graph.rs");
         let f = body(&g, "fn finish(");
-        let r = f.find("crate::retire_after_ring(app, letter, &ring)").expect("retire");
+        let r = f.find("crate::fresh_after_ring(app, letter, &ring)").expect("retire");
         let c = f.find("crate::cut_at_handback_after_ring(app, letter, &ring)").expect("cut");
-        assert!(r < c && f.contains("if !crate::retire_after_ring("), "{f}");
+        assert!(r < c && f.contains("if !crate::fresh_after_ring("), "{f}");
         let fan = f.find("fan_out(&ledger, p, &now_ms,").expect("every edge delivered through fan_out");
         let gates_red = f.find("red(app, letter, handback, p, red_edge, &why, &results, root);").expect("a red gate goes red");
         // AMENDED: with some packets out, the nodes not reached are the reds and not the sender (`undelivered`), so the call is an arm now
@@ -2867,7 +2867,7 @@ mod tests {
         let asked = "if !red_nodes(&std::fs::read_to_string(&ledger).unwrap_or_default(), lap, &p.graph, &p.reg.digest).is_empty()";
         assert!(f.find(asked).is_some_and(|a| a < pass), "asked only when this registration has a red (an all-green pass rings at its last sink): {f}");
         assert!(gates_red < fan && fan < failed && failed < r, "gates before any delivery; the retire once, after every edge went: {f}");
-        assert_eq!(f.matches("crate::retire_after_ring(").count(), 1, "retired once");
+        assert_eq!(f.matches("crate::fresh_after_ring(").count(), 1, "retired once");
         let fo = body(&g, "pub(crate) fn fan_out(");
         let plain = fo.find("deliver(&e, std::slice::from_ref(&p.from))").expect("a plain edge's delivery");
         assert!(fo[plain..].contains("append_row(ledger, &carrying(edge_row(lap, &p.from, Some(&e.to), &e.gates, true"), "a plain edge's green row after its delivery: {fo}");
@@ -2886,8 +2886,8 @@ mod tests {
         assert!(!f.contains("crate::MAIN_SID") && !f.contains("_baton_row(") && f.contains("settle(app, letter, p, root, Some(&own))"), "{f}");
         // a red pane that waited or came after the ring is retired like a green one (its record is on the ledger and the board)
         let said = f.find("crate::chair_audit(app, said);").expect("the red's outcome is posted");
-        let retire = f.find("    if !crate::retire_after_ring(app, letter, &ring) {").expect("the red pane is retired");
-        assert!(said < retire && f.contains("crate::cut_at_handback_after_ring(app, letter, &ring)"), "{f}");
+        let fresh = f.find("    if !crate::fresh_after_ring(app, letter, &ring) {").expect("the red pane is retired");
+        assert!(said < fresh && f.contains("crate::cut_at_handback_after_ring(app, letter, &ring)"), "{f}");
         let m = body(&g, "\nfn ring_main(");
         assert!(m.contains("crate::MAIN_SID") && !m.contains("with_order_note"), "{m}");
     }
@@ -2944,7 +2944,7 @@ mod tests {
         let (a, b, c) = (at("C:/repo/exo_memory/handback/h1.md"), at("C:/repo/exo_memory/handback/h2.md"), at("C:/repo/exo_memory/handback/h3.md"));
         assert!(a < b && b < c, "in the graph's order: {m}");
         assert!(m.contains("BASE: C:/r abc"), "the graph's base, for the lander: {m}");
-        assert!(crate::retire::is_handback_ring(&m), "a hand-back by the cut's own rule, so the end pane is retired: {m}");
+        assert!(crate::fresh_start::is_handback_ring(&m), "a hand-back by the cut's own rule, so the end pane is retired: {m}");
         assert!(!m.contains("[chair:MAIN]") && !m.contains("Newest order wins") && crate::interrupt_marker(&m).is_none(), "not an order: {m}");
     }
 
@@ -2960,7 +2960,7 @@ mod tests {
     /// `if route` block); they are now: the dispatch hands no pane ring to the exec, and the exec routes no dispute (hand_on routes
     /// every node's, `route_premise_on` once per edge).
     #[test]
-    fn the_app_rings_harmonia_for_the_end_node_and_retires_the_sender() {
+    fn the_app_rings_harmonia_for_the_end_node_and_starts_the_sender_fresh() {
         let g = src("src/graph.rs");
         let x = body(&g, "\npub(crate) fn hand_on_exec(");
         assert!(!x.contains("ring the librarian"), "the end node is handed on by the app, not told to ring the librarian: {x}");
@@ -2972,10 +2972,10 @@ mod tests {
         let join = e.find("settle(app, letter, p, root, Some(&own))").expect("every sink joins the pass");
         assert!(row < join, "{e}");
         let waiting = e.find("Passed::Waiting(left) => {").expect("a sink not the last");
-        assert!(e[waiting..].find("crate::retire_after_ring(app, letter, &ring)").is_some(), "retired at its green: {e}");
+        assert!(e[waiting..].find("crate::fresh_after_ring(app, letter, &ring)").is_some(), "retired at its green: {e}");
         let s = body(&g, "\nfn settle(");
         assert!(s.contains("crate::pane_call_librarian_exec(app, Some(letter), text)"), "the builder's ring, made by the app: {s}");
-        let queued = s.find("if *queued && !crate::retire_after_ring(app, letter, text)").expect("the queued end ring retires the sender");
+        let queued = s.find("if *queued && !crate::fresh_after_ring(app, letter, text)").expect("the queued end ring retires the sender");
         assert!(s[queued..].contains("crate::cut_at_handback_after_ring(app, letter, text)"), "{s}");
         let o = body(&g, "\nfn once(");
         let (own, lock, fire, marker) = (o.find("append_row(ledger, own)").unwrap(), o.find("JOIN.lock()").unwrap(), o.find("match fire()").unwrap(), o.find("join_marker_row(").unwrap());
@@ -3137,7 +3137,7 @@ mod tests {
         assert!(t.contains("n2 (pane O): exo_memory/handback/h2.md — downstream of a red, not to land"), "{t}");
         assert!(t.contains("n3 (pane A): exo_memory/handback/h3.md — downstream of a red, not to land"), "{t}");
         assert!(t.contains("From n1, n2, n3 land NO code"), "{t}");
-        assert!(crate::retire::is_handback_ring(t) && crate::interrupt_marker(t).is_none(), "a hand-back, not an order: {t}");
+        assert!(crate::fresh_start::is_handback_ring(t) && crate::interrupt_marker(t).is_none(), "a hand-back, not an order: {t}");
         let l = std::fs::read_to_string(&f).unwrap();
         drop_ledger(&f);
         assert!(join_fired(&l, "D900", END_ROW_TO, "d1"), "the marker: the pass is rung once");
@@ -4562,7 +4562,7 @@ mod gone_wrong_tests {
 
     /// A pane's gates can run for minutes after it was told "accepted", and it is free in that time: a new packet can start a turn in it.
     /// When the gates then go green the pane is started fresh, and the turn begun since it handed on must stop that. The rule asks
-    /// "did a turn begin after the ring", so the ring's time has to be the hand_on's. `retire_after_ring` takes the time of the green.
+    /// "did a turn begin after the ring", so the ring's time has to be the hand_on's. `fresh_after_ring` takes the time of the green.
     #[test]
     fn a_green_that_arrives_late_does_not_end_the_work_begun_since_the_hand_on() {
         let (handed_on, green) = (1_797_966_000_000u64, 1_797_966_600_000u64); // ten minutes of gates
@@ -4571,7 +4571,7 @@ mod gone_wrong_tests {
         assert!(crate::cut_at_handback::later_turn_began(&newer, handed_on), "control: timed from the hand_on, the newer work is seen");
         assert!(!crate::cut_at_handback::later_turn_began(&newer, green), "control: timed from the green, it is not");
         let warm = crate::read_src("src/warm.rs").unwrap().replace("\r\n", "\n");
-        let at = warm.find("\nfn retire_after_ring(").expect("retire_after_ring is gone");
+        let at = warm.find("\nfn fresh_after_ring(").expect("fresh_after_ring is gone");
         let body = &warm[at..at + warm[at..].find("\n}\n").unwrap()];
         assert!(!body.contains("let ring_ms = SystemTime::now()"), "the fresh start is timed from the green, so a turn begun while the gates ran is not seen and its session is ended");
     }
