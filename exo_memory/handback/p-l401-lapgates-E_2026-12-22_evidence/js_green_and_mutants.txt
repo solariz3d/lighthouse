@@ -1,0 +1,86 @@
+## node --test --test-reporter=tap consonance/hooks/tier-gate.test.js consonance/hooks/tier-gate.lap.test.js consonance/tools/lap-open.test.js, after
+# tests 169
+# pass 169
+# fail 0
+
+## the new mutants (node consonance/tools/tier-gate.mutants.js --only …, lap-gate.mutants.js --only …)
+control (unmutated copy) tier-gate.test.js                       pass 104 fail 0
+control (unmutated copy) tier-time.test.js                       pass 11 fail 0
+84 check it with a "no" passes whatever its title names                          pass 98 fail 6  CAUGHT
+85 check it with two "yes" answers is refused for its title                      pass 103 fail 1  CAUGHT
+86 a quoted word in the title counts                                             pass 103 fail 1  CAUGHT
+87 an unnamed prove it is told check it, whatever its title names                pass 103 fail 1  CAUGHT
+88 the hook does not refuse for the READ FIRST rule                              pass 103 fail 1  CAUGHT
+
+applied 5 / caught 5 / NOT APPLIED 0   (0 survived)
+control (unmutated copy) tier-gate.test.js                       pass 104 fail 0
+control (unmutated copy) tier-time.test.js                       pass 11 fail 0
+35 a staged packet is not read                                                   pass 99 fail 5  CAUGHT
+79 a packet that touches a prove-it area is told check it all the same           pass 103 fail 1  CAUGHT
+89 the research index counts as research                                         pass 102 fail 2  CAUGHT
+90 none found passes without what was searched                                   pass 102 fail 2  CAUGHT
+91 a list written before the READ FIRST rule is re-judged                        pass 102 fail 2  CAUGHT
+92 a fenced list counts                                                          pass 103 fail 1  CAUGHT
+
+applied 6 / caught 6 / NOT APPLIED 0   (0 survived)
+control (unmutated copy) tier-gate.test.js + tier-gate.lap.test.js     pass 137 fail 0
+control (unmutated copy) dispatch-gate.test.js                         pass 81 fail 0
+control (unmutated copy) lap-open.test.js                              pass 32 fail 0
+149 C a second open row is no fault                                    pass 27 fail 5  CAUGHT by 5 direct row(s), e.g. "a write that adds an open row while another lap is open on its machine is a faul"
+150 C an open row on another machine is a fault                        pass 31 fail 1  CAUGHT by 1 direct row(s), e.g. "the machine is compared without case, and a row that names no machine is on ever"
+151 C what the ledger already held is judged again                     pass 27 fail 5  CAUGHT by 5 direct row(s), e.g. "a write that adds an open row while another lap is open on its machine is a faul"
+152 C a parallel row needs no words                                    pass 30 fail 2  CAUGHT by 2 direct row(s), e.g. "a parallel row without the words, the date and the path is a fault; with them it"
+153 C the words need no path                                           pass 31 fail 1  CAUGHT by 1 direct row(s), e.g. "a parallel row without the words, the date and the path is a fault; with them it"
+
+applied 5 / caught 5 / NOT APPLIED 0   (0 survived)
+control (unmutated copy) tier-gate.test.js + tier-gate.lap.test.js     pass 137 fail 0
+control (unmutated copy) dispatch-gate.test.js                         pass 81 fail 0
+control (unmutated copy) lap-open.test.js                              pass 32 fail 0
+145 A a ledger write is not judged                                     pass 132 fail 5  CAUGHT by 5 direct row(s), e.g. "the hook refuses a Write of the ledger that opens a second lap on a machine, nam"
+146 A a reader that cannot judge a ledger write is silent              pass 136 fail 1  CAUGHT by 1 direct row(s), e.g. "a room whose reader cannot be loaded, cannot judge a ledger write, or throws, le"
+147 A a staged ledger a commit leaves behind is judged                 pass 136 fail 1  CAUGHT by 1 direct row(s), e.g. "the hook refuses a commit that carries a second open row, staged or named, again"
+148 A a commit's ledger is judged as if HEAD had none                  pass 136 fail 1  CAUGHT by 1 direct row(s), e.g. "the hook refuses a commit that carries a second open row, staged or named, again"
+
+applied 4 / caught 4 / NOT APPLIED 0   (0 survived)
+
+## round 2: node consonance/tools/tier-gate.mutants.js --only 88-94; node consonance/tools/lap-gate.mutants.js --only 149-155 (on the round-two code)
+88 the hook does not refuse for the READ FIRST rule                              pass 105 fail 1  CAUGHT
+89 the research index counts as research                                         pass 104 fail 2  CAUGHT
+90 none found passes without what was searched                                   pass 104 fail 2  CAUGHT
+91 a list written before the READ FIRST rule is re-judged                        pass 104 fail 2  CAUGHT
+92 a fenced list counts                                                          pass 105 fail 1  CAUGHT
+93 the list's heading is read in upper case only                                 pass 105 fail 1  CAUGHT
+94 none found and what was searched must share a line                            pass 104 fail 2  CAUGHT
+applied 7 / caught 7 / NOT APPLIED 0   (0 survived)
+149 C a second open row is no fault                                    pass 28 fail 6  CAUGHT by 6 direct row(s), e.g. "a write that adds an open row while another lap is open on its machine is a faul
+150 C an open row on another machine is a fault                        pass 33 fail 1  CAUGHT by 1 direct row(s), e.g. "the machine is compared without case, and a row that names no machine is on ever
+151 C what the ledger already held is judged again                     pass 27 fail 7  CAUGHT by 7 direct row(s), e.g. "a write that adds an open row while another lap is open on its machine is a faul
+152 C a corrected id is a new row                                      pass 33 fail 1  CAUGHT by 1 direct row(s), e.g. "correcting the id of a row that was already open, or already parallel, is an edi
+153 C a held row answers for every row of the write                    pass 29 fail 5  CAUGHT by 5 direct row(s), e.g. "a write that adds an open row while another lap is open on its machine is a faul
+154 C a parallel row needs no words                                    pass 32 fail 2  CAUGHT by 2 direct row(s), e.g. "a parallel row without the words, the date and the path is a fault; with them it
+155 C the words need no path                                           pass 33 fail 1  CAUGHT by 1 direct row(s), e.g. "a parallel row without the words, the date and the path is a fault; with them it
+applied 7 / caught 7 / NOT APPLIED 0   (0 survived)
+
+## round 3: node consonance/tools/tier-gate.mutants.js --only 88-96; node consonance/tools/lap-gate.mutants.js --only 149-157 (on the round-three code)
+88 the hook does not refuse for the READ FIRST rule                              pass 107 fail 1  CAUGHT
+89 the research index counts as research                                         pass 106 fail 2  CAUGHT
+90 none found passes without what was searched                                   pass 106 fail 2  CAUGHT
+91 a list written before the READ FIRST rule is re-judged                        pass 106 fail 2  CAUGHT
+92 a fenced list counts                                                          pass 107 fail 1  CAUGHT
+93 the list's heading is read in upper case only                                 pass 107 fail 1  CAUGHT
+94 none found and what was searched must share a line                            pass 106 fail 2  CAUGHT
+95 quoted words say none was found                                               pass 108 fail 0  SURVIVED
+96 only the first READ FIRST list is read                                        pass 107 fail 1  CAUGHT
+applied 9 / caught 8 / NOT APPLIED 0   (1 survived)
+149 C a second open row is no fault                                    pass 29 fail 6  CAUGHT by 6 direct row(s), e.g. "a write that adds an open row while another lap is open on its machine is a faul
+150 C an open row on another machine is a fault                        pass 34 fail 1  CAUGHT by 1 direct row(s), e.g. "the machine is compared without case, and a row that names no machine is on ever
+151 C what the ledger already held is judged again                     pass 32 fail 3  CAUGHT by 3 direct row(s), e.g. "a write that adds an open row while another lap is open on its machine is a faul
+152 C a corrected id is a new row                                      pass 34 fail 1  CAUGHT by 1 direct row(s), e.g. "correcting the id of a row that was already open, or already parallel, is an edi
+153 C a corrected machine cell opens the row again                     pass 34 fail 1  CAUGHT by 1 direct row(s), e.g. "correcting the machine cell of a row the ledger held opens nothing, unless it pu
+154 C a row moved beside a lap it shared no machine with is no fault   pass 33 fail 2  CAUGHT by 2 direct row(s), e.g. "what a write adds is judged whatever id it carries: a second row under an id alr
+155 C a held row answers for every row of the write                    pass 30 fail 5  CAUGHT by 5 direct row(s), e.g. "a write that adds an open row while another lap is open on its machine is a faul
+156 C a parallel row needs no words                                    pass 33 fail 2  CAUGHT by 2 direct row(s), e.g. "a parallel row without the words, the date and the path is a fault; with them it
+157 C the words need no path                                           pass 34 fail 1  CAUGHT by 1 direct row(s), e.g. "a parallel row without the words, the date and the path is a fault; with them it
+applied 9 / caught 9 / NOT APPLIED 0   (0 survived)
+## the survivor's rule was not pinned by its row; one assertion added, then: node consonance/tools/tier-gate.mutants.js --only 95
+95 quoted words say none was found                                               pass 107 fail 1  CAUGHT

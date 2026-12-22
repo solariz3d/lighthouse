@@ -1,0 +1,42 @@
+# every hand-back a worktree's branch has committed that neither origin/main nor HEAD holds in that form:
+# git log --format= --name-only <115 worktree heads> --not origin/main HEAD -- exo_memory/handback  -> 10 files; then node ring_elsewhere_replay.cjs <room> <those 10>
+p-l221q2-read-A_2026-11-21.md: origin/main ac01df9ea096 | the worktrees' latest commit 3aa76d1f4 is in origin/main
+p-l238-A-addendum2_2026-11-25.md: origin/main b1e7119eaad0 | the worktrees' latest commit d37264154 is in origin/main
+p-l238-A-addendum_2026-11-25.md: origin/main e732d8a65d3f | the worktrees' latest commit d37264154 is in origin/main
+p-l238-A_2026-11-25.md: origin/main c34aeb89092b | the worktrees' latest commit d37264154 is in origin/main
+p-l397-read-E_2026-12-21.md: origin/main b89f5c46cdaa | the worktrees' latest commit dac111ace is in origin/main
+p-l398-deletegate-O_2026-12-22.md: origin/main 008ca4e6c290 | the worktrees' latest commit 6ef6b20b7 is in origin/main
+p-l398-refusals-E_2026-12-22.md: origin/main 8f1d0866d34f | the worktrees' latest commit 635926823 is in origin/main
+p-l401-hooks-P_2026-12-22.md: in neither ref (the working files are read, as before)
+p-l401-opening-C_2026-12-22.md: in neither ref (the working files are read, as before)
+p-l401-tools-B_2026-12-22.md: in neither ref (the working files are read, as before)
+worktree heads 115; paths 10; a worktree's commit picked for 0
+
+# and the 25 newest hand-backs in the room, with the one the reader's replay changed:
+p-l121-scan-A_2026-09-27.md: origin/main 70ec557afed5 | the worktrees' latest commit 1f448d715 is in origin/main
+p-l399-land-R_2026-12-22.md: origin/main f53a84922177 | the worktrees' latest commit 1f955195a is in origin/main
+p-l399-selfinstall-C_2026-12-22.md: origin/main 1b0d723f960e | the worktrees' latest commit b780151da is in origin/main
+p-l399-lock-P_2026-12-22.md: origin/main cdccacaedd4a | the worktrees' latest commit 4f0841b0f is in origin/main
+p-l398-land-R_2026-12-22.md: origin/main 5c54eebb8082 | the worktrees' latest commit ac31652e1 is in origin/main
+p-l398-rustsuite-A_2026-12-22.md: origin/main fe4bb2a72b7a | the worktrees' latest commit fd8f5b8c2 is in origin/main
+p-l398-rules-P_2026-12-22.md: origin/main b8dc62238930 | the worktrees' latest commit 55ace0abf is in origin/main
+p-l398-refusals-E_2026-12-22.md: origin/main 8f1d0866d34f | the worktrees' latest commit 635926823 is in origin/main
+p-l398-leftovers-C_2026-12-22.md: origin/main 50b507d0b5a4 | the worktrees' latest commit 733359076 is in origin/main
+p-l398-jssuite-B_2026-12-22.md: origin/main 691b74f45197 | the worktrees' latest commit dc7905373 is in origin/main
+p-l398-deletegate-O_2026-12-22.md: origin/main 008ca4e6c290 | the worktrees' latest commit 6ef6b20b7 is in origin/main
+p-l397-read-E_2026-12-21.md: origin/main b89f5c46cdaa | the worktrees' latest commit dac111ace is in origin/main
+p-l397-paneverb-B_2026-12-21.md: origin/main e3fa46712068 | the worktrees' latest commit 60756979d is in origin/main
+p-l397-land-R_2026-12-21.md: origin/main 71d2342e10d3 | the worktrees' latest commit 1036e1e39 is in origin/main
+p-d758-words-P_2026-12-21.md: origin/main e57e06ad98b7 | the worktrees' latest commit 23cabbe89 is in origin/main
+p-l397-fix-A_2026-12-21.md: origin/main e00ea8e91057 | the worktrees' latest commit 468172176 is in origin/main
+p-d758-rows-O_2026-12-21.md: origin/main bd23d7a33a9d | the worktrees' latest commit c6c558c33 is in origin/main
+p-d758-read2-B_2026-12-21.md: origin/main 758690765fc3 | the worktrees' latest commit 8b3a552ff is in origin/main
+p-d758-read-B_2026-12-21.md: origin/main cc81c285d79c | the worktrees' latest commit 96a24415e is in origin/main
+p-d758-land2-R_2026-12-21.md: origin/main cf54135efb00 | the worktrees' latest commit 47e69b633 is in origin/main
+p-d758-land-R_2026-12-21.md: origin/main 568ff34a4c33 | the worktrees' latest commit 27ea57ec6 is in origin/main
+p-d758-fix-A_2026-12-21.md: origin/main 0a264068e4d4 | the worktrees' latest commit c704b469c is in origin/main
+p-d758-cut-A_2026-12-21.md: origin/main 19d8206519de | the worktrees' latest commit c0dbcffff is in origin/main
+p-d757-wake-A_2026-12-21.md: origin/main 8b0ae016d814 | the worktrees' latest commit 092924fe6 is in origin/main
+p-d757-usb2-A_2026-12-21.md: origin/main 9525fb549aee | the worktrees' latest commit ea2dc9b1b is in origin/main
+p-d757-usb-A_2026-12-21.md: origin/main 89133058206d | the worktrees' latest commit 2ba19487a is in origin/main
+worktree heads 115; paths 26; a worktree's commit picked for 0

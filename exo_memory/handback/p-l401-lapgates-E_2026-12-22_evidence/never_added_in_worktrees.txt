@@ -1,0 +1,12 @@
+# git ls-files --others --exclude-standard in each of the room's worktrees (git worktree list), 2026-12-22
+worktrees present: 115; holding at least one file never added: 10
+650 file(s): worktree lighthouse
+23 file(s): worktree lh-wt-l235
+4 file(s): worktree lh-origin
+2 file(s): worktree wt4
+2 file(s): worktree wt3
+2 file(s): worktree wt2
+2 file(s): worktree p-l401-hooks
+1 file(s): worktree wt
+1 file(s): worktree lh-wt-l225
+1 file(s): worktree lh-verify-021c56e

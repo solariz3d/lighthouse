@@ -1,0 +1,56 @@
+## js-red-A: node --test on the new rows, before the rule was written
+not ok 31 - check it with a "no" is refused when its title names geometry, stored data, deletes or concurrency; the refusal gives the line that would pass, and that line passes
+not ok 32 - a title that names two of the four is given both in the line that would pass
+not ok 35 - the title rule reads the tier the packet has now: an Amended cut-down to check it with a "no" is refused, a raise to prove it is not
+not ok 36 - a title is read the same with CRLF line ends
+not ok 37 - a packet that exists under an earlier date keeps the rule it was written under: the title rule gives it no line
+not ok 38 - an unnamed prove it whose title names one of the four is told that name, never check it
+not ok 39 - the hook refuses a Write of a check-it packet with a "no" whose title names deletes, and passes the line it gives
+# tests 91
+# pass 84
+# fail 7
+
+## js-red-B: node --test on the new rows, before the rule was written
+not ok 62 - a new packet with no READ FIRST list is refused, and the reason names the packet and gives both ways to pass
+not ok 63 - a READ FIRST list that names no research is refused, quoting where the list starts
+not ok 64 - a READ FIRST list that names a research file passes: bare, in the room, by a full path with either slash, at a line, as a link
+not ok 65 - a READ FIRST list that names a paper passes: a web address, or an arXiv id
+not ok 66 - what only looks like research is not: the index, a folder, a form's blank, another folder whose name ends in the word, arXiv with no id
+not ok 67 - the list is its own block: research named under the next heading does not count; a line form runs to a blank line
+not ok 68 - a list in a fenced block, or behind a ">" quote, is shown and not said; a fence inside the list does not end it
+not ok 69 - a list that says no research was found, and what was searched, passes in any of the ways it is said
+not ok 70 - a list that says none was found and not what was searched is refused, and so is the form with its blank left in
+not ok 71 - the READ FIRST rule reads CRLF line ends the same
+not ok 72 - packets written before the READ FIRST rule are not re-judged: an earlier date exempts one that exists, and so does a text the rule would have refused
+not ok 73 - the hook refuses a Write or a commit of a new packet whose READ FIRST names no research, passes one that does, and records the rule
+# tests 103
+# pass 91
+# fail 12
+
+## js-red-B2: node --test on the new rows, before the rule was written
+not ok 13 - this is wrong, found by the sweep: a list that names the folder and then its files, or says none in the folder covers the ground and what was grepped, passes
+# tests 17
+# pass 16
+# fail 1
+
+## js-red-C: node --test on the new rows, before the rule was written
+not ok 11 - the hook refuses a Write of the ledger that opens a second lap on a machine, naming the row, the lap already open and both ways to pass; the first closed in the same write passes
+not ok 12 - the hook refuses a parallel row without the words, giving the form, and passes one with them beside the open lap
+not ok 13 - one refusal of a ledger write names every row at fault
+not ok 14 - the hook judges an Edit and a MultiEdit of the ledger by the file they would leave, on a path with either slash
+not ok 15 - the hook leaves a file of the same name elsewhere alone, and lets through a ledger write it cannot read whole, with a row that says so
+not ok 16 - a room whose reader cannot be loaded, cannot judge a ledger write, or throws, lets the write through with one visible line and a row
+not ok 17 - the hook refuses a commit that carries a second open row, staged or named, against the ledger at HEAD; and passes one that does not carry it
+not ok 56 - a write that adds an open row while another lap is open on its machine is a fault, naming the lap already open; the row is given back
+not ok 57 - a row turned to open while another lap is open on its machine is a fault, from any status
+not ok 58 - the machine is compared without case, and a row that names no machine is on every machine
+not ok 59 - a first open row, or one opened as the other closes in the same write, is no fault, though the landed sha is not yet on origin
+not ok 60 - two rows opened on one machine in one write are each a fault
+not ok 61 - a parallel row without the words, the date and the path is a fault; with them it is not, in any quote pair, whatever follows the path
+not ok 62 - a row turned to parallel without the words is a fault, and one that has them is not
+not ok 63 - an edit is judged only by what it opens: closing, rewording or re-ordering old rows, and adding closed ones, is no fault in a ledger that already had two open and an unworded parallel
+not ok 64 - a write is read with CRLF line ends, and one that leaves no table is no fault
+# tests 65
+# pass 49
+# fail 16
+

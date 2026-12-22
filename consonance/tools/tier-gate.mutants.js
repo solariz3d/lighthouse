@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// tier-gate.mutants.js - run with: node consonance/tools/tier-gate.mutants.js [--only <n>]     (D688; holds the heavy-run lock itself)
+// tier-gate.mutants.js - run with: node consonance/tools/tier-gate.mutants.js [--only <n> | <n>,<m> | <n>-<m>]     (D688; holds the heavy-run lock itself)
 //
 // A GATE THAT MISFIRES BLOCKS SEATS SILENTLY, AND ONE THAT GOES SLACK LETS THE HOURS BACK IN. Each line of tier-gate.js that refuses, allows, reads
 // the packet or fails open is broken here one at a time, and tier-gate.test.js must go red.
@@ -34,7 +34,7 @@ const MUTANTS = [
   // ---- Amended ----
   ['an Amended TIER line is ignored', SRC, '      tierNow = t;\n', ''],
   ['a raise that does not say what went wrong is allowed', SRC, '      if (rank(t.tier) > rank(tierNow.tier) && said.length === 0) return refuse(', '      if (false) return refuse('],
-  ['an Amended lowering with a "no" is allowed', SRC, "      if (rank(t.tier) < rank(tierNow.tier) && anyNo(t) && t.tier !== 'prove it') return refuse(", '      if (false) return refuse('],
+  ['an Amended lowering with a "no" is allowed', SRC, "      if (rank(t.tier) < rank(tierNow.tier) && anyNo(t) && (byName ? t.tier === 'just do it' : t.tier !== 'prove it')) return refuse(", '      if (false) return refuse('],   // re-anchored: the naming rule's line
   // ---- just do it ----
   ['just do it: a check set is allowed', SRC, String.raw`  ['a check set', /\bcheck[- ]sets?\b/i],` + '\n', ''],
   ['just do it: a picture round is allowed', SRC, "  ['a picture round',", "  ['a picture round', /$^/], ['x',"],
@@ -60,7 +60,7 @@ const MUTANTS = [
   ['a deny is not written', SRC, "  if (denials.length) return emitDeny(denials.join('\\n\\n'));", '  if (denials.length) return process.exit(0);'],
   ['the ledger is not written', SRC, "if (dir) fs.appendFileSync(path.join(dir, 'tier-gate.jsonl')", "if (false) fs.appendFileSync(path.join(dir, 'tier-gate.jsonl')"],
   // ---- the commit ----
-  ['a staged packet is not read', SRC, ".split('\\0').filter(isPacket);", ".split('\\0').filter(() => false);"],
+  ['a staged packet is not read', SRC, ".split('\\0').filter((p) => judged(p) && ", ".split('\\0').filter((p) => false && "],
   ['a packet named on the command line is not read', SRC, '    for (const p of named) out.push(', '    for (const p of []) out.push('],
   ['git -C is not followed', SRC, '    if (c) dir = path.resolve(', '    if (false) dir = path.resolve('],
   ['a named path unchanged from HEAD is read too', SRC, "      .filter((p) => gitOut(top, ['status', '--porcelain', '--', p]).trim() !== '');", ''],
@@ -92,6 +92,46 @@ const MUTANTS = [
   ['the tier is the first dispatch, not the one that landed', 'tier-time.js', "      cur.pending = dispatchTier(body, readPacket) || cur.pending;", "      cur.pending = cur.pending || dispatchTier(body, readPacket);"],
   ['the tier is set at the first landing only (D686 hides as unknown)', 'tier-time.js', "      v.tier = v.pending || v.tier;", "      if (v.landedAt == null) v.tier = v.pending || v.tier;"],
   ['a wrong lap counts at the tier it has at the end, not when the fix came', 'tier-time.js', "    const c = out[(wrong ? v.wrongTier : v.tier) || 'unknown'];", "    const c = out[v.tier || 'unknown'];"],
+  // ---- prove it names what it touches; a date exempts only a packet that exists ----
+  ["the naming rule holds no dated packet", SRC, "const NAMED_SINCE = '2026-12-22';", "const NAMED_SINCE = '2099-01-01';"],
+  ["a new packet given an earlier date is not held to naming", SRC, "  const byName = !(d && d < NAMED_SINCE && prior !== null);", "  const byName = !(d && d < NAMED_SINCE);"],
+  ["an existing earlier packet is re-judged by the naming rule", SRC, "  const byName = !(d && d < NAMED_SINCE && prior !== null);", "  const byName = true;"],
+  ["a date before the gate exempts a new packet", SRC, "  if (d && d < GATE_SINCE && prior !== null) return { decision: 'allow', why: 'dated before the gate' };", "  if (d && d < GATE_SINCE) return { decision: 'allow', why: 'dated before the gate' };"],
+  ["prove it need not name what it touches", SRC, "    if (t0.tier === 'prove it' && !namesCategory(t0.category)) {", "    if (false) {"],
+  ["brackets holding only a separator name something", SRC, "categoryParts(c).length > 0 && categoryParts(c).every(isCategory);", "categoryParts(c).every(isCategory);"],
+  ["deletes is not on the list", SRC, "'stored data', 'deletes', 'install'", "'stored data', 'install'"],
+  ["the singular of a plural name is not read", SRC, " || CATEGORIES.includes(w + 's');", ";"],
+  ["a hook is not read as a gate", SRC, ".replace(/^hooks?$/, 'gate');", ";"],
+  ["names joined by \"or\", \";\" or \"&\" are not split", SRC, "(?:,|;|&|\\band\\b|\\bor\\b|\\+|\\/)", "(?:,|\\band\\b|\\+|\\/)"],
+  ["just do it with a \"no\" is allowed from that day", SRC, "    if (anyNo(t0) && t0.tier === 'just do it') return refuse(", "    if (false) return refuse("],
+  ["check it with a \"no\" is still refused from that day", SRC, "    if (anyNo(t0) && t0.tier === 'just do it') return refuse(", "    if (anyNo(t0) && t0.tier !== 'prove it') return refuse("],
+  ["an Amended cut-down to check it with a \"no\" is refused from that day", SRC, "(byName ? t.tier === 'just do it' : t.tier !== 'prove it')", "(t.tier !== 'prove it')"],
+  ["a wrong name in an Amended raise passes", SRC, "      if (byName && t.tier === 'prove it' && t.category && !namesCategory(t.category)) return refuse(", "      if (false) return refuse("],
+  ["the refusal does not say to write it as check it", SRC, "asCheck = `write it as check it:\\n  TIER: check it — seen at once: ${t0.seen}; cheap to undo: ${t0.cheap}`;", "asCheck = '';"],
+  ["a packet that touches a prove-it area is told check it all the same", SRC, "        : touched.length ? ", "        : false ? "],
+  ["a wrong name is told check it first", SRC, "        : (t0.category ? `Either ${nameIt}", "        : (false ? `Either ${nameIt}"],
+  ["a heavy check is not named in the advice", SRC, "          + (heavy ? ", "          + (false ? "],
+  ["the hook does not pass the prior to the tier rule", SRC, "    const d = decide(c.text, { name: c.name, prior: dated });", "    const d = decide(c.text, { name: c.name });"],
+  ["at a commit a packet not at HEAD is judged as new", SRC, "    const dated = fromCommit && c.prior === null ? undefined : c.prior;", "    const dated = c.prior;"],
+  // ---- a title that names what only prove it covers ----
+  ["check it with a \"no\" passes whatever its title names", SRC, "  if (byName && tierNow.tier === 'check it' && anyNo(tierNow) && titled) {", "  if (false) {"],
+  ["check it with two \"yes\" answers is refused for its title", SRC, "  if (byName && tierNow.tier === 'check it' && anyNo(tierNow) && titled) {", "  if (byName && tierNow.tier === 'check it' && titled) {"],
+  ["a quoted word in the title counts", SRC, "re.test(unquoted(title))", "re.test(title)"],
+  ["an unnamed prove it is told check it, whatever its title names", SRC, "      const advice = titled ? ", "      const advice = false ? "],
+  // ---- the READ FIRST rule ----
+  ["the hook does not refuse for the READ FIRST rule", SRC, "    if (f.decision === 'deny') denials.push(f.reason);", ""],
+  ["the research index counts as research", SRC, " && !/^index\\.md$/i.test(file); };", "; };"],
+  ["none found passes without what was searched", SRC, "  return (where.match(/\\w/g) || []).length >= 3 && !SPLIT_EMPTY.test(where);", "  return NONE_FOUND.test(l);"],
+  ["a list written before the READ FIRST rule is re-judged", SRC, "  if (prior != null && !passes(prior)) return", "  if (false) return"],
+  ["a fenced list counts", SRC, "    if (!fence && !/^\\s*>/.test(l)) said.push(l);", "    if (!/^\\s*>/.test(l)) said.push(l);"],
+  ["the list's heading is read in upper case only", SRC, "(?:\\*\\*)?READ FIRST\\b/i;", "(?:\\*\\*)?READ FIRST\\b/;"],
+  ["none found and what was searched must share a line", SRC, "block.some((l) => NONE_FOUND.test(unquoted(l))) && block.some((l) => {", "block.some((l) => { if (!NONE_FOUND.test(unquoted(l))) return false;"],
+  ["quoted words say none was found", SRC, "block.some((l) => NONE_FOUND.test(unquoted(l)))", "block.some((l) => NONE_FOUND.test(l))"],
+  ["only the first READ FIRST list is read", SRC, "readFirstBlocks(t).some((block) => namesResearch(block) || saysNoneFound(block));", "readFirstBlocks(t).slice(0, 1).some((block) => namesResearch(block) || saysNoneFound(block));"],
+  // ---- second round: a new packet written already Amended; the advice names a third test file ----
+  ["a new packet may be written already Amended to an unnamed prove it", SRC, "      if (byName && prior === null && t.tier === 'prove it' && rank(t.tier) > rank(tierNow.tier) && !namesCategory(t.category)) return refuse(", "      if (false) return refuse("],
+  ["a raise after a miss on a packet that exists must name one too", SRC, "      if (byName && prior === null && t.tier === 'prove it' && rank(t.tier) > rank(tierNow.tier) && !namesCategory(t.category)) return refuse(", "      if (byName && t.tier === 'prove it' && rank(t.tier) > rank(tierNow.tier) && !namesCategory(t.category)) return refuse("],
+  ["three test files are not named in the advice", SRC, "          + (run.length > 2 ? ", "          + (false ? "],
 ];
 
 function tree() {
@@ -108,7 +148,9 @@ function run(dir, suiteRel = path.join('consonance', 'hooks', SUITE)) {
 
 function main() {
   require('./heavy-run.js').hold({ cmd: 'tier-gate.mutants' });   // ONE HEAVY RUNNER PER TREE
-  const onlyAt = process.argv.indexOf('--only'), only = onlyAt > 0 ? Number(process.argv[onlyAt + 1]) : null;
+  const onlyAt = process.argv.indexOf('--only'), onlyArg = onlyAt > 0 ? String(process.argv[onlyAt + 1]) : null;
+  // one row, a list or a range: 64, 64,70 or 64-83
+  const only = onlyArg == null ? null : new Set(onlyArg.split(',').flatMap((p) => { const [a, b = a] = p.split('-').map(Number); return Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i); }));
   const read = (f) => fs.readFileSync(path.join(REPO, HOME[f][0], f), 'utf8').replace(/\r\n/g, '\n');
   // the control runs every suite a mutant is judged by (Amended 11:4x: tier-time.test.js too), each on an unmutated copy
   for (const [dir, suite] of [...new Set(Object.values(HOME).map((h) => h.join('/')))].map((s) => s.split(/\/(?=[^/]+$)/))) {
@@ -118,7 +160,7 @@ function main() {
   }
   let applied = 0, caught = 0, notApplied = 0;
   MUTANTS.forEach(([name, file, anchor, repl], i) => {
-    if (only != null && only !== i + 1) return;
+    if (only != null && !only.has(i + 1)) return;
     const src = read(file), hits = src.split(anchor).length - 1, label = `${String(i + 1).padStart(2)} ${name}`.padEnd(80);
     if (hits !== 1) { notApplied++; console.log(`${label} NOT APPLIED (anchor found ${hits} times)`); return; }
     applied++;

@@ -24,7 +24,9 @@ const git = (cwd, ...args) => {
 const NAME = 'packet_room_thing_2026-12-02.md';
 const tier = (t, seen, cheap) => `TIER: ${t} — seen at once: ${seen}; cheap to undo: ${cheap}`;
 const packet = (tierLine, body = '') => `# Packet: a thing (D, 2026-12-02)\n\n${tierLine}\n\n**His words:**\n- 10:32: "make it so"\n\n## What to build\n${body}\n`;
-const JUST = tier('just do it', 'yes', 'yes'), CHECK = tier('check it', 'yes', 'yes'), PROVE = tier('prove it', 'no', 'yes');
+// AMENDED (prove it names what it touches): a new packet is held to that rule whatever date its name carries, so the fixtures' prove-it line names
+// a category. The rules these rows test are unchanged.
+const JUST = tier('just do it', 'yes', 'yes'), CHECK = tier('check it', 'yes', 'yes'), PROVE = tier('prove it (gate)', 'no', 'yes');
 
 // ── the rule, on text ───────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -140,7 +142,7 @@ test('prove it with "yes; yes" is allowed when it names its prove-it category, a
   const vague = G.decide(packet('TIER: prove it (to be safe) — seen at once: yes; cheap to undo: yes', '- draw'), { name: NAME });
   assert.strictEqual(vague.decision, 'deny');
   assert.match(vague.reason, /to be safe/);
-  assert.match(vague.reason, /export, geometry, stored data, install, push, release, credentials, concurrency, a gate/);
+  assert.match(vague.reason, /export, geometry, stored data, deletes, install, push, release, credentials, concurrency, a gate/);   // AMENDED: the list gained deletes
 });
 
 test('an Amended section that says what went wrong may raise the tier, and its heavier checks are allowed', () => {
@@ -186,6 +188,190 @@ test('a packet dated before the gate is not held to it', () => {
 test('the room\'s own D688 packet passes its gate', () => {
   const p = path.join(__dirname, '..', '..', 'exo_memory', 'loop', 'packet_room_tier_gate_2026-12-02.md');
   assert.strictEqual(G.decide(fs.readFileSync(p, 'utf8'), { name: path.basename(p) }).decision, 'allow');
+});
+
+// ── prove it names what it touches (packets from 2026-12-22) ──────────────────────────────────────────────────────
+
+const NAMED = 'packet_room_thing_2026-12-22.md';
+const LIST = 'export, geometry, stored data, deletes, install, push, release, credentials, concurrency, gate';
+
+test('prove it that names nothing from the list is refused, also with a "no" in its answers; the refusal says to write it as check it', () => {
+  for (const t of [tier('prove it', 'no', 'yes'), tier('prove it', 'yes', 'no'), tier('prove it', 'no', 'no'), tier('prove it', 'yes', 'yes')]) {
+    const d = G.decide(packet(t, '- take the old switch out'), { name: NAMED });
+    assert.strictEqual(d.decision, 'deny', t);
+    assert.ok(d.reason.includes(LIST), `the list, in: ${d.reason}`);
+    assert.match(d.reason, /TIER: check it — /, 'the line to write instead');
+    assert.match(d.reason, /Removing code is not on the list/);
+  }
+});
+
+test('prove it that names what it touches passes whatever its answers: each name on the list, with an article, in the plural, or several joined', () => {
+  const review = '\nREVIEW: exo_memory/handback/p-review-B_2026-12-22.md — the just-do-it and check-it diffs since 0.4.43';   // a release names its review
+  for (const cat of [...LIST.split(', '), 'a gate', 'gates', 'pushes', 'a delete', 'a credential', 'install, push, gate', 'stored data and deletes', 'export + geometry',
+    'a hook', 'hooks', 'a hook or gate', 'push & install', 'install; push', 'stored-data', 'install, push, or gate']) {
+    for (const [seen, cheap] of [['no', 'yes'], ['yes', 'yes']]) {
+      const d = G.decide(packet(tier(`prove it (${cat})`, seen, cheap), '- the mutation harness' + (/release/.test(cat) ? review : '')), { name: NAMED });
+      assert.strictEqual(d.decision, 'allow', `${cat} (${seen}; ${cheap}): ${d.reason}`);
+      assert.strictEqual(d.tier, 'prove it', cat);
+    }
+  }
+});
+
+test('a name that is not on the list is refused with the name quoted: removing code, a sentence that holds a list word, empty brackets, brackets holding only a separator, one bad name among good', () => {
+  for (const cat of ['removing code', 'the removal deletes shipped code', 'a gate at the door', 'to be safe', '', 'gate, to be safe', ',', '/', 'and', ', and']) {
+    const d = G.decide(packet(tier(`prove it (${cat})`, 'no', 'no'), '- take it out'), { name: NAMED });
+    assert.strictEqual(d.decision, 'deny', cat);
+    if (cat) assert.ok(d.reason.includes(`"${cat}" is not on the list`), `${cat}, in: ${d.reason}`);
+    assert.match(d.reason, /Removing code is not on the list/);
+  }
+});
+
+test('a packet that cannot name one is check it: check it with a "no" in its answers passes; just do it with a "no" is still refused, and told check it', () => {
+  for (const t of [tier('check it', 'no', 'yes'), tier('check it', 'yes', 'no'), tier('check it', 'no', 'no')]) {
+    const d = G.decide(packet(t, '- take the old switch out and run a.test.js'), { name: NAMED });
+    assert.strictEqual(d.decision, 'allow', `${t}: ${d.reason}`);
+    assert.strictEqual(d.tier, 'check it');
+  }
+  const just = G.decide(packet(tier('just do it', 'no', 'yes'), '- take it out'), { name: NAMED });
+  assert.strictEqual(just.decision, 'deny');
+  assert.match(just.reason, /is check it/);
+  assert.doesNotMatch(just.reason, /not cheap to undo is prove it/, 'the old advice, which the gate would now refuse');
+});
+
+test('the advice is a line that would pass: a named-wrong packet is told to name it first, one that touches a prove-it area is not told check it, and a heavy check is named', () => {
+  const lines = (r) => r.split('\n');
+  const plain = G.decide(packet(tier('prove it', 'no', 'yes'), '- take the old switch out'), { name: NAMED }).reason;
+  assert.ok(plain.indexOf('TIER: check it — ') < plain.indexOf(G.NAMED_FORM), 'unnamed: check it first');
+  const wrong = G.decide(packet(tier('prove it (to be safe)', 'no', 'yes'), '- take the old switch out'), { name: NAMED }).reason;
+  assert.ok(wrong.indexOf(G.NAMED_FORM) < wrong.indexOf('TIER: check it — '), 'a wrong name: name it first');
+  const hook = G.decide(packet(tier('prove it', 'no', 'yes'), '- edit consonance/hooks/tier-gate.js'), { name: NAMED }).reason;
+  assert.match(hook, /a hook or gate/);
+  assert.ok(!hook.includes('TIER: check it — '), 'check it would be refused for the area, so it is not offered');
+  assert.ok(hook.includes(G.NAMED_FORM));
+  const heavy = G.decide(packet(tier('prove it', 'no', 'yes'), '- take the old switch out\n- then the full suite with TAP'), { name: NAMED }).reason;
+  assert.ok(lines(heavy).some((l) => /As check it, it drops a full suite/.test(l)), heavy);
+  assert.ok(heavy.includes('- then the full suite with TAP'));
+  const three = G.decide(packet(tier('prove it', 'no', 'yes'), '- run a.test.js, b.test.js and c.test.js'), { name: NAMED }).reason;
+  assert.match(three, /As check it, it names one or two test files, not 3 \(a\.test\.js, b\.test\.js, c\.test\.js\)/);
+  // and following the advice does pass
+  const offered = /^ {2}(TIER: check it — .*)$/m.exec(plain)[1];
+  assert.strictEqual(G.decide(packet(offered, '- take the old switch out'), { name: NAMED }).decision, 'allow');
+});
+
+test('a check-it packet that touches a prove-it area is still refused, and the refusal gives the list to name it from', () => {
+  const d = G.decide(packet(tier('check it', 'no', 'yes'), '- edit consonance/hooks/tier-gate.js and run tier-gate.test.js'), { name: NAMED });
+  assert.strictEqual(d.decision, 'deny');
+  assert.match(d.reason, /a hook or gate/);
+  assert.ok(d.reason.includes(LIST), `the list, in: ${d.reason}`);
+});
+
+test('older packets are not re-judged: one that exists under an earlier date keeps the rule it was written under; a new packet given an earlier date does not', () => {
+  const old = 'packet_room_thing_2026-12-21.md', unnamed = packet(tier('prove it', 'no', 'yes'), '- take it out'), low = packet(tier('check it', 'no', 'yes'), '- take it out');
+  assert.strictEqual(G.decide(unnamed, { name: old, prior: unnamed }).decision, 'allow', 'an existing packet, unnamed prove it');
+  assert.strictEqual(G.decide(unnamed, { name: old }).decision, 'allow', 'prior not said: the date decides');
+  assert.strictEqual(G.decide(low, { name: old, prior: low }).decision, 'deny', 'and it still holds the rule it was written under');
+  assert.strictEqual(G.decide(unnamed, { name: old, prior: null }).decision, 'deny', 'a new packet, whatever its date');
+  assert.strictEqual(G.decide(unnamed, { name: NAMED, prior: unnamed }).decision, 'deny', 'dated on the day or after, existing or not');
+  assert.strictEqual(G.decide(unnamed, { name: 'packet_room_thing.md', prior: unnamed }).decision, 'deny', 'an undated packet is held to it');
+  assert.strictEqual(G.decide(packet('', '- check set'), { name: 'packet_old_2026-11-30.md', prior: null }).decision, 'deny', 'nor does a date before the gate exempt a new packet');
+  assert.strictEqual(G.decide(packet('', '- check set'), { name: 'packet_old_2026-11-30.md', prior: packet('', '- check set') }).decision, 'allow', 'it exempts one that exists');
+});
+
+test('after a miss an Amended section may still raise to prove it without a name; a cut-down to check it may keep a "no", one to just do it may not', () => {
+  const raise = packet(tier('check it', 'yes', 'yes'), '- take it out') + '\n## Amended\n' + tier('prove it', 'no', 'yes') + '\nWhat went wrong: the first pass left a row behind.\n- a test seen red first\n';
+  assert.strictEqual(G.decide(raise, { name: NAMED }).decision, 'allow');
+  const cut = (to) => packet(tier('prove it (gate)', 'no', 'yes'), '- the row') + '\n## Amended\n' + tier(to, 'no', 'yes') + '\nWhat went wrong: hours on one row.\n';
+  assert.strictEqual(G.decide(cut('check it'), { name: NAMED }).decision, 'allow');
+  const d = G.decide(cut('just do it'), { name: NAMED });
+  assert.strictEqual(d.decision, 'deny');
+  assert.match(d.reason, /lowers the tier/);
+  const badName = G.decide(raise.replace(tier('prove it', 'no', 'yes'), tier('prove it (removing code)', 'no', 'yes')), { name: NAMED });
+  assert.strictEqual(badName.decision, 'deny', 'a name the raise does give is held to the list');
+  assert.ok(badName.reason.includes('"removing code" is not on the list'), badName.reason);
+  assert.strictEqual(G.decide(raise.replace(tier('prove it', 'no', 'yes'), tier('prove it (gate)', 'no', 'yes')), { name: NAMED }).decision, 'allow');
+  // a new packet has had no miss: written already Amended, its raise names what it touches
+  const born = G.decide(raise, { name: NAMED, prior: null });
+  assert.strictEqual(born.decision, 'deny');
+  assert.match(born.reason, /a new packet has had none/);
+  assert.strictEqual(G.decide(raise.replace(tier('prove it', 'no', 'yes'), tier('prove it (gate)', 'no', 'yes')), { name: NAMED, prior: null }).decision, 'allow', 'named, it passes new too');
+  assert.strictEqual(G.decide(raise, { name: NAMED, prior: packet(tier('check it', 'yes', 'yes'), '- take it out') }).decision, 'allow', 'on a packet that exists, the raise follows its miss');
+});
+
+// ── check it whose own title names what only prove it covers ───────────────────────────────────────────────────────
+// Four names on the list have no under-tiering row (AREAS): geometry, stored data, deletes, concurrency. A title that says one, beside a "no",
+// is prove it by the title's own word.
+
+const titled = (title, tierLine, body = '- run a.test.js') => `# Packet: ${title}\n\n${tierLine}\n\n## What to build\n${body}\n`;
+const lineFor = (what, seen, cheap) => `TIER: prove it (${what}) — seen at once: ${seen}; cheap to undo: ${cheap}`;
+
+test('check it with a "no" is refused when its title names geometry, stored data, deletes or concurrency; the refusal gives the line that would pass, and that line passes', () => {
+  for (const [title, what] of [['the ring geometry closes', 'geometry'], ['two geometries meet', 'geometry'], ['a geometric seam', 'geometry'], ['migrate the stored data', 'stored data'], ['stored-data clean-up', 'stored data'],
+    ['delete the old rows', 'deletes'], ['the tool that deletes a run', 'deletes'], ['deleting by age', 'deletes'], ['deletion by age', 'deletes'], ['Concurrent writers', 'concurrency'], ['the concurrency of two runs', 'concurrency']]) {
+    for (const [seen, cheap] of [['no', 'yes'], ['yes', 'no'], ['no', 'no']]) {
+      const d = G.decide(titled(title, tier('check it', seen, cheap)), { name: NAMED });
+      assert.strictEqual(d.decision, 'deny', title);
+      assert.ok(d.reason.includes(lineFor(what, seen, cheap)), `${title}, in: ${d.reason}`);
+      assert.strictEqual(G.decide(titled(title, lineFor(what, seen, cheap)), { name: NAMED }).decision, 'allow', 'the line it gives');
+    }
+  }
+});
+
+test('a title that names two of the four is given both in the line that would pass', () => {
+  const d = G.decide(titled('concurrent deletes', tier('check it', 'no', 'no')), { name: NAMED });
+  assert.ok(d.reason.includes(lineFor('deletes, concurrency', 'no', 'no')), d.reason);
+  assert.strictEqual(G.decide(titled('concurrent deletes', lineFor('deletes, concurrency', 'no', 'no')), { name: NAMED }).decision, 'allow');
+});
+
+test('check it with a "no" still passes when the title names none of the four: the word in the body, in quotes, struck through, inside another word, or no title at all', () => {
+  const low = tier('check it', 'no', 'yes');
+  assert.strictEqual(G.decide(titled('take the old switch out', low, '- the geometry is not touched; delete the stored data row, concurrently'), { name: NAMED }).decision, 'allow', 'the body');
+  for (const title of ['the "delete" label reads wrong', 'the “geometry” tab', '~~delete the rows~~ rename the tab', 'the undeleted rows', 'a concurrence of dates', 'data that is stored']) {
+    assert.strictEqual(G.decide(titled(title, low), { name: NAMED }).decision, 'allow', title);
+  }
+  assert.strictEqual(G.decide(`${low}\n\n- delete the row\n`, { name: NAMED }).decision, 'allow', 'no title');
+  assert.strictEqual(G.decide(`> # delete the rows\n\n${low}\n`, { name: NAMED }).decision, 'allow', 'a quoted line is not the title');
+});
+
+test('check it with two "yes" answers passes whatever its title names', () => {
+  assert.strictEqual(G.decide(titled('delete the old label', CHECK), { name: NAMED }).decision, 'allow');
+});
+
+test('the title rule reads the tier the packet has now: an Amended cut-down to check it with a "no" is refused, a raise to prove it is not', () => {
+  const cut = titled('delete the old rows', lineFor('deletes', 'no', 'no')) + '\n## Amended\n' + tier('check it', 'no', 'yes') + '\nWhat went wrong: hours on one row.\n';
+  const d = G.decide(cut, { name: NAMED });
+  assert.strictEqual(d.decision, 'deny');
+  assert.ok(d.reason.includes(lineFor('deletes', 'no', 'yes')), d.reason);
+  const raised = titled('delete the old rows', CHECK) + '\n## Amended\n' + lineFor('deletes', 'no', 'no') + '\nWhat went wrong: a row he kept went too.\n';
+  assert.strictEqual(G.decide(raised, { name: NAMED }).decision, 'allow');
+});
+
+test('a title is read the same with CRLF line ends', () => {
+  assert.strictEqual(G.decide(titled('delete the old rows', tier('check it', 'no', 'yes')).replace(/\n/g, '\r\n'), { name: NAMED }).decision, 'deny');
+  assert.strictEqual(G.decide(titled('rename the tab', tier('check it', 'no', 'yes')).replace(/\n/g, '\r\n'), { name: NAMED }).decision, 'allow');
+});
+
+test('a packet that exists under an earlier date keeps the rule it was written under: the title rule gives it no line', () => {
+  const low = titled('delete the old rows', tier('check it', 'no', 'yes')), old = 'packet_room_thing_2026-12-21.md';
+  assert.doesNotMatch(G.decide(low, { name: old, prior: low }).reason, /prove it \(deletes\)/);
+  assert.ok(G.decide(low, { name: old, prior: null }).reason.includes(lineFor('deletes', 'no', 'yes')), 'a new packet, whatever its date');
+});
+
+test('an unnamed prove it whose title names one of the four is told that name, never check it', () => {
+  for (const cat of ['', ' (to be safe)']) {
+    const d = G.decide(titled('delete the old rows', tier(`prove it${cat}`, 'no', 'yes')), { name: NAMED });
+    assert.strictEqual(d.decision, 'deny');
+    assert.ok(d.reason.includes(lineFor('deletes', 'no', 'yes')), d.reason);
+    assert.ok(!d.reason.includes('TIER: check it'), d.reason);
+  }
+});
+
+test('the hook refuses a Write of a check-it packet with a "no" whose title names deletes, and passes the line it gives', () => {
+  const { root, loop } = loopDir(), file = path.join(loop, NAMED);
+  const write = (tierLine) => runHook({ tool_name: 'Write', tool_input: { file_path: file, content: lapped(titled('delete the old rows', tierLine)) } }, root);
+  const out = write(tier('check it', 'no', 'yes'));
+  assert.ok(denied(out), JSON.stringify(out));
+  assert.ok(out.hookSpecificOutput.permissionDecisionReason.includes(lineFor('deletes', 'no', 'yes')));
+  assert.strictEqual(write(lineFor('deletes', 'no', 'yes')), null);
 });
 
 // ── Amended 11:4x: under-tiering, the override, the review net ────────────────────────────────────────────────────
@@ -269,7 +455,8 @@ test('the room\'s D689 packet passes its gate', () => {
 let TIER_ROOM = null;
 const tierRoom = () => (TIER_ROOM = TIER_ROOM || lapRoom(() => ['| L900 | L | the tier rows\' lap | 2026-12-06 | open | - |']));
 // AMENDED (D729, the split rule): a new packet carries a SPLIT line too, so `lapped` adds one; the tier and lap rules these rows test are unchanged
-const lapped = (text) => text.replace(/^(# [^\n]*\n)/, '$1LAP: L900 — the tier rows\' lap\nSPLIT: the fixture\'s one pane builds; none idle.\n');
+// AMENDED (the read-first rule): and a READ FIRST line that names research, for the same reason
+const lapped = (text) => text.replace(/^(# [^\n]*\n)/, '$1LAP: L900 — the tier rows\' lap\nSPLIT: the fixture\'s one pane builds; none idle.\nREAD FIRST: exo_memory/research/fixture.md\n');
 function runHook(payload, data) {
   const env = { ...process.env, CONSONANCE_DATA: data, HOME: tierRoom().home, USERPROFILE: tierRoom().home };
   delete env.FERRY_REPO; delete env.CONSONANCE_MACHINE;
@@ -292,6 +479,28 @@ test('the hook denies a Write of a packet without TIER, and allows one with it',
   assert.strictEqual(runHook({ tool_name: 'Write', tool_input: { file_path: file, content: lapped(packet(JUST, '- draw')) } }, root), null);   // AMENDED (B1): lapped
   const rows = fs.readFileSync(path.join(root, 'tier-gate.jsonl'), 'utf8').trim().split('\n').map(JSON.parse).filter((r) => !r.rule);   // AMENDED (B1): the tier rows; (D729) the split rule's rows are not the tier's either
   assert.deepStrictEqual(rows.map((r) => r.decision), ['deny', 'allow']);
+});
+
+test('the hook holds a new packet to naming what its prove it touches, whatever date its name carries, and leaves an existing earlier packet alone', () => {
+  const { root, loop } = loopDir();
+  const file = path.join(loop, 'packet_room_thing_2026-12-21.md'), unnamed = lapped(packet(tier('prove it', 'no', 'yes'), '- take it out'));
+  const out = runHook({ tool_name: 'Write', tool_input: { file_path: file, content: unnamed } }, root);
+  assert.ok(denied(out), JSON.stringify(out));
+  assert.match(out.hookSpecificOutput.permissionDecisionReason, /names nothing it touches/);
+  fs.writeFileSync(file, unnamed);
+  assert.strictEqual(runHook({ tool_name: 'Edit', tool_input: { file_path: file, old_string: '- take it out', new_string: '- take it out, and its row' } }, root), null);
+});
+
+test('at a commit an older packet reaching HEAD for the first time is not re-judged; one dated on the day is', () => {
+  const root = tmp('tgn-'), loop = path.join(root, 'exo_memory', 'loop');
+  git(root, 'init', '-q'); fs.mkdirSync(loop, { recursive: true });
+  fs.writeFileSync(path.join(root, 'a.txt'), 'a'); git(root, 'add', 'a.txt'); git(root, 'commit', '-q', '-m', 'a');
+  const unnamed = lapped(packet(tier('prove it', 'no', 'yes'), '- take it out'));
+  for (const [name, refused] of [['packet_room_thing_2026-12-21.md', false], [NAMED, true]]) {
+    fs.writeFileSync(path.join(loop, name), unnamed);
+    const out = runHook({ tool_name: 'Bash', cwd: root, tool_input: { command: `git commit -q -m x -- exo_memory/loop/${name}` } }, root);
+    assert.strictEqual(denied(out), refused, `${name}: ${JSON.stringify(out)}`);
+  }
 });
 
 test('the hook leaves every other file alone', () => {
@@ -418,6 +627,152 @@ test('the hook denies a Write or a commit of a new packet without a SPLIT line, 
   assert.ok(denied(runHook({ tool_name: 'Bash', cwd: root, tool_input: { command: 'git commit -q -m x' } }, root)), 'a staged new packet');
 });
 
+// ── the READ FIRST rule: a packet carries a READ FIRST list that names research, or says none was found and what was searched ─────────
+const READ = (block) => `# Packet: a thing\n\n${PROVE}\n\n${block}\n\n## What to build\n- draw\n`;
+const readDecide = (text, more = {}) => G.decideReadFirst(text, { name: NAMED, prior: null, ...more });
+const NONE_FORM = 'READ FIRST: no research found — searched: <where, and for what>';
+
+test('a new packet with no READ FIRST list is refused, and the reason names the packet and gives both ways to pass', () => {
+  const d = readDecide(READ('- his words: "make it so"'));
+  assert.strictEqual(d.decision, 'deny');
+  assert.ok(d.reason.startsWith(`read-first gate: ${NAMED} is refused.`), d.reason);
+  assert.match(d.reason, /has no READ FIRST list/);
+  assert.match(d.reason, /exo_memory\/research\//);
+  assert.ok(d.reason.includes(NONE_FORM), d.reason);
+  assert.strictEqual(readDecide('').decision, 'deny', 'an empty packet');
+});
+
+test('a READ FIRST list that names no research is refused, quoting where the list starts', () => {
+  const d = readDecide(READ('## READ FIRST (word for word)\n1. His words: "make it so"\n2. exo_memory/loop/map_x.md:3-9'));
+  assert.strictEqual(d.decision, 'deny');
+  assert.match(d.reason, /names no research/);
+  assert.ok(d.reason.includes('## READ FIRST (word for word)'), d.reason);
+  assert.ok(d.reason.includes(NONE_FORM), d.reason);
+});
+
+test('a READ FIRST list that names a research file passes: bare, in the room, by a full path with either slash, at a line, as a link', () => {
+  for (const item of ['research/x.md', '`exo_memory/research/x_2026-12-22.md:40-54`: when a review stops', 'C:/room/exo_memory/research/x.md', 'C:\\room\\exo_memory\\research\\x.md', '[the read](research/x.md)', '"research/sub/x.md"',
+    'exo_memory/research/INDEX.md, then research/x.md']) {
+    assert.strictEqual(readDecide(READ(`## READ FIRST\n1. His words: "go"\n2. ${item}`)).decision, 'allow', item);
+  }
+});
+
+test('a READ FIRST list that names a paper passes: a web address, or an arXiv id', () => {
+  for (const item of ['https://example.org/paper', 'arXiv:2406.01234', 'arXiv 2406.01234v2', 'arxiv: 2406.01234']) assert.strictEqual(readDecide(READ(`## READ FIRST\n- ${item}`)).decision, 'allow', item);
+});
+
+test('what only looks like research is not: the index, a folder, a form\'s blank, another folder whose name ends in the word, arXiv with no id', () => {
+  for (const item of ['exo_memory/research/INDEX.md', 'exo_memory/research/', 'research/<the file>.md', 'research/*.md', 'exo_memory/old-research/x.md', 'https://<the paper>', 'arXiv, some day', 'the research is in the map']) {
+    assert.strictEqual(readDecide(READ(`## READ FIRST\n- ${item}`)).decision, 'deny', item);
+  }
+});
+
+test('the list is its own block: research named under the next heading of its level does not count, a sub-heading stays inside it; a line form runs to a blank line', () => {
+  assert.strictEqual(readDecide(READ('## READ FIRST\n1. the map\n\n## Later\n- research/x.md')).decision, 'deny', 'the next heading of its own level');
+  assert.strictEqual(readDecide(READ('### READ FIRST\n1. the map\n\n## Later\n- research/x.md')).decision, 'deny', 'a heading above its level');
+  assert.strictEqual(readDecide(READ('## READ FIRST\n1. the map\n\n### The research\n- research/x.md')).decision, 'allow', 'a sub-heading is part of the list');
+  assert.strictEqual(readDecide(READ('READ FIRST:\n\n- research/x.md\n\n- more')).decision, 'allow', 'a bare opener starts at its first line that says anything');
+  assert.strictEqual(readDecide(READ('READ FIRST:\n\n- the map\n\n- research/x.md')).decision, 'deny', 'and still ends at the blank line after it');
+  assert.strictEqual(readDecide(READ('## READ FIRST\n1. the map\n\n2. research/x.md')).decision, 'allow', 'a blank line does not end a heading\'s block');
+  for (const line of ['READ FIRST: research/x.md', '- **READ FIRST**: research/x.md', '**READ FIRST:** the map\n- research/x.md', '- **READ FIRST, every seat: each pane and the lander.** research/x.md']) {
+    assert.strictEqual(readDecide(READ(line)).decision, 'allow', line);
+  }
+  assert.strictEqual(readDecide(READ('READ FIRST: the map\n\n- research/x.md')).decision, 'deny');
+  assert.strictEqual(readDecide(READ('READ FIRST: the map\n## Sources\n- research/x.md')).decision, 'deny');
+  assert.strictEqual(readDecide(READ('- READ FIRST opened: research/x.md')).decision, 'deny', 'what a hand-back says it opened is not the packet\'s list');
+  assert.strictEqual(readDecide(READ('- say which READ FIRST items you opened: research/x.md')).decision, 'deny', 'nor is a mention');
+});
+
+test('a list in a fenced block, or behind a ">" quote, is shown and not said; a fence inside the list does not end it', () => {
+  for (const block of ['```\n## READ FIRST\n- research/x.md\n```', '> ## READ FIRST\n> - research/x.md', '> READ FIRST: research/x.md', '## READ FIRST\n> research/x.md', '## READ FIRST\n~~~\nresearch/x.md\n~~~']) {
+    assert.strictEqual(readDecide(READ(block)).decision, 'deny', block);
+  }
+  assert.strictEqual(readDecide(READ('## READ FIRST\n```\n# a comment\n```\n- research/x.md')).decision, 'allow');
+});
+
+test('a list that says no research was found, and what was searched, passes in any of the ways it is said', () => {
+  for (const line of ['no research found — searched: exo_memory/research and arXiv, for lap gates', 'Nothing found; searched the room for "ledger"', 'none found (looked in exo_memory/research for hooks)', 'Searched exo_memory/research for "ledger" and found nothing.',
+    'found none; grepped research/ for ledger', 'no earlier research on this was found, looked through the index', 'no research: looked for ledgers in\n  exo_memory/research']) {
+    assert.strictEqual(readDecide(READ(`## READ FIRST\n- his words\n- ${line}`)).decision, 'allow', line);
+    assert.strictEqual(readDecide(READ(`READ FIRST: ${line}`)).decision, 'allow', line);
+  }
+});
+
+test('a list that names the folder and then its files, or says none in the folder covers the ground and what was grepped, passes', () => {
+  assert.strictEqual(readDecide(READ('## READ FIRST\n1. the map\nAlso, in `exo_memory/research/`: `review_2026-12-06.md:40-54`, `tests_2026-11-25.md`.')).decision, 'allow');
+  assert.strictEqual(readDecide(READ('## READ FIRST\n- Research: none in `exo_memory/research/` covers this ground (grepped names for sync, close, leave)')).decision, 'allow');
+  assert.strictEqual(readDecide(READ('## READ FIRST\n- in `exo_memory/research/`: `INDEX.md`')).decision, 'deny', 'the index is not research, however it is named');
+  assert.strictEqual(readDecide(READ('## READ FIRST\n- Research: none in `exo_memory/research/` covers this ground')).decision, 'deny', 'not what was searched');
+});
+
+test('a list that says none was found and not what was searched is refused, and so is the form with its blank left in', () => {
+  for (const line of [NONE_FORM, 'READ FIRST: no research found', 'READ FIRST: no research found — searched:', 'READ FIRST: nothing found, searched: n/a', 'READ FIRST: nothing found, searched: none', 'READ FIRST: searched the whole room', 'READ FIRST: none']) {
+    assert.strictEqual(readDecide(READ(line)).decision, 'deny', line);
+  }
+  assert.strictEqual(readDecide(READ('## READ FIRST\n- nothing found\n- searched the room')).decision, 'allow', 'the two may be two items of the list');
+});
+
+test('none found and what was searched pass as two items of the list, and with the search said first', () => {
+  for (const block of ['## READ FIRST\n- No research found.\n- Searched: exo_memory/research and arXiv, for lap gates.',
+    '## READ FIRST\n1. Research: nothing was found.\n2. What was searched: exo_memory/research/INDEX.md, grep "lap gate".',
+    '## READ FIRST\n- Searched exo_memory/research for "ledger": nothing.',
+    '## READ FIRST\n- No research on this exists (searches: INDEX.md, arXiv).']) assert.strictEqual(readDecide(READ(block)).decision, 'allow', block);
+  assert.strictEqual(readDecide(READ('## READ FIRST\n- his words\n- Searched: exo_memory/research, for lap gates')).decision, 'deny', 'a search with nothing said of what it found');
+});
+
+test('the list is found under its name in any case, numbered, or as a bold line of its own', () => {
+  for (const block of ['## Read first\n- exo_memory/research/x.md', '## 1. READ FIRST\n- exo_memory/research/x.md', '**READ FIRST**\n- exo_memory/research/x.md', '**Read first**\n- research/x.md',
+    'Read first, so this does not repeat it: `research/x.md`', '1. READ FIRST: research/x.md']) assert.strictEqual(readDecide(READ(block)).decision, 'allow', block);
+  for (const block of ['## Read first\n- the map', '**READ FIRST**\n- the map', 'read first the map, then research/x.md', '- Read first opened: research/x.md']) assert.strictEqual(readDecide(READ(block)).decision, 'deny', block);
+});
+
+test('a list with no research does not pass on a stray "nothing" and a stray "looked at": none found is said of the search, and quoted words do not say it', () => {
+  for (const block of ['## READ FIRST\n1. His words: "nothing works since the update".\n2. exo_memory/loop/map_x.md: the chair looked at the launcher and the buttons.',
+    '## READ FIRST\n- nothing new here\n- searched: the room',
+    '## READ FIRST\n1. His words: "nothing was found last time".\n2. The chair searched the launcher log.']) assert.strictEqual(readDecide(READ(block)).decision, 'deny', block);
+  assert.strictEqual(readDecide(READ('## READ FIRST\n- Search of exo_memory/research for "ledger" turned up nothing.')).decision, 'allow');
+});
+
+test('every READ FIRST list in the packet is read: a line or heading that only starts with the words does not hide the list below it', () => {
+  for (const block of ['- Read first, then build: the order matters.\n\nREAD FIRST: exo_memory/research/x.md', '## Read first, the order\n- "go"\n\n## READ FIRST\n- exo_memory/research/x.md']) {
+    assert.strictEqual(readDecide(READ(block)).decision, 'allow', block);
+  }
+  assert.strictEqual(readDecide(READ('## Read first, the order\n- "go"\n\n## READ FIRST\n- the map')).decision, 'deny', 'two lists, neither naming research');
+});
+
+test('the READ FIRST rule reads CRLF line ends the same', () => {
+  assert.strictEqual(readDecide(READ('## READ FIRST\n- research/x.md').replace(/\n/g, '\r\n')).decision, 'allow');
+  assert.strictEqual(readDecide(READ('READ FIRST: the map\n\n- research/x.md').replace(/\n/g, '\r\n')).decision, 'deny');
+});
+
+test('packets written before the READ FIRST rule are not re-judged: an earlier date exempts one that exists, and so does a text the rule would have refused', () => {
+  const none = READ('## READ FIRST\n- the map'), good = READ('## READ FIRST\n- research/x.md'), old = 'packet_room_thing_2026-12-21.md';
+  assert.strictEqual(readDecide(none, { name: old, prior: good }).decision, 'allow', 'an earlier date, existing');
+  assert.strictEqual(readDecide(none, { name: old, prior: undefined }).decision, 'allow', 'prior not said: the date decides');
+  assert.strictEqual(readDecide(none, { name: old, prior: null }).decision, 'deny', 'a new packet, whatever its date');
+  const kept = readDecide(none + '- one more line\n', { prior: none });
+  assert.strictEqual(kept.decision, 'allow');
+  assert.strictEqual(kept.why, 'written before the rule');
+  assert.strictEqual(readDecide(none, { prior: good }).decision, 'deny', 'taking the research out of a list that had it');
+  assert.strictEqual(readDecide(none, { prior: undefined }).decision, 'deny', 'dated on the day, prior not said');
+  assert.strictEqual(readDecide(none, { name: 'packet_room_thing.md', prior: undefined }).decision, 'deny', 'undated');
+});
+
+test('the hook refuses a Write or a commit of a new packet whose READ FIRST names no research, passes one that does, and records the rule', () => {
+  const root = tmp('tgr-'), loop = path.join(root, 'exo_memory', 'loop'), rel = `exo_memory/loop/${NAMED}`, file = path.join(loop, NAMED);
+  git(root, 'init', '-q'); fs.mkdirSync(loop, { recursive: true });
+  const good = lapped(packet(PROVE, '- draw')), bare = good.replace(/^READ FIRST:.*$/m, 'READ FIRST: the map');
+  const no = runHook({ tool_name: 'Write', tool_input: { file_path: file, content: bare } }, root);
+  assert.ok(denied(no), JSON.stringify(no));
+  assert.match(no.hookSpecificOutput.permissionDecisionReason, /^read-first gate/);
+  assert.strictEqual(runHook({ tool_name: 'Write', tool_input: { file_path: file, content: good } }, root), null);
+  const rows = fs.readFileSync(path.join(root, 'tier-gate.jsonl'), 'utf8').trim().split('\n').map(JSON.parse).filter((r) => r.rule === 'read-first');
+  assert.deepStrictEqual(rows.map((r) => r.decision), ['deny', 'allow']);
+  fs.writeFileSync(file, bare); git(root, 'add', rel);
+  assert.ok(denied(runHook({ tool_name: 'Bash', cwd: root, tool_input: { command: 'git commit -q -m x' } }, root)), 'staged');
+  assert.strictEqual(runHook({ tool_name: 'Edit', tool_input: { file_path: file, old_string: '- draw', new_string: '- draw the road' } }, root), null, 'an edit of one written before the rule');
+});
+
 // ── the LAP rule (L306): a packet names its lap, and only a lap in the open set passes ─────────────────────────────────────
 // The gate codes against C's consonance/tools/lap-open.js (openSet, lapLine; packet_room_lap_gate_2026-12-06.md, and the librarian's 05:0x
 // rulings on O's read, librarian/2026-12-06.laptop.md). Where this tree has a lap-open.js with openSet, the rows use it; where it does not yet
@@ -467,7 +822,7 @@ const LAP_NAME = 'packet_room_next_2026-12-06.md';
 const L306 = { id: 'L306', machine: 'L', chunk: 'the LAP gate', opened: '2026-12-06 04:2x L', status: 'open', sha: '-' };
 const OPEN = [L306];
 // AMENDED (D729, the split rule): the lap rows' packets carry a SPLIT line, so the hook rows judge the lap rule alone
-const lapPacket = (lapLine, extra = '') => `# Packet: the next chunk (L, 2026-12-06)\n\n${PROVE}\n${lapLine}\n${extra}\n\n## What to build\n- the next chunk\nSPLIT: the fixture's one pane builds; none idle.\n`;
+const lapPacket = (lapLine, extra = '') => `# Packet: the next chunk (L, 2026-12-06)\n\n${PROVE}\n${lapLine}\n${extra}\n\n## What to build\n- the next chunk\nSPLIT: the fixture's one pane builds; none idle.\nREAD FIRST: exo_memory/research/fixture.md\n`;   // AMENDED (the read-first rule): its line
 const lapDecide = (text, set, more = {}) => G.decideLap(text, { name: LAP_NAME, set, lapLine: LO.lapLine, ...more });
 const HIS = 'PARALLEL: "run the old branches beside it, they dont touch the gate" (2026-12-06, exo_memory/librarian/2026-12-06.laptop.md)';
 const L308_PARALLEL = { id: 'L308', machine: 'L', chunk: 'the 13 old branches', opened: '2026-12-06', status: 'parallel', sha: '-' };
@@ -565,7 +920,9 @@ test('F7: a PARALLEL line inside a fenced block does not count', () => {
 });
 
 // ── the LAP rule, through the hook as installed, over a fixture room ──────────────────────────────────────────────────
-function lapRoom(rows, { originAtRoom = false, lapOpen = true, machine = 'L' } = {}) {
+// A room is a git repository only where the row needs one: its rows name the room's commit, origin/main is set, or the test commits into it
+// (repo: true). The others read LAP.md from a plain folder, which is what the hook does on a Write or an Edit.
+function lapRoom(rows, { originAtRoom = false, lapOpen = true, machine = 'L', repo = originAtRoom || rows.length > 0 } = {}) {
   const root = tmp('tgl-'), loop = path.join(root, 'exo_memory', 'loop'), tools = path.join(root, 'consonance', 'tools');
   fs.mkdirSync(loop, { recursive: true }); fs.mkdirSync(tools, { recursive: true });
   fs.writeFileSync(path.join(root, 'exo_memory', 'BOOT.md'), '# boot\n');
@@ -574,8 +931,8 @@ function lapRoom(rows, { originAtRoom = false, lapOpen = true, machine = 'L' } =
     if (LO_IS_REAL) fs.copyFileSync(REAL_LAP_OPEN, path.join(tools, 'lap-open.js'));
     else fs.writeFileSync(path.join(tools, 'lap-open.js'), `'use strict';\nmodule.exports = (${stubLapOpen.toString()})();\n`);
   }
-  git(root, 'init', '-q'); git(root, 'add', '-A'); git(root, 'commit', '-q', '-m', 'room');
-  const sha = git(root, 'rev-parse', 'HEAD').trim();
+  let sha = null;
+  if (repo) { git(root, 'init', '-q'); git(root, 'add', '-A'); git(root, 'commit', '-q', '-m', 'room'); sha = git(root, 'rev-parse', 'HEAD').trim(); }
   if (originAtRoom) git(root, 'update-ref', 'refs/remotes/origin/main', sha);
   fs.writeFileSync(path.join(loop, 'LAP.md'), `# LAP\n\n| id | machine | chunk | opened | status | sha |\n|---|---|---|---|---|---|\n${rows(sha).join('\n')}\n`);
   const home = tmp('tgh-');
@@ -657,7 +1014,7 @@ test('the hook as installed, from a folder with no tools folder beside it, still
 
 test('a pane\'s worktree whose LAP.md differs from the room\'s still reads the room\'s, by room_path and by FERRY_REPO', () => {
   const r = lapRoom(OPEN_306);
-  const pane = lapRoom(() => ['| L306 | L | the LAP gate | 2026-12-06 04:2x L | dropped | - |', '| L307 | L | the four gate and tool defects | 2026-12-06 | open | - |']);
+  const pane = lapRoom(() => ['| L306 | L | the LAP gate | 2026-12-06 04:2x L | dropped | - |', '| L307 | L | the four gate and tool defects | 2026-12-06 | open | - |'], { repo: true });
   const content = lapPacket('LAP: L307 — the four gate and tool defects');
   const write = { tool_name: 'Write', cwd: pane.root, tool_input: { file_path: path.join(pane.loop, LAP_NAME), content } };
   const byRoomPath = runHookAt(write, r);
@@ -704,7 +1061,7 @@ test('B1: a NEW packet whose name carries an earlier date is judged; the date ex
   assert.strictEqual(fresh.decision, 'deny', 'new, pure');
   assert.match(fresh.reason, /open its row in LAP\.md first/);
   assert.strictEqual(G.decideLap(lapPacket(''), { name: 'packet_2026-12-01_redo_2026-12-06.md', set: OPEN, lapLine: LO.lapLine, prior: null }).decision, 'deny', 'the first date in the name, new file');
-  const r = lapRoom(OPEN_306);
+  const r = lapRoom(OPEN_306, { repo: true });
   const out = runHookAt({ tool_name: 'Write', tool_input: { file_path: path.join(r.loop, name), content: lapPacket('LAP: L999 — a lap with no row') } }, r);
   assert.ok(denied(out), 'new, through the hook');
   fs.writeFileSync(path.join(r.loop, name), lapPacket(''));   // an old packet with no LAP line, already on disk
