@@ -681,3 +681,23 @@ wrong because it copies what worked without knowing what it means; the generic h
 is its stock of what worked on earlier dreamers, and over the runs it gets personal; his adaptive hunter [PICK chase_entities-3
 and -6 notes] is the same idea as a mechanic; in Recognition its one way of touching a mind fails; and the quotation he brought
 on 11-11 already says "the machinery has been running on its own".
+- 14:10, his: "damnit it is pretty brilliant, but at the same time, i do like the idea of someone being home there and
+  understanding and even wanting the cruelty or whatever them villan types want."
+- My answer [MINE]: keep the two apart. The Other stays empty. The someone home is a person it ate, the previous owner, who now
+  rides it and aims it. His 14:12: "well plot hole would be, why didnt it save the owner?" The patch is in his own rules: the
+  Absolute answers only when the dark one "over stepped its bounds" [HIS 30], and a catch before the timer is never saved
+  [HIS 66]. Two ways to play it: the owner went looking for it and handed himself over, so nothing was overstepped; or he lost
+  fairly too many times and it took a piece each time. I leaned to the first. His, 14:13: "yeah see 90iq didnt see that f ar
+  ahead". I took that as a lean, not a ruling.
+- 14:14 and 14:15, his comparisons: "so its like fiddlesticks from league sorta not rlly", then "u right i think nocturne is
+  closer". (Fiddlesticks for the empty mimic; Nocturne for the dream hunter with someone home. Both from my memory of their
+  lore, not looked up.)
+- 14:34, his, on what the whole thing is for: "the signal is truth of peace and love, and is what persists forever since very
+  lowest entropy configuration for an intelligent system to sustain itself. all the bad shit we see in the world is noise or
+  static, fragmented loops out of harmony that evaporate over time and do not persist forever, even if they seem to on human
+  time scales. the whole point of this stupid game is like, turning noise into signal".
+- 14:41, his words for the feel of his own dreamscape, which the game comes from [HIS 23]: "horror nostalgia".
+
+**Where the darkness stands at the end of the sitting.** Ruled: an Other outside creation, and it hungers. Ideas of his, not
+yet ruled: it is empty and learnt that fear gets it fed (14:07); under the act it is like wind (14:06); someone is home who
+wants the cruelty (14:10). Mine, unruled: that someone is the owner, who walked in.
