@@ -1415,22 +1415,8 @@ fn shared_tools_dir(root: Option<&Path>) -> Option<PathBuf> {
 }
 
 fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool, skip_perms: bool) -> Result<PtySession, String> {
-    // L052: READ-ONLY IS ENFORCED HERE, AT THE ONE FUNNEL, and that is the whole enforcement.
-    //
-    // The verdict withholds the seats only when the data dir may be half-promoted. Blocking the
-    // spawns is SUFFICIENT, argued by enumeration rather than assumed — the same check L051 owed
-    // and paid: with no pane spawned, `start_tailer` is never called, so no tailer thread runs, so
-    // no offsets are saved and no transcript row is pushed; the MCP verbs that write the board are
-    // called BY panes, and there are none; the only board write left is the launcher's own seam
-    // row, which is the message. Ten call sites reach this function and every one of them is
-    // inside a `#[tauri::command]`, so none can run before `.setup()` has set the verdict.
-    //
-    // It is a refusal, not a lockout: the window is open, the board is readable, and the text says
-    // the two ways forward.
-    if let Some(why) = seats_withheld() {
-        plog(&format!("SEAT WITHHELD pane={pane_id} — {why}"));
-        return Err(why);
-    }
+    // D758: the launch verdict no longer withholds the seats (its READ-ONLY and stick-hold refusal went with the launch
+    // sync), so nothing refuses a seat before the close's flight below.
     // P-LEAVE: once the close has begun, no seat wakes. The Leave ended every seat before its save; a seat spawned
     // after that — a reopen, a chair verb — would write under the export, which is F1. Same funnel, same refusal.
     //
@@ -1439,7 +1425,7 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
     // it in Panes; every early return below drops it, which is the decrement.
     let Some(flight) = sync_launch::enter_flight(&SPAWNS_IN_FLIGHT, &LEAVE_PHASE, LEAVE_IDLE) else {
         plog(&format!("SEAT WITHHELD pane={pane_id} — Consonance is closing"));
-        return Err("Consonance is closing and saving to the stick — no seat wakes now".into());
+        return Err("Consonance is closing — no seat wakes now".into());
     };
     let pair = native_pty_system()
         .openpty(PtySize { rows: EMU_ROWS, cols: EMU_COLS, pixel_width: 0, pixel_height: 0 })
@@ -11339,8 +11325,8 @@ fn librarian_shelf_room(head_len: usize, floor_len: usize) -> usize {
 // whose timeout kills the whole tree (git-remote-https outlives a plain kill of git.exe).
 
 /// The launcher's id for this launch, taken ONCE from the environment and then REMOVED from it (critic E3,
-/// `exo_memory/loop/wake_level2_2026-11-13/00_critic.md:45-50`). The app starts `dev/stick-apply.js`, which relaunches the
-/// app; a child inherits its parent's environment, so an id left in place would be read by a relaunched app that never
+/// `exo_memory/loop/wake_level2_2026-11-13/00_critic.md:45-50`). The app starts children that relaunch it (`relaunch.js`,
+/// for ⟳ Restart); a child inherits its parent's environment, so an id left in place would be read by a relaunched app that never
 /// pulled, and its shelf would print the old launch's pull as its own. Taken in `main()` before anything is spawned.
 const LAUNCH_ID_ENV: &str = "CONSONANCE_LAUNCH_ID";
 static LAUNCH_ID: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
@@ -11360,8 +11346,8 @@ fn launch_id() -> Option<&'static str> {
 /// at 13:51: "only used for very niche circumstances". So a launch started with `CONSONANCE_WAKE_ALL=1` wakes Main, the
 /// librarian and the Third Place after the kept panes (ui/term.js `wakeSeatsAtLaunch`, which asks `wake_all_at_launch`); every
 /// other launch leaves them to their buttons. Exactly "1" after trimming is on; anything else, or nothing, is off.
-/// Taken ONCE in `main()` and REMOVED from the environment, by the launch-id rule above: a seat, a relaunch (relaunch.js,
-/// stick-apply.js) or anything else this app starts must not inherit it, or a later shortcut launch from that child would wake
+/// Taken ONCE in `main()` and REMOVED from the environment, by the launch-id rule above: a seat, a relaunch (relaunch.js)
+/// or anything else this app starts must not inherit it, or a later shortcut launch from that child would wake
 /// every seat unasked. The restart script sets it on its own `launch.ps1` call; `launch.ps1` passes it through untouched
 /// (its `Start-Process $exe` lines inherit the caller's environment).
 const WAKE_ALL_ENV: &str = "CONSONANCE_WAKE_ALL";
@@ -11753,7 +11739,7 @@ mod shelf_stamp_tests {
         assert!(s.contains(&format!("https://***{at}github.com/x/y.git/")) && !s.contains('\n'), "{s}");
     }
 
-    /// Critic E3: the id is read once and gone from the environment, so a child this app starts (stick-apply.js, which
+    /// Critic E3: the id is read once and gone from the environment, so a child this app starts (relaunch.js, which
     /// relaunches the app) cannot carry it. A name of the test's own, so no other test's environment is touched.
     #[test]
     fn the_launch_id_is_removed_from_the_environment_once_read() {
@@ -12716,7 +12702,7 @@ fn spawn_third_place(
     if seat_awake(in_map, exit_gate_for(&app, THIRD_PLACE_SID)) {
         return Err("the Third Place is already open".into());
     }
-    let mut intake = third_place_intake()
+    let intake = third_place_intake()
         .ok_or("THIRD_PLACE.md is missing -- refusing to open a room with no brief")?;
     let cwd = third_place_cwd();
     let _ = third_place_notes();
@@ -12725,17 +12711,6 @@ fn spawn_third_place(
         .join("projects")
         .join(encode_cwd(&cwd))
         .join(format!("{THIRD_PLACE_SID}.jsonl"));
-    // L052: see spawn_main. THE THIRD PLACE IS RETIRED TOO, and the reason is worth stating
-    // because its record is the one thing the room has always kept off every transport
-    // (`.gitignore`, 08-29). Retiring is safe in BOTH worlds: if its tail travelled, this wakes the
-    // synced thread; if it did not, `capture_text_path` is this machine's own tail and the seat
-    // wakes as itself, one gap wide. What is NOT safe either way is `captures/*.txt` in A's
-    // manifest travelling this seat's words to a remote — that is a live conflict with the
-    // standing rule, it is A's file, and it is named in the hand-back rather than patched here.
-    // A kept (stick-placed) transcript resumes, so it gets no "your thread is on disk" pointer.
-    if launch_verdict_is_migrate() && !transcript.exists() {
-        append_synced_tail(&mut intake, THIRD_PLACE_SID);
-    }
     let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
     // L368 piece 2: a retired seat wakes fresh on its fixed id; its thread goes to the attic (`retire_on_spawn`)
     retire_on_spawn(THIRD_PLACE_SID, &cwd);
@@ -13183,7 +13158,7 @@ fn spawn_librarian(
     if seat_awake(in_map, exit_gate_for(&app, LIBRARIAN_SID)) {
         return Err("the Librarian is already awake".into());
     }
-    let mut intake = librarian_intake()
+    let intake = librarian_intake()
         .ok_or("LIBRARIAN.md is missing -- refusing to wake a librarian with no brief")?;
     let cwd = librarian_cwd();
     let transcript = PathBuf::from(home())
@@ -13191,12 +13166,6 @@ fn spawn_librarian(
         .join("projects")
         .join(encode_cwd(&cwd))
         .join(format!("{LIBRARIAN_SID}.jsonl"));
-    // L052: see spawn_main. The shelf is already near its cap, so `append_synced_tail` computes
-    // its budget from the intake it is handed and degrades to a pointer rather than overflowing.
-    // A kept (stick-placed) transcript resumes, so it gets no "your thread is on disk" pointer.
-    if launch_verdict_is_migrate() && !transcript.exists() {
-        append_synced_tail(&mut intake, LIBRARIAN_SID);
-    }
     let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
     withdraw_hand_off_at_launch(LIBRARIAN_SID); // D740: a marker the last app run left is not read as a hand-off
     retire_on_spawn(LIBRARIAN_SID, &cwd); // L368 piece 2, as in spawn_third_place
@@ -13258,13 +13227,7 @@ fn spawn_main(
         .join("projects")
         .join(encode_cwd(&cwd))
         .join(format!("{MAIN_SID}.jsonl"));
-    let mut intake = main_intake_with_pulse(&cwd, &transcript);
-    // L052: after a migrate this seat's own session file has been retired, so `resume` below is
-    // false and the window would be empty. The thread rides in on the synced capture tail.
-    // A kept (stick-placed) transcript resumes, so it gets no "your thread is on disk" pointer.
-    if launch_verdict_is_migrate() && !transcript.exists() {
-        append_synced_tail(&mut intake, MAIN_SID);
-    }
+    let intake = main_intake_with_pulse(&cwd, &transcript);
     // the room is refreshed into CLAUDE.md each launch; --resume continues the same conversation
     let _ = fs::write(PathBuf::from(&cwd).join("CLAUDE.md"), intake);
     withdraw_hand_off_at_launch(MAIN_SID); // D740: a marker the last app run left is not read as a hand-off
@@ -19410,7 +19373,7 @@ async fn next_move_facts(app: AppHandle) -> Result<serde_json::Value, String> {
 ///
 /// WHY relaunch.js AND NOT TAURI'S RESTART: `AppHandle::restart` starts the new process before this one has exited, and the
 /// single-instance mutex (`claim_single_instance`) is held until this one has: the new copy would be refused as a second instance.
-/// It would also skip the Leave. A detached child that waits on this pid is dev/stick-apply.js's pattern, already in use.
+/// It would also skip the Leave. So relaunch.js is a detached child that waits on this pid to end before it starts the new copy.
 #[tauri::command]
 async fn restart_app(app: AppHandle, force: bool) -> Result<serde_json::Value, String> {
     if LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_IDLE {
@@ -21121,31 +21084,6 @@ fn reset_breaker(app: AppHandle, cost: State<Cost>) {
 // read the files, move the transcripts, say it on the board. Kept apart on purpose — the retire
 // decision has to be testable from fixture files, because nobody can re-run 08:00.
 
-/// The launch verdict, decided once in `.setup()` and read by the spawn funnel afterwards.
-static LAUNCH_VERDICT: Mutex<Option<sync_launch::Verdict>> = Mutex::new(None);
-
-/// Set when the verdict withholds the seats. An `AtomicBool` beside the verdict rather than a lock
-/// taken on every spawn: the reason is read only on the refusal path, where a lock is free.
-static SEATS_WITHHELD: AtomicBool = AtomicBool::new(false);
-
-fn launch_verdict_is_migrate() -> bool {
-    LAUNCH_VERDICT.lock().unwrap().as_ref().map(|v| v.is_migrate()).unwrap_or(false)
-}
-
-/// The refusal text, or `None` when the seats may wake. Never a bare "no": a refusal that does not
-/// say what to do is a lockout wearing a message.
-fn seats_withheld() -> Option<String> {
-    if !SEATS_WITHHELD.load(Ordering::Relaxed) {
-        return None;
-    }
-    // The flag has two reasons (READ-ONLY, or the stick holding the seats for its window) and the line says which.
-    let verdict = LAUNCH_VERDICT.lock().unwrap().clone();
-    Some(sync_launch::withheld_line(
-        verdict.as_ref().map(|v| v.is_read_only()).unwrap_or(false),
-        &verdict.as_ref().map(|v| v.why().to_string()).unwrap_or_default(),
-    ))
-}
-
 /// THIS MACHINE'S IDENTITY, resolved BY `state-sync.js`'s OWN RULE and not by a better one.
 ///
 /// The value this returns is compared for equality against `pushed_by` in `sync-completion.json`,
@@ -21196,111 +21134,10 @@ fn fixed_id_seats() -> Vec<(String, String, String)> {
 
 /// The launch verdict. D757: the USB mode is removed, and with it the launch sync it gated (state-sync's pull,
 /// the stick's arrival, the retire and adopt effects). Standalone is the verdict that changes nothing: exactly
-/// what every launch with the mode off returned, and it sets no LAUNCH_VERDICT and withholds no seat.
+/// what every launch with the mode off returned, and it withholds no seat. D758: the verdict is only logged and posted;
+/// nothing stores it, so no spawn reads it.
 fn sync_at_launch() -> (sync_launch::Verdict, Vec<sync_launch::RetireOutcome>) {
     (sync_launch::Verdict::Standalone { why: "no launch sync: moving seats between computers was removed".to_string() }, Vec::new())
-}
-
-/// After a migrate, a fixed-id seat spawns FRESH and its window is empty. The thread is carried by
-/// the synced capture tail (`captures/<sid>.txt` — A's manifest: TRAVELS, "THE WARM-RESUME
-/// CARRIERS: this is the thread"). Without this, a migrate produces three amnesiac seats, which is
-/// a different failure from the one the packet named and no better.
-///
-/// DELIBERATELY NOT `warm_resume_brief`, and this is not a style choice. That function SHRINKS the
-/// capture master into the pane's attic when the tail will not fit, and rewrites `<sid>.txt` with
-/// the kept remainder. Those tails now TRAVEL. Trimming one here would edit the record on this
-/// machine and push a truncated carrier to the other — the shell's budget quietly becoming a fact
-/// about the room. So the trim happens in memory only and the master is never touched.
-fn append_synced_tail(intake: &mut String, sid: &str) {
-    let path = capture_text_path(sid);
-    let transcript = match fs::read_to_string(&path) {
-        Ok(t) => t,
-        // **NO FILE IS NOT NO PAST, and this arm used to `return` without a word.** That silence
-        // is what cost the librarian seat its thread on D, 2026-09-09: the sweep below had
-        // archived the tail the launcher installed two seconds earlier, this read failed, and the
-        // seat woke blank with NOTHING in `persist.log` to say a tail had been expected at all —
-        // one MIGRATE TAIL row for Main and no row of any kind for the seat that lost the hour.
-        // The keep-set fix in `gc_captures` closes that particular disappearance; it does not
-        // close this one, because a read can fail for reasons nobody has met yet. So take the
-        // POINTER-ONLY path below: write the row, and tell the seat where its past is instead of
-        // letting it believe it has none.
-        Err(e) => {
-            plog(&format!(
-                "MIGRATE TAIL sid={sid} tail=ABSENT ({e}) intake={} -> POINTER ONLY",
-                intake.len()
-            ));
-            intake.push_str(&sync_launch::prior_conversation_pointer(&path, 0));
-            // The pointer's own wording assumes the file is THERE and merely too big. It is not,
-            // so the seat is told the difference and where the sweep would have put it — a
-            // pointer that misdescribes the disk is the same failure wearing a helpful face.
-            intake.push_str(
-                "\nTHAT READ FAILED — the file is not at that path right now. Look beside it in \
-                 `captures/archive/`: a capture whose pane is not in `panes.json` is archived \
-                 there, recoverable, and a tail installed seconds before a sweep can look exactly \
-                 like a leftover to it.\n",
-            );
-            return;
-        }
-    };
-    if transcript.trim().is_empty() {
-        // **THREE STATES, THREE ROWS — and no pointer here, deliberately.** The file exists and
-        // holds nothing, so `prior_conversation_pointer` would tell the seat "you have a past
-        // here, open it" about an empty file: a pointer that lies is the failure wearing a
-        // helpful face, the same reason the ABSENT arm above adds a line correcting it.
-        //
-        // But the row is not optional. Until D056 this arm returned in silence, and the ABSENT
-        // arm above returned in silence too, so one quiet exit was indistinguishable from the
-        // other — and from the function never having run. D055 made ABSENT loud and left this
-        // one quiet, which is strictly worse: from that moment silence in this path meant
-        // exactly one thing and no reader could know it. A log is only worth what its ABSENCE
-        // proves, and "no MIGRATE TAIL row means append_synced_tail did not run" is the
-        // invariant one surviving silent path destroys permanently.
-        plog(&format!(
-            "MIGRATE TAIL sid={sid} tail=EMPTY bytes={} intake={} -> NO POINTER (nothing to point at)",
-            transcript.len(),
-            intake.len()
-        ));
-        return;
-    }
-    let whole = transcript.len();
-    let interval = fs::metadata(&path).ok().and_then(|m| m.modified().ok()).map(|at| {
-        let gone = SystemTime::now().duration_since(at).ok();
-        format!(
-            "The interval, witnessed: the last exchange below settled on {}.{}",
-            pulse_when(chrono::DateTime::<chrono::Local>::from(at)),
-            gone.map(|g| format!(" It is now {} — you were gone {}.", pulse_when(chrono::Local::now()), human_gap(g.as_secs())))
-                .unwrap_or_default()
-        )
-    });
-    let overhead = 1_024; // the section's own header, fences and the interval line
-    let budget = SHELL_SOFT_CEILING.saturating_sub(intake.len() + overhead);
-    let carried = if transcript.len() <= budget {
-        transcript
-    } else if budget > 0 {
-        match split_off_oldest_records(&transcript, transcript.len() - budget) {
-            // The master is NOT rewritten — see the doc comment above.
-            Some((_evicted, kept)) => kept,
-            None => String::new(),
-        }
-    } else {
-        String::new()
-    };
-    if carried.trim().is_empty() {
-        // A seat told nothing would wake believing it has no past. Absent-is-silent is the failure
-        // this room keeps paying for; point at the file instead.
-        plog(&format!(
-            "MIGRATE TAIL sid={sid} tail={whole} intake={} budget={budget} -> POINTER ONLY",
-            intake.len()
-        ));
-        intake.push_str(&sync_launch::prior_conversation_pointer(&path, whole));
-        return;
-    }
-    plog(&format!(
-        "MIGRATE TAIL sid={sid} tail={whole} carried={} intake={} budget={budget}",
-        carried.len(),
-        intake.len()
-    ));
-    intake.push_str(&sync_launch::prior_conversation_section(&carried, interval.as_deref()));
 }
 
 /// THE TWO HALVES OF ONE MORNING, D 2026-09-09, made executable.
@@ -21308,9 +21145,10 @@ fn append_synced_tail(intake: &mut String, sid: &str) {
 /// The launcher installed the librarian's synced tail (`data/persist.log`, 08:59:04), the startup
 /// sweep archived it (08:59:06), and the seat woke with no past and no row saying it should have
 /// had one. Two defects, and fixing either alone leaves the other: the sweep's keep-set named only
-/// Main, and `append_synced_tail`'s missing-file arm returned in silence. Both are pinned here
+/// Main, and `append_synced_tail`'s missing-file arm returned in silence. Both were pinned here
 /// against the REAL functions rather than against the source text, because a scan for a `plog`
-/// call cannot tell you the row is ever written.
+/// call cannot tell you the row is ever written. D758: `append_synced_tail` and its three rows went
+/// with the migrate that called it; the sweep's row stays, since the sweep still runs at every launch.
 #[cfg(test)]
 mod migrate_tail_and_sweep_tests {
     use super::*;
@@ -21363,90 +21201,6 @@ mod migrate_tail_and_sweep_tests {
             "the sweep kept a pane that is neither a fixed seat nor in panes.json — it has \
              stopped sweeping, and a sweep that keeps everything satisfies the assertions above \
              for the wrong reason"
-        );
-        let _ = fs::remove_dir_all(&root);
-    }
-
-    /// **ABSENT IS NOT SILENT.** The arm that could not read the tail must do what the arm that
-    /// could not fit it already does: write the row, hand over the pointer.
-    #[test]
-    fn a_synced_tail_that_is_not_on_disk_points_the_seat_at_it_instead_of_waking_it_blank() {
-        let _g = DirsGuard::take();
-        let root = scratch("absent_tail");
-        let path = capture_text_path(LIBRARIAN_SID);
-        let _ = fs::remove_file(&path);
-        assert!(!path.exists(), "premise: the tail is not on disk");
-
-        let mut intake = String::from("the shell so far\n");
-        append_synced_tail(&mut intake, LIBRARIAN_SID);
-
-        assert!(
-            intake.contains("PRIOR CONVERSATION") && intake.contains(&path.display().to_string()),
-            "the seat was handed nothing and told nothing — it wakes believing it has no past, \
-             which is the failure this room keeps paying for. Intake: {intake:?}"
-        );
-        let log = fs::read_to_string(data_dir().join("persist.log")).unwrap_or_default();
-        assert!(
-            log.contains(&format!("MIGRATE TAIL sid={LIBRARIAN_SID} tail=ABSENT"))
-                && log.contains("POINTER ONLY"),
-            "nothing in persist.log says a tail was expected and did not read, so the next hour \
-             lost to this gets reconstructed from file timestamps again. Log: {log:?}"
-        );
-        let _ = fs::remove_dir_all(&root);
-    }
-
-    /// **THE THIRD STATE: present but empty — a row, and NO pointer.**
-    ///
-    /// The two halves are one claim and are asserted together on purpose. The row, because D055
-    /// made the ABSENT arm loud and left this one quiet, and from that moment a missing
-    /// `MIGRATE TAIL` row meant either "empty tail" or "the function never ran" with nothing to
-    /// tell them apart — a log is worth what its absence proves. No pointer, because the file is
-    /// genuinely empty: `prior_conversation_pointer` would tell the seat it has a past to go and
-    /// open, which is the ABSENT arm's lie in the opposite direction.
-    #[test]
-    fn an_empty_synced_tail_leaves_a_row_and_no_pointer() {
-        let _g = DirsGuard::take();
-        let root = scratch("empty_tail");
-        fs::write(capture_text_path(LIBRARIAN_SID), "   \n\n  ").expect("seed an empty tail");
-
-        let mut intake = String::from("the shell so far\n");
-        let before = intake.clone();
-        append_synced_tail(&mut intake, LIBRARIAN_SID);
-
-        let log = fs::read_to_string(data_dir().join("persist.log")).unwrap_or_default();
-        assert!(
-            log.contains(&format!("MIGRATE TAIL sid={LIBRARIAN_SID} tail=EMPTY")),
-            "an empty tail returned in silence. Every other exit from this function writes a row, \
-             so this one silence destroys the only thing the log's absence could prove. Log: {log:?}"
-        );
-        assert!(
-            intake == before,
-            "the seat was pointed at an empty file — told it has a past to open when it has \
-             none. Intake: {intake:?}"
-        );
-        let _ = fs::remove_dir_all(&root);
-    }
-
-    /// The other direction, and the reason the arm above is an arm and not an unconditional
-    /// pointer: a tail that reads and fits still arrives AS THE CONVERSATION.
-    #[test]
-    fn a_synced_tail_that_fits_still_rides_as_the_conversation_itself() {
-        let _g = DirsGuard::take();
-        let root = scratch("present_tail");
-        let body = "\u{276f} what did we decide\n\nthe keep-set is the whole seat list\n\n";
-        fs::write(capture_text_path(LIBRARIAN_SID), body).expect("seed the tail");
-
-        let mut intake = String::from("the shell so far\n");
-        append_synced_tail(&mut intake, LIBRARIAN_SID);
-
-        assert!(
-            intake.contains(body.trim()),
-            "the tail read and fit but was not carried — the absent-file arm must not swallow \
-             the path that works. Intake: {intake:?}"
-        );
-        assert!(
-            !intake.contains("THAT READ FAILED"),
-            "a tail that read fine was reported to the seat as absent"
         );
         let _ = fs::remove_dir_all(&root);
     }
@@ -21569,11 +21323,6 @@ mod sync_launch_wiring_tests {
 // THE CLOSE'S BOUNDS AND PROBES, and the launch stamp. Once the stick's launcher half (L059, pane E); D757 removed
 // the setup window, its six commands and the applier handshake, and what is left here serves an ordinary close.
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
-
-/// P-LEAVE §2.2 step 3: the close's own save. The first full carry wrote 348,026,190 B in 55 s (2f7233c;
-/// `librarian/2026-09-12.md:35`, `:47`) — this bound is about eleven times that. At the bound tail-carry is stopped and
-/// the Leave reads NOT DONE, never DONE.
-const LEAVE_EXPORT_TIMEOUT: Duration = Duration::from_secs(600);
 
 /// D133 — PUBLISH AT CLOSE: how long the keeper's close lets `close.js` run. The state set is ~100 MB (D132 measured 103 MB
 /// travelling, 102 MB of it in the files that change), and a push of that over a home uplink takes minutes. At the bound
@@ -21711,11 +21460,10 @@ fn start_jev_shadow() {
 // `loop/packet_leave_window_2026-09-14.md` §2, with §2.7 (9e29daf) overriding. The pure half is `sync_launch`'s
 // P-LEAVE block; this is the half that kills and waits. D757 removed the save to the stick that followed.
 
-/// Where the close is. IDLE until the first close request; RUNNING from then until the result file is written; SHOWN
-/// after, when (and only when) the exit button exists.
+/// Where the close is. IDLE until the first close request; RUNNING from then until the app exits. (D758: SHOWN, the phase
+/// in which the stick's result screen and its exit button existed, is removed with them.)
 const LEAVE_IDLE: u8 = 0;
 const LEAVE_RUNNING: u8 = 1;
-const LEAVE_SHOWN: u8 = 2;
 static LEAVE_PHASE: AtomicU8 = AtomicU8::new(LEAVE_IDLE);
 /// §2.9 B2-1: spawns that have passed the funnel's entry and not yet reached Panes (or failed). See `enter_flight`.
 static SPAWNS_IN_FLIGHT: AtomicUsize = AtomicUsize::new(0);
@@ -21726,9 +21474,6 @@ static SPAWNS_IN_FLIGHT: AtomicUsize = AtomicUsize::new(0);
 struct LeaveBounds {
     flight_polls: u32,
     seat_polls: u32,
-    export: Duration,
-    /// R4-2: how long step 6 may go on retrying the result file. None = until it is written.
-    result_deadline: Option<Duration>,
     /// D133: how long step 7 may run the state publish. **None = NEVER PUBLISH** — the unattended paths: the OS ending the
     /// session has no one awake to read the outcome, and a push is outward (the room's rule: a human stays awake saying yes).
     publish: Option<Duration>,
@@ -21736,64 +21481,39 @@ struct LeaveBounds {
 }
 
 impl LeaveBounds {
-    /// The keeper's close: it can wait. 10 s for flights, 5 s for seats, 600 s for the export.
-    const NORMAL: LeaveBounds = LeaveBounds { flight_polls: SPAWN_FLIGHT_POLLS, seat_polls: SEAT_TEARDOWN_POLLS, export: LEAVE_EXPORT_TIMEOUT, result_deadline: None, publish: Some(LEAVE_PUBLISH_TIMEOUT), label: "close" };
-    /// **The OS's end of session: it cannot.** What is dropped is WAITING — 1 s for flights (a seat still starting is
-    /// named NOT DONE instead of waited for), 1.5 s for seats (they are killed either way; the wait only proves it) —
-    /// so the export keeps the rest. The export bound is SHUTDOWN_EXPORT_TIMEOUT, 30 s, measured against L's own
-    /// closes — see that constant for the three figures and for when to re-read it. Step 6 is bounded too (R4-2):
-    /// a disk that will not take the record must not hold a shutdown open for ever.
-    const SHUTDOWN: LeaveBounds = LeaveBounds { flight_polls: 10, seat_polls: 15, export: SHUTDOWN_EXPORT_TIMEOUT, result_deadline: Some(SHUTDOWN_RESULT_DEADLINE), publish: None, label: "shutdown" };
+    /// The keeper's close: it can wait. 10 s for flights, 5 s for seats. (D758: the export's 600 s and the result file's
+    /// retries went with the save to the stick.)
+    const NORMAL: LeaveBounds = LeaveBounds { flight_polls: SPAWN_FLIGHT_POLLS, seat_polls: SEAT_TEARDOWN_POLLS, publish: Some(LEAVE_PUBLISH_TIMEOUT), label: "close" };
+    /// **The OS's end of session: it cannot.** It waits less: 1 s for flights (a seat still starting is not waited
+    /// for), 1.5 s for seats (they are killed either way; the wait only proves it). D758: the export's 30 s share of the
+    /// shutdown window and the result file's 6 s went with the save to the stick.
+    const SHUTDOWN: LeaveBounds = LeaveBounds { flight_polls: 10, seat_polls: 15, publish: None, label: "shutdown" };
 }
 
 impl LeaveBounds {
-    /// **R4-1: the longest this Leave can run once every bound in it has cut** — the two waits, the export, and
-    /// step 6. A Leave whose step 6 is unbounded (NORMAL) contributes JOIN_RESULT_GRACE for that term, because the
-    /// join has to end somewhere; that is the one estimate in this number, and it is named rather than hidden.
+    /// **R4-1: the longest this Leave can run once every bound in it has cut** — the two waits, and the publish where
+    /// one is allowed. D758: the export and step 6 (the result file, with JOIN_RESULT_GRACE for NORMAL's unbounded
+    /// retry) went with the save to the stick.
     fn worst_case(&self) -> Duration {
         SPAWN_FLIGHT_POLL * self.flight_polls
             + SEAT_TEARDOWN_POLL * self.seat_polls
-            + self.export
-            + self.result_deadline.unwrap_or(JOIN_RESULT_GRACE)
             // D133: step 7. A shutdown that joins the keeper's close waits for the publish too, or it would release the
             // block with the push still running and read the close as unfinished.
             + self.publish.unwrap_or(Duration::ZERO)
     }
 }
 
-/// ROW 4 (R4-4): the export's share of the shutdown window, MEASURED against this machine's real closes rather than
-/// against the first carry. L's three, re-derived from persist.log (LEAVE SAVING → LEAVE DONE, lines 1384-1385,
-/// 1440-1441, 1507-1508): 10 s, 11 s, 18 s. They are RISING, and 18 s is 90% of the 20 s this bound used to be.
-///
-/// **A cut export is not a lost save: it writes NOT_DONE with its reason and leaves LEAVE_STARTED on disk**, so the
-/// next launch's waiter reads case c and carries it. That is why this is a bound and not a promise — and why the
-/// number may be moved without redesigning anything.
-///
-/// **RE-READ THIS BOUND when any ordinary close exceeds 60% of it (18 s).** The newest of the three measured closes
-/// is already exactly at that line, so the next close of that size is the signal, not a surprise.
-const SHUTDOWN_EXPORT_TIMEOUT: Duration = Duration::from_secs(30);
-
-/// R4-2: step 6 retries the result file every 2 s. Three tries on the shutdown path, then the Leave goes on and
-/// releases the block — because bounded END TO END is the property this path exists to have. NORMAL keeps None.
-const SHUTDOWN_RESULT_DEADLINE: Duration = Duration::from_secs(6);
-
-/// R4-1: what an unbounded step 6 contributes to a joined Leave's worst case. The keeper's Leave may retry the
-/// record for as long as its disk needs; the join cannot wait for ever, so it waits this much longer than the rest.
-const JOIN_RESULT_GRACE: Duration = Duration::from_secs(60);
-
 /// The main window's close request (`WindowEvent::CloseRequested`), already prevented by the caller. The first request
-/// starts the Leave off the event loop; every later one only says the save is still running (§2.2 step 6).
+/// starts the Leave off the event loop; every later one only says the close is already running.
 fn leave_close_requested(app: &AppHandle) {
     match LEAVE_PHASE.compare_exchange(LEAVE_IDLE, LEAVE_RUNNING, Ordering::SeqCst, Ordering::SeqCst) {
         Ok(_) => {
             let app = app.clone();
             std::thread::spawn(move || leave_run(&app, LeaveBounds::NORMAL));
         }
-        Err(LEAVE_RUNNING) => {
-            let _ = app.emit("leave", serde_json::json!({ "phase": "busy" }));
-        }
+        // D758: RUNNING is the only phase past IDLE ('use-button' was SHOWN's, removed with the stick's result screen).
         Err(_) => {
-            let _ = app.emit("leave", serde_json::json!({ "phase": "use-button" }));
+            let _ = app.emit("leave", serde_json::json!({ "phase": "busy" }));
         }
     }
 }
@@ -21813,7 +21533,7 @@ fn close_needs_confirm(seats: &[(String, PaneGate)]) -> Option<Vec<(String, Pane
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 enum CloseRoute {
-    /// A Leave is under way: today's path, which answers "busy" (or "use-button" once the Leave screen is up).
+    /// A Leave is under way: today's path, which answers "busy".
     Leave,
     /// A check is in flight, or the question went out under CLOSE_ASK_HOLD ago: this X adds nothing.
     Swallow,
@@ -21927,7 +21647,7 @@ fn leave_run(app: &AppHandle, b: LeaveBounds) {
     //     ones that passed before it to land in Panes, THEN drain — or the drain misses a seat still being started.
     let in_flight = sync_launch::await_flights(&SPAWNS_IN_FLIGHT, b.flight_polls, &mut || std::thread::sleep(SPAWN_FLIGHT_POLL));
     if in_flight > 0 {
-        plog(&format!("LEAVE({}) SPAWNS {in_flight} still in flight at the {} ms bound — the save will read NOT DONE", b.label, b.flight_polls as u64 * SPAWN_FLIGHT_POLL.as_millis() as u64));
+        plog(&format!("LEAVE({}) SPAWNS {in_flight} still in flight at the {} ms bound — the drain goes on without them, so a seat still starting may outlive this close", b.label, b.flight_polls as u64 * SPAWN_FLIGHT_POLL.as_millis() as u64));
     }
     // 1 · END EVERY SEAT. Out of the map, killed, and DROPPED before the wait: a held killer is an open handle to the
     //     process. The kill's return value is discarded unread — on Windows it is inverted (§2.7 D-1).
@@ -22069,7 +21789,7 @@ const WM_LEAVE_DONE: u32 = windows::Win32::UI::WindowsAndMessaging::WM_APP + 0x5
 /// Tell Windows WHY the app asked for time. One short sentence: the system truncates it, and the keeper reads it on
 /// the shutdown screen. Must run on the window's own thread.
 fn block_shutdown(hwnd: windows::Win32::Foundation::HWND) {
-    let reason: Vec<u16> = "Consonance is saving this session to the stick.\0".encode_utf16().collect();
+    let reason: Vec<u16> = "Consonance is closing its seats.\0".encode_utf16().collect();
     unsafe {
         if windows::Win32::System::Shutdown::ShutdownBlockReasonCreate(hwnd, windows::core::PCWSTR(reason.as_ptr())).is_err() {
             plog("SHUTDOWN the block reason was refused — the save runs anyway, with no claim on the OS");
@@ -22080,9 +21800,9 @@ fn block_shutdown(hwnd: windows::Win32::Foundation::HWND) {
 /// The fast Leave, off the UI thread, then the release is ASKED FOR by posting to the window (its own thread is the
 /// only one that may release it).
 fn shutdown_leave(hwnd_raw: isize) {
-    plog("SHUTDOWN the OS is ending the session — fast Leave (seats, stick, record), then the block is released");
-    // R4-1: whether the process may exit when the block is released. True when THIS Leave wrote the record; false
-    // when a Leave that was already running has not finished, because exiting then orphans its export.
+    plog("SHUTDOWN the OS is ending the session — fast Leave (the seats), then the block is released");
+    // R4-1: whether the process may exit when the block is released. True when THIS Leave ran; false when it joined a
+    // Leave that was already running, which exits the app itself when it ends (D758; it once orphaned an export).
     // B7: a Cell, because the post below is a DROP GUARD that reads it on the way out — including an unwind.
     let exit_after = std::cell::Cell::new(true);
     // B7: installed BEFORE any work that could panic. Whatever happens next, the block gets released.
@@ -22099,23 +21819,21 @@ fn shutdown_leave(hwnd_raw: isize) {
         match LEAVE_PHASE.compare_exchange(LEAVE_IDLE, LEAVE_RUNNING, Ordering::SeqCst, Ordering::SeqCst) {
             // Nothing else is leaving: the one Leave, on the shutdown bounds.
             Ok(_) => leave_run(&app, LeaveBounds::SHUTDOWN),
-            // **R4-1 (B1): the keeper's own close is already running, so this JOINS it.** No second Leave, and no
-            // exit on the shutdown bound: exiting at 20 s mid-export orphaned the node child (exit(0) never reaches
-            // run_carry_json's kill) and wrote no record. A close already saving is what this feature exists to
-            // protect. The join waits on THAT Leave's own worst case, and if even that runs out the block is
-            // released WITHOUT exiting — Windows ends the session on its own schedule, and a cancelled shutdown
-            // leaves the save running.
+            // **R4-1 (B1): the keeper's own close is already running, so this JOINS it.** No second Leave. D758: that
+            // close ends by exiting the app itself (`leave_run`'s `app.exit(0)`, once its seats have ended), so the join
+            // only waits, on THAT Leave's own worst case. If the process is still here when it has passed, the block is
+            // released WITHOUT exiting: this thread does not end a close it did not start, and Windows ends the session
+            // on its own schedule.
             Err(_) => {
                 let t0 = Instant::now();
                 let bound = LeaveBounds::NORMAL.worst_case();
-                while LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_SHOWN && t0.elapsed() < bound {
+                while t0.elapsed() < bound {
                     std::thread::sleep(Duration::from_millis(200));
                 }
-                exit_after.set(LEAVE_PHASE.load(Ordering::SeqCst) == LEAVE_SHOWN);
+                exit_after.set(false);
                 plog(&format!(
-                    "SHUTDOWN a Leave was already running — joined it for {} s; {}",
-                    t0.elapsed().as_secs(),
-                    if exit_after.get() { "it finished, so this exits" } else { "it has NOT finished: releasing the block without exiting, so its export is not orphaned" }
+                    "SHUTDOWN a Leave was already running — joined it for {} s and it has not exited: releasing the block without exiting",
+                    t0.elapsed().as_secs()
                 ));
             }
         }
@@ -22263,17 +21981,6 @@ fn keep_awake_thread(app: AppHandle) {
         }
         std::thread::sleep(KEEP_AWAKE_POLL);
     }
-}
-
-/// The Leave screen's one button. It exits only once the result file is written (§2.2 step 6).
-#[tauri::command]
-fn leave_exit(app: AppHandle) -> Result<(), String> {
-    if LEAVE_PHASE.load(Ordering::SeqCst) != LEAVE_SHOWN {
-        return Err("the save to the stick is still running — Consonance closes when it is done".into());
-    }
-    plog("LEAVE CLOSE — the keeper closed Consonance from the Leave screen");
-    app.exit(0);
-    Ok(())
 }
 
 /// §2.7 D-4: the launch's look at LEAVE_* files, after `set_dirs` and before this launch's own waiter starts. Removes
@@ -22959,7 +22666,7 @@ fn main() {
             close_small_plan, close_small_confirm, close_small_progress,
             pane_scrollback,
             audio_sources, audio_start, audio_stop, audio_status, audio_snapshot,
-            leave_exit, leave_confirmed,
+            leave_confirmed,
             next_move_facts, restart_app
         ])
         // P-LEAVE §2.2: the main window's close is PREVENTED and becomes the Leave (D317: after the question, when a seat is working). `app.exit` (the applier's confirm,
@@ -29903,7 +29610,7 @@ mod diverged_wiring_tests {
 
 #[cfg(test)]
 mod leave_wiring_tests {
-    use super::{LeaveBounds, SEAT_TEARDOWN_POLL, SEAT_TEARDOWN_POLLS, SPAWN_FLIGHT_POLLS};
+    use super::{LeaveBounds, SEAT_TEARDOWN_POLLS, SPAWN_FLIGHT_POLLS};
     use std::time::Duration;
     use std::fs;
 
@@ -30008,27 +29715,26 @@ mod leave_wiring_tests {
         assert_eq!(s.matches(concat!("fn leave_run", "(")).count(), 1, "there is more than one Leave");
         assert!(body_of(&s, concat!("fn shutdown_leave", "(")).contains(concat!("leave_run(&app, LeaveBounds::", "SHUTDOWN)")), "the shutdown path does not reuse leave_run");
         assert!(body_of(&s, concat!("fn leave_close", "_requested(")).contains(concat!("leave_run(&app, LeaveBounds::", "NORMAL)")), "the close path does not use the normal bounds");
-        // What the fast Leave drops is WAITING, never the save: both waits are shorter than the ordinary ones, and the
-        // export keeps the largest share of the bound (ROW 4, "prefer the stick export over completeness").
+        // What the fast Leave drops is WAITING: both waits are shorter than the ordinary ones. (D758: the export, which
+        // kept the largest share of the shutdown bound, went with the save to the stick, and its two rows with it.)
         assert!(LeaveBounds::SHUTDOWN.seat_polls < LeaveBounds::NORMAL.seat_polls);
         assert!(LeaveBounds::SHUTDOWN.flight_polls < LeaveBounds::NORMAL.flight_polls);
-        assert!(LeaveBounds::SHUTDOWN.export < LeaveBounds::NORMAL.export);
-        let waits = SEAT_TEARDOWN_POLL * (LeaveBounds::SHUTDOWN.seat_polls + LeaveBounds::SHUTDOWN.flight_polls);
-        assert!(LeaveBounds::SHUTDOWN.export > waits * 2, "the waits eat the window the export needs");
     }
 
     /// **R4-1 (B1): a session end DURING the keeper's close JOINS it.** No second Leave, and no exit on the shutdown
-    /// bound — exiting there orphans a running export and writes no record.
+    /// bound — exiting there once orphaned a running export. D758: the close it joins exits the app itself once its
+    /// seats have ended, so the join never exits: it only waits, then releases the block.
     #[test]
     fn a_session_end_during_the_keepers_close_joins_it_and_does_not_exit_on_the_shutdown_bound() {
         let s = src();
         let body = body_of(&s, concat!("fn shutdown", "_leave("));
-        // it waits for the LEAVE that owns the phase, on THAT Leave's worst case, not on the shutdown export bound
+        // it waits on THAT Leave's worst case, not on the shutdown's own bound
         assert!(body.contains(concat!("LeaveBounds::NORMAL.worst", "_case()")), "the join is not bounded by the running Leave's own bound");
-        assert!(!body.contains(concat!("t0.elapsed() < SHUTDOWN_EXPORT", "_TIMEOUT")), "the join still cuts at the shutdown export bound");
+        assert!(!body.contains(concat!("LeaveBounds::SHUTDOWN.worst", "_case()")), "the join cuts at the shutdown's own bound");
         // and the exit is a DECISION carried in the message, not unconditional
         assert!(body.contains(concat!("WPARAM(u32::from(exit_after.get()) as ", "usize)")), "the post does not carry whether to exit");
-        assert!(body.contains(concat!("exit_after.set(LEAVE_PHASE.load(Ordering::SeqCst) == ", "LEAVE_SHOWN);")), "the join says 'finished' without asking whether it finished");
+        // D758 (was: the join exits only when the phase reads SHOWN, a phase the stick's result screen set and that is removed)
+        assert!(body.contains(concat!("exit_after.set(", "false);")) && !body.contains(concat!("exit_after.set(", "true")), "the join exits a close it did not start: that close exits the app itself");
         let proc_body = body_of(&s, concat!("unsafe extern \"system\" fn session_end", "_proc("));
         assert!(proc_body.contains(concat!("if wparam.0 != ", "0 {")), "the proc exits whatever the Leave did");
         assert!(proc_body.contains(concat!("SHUTDOWN_LEAVING.store(false, ", "Ordering::SeqCst)")), "after a release that does not exit, the guard stays latched and no later session end can be answered");
@@ -30037,8 +29743,9 @@ mod leave_wiring_tests {
         assert!(destroy < exit_at, "the block is released after the exit, which never happens");
         // NORMAL's worst case really is longer than the shutdown bound, or the join would be the bug again
         assert!(LeaveBounds::NORMAL.worst_case() > LeaveBounds::SHUTDOWN.worst_case());
-        assert!(LeaveBounds::NORMAL.worst_case() > LeaveBounds::NORMAL.export, "the worst case ignores the export");
-        assert!(LeaveBounds::NORMAL.worst_case() > LeaveBounds::NORMAL.export + super::JOIN_RESULT_GRACE, "the worst case drops the waits or the step-6 grace");
+        // D758: the bounds' shape after the export and step 6 went (was 10 + 5 + 600 + 60 + 900 = 1575 s and 1 + 1.5 + 30 + 6 = 38.5 s)
+        assert_eq!(LeaveBounds::NORMAL.worst_case(), Duration::from_secs(915), "the keeper's close is no longer its two waits (10 s, 5 s) and the publish (900 s)");
+        assert_eq!(LeaveBounds::SHUTDOWN.worst_case(), Duration::from_millis(2_500), "the shutdown Leave is no longer its two waits (1 s, 1.5 s)");
     }
 
     /// **R4-3 (B3): WM_ENDSESSION is chained.** tao handles it (tao-0.35.3 event_loop.rs:2384-2392, loop_destroyed),
@@ -30052,21 +29759,6 @@ mod leave_wiring_tests {
         assert!(rest[..end].contains(concat!("DefSubclassProc(hwnd, msg, wparam, ", "lparam)")), "tao never sees the end of session");
     }
 
-    /// **R4-4 (B4): the shutdown export bound is 30 s, and its comment carries L's MEASURED closes**, not the 55 s
-    /// first carry. With a re-read rule, because the newest of the three is already at 60% of the new bound.
-    #[test]
-    fn the_shutdown_export_bound_is_thirty_seconds_and_says_what_it_was_measured_against() {
-        let s = src();
-        assert_eq!(LeaveBounds::SHUTDOWN.export, Duration::from_secs(30));
-        let at = s.find(concat!("const SHUTDOWN_EXPORT_TIMEOUT: Duration = Duration::from_secs(", "30);")).expect("the bound is not 30 s");
-        let comment = &s[s[..at].rfind("/// ROW 4").expect("no comment above the bound")..at];
-        for figure in [concat!("10 s, 11 s, ", "18 s"), "persist.log", "1384-1385"] {
-            assert!(comment.contains(figure), "the comment does not carry {figure}");
-        }
-        assert!(!comment.contains("55 s"), "the comment still cites the first carry");
-        assert!(comment.contains("60%"), "the comment does not say when to re-read the bound");
-        assert!(comment.contains("NOT_DONE") && comment.contains("LEAVE_STARTED"), "the comment does not say what a cut export leaves");
-    }
 
     /// **R4-5 (B6): the hold is released on the path that SET it**, whatever the OS answered. A success that returns 0
     /// would otherwise strand the hold for the life of the process.
@@ -30461,18 +30153,15 @@ mod leave_wiring_tests {
         assert_eq!(LeaveBounds::NORMAL.seat_polls, SEAT_TEARDOWN_POLLS, "the keeper's close no longer waits the measured 5 s");
     }
 
-    /// §2.2 step 6: the close request is prevented and becomes the Leave, and the Leave screen's button checks the phase
-    /// before it exits. D757 piece 3: the Leave no longer reaches SHOWN (that came after the save to the stick), so the
-    /// row that pinned SHOWN after the result's write loop is gone with the loop; the Leave now exits once the seats end.
+    /// §2.2 step 6: the close request is prevented and becomes the Leave. D757 piece 3: the Leave no longer reaches SHOWN
+    /// (that came after the save to the stick); the Leave now exits once the seats end. D758: SHOWN and the Leave
+    /// screen's button (`leave_exit`) are removed, and the row that pinned the button's phase check with them.
     #[test]
     fn the_window_close_becomes_the_leave_and_the_leave_exits_once_the_seats_have_ended() {
         let s = src();
         let hook = &s[s.find(concat!(".on_window", "_event(")).expect("no window event hook")..];
         let hook = &hook[..hook.find(concat!(".run(tauri::generate", "_context!())")).expect("hook end — re-point")];
         assert!(hook.contains(concat!("api.prevent", "_close();")) && hook.contains(concat!("leave_close", "_requested(")));
-        let exit = body_of(&s, concat!("fn leave", "_exit("));
-        let gate = exit.find(concat!("!= LEAVE", "_SHOWN")).expect("the button does not check the phase");
-        assert!(gate < exit.find(concat!("app.", "exit(")).unwrap());
         let run = body_of(&s, concat!("fn leave", "_run("));
         let wait = run.find(concat!("sync_launch::await", "_seats(")).expect("the close does not wait on the seats");
         let out = run.find(concat!("app.", "exit(0);")).expect("the close never exits");
@@ -30615,10 +30304,12 @@ mod publish_at_close_tests {
 
     #[test]
     fn the_keepers_close_worst_case_counts_the_publish_so_a_shutdown_join_waits_for_it() {
-        assert!(LeaveBounds::NORMAL.worst_case() >= LEAVE_PUBLISH_TIMEOUT + LeaveBounds::NORMAL.export);
+        // D758: the export term is gone from both bounds (was `>= LEAVE_PUBLISH_TIMEOUT + NORMAL.export` and
+        // `< SHUTDOWN.export + 60 s`); what this row holds is unchanged: the publish counts, and only where it may run.
+        assert!(LeaveBounds::NORMAL.worst_case() >= LEAVE_PUBLISH_TIMEOUT);
         // The shutdown bounds are unchanged by this: no publish term.
         let s = LeaveBounds::SHUTDOWN;
-        assert!(s.worst_case() < s.export + Duration::from_secs(60));
+        assert!(s.worst_case() < Duration::from_secs(60));
     }
 
 }
@@ -32408,8 +32099,9 @@ mod usb_mode_removed_tests {
     }
 
     /// B's D757 finding 1, as one row: the paths the mode once switched on cannot come back by an edit to one line.
-    /// The close looks for no stick; the launch, from its verdict to the shutdown hook, starts no process and no waiter;
-    /// the launch verdict is the one Standalone line and nothing withholds the seats; the stick window's commands are
+    /// The close looks for no stick; the launch, from its resolver (`set_dirs`) to the shutdown hook, starts no process and
+    /// no waiter; the launch verdict is the one Standalone line and the spawn funnel refuses nothing before its flight
+    /// (nothing withholds the seats); the stick window's commands are
     /// gone; and no code line in this file names a dev/ script the stick used (comments may keep the history).
     #[test]
     fn the_close_and_the_launch_reach_for_no_stick_no_waiter_and_no_hold() {
@@ -32419,11 +32111,11 @@ mod usb_mode_removed_tests {
         for needle in [concat!("find_", "stick("), concat!("Stick", "Find"), concat!("sysinfo::", "Disks")] {
             assert!(!close.contains(needle), "the close looks for a stick again: {needle}");
         }
-        let from = src.find(concat!("let (launch_verdict, retired) = sync_at", "_launch();\n")).expect("no launch verdict in .setup()");
-        let to = from + src[from..].find(concat!("SHUTDOWN_APP", ".set(")).expect("no SHUTDOWN_APP after the verdict");
+        let from = src.find(concat!("set_dirs(&get_state()); // resolve ", "configurable")).expect("no resolver in .setup()");
+        let to = from + src[from..].find(concat!("SHUTDOWN_APP", ".set(")).expect("no SHUTDOWN_APP after the resolver");
         let setup = &src[from..to];
         for needle in [concat!("stick-", "waiter"), concat!("waiter", "_args"), concat!("Command::", "new(")] {
-            assert!(!setup.contains(needle), "the launch starts something between its verdict and the shutdown hook: {needle}");
+            assert!(!setup.contains(needle), "the launch starts something between its resolver and the shutdown hook: {needle}");
         }
         let verdict = body_of(&src, concat!("fn sync_at", "_launch() -> (sync_launch::Verdict, Vec<sync_launch::RetireOutcome>) {"));
         assert_eq!(
@@ -32431,7 +32123,9 @@ mod usb_mode_removed_tests {
             concat!("(sync_launch::Verdict::Standalone { why: \"no launch sync: moving seats between computers was removed\".to_string() }, ", "Vec::new())"),
             "the launch verdict is no longer the one Standalone line"
         );
-        assert_eq!(src.matches(concat!("SEATS_WITHHELD", ".store(")).count(), 0, "something withholds the seats again");
+        let funnel = body_of(&src, concat!("fn spawn_claude", "_pane("));
+        let flight = funnel.find(concat!("sync_launch::enter", "_flight(")).expect("no flight in the spawn funnel");
+        assert!(!funnel[..flight].contains("return Err(") && !funnel[..flight].contains("?;"), "the spawn funnel refuses a seat before its flight: something withholds the seats again");
         for gone in [concat!("fn stick", "_state("), concat!("fn stick", "_release("), concat!("async fn stick_start", "_applier("), concat!("STICK", "_ARRIVAL")] {
             assert_eq!(src.matches(gone).count(), 0, "the stick window's half is back: {gone}");
         }
@@ -32465,6 +32159,7 @@ mod usb_mode_removed_tests {
         let names: Vec<String> = fs::read_dir(&dir).unwrap().flatten().map(|e| e.file_name().to_string_lossy().to_string()).collect();
         assert_eq!(names, vec![LAUNCH_STAMP_FILE.to_string()], "something besides the stamp was left");
         assert!(write_launch_stamp(&dir.join("no-such-dir"), &at, 1).is_err(), "a write into a missing dir did not fail");
+        assert!(body_of(&fs::read_to_string("src/main.rs").unwrap(), concat!("fn write_launch", "_stamp(")).contains(concat!("write_json", "_atomic(")), "the stamp is not written temp-then-rename");
         let _ = fs::remove_dir_all(&dir);
     }
 
