@@ -3222,6 +3222,14 @@ mod cut_hold_tests {
     }
 
     #[test]
+    fn an_ask_that_timed_out_is_taken_back_from_the_inbox() {
+        let cut = body(concat!("fn close_small_cut", "_seat("));
+        let given_up = cut.split("if !ended {").nth(1).expect("the timeout").split("\n    }\n").next().unwrap();
+        assert!(given_up.contains("withdraw_tail_if(pane, CLOSE_SMALL_ASK_LABEL)"), "it would promise the seat a /compact that never comes");
+        assert!(cut.contains("close_small::ASK, CLOSE_SMALL_ASK_LABEL)"), "sent under the label it is looked for by");
+    }
+
+    #[test]
     fn keep_warm_writes_nothing_into_a_held_pane() {
         assert!(body("fn keep_warm_tick(").contains("_ if cut_pending(&pane) =>"));
         let send = body("fn keep_warm_send(");
