@@ -1,8 +1,12 @@
-# Packet D760, landing: Harmonia (R): the round hub
+# Packet D760, landing: Harmonia (R): the hub and its whole world
 
-LAP: D760 — the landing of the round hub (T-180)
-After D759 is landed and pushed, and only when the app rings that D760 is in.
+LAP: D760 — the landing of the hub and its whole world (T-180)
+Only when the app rings that D760's pass is in: 30 nodes, three looks at the whole map.
 TIER: prove it (geometry, install, push) — seen at once: no; cheap to undo: yes
+
+## His words
+- 15:01: "I wanted you to go ALL OUT ON THE WORLD DESIGN FOR THE HUB AND THE MAP ITSELF AND EACH BIOME SET PIECE, PIECES, ETC. I WANT YOU TO MEGA ULTRA COOK. dont wait why not today? do all the themed areas and big set pieces, go insane mode pass after pass looking at the map, and adding incredible detail with opus 5.6 intelligent awareness of scenery. Make it look photo real with the textures and lighting. Go ham and have fun with blender. Do new idle camera angles around the hub once the hub is completed, show casing more of the cars vs the architecture, even some of the exterior of the map."
+- The engine button is HELD: nothing of it may be in the diff.
 
 ## 13:16, the shape he asked for (this section wins over everything below on shape and roads)
 - HIS, 13:16: "but wait, i dont like the asymetry of the pillars being on one side only, there should be pillars on all sides, and then an opening to drive through"
@@ -14,21 +18,16 @@ TIER: prove it (geometry, install, push) — seen at once: no; cheap to undo: ye
 - S5 The upper ring is planted shade over the parked cars; no road reaches it. The panels round the garden stay.
 - W1 to W4 and the way props are made stand.
 
-## His words
-- 13:06: "i rlly like the look from the inside of the hub, but the outside looks like i said a costco mid build, it needs to look just as good from the outside as it does from the inside, i would like the shape of the building to flow with the circular nature of how the cars are placed around in a big circle, then it follows the flow of the spiral ramp to drive up."
-- 13:07, on the map: "the world map looked too condensed together"
-- 13:11, shown the three shapes and my picks: "yes i actually enjoy that, lmao opus 5.6 flexing on the old hub"
-- His yes covers the look. The rest are my picks, told to him as what I go with unless he says otherwise: the ribbon on the bloom's curved ribs; red desert with the hub as the oasis; round hub, canyon and light first, far zones as distant shapes; 12 km across, 1.5 km round the hub kept clear for his track.
-- This replaces the square shape in the 05:05 section and in Must 13. The rest of 05:05 stands: two levels, a wider and gentler spiral, a path in from outside.
-
-## READ FIRST (copy into every packet and the landing packet)
-1. His words, below.
-2. `research/hub_world_design_2026-12-22.md`: stills read, buildings, links. Those buildings were read as search summaries; open the page before building on one.
-3. The pictures: `loop/hub_round_concept_2026-12-22/` (A_out, A_in, A_top, C_out; `hub.py` is the scratch script, for proportions only).
-4. `loop/map_blender_world_2026-12-21-L.md`: Must 9-15, T-1 to T-5, the 05:05 section.
-5. `research/t180_hub_design_philosophy_2026-12-21.md`, `research/showroom_solarpunk_brutalism_2026-12-13.md`, `research/showroom_outside_2026-12-14.md`, `research/world_scale_for_speed_2026-12-14.md`.
-6. Stills to protect: `handback/p-l393-hubstills-E_2026-12-21_evidence/` shot09 (the light), shot04 (the framing); shot03 is the pillar flaw.
-   All these paths are under `exo_memory/`. The shape to build is **E_out, E_top, E_in**; A to D are earlier ideas he moved on from.
+## Must do, the whole map
+- A1 Every area in W1 is there, each with its set piece, its smaller things, and a reason to stand where it does (water, power, rock, road). None is a lone model on sand.
+- A2 Passes, not one build. After each pass, somebody who did not make the area looks at its stills from the ground, a car's height, the air and the hub, and names the three weakest things; the next pass fixes those. Three passes at least for each area, and the whole map looked at together after each round.
+- A3 Photoreal: scanned CC0 surfaces near the camera; edges, dirt, streaks and wear where water, sun and hands would put them; no visible tiling; true size against the car. One sun for everything, his clock's.
+- A4 Light: noon, low sun, dusk and night stills of every area. Shadow sides follow the sun. Haze gives distance.
+- A5 Room for his track: places a road could go through, under, over and round each piece. No route drawn; that is his.
+- A6 New idle cameras once the hub is done: more of the car against the architecture, and some of the outside of the map. Car in frame, nothing cuts through the camera, the L392 fixes hold.
+- A7 Holds the frame bars of the Blender map's Must 6, measured with everything in. Far areas are cheap versions; instance and cull. Cut hidden work, never what he sees.
+- A8 Licence row for every file; offline; one command rebuilds each asset (Blender map Must 2, 3, 8).
+- A9 When he wakes: a page of the real stills, area by area, hub first. Unfinished areas shown as unfinished.
 
 ## Must do (each can fail)
 - R1 Round: slab, roof, ceiling ribs, columns, bays, spiral and garden share one centre. No square edge in any outside still.
@@ -47,17 +46,31 @@ TIER: prove it (geometry, install, push) — seen at once: no; cheap to undo: ye
 - shot09 beside its new still reads as a different, worse room.
 - R3 can't be laid without a break in the surface.
 (The first line was written for the old shape. Read it as: from outside he still sees a car park, and not one designed building with its rings, pillars and gate.)
+**And for the whole map:**
+- The Blender stills look real and the hub's do not: the light or the tone map is the fault, stop adding detail.
+- The areas look like separate models from separate makers: one eye over the whole map was missing.
+- A pass adds things and the three weakest stay the same.
+
+## READ FIRST (paths under `exo_memory/`)
+1. His words above.
+2. `loop/map_round_hub_2026-12-22-D.md`, last section first: the hub's shape S1 to S5, the areas W1 to W4, how props are made.
+3. `research/hub_world_design_2026-12-22.md` and `research/t180_hub_design_philosophy_2026-12-21.md`: buildings, terrain, his eight principles and what he turned down.
+4. `loop/map_blender_world_2026-12-21-L.md`: Must 1 to 15, T-1 to T-5, "the world is not flat", the 05:05 section, the skill pack's terms.
+5. `research/world_scale_for_speed_2026-12-14.md`, the scale sheet; `research/t180_garage_research_2026-12-10.md` §2-3, Blender to glTF breakages and texture memory.
+6. Look at the pictures: `loop/hub_round_concept_2026-12-22/E_*.jpg`; today's stills in `handback/p-l393-hubstills-E_2026-12-21_evidence/`.
+7. E's three lists: `G:/consonance-temp/d760/look1.md`, `look2.md`, and the hand-back of look3.
 
 ## The landing
-1. **One branch carries it all:** `e-d760-fit`, base d95215de7. Your own worktree of `C:/Users/nname/Downloads/t180-fresh`, from origin/main.
-2. **Look first.** Open E's compare page (named in `exo_memory/handback/p-d760-fit-E_2026-12-22.md`): each shot, today's hub, the concept. Then "Wrong if", above, line by line, and R1 to R10. If any "Wrong if" is true, land nothing in T-180, install nothing, and ring the librarian with the picture that shows it.
-3. **Check:** the full T-180 suite once (`npm test`); A's road test with its planted crack and step seen red; the mutation sets the change reaches (`node scripts/mutation-sets.cjs select`).
-4. **Merge and push** main, after the credential scan. The repository is public: no lap ids, room paths or words of his in the diff or the commit messages; no other author's car, name or logo in a file or picture. Then the lighthouse records: each `<letter>-d760-rec` branch.
+1. **One branch carries it all:** `e-d760-look3`, base d95215de7, which must still be origin/main. Your own worktree of `C:/Users/nname/Downloads/t180-fresh`.
+2. **Look first.** E's page, `G:/consonance-temp/d760/page/index.html`: hub, then each area, today's hub beside it. Then every "Wrong if", line by line, and the bars in E's hand-back. If one is true of the hub, or a frame bar is missed with no reason, land nothing in T-180, install nothing, and ring the librarian with the picture or the figure. One weak area does not hold the rest: name it, and it stays as it is or is left out of the list in `areas/index.js`.
+3. **Check:** the full T-180 suite once (`npm test`); A's road test with its planted crack and step seen red; the mutation sets the change reaches (`node scripts/mutation-sets.cjs select`); every asset has its licence row; the size of the exe before and after.
+4. **Merge and push** main after the credential scan. The repository is public: no lap ids, room paths or words of his in the diff or the commit messages; no other maker's car, name or logo in a file or picture. Then the lighthouse records: each `<letter>-d760-rec` branch, by path, with E's new bench and B's research sheets.
 5. **Install on D** so he wakes to it: back up the current exe first, install only if tasklist shows no hub process, check by hash. **No public release:** he looks first.
-6. No AC run. Nothing of his is closed.
+6. No AC run, no restart of Consonance, nothing of his closed.
+7. The builders' worktrees and `G:/consonance-temp/d760` stay: list them with sizes.
 
 ## Hand-back
-`exo_memory/handback/p-d760-landing-R_2026-12-22.md`: the pushed sha by `git ls-remote`; the suite's counts; the installed exe's hash and where the old one is; the timings before and after; the pictures the librarian should show him; what is not done.
+`exo_memory/handback/p-d760-landing-R_2026-12-22.md`: the pushed sha by `git ls-remote`; the suite's counts; the installed exe's hash and where the old one is; the timings before and after; the pictures the librarian should show him, hub first; what is unfinished, by name.
 
-SOURCES: exo_memory/loop/map_round_hub_2026-12-22-D.md; C:/Users/nname/Downloads/t180-fresh at d95215de7
+SOURCES: exo_memory/loop/map_hub_world_all_out_2026-12-22-D.md; exo_memory/loop/map_round_hub_2026-12-22-D.md
 NEXT: harmonia call_librarian with exo_memory/handback/p-d760-landing-R_2026-12-22.md when it is pushed and installed

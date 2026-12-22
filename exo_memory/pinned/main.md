@@ -30,14 +30,14 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 - Parked on his hand: he types `who are you` after a closed-app relaunch (falsifier_wake_who_2026-12-16.md). His, not routed: slider, launcher six, R3 STOP, fused-sense, design/films, harmonia/ ship-or-private, P's 122 evidence files on origin, all deletes and worktree cleanup.
 
-## State, 12-22 13:3x D
-- FILED: D759 (647bf58ee), D761 (d82c88d12, all-clear 15:10). App changes go live at his restart, hub closed; then look at typing in a pane, the X with a message waiting, one ordinary close.
-- OPEN: D762. Clear-out DONE (156 folders, 168.6 GB; 213 GB free at 16:02). Harmonia held the landing (p-d762-hold-R): fix pass running, graph registered afresh, janfix A then janread2 E, benchfix O then try2 C; then R lands ALL of the lap once by packet_d762_landing_2026-12-22.md. C:/consonance-scratch does NOT go into worktrees_dirs until he answers the librarian (it would remove 21-22 worktrees he has not been asked about).
-- NEXT, on its all-clear: D760 (his order, 14:47). No app restart, no AC run while he is away.
-- CLEAR-OUT, his yes 14:40: only the 156 folders named in loop/d762_shares_2026-12-22.tsv. NOT: the 30 worktrees with changes or a commit only here, holds, .build/<letter>, the 5.4 GB stand-in game folder. A bench is built for a purpose, not a job, and its first build covers every variation (14:47, 14:49).
-- Asked, no answer yet, so neither goes ahead: raw pane log trim (256 MB a pane); programs left running when a seat closes.
+## State, 12-22 17:0x D
+- FILED: D759, D761, D762 (b67431c6c, bench system on main, janitor left out). C: 211 GB free. App changes from D759 and D761 go live at his restart, hub closed.
+- RUNNING: D760, the hub and its whole world. graph_D760.json, 30 nodes, one pass: hub, nine areas, look1, round 2, look2, round 3 with new idle cameras, look3, then R lands once by packet_d760_landing_. Generator: scratchpad world.js. E is the eye and builds no area; its lists look1/look2 and the page are in G:/consonance-temp/d760. Look at the panes when a look is in; big faults go to the next round, not to new nodes.
+- RUNNING: D763, the janitor (A fix, E read, R lands). Rule turned round: anything unusual in the worktree folder keeps it. C:/consonance-scratch does NOT go into worktrees_dirs until he answers the librarian.
+- HELD: the hub engine button and soundscape (he wants to talk first). No public release, no AC run, no restart, no window on his screen.
+- Asked, no answer yet: worktrees_dirs (21-22 worktrees); raw pane log trim (256 MB a pane); programs left running when a seat closes.
 - Later laps: builders clean transcripts stop before their latest turns (C, F10); registration should refuse a folder entry without /**.
-- PAUSED: D760, LAST in his order. Since 15:01 it is the whole hub world, pass after pass: loop/map_hub_world_all_out_2026-12-22-D.md (READ FIRST into every packet). Its engine start button is HELD: nobody builds it before he has talked about it. Graph at fdeee713a, landing packet packet_d760_landing_. No graph pass has rung. Work saved: A 271eeccd9 (spiral proven), B 791185c, C notes 67403e844, O c6f71e0ef, E C:/consonance-scratch/e-d760-eyes, P d9a376e on p-d760-land (canyon done). On resuming: the way in needs 21 to 23 m between two bays, and the ring grows a little from 14 cars (C's sums; A's S-bend not laid). Rulings: B draws the roof's top face, A the landing, C the underside and edge.
+- A graph whose nodes merge others branches: no map gate on its edges, only on the sink; one wide allow list.
 - His, open: Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48). backup/pre-redact-73e1429: never push; keep or delete is his.
 - Open by default (his 06:42): held back only a real way into his machines until fixed, passwords, his email, other people's work.
 
