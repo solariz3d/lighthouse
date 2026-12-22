@@ -1,0 +1,15 @@
+diff --git a/consonance/tools/janitor.js b/consonance/tools/janitor.js
+index d928cf4ae..09678b88c 100644
+--- a/consonance/tools/janitor.js
++++ b/consonance/tools/janitor.js
+@@ -274,7 +274,9 @@ function ownOnly(wt, gitDir) {
+   const read = (f) => { for (const m of fs.readFileSync(f, 'utf8').matchAll(/^([0-9a-f]{40,64})(?: ([0-9a-f]{40,64}))?/gm)) for (const id of m.slice(1)) if (id && !/^0+$/.test(id)) ids.add(id); };   // a reflog line names the commit before and the one after
+   const walk = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) walk(p); else read(p); } };
+   try {
+-    for (const n of fs.readdirSync(gitDir)) if (/^[A-Z_]*HEAD$/.test(n)) read(path.join(gitDir, n)); else if (n === 'logs' || n === 'refs') walk(path.join(gitDir, n));
++    const names = fs.readdirSync(gitDir);
++    if (names.some((n) => /^(rebase-merge|rebase-apply|sequencer|MERGE_AUTOSTASH)$/.test(n))) return null;   // a stopped rebase, merge or am holds edits and patches git's "clean" does not show
++    for (const n of names) if (/^[A-Z_]*HEAD$/.test(n)) read(path.join(gitDir, n)); else if (n === 'logs' || n === 'refs') walk(path.join(gitDir, n));
+   } catch (_) { return null; }
+   if (!ids.size) return 0;
+   const r = git(wt, ['rev-list', '--count', '--ignore-missing', '--stdin', '--not', '--branches', '--tags', '--remotes'], [...ids].join('\n') + '\n');
