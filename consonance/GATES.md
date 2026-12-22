@@ -54,7 +54,7 @@ reach failures, D159). After it went live ([`exo_memory/loop/chunk3_scores_2026-
 and the pointer is logged, so nothing is lost.
 
 **How to answer it:** open the item (Read, Grep, or run the command) **in a message before the ring**, then send the ring again.
-A file you only wrote needs a read-back. `ls`, `stat` and `echo` do not count as opening. Or drop the claim, or write `none` when
+A file you only wrote needs a read-back: a file a command only wrote (`>`, `touch`, `rm`, `git add`) is not opened by it. `ls`, `stat` and `echo` do not count as opening. Or drop the claim, or write `none` when
 the message states nothing about state. The slot is that one line: a line written under it is not an item (L307). A piped command
 counts when its first command ran.
 
@@ -151,6 +151,10 @@ refusal names the file, the line, the commit and the kind of key, and **never th
 **Why.** "Scan before every push" was a written rule, and rules of that kind were measured near 0 (the census above). A published
 key cannot be taken back.
 
+**What counts as a push (L401).** A push is read when `git` is the command word, also after a keyword, a bracket standing alone, or
+`timeout` / `env` / `nohup` (`timeout 60 git push`, `if ($?) { git push }`). A redirection where the remote goes is taken for the
+remote and the whole history is scanned: write `git push origin 2>&1 | tail`.
+
 **A refusal looks like:** `push refused (G1, credentials before a push): 1 line(s) this push would publish look like a credential …`.
 
 **How to answer it:** remove the key from the history it names (not just from the latest commit), rotate it if it was ever real,
@@ -173,6 +177,8 @@ points.
 
 **Why.** A recursive delete can follow a junction and empty the folder it points to. That happened once, to shared data, under a rule
 that said "no junctions"; a rule that has to be remembered was not enough.
+
+It reads a command as one flat line. `Remove-Item -r` counts as recursive (L401).
 
 **A refusal looks like:** `delete refused (G2, junctions before a delete): the tree being removed holds 1 junction(s) or symlink(s). …`.
 
@@ -237,7 +243,8 @@ opened, **whole**, since that wake:
 
 "Whole" means one `Read` with no offset and no limit (`allow_large` is fine), or a shell command whose stage is only `cat`, `type`,
 `Get-Content` or `gc` naming the file, with no pipe after it, no redirect and no `-TotalCount`/`-Head`/`-Tail`. A result Claude Code
-saved aside as a preview (`<persisted-output>`) is not whole. On a **resume** wake, a whole open made since the last compaction still
+saved aside as a preview (`<persisted-output>`) is not whole. A file read by its name after a plain `cd` into its folder, in the same
+command, counts. On a **resume** wake, a whole open made since the last compaction still
 counts while the file has not changed since; on a **compaction** wake, nothing from before it counts, because the summary dropped it.
 Only the librarian is gated (`hooks\wake-gate.js`, matcher `mcp__consonance__call_chair`); every other seat is never gated. A
 subagent's `call_chair` is refused. The second and later rings after a wake are not gated.
@@ -733,7 +740,8 @@ They live in the seats' briefs:
   what they start. The landing hand-back carries the output of `node consonance/tools/leftovers.js`, and a proxy count it cannot
   vouch for reads UNCALIBRATED, never 0.
 - **Seal a finished lap** (L363, `exo_memory/third_place/plan_sealed_scratch_2026-12-13.md` §8: remind first, gate only after a week
-  runs clean): `seal-reminder.js`, a PostToolUse note on `call_librarian` and `call_chair`, shows the ringing seat its open laps
+  runs clean): `seal-reminder.js`, a PostToolUse note on `call_librarian`, `call_chair` and `hand_on` (L401: only when the app says the ring was
+  delivered or accepted), shows the ringing seat its open laps
   (with the dry `scratch.js seal` command) and those of its letter's folders with no LAP.json that were written in the last 24 h (with the
   `scratch.js lap` command that adopts one); older ones are the janitor's (g) list. Nothing recent and nothing open is silence. It never blocks. Each note is a row in `<data>/seal-reminder.jsonl`, the week's record that decides whether it becomes a gate.
 
@@ -764,4 +772,5 @@ your reason (the script never registers an `Excluded` entry). The NEXT trailer (
 (most in its `hooks\` folder), not the files in your clone. After editing one, re-install it:
 `powershell -ExecutionPolicy Bypass -File dev\shell\install.ps1 -Only sources-gate.js` (the file's name), or a bare run for all of them.
 A hook that requires another goes with it: `-Only reply-slot.js,sources-gate.js`, never `reply-slot.js` alone (L316: beside an older sources-gate.js it
-throws and fails open on every reply it would block).
+throws and fails open on every reply it would block). Since L401 `-Only <gate>.js` also brings `here.js` when it is missing; a `here.js`
+that differs is left and named, and adding it to `-Only` syncs it.
