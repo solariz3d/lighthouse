@@ -3118,7 +3118,7 @@ mod whole_state_tests {
         d
     }
 
-    fn dirs_at(data: &Path) -> DirsGuard {
+    fn dirs_at(data: &Path) -> DirsGuard<'static> {
         let g = DirsGuard::take();
         *DIRS.lock().unwrap() = Some(Dirs { room: String::new(), instances: String::new(), data: data.display().to_string() });
         g
@@ -3139,7 +3139,7 @@ mod whole_state_tests {
         let d = dir("settings");
         let p = d.join(".consonance.json");
         fs::write(&p, r#"{"machine_tag":"D"}"#).unwrap();
-        swapped(&p, || save_config_at(&p, &Config { data_dir: "C:/data".into(), ..Config::default() }).unwrap());
+        swapped(&p, || save_config_at(&p, &Config { data_dir: "some/data".into(), ..Config::default() }).unwrap());
         let _ = fs::remove_dir_all(&d);
     }
 
@@ -3162,6 +3162,7 @@ mod whole_state_tests {
     fn an_edited_card_another_program_holds_for_a_moment_is_not_seeded_over() {
         use std::os::windows::fs::OpenOptionsExt;
         let d = dir("seed_held");
+        let _g = dirs_at(&d);
         let (src, target) = (d.join("bundled.md"), d.join("card.md"));
         fs::write(&src, "the bundled card").unwrap();
         fs::write(&target, "the edited card").unwrap();
@@ -3189,7 +3190,7 @@ mod whole_state_tests {
             std::thread::sleep(Duration::from_millis(60));
             drop(held);
         });
-        let got = save_config_at(&p, &Config { data_dir: "C:/other".into(), ..Config::default() });
+        let got = save_config_at(&p, &Config { data_dir: "some/other".into(), ..Config::default() });
         free.join().unwrap();
         assert_eq!(got, Ok(()));
         let _ = fs::remove_dir_all(d);
@@ -3227,7 +3228,7 @@ mod whole_state_tests {
         let _ = fs::remove_dir_all(&d);
     }
 
-    const GOOD: &str = r#"{"room_path":"C:/room/BOOT.md","instances_dir":"C:/instances","data_dir":"C:/data"}"#;
+    const GOOD: &str = r#"{"room_path":"some/room/BOOT.md","instances_dir":"some/instances","data_dir":"some/data"}"#;
 
     /// The page opened while the file could not be read, so it holds defaults; the file is fine again by the time it saves.
     #[cfg(windows)]
@@ -3266,11 +3267,11 @@ mod whole_state_tests {
     fn one_setting_of_a_kind_the_page_cannot_show_is_kept_as_it_was() {
         let d = dir("field");
         let p = d.join(".consonance.json");
-        fs::write(&p, r#"{"room_path":["C:/room/BOOT.md"],"data_dir":"C:/data"}"#).unwrap();
+        fs::write(&p, r#"{"room_path":["some/room/BOOT.md"],"data_dir":"some/data"}"#).unwrap();
         let page = get_state_at(&p);
         save_config_at(&p, &page).unwrap();
         let after: serde_json::Value = serde_json::from_str(&fs::read_to_string(&p).unwrap()).unwrap();
-        assert_eq!(after["room_path"], serde_json::json!(["C:/room/BOOT.md"]));
+        assert_eq!(after["room_path"], serde_json::json!(["some/room/BOOT.md"]));
         let _ = fs::remove_dir_all(&d);
     }
 

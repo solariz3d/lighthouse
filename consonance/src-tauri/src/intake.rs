@@ -8936,7 +8936,7 @@ mod intake_whole_tests {
     const PANE: &str = "99999999-9999-4999-8999-999999999999";
 
     /// A managed folder and a capture too long for the shell, so a warm resume moves its oldest exchanges to the attic.
-    fn long_capture(tag: &str) -> (DirsGuard, PathBuf, PathBuf) {
+    fn long_capture(tag: &str) -> (DirsGuard<'static>, PathBuf, PathBuf) {
         let g = DirsGuard::take();
         let root = std::env::temp_dir().join(format!("consonance_intake_{tag}_{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);

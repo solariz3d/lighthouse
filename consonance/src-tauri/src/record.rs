@@ -2885,7 +2885,7 @@ mod chain_state_tests {
 mod record_whole_tests {
     use super::*;
 
-    fn dirs(tag: &str) -> (DirsGuard, PathBuf) {
+    fn dirs(tag: &str) -> (DirsGuard<'static>, PathBuf) {
         let g = DirsGuard::take();
         let root = std::env::temp_dir().join(format!("consonance_record_{tag}_{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
