@@ -44,8 +44,10 @@ static class P {
     if (how == "builds") { Directory.CreateDirectory(Path.GetDirectoryName(exe)); File.Copy(E("FAKE_STUB"), exe, true); File.SetLastWriteTime(exe, DateTime.Now); }
     if (how == "elsewhere") named = Path.Combine(target, "other", "release", app + ".exe");
     if (Array.IndexOf(a, "--message-format=json-render-diagnostics") >= 0) {
-      Console.WriteLine("{\\"reason\\":\\"compiler-artifact\\",\\"target\\":{\\"kind\\":[\\"bin\\"],\\"name\\":\\"helper\\"},\\"executable\\":\\"" + J(Path.Combine(target, "release", "helper.exe")) + "\\",\\"fresh\\":true}");
+      string other = "{\\"reason\\":\\"compiler-artifact\\",\\"target\\":{\\"kind\\":[\\"bin\\"],\\"name\\":\\"helper\\"},\\"executable\\":\\"" + J(Path.Combine(target, "release", "helper.exe")) + "\\",\\"fresh\\":true}";
+      Console.WriteLine(other);   // another program of the same crate, before the app and after it: cargo keeps no fixed order
       Console.WriteLine("{\\"reason\\":\\"compiler-artifact\\",\\"target\\":{\\"kind\\":[\\"bin\\"],\\"name\\":\\"" + app + "\\"},\\"executable\\":\\"" + J(named).Replace("\\\\\\\\release", "/release") + "\\",\\"fresh\\":true}");
+      Console.WriteLine(other);
       Console.WriteLine("{\\"reason\\":\\"build-finished\\",\\"success\\":true}");
     }
     return 0;
@@ -257,11 +259,13 @@ describe('dev/rebuild-on-close.ps1', { concurrency: 4 }, () => {
     assert.strictEqual(r.status, 0);
   });
 
-  for (const [what, o] of [['there is no cargo', { cargo: 'none' }], ['cargo fails without a line that says error', { build: 'fails quietly' }], ['cargo had nothing to build, so the exe is the old one', {}]]) {
+  for (const [what, o, said] of [['there is no cargo', { cargo: 'none' }, /BUILD FAILED/], ['cargo fails without a line that says error', { build: 'fails quietly' }, /BUILD FAILED/],
+    ['cargo had nothing to build, so the exe is the old one', {}, /NOT REBUILT/]]) {
     test(`${what}: it never says build ok or DONE, and the exit code is not 0`, async () => {
       const w = world(o);
       const r = await rebuild(w);
       assert.doesNotMatch(w.rebuildLog(), /build ok|DONE/, w.rebuildLog());
+      assert.match(w.rebuildLog(), said);
       assert.strictEqual(r.status, 1, w.rebuildLog());
     });
   }

@@ -75,7 +75,7 @@ function Notify($message, $title, $seconds, $colour) {
 # the very mixed room this exists to prevent), no claude.exe at the path main.rs:918 launches, or
 # CONSONANCE_UPDATE_FUSE=off (a metered or offline machine). Each of those is written to the receipt as `skipped`.
 #
-# NOT COVERED, named: one path starts the app without this script - consonance\restore-main.ps1:153. (The USB mode's
+# NOT COVERED, named: one path starts the app without this script - consonance\restore-main.ps1:155. (The USB mode's
 # three, its arrive and take scripts and its applier, went with that mode.) The one place every path passes through is the app's setup hook beside sync_at_launch()
 # (main.rs:16403); that is the fuse's proper home once it can be built and cargo-tested there
 # (handback/p-l101-fuse-B_2026-09-23.md §2). (Pointers re-read 2026-11-13, Lap W F3; they had drifted from :132, :12549

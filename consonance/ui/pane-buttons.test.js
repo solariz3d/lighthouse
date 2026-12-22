@@ -166,6 +166,7 @@ t('a seat that cannot be opened again leaves its button ready for another try', 
   page.ctx.window.__TAURI__.core.invoke = real;
   await page.wake('harmonia');
   assert.ok(app.running.has(s.pane) && page.panes.has(s.pane));
+  assert.strictEqual(app.readers[s.pane], 1, 'the second try went through the spawn command');
 });
 t('the question before ✕ on a seat does not say its log is dropped: the app keeps it', async () => {
   const app = makeApp({ kept: KEPT }), page = await load(app);
