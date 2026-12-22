@@ -1,0 +1,70 @@
+portable-paths: baseline written — 632 sites · 0 newly blessed · 18 dropped · 50 hand verdict(s) kept over the classifier
+  {"BENIGN-TEST":520,"BENIGN-FIXTURE":14,"REVIEW":8,"DISGUISED":15,"BENIGN-MESSAGE":4,"FATAL-USER":7,"FATAL-DEFAULT":8,"FATAL-TEST-READ":2,"FATAL-SHIPPED-INSTRUCTION":6,"BENIGN-RECORD":48}
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/src-tauri/src/sync_launch.rs
+  - BENIGN-TEST                consonance/ui/stick.test.js
+  = BENIGN-TEST                consonance/hooks/sources-gate.test.js:751  (classifier says FATAL-TEST-READ)
+  = BENIGN-TEST                dev/shell/hooks/third-place-gate.test.js:44  (classifier says FATAL-TEST-READ)
+  = BENIGN-RECORD              exo_memory/research/api_credit_lane_2026-12-21.md:17  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_acsettings_map_2026-12-09.md:9  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_acsettings_map_2026-12-09.md:15  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_drive_map_modes_2026-12-09.md:11  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_drive_map_modes_2026-12-09.md:16  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_drive_map_screen_2026-12-09.md:19  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_drive_map_screen_2026-12-09.md:20  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_drive_parity_table_2026-12-09.md:11  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_drive_parity_table_2026-12-09.md:14  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_drive_parity_table_2026-12-09.md:17  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_drive_parity_table_2026-12-09.md:153  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_settings_map2_2026-12-09.md:14  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_settings_map2_2026-12-09.md:16  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_settings_map2_2026-12-09.md:19  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_structure_map_2026-12-09.md:8  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/cm_structure_map_2026-12-09.md:13  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/fable_landing_2026-12-07.md:4  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/fable_steer_2026-12-07.md:7  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/haiku_seams_consonance_2026-12-21.md:3  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/hub_lighting_two_modes_2026-12-12.md:215  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/hub_lighting_two_modes_2026-12-12.md:222  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/hub_lighting_two_modes_2026-12-12.md:250  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/hub_telemetry_second_screen_2026-12-12.md:44  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/hub_telemetry_second_screen_2026-12-12.md:127  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/hub_telemetry_second_screen_2026-12-12.md:212  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/livery_cars_measured_2026-12-09.md:3  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/native_door_review_2026-12-06.md:26  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/native_door_review_2026-12-06.md:62  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/path_forward_2026-12-06.md:20  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/realtyre_synthesis_2026-12-07.md:3  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/reflection_point_hub_2026-12-12.md:128  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/reflection_point_hub_2026-12-12.md:182  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/speed_racer_ai_cars_siggraph2008.md:8  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/stomp_recordings_and_sonniss_licence_read_2026-11-13.md:6  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/stomp_recordings_and_sonniss_licence_read_2026-11-13.md:12  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/t180_garage_research_2026-12-10.md:8  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/t180_real_track_research_2026-12-14.md:90  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/t180_real_track_research_2026-12-14.md:140  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/t180_real_track_research_2026-12-14.md:488  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/token_plumbing_measured_2026-12-21.md:9  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/token_plumbing_measured_2026-12-21.md:10  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/token_plumbing_measured_2026-12-21.md:11  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/token_plumbing_measured_2026-12-21.md:19  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/token_plumbing_measured_2026-12-21.md:20  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/token_plumbing_measured_2026-12-21.md:21  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/token_plumbing_prior_2026-12-21.md:3  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/token_plumbing_prior_2026-12-21.md:62  (classifier says FATAL-SHIPPED-INSTRUCTION)
+  = BENIGN-RECORD              exo_memory/research/world_scale_for_speed_2026-12-14.md:5  (classifier says FATAL-SHIPPED-INSTRUCTION)

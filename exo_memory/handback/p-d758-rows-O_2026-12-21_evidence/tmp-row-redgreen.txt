@@ -1,0 +1,6 @@
+== exo_memory/handback/p-d758-rows-O_2026-12-21_evidence/manifest.before.json
+rc=1
+unplaced ["app-started.json.tmp"] STAYS {"paths":0,"files":0,"bytes":0}
+== consonance/state-manifest.json
+rc=0
+unplaced [] STAYS {"paths":1,"files":1,"bytes":18}

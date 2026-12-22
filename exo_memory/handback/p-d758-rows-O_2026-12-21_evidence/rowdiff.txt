@@ -1,0 +1,6 @@
+rows before 650, after 632
+added 0, removed 18, changed fields on kept rows 0, other top-level fields changed 0
+removed by file: {"consonance/src-tauri/src/sync_launch.rs":17,"consonance/ui/stick.test.js":1}
+kept rows in the same order: [33mtrue[39m
+counts before {"BENIGN-TEST":538,"BENIGN-FIXTURE":14,"REVIEW":8,"DISGUISED":15,"BENIGN-MESSAGE":4,"FATAL-USER":7,"FATAL-DEFAULT":8,"FATAL-TEST-READ":2,"FATAL-SHIPPED-INSTRUCTION":6,"BENIGN-RECORD":48}
+counts after  {"BENIGN-TEST":520,"BENIGN-FIXTURE":14,"REVIEW":8,"DISGUISED":15,"BENIGN-MESSAGE":4,"FATAL-USER":7,"FATAL-DEFAULT":8,"FATAL-TEST-READ":2,"FATAL-SHIPPED-INSTRUCTION":6,"BENIGN-RECORD":48}

@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 538,
+    "BENIGN-TEST": 520,
     "BENIGN-FIXTURE": 14,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -2679,127 +2679,8 @@
       "file": "consonance/src-tauri/src/sync_launch.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "\"data_dir\": \"C:\\\\Consonance\\\\data\",",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000\"data_dir\": \"C:\\\\Consonance\\\\data\",\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "\"state_dir\": \"C:\\\\Consonance\\\\state\",",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000\"state_dir\": \"C:\\\\Consonance\\\\state\",\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "\"verified\":true,\"installed\":true,\"installed_into\":\"C:\\\\Consonance\\\\data\",",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000\"verified\":true,\"installed\":true,\"installed_into\":\"C:\\\\Consonance\\\\data\",\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "(serde_json::json!(4242), serde_json::json!(\"consonance.exe\"), serde_json::json!(\"D:\\\\consonance-L-20260911\"))",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000(serde_json::json!(4242), serde_json::json!(\"consonance.exe\"), serde_json::json!(\"D:\\\\consonance-L-20260911\"))\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(a.handshake, Handshake::Live { pid: 4242, stick: Some(\"D:\\\\s\".to_string()) });",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000assert_eq!(a.handshake, Handshake::Live { pid: 4242, stick: Some(\"D:\\\\s\".to_string()) });\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "assert_eq!(f, Path::new(\"D:\\\\consonance-L-20260911\"), \"the export was not handed the found folder\");",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000assert_eq!(f, Path::new(\"D:\\\\consonance-L-20260911\"), \"the export was not handed the found folder\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "for find in [one(Path::new(\"D:\\\\stick\")), many] {",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000for find in [one(Path::new(\"D:\\\\stick\")), many] {\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let _ = run_leave(&data, 4242, &[], 0, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |_| {",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let _ = run_leave(&data, 4242, &[], 0, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |_| {\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let (a, b) = (PathBuf::from(\"E:\\\\consonance-A\"), PathBuf::from(\"F:\\\\consonance-B\"));",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let (a, b) = (PathBuf::from(\"E:\\\\consonance-A\"), PathBuf::from(\"F:\\\\consonance-B\"));\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let args = waiter_args(Path::new(\"C:\\\\Consonance\\\\data\"), 23900, \"2026-09-15T05:40:12.345Z\");",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let args = waiter_args(Path::new(\"C:\\\\Consonance\\\\data\"), 23900, \"2026-09-15T05:40:12.345Z\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "let p = PathBuf::from(\"C:\\\\Consonance\\\\data\\\\captures\\\\main.txt\");",
       "key": "consonance/src-tauri/src/sync_launch.rs\u0000let p = PathBuf::from(\"C:\\\\Consonance\\\\data\\\\captures\\\\main.txt\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let run = run_leave(&data, 4242, &[], 0, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |_| {",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let run = run_leave(&data, 4242, &[], 0, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |_| {\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let run = run_leave(&data, 4242, &[], 2, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |_| Ok(real(\"done\")));",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let run = run_leave(&data, 4242, &[], 2, one(Path::new(\"D:\\\\stick\")), APP_T, &at, &mut |_| Ok(real(\"done\")));\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let stick = PathBuf::from(\"D:\\\\consonance-L-20260911\");",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000let stick = PathBuf::from(\"D:\\\\consonance-L-20260911\");\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "put(&data.join(APPLY_STARTED), r#\"{\"pid\":4242,\"image\":\"node\",\"script\":\"stick-apply.js\",\"at\":\"x\",\"stick\":\"D:\\\\s\"}\"#);",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000put(&data.join(APPLY_STARTED), r#\"{\"pid\":4242,\"image\":\"node\",\"script\":\"stick-apply.js\",\"at\":\"x\",\"stick\":\"D:\\\\s\"}\"#);\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "StickFolder { folder: PathBuf::from(\"E:\\\\a\"), layout: StickLayout::Older },",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000StickFolder { folder: PathBuf::from(\"E:\\\\a\"), layout: StickLayout::Older },\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "StickFolder { folder: PathBuf::from(\"F:\\\\b\"), layout: StickLayout::Older },",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000StickFolder { folder: PathBuf::from(\"F:\\\\b\"), layout: StickLayout::Older },\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/sync_launch.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "vec![\"--data\", \"C:\\\\Consonance\\\\data\", \"--app-pid\", \"23900\", \"--app-image\", \"consonance.exe\", \"--app-started-at\", \"2026-09-15T05:40:12.345Z\"]",
-      "key": "consonance/src-tauri/src/sync_launch.rs\u0000vec![\"--data\", \"C:\\\\Consonance\\\\data\", \"--app-pid\", \"23900\", \"--app-image\", \"consonance.exe\", \"--app-started-at\", \"2026-09-15T05:40:12.345Z\"]\u0000#1"
     },
     {
       "file": "consonance/tools/agreement-spread.js",
@@ -3858,13 +3739,6 @@
       "verdict": "BENIGN-TEST",
       "text": "role, cwd: 'C:/seat', el, sentRows: rows, sentCols: cols,",
       "key": "consonance/ui/pane-reopen.test.js\u0000role, cwd: 'C:/seat', el, sentRows: rows, sentCols: cols,\u0000#1"
-    },
-    {
-      "file": "consonance/ui/stick.test.js",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "const FOLDER = 'D:\\\\consonance-L-20260911';",
-      "key": "consonance/ui/stick.test.js\u0000const FOLDER = 'D:\\\\consonance-L-20260911';\u0000#1"
     },
     {
       "file": "consonance/ui/term-kept-screen.test.js",
