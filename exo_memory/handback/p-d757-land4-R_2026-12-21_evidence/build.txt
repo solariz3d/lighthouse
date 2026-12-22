@@ -1,0 +1,7 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+tree dd84b47dfae1e82b9910d5515fbfa934233040e4 CARGO_TARGET_DIR=C:\consonance-scratch\.build\R start 00:49:51Z
+    |        ^^^^^^^^^^^
+
+warning: `consonance` (bin "consonance") generated 24 warnings
+    Finished `release` profile [optimized] target(s) in 37.38s
+rc=0 secs=38
