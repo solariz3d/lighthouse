@@ -697,14 +697,36 @@ t('a command that is defined but left out of the handler list reads as not regis
   assert.strictEqual(registered(without, 'chain_state'), false);
 });
 
+const CHAIN_FIELDS = ['open', 'lap', 'holder', 'age_ms', 'self_reported', 'also_open', 'unreadable'];
+/** Does the app's ChainState carry this field? */
+const carriesField = (rs, f) => new RegExp('\\b' + f + ':').test(rs);
+
 t('main.rs still exposes chain_state as a command with the fields this reads', () => {
   const rs = readAppSrc();
   assert.match(rs, /fn chain_state\(\)\s*->\s*ChainState/, 'the command was renamed or removed');
   assert.ok(registered(rs, 'chain_state'), 'chain_state must be registered');
-  for (const f of ['open', 'lap', 'holder', 'age_ms', 'self_reported', 'also_open', 'unreadable']) {
-    assert.ok(new RegExp('\\b' + f + ':').test(rs), `ChainState no longer carries \`${f}\``);
+  for (const f of CHAIN_FIELDS) {
+    assert.ok(carriesField(rs, f), `ChainState no longer carries \`${f}\``);
   }
 });
+
+/** The app's source with one ChainState field renamed everywhere the struct is written, as a rename that still compiles would leave it. */
+function withoutField(rs, field) {
+  let out = '', at = 0;
+  for (const m of rs.matchAll(/\bChainState\s*\{/g)) {
+    if (m.index < at) continue;
+    let depth = 0, end = m.index + m[0].length - 1;
+    for (; end < rs.length; end++) { if (rs[end] === '{') depth++; else if (rs[end] === '}' && --depth === 0) break; }
+    out += rs.slice(at, m.index) + rs.slice(m.index, end).replace(new RegExp('\\b' + field + '\\b(?=\\s*[:,}])', 'g'), 'renamed_away');
+    at = end;
+  }
+  return out + rs.slice(at);
+}
+for (const f of CHAIN_FIELDS) {
+  t(`the check above sees that ChainState has lost \`${f}\``, () => {
+    assert.strictEqual(carriesField(withoutField(readAppSrc(), f), f), false, 'the field is gone from ChainState and the check still finds its name somewhere else');
+  });
+}
 
 // ---- 8b. THE TAB BAR — the four looks, driven into elements ------------------------------------
 //
