@@ -11,7 +11,7 @@
 - `blurOf` and `sm` are used nowhere in today's file; the script leaves them out.
 - `snap.cjs <checkout> <out>` (env `PUP` = C:/consonance-scratch/e-l362-pp/node_modules/puppeteer-core; run through heavy-run, `two.cjs` for several): twelve
   stills, a hash of every mesh in order, every shader's hash, the sun maps' hash. `base_digest.json` is d95215de7 at 14 cars, noon 2026-12-21:
-  440 scene objects, 108 shader modules, maps c9a2d67a; two runs of the base gave the digest compared in the commit message.
+  440 scene objects, 108 shader modules, maps c9a2d67a; two runs of the base differ only in the world matrix of the chosen car's turning turntable (base_digest.json lines 113-116): compare everything but that. The stills were not compared.
 - Next: fix the numbers, run the split, `snap.cjs` on the result, compare digest and stills with the base, add the five files to the parse test in
   `world-daylight.test.js`, run the touched files' tests, commit, hand on.
 - On disk, kept: `C:/consonance-scratch/o-d760-ev` (stills base1, base2), `o-d760-base` (an export of d95215de7), the two worktrees.
