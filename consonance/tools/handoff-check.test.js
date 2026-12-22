@@ -1,3 +1,4 @@
+// JS-SUITE: LONG
 // handoff-check.test.js - node --test consonance/tools/handoff-check.test.js
 //
 // The packet's four rows (exo_memory/loop/packet_room_handoff_check_2026-12-06.md, "Rows"), each against a real git repo with a real

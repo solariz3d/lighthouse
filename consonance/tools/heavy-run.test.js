@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// JS-SUITE: LONG
 'use strict';
 // heavy-run.test.js — L098: ONE HEAVY RUNNER PER TREE. Every test uses a TEMP data dir (CONSONANCE_DATA or an explicit
 // dataDir); the live <data>/heavy-run.lock is never read or written here. The token variable the live js-suite exports
@@ -1391,7 +1392,7 @@ test('D745 RED: --run records the pid it starts, and a grandchild that outlives 
     await until(() => !alive(holder.pid), 10000);
     assert.ok(alive(gpid), 'the grandchild outlives its holder (D729)');
     const s = H.status({ dataDir: d, env: {}, slots: 2 });
-    assert.strictEqual(s.slots[0].state, 'held', `the lock reads ${s.slots[0].state} while the work its holder started runs`);
+    assert.strictEqual(s.slots[0].state, 'held', `the lock reads ${s.slots[0].state} while the work its holder started runs (the lock's child: ${(readLock(d) || {}).child}, the grandchild alive: ${alive(gpid)})`);
     assert.ok(Number.isInteger(lock.child) && Number.isFinite(Date.parse(lock.child_started)), 'the holder recorded the pid it started and when');
     assert.throws(() => H.acquire({ cmd: 'next', dataDir: d, env: {}, slots: 1, tree: 't', maxWaitMs: 0, pollMs: 1, sleep: () => {}, log: () => {}, diskFree: () => 1e12 }), (e) => e.code === 'HEAVY_RUN_TIMEOUT', 'a runner waits rather than take the lock');
     process.kill(gpid); await until(() => !alive(gpid), 10000);
@@ -1761,7 +1762,8 @@ test('GAME WAIT: a game that ends while it waits releases the wait with exit 0',
   let out = '';
   child.stdout.on('data', (b) => { out += b; });
   return new Promise((resolve, reject) => {
-    setTimeout(() => fs.writeFileSync(f, [ROWS.launcher].map((r) => [r.pid, r.name, 0, r.path].join('|')).join('\n') + '\n'), 300);
+    // written beside and renamed over it: the child polls this file, and an empty list (one caught half written) is its unreadable case, exit 2
+    setTimeout(() => { fs.writeFileSync(f + '.next', [ROWS.launcher].map((r) => [r.pid, r.name, 0, r.path].join('|')).join('\n') + '\n'); fs.renameSync(f + '.next', f); }, 300);
     child.on('close', (code) => { try { assert.strictEqual(code, 0, out); assert.match(out, /GAME: StarCitizen/); assert.match(out, /no game of his running/); resolve(); } catch (e) { reject(e); } });
   });
 });

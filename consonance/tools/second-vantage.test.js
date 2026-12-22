@@ -85,31 +85,40 @@ test('heads equal: no world check, clean DISAGREE surfaces', () => {
   assert.equal(f.caveat, sv.F0_CITATION, 'C6: the dual-denominator caveat rides the row');
 });
 
-test('heads differ: claim-time AGREE means WORLD-MOVED, no surface', () => {
-  // spawner disagrees at the current tree but agrees at the claim-time worktree; worldCheck
-  // distinguishes them by the repoRoot it passes. row.head is a real ancestor commit so the
-  // worktree can actually be built — the guard runs for real, not hypothetically.
-  const log = require('child_process').spawnSync('git', ['rev-list', '--max-count=2', 'HEAD'],
-    { cwd: sv.REPO, encoding: 'utf8' }).stdout.trim().split('\n');
-  const parent = log[1];
-  assert.ok(parent, 'repo has a parent commit to pin');
-  const row = { ...ROW, head: parent };
-  const f = sv.processRow(row, 'artifact', sv.REPO, (briefText, root) =>
-    root === sv.REPO ? disagree(['wc -l x → 12'], 'differs now')
-                     : ({ failed: false, raw: 'VERDICT: AGREE\nCOMMANDS:\nwc -l x → 24\nEVIDENCE: matched then' }));
-  assert.equal(f.status, 'WORLD-MOVED');
-  assert.equal(f.surface, false);
-  assert.equal(f.world.checked, true);
-});
-
-test('heads differ: DISAGREE in both trees surfaces', () => {
-  const parent = require('child_process').spawnSync('git', ['rev-list', '--max-count=2', 'HEAD'],
-    { cwd: sv.REPO, encoding: 'utf8' }).stdout.trim().split('\n')[1];
-  const row = { ...ROW, head: parent };
-  const f = sv.processRow(row, 'artifact', sv.REPO,
-    () => disagree(['wc -l run1/items/t1/data/events.log → 1847'], 'wrong in both worlds'));
-  assert.equal(f.status, 'SURFACE');
-});
+// The WORLD-MOVED row has the tool check out this WHOLE repo at the parent commit, which is nearly all the time this file takes, and the
+// tool does it synchronously. So it runs the tool in a thread of its own: it starts when the file loads, the other rows run meanwhile, and
+// the row at the bottom of the file waits for it. The tree is as real and as whole as before; git is only told, through
+// the environment the tool's git calls inherit, to write it with several processes. The tool removes the tree in its own finally, and
+// the thread is never stopped early, so that finally always runs. One row is enough to show that this repo, at its real size, can be
+// checked out; the DISAGREE row builds a small repo, because every such checkout stalls the disk for whatever else is running.
+const { Worker } = require('node:worker_threads');
+function atParentCommit(spawner) {
+  // The commit is read from this repo, so it is a real ancestor and the worktree can actually be built. A repo of one commit has none.
+  const parent = require('node:child_process').spawnSync('git', ['rev-list', '--max-count=2', 'HEAD'],
+    { cwd: sv.REPO, encoding: 'utf8', windowsHide: true }).stdout.trim().split('\n')[1];
+  if (!parent) return { parent, finding: Promise.resolve(null) };
+  const n = Number(process.env.GIT_CONFIG_COUNT) || 0;
+  const writers = Math.max(1, Math.min(16, Math.floor(require('node:os').availableParallelism() / 2)));
+  const env = { ...process.env, GIT_CONFIG_COUNT: String(n + 1),
+    [`GIT_CONFIG_KEY_${n}`]: 'checkout.workers', [`GIT_CONFIG_VALUE_${n}`]: String(writers) };
+  // The spawner is sent as source text: it may use only its arguments, sv and disagree.
+  const code = `const { workerData, parentPort } = require('node:worker_threads');
+    const sv = require(workerData.tool);
+    const disagree = ${disagree};
+    parentPort.postMessage(sv.processRow(workerData.row, 'artifact', sv.REPO, ${spawner}));`;
+  const finding = new Promise((resolve, reject) => {
+    const w = new Worker(code, { eval: true, env, workerData: { tool: require.resolve('./second-vantage.js'), row: { ...ROW, head: parent } } });
+    w.on('message', resolve);
+    w.on('error', reject);
+    w.on('exit', () => reject(new Error('the thread ended without a finding')));   // nothing changes if a finding already came
+  });
+  finding.catch(() => {});   // the row that awaits it reports it; without this it would count as unhandled until then
+  return { parent, finding };
+}
+// The claim-time reader agrees and the current one does not: processRow tells the two trees apart by the root it passes.
+const movedSince = atParentCommit((briefText, root) =>
+  root === sv.REPO ? disagree(['wc -l x → 12'], 'differs now')
+                   : ({ failed: false, raw: 'VERDICT: AGREE\nCOMMANDS:\nwc -l x → 24\nEVIDENCE: matched then' }));
 
 // ---- C1: selection ----
 test('artifact-bound rows always select; floor is deterministic and near 3%', () => {
@@ -668,4 +677,28 @@ test('D632 the other repos come from VANTAGE_REPOS, else the config\'s vantage_r
   assert.deepStrictEqual(sv.configuredRepos({ USERPROFILE: dir }), ['X:/a', 'X:/b']);
   assert.deepStrictEqual(sv.configuredRepos({ USERPROFILE: dir, VANTAGE_REPOS: 'Y:/c;Y:/d' }), ['Y:/c', 'Y:/d']);
   assert.deepStrictEqual(sv.configuredRepos({ USERPROFILE: D632_PATH.join(dir, 'none') }), [], 'no config: this repo only');
+});
+
+// ---- C2, heads differ; the first row's tree was started at the top of the file and is awaited here ----
+function twoCommits() {
+  const root = require('./scratch.js').mkdtemp('sv-two-');
+  const git = (...a) => require('node:child_process').execFileSync('git', ['-C', root, '-c', 'user.email=t@t', '-c', 'user.name=t', ...a], { encoding: 'utf8', windowsHide: true }).trim();
+  git('init', '-q');
+  for (const n of ['one', 'two']) git('commit', '-q', '--allow-empty', '-m', n);
+  return { git, root };
+}
+test('heads differ: claim-time AGREE means WORLD-MOVED, no surface', async () => {
+  assert.ok(movedSince.parent, 'repo has a parent commit to pin');
+  const f = await movedSince.finding;
+  assert.equal(f.status, 'WORLD-MOVED');
+  assert.equal(f.surface, false);
+  assert.equal(f.world.checked, true);
+});
+
+test('heads differ: DISAGREE in both trees surfaces', () => {
+  const { git, root } = twoCommits();
+  const f = sv.processRow({ ...ROW, head: git('rev-parse', 'HEAD~1') }, 'artifact', root,
+    () => disagree(['wc -l run1/items/t1/data/events.log → 1847'], 'wrong in both worlds'));
+  assert.equal(f.world.checked, true, 'the claim-time tree was built');
+  assert.equal(f.status, 'SURFACE');
 });

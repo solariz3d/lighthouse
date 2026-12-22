@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// JS-SUITE: LONG
 'use strict';
 // landing-train.test.js (B, L194): the plan's four rows (exo_memory/loop/plan_l194_landing_train_2026-11-13.md, "Tests") plus the scan's refusal,
 // each on a throwaway world: a bare "origin", a main checkout cloned from it, and the train's own worktree of that checkout. The check is a small

@@ -16,6 +16,19 @@ const path = require('node:path');
 const { corpusSize, review, mdFiles, intakeCap, ageDaysMap,
         CARRY_TIERS, INDEX_TIERS, EXCLUDED_PREFIXES, MAIN_RS } = require('./corpus-age.js');
 
+/* The real review of loop/ at age 0, made once. Two tests ask for it with the same arguments, and one call
+ * searches the text of the whole repo for every file name in loop/. */
+let looseReview = null;
+const reviewLoopAtZero = () => looseReview || (looseReview = review('loop', 0));
+
+/* Runs `fn` with every file it reads coming back empty, so review() finds no citation anywhere. The file
+ * list and the ages do not come through readFileSync, so they stay real. */
+function withNothingCited(fn) {
+  const real = fs.readFileSync;
+  fs.readFileSync = () => '';
+  try { return fn(); } finally { fs.readFileSync = real; }
+}
+
 /* Reads `order` out of corpus_shelf_at() and returns { carry: [...], index: [...] } by the CARRY
  * FLAG, not by presence. The old version of this only checked that each name appeared somewhere in
  * the tuple list, which is why it stayed green from 2026-08-24 -- when map/, journal/ and loop/
@@ -117,14 +130,19 @@ test('attic/ is excluded from the carried corpus — law 3, in both places', () 
 test('a proposal needs BOTH unreferenced AND stale — either alone is not enough', () => {
   // The failure this prevents: proposing a file that is merely new, or merely unnamed. Checked by
   // running the same corpus at two thresholds and confirming the set shrinks.
-  const loose = review('loop', 0).rows.filter((x) => x.propose).length;
-  const strict = review('loop', 10_000).rows.filter((x) => x.propose).length;
+  // The strict half runs with nothing cited, the hardest case for it: every file in loop/ is unreferenced,
+  // so the age condition is the only thing that can hold a proposal back.
+  const loose = reviewLoopAtZero().rows.filter((x) => x.propose).length;
+  const strictRows = withNothingCited(() => review('loop', 10_000)).rows;
+  assert.strictEqual(strictRows.length, reviewLoopAtZero().rows.length, 'both thresholds must judge the same files');
+  assert.ok(strictRows.every((x) => !x.referenced), 'fixture broken: a file still reads as referenced');
+  const strict = strictRows.filter((x) => x.propose).length;
   assert.ok(loose >= strict, 'a longer age threshold must never propose MORE files');
   assert.strictEqual(strict, 0, 'nothing is 10,000 days old; the age condition is not being applied');
 });
 
 test('referenced files are never proposed, whatever their age', () => {
-  const rows = review('loop', 0).rows;
+  const rows = reviewLoopAtZero().rows;
   const referenced = rows.filter((x) => x.referenced);
   assert.ok(referenced.length > 0, 'fixture broken: nothing in loop/ is referenced');
   for (const x of referenced) {

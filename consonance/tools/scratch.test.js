@@ -1,3 +1,4 @@
+// JS-SUITE: LONG
 // scratch.test.js - run with: node --test scratch.test.js
 //
 // D287 part 1: every harness deletes what it makes. Each row COUNTS the folders of one creator's prefix in a private scratch root before

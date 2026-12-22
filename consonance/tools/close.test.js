@@ -23,6 +23,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { execFileSync, spawn } = require('child_process');
+const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 
 // THE ONE SEAM, AND IT BELONGS TO THE MUTATION HARNESS (P-HARNESS, pane A, 2026-09-15). `close.mutants.js`
 // writes each mutant into a COPY beside the real file and points this suite at it through CLOSE_UNDER_TEST,
@@ -45,9 +46,22 @@ const M = require(path.join(__dirname, 'state-sync.js'));
 process.env.CONSONANCE_MACHINE = process.env.CONSONANCE_MACHINE || 'TESTL';
 
 let pass = 0, fail = 0;
-function test(name, fn) {
-  try { fn(); console.log(`  ok   ${name}`); pass++; }
-  catch (e) { console.log(`  FAIL ${name}\n       ${e && e.message}`); fail++; }
+
+// SIDE BY SIDE. test() only registers. The rows run at the bottom of the file, in worker threads that each load this same file and
+// take the next row nobody has taken. A thread has its own modules, its own process.env and its own temporary folder, so a row that
+// replaces a function of fs or of the tool changes nothing for the others, and the rows stay plain synchronous code.
+//
+// testAlone() is for a row whose verdict depends on how fast this machine answers: a race, an upper time bound, a settle time.
+// Those run first, one by one on the main thread, before any worker is started.
+const LANES = 4;
+const pool = !isMainThread && workerData && workerData.testPool;
+const tests = [];
+function test(name, fn) { tests.push({ name, fn, alone: false }); }
+function testAlone(name, fn) { tests.push({ name, fn, alone: true }); }
+
+/** Run one row: null when it passed, else what it said. */
+function verdictOf(t) {
+  try { t.fn(); return null; } catch (e) { return String((e && e.message) || e || 'threw nothing'); }
 }
 
 const tmp = require('./scratch.js').mkdtemp('close-');
@@ -65,9 +79,44 @@ const MIN_MANIFEST = {
   forbidden: [{ glob: 'install_id*', why: 'both machines would share an identity' }],
 };
 
+/**
+ * The empty bare remote and its clone are the same for every world, so git builds them once per thread and a world is a copy.
+ * The clone's config is the one file that names an absolute path (its origin). The copy is pointed at its OWN remote, and a copy
+ * that still names the template anywhere is refused: a push would reach a repository the other worlds are copied from.
+ */
+const inConfig = (p) => p.replace(/\\/g, '\\\\');   // git writes a backslash in a config value as two
+let template = null;
+function copyRepos(dir) {
+  if (!template) {
+    const t = path.join(tmp, 'template');
+    const bare = path.join(t, 'remote.git'), state = path.join(t, 'state');
+    fs.mkdirSync(t);
+    // An empty --template leaves out git's sample hooks, which never run.
+    execFileSync('git', ['init', '--bare', '-q', '--template=', '-b', 'main', bare], { windowsHide: true });
+    execFileSync('git', ['clone', '-q', '--template=', '-c', 'user.email=t@t', '-c', 'user.name=t', bare, state],
+      { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+    template = t;
+  }
+  fs.cpSync(template, dir, { recursive: true });
+  const bare = path.join(dir, 'remote.git'), state = path.join(dir, 'state');
+  const config = path.join(state, '.git', 'config');
+  fs.writeFileSync(config, fs.readFileSync(config, 'utf8').replace(inConfig(path.join(template, 'remote.git')), () => inConfig(bare)));
+  if (!fs.readFileSync(config, 'utf8').includes(inConfig(bare))) throw new Error(`the copied clone does not name its own remote: ${config}`);
+  for (const f of fs.readdirSync(dir, { recursive: true })) {
+    const p = path.join(dir, f);
+    if (!fs.statSync(p).isFile()) continue;
+    const text = fs.readFileSync(p, 'utf8');
+    for (const form of [template, inConfig(template), template.replace(/\\/g, '/')]) {
+      if (text.includes(form)) throw new Error(`a copied world still names the template it came from: ${p}`);
+    }
+  }
+  return { bare, state };
+}
+
 /** A whole world: data dir, manifest, a bare "remote", and a clone of it. */
 function world(files) {
   const dir = path.join(tmp, 'case' + (++seq));
+  const { bare, state } = copyRepos(dir);
   const data = path.join(dir, 'data');
   fs.mkdirSync(data, { recursive: true });
   for (const [rel, body] of Object.entries(files || {})) {
@@ -76,13 +125,7 @@ function world(files) {
     fs.writeFileSync(p, body);
   }
   const manPath = path.join(dir, 'manifest.json');
-  fs.writeFileSync(manPath, JSON.stringify(MIN_MANIFEST, null, 2));
-  const bare = path.join(dir, 'remote.git');
-  execFileSync('git', ['init', '--bare', '-q', '-b', 'main', bare]);
-  const state = path.join(dir, 'state');
-  execFileSync('git', ['clone', '-q', bare, state], { stdio: ['ignore', 'pipe', 'pipe'] });
-  for (const [k, v] of [['user.email', 't@t'], ['user.name', 't']]) execFileSync('git', ['-C', state, 'config', k, v]);
-  return { dir, data, state, bare, manPath };
+  fs.writeFileSync(manPath, JSON.stringify(MIN_MANIFEST, null, 2));  return { dir, data, state, bare, manPath };
 }
 
 const PRIVATE = () => ({ state: 'private', why: 'gh: visibility=PRIVATE', repo: 'test/fixture' });
@@ -258,7 +301,7 @@ test('A TORN TAIL DEFERS AND IS NEVER PUBLISHED: a path that will not settle ref
   assert.strictEqual(remoteMain(w.bare), null, 'and nothing at the remote');
 });
 
-test('THE DEFERRED RETRY IS REAL: a path that settles during the wait closes on the second pass', () => {
+testAlone('THE DEFERRED RETRY IS REAL: a path that settles during the wait closes on the second pass', () => {
   // Deterministic rather than timed-and-hoped-for: the mtime is 2.5 s in the FUTURE, so the first
   // pass refuses it outright (FUTURE_MTIME) and the second, after a 3.5 s wait, finds a file whose
   // mtime is ~1 s in the past and settles. A loaded machine makes the margin BIGGER, not smaller —
@@ -397,7 +440,7 @@ test('--check refuses on an unverified remote too, so a rehearsal cannot pass a 
 
 // ═══ THE RECEIPT — a reading is not a state ═══════════════════════════════════════════════════
 
-test('a receipt from another pid is treated as ABSENT, not as an answer', () => {
+testAlone('a receipt from another pid is treated as ABSENT, not as an answer', () => {
   const w = world({});
   fs.writeFileSync(path.join(w.data, M.RECEIPT_NAME),
     JSON.stringify({ run_id: '999-1', pid: 999, at: new Date().toISOString(), outcome: 'PUSHED' }));
@@ -406,7 +449,7 @@ test('a receipt from another pid is treated as ABSENT, not as an answer', () => 
   assert.ok(/pid 999/.test(r.why), r.why);
 });
 
-test('a receipt stamped BEFORE this run began is treated as absent — the 04:33 defect, one level down', () => {
+testAlone('a receipt stamped BEFORE this run began is treated as absent — the 04:33 defect, one level down', () => {
   const w = world({});
   fs.writeFileSync(path.join(w.data, M.RECEIPT_NAME),
     JSON.stringify({ run_id: '12345-1', pid: 12345, at: new Date(Date.now() - 3600 * 1000).toISOString(), outcome: 'PUSHED' }));
@@ -415,7 +458,7 @@ test('a receipt stamped BEFORE this run began is treated as absent — the 04:33
   assert.ok(/before this run began/.test(r.why), r.why);
 });
 
-test('a receipt from this run is accepted', () => {
+testAlone('a receipt from this run is accepted', () => {
   const w = world({});
   fs.writeFileSync(path.join(w.data, M.RECEIPT_NAME),
     JSON.stringify({ run_id: '12345-1', pid: 12345, at: new Date().toISOString(), outcome: 'LOCAL_ONLY' }));
@@ -424,7 +467,7 @@ test('a receipt from this run is accepted', () => {
   assert.strictEqual(r.rec.outcome, 'LOCAL_ONLY');
 });
 
-test('no receipt at all is a refusal, and the tool\'s own words are shown rather than parsed', () => {
+testAlone('no receipt at all is a refusal, and the tool\'s own words are shown rather than parsed', () => {
   const w = world({});
   const r = C.readReceipt(w.data, 12345, Date.now() - 1000);
   assert.strictEqual(r.rec, null);
@@ -514,7 +557,6 @@ test('D133: a REAL close after another machine published earlier prints that mac
   assert.ok(!/^\s*in sync:/m.test(r.text), r.text);
 });
 
-console.log('');
 // D134 (librarian, from E's leave.js hand-back §2): a divergence refusal must reach the reader with each file and count —
 // state-sync's REFUSED_DIVERGED receipt puts them under `files` and sets no `why`, and the old lines dropped them.
 test('a REFUSED_DIVERGED receipt names each diverged file and its row count, not only "state-sync exited 1"', () => {
@@ -530,6 +572,36 @@ test('a numeric `files` (a prepared set\'s count) is never read as a list of div
   assert.deepStrictEqual(lines, ['state-sync exited 1', '    x.json', 'Nothing was published.']);
 });
 
-console.log(`close.test.js: ${pass} passed, ${fail} failed`);
-process.exit(fail ? 1 : 0);
-
+/** Every registered row runs exactly once and is printed in file order. A row that no thread answered for is a FAIL, never a gap. */
+async function runTests() {
+  if (pool) {
+    const next = new Int32Array(pool);
+    for (let i = Atomics.add(next, 0, 1); i < tests.length; i = Atomics.add(next, 0, 1)) {
+      if (!tests[i].alone) parentPort.postMessage({ i, why: verdictOf(tests[i]) });
+    }
+    return;
+  }
+  const results = new Array(tests.length);
+  let printed = 0;
+  const settle = (i, why) => {
+    results[i] = { why };
+    for (; printed < tests.length && results[printed]; printed++) {
+      const r = results[printed].why;
+      if (r === null) { console.log(`  ok   ${tests[printed].name}`); pass++; }
+      else { console.log(`  FAIL ${tests[printed].name}\n       ${r}`); fail++; }
+    }
+  };
+  tests.forEach((t, i) => { if (t.alone) settle(i, verdictOf(t)); });
+  const testPool = new SharedArrayBuffer(4), died = [];
+  await Promise.all(Array.from({ length: LANES }, () => new Promise((done) => {
+    const w = new Worker(__filename, { workerData: { testPool } });
+    w.on('message', (m) => settle(m.i, m.why));
+    w.on('error', (e) => died.push(String((e && e.stack) || e)));
+    w.on('exit', done);
+  })));
+  tests.forEach((t, i) => { if (!results[i]) settle(i, `no worker thread finished this row${died.length ? ': ' + died.join(' | ') : ''}`); });
+  console.log('');
+  console.log(`close.test.js: ${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+}
+runTests();

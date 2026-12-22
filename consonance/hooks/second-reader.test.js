@@ -31,16 +31,16 @@ const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 function tmpDir() { return require('../tools/scratch.js').mkdtemp('sr-test-'); }
 function rows(dir) { try { return fs.readFileSync(path.join(dir, 'second-reader.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch (_) { return []; } }
 
-/** A stub worker: records that it ran (and what it saw), optionally sleeps, releases the lock like the real one, then exits. */
+/** A stub worker: records that it ran (and what it saw; written whole, then renamed, so a test never reads half a row), optionally sleeps, releases the lock like the real one, then exits. */
 function writeStub(dir, { sleepMs = 0 } = {}) {
   const f = path.join(dir, 'stub-worker.js');
   fs.writeFileSync(f, `const fs=require('fs'),path=require('path');let b='';process.stdin.on('data',c=>b+=c).on('end',async()=>{const j=JSON.parse(b);
-fs.writeFileSync(path.join(j.dir,'stub-ran-'+j.ringSha.slice(0,8)+'-'+process.pid+'.json'),JSON.stringify({run:process.env.CONSONANCE_SECOND_READER_RUN,tool:j.tool,seat:j.seat,textLen:j.text.length,token:j.token,ringSha:j.ringSha}));
+const ran=path.join(j.dir,'stub-ran-'+j.ringSha.slice(0,8)+'-'+process.pid+'.json');fs.writeFileSync(ran+'.part',JSON.stringify({run:process.env.CONSONANCE_SECOND_READER_RUN,tool:j.tool,seat:j.seat,textLen:j.text.length,token:j.token,ringSha:j.ringSha}));fs.renameSync(ran+'.part',ran);
 await new Promise(r=>setTimeout(r,${sleepMs}));try{const p=path.join(j.dir,'second-reader.lock');if(JSON.parse(fs.readFileSync(p,'utf8')).token===j.token)fs.unlinkSync(p);}catch(_){}
 fs.writeFileSync(path.join(j.dir,'stub-done-'+process.pid),'1');process.exit(0);});`);
   return f;
 }
-const stubRuns = (dir) => fs.readdirSync(dir).filter((f) => f.startsWith('stub-ran-')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+const stubRuns = (dir) => fs.readdirSync(dir).filter((f) => f.startsWith('stub-ran-') && f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
 const stubDone = (dir) => fs.readdirSync(dir).filter((f) => f.startsWith('stub-done-')).length;
 async function waitFor(fn, ms = 6000) { const end = Date.now() + ms; while (Date.now() < end) { if (fn()) return true; await sleep(50); } return false; }
 

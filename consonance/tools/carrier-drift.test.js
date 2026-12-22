@@ -235,8 +235,31 @@ function treeAt(rev, dest) {
 
 const liveRegistry = () => JSON.parse(fs.readFileSync(CD.REGISTRY, 'utf8'));
 
+// ONE SCAN PER DISTINCT QUESTION. A scan of this repo matches every registered pattern against every
+// carrier, which takes seconds, and nothing in the tree changes while this file runs. So each distinct
+// (tree, registry) pair is scanned once, the first time a test asks, and every test that asks the same
+// thing reads that result. Results are shared: a test must not modify one.
+const once = (fn) => { let got = null; return () => (got || (got = { value: fn() })).value; };
+const liveScan = once(() => CD.scan({ root: REPO, registry: liveRegistry() }));
+const divingScan = once(() => CD.scan({ root: REPO, registry: { withdrawals: [DIVING] } }));
+const preFixScan = once(() => {
+  const root = tmpTree({});
+  treeAt(PREFIX, root);
+  return CD.scan({ root, registry: liveRegistry() });
+});
+// The frozen CH-4 list with one real member taken out and one false member put in. The two edits name
+// different files and each test looks for its own, so one scan answers both. The CH-4 comparison does
+// not depend on which withdrawals are registered, so the registry holds a single one.
+const GHOST = 'exo_memory/NO_SUCH_FILE.md';
+const driftScan = once(() => {
+  const files = liveRegistry().ch4_corpus.files.slice();
+  const dropped = files.pop();
+  files.push(GHOST);
+  return { dropped, res: CD.scan({ root: REPO, registry: { withdrawals: [DIVING], ch4_corpus: { files } } }) };
+});
+
 test('THE BAR, half one: the shipped registry is GREEN against the working tree', () => {
-  const res = CD.scan({ root: REPO, registry: liveRegistry() });
+  const res = liveScan();
   assert.strictEqual(res.red, false, CD.report(res));
   const w = res.withdrawals[0];
   assert.strictEqual(w.occurrences, w.accounted, 'every occurrence accounted for');
@@ -244,9 +267,7 @@ test('THE BAR, half one: the shipped registry is GREEN against the working tree'
 });
 
 test('THE BAR, half two: the same registry is RED against the tree at ' + PREFIX, () => {
-  const root = tmpTree({});
-  treeAt(PREFIX, root);
-  const res = CD.scan({ root, registry: liveRegistry() });
+  const res = preFixScan();
   assert.strictEqual(res.red, true, 'the historical state must fail');
 
   const unmarked = res.findings.filter((f) => f.kind === 'UNMARKED-CARRIER').map((f) => f.file);
@@ -287,9 +308,7 @@ test('THE COMPARISON: the registered sweep misses the carrier this tool finds', 
     { encoding: 'utf8' }).trim();
   assert.ok(Number(size) > 0, 'the file must exist at ' + PREFIX + ' for the miss to mean anything');
 
-  const root = tmpTree({});
-  treeAt(PREFIX, root);
-  const res = CD.scan({ root, registry: liveRegistry() });
+  const res = preFixScan();
   assert.ok(res.findings.some((f) => f.file === 'exo_memory/loop/lap_2026-08-23.md'),
     'this tool must find what the sweep missed');
 });
@@ -313,7 +332,7 @@ const DIVING = {
 };
 
 test('THE BAR: armed with the diving withdrawal, the tool is RED on the record/ file that produced the only measured use', () => {
-  const res = CD.scan({ root: REPO, registry: { withdrawals: [DIVING] } });
+  const res = divingScan();
   assert.ok(res.red, 'arming a withdrawal with no census must be red, not green by absence');
   const hit = res.findings.find((f) => f.file === 'exo_memory/record/trust-the-first-attention.md');
   assert.ok(hit, 'the known carrier must be named: ' + JSON.stringify(res.findings.map((f) => f.file).slice(0, 8)));
@@ -326,9 +345,7 @@ test('CH-4 IS A LABEL, NOT A FILTER: a carrier OUTSIDE the reachable set is stil
   // the scanned corpus to the reachable set. Measured cost of that reading: 14 of 17 registered
   // sites drop out, including the lap_2026-08-23.md re-assertion this tool was built for. They
   // would not go red, they would go ABSENT — the false-green class. This test is the guard.
-  const root = tmpTree({});
-  treeAt(PREFIX, root);
-  const res = CD.scan({ root, registry: liveRegistry() });
+  const res = preFixScan();
   const lap = res.findings.find((f) => f.file === 'exo_memory/loop/lap_2026-08-23.md');
   assert.ok(lap, 'the re-assertion must still be found');
   assert.ok(!lap.ch4, 'and it is NOT in the CH-4 set — which is exactly why the set must not be a filter');
@@ -343,22 +360,18 @@ test('the shipped frozen CH-4 list still matches a live walk — the registry is
 });
 
 test('a file that becomes instruction-reachable and is not frozen is RED, not silently absorbed', () => {
-  const trimmed = JSON.parse(JSON.stringify(liveRegistry()));
-  const dropped = trimmed.ch4_corpus.files.pop();
-  const res = CD.scan({ root: REPO, registry: trimmed });
+  const { dropped, res } = driftScan();
   const f = res.findings.find((x) => x.kind === 'CH4-DRIFT-ADDED' && x.file === dropped);
   assert.ok(f, 'dropping ' + dropped + ' from the frozen list must surface it as newly reachable');
 });
 
 test('a frozen file the walk no longer reaches is RED — a removed pointer is a real change', () => {
-  const trimmed = JSON.parse(JSON.stringify(liveRegistry()));
-  trimmed.ch4_corpus.files.push('exo_memory/NO_SUCH_FILE.md');
-  const res = CD.scan({ root: REPO, registry: trimmed });
-  assert.ok(res.findings.some((f) => f.kind === 'CH4-DRIFT-REMOVED' && f.file === 'exo_memory/NO_SUCH_FILE.md'));
+  const { res } = driftScan();
+  assert.ok(res.findings.some((f) => f.kind === 'CH4-DRIFT-REMOVED' && f.file === GHOST));
 });
 
 test('a registry with no ch4_corpus is RED over a real room — nothing to diff the walk against', () => {
-  const res = CD.scan({ root: REPO, registry: { withdrawals: [DIVING] } });
+  const res = divingScan();
   assert.ok(res.findings.some((f) => f.kind === 'CH4-UNFROZEN'),
     'an unfrozen set on a tree that HAS the roots is a defect');
 });
@@ -502,13 +515,23 @@ test('MUTATION over the REAL tree: the shipped cant-lose entry is ARMED and gree
   const w = live.withdrawals.find((x) => x.id === 'cant-lose-handle-2026-08-29');
   assert.ok(w, 'the entry is shipped');
   assert.strictEqual(w.armed, true, 'armed since 325fb03 — an armed registry is the only kind that can fire');
-  const green = CD.scan({ root: REPO, registry: live });
+  const green = liveScan();
   assert.strictEqual(green.red, false, CD.report(green));
+
+  // The two broken-registry scans read a copy of every file that can matter to them, byte for byte: each
+  // registered site, each file with a finding, and the whole CH-4 walk. The scan above has just shown
+  // that no other carrier holds a registered wording. The occurrence counts are compared below, so a
+  // carrier missing from the copy is a failure here and not a quieter scan.
+  const needed = new Set([...CD.CH4_ROOTS, ...green.ch4.walked, ...green.ch4.tracesReached,
+    ...live.withdrawals.flatMap((x) => x.sites.map((s) => s.file)), ...green.findings.map((f) => f.file)]);
+  const root = tmpTree(Object.fromEntries([...needed].map((f) => [f, fs.readFileSync(path.join(REPO, f))])));
+  const occurrences = (res) => res.withdrawals.map((x) => [x.id, x.occurrences]);
 
   const broken = JSON.parse(JSON.stringify(live));
   const b = broken.withdrawals.find((x) => x.id === 'cant-lose-handle-2026-08-29');
   b.marker = 'THIS-MARKER-MATCHES-NOTHING-' + Date.now();
-  const armed = CD.scan({ root: REPO, registry: broken });
+  const armed = CD.scan({ root, registry: broken });
+  assert.deepStrictEqual(occurrences(armed), occurrences(green), 'the copy must hold every occurrence the whole tree holds');
   assert.strictEqual(armed.red, true, 'a registry whose markers cannot be found must fire');
   const fired = armed.findings.filter((f) => !f.pending && f.kind === 'UNMARKED-CARRIER');
   const expected = b.sites.filter((s) => s.kind === 'marked' || s.kind === 'acknowledged').length;
@@ -516,7 +539,7 @@ test('MUTATION over the REAL tree: the shipped cant-lose entry is ARMED and gree
   assert.ok(expected >= 10, `only ${expected} marked/acknowledged sites — the census has rotted`);
 
   b.armed = false; b.arms_on = 'test fixture — never ships';
-  const disarmed = CD.scan({ root: REPO, registry: broken });
+  const disarmed = CD.scan({ root, registry: broken });
   assert.strictEqual(disarmed.red, false, 'disarmed: the same findings are PENDING, not red');
   // SCOPED TO THIS ENTRY, corrected 2026-09-08 (L046, pane A). This filtered `f.pending` across
   // the WHOLE run and compared it against one entry's fired count. It was right when it was
@@ -535,14 +558,13 @@ test('MUTATION over the REAL tree: the shipped cant-lose entry is ARMED and gree
   // so every other disarmed entry must report exactly what it reported before it. Without this,
   // re-scoping the line above would hide a mutation that leaked across entries.
   const others = disarmed.findings.filter((f) => f.pending && f.w !== w.id).length;
-  const baseline = CD.scan({ root: REPO, registry: live })
-    .findings.filter((f) => f.pending && f.w !== w.id).length;
+  const baseline = green.findings.filter((f) => f.pending && f.w !== w.id).length;
   assert.strictEqual(others, baseline,
     'breaking one entry\'s marker must not change what any other entry reports');
 });
 
 test('the shipped cant-lose census is COMPLETE — every occurrence in every carrier is accounted', () => {
-  const res = CD.scan({ root: REPO, registry: liveRegistry() });
+  const res = liveScan();
   const w = res.withdrawals.find((x) => x.id === 'cant-lose-handle-2026-08-29');
   assert.strictEqual(w.occurrences, w.accounted,
     'an unaccounted occurrence means a carrier nobody has classified');
@@ -784,7 +806,15 @@ test('the corpus line NAMES the dated-extract rule — an unprinted corpus rule 
 });
 
 test('THE BAR over the REAL tree: no finding survives in a dated verbatim extract', () => {
-  const res = CD.scan({});
+  // This is the scan the command line runs, with neither argument given. Each default is checked by a scan
+  // that is cheap because the other argument is small; together they are the live scan, unless the
+  // environment points the tool at another tree.
+  const defaultRoot = CD.scan({ registry: { withdrawals: [] } });
+  const defaultRegistry = CD.scan({ root: tmpTree({}) });
+  assert.deepStrictEqual(defaultRegistry.withdrawals.map((w) => w.id), liveRegistry().withdrawals.map((w) => w.id),
+    'with no registry given, the shipped one is used');
+  const res = CD.REPO === REPO ? liveScan() : CD.scan({});
+  assert.strictEqual(defaultRoot.counts.carriers, res.counts.carriers, 'with no root given, this repo is scanned');
   const inExtracts = res.findings
     .filter((f) => /^exo_memory\/map\/[A-Z]-\d{4}-\d{2}-\d{2}\.md$/.test(f.file || ''))
     .map((f) => f.file + ':' + f.line);

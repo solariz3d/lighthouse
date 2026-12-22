@@ -138,12 +138,14 @@
 //   node js-suite.js --list       show what would run, run nothing
 //   node js-suite.js --quiet      summary only
 //   node js-suite.js --files-from <list>   run only the .test.js files the list names (touched-tests.js writes it)
+//   node js-suite.js --jobs N       run N files at a time (SIDE BY SIDE, below, has the default); --jobs 1 runs them one by one
+//   node js-suite.js --times <file> also write each file's seconds there, slowest first
 
 'use strict';
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { execFileSync } = require('child_process');
+const { spawn } = require('child_process');
 const scratch = require('./scratch.js');
 
 // JS_SUITE_ROOT exists so this runner can be pointed at a fixture tree and tested like anything
@@ -246,6 +248,9 @@ if (!files.length) {
 if (!process.env.JS_SUITE_ROOT) require('./heavy-run.js').hold({ cmd: 'js-suite' });
 
 const quiet = process.argv.includes('--quiet');
+const timesAt = process.argv.indexOf('--times');
+const timesTo = timesAt === -1 ? null : process.argv[timesAt + 1];
+if (timesAt !== -1 && (!timesTo || timesTo.startsWith('--'))) { console.error('js-suite: --times needs a file to write'); process.exit(2); }
 const green = [], failed = [], crashed = [], silent = [], canary = [], canarySang = [];
 // The MACHINE-BOUND buckets. notRunFiles is the ONLY non-failing addition: classErr exists so that
 // misuse of the exemption is louder than the thing it exempts, not quieter.
@@ -354,22 +359,42 @@ const UNIVERSE_LINE = /^[ \t]*JS-SUITE:[ \t]*UNIVERSE\b[ \t]*(?:[-–—:]+[ \t]
 // because the test files cannot be trusted to remove their own folders (they leaked ~260,000 of them). A file killed by TIMEOUT_MS leaves nothing
 // either: the folder belongs to this runner, not to the child. CONSONANCE_SCRATCH points INTO it too, so a child's scratch.mkdtemp folders (which
 // its exit hook removes) are ALSO inside the folder this runner removes: a child killed by the timeout never runs its exit hook, and would leak otherwise.
-function runFile(f, extraEnv) {
-  let code = 0, out = '', err = '';
-  const tmp = scratch.mkdtemp('js-suite-tmp-');
-  try {
-    out = execFileSync(process.execPath, [f], {
-      cwd: path.dirname(f), encoding: 'utf8', timeout: TIMEOUT_MS,
-      stdio: ['ignore', 'pipe', 'pipe'],
-      env: { ...process.env, CONSONANCE_OS_TMP: process.env.CONSONANCE_OS_TMP || os.tmpdir(), ...scratch.tempEnv(tmp), CONSONANCE_SCRATCH: tmp, ...(extraEnv || {}) },
+// One test file as a child: its exit code and what it printed. A file past TIMEOUT_MS, or printing more than MAX_OUTPUT to one stream, is killed
+// and has no exit code. A test file that ends while something it started still holds its output open is waited for, up to the same limit.
+const MAX_OUTPUT = 1024 * 1024;
+const running = new Set();
+process.on('exit', () => { for (const c of running) { try { c.kill(); } catch (_) { /* already gone */ } } });
+function spawnFile(f, env) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, [f], { cwd: path.dirname(f), stdio: ['ignore', 'pipe', 'pipe'], env });
+    running.add(child);
+    const text = { stdout: '', stderr: '' };
+    let stopped = false, failure = '';
+    const stop = () => { stopped = true; child.stdout.destroy(); child.stderr.destroy(); child.kill(); };
+    const timer = setTimeout(stop, TIMEOUT_MS);
+    for (const name of ['stdout', 'stderr']) {
+      child[name].setEncoding('utf8');
+      child[name].on('data', (d) => { text[name] += d; if (text[name].length > MAX_OUTPUT && !stopped) stop(); });
+    }
+    child.on('error', (e) => { failure = `the test file could not be started: ${e.message}`; });
+    child.on('close', (status) => {
+      clearTimeout(timer);
+      running.delete(child);
+      resolve({ code: stopped || failure || status === null ? 'timeout/signal' : status, out: text.stdout, err: failure || text.stderr });
     });
-  } catch (e) {
-    code = e.status === undefined || e.status === null ? 'timeout/signal' : e.status;
-    out = e.stdout || '';
-    err = e.stderr || '';
+  });
+}
+
+async function runFile(f, extraEnv) {
+  const tmp = scratch.mkdtemp('js-suite-tmp-');
+  let r;
+  try {
+    r = await spawnFile(f, { ...process.env, CONSONANCE_OS_TMP: process.env.CONSONANCE_OS_TMP || os.tmpdir(), ...scratch.tempEnv(tmp), CONSONANCE_SCRATCH: tmp, ...(extraEnv || {}) });
   } finally {
-    try { scratch.rm(tmp); } catch (_) { /* a folder still held open: the exit hook and the janitor try again */ }
+    // The bulk of the folder goes without blocking the other files; scratch.rm then takes what is left and stops tracking it.
+    try { await fs.promises.rm(tmp, { recursive: true, force: true }); scratch.rm(tmp); } catch (_) { /* a folder still held open: the exit hook and the janitor try again */ }
   }
+  const { code, out, err } = r;
   const clean = stripAnsi(out);
   // node:test prints pass and fail on separate lines, so "nothing ran" there is pass 0 AND fail 0.
   const vacuous = /^\s*[ℹ#]\s*pass\s+0\s*$/im.test(clean)
@@ -378,14 +403,14 @@ function runFile(f, extraEnv) {
   return { code, out, err, clean, completed: SUMMARY.test(clean) && !vacuous };
 }
 
-for (const f of files) {
+async function classify(f, i) {
   const rel = path.relative(ROOT, f);
   const declaredRed = declares(f, EXPECTED_RED);
   const decl = machineBoundDecl(f);
   const declaredBound = !!decl;
-  const r = runFile(f);
+  const r = await runFile(f);
   const { code, out, err, clean, completed } = r;
-  const entry = { rel, code, out, err, completed };
+  const entry = { i, rel, code, out, err, completed };
   let tag;
   if (declaredRed && declaredBound) {
     // Two classes is not a stronger exemption, it is an unreadable one: which bucket does a red
@@ -437,7 +462,7 @@ for (const f of files) {
     } else if (notRun) {
       // (e) GATE TOO STRICT. Force the gate open. If the assertions pass here, the universe was
       // present and the NOT-RUN was a skip, not a fact.
-      const forced = runFile(f, { JS_SUITE_UNIVERSE: 'force' });
+      const forced = await runFile(f, { JS_SUITE_UNIVERSE: 'force' });
       if (forced.code === 0 && forced.completed && !NOT_RUN_LINE.test(forced.clean)) {
         classErr.push({ ...entry, why: '(e) GATE TOO STRICT — it reported NOT-RUN, but with ' +
           'JS_SUITE_UNIVERSE=force its assertions RUN AND PASS on this machine. It can run here; ' +
@@ -458,7 +483,7 @@ for (const f of files) {
       // declared root, redirected at a fresh empty directory — and requiring the answer to change.
       // Not a knob it is asked to honour: pane E's knob-only file honoured the knob perfectly and
       // asked the corpus nothing at all.
-      const denied = runFile(f, { [decl.root]: emptyDir() });
+      const denied = await runFile(f, { [decl.root]: emptyDir() });
       if (denied.code !== 0 || !NOT_RUN_LINE.test(denied.clean)) {
         classErr.push({ ...entry, why: `(d) GATE INERT — with its own declared root (${decl.root}) ` +
           'pointed at an EMPTY directory it did not report NOT-RUN' +
@@ -486,100 +511,170 @@ for (const f of files) {
   } else {
     crashed.push(entry); tag = 'CRASH';
   }
-  if (!quiet) console.log(`${tag}  ${rel}${code === 0 ? '' : '  (exit ' + code + ')'}`);
+  return `${tag}  ${rel}${code === 0 ? '' : '  (exit ' + code + ')'}`;
 }
 
-// canarySang IS ON THE LINE (pane E, E-4). It never was, so the buckets did not sum to the total and
-// a run could read "1 green ... (of 3)" with the missing two in no printed column at all.
-console.log(`\njs-suite: ${green.length} green · ${failed.length} failed · ${crashed.length} crashed · ` +
-            `${silent.length} silent · ${canary.length} canary · ${canarySang.length} sang · ` +
-            `${notRunFiles.length} not-run · ${classErr.length} class-error  (of ${files.length})`);
-
-// AND THE BUCKETS MUST SUM. Rule 2's own shape applied to this runner's arithmetic: a summary that
-// does not reconcile is a summary reporting a coverage nobody measured, which is the vacuity
-// problem one level up and exactly what this file exists to refuse.
-const buckets = green.length + failed.length + crashed.length + silent.length
-              + canary.length + canarySang.length + notRunFiles.length + classErr.length;
-if (buckets !== files.length) {
-  console.error(`\njs-suite: BUCKETS DO NOT RECONCILE — ${buckets} classified, ${files.length} discovered.`);
-  console.error('Some file is in no column or in two. Refusing to report a summary that does not add up.');
-  process.exit(2);
-}
-
-// THE UNIVERSE PRINT, applied to this runner's own output (registered 2026-08-25; the rule is that
-// an instrument sweeping a corpus prints N seen / M skipped / the rule that decided). A suite that
-// silently declines to run one of its files is the same shape as a scanner that silently skips a
-// site, and the desktop had no way to tell "61 of 61 ran" from "61 of 62 ran" off the old line.
+// SIDE BY SIDE. Every file already has a TEMP and a scratch folder of its own, so most of them share nothing and run together, JOBS at a time.
+// What a file does share it says itself, in its header, the way the two classes above do (own line, first HEADER_LINES lines):
 //
-// COUNTED FROM WHAT EACH FILE DID, not from bucket membership (pane E, E-4). v1 computed
-// `ran = discovered - notRunFiles.length`, so a file that crashed on load, and a file that printed
-// NOT-RUN badly enough to land in classErr, BOTH reported as having run — the direction that claims
-// more coverage than exists, in the very print added so the desktop could tell 61-of-61 from
-// 61-of-62. `completed` is the same evidence the classifier itself uses: a real summary line.
-const ranCount = [...green, ...failed, ...canary, ...canarySang, ...classErr, ...silent, ...crashed]
-  .filter((e) => e.completed).length;
-const neither = files.length - ranCount - notRunFiles.length;
-console.log(`\nuniverse: ${files.length} test files ${SOURCE} · ${ranCount} ran assertions to a summary · ` +
-            `${notRunFiles.length} declared NOT-RUN · ${neither} neither`);
-console.log(`  ${evidenceSkipped} test files skipped under *${EVIDENCE_SUFFIX} directories (copies kept as records, not run).`);
-console.log('  rule: every discovered file runs unconditionally, EXCEPT a file whose header declares');
-console.log('        `JS-SUITE: MACHINE-BOUND` — that file runs only where its own corpus gate says its');
-console.log('        universe is present, and must print NOT-RUN with a reason everywhere else.');
-console.log('        `neither` is crashed-before-its-summary or silent: those did NOT run, and are');
-console.log('        counted apart from NOT-RUN because declining is a decision and dying is not.');
-if (!notRunFiles.length) {
-  console.log('        0 NOT-RUN here, which is a claim about THIS machine and not about the files.');
+//   // JS-SUITE: SHARES <name> [<name> ...]   never beside another file that names the same thing. Every file also names itself, by its path
+//                                             from the root (a/b.test.js), so a file can keep apart from one that declares nothing
+//   // JS-SUITE: LONG                         one of the longest files: started first, so the run does not end waiting on it
+//
+// Neither changes how a file is classified. LONG is only an order: a wrong one costs seconds, never a verdict.
+// JOBS: --jobs N, else JS_SUITE_JOBS, else this machine's heavy-run concurrency, else half its logical CPUs. --jobs 1 is the old one-by-one run.
+const SHARES = /^\s*(?:\/\/|#)\s*JS-SUITE:\s*SHARES\s+(.+)$/m;
+const LONG = /^\s*(?:\/\/|#)\s*JS-SUITE:\s*LONG\b/m;
+const relName = (f) => path.relative(ROOT, f).replace(/\\/g, '/');
+function jobs() {
+  const at = process.argv.indexOf('--jobs');
+  const asked = at !== -1 ? String(process.argv[at + 1]) : process.env.JS_SUITE_JOBS;
+  if (at !== -1 || (asked !== undefined && asked !== '')) {
+    if (!/^[1-9][0-9]*$/.test(asked)) { console.error(`js-suite: ${at !== -1 ? '--jobs' : 'JS_SUITE_JOBS'} takes a whole number from 1, got "${asked}"`); process.exit(2); }
+    return Number(asked);
+  }
+  return require('./heavy-run.js').profile().values.concurrency || Math.max(1, Math.floor(os.cpus().length / 2));
 }
 
-for (const e of crashed) {
-  console.log(`\nCRASHED — died before its summary, so an unknown number of assertions never ran: ${e.rel}`);
-  console.log('  ' + (e.err || e.out).trim().split('\n').slice(-3).join('\n  '));
-}
-for (const e of failed) {
-  console.log(`\nFAILED: ${e.rel}`);
-  console.log('  ' + (e.out || e.err).trim().split('\n').slice(-4).join('\n  '));
-}
-if (silent.length) {
-  console.log(`\nSILENT — exit 0 but no completed summary, or a summary counting ZERO passes.`);
-  console.log(`Indistinguishable from a file that tests nothing, so it FAILS the run: rule 2 says a`);
-  console.log(`green over an empty set is the bug, and that has to hold per file, not just per tree.`);
-  console.log(`(This runner's summary regex has already been wrong twice, so a SILENT is at least as`);
-  console.log(` likely to be the classifier's ignorance as the test's vacuity — check before editing.)`);
-  silent.forEach((e) => console.log('  ' + e.rel));
-}
-for (const e of canary) {
-  console.log(`\ncanary (declared EXPECTED-RED, still red — not counted as a failure): ${e.rel}`);
-}
-for (const e of canarySang) {
-  console.log(`\nCANARY SANG — ${e.rel} is declared EXPECTED-RED and is now GREEN.`);
-  console.log('  The condition it was waiting on has been met. Remove the declaration, or it will');
-  console.log('  suppress a real failure here later. This counts as a failure until someone does.');
-}
-for (const e of notRunFiles) {
-  console.log(`\nNOT-RUN (declared MACHINE-BOUND, universe absent here): ${e.rel}`);
-  console.log(`  reason:   ${e.reason}`);
-  console.log(`  universe: ${e.universe}`);
-  // NEVER REPORTED AS HEALTH. The forced result is printed because a NOT-RUN that reads like a pass
-  // is the false-green this whole class was built to stop being.
-  console.log(`  forced:   with JS_SUITE_UNIVERSE=force it exits ${e.forced.code}` +
-              `${e.forced.completed ? ' and reaches a summary' : ' without reaching a summary'} — ` +
-              'checked, so a NOT-RUN cannot be hiding a green.');
-  console.log('  This file was NOT verified on this machine. A red under force here would be');
-  console.log('  indistinguishable from a foreign corpus, so nothing about its health is claimed.');
-}
-for (const e of classErr) {
-  console.log(`\nCLASS ERROR — ${e.rel} misuses a js-suite declaration. This FAILS the run.`);
-  console.log(`  ${e.why}`);
-  console.log('  A class is an exemption from FAILING, never from CLASSIFICATION. A declaration that');
-  console.log('  cannot be checked is a suppression bucket, which is what the canary bug already was.');
+// Lines come out in the order of `files` whatever order the files finish in, each as soon as all before it are in.
+async function runAll() {
+  const JOBS = jobs();
+  const shares = files.map((f) => { const m = SHARES.exec(header(f)); return [relName(f), ...(m ? m[1].trim().split(/[\s,]+/) : [])]; });
+  const todo = files.map((_, i) => i);
+  const long = new Set(todo.filter((i) => declares(files[i], LONG)));
+  todo.sort((a, b) => long.has(b) - long.has(a) || a - b);
+  const held = new Set(), lines = new Array(files.length), secs = new Array(files.length);
+  let printed = 0, active = 0;
+  await new Promise((resolve, reject) => {
+    const next = () => {
+      while (active < JOBS) {
+        const at = todo.findIndex((i) => !shares[i].some((n) => held.has(n)));
+        if (at === -1) break;
+        const [i] = todo.splice(at, 1);
+        shares[i].forEach((n) => held.add(n));
+        active++;
+        const t0 = Date.now();
+        classify(files[i], i).then((line) => {
+          secs[i] = (Date.now() - t0) / 1000;
+          lines[i] = line;
+          while (printed < files.length && lines[printed] !== undefined) { if (!quiet) console.log(lines[printed]); printed++; }
+          shares[i].forEach((n) => held.delete(n));
+          active--;
+          next();
+        }, reject);
+      }
+      if (!active && !todo.length) resolve();
+    };
+    next();
+  });
+  for (const b of [green, failed, crashed, silent, canary, canarySang, notRunFiles, classErr]) b.sort((x, y) => x.i - y.i);
+  return { JOBS, secs };
 }
 
-// SILENT counts as a failure (pane A). v1 exited 0 over a silent file, which contradicted rule 2
-// at file granularity: a green run over an empty set is the bug, and one untested file inside a
-// green tree is the same bug at smaller scale. It also meant the NEXT summary-regex miss — and the
-// history says one is coming — would file a healthy suite SILENT while the run stayed green,
-// hiding the classifier's own defect behind a pass.
-// classErr joins them, and notRunFiles deliberately does NOT. That asymmetry is the class: a
-// MACHINE-BOUND file on a foreign corpus is not a failure, and every way of MISUSING the
-// declaration is.
-process.exit(failed.length || crashed.length || canarySang.length || silent.length || classErr.length ? 1 : 0);
+function report() {
+  // canarySang IS ON THE LINE (pane E, E-4). It never was, so the buckets did not sum to the total and
+  // a run could read "1 green ... (of 3)" with the missing two in no printed column at all.
+  console.log(`\njs-suite: ${green.length} green · ${failed.length} failed · ${crashed.length} crashed · ` +
+              `${silent.length} silent · ${canary.length} canary · ${canarySang.length} sang · ` +
+              `${notRunFiles.length} not-run · ${classErr.length} class-error  (of ${files.length})`);
+
+  // AND THE BUCKETS MUST SUM. Rule 2's own shape applied to this runner's arithmetic: a summary that
+  // does not reconcile is a summary reporting a coverage nobody measured, which is the vacuity
+  // problem one level up and exactly what this file exists to refuse.
+  const buckets = green.length + failed.length + crashed.length + silent.length
+                + canary.length + canarySang.length + notRunFiles.length + classErr.length;
+  if (buckets !== files.length) {
+    console.error(`\njs-suite: BUCKETS DO NOT RECONCILE — ${buckets} classified, ${files.length} discovered.`);
+    console.error('Some file is in no column or in two. Refusing to report a summary that does not add up.');
+    process.exit(2);
+  }
+
+  // THE UNIVERSE PRINT, applied to this runner's own output (registered 2026-08-25; the rule is that
+  // an instrument sweeping a corpus prints N seen / M skipped / the rule that decided). A suite that
+  // silently declines to run one of its files is the same shape as a scanner that silently skips a
+  // site, and the desktop had no way to tell "61 of 61 ran" from "61 of 62 ran" off the old line.
+  //
+  // COUNTED FROM WHAT EACH FILE DID, not from bucket membership (pane E, E-4). v1 computed
+  // `ran = discovered - notRunFiles.length`, so a file that crashed on load, and a file that printed
+  // NOT-RUN badly enough to land in classErr, BOTH reported as having run — the direction that claims
+  // more coverage than exists, in the very print added so the desktop could tell 61-of-61 from
+  // 61-of-62. `completed` is the same evidence the classifier itself uses: a real summary line.
+  const ranCount = [...green, ...failed, ...canary, ...canarySang, ...classErr, ...silent, ...crashed]
+    .filter((e) => e.completed).length;
+  const neither = files.length - ranCount - notRunFiles.length;
+  console.log(`\nuniverse: ${files.length} test files ${SOURCE} · ${ranCount} ran assertions to a summary · ` +
+              `${notRunFiles.length} declared NOT-RUN · ${neither} neither`);
+  console.log(`  ${evidenceSkipped} test files skipped under *${EVIDENCE_SUFFIX} directories (copies kept as records, not run).`);
+  console.log('  rule: every discovered file runs unconditionally, EXCEPT a file whose header declares');
+  console.log('        `JS-SUITE: MACHINE-BOUND` — that file runs only where its own corpus gate says its');
+  console.log('        universe is present, and must print NOT-RUN with a reason everywhere else.');
+  console.log('        `neither` is crashed-before-its-summary or silent: those did NOT run, and are');
+  console.log('        counted apart from NOT-RUN because declining is a decision and dying is not.');
+  if (!notRunFiles.length) {
+    console.log('        0 NOT-RUN here, which is a claim about THIS machine and not about the files.');
+  }
+
+  for (const e of crashed) {
+    console.log(`\nCRASHED — died before its summary, so an unknown number of assertions never ran: ${e.rel}`);
+    console.log('  ' + (e.err || e.out).trim().split('\n').slice(-3).join('\n  '));
+  }
+  for (const e of failed) {
+    console.log(`\nFAILED: ${e.rel}`);
+    console.log('  ' + (e.out || e.err).trim().split('\n').slice(-4).join('\n  '));
+  }
+  if (silent.length) {
+    console.log(`\nSILENT — exit 0 but no completed summary, or a summary counting ZERO passes.`);
+    console.log(`Indistinguishable from a file that tests nothing, so it FAILS the run: rule 2 says a`);
+    console.log(`green over an empty set is the bug, and that has to hold per file, not just per tree.`);
+    console.log(`(This runner's summary regex has already been wrong twice, so a SILENT is at least as`);
+    console.log(` likely to be the classifier's ignorance as the test's vacuity — check before editing.)`);
+    silent.forEach((e) => console.log('  ' + e.rel));
+  }
+  for (const e of canary) {
+    console.log(`\ncanary (declared EXPECTED-RED, still red — not counted as a failure): ${e.rel}`);
+  }
+  for (const e of canarySang) {
+    console.log(`\nCANARY SANG — ${e.rel} is declared EXPECTED-RED and is now GREEN.`);
+    console.log('  The condition it was waiting on has been met. Remove the declaration, or it will');
+    console.log('  suppress a real failure here later. This counts as a failure until someone does.');
+  }
+  for (const e of notRunFiles) {
+    console.log(`\nNOT-RUN (declared MACHINE-BOUND, universe absent here): ${e.rel}`);
+    console.log(`  reason:   ${e.reason}`);
+    console.log(`  universe: ${e.universe}`);
+    // NEVER REPORTED AS HEALTH. The forced result is printed because a NOT-RUN that reads like a pass
+    // is the false-green this whole class was built to stop being.
+    console.log(`  forced:   with JS_SUITE_UNIVERSE=force it exits ${e.forced.code}` +
+                `${e.forced.completed ? ' and reaches a summary' : ' without reaching a summary'} — ` +
+                'checked, so a NOT-RUN cannot be hiding a green.');
+    console.log('  This file was NOT verified on this machine. A red under force here would be');
+    console.log('  indistinguishable from a foreign corpus, so nothing about its health is claimed.');
+  }
+  for (const e of classErr) {
+    console.log(`\nCLASS ERROR — ${e.rel} misuses a js-suite declaration. This FAILS the run.`);
+    console.log(`  ${e.why}`);
+    console.log('  A class is an exemption from FAILING, never from CLASSIFICATION. A declaration that');
+    console.log('  cannot be checked is a suppression bucket, which is what the canary bug already was.');
+  }
+
+  // SILENT counts as a failure (pane A). v1 exited 0 over a silent file, which contradicted rule 2
+  // at file granularity: a green run over an empty set is the bug, and one untested file inside a
+  // green tree is the same bug at smaller scale. It also meant the NEXT summary-regex miss — and the
+  // history says one is coming — would file a healthy suite SILENT while the run stayed green,
+  // hiding the classifier's own defect behind a pass.
+  // classErr joins them, and notRunFiles deliberately does NOT. That asymmetry is the class: a
+  // MACHINE-BOUND file on a foreign corpus is not a failure, and every way of MISUSING the
+  // declaration is.
+  process.exit(failed.length || crashed.length || canarySang.length || silent.length || classErr.length ? 1 : 0);
+}
+
+const started = Date.now();
+runAll().then(({ JOBS, secs }) => {
+  // --times <file>: seconds per file, slowest first (each measured beside whatever ran with it).
+  if (timesTo) {
+    const rows = files.map((f, i) => [secs[i], path.relative(ROOT, f)]).sort((a, b) => b[0] - a[0]).map(([s, f]) => `${s.toFixed(1)}\t${f}`);
+    try { fs.writeFileSync(timesTo, rows.join('\n') + '\n'); } catch (e) { console.error(`js-suite: could not write --times ${timesTo}: ${e.message}`); }
+  }
+  console.log(`\njs-suite: ${((Date.now() - started) / 1000).toFixed(1)} s, ${JOBS} at a time`);
+  report();
+}).catch((e) => { console.error(`js-suite: the runner itself failed: ${e.stack}`); process.exit(2); });

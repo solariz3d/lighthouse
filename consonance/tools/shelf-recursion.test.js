@@ -1,3 +1,5 @@
+// JS-SUITE: SHARES checkout
+// (it puts a file into this checkout for a moment and removes it)
 /* shelf-recursion.test.js — the shelf must see the whole corpus, including nested files.
  *
  * WHAT THIS PREVENTS, because it already happened and no test caught it. Until 2026-08-23 both
@@ -141,7 +143,13 @@ test("review()'s OWN rel resolves — not just the walk's", () => {
   // not exist -> git log returns nothing -> days is null -> stale is false -> never proposed. The
   // file reads as "reviewed and kept" forever. Testing the walk was not testing the consumer.
   const { review } = require('./corpus-age.js');
-  const rows = review('loop', 0).rows;
+  // Every file review() READS comes back empty for this one call. That text is only searched for citations,
+  // which this test does not look at, and the search is nearly all of review()'s time. The walk, the paths
+  // and the git ages do not come through readFileSync: every row below is a real one.
+  const real = fs.readFileSync;
+  fs.readFileSync = () => '';
+  let rows;
+  try { rows = review('loop', 0).rows; } finally { fs.readFileSync = real; }
   assert.ok(rows.length > 0, 'fixture broken: review() returned no rows');
   const nested = rows.filter((r) => (r.rel.match(/\//g) || []).length > 2);
   assert.ok(nested.length > 0, 'fixture broken: no nested rows, so this proves nothing');

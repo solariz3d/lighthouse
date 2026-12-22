@@ -20,10 +20,11 @@ const path = require('node:path');
 const HOOK = path.join(__dirname, 'precompact-preserve.js');
 const { instruction, CANARY } = require('./precompact-preserve.js');
 
+const LEDGER_DIR = require('../tools/scratch.js').mkdtemp('ppD-');
 function run(payload, env = {}) {
   const out = execFileSync(process.execPath, [HOOK], {
     input: JSON.stringify(payload),
-    env: { ...process.env, ...env },
+    env: { ...process.env, CONSONANCE_DATA: LEDGER_DIR, ...env },   // never this machine's own ledger
     encoding: 'utf8',
   });
   return out;
@@ -81,7 +82,7 @@ test('the trigger is carried into the directive, so manual and auto are distingu
 });
 
 test('a malformed payload still produces a valid directive — never block a compaction', () => {
-  const out = execFileSync(process.execPath, [HOOK], { input: 'not json at all', encoding: 'utf8' });
+  const out = execFileSync(process.execPath, [HOOK], { input: 'not json at all', encoding: 'utf8', env: { ...process.env, CONSONANCE_DATA: LEDGER_DIR } });
   const parsed = JSON.parse(out);
   assert.ok(parsed.additionalContext.length > 200);
   assert.match(parsed.additionalContext, /unknown/);
