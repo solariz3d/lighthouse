@@ -3430,3 +3430,19 @@ mod current_page_tests {
         assert!(!f("fn served_cores(").contains("seat_core_quiet("), "asked every minute, so it starts no git");
     }
 }
+
+/// A fault still open: this row fails on today's code and starts its fix.
+#[cfg(test)]
+mod open_fault_hand_back_tests {
+    /// Read from the source, because the wait runs on a thread that needs the app's window.
+    #[test]
+    fn a_builder_with_a_background_task_running_is_not_ended_at_its_hand_back() {
+        let s = crate::read_app_src().expect("own source").replace("\r\n", "\n");
+        let body = |sig: &str| s.split(sig).nth(1).unwrap_or_else(|| panic!("{sig} moved")).split("\n}\n").next().unwrap().to_string();
+        let asks = "cut_at_handback::open_background_tasks";
+        assert!(body(concat!("fn cut_at_handback_after", "_ring(")).contains(asks), "control: the compact at a hand-back asks");
+        let retire = body(concat!("fn retire_after", "_ring("));
+        let ends = retire.find("retire_respawn(").expect("control: it ends the session here");
+        assert!(retire[..ends].contains(asks), "the session is ended without asking whether a task of its own still runs");
+    }
+}
