@@ -358,6 +358,9 @@ static DIRS_SERIAL: Mutex<()> = Mutex::new(());
 /// showing up in the type's own tests.
 #[cfg(test)]
 struct DirsGuard<'a> {
+    // Declared ahead of the lock so it is dropped ahead of it: the mark is cleared while the lock is still held, and can
+    // never wipe the mark of the test that takes the lock next.
+    _held: Option<HoldMark>,
     _lock: std::sync::MutexGuard<'a, ()>,
     slot: &'a Mutex<Option<Dirs>>,
     prev: Option<Dirs>,
@@ -367,7 +370,9 @@ struct DirsGuard<'a> {
 impl DirsGuard<'static> {
     /// What every writer uses: the real lock, the real global.
     fn take() -> Self {
-        Self::on(&DIRS_SERIAL, &DIRS)
+        let mut g = Self::on(&DIRS_SERIAL, &DIRS);
+        g._held = Some(HoldMark::set());
+        g
     }
 }
 
@@ -376,8 +381,73 @@ impl<'a> DirsGuard<'a> {
     fn on(lock: &'a Mutex<()>, slot: &'a Mutex<Option<Dirs>>) -> Self {
         let _lock = lock.lock().unwrap_or_else(|e| e.into_inner());
         let prev = slot.lock().unwrap_or_else(|e| e.into_inner()).take();
-        DirsGuard { _lock, slot, prev }
+        DirsGuard { _held: None, _lock, slot, prev }
     }
+}
+
+/// `DIRS_SERIAL` for a test that reads and does not write `DIRS`: the lock, with the holder's mark ahead of it so the mark is
+/// dropped first.
+#[cfg(test)]
+fn dirs_serial() -> (HoldMark, std::sync::MutexGuard<'static, ()>) {
+    let lock = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    (HoldMark::set(), lock)
+}
+
+/// Which test holds `DIRS_SERIAL`, and since when: what the watch reads.
+#[cfg(test)]
+static DIRS_HELD: Mutex<Option<(Instant, String)>> = Mutex::new(None);
+
+/// The longest one test may hold `DIRS_SERIAL`. An honest hold is seconds, so only a test that waits for good reaches this.
+#[cfg(test)]
+const DIRS_HOLD_LIMIT: Duration = Duration::from_secs(300);
+
+/// The mark that this thread holds `DIRS_SERIAL`, cleared when it is dropped.
+///
+/// Every guarded test queues behind the holder, so one holder waiting for good used to stop the whole run with nothing said:
+/// the run showed many tests "running for over 60 seconds" and no failure. The first mark starts a watch thread, which ends
+/// the run and names the holder once a hold passes `DIRS_HOLD_LIMIT`.
+#[cfg(test)]
+struct HoldMark;
+
+#[cfg(test)]
+impl HoldMark {
+    /// Call with `DIRS_SERIAL` already held.
+    fn set() -> Self {
+        static WATCH: std::sync::Once = std::sync::Once::new();
+        WATCH.call_once(|| {
+            std::thread::spawn(|| loop {
+                std::thread::sleep(Duration::from_secs(1));
+                let held = DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()).clone();
+                if let Some(line) = hold_past_limit(held.as_ref(), Instant::now(), DIRS_HOLD_LIMIT) {
+                    // To the process's own stderr: a thread started inside a test inherits that test's captured output,
+                    // and a captured line would die with the process.
+                    let _ = writeln!(std::io::stderr(), "\n{line}");
+                    std::process::exit(124);
+                }
+            });
+        });
+        let who = std::thread::current().name().unwrap_or("an unnamed thread").to_string();
+        *DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()) = Some((Instant::now(), who));
+        HoldMark
+    }
+}
+
+#[cfg(test)]
+impl Drop for HoldMark {
+    fn drop(&mut self) {
+        *DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    }
+}
+
+/// The line the watch prints, or None while the hold is inside the limit. Pure, so the rule is tested without waiting.
+#[cfg(test)]
+fn hold_past_limit(held: Option<&(Instant, String)>, now: Instant, limit: Duration) -> Option<String> {
+    let (since, who) = held?;
+    let held_for = now.saturating_duration_since(*since);
+    (held_for > limit).then(|| format!(
+        "TEST HUNG: `{who}` has held the tests' directory lock for {} s (the limit is {} s). Every guarded test waits behind it, so the run ends here.",
+        held_for.as_secs(), limit.as_secs()
+    ))
 }
 
 #[cfg(test)]
@@ -2677,7 +2747,7 @@ mod transcript_record_tests {
     }
 
     fn tmp(name: &str, content: &str) -> std::path::PathBuf {
-        let p = std::env::temp_dir().join(format!("consonance-test-{name}.txt"));
+        let p = std::env::temp_dir().join(format!("consonance-test-{name}-{}.txt", std::process::id()));
         fs::write(&p, content).unwrap();
         p
     }
@@ -5213,7 +5283,7 @@ mod l368_core_intake_tests {
 
     #[test]
     fn a_seat_with_a_core_opens_on_stamp_and_core_under_12_kb_with_no_boot() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let _c = Cores::set(IntakeMode::Core, &[("main", CORE), ("third_place", CORE), ("librarian", CORE)]);
         let head = format!("{}{}", shelf_stamp(), CORE.trim_end());
         for (seat, i) in seats() {
@@ -5228,7 +5298,7 @@ mod l368_core_intake_tests {
 
     #[test]
     fn no_core_and_the_kill_switch_are_byte_identical_to_today() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let today = {
             let _c = Cores::set(IntakeMode::Full, &[]);
             seats()
@@ -7563,6 +7633,58 @@ mod dirs_guard_tests {
             writes.len()
         );
     }
+
+    // ---- the hold watch: a test that holds the lock for good is named, and the run ends ----
+
+    #[test]
+    fn a_hold_inside_the_limit_says_nothing_and_one_past_it_names_the_holder() {
+        let since = Instant::now();
+        let limit = Duration::from_secs(300);
+        let held = (since, "some_tests::a_waiting_test".to_string());
+        assert_eq!(hold_past_limit(None, since + Duration::from_secs(900), limit), None, "nobody holds the lock");
+        assert_eq!(hold_past_limit(Some(&held), since + Duration::from_secs(299), limit), None);
+        assert_eq!(hold_past_limit(Some(&held), since + limit, limit), None, "at the limit is not past it");
+        let line = hold_past_limit(Some(&held), since + Duration::from_secs(301), limit).expect("past the limit");
+        assert!(line.contains("`some_tests::a_waiting_test`") && line.contains("301 s") && line.contains("300 s"), "{line}");
+        // a hold stamped after `now` (the watch read its clock first) is no hold at all, not a huge one
+        assert_eq!(hold_past_limit(Some(&held), since - Duration::from_secs(1), limit), None);
+    }
+
+    #[test]
+    fn both_ways_of_taking_the_lock_mark_their_holder_for_the_watch() {
+        let me = std::thread::current().name().unwrap_or("an unnamed thread").to_string();
+        let holder = || DIRS_HELD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|(_, who)| who.clone());
+        {
+            let _g = DirsGuard::take();
+            assert_eq!(holder(), Some(me.clone()), "the guard did not mark its holder");
+        }
+        {
+            let _g = dirs_serial();
+            assert_eq!(holder(), Some(me.clone()), "the bare lock did not mark its holder");
+        }
+        // A guard on any other lock (the rows above use their own) must leave no mark. Checked with the real lock held, so
+        // no neighbour can set one meanwhile, and on a pair of this row's own, by the rule at the head of this module.
+        static OTHER_LOCK: Mutex<()> = Mutex::new(());
+        static OTHER_SLOT: Mutex<Option<Dirs>> = Mutex::new(None);
+        let _real = dirs_serial();
+        *DIRS_HELD.lock().unwrap() = None;
+        {
+            let _g = DirsGuard::on(&OTHER_LOCK, &OTHER_SLOT);
+            assert_eq!(holder(), None, "a guard on another lock marked the real one as held");
+        }
+    }
+
+    /// No test takes the real lock by hand: a hold the watch cannot see is a hang it cannot name.
+    #[test]
+    fn no_test_takes_the_serial_lock_without_the_mark() {
+        let src = fs::read_to_string("src/main.rs").expect("read own source");
+        let by_hand: Vec<(usize, &str)> = src
+            .lines()
+            .enumerate()
+            .filter(|(_, l)| l.contains(&["DIRS_SERIAL", ".lock()"].concat()) && !l.trim_start().starts_with("//"))
+            .collect();
+        assert_eq!(by_hand.len(), 1, "only `dirs_serial` itself locks it: {by_hand:?}");
+    }
 }
 
 #[cfg(test)]
@@ -7637,7 +7759,7 @@ mod seed_upgrade_tests {
     // watching bytes move.
 
     fn scratch(tag: &str) -> crate::test_scratch::Scratch {
-        let d = crate::test_scratch::root().join(format!("consonance_seed_test_{tag}"));
+        let d = crate::test_scratch::root().join(format!("consonance_seed_test_{tag}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
         crate::test_scratch::Scratch::owning(d)   // D299: removed on drop; the four tests below used to leave theirs
@@ -9867,7 +9989,7 @@ mod l294_slim_seats_tests {
 
     #[test]
     fn a_sibling_intake_carries_no_boot_and_keeps_committee_and_the_pointer() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         assert!(room_has_header(), "the room master must carry the header, or the absence below proves nothing");
         let i = assemble_intake();
         assert!(!i.contains(BOOT_HEADER), "a pane's intake carries BOOT");
@@ -9878,7 +10000,7 @@ mod l294_slim_seats_tests {
 
     #[test]
     fn a_sibling_intake_names_the_deck_by_path_and_carries_no_card() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let i = assemble_intake();
         assert!(i.contains("# THE DECK — by path"), "the deck's path lines are missing");
         assert!(!i.contains("# THE DECK — the instruments (run them"), "the deck is seated again");
@@ -9905,7 +10027,7 @@ mod l294_slim_seats_tests {
 
     #[test]
     fn the_chair_s_intake_keeps_building_and_the_block_and_carries_no_boot() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         assert!(room_has_header(), "the room master must carry the header, or the absence below proves nothing");
         let i = main_intake();
         assert!(!i.contains(BOOT_HEADER), "the chair's intake carries BOOT");
@@ -9925,7 +10047,7 @@ mod l294_slim_seats_tests {
 
     #[test]
     fn the_librarian_and_the_third_place_still_carry_the_room_and_nothing_of_l294() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         assert!(room_has_header());
         let lib = librarian_intake().expect("the librarian's intake");
         let tp = third_place_intake().expect("the Third Place's intake");
@@ -10712,6 +10834,74 @@ fn top_level_handbacks(root: &Path) -> Vec<PathBuf> {
 /// A missing map/ names nothing, so every hand-back is unmapped; a missing or empty handback/
 /// yields nothing. Sorted by path; the window orders them by date.
 fn unmapped_handbacks(root: &Path) -> Vec<PathBuf> {
+    let mut map_text = String::new();
+    if let Ok(rd) = fs::read_dir(root.join("map")) {
+        for e in rd.flatten() {
+            let p = e.path();
+            if p.is_file() && p.extension().and_then(|x| x.to_str()) == Some("md") {
+                if let Ok(t) = fs::read_to_string(&p) { map_text.push_str(&t); map_text.push('\n'); }
+            }
+        }
+    }
+    let mut out: Vec<PathBuf> = Vec::new();
+    let Ok(rd) = fs::read_dir(root.join("handback")) else { return out };
+    // Each hand-back with its stem. The stem alone decides: a name is its stem followed by ".md", so a text that holds the
+    // name holds the stem, and asking for the name as well adds nothing.
+    let mut files: Vec<(PathBuf, String)> = Vec::new();
+    for e in rd.flatten() {
+        let p = e.path();
+        if !p.is_file() || p.extension().and_then(|x| x.to_str()) != Some("md") { continue; }
+        let Some(name) = p.file_name().and_then(|x| x.to_str()) else { continue };
+        let stem = name.trim_end_matches(".md").to_string();
+        files.push((p, stem));
+    }
+    let stems: Vec<&str> = files.iter().map(|(_, s)| s.as_str()).collect();
+    let named = found_in(&map_text, &stems);
+    for ((p, _), named) in files.iter().zip(named) {
+        if !named { out.push(p.clone()); }
+    }
+    out.sort();
+    out
+}
+
+/// For each needle, whether it occurs anywhere in `hay`: the answer `hay.contains(needle)` gives, found in ONE pass over
+/// `hay` instead of one pass per needle. Searching the joined map text once per hand-back cost the strict walk gigabytes of
+/// comparing, growing with hand-backs times map bytes; this costs one read of the text.
+///
+/// How: the needles are filed by their first `HEAD` bytes. At each position of `hay`, the bytes there are looked up, and the
+/// needles filed under them are compared in full. A needle that occurs at a position is filed under the bytes at that
+/// position, so none is missed; a needle shorter than `HEAD` is searched for the plain way (few are that short).
+fn found_in(hay: &str, needles: &[&str]) -> Vec<bool> {
+    const HEAD: usize = 8;
+    let text = hay.as_bytes();
+    let mut found = vec![false; needles.len()];
+    let mut by_head: HashMap<&[u8], Vec<usize>> = HashMap::new();
+    for (i, n) in needles.iter().enumerate() {
+        if n.len() < HEAD { found[i] = hay.contains(n); } else { by_head.entry(&n.as_bytes()[..HEAD]).or_default().push(i); }
+    }
+    if by_head.is_empty() || text.len() < HEAD { return found; }
+    // The two bytes any needle opens with: only a position that opens like one is looked up, which is what keeps the pass cheap.
+    let mut opens_table = vec![false; 1 << 16];
+    for head in by_head.keys() { opens_table[(head[0] as usize) << 8 | head[1] as usize] = true; }
+    let opens: &[bool] = &opens_table;
+    let last = text.len() - HEAD;
+    let mut at = 0usize;
+    while at <= last {
+        if opens[(text[at] as usize) << 8 | text[at + 1] as usize] {
+            if let Some(ids) = by_head.get(&text[at..at + HEAD]) {
+                for &i in ids {
+                    if !found[i] && text[at..].starts_with(needles[i].as_bytes()) { found[i] = true; }
+                }
+            }
+        }
+        at += 1;
+    }
+    found
+}
+
+/// The rule `unmapped_handbacks` replaced, kept as the tests' reference: one search of the whole map text per hand-back.
+#[cfg(test)]
+fn unmapped_handbacks_by_contains(root: &Path) -> Vec<PathBuf> {
     let mut map_text = String::new();
     if let Ok(rd) = fs::read_dir(root.join("map")) {
         for e in rd.flatten() {
@@ -12087,7 +12277,7 @@ mod intake_light_tests {
     /// byte comparison against 9b5f40ba is `dump_intakes_for_measure` below, run on both trees; the hand-back has the result.)
     #[test]
     fn key_absent_the_librarian_intake_is_todays() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let _m = Mode::light(false);
         let head = librarian_intake_head().expect("head");
         let today = format!("{head}{}", librarian_shelf(head.len()));
@@ -12096,7 +12286,7 @@ mod intake_light_tests {
 
     #[test]
     fn key_absent_the_pane_intake_is_todays() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let _m = Mode::light(false);
         let i = assemble_intake_within(8_000);
         assert!(!i.contains("(gates_mode light)"), "a strict intake carries no light section");
@@ -12107,7 +12297,7 @@ mod intake_light_tests {
     /// Light: under the target, with every card and the room still carried, and no per-file index.
     #[test]
     fn light_the_librarian_intake_is_under_target_with_the_cards_and_the_room() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let strict = {
             let _m = Mode::light(false);
             librarian_intake().expect("intake")
@@ -12142,7 +12332,7 @@ mod intake_light_tests {
 
     #[test]
     fn light_the_pane_intake_is_under_target_with_the_cards_and_the_room() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let strict = pane_intake(false);
         let light = pane_intake(true);
         eprintln!("PANE INTAKE strict {} B, light {} B", strict.len(), light.len());
@@ -12238,7 +12428,7 @@ mod intake_light_tests {
 
     #[test]
     fn light_every_pointer_resolves_to_a_file_that_exists() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = librarian_shelf_light();
         let index = shelf.split("\n\n## cards/").next().unwrap_or("");
         let atoms = data_dir().join("resonance").join("atoms.jsonl");
@@ -12446,7 +12636,7 @@ mod intake_light_tests {
 
     #[test]
     fn every_seat_intake_opens_with_the_stamp() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let stamp = "Built 2026-11-13 15:00:01 on D from HEAD 8fd453c6 (main). even with origin. The launch's pull: no record from this launch.\n\n";
         let _st = Stamp::set(stamp);
         for light in [false, true] {
@@ -12490,7 +12680,7 @@ mod intake_light_tests {
     /// are added back; and the real stamp, longer than the test's fixed one, is allowed for at its longest.
     #[test]
     fn light_the_librarian_worst_case_intake_is_under_145_000() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let _m = Mode::light(true);
         let real = room_master_path().parent().expect("room root").to_path_buf();
         let root = crate::test_scratch::root().join(format!("w1-worst-{}", std::process::id()));
@@ -12548,7 +12738,7 @@ mod intake_light_tests {
     #[test]
     #[ignore]
     fn dump_intakes_for_measure() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let out = PathBuf::from(std::env::var("INTAKE_DUMP_DIR").expect("INTAKE_DUMP_DIR"));
         fs::create_dir_all(&out).unwrap();
         for light in [false, true] {
@@ -23041,7 +23231,7 @@ mod night_table_tests {
     // A bed with one dream and two goals, all written NOW. `settled` in the past = they landed in
     // the dark; `settled` in the future = they predate the gap and must not surface.
     fn bed(tag: &str) -> std::path::PathBuf {
-        let root = std::env::temp_dir().join(format!("night_table_test_{tag}"));
+        let root = std::env::temp_dir().join(format!("night_table_test_{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let dreams = root.join("dreams");
         std::fs::create_dir_all(&dreams).unwrap();
@@ -23080,7 +23270,7 @@ mod night_table_tests {
     fn dreams_aggregate_across_beds_each_tagged_by_its_bed() {
         // Two instances each dreamed one dream in the dark; a pane must surface BOTH, each wearing
         // the prefix of the bed that dreamed it — this is the scatter fix.
-        let root = std::env::temp_dir().join("night_table_test_aggregate");
+        let root = std::env::temp_dir().join(format!("night_table_test_aggregate-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let a = root.join("main").join("dreams");
         let b = root.join("sibling-abc").join("dreams");
@@ -23839,7 +24029,7 @@ mod committee_brief_tests {
     /// stay green while the delivery was removed.
     #[test]
     fn committee_practice_reaches_the_intake() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let intake = assemble_intake();
         assert!(
             intake.contains("Route the object, not a description of it"),
@@ -23870,7 +24060,7 @@ mod committee_brief_tests {
     /// its arrival, and asserts the retired board route is GONE rather than merely outnumbered.
     #[test]
     fn the_handback_route_reaches_the_pane_intake() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let b = room_brief("COMMITTEE.md").expect("brief must resolve");
         assert!(b.contains("hand_on"), "the brief lost the hand-back route");
         assert!(
@@ -24301,7 +24491,7 @@ mod shelf_ceiling_tests {
     #[test]
     #[ignore]
     fn measure_both_shelves_against_the_live_room() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let global = fs::metadata(PathBuf::from(home()).join(".claude").join("CLAUDE.md")).map(|m| m.len() as usize).unwrap_or(0);
         TEST_GLOBAL_CLAUDE_MD.with(|c| c.set(global));
         let tp = third_place_intake().expect("third place");
@@ -24463,6 +24653,98 @@ mod shelf_handback_tests {
         assert_eq!(shelf.lines().filter(|l| l.starts_with("- handback/")).count(), 1, "an evidence-folder .md is listed");
     }
 
+    // ---- the one-pass search behind the unmapped rule: the answers one `contains` per needle gives ----
+
+    /// What `found_in` must equal, needle by needle.
+    fn by_contains(hay: &str, needles: &[&str]) -> Vec<bool> {
+        needles.iter().map(|n| hay.contains(n)).collect()
+    }
+
+    #[test]
+    fn the_one_pass_search_answers_as_contains_does_at_every_edge() {
+        let hay = "p-first_2026-10-01 then some words, `handback/p-inside_2026-10-02.md`, a longer p-prefix_2026-10-03-extra, é-accent_2026-10-04 and the end p-last_2026-10-05";
+        let needles = [
+            "p-first_2026-10-01",          // at byte 0
+            "p-last_2026-10-05",           // ends on the last byte
+            "p-inside_2026-10-02",         // inside a path
+            "p-prefix_2026-10-03",         // only as the start of a longer word
+            "refix_2026-10-03-ex",         // only in the middle of one
+            "p-prefix_2026-10-04",         // shares its first eight bytes with one that is there, and is not there
+            "p-absent_2026-10-06",         // nowhere
+            "é-accent_2026-10-04",         // opens on a two-byte character
+            "cent_2026-10-04 and",
+            "12345678",                    // exactly as long as the head, absent
+            "p-last_2",                    // exactly as long as the head, present
+            "words",                       // shorter than the head, present
+            "wordz",                       // shorter than the head, absent
+            "",                            // the empty needle: `contains` says yes
+            "p-last_2026-10-05 and more",  // longer than what is left of the text
+        ];
+        let want = by_contains(hay, &needles);
+        assert!(want.contains(&true) && want.contains(&false), "the fixture must hold both answers");
+        assert_eq!(found_in(hay, &needles), want);
+        // the same needles against texts too short to hold a head, and against no text
+        for short in ["", "p-last", "words", "1234567", "p-last_2"] {
+            assert_eq!(found_in(short, &needles), by_contains(short, &needles), "text {short:?}");
+        }
+        assert_eq!(found_in(hay, &[]), Vec::<bool>::new());
+    }
+
+    #[test]
+    fn the_one_pass_search_answers_as_contains_does_on_a_generated_sweep() {
+        // A five-letter alphabet, so heads repeat and near-misses are everywhere. No clock and no randomness: a red repeats.
+        let mut state = 0x2545_F491_4F6C_DD1Du64;
+        let mut next = move || { state ^= state << 13; state ^= state >> 7; state ^= state << 17; state };
+        let (mut present, mut absent) = (0usize, 0usize);
+        for round in 0..40 {
+            let hay: String = (0..600).map(|_| ['a', 'b', '-', '_', 'é'][(next() % 5) as usize]).collect();
+            let chars: Vec<char> = hay.chars().collect();
+            let mut needles: Vec<String> = Vec::new();
+            for _ in 0..60 {
+                let len = 1 + (next() % 20) as usize;
+                let from = (next() % (chars.len() - len) as u64) as usize;
+                let mut n: String = chars[from..from + len].iter().collect();   // cut out of the text, so present
+                if next() % 2 == 0 { n.push(['a', 'b', '-'][(next() % 3) as usize]); }   // one character more: often absent
+                needles.push(n);
+            }
+            let refs: Vec<&str> = needles.iter().map(|s| s.as_str()).collect();
+            let want = by_contains(&hay, &refs);
+            present += want.iter().filter(|b| **b).count();
+            absent += want.iter().filter(|b| !**b).count();
+            assert_eq!(found_in(&hay, &refs), want, "round {round}");
+        }
+        assert!(present > 400 && absent > 400, "the sweep must ask both ways often: {present} present, {absent} absent");
+    }
+
+    #[test]
+    fn the_unmapped_list_is_the_one_a_search_per_hand_back_gave() {
+        let r = room("reference");
+        put(&r.root, "map/A.md", "by path `handback/p-bypath_2026-10-01.md`, by stem p-bystem_2026-10-03, inside a longer name p-long_2026-10-04_evidence/x.md\n");
+        put(&r.root, "map/B.md", "a short one: ab; and a name cut by the end of a file, p-split_2026-");
+        put(&r.root, "map/C.md", "10-05 opens the next file\n");
+        for name in ["p-bypath_2026-10-01.md", "p-bystem_2026-10-03.md", "p-long_2026-10-04.md", "p-free_2026-10-02.md",
+                     "p-split_2026-10-05.md", "ab.md", "zz.md", "p-twice_2026-10-06.md.md", ".md.md"] {
+            put(&r.root, &format!("handback/{name}"), "# x\n");
+        }
+        put(&r.root, "handback/not-a-hand-back.txt", "x");
+        let got = unmapped_handbacks(&r.root);
+        assert_eq!(got, unmapped_handbacks_by_contains(&r.root));
+        let names: Vec<String> = got.iter().map(|p| p.file_name().unwrap().to_string_lossy().into_owned()).collect();
+        assert_eq!(names, ["p-free_2026-10-02.md", "p-split_2026-10-05.md", "p-twice_2026-10-06.md.md", "zz.md"]);
+    }
+
+    /// The reference search over the whole live record is the slow thing the one pass replaced, so this row runs by name only.
+    #[test]
+    #[ignore = "slow by design: one search of the live map text per live hand-back; run it by name after changing found_in"]
+    fn on_the_live_record_the_unmapped_list_is_the_one_a_search_per_hand_back_gave() {
+        let _g = DirsGuard::take();
+        let root = room_master_path().parent().expect("the room has a folder").to_path_buf();
+        assert!(top_level_handbacks(&root).len() > 100, "this is not the live record: {}", root.display());
+        let got = unmapped_handbacks(&root);
+        assert!(!got.is_empty(), "the live record has hand-backs no map names; an empty list means the search matched everything");
+        assert_eq!(got, unmapped_handbacks_by_contains(&root));
+    }
+
     // ---- D301 part 3: the hand-back index switch (`handback_index`), on both shelves ---------------
     // Off by default; the byte-identity of both shelves with it off is shown on the real room by the intake dump, base tree
     // against this one (`handback/p-handbackindex-E_2026-10-11.md`). These rows pin what the switch does on a fixture.
@@ -24590,7 +24872,7 @@ mod shelf_handback_tests {
     #[test]
     #[ignore]
     fn dump_intakes_with_the_handback_index_on() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let out = PathBuf::from(std::env::var("INTAKE_DUMP_DIR").expect("INTAKE_DUMP_DIR"));
         fs::create_dir_all(&out).unwrap();
         let _s = Switch::on();
@@ -24846,7 +25128,7 @@ mod shelf_tests {
     fn the_header_counts_the_index_window_drop_from_what_was_delivered() {
         // D277 repair: this reads the room through the process-global DIRS, which 31 DirsGuard tests repoint at scratch rooms while
         // holding DIRS_SERIAL; unlocked, a parallel run can read a scratch corpus (red for the chair on land-d277, green alone)
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         // A budget of zero for the index means EVERY index-tier line is dropped, and the header
         // must say so with the real number rather than with the rule's intent.
         let shelf = corpus_shelf_at_with_index(0, 0);
@@ -24899,7 +25181,7 @@ mod shelf_tests {
     fn the_index_window_is_a_prefix_so_its_date_range_is_not_a_lie() {
         // D277 repair: this reads the room through the process-global DIRS, which 31 DirsGuard tests repoint at scratch rooms while
         // holding DIRS_SERIAL; unlocked, a parallel run can read a scratch corpus (red for the chair on land-d277, green alone)
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let full = index_lines_of(&corpus_shelf_at_with_index(0, usize::MAX));
         assert!(full.len() > 10, "the corpus must have an index tier to window");
         let mut cum = 0usize;
@@ -24940,7 +25222,7 @@ mod shelf_tests {
     fn undated_loop_entries_are_spent_last_and_never_outrank_a_dated_one() {
         // D277 repair: this reads the room through the process-global DIRS, which 31 DirsGuard tests repoint at scratch rooms while
         // holding DIRS_SERIAL; unlocked, a parallel run can read a scratch corpus (red for the chair on land-d277, green alone)
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let split = |s: &str| -> (usize, usize, usize) {
             let (mut dated, mut undated, mut standing) = (0, 0, 0);
             for l in index_lines_of(s).iter().filter(|l| l.starts_with("- loop/")) {
@@ -24972,7 +25254,7 @@ mod shelf_tests {
     fn undated_all_caps_names_at_the_top_of_loop_are_protected_by_rule_not_by_list() {
         // D277 repair: this reads the room through the process-global DIRS, which 31 DirsGuard tests repoint at scratch rooms while
         // holding DIRS_SERIAL; unlocked, a parallel run can read a scratch corpus (red for the chair on land-d277, green alone)
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         assert!(loop_standing_instrument("loop/PROTOCOL.md"));
         assert!(loop_standing_instrument("loop/ESCALATIONS.md"));
         assert!(!loop_standing_instrument("loop/branch_layer.md"), "lower-case is a working document");
@@ -25008,7 +25290,7 @@ mod shelf_tests {
     fn the_window_never_drops_map_or_journal_which_are_out_of_scope() {
         // D277 repair: this reads the room through the process-global DIRS, which 31 DirsGuard tests repoint at scratch rooms while
         // holding DIRS_SERIAL; unlocked, a parallel run can read a scratch corpus (red for the chair on land-d277, green alone)
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let windowed = corpus_shelf_at_with_index(0, 20_000);
         let full = corpus_shelf_at_with_index(0, usize::MAX);
         for pfx in ["- map/", "- journal/"] {
@@ -25025,7 +25307,7 @@ mod shelf_tests {
     fn a_generous_index_budget_drops_nothing_and_says_nothing() {
         // D277 repair: this reads the room through the process-global DIRS, which 31 DirsGuard tests repoint at scratch rooms while
         // holding DIRS_SERIAL; unlocked, a parallel run can read a scratch corpus (red for the chair on land-d277, green alone)
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = corpus_shelf_at_with_index(0, 10_000_000);
         assert!(!shelf.contains("dropped by the index window"),
             "the window reported a drop it did not make");
@@ -25051,7 +25333,7 @@ mod shelf_tests {
     /// job description with no library. Caught by the keeper on first wake.
     #[test]
     fn the_shelf_carries_the_forward_pointed_layer() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = corpus_shelf_at(CORPUS_WALK_BUDGET);
         assert!(shelf.contains("trust-the-first-attention"), "no cards on the shelf");
         assert!(shelf.contains("## SOURCE.md"), "SOURCE.md did not land on the shelf");
@@ -25069,7 +25351,7 @@ mod shelf_tests {
     /// split either way, so a partial shelf can never be silent.
     #[test]
     fn the_split_between_carried_and_indexed_is_always_reported() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = corpus_shelf_at(CORPUS_WALK_BUDGET);
         assert!(shelf.contains("journal/2026-08-22.md"), "the journal index is missing");
         // a line unique to a journal BODY, which must not be present
@@ -25091,7 +25373,7 @@ mod shelf_tests {
     /// all was the one nothing measured. A human watching it fail was the entire detector.
     #[test]
     fn the_third_place_intake_fits_under_the_limit_it_must_obey() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let i = third_place_intake().expect("intake must resolve");
         // Printed, not merely asserted: a passing bound tells you it fits and never tells you
         // by how much. The margin is the thing that decides whether the next append breaks it.
@@ -25114,7 +25396,7 @@ mod shelf_tests {
     /// registers that any pointer omitting the spread "has carried half".
     #[test]
     fn anything_the_budget_leaves_out_is_named_in_the_intake() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let i = third_place_intake().expect("intake must resolve");
         // Print what was left out, so the counter-voice question has an answer a person can read
         // rather than a boolean they must trust.
@@ -25235,7 +25517,7 @@ mod shelf_tests {
     /// any way to turn this gate red by writing about it.
     #[test]
     fn the_librarian_intake_carries_boot_exactly_once() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let boot = fs::read_to_string(room_master_path()).expect("the room master must be readable");
         let i = librarian_intake().expect("intake must resolve");
         for (part, span) in boot_spans(&boot) {
@@ -25263,7 +25545,7 @@ mod shelf_tests {
     /// is expected to fire again.
     #[test]
     fn the_librarian_intake_fits_under_the_limit_it_must_obey() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let i = librarian_intake().expect("intake must resolve");
         // Printed, not merely asserted, for the reason the Third Place's twin prints it: a passing
         // bound says it fits and never says by how much, and the margin is what decides whether
@@ -25438,7 +25720,7 @@ mod shelf_tests {
     /// Revert either the window branch or the tier line to its unconditional form and this is red.
     #[test]
     fn the_shelf_header_reports_the_delivered_set_not_the_rules_set() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = corpus_shelf_at(0);
         assert!(shelf.contains("0 file(s) carried in full"),
             "budget 0 must carry nothing — this test is measuring the wrong state");
@@ -25550,7 +25832,7 @@ mod shelf_tests {
     /// injection ever stops.
     #[test]
     fn the_shelf_does_not_carry_the_file_the_harness_already_injects() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let root = room_master_path().parent().expect("root").to_path_buf();
         // If the file is gone this test measures nothing, and saying so is better than a green
         // that means "absent" — the same skip-if-absent shape as the window test above.
@@ -25583,7 +25865,7 @@ mod shelf_tests {
     /// gone AND the rest of `loop/` must still be indexed.
     #[test]
     fn the_shelf_excludes_bulk_run_artifacts_and_says_so() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = corpus_shelf_at(CORPUS_WALK_BUDGET);
         // SCOPED TO THE INDEX -- and this is the SAME self-match trap the `other_loop` count
         // below already carries two comments about, made a third time on the two assertions that
@@ -25645,7 +25927,7 @@ mod shelf_tests {
     /// Swap `("cards", ..)` back behind `("", ..)` and both halves of this go red.
     #[test]
     fn the_cards_are_reached_before_the_root_tier() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         // ORDER, at a budget where everything fits: carried bodies are emitted in walk order, so
         // the first card must appear before the first root-tier file.
         let shelf = corpus_shelf_at(CORPUS_WALK_BUDGET);
@@ -25687,7 +25969,7 @@ mod shelf_tests {
     /// POINTER, NOT FILE, asserted both ways: the path must be there and the ~90k body must not.
     #[test]
     fn the_librarian_intake_names_its_own_map_by_path() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let p = librarian_map_path();
         // THE PATH MUST EXIST. This assertion is the one that caught `own_map_path` resolving to
         // `data_dir()/map`, which is not where any map on this machine is — an absent-file early
@@ -25760,7 +26042,7 @@ mod shelf_tests {
     /// never be in the window, on any future date, so this assertion does not rot.
     #[test]
     fn the_shelf_windows_the_librarians_own_notes() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let shelf = corpus_shelf_at(CORPUS_WALK_BUDGET);
         // A carried file is emitted as "\n\n## {label}\n\n{body}"; an indexed one as "- {label}".
         assert!(!shelf.contains("\n## librarian/2026-08-22.md\n"),
@@ -25859,7 +26141,7 @@ mod shelf_tests {
     /// LIBRARIAN_INTAKE_LIMIT and the seat that died proving the host constraint is real.
     #[test]
     fn the_librarian_intake_size_is_recorded_and_not_silently_doubling() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let i = librarian_intake().expect("intake must resolve");
         eprintln!("LIBRARIAN INTAKE {} bytes (unbounded by design; budget {})",
             i.len(), CORPUS_WALK_BUDGET);
@@ -25872,7 +26154,7 @@ mod shelf_tests {
 
     #[test]
     fn the_shelf_reaches_the_intake() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         let i = librarian_intake().expect("intake must resolve");
         assert!(i.contains("THE SHELF"), "the shelf never reached the librarian's intake");
         let room = i.find("# THE ROOM you are holding").expect("room missing");
@@ -33431,7 +33713,7 @@ mod harmonia_tests {
     /// under full alike the intake is the stamp, the core and the by-path block, and the spawn is not refused.
     #[test]
     fn harmonias_intake_is_its_core_under_core_and_under_full() {
-        let _g = DIRS_SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = dirs_serial();
         for mode in [IntakeMode::Core, IntakeMode::Full] {
             let _c = Cores::set(mode, &[(HARMONIA_SEAT, CORE)]);
             let i = harmonia_intake().unwrap_or_else(|| panic!("{mode:?}: Harmonia's spawn was refused with its core present"));

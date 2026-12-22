@@ -6760,7 +6760,8 @@ mod send_to_pane_tests {
             let (r, got) = tokio::join!(s.send_to_pane(args("B", "exo_memory/research/zz_probe.md")), actuator);
             (text_of(r.unwrap()), got)
         });
-        assert_eq!(got, Some(("B".to_string(), "exo_memory/research/zz_probe.md".to_string())));
+        assert_eq!(got, Some(("B".to_string(), "exo_memory/research/zz_probe.md".to_string())),
+            "waited up to 5 s for send_to_pane's command to reach the actuator; the verb answered: {out}");
         assert_eq!(out, "delivered (actuator stand-in)", "the actuator's answer is the librarian's");
         let b: Vec<String> = s.board.lock().unwrap().iter().map(|e| e.text.clone()).collect();
         assert!(!b.iter().any(|t| t.contains("send_to_pane REFUSED")), "{b:?}");

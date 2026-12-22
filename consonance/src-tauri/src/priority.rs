@@ -352,7 +352,9 @@ mod tests {
         let r = read_back(h).expect("read the child");
         unsafe { let _ = CloseHandle(h); }
         assert!(is_as_wanted(r), "the child reads High and opted out: {r:?}");
-        assert_eq!(sweep_once(root, &ours, &mut failed), 0, "a second sweep finds nothing to set: it only sets where a process differs");
+        // Another test's cmd or ping may be born between two sweeps and be set by the later one; this row's own child is
+        // there in every one of them, so a sweep that set a process already as wanted would never come back with 0.
+        assert!((0..10).any(|_| sweep_once(root, &ours, &mut failed) == 0), "ten more sweeps each set something: a sweep only sets where a process differs");
         let _ = child.kill();
         let _ = child.wait();
     }

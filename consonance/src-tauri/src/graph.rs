@@ -2245,8 +2245,9 @@ mod tests {
                     .iter()
                     .map(|me| {
                         s.spawn(move || {
-                            let own = edge_row("D901", me, Some(END_ROW_TO), &["scope".into()], true, 1, "d1");
+                            // the barrier first: a panic ahead of it would leave the other thread waiting on it for good
                             br.wait();
+                            let own = edge_row("D901", me, Some(END_ROW_TO), &["scope".into()], true, 1, "d1");
                             join_once(fr, "D901", "d1", sr, END_ROW_TO, &own, &mut || {
                                 rr.fetch_add(1, SeqCst);
                                 std::thread::sleep(std::time::Duration::from_millis(15));
