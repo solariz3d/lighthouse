@@ -28,6 +28,7 @@ the file in all, is `#[cfg(test)]` modules. `mcp.rs` ~4,400, `cochlea.rs` ~4,100
 | **what a seat gets back after a compaction or a resume, and a fixed seat or a builder at a fresh start too** (its pinned carry, D689) | consonance/hooks/sessionstart-pinned.js main (the seat is its folder directly under the instances folder; the file is exo_memory/pinned/<seat>.md, word for word, except a builder's (a sibling-<id> folder, isBuilder), which is exo_memory/pinned/<letter>.md: letterOf reads <data>/letters.json by CONSONANCE_PANE when the payload's session_id is that pane, and serves nothing otherwise, never the folder's file; the fixed seats main, librarian and harmonia (FIXED_SEATS) are served at a startup too and cut at 9,500 bytes (FIXED_CAP, the 10,000-character hook cap less 500), a builder at a startup too at 4,000 (BUILDER_CAP, D738), every other seat at 2,000 (CAP), each with a line) | ledger <data>/sessionstart-pinned.jsonl (a builder's rows name its letter) |
 | **the librarian's first ring after a wake** (the wake gate) | consonance/hooks/wake-gate.js decide (wakeIndex, openedWhole, required; D749: `required().need` is the list held to, on D the dated note alone, shared byte-equal with sessionstart-body.js) | ledger <data>/wake-gate.jsonl; --replay <transcript> |
 | **a pane's second whole read of a file it already holds** (the re-read guard, L395 M2) | consonance/hooks/reread-guard.js decide (lastWholeRead: the transcript's last error-free whole read after the last compaction; the size and mtime from its own record) | record <data>/reread-guard/<session>.json; ledger <data>/reread-guard.jsonl; registered by dev/shell/install.ps1 (^Read$); tests consonance/hooks/reread-guard.test.js |
+| **a builder opening its lap's leads file before its own read** (the leads lock) | consonance/hooks/leads-lock.js decide (standing: the pane's open pieces from exo_memory/loop/graph_*.json and their read_… files in any checkout; shellOpens: what a command opens) | ledger <data>/leads-lock.jsonl; registered by dev/shell/install.ps1 (^(Read|Grep|Bash|PowerShell)$); tests consonance/hooks/leads-lock.test.js |
 | **capture** (keeping a pane's own transcript) | `main.rs` `capture_path`, `gc_captures` (layer 1: the raw PTY log); `harvest_once` (one pass of the capture watcher) | `capture.rs` (layer 2: screen grid → clean turns), `harvest_guard.rs` (the watcher's recovery policy), `start_tailer` (the JSONL transcript tail that feeds the board) |
 | **a pane ending by itself** | `main.rs` `on_pane_exit` | `pane_exit.rs` (the policy), `reopen_seat`, `exit_gate_for` |
 | **keep-warm visits** | `main.rs` `keep_warm_tick` (its own thread), `keep_warm_send` | `keep_warm_decision`, `visit_text`, `keep_warm_harvest` |
@@ -190,10 +191,14 @@ the answer to a specific failure, and the comment above the function usually nam
   `landing-train-dz3-check.cmd` and `landing-train-dz3-guard.cmd`, and the config lives in the data folder
   (`landing-train.config.dreamzone-3.json`). A Node tool, not part of the app.
 
-- `consonance/tools/launch-hookcheck.js` and `launch-hookcheck.test.js` (L304, 4b): the launch's hook check. `consonance/launch.ps1`
-  `Invoke-HookCheck` runs it once the app has started; it runs `dev/shell/install.ps1 -Check` and `landed-live.js --all` and prints only
+- `consonance/hooks/leads-lock.test.js`: its tests, named in the row above.
+- `consonance/hooks/leads-lock.install.test.js`: installing a hook keeps every character of settings.json (install.ps1, the read that is written back).
+- `consonance/tools/launch-selfinstall.js` and `launch-selfinstall.test.js` (L399): what a launch may install by itself, and the install. Run alone it only says. A Node tool, not part of the app.
+- `consonance/tools/launch-hookcheck.js` and `launch-hookcheck.test.js` (L304, 4b): the launch's hook check. In `consonance/launch.ps1`
+  `Start-HookCheck` starts it after the pull, and `Invoke-HookCheck` shows what is left once the app has started. It installs through
+  `launch-selfinstall.js` first (L399), then runs `dev/shell/install.ps1 -Check` and `landed-live.js --all` and prints only
   what is not clean (DRIFT, ABSENT, HOLD EXPIRED, DECLARED NOT REGISTERED, EXCLUDED BUT LIVE; OWED, NEW, LOCAL EDIT), which the launch shows
-  in a dialog that closes itself. It writes nothing and never blocks. A Node tool, not part of the app.
+  in a dialog that closes itself. It never blocks. A Node tool, not part of the app.
 
 - `consonance/tools/relaunch.js` and `relaunch.test.js` (L233): ⟳ Restart's helper. `restart_app` starts it detached with the app's pid
   and exe; it waits until that pid is gone (the single-instance mutex is free only then), opens the exe at the same path without
