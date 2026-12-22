@@ -1,0 +1,11 @@
+test open_fault_tests::the_launch_sweep_leaves_no_kept_panes_raw_log_at_a_quarter_gigabyte ... FAILED
+test open_fault_tests::typing_never_waits_on_a_message_being_pasted_into_a_pane ... FAILED
+test open_fault_tests::a_map_that_is_there_and_cannot_be_read_is_never_called_unwritten ... FAILED
+thread 'open_fault_tests::the_launch_sweep_leaves_no_kept_panes_raw_log_at_a_quarter_gigabyte' (30496) panicked at src\seats.rs:5476:9:
+a kept pane's raw log is still 268435456 bytes after the launch sweep, and nothing else in the app shortens it
+thread 'open_fault_tests::typing_never_waits_on_a_message_being_pasted_into_a_pane' (16992) panicked at src\seats.rs:5459:9:
+the paste keeps the lock on every pane for up to 1867 ms, and a key typed in any pane waits for that lock on the window's own thread
+thread 'open_fault_tests::a_map_that_is_there_and_cannot_be_read_is_never_called_unwritten' (12368) panicked at src\seats.rs:5492:9:
+one byte that is not UTF-8, and the seat is told it has recorded no findings
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 2219 filtered out; finished in 0.04s
+exit 101
