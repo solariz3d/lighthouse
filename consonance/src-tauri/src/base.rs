@@ -1164,7 +1164,10 @@ fn write_registry<T: Serialize + ?Sized>(path: &Path, value: &T) -> Result<(), S
     let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let body = serde_json::to_string_pretty(value).map_err(|e| format!("{name} could not be encoded ({e})"))?;
     let tmp = path.with_file_name(format!("{name}.tmp"));
-    fs::write(&tmp, body).map_err(|e| format!("{name} could not be written ({e})"))?;
+    if let Err(e) = fs::write(&tmp, body) {
+        let _ = fs::remove_file(&tmp);
+        return Err(format!("{name} could not be written ({e})"));
+    }
     let mut last = String::new();
     for attempt in 0..5 {
         match fs::rename(&tmp, path) {
@@ -1398,8 +1401,9 @@ fn pane_scrollback(pane: String) -> String {
 /// forever. Ordering by the file means the backfill is deterministic: run it twice and
 /// the same pane keeps the same letter.
 #[tauri::command]
-fn pane_letters() -> BTreeMap<String, String> {
-    let known = read_letters();
+fn pane_letters() -> Result<BTreeMap<String, String>, String> {
+    // A letters file that cannot be used is an error to the page, never an empty answer: the page keeps the letters it has.
+    let known = letters_checked().inspect_err(|why| registry_unusable(why))?;
     let missing: Vec<String> = read_kept()
         .into_iter()
         .map(|k| k.pane)
@@ -1408,7 +1412,7 @@ fn pane_letters() -> BTreeMap<String, String> {
     for pane in &missing {
         let _ = pane_letter(pane); // assigns and persists
     }
-    read_letters()
+    letters_checked().inspect_err(|why| registry_unusable(why))
 }
 
 // mark/unmark a pane kept — written eagerly, so a power-loss before a graceful close is survived.
@@ -1433,8 +1437,9 @@ fn set_pane_kept(pane: String, cwd: String, label: String, kept: bool) {
 }
 
 #[tauri::command]
-fn list_kept_panes() -> Vec<KeptPane> {
-    read_kept()
+fn list_kept_panes() -> Result<Vec<KeptPane>, String> {
+    // A kept list that cannot be used is an error to the launch, never "no kept panes": the launch skips the kept panes and says so.
+    kept_checked().inspect_err(|why| registry_unusable(why))
 }
 
 // is this cwd a Consonance-managed instance dir? Only then is it ours to (re)write a CLAUDE.md into
@@ -1759,6 +1764,30 @@ mod registry_file_tests {
 
     /// Each way a file can be there and unusable: cut off mid-write, emptied, or not this file's shape at all.
     const BROKEN: [&str; 4] = ["{\"00000000-0000-4000-8000-000000000001\": \"A\", \"0000", "", "not json", "[1, 2"];
+
+    #[test]
+    fn the_page_is_told_a_letters_file_cannot_be_used_and_is_never_handed_an_empty_list() {
+        let (_serial, _root, data) = scratch_dirs("page_letters");
+        fs::write(data.join("letters.json"), "not json").unwrap();
+        let got = pane_letters();
+        assert!(got.as_ref().is_err_and(|why| why.contains("letters.json")), "the page was answered {got:?}: it would drop every letter on its screen");
+    }
+
+    #[test]
+    fn the_launch_is_told_a_kept_list_cannot_be_used_and_is_never_handed_an_empty_list() {
+        let (_serial, _root, data) = scratch_dirs("page_kept");
+        fs::write(data.join("panes.json"), "[1, 2").unwrap();
+        let got = list_kept_panes().map(|kept| kept.len());
+        assert!(got.as_ref().is_err_and(|why| why.contains("panes.json")), "the launch was answered {got:?} kept panes: it would restore none and call that all of them");
+    }
+
+    #[test]
+    fn a_kept_list_that_cannot_be_used_still_leaves_the_page_its_letters() {
+        let (_serial, _root, data) = scratch_dirs("page_letters_kept_broken");
+        fs::write(data.join("letters.json"), "{\"55555555-5555-4555-8555-555555555555\": \"A\"}").unwrap();
+        fs::write(data.join("panes.json"), "not json").unwrap();
+        assert_eq!(pane_letters().map(|letters| letters.len()), Ok(1), "the letters are readable; only the backfill from the kept list is skipped");
+    }
 
     #[test]
     fn a_letters_file_that_does_not_parse_is_never_written_over() {
