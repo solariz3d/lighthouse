@@ -1458,6 +1458,86 @@ test('QUEUED — a ring that was WITHDRAWN is not printed', () => {
   assert.ok(!/QUEUED/.test(t), t);
 });
 
+// ── THE ROWS OF A CHAIR ORDER THAT WAITS ────────────────────────────────────────────────────────────────────────────
+// A chair order that cannot go at once is put in the pane's inbox with a row of its own (`ORDER WAITING`, or `HELD` behind a
+// pending cut), and the drain writes only DELIVERED for it: no `chair injected` row is ever written. The texts are the app's.
+const GIT_WHY = 'a git push is running on the pane; no Esc is sent until it ends, so it is not cut half-done. It is decided again every tick';
+const BLIND_WHY = 'the composer could not be read, and unknown waits; no Esc was sent. It goes when the composer reads empty';
+const crow = (ts, text) => ({ pane: 'chair', role: 'committee', ts, text });
+const OWAIT = (ts, sid, label, why = GIT_WHY) => crow(ts, 'ORDER WAITING -> ' + sid.slice(0, 8) + ' (1 waiting): ' + why + ': ' + label);
+const HELDROW = (ts, sid, label) => crow(ts, 'HELD -> held for ' + sid.slice(0, 8)
+  + ' (1 waiting): a hand-back cut is pending for it; this delivers when the cut is confirmed or dropped: ' + label);
+const ODONE = (ts, sid, label, fail = '') => crow(ts, 'DELIVERED -> ' + sid.slice(0, 8)
+  + ' (a waiting order, after 42 s; Esc sent, prompt back in 900 ms; the newest order wins)' + fail + ': ' + label);
+const ORDER = 'part 2: the reader and its tests';
+const orderLine = (rows, now, opts = {}) => {
+  const s = store(WORKING(1000), rows, { lettersMap: LET_WITH_LIB });
+  writeLaunch(s.dir, opts);
+  const r = mod().line({ ledger: s.ledger, now, dirty: 0 });
+  s.cleanup();
+  return r.text || '';
+};
+
+test('WAITING ORDER — an order waiting past the bound is printed, whichever row says so, and not once it is delivered or withdrawn', () => {
+  const stop = crow(T0, 'STOP WAITING -> ' + A.slice(0, 8) + ' (1 waiting): ' + BLIND_WHY + ': ' + ORDER);
+  for (const row of [OWAIT(T0, A, ORDER), OWAIT(T0, A, ORDER, BLIND_WHY), HELDROW(T0, A, ORDER), stop]) {
+    assert.match(qline([row], T0 + 6 * MIN), /QUEUED A 6m/, row.text);
+    assert.doesNotMatch(qline([row], T0 + 1 * MIN), /QUEUED/, 'an ordinary wait: ' + row.text);
+    for (const end of [ODONE, DROW, FROW, WROW]) assert.doesNotMatch(qline([row, end(T0 + 2 * MIN, A, ORDER)], T0 + 9 * MIN), /QUEUED/, row.text);
+  }
+});
+
+test('WAITING ORDER — a colon in the order\'s own text does not break its pairing', () => {
+  const t = qline([OWAIT(T0, A, 'fix: the reader: again'), DROW(T0 + 1 * MIN, A, 'fix: the reader: again'), HELDROW(T0, B, 'b: c')], T0 + 9 * MIN);
+  assert.match(t, /QUEUED B 9m/, t);
+  assert.doesNotMatch(t, /\bA 9m/, t);
+});
+
+test('WAITING ORDER — delivered from the inbox it is a dispatch: that pane owes, and the round is not all in', () => {
+  for (const [wait, done] of [[OWAIT, ODONE], [OWAIT, DROW], [OWAIT, FROW], [HELDROW, DROW], [HELDROW, ODONE]]) {
+    const rows = [DISPATCH(1100, A), wait(1150, B, ORDER), done(1200, B, ORDER), HANDBACK(1300, 'A')];
+    const t = orderLine(rows, 1400);
+    assert.match(t, /handbacks 1 of 2 \(owing B\)/, t);
+    assert.match(orderLine([...rows, HANDBACK(1350, 'B')], 1400), /HANDBACKS IN, NOT COLLATED — 2 of 2 \(A,B\)/);
+  }
+});
+
+test('WAITING ORDER — a delivery that says it is a waiting order counts though its first row was a plain QUEUED (an open dialog)', () => {
+  const t = orderLine([DISPATCH(1100, A), QROW(1150, B, 'waiting on an open dialog: a permission prompt; stamp=working', ORDER), ODONE(1200, B, ORDER), HANDBACK(1300, 'A')], 1400);
+  assert.match(t, /handbacks 1 of 2 \(owing B\)/, t);
+});
+
+test('WAITING ORDER — still waiting, its pane owes, even when it hands back the work it had before', () => {
+  for (const wait of [OWAIT, HELDROW]) {
+    const t = orderLine([DISPATCH(1100, A), wait(1150, B, ORDER), HANDBACK(1200, 'B'), HANDBACK(1300, 'A')], 1400);
+    assert.match(t, /handbacks 1 of 2 \(owing B\)/, t);
+  }
+});
+
+test('GUARD WAITING ORDER — one that was withdrawn, not written, or lost with the process that held it is no dispatch', () => {
+  const lost = orderLine([OWAIT(T0 - 9 * MIN, B, ORDER), DISPATCH(T0, A), HANDBACK(T0 + 1, 'A')], T0 + 2, { launchedAt: T0 - MIN });
+  const withdrawn = orderLine([DISPATCH(1100, A), OWAIT(1150, B, ORDER), WROW(1200, B, ORDER), HANDBACK(1300, 'A')], 1400);
+  const unwritten = orderLine([DISPATCH(1100, A), OWAIT(1150, B, ORDER), ODONE(1200, B, ORDER, ' [WRITE FAILED]'), HANDBACK(1300, 'A')], 1400);
+  for (const t of [lost, withdrawn, unwritten]) assert.match(t, /HANDBACKS IN, NOT COLLATED — 1 of 1 \(A\)/, t);
+});
+
+test('GUARD WAITING ORDER — a graph edge or the librarian\'s change held at the same doors is not the chair\'s dispatch', () => {
+  const lib = crow(1151, 'send_to_pane LIB -> B QUEUED (order waiting for ' + B.slice(0, 8) + ' — ' + GIT_WHY + '): "' + ORDER + '"');
+  const change = orderLine([DISPATCH(1100, A), OWAIT(1150, B, ORDER), lib, ODONE(1200, B, ORDER), HANDBACK(1300, 'A')], 1400);
+  const edge = '[graph:lap1 n1→n2] the packet';
+  const graph = orderLine([DISPATCH(1100, A), HELDROW(1150, B, edge), DROW(1200, B, edge), HANDBACK(1300, 'A')], 1400);
+  for (const t of [change, graph]) assert.match(t, /HANDBACKS IN, NOT COLLATED — 1 of 1 \(A\)/, t);
+});
+
+test('GUARD WAITING ORDER — the row shapes are the ones the app writes', () => {
+  const rs = require('./app-src.js').readAppSrc();
+  for (const shape of ['"ORDER WAITING -> {short} ({depth} waiting): {why}: {preview}"', '"{kind} WAITING -> {short} ({depth} waiting): {why}: {preview}"',
+    '"held for {} ({depth} waiting): a hand-back cut is pending for it; this delivers when the cut is confirmed or dropped"', '"HELD -> {said}: {preview}"',
+    '"DELIVERED -> {} (a waiting order, after {} s; {how}; the newest order wins){}{}: {}"', '"send_to_pane LIB -> {letter} QUEUED ({queued}): \\"{preview}\\""']) {
+    assert.ok(rs.includes(shape), 'the app no longer writes ' + shape);
+  }
+});
+
 test('QUEUED — the librarian as the receiver is printed by name, every seat included', () => {
   const t = qline([QROW(T0, LIB, 'stamp=working', RING)], T0 + 4 * MIN + 5000);
   assert.match(t, /QUEUED librarian 4m/, t);

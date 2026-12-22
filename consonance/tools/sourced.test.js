@@ -101,13 +101,13 @@ test('a real transcript produces a non-zero denominator', (t) => {
   // session, the tool has gone silent and the silence reads as a perfect score.
   const { scan: s, } = require('./sourced.js');
   const projects = path.join(os.homedir(), '.claude', 'projects');
-  if (!fs.existsSync(projects)) return;
+  if (!fs.existsSync(projects)) return t.skip('no Claude projects folder on this machine');
   let found = null;
   for (const d of fs.readdirSync(projects)) {
     const f = path.join(projects, d, '0c0c0c0a-0000-4000-8000-000000000a01.jsonl');
     if (fs.existsSync(f)) { found = f; break; }
   }
-  if (!found) return;                       // other machine
+  if (!found) return t.skip('the live session\'s transcript is not on this machine');
   // A session that has just begun can honestly hold none yet, so a short one says nothing. Its length is counted here from the file, not by the
   // tool: a scanner that went silent must not be able to skip its own check.
   const fd = fs.openSync(found, 'r'), head = Buffer.alloc(Math.min(fs.fstatSync(fd).size, 64 * 1024 * 1024));
