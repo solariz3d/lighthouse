@@ -131,6 +131,15 @@ const MUTANTS = [
   ['(e) git folder: an empty refs keeps every worktree newer git makes', SRC, "new Set(['logs', 'info', 'refs'])", "new Set(['logs', 'info'])"],
   ['(e) git folder: a sparse checkout keeps the worktree', SRC, '|info\\/sparse-checkout)$/', ')$/'],
   ['(e) git folder: the report does not name what was found', SRC, 'if (why === ODD) out.odd.push({ path: wt, name: f.odd }); ', ''],
+  // ---- D763 fix2: an edit git was told not to look at ----
+  ['(e) unwatched: not asked', SRC, " && !unwatched(wt)", ''],
+  ['(e) unwatched: assume-unchanged does not count', SRC, "/^[a-z]/.test(l) || ", ''],
+  ['(e) unwatched: skip-worktree on disk does not count', SRC, " || (l[0] === 'S' && there(path.join(wt, l.slice(2))))", ''],
+  ['(e) unwatched: a plain sparse checkout keeps the worktree', SRC, " && there(path.join(wt, l.slice(2)))", ''],
+  ['(e) unwatched: a file that cannot be asked after is taken for absent', SRC, "!== undefined; } catch (_) { return true; } };", "!== undefined; } catch (_) { return false; } };"],
+  ['(e) unwatched: a list git could not give is taken for none', SRC, "return !r.ok || r.out.split('\\0').some((l) => /^[a-z]", "return r.out.split('\\0').some((l) => /^[a-z]"],
+  ['(e) unwatched: a list over a megabyte is cut, and keeps every worktree of a large repository', SRC, 'maxBuffer: 256 << 20, ', ''],
+  ['(e) the file watcher is trusted', SRC, "'-c', 'core.fsmonitor=false', ", ''],
   // ---- the refusals ----
   ['refusal: D: is allowed', SRC, "if (driveOf(a) === 'D:\\\\') throw new Error(`janitor: refusing ${a}: D: is the USB stick`);", ''],
   ['refusal: a drive root is allowed', SRC, "if (!path.isAbsolute(a) || norm(a) === norm(path.parse(a).root)) throw", 'if (!path.isAbsolute(a)) throw'],

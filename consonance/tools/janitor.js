@@ -28,7 +28,7 @@
 //                heavy-run lock is held in (or any, while a lock records no tree); never one somebody works in. Known by the CACHEDIR.TAG cargo
 //                writes, never by its name; one with anything at its top that cargo did not write is kept, and so is the worktree it stands in.
 //   (e) WORKTREE the worktree ITSELF, in one of the OWNED folders (D319, exo_memory/loop/plan_worktree_cleanup_2026-10-13.md:33-38), when it is
-//       REMOVED  clean (no change, no untracked file), every patch of its HEAD is in main (`git cherry`: landed by cherry-pick under a new id
+//       REMOVED  clean (no change, no untracked file, no file git was told not to look at), every patch of its HEAD is in main (`git cherry`: landed by cherry-pick under a new id
 //                counts), no commit of it is only on this machine, none is named only by the worktree's own history (its
 //                reflog goes with it), its git folder holds only what git normally has there (GIT_OWN), idle more than 24 h,
 //                holds no heavy-run lock, holds no link, and nobody works in
@@ -238,7 +238,7 @@ function heldLocks(dataDir) {
   return { trees, untreed };
 }
 
-const git = (cwd, args, input = '') => { const r = spawnSync('git', ['-C', cwd, ...args], { input, encoding: 'utf8', timeout: 20000, windowsHide: true }); return { ok: r.status === 0, out: String(r.stdout || '').trim() }; };
+const git = (cwd, args, input = '') => { const r = spawnSync('git', ['-C', cwd, ...args], { input, encoding: 'utf8', timeout: 20000, maxBuffer: 256 << 20, windowsHide: true }); return { ok: r.status === 0, out: String(r.stdout || '').trim() }; };
 /** What a worktree is: its repo's main checkout, whether HEAD is in main, and when git last touched it. */
 function worktreeFacts(wt) {
   const top = git(wt, ['rev-parse', '--show-toplevel']);
@@ -300,6 +300,12 @@ function oddInGit(gitDir) {
   };
   try { return look(gitDir, ''); } catch (_) { return '(it could not be read)'; }
 }
+/** (e) Whether git was told not to look at a file that is on disk (assume-unchanged, skip-worktree): it calls an edit there clean. Unreadable counts. */
+function unwatched(wt) {
+  const r = git(wt, ['ls-files', '-v', '-z']);
+  const there = (p) => { try { return fs.lstatSync(p, { throwIfNoEntry: false }) !== undefined; } catch (_) { return true; } };
+  return !r.ok || r.out.split('\0').some((l) => /^[a-z]/.test(l) || (l[0] === 'S' && there(path.join(wt, l.slice(2)))));
+}
 /** (e) What a worktree's removal needs: worktreeFacts, plus HEAD, whether it is clean (untracked files count), its ignored files, and how many of
  *  its patches are NOT in main (`git cherry main HEAD`: a '+' line; null when git cannot say, which keeps it), and how many of its commits are
  *  only here (`onlyHere`: in neither main nor any remote branch; cherry never counts a merge; `ownOnly`, above), and `odd`, above. Unreadable to git: { git: false }. */
@@ -307,12 +313,12 @@ function removalFacts(wt) {
   const f = worktreeFacts(wt);
   if (!f.git) return f;
   const head = git(wt, ['rev-parse', 'HEAD']).out;
-  const st = git(wt, ['--no-optional-locks', 'status', '--porcelain', '--untracked-files=all']);   // --no-optional-locks: a plain status REWRITES the index, which made every worktree young to the next run
+  const st = git(wt, ['-c', 'core.fsmonitor=false', '--no-optional-locks', 'status', '--porcelain', '--untracked-files=all']);   // --no-optional-locks: a plain status REWRITES the index, which made every worktree young to the next run
   const ch = f.branch ? git(wt, ['cherry', f.branch, 'HEAD']) : { ok: false, out: '' };
   const unlanded = ch.ok ? ch.out.split('\n').filter((l) => l.startsWith('+')).length : null;
   const only = f.branch ? git(wt, ['rev-list', '--count', 'HEAD', '--not', f.branch, '--remotes']) : { ok: false };
   const onlyHere = only.ok && /^\d+$/.test(only.out) ? Number(only.out) : null;
-  return { ...f, onlyHere, ownOnly: ownOnly(wt, f.gitDir), odd: oddInGit(f.gitDir), head, clean: st.ok && st.out === '', unlanded, ignored: ignoredKept(wt) };
+  return { ...f, onlyHere, ownOnly: ownOnly(wt, f.gitDir), odd: oddInGit(f.gitDir), head, clean: st.ok && st.out === '' && !unwatched(wt), unlanded, ignored: ignoredKept(wt) };
 }
 /** (e) The worktrees git knows of in a repository: [{ path, head, branch }], the main checkout first, as git lists it. */
 function listWorktrees(repo) {

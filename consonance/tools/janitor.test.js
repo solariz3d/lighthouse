@@ -1351,3 +1351,67 @@ test('GUARD (e) what git normally has in a worktree\'s folder does not keep it: 
     assert.deepEqual(paths(J.plan(s.opts()).classes.e), [w.wt]);
   } finally { scratch.rm(s.root); }
 });
+
+// ---- D763 fix2: an edit git was told not to look at ----
+/** An edit to a.txt that git itself calls clean: kept at the plan and at the act. */
+function keptUnseen(s, w) {
+  fs.writeFileSync(path.join(w.wt, 'a.txt'), 'my edit, nowhere else');
+  assert.equal(git(w.wt, 'status', '--porcelain', '--untracked-files=all'), '', 'control: git calls it clean'); ageWt(w.wt, 5);
+  const p = J.plan(s.opts());
+  assert.deepEqual([paths(p.classes.e), p.kept.e['not clean']], [[], [w.wt]]);
+  assert.equal(whys(actOn(s, { e: [entryE(s, w)] })), 'changed since the plan');
+  assert.equal(fs.readFileSync(path.join(w.wt, 'a.txt'), 'utf8'), 'my edit, nowhere else');
+}
+
+for (const flag of ['--assume-unchanged', '--skip-worktree']) test(`(e) an edit to a file marked ${flag} keeps the worktree`, () => {
+  const s = sandbox();
+  try { const w = repoWithWorktree(s, 'lap-flag', true); git(w.wt, 'update-index', flag, 'a.txt'); keptUnseen(s, w); } finally { scratch.rm(s.root); }
+});
+
+test('(e) an edit that a file watcher does not report keeps the worktree', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-watch', true), hook = put(path.join(s.root, 'watch.sh'), '#!/bin/sh\nprintf "tok\\0"\n'); fs.chmodSync(hook, 0o755);
+    git(w.repo, 'config', 'core.fsmonitor', hook.replace(/\\/g, '/')); git(w.wt, 'status'); git(w.wt, 'status');   // the first asks the watcher, the second trusts it
+    keptUnseen(s, w);
+  } finally { scratch.rm(s.root); }
+});
+
+test('GUARD (e) a plain sparse checkout goes, in a repository whose list of files is over a megabyte', () => {
+  const s = sandbox();
+  try {
+    const w = repoWithWorktree(s, 'lap-wide', true), blob = git(w.wt, 'rev-parse', 'HEAD:a.txt'), long = 'n'.repeat(200);
+    git(w.wt, 'sparse-checkout', 'set', '--no-cone', '/a.txt');
+    const input = Array.from({ length: 6000 }, (_, i) => `100644 ${blob}\twide/${i}-${long}\n`).join('');   // only in the index: none of them is ever written to disk
+    assert.equal(spawnSync('git', ['update-index', '--index-info'], { cwd: w.wt, input }).status, 0);
+    git(w.wt, 'reset', '-q', '--hard', git(w.wt, 'commit-tree', '-p', 'HEAD', '-m', 'wide', git(w.wt, 'write-tree')));
+    git(w.repo, 'update-ref', 'refs/heads/main', git(w.wt, 'rev-parse', 'HEAD')); ageWt(w.wt, 5);
+    assert.equal(fs.existsSync(path.join(w.wt, 'wide')), false, 'control: sparse');
+    assert.deepEqual(paths(J.plan(s.opts()).classes.e), [w.wt]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a list of files that git cannot give keeps the worktree', () => {
+  const s = sandbox(), cp = require('child_process');
+  try {
+    const w = repoWithWorktree(s, 'lap-nolist', true); ageWt(w.wt, 5);
+    // janitor.js took spawnSync when it was loaded, so a copy is loaded with a git that fails this one question
+    const real = cp.spawnSync, at = require.resolve('./janitor.js'), kept = require.cache[at]; delete require.cache[at];
+    cp.spawnSync = (c, a, o) => (a.includes('ls-files') && a.includes('-v') ? { status: 128, stdout: '' } : real(c, a, o));
+    let clean; try { clean = require('./janitor.js').removalFacts(w.wt).clean; } finally { cp.spawnSync = real; require.cache[at] = kept; }
+    assert.deepEqual([clean, J.removalFacts(w.wt).clean], [false, true]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('(e) a sparse file that cannot be asked after keeps the worktree', () => {
+  const s = sandbox(), real = fs.lstatSync;
+  try {
+    const w = repoWithWorktree(s, 'lap-shut-file', true), shut = path.join(w.wt, 'b.txt');
+    put(shut); git(w.wt, 'add', '.'); git(w.wt, 'commit', '-q', '-m', 'b'); git(w.repo, 'merge', '-q', 'b-lap-shut-file');
+    git(w.wt, 'sparse-checkout', 'set', '--no-cone', '/a.txt'); ageWt(w.wt, 5);
+    fs.lstatSync = (p, ...rest) => { if (path.resolve(String(p)) === shut) throw Object.assign(new Error('shut'), { code: 'EPERM' }); return real(p, ...rest); };
+    const p = J.plan(s.opts()); fs.lstatSync = real;
+    assert.deepEqual([paths(p.classes.e), p.kept.e['not clean']], [[], [w.wt]]);
+    assert.deepEqual(paths(J.plan(s.opts()).classes.e), [w.wt], 'control: when it can be asked, it goes');
+  } finally { fs.lstatSync = real; scratch.rm(s.root); }
+});
