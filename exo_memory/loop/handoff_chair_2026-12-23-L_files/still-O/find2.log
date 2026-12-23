@@ -1,0 +1,13 @@
+heavy-run: waiting on 0845a868 pid 30584 (L404 palms: count and trial, ends by itself at 6 min, since 2026-12-23T11:43:08.348Z) and 0c0c0c0b pid 3052 (lib: hub theme, road, shots tests, since 2026-12-23T11:43:50.426Z) — all 2 slots are held
+objects 7970 (now 7970); moved 17; still tops 355 holding 7948
+scene: desert 7600 | Group 257 | hub-garden 64 | hub-roof 25 | hub-shell 9 | hub-roads 6 | hub-room 3 | Object3D 2 | hub-floor 1 | Mesh 1 | DirectionalLight 1
+desert desert : area-nuclear 2614 | area-solarfarm 1740 | area-farms 851 | desert-land 725 | area-dam 461 | area-cliffs 368 | area-solartower 319 | area-base 157 | area-grandstand 70 | desert-roads 50 | wild-near-joshua 4 | wild-near-stone 4 | wild-near-creosote 3 | wild-near-bursage 3 | desert-room-cave 3 | wild-near-grass 2 | wild-near-pebble 2 | desert-room-cliffs 2 | desert-lake 1 | wild-creosote-0-0 1 | wild-creosote-0-1 1 | wild-creosote-0-2 1 | wild-creosote-0-3 1 | wild-creosote-0-4 1 | wild-creosote-0-5 1 | wild-creosote-0-6 1 | wild-creosote-0-7 1 | wild-creosote-0-8 1 | wild-creosote-0-9 1 | wild-creosote-0-10 1 | wild-creosote-0-11 1 | wild-creosote-0-12 1 | wild-creosote-0-13 1 | wild-creosote-0-14 1 | wild-creosote-0-15 1 | wild-creosote-1-0 1 | wild-creosote-1-1 1 | wild-creosote-1-2 1 | wild-creosote-1-3 1 | wild-creosote-1-4 1
+MOVED x1 [Group] Group[#] > Group[#]  (first: standing at the hub)
+MOVED x1 [Mesh] Group[#] > Group[#] > Mesh[#]  (first: standing at the hub)
+MOVED x1 [Group] Group[#] > Group[#] > Group[#]  (first: standing at the hub)
+MOVED x1 [Mesh] Group[#] > Group[#] > Group[#] > Mesh[#]  (first: standing at the hub)
+MOVED x1 [DirectionalLight] DirectionalLight[#]  (first: the clock at 0 h)
+MOVED x4 [Group] desert > area-solarfarm > solarfarm-things > robot  (first: the clock at 0 h)
+MOVED x4 [Mesh] desert > area-solarfarm > solarfarm-things > robot > robot-painted  (first: the clock at 0 h)
+MOVED x4 [Mesh] desert > area-solarfarm > solarfarm-things > robot > robot-asphalt  (first: the clock at 0 h)
+page said 

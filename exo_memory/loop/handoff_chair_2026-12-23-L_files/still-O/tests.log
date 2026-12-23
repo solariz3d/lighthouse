@@ -1,0 +1,157 @@
+heavy-run: waiting on 6e6e002c pid 28380 (L404 samepics self1 (P), ends by itself at 6 min, since 2026-12-23T11:48:04.919Z) and 12fb81f6 pid 41520 (L404 send: bytes, card and load, after (B), under 2 min, ends itself at 6, since 2026-12-23T11:46:47.967Z) — all 2 slots are held
+heavy-run: took over a stale lock — 12fb81f6 pid 41520 (L404 send: bytes, card and load, after (B), under 2 min, ends itself at 6, since 2026-12-23T11:46:47.967Z) is not running; it was 2m old (slot 2)
+[32m✔ row 1: no arrow buttons on Drive, in any session, with the welcome and without (removed at his word, 2026-12-12) [90m(20032.8323ms)[39m[39m
+[32m✔ row 2: the world: → glides for GLIDE's one-slot time, not a cut [90m(41806.0286ms)[39m[39m
+[32m✔ row 3: the world: a second → mid-glide retargets and nothing queues; under reduced motion a key cuts [90m(59246.7073ms)[39m[39m
+[32m✔ row 4: the world: → brings the car standing to the right on screen, ← the one on the left [90m(24918.5154ms)[39m[39m
+[32m✔ a world with no such name is refused at once by WORLD_CONNECT, nothing started, and the element can still connect [90m(2839.1175ms)[39m[39m
+[32m✔ a name on Object.prototype is not a world [90m(20.3012ms)[39m[39m
+[32m✔ og is the world when none is named, and when it is named [90m(5.5359ms)[39m[39m
+[32m✔ the Reflection Point is a world connect accepts (L361) [90m(4.3058ms)[39m[39m
+[32m✔ row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light [90m(45406.4667ms)[39m[39m
+[32m✔ row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone [90m(30389.2451ms)[39m[39m
+[32m✔ row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame [90m(61037.2605ms)[39m[39m
+[32m✔ row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects [90m(16434.7064ms)[39m[39m
+[32m✔ the world draws no frame between its first one and the moment its load is whole (the rest, the sharp set and the warm), and draws once it is [90m(37779.9161ms)[39m[39m
+[32m✔ after a car change the old slot draws as dark as a slot never lit: no fixture of it is left on (the turntable rim, the floor ring, the pool) [90m(51735.2903ms)[39m[39m
+[32m✔ every car change fades the old slot out over LIGHT_OFF, the second and later ones too, not in one frame [90m(23094.2976ms)[39m[39m
+[32m✔ a new choice while the lights are going down or coming up never sends them back up: they go out from where they are [90m(28657.8938ms)[39m[39m
+(node:6192) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/o-l404-still/app/home/world/outside/land.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\consonance-scratch\o-l404-still\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+the area "a" is left out: TypeError: o.traverse is not a function
+    at freeze (file:///C:/consonance-scratch/o-l404-still/app/home/world/still.js:21:5)
+    at settle (file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:87:49)
+    at one (file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:85:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:98:84
+    at async TestContext.<anonymous> (C:\consonance-scratch\o-l404-still\app\test\hub-areas.test.js:91:172)
+    at async Test.run (node:internal/test_runner/test:1332:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+the area "a (near)" is left out: TypeError: o.updateWorldMatrix is not a function
+    at stand (file:///C:/consonance-scratch/o-l404-still/app/home/world/still.js:27:33)
+    at file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:91:46
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async Object.settled (file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:108:66)
+    at async TestContext.<anonymous> (C:\consonance-scratch\o-l404-still\app\test\hub-areas.test.js:93:3)
+    at async Test.run (node:internal/test_runner/test:1332:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+the area "a" is left out: TypeError: o.traverse is not a function
+    at freeze (file:///C:/consonance-scratch/o-l404-still/app/home/world/still.js:21:5)
+    at settle (file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:87:49)
+    at one (file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:85:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:98:84
+    at async TestContext.<anonymous> (C:\consonance-scratch\o-l404-still\app\test\hub-areas.test.js:97:215)
+    at async Test.run (node:internal/test_runner/test:1332:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+the area "plain" is left out: TypeError: o.traverse is not a function
+    at freeze (file:///C:/consonance-scratch/o-l404-still/app/home/world/still.js:21:5)
+    at settle (file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:87:49)
+    at one (file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:85:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:98:84
+    at async TestContext.<anonymous> (C:\consonance-scratch\o-l404-still\app\test\hub-areas.test.js:97:215)
+    at async Test.run (node:internal/test_runner/test:1332:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+the area "a (near)" is left out: TypeError: o.updateWorldMatrix is not a function
+    at stand (file:///C:/consonance-scratch/o-l404-still/app/home/world/still.js:27:33)
+    at file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:91:46
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async Object.settled (file:///C:/consonance-scratch/o-l404-still/app/home/world/areas/index.js:108:66)
+    at async TestContext.<anonymous> (C:\consonance-scratch\o-l404-still\app\test\hub-areas.test.js:100:3)
+    at async Test.run (node:internal/test_runner/test:1332:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+[32m✔ the plan holds the nine areas, each with a place, a heading, a reason and known neighbours [90m(2.5686ms)[39m[39m
+[32m✔ no two footprints overlap, and there is air between them [90m(9.3365ms)[39m[39m
+[32m✔ no area reaches into the ground kept clear round the hub, or off the land [90m(0.8136ms)[39m[39m
+[32m✔ only the gate track, one power line and the aqueduct cross the clear ground [90m(0.5676ms)[39m[39m
+[32m✔ every pad is level, at the height the plan gives it [90m(1.8224ms)[39m[39m
+[32m✔ the areas stand at heights of their own [90m(0.2189ms)[39m[39m
+[32m✔ the farms climb in steps on both sides, and the road between them does not [90m(0.7632ms)[39m[39m
+[32m✔ there is rock over each mouth and open ground before it [90m(0.4227ms)[39m[39m
+[32m✔ the lake lies in rock on every side but the dam's [90m(6.5808ms)[39m[39m
+[32m✔ the aqueduct falls all the way and leaves room to drive under it on the open ground [90m(1.2284ms)[39m[39m
+[32m✔ no road is too steep for its kind [90m(1.209ms)[39m[39m
+[32m✔ from the hub the dam, the stands, the dwellings, the tower, both other plants and the far city are in view, and the base and the cave are not [90m(6.4846ms)[39m[39m
+[32m✔ own metres and world metres turn into each other, and +z is the way the area faces [90m(0.3457ms)[39m[39m
+[31m✖ an area that throws is left out with an error that names it, and the next one still comes in [90m(2.6655ms)[39m[39m
+[32m✔ the full version is asked for only as the eye comes near, and shown only once it is ready [90m(0.9371ms)[39m[39m
+[32m✔ the full version can be asked for from afar, once, and the loader says when it is in [90m(1.133ms)[39m[39m
+[32m✔ a hub closed while an area is being built frees it and adds nothing [90m(7.4227ms)[39m[39m
+[32m✔ a size in metres is its car lengths times the ruler [90m(3.0979ms)[39m[39m
+[32m✔ every prop size is a [min, max] pair of positive car lengths, min first [90m(0.7108ms)[39m[39m
+[32m✔ asking for a size that does not exist throws [90m(0.706ms)[39m[39m
+[32m✔ the same seed places the same desert, another seed another [90m(203.9873ms)[39m[39m
+[32m✔ nothing stands inside the hub keep, and no plant or rock inside the fence [90m(115.7944ms)[39m[39m
+[32m✔ every placed prop is sized inside its range on the ruler [90m(36.6469ms)[39m[39m
+[32m✔ the heliostat field holds about as many mirrors as the real plant it is sized from [90m(15.6228ms)[39m[39m
+[32m✔ scatter refuses a missing field or a keep that is not a distance [90m(0.5611ms)[39m[39m
+[32m✔ the cull tiles hold every prop exactly once, each tile one sector of one ring [90m(39.45ms)[39m[39m
+[32m✔ tiling nothing gives no tiles, and a point with no finite place throws [90m(0.5424ms)[39m[39m
+[32m✔ each set time holds exactly at its anchor height [90m(0.4552ms)[39m[39m
+[32m✔ beyond the anchors the light holds at night or noon [90m(0.2521ms)[39m[39m
+[32m✔ between two anchors the light is a straight blend, with no jump [90m(1.0996ms)[39m[39m
+[32m✔ a sun height that is not a number throws [90m(0.2818ms)[39m[39m
+[32m✔ row 1: every car the load placed is in the mirror, made ready ahead: none waits, none failed, and the mirror has drawn [90m(55566.4604ms)[39m[39m
+[32m✔ row 2: facing the camera, the car shows in the deck in front of it [90m(788.8482ms)[39m[39m
+[32m✔ row 3: facing away, the car shows in the deck in front of it [90m(611.7045ms)[39m[39m
+[32m✔ row 4: side-on, the car shows in the deck in front of it [90m(1120.3117ms)[39m[39m
+(node:25656) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/o-l404-still/app/vendor/three/build/three.webgpu.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\consonance-scratch\o-l404-still\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[32m✔ the check knows a wall from the air beside it: a camera put inside a thing of each area is found, one beside it is not [90m(16472.4114ms)[39m[39m
+(node:35884) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/o-l404-still/app/vendor/three/build/three.core.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\consonance-scratch\o-l404-still\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[32m✔ a frozen group stands where it stood, and the walk passes it and all under it by [90m(13.603ms)[39m[39m
+[32m✔ a frozen thing that is moved stays where it stood until it is told to stand, and then stands right [90m(1.322ms)[39m[39m
+[32m✔ a thing added under a frozen group and worked out by whoever adds it stands right, and stays right through later frames [90m(0.7704ms)[39m[39m
+[32m✔ watch finds a child added to a frozen holder with no word from the adder, and works it out [90m(0.502ms)[39m[39m
+[32m✔ a mover is never frozen: it moves each frame, with all under it, and what holds it is left to the walk [90m(0.7176ms)[39m[39m
+[32m✔ with no mover under it the whole group is frozen as one [90m(0.3781ms)[39m[39m
+[32m✔ thaw gives a thing back to the walk [90m(0.4158ms)[39m[39m
+[32m✔ the switch lets the walk through every frozen thing, and back [90m(0.6013ms)[39m[39m
+[32m✔ a place that comes in stands at its own spot and is frozen whole when it has no tick [90m(2.932ms)[39m[39m
+[32m✔ a place that ticks is left to the walk, and what its tick moves is seen every frame [90m(2.1398ms)[39m[39m
+[32m✔ a place that ticks and names its movers is frozen but for them [90m(1.3618ms)[39m[39m
+[32m✔ a near version that comes in later stands right under a frozen place [90m(0.7542ms)[39m[39m
+[32m✔ what a frozen place turns to the sun stands right after the sun moves [90m(0.7157ms)[39m[39m
+[34mℹ tests 65[39m
+[34mℹ suites 0[39m
+[34mℹ pass 64[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 154081.7139[39m
+
+[31m✖ failing tests:[39m
+
+test at app\test\hub-areas.test.js:85:1
+[31m✖ an area that throws is left out with an error that names it, and the next one still comes in [90m(2.6655ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  [32m+ actual[39m [31m- expected[39m
+  
+  [39m  [
+  [39m    'bad',
+  [39m    'empty',
+  [32m+[39m   'good'
+  [39m  ]
+  
+      at TestContext.<anonymous> [90m(C:\consonance-scratch\o-l404-still\[39mapp\test\hub-areas.test.js:87:51[90m)[39m
+  [90m    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+  [90m    at async Test.run (node:internal/test_runner/test:1332:7)[39m
+  [90m    at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)[39m {
+    generatedMessage: [33mtrue[39m,
+    code: [32m'ERR_ASSERTION'[39m,
+    actual: [ [32m'bad'[39m, [32m'empty'[39m, [32m'good'[39m ],
+    expected: [ [32m'bad'[39m, [32m'empty'[39m ],
+    operator: [32m'deepStrictEqual'[39m,
+    diff: [32m'simple'[39m
+  }
