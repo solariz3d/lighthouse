@@ -52,3 +52,15 @@ Two landings, so he has something to open early: 5 and 6 when green, then 2 to 4
 
 ## For the next lighthouse piece, not here
 `heavy-run.js` without `--run` runs nothing and exits 0: it should refuse. L: add `bench_shelf_repo` and try one fetch (`handback/p-d764-landing-shelf-R_2026-12-23.md`, "What L does").
+
+## Added 13:16: smooth in free flight too (his, after opening the installed hub)
+**HIS, 13:16:** "it runs smoother in the hub for sure. but lags when i noclip around, even tho players cant do that, i still want it to be smooth, bc if its smooth in our render it might be smoother when we export the world to assetto"
+- **Nobody times a flight.** `frame-times` has the turn, the idle shots and standing cameras (L's second sheet says so: every frame "taken standing"). `map-stills` has a flight, for pictures only: `world/map-stills/same.js`, 8.0 km at 9 m a frame. Its path can be used.
+- **Two causes to tell apart,** by one flight flown twice in one opening:
+  1. Lag the FIRST time only: a place's near version is built as the camera comes within 1.35 times its swap distance (`areas/index.js:31, :40`), shaders and all.
+  2. Lag BOTH times: too many draws in view. On L a frame over the map took 21.3 ms against 9.3 in the hub.
+- **Must:** a phase `flight` in the bench `world/frame-times`: median, p95, longest, frames over 8 ms, first pass and second, and which place was near at each of the ten longest. Red first on a planted stall. Run on the base after E's sheet, and again on each landing's main.
+- **Then the bar:** on D, second pass p95 under 6.9 ms at the end of this lap; first pass no frame over 50. 2.8 is the goal after the pack's second half. (Mine, set before any figure from D; put the figure beside it.)
+- The pack answers cause 2. Cause 1 is not in any piece yet: read the first figures before giving it to someone.
+- For the game: joined far places and lists carry over; the near versions' loading and three's own script do not. So a smooth flight here helps the export and does not prove it.
+- **Wrong if** the flight reads smooth and he still feels it lag: then the path or the window is not his.
