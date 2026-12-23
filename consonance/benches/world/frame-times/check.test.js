@@ -8,6 +8,7 @@ const { project } = require('../../lib/fixture.js');
 const { HUB } = require('../../lib/standinhub.js');
 const bench = require('../../bench.js');
 const { sums } = require('./run.js');
+const flight = require('./flight.js');
 
 const P = project();
 process.env.CONSONANCE_HEAVY_RUN_TOKEN = 'check';   // a stand-in hub is no heavy run
@@ -33,6 +34,35 @@ test('before-and-after: two checkouts, in turn and then backwards', async () => 
 test('planted-stall: a stall of 400 ms is found in the turn and breaks the bar', async () => {
   const r = await use({ phases: 'turn', spike: '400' });
   assert.strictEqual(r.exit, 1); assert.ok(r.rows[0].phases.turn.longest > 300, String(r.rows[0].phases.turn.longest)); assert.match(r.said, /OVER THE BAR repo round 1 turn/);
+});
+test('free-flight: a stall of 400 ms planted in the second pass is found there, not in the first, and breaks the bar', async () => {
+  const r = await use({ phases: 'flight', 'flight-speed': '9000', spike: '400', 'flight-bar': '0' }), [a, b] = r.rows[0].flight.passes;
+  assert.strictEqual(r.exit, 1, r.said); assert.ok(b.longest > 300 && b.worst[0].at > 1, JSON.stringify(b.worst[0])); assert.ok(a.longest < 300, String(a.longest)); assert.match(r.said, /OVER THE BAR repo round 1 flight, second pass: \d+ frames over 50 ms/);
+  assert.match(r.said, /NOT REACHED: dam/); assert.match(b.worst[0].doing, /\d{3} ms/); assert.ok(b.stops.length >= 1 && b.stops.every((q) => q.doing)); assert.strictEqual(r.rows[0].phases.turn, undefined);
+});
+test('the two passes are told apart: a place slow while it is built, a place slow every time, and one that is not', () => {
+  const pass = (slow) => ['farms', 'dam', 'cave'].flatMap((by) => Array.from({ length: 100 }, (_, i) => ({ ms: slow.includes(by) && i < 10 ? 12 : 4, at: i, by, near: [], built: [] })));
+  assert.strictEqual(flight.verdict(pass(['farms', 'dam']), pass(['dam'])), 'slow both times at dam; slow the first time only at farms'); assert.strictEqual(flight.verdict(pass([]), pass([])), 'slow in neither pass');
+});
+test('a stop is named by the script that held it, and one with next to no script as waiting', () => {
+  const rec = [{ start: 1000, ms: 300, scripts: [{ file: 'home/world/areas/cave/index.js', fn: 'near', by: '', ms: 250 }, { file: '', fn: '', by: 'FrameRequestCallback', ms: 20 }] }, { start: 2000, ms: 210, scripts: [{ file: 'home/world/world.js', fn: 'draw', by: '', ms: 9 }] }];
+  assert.strictEqual(flight.doing({ ms: 310, end: 1305 }, rec), 'home/world/areas/cave/index.js near 250 ms, FrameRequestCallback 20 ms');
+  assert.strictEqual(flight.doing({ ms: 220, end: 2212 }, rec), 'home/world/world.js draw 9 ms; the other 211 ms waiting');
+  assert.strictEqual(flight.doing({ ms: 90, end: 5000 }, rec), 'no script on record: waiting');
+});
+test('a stop in the first pass is told apart: building, shaders, sending, waiting, and the place it was for', () => {
+  const look = (from, ms, o) => ({ from, ms, ...o }), looks = [look(1000, 120, { what: 'building', file: 'areas/cave/index.js', fn: 'near', place: 'cave' }), look(1120, 60, { what: 'shaders', file: '', fn: '', place: null }), look(1180, 20, { what: 'sending', file: '', fn: '', place: null }), look(1200, 100, { idle: true })];
+  const d = flight.doneIn({ ms: 300, end: 1300 }, looks, [[900, 1250], [2000, 2100], [1150, 1151, 1]]);
+  assert.deepStrictEqual([d.parts, d.places, d.hands, d.made], [{ building: 120, waiting: 100, shaders: 60, sending: 20 }, ['cave'], 1, 1]); assert.match(d.text, /^building 120 \(areas\/cave\/index\.js near\), waiting 100, shaders 60, sending 20; for cave; 1 shaders with the driver; 1 SHADERS MADE INSIDE THE FRAME$/);
+  assert.strictEqual(flight.doneIn({ ms: 300, end: 9000 }, looks), null);
+});
+test('first-flight: two openings in one browser folder, and the folder is gone after', async () => {
+  const r = await use({ phases: 'flight', 'flight-speed': '20000', times: '2', 'same-browser': 'yes', 'flight-bar': '0', clock: 'now' });
+  assert.strictEqual(r.rows.length, 2); assert.ok(r.rows.every((x) => x.flight.passes.length === 2)); assert.deepStrictEqual(fs.readdirSync(r.out).filter((f) => /^browser/.test(f)), []);
+});
+test('the flight keeps clear of the ground, and rises before a wall', () => {
+  const flat = flight.path([[0, 20, 0], [500, 20, 0], [1000, 20, 0]], 10), ground = flat.map(([x]) => (x > 480 && x < 520 ? 200 : 0)), up = flight.lifted(flat, ground);
+  up.forEach((p, i) => assert.ok(p[1] >= ground[i] + 15, String(p))); assert.ok(up[flat.findIndex((p) => p[0] > 400)][1] > 60); assert.ok(Math.abs(up[0][1] - 20) < 1);
 });
 test('idle-loop: only the idle cameras are timed, and all twelve shots are seen', async () => {
   const r = await use({ phases: 'idle' }); assert.strictEqual(r.rows[0].shots, 12); assert.strictEqual(r.rows[0].phases.turn, undefined);
