@@ -18,8 +18,9 @@
 //            own hand-back, the hand-back's _evidence folder, or its seat's map line file (exo_memory/map/<pane>.md).
 //   tests    the node's `tests` (repo-relative *.test.js files, checked again here) run as `node --test` in every BASE checkout, through
 //            `heavy-run.js --run --priority belownormal`; ok when each exits 0. A checkout must hold every test, unless a BASE at
-//            another commit (another repository) holds it. A run that never got its turn on a busy machine is asked for again, and
-//            after `BUSY_TRIES` the out starts with `NOT_RUN`: not green, and not a failed test.
+//            another commit (another repository) holds it. A run that never got its turn on a busy machine is asked for again,
+//            `BUSY_TRIES` times. When no test run began, for that or any other reason, the out starts with `NOT_RUN` and says why: not
+//            green, and not a failed test.
 //   verdict  D734 (D733 piece 5, the gate gap): the hand-back's one machine line, `VERDICT: GREEN | HOLD | RED`, upper case at the
 //            line's start with nothing after the word. Ok only on GREEN. Fails closed: HOLD, RED, no line, two lines, or a near miss
 //            (a line that reads as a verdict line in any case or markdown dress, `**VERDICT:** HOLD`, `verdict: green`, indented) is
@@ -118,9 +119,57 @@ impl Env for RealEnv {
         let heavy = heavy.to_string_lossy().into_owned();
         let mut args: Vec<&str> = vec![&heavy, "--run", "--priority", "belownormal", "--cmd", label, "--", "node", "--test", "--test-reporter=tap"];
         args.extend(files.iter().map(|f| f.as_str()));
-        let o = crate::mcp::run_bounded("node", &args, Some(Path::new(checkout)), TESTS_LIMIT)?;
-        Ok((o.code, o.stdout))
+        run_heard("node", &args, Path::new(checkout), TESTS_LIMIT)
     }
+}
+
+/// Did a test run begin? Then the output holds lines of `node --test --test-reporter=tap`: its first, a test's result, or its count.
+fn began(out: &str) -> bool {
+    out.lines().any(|l| ["TAP version", "ok ", "not ok ", "# tests ", "# pass ", "# fail "].iter().any(|w| l.starts_with(w)))
+}
+
+/// `mcp::run_bounded`, with what the program said on stderr after its output when no test run began: the reason stands only there.
+fn run_heard(program: &str, args: &[&str], cwd: &Path, limit: std::time::Duration) -> Result<(i32, String), String> {
+    use std::io::Read;
+    use std::process::{Command, Stdio};
+    let mut cmd = Command::new(program);
+    cmd.args(args).current_dir(cwd).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(crate::NO_WINDOW);
+    }
+    let mut child = cmd.spawn().map_err(|e| format!("{NOT_RUN}{program} could not be started ({e}), so no test ran. This is not a failed test"))?;
+    fn drain(pipe: Option<impl Read + Send + 'static>) -> std::thread::JoinHandle<Vec<u8>> {
+        std::thread::spawn(move || {
+            let mut buf = Vec::new();
+            if let Some(mut p) = pipe {
+                let _ = p.read_to_end(&mut buf);
+            }
+            buf
+        })
+    }
+    let (out, err) = (drain(child.stdout.take()), drain(child.stderr.take()));
+    let deadline = std::time::Instant::now() + limit;
+    let status = loop {
+        match child.try_wait() {
+            Ok(Some(s)) => break s,
+            Ok(None) if std::time::Instant::now() < deadline => std::thread::sleep(std::time::Duration::from_millis(25)),
+            Ok(None) => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(format!("{program} {} did not finish within {} s", args.first().copied().unwrap_or(""), limit.as_secs()));
+            }
+            Err(e) => return Err(format!("{program} could not be waited on ({e})")),
+        }
+    };
+    let text = |t: std::thread::JoinHandle<Vec<u8>>| String::from_utf8_lossy(&t.join().unwrap_or_default()).into_owned();
+    let mut said = text(out);
+    if !began(&said) {
+        said.push('\n');
+        said.push_str(&text(err));
+    }
+    Ok((status.code().unwrap_or(-1), said))
 }
 
 /// The fixed list's runner. An unknown name is ok false, "no such gate".
@@ -526,7 +575,7 @@ fn tests(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
             continue;
         }
         match run_tests(checkout, &files, &label, env)? {
-            Some((code, out)) => {
+            Ok((code, out)) => {
                 let summary: Vec<&str> = out.lines().filter(|l| l.starts_with("# tests") || l.starts_with("# pass") || l.starts_with("# fail")).collect();
                 let fails: Vec<&str> = out.lines().filter(|l| l.starts_with("not ok")).take(10).collect();
                 let line = format!("node --test {} in {checkout}: exit {code}; {}{}", files.join(" "), summary.join(", "),
@@ -536,13 +585,13 @@ fn tests(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
                 }
                 lines.push(line);
             }
-            None => not_run.push(checkout),
+            Err(why) => not_run.push(format!("{checkout}: {why}")),
         }
     }
     if not_run.is_empty() {
         Ok(lines.join("; "))
     } else {
-        Err(format!("{NOT_RUN}the machine was busy: heavy-run gave up waiting for a turn {BUSY_TRIES} times, so no test ran in {}. This is not a failed test", not_run.join(", ")))
+        Err(format!("{NOT_RUN}no test ran in {}. This is not a failed test", not_run.join("; ")))
     }
 }
 
@@ -561,16 +610,22 @@ fn checkouts(bases: Vec<(String, String)>) -> Vec<(String, String)> {
 /// heavy-run.js `hold`: the exit code of a run that gave up waiting for its turn, so the program was never started.
 const HEAVY_RUN_BUSY: i32 = 3;
 
-/// The tests' exit code and output, or None when the machine was too busy to start them, asked `BUSY_TRIES` times. Output from the
-/// test runner means they did start, whatever the code.
-fn run_tests(checkout: &str, files: &[String], label: &str, env: &mut dyn Env) -> Result<Option<(i32, String)>, String> {
+/// The tests' exit code and output, or why none began: a busy machine, asked `BUSY_TRIES` times, or anything else that ended without a
+/// word from the test runner, with its exit code (0 too: a run nobody saw begin is not green) and its last words. The runner's own
+/// words mean they did begin, whatever the code.
+fn run_tests(checkout: &str, files: &[String], label: &str, env: &mut dyn Env) -> Result<Result<(i32, String), String>, String> {
     for _ in 0..BUSY_TRIES {
         let (code, out) = env.node_tests(checkout, files, label)?;
-        if code != HEAVY_RUN_BUSY || out.contains("TAP version") {
-            return Ok(Some((code, out)));
+        if began(&out) {
+            return Ok(Ok((code, out)));
+        }
+        if code != HEAVY_RUN_BUSY {
+            let lines: Vec<&str> = out.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
+            let words: String = lines[lines.len().saturating_sub(3)..].join(" / ").chars().take(400).collect();
+            return Ok(Err(format!("exit {code}, {}", if words.is_empty() { "and it said nothing".to_string() } else { words })));
         }
     }
-    Ok(None)
+    Ok(Err(format!("the machine was busy, heavy-run gave up waiting for a turn {BUSY_TRIES} times")))
 }
 
 /// The three words the machine line may carry; only the first passes.
@@ -1174,6 +1229,39 @@ mod graph_gates_tests {
         assert!(is_not_run(r.ok, &r.out), "heavy-run gave up waiting, and it reads as a failed test: {r:?}");
         assert!(!is_form(r.ok, &r.out), "nothing in the hand-back can fix it: {r:?}");
         assert_eq!(runs(&f).len(), BUSY_TRIES, "it asks again before it gives up");
+    }
+
+    /// heavy-run ends with 4 when the disk is short and 2 when it refuses to start; node with 1 when it cannot read its arguments.
+    #[test]
+    fn a_run_that_never_began_is_not_run_with_its_code_and_words_whatever_the_code() {
+        for (code, words) in [(4, "heavy-run: the disk is short"), (2, "heavy-run: the lock could not be read. Not running."), (1, "node: bad option"), (0, "")] {
+            let mut f = fake(WITH_BASE);
+            f.tests = Some((code, format!("{words}\n")));
+            let r = run_gate_with("tests", &input(), &mut f);
+            assert!(is_not_run(r.ok, &r.out), "exit {code} read as a test's result: {r:?}");
+            assert!(r.out.contains(&format!("exit {code}")) && r.out.contains(words) && !r.out.contains("busy"), "{r:?}");
+            assert_eq!(runs(&f).len(), 1, "only a busy machine is asked again");
+        }
+    }
+
+    #[test]
+    fn a_run_that_never_began_hides_no_failed_test_in_the_other_checkout() {
+        for (never, failed) in [("W", "W2"), ("W2", "W")] {
+            let mut f = two(true);
+            f.tests_at.insert(never.into(), vec![(4, "heavy-run: the disk is short\n".into())]);
+            f.tests_at.insert(failed.into(), vec![(1, FAIL.into())]);
+            let r = run_gate_with("tests", &input(), &mut f);
+            assert!(!r.ok && !is_not_run(r.ok, &r.out) && r.out.contains("not ok 1"), "{never} never began: {r:?}");
+        }
+    }
+
+    #[test]
+    fn what_a_program_says_on_its_way_out_is_kept_only_when_no_test_began() {
+        let limit = std::time::Duration::from_secs(60);
+        let (code, out) = run_heard("node", &["-e", "console.error('the disk is short'); process.exitCode = 4"], Path::new("."), limit).unwrap();
+        assert!(code == 4 && out.contains("the disk is short"), "{code} {out}");
+        let (code, out) = run_heard("node", &["-e", "console.log('TAP version 13'); console.error('noise'); process.exitCode = 1"], Path::new("."), limit).unwrap();
+        assert!(code == 1 && out.contains("TAP version") && !out.contains("noise"), "{code} {out}");
     }
 
     #[test]

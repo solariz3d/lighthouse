@@ -10,7 +10,7 @@
 // escapes, a line continuation, two strings joined with +, and a percent, \x or \u code. No word boundary is asked for, since the address can stand
 // glued to a flag (-uNAME). A longer address that ends in this one is refused too.
 //
-// WHEN IT IS NOT KNOWN. Nobody signed in: there is nothing to look for, and every command passes. The file missing or not readable: the address may
+// WHEN IT IS NOT KNOWN. Nobody signed in: there is nothing to look for, and every command passes. No file, or one that is there and not readable (of two, either): the address may
 // be in the command and this gate could not tell, so a command that holds ANY address is refused, and every other one runs. git@ and noreply@ name nobody.
 //
 // NOT CAUGHT, and said so: a command that makes the address when it runs (from git's config, a file, a variable or a format, or from another code), and
@@ -38,22 +38,26 @@ function plain(text) {
 }
 
 const wait = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-/** The addresses signed in here, or null when that is not known. The file is rewritten while sessions run, so a bad read is tried again. */
+/** The addresses signed in here, or null when that is not known: no file, or any one that is there and cannot be read, whatever the other says. The file is
+ * rewritten while sessions run, so a bad read is tried again. */
 function accounts(env = process.env) {
   const files = [...new Set([env.CLAUDE_CONFIG_DIR, env.USERPROFILE || os.homedir()].filter(Boolean).map((d) => path.join(d, '.claude.json')))];
-  let known = false; const found = [];
+  let known = false, unread = false; const found = [];
   for (const f of files) {
+    let bad = false;
     for (let i = 0; i < 4; i++) {
       if (i) wait(40);
-      let j; try { j = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); } catch (_) { continue; }   // missing or half written
-      if (!j || typeof j !== 'object' || Array.isArray(j)) break;
+      let j; try { j = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); } catch (e) { bad = e.code !== 'ENOENT'; continue; }   // missing, or half written
+      bad = !j || typeof j !== 'object' || Array.isArray(j);
+      if (bad) break;
       known = true;
       const a = j.oauthAccount && j.oauthAccount.emailAddress;
       if (typeof a === 'string' && a.includes('@')) found.push(a.trim());
       break;
     }
+    unread = unread || bad;
   }
-  return known ? found : null;
+  return known && !unread ? found : null;
 }
 
 /** 'allow', 'deny' (it holds the account's address), or 'deny-unknown' (it holds an address, and whose could not be read). */

@@ -165,7 +165,7 @@ function rangesMissing(have, start, n) {
 
 /**
  * The decision for one call_chair. `files` maps each required repo-relative path to { lines (the file's lines now), mtime, start (S: the first
- * line owed, 1 for whole) }. Returns { decision: 'allow'|'deny', kind, missing, ranges, start, satisfied, ownAppend, skips, wake }.
+ * line owed, 1 for whole), unreadable }. Returns { decision: 'allow'|'deny', kind, missing, unreadable, ranges, start, satisfied, ownAppend, skips, wake }.
  */
 function decide({ rows, need, skips = [], files = {}, toolUseId = null, agentId = null, text = '' }) {
   if (agentId) return { decision: 'deny', kind: 'subagent', missing: [], satisfied: [], skips, wake: null };
@@ -179,10 +179,11 @@ function decide({ rows, need, skips = [], files = {}, toolUseId = null, agentId 
   // the opens the conversation still holds from before the wake: those after the last compaction. On a COMPACT wake that window runs from the
   // compaction to the wake and holds no call, so nothing before a compact wake counts (the summary dropped it).
   const before = rows.slice(w.lastCompact + 1, w.i).filter((r) => r.id);
-  const missing = [], satisfied = [], ownAppend = [], ranges = {}, start = {};
+  const missing = [], satisfied = [], unreadable = [], ownAppend = [], ranges = {}, start = {};
   for (const rel of need) {
     const f = files[rel] || {}, lines = f.lines || [], n = lines.length, s = f.start && f.start >= 1 ? f.start : 1;
     start[rel] = s;
+    if (f.unreadable) { unreadable.push(rel); continue; }   // the gate could not look: let through, as its other errors are, and said in the row
     const have = new Set(), calls = [...before, ...after];
     let lastAt = 0;
     for (const c of calls) { const got = returnedLines(rel, c, lines); if (got.size) { for (const x of got) have.add(x); lastAt = Math.max(lastAt, c.t ? Date.parse(c.t) : 0); } }
@@ -194,8 +195,8 @@ function decide({ rows, need, skips = [], files = {}, toolUseId = null, agentId 
     const maxHave = have.size ? Math.max(...have) : 0, firstGap = Number(gap.split(/[-,]/)[0]);
     if (maxHave && firstGap > maxHave && f.mtime && lastAt && f.mtime > lastAt) ownAppend.push(rel);
   }
-  const kind = !missing.length ? 'opened' : ownAppend.length === missing.length ? 'own-append' : 'missing';
-  return { decision: missing.length ? 'deny' : 'allow', kind, missing, ranges, start, satisfied, ownAppend, skips, wake: w };
+  const kind = !missing.length ? (unreadable.length ? 'unreadable' : 'opened') : ownAppend.length === missing.length ? 'own-append' : 'missing';
+  return { decision: missing.length ? 'deny' : 'allow', kind, missing, unreadable, ranges, start, satisfied, ownAppend, skips, wake: w };
 }
 const reasonOf = (d) => `wake gate (W4, the librarian's first call_chair after a wake): since your ${d.wake.kind} wake${d.wake.t ? ` at ${d.wake.t}` : ''}, `
   + `these lines were not returned to you:\n${d.missing.map((m) => `  ${m}: lines ${d.ranges[m]}`).join('\n')}\n`
@@ -252,13 +253,14 @@ function main() {
     const rows = rowsOf(readEntries(payload.transcript_path)), w = wakeIndex(rows);
     const files = {};
     for (const rel of need) {
-      let lines = [], mtime = null; try { lines = fileLines(path.join(repo, rel)); mtime = fs.statSync(path.join(repo, rel)).mtimeMs; } catch (_) { /* unreadable: nothing returned can cover it */ }
-      files[rel] = { lines, mtime, start: rel === r.note ? startLine(dir, payload.session_id, rel, w && w.t, lines.length) : 1 };
+      let lines = [], mtime = null, unreadable = false; try { lines = fileLines(path.join(repo, rel)); } catch (_) { unreadable = true; }
+      try { mtime = fs.statSync(path.join(repo, rel)).mtimeMs; } catch (_) { /* its time is not known */ }
+      files[rel] = { lines, mtime, unreadable, start: rel === r.note ? startLine(dir, payload.session_id, rel, w && w.t, lines.length) : 1 };
     }
     d = decide({ rows, need, skips: r.skips, files, toolUseId: payload.tool_use_id || null, agentId: payload.agent_id || null, text });
   } catch (e) { record(dir, { ...base, decision: 'error', error: String(e && e.message || e).slice(0, 80) }); return process.exit(0); }
   const refuses = machine === 'D';
-  const row = { ...base, kind: d.kind, wake: d.wake ? { kind: d.wake.kind, t: d.wake.t } : null, missing: d.missing, ranges: d.ranges || {}, start: d.start || {}, satisfied: d.satisfied, ownAppend: d.ownAppend || [], skips: d.skips };
+  const row = { ...base, kind: d.kind, wake: d.wake ? { kind: d.wake.kind, t: d.wake.t } : null, missing: d.missing, unreadable: d.unreadable || [], ranges: d.ranges || {}, start: d.start || {}, satisfied: d.satisfied, ownAppend: d.ownAppend || [], skips: d.skips };
   if (d.decision === 'allow') { record(dir, { ...row, decision: 'allow' }); return process.exit(0); }
   if (!refuses) { record(dir, { ...row, decision: 'warn' }); return process.exit(0); }
   if (!record(dir, { ...row, decision: 'deny' })) return process.exit(0);   // a deny that cannot be recorded is not given
@@ -279,7 +281,7 @@ function replay(file, repo, machine) {
     if (!ring || e.isSidechain) return;
     const r = required(repo, machine, new Date(e.timestamp || Date.now()));
     const need = r.need, files = {};
-    for (const rel of need) { try { files[rel] = { lines: fileLines(path.join(repo, rel)), mtime: null, start: 1 }; } catch (_) { files[rel] = { lines: [], mtime: null, start: 1 }; } }   // the replay has no ledger: whole
+    for (const rel of need) { try { files[rel] = { lines: fileLines(path.join(repo, rel)), mtime: null, start: 1 }; } catch (_) { files[rel] = { lines: [], mtime: null, start: 1, unreadable: true }; } }   // the replay has no ledger: whole
     const d = decide({ rows: rowsOf(entries), need, skips: r.skips, files, toolUseId: ring.id, text: String((ring.input && ring.input.text) || '') });
     const k = `${d.decision} ${d.kind}`; tally[k] = (tally[k] || 0) + 1; seen.push({ t: e.timestamp, decision: d.decision, kind: d.kind, missing: d.missing.length });
   });

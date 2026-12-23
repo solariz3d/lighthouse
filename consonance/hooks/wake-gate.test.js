@@ -442,6 +442,13 @@ test('D-ONLY on D, the note returned whole lets the first ring through though th
   assert.deepStrictEqual(g.row.satisfied, [NOTE20]);
 });
 
+test('a note that is there and cannot be read is recorded as unreadable, not as read', () => {
+  n = 0;
+  const repo = room({ [LH16]: textOf(31) }, '2026-12-20T03:00:00-06:00'); fs.mkdirSync(path.join(repo, NOTE20), { recursive: true });   // there, and no line can be read from it
+  const g = gate([wakeRow('2026-12-20T10:30:00Z', 'resume')], { repo, now: DAWN });
+  assert.deepStrictEqual([g.row.kind, g.row.unreadable, g.row.satisfied], ['unreadable', [NOTE20], []]);
+});
+
 test('D-ONLY on D, the note unread is still refused, and the refusal names the note and not the other machine\'s handoff', () => {
   n = 0;
   const g = gate([wakeRow('2026-12-20T10:30:00Z', 'resume')], { repo: roomD(), now: DAWN });
