@@ -40,3 +40,15 @@ TIER: check it; the network file and the land tool are prove it — seen at once
 - A helper has its own question or its own files, never a shared one. The pane reads what comes back and answers for it. Helpers run nothing heavy inside a timing hold.
 - Usage at 13:44: 7 % since 05:41; the week ends Friday 16:00. About 1.9 % an hour reaches 100. No filler.
 - **Out now, from this seat, reading only at 200fe70f9:** six readers: changing cars; what a real car costs a frame; the first minute; freezes in flight; the installed app against the bench; every pass, and the black patch. Their findings go to A, O, B, C as they come. Do not send the same question twice.
+
+## Added 13:47: plan first, then swarm
+**HIS, 13:45:** "but make sure they plan right"
+Before a pane sends any helper it writes its plan, half a page at most, in its own record, and puts the path on the board:
+1. **Done means:** the one thing that will be true, and the check that could come out the other way.
+2. **What is already there:** the files opened, and what earlier work settled. Nothing is worked out twice.
+3. **The parts:** each with its files, its one question, and what it hands to the next. Two parts never write one file.
+4. **The order:** what must stand before the rest can start. In the new land the network file is that: its format is settled and read by a second pane before anybody builds on it.
+5. **How it goes back together:** who joins the parts and what is run once on the whole.
+6. **Stop if:** the finding that would make the plan wrong.
+**One other pane reads the plan against the code before helpers go out,** a few minutes, and says what it would change. For D766 the chair's split is read the same way. For work already running in D765 no stop: the plan is written before the next helper.
+A part that cannot be described in two lines is not ready to hand out.
