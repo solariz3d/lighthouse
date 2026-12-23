@@ -29,4 +29,17 @@
 ## The showrooms
 **HIS, 06:58:** "each hub show room, the architecture should have a different style, so not the copy pasted hub showroom from desert, we would make a totally unique space for each one"
 
-So the round concrete ring belongs to the desert only. What every showroom shares is a list of needs, not a shape: any number of cars, each on its own turning place with room to walk the camera round it; the chosen car in view; a way for a car to drive off its place, to the pit and on to the track (his, 12-21); room for the idle cameras; the sun or lamps by the clock. The shape, the materials and how the cars stand are each world's own.
+So the round concrete ring belongs to the desert only. What every showroom shares is a list of needs, not a shape: any number of cars, each on its own turning place with room to walk the camera round it; the chosen car in view; room for the idle cameras; the sun or lamps by the clock. The shape, the materials and how the cars stand are each world's own.
+
+## Where a player starts
+**HIS, 07:01:** "\"let you drivbe out to the pit\", no, players wont spawn on the turn thingy in the showroom, those cars will remain their inanimate props, there will be different spawn locations to choose from in the hub we will wire, once the track is done for the corresponding world, there will be the regular race spawn in the grid, pitlane spawn, which will be in the designated areas, hotlap spawn, back before the lap starts somewhere i place, then there will be a seperate place you can spawn somewhere in the parking lot of the hub, each hub will have its own spawn location, so in the desert, on the roof of the hub, then u can drive down through it, out of it, to either explore the world itself, or hop on the made track which will be accessible from somewhere leaving the hub in the world, you get it?"
+**HIS, 07:02:** "the base spawns are drawn by track builder already, we would need to add our own plumbing for separate spawn locations for each hub"
+
+- **Mine, wrong:** I had written that a car drives off its turntable. He had said on 12-21 that nobody spawns there and the cars are props (`librarian/2026-12-21.laptop.md:33`). Taken out above.
+- **So: four starts.** Grid, pit lane and hotlap: the builder has them (`src/export/markers.js:113-116`, drawn by `app/core/spawnslayer.js`). The fourth, the **hub start**, is each world's own: in the desert, the roof.
+- **Two ways to carry the fourth, neither tried:**
+  1. **A second layout** of the same track whose pit boxes stand on the hub's roof. The exporter already writes layouts (`src/export/layouts.js`). Picked before loading, needs no add-on.
+  2. **A small track script** that offers the places in the session. CSP's own track script file on L has `physics.setCarPosition(car, pos, dir)` and `physics.teleportCarTo` for the game's own four sets (`extension/internal/lua-sdk/ac_track_script/lib.lua:495, 13531, 13537`). Needs CSP. Not known: what the track must switch on for it, and whether it works online.
+- CSP's ready-made teleport list (`[TELEPORT_DESTINATIONS]`) is described for servers only (its wiki, Server extra options, read by a helper), so not the way for one player.
+- **First test, when the hub is exported:** the script way, one player, roof and back. If it will not, the layout way.
+- In the builder: the hub start is one more mark beside the three, put down by the world and movable by him.
