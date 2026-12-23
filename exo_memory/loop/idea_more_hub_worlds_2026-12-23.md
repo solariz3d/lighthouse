@@ -43,3 +43,12 @@ So the round concrete ring belongs to the desert only. What every showroom share
 - CSP's ready-made teleport list (`[TELEPORT_DESTINATIONS]`) is described for servers only (its wiki, Server extra options, read by a helper), so not the way for one player.
 - **First test, when the hub is exported:** the script way, one player, roof and back. If it will not, the layout way.
 - In the builder: the hub start is one more mark beside the three, put down by the world and movable by him.
+
+### The hub start is a car park, not a point
+**HIS, 07:03:** "and there isnt just one spawn point, there should be a dozen or more parking spaces with enough room for people to spawn next to each other if it happens and they dont clip with decent room in between, and also, never spawn ontop of each other, always chooses a new location if it is taken up space instantly"
+
+- **Must do, as tests:** at least 12 hub starts in every world. No two closer than a car's width and 1.5 m of air (my figure, his to change). A start with any part of a car in it is never given; the next free one is, in the same moment. Two players who load in together never get the same one.
+- **Checked, the desert roof:** 104 bays with 14 cars (`loop/note_ramp_curves_out_2026-12-23.md:5`), 93 if the ramp curves. **But a bay is 2.6 by 5.6 m** (`hub/roof_plan.js:12`), and the builder's own measured T-180 is **2.67 by 6.67 m** (`src/markers/layout.js:46`). Side by side they would touch. Every second bay leaves about 2.5 m between two cars, some 50 starts (*sum*). The nose stands about a metre into the 7 m lane.
+- **Not settled:** the showroom's own note says its seven models are 5.29 to 5.68 m long (`ringlayout.js`). Two measures, perhaps of different cars. Measure once before the bays are used, and take the biggest.
+- **How it chooses, script way:** a track script can read where every car is, whether it is connected, and each player's own number on the server (`lib.lua:3891, 3952, 4043`). The number is the first bay tried, so two who load together begin at different ones; a taken bay sends it on to the next free. Not tried. Open: two players sent on to the same next bay in one moment; a claim sent between them (`ac.OnlineEvent`, `:6276`) or a second order by number settles it.
+- **Layout way:** the game gives each player a pit box of their own, but does not look whether someone has parked there. So it does not meet his last rule by itself. Another reason for the script. (From what I know of the game, not looked up.)
