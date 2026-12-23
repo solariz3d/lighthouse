@@ -1,0 +1,35 @@
+# Start: the work beside D765 that does not wait for the machine (librarian, D, 2026-12-23 13:4x)
+PARALLEL: "whats the queue right now, we can swarm, we need to get to 100 usage by friday 4pm lol, dont needlessly use tokens, but we need to crank up our work flow" (his, 2026-12-23 13:42)
+Suggested lap: D766, the new land. The chair splits; D765 keeps first call on every pane and on the machine.
+
+**The bottleneck is the one machine, not the seats.** Timing runs take it alone, one after the other. So: whoever waits for it holds a piece here that is reading, code or arithmetic. No browser, no render, no build inside a timing hold.
+
+## READ FIRST
+1. His words above, and `loop/map_ring_drive_and_dam_2026-12-23-L.md` whole, its last three sections first (river out by the gap; ground first, G1 to G5; the dam bigger, 12-23 12:31).
+2. `loop/drive_and_dam_concept_2026-12-23/README.md` and its scripts (`river3.mjs`, `lake.mjs`, `spill.mjs`, `touge.mjs`, `drive6.py`, `drive7.py`).
+3. T-180 `tools/hub-land.cjs:181-198`, `app/home/world/outside/land.js`, `areas/links.js`, `areas/plan.js`.
+4. `research/fountains_drives_and_dams_2026-12-23.md`.
+
+## A. The new land (D766), before anything stands on it
+| | piece | needs the machine? |
+|---|---|---|
+| 1 | **One network file** (G1): every road's line, height, width, kind; the river's line and level; ditches; flat ground for town, stations, motel, lookout. With its tests | no |
+| 2 | **The land tool learns it:** the canyon times 1.4, tops at different heights (T12), the lake's pass raised to about 295 m, a river's valley, a road with a height of its own on a wall, finer ground where a road needs it. One new land takes about 9 s | seconds |
+| 3 | **The dam at about 285 m** and its power station in a U at the foot, in place of the farm's shades there: shape and sizes, no detail | no |
+| 4 | **What the taller canyon moves:** each of the nine places against the new ground, by the lies check, as a list | no |
+| 5 | **Two pictures for him:** the bare land with the whole network as flat beds, and the dam from the hub and from its foot, with Hoover's height beside it. He says yes before roads are drawn | one render each, between timings |
+Built on its own branch from T-180 200fe70f9. **It does not land before D765's speed work has,** and holds the frame budget the sheet gives. Wrong if the dam still looks small, or any place floats.
+
+## B. Code of D765 that can be written now, timed later
+- The showroom's lighter cars (`loop/note_d765_real_cars_2026-12-23.md`): the reader that leaves out what cannot be seen and thins the rest, with tests on made-up cars. Not wired in before A's finding.
+- The plant and the farms on C's list: C's list is green, so their code need not wait for the first landing if it branches from the list.
+
+## C. Small, any time
+- `heavy-run.js` without `--run` refuses. The cleaner sees `C:\build` and builds inside scratch.
+- The week's review by the global rule: one reader over the diffs landed without new tests since 12-16; a list, no re-run.
+- The nightly transcript pack to Z:, after a plan of ten lines from this seat.
+
+## Not here
+The soundscape (he wants to talk first), the other hub worlds, detail of the town and stations.
+Helpers: up to three a pane, each with its own files. No piece made only to use tokens.
+TIER: check it; the network file and the land tool are prove it — seen at once: no; cheap to undo: yes
