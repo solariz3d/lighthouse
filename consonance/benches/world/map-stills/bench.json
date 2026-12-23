@@ -3,10 +3,14 @@
   "words": ["screenshots, pictures, photographs, renders of the world", "contact sheet of an area", "before and after, compare two passes", "how does it look at noon, low sun, dusk or night", "showroom, desert, canyon, map, idle shots"],
   "inputs": {
     "checkout": { "what": "the T-180 checkout to photograph; your files are only read. Leave it out to lay two finished passes side by side", "like": "your worktree" },
-    "places": { "what": "what to photograph, with commas: a group (hub, map, dam, farms, cliffs, grandstand, nuclear, solarfarm, solartower, base, cave), areas (all nine), idle, one place (dam-close, map-down, shot04, out), or one kind everywhere (-ground, -car, -close, -air, -hub). Nothing: all 70" },
+    "places": { "what": "what to photograph, with commas: a group (hub, map, dam, farms, cliffs, grandstand, nuclear, solarfarm, solartower, base, cave), areas (all nine), idle (every shot of the checkout's own table), shots-car, shots-cars, shots-inside, shots-hub, shots-world, one place (dam-close, map-down, shot04, out), or one kind everywhere (-ground, -car, -close, -air, -hub). Nothing: all of them" },
     "lights": { "what": "noon, low, dusk, night, with commas, or all", "default": "noon" },
     "against": { "what": "the folder of an earlier pass; every picture that is in both is laid side by side" },
-    "cars": { "what": "how many grey stand-in cars stand on the ring", "default": "14" },
+    "cars": { "what": "how many stand-in cars stand on the ring", "default": "14" },
+    "car": { "what": "which car is the chosen one for the idle shots, with commas: 1 is the first bay", "default": "1" },
+    "turned": { "what": "how far the chosen car is turned on its table for the idle shots, in degrees, with commas", "default": "0" },
+    "at": { "what": "which moment of an idle shot's move, with commas: start, middle, end, or a share from 0 to 1", "default": "start" },
+    "body": { "what": "car: a made-up racer with a nose, wheels and paint, in five sizes; box: the grey box of the passes before 2026-12-23", "default": "car" },
     "scale": { "what": "how finely the page is drawn; the pictures are 1600 x 900 whatever it is", "default": "1.2" }
   },
   "out": "In the folder you give with out: <light>_<place>.jpg, a contact sheet for each group (sheet_<group>), side by side sheets (beside_<group>), and stills.json. A second run into the same folder adds to the pass. Exit 1 if the page complained; each fault names the picture it came with.",
@@ -16,6 +20,7 @@
     "The cameras are fixed on purpose. If one cannot show your area, ask for a new one beside it; do not move it, or the passes no longer compare.",
     "Quick look while building: places dam-close, lights noon. A whole pass of one area: places dam, lights all.",
     "It waits for the areas, for the near version of the one the camera is at, and for the land's shadow. It takes a heavy-run slot by itself.",
+    "The idle shots are read from the checkout, so a table of twelve and one of sixty are both photographed whole. A shot of a car: ask for more than one car and more than one turned, or you have only seen it one way.",
     "The page runs under the app's own content policy, and anything refused is a fault, so a file that would not load in the app shows here."
   ],
   "variations": [
@@ -24,6 +29,7 @@
     { "id": "against-last-pass", "what": "a new pass with the last one beside it", "set": { "checkout": "worktree", "places": "dam", "against": "the last pass" }, "job": "p-l393-stills2-B_2026-12-21.md: the second stills beside the first" },
     { "id": "two-finished-passes", "what": "lay two finished passes side by side without drawing anything", "set": { "against": "the last pass" }, "job": "p-l365-outside-C_2026-12-14.md: before and after of the desert" },
     { "id": "hub-idle-shots", "what": "the hub's own idle shots, each at its start, and its outside poses", "set": { "checkout": "worktree", "places": "idle,out" }, "job": "p-l393-hubstills-E_2026-12-21.md: seventeen stills of the hub" },
+    { "id": "any-car", "what": "the car shots of another car, turned another way, at the end of the move", "set": { "checkout": "worktree", "places": "shots-car", "car": "2", "turned": "90", "at": "end" }, "job": "p-l403-shots-C_2026-12-23.md: the car family on cars of five sizes" },
     { "id": "older-hub", "what": "a checkout from before the areas, for a picture of how it was", "set": { "checkout": "old checkout", "places": "hub" }, "job": "p-l392-reflection-E_2026-12-21.md: stills on four older commits" }
   ]
 }
