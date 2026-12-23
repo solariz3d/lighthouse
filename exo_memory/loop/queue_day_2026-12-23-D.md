@@ -6,7 +6,7 @@ Order, not a split. The chair opens the next item when a pane comes free, the le
 |---|---|---|---|
 | 0 | D765: the first minute, black patch, near versions, land shade and beams, opening, lists, lines | open | yes, where the picture is the same and it is timed with his real cars; installed when no hub runs |
 | 1 | D767: the land, network, dam, two pictures | open | no: branch, his yes |
-| 2 | **The hub's green that jumps at 55 m** (a bug of his) | `map_greens_mist_heat` A | yes |
+| 2 | ~~The hub's green that jumps at 55 m~~ mended already, in 200fe70f9 (bc11c6f; read in the code by the chair, not looked at). His eye says whether it is gone | - | done |
 | 3 | **His world in the builder, step 0**, behind a switch, off by default. His "go" was asked for and not given in words; I start it because it changes nothing he sees with the switch off, and I tell him so | `plan_world_in_builder` Order | yes, switched off; step 1 waits for his look |
 | 4 | **Roads and places on the new land, on its branch:** river and dam, the Ring, the mountain road, the driveway, lamps, ditches; then town, gas station, motel, drive-in, lookout, power station | `map_ring_drive_and_dam`, whole | no. Begins once the network file and the land's shape hold, before his yes, knowing that his answer may move it: so shapes come first, detail after |
 | 5 | **Rocks and shared pieces:** few masters, many copies | `map_few_masters_many_copies`, M1 to M4 | only where the look is the same; else side by side for him |
