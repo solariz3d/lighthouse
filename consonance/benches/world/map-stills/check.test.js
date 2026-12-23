@@ -57,7 +57,7 @@ test('a page that complains is a fault that names its picture, and a hub whose c
 });
 test('names: a wrong place or light is refused, and every place has its own name', () => {
   assert.throws(() => pick('damm'), /no place called damm/); assert.throws(() => lightsOf('noon,evening'), /no light called evening/);
-  assert.strictEqual(new Set(ALL.map((p) => p.name)).size, 68); assert.strictEqual(pick('-air').length, 9); assert.strictEqual(pick('4')[0].name, 'shot04');
+  assert.strictEqual(new Set(ALL.map((p) => p.name)).size, 70); assert.strictEqual(pick('-air').length, 9); assert.strictEqual(pick('4')[0].name, 'shot04');
 });
 let n = 0;
 async function useHub(set) {

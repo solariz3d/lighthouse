@@ -3,7 +3,7 @@
   "words": ["screenshots, pictures, photographs, renders of the world", "contact sheet of an area", "before and after, compare two passes", "how does it look at noon, low sun, dusk or night", "showroom, desert, canyon, map, idle shots"],
   "inputs": {
     "checkout": { "what": "the T-180 checkout to photograph; your files are only read. Leave it out to lay two finished passes side by side", "like": "your worktree" },
-    "places": { "what": "what to photograph, with commas: a group (hub, map, dam, farms, cliffs, grandstand, nuclear, solarfarm, solartower, base, cave), areas (all nine), idle, one place (dam-close, map-down, shot04, out), or one kind everywhere (-ground, -car, -close, -air, -hub). Nothing: all 68" },
+    "places": { "what": "what to photograph, with commas: a group (hub, map, dam, farms, cliffs, grandstand, nuclear, solarfarm, solartower, base, cave), areas (all nine), idle, one place (dam-close, map-down, shot04, out), or one kind everywhere (-ground, -car, -close, -air, -hub). Nothing: all 70" },
     "lights": { "what": "noon, low, dusk, night, with commas, or all", "default": "noon" },
     "against": { "what": "the folder of an earlier pass; every picture that is in both is laid side by side" },
     "cars": { "what": "how many grey stand-in cars stand on the ring", "default": "14" },
