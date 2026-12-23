@@ -1,5 +1,7 @@
 # Plan: his world inside the track builder (L, 2026-12-23 01:4x)
 
+**After `loop/plan_world_fast_first_2026-12-23-L.md` (his 01:41: smooth first).** Step 2 here moved there.
+
 **Status: a plan. Nothing is built until he says go.** Built on D's map, `loop/map_world_in_builder_2026-12-22-D.md`: its W1 to W9 and its "Wrong if" stand and are not repeated here. This file adds what tonight's read of the code changes, and the order.
 
 **HIS, 12-22 23:01:** "...we just need to plan on L tonight the experimental new track builder where we can put the world into the program drawn for me to see and it must be optimized there too." **HIS, 12-23 01:29:** "catch us up right where D was working and plan from there".

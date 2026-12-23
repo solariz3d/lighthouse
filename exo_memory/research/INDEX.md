@@ -36,6 +36,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `fable_landing_2026-12-07.md`: Fable reader 1: why the landings slide (2026-12-07, D)
 - `fable_steer_2026-12-07.md`: Fable reader 3: the nose swing, and a smooth steer without lag (2026-12-07, D)
 - `fable_vs_opus_use_2026-11-25.md`: Fable 5.2 vs Opus 5.5: what Anthropic and users say each is for (librarian on L, 2026-11-25 06:3x)
+- `fast_worlds_hub_and_game_2026-12-23.md`: Making a big outdoor world run fast, in the hub and in Assetto Corsa: what others do, with sources (librarian, L, 2026-12-23)
 - `graphs_vs_hub_loop_2026-12-14.md`: Graph workflow vs hub loop — research agent for the librarian, L, 2026-12-14
 - `haiku_helper_prior_art_2026-12-21.md`: How others use a small model beside a big one in coding agents: masking, extractive line keepers, summaries, cascades, Haiku 5.5 behaviour (reader H1, 2026-12-21)
 - `haiku_seams_claude_code_2026-12-21.md`: Where a cheap Haiku call can shrink what a Claude Code seat sees: PostToolUse updatedToolOutput, output limits, status-line token counts (reader H2, 2026-12-21)
