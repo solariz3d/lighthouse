@@ -670,6 +670,21 @@ function Get-FetchStderrLines([string]$text) {
   @{ lastProgress = $(if ($progress.Count) { $progress[-1] } else { $null }); why = $why }
 }
 
+# Did THIS fetch bring main? Shown by git's own note of the fetch (FETCH_HEAD), written since it began and naming main at the very commit
+# origin/main now points at. An old copy of origin/main proves nothing: offline, the note is empty or older than the fetch.
+function Test-MainArrived([string]$git, [string]$repo, [datetime]$since) {
+  try {
+    $note = "$(& $git -C $repo rev-parse --git-path FETCH_HEAD 2>$null)".Trim()
+    if (-not $note) { return $false }
+    if (-not [System.IO.Path]::IsPathRooted($note)) { $note = Join-Path $repo $note }
+    if ((Get-Item -LiteralPath $note -Force -ErrorAction Stop).LastWriteTimeUtc -lt $since) { return $false }
+    $said = @(Get-Content -LiteralPath $note -ErrorAction Stop | Where-Object { $_ -match "^[0-9a-f]{40,64}\t[^\t]*\tbranch 'main' of " })
+    if ($said.Count -ne 1) { return $false }
+    $now = "$(& $git -C $repo rev-parse --verify --quiet refs/remotes/origin/main 2>$null)".Trim()
+    return ($now -and $now -eq ($said[0] -split "\t")[0])
+  } catch { return $false }
+}
+
 # --- A PULL THAT WAS CUT OFF HALF-WAY ------------------------------------------------------------
 # The power goes, or the machine is shut down, while git is fast-forwarding: some files are already the new ones, HEAD is still the old commit
 # and git's index.lock is left behind. Every later launch then saw "local changes", could not park them past the lock, and refused, naming files
@@ -866,6 +881,7 @@ function Update-FromOrigin {
   $git = $null
   $readable = $false   # a checkout git can read, with no Consonance running
   $repaired = $null
+  $missed = $null     # what the fetch could not bring, when main itself came
   try {
     try { $rc.machine = Get-ParkMachine } catch { $rc.machine = $env:COMPUTERNAME }
     $holder = Resolve-ConsonanceHolder
@@ -952,6 +968,7 @@ function Update-FromOrigin {
     $psi.RedirectStandardError = $true   # drained asynchronously below: an undrained --progress pipe can stall git
     $psi.EnvironmentVariables['GIT_TERMINAL_PROMPT'] = '0'
     $psi.EnvironmentVariables['GCM_INTERACTIVE'] = 'never'
+    $fetchBegan = (Get-Date).ToUniversalTime()
     $fetch = [System.Diagnostics.Process]::Start($psi)   # NOT Start-Process -PassThru - see above
     $errTask = $fetch.StandardError.ReadToEndAsync()
     $w = Wait-FetchChild -Process $fetch -PackDir $packDir -Before $before -CeilingMs $FetchCeilingMs -SilenceMs $SilenceMs -CapMs $CapMs -PollMs $PollMs
@@ -977,7 +994,12 @@ function Update-FromOrigin {
       }
       return
     }
-    if ($fetch.ExitCode -ne 0) {
+    if ($fetch.ExitCode -ne 0 -and (Test-MainArrived $git $repo $fetchBegan)) {
+      # One branch that cannot be stored (x deleted on origin and x/y made: git keeps no x/y beside the old copy of x) fails the whole fetch.
+      # Main came all the same, so the update goes on; the receipt and the console say what did not come.
+      $missed = 'not everything on origin arrived: ' + $(if ($lines.why) { $lines.why } else { "git fetch exited $($fetch.ExitCode)" })
+      Write-Host "  pull: main arrived, but $missed" -ForegroundColor Yellow
+    } elseif ($fetch.ExitCode -ne 0) {
       $rc.outcome = 'fetch-failed'
       $rc.why = if ($lines.why) { $lines.why } else { "git fetch exited $($fetch.ExitCode)" }
       Notify "Could not reach origin to check for a newer version (offline, or the network blocked it).`n`nOpening what is on this disk." 'not updated' 8 'Yellow'
@@ -1087,6 +1109,7 @@ function Update-FromOrigin {
   } finally {
     # Every return above passes here, so every launch leaves a receipt (F1).
     if (-not $rc.outcome) { $rc.outcome = 'error'; $rc.why = 'a return named no outcome' }
+    if ($missed) { $rc.why = if ($rc.why) { "$($rc.why); $missed" } else { $missed } }
     if ($repaired) { $rc.why = if ($rc.why) { "$($rc.why); $repaired" } else { $repaired } }
     if ($git) { try { $h = "$(& $git -C $repo rev-parse HEAD 2>$null)".Trim(); if ($h) { $rc.head_after = $h } } catch { } }
     Save-PullReceipt $ReceiptDir $rc
