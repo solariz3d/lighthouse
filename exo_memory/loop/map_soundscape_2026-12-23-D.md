@@ -1,0 +1,33 @@
+# Map: the hub's soundscape: cars that start, and real speakers playing his music (librarian, D, 2026-12-23 14:2x)
+**HIS, 14:13:** "remember the soundscape idea, sound can come from reving the car you have chosen, starting it up. And then, i had this idea, that when hub is open, it can reroute spotify or user files music in the ub through real speakers being placed down that emit sound that reverberates around the space."
+**HIS, 12-22 15:08, whole in** `librarian/2026-12-22.md:189`: a model that makes the sound flow through the world and reverb right, for the cars and for his own music low in the background.
+
+## READ FIRST
+His words; `librarian/2026-12-22.md:184-196`; `loop/map_hub_world_all_out_2026-12-22-D.md`, last section (what blackbox solved about engine sounds); `consonance/src-tauri/src/capture_audio.rs` and `listen.rs` (one program's sound taken on Windows, already built for Listen).
+
+## What it is: one room for sound, any number of sources
+Sources: the chosen car (start, idle, rev, off) at its engine and exhaust; speakers standing in the hub; later wind, water, his own track. Each has a place, gets quieter with distance, is dulled behind concrete, and sends a share to the room's echo. The echo comes from the hub's own shape and changes as you go from the ring to the spiral, the roof and outside.
+
+## The music, three ways in
+| | how | state |
+|---|---|---|
+| his files or a player's folder | the app reads and plays them through the speakers | clean, no one to ask: **first** |
+| any program's sound (Spotify, a browser) | Windows hands us that one program's sound (needs build 20348 or later, Microsoft's page) | possible. **The catch:** the program is also heard straight from his headphones, so it must be made silent there while we still get it. Whether the copy is taken before or after a program's mute was NOT settled by a search: one test tells |
+| Spotify's own tools | - | their developer policy forbids mixing or overlapping their music with other sound (developer.spotify.com/policy). So not for the app others download, on what I read; not read whole |
+
+## Must do
+- **S1** Turn the camera: the car and each speaker stay where they stand. *A recorded pass: level left and right follow the angle.*
+- **S2** The echo in the ring, in the spiral and outside are three different ones, and the way between has no step.
+- **S3** Start, idle, two revs, off: no click, no gap, the pitch follows the revs. From the player's own installed car, never copied or shipped.
+- **S4** Nothing plays until he turns it on; the volume is one slider; it stops when the hub is hidden or a game starts.
+- **S5** It costs the picture nothing: under 0.2 ms of the page's time a frame, sound worked out on its own thread.
+**Standard way:** the browser's own sound engine places sources in space and lays a recorded or worked-out echo over them; several sources share a few echoes, one a zone (MDN, "Web audio spatialization basics" and ConvolverNode; a search's summary, not opened).
+**Wrong if** it sounds like a filter over the music and not like speakers in a hall; or the engine sounds like a loop.
+
+## Order
+1. **Silent work, can go now:** which of his T-180s' sound banks read cleanly and which have a starter (read only, labels only); the echo of the hub worked out from its shape; the player for files and the speakers' places. All checked in sound files, **nothing played on his machine.**
+2. **One page for his ears:** one car with start and rev, two speakers with one track of the room's own making, walk between them. He listens. If he doesn't like it, stop.
+3. The Windows test: a quiet tone in a program of ours, muted, is it still in the copy? Then any program's sound as a source.
+4. Into the hub, after the speed work: speakers as real objects in the room, the start button, the slider.
+**His:** which track of his; whether it may be in the public app (anyone could take the file). Neither stops 1 and 2.
+TIER: check it — seen at once: yes; cheap to undo: yes
