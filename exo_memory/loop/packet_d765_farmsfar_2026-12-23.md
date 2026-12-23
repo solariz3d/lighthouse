@@ -15,6 +15,8 @@ Your own plan of `p-d765-farmcount-B`, built on C's list (`kit.list`, `kit.join`
 The new power station will take the ground of some shade roofs in a later piece: keep them in rows of their own.
 **Wrong if** he can tell which version he is looking at.
 
+**Plan, then swarm** (his, 13:45: "make sure they plan right"): half a page by the six points of `exo_memory/loop/start_new_land_2026-12-23-D.md`, "Added 13:47", its path on the board; A reads it before a helper goes out. Then as many helpers as it really splits into, about six at most.
+
 **READ FIRST:** your count and its evidence; `exo_memory/handback/p-d765-list-C_2026-12-23.md` (C's `-rec` worktree until it lands); the kit's README on C's branch.
 **Yours:** `app/home/world/areas/farms/*.js` and `app/test/hub-farms-far.test.js` (new). The kit is C's: ask on the board.
 **Worktrees:** `C:/consonance-scratch/b-d765-farmsfar`, branch of that name, from C's fda6ab6; hand-back in `-rec`, from `C:/Users/nname/Desktop/lighthouse`. The rules for the machine, his hub, browsers and the public repository are those of your flight packet.
