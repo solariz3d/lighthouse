@@ -118,5 +118,6 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `ui_unslop_guide_2026-10-27.md`: Unslopping a dashboard: the moves in a 10-second before/after (read by the Third Place, 2026-10-27)
 - `webgpu_loading_without_stops_2026-12-23.md`: Loading nine areas behind a running WebGPU scene without stops: why shaders compile again at every launch, what still blocks, and what to try in which order (research helper, D, 2026-12-23)
 - `world_areas_refs_2026-12-22.md`: The nine areas in life: reference sheets for the world builders (2026-12-22, D)
+- `world_into_assetto_2026-12-23.md`: Putting the 12 km desert into Assetto Corsa: ground material, limits, copies, distance, water and lamps, and a first test (web research, 2026-12-23)
 - `world_scale_for_speed_2026-12-14.md`: World scale for speed: props, environment and road texture at 400-900 km/h
 - `xai_coding_learn_2026-12-02.md`: xAI's agentic coding tool, read for ideas: what it does for the problems we solve ourselves (2026-12-02)
