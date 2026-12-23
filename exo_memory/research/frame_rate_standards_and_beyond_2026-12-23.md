@@ -57,3 +57,9 @@ One sun, almost nothing moving, a camera mostly at rest or on known paths. Not p
 - Two lines of `fast_worlds_hub_and_game_2026-12-23.md` are corrected there today.
 
 **Least sure of:** the three lanes side by side; the browser's lane, 3 to 8 ms, which no source names or cures; the card at his window size (4.5 to 6.5 ms on D at 2560x1440, *sum*).
+
+## 7. What carries over to the game, and what does not (added 05:2x)
+**HIS, 05:26:** "how it will be drawn in assetto is another thing entirely, but the way i see it, the more efficient we make the world itself in the preview, the easier it should be to then optimize it even further within the assetto engine"
+- **Carries over** (it is in the world itself): fewer pieces, fewer materials, far places joined, simple far versions, small packed pictures, the list of what can be seen from the road.
+- **Stays in the hub** (it is in how three draws): still things left alone, the mirror's short list, sending only what changed, the recorded world, the far world as a picture.
+- **Runs the other way: copies.** The hub draws many copies of one shape in one draw. The game does that for the patch's trees and grass only (report 10, section 2); anything else copied becomes a piece each, or has to be joined. So a place can be cheap in the hub and dear in the game. **Every place gets both counts from the pack: draws in the hub, pieces in the game.**
