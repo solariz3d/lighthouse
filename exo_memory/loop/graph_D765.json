@@ -188,19 +188,6 @@
         "app/test/hub-shell.test.js",
         "app/test/world-loop.test.js"
       ]
-    },
-    {
-      "id": "felt",
-      "pane": "A",
-      "packet": "exo_memory/loop/packet_d765_felt_2026-12-23.md",
-      "handback": "exo_memory/handback/p-d765-felt-A_2026-12-23.md",
-      "allow": [
-        "consonance/benches/world/frame-times/felt.js",
-        "consonance/benches/world/frame-times/felt.test.js"
-      ],
-      "tests": [
-        "consonance/benches/world/frame-times/felt.test.js"
-      ]
     }
   ],
   "edges": [
