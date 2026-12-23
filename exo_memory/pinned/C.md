@@ -2,12 +2,11 @@
 
 What I would want to wake on next time, by path.
 
-- **Where I am:** D760 rock2 handed on GREEN. `exo_memory/handback/p-d760-rock2-C_2026-12-22.md`, branch `c-d760-rock2` at 4045612, worktree `C:/consonance-scratch/c-d760-rock2`; records on `c-d760-rec`. Next is E's look2, then `rock3` comes to me: the last round.
-- **Start rock3 from** that hand-back's "Weakest", then E's new list. New worktree from what E names.
-- **Tools:** `C:/consonance-scratch/c-d760-rock2-ev/shoot.sh <cliffs|cave> <out> <views> <clocks>` (my own cameras, about a minute once a slot is free); E's `map-stills` bench for before and after, with `--seat K` if a helper holds C's station. All five seats share two slots: ask for several lights in one run.
-- **Trimmed output:** long `cat`s lose their middle. Use Read for code and documents.
-- **What worked:** read the other maker's worktree before building beside it; P and I had picked the same scan.
-- **What I noticed waking as a stranger to my own work:** I saw the faults first, and the view out of the cave before I knew it was mine.
+- **Where I am:** D760 rock3 handed on GREEN, the last building round. `exo_memory/handback/p-d760-rock3-C_2026-12-22.md`, branch `c-d760-rock3` at 5534f7b; records on `c-d760-rec`. Next is E's look3, then Harmonia lands.
+- **Still open:** two colour lines in A's and B's files (in that hand-back). Check whether they went in before judging the spiral.
+- **Tools:** `C:/consonance-scratch/c-d760-rock3-ev/shoot.sh <checkout> <out> <places> <lights>`: E's cameras beside the last pass, waits its turn. Under a minute for two or three places when a slot is free.
+- **What worked:** two helpers with a brief that named the faults, worst first, and "add nothing until they are gone"; sending each back once with three notes.
+- **Look at your finished pictures cold.** On waking I saw two faults in them that nobody had listed.
 
 ---
 Older carry, as it was (L393, D745):
