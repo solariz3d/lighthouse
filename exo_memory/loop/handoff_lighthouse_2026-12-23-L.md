@@ -37,13 +37,12 @@ His word, 07:14: "you have half an hour more before we need to stop, so perhaps 
 1. **The pack:** a few masters, many copies, one list for the whole world. `loop/map_few_masters_many_copies_2026-12-23-L.md`. Its target is his, 06:46: "on laptop it should hit 240" (M4 in that file, 4.2 ms in each of three lanes). His other goal, for D: above 360 (05:09).
 2. Beside it, the even step: `loop/framerate_swarm_2026-12-23/5_smooth_not_just_fast.md`, item 1. His word on the L403 build on L: "it did run chunky by the way, not LAGGY but not 240hz smooth".
 3. **Before any timing figure:** write down the machine's power mode. On L the card was held to 80 W of 140 at 06:47.
-4. After that: the land made ready for the roads, then the dam, the river, the drive and the Ring, then the roads and the town. `loop/map_ring_drive_and_dam_2026-12-23-L.md`; new in it, his: T10, every car park is drawn for a T-180; T11, the Ring's road and its pool; T12, the canyon's tops all end at one height, which the new land must break up.
+4. After that: the land made ready for the roads, then the dam, the river, the drive and the Ring, then the roads and the town. `loop/map_ring_drive_and_dam_2026-12-23-L.md`; new in it, his: T10, every car park is drawn for a T-180; T11, the road goes straight up the middle and through the Ring, the water to its sides (settled by his drawing, 07:33; the marked picture is beside the private bundle); T12, the canyon's tops all end at one height, which the new land must break up.
 5. His world drawn in the track builder: `loop/plan_world_in_builder_2026-12-23-L.md`.
 6. **Held whole until the desert is done:** more hub worlds, where a player starts, the car park as the hub's start. `loop/idea_more_hub_worlds_2026-12-23.md`.
 
 ## His to answer (none of it blocks the pack)
 - The curved ramp, yes or no.
-- The Ring: his 07:21, the road runs into the pool. Round it (my lean) or over it on a real bridge: T11 in `loop/map_ring_drive_and_dam_2026-12-23-L.md`. Show him a picture of both first.
 - The dam's size: the land, the river and the roads wait on it. What feeds the lake, and how the town should feel.
 - The ultra review on the pack's branch before it lands: not decided. Only he can start one.
 - For the later worlds: is the tower's city driven or only seen; which Japan and what season; who picks the hub, the player or the track; is 1.5 m between parked cars enough.
