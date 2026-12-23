@@ -377,12 +377,21 @@ test('exo_memory/ has lost from the reading path ONLY the acknowledged departure
     'the departures are not exactly the acknowledged ones — a new file left the reading path, or an acknowledged ' +
     'one came back. If a new departure is deliberate, add it to ACKNOWLEDGED_DEPARTURES WITH its commit and ' +
     'reason; if it is not, it is the forgetting this instrument exists to catch.\n' + out);
-  const bytes = ACKNOWLEDGED_DEPARTURES.reduce((n, a) => n + a[2], 0);
   assert.strictEqual(got.forgotten, expected.length, `FORGOTTEN reads ${got.forgotten} files, not ${expected.length}\n` + out);
-  assert.strictEqual(got.forgottenBytes, bytes, `FORGOTTEN reads ${got.forgottenBytes} bytes, not ${bytes} — the acknowledged set's size moved\n` + out);
   const similar = got.departures.RENAMED_SIMILAR.map((x) => `${x.p} -> ${x.to}`).sort();
   assert.deepStrictEqual(similar, ACKNOWLEDGED_SIMILAR.map((a) => `${a[0]} -> ${a[1]}`).sort(),
     'the similarity-only renames are not exactly the acknowledged ones — add a deliberate one to ACKNOWLEDGED_SIMILAR WITH its commit\n' + out);
+});
+
+// Each entry is asked of git, not of the tool's byte total: the tool looks for a file's last text in the six newest commits that touched its
+// path, so once six merges lie over a deletion it counts 0 bytes (seen 2026-12-23 on two leads_lap2 files). This checks the commit as well.
+test('each acknowledged departure was deleted by the commit it names, at the size it names', () => {
+  const ask = ACKNOWLEDGED_DEPARTURES.flatMap(([p, commit]) => [`${commit}^:${p}`, `${commit}:${p}`]);
+  const said = execFileSync('git', ['cat-file', '--batch-check=%(objecttype) %(objectsize)'], { cwd: __dirname, input: ask.join('\n') + '\n', encoding: 'utf8' }).trim().split('\n');
+  ACKNOWLEDGED_DEPARTURES.forEach(([p, commit, bytes], i) => {
+    assert.strictEqual(said[2 * i], `blob ${bytes}`, `${p}: not ${bytes} bytes before ${commit}`);
+    assert.ok(said[2 * i + 1].endsWith(' missing'), `${p}: ${commit} did not delete it`);
+  });
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);
