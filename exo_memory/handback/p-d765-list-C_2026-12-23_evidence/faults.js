@@ -1,0 +1,20 @@
+const K='app/home/world/kit/';
+module.exports=[
+['same twice',K+'list.js',"r.tone = p.tone === undefined ? n :","r.tone = p.tone === undefined ? Math.random() :"],
+['turn the other way',K+'list.js',"[0, Math.sin((p.yaw ?? 0) / 2), 0,","[0, -Math.sin((p.yaw ?? 0) / 2), 0,"],
+['joined at another spot',K+'pack.js',"V.applyMatrix4(M).toArray(f, o);","V.applyMatrix4(M).addScalar(0.01).toArray(f, o);"],
+['tone by place in the list',K+'pack.js',"const tones = (rows, w = wide(rows)) =>","const tones = (rows0, w = wide(rows0), rows = rows0.map((r, i) => ({ ...r, tone: i }))) =>"],
+['joined tone by place',K+'pack.js',"by.get(mat).push({ g: p.geometry, M, tone: r.tone, home });","by.get(mat).push({ g: p.geometry, M, tone: sq.indexOf(r), home });"],
+['mirrored let through',K+'list.js',"if (!mirrored) fail(","if (false) fail("],
+['half turn left out',K+'list.js',"if (half === 1) r.turn = [-z, w, x, -y];",""],
+['rise dropped',K+'list.js',"+ rise * a",""],
+['not finite let through',K+'list.js',"if (!finite(r[k], n)) fail(","if (false) fail("],
+['missing master in the kit',K+'index.js',"if (!masters[of] || !masters[of].part || !masters[of].part.prims) throw","if (false) throw"],
+['missing master in the list',K+'list.js',"if (!r || !Object.hasOwn(list.masters, r.of)) fail(","if (false) fail("],
+['cut loses the middle',K+'list.js',"r.at[k] <= mid)","r.at[k] < mid - 1)"],
+['empty makes a list',K+'list.js',"const out = rows.length ? [rows] : [];","const out = [rows];"],
+['a piece too many',K+'index.js',"parts(set, all.lists || 1)","parts(set, all.lists || 2)"],
+['near goes from another middle',K+'pack.js',"l.position.copy(c); root.add(l);","l.position.copy(c).setY(0); root.add(l);"],
+['own material let through',K+'pack.js',"if (at && !mat.positionNode) throw","if (false) throw"],
+['height where it stands',K+'pack.js',"f[o + 12 + W] = V.y; V.applyMatrix4(M).toArray(f, o);","V.applyMatrix4(M).toArray(f, o); f[o + 12 + W] = V.y;"],
+];

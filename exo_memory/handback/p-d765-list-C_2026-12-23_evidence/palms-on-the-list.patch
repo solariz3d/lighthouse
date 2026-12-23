@@ -1,0 +1,23 @@
+diff --git a/app/home/world/areas/nuclear/index.js b/app/home/world/areas/nuclear/index.js
+index 7c695da..b4a1e14 100644
+--- a/app/home/world/areas/nuclear/index.js
++++ b/app/home/world/areas/nuclear/index.js
+@@ -11,7 +11,7 @@ import { PIPE } from '../links.js';
+ 
+ export async function build(ctx, place, kit) {
+   if (!kit) throw new Error('the nuclear plant needs the kit');
+-  const { THREE, TSL, land, light } = ctx, { partOf, geo } = await import('../../kit/index.js'), { mergeGeometries } = await import('../../../../vendor/three/addons/utils/BufferGeometryUtils.js'), owned = [], own = (x) => { owned.push(x); return x; };
++  const { THREE, TSL, land, light } = ctx, { partOf, geo, listOf } = await import('../../kit/index.js'), { mergeGeometries } = await import('../../../../vendor/three/addons/utils/BufferGeometryUtils.js'), owned = [], own = (x) => { owned.push(x); return x; };
+   const group = new THREE.Group(), y0 = place.y, W = (x, y, z) => { const [a, b] = toWorld(place, x, z); return [a, y0 + y, b]; };
+   // stood in its place now and not by the loader, so the shadow picture is taken of it there
+   group.position.set(place.x, place.y, place.z); group.rotation.y = yawOf(place); group.updateMatrixWorld(true);
+@@ -82,7 +82,8 @@ export async function build(ctx, place, kit) {
+   // what grows
+   const G = plants({ THREE, partOf, geo }), at = greenPlaces(); G.made.forEach(own);
+   // leaf, frond, reed and twig thin with the distance (the kit's green.js). No plant has a far version: a trunk and its stems are drawn whole wherever the plant is
+-  for (const [n, tile] of [['palm', 150], ['tree', 150], ['reed', 120], ['bush', 150]]) group.add(kit.many(G[n], at[n], { tile, thin: LEAVES, shadow: S, wear: GREEN_WEAR, cast: n === 'palm' || n === 'tree' ? undefined : false }));
++  group.add(kit.list(listOf({ palm: { places: at.palm, tile: 150 } }), { palm: { part: G.palm, lists: 3, thin: LEAVES, shadow: S, wear: GREEN_WEAR } }));
++  for (const [n, tile] of [['tree', 150], ['reed', 120], ['bush', 150]]) group.add(kit.many(G[n], at[n], { tile, thin: LEAVES, shadow: S, wear: GREEN_WEAR, cast: n === 'palm' || n === 'tree' ? undefined : false }));
+   await ctx.breathe();
+ 
+   const veil = own(steam({ THREE, TSL, light, towers: L.FANS.map((f) => { const [x, y, z] = W(f.x, L.FAN.h + 2, f.z); return { x, y, z }; }) })); world.add(veil.mesh);
