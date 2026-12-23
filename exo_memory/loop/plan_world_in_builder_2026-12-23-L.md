@@ -13,7 +13,7 @@
 
 ## Where D stopped (checked 01:3x)
 - The hub world is finished and green at `origin/e-d760-look3` ff2bcec: 135 commits ahead of T-180 main (d95215d), none behind. Its landing was ordered on D at 23:12 and is not in.
-- **L does not land it,** so two landers never hold one branch. New work starts from ff2bcec, and moves to main once D's landing is in. Look again before the first packet.
+- **It lands on L tonight** (his 01:37; `loop/note_d760_lands_on_L_2026-12-23.md`). New work starts from T-180 main once it is in. "Green" there means the 36 hub and world files; the full suite is the landing's.
 - The benches it needs (`world/frame-times`, `world/map-stills`) are on `origin/e-d760-rec`, not on main.
 
 ## What tonight's read adds (checked in the code at ff2bcec, unless marked)
