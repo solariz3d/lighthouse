@@ -93,3 +93,14 @@ Found when he said the ramp looked old. The program open on his screen since 13:
 - Read at about 13:30: our browser took 2.8 processor cores beside his hub's 2.9, on the same card (24 to 97 % in use). So part is ours and it is not known how much.
 - **No figure of ours has real cars in it.** Every sheet uses grey boxes, and no run has timed a change of car. On L, boxes of 30 draws added 4.0 ms a frame at the hub; what his cars cost is not known. That is the first suspect for the hub's own drops.
 - **Must:** the frame bench gets "change car" as a phase: each step from car to car, longest frame and frames over 8 ms, first visit and second. With boxes that carry real-size pictures, since plain boxes carry none. With his own cars (`--cars-from`, read only) only at his yes; asked 13:31.
+
+## Added 13:33: his hub and our figures do not agree, and that comes first
+**HIS, 13:30, the new hub, installed, on D:** "it runs horrible just gonna say it"
+- E's first two rounds on the same version (`C:/consonance-scratch/e-d765-out/round-1`, `round-2`; round 1 disturbed): a frame every 4.1 to 4.2 ms at the hub, grey boxes, camera standing, all places already in. About 240 a second. He does not see that.
+- **What his has and ours has not,** each to be tried alone, biggest first:
+  1. Real cars, and full pictures read and swapped in at every change of car for the chosen one and one either side (`world.js:70, :330-332`).
+  2. The first minute: he looks round while the nine places still load and shaders still build. Ours waits for all of it.
+  3. Our own load: about 2.8 processor cores beside his 2.9, on one card.
+  4. The installed window (web view, 360 Hz, full size), not a headless page.
+- **The piece, ahead of the plant, the farms and the pack:** one run that looks as bad as his. The hub opened as he opens it, turned and cars changed from the first second, frames kept. Then take the four away one at a time. No fix is written before a run is as bad as his.
+- **Wrong if** all four together still read smooth: then our way of measuring is at fault, and frames are read from the installed program itself.
