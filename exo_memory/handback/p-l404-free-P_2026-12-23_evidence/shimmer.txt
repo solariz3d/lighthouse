@@ -1,0 +1,18 @@
+open 15301 ms
+land as it was: 723 tiles, 1 materials
+was filmed 56693 ms
+land as it is now: 723 tiles, 2 materials
+now filmed 68245 ms
+map-south: control, the old way against the base's kept picture: NOT the same; new way the same as old: false
+  step 1 m, 12 frames: blinks was 51539, now 46188 (-10.38 %); change from frame to frame -1.566 %; pixels off between the two, a frame: 23671
+  places that blink only the old way 4783, only the new way 1297
+solartower-air: control, the old way against the base's kept picture: NOT the same; new way the same as old: false
+  step 0.5 m, 12 frames: blinks was 51123, now 49545 (-3.09 %); change from frame to frame -0.445 %; pixels off between the two, a frame: 6705
+  places that blink only the old way 1465, only the new way 282
+out: control, the old way against the base's kept picture: NOT the same; new way the same as old: false
+  step 0.1 m, 12 frames: blinks was 94466, now 94218 (-0.26 %); change from frame to frame -0.029 %; pixels off between the two, a frame: 1350
+  places that blink only the old way 231, only the new way 4
+path: control, the old way against the base's kept picture: NOT the same; new way the same as old: false
+  step 0.03 m, 12 frames: blinks was 173594, now 173588 (-0.00 %); change from frame to frame -0.001 %; pixels off between the two, a frame: 340
+  places that blink only the old way 7, only the new way 1
+page errors [] took 70523 ms
