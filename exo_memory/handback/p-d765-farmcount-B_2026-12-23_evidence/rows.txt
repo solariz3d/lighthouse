@@ -1,0 +1,376 @@
+map: whole 1626, without the farms 1351, so the farms 275; rows add up to 275; meshes 513, drawn 274; surfaces 43, drawn 32
+night: farms 275, rows 275
+
+thing | draws | drawn meshes of all | copies | surfaces drawn | triangles drawn | points drawn, all copies | far version | draws with no dot noon / night | dots noon (over 8) / night (over 8)
+sluice | 36 | 36 of 90 | 66 | kit-concrete-far+kit-painted-far | 5544 | 9702 | yes | 14 / 16 | 40 (4) / 29 (0)
+walls | 28 | 28 of 56 | 14 | kit-sandstone-far+kit-sand-far | 13112 | 26224 | yes | 0 / 0 | 2507 (1270) / 2475 (476)
+crates | 27 | 27 of 72 | 10 | kit-timber-far+kit-adobe-far+kit-painted-far | 840 | 1470 | yes | 12 / 16 | 22 (0) / 15 (0)
+tree_trunk | 24 | 24 of 24 | 724 | kit-timber | 70952 | 1368360 | thins | 3 / 6 | 77 (18) / 60 (0)
+tree_leaf | 24 | 24 of 24 | 724 | farm-leaf | 98464 | 3935664 | thins | 2 / 3 | 679 (443) / 669 (114)
+shed | 24 | 24 of 64 | 9 | kit-sandstone-far+kit-adobe-far+kit-timber-far | 1152 | 2052 | yes | 7 / 6 | 41 (25) / 42 (6)
+shade | 17 | 17 of 68 | 1017 | kit-painted-far | 158652 | 317304 | yes | 0 / 1 | 522 (350) / 504 (83)
+farm-step | 16 | 16 of 16 | 2568 | kit-sandstone | 30816 | 61632 | no | 1 / 3 | 49 (12) / 46 (0)
+palm_trunk | 16 | 16 of 16 | 108 | kit-timber | 20952 | 259200 | thins | 5 / 8 | 67 (27) / 61 (15)
+palm_leaf | 16 | 16 of 16 | 108 | farm-leaf | 28080 | 1122336 | thins | 2 / 2 | 101 (47) / 101 (33)
+farm-lamp | 12 | 12 of 12 | 6 | kit-timber+kit-steel+kit-painted | 864 | 1332 | no | 6 / 8 | 10 (0) / 4 (1)
+farm-crops | 6 | 6 of 6 | 6 | unnamed | 206960 | 148110 | no | 0 / 0 | 2304 (1780) / 2285 (791)
+tank | 6 | 6 of 15 | 3 | kit-concrete-far+kit-painted-far | 1038 | 1155 | yes | 2 / 3 | 5 (1) / 4 (1)
+Mesh | 5 | 4 of 4 | 4 | unnamed | 636 | 654 | no | 1 / 1 | 28 (15) / 26 (9)
+channels | 4 | 4 of 4 | 1 | kit-concrete+kit-timber | 15716 | 31432 | no | 1 / 0 | 670 (484) / 663 (25)
+lamp | 4 | 4 of 12 | 7 | kit-painted-far | 294 | 553 | yes | 1 / 2 | 8 (2) / 8 (1)
+pumphouse | 3 | 3 of 7 | 1 | kit-concrete-far+kit-sandstone-far+kit-painted-far | 168 | 324 | yes | 0 / 0 | 16 (9) / 18 (5)
+Mesh:kit-glow | 2 | 2 of 2 | 12 | kit-glow | 908 | 832 | no | 1 / 1 | 1 (0) / 2 (0)
+kit-apron-gravel | 1 | 1 of 1 | 1 | kit-gravel | 18818 | 9604 | no | 0 / 0 | 39 (14) / 37 (3)
+kit-shadow-on-land | 1 | 1 of 1 | 1 | unnamed | 266450 | 133956 | no | 0 / 0 | 2221 (1623) / 2228 (1522)
+farm-pools | 1 | 1 of 1 | 1 | farm-pools | 17296 | 9546 | no | 1 / 0 | 0 (0) / 228 (92)
+farm-water | 1 | 1 of 1 | 1 | unnamed | 1664 | 3328 | no | 0 / 0 | 44 (39) / 46 (20)
+farm-rooms | 1 | 1 of 1 | 1 | farm-rooms | 36 | 72 | no | 1 / 1 | 0 (0) / 0 (0)
+
+by surface, drawn: material | draws | things | points
+kit-painted-far | 30 | tank, crates, sluice | 5430
+kit-timber (thins) | 24 | tree_trunk | 1368360
+farm-leaf (thins) | 24 | tree_leaf | 3935664
+kit-concrete-far | 22 | pumphouse, tank, sluice | 5745
+kit-adobe-far | 17 | shed, crates | 456
+kit-timber-far | 17 | shed, crates | 2256
+kit-painted-far | 17 | shade | 317304
+kit-sandstone | 16 | farm-step | 61632
+kit-timber (thins) | 16 | palm_trunk | 259200
+farm-leaf (thins) | 16 | palm_leaf | 1122336
+kit-sandstone-far | 15 | walls, pumphouse | 17624
+kit-sand-far | 14 | walls | 8624
+kit-sandstone-far | 8 | shed | 540
+unnamed | 6 | farm-crops | 148110
+kit-painted-far | 4 | lamp | 553
+kit-timber | 4 | farm-lamp | 288
+kit-steel | 4 | farm-lamp | 576
+kit-painted | 4 | farm-lamp | 468
+kit-concrete | 2 | channels | 30856
+kit-timber | 2 | channels | 576
+unnamed (see-through) | 2 | Mesh | 552
+kit-gravel (see-through) | 1 | kit-apron-gravel | 9604
+unnamed (see-through) | 1 | kit-shadow-on-land | 133956
+farm-pools (see-through) | 1 | farm-pools | 9546
+unnamed | 1 | farm-water | 3328
+kit-painted-far | 1 | pumphouse | 252
+unnamed | 1 | Mesh | 34
+unnamed | 1 | Mesh | 34
+unnamed | 1 | Mesh | 34
+kit-glow | 1 | Mesh:kit-glow | 392
+kit-glow | 1 | Mesh:kit-glow | 440
+farm-rooms | 1 | farm-rooms | 72
+
+every draw
+1 | kit-apron-gravel | world-metres/kit-apron-gravel/ | kit-gravel | 1 | 18818 | 39/14 | 37/3
+1 | kit-shadow-on-land | world-metres/kit-shadow-on-land/ | unnamed | 1 | 266450 | 2221/1623 | 2228/1522
+1 | farm-pools | world-metres/farm-pools/ | farm-pools | 1 | 17296 | 0/0 | 228/92
+1 | walls | farm-walls-0-0/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 660 | 107/48 | 104/21
+1 | walls | farm-walls-0-0/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 88/19 | 90/4
+1 | walls | farm-walls-0-14/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 616 | 77/33 | 76/3
+1 | walls | farm-walls-0-14/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 76/40 | 76/22
+1 | walls | farm-walls-0-28/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 616 | 108/71 | 109/13
+1 | walls | farm-walls-0-28/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 96/58 | 94/12
+1 | walls | farm-walls-0-42/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 616 | 109/66 | 108/8
+1 | walls | farm-walls-0-42/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 86/48 | 85/22
+1 | walls | farm-walls-0-56/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 616 | 76/42 | 75/11
+1 | walls | farm-walls-0-56/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 85/65 | 83/31
+1 | walls | farm-walls-0-70/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 616 | 91/43 | 91/4
+1 | walls | farm-walls-0-70/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 99/41 | 100/25
+1 | walls | farm-walls-0-84/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 660 | 138/55 | 136/19
+1 | walls | farm-walls-0-84/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 99/35 | 100/30
+1 | walls | farm-walls-1-0/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 660 | 75/32 | 74/7
+1 | walls | farm-walls-1-0/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 79/23 | 77/5
+1 | walls | farm-walls-1-14/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 616 | 84/46 | 79/9
+1 | walls | farm-walls-1-14/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 75/29 | 72/15
+1 | walls | farm-walls-1-28/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 616 | 59/34 | 59/13
+1 | walls | farm-walls-1-28/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 79/43 | 80/21
+1 | walls | farm-walls-1-42/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 616 | 84/51 | 82/18
+1 | walls | farm-walls-1-42/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 81/38 | 81/18
+1 | walls | farm-walls-1-56/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 616 | 85/42 | 78/10
+1 | walls | farm-walls-1-56/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 85/39 | 85/25
+1 | walls | farm-walls-1-70/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 616 | 73/43 | 73/18
+1 | walls | farm-walls-1-70/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 94/45 | 91/33
+1 | walls | farm-walls-1-84/farm-walls-far/farm-walls-far-sandstone/ | kit-sandstone-far | 1 | 660 | 121/83 | 121/23
+1 | walls | farm-walls-1-84/farm-walls-far/farm-walls-far-soil/ | kit-sand-far | 1 | 308 | 98/58 | 96/36
+1 | channels | farm-channels-0/farm-channels-0-concrete/ | kit-concrete | 1 | 7714 | 352/248 | 350/11
+1 | channels | farm-channels-0/farm-channels-0-timber/ | kit-timber | 1 | 144 | 1/0 | 2/0
+1 | channels | farm-channels-1/farm-channels-1-concrete/ | kit-concrete | 1 | 7714 | 317/236 | 310/14
+1 | channels | farm-channels-1/farm-channels-1-timber/ | kit-timber | 1 | 144 | 0/0 | 1/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 78 | 936 | 1/0 | 0/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 189 | 2268 | 7/2 | 6/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 171 | 2052 | 2/0 | 4/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 66 | 792 | 2/1 | 2/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 102 | 1224 | 5/0 | 4/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 282 | 3384 | 6/4 | 6/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 282 | 3384 | 2/0 | 1/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 114 | 1368 | 2/0 | 4/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 78 | 936 | 4/1 | 0/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 183 | 2196 | 3/1 | 2/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 183 | 2196 | 3/1 | 5/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 78 | 936 | 4/1 | 3/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 102 | 1224 | 2/0 | 1/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 288 | 3456 | 3/1 | 4/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 270 | 3240 | 3/0 | 4/0
+1 | farm-step | farm-step-many/farm-step/farm-step-sandstone/ | kit-sandstone | 102 | 1224 | 0/0 | 0/0
+1 | farm-water | farm-water/ | unnamed | 1 | 1664 | 44/39 | 46/20
+2 | Mesh | Mesh/ | unnamed | 1 | 540 | 26/15 | 24/9
+1 | farm-crops | farm-crops/ | unnamed | 1 | 35960 | 397/277 | 394/121
+1 | farm-crops | farm-crops/ | unnamed | 1 | 34344 | 418/320 | 411/103
+1 | farm-crops | farm-crops/ | unnamed | 1 | 32048 | 464/340 | 461/192
+1 | farm-crops | farm-crops/ | unnamed | 1 | 35392 | 285/227 | 284/83
+1 | farm-crops | farm-crops/ | unnamed | 1 | 33424 | 358/303 | 356/140
+1 | farm-crops | farm-crops/ | unnamed | 1 | 35792 | 382/313 | 379/152
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 9 | 1746 | 10/4 | 11/4
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 5 | 970 | 0/0 | 0/0
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 6 | 1164 | 1/0 | 0/0
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 9 | 1746 | 9/4 | 9/1
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 10 | 1940 | 13/7 | 15/5
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 3 | 582 | 0/0 | 0/0
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 8 | 1552 | 14/8 | 13/4
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 4 | 776 | 0/0 | 0/0
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 8 | 1552 | 4/3 | 2/1
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 6 | 1164 | 0/0 | 0/0
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 7 | 1358 | 2/0 | 1/0
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 6 | 1164 | 7/1 | 7/0
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 10 | 1940 | 4/0 | 3/0
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 5 | 970 | 1/0 | 0/0
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 5 | 970 | 2/0 | 0/0
+1 | palm_trunk | palm_trunk-many/palm_trunk/palm_trunk-timber/ | kit-timber | 7 | 1358 | 0/0 | 0/0
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 9 | 2340 | 10/5 | 10/4
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 5 | 1300 | 0/0 | 1/0
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 6 | 1560 | 1/0 | 1/0
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 9 | 2340 | 11/8 | 12/3
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 10 | 2600 | 16/8 | 18/6
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 3 | 780 | 2/0 | 1/0
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 8 | 2080 | 13/7 | 13/6
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 4 | 1040 | 0/0 | 0/0
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 8 | 2080 | 11/4 | 10/2
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 6 | 1560 | 1/0 | 2/0
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 7 | 1820 | 12/5 | 11/2
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 6 | 1560 | 5/3 | 5/3
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 10 | 2600 | 13/5 | 14/6
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 5 | 1300 | 2/2 | 2/1
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 5 | 1300 | 1/0 | 0/0
+1 | palm_leaf | palm_leaf-many/palm_leaf/palm_leaf-painted/ | farm-leaf | 7 | 1820 | 3/0 | 1/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 23 | 2254 | 4/1 | 2/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 24 | 2352 | 2/1 | 2/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 33 | 3234 | 4/1 | 3/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 39 | 3822 | 4/1 | 4/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 28 | 2744 | 1/0 | 1/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 28 | 2744 | 0/0 | 0/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 19 | 1862 | 1/0 | 2/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 37 | 3626 | 6/3 | 6/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 25 | 2450 | 1/0 | 0/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 22 | 2156 | 4/0 | 2/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 38 | 3724 | 10/0 | 9/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 31 | 3038 | 1/0 | 0/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 10 | 980 | 2/0 | 1/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 20 | 1960 | 2/0 | 0/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 48 | 4704 | 5/3 | 4/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 52 | 5096 | 12/2 | 8/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 25 | 2450 | 3/0 | 1/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 29 | 2842 | 2/0 | 1/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 17 | 1666 | 1/1 | 1/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 59 | 5782 | 4/1 | 3/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 33 | 3234 | 0/0 | 0/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 14 | 1372 | 2/1 | 2/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 44 | 4312 | 6/3 | 8/0
+1 | tree_trunk | tree_trunk-many/tree_trunk/tree_trunk-timber/ | kit-timber | 26 | 2548 | 0/0 | 0/0
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 23 | 3128 | 23/16 | 22/6
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 24 | 3264 | 36/21 | 33/3
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 33 | 4488 | 41/16 | 38/7
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 39 | 5304 | 58/32 | 56/6
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 28 | 3808 | 9/1 | 10/0
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 28 | 3808 | 9/0 | 10/1
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 19 | 2584 | 25/16 | 25/4
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 37 | 5032 | 55/33 | 52/6
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 25 | 3400 | 0/0 | 0/0
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 22 | 2992 | 32/18 | 32/6
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 38 | 5168 | 50/33 | 51/14
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 31 | 4216 | 0/0 | 0/0
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 10 | 1360 | 12/10 | 13/4
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 20 | 2720 | 22/16 | 23/3
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 48 | 6528 | 52/36 | 53/10
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 52 | 7072 | 62/51 | 62/15
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 25 | 3400 | 12/6 | 12/1
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 29 | 3944 | 1/0 | 0/0
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 17 | 2312 | 23/19 | 23/7
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 59 | 8024 | 71/53 | 70/9
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 33 | 4488 | 4/2 | 5/0
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 14 | 1904 | 24/16 | 23/3
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 44 | 5984 | 57/48 | 55/9
+1 | tree_leaf | tree_leaf-many/tree_leaf/tree_leaf-painted/ | farm-leaf | 26 | 3536 | 1/0 | 1/0
+1 | pumphouse | pumphouse/pumphouse_far/pumphouse_far-concrete/ | kit-concrete-far | 1 | 24 | 9/6 | 10/5
+1 | pumphouse | pumphouse/pumphouse_far/pumphouse_far-sandstone/ | kit-sandstone-far | 1 | 12 | 5/3 | 6/0
+1 | pumphouse | pumphouse/pumphouse_far/pumphouse_far-painted/ | kit-painted-far | 1 | 132 | 2/0 | 2/0
+1 | tank | tank/tank_far/tank_far-concrete/ | kit-concrete-far | 1 | 308 | 0/0 | 1/0
+1 | tank | tank/tank_far/tank_far-painted/ | kit-painted-far | 1 | 38 | 1/0 | 1/0
+1 | Mesh | Mesh/ | unnamed | 1 | 32 | 1/0 | 1/0
+1 | tank | tank/tank_far/tank_far-concrete/ | kit-concrete-far | 1 | 308 | 1/0 | 0/0
+1 | tank | tank/tank_far/tank_far-painted/ | kit-painted-far | 1 | 38 | 1/0 | 0/0
+1 | Mesh | Mesh/ | unnamed | 1 | 32 | 1/0 | 0/0
+1 | tank | tank/tank_far/tank_far-concrete/ | kit-concrete-far | 1 | 308 | 2/1 | 2/1
+1 | tank | tank/tank_far/tank_far-painted/ | kit-painted-far | 1 | 38 | 0/0 | 0/0
+1 | Mesh | Mesh/ | unnamed | 1 | 32 | 0/0 | 1/0
+1 | shed | shed-many/shed/shed_far/shed_far-sandstone/ | kit-sandstone-far | 1 | 44 | 2/2 | 2/0
+1 | shed | shed-many/shed/shed_far/shed_far-adobe/ | kit-adobe-far | 1 | 12 | 2/2 | 2/1
+1 | shed | shed-many/shed/shed_far/shed_far-timber/ | kit-timber-far | 1 | 72 | 2/0 | 1/0
+1 | shed | shed-many/shed/shed_far/shed_far-sandstone/ | kit-sandstone-far | 2 | 88 | 6/6 | 7/1
+1 | shed | shed-many/shed/shed_far/shed_far-adobe/ | kit-adobe-far | 2 | 24 | 1/0 | 1/0
+1 | shed | shed-many/shed/shed_far/shed_far-timber/ | kit-timber-far | 2 | 144 | 2/1 | 2/2
+1 | shed | shed-many/shed/shed_far/shed_far-sandstone/ | kit-sandstone-far | 1 | 44 | 3/2 | 3/0
+1 | shed | shed-many/shed/shed_far/shed_far-adobe/ | kit-adobe-far | 1 | 12 | 2/0 | 0/0
+1 | shed | shed-many/shed/shed_far/shed_far-timber/ | kit-timber-far | 1 | 72 | 2/0 | 1/0
+1 | shed | shed-many/shed/shed_far/shed_far-sandstone/ | kit-sandstone-far | 1 | 44 | 5/3 | 4/0
+1 | shed | shed-many/shed/shed_far/shed_far-adobe/ | kit-adobe-far | 1 | 12 | 0/0 | 0/0
+1 | shed | shed-many/shed/shed_far/shed_far-timber/ | kit-timber-far | 1 | 72 | 1/0 | 2/0
+1 | shed | shed-many/shed/shed_far/shed_far-sandstone/ | kit-sandstone-far | 1 | 44 | 4/4 | 4/0
+1 | shed | shed-many/shed/shed_far/shed_far-adobe/ | kit-adobe-far | 1 | 12 | 2/1 | 2/0
+1 | shed | shed-many/shed/shed_far/shed_far-timber/ | kit-timber-far | 1 | 72 | 0/0 | 0/0
+1 | shed | shed-many/shed/shed_far/shed_far-sandstone/ | kit-sandstone-far | 1 | 44 | 0/0 | 0/0
+1 | shed | shed-many/shed/shed_far/shed_far-adobe/ | kit-adobe-far | 1 | 12 | 0/0 | 1/0
+1 | shed | shed-many/shed/shed_far/shed_far-timber/ | kit-timber-far | 1 | 72 | 0/0 | 1/0
+1 | shed | shed-many/shed/shed_far/shed_far-sandstone/ | kit-sandstone-far | 1 | 44 | 4/3 | 6/1
+1 | shed | shed-many/shed/shed_far/shed_far-adobe/ | kit-adobe-far | 1 | 12 | 0/0 | 1/0
+1 | shed | shed-many/shed/shed_far/shed_far-timber/ | kit-timber-far | 1 | 72 | 1/1 | 1/1
+1 | shed | shed-many/shed/shed_far/shed_far-sandstone/ | kit-sandstone-far | 1 | 44 | 1/0 | 0/0
+1 | shed | shed-many/shed/shed_far/shed_far-adobe/ | kit-adobe-far | 1 | 12 | 0/0 | 0/0
+1 | shed | shed-many/shed/shed_far/shed_far-timber/ | kit-timber-far | 1 | 72 | 1/0 | 1/0
+1 | crates | crates-many/crates/crates_far/crates_far-timber/ | kit-timber-far | 1 | 48 | 0/0 | 1/0
+1 | crates | crates-many/crates/crates_far/crates_far-adobe/ | kit-adobe-far | 1 | 12 | 0/0 | 2/0
+1 | crates | crates-many/crates/crates_far/crates_far-painted/ | kit-painted-far | 1 | 24 | 0/0 | 1/0
+1 | crates | crates-many/crates/crates_far/crates_far-timber/ | kit-timber-far | 2 | 96 | 1/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-adobe/ | kit-adobe-far | 2 | 24 | 0/0 | 1/0
+1 | crates | crates-many/crates/crates_far/crates_far-painted/ | kit-painted-far | 2 | 48 | 0/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-timber/ | kit-timber-far | 1 | 48 | 1/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-adobe/ | kit-adobe-far | 1 | 12 | 1/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-painted/ | kit-painted-far | 1 | 24 | 2/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-timber/ | kit-timber-far | 1 | 48 | 3/0 | 2/0
+1 | crates | crates-many/crates/crates_far/crates_far-adobe/ | kit-adobe-far | 1 | 12 | 1/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-painted/ | kit-painted-far | 1 | 24 | 0/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-timber/ | kit-timber-far | 1 | 48 | 3/0 | 1/0
+1 | crates | crates-many/crates/crates_far/crates_far-adobe/ | kit-adobe-far | 1 | 12 | 1/0 | 3/0
+1 | crates | crates-many/crates/crates_far/crates_far-painted/ | kit-painted-far | 1 | 24 | 0/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-timber/ | kit-timber-far | 1 | 48 | 0/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-adobe/ | kit-adobe-far | 1 | 12 | 0/0 | 1/0
+1 | crates | crates-many/crates/crates_far/crates_far-painted/ | kit-painted-far | 1 | 24 | 0/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-timber/ | kit-timber-far | 1 | 48 | 1/0 | 1/0
+1 | crates | crates-many/crates/crates_far/crates_far-adobe/ | kit-adobe-far | 1 | 12 | 1/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-painted/ | kit-painted-far | 1 | 24 | 2/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-timber/ | kit-timber-far | 1 | 48 | 0/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-adobe/ | kit-adobe-far | 1 | 12 | 2/0 | 1/0
+1 | crates | crates-many/crates/crates_far/crates_far-painted/ | kit-painted-far | 1 | 24 | 0/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-timber/ | kit-timber-far | 1 | 48 | 1/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-adobe/ | kit-adobe-far | 1 | 12 | 1/0 | 0/0
+1 | crates | crates-many/crates/crates_far/crates_far-painted/ | kit-painted-far | 1 | 24 | 1/0 | 1/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 3 | 108 | 3/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 3 | 144 | 0/0 | 1/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 5 | 180 | 1/1 | 1/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 5 | 240 | 4/0 | 2/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 3 | 108 | 1/0 | 1/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 3 | 144 | 0/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 3 | 108 | 1/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 3 | 144 | 0/0 | 1/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 5 | 180 | 0/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 5 | 240 | 1/0 | 1/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 3 | 108 | 2/0 | 2/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 3 | 144 | 0/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 3 | 108 | 0/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 3 | 144 | 0/0 | 1/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 5 | 180 | 1/0 | 2/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 5 | 240 | 1/0 | 2/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 3 | 108 | 0/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 3 | 144 | 1/0 | 1/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 3 | 108 | 2/0 | 2/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 3 | 144 | 1/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 5 | 180 | 2/2 | 2/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 5 | 240 | 0/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 3 | 108 | 2/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 3 | 144 | 5/1 | 2/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 3 | 108 | 2/0 | 1/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 3 | 144 | 0/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 5 | 180 | 2/0 | 2/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 5 | 240 | 3/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 3 | 108 | 1/0 | 2/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 3 | 144 | 1/0 | 1/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 3 | 108 | 0/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 3 | 144 | 0/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 5 | 180 | 2/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 5 | 240 | 0/0 | 0/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-concrete/ | kit-concrete-far | 3 | 108 | 0/0 | 1/0
+1 | sluice | sluice-many/sluice/sluice_far/sluice_far-painted/ | kit-painted-far | 3 | 144 | 1/0 | 1/0
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 24 | 3744 | 13/7 | 12/7
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 33 | 5148 | 16/11 | 15/3
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 32 | 4992 | 23/15 | 21/3
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 77 | 12012 | 50/35 | 50/10
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 40 | 6240 | 1/0 | 0/0
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 36 | 5616 | 24/19 | 24/4
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 28 | 4368 | 20/18 | 19/0
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 68 | 10608 | 38/25 | 38/8
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 20 | 3120 | 10/3 | 8/0
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 64 | 9984 | 39/23 | 38/3
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 90 | 14040 | 43/26 | 42/4
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 114 | 17784 | 60/42 | 59/10
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 88 | 13728 | 17/9 | 14/4
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 112 | 17472 | 49/39 | 46/8
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 16 | 2496 | 23/10 | 24/2
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 79 | 12324 | 32/24 | 32/6
+1 | shade | shade-many/shade/shade_far/shade_far-painted/ | kit-painted-far | 96 | 14976 | 64/44 | 62/11
+1 | lamp | lamp-many/lamp/lamp_far/lamp_far-painted/ | kit-painted-far | 2 | 84 | 2/1 | 3/1
+1 | lamp | lamp-many/lamp/lamp_far/lamp_far-painted/ | kit-painted-far | 1 | 42 | 1/0 | 0/0
+1 | lamp | lamp-many/lamp/lamp_far/lamp_far-painted/ | kit-painted-far | 2 | 84 | 0/0 | 0/0
+1 | lamp | lamp-many/lamp/lamp_far/lamp_far-painted/ | kit-painted-far | 2 | 84 | 5/1 | 5/0
+1 | Mesh:kit-glow | Mesh/ | kit-glow | 7 | 308 | 1/0 | 0/0
+1 | farm-lamp | farm-lamp-many/farm-lamp/farm-lamp-timber/ | kit-timber | 1 | 24 | 3/0 | 1/1
+1 | farm-lamp | farm-lamp-many/farm-lamp/farm-lamp-steel/ | kit-steel | 1 | 48 | 0/0 | 0/0
+1 | farm-lamp | farm-lamp-many/farm-lamp/farm-lamp-painted/ | kit-painted | 1 | 72 | 1/0 | 1/0
+1 | farm-lamp | farm-lamp-many/farm-lamp/farm-lamp-timber/ | kit-timber | 2 | 48 | 0/0 | 0/0
+1 | farm-lamp | farm-lamp-many/farm-lamp/farm-lamp-steel/ | kit-steel | 2 | 96 | 1/0 | 1/0
+1 | farm-lamp | farm-lamp-many/farm-lamp/farm-lamp-painted/ | kit-painted | 2 | 144 | 0/0 | 0/0
+1 | farm-lamp | farm-lamp-many/farm-lamp/farm-lamp-timber/ | kit-timber | 1 | 24 | 3/0 | 0/0
+1 | farm-lamp | farm-lamp-many/farm-lamp/farm-lamp-steel/ | kit-steel | 1 | 48 | 1/0 | 1/0
+1 | farm-lamp | farm-lamp-many/farm-lamp/farm-lamp-painted/ | kit-painted | 1 | 72 | 1/0 | 0/0
+1 | farm-lamp | farm-lamp-many/farm-lamp/farm-lamp-timber/ | kit-timber | 2 | 48 | 0/0 | 0/0
+1 | farm-lamp | farm-lamp-many/farm-lamp/farm-lamp-steel/ | kit-steel | 2 | 96 | 0/0 | 0/0
+1 | farm-lamp | farm-lamp-many/farm-lamp/farm-lamp-painted/ | kit-painted | 2 | 144 | 0/0 | 0/0
+1 | Mesh:kit-glow | Mesh/ | kit-glow | 5 | 600 | 0/0 | 2/0
+1 | farm-rooms | farm-rooms/ | farm-rooms | 1 | 36 | 0/0 | 0/0
+
+THE PLAN: how | surface | things | draws now | draws then | points if joined
+alone | kit-gravel | kit-apron-gravel | 1 | 1 | -
+alone | kit-shadow-on-land | kit-shadow-on-land | 1 | 1 | -
+alone | farm-pools | farm-pools | 1 | 1 | -
+alone | farm-water | farm-water | 1 | 1 | -
+alone | kit-concrete-far | tank | 1 | 1 | -
+alone | kit-painted-far | tank | 1 | 1 | -
+alone | kit-concrete-far | tank | 1 | 1 | -
+alone | kit-painted-far | tank | 1 | 1 | -
+alone | kit-concrete-far | tank | 1 | 1 | -
+alone | kit-painted-far | tank | 1 | 1 | -
+alone | farm-rooms | farm-rooms | 1 | 1 | -
+joined | kit-painted-far | crates, sluice | 27 | 1 | 5220
+joined | kit-concrete-far | pumphouse, sluice | 19 | 1 | 4800
+joined | kit-adobe-far | shed, crates | 17 | 1 | 456
+joined | kit-timber-far | shed, crates | 17 | 1 | 2256
+joined | kit-sandstone-far | walls, pumphouse | 15 | 1 | 17624
+joined | kit-sand-far | walls | 14 | 1 | 8624
+joined | kit-sandstone-far | shed | 8 | 1 | 540
+joined | farm-crops | farm-crops | 6 | 1 | 148110
+joined | kit-painted-far | lamp | 4 | 1 | 553
+joined | kit-timber | farm-lamp | 4 | 1 | 288
+joined | kit-steel | farm-lamp | 4 | 1 | 576
+joined | kit-painted | farm-lamp | 4 | 1 | 468
+joined | Mesh | Mesh | 3 | 1 | 102
+joined | kit-concrete | channels | 2 | 1 | 30856
+joined | kit-timber | channels | 2 | 1 | 576
+joined | Mesh | Mesh | 2 | 2 | 552
+joined | kit-painted-far | pumphouse | 1 | 1 | 252
+joined | kit-glow | Mesh:kit-glow | 1 | 1 | 392
+joined | kit-glow | Mesh:kit-glow | 1 | 1 | 440
+list | kit-timber | tree_trunk | 24 | 1 | -
+list | farm-leaf | tree_leaf | 24 | 1 | -
+list | kit-painted-far | shade | 17 | 1 | -
+list | kit-sandstone | farm-step | 16 | 1 | -
+list | kit-timber | palm_trunk | 16 | 1 | -
+list | farm-leaf | palm_leaf | 16 | 1 | -
+now {"list":113,"joined":151,"alone":11} [33m275[39m -> then {"list":6,"joined":20,"alone":11} [33m37[39m | joined points [33m222685[39m

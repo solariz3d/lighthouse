@@ -1,0 +1,100 @@
+map: whole 1626, without the farms 1351, so the farms 275; rows add up to 275; meshes 513, drawn 274; surfaces 43, drawn 32
+night: farms 275, rows 275
+
+thing | draws | drawn meshes of all | copies | surfaces drawn | triangles drawn | points drawn, all copies | far version | draws with no dot noon / night | dots noon (over 8) / night (over 8)
+sluice | 36 | 36 of 90 | 66 | kit-concrete-far+kit-painted-far | 5544 | 9702 | yes | 14 / 16 | 40 (4) / 29 (0)
+walls | 28 | 28 of 56 | 14 | kit-sandstone-far+kit-sand-far | 13112 | 26224 | yes | 0 / 0 | 2507 (1270) / 2475 (476)
+crates | 27 | 27 of 72 | 10 | kit-timber-far+kit-adobe-far+kit-painted-far | 840 | 1470 | yes | 12 / 16 | 22 (0) / 15 (0)
+tree_trunk | 24 | 24 of 24 | 724 | kit-timber | 70952 | 1368360 | thins | 3 / 6 | 77 (18) / 60 (0)
+tree_leaf | 24 | 24 of 24 | 724 | farm-leaf | 98464 | 3935664 | thins | 2 / 3 | 679 (443) / 669 (114)
+shed | 24 | 24 of 64 | 9 | kit-sandstone-far+kit-adobe-far+kit-timber-far | 1152 | 2052 | yes | 7 / 6 | 41 (25) / 42 (6)
+shade | 17 | 17 of 68 | 1017 | kit-painted-far | 158652 | 317304 | yes | 0 / 1 | 522 (350) / 504 (83)
+farm-step | 16 | 16 of 16 | 2568 | kit-sandstone | 30816 | 61632 | no | 1 / 3 | 49 (12) / 46 (0)
+palm_trunk | 16 | 16 of 16 | 108 | kit-timber | 20952 | 259200 | thins | 5 / 8 | 67 (27) / 61 (15)
+palm_leaf | 16 | 16 of 16 | 108 | farm-leaf | 28080 | 1122336 | thins | 2 / 2 | 101 (47) / 101 (33)
+farm-lamp | 12 | 12 of 12 | 6 | kit-timber+kit-steel+kit-painted | 864 | 1332 | no | 6 / 8 | 10 (0) / 4 (1)
+farm-crops | 6 | 6 of 6 | 6 | unnamed | 206960 | 148110 | no | 0 / 0 | 2304 (1780) / 2285 (791)
+tank | 6 | 6 of 15 | 3 | kit-concrete-far+kit-painted-far | 1038 | 1155 | yes | 2 / 3 | 5 (1) / 4 (1)
+Mesh | 5 | 4 of 4 | 4 | unnamed | 636 | 654 | no | 1 / 1 | 28 (15) / 26 (9)
+channels | 4 | 4 of 4 | 1 | kit-concrete+kit-timber | 15716 | 31432 | no | 1 / 0 | 670 (484) / 663 (25)
+lamp | 4 | 4 of 12 | 7 | kit-painted-far | 294 | 553 | yes | 1 / 2 | 8 (2) / 8 (1)
+pumphouse | 3 | 3 of 7 | 1 | kit-concrete-far+kit-sandstone-far+kit-painted-far | 168 | 324 | yes | 0 / 0 | 16 (9) / 18 (5)
+Mesh:kit-glow | 2 | 2 of 2 | 12 | kit-glow | 908 | 832 | no | 1 / 1 | 1 (0) / 2 (0)
+kit-apron-gravel | 1 | 1 of 1 | 1 | kit-gravel | 18818 | 9604 | no | 0 / 0 | 39 (14) / 37 (3)
+kit-shadow-on-land | 1 | 1 of 1 | 1 | unnamed | 266450 | 133956 | no | 0 / 0 | 2221 (1623) / 2228 (1522)
+farm-pools | 1 | 1 of 1 | 1 | farm-pools | 17296 | 9546 | no | 1 / 0 | 0 (0) / 228 (92)
+farm-water | 1 | 1 of 1 | 1 | unnamed | 1664 | 3328 | no | 0 / 0 | 44 (39) / 46 (20)
+farm-rooms | 1 | 1 of 1 | 1 | farm-rooms | 36 | 72 | no | 1 / 1 | 0 (0) / 0 (0)
+
+by surface, drawn: material | draws | things | points
+kit-painted-far | 30 | tank, crates, sluice | 5430
+kit-timber (thins) | 24 | tree_trunk | 1368360
+farm-leaf (thins) | 24 | tree_leaf | 3935664
+kit-concrete-far | 22 | pumphouse, tank, sluice | 5745
+kit-adobe-far | 17 | shed, crates | 456
+kit-timber-far | 17 | shed, crates | 2256
+kit-painted-far | 17 | shade | 317304
+kit-sandstone | 16 | farm-step | 61632
+kit-timber (thins) | 16 | palm_trunk | 259200
+farm-leaf (thins) | 16 | palm_leaf | 1122336
+kit-sandstone-far | 15 | walls, pumphouse | 17624
+kit-sand-far | 14 | walls | 8624
+kit-sandstone-far | 8 | shed | 540
+unnamed | 6 | farm-crops | 148110
+kit-painted-far | 4 | lamp | 553
+kit-timber | 4 | farm-lamp | 288
+kit-steel | 4 | farm-lamp | 576
+kit-painted | 4 | farm-lamp | 468
+kit-concrete | 2 | channels | 30856
+kit-timber | 2 | channels | 576
+unnamed (see-through) | 2 | Mesh | 552
+kit-gravel (see-through) | 1 | kit-apron-gravel | 9604
+unnamed (see-through) | 1 | kit-shadow-on-land | 133956
+farm-pools (see-through) | 1 | farm-pools | 9546
+unnamed | 1 | farm-water | 3328
+kit-painted-far | 1 | pumphouse | 252
+unnamed | 1 | Mesh | 34
+unnamed | 1 | Mesh | 34
+unnamed | 1 | Mesh | 34
+kit-glow | 1 | Mesh:kit-glow | 392
+kit-glow | 1 | Mesh:kit-glow | 440
+farm-rooms | 1 | farm-rooms | 72
+
+THE PLAN: how | surface | things | draws now | draws then | points if joined
+alone | kit-gravel | kit-apron-gravel | 1 | 1 | -
+alone | kit-shadow-on-land | kit-shadow-on-land | 1 | 1 | -
+alone | farm-pools | farm-pools | 1 | 1 | -
+alone | farm-water | farm-water | 1 | 1 | -
+alone | kit-concrete-far | tank | 1 | 1 | -
+alone | kit-painted-far | tank | 1 | 1 | -
+alone | kit-concrete-far | tank | 1 | 1 | -
+alone | kit-painted-far | tank | 1 | 1 | -
+alone | kit-concrete-far | tank | 1 | 1 | -
+alone | kit-painted-far | tank | 1 | 1 | -
+alone | farm-rooms | farm-rooms | 1 | 1 | -
+joined | kit-painted-far | crates, sluice | 27 | 1 | 5220
+joined | kit-concrete-far | pumphouse, sluice | 19 | 1 | 4800
+joined | kit-adobe-far | shed, crates | 17 | 1 | 456
+joined | kit-timber-far | shed, crates | 17 | 1 | 2256
+joined | kit-sandstone-far | walls, pumphouse | 15 | 1 | 17624
+joined | kit-sand-far | walls | 14 | 1 | 8624
+joined | kit-sandstone-far | shed | 8 | 1 | 540
+joined | farm-crops | farm-crops | 6 | 1 | 148110
+joined | kit-painted-far | lamp | 4 | 1 | 553
+joined | kit-timber | farm-lamp | 4 | 1 | 288
+joined | kit-steel | farm-lamp | 4 | 1 | 576
+joined | kit-painted | farm-lamp | 4 | 1 | 468
+joined | Mesh | Mesh | 3 | 1 | 102
+joined | kit-concrete | channels | 2 | 1 | 30856
+joined | kit-timber | channels | 2 | 1 | 576
+joined | Mesh | Mesh | 2 | 2 | 552
+joined | kit-painted-far | pumphouse | 1 | 1 | 252
+joined | kit-glow | Mesh:kit-glow | 1 | 1 | 392
+joined | kit-glow | Mesh:kit-glow | 1 | 1 | 440
+list | kit-timber | tree_trunk | 24 | 1 | -
+list | farm-leaf | tree_leaf | 24 | 1 | -
+list | kit-painted-far | shade | 17 | 1 | -
+list | kit-sandstone | farm-step | 16 | 1 | -
+list | kit-timber | palm_trunk | 16 | 1 | -
+list | farm-leaf | palm_leaf | 16 | 1 | -
+now {"list":113,"joined":151,"alone":11} [33m275[39m -> then {"list":6,"joined":20,"alone":11} [33m37[39m | joined points [33m222685[39m
