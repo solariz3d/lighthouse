@@ -20,7 +20,7 @@
         "app/test/preview-world*.test.js"
       ],
       "tests": [
-        "app/test/drag-frame.test.js",
+        "app/test/preview.test.js",
         "app/test/preview-world.test.js"
       ]
     }

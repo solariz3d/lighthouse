@@ -15,7 +15,7 @@ SPLIT: one builder, you. P has the first pieces for Assetto (D769), A the week's
 In the builder's own page, with the switch on: the land with its three buttes, one road that passes behind a butte, one handle dragged.
 1. **Rock hides road and road hides rock,** right in a picture from each side of the butte.
 2. **The handle stays on the road in every frame of a recorded drag,** and a handle behind the road or the rock does not show through where today's builder hides it.
-3. **Switch off, which is how it ships:** `app/test/drag-frame.test.js` reads as before, and no file of the world is asked for. A test that is red when one is.
+3. **Switch off, which is how it ships:** `app/test/drag-frame.test.js` reads as before (from 16:35 on read by the landing on a quiet machine, against the base; the gate runs `app/test/preview.test.js` and `app/test/preview-world.test.js`), and no file of the world is asked for. A test that is red when one is.
 4. One frame size and rough times with the switch on, marked rough: the count that matters is step 1's.
 The switch is a saved setting or a word in the address, in no menu yet: he sees it first.
 **Wrong if** the road shows through the butte, dragging feels later than in today's builder, or the handles leave the road.
