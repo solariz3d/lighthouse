@@ -1,0 +1,50 @@
+--- a/tools/hub-land.cjs
++++ b/tools/hub-land.cjs
+@@ -62,7 +62,7 @@
+   for (const g of SIDE) { if (x < g.x0 || x > g.x1 || z < g.z0 || z > g.z1) continue; for (let k = 0; k + 1 < g.p.length; k++) d = Math.min(d, seg(wx, wz, g.p[k], g.p[k + 1]) - mix(g.w, 16, (k + 0.5) / g.p.length) - 0.35 * Math.abs(rough)); }
+   for (const g of GAPS) for (let k = 0; k + 1 < g.p.length; k++) d = Math.min(d, (g.bend && k ? seg(wx, wz, g.p[k], g.p[k + 1]) : seg(x, z, g.p[k], g.p[k + 1])) - g.w - 0.6 * rough * (g.rough ?? 1));
+   if (r < 3400) d = Math.min(d, Math.abs(pathNear(x, z)) - 125 - 0.5 * rough);
+-  return d - 11 * noise(x / 42, z / 42) - 4 * noise(x / 18, z / 18) - 20 * crack(x, z, 85) - 9 * crack(x + 300, z, 37);   // buttresses and flutes on the faces
++  const u = MODE === 'A' ? KS : 1; if (MODE === 'S') d -= 22 * noise(x / 88 + 5, z / 88); return d - u * (11 * noise(x / 42 / u, z / 42 / u) + 4 * noise(x / 18 / u, z / 18 / u) + 20 * crack(x, z, 85 * u) + 9 * crack(x + 300, z, 37 * u));   // buttresses and flutes on the faces
+ }
+ const pathNear = (x, z) => (Math.abs(((Math.atan2(z, x) - L.PATH.gate * D2R + 3 * Math.PI) % (2 * Math.PI)) - Math.PI) < 1.2 ? L.pathOff(x, z) : 1e9);
+ 
+@@ -70,14 +70,16 @@
+ const rimAt = (x, z, r) => { const e = r + 760 * fbm(x / 900 + 21, z / 900, 3) + 230 * Math.abs(noise(x / 310, z / 310 + 5)) - 5740; return e < 0 ? 1 : ss(1, 0.0, e / 85); };
+ const dip = (x, z) => 9 * Math.sin(x / 1900 + 0.7) + 7 * Math.sin(z / 1500 - 0.4);   // the beds are not quite level (desert.js colours them by the same sum)
+ // the ledges: rubble, a cliff, a bench, a cliff, a bench, a cliff, the top; the beds stand at fixed heights and the benches vary in width
+-function ledges(d, x, z) {
++const MODE = process.env.MODE || '', KS = +(process.env.KS || 1.4);
++function ledges(d, x, z) { return MODE === 'H' ? KS * ledges0(d, x, z) : MODE === 'A' ? KS * ledges0(d / KS, x / KS, z / KS, KS) : ledges0(d, x, z); }
++function ledges0(d, x, z, U = 1) {
+   const b1 = 0.5 + 0.5 * noise(x / 420, z / 420), b2 = 0.5 + 0.5 * noise(x / 360 + 50, z / 360), tal = 40 + 22 * noise(x / 120, z / 120 + 8), wt = tal * 1.45;
+-  const steps = [[wt, tal], [13, 134], [12 + 95 * b1 * b1, 146], [11, 216], [10 + 110 * b2 * b2, 230], [12, 300], [240, 318]];
++  const b3 = 0.5 + 0.5 * noise(x / 400 - 30, z / 400 + 12), q_ = KS / 1.4; const steps = MODE === 'S' ? [[wt * 1.25, tal * 1.25], [16, 182 * q_], [15 + 140 * b1 * b1, 196 * q_], [13, 284 * q_], [13 + 150 * b2 * b2, 298 * q_], [12, 366 * q_], [11 + 100 * b3 * b3, 378 * q_], [13, 432 * q_], [240, 450 * q_]] : [[wt, tal], [13, 134], [12 + 95 * b1 * b1, 146], [11, 216], [10 + 110 * b2 * b2, 230], [12, 300], [240, 318]];
+   let d0 = 0, h0 = 0;
+   for (let i = 0; i < steps.length; i++) { const [w, h] = steps[i]; if (d < d0 + w) { const t = (d - d0) / w; return i === 0 ? h * Math.pow(t, 1.35) : h0 + (h - h0) * t; } d0 += w; h0 = h; }
+   // the top is bare rock: beds a few metres thick, each worn back from the one under it and broken off short, split by long joints
+   const top = ss(0, 60, d - d0), rise = noise(x / 700 - 20, z / 700) + 0.12 * noise(x / 90, z / 90) + 0.035 * noise(x / 27, z / 27), beds = bed(9 * fbm(x / 230, z / 230, 2) + 1.7 * noise(x / 52, z / 52) + 0.9 * noise(x / 23, z / 23), 3.1);
+-  const crown = 46 * ss(2750, 2050, Math.hypot(x, z)) * ss(20, 150, d - d0);   // the rock nearest the hub stands a bed higher: it is the hub's horizon
++  const crown = 46 * ss(2750, 2050, Math.hypot(x, z) * U) * (MODE === 'S' ? 1.4 : 1) * ss(20, 150, d - d0);   // the rock nearest the hub stands a bed higher: it is the hub's horizon
+   return h0 + crown + top * (14 * ss(0.05, 0.075, rise) + 14 * ss(0.32, 0.345, rise) + beds - 7 * crack(x, z + 900, 260) - 3.5 * crack(x * 0.45 + z * 0.2 + 77, z - x * 0.3, 74));
+ }
+ const bed = (v, s) => { const k = Math.floor(v / s); return s * (k + ss(0.80, 1, v / s - k)); };   // a height cut into beds s metres thick
+@@ -91,7 +93,7 @@
+   for (const [bx, bz, R, m] of SWELLS) { const q = Math.hypot(x - bx, z - bz) / R; if (q < 1) { const k = 1 - q * q; h += m * k * k * (3 - 2 * k); } }
+   return h;
+ }
+-const buttes = L.BUTTES.map((b) => ({ ...b, x: at(b.a, b.d)[0], z: at(b.a, b.d)[1] }));
++const buttes = L.BUTTES.map((b0) => (MODE ? { ...b0, h: b0.h * KS, r: b0.r * (MODE === 'H' ? 1 : MODE === 'A' ? KS : 1.2), foot: b0.foot * (MODE === 'H' ? 1 : KS) } : b0)).map((b) => ({ ...b, x: at(b.a, b.d)[0], z: at(b.a, b.d)[1] }));
+ // rocks out on the floors, for the far view through the gaps
+ for (const [a, d, r, h] of [[30.5, 2820, 60, 170], [153, 2350, 52, 185], [24, 4850, 150, 285], [-114, 4850, 190, 270], [164.5, 4980, 290, 300]]) buttes.push({ a, d, r, h, foot: 90, x: at(a, d)[0], z: at(a, d)[1] });
+ function butteAt(x, z, h) {
+@@ -155,6 +157,9 @@
+       // between the foot and the farms the canyon had a hollow: the floor runs on as one, a little lower along its middle, climbing to the walls
+       const f = AREAS.farms, far = f.y - 0.0226 * (lz - 760), open = ss(200, 260, lz) * ss(490, 430, lz);
+       if (open > 0) { const y = mix(bed, far, ss(210, 420, lz)) + 0.5 * noise(x / 33, z / 33) + 9 * ss(55, 170, across + 14 * noise(x / 70, z / 70)); h = mix(h, mix(y, Math.max(h, y), ss(110, 190, across)), open); } }
++    if (p.name === 'dam' && MODE === 'S') {
++      const t = ss(470, 285, lz) * ss(-330, -150, lz), e = Math.abs(lx) - 90 - 17 * noise(x / 70, z / 70) - 10 * noise(x / 27, z / 27) - 24 * crack(x, z, 62) - 12 * crack(x + 300, z, 31);
++      if (t > 0 && e > 0) { const st = [[9, 10], [26, 128], [16 + 14 * noise(x / 90, z / 90), 138], [22, 262], [26 + 18 * noise(x / 80 + 9, z / 80), 274], [20, 392], [150, 424]]; let d0 = 0, h0 = 0, y = 424; for (const [w, q] of st) { if (e < d0 + w) { y = h0 + (q - h0) * (e - d0) / w; break; } d0 += w; h0 = q; } h = Math.max(h, 22 + y * t); } }
+     if (p.name === 'farms') {
+       const T = p.terraces, axis = p.y - 0.0226 * lz, wide = (T.to - T.from) / T.steps, e = Math.abs(lx) - T.from + 9 * noise(x / 90 + 5, z / 90) + 3 * noise(x / 27, z / 27);
+       const k = Math.min(T.steps, Math.max(0, e / wide)), n = Math.floor(k), f = k - n, past = ss(294, 314, Math.abs(lz)), y = axis + T.rise * mix(n + ss(0.83, 1, f), k, past) + (e > 0 ? 0.25 * f * (1 - past) : 0);   // past the last walls the steps end in a plain slope

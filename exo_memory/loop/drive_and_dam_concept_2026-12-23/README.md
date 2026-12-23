@@ -1,0 +1,11 @@
+# The scripts behind the pictures of the Ring, the drive and the dam (L, 2026-12-23)
+
+Run with Blender 5.2.5, headless. Paths inside point at `C:/consonance-scratch/lib-drive`; set `HERE` first. A picture takes about 5 to 13 s on L's card.
+
+- `drive2.py`: the drive with four fountains (`drift`, `ring`, `lights`, `climb`).
+- `drive3.py`: his pick, the Ring, with the real cars and the shorter drive. Needs `cars.mjs` run first; it reads the cars from the game's own folder into scratch. **Those files are other people's work: never commit them.**
+- `grid.mjs`: the ground round the hub, from the hub's own land file.
+- `hub-land-larger.patch`: the land tool with three larger canyons (`MODE=H` height only, `A` everything, `S` redrawn with a tight place for the dam), `KS` the factor. Needs `H_STEP` 0.01 in `outside/land.js`.
+- `grid2.mjs`, `canyon.py`: the ground round the dam, and its pictures.
+- `prof.mjs`: heights and skyline of each canyon. `spill.mjs`: how high the lake can stand before it runs out.
+- `dam_S_far.jpg`, `dam_S_air.jpg`: the redraw. `dam_A_far.jpg`: everything times 1.4 with today's dam, the best rock of the three.
