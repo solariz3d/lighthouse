@@ -73,7 +73,7 @@ Each of these is a test, in \`app/test/hub-pack-list.test.js\`, seen red once:
 **Try it, do not land it:** your palms through the new list in a scratch copy: 45 draws to 3 or fewer over the plant, and the same picture by \`map-stills --same\`.
 
 **Wrong if:** the plant or the farms cannot use it without changing the kit again. So look at what the plant's other things and the farms' \`near.js\` and \`plants.js\` hold before you settle the form.`,
-checked: `Your patch (877ffd1, on 935f8ec) touches \`kit/{green,index,place,surface}.js\` and one line of \`areas/nuclear/index.js\`. **Leave that line out:** E is in that file this pass. The shade by copy number is at \`kit/surface.js\`, \`hash(instanceIndex.add(17))\`.`,
+checked: `Your patch (877ffd1, on 935f8ec) touches \`kit/{green,index,place,surface}.js\` and one line of \`areas/nuclear/index.js\`. **Leave that line out:** E is in that file this pass. The shade by copy number is at \`app/home/world/kit/surface.js\`, \`hash(instanceIndex.add(17))\`.`,
 yours: `\`app/home/world/kit/*.js\`, the kit's README, \`app/test/hub-pack-list.test.js\` (new), \`app/test/hub-green-list.test.js\` (from your patch), and the kit's own tests \`hub-green-far\`, \`hub-green-thin\`, \`hub-lists\` where the change needs it. No place's file.`,
 hb: 'the form, by an example of three rows; how a place calls each reader; the tests, each with what turned it red; the palms\' draws and picture; what is weakest' });
 
