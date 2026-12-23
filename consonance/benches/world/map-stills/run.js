@@ -67,8 +67,9 @@ const settle = (page, ms = 90000) => page.evaluate(async (limit) => {
   return performance.now() < end ? null : 'the areas or the land\'s shadow were not ready in ' + limit / 1000 + ' s';
 }, ms);
 
-async function shoot(hub, light, p, gate, out) {
-  const { page } = hub; let F = { k: p.idle };
+// what the cameras are told for one place: a pose, or the number of an idle shot in a checkout that cannot say where it stands
+async function poseFor(page, light, p, gate) {
+  let F = { k: p.idle };
   if (p.idle !== undefined) { const own = await poseIn(page, p.idle, p.u || 0); if (own) F = own; else if (p.u) throw T.refuse('this checkout has no placing code to ask, so its shots are taken at their start only'); }
   if (p.idle === undefined) {
     const d = p.turns ? (gate - GATE) * Math.PI / 180 : 0, rot = ([x, y, z]) => [x * Math.cos(d) - z * Math.sin(d), y, x * Math.sin(d) + z * Math.cos(d)], cam = rot(p.cam), look = rot(p.look);
@@ -79,6 +80,10 @@ async function shoot(hub, light, p, gate, out) {
     const v = look.map((x, i) => x - cam[i]), n = Math.hypot(...v);
     F = { pose: { pos: cam, dir: v.map((x) => x / n), fov: 2 * Math.atan(20.25 / 2 / p.lens) * 180 / Math.PI }, ev: p.name === 'in' || light === 'night' ? 0 : -1 };
   }
+  return F;
+}
+async function shoot(hub, light, p, gate, out) {
+  const { page } = hub, F = await poseFor(page, light, p, gate);
   await page.evaluate((f) => { window.__still = f; }, F);
   const late = await settle(page), from = await page.evaluate(() => window.__still.drawn || 0);
   await page.waitForFunction((n) => window.__still && window.__still.drawn >= n, { timeout: 60000, polling: 50 }, from + 30);
@@ -116,11 +121,21 @@ const choose = async (page, car, turned) => {
     if (W.chosen() !== i) return false; W.turn(-a * Math.PI / 180); while ((W.moving() || !W.mapSide(i).sharp) && performance.now() < end) await new Promise((r) => requestAnimationFrame(r)); return true; }, car - 1, turned);
   if (!ok) throw T.refuse(`car ${car} could not be chosen in this hub`); };
 
+// two checkouts, the same views, pixel for pixel (same.js). Nothing asked for: every fixed camera, by day and night, and the flight
+function sameAs({ inputs, root, cars, body, out, log }) {
+  if (!root) throw T.refuse('same compares two checkouts: give checkout, the new one, as well');
+  if (!(cars > 0)) throw T.refuse('cars is a number above 0');
+  const words = T.list(inputs.places), rest = words.filter((w) => w !== 'flight'), ALL = allOf(idleOf(root)), places = rest.length ? pick(rest.join(','), ALL) : words.length ? [] : [...HUB, ...PLACES];
+  return require('./same.js').run({ root, was: path.resolve(inputs.same), places, flight: !words.length || words.includes('flight'), lights: lightsOf(inputs.lights === 'noon' && !words.length ? 'noon,night' : inputs.lights), plant: inputs.plant || '', cars, body, inject: body === 'car' ? standin.inject : () => '', LIGHTS, GATE, PX, poseFor, out, log });
+}
+
 async function run({ inputs, out, log }) {
   const root = inputs.checkout ? path.resolve(inputs.checkout) : '', scale = Number(inputs.scale), cars = Number(inputs.cars), body = inputs.body || 'car';
   const lights = lightsOf(inputs.lights), against = inputs.against ? path.resolve(inputs.against) : ''; let t0 = Date.now();
   if (root && !isHub(root)) throw T.refuse(root + ' is not a T-180 checkout: no app/home/world there');
   if (!['car', 'box'].includes(body)) throw T.refuse('body is car or box');
+  if (inputs.same) return sameAs({ inputs, root, cars, body, out, log });
+  if (inputs.plant) throw T.refuse('plant goes with same: it is the change that same has to find');
   const before = Object.entries(record(out).shots).filter(([, s]) => s.group).map(([, s]) => ({ name: s.place, group: s.group, says: s.says || '' })), ALL = allOf(idleOf(root || null));
   const places = jobsOf(pick(inputs.places, root ? ALL : [...ALL, ...before.filter((b) => !ALL.some((p) => p.name === b.name))]), wholes(inputs.car || '1', 'car', 1, cars), wholes(inputs.turned || '0', 'turned', 0, 359), momentsOf(inputs.at || 'start'));
   if (!root && !against) throw T.refuse('nothing to do: give a checkout to photograph, or against, a folder of an earlier pass to lay beside this one');
