@@ -161,6 +161,29 @@
         "app/test/hub-near.test.js",
         "app/test/hub-areas.test.js"
       ]
+    },
+    {
+      "id": "opening",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d765_opening_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-opening-O_2026-12-23.md",
+      "allow": [
+        "app/home/world/world.js",
+        "app/home/world/entry.js",
+        "app/home/world/loop.js",
+        "app/home/world/hub/*.js",
+        "app/home/world/themes/og.js",
+        "app/test/hub-opening.test.js",
+        "app/test/hub-roof.test.js",
+        "app/test/hub-shell.test.js",
+        "app/test/world-loop.test.js"
+      ],
+      "tests": [
+        "app/test/hub-opening.test.js",
+        "app/test/hub-roof.test.js",
+        "app/test/hub-shell.test.js",
+        "app/test/world-loop.test.js"
+      ]
     }
   ],
   "edges": [
