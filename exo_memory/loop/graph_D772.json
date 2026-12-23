@@ -1,0 +1,33 @@
+{
+  "lap": "D772",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "200fe70f9b453df1319e4433bb0708c7b2e143dc",
+    "C:/Users/nname/Desktop/lighthouse": "76557e7a8aec9aff6fe51be8e92ef61514e5c72a"
+  },
+  "nodes": [
+    {
+      "id": "walk",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d772_walk_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d772-walk-O_2026-12-23.md",
+      "allow": [
+        "app/home/world/walk/**/*.js",
+        "app/test/hub-walk*.test.js",
+        "app/test/hub-walk*.json",
+        "tools/hub-walk*.cjs"
+      ],
+      "tests": [
+        "app/test/hub-walk.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}
