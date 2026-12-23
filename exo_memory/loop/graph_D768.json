@@ -1,0 +1,37 @@
+{
+  "lap": "D768",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "200fe70f9b453df1319e4433bb0708c7b2e143dc",
+    "C:/Users/nname/Desktop/lighthouse": "601770f0dc983e934cb95ce8564e61b55c22115f"
+  },
+  "nodes": [
+    {
+      "id": "proof",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d768_proof_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d768-proof-E_2026-12-23.md",
+      "allow": [
+        "app/preview/preview.js",
+        "app/preview/renderer.js",
+        "app/preview/index.js",
+        "app/preview/world*.js",
+        "app/index.html",
+        "app/settings.js",
+        "app/test/preview-world*.test.js"
+      ],
+      "tests": [
+        "app/test/drag-frame.test.js",
+        "app/test/preview-world.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}

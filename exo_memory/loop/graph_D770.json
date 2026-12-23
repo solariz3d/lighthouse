@@ -1,0 +1,24 @@
+{
+  "lap": "D770",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "601770f0dc983e934cb95ce8564e61b55c22115f"
+  },
+  "nodes": [
+    {
+      "id": "review",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d770_review_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d770-review-A_2026-12-23.md",
+      "allow": [],
+      "tests": []
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict"
+  ]
+}
