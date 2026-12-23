@@ -53,7 +53,7 @@ checked: `farmcount.js`, noon and night: 1,626 draws, 1,351 without the farms, r
 ## Not known, and mine
 - No time was taken. No picture of the 37 exists; the next pass has to lay them side by side, day and night.
 - The dots on the ground camera are not used: it sees almost only land there. From the air something still moved (76 dots).
-- I ran five small checks inside E's hold at 19:20Z, and told E.
+- I ran small checks inside E's hold (19:20Z) and the first 24 s of O's (19:30Z), and told both.
 
 **Opened:** the start note, the masters map, the palms hand-back and its patch, the cost sheet whole; the research page's sections 1 to 5. Not opened: items 6 and 7.
 **Changelog:** none. **MAP.md lines for Harmonia:** none.
