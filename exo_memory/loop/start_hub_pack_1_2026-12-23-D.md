@@ -73,3 +73,9 @@ Two landings, so he has something to open early: 5 and 6 when green, then 2 to 4
 - **Our own runs may have added to it:** seats had browsers on the same card while he flew (O's run at 13:16; the card at 56 % and 8.4 GB at 13:19 with his hub closed). So the flight is timed with the machine alone, and then once with another browser running.
 - **Must, in place of the first-pass bar above:** no frame over 50 ms in the first flight, first opening, with real order and speed; every stop over 50 is named by what the page was doing. The near versions come in one at a time, nearest first, in slices.
 - **Wrong if** the flight alone on the machine shows no stop over 200 ms: then it was our load, or his real cars, or his window, and the search starts there.
+
+## CORRECTION, 13:24: he was flying the OLD hub
+Found when he said the ramp looked old. The program open on his screen since 13:18:41 is `G:\consonance-temp\d760\T-180 hub preview.exe`, the 12-22 round-three build (ff2bcec), and the installed program's own data folder was last written 12-22 23:08, so the new hub has not been opened on D yet. **So the lag and the freezes are of ff2bcec, before the free speed, the sliced loading and the rest of last night.**
+- The flight's timing stands and gains a use: fly ff2bcec and 200fe70f9 in turn. If the old one freezes and the new does not, last night's work was the cure and no new fix is needed.
+- **The fix piece ("near versions one at a time") waits for that figure.** The missing queue in `areas/index.js` is still true of 200fe70f9.
+- "Smoother in the hub" at 13:16 may be the old one as well. No report of his on the new hub exists yet.
