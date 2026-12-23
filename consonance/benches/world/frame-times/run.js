@@ -35,7 +35,7 @@ async function quiet(log, minutes) {   // three calm looks at the graphics card 
 
 async function one(root, { inputs, spike, folder = null }) {
   const uncapped = inputs.rate === 'uncapped', flies = T.list(inputs.phases).includes('flight'), [w, h] = inputs.window.split('x').map(Number);
-  const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: flies ? RECORDER + '\n' + flight.PIPES : RECORDER, ...(flies ? { hold: true, patches: flight.PATCHES } : {}), flags: [...(uncapped ? ['--disable-gpu-vsync', '--disable-frame-rate-limit'] : []), ...(folder ? ['--user-data-dir=' + folder] : [])] });
+  const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock === 'now' ? '' : inputs.clock, still: false, inject: flies ? RECORDER + '\n' + flight.PIPES : RECORDER, ...(flies ? { hold: true, patches: flight.PATCHES } : {}), flags: [...(uncapped ? ['--disable-gpu-vsync', '--disable-frame-rate-limit'] : []), ...(folder ? ['--user-data-dir=' + folder] : [])] });
   try {
     const { page } = hub, want = T.list(inputs.phases), phase = (p) => page.evaluate((x) => { window.__rec.phase = x; }, p), out = {};
     const opened = await page.evaluate(() => Math.round(window.__openMs));

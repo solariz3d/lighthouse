@@ -52,12 +52,12 @@ test('a stop is named by the script that held it, and one with next to no script
 });
 test('a stop in the first pass is told apart: building, shaders, sending, waiting, and the place it was for', () => {
   const look = (from, ms, o) => ({ from, ms, ...o }), looks = [look(1000, 120, { what: 'building', file: 'areas/cave/index.js', fn: 'near', place: 'cave' }), look(1120, 60, { what: 'shaders', file: '', fn: '', place: null }), look(1180, 20, { what: 'sending', file: '', fn: '', place: null }), look(1200, 100, { idle: true })];
-  const d = flight.doneIn({ ms: 300, end: 1300 }, looks, [[900, 1250], [2000, 2100]]);
-  assert.deepStrictEqual([d.parts, d.places, d.hands], [{ building: 120, waiting: 100, shaders: 60, sending: 20 }, ['cave'], 1]); assert.match(d.text, /^building 120 \(areas\/cave\/index\.js near\), waiting 100, shaders 60, sending 20; for cave; 1 shaders with the driver$/);
+  const d = flight.doneIn({ ms: 300, end: 1300 }, looks, [[900, 1250], [2000, 2100], [1150, 1151, 1]]);
+  assert.deepStrictEqual([d.parts, d.places, d.hands, d.made], [{ building: 120, waiting: 100, shaders: 60, sending: 20 }, ['cave'], 1, 1]); assert.match(d.text, /^building 120 \(areas\/cave\/index\.js near\), waiting 100, shaders 60, sending 20; for cave; 1 shaders with the driver; 1 SHADERS MADE INSIDE THE FRAME$/);
   assert.strictEqual(flight.doneIn({ ms: 300, end: 9000 }, looks), null);
 });
 test('first-flight: two openings in one browser folder, and the folder is gone after', async () => {
-  const r = await use({ phases: 'flight', 'flight-speed': '20000', times: '2', 'same-browser': 'yes', 'flight-bar': '0' });
+  const r = await use({ phases: 'flight', 'flight-speed': '20000', times: '2', 'same-browser': 'yes', 'flight-bar': '0', clock: 'now' });
   assert.strictEqual(r.rows.length, 2); assert.ok(r.rows.every((x) => x.flight.passes.length === 2)); assert.deepStrictEqual(fs.readdirSync(r.out).filter((f) => /^browser/.test(f)), []);
 });
 test('the flight keeps clear of the ground, and rises before a wall', () => {

@@ -14,7 +14,7 @@
     "cars": { "what": "how many grey boxes", "default": "14" },
     "window": { "what": "the page's size", "default": "1600x900" },
     "scale": { "what": "pixels for each of the page's", "default": "1" },
-    "clock": { "what": "the date and time the hub sees", "default": "2026-12-21T12:00:00" },
+    "clock": { "what": "the date and time the hub sees, standing still; now: the PC's own clock, running, so the sun moves as it does in the app (for the turn, the idle loop and the flight)", "default": "2026-12-21T12:00:00" },
     "idle-seconds": { "what": "stop the idle loop after this long", "default": "150" },
     "p95-bar": { "what": "the longest the turn's p95 may be, ms; 0 for no bar", "default": "7.2" },
     "flight-speed": { "what": "how fast the flight goes, metres a second; the hub's free camera starts at 20 and goes to 1000, five times that with Shift", "default": "400" },

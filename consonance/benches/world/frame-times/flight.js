@@ -46,14 +46,14 @@ function doing(frame, records) {
   const all = [...by.values()].reduce((a, b) => a + b, 0), top = [...by].sort((a, b) => b[1] - a[1]).slice(0, 3).filter(([, ms]) => ms >= 1).map(([k, ms]) => `${k} ${Math.round(ms)} ms`);
   return `${top.join(', ') || 'next to no script'}${all < frame.ms / 2 ? `; the other ${Math.round(frame.ms - all)} ms waiting` : ''}`;
 }
-/** the same from the looks at the page's thread: what it was doing, where in the hub's own files, and for which place. pipes: [from, to] of every shader the driver was asked for */
+/** the same from the looks at the page's thread: what it was doing, where in the hub's own files, and for which place. pipes: [from, to, 1 when it was made inside a frame] of every shader the driver was asked for */
 function doneIn(frame, looks, pipes = []) {
   const from = frame.end - frame.ms, by = new Map(), names = new Map(), places = new Map(), add = (m, k, v) => m.set(k, (m.get(k) || 0) + v); let seen = 0;
   for (const l of looks) { const ms = Math.min(frame.end, l.from + l.ms) - Math.max(from, l.from); if (!(ms > 0)) continue; seen += ms; const what = l.idle ? 'waiting' : l.what; add(by, what, ms); if (l.file) { if (!names.has(what)) names.set(what, new Map()); add(names.get(what), `${l.file} ${l.fn}`.trim(), ms); } if (l.place) add(places, l.place, ms); }
   if (seen < frame.ms / 2) return null;   // the looks do not cover it
-  const best = (m) => [...m].sort((a, b) => b[1] - a[1]), hands = pipes.filter(([a, b]) => a < frame.end && b > from).length;
-  return { parts: Object.fromEntries(best(by).map(([k, v]) => [k, Math.round(v)])), places: best(places).slice(0, 3).map(([k]) => k), hands,
-    text: best(by).filter(([, v]) => v >= Math.max(3, frame.ms / 20)).map(([k, v]) => `${k} ${Math.round(v)}${names.has(k) ? ` (${best(names.get(k)).slice(0, 2).map(([n]) => n).join(', ')})` : ''}`).join(', ') + (places.size ? `; for ${best(places).slice(0, 3).map(([k]) => k).join(', ')}` : '') + (hands ? `; ${hands} shaders with the driver` : '') };
+  const best = (m) => [...m].sort((a, b) => b[1] - a[1]), meets = pipes.filter(([a, b]) => a < frame.end && b > from), made = meets.filter((q) => q[2]).length, hands = meets.length - made;
+  return { parts: Object.fromEntries(best(by).map(([k, v]) => [k, Math.round(v)])), places: best(places).slice(0, 3).map(([k]) => k), hands, made,
+    text: best(by).filter(([, v]) => v >= Math.max(3, frame.ms / 20)).map(([k, v]) => `${k} ${Math.round(v)}${names.has(k) ? ` (${best(names.get(k)).slice(0, 2).map(([n]) => n).join(', ')})` : ''}`).join(', ') + (places.size ? `; for ${best(places).slice(0, 3).map(([k]) => k).join(', ')}` : '') + (hands ? `; ${hands} shaders with the driver` : '') + (made ? `; ${made} SHADERS MADE INSIDE THE FRAME` : '') };
 }
 /** what the two passes say of each other, and at which places. A place is slow in a pass when a twentieth of the frames nearest to it are over 8 ms, or one is over 50. */
 function verdict(first, second) {
@@ -71,7 +71,7 @@ const PATCHES = [{ id: 'near-asked', file: FILE, from: 'const askNear = (rec) =>
 // put in before the page's own scripts: when each shader was handed to the driver and when it came back; one made inside a frame is only seen to be asked for
 const PIPES = `(() => { const P = window.__pipes = [], G = window.GPUDevice && GPUDevice.prototype; if (!G) return; const now = () => performance.now();
   for (const n of ['createRenderPipelineAsync', 'createComputePipelineAsync']) { const was = G[n]; if (was) G[n] = function (d) { const s = [now(), Infinity]; P.push(s); const p = was.call(this, d), end = () => { s[1] = now(); }; p.then(end, end); return p; }; }
-  for (const n of ['createRenderPipeline', 'createComputePipeline']) { const was = G[n]; if (was) G[n] = function (d) { const t = now(), r = was.call(this, d); P.push([t, now()]); return r; }; } })();`;
+  for (const n of ['createRenderPipeline', 'createComputePipeline']) { const was = G[n]; if (was) G[n] = function (d) { const t = now(), r = was.call(this, d); P.push([t, now(), 1]); return r; }; } })();`;
 /** three's classes by line, so a look inside it can be told a shader from a drawing */
 function classesIn(root) { const V = nodePath.join(root, 'app/vendor/three'), out = {}; for (const f of ['build/three.webgpu.js', 'build/three.core.js', 'build/three.tsl.js', 'addons/loaders/GLTFLoader.js']) if (fs.existsSync(nodePath.join(V, f))) out[nodePath.basename(f)] = classesOf(fs.readFileSync(nodePath.join(V, f), 'utf8')); return out; }
 
@@ -96,7 +96,7 @@ async function fly(page, { root, speed, stall = 0, setPhase, line = LINE }) {
   for (const k of [1, 2]) { await setPhase('rest'); const already = await page.evaluate(() => window.__flight.start()); await setPhase('flight' + k);
     let cdp = null, beacon = 0; if (k === 1) { cdp = await page.createCDPSession(); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start'); beacon = await page.evaluate(async () => { await new Promise((r) => setTimeout(r, 200)); const f = function openingBeacon() { const t = performance.now(); while (performance.now() - t < 60); return t; }; return f(); }); }   // the looks are running before the mark is made, and the mark is long enough to be seen on a busy machine
     const { records, ...r } = await page.evaluate((s, ms) => window.__flight.pass(s, ms), speed, k === 2 ? stall : 0);
-    let looks = null, pipes = []; if (cdp) { const { profile } = await cdp.send('Profiler.stop'); looks = looksOf(profile, shiftOf(profile, beacon), classesIn(root)); pipes = await page.evaluate(() => (window.__pipes || []).map(([a, b]) => [a, Number.isFinite(b) ? b : 1e12])); await cdp.detach(); } const f = figures(r.frames), tell = (w) => { const d = looks && doneIn(w, looks, pipes); return d ? { ...w, doing: d.text, parts: d.parts, forPlaces: d.places } : { ...w, doing: records ? doing(w, records) : 'this browser keeps no record of long frames' }; };
+    let looks = null, pipes = []; if (cdp) { const { profile } = await cdp.send('Profiler.stop'); looks = looksOf(profile, shiftOf(profile, beacon), classesIn(root)); pipes = await page.evaluate(() => (window.__pipes || []).map(([a, b, c]) => [a, Number.isFinite(b) ? b : 1e12, c || 0])); await cdp.detach(); } const f = figures(r.frames), tell = (w) => { const d = looks && doneIn(w, looks, pipes); return d ? { ...w, doing: d.text, parts: d.parts, forPlaces: d.places } : { ...w, doing: records ? doing(w, records) : 'this browser keeps no record of long frames' }; };
     out.passes.push({ already, ...r, ...f, worst: f.worst.map(tell), stops: r.frames.filter((q) => q.ms > OVER[1]).map(tell), each: r.frames.map(({ end, ...q }) => q) }); }
   await setPhase('rest'); await page.evaluate(() => { window.__still = null; });
   out.says = verdict(out.passes[0].each, out.passes[1].each); return out;
