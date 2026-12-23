@@ -1,7 +1,7 @@
 # Packet L403, landing: Harmonia (R): the green, the cost sheet, and the idle shots held for his look
 
 LAP: L403 — the landing of the smooth world's first lap (T-180 and the room)
-Only when the app rings that L403's pass is in: 9 nodes, three of them joins (greenlook, sheet, shotpage).
+When the app rings that L403's pass is in: 9 nodes, three of them joins (greenlook, sheet, shotpage). Or earlier, for the green alone: if greenlook is GREEN and the other two are late, the chair rings you with a MID-LAP LANDING line; then item 1 lands and installs by itself, and the rest follows on the app's ring.
 TIER: prove it (install, push, deletes) — seen at once: no; cheap to undo: yes
 SPLIT: none: one lander, one landing, at the lap's end; the six builders' parts are joined already.
 
