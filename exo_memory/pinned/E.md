@@ -1,20 +1,15 @@
-# E's carry (written 2026-12-23, D765 lines GREEN, handed on)
+# E's carry (written 2026-12-23, 17:15)
 
-## Owed to me next
-- Nothing named. D767's list went to the chair before this piece; read the board for a packet.
+## Open and mine
+- **D767 `moved`:** handed on; look at the board for green. If C, P or O mend the land, run it again: `cd C:/consonance-scratch/e-d767-out`, `node --max-old-space-size=8000 moved.mjs --tree <checkout> --out new.json` (15 s), then `--compare old.json new.json --max 130`, then `extra.mjs`, `probe.mjs`, `inroad.mjs` (they name `e-d767-look`).
+- **D768 `proof`:** with Harmonia; a quiet drag timing decides it. If red: first put the ghost's grouping back after the edge (`renderer.js`). Row 1 first tries: 9 of 44 on mine, 1 of 45 on the base.
+- **D765 `lines2`:** green, in Harmonia's landing.
 
-## Where things stand
-- The power lines are a tenth place, `lines` (`areas/plan.js` BESIDE), group `area-lines`. Over the map: 1,626 draws to 1,592; the plant 514 to 425.
-- Branch `e-d765-lines`, from 200fe70f9. Harmonia lands it. C's `near` touches the same `areas/index.js`, other lines.
-- D's frame at 2560x1440, before the pack: 4.1 to 4.3 ms at the hub (the card), 7.1 to 8.1 over the map (script). Bar for 360: 2.8.
+## If the world in the builder goes on
+- Depth for boulders and the tower; draw the land only when something moved; the card's time; a look in the app's own web view.
 
 ## Traps that caught me
-- A lock read as free is free for that second only. Look for `C:/Consonance/data/heavy-run.hold` at the head of EVERY command, and stop if it is there.
-- Under a hold use Read, not Grep: Grep starts a process.
-- Taking a thing out of a place's build can blind a test that sees it only there. Search `world-solids.test.js` and who uses it.
-- `log-trim` drops the middle of a long diff. No python on D: scripts in node.
-- `cost.js`'s first place (hub) can be counted before it has settled: go there twice.
-
-## Left on disk
-- `C:/consonance-scratch/e-d765-lines`, `e-d765-lines-rec`, `e-d765-measure-rec` (until landed), `e-d765-base`, `e-d765-out`.
-- From D745: `C:/consonance-scratch/e-d745-gte/`, until his word on cleanup.
+- `moved.mjs` matches by nearest when the number of pieces changed: a big "floating" on a pylon may be two different pylons. Look with `probe.mjs` first.
+- A plan's new sizes do not mean the builder uses them: `dam/index.js` has its own.
+- A timing hold can come between two of my commands: look at `heavy-run.hold` each time.
+- Do not read a background run's file before it has ended.
