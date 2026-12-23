@@ -27,12 +27,16 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
-## State, 12-23 13:4x D
+## State, 12-23 13:48 D
 - **D765, the hub pack's first half, runs on its graph** (loop/graph_D765.json, registered blob 46d26f47, T-180 base 200fe70f9 = his installed hub; start note loop/start_hub_pack_1_2026-12-23-D.md). List (C) is in, green. Lake (A) is in, green, waiting on the stars for P's page. Open: measure then lines (E), farmcount then flight (B), stars then page (P), step and opening (O), near (C, after flight).
 - `felt` (A: a run as bad as what he sees, then why; his real cars allowed read only, 13:34) and `patch` (C: black patch on the paint, themes/og.js) joined the graph at 13:44: 13 nodes, and packet_d765_land1 says so. A's run goes ahead of all others on the machine.
 - No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open.
 - The lake and the stars land only on his yes to P's page (the librarian puts it to him). The rest lands on green: loop/packet_d765_land1_2026-12-23.md.
 - **Pass 2, mine to write once land1 is on main:** what felt finds (simpler showroom cars if it is the cars: loop/note_d765_real_cars_2026-12-23.md), what is left of the opening, the plant (C) and the farms (B) from C's list, then the last landing with the full suite once.
+- **D767, the new land, runs beside it** (opened as D766; graph_D767.json, common_d767_2026-12-23.md): rock (C), net (O), dam (P) out 13:47; then ground (C), moved (E), bare (P). Nothing on T-180 main before his yes to the pictures and D765's speed work. E reads my split: a needed change means a fresh registration, HOLD first.
+- His 13:44-13:45: builders may swarm, plan first, one other pane reads the plan (start_new_land_2026-12-23-D.md, 13:46, 13:47).
+- Outside the graph: `farmsfar` (B, packet_d765_farmsfar, from c-d765-list fda6ab6); it needs its node and BASE line in D765's second pass. The lighter cars wait for A's figures. Unplaced: heavy-run without --run refuses, the week's review, the transcript pack.
+- A new lap: lap-row --open FIRST, then a commit that names the id.
 - His D screen was read at 360 Hz on 12-23: 2.8 ms a frame.
 - D764 landed, all clear (f5e270102). L still owes one setting and its first fetch. The nightly transcript pack to Z: (private, never in a public repo) waits behind D765.
 - D760, L403 and L404 are filed.
