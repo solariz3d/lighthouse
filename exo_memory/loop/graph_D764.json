@@ -1,30 +1,16 @@
 {
   "lap": "D764",
-  "base": { "C:/Users/nname/Desktop/lighthouse": "a610617c3445e3041c878c44d0c35f7c7a550250" },
+  "base": { "C:/Users/nname/Desktop/lighthouse": "3509784e8b0c20dcfe7275a657f8e89f9965ff4b" },
   "nodes": [
-    { "id": "first", "pane": "C", "packet": "exo_memory/loop/packet_d764_first_2026-12-23.md",
-      "handback": "exo_memory/handback/p-d764-first-C_2026-12-23.md", "allow": [], "tests": [] },
-    { "id": "shelf", "pane": "O", "packet": "exo_memory/loop/packet_d764_shelf_2026-12-23.md",
-      "handback": "exo_memory/handback/p-d764-shelf-O_2026-12-23.md",
-      "allow": [
-        "consonance/benches/**/*.js", "consonance/benches/**/*.json",
-        "consonance/tools/scratch*.js", "consonance/tools/portable-paths.baseline.json",
-        "consonance/state-manifest.json", "consonance/GATES.md",
-        "consonance/src-tauri/brief/COMMITTEE.md", "consonance/src-tauri/brief/core/builder.md",
-        "exo_memory/loop/read_D764_shelf_2026-12-23.md"
-      ],
+    { "id": "shelffix", "pane": "O", "packet": "exo_memory/loop/packet_d764_shelffix_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d764-shelffix-O_2026-12-23.md",
+      "allow": ["consonance/benches/lib/shelf.js", "consonance/benches/lib/shelf.test.js"],
       "tests": ["consonance/benches/bench.test.js", "consonance/benches/lib/shelf.test.js"] },
-    { "id": "tryread", "pane": "B", "packet": "exo_memory/loop/packet_d764_tryread_2026-12-23.md",
-      "handback": "exo_memory/handback/p-d764-tryread-B_2026-12-23.md",
-      "allow": ["exo_memory/loop/read_D764_tryread_2026-12-23.md"], "tests": [] },
-    { "id": "find", "pane": "A", "packet": "exo_memory/loop/packet_d764_find_2026-12-23.md",
-      "handback": "exo_memory/handback/p-d764-find-A_2026-12-23.md",
-      "allow": ["consonance/benches/bench.js", "consonance/benches/find.test.js", "consonance/benches/**/bench.json"],
-      "tests": ["consonance/benches/find.test.js"] }
+    { "id": "retry", "pane": "B", "packet": "exo_memory/loop/packet_d764_retry_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d764-retry-B_2026-12-23.md", "allow": [], "tests": [] }
   ],
   "edges": [
-    { "from": "first", "to": "shelf", "gates": ["digest", "lap", "private", "verdict", "scope"] },
-    { "from": "shelf", "to": "tryread", "gates": ["digest", "lap", "private", "verdict", "scope", "map", "tests"] }
+    { "from": "shelffix", "to": "retry", "gates": ["digest", "lap", "private", "verdict", "scope", "tests"] }
   ],
-  "land_gates": ["digest", "lap", "private", "verdict", "scope"]
+  "land_gates": ["digest", "lap", "private", "verdict"]
 }
