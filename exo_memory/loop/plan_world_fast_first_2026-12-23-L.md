@@ -26,6 +26,7 @@ Opening 15.5 and 11.8 s. Longest frame while the areas load 78 and 57 ms. Turn p
 - F5 One pack for both. A test fails if the hub and the export read different files.
 
 ## Order
+0. **The hub's green jumps at 55 m** (his 01:58, a bug): `loop/map_greens_mist_heat_2026-12-23-L.md`, part A. Beside piece 1. Its mist, watering and heat wait for piece 1's figures.
 1. **The cost sheet, first, on L.** Each thing switched off in turn: the mirror, the screen reflections, the edge smoothing, shadows, plants, land, each area. For each: time on the card, time in script, draws, triangles, memory. And the opening, second by second. It becomes a setting of the frame-times bench. **Run first, and wrong if** a planted cost of known size does not show up in it.
 2. **The pack.** One area first, the heaviest on the sheet: still pieces merged by material and by place, a far version that is one model with one baked picture. Then the rest.
 3. **Loading.** Whatever is worked out at opening and never changes is worked out once and stored. Known ones: the farm's leaf picture, the solar rows, the tower's stones. The hub itself first, far places next, near versions when he goes there.

@@ -5,3 +5,5 @@
 3. **Canyon walls hide most of the map.** Whole land tiles and areas behind them could be skipped with one cheap height test for each tile.
 4. **Nothing moves, so draw less often.** Far reflections and shadows can be refreshed every few frames when the camera is still.
 5. **The hub opens on a picture.** The last frame of the last visit shows at once, and the live world fades in over it.
+6. **The wild plants, areas' trees and the mirrors could thin the same way as the leaves** (greens map, A3): shuffled once, then fewer and bigger by distance, with no second version to load.
+7. **Mist and heat know each other:** where the mist falls the shimmer stops. A faint bow in the mist opposite the sun costs one colour by angle.
