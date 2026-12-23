@@ -291,6 +291,29 @@ const ACKNOWLEDGED_DEPARTURES = [
   // rename threshold and counted as a deletion. Its successor, exo_memory/third_place/TO_MYSELF_recognition_2026-12-21.md, stays on the path.
   ['exo_memory/third_place/TO_THE_NEXT_ONE_recognition_2026-12-21.md', '5e41de5fc', 4135,
    'renamed and rewritten in the first person: the title carried the same gap the letter was written to close'],
+  // Added 2026-12-23 by pane C (D776). Each old text was read beside its successor as first committed, not taken from this test's output.
+  // The lap was opened as D766 and the ledger gave it D767; the id stands in so many lines that git sees no rename.
+  ['exo_memory/loop/common_d766_2026-12-23.md', 'b94c3c888', 4519,
+   'renamed: exo_memory/loop/common_d767_2026-12-23.md, added five seconds before at 17f735d5e; one line on helpers gave way to the rule to plan first and one on the network was reworded'],
+  ['exo_memory/loop/packet_d766_bare_2026-12-23.md', 'b94c3c888', 1754,
+   'renamed: exo_memory/loop/packet_d767_bare_2026-12-23.md, added five seconds before at 17f735d5e; only its base commit moved too'],
+  ['exo_memory/loop/packet_d766_dam_2026-12-23.md', 'b94c3c888', 2376,
+   'renamed: exo_memory/loop/packet_d767_dam_2026-12-23.md, added five seconds before at 17f735d5e; the same text with the id changed'],
+  ['exo_memory/loop/packet_d766_ground_2026-12-23.md', 'b94c3c888', 2291,
+   'renamed: exo_memory/loop/packet_d767_ground_2026-12-23.md, added five seconds before at 17f735d5e; the same text with the id changed'],
+  ['exo_memory/loop/packet_d766_land1_2026-12-23.md', 'b94c3c888', 996,
+   'renamed: exo_memory/loop/packet_d767_land1_2026-12-23.md, added five seconds before at 17f735d5e; the same text with the id changed'],
+  ['exo_memory/loop/packet_d766_moved_2026-12-23.md', 'b94c3c888', 1668,
+   'renamed: exo_memory/loop/packet_d767_moved_2026-12-23.md, added five seconds before at 17f735d5e; only its base commit moved too'],
+  ['exo_memory/loop/packet_d766_net_2026-12-23.md', 'b94c3c888', 2670,
+   'renamed: exo_memory/loop/packet_d767_net_2026-12-23.md, added five seconds before at 17f735d5e; the same text with the id changed'],
+  ['exo_memory/loop/packet_d766_rock_2026-12-23.md', 'b94c3c888', 2564,
+   'renamed: exo_memory/loop/packet_d767_rock_2026-12-23.md, added five seconds before at 17f735d5e; the same text with the id changed'],
+  // The lead lists of lap 2 took the lap's id. Every item of the seven old lists stands in one of the six new ones.
+  ['exo_memory/loop/leads_lap2_closing_2026-12-22-D.md', '9ec75914f', 487,
+   'renamed: exo_memory/loop/leads_d759_closing_2026-12-22.md, in the same commit, with more items added to it'],
+  ['exo_memory/loop/leads_lap2_gates_2026-12-22-D.md', '9ec75914f', 506,
+   'renamed: exo_memory/loop/leads_d759_gates_2026-12-22.md, in the same commit, joined there by the list "warm"'],
 ];
 
 // THE ACKNOWLEDGED SIMILARITY-ONLY RENAMES. These are not forgetting (the content is still on the path), but the evidence is weaker than a
@@ -308,6 +331,16 @@ const ACKNOWLEDGED_SIMILAR = [
    'the librarian\'s letters are to itself: the old name called the reader somebody else; title and one dated line changed'],
   ['exo_memory/librarian/TO_THE_NEXT_ONE_remember_as_recognition.md', 'exo_memory/librarian/TO_MYSELF_remember_as_recognition.md', 'dd77a522b',
    'the librarian\'s letters are to itself: the old name called the reader somebody else; title and one dated line changed'],
+  ['exo_memory/loop/leads_lap2_files_2026-12-22-D.md', 'exo_memory/loop/leads_d759_files_2026-12-22.md', '9ec75914f',
+   'the lap\'s id in the name, and one item added'],
+  ['exo_memory/loop/leads_lap2_messages_2026-12-22-D.md', 'exo_memory/loop/leads_d759_messages_2026-12-22.md', '9ec75914f',
+   'the lap\'s id in the name, and a guess of the chair\'s added'],
+  ['exo_memory/loop/leads_lap2_seats_2026-12-22-D.md', 'exo_memory/loop/leads_d759_seats_2026-12-22.md', '9ec75914f',
+   'the lap\'s id in the name'],
+  ['exo_memory/loop/leads_lap2_tools_2026-12-22-D.md', 'exo_memory/loop/leads_d759_hooks_2026-12-22.md', '9ec75914f',
+   'the list "tools" was split: most to "hooks", the app\'s pages and launchers to "closing", one item to "files"'],
+  ['exo_memory/loop/leads_lap2_warm_2026-12-22-D.md', 'exo_memory/loop/leads_d759_gates_2026-12-22.md', '9ec75914f',
+   'the list "warm" was joined to "gates"'],
 ];
 
 // The tool sizes every file that ARRIVED with its own `git cat-file -s` process, and over the whole history
@@ -330,30 +363,24 @@ const ALL_TIME = `
     }
     return sizes.has(args[2]) ? sizes.get(args[2]) : real(cmd, args, opts);
   };
-  process.exit(require(process.argv[1]).main([]));
+  process.exitCode = require(process.argv[1]).main(['--json']);
 `;
 
 test('exo_memory/ has lost from the reading path ONLY the acknowledged departures (all-time)', () => {
   const r = spawnSync(process.execPath, ['-e', ALL_TIME, TOOL], { encoding: 'utf8' });
   const out = r.stdout || '';
-  const departures = (out.split('DEPARTURES')[1] || '');
-  const deletedBlock = (departures.split(/DELETED\s+\d+/)[1] || '').split('DEMOTED')[0];
-  const deleted = deletedBlock.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).sort();
+  // The JSON, not the printed report: that names twelve files of a kind and then says "… 5 more", which no list can match.
+  const got = JSON.parse(out);
+  const deleted = got.departures.DELETED.map((d) => d.p).sort();
   const expected = ACKNOWLEDGED_DEPARTURES.map((a) => a[0]).sort();
   assert.deepStrictEqual(deleted, expected,
     'the departures are not exactly the acknowledged ones — a new file left the reading path, or an acknowledged ' +
     'one came back. If a new departure is deliberate, add it to ACKNOWLEDGED_DEPARTURES WITH its commit and ' +
     'reason; if it is not, it is the forgetting this instrument exists to catch.\n' + out);
-  // THE TOOL FORMATS BYTES WITH toLocaleString() (forget-rate.js, the FORGOTTEN line), so "172,048" here is
-  // "172.048" or "172 048" on another locale. Compare DIGITS, or this test goes red on a machine for its locale.
   const bytes = ACKNOWLEDGED_DEPARTURES.reduce((n, a) => n + a[2], 0);
-  const m = /FORGOTTEN\s+(\d+) files \/ ([^\n]*?) bytes/.exec(out);
-  assert.ok(m, 'no FORGOTTEN line in the tool output\n' + out);
-  assert.strictEqual(Number(m[1]), expected.length, `FORGOTTEN reads ${m[1]} files, not ${expected.length}\n` + out);
-  assert.strictEqual(Number(m[2].replace(/\D/g, '')), bytes,
-    `FORGOTTEN reads ${m[2]} bytes, not ${bytes} — the acknowledged set's size moved\n` + out);
-  const similarBlock = (departures.split(/RENAMED_SIMILAR\s+\d+[^\n]*\n/)[1] || '').split('FORGOTTEN')[0];
-  const similar = similarBlock.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).map((x) => x.split(/\s+->\s+/).join(' -> ')).sort();
+  assert.strictEqual(got.forgotten, expected.length, `FORGOTTEN reads ${got.forgotten} files, not ${expected.length}\n` + out);
+  assert.strictEqual(got.forgottenBytes, bytes, `FORGOTTEN reads ${got.forgottenBytes} bytes, not ${bytes} — the acknowledged set's size moved\n` + out);
+  const similar = got.departures.RENAMED_SIMILAR.map((x) => `${x.p} -> ${x.to}`).sort();
   assert.deepStrictEqual(similar, ACKNOWLEDGED_SIMILAR.map((a) => `${a[0]} -> ${a[1]}`).sort(),
     'the similarity-only renames are not exactly the acknowledged ones — add a deliberate one to ACKNOWLEDGED_SIMILAR WITH its commit\n' + out);
 });
