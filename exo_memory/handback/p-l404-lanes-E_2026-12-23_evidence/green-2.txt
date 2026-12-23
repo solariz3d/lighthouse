@@ -1,0 +1,9 @@
+## all green drawn up to 110 m, beside the page as it ships
+| view | running, shipped | running, changed | the change adds | slow, shipped | slow, changed | by hand: script | card | whole | draws | same view |
+|---|---|---|---|---|---|---|---|---|---|---|
+| the ring, stop 0 | 9.81 | 10.09 | +0.30 | 11.90 | 12.40 | +0.60 | -0.28 | +0.90 | 400 to 400 | yes |
+| the ring, stop 4 | 17.17 | 17.07 | -0.12 | 18.80 | 19.80 | +1.10 | -0.33 | +0.05 | 1106 to 1106 | yes |
+| the ring, stop 7 | 11.00 | 10.98 | +0.55 | 12.80 | 13.50 | +1.45 | -0.29 | +0.40 | 464 to 464 | yes |
+| the ring, stop 11 | 9.51 | 9.97 | +0.45 | 11.60 | 12.40 | +0.90 | -0.34 | -0.60 | 366 to 366 | yes |
+| outside, looking at the hub | 15.10 | 16.69 | +1.16 | 18.10 | 19.60 | +0.90 | -0.44 | +0.85 | 707 to 707 | - |
+running, shipped, moved between its own spells by up to 3.28 ms

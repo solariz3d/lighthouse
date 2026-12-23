@@ -2,7 +2,9 @@
 /* frame-times: how long the hub takes to open and how long its frames are: while the areas come in after it, through a full turn of the ring, and through
  * one loop of the idle cameras. A frame is the time between two animation frames of the page, taken by a recorder put in before the page's own scripts.
  * With sheet yes it makes the cost sheet in their place: what each part of a frame costs (cost.js takes the frames, sheet.js does the arithmetic).
- * With opening yes it shows the opening second by second: what the page was doing, and for which file or area (opening.js). */
+ * With opening yes it shows the opening second by second: what the page was doing, and for which file or area (opening.js).
+ * With lanes yes, or a change given to beside, the frames are taken running: script, the browser's drawing process and the card read apart, and a change
+ * set beside the page as it ships (lanes.js). */
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
@@ -11,6 +13,7 @@ const T = require('../../lib/tree.js');
 const cost = require('./cost.js');
 const S = require('./sheet.js');
 const { opening } = require('./opening.js');
+const { lanes, changeOf } = require('./lanes.js');
 
 const PHASES = ['open', 'after', 'turn', 'idle'], LONG = 50, HIS = ['acs.exe', 't180-track-builder.exe'], sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const RECORDER = `(() => { const R = window.__rec = { phase: 'open', last: 0, f: {}, tris: {}, calls: {} };
@@ -72,10 +75,19 @@ async function run({ inputs, out, log }) {
   const asSheet = inputs.sheet === 'yes', asOpening = inputs.opening === 'yes';
   if (asSheet && (!(Number(inputs.frames) >= 3) || !(Number(inputs.plant) >= 0) || !(Number(inputs['settle-seconds']) > 0))) throw T.refuse('frames (3 or more), plant and settle-seconds are numbers');
   if (asSheet) for (const p of T.list(inputs.places)) if (!cost.PLACES[p]) throw T.refuse('places are ' + Object.keys(cost.PLACES).join(', ') + ', with commas');
+  const asLanes = inputs.lanes === 'yes' || !!changeOf(inputs.beside);
+  const two = asLanes && !!(changeOf(inputs.beside) || {}).second;   // beside checkout: the first as it ships, the second beside it
+  if (asLanes && (roots.length !== (two ? 2 : 1) || !(Number(inputs.frames) >= 3) || !(Number(inputs.plant) >= 0) || !(Number(inputs['settle-seconds']) > 0))) throw T.refuse('the lanes take one checkout, or two with beside checkout; frames (3 or more), plant and settle-seconds are numbers');
   const strict = inputs.quiet === 'yes';
   if (strict) { const on = running(); if (on.length) throw T.refuse(on.join(' and ') + ' is running: no timing while his game or hub is open');
     require(path.join(__dirname, '../../../tools/heavy-run.js')).hold({ cmd: 'frame times ' + roots.map((r) => path.basename(r)).join(', '), exclusive: true, timing: true }); }
   let wrong = 0;   // the exit of the opening and of the sheet
+  if (asLanes) {   // frames running: the lanes at each place, and a change beside the page as it ships. Exit 1 when the planted control did not hold
+    if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
+    log(`${path.basename(roots[0])}: frames running${inputs.lanes === 'yes' ? ', the lanes read apart' : ''}${changeOf(inputs.beside) ? ', and ' + changeOf(inputs.beside).what + ' beside the page as it ships' : ''}`);
+    const r = await lanes(roots[0], { inputs, out, log, second: two ? roots[1] : null }); r.said.split('\n').forEach((l) => log(l)); r.errors.slice(0, 5).forEach((e) => log('  FAULT ' + e));
+    return r.errors.length || r.table.missing || r.table.lanes.some((p) => p.planted && !p.planted.control) ? 1 : 0;
+  }
   if (asOpening) {   // the opening second by second: a first opening and a second for each round, and the big files; its own settings under their plain names
     for (const root of roots) {
       if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }

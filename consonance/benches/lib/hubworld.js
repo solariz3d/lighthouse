@@ -10,6 +10,8 @@
  *   before: a function handed the page while it is still blank, before the address opens, so a trace or a listener sees the opening from its first moment.
  *   patches: more changes to files as they are served, [{ id, file, from, to }]; hub.applied() names those whose line was found once and changed.
  *   window.__hand, set true on the page, stops the hub drawing its own frames: whoever set it calls W.tick and W.render.
+ *   carDraws: how many draws each grey box is (else 1). The hub draws a car once for each of its materials, so a box of n materials, each with a shell
+ *   of its own, costs what a car of n materials costs to hand over; it does not look like one.
  * The cars are plain grey boxes unless ac is given. Nothing is written into the checkout. */
 const fs = require('fs');
 const http = require('http');
@@ -33,8 +35,10 @@ function findPuppeteer(env = process.env) {   // no copy ships with the room: an
 }
 const launch = (px, more = []) => findPuppeteer().launch({ executablePath: findChrome(), headless: 'new', args: ['--mute-audio', '--enable-unsafe-webgpu', '--hide-scrollbars', '--no-first-run', `--window-size=${px[0]},${px[1]}`, ...more] });
 
-// ---- the stand-in car: one grey box, 5.60 x 2.36 x 1.27 m, through the checkout's own writer ----
-function boxCar(root) {
+// ---- the stand-in car: one grey box, 5.60 x 2.36 x 1.27 m, through the checkout's own writer; with draws over 1, that many shells one inside the
+// other, each of its own material ----
+function boxCar(root, draws = 1) {
+  if (!Number.isInteger(draws) || draws < 1 || draws > 200) throw refuse('a grey box has 1 to 200 draws');
   const { writeKn5 } = require(path.join(root, 'src/export/kn5write.js')), [w, h, l] = [2.36 / 2, 1.27, 5.60 / 2], P = [], N = [], UV = [], I = [];
   const face = (n, corners) => { const v = P.length / 3; for (const c of corners) { P.push(...c); N.push(...n); } UV.push(0, 0, 1, 0, 1, 1, 0, 1); I.push(v, v + 1, v + 2, v, v + 2, v + 3); };
   face([0, 1, 0], [[-w, h, l], [w, h, l], [w, h, -l], [-w, h, -l]]); face([0, -1, 0], [[-w, 0, -l], [w, 0, -l], [w, 0, l], [-w, 0, l]]);
@@ -45,9 +49,10 @@ function boxCar(root) {
   const chunk = (t, d) => { const n = Buffer.alloc(4), td = Buffer.concat([Buffer.from(t), d]), c = Buffer.alloc(4); n.writeUInt32BE(d.length); c.writeUInt32BE(crc(td)); return Buffer.concat([n, td, c]); };
   const ih = Buffer.alloc(13); ih.writeUInt32BE(S, 0); ih.writeUInt32BE(S, 4); ih[8] = 8; ih[9] = 2;
   const png = Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ih), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
-  return writeKn5({ textures: [{ name: 'grey.png', data: png }], materials: [{ name: 'body', shader: 'ksPerPixel', alphaBlend: 0, alphaTested: false, depthMode: 0, props: [], samplers: [{ name: 'txDiffuse', slot: 0, texture: 'grey.png' }] }],
-    root: { type: 'dummy', name: 'car', matrix: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], children: [{ type: 'mesh', name: 'standin', material: 0, positions: new Float32Array(P), normals: new Float32Array(N), uvs: new Float32Array(UV), indices: new Uint16Array(I),
-      castShadows: true, visible: true, transparent: false, renderable: true }] } });
+  const shell = (k) => { const s = 1 - 0.3 * k / draws; return new Float32Array(P.map((x) => x * s)); };   // each a little smaller than the one before
+  return writeKn5({ textures: [{ name: 'grey.png', data: png }], materials: Array.from({ length: draws }, (_, k) => ({ name: k ? 'body' + k : 'body', shader: 'ksPerPixel', alphaBlend: 0, alphaTested: false, depthMode: 0, props: [], samplers: [{ name: 'txDiffuse', slot: 0, texture: 'grey.png' }] })),
+    root: { type: 'dummy', name: 'car', matrix: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], children: Array.from({ length: draws }, (_, k) => ({ type: 'mesh', name: k ? 'standin' + k : 'standin', material: k, positions: shell(k), normals: new Float32Array(N), uvs: new Float32Array(UV), indices: new Uint16Array(I),
+      castShadows: true, visible: true, transparent: false, renderable: true })) } });
 }
 
 // ---- small changes to the files as they are served, never on disk ----
@@ -107,9 +112,9 @@ function realCars(ac) {
   return { cars, files, bytes: (p) => { const f = path.resolve(p); if (!read.has(f)) throw refuse('not a file of the cars'); return fs.readFileSync(f); } };
 }
 
-async function openHub({ root, ac = '', cars = 14, px = [1600, 900], scale = 1, date, hold = false, still = true, inject = '', flags = [], before = null, patches = [], log = () => {} }) {
+async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900], scale = 1, date, hold = false, still = true, inject = '', flags = [], before = null, patches = [], log = () => {} }) {
   if (!isHub(root)) throw refuse(root + ' is not a T-180 checkout: no app/home/world there');
-  const errors = [], missing = [], faults = [], applied = new Set(), car = boxCar(root), real = ac ? realCars(ac) : null;
+  const errors = [], missing = [], faults = [], applied = new Set(), car = boxCar(root, carDraws), real = ac ? realCars(ac) : null;
   let csp = '';
   try { csp = Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'src-tauri/tauri.conf.json'), 'utf8')).app.security.csp).map(([k, v]) => `${k} ${v}`).join('; '); } catch (e) { if (e.code !== 'ENOENT') throw e; log('note: no app settings in the checkout, so the page runs without its content policy'); }
   const srv = http.createServer((q, s) => {
@@ -145,4 +150,4 @@ async function openHub({ root, ac = '', cars = 14, px = [1600, 900], scale = 1, 
     return { page, browser, world, errors, missing, close, applied: () => [...applied], refused: () => page.evaluate(() => window.__refused || []) };
   } catch (e) { await close(); throw e; }
 }
-module.exports = { openHub, isHub, launch, FRAME };
+module.exports = { openHub, isHub, launch, boxCar, FRAME };
