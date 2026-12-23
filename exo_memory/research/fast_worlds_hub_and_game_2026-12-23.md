@@ -28,5 +28,8 @@ For his 01:41: "optimize the render to be super fast load and high frames, espec
 - **BundleGroup** records a still group once and replays it (:22206, :52267). It saves script time only. Inferred, to be tried: what was out of view when it was recorded may stay out.
 - The hub uses neither, nor packed geometry, nor hiding by depth. It has: copies by instancing, near and far areas, pipelines built off the frame, most textures already in the card's own format.
 
+## Drawing only what a known camera can see (read by a helper, whole page)
+- **Unreal's precomputed visibility:** "Actor visibility is stored from each cells position", worked out when the level is built. It trades "rendering thread time" for "increasing runtime memory and lighting build time". Meant for "small to medium-sized worlds and typically for Mobile". Does not cover things that move. "Projects with flying modes won't get much benefit." https://dev.epicgames.com/documentation/en-us/unreal-engine/precomputed-visibility-volumes-in-unreal-engine
+
 ## Not found
 A frame budget for Assetto; how anyone picks the distance where versions change; any measured gain from bundles, far pictures or packed geometry; the CSP Trees page would not load for this helper (an earlier one read it: `csp_far_scenery_and_trees_2026-12-23.md`).
