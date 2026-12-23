@@ -14,6 +14,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `api_credit_lane_2026-12-21.md`: The monthly $200 API credit: what each seat costs at API rates, what the Agent SDK can carry, pacing to the reset, and the Settings switch (librarian, 2026-12-21)
 - `authority_between_agents_2026-12-22.md`: Rank between agents: when one model is told another is above it, does it trust it over its own read? (librarian, L, 2026-12-22)
 - `builder_ci_cloud_shards_2026-12-03.md`: The builder's CI in the cloud: today's reds, where the time goes, and a sharded run
+- `canyon_skylines_2026-12-23.md`: Why real canyon skylines are uneven over flat beds, how to build that in our 12 km height field, and how to measure it
 - `claim_base_rate_priors_2026-09-27.md`: The base rate — priors for "how often is an UNCHECKED claim actually WRONG?" (L119, pane C, on L, 2026-09-27)
 - `claim_recognition_prior_art_2026-09-27.md`: Claim recognition — prior art for E's test (L115, pane C, on L, 2026-09-27)
 - `claim_recognition_strict_ask_2026-09-27.md`: Claim recognition, ARM 2 — the stricter ask's exact wording (L118, pane C, on L, 2026-09-27)
@@ -58,6 +59,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `kids_platform_2026-12-02.md`: Research, L276 topic 2 (`platform`): YouTube for a made-for-kids channel
 - `kurzgesagt_backgrounds_from_frames_2026-11-29.md`: How Kurzgesagt use a background: what 71 of their frames show (the Third Place on D, 2026-11-29)
 - `kurzgesagt_visual_storytelling_2026-11-28.md`: Kurzgesagt's method of visual storytelling, as far as the web will give it up (2026-11-28)
+- `lighter_showroom_cars_2026-12-23.md`: Lighter cars for the showroom: how to make them on the player's machine, when to swap them, what can go wrong (research for the librarian, D, 2026-12-23)
 - `livery_cars_measured_2026-12-09.md`: Livery maker: the 14 T-180 cars measured on L (research agent 1 of 3, run by the librarian on L, 2026-12-09)
 - `livery_editors_ux_2026-12-09.md`: Livery maker: how editors place designs without UVs, CarX Street first (research agent 2 of 3, run by the librarian on L, 2026-12-09)
 - `livery_pipeline_2026-12-09.md`: Livery maker: the web pipeline, one level past plan §3.3 (research agent 3 of 3, run by the librarian on L, 2026-12-09)
