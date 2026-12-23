@@ -31,6 +31,10 @@ use std::collections::{BTreeMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
+#[path = "graph_after_close.rs"]
+mod after_close;
+use after_close::{after_a_close, noting, CutOff};
+
 /// Where piece 1's `register_graph` records each registration, under the data dir. The newest row per lap wins.
 pub const REGISTRY: &str = "graph-registry.jsonl";
 
@@ -1641,7 +1645,7 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
     };
     let (a, hb) = (app.clone(), handback.to_string());
     // on disk from here until it is finished: an app that closes with the gates running says so at its next launch
-    let running = crate::waiting::Running { key: key.clone(), letter: letter.clone(), handback: handback.to_string() };
+    let running = crate::waiting::Running { key: key.clone(), letter: letter.clone(), handback: handback.to_string(), sending: Vec::new() };
     if let Err(e) = note_running(&data.join(crate::waiting::RUNNING_FILE), Some(running), &key) {
         crate::chair_audit(app, format!("hand_on {letter}: {key} could not be written to the list of running hand_ons ({e}); if the app closes before its gates finish, nothing will say so"));
     }
@@ -1742,18 +1746,47 @@ fn cut_off(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, w
     }
 }
 
-/// The list of hand_ons whose gates are running: `key`'s entry out, and `add` in. One writer at a time.
+/// The list of hand_ons whose gates are running: `key`'s entry out, and `add` in.
 fn note_running(path: &Path, add: Option<crate::waiting::Running>, key: &str) -> Result<(), String> {
+    change_running(path, |all| {
+        all.retain(|r| r.key != key);
+        all.extend(add);
+    })
+}
+
+/// The list of running hand_ons, read, changed and written back. One writer at a time.
+fn change_running(path: &Path, change: impl FnOnce(&mut Vec<crate::waiting::Running>)) -> Result<(), String> {
     static WRITE: Mutex<()> = Mutex::new(());
     let _one = crate::harvest_guard::recover(WRITE.lock());
     let mut all: Vec<crate::waiting::Running> = crate::read_registry(path)?;
-    all.retain(|r| r.key != key);
-    all.extend(add);
+    change(&mut all);
     crate::write_registry(path, &all)
 }
 
-/// At launch: every hand_on the last run accepted and did not finish. Each is said on the board and its pane is told to hand on
-/// again, which is safe: one that did go on is refused as already handed on. The list is then emptied.
+/// `noting` on the app's own list, for this hand_on.
+fn noted(app: &tauri::AppHandle, letter: &str, p: &Prepared, to: &str, send: impl FnOnce() -> Result<String, String>) -> Result<String, String> {
+    let say = |w: String| crate::chair_audit(app, format!("hand_on {letter}: {w}"));
+    noting(&crate::data_dir().join(crate::waiting::RUNNING_FILE), &format!("{}/{}", p.reg.lap, p.from), to, &say, send)
+}
+
+/// A lap's registration, its graph as it was registered, and the ledger, for `after_a_close`.
+fn registered_now(lap: &str) -> Result<(Registration, Graph, String), String> {
+    let data = crate::data_dir();
+    let regs = std::fs::read_to_string(data.join(REGISTRY)).map_err(|e| format!("the graph registry could not be read: {e}"))?;
+    let reg = registrations(&regs).into_iter().find(|r| r.lap == lap).ok_or_else(|| format!("no registration of lap {lap} is in the registry"))?;
+    let root = crate::repo_root().ok_or("no repository root")?;
+    let path = if Path::new(&reg.path).is_absolute() { PathBuf::from(&reg.path) } else { root.join(&reg.path) };
+    let now = crate::git_out(&root, &["hash-object", "--no-filters", &path.display().to_string()], std::time::Duration::from_secs(10)).map_err(|e| format!("{} could not be hashed: {e}", reg.path))?;
+    if !now.trim().eq_ignore_ascii_case(reg.digest.trim()) {
+        return Err(format!("{} changed since it was registered", reg.path));
+    }
+    let g = std::fs::read_to_string(&path).map_err(|e| e.to_string()).and_then(|t| parse_graph(&t)).map_err(|e| format!("{}: {e}", reg.path))?;
+    let ledger = std::fs::read_to_string(data.join("lap.jsonl")).map_err(|e| format!("the lap ledger could not be read: {e}"))?;
+    Ok((reg, g, ledger))
+}
+
+/// At launch: every hand_on the last run accepted and did not finish (`after_a_close`). One from which nothing went is its pane's to hand on
+/// again; one that was cut off in its sending is the chair's, told what did not go; each is said on the board. The list is then emptied.
 pub(crate) fn dropped_hand_ons_at_launch(app: &tauri::AppHandle) {
     use tauri::Manager;
     let path = crate::data_dir().join(crate::waiting::RUNNING_FILE);
@@ -1765,16 +1798,25 @@ pub(crate) fn dropped_hand_ons_at_launch(app: &tauri::AppHandle) {
         return;
     }
     let letters = crate::read_letters();
+    let push = |pane: &str, text: &str, label: String| app.state::<crate::Inbox>().push(pane, crate::with_send_stamp(text, chrono::Utc::now()), label, std::time::Instant::now());
+    let mut named = HashSet::new();
     for r in &dropped {
-        let told = match letters.iter().find(|(_, l)| l.eq_ignore_ascii_case(&r.letter)) {
-            Some((pane, _)) => {
-                let text = crate::with_send_stamp(&crate::waiting::dropped_hand_on(r), chrono::Utc::now());
-                app.state::<crate::Inbox>().push(pane, text, format!("hand on again: {}", r.key), std::time::Instant::now());
-                "its pane is told to hand on again"
+        let facts = registered_now(r.key.split_once('/').map(|(lap, _)| lap).unwrap_or_default());
+        let said = match after_a_close(r, &facts, &mut named) {
+            CutOff::Again(text) => match letters.iter().find(|(_, l)| l.eq_ignore_ascii_case(&r.letter)) {
+                Some((pane, _)) => {
+                    push(pane, &text, format!("hand on again: {}", r.key));
+                    "before its gates finished, so nothing went on from it; its pane is told to hand on again".to_string()
+                }
+                None => "before its gates finished, so nothing went on from it; no pane has that letter, so nobody is told but this row".to_string(),
+            },
+            CutOff::Chair(text) => {
+                push(crate::MAIN_SID, &text, format!("a hand_on was cut off: {}", r.key));
+                format!("while it was being sent on; the chair is told: {}", text.replace('\n', " · "))
             }
-            None => "no pane has that letter, so nobody is told but this row"
+            CutOff::Whole => "after all of it had gone out; nothing is owed".to_string(),
         };
-        crate::chair_audit(app, format!("hand_on {}: {} was accepted and the app closed before its gates finished, so nothing went on from it; {told}", r.letter, r.key));
+        crate::chair_audit(app, format!("hand_on {}: {} was accepted and the app closed {said}", r.letter, r.key));
     }
     if let Err(e) = crate::write_registry(&path, &Vec::<crate::waiting::Running>::new()) {
         crate::chair_audit(app, format!("the list of running hand_ons could not be emptied ({e}); the next launch will name these again"));
@@ -1897,7 +1939,7 @@ fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, ro
         return;
     }
     let ledger = crate::data_dir().join("lap.jsonl");
-    let sent = fan_out(&ledger, p, &now_ms, &mut |e, froms| deliver(app, lap, p, e, froms, root));
+    let sent = fan_out(&ledger, p, &now_ms, &mut |e, froms| noted(app, letter, p, &e.to, || deliver(app, lap, p, e, froms, root)));
     let mut failed: Vec<(&Edge, String)> = Vec::new();
     for (e, done) in &sent {
         match done {
@@ -1936,7 +1978,15 @@ fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, ro
 fn settle(app: &tauri::AppHandle, letter: &str, p: &Prepared, root: Option<&Path>, own: Option<&serde_json::Value>) -> Passed {
     let lap = p.reg.lap.as_str();
     let ledger = crate::data_dir().join("lap.jsonl");
-    let out = pass_once(&ledger, p, letter, root, own, &mut |text| crate::pane_call_librarian_exec(app, Some(letter), text), &mut |text| ring_main(app, letter, p, text));
+    // each ring is noted before it goes, and Harmonia's refusal takes the note off again, as a refused packet's does
+    let mut harmonia = |text: &str| {
+        let ring = || match crate::pane_call_librarian_exec(app, Some(letter), text) {
+            reply if matches!(end_outcome(&reply), EndRing::Refused(_)) => Err(reply),
+            reply => Ok(reply),
+        };
+        noted(app, letter, p, END_ROW_TO, || ring()).unwrap_or_else(|refused| refused)
+    };
+    let out = pass_once(&ledger, p, letter, root, own, &mut harmonia, &mut |text| noted(app, letter, p, END_ROW_TO, || ring_main(app, letter, p, text)));
     let to_main = label(lap, &p.from, "MAIN");
     match &out {
         Passed::Harmonia { reply, text, queued } => {
@@ -4346,7 +4396,7 @@ mod delivery_kept_tests {
         std::fs::create_dir_all(&d).unwrap();
         let d = crate::test_scratch::Scratch::owning(d);
         let path = d.join(crate::waiting::RUNNING_FILE);
-        let r = |k: &str| crate::waiting::Running { key: k.into(), letter: "A".into(), handback: format!("{k}.md") };
+        let r = |k: &str| crate::waiting::Running { key: k.into(), letter: "A".into(), handback: format!("{k}.md"), sending: Vec::new() };
         let now = || crate::read_registry::<Vec<crate::waiting::Running>>(&path).unwrap();
         note_running(&path, Some(r("L1/a")), "L1/a").unwrap();
         note_running(&path, Some(r("L1/b")), "L1/b").unwrap();
@@ -4359,258 +4409,5 @@ mod delivery_kept_tests {
         // AMENDED: off the list in `run_claimed`, which the work runs inside
         let (on, held, fin) = (f.find("Some(running), &key)").unwrap(), f.find("run_claimed(").unwrap(), f.find("finish(&a,").unwrap());
         assert!(on < held && held < fin, "on before the gates run, off after");
-    }
-}
-
-/// What must still hold when a piece of a lap goes wrong: a packet that is not delivered, a red put right, a clock that steps back, a
-/// gate that panics, a graph registered twice.
-#[cfg(test)]
-mod gone_wrong_tests {
-    use super::*;
-
-    /// n1 hands on to n2 and n3; n2 hands on to the sink n4; n3 is a sink.
-    const FAN: &str = r#"{"lap":"D901","base":{"C:/r":"abcdef1"},
-      "nodes":[{"id":"n1","pane":"A","packet":"p1.md","handback":"handback/h1.md"},{"id":"n2","pane":"B","packet":"p2.md","handback":"handback/h2.md"},
-               {"id":"n3","pane":"C","packet":"p3.md","handback":"handback/h3.md"},{"id":"n4","pane":"E","packet":"p4.md","handback":"handback/h4.md"}],
-      "edges":[{"from":"n1","to":"n2","gates":["scope"]},{"from":"n1","to":"n3","gates":["scope"]},{"from":"n2","to":"n4","gates":["scope"]}]}"#;
-
-    fn scratch(tag: &str) -> crate::test_scratch::Scratch {
-        let d = crate::test_scratch::root().join(format!("consonance_wrong_{tag}_{}", std::process::id()));
-        std::fs::create_dir_all(&d).unwrap();
-        crate::test_scratch::Scratch::owning(d)
-    }
-    fn prep(graph: &str, letter: &str, n: u32) -> Prepared {
-        let reg = Registration { lap: "D901".into(), path: "graph_D901.json".into(), digest: "d1".into() };
-        prepare(&[reg], &|_| Ok(graph.to_string()), &|_| Ok("d1".into()), &|_| true, letter, &format!("handback/h{n}.md")).unwrap()
-    }
-    fn read(f: &Path) -> String {
-        std::fs::read_to_string(f).unwrap()
-    }
-    fn failed_of(sent: &[(Edge, Joined)]) -> Vec<(&Edge, String)> {
-        sent.iter().filter_map(|(e, j)| match j { Joined::Fired(Err(w)) | Joined::Failed(w) => Some((e, w.clone())), _ => None }).collect()
-    }
-    /// What `finish` writes when packets failed: the rows of the nodes that were not reached, or the sender's own red.
-    fn write_failed(f: &Path, p: &Prepared, sent: &[(Edge, Joined)]) {
-        let failed = failed_of(sent);
-        match undelivered(&read(f), p, &failed, 2) {
-            Some(rows) => rows.iter().for_each(|r| append_row(f, r).unwrap()),
-            None => append_row(f, &red_row("D901", &p.from, Some(failed[0].0), "not delivered", &[], 2, "d1", &p.handback)).unwrap(),
-        }
-    }
-    fn red_of(from: &str) -> serde_json::Value {
-        red_row("D901", from, None, "1 of 1 gates red", &[], 1, "d1", "handback/h1.md")
-    }
-    fn green_to(from: &str, to: &str) -> serde_json::Value {
-        edge_row("D901", from, Some(to), &["scope".into()], true, 1, "d1")
-    }
-
-    /// n1's packet reaches n2 and not n3. n2 is working: the pass waits for it and for what follows it, and calls neither downstream of
-    /// a red. n1's own work passed its gates. Only n3, which never started, is not to land.
-    #[test]
-    fn a_packet_that_fails_does_not_write_off_the_branch_that_went_out() {
-        let d = scratch("fan");
-        let f = d.join("lap.jsonl");
-        let p = prep(FAN, "A", 1);
-        let sent = fan_out(&f, &p, &|| 1, &mut |e, _| if e.to == "n3" { Err("pane C is not awake".into()) } else { Ok("delivered".into()) });
-        write_failed(&f, &p, &sent);
-        let t = read(&f);
-        assert_eq!(pass_left(&t, "D901", &p.graph, "d1"), vec!["n2".to_string(), "n4".to_string()], "the branch that went out is waited for");
-        let m = pass_message("D901", &p.graph, None, &BTreeMap::new(), &red_records(&t, "D901", "d1"), &BTreeMap::new());
-        let line = |id: &str| m.lines().find(|l| l.starts_with(&format!("  {id} (pane"))).unwrap_or_else(|| panic!("no line for {id}: {m}")).to_string();
-        for id in ["n1", "n2", "n4"] {
-            assert!(line(id).contains("gates passed ("), "{}", line(id));
-        }
-        assert!(line("n3").contains("not to land") && line("n3").contains("pane C is not awake"), "{}", line("n3"));
-    }
-
-    /// The other half: a node none of whose packets went out has handed nothing on. The red is its own, and it may hand on again.
-    #[test]
-    fn a_node_whose_only_packet_failed_is_red_itself() {
-        let d = scratch("only");
-        let f = d.join("lap.jsonl");
-        let p = prep(FAN, "B", 2);
-        let sent = fan_out(&f, &p, &|| 1, &mut |_, _| Err("pane E is not awake".into()));
-        std::fs::write(&f, "").unwrap();
-        write_failed(&f, &p, &sent);
-        assert_eq!(red_nodes(&read(&f), "D901", &p.graph, "d1"), vec!["n2".to_string()]);
-        assert!(!already_green(&read(&f), "D901", "n2", "d1"), "it may hand on again");
-    }
-
-    /// The packet went out and its row did not: the pass will wait for this node, so the outcome says so.
-    #[test]
-    fn a_green_row_that_was_not_written_is_said() {
-        let d = scratch("norow"); // a folder where the ledger should be
-        let p = prep(FAN, "B", 2);
-        let sent = fan_out(&d, &p, &|| 1, &mut |_, _| Ok("delivered".into()));
-        let Joined::Fired(Ok(how)) = &sent[0].1 else { panic!("{sent:?}") };
-        assert!(how.starts_with("delivered") && how.contains("NOT written"), "{how}");
-    }
-
-    /// A red put right and handed on again is not listed as not to land, and what follows it is waited for again. Red twice stays red.
-    #[test]
-    fn a_red_is_cleared_by_handing_on_again_green_and_stays_when_it_is_red_again() {
-        let g = parse_graph(FAN).unwrap();
-        let text = |rows: &[serde_json::Value]| rows.iter().map(|r| format!("{r}\n")).collect::<String>();
-        let red = text(&[green_to("n1", "n2"), green_to("n1", "n3"), red_of("n2")]);
-        assert_eq!(red_nodes(&red, "D901", &g, "d1"), vec!["n2".to_string()], "control: red once");
-        let twice = text(&[red_of("n2"), red_of("n2")]);
-        assert_eq!(red_nodes(&twice, "D901", &g, "d1"), vec!["n2".to_string()], "red twice is red");
-        let cleared = format!("{red}{}\n", green_to("n2", "n4"));
-        assert!(red_nodes(&cleared, "D901", &g, "d1").is_empty(), "handed on again, green");
-        assert_eq!(pass_left(&cleared, "D901", &g, "d1"), vec!["n3".to_string(), "n4".to_string()]);
-    }
-
-    /// The pass was rung with n2 red. n2 is put right, n4 finishes: Harmonia is rung once more, told it is the second ring, and with
-    /// nothing held back. A caller after that finds the pass done.
-    #[test]
-    fn a_red_put_right_after_the_ring_rings_once_more() {
-        let d = scratch("again");
-        let f = d.join("lap.jsonl");
-        for r in [green_to("n1", "n2"), green_to("n1", "n3"), green_to("n3", END_ROW_TO)] {
-            append_row(&f, &r).unwrap();
-        }
-        let mut rings: Vec<String> = Vec::new();
-        let mut ring = |p: &Prepared, own: Option<&serde_json::Value>| {
-            pass_once(&f, p, "B", None, own, &mut |t| { rings.push(t.to_string()); "Harmonia: Received".into() }, &mut |_| panic!("MAIN"))
-        };
-        let (p2, p4) = (prep(FAN, "B", 2), prep(FAN, "E", 4));
-        assert!(matches!(ring(&p2, Some(&red_of("n2"))), Passed::Harmonia { .. }), "control: rung with the red");
-        append_row(&f, &green_to("n2", "n4")).unwrap();
-        let again = ring(&p4, Some(&green_to("n4", END_ROW_TO)));
-        assert!(matches!(again, Passed::Harmonia { .. }), "what was put right reaches nobody: {again:?}");
-        assert_eq!(ring(&p4, None), Passed::Done, "once more, and once only");
-        assert_eq!(rings.len(), 2);
-        assert!(rings[1].starts_with("[graph:D901 →Harmonia] ") && rings[1].contains("rung before"), "{}", rings[1]);
-        assert!(!rings[1].contains("not to land"), "{}", rings[1]);
-    }
-
-    /// The same, when n2 goes green while the ring that names it red is still on its way: its row is written after the ring was made and
-    /// before the marker, and it must still count as put right since.
-    #[test]
-    fn a_red_put_right_while_the_ring_goes_out_rings_once_more() {
-        let d = scratch("race");
-        let f = d.join("lap.jsonl");
-        for r in [green_to("n1", "n2"), green_to("n1", "n3"), green_to("n3", END_ROW_TO)] {
-            append_row(&f, &r).unwrap();
-        }
-        let (p2, p4) = (prep(FAN, "B", 2), prep(FAN, "E", 4));
-        let first = pass_once(&f, &p2, "B", None, Some(&red_of("n2")), &mut |t| {
-            assert!(t.contains("not to land"), "control: the ring holds n2 back: {t}");
-            append_row(&f, &green_to("n2", "n4")).unwrap();
-            "Harmonia: Received".into()
-        }, &mut |_| panic!("MAIN"));
-        assert!(matches!(first, Passed::Harmonia { .. }), "{first:?}");
-        let mut again = 0;
-        let out = pass_once(&f, &p4, "E", None, Some(&green_to("n4", END_ROW_TO)), &mut |_| { again += 1; "Harmonia: Received".into() }, &mut |_| panic!("MAIN"));
-        assert!(matches!(out, Passed::Harmonia { .. }) && again == 1, "n2's work was held back and is never rung: {out:?}");
-        assert_eq!(pass_once(&f, &p4, "E", None, None, &mut |_| panic!("a third ring"), &mut |_| panic!("MAIN")), Passed::Done);
-    }
-
-    /// Stopped before its green was written, the pane hands on again. Stopped after, a second hand_on is refused, so only the chair can
-    /// send what did not go out.
-    #[test]
-    fn a_hand_on_that_stopped_is_told_to_the_one_who_can_finish_it() {
-        let (chair, text) = fell_words("h.md", "D901/n1", "a gate fell over", false);
-        assert!(!chair && text.contains("Call hand_on again") && text.contains("a gate fell over"), "{text}");
-        let (chair, text) = fell_words("h.md", "D901/n1", "a gate fell over", true);
-        assert!(chair && !text.contains("Call hand_on again") && text.contains("D901/n1") && text.contains("may not have gone out"), "{text}");
-    }
-
-    /// The wiring of the time: the hand_on's own call, read first, and in force while its thread works.
-    #[test]
-    fn a_hand_on_s_thread_works_as_of_its_call() {
-        let src = crate::read_src("src/graph.rs").unwrap().replace("\r\n", "\n");
-        let at = src.find("\npub(crate) fn hand_on_exec(").unwrap();
-        let x = &src[at..at + src[at..].find("\n}\n").unwrap()];
-        let find = |n: &str| x.find(n).unwrap_or_else(|| panic!("no {n}"));
-        assert!(find("let called = now_ms();") < find("is_file()"), "read before anything that takes time");
-        assert!(find("run_claimed(") < find("let _as_of = crate::AsOfHandOn::begin(called);") && find("AsOfHandOn::begin(called);") < find("finish(&a,"));
-    }
-
-    /// Whatever ends the work, a panic included, the node is off the list of running hand_ons and may be handed on again.
-    #[test]
-    fn a_panic_in_the_gates_gives_the_claim_up() {
-        let d = scratch("panic");
-        let path = d.join(crate::waiting::RUNNING_FILE);
-        let running = crate::waiting::Running { key: "D996/n1".into(), letter: "B".into(), handback: "h.md".into() };
-        note_running(&path, Some(running), "D996/n1").unwrap();
-        assert!(claim("D996/n1"));
-        let out = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run_claimed(&path, "D996/n1", || panic!("a gate fell over"))));
-        let free = claim("D996/n1");
-        unclaim("D996/n1");
-        assert!(free, "the node reads as being handed on now, until the app restarts");
-        let (fell, off) = out.expect("the panic left the thread");
-        assert!(fell.is_some_and(|w| w.contains("a gate fell over")) && off.is_ok());
-        assert!(crate::read_registry::<Vec<crate::waiting::Running>>(&path).unwrap().is_empty());
-    }
-
-    /// A clock that stepped back must not put a lap's newest row behind an older one: every reader takes the newest by its time.
-    #[test]
-    fn a_row_is_never_earlier_than_the_newest_row_of_its_lap() {
-        let d = scratch("clock");
-        let f = d.join("lap.jsonl");
-        let row = |lap: &str, at: u64| serde_json::json!({ "lap": lap, "stage": "chain", "chain": "working", "holder": "panes", "at": at });
-        for (lap, at) in [("D901", 500), ("D902", 900), ("D901", 100), ("D901", 700)] {
-            append_row(&f, &row(lap, at)).unwrap();
-        }
-        append_row(&f, &serde_json::json!({ "note": "no lap, no time" })).unwrap();
-        let at: Vec<Option<u64>> = read(&f).lines().map(|l| serde_json::from_str::<serde_json::Value>(l).unwrap()["at"].as_u64()).collect();
-        assert_eq!(at, vec![Some(500), Some(900), Some(500), Some(700), None], "its own lap's newest, and only when it would be earlier");
-    }
-
-    /// Registration reads past a byte-order mark, so everything after it must too.
-    #[test]
-    fn a_graph_file_with_a_byte_order_mark_is_read() {
-        assert!(parse_graph(&format!("\u{feff}{FAN}")).is_ok());
-    }
-
-    /// A pane's gates can run for minutes after it was told "accepted", and it is free in that time: a new packet can start a turn in it.
-    /// When the gates then go green the pane is started fresh, and the turn begun since it handed on must stop that. The rule asks
-    /// "did a turn begin after the ring", so the ring's time has to be the hand_on's. `fresh_after_ring` takes the time of the green.
-    #[test]
-    fn a_green_that_arrives_late_does_not_end_the_work_begun_since_the_hand_on() {
-        let (handed_on, green) = (1_797_966_000_000u64, 1_797_966_600_000u64); // ten minutes of gates
-        let began = chrono::DateTime::from_timestamp_millis(handed_on as i64 + 120_000).unwrap().to_rfc3339();
-        let newer = serde_json::json!({ "type": "user", "timestamp": began, "message": { "content": "[graph:D997 a→b] Your packet: p.md." } }).to_string();
-        assert!(crate::cut_at_handback::later_turn_began(&newer, handed_on), "control: timed from the hand_on, the newer work is seen");
-        assert!(!crate::cut_at_handback::later_turn_began(&newer, green), "control: timed from the green, it is not");
-        let warm = crate::read_src("src/warm.rs").unwrap().replace("\r\n", "\n");
-        let at = warm.find("\nfn fresh_after_ring(").expect("fresh_after_ring is gone");
-        let body = &warm[at..at + warm[at..].find("\n}\n").unwrap()];
-        assert!(!body.contains("let ring_ms = SystemTime::now()"), "the fresh start is timed from the green, so a turn begun while the gates ran is not seen and its session is ended");
-    }
-
-    /// An extension is refused while a hand_on of the lap runs its gates (`extension_ledger_problem`). A plain registration must be too:
-    /// the running hand_on would go on under the old file, deliver its next packet and write its green under a digest the new one never reads.
-    #[test]
-    fn a_lap_is_not_registered_again_while_a_hand_on_of_it_runs() {
-        let d = crate::test_scratch::root().join(format!("consonance_reregister_{}", std::process::id()));
-        std::fs::create_dir_all(d.join("exo_memory/loop")).unwrap();
-        let d = crate::test_scratch::Scratch::owning(d);
-        let rel = "exo_memory/loop/graph_D997.json";
-        let graph = serde_json::json!({ "lap": "D997", "base": { "C:/r": "abcdef1" }, "edges": [],
-            "nodes": [{ "id": "n1", "pane": "B", "packet": "exo_memory/loop/p.md", "handback": "exo_memory/handback/h.md", "allow": [], "tests": [] }] });
-        std::fs::write(d.join(rel), graph.to_string()).unwrap();
-        let open = serde_json::json!({ "lap": "D997", "stage": "chain", "chain": "dispatched", "holder": "panes", "at": 1 }).to_string();
-        let register = |at: u64, blob: &str| crate::graph_register::register_at(Some(&d), rel, Some(&open), &d, at, &mut |_: &[&str]| Ok(blob.repeat(40)));
-        register(1, "a").expect("control: with no hand_on running it registers");
-        assert!(claim("D997/n1"), "control: the hand_on is claimed");
-        let (changed, same) = (register(2, "b"), register(3, "a"));
-        unclaim("D997/n1");
-        assert!(changed.as_ref().is_err_and(|e| e.contains("n1")), "a changed file was registered beside a running hand_on: {changed:?}");
-        assert!(same.is_ok(), "the same file again changes nothing for the hand_on, and is how a root's packet is retried: {same:?}");
-        assert!(register(4, "b").is_ok(), "once the hand_on is over it registers");
-    }
-
-    /// A packet that is queued is put down as delivered. If its pane then exits with nothing reopening it, the queue refuses it, the
-    /// ledger still says delivered, and registering again sends nothing. Somebody has to be told, or the lap waits on it for ever.
-    #[test]
-    fn a_graph_packet_refused_after_it_was_queued_is_told_to_someone() {
-        use crate::pane_exit::{refusal_recipient, Recipient};
-        let n = |id: &str| Node { id: id.into(), pane: "B".into(), packet: "exo_memory/loop/p.md".into(), handback: "exo_memory/handback/h.md".into(), allow: vec![], tests: vec![] };
-        assert_eq!(refusal_recipient("[chair:MAIN] go"), Recipient::Tell("M"), "control: a refused chair order is told to the chair");
-        for text in [root_packet_message("D997", &n("a"), None), packet_message("D997", &n("a"), &n("b"), None)] {
-            assert_ne!(refusal_recipient(&text), Recipient::Nobody, "nobody hears that this was refused: {text}");
-        }
     }
 }

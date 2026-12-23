@@ -201,13 +201,17 @@ pub struct Running {
     pub key: String,
     pub letter: String,
     pub handback: String,
+    /// What was being sent when this was written, by the node (or `harmonia`) it goes to: noted before each send, taken off when the send
+    /// was refused. One with no row on the ledger may or may not have arrived.
+    #[serde(default)]
+    pub sending: Vec<String>,
 }
 
-/// What the pane is told at the next launch about a hand_on the app dropped.
+/// What the pane is told at the next launch about a hand_on the app dropped before anything of it went (graph.rs `after_a_close`).
 pub fn dropped_hand_on(r: &Running) -> String {
     format!(
         "[delivery, from the app] Your hand_on of {} ({}) was accepted, and the app closed before its gates finished, so nothing went on \
-         from it. Call hand_on again with the same path. If it is refused as already handed on, nothing more is owed.",
+         from it. Call hand_on again with the same path.",
         r.handback, r.key
     )
 }
