@@ -210,7 +210,8 @@
       "allow": [
         "app/home/world/themes/og.js",
         "app/test/hub-paint.test.js"
-      ]
+      ],
+      "tests": []
     }
   ],
   "edges": [
