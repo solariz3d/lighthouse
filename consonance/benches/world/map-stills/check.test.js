@@ -44,6 +44,22 @@ test('hub-idle-shots: idle shots are taken by number, at their own poses', async
   assert.strictEqual(r.exit, 0, r.said); assert.strictEqual(Object.keys(rec.shots).length, 13);
   assert.strictEqual(rec.shots['noon_shot05.jpg'].pos[0], 4);
 });
+// a hub that has its own table of three shots, says where each camera stands, and lets a car be chosen and turned
+const TABLE = 'const SHOTS = [{ name: "nose", family: "car", at: 1 }, { name: "ring", family: "cars", at: 2 }, { name: "tail", family: "car", at: 3 }];\nif (typeof module !== "undefined" && module.exports) module.exports = { SHOTS }; else window.T180IdleShots = { SHOTS };\n';
+const SAYS = 'window.T180IdlePlace = { measuresOf: (i) => i, poseOf: (s, u, ctx) => ({ pos: [s.at, 100 * ctx.bay + (window.__turned || 0), 10 * u], dir: [0, 0, 1], fov: 40 }) };\n';
+const OWN = { 'app/home/world/idleshots.js': TABLE, 'app/home/world/idleplace.js': SAYS,
+  'app/home/controller.js': 'const S = { cars: [{ id: "a" }, { id: "a2" }, { id: "a3" }] }; window.T180Home = { createHomeController: () => ({ state: S, scan: async () => {}, selectCar: (id) => { window.__car = S.cars.findIndex((c) => c.id === id); } }) };\n',
+  'app/home/world/world.js': "import './idleshots.js'; import './idleplace.js';\n" + HUB['app/home/world/world.js'].replace('solar: { info: () => ({})', 'chosen: () => window.__car || 0, turn: (a) => { window.__turned = Math.round(-a * 180 / Math.PI); }, moving: () => false, mapSide: () => ({ sharp: true }), scene: { traverse() {}, updateMatrixWorld() {} }, solar: { info: () => ({ bays: [0, 1, 2], rr: 30 })') };
+test('any-car: the checkout\'s own table, whole and by family, of the car, the turn and the moment asked for', async () => {
+  P.commit(OWN, 'own table');
+  try {
+    const all = await useHub({ places: 'idle' }); assert.strictEqual(all.exit, 0, all.said);
+    for (const f of ['noon_shot01.jpg', 'noon_shot02.jpg', 'noon_shot03.jpg', 'sheet_shots-car.jpg', 'sheet_shots-cars.jpg']) assert.ok(has(all.out, f), f); assert.ok(!fs.existsSync(path.join(all.out, 'noon_shot04.jpg')));
+    const r = await useHub({ places: 'shots-car', car: '1,3', turned: '0,90', at: 'start,end' }), S = JSON.parse(fs.readFileSync(path.join(r.out, 'stills.json'), 'utf8')).shots; assert.strictEqual(r.exit, 0, r.said);
+    assert.strictEqual(Object.keys(S).length, 16); assert.deepStrictEqual(S['noon_shot03.jpg'].pos, [3, 0, 0]); assert.deepStrictEqual(S['noon_shot03-car3-turned90-end.jpg'].pos, [3, 290, 10]); assert.strictEqual(S['noon_shot03.jpg'].says, 'tail');
+  } finally { P.commit(HUB, 'back'); }
+  await assert.rejects(useHub({ places: 'shot01', car: '2' }), /car 2 could not be chosen/);   // an older hub, which cannot say who is chosen
+});
 test('older-hub: a hub with no land and no areas is photographed all the same', async () => {
   P.commit({ 'app/home/world/outside/desert.js': 'export function build() {}\n' }, 'older');
   const r = await useHub({ places: 'out' }); P.commit(HUB, 'back');
@@ -54,6 +70,14 @@ test('a page that complains is a fault that names its picture, and a hub whose c
   const r = await useHub({ places: 'out', lights: 'noon,low' }); assert.strictEqual(r.exit, 1); assert.match(r.said, /FAULT low out: error: no sky/);
   P.commit({ 'app/home/world/idlecam.js': HUB['app/home/world/idlecam.js'].replace('exposure) =>', 'exposure ) =>') }, 'moved');
   await assert.rejects(useHub({ places: 'out' }), /cameras cannot be held/); P.commit(HUB, 'back');
+});
+test('the stand-in car is the size it is asked to be, whole, and faces along +z', () => {
+  const { carKn5, CARS } = require('./standin.js'), root = path.join(P.base, 'writer'); let scene = null; fs.mkdirSync(path.join(root, 'src/export'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'src/export/kn5write.js'), 'exports.writeKn5 = (s) => { globalThis.__scene = s; return Buffer.from("x"); };\n');
+  for (const c of CARS) { carKn5(root, c); scene = globalThis.__scene; const lo = [9, 9, 9], hi = [-9, -9, -9];
+    for (const m of scene.root.children) { assert.ok(m.normals.every(Number.isFinite), m.name); m.positions.forEach((x, i) => { lo[i % 3] = Math.min(lo[i % 3], x); hi[i % 3] = Math.max(hi[i % 3], x); }); }
+    [c.width, c.height, c.length].forEach((want, k) => assert.ok(Math.abs(hi[k] - lo[k] - want) < 0.01, `${hi[k] - lo[k]} for ${want}`)); }
+  const z = (name) => scene.root.children.find((m) => m.name === name).positions[2]; assert.ok(z('lamps') > 0 && z('jet') < 0);
 });
 test('names: a wrong place or light is refused, and every place has its own name', () => {
   assert.throws(() => pick('damm'), /no place called damm/); assert.throws(() => lightsOf('noon,evening'), /no light called evening/);
