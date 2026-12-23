@@ -33,6 +33,8 @@ His own opening gives no figure: our runs had every processor thread busy.
 4. `research/frame_rate_standards_and_beyond_2026-12-23.md`, sections 1, 2 and 5.
 The hand-back names which of these you opened. The bench is there: `opening()` in `consonance/benches/world/frame-times/opening.js`, second by second; it is read, not edited (B is in that folder).
 
+**Research on this piece, read before building (added 14:35):** `exo_memory/research/webgpu_loading_without_stops_2026-12-23.md`. The hand-back says what you took from it.
+
 ## Yours
 - `app/home/world/world.js`, `entry.js`, `hub/*.js`, `themes/og.js`, `app/test/hub-opening.test.js` (new), `app/test/hub-roof.test.js` and `hub-shell.test.js` if a surface changes there.
 - `world.js` is in your step too. If the two do not meet, branch from the base; if they do, build on `o-d765-step` and say so (its files are in this node's list for that).

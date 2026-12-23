@@ -24,6 +24,8 @@ SPLIT: B has the sun and the beams, C the near versions and the paint, O the ope
 2. `exo_memory/research/frame_rate_standards_and_beyond_2026-12-23.md`, sections 1, 2 and 5.
 The hand-back names which you opened.
 
+**Research on this piece, read before building (added 14:35):** `exo_memory/research/webgpu_loading_without_stops_2026-12-23.md`. The hand-back says what you took from it.
+
 ## Yours
 `app/home/world/world.js`, **only `upload`, `wear` and what they call**, new `app/home/world/upload*.js`, `app/test/world-upload.test.js` (new). The rest of `world.js` is O's.
 

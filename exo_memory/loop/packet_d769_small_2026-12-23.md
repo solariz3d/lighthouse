@@ -26,6 +26,8 @@ Every scan and model in it has its licence row; nothing of another maker's.
 2. `research/csp_far_scenery_and_trees_2026-12-23.md`; the export part of `research/fast_worlds_hub_and_game_2026-12-23.md`.
 3. `loop/plan_t180_export_drawcalls_2026-10-06.md`: the one measured case of what makes his game slow.
 
+**Research on this piece, read before building (added 14:35):** `exo_memory/research/world_into_assetto_2026-12-23.md` (still being written; the librarian sends it). The hand-back says what you took from it.
+
 ## Yours
 `tools/world-ac*.cjs`, `src/export/world*.js`, `src/export/kn5write.js`, `src/export/scene.js`, `test/export_world*.test.js`. The two existing files only for the distances, and only so that a scene without them is written as today. The rest of `src/export` and all of `app/home/world` are read only. Files made go to `C:/consonance-scratch/p-d769-out/`.
 

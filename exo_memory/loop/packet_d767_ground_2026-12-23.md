@@ -18,6 +18,8 @@ Your branch starts at 200fe70f9 and merges `c-d767-rock`, `o-d767-net` and `p-d7
 7. **What it costs:** tiles, triangles and file size against today's land and against `rock`. At most 10 % more tiles than today, or say why.
 **Wrong if** a road needs its height from anywhere but the network file or the finished land.
 
+**Research on this piece, read before building (added 14:35):** `exo_memory/research/land_shaped_for_roads_2026-12-23.md`, `exo_memory/research/canyon_skylines_2026-12-23.md`. The hand-back says what you took from it.
+
 ## Yours
 `tools/hub-land.cjs`, `app/home/world/outside/land.js`, `app/home/world/outside/land.bin`, `app/home/world/areas/plan.js`, `app/home/world/areas/links.js`, `app/home/world/outside/network.js`, `app/test/hub-land.test.js`, `app/test/hub-network.test.js`, `app/test/hub-roads.test.js`, `app/test/hub-ground.test.js` (new), `app/test/hub-areas.test.js`; P's two files (`app/home/world/areas/dam/shape.js`, `app/test/hub-dam-shape.test.js`) come in by the merge and stay as P made them
 

@@ -28,6 +28,8 @@ SPLIT: one builder, you. E has the world in the builder (D768), P the first piec
 2. `C:/Users/nname/Desktop/blackbox/ui/audioengine.js`, `fsb5.js`, `eventmap.js`, and `make_eventmap.js` one folder up from `ui/`: the heads first. Read only.
 3. `app/sound.js` in the game: the app's own sounds and how they are switched off.
 
+**Research on this piece, read before building (added 14:35):** `exo_memory/research/hub_soundscape_2026-12-23.md`. The hand-back says what you took from it.
+
 ## Yours
 `app/home/world/sound/**/*.js`, `app/test/hub-sound*.test.js`, `tools/hub-sound*.cjs`. New files only. Nothing in the hub loads them yet: that is step 4, after the speed work. The hub's shape (`app/home/world/hub/`) is read, not changed.
 
