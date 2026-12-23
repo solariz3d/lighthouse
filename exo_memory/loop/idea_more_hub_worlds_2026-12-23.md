@@ -25,3 +25,8 @@
 1. The tower: is the city only seen through glass and from the track, or is some of it driven?
 2. Japan: which side of it: mountain pass, coast, or a town at night? What season?
 3. Does he pick the hub in Settings, or does each track bring its own?
+
+## The showrooms
+**HIS, 06:58:** "each hub show room, the architecture should have a different style, so not the copy pasted hub showroom from desert, we would make a totally unique space for each one"
+
+So the round concrete ring belongs to the desert only. What every showroom shares is a list of needs, not a shape: any number of cars, each on its own turning place with room to walk the camera round it; the chosen car in view; a way for a car to drive off its place, to the pit and on to the track (his, 12-21); room for the idle cameras; the sun or lamps by the clock. The shape, the materials and how the cars stand are each world's own.
