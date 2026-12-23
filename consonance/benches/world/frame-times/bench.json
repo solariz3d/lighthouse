@@ -53,7 +53,7 @@
     { "id": "planted-cost", "what": "prove the sheet can show a cost, each in its own column", "set": { "checkouts": "worktree", "sheet": "yes", "plant": "4" }, "job": "p-l403-frames-E_2026-12-23.md: the planted costs" },
     { "id": "opening-by-second", "what": "where the seconds of the opening go, the first time and the second", "set": { "checkouts": "worktree", "opening": "yes" }, "job": "p-l403-opening-P_2026-12-23.md: where the seconds go" },
     { "id": "planted-delay", "what": "prove the opening's sheet can show a delay, in its second and by its name", "set": { "checkouts": "worktree", "opening": "yes", "opening-plant": "file:ms" }, "job": "p-l403-opening-P_2026-12-23.md: the planted delay" },
-    { "id": "lanes", "what": "frames running, with script, the drawing process and the card read apart, and a planted cost to show whether they work at once", "set": { "checkouts": "worktree", "lanes": "yes", "plant": "3" }, "job": "p-l404-lanes-E_2026-12-23.md: the three lanes" },
+    { "id": "lanes", "what": "frames running, with script, the browser's process and the card read apart, and a planted cost to show whether they work at once", "set": { "checkouts": "worktree", "lanes": "yes", "plant": "3" }, "job": "p-l404-lanes-E_2026-12-23.md: the three lanes" },
     { "id": "beside", "what": "a change made as the page is served, in pairs beside the page as it ships, with pictures", "set": { "checkouts": "worktree", "beside": "green:110", "beside-places": "ring,outside", "pictures": "yes" }, "job": "p-l404-lanes-E_2026-12-23.md: the new green, and boxes like cars" }
   ]
 }

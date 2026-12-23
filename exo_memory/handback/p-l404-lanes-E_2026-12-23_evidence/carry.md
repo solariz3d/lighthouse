@@ -16,6 +16,8 @@
 - A records worktree may be sparse: `git add --sparse`, then look at the commit's file list.
 - Do not edit a bench's files while a run of it is starting: a queued run loads them when it starts.
 - The carry is written here, beside the hand-back, before every hand-on; the lander pins it. L403's two pieces went without one.
+- A bench card's wording is searched: after any edit to a `bench.json`, run `consonance/benches/bench.test.js` too. L404's first hand-on went red on it.
+- Asked by the chair at 06:36 and taken only if the board has my line with the card's figure: the finer ground sheets, `--beside checkout`, `C:/consonance-scratch/lib-old-lie` beside `C:/consonance-scratch/lib-hub-theme`, `--beside-places map,outside`.
 
 ## Left on disk
 - `C:/consonance-scratch/e-l404-lanes` (the branch), `e-l404-t180` (T-180 935f8ec, detached, read only), `e-l404-out/` (results and pictures).
