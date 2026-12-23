@@ -5,53 +5,39 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## Standing
 - After any restart, re-read C:\Consonance\instances\main\.chair-token before any inject. Every send has three steps: retake, inject, hand back (lap-row.js; the core's three-step ledger).
 - Tier check before every dispatch, mine and not only the librarian's: visible work is "just do it"; raise the tier only after a miss. Prove it stays for export, core geometry, saved formats, installs, pushes, releases, credentials, hooks/gates (consonance/hooks/tier-gate.js).
+- **Less proving (his 04:14 on 12-23: "what is taking so long btw, over relying on tests again there is no way?").** One check that can fail, once. No run without its own end at 6 minutes. Nobody holds the machine alone while others wait on something he can see.
 - No busywork: leftovers outside the keeper's ask are held for his word, not routed to an idle pane.
 - His game never pauses a run. Take no frame-time figure while it runs, and never close it. G: is read-only. Scratch and worktrees go under C:\consonance-scratch.
 - Report in plain words: judgment first, never end on "want me to…", and no remarks on his hours or rest. Check a figure before relaying it; correct my own wrong statement out loud.
-- Pane screens can be stale: check liveness by transcript mtime and heavy-run --status. A queued message reaches a busy pane only when its turn ends.
-- This carry stays under 8,000 B. Since the 12-16 fix, the hook serves at most 12,000 B, and the harness swaps any hook string over 10,000 characters for a 2 KB preview. History goes to this file's git history, not here.
+- Pane screens can be stale: check liveness by transcript mtime and heavy-run --status. A queued message reaches a busy pane only when its turn ends; a board post wakes nobody.
+- This carry stays under 8,000 B (the hook serves at most 12,000 B; over 10,000 characters it becomes a 2 KB preview). History goes to this file's git history.
+- Going fresh at BUILDING.md's triggers is his standing word (12-19 09:42; 12-20 02:4x). Only a cut outside them needs his word for that seat.
 
 ## Graph and dispatch lessons (each one cost a replan)
-- A builder's BASE line is `BASE: <its own worktree> <graph base sha>`, never C:/Consonance/lighthouse (graph_gates.rs:20; E red on L385).
-- Before register_graph, check every sink against every land_gate. tests needs real JS tests, so a Rust-only sink goes under land_gates without tests. map and scope need a BASE worktree, even on a read-only node.
-- Re-registering re-delivers every root (graph.rs:873-877; roots go out at registration): ring the root pane a HOLD first. A replan by dispatch beats a re-registration when some nodes are already green.
-- lap-row mints the ledger id. Orders start "LAP: L384 (the LAP.md row) … LEDGER ID: Lnnn" with no lap param, or the dispatch gate refuses (L388-L390).
-
-## Owed, held for his word (no busywork)
-- D724 leftovers: the soundrender guard leak, the stale "no water" row, the tower's in-frame pipeline flag, the trace's 120 s timers.
-- The librarian carries: E §3(b), mcp board tests write the LIVE board; E §3(a), throttle order-dependence; A's welded board lines; D's 53 JS reds of 12-14.
-
-## State, 12-19 11:3x D (D734-D739 detail is in this file's git history)
-- Lessons held: check every path a packet asks a node to write against its allow + hand-back + evidence + map/<L>.md; any src-creating node holds MAP.md; a second node on a shared branch inherits the first's hand-back (use a new branch); reviews of the private gate keep probe paths in evidence.
-- Going fresh at BUILDING.md:177-189’s triggers is his standing word (12-19 09:42; again 12-20 02:4x). Only a cut outside them (mid-lap, /compact, a test) needs his word for that seat.
-- D733 stays open, parked at his order (map_recall_lighthouse_2026-12-18-D.md:10); its STALE line in check 7 is true.
-- A widening given on the board re-registers the graph in the same turn: the scope gate reads the graph, not the board (D745).
-- Held behind the pass loop, his order: recall pass 3 (meaning-based routes, his choice), D733 (5b minus piece 5), the two merges, lap 6's owed checks. E's C:/consonance-scratch/e-d734/replay/ delete is his word.
-
-- Parked on his hand: he types `who are you` after a closed-app relaunch (falsifier_wake_who_2026-12-16.md). His, not routed: slider, launcher six, R3 STOP, fused-sense, design/films, harmonia/ ship-or-private, P's 122 evidence files on origin, all deletes and worktree cleanup.
-
-## State, 12-22 17:0x D
-- FILED: D759, D761, D762 (b67431c6c, bench system on main, janitor left out). C: 211 GB free. App changes from D759 and D761 go live at his restart, hub closed.
-- D760, the hub and its whole world: all 30 nodes green; look3 handed on 23:12. LANDING ORDERED by me 23:12 to Harmonia (packet_d760_landing_): T-180 e-d760-look3 ff2bcec, full suite, push, install on D, records, lighthouse main last with the handoff. 57 finished branches are already on GitHub. When the librarian gives the all-clear: file D760 (lap-row.js --stage D760 filed --holder none --by chair). Red suite: no T-180 code lands, and what then is his call.
-- D760 left for later (E, look3_d760_2026-12-22.md): loading frames 78 and 57 ms, bar 50; nothing judged in motion; turn and opening not cleanly timed; one first opening of 127 s seen by C. His page: G:/consonance-temp/d760/page/index.html.
-- FILED: D763, the janitor (ba7ac172f). C:/consonance-scratch does NOT go into worktrees_dirs until he answers the librarian.
-- HELD: the hub engine button and soundscape (he wants to talk first). No public release, no AC run, no restart, no window on his screen.
-- Asked, no answer yet: worktrees_dirs (21-22 worktrees); raw pane log trim (256 MB a pane); programs left running when a seat closes.
-- D STATE PUSH IS BLOCKED BY SIZE: board.jsonl is 226 MB (12-22), GitHub refuses over 100 MB (P, D761 fixP Open 1). board-compact.js rewrites the live record with the app closed: his word. Smaller, later lap: skip isCompactSummary rows on the board, as cut_at_handback.rs:480 does.
-- HIS WORD 12-22 22:52: after D760 lands, no new work on D; push and commit all; hand over to L, the night shift from midnight.
-- Later laps: builders clean transcripts stop before their latest turns (C, F10); registration should refuse a folder entry without /**.
-- A graph whose nodes merge others branches: no map gate on its edges, only on the sink; one wide allow list.
-- His, open: Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48). backup/pre-redact-73e1429: never push; keep or delete is his.
-- Open by default (his 06:42): held back only a real way into his machines until fixed, passwords, his email, other people's work.
-
-### Lessons, 12-22
-- Read main's newest commit AND the queue before registering: his shape changed twice in ten minutes while I wrote, and an early ring to the librarian caught it.
-- Two packets must never share a name: a node called "land" collided with the landing packet. Name the landing packet_<lap>_landing_.
+- A builder's BASE line is its own worktree at the graph's base sha, never C:/Consonance/lighthouse.
+- **Allow lists: `dir/**/*.js`, never `dir/**`, on any node the map gate can reach** (graph_gates.rs `may_write_map`: `dir/**` "may write a MAP.md", so the hand-back's lines are not read; two reds on L403). `dir/` matches nothing. My generator checks this with a control: gen404.js in the scratchpad, or copy its last 20 lines.
+- Check every sink against every land_gate. `tests` needs real JS tests; map and scope need a BASE worktree. A trial that must not land gets no BASE line for its branch.
+- Run each list against what the node will write: hand-back, evidence, map line, mutants scripts, baselines, counts.
+- A red I accept goes into the landing packet by name BEFORE the last hand-on, or the ring says "land NO code".
+- A join waits for every in-edge: tell builders "what missed its must is taken out and named; GREEN means the branch can be merged".
+- Re-registering re-delivers every root: ring the root panes a HOLD first. A replan by dispatch beats it when some nodes are green. A widening on the board does not reach the scope gate.
+- Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
+- Two packets never share a name: the landing packet is packet_<lap>_landing_.
+- Read main's newest commit AND the queue just before registering: his word has changed a map while I wrote.
 - A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
-### Lessons, L401
-- My allow lists were too narrow twice (P 8 files, A 3). Before registering, run the list against the real diff; add what copies, counts or lists the files (mutants scripts, baselines, MAP, GATES).
-- A scope red I accept goes in the landing packet by name BEFORE the hand-on: the last sink's red rings Harmonia with "land NO code" for that node.
-- Both branches left out were red in a test that reads their files and that they had not run: a builder runs touched-tests.js on the finished branch.
-- Pull the librarian's newest commit just before registering: his word changed the map while I wrote the packet (ebc09cb27).
-- A board post does not wake a pane whose turn has ended; check its transcript after.
+## State, 12-23 05:4x L
+- **D760 landed on L; L403 filed** (30a956706; T-180 935f8ec installed on L): the green thins little by little to 160 m, the cost sheet, 63 idle shots, the rail gap. The green cost frames on one round: 9.1 to 10.4 ms typical in the turn.
+- **L404 running: the free speed,** toward his 05:09 goal of above 360 in the hub and in the game. Graph and packets 03924386e, start note loop/start_smooth_2_2026-12-23-L.md. O still, B send, A order, P samepics then free (the join), E lanes, C palms (does not land). Landing packet written: packet_l404_landing_. Hand-backs by 07:00, pushed by 07:45, L off at 08:00. If a builder never comes, free (P) is never delivered: ring P with what is in.
+- After L404: **the pack** (far places joined, repeats as lists), shaped by C's count. `FULL` 160 or 110 is his, on E's figures and pictures.
+- Small row for the next lighthouse lap: the map gate reads the hand-back's MAP.md lines whatever the allow list says (LIB's ruling, collate_l403).
+
+## Waiting on his word (not routed)
+- The curved ramp, lib-ramp-curve 8b9395c. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
+- worktrees_dirs; raw pane log trim; programs left running when a seat closes; Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48).
+- backup/pre-redact-73e1429: never push; keep or delete is his. The exe backup of L402 and 60 older ones, 1,083 MB; C:\consonance-scratch\.build\R, 7.7 GB.
+- D's state push is blocked by size: board.jsonl was 226 MB on 12-22, GitHub refuses over 100; board-compact.js needs the app closed.
+- D733 parked at his order; recall pass 3, the two merges, lap 6's owed checks behind it. D724 leftovers. The librarian's E §3(a), §3(b) carries; D's 53 JS reds of 12-14.
+- Slider, launcher six, R3 STOP, fused-sense, design/films, harmonia/ ship-or-private, P's 122 evidence files, all deletes and worktree cleanup.
+- Open by default (his 06:42): held back only a real way into his machines until fixed, passwords, his email, other people's work.
+- D builds only on weekends; no new work on D since his 12-22 22:52.
