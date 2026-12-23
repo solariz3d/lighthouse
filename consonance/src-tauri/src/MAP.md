@@ -368,7 +368,13 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/benches/world/frame-times/sheet.test.js` (L403): that arithmetic, no browser.
 - `consonance/benches/world/frame-times/opening.js` (L403): the hub's opening second by second, and a planted delay.
 - `consonance/benches/world/frame-times/opening.test.js` (L403): its arithmetic, no browser.
+- `consonance/benches/world/frame-times/lanes.js` (L404): frames running: the lanes read apart with a planted cost, and a change set beside the page
+  as it ships in a second browser.
+- `consonance/benches/world/frame-times/lanes.test.js` (L404): its arithmetic, no browser.
 - `consonance/benches/world/green-jump/bench.json` (L403): the card: does one plant change in one frame as the camera draws away. `run.js`: the
   flight and its figures, one plant at a time.
 - `consonance/benches/world/green-jump/check.test.js` (L403): its check on the stand-in hub.
 - `consonance/benches/world/map-stills/standin.js` (L403): the made-up car the stills are taken of.
+- `consonance/benches/world/map-stills/same.js` (L404): two checkouts, the same views, pixel for pixel: the held clock, the flight, the arithmetic,
+  the kept pictures.
+- `consonance/benches/world/map-stills/same.test.js` (L404): its arithmetic, without a browser.
