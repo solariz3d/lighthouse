@@ -20,7 +20,7 @@ Left out: wall-run, dive, roll, vault, the 10 m/s long build, momentum. A showro
 - **W3** An hour's random walk never leaves the world, sticks, or passes a wall. *A test, no picture needed.*
 - **W4** The same at 60 and 360 frames a second. *A test.*
 - **W5** Under 0.1 ms a frame.
-- **W6, Forzavista:** at a car, doors or bonnet only where the car's own files hold such a part. Most mods will not. Not promised; one reading of his cars says how many do.
+- ~~W6, doors and bonnets~~ out. **HIS, 14:21:** "not literally opem hoods or anything, more so meant just walking around". No reading of his cars for it either.
 **Wrong if** it feels like a different game from The Absolute, or he stops walking after a minute because there is nothing to walk to.
 
 ## Order
