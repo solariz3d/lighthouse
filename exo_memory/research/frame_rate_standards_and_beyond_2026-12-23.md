@@ -10,6 +10,7 @@ Joined from eight readers and two critics, all in `loop/framerate_swarm_2026-12-
 - **Known fixes that do not touch the look take the hub's script from 9.2 to about 3 to 4 ms, and the map's from 19.1 to about 4.5 to 7** (*sum*). Not there yet.
 - **The last step has to come from past the standard:** the still world recorded once and replayed (script), and fewer pixels worked out each frame (card). At his window size the card is the harder half.
 - In the game, 360 looks reachable alone on the track. Nobody has shown it with a full grid.
+- **Two bars** (HIS, 05:25: "keep in mind, this is for ultra PCs like ours. Most users will be in the range of 144-240hz monitors. but it doesnt mean we cant push beyond that and make it for ourselves first."): above 360 on D for ourselves first; a steady 144 to 240 for most people, with L standing in for them.
 
 ## 1. Our findings, each beside the standard that answers it
 | what we found | the standard, and who does it | what it gives us |
