@@ -1,0 +1,14 @@
+21s open
+90s areas in
+90s longest unbroken stretches with my files on the stack
+    96.4 ms solartower/field.js (fn):89 44, solartower/field.js rnd:85 31, solartower/field.js (fn):86 6, solartower/field.js strew:86 3
+    56.8 ms solarfarm/things.js grow:85 12, solarfarm/things.js makeThings:15 8, solarfarm/things.js both:20 8, solarfarm/index.js build:16 7
+    46.8 ms solartower/layout.js toWay:38 10, solartower/layout.js gapTo:35 8, solartower/ground.js makeGround:10 8, solartower/layout.js mirrors:48 6
+    38.8 ms solarfarm/glass.js (fn):22 12, solarfarm/glass.js h:21 7, solarfarm/rows.js fit:18 5, solarfarm/rows.js merge:25 3
+    18.4 ms solartower/block.js makeBlock:8 13, solartower/block.js many:14 2, solartower/block.js wall:31 1, solartower/block.js (fn):49 1
+    17.6 ms solarfarm/layout.js offLine:104 11, solarfarm/layout.js (fn):1 2, solarfarm/layout.js (fn):136 2, solarfarm/index.js (fn):18 1
+    17.5 ms solarfarm/rows.js (fn):54 12, solarfarm/rows.js makeRows:14 4, solarfarm/rows.js (fn):62 1, solarfarm/rows.js (fn):58 1
+    12.0 ms solarfarm/ground.js makeGround:10 7, solarfarm/index.js build:16 2, solarfarm/ground.js (fn):52 2, solarfarm/ground.js run:76 1
+    9.1 ms solarfarm/layout.js (fn):1 5, solarfarm/layout.js (fn):58 2, solarfarm/layout.js open:109 1, solarfarm/layout.js (fn):57 1
+90s long frames while loading: 24 in all, 1 with my files in them
+    59 ms: areas/solarfarm/index.js http://127.0.0.1:59361/app/home/world/areas/solarfarm/index.js 45 + loop.js step 12
