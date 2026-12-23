@@ -1,0 +1,12 @@
+unbroken: green, 38 passed, 0 failed, 5.8 s
+caught      m1-0 card may lack a hash   (1 red)
+caught      m2-1 absent drive passes   (1 red)
+caught      m2-2 shelf not used first   (3 red)
+caught      m3-3 no upload   (10 red)
+caught      m3-4 upload not looked at   (1 red)
+caught      m3-5 no size limit   (1 red)
+caught      m4-6 hash not checked   (1 red)
+caught      m4-7 wrong file kept   (2 red)
+caught      m4-8 not dropped after   (3 red)
+9 faults: 9 caught, 0 survived, 0 caught by another test, 0 did not run
+results: C:\consonance-scratch\o-d764-ev\faults1
