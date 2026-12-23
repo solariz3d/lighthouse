@@ -1,0 +1,4 @@
+7 first 40.2 ms, median 20.8 ms; triangles drive 19064, concrete 17738, rail 12792, light 1472 fins 16
+14 first 22.0 ms, median 17.2 ms; triangles drive 19568, concrete 18234, rail 12792, light 1472 fins 16
+18 first 17.2 ms, median 17.9 ms; triangles drive 21240, concrete 19914, rail 12792, light 1472 fins 16
+40 first 21.3 ms, median 21.2 ms; triangles drive 30448, concrete 29098, rail 12792, light 1472 fins 16

@@ -1,0 +1,3 @@
+const P=(a,r)=>[r*Math.cos(a*Math.PI/180),r*Math.sin(a*Math.PI/180)];const at=(a,r,y,la,lr,ly,lens,inside=true)=>{const[x,z]=P(a,r),[u,w]=P(la,lr);return{cam:[x,y,z],look:[u,ly,w],lens,inside};};
+// 7 cars: gate 105, way in 285-ish (across), S-bend foot after it
+module.exports={plan:{cam:[0,95,0.1],look:[0,0,0],lens:22},gate:at(105,78,1.7,105,30,2.2,28,false),loop:at(62,39.3,1.6,20,39.3,1.2,24),mouth:at(262,39.3,1.7,288,24,1.0,24),foot:at(281,31,1.7,310,15,2.2,24),up:at(20,16.2,3.6,80,16.2,4.2,20),well:at(200,8,1.7,330,16,3.6,20),land:at(300,16.2,9.4,345,22,7.6,22),above:{cam:[-26,19,-30],look:[4,3,-4],lens:28}};

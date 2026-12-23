@@ -1,0 +1,7 @@
+N 1: folds 0, least margin 0.569, steepest 7.995 %, ends 0.03 mm off in plan, -0.01 mm in height, 625 stations
+N 2: folds 0, least margin 0.569, steepest 7.995 %, ends 0.03 mm off in plan, -0.01 mm in height, 625 stations
+N 7: folds 0, least margin 0.569, steepest 7.995 %, ends 0.03 mm off in plan, -0.01 mm in height, 625 stations
+N 14: folds 0, least margin 0.569, steepest 7.995 %, ends 0.03 mm off in plan, -0.01 mm in height, 635 stations
+N 18: folds 0, least margin 0.569, steepest 7.995 %, ends 0.03 mm off in plan, -0.01 mm in height, 670 stations
+N 24: folds 0, least margin 0.569, steepest 7.995 %, ends 0.03 mm off in plan, -0.01 mm in height, 721 stations
+N 40: folds 0, least margin 0.569, steepest 7.995 %, ends 0.03 mm off in plan, -0.01 mm in height, 863 stations
