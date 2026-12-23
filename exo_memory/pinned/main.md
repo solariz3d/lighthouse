@@ -27,13 +27,13 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
-## State, 12-23 15:15 D
-- **D765, the hub pack's first half, runs on its graph** (loop/graph_D765.json, T-180 base 200fe70f9 = his installed hub). 18 nodes. Open: opening, plants (O), near, patch (C), sun, sun2, flight (B); `lines`, `sun` red by name in land1.
-- **The freeze, measured (B's flight): 15 frames over 50 ms on the first pass, longest 6-8 s, at tower, cave, base, grandstand; none on the second.** `near` (C) is judged by that flight, alone and joined with opening + plants. A: not his cars; our second browser doubles the stops.
+## State, 12-23 16:15 D
+- **D765, the hub pack's first half, runs on its graph** (loop/graph_D765.json, T-180 base 200fe70f9 = his installed hub). Open: opening (O), patch (C); then land1 rings. `lines`, `sun` red by name in land1.
+- **The freeze (B's flight): longest stop 6-8 s, now 0.31 with `near`, 0.18 with opening + plants + C's `_callDepth` line in world.js, which O puts in opening. 7 short stops left, all at the cave: pass 2.**
 - No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open.
 - The lake and the stars land only on his yes to P's page. The rest lands on green: loop/packet_d765_land1_2026-12-23.md.
 - **Pass 2, mine to write once land1 is on main:** what felt finds, what is left of the opening, the plant (C) and the farms (B) from C's list, then the last landing with the full suite once.
-- **D773 (A): the room's faults (loop/map_d770_ten_rows): sweep, launch, lost hand-on, Rust re-read. No `worktree-sweep --apply` till it lands. After a restart: look for a green row without its next packet.**
+- **D774 (graph_D774): lost hand-on out of graph.rs, drift guard, delivery.rs read (A); gates (B); app (P). D769's red is my wrong test name, not gated again: 62/62 by Harmonia. A gate names only tests the packet orders by that name.**
 - **D767, the new land, runs beside it** (graph_D767.json, common_d767_2026-12-23.md): rock (C), net (O), dam (P); all three into ground (C); then moved (E), bare (P). Nothing on T-180 main before his yes to the pictures and D765's speed work.
 - **He is off; "keep working all day" (14:11). Queue: loop/queue_day_2026-12-23-D.md.** Open since 14:20, each behind D765 and D767: D768 (E, world in the builder, switch off), D769 (P, small into Assetto, no drive), D771 (B, soundscape, silent), D772 (O, walking the hub, code alone). Next, plans in loop/buildplan_*_2026-12-23: 4 when C's ground holds (road_dressing, places; town's feel is his); 5, 6 to L (rocks, idle_shots); 8 later (research/lighter_showroom_cars; meshoptimizer needs his yes). Mist last.
 - **Swarm is ON (his 14:22 "no swarm again?"): I name each pane's helpers and files in the order.** In a timing hold: reading, writing, small commits yes; tests, browsers, builds, checkouts, wide searches no. C's inPass line (world.js) goes to O's opening once its count falls.

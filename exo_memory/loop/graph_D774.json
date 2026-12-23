@@ -1,0 +1,99 @@
+{
+  "lap": "D774",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "a952f3dfef098889286f55bb2b928422970236a5"
+  },
+  "nodes": [
+    {
+      "id": "close",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d774_close_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d774-close-A_2026-12-23.md",
+      "allow": [
+        "consonance/src-tauri/src/graph.rs",
+        "consonance/src-tauri/src/graph_after_close.rs",
+        "consonance/src-tauri/src/waiting.rs"
+      ],
+      "tests": [
+        "consonance/tools/file-size.test.js",
+        "consonance/tools/portable-paths.test.js"
+      ]
+    },
+    {
+      "id": "drift",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d774_drift_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d774-drift-A_2026-12-23.md",
+      "allow": [
+        "consonance/tools/carrier-drift.js",
+        "consonance/tools/carrier-drift.registry.json",
+        "consonance/tools/carrier-drift.test.js"
+      ],
+      "tests": [
+        "consonance/tools/carrier-drift.test.js",
+        "consonance/tools/file-size.test.js"
+      ]
+    },
+    {
+      "id": "delivery",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d774_delivery_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d774-delivery-A_2026-12-23.md",
+      "allow": [],
+      "tests": [
+        "consonance/tools/file-size.test.js"
+      ]
+    },
+    {
+      "id": "gates",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d774_gates_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d774-gates-B_2026-12-23.md",
+      "allow": [
+        "consonance/src-tauri/src/graph_gates.rs",
+        "consonance/src-tauri/src/cut_at_handback.rs",
+        "consonance/hooks/address-gate.js",
+        "consonance/hooks/address-gate.test.js",
+        "consonance/hooks/wake-gate.js",
+        "consonance/hooks/wake-gate.test.js"
+      ],
+      "tests": [
+        "consonance/hooks/address-gate.test.js",
+        "consonance/hooks/wake-gate.test.js",
+        "consonance/tools/file-size.test.js",
+        "consonance/tools/portable-paths.test.js"
+      ]
+    },
+    {
+      "id": "app",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d774_app_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d774-app-P_2026-12-23.md",
+      "allow": [
+        "consonance/src-tauri/src/main.rs",
+        "consonance/src-tauri/src/seats.rs",
+        "consonance/src-tauri/src/warm.rs",
+        "consonance/src-tauri/src/mcp.rs",
+        "consonance/src-tauri/src/intake.rs",
+        "consonance/src-tauri/src/graph_register.rs",
+        "consonance/src-tauri/src/second_read_tests.rs",
+        "consonance/ui/app.js",
+        "consonance/ui/settings-save.test.js"
+      ],
+      "tests": [
+        "consonance/ui/scripts-load.test.js",
+        "consonance/tools/file-size.test.js",
+        "consonance/tools/portable-paths.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}
