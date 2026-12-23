@@ -25,7 +25,7 @@ SPLIT: one builder, you. E has the world in the builder (D768), P the first piec
 
 ## READ FIRST
 1. `exo_memory/loop/map_soundscape_2026-12-23-D.md`, whole: its "READ FIRST" and "What carries over" say what is solved already, with paths. Do not work those out again.
-2. `C:/Users/nname/Desktop/blackbox/ui/audioengine.js`, `fsb5.js`, `eventmap.js`: the heads first. Read only.
+2. `C:/Users/nname/Desktop/blackbox/ui/audioengine.js`, `fsb5.js`, `eventmap.js`, and `make_eventmap.js` one folder up from `ui/`: the heads first. Read only.
 3. `app/sound.js` in the game: the app's own sounds and how they are switched off.
 
 ## Yours
