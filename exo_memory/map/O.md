@@ -836,3 +836,6 @@ Could be wrong: L never ran it; its line speed was not measured.
 
 2026-12-23, D, branch o-d764-shelf (hand-back `exo_memory/handback/p-d764-shelffix-O_2026-12-23.md`). D764 shelffix: GREEN. My shelf let a car's folder up when it was shelved from inside the car; B found it. General forms: a path judged in two halves by two sets of rules gives an answer that depends on where you stand, so join the path and judge it once. My own test had asked only from above, the one place the rule worked: ask the same file from every starting point. A walk that lists files does not see what an archive carries: empty folders go up by name.
 Could be wrong: an archive packed inside a car and moved out still passes by its paths.
+
+2026-12-23, D, branch o-d765-plants (hand-back `exo_memory/handback/p-d765-plants-O_2026-12-23.md`). D765 plants: GREEN. General forms: count by kind, not only the sum: the sum had fallen and one kind had not moved, and that was the hole. A cure put on what a caller hands in misses what the caller puts on later: put it on the thing that lasts. Pictures taken before the last change prove nothing about it.
+Could be wrong: not flown, and no frame was timed.
