@@ -37,3 +37,23 @@ Our bench draws as many pixels as the app, so size is not it.
 4. The dam's drifts and tracks are hidden past 900 m while the compile runs, so the first approach builds them in a frame (`areas/dam/index.js:130`, plain `THREE.LOD`). SEEN; once. Fix: the kit's own `Lod`.
 5. Plants are gathered again every 12 m, so nearly every frame in fast flight, whole buffers each time (`hub/garden_wild.js:107-118`). SEEN; 2 to 20 ms a GUESS: a stutter.
 6. A place's shadow is drawn again whole when the sun has moved 0.15 degrees (`kit/index.js:59`). SEEN; not from flying.
+
+## 5. What each pass costs, and the black patch (reader back 13:47)
+**The black patch: the mechanism is in the code, read by the librarian too.** Paint has metalness 0; `og.js:361` lifts it to 1/1024 so its ray is not dropped; `SSRNode.js:936` and the mix near `:1312` then multiply the colour of any hit by that 1/1024: black, even off bright white. Its opacity is the hit's distance in metres (`:1324`), and `og.js:364` lays it on by that times the paint's shine times 1.2. So on paint this pass can only darken. Whether it is his patch is one test: `W.ssr.pass.maxDistance.value = 0.001`; if the patch stays, this is wrong. (Not `intensity = 0`: it keeps the opacity.) **Fix: leave paint out of the pass; it loses only a false dark, and the rays are saved.**
+Savings, by reasoning, untimed:
+1. **The sun beams** (`hub/sun.js:94-100`): 40 shadow readings for every pixel, also where the way in the room is nothing or the sun is down. Skipping those is the same picture. *Sunk if* `STEPS` 1 barely moves the card's time.
+2. The scene writes four pictures with 4 samples; two could share one. Same picture.
+3. The reflections' march: up to about 640 steps a ray here, not 64 (`SSRNode.js:1087`). Paint out takes many of them.
+4. The floor's colour is worked out twice (`floor.js:38-39`).
+Not in the hub's frame: bloom, grade, `themes/mirror.js`.
+
+## 6. The first minute (reader back 13:47)
+- **Nothing found in the shaders that changes between openings.** 185 at both openings does not show a cache miss: three asks for all of them each time. **First step:** two openings, a hash of each shader's text and a count of `CompileShaderDXC` events in the second. Same text and no DXC: the driver. Same text and DXC: the browser keeps nothing (is the run's profile and origin the same?).
+1. **Hub materials are built twice:** once for the room's own picture (`solar_carpark.js:71-74`, one output), again for the scene (`world.js:614`, four outputs, 4 samples); the first also builds the old plant's mirrors 1.9 km off. SEEN. Fix: hide the old plant in `plain()`; larger: give the first the scene's format.
+2. The largest shaders: floor, ribs and soffit (each with the 40-step beams), land (about 40 picture readings), roof deck (about 18 noises). Which one takes 4 to 5 s is not known.
+3. **Nothing is shown until every car is ready, lit and unlit and mirrored,** at most 15 s (`world.js:78, :641, :684-685`). SEEN. Fix: wait for the chosen one and its neighbours.
+4. Up to 16 shaders at once after the hub is shown (`three.webgpu.js:22288`). Fix: two at a time from then. *Sunk if* frames do not change.
+5. **The land's shade again, found by two readers apart:** 1.64 million points, started every 10 s however little the sun moved (`hub/sun.js:158`), and by the dam and the solar tower as they load. Fix: behind the 0.1 degree test the building's shadow already has.
+
+## What the librarian would do first (a lean, not an order)
+Sure enough to write now, the look unchanged or better: paint out of the reflections; the land's shade behind the 0.1 degree test; near versions hidden until ready; beams skipped where they add nothing; pictures sent in bands. Each timed alone, before and after, with his real cars and a live clock.
