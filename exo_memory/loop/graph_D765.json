@@ -212,6 +212,31 @@
         "app/test/hub-paint.test.js"
       ],
       "tests": []
+    },
+    {
+      "id": "sun",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d765_sun_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-sun-B_2026-12-23.md",
+      "allow": [
+        "app/home/world/hub/sun.js",
+        "app/home/world/outside/landdraw.js",
+        "app/home/world/outside/shade*.js",
+        "app/test/hub-shade.test.js"
+      ],
+      "tests": []
+    },
+    {
+      "id": "bands",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d765_bands_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-bands-A_2026-12-23.md",
+      "allow": [
+        "app/home/world/world.js",
+        "app/home/world/upload*.js",
+        "app/test/world-upload.test.js"
+      ],
+      "tests": []
     }
   ],
   "edges": [
