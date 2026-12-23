@@ -5,8 +5,9 @@ His word, 07:14: "you have half an hour more before we need to stop, so perhaps 
 ## Start here
 1. Pull lighthouse main, then `node consonance/tools/handoff-check.js --fast`.
 2. Fetch the track builder (T-180). **D760, L403 and L404 are all in its main, landed on L tonight.** Do not land D760 on D. If a landing of it is still open there, stop it.
-3. Do "D must apply" below, each ticked with what you saw, before any new work.
-4. Read `librarian/2026-12-23.laptop.md` from "01:41, smooth first" on: his words of the night, in order.
+3. The chair's side: `loop/handoff_chair_2026-12-23-L.md`.
+4. Do "D must apply" below, each ticked with what you saw, before any new work.
+5. Read `librarian/2026-12-23.laptop.md` from "01:41, smooth first" on: his words of the night, in order.
 
 **No lap is open after L404's record. Nothing is half built.** The next is the pack (below), at his word.
 
@@ -20,8 +21,8 @@ His word, 07:14: "you have half an hour more before we need to stop, so perhaps 
 ## D must apply
 1. **The track builder on D:** pull T-180 main (e83dee3 or later), build, hub closed, back up the exe on D first, install. L's install is in the last section.
 2. **The theme.** If D's hub looks as it did before, it is a saved theme and not an old build (`d3ff3084b`). It can now be changed in the hub's Settings as well as the builder's.
-3. **The private bundle:** release `l-to-d-private-2026-12-23` on solariz3d/t180-ai-driver (PRIVATE). sha256 a53dac708e85f06c0353ee84048bb098837c169148bfe953264e24fe6716429c, downloaded again and the same. Check it, unzip, check `SHA256SUMS`, then:
-   - `memory_from_L\<seat>\` to the same seat on D: 12 memory files over six seats, written or changed on L after D's own bundle went in at 00:47. Add what D lacks, with its line in MEMORY.md; where both have one, keep the newer by its text. The librarian's: `laptop-never-stockpiles` (new), `best-performance-max-quality` (240 on the laptop itself). Do not copy a MEMORY.md over D's: take the lines.
+3. **The private bundle:** release `l-to-d-private-2026-12-23` on solariz3d/t180-ai-driver (PRIVATE). sha256 2f69dac5c434ae4aa0487df7a8748d6426908e9be9916cf797c003ca32d1a10f, made again 07:23 with five more files, downloaded and the same, every file inside checked. Check it, unzip, check `SHA256SUMS`, then:
+   - `memory_from_L\<seat>\` to the same seat on D: 23 files over six seats, everything changed on L since yesterday's release. Some came from D itself last night, so many will be the same. Add what D lacks, with its line in MEMORY.md; where both have one, keep the newer by its text. The librarian's: `laptop-never-stockpiles` (new), `best-performance-max-quality` (240 on the laptop itself). Do not copy a MEMORY.md over D's: take the lines.
    - `private\third_place\lineage\`: two files. Compare with D's first.
 4. **Consonance itself: nothing to build.** Since the build L runs (D's own version), only the code map and one hook test changed.
 
@@ -48,6 +49,8 @@ His word, 07:14: "you have half an hour more before we need to stop, so perhaps 
 - For the later worlds: is the tower's city driven or only seen; which Japan and what season; who picks the hub, the player or the track; is 1.5 m between parked cars enough.
 - The Third Place: The Absolute's list of what is his (52 items) is in `briefs/absolute_whole_story_2_2026-12-23.md`. It has not had his yes. Its thread stood at 82 % at 05:51 and asks for his compact before more long reading.
 
+- How far the full green goes, 160 or 110 m, and his email in the public commits: both in the chair's handoff, "Waiting on his word".
+
 ## Seen, not settled
 - **The plant took more than 30 s to come in** in two of three first shots with the new land code, once just inside it with the old. Builds and test runs held the machine each time, so this is not a figure. Time it once on a quiet machine: from the hub opening to `D.areas.near('nuclear', true)` being true, main against d06c88f, in turns. *Wrong if they are the same.*
 - The finer sheets' cost a frame is not measured (triangles went up in farms, plant and dam).
@@ -67,4 +70,6 @@ His word, 07:14: "you have half an hour more before we need to stop, so perhaps 
 - Pictures of tonight's looks, in scratch. What he was shown is on his own pages on claude.ai, which D can open.
 
 ## At the close
-(filled in when the install and the last push are seen)
+- **Installed on L:** T-180 e83dee3, exe fbe3177a3387758f, 79,404,032 B, 2026-12-23 07:20, read from the file. The one before it is kept beside it. Not opened on a screen by any seat.
+- **On GitHub, seen from here 07:20 to 07:23:** T-180 main e83dee3 and the three branches above; the private bundle.
+- The record of the landing is `handback/p-l404-land-R_2026-12-23.md`, Harmonia's, pushed last.
