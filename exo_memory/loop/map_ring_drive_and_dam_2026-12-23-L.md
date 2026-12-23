@@ -122,3 +122,29 @@ His words and what the lines show are in `librarian/2026-12-23.laptop.md` (03:14
 **Lost by it, told to him:** from the hub at night only the turns on the corner glow, not the whole road.
 
 **Wrong if** the river looks like a canal: straight sides, still water.
+
+## The ground first, then the roads on it (his, 03:2x)
+**HIS:** "i had this idea, before you lay the roads, you need to landscape into the world mesh to prepare for the roads, then you put the roads on top of the predetermined network made by the landscaping to make it easier for the roads to work, u know what i mean right?"
+
+**This is the order for everything in this file:** the network is decided once, the land is shaped to it, and roads, lamps, rails, ditches, bridges and buildings are laid on the finished ground and read their height from it.
+
+**Prior art here, read in T-180 d34b89c**
+- The land tool already does it for today's small roads. `tools/hub-land.cjs:181-198`: each road in `areas/links.js` ROADS gets its own level, eased along its length, never steeper than its kind allows (8.5 %, 13 % for the narrow ones), and the ground beside it is cut or filled to meet it. `outside/desert.js:121-125` then draws the road on that land.
+- **What it cannot do yet:**
+  - It takes a road's height from the ground there. The mountain road needs its height given, from its own line.
+  - It eases into the ground over at most 34 m (`far`), and looks 46 m out (`REACH`). The mountain road is up to 131 m off the rock, with its legs 30 m apart: two legs would blend into one slope between them.
+  - It counts in cells of 5 m, and the land is drawn in tiles of 20 m down to 2.5 m steps, the finest only round five named areas. A road 10 m wide on a wall needs the finest.
+  - No ditch, no river bed.
+
+**Outside, from a search's summary, the pages not opened:** Unreal's landscape splines raise or lower the ground to a road's line with a soft edge each side (https://dev.epicgames.com/documentation/unreal-engine/landscape-splines-in-unreal-engine); BeamNG's road tool shapes the ground to the road and warns that objects near it do not follow (https://documentation.beamng.com/beamng_tech/roadarchitecteditor/terraforming).
+
+**Must do**
+- **G1** One file holds the network: each road's line, height, width and kind, the river's line and level, the ditches, and the flat ground for the town, the stations, the motel, the drive-in and the lookout. The land tool and the drawing both read it, nothing keeps a second copy.
+- **G2** The land alone, with no road drawn, already shows the whole network as flat beds. *He can be shown that picture before one road is laid.*
+- **G3** Along every road the ground is never above it and never more than 0.3 m under its edge (T1). *A test on the land file, red on one planted bump.*
+- **G4** Everything set beside a road takes its height from the finished land. *A test: no lamp foot, rail post or wall over or under the ground by more than 5 cm.*
+- **G5** The finer ground costs what the cost sheet says it costs, before it is kept.
+
+**Order:** network file, land, his look at the bare land, river and dam, roads, lamps and ditches and lines, town and places.
+
+**Wrong if** a road still floats, sinks or shows a seam anywhere after the land was made for it: then two places hold the line.
