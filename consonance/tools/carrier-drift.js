@@ -214,7 +214,24 @@ const CH4_DEPTH = 2;
 const CH4_INSTRUCTION = /(\b(read|open|run|see|use|per|via|check|first|supersedes|recall)\b)|->|→/i;
 const CH4_VERB_WINDOW = 60;   // 60 and 90 give the identical set; 30 loses real pointers, 200 admits citations.
 const CH4_SEEDED_DIRS = [
-  'exo_memory/cards', 'exo_memory/spread', 'exo_memory/research', 'exo_memory/record',
+  'exo_memory/cards', 'exo_memory/spread', 'exo_memory/record',
+];
+// exo_memory/research IS NOT TAKEN WHOLE (D774). It is seeded too, but a waking seat is shown its files by path only, and it grows with every
+// study: 25 new ones on canyons, tokens and shaders stood red here in two days, to be frozen "after reading", which guarded nothing. For
+// the same reason the walk does not go THROUGH the index: it lists all of them. What stays in the set: a study that BOOT or SOURCE points
+// at, by the walk above as before, and the ones below, which do tell a seat what to do. THE PRICE: a new study that instructs a seat and is
+// linked from neither root is not seen here; whoever writes one adds it to this list.
+const CH4_RESEARCH_INDEX = 'exo_memory/research/INDEX.md';
+const CH4_RESEARCH_BY_NAME = [
+  CH4_RESEARCH_INDEX,                                              // "Scan it before you design or judge"
+  'exo_memory/research/hub_world_design_2026-12-22.md',            // "Read these first", to the world's builders
+  'exo_memory/research/the_pattern_in_felt_knowing.md',            // BOOT names it among the room's long reads
+  'exo_memory/research/the_retrieval_problem_outside.md',
+  'exo_memory/research/claim_base_rate_priors_2026-09-27.md',      // its freeze was refused once, for a step it gave its reader
+  'exo_memory/research/claim_recognition_prior_art_2026-09-27.md',
+  'exo_memory/research/claim_recognition_strict_ask_2026-09-27.md', // a reader prompt
+  'exo_memory/research/review_convergence_2026-12-06.md',          // review rules for a seat
+  'exo_memory/research/ui_unslop_guide_2026-10-27.md',
 ];
 const CH4_BRIEF_DIR = 'consonance/src-tauri/brief';
 const CH4_SEARCH = ['', 'exo_memory', 'exo_memory/cards', 'exo_memory/record', 'exo_memory/spread',
@@ -264,7 +281,7 @@ function ch4Targets(root, rel) {
 
 /**
  * The instruction-reachable set: both roots, depth CH4_DEPTH, unioned with the closed universe
- * the room actually seeds (four dirs) and bundles (the briefs). Mechanical and reproducible.
+ * the room actually seeds (three dirs, and the research files named above) and bundles (the briefs). Mechanical and reproducible.
  */
 function ch4Walk(root) {
   const depth = {};
@@ -277,6 +294,7 @@ function ch4Walk(root) {
   for (let d = 1; d <= CH4_DEPTH; d++) {
     const next = [];
     for (const f of frontier) {
+      if (f === CH4_RESEARCH_INDEX) continue;   // a list of studies, not a pointer to each
       const t = ch4Targets(root, f);
       skipped += t.skipped;
       for (const x of t.targets) if (!(x in depth)) { depth[x] = d; next.push(x); }
@@ -289,6 +307,7 @@ function ch4Walk(root) {
     try { entries = fs.readdirSync(path.join(root, d)); } catch { continue; }
     for (const f of entries) if (f.toLowerCase().endsWith('.md')) files.add(d + '/' + f);
   }
+  for (const f of CH4_RESEARCH_BY_NAME) if (fs.existsSync(path.join(root, f))) files.add(f);
   // A TRACE can be instruction-reachable and still keeps its wording by design (BOOT names
   // `journal/` as a class). Including one here would label it CH-4 while the scan skips it —
   // two rules disagreeing about the same file, inside a tool whose subject is exactly that.
@@ -876,6 +895,6 @@ if (require.main === module) {
 
 module.exports = {
   scan, census, collapse, corpus, report, ch4Walk, ch4Targets,
-  TRACE_PREFIXES, CH4_ROOTS, CH4_DEPTH, CH4_SEEDED_DIRS, CH4_BRIEF_DIR, REPO, REGISTRY,
+  TRACE_PREFIXES, CH4_ROOTS, CH4_DEPTH, CH4_SEEDED_DIRS, CH4_RESEARCH_BY_NAME, CH4_BRIEF_DIR, REPO, REGISTRY,
   TRACE_EXTRACT_PATH, TRACE_EXTRACT_DECLARATION, TRACE_EXTRACT_RULE, TRACE_EVIDENCE_RULE, isEvidenceCopy, isDatedExtract, isTraceFile,
 };

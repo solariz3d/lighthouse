@@ -396,6 +396,33 @@ test('a CITATION is not walked — path:line is evidence of a past event, and tr
   assert.ok(!w.files.includes('exo_memory/cited.md'), 'a path:line citation is not');
 });
 
+// THE RESEARCH FOLDER (D774). It grows with every study, and a file that only lies in it, or that only the index lists, tells no seat what
+// to do. The index does, and so does any file that BOOT or SOURCE points at.
+const researchRoom = (boot, source) => tmpTree({
+  'exo_memory/BOOT.md': boot, 'exo_memory/SOURCE.md': source,
+  'exo_memory/research/INDEX.md': 'Open what touches your work.\n- read research/study.md: canyons\n- read research/linked.md\n',
+  'exo_memory/research/study.md': 'x\n', 'exo_memory/research/linked.md': 'y\n', 'exo_memory/research/unlisted.md': 'z\n',
+});
+test('a study that only the research index lists, or that only lies in the folder, is not instruction-reachable; the index is', () => {
+  for (const boot of ['# BOOT\n', 'Read exo_memory/research/INDEX.md first.\n']) {   // the index one step from BOOT must not bring in what it lists
+    const got = CD.ch4Walk(researchRoom(boot, '# SOURCE\n')).files.filter((f) => f.startsWith('exo_memory/research/'));
+    assert.deepStrictEqual(got, ['exo_memory/research/INDEX.md'], boot);
+  }
+});
+test('a new study that BOOT or SOURCE points at is still red, though the index lists it too', () => {
+  for (const [boot, source] of [['Read exo_memory/research/linked.md now.\n', '# SOURCE\n'], ['# BOOT\n', 'Open exo_memory/research/linked.md.\n']]) {
+    const frozen = { files: ['exo_memory/BOOT.md', 'exo_memory/SOURCE.md', 'exo_memory/research/INDEX.md'] };
+    const res = CD.scan({ root: researchRoom(boot, source), registry: { withdrawals: [], ch4_corpus: frozen } });
+    assert.deepStrictEqual(res.findings.filter((x) => x.kind.startsWith('CH4-')).map((x) => [x.kind, x.file]), [['CH4-DRIFT-ADDED', 'exo_memory/research/linked.md']]);
+    assert.strictEqual(res.red, true);
+  }
+});
+test('every research file frozen by name is there, and is in the shipped list', () => {
+  const frozen = liveRegistry().ch4_corpus.files;
+  assert.ok(CD.CH4_RESEARCH_BY_NAME.includes('exo_memory/research/INDEX.md'));
+  for (const f of CD.CH4_RESEARCH_BY_NAME) { assert.ok(fs.existsSync(path.join(REPO, f)), f + ' is gone'); assert.ok(frozen.includes(f), f + ' is not frozen'); }
+});
+
 test('the instruction verb must be NEAR the pointer — a long paragraph does not make every path it cites an instruction', () => {
   const far = 'Read this. ' + 'x'.repeat(200) + ' The file exo_memory/mentioned.md exists.';
   const root = tmpTree({
