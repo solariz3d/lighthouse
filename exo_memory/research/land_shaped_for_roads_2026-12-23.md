@@ -11,7 +11,7 @@ It builds on `loop/map_ring_drive_and_dam_2026-12-23-L.md` and packets D767 grou
 4. **The river's strict fall cannot be tested point by point on the stored land:** 0.04 % is 1 mm per 2.5 m, and the file stores steps of 7.5 mm. (OWN)
 
 ## What our own code does, read today (OWN)
-`C:/consonance-scratch/e-d765-base/tools/hub-land.cjs`
+T-180 `tools/hub-land.cjs` at 200fe70f9
 - `withRoads` keeps **one nearest point per road**. Two legs of the SAME road are never averaged: each makes its own shelf, and the whole gap falls as one jump at the midline, one grid step wide. The melting happens between two DIFFERENT roads. Halfway between legs 30 m apart (road 10 m wide) the ground is still 88 % the nearer leg's height.
 - Roads are worked out at each tile's own points, not on the 5 m cells. So the 5 m grid does not limit a road; **the tile step does**.
 - `split` decides fineness from `sample`, the rock WITHOUT areas and roads. A new cut never asks for finer tiles. Only `FINE` (five areas) gives 2.5 m.
