@@ -5,7 +5,7 @@ T-180 d34b89c, 14 grey boxes, noon, 1600x900, headless, uncapped. **Tests ran be
 ## What was found
 - The scene holds **9,046 objects; 8,558 of them are the desert and its places.** All but 8 have their place worked out again every frame (`matrixAutoUpdate`).
 - three does this at the head of every drawing of the scene (`three.webgpu.js:24387`). The mirror under the cars draws the scene too, so it happens **twice a frame**.
-- Over 240 frames, **4 of the 9,046 moved.**
+- Over 240 frames, **4 of the 9,046 moved. Corrected 05:2x by the critic: the camera stood still.** At least the solar farm's ground and one group follow the eye, and the cave's mirror follows the sun. The list of movers has to be made in flight, with the clock running.
 - V8's profiler at the hub's own camera: 6.65 of 16.2 ms in that walk, 2.98 in the walk that asks what is in view, the drawing itself the smaller part. The mirror took 3.8 ms to draw 6 things.
 - With everything hidden and 8 draws left, 3.9 ms stayed, nearly all of it this walk. That is most of the "6.4 ms with no draws" in the brief.
 

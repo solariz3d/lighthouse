@@ -4,6 +4,8 @@
 
 This goes before `loop/plan_world_in_builder_2026-12-23-L.md`; its step 2 moves here and grows. No new detail in the world until this is done. Starts once D760 is in main. Settle the packets after the landing, not before.
 
+**Since 05:3x the order of work is section 5 of `research/frame_rate_standards_and_beyond_2026-12-23.md`:** a measuring run, the free speed, the pack, then what is left over. The musts below stand.
+
 ## READ FIRST
 1. His words above, and 12-22 22:53: "...optimized while remianing good looking while also getting even better as its optimized".
 2. `research/fast_worlds_hub_and_game_2026-12-23.md`, whole.

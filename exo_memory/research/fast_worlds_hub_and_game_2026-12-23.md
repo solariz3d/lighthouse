@@ -24,8 +24,8 @@ For his 01:41: "optimize the render to be super fast load and high frames, espec
 - LOD IN and LOD OUT on tracks: an example of 0-150 near, 150-400 far. From where the distance is measured: not stated anywhere read.
 
 ## Our own copy of three.js, r187 (read in `app/vendor/three/build/three.webgpu.js`)
-- **BatchedMesh** still makes one draw for every item, in a loop (:50820). It saves changes of state, not draws. It is no cure by itself.
-- **BundleGroup** records a still group once and replays it (:22206, :52267). It saves script time only. Inferred, to be tried: what was out of view when it was recorded may stay out.
+- **BatchedMesh** still makes one draw for every item, in a loop (:50820). It saves changes of state, not draws. It is no cure by itself. **Corrected the same day:** the draws stay, but three's own work is done once for each object, and a batch is one object. That is most of our cost (`loop/framerate_swarm_2026-12-23/8_critic_sources.md`, F2).
+- **BundleGroup** records a still group once and replays it (:22206, :52267). It saves script time only. Inferred, to be tried: what was out of view when it was recorded may stay out. **Corrected the same day:** the reverse. Nothing inside a bundle is ever skipped (`:22077`), and it is drawn last.
 - The hub uses neither, nor packed geometry, nor hiding by depth. It has: copies by instancing, near and far areas, pipelines built off the frame, most textures already in the card's own format.
 
 ## Drawing only what a known camera can see (read by a helper, whole page)

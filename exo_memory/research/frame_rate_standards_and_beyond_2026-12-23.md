@@ -1,0 +1,58 @@
+# Above 360 frames: the field's standards, held against what we measured, and what goes past them (librarian, L, 2026-12-23)
+
+**HIS, 05:09:** "when its in assetto corsa with the full track, i want to aim above 360 frames for sure. both for the preview in hub, and within the gameplay within assetto, that is the goal"
+**HIS, 05:18:** "but see, we need to also research not just or code, but once the swarm is done we have to connect our findings to the industry standards and beyond for optimization"
+
+Joined from eight readers and two critics, all in `loop/framerate_swarm_2026-12-23/` (files 0 to 10; links and machines are there). I read all of them and opened the code lines marked *seen*. Milliseconds marked *sum* are worked out, not measured. All on the laptop, 1600x900, 14 grey boxes for cars.
+
+## The answer
+- 360 frames is 2.8 ms. Script, the browser's own process and the card seem to work side by side, so **each of the three has to be under 2.8** (read from two runs, not proven).
+- **Known fixes that do not touch the look take the hub's script from 9.2 to about 3 to 4 ms, and the map's from 19.1 to about 4.5 to 7** (*sum*). Not there yet.
+- **The last step has to come from past the standard:** the still world recorded once and replayed (script), and fewer pixels worked out each frame (card). At his window size the card is the harder half.
+- In the game, 360 looks reachable alone on the track. Nobody has shown it with a full grid.
+
+## 1. Our findings, each beside the standard that answers it
+| what we found | the standard, and who does it | what it gives us |
+|---|---|---|
+| 9,046 things have their place worked out twice a frame; nearly none move | A separate system for still things. Horizon Zero Dawn built one because its general one could not cope with "a vast number of tiny objects" | script 46, 40, 23 % less at the three places (trial) |
+| The mirror under the cars walks the whole world to draw 6 things | A second view gets its own short list. Unreal has one for mirrors; GTA V's reflections take about 30 draws a side | in the row above, count once |
+| The nuclear plant is 514 draws from the air, the farms 275 | Far places joined into a few pieces, one a material. Forza Horizon 5, Unreal, Spider-Man 2 past 145 m | map: script 5 to 6.5 ms less, browser about 2.5 (*sum*). Little at the hub |
+| Every object costs three about 8 microseconds, though the draw itself is nearly free | Many things handed over as one. Rainbow Six Siege: 10,537 draws to 412. On our class of card in Chrome: 1,000 things 2.65 to 0.19 ms (unlit, one shape) | near places, after the far ones |
+| 1,071 KB go to the card each frame; about 720 KB of it has not changed | Send only what changed. Ordinary practice | 0.3 to 0.5 ms of script (*sum*) |
+| The land is drawn first, then covered by the building | Near things first, so hidden ground is not worked out | card 0.5 to 0.9 ms with a simpler far ground (*sum*) |
+| The sunbeams take 40 steps a pixel even outside the room | Stop where there is nothing to find | card up to 0.4 ms |
+| Loading still gives frames of 83 to 96 ms | No piece of loading longer than the room left in a frame | the hitches, not the average |
+| Our frames wander between screen steps | Hold one steady step. Android's pacing library, Unity, Unreal | smoothness, no ms |
+
+## 2. The whole list of standards, and where we stand
+**Have:** copies by instancing; skipping what is off screen; near and far versions of single pieces; shaders built off the frame; shadows kept until the sun moves; pictures in the card's own format; half-size mirror; reflections only where they show; car files read on another thread; one scene pass with four outputs.
+**Lack, and want:** a still world's own system; joined far places; one lot per material; lists of what a known camera sees (Gran Turismo 7 ships them, from 100,000 points along the road); versions chosen by size on screen, not metres; a picture rebuilt over time from fewer pixels (nearly every big engine); a check for garbage stops; frame pacing; a budget that a test holds.
+**Lack, and leave:** Nanite-style clusters and depth-pyramid hiding (they save triangles; ours are cheap: 605 M drew at 20 fps on our class of card, unlit); a depth pass first (draws everything twice); shading at a lower rate (not on the web); many draws in one command (still behind an unsafe flag in Chrome); drawing from a worker (moves the script, does not shorten it); splats (cost more than our whole card time, and freeze the hour).
+
+## 3. Past the standard: what our odd world allows
+One sun, almost nothing moving, a camera mostly at rest or on known paths. Not proven, none built.
+1. **The still world as a recording** (mine, from three's code). WebGPU can record a group of draws once and replay it. three does this badly for us: it replays last, over glass and steam (*seen*, `three.webgpu.js:50095`), and still refreshes every thing in it (*seen*, `:24061`). Mended in our copy, with one recording for each sector so that what is off screen is skipped, a still place would cost script almost nothing however many pieces it has. **Smallest test:** the plant alone. **Dead if** under two thirds of its script goes, or one pixel differs.
+2. **The far world as a picture while the camera rests.** Script and card both. Redrawn when it would be half a pixel off, or when the light has moved. Every published gain is from headsets, so it is an idea to test. **Dead if** the whole frame falls by less than 1.5 ms at rest, or the redraw makes a long frame.
+3. **The next shot gets ready during this one.** The 63 idle shots are known, so what each can see, and its far picture, is made before the cut. **Dead if** under 20 % of the draws in ten shots are hidden.
+4. **Error decides, not distance.** Each far thing is redrawn when its error on screen has grown enough, within a fixed 1 ms. In fast flight the far detail slips, never the frame.
+5. **The road decides, in the game.** Gran Turismo does this from the road. Ours is drawn in the builder, so what can ever be seen from it is known before the export.
+
+## 4. The game at 360
+`loop/framerate_swarm_2026-12-23/10_the_game_at_360.md`. The same joined far places are what it needs. New to us: one piece can be drawn up to about six times a frame (shadows, reflection, mirror), and the patch has a line for each to leave far things out. Budget proposed: 900 pieces in view from any place, 1,500 draws in all passes, 60 materials, trees in the patch's own list. It rests on two tracks of ours, so it is a start.
+
+## 5. The order this gives
+0. **One measuring run first:** real cars, his window size, frames running and not one at a time, the three lanes read apart, and what moves while the camera flies and the clock runs. On L now, on D for the figures that count. Every table above has grey boxes; each 100 draws of real cars is about 0.8 ms more.
+1. **Free speed, look untouched, small pieces side by side:** still things and the mirror; send only what changed; the land after the building; the beams' early stop; the three long loads sliced; the places' own clock, which skips every second frame above 250 a second (*seen*, `outside/desert.js:271`).
+2. **The pack:** plant, farms, then dam and cliffs, joined by material in sectors. One set of files for the hub and the game. Then one drive on D: the track alone, then with the world.
+3. **What run 0 and piece 2 leave over:** script, then 3.1; card, then the picture rebuilt over time, his eyes deciding.
+4. River, roads, town and the rest are built in this form from the start, each inside a budget.
+
+## 6. What fell, so nobody builds on it
+- **My "4 of 9,046 moved"** was seen with the camera still. At least the solar farm's ground and one group follow the eye (*seen*, `areas/solarfarm/index.js:47`), and the cave's mirror and the light follow the sun. The gain stands; the list of movers must be made in flight. Freeze named groups, not the whole scene.
+- **three's recordings as they are,** and **an open three change that skips unchanged materials:** both do little for groups of copies, which is most of our kit.
+- **Joining far places does not help the hub's own camera:** it already sees only 35 of the plant's draws.
+- **Upscaling "1.64 to 1.47 ms"** was a repair to the upscaler, not a gain from it.
+- **Upgrading three** to r188 does not help the frame by itself.
+- Two lines of `fast_worlds_hub_and_game_2026-12-23.md` are corrected there today.
+
+**Least sure of:** the three lanes side by side; the browser's lane, 3 to 8 ms, which no source names or cures; the card at his window size (4.5 to 6.5 ms on D at 2560x1440, *sum*).
