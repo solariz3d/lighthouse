@@ -8,3 +8,14 @@ Every line is a lead with the check that would sink it. SEEN = in the code; GUES
 4. The car's mirror image goes out until it is compiled (`og.js:150-154`), in 1.5 ms slices (`world.js:634`) of a 2.8 ms frame. SEEN.
 - **Full pictures never go back to small: SEEN. But the card probably does not fill:** about 1.3 GB for each large picture a car carries, over 14 cars (2.7 GB at two, 5.3 at four; assumed sizes). So this is a weaker lead than the chair and I took it for. `W.stats().texMB` after a full round says.
 - None of this explains dropped frames while only looking round.
+
+## 2. What a real car adds to every frame (reader back 13:46)
+Each car: one draw a material, drawn once in the scene and once in the mirror (half size). No sun shadow, no capture. Skipped when out of view.
+1. **Whole shape at every distance, twice.** SEEN: `lodIn`, `lodOut`, `isRenderable` read and thrown away (`kn5car.js:72`, `:99`). GUESS: a file that holds several distance versions has them all drawn on top of each other. *Sunk if* hiding the unchosen cars barely moves the card's time. Count triangles by those three fields first.
+2. **Screen reflections are traced on car paint, and the bench's box has no clearcoat, so it never pays for it** (`world.js:114`, `og.js:361`). SEEN. The same place as the black patch. *Sunk if* clearcoat 1 on the boxes changes nothing.
+3. **The mirror draws every car in its view** (`og.js:150`). SEEN. *Sunk if* the mirror's pass is no shorter without the unchosen cars.
+4. Every unlit car mesh has its values refreshed on every draw in both passes (`world.js:210`, `three.tsl.js:26946`). SEEN; size a GUESS. Fewer draws is the fix.
+5. Pictures stored with one size only get no smaller copies (`world.js:88`), which costs far cars. SEEN.
+6. Car matrices are worked out each frame (`world.js:683` freezes only the hub's own). SEEN, small.
+- **A light version must keep** `userData.assembly`, `aWheel` on every mesh, `userData.parts` with its index runs, `userData.mat`, child order, bounds. The Showroom moves no wheels or turbines (Reflection Point does), so the safest is a separate light shape for the Showroom only. Cabins show through the glass: drop them only when small on screen.
+- **Best first test:** real cars, turning, unchosen cars shown and then hidden, the page's time and the card's time apart.
