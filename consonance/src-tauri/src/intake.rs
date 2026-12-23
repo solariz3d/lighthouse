@@ -3764,17 +3764,17 @@ fn ls_remote_cached(repo: &Path, branch: &str) -> Result<Option<String>, String>
 
 /// What the shelf was built from: HEAD and its branch, read now, and where origin stands, asked of origin. `use_cache`
 /// false is the `_at` form the tests drive on a clone, bypassing the 60 s ls-remote cache.
-fn shelf_built_from_at(repo: &Path, use_cache: bool) -> BuiltFrom {
-    let head = match git_out(repo, &["rev-parse", "HEAD"], STAMP_GIT_BOUND) {
+fn shelf_built_from_at(repo: &Path, use_cache: bool) -> BuiltFrom { built_from_by(repo, use_cache, &|args| git_out(repo, args, STAMP_GIT_BOUND)) }
+/// `git` is asked through a function, so a test can hand it one that is slow to answer.
+fn built_from_by(repo: &Path, use_cache: bool, git: &dyn Fn(&[&str]) -> Result<String, String>) -> BuiltFrom {
+    let head = match git(&["rev-parse", "HEAD"]) {
         Ok(h) => h,
         Err(e) if e.contains("not a git repository") => return BuiltFrom::NotACheckout,
         Err(e) => return BuiltFrom::NotChecked(e),
     };
     let head = head.trim().to_string();
-    let sha = git_out(repo, &["rev-parse", "--short", "HEAD"], STAMP_GIT_BOUND)
-        .map(|s| s.trim().to_string())
-        .unwrap_or_else(|_| head.chars().take(8).collect());
-    let branch = match git_out(repo, &["symbolic-ref", "--short", "HEAD"], STAMP_GIT_BOUND) {
+    let sha = git(&["rev-parse", "--short", "HEAD"]).map(|s| s.trim().to_string()).unwrap_or_else(|_| head.chars().take(8).collect());
+    let branch = match git(&["symbolic-ref", "--short", "HEAD"]) {
         Ok(b) if !b.trim().is_empty() => b.trim().to_string(),
         _ => {
             let origin = OriginSeen::NotChecked("HEAD is detached, so there is no branch to ask origin about".into());
@@ -9139,6 +9139,7 @@ mod intake_whole_tests {
 
 /// A file that is there and cannot be read is said to be so, never left out and never called absent. One byte that is not UTF-8 is
 /// enough to make a read fail.
+#[cfg(test)] #[path = "intake_shelf_order_tests.rs"] mod intake_shelf_order_tests;
 #[cfg(test)]
 mod unread_file_tests {
     use super::*;
