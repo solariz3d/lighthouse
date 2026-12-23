@@ -275,6 +275,19 @@
         "app/home/world/outside/desert.js"
       ],
       "tests": []
+    },
+    {
+      "id": "plants",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d765_plants_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-plants-O_2026-12-23.md",
+      "allow": [
+        "app/home/world/kit/green.js",
+        "app/test/hub-plants.test.js"
+      ],
+      "tests": [
+        "app/test/hub-plants.test.js"
+      ]
     }
   ],
   "edges": [

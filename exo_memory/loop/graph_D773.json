@@ -1,0 +1,48 @@
+{
+  "lap": "D773",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "f06d49a97bf5775f03d8aeab48ed5f678375ed0a"
+  },
+  "nodes": [
+    {
+      "id": "tools",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d773_tools_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d773-tools-A_2026-12-23.md",
+      "allow": [
+        "consonance/tools/worktree-sweep*.js",
+        "consonance/tools/landing-train*.js",
+        "consonance/launch.ps1",
+        "consonance/launch*.test.js"
+      ],
+      "tests": []
+    },
+    {
+      "id": "graph",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d773_graph_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d773-graph-A_2026-12-23.md",
+      "allow": [
+        "consonance/src-tauri/src/graph*.rs",
+        "consonance/src-tauri/src/waiting.rs"
+      ],
+      "tests": []
+    },
+    {
+      "id": "read",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d773_read_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d773-read-A_2026-12-23.md",
+      "allow": [],
+      "tests": []
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict"
+  ]
+}
