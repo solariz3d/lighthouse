@@ -37,7 +37,7 @@ His word, 07:14: "you have half an hour more before we need to stop, so perhaps 
 1. **The pack:** a few masters, many copies, one list for the whole world. `loop/map_few_masters_many_copies_2026-12-23-L.md`. Its target is his, 06:46: "on laptop it should hit 240" (M4 in that file, 4.2 ms in each of three lanes). His other goal, for D: above 360 (05:09).
 2. Beside it, the even step: `loop/framerate_swarm_2026-12-23/5_smooth_not_just_fast.md`, item 1. His word on the L403 build on L: "it did run chunky by the way, not LAGGY but not 240hz smooth".
 3. **Before any timing figure:** write down the machine's power mode. On L the card was held to 80 W of 140 at 06:47.
-4. After that: the land made ready for the roads, then the dam, the river, the drive and the Ring, then the roads and the town. `loop/map_ring_drive_and_dam_2026-12-23-L.md`; new in it, T10: every car park is drawn for a T-180.
+4. After that: the land made ready for the roads, then the dam, the river, the drive and the Ring, then the roads and the town. `loop/map_ring_drive_and_dam_2026-12-23-L.md`; new in it, his: T10, every car park is drawn for a T-180; T11, the Ring's road and its pool; T12, the canyon's tops all end at one height, which the new land must break up.
 5. His world drawn in the track builder: `loop/plan_world_in_builder_2026-12-23-L.md`.
 6. **Held whole until the desert is done:** more hub worlds, where a player starts, the car park as the hub's start. `loop/idea_more_hub_worlds_2026-12-23.md`.
 
