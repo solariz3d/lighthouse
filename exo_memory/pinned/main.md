@@ -27,11 +27,13 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
-## State, 12-23 12:1x D
-- **D764, the bench shelf, runs on its graph** (loop/graph_D764.json, his 10:27 word, map loop/map_bench_shelf_2026-12-23-D.md): C names the first heavy input, O builds, B reads and tries, Harmonia lands once with the local commits on main (from 6a8716327). A HOLD from C means nothing fits: the code is not built, and the librarian hears it.
-- **After it lands, in this order:** the nightly transcript pack to Z: (private, never in a public repo), then T-180 main e83dee3 built and installed on D.
-- D760, L403 and L404 are filed. L404, the free speed, is on T-180 main e83dee3 with the librarian's four hub fixes, installed on L.
-- **Next T-180 lap, not planned: the pack** (far places joined, repeats as lists), map loop/map_few_masters_many_copies_2026-12-23-L.md, his target for the laptop 240. It starts from c-l404-palms 877ffd1 and takes lib-roof-bays dc592fb (his yes 07:10). Time the hub first.
+## State, 12-23 13:1x D
+- **D765, the hub pack's first half, runs on its graph** (loop/graph_D765.json, T-180 base 200fe70f9, start note loop/start_hub_pack_1_2026-12-23-D.md). Pass 1: E measures D then the power lines, C the one list, B counts the farms, A the lake, P the stars, O the even step; then P's before-and-after page.
+- The lake and the stars land only on his yes to P's page (the librarian puts it to him). The list, lines and step land on green: loop/packet_d765_land1_2026-12-23.md.
+- **Pass 2, mine to write once land1 is on main:** the plant (C) and the farms (B) from C's list, then the last landing with the full suite once.
+- His D screen was read at 360 Hz on 12-23: 2.8 ms a frame.
+- D764 landed, all clear (f5e270102). L still owes one setting and its first fetch. The nightly transcript pack to Z: (private, never in a public repo) waits behind D765.
+- D760, L403 and L404 are filed.
 - Small row for the next lighthouse lap: the map gate reads the hand-back's MAP.md lines whatever the allow list says (LIB's ruling, collate_l403).
 
 ## Waiting on his word (not routed)
