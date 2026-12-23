@@ -79,3 +79,9 @@ Found when he said the ramp looked old. The program open on his screen since 13:
 - The flight's timing stands and gains a use: fly ff2bcec and 200fe70f9 in turn. If the old one freezes and the new does not, last night's work was the cure and no new fix is needed.
 - **The fix piece ("near versions one at a time") waits for that figure.** The missing queue in `areas/index.js` is still true of 200fe70f9.
 - "Smoother in the hub" at 13:16 may be the old one as well. No report of his on the new hub exists yet.
+
+## Added 13:28: the opening is far too long (his, in the NEW hub: opened 13:27:06, the installed program)
+**HIS, 13:27:** "right away it takes way too long to loead"
+- It was this build's first opening on D, with every processor thread at 100 % from our runs (read 13:27; two heavy slots held). So no figure from it. P on L: whole after 15.7 s the first time, 10.6 the second, and 43 s more for the nine places; shaders are 11.5 and 6.7 s of it; held to four threads 38 s, to one 127.7.
+- F2 of the fast plan stands and no piece has it: half of today's time, first and second. O's shader store may give the second opening about 5 s.
+- **For the first opening, the thing to map next:** shaders are the cost, so fewer of them. The step `compile` waits on its slowest, `hub-roof` (4.4 to 5.2 s); the plant alone has 180 of the places' 551. Shared surfaces in pieces 2 to 4 cut that too: count shaders before and after, not only draws.
