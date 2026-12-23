@@ -39,3 +39,23 @@ Written by the librarian. Pictures are his to look at; nothing of this is built 
 
 ## Wrong if (the whole)
 The dam gets bigger and the world gets slower or loses something he likes.
+
+## The river, the bridges, the town and the houses (his, 02:41 and 02:43)
+His words whole are in `librarian/2026-12-23.laptop.md`. The town and the houses are his "maybe", for when the road network is fleshed out.
+
+**Checked on today's land (`river2.mjs`):**
+- The ground helps from the dam to the hub: 22.0 m at the dam's foot, 11.2 at the farms, 2.1 at 900 m, about 0 by the hub. The base's dry lake is at -12.
+- A river 7.4 km long: 0.73 % from the dam to the hub (3.1 km), 0.22 % from the hub to the lake (4.3 km). It falls at every point, 0.12 % at the least.
+- **It does not help after the hub:** the ground rises to 4 to 6 m, so the water would lie 9 to 15 m down. The land tool has to lay a wide shallow valley there, sloping to the lake. This goes in with the larger canyon, in one new land.
+- It crosses the drive 345 m from the hub's middle, the ring road twice, the road to the dam twice, the narrow way three times, and passes under the aqueduct. The road crossings on the narrow way and the dam's road can be cut by keeping the river on one side.
+- Town: bearing -74, 1,300 m out, 4.6 m high, 3.3 m of rise across 300 x 200 m, 238 m from the ring road. Houses: bearing 138, 1,330 m out, 4.1 m of rise.
+- The lake at the base holds a runway: the river must end away from it. Not looked at.
+
+**Must do**
+- **R1** The water falls at every point from the dam to the lake, and stands below the ground beside it. *A test on the land and the river's line, red on a planted flat metre.*
+- **R2** The land slopes to the river on both sides, so it reads as a valley and not as a ditch.
+- **R3** The Ring rises into view as you cross the drive's bridge.
+- **R4** Every road that meets the river has a bridge, or the river goes round it.
+- **R5** The river costs nothing out of the frame, and is on the cost sheet.
+
+**Order:** one new land for all of it (scale, dam's canyon, the lake's pass, the river's valley), then the dam and the river, then the drive and the Ring, then roads and town.
