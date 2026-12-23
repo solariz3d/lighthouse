@@ -1,7 +1,7 @@
 {
   "use_when": "You want to know whether the hub still opens fast and runs smooth: opening time, frame times through a turn of the ring and an idle loop.",
   "words": ["performance, fps, frame rate, stutter, hitch, lag", "measure the hub before and after", "longest frame, p95, dropped frames", "triangles, too much geometry", "is it too heavy",
-    "what each part costs, cost sheet, budget, where the time goes", "switch things off one at a time, time on the graphics card, time in script"],
+    "what each part costs, cost sheet, budget, where the time goes", "switch things off one at a time, time on the graphics card, time in script", "why does it take so long to open, load time by second, which file or area is slow to load"],
   "inputs": {
     "checkouts": { "what": "the T-180 checkout to time, or several with commas; each round takes them in turn, the next round backwards", "required": true, "like": "before,after" },
     "times": { "what": "rounds, each a fresh opening of every checkout", "default": "1" },
@@ -20,9 +20,13 @@
     "places": { "what": "where the sheet holds the camera, with commas: hub (the hub's own camera), outside (looking at the hub), map (over the map)", "default": "hub,outside,map" },
     "frames": { "what": "frames taken for each row of the sheet", "default": "40" },
     "plant": { "what": "plant a cost this many ms long in script and one as long on the graphics card; the sheet must then show each in its own column", "default": "0" },
-    "settle-seconds": { "what": "the longest the sheet waits at a place for the areas to stop changing", "default": "60" }
+    "settle-seconds": { "what": "the longest the sheet waits at a place for the areas to stop changing", "default": "60" },
+    "opening": { "what": "yes: the opening second by second in place of the phases: a first opening and a second for each round (times), what the page was doing and for which file or area, and the big files", "values": ["yes", "no"], "default": "no" },
+    "opening-until": { "what": "how far an opening is followed: areas, until the last area stands; open, until the hub itself is whole", "values": ["areas", "open"], "default": "areas" },
+    "opening-plant": { "what": "plant a delay in one file of the world as it is served, written as the file from the world's own folder, a colon and the ms; the opening must then show it in its second, by its name" },
+    "opening-keep": { "what": "yes: keep every raw record beside the results, large", "values": ["yes", "no"], "default": "no" }
   },
-  "out": "Opening time, then for after (the areas coming in), turn and idle: median, p95 and longest frame, frames over 50 ms, most triangles and draws. times.json holds every row. Exit 1 when a bar is broken. With sheet yes: for each place, what switching each thing off saves in script, on the card and over the whole frame, with draws, triangles and the bytes of its shapes; sheet.json holds every frame and sheet.txt the table, and the exit is 1 when a planted cost did not come out.",
+  "out": "Opening time, then for after (the areas coming in), turn and idle: median, p95 and longest frame, frames over 50 ms, most triangles and draws. times.json holds every row. Exit 1 when a bar is broken. With sheet yes: for each place, what switching each thing off saves in script, on the card and over the whole frame, with draws, triangles and the bytes of its shapes; sheet.json holds every frame and sheet.txt the table, and the exit is 1 when a planted cost did not come out. With opening yes: each opening as lines, second by second, and the big files; opening.json holds every sheet, and the exit is 1 when a planted delay did not show in its second.",
   "reset": "Nothing is left in the station; the browser and the server end with the run.",
   "notes": [
     "With quiet yes it waits for every other heavy run to end and holds the machine: do not start it in the middle of others' work without saying so.",
@@ -39,6 +43,8 @@
     { "id": "idle-loop", "what": "only the idle cameras, one loop", "set": { "checkouts": "worktree", "phases": "idle" }, "job": "p-l365-idlecam-B_2026-12-14.md: the idle shots" },
     { "id": "real-cars", "what": "with his own cars, read only, in place of boxes", "set": { "checkouts": "worktree", "cars-from": "game folder" }, "job": "p-l361-stutter-E_2026-12-12.md: the installed cars" },
     { "id": "cost-sheet", "what": "what each part of a frame costs: every thing switched off in turn, from three places", "set": { "checkouts": "worktree", "sheet": "yes" }, "job": "p-l403-frames-E_2026-12-23.md: the cost sheet" },
-    { "id": "planted-cost", "what": "prove the sheet can show a cost, each in its own column", "set": { "checkouts": "worktree", "sheet": "yes", "plant": "4" }, "job": "p-l403-frames-E_2026-12-23.md: the planted costs" }
+    { "id": "planted-cost", "what": "prove the sheet can show a cost, each in its own column", "set": { "checkouts": "worktree", "sheet": "yes", "plant": "4" }, "job": "p-l403-frames-E_2026-12-23.md: the planted costs" },
+    { "id": "opening-by-second", "what": "where the seconds of the opening go, the first time and the second", "set": { "checkouts": "worktree", "opening": "yes" }, "job": "p-l403-opening-P_2026-12-23.md: where the seconds go" },
+    { "id": "planted-delay", "what": "prove the opening's sheet can show a delay, in its second and by its name", "set": { "checkouts": "worktree", "opening": "yes", "opening-plant": "file:ms" }, "job": "p-l403-opening-P_2026-12-23.md: the planted delay" }
   ]
 }

@@ -17,7 +17,7 @@ async function use(set) {
   const card = bench.readCards().find((c) => c.name === 'frame-times'), said = [], out = path.join(P.base, 'times-' + ++n);
   const exit = await bench.use(card, { checkouts: P.repo, quiet: 'no', rate: 'paced', window: '320x180', cars: '3', 'p95-bar': '0', 'idle-seconds': '3', ...set }, { seat: 'T', root: P.root, out, log: (l) => said.push(l) });
   const read = (f) => (fs.existsSync(path.join(out, f)) ? JSON.parse(fs.readFileSync(path.join(out, f), 'utf8')) : {});
-  return { exit, said: said.join('\n'), rows: read('times.json').rows, sheet: read('sheet.json').table };
+  return { exit, said: said.join('\n'), rows: read('times.json').rows, sheet: read('sheet.json').table, opening: read('opening.json').rows };
 }
 
 test('one-checkout: the opening and every phase have their figures', async () => {
@@ -69,6 +69,15 @@ test('planted-cost: 10 ms planted in script and 10 on the card each come out in 
   const r = await use({ sheet: 'yes', plant: '10', frames: '6', places: 'hub', 'settle-seconds': '10' });
   assert.strictEqual(r.exit, 0, r.said); assert.match(r.said, /^THE PLANTED COSTS: held$/m);
   assert.deepStrictEqual(r.sheet.planted.rows.map((x) => [x.column, Math.round(x.found), Math.round(x.other), x.ok]), [['script', 10, 0, true], ['card', 10, 0, true]]);
+});
+test('opening-by-second: a first opening and a second, each a sheet whose seconds are covered', async () => {
+  const r = await use({ opening: 'yes' });
+  assert.strictEqual(r.exit, 0, r.said); assert.deepStrictEqual(r.opening.map((x) => x.which), ['first', 'second']); assert.match(r.said, /round 1, the first opening/); assert.strictEqual(r.rows, undefined);
+  for (const x of r.opening) assert.ok(x.sheet.opened > 0 && Object.values(x.sheet.total).some((ms) => ms > 0), JSON.stringify([x.sheet.total, x.sheet.opened]));
+});
+test('planted-delay: 300 ms planted in one file of the stand-in shows in its second, by its name', async () => {
+  const r = await use({ opening: 'yes', 'opening-plant': 'idlecam.js:300' }), p = r.opening.find((x) => x.which === 'planted').plant;
+  assert.strictEqual(r.exit, 0, r.said); assert.strictEqual(p.ok, true, JSON.stringify(p)); assert.match(r.said, /planted 300 ms in idlecam\.js at second \d+: the sheet shows \d+ ms/);
 });
 test('the page is handed over while still blank, and what is set up there sees the hub open', async () => {
   const { openHub } = require('../../lib/hubworld.js'), seen = { asked: [] };

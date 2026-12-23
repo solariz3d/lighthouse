@@ -1,7 +1,8 @@
 'use strict';
 /* frame-times: how long the hub takes to open and how long its frames are: while the areas come in after it, through a full turn of the ring, and through
  * one loop of the idle cameras. A frame is the time between two animation frames of the page, taken by a recorder put in before the page's own scripts.
- * With sheet yes it makes the cost sheet in their place: what each part of a frame costs (cost.js takes the frames, sheet.js does the arithmetic). */
+ * With sheet yes it makes the cost sheet in their place: what each part of a frame costs (cost.js takes the frames, sheet.js does the arithmetic).
+ * With opening yes it shows the opening second by second: what the page was doing, and for which file or area (opening.js). */
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
@@ -9,6 +10,7 @@ const { openHub, isHub } = require('../../lib/hubworld.js');
 const T = require('../../lib/tree.js');
 const cost = require('./cost.js');
 const S = require('./sheet.js');
+const { opening } = require('./opening.js');
 
 const PHASES = ['open', 'after', 'turn', 'idle'], LONG = 50, HIS = ['acs.exe', 't180-track-builder.exe'], sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const RECORDER = `(() => { const R = window.__rec = { phase: 'open', last: 0, f: {}, tris: {}, calls: {} };
@@ -67,23 +69,33 @@ async function run({ inputs, out, log }) {
   if (!/^\d+x\d+$/.test(inputs.window)) throw T.refuse('window is like 1600x900');
   for (const p of T.list(inputs.phases)) if (!['turn', 'idle'].includes(p)) throw T.refuse('phases are turn and idle; the opening is always timed');
   if (!(times > 0) || !(spike >= 0)) throw T.refuse('times and spike are numbers');
-  const asSheet = inputs.sheet === 'yes';
+  const asSheet = inputs.sheet === 'yes', asOpening = inputs.opening === 'yes';
   if (asSheet && (!(Number(inputs.frames) >= 3) || !(Number(inputs.plant) >= 0) || !(Number(inputs['settle-seconds']) > 0))) throw T.refuse('frames (3 or more), plant and settle-seconds are numbers');
   if (asSheet) for (const p of T.list(inputs.places)) if (!cost.PLACES[p]) throw T.refuse('places are ' + Object.keys(cost.PLACES).join(', ') + ', with commas');
   const strict = inputs.quiet === 'yes';
   if (strict) { const on = running(); if (on.length) throw T.refuse(on.join(' and ') + ' is running: no timing while his game or hub is open');
     require(path.join(__dirname, '../../../tools/heavy-run.js')).hold({ cmd: 'frame times ' + roots.map((r) => path.basename(r)).join(', '), exclusive: true, timing: true }); }
+  let wrong = 0;   // the exit of the opening and of the sheet
+  if (asOpening) {   // the opening second by second: a first opening and a second for each round, and the big files; its own settings under their plain names
+    for (const root of roots) {
+      if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
+      const to = roots.length > 1 ? path.join(out, path.basename(root)) : out; fs.mkdirSync(to, { recursive: true }); log(`${path.basename(root)}: the opening, second by second`);
+      const r = await opening({ openHub, root, out: to, log, inputs: { ...inputs, plant: inputs['opening-plant'], until: inputs['opening-until'], keep: inputs['opening-keep'] } });
+      for (const e of [...new Set(r.rows.flatMap((x) => x.errors))].slice(0, 5)) log('  FAULT ' + e);
+      if (!r.ok) wrong = 1;
+    }
+    if (!asSheet) return wrong;
+  }
   if (asSheet) {   // the cost sheet: one for each checkout, its frames and its table kept, the table said
-    let bad = 0;
     for (const root of roots) {
       if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
       log(`${path.basename(root)}: the cost sheet, ${inputs.frames} frames a row${Number(inputs.plant) ? ', ' + inputs.plant + ' ms planted' : ''}`);
       const raw = await cost.sheet(root, { inputs, log }), table = S.table(raw), name = roots.length > 1 ? 'sheet-' + path.basename(root) : 'sheet', said = S.text(table), faults = [...new Set(raw.openings.flatMap((o) => o.errors || []))];
       fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify({ settings: inputs, checkout: root, at: new Date().toISOString(), card: gpu(), raw, table }, null, 1)); fs.writeFileSync(path.join(out, name + '.txt'), said + '\n');
       said.split('\n').forEach((l) => log(l)); faults.slice(0, 5).forEach((e) => log('  FAULT ' + e));
-      if (faults.length || (table.planted && !table.planted.ok)) bad = 1;
+      if (faults.length || (table.planted && !table.planted.ok)) wrong = 1;
     }
-    return bad;
+    return wrong;
   }
   const rows = [];
   for (let k = 0; k < times; k++) for (const root of k % 2 ? [...roots].reverse() : roots) {   // turned about each round, so a drift falls on both
