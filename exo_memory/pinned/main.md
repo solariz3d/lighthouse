@@ -33,12 +33,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open.
 - The lake and the stars land only on his yes to P's page. The rest lands on green: loop/packet_d765_land1_2026-12-23.md.
 - **Pass 2, mine to write once land1 is on main:** what felt finds, what is left of the opening, the plant (C) and the farms (B) from C's list, then the last landing with the full suite once.
-- **D767, the new land, runs beside it** (opened as D766; graph_D767.json, common_d767_2026-12-23.md): rock (C), net (O), dam (P); all three into ground (C); then moved (E), bare (P). Nothing on T-180 main before his yes to the pictures and D765's speed work.
-- **He is off; "keep working all day" (14:11). Queue: loop/queue_day_2026-12-23-D.md.** Open since 14:20, each behind D765 and D767: D768 (E, world in the builder, switch off), D769 (P, small into Assetto, no drive), D770 (A, week's review), D771 (B, soundscape, silent), D772 (O, walking the hub, code alone). Next: 4 when C's ground holds, 8 when A says shapes matter; 5, 6 to L. Mist last.
+- **D767, the new land, runs beside it** (graph_D767.json, common_d767_2026-12-23.md): rock (C), net (O), dam (P); all three into ground (C); then moved (E), bare (P). Nothing on T-180 main before his yes to the pictures and D765's speed work.
+- **He is off; "keep working all day" (14:11). Queue: loop/queue_day_2026-12-23-D.md.** Open since 14:20, each behind D765 and D767: D768 (E, world in the builder, switch off), D769 (P, small into Assetto, no drive), D770 (A, week's review), D771 (B, soundscape, silent), D772 (O, walking the hub, code alone). Next, plans in loop/buildplan_*_2026-12-23: 4 when C's ground holds (road_dressing, places; town's feel is his); 5, 6 to L (rocks, idle_shots); 8 later (research/lighter_showroom_cars; meshoptimizer needs his yes). Mist last.
 - **Swarm is ON (his 14:22 "no swarm again?"): I name each pane's helpers and files in the order.** Rung 14:34: C tops, clamp; E view, moved; P skin, place; A six readers, pieces; B banks, echo; O body, floor, next. In a timing hold: reading, writing, small commits yes; tests, browsers, builds, checkouts, wide searches no. C's inPass line (world.js) goes to O's opening once its count falls.
-- Outside the graph: `farmsfar` (B, packet_d765_farmsfar, from c-d765-list fda6ab6); it needs its node and BASE line in D765's second pass. Unplaced: heavy-run without --run refuses, the transcript pack.
-- His D screen was read at 360 Hz on 12-23: 2.8 ms a frame.
-- L still owes one setting and its first fetch. The nightly transcript pack to Z: (private, never in a public repo) waits behind D765.
+- Outside the graph: `farmsfar` (B, packet_d765_farmsfar, from c-d765-list fda6ab6); it needs its node and BASE line in D765's second pass. Unplaced: heavy-run without --run refuses.
+- His D screen: 360 Hz, 2.8 ms a frame.
+- L still owes one setting and its first fetch. The transcript pack to Z: (private) waits behind D765.
 - Small row for the next lighthouse lap: the map gate reads the hand-back's MAP.md lines whatever the allow list says (LIB's ruling, collate_l403).
 
 ## Waiting on his word (not routed)
