@@ -1,6 +1,6 @@
 {
   "use_when": "You want to know whether the tests would notice if this code were wrong: plant faults one at a time and see which go red.",
-  "words": ["mutation run, mutants, mutate", "does the test catch it, killed or survived", "break the code on purpose, broken versions", "prove a new test bites", "check somebody's tests in a review"],
+  "words": ["mutation run, mutants, mutate", "does the test catch it, killed or survived", "break the code on purpose, broken versions", "prove a new test bites, are the tests any good", "check somebody's tests in a review"],
   "inputs": {
     "rows": { "what": "a .json file holding the list of faults, or a .js file that exports it: [name, file, from, to], or an object as in the example row below", "required": true, "like": "faults.json" },
     "node": { "what": "test files to run, with commas, as paths in the project" },

@@ -1,6 +1,6 @@
 {
   "use_when": "You changed the hub, its land or one of the nine areas and want to see it: stills from fixed cameras in four lights, beside the last pass.",
-  "words": ["screenshots, pictures, photographs, renders of the world", "contact sheet of an area", "before and after, compare two passes", "how does it look at noon, low sun, dusk or night", "are the pictures the same, pixel for pixel; did my change alter the look", "showroom, desert, canyon, map, idle shots"],
+  "words": ["screenshots, pictures, photographs, renders of the world", "contact sheet of an area", "before and after, compare two passes, visual regression", "how does it look at noon, low sun, dusk or night", "are the pictures the same, pixel for pixel; did my change alter the look", "showroom, desert, canyon, map, idle shots"],
   "inputs": {
     "checkout": { "what": "the T-180 checkout to photograph; your files are only read. Leave it out to lay two finished passes side by side", "like": "your worktree" },
     "places": { "what": "what to photograph, with commas: a group (hub, map, dam, farms, cliffs, grandstand, nuclear, solarfarm, solartower, base, cave), areas (all nine), idle (every shot of the checkout's own table), shots-car, shots-cars, shots-inside, shots-hub, shots-world, one place (dam-close, map-down, shot04, out), or one kind everywhere (-ground, -car, -close, -air, -hub). Nothing: all of them" },

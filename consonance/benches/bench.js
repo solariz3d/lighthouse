@@ -101,14 +101,25 @@ function problems(card, dir) {
 }
 
 // ---- finding ----
-const EMPTY = new Set('a an and any are as at be before by can do does each for from get has have how i if in into is it its me my need of on one or other our out own so some still that the their them then there these they this to up use used want was what when whether which while who will with would you your'.split(' '));
+const EMPTY = new Set('a an and any are as at be before by can do does each for from get got has have how i if in into is it its me my need of on one or other our out own so some still than that the their them then there these they this to two up use used want was what when whether which while who will with would you your'.split(' '));
 const stem = (w) => { for (const e of ['ations', 'ation', 'ings', 'ing', 'ies', 'ied', 'ers', 'er', 'ed', 'es', 's', 'e', 'y']) if (w.length - e.length >= 3 && w.endsWith(e)) return w.slice(0, -e.length); return w; };
-const tokens = (s) => new Set((String(s).toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => !EMPTY.has(w)).map(stem));
+const plain = (w) => stem(w).replace(/([b-df-hj-km-np-rtv-z])\1$/, '$1');   // laggy and lag, popping and pop; call and pass keep both letters
+const tokens = (s) => new Set((String(s).toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => !EMPTY.has(w)).map(plain));
+/** Everyday words that ask for the same thing, one meaning a line. A card that holds another word of the line answers too, for less than one that
+ *  holds the word itself, so these find what was missed and leave a good match first. Keep a line to words that always mean the same here. */
+const SAME = [
+  'slow sluggish lag choppy jerky janky stutter hitch fps performance', 'game hub', 'open startup boot launch load', 'gpu graphics',
+  'picture pic photo photograph screenshot screengrab image snapshot', 'dusk sunset evening', 'far distant distance', 'pop appear flicker flash', 'fail red',
+  'main master base', 'fault bug mistake', 'plant vegetation foliage greenery',
+].map((l) => new Set(l.split(' ').map(plain)));
+const LESS = 0.5;
+const alike = (w) => SAME.filter((l) => l.has(w)).flatMap((l) => [...l]);
 const facets = (c) => [[tokens(c.name.replace(/-/g, ' ') + ' ' + c.use_when), 3], [tokens((c.words || []).join(' ')), 3], [tokens((c.variations || []).map((v) => v.what).join(' ')), 1]];
 /** How well each card answers the words, best first. A word that many cards hold counts for less. */
 function rank(cards, query) {
   const q = [...tokens(query)], held = cards.map(facets);
-  const holds = (f, w) => Math.max(0, ...f.filter(([set]) => set.has(w)).map(([, n]) => n));
+  const own = (f, w) => Math.max(0, ...f.filter(([set]) => set.has(w)).map(([, n]) => n));
+  const holds = (f, w) => Math.max(own(f, w), ...alike(w).map((x) => own(f, x) * LESS));
   const weight = (w) => Math.log(1 + cards.length / (1 + held.filter((f) => holds(f, w)).length)) + 0.2;
   return cards.map((card, i) => { const hit = q.filter((w) => holds(held[i], w)); return { card, hit: hit.length, score: hit.reduce((n, w) => n + holds(held[i], w) * weight(w), 0) }; })
     .filter((r) => r.hit >= Math.min(2, q.length) && r.score > 0).sort((a, b) => b.score - a.score);
@@ -119,15 +130,24 @@ function twins(card, cards) {
 }
 const line = (c) => '  ' + c.name.padEnd(20) + c.use_when;
 const example = (c) => 'node consonance/benches/bench.js use ' + c.name + Object.entries(c.inputs || {}).filter(([, v]) => v.required).map(([k, v]) => ' --' + k + ' <' + (v.like || k) + '>').join('');
+const offered = (cards, query) => rank(cards, query).slice(0, 3);
+/** Keep what was searched for and what it was offered, so a miss is seen. A search is not a use. It never costs the builder the answer. */
+function recordFind(cards, query, { root = scratch.scratchRoot() } = {}) {
+  try {
+    fs.mkdirSync(path.join(root, 'benches'), { recursive: true });
+    record(path.join(root, 'benches'), { what: 'find', words: query, offered: offered(cards, query).map((r) => r.card.name) });
+  } catch (e) { if (!e.code && !e.refused) throw e; console.error('bench: this search was not recorded: ' + e.message); }
+}
+const groupLines = (cards) => [...new Set(cards.map((c) => c.group))].map((g) => g + ' (' + cards.filter((c) => c.group === g).length + '): ' + cards.filter((c) => c.group === g).map((c) => c.name).join(', ')).join('\n');
 function find(cards, query) {
   if (!cards.length) return 'There are no benches yet.';
   if (!query) {
     const groups = [...new Set(cards.map((c) => c.group))];
-    if (cards.length > LONG_LIST) return groups.map((g) => g + ' (' + cards.filter((c) => c.group === g).length + '): ' + cards.filter((c) => c.group === g).map((c) => c.name).join(', ')).join('\n') + '\n\nSay what you want to do: bench.js find "<words>"';
+    if (cards.length > LONG_LIST) return groupLines(cards) + '\n\nSay what you want to do: bench.js find "<words>"';
     return groups.map((g) => g + '\n' + cards.filter((c) => c.group === g).map(line).join('\n')).join('\n');
   }
-  const best = rank(cards, query).slice(0, 3);
-  if (!best.length) return 'No bench fits those words. A one-off: use a plain scratch folder. Likely to be needed again: node consonance/benches/bench.js new <group>/<name>';
+  const best = offered(cards, query);
+  if (!best.length) return 'No bench fits those words. The search knows words, not meaning, so look at what there is before you make one:\n' + groupLines(cards) + '\n\nOne of these may be it: bench.js show <name>. None is, and it is a one-off: use a plain scratch folder. Likely to be needed again: node consonance/benches/bench.js new <group>/<name>';
   return best.map((r) => line(r.card) + '\n' + ' '.repeat(22) + example(r.card)).join('\n') + '\n\nIts settings and past variations: bench.js show <name>. If none is your purpose, a plain scratch folder is fine.';
 }
 function show(c) {
@@ -300,10 +320,13 @@ function report({ repo = REPO, dir = CARDS, root = scratch.scratchRoot(), now = 
     const idle = from ? Math.floor((now - Date.parse(from)) / 864e5) : 0;
     return { name: c.name, uses: mine.length, last, idle, putAway: idle >= IDLE_DAYS };
   });
-  return { table, cards };
+  const finds = rows.filter((r) => r.what === 'find' && r.words), missed = new Map();
+  for (const f of finds) if (!f.offered.length) { const m = missed.get(f.words) || { words: f.words, times: 0 }; m.times++; m.last = f.at; missed.set(f.words, m); }
+  return { table, cards, finds: finds.length, missed: [...missed.values()].sort((a, b) => b.last.localeCompare(a.last)) };
 }
 const reportText = (r) => ['week of      new benches   jobs   uses', ...r.table.map(([w, n, j, u]) => w + String(n).padStart(14) + String(j).padStart(7) + String(u).padStart(7)), '',
   ...r.cards.map((c) => c.name.padEnd(22) + String(c.uses).padStart(4) + ' uses, last ' + (c.last ? c.last.slice(0, 10) : 'never') + (c.putAway ? '   READY TO PUT AWAY (unused ' + c.idle + ' days)' : '')), '',
+  'Searches: ' + r.finds + (r.missed.length ? '. These found nothing; where a bench does fit, add the words to its card:' : r.finds ? ', and each was offered a bench' : ''), ...r.missed.map((m) => '  ' + m.last.slice(0, 10) + '  ' + m.words + (m.times > 1 ? '  (' + m.times + ' times)' : '')), '',
   'Uses are this machine\'s. Jobs are hand-backs git first saw that week. New benches near none is good only while uses are not.'].join('\n');
 
 // ---- the command line ----
@@ -321,7 +344,7 @@ function flags(argv) {
 async function cli(argv) {
   const [cmd, ...rest] = argv;
   const { o, words } = flags(rest), say = (s) => { console.log(s); return 0; };
-  if (cmd === 'find') return say(find(readCards(), words.join(' ')));
+  if (cmd === 'find') { const cards = readCards(), q = words.join(' ').trim(); if (q) recordFind(cards, q); return say(find(cards, q)); }
   if (cmd === 'show' && words[0]) return say(show(cardCalled(words[0])));
   if (cmd === 'use' && words[0]) { const { seat, out, ...given } = o; if (words.length > 1) throw refuse('what is ' + JSON.stringify(words[1]) + '? A value with spaces needs quotes'); return use(cardCalled(words[0]), given, { seat: seatLetter(process.env, seat), out }); }
   if (cmd === 'reset' && words[0]) return say(reset(cardCalled(words[0]).name, seatLetter(process.env, o.seat)));

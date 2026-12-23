@@ -1,6 +1,6 @@
 {
   "use_when": "You changed how a plant is drawn far off, or he saw greenery pop: does it change in one frame as the camera draws away, and where.",
-  "words": ["pop in, popping, a sudden swap of near and far versions, LOD", "bushes, trees, leaves, vines, tufts, shrubs, grass, crops, greenery", "level of detail switch distance, thinning, fade", "two pictures just inside and just outside the switch", "slow flight out from the hub"],
+  "words": ["pop in, popping, a sudden swap of near and far versions, LOD", "bushes, trees, leaves, vines, tufts, shrubs, grass, crops, greenery", "level of detail switch distance, thinning, fade", "two pictures just inside and just outside the switch", "flight out from the hub, flying closer or away"],
   "inputs": {
     "checkouts": { "what": "the T-180 checkout to look at, or two with commas: the second is also looked at where the first one jumped", "like": "your worktree" },
     "green": { "what": "a pattern of the green's name in the scene; the topmost thing of that name is taken whole. A name that is not there is answered with the green names that are", "like": "^hub-green-rim-2$" },

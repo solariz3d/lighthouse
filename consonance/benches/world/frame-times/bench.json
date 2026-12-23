@@ -1,6 +1,6 @@
 {
   "use_when": "You want to know whether the hub still opens fast and runs smooth: opening time, frame times through a turn of the ring and an idle loop.",
-  "words": ["performance, fps, frame rate, stutter, hitch, lag", "measure the hub before and after", "longest frame, p95, dropped frames", "triangles, too much geometry", "is it too heavy",
+  "words": ["performance, fps, frame rate, stutter, hitch, lag, the game got slow", "measure the hub before and after", "longest frame, p95, dropped frames", "triangles, too much geometry", "is it too heavy",
     "what each part costs, cost sheet, budget, where the time goes", "switch things off one at a time, time on the graphics card, time in script", "why does it take so long to open, load time by second, which file or area is slow to load",
     "frames running, the three lanes, script and card side by side", "a change beside the page as it ships, cars that cost what cars cost"],
   "inputs": {
