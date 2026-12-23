@@ -1,7 +1,7 @@
 # Packet D764, landing: Harmonia (R): the bench shelf
 
 LAP: D764 — the landing of the bench shelf
-When the app rings that D764's pass is in: 3 nodes, one end (tryread).
+When the app rings that D764's pass is in: 4 nodes, two ends (tryread, find).
 TIER: prove it (push, credentials, a setting) — seen at once: no; cheap to undo: no
 SPLIT: none: one lander, one landing, at the lap's end.
 
@@ -27,8 +27,9 @@ L is the laptop, D this machine. Z: is D's new 12 TB drive.
 
 ## What lands
 1. `o-d764-shelf`, if shelf and tryread are both `VERDICT: GREEN`. If either is not, only the records land.
-2. The records of C, O and B by path, with their map lines, and the MAP.md lines and changelog line O's hand-back carries.
-3. **The local commits already on lighthouse main** since origin (from `6a8716327` on: notes, journal, the map, this lap's packets). They go up with this push.
+2. `a-d764-find` (the bench search: plain words, and a miss is recorded), if its own hand-back is GREEN; it lands with or without the shelf. Both branches change `consonance/benches/bench.js`, in different parts: keep both sides, and run `bench.test.js`, `find.test.js` and `lib/shelf.test.js` on the merged tree.
+3. The records of C, O, B and A by path, with their map lines, and the MAP.md lines and changelog lines O's and A's hand-backs carry.
+4. **The local commits already on lighthouse main** since origin (from `6a8716327` on: notes, journal, the map, this lap's packets). They go up with this push.
 
 ## Checks
 - The tests of the touched files on the merged tree. No full suite: no app code changes.
@@ -49,7 +50,7 @@ The worktrees `*-d764-*` go once their branch is in main. Look in each first: no
 4. The storage we have: `consonance/tools/scratch.js:351` (the store) and `:480` (seal and unseal; `archive_dir` read at `:500`).
 5. `research/INDEX.md`: the librarian searched it for bench, worktree, release and storage; no row. The standard way is DVC's: hash the file, keep the bytes outside git, commit a small pointer, `pull` by hash (dvc.org/doc/user-guide/dvc-internals; known from a search summary only).
 The map: `loop/map_bench_shelf_2026-12-23-D.md`. The hand-back names which of these you opened.
-6. The three hand-backs: `handback/p-d764-first-C_2026-12-23.md`, `handback/p-d764-shelf-O_2026-12-23.md`, `handback/p-d764-tryread-B_2026-12-23.md`.
+6. The four hand-backs: `handback/p-d764-find-A_2026-12-23.md`, `handback/p-d764-first-C_2026-12-23.md`, `handback/p-d764-shelf-O_2026-12-23.md`, `handback/p-d764-tryread-B_2026-12-23.md`.
 
 ## Hand-back
 `exo_memory/handback/p-d764-landing-R_2026-12-23.md`: what is on main, by commit; the tests' figures with their commands; the setting put in; what L has to do to fetch; what was removed and what was left. At most 4000 bytes.

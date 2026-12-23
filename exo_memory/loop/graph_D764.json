@@ -16,7 +16,11 @@
       "tests": ["consonance/benches/bench.test.js", "consonance/benches/lib/shelf.test.js"] },
     { "id": "tryread", "pane": "B", "packet": "exo_memory/loop/packet_d764_tryread_2026-12-23.md",
       "handback": "exo_memory/handback/p-d764-tryread-B_2026-12-23.md",
-      "allow": ["exo_memory/loop/read_D764_tryread_2026-12-23.md"], "tests": [] }
+      "allow": ["exo_memory/loop/read_D764_tryread_2026-12-23.md"], "tests": [] },
+    { "id": "find", "pane": "A", "packet": "exo_memory/loop/packet_d764_find_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d764-find-A_2026-12-23.md",
+      "allow": ["consonance/benches/bench.js", "consonance/benches/find.test.js", "consonance/benches/**/bench.json"],
+      "tests": ["consonance/benches/find.test.js"] }
   ],
   "edges": [
     { "from": "first", "to": "shelf", "gates": ["digest", "lap", "private", "verdict", "scope"] },
