@@ -12,9 +12,16 @@ SPLIT: none: one lander, one landing, at the lap's end; the six builders' parts 
 - HIS, 04:14: "what is taking so long btw, over relying on tests again there is no way?" (`loop/cut_l403_later_2026-12-23.md`). So this packet was shortened at 04:2x, before it was sent.
 
 ## What lands
-1. **The green, on T-180 main:** branch `p-l403-greens`, if greenlook is GREEN.
+1. **The green, on T-180 main:** branch `p-l403-greens`, if greenlook's hand-back says `VERDICT: GREEN` and its gates are green, or red at `map` only (next section).
 2. **The room's side, on lighthouse main:** `e-l403-sheet` (the bench and the page `loop/sheet_world_cost_2026-12-23.md`), then the records and bench changes on `p-l403-greens-rec`, `b-l403-shots-rec`, `o-l403-rec`. Each pane's earlier branch is inside a later one; check that with `git merge-base --is-ancestor`, and merge whatever is not.
 3. The MAP.md lines the hand-backs carry for you, in both repositories.
+
+## One red I accept, by name: the `map` gate at greenlook and at shotpage
+The app's ring will say "land NO code" from these two. For this one gate that is my mistake and not the work's. I wrote their file lists as `app/home/world/**`, and the gate reads that as "may write a MAP.md in there" (`consonance/src-tauri/src/graph_gates.rs:287`), so it asks for the row in the commit and never opens the hand-back's section. T-180 has one MAP.md, at its root, outside both lists. B found it; shotpage went red on it at 04:4x with its other six gates green.
+So the check is yours, by hand, before the merge:
+- `git diff --name-status <base> <branch>` on both of the node's branches: every source file added or deleted has its line under the hand-back's "MAP.md lines for Harmonia". A file without one: write the line yourself from the file's head, and say so.
+- Any other gate red at either node, or `map` red for another reason: this section does not cover it. That node's code stays out, and you say why.
+- It frees greenlook's code. It does not free the shots: they still wait for his look.
 
 ## What does NOT land
 **The idle shots.** Push `b-l403-shots` to T-180's GitHub as a branch, and merge nothing of it, until the librarian says he has looked at the page. The bench change that photographs them does land, if it still works on main as it is without them: run it once on main to see.
