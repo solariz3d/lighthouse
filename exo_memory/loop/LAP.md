@@ -95,3 +95,4 @@ dispatch gates.
 | D768 | D | his world in the builder, step 0, the proof, behind a switch that ships off (T-180; loop/plan_world_in_builder_2026-12-23-L.md). E. Queue item 3 (loop/queue_day_2026-12-23-D.md) |
 | D769 | D | the world into Assetto, small: one land tile, one butte, one place as files, checked by file and by count, no drive (T-180; same plan, step 4). P. Queue item 7 |
 | D770 | D | the week's review: diffs landed without new tests since 12-16, a list (T-180 and consonance/). A, between timing runs. Queue item 10 |
+| D771 | D | the hub's soundscape, the silent part and one page for his ears: cars that start and rev, speakers in the hub (T-180; loop/map_soundscape_2026-12-23-D.md). B, behind D765. Queue item 7b |

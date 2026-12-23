@@ -1,0 +1,29 @@
+{
+  "lap": "D771",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "200fe70f9b453df1319e4433bb0708c7b2e143dc",
+    "C:/Users/nname/Desktop/lighthouse": "aa9f2fb8743e095caa7b755c2188ef9810ef3372"
+  },
+  "nodes": [
+    {
+      "id": "sound",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d771_sound_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d771-sound-B_2026-12-23.md",
+      "allow": [
+        "app/home/world/sound/**/*.js",
+        "app/test/hub-sound*.test.js",
+        "tools/hub-sound*.cjs"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict"
+  ]
+}
