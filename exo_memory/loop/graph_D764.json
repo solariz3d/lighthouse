@@ -1,0 +1,26 @@
+{
+  "lap": "D764",
+  "base": { "C:/Users/nname/Desktop/lighthouse": "a610617c3445e3041c878c44d0c35f7c7a550250" },
+  "nodes": [
+    { "id": "first", "pane": "C", "packet": "exo_memory/loop/packet_d764_first_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d764-first-C_2026-12-23.md", "allow": [], "tests": [] },
+    { "id": "shelf", "pane": "O", "packet": "exo_memory/loop/packet_d764_shelf_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d764-shelf-O_2026-12-23.md",
+      "allow": [
+        "consonance/benches/**/*.js", "consonance/benches/**/*.json",
+        "consonance/tools/scratch*.js", "consonance/tools/portable-paths.baseline.json",
+        "consonance/state-manifest.json", "consonance/GATES.md",
+        "consonance/src-tauri/brief/COMMITTEE.md", "consonance/src-tauri/brief/core/builder.md",
+        "exo_memory/loop/read_D764_shelf_2026-12-23.md"
+      ],
+      "tests": ["consonance/benches/bench.test.js", "consonance/benches/lib/shelf.test.js"] },
+    { "id": "tryread", "pane": "B", "packet": "exo_memory/loop/packet_d764_tryread_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d764-tryread-B_2026-12-23.md",
+      "allow": ["exo_memory/loop/read_D764_tryread_2026-12-23.md"], "tests": [] }
+  ],
+  "edges": [
+    { "from": "first", "to": "shelf", "gates": ["digest", "lap", "private", "verdict", "scope"] },
+    { "from": "shelf", "to": "tryread", "gates": ["digest", "lap", "private", "verdict", "scope", "map", "tests"] }
+  ],
+  "land_gates": ["digest", "lap", "private", "verdict", "scope"]
+}
