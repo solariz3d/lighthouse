@@ -1,0 +1,3 @@
+symlink out: REFUSED tar failed: ln.txt: Can't create '\\\\?\\C:\\consonance-scratch\\b-d764-ev\\w2\\root\\benches\\.shelf\\25152-9c75b0b468\\t\\ln.txt': Invalid argument | his file: his read-only [33mtrue[39m | scratch ["benches","benches\\.shelf"]
+hard link, relative out: REFUSED tar failed: ln.txt: Can't create '\\\\?\\C:\\consonance-scratch\\b-d764-ev\\w2\\root\\benches\\.shelf\\25152-4b535fdcdb\\t\\ln.txt': Unknown error | his file: his read-only [33mtrue[39m | scratch ["benches","benches\\.shelf"]
+hard link, absolute: REFUSED tar failed: tar.exe: Removing leading drive letter from member names | his file: his read-only [33mtrue[39m | scratch ["benches","benches\\.shelf"]
