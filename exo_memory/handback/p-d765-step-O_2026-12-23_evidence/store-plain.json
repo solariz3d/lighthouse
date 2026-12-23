@@ -1,0 +1,64 @@
+[
+ {
+  "label": "plain",
+  "which": "first",
+  "opened": 16770,
+  "steps": [
+   "desert 829 (in flight 0, made 0)",
+   "room capture 2207 (in flight 2207, made 0)",
+   "compile 5697 (in flight 5688, made 185)"
+  ],
+  "compilePipes": 185,
+  "over100": 84,
+  "median": 89,
+  "longest": 4308,
+  "caches": {
+   "Default/DawnWebGPUCache": {
+    "n": 2427,
+    "mb": 93.1
+   },
+   "Default/GPUCache": {
+    "n": 5,
+    "mb": 0.6
+   },
+   "ShaderCache": {
+    "n": 5,
+    "mb": 0.6
+   }
+  },
+  "load": 49,
+  "errors": []
+ },
+ {
+  "label": "plain",
+  "which": "second",
+  "opened": 21652,
+  "steps": [
+   "renderer.init 120 (in flight 0, made 0)",
+   "desert 859 (in flight 0, made 0)",
+   "room capture 2221 (in flight 2220, made 0)",
+   "compile 7393 (in flight 7257, made 185)",
+   "first frame 118 (in flight 96, made 1)"
+  ],
+  "compilePipes": 185,
+  "over100": 100,
+  "median": 105,
+  "longest": 5008,
+  "caches": {
+   "Default/DawnWebGPUCache": {
+    "n": 2427,
+    "mb": 93.1
+   },
+   "Default/GPUCache": {
+    "n": 5,
+    "mb": 0.6
+   },
+   "ShaderCache": {
+    "n": 5,
+    "mb": 0.6
+   }
+  },
+  "load": 63,
+  "errors": []
+ }
+]

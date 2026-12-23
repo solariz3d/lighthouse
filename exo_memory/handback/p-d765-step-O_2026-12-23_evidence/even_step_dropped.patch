@@ -1,0 +1,258 @@
+diff --git a/app/home/world/loop.js b/app/home/world/loop.js
+index 4cba57b..0ec07f8 100644
+--- a/app/home/world/loop.js
++++ b/app/home/world/loop.js
+@@ -7,24 +7,107 @@
+ // last frame before the pause): the world is back within one frame, where it was. A frame that throws is not caught here: the loop ends with it, as
+ // the world's own loop did before this file.
+ //
++// THE EVEN STEP (createPace): a frame that does not fit the screen's step waits for the next one, so frames that just miss come out now two steps apart,
++// now three, and the eye sees the unevenness. When frames keep missing, the loop draws on every second step, or third, or as few more as it takes, and
++// lets the callbacks between go by undrawn. The screen's own step is read from callbacks that drew nothing (the load has hundreds); until it is known,
++// and where no step up to HOLD_MAX fits, every callback draws. It goes up after two bad seconds together, and down only after a long calm, longer each
++// time going down proved wrong: a change of step is itself a stutter.
++//
++// ONE CLOCK (holdClock): three's own time, which moves water, steam and leaves, ran on performance.now() at each pass; it is handed the world's time.
++//
+ //   const loop = createFrameLoop({ raf, caf, now, frame, alive })   raf/caf the browser's requestAnimationFrame/cancelAnimationFrame, now() in ms,
+-//                                                                    frame(dt) one frame (dt in s, 0..MAX_DT), alive() false ends the loop
++//                                                                    frame(dt) one frame (dt in s, 0..MAX_DT; false when it drew nothing), alive() false ends the loop
+ //   loop.start()  loop.stop()  loop.show(on)  loop.state() -> { running, shown, asked, frames, lastDt }
++//   loop.pace() -> { step, refresh, drawn, missed, changes }          step 1 draws every refresh; refresh in ms, null until known
++//   const clock = holdClock(nodeFrame)   clock.tick(dt) once a frame, before it is drawn
+ (function () {
+ 'use strict';
+ 
+ const MAX_DT = 0.1;   // s: the longest step a frame takes (a slow frame moves the world 0.1 s at most, as before L322)
+ 
++const HOLD_MAX = 34;                    // ms: no step longer than this is held (30 frames a second)
++const LEAST_REFRESH = 1.5;              // ms: callbacks closer than this come from no screen (a bench without the screen's beat)
++const LOOK = 1000, HELD = 20000;        // ms: a look at how frames fit; how long a held step is judged over
++const CALM = 60000, CALM_MAX = 480000;  // ms: how long frames must fit a shorter step before it is taken, at first and at most
++
++/** The smallest of the steps these intervals share, or null: at least half of them lie within a tenth of it. */
++function beatOf(list) {
++  const a = [...list].sort((x, y) => x - y), b = a[a.length >> 2], near = a.filter((x) => Math.abs(x - b) <= 0.1 * b);
++  return b >= LEAST_REFRESH && near.length * 2 >= a.length ? near.reduce((s, x) => s + x, 0) / near.length : null;
++}
++
++function createPace() {
++  let refresh = null, unlike = 0, step = 1, drawn = 0, missed = 0, changes = 0;
++  const idle = [], all = [];                               // the last intervals after a callback that drew nothing, and after any
++  let look = null, bad = 0, badNeeds = [], held = null, calm = null, calmFor = CALM, fell = -Infinity, gaveUp = -Infinity, clock = 0;
++  const steps = (ms) => Math.max(1, Math.round(ms / refresh));
++  const fresh = () => ({ ms: 0, n: 0, late: 0, needs: [] });
++  const clear = () => { look = fresh(); held = fresh(); calm = fresh(); bad = 0; badNeeds = []; };
++  clear();
++  const keep = (list, x) => { list.push(x); if (list.length > 16) list.shift(); };
++  // the shortest step that this share of the frames fit; null when it is longer than may be held
++  const fits = (needs, share) => { const a = [...needs].sort((x, y) => x - y), n = a[Math.min(a.length - 1, Math.floor(share * a.length))]; return n * refresh <= HOLD_MAX ? n : null; };
++  const take = (n) => { if (n !== step) { step = n; changes++; } clear(); };
++  const up = (needs) => {
++    const n = fits(needs, 0.95);
++    if (n === null) { if (step > 1) gaveUp = clock; return take(1); }   // too slow for any step: every callback again, and no new try before a calm's length
++    if (step === 1 && clock - gaveUp < calmFor) return clear();
++    if (clock - fell < 2 * CALM) calmFor = Math.min(CALM_MAX, 2 * calmFor);   // the last way down was wrong
++    fell = -Infinity; take(Math.max(n, (step + 1) * refresh <= HOLD_MAX ? step + 1 : step));
++  };
++  function learn(ms, drew) {
++    keep(all, ms); if (!drew) { keep(idle, ms); unlike = refresh !== null && Math.abs(ms - refresh) > 0.15 * refresh ? unlike + 1 : 0; }
++    let b = !drew && idle.length >= 8 ? beatOf(idle) : null;
++    if (b === null && refresh !== null && all.length === 16) { const a = beatOf(all); if (a !== null && a < 0.7 * refresh) b = a; }   // a quicker screen than the one known
++    if (b === null) return;
++    if (refresh !== null && Math.abs(b - refresh) <= 0.15 * refresh) { refresh += 0.1 * (b - refresh); return; }
++    if (refresh !== null && b > refresh && unlike < 300) return;   // a busy stretch lets refreshes go by: only a slower screen never shows the old one again
++    const was = refresh; refresh = b; unlike = 0; idle.length = 0; all.length = 0; take(was === null ? 1 : Math.max(1, Math.round(step * was / b)));   // the same time a frame, counted in the new refresh
++  }
++  return {
++    /** the time from one callback to the next, and whether the first of them drew */
++    callback(ms, drew) { if (!(ms > 0) || ms > 250) return; clock += ms; learn(ms, drew); if (drew && refresh !== null) { const n = steps(ms); look.needs.push(n); } },
++    /** is a frame due, this long after the last one drawn? */
++    due: (ms) => refresh === null || step === 1 || ms >= (step - 0.5) * refresh,
++    /** a frame drawn, this long after the one before it */
++    drew(ms) {
++      if (refresh === null || !(ms > 0) || ms > 250) return;
++      const late = steps(ms) > step; drawn++; if (late) missed++;
++      for (const w of [look, held]) { w.ms += ms; w.n++; if (late) w.late++; }
++      if (look.ms >= LOOK) {
++        if (look.late > 0.05 * look.n) { bad++; badNeeds.push(...look.needs); } else { bad = 0; badNeeds = []; }
++        held.needs.push(...look.needs);
++        if (look.needs.filter((n) => n >= step).length > Math.max(1, 0.02 * look.n)) calm = fresh(); else { calm.ms += look.ms; calm.needs.push(...look.needs); }
++        look = fresh(); if (bad >= 2) return up(badNeeds);
++        if (held.ms >= HELD) { if (step > 1 && held.late > 0.01 * held.n) return up(held.needs); held = fresh(); }
++        if (step > 1 && calm.ms >= calmFor) { const n = fits(calm.needs, 0.99); if (n !== null && n < step) { fell = clock; return take(n); } calm = fresh(); }
++      }
++    },
++    state: () => ({ step, refresh, drawn, missed, changes }),
++  };
++}
++
++function holdClock(nodeFrame) {
++  if (!nodeFrame || typeof nodeFrame.update !== 'function') throw new Error('WORLD_LOOP: three keeps its clock somewhere else, so water and steam cannot be given the world\'s time');
++  let time = nodeFrame.time || 0, delta = 0;
++  nodeFrame.update = function () { this.frameId++; this.time = time; this.deltaTime = delta; };   // called at each pass: a frame's passes now share one time
++  return { tick(dt) { time += dt; delta = dt; }, time: () => time };
++}
++
+ function createFrameLoop({ raf, caf, now, frame, alive = () => true } = {}) {
+   for (const [k, f] of Object.entries({ raf, caf, now, frame, alive })) if (typeof f !== 'function') throw new Error(`WORLD_LOOP: needs ${k}()`);
+-  let running = false, shown = true, id = 0, last = 0, frames = 0, lastDt = null;
+-  const ask = () => { if (!id && running && shown) { last = now(); id = raf(step); } };
++  let running = false, shown = true, id = 0, last = 0, frames = 0, lastDt = null, called = null, drew = false, drawnLast = false, began = true;
++  const pace = createPace();
++  const ask = () => { if (!id && running && shown) { last = now(); called = null; began = true; id = raf(step); } };
+   function step(t) {
+     id = 0;
+     if (!running || !shown || !alive()) return;
+-    const dt = Math.max(0, Math.min(MAX_DT, (t - last) / 1000)); last = t;
++    if (called !== null) pace.callback(t - called, drew); called = t;
++    if (!began && !pace.due(t - last)) { drew = false; id = raf(step); return; }   // between two steps: nothing moves, nothing is drawn
++    const since = t - last, dt = Math.max(0, Math.min(MAX_DT, since / 1000)), was = drawnLast; last = t;
+     frames++; lastDt = dt;
+-    frame(dt);
++    drew = drawnLast = frame(dt) !== false;
++    if (!began && was && drew) pace.drew(since); began = false;
+     if (!id && running && shown) id = raf(step);   // (not ask(): its clock restart is for a start or a show, never between two frames)
+   }
+   const cancel = () => { if (id) caf(id); id = 0; };
+@@ -33,10 +116,11 @@ function createFrameLoop({ raf, caf, now, frame, alive = () => true } = {}) {
+     stop() { running = false; cancel(); },
+     show(on) { shown = !!on; if (shown) ask(); else cancel(); },
+     state: () => ({ running, shown, asked: !!id, frames, lastDt }),
++    pace: pace.state,
+   };
+ }
+ 
+-const api = { createFrameLoop, MAX_DT };
++const api = { createFrameLoop, createPace, holdClock, MAX_DT };
+ if (typeof module !== 'undefined' && module.exports) module.exports = api;
+ else if (typeof window !== 'undefined') window.T180WorldLoop = api;
+ })();
+diff --git a/app/home/world/world.js b/app/home/world/world.js
+index 0fc6527..7e8c6b3 100644
+--- a/app/home/world/world.js
++++ b/app/home/world/world.js
+@@ -53,7 +53,7 @@ import './orbit.js';       // the left-drag orbit's state: it rests where left,
+ import './noclip.js';      // F7, the free camera (a dev tool): its keys and flight, over the builder's own free camera (app/camera/cameras.js)
+ import { freeze, still } from './still.js';   // still things left alone: three's walk of places passes them by
+ 
+-const { skinOverrides } = window.T180WorldKn5, { createCarCache } = window.T180WorldCache, { createFrameLoop } = window.T180WorldLoop, { createTurn } = window.T180WorldTurn, { fit, watchRatio } = window.T180WorldPixels;
++const { skinOverrides } = window.T180WorldKn5, { createCarCache } = window.T180WorldCache, { createFrameLoop, holdClock } = window.T180WorldLoop, { createTurn } = window.T180WorldTurn, { fit, watchRatio } = window.T180WorldPixels;
+ const { createIdle } = window.T180IdleCam, { createOrbit } = window.T180Orbit, { createNoclip } = window.T180Noclip;
+ const ORBIT_START_PX = 4;   // a left press moved this far becomes an orbit (L365); less is a click
+ const PAD_DEAD = 0.25;   // a pad's stick past this, or any button down, is input to the idle clock (L365)
+@@ -430,9 +430,11 @@ class T180World extends HTMLElement {
+     let drag = null, turnPrev = chosen;
+     const orb = createOrbit({ reduced: () => this.reduce.matches });   // the left-drag orbit (below): its angle rests where a drag leaves it
+     const orbitQ = new THREE.Quaternion(), orbitV = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
++    const clock = holdClock(renderer._nodes && renderer._nodes.nodeFrame);   // water, steam and leaves move by the world's own time (loop.js)
++    W.dt = 0;       // the time this frame moved by, in seconds
+     W.frames = 0;   // frames ticked: what runs once a frame (the places' clock, outside/desert.js) goes by this, not by time
+     const tick = (dt) => {
+-      W.frames++;
++      W.frames++; W.dt = dt; clock.tick(dt);
+       const home = orb.step(dt); if (home !== null) goNow(home);   // the orbit reached home: the waiting car change goes now
+       theme.tick(dt);
+       if (sharpDue && sharpDue++ > 2 && !theme.moving()) { sharpDue = 0; sharpen(); }   // the glide landed: its neighbours in their full pictures now (goNow)
+@@ -633,7 +635,9 @@ class T180World extends HTMLElement {
+     W.drawnWhole = new Promise((r) => { drawnDone = r; });
+     W.drawnWhole.then(() => { renderer.compileYieldInterval = COMPILE_SHOWN_MS; });   // shown from here on: short slices (COMPILE_SHOWN_MS)
+     const loop = this._loop = createFrameLoop({ raf: (f) => requestAnimationFrame(f), caf: (i) => cancelAnimationFrame(i), now: () => performance.now(), alive: () => this.isConnected,
+-      frame: (dt) => { if (whole && this.isActive() && document.visibilityState === 'visible' && this.clientWidth > 0) { tick(dt); render(); if (++drawn === DRAWN_WHOLE) done().then(drawnDone, drawnDone); } } });
++      frame: (dt) => { if (!whole || !this.isActive() || document.visibilityState !== 'visible' || !(this.clientWidth > 0)) return false;
++        tick(dt); render(); if (++drawn === DRAWN_WHOLE) done().then(drawnDone, drawnDone); return true; } });
++    W.pace = loop.pace;   // the step frames are held to, and how many missed it
+     this._stopLoop = () => loop.stop();
+     this.show(this._shown); loop.start();
+     const sizeWatch = new ResizeObserver(size); sizeWatch.observe(this); this._cleanup.push(() => sizeWatch.disconnect(), () => cache.keep([]));
+diff --git a/app/test/world-loop.test.js b/app/test/world-loop.test.js
+index 976bd4b..a14be11 100644
+--- a/app/test/world-loop.test.js
++++ b/app/test/world-loop.test.js
+@@ -4,7 +4,7 @@
+ 'use strict';
+ const test = require('node:test');
+ const assert = require('node:assert/strict');
+-const { createFrameLoop, MAX_DT } = require('../home/world/loop.js');
++const { createFrameLoop, holdClock, MAX_DT } = require('../home/world/loop.js');
+ 
+ function browser() {
+   let next = 1, clock = 0; const queued = new Map(), cancelled = [];
+@@ -113,3 +113,77 @@ test('the loop refuses what it needs and was not given, by name', () => {
+   assert.throws(() => createFrameLoop({ ...ok, alive: 'yes' }), /WORLD_LOOP: needs alive\(\)/);
+   assert.throws(() => createFrameLoop(), /WORLD_LOOP: needs raf\(\)/);
+ });
++
++// ---- the even step: a screen of `refresh` ms, whose callback waits while a frame of cost(ms) is being made ----
++function screen(refresh) {
++  const b = browser(), draws = [], steps = []; let t = 0, busy = 0, cost = () => 0, whole = false;
++  const loop = createFrameLoop({ raf: b.raf, caf: b.caf, now: b.now, frame: () => { if (!whole) return false; draws.push(t); busy = t + cost(t, draws.length); return true; } });
++  loop.start();
++  return { loop, draws, steps, run(ms, c) { if (c) { cost = c; whole = true; } for (const end = t + ms; t < end;) { t += refresh; if (t >= busy) b.flush(t); if (steps.at(-1) !== loop.pace().step) steps.push(loop.pace().step); } },
++    // n callbacks, each only on every `every`th refresh
++    skip(n, every) { for (let i = 0; i < n; i++) { t += every * refresh; if (t >= busy) b.flush(t); } },
++    // the gaps between draws of the last `ms`, in refreshes
++    gaps: (ms) => { const d = draws.filter((x) => x > t - ms); return d.slice(1).map((x, i) => Math.round((x - d[i]) / refresh)); } };
++}
++const wobble = (lo, hi) => (t, n) => lo + (hi - lo) * ((n * 0.618034) % 1);
++
++test('even step: frames that fall now on the third refresh, now on the fourth are all drawn on the fourth', () => {
++  const s = screen(1000 / 360); s.run(1000); s.run(10000, wobble(7.5, 10.5));
++  assert.deepEqual([...new Set(s.gaps(5000))], [4]);
++  assert.deepEqual(s.steps, [1, 4], 'one change');
++});
++
++test('even step: a screen whose every refresh is made is never held back, a stray long frame included', () => {
++  const s = screen(1000 / 144); s.run(1000); s.run(60000, (t, n) => (n % 60 === 0 ? 12 : 5));
++  assert.deepEqual(s.steps, [1]);
++  assert.ok(s.gaps(5000).filter((g) => g === 1).length > 0.95 * s.gaps(5000).length);
++});
++
++test('even step: a turn of the ring past light and heavy stops changes it a few times at most, never to and fro', () => {
++  const s = screen(1000 / 240); s.run(1000);
++  for (let turn = 0; turn < 3; turn++) for (let stop = 0; stop < 14; stop++) s.run(3000, stop % 5 === 4 ? wobble(13, 16) : wobble(8, 10));
++  assert.ok(s.steps.length <= 4, s.steps.join(' ')); assert.deepEqual(s.steps, [...s.steps].sort((a, b) => a - b));
++});
++
++test('even step: light again for good, the step comes back down, and a fall that proves wrong makes the next wait longer', () => {
++  const s = screen(1000 / 240); s.run(1000); s.run(5000, wobble(8, 10)); assert.equal(s.loop.pace().step, 3);
++  s.run(65000, () => 2); assert.equal(s.loop.pace().step, 1);
++  s.run(5000, wobble(8, 10)); s.run(65000, () => 2); assert.equal(s.loop.pace().step, 3, 'still held after the first wait');
++  s.run(60000, () => 2); assert.equal(s.loop.pace().step, 1);
++});
++
++test('even step: frames slower than any step that may be held are drawn as they come, and the step does not flap', () => {
++  const s = screen(1000 / 60); s.run(1000); s.run(60000, wobble(40, 60));
++  assert.deepEqual(s.steps, [1]);
++});
++
++test('even step: callbacks closer than any screen\'s (a bench without the beat) are never held', () => {
++  const s = screen(0.5); s.run(1000); s.run(10000, wobble(8, 10));
++  assert.deepEqual(s.steps, [1]); assert.equal(s.loop.pace().refresh, null);
++});
++
++test('even step: moved to a slower or a quicker screen, it learns the new refresh', () => {
++  for (const [from, to] of [[360, 60], [60, 360]]) {
++    const b = browser(), loop = createFrameLoop({ raf: b.raf, caf: b.caf, now: b.now, frame: () => drawn }); let t = 0, drawn = false; loop.start();
++    const run = (hz, ms) => { for (const end = t + ms; t < end;) { t += 1000 / hz; b.flush(t); } };
++    run(from, 1000); drawn = true; run(from, 1000); run(to, 60000);
++    const { step, refresh } = loop.pace(); assert.ok(Math.abs(step * refresh - 1000 / to) < 0.5, `${from} to ${to}: ${step} x ${refresh}`);
++  }
++});
++
++test('even step: a busy stretch that lets refreshes go by between draws is not taken for a slower screen', () => {
++  const s = screen(1000 / 240); s.run(1000); s.run(5000, wobble(13, 16)); assert.equal(s.loop.pace().step, 4);
++  s.skip(40, 2); assert.equal(s.loop.pace().step, 4); near(s.loop.pace().refresh, 1000 / 240);
++});
++
++test('one clock: over uneven frames three\'s time moves exactly as far as the world, and every pass of a frame reads one time', async () => {
++  const { NodeFrame } = await import('../vendor/three/build/three.webgpu.js');
++  const frame = new NodeFrame(), clock = holdClock(frame), b = browser(); let world = 0;
++  const loop = createFrameLoop({ raf: b.raf, caf: b.caf, now: b.now, frame: (dt) => { world += dt; clock.tick(dt); frame.update(); const first = frame.time; for (const until = performance.now() + 1; performance.now() < until;); frame.update(); assert.equal(frame.time, first); } });
++  loop.start(); let t = 0; for (const gap of [7, 3, 12, 2.8, 40, 5, 300, 7]) { t += gap; b.flush(t); near(frame.time, world); }
++  assert.ok(world > 0.1); assert.equal(frame.frameId, 16, 'each pass still counts');
++});
++
++test('one clock: a three that keeps its clock elsewhere is refused, not left on its own time', () => {
++  assert.throws(() => holdClock(undefined), /WORLD_LOOP: three keeps its clock somewhere else/);
++});

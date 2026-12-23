@@ -1,0 +1,66 @@
+[
+ {
+  "label": "big",
+  "which": "first",
+  "opened": 30657,
+  "steps": [
+   "renderer.init 127 (in flight 0, made 0)",
+   "desert 906 (in flight 0, made 0)",
+   "room capture 1985 (in flight 1984, made 0)",
+   "cars (5 first) 132 (in flight 0, made 0)",
+   "compile 12141 (in flight 11335, made 185)",
+   "first frame 103 (in flight 91, made 0)"
+  ],
+  "compilePipes": 185,
+  "over100": 91,
+  "median": 99,
+  "longest": 4303,
+  "caches": {
+   "Default/DawnWebGPUCache": {
+    "n": 2427,
+    "mb": 93.3
+   },
+   "Default/GPUCache": {
+    "n": 5,
+    "mb": 0.8
+   },
+   "ShaderCache": {
+    "n": 5,
+    "mb": 0.8
+   }
+  },
+  "load": 65,
+  "errors": []
+ },
+ {
+  "label": "big",
+  "which": "second",
+  "opened": 15420,
+  "steps": [
+   "renderer.init 117 (in flight 0, made 0)",
+   "desert 785 (in flight 0, made 0)",
+   "room capture 1662 (in flight 1662, made 0)",
+   "compile 5907 (in flight 5905, made 185)"
+  ],
+  "compilePipes": 185,
+  "over100": 83,
+  "median": 86,
+  "longest": 4280,
+  "caches": {
+   "Default/DawnWebGPUCache": {
+    "n": 2427,
+    "mb": 93.3
+   },
+   "Default/GPUCache": {
+    "n": 5,
+    "mb": 0.8
+   },
+   "ShaderCache": {
+    "n": 5,
+    "mb": 0.8
+   }
+  },
+  "load": 48,
+  "errors": []
+ }
+]
