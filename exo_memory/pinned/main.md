@@ -29,7 +29,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 ## State, 12-23 14:20 D
 - **D765, the hub pack's first half, runs on its graph** (loop/graph_D765.json, registered blob 4d04ab97, T-180 base 200fe70f9 = his installed hub; start note loop/start_hub_pack_1_2026-12-23-D.md). Green: list, lake, stars, farmcount, step. Open: lines2 (E; `lines` red accepted), flight, sun2 (B; same), page (P), near, patch (C), opening (O), felt (A).
-- `felt` (A: a run as bad as what he sees, then why; his real cars allowed read only, 13:34) and `patch` (C: black patch on the paint, themes/og.js) joined at 13:44, `sun` (B: land shade, beams) and `bands` (A: pictures in pieces; waits) at 13:49; 17 nodes. **A: 19-23 stops over 0.1 s while the nine places load in, 2 after; grey boxes 20, so not his cars; our second browser doubles them.**
+- `felt` (A) and `patch` (C: black patch on the paint), `sun` (B: land shade, beams) and `bands` (A: pictures in pieces) joined later; 17 nodes. **A: 19-23 stops over 0.1 s while the nine places load in, 2 after; grey boxes 20, so not his cars; our second browser doubles them.**
 - No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open.
 - The lake and the stars land only on his yes to P's page. The rest lands on green: loop/packet_d765_land1_2026-12-23.md.
 - **Pass 2, mine to write once land1 is on main:** what felt finds (simpler showroom cars if it is the cars: loop/note_d765_real_cars_2026-12-23.md), what is left of the opening, the plant (C) and the farms (B) from C's list, then the last landing with the full suite once.
