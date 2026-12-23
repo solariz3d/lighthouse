@@ -1,0 +1,31 @@
+{
+  "use_when": "You changed how a plant is drawn far off, or he saw greenery pop: does it change in one frame as the camera draws away, and where.",
+  "words": ["pop in, popping, a sudden swap of near and far versions, LOD", "bushes, trees, leaves, vines, tufts, shrubs, grass, crops, greenery", "level of detail switch distance, thinning, fade", "two pictures just inside and just outside the switch", "slow flight out from the hub"],
+  "inputs": {
+    "checkouts": { "what": "the T-180 checkout to look at, or two with commas: the second is also looked at where the first one jumped", "like": "your worktree" },
+    "green": { "what": "a pattern of the green's name in the scene; the topmost thing of that name is taken whole. A name that is not there is answered with the green names that are", "like": "^hub-green-rim-2$" },
+    "one": { "what": "when several bear the name: only this one, counted from 0. Nothing: all of them together" },
+    "near": { "what": "for the green of an area: the map-stills place to stand at first, so that the area's near version is there" },
+    "from": { "what": "metres from the green's middle where the flight begins", "default": "40" },
+    "to": { "what": "metres from the green's middle where it ends", "default": "220" },
+    "step": { "what": "metres between two pictures of the flight", "default": "1" },
+    "rise": { "what": "how steeply the camera's line climbs, degrees", "default": "12" },
+    "bearing": { "what": "the way out, degrees round the hub; nothing: straight away from the hub's middle" },
+    "light": { "what": "the light", "values": ["noon", "low", "dusk", "night"], "default": "noon" },
+    "cars": { "what": "how many grey stand-in cars stand on the ring", "default": "14" }
+  },
+  "variations": [
+    { "id": "one-switch", "what": "one group of leaves, across the distance where it changes", "set": { "checkouts": "worktree", "green": "^hub-green-rim-2$" }, "job": "p-d760-garden-B_2026-12-22.md" },
+    { "id": "before-and-after", "what": "the same flight in two checkouts, the second looked at where the first one jumped", "set": { "checkouts": "before,after", "green": "^hub-green-rim-2$" }, "job": "p-d760-sun2-B_2026-12-22.md" },
+    { "id": "whole-garden", "what": "every group at once, a slow flight out from the hub", "set": { "checkouts": "worktree", "green": "^hub-green-", "from": "70", "to": "330", "bearing": "20" }, "job": "p-d760-garden-B_2026-12-22.md" },
+    { "id": "in-an-area", "what": "the green of one of the nine areas, once its near version is there", "set": { "checkouts": "worktree", "green": "tuft", "one": "0", "near": "grandstand-close" }, "job": "p-d760-sun2-B_2026-12-22.md" }
+  ],
+  "out": "For each checkout: the usual step's change, then the two steps that stand out most, each narrowed to 5 cm beside a control pair of the same length: JUMP or no jump, by share, light, patch and ground. Two pictures at the switch, <checkout>_a_inside.jpg and _b_outside.jpg, and jumps.json with every step. Exit 1 when anything jumped or the page complained.",
+  "reset": "Nothing is left in the station; the browser and the server end with the run. The checkout is never written.",
+  "notes": [
+    "The lens closes as the camera backs off, so the green keeps its size in the picture: only a change of the green itself moves its pixels. It is stricter than his own view, where the green also shrinks.",
+    "The line, in points over the control pair: share 1, light 1, patch 8, ground 0.5. It is in run.js (LINE), once.",
+    "ground is everything that is not the green you named: a shadow that goes shows there, and so does another plant or area in view that changes at that metre. Look at the two pictures before blaming the shadow.",
+    "It takes a heavy-run slot by itself, and draws, so it must not run beside a timing."
+  ]
+}
