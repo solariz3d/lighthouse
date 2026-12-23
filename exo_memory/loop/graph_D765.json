@@ -124,6 +124,19 @@
         "exo_memory/handback/p-d765-page-P_2026-12-23_evidence/*.jpg"
       ],
       "tests": []
+    },
+    {
+      "id": "flight",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d765_flight_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-flight-B_2026-12-23.md",
+      "allow": [
+        "consonance/benches/world/frame-times/*.js",
+        "consonance/benches/world/frame-times/bench.json"
+      ],
+      "tests": [
+        "consonance/benches/world/frame-times/check.test.js"
+      ]
     }
   ],
   "edges": [
