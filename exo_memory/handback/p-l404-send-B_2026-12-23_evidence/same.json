@@ -1,0 +1,211 @@
+{
+ "was": "C:\\consonance-scratch\\p-l404-base",
+ "now": "C:\\consonance-scratch\\b-l404-send",
+ "plant": null,
+ "lights": [
+  "noon"
+ ],
+ "seconds": 150,
+ "kept": "C:\\Users\\zackn\\AppData\\Local\\Temp\\map-stills-same\\935f8ecd1-fb5738341a63",
+ "views": {
+  "noon_solartower-ground": {
+   "verdict": "edge noise",
+   "differ": 20,
+   "share": 0.00001388888888888889,
+   "worst": 1,
+   "at": [
+    392,
+    693
+   ],
+   "beyond": 0,
+   "most": {
+    "at": [
+     380,
+     700
+    ],
+    "n": 3
+   }
+  },
+  "noon_solartower-close": {
+   "verdict": "same",
+   "differ": 0,
+   "share": 0,
+   "worst": 0,
+   "at": null,
+   "beyond": 0,
+   "most": null
+  },
+  "noon_solarfarm-car": {
+   "verdict": "edge noise",
+   "differ": 19,
+   "share": 0.000013194444444444444,
+   "worst": 1,
+   "at": [
+    625,
+    442
+   ],
+   "beyond": 0,
+   "most": {
+    "at": [
+     580,
+     460
+    ],
+    "n": 2
+   }
+  },
+  "noon_solarfarm-close": {
+   "verdict": "edge noise",
+   "differ": 1,
+   "share": 6.944444444444445e-7,
+   "worst": 1,
+   "at": [
+    1531,
+    436
+   ],
+   "beyond": 0,
+   "most": {
+    "at": [
+     1540,
+     420
+    ],
+    "n": 1
+   }
+  },
+  "noon_flight-1": {
+   "verdict": "same",
+   "differ": 0,
+   "share": 0,
+   "worst": 0,
+   "at": null,
+   "beyond": 0,
+   "most": null
+  },
+  "noon_flight-2": {
+   "verdict": "edge noise",
+   "differ": 6,
+   "share": 0.000004166666666666667,
+   "worst": 1,
+   "at": [
+    253,
+    480
+   ],
+   "beyond": 0,
+   "most": {
+    "at": [
+     260,
+     500
+    ],
+    "n": 2
+   }
+  },
+  "noon_flight-3": {
+   "verdict": "same",
+   "differ": 0,
+   "share": 0,
+   "worst": 0,
+   "at": null,
+   "beyond": 0,
+   "most": null
+  },
+  "noon_flight-4": {
+   "verdict": "same",
+   "differ": 0,
+   "share": 0,
+   "worst": 0,
+   "at": null,
+   "beyond": 0,
+   "most": null
+  },
+  "noon_flight-5": {
+   "verdict": "edge noise",
+   "differ": 4,
+   "share": 0.000002777777777777778,
+   "worst": 1,
+   "at": [
+    51,
+    540
+   ],
+   "beyond": 0,
+   "most": {
+    "at": [
+     60,
+     540
+    ],
+    "n": 1
+   }
+  },
+  "noon_flight-6": {
+   "verdict": "same",
+   "differ": 0,
+   "share": 0,
+   "worst": 0,
+   "at": null,
+   "beyond": 0,
+   "most": null
+  },
+  "noon_flight-7": {
+   "verdict": "same",
+   "differ": 0,
+   "share": 0,
+   "worst": 0,
+   "at": null,
+   "beyond": 0,
+   "most": null
+  },
+  "noon_flight-8": {
+   "verdict": "edge noise",
+   "differ": 1,
+   "share": 6.944444444444445e-7,
+   "worst": 1,
+   "at": [
+    1171,
+    1
+   ],
+   "beyond": 0,
+   "most": {
+    "at": [
+     1180,
+     20
+    ],
+    "n": 1
+   }
+  },
+  "noon_flight-9": {
+   "verdict": "edge noise",
+   "differ": 1,
+   "share": 6.944444444444445e-7,
+   "worst": 1,
+   "at": [
+    523,
+    671
+   ],
+   "beyond": 0,
+   "most": {
+    "at": [
+     540,
+     660
+    ],
+    "n": 1
+   }
+  },
+  "noon_flight-10": {
+   "verdict": "edge noise",
+   "differ": 4,
+   "share": 0.000002777777777777778,
+   "worst": 1,
+   "at": [
+    197,
+    383
+   ],
+   "beyond": 0,
+   "most": {
+    "at": [
+     180,
+     380
+    ],
+    "n": 1
+   }
+  }
+ },
+ "faults": []
+}
