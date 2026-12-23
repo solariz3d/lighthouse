@@ -157,16 +157,22 @@ function resolve(card, inputs, opts) {
 }
 
 // ---- what may not go up ----
-const GAME = /\.(kn5|acd|ksanim|bank|ai|vao-patch|knh)$|^(ui_car|ui_track|ui_skin)\.json$|^(surfaces|models[\w-]*|car|collider)\.ini$/i;
+const GAME = /\.(kn5|acd|ksanim|bank|ai|vao-patch|knh)$|^(ui_car|ui_track|ui_skin)\.json$|^(surfaces|models[\w-]*|car|collider|tyres|engine|drivetrain|suspensions|aero)\.ini$|\.(lut|rto)$/i;
 const PRIVATE = /^\.env|\.(pem|key|pfx|p12|kdbx|jsonl|sqlite|db)$|^id_(rsa|ed25519|ecdsa)|credential|^cookies$|^\.git(config)?$|^\.consonance\.json$/i;
 const PACKED = /\.(zip|7z|rar|gz|tgz|bz2|xz|zst|cab|tar)$/i;
 const FIRST = [['73633639', 'a game model'], ['504b0304', 'an archive'], ['1f8b', 'an archive'], ['377abcaf', 'an archive'], ['52617221', 'an archive'], ['28b52ffd', 'an archive'], ['fd377a58', 'an archive'], ['425a68', 'an archive']];
-const MAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|net|org|io|ca)\b/g, MAIL_OK = /^noreply@|users\.noreply\.github\.com$/i;
-/** Why this file may not go up, or null. A key is named by its kind and never shown. */
-function whyNot(file, rel) {
-  const parts = rel.split(/[\\/]/), base = parts.at(-1);
-  if (GAME.test(base) || /(^|\/)content\/(cars|tracks)\//i.test(rel.replace(/\\/g, '/'))) return 'it is a car or track file';
+const MAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|net|org|io|ca)(?![A-Za-z0-9])/g, MAIL_OK = /^noreply@|users\.noreply\.github\.com$/i;
+const hasMail = (s) => (s.match(MAIL) || []).some((a) => !MAIL_OK.test(a));
+/** Why a file or folder may not go up by where it stands, or null. The path runs from the scratch folder down, so it does not matter which folder is shelved. */
+function whyNotPath(where) {
+  const parts = where.split(/[\\/]/);
+  if (/(^|\/)content\/(cars|tracks)(\/|$)/i.test(parts.join('/'))) return 'it is a car or track file';
   if (parts.some((p) => PRIVATE.test(p) || /^private$/i.test(p))) return 'it is a private kind of file';
+  return parts.some(hasMail) ? 'its name holds an email address' : null;
+}
+/** Why this file may not go up, or null. A key is named by its kind and never shown. */
+function whyNot(file, where) {
+  const base = where.split(/[\\/]/).at(-1), no = GAME.test(base) ? 'it is a car or track file' : whyNotPath(where); if (no) return no;
   if (PACKED.test(base)) return 'it is packed, so it cannot be looked into; unpack it first';
   const fd = fs.openSync(file, 'r'), buf = Buffer.alloc(1 << 24); let keep = '', isText = null;
   try {
@@ -179,7 +185,7 @@ function whyNot(file, rel) {
       }
       const raw = keep + b.toString('latin1'), plain = raw.replace(/\0/g, '');   // without the zero bytes: how a UTF-16 file spells its text
       const k = KEYS.find((x) => x.re.test(raw) || x.re.test(plain)); if (k) return 'it holds a credential: ' + k.kind;
-      if (isText && (plain.match(MAIL) || []).some((a) => !MAIL_OK.test(a))) return 'it holds an email address';
+      if (isText && hasMail(plain)) return 'it holds an email address';
       keep = raw.slice(-8192);
     }
   } finally { fs.closeSync(fd); }
@@ -208,7 +214,6 @@ function shelve(card, src, { name, what, ours, seconds } = {}, { root = scratch.
   const from = path.resolve(src); if (!fs.existsSync(from)) throw refuse('there is no ' + from);
   const real = fs.realpathSync.native(from), inside = path.relative(fs.realpathSync.native(root), real);
   if (isLink(from) || !inside || inside.startsWith('..') || path.isAbsolute(inside)) throw refuse(from + ' is not in the scratch folder (' + root + '). Only what was made or copied there on purpose goes up');
-  const why = inside.split(path.sep).find((p) => PRIVATE.test(p) || /^private$/i.test(p)); if (why) throw refuse('not shelved: ' + why + ' is a private kind of file');
   sweep(root);
   const folder = openFolder(root), isDir = fs.statSync(from).isDirectory(), file = isDir ? name + '.tar' : path.basename(from);
   if (!FILE.test(file)) throw refuse('its name holds more than letters, digits, dot, _ and -: ' + file);
@@ -219,8 +224,13 @@ function shelve(card, src, { name, what, ours, seconds } = {}, { root = scratch.
     const { sha256, bytes } = scratch.hashFile(copy);
     if (!bytes) throw refuse(file + ' is empty');
     if (bytes >= max) throw refuse(tooBig(file, bytes, max));
-    const looked = file.endsWith('.tar') ? ((d) => walk(d).map((r) => [path.join(d, r), r]))(unpack(copy, folder, 'look')) : [[copy, file]];
-    for (const [p, rel] of looked) { const no = whyNot(p, rel); if (no) throw refuse('not shelved: ' + rel + ': ' + no + '. Nothing was sent'); }
+    const judge = (where, no) => { if (no) throw refuse('not shelved: ' + where + ': ' + no + '. Nothing was sent'); };
+    let looked = 1;
+    if (file.endsWith('.tar')) {
+      const d = unpack(copy, folder, 'look'), files = walk(d); looked = files.length;
+      for (const r of ['', ...fs.readdirSync(d, { recursive: true })]) judge(path.join(inside, r), whyNotPath(path.join(inside, r)));   // folders too: an empty one goes up by its name
+      for (const r of files) judge(path.join(inside, r), whyNot(path.join(d, r), path.join(inside, r)));
+    } else judge(inside, whyNot(copy, inside));
 
     const seen = ask(run, ['repo', 'view', where.repo, '--json', 'visibility', '-q', '.visibility'], 'GitHub did not say whether the repository is private, so nothing was sent').trim();
     if (seen !== 'PRIVATE') throw refuse('nothing was sent: the repository is ' + (seen || 'of unknown visibility') + ', not PRIVATE');
@@ -241,7 +251,7 @@ function shelve(card, src, { name, what, ours, seconds } = {}, { root = scratch.
     }
     const up = (Date.now() - t0) / 1000, entry = { file, bytes, sha256, what, ours, ...(seconds === undefined ? {} : { seconds: Number(seconds) }) }, at = path.join(card.dir, 'bench.json');
     fs.writeFileSync(at, cardWith(fs.readFileSync(at, 'utf8'), { ...card.files, [name]: entry }));
-    log(name + ': ' + MB(bytes) + ', ' + looked.length + ' files looked into; ' + (had ? 'already in the repository' : 'sent in ' + up.toFixed(1) + ' s') + '. Commit the card: ' + at);
+    log(name + ': ' + MB(bytes) + ', ' + looked + ' files looked into; ' + (had ? 'already in the repository' : 'sent in ' + up.toFixed(1) + ' s') + '. Commit the card: ' + at);
     return { entry, stored, sent: !had, seconds: up };
   } finally { folder.drop(); }
 }

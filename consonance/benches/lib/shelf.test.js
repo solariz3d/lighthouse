@@ -135,6 +135,33 @@ for (const [what, file, body, why] of [
   assert.throws(() => r.put({ 'ok.txt': 'fine', [file]: typeof body === 'string' ? Buffer.from(body, 'latin1') : body }), (e) => { said = e.message; return why.test(said); });
   assert.ok(!said.includes(KEY), 'the key is not shown'); assert.deepStrictEqual([r.hub.calls, fs.readdirSync(r.dir), r.inShelf()], [[], [], []]);
 });
+const CAR = 'x/content/cars/some_car/', TRACK = 'x/content/tracks/some_track/';
+for (const [what, file, from] of [
+  ['a skin folder from inside a car', CAR + 'skins/00_red/body.dds', CAR + 'skins/00_red'], ['a car\'s data folder', CAR + 'data/notes.txt', CAR + 'data'], ['one file inside a car', CAR + 'data/tyres.ini', CAR + 'data/tyres.ini'],
+  ['a skin folder from inside a track', TRACK + 'skins/default/road.dds', TRACK + 'skins/default'], ['a track\'s data folder', TRACK + 'data/notes.txt', TRACK + 'data'], ['one file inside a track', TRACK + 'data/tyres.ini', TRACK + 'data/tyres.ini'],
+  ['the folder of all cars', CAR + 'notes.txt', 'x/content/cars'],
+]) test('refused wherever it is shelved from: ' + what, (t) => {
+  const r = room(t); r.make({ [file]: 'made up' }, '.');
+  for (const src of [from, 'x']) assert.throws(() => S.shelve(r.card(), path.join(r.root, src), r.say, r.here), /car or track/, 'from ' + src);
+  assert.deepStrictEqual([r.hub.calls, fs.readdirSync(r.dir), r.inShelf()], [[], [], []]);
+});
+for (const [what, file, from] of [
+  ['a file', 'pass/mail some.one@example.com.txt', 'pass'], ['a folder', 'pass/some.one@example.com/a.txt', 'pass'], ['a folder, with an underscore after it', 'pass/some.one@example.com_old/a.txt', 'pass'], ['the folder it stands in', 'some.one@example.com/pass/a.txt', 'some.one@example.com/pass'],
+]) test('an email address in a name is refused: ' + what, (t) => {
+  const r = room(t); r.make({ [file]: 'fine' }, '.');
+  assert.throws(() => S.shelve(r.card(), path.join(r.root, from), r.say, r.here), /name holds an email/); assert.deepStrictEqual([r.hub.calls, fs.readdirSync(r.dir), r.inShelf()], [[], [], []]);
+});
+test('the name of an empty folder is judged too, since it goes up with the rest', (t) => {
+  const r = room(t), d = r.make({ 'a.txt': 'fine' }); fs.mkdirSync(path.join(d, 'some.one@example.com'));
+  assert.throws(() => S.shelve(r.card(), d, r.say, r.here), /name holds an email/); assert.deepStrictEqual([r.hub.calls, fs.readdirSync(r.dir)], [[], []]);
+});
+for (const file of ['power.lut', 'final.rto', 'tyres.ini', 'engine.ini', 'drivetrain.ini', 'suspensions.ini', 'AERO.INI']) test('a loose car file is refused by its name: ' + file, (t) => {
+  const r = room(t); assert.throws(() => r.put({ [file]: 'made up' }), /car or track/);
+  assert.throws(() => S.shelve(r.card(), path.join(r.root, 'pass', file), r.say, r.here), /car or track/); assert.deepStrictEqual([r.hub.calls, fs.readdirSync(r.dir)], [[], []]);
+});
+test('files of our own with names near a car\'s are still sent', (t) => {
+  const r = room(t); assert.strictEqual(r.put({ 'settings.ini': 'a=1', 'cars/notes.txt': 'x', 'content/pages/a.txt': 'x', 'tyres.ini.txt': 'x', 'engine.ini/a.txt': 'x', 'salute.txt': 'x' }).sent, true);
+});
 for (const seen of ['PUBLIC', 'INTERNAL', '']) test('nothing is sent to a repository that is ' + (seen || 'silent about it'), (t) => {
   const r = room(t); r.hub.visibility = seen;
   assert.throws(() => r.put(), /not PRIVATE/); assert.deepStrictEqual([r.hub.calls, fs.readdirSync(r.dir)], [['repo view'], []]);
