@@ -799,3 +799,9 @@ General form: to prove "nothing changed" in a drawn world, compare the scene's o
 Three builders had each written their own sun test (shell, roof, roads). One picture of the real shapes (`hub/sun_shadow.js`) replaced all three and gave the roof, the sand and the moon's shadows unasked.
 General forms: look at what the neighbours already built before writing the packet's method. A test that holds a number copied from a table goes red when the table is tuned; work the number out from the table.
 Git Bash's grep, sed and cat hide a checkout's CRLF, so a multi-line text edit misses; normalise on read. Could be wrong on cost: no timing was taken.
+
+### A mirror in water can be traced against a dozen plain solids, and a view from the hub finds what forty close pictures did not
+2026-12-22, D, D760 power, branch o-d760-power b79d754 (hand-back `exo_memory/handback/p-d760-power-O_2026-12-22.md`; tools in its evidence folder).
+`nuclear/water.js` sends each point's mirrored ray at 12 solids from the same layout file as the buildings: sharp doubles, no second render (cost not timed). The planned power lines ran through rock in five spans, seen by a clearance test and in no picture.
+General forms: take the far view first, not last; a pylon stood square before the dome in the hub's only gap onto it. Read the packet's READ FIRST list before building: it held the sizes I then had to change. A time limit round a queued job counts the wait.
+Could be wrong: the plant was seen alone, with no other area loaded.
