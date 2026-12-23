@@ -60,6 +60,17 @@ test('any-car: the checkout\'s own table, whole and by family, of the car, the t
   } finally { P.commit(HUB, 'back'); }
   await assert.rejects(useHub({ places: 'shot01', car: '2' }), /car 2 could not be chosen/);   // an older hub, which cannot say who is chosen
 });
+test('same-pictures: a hub beside its own copy is the same, still and in flight; one with another colour is found and named', async () => {
+  const old = path.join(P.base, 'old-checkout'); fs.cpSync(P.repo, old, { recursive: true }); process.env.CONSONANCE_SAME_KEPT = path.join(P.base, 'kept');
+  const r = await useHub({ same: old, places: 'dam-close,flight', scale: '1' }), S = JSON.parse(fs.readFileSync(path.join(r.out, 'same.json'), 'utf8'));
+  assert.strictEqual(r.exit, 0, r.said); assert.strictEqual(Object.keys(S.views).length, 11); assert.ok(Object.values(S.views).every((v) => v.verdict === 'same'), r.said); assert.doesNotMatch(r.said, /are kept from an earlier run/);
+  P.commit({ 'app/home/world/world.js': HUB['app/home/world/world.js'].replace(',90)', ',120)') }, 'bluer');
+  try {
+    const n = await useHub({ same: old, places: 'dam-close,flight', scale: '1' }), v = JSON.parse(fs.readFileSync(path.join(n.out, 'same.json'), 'utf8')).views['noon_dam-close'];
+    assert.strictEqual(n.exit, 1, n.said); assert.match(n.said, /are kept from an earlier run/); assert.match(n.said, /DIFFERENT +noon_dam-close/); assert.strictEqual(v.worst, 30); assert.strictEqual(v.share, 1); assert.ok(has(n.out, 'noon_dam-close_where.png'));
+  } finally { P.commit(HUB, 'back'); }
+  await assert.rejects(useHub({ places: 'dam-close', plant: 'dam' }), /plant goes with same/);
+});
 test('older-hub: a hub with no land and no areas is photographed all the same', async () => {
   P.commit({ 'app/home/world/outside/desert.js': 'export function build() {}\n' }, 'older');
   const r = await useHub({ places: 'out' }); P.commit(HUB, 'back');
