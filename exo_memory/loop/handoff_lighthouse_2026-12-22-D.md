@@ -29,7 +29,7 @@
 - The 20 old worktrees on D (0.68 GB, all landed), and may the janitor take such ones by itself.
 - The log trim (256 MB a pane), and a closed seat's programs left running.
 - The token breaker lets about 3.7 times more through at the same number since D761: keep, or lower it.
-- D's app waits for his restart, hub closed.
+- D's app waits for his restart, hub closed. While it is closed: may `board-compact.js` shrink the board, so D can send its state to L again? It rewrites the live record. And does the state set stay at all (`loop/map_d758`, Q2)?
 
 ## Left on D, on purpose
 - `C:\consonance-scratch\lib-d760-preview` and `G:\consonance-temp\d760\T-180 hub preview.exe`: the round-three build he has open; its own app id, his installed T-180 untouched.
@@ -38,4 +38,4 @@
 ## At the landing (filled in then)
 - D760: not landed yet.
 - Branches and records pushed: not yet.
-- The board's state push to L: asked the chair.
+- **No D state push tonight.** `board.jsonl` is 226,311,157 bytes and GitHub refuses a file over 100 MB (`handback/p-d761-fixP-P_2026-12-22.md`). L works from GitHub and this file, not from D's board.
