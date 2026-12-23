@@ -1,0 +1,43 @@
+{
+  "lap": "D775",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "e25878b10877f8fcfb15df4adebf17ca620fa85b",
+    "C:/Users/nname/Desktop/lighthouse": "9548ba270e6c28e4068c095ebe87f08bd009ecf2"
+  },
+  "nodes": [
+    {
+      "id": "halves",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d775_halves_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d775-halves-B_2026-12-23.md",
+      "allow": [
+        "app/home/world/kit/*.js",
+        "app/home/world/kit/README.md",
+        "app/home/world/themes/og.js",
+        "app/home/world/areas/index.js",
+        "app/home/world/areas/lines/*.js",
+        "app/home/world/areas/nuclear/index.js",
+        "app/home/world/areas/plan.js",
+        "app/home/world/loop.js",
+        "app/home/world/world.js",
+        "app/test/hub-*.test.js",
+        "app/test/world-*.test.js",
+        "exo_memory/loop/read_d775_halves_2026-12-23.md"
+      ],
+      "tests": [
+        "app/test/world-loop.test.js",
+        "app/test/hub-areas.test.js",
+        "app/test/hub-power.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}

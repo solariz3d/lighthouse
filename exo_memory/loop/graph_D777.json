@@ -1,0 +1,52 @@
+{
+  "lap": "D777",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "e25878b10877f8fcfb15df4adebf17ca620fa85b",
+    "C:/Users/nname/Desktop/lighthouse": "9548ba270e6c28e4068c095ebe87f08bd009ecf2"
+  },
+  "nodes": [
+    {
+      "id": "places",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d777_places_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d777-places-E_2026-12-23.md",
+      "allow": [
+        "app/home/world/areas/dam/*.js",
+        "app/home/world/areas/links.js",
+        "app/home/world/areas/plan.js",
+        "app/home/world/areas/aqueduct/*.js",
+        "app/home/world/areas/base/*.js",
+        "app/home/world/areas/cave/*.js",
+        "app/home/world/areas/cliffs/*.js",
+        "app/home/world/areas/farms/*.js",
+        "app/home/world/areas/grandstand/*.js",
+        "app/home/world/areas/lines/*.js",
+        "app/home/world/areas/nuclear/*.js",
+        "app/home/world/areas/solartower/*.js",
+        "app/home/world/outside/land.bin",
+        "app/home/world/outside/land.js",
+        "app/home/world/outside/network.js",
+        "app/home/world/*.js",
+        "app/test/hub-*.test.js",
+        "app/test/world-*.test.js",
+        "tools/hub-land.cjs"
+      ],
+      "tests": [
+        "app/test/hub-ground.test.js",
+        "app/test/hub-water.test.js",
+        "app/test/world-idleclear-land.test.js",
+        "app/test/hub-areas.test.js",
+        "app/test/world-lie.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}

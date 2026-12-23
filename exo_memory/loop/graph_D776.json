@@ -1,0 +1,74 @@
+{
+  "lap": "D776",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "9548ba270e6c28e4068c095ebe87f08bd009ecf2"
+  },
+  "nodes": [
+    {
+      "id": "delivery",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d776_delivery_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d776-delivery-A_2026-12-23.md",
+      "allow": [
+        "consonance/src-tauri/src/delivery.rs",
+        "consonance/src-tauri/src/waiting.rs",
+        "consonance/src-tauri/src/delivery_*.rs"
+      ],
+      "tests": [
+        "consonance/tools/file-size.test.js",
+        "consonance/tools/portable-paths.test.js"
+      ]
+    },
+    {
+      "id": "gates",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d776_gates_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d776-gates-C_2026-12-23.md",
+      "allow": [
+        "consonance/src-tauri/src/graph_gates.rs",
+        "consonance/src-tauri/src/graph.rs"
+      ],
+      "tests": [
+        "consonance/tools/file-size.test.js",
+        "consonance/tools/portable-paths.test.js"
+      ]
+    },
+    {
+      "id": "forget",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d776_forget_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d776-forget-C_2026-12-23.md",
+      "allow": [
+        "consonance/tools/forget-rate.test.js",
+        "exo_memory/loop/*.md"
+      ],
+      "tests": [
+        "consonance/tools/forget-rate.test.js"
+      ]
+    },
+    {
+      "id": "shelf",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d776_shelf_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d776-shelf-O_2026-12-23.md",
+      "allow": [
+        "consonance/src-tauri/src/intake.rs",
+        "consonance/src-tauri/src/intake_*.rs",
+        "consonance/src-tauri/src/shelf*.rs"
+      ],
+      "tests": [
+        "consonance/tools/file-size.test.js",
+        "consonance/tools/portable-paths.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}
