@@ -363,3 +363,12 @@ the answer to a specific failure, and the comment above the function usually nam
   `lib/fixture.js` is the tiny project their examples run on.
 - `consonance/benches/lib/tree.test.js` (D762): a bench started from a git hook, or with a link in its station, leaves the caller's checkout
   alone.
+- `consonance/benches/world/frame-times/cost.js` (L403): the cost sheet in the browser: places, switches, frames in pairs, planted costs, a second
+  opening beside the first. `sheet.js`: its arithmetic: a row against its own pairs, the noise, split rows, the planted costs, the text.
+- `consonance/benches/world/frame-times/sheet.test.js` (L403): that arithmetic, no browser.
+- `consonance/benches/world/frame-times/opening.js` (L403): the hub's opening second by second, and a planted delay.
+- `consonance/benches/world/frame-times/opening.test.js` (L403): its arithmetic, no browser.
+- `consonance/benches/world/green-jump/bench.json` (L403): the card: does one plant change in one frame as the camera draws away. `run.js`: the
+  flight and its figures, one plant at a time.
+- `consonance/benches/world/green-jump/check.test.js` (L403): its check on the stand-in hub.
+- `consonance/benches/world/map-stills/standin.js` (L403): the made-up car the stills are taken of.
