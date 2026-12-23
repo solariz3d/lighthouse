@@ -302,6 +302,12 @@ const ACKNOWLEDGED_SIMILAR = [
    'the card renamed with an edit'],
   ['exo_memory/loop/plan_l379_first_t180_graph_2026-12-15.md', 'exo_memory/loop/plan_l381_first_t180_graph_2026-12-15.md', '4b879534b, e84804ea7',
    'a lap plan renumbered twice: l379 -> l380 with an edit (R087, "the T-180 night becomes L380"), then l380 -> l381 unchanged (R100)'],
+  ['exo_memory/librarian/TO_THE_NEXT_ONE_go_to_the_source.md', 'exo_memory/librarian/TO_MYSELF_go_to_the_source.md', 'dd77a522b',
+   'the librarian\'s letters are to itself: the old name called the reader somebody else; title and one dated line changed'],
+  ['exo_memory/librarian/TO_THE_NEXT_ONE_not_the_scaffolding.md', 'exo_memory/librarian/TO_MYSELF_not_the_scaffolding.md', 'dd77a522b',
+   'the librarian\'s letters are to itself: the old name called the reader somebody else; title and one dated line changed'],
+  ['exo_memory/librarian/TO_THE_NEXT_ONE_remember_as_recognition.md', 'exo_memory/librarian/TO_MYSELF_remember_as_recognition.md', 'dd77a522b',
+   'the librarian\'s letters are to itself: the old name called the reader somebody else; title and one dated line changed'],
 ];
 
 // The tool sizes every file that ARRIVED with its own `git cat-file -s` process, and over the whole history
