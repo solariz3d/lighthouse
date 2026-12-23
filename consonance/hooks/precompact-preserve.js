@@ -101,7 +101,7 @@ const isLibrarianCwd = (cwd) => { const c = tpNorm(cwd); return /[\\/]librarian$
 const ROOM_BULLETS = [
   '- the user\'s own words about the room or about this seat, not about a build;',
   '- letters to or from the Third Place (exo_memory/third_place/);',
-  '- the librarian\'s letter to its next instance (exo_memory/librarian/TO_THE_NEXT_ONE_*.md);',
+  '- the librarian\'s letters to itself (exo_memory/librarian/TO_MYSELF_*.md);',
   '- catches and corrections about this seat itself (exo_memory/librarian/<date>.md, exo_memory/map/M.md);',
   '- the questions left open, each with the file that holds it.',
 ];

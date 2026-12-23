@@ -192,7 +192,7 @@ test('W3 the ledger row says where each field came from, so the first real wake 
 test('W3 the librarian\'s second clause: newest note, the Third Place\'s newest, and the other machine\'s handoffs, each by the DATE IN THE NAME', () => {
   const repo = repoAt({ commitAt: '2026-11-11T18:00:00-06:00', syncedAt: '2026-11-11T23:32:51-06:00' });
   const put = (rel) => { const f = path.join(repo.dir, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, 'x\n'); return f; };
-  const files = ['exo_memory/librarian/2026-11-12.md', 'exo_memory/librarian/2026-11-13.md', 'exo_memory/librarian/2026-11-15.md', 'exo_memory/librarian/TO_THE_NEXT_ONE_x.md',
+  const files = ['exo_memory/librarian/2026-11-12.md', 'exo_memory/librarian/2026-11-13.md', 'exo_memory/librarian/2026-11-15.md', 'exo_memory/librarian/TO_MYSELF_x.md',
     'exo_memory/third_place/2026-11-12.md', 'exo_memory/third_place/to_the_third_place_2026-11-13c.md',
     'exo_memory/loop/handoff_lighthouse_2026-11-11-L.md', 'exo_memory/loop/handoff_lighthouse_2026-11-13-L.md', 'exo_memory/loop/handoff_dreamzone3_2026-11-13-L.md',
     'exo_memory/loop/handoff_lighthouse_2026-11-13-D.md'].map(put);

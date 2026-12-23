@@ -193,7 +193,7 @@ test('W2: the librarian seat gets "Room side, with paths" FIRST, with its paths,
     const text = instruction(trigger, cwd), lines = text.split('\n');
     assert.match(lines[3], /^0\. FIRST, at the very top of the summary/, `cwd ${cwd}`);
     assert.ok(text.includes('"Room side, with paths"'), `the section is titled: cwd ${cwd}`);
-    for (const p of ['exo_memory/third_place/', 'exo_memory/librarian/TO_THE_NEXT_ONE_*.md', 'exo_memory/librarian/<date>.md', 'exo_memory/map/M.md'])
+    for (const p of ['exo_memory/third_place/', 'exo_memory/librarian/TO_MYSELF_*.md', 'exo_memory/librarian/<date>.md', 'exo_memory/map/M.md'])
       assert.ok(text.includes(p), `it names ${p}: cwd ${cwd}`);
     assert.ok(text.includes('"none in this window"'), 'an empty kind is said, not left out');
     assert.ok(text.indexOf('Room side, with paths') < text.indexOf('1. Every commit sha'), 'above every task-shaped item');

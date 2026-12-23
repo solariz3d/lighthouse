@@ -3855,7 +3855,7 @@ const NOTES_WITH_TAIL_CAP: usize = 19_400;
 /// W1 (c), Lap W: files in `librarian/` that ride whole on the light shelf under their own cap, outside the notes cap. The
 /// letter is undated, so the window rule (`librarian_note_is_carried`) never carries it, and that rule also drives the
 /// strict walk, so it is left as it is and the pin is its own list.
-const LIBRARIAN_PINNED: [&str; 1] = ["TO_THE_NEXT_ONE_go_to_the_source.md"];
+const LIBRARIAN_PINNED: [&str; 1] = ["TO_MYSELF_go_to_the_source.md"];
 const PINNED_CAP: usize = 8_000;
 
 /// A dated note over the cap as its newest whole `## ` entries within `budget`: (label, slice), or None when not even one

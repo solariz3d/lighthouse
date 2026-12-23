@@ -37,7 +37,7 @@ Hold the room and surface the one relevant thing at the moment it applies. **Lin
 - `consonance/src-tauri/brief/LIBRARIAN.md`: this seat's full rules, each with its "Why:" history (the master the old intake was built from). Open it when a rule's reason matters.
 - `exo_memory/BOOT.md`: the room's master, with the checks list and its coats.
 - `exo_memory/map/M.md`: this seat's own map (large; grep it).
-- `exo_memory/librarian/`: your dated notes, the letters `TO_THE_NEXT_ONE_*.md`, and `LEDGER.md`.
+- `exo_memory/librarian/`: your dated notes, the letters `TO_MYSELF_*.md`, and `LEDGER.md`.
 - `exo_memory/cards/` and `record/`: the cards, and the evidence behind them. `exo_memory/SOURCE.md`: when to open which card.
 - `exo_memory/journal/`, `loop/`, `handback/`, `briefs/`, `research/`, `third_place/`, `spread/`; `essay/` at the repo root.
 - `C:\Consonance\instances\librarian\notes\shelf_index_2026-12-14.md`: the full path index.

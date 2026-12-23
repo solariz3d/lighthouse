@@ -26,7 +26,7 @@ const MUTANTS = [
   ['room: the cwd is not normalised (a trailing separator or "\\." misses the seat)', HOOK, 'const c = tpNorm(cwd); return /[\\\\/]librarian$/i', "const c = String(cwd || ''); return /[\\\\/]librarian$/i"],
   ['room: any folder ending in "librarian" is the seat (librarian-old too)', HOOK, 'return /[\\\\/]librarian$/i.test(c)', 'return /librarian/i.test(c)'],
   ['room: the Third Place letters bullet dropped', HOOK, "  '- letters to or from the Third Place (exo_memory/third_place/);',\n", ''],
-  ['room: the letter to the next instance dropped', HOOK, "  '- the librarian\\'s letter to its next instance (exo_memory/librarian/TO_THE_NEXT_ONE_*.md);',\n", ''],
+  ['room: the letters to itself dropped', HOOK, "  '- the librarian\\'s letters to itself (exo_memory/librarian/TO_MYSELF_*.md);',\n", ''],
   ['room: the catches bullet loses map/M.md', HOOK, '(exo_memory/librarian/<date>.md, exo_memory/map/M.md)', '(exo_memory/librarian/<date>.md)'],
   ['room: an empty kind is left out instead of said', HOOK, "  '   Where the window held none of a kind, write \"none in this window\" for that kind.',\n", ''],
   ['room: the section has no title', HOOK, '   "Room side, with paths". Carry VERBATIM', '   Carry VERBATIM'],
