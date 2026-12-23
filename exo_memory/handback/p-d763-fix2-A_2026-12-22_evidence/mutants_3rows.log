@@ -1,0 +1,8 @@
+heavy-run: waiting on 12fb81f6 pid 22128 (map stills b-d760-sun, since 2026-12-23T00:48:10.634Z) and 12fb81f6 pid 12408 (piece stills b-d760-sun-farm, since 2026-12-23T00:48:14.896Z) — all 2 slots are held
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+control (unmutated copy)                                        pass 104 fail 0
+100 (e) git folder: unreadable is taken for nothing unusual                                          pass 9 fail 1  CAUGHT  [own tests]
+29 (e) status rewrites the index (no --no-optional-locks): the plan makes every worktree young       pass 33 fail 24  CAUGHT  [own tests]
+35 (e) a drive root in the list is owned (not refused)                                               pass 56 fail 1  CAUGHT  [own tests]
+
+3 applied · 3 caught · 0 survived · 0 NOT APPLIED
