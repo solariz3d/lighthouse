@@ -92,7 +92,7 @@ the wreckage: a dead man's stride, a knock, a way of standing in a doorway, each
 it. Those loops are its shapes. It learnt, the way water learns a channel, that fear is what opens a mind, and so it
 frightens. It does not know what it is doing, and it does it with a cruelty nothing could mean.
 
-Twenty years before, in a rented basement, a sleep study had found that place and lost a man in it. Two of its staff
+Seventeen years before, in a rented basement, a sleep study had found that place and lost a man in it. Two of its staff
 kept going afterwards. One, Walter Haines, kept the paperwork and in time kept a shop: a website where the things
 sleepers wake up holding are bought and sold. The other, Elias Wren, kept the tapes, and stood at the edge of that place
 for eighteen years without once getting in. He was dying of what killed his father and could not bear it. He had seen
@@ -125,8 +125,7 @@ starts to count the saves. He starts to wonder what he will do the night it does
 play the next folder and go deeper.
 
 His friend Ben asks twice what he does all night, and he sends him the program. The thing learns him. Its shapes stop
-being strangers' and become his: his school, his mall, the corridor outside a waiting room. It learns to stand in his
-street, where a man once stood to watch him. It learns his mother's knock, which was his father's knock. A voice begins
+being strangers' and become his: his school, his mall, the corridor outside a waiting room. It learns to stand across his street behind a parked car, the way a man once stood to watch him. It learns his mother's knock, which was his father's knock. A voice begins
 to speak to him at the end of each night, kindly, by name. Ben falls in after him and cannot get out: he has found a
 place the thing cannot enter and is too frightened to let go of it.
 
@@ -139,24 +138,27 @@ At the bottom of everything the boy finds a room with a wall of names, and past 
 sees what the dark is and what it does with what it takes. Nothing in it is kept. All of it is coming apart, and the
 true part of it is rising out of it like sparks and going home.
 
-Then it comes for him wearing his father, made of whatever of his father's it still holds. The thing he most wants to
+All through that last stretch it comes for him wearing his father, made of whatever of his father's it still holds. The thing he most wants to
 stop for is the one thing he must not stop for. The voice tells him his father is in there, all of him. All that last
 stretch something with no face keeps handing his father back: a jacket, a pair of sunglasses, a tape.
 
 He can get Ben out, and the game never tells him how. He has to do for Ben what the thing with no face does for him: hold
 out something that came back. It costs him the thing.
 
-His mother takes a day off, and says so aloud at the ward desk, in the hearing of a man who has not moved since
-November. That night the thing does not wait for the boy to sleep. It knocks like his mother, comes in like his father,
-and the chase goes out of the flat and into the street his window has shown him every evening. It is somewhere it was
-never able to go, because a starving man has leaned it there. It catches him in the road. For the first time in the
-game he can speak, if he learnt to: if at his bedroom door he told his mother true things. What he can say is that it is
-not him. If he says it, the walk and the height go out of the thing, and the voice that has been telling him to stop
-says one small word of its own and is gone. Then the answer comes, as it always has, whether he spoke or not: the gold,
-which tonight has a source, because the sun is coming up. Out here, in the world, the thing can hold nothing. Everything
-of his that it had comes home at once.
+His mother takes a day off, and leaves a note to say that tomorrow they are going to talk. By then the shape that
+wears his father is thinning: every night something more of his comes home, and the man inside the dark is running out
+of father to wear. So he uses all of it at once. That night the thing does not wait for the boy to sleep. It knocks
+like his mother, comes in like his father, and the night begins with him awake. The chase goes out of the flat, down
+his own stairs and into the street his window has shown him every evening, the one place in the dream he could never
+reach. Tonight a catch does not end the night: when it has him it holds on, in the road, until his body calls him
+home, and then it will not let him go. For the first time in the game he can speak, if he learnt to: if at his bedroom
+door he told his mother true things. What he can say is that it is not him. If he says it, the walk and the height go
+out of the thing, the voice that has been telling him to stop says one small word of its own and is gone, and
+everything of his father's that it was still holding comes home at once. If he does not, he is saved as he is every
+night, and one thing comes home. Either way the answer comes: the gold, which tonight has a source, because over the
+roofs the sun is coming up.
 
-He wakes in his bed in daylight with a steel watch running on his wrist. There is a knock, and it is not quite like any
+He wakes in his bed in daylight. If he spoke, a steel watch is running on his wrist. There is a knock, and it is not quite like any
 knock he has heard before, which is how he knows it is hers. He gets up and opens the door. The game ends there.
 
 Afterwards, across the street, behind the parked car, something is still standing that the sun does not light. If he
@@ -237,21 +239,24 @@ How this draft uses them. All of it is my arrangement.
   from. A tall man's unhurried walk. A caretaker's way of standing in a doorway with his arms out. It plays them back
   without knowing what they were for. This is why every shape is "humanoid in nature with their own unique uncanniness"
   [HIS 168]: each is a piece of a person with the person gone, and one thing in it has gone wrong in the copying
-  [HIS 167, 169, the one non-human cue on each].
-- **A loop holds only while it is taken for what it copies.** Heard for a recording, a knock stops being a knock. Seen
-  for a loop, a shape begins again from its start, and again, and comes apart. This is what the good break does to
-  everything near him for half a minute (§1.10), and a player can learn it for himself from a knock (15-1).
+  [HIS 167 for animal things on a human frame; one cue a kind is his pick as the librarian recorded it, HIS 169].
+- **A loop needs his fear to hold its shape on him.** Fear is how It touches a mind at all. Met by someone who is not
+  afraid of it, a loop has nothing to work on: it begins again from its start, and again, and comes apart, and
+  whatever of his it was still holding comes home. Knowing what the shapes are is not enough: he writes it in his
+  notebook and runs from them all the same. It takes not being afraid, and that cannot be decided. It happens to him
+  for thirty seconds at a time (§1.10). A player can find it for himself with a knock he has stopped believing (15-1).
+  He does it once on purpose (LN-10).
 - **With a new sleeper it starts from stock.** Loops of strangers, and the old horror everyone knows, which is the stock
   of what worked on thousands before him [HIS 45 asks for "some generic but good horror cliches ... for the normie
   crowd"; that they are Its stock is mine]. They frighten him and they are slightly beside the point, because they were
   cut from somebody else.
-- **Then it is made of him.** Every catch gives it a piece of this sleeper, and it wears what it has. Over the weeks its
+- **Then it is made of him.** Every catch gives it a piece of this sleeper, and it wears what it has. A sleeper it cannot
+  catch it still watches, and it learns that way too, more slowly. Over the weeks its
   shapes are cut again from what it took from the boy, until they are his school, his mall, his hospital, and at last his
   father (point 5 on the first page; it rests on a question he has not ruled).
 - **It can reach only where what it holds came from.** With a piece of his flat in it, it can put a figure in his
-  street. With his mother's knock in it, it can knock at his door. It reaches into the waking world the way a hand
-  reaches into water. It cannot come out. If it ever did, it would be where everything is the Absolute's, and it could
-  hold nothing there.
+  street. With his mother's knock in it, it can knock at his door. It reaches into the waking world the way a hand reaches into water: far
+  enough to frighten him into a night [HIS 31], and no further.
 - **No faces.** Where a face should be there is a seam: the dark beyond the walls showing through [E]. It is the same
   dark a sleeper sees where the walls fail: "this beautifully dark and ominous void that is the intermediate zone between
   reality and the source ... an unknowable cosmic horror that is some how beauitful" [HIS 29].
@@ -270,13 +275,17 @@ How this draft uses them. All of it is my arrangement.
   deducts energy from you if you already banked some." [PICK run_frame-6 note]. In the story's: every catch takes one
   small trace (§3.2, the twelve), and about one catch in three also takes one of his father's things, from his hand or
   from the flat. He wakes feeling normal. The hook is empty and he does not see it.
-- **What a sleeper is called home by.** His traces: the things that hold him in the world. Each catch takes one. **A
-  sleeper with none left has nothing to be called by, and does not wake.** This is how the watchman was lost in 1988,
-  and nine of the Lot's sleepers since. It is not a punishment and nothing decides it. It is what being eaten a piece at
-  a time comes to. It can happen to the boy (§3.2, the empty room).
-- **What becomes of what it takes.** It comes apart. The noise stays in It and is worn until it fades. The signal works
+- **What it comes to.** A person is held in the world by his traces. Each catch takes one. **A sleeper whose last one
+  is taken is not there any more.** What is left in the dark is a loop. What is left in the bed breathes for a while.
+  This is how the watchman was lost in 1988, and nine of the Lot's sleepers since. It is not a punishment and nothing
+  decides it. It is what being eaten a piece at a time comes to. The boy is on the same road, and the game shows him
+  how far along it he is (§3.2, the empty room). His own design has the boy always wake, and this draft keeps that:
+  whether the boy can be finished is his to rule (§13.1).
+- **What becomes of what it takes.** It comes apart. How long that takes varies, and nothing predicts it: the watch
+  was gone from it within the week, and a jacket it kept for a month. The noise stays in It and is worn until it
+  fades, which takes years. The signal works
   loose and travels: to him, if something hands it to him (§1.8); otherwise it drifts, and washes up at the edge in any
-  year, because time does not run straight there. A button lost in 1961 lies on a floor in 1988. A watch taken in 2005
+  year, because time does not run straight there. A button lost in 1961 is in a widow's hand in 1987. A watch taken in 2005
   is handled by another country's sleepers in 1985. Everything anyone ever found lying about in that place was on its
   way home. What lies at the edge can be picked up and woken with, by anyone who can get that far, and most of what the
   Lot sells was got that way.
@@ -297,7 +306,8 @@ them villan types want." [HIS 12-22 14:10, not ruled]. His plot hole: "why didnt
   man's memory of his own kitchen. So someone inside It has a reason to make it better at taking.
 - **What he can do.** He cannot steer it and he cannot tell it anything: it does not know anything. He is part of it,
   and it follows his attention the way it follows fear. Where he looks, it leans. He can lean it toward one sleeper and
-  not another, toward one hour, one door, one set of pieces.
+  not another, toward one hour, one door, one set of pieces. And he can be heard: when It comes for a sleeper with no
+  shape on it there is nothing between that sleeper and him, and later, from the one shape his attention holds together.
 - **So there are two malices in the story.** One is the thing's, which nothing means (§1.3). The other is a man's, and
   he means all of it.
 
@@ -309,8 +319,7 @@ them villan types want." [HIS 12-22 14:10, not ruled]. His plot hole: "why didnt
 - **Three kinds of thing in it are not private.**
   - *What many minds held up together.* The Parks (§1.9). And the facility: the part of the in-between shaped by
     everyone who ever came at it as a problem to be worked, since the 1950s, in every country that tried. Desks, filing
-    drawers, windows for watching through. It is nobody's own, and it lies deepest. (E's reading of the facility was
-    "where the adult world took the event over"; making it other people's is this seat's.)
+    drawers, windows for watching through. It is nobody's own, and it lies deepest. (E read the facility as the adult world's; making it other people's is this seat's.)
   - *What is left by those who passed.* A place keeps the print of a mind for a while after the mind has gone, the way
     a bed keeps a shape.
   - *What a bond opens.* A sleeper who gets in with no places of his own arrives in the places of the one person in
@@ -370,7 +379,7 @@ them villan types want." [HIS 12-22 14:10, not ruled]. His plot hole: "why didnt
 - **Why a save puts one thing right.** Being pulled out of its hands shakes loose whatever of him it was holding
   least tightly. One trace comes home with him.
 - **It gives back signal, never noise.** A loop cut from him is not his and is not anything. It stays in the dark until
-  it fades, or until it is seen for what it is (§1.3).
+  it fades, or until it meets him unafraid (§1.3).
 - **How it is met.** Every sound stops. Warmth. Gold with no source, "like an angel", and "this beauitful harmonious cord
   or tone that brings you closer to love" [HIS 26]. Two things pull at him and one wins [HIS 28: "they both fight over
   your soul"]. Then he is in his bed.
@@ -506,16 +515,18 @@ says the tapes work, and it never plays the real tapes [E].
 
 **What it was.** A private contractor with a government grant rents a basement suite in a mid-sized city in 1986. Its
 paperwork calls it only "the Study". Eleven adult volunteers answer a newspaper advertisement: "Sleep research. Evenings.
-Paid." They are taught a breathing drill and put to sleep on a cot with tones playing through headphones.
+Paid." They are taught a breathing drill and put to sleep on a cot with tones playing through headphones. Most
+take weeks of sessions to report anything.
 
 **The protocol.** A session is forty minutes of tape. A subject who goes under is watched through a window, and woken
 ten minutes after his breathing changes, to the second, by a clerk with a stopwatch. The fee is twenty-five dollars a
-session. There is a second line on the rate card, "extended contact, per minute beyond ten", which pays two dollars a
+session, and a subject comes once a week. There is a second line on the rate card, "extended contact, per minute beyond ten", which pays two dollars a
 minute and was almost never paid, because the protocol did not allow it. The contractor's own summary says only that
 subjects woken late "present with a measurable residual" and that the client wants more of it. Nobody on the staff was
 told who the client was. (It is the same residual a man would later sell by the button.)
 
-**So nobody in the Study was ever saved.** They were woken at ten minutes exactly, before anything could overstep. A
+**So the protocol never let anybody be saved.** They were woken at ten minutes exactly, before anything could overstep. One
+woman was saved twice, by accident (below). A
 subject who was caught inside the ten lost what he lost. A subject who was not caught was woken, and came back the next
 week.
 
@@ -542,8 +553,7 @@ week.
 | 11 | a sleepwalker, 19 | rooms she had not walked into | caught once; stayed to the end of the grant's first phase |
 
 **What they agreed on.** Each building was the sleeper's own. Each had corridors that went on, a thing in it that
-followed, and short lit stretches the thing would not enter. No two described the thing alike. Three of them said that
-someone they knew had knocked or called to them in there, and that it was "the same every time. Exactly the same."
+followed, and short lit stretches the thing would not enter. No two described the thing alike. Two of them said that someone they knew had knocked or called to them in there, and that it was "the same every time. Exactly the same."
 Wren typed, at the foot of the first quarter's summary: "It is a different building for each of them and it is the same
 building. The knock is how you can tell."
 
@@ -563,12 +573,13 @@ something comes for her. That she wakes with more than she went in with.
 **The watchman** (Subject 4; winter 1987 to 88).
 - He was caught inside the ten minutes three times that winter. After the first he woke and could not say his wife's
   name for an hour. He came back, because the fee was two nights' wages and she was ill.
-- Wren could have left him under, as the widow had been left. He woke him at ten minutes every time, to the second, as
-  the protocol required. He wanted to see what becomes of a sleeper who is only ever caught. And he could not see why a
+- On the nights the watchman was still running at ten minutes, Wren could have left him under, as the widow had been
+  left. He woke him on the second every time, as the protocol required. He wanted to see what becomes of a sleeper who is only ever caught. And he could not see why a
   night watchman should be given what had never once been given to him.
 - **Monday 14 March 1988.** Haines had gone home. At six minutes the watchman's legs began to move under the blanket as
   if he were running. At eight he was still. At ten, to the second, Wren stopped the tape and went in to wake him.
-- He did not wake. There was nothing left to call him by. He lived eleven weeks in a ward at the General.
+- He did not wake. The fourth catch had taken the last of what held him, and there was nobody there to wake. His body
+  lived eleven weeks in a ward at the General.
 - Wren typed the session up the next morning. It said the protocol had been followed, and it had. He wrote in pencil in
   the margin of the man's sheet: "did not wake."
 - He kept the tape. It is the first cruel thing he did, and he did it as a clerk does: by following a rule he knew was
@@ -635,8 +646,8 @@ something comes for her. That she wakes with more than she went in with.
   2001 a sleeper in another country sent him a plain gold band for listing, picked up off the floor at the edge, and
   inside it was engraved "R.H. from W.H. 1971". He sat with it for an hour. Then he listed it, because the server was due
   and so was the hospital. It sold in a day to one of his own sleepers, a student who called herself `greyhound_bus`
-  and wore it on a chain every night for luck. She stopped answering in 2004. He has had a wanted notice up for it since
-  2003.
+  and wore it on a chain every night for luck. He asked her to sell it back from 2003, and she would not. She stopped answering in 2004. He has had a wanted notice up
+  since.
 - **What he believes.** In the objects, because he has held his wife's ring twice. Not in anything that hunts: nine
   people stopped answering, and people do stop answering. Wren told him that at the bottom everything that was ever lost
   is kept. Haines is dying of his lungs, and what he wants from the bottom is small.
@@ -714,13 +725,13 @@ asleep.
 - **Sat 23 Oct. The funeral.** Wren goes. He stands across the road from the church, behind a parked car, and watches
   a tall boy in a borrowed tie come down the steps with a steel watch too big for his wrist. It is the only time he sees
   him awake.
-- **Mon 1 Nov. Room 14.** The last time the two men meet. Wren has the tower on the bed in a box, wiped except for
+- **Tue 2 Nov, the morning. Room 14.** LADDER 0.9, "final", was saved an hour ago. The last time the two men meet. Wren has the tower on the bed in a box, wiped except for
   Windows, a few games, a messenger and one folder. He does not know how to get it to the boy and does not pretend to.
   That is Haines's trade. His instructions, in the neat capitals he uses for everything: get it into that flat, however
   you do it; never explain; the log will dial your line every morning at six; pay him on the old card, so that he keeps
   at it. Haines asks what he gets. Wren says: "He will get to the bottom. I never could. Everything is kept there,
   Walter. Everything." Haines thinks about a ring. He asks where Wren will be. Wren says, "Ahead of him."
-- **Tue 2 Nov.** LADDER 0.9, "final". Wren has not slept for three days. He is more afraid than he has ever been, of his
+- **Tue 2 Nov, the night.** Haines has taken the box. Wren has not slept for three days. He is more afraid than he has ever been, of his
   own heart. That night, for the first time in eighteen years, he falls asleep with the headphones on, and the tones
   take him down. At the far end of a corridor a tall thing in a long coat turns toward him, unhurried. He knows the walk.
   He typed that man's file. He does not run. He holds out his hands, and gives it everything at once.
@@ -756,8 +767,7 @@ to seven, home by half past. It is the building where it ended [E]. Bed 9 is a n
 
 **W-8. The listing, and the guitar.** Since November `quietlot` has put the same notice on the town's buy-and-sell
 board every week: a used tower, CRT thrown in, "offers around 180. Box ships as is. No returns. It's in better shape
-than it looks." [E the last three sentences]. He has turned down two men and a student. He is waiting for a tall boy of
-sixteen. The boy has been looking at that notice since January, at lunch, on the school library's machines, which are
+than it looks." [E the last three sentences]. He has turned down two men and a student. He is waiting for a tall boy in his teens. The boy has been looking at that notice since January, at lunch, on the school library's machines, which are
 the only way he has had to talk to Ben since the family computer died. On Saturday 2 April he takes his father's guitar
 to the second-hand shop by the bus station and gets 180 dollars for it. He tells his mother a friend is borrowing it
 [E the sale]. He leaves the stand where it is. On Monday at lunch he answers the notice. `quietlot` replies within the
@@ -775,7 +785,7 @@ and a folder called LADDER that the previous owner seems to have forgotten to de
 
 1. He carries it home on the bus. It goes on the desk beside the photograph.
 2. He finds the LADDER folder. Five numbered folders, 03, 10, 12, 15 and 21, four of them grey. A readme. He closes it.
-3. to 8. Games. The messenger. `dude u there` [E], from home for the first time: `WAIT ur on at NIGHT`.
+3. to 8. Games. The messenger. `dude u there` [E], from home for the first time since the summer: `WAIT ur on at NIGHT`.
 9. **Thu 14 Apr.** His mother's note is on the desk. He is wearing the watch. Ben asks what else is on the thing. He
    opens the readme to tell him. It is a version history, and one line of it is dated 2004-10-20. He looks at that for a
    while. He does not tell Ben. He opens the folder that is not grey and lets it play: a long plain hum. "He runs it one
@@ -837,9 +847,10 @@ He is present only as what is left. Four kinds of thing.
 Each can be taken (§1.3: about one catch in three takes one, from his hand or from where it is kept), and each can come
 back. A thing that comes back is woken with: "first person, taking the covers off and realizing they have the trinket in
 their hand IRL" [HIS 34]. **With it, for a second, comes one line his father once said.** It is on screen as text and is
-never voiced. These nine lines are all the father says in the game. Each thing has a place where it is most likely
-handed to him, and each "can drop, but very rare ... when ever randomly" [PICK world_gen-6 note], so no beat of the
-story depends on when. The tiers are his [HIS 32, 123].
+never voiced. These nine lines, and a tenth on the last night if the boy earns it, are all the father says in the game. Each thing has a place where it is most likely
+handed to him, and each "can drop, but very rare ... when ever randomly" [PICK world_gen-6 note], so no beat of the story depends on when. A place hands a thing over only if It has taken it: while the thing is still in the
+flat, the bench is bare. The tiers are his [HIS 32, 123]; the six things besides the watch, the jacket and the sunglasses
+are this seat's and E's.
 
 | thing | where it is on 14 April | tier | where it is most likely handed back | what comes back with it |
 |---|---|---|---|---|
@@ -883,13 +894,13 @@ The boy never notices. Only the player can.
 11. The tune he hums when he is doing nothing, the chord his father tuned to: he does not hum.
 12. His sevens. He crosses them as his father did. On the next page of the notebook he does not.
 
-**(c) The empty room.** If all twelve are wrong at once, he has nothing left to be called home by (§1.3). He lies down
-that night, and a catch does not wake him. He comes to in the copy of his bedroom again, at full stress, with the door
-opening, and again, for as long as it takes. The only way out is to last the ten minutes: the only thing that can bring
-him back now is the gold, and he has no way to know that it will. When it does, one thing is put right and he wakes. It
-is noon. There is a note on the desk in handwriting gone ragged: "I couldn't wake you. I shook you. I called your name
-for ten minutes. Don't you ever do that to me again." This is what happened to the watchman, with one difference: there
-was a clerk with a stopwatch to make sure the watchman never reached ten minutes.
+**(c) The empty room.** If all twelve are wrong at once, nothing of his father is holding him any more. He wakes, as
+he always does, in a room that is only a room. He goes into that night at full stress. And the next catch has to take
+from what else holds him, which is his mother. At the next dawn knock his list of answers has one line on it: "Who is
+it?" Her note that evening is in a hand he has to look at twice. This is the first step of the road the watchman went
+down (§1.3), and the game goes no further down it than this: a save, or a thing handed back, puts one of the twelve
+right, and the list comes back. The story does not pretend the road stops there. Nine names on a wall have a line
+through them.
 
 **(d) What his mother carries of him:** one saying, the sound of how she knocks, and how he wrote a seven.
 
@@ -953,7 +964,8 @@ exactly. None of them is his father's, and none comes with a line.
   anyone. Then one night he falls asleep at the desk with it playing, and asleep at the edge with the tones on is how a
   mind goes down (§1.5). He has no places of his own in there. He arrives in the places of the one person in there he is
   tied to.
-- **What happens to him.** For a while he goes in most nights and does not remember it. Then one night it catches him,
+- **What happens to him.** For a week he is in for a few minutes at a time, dozing at the desk, and his own chin dropping
+  wakes him before anything finds him. Then one night nothing wakes him, and it catches him,
   and what he sees at a catch is what the boy saw on his first night: a face, a hole, a Hell. He does not know that a
   catch costs a piece and wakes you. He thinks he nearly died. The next night he runs into a short lit stretch that
   nothing follows him into, and he does not leave it. He holds one room of a Park lit with everything he has (§1.9).
@@ -1008,11 +1020,13 @@ exactly. None of them is his father's, and none comes with a line.
 - **What he does.** Where his attention goes, It leans (§1.4). Each of these is his, and a player can see every one:
   - *the stock.* Out of everything It holds he turns it to the seven he knows: the people whose files he typed. That is
     why a boy in 2005 is hunted by a basement in 1987 (03-1, 12-8);
-  - *the figure behind the parked car.* It stands where he once stood himself (§2.10, 12-3);
+  - *the figure behind the parked car.* It stands the way he once stood to watch this boy: across a road, behind a
+    parked car (§2.10, 12-3);
   - *the hour of the knock.* Four in the morning, on a night she is at work (15-1);
   - *the pieces that make a man.* He has tasted them all, and his attention is on nothing else (21-3);
   - *the voice* (15-6);
-  - *the last night* (LN-3).
+  - *the last night* (LN-3 to LN-9): everything it still holds of the boy's father, used at once, and a catch that
+    does not let go.
 - **What he cannot do.** Stop the gold. Make anything stay. Remember his own mother's face.
 - **His voice.** From folder 15, in overtime, when It comes without a shape and he is nearest; from folder 21, whenever
   the father's shape is close. It has three stages, and the change is the story of what is happening to him.
@@ -1026,16 +1040,17 @@ exactly. None of them is his father's, and none comes with a line.
   this seat's]. §10.5 has them.
 - **His body** lies in bed 9 of the ward where the boy's mother works nights. Its right hand writes on the sheet, and
   what the hand writes, a wall at the bottom of the facility has. Its ears work.
-- **His end** (LN-10, LN-11). On the last night he leans It out of the in-between into a street, where it can hold
-  nothing, and it cannot hold him. He falls back into a body with a failing heart, in a world where he will die. It is
-  the one thing he could not bear. It is also the only time anything has ever let him go, and the story does not say
-  which of those it is.
+- **His end** (LN-10). The premise he picked: "Whoever owned the PC before him went somewhere and never came back"
+  [LIB, HIS 103]. He does not come back. If the boy says the true thing to his father's face, Wren's whole argument is
+  lost in one sentence, and the shape his attention was holding together comes apart with him in it. He gets out one
+  word of his own. After that he is what he walked in to become: something that goes round, and fades. In Ward 6 the
+  hand stops writing. If the boy says nothing, the hand goes on, and so does the voice.
 
 ## §3.7 What the shapes were cut from
 
 The Study's file is found in pieces from folder 12. Seven of its sleepers are the stock It meets the boy with, and the
 boy has named each before he reads whose it was. The kinds are from the game [HIS 3, 141; BUILT]; the wrong thing on
-each is his pick [HIS 169], which is why two kinds share one and the crawler has the pack's; the names are this seat's of
+each is his pick [HIS 169], which is why kinds share one; the names are this seat's of
 12-22, for his ear [PICK story_lore-7 note: "naming the entities like teenager would do in a serious way"]; E's readings
 are marked.
 
@@ -1087,7 +1102,7 @@ does not let himself think it.
 - One who writes long posts about having read every book and never once got in, and wants only to hold something that
   has been there. (He is what is left of an idea set aside on 11-11: the man with money and no gift [HIS 71; LIB: what
   was good in the set-aside cast can live on as traces].)
-- One who has posted the same wanted notice since 2003: "gold band, plain, engraved inside. will pay anything." It is
+- One who has posted the same wanted notice since 2004: "gold band, plain, engraved inside. will pay anything." It is
   Haines, under a second handle, and he has never said so.
 - One who asks every few weeks whether anyone has ever brought back a person. Her husband went under in 2002 and is in
   a home. After 21-6 the boy can answer her (M-4).
@@ -1113,7 +1128,8 @@ Three kinds are his [HIS 25, 34]. For this boy each comes with one cue from his 
 - **How the gold of a save changes across the folders** (the order the dream research reports for the dead in dreams
   [SWARM 90 SB36]): in 03 it pulls him out and is gone; in 10 it stays a breath; in 12 it turns him to face the way out
   before it takes him; in 15 it lets go a moment early, so that he finishes waking by himself; in 21 he is awake before
-  the white, with the warmth still in the room [SWARM 90 SB28].
+  the white, with the warmth still in the room [SWARM 90 SB28]. And once, in folder 21, it is late: the dark has him for
+  three whole seconds, and the waiting room has begun, before the gold. It is the only time. He writes it down.
 - **Who he sees when the save stays** was a point put to him on 12-22 and not answered. This draft takes the second of
   the three options: no face, light, and one thing that was his father's.
 - **What the boy learns from them,** and is never told: that the answer to being taken from is to hand something on. He
@@ -1158,9 +1174,10 @@ Each point gives: **when** it can happen (its gate); **what happens**; **underne
   are a typical player's and three times that, which is his to cut (§13.1).
 - **No point waits on a save alone.** Each has a slower way that needs only nights, so a player who never lasts ten
   minutes can still finish. Part 9 gives both.
-- **The tower's clock moves a day for every night,** so each night has a weekday. Four points wait for one (15-2,
-  15-9, 15-10 and note 20). Each can wait up to six nights, and nothing else waits on them.
-- **Folders are opened by him.** The program un-greys the next folder when its log has enough minutes in it. Playing it
+- **The tower's clock moves a day for every night,** so each night has a weekday. A few points wait for one: the Tuesday
+  envelope, 15-1 and the last night (nights she works), 15-2, 15-9, 15-10 and note 20. Each can wait up to six nights.
+- **Folders are opened by him.** In the story the program un-greys the next folder when its log has enough minutes in it.
+  In the game a folder also waits until he has seen what the one before it was for (part 9). Playing it
   is his choice, and each deeper set of tones takes him a level deeper (§1.5). He can stay where he is for as long as he
   likes. The story waits.
 - **A moment inside a night is brief** and ends with the hunter "crashing the party/cutscene" [HIS 196]. One at most in
@@ -1191,7 +1208,7 @@ is better than the door. *Leads to: 03-2 if he is caught inside ten minutes, 03-
 few runs will be forgiving" [HIS 132].* It stops him and turns him round to face it [PICK entity_bodies-3 note]. The
 seam opens and there is a face: a man of fifty he has never seen, terrified. The face bends, becomes a hole, and the hole
 becomes the whole place. Fire and depth and a screaming with no person in it [PICK run_frame-6 note]. He wakes at the top
-of it. His wrist is bare. *Underneath:* a catch takes what he is carrying [PICK run_frame-6 note: "It could take a
+of it. His wrist is bare. *Underneath:* the first catch takes what he is carrying [PICK run_frame-6 note: "It could take a
 trinket ... at random"], and he was carrying one thing. Across the city a man who has not moved since November knows for
 a day what it is to be five, and taught to tell the time by a man with all afternoon. Then It loses its hold on the
 watch, as it loses its hold on everything, and the watch drifts (15-11). *He:* looks under the bed. *Leads to: the pale
@@ -1236,7 +1253,7 @@ may not do (§1.7). *He:* wakes in his bed with his heart going and no idea what
 **03-8. The cheque.** *When: twenty seconds after the first save, and after every save* [PICK meta_loop-6 note: "you
 wake up, then within 20 seconds it comes from under ur door."]. His name, an amount, a scrawl where a signature should
 be, no bank, and nothing to say who sent it [HIS 70, 84; E the scrawl]. The amount is what the night was worth
-[HIS 70]. "at first the character is like ?" [HIS 70]. The clock radio says twenty to six. The flat is empty. Twenty
+[HIS 70]. "at first the character is like ?" [HIS 70]. The clock radio says twenty to six. On a night she works, the flat is empty. Twenty
 minutes later the modem's light blinks: the program is only now ringing anyone. *Underneath:* §1.12. No person sent
 this. *He:* turns it over. There is nothing on it a bank could use. *Leads to: 03-10, where he finds out what it is good
 for.*
@@ -1254,8 +1271,7 @@ picked]. From now on a cheque laid against a thing settles it: a bill, an order 
 never does it, a second red envelope joins the first and her notes go another way (§10.9). *Underneath:* she has been
 behind on everything since October. *He:* decides for the first time what the money is for. *Leads to: 10-6.*
 
-**03-11. Two people ask, and an envelope comes.** *When: the fifth night; the morning after the first save; the first
-Tuesday after it.* Ben: `why do u log off at like 9 now. ur 16 not 60`. On the board he bought the machine from, a
+**03-11. Two people ask, and an envelope comes.** *When: night 5 (Ben); night 6 (`quietlot`); the first Tuesday after that (the envelope).* Ben: `why do u log off at like 9 now. ur 16 not 60`. On the board he bought the machine from, a
 private message from `quietlot`: "any progress? don't rush it. Some folders open on their own." [E]. And through the
 letterbox, in a brown envelope, an ordinary cheque on a real bank for twenty-seven dollars, signed with a different
 scrawl. *Underneath:* Ben has noticed. Haines has had a log line, and pays on the old card (§3.5). *He:* answers Ben with
@@ -1286,9 +1302,10 @@ Ben. The boy is enjoying himself, and it is the only stretch of the game in whic
 
 **10-1. He plays the second folder.** *When: his choice, once it is no longer grey.* Why he does: he wants to know what
 the man in the coat is, and the folder is there. The hum is a little lower. The building that night is his school.
-Before he lies down he reads the readme again. One line: "0.4  2003-12-01  reordered to the Gateway sequence." It is the
-first time the game uses a real name. A search in the tower's browser finds a paper from 1983, two years public, and a
-thread about it on a plain site, by someone who signs E.W. [E the 2003 threads]. *He:* reads until two in the morning,
+Before he lies down he reads the readme again. One line: "0.4  2003-12-01  reordered to the G. sequence." A search in the
+tower's browser for the program's name and that initial finds a thread on a plain site, by someone who signs E.W.
+[E the 2003 threads], and the thread spells the word out and links a paper from 1983, two years public. It is the first
+time the game uses a real name. *He:* reads until two in the morning,
 which costs him (§1.10). *Leads to: 10-2, 10-3.*
 
 **10-2. The printer.** *When: the morning after his next save, and each save after; or, without saves, one page every
@@ -1336,16 +1353,15 @@ starts saying it in his sleep; 15-6, when the same voice is not on a tape.*
 
 **10-9. The bench.** *When: the mall reached.* A bench outside a shuttered shop; a coat over its back; a man sitting,
 seen from behind. From the front the bench is empty and the coat is warm [E the bench]. On the seat, a strip of
-photo-booth pictures: three frames of a man and a boy pulling faces, and a fourth of an empty stool. He wakes holding it.
-"Face. Face. No, a *face*." *Underneath:* a thing coming home. The fourth frame was always empty; they had run out of
+photo-booth pictures: three frames of a man and a boy pulling faces, and a fourth of an empty stool. He wakes holding it. "Face. Face. No, a *face*." (If the strip is still in the frame at home, the seat is bare and the
+moment waits.) *Underneath:* a thing coming home. The fourth frame was always empty; they had run out of
 faces. *He:* tucks it back into the frame of the photograph, or does not (§3.2). *Leads to: 10-11, if he sells it; 21-6,
 if he still has it to give.*
 
 **10-10. Low goes up a wall like a man.** *When: his fifth catch, about; or a week into the folder.* The one that crawls
 no longer climbs like an insect. It goes hand over hand, leaning back against a belt that is not there. *Underneath:* it
 has had five pieces of a boy whose father went up poles, and it wears what it has. It is the first shape to turn his.
-*He:* does not see why it frightens him more than the others, and writes that down. *Leads to: 12-10 and 15-12, as the
-others follow.*
+*He:* does not see why it frightens him more than the others, and writes that down. *Leads to: the other shapes turning his, about one a folder (§3.11); 15-12, for the tall one.*
 
 **10-11. His first sale.** *When: he lists a returned thing on the Lot. He never has to.* A buyer in an hour. The money
 is three cheques' worth and comes by post in a week, less a tenth. `quietlot`: "Good lad. PM me first next time."
@@ -1378,33 +1394,36 @@ stays a breath longer. **Ben:** listening to the hum every night. **Haines:** fr
 
 *Underneath:* It has enough of his waking life to reach for it (§1.3). Ben is going in. His mother starts to act.
 
-**12-1. Four in the morning, and the third folder.** *When: folder 12 no longer grey, and a fortnight after 10-7.*
+**12-1. The third folder, and four in the morning.** *When: folder 12 no longer grey (two of 10-8, 10-9 and 10-13 seen, and
+three saves; or all three seen); his choice to play it. Ben's lines come only if he was sent the program, a fortnight
+after 10-7.*
 `wait i think i fell asleep at my desk. did i msg u?? i dont remember msging u` [E]. `there was a hallway` [E].
 `it had carpet. i dont dream carpet`. *Underneath:* Ben fell asleep with the tones on (§3.4). *He:* tells him it is a
-dream. It is the carpet in the boy's own building. That night he plays folder 12, because wherever Ben was, it is
-further down than he has been. The building that night has a hospital in it. *Leads to: 12-2.*
+dream. It is the carpet in the boy's own building. That night he plays folder 12, because Ben is in there now and he means to be good enough to find him. (With no
+Ben: because the school and the mall have each handed him something of his father's, and there is more building.) The
+building that night has a hospital in it. *Leads to: 12-2.*
 
 **12-2. Lines sent asleep.** *When: some nights after.* No capitals and no sense of who they are to: `it stops when i
 stop`. `theres a room with a bench`. `who is the man in the cap`. His pick: "messages arrive from the friend while the
 friend is asleep" [LIB piece C]. *Underneath:* Ben is in the boy's places. *He:* knows the bench. *Leads to: 15-3.*
 
-**12-3. The street.** *When: stress at its top and more than fifteen minutes awake in the room* [HIS 31]; *never before
-this folder (that gate is E's and this seat's).* Behind the parked car across the road, someone standing. "if the player
+**12-3. The street.** *When: stress at its top and more than fifteen minutes awake in the room* [HIS 31 for each; joining them,
+and never before this folder, are this seat's and E's]. Behind the parked car across the road, someone standing. "if the player
 doesnt see it it slowly finds its way into the room, if its behind the player it will eventually grab them ... but if
 they turn around or see them first it engages it there, then it forces the next run" [HIS 31]. Either way the night
 starts with his heart already going. Other kinds come later: the lights dipping; a thing on the tower's screen
 [HIS 31]. "So it is good to engage the run yourself if you can." [HIS 31]. *Underneath:* it holds pieces of this flat
-now, so it can reach it (§1.3). And it stands behind that car because a man once stood there to watch him (§2.10), and
-that man's attention is where it leans. *He:* stops looking out of the window, which was the one thing that calmed him
+now, so it can reach it (§1.3). And it stands the way a man once stood to watch him, across a road and behind a parked car (§2.10): that
+man's attention is where it leans. *He:* stops looking out of the window, which was the one thing that calmed him
 [HIS 32]. *Leads to: 12-6; 15-1; M-5.*
 
 **12-4. The cheque in his jeans.** *When: three cheques laid against things, and one kept back.* A cheque, taped to the
-fridge. "Found this in your jeans. Whose signature is that." [E the finding]. And under it, smaller, as if she had come
+fridge. "Found this in your jeans. Whose signature is that." [E has her find a cheque stub; the jeans and the whole cheque are
+this seat's]. And under it, smaller, as if she had come
 back to add it: "Who writes a 7 like that." *Underneath:* §1.12. She has looked at her husband's sevens for seventeen
 years. She also sees him in every man in a brown jacket. *He:* looks at the seven. Then at the marks on his door frame.
 The game does not say what he thinks. At the door, if he said yard work at 10-6, that line is gone and she says only
-"Don't." Otherwise: "I don't know who sends them." is on the list, and it is true, and it frightens her, and it is
-counted. *Leads to: 12-7.*
+"Don't." Otherwise: "I don't know who sends them." is on the list, and it is true, and it frightens her, and it is counted. *Leads to: 15-5, where the two kinds of cheque come apart.*
 
 **12-5. The waiting room.** *When: the hospital reached.* Rows of chairs. One coat on one chair. A door at the end [E].
 The clock above it runs backward. He cannot open the door and the game never lets him (his word on the door: "forget
@@ -1467,9 +1486,7 @@ computer, a pair of reading glasses [E], a course booklet with an attendance sli
 owner lived"], kept as a room keeps the shape of whoever slept in it (§1.5). *He:* has stood in the room his machine
 came out of. *Leads to: 12-15.*
 
-**12-15. He plays the fourth folder.** *When: his choice, once it is no longer grey (12-8 read and 12-9 seen).* Why he
-does: there is a man who did this, he has a name and had a room, and Ben is saying things in his sleep about a place the
-boy has not reached. *Leads to: §4.4.*
+**12-15. He plays the fourth folder.** *When: his choice, once it is no longer grey (12-8 read and 12-9 seen).* Why he does: there is a man who did this, and he has a name and had a room. *Leads to: §4.4.*
 
 *State at the end of 12.* **The flat:** not safe after dark. Seven or eight small things wrong; two or three of the nine
 gone. **It:** three shapes are his; the tall one is changing; the Hell has made beds in it. **The gold:** once, it
@@ -1517,8 +1534,8 @@ things happened to, two lines under a name with a line through it. *Leads to: 15
 
 **15-5. The rate card.** *When: the morning after 15-4.* What he woke holding: a card typed in 1986, with two papers
 folded inside it. The card: "Session: $25. Extended contact, per minute beyond ten: $2." Under the typing, in pencil, in
-the same capitals as the wall, a column of 2005 dates. Beside each a time in minutes and seconds, and beside each time a
-small sum. The times are the ones in LADDER's log on the tower. The sums are the brown-envelope cheques, to the dollar.
+the same capitals as the wall, a column of Tuesdays in 2005. Beside each, that week's minutes past ten, added up from the log on the tower,
+and a small sum. The sums are the brown-envelope cheques, to the dollar.
 They are nothing like the other cheques. The first paper is one page of the old paper, with a sentence underlined twice
 (§10.3). The second is Wren's page 15 (§10.5). *Underneath:* somebody has been costing his nights on a card older than
 he is. And what comes under his door was never on that card. *He:* knows he is somebody's study. From here he can ask
@@ -1571,19 +1588,19 @@ The Hell under the floor is his own flat, every door shut, and something is knoc
 *Underneath:* it has a great many pieces of him. It has the print in the corridor to go by (12-9). And the attention of
 the one man in it is on nothing else. *He:* stops looking behind him. *Leads to: 21-3.*
 
-**15-13. The offer.** *When: 15-4 and 15-6 both seen.* In overtime, gently: "You don't have to go back up." "Nothing is
+**15-13. The offer.** *When: 15-4 and 15-6 both seen.* In overtime, or under the knocking in the Hell of a catch, gently: "You don't have to go back up." "Nothing is
 lost down here. I've seen it. I can show you." *Underneath:* he believed that once. He knows now that it is false, and
 says it anyway, because he means it for tomorrow night: a boy who slows down inside the span is caught, and that is the
-only thing that slows what is happening to Elias Wren. *He:* has no way to be sure it is a lie until 21-8. *Leads to:
+only thing that slows what is happening to Elias Wren. He is never given a way to say yes. The nearest he can come is to slow down, and that is only a catch. *He:* has
+no way to be sure it is a lie until 21-8. *Leads to:
 21-8; LN-8.*
 
 **15-14. Bed 9.** *When: a week after 15-4.* A note that is only work chatter: "Bed 9 was at it again. Writes on the
 sheet with one finger, three till four. Capitals." A few days later: "There's an Elias on my ward. Hasn't moved since
-November. Tell me that's nothing." At the door: "It's nothing." / "What's his last name?" / "He had the computer before
-me." / "I'm fine." If he asks, she answers through the door: "Wren." If he tells her about the computer, it is true and
+November. Tell me that's nothing." At the door: "It's nothing." / "Is his last name Wren?" / "He had the computer before
+me." / "I'm fine." If he asks, she is quiet for a while, and then: "How do you know that." If he tells her about the computer, it is true and
 is counted, and two mornings later there is a note in handwriting pressed hard into the paper: "I read what he writes.
-It's names. Yours is on it. I've got the sheet in my bag and they're not getting it back." *Underneath:* §2.10. It is a
-small city with one hospital. From that night she strips bed 9's sheet at five to three. The hand writes on a bare
+It's names. Yours is on it. I've got the sheet in my bag and they're not getting it back." *Underneath:* §2.10. It is a mid-sized city with one general hospital. From that night she strips bed 9's sheet at five to three. The hand writes on a bare
 mattress. In the next overtime the voice is not kind for a moment: "Your mother has cold hands." *He:* knows where the
 man is, and that the man can feel her. He has put his mother beside him on purpose, by telling her the truth. *Leads
 to: 21-11; LN-3; M-2.*
@@ -1606,14 +1623,13 @@ The building can no longer keep its shape round him. It has finished learning hi
 it is close.
 
 **21-1. He plays the last folder.** *When: his choice, once it is no longer grey.* Why he does: what is handed back to
-him comes from further down each time, and half his father's things are still missing; Ben is on a floor somewhere below
-him; and a man keeps asking. The hum is so low it is more felt than heard. Rooms repeat. Stairs arrive where they left.
+him comes from further down each time, and half his father's things are still missing; Ben, if he was sent the program, is on a floor in a lit
+room; and a man keeps asking. The hum is so low it is more felt than heard. Rooms repeat. Stairs arrive where they left.
 The seeds are at their most chaotic and every place of his is near every other [HIS 28]. Through cracks in the walls
 there is what is behind all of it, dark and moving like weather. It is the same dark as the seams. *Leads to: 21-3;
 21-8.*
 
-**21-2. The hill.** *When: rare, by the seed, at any time in the game* [PICK world_gen-5]. A door onto grass; a hill too
-green; no wind [HIS 26; E]. Nothing follows him out. He may stop here and nowhere else. This departs from "if you stop
+**21-2. The hill.** *When: rare, by the seed, at any time in the game* [PICK world_gen-5]. A door onto grass; a hill too green; no wind [HIS 26 for the hill]. Nothing follows him out. He may stop here and nowhere else. This departs from "if you stop
 running it will catch you" [HIS 65], on purpose (§13.1). In folder 21, if he finds it again, the grass is pressed flat
 in one place where someone has been sitting. When he leaves, the door is gone. *Underneath:* §1.12. *Leads to: nothing.
 It is the one thing the story leaves alone.*
@@ -1628,10 +1644,10 @@ The Hell is the waiting room, quiet; the door at the end is open at last, and th
 works. **(Point 5 on the first page: no words of his are under this.)** *He:* may slow down. Most players do, the first
 time, and are caught. Nothing makes him. *Leads to: 21-4; LN-4.*
 
-**21-4. What comes back.** *When: givers met in folder 21.* One a night at most, whichever of these It still holds: the
+**21-4. What comes back.** *When: givers met in folder 21.* One a night at most, whichever of these has come loose from it: the
 pliers with their handles taped his way; the sunglasses; a cassette labelled in his hand; and one morning he wakes
-holding a jacket [HIS 123, 34]. Each comes with its line (§3.2). A thing that has come home is gone from the shape
-within a night or two: what is left of it there is only noise, and fades. *Underneath:* the more it takes the form of
+holding a jacket [HIS 123, 34]. Each comes with its line (§3.2). A thing that has come home is not on the shape the next night: it had been
+wearing the thing itself. *Underneath:* the more it takes the form of
 his father, the faster his father comes loose from it. The player now has both in the same week: a thing with his
 father's face that wants him to stop, and something with no face that keeps handing his father back, with his voice.
 *He:* writes: "it's made of what I don't have." *Leads to: 21-6; LN-4.*
@@ -1679,7 +1695,7 @@ coming apart." / "Nothing you can have." / (say nothing). *He:* decides what a d
 
 **21-10. The ring.** *When: a giver met after 21-9.* What is held out is not his father's: a plain gold band, engraved
 inside. He wakes with it. No line comes with it. On the Lot a wanted notice has asked for exactly this since 2003 and
-will "pay anything" (§3.8). *Underneath:* a student wore it in on a chain every night until the night she was caught
+will "pay anything" (§3.8; the notice has been up since 2004). *Underneath:* a student wore it in on a chain every night until the night she was caught
 with it on (§2.6). It has been drifting since 2004 and has come to the nearest hand. *He:* can keep it, sell it to the
 notice without knowing who is behind it, or send it to `quietlot` with a line. He can also hold it out to Ben at 21-6,
 and then a man in another city never gets it. *Leads to: M-3.*
@@ -1689,9 +1705,9 @@ after 21-8).* First a leaflet on the desk from the sleep clinic on the floor bel
 said bring him in. I said I'd ask you first. That's me asking." Then, on the fridge: "I took tomorrow off. We are going
 to talk. I'll make the real kind of pancakes." She is on shift tonight. At a quarter to eleven, at the desk of Ward 6,
 she says to the nurse going off: "I've got tomorrow off. I'm going to talk to my son." Bed 9 is four metres from the
-desk. *Underneath:* his ears work (§3.6). He understands what tomorrow is: a boy who has told the truth and been held
-is a boy whose wound has started to close, and fear is the only way in. He is nearly gone. Tonight is the last night
-this can be done. *Leads to: §4.6.*
+desk. *Underneath:* his ears work (§3.6), and he is nearly gone. The shape that wears the boy's father has been thinning for a
+fortnight: each thing that comes home is one thing fewer on it. He will never have more to work with than he has
+tonight, and tonight the flat is empty. *Leads to: §4.6.*
 
 *State at the end of 21.* **The flat:** his father's things back in their places, if he kept them; or money in the
 envelope, if he sold them. **It:** his father, with holes in him. **The gold:** he is awake before the white now, with
@@ -1701,44 +1717,49 @@ cannot be lost, and has not yet had to say so.
 
 ## §4.6 The last night
 
-*When: 21-11.*
+*When: 21-11. If it does not end in a save it comes again the next night she works.*
 
 **LN-1. He does not lie down.** The log's newest line in LADDER is dated tomorrow. Folder 21 has one more file in it,
 with no name and no length. *Underneath:* at this depth the in-between is in the room. It has been for twelve nights.
-What is different tonight is not the depth.
+What is different tonight is that a man is out of time (21-11).
 
 **LN-2. The knock.** Two, and his name, in her voice. Light under the door. He does not open it. It knocks again, and
-the second knock is the first. He knows what to do with this (15-1). He sits still. Five times. Then nothing.
+the second knock is the first. If he has met this before (15-1) he knows what to do with it. He sits still. Five
+times. Then nothing.
 
-**LN-3. The handle turns.** It has never been able to do that. *Underneath:* It can reach into the waking world and
-cannot come out (§1.3). It would not try: it has no reason to do anything it has not learnt gets it fed. A man in it has
-a reason. He is nearly gone, and tomorrow this boy will be past his reach. So he puts everything he has left on that
-door, and where his attention goes, it goes. It comes out. This is the only thing in the story that It does because
-somebody decided it.
+**LN-3. The handle turns.** Sitting still has always been enough. It is not a recording at the door any more.
+*Underneath:* in his design a thing that is not seen "slowly finds its way into the room" [HIS 31]. What opens his
+door tonight is the one that always comes, and it opens it the way a father opens a boy's door.
 
 **LN-4. In the doorway:** the height, the walk, the no face, and on it everything of his father's that it still holds.
-A boy who ran well these last weeks is looking at a tall bare thing with a belt. A boy who was caught night after night
-is looking at his father. And from it, quick and near: "He's here. I told you. All of him."
+A boy who ran well these last weeks is looking at a tall bare thing with a belt. A boy who was caught night after
+night is looking at his father. And from it, quick and near: "He's here. I told you. All of him."
 
 **LN-5. He runs.** Past it, out of the flat, down his own corridor. It is the first corridor of the first night, lamp
-for lamp, dead tube for dead tube: the dream's first hundred metres were always this. Down the stairs. Out of the street
-door. *Underneath:* "if they turn around or see them first it engages it there, then it forces the next run" [HIS 31].
-This is a night, and it began awake.
+for lamp, dead tube for dead tube: the dream's first hundred metres were always this. Down the stairs. Out of the
+street door. *Underneath:* "if they turn around or see them first it engages it there, then it forces the next run"
+[HIS 31]. This is a night like any other, and it began awake.
 
-**LN-6. The street.** The parked car. The roof opposite. The streetlight. The world in the window, which he could never
-reach [HIS 3]. There are no Parks out here and nobody is going to call him home at ten minutes. Everything he has learnt
-about running is all he has. Every second he lasts, the sky over the roofs is a little less black [HIS 53 for the
-seconds counting].
+**LN-6. The street.** The parked car. The roof opposite. The streetlight. The world in the window, which he could
+never reach [HIS 3]: the dream's one outside [HIS 26], and tonight it is his own street. There are no Parks out here.
+Everything he has learnt about running is all he has, and every second he lasts, the sky over the roofs is a little
+less black [HIS 53 for the seconds counting].
 
 **LN-7. Behind him the streetlights go out one at a time.**
 
 **LN-8. The voice.** "Stop. Just stop. It doesn't hurt. I'd know." And again, the same words at the same pace. And
 again. *Underneath:* the man who said them is nearly gone. What is speaking is what is left.
 
-**LN-9. It has him,** in the road. It always does. It turns him round to face it. The seam opens, and his father's face
-is in it, clear, calm, and this once it holds still.
+**LN-9. It has him.** Sooner or later. Tonight a catch does not end the night. It shows him no Hell and does not let
+him wake: it holds on, in the road, and whatever is left of the ten minutes he spends in its hands, with the voice at
+his ear telling him he need not go back. *Underneath:* inside the span It may frighten him and take what fear shakes
+loose, and nothing says it must let go when it has (§1.6). It never held a sleeper before because nothing in it wanted
+to. Tonight something does. A player who has never once lasted ten minutes lasts them now, like this, and his first
+save is his last night's.
 
-**LN-10. What he can say.** The list he has had at his bedroom door all game, with no door.
+**LN-10. What he can say.** At ten minutes his body calls him home, and it does not let go. It turns him to face it.
+The seam opens, and his father's face is in it, clear, calm, and this once it holds still. The list he has had at his
+bedroom door all game, with no door.
 - (say nothing). Always there.
 - "Dad." Always there.
 - "You're not him." Only if he has told his mother three true things.
@@ -1746,36 +1767,38 @@ is in it, clear, calm, and this once it holds still.
 It is the first time the player hears his voice. *What each does:*
 - *"You're not him."* The face does what the knock did, and what every shape did in the rare thirty seconds: it begins
   again. The same small turn of the head. The same small turn of the head. The walk, the height, the jacket's shape go
-  out of it like breath off a window, and what has hold of him is a tall thing with nothing on it. The voice gets as far
-  as "Stop. Just st" and breaks. Then, small, and not kind, and for the first time not a recording: "No." And for a
-  second the boy has his father's walk back, as a memory and not as a thing in the dark: a man ahead of him on a
-  pavement, not turning round. "Keep up. You walk like me, poor kid."
+  out of it like breath off a window, and what has hold of him is a tall thing with nothing on it. The voice gets as
+  far as "Stop. Just st" and breaks. Then, small, and not kind, and for the first time tonight not a repetition: "No."
+  Everything of his father's that it was still holding comes loose at once. And for a second the boy has his father's
+  walk back, as a memory and not as a thing in the dark: a man ahead of him on a pavement, not turning round. "Keep
+  up. You walk like me, poor kid."
 - *"Dad."* It holds him closer. The voice says, "Good."
 - *Nothing.* The face bends, as it has at every catch.
 
-*Underneath:* this is Recognition (§1.10), chosen and not rolled: telling the signal from the noise, aloud, before
-anything has come to prove it. It is also the one time in the story that someone turns noise into signal on purpose
-(§1.2). A boy who has had the rare thirty seconds has known this once already. A boy who never learnt to say a true
-thing to his mother has not learnt how to say one here.
+*Underneath:* a loop needs his fear to hold its shape on him (§1.3). To say that to that face he has to be, for the
+length of a sentence, not afraid of it. This is Recognition (§1.10), chosen and not rolled, before anything has come
+to prove him right. It is also the one time in the story that someone turns noise into signal on purpose (§1.2). A boy
+who never learnt to say a true thing to his mother has not learnt how to say one here. He is never given a way to say
+yes to the voice; "Dad." is the nearest the game lets him come.
 
 **LN-11. The answer comes anyway.** Whatever he said. Every sound stops. Warmth. Gold along the roofs, and for the
 first time the player sees where it comes from, because the sun is coming up. The chord, and under it the guitar being
 tuned, one string at a time, and this time the last string comes true. The streetlights come back on from the far end
-of the road toward him, one by one, and then go out because it is day. *Underneath:* It is out of the in-between, in a
-street, in the morning, where everything is the Absolute's, and out here it can hold nothing (§1.3). Every trace of his
-that it had comes home at once. So does a man. What it keeps is what was never anything: the loops. If the boy did not
-break the one of his father's walk, it still has that.
+of the road toward him, one by one, and then go out because it is day. *Underneath:* his body called and It would not
+let him go, which is the one thing it may not do (§1.7). That is every save there has ever been. What comes home with
+him is his own doing: everything, if he broke the loop; one thing, as on any night, if he did not.
 
-**LN-12. He wakes in his bed.** "the super god entity saves you and sends you back to your bed" [HIS 28]. Daylight. On
-his wrist a steel watch is running. "Big hand. No. The other big hand." The photograph on the desk faces the room. The
-marks are on the door frame. All twelve small things are right. Whatever of the nine he did not sell or give away is
-back in its place.
+**LN-12. He wakes in his bed.** "the super god entity saves you and sends you back to your bed" [HIS 28]. Daylight.
+- *If he said it:* on his wrist a steel watch is running. "Big hand. No. The other big hand." The photograph on the
+  desk faces the room. The marks are on the door frame. All twelve small things are right. Whatever of the nine he did
+  not sell or give away is back in its place.
+- *If he did not:* the room is as it was last night, with one thing put right.
 
 ## §4.7 The door, and after
 
 **M-1. The knock.** One knock, a pause, a second, with keys in it. Her voice, his name. "It's me. Are you up?" No knock
 in the game has sounded like this one, and that is how a player who listened knows it is hers. The list has no "I'm
-fine." on it for the first time. It has: (get up). He opens the door [E; LIB piece A: "her knock at dawn"]. She is not
+fine." on it. It has: (get up). He opens the door [E; LIB piece A: "her knock at dawn"]. She is not
 seen [HIS 31]. If he is wearing the watch, she says: "Where did you find that. He never took it off." [E]. If he told
 her three true things she says that and nothing else. If fewer, she says his name first, as a question. **The game ends
 on the door opening** [E, and the 12-22 draft]. What follows is what the room holds when the player comes back to it.
@@ -1785,9 +1808,8 @@ on the door opening** [E, and the 12-22 draft]. What follows is what the room ho
   in that room too."
 - Otherwise, as many of these as are true for him: "I've been having a dream." / "There's money. I don't know who sends
   it." / "I sold some of Dad's things." / "I gave Dad's pick to a friend." / "Do you still dream about him?"
-- Whatever he says, at some point she says: "Bed 9 woke up this morning. Sat straight up at ten past six. He looked at
-  me like he knew me." *Underneath:* LN-11. Elias Wren is back in a body with a failing heart, in a world where he will
-  die. Something let go of him at last. The story does not say whether that is mercy.
+- At some point she says, if the boy said it at LN-10: "Bed 9 stopped writing last night. Ten past six. His hand just
+  opened." If he did not: "Bed 9 was writing again." *Underneath:* §3.6. He does not come back.
 - And: "Well. It won't fix itself." She says it, not him.
 - When the room comes back, the door frame has a new pencil mark above the others, in a rounder hand than the rest.
 - If the cassette is on the shelf, it is gone from the shelf. The last sound before the room returns is a car's tape
@@ -1808,7 +1830,7 @@ on the door opening** [E, and the 12-22 draft]. What follows is what the room ho
   the pick was: `im mailing it back. tell ur dad thx`. The list: `ok` / `hes not around` / `keep it`.
 - *He was not.* His name is online and silent. If the boy told Ben's mother the truth at 15-3, she writes once more:
   `they played him the file. nothing happened. thank you for telling me anyway`. In LADDER there is one more folder,
-  with no number. Opening it is the endless mode [HIS 28]. He can still go down for Ben, with something to give.
+  with no number. Opening it is the endless mode [HIS 28]. He can still go in for Ben, with something to give.
 - *Ben was never sent the program.* `u alive` / `barely`. That is all, and it is a great deal.
 - *The woman on the Lot,* if he told her how: a week later, one line. "he squeezed my hand."
 
@@ -1816,12 +1838,14 @@ on the door opening** [E, and the 12-22 draft]. What follows is what the room ho
 - Across the street, behind the parked car, there is something the sun does not light. It will be there every evening.
   "all we can do is run" [HIS 172].
 - **What hunts him from now on** is decided by LN-10, and it is the longest consequence in the game.
-  - *If he said "You're not him":* it is a tall thing with nothing of anyone's about it, and it never wears his father
-    again. And he keeps a little of what he did: from now on, at the breaking point, he breaks the good way more often
+  - *If he said "You're not him":* it is a tall thing with nothing of anyone's about it. It will take other things from him and wear them, but
+    that shape is broken for good. And he keeps a little of what he did: from now on, at the breaking point, he breaks the good way more often
     than one time in four.
   - *If he did not:* it stands the way a man stands with his thumbs in a tool belt, and every night after this it walks
-    like him. The things all came home. The walk did not, because a walk in the dark is not a thing.
-- **What he does with the machine** is the last thing counted, and never a menu [E; SWARM 90 SB60]. The librarian's
+    like him. He was saved, and one thing came home, as on any night. The rest come home the slow way. The voice is there
+    tomorrow.
+- **What he does with the machine,** any evening after the door, is the last thing counted, and never a menu
+  [E; SWARM 90 SB60]. The librarian's
   plan of 11-11 calls these his four options (rescue; become the seller; destroy the drive; all by play); his own words
   on them are not on record, and the 12-22 page treated them as E's.
   - *He lists it.* A week on it is on the buy-and-sell board, 180 dollars, under his own handle. The last thing on
@@ -1950,16 +1974,15 @@ last is the one the story cares about: it is how a frightened boy leaks less (§
 Taken from a plastic bag on a kitchen table in October 2004 and worn. Taken from him at his first catch (03-2), and lost
 by the dark within a day. Adrift after that, and handled twenty years early by another country's sleepers (15-11), which
 a man read as proof that things are kept and which is proof that they are not. On his wrist on the last morning
-(LN-12), last of all his things because it went furthest. Her line (M-1). *It can also come back by chance on any night,
+(LN-12), if he said the true thing and has not given it away; otherwise still adrift, and home some other night. Her line (M-1). *It can also come back by chance on any night,
 very rarely [PICK world_gen-6 note], and be taken again; nothing above waits on that.*
 
 **§6.2 The twelve small things.** One goes at each catch (03-3); one returns at each save. The room is the only meter
-of what he has lost and it is never pointed at. He counts them once (12-8). All twelve wrong is the empty room, and a
-night that only the gold can end (§3.2). All twelve right is the last morning.
+of what he has lost and it is never pointed at. He counts them once (12-8). All twelve wrong is the empty room, where the next thing
+to go is his mother (§3.2). All twelve right is the last morning, if he earned it.
 
 **§6.3 His mother.** Tired (notes 1 to 3). Asking (4, 5). Sad aloud (6). Finding out (7 to 11). The question (12).
-Frightened in her own flat (13, 20). The saying (14). Acting: the door (15), the keyboard (16, 17), a man's sheets
-(19), the clinic (21). A day off, said aloud at a desk (22). A knock that is not like the others. A kitchen. A pencil
+Frightened in her own flat (13, 20). The saying (14). The ward (18, 19). Acting: the door (15), the keyboard (16, 17), a man's sheets (the note after 19), the clinic (21). A day off, said aloud at a desk (22). A knock that is not like the others. A kitchen. A pencil
 mark.
 
 **§6.4 Ben.** A voice online (03-11). The program (10-7). A name (10-14). Asleep at his desk (12-1). In (12-2). Caught
@@ -1974,19 +1997,18 @@ paying you?" (15-6). A man who would like to say they were his (M-3). A cheque w
 thing that keeps him going down (§1.12).
 
 **§6.6 It, learning him.** §3.11. Strangers' pieces, chosen for it by a man; then one shape his, then three, then all;
-then his father, with holes. In the flat: nothing; a figure where a man once stood; a knock; a knock on the wrong door;
+then his father, with holes. In the flat: nothing; a figure standing the way a man once stood; a knock; a knock on the wrong door;
 a hand on a door. The thing that changes most in the story is the thing with nobody in it.
 
 **§6.7 The answer.** Pulls him out (03-7). Stays a breath (10). Turns him toward the way out (12). Lets go early (15).
-Leaves the warmth in the room (21). Comes up over the roofs (LN-11). What it hands back, in the likeliest order, each
-with a line of his father's: the fob (03-12), the photo strip (10-9), the pick (10-13), the key card, the pliers, the
+Leaves the warmth in the room (21). Comes up over the roofs (LN-11). What it hands back, in the likeliest order, each of his father's with a line: the fob (03-12), the photo strip (10-9), the pick (10-13), the key card, the pliers, the
 sunglasses, the cassette, the jacket (21-4), a ring that is not his (21-10), and the watch.
 
 **§6.8 Wren.** A clerk who followed a rule he knew was killing a man (§2.2). Eighteen years at a doorway, unable to
 sleep. A wrong conclusion (§2.3). A wish not to be alone (§2.10). A week of thinking he was right (W-3). The seven he
 knew, a tape (10-8), five pages (§10.5), a name said in sleep (12-11), a room that kept his shape (12-14), a wall
 (15-4), a voice (15-6), a lie he knows is one (15-13), a woman's cold hands (15-14), a door (LN-3), the same words at
-the same pace (LN-8), one word of his own (LN-10), a man sitting up in a ward at ten past six (M-2).
+the same pace (LN-8), one word of his own (LN-10), a hand that stops writing (M-2).
 
 **§6.9 Haines.** A scrawl. A ring sold twice (§2.6). A notice put up every week for a boy he had not met (W-8). A brown
 envelope on Tuesdays. A question once a week. A photograph (12-12). "What's in 21." (15-15). One of three mornings
@@ -1997,15 +2019,14 @@ Wren's five pages. The wall (15-4). The rate card (15-5). The other side's list 
 missing from the released copy is never on his desk [E]. **(His fork. On the 12-22 page this seat offered it as the last
 find.)**
 
-**§6.11 His father.** Never in it. A footprint in a corridor (12-9). A shape worn by something else (21-3). Nine things
-handed back, each with a line: nine lines, and they are all he says. A saying, a knock, a seven. A walk, given back or
+**§6.11 His father.** Never in it. A footprint in a corridor (12-9). A shape worn by something else (21-3). Nine things handed back, each with a line: nine lines, and a tenth if the boy earns it, and they are all he says. A saying, a knock, a seven. A walk, given back or
 not (LN-10). A chord on a tape (M-2). The game never gives his name, and the photograph keeps its glare to the end.
 
 **§6.12 Faith.** His words: "this mirrors my real life struggle to believe and have faith in something good. Which is the
 whole point of carrying the virtous emotion throughout." [HIS 45]. In the story it is never spoken. It is:
 - *a wager he makes every night.* Nothing tells him the gold will come. The notebook's tally of saves has a line under
   it from the ninth on: "what if it doesn't."
-- *a wager with something on it.* In the empty room the gold is the only way back, and he knows it (§3.2).
+- *a wager that once nearly fails.* In folder 21 the gold is late by three seconds (§3.9).
 - *something a man works on.* The voice's whole business from folder 15 is to make him stop believing it: "It never came
   for me."
 - *something he can carry.* His father's things on him raise the odds of the rarest good break (§3.2).
@@ -2017,7 +2038,7 @@ whole point of carrying the virtous emotion throughout." [HIS 45]. In the story 
 nostalgia" [HIS 12-22]. In the story: a Park is the best feeling he has had since October (03-5). Folder 10 is a boy
 getting good at something (§4.2). The notebook keeps score: "best run. 9:41. lost it at the school stairs. tomorrow."
 He jukes it on purpose and writes down that it seemed angry [PICK stress-2 note: "juking the hunter in a goofy way ...
-has a tiny chance to trigger a frenzy just from frustration"]. Ben is funny. So is his father, in nine lines. A boy can
+has a tiny chance to trigger a frenzy just from frustration"]. Ben is funny. So is his father, a line at a time. A boy can
 be hunted and grieving and sixteen and enjoying himself, in the same week.
 
 **§6.14 The door.** A door in a hospital corridor he stood at for six months and could not open. His bedroom door,
@@ -2044,26 +2065,28 @@ the cases that would break a story built on one path, and what this one does in 
 | if the player | then |
 |---|---|
 | is saved on night one and never caught early | the watch stays on his wrist until his first catch, whenever that is. 03-2 and the pale band wait for it |
-| is caught every night and never saved | no cheque under the door; a brown envelope still comes on Tuesdays. The old paper prints every third morning. Her notes, Ben, the first moment (03-6) and the givers still come. Every folder opens the slow way (part 9). He hears the voice under the knocking in the Hell of a catch (15-6). The room empties toward the empty room (§3.2), and that night he has to last ten minutes or stay under |
+| is caught every night and never saved | no cheque under the door; a brown envelope still comes on Tuesdays. The old paper prints every third morning. Her notes, Ben, the first moment (03-6) and the givers still come. Every folder opens the slow way (part 9). He hears the voice under the knocking in the Hell of a catch (15-6). The room empties to the empty room (§3.2), and he lives in it until a giver or a place hands something back. On the last night it has him early and holds him until his body calls (LN-9), and he is saved for the first and only time |
 | never plays a deeper folder | he stays at that depth. Nothing forces him. The folder waits, grey gone, for as long as he likes. Ben, if he has the program, still goes down without him |
 | never meets a giver | the designed places still hand things over: the bench (10-9), the flat (10-13), the pool rooms, the hotel |
 | sells everything that comes back | the hooks stay empty; the envelope is full; nine lines of his father's are his all the same. At 21-6 there is no prompt until he has kept one thing. `quietlot` is fond of him. The shape at 21-3 is no different for it |
 | never lays a cheque against the bill | notes 4 and 5 never come; a second red envelope does; note 6 comes early |
-| never sends Ben the program | **Ben never goes in.** 12-1, 12-2, 15-3, 15-7, 21-5 to 21-7 and the second line on Haines's telephone are not in that player's story. The wall at 15-4 ends with the boy's name. On the last morning: `u alive` / `barely` |
+| never sends Ben the program | **Ben never goes in.** Ben's half of 12-1, and 12-2, 15-3, 15-7, 21-5 to 21-7 and the second line on Haines's telephone are not in that player's story. The wall at 15-4 ends with the boy's name. On the last morning: `u alive` / `barely` |
 | always says "I'm fine." | after three in a row she does not knock for a dawn, and the silence costs him [HIS 31: "or even trigger it more"]. The count stays at nought. Note 22 comes a week late. At LN-10 he has two lines. At M-2 she has to start. From then on it walks like his father |
 | opens the door at 15-1 | a night at full stress with the thing in the room [HIS 31]. He learns the tell the hard way |
-| never tells her who is in bed 9 | she never reads the sheet. The voice never mentions her hands. Bed 9 still hears her at the desk, and still wakes |
+| never tells her who is in bed 9 | she never reads the sheet. The voice never mentions her hands. Bed 9 still hears her at the desk |
 | never reads a page | part 8, first column. Nothing is lost that he needs to finish |
 | never sits in the chair | he runs with his legs. The story does not mind |
-| never stops in Ben's Park | Ben's mother writes; the wall has his name; M-4's second end |
+| never stops in Ben's Park | Ben's mother writes, if he told her the truth; the wall has his name; M-4's second end |
 | gets the watch back early, by chance | he wears it. It can be taken again |
 | gives Ben the watch, or the ring | Ben wakes with it: `i woke up holding a watch. its engraved`. The boy's wrist is bare on the last morning, and Ben posts it back. If it was the ring, a man in another city never gets it |
 | has the rare thirty seconds (§1.10) | he has seen shapes begin again and come apart. The notebook has a line by itself on a page: "they're COPIES. for 30 seconds I could see it." |
 | reaches the last night having run well | LN-4 is a tall bare thing with a belt, and "You're not him." is easy to say |
+| is caught early on the last night | it holds him in the road for the rest of the ten minutes (LN-9). The longer he ran, the less of that there is |
+| says nothing, or "Dad.", at LN-10 | saved, with one thing put right; no watch; the hand in bed 9 goes on writing; it walks like his father from then on |
 | reaches it having been caught night after night | LN-4 is his father, entire |
 | never answers `quietlot` once | M-3's third end |
 
-**What never varies:** he is always caught in overtime and always saved [HIS 66]. The last night always ends in his
+**What never varies:** he is always caught in overtime and always saved [HIS 66]. The last night, once he is saved on it, always ends in his
 bed, in daylight. It is always still there across the road. His father is always dead.
 
 ---
@@ -2097,11 +2120,11 @@ Every point of part 4, with its gate, and the slower way where the first way nee
 | 03-4 | any early night | |
 | 03-5 | first Park entered | |
 | 03-6 the man ahead | odds; certain by night 3 | |
-| 03-7 the save | first night past nine minutes | none: a player who never gets there never sees it |
+| 03-7 the save | first night past nine minutes | none, until the last night |
 | 03-8 the cheque | 20 seconds after each save | none |
 | 03-9 | first dawn knock | |
 | 03-10 the bill | second cheque; his choice | none; note 6 comes early |
-| 03-11 | night 5 (Ben); the morning after the first save, or night 6 (`quietlot`); the first Tuesday after that (the envelope) | |
+| 03-11 | night 5 (Ben); night 6 (`quietlot`); the first Tuesday after that (the envelope) | |
 | 03-12 the fob | first giver met | |
 | 03-13; folder 10 un-greys | 03-6 seen, and one save | 03-6 seen, and six nights |
 | 10-1 | his choice | |
@@ -2144,7 +2167,7 @@ Every point of part 4, with its gate, and the slower way where the first way nee
 | 15-10 | the Sunday after 15-9 | |
 | 15-11 | deep hospital or facility; odds | |
 | 15-12 | about fifteen catches in all | a week into the folder |
-| 15-13 | 15-4 and 15-6 | |
+| 15-13 | 15-4 and 15-6; in overtime | at a catch, as 15-6 |
 | 15-14 | a week after 15-4; his choice what to tell her | |
 | 15-15; folder 21 un-greys | the next save after 15-13 | three mornings after 15-13 |
 | 21-1 | his choice | |
@@ -2159,13 +2182,17 @@ Every point of part 4, with its gate, and the slower way where the first way nee
 | 21-10 the ring | a giver met after 21-9 | |
 | 21-11 | 21-3 and 21-8, and three truths told | a week after 21-8 |
 | note 20 | an invasion of the knocking kind on a Friday or Saturday night, folder 21 | |
-| the last night | 21-11 | |
+| Wren's pages 03 and 10 | 03: odds, on a Park's wall, any night after 03-6. 10: with the tape (10-8) | |
+| the empty room | all twelve small things wrong at once | |
+| the last night | 21-11, on a night she works; it repeats until he is saved on it | |
+| the machine (M-5) | any evening after the door | |
 | M-1 to M-5 | the last night | |
 
 **Can they all be met in one playthrough?** Followed by hand for the slowest player, one who is never saved and tells
 her nothing: 03-6 by night 3; folder 10 at night 6; its three places by reaching them; folder 12 when all three are
 seen; folder 15 on 12-8 and 12-9; the voice five nights in, at a catch; 15-13; three mornings; folder 21; the bottom; a
-week; the last night. Nothing in that chain needs a save, a giver, a truth or a weekday. It has not been checked by
+week; the last night. Nothing in that chain needs a save, a giver or a truth. The last night needs a night she works, and on it the save
+comes to him whether he can run or not (LN-9). It has not been checked by
 anyone but this seat.
 
 ---
@@ -2184,7 +2211,7 @@ readme that is nothing but a version history. To anyone who plays it awake it is
     0.1  2003-10-04  plays.
     0.2  2003-10-19  listens.
     0.3  2003-11-08  five folders.
-    0.4  2003-12-01  reordered to the Gateway sequence.
+        0.4  2003-12-01  reordered to the G. sequence.
     0.5  2004-01-10  prints the reading, one page a success.
     0.6  2004-03-14  log goes out at six.
     0.7  2004-07-30  counts from the breathing, not the clock.
@@ -2212,9 +2239,10 @@ One line a night: a date, minutes and seconds, a folder number.
 
     2005-04-14  03:52  03
     2005-04-15  01:20  03
-    2005-04-16  10:41  03
+        2005-04-16  06:05  03
+    2005-04-17  10:41  03
 
-The third is a save: forty-one seconds past ten. Every copy of the program dials the same number. From 10-7 Haines's
+The fourth is a save: forty-one seconds past ten. Every copy of the program dials the same number. From 10-7 Haines's
 telephone takes a second line each morning, from three time zones west, and from 15-3 that second line reads the same
 every morning (§10.7).
 
@@ -2265,8 +2293,7 @@ is how you can tell."
 
 One in each folder's depth [E: "his notebook pages, one per Focus level"].
 
-- **Page 03** (typed, 1987; stuck to a corridor wall near a Park in the apartment building; large enough to read
-  there). "It is a building. I am typing this with my hands shaking and I have never been so happy."
+- **Page 03** (typed, 1987; stuck to the wall of a Park in the apartment building, where writing keeps). "It is a building. I am typing this with my hands shaking and I have never been so happy."
 - **Page 10** (handwritten, October 2004; under the tape recorder, 10-8). "You got in without the tapes. I needed
   them." [E]. "Eighteen years, and a child does it by being sad."
 - **Page 12** (handwritten, 2003; on the desk in Room 14, 12-14). "It does not think. I have watched it for seventeen
@@ -2292,9 +2319,9 @@ was released"; the signature is this seat's]. Three matter.
 ## §10.7 `quietlot`
 
 **His messages, in order.**
-1. Under the listing, every week from November: "Used tower, CRT thrown in. Offers around 180. Box ships as is. No
+1. The notice, every week from November: "Used tower, CRT thrown in. Offers around 180. Box ships as is. No
    returns. It's in better shape than it looks." [E the last three sentences]
-2. After the first log line (03-11): "any progress? don't rush it. Some folders open on their own." [E]
+2. Night 6 (03-11): "any progress? don't rush it. Some folders open on their own." [E]
 3. Folder 10: "You'll want to keep a notebook. The last fellow did."
 4. Folder 10: "People will pay for anything you wake up holding. PM me before you list it anywhere else."
 5. After 10-7: "Two lines came in this morning. Who did you give it to."
@@ -2437,8 +2464,7 @@ Twenty-two, in marker, on the desk or the fridge. The number in brackets is the 
 - *After he buys something for the tower* (§5.2), once: "Where did THAT come from."
 - *If he tells her who is in bed 9* (15-14): "I read what he writes. It's names. Yours is on it. I've got the sheet in my
   bag and they're not getting it back."
-- *After the empty room* (§3.2): "I couldn't wake you. I shook you. I called your name for ten minutes. Don't you ever do
-  that to me again."
+- *In the empty room* (§3.2): "You asked who it was this morning. Through the door. It's me. It's always me."
 
 ## §10.10 At the door
 
@@ -2448,7 +2474,7 @@ morning's. The other answers come and go by what he has said before. **Counted**
 
 | point | on the list beside "I'm fine." | what follows |
 |---|---|---|
-| 03-9 | "Bad dream." | she says "Me too," through the door. Not counted: he does not yet know anything true to tell |
+| 03-9 | "Bad dream." | she says "Me too," and then the line about his shoes (03-9). Not counted: he does not yet know anything true to tell |
 | 10-6 | "I found it." · "A friend's dad paid me for yard work." · "I don't want to talk about it." | the yard work is a lie she will catch at 12-4. The refusal is not a lie and not a truth |
 | 12-4 | "I don't know who sends them." (gone, if he said yard work) | counted; it frightens her |
 | 12-7 | "It's the computer." | counted |
@@ -2457,8 +2483,8 @@ morning's. The other answers come and go by what he has said before. **Counted**
 | 12-13 | "No." · "Every night." · "Do you?" | "Every night." is counted. To "Do you?" she says "Yes." |
 | 15-8 | "It won't fix itself." (the dawn before note 14) | note 14 |
 | 15-9 | "I know." | counted |
-| 15-14 | "It's nothing." · "What's his last name?" · "He had the computer before me." | "Wren." The last is counted, and she reads the sheet |
-| folder 21 | "Can you stay home." | counted |
+| 15-14 | "It's nothing." · "Is his last name Wren?" · "He had the computer before me." | "How do you know that." The last is counted, and she reads the sheet |
+| 21-11, after the leaflet | "Can you stay home." | counted |
 | the empty room | "Who is it?" and nothing else | she says his name twice, and then her own |
 | M-1 | (get up) | |
 
@@ -2475,7 +2501,7 @@ A school exercise book. His hand; from one page on, his sevens are not crossed (
   it."
 - **Rules.** "1. don't stop. 2. corners. it's bad at corners. 3. green doorways: it won't come in. the writing in one
   says TEN. I count fifteen. she counted fast or it's different for me. 4. if you last the whole time it stops playing
-  fair. then the gold."
+  fair. then the gold. so far."
 - **The tally.** A row of strokes under the word "gold". From the ninth stroke on, a line beneath it: "what if it
   doesn't."
 - **Names** (10-4), one line each [this seat's draft of 12-22, for his ear]:
@@ -2497,6 +2523,7 @@ A school exercise book. His hand; from one page on, his sevens are not crossed (
 - **After 15-5.** "25 a session. 2 a minute. the brown ones are HIM. the other ones aren't anybody."
 - **After 15-11.** "it got OUT. in 1985. so it doesn't keep them."
 - **After 21-4.** "jacket came back. tonight it didn't have the jacket. it's made of what I don't have."
+- **Once, in folder 21.** "it was late. it HAD me. it was late."
 - **Its names** (folder 21). Everyone else's words for it, each crossed out: "the one that follows" [LIB], "the shadow",
   "the Hollow", "the merchandise" [E]. Under them: "it doesn't have a name because nobody ever called it." This is what
   becomes of his pick *Unnamed until chapter 5* [PICK story_lore-5]: in the last folder he finds out why it is unnamed.
@@ -2509,15 +2536,16 @@ A school exercise book. His hand; from one page on, his sevens are not crossed (
 pairs, 40. Batteries, 200. Blankets, 60. Wristwatch, steel, running, 1. Origin not established. Engraved: 10 YRS
 1984-1994."
 
-**The card** (15-5). Typed, 1986. "Session: $25. Extended contact, per minute beyond ten: $2. Paid weekly by cheque."
-Under it, in pencil capitals, a column of 2005 dates, each with a time and a small sum: 26, 31, 25, 29.
+**The card** (15-5). Typed, 1986. "Session: $25. Extended contact, per minute beyond ten: $2." A session was a week's.
+Under it, in pencil capitals, a column of Tuesdays in 2005, each with the week's minutes past ten and a small sum: 27,
+31, 25, 29.
 
 ## §10.13 The Lot
 
 **Listings,** as he first sees them: "brass button, four holes, c. 1960: $40 / 2"; "child's left shoe, red: $55 / 3";
 "house key, cut both sides: $25 / 1". The second number is the energy [HIS 67].
 
-**The wanted notice,** bumped weekly since 2003: "gold band, plain, engraved inside. will pay anything."
+**The wanted notice,** bumped weekly since 2004: "gold band, plain, engraved inside. will pay anything."
 
 **The threads a digger reads.** `mr_ellery` on the warm thought. `E.W.` on speed and on being lost. `roundsman`, every
 spring: "lost three things in 87. never found out which. anyone else." `greyhound_bus`, once: "it knows my street". And
@@ -2549,7 +2577,7 @@ one woman, every few weeks: "has anyone ever brought a person back."
 - **The copy.** One recording of the average of hers, played back exactly.
 - **A modem,** at six in the morning. **The letterbox,** on Tuesdays.
 - **Her car.** And once, its tape deck (M-2).
-- **His voice.** Once.
+- **His voice.** Never, until LN-10; and after the door, in a kitchen.
 
 ---
 
@@ -2573,8 +2601,7 @@ one woman, every few weeks: "has anyone ever brought a person back."
 | Wed 20 Oct 2004 | LADDER 0.8 |
 | Thu 21 Oct 2004 | Wren rings Haines |
 | Sat 23 Oct 2004 | the funeral. The boy puts the watch on. A man stands behind a parked car |
-| Mon 1 Nov 2004 | the two men meet for the last time |
-| Tue 2 Nov 2004 | LADDER 0.9. Wren gives himself to it |
+| Tue 2 Nov 2004 | LADDER 0.9. The two men meet for the last time. That night Wren gives himself to it |
 | Wed 3 Nov 2004 | the maid finds him |
 | Mon 15 Nov 2004 | bed 9, Ward 6 |
 | from Nov 2004 | `quietlot`'s notice, every week |
@@ -2621,18 +2648,19 @@ had left off. They are in it now.
 6. **Two malices:** the thing's, which nothing means, and a man's (§1.4).
 7. **Part 1's rules, all of them mine:** the edge and the inside, and tapes taking only a sleeper down (§1.5); the
    overstep as holding a sleeper who is being called home (§1.7); nothing answering a gift (§1.4); that it can reach
-   only where what it holds came from, and can hold nothing in the open (§1.3); a loop coming apart when it is seen
-   for one (§1.3); a Park's room held lit by someone who will not leave (§1.9).
+   only where what it holds came from (§1.3); a loop needing his fear, and coming apart when it meets him unafraid
+   (§1.3); a Park's room held lit by someone who will not leave (§1.9).
 8. **What a catch costs:** a small thing every time, one of the nine about one time in three (§1.3, §3.2); and **that a
-   sleeper with nothing left does not wake**, with the empty room as what that is for the boy. His own design has him
-   always wake.
+   sleeper with nothing left does not wake**, with the empty room as how far down that road the game takes the boy. His own design
+   has him always wake, and this draft keeps that. **Whether the boy himself can be finished is his to rule.**
 9. **What becomes of what it takes:** it drifts, and washes up in any year (§1.3).
 10. **The good one with no face** (§3.9): the second of the three options put to him on 12-22.
 
 **The story.**
-11. **The last night in the street** (§4.6), and its cause: his mother's day off, heard by a man in a bed.
-12. **What the boy can say at LN-10,** that it takes three truths told to his mother, and what it changes for good
-    (M-5).
+11. **The last night in the street** (§4.6): a night that begins awake, in which a catch holds him until his body calls;
+    and its cause, a man running out of the boy's father to wear.
+12. **What the boy can say at LN-10,** that it takes three truths told to his mother, and what it changes: everything of
+    his father's still held comes home at once, the man in bed 9 stops, and that shape is broken for good (M-5).
 13. **The count of truths** as a gate for 21-11, M-1 and M-2 as well.
 14. **Getting Ben out by holding out a thing that came back** (21-6); that Ben is held by his own fear, in a Park; and
     **that Ben never goes in if the boy never sends the program.** His pick C has the friend try the tapes.
@@ -2662,7 +2690,7 @@ had left off. They are in it now.
 
 **Left as he left them.**
 30. **The Gateway named at folder 10** [his pick; reopened by him].
-31. **The hospital door never opens** [parked by him].
+31. **The hospital door never opens** [parked by him], except in the Hell's last show, on nothing.
 32. **The other side's language** [parked]. **The missing page** [E: never found].
 33. **How the copied knock is told:** it is exact, and she is not.
 34. **The boy's name** (typed), **the six names for the kinds, which of E's outfits.**
@@ -2671,6 +2699,28 @@ had left off. They are in it now.
     true is ever kept by it.
 36. **His own question about Recognition** [HIS 62], and this draft's answer (§1.10).
 37. **What a Park sounds like as it turns** (his one unanswered call, `sound-5`).
+
+**Also invented here, and settled without him.** The third checker counted sixteen more. They are his to throw out like
+the rest.
+38. **"it feeds on fear"** [his note on the catch] read as: fear is the way in, and what it feeds on is what leaks (§1.3).
+39. **The previous owner "never came back"** [LIB premise]: kept. He does not wake.
+40. **The calendar:** his birthday, 14 April as the first night, a clock that moves a day a night, his mother's
+    Sunday-to-Thursday week.
+41. **His mother's acts** beyond the notes, the knock and the lie about money of his pick A: the telephone bill, the night
+    at his door, the keyboard, the sheets, the leaflet, the mattress in the hall.
+42. **Keep, sell or give;** and selling his father's things on the Lot at all.
+43. **The six family things** besides the watch, the jacket and the sunglasses, and their tiers.
+44. **That a save puts one thing right.**
+45. **Energy** as what is left on him of the thing that saved him, and the market in it (§1.11).
+46. **The facility as other people's;** a bond opening one sleeper's places to another; a Park held up by many minds and
+    its wall keeping writing; print swimming in his own places.
+47. **The abilities placed by folder** (§5.6), and the two schools on the board.
+48. **The voice and its three stages,** and Wren's end.
+49. **Ben's ends, Ben's mother, and the woman on the Lot** (M-4).
+50. **The program:** its name, timing a night by breath, the six o'clock call, a page a success. And the names: Elias
+    Wren [E], Walter Haines, Ben, `quietlot` [E], the Lot, the General.
+51. **E's proposals used as fact throughout:** the readings of his places, the seller's and Ben's lines, the notes.
+52. **The hunter's three behaviours at 12-10:** ideas of his, none ruled.
 
 ## §13.2 Care
 
@@ -2684,7 +2734,7 @@ had left off. They are in it now.
   is his to judge.
 - **"Dad." at LN-10** is the line most at risk. It is given no reward and no punishment in the moment. He is saved after
   it exactly as after the others.
-- **The empty room** is a boy who cannot be woken. It is over by noon, and the game says why.
+- **The empty room** is a boy who does not know his mother's knock. It lasts until one thing is handed back.
 - **A boy of fifteen lies in a hospital,** for days or to the end. The game says plainly that he took nothing.
 - **Wren's offer** (15-13) is spoken by the one voice in the game that is lying, and the game shows that it is (15-11,
   21-8).
@@ -2724,10 +2774,20 @@ had left off. They are in it now.
   back in a new form. The worst: the hunter's origin broke the story's own two rules; nothing could happen to the boy;
   the last night's rule contradicted itself; the boy's one mistake was cancelled by a later table; the cheques were open
   in name only; and the previous owner built everything before he had a reason to.
-- **This revision** (05:1x) is the answer to that second read. What changed: the Study woke everyone at ten minutes, so
-  nobody in it was ever saved; a sleeper with nothing left does not wake, and that can happen to the boy; the overstep
-  is holding on to a sleeper who is being called home; the dark can hold nothing in the open, which is why the last
-  morning returns what it returns; the boy plays each folder by choice; Ben goes in only if he is sent the program; his
+- **This revision** (05:1x) is the answer to that second read. What changed: the Study woke everyone at ten minutes, so its
+  protocol never let anyone be saved; a sleeper with nothing left does not wake, and that can happen to the boy; the overstep
+  is holding on to a sleeper who is being called home; the dark, in that form, could hold nothing in the open, which was why the last
+  morning returned what it returned; the boy plays each folder by choice; Ben goes in only if he is sent the program; his
   mother reads the sheet; there are two kinds of cheque; and each thing of his father's comes back with one line.
-- **Not yet read by anyone but its writer in this form.**
+- **A third pair read the revision** (05:4x). The checker: 281 marks of his words, no misquotation; every weekday,
+  age, span and count right; thirty-eight contradictions, most of them small. The cold reader: of sixty-seven faults
+  in the second draft, forty-five fixed, four still there, eighteen in a new form. What stood: the last night broke
+  its own physics (the dark "cannot come out" and then came out); the empty room was a retry with no end and no logic;
+  how long the dark holds a thing had four values; and "You're not him" rested on a rule the boy broke in his own
+  notebook.
+- **Patched in place at 05:5x.** The last night is now a night like any other that begins awake, in which a catch
+  holds him until his body calls. What comes home on the last morning is decided by what he says. The previous owner
+  does not come back. A loop needs his fear, and comes apart when it meets him unafraid. The empty room is a boy who
+  has lost everything of his father and does not know his mother's knock; he always wakes, as in his own design.
+- **That patch has not been read by anyone but its writer.**
 
