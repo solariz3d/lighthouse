@@ -1927,15 +1927,13 @@ fn fresh_look(ended: bool, newer: bool, open: Option<&[String]>, box_empty: bool
     }
 }
 
-/// L368 piece 2: a builder's hand-back ring retires it (plan :47, :50). Called after a delivered ring in both ring executors. A
-/// hand-back is told from a question by the L218 cut's own rule (`fresh_start::is_handback_ring` is `cut_at_handback::at_ring`). Returns
-/// true when the ring retired the pane, and the caller then skips the L218 cut: retire wins (the session is ending anyway).
+/// L368 piece 2: a builder's hand-back ring retires it, in both ring executors. A hand-back is told from a question by the L218 cut's
+/// own rule (`fresh_start::is_handback_ring`). True when the ring retired the pane: the caller then skips the L218 cut.
 ///
-/// The marker is written at once, so a pane whose app closes before its turn ends still wakes fresh. Then, on its own thread, the
-/// ringing turn is waited out exactly as the cut waits for it, with the pane's deliveries held in the cut's own `pending_cuts` (a
-/// dispatch never lands in a session being retired), and the pane is started fresh on its own id (`builder_respawn_fresh`). A turn that
-/// never ends, newer work, a run of its own or a draft left in its box (`fresh_look`) withdraws the marker, with a row. The fixed seats are never retired here: they
-/// retire at lap close and at the end of the sitting (the librarian rings `call_chair` too). Off under `"intake": "full"`.
+/// The marker is written at once, so a pane whose app closes before its turn ends still wakes fresh. Then the ringing turn is waited
+/// out as the cut waits for it, deliveries held in `pending_cuts`, and the pane starts fresh on its own id. A turn that never ends,
+/// newer work, a run of its own, a draft in its box (`fresh_look`) or a start called off withdraws the marker, with a row. The fixed
+/// seats are never retired here: lap close and the end of the sitting are theirs. Off under `"intake": "full"`.
 fn fresh_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
     const HOW: &str = "fresh at hand-back";
     if !fresh_start::enabled(fs::read_to_string(config_path()).ok().as_deref()) || !fresh_start::is_handback_ring(text) {
@@ -1996,7 +1994,9 @@ fn fresh_after_ring(app: &AppHandle, letter: &str, text: &str) -> bool {
                     Ok(true) => "started fresh on its own id (same letter); its thread is in the attic".to_string(),
                     Ok(false) => "its transcript could not be moved aside, so it RESUMED (see persist.log)".to_string(),
                     Err(e) => {
-                        // The error says what became of the pane and of what waits for it, so the line below, with its tail, is not said.
+                        // The error says what became of the pane, so the line below is not said. Called off, its session runs on, and a
+                        // marker left standing would set aside the work it does from here at its next start.
+                        if e.starts_with("left running as it was") { fresh_start::unmark(&data_dir(), &pane) }
                         cut_release(&pane, gen);
                         chair_audit(&a, format!("{HOW} -> {letter}: {e}"));
                         return;

@@ -3570,19 +3570,12 @@ const LIBRARIAN_MAP_LETTER: &str = "M";
 /// THE SHELF THE SEAT ACTUALLY RECEIVES -- bounded by `LIBRARIAN_INTAKE_LIMIT`, by construction,
 /// with nothing outside the binary able to raise it.
 ///
-/// WHY THIS EXISTS. Until 2026-09-01 the shelf's only bound was `librarian_budget()`, a constant
-/// unrelated to the intake cap, and between 06:11 and 07:45 the single thing keeping this seat
-/// alive was `$env:CONSONANCE_LIBRARIAN_BUDGET = '0'` on line 120 of `launch.ps1`. A ceiling that
-/// lives in a launcher script is not a ceiling: start the app any other way and the seat dies
-/// again. (It also leaked -- every pane inherits the launcher's environment, so `cargo test --bin
-/// consonance` run from inside any Consonance pane was 348/3 at HEAD while CI saw 351/0. A
-/// mitigation in the environment is never only where you put it.)
+/// WHY THIS EXISTS. Until 2026-09-01 the shelf's only bound was a constant unrelated to the intake cap, and what kept this seat
+/// alive was an environment variable set in `launch.ps1`: started any other way the seat died, and every pane inherited the variable,
+/// so the tests failed inside a pane and passed in CI.
 ///
-/// TWO PASSES, AND THE FIRST ONE IS THE POINT. The floor -- the fixed head, the shelf headers and
-/// the index of every path -- is not budgetable: those bytes are spent whatever we carry. So run
-/// the walk at budget 0 to MEASURE the floor rather than estimate it, and give the bodies what is
-/// left. The estimate is what the old code never had, and estimating it is how a bound like this
-/// goes quietly wrong.
+/// TWO PASSES. The floor -- the fixed head, the shelf headers and the index of every path -- is spent whatever we carry, so the walk
+/// runs at budget 0 to MEASURE it, never to estimate it, and the bodies get what is left.
 ///
 /// THE BOUND IS CONSERVATIVE, DELIBERATELY. `corpus_shelf_at(b)` is at most `floor + b` bytes:
 /// carrying a file ADDS its body and REMOVES its index line, so the delivered shelf is a little
@@ -3625,6 +3618,8 @@ enum OriginSeen {
 enum BuiltFrom {
     Checkout { sha: String, branch: String, origin: OriginSeen },
     NotACheckout,
+    /// git did not say; its own words
+    NotChecked(String),
 }
 
 /// The stamp line, a pure function of what was read. Ends in a blank line so the intake's own first heading follows.
@@ -3641,6 +3636,7 @@ fn shelf_stamp_line(built: &str, machine: &str, from: &BuiltFrom, pull: &str) ->
             };
             format!("Built {built} on {machine} from HEAD {sha} ({branch}). {o}")
         }
+        BuiltFrom::NotChecked(e) => format!("Built {built} on {machine}: HEAD and origin not checked: {e}."),
         BuiltFrom::NotACheckout => format!("Built {built} on {machine}: not a checkout."),
     };
     format!("{what} {pull}\n\n")
@@ -3769,7 +3765,11 @@ fn ls_remote_cached(repo: &Path, branch: &str) -> Result<Option<String>, String>
 /// What the shelf was built from: HEAD and its branch, read now, and where origin stands, asked of origin. `use_cache`
 /// false is the `_at` form the tests drive on a clone, bypassing the 60 s ls-remote cache.
 fn shelf_built_from_at(repo: &Path, use_cache: bool) -> BuiltFrom {
-    let Ok(head) = git_out(repo, &["rev-parse", "HEAD"], STAMP_GIT_BOUND) else { return BuiltFrom::NotACheckout };
+    let head = match git_out(repo, &["rev-parse", "HEAD"], STAMP_GIT_BOUND) {
+        Ok(h) => h,
+        Err(e) if e.contains("not a git repository") => return BuiltFrom::NotACheckout,
+        Err(e) => return BuiltFrom::NotChecked(e),
+    };
     let head = head.trim().to_string();
     let sha = git_out(repo, &["rev-parse", "--short", "HEAD"], STAMP_GIT_BOUND)
         .map(|s| s.trim().to_string())

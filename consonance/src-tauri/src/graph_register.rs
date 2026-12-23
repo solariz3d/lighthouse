@@ -403,6 +403,59 @@ pub fn register_graph_here(rel: &str, now: u64) -> Result<String, String> {
     register_at(root.as_deref(), rel, ledger.as_deref(), &data, now, &mut git)
 }
 
+/// What a root delivery's reply says when a root's packet cannot go. seats.rs `dispatched` reads it: the chair is not done with the lap.
+pub const ASLEEP: &str = "NOT DELIVERED";
+
+/// The roots with no delivery and no green under this registration whose pane does not answer to `awake`: "id (pane X)". PURE.
+pub fn roots_asleep(g: &crate::graph::Graph, ledger: &str, digest: &str, awake: &dyn Fn(&str) -> bool) -> Vec<String> {
+    crate::graph::roots(g)
+        .into_iter()
+        .filter(|n| !crate::graph::join_fired(ledger, &g.lap, &n.id, digest) && !crate::graph::already_green(ledger, &g.lap, &n.id, digest))
+        .filter(|n| !awake(&n.pane))
+        .map(|n| format!("{} (pane {})", n.id, n.pane))
+        .collect()
+}
+
+/// The reply with the roots that got nothing named on its end, and the way to send them. PURE.
+pub fn with_the_asleep(reply: String, asleep: &[String]) -> String {
+    if asleep.is_empty() {
+        return reply;
+    }
+    format!(
+        "{reply}\n{ASLEEP}: {}. No such pane is awake, so the packet did not go and nobody else is told. Open the pane, then register the \
+         same graph again: only what did not go out is sent.",
+        asleep.join(", ")
+    )
+}
+
+/// `graph::deliver_roots_exec`'s reply, with the panes that are not awake named. A refusal delivered nothing and is passed on as it is.
+pub fn naming_the_asleep(app: &tauri::AppHandle, lap: &str, reply: String) -> String {
+    use tauri::Manager;
+    if !crate::dispatched(&reply, lap) {
+        return reply;
+    }
+    let read = || -> Result<(crate::graph::Graph, String, String), String> {
+        let data = crate::data_dir();
+        let text = |p: std::path::PathBuf| std::fs::read_to_string(&p).map_err(|e| format!("{} could not be read ({e})", p.display()));
+        let reg = crate::graph::registrations(&text(data.join(REGISTRY))?).into_iter().find(|r| r.lap == lap).ok_or("no registration")?;
+        let root = crate::repo_root().ok_or("no checkout")?;
+        Ok((crate::graph::parse_graph(&text(root.join(&reg.path))?)?, text(data.join("lap.jsonl"))?, reg.digest))
+    };
+    let (g, ledger, digest) = match read() {
+        Ok(r) => r,
+        Err(why) => return format!("{reply}\nWhich panes are awake was not checked: {why}. The board has a row for each root."),
+    };
+    let letters = crate::read_letters();
+    // as the delivery's own door asks it (graph.rs `deliver_to_pane`): in the pane list with its child running, or being started again
+    let awake = |letter: &str| {
+        letters.iter().find(|(_, l)| l.eq_ignore_ascii_case(letter.trim())).is_some_and(|(id, _)| {
+            let listed = crate::harvest_guard::recover(app.state::<crate::Panes>().0.lock()).contains_key(id);
+            crate::respawning(id) || crate::seat_awake(listed, crate::exit_gate_for(app, id))
+        })
+    };
+    with_the_asleep(reply, &roots_asleep(&g, &ledger, &digest, &awake))
+}
+
 // ── D739 (O): A PACKET ASKS A NODE TO WRITE ONLY WHAT ITS GATES LET IT WRITE ─────────────────────────────────────────────────────
 // Three reds of one class (loop/cause_d738_stall_2026-12-19.md :15): L391 names and D738 floor (a new source file, MAP.md in no
 // allow; graph_gates.rs `map_by_hand_back` answers those) and D738 trim2 (the packet at 90ff3215f told every builder to write
