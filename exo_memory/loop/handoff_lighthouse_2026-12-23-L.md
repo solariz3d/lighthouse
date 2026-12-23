@@ -72,4 +72,4 @@ His word, 07:14: "you have half an hour more before we need to stop, so perhaps 
 ## At the close
 - **Installed on L:** T-180 e83dee3, exe fbe3177a3387758f, 79,404,032 B, 2026-12-23 07:20, read from the file. The one before it is kept beside it. Not opened on a screen by any seat.
 - **On GitHub, seen from here 07:20 to 07:23:** T-180 main e83dee3 and the three branches above; the private bundle.
-- The record of the landing is `handback/p-l404-land-R_2026-12-23.md`, Harmonia's, pushed last.
+- The record of the landing is `handback/p-l404-landing-R_2026-12-23.md`, Harmonia's, pushed last.
