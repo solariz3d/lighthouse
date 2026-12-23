@@ -113,11 +113,13 @@ async function install({ served }) {
   S.plant = (what, ms) => { S.clear(); if (what === 'script') { S.script = ms; return true; } if (!S.burn || !S.count) return false; S.burn.set(S.count); S.card = true; return true; };
   S.calibrate = async (ms, n) => {
     if (!S.burn) return null;
-    const mid = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)], whole = async (c) => { S.burn.set(c); S.card = c > 0; const r = await S.take({ n, warm: 6 }); S.card = false; return mid(r.whole); };
+    const mid = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)], whole = async (c) => { S.burn.set(c); S.card = c > 0; const r = await S.take({ n, warm: 4 }); S.card = false; return mid(r.whole); };
+    // what c rounds add by the wall clock: the frame with the square against the frame without, three times in turn, the middle answer
+    const added = async (c) => { const d = []; for (let k = 0; k < 3; k++) { const off = await whole(0); d.push((await whole(c)) - off); } return mid(d); };
     await whole(1);   // its pipeline built
-    let c = 64, d = (await whole(c)) - (await whole(0));
-    for (let k = 0; k < 12 && d < ms / 3; k++) { c *= 4; d = (await whole(c)) - (await whole(0)); }
-    for (let k = 0; k < 4 && Math.abs(d - ms) > 0.05 * ms; k++) { c = Math.max(1, Math.round(c * ms / Math.max(d, ms / 20))); d = (await whole(c)) - (await whole(0)); }
+    let c = S.count || 4096, d = await added(c);   // at a second place, from the first place's answer
+    for (let k = 0; k < 10 && d < ms / 3; k++) { c *= 4; d = await added(c); }
+    for (let k = 0; k < 4 && Math.abs(d - ms) > 0.05 * ms; k++) { c = Math.max(1, Math.round(c * ms / Math.max(d, ms / 20))); d = await added(c); }
     S.count = c; return { rounds: c, wall: d };
   };
   return { clock, three: !!THREE, burn: !!S.burn, noBurn: S.noBurn || null };
@@ -142,6 +144,7 @@ async function opening(root, { inputs, log }, { id, what, patches = [], full }) 
       await take('nothing', 'nothing');
       if (full && plant) {   // first, before any row of the table is taken: a sheet that cannot show these says nothing by the rest
         const cal = how.burn ? await page.evaluate((ms, f) => window.__sheet.calibrate(ms, f), plant, Math.min(n, 20)) : null;
+        if (cal) log(`  the cost planted on the card at ${P.what}: ${cal.rounds} rounds of its sum, ${cal.wall.toFixed(2)} ms by the wall clock`);
         await take('nothing', 'nothing');
         for (const [kind, name] of [['script', 'a cost planted in script'], ['card', 'a cost planted on the card']]) {
           if (!(await page.evaluate((x, ms) => window.__sheet.plant(x, ms), kind, plant))) { missing.push({ id: 'planted-' + kind, what: name, why: how.noBurn || 'this hub gives no way to draw it' }); continue; }

@@ -79,7 +79,7 @@ async function run({ inputs, out, log }) {
       if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
       log(`${path.basename(root)}: the cost sheet, ${inputs.frames} frames a row${Number(inputs.plant) ? ', ' + inputs.plant + ' ms planted' : ''}`);
       const raw = await cost.sheet(root, { inputs, log }), table = S.table(raw), name = roots.length > 1 ? 'sheet-' + path.basename(root) : 'sheet', said = S.text(table), faults = [...new Set(raw.openings.flatMap((o) => o.errors || []))];
-      fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify({ settings: inputs, checkout: root, at: new Date().toISOString(), raw, table }, null, 1)); fs.writeFileSync(path.join(out, name + '.txt'), said + '\n');
+      fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify({ settings: inputs, checkout: root, at: new Date().toISOString(), card: gpu(), raw, table }, null, 1)); fs.writeFileSync(path.join(out, name + '.txt'), said + '\n');
       said.split('\n').forEach((l) => log(l)); faults.slice(0, 5).forEach((e) => log('  FAULT ' + e));
       if (faults.length || (table.planted && !table.planted.ok)) bad = 1;
     }
