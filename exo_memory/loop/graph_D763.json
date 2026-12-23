@@ -5,10 +5,10 @@
  },
  "nodes": [
   {
-   "id": "fix",
+   "id": "fix2",
    "pane": "A",
-   "packet": "exo_memory/loop/packet_d763_fix_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d763-fix-A_2026-12-22.md",
+   "packet": "exo_memory/loop/packet_d763_fix2_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d763-fix2-A_2026-12-22.md",
    "allow": [
     "consonance/**",
     "exo_memory/**"
@@ -18,10 +18,10 @@
    ]
   },
   {
-   "id": "read",
+   "id": "read2",
    "pane": "E",
-   "packet": "exo_memory/loop/packet_d763_read_2026-12-22.md",
-   "handback": "exo_memory/handback/p-d763-read-E_2026-12-22.md",
+   "packet": "exo_memory/loop/packet_d763_read2_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d763-read2-E_2026-12-22.md",
    "allow": [
     "exo_memory/**"
    ],
@@ -30,8 +30,8 @@
  ],
  "edges": [
   {
-   "from": "fix",
-   "to": "read",
+   "from": "fix2",
+   "to": "read2",
    "gates": [
     "lap",
     "digest",
