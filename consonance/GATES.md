@@ -276,6 +276,7 @@ read: put `[interrupt]` in the ring's text; it passes and is recorded.
 (`missing`, `own-append` when the seat's own append outdated an earlier whole open, `not-first`, `interrupt`, `subagent`,
 `nothing-required` with its skips `no-note`, `no-handoff`, `no-machine`). The row is written before a refusal; a refusal that cannot be
 recorded is not given. `node wake-gate.js --replay <transcript.jsonl>` counts how every ring in a transcript would have been decided.
+A note that is there and cannot be read is recorded as kind `unreadable` with the file named, not as `satisfied` (D774); the ring still goes through.
 
 **To turn it off:** remove the `wake-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 
@@ -613,7 +614,7 @@ address of the account signed in on this machine. A command lands in transcripts
 outside service. The address is read from Claude Code's own account file each time and is written nowhere: not in the refusal, not in
 `<data>/address-gate.jsonl`, not in the repository.
 
-**It fails closed.** When the account file cannot be read, a command holding any mail address is refused, except `git@` and
+**It fails closed.** When the account file cannot be read, or one of two is there and cannot be read (D774), a command holding any mail address is refused, except `git@` and
 `noreply@` ones. A command with no address in it passes.
 
 **How to answer it:** leave the address out. A tool that needs it should read it from its own settings. If a command truly has to
