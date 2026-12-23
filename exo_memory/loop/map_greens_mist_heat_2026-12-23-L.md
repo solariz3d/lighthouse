@@ -12,7 +12,7 @@
 - A1 First the test that shows it: one group, one camera just inside and just outside the switch, two pictures. The green's share of pixels, its brightness and its shadow jump now; after the fix they do not.
 - A2 Every leaf drawn to at least 160 m, about three times today's.
 - A3 No switch at all past that. The leaves are already in shuffled order, so any first part is a fair sample: draw fewer little by little as the distance grows, and let those left grow a little to match.
-- A4 The same look at the other plain swaps in green: the tower's tufts at 45 m, the farms' trees and the grandstand's at 170 m, and the desert shrubs' 22 m fade.
+- A4 The same look at the other plain swaps in green: the grandstand's tufts at 45 m (areas/grandstand/index.js:27), the farms' trees and the tower's tufts at 170 m (areas/solartower/block.js:50; the chair caught these two swapped here), and the desert shrubs' 22 m fade.
 - A5 Cost: 14 cars, 481,038 triangles whole against 151,039 thinned. Time it on the bench, before and after.
 
 **Standard way:** Pixar's "stochastic simplification" (Cook and others, 2007): take a random part away and enlarge the rest; on The Good Dinosaur the share followed the distance smoothly. From a search's summary; the paper itself would not open for the helper.
