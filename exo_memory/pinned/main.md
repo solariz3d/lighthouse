@@ -15,7 +15,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 ## Graph and dispatch lessons (each one cost a replan)
 - A builder's BASE line is its own worktree at the graph's base sha, never C:/Consonance/lighthouse.
-- **Allow lists: `dir/**/*.js`, never `dir/**`, on any node the map gate can reach** (graph_gates.rs `may_write_map`: `dir/**` "may write a MAP.md", so the hand-back's lines are not read; two reds on L403). `dir/` matches nothing. My generator checks this with a control: gen404.js in the scratchpad, or copy its last 20 lines.
+- **Allow lists: `dir/**/*.js`, never `dir/**`, on any node the map gate can reach** (graph_gates.rs `may_write_map`: `dir/**` "may write a MAP.md", so the hand-back's lines are not read; two reds on L403). `dir/` matches nothing. My generator checks this with a control: loop/handoff_chair_2026-12-23-L_files/make_graph_and_packets_L404.js, near its end.
 - Check every sink against every land_gate. `tests` needs real JS tests; map and scope need a BASE worktree. A trial that must not land gets no BASE line for its branch.
 - Run each list against what the node will write: hand-back, evidence, map line, mutants scripts, baselines, counts.
 - A red I accept goes into the landing packet by name BEFORE the last hand-on, or the ring says "land NO code".
@@ -24,16 +24,17 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - Two packets never share a name: the landing packet is packet_<lap>_landing_.
 - Read main's newest commit AND the queue just before registering: his word has changed a map while I wrote.
+- A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
-## State, 12-23 05:4x L
-- **D760 landed on L; L403 filed** (30a956706; T-180 935f8ec installed on L): the green thins little by little to 160 m, the cost sheet, 63 idle shots, the rail gap. The green cost frames on one round: 9.1 to 10.4 ms typical in the turn.
-- **L404 running: the free speed,** toward his 05:09 goal of above 360 in the hub and in the game. Graph and packets 03924386e, start note loop/start_smooth_2_2026-12-23-L.md. O still, B send, A order, P samepics then free (the join), E lanes, C palms (does not land). Landing packet written: packet_l404_landing_. Hand-backs by 07:00, pushed by 07:45, L off at 08:00. If a builder never comes, free (P) is never delivered: ring P with what is in.
-- After L404: **the pack** (far places joined, repeats as lists), shaped by C's count. `FULL` 160 or 110 is his, on E's figures and pictures.
+## State, 12-23 07:2x L, closing for D
+- **His 07:14: finish what is moving, start nothing, hand to D.** Mine is loop/handoff_chair_2026-12-23-L.md, beside the librarian's handoff_lighthouse_2026-12-23-L.md. Read both first.
+- **L403 filed. L404, the free speed, is on T-180 main e83dee3** with the librarian's four hub fixes: a frame in the turn 11.1 and 12.0 ms to 7.3 and 7.3 (before the four fixes went in; not timed since). The install on L and the landing record are Harmonia's: handback/p-l404-land-R_2026-12-23.md. The ledger row is filed on the librarian's all-clear.
+- **Next lap, not planned: the pack** (far places joined, repeats as lists), map loop/map_few_masters_many_copies_2026-12-23-L.md, his target for the laptop 240. It starts from c-l404-palms 877ffd1 and takes lib-roof-bays dc592fb (his yes 07:10). Time the hub first.
 - Small row for the next lighthouse lap: the map gate reads the hand-back's MAP.md lines whatever the allow list says (LIB's ruling, collate_l403).
 
 ## Waiting on his word (not routed)
-- The curved ramp, lib-ramp-curve 8b9395c. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
+- FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The curved ramp, lib-ramp-curve 8b9395c, which now clashes with the new bays. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
 - worktrees_dirs; raw pane log trim; programs left running when a seat closes; Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48).
 - backup/pre-redact-73e1429: never push; keep or delete is his. The exe backup of L402 and 60 older ones, 1,083 MB; C:\consonance-scratch\.build\R, 7.7 GB.
 - D's state push is blocked by size: board.jsonl was 226 MB on 12-22, GitHub refuses over 100; board-compact.js needs the app closed.

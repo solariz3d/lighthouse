@@ -1,0 +1,9 @@
+frozen: {"all":7970,"held":4773,"tops":233,"names":["hub-floor","hub-room","hub-shell","hub-roof","hub-roads","hub-garden","desert-land","desert-roads","desert-lake","wild-creosote-#","wild-bursage-#","wild-grass-#","wild-joshua-#","wild-stone-#","wild-shade","desert-tower","desert-heliostats-0","desert-heliostats-1","desert-heliostats-2","desert-posts-0","desert-posts-1","desert-posts-2","desert-fence-0","desert-fence-1","desert-fence-2","area-dam","area-grandstand","area-cliffs","area-nuclear","area-base"],"passed":["hub-floor","Mesh","hub-room","hub-shell","hub-roof","hub-roads","hub-garden","Object3D","desert"]}
+hub {"off":{"render":10.5,"whole":20.3,"draws":400},"on":{"render":7.9,"whole":17,"draws":400},"fallOfMedians":24.8,"medianOfPairFalls":25.51,"pairs":60,"same":{"worst":0,"who":"","differ":0,"of":7970}}
+outside {"off":{"render":12.4,"whole":22.4,"draws":707},"on":{"render":10.1,"whole":20.1,"draws":707},"fallOfMedians":18.5,"medianOfPairFalls":18.64,"pairs":60,"same":{"worst":0,"who":"","differ":0,"of":7970}}
+map {"off":{"render":20.2,"whole":34.7,"draws":1624},"on":{"render":17.6,"whole":32.3,"draws":1624},"fallOfMedians":12.9,"medianOfPairFalls":12.76,"pairs":60,"same":{"worst":0,"who":"","differ":0,"of":7970}}
+moving {"cars":14,"moved":1}
+frozen at the end: [33m4773[39m of [33m7970[39m
+page errors: [33m0[39m 
+
+rc 0
