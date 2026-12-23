@@ -94,6 +94,7 @@ His words whole are in `librarian/2026-12-23.laptop.md`. Pages, his only: "The h
 - **T6** Every ditch runs downhill to the river. *A test, red on a planted flat metre.*
 - **T7** About 700 lamps, and only the nearest few light the road; the rest are a glow. Their row is on the cost sheet.
 - **T8** The Ring's water: no part of it leaves the road's surface before the pool, seen from the drive, from inside and from the air.
+- **T10** (his, 07:07 and 07:10: "do it right for next maps and all parking spaces", "there are multiple parking lots on desert too") Every car park here is drawn for a T-180: a bay 4.2 by 6.9 m or more, a lane of 7 m between rows. That is the motel, the two or three stations where a car stops, the drive-in, and the car park at the head of the canyon road, whose flat ground must be cut for that size from the start (G1 holds it). *A test that reads the bays of every place, red on one planted road-car bay.*
 - **T9** At least six idle shots of the drive and the Ring land with them (`drive5.py` views i1 to i6).
 
 **Wrong if**

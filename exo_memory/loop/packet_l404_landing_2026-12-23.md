@@ -39,7 +39,7 @@ If free is HOLD or RED, or never came: none of the free speed lands on T-180; `l
 Build and install T-180 main when no `t180-track-builder.exe` is running; never close it. Keep a copy of the present program beside it first. If it is open, leave the build ready and say so. No public release. Nothing on D.
 
 ## Leave nothing behind
-Once a branch is on GitHub or in main, its worktree under `C:/consonance-scratch/` named `*-l404-*` goes, and so do the `*-l404-out` folders; the same for E's `e-l403-*`, which were kept for this run. The worktree `lib-hub-theme` (it stands on `lib-sheets-lie`) goes too once that is in main. `c-l404-palms` stays. Before removing one, look in it: no uncommitted work, and no junction or link (a removal follows a link and empties what it points to). Everything else there is somebody else's.
+Once a branch is on GitHub or in main, its worktree under `C:/consonance-scratch/` named `*-l404-*` goes, and so do the `*-l404-out` folders; the same for E's `e-l403-*`, which were kept for this run. The worktree `lib-hub-theme` stays (07:12: it stands on `lib-roof-bays` now, and the librarian works in it). With main, push the branches `lib-roof-bays` 6641197 and `lib-ramp-curve` 8b9395c to origin, not merged. `c-l404-palms` stays. Before removing one, look in it: no uncommitted work, and no junction or link (a removal follows a link and empties what it points to). Everything else there is somebody else's.
 
 ## READ FIRST (paths under `exo_memory/`)
 1. His words, above, and `loop/start_smooth_2_2026-12-23-L.md`, where they stand.
