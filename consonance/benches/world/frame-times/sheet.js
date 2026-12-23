@@ -1,5 +1,6 @@
 'use strict';
 /* The cost sheet's arithmetic: what each thing in the hub costs = the frames with nothing switched off, less the frames with that thing off.
+ * A row may bring its own frames with nothing off (base), taken in pairs with its own: then it is set against those, pair by pair, and against no other row.
  * No browser and no files here, so it can be tested by hand-made numbers. A number that could not be read is null all the way through, never 0. */
 const COLS = ['script', 'card', 'whole'], SHARE = 0.2;   // a planted cost must come back within this share of its size
 const r2 = (x) => (x === null ? null : Math.round(x * 100) / 100 + 0);   // + 0 turns -0 into 0
@@ -17,17 +18,23 @@ const isNothing = (r) => r.id === 'nothing', nothings = (place) => (place.rows |
 /** The medians of one column over some rows, or null when any of them was not read. */
 const medians = (rows, c) => { const m = rows.map((r) => median(r[c])); return m.length && !m.includes(null) ? m : null; };
 
+/** Frames taken in pairs: the middle of the differences, pair by pair, so what came and went while the row was taken falls out. */
+const pairwise = (a, b) => (!a.length || !b.length ? null : a.length === b.length ? median(a.map((x, k) => x - b[k])) : median(a) - median(b));
+
 function baseOf(place) {
   const n = nothings(place);
   return { ...each((c) => r2(median(medians(n, c)))), draws: n[0]?.draws ?? null, triangles: n[0]?.triangles ?? null };
 }
 function noiseOf(place) {   // how far the frames move when nothing at all was changed
   const n = nothings(place);
+  if (n.some((r) => r.base)) { const c = n.map((r, i) => costOf(n, i)); return each((k) => (c.some((x) => x[k] === null) ? null : r2(Math.max(...c.map((x) => Math.abs(x[k])))))); }   // taken in pairs: what switching off nothing came out as, at its worst
   return each((c) => { const m = medians(n, c); return m && m.length > 1 ? r2(Math.max(...m.slice(1).map((x, i) => Math.abs(x - m[i])))) : null; });
 }
 /** One row's cost against the 'nothing' rows either side of it, so a machine that slows down as it goes is not taken for a cost. Null with none beside it. */
 function costOf(rows, i) {
-  const row = rows[i], sides = [rows.slice(0, i).findLast(isNothing), rows.slice(i + 1).find(isNothing)].filter(Boolean);
+  const row = rows[i];
+  if (row.base) return { ...each((c) => r2(pairwise(row.base[c] || [], row[c] || []))), draws: minus(row.base.draws, row.draws), triangles: minus(row.base.triangles, row.triangles), bytes: row.bytes || 0 };
+  const sides = [rows.slice(0, i).findLast(isNothing), rows.slice(i + 1).find(isNothing)].filter(Boolean);
   if (!sides.length) return null;
   const cost = each((c) => { const m = medians(sides, c); return r2(minus(m && m.reduce((a, b) => a + b, 0) / m.length, median(row[c]))); });
   return { ...cost, draws: minus(sides[0].draws, row.draws), triangles: minus(sides[0].triangles, row.triangles), bytes: row.bytes || 0 };
@@ -37,7 +44,7 @@ function placeOf(place, later) {
   const raw = place.rows || [], base = baseOf(place), noise = noiseOf(place), missing = [...(place.missing || [])], rows = [], cost = new Map();
   const add = (id, what, c, more = {}) => rows.push({ id, what, ...c, quiet: c.whole !== null && noise.whole !== null && Math.abs(c.whole) <= noise.whole, part: null, opening: false, ...more });
   raw.forEach((r, i) => { if (isNothing(r)) return; const c = costOf(raw, i); if (c) cost.set(r, c); else missing.push({ id: r.id, what: r.what, why: 'no frames with nothing switched off beside it' }); });
-  const things = [...cost.keys()].filter((r) => r.kind !== 'planted'), named = (id) => things.find((r) => r.id === id);
+  const things = [...cost.keys()].filter((r) => r.kind !== 'planted' && !r.opening), named = (id) => things.find((r) => r.id === id);
   for (const r of things) {
     const [, stem, half] = /^(.+)-(off|plain)$/.exec(r.id) || [], c = cost.get(r), split = { id: stem + '-glass', what: r.what + ', split into glass and shapes' };
     if (!stem) add(r.id, r.what, c);
@@ -59,6 +66,8 @@ function placeOf(place, later) {
     const b = baseOf(p), c = { ...each((k) => r2(minus(base[k], b[k]))), draws: minus(base.draws, b.draws), triangles: minus(base.triangles, b.triangles), bytes: 0 };
     if (o.id === 'again') noiseOpenings = each((k) => (c[k] === null ? null : Math.abs(c[k]))); else costs.push([o, c]);
   }
+  // the same, where the second opening's frames were taken in pairs with this one's and stand among its rows
+  for (const r of [...cost.keys()].filter((x) => x.opening)) { const c = cost.get(r); if (r.id === 'again') noiseOpenings = each((k) => (c[k] === null ? null : Math.abs(c[k]))); else costs.push([r, c]); }
   const still = noiseOpenings ? noiseOpenings.whole : null;
   for (const [o, c] of costs) add(o.id, o.what, c, { opening: true, quiet: c.whole !== null && still !== null && Math.abs(c.whole) <= still });
   const heaviest = rows.filter((r) => !r.part && !r.quiet && r.whole > 0).sort((a, b) => b.whole - a.whole).slice(0, 3).map(({ id, what, script, card, whole }) => ({ id, what, script, card, whole }));

@@ -192,3 +192,28 @@ test('the last line of the text says whether the planted costs held', () => {
   assert.strictEqual(good.at(-1), 'THE PLANTED COSTS: held');
   assert.strictEqual(text(plants({ script: [7.8, 8, 12.8] })).split('\n').at(-1), 'THE PLANTED COSTS: NOT held');
 });
+
+// ---- frames taken in pairs ----
+const pair = (id, base, own, more = {}) => ({ id, what: 'the ' + id, script: own, card: own, whole: own, draws: 90, triangles: 900000, base: { script: base, card: base, whole: base, draws: 100, triangles: 1000000 }, ...more });
+
+test('a row that brings its own frames with nothing off is set against them pair by pair, so a slow spell in the middle of it is no cost', () => {
+  const p = first([pair('nothing', [10, 10, 10], [10, 10, 10]), pair('mirror', [10, 10, 30, 30, 30], [9, 9, 9, 29, 29])]);
+  assert.deepStrictEqual([get(p, 'mirror').whole, get(p, 'mirror').draws, get(p, 'mirror').triangles], [1, 10, 100000]);
+});
+
+test('with pairs, the noise is the worst that switching off nothing came out as', () => {
+  const p = first([pair('nothing', [10, 10, 10], [9.7, 9.7, 9.7]), pair('a', [10, 10, 10], [9.6, 9.6, 9.6]), pair('nothing', [10, 10, 10], [10.5, 10.5, 10.5]), pair('b', [10, 10, 10], [8, 8, 8])]);
+  assert.deepStrictEqual([p.noise.whole, get(p, 'a').quiet, get(p, 'b').quiet], [0.5, true, false]);
+});
+
+test('a second opening taken in pairs with the first is a row of its own, and the opening that changed nothing is its noise', () => {
+  const p = first([pair('nothing', [10, 10, 10], [10, 10, 10]), pair('smoothing', [10, 10, 10], [8, 8, 8], { opening: true }), pair('shadows', [10, 10, 10], [9.8, 9.8, 9.8], { opening: true }), pair('again', [10, 10, 10], [10.4, 10.4, 10.4], { opening: true })]);
+  assert.deepStrictEqual(p.noiseOpenings, { script: 0.4, card: 0.4, whole: 0.4 });
+  assert.deepStrictEqual(p.rows.map((r) => [r.id, r.whole, r.opening, r.quiet]), [['smoothing', 2, true, false], ['shadows', 0.2, true, true]]);
+});
+
+test('a planted cost taken in pairs is read against its own partners', () => {
+  const t = table(raw([pair('nothing', [10, 10, 10], [10.1, 10.1, 10.1]), { ...pair('planted-script', [10, 10, 10], [14, 14, 14], { kind: 'planted' }), card: [8, 8, 8], base: { script: [10, 10, 10], card: [8, 8, 8], whole: [10, 10, 10] } }, { ...pair('planted-card', [10, 10, 10], [10, 10, 10], { kind: 'planted' }), card: [12.2, 12.2, 12.2], base: { script: [10, 10, 10], card: [8, 8, 8], whole: [10, 10, 10] } }], { plant: 4 })).planted;
+  assert.deepStrictEqual(t.rows.map((r) => [r.column, r.found, r.other, r.ok]), [['script', 4, 0, true], ['card', 4.2, 0, true]]);
+  assert.strictEqual(t.ok, true);
+});
