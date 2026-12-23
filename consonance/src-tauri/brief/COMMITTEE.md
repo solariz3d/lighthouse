@@ -89,6 +89,8 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
   past jobs needed; `show <name>` lists them, `use <name>` runs it in a folder of your own seat.
   - Your variation is missing: add it to that bench, its card and its check, not to a copy.
   - Nothing fits, and it will be needed again: `bench.js new <group>/<name>`. It asks for the purpose and the variations.
+  - A heavy input it needs again (pictures, a big table) is never committed: `bench.js shelve <name> <file or folder>` stores it, sends it to the
+    private repository and names it in the card; a setting takes it as `shelf:<its name>`. Look at it first: nobody else's car or track, nothing private.
   - A true one-off needs none of this: a plain scratch folder.
   Why: seven seats wrote at least 75 scripts that break code between 12-02 and 12-22, while a shared one sat tracked and unnamed
   (2026-12-22, `exo_memory/handback/p-d762-benchread-O_2026-12-22.md`).

@@ -14,6 +14,9 @@
  *   node consonance/benches/bench.js reset <name>                     clear your station of that bench, and nothing else
  *   node consonance/benches/bench.js report                           new benches a week beside jobs a week, uses, and benches ready to put away
  *
+ * A heavy input (a folder of pictures, a big table) is not tracked: bench.js shelve puts it on the shelf and names it in the card, and any setting
+ * takes it as shelf:<name>. lib/shelf.js says how, and what is refused.
+ *
  * WHERE. Cards and scripts: consonance/benches/<group>/<name>/ (bench.json, run.js, check.test.js), tracked. Working folders:
  * <scratch root>/benches/<name>/<seat letter>/, one station per seat, so seats do not queue. Uses: <scratch root>/benches/uses.jsonl.
  * A true one-off needs none of this: a plain scratch folder is fine. */
@@ -23,6 +26,7 @@ const { spawnSync } = require('child_process');
 const scratch = require('../tools/scratch.js');
 const { pidAlive } = require('../tools/heavy-run.js');
 const { cutLinks, isLink, ownEnv, refuse } = require('./lib/tree.js');
+const shelf = require('./lib/shelf.js');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const CARDS = __dirname;
@@ -88,6 +92,8 @@ function problems(card, dir) {
     if (!set.length) p.push(at + ' (' + v.id + '): set, the settings that make it');
     for (const k of set) if (inputs && !inputs[k]) p.push(at + ' (' + v.id + '): sets ' + k + ', which is not an input');
   });
+  p.push(...shelf.problems(card.files));
+  for (const [k, f] of Object.entries(card.files || {})) for (const t of tied([f && f.file, f && f.what, f && f.ours].join(' '))) p.push('files.' + k + ' names ' + t);
   const words = JSON.stringify({ use_when: card.use_when, words: card.words, inputs: card.inputs, out: card.out, reset: card.reset, set: vs.map((v) => v && [v.id, v.what, v.set]) });
   for (const t of tied(words)) p.push('the card names ' + t + '; make it a setting');
   const f = FILE_NAMED.exec(words); if (f) p.push('the card names a file (' + f[0] + '); make it a setting');
@@ -200,11 +206,12 @@ function settings(card, given) {
 }
 const record = (benches, row) => fs.appendFileSync(path.join(benches, 'uses.jsonl'), JSON.stringify({ at: new Date().toISOString(), ...row }) + '\n');
 
-async function use(card, given, { seat, out, root, log = console.log } = {}) {
-  const inputs = settings(card, given), s = stationOf(card.name, seat, root), t0 = Date.now();
+async function use(card, given, { seat, out, root, log = console.log, shelfOpts } = {}) {
+  const asked = settings(card, given), s = stationOf(card.name, seat, root), t0 = Date.now();
   const mod = require(path.join(card.dir, 'run.js'));
   if (typeof mod.run !== 'function') throw refuse(card.name + ' has no run in its run.js');
-  claim(s, card.name, { leftIn: mod.leftIn });
+  const { inputs, drop } = shelf.resolve(card, asked, { root, log, ...shelfOpts });
+  try { claim(s, card.name, { leftIn: mod.leftIn }); } catch (e) { drop(); throw e; }
   let exit = 2, ended = false;
   try {
     const dest = path.resolve(out || path.join(s.dir, 'out', new Date().toISOString().replace(/[:.]/g, '-')));
@@ -214,6 +221,7 @@ async function use(card, given, { seat, out, root, log = console.log } = {}) {
     ended = true;
     return exit;
   } catch (e) { ended = !!e.refused; throw e; } finally {
+    const left = drop(); if (left.length) log('left behind by the heavy file, look at it: ' + left.join(', '));
     put(s, ended ? { state: 'clean', at: new Date().toISOString() } : { state: 'stopped', at: new Date().toISOString() });
     record(s.benches, { what: 'use', bench: card.name, seat, exit, seconds: Math.round((Date.now() - t0) / 1000), set: Object.keys(given) });
   }
@@ -345,13 +353,14 @@ async function cli(argv) {
   const [cmd, ...rest] = argv;
   const { o, words } = flags(rest), say = (s) => { console.log(s); return 0; };
   if (cmd === 'find') { const cards = readCards(), q = words.join(' ').trim(); if (q) recordFind(cards, q); return say(find(cards, q)); }
-  if (cmd === 'show' && words[0]) return say(show(cardCalled(words[0])));
+  if (cmd === 'show' && words[0]) { const c = cardCalled(words[0]); return say(show(c) + shelf.listed(c)); }
   if (cmd === 'use' && words[0]) { const { seat, out, ...given } = o; if (words.length > 1) throw refuse('what is ' + JSON.stringify(words[1]) + '? A value with spaces needs quotes'); return use(cardCalled(words[0]), given, { seat: seatLetter(process.env, seat), out }); }
   if (cmd === 'reset' && words[0]) return say(reset(cardCalled(words[0]).name, seatLetter(process.env, o.seat)));
   if (cmd === 'new' && words[0]) return say(make(words[0], o.card, { seat: o.seat || '' }).text);
+  if (cmd === 'shelve' && words[0] && words[1]) { shelf.shelve(cardCalled(words[0]), words[1], o, { log: console.log }); return 0; }
   if (cmd === 'check') { let bad = 0; for (const c of words[0] ? [cardCalled(words[0])] : readCards()) { const r = check(c); console.log(r.text); if (!r.ok) bad++; } return bad ? 1 : 0; }
   if (cmd === 'report') return say(reportText(report()));
-  console.error('bench.js: find [words] | show <name> | use <name> --<setting> <value> [--out <folder>] [--seat <letter>] | new <group>/<name> [--card <file>] | check [<name>] | reset <name> [--seat <letter>] | report');
+  console.error('bench.js: find [words] | show <name> | use <name> --<setting> <value> [--out <folder>] [--seat <letter>] | new <group>/<name> [--card <file>] | check [<name>] | reset <name> [--seat <letter>] | shelve <name> <file or folder> --name <n> --what <text> --ours <text> [--seconds <n>] | report');
   return 2;
 }
 module.exports = { readCards, problems, rank, twins, find, show, settings, seatLetter, stationOf, claim, use, reset, make, check, report, reportText, flags };
