@@ -1,0 +1,4 @@
+config.worktree: C:/consonance-scratch/e-d760-rec [core] sparseCheckout = true sparseCheckoutCone = false 
+config.worktree: C:/consonance-scratch/e-d761 [core] sparseCheckout = true sparseCheckoutCone = false 
+config.worktree: C:/consonance-scratch/e-d763-read [core] sparseCheckout = true sparseCheckoutCone = false 
+175 worktrees, 0 with a flagged file on disk, 3 with a config.worktree
