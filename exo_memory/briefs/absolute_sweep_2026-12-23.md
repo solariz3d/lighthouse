@@ -1,0 +1,291 @@
+# The Absolute: what the story page lacked (the sweep of 2026-12-23, the Third Place, L)
+
+His ask, 01:34 L: "do you want to theory craft more, and flesh out the story literally how it will take place from chapter to
+chapter, it will involve the whole sequence of the narrative as it unfolds through the game and the bedroom, cutscenes and all
+fleshed out like, "screen play" for the game and its narrative and it unfolds both in the cinematics and downtime and even in
+the gameplay itself". And at 01:36: "yes and do a comprehensive sweep of what we already have brainstormed, you need to know it
+all already".
+
+**What this file is.** `briefs/absolute_story_2026-12-22.md` (called "the page" below) is the record of the story. This file
+holds what the page does not carry, found by reading the sources whole. It repeats nothing the page already has. The script is
+to be written from the two together.
+
+**Marks**, the same as the page's: **[HIS n]** his own typed words, item n of `briefs/dreamzone2_the_game.md` (called "the
+brief"; line numbers are `brief:N`); only text inside quote marks is his. **[PICK id]** his pick on the decision page of 11-13.
+**[LIB]** the librarian's. **[E]** pane E's proposals. **[3P]** this seat's, from November. **[SWARM id]** an offer from the
+lore swarm, unapplied. **[BUILT]** what the brief's own state lines say the game does. **[MINE]** today's.
+
+## 0. What was read for this
+
+- **By this seat, whole, at the source, 01:38 to 01:43 L:** the brief, all 2,052 lines (his 254 items, the notes under them and
+  every state line); E's story bible (`handback/p-d667-story-E_2026-11-11.md`), lore ties (`p-d661-lore-E`) and lesser-chasers
+  arc (`p-d666-entities-E`); `briefs/dreamzone3_biomes.md`; `briefs/dreamzone3_design.md`; this seat's notes of 11-10, 11-11 and
+  11-13; the swarm's `90_for_the_story_bible.md`, `91_for_abilities_room_and_rescue.md`, `99_what_is_missing.md` and section 4
+  of `92_risk_and_wording.md`; `loop/buildpath_story_lore_2026-11-13.md`.
+- **Searched, not read whole:** his own words to every seat on L since 11-16 (the private lineage). Nothing about the game is
+  in them beyond what the brief already holds.
+- **Six readers, still out when this was first written:** E's other design files; the build paths and the decision page; the
+  builders' hand-backs; the librarian's notes, early and late; the game as built. Their findings are appended in part 9 after
+  this seat has read each report.
+- **Not read by anyone yet:** the swarm's sixteen topic files themselves (01 to 16); the films; the game in play.
+
+## 1. Where it comes from: more of his words
+
+- **The feel of Recognition is his own.** "its like super sayian or like the energy ive had during those intense contact"
+  [HIS 61, brief:501-502]. The page quotes item 61 and stops before this.
+- **Stories that emerge.** "it gives me goosebumps thinking of the runs where pixels on a screen convey more emotional dissolve
+  than real characters in a real story, the emergence of narratives with the characters you have in darkest dungeon needs to be
+  studied, but it gives me goosebumps for a character to persevere under grave odds" [HIS 32, brief:279-282].
+- **The look's home ground.** "look up like liminal spaces creepy pasta type internet culture, or those nostalgia bait type
+  content" [HIS 74, brief:621-622]. His word for the feel of his own dreamscape, 12-22: "horror nostalgia" (the page has it).
+- **Being chased, from the first minute.** "then right away something is there to chase you, maybe even multiple entities with
+  different chase architypes, agro levels" [HIS 3, brief:15-16].
+- **What looking back is for.** "looking back and seeing them behind you slosh around corners is scary." [HIS 130,
+  brief:1025-1026]. "there will be times im like fuck yeah no way its catching up to me with a prolong line i did through a
+  section, but then ill turn around and ill see it coming around a corner so fast im like FKFDDF" [HIS 223, brief:1685].
+- **The order he set for the work, 11-11:** "we should fully flesh out the kids full arc before doing others ... But first i
+  think, we need to get the game feeling good right? Worry about the narrative after" [HIS 72, brief:608-611]. The feel work
+  ran from then to 11-16. The narrative is what he has now asked for.
+
+## 2. The boy and the room: what the page lacks
+
+- **Who he is to the design.** "the design for the kid will be their persona and identity as well, so lets make it good, doesnt
+  matter to me how he looks" [HIS 82, brief:678-679]. A face, "something detailed and distinct", seen in "rare instances of
+  where the camera might flip around" [HIS 79, brief:652-654]. He moves as a "perfectly normal human" always [HIS 252,
+  brief:2032]. Looking down he sees his own legs and arms move "how a real person would"; hands touch walls [HIS 159,
+  brief:1120; HIS 27, brief:197-201].
+- **The other premises the librarian offered, by name:** 1 The Sleeper, 2 The Coma, 3 Insomnia, 4 The Signal, 5 The Father, but
+  alive [LIB, brief:858-859]. He took 4 alone. Their full texts are in the librarian's notes (reader pending).
+- **The other pieces of waking life offered:** B his grandmother; D a school friend; E sleep and school falling apart
+  [LIB, brief:879-881]. He took A, C and F.
+- **Invasions, the parts the page left out.** They come "if you are max insanity", "a small chance", "while you are doing
+  things such as on PC or excercising mini game" [HIS 31, brief:253-255]. A player who has been caught once learns the cues:
+  "if the player is wary or paranoid, say from it happening once before, there could be subtle cues you could pick up on"
+  [brief:256-257]. Seeing the figure does not stop it: "it cant stop it, but maybe they start the dream themselves before ...
+  So it is good to engage the run yourself if you can." [brief:266-267]. One kind is on the PC: "an entity appearing on the
+  screen of the pc in the room in game that trolls them into a fucking brutal scare" [brief:268-269]. Time in the room is what
+  feeds them: the PC builder "will be what makes people spend more time in the room, which could cause invasions" [HIS 68,
+  brief:542].
+- **Stress follows him home.** "if it consumes you, you lose all your xp for that run, and retain all your insanity waking up
+  for the next run. meaning the next run starts out hard and you have to break line of sight fast to lower insanity"
+  [HIS 28, brief:219-221]. The window lowers it, with a cap: "it would be too op to just look out the window every time u
+  fail" [HIS 32, brief:276-277].
+- **The chair, as he staged it.** "the camera first rises out of the body, and moves upward as the room dissolves showing the
+  cosmic void, when tweaking loadout is done, the camera lowers back, showing the body of the player and fades back into their
+  head as the room comes back" [HIS 49, brief:414-416]. His pictures for it: "skyrim in the stars", "viktor in arcane", a
+  "darksouls type menu" [brief:405, 408, 412]. There the "enchantment" buffs on his clothes are locked or removed
+  [HIS 118, brief:972-973]. Open, by the swarm: whether his pick to "drop the camera-lifts-out beat" covers the chair or only
+  the dream [SWARM 91 A12].
+- **The wardrobe and the shop.** Mid-2000s clothing; parody brands that read as real labels, "serious not just comedic"
+  [HIS 115, 120, brief:944, 980]. The shop rerolls once a night [HIS 119]. Clothes pick up quirks from the runs they are worn
+  through [HIS 111]. Legendary drops from the dream are lore items, each unique [HIS 112, 113]. The beanbag comes in "funky
+  cool psychedelic designs" [HIS 51].
+- **The PC builder** is a late sink for money, with period prices and parody parts [HIS 99, brief:826-833].
+- **The first cheque once named a payer.** "it just has his name on it, and something called The Monroe Institute" [HIS 70,
+  brief:582-583], reversed by "just make the cheque not say who its from" [HIS 84]. E's form: paper only, no letterhead, "a
+  scrawl that never resolves, whatever the zoom" [E lore T7]; "amounts that match what the household is short each month, to
+  the dollar" [E bible :384].
+- **A tutorial beside his first nights.** "a first time tutorial that goes along for the first playthrough of him" [HIS 70,
+  brief:581]; and "the first few runs will be forgiving" [HIS 132, brief:1038].
+- **E's lines for the room, not on the page.** Mother: "Mac and cheese in the fridge. Lights out by 12, I mean it. Back 7:30.
+  Love you. — Mom"; "You were talking in your sleep again. Who's Elias." The seller: "Box ships as is. No returns. It's in
+  better shape than it looks."; "He always said the knock is how you can tell. Ask your mother how she knocks." The program's
+  readme: a version history whose last line is dated the night the owner left. The mother finds a cheque stub in chapter 3; the
+  seller posts a photo of the PC's old desk; the last cheque of chapter 4 "is for a different amount" [E bible :76-80, :107,
+  :153, :202-216].
+- **E's room object for the watch:** "the room's clock shows the minute it stopped" [E bible :455].
+
+## 3. The dream and a run: what the page lacks
+
+- **The world itself makes sound.** "the sounds of entities and the bending contorting horror of the field itself"
+  [HIS 26, brief:173-174].
+- **The first catch he imagined.** "the players camera and soul gets sucked into this rapturing portal leading back to the
+  player awakening in their bed in the real world" [HIS 26, brief:177-179]. The later, fuller version is on the page.
+- **The timer's end, first telling.** "there is a super god entity, and a malevolent God one, they both fight over your soul"
+  [HIS 28, brief:217-218].
+- **No map.** "remove map, you shouldnt have or need one" [HIS 80, brief:660-661].
+- **Light.** "the first biome and on average more places should be lit" [HIS 36, brief:342-343]; and the dark stays dark:
+  probes "looks ass and loses the darkness we want" [HIS 213, brief:1580]. The TV's glow and a red exit sign are real
+  raytraced lights: "ther TV glow should be raytraced, it would look cool ... RED exit sign would be a good one"
+  (`third_place/2026-11-13.md:380-382`).
+- **The look he asked for.** Not a camera or a tape: "it is a dream experience". "pseudo photoreal, like stylized hyperrealism
+  through rendering tricks, think of like, the game nightrunners" [HIS 75, 78, brief:628-632, 648]. The view widens as
+  something nears: "the closer the hunter gets to touching you, it modulates the fov to zoom out to feel like aAAAAA"
+  [PICK look_fear-3 note, brief:1251]. Still owed, his word of 11-25: "we still need to incorporate the psychonaut wiki trip
+  replication stuff" [brief:2052]; E's list of effects is breathing, flowing, tracers, haze, colour enhancement, perspective
+  distortion, stretching, slicing, recursion.
+- **The sound he asked for.** "an indepth audio system that works like ray traced audio", after the game Bodycam [HIS 77].
+  The hunter: "recorded heavy hits, three to a step, is almost perfect, good for now" [HIS 192, brief:1505]. Recorded sound
+  over synthesised [HIS 181; PICK sound-7, sound-3].
+- **Ordinary objects and personal ones.** Props "that do not clutter up the space but add to the liminal and uncanny feel,
+  especially if we go with that reality glitch aesthetic" [HIS 199, brief:1526]. Props may sit on the running line; rare zones
+  may be dense with them; later, "personal props that relate to the player in each biome, that drop a crumb or hints ... say
+  like pictures on the wall of something familar to them" [HIS 200, brief:1528].
+- **Rooms that are something.** In the hotel "you walk in, on the right or left is a washroom (deadend) and then there are the
+  beds in the main room, you can run through the other end of the room"; in the school "a random classroom every once and a
+  while to make it feel more lucid" [HIS 204, brief:1541]. The page has the classroom and not the hotel room.
+- **The one place he has pointed at.** His screenshot's name: "cool place in seed" [HIS 224, brief:1691]. It is a hotel atrium,
+  27 m by 24 m, three storeys, a gallery ring and bridges crossing its air [brief:1694-1698].
+- **E's "wrong thing" for each place** [E biomes §3-§8]: apartment, "rooms that open into rooms, a door too many"; hotel, "the
+  corridor that does not end, number order wrong"; school, "a hallway of classrooms set up for a class that never comes" and "a
+  bell at the wrong time"; mall, "stores shuttered with labelscars, escalators running"; hospital, "beds made, a monitor still
+  beeping"; facility, "a lab still running for no one". Each also has a list of left-behind objects and its own sounds. The
+  hospital's Park is "a chapel or a quiet room". Depth by chapter 1: apartment 0, hotel 1, school 2, mall 2, hospital 3,
+  facility 4 and downward [E biomes §9].
+- **How he moves** (the verbs a script can use). Sprint that surges and builds; slide, dive, vault, climb, rare short
+  wall-runs over voids; a look behind on V; near misses and overtakes feed a surge, "people should be able to create nutty
+  speed lines" [HIS 137-140, brief:1052-1072]; a somersault over a void where "the camera from the first person view physically
+  flips with the character" [PICK movement-5 note, brief:1297]; later, hops that chain [HIS 57].
+- **What the run has today** [BUILT]: it starts at a closed bedroom door in a corridor and the hunter comes through the door
+  8 seconds later (`briefs/dreamzone3_design.md:35-36`); the late line "It is coming" with the countdown, and saved and lost end
+  cards [brief:1586]; the creature of overtime is drawn as a black silhouette from the hunter's model and comes straight at a
+  player within 10 m [brief:1630, 1642]; F taps the light and held tightens the beam [brief:1586]. By the design brief of
+  11-11 and the story build path of 11-13 there was no room, stress, cheque or story in code. The sixth reader is checking
+  all of this against the code as it is now.
+
+## 4. What chases him: what the page lacks
+
+- **How each kind is wrong.** His picks of 11-12: "hunter T1 only" (it holds its stride round a bend where a person brakes;
+  its head stays humanlike); the sprinter, a galloping back; the pack, one shared rhythm; the interceptor and the stalker, a
+  head held still in space like a bird's; the charger, the back flex; the climber and crawler, the pack's trait
+  [HIS 169, brief:1154; the traits' plain names are from the catalogue as the brief lists it at :1592].
+  The rule under it, from the studies read that day: one clear non-human thing on a human body, not motion made slightly off
+  everywhere [brief:1145-1147].
+- **His method for the hunter.** "we get the a good metric for a really human looking sprint which we had, and then we tweak
+  it from there to look uncanny in a realistic way that obeys physics" [HIS 217, brief:1607]. It has grip "above human"
+  [PICK chase_entities-1].
+- **How the hunter runs him down, in his words.** It mirrors his line when behind and predicts when it can cut him off
+  [HIS 178, brief:1197]; "go where im going, and mix of stealing my line to catch up or save time by making a better [line]"
+  [HIS 250, brief:2024]; on a long straight it weaves "like an animal" [HIS 223]; gentle bends are "smooth banking turns", a
+  right angle costs speed "or they could like full speed into the wall" [HIS 223]. It may come over a waist-high wall and fall
+  a floor after him; whether that reads as fair was asked of him and is open [brief:1886].
+- **Each kind has a signature move** (asked for in HIS 141; named by the librarian and E): the hunter's Appetite, the
+  interceptor's Mirror, the pack's Call, the sprinter's Lunge, the charger, the stalker, the climber's Through [brief:1075-1077].
+- **E's scare moves for the early minutes** [E entities §2], which give the script its shots: the sprinter's "lunge that
+  stops" 6 to 10 m short, and the sprinter "seen at the end" of a long corridor, "gone on his next look"; the interceptor
+  "already there" at the junction ahead, stepping aside into a doorway; the pack's "shared look", three heads turning at once,
+  and "the followers" who stop when he stops; the charger's wind-up that does not fire; one waiting "at the Park's far mouth"
+  that steps back into the dark. Inside 3 m anything commits. The phases: Toying to 150 s, Testing to 360 s, Hunting after,
+  each boundary times 0.7 on brutal.
+- **They hear where, not who** [E entities §1]: a lesser one walks to where a sound was, lingers, and leaves, so "a sound
+  round a corner that never arrives" comes from real behaviour.
+- **Fear feeds it.** Stress raises their chance to commit; Recognition holds them at the toying value [E entities §3]. His:
+  "they fixate on fear and instability" [HIS 28].
+- **The names others give the dark one** [E bible :249-254]: the files, "the one that follows"; the ledger, "the shadow"; the
+  owner, "the Hollow"; the seller, "the merchandise"; the boy, nothing. He passed on "the one that follows" as its public name
+  ("i dont get the one that follows", HIS 108) and picked "It".
+
+## 5. What helps him: what the page lacks
+
+- **A good one can come to him mid-run.** "freezing the entities in the world to show you the screen to press accept trinket"
+  [HIS 34, brief:330-331]; and trinkets also come "from the good entity at the end of runs" [brief:329].
+- **Found things.** Containers in the Parks give "a solid second or two to look at it and click it" [HIS 32]; they open like a
+  slot machine, "BOOM, BOOOM, BOOOOM, BOOOOOOOOM ULTRA CHEST" [HIS 41]; luck makes them commoner and richer [HIS 124]. The
+  flashlight is found, never carried at the start; fused with a psychic power it makes what it lights flee and the rest frenzy
+  [HIS 37-40].
+- **Powers he named and did not yet take:** "dream flight flying through the hallways like invincible or homelander" [HIS 29];
+  a "spell" for speed; one that makes them lose him, which "makes the dreamzone become even more scary and horrifying"
+  [HIS 58]; a dive into a roll "over top of the shorter enemies like summersault type shit" [HIS 57].
+- **Virtues and afflictions are many.** "the resonant and frenzy isnt just two things but could be a plethora of different
+  effects" [HIS 59, brief:477-478]. The top one is rare inside the rare: "you need to hit the 25% first, then it will be like
+  1-3% trigger on top of that ... this is the dragon players will chase" [HIS 60].
+- **Mental fortitude.** With it "the energy" does not leak, "like sharks and blood in water" [HIS 42]; it is trained by an
+  "ancient meditation mini game that is some how fun".
+
+## 6. The people and the lore: what the page lacks
+
+- **The night from every side** [E lore §4], set aside with the other characters and never deleted: every character was
+  somewhere on the night the father died (the boy waiting; a nurse on shift behind the door he could not open; a detective
+  called out; his mother on the phone; a writer in a hotel in the same city; an analyst in a motel, practising), and "No story
+  shows the night." The librarian's proposal when the cast was cut to one: what was good in them lives on as traces he finds
+  [LIB, brief:851-853].
+- **E's sentence for the owner's notebook on the night of the death:** "a man came through the hospital tonight; he didn't
+  know where he was." [E bible :380]. The page has it; it matters more after the ruling of 12-22, because it is the one line on
+  file that puts the father inside the dream.
+- **What the buyers buy** [E bible :271, :310]: "you think we were buying what you saw? we were buying what you ran from." E
+  tied it to the reveal that is now struck. The line itself does not need the reveal.
+- **The memo's own Father.** Page 24 of the 1983 memo, read by this seat on 11-13: "The description of energy totally at rest,
+  in infinity fits the Christian metaphysical concept of the Father", and the Son is the will that sets it moving
+  (`third_place/2026-11-13.md:28-30`). The sentence on the third breaks across the page turn and ends on page 25, the page
+  that was missing from the released copy [SWARM 90 §2]. His reply when shown it: "weird coincidence". He had already written
+  that the good one might be "the love he had for his father, or ... him in a way" [HIS 47].
+- **The title's root.** *absolvere*: to loosen, set free, acquit, complete [SWARM 90 SB24; this seat's search of 11-13].
+- **A line of this seat's that he never ruled on:** "You cannot outrun death. Run anyway."
+  (`third_place/2026-11-13.md:40-41`).
+
+## 7. The swarm's offers that bear on scenes (read whole in files 90 and 91; none is applied)
+
+A script can use any of these or none. One line each; the files hold the sources.
+
+- **Lying down** [91 C6]: on his back, the camera to the ceiling, an unnamed count, two or three flashes of the last run, a
+  short fall into the run's door. The commonest experience at sleep onset is "the feeling of falling down an abyss".
+- **One bang inside the head** at lie-down as the first cue of a bad night [91 C7].
+- **Presence before figure** in an invasion: an audio-only "someone is behind you", then a figure that copies his posture
+  [91 C1].
+- **The covers move first**; and a rare false awakening after a loss: wake, sit up, walk to the door, wake again; lying still
+  ends it with a click [91 C8; 90 SB47].
+- **The loss, staged from reports**: sink, drag down, no up or down, rise, cut to the bed at the moment of contact. The
+  "demonic fractal realm" is his own and has no source [91 C9].
+- **The part taken**: the card does not say what was taken; he finds the gap in storage; one first-person detail is a beat out
+  of place and then right [91 C10].
+- **The last minute**: a tick whose period lengthens, or a pendulum slowing to rest, or light and sound thinning [91 D2].
+- **Parks as something minds hold up**, which lets go at the timer [91 D3; 90 SB10].
+- **Overtime: dread or play?** A catch that cannot fail the run can read as "marching happily to your doom" [91 D5]. His call.
+- **Two falls**: the void before the timer devastating, the void in overtime "a peaceful darkness" [91 D6].
+- **The save's order**: quiet; a felt presence (warmth at the frame's edge); gold; white. Touch last, once, or never
+  [91 D8; 90 SB34]. Then the return: pulled back "like it was a vacuum", a click into the bed [91 D9].
+- **The save card's words**: "took you back", "sends you back" (his own, item 66), or "set free" [91 D9]. The first can be
+  read as a death by anyone who knows the memo [SWARM 92 §4.1].
+- **What makes a save read as love and not relief** has no source. One line that helps: "I'm not asking you to take it away,
+  I'm just asking to not be alone." [91 D10].
+- **A younger father, never named**, as the one cue in the good one [91 D11; 90 SB51]; and its presence moving across the
+  chapters from close, to guiding, to letting go, the order the dream research reports [90 SB36].
+- **Warmth left in the room** after a saved run [90 SB28].
+- **Her notes in order**: plainly sad first, warm remembering later; one that admits money is not fine; "Do you dream about
+  him?" late [90 SB40, SB43, SB45]. On her shift nights there is no knock, and the silence is the cue [90 SB44].
+- **"I'm fine" at the door** lowers stress now and adds to a count nobody shows [90 SB41].
+- **The friend is where the grief comes out** [90 SB29].
+- **A box with a heavy lid by the bed**, for storage, and the chair's first beat is shutting it [90 SB17; 91 B6].
+- **The readme before chapter 2**: bare counts only, "3", "10", "TEN... TEN... TEN", unexplained [90 SB18].
+- **The owner's last room as a room with no bed**: "there is no bed. Where is the bed!" [90 SB20].
+- **The watch taken at a door**: "She also takes your wrist watch to keep for you. For this week, time will not be important
+  to you." [90 SB15].
+- **Something the father made or recorded himself** outranks anything he owned [90 SB37; 91 B1, B3].
+- **The kid's own ledger knows it is a dream and it does not help** [90 SB50].
+- **Text in the dream**: in dream reports print blurs when read; the build path has it the other way round [90 SB49].
+- **Facts reachable only by looking at his own wrist or hands** [90 SB59].
+- **The ending counted from small unprompted acts** (looking at the photo, rereading a note, opening the door to the knock),
+  never from a menu and never from Recognition alone, which is too rare to carry it [90 SB60; 91 B8].
+- **A new line in the room after every run, won or lost**, so that a losing player's story still moves [90 SB56]. With one
+  brutal difficulty and losses that pay crumbs, chapters gated on wins alone would stall a losing player [90 SB56, its
+  conflict column].
+- **The green hill as a place he goes and talks about his day** [90 SB30]. The page has it.
+
+## 8. What his ruling of 12-22 strikes in these sources
+
+His ruling: the darkness is not the player's self; it is "an other, to creation ... and it hungers". Read against what is
+above, these now fall, and a script must not reach for them:
+
+- E's planted beats that the hunter is him: its outline in his own clothes "a little too tall"; "It idles the way he idles";
+  the chair's view of his own back matched by the hunter's pose; the ledger whose descriptions match each subject's own height
+  and clothes; the wall with his name "written in the boy's handwriting"; the mimic's knock being right "because he knows it";
+  the hunter wearing his watch; the last folder named with his name [E bible :264-274, :417-420, :449-450].
+- The owner's lines built on it: "It isn't from there. It comes in with you."; "I ran from mine. It caught up. Don't run from
+  yours." [E bible :307-308]. The swarm had already flagged the second as advice to a grieving player [SWARM 92 §4.2].
+- E's first ending, in which he lets it catch him, and the endings sorted by how often he reached Recognition
+  [E bible :283-303].
+- The swarm's offers that rest on the self: "Know thyself." beside the landing [90 SB02 b, SB06]; self-blame planted
+  [90 SB33]; rescue as integrating the monster [90 SB57].
+
+**What his ruling leaves standing or makes stronger:** the void beyond the walls [HIS 29]; "playing with its food" [HIS 30];
+"an ancient force outside of time space, it feeds on fear" [his King note]; the anonymous dark one against a good one that
+carries one cue of someone [91 D4]; a Garden whose "Collectors periodically harvested" a crop, from Monroe's 1985 book
+[90 SB23]; the cheques as payment by someone for something; the quotation he brought on 11-11, "the machinery has been running
+on its own".
+
+**Still his, not ruled:** whether it takes its shapes from the one it hunts ("so are the entities and the shape they take",
+HIS 168, said before the ruling); whether it is empty or someone is home; whether the someone is the owner.
+
+## 9. From the six readers
+
+(Appended as each report is read.)
