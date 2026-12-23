@@ -29,3 +29,11 @@ Our bench draws as many pixels as the app, so size is not it.
 - The page's script alone is about 4.0 ms at the hub in E's rounds: no slack before anything else happens.
 - Not found: polling, watchers, a second canvas, hidden windows.
 - **First check:** in the app, 60 s of frame gaps with backend, card, size, and the blur on then off. It needs a window on his screen, so it is asked of him first.
+
+## 4. Freezes in flight (reader back 13:47)
+1. **A near version is made visible before its shaders are ready** (`areas/index.js:88-90`, `ready()` at `:65`; `outside/desert.js:264` turns its culling off too), so the next frame builds all that is unfinished at once, on the page. The path is SEEN by the reader, the freeze a GUESS: hundreds of ms to seconds. Fix: hold it under a hidden parent, compile, then show. *Sunk if* no `createRenderPipeline` runs inside a frame after a near version is asked for. **A queue (piece `near`) helps but does not replace this.**
+2. The cave builds in long unbroken pieces (`areas/cave/index.js:44-48`) and its models are parsed whole (`kit/place.js` `readShapes`). SEEN; 50 to 500 ms a GUESS.
+3. First minute: each of the nine places parses its models unbroken. SEEN; tens to 200 ms each a GUESS. Same fix.
+4. The dam's drifts and tracks are hidden past 900 m while the compile runs, so the first approach builds them in a frame (`areas/dam/index.js:130`, plain `THREE.LOD`). SEEN; once. Fix: the kit's own `Lod`.
+5. Plants are gathered again every 12 m, so nearly every frame in fast flight, whole buffers each time (`hub/garden_wild.js:107-118`). SEEN; 2 to 20 ms a GUESS: a stutter.
+6. A place's shadow is drawn again whole when the sun has moved 0.15 degrees (`kit/index.js:59`). SEEN; not from flying.
