@@ -47,6 +47,14 @@ test('real-cars: the cars of a game folder are listed, and a file that is not on
     assert.deepStrictEqual(r, { ids: ['named', 'x_t180'], mesh: 'mesh', skin: 'red', van: 403 });
   } finally { await hub.close(); }
 });
+test('the page is handed over while still blank, and what is set up there sees the hub open', async () => {
+  const { openHub } = require('../../lib/hubworld.js'), seen = { asked: [] };
+  const hub = await openHub({ root: P.repo, px: [320, 180], before: async (page) => { seen.url = page.url(); page.on('request', (q) => seen.asked.push(new URL(q.url()).pathname)); await page.evaluateOnNewDocument('window.__early = performance.now();'); } });
+  try {
+    assert.strictEqual(seen.url, 'about:blank'); assert.strictEqual(seen.asked[0], '/__page.html');
+    assert.ok(await hub.page.evaluate(() => window.__early < window.__openMs));
+  } finally { await hub.close(); }
+});
 test('the figures: median, p95 and longest of a list, and an empty list has none', () => {
   assert.deepStrictEqual(sums([...Array(98).fill(5), 60, 70]), { frames: 100, median: 5, p95: 5, longest: 70, over: 2 });
   assert.deepStrictEqual(sums([]), { frames: 0, median: null, p95: null, longest: null, over: 0 });
