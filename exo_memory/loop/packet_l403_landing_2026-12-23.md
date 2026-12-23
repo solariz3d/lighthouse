@@ -1,0 +1,46 @@
+# Packet L403, landing: Harmonia (R): the green, the cost sheet, and the idle shots held for his look
+
+LAP: L403 — the landing of the smooth world's first lap (T-180 and the room)
+Only when the app rings that L403's pass is in: 9 nodes, three of them joins (greenlook, sheet, shotpage).
+TIER: prove it (install, push, deletes) — seen at once: no; cheap to undo: yes
+SPLIT: none: one lander, one landing, at the lap's end; the six builders' parts are joined already.
+
+## His words
+- 01:58: "also noticed a bug in a clip i noticed of the hub, the shubry , the greenery, it needs to render in at a further distance fully by a solid amount to avoid pesky pop in with it" (the rest of it waits: `loop/map_greens_mist_heat_2026-12-23-L.md`)
+- 01:41: "we need to optimize it to be as smooth as butter" (`loop/plan_world_fast_first_2026-12-23-L.md`)
+- The idle shots, 01:56, whole in `loop/map_idle_shots_2026-12-23-L.md`; the librarian's M7 there: "He sees a page with one picture of each shot, by day and at night, before it lands. What he does not like goes."
+
+## What lands
+1. **The green, on T-180 main:** branch `p-l403-greens`, if greenlook is GREEN.
+2. **The room's side, on lighthouse main:** `e-l403-sheet` (the bench and the page `loop/sheet_world_cost_2026-12-23.md`), then the records and bench changes on `p-l403-greens-rec`, `b-l403-shots-rec`, `o-l403-rec`. Each pane's earlier branch is inside a later one; check that with `git merge-base --is-ancestor`, and merge whatever is not.
+3. The MAP.md lines the hand-backs carry for you, in both repositories.
+
+## What does NOT land
+**The idle shots.** Push `b-l403-shots` to T-180's GitHub as a branch, and merge nothing of it, until the librarian says he has looked at the page. The bench change that photographs them does land, if it still works on main as it is without them: run it once on main to see.
+
+If one of the three joins is HOLD or RED, the other two still land. Say which stayed out.
+
+## Checks
+- The touched files' tests on each merged tree, and the graph's own lists for greenlook and sheet. Split them into parts that run side by side; two heavy slots, no more.
+- The four timing rows that stood red on L at the last landing are known (`handback/p-d760-landing-R_2026-12-23.md`, sections 5 and 6). Any other red is new: look at it before anything goes on main.
+- Before the push: the credential scan (`push-gate.js`), and a look through both diffs for his email, lap ids or room paths in T-180, words of his in T-180, other makers' names or pictures, and any private project.
+- One look at the hub from the merged T-180 main in the headless page: it opens, the garden stands, the idle cameras still run their present twelve.
+
+## Install, on L only
+Build and install T-180 main when no `t180-track-builder.exe` is running; never close it. Keep a copy of the present program beside it first, as at the last landing. If it is open, leave the build ready and say so. No public release, no version on GitHub's releases page. Nothing on D.
+
+## Leave nothing behind
+Once a branch is on GitHub or in main, its worktree under `C:/consonance-scratch/` named `*-l403-*` goes, and so do the `*-l403-out` folders. Before removing one, look in it: no uncommitted work, and no junction or link (a removal follows a link and empties what it points to). Only this lap's folders. Everything else there is somebody else's.
+
+## READ FIRST (paths under `exo_memory/`)
+1. His words, above, and the three maps they stand in.
+2. `research/fast_worlds_hub_and_game_2026-12-23.md`: what the sheet is for.
+3. The three joins' hand-backs: `handback/p-l403-greenlook-P_2026-12-23.md`, `handback/p-l403-sheet-E_2026-12-23.md`, `handback/p-l403-shotpage-B_2026-12-23.md`; then the six behind them, their "What P/B must look at" lines.
+4. `handback/p-d760-landing-R_2026-12-23.md`: your own, the last one.
+The hand-back names which of these you opened.
+
+## Hand-back
+`exo_memory/handback/p-l403-landing-R_2026-12-23.md`: what is on main in each repository, by commit; the tests' figures with their commands; what stayed out and why; whether it is installed; what was removed and what was left. At most 6000 bytes. Everything pushed by 07:45; this machine goes off at 08:00. If time runs short: push first, install second, clean up last.
+
+SOURCES: exo_memory/loop/start_smooth_1_2026-12-23-L.md; exo_memory/loop/map_idle_shots_2026-12-23-L.md; exo_memory/loop/graph_L403.json
+NEXT: Harmonia lands and rings the librarian with exo_memory/handback/p-l403-landing-R_2026-12-23.md when the app rings that L403's pass is in
