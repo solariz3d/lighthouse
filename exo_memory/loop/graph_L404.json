@@ -1,0 +1,225 @@
+{
+  "lap": "L404",
+  "base": {
+    "C:/Users/zackn/Downloads/t180-track-builder": "935f8ecd124454364f309146b9b4193fe658e934",
+    "C:/Consonance/lighthouse": "f1ecf329cd04511f8050dfe95a32b853c101157b"
+  },
+  "nodes": [
+    {
+      "id": "still",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_l404_still_2026-12-23.md",
+      "handback": "exo_memory/handback/p-l404-still-O_2026-12-23.md",
+      "allow": [
+        "app/home/world/*.js",
+        "app/home/world/themes/**/*.js",
+        "app/home/world/outside/desert.js",
+        "app/home/world/areas/index.js",
+        "app/test/world-*.test.js",
+        "app/test/hub-areas.test.js",
+        "scripts/**/*.js",
+        "scripts/**/*.json"
+      ],
+      "tests": [
+        "app/test/world-still.test.js",
+        "app/test/world-reflect.test.js",
+        "app/test/world-desert.test.js",
+        "app/test/hub-areas.test.js"
+      ]
+    },
+    {
+      "id": "send",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_l404_send_2026-12-23.md",
+      "handback": "exo_memory/handback/p-l404-send-B_2026-12-23.md",
+      "allow": [
+        "app/home/world/hub/garden_wild*.js",
+        "app/home/world/kit/green.js",
+        "app/home/world/areas/solartower/**/*.js",
+        "app/home/world/areas/solarfarm/**/*.js",
+        "app/test/hub-*.test.js",
+        "app/test/world-*.test.js",
+        "scripts/**/*.js",
+        "scripts/**/*.json"
+      ],
+      "tests": [
+        "app/test/hub-wild.test.js",
+        "app/test/hub-solartower.test.js",
+        "app/test/hub-solarfarm.test.js",
+        "app/test/hub-green-far.test.js",
+        "app/test/hub-green-thin.test.js"
+      ]
+    },
+    {
+      "id": "order",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_l404_order_2026-12-23.md",
+      "handback": "exo_memory/handback/p-l404-order-A_2026-12-23.md",
+      "allow": [
+        "app/home/world/outside/landdraw.js",
+        "app/home/world/hub/sun*.js",
+        "app/home/world/areas/cliffs/**/*.js",
+        "app/home/world/areas/cave/**/*.js",
+        "app/test/hub-*.test.js",
+        "app/test/world-*.test.js",
+        "scripts/**/*.js",
+        "scripts/**/*.json"
+      ],
+      "tests": [
+        "app/test/hub-rock.test.js",
+        "app/test/hub-light.test.js",
+        "app/test/hub-land.test.js",
+        "app/test/hub-areas.test.js",
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "samepics",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l404_samepics_2026-12-23.md",
+      "handback": "exo_memory/handback/p-l404-samepics-P_2026-12-23.md",
+      "allow": [
+        "consonance/benches/world/map-stills/**/*.js",
+        "consonance/benches/world/map-stills/**/*.json",
+        "consonance/benches/lib/*.js"
+      ],
+      "tests": [
+        "consonance/benches/world/map-stills/same.test.js",
+        "consonance/benches/bench.test.js"
+      ]
+    },
+    {
+      "id": "free",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l404_free_2026-12-23.md",
+      "handback": "exo_memory/handback/p-l404-free-P_2026-12-23.md",
+      "allow": [
+        "app/home/world/**/*.js",
+        "app/test/**/*.js",
+        "scripts/**/*.js",
+        "scripts/**/*.json",
+        "CHANGELOG.md",
+        "consonance/benches/**/*.js",
+        "consonance/benches/**/*.json",
+        "exo_memory/handback/p-l404-*",
+        "exo_memory/handback/p-l404-*_evidence/**/*.patch",
+        "exo_memory/handback/p-l404-*_evidence/**/*.txt",
+        "exo_memory/handback/p-l404-*_evidence/**/*.json",
+        "exo_memory/handback/p-l404-*_evidence/**/*.jpg",
+        "exo_memory/handback/p-l404-*_evidence/**/*.png",
+        "exo_memory/handback/p-l404-*_evidence/**/*.js",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-still.test.js",
+        "app/test/world-reflect.test.js",
+        "app/test/world-desert.test.js",
+        "app/test/world-daylight.test.js",
+        "app/test/world-solids.test.js",
+        "app/test/hub-areas.test.js",
+        "app/test/hub-wild.test.js",
+        "app/test/hub-solartower.test.js",
+        "app/test/hub-solarfarm.test.js",
+        "app/test/hub-green-far.test.js",
+        "app/test/hub-green-thin.test.js",
+        "app/test/hub-rock.test.js",
+        "app/test/hub-light.test.js",
+        "app/test/hub-land.test.js",
+        "consonance/benches/world/map-stills/same.test.js"
+      ]
+    },
+    {
+      "id": "lanes",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_l404_lanes_2026-12-23.md",
+      "handback": "exo_memory/handback/p-l404-lanes-E_2026-12-23.md",
+      "allow": [
+        "consonance/benches/world/frame-times/**/*.js",
+        "consonance/benches/world/frame-times/**/*.json",
+        "consonance/benches/lib/*.js",
+        "consonance/benches/bench.test.js",
+        "exo_memory/loop/sheet_world_cost_2_2026-12-23.md"
+      ],
+      "tests": [
+        "consonance/benches/world/frame-times/sheet.test.js",
+        "consonance/benches/bench.test.js"
+      ]
+    },
+    {
+      "id": "palms",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l404_palms_2026-12-23.md",
+      "handback": "exo_memory/handback/p-l404-palms-C_2026-12-23.md",
+      "allow": [
+        "exo_memory/handback/p-l404-*_evidence/**/*.patch",
+        "exo_memory/handback/p-l404-*_evidence/**/*.txt",
+        "exo_memory/handback/p-l404-*_evidence/**/*.json",
+        "exo_memory/handback/p-l404-*_evidence/**/*.jpg",
+        "exo_memory/handback/p-l404-*_evidence/**/*.png",
+        "exo_memory/handback/p-l404-*_evidence/**/*.js"
+      ],
+      "tests": [
+        "consonance/benches/bench.test.js"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "still",
+      "to": "free",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "tests",
+        "verdict"
+      ]
+    },
+    {
+      "from": "send",
+      "to": "free",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "tests",
+        "verdict"
+      ]
+    },
+    {
+      "from": "order",
+      "to": "free",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "tests",
+        "verdict"
+      ]
+    },
+    {
+      "from": "samepics",
+      "to": "free",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "tests",
+        "verdict"
+      ]
+    }
+  ],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+  ]
+}
