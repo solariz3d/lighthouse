@@ -1,10 +1,11 @@
-# P carry (after D760 water3)
+# P carry (after D769 small)
 
-- Last node: D760 water3, GREEN. T-180 branch p-d760-water3 at ad37790 (worktree `C:/consonance-scratch/p-d760-water3`) on e-d760-look2. Hand-back: `exo_memory/handback/p-d760-water3-P_2026-12-22.md`, on lighthouse branch p-d760-rec (`C:/consonance-scratch/p-d760-rec`). E's look3 comes next; Harmonia lands D760 once, at the end.
-- My parts on the map: land, dam, aqueduct, farms, links, areas/plan.js and index.js. kit/index.js and kit/shadow.js were mine for round 3 only, by MAIN's leave.
-- Still over the bar: 16 to 17 loading frames over 50 ms, longest 150 to 179. Named script steps are B's (solarfarm/layout.js offLine, solartower/field.js strew) and C's (cave/lip.js); the rest is in the renderer's frames, cause not found.
-- Tools: `C:/consonance-scratch/p-d760-water3-ev/`: still.sh (stills through the lock, extra cameras by JSON), prof.cjs and sum.cjs (long script steps while loading), load.cjs (triangles by frame), rep.cjs (replace once, keeps line ends). Timings: E's bench world/frame-times in `C:/consonance-scratch/e-d760-rec`, machine alone.
+- Last node: D769 small, GREEN. T-180 branch p-d769-small at ca729cf (worktree `C:/consonance-scratch/p-d769-small`); hand-back `exo_memory/handback/p-d769-small-P_2026-12-23.md` on lighthouse branch p-d769-small-rec. Before it: D765 page, handed on the same day.
+- Finding: the land fits the game, the nine places are too heavy (2.66 M triangles from the hub, 10.24 M from the farms, against 2). Next would be lighter far versions, solar farm and farms first, and one drive to check the ground's shader.
+- Files: `C:/consonance-scratch/p-d769-out/` (`files/` the kn5s, `plan_small.md` the whole story, `spot.cjs` draws the land from a fixed camera, `export_hash.cjs` compares a track's export between checkouts).
+- Restarted mid-work? Read the plan's last "Where it stands" and the board first. Old helpers cannot be reached: look at what they left on disk.
+- heavy-run gives up after 30 min with exit 3: make "no test ran" a failure.
+- My parts on the map: land, dam, aqueduct, farms, links, areas/plan.js and index.js.
 - Read long documents with the Read tool: the shell's log trimmer drops the middle.
-- Helpers: one worktree each, my own commits, judged by pictures and not by their report.
-- Older, still owed: native door item 5 (OWED.md:75), a design, not a late node.
+- Older, still owed: native door item 5 (OWED.md:75), a design.
 - When no packet has come: `exo_memory/BOOT.md` and :217.
