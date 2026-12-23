@@ -29,8 +29,12 @@ test('a shader is called by the thing that wears it, where the hub says what tha
 });
 test('a file is ready when its shapes are made or its picture is sent, and not said to be where neither was seen', () => {
   const W = '/app/home/world/', file = (n) => ({ name: 'http://h:1' + W + n, from: 100, to: 150, bytes: 5 });
-  const S = O.sheetOf(rec({ files: [file('assets/dam/works.glb'), file('assets/kit/clay_c.dds'), file('outside/land.bin')], spans: [{ kind: 'shape', name: 'dam/works.glb', from: 160, to: 400 }], sentFor: { ['http://h:1' + W + 'assets/kit/clay_c.dds']: 700 } }));
+  const S = O.sheetOf(rec({ files: [file('assets/dam/works.glb'), file('assets/kit/clay_c.dds'), file('outside/land.bin')], spans: [{ kind: 'shape', name: 'dam/works.glb', from: 160, to: 400 }], buffers: [{ name: 'http://h:1' + W + 'assets/kit/clay_c.dds', at: 150, sent: 700 }] }));
   assert.deepStrictEqual(S.files.map((f) => [f.ms, f.ready]), [[50, 300], [50, 600], [50, null]]);
+});
+test('a file read twice is told, and each reading is ready at its own upload', () => {
+  const n = 'http://h:1/app/home/world/assets/kit/clay_c.dds', S = O.sheetOf(rec({ files: [{ name: n, from: 100, to: 150, bytes: 5 }, { name: n, from: 500, to: 550, bytes: 5 }], buffers: [{ name: n, at: 151, sent: 200 }, { name: n, at: 551, sent: 900 }] }));
+  assert.deepStrictEqual(S.files.map((f) => f.ready), [100, 400]); assert.deepStrictEqual(S.again, [{ name: 'assets/kit/clay_c.dds', times: 2, bytes: 5 }]);
 });
 test('of several files in flight the one that ends last is the one waited for', () => {
   const S = O.sheetOf(rec({ looks: [idle(0, 100)], files: [{ name: '/a.bin', from: 0, to: 150, bytes: 1 }, { name: '/b.bin', from: 0, to: 300, bytes: 1 }] })); assert.strictEqual(S.waited[0].name, 'file /b.bin');
@@ -41,6 +45,10 @@ test('something never finished counts as in flight until the end', () => {
 test('the hub\'s own steps name the seconds before it is open, the areas the ones after', () => {
   const S = O.sheetOf(rec({ end: 4000, areas: [['dam', 3000], ['farms', 4000]], spans: [{ kind: 'step', name: 'desert', from: 0, to: 1000 }], looks: [0, 1, 2, 3].map((s) => idle(s * 1000, 1000)) }));
   assert.deepStrictEqual(S.seconds.map((r) => r.during[0].name), ['desert', 'dam', 'dam', 'farms']); assert.deepStrictEqual(S.areas.map((a) => [a.name, a.ms]), [['dam', 2000], ['farms', 1000]]);
+});
+test('an area is held by the shader in flight, also while the page draws frames meanwhile, and overlapping shaders count once', () => {
+  const S = O.sheetOf(rec({ end: 3000, areas: [['dam', 3000]], looks: [work(1000, 2000, 'drawing', 'world.js', 'render')], spans: [{ kind: 'pipeline', name: 'a', from: 1200, to: 2000 }, { kind: 'pipeline', name: 'b', from: 1500, to: 2500 }] }));
+  assert.deepStrictEqual([S.areas[0].shaderInFlight, S.areas[0].made, S.areas[0].shaders, S.areas[0].drawing], [1300, 2, 0, 2000]);
 });
 test('the longest frame after the opening is shown with what the page did in it', () => {
   const S = O.sheetOf(rec({ end: 2000, frames: [[900, 400], [1300, 80], [1400, 30]], looks: [work(1220, 60, 'building', 'areas/farms/rows.js', 'offLine', 'farms')] }));
@@ -77,6 +85,7 @@ test('a file held back is found in the file\'s own time and in the wait for it',
 });
 test('the stall is put at the head of the first exported function, and words that are not a plant are refused', () => {
   assert.match(O.stalled('import a;\nexport async function build(ctx, place, kit) {\n  go();\n}\n', 700), /build\(ctx, place, kit\) \{ \{ const t = .* < 700\); \}\n {2}go/);
+  assert.match(O.stalled('export function one(a) {\n}\nexport function build(b) {\n  go();\n}\n', 7), /one\(a\) \{\n\}\nexport function build\(b\) \{ \{ const t/);   // build is what the hub calls
   assert.throws(() => O.stalled('const a = 1;\n', 5), /no exported function/); assert.throws(() => O.plantOf('farms'), /planted delay/); assert.throws(() => O.plantOf('a.js:0'), /planted delay/); assert.strictEqual(O.plantOf(''), null);
 });
 test('the recorder is a script the page can run', () => { new Function(O.RECORDER); });

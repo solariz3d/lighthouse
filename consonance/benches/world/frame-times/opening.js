@@ -32,8 +32,8 @@ const RECORDER = `(() => {
   for (const n of ['createRenderPipelineAsync', 'createComputePipelineAsync']) wrap(D, n, (was) => function (d) { return span('pipeline', (d && d.label) || '', was.call(this, d)); });
   for (const n of ['createRenderPipeline', 'createComputePipeline']) wrap(D, n, (was) => function (d) { R.spans.push({ kind: 'pipeline in a frame', name: (d && d.label) || '', from: now(), to: now() }); return was.call(this, d); });
   wrap(Q, 'onSubmittedWorkDone', (was) => function () { return span('card', '', was.call(this)); });
-  const from = new WeakMap(); wrap(window.Response && Response.prototype, 'arrayBuffer', (was) => function () { const u = this.url; return was.call(this).then((b) => { from.set(b, u); return b; }); });
-  R.sentFor = {}; const sentFor = (d) => { const u = d && d.buffer && from.get(d.buffer); if (u) R.sentFor[u] = now(); };
+  const from = new WeakMap(); wrap(window.Response && Response.prototype, 'arrayBuffer', (was) => function () { const u = this.url; return was.call(this).then((b) => { const x = { name: u, at: now(), sent: null }; from.set(b, x); R.buffers.push(x); return b; }); });
+  R.buffers = []; const sentFor = (d) => { const x = d && d.buffer && from.get(d.buffer); if (x) x.sent = now(); };
   R.shape = (name, f) => span('shape', name, f());
   const send = (bytes, was, self, a) => { const t = now(), r = was.apply(self, a); R.sends.push([t, now() - t, bytes]); return r; };
   wrap(Q, 'writeTexture', (was) => function (...a) { sentFor(a[1]); return send((a[1] && a[1].byteLength) || 0, was, this, a); });
@@ -122,7 +122,7 @@ function sheetOf(record) {
   const flights = [...spans, ...files.map((f) => ({ kind: 'file', name: f.name, from: f.from, to: f.to }))].filter((f) => WAITS.some(([k]) => k === f.kind)).sort((a, b) => a.from - b.from);
   const steps = spans.filter((s) => s.kind === 'step'), asked = (files.find((f) => f.name === 'world.js') || { from: 0 }).from, made = record.made || {};
   const named = (label) => { const m = /_(\d+)$/.exec(label), n = m && made[m[1]]; return n ? n : (label || 'a pipeline').replace(/^renderPipeline_/, '').replace(/_\d+$/, ''); };
-  const readyAt = (f) => { const s = spans.find((x) => x.kind === 'shape' && f.name.endsWith('assets/' + x.name)), u = Object.entries(record.sentFor || {}).find(([k]) => short(k) === f.name); return s ? s.to : u ? u[1] : null; };
+  const readyAt = (f) => { const s = spans.find((x) => x.kind === 'shape' && f.name.endsWith('assets/' + x.name)), same = files.filter((x) => x.name === f.name).sort((a, b) => a.to - b.to).indexOf(f), u = (record.buffers || []).filter((b) => short(b.name) === f.name).sort((a, b) => a.at - b.at)[same]; return s ? s.to : u ? u.sent : null; };   // a file read twice has two buffers, in the same order
   // the areas come in one after another: each has the time from the one before it to its own arrival
   const turns = areas.map(([name, at], i) => ({ name, from: i ? areas[i - 1][1] : opened, to: at }));
   const during = (t) => { const s = steps.filter((x) => t >= x.from && t < x.to).at(-1); if (s) return s.name; if (t < asked) return 'before the world'; if (t < opened) return 'between steps'; const a = turns.find((x) => t >= x.from && t < x.to); return a ? a.name : 'after the areas'; };
@@ -146,14 +146,18 @@ function sheetOf(record) {
     const on = open.filter((f) => f.kind === w[0]).sort((a, b) => b.to - a.to)[0], name = w[0] === 'file' ? on.name : w[0] === 'pipeline' ? 'waiting for ' + named(on.name) : on.name;   // the one that ends last is the one waited for
     add(waited, w[0] + ' ' + name, ms); put(from, ms, w[1], name, during(from));
   }
+  // how much of a stretch had something of a kind in flight, whatever the page did meanwhile: a page that draws frames while a shader is made still waits for the shader
+  const air = (kind, a, b) => { let sum = 0, e = a; for (const f of flights) { if (f.kind !== kind || f.to <= e || f.from >= b) continue; const z = Math.min(b, f.to); sum += z - Math.max(e, f.from); e = z; } return Math.round(sum); };
+  const held = (a, b) => ({ shaderInFlight: air('pipeline', a, b), fileInFlight: air('file', a, b), made: flights.filter((f) => f.kind === 'pipeline' && f.from >= a && f.from < b).length });
   const inside = (a, b) => { const m = new Map(); for (const [f, ms, what, name] of bits) { const o = Math.min(b, f + ms) - Math.max(a, f); if (o > 0) add(m, (what + ' ' + name).trim(), o); } return top(m, 5); };
   const late = frames.filter(([t, d]) => t > opened && t <= end && d > 25).sort((a, b) => b[1] - a[1]);
   return { asked: Math.round(asked), opened: Math.round(opened), end: Math.round(end), covered: Math.round(covered), total: round(total),
     seconds: seconds.map((r) => ({ s: r.s, ms: round(r.ms), during: top(r.during, 3), names: top(r.names, 5) })),
-    steps: steps.map((s) => ({ name: s.name, from: Math.round(s.from), ms: Math.round(s.to - s.from) })), areas: turns.map((a) => ({ name: a.name, from: Math.round(a.from), ms: Math.round(a.to - a.from), ...round(places.get(a.name) || {}) })),
+    steps: steps.map((s) => ({ name: s.name, from: Math.round(s.from), ms: Math.round(s.to - s.from), ...held(s.from, s.to) })), whole: { opening: held(0, opened), areas: held(opened, end) }, areas: turns.map((a) => ({ name: a.name, from: Math.round(a.from), ms: Math.round(a.to - a.from), ...held(a.from, a.to), ...round(places.get(a.name) || {}) })),
     places: [...places].map(([name, ms]) => ({ name, all: Math.round(WHATS.reduce((s, w) => s + ms[w], 0)), ...round(ms) })).sort((a, b) => b.all - a.all),
     scripts: top(scripts, 40), under: top(under, 80), waited: top(waited, 20), files: files.map((f) => { const r = readyAt(f); return { name: f.name, bytes: f.bytes, from: Math.round(f.from), ms: Math.round(f.to - f.from), ready: r === null ? null : Math.round(r - f.from) }; }).sort((a, b) => b.bytes - a.bytes),
     pipelines: { made: spans.filter((s) => s.kind === 'pipeline').length, inFrame: spans.filter((s) => s.kind === 'pipeline in a frame').map((s) => ({ name: named(s.name), at: Math.round(s.from) })), slowest: spans.filter((s) => s.kind === 'pipeline').sort((a, b) => b.to - b.from - a.to + a.from).slice(0, 12).map((s) => ({ name: named(s.name), at: Math.round(s.from), ms: Math.round(s.to - s.from) })) },
+    again: [...files.reduce((m, f) => m.set(f.name, [...(m.get(f.name) || []), f.bytes]), new Map())].filter(([, b]) => b.length > 1).map(([name, b]) => ({ name, times: b.length, bytes: b.slice(1).reduce((x, y) => x + y, 0) })).sort((a, b) => b.bytes - a.bytes),
     sent: { bytes: sends.reduce((s, x) => s + x[2], 0), opening: sends.filter((x) => x[0] < opened).reduce((s, x) => s + x[2], 0) },
     late: { over: late.filter((f) => f[1] > LONG).length, longest: late.length ? +late[0][1].toFixed(1) : 0, frames: late.slice(0, 8).map(([t, d]) => ({ at: Math.round(t - d), ms: +d.toFixed(1), during: during(t - d), held: inside(t - d, t) })) } };
 }
@@ -172,16 +176,19 @@ function linesOf(S, name = '') {
   L.push('   s ' + WHATS.map((w) => pad(w, 10)).join('') + '   during; most of it');
   for (const r of S.seconds) L.push(pad(r.s, 4) + ' ' + WHATS.map((w) => pad(r.ms[w] || '.', 10)).join('') + `   ${(r.during[0] || { name: '' }).name}; ${r.names.slice(0, 3).map((n) => `${n.name} ${n.ms}`).join(' · ')}`);
   L.push(' all ' + WHATS.map((w) => pad(S.total[w], 10)).join(''));
+  const h = (x) => `${(x.ms / 1000).toFixed(1)} s, a shader in flight ${(x.shaderInFlight / 1000).toFixed(1)} (${x.made} made)`, big = S.steps.filter((x) => x.ms >= 300);
+  if (big.length) L.push('the steps: ' + big.map((x) => `${x.name} ${h(x)}`).join(' · ')); if (S.areas.length) L.push('the areas: ' + S.areas.map((x) => `${x.name} ${h(x)}`).join(' · '));
   if (S.pipelines.slowest.length) L.push(`${S.pipelines.made} pipelines; the slowest: ` + S.pipelines.slowest.slice(0, 6).map((p) => `${p.name} ${p.ms} ms at ${(p.at / 1000).toFixed(1)} s`).join(' · '));
+  if (S.again.length) L.push(`read more than once: ${S.again.length} files, ${(S.again.reduce((s, a) => s + a.bytes, 0) / 1e6).toFixed(1)} MB over; ` + S.again.slice(0, 6).map((a) => `${a.name} ${a.times} times`).join(' · '));
   if (S.late.frames.length) L.push(`frames after the opening: longest ${S.late.longest} ms, ${S.late.over} over ${LONG}; ` + S.late.frames.slice(0, 3).map((f) => `${f.ms} ms at ${(f.at / 1000).toFixed(1)} s (${f.during}: ${f.held.slice(0, 2).map((h) => h.name + ' ' + h.ms).join(', ')})`).join(' | '));
   return L;
 }
 
 // ---- the opening itself ----
-/** plant: "areas/farms/index.js:700" stalls the first exported function of that script; "outside/land.bin:900" holds that file back. */
+/** plant: "areas/farms/index.js:700" stalls that script's build(), or its first exported function where it has none; "outside/land.bin:900" holds that file back. */
 function plantOf(words) { if (!words) return null; const m = /^([\w./-]+):(\d+)$/.exec(words); if (!m || !(Number(m[2]) > 0)) throw T.refuse('a planted delay is like areas/farms/index.js:700 or outside/land.bin:900'); return { name: m[1], ms: Number(m[2]) }; }
 function stalled(text, ms) {
-  const m = /export (?:async )?function \w+\([^\n]*\) \{[^\n]*\n/.exec(text); if (!m) throw T.refuse('no exported function there to plant a stall in'); const at = m.index + m[0].indexOf(') {') + 3;
+  const m = /export (?:async )?function build\([^\n]*\) \{[^\n]*\n/.exec(text) || /export (?:async )?function \w+\([^\n]*\) \{[^\n]*\n/.exec(text); if (!m) throw T.refuse('no exported function there to plant a stall in'); const at = m.index + m[0].indexOf(') {') + 3;
   return text.slice(0, at) + ` { const t = performance.now(); window.__planted = t; while (performance.now() - t < ${ms}); }` + text.slice(at);
 }
 const KIT = 'kit/index.js', SHAPES = 'readShapes(b, rel)';   // the kit's one line that makes a file's shapes: timed under the file's own name where it is there
@@ -203,7 +210,7 @@ async function record({ openHub, root, inputs, folder, planted = null }) {
   try {
     const R = await hub.page.evaluate(async (areas) => { const D = window.__desert; if (areas && D && D.areas && D.areas.settled) await D.areas.settled(); const end = performance.now(), R = window.__opening;
       const files = performance.getEntriesByType('resource').map((e) => ({ name: e.name, from: e.startTime, to: e.responseEnd, bytes: e.decodedBodySize }));
-      return { spans: R.spans, sends: R.sends, frames: R.frames, areas: R.areas, beacon: R.beacon, files, opened: window.__openMs, end, planted: window.__planted, origin: performance.timeOrigin, sentFor: R.sentFor, made: names() };
+      return { spans: R.spans, sends: R.sends, frames: R.frames, areas: R.areas, beacon: R.beacon, files, opened: window.__openMs, end, planted: window.__planted, origin: performance.timeOrigin, buffers: R.buffers, made: names() };
       function names() { const out = {}, S = window.__W.scene; if (S && S.traverse) S.traverse((o) => { for (const m of [].concat(o.material || [])) { if (out[m.id]) continue; const p = []; for (let x = o; x; x = x.parent) if (x.name) p.unshift(x.name); out[m.id] = p.slice(-2).join('/') || m.name || m.type; } }); return out; }
     }, inputs.until !== 'open' && !(planted && !/^areas\//.test(planted.name)));
     const { profile } = await cdp.send('Profiler.stop'); if (note.fault) throw new Error('a file could not be served with its change: ' + note.fault);
@@ -221,17 +228,16 @@ async function packed(root, files, least = 500000) {
 }
 
 async function opening({ openHub, root, inputs, out, log }) {
-  const planted = plantOf(inputs.plant), rows = [], times = Number(inputs.times || 1);
+  const planted = plantOf(inputs.plant), rows = [], times = Number(inputs.times || 1), save = (files) => fs.writeFileSync(path.join(out, 'opening.json'), JSON.stringify({ settings: inputs, rows, files }, null, 1));   // after every opening: a later fault never costs the ones already taken
   for (let k = 0; k < times; k++) { const folder = path.join(out, 'browser-' + (k + 1)); fs.rmSync(folder, { recursive: true, force: true });
     try { for (const which of ['first', 'second']) {
-      const rec = await record({ openHub, root, inputs, folder }), sheet = sheetOf(rec); rows.push({ round: k + 1, which, sheet, errors: rec.errors });
+      const rec = await record({ openHub, root, inputs, folder }), sheet = sheetOf(rec); rows.push({ round: k + 1, which, sheet, errors: rec.errors }); save();
       if (inputs.keep === 'yes') fs.writeFileSync(path.join(out, `record_${k + 1}_${which}.json`), JSON.stringify(rec));
       linesOf(sheet, `round ${k + 1}, the ${which} opening`).forEach((l) => log(l)); }
       if (planted) { const rec = await record({ openHub, root, inputs, folder, planted }), sheet = sheetOf(rec), r = plantIn(sheet, rec.truth, rows.at(-1).sheet); rows.push({ round: k + 1, which: 'planted', sheet, plant: r, errors: rec.errors });
         log(`planted ${r.of} ms in ${r.name} at second ${r.second}: the sheet shows ${r.shown} ms (${r.off > 0 ? '+' : ''}${r.off} %) in second ${r.named.join(', ') || 'none'}${r.ok ? '' : '. NOT WITHIN 20 %, OR NOT IN ITS SECOND'}`); }
-    } finally { fs.rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); }
-    fs.writeFileSync(path.join(out, 'opening.json'), JSON.stringify({ settings: inputs, rows }, null, 1)); }
-  const files = rows.length ? await packed(root, rows[0].sheet.files) : []; fs.writeFileSync(path.join(out, 'opening.json'), JSON.stringify({ settings: inputs, rows, files }, null, 1));
+    } finally { fs.rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } }
+  const files = rows.length ? await packed(root, rows[0].sheet.files) : []; save(files);
   if (files.length) { log(`the big files, first opening: MB, MB packed, ms to unpack, asked for at s, read in ms, ready after ms`); for (const f of files) log(`  ${pad((f.bytes / 1e6).toFixed(1), 5)} ${pad((f.packed / 1e6).toFixed(1), 5)} ${pad(f.unpackMs.toFixed(0), 5)} ${pad((f.from / 1000).toFixed(1), 6)} ${pad(f.ms, 5)} ${pad(f.ready === null ? '-' : f.ready, 6)}  ${f.name}`); }
   return { files, rows, ok: rows.every((r) => !r.errors.length && (!r.plant || r.plant.ok)) };
 }
