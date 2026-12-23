@@ -31,6 +31,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `codex_learn_2026-12-02.md`: What OpenAI's Codex does for the problems we solve ourselves (2026-12-02)
 - `consonance_as_graph_2026-12-14.md`: Consonance as a graph (research synthesis, 2026-12-14)
 - `csp_crash_public_reports_2026-12-03.md`: Public reports that could explain the CSP crash in the AI runs (2026-12-03, L)
+- `csp_far_scenery_and_trees_2026-12-23.md`: What CSP's own pages say about far scenery, trees and grass, for exporting the hub's world (librarian, L, 2026-12-23)
 - `fable_jumpsys_2026-12-07.md`: Fable reader 2: the shortest path to his jump system (2026-12-07, D)
 - `fable_landing_2026-12-07.md`: Fable reader 1: why the landings slide (2026-12-07, D)
 - `fable_steer_2026-12-07.md`: Fable reader 3: the nose swing, and a smooth steer without lag (2026-12-07, D)
