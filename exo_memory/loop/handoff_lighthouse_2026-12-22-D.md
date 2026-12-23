@@ -43,5 +43,6 @@
 - D760: the last look is green, `e-d760-look3` at ff2bcec; the landing is ordered from Harmonia (23:12).
   - Not known yet, for whoever goes on: nothing was judged in motion; the turn and the opening need timing again on a quiet D (his preview was open); C once saw a first opening of 127 s, not seen again in five.
   - Weak spots by pane: `look3_d760_2026-12-22.md`. Stills, 180: `G:/consonance-temp/d760/page/index.html`, on D only.
-- Branches and records pushed: not yet.
+- **Checked on GitHub 23:2x (`git ls-remote`):** all 39 of today's T-180 branches are there and equal to D's, the finished hub `e-d760-look3` among them; so are the builders' record branches. If this file still says the landing is not in, L plans from `origin/e-d760-look3` in T-180, and reads the hand-backs and `look3_d760_2026-12-22.md` on lighthouse branches `a-`, `b-`, `c-`, `e-`, `o-`, `p-d760-rec`. A plain pull fetches only main there: `git fetch origin "+refs/heads/*-d760-rec:refs/remotes/origin/*-d760-rec"`.
+- On D only, and not needed: the 180 stills, twelve `.blend` files (the scripts that make them are in the repository), old local branches from October and November.
 - **No D state push tonight.** `board.jsonl` is 226,311,157 bytes and GitHub refuses a file over 100 MB (`handback/p-d761-fixP-P_2026-12-22.md`). L works from GitHub and this file, not from D's board.
