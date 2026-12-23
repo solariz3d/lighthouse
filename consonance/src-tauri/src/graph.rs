@@ -1475,6 +1475,10 @@ pub(crate) fn handback_bar(handback: &str, text: &str) -> Option<String> {
 /// reaches Harmonia. The count lives in memory, so an app restart starts it again.
 pub(crate) const FORM_RETURNS: u32 = 2;
 
+/// How many times a node whose tests never started is asked to hand on again, per registration; past that it takes the red route, whose
+/// record says the tests did not run and why. Counted beside the form returns, under a key of its own.
+const NOT_RUN_ASKS: u32 = 3;
+
 static FORM_RETURNED: Mutex<Option<std::collections::HashMap<String, u32>>> = Mutex::new(None);
 
 /// The gates hand_on runs before its reply: every gate but `tests`, which the thread runs. Of `tests` only its form fault is asked
@@ -1883,7 +1887,7 @@ pub(crate) fn deliver_roots_exec(app: &tauri::AppHandle, lap: &str) -> String {
     reply
 }
 
-/// Is every red of this hand_on a tests gate that never got its turn on a busy machine? Then nothing is known against the work. An
+/// Is every red of this hand_on a tests gate whose run never began? Then nothing is known against the work. An
 /// edge with no gates is not such a red.
 fn only_not_run(runs: &[(Edge, bool, Vec<GateResult>)]) -> bool {
     runs.iter().filter(|(_, ok, _)| !ok).all(|(_, _, r)| {
@@ -1892,22 +1896,39 @@ fn only_not_run(runs: &[(Edge, bool, Vec<GateResult>)]) -> bool {
     })
 }
 
+/// Why this hand_on is asked for again, in the gate's own words: its only reds are tests that never started, and it was asked fewer than
+/// `NOT_RUN_ASKS` times. None: it goes on as a green or a red.
+fn not_run_again(runs: &[(Edge, bool, Vec<GateResult>)], asked: u32) -> Option<String> {
+    if asked >= NOT_RUN_ASKS || !only_not_run(runs) {
+        return None;
+    }
+    let mut whys: Vec<&str> = runs.iter().flat_map(|(_, _, r)| r).filter(|g| !g.ok).filter_map(|g| g.out.strip_prefix(crate::graph_gates::NOT_RUN)).collect();
+    whys.dedup();
+    (!whys.is_empty()).then(|| whys.join("; "))
+}
+
+/// What the pane is told.
+fn again_words(handback: &str, key: &str, why: &str) -> String {
+    format!(
+        "[delivery, from the app — not the keeper] Your hand_on of {handback} ({key}) went nowhere yet, and nothing was recorded: {why}. \
+         If that is yours to put right, do it first; then call hand_on again with the same path. If you cannot, raise_pull. After \
+         {NOT_RUN_ASKS} of these the next one is recorded as a red."
+    )
+}
+
 /// The tests never started: no row is written, nothing goes down the graph, the pane keeps its thread and is told to hand on again.
-fn ask_again(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared) {
+fn ask_again(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, why: &str) {
     use tauri::Manager;
     let key = format!("{}/{}", p.reg.lap, p.from);
     let told = match crate::read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(letter)) {
         Some((pane, _)) => {
-            let text = format!(
-                "[delivery, from the app — not the keeper] Your hand_on of {handback} ({key}) went nowhere yet: the machine was busy and its tests \
-                 never started. Nothing is wrong with the work and nothing was recorded. Call hand_on again with the same path."
-            );
+            let text = again_words(handback, &key, why);
             app.state::<crate::Inbox>().push(&pane, crate::with_send_stamp(&text, chrono::Utc::now()), format!("hand on again: {key}"), std::time::Instant::now());
             "its pane is told to hand on again"
         }
         None => "no pane has that letter, so nobody is told but this row",
     };
-    crate::chair_audit(app, format!("hand_on {letter}: {key} NOT RUN — the machine was busy and its tests never started; no red is recorded; {told}"));
+    crate::chair_audit(app, format!("hand_on {letter}: {key} NOT RUN — {why}; no red is recorded; {told}"));
 }
 
 /// Steps 2-4, on the thread. Every edge's gates first (a sink's land gates); any red → `red` (the pass goes on without this node)
@@ -1919,8 +1940,10 @@ fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, ro
     let runs = run_each(p, handback, &run_gate);
     let results: Vec<GateResult> = runs.iter().flat_map(|(_, _, r)| r.clone()).collect();
     let red_edge = runs.iter().find(|(_, ok, _)| !ok).map(|(e, _, _)| e);
-    if red_edge.is_some() && only_not_run(&runs) {
-        ask_again(app, letter, handback, p);
+    let asks = format!("{lap}/{}/{}/not run", p.from, p.reg.digest);
+    if let Some(why) = not_run_again(&runs, form_returned(&asks)).filter(|_| red_edge.is_some()) {
+        count_form_return(&asks);
+        ask_again(app, letter, handback, p, &why);
         return;
     }
     if runs.is_empty() || red_edge.is_some() {
@@ -4017,6 +4040,27 @@ mod tests {
         assert!(!only_not_run(&[run(false, vec![busy(), gr(false, "scope", "outside")])]), "a scope red beside it");
         assert!(!only_not_run(&[run(false, vec![busy()]), run(false, vec![gr(false, "tests", "exit 1")])]), "a failed test on another edge");
         assert!(!only_not_run(&[run(false, vec![])]), "an edge with no gates");
+    }
+
+    fn never_ran(why: &str) -> Vec<(Edge, bool, Vec<GateResult>)> {
+        vec![(Edge { from: "n1".into(), to: "n2".into(), gates: vec![] }, false, vec![gr(true, "scope", "ok"), gr(false, "tests", &format!("{}{why}", crate::graph_gates::NOT_RUN))])]
+    }
+
+    #[test]
+    fn a_pane_asked_again_is_told_the_reason_its_tests_did_not_run() {
+        for why in ["no test ran in W: exit 4, heavy-run: the disk is short", "no test ran in W: the machine was busy", "W is a sparse checkout"] {
+            let said = again_words("h1.md", "D900/n1", &not_run_again(&never_ran(why), 0).expect("asked again"));
+            assert!(said.contains(why), "{why}: {said}");
+            assert_eq!(said.contains("busy"), why.contains("busy"), "a reason that is not the gate's: {said}");
+            assert!(said.contains("h1.md") && said.contains("D900/n1") && said.contains("hand_on again"), "{said}");
+        }
+    }
+
+    #[test]
+    fn a_node_whose_tests_never_run_is_not_asked_again_without_end() {
+        let runs = never_ran("no test ran in W: exit 4, the disk is short");
+        assert!(not_run_again(&runs, NOT_RUN_ASKS - 1).is_some());
+        assert_eq!(not_run_again(&runs, NOT_RUN_ASKS), None, "past the bound the red route takes it");
     }
 
     fn gr(ok: bool, name: &str, out: &str) -> GateResult {

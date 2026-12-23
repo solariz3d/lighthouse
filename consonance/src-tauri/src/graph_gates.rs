@@ -20,7 +20,8 @@
 //            `heavy-run.js --run --priority belownormal`; ok when each exits 0. A checkout must hold every test, unless a BASE at
 //            another commit (another repository) holds it. A run that never got its turn on a busy machine is asked for again,
 //            `BUSY_TRIES` times. When no test run began, for that or any other reason, the out starts with `NOT_RUN` and says why: not
-//            green, and not a failed test.
+//            green, and not a failed test. A test in the checkout's commit and not on its disk (a sparse checkout) is such a reason,
+//            with the command that brings it; one in neither is a plain red.
 //   verdict  D734 (D733 piece 5, the gate gap): the hand-back's one machine line, `VERDICT: GREEN | HOLD | RED`, upper case at the
 //            line's start with nothing after the word. Ok only on GREEN. Fails closed: HOLD, RED, no line, two lines, or a near miss
 //            (a line that reads as a verdict line in any case or markdown dress, `**VERDICT:** HOLD`, `verdict: green`, indented) is
@@ -553,19 +554,27 @@ fn tests(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
         }
     }
     let all = checkouts(bases(input, env)?);
-    let mut held: Vec<(&str, Vec<String>)> = Vec::new();
+    let (mut held, mut sparse): (Vec<(&str, Vec<String>)>, Vec<String>) = Default::default();
     for (checkout, base) in &all {
         clean_tree(checkout, env)?;
         let (has, lacks): (Vec<&String>, Vec<&String>) = input.tests.iter().partition(|t| env.is_file(&Path::new(checkout).join(t)));
+        let (committed, lacks): (Vec<&String>, Vec<&String>) = lacks.into_iter().partition(|t| in_commit(checkout, t, env));
         let missing: Vec<&str> = lacks
             .into_iter()
-            .filter(|t| !all.iter().any(|(other, at)| at != base && env.is_file(&Path::new(other).join(t))))
+            .filter(|t| !all.iter().any(|(other, at)| at != base && (env.is_file(&Path::new(other).join(t)) || in_commit(other, t, env))))
             .map(|t| t.as_str())
             .collect();
         if !missing.is_empty() {
             return Err(format!("no such test file in {checkout}: {}", missing.join(", ")));
         }
+        if !committed.is_empty() {
+            let names = committed.iter().map(|t| t.as_str()).collect::<Vec<_>>().join(", ");
+            sparse.push(format!("{checkout} is a sparse checkout: its commit holds {names} and its disk does not. To get it: `git -C \"{checkout}\" sparse-checkout disable`"));
+        }
         held.push((checkout.as_str(), has.into_iter().cloned().collect()));
+    }
+    if !sparse.is_empty() {
+        return Err(format!("{NOT_RUN}no test ran. {}. This is not a failed test", sparse.join("; ")));
     }
     let label = format!("graph {} {} tests (hand_on)", input.lap, input.node_id);
     let (mut lines, mut not_run) = (Vec::new(), Vec::new());
@@ -593,6 +602,12 @@ fn tests(input: &GateInput, env: &mut dyn Env) -> Result<String, String> {
     } else {
         Err(format!("{NOT_RUN}no test ran in {}. This is not a failed test", not_run.join("; ")))
     }
+}
+
+/// Is `path` a file in the commit `checkout` stands on? Asked only when it is not on the disk of a clean tree, so yes means git was told
+/// to leave it off the disk (a sparse checkout). A git that cannot answer is a no, and the gate stays red.
+fn in_commit(checkout: &str, path: &str, env: &mut dyn Env) -> bool {
+    env.git(checkout, &["ls-tree", "HEAD", "--", path]).is_ok_and(|o| o.code == 0 && o.stdout.split_whitespace().nth(1) == Some("blob"))
 }
 
 /// Each checkout once, in the hand-back's order, with its base commit.
@@ -1207,6 +1222,58 @@ mod graph_gates_tests {
         let r = run_gate_with("tests", &input(), &mut f);
         assert!(!r.ok && r.out.contains("no such test file in W2"), "{r:?}");
         assert!(runs(&f).is_empty());
+    }
+
+    /// The test's file is in the commit `checkout` stands on, and not on its disk.
+    fn only_in_commit(f: &mut Fake, checkout: &str) {
+        f.files.remove(&Path::new(checkout).join(T));
+        f.git.insert(format!("{checkout}|ls-tree HEAD -- {T}"), ok(&format!("100644 blob {BLOB}\t{T}\n")));
+    }
+
+    #[test]
+    fn a_test_in_the_commit_and_not_on_the_disk_is_not_run_and_says_how_to_get_it() {
+        let mut f = fake(WITH_BASE);
+        only_in_commit(&mut f, "W");
+        let r = run_gate_with("tests", &input(), &mut f);
+        assert!(is_not_run(r.ok, &r.out), "good work went red: {r:?}");
+        assert!(r.out.contains("sparse checkout") && r.out.contains(T) && r.out.contains("git -C \"W\" sparse-checkout disable"), "{r:?}");
+        assert!(runs(&f).is_empty());
+    }
+
+    #[test]
+    fn a_test_in_neither_the_disk_nor_the_commit_is_a_plain_red() {
+        for listing in [ok(""), ok(&format!("040000 tree {BLOB}\t{T}\n")), GitOut { code: 128, stdout: String::new() }] {
+            let mut f = fake(WITH_BASE);
+            only_in_commit(&mut f, "W");
+            f.git.insert(format!("W|ls-tree HEAD -- {T}"), listing.clone());
+            let r = run_gate_with("tests", &input(), &mut f);
+            assert!(!r.ok && !is_not_run(r.ok, &r.out) && r.out.contains("no such test file in W"), "{listing:?}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_wrongly_named_test_is_a_plain_red_beside_one_that_is_only_in_the_commit() {
+        for names in [[T, "consonance/tools/gone.test.js"], ["consonance/tools/gone.test.js", T]] {
+            let mut i = input();
+            i.tests = names.map(String::from).to_vec();
+            let mut f = fake(WITH_BASE);
+            only_in_commit(&mut f, "W");
+            let r = run_gate_with("tests", &i, &mut f);
+            assert!(!r.ok && !is_not_run(r.ok, &r.out) && r.out.contains("no such test file in W: consonance/tools/gone.test.js"), "{r:?}");
+        }
+    }
+
+    #[test]
+    fn a_second_checkout_that_only_commits_the_test_is_not_run_and_a_dirty_one_is_still_red() {
+        let mut f = two(true);
+        only_in_commit(&mut f, "W2");
+        let r = run_gate_with("tests", &input(), &mut f);
+        assert!(is_not_run(r.ok, &r.out) && r.out.contains("git -C \"W2\" sparse-checkout disable") && runs(&f).is_empty(), "{r:?}");
+        let mut f = two(true);
+        only_in_commit(&mut f, "W");
+        f.git.insert(STATUS.replacen("W|", "W2|", 1), ok(" M consonance/tools/x.js\n"));
+        let r = run_gate_with("tests", &input(), &mut f);
+        assert!(!r.ok && !is_not_run(r.ok, &r.out) && r.out.contains("consonance/tools/x.js"), "{r:?}");
     }
 
     #[test]
@@ -1824,6 +1891,40 @@ mod graph_gates_tests {
         fn node_tests(&mut self, _: &str, _: &[String], _: &str) -> Result<(i32, String), String> {
             Err("not in this test".into())
         }
+    }
+
+    #[test]
+    fn against_a_real_sparse_checkout_the_command_it_names_brings_the_test_to_the_disk() {
+        let dir = crate::test_scratch::root().join(format!("graph-gates-sparse-{}-{}", std::process::id(), std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
+        let _s = crate::test_scratch::Scratch::owning(dir.clone());
+        let repo = dir.join("a repo");
+        std::fs::create_dir_all(repo.join("consonance/tools")).unwrap();
+        std::fs::create_dir_all(repo.join("exo_memory/handback")).unwrap();
+        let git = |a: &[&str]| {
+            let o = std::process::Command::new("git").args(["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]).args(a).current_dir(&repo).limited().output().unwrap();
+            assert!(o.status.success(), "git {a:?}: {}", String::from_utf8_lossy(&o.stderr));
+            String::from_utf8(o.stdout).unwrap().trim().to_string()
+        };
+        git(&["init", "-q"]);
+        std::fs::write(repo.join(T), "// a test\n").unwrap();
+        git(&["add", "."]);
+        git(&["commit", "-qm", "base"]);
+        let base = git(&["rev-parse", "HEAD"]);
+        let co = repo.to_string_lossy().replace('\\', "/");
+        std::fs::write(repo.join(HB), format!("hand-back\nBASE: {co} {base}\nNEXT: x when y\n")).unwrap();
+        git(&["add", "."]);
+        git(&["commit", "-qm", "work"]);
+        git(&["sparse-checkout", "set", "exo_memory/handback"]);
+        assert!(!repo.join(T).exists(), "the checkout is not sparse, so this shows nothing");
+        let mut i = input();
+        i.base = vec![(co.clone(), base)];
+        let r = run_gate_with("tests", &i, &mut Real(repo.clone()));
+        assert!(is_not_run(r.ok, &r.out) && r.out.contains(&format!("git -C \"{co}\" sparse-checkout disable")), "{r:?}");
+        i.tests = vec!["consonance/tools/gone.test.js".into()];
+        let gone = run_gate_with("tests", &i, &mut Real(repo.clone()));
+        assert!(!is_not_run(gone.ok, &gone.out) && gone.out.contains("no such test file"), "{gone:?}");
+        git(&["sparse-checkout", "disable"]);
+        assert!(repo.join(T).is_file(), "the command the gate names did not bring the test back");
     }
 
     #[test]
