@@ -1,0 +1,185 @@
+{
+  "lap": "D765",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "200fe70f9b453df1319e4433bb0708c7b2e143dc",
+    "C:/Users/nname/Desktop/lighthouse": "a48f2ac513b20baef0a593632154184d9041208e"
+  },
+  "nodes": [
+    {
+      "id": "measure",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d765_measure_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-measure-E_2026-12-23.md",
+      "allow": [
+        "exo_memory/loop/sheet_world_cost_D_2026-12-23.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "lines",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d765_lines_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-lines-E_2026-12-23.md",
+      "allow": [
+        "app/home/world/areas/lines/*.js",
+        "app/home/world/areas/nuclear/index.js",
+        "app/home/world/areas/index.js",
+        "app/home/world/areas/plan.js",
+        "app/test/hub-areas.test.js",
+        "app/test/hub-power.test.js"
+      ],
+      "tests": [
+        "app/test/hub-areas.test.js",
+        "app/test/hub-power.test.js"
+      ]
+    },
+    {
+      "id": "list",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d765_list_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-list-C_2026-12-23.md",
+      "allow": [
+        "app/home/world/kit/*.js",
+        "app/home/world/kit/README.md",
+        "app/test/hub-green-list.test.js",
+        "app/test/hub-pack-list.test.js",
+        "app/test/hub-green-far.test.js",
+        "app/test/hub-green-thin.test.js",
+        "app/test/hub-lists.test.js"
+      ],
+      "tests": [
+        "app/test/hub-pack-list.test.js",
+        "app/test/hub-green-list.test.js",
+        "app/test/hub-lists.test.js"
+      ]
+    },
+    {
+      "id": "farmcount",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d765_farmcount_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-farmcount-B_2026-12-23.md",
+      "allow": [],
+      "tests": []
+    },
+    {
+      "id": "lake",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d765_lake_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-lake-A_2026-12-23.md",
+      "allow": [
+        "app/home/world/outside/landdraw.js",
+        "app/test/hub-lake.test.js",
+        "app/test/hub-land.test.js"
+      ],
+      "tests": [
+        "app/test/hub-lake.test.js",
+        "app/test/hub-land.test.js"
+      ]
+    },
+    {
+      "id": "stars",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d765_stars_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-stars-P_2026-12-23.md",
+      "allow": [
+        "app/home/world/outside/desert.js",
+        "app/home/world/outside/sky.js",
+        "app/home/world/outside/stars*.js",
+        "app/home/world/assets/sky/*.*",
+        "tools/hub-stars.cjs",
+        "app/test/hub-stars.test.js",
+        "app/test/world-desert.test.js",
+        "app/test/hub-assets.test.js",
+        "README.md"
+      ],
+      "tests": [
+        "app/test/hub-stars.test.js",
+        "app/test/world-desert.test.js"
+      ]
+    },
+    {
+      "id": "step",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d765_step_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-step-O_2026-12-23.md",
+      "allow": [
+        "app/home/world/loop.js",
+        "app/home/world/world.js",
+        "app/home/world/themes/og.js",
+        "app/test/world-loop.test.js",
+        "src-tauri/tauri.conf.json"
+      ],
+      "tests": [
+        "app/test/world-loop.test.js",
+        "app/test/world-still.test.js"
+      ]
+    },
+    {
+      "id": "page",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d765_page_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-page-P_2026-12-23.md",
+      "allow": [
+        "exo_memory/handback/p-d765-page-P_2026-12-23_evidence/*.html",
+        "exo_memory/handback/p-d765-page-P_2026-12-23_evidence/*.jpg"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "measure",
+      "to": "lines",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "verdict"
+      ]
+    },
+    {
+      "from": "stars",
+      "to": "page",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "verdict",
+        "tests"
+      ]
+    },
+    {
+      "from": "lake",
+      "to": "page",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "verdict",
+        "tests"
+      ]
+    },
+    {
+      "from": "step",
+      "to": "page",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "verdict",
+        "tests"
+      ]
+    }
+  ],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict"
+  ]
+}
