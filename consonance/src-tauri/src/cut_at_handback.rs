@@ -104,40 +104,64 @@ pub fn before_dispatch(listed: bool, last_call_age_min: Option<u64>, context: Op
     listed && last_call_age_min.is_some_and(|a| a >= COLD_MIN) && context.is_some_and(|c| c > dial)
 }
 
-/// The background tasks a transcript started and has not yet seen end: each `Command running in background with ID: <id>` tool
-/// result (and its `backgroundTaskId`) without a later `<task-notification>` for that id. Read from the transcript, the one record
-/// the app has of the seat's own work; a task started by other means than these is not seen (named in the hand-back).
+/// The background tasks a transcript started and has not seen end. Read from the transcript, the one record the app has of the seat's
+/// own work; a task started by other means than these is not seen, and one whose end was never written (its program was closed) stays.
+///
+/// A START is a tool's own result: its `backgroundTaskId`, or a result that begins with STARTED. An END is the harness's notice with a
+/// status (its own row, or queued), or a stop the seat made, which gets no notice. Each is read only where it stands itself, never
+/// where a text quotes it: a quoted start keeps a seat that has nothing running, a quoted end cuts one that has. Ids are not used
+/// twice, so an end counts wherever it stands: a quick task's is written before its start. Only `user` rows start one, since after a
+/// compaction the requests kept beside them (`api-request-blob`) hold the old results again.
 pub fn open_background_tasks(jsonl: &str) -> Vec<String> {
-    let mut open: Vec<String> = Vec::new();
+    let mut started: Vec<String> = Vec::new();
+    let mut ended: std::collections::HashSet<String> = std::collections::HashSet::new();
     for line in jsonl.lines() {
         let Ok(v) = serde_json::from_str::<serde_json::Value>(line) else { continue };
         if v.get("isSidechain").and_then(|x| x.as_bool()) == Some(true) {
             continue;
         }
-        if let Some(id) = v.get("toolUseResult").and_then(|r| r.get("backgroundTaskId")).and_then(|x| x.as_str()) {
-            if !open.iter().any(|o| o == id) {
-                open.push(id.to_string());
+        match v.get("type").and_then(|x| x.as_str()).unwrap_or("") {
+            "user" => {
+                let content = v.get("message").and_then(|m| m.get("content"));
+                started.extend(started_task(&v, content).filter(|id| !started.contains(id)));
+                ended.extend(stopped_task(&v));
+                ended.extend(content.and_then(|c| c.as_str()).and_then(noticed_end));
             }
-        }
-        let text = v.get("message").and_then(|m| m.get("content")).map(|c| c.to_string()).unwrap_or_default();
-        for part in text.split("running in background with ID: ").skip(1) {
-            let id: String = part.chars().take_while(|c| c.is_ascii_alphanumeric()).collect();
-            if !id.is_empty() && !open.iter().any(|o| *o == id) {
-                open.push(id);
-            }
-        }
-        // a notification ends its task (completed, failed, killed: any status). Only a user row or a queued one carries it.
-        let ty = v.get("type").and_then(|x| x.as_str()).unwrap_or("");
-        if ty == "user" || ty == "queue-operation" {
-            let body = if ty == "user" { text.clone() } else { v.get("content").map(|c| c.to_string()).unwrap_or_default() };
-            for part in body.split("<task-id>").skip(1) {
-                if let Some(id) = part.split("</task-id>").next() {
-                    open.retain(|o| o != id);
-                }
-            }
+            "queue-operation" => ended.extend(v.get("content").and_then(|c| c.as_str()).and_then(noticed_end)),
+            "attachment" => ended.extend(v.get("attachment").and_then(|a| a.get("prompt")).and_then(|c| c.as_str()).and_then(noticed_end)),
+            _ => {}
         }
     }
-    open
+    started.retain(|id| !ended.contains(id));
+    started
+}
+
+const STARTED: &str = "Command running in background with ID: ";
+
+/// The task a tool's result says it started.
+fn started_task(row: &serde_json::Value, content: Option<&serde_json::Value>) -> Option<String> {
+    if let Some(id) = row.get("toolUseResult").and_then(|r| r.get("backgroundTaskId")).and_then(|x| x.as_str()) {
+        return Some(id.to_string());
+    }
+    content?.as_array()?.iter().filter(|b| b.get("type").and_then(|x| x.as_str()) == Some("tool_result")).find_map(|b| {
+        let said = b.get("content")?;
+        let text = said.as_str().or_else(|| said.as_array()?.first()?.get("text")?.as_str())?;
+        let id: String = text.strip_prefix(STARTED)?.chars().take_while(|c| c.is_ascii_alphanumeric()).collect();
+        (!id.is_empty()).then_some(id)
+    })
+}
+
+/// The task the seat stopped itself.
+fn stopped_task(row: &serde_json::Value) -> Option<String> {
+    let r = row.get("toolUseResult")?;
+    r.get("message")?.as_str()?.starts_with("Successfully stopped task").then(|| r.get("task_id")?.as_str().map(str::to_string))?
+}
+
+/// The task a notice says has ended: completed, failed, killed, any status. A notice with none tells of a task that still runs.
+fn noticed_end(text: &str) -> Option<String> {
+    let body = text.trim_start().strip_prefix("<task-notification>")?.trim_start().strip_prefix("<task-id>")?;
+    let (id, rest) = body.split_once("</task-id>")?;
+    rest.split("<summary>").next()?.contains("<status>").then(|| id.to_string())
 }
 
 /// The board line for one cut: seat, context before, confirmed or not.
@@ -750,6 +774,62 @@ mod tests {
         assert_eq!(open_background_tasks(&format!("{start}\n{other}\n{done}")), vec!["b2".to_string()]);
         let side = r#"{"type":"user","isSidechain":true,"message":{"content":"Command running in background with ID: s1. x"}}"#;
         assert!(open_background_tasks(side).is_empty(), "a subagent's own task is the subagent's");
+    }
+
+    // Made-up rows in the shapes Claude Code writes.
+    fn began(id: &str) -> String {
+        format!(r#"{{"type":"user","message":{{"content":[{{"type":"tool_result","content":"Command running in background with ID: {id}. Output is being written to: x"}}]}},"toolUseResult":{{"backgroundTaskId":"{id}"}}}}"#)
+    }
+    fn notice(id: &str) -> String {
+        format!(r"<task-notification>\n<task-id>{id}</task-id>\n<status>completed</status>\n<summary>x</summary>\n</task-notification>")
+    }
+    fn queued(id: &str) -> String {
+        format!(r#"{{"type":"queue-operation","operation":"enqueue","content":"{}"}}"#, notice(id))
+    }
+
+    /// After a compaction the model's requests are kept as rows of their own, and they hold the old results again.
+    #[test]
+    fn tasks_that_began_and_ended_around_a_compaction_count_as_none() {
+        let compact = r#"{"type":"system","subtype":"compact_boundary"}"#;
+        let again = |id: &str| format!(r#"{{"type":"api-request-blob","message":{{"content":[{{"type":"tool_result","content":"Command running in background with ID: {id}. Output is being written to: x"}}]}}}}"#);
+        let rows = [began("aa1"), queued("aa1"), began("aa2"), compact.to_string(), again("aa1"), again("aa2"), queued("aa2"), again("aa2")];
+        assert!(open_background_tasks(&rows.join("\n")).is_empty(), "{:?}", open_background_tasks(&rows.join("\n")));
+        let rows = [began("aa1"), queued("aa1"), began("aa3"), compact.to_string(), again("aa1"), again("aa3")];
+        assert_eq!(open_background_tasks(&rows.join("\n")), vec!["aa3".to_string()], "one that still runs is kept over a compaction");
+    }
+
+    #[test]
+    fn a_task_the_seat_stopped_itself_has_ended() {
+        let stop = |m: &str| format!(r#"{{"type":"user","message":{{"content":[{{"type":"tool_result","content":"x"}}]}},"toolUseResult":{{"message":"{m}","task_id":"aa1","task_type":"local_bash"}}}}"#);
+        assert!(open_background_tasks(&format!("{}\n{}", began("aa1"), stop("Successfully stopped task: aa1 (node x.js)"))).is_empty());
+        assert_eq!(open_background_tasks(&format!("{}\n{}", began("aa1"), stop("Could not stop task aa1"))).len(), 1, "a stop that failed ends nothing");
+    }
+
+    #[test]
+    fn a_task_whose_end_is_written_before_its_start_has_ended() {
+        assert!(open_background_tasks(&format!("{}\n{}", queued("aa1"), began("aa1"))).is_empty());
+    }
+
+    #[test]
+    fn a_text_that_quotes_the_start_line_is_no_task() {
+        for quoted in ["12:    Command running in background with ID: aa1. x", "a log says: Command running in background with ID: aa1. x"] {
+            let read = format!(r#"{{"type":"user","message":{{"content":[{{"type":"tool_result","content":"{quoted}"}}]}},"toolUseResult":{{"stdout":"{quoted}"}}}}"#);
+            assert!(open_background_tasks(&read).is_empty(), "{quoted}");
+        }
+        for ty in ["user", "assistant"] {
+            let said = format!(r#"{{"type":"{ty}","message":{{"content":[{{"type":"text","text":"Command running in background with ID: aa1. x"}}]}}}}"#);
+            assert!(open_background_tasks(&said).is_empty(), "{ty}");
+        }
+    }
+
+    /// The other side: a seat whose task still runs must not be cut because it read an old notice, or was told its task is slow.
+    #[test]
+    fn a_quoted_end_or_a_notice_without_a_status_ends_nothing() {
+        let quoted = format!(r#"{{"type":"user","message":{{"content":[{{"type":"tool_result","content":"a log: {}"}}]}}}}"#, notice("aa1"));
+        let slow = r#"{"type":"queue-operation","operation":"enqueue","content":"<task-notification>\n<task-id>aa1</task-id>\n<summary>it waits, <status>completed</status> is only its name</summary>\n</task-notification>"}"#;
+        for row in [quoted.as_str(), slow] {
+            assert_eq!(open_background_tasks(&format!("{}\n{row}", began("aa1"))), vec!["aa1".to_string()], "{row}");
+        }
     }
 
     // ---- A's read, item 1 (the race), registered red first: the three cases the chair named, then the drop rule.

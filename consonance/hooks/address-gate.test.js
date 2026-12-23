@@ -70,6 +70,21 @@ test('when the account cannot be read, a command with any address in it is refus
     for (const c of ['git status', 'git clone git@github.com:a/b.git', 'git commit -m "Co-Authored-By: A <noreply@example.com>"', 'npm i left-pad@1.3.0']) assert.strictEqual(run(c, { h }).all, '', c);
   }
 });
+test('one account file read and the other there but not readable: any address is refused, since the second may name it', () => {
+  const other = JSON.stringify({ oauthAccount: { emailAddress: 'else@mail.example.org' } });
+  const folder = () => { const d = home(null); fs.mkdirSync(path.join(d, '.claude.json')); return d; };   // there, and no file can be read from it
+  for (const [how, bad] of Object.entries({ 'a folder of that name': folder, 'half written': () => home('{ "oauthAccount": {'), empty: () => home(''), 'no object': () => home('[]') })) {
+    for (const flip of [false, true]) {
+      const good = home(other), b = bad(), r = run(`echo ${ADDRESS}`, flip ? { h: good, env: { CLAUDE_CONFIG_DIR: b } } : { h: b, env: { CLAUDE_CONFIG_DIR: good } });
+      assert.ok(r.denied, `${how}, ${flip}`); assert.match(r.reason, /could not be read/); assert.ok(!r.all.includes(NAME), r.all);
+      assert.ok(run('echo else@mail.example.org', flip ? { h: good, env: { CLAUDE_CONFIG_DIR: b } } : { h: b, env: { CLAUDE_CONFIG_DIR: good } }).denied);
+      assert.strictEqual(run('git status', { h: b, env: { CLAUDE_CONFIG_DIR: good } }).all, '');
+    }
+  }
+});
+test('one account file read and the other not there: the one is the whole answer, and another address passes', () => {
+  assert.strictEqual(run('echo other@example.com', { h: home(null), env: { CLAUDE_CONFIG_DIR: home() } }).all, '');
+});
 test('a call that is not JSON is read as text: refused with the address in it, passed without', () => {
   assert.ok(run(null, { input: `{"tool_name":"Bash", ${ADDRESS}` }).denied); assert.strictEqual(run(null, { input: '{ not json' }).all, '');
 });
