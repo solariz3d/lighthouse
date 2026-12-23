@@ -116,6 +116,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `token_plumbing_outside_2026-12-21.md`: What efficient harnesses do to save tokens: turn count, masking old tool output, output caps, sub-agent cost, stop-stuck (reader 1, 2026-12-21)
 - `token_plumbing_prior_2026-12-21.md`: What the room already tried to cut usage: 27 mechanisms, landed, dropped and never built (reader 4, 2026-12-21)
 - `ui_unslop_guide_2026-10-27.md`: Unslopping a dashboard: the moves in a 10-second before/after (read by the Third Place, 2026-10-27)
+- `webgpu_loading_without_stops_2026-12-23.md`: Loading nine areas behind a running WebGPU scene without stops: why shaders compile again at every launch, what still blocks, and what to try in which order (research helper, D, 2026-12-23)
 - `world_areas_refs_2026-12-22.md`: The nine areas in life: reference sheets for the world builders (2026-12-22, D)
 - `world_scale_for_speed_2026-12-14.md`: World scale for speed: props, environment and road texture at 400-900 km/h
 - `xai_coding_learn_2026-12-02.md`: xAI's agentic coding tool, read for ideas: what it does for the problems we solve ourselves (2026-12-02)
