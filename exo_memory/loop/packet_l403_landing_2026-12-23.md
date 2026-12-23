@@ -13,6 +13,7 @@ SPLIT: none: one lander, one landing, at the lap's end; the six builders' parts 
 
 ## What lands
 1. **The green, on T-180 main:** branch `p-l403-greens`, if greenlook's hand-back says `VERDICT: GREEN` and its gates are green, or red at `map` only (next section).
+   **With it, the rail gap, on T-180 main:** branch `lib-l403-railgap`, 542fc2956047a727d071de6fb2ec01719453f70f, one commit on d34b89c: the hole in the wall and rail where the ramp comes up on to the hub's roof, which he saw at 04:39. The librarian's own fix (`loop/note_l403_railing_2026-12-23.md`); it is no node of the graph, so the app's ring does not name it. It goes in the same merge as the green, and lands without it if the green stays out. I tried the merge: against `p-l403-greens` only `CHANGELOG.md` conflicts, keep every entry; against `b-l403-shots` nothing does. Its test is `app/test/hub-roof.test.js`: run it on the merged tree, and look at that corner of the roof in your one look.
 2. **The room's side, on lighthouse main:** `e-l403-sheet` (the bench and the page `loop/sheet_world_cost_2026-12-23.md`), then the records and bench changes on `p-l403-greens-rec`, `b-l403-shots-rec`, `o-l403-rec`. Each pane's earlier branch is inside a later one; check that with `git merge-base --is-ancestor`, and merge whatever is not.
 3. The MAP.md lines the hand-backs carry for you, in both repositories.
 
