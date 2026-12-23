@@ -78,7 +78,7 @@ async function sheet(browser, file, title, cols, rows) {   // rows: [[name, [pic
 const rowsWith = (dir, places, lights) => places.filter((p) => lights.some((l) => fs.existsSync(path.join(dir, fileOf(l, p.name)))));
 
 async function run({ inputs, out, log }) {
-  const places = pick(inputs.places), lights = lightsOf(inputs.lights), against = inputs.against ? path.resolve(inputs.against) : '', t0 = Date.now();
+  const places = pick(inputs.places), lights = lightsOf(inputs.lights), against = inputs.against ? path.resolve(inputs.against) : ''; let t0 = Date.now();
   const root = inputs.checkout ? path.resolve(inputs.checkout) : '', scale = Number(inputs.scale), cars = Number(inputs.cars);
   if (!root && !against) throw T.refuse('nothing to do: give a checkout to photograph, or against, a folder of an earlier pass to lay beside this one');
   if (root && !isHub(root)) throw T.refuse(root + ' is not a T-180 checkout: no app/home/world there');
@@ -87,7 +87,8 @@ async function run({ inputs, out, log }) {
   if (!(scale > 0) || !(cars > 0)) throw T.refuse('scale and cars are numbers above 0');
   const rec = record(out), faults = [], notes = new Set();   // a warning is a note: the engine gives two on every opening
   let browser = null, hub = null;
-  if (root && !process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'map stills ' + path.basename(root));
+  if (root && !process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'map stills ' + path.basename(root)); t0 = Date.now();   // the wait for a slot is not the hub's opening
+ 
   try {
     if (root) {
       hub = await openHub({ root, cars, px: PX, scale, date: LIGHTS[lights[0]], hold: true, log }); browser = hub.browser;
