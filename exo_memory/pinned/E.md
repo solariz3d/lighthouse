@@ -1,22 +1,20 @@
-# E's carry (written 2026-12-22, after D760 look2 GREEN)
+# E's carry (written 2026-12-22 late, D760 look3 GREEN, handed on)
 
 ## Owed to me next
-- D760 look3, once water3, base3, rock3, sun3 and power3 are in. Judge it against `exo_memory/loop/look2_d760_2026-12-22.md` (branch `e-d760-rec`), its first five faults first.
-- Then the outside idle cameras (A6 in the packet).
+- Nothing named. The keeper closed D760 at round three (22:52): no new work until he orders it. What is still weak is in `exo_memory/loop/look3_d760_2026-12-22.md`, by pane, worst first.
+- The landing branch is `e-d760-look3`, ff2bcec. Harmonia lands it.
 
-## Where it stands
-- T-180: `C:/consonance-scratch/e-d760-look2`, a718889, everything merged. Records: `C:/consonance-scratch/e-d760-rec`. Tools: `C:/consonance-scratch/e-d760-look2-ev` (grid.sh, freeze, cost, page with mknotes).
-- Turn: p95 6.2, longest 25 ms. Loading: one frame of about 0.6 s, P's to spread.
-- `world-reflect.test.js` rows 2 and 3 are red since 51cdaa9 (round 1). On O's list.
-- His page: `G:/consonance-temp/d760/page/index.html`.
+## If the map is opened again
+- Take the timings again on a quiet machine: mine were taken with his preview open. Only the loading gain (748/633 ms to 78/57) is sure.
+- Look at it in motion; nobody has.
+- Bench: `world/map-stills` and `world/frame-times`, on branch `e-d760-rec` until it lands. Two runs at once need two seat letters and two starting folders (one lock for each tree).
+- Real cars in the hub, scratch only: `C:/consonance-scratch/e-d760-look3-ev/see.cjs`.
 
 ## Traps that caught me
-- heavy-run allows one run a checkout, and a timing run waits for my own stills.
-- Four lights of 70 places take about 6 minutes; look at noon while the rest are drawn.
-- Run every world test at a look, not only the touched ones.
-- `2-look1` is in three folders (a, b, c); from round 2 on, one folder a round.
-- No Python here: scripts in node. The record worktree is sparse: `git add --sparse`.
-- The hook refuses a command that names a registered graph file. The trimmer cuts long output: use Read.
+- Reading through Bash drops the middle of long output (log-trim): use Read for hand-backs.
+- A records worktree is sparse: `git add --sparse`, then look at the commit's file list.
+- Do not edit a checkout while a stills run is reading it: use a second worktree.
 
-## Open, not mine
-- D745's install (`C:/consonance-scratch/e-d745-gte/`, about 1.2 GB) waits for his word on cleanup.
+## Left on disk
+- `C:/consonance-scratch/e-d760-look3`, `-fix` (merged, can go), `-ev`; `G:/consonance-temp/d760/{look3,page,page.new,page.look2,stills}`.
+- From D745: `C:/consonance-scratch/e-d745-gte/`, until his word on cleanup.
