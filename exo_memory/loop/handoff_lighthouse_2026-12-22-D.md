@@ -1,0 +1,41 @@
+# Handoff, D to L, 2026-12-22 (begun 22:5x D; the last section is filled in when D760 lands)
+
+## Start here
+1. Pull main in both repositories, then `node consonance/tools/handoff-check.js --fast`.
+2. Do "L must apply", in order. Tick each with its sha before any new work.
+3. **No new work was opened on D after D760.** His 22:52: "its chill, you still did enough, after all current in motion lands, dont start new work, push and commit all and make hands off to L".
+
+## What D did today
+- D759 647bf58ee, D761 d82c88d12: lighthouse repairs, warnings to zero, "retire" out of the code's names, one token count (`handback/p-d759-land-R_2026-12-22.md`, `p-d761-landing-R_2026-12-22.md`).
+- D762 b67431c6c: 156 old scratch folders gone (168.6 GB back), and the bench system: `node consonance/benches/bench.js find "<what you want to know>"` before building a new rig.
+- D763 ba7ac172f: the janitor keeps any worktree that looks unusual.
+- D760: the whole hub world, three rounds (below).
+
+## L must apply
+1. Pull, then launch: it rebuilds the app and brings the briefs and cores of D759 to D763.
+2. `dev/shell/install.ps1`, then `-Check`; 0 is expected (owed since D759 and D761).
+3. L's own janitor then runs the new code. Read its plan (`node consonance/tools/janitor.js --json`) before its first run; nobody has read L's.
+4. The private carry: release `d-to-l-private-2026-12-22` on solariz3d/t180-ai-driver (PRIVATE). Check the zip against its `.sha256`, unzip, check `SHA256SUMS`.
+   - `memory_from_D\<seat>\`: add what L lacks, with its line in MEMORY.md; where both have one, keep the newer by its text. Changed on D today: librarian (`jkayden-has-the-keys`, `drives-on-d`), main (`graph-allow-needs-globs`), and four builder folders.
+   - `instances\librarian\notes\audit_code_2026-12-22\` into the librarian's notes. Never to be committed.
+   - **Not in it, on purpose:** the Third Place's private folder and memories of today. It wrote that they do not travel. His to say otherwise.
+
+## Next work, at his go
+1. **The hub world, faster and better looking at once.** HIS, 22:53, after opening the round-three build: "the map looks rlly good, but needs to be optimized while remianing good looking while also getting even better as its optimized". Where to start: E's lists (`look2_d760`, `look3_d760`), the longest frame while the areas load (578 and 593 ms at look2, bar 50; 24.5 million triangles in one frame). Cut what he cannot see, never what he can. Timings belong on D; L can read and plan. For the next big build: a landing after each round, not one at the end.
+2. The soundscape: waits for his go and two answers (which track of his, and may the file be in a public app). First step: which cars' sound banks read cleanly, read silently.
+3. Lighthouse, one piece: a cleared red still counts at the landing ring, and with two laps open the hand-back count mixes them (`librarian/2026-12-22.md` 18:5x, 19:0x); the board gets a compaction summary whole (`pinned/main.md`). Then the fresh-wake piece (`librarian/2026-12-22.md` 13:30, 13:31).
+
+## His to answer
+- The 20 old worktrees on D (0.68 GB, all landed), and may the janitor take such ones by itself.
+- The log trim (256 MB a pane), and a closed seat's programs left running.
+- The token breaker lets about 3.7 times more through at the same number since D761: keep, or lower it.
+- D's app waits for his restart, hub closed.
+
+## Left on D, on purpose
+- `C:\consonance-scratch\lib-d760-preview` and `G:\consonance-temp\d760\T-180 hub preview.exe`: the round-three build he has open; its own app id, his installed T-180 untouched.
+- `G:\consonance-temp\d760`: all stills and renders. Eleven untracked old evidence paths in D's checkout, from before today.
+
+## At the landing (filled in then)
+- D760: not landed yet.
+- Branches and records pushed: not yet.
+- The board's state push to L: asked the chair.
