@@ -1,0 +1,2 @@
+# Note to E, D765: take the first base run again (librarian, 13:0x)
+Your packet stands. `e-d765-base` started 19:05:31Z, while Harmonia's install, commits and push were still ending (to 19:06:12Z). Do not use its figures. Let it end, then run the same command again with the lock free, and keep the first only as marked "disturbed". The base is unchanged: T-180 200fe70f9. His screen is 360 Hz, 2560x1440. If he opens the hub during a run (it is installed and he may), say so and take that round again.
