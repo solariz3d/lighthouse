@@ -53,6 +53,15 @@ function sheetOf({ frames, acts, looks = [], spans = [] }) {
   for (const k of kinds) delete k.slow;   // its frames are not one stretch
   return { ...figures(all), slowAt: slowSeconds(all), bad: isBad(figures(all)), kinds, worst: [...all].sort((a, b) => b.ms - a.ms).slice(0, WORST).map(told), long, where: Object.fromEntries([...where].sort((a, b) => b[1] - a[1])) };
 }
+/** which functions the page was in during the frames given, by name: ms with it anywhere on the stack, and ms with it innermost. profile: the browser's; shift: to the page's clock */
+function within(profile, shift, frames) {
+  const by = new Map(profile.nodes.map((n) => [n.id, n])), up = new Map(), all = new Map(), self = new Map(), add = (m, k, v) => m.set(k, (m.get(k) || 0) + v); for (const n of profile.nodes) for (const c of n.children || []) up.set(c, n.id);
+  const name = (n) => { const c = n.callFrame; return c.functionName ? `${c.functionName}${c.url ? ' ' + c.url.split('?')[0].split('/').pop() + ':' + (c.lineNumber + 1) : ''}` : ''; };
+  let t = profile.startTime, k = 0; const S = profile.samples, dt = profile.timeDeltas, order = [...frames].sort((a, b) => a.end - b.end);
+  for (let i = 0; i < S.length; i++) { t += dt[i]; const ms = (dt[i + 1] || 0) / 1000, at = t / 1000 + shift; while (k < order.length && order[k].end <= at) k++; if (k >= order.length) break; if (at < order[k].end - order[k].ms || !(ms > 0)) continue;
+    const seen = new Set(); for (let id = S[i], first = true; id !== undefined; id = up.get(id)) { const w = name(by.get(id)); if (!w || w === '(root)') continue; if (first) { add(self, w, ms); first = false; } if (!seen.has(w)) { seen.add(w); add(all, w, ms); } } }
+  const top = (m) => [...m].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([w, ms]) => [w, Math.round(ms)]); return { all: top(all), self: top(self) };
+}
 /** a stall planted in the hub's own change of car must be found: a frame that long, in that act, with that file's name on it */
 function plantIn(sheet, plant) {
   const f = sheet.long.concat(sheet.worst).find((x) => x.end - x.ms <= plant.at + 1 && x.end >= plant.at + plant.ms - 1); if (!f) return { ok: false, says: `no frame covers the ${plant.ms} ms planted` };
@@ -120,13 +129,13 @@ async function felt({ root, ac, out, want, name, window: win = '2560x1440', plan
     const frames = R.frames.map(([end, ms]) => ({ end, ms })).filter((f) => f.end <= F.end), sheet = sheetOf({ frames, acts: F.acts, looks: looksOf(profile, shiftOf(profile, R.beacon), classes), spans: R.spans });
     const errors = hub.errors.filter((e) => !/^warn/.test(e)).map((e) => (want.cars ? e.replace(/[A-Z]:[\\/][^\s"')]+/gi, '<a file>').slice(0, 120) : e)), planted = plant ? plantIn(sheet, { ms: plant, at: F.stalled, act: 'change 3, round 1', fn: 'world.js goNow' }) : null;
     const lastArea = R.areas.length ? Math.max(...R.areas.map((a) => a[1])) : null, sent = R.sends.filter((s) => s[0] >= F.go).reduce((s, x) => s + x[2], 0);
-    const r = { name, want, window: win, plant: planted, shown: Math.round(F.shown), began: Math.round(F.go), ended: Math.round(F.end), wall: Date.now() - t0, areasIn: lastArea && Math.round(lastArea), sentMB: Math.round(sent / 1e6), pictures: F.mb, card: { before, after }, n: F.n, cars: F.after, carsAtFirst: F.before, sheet, errors };
+    const r = { name, want, window: win, plant: planted, shown: Math.round(F.shown), began: Math.round(F.go), ended: Math.round(F.end), wall: Date.now() - t0, areasIn: lastArea && Math.round(lastArea), sentMB: Math.round(sent / 1e6), pictures: F.mb, card: { before, after }, n: F.n, cars: F.after, carsAtFirst: F.before, sheet, within: within(profile, shiftOf(profile, R.beacon), sheet.long), errors };
     fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify({ ...r, frames: frames.map((f) => [+f.end.toFixed(1), +f.ms.toFixed(1)]), acts: F.acts }));
     const lines = [...linesOf(name, sheet), `  shown after ${(F.shown / 1000).toFixed(1)} s, the hand began at ${(F.go / 1000).toFixed(1)}, the last place in at ${lastArea ? (lastArea / 1000).toFixed(1) : '-'}; ${F.n} cars; pictures ${F.mb.join(', then ')} MB; sent to the card meanwhile ${r.sentMB} MB; the card's memory ${after ? after.mb + ' of ' + after.of : '?'} MB`, ...(planted ? ['  ' + planted.says] : []), ...errors.slice(0, 4).map((e) => '  FAULT ' + e)];
     fs.writeFileSync(path.join(out, name + '.txt'), lines.join('\n') + '\n'); lines.forEach((x) => log(x)); return r;
   } finally { clearTimeout(kill); clearInterval(watch); if (hub && !stopped) await hub.close(); if (other) other.stdin.end(); await new Promise((r) => setTimeout(r, 1500)); fs.rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); }
 }
-module.exports = { actAt, figures, slowSeconds, isBad, doing, sheetOf, plantIn, linesOf, wantOf, felt, PLANT, HAND, PARTS };
+module.exports = { actAt, figures, slowSeconds, isBad, doing, sheetOf, within, plantIn, linesOf, wantOf, felt, PLANT, HAND, PARTS };
 
 if (require.main === module) {
   const a = process.argv.slice(2), arg = (n) => { const i = a.indexOf('--' + n); return i < 0 ? '' : a[i + 1]; };
