@@ -1,0 +1,4 @@
+const N=require('C:/consonance-scratch/o-d760-power/app/home/world/areas/nuclear/layout.js');
+const S=[...N.UNITS.map(x=>['dome',x,N.DOME.z,44,30]),...N.UNITS.map(x=>['hall',x,N.HALL.z,48,22]),...N.FANS.map(f=>['fans',f.x,f.z,46,46]),...N.SPRAY.map(p=>['spray',p.x,p.z,30,55]),...N.CLARIFIERS.map(c=>['tank',c.x,c.z,15,15]),...N.STACKS.map(s=>['stack',s.x,s.z,3,5]),...N.TRANSFORMERS.map(t=>['transformer',t.x,t.z,6.7,4.8]),['rack',0,N.RACK.z,564,5],
+...Object.entries(N.SITE_SIZE).flatMap(([n,[w,d]])=>N.SITE[n].filter(p=>p.y<1).map(p=>{const c=Math.abs(Math.cos(p.yaw)),s=Math.abs(Math.sin(p.yaw));return[n,p.x,p.z,w*c+d*s,w*s+d*c]}))];
+let k=0;for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const[a,ax,az,aw,ad]=S[i],[b,bx,bz,bw,bd]=S[j];if((a=='carport'&&b=='pickup')||(a=='fans'&&b=='fans'))continue;const g=Math.max(Math.abs(ax-bx)-aw-bw,Math.abs(az-bz)-ad-bd);if(g<0.3){k++;console.log(a,ax,az,'|',b,bx,bz,g.toFixed(1));}}console.log(k+' clashes');

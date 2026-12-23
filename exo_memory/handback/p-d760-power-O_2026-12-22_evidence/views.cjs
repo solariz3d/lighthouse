@@ -1,0 +1,21 @@
+// own-frame cameras (+z toward the hub, x to the right seen from the front): cam, look, lens mm, ev, above (metres over the land)
+module.exports = {
+  nu_mirror: { area: 'nuclear', cam: [-250, 3, 566], look: [-150, 22, 0], lens: 24 },
+  nu_gate: { area: 'nuclear', cam: [-29, 2.4, 636], look: [-30, 20, 0], lens: 26 },
+  nu_front: { area: 'nuclear', cam: [-60, 45, 1250], look: [-30, 20, 0], lens: 40 },
+  nu_air: { area: 'nuclear', cam: [-620, 330, 820], look: [-10, 0, -60], lens: 26 },
+  nu_back: { area: 'nuclear', cam: [560, 120, -640], look: [-60, 10, -120], lens: 26 },
+  nu_road: { area: 'nuclear', cam: [-37, 1.8, 180], look: [-120, 24, 20], lens: 22 },
+  nu_fans: { area: 'nuclear', cam: [-30, 2.2, -215], look: [-34, 9, -330], lens: 22 },
+  nu_rack: { area: 'nuclear', cam: [120, 2.2, -118], look: [-120, 9, -136], lens: 24 },
+  nu_yard: { area: 'nuclear', cam: [470, 3, 190], look: [610, 8, 60], lens: 24 },
+  nu_pond: { area: 'nuclear', cam: [-250, 4, 140], look: [-190, 4, 40], lens: 24 },
+  nu_line: { area: 'nuclear', cam: [180, 3, 900], look: [60, 26, 560], lens: 24 },
+  nu_spill: { area: 'nuclear', cam: [488, 3, 452], look: [540, 0, 412], lens: 24 },
+  nu_low: { area: 'nuclear', cam: [-640, 4, 590], look: [-330, 18, 60], lens: 24 },
+  nu_sub: { area: 'nuclear', cam: [-1346.9, 5.0, 3059.0], look: [-1383.1, 5.0, 2945.7], lens: 24 },
+  nu_vents: { area: 'nuclear', cam: [-174.2, -3.8, 3729.2], look: [-163.6, -1.0, 3696.8], lens: 24 },
+  nu_shop: { area: 'nuclear', cam: [404, 2.6, 128], look: [462, 4, 40], lens: 24 },
+  nu_office: { area: 'nuclear', cam: [-4, 2.4, 238], look: [80, 5, 180], lens: 24 },
+  nu_store: { area: 'nuclear', cam: [502, 2.4, 30], look: [440, 3, -30], lens: 24 },
+};

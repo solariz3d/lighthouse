@@ -1,0 +1,26 @@
+info same
+digest same
+env same
+exposure same
+keys same
+rebake same
+errors same
+notFound same
+meshes [33m440[39m [33m440[39m
+ row [33m4[39m Group differs in fields 4
+ row [33m5[39m Mesh differs in fields 4
+ row [33m6[39m Group differs in fields 4
+ row [33m7[39m Mesh differs in fields 4
+shaders [33m108[39m [33m108[39m only in A [33m0[39m only in B [33m0[39m
+shot01.png mean 0.0040 max [33m183[39m over 8/255: 0.012%
+shot02.png mean 0.0000 max [33m0[39m over 8/255: 0.000%
+shot03.png mean 0.0000 max [33m0[39m over 8/255: 0.000%
+shot04.png mean 0.0000 max [33m0[39m over 8/255: 0.000%
+shot05.png mean 0.0000 max [33m1[39m over 8/255: 0.000%
+shot06.png mean 0.0000 max [33m0[39m over 8/255: 0.000%
+shot07.png mean 0.0000 max [33m0[39m over 8/255: 0.000%
+shot08.png mean 0.0000 max [33m0[39m over 8/255: 0.000%
+shot09.png mean 0.0000 max [33m0[39m over 8/255: 0.000%
+shot10.png mean 0.0000 max [33m0[39m over 8/255: 0.000%
+shot11.png mean 0.0003 max [33m20[39m over 8/255: 0.001%
+shot12.png mean 0.1042 max [33m222[39m over 8/255: 0.264%
