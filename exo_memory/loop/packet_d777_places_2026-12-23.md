@@ -4,6 +4,8 @@ LAP: D777 — places: the hub's places set into the new land, the dam first
 TIER: check it — seen at once: yes; cheap to undo: yes
 SPLIT: P makes the pictures of the bare land (D767). B hunts the hitches on main (D775) and has the machine first. The land tool and the network file are yours now: C and O have handed theirs on.
 
+**Second registration, 17:55: the same work. Go on where you are, nothing starts again.** Only the list of files is wider: it now holds `app/home/world/outside/desert.js`, for your line 140, the lake's clip at the dam. Changelog and map lines stay in your hand-back, not on the branch.
+
 ## His words
 12-23 12:31: "the dam could be bigger sicne we planned on making the top of the canyon bigger right?" 03:2x: "before you lay the roads, you need to landscape into the world mesh to prepare for the roads, then you put the roads on top". 14:22: "no swarm again?"
 
@@ -22,7 +24,7 @@ Your own list, `C:/consonance-scratch/e-d767-moved-rec/exo_memory/handback/p-d76
 **READ FIRST:** your list and its evidence; P's hand-back on the dam and its `shape.js`; `C:/Users/nname/Desktop/lighthouse/exo_memory/loop/common_d767_2026-12-23.md` (the network's form); `C:/Users/nname/Desktop/lighthouse/exo_memory/research/fountains_drives_and_dams_2026-12-23.md`, the dam's part.
 
 ## Yours
-`app/home/world/areas/dam/*.js`, `app/home/world/areas/links.js`, `app/home/world/areas/plan.js`, `app/home/world/areas/aqueduct/*.js`, `app/home/world/areas/base/*.js`, `app/home/world/areas/cave/*.js`, `app/home/world/areas/cliffs/*.js`, `app/home/world/areas/farms/*.js`, `app/home/world/areas/grandstand/*.js`, `app/home/world/areas/lines/*.js`, `app/home/world/areas/nuclear/*.js`, `app/home/world/areas/solartower/*.js`, `app/home/world/outside/land.bin`, `app/home/world/outside/land.js`, `app/home/world/outside/network.js`, `app/home/world/*.js`, `app/test/hub-*.test.js`, `app/test/world-*.test.js`, `tools/hub-land.cjs`
+`app/home/world/areas/dam/*.js`, `app/home/world/areas/links.js`, `app/home/world/areas/plan.js`, `app/home/world/areas/aqueduct/*.js`, `app/home/world/areas/base/*.js`, `app/home/world/areas/cave/*.js`, `app/home/world/areas/cliffs/*.js`, `app/home/world/areas/farms/*.js`, `app/home/world/areas/grandstand/*.js`, `app/home/world/areas/lines/*.js`, `app/home/world/areas/nuclear/*.js`, `app/home/world/areas/solartower/*.js`, `app/home/world/outside/desert.js`, `app/home/world/outside/land.bin`, `app/home/world/outside/land.js`, `app/home/world/outside/network.js`, `app/home/world/*.js`, `app/test/hub-*.test.js`, `app/test/world-*.test.js`, `tools/hub-land.cjs`
 `app/home/world/*.js` is for row 4, the idle camera, only. If B takes `lines` out of main or mends it, that comes to you by the board: B's branch wins on those files.
 The gate runs these, by these names: `app/test/hub-ground.test.js`, `app/test/hub-water.test.js`, `app/test/world-idleclear-land.test.js`, `app/test/hub-areas.test.js`, `app/test/world-lie.test.js`. Run them before you hand on.
 

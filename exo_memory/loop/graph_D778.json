@@ -6,22 +6,6 @@
   },
   "nodes": [
     {
-      "id": "form",
-      "pane": "P",
-      "packet": "exo_memory/loop/packet_d778_form_2026-12-23.md",
-      "handback": "exo_memory/handback/p-d778-form-P_2026-12-23.md",
-      "allow": [],
-      "tests": []
-    },
-    {
-      "id": "read",
-      "pane": "O",
-      "packet": "exo_memory/loop/packet_d778_read_2026-12-23.md",
-      "handback": "exo_memory/handback/p-d778-read-O_2026-12-23.md",
-      "allow": [],
-      "tests": []
-    },
-    {
       "id": "land",
       "pane": "P",
       "packet": "exo_memory/loop/packet_d778_land_2026-12-23.md",
@@ -39,7 +23,9 @@
         "app/home/world/outside/land.js",
         "app/home/world/outside/network.js",
         "app/test/hub-*.test.js",
-        "tools/hub-land.cjs"
+        "tools/hub-land.cjs",
+        "CHANGELOG.md",
+        "MAP.md"
       ],
       "tests": []
     },
@@ -61,7 +47,9 @@
         "app/home/world/outside/land.js",
         "app/home/world/outside/network.js",
         "app/test/hub-*.test.js",
-        "tools/hub-land.cjs"
+        "tools/hub-land.cjs",
+        "CHANGELOG.md",
+        "MAP.md"
       ],
       "tests": [
         "app/test/hub-roadside.test.js",
@@ -71,36 +59,6 @@
     }
   ],
   "edges": [
-    {
-      "from": "form",
-      "to": "read",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "verdict"
-      ]
-    },
-    {
-      "from": "form",
-      "to": "land",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "verdict"
-      ]
-    },
-    {
-      "from": "read",
-      "to": "core",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "verdict"
-      ]
-    },
     {
       "from": "land",
       "to": "core",

@@ -29,7 +29,8 @@
         "app/home/world/*.js",
         "app/test/hub-*.test.js",
         "app/test/world-*.test.js",
-        "tools/hub-land.cjs"
+        "tools/hub-land.cjs",
+        "app/home/world/outside/desert.js"
       ],
       "tests": [
         "app/test/hub-ground.test.js",
