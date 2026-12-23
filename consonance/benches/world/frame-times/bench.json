@@ -45,7 +45,8 @@
     "Headless at the size you give: not his window and not his screen.",
     "The sheet's frames are taken by hand with the hub's own loop standing still, each to the end of the card's work: they say what a thing costs, not what is felt.",
     "Run the sheet with a planted cost once in a session: a sheet that cannot show a cost of known size says nothing by its table.",
-    "Frames running are what this machine does at this size, not his. The lanes and a change beside the page end themselves after five and a half minutes."
+    "Frames running are what this machine does at this size, not his. The lanes and a change beside the page end themselves after five and a half minutes.",
+    "The hub as he meets it, from its first second, and what makes it stop: felt.js beside run.js, by its own command."
   ],
   "variations": [
     { "id": "one-checkout", "what": "how a checkout does now, against the bars", "set": { "checkouts": "worktree" }, "job": "p-l361-stutter-E_2026-12-12.md: the turn of the ring" },

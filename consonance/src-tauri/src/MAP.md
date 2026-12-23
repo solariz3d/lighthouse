@@ -375,6 +375,10 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/benches/world/frame-times/lanes.js` (L404): frames running: the lanes read apart with a planted cost, and a change set beside the page
   as it ships in a second browser.
 - `consonance/benches/world/frame-times/lanes.test.js` (L404): its arithmetic, no browser.
+- `consonance/benches/world/frame-times/flight.js` (D765): one flight over the whole map, flown twice, each stop named by place and by what the page
+  was doing.
+- `consonance/benches/world/frame-times/felt.js` (D765): the hub's first minutes under a hand, every frame, causes taken away singly.
+- `consonance/benches/world/frame-times/felt.test.js` (D765): its arithmetic, no browser.
 - `consonance/benches/world/green-jump/bench.json` (L403): the card: does one plant change in one frame as the camera draws away. `run.js`: the
   flight and its figures, one plant at a time.
 - `consonance/benches/world/green-jump/check.test.js` (L403): its check on the stand-in hub.
