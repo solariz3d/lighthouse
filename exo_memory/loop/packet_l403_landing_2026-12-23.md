@@ -9,6 +9,7 @@ SPLIT: none: one lander, one landing, at the lap's end; the six builders' parts 
 - 01:58: "also noticed a bug in a clip i noticed of the hub, the shubry , the greenery, it needs to render in at a further distance fully by a solid amount to avoid pesky pop in with it" (the rest of it waits: `loop/map_greens_mist_heat_2026-12-23-L.md`)
 - 01:41: "we need to optimize it to be as smooth as butter" (`loop/plan_world_fast_first_2026-12-23-L.md`)
 - The idle shots, 01:56, whole in `loop/map_idle_shots_2026-12-23-L.md`; the librarian's M7 there: "He sees a page with one picture of each shot, by day and at night, before it lands. What he does not like goes."
+- HIS, 04:14: "what is taking so long btw, over relying on tests again there is no way?" (`loop/cut_l403_later_2026-12-23.md`). So this packet was shortened at 04:2x, before it was sent.
 
 ## What lands
 1. **The green, on T-180 main:** branch `p-l403-greens`, if greenlook is GREEN.
@@ -21,10 +22,13 @@ SPLIT: none: one lander, one landing, at the lap's end; the six builders' parts 
 If one of the three joins is HOLD or RED, the other two still land. Say which stayed out.
 
 ## Checks
-- The touched files' tests on each merged tree, and the graph's own lists for greenlook and sheet. Split them into parts that run side by side; two heavy slots, no more.
+- The touched files' tests on each merged tree, in parts that run side by side; two heavy slots, no more. **No full suite:** it stands from this morning's landing and runs once per release batch.
+- The builders proved less than their packets first asked, at his word. What replaced it is in `loop/cut_l403_A_2026-12-23.md` and the same name for B, C, E, O and `later`: check them against those. A piece not timed or not flown is not a red; it is a line in your hand-back.
 - The four timing rows that stood red on L at the last landing are known (`handback/p-d760-landing-R_2026-12-23.md`, sections 5 and 6). Any other red is new: look at it before anything goes on main.
 - Before the push: the credential scan (`push-gate.js`), and a look through both diffs for his email, lap ids or room paths in T-180, words of his in T-180, other makers' names or pictures, and any private project.
 - One look at the hub from the merged T-180 main in the headless page: it opens, the garden stands, the idle cameras still run their present twelve.
+- Only if the machine is quiet at the end: `drag-frame.test.js` alone on T-180's plain main as it was before this landing, once, for your own question about row 7. It holds nothing up.
+- No run without an end of its own at 6 minutes, a build apart.
 
 ## Install, on L only
 Build and install T-180 main when no `t180-track-builder.exe` is running; never close it. Keep a copy of the present program beside it first, as at the last landing. If it is open, leave the build ready and say so. No public release, no version on GitHub's releases page. Nothing on D.

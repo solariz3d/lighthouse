@@ -6,20 +6,21 @@ SPLIT: B the hub's own garden; A the green everywhere else; E the frames half of
 
 ## His words
 - HIS, 01:56: "id like more than 12 idle shots, perhaps a few more of the environment different intelligent angles show casing the world around the perspective of the hub, but also more sick idle shots of the cars in the show room, will come back to the car you have selected, but can also randomly lock onto other cars in the show room, so each car should have the same subset of vehicle focused idle shots, mixed in with interior shots of many cars and interior architecture, mixed with the exterior shots of the hub focus with environment focused, with the hub as secondary shots, like there should be a ton, and they arent sequentially scripted, can be in any random order." (`loop/map_idle_shots_2026-12-23-L.md`)
+- HIS, 04:14: "what is taking so long btw, over relying on tests again there is no way?" (`loop/cut_l403_later_2026-12-23.md`). So this packet was shortened at 04:2x, before it was sent.
 
 ## What must come out
 You made neither half, so you look.
-1. The picker on the real table: 10,000 picks from several seeds and for 1, 2, 14 and 24 cars, no rule of M3 broken, the selected car in at least one in three car shots, the selection unchanged.
-2. **Watch it** for some minutes as he would, day and night: a cut to a car he did not choose, a cut to a far area, an input in the middle. No soft car, no pop, nothing dark. "Wrong if: with the names hidden he can tell what comes next, or a car he did not choose looks worse than the one he did."
+1. The picker on the real table: 10,000 picks once, no rule of M3 broken, the selected car in at least one in three car shots, the selection unchanged.
+2. **Watch it for five minutes** as he would: a cut to a car he did not choose, a cut to a far area, an input in the middle. No soft car, no pop, nothing dark. "Wrong if: with the names hidden he can tell what comes next, or a car he did not choose looks worse than the one he did."
 3. A shot that is weak goes, or is put right if it takes a few minutes. The families keep their least counts, 10 / 8 / 8 / 8 / 18; if they can't, say which is short.
-4. M7: "He sees a page with one picture of each shot, by day and at night, before it lands. What he does not like goes." One html file with its pictures beside it, in your hand-back's evidence folder: by family, each shot with its number, name, day and night, so he can say "12 goes". Pictures at most 640 px wide, the folder at most 8 MB, the bench's stand-in cars only. It opens from disk with no network.
+4. M7: "He sees a page with one picture of each shot, by day and at night, before it lands. What he does not like goes." One html file with its pictures beside it, in your hand-back's evidence folder: by family, each shot with its number, name, day and night, so he can say "12 goes". Pictures at most 640 px wide, the folder at most 8 MB, the bench's stand-in cars only. It opens from disk with no network. C's last pass of pictures (`C:/consonance-scratch/c-l403-out/`) serves for every shot that has not changed since; photograph only what is missing.
 5. The changelog entry for this piece.
 
-**It does not land tonight unless he has looked.** GREEN means the page is ready and you would show it.
+**It does not land tonight unless he has looked.** GREEN means the page is ready and you would show it. The page is the check: he waits for this one, so it comes before anything else of yours.
 
 ## What was read in the code (T-180 at d34b89c, the room at 0a5d91b1f; check it yourself)
 - The branches to join are O's and C's. C's bench change, which photographs every shot, is on `c-l403-rec`.
-- The late frame at a cut is a timing: ask E or P for the idle phase of `frame-times` on your joined checkout, or leave it named as not measured.
+- Nothing is timed here. A late frame at a cut is named as not measured, unless you saw one.
 
 ## READ FIRST (paths under `exo_memory/`)
 1. His words: `loop/plan_world_fast_first_2026-12-23-L.md` (01:41, 01:48, 01:51), `loop/map_greens_mist_heat_2026-12-23-L.md` (01:58), `loop/map_idle_shots_2026-12-23-L.md` (01:56).
@@ -41,7 +42,8 @@ The joined branch: `idleshots.js` (dropping or mending a shot), `CHANGELOG.md`, 
 - **Helpers:** up to 3 at a time, each with its own files. You judge what comes back.
 - **Benches before scripts:** `node consonance/benches/bench.js show frame-times` and `show map-stills`. On this machine both need `CONSONANCE_PUPPETEER` set to `C:\Users\zackn\Downloads\always_returning_L\node_modules\puppeteer-core`. Read there, write nothing there.
 - **Heavy work** (browsers, films, more than three test files) goes through `node C:/Consonance/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program> <args>`. Browsers muted, titled `zz-headless-test`, no window on his screen.
-- **No frame times from you.** E and P hold the machine alone for those; a browser of yours beside them spoils the run, so look at the board first.
+- **No frame times from you.**
+- **No run without an end of its own at 6 minutes.** One that goes past it is ended by whoever started it. Send its output to a file you can read while it runs.
 - **The repository is public:** no lap ids, room paths or words of his in code, commits or changelog; no other maker's name, logo, car or picture. His tracks, saves and AC folder are read-only; never close `acs.exe` or `t180-track-builder.exe`. Push nothing, install nothing.
 - Another part's file is asked for on the board and at MAIN, never edited. You may refuse or change this brief: say why, with what you saw.
 - This machine goes off at 08:00. Hand on by 07:15 with what stands, and say what does not.
