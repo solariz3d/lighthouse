@@ -45,7 +45,7 @@ DVC does this: hash the file, keep the bytes in a store outside git, commit a sm
 The nightly transcript pack to Z: is the next piece, private, never in a public repo. Then T-180 main e83dee3 built and installed on D.
 
 ## Added 12:2x: finding a bench (his question, 12:20: "retrieval?")
-Tried on D, `bench.js find "<words>"`, eight searches: five found the right bench first. "make a sound louder" rightly found none. **"is the game slower than before", "game got slower" and "is it laggy" found nothing, though `frame-times` is that bench** (its card says "lag"; the search does not join "laggy" to it, and has no "slow" beside the game).
+Tried on D, `bench.js find "<words>"`, eight searches: four found the right bench first. "make a sound louder" rightly found none. **"is the game slower than before", "game got slower" and "is it laggy" found nothing, though `frame-times` is that bench** (its card says "lag"; the search does not join "laggy" to it, and has no "slow" beside the game).
 - Cause: `rank` matches words, not meaning (`benches/bench.js`, "finding"), and `find` keeps no record of a search, so a miss is never seen. The answer then tells the builder to make a new bench, which is how twins start.
 - Must do: every `find` is recorded (words, what it offered), and `report` lists the searches that found nothing. When nothing fits, the answer also shows the groups, so the builder can look before making one. `frame-times` answers the three searches above.
 - Research already in the room: `librarian/2026-12-22.md`, 14:40 "Retrieval, looked up": choosing holds until entries overlap in meaning; grouping and a short list first help. Search summaries, papers not opened.
