@@ -33,3 +33,10 @@ Built on its own branch from T-180 200fe70f9. **It does not land before D765's s
 The soundscape (he wants to talk first), the other hub worlds, detail of the town and stations.
 Helpers: up to three a pane, each with its own files. No piece made only to use tokens.
 TIER: check it; the network file and the land tool are prove it — seen at once: no; cheap to undo: yes
+
+## Added 13:46: the builders may swarm too
+**HIS, 13:44:** "thats why i wanna swarm this"; **13:45:** "the builders can too"
+- So the packets' limit of three helpers is lifted for D765 and D766. Each pane decides how many its piece really splits into. (My ceiling, not his: about six a pane, so the machine and the merges hold.)
+- A helper has its own question or its own files, never a shared one. The pane reads what comes back and answers for it. Helpers run nothing heavy inside a timing hold.
+- Usage at 13:44: 7 % since 05:41; the week ends Friday 16:00. About 1.9 % an hour reaches 100. No filler.
+- **Out now, from this seat, reading only at 200fe70f9:** six readers: changing cars; what a real car costs a frame; the first minute; freezes in flight; the installed app against the bench; every pass, and the black patch. Their findings go to A, O, B, C as they come. Do not send the same question twice.
