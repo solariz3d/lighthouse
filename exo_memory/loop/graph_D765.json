@@ -69,7 +69,9 @@
       "allow": [
         "app/home/world/outside/landdraw.js",
         "app/test/hub-lake.test.js",
-        "app/test/hub-land.test.js"
+        "app/test/hub-land.test.js",
+        "app/home/world/outside/lake_shore.js",
+        "tools/hub-lake.cjs"
       ],
       "tests": [
         "app/test/hub-lake.test.js",
@@ -90,11 +92,13 @@
         "app/test/hub-stars.test.js",
         "app/test/world-desert.test.js",
         "app/test/hub-assets.test.js",
-        "README.md"
+        "README.md",
+        "tools/hub-assets.cjs"
       ],
       "tests": [
         "app/test/hub-stars.test.js",
-        "app/test/world-desert.test.js"
+        "app/test/world-desert.test.js",
+        "app/test/hub-assets.test.js"
       ]
     },
     {
@@ -212,18 +216,6 @@
     },
     {
       "from": "lake",
-      "to": "page",
-      "gates": [
-        "lap",
-        "digest",
-        "private",
-        "scope",
-        "verdict",
-        "tests"
-      ]
-    },
-    {
-      "from": "step",
       "to": "page",
       "gates": [
         "lap",
