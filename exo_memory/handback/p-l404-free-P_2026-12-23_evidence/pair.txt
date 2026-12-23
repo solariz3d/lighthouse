@@ -1,0 +1,25 @@
+p-l404-base, round 1: open 15.0 s, 14 cars, stopped at 14 of 14
+  open   median 17.5  p95 18.2  longest 2950.1 ms, 5 over 50  (663 frames; at most 3.78 M triangles, 346 draws)
+  after  median 8.7  p95 13.4  longest 242.8 ms, 5 over 50  (4720 frames; at most 4.85 M triangles, 601 draws)
+  turn   median 11.1  p95 23.8  longest 55.7 ms, 2 over 50  (2027 frames; at most 4.87 M triangles, 1431 draws)
+p-l404-free, round 1: open 14.4 s, 14 cars, stopped at 14 of 14
+  open   median 17.4  p95 18.2  longest 2741.7 ms, 4 over 50  (623 frames; at most 3.78 M triangles, 346 draws)
+  after  median 6.2  p95 10.7  longest 44.3 ms, 0 over 50  (5976 frames; at most 4.85 M triangles, 444 draws)
+  turn   median 7.3  p95 15.2  longest 62.4 ms, 1 over 50  (2955 frames; at most 4.87 M triangles, 1425 draws)
+p-l404-free, round 2: open 14.6 s, 14 cars, stopped at 14 of 14
+  open   median 17.4  p95 18.2  longest 2787.2 ms, 6 over 50  (655 frames; at most 3.78 M triangles, 346 draws)
+  after  median 6.7  p95 11.2  longest 41.4 ms, 0 over 50  (5751 frames; at most 4.85 M triangles, 553 draws)
+  turn   median 7.3  p95 14.3  longest 47.2 ms, 0 over 50  (2989 frames; at most 4.88 M triangles, 1431 draws)
+p-l404-base, round 2: open 14.9 s, 14 cars, stopped at 14 of 14
+  open   median 17.4  p95 18.3  longest 2804 ms, 5 over 50  (658 frames; at most 3.78 M triangles, 346 draws)
+  after  median 8.3  p95 15.8  longest 256.4 ms, 8 over 50  (4891 frames; at most 4.85 M triangles, 872 draws)
+  turn   median 12  p95 21  longest 49.8 ms, 0 over 50  (1953 frames; at most 4.87 M triangles, 1431 draws)
+OVER THE BAR p-l404-base round 1 after: 5 frames over 50 ms
+OVER THE BAR p-l404-base round 1 turn: 2 frames over 50 ms
+OVER THE BAR p-l404-base round 1: the turn's p95 is 23.8 ms, over 7.2
+OVER THE BAR p-l404-free round 1 turn: 1 frames over 50 ms
+OVER THE BAR p-l404-free round 1: the turn's p95 is 15.2 ms, over 7.2
+OVER THE BAR p-l404-free round 2: the turn's p95 is 14.3 ms, over 7.2
+OVER THE BAR p-l404-base round 2 after: 8 frames over 50 ms
+OVER THE BAR p-l404-base round 2: the turn's p95 is 21 ms, over 7.2
+results: C:\consonance-scratch\p-l404-out\free\pair
