@@ -359,6 +359,7 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/ui/listen-canvas.test.js` (D759): the listen canvas draws only while there is something to draw.
 - `consonance/benches/bench.js` and `bench.test.js` (D762): find, use, make, check, reset and count the room's benches. Cards and scripts are in
   `consonance/benches/<group>/<name>/`; working folders under `<scratch root>/benches/<name>/<seat>/`.
+- `consonance/benches/find.test.js` (D764): plain words reach the right bench; a miss is shown and kept; a search is not a use.
 - `consonance/benches/lib/tree.js` (D762): the standing checkout and the one reader of node and cargo results the benches share;
   `lib/fixture.js` is the tiny project their examples run on.
 - `consonance/benches/lib/tree.test.js` (D762): a bench started from a git hook, or with a link in its station, leaves the caller's checkout
