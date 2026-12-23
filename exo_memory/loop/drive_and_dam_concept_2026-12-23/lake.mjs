@@ -1,0 +1,9 @@
+// the lake as the world has it (level 122): every point of ground under it, reached from behind the dam
+import fs from 'fs';const B='./src/app/home/world/';const land=await import(B+'outside/land.js'),K=await import(B+'areas/links.js'),P=await import(B+'areas/plan.js');const f=fs.readFileSync(B+'outside/land.bin'),L=land.parseLand(f.buffer.slice(f.byteOffset,f.byteOffset+f.length),[]),k=.0075/land.H_STEP,at=(x,z)=>(L.at(x,z)+40)*k-40;
+const st=20,n=501,o=-5000,lv=P.LAKE.level,m=JSON.parse(fs.readFileSync('page/roads.json'))[0],a=m.areas.find(q=>q.k==='dam'),dx=-a.x,dz=-a.z,dr=Math.hypot(dx,dz);
+const wall=(x,z)=>Math.hypot(x-dx,z-dz)<420&&(x*dx+z*dz)/dr<dr+10;const S=new Uint8Array(n*n),q=[];const s0=[dx*(1+90/dr),dz*(1+90/dr)];const add=(i,j)=>{if(i<0||j<0||i>=n||j>=n)return;const c=j*n+i;if(S[c])return;const x=o+i*st,z=o+j*st;if(wall(x,z)||at(x,z)>=lv)return;S[c]=1;q.push([i,j])};
+add(Math.round((s0[0]-o)/st),Math.round((s0[1]-o)/st));let edge=0;while(q.length){const[i,j]=q.pop();if(!i||!j||i===n-1||j===n-1)edge++;add(i+1,j);add(i-1,j);add(i,j+1);add(i,j-1)}
+let d='',c=0;for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(S[j*n+i]){let e=i;while(e<n&&S[j*n+e])e++;c+=e-i;const x0=-(o+(e-.5)*st),y0=-(o+(j+.5)*st);d+=`M${x0} ${y0}h${(e-i)*st}v${st+2}h-${(e-i)*st}z`;i=e}
+console.log('dam at',dx,dz,'lake',(c*st*st/1e6).toFixed(2),'km2; cells on the map edge',edge,'path',d.length,'B; his stream points inside the lake:',[[1741,3214],[1600,2800],[1480,2560]].map(([x,z])=>S[Math.round((z-o)/st)*n+Math.round((x-o)/st)]).join(' '));
+const r=JSON.parse(fs.readFileSync('page/river.json'));fs.writeFileSync('roadpage/river.json',JSON.stringify({p:r.p,lake:d}));
+const D=Math.PI/180,s=K.SUBSTATION,t=[1100*Math.cos(-95*D),1100*Math.sin(-95*D)];console.log('substation to the town',Math.hypot(s.x-t[0],s.z-t[1]).toFixed(0),'m');

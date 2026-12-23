@@ -41,6 +41,7 @@ Written by the librarian. Pictures are his to look at; nothing of this is built 
 The dam gets bigger and the world gets slower or loses something he likes.
 
 ## The river, the bridges, the town and the houses (his, 02:41 and 02:43)
+**The river after the hub, the town's place and the mountain road were changed by him at 03:14: the last section of this file replaces them.**
 His words whole are in `librarian/2026-12-23.laptop.md`. The town and the houses are his "maybe", for when the road network is fleshed out.
 
 **Checked on today's land (`river2.mjs`):**
@@ -88,7 +89,7 @@ His words whole are in `librarian/2026-12-23.laptop.md`. Pages, his only: "The h
 - **T1** The land and the mountain road come from one line, so the road lies on the ground everywhere. *A test along the road: ground never above it, never more than 0.3 m under its edge.*
 - **T2** No grade over 9 %, no turn under 15 m. *On the line itself.*
 - **T3** From the driver's seat, parked in the front row, the hub is in view. In the picture the edge hides it: the car park must sit some metres above the last leg.
-- **T4** At night, from the hub, the lit road can be read on the rock.
+- **T4** (03:14: only the corner turns can be seen from the hub now) At night, from the hub, lamps show the road is there.
 - **T5** Every lamp and every station follows a wire back to a power plant. *A test over the lines' graph, red on a planted loose lamp.*
 - **T6** Every ditch runs downhill to the river. *A test, red on a planted flat metre.*
 - **T7** About 700 lamps, and only the nearest few light the road; the rest are a glow. Their row is on the cost sheet.
@@ -100,3 +101,24 @@ His words whole are in `librarian/2026-12-23.laptop.md`. Pages, his only: "The h
 - He drives it once and never again.
 
 **Order:** one new land (scale, dam, river's valley, the mountain road's slope), then the dam and the river, the drive and the Ring, the roads with lamps, ditches and lines, then the town and the places.
+
+## The river out by the gap, and the road along the mesa's side (his, 03:14, two drawn pictures; replaces the river after the hub, the town's place and the slope)
+His words and what the lines show are in `librarian/2026-12-23.laptop.md` (03:14). Same two pages.
+
+**Decided by him**
+- The river does not go to the base. It goes round the town, below the lookout, down the side of the solar tower's plain and out of the canyon by the south-east gap.
+- The mountain road runs in long legs along the side wall of the mesa, round the front corner, and not up its front.
+
+**Checked on today's land**
+- `river3.mjs`: 12.0 km; dam to hub 3.0 km at 0.76 %; hub to the way out 9.1 km at 0.05 %, 0.04 % at the least. That is nearly flat water: it must look like it moves by its surface, not by its fall. After the hub it stands 5.5 m below the ground in the middle of the range, 29 m at the ridge in the gap (-3896, -3970): a short gorge, or the land tool lowers the ridge.
+- **A rock 150 to 300 m high stands on his line** south of the town (x -30 to 750, z -1560 and out). The river stays inside the ring road there and crosses it at (-93, -1537), once it is past.
+- **His stream above the dam lies under the lake the world has** (level 122, `plan.js` LAKE; 2.2 km2, `lake.mjs`). No stream to build; what feeds the lake is open. My idea, not his: a fall at the closed end.
+- Bridges: the drive, the gate track, the ring road twice, the dam's road twice, the town's main street.
+- Town: bearing -95, 1,100 m out, 760 x 460 m, inside the river's bend, 65 m from the water, 10.7 m of rise and fall. 1.4 km from the substation.
+- The road (`drive6.py`): 3,975 m, 298 m, 7.8 %, 8 legs 30 m apart, 7 turns of 15.5 m, foot at about bearing -168 on the ring road.
+- **The wall still has to be shaped:** under the road, up to 98 m cut and 131 m filled, 39 m in the middle of the range; a third of it is within 25 m of today's rock.
+- From the driver's seat, front row, eye 1.2 m up, the hub, the Ring and the river are in view with a low wall and rail at the nose of the spaces (T3, in the picture).
+
+**Lost by it, told to him:** from the hub at night only the turns on the corner glow, not the whole road.
+
+**Wrong if** the river looks like a canal: straight sides, still water.
