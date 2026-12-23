@@ -1,0 +1,110 @@
+The first table: three places, 30 frames a row, each row set against rows taken seconds earlier and later (the sampling since replaced by pairs). Its own error is large and printed at its foot. Same checkout and settings. 2026-12-23 09:47Z to 09:56Z.
+card: NVIDIA GeForce RTX 5070 Ti Laptop GPU
+
+## the hub's own camera
+nothing off: script 9.20 ms, card 4.76 ms, whole frame 17.25 ms; 342 draws, 3.04 M triangles
+switching off nothing moved it by: script 2.15, card 0.97, whole 3.10 ms; between two openings: script 0.93, card 0.37, whole 1.15 ms
+
+| switched off | script ms | card ms | whole frame ms | draws | triangles | shapes MB |
+|---|---|---|---|---|---|---|
+| the land | 1.13 | 1.51 | 3.43 | 44 | 0.54 M | 83.0 |
+| the mirror under the cars (within the noise) | 2.48 | -0.61 | 2.58 | 6 | 72 | 0.0 |
+| area: nuclear (within the noise) | 0.90 | -0.19 | 2.07 | 35 | 0.04 M | 14.0 |
+| the screen reflections (within the noise) | 1.37 | 0.53 | 1.98 | 6 | 6 | 0.0 |
+| area: solarfarm (within the noise) | 0.70 | -0.11 | 1.58 | 17 | 0.15 M | 13.4 |
+| plants: the desert's (within the noise) | -0.17 | 0.78 | 1.53 | 72 | 1.02 M | 4.0 |
+| plants: the hub's own garden (within the noise) | 0.62 | -0.27 | 1.43 | 38 | 0.38 M | 46.7 |
+| shadows: the dark sheets laid under things (within the noise) | 0.18 | 0.25 | 1.40 | 7 | 0.03 M | 6.5 |
+| area: grandstand (within the noise) | 0.32 | -0.45 | 1.25 | 0 | 0 | 2.9 |
+| the edge smoothing (a fresh opening) (within the noise) | 0.53 | 0.71 | 1.10 | 0 | 0 | 0.0 |
+| area: farms (within the noise) | -0.02 | 0.18 | 1.00 | 0 | 0 | 23.1 |
+| area: cave (within the noise) | 0.10 | 0.02 | 0.82 | 0 | 0 | 0.0 |
+| area: solartower (within the noise) | 0.53 | -0.02 | 0.75 | 5 | 0.06 M | 8.9 |
+| area: cliffs (within the noise) | -0.55 | 0.27 | 0.42 | 0 | 0 | 8.7 |
+| shadows: the reading of the sun's pictures (a fresh opening) (within the noise) | -0.18 | 0.16 | 0.15 | 0 | 0 | 0.0 |
+| the mirror field (within the noise) | 0.25 | -0.34 | -0.08 | 1 | 0.04 M | 1.0 |
+| · its glass (within the noise) | -0.70 | -0.28 | -0.78 | 0 | 0 | 0.0 |
+| · its shapes (within the noise) | 0.95 | -0.06 | 0.70 | 1 | 0.04 M | 1.0 |
+| area: base (within the noise) | -1.60 | -0.50 | -0.67 | 1 | 4 | 0.9 |
+| area: dam (within the noise) | -1.03 | 0.12 | -0.80 | 0 | 0 | 16.7 |
+| the solar farm's rows (within the noise) | -1.90 | 0.02 | -1.63 | 5 | 0.13 M | 2.5 |
+| · its glass (within the noise) | -0.20 | -0.08 | 0.02 | 0 | 0 | 0.0 |
+| · its shapes (within the noise) | -1.70 | 0.10 | -1.65 | 5 | 0.13 M | 2.5 |
+
+heaviest: the land
+
+## outside, looking at the hub
+nothing off: script 11.60 ms, card 3.70 ms, whole frame 19.95 ms; 647 draws, 3.25 M triangles
+switching off nothing moved it by: script 1.05, card 1.26, whole 1.55 ms; between two openings: script 0.33, card 0.03, whole 0.98 ms
+
+| switched off | script ms | card ms | whole frame ms | draws | triangles | shapes MB |
+|---|---|---|---|---|---|---|
+| the edge smoothing (a fresh opening) | 0.83 | 0.92 | 2.37 | 0 | 0 | 0.0 |
+| plants: the desert's | 0.82 | 0.73 | 1.83 | 75 | 0.97 M | 4.0 |
+| area: base (within the noise) | 0.45 | -0.01 | 1.50 | 120 | 0.04 M | 0.9 |
+| shadows: the dark sheets laid under things (within the noise) | 0.80 | 0.03 | 1.15 | 8 | 0.04 M | 6.5 |
+| the land (within the noise) | -0.12 | 1.15 | 1.08 | 69 | 0.65 M | 83.0 |
+| area: solarfarm (within the noise) | 0.60 | 0.02 | 1.05 | 17 | 0.15 M | 13.4 |
+| plants: the hub's own garden (within the noise) | 0.72 | -0.77 | 1.02 | 63 | 0.26 M | 46.7 |
+| shadows: the reading of the sun's pictures (a fresh opening) (within the noise) | 0.18 | 0.44 | 0.93 | 0 | 0 | 0.0 |
+| area: nuclear (within the noise) | 0.50 | -0.03 | 0.90 | 87 | 0.07 M | 14.0 |
+| the mirror field (within the noise) | 0.58 | -0.03 | 0.83 | 1 | 0.04 M | 1.0 |
+| · its glass | -2.82 | -0.02 | -2.92 | 0 | 0 | 0.0 |
+| · its shapes | 3.40 | -0.01 | 3.75 | 1 | 0.04 M | 1.0 |
+| area: dam (within the noise) | 0.80 | 0.05 | 0.75 | 0 | 0 | 16.7 |
+| area: solartower (within the noise) | 0.35 | -0.13 | 0.70 | 1 | 0.04 M | 8.9 |
+| area: cave (within the noise) | -0.25 | -0.01 | 0.20 | 0 | 0 | 0.0 |
+| the mirror under the cars (within the noise) | 1.38 | -1.20 | 0.17 | 14 | 168 | 0.0 |
+| area: grandstand (within the noise) | 0.50 | 0.00 | 0.15 | 0 | 0 | 2.9 |
+| area: farms (within the noise) | -1.00 | 0.05 | -0.05 | 0 | 0 | 23.1 |
+| area: cliffs (within the noise) | -1.20 | -0.04 | -1.45 | 0 | 0 | 8.7 |
+| the solar farm's rows | -0.33 | -0.12 | -1.58 | 5 | 0.13 M | 2.5 |
+| · its glass (within the noise) | -0.17 | 0.02 | 0.02 | 0 | 0 | 0.0 |
+| · its shapes | -0.16 | -0.14 | -1.60 | 5 | 0.13 M | 2.5 |
+| the screen reflections | -0.62 | 0.01 | -1.77 | 6 | 6 | 0.0 |
+
+heaviest: the edge smoothing, plants: the desert's
+
+## over the map
+nothing off: script 19.05 ms, card 4.24 ms, whole frame 31.00 ms; 1565 draws, 4.70 M triangles
+switching off nothing moved it by: script 1.35, card 0.30, whole 1.55 ms; between two openings: script 0.85, card 0.06, whole 1.90 ms
+
+| switched off | script ms | card ms | whole frame ms | draws | triangles | shapes MB |
+|---|---|---|---|---|---|---|
+| area: nuclear | 5.42 | 0.04 | 6.73 | 514 | 0.25 M | 14.0 |
+| area: farms | 2.05 | 0.20 | 3.05 | 275 | 0.64 M | 23.1 |
+| the edge smoothing (a fresh opening) | 0.80 | 1.30 | 2.85 | 0 | 0 | 0.0 |
+| the land | -0.55 | 1.89 | 2.02 | 85 | 0.64 M | 83.0 |
+| plants: the desert's | 0.90 | 0.77 | 1.82 | 89 | 1.07 M | 4.0 |
+| shadows: the reading of the sun's pictures (a fresh opening) (within the noise) | 1.13 | 0.52 | 1.45 | 0 | 0 | 0.0 |
+| the mirror under the cars (within the noise) | 2.15 | 0.18 | 1.38 | 14 | 168 | 0.0 |
+| plants: the hub's own garden (within the noise) | 0.55 | 0.43 | 1.08 | 63 | 0.26 M | 46.7 |
+| shadows: the dark sheets laid under things (within the noise) | 0.65 | 0.12 | 0.85 | 29 | 0.35 M | 6.5 |
+| area: base (within the noise) | -0.23 | 0.04 | 0.43 | 0 | 0 | 0.9 |
+| the solar farm's rows (within the noise) | 0.12 | 0.03 | 0.28 | 5 | 0.13 M | 2.5 |
+| · its glass (within the noise) | -0.58 | -0.03 | -0.07 | 0 | 0 | 0.0 |
+| · its shapes (within the noise) | 0.70 | 0.06 | 0.35 | 5 | 0.13 M | 2.5 |
+| the screen reflections (within the noise) | 0.50 | 0.28 | 0.23 | 6 | 6 | 0.0 |
+| area: cliffs (within the noise) | -0.03 | 0.10 | -0.17 | 151 | 0.21 M | 8.7 |
+| area: solartower (within the noise) | 0.00 | 0.14 | -0.70 | 3 | 0.09 M | 8.9 |
+| area: grandstand (within the noise) | -0.15 | 0.00 | -1.10 | 7 | 0.07 M | 2.9 |
+| area: solarfarm (within the noise) | -0.43 | -0.02 | -1.23 | 17 | 0.15 M | 13.4 |
+| the mirror field (within the noise) | -1.33 | 0.00 | -1.32 | 3 | 0.09 M | 1.0 |
+| · its glass (within the noise) | -0.63 | 0.01 | -1.32 | 0 | 0 | 0.0 |
+| · its shapes (within the noise) | -0.70 | -0.01 | 0.00 | 3 | 0.09 M | 1.0 |
+| area: cave (within the noise) | -0.78 | 0.02 | -1.47 | 0 | 0 | 0.0 |
+| area: dam | -2.85 | 0.10 | -3.30 | 133 | 0.18 M | 16.7 |
+
+heaviest: area: nuclear, area: farms, the edge smoothing
+
+planted 4 ms in script at the hub's own camera: 1.7 ms came out in script, 0.0 on the card: NOT held
+planted 4 ms on the card at the hub's own camera: 2.6 ms came out on the card, -0.7 in script: NOT held
+planted 4 ms in script at outside, looking at the hub: 5.0 ms came out in script, -0.3 on the card: NOT held
+planted 4 ms on the card at outside, looking at the hub: 4.1 ms came out on the card, 0.5 in script: held
+planted 4 ms in script at over the map: 2.8 ms came out in script, -0.3 on the card: NOT held
+planted 4 ms on the card at over the map: 4.4 ms came out on the card, 0.4 in script: held
+nothing planted at the hub's own camera: script moved by 2.15 ms, card by 0.97 ms: NOT held
+nothing planted at outside, looking at the hub: script moved by 1.05 ms, card by 1.26 ms: NOT held
+nothing planted at over the map: script moved by 1.35 ms, card by 0.30 ms: NOT held
+THE SHEET'S ERROR: of 4 ms planted, 42 % came out in script at the hub's own camera, 65 % came out on the card at the hub's own camera, 125 % came out in script at outside, looking at the hub, 103 % came out on the card at outside, looking at the hub, 71 % came out in script at over the map, 110 % came out on the card at over the map; switching off nothing came out as up to 2.15 ms in script and 1.26 ms on the card
+THE PLANTED COSTS: NOT held

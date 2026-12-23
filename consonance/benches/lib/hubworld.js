@@ -7,6 +7,9 @@
  *     hub.close()    ends the browser and the server
  *   ac: an Assetto Corsa folder, for its real T-180 cars in place of grey boxes (read only)
  *   hold: the cameras can be held still by window.__still (the stills); without it the page is served as it ships (the timings).
+ *   before: a function handed the page while it is still blank, before the address opens, so a trace or a listener sees the opening from its first moment.
+ *   patches: more changes to files as they are served, [{ id, file, from, to }]; hub.applied() names those whose line was found once and changed.
+ *   window.__hand, set true on the page, stops the hub drawing its own frames: whoever set it calls W.tick and W.render.
  * The cars are plain grey boxes unless ac is given. Nothing is written into the checkout. */
 const fs = require('fs');
 const http = require('http');
@@ -83,7 +86,7 @@ const store = { m: new Map([['t180.home.v1', '{}']]), getItem(k) { return this.m
 const home = window.__home = window.T180Home.createHomeController({ invoke, store });
 home.scan().then(() => import('/app/home/world/world.js')).then(async () => {
   const el = document.createElement('t180-world'); document.getElementById('slot').append(el);
-  await el.connect({ home, invoke, active: () => true, world: 'og' }); window.__W = el.W; await el.W.restDone; await el.W.drawnWhole;
+  await el.connect({ home, invoke, active: () => !window.__hand, world: 'og' }); window.__W = el.W; await el.W.restDone; await el.W.drawnWhole;
   window.__openMs = performance.now(); window.__ready = true;
 }).catch((e) => { window.__failed = (e && e.stack) || String(e); });
 `;
@@ -104,9 +107,9 @@ function realCars(ac) {
   return { cars, files, bytes: (p) => { const f = path.resolve(p); if (!read.has(f)) throw refuse('not a file of the cars'); return fs.readFileSync(f); } };
 }
 
-async function openHub({ root, ac = '', cars = 14, px = [1600, 900], scale = 1, date, hold = false, still = true, inject = '', flags = [], log = () => {} }) {
+async function openHub({ root, ac = '', cars = 14, px = [1600, 900], scale = 1, date, hold = false, still = true, inject = '', flags = [], before = null, patches = [], log = () => {} }) {
   if (!isHub(root)) throw refuse(root + ' is not a T-180 checkout: no app/home/world there');
-  const errors = [], missing = [], faults = [], car = boxCar(root), real = ac ? realCars(ac) : null;
+  const errors = [], missing = [], faults = [], applied = new Set(), car = boxCar(root), real = ac ? realCars(ac) : null;
   let csp = '';
   try { csp = Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'src-tauri/tauri.conf.json'), 'utf8')).app.security.csp).map(([k, v]) => `${k} ${v}`).join('; '); } catch (e) { if (e.code !== 'ENOENT') throw e; log('note: no app settings in the checkout, so the page runs without its content policy'); }
   const srv = http.createServer((q, s) => {
@@ -119,7 +122,7 @@ async function openHub({ root, ac = '', cars = 14, px = [1600, 900], scale = 1, 
     const p = path.resolve(root, '.' + url), rel = path.relative(root, p); if (rel.startsWith('..') || path.isAbsolute(rel)) return send(403, 'text/plain', '');
     fs.readFile(p, (e, b) => {
       if (e) { missing.push(url); return send(404, 'text/plain', ''); }
-      for (const c of PATCHES) if (url.endsWith(c.file) && (hold || !c.needed)) { const t = b.toString().replace(/\r\n/g, '\n'), n = t.split(c.from).length - 1; if (n === 1) b = Buffer.from(t.replace(c.from, () => c.to)); else if (c.needed) faults.push(`${c.file} has the line "${c.from.trim()}" ${n} times and not once, so the cameras cannot be held`); }
+      for (const c of [...PATCHES, ...patches]) if (url.endsWith(c.file) && (c.id || hold || !c.needed)) { const t = b.toString().replace(/\r\n/g, '\n'), n = t.split(c.from).length - 1; if (n === 1) { b = Buffer.from(t.replace(c.from, () => c.to)); if (c.id) applied.add(c.id); } else if (c.needed) faults.push(`${c.file} has the line "${c.from.trim()}" ${n} times and not once, so the cameras cannot be held`); }
       send(200, TYPES[path.extname(p).toLowerCase()] || 'application/octet-stream', b);
     });
   });
@@ -133,12 +136,13 @@ async function openHub({ root, ac = '', cars = 14, px = [1600, 900], scale = 1, 
     if (still) await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);   // no glide, no slow turn
     await page.setViewport({ width: px[0], height: px[1], deviceScaleFactor: scale });
     if (inject) await page.evaluateOnNewDocument(inject);
+    if (before) await before(page);   // still blank: nothing of the hub has been asked for yet
     await page.goto(`http://127.0.0.1:${srv.address().port}/__page.html${date ? '?solarClock=' + encodeURIComponent(date) : ''}`, { waitUntil: 'load' });
     const why = () => [...faults, ...errors].slice(0, 8).join('\n');
     await page.waitForFunction(() => window.__ready || window.__failed, { timeout: 240000, polling: 200 }).catch(() => { throw new Error('the hub did not open in 240 s\n' + why()); });
     const failed = await page.evaluate(() => window.__failed); if (failed || faults.length) throw new Error(`the hub did not open: ${failed || ''}\n${why()}`);
     const world = await page.evaluate(() => { window.__home.selectCar(window.__home.state.cars[0].id); const W = window.__W, i = W.solar && W.solar.info(); return { n: W.n, backend: W.backend, info: i && JSON.parse(JSON.stringify(i)) }; });
-    return { page, browser, world, errors, missing, close, refused: () => page.evaluate(() => window.__refused || []) };
+    return { page, browser, world, errors, missing, close, applied: () => [...applied], refused: () => page.evaluate(() => window.__refused || []) };
   } catch (e) { await close(); throw e; }
 }
 module.exports = { openHub, isHub, launch, FRAME };

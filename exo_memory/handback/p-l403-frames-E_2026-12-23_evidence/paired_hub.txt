@@ -1,0 +1,40 @@
+The cost sheet at the hub's own camera, frames taken in pairs (60 pairs a row), 4 ms planted. T-180 d34b89c, 14 grey boxes, noon, 1600x900, uncapped, on L, the machine held alone. 2026-12-23 10:12Z to 10:18Z.
+card: NVIDIA GeForce RTX 5070 Ti Laptop GPU
+
+## the hub's own camera
+nothing off: script 8.93 ms, card 4.54 ms, whole frame 16.40 ms; 342 draws, 3.04 M triangles
+switching off nothing moved it by: script 0.30, card 0.05, whole 0.45 ms; between two openings: script 0.70, card 0.12, whole 0.55 ms
+
+| switched off | script ms | card ms | whole frame ms | draws | triangles | shapes MB |
+|---|---|---|---|---|---|---|
+| the land | 0.75 | 1.22 | 2.00 | 44 | 0.54 M | 83.0 |
+| plants: the desert's | 0.75 | 0.46 | 1.60 | 72 | 1.02 M | 4.0 |
+| the mirror under the cars | 1.65 | 0.00 | 1.55 | 6 | 72 | 0.0 |
+| plants: the hub's own garden | 0.95 | 0.26 | 1.45 | 38 | 0.38 M | 46.7 |
+| area: farms | 0.35 | 0.03 | 1.25 | 0 | 0 | 23.1 |
+| area: nuclear | 0.65 | 0.00 | 0.65 | 35 | 0.04 M | 14.0 |
+| area: dam | 0.00 | -0.05 | 0.50 | 0 | 0 | 16.7 |
+| area: solarfarm (within the noise) | 0.50 | 0.03 | 0.45 | 17 | 0.15 M | 13.4 |
+| the screen reflections (within the noise) | 0.05 | 0.37 | 0.40 | 6 | 6 | 0.0 |
+| the edge smoothing (a fresh opening) (within the noise) | -0.25 | 0.66 | 0.40 | 0 | 0 | 0.0 |
+| shadows: the reading of the sun's pictures (a fresh opening) (within the noise) | 0.00 | 0.45 | 0.25 | 0 | 0 | 0.0 |
+| shadows: the dark sheets laid under things (within the noise) | 0.55 | 0.00 | 0.15 | 7 | 0.03 M | 6.5 |
+| area: solartower (within the noise) | 0.20 | 0.02 | 0.05 | 5 | 0.06 M | 8.9 |
+| area: cliffs (within the noise) | 0.10 | 0.01 | -0.05 | 0 | 0 | 8.7 |
+| area: grandstand (within the noise) | 0.20 | 0.00 | -0.10 | 0 | 0 | 2.9 |
+| the mirror field (within the noise) | 0.00 | 0.05 | -0.15 | 1 | 0.04 M | 1.0 |
+| · its glass (within the noise) | -0.20 | 0.01 | 0.05 | 0 | 0 | 0.0 |
+| · its shapes (within the noise) | 0.20 | 0.04 | -0.20 | 1 | 0.04 M | 1.0 |
+| area: cave (within the noise) | 0.25 | -0.03 | -0.20 | 0 | 0 | 0.0 |
+| area: base (within the noise) | -0.25 | 0.00 | -0.25 | 1 | 4 | 0.9 |
+| the solar farm's rows (within the noise) | 0.30 | 0.02 | -0.25 | 5 | 0.13 M | 2.5 |
+| · its glass (within the noise) | 0.00 | -0.04 | 0.15 | 0 | 0 | 0.0 |
+| · its shapes (within the noise) | 0.30 | 0.06 | -0.40 | 5 | 0.13 M | 2.5 |
+
+heaviest: the land, plants: the desert's, the mirror under the cars
+
+planted 4 ms in script at the hub's own camera: 4.0 ms came out in script, 0.1 on the card: held
+planted 4 ms on the card at the hub's own camera: 2.9 ms came out on the card, 0.3 in script: NOT held
+nothing planted at the hub's own camera: script moved by 0.30 ms, card by 0.05 ms: held
+THE SHEET'S ERROR: of 4 ms planted, 100 % came out in script at the hub's own camera, 74 % came out on the card at the hub's own camera; switching off nothing came out as up to 0.30 ms in script and 0.05 ms on the card
+THE PLANTED COSTS: NOT held
