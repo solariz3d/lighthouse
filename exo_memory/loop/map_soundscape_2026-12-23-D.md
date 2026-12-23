@@ -2,8 +2,17 @@
 **HIS, 14:13:** "remember the soundscape idea, sound can come from reving the car you have chosen, starting it up. And then, i had this idea, that when hub is open, it can reroute spotify or user files music in the ub through real speakers being placed down that emit sound that reverberates around the space."
 **HIS, 12-22 15:08, whole in** `librarian/2026-12-22.md:189`: a model that makes the sound flow through the world and reverb right, for the cars and for his own music low in the background.
 
-## READ FIRST
-His words; `librarian/2026-12-22.md:184-196`; `loop/map_hub_world_all_out_2026-12-22-D.md`, last section (what blackbox solved about engine sounds); `consonance/src-tauri/src/capture_audio.rs` and `listen.rs` (one program's sound taken on Windows, already built for Listen).
+## READ FIRST (added 14:2x after his "we had research": I had missed most of this)
+1. His words above; `librarian/2026-12-22.md:184-196`.
+2. **How sound travels through a place, researched and built once already, for the Dreamzone game:** `handback/p-d654-audio-C_2026-11-11.md` (rooms and openings instead of traced rays; Steam Audio, Wwise, FMOD, Hitman, Siege compared, :51-58), `handback/p-d656-sound-A_2026-11-11.md` (the echo built and measured), `loop/buildpath_sound_2026-11-13.md` (what came next, and its second reader's corrections at the end), `loop/sound_sources_scout_2026-11-13.md` (sound engines and their licences).
+3. **Engine sound, solved in blackbox:** `loop/map_hub_world_all_out_2026-12-22-D.md`, last section; `C:/Users/nname/Desktop/blackbox/ui/audioengine.js`, `fsb5.js`, `eventmap.js`, `make_eventmap.js`. Making the engine sound ourselves failed twice there; playing the car's own bank by the game's own recipe worked, in a browser window like the hub.
+4. `consonance/src-tauri/src/capture_audio.rs`, `listen.rs` (one program's sound taken on Windows).
+
+## What carries over, so it is not worked out again
+- **The echo:** an eight-line reverb set from the size and hardness of the room the listener is in (length from volume over absorption), moving smoothly between rooms in about 0.25 s, 0.158 ms of work per 10 ms of sound (D656). Its return had to be levelled, or a long room was also a louder one. It is C++; the hub is a web page, so the method carries and the code is written again.
+- **The way sound goes:** rooms joined by openings; a source out of sight is heard from the opening, duller and quieter by the way's length and turns (D654 step 2; planned there, not built). The hub has few rooms: ring, spiral, roof, under the roof, outside.
+- **Engines:** the bank already holds starter, idle, turbine spool and fuel pump samples for the car that was tried. Not checked on the others.
+- **His ear then:** after the first Dreamzone sound, "the sounds themselves need work" (`loop/buildpath_sound` table, item 90). So recorded sound for anything physical, made sound only for hums.
 
 ## What it is: one room for sound, any number of sources
 Sources: the chosen car (start, idle, rev, off) at its engine and exhaust; speakers standing in the hub; later wind, water, his own track. Each has a place, gets quieter with distance, is dulled behind concrete, and sends a share to the room's echo. The echo comes from the hub's own shape and changes as you go from the ring to the spiral, the roof and outside.
@@ -21,7 +30,7 @@ Sources: the chosen car (start, idle, rev, off) at its engine and exhaust; speak
 - **S3** Start, idle, two revs, off: no click, no gap, the pitch follows the revs. From the player's own installed car, never copied or shipped.
 - **S4** Nothing plays until he turns it on; the volume is one slider; it stops when the hub is hidden or a game starts.
 - **S5** It costs the picture nothing: under 0.2 ms of the page's time a frame, sound worked out on its own thread.
-**Standard way:** the browser's own sound engine places sources in space and lays a recorded or worked-out echo over them; several sources share a few echoes, one a zone (MDN, "Web audio spatialization basics" and ConvolverNode; a search's summary, not opened).
+**Standard way:** the first two blocks above. In a browser: its own sound engine places the sources; the echo either as our eight-line one in a worklet on the sound thread, or worked out ahead per spot, since the hub does not move. Choose by a listening test, not by taste of the builder.
 **Wrong if** it sounds like a filter over the music and not like speakers in a hall; or the engine sounds like a loop.
 
 ## Order
