@@ -60,10 +60,13 @@ async function persist() {
   await invoke('save_config', { cfg: state });
 }
 
+// The one way a setting is saved, for a typed one, a picked folder and the button: what came of it is always said.
+const saveSettings = () => persist().then(() => status('settings saved — applies to new spawns; restart for full effect')).catch(e => status('could not save settings: ' + e));
+
 // Native folder / file pickers for the Settings paths (tauri-plugin-dialog).
 const dialog = window.__TAURI__.dialog;
 async function pickInto(sel, opts) {
-  try { const p = await dialog.open(opts); if (p) $(sel).value = p; } catch (e) {}
+  try { const p = await dialog.open(opts); if (p) { $(sel).value = p; await saveSettings(); } } catch (e) {}
 }
 if ($('#browseroom')) $('#browseroom').onclick = () => pickInto('#roompath', { multiple: false, directory: false, filters: [{ name: 'Markdown', extensions: ['md'] }] });
 if ($('#browseinstances')) $('#browseinstances').onclick = () => pickInto('#instancesdir', { directory: true });
@@ -76,8 +79,8 @@ $$('.tabs button').forEach(b => b.onclick = () => {
   $('#' + b.dataset.tab).classList.add('active');
 });
 
-['#roompath', '#instancesdir', '#datadir', '#ambientlabel', '#ambientlat', '#ambientlon', '#ambienttz'].forEach(s => { const el = $(s); if (el) el.addEventListener('change', persist); });
-const ssb = $('#savesettings'); if (ssb) ssb.onclick = () => persist().then(() => status('settings saved — applies to new spawns; restart for full effect')).catch(e => status('could not save settings: ' + e));
+['#roompath', '#instancesdir', '#datadir', '#ambientlabel', '#ambientlat', '#ambientlon', '#ambienttz'].forEach(s => { const el = $(s); if (el) el.addEventListener('change', saveSettings); });
+const ssb = $('#savesettings'); if (ssb) ssb.onclick = saveSettings;
 
 load();
 

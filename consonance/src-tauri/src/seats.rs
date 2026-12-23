@@ -1587,9 +1587,9 @@ fn mark_after_hand_off(app: &AppHandle, sid: &str, why: &str) {
     }
 }
 
-/// D739: did a root delivery's reply dispatch the lap? Everything but its refusal (`graph::deliver_roots_exec`'s `refuse`).
+/// D739: did a root delivery's reply dispatch the lap? Not a refusal (`graph::deliver_roots_exec`), nor one naming a pane not awake.
 fn dispatched(reply: &str, lap: &str) -> bool {
-    !reply.starts_with(&format!("root delivery {lap} refused"))
+    !reply.starts_with(&format!("root delivery {lap} refused")) && !reply.contains(graph_register::ASLEEP)
 }
 
 /// D739 (C): THE HAND-OFF WATCH, one thread per seat per app run, for the chair and the librarian. It replaces, for these two, L370's

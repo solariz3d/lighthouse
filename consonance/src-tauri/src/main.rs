@@ -43,8 +43,7 @@ mod priority;  // High class and no EcoQoS for this process and its WebView2 chi
 mod native_door;  // ONE seat's rings posted into its own inbox pipe instead of pasted, the paste kept as the fallback (B, D694)
 mod premise;  // L370 piece 5: a ring's or hand-back's `premise_disputed:` line, routed to MAIN as its own counted back-edge (C)
 mod waiting;  // the waiting messages on disk, and how a transcript shows that one was read
-#[cfg(test)]
-mod test_scratch;  // test folders that remove themselves on drop (A, D299)
+#[cfg(test)] mod test_scratch;  // test folders that remove themselves on drop (A, D299)
 
 // ── the app's own source, as the tests read it ──
 //
@@ -2547,7 +2546,7 @@ fn main() {
                                 chair_audit(&chair_handle, format!("root delivery {lap}: EXPIRED unexecuted (caller timed out before the actuator ran)"));
                                 return;
                             }
-                            let out = graph::deliver_roots_exec(&chair_handle, &lap);
+                            let out = graph_register::naming_the_asleep(&chair_handle, &lap, graph::deliver_roots_exec(&chair_handle, &lap));
                             // D739: a registration whose roots went out is the chair's dispatch, its hand-off forward; its watch
                             // starts it fresh once the registering turn has ended. A refused delivery is no dispatch: the chair registers again.
                             if dispatched(&out, &lap) {
@@ -3999,3 +3998,4 @@ mod usb_mode_removed_tests {
 #[cfg(test)] #[path = "d476p4_review_c_tests.rs"] mod d476p4_review_c_tests;
 #[cfg(test)] #[path = "d476p4_rr_c_tests.rs"] mod d476p4_rr_c_tests;
 #[cfg(test)] #[path = "d476p4_rr2_c_tests.rs"] mod d476p4_rr2_c_tests;
+#[cfg(test)] #[path = "second_read_tests.rs"] mod second_read_tests;

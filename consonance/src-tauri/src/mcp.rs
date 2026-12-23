@@ -186,15 +186,13 @@ fn refusal_should_post(verb: &str, now: u64) -> Option<u32> {
 // trap that sentence is FALSE, and A obeyed it for 29 minutes. The RUNG mark is the artifact that
 // separates them, and it is written by the act itself rather than inferred by the reader.
 
-/// The marks the loop leaves in this process. Same shape as `REFUSALS` above, for the same reason:
-/// this is in-memory and per-run by design. A restart forgets, and forgetting is safe here — a
-/// forgotten mark can only fail toward ALLOW, which is the direction a stalled loop needs.
+/// The marks the loop leaves, in memory and per run, as `REFUSALS`: a forgotten one can only fail toward ALLOW, which a stalled loop needs.
 static LOOP_MARKS: Mutex<Option<LoopMarks>> = Mutex::new(None);
 
 #[derive(Default, Clone)]
-struct LoopMarks {
+pub(crate) struct LoopMarks {
     /// When the chair last successfully woke a pane, and what it addressed.
-    rung_at: u64,
+    pub(crate) rung_at: u64,
     rung_target: String,
     /// When a pane last had a hand-back refused by the station gate, and which mount.
     owed_at: u64,
@@ -394,6 +392,20 @@ fn handback_refusal_text(baton_at: Option<u64>, m: &LoopMarks, lap: &str) -> Str
     )
 }
 
+/// PURE. A refused ring's text, by who rang. Nothing rings Harmonia when the turn comes back, so where a pane is told to wait she is
+/// given the move; not while the app holds the lap for a dispatch (`held`), which it gives back within seconds.
+pub(crate) fn refusal_for(seat: &str, baton_at: Option<u64>, held: bool, m: &LoopMarks, lap: &str) -> String {
+    if seat != HARMONIA_MOUNT || held || mark_stands(baton_at, m.rung_at) {
+        return handback_refusal_text(baton_at, m, lap);
+    }
+    format!(
+        "refused: OUT OF TURN — no open lap is held by the panes, which is your station (the attempt was posted to the board). Nothing \
+         rings you when that changes, so do not wait for it. Take the baton, then ring again:\n  {}\n{lap} is the newest open lap; if you \
+         landed another, name that one. --by equal to --holder is a RETAKE, which lap-row.js allows with no ring.",
+        move_baton_cmd(lap, "panes")
+    )
+}
+
 /// One entry as `read_board` prints it. Every later line of its text is indented, whatever character breaks the line, so a line
 /// that starts at column 0 with `[` is always an entry's own first line and its name is the mount's.
 fn board_line(e: &BoardEntry) -> String {
@@ -575,6 +587,7 @@ pub(crate) fn haiku_read_run(root: &std::path::Path, path: &str, question: &str)
     let tool = root.join("consonance").join("tools").join("haiku-reader.js");
     let tool = tool.to_string_lossy().into_owned();
     match run_bounded("node", &[tool.as_str(), "--path", path, "--question", question], Some(root), HAIKU_READ_LIMIT) {
+        Ok(o) if o.stdout.trim().is_empty() => format!("haiku_read: the reader stopped with exit code {} and printed nothing. This says nothing about the file.", o.code),
         Ok(o) => o.stdout,
         Err(e) => format!("haiku_read: the reader did not run: {e}"),
     }
@@ -1529,32 +1542,19 @@ impl ConsonanceMcp {
         Ok(CallToolResult::success(vec![Content::text(out)]))
     }
 
-    /// WHICH SILENCE THIS IS — the two absences a refused hand-back can mean, told apart by an
-    /// artifact rather than by a guess.
+    /// WHICH SILENCE THIS IS: the two absences a refused hand-back can mean, told apart by an artifact, not a guess.
+    ///   NOT YET   the chair has woken nobody since the baton last moved, so a pane waits (Harmonia is not rung: `refusal_for`).
+    ///   NOT EVER  the chair rang a pane in this possession and no row followed: the loop is not coming back on its own. Told to
+    ///             wait here before L050, A waited 29 minutes (2026-09-09).
+    /// The second prints two recoveries. The pane's own, `--by panes --holder panes`, is a RETAKE and always legal; it is said
+    /// here because the board line is the one place the trapped seat is not reading.
     ///
-    ///   NOT YET   the loop has simply not come round. The chair has woken nobody since the baton
-    ///             last moved, so waiting is correct and the old wording is kept unchanged.
-    ///   NOT EVER  the chair rang a pane during this possession and no row followed the ring. The
-    ///             loop is NOT coming back on its own, and telling this pane to wait — which is
-    ///             what this verb did before L050 — is telling it something false. A did exactly
-    ///             that for 29 minutes on 2026-09-09.
-    ///
-    /// The second branch prints TWO recoveries, and the pane's own is the load-bearing one: the
-    /// station guard's no-wedge argument has always rested on `lap-row.js` being a CLI any seat can
-    /// run, and `--by panes --holder panes` is a RETAKE, which that file's ring gate allows
-    /// unconditionally. **So a trapped pane has always had a legal way out and was never told it**
-    /// — the command was printed on the BOARD LINE, which is the one place the trapped seat is not
-    /// reading. Naming a recovery where the stuck party cannot see it is not naming it.
-    ///
-    /// KNOWN WIDENING, stated rather than found later: the RUNG mark is not matched to the CALLER.
-    /// If the chair rang pane B and pane A calls, A is told it is in the trap. It is — in that
-    /// state the baton is at the chair with a pane woken, and A's hand-back is undeliverable for
-    /// the same reason and clears by the same row. Matching a `target` (a letter, or a pane-id
-    /// prefix) to a mount identity would mean resolving a prefix, and an unresolved prefix is a
-    /// guess; the gate is built so it never has to make one.
+    /// KNOWN WIDENING: the RUNG mark is not matched to the CALLER. If the chair rang pane B and pane A calls, A is told it is in the
+    /// trap, and it is: its hand-back is undeliverable for the same reason and clears by the same row. Matching would mean guessing
+    /// at a pane-id prefix.
     fn out_of_turn_handback_message(&self) -> String {
-        let st = crate::chain_state();
-        handback_refusal_text(baton_for_marks(true), &marks(), st.lap.as_deref().unwrap_or("<lap>"))
+        let (st, baton, m) = (crate::chain_state(), baton_for_marks(true), marks());
+        refusal_for(&self.seat(), baton, baton != baton_for_marks(false), &m, st.lap.as_deref().unwrap_or("<lap>"))
     }
 
     #[tool(description = "CHAIR VERB (token-gated, Main orchestrator only): set the board phase. \"quiet\" = panes may post but see only their own lines and the chair's, so independent work stays independent; \"open\" = the shared board is back and peers can catch each other. Acting verb — audited to the board, and every pane is TOLD it is in quiet phase and how much is withheld. HONEST LIMIT: this filters read_board only. data/board.jsonl stays plain-readable by any pane with a shell, so quiet is a DISCIPLINE aid and not isolation — do not design a cycle that depends on it as a boundary.")]
