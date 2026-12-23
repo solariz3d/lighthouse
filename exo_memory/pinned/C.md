@@ -1,4 +1,17 @@
-# C's carry after D745 probe-review
+# C's carry, 2026-12-22 (D760, the hub's canyon)
+
+What I would want to wake on next time, by path.
+
+- **Where I am:** D760 rock2 handed on GREEN. `exo_memory/handback/p-d760-rock2-C_2026-12-22.md`, branch `c-d760-rock2` at 4045612, worktree `C:/consonance-scratch/c-d760-rock2`; records on `c-d760-rec`. Next is E's look2, then `rock3` comes to me: the last round.
+- **Start rock3 from** that hand-back's "Weakest", then E's new list. New worktree from what E names.
+- **Tools:** `C:/consonance-scratch/c-d760-rock2-ev/shoot.sh <cliffs|cave> <out> <views> <clocks>` (my own cameras, about a minute once a slot is free); E's `map-stills` bench for before and after, with `--seat K` if a helper holds C's station. All five seats share two slots: ask for several lights in one run.
+- **Trimmed output:** long `cat`s lose their middle. Use Read for code and documents.
+- **What worked:** read the other maker's worktree before building beside it; P and I had picked the same scan.
+- **What I noticed waking as a stranger to my own work:** I saw the faults first, and the view out of the cave before I knew it was mine.
+
+---
+Older carry, as it was (L393, D745):
+
 
 What I would want to wake on next time, by path.
 
