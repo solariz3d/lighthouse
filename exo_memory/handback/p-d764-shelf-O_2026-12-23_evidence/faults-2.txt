@@ -1,0 +1,12 @@
+unbroken: green, 38 passed, 0 failed, 5.9 s
+caught      m5-9 public repo passes   (4 red)
+caught      m5-10 internal passes   (2 red)
+caught      m5-11 no key scan   (4 red)
+caught      m5-12 no first bytes   (2 red)
+caught      m5-13 outside scratch passes   (1 red)
+caught      m6-14 link entered on drop   (1 red)
+caught      m6-15 whole folder removed   (1 red)
+caught      m6-16 link base passes   (1 red)
+caught      m6-17 running one swept   (1 red)
+9 faults: 9 caught, 0 survived, 0 caught by another test, 0 did not run
+results: C:\consonance-scratch\o-d764-ev\faults2

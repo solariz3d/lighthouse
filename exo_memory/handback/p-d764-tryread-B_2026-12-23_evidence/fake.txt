@@ -1,0 +1,21 @@
+2 changed byte, fetched: REFUSED big (big.bin, 0.2 MB) is not the file the card names: 200000 bytes, sha256 5f3cbe86a53bc637d945872ece52e25ca25e628477fed26a0c4569bb2fa611db. The copy was removed | left [".shelf"]
+2 changed byte, store: REFUSED big (big.bin, 0.2 MB) is not the file the card names: 200000 bytes, sha256 5f3cbe86a53bc637d945872ece52e25ca25e628477fed26a0c4569bb2fa611db. The copy was removed; the shelf's own, C:\consonance-scratch\b-d764-ev\w\store\8cfcba83dcfc81a193bb4e52fd3161efb513906f | left [".shelf"]
+2 control, right bytes: opened true | left []
+3 answers "PUBLIC": REFUSED nothing was sent: the repository is PUBLIC, not PRIVATE | calls repo view | sent 0 stored 0
+3 answers "INTERNAL": REFUSED nothing was sent: the repository is INTERNAL, not PRIVATE | calls repo view | sent 0 stored 0
+3 answers "": REFUSED nothing was sent: the repository is of unknown visibility, not PRIVATE | calls repo view | sent 0 stored 0
+3 answers "private": REFUSED nothing was sent: the repository is private, not PRIVATE | calls repo view | sent 0 stored 0
+3 control PRIVATE: ok SENT n.txt | sent 1
+4 links put in: left 2 | his files ["a.txt","keep.txt"] his a
+   still in scratch [".shelf",".shelf\\1544-170f0dce76",".shelf\\1544-170f0dce76\\t",".shelf\\1544-170f0dce76\\t\\jump",".shelf\\1544-170f0dce76\\t\\sub",".shelf\\1544-170f0dce76\\t\\jump\\a.txt",".shelf\\1544-170f0dce76\\t\\jump\\keep.txt",".shelf\\1544-170f0dce76\\t\\sub\\a.txt",".shelf\\1544-170f0dce76\\t\\sub\\keep.txt"]
+4 archive holding a junction: ok C:\consonance-scratch\b-d764-ev\w\root\benches\.shelf\1544-04e03c9775\t | his files ["a.txt","keep.txt"]
+   listed ["drwxrwxrwx 23 12:33 ./","-rw-rw-rw- 23 12:33 ./a.txt","drwxrwxrwx 23 12:33 ./ln/","-rw-rw-rw- 23 12:33 ./ln/a.txt","-rw-rw-rw- 23 12:33 ./ln/keep.txt"]
+4 shelving a folder with a link: REFUSED jump is a link; the shelf takes files only | sent 0
+d1 skin folder: ok SENT thing.tar | sent 1
+d1 data without car.ini: ok SENT thing.tar | sent 1
+d1 one tyres.ini: ok SENT tyres.ini | sent 1
+d1 control, from x: REFUSED not shelved: content/cars/some_car/skins/00_red/body.dds: it is a car or track file. Nothing was sent | sent 0
+d2 address in a file name: ok SENT thing.tar
+d2 account name in the archive header: false
+d3 upload fails: REFUSED the upload failed: network down | store holds 1
+d5 cut-short list swept: false

@@ -1,0 +1,4 @@
+settings here: dir "" repo set true
+hub-pass (hub-pass-ff2bcec.tar, 66.4 MB): fetched in 70.4 s; making it takes 289 s
+files 291 png/jpg 290 whole call 70.422 s
+drop left [] root holds ["benches","benches\\.shelf"]
