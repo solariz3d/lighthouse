@@ -1,0 +1,72 @@
+
+THE PLANT, no green: 46 things, 382 draws (see-through two-sided ones twice), materials all 118, drawn 61, far 61
+ joined far: solid 152766 points, 118537 tris, 48 materials, 3 pieces | mesh 13924 points, 27378 tris, 1 materials, 1 pieces | glow 2288 points, 1180 tris, 2 materials, 1 pieces | chain-link 1648 points, 824 tris, 1 materials, 1 pieces | windows 1188 points, 668 tris, 1 materials, 1 pieces | lamp-pools 536 points, 268 tris, 1 materials, 1 pieces | plant-steam 432 points, 216 tris, 1 materials, 1 pieces | solar-glass 344 points, 172 tris, 1 materials, 1 pieces | plant-fall 200 points, 100 tris, 1 materials, 1 pieces | plant-water 188 points, 170 tris, 2 materials, 1 pieces | kit-gravel 24 points, 12 tris, 1 materials, 1 pieces | yard-wear 4 points, 2 tris, 1 materials, 1 pieces
+   total 173542 points, pieces 14; as a piece each copy 2269
+ joined near: solid 1404718 points, 1341487 tris, 62 materials, 22 pieces | chain-link 14832 points, 19776 tris, 1 materials, 1 pieces | mesh 13924 points, 27378 tris, 1 materials, 1 pieces | glow 7503 points, 5188 tris, 2 materials, 1 pieces | solar-glass 4176 points, 2088 tris, 1 materials, 1 pieces | windows 2656 points, 1908 tris, 1 materials, 1 pieces | cab-glass 832 points, 640 tris, 1 materials, 1 pieces | lamp-pools 536 points, 268 tris, 1 materials, 1 pieces | plant-steam 432 points, 216 tris, 1 materials, 1 pieces | plant-fall 200 points, 100 tris, 1 materials, 1 pieces | plant-water 188 points, 170 tris, 2 materials, 1 pieces | kit-gravel 24 points, 12 tris, 1 materials, 1 pieces | yard-wear 4 points, 2 tris, 1 materials, 1 pieces
+   total 1450025 points, pieces 34; as a piece each copy 4223
+
+ITS GREEN: 4 things, 77 draws (see-through two-sided ones twice), materials all 6, drawn 6, far 6
+ joined far: solid 1417470 points, 532276 tris, 6 materials, 22 pieces
+   total 1417470 points, pieces 22; as a piece each copy 2603
+ joined near: solid 1417470 points, 532276 tris, 6 materials, 22 pieces
+   total 1417470 points, pieces 22; as a piece each copy 2603
+
+THE POWER LINES of the whole map: 29 things, 55 draws (see-through two-sided ones twice), materials all 48, drawn 13, far 30
+ joined far: solid 59264 points, 45597 tris, 21 materials, 1 pieces | glow 17904 points, 5992 tris, 2 materials, 1 pieces | mesh 14459 points, 28104 tris, 3 materials, 1 pieces | wires 10248 points, 3415 tris, 1 materials, 1 pieces | kit-gravel 5184 points, 10082 tris, 1 materials, 1 pieces | windows 234 points, 130 tris, 1 materials, 1 pieces | chain-link 124 points, 62 tris, 1 materials, 1 pieces
+   total 107417 points, pieces 7; as a piece each copy 658
+ joined near: solid 762525 points, 675022 tris, 25 materials, 12 pieces | glow 17928 points, 6004 tris, 2 materials, 1 pieces | mesh 14459 points, 28104 tris, 3 materials, 1 pieces | wires 10248 points, 3415 tris, 1 materials, 1 pieces | kit-gravel 5184 points, 10082 tris, 1 materials, 1 pieces | chain-link 1116 points, 1488 tris, 1 materials, 1 pieces | windows 156 points, 132 tris, 1 materials, 1 pieces
+   total 811616 points, pieces 18; as a piece each copy 867
+
+see-through and two-sided, drawn twice: plant-steam:plant-steam fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link fence:chain-link plant-fall:plant-fall
+
+thing | draws over the map | copies | tiles | surfaces near, far | triangles near, far
+fence | 51 | 412 | 26 | 4, 2 | 428, 40
+fantower | 30 | 9 | 7 | 10, 6 | 16908, 2240
+pickup | 30 | 12 | 7 | 12, 6 | 13816, 174
+palm | 30 | 136 | 15 | 3, - | 1488, -
+flatbed | 21 | 4 | 4 | 13, 7 | 11812, 268
+rack | 20 | 94 | 6 | 8, 4 | 2170, 166
+lamp | 20 | 65 | 14 | 4, 2 | 292, 40
+tree | 20 | 73 | 15 | 2, - | 1276, -
+transformer | 16 | 9 | 5 | 10, 4 | 15052, 317
+mast | 15 | 7 | 7 | 4, 3 | 882, 172
+drain | 15 | 98 | 7 | 5, 3 | 294, 42
+bush | 15 | 1745 | 22 | 1, - | 120, -
+valves | 14 | 3 | 3 | 8, 7 | 5292, 318
+aux | 12 | 3 | 3 | 11, 6 | 12939, 1119
+reed | 12 | 304 | 17 | 1, - | 90, -
+dome | 8 | 3 | 3 | 6, 4 | 18272, 1386
+hall | 8 | 3 | 3 | 10, 4 | 13566, 866
+stack | 8 | 3 | 3 | 6, 4 | 5222, 434
+workshop | 8 | 2 | 2 | 14, 8 | 7347, 440
+barrier | 8 | 22 | 5 | 3, 2 | 116, 34
+office | 7 | 1 | 1 | 11, 7 | 5262, 430
+spray | 6 | 3 | 3 | 5, 3 | 6270, 600
+intake | 6 | 2 | 2 | 8, 6 | 6685, 428
+drums | 6 | 3 | 2 | 4, 3 | 2438, 270
+gantry | 6 | 6 | 2 | 4, 3 | 5386, 172
+breaker | 6 | 6 | 2 | 7, 3 | 7362, 264
+post | 6 | 27 | 2 | 3, 3 | 478, 37
+crane | 5 | 2 | 2 | 7, 5 | 4058, 282
+ground-asphalt | 5 | 7 | 7 | 1, - | 84, -
+steam | 4 | 3 | 3 | 5, 2 | 5138, 556
+canopy | 4 | 12 | 3 | 4, 2 | 1088, 124
+house | 4 | 1 | 1 | 9, 4 | 7522, 410
+gatehouse | 4 | 1 | 1 | 8, 4 | 3462, 116
+plant-water | 4 | 9 | 9 | 1, - | 170, -
+pipes | 3 | 4 | 2 | 6, 3 | 2624, 422
+plant-steam | 2 | 1 | 1 | 1, - | 216, -
+spillway | 2 | 2 | 2 | 3, 2 | 3126, 292
+carport | 2 | 2 | 1 | 6, 2 | 986, 66
+container | 2 | 17 | 3 | 3, 1 | 624, 32
+ground-concrete | 2 | 3 | 3 | 1, - | 36, -
+lining | 2 | 2 | 2 | 1, - | 22464, -
+plant-fall | 2 | 2 | 2 | 1, - | 50, -
+saddle | 2 | 14 | 2 | 1, - | 12, -
+kit-shadow-on-land | 1 | 1 | 1 | 1, - | 27378, -
+ground-gravel | 1 | 1 | 1 | 1, - | 12, -
+ground-painted | 1 | 1 | 1 | 1, - | 502, -
+yard-wear | 1 | 1 | 1 | 1, - | 2, -
+lake-pipe | 1 | 1 | 1 | 1, - | 960, -
+lamp-pools | 1 | 1 | 1 | 1, - | 268, -
+clarifier | 0 | 4 | 1 | 5, 4 | 4436, 572

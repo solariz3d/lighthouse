@@ -1,0 +1,238 @@
+diff --git a/app/home/world/areas/nuclear/index.js b/app/home/world/areas/nuclear/index.js
+index 2a20800..0f560bd 100644
+--- a/app/home/world/areas/nuclear/index.js
++++ b/app/home/world/areas/nuclear/index.js
+@@ -82,7 +82,9 @@ export async function build(ctx, place, kit) {
+   // what grows
+   const G = plants({ THREE, partOf, geo }), at = greenPlaces(); G.made.forEach(own);
+   // leaf, frond, reed and twig thin with the distance (the kit's green.js). No plant has a far version: a trunk and its stems are drawn whole wherever the plant is
+-  for (const [n, tile] of [['palm', 150], ['tree', 150], ['reed', 120], ['bush', 150]]) group.add(kit.many(G[n], at[n], { tile, thin: LEAVES, shadow: S, wear: GREEN_WEAR, cast: n === 'palm' || n === 'tree' ? undefined : false }));
++  // the palms are one list: one shape, one material, one draw
++  group.add(kit.list(G.palm, at.palm, { tile: 150, thin: LEAVES, shadow: S, wear: GREEN_WEAR }));
++  for (const [n, tile] of [['tree', 150], ['reed', 120], ['bush', 150]]) group.add(kit.many(G[n], at[n], { tile, thin: LEAVES, shadow: S, wear: GREEN_WEAR, cast: n === 'palm' || n === 'tree' ? undefined : false }));
+   await ctx.breathe();
+ 
+   const veil = own(steam({ THREE, TSL, light, towers: L.FANS.map((f) => { const [x, y, z] = W(f.x, L.FAN.h + 2, f.z); return { x, y, z }; }) })); world.add(veil.mesh);
+diff --git a/app/home/world/kit/green.js b/app/home/world/kit/green.js
+index dc3f656..4ffcfbf 100644
+--- a/app/home/world/kit/green.js
++++ b/app/home/world/kit/green.js
+@@ -49,6 +49,20 @@ export function leafed(src, { seed = 7, wood = src.userData.wood || 0 } = {}) {
+   made.set(src, g); return g;
+ }
+ 
++// A WHOLE PLANT AS ONE SHAPE: its trunk and each kind of its leaves in one buffer, told apart by aSkin (xyz a colour, w which skin: surface.js's surfaces()).
++// parts: [{ geometry, leaf, skin: [r, g, b, k] }]. Each kind of leaf keeps the order, the ranks and the middle leafed() gave it, so it thins exactly as it did alone;
++// all of them stand in one order by rank after the trunk, so any first part of the shape is still every leaf that is due
++export function joined(parts) {
++  const KEEP = [['position', 3], ['normal', 3], ['uv', 2], ['color', 4], ['aLeafAt', 4], ['aLeafIn', 4]], stride = 24, tris = [], counts = []; let wood = 0, reach = 0;
++  for (const { geometry, leaf, skin } of parts) { const g = leaf ? leafed(geometry) : geometry, n = (g.index ? g.index.count : g.attributes.position.count) / 3; if (leaf) { counts.push(g.userData.leaves); reach = Math.max(reach, g.userData.reach); } else wood += n;
++    for (let t = 0; t < n; t++) tris.push({ g, v: [0, 1, 2].map((k) => (g.index ? g.index.getX(t * 3 + k) : t * 3 + k)), rank: leaf ? g.attributes.aLeafAt.getW(t * 3) : -1, skin }); }
++  tris.sort((a, b) => a.rank - b.rank);
++  const f = new Float32Array(tris.length * 3 * stride), data = new THREE.InterleavedBuffer(f, stride), out = new THREE.BufferGeometry(); let o = 0;
++  for (const { g, v, rank, skin } of tris) for (const i of v) { let at = o; for (const [k, size] of KEEP) { const a = g.attributes[k]; for (let q = 0; q < size; q++) f[at + q] = a ? a.getComponent(i, q) : k === 'aLeafAt' && q === 3 ? rank : 0; at += size; } f.set(skin, at); o += stride; }
++  let at = 0; for (const [k, size] of [...KEEP, ['aSkin', 4]]) { out.setAttribute(k, new THREE.InterleavedBufferAttribute(data, size, at)); at += size; }
++  out.computeBoundingBox(); out.computeBoundingSphere(); Object.assign(out.userData, { counts, wood, reach, leaves: counts.reduce((a, b) => a + b, 0) }); return out;
++}
++
+ // a matrix's three axes, each with its share of where the plant stands in w: twelve numbers a plant, one buffer
+ export function plantsOf(n, live = false) {
+   const data = new THREE.InstancedInterleavedBuffer(new Float32Array(n * 12), 12, 1); if (live) data.setUsage(THREE.DynamicDrawUsage);
+@@ -80,3 +94,19 @@ export function manyLeafed(shape, material, matrices, { name = 'leafed', full =
+   im.onAfterRender = () => g.setDrawRange(0, Infinity);
+   im.userData.leafed = g; return im;
+ }
++
++// EVERY PLANT OF A KIND AS ONE LIST: one shape from joined(), one material, one draw, wherever they stand. tones: each plant's number, for the shade of its colour.
++// The bound is all of them together, so the list is drawn when any of them may be seen, and how many leaves by the distance of the nearest plant itself, asked of
++// each: to go by the whole bound would draw every leaf of every plant from anywhere inside it
++export function listLeafed(shape, material, matrices, tones, { name = 'list', full = FULL } = {}) {
++  const g = new THREE.BufferGeometry(), n = matrices.length, plants = plantsOf(n), at = new Float32Array(n * 4), own = shape.boundingSphere; for (const [k, a] of Object.entries(shape.attributes)) g.setAttribute(k, a);
++  g.boundingBox = shape.boundingBox; g.boundingSphere = own; Object.assign(g.userData, shape.userData); plants.on(g); g.setAttribute('aTone', new THREE.InstancedBufferAttribute(new Float32Array(tones), 1));
++  const im = new THREE.InstancedMesh(g, material, n), inv = new THREE.Matrix4(); im.name = name; let grown = 0;
++  matrices.forEach((m, i) => { im.setMatrixAt(i, m); plants.put(i, m.elements); const s = m.getMaxScaleOnAxis(); grown = Math.max(grown, s); C.copy(own.center).applyMatrix4(m); at.set([C.x, C.y, C.z, own.radius * s], i * 4); });
++  im.computeBoundingBox(); im.computeBoundingSphere(); im.boundingSphere.radius += shape.userData.reach * grown * (1 / Math.sqrt(LEAST) - 1);
++  im.onBeforeRender = (_r, _s, camera) => { E.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(inv.copy(im.matrixWorld).invert()); let d = Infinity;
++    for (let i = 0; i < at.length; i += 4) { const x = E.x - at[i], y = E.y - at[i + 1], z = E.z - at[i + 2], q = Math.sqrt(x * x + y * y + z * z) - at[i + 3]; if (q < d) d = q; }
++    g.setDrawRange(0, 3 * (g.userData.wood + g.userData.counts.reduce((s, c) => s + countAt(c, d * im.matrixWorld.getMaxScaleOnAxis(), full), 0))); };
++  im.onAfterRender = () => g.setDrawRange(0, Infinity);
++  im.userData.leafed = g; return im;
++}
+diff --git a/app/home/world/kit/index.js b/app/home/world/kit/index.js
+index 6365bc5..b1eb6a1 100644
+--- a/app/home/world/kit/index.js
++++ b/app/home/world/kit/index.js
+@@ -14,7 +14,7 @@ import * as TSL from '../../../vendor/three/build/three.tsl.js';
+ import { makeLight } from './light.js';
+ import { makeShadow, landPatch } from './shadow.js';
+ import { makeSurfaces, NAMES } from './surface.js';
+-import { readShapes, geo, partOf, makeOne, makeFar, makeMany } from './place.js';
++import { readShapes, geo, partOf, makeOne, makeFar, makeMany, makeList } from './place.js';
+ import { FULL } from './green.js';
+ export { NAMES, geo, partOf, makeOne, makeFar, makeMany, readShapes };
+ 
+@@ -41,6 +41,12 @@ export async function openKit({ renderer, toSun, uniforms = null, shadeOf = null
+     const o = makeMany(part, far, places, { dress: dressWith(shadow, wear), dressFar: dressWith(shadow, wear, true), at: farAt, tile, thin: leaves }); if (leaves) o.traverse((q) => { if (q.userData.leafed) ground.push(q.userData.leafed); });
+     return throwOn(o, shadow, cast); };
+ 
++  // a plant that repeats, as one list: one draw for all of it. Surfaces that differ only in their colour share a skin
++  const list = (part, places, { tile = 160, shadow = null, wear = {}, cast, thin }) => { const skins = [];
++    for (const { surface } of part.prims) { const { as = surface, colour, ...o } = wear[surface] || {}, key = JSON.stringify([as, Object.entries(o).sort()]), s = skins.find((q) => q.key === key && !!q.base === !!colour); if (s) s.of.push(surface); else skins.push({ key, name: as, opts: { ...o, ...(colour ? { colour } : {}) }, base: colour, of: [surface] }); }
++    const o = makeList(part, places, { tile, full: FULL, isLeaf: (s) => thin.includes(s), material: sheets.surfaces(skins, { shadow, thin: FULL }), skins: skins.map((s) => ({ of: s.of, colour: (n) => (s.base ? wear[n].colour.map((v, i) => v / s.base[i]) : [1, 1, 1]) })) });
++    ground.push(o.geometry); return throwOn(o, shadow, cast); };
++
+   // the land dressed in a scanned surface round a piece, running out into the bare land at its rim. The place's shadow.ground() and pools() light it with the land
+   const apron = (name, { x, z, r, heightAt, cell = Math.max(0.5, r / 40), ...o }) => { const g = geo(landPatch(heightAt, x, z, r, cell, 0.02)); ground.push(g);
+     const m = new THREE.Mesh(g, sheets.surface(name, { ...o, edge: { x, z, r } })); m.name = `kit-apron-${name}`; m.userData.noShadow = true; return m; };
+@@ -66,5 +72,5 @@ export async function openKit({ renderer, toSun, uniforms = null, shadeOf = null
+ 
+   const info = () => ({ pictureBytes: sheets.bytes(), shadowBytes: shadows.reduce((s, x) => s + x.bytes, 0), shadows: shadows.length, sunY: +light.sun.y.toFixed(4) });
+   const dispose = () => { closed = true; sheets.dispose(); ground.forEach((g) => g.dispose()); shadows.forEach((s) => s.dispose()); for (const s of shapes) for (const p of Object.values(s)) p.prims.forEach((x) => x.geometry.dispose()); };
+-  return { light, surface: (name, o) => sheets.surface(name, o), load, one, many, apron, glow, shadow, ready, setSun, info, dispose, THREE };
++  return { light, surface: (name, o) => sheets.surface(name, o), load, one, many, list, apron, glow, shadow, ready, setSun, info, dispose, THREE };
+ }
+diff --git a/app/home/world/kit/place.js b/app/home/world/kit/place.js
+index c04e623..0b7b918 100644
+--- a/app/home/world/kit/place.js
++++ b/app/home/world/kit/place.js
+@@ -10,7 +10,7 @@
+ import * as THREE from '../../../vendor/three/build/three.webgpu.js';
+ import { mergeGeometries } from '../../../vendor/three/addons/utils/BufferGeometryUtils.js';
+ import { GLTFLoader } from '../../../vendor/three/addons/loaders/GLTFLoader.js';
+-import { leafed, manyLeafed } from './green.js';
++import { leafed, manyLeafed, joined, listLeafed } from './green.js';
+ 
+ // The hub's compile sees only what is shown, so a far version hidden at the open would build its pipeline in the frame that first needs it: a stutter.
+ // For its first SHOWN looks (the compile, its rehearsal, the first frames, all behind the intro) a piece shows both versions; after that, one.
+@@ -89,3 +89,12 @@ export function makeMany(part, farPart, places, { dress, dressFar = dress, at =
+     one.position.copy(c); root.add(one); }
+   return root;
+ }
++
++// a plant that repeats, as ONE LIST (green.js): one shape, one material, every spot it stands. skins: [{ of: [surface names], colour(surface) -> [r, g, b] }], the skins of its one
++// material in order; tile: the squares its copies were numbered in when they were drawn by tiles, so each keeps the shade it had
++export function makeList(part, places, { material, skins, isLeaf, tile = 160, full }) {
++  const tiles = new Map(), all = places.map(matrixOf); for (const m of all) { const k = `${Math.floor(m.elements[12] / tile)},${Math.floor(m.elements[14] / tile)}`; if (!tiles.has(k)) tiles.set(k, []); tiles.get(k).push(m); }
++  const matrices = [...tiles.values()].flat(), tones = [...tiles.values()].flatMap((l) => l.map((_, i) => i)), c = new THREE.Vector3(); for (const m of matrices) c.add(V.setFromMatrixPosition(m)); c.divideScalar(matrices.length);
++  const shape = joined(part.prims.map((p) => { const k = skins.findIndex((s) => s.of.includes(p.surface)); if (k < 0) throw new Error(`kit: no skin for ${p.surface}`); return { geometry: p.geometry, leaf: isLeaf(p.surface), skin: [...skins[k].colour(p.surface), k] }; }));
++  const im = listLeafed(shape, material, matrices.map((m) => m.clone().premultiply(new THREE.Matrix4().makeTranslation(-c.x, -c.y, -c.z))), tones, { name: `${part.name}-list`, full }); im.position.copy(c); return im;
++}
+diff --git a/app/home/world/kit/surface.js b/app/home/world/kit/surface.js
+index 99a9f87..04ca558 100644
+--- a/app/home/world/kit/surface.js
++++ b/app/home/world/kit/surface.js
+@@ -80,16 +80,8 @@ export function makeSurfaces({ base, table, light }) {
+     waits.push(Promise.all([fetchDds(new URL(`${name}_c.dds`, base), true), fetchDds(new URL(`${name}_n.dds`, base), false)]).then(([a, b]) => { put(c, a); put(n, b); }));
+     return e; };
+ 
+-  const surface = (name, opts = {}) => {
+-    if (!NAMES.includes(name)) throw new Error(`kit: no surface "${name}" (${NAMES.join(' ')})`);
+-    for (const k of Object.keys(opts)) if (!OPTS.has(k)) throw new Error(`kit: ${name} has no option "${k}" (${[...OPTS].join(' ')})`);
+-    const { shadow = null, ...plain } = opts, key = JSON.stringify([name, Object.entries(plain).sort()]);
+-    if (!mats.has(shadow)) mats.set(shadow, new Map()); const have = mats.get(shadow); if (have.has(key)) return have.get(key);
+-    const o = { tint: [1, 1, 1], scale: 1, vary: 0.06, metal: 0, ...LOOK[name], ...plain }, info = table[name]; if (!info) throw new Error(`kit: surfaces.json has no ${name}`);
+-    const size = info.size * o.scale, m = new THREE.MeshBasicNodeMaterial({ side: o.twoSided ? THREE.DoubleSide : THREE.FrontSide }); m.name = `kit-${name}${o.far ? '-far' : ''}`; m.setupEnvironment = () => null;
+-    const nz = (p) => texture(noise(), p), t = o.far ? null : pic(name);
+-
+-    m.colorNode = Fn(() => {
++  // what a face is made of, before any light: { alb, rough, N, ao, metal }. tone(): the number of the copy its shade is drawn by. tint: a colour the shape carries
++  const skinOf = (name, o, { tone = () => instanceIndex, tint = null } = {}) => { const info = table[name], size = info.size * o.scale, nz = (p) => texture(noise(), p), t = o.far ? null : pic(name); return () => {
+       const P = positionWorld, Ng = normalize(normalWorld), U = uv(), masks = attribute('color', 'vec4'), y = positionGeometry.y.sub(o.base || 0);
+       const big = nz(U.div(23)), mid = nz(U.div(5.3).add(0.37));
+       let alb, rough, N = Ng;
+@@ -108,7 +100,8 @@ export function makeSurfaces({ base, table, light }) {
+       // a sand apron takes the bare land's own drifting colour (outside/desert.js), so its rim does not show (0.86: the scan also mirrors a little sky, which the bare land does not)
+       if (o.edge && name === 'sand') { const L = mix(vec3(0.55, 0.255, 0.135), vec3(0.70, 0.405, 0.24), mx_noise_float(vec3(P.xz.mul(0.004), 1)).mul(0.5).add(0.5)); alb = alb.div(vec3(...info.mean)).mul(L).mul(0.86).mul(vec3(...o.tint)); } else
+       alb = alb.mul(vec3(...o.tint.map((v, i) => v * o.colour[i] / info.mean[i]))).mul(big.r.sub(0.5).mul(0.26).add(1)).mul(mid.g.sub(0.5).mul(0.14).add(1));
+-      if (o.vary) alb = alb.mul(hash(instanceIndex.add(17)).sub(0.5).mul(2 * o.vary).add(1));
++      if (tint) alb = alb.mul(tint);
++      if (o.vary) alb = alb.mul(hash(tone().add(17)).sub(0.5).mul(2 * o.vary).add(1));
+       const wall = smoothstep(0.75, 0.35, Ng.y.abs()), fine = nz(U.div(1.1)).b;
+       if (o.wear) { const e = smoothstep(0.35, 0.75, masks.g.add(fine.sub(0.5).mul(0.7))).mul(o.wear); alb = mix(alb, vec3(...(o.wearCol || [0.6, 0.5, 0.42])), e); }
+       if (o.streak) { // long thin runs, some reaching far, some not
+@@ -121,7 +114,34 @@ export function makeSurfaces({ base, table, light }) {
+       if (o.low && o.low[1]) { const d = smoothstep(float(o.low[0]).mul(mid.r.mul(1.3).add(0.35)), float(0), y).mul(o.low[1]); alb = mix(alb, vec3(...DUST).mul(0.8), d); rough = mix(rough, float(0.95), d); }
+       if (o.dust) { const d = smoothstep(0.55, 0.95, Ng.y).mul(smoothstep(0.15, 0.75, mid.g.add(fine.mul(0.35)))).mul(o.dust); alb = mix(alb, vec3(...DUST), d); rough = mix(rough, float(0.95), d); }
+       if (o.rough) rough = rough.add(o.rough);
+-      const c = light.lit({ P, N, alb, rough: rough.clamp(0.06, 1), ao: masks.r, metal: float(o.metal), shadow: shadow ? shadow.at(P, Ng) : float(1) }).add(shadow ? shadow.lampsOn(P, N, light.U).mul(alb) : vec3(0));
++      return { alb, rough: rough.clamp(0.06, 1), N, ao: masks.r, metal: o.metal }; }; };
++  const optsOf = (name, opts) => { if (!NAMES.includes(name)) throw new Error(`kit: no surface "${name}" (${NAMES.join(' ')})`);
++    for (const k of Object.keys(opts)) if (!OPTS.has(k)) throw new Error(`kit: ${name} has no option "${k}" (${[...OPTS].join(' ')})`);
++    if (!table[name]) throw new Error(`kit: surfaces.json has no ${name}`); const { shadow, ...plain } = opts; return { tint: [1, 1, 1], scale: 1, vary: 0.06, metal: 0, ...LOOK[name], ...plain }; };
++  // one material that wears several surfaces, for a shape made by green.js's joined(): its aSkin says which (w) and in what colour (xyz, a share of the skin's own).
++  // skins: [{ name, opts }]. The light is worked out once, whatever the number of skins. The copy's shade goes by aTone, its number, and not by its place in the list
++  const surfaces = (skins, { shadow = null, thin = null } = {}) => {
++    const all = skins.map(({ name, opts = {} }) => ({ name, o: optsOf(name, opts) })), key = JSON.stringify(['several', all, thin]); if (!mats.has(shadow)) mats.set(shadow, new Map()); const have = mats.get(shadow); if (have.has(key)) return have.get(key);
++    const m = new THREE.MeshBasicNodeMaterial({ side: all.some((s) => s.o.twoSided) ? THREE.DoubleSide : THREE.FrontSide }); m.name = `kit-${all.map((s) => s.name).join('-')}`; m.setupEnvironment = () => null;
++    const skin = attribute('aSkin', 'vec4'), fns = all.map((s) => skinOf(s.name, s.o, { tone: () => attribute('aTone', 'float').add(0.5).toUint(), tint: skin.xyz }));
++    m.colorNode = Fn(() => { const P = positionWorld, Ng = normalize(normalWorld); let { alb, rough, N, ao, metal } = fns[0](); metal = float(metal);
++      for (let i = 1; i < fns.length; i++) { const s = fns[i](), k = TSL.step(i - 0.5, skin.w); alb = mix(alb, s.alb, k); rough = mix(rough, s.rough, k); N = mix(N, s.N, k); metal = mix(metal, float(s.metal), k); }
++      const c = light.lit({ P, N, alb, rough, ao, metal, shadow: shadow ? shadow.at(P, Ng) : float(1) }).add(shadow ? shadow.lampsOn(P, N, light.U).mul(alb) : vec3(0)); return light.fog(c, P); })();
++    if (thin) m.positionNode = thinLeaves(thin === true ? FULL : thin);
++    have.set(key, m); return m; };
++
++  const surface = (name, opts = {}) => {
++    if (!NAMES.includes(name)) throw new Error(`kit: no surface "${name}" (${NAMES.join(' ')})`);
++    for (const k of Object.keys(opts)) if (!OPTS.has(k)) throw new Error(`kit: ${name} has no option "${k}" (${[...OPTS].join(' ')})`);
++    const { shadow = null, ...plain } = opts, key = JSON.stringify([name, Object.entries(plain).sort()]);
++    if (!mats.has(shadow)) mats.set(shadow, new Map()); const have = mats.get(shadow); if (have.has(key)) return have.get(key);
++    const o = { tint: [1, 1, 1], scale: 1, vary: 0.06, metal: 0, ...LOOK[name], ...plain }, info = table[name]; if (!info) throw new Error(`kit: surfaces.json has no ${name}`);
++    const skin = skinOf(name, o), m = new THREE.MeshBasicNodeMaterial({ side: o.twoSided ? THREE.DoubleSide : THREE.FrontSide }); m.name = `kit-${name}${o.far ? '-far' : ''}`; m.setupEnvironment = () => null;
++    const nz = (p) => texture(noise(), p);
++
++    m.colorNode = Fn(() => {
++      const { alb, rough, N, ao, metal } = skin(), P = positionWorld, Ng = normalize(normalWorld);
++      const c = light.lit({ P, N, alb, rough, ao, metal: float(metal), shadow: shadow ? shadow.at(P, Ng) : float(1) }).add(shadow ? shadow.lampsOn(P, N, light.U).mul(alb) : vec3(0));
+       return light.fog(o.emissive ? c.add(vec3(...o.emissive)) : c, P);
+     })();
+     if (o.thin) m.positionNode = thinLeaves(o.thin === true ? FULL : o.thin);   // a plant's leaves, thinned with the distance: for a geometry from green.js's leafed() only
+@@ -132,5 +152,5 @@ export function makeSurfaces({ base, table, light }) {
+ 
+   const ready = async () => { while (waits.length) await Promise.all(waits.splice(0)); };
+   const dispose = () => { for (const h of mats.values()) for (const m of h.values()) m.dispose(); for (const { c, n } of pics.values()) { c.dispose(); n.dispose(); } mats.clear(); pics.clear(); };
+-  return { surface, ready, bytes: () => bytes, dispose };
++  return { surface, surfaces, ready, bytes: () => bytes, dispose };
+ }
+diff --git a/app/test/hub-green-list.test.js b/app/test/hub-green-list.test.js
+new file mode 100644
+index 0000000..123d8b7
+--- /dev/null
++++ b/app/test/hub-green-list.test.js
+@@ -0,0 +1,37 @@
++// hub-green-list.test.js: node --test app/test/hub-green-list.test.js. A plant that repeats as ONE LIST: its trunk and every kind of its leaves in one shape,
++// every spot it stands in one draw (app/home/world/kit/green.js joined() and listLeafed(), place.js makeList()).
++'use strict';
++const test = require('node:test'), assert = require('node:assert/strict');
++let G, T, P, THREE;
++test.before(async () => { globalThis.self = globalThis; THREE = await import('../vendor/three/build/three.webgpu.js'); G = await import('../home/world/kit/green.js'); T = await import('../home/world/kit/thin.js'); P = await import('../home/world/kit/place.js'); });
++
++const strip = (n, indexed = false) => { const p = [], ix = []; for (let i = 0; i < n; i++) { p.push(i, 0, -0.1, i, 0, 0.1, i, 1, 0); ix.push(i * 3, i * 3 + 1, i * 3 + 2); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); if (indexed) g.setIndex(ix); return g; };
++const palm = () => ({ name: 'palm', prims: [{ geometry: strip(12, true), surface: 'bark' }, { geometry: strip(170), surface: 'leaf' }, { geometry: strip(33), surface: 'straw' }] });
++const SKINS = [{ of: ['bark'], colour: () => [1, 1, 1] }, { of: ['leaf', 'straw'], colour: (s) => (s === 'leaf' ? [1, 1, 1] : [3, 2, 1]) }], isLeaf = (s) => s !== 'bark';
++const list = (places, tile = 100) => P.makeList(palm(), places, { material: new THREE.MeshBasicNodeMaterial(), skins: SKINS, isLeaf, tile, full: T.FULL });
++const eye = (x, y = 0, z = 0) => { const c = new THREE.PerspectiveCamera(); c.position.set(x, y, z); c.updateMatrixWorld(); return c; };
++const drawn = (im, c) => { im.updateMatrixWorld(true); im.onBeforeRender(null, null, c); const n = im.geometry.drawRange.count / 3; im.onAfterRender(); return n; };
++
++test('all of the plant is in the one shape, its trunk first', () => {
++  const g = list([{ x: 0, z: 0 }]).geometry, a = g.attributes.aLeafAt; assert.equal(g.attributes.position.count, 3 * 215); assert.equal(g.userData.wood, 12);
++  for (let i = 0; i < 215; i++) assert.equal(a.getW(i * 3) < 0, i < 12, `triangle ${i}`); });
++
++test('no leaf still due at a distance is past the end of what is drawn', () => {
++  const im = list([{ x: 0, z: 0 }]), a = im.geometry.attributes.aLeafAt; for (const d of [100, 170, 300, 640, 5000]) { const n = drawn(im, eye(0, 0, d)); for (let i = n; i < 215; i++) assert.equal(T.sizeAt(d, a.getW(i * 3)), 0, `triangle ${i} at ${d} m`); } });
++
++test('far off, only the trunk and a few leaves are drawn', () => { assert.equal(drawn(list([{ x: 0, z: 0 }]), eye(0, 0, 9000)), 12 + T.countAt(170, 9000) + T.countAt(33, 9000)); });
++
++test('the nearest plant decides, wherever in the list it stands, and not the middle of them all', () => {
++  const im = list([{ x: 0, z: 0 }, { x: 3000, z: 0 }]); assert.equal(drawn(im, eye(3000, 0, 60)), 215); assert.ok(drawn(im, eye(1500, 0, 0)) < 60, 'between two far plants nearly nothing is due'); });
++
++test('each plant keeps the number it had in its own tile, which is what its shade goes by', () => {
++  const g = list([{ x: 10, z: 10 }, { x: 250, z: 10 }, { x: 20, z: 10 }, { x: 260, z: 10 }]).geometry; assert.deepEqual([...g.attributes.aTone.array], [0, 1, 0, 1]); });
++
++test('a leaf wears its own surface\'s colour and skin', () => {
++  const s = list([{ x: 0, z: 0 }]).geometry.attributes.aSkin, seen = new Map(); for (let i = 0; i < s.count; i += 3) { const k = [s.getX(i), s.getY(i), s.getZ(i), s.getW(i)].join(); seen.set(k, (seen.get(k) || 0) + 1); }
++  assert.deepEqual([...seen].sort(), [['1,1,1,0', 12], ['1,1,1,1', 170], ['3,2,1,1', 33]]); });
++
++test('every plant stands where it was put', () => { const at = [{ x: 0, z: 0 }, { x: 900, y: 4, z: -70 }], im = list(at), m = new THREE.Matrix4(), v = new THREE.Vector3(); im.updateMatrixWorld(true);
++  at.forEach((p, i) => { im.getMatrixAt(i, m); v.setFromMatrixPosition(m).applyMatrix4(im.matrixWorld); assert.ok(v.distanceTo(new THREE.Vector3(p.x, p.y || 0, p.z)) < 1e-3); }); });
++
++test('a surface with no skin is refused', () => { assert.throws(() => P.makeList({ name: 'x', prims: [{ geometry: strip(3), surface: 'glass' }] }, [{ x: 0, z: 0 }], { material: new THREE.MeshBasicNodeMaterial(), skins: SKINS, isLeaf, full: T.FULL }), /no skin/); });
