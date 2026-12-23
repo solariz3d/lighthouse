@@ -5,7 +5,7 @@
     "checkout": { "what": "the T-180 checkout to photograph; your files are only read. Leave it out to lay two finished passes side by side", "like": "your worktree" },
     "places": { "what": "what to photograph, with commas: a group (hub, map, dam, farms, cliffs, grandstand, nuclear, solarfarm, solartower, base, cave), areas (all nine), idle (every shot of the checkout's own table), shots-car, shots-cars, shots-inside, shots-hub, shots-world, one place (dam-close, map-down, shot04, out), or one kind everywhere (-ground, -car, -close, -air, -hub). Nothing: all of them" },
     "lights": { "what": "noon, low, dusk, night, with commas, or all", "default": "noon" },
-    "against": { "what": "the folder of an earlier pass; every picture that is in both is laid side by side" },
+    "against": { "what": "the folder of an earlier pass; every picture that is in both is laid side by side. shelf:hub-pass is the whole hub in all four lights, fetched and dropped by itself" },
     "same": { "what": "a second checkout, the one from before: are its pictures the same as checkout's, pixel for pixel? With no places: every fixed camera by day and night, and ten points of one fast flight. places may name flight too", "like": "old checkout" },
     "plant": { "what": "with same: an area's name; it is moved 10 cm in checkout as it is served, so you see the difference found" },
     "cars": { "what": "how many stand-in cars stand on the ring", "default": "14" },
@@ -14,6 +14,9 @@
     "at": { "what": "which moment of an idle shot's move, with commas: start, middle, end, or a share from 0 to 1", "default": "start" },
     "body": { "what": "car: a made-up racer with a nose, wheels and paint, in five sizes; box: the grey box of the passes before 2026-12-23", "default": "car" },
     "scale": { "what": "how finely the page is drawn; the pictures are 1600 x 900 whatever it is", "default": "1.2" }
+  },
+  "files": {
+    "hub-pass": {"file":"hub-pass-ff2bcec.tar","bytes":66437120,"sha256":"ca968cd83678f1aec55d8397c701bd94a1dd759f1821f24bfc3aae9facff5bb8","what":"every fixed camera of the hub, its land and the nine areas in four lights, as of T-180 commit ff2bcec; compare with body box","ours":"made by this bench: our own hub and land, with grey boxes for cars","seconds":289}
   },
   "out": "In the folder you give with out: <light>_<place>.jpg, a contact sheet for each group (sheet_<group>), side by side sheets (beside_<group>), and stills.json. With same: same.json, and for each view that differs the old picture, the new one and where they differ. A second run into the same folder adds to the pass. Exit 1 if the page complained; each fault names the picture it came with.",
   "reset": "Nothing is left in the station; the browser and the server end with the run. The checkout is never written.",
