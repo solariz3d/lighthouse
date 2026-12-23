@@ -1,0 +1,37 @@
+## the hub's own camera: 401 draws, frames running
+a frame every 4.28 ms (slow ones 5.20; 585 frames)
+  script 4.08 ms a frame; the browser's drawing process 6.29 ms of processor; the card 3.97 ms by its own clock (a floor)
+  the three added: 14.34 ms; processors busy at once, the page's and the drawing process's: 2.20
+  one at a time, each waited for: script 5.80, card 3.83, whole 13.45 ms (between the two: 3.82)
+  standing still, no frame drawn: the page's process kept 0.01 of a processor busy, the drawing process 0.00
+  the hub's own loop 4.21 ms a frame, the bench's loop 4.34
+  without the card's clock read: a frame every 4.51 ms
+  planted 3 ms in script: running frames +1.41 ms (THE CONTROL DID NOT HOLD); planted 3.40 ms on the card: running frames +1.32 ms
+  SCRIPT AND THE CARD WORK: not read
+
+## outside, looking at the hub: 707 draws, frames running
+a frame every 4.50 ms (slow ones 6.20; 557 frames)
+  script 4.28 ms a frame; the browser's drawing process 6.92 ms of processor; the card 4.06 ms by its own clock (a floor)
+  the three added: 15.26 ms; processors busy at once, the page's and the drawing process's: 2.47
+  one at a time, each waited for: script 6.00, card 3.82, whole 14.10 ms (between the two: 4.28)
+  standing still, no frame drawn: the page's process kept 0.01 of a processor busy, the drawing process 0.00
+  without the card's clock read: a frame every 4.68 ms
+  planted 3 ms in script: running frames +2.05 ms (THE CONTROL DID NOT HOLD); planted 2.90 ms on the card: running frames +1.30 ms
+  SCRIPT AND THE CARD WORK: not read
+
+## over the map: 1626 draws, frames running
+a frame every 7.60 ms (slow ones 9.10; 330 frames)
+  script 7.36 ms a frame; the browser's drawing process 5.21 ms of processor; the card 4.77 ms by its own clock (a floor)
+  the three added: 17.34 ms; processors busy at once, the page's and the drawing process's: 1.71
+  one at a time, each waited for: script 12.25, card 4.78, whole 23.25 ms (between the two: 6.22)
+  standing still, no frame drawn: the page's process kept 0.01 of a processor busy, the drawing process 0.00
+  without the card's clock read: a frame every 7.59 ms
+  planted 3 ms in script: running frames +3.22 ms (the control held); planted 2.30 ms on the card: running frames -0.17 ms
+  SCRIPT AND THE CARD WORK: at once
+
+## grey boxes of 30 draws each, beside the page as it ships
+| view | running, shipped | running, changed | the change adds | slow, shipped | slow, changed | by hand: script | card | whole | draws | same view |
+|---|---|---|---|---|---|---|---|---|---|---|
+| the hub's own camera | 4.38 | 4.87 | +0.47 | 7.70 | 6.60 | +1.95 | +0.46 | +1.70 | 401 to 749 | - |
+| outside, looking at the hub | 5.19 | 11.18 | +6.42 | 8.90 | 20.80 | +9.50 | +0.27 | +9.75 | 707 to 1519 | - |
+running, shipped, moved between its own spells by up to 5.39 ms
