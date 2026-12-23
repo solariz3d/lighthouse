@@ -51,3 +51,11 @@ The hand-back names which of these you opened.
 BASE: C:/consonance-scratch/b-d765-flight a48f2ac513b20baef0a593632154184d9041208e
 SOURCES: exo_memory/loop/start_hub_pack_1_2026-12-23-D.md; consonance/benches/world/frame-times/bench.json; consonance/benches/world/map-stills/same.js
 NEXT: B hand_on exo_memory/handback/p-d765-flight-B_2026-12-23.md when the flight's two passes on D are in; the app rings Harmonia when the pass is in
+
+## Added 13:22: it froze, so the stops come first
+12-23 13:18, his: "it like froze multiple times, not even frame hitching or low fps."
+- **In place of the first-pass bar in 4:** no frame over 50 ms in the first flight of the first opening. Every stop over 50 ms is named by what the page was doing (building, compiling, sending to the card, or not known), and by its place.
+- **Fly the first opening with a fresh browser profile,** then a second opening with the same profile.
+- **With the machine alone, and then once with another browser running:** seats had browsers on the card while he flew. The second is a reading beside the first, not a gate.
+- C removes the stops after you (node `near`), with your command as it stands: so the path, the order and the speed do not change after you hand on.
+- Say plainly if the flight alone shows no stop over 200 ms: C then does not build.

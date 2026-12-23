@@ -137,6 +137,30 @@
       "tests": [
         "consonance/benches/world/frame-times/check.test.js"
       ]
+    },
+    {
+      "id": "near",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d765_near_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-near-C_2026-12-23.md",
+      "allow": [
+        "app/home/world/areas/index.js",
+        "app/home/world/areas/near*.js",
+        "app/home/world/areas/base/*.js",
+        "app/home/world/areas/cave/*.js",
+        "app/home/world/areas/cliffs/*.js",
+        "app/home/world/areas/dam/*.js",
+        "app/home/world/areas/farms/*.js",
+        "app/home/world/areas/grandstand/*.js",
+        "app/home/world/areas/solarfarm/*.js",
+        "app/home/world/areas/solartower/*.js",
+        "app/test/hub-near.test.js",
+        "exo_memory/loop/read_D765_near_2026-12-23.md"
+      ],
+      "tests": [
+        "app/test/hub-near.test.js",
+        "app/test/hub-areas.test.js"
+      ]
     }
   ],
   "edges": [
@@ -185,6 +209,17 @@
         "scope",
         "verdict",
         "tests"
+      ]
+    },
+    {
+      "from": "flight",
+      "to": "near",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "verdict"
       ]
     }
   ],
