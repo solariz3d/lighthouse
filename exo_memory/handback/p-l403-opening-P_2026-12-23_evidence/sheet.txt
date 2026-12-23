@@ -1,0 +1,210 @@
+the first opening (round 3 of 3): whole after 15.7 s, the last area after 58.5 s; the world was first asked for at 1.2 s (the bench's stand-in for the car scan answers after 0.9 s); the machine's processors were 36 % busy while it
+   s    reading unpacking  building   shaders   sending      card   drawing     pause   browser    memory   during; most of it
+   0          3         .         .         .         .         .         .       919        45         .   before the world; pause  919 · browser  45 · reading home/controller.js 3
+   1         39         .       279       175        38         .        25       357        69        19   between steps; pause  357 · shaders waiting for PMREM_integration 148 · browser  69
+   2         11        26       738        85        15         .        28         5        52        41   between steps; building hub/garden_leaf.js mesh 120 · building hub/sun.js bakeAO 113 · building outside/desert.js line 57 
+   3          .         1       698       211        22         .        35         .         2        30   desert; shaders themes/solar_carpark.js capture 196 · building outside/land.js meshOf 147 · building hub/garden_wild_grow.
+   4          .         .         5       825        18         .        47         .        95        10   room capture; shaders waiting for hub-roof 715 · shaders themes/solar_carpark.js capture 105 · browser  95
+   5          .         .         2       936         .         .         .         .        63         .   room capture; shaders waiting for hub-roof 936 · browser  63 · building outside/desert.js line 250 2
+   6          .         .         2       968         .         .         .         .        30         .   room capture; shaders waiting for hub-roof 968 · browser  30 · building outside/desert.js frame 2
+   7          .         .         .       973         .         .         .         .        27         .   room capture; shaders waiting for hub-roof 973 · browser  27
+   8          .         3         9       914         8         .        28         1        31         5   room capture; shaders waiting for hub-roof 883 · browser  31 · drawing themes/solar_carpark.js capture 22
+   9          .         .         .       901         2         .        30         .        50        17   compile; shaders waiting for hub-roof 559 · shaders three 320 · browser  50
+  10          .         .         3       911        31         .         .         .        48         8   compile; shaders waiting for hub-roof 811 · shaders three 100 · browser  48
+  11          .         .         2       947         5         .         .         .        43         4   compile; shaders waiting for hub-roof 846 · shaders three 92 · browser  43
+  12          .         .         2       943        15         .         .         .        36         5   compile; shaders waiting for hub-roof 909 · browser  36 · shaders three 31
+  13          .         .         .       972         .         .         .         .        28         .   compile; shaders waiting for hub-roof 972 · browser  28
+  14          4         2         6       542       257        86        60        10        20        12   between steps; sending themes/og.js warm 242 · shaders waiting for Background.material 188 · shaders three 160
+  15          .         .         4       679        53         .       216         4        40         4   between steps; shaders waiting for Background.material 596 · drawing world.js render 179 · shaders waiting for desert-land
+  16          .         .         5       448        93         .       407         .        44         3   dam; shaders waiting for desert-land/desert-land-1600_-2240-0 433 · drawing world.js render 360 · sending world.js render 
+  17          .         .         .       410        99         .       426         4        60         2   dam; drawing world.js render 367 · shaders waiting for desert-room-cave/desert-room-cave 210 · shaders waiting for desert-
+  18          3        27       372        65        64         .       398         .        57        14   dam; drawing world.js render 342 · building areas/dam/wall.js paintMarks 288 · sending world.js render 58
+  19          .         3       208       217        79         .       400         3        69        20   dam; drawing world.js render 321 · shaders three 157 · browser  69
+  20          .         1         .       304       133         .       475         .        68        19   dam; drawing world.js render 394 · shaders three 258 · sending world.js render 106
+  21          .         .         3       207       133         .       597         .        54         6   dam; drawing world.js render 495 · shaders waiting for desert/area-dam 146 · sending world.js render 124
+  22          .         .         5       377       119         .       454         .        44         2   dam; drawing world.js render 393 · shaders waiting for desert/area-dam 357 · sending world.js render 114
+  23          .         .       434        61        77         .       368         .        46        15   farms; drawing world.js render 311 · building areas/farms/leaves.js hand 143 · building areas/farms/leaves.js lance 104
+  24          .         .       472        20        85         .       359         2        48        14   farms; drawing world.js render 306 · building areas/farms/leaves.js lay 244 · building areas/farms/leaves.js oval 105
+  25          .         .       239        80       108         .       405       115        40        13   farms; drawing world.js render 336 · pause  115 · sending world.js render 97
+  26          .         .         5       325        90         .       507         .        58        15   farms; drawing world.js render 437 · shaders three 260 · sending world.js render 70
+  27          .         .         6       251       129         .       567         .        40         6   farms; drawing world.js render 494 · shaders waiting for area-farms/farm-water 165 · sending world.js render 112
+  28          1        34       121       227        77         .       476         3        49        11   solartower; drawing world.js render 366 · shaders three 177 · drawing themes/og.js base.updateBefore 77
+  29          .         2         .       266       113         .       563         .        40        17   solartower; drawing world.js render 442 · shaders three 241 · drawing themes/og.js base.updateBefore 107
+  30          .         .         5       263       114         .       585         .        27         6   solartower; drawing world.js render 469 · shaders waiting for solartower-ground/solartower-worked 189 · sending world.js r
+  31          .         .         3       322       111         .       522         .        41         2   solartower; drawing world.js render 426 · shaders waiting for area-solartower/heliostats-far 303 · sending world.js render
+  32          .        15        38       177       135         .       559         2        70         4   grandstand; drawing world.js render 439 · shaders waiting for area-solartower/heliostats-far 133 · sending world.js render
+  33          .         .         3       133       175         .       654         .        33         2   grandstand; drawing world.js render 533 · sending world.js render 169 · drawing themes/og.js base.updateBefore 101
+  34          .         .         5       190       149         .       604         .        46         6   grandstand; drawing world.js render 468 · sending world.js render 139 · drawing themes/og.js base.updateBefore 127
+  35          .         .         4       188       139         .       612         .        53         3   grandstand; drawing world.js render 489 · shaders waiting for bay_far/bay_far-sandstone 161 · sending world.js render 136
+  36          .        22       170       198       107         .       444         2        41        16   cliffs; drawing world.js render 336 · shaders three 164 · drawing themes/og.js base.updateBefore 88
+  37          .         2         6       244       115         .       593         .        29        11   cliffs; drawing world.js render 445 · shaders three 207 · drawing themes/og.js base.updateBefore 125
+  38          .         .         .       172       154         .       622         .        43         9   cliffs; drawing world.js render 471 · sending world.js render 145 · drawing themes/og.js base.updateBefore 132
+  39          .        18       168       184        86         .       453         5        64        22   solarfarm; drawing world.js render 348 · shaders three 136 · drawing themes/og.js base.updateBefore 87
+  40          .         .         2       275       101         .       562         .        43        17   solarfarm; drawing world.js render 445 · shaders three 229 · drawing themes/og.js base.updateBefore 109
+  41          .         .         3       249       146         .       553         .        36        13   solarfarm; drawing world.js render 426 · shaders three 189 · sending world.js render 127
+  42          .         .         8       126       146         .       667         .        46         8   solarfarm; drawing world.js render 518 · sending world.js render 135 · drawing themes/og.js base.updateBefore 130
+  43          .        42        98       121       140         .       548         .        38        13   nuclear; drawing world.js render 391 · drawing themes/og.js base.updateBefore 127 · sending world.js render 104
+  44          .         .         3       202        96         .       668         .        20        11   nuclear; drawing world.js render 490 · shaders three 179 · drawing themes/og.js base.updateBefore 164
+  45          .         .         3       236       122         .       602         .        23        14   nuclear; drawing world.js render 430 · shaders three 198 · drawing themes/og.js base.updateBefore 155
+  46          .         .         2       204       119         .       615         .        38        23   nuclear; drawing world.js render 442 · shaders three 171 · drawing themes/og.js base.updateBefore 149
+  47          .         2         5       210       102         .       638         .        34         9   nuclear; drawing world.js render 492 · shaders three 166 · drawing themes/og.js base.updateBefore 135
+  48          .         .         2       191       117         .       658         .        23         9   nuclear; drawing world.js render 495 · shaders three 149 · drawing themes/og.js base.updateBefore 145
+  49          .         .         3       186       107         .       667         .        26        11   nuclear; drawing world.js render 494 · drawing themes/og.js base.updateBefore 157 · shaders three 149
+  50          .         .         .       169        91         .       700         .        31         9   nuclear; drawing world.js render 524 · drawing themes/og.js base.updateBefore 155 · shaders three 131
+  51          .         .         5        30       134         .       795         .        33         3   nuclear; drawing world.js render 598 · drawing themes/og.js base.updateBefore 168 · sending world.js render 126
+  52          .         .         4        47       150         .       773         .        23         3   nuclear; drawing world.js render 611 · drawing themes/og.js base.updateBefore 142 · sending world.js render 141
+  53          .         .         8        41       131         .       785         .        34         2   nuclear; drawing world.js render 601 · drawing themes/og.js base.updateBefore 167 · sending world.js render 126
+  54          .        24        42        91       104         .       696         3        34         6   base; drawing world.js render 499 · drawing themes/og.js base.updateBefore 168 · sending world.js render 90
+  55          .         .         2        32       117         .       819         .        26         5   base; drawing world.js render 593 · drawing themes/og.js base.updateBefore 203 · sending world.js render 113
+  56          .         .         5        52       115         .       802         .        25         .   base; drawing world.js render 590 · drawing themes/og.js base.updateBefore 189 · sending world.js render 109
+  57          .         .         3       107       105         .       735         .        36        14   base; drawing world.js render 548 · drawing themes/og.js base.updateBefore 171 · sending world.js render 88
+  58          .         .         2        20        65         .       448         .        11         .   base; drawing world.js render 333 · drawing themes/og.js base.updateBefore 107 · sending world.js render 65
+ all         60       223      4218     18899      5354        86     25251      1434      2423       563
+the steps: desert 1.1 s, a shader in flight 0.0 (0 made) · room capture 4.7 s, a shader in flight 4.7 (0 made) · compile 5.1 s, a shader in flight 5.1 (60 made)
+the areas: dam 7.6 s, a shader in flight 6.1 (67 made) · farms 4.8 s, a shader in flight 2.2 (48 made) · solartower 4.5 s, a shader in flight 4.1 (68 made) · grandstand 3.5 s, a shader in flight 3.3 (22 made) · cliffs 3.1 s, a sha
+679 pipelines; the slowest: hub-roof 4966 ms at 3.9 s · hub-roof 4731 ms at 9.3 s · hub-shell/lower ring 4339 ms at 3.9 s · hub-shell/lower ring 4215 ms at 9.3 s · hub-shell/gate 4183 ms at 4.2 s · hub-shell/gate 3966 ms at 9.3 s
+read more than once: 13 files, 33.6 MB over; assets/kit/gravel_c.dds 5 times · assets/kit/concrete_c.dds 4 times · assets/kit/asphalt_c.dds 4 times · assets/kit/sand_c.dds 4 times · assets/kit/sandstone_c.dds 3 times · assets/kit/
+frames after the opening: longest 87.5 ms, 7 over 50; 87.5 ms at 28.2 s (solartower: building areas/solartower/field.js line 88 30, building areas/solartower/field.js rnd 23) | 87.5 ms at 36.1 s (cliffs: building areas/cliffs/inde
+
+the second opening (round 3 of 3): whole after 10.3 s, the last area after 52.1 s; the world was first asked for at 1.2 s (the bench's stand-in for the car scan answers after 0.9 s); the machine's processors were 29 % busy while i
+   s    reading unpacking  building   shaders   sending      card   drawing     pause   browser    memory   during; most of it
+   0          .         .         .         .         .         .         .       940        51         .   before the world; pause  940 · browser  51
+   1         44         .       416        35        42         .        14       334        65        50   between steps; pause  334 · browser  65 · memory  50
+   2         13        22       794        43        22         .        20         6        43        38   desert; building outside/land.js meshOf 138 · building hub/garden_leaf.js mesh 116 · building outside/desert.js line 57 11
+   3          2         8       313       449        50         .       132         .        14        32   between steps; shaders themes/solar_carpark.js capture 284 · shaders three 139 · building hub/garden_wild_grow.js line 57 
+   4          .         .         .       899         .         .         2         .        87        12   compile; shaders waiting for hub-roof 710 · shaders three 171 · browser  87
+   5          .         .         .       910        22         .         .         .        62         7   compile; shaders waiting for hub-roof 809 · shaders three 97 · browser  62
+   6          .         .         3       935        10         .         .         .        46         6   compile; shaders waiting for hub-roof 841 · shaders three 84 · browser  46
+   7          .         .         .       957         .         .         .         .        43         .   compile; shaders waiting for hub-roof 957 · browser  43
+   8          .         .         4       873        36        28        36         .        19         5   compile; shaders waiting for hub-roof 760 · shaders waiting for SSRNode.SSR 98 · drawing world.js render 36
+   9          6         1        16       664       224         .        30         4        45        11   between steps; shaders waiting for Background.material 473 · sending themes/og.js warm 221 · shaders three 185
+  10          .         .         3       490        62         .       404         1        35         5   dam; drawing world.js render 347 · shaders waiting for Background.material 261 · shaders waiting for desert-land/desert-la
+  11          .         .         5       486        81         .       393         .        34         2   dam; drawing world.js render 351 · shaders waiting for desert-land/desert-land-1600_-2240-0 336 · shaders waiting for dese
+  12          1        35        78       299        88         .       418         5        68         7   dam; drawing world.js render 363 · shaders waiting for desert-room-cliffs/desert-room-cliffs 176 · shaders waiting for des
+  13          .         2       480        49        54         .       315         6        77        18   dam; drawing world.js render 253 · building areas/dam/wall.js paintMarks 237 · browser  77
+  14          .         .         8       347        96         .       477         .        52        20   dam; drawing world.js render 421 · shaders three 297 · sending world.js render 77
+  15          .         .         6       239       113         .       594         .        32        16   dam; drawing world.js render 493 · shaders three 142 · sending world.js render 90
+  16          .         .         5       369        91         .       491         .        41         3   dam; drawing world.js render 425 · shaders waiting for desert/area-dam 350 · sending world.js render 82
+  17          .         .       230       216        83         .       423         3        37         8   dam; drawing world.js render 362 · shaders waiting for desert/area-dam 199 · sending world.js render 78
+  18          .         .       453        17        59         .       412         .        48        11   farms; drawing world.js render 355 · building areas/farms/leaves.js hand 174 · building areas/farms/leaves.js lay 142
+  19          .         .       392        16        67         .       398        51        56        19   farms; drawing world.js render 344 · building areas/farms/leaves.js lay 170 · sending world.js render 63
+  20          .         .       107       215        99         .       494        31        42        14   farms; drawing world.js render 419 · shaders three 178 · sending world.js render 69
+  21          .         .         5       290       109         .       527         .        56        14   farms; drawing world.js render 445 · shaders three 170 · shaders waiting for area-farms/farm-water 93
+  22          4        33       130       255        74         .       424         2        66        12   solartower; drawing world.js render 324 · shaders waiting for area-farms/farm-water 169 · browser  66
+  23          .         .         2       322        86         .       526         .        42        23   solartower; drawing world.js render 426 · shaders three 286 · drawing themes/og.js base.updateBefore 91
+  24          .         .         6       252       103         .       595         .        41         3   solartower; drawing world.js render 482 · shaders waiting for solartower-ground/solartower-worked 162 · drawing themes/og.
+  25          .         .         6       357        73         .       521         .        39         3   solartower; drawing world.js render 439 · shaders waiting for area-solartower/heliostats-far 282 · drawing themes/og.js ba
+  26          1        14        41       272        95         .       516         .        54         6   solartower; drawing world.js render 420 · shaders waiting for area-solartower/heliostats-far 221 · sending world.js render
+  27          .         .         2       175       133         .       656         .        31         3   grandstand; drawing world.js render 523 · shaders waiting for area-grandstand/stand-worn 146 · sending world.js render 125
+  28          .         .         5       158       114         .       679         .        42         3   grandstand; drawing world.js render 525 · drawing themes/og.js base.updateBefore 134 · sending world.js render 114
+  29          .         .         3       132       140         .       690         .        32         3   grandstand; drawing world.js render 548 · sending world.js render 126 · drawing themes/og.js base.updateBefore 117
+  30          2        18       177       183        89         .       447         .        70        15   cliffs; drawing world.js render 346 · shaders three 140 · sending world.js render 74
+  31          .         2         6       260        98         .       594         .        28        13   cliffs; drawing world.js render 456 · shaders three 202 · drawing themes/og.js base.updateBefore 116
+  32          .         .         2       150       104         .       666         .        61        17   cliffs; drawing world.js render 520 · drawing themes/og.js base.updateBefore 135 · sending world.js render 93
+  33          .        22       165       197        81         .       474         1        45        16   solarfarm; drawing world.js render 373 · shaders three 150 · drawing themes/og.js base.updateBefore 79
+  34          .         .         5       234       103         .       607         .        34        17   solarfarm; drawing world.js render 484 · shaders three 203 · drawing themes/og.js base.updateBefore 110
+  35          .         .         3       251        97         .       603         .        32        14   solarfarm; drawing world.js render 478 · shaders three 221 · drawing themes/og.js base.updateBefore 111
+  36          .        39        84       129       102         .       583         .        55         8   solarfarm; drawing world.js render 453 · drawing themes/og.js base.updateBefore 111 · sending world.js render 93
+  37          .         .        33       168        82         .       674         2        32         9   nuclear; drawing world.js render 466 · drawing themes/og.js base.updateBefore 168 · shaders three 114
+  38          .         .         2       216        99         .       617         .        46        20   nuclear; drawing world.js render 449 · shaders three 190 · drawing themes/og.js base.updateBefore 159
+  39          .         .         2       213       111         .       628         .        35        11   nuclear; drawing world.js render 459 · shaders three 182 · drawing themes/og.js base.updateBefore 160
+  40          .         .         6       223        86         .       646         .        24        14   nuclear; drawing world.js render 449 · shaders three 192 · drawing themes/og.js base.updateBefore 165
+  41          .         .         2       213        82         .       658         .        31        14   nuclear; drawing world.js render 494 · shaders three 173 · drawing themes/og.js base.updateBefore 141
+  42          .         .         .       193        95         .       669         .        32        11   nuclear; drawing world.js render 501 · shaders three 153 · drawing themes/og.js base.updateBefore 151
+  43          .         .         3       178        90         .       690         .        25        14   nuclear; drawing world.js render 516 · drawing themes/og.js base.updateBefore 155 · shaders three 138
+  44          .         .         1        64       117         .       794         .        20         3   nuclear; drawing world.js render 574 · drawing themes/og.js base.updateBefore 197 · sending world.js render 110
+  45          .         .         6        39       118         .       804         .        31         2   nuclear; drawing world.js render 615 · drawing themes/og.js base.updateBefore 172 · sending world.js render 107
+  46          .         .         5        31       121         .       795         .        45         3   nuclear; drawing world.js render 615 · drawing themes/og.js base.updateBefore 166 · sending world.js render 119
+  47          3        30        35        58        70         .       745         1        54         5   base; drawing world.js render 557 · drawing themes/og.js base.updateBefore 170 · sending world.js render 66
+  48          .         .         4        65        83         .       827         .        18         3   base; drawing world.js render 585 · drawing themes/og.js base.updateBefore 227 · sending world.js render 77
+  49          .         .         6        28        82         .       833         .        34        17   base; drawing world.js render 603 · drawing themes/og.js base.updateBefore 213 · sending world.js render 77
+  50          .         .         7        40       100         .       825         .        28         .   base; drawing world.js render 590 · drawing themes/og.js base.updateBefore 200 · sending world.js render 96
+  51          .         .         6       106        81         .       780         .        20         6   base; drawing world.js render 571 · drawing themes/og.js base.updateBefore 201 · sending world.js render 77
+  52          .         .         2         8        13         .        83         .         4         .   base; drawing world.js render 61 · drawing themes/og.js base.updateBefore 20 · sending world.js render 13
+ all         76       223      4071     13967      4327        28     25230      1387      2209       583
+the steps: desert 1.0 s, a shader in flight 0.0 (0 made) · compile 5.0 s, a shader in flight 5.0 (60 made)
+the areas: dam 7.3 s, a shader in flight 5.8 (67 made) · farms 4.9 s, a shader in flight 2.1 (48 made) · solartower 4.2 s, a shader in flight 3.8 (68 made) · grandstand 3.4 s, a shader in flight 3.2 (22 made) · cliffs 2.9 s, a sha
+679 pipelines; the slowest: hub-roof 4680 ms at 4.1 s · hub-shell/lower ring 4163 ms at 4.1 s · hub-shell/gate 3757 ms at 4.1 s · hub-floor 3697 ms at 3.8 s · hub-shell/pillars 3490 ms at 4.1 s · area-nuclear/yard-wear 3339 ms at 
+read more than once: 13 files, 33.6 MB over; assets/kit/gravel_c.dds 5 times · assets/kit/concrete_c.dds 4 times · assets/kit/asphalt_c.dds 4 times · assets/kit/sand_c.dds 4 times · assets/kit/sandstone_c.dds 3 times · assets/kit/
+frames after the opening: longest 95.8 ms, 8 over 50; 95.8 ms at 22.6 s (solartower: building areas/solartower/field.js line 88 47, building areas/solartower/field.js rnd 20) | 91.7 ms at 30.3 s (cliffs: building outside/land.js a
+
+the big files, first opening: MB, MB packed, ms to unpack, asked for at s, read in ms, ready after ms
+   10.0   6.0    40    2.7    63      -  outside/land.bin
+    4.3   1.9    17   36.2    32     61  assets/cliffs/village.glb
+    2.9   0.9     9   54.3    33     83  assets/base/buildings.glb
+    2.4   0.7     8   43.0    30     90  assets/nuclear/unit.glb
+    2.4   0.8     8   43.0    31    103  assets/nuclear/site.glb
+    2.2   0.7     7   43.0    28     80  assets/lines/yard.glb
+    2.2   0.6     7   18.3    13     44  assets/dam/works.glb
+    2.2   0.7     8   18.3    14     52  assets/farms/works.glb
+    2.2   2.1     6    1.5    89      -  bake/aqua_sky.png
+    2.1   0.4     5   39.1    26     61  assets/solarfarm/yard.glb
+    1.9   0.6     7   43.0     6     51  assets/nuclear/cooling.glb
+    1.8   0.5     8   54.3     4     55  assets/base/yard.glb
+    1.8   0.5     8   32.5     6     50  assets/grandstand/track.glb
+    1.7   0.3     8   32.5     5     32  assets/grandstand/stand.glb
+    1.6   0.6     6   39.2     4     23  assets/kit/tank.glb
+    1.6   0.4     4   39.1     6     46  assets/solarfarm/hut.glb
+    1.5   1.4     4    1.5    15      -  bake/aurora_sky.png
+    1.5   0.4    17   28.1     4     31  assets/solartower/tower.glb
+    1.4   1.1     6    1.7     3   2052  assets/kit/concrete_c.dds
+    1.4   1.0     5    2.0     5   2050  assets/kit/asphalt_c.dds
+    1.4   1.2     6    2.0     8   2048  assets/kit/gravel_c.dds
+    1.4   1.2     5    2.7     6   1104  assets/ground/cliff_c.dds
+    1.4   1.0     4    2.7     9   1106  assets/kit/sand_c.dds
+    1.4   1.2     6    2.7    14   1105  assets/kit/gravel_c.dds
+    1.4   1.2     6    3.6     4   5360  assets/kit/sandstone_c.dds
+    1.4   1.0     5   18.3     5   1150  assets/kit/adobe_c.dds
+    1.4   1.0     6   18.3     8   1150  assets/kit/asphalt_c.dds
+    1.4   1.0     6   18.3     7   2725  assets/kit/sand_c.dds
+    1.4   1.1     6   19.0     4    928  assets/kit/concrete_c.dds
+    1.4   1.0     5   19.0    11    541  assets/kit/asphalt_c.dds
+    1.4   1.3     7   19.0    11    565  assets/kit/steel_c.dds
+    1.4   1.2     6   19.0     6    597  assets/kit/painted_c.dds
+    1.4   1.0     5   19.2     5   6708  assets/kit/sand_c.dds
+    1.4   1.2     5   19.2     5    741  assets/kit/timber_c.dds
+    1.4   1.2     6   19.2     3   1107  assets/kit/sandstone_c.dds
+    1.4   1.0     5   19.2     6   1132  assets/kit/adobe_c.dds
+    1.4   1.2     5   19.4     6   1409  assets/kit/gravel_c.dds
+    1.4   1.2     7   25.7     5  14072  assets/kit/clay_c.dds
+    1.4   1.0     5   32.5     4    142  assets/kit/sand_c.dds
+    1.4   1.2     7   32.5     7    142  assets/kit/gravel_c.dds
+    1.4   1.2     8   32.5     6    142  assets/kit/clay_c.dds
+    1.4   1.2     8   32.5     8   1626  assets/kit/timber_c.dds
+    1.4   1.2     5   32.5    10   1647  assets/kit/sandstone_c.dds
+    1.4   1.1     5   32.5    11      -  assets/kit/concrete_c.dds
+    1.4   1.3     6   36.1     6    334  assets/rock/blocks_c.dds
+    1.4   1.2     6   36.2     4    301  assets/kit/gravel_c.dds
+    1.4   1.3     6   36.3     4   1196  assets/cliffs/adobe_c.dds
+    1.4   1.2     6   54.2     7    252  assets/kit/clay_c.dds
+    1.4   1.1     6   54.2     4    363  assets/kit/concrete_c.dds
+    1.4   1.0     5   54.2     7    306  assets/kit/asphalt_c.dds
+    1.4   1.2     6    2.0     8   2049  assets/kit/asphalt_n.dds
+    1.4   1.2     6    2.0     8   2047  assets/kit/gravel_n.dds
+    1.4   1.2     7    2.7     8   1101  assets/ground/cliff_n.dds
+    1.4   1.2     6    2.7    11   1102  assets/kit/sand_n.dds
+    1.4   1.2     6    2.7    14   1103  assets/kit/gravel_n.dds
+    1.4   1.2     7   18.3     8   2724  assets/kit/sand_n.dds
+    1.4   1.2     7   19.0     6    929  assets/kit/concrete_n.dds
+    1.4   1.2     7   19.0     6    541  assets/kit/asphalt_n.dds
+    1.4   1.2     7   19.0    10    566  assets/kit/steel_n.dds
+    1.4   0.7     6   19.0     8    598  assets/kit/painted_n.dds
+    1.4   1.2     7   19.2     6   6708  assets/kit/sand_n.dds
+    1.4   1.2     6   19.2     6    742  assets/kit/timber_n.dds
+    1.4   1.3     9   19.2     5   1108  assets/kit/sandstone_n.dds
+    1.4   1.2     9   19.2     7   1133  assets/kit/adobe_n.dds
+    1.4   1.2     6   19.4     5   1410  assets/kit/gravel_n.dds
+    1.4   1.3     6   25.7     6  14073  assets/kit/clay_n.dds
+    1.4   1.2     7   36.1     4    334  assets/rock/blocks_n.dds
+    1.4   1.2     7   36.3     6   1197  assets/cliffs/adobe_n.dds
+    1.2   1.1     3    1.5    18      -  bake/glass_sky.png
+    0.9   0.2     2   36.2     5     31  assets/cliffs/homes.glb
+    0.9   0.8     3    1.5     5      -  bake/hub_sky.png
+    0.8   0.2     3   28.1     6     41  assets/solartower/hall.glb
+    0.8   0.7     3    1.5     7      -  bake/skyline_sky.png
+    0.7   0.2     2   28.1     6     44  assets/solartower/cooling.glb
+    0.7   0.2     2   43.2     3     37  assets/lines/pylons.glb
+    0.6   0.2     3   28.1     4     36  assets/solartower/tank.glb
+    0.5   0.1     2   28.1     7     46  assets/solartower/steam.glb
+    0.5   0.5     0    1.5    11      -  bake/aqua_slotsky.png
+    0.5   0.1     2   28.1     8     53  assets/solartower/yard.glb

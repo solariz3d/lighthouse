@@ -88,4 +88,7 @@ test('the stall is put at the head of the first exported function, and words tha
   assert.match(O.stalled('export function one(a) {\n}\nexport function build(b) {\n  go();\n}\n', 7), /one\(a\) \{\n\}\nexport function build\(b\) \{ \{ const t/);   // build is what the hub calls
   assert.throws(() => O.stalled('const a = 1;\n', 5), /no exported function/); assert.throws(() => O.plantOf('farms'), /planted delay/); assert.throws(() => O.plantOf('a.js:0'), /planted delay/); assert.strictEqual(O.plantOf(''), null);
 });
+test('the machine\'s load is the share of its processors not idle between two looks, and none where no time went by', () => {
+  const c = (user, idle) => [{ times: { user, nice: 0, sys: 0, idle, irq: 0 } }, { times: { user, nice: 0, sys: 0, idle, irq: 0 } }]; assert.strictEqual(O.busy(c(100, 100), c(175, 125)), 75); assert.strictEqual(O.busy(c(1, 1), c(1, 1)), null);
+});
 test('the recorder is a script the page can run', () => { new Function(O.RECORDER); });

@@ -14,6 +14,7 @@
  * Two instruments: a profile of the page's thread (a look every millisecond) and a recorder put in before the page's own scripts, which times the files, the
  * pipelines and the uploads. Nothing in the checkout is changed; the planted delay is put in as the file is served. */
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const zlib = require('zlib');
 const { promisify } = require('util');
@@ -151,7 +152,7 @@ function sheetOf(record) {
   const held = (a, b) => ({ shaderInFlight: air('pipeline', a, b), fileInFlight: air('file', a, b), made: flights.filter((f) => f.kind === 'pipeline' && f.from >= a && f.from < b).length });
   const inside = (a, b) => { const m = new Map(); for (const [f, ms, what, name] of bits) { const o = Math.min(b, f + ms) - Math.max(a, f); if (o > 0) add(m, (what + ' ' + name).trim(), o); } return top(m, 5); };
   const late = frames.filter(([t, d]) => t > opened && t <= end && d > 25).sort((a, b) => b[1] - a[1]);
-  return { asked: Math.round(asked), opened: Math.round(opened), end: Math.round(end), covered: Math.round(covered), total: round(total),
+  return { load: record.load ?? null, asked: Math.round(asked), opened: Math.round(opened), end: Math.round(end), covered: Math.round(covered), total: round(total),
     seconds: seconds.map((r) => ({ s: r.s, ms: round(r.ms), during: top(r.during, 3), names: top(r.names, 5) })),
     steps: steps.map((s) => ({ name: s.name, from: Math.round(s.from), ms: Math.round(s.to - s.from), ...held(s.from, s.to) })), whole: { opening: held(0, opened), areas: held(opened, end) }, areas: turns.map((a) => ({ name: a.name, from: Math.round(a.from), ms: Math.round(a.to - a.from), ...held(a.from, a.to), ...round(places.get(a.name) || {}) })),
     places: [...places].map(([name, ms]) => ({ name, all: Math.round(WHATS.reduce((s, w) => s + ms[w], 0)), ...round(ms) })).sort((a, b) => b.all - a.all),
@@ -172,7 +173,7 @@ function plantIn(sheet, truth, clean = null) {
 
 const pad = (x, n) => String(x).padStart(n);
 function linesOf(S, name = '') {
-  const L = [`${name}: whole after ${(S.opened / 1000).toFixed(1)} s, the last area after ${(S.end / 1000).toFixed(1)} s; the world was first asked for at ${(S.asked / 1000).toFixed(1)} s (the bench's stand-in for the car scan answers after 0.9 s)`];
+  const L = [`${name}: whole after ${(S.opened / 1000).toFixed(1)} s, the last area after ${(S.end / 1000).toFixed(1)} s; the world was first asked for at ${(S.asked / 1000).toFixed(1)} s (the bench's stand-in for the car scan answers after 0.9 s)${S.load === null ? '' : `; the machine's processors were ${S.load} % busy while it opened`}`];
   L.push('   s ' + WHATS.map((w) => pad(w, 10)).join('') + '   during; most of it');
   for (const r of S.seconds) L.push(pad(r.s, 4) + ' ' + WHATS.map((w) => pad(r.ms[w] || '.', 10)).join('') + `   ${(r.during[0] || { name: '' }).name}; ${r.names.slice(0, 3).map((n) => `${n.name} ${n.ms}`).join(' · ')}`);
   L.push(' all ' + WHATS.map((w) => pad(S.total[w], 10)).join(''));
@@ -202,11 +203,15 @@ async function serve(cdp, root, p, note) {
   } catch (x) { note.fault = x.message; await cdp.send('Fetch.continueRequest', { requestId: e.requestId }).catch(() => {}); } });
 }
 
+/** how busy the whole machine was between two looks at its processors, 0 to 100: an opening is mostly shaders being compiled, so a busy machine makes a slow one */
+const busy = (a, b) => { const sum = (l, k) => l.reduce((s, c) => s + (k ? c.times[k] : Object.values(c.times).reduce((x, y) => x + y, 0)), 0), all = sum(b) - sum(a); return all > 0 ? Math.round(100 * (1 - (sum(b, 'idle') - sum(a, 'idle')) / all)) : null; };
+
 /** one opening -> a record for sheetOf, and what was planted as the page or the server timed it. folder: the browser's own, kept between a first and a second opening */
 async function record({ openHub, root, inputs, folder, planted = null }) {
-  const [w, h] = inputs.window.split('x').map(Number), note = {}; let cdp = null;
+  const [w, h] = inputs.window.split('x').map(Number), note = {}, cpus = os.cpus(); let cdp = null;
   const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: RECORDER, flags: folder ? ['--user-data-dir=' + folder] : [],
     before: async (page) => { cdp = await page.createCDPSession(); await serve(cdp, root, planted, note); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start'); } });
+  const load = busy(cpus, os.cpus());
   try {
     const R = await hub.page.evaluate(async (areas) => { const D = window.__desert; if (areas && D && D.areas && D.areas.settled) await D.areas.settled(); const end = performance.now(), R = window.__opening;
       const files = performance.getEntriesByType('resource').map((e) => ({ name: e.name, from: e.startTime, to: e.responseEnd, bytes: e.decodedBodySize }));
@@ -217,7 +222,7 @@ async function record({ openHub, root, inputs, folder, planted = null }) {
     const V = path.join(root, 'app/vendor/three'), classes = {}; for (const f of ['build/three.webgpu.js', 'build/three.core.js', 'build/three.tsl.js', 'addons/loaders/GLTFLoader.js']) if (fs.existsSync(path.join(V, f))) classes[path.basename(f)] = classesOf(fs.readFileSync(path.join(V, f), 'utf8'));
     const looks = looksOf(profile, shiftOf(profile, R.beacon), classes), at = planted ? (/\.js$/.test(planted.name) ? R.planted : note.at - R.origin) : null;
     if (planted && !Number.isFinite(at)) throw new Error('the delay was planted in ' + planted.name + ', and the opening never ran it');
-    return { ...R, looks, truth: planted ? { ...planted, at } : null, errors: hub.errors.filter((e) => !/^warn/.test(e)) };
+    return { ...R, looks, load, truth: planted ? { ...planted, at } : null, errors: hub.errors.filter((e) => !/^warn/.test(e)) };
   } finally { await hub.close(); }
 }
 
@@ -241,4 +246,4 @@ async function opening({ openHub, root, inputs, out, log }) {
   if (files.length) { log(`the big files, first opening: MB, MB packed, ms to unpack, asked for at s, read in ms, ready after ms`); for (const f of files) log(`  ${pad((f.bytes / 1e6).toFixed(1), 5)} ${pad((f.packed / 1e6).toFixed(1), 5)} ${pad(f.unpackMs.toFixed(0), 5)} ${pad((f.from / 1000).toFixed(1), 6)} ${pad(f.ms, 5)} ${pad(f.ready === null ? '-' : f.ready, 6)}  ${f.name}`); }
   return { files, rows, ok: rows.every((r) => !r.errors.length && (!r.plant || r.plant.ok)) };
 }
-module.exports = { opening, record, sheetOf, linesOf, looksOf, shiftOf, classesOf, doing, placeOf, plantIn, plantOf, stalled, RECORDER, WHATS };
+module.exports = { opening, record, sheetOf, linesOf, looksOf, shiftOf, classesOf, doing, placeOf, plantIn, plantOf, stalled, busy, RECORDER, WHATS };
