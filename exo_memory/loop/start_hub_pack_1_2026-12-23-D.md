@@ -64,3 +64,12 @@ Two landings, so he has something to open early: 5 and 6 when green, then 2 to 4
 - The pack answers cause 2. Cause 1 is not in any piece yet: read the first figures before giving it to someone.
 - For the game: joined far places and lists carry over; the near versions' loading and three's own script do not. So a smooth flight here helps the export and does not prove it.
 - **Wrong if** the flight reads smooth and he still feels it lag: then the path or the window is not his.
+
+## Added 13:19: it froze (his)
+**HIS, 13:18:** "it like froze multiple times, not even frame hitching or low fps."
+- So cause 1 comes first: single long stops, not a low rate. It needs a piece now, before the figures: **find the stops and remove them.**
+- **Where to look, read at 200fe70f9, not run:** six or more places build a near version the first time the camera comes within 1.35 times the swap (`areas/index.js:90-94`), and at flying speed several can ask at once: nothing queues them, each builds, compiles and stands on its own (`askNear`; `pending` is only a set). The opening does take them one at a time (`done`, with `ctx.breathe()` between).
+- It was that build's first opening on D, so its shaders were not on disk yet (inferred). A second opening may freeze less: fly both.
+- **Our own runs may have added to it:** seats had browsers on the same card while he flew (O's run at 13:16; the card at 56 % and 8.4 GB at 13:19 with his hub closed). So the flight is timed with the machine alone, and then once with another browser running.
+- **Must, in place of the first-pass bar above:** no frame over 50 ms in the first flight, first opening, with real order and speed; every stop over 50 is named by what the page was doing. The near versions come in one at a time, nearest first, in slices.
+- **Wrong if** the flight alone on the machine shows no stop over 200 ms: then it was our load, or his real cars, or his window, and the search starts there.
