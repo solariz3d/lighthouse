@@ -55,3 +55,5 @@ Studios build cliffs and dungeons from kits. A stylised cliff scene was made fro
 - **M1** In ten fixed pictures of a rocky slope, he cannot point at two of the same rock. *Wrong if he can in one.*
 - **M2** The same list gives the same spots in the hub and in the exported track. *A test.*
 - **M3** Replacing a place's own model by a shared one changes that place only where he has seen both side by side.
+- **M4 (his word, 06:46: "on laptop it should hit 240")** On L, in the hub, at his window's own size (the screen is 2560x1600) with cars in: script, the browser's drawing and the card each under **4.2 ms** a running frame. Today, at 1600x900 with 14 grey boxes: script 9.0, the drawing process 6.1 of processor over all its threads, the card 6.4 (E's `loop/sheet_world_cost_2_2026-12-23.md`), before L404's cuts. *Wrong if any one is over.* The lap says what is left after the pack, by lane.
+- **Before any figure on L:** write down the power mode and the card's limit (`nvidia-smi --query-gpu=enforced.power.limit,clocks.gr --format=csv`). At 06:47 it was held to 80 W of 140 with Windows on Balanced; every earlier sheet left it out. Measure once in each mode.
