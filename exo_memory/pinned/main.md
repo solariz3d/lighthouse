@@ -37,7 +37,8 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - FILED: D763, the janitor (ba7ac172f). C:/consonance-scratch does NOT go into worktrees_dirs until he answers the librarian.
 - HELD: the hub engine button and soundscape (he wants to talk first). No public release, no AC run, no restart, no window on his screen.
 - Asked, no answer yet: worktrees_dirs (21-22 worktrees); raw pane log trim (256 MB a pane); programs left running when a seat closes.
-- Later lap, before the next state push: the app copies a seat's compaction summary whole onto the board (seen 12-22 16:49, librarian). It should skip isCompactSummary rows, as cut_at_handback.rs:480 does.
+- D STATE PUSH IS BLOCKED BY SIZE: board.jsonl is 226 MB (12-22), GitHub refuses over 100 MB (P, D761 fixP Open 1). board-compact.js rewrites the live record with the app closed: his word. Smaller, later lap: skip isCompactSummary rows on the board, as cut_at_handback.rs:480 does.
+- HIS WORD 12-22 22:52: after D760 lands, no new work; push and commit all; hand over to L. Harmonia has part A (branches) now, the landing on my ring when look3 is green.
 - Later laps: builders clean transcripts stop before their latest turns (C, F10); registration should refuse a folder entry without /**.
 - A graph whose nodes merge others branches: no map gate on its edges, only on the sink; one wide allow list.
 - His, open: Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48). backup/pre-redact-73e1429: never push; keep or delete is his.

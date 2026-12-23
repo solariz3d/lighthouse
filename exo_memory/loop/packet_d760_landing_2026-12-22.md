@@ -69,6 +69,19 @@ TIER: prove it (geometry, install, push) — seen at once: no; cheap to undo: ye
 6. No AC run, no restart of Consonance, nothing of his closed.
 7. The builders' worktrees and `G:/consonance-temp/d760` stay: list them with sizes.
 
+## Added 22:5x (from the chair, on the keeper's word of 22:52: land what is in motion, start nothing new, push all, hand over to L)
+L is the night shift from midnight and reads from GitHub.
+1. **The start is the chair's ring, not the app's.** The app's one ring for this lap was spent at 18:59. The chair rings you when look3 is green.
+2. **Before that ring, part A:** scan and push the finished branches, as branches, main untouched. After look3, push E's two.
+   - T-180: every `*-d760-*` branch. All of them are inside `e-d760-look3` (checked 22:55), so the merge carries their commits anyway; the names let L open each part. Not the old unpushed ones from October to 10 December: they are not of tonight.
+   - lighthouse: `{a,b,c,e,o,p}-d760-rec`, and the `*-d761*` and `*-d762*` branches that hold commits not on GitHub.
+   - Both repositories are public. A branch that fails the scan, or holds a private file, another maker's file or a line of the private project, is not pushed: name it and why.
+3. **Merge names:** the merge commits name lap branches ("Merge branch 'c-d760-rock3' ..."). Main already carries such names (d95215d, 4c023bd), so do not rewrite history for them. No room path or word of his in the diff or in your own message still holds.
+4. **He has the round-three build open as "T-180 hub preview".** Do not close it. No clean timing can be taken while it runs: say so, and use E's figures.
+5. **What is still wrong goes on a list for later,** in your hand-back. Nothing is mended after the landing.
+6. **lighthouse main last:** it holds the chair's five or more commits, the records, and the librarian's `handoff_lighthouse_2026-12-22-D.md`. Ring the librarian when T-180 is in, wait for its finished handoff, and push that last.
+7. No D state push tonight: `board.jsonl` is 226 MB, over GitHub's 100 MB.
+
 ## Hand-back
 `exo_memory/handback/p-d760-landing-R_2026-12-22.md`: the pushed sha by `git ls-remote`; the suite's counts; the installed exe's hash and where the old one is; the timings before and after; the pictures the librarian should show him, hub first; what is unfinished, by name.
 
