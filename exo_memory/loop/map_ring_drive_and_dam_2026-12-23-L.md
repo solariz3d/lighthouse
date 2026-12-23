@@ -59,3 +59,44 @@ His words whole are in `librarian/2026-12-23.laptop.md`. The town and the houses
 - **R5** The river costs nothing out of the frame, and is on the cost sheet.
 
 **Order:** one new land for all of it (scale, dam's canyon, the lake's pass, the river's valley), then the dam and the river, then the drive and the Ring, then roads and town.
+
+## The roads, the mountain road, the town, and the Ring's water (his, 02:54 to 03:07)
+His words whole are in `librarian/2026-12-23.laptop.md`. Pages, his only: "The hub's driveway" and "The roads round the hub".
+
+**Decided by him**
+- The drive ends right after the bridge; the regular roads start there. In the pictures: a planted roundabout, about 330 m from the gate. The road to the grandstand, two roads along the river.
+- Town and houses are one big section together. No houses elsewhere.
+- Two or three gas stations, each its own design, a motel with parking: driven round, no interiors. Focal points to meet and take pictures.
+- A road up the canyon, hairpins in the Japanese manner, a dead end at a park with a car park.
+- Street lights along the roads, ditches, and power lines that carry the power where it is needed.
+- **The Ring's water runs down the road of the loop, held to the curve, into the pool.** Nothing falls free from the loop.
+
+**Checked on today's land**
+- **No wall in the canyon takes a road.** `touge.mjs`: 4,302 flat places over 110 m; none is reached at 9 % with under 5 m reshaped; the least is about 195 m, the cliff band itself. So the land tool makes a slope for it.
+- The site: bearing -154.5, a mesa 300 m high, 1.8 km out, in the gap where the ring road is missing (it runs -116 to 158). From the head of the slope the line of sight is clear to the hub, the dam, the nuclear plant and the river.
+- The road as drawn (`drive5.py`): 3,965 m, 298 m of climb, 8.0 %, 13 legs 33 m apart, turns of 16.5 m. That is a slope of about 33 degrees, the lie of fallen rock.
+- Closing the ring road: 2.3 km, no ground over 6 m.
+- Town: bearing -76, 1,240 m out, 760 x 460 m, 8.5 m of fall. About 1 km from the substation (bearing -38, 1,600 m).
+- Pads under 2 m of rise: stations at 17/1,600, -56/1,440 and 166/1,470; motel 110/1,470; my drive-in -142/1,600 (bearing/metres).
+- Power: four big lines are there (`areas/links.js` LINES, 10.3 km, pylons 170 to 200 m apart), solar farm, tower and nuclear plant to one substation, then the hub.
+
+**Standard way**
+- Irohazaka: 48 hairpins on two one-way roads, about 440 m of climb, a car park and lookout part way up. https://www.mlit.go.jp/tagengo-db/en/R2-00023.html, from a search's summary, the page not opened.
+- Hairpin radius 14 m at least, 16 preferred: https://docs.nzfoa.org.nz/live/nz-forest-road-engineering-manual-operators-guide/earthworks/forming-road-corners-and-in-bends/, from a search's summary, the page not opened.
+
+**Must do**
+- **T1** The land and the mountain road come from one line, so the road lies on the ground everywhere. *A test along the road: ground never above it, never more than 0.3 m under its edge.*
+- **T2** No grade over 9 %, no turn under 15 m. *On the line itself.*
+- **T3** From the driver's seat, parked in the front row, the hub is in view. In the picture the edge hides it: the car park must sit some metres above the last leg.
+- **T4** At night, from the hub, the lit road can be read on the rock.
+- **T5** Every lamp and every station follows a wire back to a power plant. *A test over the lines' graph, red on a planted loose lamp.*
+- **T6** Every ditch runs downhill to the river. *A test, red on a planted flat metre.*
+- **T7** About 700 lamps, and only the nearest few light the road; the rest are a glow. Their row is on the cost sheet.
+- **T8** The Ring's water: no part of it leaves the road's surface before the pool, seen from the drive, from inside and from the air.
+- **T9** At least six idle shots of the drive and the Ring land with them (`drive5.py` views i1 to i6).
+
+**Wrong if**
+- The mountain road looks like a ramp someone built and not like a road that found its way up.
+- He drives it once and never again.
+
+**Order:** one new land (scale, dam, river's valley, the mountain road's slope), then the dam and the river, the drive and the Ring, the roads with lamps, ditches and lines, then the town and the places.

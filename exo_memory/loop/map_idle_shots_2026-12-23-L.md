@@ -28,6 +28,8 @@ This replaces his 12-14 00:31 ("pretty sure the whole showroom would be good?"):
 - M6 No camera inside a wall, a tree, a car or the ground, through the whole move (the test has this for the room and the land; the areas' own buildings are new).
 - M7 He sees a page with one picture of each shot, by day and at night, before it lands. What he does not like goes.
 
+- M8 **The driveway and the monument get shots of their own** (his, 03:04: "there needs to be new camera shots show casing the driveway and the central monument as well."). Neither is built yet. So in this lap: a shot names the place it needs, and a shot whose place is not in the world is left out of the bag without an error. *A test: a shot naming a place that does not exist is never picked, and the rest still follow every rule.* The shots themselves, at least 6, land with the driveway; the first framings are in `loop/leads_idle_shots_2026-12-23.md`.
+
 ## Standard way
 A shuffled bag with a memory of the last few, not a plain dice roll, which repeats. Games' photo and attract cameras: no first-hand source for their timing was found on 12-13.
 

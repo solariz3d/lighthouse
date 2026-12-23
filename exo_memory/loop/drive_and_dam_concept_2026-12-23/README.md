@@ -10,3 +10,6 @@ Run with Blender 5.2.5, headless. Paths inside point at `C:/consonance-scratch/l
 - `prof.mjs`: heights and skyline of each canyon. `spill.mjs`: how high the lake can stand before it runs out.
 - `dam_S_far.jpg`, `dam_S_air.jpg`: the redraw. `dam_A_far.jpg`: everything times 1.4 with today's dam, the best rock of the three.
 - `river2.mjs` (writes `river.json`: x, z, water, today's ground, distance): the river from the dam to the dry lake. `drive4.py`: the drive with the river and its two bridges.
+- `drive5.py`: everything in one scene: the drive that ends at the bridge, the roundabout, the regular road with ditches and lamps, the mountain road and its lookout, and the Ring's water held to the loop's road. Views `touge`, `fromhub`, `park`, `pin`, `round`, and `i1` to `i6` for the idle shots; an N at the end is night. It needs `t/patch.bin` from `patch.mjs`, `t/gate.json` (every second point of `links.js` ROADS[0]), and the cars' shapes from `cars.mjs`, which are other people's work and are never committed.
+- `touge.mjs`: where a road can climb today's rock (nowhere). `sites.mjs`: which rims see what. `spots.mjs`: flat ground for the stations.
+- `road_from_hub_night.jpg`, `road_day.jpg`: the mountain road.

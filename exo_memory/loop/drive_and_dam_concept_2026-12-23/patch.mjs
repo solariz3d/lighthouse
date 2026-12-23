@@ -1,0 +1,7 @@
+// the mesa for the hairpin road, 3 m apart, in its own frame: r out from the hub, v across. And: what the lookout sees from the head of the slope
+import fs from 'fs';const B='./src/app/home/world/';const land=await import(B+'outside/land.js'),{AREAS}=await import(B+'areas/plan.js');const D=Math.PI/180;const f=fs.readFileSync(B+'outside/land.bin'),L=land.parseLand(f.buffer.slice(f.byteOffset,f.byteOffset+f.length),[]),k=.0075/land.H_STEP,at=(x,z)=>(L.at(x,z)+40)*k-40;
+const b0=-154.5,c=Math.cos(b0*D),s=Math.sin(b0*D),W=(r,v)=>[r*c-v*s,r*s+v*c],r0=1200,r1=2790,v0=-600,v1=600,st=3,nr=(r1-r0)/st+1,nv=(v1-v0)/st+1,h=new Float32Array(nr*nv);for(let i=0;i<nr;i++)for(let j=0;j<nv;j++)h[i*nv+j]=at(...W(r0+i*st,v0+j*st));
+const hd=Buffer.alloc(28);[r0,v0,st,c,s].forEach((q,i)=>hd.writeFloatLE(q,i*4));hd.writeInt32LE(nr,20);hd.writeInt32LE(nv,24);fs.writeFileSync('t/patch.bin',Buffer.concat([hd,Buffer.from(h.buffer)]));console.log(nr*nv,'points');
+const A=AREAS;const see=(r,v,y,X,Z,Y)=>{const[x,z]=W(r,v),R=Math.hypot(X-x,Z-z);let worst=1e9;for(let q=640;q<R-60;q+=15){const t=q/R;worst=Math.min(worst,y+(Y-y)*t-at(x+(X-x)*t,z+(Z-z)*t))}return worst.toFixed(0)};
+for(const[r,v]of[[1900,0],[1950,0],[1950,-60],[1950,60]])console.log('from',r,v,'ground',at(...W(r,v)).toFixed(0),'clear by (m): hub',see(r,v,304,0,0,18),'dam',see(r,v,304,A.dam.x,A.dam.z,110),'nuclear',see(r,v,304,A.nuclear.x,A.nuclear.z,90),'river',see(r,v,304,-330,-60,-2));
+console.log('dam',A.dam.x,A.dam.z,'nuclear',A.nuclear.x,A.nuclear.z);
