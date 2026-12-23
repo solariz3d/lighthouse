@@ -1,0 +1,12 @@
+e-d765-base hub settled true all 379 398 | area-nuclear 23 | plant proper -5 | lines 19 | chain-link -12 (plant -12, lines -16)
+e-d765-base outside settled true all 707 707 | area-nuclear 87 | plant proper 0 | lines 87 | chain-link 6 (plant 0, lines 6)
+e-d765-base map settled true all 1626 1626 | area-nuclear 514 | plant proper 459 | lines 55 | chain-link 34 (plant 34, lines 0)
+e-d765-base plant settled true all 456 456 | area-nuclear 388 | plant proper 386 | lines 2 | chain-link 24 (plant 24, lines 0)
+e-d765-base substation settled true all 339 339 | area-nuclear 85 | plant proper 0 | lines 85 | chain-link 6 (plant 0, lines 6)
+  in: dam farms solartower grandstand cliffs solarfarm nuclear cave base | left out: {} | errors: []
+e-d765-lines hub settled true all 401 401 | area-nuclear 0 | plant proper 0 | lines 35 | chain-link 0 (plant 0, lines 0)
+e-d765-lines outside settled true all 701 701 | area-nuclear 0 | plant proper 0 | lines 81 | chain-link 0 (plant 0, lines 0)
+e-d765-lines map settled true all 1592 1592 | area-nuclear 425 | plant proper 425 | lines 55 | chain-link 0 (plant 0, lines 0)
+e-d765-lines plant settled true all 436 436 | area-nuclear 366 | plant proper 366 | lines 2 | chain-link 4 (plant 4, lines 0)
+e-d765-lines substation settled true all 339 339 | area-nuclear 0 | plant proper 0 | lines 85 | chain-link 6 (plant 0, lines 6)
+  in: dam farms solartower grandstand cliffs solarfarm lines nuclear cave base | left out: {} | errors: []
