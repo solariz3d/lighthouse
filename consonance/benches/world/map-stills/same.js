@@ -5,7 +5,7 @@
  * comparison with it opens the new checkout only.
  *
  *   diff(a, b, w, h)    two pictures as RGB bytes -> how many pixels differ, how far the worst is off and where, and how many no edge can explain
- *   judge(d)            'same', 'edge noise' or 'DIFFERENT'
+ *   judge(d)            'same', 'edge noise' (rounding, or an edge a pixel over, in few pixels) or 'DIFFERENT'
  *   route(points, n)    n places at even distances along a smooth line through the points
  *   run(...)            called by run.js when the setting `same` is given */
 const fs = require('fs');
@@ -18,8 +18,9 @@ const { openHub, isHub } = require('../../lib/hubworld.js');
 const T = require('../../lib/tree.js');
 
 // ---- the arithmetic ----
-const LEVELS = 2;          // of 255: two cards' worth of rounding, not a change of colour
-const NOISE_PX = 150;      // of 1,440,000: more pixels than this, however small each step, is a thing that moved and not an edge that was rounded the other way
+const LEVELS = 2;          // of 255: rounding, not a change of colour
+const ROUND_PX = 1500;     // of 1,440,000: rounding in more pixels than this is a change of the light or the colour (a hub against itself: 238 at most)
+const NOISE_PX = 150;      // pixels off by more than rounding: more than this, though an edge explains each, is a thing that moved
 const TILE = 40;
 /** A pixel that differs is EXPLAINED when its new value lies among the old picture's nine round it, and the old value among the new one's: an edge that fell on
  *  the other side of a pixel. Anything else is `beyond`. at: the worst pixel. most: the middle of the 40 px square that holds the most of what is reported. */
@@ -28,17 +29,17 @@ function diff(a, b, w, h) {
   const among = (p, q, x, y) => { for (let c = 0; c < 3; c++) { let lo = 255, hi = 0; for (let v = Math.max(0, y - 1); v <= Math.min(h - 1, y + 1); v++) for (let u = Math.max(0, x - 1); u <= Math.min(w - 1, x + 1); u++) { const s = q[(v * w + u) * 3 + c]; if (s < lo) lo = s; if (s > hi) hi = s; }
     const s = p[(y * w + x) * 3 + c]; if (s < lo - LEVELS || s > hi + LEVELS) return false; } return true; };
   const wide = Math.ceil(w / TILE), all = new Map(), out = new Map(), add = (m, x, y) => { const k = Math.floor(y / TILE) * wide + Math.floor(x / TILE); m.set(k, (m.get(k) || 0) + 1); };
-  let differ = 0, beyond = 0, worst = 0, at = null;
+  let differ = 0, seen = 0, beyond = 0, worst = 0, at = null;
   for (let i = 0, p = 0; p < a.length; i++, p += 3) {
     if (a[p] === b[p] && a[p + 1] === b[p + 1] && a[p + 2] === b[p + 2]) continue;
     const x = i % w, y = (i - x) / w, off = Math.max(Math.abs(a[p] - b[p]), Math.abs(a[p + 1] - b[p + 1]), Math.abs(a[p + 2] - b[p + 2]));
-    differ++; add(all, x, y); if (off > worst) { worst = off; at = [x, y]; } if (!among(b, a, x, y) || !among(a, b, x, y)) { beyond++; add(out, x, y); }
+    differ++; if (off > LEVELS) seen++; add(all, x, y); if (off > worst) { worst = off; at = [x, y]; } if (!among(b, a, x, y) || !among(a, b, x, y)) { beyond++; add(out, x, y); }
   }
   const [k, n] = [...(beyond ? out : all)].reduce((m, e) => (e[1] > m[1] ? e : m), [-1, 0]);
-  return { differ, share: differ / (w * h), worst, at, beyond, most: n ? { at: [(k % wide) * TILE + TILE / 2, Math.floor(k / wide) * TILE + TILE / 2], n } : null };
+  return { differ, share: differ / (w * h), worst, at, seen, beyond, most: n ? { at: [(k % wide) * TILE + TILE / 2, Math.floor(k / wide) * TILE + TILE / 2], n } : null };
 }
-const judge = (d) => (!d.differ ? 'same' : d.beyond || d.differ > NOISE_PX ? 'DIFFERENT' : 'edge noise');
-const say = (d) => (d.differ ? `${d.differ} px differ (${(d.share * 100).toFixed(d.share < 0.001 ? 4 : 2)} %), worst ${d.worst} of 255 at ${d.at.join(',')}; ${d.beyond} px no edge explains; most round ${d.most.at.join(',')} (${d.most.n} px)` : 'not one pixel differs');
+const judge = (d) => (!d.differ ? 'same' : d.beyond || d.seen > NOISE_PX || d.differ > ROUND_PX ? 'DIFFERENT' : 'edge noise');
+const say = (d) => (d.differ ? `${d.differ} px differ (${(d.share * 100).toFixed(d.share < 0.001 ? 4 : 2)} %), worst ${d.worst} of 255 at ${d.at.join(',')}; ${d.seen} by more than ${LEVELS}, ${d.beyond} that no edge explains; most round ${d.most.at.join(',')} (${d.most.n} px)` : 'not one pixel differs');
 
 /** n places at even distances along a smooth line (Catmull-Rom) through the points, first and last included. */
 function route(points, n) {
@@ -77,7 +78,8 @@ function inPage() {
   window.__hand = true; S.now = S.real(); S.on = true;
   if (nodes && nodes.nodeFrame) for (const [k, get] of [['time', () => S.t], ['deltaTime', () => S.step]]) Object.defineProperty(nodes.nodeFrame, k, { get, set() {}, configurable: true });
   const flat = document.createElement('canvas'), g = flat.getContext('2d', { willReadFrequently: true }), kept = new Map();
-  S.frame = () => { S.asked = 0; S.now += F; S.t += S.step; W.tick(F / 1000); W.render(); };
+  // the chosen car's table eases to rest while the hub opens, so where it stops is chance: it is set before every frame, and stands another way in each light
+  S.turned = 0; S.frame = () => { S.asked = 0; S.now += F; S.t += S.step; if (W.turn) W.turn(S.turned); W.tick(F / 1000); W.render(); };
   const rest = async () => { await W.done(); await new Promise((r) => setTimeout(r, 0)); };   // the card is done with it, and whatever is being loaded gets its turn
   S.frames = async (n) => { for (let k = 0; k < n; k++) { S.frame(); await rest(); } };
   // drawn until what this camera asked for is in: near versions, the shadow of the land, sharp cars; then a few frames more
@@ -118,7 +120,7 @@ async function pass({ root, poses, places, lights, flight, plant, cars, inject, 
     await page.evaluate(`(${inPage})()`); log(`${who}: open in ${took()}`);
     const own = (hub.world.info || {}).gate, gate = Number.isFinite(own) ? own * 180 / Math.PI : own && Number.isFinite(own.a) ? own.a * 180 / Math.PI : GATE;
     const take = async (view, name, made) => { if (made.late) faults.push(`${view}: ${made.late}`); if (!made.any) faults.push(`${view}: a picture came back black, so nothing was compared`); await got(view, name, made, async () => Buffer.from(await page.evaluate((n) => window.__same.give(n), name), 'base64')); await page.evaluate((n) => window.__same.drop(n), name); };
-    const lightTo = (light) => page.evaluate((d) => { const W = window.__W; if (!W.solar) throw new Error('this hub has no clock to set'); if (window.__stillBase !== undefined) { W.renderer.toneMappingExposure = window.__stillBase; window.__stillBase = undefined; } W.solar.clock(d); }, LIGHTS[light]);
+    const lightTo = (light) => page.evaluate((d, turned) => { const W = window.__W; window.__same.turned = turned; if (!W.solar) throw new Error('this hub has no clock to set'); if (window.__stillBase !== undefined) { W.renderer.toneMappingExposure = window.__stillBase; window.__stillBase = undefined; } W.solar.clock(d); }, LIGHTS[light], Object.keys(LIGHTS).indexOf(light));
     let now = lights[0], first = true;
     for (const light of places.length ? lights : []) { if (light !== now) { await lightTo(light); now = light; first = true; }
       for (const p of places) { const view = `${light}_${p.name}`, pose = stood[view] = poses ? poses[view] : await poseFor(page, light, p, gate); await take(view, p.name, await page.evaluate((f, n, more) => window.__same.still(f, n, more), pose, p.name, first ? 40 : 10)); first = false; }
@@ -157,7 +159,7 @@ async function run({ root, was, places, lights, flight, plant, cars, body, injec
       else log('the old pictures are kept from an earlier run: ' + dir);
       const old = JSON.parse(fs.readFileSync(list(dir), 'utf8'));
       await pass({ ...common, root, poses: old.poses, plant, onHub: (h) => { hub = h; }, got: async (view, name, made, give) => { const o = old.prints[view]; if (o.w !== made.w || o.h !== made.h) throw new Error(`${view}: the pictures are ${o.w} x ${o.h} and ${made.w} x ${made.h}`);
-        let d = { differ: 0, share: 0, worst: 0, at: null, beyond: 0, most: null };
+        let d = { differ: 0, share: 0, worst: 0, at: null, seen: 0, beyond: 0, most: null };
         if (o.print !== made.print) { const x = zlib.inflateSync(fs.readFileSync(file(dir, view))), y = await give(); d = diff(x, y, o.w, o.h);
           if (judge(d) === 'DIFFERENT' && Object.values(views).filter((v) => v.pictures).length < 12) d.pictures = [['was', x], ['now', y], ['where', marked(x, y)]].map(([k, px]) => { const f = `${view}_${k}.png`; fs.writeFileSync(path.join(out, f), png(px, o.w, o.h)); return f; }); }
         views[view] = { verdict: judge(d), ...d }; if (d.differ) log(`  ${judge(d).padEnd(10)} ${view}: ${say(d)}`); } });
@@ -169,4 +171,4 @@ async function run({ root, was, places, lights, flight, plant, cars, body, injec
   log(`${bad ? 'DIFFERENT' : faults.length ? 'NOT SAID, there were faults' : 'THE SAME'}: ${all.length} views, ${n('same')} to the last pixel, ${n('edge noise')} with edge noise, ${bad} different. ${took()}. same.json${bad ? ' and pictures' : ''} in ${out}`);
   return bad || faults.length ? 1 : 0;
 }
-module.exports = { diff, judge, say, route, png, marked, keptAt, run, LINE, STOPS, NOISE_PX };
+module.exports = { diff, judge, say, route, png, marked, keptAt, run, LINE, STOPS, NOISE_PX, ROUND_PX };

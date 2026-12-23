@@ -3,7 +3,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert');
 const zlib = require('zlib');
-const { diff, judge, route, png, LINE, NOISE_PX } = require('./same.js');
+const { diff, judge, route, png, LINE, NOISE_PX, ROUND_PX } = require('./same.js');
 
 const W = 200, H = 120;
 // a bright post on a dark ground, `at` pixels from the left
@@ -30,6 +30,11 @@ test('a thing moved by three pixels is a difference, and where is said', () => {
 test('a whole edge moved by one pixel is no noise, though each pixel alone could be', () => {
   const d = diff(post(50), post(51), W, H);
   assert.strictEqual(d.beyond, 0); assert.ok(d.differ > NOISE_PX, `${d.differ} px`); assert.strictEqual(judge(d), 'DIFFERENT');
+});
+test('rounding by a level or two passes in some pixels, and is a difference when it is the whole picture', () => {
+  const some = post(50); for (let i = 0; i < 600; i++) some.fill(31, i * 6, i * 6 + 3);
+  const few = diff(post(50), some, W, H), all = diff(post(50), post(50).map((v) => v + 1), W, H);
+  assert.deepStrictEqual([few.differ, few.seen, few.worst, judge(few)], [600, 0, 1, 'edge noise']); assert.ok(all.differ > ROUND_PX); assert.strictEqual(judge(all), 'DIFFERENT');
 });
 test('pictures of two sizes are refused', () => { assert.throws(() => diff(post(50), Buffer.alloc(30), W, H), /not both/); });
 test('the flight goes at one speed, through its first and last point', () => {
