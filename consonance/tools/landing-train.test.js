@@ -605,6 +605,19 @@ test('two trains: one that starts while another is building stops at once and le
   assert.deepEqual([r.stopped, r.landed.map((x) => x.branch)], [null, ['x1']]);
 });
 
+const trainLock = (w, held) => fs.writeFileSync(path.resolve(w.wt, git(w.wt, 'rev-parse', '--git-dir'), 'landing-train.lock'), JSON.stringify({ pid: process.pid, t: '2026-01-01T00:00:00.000Z', token: 'x', ...held }));
+test('a dead train\'s lock whose number another program has now does not hold the next train', () => {
+  const w = world(); T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]);
+  trainLock(w, { holder_start: '2026-01-01T00:00:00.000Z' });
+  const r = run1(w); assert.deepEqual([r.stopped, r.landed.map((x) => x.branch)], [null, ['x1']]);
+});
+test('a train\'s lock holds while its own program runs, and so does one of the older form with no start time', () => {
+  const w = world(); T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]);
+  for (const held of [{ holder_start: new Date(Date.now() - process.uptime() * 1000).toISOString() }, {}]) {
+    trainLock(w, held); const r = run1(w); assert.match(r.stopped || '', /another train/); assert.deepEqual(r.landed, []);
+  }
+});
+
 test('the main checkout moved to another branch during the check: nothing lands and that branch does not move', () => {
   const w = world(); git(w.repo, 'branch', 'his', 'main'); T.writeReady(w.data, [branch(w, 'x1', 'x.txt', 'x\n')]); const his = git(w.repo, 'rev-parse', 'his'), before = originMain(w);
   const r = run1(w, during(w, `G(${J(w.repo)},'checkout','-q','his');`));

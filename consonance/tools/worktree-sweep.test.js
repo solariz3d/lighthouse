@@ -220,3 +220,44 @@ test('a lock that cannot be read any more, or that comes and names no tree, stop
     } finally { cleanup(f); }
   }
 });
+
+// ── work that nothing but the worktree itself names ──
+/** A commit made with no branch on it and then left: only the worktree's own history still names it. */
+const leftBehind = (wt) => { git(wt, 'checkout', '-q', '--detach'); const id = commit(wt, 'try.txt', 'an experiment'); git(wt, 'checkout', '-q', '--detach', 'main'); return id; };
+test('--apply keeps a worktree whose own history names a commit no branch holds, and says so', () => {
+  const f = fixture();
+  try {
+    leftBehind(f.landed);
+    const o = run(f, true);
+    assert.deepEqual([cls(o, f.landed), fs.existsSync(f.landed)], ['OWN-HISTORY', true]);
+    assert.match(W.report(o), /OWN-HISTORY .*landed.* 1 commit\(s\) only its own history names/);
+    assert.deepEqual(o.removed.map((r) => path.basename(r.path)), ['picked'], 'control: the other landed one still goes');
+  } finally { cleanup(f); }
+});
+test('--apply keeps a worktree with a stopped piece of work in its git folder, and names it', () => {
+  const f = fixture();
+  try {
+    put(path.join(git(f.landed, 'rev-parse', '--absolute-git-dir'), 'rebase-merge', 'message'), 'the only copy');
+    const o = run(f, true);
+    assert.deepEqual([cls(o, f.landed), fs.existsSync(f.landed)], ['ODD', true]); assert.match(W.report(o), /rebase-merge/);
+  } finally { cleanup(f); }
+});
+test('--apply keeps a worktree with an edit git was told not to look at', () => {
+  const f = fixture();
+  try {
+    git(f.landed, 'update-index', '--assume-unchanged', 'a.txt'); put(path.join(f.landed, 'a.txt'), 'his edit');
+    const o = run(f, true);
+    assert.deepEqual([cls(o, f.landed), fs.readFileSync(path.join(f.landed, 'a.txt'), 'utf8')], ['DIRTY', 'his edit']);
+  } finally { cleanup(f); }
+});
+test('--apply does not clear the record of a worktree whose folder is gone: its history may name a commit nothing else does', () => {
+  const f = fixture();
+  try {
+    const id = leftBehind(f.landed), own = git(f.landed, 'rev-parse', '--absolute-git-dir');
+    fs.rmSync(f.landed, { recursive: true });
+    const o = run(f, true);
+    assert.equal(cls(o, f.landed), 'MISSING');
+    assert.ok(fs.existsSync(own) && fs.readFileSync(path.join(own, 'logs', 'HEAD'), 'utf8').includes(id), 'its history is still there');
+    assert.match(W.report(o), /git worktree prune: not run/);
+  } finally { cleanup(f); }
+});

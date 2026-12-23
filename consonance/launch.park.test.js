@@ -41,7 +41,7 @@ const HARNESS = `
 param($launch, $repo, $notifyLog, $receiptDir)
 $ErrorActionPreference = 'Stop'
 $ast = [System.Management.Automation.Language.Parser]::ParseFile($launch, [ref]$null, [ref]$null)
-$want = @('Update-FromOrigin', 'Get-ParkMachine', 'Save-ParkRecord', 'Get-GitLines', 'Save-PullReceipt', 'Get-NewTmpPackBytes', 'Wait-FetchChild', 'Get-FetchStderrLines', 'Show-UnreportedParks',
+$want = @('Update-FromOrigin', 'Get-ParkMachine', 'Save-ParkRecord', 'Get-GitLines', 'Save-PullReceipt', 'Get-NewTmpPackBytes', 'Wait-FetchChild', 'Get-FetchStderrLines', 'Test-MainArrived', 'Show-UnreportedParks',
   'Invoke-GitRaw', 'Get-RawDiff', 'Get-LockHolders', 'Test-CutWrite', 'Find-CutPull', 'Repair-CutPull')
 $defs = $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $want -contains $n.Name }, $true)
 foreach ($d in $defs) { . ([scriptblock]::Create($d.Extent.Text)) }
@@ -692,6 +692,47 @@ quick('a git that is still at work in this checkout is not taken for one that wa
     assert.deepStrictEqual([fs.existsSync(lockOf(w)), copies(w), w.read('mine.txt')], [true, {}, 'being committed\n']);
     assert.match(r.notify, /git is at work/);
   } finally { await run('taskkill.exe', ['/PID', String(commit.pid), '/T', '/F']); await over; }
+});
+
+// A branch deleted on origin and another made under its name: git cannot store the new one beside its old copy, and the fetch exits 1 though
+// everything else came.
+const nameClash = async (w) => {
+  await git(w.d, 'push', '-q', 'origin', 'main:refs/heads/x'); await git(w.l, 'fetch', '-q', 'origin');
+  await git(w.d, 'push', '-q', 'origin', ':refs/heads/x'); await git(w.d, 'push', '-q', 'origin', 'main:refs/heads/x/y');
+};
+quick('a branch that cannot be stored does not stop the update: main arrived, is pulled, and the receipt names the branch', async () => {
+  const w = await world();
+  await nameClash(w);
+  await w.upstream('shared.txt', 'upstream change\n');
+  const r = await w.launch(), rc = w.receipt();
+  assert.strictEqual(await w.head(), await git(w.d, 'rev-parse', 'HEAD'), JSON.stringify(rc) + r.notify);
+  assert.strictEqual(rc.outcome, 'pulled'); assert.match(rc.why, /not everything on origin arrived.*x\/y/);
+  assert.match(r.out, /x\/y/); assert.doesNotMatch(r.notify, /offline|reach origin/);
+});
+quick('a branch that cannot be stored, and nothing new on main: current, and the receipt names the branch', async () => {
+  const w = await world();
+  await nameClash(w);
+  const r = await w.launch(), rc = w.receipt();
+  assert.strictEqual(rc.outcome, 'current', JSON.stringify(rc) + r.notify); assert.match(rc.why, /x\/y/);
+});
+quick('offline with a newer main fetched earlier: still says it could not reach origin, and pulls nothing', async () => {
+  const w = await world();
+  await w.upstream('shared.txt', 'upstream change\n');
+  await git(w.l, 'fetch', '-q', 'origin');   // the old copy of origin/main, and git's own note of that fetch
+  const before = await w.head();
+  assert.notStrictEqual(await w.originHead(), before);
+  await git(w.l, 'remote', 'set-url', 'origin', path.join(w.root, 'gone.git'));
+  const r = await w.launch(), rc = w.receipt();
+  assert.deepStrictEqual([rc.outcome, await w.head()], ['fetch-failed', before], JSON.stringify(rc)); assert.match(r.notify, /Could not reach origin/);
+});
+quick('main came but could not be stored: not called current, and nothing is pulled', async () => {
+  const w = await world();
+  await w.upstream('shared.txt', 'upstream change\n');
+  const before = await w.head();
+  fs.writeFileSync(path.join(w.l, '.git', 'refs', 'remotes', 'origin', 'main.lock'), '');
+  await w.launch();
+  const rc = w.receipt();
+  assert.deepStrictEqual([rc.outcome, await w.head()], ['fetch-failed', before], JSON.stringify(rc));
 });
 
 const register = (list) => { for (const [name, fn] of list) test(name, fn); };

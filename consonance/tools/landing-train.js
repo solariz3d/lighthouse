@@ -57,6 +57,7 @@ const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const { spawnSync } = require('child_process');
+const { processIdentity, sameHolder } = require('./heavy-run.js');
 const { withLock, dropLock, removeLooked, renameSoon } = require('./scratch.js');
 
 const READY_NAME = 'landing-ready.jsonl';
@@ -264,16 +265,18 @@ function mergeBatch(cfg, baseSha, rows, own = {}) {
   return { merged, conflicts };
 }
 
-/** One train at a time in a worktree: a lock in its git folder, naming the process. -> { release } or { held: what the holder wrote }. */
+/** One train at a time in a worktree: a lock in its git folder, naming the process and when it started, since a dead train's number may be another
+ *  program's by now (heavy-run.js's own rule: one it cannot ask about counts as the same). A lock with no start time holds while its number runs. -> { release } or { held: what the holder wrote }. */
 function takeTrain(cfg) {
   const gd = git(cfg.worktree, ['rev-parse', '--git-dir']);
   if (gd.code !== 0) return { release: () => {} };
-  const file = path.join(path.resolve(cfg.worktree, gd.out), 'landing-train.lock'), mine = JSON.stringify({ pid: process.pid, t: new Date().toISOString(), token: crypto.randomBytes(8).toString('hex') });
+  const file = path.join(path.resolve(cfg.worktree, gd.out), 'landing-train.lock'), mine = JSON.stringify({ pid: process.pid, holder_start: new Date(Date.now() - process.uptime() * 1000).toISOString(), t: new Date().toISOString(), token: crypto.randomBytes(8).toString('hex') });
   for (let i = 0; ; i++) {
     try { fs.writeFileSync(file, mine, { flag: 'wx' }); return { release: () => { try { if (fs.readFileSync(file, 'utf8') === mine) fs.unlinkSync(file); } catch (_) { /* gone */ } } }; } catch (e) { if (e.code !== 'EEXIST' && e.code !== 'EPERM') throw e; }
     let st = null, held = null; try { st = fs.statSync(file, { bigint: true }); held = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (_) { /* gone, or being written */ }
     let alive = !held && !!st && Date.now() - Number(st.mtimeMs) < 3000;
     if (held && held.pid) { try { process.kill(held.pid, 0); alive = true; } catch (e) { alive = e.code === 'EPERM'; } }
+    if (alive && held && held.holder_start && !sameHolder({ holder_start: held.holder_start }, processIdentity(held.pid))) alive = false;
     if (alive || i >= 20) return { held: `another train is running in ${cfg.worktree} (${held ? `pid ${held.pid}, since ${held.t}` : 'it has just started'}). Nothing was touched; run this one when it has ended (its lock is ${file})` };
     if (st) dropLock(file, st);
   }

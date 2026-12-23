@@ -26,7 +26,11 @@
 //              A process whose working directory is inside it without naming it cannot be seen here; Windows then refuses the removal, and the
 //              refusal is listed (REFUSED), never forced.
 //   IGNORED    it holds ignored files no build makes again, and `git worktree remove` would delete them. Kept; they are listed. The janitor's own rule.
+//   ODD        something in its own git folder that git does not normally keep there (a stopped rebase, merge or am). Kept; it is named.
+//   OWN-HISTORY a commit only the worktree's own history names (an experiment on no branch): the history goes with the worktree. Kept.
+//              These two, and a file git was told not to look at (DIRTY), are the janitor's questions too, asked by its own removalFacts.
 //   REMOVE     clean, and HEAD in main or every patch in main by `git cherry`. Removed with `git worktree remove` (never --force, never rm -rf).
+// `git worktree prune` runs only when no worktree is MISSING: it would delete the history of one whose folder is gone, unread.
 // Branches are kept, so any removal is undone by `git worktree add <path> <branch or sha>`.
 //
 // --only <file> (D319 part 1b, the keeper's go on named worktrees, 2026-10-13 15:31; plan_worktree_cleanup_2026-10-13.md:42-50): only the
@@ -111,7 +115,7 @@ function classify(wt, ctx) {
   const r = { path: wt.path, branch: wt.branch, head: wt.head, class: null, reasons: [], dirty: [], unlanded: [], links: [], ignored: [], pids: [], bytes: 0 };
   const set = (c, why) => { if (!r.class) r.class = c; r.reasons.push(why); };
   if (norm(wt.path) === norm(ctx.mainPath)) { r.class = 'MAIN'; r.reasons.push('the main checkout'); return r; }
-  if (wt.prunable || !fs.existsSync(wt.path)) { r.class = 'MISSING'; r.reasons.push('its folder is gone; git worktree prune clears it'); return r; }
+  if (wt.prunable || !fs.existsSync(wt.path)) { r.class = 'MISSING'; r.reasons.push('its folder is gone; git still keeps its history, which git worktree prune deletes'); return r; }
   if (wt.locked) set('GIT-LOCKED', 'git worktree lock is on it');
   if (ctx.locks.trees.some((t) => inside(t, wt.path))) set('LOCK', 'a heavy-run lock names it');
   const h = holdOf(wt.path);
@@ -142,7 +146,11 @@ function classify(wt, ctx) {
   r.pids = ctx.procs.filter((p) => p.text.includes(lp)).map((p) => p.pid).filter((pid) => pid !== process.pid);
   if (r.pids.length) set('PROCESS', `a running process names it (pid ${r.pids.join(', ')})`);
   if (!r.class) {
-    const kept = removalFacts(wt.path).ignored;
+    const facts = removalFacts(wt.path), kept = facts.ignored;
+    if (!facts.git) set('DIRTY', 'git could not say what is in it');
+    else if (!facts.clean) set('DIRTY', 'git calls it changed, or was told not to look at a file in it (assume-unchanged, skip-worktree)');
+    if (facts.git && facts.odd !== null) set('ODD', `something unusual in its git folder: ${facts.odd}`);
+    if (facts.git && facts.ownOnly !== 0) set('OWN-HISTORY', facts.ownOnly === null ? 'its own history could not be read' : `${facts.ownOnly} commit(s) only its own history names, on no branch, tag or remote`);
     if (!kept || kept.length) { r.ignored = kept || ['(git could not list them)']; set('IGNORED', `${r.ignored.length} ignored path(s) git would delete with it`); }
   }
   if (!r.class) { r.class = 'REMOVE'; r.reasons.push(inMain ? `clean; HEAD is in ${ctx.mainRef}` : r.heldBy ? 'clean; its commits stay on the branch above' : `clean; every patch is in ${ctx.mainRef} (git cherry)`); }
@@ -181,6 +189,8 @@ function sweep(opts) {
     if (rm.ok) { out.removed.push({ path: r.path, branch: r.branch, head: r.head, bytes: again.bytes }); out.freedBytes += again.bytes; }
     else out.refused.push({ path: r.path, why: `git refused: ${rm.err}` });
   }
+  const gone = listWorktrees(mainPath).filter((w) => w.prunable || !fs.existsSync(w.path));
+  if (gone.length) { out.prune = { ok: true, notRun: gone.map((w) => w.path), out: '' }; return out; }
   const pr = git(mainPath, ['worktree', 'prune', '-v']);
   out.prune = { ok: pr.ok, out: [pr.out, pr.err].filter(Boolean).join('\n') };
   return out;
@@ -206,7 +216,8 @@ function report(o) {
     if (o.refusedAll) L.push(`REFUSED ALL: ${o.refusedAll}`);
     L.push(`removed ${o.removed.length}, ${gb(o.freedBytes)} freed (bytes of the removed worktrees, measured before removal)`);
     for (const x of o.refused) L.push(`REFUSED ${x.path} — ${x.why}`);
-    if (o.prune) L.push(`git worktree prune: ${o.prune.ok ? 'ok' : 'FAILED'}${o.prune.out ? `\n${o.prune.out}` : ''}`);
+    if (o.prune && o.prune.notRun) L.push(`git worktree prune: not run. It would delete the history of ${o.prune.notRun.length} worktree(s) whose folder is gone, and a commit only that history names: ${o.prune.notRun.join(', ')}`);
+    else if (o.prune) L.push(`git worktree prune: ${o.prune.ok ? 'ok' : 'FAILED'}${o.prune.out ? `\n${o.prune.out}` : ''}`);
   } else {
     const rm = by.REMOVE || [];
     L.push(`would remove ${rm.length}, ${gb(rm.reduce((a, r) => a + r.bytes, 0))}`);
