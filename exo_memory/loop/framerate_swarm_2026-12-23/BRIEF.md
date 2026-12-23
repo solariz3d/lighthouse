@@ -61,3 +61,6 @@ No use at all of: `BundleGroup`, `BatchedMesh`, indirect draws, compute, `matrix
 - The web view draws at the screen's rate (144 or 240 Hz here). There the goal means a frame whose work fits in 2.8 ms, measured with the cap off.
 - In the game nothing caps it. Our own record: 965 meshes ran at 400 to 500 frames a second, 15,271 at 70 to 150, on his machine (`loop/plan_t180_export_drawcalls_2026-10-06.md`).
 - **Critics:** say plainly what has to be true for 2.8 ms, side by side for script and card, and whether the merged ten get there. If they do not, say by how much.
+
+## Added 05:2x: measured by the librarian while the readers read
+`0_measured_still_things.md`, whole. In short: most of the "6.4 ms with no draws" is three working out the place of 9,046 objects twice a frame, of which 4 moved. Left alone, and with the mirror walking only the cars, the script of a frame falls 46, 40 and 23 % at the three places. **Critics: count this first, and do not count it again under another name.**
