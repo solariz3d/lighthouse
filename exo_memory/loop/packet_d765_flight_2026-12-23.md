@@ -5,7 +5,7 @@ TIER: check it — seen at once: no; cheap to undo: yes
 SPLIT: one more piece beside the other nodes, all in the bench's own files. Nobody else edits them this pass.
 
 ## His words
-12-23 13:16, after opening the installed hub: "it runs smoother in the hub for sure. but lags when i noclip around, even tho players cant do that, i still want it to be smooth, bc if its smooth in our render it might be smoother when we export the world to assetto"
+12-23 13:16, in the 12-22 preview (ff2bcec), not the installed hub: "it runs smoother in the hub for sure. but lags when i noclip around, even tho players cant do that, i still want it to be smooth, bc if its smooth in our render it might be smoother when we export the world to assetto"
 In `loop/start_hub_pack_1_2026-12-23-D.md`, "Added 13:16". And 04:14, on an earlier lap: "what is taking so long btw, over relying on tests again there is no way?" So: build, one check that can fail, hand on.
 
 ## What must come out
@@ -58,4 +58,10 @@ NEXT: B hand_on exo_memory/handback/p-d765-flight-B_2026-12-23.md when the fligh
 - **Fly the first opening with a fresh browser profile,** then a second opening with the same profile.
 - **With the machine alone, and then once with another browser running:** seats had browsers on the card while he flew. The second is a reading beside the first, not a gate.
 - C removes the stops after you (node `near`), with your command as it stands: so the path, the order and the speed do not change after you hand on.
-- Say plainly if the flight alone shows no stop over 200 ms: C then does not build.
+
+## Added 13:26: he was in the old build, so fly both
+The program open on his screen was the 12-22 preview, ff2bcec; the hub installed today had not been opened on D (start note, "CORRECTION, 13:24").
+- **Fly ff2bcec and 200fe70f9 in turn,** same path, speed and window, each with its own fresh profile. A detached worktree of your own for the old one: `C:/consonance-scratch/b-d765-old` at ff2bcece349beb3955bcfea0b251f9ffca789aa0, from `C:/Users/nname/Downloads/t180-fresh`.
+- **The first line under your verdict says which of the two stops,** with the count of frames over 50 ms and the longest, for each. C builds only if 200fe70f9 has frames over 50 ms in its first flight.
+- The run beside another browser: once, on the build that stops, or on 200fe70f9 if neither does.
+- His preview is called `T-180 hub preview.exe`: a check for `t180` does not see it. While it is open, take no frame time, and never close it.
