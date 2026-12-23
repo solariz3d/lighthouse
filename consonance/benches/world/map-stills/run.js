@@ -96,7 +96,7 @@ async function run({ inputs, out, log }) {
       log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s, ${hub.world.n} cars, ${places.length} places in ${lights.join(', ')}`);
       let seen = 0;
       for (const [i, light] of lights.entries()) {
-        if (i) await hub.page.evaluate((d) => { if (!window.__W.solar) throw new Error('this hub has no clock to set'); window.__W.solar.clock(d); }, LIGHTS[light]);
+        if (i) await hub.page.evaluate((d) => { if (!window.__W.solar) throw new Error('this hub has no clock to set'); const R = window.__W.renderer; if (window.__stillBase !== undefined) { R.toneMappingExposure = window.__stillBase; window.__stillBase = undefined; } window.__W.solar.clock(d); }, LIGHTS[light]);
         for (const p of places) {
           const r = await shoot(hub, light, p, gate, out); if (r.late) faults.push(`${light} ${p.name}: ${r.late}`);
           rec.shots[fileOf(light, p.name)] = { light, place: p.name, checkout: root, at: new Date().toISOString(), ...r };
