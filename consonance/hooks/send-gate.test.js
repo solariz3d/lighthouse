@@ -13,7 +13,7 @@ const { spawnSync } = require('child_process');
 const { readAppSrc } = require('../tools/app-src.js');
 
 const HOOK = path.join(__dirname, 'send-gate.js');
-const tmp = (p) => fs.mkdtempSync(path.join(os.tmpdir(), p));
+const tmp = (p) => require('../tools/scratch.js').mkdtemp(p);   // removed when this process exits
 const OWN = 'a0123456789abcdef';
 const OTHER_SESSION = 'sibling-0000aaaa-a2';
 const PIPE = 'uds:\\\\.\\pipe\\LOCAL\\cc-msg-00000000000000000000000000000000';
