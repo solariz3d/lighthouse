@@ -1,0 +1,23 @@
+fix2, use as of 21:13Z 2026-12-23T00:17:27.742Z | worktrees 21 0.702 GB | whole 0.830 GB | odd [] | not clean 17
+last, use as of 21:13Z 2026-12-22T22:53:34.535Z | worktrees 21 0.702 GB | whole 0.830 GB | odd [] | not clean 11
+fix2, live 2026-12-23T00:17:25.262Z | worktrees 21 0.702 GB | whole 0.830 GB | odd [] | not clean 9
+last, live 2026-12-22T22:53:33.830Z | worktrees 18 0.610 GB | whole 0.737 GB | odd [] | not clean 8
+asof left: [] came: []
+asof newly not clean: [
+  'C:\\consonance-scratch\\b-d760-rooftry <- was not seen',
+  'C:\\consonance-scratch\\b-d760-sun <- was not seen',
+  'C:\\consonance-scratch\\b-d760-sun-block <- was not seen',
+  'C:\\consonance-scratch\\c-d760-rec <- was patches not in main',
+  'C:\\consonance-scratch\\c-d760-rock <- was not seen',
+  'C:\\consonance-scratch\\e-d760-fit <- was not seen',
+  'C:\\consonance-scratch\\e-d760-proof <- was not seen',
+  'C:\\consonance-scratch\\o-d760-power <- was not seen'
+]
+live left: [] came: [
+  'C:\\consonance-scratch\\o-l361\\sunset <- was a live pane is working in it',
+  'C:\\consonance-scratch\\o-l361\\sunset-base <- was a live pane is working in it',
+  'C:\\consonance-scratch\\p-d707\\wt <- was a live pane is working in it'
+]
+live newly not clean: [
+  'C:\\consonance-scratch\\o-d707\\wt <- was a live pane is working in it'
+]

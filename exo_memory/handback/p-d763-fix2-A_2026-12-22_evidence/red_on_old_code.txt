@@ -1,0 +1,128 @@
+✖ (e) an edit to a file marked --assume-unchanged keeps the worktree (743.5466ms)
+✖ (e) an edit to a file marked --skip-worktree keeps the worktree (839.6658ms)
+✖ (e) an edit that a file watcher does not report keeps the worktree (1072.8241ms)
+✔ GUARD (e) a plain sparse checkout goes, in a repository whose list of files is over a megabyte (1255.4816ms)
+✖ (e) a sparse file that cannot be asked after keeps the worktree (857.93ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4838.7034
+
+✖ failing tests:
+
+test at consonance\tools\janitor.test.js:1366:63
+✖ (e) an edit to a file marked --assume-unchanged keeps the worktree (743.5466ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+      [
+        'C:\\consonance-scratch\\janitor-test-MGnA1H\\worktrees\\lap-flag'
+      ],
+  +   undefined
+    ]
+  
+      at keptUnseen (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1361:10)
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1368:100)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'C:\\consonance-scratch\\janitor-test-MGnA1H\\worktrees\\lap-flag' ], undefined ],
+    expected: [ [], [ 'C:\\consonance-scratch\\janitor-test-MGnA1H\\worktrees\\lap-flag' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at consonance\tools\janitor.test.js:1366:63
+✖ (e) an edit to a file marked --skip-worktree keeps the worktree (839.6658ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+      [
+        'C:\\consonance-scratch\\janitor-test-C9HPJz\\worktrees\\lap-flag'
+      ],
+  +   undefined
+    ]
+  
+      at keptUnseen (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1361:10)
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1368:100)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'C:\\consonance-scratch\\janitor-test-C9HPJz\\worktrees\\lap-flag' ], undefined ],
+    expected: [ [], [ 'C:\\consonance-scratch\\janitor-test-C9HPJz\\worktrees\\lap-flag' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at consonance\tools\janitor.test.js:1371:1
+✖ (e) an edit that a file watcher does not report keeps the worktree (1072.8241ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+      [
+        'C:\\consonance-scratch\\janitor-test-NyCbS6\\worktrees\\lap-watch'
+      ],
+  +   undefined
+    ]
+  
+      at keptUnseen (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1361:10)
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1376:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'C:\\consonance-scratch\\janitor-test-NyCbS6\\worktrees\\lap-watch' ], undefined ],
+    expected: [ [], [ 'C:\\consonance-scratch\\janitor-test-NyCbS6\\worktrees\\lap-watch' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at consonance\tools\janitor.test.js:1394:1
+✖ (e) a sparse file that cannot be asked after keeps the worktree (857.93ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+      [
+        'C:\\consonance-scratch\\janitor-test-SqRuwy\\worktrees\\lap-shut-file'
+      ],
+  +   undefined
+    ]
+  
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1402:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'C:\\consonance-scratch\\janitor-test-SqRuwy\\worktrees\\lap-shut-file' ], undefined ],
+    expected: [ [], [ 'C:\\consonance-scratch\\janitor-test-SqRuwy\\worktrees\\lap-shut-file' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

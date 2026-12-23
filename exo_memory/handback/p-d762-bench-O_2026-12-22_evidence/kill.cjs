@@ -1,0 +1,11 @@
+const cp=require('child_process'),fs=require('fs');const E='C:/consonance-scratch/o-d762-bench-ev';
+const a=['consonance/benches/bench.js','use','break-code','--seat','X2','--ref','b2f90babf','--rows',E+'/jobs/d752-rows.js','--only'];
+const st='C:/consonance-scratch/benches/break-code/X2/';const f=st+fs.readdirSync(st).find(n=>n.startsWith('tree-'))+'/consonance/hooks/delete-gate.js';
+const run=(x)=>{const r=cp.spawnSync('node',x,{encoding:'utf8'});return 'exit '+Number(r.status)+' '+(r.stdout+r.stderr).trim().split('\n').slice(-1)[0].slice(0,250);};
+console.log('stand there first:',run([...a,'D3']));
+const FAULT='for (const seg of stripHeredocs(command).split(/&&|';
+const c=cp.spawn('node',[...a,'D1'],{stdio:'ignore'});let n=0;
+const w=setInterval(()=>{const there=fs.readFileSync(f,'utf8').includes(FAULT);if(!there&&++n<600)return;clearInterval(w);cp.spawnSync('taskkill',['/F','/T','/PID',String(c.pid)]);
+console.log('fault in the file after the kill:',fs.readFileSync(f,'utf8').includes(FAULT));
+console.log('next use:',run([...a,'D3']));console.log('reset:',run(['consonance/benches/bench.js','reset','break-code','--seat','X2']));
+console.log('on git list:',cp.spawnSync('git',['worktree','list'],{encoding:'utf8'}).stdout.split('\n').filter(l=>l.includes('break-code/X2')).length);},50);

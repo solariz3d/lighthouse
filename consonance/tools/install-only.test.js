@@ -252,8 +252,8 @@ test('re-pointing sourced-stop.js does not take ready-stop.js with it', async ()
   const repo = sharedRepo();
   const home = mkHome({
     Stop: [{ hooks: [
-      { type: 'command', command: '"node" "X:\\old\\sourced-stop.js"' },
-      { type: 'command', command: '"node" "X:\\old\\ready-stop.js"' },
+      { type: 'command', command: '"node" "X:\\old\\consonance\\hooks\\sourced-stop.js"' },
+      { type: 'command', command: '"node" "X:\\old\\dev\\shell\\hooks\\ready-stop.js"' },
     ] }],
   });
   const r = await run(repo, home, []);

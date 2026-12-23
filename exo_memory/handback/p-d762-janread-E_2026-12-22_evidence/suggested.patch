@@ -1,0 +1,52 @@
+diff --git a/consonance/tools/janitor.js b/consonance/tools/janitor.js
+index 67bea0b4b..fff6bfc21 100644
+--- a/consonance/tools/janitor.js
++++ b/consonance/tools/janitor.js
+@@ -251,7 +251,7 @@ function ignoredKept(wt) {
+   const out = [];
+   const look = (rel) => {   // git names a folder once when everything in it is ignored, so a rebuilt folder can sit deeper than the name
+     const p = path.join(wt, rel);
+-    if (out.length >= 20 || /(^|\/)(node_modules|__pycache__|src-tauri\/gen|Thumbs\.db|desktop\.ini|\.DS_Store)$|\.pyc$/i.test(rel) || isCargoTarget(p) || fs.existsSync(path.join(p, 'CMakeCache.txt'))) return;
++    if (out.length >= 20 || /(^|\/)(node_modules|__pycache__|src-tauri\/gen|Thumbs\.db|desktop\.ini|\.DS_Store)$|\.pyc$/i.test(rel) || (isCargoTarget(p) && !notCargos(p)) || fs.existsSync(path.join(p, 'CMakeCache.txt'))) return;
+     let es = null; try { if (fs.lstatSync(p).isDirectory()) es = fs.readdirSync(p); } catch (e) { if (e.code === 'ENOENT') return; }
+     if (es) for (const n of es) look(rel + '/' + n); else out.push(rel);
+   };
+@@ -270,7 +270,11 @@ function removalFacts(wt) {
+   const unlanded = ch.ok ? ch.out.split('\n').filter((l) => l.startsWith('+')).length : null;
+   const only = f.branch ? git(wt, ['rev-list', '--count', 'HEAD', '--not', f.branch, '--remotes']) : { ok: false };
+   const onlyHere = only.ok && /^\d+$/.test(only.out) ? Number(only.out) : null;
+-  return { ...f, onlyHere, head, clean: st.ok && st.out === '', unlanded, ignored: ignoredKept(wt) };
++  // removing a worktree deletes its reflog: a commit reset or amended away here, that no branch, tag or remote holds, loses its last pointer
++  const log = git(wt, ['log', '-g', '--format=%H', 'HEAD']), ids = [...new Set(log.out.split('\n').filter(Boolean))];
++  const lost = !log.ok ? { ok: false } : ids.length ? git(wt, ['rev-list', '--count', ...ids, '--not', '--branches', '--tags', '--remotes']) : { ok: true, out: '0' };
++  const reflogOnly = lost.ok && /^\d+$/.test(lost.out) ? Number(lost.out) : null;
++  return { ...f, onlyHere, reflogOnly, head, clean: st.ok && st.out === '', unlanded, ignored: ignoredKept(wt) };
+ }
+ /** (e) The worktrees git knows of in a repository: [{ path, head, branch }], the main checkout first, as git lists it. */
+ function listWorktrees(repo) {
+@@ -480,6 +484,7 @@ function plan(opts = {}) {
+       : !f.clean ? 'not clean'
+       : f.unlanded !== 0 ? 'patches not in main'
+       : f.onlyHere !== 0 ? 'a commit only on this machine'
++      : f.reflogOnly !== 0 ? 'a commit only its own reflog names'
+       : (s = survey(wt)).links ? 'a link inside'
+       : now - Math.max(s.newest, f.touched || 0) < REMOVE_MIN_IDLE ? 'young'
+       : null;
+@@ -497,6 +502,8 @@ function plan(opts = {}) {
+     const newest = Math.max(s.newest, touched);
+     if (now - newest < WORKTREE_MIN_IDLE) { keep('d', 'young', t); return; }
+     if (onHold('d', t)) return;
++    let other = true; try { other = notCargos(t); } catch (_) { /* unreadable: kept */ }
++    if (other) { keep('d', 'something in it that cargo did not write', t); return; }
+     out.classes.d.push({ path: t, ...x, bytes: s.bytes, newest, act: 'delete' });
+   };
+   for (const folder of ownedFolders([o.worktreesDir, ...(o.worktreesDirs || [])], [], roots)) {
+@@ -641,7 +648,7 @@ function apply(p, opts = {}) {
+       } else if (cls === 'e') {
+         // the act re-reads what the plan decided on; git itself refuses a worktree that is not clean, and nothing here can force it
+         const s = survey(x.path), f = (o.removalFacts || removalFacts)(x.path), locks = heldLocks(o.dataDir);
+-        const changed = !f.git || !f.clean || f.unlanded !== 0 || f.onlyHere !== 0 || s.links || now - Math.max(s.newest, f.touched || 0) < minAge.e || lockWhy(locks, x.path);
++        const changed = !f.git || !f.clean || f.unlanded !== 0 || f.onlyHere !== 0 || f.reflogOnly !== 0 || s.links || now - Math.max(s.newest, f.touched || 0) < minAge.e || lockWhy(locks, x.path);
+         if (changed) { res.skipped.push({ path: x.path, why: 'changed since the plan' }); continue; }
+         if (!f.ignored || f.ignored.length) { skip(x, 'holds ignored files git would delete with it: ' + (f.ignored || ['(git could not list them)']).slice(0, 3).join(', ')); continue; }
+         const busy = usedSince(x);

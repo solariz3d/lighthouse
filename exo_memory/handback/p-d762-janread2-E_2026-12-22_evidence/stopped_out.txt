@@ -1,0 +1,1 @@
+185 worktrees read, 0 hold a stopped operation, 0 unreadable

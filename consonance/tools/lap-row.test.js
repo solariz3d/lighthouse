@@ -1228,6 +1228,25 @@ test('gate/delivery: the graph row shapes are the ones main.rs writes', () => {
   assert.ok(rs.includes('"graph-red {lap} {from}→{to} -> Main [{receipt}]: \\"{preview}\\""'), 'the red row moved in main.rs');
 });
 
+// A chair order that cannot go at once waits in the pane's inbox with a row of its own instead of QUEUED, and no `chair injected` row follows.
+test('gate/delivery: an order that waits (ORDER WAITING, or HELD behind a pending cut) is a ring to its pane, as a QUEUED one is', () => {
+  const { mod, cleanup } = fixture();
+  const panes = [{ pane: 'abcd1234-0000', cwd: 'instances\\sibling-x' }], d = (t) => mod.deliveryStation(t, panes);
+  const why = 'the composer could not be read, and unknown waits; no Esc was sent. It goes when the composer reads empty';
+  for (const kind of ['ORDER', 'STOP', 'HOLD']) assert.strictEqual(d(`${kind} WAITING -> abcd1234 (1 waiting): ${why}: hi`), 'panes', kind);
+  assert.strictEqual(d('HELD -> held for abcd1234 (1 waiting): a hand-back cut is pending for it; this delivers when the cut is confirmed or dropped: hi'), 'panes');
+  assert.strictEqual(d('prose that quotes ORDER WAITING -> abcd1234 (1 waiting)'), null, 'anchored at the head');
+  cleanup();
+});
+test('gate/end to end: the chair hands the baton to the panes after an order that waits, and is not told to ring again', () => {
+  const fx = armed([OPENED], [{ pane: 'chair', role: 'committee', ts: 2000, text: 'ORDER WAITING -> abcd1234 (1 waiting): a git push is running on the pane; no Esc is sent until it ends, so it is not cut half-done. It is decided again every tick: hi' }]);
+  try {
+    fs.writeFileSync(path.join(fx.dir, 'panes.json'), JSON.stringify([{ pane: 'abcd1234-0000', cwd: 'instances\\sibling-x' }]));
+    const row = fx.mod.chain('L001', 'working', 'panes', null, 3000, null, 'chair');
+    assert.strictEqual(row.gate, 'rung');
+  } finally { fx.cleanup(); }
+});
+
 test('gate/delivery: a REAL delivery whose PREVIEW quotes a failure still counts', () => {
   /* THE MUTANT THAT SURVIVED, and it was not a missing test — it was a real defect. The first
    * draft opened with a keyword guard, `/REFUSED|FAILED|NotAttempted/`. Deleting it changed
@@ -1346,6 +1365,33 @@ test('gate: a hand-off PRECEDED by an audited ring is written, and carries gate:
   assert.strictEqual(r.holder, 'librarian');
   assert.strictEqual(r.gate, 'rung');
   assert.strictEqual(r.by, 'chair', 'the row records who moved the baton - the ledger never carried that before');
+  fx.cleanup();
+});
+
+test('gate: a note row that keeps the holder does not hide the ring before it', () => {
+  const chair = (at) => ({ lap: 'L001', stage: 'chain', chain: 'inquiry', holder: 'chair', at });
+  const fx = armed([OPENED, chair(2000), chair(2600), chair(2700)], [INJECT(2500, LIBSID.slice(0, 8))]);
+  assert.strictEqual(fx.mod.chain('L001', 'map', 'librarian', null, 3000, null, 'chair').gate, 'rung');
+  fx.cleanup();
+});
+
+test('gate: a ring from before the holder took the baton still does not count, note row or not', () => {
+  const row = (holder, at) => ({ lap: 'L001', stage: 'chain', chain: 'inquiry', holder, at });
+  const fx = armed([OPENED, row('chair', 1500), row('librarian', 1800), row('chair', 2000), row('chair', 2700)], [INJECT(1700, LIBSID.slice(0, 8))]);
+  assert.throws(() => fx.mod.chain('L001', 'map', 'librarian', null, 3000, null, 'chair'), /RING FIRST/);
+  fx.cleanup();
+});
+
+test('a clock that steps back never dates a row before the newest row of its lap', () => {
+  const fx = fixture();
+  const put = (r) => fs.appendFileSync(fx.ledger, JSON.stringify(r) + '\n');
+  put(OPENED);
+  put({ lap: 'L001', stage: 'chain', chain: 'inquiry', holder: 'chair', at: 9000 });
+  put({ lap: 'L002', stage: 'open', at: 50000, initiator: 'chair', entry: 'orch', inquiry: 'x', guess: [] });
+  assert.strictEqual(fx.mod.chain('L001', 'map', 'librarian', null, 3000, null, 'chair').at, 9000, 'the later hand-over must not read as the older row');
+  assert.strictEqual(fx.mod.chain('L001', 'map', 'chair', null, 9500, null, 'chair').at, 9500, 'a clock that is right is used as it is, whatever another lap says');
+  const last = fs.readFileSync(fx.ledger, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).pop();
+  assert.strictEqual(last.at, 9500, 'the row on disk carries the time returned');
   fx.cleanup();
 });
 

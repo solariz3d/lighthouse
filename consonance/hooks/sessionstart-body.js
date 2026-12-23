@@ -136,7 +136,33 @@ function thirdPlaceNewest(repo) {
 // not asked to read; the restore comes last and is held under that cap with everything above it, so it never pushes the start out of view.
 const HOOK_CAP = 10000;        // characters, per hook string
 const RESTORE_CAP = 6000;      // bytes of note at most
-const RESTORE_LABEL = 200;     // characters kept for the [restore] label line and its newline
+const RESTORE_LABEL = 300;     // characters kept for the [restore] label line and its newline
+const RESTORE_ROOM = 2500;     // characters of the start held for the note when the handoff list is long
+const CHECK_CMD = 'node consonance/tools/handoff-check.js --fast --not-ok';
+/** The handoff check's lines in at most `max` characters. Rows go in a known order (STALE, then worktrees, then branches, then the rest, each from
+ * the end), and one line counts what went and names the command that shows it. A line too long by itself is cut and says so. */
+function shortenCheck(check, max) {
+  if (check.length <= max) return check;
+  const lines = check.split('\n').map((l) => (l.length > max - 400 ? `${l.slice(0, Math.max(0, max - 400))} [cut at ${Math.max(0, max - 400)} of ${l.length} characters]` : l));
+  const rank = (l) => (/^STALE\b/.test(l) ? 0 : /^OWED\s+worktrees\b/.test(l) ? 1 : /^OWED\s+branches\b/.test(l) ? 2 : 3);
+  const order = lines.map((l, i) => ({ i, r: rank(l) })).slice(1).sort((a, b) => a.r - b.r || b.i - a.i);   // the first line, the list's own head, stays
+  const gone = new Set(), count = new Map();
+  const said = () => `[handoff-check] left out, over the hook cap: ${[...count].map(([k, n]) => `${n} ${k}`).join(', ')}; see them all: ${CHECK_CMD}`;
+  const shown = () => [...lines.filter((_, i) => !gone.has(i)), ...(count.size ? [said()] : [])].join('\n');
+  for (const { i } of order) {
+    if (shown().length <= max) break;
+    const kind = (/^(STALE|OWED)\b/.exec(lines[i]) || [])[1] || 'other';
+    gone.add(i); count.set(kind, (count.get(kind) || 0) + 1);
+  }
+  return shown();
+}
+/** The whole start, never over the cap: what is past it is cut at a line and said. */
+function underCap(text) {
+  if (text.length <= HOOK_CAP) return text;
+  const keep = text.slice(0, HOOK_CAP - 200), at = keep.lastIndexOf('\n');
+  const kept = at > HOOK_CAP / 2 ? keep.slice(0, at) : keep;
+  return `${kept}\n[start cut] the first ${kept.length} of ${text.length} characters, under the ${HOOK_CAP}-character hook cap; open the room's files for the rest`;
+}
 /** The [restore] label and the note's last whole "## " sections under it, as many as fit in `cap` bytes, cut only at a heading (the text above the
  * first heading counts as the oldest section). A newest section alone over the cap keeps its heading and its newest whole lines, and says so. */
 function restore(repo, note, cap, held) {
@@ -339,7 +365,7 @@ function build(payload, t) {
       const out = (r.stdout || '').trim();
       return out || `[handoff-check] not read: ${r.error ? r.error.code || r.error.message : `exit ${r.status}`}`;
     }) : null;
-    text += '\n' + (check || '[handoff-check] not read');
+    text += '\n' + shortenCheck(check || '[handoff-check] not read', Math.max(600, HOOK_CAP - RESTORE_LABEL - RESTORE_ROOM - text.length - 2));
     const cap = Math.min(RESTORE_CAP, HOOK_CAP - RESTORE_LABEL - text.length - 1);
     const held = cap < RESTORE_CAP ? `, held to ${cap} under the ${HOOK_CAP}-character hook cap` : '';
     const rs = !repo ? '[restore] not read: the room is not readable'
@@ -348,7 +374,7 @@ function build(payload, t) {
       : field(() => restore(repo, req.note, cap, held));
     text += '\n' + (rs || '[restore] not read');
   }
-  return { text, src, noteAt };
+  return { text: underCap(text), src, noteAt };
 }
 
 function ledger(row) {

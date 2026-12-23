@@ -31,6 +31,7 @@
 //! `cochlea_replay` do it: a replay over a duplicate of the code proves the duplicate.
 
 #[path = "../capture.rs"]
+#[allow(dead_code)] // the app uses the whole file; this probe uses part of it
 mod capture;
 
 use std::io::Read;

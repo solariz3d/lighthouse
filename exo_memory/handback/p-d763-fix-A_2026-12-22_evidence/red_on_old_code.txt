@@ -1,0 +1,249 @@
+✖ (e) a rebase stopped with an autostash keeps the worktree: the edit is named only in its git folder (1222.3696ms)
+✖ (e) a merge stopped with an autostash keeps the worktree (1238.553ms)
+✖ (e) a git am that stopped on a patch keeps the worktree: the patch may be nowhere else (704.858ms)
+✖ (e) a name nobody has heard of in its git folder keeps the worktree: NAME_NOBODY_KNOWS (825.1395ms)
+✖ (e) a name nobody has heard of in its git folder keeps the worktree: info/a-note.txt (823.4346ms)
+✖ (e) a name nobody has heard of in its git folder keeps the worktree: logs/a-note.txt (793.7153ms)
+✖ (e) a name nobody has heard of in its git folder keeps the worktree: refs/a-note.txt (757.0414ms)
+✖ (e) a name nobody has heard of in its git folder keeps the worktree: an-empty-folder/ (741.5194ms)
+✔ GUARD (e) what git normally has in a worktree's folder does not keep it: a sparse checkout, a fetch, and the empty refs newer git makes (953.5949ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 1
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8138.0052
+
+✖ failing tests:
+
+test at janitor.test.js:1291:1
+✖ (e) a rebase stopped with an autostash keeps the worktree: the edit is named only in its git folder (1222.3696ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+      [
+        'C:\\consonance-scratch\\janitor-test-oXUilF\\worktrees\\lap-rebase'
+      ],
+  +   undefined
+    ]
+  
+      at keptFor (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1285:10)
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1297:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'C:\\consonance-scratch\\janitor-test-oXUilF\\worktrees\\lap-rebase' ], undefined ],
+    expected: [ [], [ 'C:\\consonance-scratch\\janitor-test-oXUilF\\worktrees\\lap-rebase' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at janitor.test.js:1301:1
+✖ (e) a merge stopped with an autostash keeps the worktree (1238.553ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+      [
+        'C:\\consonance-scratch\\janitor-test-fFiNH6\\worktrees\\lap-merge'
+      ],
+  +   undefined
+    ]
+  
+      at keptFor (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1285:10)
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1309:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'C:\\consonance-scratch\\janitor-test-fFiNH6\\worktrees\\lap-merge' ], undefined ],
+    expected: [ [], [ 'C:\\consonance-scratch\\janitor-test-fFiNH6\\worktrees\\lap-merge' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at janitor.test.js:1313:1
+✖ (e) a git am that stopped on a patch keeps the worktree: the patch may be nowhere else (704.858ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+      [
+        'C:\\consonance-scratch\\janitor-test-Pc9x6G\\worktrees\\lap-am'
+      ],
+  +   undefined
+    ]
+  
+      at keptFor (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1285:10)
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1320:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'C:\\consonance-scratch\\janitor-test-Pc9x6G\\worktrees\\lap-am' ], undefined ],
+    expected: [ [], [ 'C:\\consonance-scratch\\janitor-test-Pc9x6G\\worktrees\\lap-am' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at janitor.test.js:1324:120
+✖ (e) a name nobody has heard of in its git folder keeps the worktree: NAME_NOBODY_KNOWS (825.1395ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+      [
+        'C:\\consonance-scratch\\janitor-test-xhqpN8\\worktrees\\lap-odd'
+      ],
+  +   undefined
+    ]
+  
+      at keptFor (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1285:10)
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1329:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'C:\\consonance-scratch\\janitor-test-xhqpN8\\worktrees\\lap-odd' ], undefined ],
+    expected: [ [], [ 'C:\\consonance-scratch\\janitor-test-xhqpN8\\worktrees\\lap-odd' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at janitor.test.js:1324:120
+✖ (e) a name nobody has heard of in its git folder keeps the worktree: info/a-note.txt (823.4346ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+      [
+        'C:\\consonance-scratch\\janitor-test-3Sd2Xh\\worktrees\\lap-odd'
+      ],
+  +   undefined
+    ]
+  
+      at keptFor (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1285:10)
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1329:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'C:\\consonance-scratch\\janitor-test-3Sd2Xh\\worktrees\\lap-odd' ], undefined ],
+    expected: [ [], [ 'C:\\consonance-scratch\\janitor-test-3Sd2Xh\\worktrees\\lap-odd' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at janitor.test.js:1324:120
+✖ (e) a name nobody has heard of in its git folder keeps the worktree: logs/a-note.txt (793.7153ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+      [
+        'C:\\consonance-scratch\\janitor-test-o0gxqT\\worktrees\\lap-odd'
+      ],
+  +   undefined
+    ]
+  
+      at keptFor (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1285:10)
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1329:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'C:\\consonance-scratch\\janitor-test-o0gxqT\\worktrees\\lap-odd' ], undefined ],
+    expected: [ [], [ 'C:\\consonance-scratch\\janitor-test-o0gxqT\\worktrees\\lap-odd' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at janitor.test.js:1324:120
+✖ (e) a name nobody has heard of in its git folder keeps the worktree: refs/a-note.txt (757.0414ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+      [
+        'C:\\consonance-scratch\\janitor-test-9PREDo\\worktrees\\lap-odd'
+      ],
+  +   undefined
+    ]
+  
+      at keptFor (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1285:10)
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1329:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'C:\\consonance-scratch\\janitor-test-9PREDo\\worktrees\\lap-odd' ], undefined ],
+    expected: [ [], [ 'C:\\consonance-scratch\\janitor-test-9PREDo\\worktrees\\lap-odd' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at janitor.test.js:1324:120
+✖ (e) a name nobody has heard of in its git folder keeps the worktree: an-empty-folder/ (741.5194ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+      [
+        'C:\\consonance-scratch\\janitor-test-OsQzF3\\worktrees\\lap-odd'
+      ],
+  +   undefined
+    ]
+  
+      at keptFor (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1285:10)
+      at TestContext.<anonymous> (C:\consonance-scratch\a-d762-janitor\consonance\tools\janitor.test.js:1329:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'C:\\consonance-scratch\\janitor-test-OsQzF3\\worktrees\\lap-odd' ], undefined ],
+    expected: [ [], [ 'C:\\consonance-scratch\\janitor-test-OsQzF3\\worktrees\\lap-odd' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

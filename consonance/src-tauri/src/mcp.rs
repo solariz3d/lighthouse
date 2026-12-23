@@ -118,7 +118,7 @@ fn refused_address_row(who: &str, text: &str) -> String {
 pub const USE_HAND_ON: &str = "use hand_on: your lap's graph carries your hand-back";
 
 /// The board row for that refusal, KEEPING the pointer as D077/D078's rows do: the attempt was a hand-back, and it is not delivered.
-fn retired_ring_row(verb: &str, who: &str, text: &str) -> String {
+fn withdrawn_ring_row(verb: &str, who: &str, text: &str) -> String {
     refused_row_labelled(&format!("{verb} REFUSED ({USE_HAND_ON})"), who, text)
 }
 
@@ -135,7 +135,7 @@ fn refused_row_labelled(label: &str, who: &str, text: &str) -> String {
 }
 
 fn refusal_should_post(verb: &str, now: u64) -> Option<u32> {
-    let mut guard = REFUSALS.lock().unwrap();
+    let mut guard = crate::harvest_guard::recover(REFUSALS.lock());
     let map = guard.get_or_insert_with(HashMap::new);
     let e = map.entry(verb.to_string()).or_insert((0, 0));
     if now.saturating_sub(e.0) >= REFUSAL_WINDOW_MS {
@@ -202,18 +202,18 @@ struct LoopMarks {
 }
 
 fn marks() -> LoopMarks {
-    LOOP_MARKS.lock().unwrap().get_or_insert_with(LoopMarks::default).clone()
+    crate::harvest_guard::recover(LOOP_MARKS.lock()).get_or_insert_with(LoopMarks::default).clone()
 }
 
 fn mark_rung(target: &str, now: u64) {
-    let mut g = LOOP_MARKS.lock().unwrap();
+    let mut g = crate::harvest_guard::recover(LOOP_MARKS.lock());
     let m = g.get_or_insert_with(LoopMarks::default);
     m.rung_at = now;
     m.rung_target = target.to_string();
 }
 
 fn mark_owed(who: &str, now: u64) {
-    let mut g = LOOP_MARKS.lock().unwrap();
+    let mut g = crate::harvest_guard::recover(LOOP_MARKS.lock());
     let m = g.get_or_insert_with(LoopMarks::default);
     m.owed_at = now;
     m.owed_by = who.to_string();
@@ -255,6 +255,58 @@ fn mark_stands(baton_at: Option<u64>, mark_at: u64) -> bool {
         Some(b) => mark_at >= b,
         None => false,
     }
+}
+
+/// The rows the app writes itself around a chair dispatch on a lap another station holds.
+#[derive(Clone, Copy, PartialEq)]
+enum AppRow {
+    Retake,
+    Return,
+}
+
+/// PURE. Which of the app's own rows this is, by rebuilding it with the function that writes it; None for every other row.
+fn app_row(r: &serde_json::Value) -> Option<AppRow> {
+    let s = |k: &str| r.get(k).and_then(|v| v.as_str());
+    let (lap, holder, note, at) = (s("lap")?, s("holder")?, s("note")?, r.get("at")?.as_u64()?);
+    if *r == crate::lap_holders::return_row(lap, holder, at) {
+        return Some(AppRow::Return);
+    }
+    let from = note.rsplit("held by ").next()?;
+    (*r == crate::lap_holders::retake_row(lap, Some(from), at)).then_some(AppRow::Retake)
+}
+
+/// PURE. When the baton last moved, as the marks read it. `head` is `chain_state()`'s `at`. The app's retake and return rows leave
+/// the lap where it was, so when the head row is one of them the answer is the newest other row of the open laps: a dispatch then
+/// settles no debt and hides no ring. `hold_counts`: while a retake still waits for its return row, the loop IS about to come back,
+/// and the text for a refused ring reads that retake as the move it is.
+fn baton_moved_at(rows: &[serde_json::Value], head: u64, hold_counts: bool) -> u64 {
+    let s = |r: &serde_json::Value, k: &str| r.get(k).and_then(|v| v.as_str()).unwrap_or("").to_string();
+    let at = |r: &serde_json::Value| r.get("at").and_then(|v| v.as_u64()).unwrap_or(0);
+    let moves: Vec<&serde_json::Value> = rows.iter().filter(|r| s(r, "stage") == "chain" && !s(r, "lap").is_empty() && !crate::lap_holders::is_event_row(r)).collect();
+    let mut newest: HashMap<String, &serde_json::Value> = HashMap::new();
+    for r in &moves {
+        let slot = newest.entry(s(r, "lap")).or_insert(r);
+        if at(r) >= at(slot) {
+            *slot = r;
+        }
+    }
+    newest.retain(|_, r| s(r, "chain") != "filed");
+    let is_move = |r: &serde_json::Value| match app_row(r) {
+        None => true,
+        Some(kind) => hold_counts && kind == AppRow::Retake,
+    };
+    if newest.values().any(|r| at(r) == head && is_move(r)) {
+        return head;
+    }
+    moves.iter().filter(|r| newest.contains_key(&s(r, "lap")) && app_row(r).is_none()).map(|r| at(r)).max().unwrap_or(head)
+}
+
+/// `baton_moved_at` on this machine's ledger; None when no lap is open.
+fn baton_for_marks(hold_counts: bool) -> Option<u64> {
+    let head = crate::chain_state().at?;
+    let text = std::fs::read_to_string(crate::data_dir().join("lap.jsonl")).unwrap_or_default();
+    let rows: Vec<serde_json::Value> = text.lines().filter_map(|l| serde_json::from_str(l).ok()).collect();
+    Some(baton_moved_at(&rows, head, hold_counts))
 }
 
 /// The recovery, spelled out. Both refusals below print a command, because a refusal that does not
@@ -342,12 +394,19 @@ fn handback_refusal_text(baton_at: Option<u64>, m: &LoopMarks, lap: &str) -> Str
     )
 }
 
+/// One entry as `read_board` prints it. Every later line of its text is indented, whatever character breaks the line, so a line
+/// that starts at column 0 with `[` is always an entry's own first line and its name is the mount's.
+fn board_line(e: &BoardEntry) -> String {
+    let text = e.text.replace("\r\n", "\n");
+    let lines: Vec<&str> = text.split(|c: char| matches!(c, '\n' | '\r' | '\u{b}' | '\u{c}' | '\u{85}' | '\u{2028}' | '\u{2029}')).collect();
+    format!("[{}] {}: {}", e.pane, e.role, lines.join("\n    "))
+}
+
 /// A committee member raising its hand. Routed to the chair's gate (Stage 7); never acts.
 #[derive(Clone, serde::Serialize)]
 pub struct PullRequest {
-    /// CALLER-SUPPLIED AND NOT EVIDENCE OF ANYTHING. `RaisePullArgs.from` is a free string the
-    /// raiser composes; it defaults to `"unknown"`. It is fine for a board line and must never
-    /// gate anything — `post_board` below documents this exact trap at length, about `tag`.
+    /// The name shown on the board and in the message. `raise_pull` takes it from the connection (`shown_name`), never from what the
+    /// caller typed. It is for reading: what gates is `seat`, below.
     pub from: String,
     /// THE MOUNT'S SEAT, written by the server from the connection. This is the half that can
     /// gate: a pane cannot present it, because the mount is chosen by whoever spawned the
@@ -368,11 +427,31 @@ pub struct PullRequest {
 /// no pane name or id can resolve to it.
 pub const UNADDRESSED: &str = "(unaddressed)";
 
+/// The seat this target names, when it is one no raised hand is delivered into (`pull_role_allowed`).
+fn seat_no_hand_reaches(target: &str) -> Option<&'static str> {
+    let named = crate::seat_alias::candidates(target);
+    let is = |words: &[&str], sid: &str| named.iter().any(|n| words.contains(&n.as_str())) || target.trim().eq_ignore_ascii_case(sid);
+    if is(&["LIB"], crate::LIBRARIAN_SID) {
+        Some("the librarian")
+    } else if is(&["HARMONIA", "HAR"], crate::HARMONIA_SID) {
+        Some("Harmonia")
+    } else if is(&["THIRD PLACE", "THE THIRD PLACE"], crate::THIRD_PLACE_SID) {
+        Some("the Third Place")
+    } else {
+        None
+    }
+}
+
 /// `raise_pull`'s boundary: an omitted target is UNADDRESSED, and a passed one is kept as passed
 /// (blank included, so `deliver_pull` can still tell a lost address apart).
 pub fn target_or_unaddressed(target: Option<String>) -> String {
     target.unwrap_or_else(|| UNADDRESSED.to_string())
 }
+
+/// What a caller is told when the actuator gave no reply in time. The command may still be waiting, running, or done, so this
+/// must never read as "it did not go".
+const CHAIR_NO_REPLY: &str = "chair actuator did not reply within 15s. This does not say the call failed: it may still run, or have run, \
+     so its message may have gone in. Read the board before sending it again.";
 
 /// Stage 9: a chair verb crossing from the Control plane to the Actuator (main.rs). This
 /// module only composes commands and awaits replies over a oneshot — it never holds the PTY
@@ -605,8 +684,9 @@ pub struct RegisterGraphArgs {
 
 #[derive(serde::Deserialize, schemars::JsonSchema)]
 pub struct RaisePullArgs {
-    /// who you want to engage, if any: a committee letter (A, B, C…), a raw pane id, or a
-    /// seat — M (the orchestrator, also "Main") or LIB (the librarian). Case-insensitive.
+    /// who you want to engage, if any. Case-insensitive. No raised hand reaches the
+    /// librarian, Harmonia or the Third Place. Name one of: a committee letter
+    /// (A, B, C…), a raw pane id, or M (the orchestrator, also "Main").
     target: Option<String>,
     /// the kind of pull: "novel" | "wrong" | "interesting"
     kind: Option<String>,
@@ -614,7 +694,7 @@ pub struct RaisePullArgs {
     intensity: Option<f64>,
     /// why — the reason you are raising your hand
     why: String,
-    /// your own id/name (the calling instance), if known
+    /// ignored: the name shown is your connection's. Accepted so that a caller that still passes it is not refused
     from: Option<String>,
 }
 
@@ -687,6 +767,15 @@ impl ConsonanceMcp {
         }
     }
 
+    /// The name of the seat on this connection, for a line a person or a pane reads: a pane's letter, or a fixed seat's own name.
+    fn shown_name(&self) -> String {
+        match (&self.identity, self.seat()) {
+            (None, _) => "unattributed".to_string(),
+            (Some(letter), role) if role == "committee" || role == "human" => letter.clone(),
+            (Some(_), role) => role,
+        }
+    }
+
     /// Gate the librarian's one acting verb on the MOUNT.
     ///
     /// Same honest limit as `auth_chair`: a DISCIPLINE boundary, not a security one. It is
@@ -723,7 +812,7 @@ impl ConsonanceMcp {
         }
         match tokio::time::timeout(std::time::Duration::from_secs(15), rx).await {
             Ok(Ok(s)) => s,
-            _ => "chair actuator did not reply within 15s".to_string(),
+            _ => CHAIR_NO_REPLY.to_string(),
         }
     }
 
@@ -745,6 +834,8 @@ impl ConsonanceMcp {
         // hand after all 11 of a month's refusals) and delivers. Every other refusal is auth_station_for's, unchanged, board line too.
         let lap_arg = lap.as_ref().map(|(l, s)| (l.as_str(), *s));
         let lap_now = lap_arg.and_then(|(l, src)| crate::chain_lap_state(l).map(|st| (l, st, src)));
+        // Read before any retake, so the refusal names the station that really holds the baton; asked at the debt gate below.
+        let owed = self.owed_handback_refusal();
         let mut retaken: Option<(String, String)> = None;
         let mut retake_line: Option<String> = None;
         match crate::lap_holders::chair_dispatch(crate::chain_state().open, &crate::chain_holders(), lap_now.as_ref().map(|(l, st, src)| (*l, st, *src))) {
@@ -754,7 +845,7 @@ impl ConsonanceMcp {
                     return Ok(CallToolResult::success(vec![Content::text(refusal)]));
                 }
                 // D749 pass 3: the board line waits for the delivery; a gate below may still refuse, and then the lap is handed back.
-                retake_line = Some(format!("chair_inject -> {target}: lap {l} was held by {}; the app retook its baton for the chair and delivers", from.as_deref().unwrap_or("nobody")));
+                retake_line = Some(format!("chair_inject -> {target}: lap {l} was held by {}; the app retook its baton for the chair", from.as_deref().unwrap_or("nobody")));
                 retaken = from.map(|f| (l, f));
             }
             crate::lap_holders::ChairDispatch::Refuse => {
@@ -776,7 +867,7 @@ impl ConsonanceMcp {
         // undeliverable, and an early finisher on it must not freeze the chair's remaining dispatches (`debt_gate_applies`).
         let served = lap.as_ref().and_then(|(l, _)| crate::chain_lap_state(l));
         if debt_gate_applies(served.as_ref(), crate::chain_state().holder.as_deref()) {
-            if let Some(msg) = self.owed_handback_refusal() {
+            if let Some(msg) = owed {
                 // D749 pass 3: every refusal after a retake hands the lap back first, so a refused dispatch moves no baton.
                 return Ok(CallToolResult::success(vec![Content::text(hand_back_after_ring(&crate::data_dir().join("lap.jsonl"), msg, retaken, now_ms()))]));
             }
@@ -821,8 +912,10 @@ impl ConsonanceMcp {
         // Stamped whatever the actuator reported, because a delivery that FAILED still means the
         // chair believes it woke someone, and the refusal it produces downstream is the same one.
         mark_rung(&target, now_ms());
-        // D749 pass 3: the retake's board line, once the dispatch has gone out.
-        if let Some(text) = retake_line {
+        // D749 pass 3: the retake's board line, once the dispatch has gone out, with what became of it.
+        if let Some(line) = retake_line {
+            let became: String = out.lines().next().unwrap_or("").chars().take(200).collect();
+            let text = format!("{line}; the dispatch: {became}");
             board_push(&self.board, BoardEntry {
                 pane: "chair".to_string(),
                 role: "committee".to_string(),
@@ -843,9 +936,15 @@ impl ConsonanceMcp {
     /// The two facts are read from different places on purpose: the MARK is this process's memory
     /// of a refusal it issued, and the BATON is the ledger any seat can read and edit. Neither can
     /// silently outlive the other — the ledger clears the mark, and only the ledger can.
+    ///
+    /// Nothing is owed while the panes can ring: a ring refused during the app's own hold of their lap finds it open again seconds
+    /// later, and the return row that opened it is not a move that clears marks (`baton_moved_at`).
     fn owed_handback_refusal(&self) -> Option<String> {
-        let st = crate::chain_state();
-        owed_refusal_text(st.at, &marks(), st.lap.as_deref().unwrap_or("<lap>"), &crate::chain_holders(), st.also_open)
+        let (st, holders) = (crate::chain_state(), crate::chain_holders());
+        if Self::station_allows("call_librarian", st.open, &holders) {
+            return None;
+        }
+        owed_refusal_text(baton_for_marks(false), &marks(), st.lap.as_deref().unwrap_or("<lap>"), &holders, st.also_open)
     }
 
     /// The seal gate's board line: refusals AND verified seals, because a trail that carries only refusals cannot
@@ -927,7 +1026,7 @@ impl ConsonanceMcp {
             if !self.auth_address("call_chair") {
                 // L383 (O): a committee pane's row is out; it is told its one way back, and its pointer is kept on the board.
                 if self.seat() == "committee" {
-                    return Ok(self.refuse_retired_ring("call_chair", &text));
+                    return Ok(self.refuse_withdrawn_ring("call_chair", &text));
                 }
                 return Ok(CallToolResult::success(vec![Content::text(
                     "refused: no address row from this mount's seat to the chair (the attempt was posted to the board)",
@@ -996,12 +1095,12 @@ impl ConsonanceMcp {
     /// L383 (O): the refusal of a committee pane's old ring (call_chair or call_librarian), whose rows are out of the table. Posted on
     /// EVERY refusal with its pointer kept (not through the one-a-minute throttle `auth_address` uses for its own row), and the pane is
     /// told `USE_HAND_ON`.
-    fn refuse_retired_ring(&self, verb: &str, text: &str) -> CallToolResult {
+    fn refuse_withdrawn_ring(&self, verb: &str, text: &str) -> CallToolResult {
         let who = self.identity.clone().unwrap_or_else(|| "unattributed".to_string());
         board_push(&self.board, BoardEntry {
             pane: "chair".to_string(),
             role: "committee".to_string(),
-            text: retired_ring_row(verb, &who, text),
+            text: withdrawn_ring_row(verb, &who, text),
             ts: now_ms(),
             ts_source: crate::TsSource::Push,
         });
@@ -1185,7 +1284,7 @@ impl ConsonanceMcp {
     ) -> Result<CallToolResult, McpError> {
         // L383 (O): a committee pane's row is out; it is told its one way back, and its pointer is kept on the board.
         if self.seat() == "committee" && !self.auth_address("call_librarian") {
-            return Ok(self.refuse_retired_ring("call_librarian", &text));
+            return Ok(self.refuse_withdrawn_ring("call_librarian", &text));
         }
         if !self.auth_address("call_librarian") {
             // THE POINTER IS KEPT HERE TOO (D078), for the reason and on the terms of the out-of-turn branch below: every
@@ -1455,7 +1554,7 @@ impl ConsonanceMcp {
     /// guess; the gate is built so it never has to make one.
     fn out_of_turn_handback_message(&self) -> String {
         let st = crate::chain_state();
-        handback_refusal_text(st.at, &marks(), st.lap.as_deref().unwrap_or("<lap>"))
+        handback_refusal_text(baton_for_marks(true), &marks(), st.lap.as_deref().unwrap_or("<lap>"))
     }
 
     #[tool(description = "CHAIR VERB (token-gated, Main orchestrator only): set the board phase. \"quiet\" = panes may post but see only their own lines and the chair's, so independent work stays independent; \"open\" = the shared board is back and peers can catch each other. Acting verb — audited to the board, and every pane is TOLD it is in quiet phase and how much is withheld. HONEST LIMIT: this filters read_board only. data/board.jsonl stays plain-readable by any pane with a shell, so quiet is a DISCIPLINE aid and not isolation — do not design a cycle that depends on it as a boundary.")]
@@ -1568,18 +1667,23 @@ impl ConsonanceMcp {
         Ok(CallToolResult::success(vec![Content::text(said)]))
     }
 
-    #[tool(description = "Raise your hand to the committee chair: signal that another instance's thread is novel / wrong / interesting and you want to engage. This NEVER acts — it only enqueues a request the human chair decides on. ONE EXCEPTION, gated by the MOUNT and not by anything you can pass: a pull raised from the LIBRARIAN's seat AT THE ORCHESTRATOR delivers without a click, because that is the librarian's return leg and not a hand raised for attention (the `from` field is yours to compose and buys nothing). A librarian pull at any other target, and every pull from every other seat, still waits for the human — that is the design, and the human deciding it is the point.")]
+    #[tool(description = "Raise your hand to the committee chair: signal that another instance's thread is novel / wrong / interesting and you want to engage. This never acts by itself: it queues a request. WHAT GOES WITH NO CLICK, decided by your MOUNT and by nothing you can pass: a hand raised at M (the orchestrator) from the LIBRARIAN's seat or from a builder's; and a builder's hand at another live builder is delivered with no click, up to a bound on how many go in a short time; over the bound it goes to M as a raised hand, and the board says so. Every other pull waits for the human: a librarian's at any seat but M, a builder's at a seat that is not a live builder, and any pull from a connection with no mount. A hand raised at the librarian, Harmonia or the Third Place is refused at once: none reaches them. Whoever you ring, the name shown is your connection's; the `from` field is accepted and ignored.")]
     async fn raise_pull(
         &self,
         Parameters(RaisePullArgs { target, kind, intensity, why, from }): Parameters<RaisePullArgs>,
     ) -> Result<CallToolResult, McpError> {
+        let _ = from; // kept in the arguments for callers that pass it; it names nobody
+        // Refused here, not on a card: he would approve it and the delivery would refuse it (`pull_role_allowed`).
+        if let Some(who) = target.as_deref().and_then(seat_no_hand_reaches) {
+            return Ok(CallToolResult::success(vec![Content::text(format!(
+                "not raised: a raised hand does not reach {who}. Raise it at M, or at a builder by letter; a hand-back goes with hand_on."
+            ))]));
+        }
         let mut pr = PullRequest {
-            from: from.unwrap_or_else(|| "unknown".to_string()),
-            // THE ONLY IDENTITY ON THIS REQUEST THAT IS EVIDENCE. `from` sits directly above it
-            // and is whatever the caller typed; the librarian's no-click channel (main.rs, the
-            // pull consumer) keys on THIS. Keying it on `from` would let any pane pass
-            // `from: "librarian"` and deliver into the orchestrator unclicked — the defect
-            // `post_board` fixed twenty lines below, walked back in through a different door.
+            // The name the message and the board show: the connection's, as `post_board` does it below. A builder's pull at a builder
+            // is read by nobody before it goes; the name shown is the mount's.
+            from: self.shown_name(),
+            // What the channels that skip the click key on (the pull consumer in main.rs): the connection's seat, never a typed name.
             seat: self.seat(),
             target: target_or_unaddressed(target),
             kind: kind.unwrap_or_else(|| "interesting".to_string()),
@@ -1591,7 +1695,7 @@ impl ConsonanceMcp {
             pr.seat.clear();
         }
         let _ = self.pulls.send(pr);
-        Ok(CallToolResult::success(vec![Content::text("hand raised — queued for the chair (this did not act)")]))
+        Ok(CallToolResult::success(vec![Content::text("hand raised — queued (the verb's own text says which pulls go without a click; the board shows what became of this one)")]))
     }
 
     #[tool(description = "Post a message to the shared committee board that every Consonance instance can read.")]
@@ -1670,13 +1774,13 @@ impl ConsonanceMcp {
         // which parses as "nothing is being kept from you" while sixty sibling lines sit behind
         // the window.
         let (lines, withheld, total): (Vec<String>, usize, usize) = {
-            let q = self.board.lock().unwrap();
+            let q = crate::harvest_guard::recover(self.board.lock());
             let total = q.len();
             let mine_all: Vec<&BoardEntry> = q.iter().filter(|e| visible(e)).collect();
             let hidden = total - mine_all.len();
             let start = mine_all.len().saturating_sub(n);
             (mine_all.into_iter().skip(start)
-                 .map(|e| format!("[{}] {}: {}", e.pane, e.role, e.text)).collect(),
+                 .map(board_line).collect(),
              hidden, total)
         };
         // "(board is empty)" was a FLAT UNTRUTH at limit 0 and whenever a pane had posted
@@ -1739,7 +1843,7 @@ impl ConsonanceMcp {
     }
 }
 
-#[tool_handler]
+#[tool_handler(router = self.tool_router)] // the list this connection was given; left out, it answers with every verb
 impl ServerHandler for ConsonanceMcp {
     fn get_info(&self) -> ServerInfo {
         // ServerInfo is #[non_exhaustive] — build from Default, then set fields.
@@ -2105,7 +2209,7 @@ mod tests {
             "order must be chair_dispatch < write_retake < its refusal < retaken kept < delivery < hand back");
         // D749 pass 3 (rule changed): the retake's board line goes out once the dispatch has, no longer before the gates.
         let post = &b[send..back];
-        assert!(post.contains("board_push(&self.board, BoardEntry {") && b[fail..keep].contains("the app retook its baton for the chair and delivers"),
+        assert!(post.contains("board_push(&self.board, BoardEntry {") && b[fail..keep].contains("the app retook its baton for the chair\""),
             "a retake is posted to the board once the delivery went out");
         assert!(refuse_arm < refuse && refuse < send, "the old refusal is asked in the Refuse arm only, before the delivery");
     }
@@ -2191,7 +2295,7 @@ mod tests {
             // The call alone is not the hand-back: given None in place of the retake, it drops the lap (and the debt gate has no behaviour test).
             assert!(r.contains(", retaken, now_ms())"), "a return after the retake hands back without the retake: {r}");
         }
-        assert!(!span.contains("retake_line") && b.find("if let Some(text) = retake_line {").map_or(false, |k| k > to),
+        assert!(!span.contains("retake_line") && b.find("if let Some(line) = retake_line {").map_or(false, |k| k > to),
             "the retake's board line goes out only once the dispatch has gone out");
     }
 
@@ -2253,6 +2357,182 @@ mod tests {
         assert_eq!(d749_retakes(&room), 1, "the app retook the baton");
         assert!(board.contains("lap D9749 was held by panes; the app retook its baton for the chair"), "the retake's line: {board}");
         assert_eq!(crate::chain_lap_state("D9749"), Some(crate::lap_holders::LapState::Open(Some("panes".to_string()))), "the lap went back to the panes");
+    }
+
+    // THE MARKS AND THE APP'S OWN ROW PAIR. Driven through the verbs in a scratch room whose one lap a station holds by a row written
+    // by hand: what the retake and the return row the app writes around the chair's dispatch do to OWED and RUNG.
+
+    enum Step {
+        /// The chair dispatches this text on the lap.
+        Dispatch(&'static str),
+        /// Harmonia rings the librarian.
+        Ring,
+        /// Somebody moves the baton by hand to this station.
+        Hand(&'static str),
+        /// The app's own retake from this station, with its return row still to come.
+        AppRetake(&'static str),
+        /// The app's return row to this station.
+        AppReturn(&'static str),
+    }
+    const GOES_OUT: &str = "zz-loop probe\nNEXT: A hand_on when done";
+    const NO_TRAILER: &str = "zz-loop probe, no trailer";
+    /// What a dispatch that passed every gate comes back with here: the room has no actuator to send it to.
+    const WENT_OUT: &str = "chair actuator channel is down";
+
+    struct MarksCleared;
+    impl MarksCleared {
+        fn now() -> MarksCleared {
+            *LOOP_MARKS.lock().unwrap() = None;
+            MarksCleared
+        }
+    }
+    impl Drop for MarksCleared {
+        fn drop(&mut self) {
+            *LOOP_MARKS.lock().unwrap() = None;
+        }
+    }
+
+    /// The reply of each step, in order; empty for a step that only writes a row.
+    fn loop_steps(holder: &str, steps: &[Step]) -> Vec<String> {
+        const LAP: &str = "D9759";
+        let room = super::BoardRoom::take();
+        let _marks = MarksCleared::now();
+        let ledger = room.data.join("lap.jsonl");
+        let by_hand = |h: &str, at: u64| {
+            let mut row = crate::lap_holders::return_row(LAP, h, at);
+            row["note"] = "by hand".into();
+            row
+        };
+        crate::graph::append_row(&ledger, &by_hand(holder, 1000)).expect("the room's ledger");
+        let server = |identity: Option<&str>| {
+            let (p, _) = tokio::sync::mpsc::unbounded_channel();
+            let (c, _) = tokio::sync::mpsc::unbounded_channel();
+            ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|i| i.to_string()), Arc::new(std::sync::atomic::AtomicBool::new(false)))
+        };
+        let (chair, harmonia) = (server(None), server(Some(HARMONIA_MOUNT)));
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let text_of = |r: CallToolResult| r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect::<Vec<_>>().join("\n");
+        steps
+            .iter()
+            .map(|step| {
+                std::thread::sleep(std::time::Duration::from_millis(5)); // no two steps share a millisecond
+                match step {
+                    Step::Dispatch(text) => text_of(
+                        rt.block_on(chair.chair_inject(Parameters(ChairInjectArgs { token: "t".into(), target: "zz-loop".into(), text: text.to_string(), seal: None, lap: Some(LAP.into()) }))).unwrap(),
+                    ),
+                    Step::Ring => text_of(
+                        rt.block_on(harmonia.call_librarian(Parameters(CallLibrarianArgs { text: "landed: exo_memory/handback/zz-loop.md\nNEXT: librarian file it".into() }))).unwrap(),
+                    ),
+                    Step::Hand(h) => {
+                        crate::graph::append_row(&ledger, &by_hand(h, now_ms())).unwrap();
+                        String::new()
+                    }
+                    Step::AppRetake(from) => {
+                        write_retake(&ledger, LAP, Some(from), now_ms()).unwrap();
+                        String::new()
+                    }
+                    Step::AppReturn(to) => hand_back_after_ring(&ledger, String::new(), Some((LAP.to_string(), to.to_string())), now_ms()),
+                }
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_hand_back_refused_before_the_chairs_dispatch_stops_it_though_the_app_retakes_the_lap() {
+        let out = loop_steps("librarian", &[Step::Ring, Step::Dispatch(GOES_OUT)]);
+        assert!(out[0].starts_with("refused: OUT OF TURN"), "control: the ring was refused: {}", out[0]);
+        assert!(out[1].contains("A HAND-BACK IS OWED"), "the retake cleared the debt: {}", out[1]);
+        assert!(out[1].contains("the baton is at: librarian"), "the holder named is the one the lap goes back to: {}", out[1]);
+    }
+
+    #[test]
+    fn a_dispatch_refused_over_an_owed_hand_back_leaves_the_debt_standing() {
+        let out = loop_steps("librarian", &[Step::Ring, Step::Dispatch(GOES_OUT), Step::Dispatch(GOES_OUT)]);
+        assert!(out[2].contains("A HAND-BACK IS OWED"), "the refused dispatch's own rows cleared the debt: {}", out[2]);
+    }
+
+    #[test]
+    fn a_ring_refused_after_a_retaken_dispatch_is_told_the_loop_is_not_coming_back() {
+        let out = loop_steps("librarian", &[Step::Dispatch(GOES_OUT), Step::Ring]);
+        assert_eq!(out[0], WENT_OUT, "control: the dispatch passed every gate");
+        assert!(out[1].contains("NOT COMING BACK ON ITS OWN"), "the return row cleared the ring's mark: {}", out[1]);
+    }
+
+    #[test]
+    fn a_later_dispatch_a_gate_refuses_does_not_clear_the_mark_of_the_one_that_went_out() {
+        let out = loop_steps("librarian", &[Step::Dispatch(GOES_OUT), Step::Dispatch(NO_TRAILER), Step::Ring]);
+        assert!(out[1].starts_with("refused by the NEXT-trailer gate"), "control: {}", out[1]);
+        assert!(out[2].contains("NOT COMING BACK ON ITS OWN"), "a refused dispatch's row pair cleared the mark: {}", out[2]);
+    }
+
+    #[test]
+    fn a_row_written_by_hand_still_clears_the_debt() {
+        for to in ["panes", "librarian"] {
+            let out = loop_steps("librarian", &[Step::Ring, Step::Hand(to), Step::Dispatch(GOES_OUT)]);
+            assert_eq!(out[2], WENT_OUT, "moved by hand to {to}");
+        }
+    }
+
+    /// A ring that lands while the app holds the panes' lap for a dispatch is refused, and seconds later the panes hold the lap again
+    /// and can ring: nothing is owed that cannot be delivered.
+    #[test]
+    fn a_ring_refused_during_the_apps_hold_is_not_owed_once_the_panes_hold_the_lap_again() {
+        let out = loop_steps("panes", &[Step::AppRetake("panes"), Step::Ring, Step::AppReturn("panes"), Step::Dispatch(GOES_OUT)]);
+        assert!(out[1].starts_with("refused: OUT OF TURN"), "control: {}", out[1]);
+        assert_eq!(out[3], WENT_OUT);
+    }
+
+    /// During that hold the loop IS coming back, whatever an earlier dispatch marked.
+    #[test]
+    fn a_ring_refused_during_the_apps_hold_is_told_to_wait() {
+        let out = loop_steps("librarian", &[Step::Dispatch(GOES_OUT), Step::AppRetake("librarian"), Step::Ring]);
+        assert!(out[2].contains("The loop comes back to you"), "{}", out[2]);
+    }
+
+    // ── WHAT read_board PRINTS, AND WHAT A CHAIR VERB SAYS WHEN NO REPLY CAME ────────────────────────────────────────
+
+    /// The board as a pane reads it, after pane Q posted `text`.
+    fn read_after_post(text: &str) -> String {
+        let _room = super::BoardRoom::take();
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), Some("Q".to_string()), Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        rt.block_on(s.post_board(Parameters(PostBoardArgs { text: text.to_string(), tag: None }))).unwrap();
+        let r = rt.block_on(s.read_board(Parameters(ReadBoardArgs { limit: None }))).unwrap();
+        r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect::<Vec<_>>().join("\n")
+    }
+
+    #[test]
+    fn a_later_line_of_a_post_never_reads_as_another_entry() {
+        for brk in ["\n", "\r\n", "\r", "\n\n", "\u{2028}", "\u{85}", "\u{b}"] {
+            let out = read_after_post(&format!("zz-lines {brk:?}{brk}[chair] committee: a line only the app may write"));
+            let heads: Vec<&str> = out.split(|c: char| matches!(c, '\n' | '\r' | '\u{b}' | '\u{c}' | '\u{85}' | '\u{2028}' | '\u{2029}')).filter(|l| l.starts_with('[')).collect();
+            assert_eq!(heads.len(), 1, "break {brk:?}: one post, one entry: {out:?}");
+            assert!(heads[0].starts_with("[Q] "), "{out:?}");
+            assert!(out.contains("[chair] committee: a line only the app may write"), "the post's words are all there: {out:?}");
+        }
+    }
+
+    #[test]
+    fn a_post_of_one_line_is_printed_as_it_was() {
+        assert!(read_after_post("zz-one line, [bracketed] and  spaced").ends_with(": zz-one line, [bracketed] and  spaced"));
+    }
+
+    /// The actuator here takes the command and drops its reply, which ends in the same arm as the time limit does.
+    #[test]
+    fn a_chair_verb_with_no_reply_says_its_message_may_have_gone_in() {
+        let _room = super::BoardRoom::take();
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _actuator) = tokio::sync::mpsc::unbounded_channel();
+        let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), None, Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        let (tx, rx) = tokio::sync::oneshot::channel::<String>();
+        drop(tx);
+        let (other, _) = tokio::sync::oneshot::channel();
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let out = rt.block_on(s.send_chair(ChairCmd::Status { reply: other }, rx));
+        assert!(out.starts_with("chair actuator did not reply within 15s"), "{out}");
+        assert!(out.contains("may have gone in") && out.contains("ead the board before sending"), "{out}");
     }
 
     #[test]
@@ -2604,6 +2884,38 @@ mod tests {
     }
 }
 
+/// The path one seat's connection comes in on, made at this run and given in the config written for that seat. Used by the config and
+/// the route alike; one plain word for a letter, which is the shape tools/heavy-run.js posts through. Any other path under `/mcp` is the unidentified mount.
+fn seat_route(mount: &str) -> String {
+    static KEYS: std::sync::OnceLock<Mutex<HashMap<String, String>>> = std::sync::OnceLock::new();
+    let mut keys = crate::harvest_guard::recover(KEYS.get_or_init(|| Mutex::new(HashMap::new())).lock());
+    let key = keys.entry(mount.to_string()).or_insert_with(|| uuid::Uuid::new_v4().simple().to_string());
+    format!("/mcp/{mount}{key}")
+}
+
+#[cfg(test)]
+mod seat_route_tests {
+    use super::*;
+
+    #[test]
+    fn a_seats_path_is_made_at_this_run_and_is_its_own() {
+        let a = seat_route("A");
+        assert_eq!(a, seat_route("A"), "the config and the route must name one path");
+        assert!(a.starts_with("/mcp/A") && a.len() >= "/mcp/A".len() + 32, "{a}");
+        assert_ne!(a["/mcp/A".len()..], seat_route("B")["/mcp/B".len()..], "one seat's path gives another's");
+        // tools/heavy-run.js posts through a waiting seat's own path, and takes one that is a single plain word after /mcp/
+        assert!(a["/mcp/".len()..].chars().all(|c| c.is_ascii_alphanumeric()), "{a}: a waiting seat could not post through it");
+    }
+
+    #[test]
+    fn every_config_and_every_route_uses_it() {
+        let src = include_str!("mcp.rs").replace("\r\n", "\n");
+        let body = src.split("\npub fn start(").nth(1).unwrap().split("\n}\n").next().unwrap();
+        assert_eq!(body.matches("seat_route(").count(), 6, "a letter, the Third Place and Harmonia, each in its config and its route");
+        assert!(!body.contains("/mcp/{"), "a path is spelled by hand");
+    }
+}
+
 /// Start the one shared MCP server on a loopback ephemeral port (own tokio runtime
 /// thread; the std-thread PTY pump is untouched). Writes the shared `--mcp-config`
 /// file and returns the bound port (0 on failure).
@@ -2644,17 +2956,20 @@ pub fn start(
             // connects and is stamped `unattributed`.
             for letter in 'A'..='Z' {
                 let c = format!(
-                    "{{\"mcpServers\":{{\"consonance\":{{\"type\":\"http\",\"url\":\"http://127.0.0.1:{port}/mcp/{letter}\"}}}}}}"
+                    "{{\"mcpServers\":{{\"consonance\":{{\"type\":\"http\",\"url\":\"http://127.0.0.1:{port}{}\"}}}}}}",
+                    seat_route(&letter.to_string())
                 );
                 let _ = std::fs::write(config_path_for(letter), c);
             }
             // D476 part 2: the Third Place's own config, naming its own route.
             let _ = std::fs::write(config_path_third_place(), format!(
-                "{{\"mcpServers\":{{\"consonance\":{{\"type\":\"http\",\"url\":\"http://127.0.0.1:{port}/mcp/{THIRD_PLACE_MOUNT}\"}}}}}}"
+                "{{\"mcpServers\":{{\"consonance\":{{\"type\":\"http\",\"url\":\"http://127.0.0.1:{port}{}\"}}}}}}",
+                seat_route(THIRD_PLACE_MOUNT)
             ));
             // L369 (pane C): Harmonia's own config, naming its own route; the spawn hands it to the pane with O's HARMONIA_SID.
             let _ = std::fs::write(config_path_harmonia(), format!(
-                "{{\"mcpServers\":{{\"consonance\":{{\"type\":\"http\",\"url\":\"http://127.0.0.1:{port}/mcp/{HARMONIA_MOUNT}\"}}}}}}"
+                "{{\"mcpServers\":{{\"consonance\":{{\"type\":\"http\",\"url\":\"http://127.0.0.1:{port}{}\"}}}}}}",
+                seat_route(HARMONIA_MOUNT)
             ));
             let _ = tx.send(port);
 
@@ -2682,10 +2997,10 @@ pub fn start(
             };
             let mut router = axum::Router::new().nest_service("/mcp", make(None));
             for letter in 'A'..='Z' {
-                router = router.nest_service(&format!("/mcp/{letter}"), make(Some(letter.to_string())));
+                router = router.nest_service(&seat_route(&letter.to_string()), make(Some(letter.to_string())));
             }
-            router = router.nest_service(&format!("/mcp/{THIRD_PLACE_MOUNT}"), make(Some(THIRD_PLACE_MOUNT.to_string())));
-            router = router.nest_service(&format!("/mcp/{HARMONIA_MOUNT}"), make(Some(HARMONIA_MOUNT.to_string())));
+            router = router.nest_service(&seat_route(THIRD_PLACE_MOUNT), make(Some(THIRD_PLACE_MOUNT.to_string())));
+            router = router.nest_service(&seat_route(HARMONIA_MOUNT), make(Some(HARMONIA_MOUNT.to_string())));
             let _ = axum::serve(listener, router).await;
         });
     });
@@ -2910,9 +3225,25 @@ fn seal_gate(
 /// read: this half is an aid that catches a forgotten declaration, and an unreadable folder must not stop
 /// every ordinary dispatch the chair sends.
 fn seal_undeclared(text: &str, repo: &std::path::Path) -> SealVerdict {
+    let Some((rel, kind, task)) = sealed_path_named(text, repo, None) else { return SealVerdict::Allow(None) };
+    SealVerdict::Refuse(seal_refusal(
+        "THIS DISPATCH POINTS AT A SEALED TASK AND DECLARES NO SEAL",
+        &rel,
+        &format!("the text names the {kind} path of sealed task `{task}`"),
+        &format!(
+            "Recovery: re-send with seal: \"{rel}#{task}\" so the seal is checked, or with seal: \"none: <reason>\" — \
+             the reason is posted to the board."
+        ),
+    ))
+}
+
+/// The first sealed task on disk whose object or key path `text` names: its row, which of the two paths, its task. With `declared`,
+/// that block's own paths do not count, nor does a shorter sealed path that only begins or sits inside one of them.
+fn sealed_path_named(text: &str, repo: &std::path::Path, declared: Option<&SealBlock>) -> Option<(String, &'static str, String)> {
     let hay = seal_norm(text);
+    let own: Vec<String> = declared.iter().flat_map(|b| [seal_norm(&b.object_path), seal_norm(&b.key_path)]).collect();
     let dir = repo.join("exo_memory").join("loop");
-    let Ok(rd) = std::fs::read_dir(&dir) else { return SealVerdict::Allow(None) };
+    let rd = std::fs::read_dir(&dir).ok()?;
     let mut rows: Vec<std::path::PathBuf> = rd
         .filter_map(|e| e.ok())
         .map(|e| e.path())
@@ -2929,22 +3260,14 @@ fn seal_undeclared(text: &str, repo: &std::path::Path) -> SealVerdict {
         for b in blocks {
             for (kind, path) in [("object", &b.object_path), ("key", &b.key_path)] {
                 let needle = seal_norm(path);
+                let hay = own.iter().filter(|o| o.contains(&needle)).fold(hay.clone(), |h, o| h.replace(o.as_str(), "\n"));
                 if needle.len() >= SEAL_MIN_LITERAL && hay.contains(&needle) {
-                    return SealVerdict::Refuse(seal_refusal(
-                        "THIS DISPATCH POINTS AT A SEALED TASK AND DECLARES NO SEAL",
-                        &rel,
-                        &format!("the text names the {kind} path of sealed task `{}`", b.task),
-                        &format!(
-                            "Recovery: re-send with seal: \"{rel}#{}\" so the seal is checked, or with seal: \"none: <reason>\" — \
-                             the reason is posted to the board.",
-                            b.task
-                        ),
-                    ));
+                    return Some((rel, kind, b.task));
                 }
             }
         }
     }
-    SealVerdict::Allow(None)
+    None
 }
 
 fn seal_declared(
@@ -3006,6 +3329,19 @@ fn seal_declared(
         }
     };
     let row_label = format!("{rel}#{}", block.task);
+
+    // The checks below answer for this task only, so the dispatch may point at no other sealed one.
+    if let Some((other, kind, task)) = sealed_path_named(text, repo, Some(block)) {
+        return Refuse(seal_refusal(
+            "THIS DISPATCH POINTS AT A SEALED TASK ITS SEAL DOES NOT NAME",
+            &row_label,
+            &format!("the text names the {kind} path of sealed task `{task}` ({other}#{task})"),
+            &format!(
+                "Recovery: if that is the task this dispatch is for, re-send with seal: \"{other}#{task}\"; if it is not, take that path \
+                 out of the text. Two sealed tasks go as two dispatches, each with its own seal."
+            ),
+        ));
+    }
 
     // G2 · the row is committed, and committed AS IT STANDS: the block on disk is the block in that commit.
     let commit = match git(&["log", "-1", "--format=%H", "--", &rel]) {
@@ -3187,17 +3523,39 @@ fn seal_declared(
     };
     let mut hits: Vec<String> = Vec::new();
     let mut skipped = 0usize;
+    let (mut folders, mut unread): (Vec<&str>, Vec<&str>) = (Vec::new(), Vec::new());
     for rel_path in tracked.split('\0').chain(untracked.split('\0')).filter(|p| !p.is_empty()) {
         let full = repo.join(rel_path);
+        let absent = |e: &std::io::Error| e.kind() == std::io::ErrorKind::NotFound; // deleted from the checkout: nothing to find
         match std::fs::metadata(&full) {
+            // git lists a repository inside this one as its folder and none of its files. An empty one holds nothing.
+            Ok(m) if m.is_dir() => {
+                if std::fs::read_dir(&full).map_or(true, |mut d| d.next().is_some()) {
+                    folders.push(rel_path);
+                }
+                continue;
+            }
             Ok(m) if m.len() <= SEAL_MAX_SCAN_BYTES => {}
             Ok(_) => {
                 skipped += 1;
                 continue;
             }
-            Err(_) => continue,
+            Err(e) => {
+                if !absent(&e) {
+                    unread.push(rel_path);
+                }
+                continue;
+            }
         }
-        let Ok(bytes) = std::fs::read(&full) else { continue };
+        let bytes = match std::fs::read(&full) {
+            Ok(b) => b,
+            Err(e) => {
+                if !absent(&e) {
+                    unread.push(rel_path);
+                }
+                continue;
+            }
+        };
         let body = String::from_utf8_lossy(&bytes);
         for (n, line) in body.lines().enumerate() {
             for (kind, lit) in &literals {
@@ -3218,13 +3576,23 @@ fn seal_declared(
             SEAL_RECOVERY_LEAK,
         ));
     }
+    let named = |v: &[&str]| format!("{:?}{}", &v[..v.len().min(10)], if v.len() > 10 { " …" } else { "" });
+    if !folders.is_empty() {
+        return Refuse(seal_refusal(
+            "THE LEAK SEARCH COULD NOT LOOK INSIDE A FOLDER",
+            &row_label,
+            &format!("{} folder(s) git lists without their files, a repository of their own: {}", folders.len(), named(&folders)),
+            "Recovery: move the folder out of the checkout, or have git ignore it, and re-send. A subject's search would read it, so \
+             the seal is not verified while it is unsearched.",
+        ));
+    }
 
     let touched = git(&["show", "--name-only", "--format=", &commit])
         .ok()
         .filter(|o| o.code == 0)
         .map(|o| o.stdout.lines().filter(|l| !l.trim().is_empty()).count());
     SealVerdict::Allow(Some(format!(
-        "SEAL VERIFIED — {row_label}, sealed at {} ({}), key git-blob {}, on {upstream} after fetch; subjects {}{}",
+        "SEAL VERIFIED — {row_label}, sealed at {} ({}), key git-blob {}, on {upstream} after fetch; subjects {}{}{}",
         &commit[..7],
         match touched {
             Some(1) => "that commit touched exactly this one file".to_string(),
@@ -3234,6 +3602,7 @@ fn seal_declared(
         &block.key_git_blob[..7],
         block.subjects,
         if skipped > 0 { format!("; {skipped} file(s) over 8 MB were not searched") } else { String::new() },
+        if unread.is_empty() { String::new() } else { format!("; {} file(s) could not be read and were not searched: {}", unread.len(), named(&unread)) },
     )))
 }
 
@@ -3703,6 +4072,91 @@ mod seal_gate_tests {
         assert!(msg.contains("brief.md:1 (question)"), "{msg}");
     }
 
+    // ── what the search could not read ─────────────────────────────────────────────────────────────────
+
+    /// git lists a repository inside the checkout as one entry, its folder, and never the files in it.
+    #[test]
+    fn a_folder_the_search_cannot_look_inside_is_refused_by_name() {
+        let (fx, rel, _, _) = sealed("nested");
+        let nested = fx.work.join("nested");
+        std::fs::create_dir_all(&nested).unwrap();
+        git(&nested, &["init", "--quiet", "-b", "main"]);
+        std::fs::write(nested.join("notes.md"), format!("{DISTINCTIVE}\n")).unwrap();
+        git(&nested, &["add", "notes.md"]);
+        git(&nested, &["-c", "user.email=fixture@seal.gate", "-c", "user.name=fixture", "commit", "--quiet", "-m", "inside"]);
+        assert_eq!(git(&fx.work, &["ls-files", "--others", "--exclude-standard"]), "nested/", "control: git names the folder only");
+        let msg = refused(fx.gate(Some(&rel), DISPATCH), "THE LEAK SEARCH COULD NOT LOOK INSIDE A FOLDER");
+        assert!(msg.contains("nested/"), "{msg}");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn a_file_the_search_could_not_open_is_counted_and_named_on_the_verified_line() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let (fx, rel, _, _) = sealed("locked");
+        let p = fx.work.join("held_open.md");
+        std::fs::write(&p, "nothing of the key\n").unwrap();
+        let _held = std::fs::OpenOptions::new().read(true).share_mode(0).open(&p).unwrap();
+        assert!(std::fs::read(&p).is_err(), "control: the file cannot be opened");
+        let line = allowed(fx.gate(Some(&rel), DISPATCH)).expect("audited");
+        assert!(line.contains("1 file(s) could not be read and were not searched") && line.contains("held_open.md"), "{line}");
+    }
+
+    /// A tracked file deleted from the checkout, and the empty folder of a submodule nobody checked out: nothing is there to search.
+    #[test]
+    fn an_entry_with_nothing_on_disk_is_neither_refused_nor_counted() {
+        let (fx, rel, _, _) = sealed("absent");
+        std::fs::remove_file(fx.work.join("README.md")).unwrap();
+        let head = git(&fx.work, &["rev-parse", "HEAD"]);
+        git(&fx.work, &["update-index", "--add", "--cacheinfo", &format!("160000,{head},sub")]);
+        std::fs::create_dir_all(fx.work.join("sub")).unwrap();
+        let line = allowed(fx.gate(Some(&rel), DISPATCH)).expect("audited");
+        assert!(line.starts_with("SEAL VERIFIED") && !line.contains("not searched"), "{line}");
+    }
+
+    // ── a declared seal answers for its own task and no other ──────────────────────────────────────────
+
+    /// T9 and T91 sealed in one row, each with its own key and object; T9's object path begins T91's.
+    fn two_sealed(name: &str) -> (Fx, String, [PathBuf; 2], [PathBuf; 2]) {
+        let fx = Fx::new(name);
+        let (k1, b1) = fx.key(&key_body());
+        let k2 = fx.keys.join("T91_key.md");
+        std::fs::write(&k2, format!("{}2. a second key\n", key_body())).unwrap();
+        let b2 = git(&fx.work, &["hash-object", "--no-filters", &k2.to_string_lossy()]);
+        let (o1, o2) = (fx.object(&fx.objs, "the_T9"), fx.object(&fx.objs, "the_T91"));
+        let rel = fx.write_row(&format!("{}\n{}", block("T9", &k1, &b1, &o1), block("T91", &k2, &b2, &o2)));
+        fx.commit(&rel);
+        fx.push();
+        (fx, rel, [o1, o2], [k1, k2])
+    }
+
+    #[test]
+    fn a_seal_for_one_task_refuses_a_dispatch_that_points_at_another_sealed_task() {
+        let (fx, rel, objs, keys) = two_sealed("other");
+        for (kind, path) in [("object", &objs[1]), ("key", &keys[1])] {
+            let text = format!("look at {} and say what is wrong", path.display());
+            let msg = refused(fx.gate(Some(&format!("{rel}#T9")), &text), "POINTS AT A SEALED TASK ITS SEAL DOES NOT NAME");
+            assert!(msg.contains(&format!("{kind} path of sealed task `T91`")) && msg.contains(&format!("{rel}#T91")), "{msg}");
+        }
+    }
+
+    #[test]
+    fn a_dispatch_that_points_at_its_own_sealed_object_goes_even_when_another_path_begins_it() {
+        let (fx, rel, objs, _) = two_sealed("own");
+        for (task, obj) in [("T9", &objs[0]), ("T91", &objs[1])] {
+            let line = allowed(fx.gate(Some(&format!("{rel}#{task}")), &format!("look at {}", obj.display()))).expect("audited");
+            assert!(line.starts_with("SEAL VERIFIED"), "{line}");
+        }
+    }
+
+    #[test]
+    fn an_object_sealed_again_in_a_second_row_does_not_refuse_its_own_dispatch() {
+        let (fx, rel, key, obj) = sealed("again");
+        let blob = git(&fx.work, &["hash-object", "--no-filters", &key.to_string_lossy()]);
+        std::fs::write(fx.work.join("exo_memory/loop/t9_second_row.md"), block("T9b", &key, &blob, &obj)).unwrap();
+        allowed(fx.gate(Some(&rel), &format!("look at {}", obj.display())));
+    }
+
     // ── the override ───────────────────────────────────────────────────────────────────────────────────
 
     #[test]
@@ -3789,7 +4243,8 @@ enum DigestVerdict {
     Refuse(String),
 }
 
-/// Every repo-relative `*.md` token in the call, first appearance order, each once. Surrounding punctuation is
+/// Every repo-relative `*.md` token in the call, first appearance order, each once, with `/` for a separator however it was
+/// written. Surrounding punctuation is
 /// trimmed, because rings write `at exo_memory/handback/x.md (uncommitted;` and the path is the token, not the prose —
 /// and so is a sentence's FULL STOP (L069): B's L060 ring wrote `filed: exo_memory/handback/p-l060-….md. Changed: …`,
 /// the old trim kept the `.` a path may contain, the token ended `.md.`, and the ring hashed the next `.md` instead.
@@ -3799,10 +4254,11 @@ fn pointers_in(text: &str) -> Vec<String> {
     for t in text.split_whitespace() {
         let t = t
             .trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '/' && c != '.' && c != '_' && c != '-')
-            .trim_end_matches('.');
+            .trim_end_matches('.')
+            .replace('\\', "/");
         let low = t.to_ascii_lowercase();
-        if low.ends_with(".md") && t.contains('/') && !low.contains("://") && !out.iter().any(|o| o == t) {
-            out.push(t.to_string());
+        if low.ends_with(".md") && t.contains('/') && !low.contains("://") && !out.contains(&t) {
+            out.push(t);
         }
     }
     out
@@ -3894,39 +4350,128 @@ fn without_sources(text: &str) -> String {
     out.join("\n")
 }
 
-/// Remove every digest the PANE supplied, and say how many were removed. A digest word (`sha256`, `sha-256`, `sha1`,
-/// `git-blob`) takes its following hex token with it, so a stale value cannot survive as a bare 64-hex string.
-fn strip_supplied_digests(text: &str) -> (String, usize) {
-    const WORDS: [&str; 4] = ["sha256", "sha-256", "sha1", "git-blob"];
-    let hexish = |t: &str| {
-        let core = t.trim_matches(|c: char| !c.is_ascii_alphanumeric());
-        core.len() >= 7 && core.chars().all(|c| c.is_ascii_hexdigit())
-    };
-    let mut removed = 0;
-    let mut out: Vec<String> = Vec::new();
-    for line in text.replace("\r\n", "\n").split('\n') {
-        let low = line.to_ascii_lowercase();
-        if !WORDS.iter().any(|w| low.contains(w)) {
-            out.push(line.to_string());
+/// The digest words, and how many hex characters a whole value of each has.
+const DIGEST_WORDS: [(&str, usize); 4] = [("sha256", 64), ("sha-256", 64), ("sha1", 40), ("git-blob", 40)];
+const DIGEST_GONE: &str = "[digest removed — the pane's, not the ring's]";
+
+fn token_core(t: &str) -> &str {
+    t.trim_matches(|c: char| !c.is_ascii_alphanumeric())
+}
+
+/// Does the token name a file or a folder: a separator with something other than digest words around it, or a file extension?
+fn names_a_path(tok: &str) -> bool {
+    let t = token_core(tok);
+    let word = |s: &str| DIGEST_WORDS.iter().any(|(w, _)| token_core(s).eq_ignore_ascii_case(w));
+    let split = t.contains(['/', '\\']) && !t.split(['/', '\\']).all(word);
+    split || t.rsplit_once('.').map_or(false, |(stem, ext)| {
+        !stem.is_empty() && ext.len() <= 5 && ext.starts_with(|c: char| c.is_ascii_alphabetic()) && ext.chars().all(|c| c.is_ascii_alphanumeric())
+    })
+}
+
+/// Where a digest word is USED in the token, not merely part of a path's name: the byte to cut from, what follows the word, and
+/// the length of its value. A path joined to the word (`x.md:sha256:…`) is cut after the path; a word glued into any other token
+/// takes the whole token.
+fn digest_use(tok: &str) -> Option<(usize, &str, usize)> {
+    let low = tok.to_ascii_lowercase();
+    let core_end = low.trim_end_matches(|c: char| !c.is_ascii_alphanumeric()).len();
+    let path = names_a_path(tok);
+    let glued = |c: Option<char>| c.map_or(false, |c| c.is_alphanumeric() || matches!(c, '-' | '_' | '.' | '/' | '\\'));
+    let mut uses: Vec<(usize, &str, usize)> = Vec::new();
+    for (w, len) in DIGEST_WORDS {
+        for (i, _) in low.match_indices(w) {
+            let end = i + w.len();
+            let before = glued(low[..i].chars().next_back());
+            if path && (before || (end < core_end && glued(low[end..].chars().next()))) {
+                continue;
+            }
+            let cut = if before || token_core(&tok[..i]).is_empty() { 0 } else { i };
+            uses.push((cut, &tok[end..], len));
+        }
+    }
+    uses.into_iter().min_by_key(|(cut, _, _)| *cut)
+}
+
+/// The token with every whole sha256 in it replaced, and how many there were. Sixty-four hex characters that are part of a path's
+/// name are not one.
+fn without_sha256(tok: &str) -> (String, usize) {
+    let b = tok.as_bytes();
+    let alnum = |i: usize| b.get(i).map_or(false, |c| c.is_ascii_alphanumeric());
+    let (mut out, mut n, mut kept, mut i) = (String::new(), 0, 0, 0);
+    while i < b.len() {
+        if !alnum(i) {
+            i += 1;
             continue;
         }
-        // Only a line that names a digest is rewritten; every other line keeps its own spacing.
-        let mut toks: Vec<String> = Vec::new();
-        let mut drop_next_hex = false;
-        for tok in line.split_whitespace() {
-            let lt = tok.to_ascii_lowercase();
-            if WORDS.iter().any(|w| lt.contains(w)) {
-                removed += 1;
-                drop_next_hex = true;
-                toks.push("[digest removed — the pane's, not the ring's]".to_string());
-                continue;
-            }
-            if std::mem::take(&mut drop_next_hex) && hexish(tok) {
-                continue;
-            }
-            toks.push(tok.to_string());
+        let from = i;
+        while alnum(i) {
+            i += 1;
         }
-        out.push(toks.join(" "));
+        let sep = |j: usize| matches!(b.get(j), Some(b'/' | b'\\'));
+        let joint = |j: usize| matches!(b.get(j), Some(b'-' | b'_' | b'.'));
+        let in_name = (from > 0 && (sep(from - 1) || (from > 1 && joint(from - 1) && alnum(from - 2)))) || sep(i) || (joint(i) && alnum(i + 1));
+        if i - from == 64 && b[from..i].iter().all(|c| c.is_ascii_hexdigit()) && !in_name {
+            out.push_str(&tok[kept..from]);
+            out.push_str(DIGEST_GONE);
+            kept = i;
+            n += 1;
+        }
+    }
+    out.push_str(&tok[kept..]);
+    (out, n)
+}
+
+/// Remove every digest the PANE supplied, and say how many were removed. A digest word takes its value with it: the hex that
+/// follows it at once or through `=`, `:`, `is` and their like, or a whole value (as many characters as that digest has) that
+/// follows through the words and the path that say what it is of. A whole sha256 is removed wherever it stands. A commit id
+/// anywhere else is prose the reader needs and stays, and so does a path whose name carries a digest word.
+fn strip_supplied_digests(text: &str) -> (String, usize) {
+    const EQUALS: [&str; 9] = ["=", ":", "==", ":=", "->", "→", "is", "was", "id"];
+    const OF: [&str; 11] = ["of", "for", "the", "a", "file", "its", "my", "this", "digest", "hash", "value"];
+    let is_hex = |t: &str| t.len() >= 7 && t.chars().all(|c| c.is_ascii_hexdigit());
+    let ends_clause = |t: &str| t.ends_with([';', '.']);
+    let mut removed = 0;
+    let mut out: Vec<String> = Vec::new();
+    // A digest word still waiting for its value: the value's whole length, and whether a shortened one is still believable.
+    let mut waiting: Option<(usize, bool)> = None;
+    for line in text.replace("\r\n", "\n").split('\n') {
+        // Only a line that loses a digest is rewritten; every other line keeps its own spacing.
+        let (mut toks, mut touched): (Vec<String>, bool) = (Vec::new(), false);
+        for tok in line.split_whitespace() {
+            if let Some((len, short)) = waiting.take() {
+                let core = token_core(tok);
+                if is_hex(core) && (short || core.len() == len) {
+                    touched = true;
+                    continue;
+                }
+                let t = tok.to_ascii_lowercase();
+                let t = if t.len() > 1 { t.trim_end_matches(':') } else { t.as_str() };
+                if EQUALS.contains(&t) {
+                    waiting = Some((len, short));
+                } else if !ends_clause(tok) && (core.is_empty() || OF.contains(&t) || names_a_path(tok)) {
+                    waiting = Some((len, false));
+                }
+            }
+            if let Some((cut, rest, len)) = digest_use(tok) {
+                removed += 1;
+                touched = true;
+                if cut > 0 {
+                    toks.push(tok[..cut].to_string());
+                }
+                toks.push(DIGEST_GONE.to_string());
+                let has_value = rest.split(|c: char| !c.is_ascii_alphanumeric()).any(|p| is_hex(p));
+                waiting = if has_value || ends_clause(rest) { None } else { Some((len, !rest.ends_with(','))) };
+                continue;
+            }
+            let (tok, n) = without_sha256(tok);
+            removed += n;
+            touched |= n > 0;
+            toks.push(tok);
+        }
+        // Only a line that ends on `:` or `=` gives its value on the next one.
+        if !line.trim_end().ends_with([':', '=']) {
+            waiting = None;
+        }
+        out.push(if touched { toks.join(" ") } else { line.to_string() });
     }
     (out.join("\n"), removed)
 }
@@ -4062,8 +4607,13 @@ fn digest_gate(
             if let Some(older) = over {
                 from.push_str(&format!(", the newer of two copies ({older} holds an older one)"));
             }
-            if !fetched && (rf == "origin/main" || over == Some("origin/main")) {
-                from.push_str("; origin was not fetched, so origin/main is the cached ref");
+            if !fetched {
+                from.push_str("; origin was not fetched, so ");
+                from.push_str(if rf == "origin/main" || over == Some("origin/main") {
+                    "origin/main is the cached ref"
+                } else {
+                    "a copy pushed since the last fetch is not seen"
+                });
             }
             (id, len, from)
         }
@@ -4609,6 +5159,95 @@ mod digest_at_ring_tests {
         assert!(!d.text.to_lowercase().contains("sha256"), "the pane's digest WORD survived: {}", d.text);
     }
 
+    const HEX64: &str = "1F3AC4D9E5B6C7A8091A2B3C4D5E6F7081920A1B2C3D4E5F60718293A4B5C6D7";
+    const COMMIT: &str = "18101a870c6f2e9d4b7a5038e1f6c2d9b8a70534";
+
+    /// A digest word in a file's name is part of the name.
+    #[test]
+    fn a_path_whose_name_carries_a_digest_word_is_still_the_pointer() {
+        for p in ["exo_memory/handback/p-git-blob-fix-A_2026-09-20.md", "exo_memory/handback/sha256_notes.md", "exo_memory/sha1/p-x.md"] {
+            for ring in [format!("Hand-back: {p}\nNEXT: x"), format!("(see {p}); done\nNEXT: x"), format!("at `{p}`.\nNEXT: x")] {
+                assert_eq!(strip_supplied_digests(&ring), (ring.clone(), 0));
+            }
+            let root = fixture(p, "hello\n");
+            let d = delivered(digest_gate(&format!("Hand-back: {p}\nNEXT: x"), Some(&root), &mut untracked));
+            assert!(d.text.contains(&format!("git-blob {BLOB} — {p},")), "{}", d.text);
+        }
+    }
+
+    #[test]
+    fn a_digest_beside_a_path_is_removed_and_the_path_kept() {
+        let p = "exo_memory/handback/p-git-blob-fix-A_2026-09-20.md";
+        for ring in [
+            format!("{p} sha256 {STALE}"),
+            format!("{p} (sha256:{STALE})"),
+            format!("{p}:sha256:{STALE}"),
+            format!("{p},sha256={STALE}"),
+            format!("sha256 of {p}: {STALE}"),
+            format!("git-blob of {p}: {BLOB}"),
+            format!("{STALE}  {p}"),
+        ] {
+            let (out, n) = strip_supplied_digests(&ring);
+            assert!(!out.contains(STALE) && !out.contains(BLOB), "{ring} -> {out}");
+            assert_eq!(pointer_in(&out).as_deref(), Some(p), "{ring} -> {out}");
+            assert_eq!(n, 1, "{ring} -> {out}");
+        }
+    }
+
+    #[test]
+    fn a_digest_is_removed_whatever_joins_it_to_its_word() {
+        for (word, hex) in [("sha256", STALE), ("SHA-256", HEX64), ("sha1", BLOB), ("git-blob", BLOB), ("git-blob", "ce01362")] {
+            for join in [" ", " = ", " is ", ": ", " := ", " -> ", "=", ":", ":\n", " =\n  "] {
+                let (out, n) = strip_supplied_digests(&format!("the {word}{join}{hex}, as filed"));
+                assert!(!out.contains(hex), "{word}{join:?}: {out}");
+                assert_eq!(n, 1, "{word}{join:?}: {out}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_whole_sha256_is_removed_wherever_it_stands() {
+        for ring in [format!("filed\n{STALE}\nNEXT: x"), format!("sha256 of the copy I had read before: {HEX64}"), format!("two: `{STALE}`, ({HEX64}).")] {
+            let (out, n) = strip_supplied_digests(&ring);
+            assert!(!out.contains(STALE) && !out.contains(HEX64), "{ring} -> {out}");
+            assert!(n >= 1, "{out}");
+        }
+    }
+
+    /// A commit id is not a digest of the hand-back, and the reader needs it.
+    #[test]
+    fn a_commit_id_in_the_prose_survives_beside_a_digest() {
+        for c in [COMMIT, "18101a870"] {
+            for ring in [
+                format!("landed as {c}; git-blob {BLOB}"),
+                format!("git-blob {BLOB}, landed as {c}"),
+                format!("git-blob:{BLOB} {c} is the commit"),
+                format!("no sha256 — {c} is the commit"),
+                format!("the git-blob at commit {c} is the ring's to say"),
+                format!("no git-blob; {c} is the commit"),
+                format!("the ring says the git-blob\n{c} is the commit"),
+                format!("BASE: C:/w/git-blob-fix {c}"),
+            ] {
+                let (out, _) = strip_supplied_digests(&ring);
+                assert!(out.contains(c), "{ring} -> {out}");
+                assert!(!out.contains(BLOB), "{ring} -> {out}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_name_made_of_sixty_four_hex_characters_is_kept_inside_a_path() {
+        for ring in [format!("kept at dev/{STALE}.md"), format!("kept at dev/{STALE}/x.md"), format!("kept at dev/run_{STALE}.log")] {
+            assert_eq!(strip_supplied_digests(&ring), (ring.clone(), 0));
+        }
+    }
+
+    #[test]
+    fn lines_with_no_digest_keep_their_own_spacing() {
+        let ring = "  a   table | row\n\n\tindented, commit 18101a870\nNEXT:  x";
+        assert_eq!(strip_supplied_digests(&format!("{ring}\nsha256 {STALE}")).0.rsplit_once('\n').unwrap().0, ring);
+    }
+
     #[test]
     fn the_ring_computes_from_the_file_the_pointer_names() {
         let root = fixture("exo_memory/handback/p-x-A_2026-09-20.md", "hello\n");
@@ -4986,6 +5625,43 @@ mod digest_committed_tests {
         };
         let line = d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("");
         assert!(line.contains(&"a".repeat(40)) && line.contains("not fetched"), "a cached ref was certified as fetched at ring: {line}");
+    }
+
+    /// The digest line and the audit line for RING, with an origin that cannot be reached.
+    fn unreachable(fx: &Fx) -> [String; 2] {
+        git(&fx.shared, &["remote", "set-url", "origin", &fx.shared.join("no-such-origin.git").to_string_lossy()]);
+        match digest_gate_at(RING, Some(&fx.shared)) {
+            DigestVerdict::Deliver(d) => [d.text.lines().find(|l| l.contains(DIGEST_MARK)).unwrap_or("").to_string(), d.audit.unwrap_or_default()],
+            DigestVerdict::Refuse(m) => panic!("refused, expected delivery: {m}"),
+        }
+    }
+
+    #[test]
+    fn a_copy_only_in_head_says_origin_was_not_fetched_on_the_line_and_in_the_audit() {
+        let fx = Fx::new();
+        commit(&fx.shared, P, PUSHED);
+        for said in unreachable(&fx) {
+            assert!(said.contains(&blob_of(PUSHED)) && said.contains("HEAD"), "control: HEAD's copy was hashed: {said}");
+            assert!(said.contains("origin was not fetched"), "{said}");
+        }
+    }
+
+    #[test]
+    fn a_cached_origin_main_says_it_was_not_fetched_on_the_line_and_in_the_audit() {
+        let fx = Fx::new();
+        fx.land(PUSHED);
+        git(&fx.shared, &["fetch", "--quiet", "origin", "main"]);
+        for said in unreachable(&fx) {
+            assert!(said.contains(&blob_of(PUSHED)) && said.contains("origin was not fetched"), "{said}");
+        }
+    }
+
+    #[test]
+    fn a_fetched_origin_is_not_said_to_be_unfetched() {
+        let fx = Fx::new();
+        commit(&fx.shared, P, PUSHED);
+        let line = fx.line();
+        assert!(line.contains(&blob_of(PUSHED)) && !line.contains("not fetched"), "{line}");
     }
 
     #[test]
@@ -6276,6 +6952,17 @@ mod third_place_mount_tests {
         assert_eq!(tools(&server(Some(THIRD_PLACE_MOUNT))), vec!["call_librarian".to_string()]);
     }
 
+    /// What the server answers with, asked the way a client's list and call are answered. The row above reads the list the connection was
+    /// given; this one reads the list its handler uses.
+    #[test]
+    fn a_connection_answers_with_the_verbs_it_was_given_and_no_others() {
+        let has = |s: &ConsonanceMcp, n: &str| ServerHandler::get_tool(s, n).is_some();
+        let (third, pane) = (server(Some(THIRD_PLACE_MOUNT)), server(Some("C")));
+        assert!(has(&third, "call_librarian") && has(&pane, "read_board"), "control: both answer with their own");
+        let extra: Vec<String> = tools(&pane).into_iter().filter(|n| n != "call_librarian" && has(&third, n)).collect();
+        assert!(extra.is_empty(), "the one-verb connection answers with: {extra:?}");
+    }
+
     /// Control: a pane's lettered mount still carries every verb, call_librarian among them.
     #[test]
     fn a_lettered_mount_is_unchanged() {
@@ -6418,14 +7105,14 @@ mod harmonia_mount_tests {
         assert_ne!(config_path_harmonia(), config_path());
     }
 
-    /// The server writes that file naming `/mcp/harmonia`, and mounts that route with the Harmonia identity. Without the route the
+    /// The server writes that file naming Harmonia's own path (`seat_route`), and mounts that route with the Harmonia identity. Without the route the
     /// config would name a path nothing serves; without the file the spawn has nothing to hand the pane.
     #[test]
     fn the_server_writes_the_config_and_mounts_the_route() {
         let body = start_body();
         assert!(body.contains("std::fs::write(config_path_harmonia(), format!("), "the config is not written:\n{body}");
-        assert!(body.contains("/mcp/{HARMONIA_MOUNT}\\\""), "the config does not name the Harmonia route");
-        assert!(body.contains("router.nest_service(&format!(\"/mcp/{HARMONIA_MOUNT}\"), make(Some(HARMONIA_MOUNT.to_string())))"),
+        assert!(body.contains("{port}{}\\\"") && body.contains("seat_route(HARMONIA_MOUNT)\n            ));"), "the config does not name the Harmonia route");
+        assert!(body.contains("router.nest_service(&seat_route(HARMONIA_MOUNT), make(Some(HARMONIA_MOUNT.to_string())))"),
             "the route is not mounted with the Harmonia identity");
     }
 
@@ -6732,7 +7419,7 @@ mod register_graph_tests {
 // of the address table; its hand-back goes by `hand_on`, through the lap's registered graph. Driven through the verbs themselves: the
 // pane is refused, the refusal tells it the one way back, and the attempt is on the board with its pointer kept.
 #[cfg(test)]
-mod retired_ring_tests {
+mod withdrawn_ring_tests {
     use super::*;
 
     fn server(identity: Option<&str>) -> ConsonanceMcp {
@@ -6822,13 +7509,17 @@ mod pull_seat_tests {
     }
 
     fn raised_at(identity: Option<&str>, target: Option<&str>) -> PullRequest {
+        raised_as(identity, target, Some("librarian"))
+    }
+
+    fn raised_as(identity: Option<&str>, target: Option<&str>, from: Option<&str>) -> PullRequest {
         let _room = BoardRoom::take();
         let (p, mut rx) = tokio::sync::mpsc::unbounded_channel();
         let (c, _) = tokio::sync::mpsc::unbounded_channel();
         let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), identity.map(|s| s.to_string()),
             Arc::new(std::sync::atomic::AtomicBool::new(false)));
         let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
-        let args = RaisePullArgs { target: target.map(|t| t.into()), kind: None, intensity: None, why: "a question for the chair".into(), from: Some("librarian".into()) };
+        let args = RaisePullArgs { target: target.map(|t| t.into()), kind: None, intensity: None, why: "a question for the chair".into(), from: from.map(|f| f.into()) };
         rt.block_on(s.raise_pull(Parameters(args))).expect("raise_pull refused");
         rx.try_recv().expect("the pull was not queued")
     }
@@ -6841,9 +7532,28 @@ mod pull_seat_tests {
     #[test]
     fn a_pull_from_a_lettered_mount_carries_the_mount_s_seat_never_the_typed_name() {
         let pr = raised(Some("Q"));
-        assert_eq!(pr.from, "librarian", "the typed name is kept for the board");
-        assert_ne!(pr.seat, "librarian", "but the seat is the mount's, never what the caller typed");
+        assert_ne!(pr.seat, "librarian", "the seat is the mount's, never what the caller typed");
         assert!(!pr.seat.is_empty(), "a lettered mount is a seat");
+    }
+
+    /// The name a pull shows on the board and in the message is the connection's. Nobody looks before a builder's pull is delivered, so
+    /// the name shown is the mount's.
+    #[test]
+    fn a_pull_shows_the_name_of_its_connection_never_the_typed_one() {
+        assert_eq!(raised(Some("Q")).from, "Q", "the typed name reached the board and the message");
+        assert_eq!(raised_as(Some("Q"), Some("M"), None).from, "Q", "a name left out is the connection's too");
+        assert_eq!(raised(Some(HARMONIA_MOUNT)).from, "harmonia");
+        assert_eq!(raised(None).from, "unattributed", "a connection with no mount has no name to show");
+    }
+
+    #[test]
+    fn the_verb_says_a_builders_hand_at_a_builder_needs_no_click() {
+        let src = include_str!("mcp.rs").replace("\r\n", "\n");
+        let head = src.split("    async fn raise_pull(").next().unwrap();
+        let said = &head[head.rfind("#[tool(description").unwrap()..];
+        for must in ["a builder's hand at another live builder is delivered with no click", "over the bound it goes to M", "the name shown is your connection's"] {
+            assert!(said.contains(must), "the verb does not say: {must}");
+        }
     }
 
     #[test]
@@ -7156,5 +7866,66 @@ mod haiku_read_tests {
         };
         let has = |s: &ConsonanceMcp| s.tool_router.list_all().iter().any(|t| t.name == "haiku_read");
         assert_eq!((has(&server(Some("C"))), has(&server(None)), has(&server(Some(THIRD_PLACE_MOUNT)))), (true, true, false));
+    }
+}
+
+/// What a caller is told: a path however it is spelled, a hand that can arrive, a delivery only once it is known.
+#[cfg(test)]
+mod said_as_it_is_tests {
+    use super::*;
+
+    #[test]
+    fn a_hand_back_named_with_backslashes_is_the_pointer() {
+        let new = "exo_memory/handback/new.md";
+        assert_eq!(pointer_in(r"filed exo_memory\handback\new.md and changed docs/README.md").as_deref(), Some(new));
+        let drive = "C:"; // apart from the path, so no machine's own path stands in the source
+        assert_eq!(pointer_in(&format!(r"filed {drive}\w\exo_memory\handback\new.md.")), Some(format!("{drive}/w/exo_memory/handback/new.md")));
+        assert_eq!(pointers_in(r"exo_memory\handback\new.md, again exo_memory/handback/new.md"), vec![new], "one file, spelled two ways");
+    }
+
+    fn raise(target: &str) -> (String, bool) {
+        let _room = super::BoardRoom::take();
+        let (p, mut rx) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), Some("Q".to_string()), Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+        let args = RaisePullArgs { target: Some(target.into()), kind: None, intensity: None, why: "look".into(), from: None };
+        let r = rt.block_on(s.raise_pull(Parameters(args))).unwrap();
+        (r.content.iter().filter_map(|c| c.as_text().map(|t| t.text.clone())).collect(), rx.try_recv().is_ok())
+    }
+
+    #[test]
+    fn a_hand_raised_at_a_seat_no_hand_reaches_is_refused_at_once() {
+        for seat in ["LIB", "librarian", crate::LIBRARIAN_SID, "Harmonia", crate::HARMONIA_SID, crate::THIRD_PLACE_SID] {
+            let (said, queued) = raise(seat);
+            assert!(!queued, "{seat}: a card he can approve and nothing can deliver");
+            assert!(said.starts_with("not raised"), "{seat}: {said}");
+        }
+        for seat in ["M", "Main", "B"] {
+            assert!(raise(seat).1, "{seat} is still reached");
+        }
+    }
+
+    #[test]
+    fn the_tool_offers_no_seat_a_hand_does_not_reach() {
+        let src = include_str!("mcp.rs").replace("\r\n", "\n");
+        let args = src.split("pub struct RaisePullArgs {").nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
+        assert!(!args.contains("or LIB (the librarian)"), "{args}");
+    }
+
+    /// The channel's far end is gone, so nothing was delivered, and the line must not say it was.
+    #[test]
+    fn the_retakes_line_says_what_became_of_the_dispatch() {
+        let room = super::BoardRoom::take();
+        std::fs::write(room.data.join("lap.jsonl"), format!("{}\n", crate::lap_holders::return_row("D9761", "panes", 1000))).unwrap();
+        let (p, _) = tokio::sync::mpsc::unbounded_channel();
+        let (c, _) = tokio::sync::mpsc::unbounded_channel();
+        let s = ConsonanceMcp::new(Arc::new(Mutex::new(VecDeque::new())), p, c, "t".to_string(), None, Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        let args = ChairInjectArgs { token: "t".into(), target: "zz-d761".into(), text: "zz-d761 probe\nNEXT: A hand_on when done".into(), seal: None, lap: Some("D9761".into()) };
+        tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap().block_on(s.chair_inject(Parameters(args))).unwrap();
+        let board = std::fs::read_to_string(room.data.join("board.jsonl")).unwrap_or_default();
+        let line = board.lines().find(|l| l.contains("retook its baton")).expect("the retake's line").to_string();
+        assert!(!line.contains("and delivers"), "{line}");
+        assert!(line.contains("chair actuator channel is down"), "{line}");
     }
 }

@@ -1,0 +1,31 @@
+diff --git a/consonance/tools/janitor.js b/consonance/tools/janitor.js
+index c3cde94b1..43c7af3ee 100644
+--- a/consonance/tools/janitor.js
++++ b/consonance/tools/janitor.js
+@@ -300,6 +300,11 @@ function oddInGit(gitDir) {
+   };
+   try { return look(gitDir, ''); } catch (_) { return '(it could not be read)'; }
+ }
++/** (e) Whether git was told not to look at a file that is on disk (assume-unchanged, skip-worktree): it calls an edit there clean. Unreadable counts. */
++function unwatched(wt) {
++  const r = git(wt, ['ls-files', '-v', '-z']);
++  return !r.ok || r.out.split('\0').some((l) => /^[a-z]/.test(l) || (l[0] === 'S' && fs.existsSync(path.join(wt, l.slice(2)))));
++}
+ /** (e) What a worktree's removal needs: worktreeFacts, plus HEAD, whether it is clean (untracked files count), its ignored files, and how many of
+  *  its patches are NOT in main (`git cherry main HEAD`: a '+' line; null when git cannot say, which keeps it), and how many of its commits are
+  *  only here (`onlyHere`: in neither main nor any remote branch; cherry never counts a merge; `ownOnly`, above), and `odd`, above. Unreadable to git: { git: false }. */
+@@ -307,12 +312,12 @@ function removalFacts(wt) {
+   const f = worktreeFacts(wt);
+   if (!f.git) return f;
+   const head = git(wt, ['rev-parse', 'HEAD']).out;
+-  const st = git(wt, ['--no-optional-locks', 'status', '--porcelain', '--untracked-files=all']);   // --no-optional-locks: a plain status REWRITES the index, which made every worktree young to the next run
++  const st = git(wt, ['-c', 'core.fsmonitor=false', '--no-optional-locks', 'status', '--porcelain', '--untracked-files=all']);   // --no-optional-locks: a plain status REWRITES the index, which made every worktree young to the next run
+   const ch = f.branch ? git(wt, ['cherry', f.branch, 'HEAD']) : { ok: false, out: '' };
+   const unlanded = ch.ok ? ch.out.split('\n').filter((l) => l.startsWith('+')).length : null;
+   const only = f.branch ? git(wt, ['rev-list', '--count', 'HEAD', '--not', f.branch, '--remotes']) : { ok: false };
+   const onlyHere = only.ok && /^\d+$/.test(only.out) ? Number(only.out) : null;
+-  return { ...f, onlyHere, ownOnly: ownOnly(wt, f.gitDir), odd: oddInGit(f.gitDir), head, clean: st.ok && st.out === '', unlanded, ignored: ignoredKept(wt) };
++  return { ...f, onlyHere, ownOnly: ownOnly(wt, f.gitDir), odd: oddInGit(f.gitDir), head, clean: st.ok && st.out === '' && !unwatched(wt), unlanded, ignored: ignoredKept(wt) };
+ }
+ /** (e) The worktrees git knows of in a repository: [{ path, head, branch }], the main checkout first, as git lists it. */
+ function listWorktrees(repo) {

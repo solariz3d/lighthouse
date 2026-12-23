@@ -1,0 +1,39 @@
+running 3 tests
+test open_fault_hand_back_tests::a_builder_with_a_background_task_running_is_not_ended_at_its_hand_back ... FAILED
+test open_fault_tests::the_same_prompt_sent_twice_keeps_both_replies ... FAILED
+test open_fault_tests::a_private_rooms_connection_is_not_a_builders ... FAILED
+
+failures:
+
+---- open_fault_hand_back_tests::a_builder_with_a_background_task_running_is_not_ended_at_its_hand_back stdout ----
+
+thread 'open_fault_hand_back_tests::a_builder_with_a_background_task_running_is_not_ended_at_its_hand_back' (13752) panicked at src\warm.rs:3446:9:
+the session is ended without asking whether a task of its own still runs
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- open_fault_tests::the_same_prompt_sent_twice_keeps_both_replies stdout ----
+
+thread 'open_fault_tests::the_same_prompt_sent_twice_keeps_both_replies' (23940) panicked at src\base.rs:3428:9:
+a reply is gone from the transcript:
+❯ go on
+
+● Second: the blue window is open, and it is the longer of the two.
+
+
+
+---- open_fault_tests::a_private_rooms_connection_is_not_a_builders stdout ----
+
+thread 'open_fault_tests::a_private_rooms_connection_is_not_a_builders' (29184) panicked at src\base.rs:3395:9:
+assertion `left == right` failed
+  left: "committee"
+ right: "human"
+
+
+failures:
+    open_fault_hand_back_tests::a_builder_with_a_background_task_running_is_not_ended_at_its_hand_back
+    open_fault_tests::a_private_rooms_connection_is_not_a_builders
+    open_fault_tests::the_same_prompt_sent_twice_keeps_both_replies
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 2219 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--bin consonance`

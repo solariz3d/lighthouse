@@ -1,0 +1,28 @@
+live 2026-12-22T22:11:01.538Z: builds 0 (0.00 GB), worktrees 4 (0.15 GB), both 0.15 GB
+asof 2026-12-22T22:11:02.167Z: builds 0 (0.00 GB), worktrees 21 (0.70 GB), both 0.70 GB
+E live 2026-12-22T21:53:48.134Z: builds 0 (0.00 GB), worktrees 21 (0.72 GB), both 0.72 GB
+E asof 2026-12-22T21:53:48.577Z: builds 0 (0.00 GB), worktrees 22 (0.74 GB), both 0.74 GB
+live: in E's, not in mine: C:\consonance-scratch\c-l362c\carpark -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\e-d705\wt -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\e-d707\base -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\e-l361-glow\before -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\e-l361-load\t29 -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\e-l361-load\t30 -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\e-l361-load\t33 -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\e-l361-switch\main60 -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\e-l362-outlets\before -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\lib-arrows -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\o-l361\sunset -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\o-l361\sunset-base -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\o-l361\turbine2 -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\o-l372\t-0c34de7 -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\o-l372\t-4da9526 -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\o-l372\t-f204673 -> a live pane is working in it
+live: in E's, not in mine: C:\consonance-scratch\o-l372\wt -> a live pane is working in it
+asof: in E's, not in mine: C:\consonance-scratch\o-l361\turbine2 -> a commit only its own history names
+live, kept for "a commit only its own history names": none
+asof, kept for "a commit only its own history names": C:\consonance-scratch\o-l361\turbine2, C:\consonance-scratch\p-d707\land
+live, kept for "it could not be read": none
+asof, kept for "it could not be read": none
+live, kept for "something in it that cargo did not write": none
+asof, kept for "something in it that cargo did not write": none

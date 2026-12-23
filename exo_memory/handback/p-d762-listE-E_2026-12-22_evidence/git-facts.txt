@@ -1,0 +1,720 @@
+## a-d750-slot
+head=ee13e0308 branch=d750-slot-A
+sparse= 
+locked=
+log:
+000000000 4c016d6c7 
+4c016d6c7 4c016d6c7 reset: moving to HEAD
+4c016d6c7 ee13e0308 commit: Reply slot back in shadow: replies to the keeper no longer need a Sources: line
+n=3
+first=12-20T16:23Z
+branchlog=branch: Created from 4c016d6c7e57bde7d94cc23b4181f3d1d862515e
+not_on_any_remote=
+ignored=
+C:/consonance-scratch/a-d750-slot-evidence 
+## c-d750-tailer
+head=d4dce29be branch=d750-tailer
+sparse= 
+locked=
+log:
+000000000 4c016d6c7 
+4c016d6c7 4c016d6c7 reset: moving to HEAD
+4c016d6c7 98b38a609 commit: Keep a seat's transcript tail on the board after it goes fresh
+98b38a609 d4dce29be commit: D750 tailer: C's hand-back, evidence and map line
+n=4
+first=12-20T16:23Z
+branchlog=branch: Created from 4c016d6c7e57bde7d94cc23b4181f3d1d862515e
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+C:/consonance-scratch/c-d750-tailer-ev 
+## e-d750-review
+head=26e0df4fa branch=d750-review-E
+sparse= 
+locked=
+log:
+000000000 4c016d6c7 
+4c016d6c7 4c016d6c7 reset: moving to HEAD
+4c016d6c7 26e0df4fa commit: D750 review: adversarial read of the tailer and reply-slot changes, no blocking finding
+n=3
+first=12-20T16:47Z
+branchlog=branch: Created from 4c016d6c7e57bde7d94cc23b4181f3d1d862515e
+not_on_any_remote=
+ignored=
+C:/consonance-scratch/e-d750-review-ev 
+## a-d751-named
+head=f5a851d21 branch=d751-named
+sparse=true /consonance/tools/ /exo_memory/map/A.md /exo_memory/map/README.md /exo_memory/handback/p-d751-named-A_2026-12-20* 
+locked=
+log:
+000000000 b070cd9ee 
+b070cd9ee ac360f3ad commit: touched-tests: run the tests that read what changed, before the full check
+ac360f3ad 5800a665c commit: touched-tests: count a changed file as read from all its readers
+5800a665c f5a851d21 commit: D751 named (A): hand-back, evidence and map line for lever 4
+n=4
+first=12-20T18:51Z
+branchlog=branch: Created from b070cd9eef2e3c1f3f5e1aeca64f36114cbad015
+not_on_any_remote=
+ignored=
+C:/consonance-scratch/a-d751-named-ev 
+## b-d751-briefs
+head=6e2dd9ccd branch=d751-briefs-B
+sparse= 
+locked=
+log:
+000000000 b070cd9ee 
+b070cd9ee b070cd9ee reset: moving to HEAD
+b070cd9ee 2ca12c34d commit: Briefs: the speed lap's five levers in the chair's, the builders' and the lander's rules
+2ca12c34d 353e45184 commit: Briefs: the landing check's detail moves to BUILDING.md; harmonia's core keeps the short form
+353e45184 6e2dd9ccd commit: D751 briefs: B's hand-back and map line
+n=5
+first=12-20T20:09Z
+branchlog=branch: Created from b070cd9eef2e3c1f3f5e1aeca64f36114cbad015
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+C:/consonance-scratch/b-d751-briefs-ev 
+## c-d751-form
+head=b525f2f5e branch=d751-form
+sparse= 
+locked=
+log:
+000000000 b070cd9ee 
+b070cd9ee b070cd9ee reset: moving to HEAD
+b070cd9ee c18e7e513 commit: hand_on: a form-only red goes back to the pane, not down the red route
+c18e7e513 b525f2f5e commit: D751 form: C's hand-back and map line
+n=4
+first=12-20T18:48Z
+branchlog=branch: Created from b070cd9eef2e3c1f3f5e1aeca64f36114cbad015
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+C:/consonance-scratch/c-d751-form-ev C:/consonance-scratch/c-d751-form-target 
+## e-d751-review
+head=49972627b branch=d751-review-E
+sparse= 
+locked=
+log:
+000000000 b070cd9ee 
+b070cd9ee b070cd9ee checkout: moving from b070cd9eef2e3c1f3f5e1aeca64f36114cbad015 to d751-review-E
+b070cd9ee 49972627b commit: D751 review (E): adversarial read of levers 1, 4, 5 and the briefs; GREEN with notes
+n=3
+first=12-20T20:23Z
+branchlog=branch: Created from HEAD
+not_on_any_remote=
+ignored=
+C:/consonance-scratch/e-d751-review-ev 
+## o-d751-slots
+head=becb1a895 branch=d751-slots-O
+sparse= 
+locked=
+log:
+000000000 b070cd9ee 
+b070cd9ee b070cd9ee checkout: moving from b070cd9eef2e3c1f3f5e1aeca64f36114cbad015 to d751-slots-O
+b070cd9ee becb1a895 commit: D751 slots: measure the landing check's two halves side by side under one lock
+n=3
+first=12-20T18:49Z
+branchlog=branch: Created from HEAD
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+C:/consonance-scratch/o-d751-slots-ev 
+## a-d752-logtrim
+head=05c0a9cdb branch=d752-logtrim-A
+sparse= 
+locked=
+log:
+000000000 fa5f71b24 
+fa5f71b24 fa5f71b24 reset: moving to HEAD
+fa5f71b24 68bb6d379 commit: log-trim: honour the dream gate like every other registered hook
+68bb6d379 05c0a9cdb commit: D752 logtrim: hand-back, evidence and map line for log-trim's dream guard
+n=4
+first=12-20T23:57Z
+branchlog=branch: Created from fa5f71b24
+not_on_any_remote=
+ignored=
+C:/consonance-scratch/a-d752-logtrim-evidence 
+## a-d752-reds-a
+head=da6726737 branch=d752-reds-a-A
+sparse= 
+locked=
+log:
+000000000 ff275775e 
+ff275775e ff275775e reset: moving to HEAD
+ff275775e d8a76cf7c commit: Clear three base reds: column harmonia/, re-freeze CH-4, register log-trim's entry
+d8a76cf7c da6726737 commit: D752 reds-a hand-back: five of six base reds green, the sixth's fix named
+n=4
+first=12-20T21:19Z
+branchlog=branch: Created from ff275775ec4930ab2290c1c42ff43e0b73adf90d
+not_on_any_remote=
+ignored=
+
+## b-d752-briefs
+head=684a2326b branch=d752-briefs-B
+sparse= 
+locked=
+log:
+000000000 ff275775e 
+ff275775e ff275775e reset: moving to HEAD
+ff275775e dbbed58e2 commit: Lander core back under its 12 KB cap; owed brief and map lines
+dbbed58e2 684a2326b commit: D752 briefs: hand-back, evidence and map line
+n=4
+first=12-20T21:19Z
+branchlog=branch: Created from ff275775ec4930ab2290c1c42ff43e0b73adf90d
+not_on_any_remote=
+ignored=
+
+## c-d752-folds
+head=7313e1beb branch=d752-folds-C
+sparse= 
+locked=
+log:
+000000000 ff275775e 
+ff275775e ff275775e reset: moving to HEAD
+ff275775e b44d1cb1d commit: Fold the class 1 twin into the sources gate; pin two wirings the reviews found unpinned
+8e2c9589e 98c7d83eb commit: Hand-back D752 folds: reword two result lines that the gate read as BASE lines
+98c7d83eb 7313e1beb commit: Hand-back D752 folds: record the re-hand_on's red and why
+n=6
+first=12-20T21:19Z
+branchlog=branch: Created from ff275775ec4930ab2290c1c42ff43e0b73adf90d
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+C:/consonance-scratch/c-d752-folds-ev 
+## e-d752-review
+head=9262d9a8d branch=d752-review-E
+sparse= 
+locked=
+log:
+000000000 ff275775e 
+ff275775e ff275775e reset: moving to HEAD
+ff275775e 9262d9a8d commit: D752 review (E): gates RED on two live holes, the other four GREEN
+n=3
+first=12-20T22:33Z
+branchlog=branch: Created from ff275775ec4930ab2290c1c42ff43e0b73adf90d
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+
+## e-d752-review2
+head=f307f634e branch=d752-review2-E
+sparse= 
+locked=
+log:
+000000000 fa5f71b24 
+fa5f71b24 fa5f71b24 reset: moving to HEAD
+fa5f71b24 f307f634e commit: D752 review2: gates2 refuses a clean delete after a quoted cd; logtrim holds
+n=3
+first=12-21T00:43Z
+branchlog=branch: Created from fa5f71b24
+not_on_any_remote=
+ignored=
+C:/consonance-scratch/e-d752-review2-ev 
+## e-d752-review3
+head=4b564ea36 branch=d752-review3-E
+sparse= 
+locked=
+log:
+000000000 4b392bf21 
+4b392bf21 4b392bf21 reset: moving to HEAD
+4b392bf21 4b564ea36 commit: D752 review3: gates2 still refuses a clean delete, now via a part-quoted target
+n=3
+first=12-21T02:00Z
+branchlog=branch: Created from 4b392bf21
+not_on_any_remote=
+ignored=
+C:/consonance-scratch/e-d752-review3-ev 
+## o-d752-gates
+head=b2f90babf branch=d752-gates-O
+sparse= 
+locked=
+log:
+000000000 ff275775e 
+ff275775e ff275775e reset: moving to HEAD
+ff275775e 952af725d commit: delete-gate: split commands only outside quotes, by push-gate's own split
+952af725d ff00b9f40 commit: touched-tests: narrow main.rs by its test modules instead of "whole crate"
+ff00b9f40 b2f90babf commit: D752 gates (O): hand-back, evidence and map line
+n=5
+first=12-20T21:19Z
+branchlog=branch: Created from ff275775ec4930ab2290c1c42ff43e0b73adf90d
+not_on_any_remote=
+ignored=
+C:/consonance-scratch/o-d752-gates-ev 
+## o-d752-gates2
+head=593638f67 branch=d752-gates2-O
+sparse= 
+locked=
+log:
+000000000 fb5e663a7 
+fb5e663a7 fb5e663a7 reset: moving to HEAD
+fb5e663a7 047636694 commit: D752 gates2: delete-gate refuses what base refused again; touched-tests stops narrowing a main.rs that
+0da143512 b68e83b5e commit: D752 gates2, third order: a quoted cd no longer sends delete-gate's second reading HOME
+b68e83b5e 593638f67 commit: D752 gates2, third order: the hand-back's blob hashes, as read
+n=7
+first=12-20T23:20Z
+branchlog=branch: Created from fb5e663a7
+not_on_any_remote=
+ignored=
+C:/consonance-scratch/o-d752-gates2-ev 
+## p-d752-reds-p
+head=4cac54900 branch=d752-reds-p-P
+sparse= 
+locked=
+log:
+000000000 ff275775e 
+ff275775e ff275775e reset: moving to HEAD
+ff275775e 96ad98362 commit: Three base reds green, and the owed install-holds row
+96ad98362 4cac54900 commit: pane P: D752 reds-p hand-back, evidence and map line
+n=4
+first=12-20T21:19Z
+branchlog=branch: Created from ff275775ec4930ab2290c1c42ff43e0b73adf90d
+not_on_any_remote=
+ignored=
+C:/consonance-scratch/p-d752-reds-p-ev 
+## b-d753-card
+head=1fcb98233 branch=d753-card-B
+sparse= 
+locked=
+log:
+000000000 a7df3793f 
+a7df3793f a7df3793f reset: moving to HEAD
+a7df3793f be4c5c547 commit: D753 card: the chair's core carries a one-page graph card
+be4c5c547 1fcb98233 commit: D753 card: B's hand-back, evidence and map line
+n=4
+first=12-21T03:18Z
+branchlog=branch: Created from a7df3793f97a7bc0bfd38ee3ef65a732526758ff
+not_on_any_remote=
+ignored=
+
+## a-d755-brief
+head=ee44ee5b2 branch=d755-brief-A
+sparse= 
+locked=
+log:
+000000000 002a8bf3c 
+002a8bf3c 002a8bf3c reset: moving to HEAD
+002a8bf3c f1e3bb805 commit: BUILDING.md: registration delivers the roots; the chair no longer dispatches them
+f1e3bb805 ee44ee5b2 commit: D755 brief: hand-back, evidence and map line for the root-delivery line
+n=4
+first=12-21T03:36Z
+branchlog=branch: Created from 002a8bf3cb3d4b7c2e5f7f252a0cb55f07273d90
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+C:/consonance-scratch/a-d755-brief-evidence 
+## b-d755-wt
+head=710051eeb branch=d755-wt-B
+sparse= 
+locked=
+log:
+000000000 002a8bf3c 
+002a8bf3c 002a8bf3c reset: moving to HEAD
+002a8bf3c 710051eeb commit: D755 wt-abo (B): every a/b/o lighthouse worktree has a disposition for the laptop handoff
+n=3
+first=12-21T03:36Z
+branchlog=branch: Created from 002a8bf3cb3d4b7c2e5f7f252a0cb55f07273d90
+not_on_any_remote=
+ignored=
+
+## c-d755-wt
+head=8cc0ae61f branch=d755-wt-C
+sparse= 
+locked=
+log:
+000000000 002a8bf3c 
+002a8bf3c 002a8bf3c reset: moving to HEAD
+002a8bf3c 8cc0ae61f commit: D755 wt-c (C): set C's 27 lighthouse worktrees, each with a disposition
+n=3
+first=12-21T03:36Z
+branchlog=branch: Created from 002a8bf3cb3d4b7c2e5f7f252a0cb55f07273d90
+not_on_any_remote=
+ignored=
+C:/consonance-scratch/c-d755-wt-ev 
+## e-d755-wt
+head=775c6a577 branch=d755-wt-E
+sparse= 
+locked=
+log:
+000000000 002a8bf3c 
+002a8bf3c 002a8bf3c reset: moving to HEAD
+002a8bf3c 0480d0fa7 commit: D755 wt-ep (E): close table for the e/p lighthouse worktrees, 3 to push
+0480d0fa7 775c6a577 commit: D755 wt-ep: put the verdict alone on line 3 so the verdict gate reads it
+n=4
+first=12-21T03:36Z
+branchlog=branch: Created from 002a8bf3cb3d4b7c2e5f7f252a0cb55f07273d90
+not_on_any_remote=
+ignored=
+
+## p-d755-records
+head=c51d91818 branch=d755-records-P
+sparse= 
+locked=
+log:
+000000000 002a8bf3c 
+002a8bf3c 002a8bf3c reset: moving to HEAD
+002a8bf3c c51d91818 commit: D755 records (P): hand-back and map line for the shared checkout's records commits
+n=3
+first=12-21T03:38Z
+branchlog=branch: Created from 002a8bf3cb3d4b7c2e5f7f252a0cb55f07273d90
+not_on_any_remote=
+ignored=
+
+## c-d757-order
+head=ded07dd11 branch=c-d757-order
+sparse= 
+locked=
+log:
+000000000 1036e1e39 
+1036e1e39 1036e1e39 reset: moving to HEAD
+1036e1e39 ded07dd11 commit: haiku-reader: refuse a private path before reading the credit switch
+n=3
+first=12-21T19:08Z
+branchlog=branch: Created from 1036e1e399c355101e2bb78a2aa4eecb58e31c2e
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+
+## o-d757-forget
+head=c8e435aa9 branch=o-d757-forget
+sparse= 
+locked=
+log:
+000000000 1036e1e39 
+1036e1e39 1036e1e39 reset: moving to HEAD
+1036e1e39 c8e435aa9 commit: forget-rate: acknowledge the recognition letter's rename-with-rewrite as a departure
+n=3
+first=12-21T19:09Z
+branchlog=branch: Created from 1036e1e399c355101e2bb78a2aa4eecb58e31c2e
+not_on_any_remote=
+ignored=
+
+## p-d757-briefs
+head=c6dfd3878 branch=p-d757-briefs
+sparse= 
+locked=
+log:
+000000000 1036e1e39 
+1036e1e39 1036e1e39 reset: moving to HEAD
+1036e1e39 c6dfd3878 commit: D757 briefs: his game no longer pauses runs; the librarian intake back under its cap
+n=3
+first=12-21T19:08Z
+branchlog=branch: Created from 1036e1e399c355101e2bb78a2aa4eecb58e31c2e
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+C:/consonance-scratch/p-d757-briefs-ev 
+## a-l361s
+head=b9e3e1075 branch=a-l361-screen
+sparse= 
+locked=
+log:
+000000000 a3aa5f349 
+a3aa5f349 a3aa5f349 reset: moving to HEAD
+a3aa5f349 b9e3e1075 commit: A: L361 screen gate, the draft kept at the STOP (not pushed)
+n=3
+first=12-12T21:22Z
+branchlog=branch: Created from a3aa5f349
+not_on_any_remote=
+ignored=
+
+## c-l361p/wt
+head=e781a2562 branch=c-l361-pulse
+sparse= 
+locked=
+log:
+000000000 91ad535c5 
+91ad535c5 91ad535c5 reset: moving to HEAD
+91ad535c5 91ad535c5 reset: moving to HEAD
+91ad535c5 e781a2562 commit: install.ps1: name the pulse per machine, so -Check is clean on D and L
+n=4
+first=12-12T20:57Z
+branchlog=branch: Created from 91ad535c5
+not_on_any_remote=
+ignored=
+doc361p.js fix361p.js green.tap hb.md livecheck-base.txt livecheck.txt msg.txt red.tap red2.tap row4.js suite.tap wt 
+## a-l369harm
+head=cd37db6b3 branch=a-harmonia
+sparse= 
+locked=
+log:
+000000000 1a8195ed4 
+1a8195ed4 1a8195ed4 reset: moving to HEAD
+1a8195ed4 c15a54d7a rebase (start): checkout origin/main
+1d1062c52 1d1062c52 rebase (finish): returning to refs/heads/a-harmonia
+1d1062c52 cd37db6b3 commit: L369 Harmonia (pane A, D): the lander's core points at the last installs
+n=6
+first=12-14T16:19Z
+branchlog=branch: Created from origin/a-harmonia
+not_on_any_remote=1a8195ed4 pane A (L): L368, the lander's core for the seat named Harmonia, brief/core/harmonia.md|
+ignored=
+C:/consonance-scratch/a-l369harm-commit.txt 
+## c-l369/cm
+head=e690d4cbe branch=c-l369-coremanifest
+sparse= 
+locked=
+log:
+000000000 a3d2dda15 
+a3d2dda15 a3d2dda15 reset: moving to HEAD
+a3d2dda15 e690d4cbe commit: L369: gen-consumer ships brief/core, so the consumer tree builds again
+n=3
+first=12-14T16:05Z
+branchlog=branch: Created from a3d2dda15
+not_on_any_remote=
+ignored=
+apply-green.js apply-stage2.js b-hb.md b-msg.txt base-main c1-msg.txt c2-msg.txt cargo-green.txt cargo-green.txt.err cargo-red.txt cargo-red.txt.err cargo-run.ps1 cargo-stacked.txt cargo-stacked.txt.err cargo-trialgreen.txt cargo-trialgreen.txt.err cargo-trialred.txt cargo-trialred.txt.err cargo-trialred2.txt cargo-trialred2.txt.err ci.txt cm commit-cm.txt compare.js core-scan.js hr-green.log hr-red.log hr-stacked.log hr-trialgreen.log hr-trialred.log hr-trialred2.log out-consumer-fork-wiring.test.js.tap out-gen-consumer.build.test.js.tap out-gen-consumer.fixture-scope.test.js.tap out-gen-consumer.test.js.tap out-identity-diff.test.js.tap out-summary.txt prep.md reword.js run-tests.sh wt 
+## c-l369/wt
+head=5765fdbf2 branch=b-harmonia
+sparse= 
+locked=
+log:
+000000000 4688b00d4 
+4688b00d4 4688b00d4 reset: moving to HEAD
+4688b00d4 c15a54d7a rebase (start): checkout origin/main
+b6ddb5ada 5765fdbf2 rebase (pick): L369 Harmonia: the spawn hands it its mount, and a wake-all launch wakes it
+5765fdbf2 5765fdbf2 rebase (finish): returning to refs/heads/b-harmonia
+n=15
+first=12-14T15:32Z
+branchlog=branch: Created from origin/b-harmonia
+not_on_any_remote=0df67b9bc L368 Harmonia: her address row, her ring's route, and her tab|4688b00d4 L368 Harmonia: her address row, her ring's route, and her tab|4d7e651b9 L369 Harmonia: the spawn hands it its mount, and a wake-all launch wakes it|9155a9ad2 L369 Harmonia: a mount of its own, and the chair's reach|99636e0a0 L368 Harmonia: the address row, the ring's route, and the tab|
+ignored=!! consonance/src-tauri/gen/;
+apply-green.js apply-stage2.js b-hb.md b-msg.txt base-main c1-msg.txt c2-msg.txt cargo-green.txt cargo-green.txt.err cargo-red.txt cargo-red.txt.err cargo-run.ps1 cargo-stacked.txt cargo-stacked.txt.err cargo-trialgreen.txt cargo-trialgreen.txt.err cargo-trialred.txt cargo-trialred.txt.err cargo-trialred2.txt cargo-trialred2.txt.err ci.txt cm commit-cm.txt compare.js core-scan.js hr-green.log hr-red.log hr-stacked.log hr-trialgreen.log hr-trialred.log hr-trialred2.log out-consumer-fork-wiring.test.js.tap out-gen-consumer.build.test.js.tap out-gen-consumer.fixture-scope.test.js.tap out-gen-consumer.test.js.tap out-identity-diff.test.js.tap out-summary.txt prep.md reword.js run-tests.sh wt 
+## o-l369/wt
+head=8d3648a4a branch=o-l369-lapjson
+sparse= 
+locked=
+log:
+000000000 a8d684b1a 
+a8d684b1a a8d684b1a reset: moving to HEAD
+a8d684b1a 8d3648a4a commit: L369: only the exact name LAP.json is a lap file; a lap.json in another case holds nothing
+n=3
+first=12-14T15:32Z
+branchlog=branch: Created from a8d684b1a
+not_on_any_remote=
+ignored=
+LAP.json basecheck check.log consumers.log green2.log hb.joined hb.txt install.log l.diff l.joined lmut.js lmut.log mt_land.txt mt_main.txt red.log splice_tests.js splice_tests2.js wt 
+## a-l370core
+head=8cc50537c branch=a-l370-core
+sparse= 
+locked=
+log:
+000000000 912d7bf23 
+912d7bf23 912d7bf23 reset: moving to HEAD
+912d7bf23 020bb1ebe commit: L370 piece 7 (pane A, D): the pre-run check is two commands, and his hub counts as a game
+18b6ef9f6 8cc50537c rebase (pick): L370 piece 6 (pane A, D): Harmonia's core drops its copy of the shared block
+8cc50537c 8cc50537c rebase (finish): returning to refs/heads/a-l370-core
+n=14
+first=12-14T16:37Z
+branchlog=branch: Created from origin/main
+not_on_any_remote=020bb1ebe L370 piece 7 (pane A, D): the pre-run check is two commands, and his hub counts as a game|2f15329cc L370 piece 6 (pane A, D): one shared core in front of the builder's, the librarian's and H|3cb726166 L370 piece 7 (pane A, D): the pre-run check is two commands, and his hub counts as a game|7825a72f3 L370 piece 6 (pane A, D): Harmonia's core drops its copy of the shared block|d195367ab L370 piece 6 (pane A, D): one shared core in front of the builder's, the librarian's and H|
+ignored=!! consonance/src-tauri/gen/;
+C:/consonance-scratch/a-l370core-target 
+## a-l370read
+head=f8352b9a3 branch=detached
+sparse= 
+locked=
+log:
+000000000 f8352b9a3 
+n=1
+first=12-14T17:02Z
+branchlog=
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+C:/consonance-scratch/a-l370read-msg.txt C:/consonance-scratch/a-l370read-mut C:/consonance-scratch/a-l370read-mut.out C:/consonance-scratch/a-l370read-mut.sh C:/consonance-scratch/a-l370read-mut2 C:/consonance-scratch/a-l370read-mut2.out C:/consonance-scratch/a-l370read-mut2.sh 
+## c-l370/wt
+head=f17a0d354 branch=c-l370-premise
+sparse= 
+locked=
+log:
+000000000 912d7bf23 
+912d7bf23 912d7bf23 reset: moving to HEAD
+912d7bf23 912d7bf23 reset: moving to HEAD
+c3982c193 c3982c193 reset: moving to HEAD
+c3982c193 f17a0d354 commit: L370 piece 5: hand_on can name its graph's lap for a dispute
+n=14
+first=12-14T16:38Z
+branchlog=branch: Created from 16c110274
+not_on_any_remote=5b2f4a1f4 L370 graph piece 4: the six fixes elsewhere, so a graph lap is read, counted and cut like |
+ignored=!! consonance/src-tauri/gen/;
+base-main c1-msg.txt c2-msg.txt cargo-green.txt cargo-green.txt.err cargo-pgreen.txt cargo-pgreen.txt.err cargo-pgreen2.txt cargo-pgreen2.txt.err cargo-pred.txt cargo-pred.txt.err cargo-pred2.txt cargo-pred2.txt.err cargo-rebased.txt cargo-rebased.txt.err cargo-red.txt cargo-red.txt.err cargo-red2.txt cargo-red2.txt.err cargo-run.ps1 hb-msg.txt hb2-msg.txt hr-cargogreen.log hr-cargoreb.log hr-cargored.log hr-cargored2.log hr-jsgreen.log hr-jsreb.log hr-jsred.log hr-pgreen.log hr-pgreen2.log hr-pred.log hr-pred2.log js-green.js js-green.txt js-pred.txt js-premise.js js-rebased.txt js-red.js js-red.txt js-run.js main-green.rs map-edit.js map-premise.js mut-premise.txt mut-premise.txt.err mut-run.ps1 o-graph.rs o-main.rs p1-msg.txt p2-msg.txt premise-impl.js premise-refine.js premise.mutants.js ringslot-green.txt ringslot-red.txt route-lap.js rs-green.js rs-hb-msg.txt rs-msg.txt wt 
+## e-l370
+head=aa5579d93 branch=e-l370-gates
+sparse= 
+locked=
+log:
+000000000 912d7bf23 
+912d7bf23 912d7bf23 reset: moving to HEAD
+912d7bf23 ccdf5a55b rebase (start): checkout ccdf5a55bc69c125e67e3bd867c4cd45fd3be285
+7ce6da0a0 64b2c16ae commit: L370 piece 3: three gate tests the first mutant run showed too weak
+64b2c16ae aa5579d93 commit: L370 piece 3 fix: scope and tests are red on a checkout with uncommitted tracked changes
+n=8
+first=12-14T16:38Z
+branchlog=branch: Created from 912d7bf23
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+C:/consonance-scratch/e-l370-out 
+## o-l370/wt
+head=60f416ed8 branch=o-l370-handon
+sparse= 
+locked=
+log:
+000000000 912d7bf23 
+912d7bf23 912d7bf23 reset: moving to HEAD
+912d7bf23 4bc495aea commit: L370 piece 2: hand_on, a pane hands on a graph node by the registered graph
+2561d3332 2561d3332 rebase (finish): returning to refs/heads/o-l370-handon
+2561d3332 60f416ed8 commit: L370 hand_on: a direct delivery writes the counted graph row (C's §4)
+n=7
+first=12-14T16:38Z
+branchlog=branch: Created from 912d7bf23
+not_on_any_remote=4bc495aea L370 piece 2: hand_on, a pane hands on a graph node by the registered graph|
+ignored=!! consonance/src-tauri/gen/;
+final.out gap-green.out gap-red.out graph.rs.keep green.out green8.out greenrow.out hb.j p2.diff p2.diff.j piece8.js premise-green.out premise-green2.out premise-red.out premise-red2.out rebased.out red.out red8.out red8b.out redhold-green.out redhold-red.out redrow.out wire.js wt wt10 wt8 wt9 
+## o-l370/wt10
+head=9b29a2b8e branch=o-l370-premisecall
+sparse= 
+locked=
+log:
+000000000 ab13e0c90 
+ab13e0c90 ab13e0c90 reset: moving to HEAD
+ab13e0c90 eff114e20 commit (merge): L370: merge c-l370-premise into o-l370-redhold for hand_on's dispute call
+eff114e20 33b828ef1 commit: L370 piece 5: hand_on routes a disputed premise to MAIN with its graph's lap
+33b828ef1 9b29a2b8e commit: L370: a premise dispute in the chair's respawn gap is held, not dropped
+n=5
+first=12-14T17:08Z
+branchlog=branch: Created from ab13e0c90
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+final.out gap-green.out gap-red.out graph.rs.keep green.out green8.out greenrow.out hb.j p2.diff p2.diff.j piece8.js premise-green.out premise-green2.out premise-red.out premise-red2.out rebased.out red.out red8.out red8b.out redhold-green.out redhold-red.out redrow.out wire.js wt wt10 wt8 wt9 
+## o-l370/wt8
+head=f8352b9a3 branch=o-l370-retire
+sparse= 
+locked=
+log:
+000000000 ccdf5a55b 
+ccdf5a55b ccdf5a55b reset: moving to HEAD
+ccdf5a55b f8352b9a3 commit: L370 piece 8: the chair and the librarian retire live at lap close
+n=3
+first=12-14T16:52Z
+branchlog=branch: Created from ccdf5a55b
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+final.out gap-green.out gap-red.out graph.rs.keep green.out green8.out greenrow.out hb.j p2.diff p2.diff.j piece8.js premise-green.out premise-green2.out premise-red.out premise-red2.out rebased.out red.out red8.out red8b.out redhold-green.out redhold-red.out redrow.out wire.js wt wt10 wt8 wt9 
+## o-l370/wt9
+head=ab13e0c90 branch=o-l370-redhold
+sparse= 
+locked=
+log:
+000000000 60f416ed8 
+60f416ed8 60f416ed8 reset: moving to HEAD
+60f416ed8 24ceb6d8c commit (merge): L370: merge o-l370-retire (piece 8) into o-l370-handon for the red hold
+24ceb6d8c ab13e0c90 commit: L370: hand_on's red ring holds for a chair being started again
+n=4
+first=12-14T17:02Z
+branchlog=branch: Created from 60f416ed8
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+final.out gap-green.out gap-red.out graph.rs.keep green.out green8.out greenrow.out hb.j p2.diff p2.diff.j piece8.js premise-green.out premise-green2.out premise-red.out premise-red2.out rebased.out red.out red8.out red8b.out redhold-green.out redhold-red.out redrow.out wire.js wt wt10 wt8 wt9 
+## p-l370-base
+head=b9bd3fe9c branch=detached
+sparse= 
+locked=
+log:
+000000000 b9bd3fe9c 
+n=1
+first=12-14T17:37Z
+branchlog=
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+
+## o-l371/wt
+head=17c02b670 branch=o-l371-ringdoor
+sparse= 
+locked=
+log:
+000000000 9b29a2b8e 
+9b29a2b8e 9b29a2b8e reset: moving to HEAD
+9b29a2b8e 4177377a0 commit: L371: the ring door is pure, and a failed fresh start refuses what it held
+9fa3465c4 17c02b670 rebase (pick): L371: the ring door is pure, and a failed fresh start refuses what it held
+17c02b670 17c02b670 rebase (finish): returning to refs/heads/o-l371-ringdoor
+n=6
+first=12-14T18:06Z
+branchlog=branch: Created from 9b29a2b8e
+not_on_any_remote=4177377a0 L371: the ring door is pure, and a failed fresh start refuses what it held|
+ignored=!! consonance/src-tauri/gen/;
+green.out green2.out mut mut-rebased.out mut.out mut.sh rebased.out red.out red2.out ringdoor.js wt 
+## p-l374
+head=4eae2ca3c branch=p-l374-seatclose
+sparse= 
+locked=
+log:
+000000000 4eb1052af 
+4eb1052af 4eb1052af reset: moving to HEAD
+4eb1052af 1e5e639d1 commit: L374 red: tests for the lap-close retire, the reopen gap, the resume window, test log rows and the dim
+5a4a1d646 49c15e807 commit: L374: the plog guard's pin reads the return on the live dir, not only the call
+49c15e807 4eae2ca3c commit: L374: the command attribute back on pty_reopen, and the launch test reads the new refusal
+n=6
+first=12-14T23:33Z
+branchlog=branch: Created from 4eb1052af
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+C:/consonance-scratch/p-l374-base C:/consonance-scratch/p-l374-edit.js C:/consonance-scratch/p-l374-edit2.js C:/consonance-scratch/p-l374-edit3.js C:/consonance-scratch/p-l374-edit4.js C:/consonance-scratch/p-l374-out C:/consonance-scratch/p-l374-red 
+## p-l374-base
+head=4eb1052af branch=detached
+sparse= 
+locked=
+log:
+000000000 4eb1052af 
+n=1
+first=12-15T00:09Z
+branchlog=
+not_on_any_remote=
+ignored=
+
+## p-l374-red
+head=1e5e639d1 branch=detached
+sparse= 
+locked=
+log:
+000000000 1e5e639d1 
+n=1
+first=12-15T00:09Z
+branchlog=
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+
+## a-l397-fix
+head=468172176 branch=a-l397-fix
+sparse= 
+locked=
+log:
+000000000 3fa54a453 
+3fa54a453 3fa54a453 reset: moving to HEAD
+3fa54a453 f0496278e commit: Baseline part 2's five test fixtures; classify the continuity card's fourth catch
+73318eaf8 19aec4cbd commit: D756 round 2: give main's 14 standing path sites their verdicts; name fixtures by file:line
+19aec4cbd 468172176 commit: D756 round 2: A's hand-back records the commit and the push gate's allow
+n=6
+first=12-21T16:34Z
+branchlog=branch: Created from 3fa54a453
+not_on_any_remote=
+ignored=
+C:/consonance-scratch/a-l397-fix-evidence C:/consonance-scratch/a-l397-fix-full-update.json C:/consonance-scratch/a-l397-fix-keep14.js C:/consonance-scratch/a-l397-fix-keep5.js C:/consonance-scratch/a-l397-fix-old-baseline.json C:/consonance-scratch/a-l397-fix-private-check.js C:/consonance-scratch/a-l397-fix-r2-base.json C:/consonance-scratch/a-l397-fix-r2-full.json C:/consonance-scratch/a-l397-fix-r2-guard.txt C:/consonance-scratch/a-l397-fix-r2-old.json C:/consonance-scratch/a-l397-fix-r2-out.json C:/consonance-scratch/a-l397-fix-r2-update.log C:/consonance-scratch/a-l397-fix-relabel.bak C:/consonance-scratch/a-l397-fix-trim.js 
+## m-route
+head=8fdad9fe5 branch=m-route-harmonia
+sparse= 
+locked=
+log:
+000000000 e700a0151 
+e700a0151 e700a0151 reset: moving to HEAD
+e700a0151 8fdad9fe5 commit: Builders hand back to Harmonia, not past the lander to the librarian
+n=3
+first=12-15T00:32Z
+branchlog=branch: Created from e700a0151
+not_on_any_remote=
+ignored=!! consonance/src-tauri/gen/;
+
+## o-harmonia/wt
+head=052c801d8 branch=o-harmonia
+sparse= 
+locked=
+log:
+000000000 4ff5b9f1d 
+4ff5b9f1d 4ff5b9f1d reset: moving to HEAD
+4ff5b9f1d c15a54d7a rebase (start): checkout origin/main
+d38d7b09d 4d2bf6f49 reset: moving to origin/main
+4d2bf6f49 052c801d8 commit: L369 Harmonia, the lander's fixed seat: spawn, lap-close retire, mode-blind core intake
+n=7
+first=12-14T15:37Z
+branchlog=branch: Created from 4ff5b9f1d
+not_on_any_remote=d38d7b09d Harmonia, the lander's fixed seat: spawn and lap-close retire (unfinished; D finishes)|
+ignored=!! consonance/src-tauri/gen/;
+LAP.json final.diff final.diff.j final.out finish_edit.js green.out hb.all hb.all.j map.diff red.out wt 

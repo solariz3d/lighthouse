@@ -1,4 +1,4 @@
-# third-place-pack.ps1 — RUN ON THE LAPTOP (machine L).
+﻿# third-place-pack.ps1 — RUN ON THE LAPTOP (machine L).
 #
 # One-off migration aid, written by the librarian seat 2026-09-09 at the keeper's ask.
 # Companion: third-place-place.ps1, run on the destination.

@@ -43,6 +43,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `heavy_footsteps_low_bass_read_2026-11-13.md`: How heavy footsteps are built, and how low bass is heard and located: the read for L199's heavy stomp
 - `hub_lighting_two_modes_2026-12-12.md`: The crank-it-up plan: the hub's world as a racing dimension, lit like GT7 Scapes but abstract
 - `hub_telemetry_second_screen_2026-12-12.md`: The hub as a second-screen telemetry hub: research for L332
+- `hub_world_design_2026-12-22.md`: The hub world's design: his ideas in one place, what the stills show, and outside research (2026-12-22, D)
 - `intake_carry_cost_and_use_2026-11-25.md`: What the seats carry in full: its cost, its use, and why it fills to the cap (the Third Place on L, 2026-11-25)
 - `jev_state_and_updates_2026-11-26.md`: Jev, two months on: what the room did with it, and what changed outside (the Third Place on L, 2026-11-26)
 - `kids_channel_collation_2026-12-02.md`: Carry the Light: what the research pass changed (librarian, L, 2026-12-02 04:3x; L276 collated)

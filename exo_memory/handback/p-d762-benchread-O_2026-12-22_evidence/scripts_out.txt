@@ -1,0 +1,6 @@
+folders 546 scripts 3405 cut short false ms 1071 | same bytes in 2+ folders: 257
+run 36 folders/43; check 25 folders/30; mutate 25 folders/29; probe 22 folders/32; ring 18 folders/21; score 15 folders/16; cargo 14 folders/14; fix 13 folders/22; build 13 folders/37; trace 13 folders/13; table 13 folders/14; scan 12 folders/12; mutants 12 folders/12; abort 12 folders/12; mk 10 folders/10; scratch 9 folders/21; boardwatch 9 folders/9; peak 8 folders/8; mapedit 8 folders/8; reds 8 folders/8; rows 7 folders/10; mut 7 folders/9; ct 7 folders/7; red 7 folders/10; cmp 7 folders/7; stage 7 folders/7; editdocs 7 folders/10; series 7 folders/8; idle 7 folders/7; amend 7 folders/7; logtrim 6 folders/9; bench 6 folders/8; gpucost 6 folders/6; page 6 folders/6; fill 6 folders/6; buildinpd 6 folders/6; carsha 6 folders/6; lsstraight 6 folders/6; mkb 6 folders/12; mkc 6 folders/6; mkd 6 folders/6; mkhp 6 folders/6; mkh 6 folders/6; mkhb 6 folders/6; mkhc 6 folders/6
+
+runners 75 in folders 55 dates 2026-12-02 to 2026-12-22
+mention mutant-harness 0 | cargo 25 | node --test 60 | ids argument 40 | a baseline or control run 30 | restore 52 | lines, median 42
+by seat a:18 b:5 c:9 e:4 o:11 P:1 p:6 r:1

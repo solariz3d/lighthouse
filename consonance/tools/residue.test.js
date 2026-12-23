@@ -280,7 +280,7 @@ test('file stats attach to their own commit, not the next one', () => {
 
 /* ---------------- against the real corpus, which is the only thing that can disagree ---------------- */
 
-test('on the real repo, the bodyless doc commits do NOT land in the chair session', () => {
+test('on the real repo, the bodyless doc commits do NOT land in the chair session', (t) => {
   /* The corpus test, and the reason it exists: catch-ledger's 26 green tests missed five real
    * defects because its fixtures were canonical — a synthetic fixture agrees with the rule by
    * construction. This asserts the actual property that was got wrong, against the actual
@@ -289,11 +289,11 @@ test('on the real repo, the bodyless doc commits do NOT land in the chair sessio
   const repo = path.resolve(__dirname, '..', '..');
   let commits;
   try { commits = R.readCommits(repo, '2026-07-27T00:00:00'); }
-  catch { return; }
-  if (commits.length < 10) return;
+  catch (e) { return t.skip('git could not read the history: ' + String(e && e.message).split('\n')[0]); }
+  if (commits.length < 10) return t.skip(`only ${commits.length} commit(s) in the window; this row needs 10`);
 
   const s = R.sessions(commits);
-  if (s.byGap.length < 2) return;
+  if (s.byGap.length < 2) return t.skip(`only ${s.byGap.length} session(s) in the window; this row needs 2`);
 
   const withBodyless = s.byGap.filter(g => g.commits.some(c => c.docOnly && c.bodyLen === 0));
   const withRichDocs = s.byGap.filter(g => {

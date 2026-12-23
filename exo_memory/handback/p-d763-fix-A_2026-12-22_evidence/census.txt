@@ -1,0 +1,16 @@
+80 repositories, 197 linked worktrees read, 0 unreadable
+at the top:
+  197  commondir
+  197  gitdir
+  197  HEAD
+  197  logs
+  196  index
+  194  ORIG_HEAD
+  125  COMMIT_EDITMSG
+   30  FETCH_HEAD
+    2  config.worktree
+    2  info
+    2  AUTO_MERGE   <- not on the packet's list: t180-wt-a617, t180-wt-e602
+inside its folders:
+  197  logs/HEAD
+    2  info/sparse-checkout

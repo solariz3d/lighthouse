@@ -1,0 +1,15 @@
+ok   | index: an edit behind assume-unchanged | want kept | got kept | planned 0 | not clean
+ok   | index: an edit behind skip-worktree | want kept | got kept | planned 0 | not clean
+ok   | index: the flag is set between the plan and the act | want kept | got kept | planned 1 | act: changed since the plan
+ok   | config.worktree: status.showUntrackedFiles=no, a new file | want kept | got kept | planned 0 | not clean | git says "?? new.txt"
+ok   | config.worktree: core.ignoreStat, then a checkout and an edit | want kept | got kept | planned 0 | not clean | git says ""
+ok   | config.worktree: a file watcher that reports no change | want kept | got kept | planned 0 | not clean | git says ""
+ok   | config.worktree: core.excludesFile hides a new file | want kept | got kept | planned 0 | ignored files git would delete with it | git says ""
+ok   | sparse checkout: an edited file outside the pattern | want kept | got kept | planned 0 | not clean | git says "M big/b.txt"
+ok   | control: a plain sparse checkout still goes | want gone | got gone | planned 1
+ok   | FETCH_HEAD: a second fetched commit nothing else names | want kept | got kept | planned 0 | a commit only its own history names
+ok   | ORIG_HEAD: a commit only it names | want kept | got kept | planned 0 | a commit only its own history names
+ok   | between: a rebase stops with an autostash, made to look old | want kept | got kept | planned 1 | act: its git folder holds rebase-merge, which git does not normally keep there
+ok   | between: an unknown name appears | want kept | got kept | planned 1 | act: its git folder holds SOMETHING_NEW, which git does not normally keep there
+ok   | control: a plain old worktree goes | want gone | got gone | planned 1
+14 rows, 0 not as wanted

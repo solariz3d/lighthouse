@@ -558,6 +558,25 @@ test('BAR 1 — holder=panes and every dispatched pane has posted: the line SAYS
   s.cleanup();
 });
 
+// The round starts at the newest filing before THIS lap's first row. Counted from its newest row, another lap filed in the middle cut off
+// the dispatches made before that filing, and the line read all in while those panes still owed.
+const CHAINROW = (lap, chain, at, more = {}) => ({ lap, stage: 'chain', chain, holder: chain === 'filed' ? 'none' : 'panes', at, ...more });
+const TWO_LAPS = [CHAINROW('L899', 'filed', 500), CHAINROW('L900', 'working', 1000), CHAINROW('L901', 'working', 1250), CHAINROW('L901', 'filed', 1300), CHAINROW('L900', 'working', 1400)];
+const C3 = 'cccccccc-0000-4000-8000-000000000003', LET3 = { ...LET, [C3]: 'C' };
+test('F13 another lap filed in the middle does not drop the earlier dispatches: the two panes still owe', () => {
+  const s = store(TWO_LAPS, [DISPATCH(1100, A), DISPATCH(1200, B), DISPATCH(1450, C3), HANDBACK(1500, 'C')], { lettersMap: LET3 });
+  const r = mod().line({ ledger: s.ledger, now: 1600, dirty: 0 });
+  assert.match(r.text, /handbacks 1 of 3 \(owing A,B\)/, r.text);
+  const o = mod().owedVisit({ ledger: s.ledger, now: 1600 });
+  assert.deepStrictEqual([o.state, o.owing], ['owing', ['A', 'B']], 'the keep-warm visit reads the same round');
+  s.cleanup();
+});
+test('F13 a dispatch from before the lap opened is still the earlier round\'s', () => {
+  const s = store(TWO_LAPS, [DISPATCH(400, B), DISPATCH(1100, A), HANDBACK(1500, 'A')], { lettersMap: LET3 });
+  assert.match(mod().line({ ledger: s.ledger, now: 1600, dirty: 0 }).text, /HANDBACKS IN, NOT COLLATED — 1 of 1 \(A\)/);
+  s.cleanup();
+});
+
 test('BAR 2 — one pane has not posted: SILENT on the claim, and it names who is owed', () => {
   const s = store(WORKING(1000), [DISPATCH(1100, A), DISPATCH(1200, B), HANDBACK(1300, 'A')]);
   const r = mod().line({ ledger: s.ledger, now: 9e6, dirty: 0 });
@@ -1398,6 +1417,7 @@ const RING = 'L092 packet A (AGENTS.md + the repo description DRAFT): exo_memory
 // once at startup. `stampText` writes the file's bytes as given (a garbled stamp); `lockAt` writes a leftover
 // `stick-waiter.lock`, the proxy this reader used before the app wrote a stamp of its own.
 function writeLaunch(dir, opts) {
+  if (opts.kept !== undefined) fs.writeFileSync(path.join(dir, 'waiting-messages.json'), typeof opts.kept === 'string' ? opts.kept : JSON.stringify(opts.kept));
   if (opts.launchedAt) fs.writeFileSync(path.join(dir, 'app-started.json'), JSON.stringify({ at: new Date(opts.launchedAt).toISOString(), pid: 1 }));
   if (opts.stampText !== undefined) fs.writeFileSync(path.join(dir, 'app-started.json'), opts.stampText);
   if (opts.lockAt) fs.writeFileSync(path.join(dir, 'stick-waiter.lock'), JSON.stringify({ pid: 1, at: new Date(opts.lockAt).toISOString() }));
@@ -1458,6 +1478,86 @@ test('QUEUED — a ring that was WITHDRAWN is not printed', () => {
   assert.ok(!/QUEUED/.test(t), t);
 });
 
+// ── THE ROWS OF A CHAIR ORDER THAT WAITS ────────────────────────────────────────────────────────────────────────────
+// A chair order that cannot go at once is put in the pane's inbox with a row of its own (`ORDER WAITING`, or `HELD` behind a
+// pending cut), and the drain writes only DELIVERED for it: no `chair injected` row is ever written. The texts are the app's.
+const GIT_WHY = 'a git push is running on the pane; no Esc is sent until it ends, so it is not cut half-done. It is decided again every tick';
+const BLIND_WHY = 'the composer could not be read, and unknown waits; no Esc was sent. It goes when the composer reads empty';
+const crow = (ts, text) => ({ pane: 'chair', role: 'committee', ts, text });
+const OWAIT = (ts, sid, label, why = GIT_WHY) => crow(ts, 'ORDER WAITING -> ' + sid.slice(0, 8) + ' (1 waiting): ' + why + ': ' + label);
+const HELDROW = (ts, sid, label) => crow(ts, 'HELD -> held for ' + sid.slice(0, 8)
+  + ' (1 waiting): a hand-back cut is pending for it; this delivers when the cut is confirmed or dropped: ' + label);
+const ODONE = (ts, sid, label, fail = '') => crow(ts, 'DELIVERED -> ' + sid.slice(0, 8)
+  + ' (a waiting order, after 42 s; Esc sent, prompt back in 900 ms; the newest order wins)' + fail + ': ' + label);
+const ORDER = 'part 2: the reader and its tests';
+const orderLine = (rows, now, opts = {}) => {
+  const s = store(WORKING(1000), rows, { lettersMap: LET_WITH_LIB });
+  writeLaunch(s.dir, opts);
+  const r = mod().line({ ledger: s.ledger, now, dirty: 0 });
+  s.cleanup();
+  return r.text || '';
+};
+
+test('WAITING ORDER — an order waiting past the bound is printed, whichever row says so, and not once it is delivered or withdrawn', () => {
+  const stop = crow(T0, 'STOP WAITING -> ' + A.slice(0, 8) + ' (1 waiting): ' + BLIND_WHY + ': ' + ORDER);
+  for (const row of [OWAIT(T0, A, ORDER), OWAIT(T0, A, ORDER, BLIND_WHY), HELDROW(T0, A, ORDER), stop]) {
+    assert.match(qline([row], T0 + 6 * MIN), /QUEUED A 6m/, row.text);
+    assert.doesNotMatch(qline([row], T0 + 1 * MIN), /QUEUED/, 'an ordinary wait: ' + row.text);
+    for (const end of [ODONE, DROW, FROW, WROW]) assert.doesNotMatch(qline([row, end(T0 + 2 * MIN, A, ORDER)], T0 + 9 * MIN), /QUEUED/, row.text);
+  }
+});
+
+test('WAITING ORDER — a colon in the order\'s own text does not break its pairing', () => {
+  const t = qline([OWAIT(T0, A, 'fix: the reader: again'), DROW(T0 + 1 * MIN, A, 'fix: the reader: again'), HELDROW(T0, B, 'b: c')], T0 + 9 * MIN);
+  assert.match(t, /QUEUED B 9m/, t);
+  assert.doesNotMatch(t, /\bA 9m/, t);
+});
+
+test('WAITING ORDER — delivered from the inbox it is a dispatch: that pane owes, and the round is not all in', () => {
+  for (const [wait, done] of [[OWAIT, ODONE], [OWAIT, DROW], [OWAIT, FROW], [HELDROW, DROW], [HELDROW, ODONE]]) {
+    const rows = [DISPATCH(1100, A), wait(1150, B, ORDER), done(1200, B, ORDER), HANDBACK(1300, 'A')];
+    const t = orderLine(rows, 1400);
+    assert.match(t, /handbacks 1 of 2 \(owing B\)/, t);
+    assert.match(orderLine([...rows, HANDBACK(1350, 'B')], 1400), /HANDBACKS IN, NOT COLLATED — 2 of 2 \(A,B\)/);
+  }
+});
+
+test('WAITING ORDER — a delivery that says it is a waiting order counts though its first row was a plain QUEUED (an open dialog)', () => {
+  const t = orderLine([DISPATCH(1100, A), QROW(1150, B, 'waiting on an open dialog: a permission prompt; stamp=working', ORDER), ODONE(1200, B, ORDER), HANDBACK(1300, 'A')], 1400);
+  assert.match(t, /handbacks 1 of 2 \(owing B\)/, t);
+});
+
+test('WAITING ORDER — still waiting, its pane owes, even when it hands back the work it had before', () => {
+  for (const wait of [OWAIT, HELDROW]) {
+    const t = orderLine([DISPATCH(1100, A), wait(1150, B, ORDER), HANDBACK(1200, 'B'), HANDBACK(1300, 'A')], 1400);
+    assert.match(t, /handbacks 1 of 2 \(owing B\)/, t);
+  }
+});
+
+test('GUARD WAITING ORDER — one that was withdrawn, not written, or lost with the process that held it is no dispatch', () => {
+  const lost = orderLine([OWAIT(T0 - 9 * MIN, B, ORDER), DISPATCH(T0, A), HANDBACK(T0 + 1, 'A')], T0 + 2, { launchedAt: T0 - MIN });
+  const withdrawn = orderLine([DISPATCH(1100, A), OWAIT(1150, B, ORDER), WROW(1200, B, ORDER), HANDBACK(1300, 'A')], 1400);
+  const unwritten = orderLine([DISPATCH(1100, A), OWAIT(1150, B, ORDER), ODONE(1200, B, ORDER, ' [WRITE FAILED]'), HANDBACK(1300, 'A')], 1400);
+  for (const t of [lost, withdrawn, unwritten]) assert.match(t, /HANDBACKS IN, NOT COLLATED — 1 of 1 \(A\)/, t);
+});
+
+test('GUARD WAITING ORDER — a graph edge or the librarian\'s change held at the same doors is not the chair\'s dispatch', () => {
+  const lib = crow(1151, 'send_to_pane LIB -> B QUEUED (order waiting for ' + B.slice(0, 8) + ' — ' + GIT_WHY + '): "' + ORDER + '"');
+  const change = orderLine([DISPATCH(1100, A), OWAIT(1150, B, ORDER), lib, ODONE(1200, B, ORDER), HANDBACK(1300, 'A')], 1400);
+  const edge = '[graph:lap1 n1→n2] the packet';
+  const graph = orderLine([DISPATCH(1100, A), HELDROW(1150, B, edge), DROW(1200, B, edge), HANDBACK(1300, 'A')], 1400);
+  for (const t of [change, graph]) assert.match(t, /HANDBACKS IN, NOT COLLATED — 1 of 1 \(A\)/, t);
+});
+
+test('GUARD WAITING ORDER — the row shapes are the ones the app writes', () => {
+  const rs = require('./app-src.js').readAppSrc();
+  for (const shape of ['"ORDER WAITING -> {short} ({depth} waiting): {why}: {preview}"', '"{kind} WAITING -> {short} ({depth} waiting): {why}: {preview}"',
+    '"held for {} ({depth} waiting): a hand-back cut is pending for it; this delivers when the cut is confirmed or dropped"', '"HELD -> {said}: {preview}"',
+    '"DELIVERED -> {} (a waiting order, after {} s; {how}; the newest order wins){}: {}"', '"send_to_pane LIB -> {letter} QUEUED ({queued}): \\"{preview}\\""']) {
+    assert.ok(rs.includes(shape), 'the app no longer writes ' + shape);
+  }
+});
+
 test('QUEUED — the librarian as the receiver is printed by name, every seat included', () => {
   const t = qline([QROW(T0, LIB, 'stamp=working', RING)], T0 + 4 * MIN + 5000);
   assert.match(t, /QUEUED librarian 4m/, t);
@@ -1475,11 +1575,31 @@ test('QUEUED — behind stamp=ready but STILL waiting past the bound (5 min +) i
   assert.match(t, /QUEUED A 6m/, t);
 });
 
-test('QUEUED — a ring queued before the app last launched died with the old process, and is not printed as waiting', () => {
-  // The inbox is in memory (main.rs Inbox): a restart drops it with NO row. L's board carries two such rows (09-08, 09-14)
-  // that would otherwise print as QUEUED forever.
-  const t = qline([QROW(T0, A, 'stamp=working', RING)], T0 + 30 * MIN, { launchedAt: T0 + 10 * MIN });
-  assert.ok(!/QUEUED/.test(t), t);
+// The app keeps what was waiting in `waiting-messages.json` and gives it after a restart. So a row older than the launch still waits exactly
+// when that list holds its message; one the list does not hold is gone (the runs before the list existed, and what a restart does not keep).
+const SAVED = (sid, label, more = {}) => ({ pane: sid, text: 'x', label, queued_ms: T0, ...more });
+test('QUEUED — a ring kept across a restart and still waiting is printed, with its whole wait', () => {
+  const t = qline([QROW(T0, A, 'stamp=working', RING)], T0 + 30 * MIN, { launchedAt: T0 + 10 * MIN, kept: [SAVED(A, RING)] });
+  assert.match(t, /QUEUED A 30m/, t);
+});
+
+test('QUEUED — a ring older than the launch that the app\'s list does not hold is not printed: no list, another ring, another seat, withdrawn', () => {
+  for (const kept of [undefined, [], [SAVED(A, 'another ring')], [SAVED(B, RING)], [SAVED(A, RING, { withdrawn: true })]]) {
+    const t = qline([QROW(T0, A, 'stamp=working', RING)], T0 + 30 * MIN, { launchedAt: T0 + 10 * MIN, kept });
+    assert.ok(!/QUEUED/.test(t), JSON.stringify(kept) + ' → ' + t);
+  }
+});
+
+test('QUEUED — a list that does not parse excludes nothing: the error runs toward printing', () => {
+  for (const kept of ['[{"pane":', '{}', '']) {
+    const t = qline([QROW(T0, A, 'stamp=working', RING)], T0 + 30 * MIN, { launchedAt: T0 + 10 * MIN, kept });
+    assert.match(t, /QUEUED A 30m/, JSON.stringify(kept) + ' → ' + t);
+  }
+});
+
+test('WAITING ORDER — one kept across a restart is still a dispatch: its pane owes', () => {
+  const rows = [OWAIT(T0 - 9 * MIN, B, ORDER), DISPATCH(T0, A), HANDBACK(T0 + 1, 'A')];
+  assert.match(orderLine(rows, T0 + 2, { launchedAt: T0 - MIN, kept: [SAVED(B, ORDER)] }), /handbacks 1 of 2 \(owing B\)/);
 });
 
 test('QUEUED — with no launch stamp the same old ring IS printed: the error runs toward printing, never toward silence', () => {

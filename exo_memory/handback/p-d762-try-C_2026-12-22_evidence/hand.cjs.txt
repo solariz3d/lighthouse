@@ -1,0 +1,32 @@
+'use strict';
+// D762 try (C): the same two past jobs set up by hand (a fresh worktree each), timed.
+// usage: node hand.cjs a|b
+const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
+const REPO = 'C:/Users/nname/Desktop/lighthouse', EV = 'C:/consonance-scratch/c-d762-try-ev', job = process.argv[2];
+const t0 = Date.now(), at = (s) => console.log(((Date.now() - t0) / 1000).toFixed(1).padStart(7) + ' s  ' + s);
+const git = (d, ...a) => { const r = spawnSync('git', ['-C', d, ...a], { encoding: 'utf8', windowsHide: true }); if (r.status !== 0) throw new Error(a.join(' ') + ': ' + r.stderr); return r.stdout; };
+const wt = 'C:/consonance-scratch/c-d762-try-hand-' + job;
+if (fs.existsSync(wt)) throw new Error(wt + ' is there already');
+if (job === 'a') {
+  git(REPO, 'worktree', 'add', '--detach', '-q', wt, 'ded07dd11'); at('worktree made');
+  const rows = require(path.join(EV, 'a', 'faults.js'));
+  const run = () => { const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', 'consonance/tools/haiku-reader.test.js'], { cwd: wt, encoding: 'utf8', windowsHide: true }); return ['pass', 'fail'].map((k) => k + ' ' + (new RegExp('^# ' + k + ' (\\d+)', 'm').exec(r.stdout) || [])[1]).join(', '); };
+  at('unbroken: ' + run());
+  for (const r of Array.isArray(rows) ? rows : rows.rows) {
+    const o = Array.isArray(r) ? { name: r[0], file: r.length === 4 ? r[1] : undefined, from: r[r.length - 2], to: r[r.length - 1] } : r;
+    const p = path.join(wt, o.file || 'consonance/tools/haiku-reader.js'), was = fs.readFileSync(p, 'utf8');
+    const crlf = was.includes('\r\n'), fit = (s) => crlf ? s.replace(/\r?\n/g, '\r\n') : s;
+    let now = was; for (const s of [o, ...(o.also || [])]) { if (now.split(fit(s.from)).length !== 2) throw new Error('not one place: ' + o.name); now = now.split(fit(s.from)).join(fit(s.to)); }
+    fs.writeFileSync(p, now); at(o.name.slice(0, 50) + ': ' + run()); fs.writeFileSync(p, was);
+  }
+} else {
+  for (const [i, sha] of ['b2dd60b29', 'ea7010df0'].entries()) {
+    if (!i) git(REPO, 'worktree', 'add', '--detach', '-q', wt, sha); else { git(wt, 'checkout', '-q', '--', '.'); git(wt, 'checkout', '-q', '--detach', sha); }
+    at('tree at ' + sha);
+    fs.appendFileSync(path.join(wt, 'consonance/src-tauri/src/mcp.rs'), '\n' + fs.readFileSync(path.join(EV, 'b', 'probes.rs'), 'utf8'));
+    const r = spawnSync(path.join(os.homedir(), '.cargo/bin/cargo.exe'), ['test', '--bin', 'consonance', 'b_d739_probe'], { cwd: path.join(wt, 'consonance/src-tauri'), encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28 });
+    at(sha + ': ' + ((/^test result.*$/m.exec(r.stdout) || [])[0] || 'no result, exit ' + r.status));
+  }
+}
+git(wt, 'checkout', '-q', '--', '.');
+git(REPO, 'worktree', 'remove', '--force', wt); at('worktree removed');

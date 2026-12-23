@@ -102,15 +102,6 @@ impl NowPlaying {
         }
         s
     }
-
-    /// `3:42 / 7:23`, or just the position when the length is unknown.
-    pub fn elapsed(&self) -> String {
-        if self.duration > 0.0 {
-            format!("{} / {}", clock(self.position), clock(self.duration))
-        } else {
-            clock(self.position)
-        }
-    }
 }
 
 /// Read the current media session. `want` is the capture source's label, used to prefer the session
@@ -242,7 +233,6 @@ mod tests {
         assert_eq!(clock(f64::NAN), "--:--");
         assert_eq!(clock(-1.0), "--:--");
         let np = NowPlaying { title: "x".into(), matched: true, position: 61.0, duration: 0.0, ..Default::default() };
-        assert_eq!(np.elapsed(), "1:01", "with no length, show the position alone");
         assert!(!np.line().contains('['), "no length means no length in the line: {}", np.line());
     }
 
@@ -252,8 +242,6 @@ mod tests {
         assert_eq!(clock(9.0), "0:09");
         assert_eq!(clock(443.0), "7:23");        // the Adagio
         assert_eq!(clock(3600.0), "1:00:00");
-        let np = NowPlaying { title: "t".into(), matched: true, position: 222.0, duration: 443.0, ..Default::default() };
-        assert_eq!(np.elapsed(), "3:42 / 7:23");
     }
 
     #[test]

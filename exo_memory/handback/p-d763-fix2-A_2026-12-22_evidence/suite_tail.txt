@@ -1,0 +1,12 @@
+✔ (e) an edit that a file watcher does not report keeps the worktree (1102.6758ms)
+✔ GUARD (e) a plain sparse checkout goes, in a repository whose list of files is over a megabyte (1288.6982ms)
+✔ (e) a list of files that git cannot give keeps the worktree (1239.4728ms)
+✔ (e) a sparse file that cannot be asked after keeps the worktree (1397.411ms)
+ℹ tests 104
+ℹ suites 0
+ℹ pass 104
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113877.6735

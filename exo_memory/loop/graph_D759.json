@@ -1,0 +1,174 @@
+{
+  "lap": "D759",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "9036f9ebd0910919e62d2b62266d19da478ffeb0"
+  },
+  "nodes": [
+    {
+      "id": "messages",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d759_messages_2026-12-22.md",
+      "handback": "exo_memory/handback/p-d759-messages-A_2026-12-22.md",
+      "allow": [
+        "consonance/src-tauri/src/delivery.rs",
+        "consonance/src-tauri/src/graph.rs",
+        "consonance/src-tauri/src/waiting*.rs",
+        "consonance/src-tauri/src/main.rs",
+        "consonance/src-tauri/src/test_scratch.rs",
+        "consonance/tools/portable-paths.baseline.json",
+        "consonance/tools/*.test.js",
+        "consonance/tools/*.mutants.js",
+        "consonance/hooks/*.test.js",
+        "consonance/ui/*.test.js",
+        "dev/mutation/*.js",
+        "exo_memory/loop/read_d759_messages_2026-12-22.md"
+      ],
+      "tests": [
+        "consonance/ui/message-waiting.test.js",
+        "consonance/tools/portable-paths.test.js"
+      ]
+    },
+    {
+      "id": "seats",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d759_seats_2026-12-22.md",
+      "handback": "exo_memory/handback/p-d759-seats-B_2026-12-22.md",
+      "allow": [
+        "consonance/src-tauri/src/seats.rs",
+        "consonance/src-tauri/src/mcp.rs",
+        "consonance/src-tauri/src/main.rs",
+        "consonance/src-tauri/src/seat_alias.rs",
+        "consonance/src-tauri/src/retire.rs",
+        "consonance/src-tauri/src/pane_exit.rs",
+        "consonance/src-tauri/src/native_door.rs",
+        "consonance/src-tauri/src/test_scratch.rs",
+        "consonance/tools/portable-paths.baseline.json",
+        "consonance/tools/*.test.js",
+        "consonance/tools/*.mutants.js",
+        "consonance/hooks/*.test.js",
+        "consonance/ui/*.test.js",
+        "dev/mutation/*.js",
+        "exo_memory/loop/read_d759_seats_2026-12-22.md"
+      ],
+      "tests": [
+        "consonance/ui/pane-reopen.test.js",
+        "consonance/tools/portable-paths.test.js"
+      ]
+    },
+    {
+      "id": "closing",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d759_closing_2026-12-22.md",
+      "handback": "exo_memory/handback/p-d759-closing-C_2026-12-22.md",
+      "allow": [
+        "consonance/src-tauri/src/main.rs",
+        "consonance/src-tauri/src/close_small.rs",
+        "consonance/ui/**",
+        "consonance/launch*",
+        "consonance/restore-main*",
+        "consonance/README.md",
+        "dev/rebuild-on-close*",
+        "consonance/tools/portable-paths.baseline.json",
+        "consonance/tools/*.test.js",
+        "consonance/tools/*.mutants.js",
+        "consonance/hooks/*.test.js",
+        "consonance/ui/*.test.js",
+        "dev/mutation/*.js",
+        "exo_memory/loop/read_d759_closing_2026-12-22.md"
+      ],
+      "tests": [
+        "consonance/ui/leave.test.js",
+        "consonance/ui/pane-buttons.test.js",
+        "consonance/launch.open.test.js"
+      ]
+    },
+    {
+      "id": "files",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d759_files_2026-12-22.md",
+      "handback": "exo_memory/handback/p-d759-files-O_2026-12-22.md",
+      "allow": [
+        "consonance/src-tauri/src/base.rs",
+        "consonance/src-tauri/src/intake.rs",
+        "consonance/src-tauri/src/record.rs",
+        "consonance/src-tauri/src/sync_launch.rs",
+        "consonance/src-tauri/src/harvest_guard.rs",
+        "consonance/src-tauri/src/cochlea_service.rs",
+        "consonance/src-tauri/src/crash*.rs",
+        "consonance/src-tauri/src/main.rs",
+        "consonance/src-tauri/src/test_scratch.rs",
+        "consonance/tools/portable-paths.baseline.json",
+        "consonance/tools/*.test.js",
+        "consonance/tools/*.mutants.js",
+        "consonance/hooks/*.test.js",
+        "consonance/ui/*.test.js",
+        "dev/mutation/*.js",
+        "exo_memory/loop/read_d759_files_2026-12-22.md"
+      ],
+      "tests": [
+        "consonance/tools/portable-paths.test.js",
+        "consonance/tools/app-src.test.js"
+      ]
+    },
+    {
+      "id": "gates",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d759_gates_2026-12-22.md",
+      "handback": "exo_memory/handback/p-d759-gates-E_2026-12-22.md",
+      "allow": [
+        "consonance/src-tauri/src/graph_gates.rs",
+        "consonance/src-tauri/src/graph_register.rs",
+        "consonance/src-tauri/src/lap_holders.rs",
+        "consonance/src-tauri/src/warm.rs",
+        "consonance/src-tauri/src/cut_at_handback.rs",
+        "consonance/src-tauri/src/graph.rs",
+        "consonance/src-tauri/src/main.rs",
+        "consonance/src-tauri/src/test_scratch.rs",
+        "consonance/GATES.md",
+        "consonance/src-tauri/brief/COMMITTEE.md",
+        "consonance/src-tauri/brief/BUILDING.md",
+        "consonance/tools/portable-paths.baseline.json",
+        "consonance/tools/*.test.js",
+        "consonance/tools/*.mutants.js",
+        "consonance/hooks/*.test.js",
+        "consonance/ui/*.test.js",
+        "dev/mutation/*.js",
+        "exo_memory/loop/read_d759_gates_2026-12-22.md"
+      ],
+      "tests": [
+        "consonance/tools/portable-paths.test.js",
+        "consonance/tools/app-src.test.js"
+      ]
+    },
+    {
+      "id": "hooks",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d759_hooks_2026-12-22.md",
+      "handback": "exo_memory/handback/p-d759-hooks-P_2026-12-22.md",
+      "allow": [
+        "consonance/hooks/**",
+        "consonance/tools/**",
+        "dev/shell/**",
+        "dev/mutation/*.js",
+        "consonance/GATES.md",
+        "consonance/src-tauri/brief/BUILDING.md",
+        "exo_memory/loop/read_d759_hooks_2026-12-22.md"
+      ],
+      "tests": [
+        "consonance/hooks/push-gate.test.js",
+        "consonance/hooks/delete-gate.test.js",
+        "consonance/tools/launch-selfinstall.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "map",
+    "scope",
+    "tests",
+    "verdict"
+  ]
+}

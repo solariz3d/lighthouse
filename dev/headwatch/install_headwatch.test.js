@@ -28,14 +28,14 @@ test('the installer is pure ASCII — PowerShell 5.1 reads .ps1 as ANSI without 
   assert.deepStrictEqual(bad, [], 'non-ASCII in a .ps1 becomes mojibake and fails to parse');
 });
 
-test('the generated .vbs body is ASCII too, and written without a BOM', () => {
+test('the generated .vbs body is ASCII too, and written as UTF-16 with its mark, which wscript reads whatever the paths hold', () => {
   const m = src.match(/\$vbsBody = @"([\s\S]*?)"@/);
   assert.ok(m, 'the shim body must be a here-string this test can find');
   const body = m[1];
   for (let i = 0; i < body.length; i++) {
     assert.ok(body.charCodeAt(i) <= 126, `non-ASCII at offset ${i} of the .vbs body: wscript misreads it`);
   }
-  assert.match(src, /UTF8Encoding\]::new\(\$false\)/, 'the .vbs must be written with NO BOM');
+  assert.match(src, /WriteAllText\(\$vbs, \$vbsBody, \[System\.Text\.Encoding\]::Unicode\)/, 'wscript reads UTF-8 as ANSI, and refuses its mark');
 });
 
 test('the shim WAITS for the runner, so the scheduler cannot record success for an unwatched process', () => {

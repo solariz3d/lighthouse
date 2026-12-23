@@ -1,0 +1,24 @@
+untouched  control: use, then reset, caller has uncommitted work
+   bench: exit 0 | green       main~1   1 passed, 0 failed, 0.1 s / green       main   1 passed, 0 failed, 0.1 s / the same 1 results in every version that ran || exit 0 | cleared C:\consonance-scratch\c-d762-try-ev\reach-work\s0\benches\compare-versions\T
+REACHED    GIT_DIR set to the same repository
+   bench: exit 0 | green       main~1   1 passed, 0 failed, 0.1 s / green       main   1 passed, 0 failed, 0.1 s / the same 1 results in every version that ran
+   before {"branch":"main","head":"6393b9d","status":"","a":"module.exports = 1;"}
+   after  {"branch":"DETACHED","head":"6393b9d","status":"M a.js ;  M a.test.js ;  M b.txt","a":"module.exports = 1;"}
+REACHED    GIT_DIR + GIT_WORK_TREE set, first use
+   bench: exit 0 | green       main~1   1 passed, 0 failed, 0.1 s / results: C:\consonance-scratch\c-d762-try-ev\reach-work\s2\benches\compare-versions\T\out\2026-12-22T21-53-27-921Z
+   before {"branch":"main","head":"93d29bc","status":"M a.js ; ?? new.txt","a":"module.exports = 1; // unsaved work"}
+   after  {"branch":"DETACHED","head":"faf47e2","status":"?? new.txt","a":"module.exports = 1;"}
+untouched  GIT_DIR + GIT_WORK_TREE set, station already there
+   bench: exit 2 | refused: this station is not clean, so the last run may have left a planted fault: a.js, new.txt. Clear it: node consonance/benches/bench.js reset compare-versions
+untouched  GIT_INDEX_FILE set
+   bench: exit 2 | refused: this station is not clean, so the last run may have left a planted fault: a.js, a.test.js, b.txt. Clear it: node consonance/benches/bench.js reset compare-versions
+REACHED    tree folder is a link to a clean checkout: use
+   bench: exit 0 | green       main~1   1 passed, 0 failed, 0.1 s / results: C:\consonance-scratch\c-d762-try-ev\reach-work\s5\benches\compare-versions\T\out\2026-12-22T21-53-31-328Z
+   before {"branch":"mine","head":"061e47a","status":"","a":"module.exports = 1;"}
+   after  {"branch":"DETACHED","head":"1c2c840","status":"","a":"module.exports = 1;"}
+untouched  tree folder is a link to a checkout: reset
+   bench: exit 0 | cleared C:\consonance-scratch\c-d762-try-ev\reach-work\s5\benches\compare-versions\T
+a real pre-commit hook in a worktree (branch mine, one new file staged)
+   commit exit 128: green       main~1   1 passed, 0 failed, 0.1 s / results: C:\consonance-scratch\c-d762-try-ev\reach-work\s6\benches\compare-versions\T\out\2026-12-22T21-53-32-450Z / fatal: cannot lock ref 'HEAD': is at d362edfee92304fb0b8d53eb2cf258251551d6c5 but expected 91d657fab2025fdfa16ebc72ac1941ce1e812509
+   worktree after {"branch":"DETACHED","head":"d362edf","status":"?? b.txt ; ?? c.txt","a":"module.exports = 1;"}
+   branch mine: two < one

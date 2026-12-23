@@ -58,21 +58,18 @@ test('the tool runs and exits 0', () => {
   assert.match(r.out, /OPEN ITEMS/, 'no report produced');
 });
 
-test('when a build exists, the brief item does NOT report "never built on this machine"', () => {
+test('when a build exists, the brief item does NOT report "never built on this machine"', (t) => {
   const dir = realBuildDir();
-  if (!dir) {
-    // Honest skip rather than a vacuous pass: with no build the claim is untestable here.
-    assert.ok(true, 'no release build on this machine — nothing to assert');
-    return;
-  }
+  // A skip rather than a vacuous pass: with no build the claim is untestable here.
+  if (!dir) return t.skip('no release build on this machine — nothing to assert');
   const r = run();
   assert.doesNotMatch(r.out, /never built on this machine/,
     'a release build exists at ' + dir + ' but the tool still reports it was never built');
 });
 
-test('the brief item reaches a verdict — CLOSED or OPEN, never UNKNOWN, when a build exists', () => {
+test('the brief item reaches a verdict — CLOSED or OPEN, never UNKNOWN, when a build exists', (t) => {
   const dir = realBuildDir();
-  if (!dir) { assert.ok(true, 'no release build; skipped'); return; }
+  if (!dir) return t.skip('no release build on this machine');
   const r = run();
   // Matched on the STABLE HALF of the title, not the whole sentence. It said "briefs" and the item
   // was widened on 2026-08-25 to every bundled document — a rename this assertion should survive,

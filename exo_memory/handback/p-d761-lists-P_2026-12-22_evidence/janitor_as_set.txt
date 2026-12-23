@@ -1,0 +1,193 @@
+janitor 2026-12-22T19:41:06.340Z
+  (a) temp test folders (%TEMP%, scratch root), older than 2 days: 40 → 0.13 GB
+      kept: young 1903
+  (b) task-output logs older than 7 days, MOVED to the archive: 0 → 0.00 GB
+  (c) cargo targets in Claude scratchpads, idle over 2 days: 0 → 0.00 GB
+  (d) cargo targets of merged worktrees idle over 24 h: 0 → 0.00 GB
+  (e) worktrees REMOVED: clean, every patch in main, idle over 24 h: 0 → 0.00 GB
+      kept: not a git worktree 4
+  (f) store blobs nothing links and no young seal names: 0 → 0.00 GB
+  (g) open laps with no write for 3 days, never removed (seal them, or hold them): 6 → 12.52 GB
+      ?: e-d706 (8 d, 4.74 GB)
+      B: b-l374 (7 d, 0.64 GB)
+      O: o-harmonia (8 d, 0.64 GB), o-l369 (8 d, 0.64 GB)
+      R: r-d723 (7 d, 0.00 GB), r-l372 (7 d, 5.85 GB)
+  (g) folders with no LAP.json and no write for 3 days, never removed (adopt and seal them, or remove them by hand): 285 → 139.22 GB
+      A: 59 (22.47 GB): A-d732-ev, A-d734, A-d734-home, A-d734-verdict, A-d734-verdict-ev, A-d735-gate-ev, a-d683, a-d685, and 51 more
+      B: 37 (9.61 GB): B-d729, B-d735-red-review, B-d735-red-review-ev, B-d736-red-review-ev, b-d680, b-d682, b-d683, b-d684, and 29 more
+      C: 41 (9.28 GB): C-d729, C-d733, c-d680, c-d687, c-d688, c-d688b, c-d689, c-d690, and 33 more
+      E: 62 (34.94 GB): E-d736-trim, e-d680, e-d681, e-d690, e-d691, e-d693, e-d695, e-d696, and 54 more
+      M: 1 (0.64 GB): m-route
+      O: 33 (18.81 GB): O-d727b, O-d729, O-d735-red-ev, O-d736-red-ev, o-d680, o-d680-lane, o-d690, o-d692, and 25 more
+      P: 35 (28.12 GB): P-d732-run, P-d732-target, P-d733-run, P-d738-ui, p-d681, p-d681-land, p-d681-read, p-d687, and 27 more
+      R: 17 (15.34 GB): R-d732-run, R-d732-target, R-d733-run, r-d724-land, r-d724i, r-d725-ev, r-d725i, r-d727, and 9 more
+  worktrees OUTSIDE the worktrees folder (never removed; move or land them): 166
+      stray C:\consonance-scratch\a-d698\wt  [d698-prune]
+      stray C:\consonance-scratch\a-d727\merge  (detached 7f7a8ad1)
+      stray C:\consonance-scratch\a-d727\wt  [d727-review-A]
+      stray C:\consonance-scratch\a-d729\wt  [d729-gates-A]
+      stray C:\consonance-scratch\A-d734  [d734-hook-A]
+      stray C:\consonance-scratch\A-d734-verdict  [d734-verdict-A]
+      stray C:\consonance-scratch\a-d737-trimlog  [d737-trimlog-A]
+      stray C:\consonance-scratch\a-d739-redrow  [d739-redrow-A]
+      stray C:\consonance-scratch\a-d740-private2  [d740-private2-A]
+      stray C:\consonance-scratch\a-d741-guard  [d741-guard-A]
+      stray C:\consonance-scratch\a-d742-guard  [d742-guard-A]
+      stray C:\consonance-scratch\a-d743-stream-dot-row  [d743-stream-dot-row-A]
+      stray C:\consonance-scratch\a-d745-host-design  [d745-host-design-A]
+      stray C:\consonance-scratch\a-d749-digest  [d749-digest]
+      stray C:\consonance-scratch\a-d750-slot  [d750-slot-A]
+      stray C:\consonance-scratch\a-d751-named  [d751-named]
+      stray C:\consonance-scratch\a-d752-logtrim  [d752-logtrim-A]
+      stray C:\consonance-scratch\a-d752-reds-a  [d752-reds-a-A]
+      stray C:\consonance-scratch\a-d755-brief  [d755-brief-A]
+      stray C:\consonance-scratch\a-d759-messages  [a-d759-messages]
+      stray C:\consonance-scratch\a-d760-rec  [a-d760-rec]
+      stray C:\consonance-scratch\a-d761  [a-d761]
+      stray C:\consonance-scratch\a-d761-fix  [a-d761-fix]
+      stray C:\consonance-scratch\a-l361s  [a-l361-screen]
+      stray C:\consonance-scratch\a-l369harm  [a-harmonia]
+      stray C:\consonance-scratch\a-l370core  [a-l370-core]
+      stray C:\consonance-scratch\a-l370read  (detached f8352b9a)
+      stray C:\consonance-scratch\a-l397-fix  [a-l397-fix]
+      stray C:\consonance-scratch\b-d693\lh  (detached 81878f6a)
+      stray C:\consonance-scratch\b-d727\wt  [d727-check-B]
+      stray C:\consonance-scratch\B-d729\lighthouse  [d729-lapgraph-B]
+      stray C:\consonance-scratch\B-d735-red-review  [d735-red-review-B]
+      stray C:\consonance-scratch\b-d737-trimlog-review  [d737-trimlog-review-B]
+      stray C:\consonance-scratch\b-d738-trim2-review  [d738-trim2-review-B]
+      stray C:\consonance-scratch\b-d739-redrow-review  [d739-redrow-review-B]
+      stray C:\consonance-scratch\b-d740-private2-review  [d740-private2-review-B]
+      stray C:\consonance-scratch\b-d741-guard-review  [d741-guard-review-B]
+      stray C:\consonance-scratch\b-d742-guard-review  [d742-guard-review-B]
+      stray C:\consonance-scratch\b-d743-stream-dot-review  [d743-stream-dot-review-B]
+      stray C:\consonance-scratch\b-d745-checks  [d745-checks-B]
+      stray C:\consonance-scratch\b-d745-reads  [d745-reads-B]
+      stray C:\consonance-scratch\b-d749-text  [d749-text]
+      stray C:\consonance-scratch\b-d751-briefs  [d751-briefs-B]
+      stray C:\consonance-scratch\b-d752-briefs  [d752-briefs-B]
+      stray C:\consonance-scratch\b-d753-card  [d753-card-B]
+      stray C:\consonance-scratch\b-d755-wt  [d755-wt-B]
+      stray C:\consonance-scratch\b-d757-read4-m  (detached 71036e16)
+      stray C:\consonance-scratch\b-d759-seats  [b-d759-seats]
+      stray C:\consonance-scratch\b-d761  [b-d761]
+      stray C:\consonance-scratch\b-d761-fix  [b-d761-fix]
+      stray C:\consonance-scratch\b-l374  [b-l374-landedlive]
+      stray C:\consonance-scratch\c-d693\lh  (detached d4838d2f)
+      stray C:\consonance-scratch\c-d727\wt  [d727-hidden-C]
+      stray C:\consonance-scratch\C-d729\lighthouse  [d729-lock-C]
+      stray C:\consonance-scratch\C-d733  [d733-web-C]
+      stray C:\consonance-scratch\c-d737-libfloor  [d737-libfloor-C]
+      stray C:\consonance-scratch\c-d738-floor  [d738-floor-C]
+      stray C:\consonance-scratch\c-d740-fresh2  [d740-fresh2-C]
+      stray C:\consonance-scratch\c-d741-cut  [d741-cut-C]
+      stray C:\consonance-scratch\c-d742-cut  [d742-cut-C]
+      stray C:\consonance-scratch\c-d743-caller-row  [d743-caller-row-C]
+      stray C:\consonance-scratch\c-d745-probe-review  [d745-probe-review-C]
+      stray C:\consonance-scratch\c-d749-baton  [d749-baton]
+      stray C:\consonance-scratch\c-d750-tailer  [d750-tailer]
+      stray C:\consonance-scratch\c-d751-form  [d751-form]
+      stray C:\consonance-scratch\c-d752-folds  [d752-folds-C]
+      stray C:\consonance-scratch\c-d755-wt  [d755-wt-C]
+      stray C:\consonance-scratch\c-d757-order  [c-d757-order]
+      stray C:\consonance-scratch\c-d759-closing  [c-d759-closing]
+      stray C:\consonance-scratch\c-d760-rec  [c-d760-rec]
+      stray C:\consonance-scratch\c-d761  [c-d761]
+      stray C:\consonance-scratch\c-d761-fix  [c-d761-fix]
+      stray C:\consonance-scratch\c-l361p\wt  [c-l361-pulse]
+      stray C:\consonance-scratch\c-l369\cm  [c-l369-coremanifest]
+      stray C:\consonance-scratch\c-l369\wt  [b-harmonia]
+      stray C:\consonance-scratch\c-l370\wt  [c-l370-premise]
+      stray C:\consonance-scratch\d734-count-B  [d734-count-B]
+      stray C:\consonance-scratch\d734-prereg-C  [d734-prereg-C]
+      stray C:\consonance-scratch\e-d681\lh  [e-d681-standing-reds]
+      stray C:\consonance-scratch\e-d690\wt-lh  (detached 2cfe378f)
+      stray C:\consonance-scratch\e-d698\read  (detached 56174c7c)
+      stray C:\consonance-scratch\e-d727\wt  [d727-gates-E]
+      stray C:\consonance-scratch\e-d729\wt  [d729-board-E]
+      stray C:\consonance-scratch\e-d734\wt  [d734-control-E]
+      stray C:\consonance-scratch\E-d736-trim  [d736-trim-E]
+      stray C:\consonance-scratch\e-d737-skills\wt  [d737-skills-E]
+      stray C:\consonance-scratch\e-d738-tools  [d738-tools-E]
+      stray C:\consonance-scratch\e-d739-fresh-review  [d739-fresh-review-E]
+      stray C:\consonance-scratch\e-d739-fresh-review-ev  (detached f3ea7442)
+      stray C:\consonance-scratch\e-d740-fresh2-review  [d740-fresh2-review-E]
+      stray C:\consonance-scratch\e-d740-fresh2-review-ev  (detached 4fdb238e)
+      stray C:\consonance-scratch\e-d741-cut-review  [d741-cut-review-E]
+      stray C:\consonance-scratch\e-d741-cut-review-ev  (detached 27d84d2c)
+      stray C:\consonance-scratch\e-d742-cut-review  [d742-cut-review-E]
+      stray C:\consonance-scratch\e-d742-cut-review-ev  (detached 3e3fe966)
+      stray C:\consonance-scratch\e-d742-recall-control-wt  [d742-recall-control-E]
+      stray C:\consonance-scratch\e-d743-recall-control  [d743-recall-control-E]
+      stray C:\consonance-scratch\e-d743-recall-rerun  [d743-recall-rerun-E]
+      stray C:\consonance-scratch\e-d745-encoder-probe  [d745-encoder-probe-E]
+      stray C:\consonance-scratch\e-d749-review  [d749-review]
+      stray C:\consonance-scratch\e-d750-review  [d750-review-E]
+      stray C:\consonance-scratch\e-d751-review  [d751-review-E]
+      stray C:\consonance-scratch\e-d752-review  [d752-review-E]
+      stray C:\consonance-scratch\e-d752-review2  [d752-review2-E]
+      stray C:\consonance-scratch\e-d752-review3  [d752-review3-E]
+      stray C:\consonance-scratch\e-d755-wt  [d755-wt-E]
+      stray C:\consonance-scratch\e-d759-gates  [e-d759-gates]
+      stray C:\consonance-scratch\e-d760-rec  [e-d760-rec]
+      stray C:\consonance-scratch\e-d761  [e-d761]
+      stray C:\consonance-scratch\e-d761-fix  [e-d761-fix]
+      stray C:\consonance-scratch\e-l370  [e-l370-gates]
+      stray C:\consonance-scratch\m-route  [m-route-harmonia]
+      stray C:\consonance-scratch\o-d727\wt  [d727-fresh-O]
+      stray C:\consonance-scratch\O-d729  [d729-tools-O]
+      stray C:\consonance-scratch\o-d738-graph2  [d738-graph2-O]
+      stray C:\consonance-scratch\o-d739-gate  [d739-gate-O]
+      stray C:\consonance-scratch\o-d741-maplines  [d741-maplines-O]
+      stray C:\consonance-scratch\o-d742-records  [d742-records-O]
+      stray C:\consonance-scratch\o-d743-core  [d743-core-O]
+      stray C:\consonance-scratch\o-d745-gates  [d745-gates-O]
+      stray C:\consonance-scratch\o-d749-wake  [d749-wake]
+      stray C:\consonance-scratch\o-d751-slots  [d751-slots-O]
+      stray C:\consonance-scratch\o-d752-gates  [d752-gates-O]
+      stray C:\consonance-scratch\o-d752-gates2  [d752-gates2-O]
+      stray C:\consonance-scratch\o-d757-forget  [o-d757-forget]
+      stray C:\consonance-scratch\o-d759-files  [o-d759-files]
+      stray C:\consonance-scratch\o-d760-rec  [o-d760-rec]
+      stray C:\consonance-scratch\o-d761  [o-d761]
+      stray C:\consonance-scratch\o-d761-fix  [o-d761-fix]
+      stray C:\consonance-scratch\o-harmonia\wt  [o-harmonia]
+      stray C:\consonance-scratch\o-l369\wt  [o-l369-lapjson]
+      stray C:\consonance-scratch\o-l370\wt  [o-l370-handon]
+      stray C:\consonance-scratch\o-l370\wt10  [o-l370-premisecall]
+      stray C:\consonance-scratch\o-l370\wt8  [o-l370-retire]
+      stray C:\consonance-scratch\o-l370\wt9  [o-l370-redhold]
+      stray C:\consonance-scratch\o-l371\wt  [o-l371-ringdoor]
+      stray C:\consonance-scratch\p-d681  (detached 526f0ba6)
+      stray C:\consonance-scratch\p-d681-land  (detached 3ddfb352)
+      stray C:\consonance-scratch\p-d681-read  (detached d8a9c71c)
+      stray C:\consonance-scratch\p-d727\wt  [d727-stamp-P]
+      stray C:\consonance-scratch\p-d729  [d729-stop-P]
+      stray C:\consonance-scratch\p-d735-gate-review  [d735-gate-review-P]
+      stray C:\consonance-scratch\p-d738-g2probe  [close-d755/p-d738-g2probe]
+      stray C:\consonance-scratch\p-d738-graph2-review  [d738-graph2-review-P]
+      stray C:\consonance-scratch\P-d738-ui  [d738-ui-P]
+      stray C:\consonance-scratch\p-d739-gate-review  [d739-gate-review-P]
+      stray C:\consonance-scratch\p-d741-panel  [d741-panel-P]
+      stray C:\consonance-scratch\p-d742-recall  [d742-recall-P]
+      stray C:\consonance-scratch\p-d743-recall  [d743-recall-P]
+      stray C:\consonance-scratch\p-d745-rust  [d745-rust-P]
+      stray C:\consonance-scratch\p-d749-graphwrite  [d749-graphwrite]
+      stray C:\consonance-scratch\p-d752-reds-p  [d752-reds-p-P]
+      stray C:\consonance-scratch\p-d755-records  [d755-records-P]
+      stray C:\consonance-scratch\p-d757-briefs  [p-d757-briefs]
+      stray C:\consonance-scratch\p-d759-hooks  [p-d759-hooks]
+      stray C:\consonance-scratch\p-d760-rec  [p-d760-rec]
+      stray C:\consonance-scratch\p-d761  [p-d761]
+      stray C:\consonance-scratch\p-l370-base  (detached b9bd3fe9)
+      stray C:\consonance-scratch\p-l374  [p-l374-seatclose]
+      stray C:\consonance-scratch\p-l374-base  (detached 4eb1052a)
+      stray C:\consonance-scratch\p-l374-red  (detached 1e5e639d)
+      stray C:\Users\nname\Downloads\lh-base-d368  (detached baf850cc)
+      stray C:\Users\nname\Downloads\lh-base-d476  (detached 38b53958)
+      stray C:\Users\nname\Downloads\lh-land-d368  (detached dfe05087)
+      stray C:\Users\nname\Downloads\lh-wt-d454-e  [d454-e]
+      stray C:\Users\nname\Downloads\lh-wt-e586  [d586-e]
+  TOTAL: 0.13 GB
+  not the room's (left alone; the most common names): d632-world- 1243, d632-other- 40, d632-path- 40, d632-stay- 40, d632-digits- 25, d632-figure- 25, d632-letters- 25, asof-dummy- 17
+  DRY RUN — nothing changed. --apply to act.

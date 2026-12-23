@@ -84,6 +84,14 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
   tree over, and say so in the hand-back.
   Why: removing a worktree can delete a junction's target; t180's `reads/` was emptied that way, cause inferred
   (2026-09-28, `exo_memory/handback/p-d184-read-B_2026-09-28.md` §7).
+- Before you write a script that is not part of your change (one that breaks code to test a test, or runs tests on a base, an old commit or
+  a merge), run `node consonance/benches/bench.js find "<what you want to do>"`. A bench is one purpose with a setting for every variation
+  past jobs needed; `show <name>` lists them, `use <name>` runs it in a folder of your own seat.
+  - Your variation is missing: add it to that bench, its card and its check, not to a copy.
+  - Nothing fits, and it will be needed again: `bench.js new <group>/<name>`. It asks for the purpose and the variations.
+  - A true one-off needs none of this: a plain scratch folder.
+  Why: seven seats wrote at least 75 scripts that break code between 12-02 and 12-22, while a shared one sat tracked and unnamed
+  (2026-12-22, `exo_memory/handback/p-d762-benchread-O_2026-12-22.md`).
 - No red-first test by default. When a bug is found in your files, write the test that shows it, fix it, and watch the test
   pass; list one outside them and leave it. When a test goes red after your change, fix the implementation.
   Why: ruled 2026-12-21 (`exo_memory/loop/map_suite_speed_2026-12-21-D.md`:19-23).

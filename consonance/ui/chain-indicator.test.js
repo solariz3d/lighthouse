@@ -683,14 +683,50 @@ t('the UI actually CALLS chain_state — the command is inert until something in
     'nothing in ui/ invokes chain_state; the whole command would be dead weight');
 });
 
+/** Is `cmd` in the app's command list? The last `generate_handler![` is the real one: main.rs's own tests quote it further up. */
+function registered(rs, cmd) {
+  const from = rs.lastIndexOf('tauri::generate_handler![');
+  assert.ok(from >= 0, 'main.rs has no handler list');
+  return new RegExp('\\b' + cmd + '\\b').test(rs.slice(from, rs.indexOf('])', from)));
+}
+
+t('a command that is defined but left out of the handler list reads as not registered', () => {
+  const rs = readAppSrc(), from = rs.lastIndexOf('tauri::generate_handler![');
+  const without = rs.slice(0, from) + rs.slice(from).replace(/\bchain_state\b,?/, '');
+  assert.match(without, /fn chain_state\(\)/, 'precondition: it is still defined');
+  assert.strictEqual(registered(without, 'chain_state'), false);
+});
+
+const CHAIN_FIELDS = ['open', 'lap', 'holder', 'age_ms', 'self_reported', 'also_open', 'unreadable'];
+/** Does the app's ChainState carry this field? Read in the struct itself: other code has fields with these names. */
+const carriesField = (rs, f) => new RegExp('^\\s*(?:pub(?:\\([a-z]+\\))?\\s+)?' + f + ':', 'm').test((/\bstruct ChainState \{([\s\S]*?)\n\}/.exec(rs) || ['', ''])[1]);
+
 t('main.rs still exposes chain_state as a command with the fields this reads', () => {
   const rs = readAppSrc();
   assert.match(rs, /fn chain_state\(\)\s*->\s*ChainState/, 'the command was renamed or removed');
-  assert.match(rs, /\.invoke_handler|chain_state/, 'chain_state must be registered');
-  for (const f of ['open', 'lap', 'holder', 'age_ms', 'self_reported', 'also_open', 'unreadable']) {
-    assert.ok(new RegExp('\\b' + f + ':').test(rs), `ChainState no longer carries \`${f}\``);
+  assert.ok(registered(rs, 'chain_state'), 'chain_state must be registered');
+  for (const f of CHAIN_FIELDS) {
+    assert.ok(carriesField(rs, f), `ChainState no longer carries \`${f}\``);
   }
 });
+
+/** The app's source with one ChainState field renamed everywhere the struct is written, as a rename that still compiles would leave it. */
+function withoutField(rs, field) {
+  let out = '', at = 0;
+  for (const m of rs.matchAll(/\bChainState\s*\{/g)) {
+    if (m.index < at) continue;
+    let depth = 0, end = m.index + m[0].length - 1;
+    for (; end < rs.length; end++) { if (rs[end] === '{') depth++; else if (rs[end] === '}' && --depth === 0) break; }
+    out += rs.slice(at, m.index) + rs.slice(m.index, end).replace(new RegExp('\\b' + field + '\\b(?=\\s*[:,}])', 'g'), 'renamed_away');
+    at = end;
+  }
+  return out + rs.slice(at);
+}
+for (const f of CHAIN_FIELDS) {
+  t(`the check above sees that ChainState has lost \`${f}\``, () => {
+    assert.strictEqual(carriesField(withoutField(readAppSrc(), f), f), false, 'the field is gone from ChainState and the check still finds its name somewhere else');
+  });
+}
 
 // ---- 8b. THE TAB BAR — the four looks, driven into elements ------------------------------------
 //
@@ -1295,6 +1331,60 @@ t('graph: a red ring never attempted, a green edge, or a red ring followed by a 
 t('graph: main.rs still writes the red ring this chip reads', () => {
   const rs = readAppSrc();
   assert.ok(rs.includes('"graph-red {lap} {from}→{to} -> Main [{receipt}]'), 'the graph red ring format changed in main.rs');
+});
+
+// The graph's deliveries. Rows are filled into the Rust source's own format, so a row here cannot have a shape the app does not write.
+const EDGE_FORMAT = /format!\("(graph-edge \{lap\}(?:\\.|[^"\\])*)"\)/.exec(readAppSrc());
+const edge = (from, to, letter, at, receipt = 'Received', lap = 'T1') => {
+  assert.ok(EDGE_FORMAT, 'delivery.rs no longer writes a graph-edge row');
+  const fill = { lap, from, to, letter, receipt, preview: `[graph:${lap} ${from}→${to}] Your packet: p.md` };
+  return chair(EDGE_FORMAT[1].replace(/\\"/g, '"').replace(/\{(\w+)\}/g, (_, k) => fill[k]), T0 + at);
+};
+const handOn = (letter, rest, at) => chair(`hand_on ${letter}: ${rest}`, T0 + at);
+const outNow = (rows, letters = {}) => C.outstanding(rows, letters);
+
+t('graph: a delivered edge is a dispatch to its letter, a root\'s included, and the chip names the builder', () => {
+  const h = C.readHop(edge('n1', 'n2', 'O', 0));
+  assert.deepStrictEqual([h && h.kind, h && h.to, h && h.confirmed], ['dispatch', 'pane', true]);
+  const v = C.chainView([edge('', 'n1', 'C', 0), edge('', 'n2', 'O', 1000)], T0 + 60000, {});
+  assert.strictEqual(v.outstanding, 2);
+  assert.strictEqual(v.arrow, '-> panes C, O');
+  assert.strictEqual(C.readActor(edge('', 'n1', 'C', 0)), 'graph');
+});
+t('graph: an edge that waited in the queue still counts as out', () => {
+  assert.deepStrictEqual(outNow([edge('n1', 'n2', 'O', 0, 'DeliveredFromQueue')]).named, ['O']);
+});
+t('graph: a builder\'s onward edge closes its own dispatch and opens the next', () => {
+  assert.deepStrictEqual(outNow([edge('', 'n1', 'C', 0), edge('n1', 'n2', 'O', 1000)]).named, ['O']);
+});
+t('graph: two laps with the same node names are kept apart', () => {
+  const rows = [edge('', 'n1', 'C', 0, 'Received', 'T1'), edge('', 'n1', 'B', 1, 'Received', 'T2'), edge('n1', 'n2', 'O', 2, 'Received', 'T2')];
+  assert.deepStrictEqual(outNow(rows).named, ['C', 'O']);
+});
+t('graph: a builder that holds the next node too is still out after handing on the first', () => {
+  const rows = [edge('', 'n1', 'C', 0), edge('n1', 'n2', 'C', 1000), handOn('C', '[graph:T1 n1→n2] green [scope] -> pane C delivered [Received]', 1001)];
+  assert.deepStrictEqual(outNow(rows).named, ['C']);
+});
+t('graph: a builder whose join waits on another, or whose gate is red, has handed on and is not out', () => {
+  const rs = fs.readFileSync(path.join(__dirname, '../src-tauri/src/graph.rs'), 'utf8');
+  assert.ok(rs.includes('"hand_on {letter}: {} green; waiting on {}"'), 'graph.rs changed the waiting row');
+  assert.ok(rs.includes('format!("hand_on {letter}: {}", red_message('), 'graph.rs changed the red row');
+  const start = [edge('', 'n1', 'C', 0), edge('', 'n2', 'O', 1), edge('', 'n3', 'B', 2)];
+  const waits = handOn('C', '[graph:T1 n1→n4] green; waiting on n2', 1000);
+  const red = handOn('O', "[graph:T1 n2→Harmonia] RED — pane O's hand-back h.md was not handed on: 1 of 2 gates red.", 2000);
+  assert.deepStrictEqual(outNow([...start, waits, red]).named, ['B']);
+});
+t('graph: handing on closes the order the chair sent that builder itself', () => {
+  const rows = [DISPATCH, edge('n1', 'n2', 'O', 1000), handOn('E', '[graph:T1 n1→n2] green [scope] -> pane O delivered [Received]', 1001)];
+  assert.deepStrictEqual(outNow(rows, { 'a2122153-x': 'E' }).named, ['O']);
+});
+t('graph: the end ring closes every builder of its lap, and none of another lap', () => {
+  const rows = [edge('', 'n1', 'C', 0), edge('', 'n2', 'O', 1), edge('', 'n1', 'B', 2, 'Received', 'T2'),
+    chair('landing-ring O -> Harmonia [Received]: "[graph:T1 →Harmonia] Lap T1\'s graph passed its gates at every sink"', T0 + 1000)];
+  assert.deepStrictEqual(outNow(rows).named, ['B']);
+});
+t('graph: the librarian\'s ring to the chair does not close a builder\'s edge', () => {
+  assert.deepStrictEqual(outNow([edge('', 'n1', 'C', 0), chair(RING.text, T0 + 1000)]).named, ['C']);
 });
 
 (async () => {

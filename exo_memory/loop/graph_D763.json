@@ -1,0 +1,52 @@
+{
+ "lap": "D763",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "420e8304967a048b78f617a172bb425fbad9e1f1"
+ },
+ "nodes": [
+  {
+   "id": "fix2",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d763_fix2_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d763-fix2-A_2026-12-22.md",
+   "allow": [
+    "consonance/**",
+    "exo_memory/**"
+   ],
+   "tests": [
+    "consonance/tools/janitor.test.js"
+   ]
+  },
+  {
+   "id": "read2",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d763_read2_2026-12-22.md",
+   "handback": "exo_memory/handback/p-d763-read2-E_2026-12-22.md",
+   "allow": [
+    "exo_memory/**"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "fix2",
+   "to": "read2",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map",
+    "tests",
+    "verdict"
+   ]
+  }
+ ],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "verdict"
+ ]
+}

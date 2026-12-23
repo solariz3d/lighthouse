@@ -1,0 +1,12 @@
+test	ea7010df0	b2dd60b29
+mcp::b_d739_probe::probe_control_another_seat_does_leak	ok	ok
+mcp::b_d739_probe::probe_dotdot_path_refused	ok	ok
+mcp::b_d739_probe::probe_long_text_refused	ok	ok
+mcp::b_d739_probe::probe_multiline_with_trailer_and_sources_refused	ok	ok
+mcp::b_d739_probe::probe_no_pointer_delivered_path	ok	ok
+mcp::b_d739_probe::probe_private_backslash_dot_is_delivered_past_guard_3	ok	ok
+mcp::b_d739_probe::probe_private_backslash_doubled_is_delivered_past_guard_3	ok	ok
+mcp::b_d739_probe::probe_private_pointer_refused	ok	ok
+mcp::b_d739_probe::probe_private_pointer_with_doubled_slash	ok	ok
+mcp::b_d739_probe::probe_supplied_digest_refused	ok	ok
+mcp::b_d739_probe::probe_windows_path_refused	ok	ok

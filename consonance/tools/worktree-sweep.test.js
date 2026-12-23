@@ -183,3 +183,40 @@ test('--only names a listed path that is not a worktree, and removes nothing for
     assert.deepEqual([o.removed.length, o.notFound.length], [0, 1]);
   } finally { cleanup(f); }
 });
+
+// ── what a removal cannot give back ──
+test('a held worktree, one holding a held folder, and one holding an ignored file git would delete with it all stay', () => {
+  const f = fixture();
+  try {
+    scratch.hold(f.landed, 'kept for a reader');
+    fs.mkdirSync(path.join(f.picked, 'reads'), { recursive: true }); put(path.join(f.picked, 'reads', 'result.log'), 'only copy');
+    const o = run(f, true), row = (p) => o.rows.find((r) => path.resolve(r.path).toLowerCase() === path.resolve(p).toLowerCase());
+    assert.deepEqual([cls(o, f.landed), cls(o, f.picked)], ['HELD', 'IGNORED']); assert.deepEqual([fs.existsSync(f.landed), fs.existsSync(f.picked), o.removed.length], [true, true, 0]);
+    assert.match(row(f.landed).reasons.join(' '), /kept for a reader/); assert.match(W.report(o), /ignored: reads\//);
+  } finally { cleanup(f); }
+});
+test('--apply removes nothing when the folder of the heavy-run locks is not known or cannot be read', () => {
+  for (const data of [null, 'gone']) {
+    const f = fixture();
+    try {
+      const o = W.sweep({ repo: f.repo, data: data && path.join(f.root, data), apply: true, listProcesses: () => f.procs });
+      assert.equal(o.removed.length, 0); assert.match(o.refusedAll || '', /locks/); assert.ok(fs.existsSync(f.landed));
+    } finally { cleanup(f); }
+  }
+});
+test('a folder that cannot be listed keeps the worktree: a junction may be in it', () => {
+  const f = fixture(), real = fs.readdirSync, shut = path.join(f.landed, 'shut'); fs.mkdirSync(shut);
+  try {
+    fs.readdirSync = (d, ...a) => { if (path.resolve(String(d)) === shut) throw Object.assign(new Error('no'), { code: 'EPERM' }); return real(d, ...a); };
+    const o = run(f, false); assert.equal(cls(o, f.landed), 'HELD'); assert.match(W.report(o), /could not be read/);
+  } finally { fs.readdirSync = real; cleanup(f); }
+});
+test('a lock that cannot be read any more, or that comes and names no tree, stops the removals after the first look', () => {
+  for (const change of [(d) => fs.rmSync(d, { recursive: true }), (d) => fs.writeFileSync(path.join(d, 'heavy-run.lock'), '{}')]) {
+    const f = fixture(), data = path.join(f.root, 'late'); fs.mkdirSync(data);
+    try {
+      const o = W.sweep({ repo: f.repo, data, apply: true, listProcesses: () => { change(data); return f.procs; } });
+      assert.equal(o.removed.length, 0); assert.match(o.refusedAll || '', /locks no longer/); assert.ok(fs.existsSync(f.landed));
+    } finally { cleanup(f); }
+  }
+});

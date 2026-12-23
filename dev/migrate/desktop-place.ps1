@@ -11,7 +11,7 @@
 #   1. refuses if Consonance is running, or if the state repo's head was not pushed by THIS machine
 #      (a foreign head makes the next launch MIGRATE, which would retire what was just placed)
 #   2. for every seat: chooses the laptop's ORIGINAL lineage (oldest first timestamp among the
-#      laptop's copies of that seat - which is right whether or not the laptop's own launch had
+#      laptop's copies of that seat, and of two that start together the one with the latest turn - which is right whether or not the laptop's own launch had
 #      already moved it to its attic), moves this machine's current file for that seat to
 #      ~/.claude/consonance-attic/<slug>/<sid>.<stamp>-D.jsonl (stamped, never overwritten), and
 #      places the laptop's file at ~/.claude/projects/<slug>/<sid>.jsonl
@@ -80,8 +80,10 @@ foreach ($top in 'projects', 'consonance-attic') {
 Say ''
 Say 'SEATS - the laptop lineage that goes live, per seat' 'Cyan'
 foreach ($g in ($cands | Group-Object Slug, Sid)) {
-    $live = $g.Group | Where-Object { $_.First } | Sort-Object First | Select-Object -First 1
-    if (-not $live) { $live = $g.Group | Select-Object -First 1 }
+    # Two copies of ONE lineage start at the same moment (a pane's file and an attic copy of it): the one that goes on longest is live.
+    $newest = @{ Expression = 'LastTs'; Descending = $true }, @{ Expression = 'Size'; Descending = $true }
+    $live = $g.Group | Where-Object { $_.First } | Sort-Object (@('First') + $newest) | Select-Object -First 1
+    if (-not $live) { $live = $g.Group | Sort-Object $newest | Select-Object -First 1 }
     $dst = Join-Path $claude ("projects\{0}\{1}.jsonl" -f $live.Slug, $live.Sid)
     if (Test-Path -LiteralPath $dst) {
         $mine = Get-Item -LiteralPath $dst

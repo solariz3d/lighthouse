@@ -88,7 +88,7 @@ Every lap runs as a graph that ends at Harmonia. Example and whys: `brief/BUILDI
   - Changing a node (a wider `allow`) needs a fresh registration. A widening said only on the board does not reach the scope gate.
   - Editing the file after registering makes `hand_on` refuse it.
   - Once a hand-back is on main, the gates read that copy, so a re-hand_on from the worktree cannot fix it. The fix lands through Harmonia.
-  - After the pass's one ring, a later hand_on rings no one, and its red is on the ledger only. Look at the panes.
+  - After the pass's ring, only a red put right (handed on again, green) rings her again. A red then: ledger only.
   - `hand_on` finds a node by its hand-back path and pane letter. A node with no graph entry cannot hand on, so its pointer goes on the board.
 
 ## Before routing

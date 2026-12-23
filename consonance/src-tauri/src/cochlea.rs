@@ -1971,6 +1971,7 @@ impl Tracker {
 /// play. Recording peaks rather than audio is the right granularity: it exercises fusion,
 /// corroboration, naming, voting and the tracker — every layer that has broken — while staying
 /// small enough to keep.
+#[allow(dead_code)] // its callers are bin/cochlea_replay.rs and bin/conf_sweep.rs, which build this file in; the app has none
 pub fn replay(frames: &[Frame], tol_cents: f32, nag_after: f32) -> Vec<(f32, Event)> {
     let mut t = Tracker::default();
     let mut swell = Swell::default();
@@ -2030,6 +2031,7 @@ pub fn replay(frames: &[Frame], tol_cents: f32, nag_after: f32) -> Vec<(f32, Eve
 }
 
 /// One recorded analysis frame.
+#[allow(dead_code)] // its callers are bin/cochlea_replay.rs and bin/conf_sweep.rs, which build this file in; the app has none
 #[derive(Clone, Debug, Default)]
 pub struct Frame {
     pub at: f32,
@@ -3001,16 +3003,6 @@ mod tests {
             let mean = raw.iter().sum::<f32>() / n;
             raw.iter().map(|c| c - mean).collect()
         };
-        let ratio = |track: &[Option<f32>]| -> (f32, f32) {
-            let s = cents_series(track);
-            let mut inb = 0.0f32;
-            let mut out = 0.0f32;
-            let mut f = 4.0;
-            while f <= 7.5 { inb = inb.max(power_at(&s, f, sr)); f += 0.25; }
-            let mut f = 9.0;
-            while f <= 22.0 { out = out.max(power_at(&s, f, sr)); f += 0.25; }
-            (inb, out)
-        };
         // Deterministic pitch-estimation noise, since a real fine track is not a clean sinusoid.
         let noisy = |track: &[Option<f32>], cents_rms: f32| -> Vec<Option<f32>> {
             let mut seed = 0x2545F491u32;
@@ -3154,7 +3146,6 @@ mod tests {
     /// covers the stated range of real technique with margin.
     #[test]
     fn real_vibrato_survives_the_source_hop_guard() {
-        let sr = 46.875;
         let noisy = |track: &[Option<f32>], cents_rms: f32| -> Vec<Option<f32>> {
             let mut seed = 0x2545F491u32;
             track.iter().map(|p| p.map(|hz| {

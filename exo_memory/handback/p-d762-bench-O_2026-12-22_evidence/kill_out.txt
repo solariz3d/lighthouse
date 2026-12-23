@@ -1,0 +1,5 @@
+stand there first: exit 0 results: C:\consonance-scratch\benches\break-code\X2\out\2026-12-22T21-48-09-018Z
+fault in the file after the kill: [33mtrue[39m
+next use: exit 2 bench: this station is not clean, so the last run may have left a planted fault: consonance/hooks/delete-gate.js, the temp folder of a run. Clear it: node consonance/benches/bench.js reset break-code
+reset: exit 0 cleared C:\consonance-scratch\benches\break-code\X2
+on git list: [33m0[39m

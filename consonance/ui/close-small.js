@@ -20,7 +20,9 @@
   const k = (n) => (n == null ? '?' : `${Math.round(n / 1000)}k`);
   let clicked = false;
 
-  function hide() { if (!clicked) root.hidden = true; }
+  let before = null;   // the click time of the last run that was over before this one was asked for
+
+  function hide() { root.hidden = true; }   // a run goes on behind a hidden panel
 
   // THREE ROW STATES. The tool decides (close-small.js `decide`, untouched here) and says "cut" or "skip" with its reason; this only
   // says what that means for the seat. His catch: a 935k seat showed the same grey "skip" as a 21k one, and nothing said it was over
@@ -87,18 +89,23 @@
     go.onclick = async () => {
       if (clicked) return;
       clicked = true;
+      asking = true;
+      last = null;
       go.disabled = true;
-      body.querySelector('#cs-cancel').disabled = true;
+      body.querySelector('#cs-cancel').textContent = 'Hide';   // it no longer cancels anything
       const note = body.querySelector('#cs-note');
       try {
         const said = await inv('close_small_confirm', { token: list.token });
         // The run's own view replaces the list; the ledger's rows (the `close-small` event) fill it in.
+        asking = false;
         running(said);
-        try { const p = await inv('close_small_progress'); if (p) render(p); } catch (_) { /* the event carries it */ }
+        if (last) render(last);   // lines that came before this answer
+        await ask();
       } catch (e) {
-        clicked = false;
+        asking = clicked = false;
         note.innerHTML = `Nothing was cut: ${E(e)}`;
-        body.querySelector('#cs-cancel').disabled = false;
+        body.querySelector('#cs-cancel').textContent = 'Close';
+        root.hidden = false;
       }
     };
   }
@@ -117,6 +124,7 @@
     failed: (s) => `failed: ${String(s.detail).replace(/^NOT cut: /, '')}`,
   };
   const secondsSince = (t) => { const ms = Date.parse(t); return Number.isFinite(ms) ? Math.max(0, Math.round((Date.now() - ms) / 1000)) : '?'; };
+  let asking = false;  // the cut was pressed and the app has not answered yet
   let last = null;     // the run as last drawn
   let ticking = null;  // redraws the compaction's seconds while a seat is compacting
 
@@ -126,7 +134,27 @@
       <p class="stick-muted">${E(said || '')}</p>
       <p id="cs-summary" class="cs-summary">Starting…</p>
       <table class="cs-table" id="cs-progress"></table>
-      <p id="cs-end"></p>`;
+      <p id="cs-read" class="stick-muted"></p>
+      <p id="cs-end"><button class="btn" id="cs-hide">Hide</button></p>`;
+    body.querySelector('#cs-hide').onclick = hide;
+  }
+
+  // Draws a reading of the run; false when it is not this run's (none, or the one before it).
+  function take(p) {
+    if (!p || !Array.isArray(p.seats) || (p.click && p.click === before)) return false;
+    if (last && last.finished && !p.finished && p.click === last.click) return false;   // an older reading that came late
+    render(p);
+    body.querySelector('#cs-read').innerHTML = '';
+    return true;
+  }
+
+  // Asks the app where the run is. When it cannot say, the last lines stay and the panel says so.
+  async function ask() {
+    let p = null;
+    try { p = await inv('close_small_progress'); } catch (_) { /* said below */ }
+    if (take(p) || !clicked) return;
+    const read = body.querySelector('#cs-read');
+    if (read) read.innerHTML = 'The run\'s progress could not be read just now. Press the Compact warm seats button to ask again.';
   }
 
   function render(p) {
@@ -146,21 +174,27 @@
       clicked = false;
       if (!body.querySelector('#cs-close')) {
         end.innerHTML = '<button class="btn" id="cs-close">Close</button>';
-        body.querySelector('#cs-close').onclick = () => { root.hidden = true; };
+        body.querySelector('#cs-close').onclick = hide;
       }
     } else {
       clicked = true;
       end.innerHTML = '<span class="stick-muted">The seats are cut at once. Closing this view does not stop the run.</span> <button class="btn" id="cs-hide">Hide</button>';
-      body.querySelector('#cs-hide').onclick = () => { root.hidden = true; };
+      body.querySelector('#cs-hide').onclick = hide;
     }
   }
 
   btn.addEventListener('click', async () => {
-    if (clicked) { root.hidden = false; if (last) render(last); return; }
     root.hidden = false;
+    if (clicked) { if (!asking) await ask(); return; }
     // A run still going (the screen was reloaded mid-run) is shown, never a new list over it.
-    try { const p = await inv('close_small_progress'); if (p && !p.finished) { running(''); render(p); return; } } catch (_) { /* show the list */ }
-    body.innerHTML = '<h2>Compact warm seats</h2><p class="stick-muted">Reading every seat…</p>';
+    before = null;
+    try {
+      const p = await inv('close_small_progress');
+      if (p && !p.finished) { running(''); take(p); return; }
+      if (p) before = p.click;
+    } catch (_) { /* show the list */ }
+    body.innerHTML = '<h2>Compact warm seats</h2><p class="stick-muted">Reading every seat…</p><p><button class="btn" id="cs-cancel">Close</button></p>';
+    body.querySelector('#cs-cancel').onclick = hide;
     try { show(await inv('close_small_plan')); }
     catch (e) { body.innerHTML = `<h2>Compact warm seats</h2><p>The list could not be made: ${E(e)}</p><p><button class="btn" id="cs-cancel">Close</button></p>`;
       body.querySelector('#cs-cancel').onclick = hide; }
@@ -172,8 +206,6 @@
   // "Done" is seen.
   window.__TAURI__.event.listen('close-small', (e) => {
     const p = e.payload;
-    if (!p || !Array.isArray(p.seats)) return;
-    if (p.finished) root.hidden = false;
-    render(p);
+    if (take(p) && p.finished) root.hidden = false;
   });
 })();

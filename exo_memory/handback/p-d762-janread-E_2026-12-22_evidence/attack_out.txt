@@ -1,0 +1,31 @@
+ok   | CONTROL clean landed idle worktree | want gone | got gone | planned 1
+ok   | CONTROL idle loose build | want gone | got gone | planned 1
+BAD  | detached commit, then moved back to main | want kept | got gone | planned 1 | commit named by git fsck as unreachable: true
+ok   | detached commit still at HEAD | want kept | got kept | planned 0 | patches not in main
+BAD  | hand-made note at the top of target/, worktree goes | want kept | got gone | planned 1
+BAD  | hand-made note at the top of target/, worktree stays | want kept | got gone | planned 1 | not clean
+ok   | hand-made note at the top of a LOOSE build | want kept | got kept | planned 0 | something in it that cargo did not write
+BAD  | worktree with a commit inside debug/ of a loose build | want kept | got gone | planned 1
+BAD  | an edit behind assume-unchanged | want kept | got gone | planned 1
+BAD  | an edit behind skip-worktree | want kept | got gone | planned 1
+ok   | an ignored log | want kept | got kept | planned 0 | ignored files git would delete with it
+ok   | an ignored nested repository | want kept | got kept | planned 0 | ignored files git would delete with it
+ok   | a stand-alone clone in a lap folder | want kept | got kept | planned 0 | a main checkout
+ok   | worktree in benches/mut/e | want kept | got kept | planned 0
+ok   | worktree in Benches/mut/e | want kept | got kept | planned 0
+ok   | worktree in .build/e/wt | want kept | got kept | planned 0
+ok   | build in benches/x/target | want kept | got kept | planned 0
+ok   | quiet 2.5 days, named in a command | want kept | got kept | planned 0 | a live pane is working in it
+ok   | quiet 2.5 days, only its cwd says so | want kept | got kept | planned 0 | a live pane is working in it
+ok   | CONTROL quiet 3.5 days | want gone | got gone | planned 1
+BAD  | loose build of a live lap, named only by its sibling worktree | want kept | got gone | planned 1
+ok   | transcript that cannot be read (a folder in its place) | want kept | got kept | planned 0 | a transcript could not be read, so who works in it is not known
+ok   | after the plan: an untracked file, dated old | want kept | got kept | planned 1 | act: changed since the plan
+ok   | after the plan: an ignored file, dated old | want kept | got kept | planned 1 | act: holds ignored files git would delete with it: n.log
+ok   | after the plan: a commit, dated old | want kept | got kept | planned 1 | act: changed since the plan
+ok   | after the plan: a hold | want kept | got kept | planned 1 | act: a hold: LAP.json is not valid (not JSON): held until a seat fixes it
+ok   | after the plan: a seat steps in | want kept | got kept | planned 1 | act: a live pane is working in it since the plan
+ok   | after the plan: a junction, dated old | want kept | got kept | planned 1 | act: changed since the plan
+ok   | after the plan: a loose build gets a note, dated old | want kept | got kept | planned 1 | act: something in it that cargo did not write
+BAD  | a program stands in the worktree | want kept | got gone | planned 1 | ERROR: git worktree remove refused: error: failed to delete 'C:/consonance-scratch/janitor-attack-scSL4Z/owned/a-d1': Permission denied | left: sub | git still lists it: false | ledger line: false
+30 rows, 8 not as wanted

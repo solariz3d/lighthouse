@@ -96,7 +96,7 @@ $files = @(
   # they are installed in, so the one source goes to all three. FIRST in the list, so it is on the disk before any hook that needs it. Along = $true:
   # an -Only run that names a file its By lists brings it too when it is missing, so no run leaves a hook without it.
   @{ From = 'dev\shell\lib\here.js';                     To = 'here.js';            Lib = $true; Along = $true; By = 'board-digest.js,blind.js,carrier-drift-watch.js,dream-watch.js,ferry-watch.js,findings-return.js,model-switch-note.js,precompact-preserve.js,sessionstart-ambient.js,sessionstart-body.js,sessionstart-pinned.js,sessionstart-state.js,sourced-stop.js,transcript-watch.js,usage-ledger.js' }
-  @{ From = 'dev\shell\lib\here.js';                     To = 'hooks\here.js';      Lib = $true; Along = $true; By = 'ask-ending.js,graph-write-gate.js,leads-lock.js,log-trim.js,release-chime.js,reply-slot.js,reread-guard.js,seal-reminder.js,second-reader.js,second-reader-note.js,send-gate.js,sources-gate.js,wake-gate.js' }
+  @{ From = 'dev\shell\lib\here.js';                     To = 'hooks\here.js';      Lib = $true; Along = $true; By = 'address-gate.js,ask-ending.js,graph-write-gate.js,leads-lock.js,log-trim.js,release-chime.js,reply-slot.js,reread-guard.js,seal-reminder.js,second-reader.js,second-reader-note.js,send-gate.js,sources-gate.js,wake-gate.js' }
   @{ From = 'dev\shell\lib\here.js';                     To = 'lib\here.js';        Lib = $true; Along = $true; By = 'session-start.js,precompact.js,userprompt-submit.js,fresh-guard.js' }
 
   @{ From = 'dev\shell\lib\ambient.js';                  To = 'lib\ambient.js';     Lib = $true; By = 'session-start.js,sessionstart-ambient.js,stop.js' }
@@ -237,6 +237,10 @@ $files = @(
   # committee pane only, refuses to open a leads file (what the planning seats suspect) until the pane's own read is written, and says what to write and
   # where. It requires nothing but here.js. Fails open, with a row. Install with -Only leads-lock.js.
   @{ From = 'consonance\hooks\leads-lock.js';              To = 'hooks\leads-lock.js' }
+  # Added 2026-12-22 with its registration below, same commit. ADDRESS-GATE: a PreToolUse hook on the tools that run a command, for every session, that
+  # refuses a command holding the signed-in account's e-mail address before it runs. It reads the address from this machine at each call; no file here
+  # holds it. It requires nothing but here.js, and refuses without it too. Install with -Only address-gate.js.
+  @{ From = 'consonance\hooks\address-gate.js';            To = 'hooks\address-gate.js' }
   # Added 2026-10-02 (D212, the keeper's approval 13:42) with its registration below, same commit, same reason as the entries above. THE SOURCES GATE: a PreToolUse hook
   # on the same two hand-back verbs that DENIES a ring with no SOURCES: line or an item no call of this turn backs, fails open, logs every decision. Plan:
   # exo_memory/loop/plan_sources_gate_d212_2026-10-02.md. Install it with -Only sources-gate.js.
@@ -501,6 +505,10 @@ $register = @(
   # pane, and reads the lap's graph only when the call opens a leads file. Fails open. The default 10 s.
   @{ Event = 'PreToolUse';       Rel = 'hooks\leads-lock.js';       Runner = 'node';
      Matcher = '^(Read|Grep|Bash|PowerShell)$' }
+  # ADDRESS-GATE: before a command runs, anchored (the hook's own MATCHER). It exits at once with no output unless the command holds an at sign. An error
+  # of its own refuses. The default 10 s.
+  @{ Event = 'PreToolUse';       Rel = 'hooks\address-gate.js';     Runner = 'node';
+     Matcher = '^(Bash|PowerShell|Monitor)$' }
 )
 
 # DELIBERATELY UNMANAGED -- the THIRD STATE, named. A file in a manifest source directory that is
@@ -573,6 +581,14 @@ function Format-Hold($leaf, $h) {
   if ($h.Expired) { return ("HOLD EXPIRED {0}: {1} until {2} -- nothing written for it; renew it with a ruling or lift it" -f $leaf, $h.Ruling, $h.Until) }
   return ("HELD     {0}: {1}{2}" -f $leaf, $h.Ruling, $(if ($h.Until) { " until $($h.Until)" } else { '' }))
 }
+# IS THIS COMMAND ONE OF THE ROOM'S HOOKS? By where its file is, not by its name alone: session-start.js or stop.js is a name a person's own hook can
+# have, and that one was re-pointed at the room's copy, or dropped from its group, and stopped running. The room's files are only ever in an install
+# (.claude\shell, whatever folder in it) or in a checkout (consonance\hooks, dev\shell), on this path or an older one, with either slash.
+# The separator before the name matters: stop.js is the end of sourced-stop.js (2026-08-17 11:59, a destroyed registration).
+function Test-RoomHook([string]$command, [string]$leaf) {
+  return ($command -match ('[\\/](?:\.claude[\\/]shell[\\/](?:[^"\\/]+[\\/])*|consonance[\\/]hooks[\\/]|dev[\\/]shell[\\/](?:(?:hooks|lib)[\\/])?)' + [regex]::Escape($leaf) + '(?![\w.-])'))
+}
+
 $heldLeaf = @{}   # leaf -> its hold here, read by the file loop, both registration loops and the -Check report
 foreach ($f in $files) { $hh = Get-HoldHere $f; if ($hh) { $heldLeaf[(Split-Path -Leaf $f.To).ToLower()] = $hh } }
 
@@ -936,6 +952,7 @@ if ($Check) {
             $qs = [regex]::Matches($h.command, '"([^"]*)"')
             if ($qs.Count -gt 0) { $sp2 = $qs[$qs.Count - 1].Groups[1].Value } else { $sp2 = $h.command.Trim() }
             $lf = (Split-Path -Leaf $sp2).ToLower()
+            if ($lf -and $mfToLeaf.ContainsKey($lf) -and -not (Test-RoomHook $h.command $lf)) { continue }   # a person's own hook with that name
             if ($lf) { $liveLeaf[$lf] = ("{0,-16} {1}" -f $p.Name, $sp2) }
           }
         }
@@ -1123,8 +1140,8 @@ function New-HookCommand($entry) {
   return ('"{0}" "{1}"' -f $exe, $path)
 }
 
-# Does an existing command line refer to this managed FILE, wherever it currently points?
-# Matched on the leaf name so a registration aimed at the repo working tree — or at the old flat
+# Does an existing command line refer to this managed FILE, in an install or a checkout, wherever that is (Test-RoomHook)?
+# Matched on the leaf name there so a registration aimed at the repo working tree — or at the old flat
 # layout — is recognised as the same hook and RE-POINTED rather than duplicated. That case is
 # real: sourced-stop.js and findings-return.js were hand-registered at repo paths on 2026-08-15.
 # THE SEPARATOR IS LOAD-BEARING. The first version matched the bare leaf name and shipped a real
@@ -1139,7 +1156,7 @@ function New-HookCommand($entry) {
 # managed filename is a suffix of another is now safe by construction rather than by luck.
 function Test-SameHook($command, $entry) {
   $leaf = Split-Path -Leaf $entry.Rel
-  return ($command -match ('[\\/]' + [regex]::Escape($leaf)))
+  return (Test-RoomHook $command $leaf)
 }
 
 if ($NoRegister) {

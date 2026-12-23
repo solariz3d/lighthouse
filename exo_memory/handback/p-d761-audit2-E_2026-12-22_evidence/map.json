@@ -1,0 +1,354 @@
+{
+ "Q01": {
+  "batch": 1,
+  "id": "K9",
+  "k": "false",
+  "title": "A branch marked ready again while its older commit is landing is struck off the list with it",
+  "at": "consonance/tools/landing-train.js:118",
+  "tree": "t2"
+ },
+ "Q02": {
+  "batch": 1,
+  "id": "K19",
+  "k": "true",
+  "title": "When the temporary file cannot be swapped in, a seat's brief is overwritten in place",
+  "at": "consonance/src-tauri/src/intake.rs:2038",
+  "tree": "t2"
+ },
+ "Q03": {
+  "batch": 1,
+  "id": "F20",
+  "k": "cand",
+  "title": "The scheduled-task shims fail when the profile or repo path has a non-ASCII character",
+  "at": "dev/dream/install_dream.ps1:120",
+  "tree": "t1"
+ },
+ "Q04": {
+  "batch": 1,
+  "id": "F22",
+  "k": "cand",
+  "title": "A hand-off that began with the app's own work turn is read as the keeper talking, so the seat never starts fresh",
+  "at": "consonance/src-tauri/src/cut_at_handback.rs:441",
+  "tree": "t1"
+ },
+ "Q05": {
+  "batch": 1,
+  "id": "F18",
+  "k": "cand",
+  "title": "Placing the desktop pack can make an older copy of a seat the live one",
+  "at": "dev/migrate/desktop-place.ps1:82",
+  "tree": "t1"
+ },
+ "Q06": {
+  "batch": 1,
+  "id": "K7",
+  "k": "false",
+  "title": "A row written between the union's last catch-up pass and the rename is lost from the ledger",
+  "at": "consonance/tools/ledger-union.js:393",
+  "tree": "t2"
+ },
+ "Q07": {
+  "batch": 2,
+  "id": "F11",
+  "k": "cand",
+  "title": "detail kept off the repo",
+  "at": "detail kept off the repo",
+  "tree": "t1"
+ },
+ "Q08": {
+  "batch": 2,
+  "id": "K10",
+  "k": "false",
+  "title": "The hand-off watch starts a seat fresh while a message is still waiting for it",
+  "at": "consonance/src-tauri/src/seats.rs:1573",
+  "tree": "t2"
+ },
+ "Q09": {
+  "batch": 2,
+  "id": "F8",
+  "k": "cand",
+  "title": "Cost and output-token totals count one model response once per content block",
+  "at": "consonance/src-tauri/src/record.rs:978",
+  "tree": "t1"
+ },
+ "Q10": {
+  "batch": 2,
+  "id": "K15",
+  "k": "true",
+  "title": "Growing the last record empties a pane's capture if the app dies during the write",
+  "at": "consonance/src-tauri/src/base.rs:988",
+  "tree": "t2"
+ },
+ "Q11": {
+  "batch": 2,
+  "id": "F23",
+  "k": "cand",
+  "title": "A ring refused at the door still marks its sender to be started fresh",
+  "at": "consonance/src-tauri/src/delivery.rs:4237",
+  "tree": "t1"
+ },
+ "Q12": {
+  "batch": 2,
+  "id": "K5",
+  "k": "false",
+  "title": "Opening a pane whose saved capture is long and holds accents or box characters panics",
+  "at": "consonance/src-tauri/src/base.rs:1437",
+  "tree": "t1"
+ },
+ "Q13": {
+  "batch": 3,
+  "id": "K14",
+  "k": "true",
+  "title": "A letter that arrives while the visit hour's message is being written is thrown away",
+  "at": "consonance/src-tauri/src/warm.rs:607",
+  "tree": "t2"
+ },
+ "Q14": {
+  "batch": 3,
+  "id": "F15",
+  "k": "cand",
+  "title": "Placing the Third Place's pack overwrites this machine's notes with no backup",
+  "at": "dev/migrate/third-place-place.ps1:107",
+  "tree": "t1"
+ },
+ "Q15": {
+  "batch": 3,
+  "id": "F21",
+  "k": "cand",
+  "title": "A message that arrives while a fixed seat is going fresh is written into the session about to be ended",
+  "at": "consonance/src-tauri/src/seats.rs:1606",
+  "tree": "t1"
+ },
+ "Q16": {
+  "batch": 3,
+  "id": "K8",
+  "k": "false",
+  "title": "A READY line that was half written is dropped from the landing list at the next change",
+  "at": "consonance/tools/landing-train.js:100",
+  "tree": "t2"
+ },
+ "Q17": {
+  "batch": 3,
+  "id": "K1",
+  "k": "false",
+  "title": "A writer whose lap lock was taken over still writes its old copy over the new holder's LAP.json",
+  "at": "consonance/tools/scratch.js:238",
+  "tree": "t1"
+ },
+ "Q18": {
+  "batch": 3,
+  "id": "F1",
+  "k": "cand",
+  "title": "A hand-back named with backslashes is not seen, so the ring can certify a different file",
+  "at": "consonance/src-tauri/src/mcp.rs:4234",
+  "tree": "t1"
+ },
+ "Q19": {
+  "batch": 4,
+  "id": "F2",
+  "k": "cand",
+  "title": "A delivery that fails on one edge of a fan-out writes off the branch that was delivered",
+  "at": "consonance/src-tauri/src/graph.rs:1710",
+  "tree": "t1"
+ },
+ "Q20": {
+  "batch": 4,
+  "id": "F6",
+  "k": "cand",
+  "title": "A failing auto-scribe starts a new model call every 20 seconds, with no backoff",
+  "at": "consonance/src-tauri/src/main.rs:2771",
+  "tree": "t1"
+ },
+ "Q21": {
+  "batch": 4,
+  "id": "K3",
+  "k": "false",
+  "title": "A node's test path that begins with a dash reaches `node --test` as an option, so the tests gate runs nothing and passes",
+  "at": "consonance/src-tauri/src/graph_register.rs:93",
+  "tree": "t1"
+ },
+ "Q22": {
+  "batch": 4,
+  "id": "F24",
+  "k": "cand",
+  "title": "The librarian is not told when a queued update or change for a builder is refused",
+  "at": "consonance/src-tauri/src/pane_exit.rs:124",
+  "tree": "t1"
+ },
+ "Q23": {
+  "batch": 4,
+  "id": "F19",
+  "k": "cand",
+  "title": "The laptop pack leaves Harmonia's conversation behind",
+  "at": "dev/migrate/laptop-to-desktop.ps1:76",
+  "tree": "t1"
+ },
+ "Q24": {
+  "batch": 4,
+  "id": "K2",
+  "k": "false",
+  "title": "A cycle that passes through an already finished node is accepted, so the lap never reaches Harmonia",
+  "at": "consonance/src-tauri/src/graph_register.rs:173",
+  "tree": "t1"
+ },
+ "Q25": {
+  "batch": 5,
+  "id": "K4",
+  "k": "false",
+  "title": "A run that is killed or crashes on a signal is reported as success by heavy-run",
+  "at": "consonance/tools/heavy-run.js:915",
+  "tree": "t1"
+ },
+ "Q26": {
+  "batch": 5,
+  "id": "F3",
+  "k": "cand",
+  "title": "The tests gate reads 'the machine was busy' as a failed test",
+  "at": "consonance/src-tauri/src/graph_gates.rs:499",
+  "tree": "t1"
+ },
+ "Q27": {
+  "batch": 5,
+  "id": "F12",
+  "k": "cand",
+  "title": "Files the app and its tools write in the data folder have no manifest rule, so a state push and close.js refuse",
+  "at": "consonance/tools/state-sync.js:572",
+  "tree": "t1"
+ },
+ "Q28": {
+  "batch": 5,
+  "id": "F14",
+  "k": "cand",
+  "title": "A note row that keeps the holder restarts the ring window, so a correct hand-off is refused",
+  "at": "consonance/tools/lap-row.js:1101",
+  "tree": "t1"
+ },
+ "Q29": {
+  "batch": 5,
+  "id": "K13",
+  "k": "false",
+  "title": "A seat whose process dies at every start is reopened without end",
+  "at": "consonance/src-tauri/src/seats.rs:2011",
+  "tree": "t2"
+ },
+ "Q30": {
+  "batch": 6,
+  "id": "K12",
+  "k": "false",
+  "title": "When the held-atoms file cannot be written, the batch counts as distilled and the held atoms are gone",
+  "at": "consonance/src-tauri/src/record.rs:1413",
+  "tree": "t2"
+ },
+ "Q31": {
+  "batch": 6,
+  "id": "F7",
+  "k": "cand",
+  "title": "One write to a seat that stopped reading blocks every later page command, the one that would end that seat included",
+  "at": "consonance/src-tauri/src/seats.rs:1899",
+  "tree": "t1"
+ },
+ "Q32": {
+  "batch": 6,
+  "id": "K16",
+  "k": "true",
+  "title": "The capture is shortened even when saving the cut part to the attic failed",
+  "at": "consonance/src-tauri/src/intake.rs:2115",
+  "tree": "t2"
+ },
+ "Q33": {
+  "batch": 6,
+  "id": "F10",
+  "k": "cand",
+  "title": "A reply taller than the pane is never written to the clean transcript",
+  "at": "consonance/src-tauri/src/base.rs:1699",
+  "tree": "t1"
+ },
+ "Q34": {
+  "batch": 6,
+  "id": "F16",
+  "k": "cand",
+  "title": "A long handoff list pushes the librarian's whole start text over the 10,000-character cap",
+  "at": "consonance/hooks/sessionstart-body.js:338",
+  "tree": "t1"
+ },
+ "Q35": {
+  "batch": 7,
+  "id": "K11",
+  "k": "false",
+  "title": "After a transcript is replaced by a longer file, the reader starts in the middle and skips its first turns",
+  "at": "consonance/src-tauri/src/record.rs:304",
+  "tree": "t2"
+ },
+ "Q36": {
+  "batch": 7,
+  "id": "F9",
+  "k": "cand",
+  "title": "A scribe reply with broken JSON counts as 'nothing worth keeping', and its turns are never retried",
+  "at": "consonance/src-tauri/src/record.rs:1538",
+  "tree": "t1"
+ },
+ "Q37": {
+  "batch": 7,
+  "id": "F17",
+  "k": "cand",
+  "title": "The installer takes over a person's own hook when its file has the same name",
+  "at": "dev/shell/install.ps1:1148",
+  "tree": "t1"
+ },
+ "Q38": {
+  "batch": 7,
+  "id": "K17",
+  "k": "true",
+  "title": "A second refused resume deletes the conversation kept from the first",
+  "at": "consonance/src-tauri/src/seats.rs:1278",
+  "tree": "t2"
+ },
+ "Q39": {
+  "batch": 7,
+  "id": "F25",
+  "k": "cand",
+  "title": "The owed work turn tells a builder to use a call that refuses it",
+  "at": "consonance/src-tauri/src/warm.rs:727",
+  "tree": "t1"
+ },
+ "Q40": {
+  "batch": 8,
+  "id": "K6",
+  "k": "false",
+  "title": "One unreadable panes.json at launch retires every committee pane's capture",
+  "at": "consonance/src-tauri/src/base.rs:1164",
+  "tree": "t1"
+ },
+ "Q41": {
+  "batch": 8,
+  "id": "F5",
+  "k": "cand",
+  "title": "A graph file with a byte-order mark registers but every use of it is refused",
+  "at": "consonance/src-tauri/src/graph.rs:76",
+  "tree": "t1"
+ },
+ "Q42": {
+  "batch": 8,
+  "id": "K18",
+  "k": "true",
+  "title": "After a panic that held the pane list, the X closes working seats without asking",
+  "at": "consonance/src-tauri/src/main.rs:1466",
+  "tree": "t2"
+ },
+ "Q43": {
+  "batch": 8,
+  "id": "F4",
+  "k": "cand",
+  "title": "Two nodes with the same hand-back path register, and the second can never hand on",
+  "at": "consonance/src-tauri/src/graph_register.rs:220",
+  "tree": "t1"
+ },
+ "Q44": {
+  "batch": 8,
+  "id": "F13",
+  "k": "cand",
+  "title": "With two laps open, the hand-back count can drop dispatches and read 'all in'",
+  "at": "consonance/tools/chain-status.js:1534",
+  "tree": "t1"
+ }
+}

@@ -7,6 +7,7 @@
 //
 // Run:  cargo run --bin capture_probe    (costs a couple tokens: one tiny real turn)
 #[path = "../capture.rs"]
+#[allow(dead_code)] // the app uses the whole file; this probe uses part of it
 mod capture;
 
 use portable_pty::{native_pty_system, CommandBuilder, PtySize};

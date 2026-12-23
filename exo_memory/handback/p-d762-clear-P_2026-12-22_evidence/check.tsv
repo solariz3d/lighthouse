@@ -1,0 +1,157 @@
+path	kind	commit	branch	ignored	failed checks
+C:/consonance-scratch/o-d707/target	build folder	-	-	-	none
+C:/consonance-scratch/p-d707/target	build folder	-	-	-	none
+C:/consonance-scratch/o-d738-target	build folder	-	-	-	none
+C:/consonance-scratch/r-l372/target	build folder	-	-	-	none
+C:/consonance-scratch/r-d727/target	build folder	-	-	-	none
+C:/consonance-scratch/e-d726/target	build folder	-	-	-	none
+C:/consonance-scratch/r-d724i/target	build folder	-	-	-	none
+C:/consonance-scratch/a-d739-target	build folder	-	-	-	none
+C:/consonance-scratch/p-d727/target	build folder	-	-	-	none
+C:/consonance-scratch/e-d752-target	build folder	-	-	-	none
+C:/consonance-scratch/b-d739-target	build folder	-	-	-	none
+C:/consonance-scratch/c-d751-form-target	build folder	-	-	-	none
+C:/consonance-scratch/c-d737-target	build folder	-	-	-	none
+C:/consonance-scratch/R-d732-target	build folder	-	-	-	none
+C:/consonance-scratch/P-d732-target	build folder	-	-	-	none
+C:/consonance-scratch/a-l370core-target	build folder	-	-	-	none
+C:/consonance-scratch/e-d727/target	build folder	-	-	-	none
+C:/consonance-scratch/o-d727/target	build folder	-	-	-	none
+C:/consonance-scratch/p-l369/target	build folder	-	-	-	none
+C:/consonance-scratch/a-d727/target	build folder	-	-	-	none
+C:/consonance-scratch/b-d727/target	build folder	-	-	-	none
+C:/consonance-scratch/r-d725i/target	build folder	-	-	-	none
+C:/consonance-scratch/b-d738-trim2-review-evidence/brk-target	build folder	-	-	-	none
+C:/consonance-scratch/e-d681/lh	worktree	c88365f01ad2c9ef66c25da56e56b8df756bc370	refs/heads/e-d681-standing-reds	-	none
+C:/consonance-scratch/p-d681	worktree	526f0ba67e053838b21b31a355a2ad840a81880b	(detached)	consonance/src-tauri/gen/	none
+C:/consonance-scratch/p-d681-land	worktree	3ddfb3522981646386ea538f9adfedac50a84c3d	(detached)	-	none
+C:/consonance-scratch/p-d681-read	worktree	d8a9c71cf7982088fb5784913ba6b3fe1f625fe1	(detached)	-	none
+C:/consonance-scratch/e-d690/wt-lh	worktree	2cfe378fdff28c2666f7d427c7e93ceb0809cac8	(detached)	-	none
+C:/consonance-scratch/b-d693/lh	worktree	81878f6ac3165a0c373555b3bfb77fe7fe4d7b20	(detached)	-	none
+C:/consonance-scratch/c-d693/lh	worktree	d4838d2f9f7ba64aa83362e7c49d8297dd9812a4	(detached)	consonance/src-tauri/gen/	none
+C:/consonance-scratch/a-d698/wt	worktree	56174c7c4523afb2fd92c807c82e4d75f725b1c6	refs/heads/d698-prune	-	none
+C:/consonance-scratch/e-d698/read	worktree	56174c7c4523afb2fd92c807c82e4d75f725b1c6	(detached)	-	none
+C:/consonance-scratch/a-d727/wt	worktree	5b29f83ae3ba685aaf5ee1a1e0fb0e7a526db91d	refs/heads/d727-review-A	-	none
+C:/consonance-scratch/b-d727/wt	worktree	003655f685ea2f0e2748d39d52616d0abd7c36f9	refs/heads/d727-check-B	consonance/src-tauri/gen/	none
+C:/consonance-scratch/c-d727/wt	worktree	bf3809769529b33424e980bb3d4c5c79cb6609b5	refs/heads/d727-hidden-C	-	none
+C:/consonance-scratch/e-d727/wt	worktree	984aa802bfa30ebb7cf2eafa2cf140ff798ba398	refs/heads/d727-gates-E	consonance/src-tauri/gen/	none
+C:/consonance-scratch/o-d727/wt	worktree	d9e314cba87f4cd4e0df91a2298d1b0ba97ea4e1	refs/heads/d727-fresh-O	consonance/src-tauri/gen/	none
+C:/consonance-scratch/p-d727/wt	worktree	8c7502c613ed86799d0899862558e5b1082f35f2	refs/heads/d727-stamp-P	consonance/src-tauri/gen/	none
+C:/consonance-scratch/B-d729/lighthouse	worktree	32edb5717dd4738327c14c565a51ae1a781e0581	refs/heads/d729-lapgraph-B	-	none
+C:/consonance-scratch/C-d729/lighthouse	worktree	6ac9e137da7acf89f85f9a48814c571b00c08809	refs/heads/d729-lock-C	-	none
+C:/consonance-scratch/O-d729	worktree	5261f4632f2293ea24b98e49f77d8b788516b315	refs/heads/d729-tools-O	-	none
+C:/consonance-scratch/a-d729/wt	worktree	3eb1e7f6b47fda7200a94bb7080d02146913fa6c	refs/heads/d729-gates-A	-	none
+C:/consonance-scratch/e-d729/wt	worktree	d96bad60997d2dc53a86eeb336960b314a9f17f7	refs/heads/d729-board-E	consonance/src-tauri/gen/	none
+C:/consonance-scratch/p-d729	worktree	a9d70e8b61458b24b556cc173a3cbf331332cbdf	refs/heads/d729-stop-P	-	none
+C:/consonance-scratch/C-d733	worktree	d1b52e4ee2109857bb35ad1d671892e6ac2e4aaf	refs/heads/d733-web-C	-	none
+C:/consonance-scratch/A-d734	worktree	b5f095a3399dfa95012db939020431a7e7352d5d	refs/heads/d734-hook-A	-	none
+C:/consonance-scratch/A-d734-verdict	worktree	b777a24dae7f6284c5509a372868c9c858a0594b	refs/heads/d734-verdict-A	consonance/src-tauri/gen/	none
+C:/consonance-scratch/d734-count-B	worktree	a7b5ef9fb779b1eebe03ca3b14f0231e39ecb7bc	refs/heads/d734-count-B	-	none
+C:/consonance-scratch/d734-prereg-C	worktree	6f10a498f7ec91e9bd3a6592f78181ffb0e9259f	refs/heads/d734-prereg-C	-	none
+C:/consonance-scratch/e-d734/wt	worktree	93f82b4155a38a3162c8b0279946b7309e6cc68a	refs/heads/d734-control-E	-	none
+C:/consonance-scratch/B-d735-red-review	worktree	9e2e6bd83063042eaf1da70d1f72601e50b4868f	refs/heads/d735-red-review-B	-	none
+C:/consonance-scratch/p-d735-gate-review	worktree	2068fd2a85a90141b229e427fb2bb17c1b350817	refs/heads/d735-gate-review-P	-	none
+C:/consonance-scratch/E-d736-trim	worktree	c8fa9500f7071ce2eb196d73058716e2de26d71d	refs/heads/d736-trim-E	consonance/src-tauri/gen/	none
+C:/consonance-scratch/a-d737-trimlog	worktree	9e5e6ccf43db0a4ac15f33f89c2c2e804b442afe	refs/heads/d737-trimlog-A	consonance/src-tauri/gen/	none
+C:/consonance-scratch/b-d737-trimlog-review	worktree	e9e27780b0d169f18303e12f3b759ec0ac12cfd3	refs/heads/d737-trimlog-review-B	-	none
+C:/consonance-scratch/c-d737-libfloor	worktree	53d290d4778eb618d38562e739c0f7de57e42610	refs/heads/d737-libfloor-C	consonance/src-tauri/gen/	none
+C:/consonance-scratch/e-d737-skills/wt	worktree	d16f1484525a873beb53e840ab472d837ecf9523	refs/heads/d737-skills-E	-	none
+C:/consonance-scratch/P-d738-ui	worktree	c1da21130a716956d47aefbba7cb11f5a2abd7a8	refs/heads/d738-ui-P	-	none
+C:/consonance-scratch/b-d738-trim2-review	worktree	e967479f6bedad0e21fd95d07c6c120c07313a94	refs/heads/d738-trim2-review-B	-	none
+C:/consonance-scratch/e-d738-tools	worktree	fd21c79e69b97cb1dfa93593392013ff733e8a14	refs/heads/d738-tools-E	consonance/src-tauri/gen/	none
+C:/consonance-scratch/o-d738-graph2	worktree	c3f0d19489b0f0e879504d95021baa88af97aa38	refs/heads/d738-graph2-O	consonance/src-tauri/gen/	none
+C:/consonance-scratch/p-d738-graph2-review	worktree	22f1f6f3a8b3c7f0a5fceaab3976113c5ba84b0e	refs/heads/d738-graph2-review-P	-	none
+C:/consonance-scratch/a-d739-redrow	worktree	112253efd029484f766bb8aa814bce811b1e6792	refs/heads/d739-redrow-A	consonance/src-tauri/gen/	none
+C:/consonance-scratch/b-d739-redrow-review	worktree	4e6efe023e3c74e2d682211eae9b6a4082050615	refs/heads/d739-redrow-review-B	-	none
+C:/consonance-scratch/e-d739-fresh-review	worktree	62d2c1e2a31a4fa1d8f4f7358d84800916b1e1cb	refs/heads/d739-fresh-review-E	-	none
+C:/consonance-scratch/o-d739-gate	worktree	2a19195ee12db4bd8548b6463540d3aff46f450d	refs/heads/d739-gate-O	consonance/src-tauri/gen/	none
+C:/consonance-scratch/p-d739-gate-review	worktree	eede74ad086989518d50e0345335993f9d3ea0ee	refs/heads/d739-gate-review-P	-	none
+C:/consonance-scratch/a-d740-private2	worktree	ab4aa38765e578ff2795414006dae4cc339856ea	refs/heads/d740-private2-A	consonance/src-tauri/gen/	none
+C:/consonance-scratch/b-d740-private2-review	worktree	19951f9d17e56cac4cf1ee07905fd8feeb10ef10	refs/heads/d740-private2-review-B	-	none
+C:/consonance-scratch/c-d740-fresh2	worktree	4fdb238ee1eafec8b29324856ba181433877511c	refs/heads/d740-fresh2-C	consonance/src-tauri/gen/	none
+C:/consonance-scratch/e-d740-fresh2-review	worktree	98426382bb48e94a4e588e2c1961a5d8a82c6bce	refs/heads/d740-fresh2-review-E	-	none
+C:/consonance-scratch/e-d740-fresh2-review-ev	worktree	4fdb238ee1eafec8b29324856ba181433877511c	(detached)	consonance/src-tauri/gen/	none
+C:/consonance-scratch/a-d741-guard	worktree	268a9d6520c942218b7e5775e4360b2957bd95bd	refs/heads/d741-guard-A	consonance/src-tauri/gen/	none
+C:/consonance-scratch/b-d741-guard-review	worktree	f02979f51bcd24ef83bd6b1ab911890b3ad9d19a	refs/heads/d741-guard-review-B	-	none
+C:/consonance-scratch/c-d741-cut	worktree	22e2a3aa85c8aa719f93ca4870cc1752b3adb06e	refs/heads/d741-cut-C	consonance/src-tauri/gen/	none
+C:/consonance-scratch/e-d741-cut-review	worktree	0e62cba22d0adc5ccac80c05e0a3c8bd22a605dd	refs/heads/d741-cut-review-E	-	none
+C:/consonance-scratch/e-d741-cut-review-ev	worktree	27d84d2cfa0484fe005ea0ce78d2ea87d28676c7	(detached)	consonance/src-tauri/gen/	none
+C:/consonance-scratch/o-d741-maplines	worktree	5cdd52f20835422167cf5b89a50e9668c4f0213a	refs/heads/d741-maplines-O	-	none
+C:/consonance-scratch/p-d741-panel	worktree	9327c83ae4f6adc931ab33b4ee04112b6bc008ef	refs/heads/d741-panel-P	-	none
+C:/consonance-scratch/a-d742-guard	worktree	7f7982c4d853767d7c5649291877338038df2b8d	refs/heads/d742-guard-A	consonance/src-tauri/gen/	none
+C:/consonance-scratch/b-d742-guard-review	worktree	a3d97fa74ee6421ee38f0352d81483f0e59a6e5c	refs/heads/d742-guard-review-B	-	none
+C:/consonance-scratch/c-d742-cut	worktree	3e3fe966368e03a1f4335a142cb8ae2a13db3a85	refs/heads/d742-cut-C	consonance/src-tauri/gen/	none
+C:/consonance-scratch/e-d742-cut-review	worktree	446f032ef4d096bc5ced553c4a0a918bfa2df818	refs/heads/d742-cut-review-E	-	none
+C:/consonance-scratch/e-d742-cut-review-ev	worktree	3e3fe966368e03a1f4335a142cb8ae2a13db3a85	(detached)	consonance/src-tauri/gen/	none
+C:/consonance-scratch/e-d742-recall-control-wt	worktree	b86969acdf17c6808a7b54d1437d1f699046f0c2	refs/heads/d742-recall-control-E	-	none
+C:/consonance-scratch/o-d742-records	worktree	8074736e21f349ba167e5b9a16cae5637068f55f	refs/heads/d742-records-O	-	none
+C:/consonance-scratch/p-d742-recall	worktree	95af014a53a552afd52f448d1543420258ccfe08	refs/heads/d742-recall-P	-	none
+C:/consonance-scratch/a-d743-stream-dot-row	worktree	28ab6eee7182edf156ca0e137bb97a91e146b7b3	refs/heads/d743-stream-dot-row-A	consonance/src-tauri/gen/	none
+C:/consonance-scratch/b-d743-stream-dot-review	worktree	6992c03b734200b0aa33aeb1561324b1108b64b0	refs/heads/d743-stream-dot-review-B	-	none
+C:/consonance-scratch/c-d743-caller-row	worktree	25a7fe0d1a5a4d2f215130ab166952263079a399	refs/heads/d743-caller-row-C	consonance/src-tauri/gen/	none
+C:/consonance-scratch/e-d743-recall-control	worktree	3aa35cd155ac1034dbdc81775b37da26df903d14	refs/heads/d743-recall-control-E	-	none
+C:/consonance-scratch/e-d743-recall-rerun	worktree	c88dfd85e05f9fa22c11ddf835868d7e10233198	refs/heads/d743-recall-rerun-E	-	none
+C:/consonance-scratch/o-d743-core	worktree	7b1f014886522cc06fb1dd967c3e12ed9069d2a0	refs/heads/d743-core-O	-	none
+C:/consonance-scratch/p-d743-recall	worktree	5a4821e3ccb76ec0c645aeb43ed35430d72b7182	refs/heads/d743-recall-P	-	none
+C:/consonance-scratch/a-d745-host-design	worktree	f7a2bd8dd21d19790823a4ebd61ea5ea08b6abe3	refs/heads/d745-host-design-A	-	none
+C:/consonance-scratch/b-d745-checks	worktree	3e0772b4a9c945dff4452d3a1f6264a36cb7798c	refs/heads/d745-checks-B	-	none
+C:/consonance-scratch/b-d745-reads	worktree	5857bafbdc79a8d97712ca7386bbc83d0ea8d847	refs/heads/d745-reads-B	-	none
+C:/consonance-scratch/c-d745-probe-review	worktree	19d257305f93cccb0a99132c4bf9adce2adc2fa8	refs/heads/d745-probe-review-C	-	none
+C:/consonance-scratch/e-d745-encoder-probe	worktree	59b048a2764e54639cdb9f5593f6019a4ace66f3	refs/heads/d745-encoder-probe-E	-	none
+C:/consonance-scratch/o-d745-gates	worktree	91b85d636e486a90747e9d5703a600bdf3483850	refs/heads/d745-gates-O	-	none
+C:/consonance-scratch/p-d745-rust	worktree	90a30200a2d993ad6315bef83229fbed85d62de1	refs/heads/d745-rust-P	consonance/src-tauri/gen/	none
+C:/consonance-scratch/a-d749-digest	worktree	357c02b153d6ccfb9b6db0bc35e22dd0f599e8b8	refs/heads/d749-digest	consonance/src-tauri/gen/	none
+C:/consonance-scratch/b-d749-text	worktree	cb11b8b0f54fa92348623474891dde1450f96743	refs/heads/d749-text	-	none
+C:/consonance-scratch/c-d749-baton	worktree	b0786fceb00eb2b99a7ed0d7fc413c244c01cd68	refs/heads/d749-baton	consonance/src-tauri/gen/	none
+C:/consonance-scratch/e-d749-review	worktree	e101d105aa742698f00823ec0052f45e376da881	refs/heads/d749-review	-	none
+C:/consonance-scratch/o-d749-wake	worktree	0541002d60ef2e01e679016c6d98753c72452e93	refs/heads/d749-wake	-	none
+C:/consonance-scratch/p-d749-graphwrite	worktree	4da98fbc1c63c91f2716ed48b63c6594c4ef98be	refs/heads/d749-graphwrite	-	none
+C:/consonance-scratch/a-d750-slot	worktree	ee13e030883dba1a5a115a53647b99d85251aa9a	refs/heads/d750-slot-A	-	none
+C:/consonance-scratch/c-d750-tailer	worktree	d4dce29bee73b5c5795c45a60db46cf6fa4591f3	refs/heads/d750-tailer	consonance/src-tauri/gen/	none
+C:/consonance-scratch/e-d750-review	worktree	26e0df4fa6a6288197e740745b7e0ea1b1b3c5e9	refs/heads/d750-review-E	-	none
+C:/consonance-scratch/a-d751-named	worktree	f5a851d21f6778834bca900baa3f688307fc5f36	refs/heads/d751-named	-	none
+C:/consonance-scratch/b-d751-briefs	worktree	6e2dd9ccd9abededb22445c1ff02fe38739bf4d8	refs/heads/d751-briefs-B	consonance/src-tauri/gen/	none
+C:/consonance-scratch/c-d751-form	worktree	b525f2f5ef2ff6767ab30c0e71c1b1558973e7ea	refs/heads/d751-form	consonance/src-tauri/gen/	none
+C:/consonance-scratch/e-d751-review	worktree	49972627b6c3270d1fd04b80f1fb3f72e40c4b08	refs/heads/d751-review-E	-	none
+C:/consonance-scratch/o-d751-slots	worktree	becb1a8954f39383b650b3ec585f070a1a068624	refs/heads/d751-slots-O	consonance/src-tauri/gen/	none
+C:/consonance-scratch/a-d752-logtrim	worktree	05c0a9cdb50d341975cd35a915df29d96c2e36ec	refs/heads/d752-logtrim-A	-	none
+C:/consonance-scratch/a-d752-reds-a	worktree	da67267374a14914d15675c400a676076dfd1385	refs/heads/d752-reds-a-A	-	none
+C:/consonance-scratch/b-d752-briefs	worktree	684a2326b7d1eb5c99e5b595430e1c4b4fc2c3c6	refs/heads/d752-briefs-B	-	none
+C:/consonance-scratch/c-d752-folds	worktree	7313e1bebca4130811ad3fb1f8ccda5e9cfd19ae	refs/heads/d752-folds-C	consonance/src-tauri/gen/	none
+C:/consonance-scratch/e-d752-review	worktree	9262d9a8d4f3478ae4437bbdbac7a4add918f5cf	refs/heads/d752-review-E	consonance/src-tauri/gen/	none
+C:/consonance-scratch/e-d752-review2	worktree	f307f634e0c5ea75395ce25377716c93b489c810	refs/heads/d752-review2-E	-	none
+C:/consonance-scratch/e-d752-review3	worktree	4b564ea36d7fb27bcea04facbcbe919136e1666a	refs/heads/d752-review3-E	-	none
+C:/consonance-scratch/o-d752-gates	worktree	b2f90babf4df6558745d046cb78ce8d51bc5bddf	refs/heads/d752-gates-O	-	none
+C:/consonance-scratch/o-d752-gates2	worktree	593638f67662aa59461d0489c5262f1ad7e276eb	refs/heads/d752-gates2-O	-	none
+C:/consonance-scratch/p-d752-reds-p	worktree	4cac549006f2b2b1772f79500455ebaefa2c8e3f	refs/heads/d752-reds-p-P	-	none
+C:/consonance-scratch/b-d753-card	worktree	1fcb982335e05ca5d9d4b4d691a711d1134ea52d	refs/heads/d753-card-B	-	none
+C:/consonance-scratch/a-d755-brief	worktree	ee44ee5b2e9edfd2ce6c9d51f545a49e43dfc53f	refs/heads/d755-brief-A	consonance/src-tauri/gen/	none
+C:/consonance-scratch/b-d755-wt	worktree	710051eeb50ecdde63ad90b9ed24ee38ded37d79	refs/heads/d755-wt-B	-	none
+C:/consonance-scratch/c-d755-wt	worktree	8cc0ae61fd9e06018f122d65924ec356506a8436	refs/heads/d755-wt-C	-	none
+C:/consonance-scratch/e-d755-wt	worktree	775c6a577f3314cc77d3d360dc217f28398835a5	refs/heads/d755-wt-E	-	none
+C:/consonance-scratch/p-d755-records	worktree	c51d9181898275fb108bb4393d073acaaa7babfc	refs/heads/d755-records-P	-	none
+C:/consonance-scratch/c-d757-order	worktree	ded07dd1183c07526109413e73b2ed72cc016e47	refs/heads/c-d757-order	consonance/src-tauri/gen/	none
+C:/consonance-scratch/o-d757-forget	worktree	c8e435aa96caba6e7af7718759592491e28dc5b2	refs/heads/o-d757-forget	-	none
+C:/consonance-scratch/p-d757-briefs	worktree	c6dfd3878f4f3615d14d58a81515f9245d4bd346	refs/heads/p-d757-briefs	consonance/src-tauri/gen/	none
+C:/consonance-scratch/a-l361s	worktree	b9e3e1075e5ed2e50b77d0dd34f6be2c6a1aa215	refs/heads/a-l361-screen	-	none
+C:/consonance-scratch/c-l361p/wt	worktree	e781a25621a58995275063044758289b125f759f	refs/heads/c-l361-pulse	-	none
+C:/consonance-scratch/a-l369harm	worktree	cd37db6b3e1432e77a74b10c860cc9d1fe5242c0	refs/heads/a-harmonia	-	none
+C:/consonance-scratch/c-l369/cm	worktree	e690d4cbe74b85c19eb419e2136bbd2a93fbebb0	refs/heads/c-l369-coremanifest	-	none
+C:/consonance-scratch/c-l369/wt	worktree	5765fdbf2387cd6f55b5d44874a3c7aab9967aa4	refs/heads/b-harmonia	consonance/src-tauri/gen/	none
+C:/consonance-scratch/o-l369/wt	worktree	8d3648a4ae54e1dbe4e26ae6002cf26268f3a82a	refs/heads/o-l369-lapjson	-	none
+C:/consonance-scratch/a-l370core	worktree	8cc50537cbe4bca1c7bea1452263ddf751f84479	refs/heads/a-l370-core	consonance/src-tauri/gen/	none
+C:/consonance-scratch/a-l370read	worktree	f8352b9a3ae8561045b0abce92ed1aa9ae07fa26	(detached)	consonance/src-tauri/gen/	none
+C:/consonance-scratch/c-l370/wt	worktree	f17a0d354109638be8b573b74a215eebbff5e6cf	refs/heads/c-l370-premise	consonance/src-tauri/gen/	none
+C:/consonance-scratch/e-l370	worktree	aa5579d9371313512679a18574149ec5ed5be827	refs/heads/e-l370-gates	consonance/src-tauri/gen/	none
+C:/consonance-scratch/o-l370/wt	worktree	60f416ed83715bef4d04ec5392777e4809ef70a5	refs/heads/o-l370-handon	consonance/src-tauri/gen/	none
+C:/consonance-scratch/o-l370/wt10	worktree	9b29a2b8e1d34359eb791c0a9f2c41f35af73fd3	refs/heads/o-l370-premisecall	consonance/src-tauri/gen/	none
+C:/consonance-scratch/o-l370/wt8	worktree	f8352b9a3ae8561045b0abce92ed1aa9ae07fa26	refs/heads/o-l370-retire	consonance/src-tauri/gen/	none
+C:/consonance-scratch/o-l370/wt9	worktree	ab13e0c90bf620388752a43b0bb224f17024147a	refs/heads/o-l370-redhold	consonance/src-tauri/gen/	none
+C:/consonance-scratch/p-l370-base	worktree	b9bd3fe9c241bd93f856dde2709c9df8493b4b03	(detached)	consonance/src-tauri/gen/	none
+C:/consonance-scratch/o-l371/wt	worktree	17c02b6700d55df28eaef3693fbb718eab114566	refs/heads/o-l371-ringdoor	consonance/src-tauri/gen/	none
+C:/consonance-scratch/p-l374	worktree	4eae2ca3c66cd0a379472df1c4f76f2f4f318dba	refs/heads/p-l374-seatclose	consonance/src-tauri/gen/	none
+C:/consonance-scratch/p-l374-base	worktree	4eb1052afac0f4d96c157a4477e78d0a9ffbeb2c	(detached)	-	none
+C:/consonance-scratch/p-l374-red	worktree	1e5e639d1e93d2e378e6e4be9a1015524a45af47	(detached)	consonance/src-tauri/gen/	none
+C:/consonance-scratch/a-l397-fix	worktree	4681721765205282d76b1f7e35700539b25f7272	refs/heads/a-l397-fix	-	none
+C:/consonance-scratch/m-route	worktree	8fdad9fe5535425ae18b897e5a246b36772b7980	refs/heads/m-route-harmonia	consonance/src-tauri/gen/	none
+C:/consonance-scratch/o-harmonia/wt	worktree	052c801d86839c23ae87902b8f55636be83d8787	refs/heads/o-harmonia	consonance/src-tauri/gen/	none
