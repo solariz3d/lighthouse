@@ -836,3 +836,6 @@ Could be wrong: L never ran it; its line speed was not measured.
 
 2026-12-23, D, branch o-d764-shelf (hand-back `exo_memory/handback/p-d764-shelffix-O_2026-12-23.md`). D764 shelffix: GREEN. My shelf let a car's folder up when it was shelved from inside the car; B found it. General forms: a path judged in two halves by two sets of rules gives an answer that depends on where you stand, so join the path and judge it once. My own test had asked only from above, the one place the rule worked: ask the same file from every starting point. A walk that lists files does not see what an archive carries: empty folders go up by name.
 Could be wrong: an archive packed inside a car and moved out still passes by its paths.
+
+2026-12-23, D, branch o-d772-walk (hand-back `exo_memory/handback/p-d772-walk-O_2026-12-23.md`; two helpers wrote the halves). D772 walk: GREEN. General forms: settle the form between two helpers in one file before they start, and the halves join the first time. Judge the joined thing by sums of the test's own, never by the walker's. A probe that heads for one exit calls a place with another exit a trap: ask where the failures stand before calling them stuck. A helper's file can change after you tested on it: run the whole again on the last one.
+Could be wrong: no slope was ever compared with the game; nobody has seen him walk.
