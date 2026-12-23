@@ -217,3 +217,9 @@ test('a planted cost taken in pairs is read against its own partners', () => {
   assert.deepStrictEqual(t.rows.map((r) => [r.column, r.found, r.other, r.ok]), [['script', 4, 0, true], ['card', 4.2, 0, true]]);
   assert.strictEqual(t.ok, true);
 });
+
+test('the text prints how near the planted costs came, as the sheet\'s error', () => {
+  const lines = text(plants({ card: [5.3, 10.9, 14] })).split('\n'), e = lines.find((l) => l.startsWith('THE SHEET\'S ERROR: '));
+  assert.match(e, /of 4 ms planted, 100 % came out in script at the hub's own camera, 73 % came out on the card at the hub's own camera; switching off nothing came out as up to [\d.]+ ms in script and [\d.]+ ms on the card$/);
+  assert.strictEqual(lines.at(-1), 'THE PLANTED COSTS: NOT held');
+});

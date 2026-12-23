@@ -117,6 +117,9 @@ function text(t) {
     const { size, ok, rows, control } = t.planted, at = (id) => (t.places.find((p) => p.id === id) || { what: id }).what, on = { script: 'in script', card: 'on the card' };
     for (const r of rows) out.push(`planted ${size} ms ${on[r.column]} at ${at(r.place)}: ${ms(r.found, 1)} came out ${on[r.column]}, ${num(r.other, 1)} ${on[r.column === 'card' ? 'script' : 'card']}: ${held(r.ok)}`);
     for (const c of control) out.push(`nothing planted at ${at(c.place)}: script moved by ${ms(c.script)}, card by ${ms(c.card)}: ${held(c.ok)}`);
+    // how near they came is the sheet's own error: every row of it is to be read with this beside it
+    const share = (r) => (r.found === null ? 'not read' : Math.round(100 * r.found / size) + ' %'), worst = (k) => { const v = control.map((c) => c[k]); return v.includes(null) ? NOT : Math.max(...v).toFixed(2) + ' ms'; };
+    out.push(`THE SHEET'S ERROR: of ${size} ms planted, ${rows.map((r) => `${share(r)} came out ${on[r.column]} at ${at(r.place)}`).join(', ')}; switching off nothing came out as up to ${worst('script')} in script and ${worst('card')} on the card`);
     out.push('THE PLANTED COSTS: ' + held(ok));
   }
   return out.join('\n').trimEnd();
