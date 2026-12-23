@@ -27,10 +27,13 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
-## State, 12-23 13:1x D
-- **D765, the hub pack's first half, runs on its graph** (loop/graph_D765.json, T-180 base 200fe70f9, start note loop/start_hub_pack_1_2026-12-23-D.md). Pass 1: E measures D then the power lines, C the one list, B counts the farms, A the lake, P the stars, O the even step; then P's before-and-after page.
-- The lake and the stars land only on his yes to P's page (the librarian puts it to him). The list, lines and step land on green: loop/packet_d765_land1_2026-12-23.md.
-- **Pass 2, mine to write once land1 is on main:** the plant (C) and the farms (B) from C's list, then the last landing with the full suite once.
+## State, 12-23 13:4x D
+- **D765, the hub pack's first half, runs on its graph** (loop/graph_D765.json, registered blob 21a9503e, T-180 base 200fe70f9 = his installed hub; start note loop/start_hub_pack_1_2026-12-23-D.md). List (C) is in, green. Lake (A) is handed on, its gate still to run. Open: measure then lines (E), farmcount then flight (B), stars then page (P), step and opening (O), near (C, after flight).
+- **OWED BY ME: two pieces run from my rings and are NOT in the graph:** `felt` (A: a run as bad as what he sees, then why; his real cars allowed read only, 13:34) and `patch` (C: black patch on the paint, themes/og.js). The app refuses extend while the lake's gate waits, and the gate waits on the librarian's pause (his hub open since 13:35). Once the lake settles: add both nodes (felt's is in 913c600df; patch: allow app/home/world/themes/og.js and app/test/hub-paint.test.js), commit, register with extend: true at once. Until then leave the graph file as registered, or every hand_on and send is refused.
+- packet_d765_land1 already says 12 nodes with felt; make it 13 with patch, and name branch c-d765-patch.
+- No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open.
+- The lake and the stars land only on his yes to P's page (the librarian puts it to him). The rest lands on green: loop/packet_d765_land1_2026-12-23.md.
+- **Pass 2, mine to write once land1 is on main:** what felt finds (simpler showroom cars if it is the cars: loop/note_d765_real_cars_2026-12-23.md), what is left of the opening, the plant (C) and the farms (B) from C's list, then the last landing with the full suite once.
 - His D screen was read at 360 Hz on 12-23: 2.8 ms a frame.
 - D764 landed, all clear (f5e270102). L still owes one setting and its first fetch. The nightly transcript pack to Z: (private, never in a public repo) waits behind D765.
 - D760, L403 and L404 are filed.
