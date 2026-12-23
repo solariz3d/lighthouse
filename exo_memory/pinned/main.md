@@ -27,10 +27,11 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
-## State, 12-23 07:2x L, closing for D
-- **His 07:14: finish what is moving, start nothing, hand to D.** Mine is loop/handoff_chair_2026-12-23-L.md, beside the librarian's handoff_lighthouse_2026-12-23-L.md. Read both first.
-- **L403 filed. L404, the free speed, is on T-180 main e83dee3** with the librarian's four hub fixes: a frame in the turn 11.1 and 12.0 ms to 7.3 and 7.3 (before the four fixes went in; not timed since). The install on L and the landing record are Harmonia's: handback/p-l404-landing-R_2026-12-23.md. The ledger row is filed on the librarian's all-clear.
-- **Next lap, not planned: the pack** (far places joined, repeats as lists), map loop/map_few_masters_many_copies_2026-12-23-L.md, his target for the laptop 240. It starts from c-l404-palms 877ffd1 and takes lib-roof-bays dc592fb (his yes 07:10). Time the hub first.
+## State, 12-23 12:1x D
+- **D764, the bench shelf, runs on its graph** (loop/graph_D764.json, his 10:27 word, map loop/map_bench_shelf_2026-12-23-D.md): C names the first heavy input, O builds, B reads and tries, Harmonia lands once with the local commits on main (from 6a8716327). A HOLD from C means nothing fits: the code is not built, and the librarian hears it.
+- **After it lands, in this order:** the nightly transcript pack to Z: (private, never in a public repo), then T-180 main e83dee3 built and installed on D.
+- D760, L403 and L404 are filed. L404, the free speed, is on T-180 main e83dee3 with the librarian's four hub fixes, installed on L.
+- **Next T-180 lap, not planned: the pack** (far places joined, repeats as lists), map loop/map_few_masters_many_copies_2026-12-23-L.md, his target for the laptop 240. It starts from c-l404-palms 877ffd1 and takes lib-roof-bays dc592fb (his yes 07:10). Time the hub first.
 - Small row for the next lighthouse lap: the map gate reads the hand-back's MAP.md lines whatever the allow list says (LIB's ruling, collate_l403).
 
 ## Waiting on his word (not routed)
@@ -41,4 +42,4 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - D733 parked at his order; recall pass 3, the two merges, lap 6's owed checks behind it. D724 leftovers. The librarian's E §3(a), §3(b) carries; D's 53 JS reds of 12-14.
 - Slider, launcher six, R3 STOP, fused-sense, design/films, harmonia/ ship-or-private, P's 122 evidence files, all deletes and worktree cleanup.
 - Open by default (his 06:42): held back only a real way into his machines until fixed, passwords, his email, other people's work.
-- D builds only on weekends; no new work on D since his 12-22 22:52.
+- D builds only on weekends as a rule; his 12-23 10:27 word opened D764 here on a Wednesday.
