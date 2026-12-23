@@ -15,3 +15,5 @@
 - **Checked:** each new test red before its fix; 118 of 118 over the nine test files that read these; the theme row looked at in the real page in three themes, and the builder opens in the theme chosen in the hub.
 - **No new files,** so no MAP.md lines.
 - **Not checked:** the shots with his real cars (the made-up car only); that is his to see.
+
+**05:53, ready.** The road seen from his angle at 2560x1440, before and after: the straight cut across it is there on 935f8ec and gone on the branch (`C:/consonance-scratch/lib-hub-look-{old,new}-road2.jpg`). The three changed test files run again on the last commit: 30 of 30. Tip: `d06c88f`.
