@@ -448,3 +448,159 @@ file gives `file:line` for each point; this is what a script has to start from.
   on, "voices with no words", in about one room in 165, heard and never drawn.
 - **Not in the code at all:** the room, stress and Recognition, currency, abilities, trinkets, the cheque, any story text
   beyond the lines above, the outside, the scare at the catch, the good ones.
+
+### 9.4 E's own design sheets (reader 1; its inventory of 503 lines read whole at 01:52 L, and its extracts for the creatures, the boy, the Park, the look and the lore items)
+
+Everything here is E's proposal, marked by E as invented, unless a mark says his. E wrote all of it on 11-11 and 11-12,
+before his ruling of 12-22.
+
+**The seam** (`handback/p-d659-chasers-E_2026-11-11.md:21-27`). Where a face would be, every chaser has "a seam of the
+void": the dark beyond the walls showing through. "Dark violet-black with a slow, low colour drift, the only part of a
+chaser that has any light of its own." "On a catch ... the seam opens across the whole body for a beat, and the player sees
+what was always behind it." E's rule was "No face, ever"; his own pick is *A face only at the catch*, and his note has the
+head "turning into a void that begins to grow". The two meet at the catch.
+
+**What each one is, in E's reading, never said in the game** (same file):
+- the hunter (about 2.15 m): "the kid's own outline, grown wrong", hooded. **Struck by his ruling.** What can stand without
+  it is how it moves: "upright and unhurried at a distance"; on a straight "it leans forward and its stride lengthens ...
+  so the player can *see* it gaining"; at a corner "its whole body swings wide"; "it never stops to look around."
+- the sprinter (1.35 m tall, 2.2 m long): "a long low line moving fast: a car's height, a car's length. What came too fast,
+  never said." It slides and scrapes the wall with its flank; "Seen still only at a distance, quivering."
+- the interceptor (about 1.70 m, arms out to fill a corridor): "the head turned 90° on its neck, always facing where you are
+  going, not where you are"; "The one who knew where you'd go: the school's watcher." Before it commits "its head snaps to
+  the place ahead".
+- the pack (three, about 1.25 m, identical): "Too alike to be people, too small to be adults: the mall's crowd that lost him
+  for a minute." "Not child-shaped." "All three heads turn at once"; the flankers "drop to all fours".
+- the charger (about 1.55 m): "the shoulders above the head line"; "The weight that comes all at once." Its wind-up is the
+  one moment the player must look at it; when it misses it "stays embedded" in the wall.
+- Surfaces: "cloth, plaster, rubber, ash. Nothing wet, nothing anatomical."
+
+Whether these readings survive depends on his unruled point: does the Other take its shapes from the one it hunts. His line
+of 14:07 on 12-22 ("emulating what would scare a being, without rlly knowing what its doing") fits them without making any
+of them the boy.
+
+**Each kind's own move and its tell** (`p-l172-chaser-kit-E_2026-11-12.md:47-57`; he said "okay we can try it" to all
+seven, HIS 142): the hunter's Appetite, "its thunder footsteps quicken as it feeds"; the sprinter's Lunge, "a half-second
+crouch and a hiss"; the interceptor's Mirror, "a tick, faster as it mirrors"; the pack's Call, "a rising call that the
+others answer"; the climber's Through, one thin wall, which "slices a second before it comes through"; the stalker's Unseen,
+it moves "only while you are not looking at it", so "each glance shows it nearer"; the charger's Charge, "a rising roar
+during the windup". E's own third menu, "horror first", is the stalker, the climber and the hunter.
+
+**The boy** (`p-d659-kid-E_2026-11-11.md`). "Tall for 16 and not grown into it ... He shot up in the last year", read by E
+as the year it happened. "Quiet, watchful, more capable than he shows." "A skater's habit of scanning for routes, which is
+why the dreamzone fits him." "He is not a fighter. He runs." Brows uneven, "so his resting look is half a question". In bed
+he wears a T-shirt; "The dream dresses him in what makes him feel held." In the room, "a portable CD player, and wired
+earbuds". In the dream at the start he has "the key on its cord, the clothes, and empty hands"; the key swings out of his
+collar in a dive, "a detail the player finds". As he trains, his running pose grows more upright: "Posture is the visible
+record of growing up." His face shows on waking, in the chair, and when a camera turns.
+
+**His room's look** (`p-d652-look-E_2026-11-11.md:175-178`): "a CRT monitor, a beige or silver tower, an XP-era desktop
+with a glossy aqua UI, posters, a window onto the fake world. This is the one place the period should be crisp and
+specific. The dreamzone can stay the period's *memory* of places, so it may be softer and older."
+
+**Inside a Park** (`p-d665-variety-E_2026-11-11.md:70-115`). Built from linked pieces: an entry ("a doorway with the Park's
+frame, a hatch, or a vent"), runs, turns, a drop (a ladder or a chute), a rise, an exit, and "the Park's heart: a small lit
+room, bench and lamp, where the golden light of item 26 can sit". The red starts at the entry and creeps along behind him
+as his "hell red and screaming"; "the exit erodes last"; chasers may enter only the part already eroded. About three in ten
+would join a long corridor to the one running parallel, so the hunter has to go round the block.
+
+**What breaks up a long run** (same file, :48-57): the running line going *through* a room now and then ("a lobby, a
+waiting area, a classroom, a store"); a lighting mood per region ("bright, pooled, dark, flicker, or a cold emergency
+tint"); one landmark per region ("an atrium, a lit sign, a vending row, a fountain").
+
+**Rules of the look** (`p-d652-look-E`, `p-d653-target-E`, `p-l161-look-E`, `p-l161-backrooms-E`): "A lit room with no one
+to light it for." Wrong scale: "a ceiling too high, a corridor too long, a door at the wrong height". "No voices. Silence
+carries information when the hum cuts out." "Noise lives on surfaces, never on the screen." One dream dial read from the
+chase, the depth, a Park and a good one near, which "pulls the dial down and flips it to wonder". Recursion "for lore
+moments only". "The lucid beat: the haze clears, a moment of sharpness, earned." The world slicing as a rare beat, "a
+chaser first seen, or a click out". The outside: "flat overcast or too-blue sky ... no wind, no birds ... almost nothing:
+that is the shock after indoor hum". "Unnumbered, they are a mind." For each encounter: "does it add a question or answer
+one?" Two small finds E offered: "found cassettes; the last tape blank except for the beat", and a number painted small at
+a threshold.
+
+**Twelve lore items with their places and chapters** (`p-d668-wardrobe-E_2026-11-11.md:360-375`, `:527-554`). Chapter 1: the
+courier's cap, from the seller's man at the mall food court ("once a run, a stranger's whisper at a Park's mouth"); a
+visitor wristband, "the name smudged", from the hospital waiting room with the one coat. Chapter 2: Wren's corduroy jacket,
+from the hotel room he lived in ("a Park's mouth glows faintly to him from 20 m"); the study's visitor badge, from a drawer
+in the school; his father's guitar pick, from where the guitar stood. Chapter 3: the unit's greatcoat and a fur hat, from
+the ledger; his mother's night-shift clogs, from the hospital staff corridor ("lesser entities don't hear his footsteps" on
+hospital floors). Chapter 4: Wren's reading glasses, from his last room (blacked-out lines lift at a glance; "the dark is a
+little more visible", which is his own example in item 117); pixelmoth's headset, from a Park wall with the username
+scratched in ("a faint 4 a.m. chime" before something is placed ahead); his father's watch, "Still running". Chapter 5: the
+sleeve of the burned disc marked F21 ("at Focus 21, his name is the first thing he hears"). Also E's "story quirks" that
+clothes pick up from what happened in a run: "Hospital-cold, Seen by three, Smells of rain, Mother's mend".
+
+**E's lines for why the dream bends** (`p-l171-movement-tech-E_2026-11-12.md:138-145`): "The dream runs on motion, not
+muscle"; "the hunter feeds on a straight line"; a burst past human speed is "the dream leaking through"; a chaser he dives
+over is "less solid than it looks".
+
+**Whose line is whose, from this reader.** "Never seen sharp" for the creatures is the librarian's reading; E corrected
+itself, and his order is that they are built "as detailed as you can go" and the haze decides how sharply they are seen.
+"The Park" as a name was in E's look file of 11-11 as well as on the librarian's list; which came first was not checked.
+The ability names he took (Quick Start, Long Stride, Long Slide, Sure Feet, Aura, Overclock; Nimble, Flow, Carried) are E's.
+E's reading of his item 110 as "the three looks are liked, none picked" is E's paraphrase.
+
+**Not read by this reader beyond headings:** most of E's animation and film hand-backs of 11-14 to 11-16.
+
+### 9.5 The build paths, the decision page, the maps and research (reader 2; its by-system part read 01:54 L, the rest searched)
+
+The report is 2,819 lines. This seat read its first part (what is decided, open and built, system by system) and searched
+the rest for his own words. Every quotation of his that it lists from these files is already in the brief, which this seat
+read whole; one is not (below).
+
+- **The one call he never answered on the decision page: `sound-5`**, what a Park sounds like as it rots: "a wail of the
+  field's own sound or a human-like cry".
+- **Answered on paper only:** the hospital door ("forget this for now."); which of the three outfits; and four where his
+  note answers a different question from the one asked (the wall-run's rarity, whether a found flashlight stays, designed
+  pieces before the story's facts, how long runs are kept).
+- **Open with him and never answered, from the handoffs:** "Flow or beatable": if the hunter should flow through corners,
+  "what makes it beatable instead" (asked 11-14, still open 11-21); whether the timer's wording was really his pick.
+- **His, from 12-16, not in the brief**: of another studio's animation tool, "we make our own version of the system for
+  dreamzone" (this seat's own entry of that day, `third_place/2026-12-16.desktop.md:31`).
+- **Parts of his own pick notes that the page dropped** (all read by this seat in item 183): at the catch, "If it grabs
+  you from behind, it stops you, depending on the angle of attack, ragdolls your body and flips you around ... depending on
+  the seed and location of death" [brief:1378]; "every time you it gets you, i want there to be like a psychedelic horror
+  cinematic" [brief:1369]; the fused flashlight makes "all mobs except the hunter flee" and "perhaps it slows the hunter
+  down to slow sprint" [brief:1398]; on frenzy, difficulty "cranking it to 11", then "when you realize youre living still,
+  you begin to compose yourself", and "juking the hunter in a goofy way ... has a tiny chance to trigger a frenzy just from
+  frustration" [brief:1319]; "even safe zones dont save you, just reroute it" [brief:228].
+- **What the room is planned as, lap by lap, in the room's build path** (the writer's proposals,
+  `loop/buildpath_waking_room_2026-11-13.md:74-95`): the bed; the profile, the cheque and a first-night tutorial; the
+  window, the stress clock and his mother; the PC shop and the closet; the gym and the chair; the invasions. Named there as
+  not researched: "staging lying down and waking in first person; fake window exteriors". None of it is built.
+
+### 9.6 The builders' hand-backs (reader 3; taken from its closing report at 01:54 L; its file was not read by this seat)
+
+165 hand-backs from panes A, B, C, O and P are about this game. The reader opened 26 and searched the rest.
+
+- **Nothing in them is about the room.** A search of all 165 found nothing built or proposed for the bedroom, the cheque,
+  his mother, trinkets, stress and virtue, the good ones, the theta tone, or how the story is delivered. The builders made
+  the run and nothing else.
+- **No words of his about the story that the brief lacks.** Five lines of his are in these files and not in the brief, all
+  about the work itself. The reader also lists nine places where a hand-back puts a builder's paraphrase, a decision-page
+  option or a pane's own sentence inside quote marks as if it were his.
+- **A line written for the moment the timer ends and never used** (pane C, `handback/p-d673-frame-C_2026-11-12.md:31`):
+  "The time is up. They are leaving. Something else is coming."
+- **Open flags in overtime as built** (pane A, `handback/p-d673-overtime-A_2026-11-13.md`): the dark one cannot climb, so a
+  player on a ledge in overtime earns for ever and is never saved.
+- **The hunter's model is still E's first design** (pane A, `handback/p-d659-blender-A_2026-11-11.md:593-626`): 2.15 m, the
+  boy's own hoodie fabric worn closed, no face, a violet-black hollow in the hood. Built before his pick of a face at the
+  catch and before his ruling of 12-22.
+- **The people who are not there, in things and in sound.** Proposed by pane C and not built
+  (`handback/p-d660-surfaces-C_2026-11-11.md:98-154`): a chair pulled out, a table laid for a meal, a television as a dark
+  room's only light, shoes always at the home door, a wheelchair facing a rail, a carousel with no riders. Built by pane A
+  (`handback/p-d656-sound-A_2026-11-11.md:94-119`): the television somewhere whose speech has rhythm, and "The words are
+  never there".
+- **From his own recorded runs** (pane A, `handback/p-his-record-replay-A_2026-11-13.md:33`): at a Park the hunter stops at
+  the mouth about 1.2 s and then runs round; a Park is worth him about 2.5 s.
+
+## 10. Where the sweep stops
+
+Read by this seat at the source: his 254 items and every state line; E's bible, lore ties and lesser-chasers arc; both
+briefs; this seat's November notes; the swarm's applying files and critic; the story build path. Read through six readers
+and then by this seat in their reports: the librarian's notes from 11-10 to 12-22, E's other design sheets, the build paths
+and decision page, the game's own repository. Taken from a reader's closing report only: the builders' hand-backs.
+
+Still not read by anyone for this: the swarm's sixteen topic files themselves; E's animation and film hand-backs of 11-14
+to 11-16 beyond their headings; the librarian's session transcript of 11-11, which is the only place the text of the
+premises and waking-life pieces he did not pick would be; the films; the game in play.
