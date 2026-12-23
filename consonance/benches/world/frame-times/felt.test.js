@@ -24,6 +24,7 @@ test('a wait with a shader in flight is told from a plain wait', () => { const d
 test('a planted stall is found in its act and by its name, and nowhere else', () => {
   const frames = run([600, 4], [1, 160], [100, 4]), looks = [{ from: 3405, ms: 150, what: 'building', file: 'world.js', fn: 'goNow' }], S = F.sheetOf({ frames, acts: ACTS, looks }), plant = { ms: 150, at: 3405, act: 'change 1, round 1', fn: 'world.js goNow' };
   assert.equal(F.plantIn(S, plant).ok, true); assert.equal(F.plantIn(S, { ...plant, act: 'looking round' }).ok, false); assert.equal(F.plantIn(S, { ...plant, fn: 'world.js upload' }).ok, false); assert.equal(F.plantIn(S, { ...plant, at: 1200 }).ok, false);
+  assert.equal(F.plantIn(S, { ...plant, at: 3396 }).ok, true, 'a few ms off the frame'); assert.equal(F.plantIn(S, { ...plant, at: 3370 }).ok, false, 'a quarter of it in another frame');
 });
 test('a function inside a long frame is counted there and not in a short one', () => {
   const fn = (functionName) => ({ functionName, url: 'http://x/app/a.js', lineNumber: 4 }), profile = { startTime: 0, nodes: [{ id: 1, callFrame: { functionName: '(root)', url: '', lineNumber: -1 }, children: [2] }, { id: 2, callFrame: fn('outer'), children: [3] }, { id: 3, callFrame: fn('inner') }], samples: [3, 2, 3], timeDeltas: [0, 60000, 40000] };

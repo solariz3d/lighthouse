@@ -62,9 +62,10 @@ function within(profile, shift, frames) {
     const seen = new Set(); for (let id = S[i], first = true; id !== undefined; id = up.get(id)) { const w = name(by.get(id)); if (!w || w === '(root)') continue; if (first) { add(self, w, ms); first = false; } if (!seen.has(w)) { seen.add(w); add(all, w, ms); } } }
   const top = (m) => [...m].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([w, ms]) => [w, Math.round(ms)]); return { all: top(all), self: top(self) };
 }
-/** a stall planted in the hub's own change of car must be found: a frame that long, in that act, with that file's name on it */
+/** a stall planted in the hub's own change of car must be found: a frame that holds it, in that act, with that file's name on it. Nine tenths of it will do: a frame is
+ * timed from one frame's own stamp to the next, and the stamps stand a few ms off the script's clock */
 function plantIn(sheet, plant) {
-  const f = sheet.long.concat(sheet.worst).find((x) => x.end - x.ms <= plant.at + 1 && x.end >= plant.at + plant.ms - 1); if (!f) return { ok: false, says: `no frame covers the ${plant.ms} ms planted` };
+  const f = sheet.long.concat(sheet.worst).find((x) => Math.min(x.end, plant.at + plant.ms) - Math.max(x.end - x.ms, plant.at) >= 0.9 * plant.ms); if (!f) return { ok: false, says: `no frame holds the ${plant.ms} ms planted` };
   const ok = f.act === plant.act && f.text.includes(plant.fn); return { ok, says: `${plant.ms} ms planted in ${plant.fn}: a frame of ${f.ms} ms in "${f.act}", ${f.text}${ok ? '' : '. NOT IN ITS PLACE'}` };
 }
 function linesOf(name, S) {
