@@ -30,6 +30,46 @@ The runs are left out except as gates. It is written from the record (`briefs/ab
 
 ---
 
+# PART 0. The story in one telling
+
+In October 2004 a man who fixed telephone lines died at work on an ordinary Tuesday. He left a wife, a son of fifteen, a
+steel watch, a guitar and a great many small habits scattered about a flat. Nobody in this story ever says so.
+
+The boy stopped sleeping well. Every night he dreamed one hospital corridor and one door. He did not know that the place
+he dreamed in is real, that it lies between the world and what the world came out of, that people have been going there
+for a very long time, and that something lives in it that was never made and is always hungry. It eats fear. It has no
+face and no thoughts. It wears shapes, and it learns.
+
+A man named Elias Wren had spent twenty years looking into that place through a keyhole. He was dying and could not bear
+it. He had worked out that whatever the thing takes it keeps for ever, and had decided that to be taken whole was to
+live. He could not get deep enough alone. Then he saw a boy standing at a door. Two weeks later Wren lay down, let it have
+him, and from inside it began to lean toward the boy. His old partner, who sold what sleepers bring back and believed in
+nothing else, put a used computer in the boy's way with Wren's program on it.
+
+In April 2005 the boy runs the program out of curiosity. That night something tall comes out of his own bedroom after
+him. It catches him, shows him a Hell out of a film, and takes his father's watch. He wakes not knowing what he has lost.
+It goes on, night after night. If he lasts ten minutes the thing stops obeying the rules, and then, and only then,
+something else answers: warmth, gold, one chord, and he is awake, and a cheque slides under his door.
+
+He keeps going because he has no choice, then for the money, then to understand, then for a friend he has never met, and
+at last because his father's things are down there. The thing learns him. Its shapes stop being other people's fears and
+become his school, his mall, his hospital. It learns to stand in his street. It learns his mother's knock. A voice begins
+to speak to him out of the dark at the end of each night, kindly, by name. His friend falls in after him and stops
+answering. In the deepest place he finds a wall of names, his own near the bottom and his friend's under it.
+
+Then it comes for him wearing his father. The thing he most wants to stop for is the one thing he must not stop for. And
+all that last month the other thing, the one with no face, keeps handing him his father back: a jacket, a pair of
+sunglasses, a tape.
+
+On the last night it does not wait for him to sleep. It knocks like his mother, walks in like his father, and chases him
+out of the flat into the street his window has shown him every evening. It catches him there, awake. It has overstepped
+as far as anything can. So the answer comes that far too, and it turns out to have been morning all along. The watch is on
+his wrist, running. His mother's car pulls in. He goes upstairs and opens the door.
+
+Across the street something is still standing that the sun does not light. It will be there tomorrow night.
+
+---
+
 # PART 1. What is true (and no one in the story knows all of it)
 
 ## 1.1 The three things
@@ -879,8 +919,147 @@ back to him (2.10); whether he answered Haines; and what he said at the door.*
   full: nothing may suggest the boy could have prevented a death; a catch must never read as choosing to die; the launch
   note says "grief and loss" and no more [SWARM 92 §4]. The offer in 4.9 is the line most at risk, and it is given to the
   one voice in the game that is wrong.
-- **Thin still:** the lesser shapes after they are re-cut (only Cutter is described); the givers' scenes; twelve of
-  Haines's forty-one names; what the Lot's buyers say; the real memo pages chosen paragraph by paragraph; the chair's
-  five tiers; every sound.
+- **Thin still, after part 9:** the room as a place to spend an evening (the shop, the closet, the machine he
+  builds, the exercise corner); the other thirty-five names; what each sound actually is, as opposed to what it means.
 - **Not checked by anyone but its writer.** No critic has read this file. Its quotations of him were checked against the
   brief as they were written; its dates and ages are this seat's and were checked only against each other.
+
+---
+
+# PART 9. The rest of the detail
+
+## 9.1 The calendar
+
+| date | what |
+|---|---|
+| Tue 19 Oct 2004 | his father dies. That night Wren writes: "a man came through the hospital tonight" [E] |
+| Sat 23 Oct 2004 | the funeral. The boy puts the watch on |
+| Tue 2 Nov 2004 | LADDER's last version line. Wren walks in |
+| Jan 2005 | his mother starts nights, Sunday to Thursday, 23:00 to 07:00. "Back 7:30." [E] |
+| Feb 2005 | the guitar is sold. The machine is bought |
+| Wed 6 Apr 2005 | the box arrives |
+| Fri 15 Apr 2005 | **the first night** |
+| mid April to early May | folder 03 |
+| May | folder 10. School in the mornings; he is asleep in it |
+| June | folder 12. School ends. He is home all day and the flat is not safe after dark |
+| July | folder 15. Ben goes quiet about the 20th |
+| August | folder 21 |
+| Wed 24 Aug 2005 | **the last night** |
+| Thu 25 Aug 2005 | sunrise at about a quarter past six. Her day off |
+
+The game does not show dates except on cheques, notes that carry a weekday, the PC's clock and LADDER's log. A player
+who collects them can rebuild this table.
+
+## 9.2 The shapes after It has cut them again
+
+All stay human in outline with one thing wrong [HIS 168, 169]. The first column is what a subject feared in 1987 (3.7).
+
+| his name | what it becomes | from what in him |
+|---|---|---|
+| Twitch | It no longer comes like a car. It is heard first: a telephone ringing somewhere ahead, nearer each ring. When the ringing stops it is in the corridor with him | the call to the school office; "what came too fast, never said" [E] |
+| Cutter | Stands in doorways holding up something small and white (2.9). It never chases. It is simply at the next door, and the next | the secretary at the classroom door who knew before he did [E] |
+| Strays | A crowd seen far off down a concourse, all facing away, dozens. Only three ever move, and they move when he looks elsewhere | "the mall's crowd that lost him for a minute" [E] |
+| Ram | A broad figure bent at the waist, pushing hard at something that is not there, the way a porter leans into a bed. It straightens before it comes | the corridor outside the waiting room; "the weight that comes all at once" [E] |
+| Lurk | A figure in a visitor's chair, facing the wall. Each time he looks back the chair is nearer. It has never been seen standing | forty minutes on a chair outside an office |
+| Low | Goes up a wall the way a man goes up a pole: hand over hand, leaning back against a belt that is not there | his father's trade. It is the first of them to be made from him, and the boy does not see why it frightens him more than the rest |
+
+## 9.3 The Hell under the floor, stage by stage
+
+It is "what it wants the player to think" [PICK entity_bodies-3 note], and it is rebuilt as It learns.
+1. **Folder 03: anyone's.** Heat, depth, a throat, a screaming that has no person in it. Frightening the way a poster is.
+2. **Folders 10 and 12: with his things in it.** The same fall, and on the way down a hallway with his carpet, a
+   monitor's glow, rows of made beds. The screaming has a telephone in it.
+3. **Folder 15: his flat.** No fire at all. Every door in the flat is shut and something is knocking, twice, from the
+   inside of each.
+4. **Folder 21: the waiting room.** Quiet. The door at the end stands open. He is carried through it and there is no room
+   behind it.
+The less it looks like Hell the worse it is. By the end there is no scream. It has learnt that he does not need one.
+
+## 9.4 The ones who help, as he meets them
+
+- **The gold in the hall** (first in folder 10). The lamps do not change; the air does. Every shape in sight stops and
+  stands with its seam turned away. Under the chord there is a guitar being tuned, one string at a time, never finishing.
+  It lasts as long as he keeps moving through it.
+- **The one that draws them off** (folder 12 on). Never met. Seen once a night at most, at the far end of a side
+  corridor, walking away at an ordinary pace with something heavy at its hips. Everything that was following the boy
+  turns and follows it instead. If he runs after it the corridor is empty.
+- **The giver** (1.12 and after). The building stops like a held breath. He cannot look straight at what stands there;
+  the picture will not resolve it. A hand, or what does the work of one, holds a thing out. If he takes it he wakes with
+  it. If he runs past, it is not offered again that night.
+
+## 9.5 What each folder lets him carry
+
+The chair opens in folder 10 [HIS 29, 49]. What it offers has two sources and never says which is which (2.4).
+
+| folder | from the answer | from It |
+|---|---|---|
+| 10 | a warmth round him that keeps hands off for a few seconds; they still know where he is [HIS 58; E "Aura"] | a burst of speed past what a body can do [HIS 58; E "Overclock"] |
+| 12 | the first breath in a Park steadies him at once | the trick that hides him, which makes the whole place worse while it lasts [HIS 58; E "Shroud"] |
+| 15 | a light that drives back what it falls on and maddens the rest [HIS 37, 38] | a thing left behind that looks like him [E "Lure"] |
+| 21 | the two gifts of 10 together: for a few seconds nothing can touch him and he outruns the building [E "Carried"] | passing through one wall, once [HIS 29] |
+
+Wren's notebook mentions only the right-hand column, and calls them "the tools".
+
+## 9.6 The papers, page by page
+
+- **LADDER's readme**, whole: "0.1 2003-10-04 plays. / 0.2 2003-10-19 keeps a log. / 0.3 2003-11-08 five folders. / 0.4
+  2003-12-01 reordered to the Gateway sequence. / 0.6 2004-03-14 log goes out at six. / 0.8 2004-10-20 two listeners. /
+  0.9 2004-11-02 final." The line of 20 October, the day after the father died, is the one a digger stops at.
+- **The log.** One line a night: a date, minutes and seconds, a folder number. From July there are two lines some
+  nights. The second is not his.
+- **The real paper** [DOC], met one page at a time in the tray of his printer on mornings after a save [E]. In the
+  order they come: the paragraph that names the Absolute as home without naming anything else [SWARM 05 O13]; the
+  paragraph on the dimensions between [DOC ¶18]; the one on time going "grainy" and the past and future lying open
+  [SWARM 90 SB08]; the balloon of energy [DOC ¶29]; the numbered states [DOC ¶30]; and the paragraph that says what
+  returns to the Absolute is not extinguished, "retains the power to perceive but loses the power of will or choice"
+  [DOC ¶27, as the swarm quotes it]. In Wren's own copy, found in folder 15, that sentence is underlined twice. He read
+  it as a promise about the wrong thing.
+- **Page 24** breaks off in the middle of a sentence about a Father and a Son [DOC]. **Page 25** is in no copy that
+  existed in 2005 [DOC]. *(Fork: whether it is ever on his desk.)*
+- **The Study's file**, five sheets, each a number, an age, a job, and what they said:
+  - *2.* "Three of them, small. They come round you. I was bitten when I was six and it was three dogs."
+  - *4.* "Tall, in a long coat. It never hurries. I don't think it needs to." Margin, pencil: "did not wake."
+  - *6.* "Low and long and too fast, like a car with its lights off."
+  - *7.* "It's already standing where I'm going. Every time. As if it had the timetable."
+  - *9.* "It was warm before it was bright. I wasn't afraid. I woke up holding a button off my mother's coat."
+  - *11.* "It only moves when I'm not looking. So I look. So I don't sleep."
+- **The other side's list** (3.11), and **the price list** (4.4).
+
+## 9.7 The Lot, and the forty-one
+
+- **Listings**, as he first sees them: "brass button, four holes, c. 1960: $40 / 2"; "child's left shoe, red: $55 / 3";
+  "house key, cut both sides: $25 / 1". The second number is the "energy".
+- **The buyers.** Three voices recur. One who signs nothing and buys everything with a child's name on it. One who writes
+  long posts about having read every book and never once got in, and wants only to hold something that has been there.
+  (He is what is left of an idea set aside in 2026: the man with money and no gift [HIS 71].) And one who asks, every
+  few weeks, whether anyone has ever brought back a person.
+- **The forty-one** are the sleepers Haines has paid since 1999. On the wall (4.3) nineteen are crossed through. What
+  can be learnt of six from old threads: a night-shift baker who "stopped posting"; two sisters who sold one object each
+  and left; a man who listed his own wedding ring twice, a year apart; a student whose last message is the words "it
+  knows my street"; and, six from the end, a handle that is plainly a child's.
+
+## 9.8 The sounds that carry the story
+
+- **The hum**: LADDER, under every evening in the room, and under the dream as the low tone that is never mentioned
+  [PICK sound-4 note].
+- **Three heavy hits to a step** [HIS 192]: the one that always comes. In folder 15 the hits are lighter and there is a
+  clink of metal with each. In folder 21 it is one man's ordinary walk.
+- **Two soft rising notes**: a Park [BUILT]. **The rot**: *(his one unanswered call: the building's own sound bent to a
+  wail, or a human cry.)* Here: the building, until folder 15; after that, sometimes, a boy's voice.
+- **The chord**: the answer. It is the open chord a man played every time before he played anything else.
+- **Two knocks and a name.**
+- **A modem**, at six in the morning.
+- **Nothing at all**: the seconds after the timer ends [BUILT], and the second before the gold.
+- **Her car.**
+
+## 9.9 At the door, folder by folder
+
+He always may say "I'm fine." The other answers on the list change.
+
+| folder | on the list | what a true one costs and buys |
+|---|---|---|
+| 03 | "Bad dream." | nothing yet |
+| 10 | "I found it." · "I don't want to talk about it." | note 5 instead of silence |
+| 12 | "Every night." · "Do you?" (to note 10) | she answers through the door, once: "Yes." |
+| 15 | "It won't fix itself." · "Don't open your door tonight." | note 12; note 13 becomes hers and not a fear she cannot place |
+| 21 | "Can you stay home." | note 14 a week sooner |
