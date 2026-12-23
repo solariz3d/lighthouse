@@ -11,8 +11,11 @@
 //! must be able to say at the next launch which ones it dropped.
 
 use serde::{Deserialize, Serialize};
+use std::collections::{hash_map::DefaultHasher, VecDeque};
+use std::hash::{Hash, Hasher};
 use std::io::{Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
+use std::sync::Mutex;
 
 /// The list, in the data dir.
 pub const FILE: &str = "waiting-messages.json";
@@ -147,14 +150,14 @@ fn squeeze(s: &str) -> String {
 /// Does this transcript line show the seat TOOK IN the message? A user row, or a message Claude Code had queued and then handed to
 /// the turn. NOT an `enqueue` row: that is a message still waiting inside Claude Code, and it dies with the process. NOT a tool
 /// result: the seat may have read the message's words on the board. NOT a compaction's summary, which quotes.
-fn row_shows(line: &str, wanted: &str) -> bool {
+fn row_shows(line: &str, wanted: &str) -> usize {
     if !(line.contains("\"user\"") || line.contains("queued_command")) {
-        return false;
+        return 0;
     }
-    let Ok(v) = serde_json::from_str::<serde_json::Value>(line) else { return false };
+    let Ok(v) = serde_json::from_str::<serde_json::Value>(line) else { return 0 };
     let flag = |k: &str| v.get(k).and_then(|x| x.as_bool()) == Some(true);
     if flag("isSidechain") || flag("isCompactSummary") {
-        return false;
+        return 0;
     }
     let is = |x: Option<&serde_json::Value>, want: &str| x.and_then(|t| t.as_str()) == Some(want);
     let content = if is(v.get("type"), "user") {
@@ -169,14 +172,42 @@ fn row_shows(line: &str, wanted: &str) -> bool {
         Some(serde_json::Value::Array(parts)) => {
             parts.iter().filter(|p| is(p.get("type"), "text")).filter_map(|p| p.get("text")?.as_str()).collect::<Vec<_>>().join("\n")
         }
-        _ => return false,
+        _ => return 0,
     };
-    squeeze(&text).contains(wanted)
+    squeeze(&text).matches(wanted).count()
 }
 
 /// Does the transcript carry the message after byte `from`? `from` moves past the whole lines that were read, so the next look reads
 /// only what is new. A transcript shorter than `from` was replaced by a new session's: it is read from its start.
+#[cfg(test)]
 pub fn seen(transcript: &Path, from: &mut u64, text: &str) -> bool {
+    look(transcript, from, text, &mut |_, _| true)
+}
+
+/// `seen`, and a line proves as many messages as it carries: the same words sent twice are two messages, and one line that shows them once
+/// has shown one. Which lines have been used is kept for this run; the last `USED_KEPT` are enough, since `from` moves past what was read.
+pub fn seen_once(transcript: &Path, from: &mut u64, text: &str) -> bool {
+    const USED_KEPT: usize = 256;
+    static USED: Mutex<VecDeque<(u64, usize)>> = Mutex::new(VecDeque::new());
+    look(transcript, from, text, &mut |line, carries| {
+        let mut h = DefaultHasher::new();
+        (transcript, head(text), line).hash(&mut h); // the line itself carries its own id and time
+        let key = h.finish();
+        let mut used = USED.lock().unwrap_or_else(|p| p.into_inner());
+        if let Some(u) = used.iter_mut().find(|u| u.0 == key) {
+            u.1 += 1;
+            return u.1 <= carries;
+        }
+        if used.len() == USED_KEPT {
+            used.pop_front();
+        }
+        used.push_back((key, 1));
+        true
+    })
+}
+
+/// The look itself. `proves`: may this line, which carries the message so many times, stand for it?
+fn look(transcript: &Path, from: &mut u64, text: &str, proves: &mut dyn FnMut(&str, usize) -> bool) -> bool {
     let Ok(mut f) = std::fs::File::open(transcript) else { return false };
     let len = f.metadata().map(|m| m.len()).unwrap_or(0);
     if len < *from {
@@ -192,7 +223,10 @@ pub fn seen(transcript: &Path, from: &mut u64, text: &str) -> bool {
     let Some(end) = buf.iter().rposition(|b| *b == b'\n') else { return false };
     *from += end as u64 + 1;
     let wanted = squeeze(head(text));
-    !wanted.is_empty() && String::from_utf8_lossy(&buf[..end]).lines().any(|l| row_shows(l, &wanted))
+    !wanted.is_empty() && String::from_utf8_lossy(&buf[..end]).lines().any(|l| match row_shows(l, &wanted) {
+        0 => false,
+        carries => proves(l, carries),
+    })
 }
 
 /// A hand_on that was accepted and whose gates were still running.
@@ -325,5 +359,20 @@ mod tests {
         let t = d.join("t.jsonl");
         std::fs::write(&t, user(MSG)).unwrap();
         assert!(seen(&t, &mut 1_000_000, MSG));
+    }
+
+    /// One line, one message; a line that carries the words twice (Claude Code joins what was queued) is two; a line with a new id is new.
+    #[test]
+    fn a_line_proves_as_many_messages_as_it_carries() {
+        let d = dir("waiting-once");
+        let t = d.join("t.jsonl");
+        let look = |text: &str| seen_once(&t, &mut 0, text);
+        std::fs::write(&t, user(MSG)).unwrap();
+        assert_eq!((look(MSG), look(MSG), look(MSG)), (true, false, false));
+        let both = MSG.replace("Second line.", "Third line.");
+        std::fs::write(&t, user(&format!("{both}\n\n{both}"))).unwrap();
+        assert_eq!((look(&both), look(&both), look(&both)), (true, true, false));
+        assert!(look("[chair:MAIN] Read <the plan>"), "other words in the same line are another message, as before");
+        assert!(seen(&t, &mut 0, &both) && seen(&t, &mut 0, &both), "control: the old look");
     }
 }
