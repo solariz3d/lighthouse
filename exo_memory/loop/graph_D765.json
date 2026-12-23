@@ -237,6 +237,30 @@
         "app/test/world-upload.test.js"
       ],
       "tests": []
+    },
+    {
+      "id": "lines2",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d765_lines2_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-lines2-E_2026-12-23.md",
+      "allow": [
+        "app/home/world/areas/lines/*.js",
+        "app/home/world/areas/nuclear/index.js",
+        "app/home/world/areas/index.js",
+        "app/home/world/areas/plan.js",
+        "app/test/hub-areas.test.js",
+        "app/test/hub-power.test.js",
+        "app/test/world-solids.test.js",
+        "app/test/world-idleclear-land.test.js",
+        "app/test/world-lie.test.js"
+      ],
+      "tests": [
+        "app/test/hub-areas.test.js",
+        "app/test/hub-power.test.js",
+        "app/test/world-solids.test.js",
+        "app/test/world-idleclear-land.test.js",
+        "app/test/world-lie.test.js"
+      ]
     }
   ],
   "edges": [
