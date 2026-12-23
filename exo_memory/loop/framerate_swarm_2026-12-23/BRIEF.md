@@ -52,3 +52,12 @@ No use at all of: `BundleGroup`, `BatchedMesh`, indirect draws, compute, `matrix
 3. **We already do this**, one line each, with file:line.
 4. **Not found.**
 5. **Links opened.**
+
+## Added 05:09: the goal, his. It changes what matters
+**HIS, 05:09:** "when its in assetto corsa with the full track, i want to aim above 360 frames for sure. both for the preview in hub, and within the gameplay within assetto, that is the goal"
+
+- **360 frames a second is 2.8 ms a frame**, all of it: script, the browser's own work, and the card. In the hub, and in the game with the full track.
+- So the card is no longer idle in our sums. Its 4 to 5 ms on the laptop at 1600x900 is over the goal by itself, and larger windows cost more. **Script and card both have to come down.** The rule above, "a trick that saves pixels does not help a frame that waits on script", now reads: say which side it helps, and count both against 2.8.
+- The web view draws at the screen's rate (144 or 240 Hz here). There the goal means a frame whose work fits in 2.8 ms, measured with the cap off.
+- In the game nothing caps it. Our own record: 965 meshes ran at 400 to 500 frames a second, 15,271 at 70 to 150, on his machine (`loop/plan_t180_export_drawcalls_2026-10-06.md`).
+- **Critics:** say plainly what has to be true for 2.8 ms, side by side for script and card, and whether the merged ten get there. If they do not, say by how much.

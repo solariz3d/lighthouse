@@ -18,6 +18,7 @@ Opening 15.5 and 11.8 s. Longest frame while the areas load 78 and 57 ms. Turn p
 **The hub and the game want the same thing: fewer, bigger, simpler pieces far away.** So it is done once. One command packs the world into near, middle and far versions. The hub loads that pack and the export writes that pack.
 
 ## Must do (each can fail)
+- **F0 The goal, HIS, 05:09:** "when its in assetto corsa with the full track, i want to aim above 360 frames for sure. both for the preview in hub, and within the gameplay within assetto, that is the goal". 2.8 ms a frame, script and card together. In the hub: measured with the cap off, since the web view draws at the screen's rate. In the game: the full track with the world round it, on D. F1 is a step on the way to it.
 - F1 **Butter:** held to the screen's rate, 99 % of frames arrive on time and none takes longer than two, in the turn, the idle cameras, a free flight over the map, and while areas load. D 144 Hz. L is 240 Hz with a smaller card: 120 there is the floor, 240 the aim.
 - F2 **Opening:** at most half of today's time on the same machine, the first time and the second. A tighter bar is set once the sheet says where the seconds go.
 - F3 **Same or better to look at:** all 70 fixed places in four lights, before and after, judged by someone who did not make the change. He sees the ten that changed most.
