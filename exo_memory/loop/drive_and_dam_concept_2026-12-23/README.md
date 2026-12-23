@@ -9,3 +9,4 @@ Run with Blender 5.2.5, headless. Paths inside point at `C:/consonance-scratch/l
 - `grid2.mjs`, `canyon.py`: the ground round the dam, and its pictures.
 - `prof.mjs`: heights and skyline of each canyon. `spill.mjs`: how high the lake can stand before it runs out.
 - `dam_S_far.jpg`, `dam_S_air.jpg`: the redraw. `dam_A_far.jpg`: everything times 1.4 with today's dam, the best rock of the three.
+- `river2.mjs` (writes `river.json`: x, z, water, today's ground, distance): the river from the dam to the dry lake. `drive4.py`: the drive with the river and its two bridges.
