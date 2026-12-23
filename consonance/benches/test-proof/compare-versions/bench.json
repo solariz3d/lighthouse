@@ -1,6 +1,6 @@
 {
   "use_when": "You want to know which version of the code a test fails on: run the same tests on a branch, its base, an old commit or a trial merge.",
-  "words": ["is this red mine or was it red before", "run the tests without the fix, red first", "try somebody's branch without touching it", "compare two commits, base against branch", "test several branches merged together", "add probe rows to somebody's tests"],
+  "words": ["is this red mine or was it already red before, does it pass on main", "run the tests without the fix, red first", "try somebody's branch without touching it", "compare two commits, base against branch", "which commit broke it, find the regression, bisect", "test several branches merged together", "add probe rows to somebody's tests"],
   "inputs": {
     "versions": { "what": "commits or branches with commas, oldest first; join several with + for a trial merge", "required": true, "like": "base,branch" },
     "node": { "what": "test files to run, with commas, as paths in the project" },
