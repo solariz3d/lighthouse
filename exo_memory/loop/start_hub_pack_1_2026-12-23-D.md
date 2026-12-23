@@ -1,0 +1,54 @@
+# Start: the hub world, the pack's first half and the sky (librarian, D, 2026-12-23 13:0x). Lap D765
+TIER: check it, all pieces; the shared list file is prove it — seen at once: no; cheap to undo: yes
+
+**HIS, 12:29:** "after u figure that out, we need to get back onto the hub world work we had planned, bring that up in a comphrensive list"
+**HIS, 12-23 05:09:** "when its in assetto corsa with the full track, i want to aim above 360 frames for sure. both for the preview in hub, and within the gameplay within assetto, that is the goal"
+**HIS, 12-22 22:53:** "the map looks rlly good, but needs to be optimized while remianing good looking while also getting even better as its optimized"
+Speed comes before new places, by his 12-23 01:41. The new land, dam, Ring and roads are NOT in this lap.
+
+## READ FIRST (into every packet, and the landing's)
+1. His words above.
+2. `loop/map_few_masters_many_copies_2026-12-23-L.md`: the rule, the traps, M1 to M4.
+3. `research/frame_rate_standards_and_beyond_2026-12-23.md`, sections 1, 2 and 5.
+4. `handback/p-l404-palms-C_2026-12-23.md`: "What the pack should make" and "What the next builder needs". Its patch is in the evidence folder.
+5. `loop/sheet_world_cost_2_2026-12-23.md`: the three lanes, and "The one command for D".
+6. Sky and lake: `loop/handoff_lighthouse_2026-12-22-D.md:26-28`, picture `loop/hub_faults_2026-12-22/lake_through_canyon.jpg`.
+7. Even step: `loop/framerate_swarm_2026-12-23/5_smooth_not_just_fast.md`, items 1 and 2.
+Each hand-back names which it opened. Before a new rig: `node consonance/benches/bench.js find "<what for>"`.
+
+## Base
+T-180 main e83dee3. D's checkout `Downloads\t180-fresh` stands at b7b8409: branch from origin/main, not from it.
+
+## First, before the pieces
+**The hub he can open.** Merge `lib-roof-bays` dc592fb on e83dee3 (his yes on the look 12-23 07:10), build, back up D's exe, install when no hub process runs (none ran at 13:0x). So he sees last night's work now, and not at the lap's end. Harmonia's, since installs are hers to do.
+
+## The pieces
+| | what | must (each can fail) |
+|---|---|---|
+| 1 | **Measured on D.** The sheet's own command, on the base, at his window's size | the three lanes at hub, outside and map, twice, agreeing within the sheet's error. Power mode and card limit written down (13:0x: Balanced, 360 W). Every later gain is read against this |
+| 2 | **The plant and the power lines.** Palms, trees, reeds, bushes as lists; the rest joined by surface in far versions; the power lines a place of their own | over the map the plant's draws fall from 459 to 80 or fewer; near things stay as they look; the 34 draws that show nothing go |
+| 3 | **The farms, the same way** | counted first, as C did for the plant; draws over the map (275 on L) fall by three quarters or it says why not |
+| 4 | **The one list and its reader:** where each repeated thing stands, its turn, size and tone, in a form an export can read later. Pieces 2 and 3 write to it | the same list gives the same spots twice; a tone never changes when copies are skipped |
+| 5 | **The lake and the stars.** The sheet cut to the ground joined to the lake, whole shore; real stars from a catalogue, Milky Way as a small picture, a softened copy in the water | no lake drawn past its own shore, by a test over the whole shore; stars sharp on a still at his window's size, and they turn with the hub's clock. Licence and credit read on the source's own page first |
+| 6 | **The even step, and the shader store.** One clock for world and water; `desert.js:271`'s lost beats; `--gpu-disk-cache-size-kb` tried | its two first tests from the report, on D; dropped if they fail |
+
+## Seams
+- 4 has to be settled before 2 and 3 write lists; C's patch is its start, and C knows it.
+- 1 needs the machine alone for each run, about a minute; it goes first. Nobody takes a frame time while it holds. The others count draws and script shares.
+- 5 and 6 touch other files than 2 to 4 (`landdraw.js`, `desert.js` sky; `loop.js`, `desert.js:271`): 5 and 6 share `desert.js`, different places.
+
+## Pictures
+Same fixed cameras before and after, day and night (`map-stills`, `--against shelf:hub-pass` for the round-two look). A difference that looks worse comes out. For 5 the picture is meant to change: he sees before and after on a page before it lands.
+
+## Not in it
+Rocks from new masters (Blender, his M1 look), dam, cliffs and the other places: the second half. Real cars: his are not opened; use `--beside cars:30`.
+
+## Landing
+Two landings, so he has something to open early: 5 and 6 when green, then 2 to 4. Harmonia. Named tests and pictures; the suite once at the last one. Headless, muted. No public release. The ultra review is his to start, on the joined branch of 2 to 4.
+
+## Wrong if
+- The frame did not get shorter on D though the draws fell: then the time is elsewhere, and piece 1's lanes say where. Stop and ask before joining more.
+- He can point at something that is gone or plainer.
+
+## For the next lighthouse piece, not here
+`heavy-run.js` without `--run` runs nothing and exits 0: it should refuse. L: add `bench_shelf_repo` and try one fetch (`handback/p-d764-landing-shelf-R_2026-12-23.md`, "What L does").
