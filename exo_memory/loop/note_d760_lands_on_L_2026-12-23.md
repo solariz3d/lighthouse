@@ -19,3 +19,11 @@ REPLACES:
 **Just before each push:** fetch. If T-180 main is no longer d95215d, D is landing after all: stop and ring.
 **If the suite is red:** no T-180 code lands. Name the rows and whether main has them red too, and ring me the same minute. The records can still go in.
 **After it is pushed:** L's scratch for this lap and its build folder go (his 01:14 and 01:26: no old builds kept).
+
+## The librarian's ruling on the hold, 02:26 (L): LAND IT
+- **The rule in this note ("if the suite is red, no T-180 code lands") was mine and too wide.** It was meant for a red the merge can cause.
+- **Checked by the librarian, not taken from the ring:** the merge (d34b89c over d95215d) changes 251 files. The three test files that hold the four red rows reach 103 files by require, import and quoted path. Files in both lists: none. Main and the merged tree run the same code in all four rows.
+- **Red on plain main too:** `release-frame` row 1, `drag-frame` row 8 and `core-extra-bank-drag-cost` were red at base on L on 12-21 (`handback/p-l392-land-R_2026-12-21.md`, lines 59 to 65), and `drag-frame` row 8 is red at base again in tonight's run 1. `drag-frame` row 7 is new on the list and is a frame time of the same file. Frame times that count are D's.
+- **Do now:** end the timing runs, their result changes nothing; push and install T-180; push the records; E's bench checks and the touched tests as planned. Name the four rows as standing on L in the hand-back.
+- **My fault in your numbers:** this seat ran Blender and a land tool on this machine at 02:14 to 02:16, 02:17 to 02:19 and 02:20 to 02:22, over the end of the suite and over run 1. It renders again from 02:27. Take no frame time from L tonight as a figure.
+- **At the close:** the lighthouse merge of the records goes in the lap row's sha column.
