@@ -155,3 +155,11 @@ His words and what the lines show are in `librarian/2026-12-23.laptop.md` (03:14
 **Order:** network file, land, his look at the bare land, river and dam, roads, lamps and ditches and lines, town and places.
 
 **Wrong if** a road still floats, sinks or shows a seam anywhere after the land was made for it: then two places hold the line.
+
+## The dam goes bigger, with the canyon (his, 2026-12-23 12:31, D)
+**HIS:** "the dam could be bigger sicne we planned on making the top of the canyon bigger right? or we did already idk. i think there was more but idk double look"
+- The bigger canyon is NOT built. It was tried on a scratch copy only: times 1.4, middle height 318 to 431 m ("Checked", above).
+- **Bigger than Hoover, then.** D4 says two thirds up its walls or less: about 285 m at 431 m walls. 1.7 times as wide: about 485 m; it is 496 m across today. My arithmetic from those figures, no picture made yet.
+- **What stops it today:** the lake leaves over a low pass, 202 m in the times 1.4 land. A 285 m dam needs that pass closed or raised to about 295 m (Hoover's 221 m wanted 232). D5 holds it.
+- The mountain road, the river and the town's place were worked out on TODAY's land. All are worked out again on the new one.
+- Not decided: the final figure. He sees a picture of it first.
