@@ -19,3 +19,13 @@ Each car: one draw a material, drawn once in the scene and once in the mirror (h
 6. Car matrices are worked out each frame (`world.js:683` freezes only the hub's own). SEEN, small.
 - **A light version must keep** `userData.assembly`, `aWheel` on every mesh, `userData.parts` with its index runs, `userData.mat`, child order, bounds. The Showroom moves no wheels or turbines (Reflection Point does), so the safest is a separate light shape for the Showroom only. Cabins show through the glass: drop them only when small on screen.
 - **Best first test:** real cars, turning, unchosen cars shown and then hidden, the page's time and the card's time apart.
+
+## 3. The installed app against our bench (reader back 13:46)
+Our bench draws as many pixels as the app, so size is not it.
+1. **The sun moves in the app and stands still in the bench.** SEEN: every 10 s the app sets the sun again (`hub/sun.js:157-159`), which starts a land-shadow job of up to 420,000 points a frame in script and a picture upload (`outside/landdraw.js:25-28`); the building's shadow about every 24 s, with a read back from the card. The bench pins the clock to 21 December noon (`frame-times/bench.json:17`, `lib/hubworld.js:145`). **It fits a hitch every 10 s that no run of ours could show.** *Sunk if* a live clock over 60 s has the same longest frames as a pinned one. Fix: begin the job only when the sun has moved enough.
+2. **Blurred panels over the moving picture** on Drive (`app/home/drive/drive.css:26-27`, blur 10 px behind an 86 % solid fill). SEEN; size a GUESS. The bench has no interface at all. *Sunk if* switching the rule off changes nothing.
+3. **His 360 Hz:** no cap, and nothing in the app limits how many frames wait (`loop.js:22-28`). 4.2 ms cannot make 2.8, so he would see 180 or 120 with an uneven beat. GUESS. *Sunk if* the app's own frame gaps are even.
+4. The app passes no browser flags, the bench does (`lib/hubworld.js:36`). If the app fell back to WebGL 2 it would be slow everywhere. GUESS. **Cheapest check of all: log `W.backend` and the card's name in the app.**
+- The page's script alone is about 4.0 ms at the hub in E's rounds: no slack before anything else happens.
+- Not found: polling, watchers, a second canvas, hidden windows.
+- **First check:** in the app, 60 s of frame gaps with backend, card, size, and the blur on then off. It needs a window on his screen, so it is asked of him first.
