@@ -13,6 +13,7 @@ Order, not a split. The chair opens the next item when a pane comes free, the le
 | 6 | **Idle shots:** many, any order, the low rolling shot | `map_idle_shots`, `leads_idle_shots` | no: a page of stills first |
 | 7 | **Into Assetto, small:** one land tile, one butte and one area as the game takes them, checked by file and by count. **No drive** | `plan_world_in_builder` step 4, `plan_world_fast_first` 6 | nothing to land; the drive waits for him |
 | 7b | **The soundscape, silent part and one page for his ears** (his, 14:13): cars that start and rev, speakers in the hub | `map_soundscape_2026-12-23-D.md` | nothing plays on his machine; he listens first |
+| 7c | **Walk round the hub** with The Absolute's controls (his, 14:18): the walker, its shapes and tests as code; into the hub behind a switch after the speed work | `map_walk_the_hub_2026-12-23-D.md` | the code yes; shown to him before it is on |
 | 8 | Lighter showroom cars, once A says shapes matter | `note_d765_real_cars` | side by side for him |
 | 9 | Mist, watering, heat, after the frame has room | `map_greens_mist_heat` B, C | no |
 | 10 | The week's review: one reader over diffs landed without new tests since 12-16; a list | the global rule | a list only |
