@@ -288,4 +288,163 @@ HIS 168, said before the ruling); whether it is empty or someone is home; whethe
 
 ## 9. From the six readers
 
-(Appended as each report is read.)
+Each report was read whole by this seat before anything from it went in here. "Checked" means this seat then opened the
+source line itself. Everything else stands on the reader's quotation.
+
+### 9.1 The librarian's notes, 11-14 to 12-22, and the cards and old memory (reader 5; read between 01:48 and 01:50 L)
+
+- **His words of 12-22 to the librarian, said in the same quarter hour as his ruling here. Not on the page. Checked**
+  (`librarian/2026-12-22.md:137-140`). 13:58: "eh it comes in different flavours, like those crazy ice cream shops. but nah
+  we are going for the cosmic horror route". 14:08, when the librarian had read that as throwing recognition out: "bro i
+  meant recognition comes in many flavors". The librarian's own line after it: "So recognition is not thrown out; cosmic
+  horror is the flavour the game takes. How the two meet in the ending is his, not decided."
+- **A question the librarian put to him that day and that has no answer on record** (`:138`): whether the cosmic horror
+  route replaces "the truth of love some how shine through the horror of life" [HIS 172] or sits beside it. The librarian
+  later set his 14:34 line beside it ("turning noise into signal"), as an idea of his and not a ruling (`:162`).
+- **An offer of the librarian's with no yes from him** (`:139`): the aura that shields also draws them (the manual's balloon
+  "acts as a magnet").
+- **His words on how the hunter finds him. Checked** (`cards/watch-the-bearing.md:12-19`). 11-13: "the hunter knowing the
+  path to take to the runner is the same thing as your attention trying to find the ever moving target of the solution
+  through the maze of probabality". 11-14: "the hunter lets itself see the solution at all times while it moves"; "there
+  exists many other paths around the runner, that could also lead right to where they end." This seat's line on the same
+  card: a hunter that pursues feels fair, and one that intercepts "feels as if it knows".
+- **Where the game was left** (brief:2044-2051, read by this seat): all work stopped at his word on 11-16 to save the week's
+  usage. In his game, behind a switch that is off: the new legs and linked body, an idle sway and breath, the hunter
+  "glancing and turning its head to the player". Still open in his own words: the backward walk; a turn should go head,
+  shoulders, hips, legs; the hunter stopping dead at right angles; its head through the tops of doorways (it is 2.12 m and
+  a doorway is 2.05 m; the librarian's pick is that it ducks); its path going where he goes. His decisions still owed
+  there: the grip number (1.3, 1.6 or 2.0); "how hard the hunter may be once it always knows where he is"; whether a hunter
+  coming over a low wall reads as fair. A branch on L from 11-21 (`m1-root-law`) is fetched and not merged.
+- **Open with him since 11-13, never answered** (`librarian/2026-11-14.laptop.md:48`): whether the flashlight takes one of
+  the six ability slots; whether "Parks close in overtime" meant sealed (it is built as Parks that stop protecting, with the
+  way through kept, so he cannot be trapped); the two sprint speeds.
+- **The first game's design, June 2026, by the reader's report of `memory/dreamzone-build.md` (not opened by this seat).**
+  A seat's memory note, in the note-taker's words: the game is "its own IP, grown from" his "recurring dream (NOT
+  Backrooms)". Space that does not add up lived only inside "BRIDGES": a marked dark hallway he learns to spot, walked
+  through and not teleported, coming out far from the entity, which cannot enter. That is the Park's ancestor. Also carried
+  forward there: "misremembering", a "director", rare dark pits he falls through to elsewhere, rare grand halls, and a
+  slide whose camera banks into the turn, which the note says he called "beautiful". Whether "misremembering" was ever
+  spelled out is not known to this seat.
+
+### 9.2 The librarian's notes, 11-10 to 11-13 (reader 4, with five sub-readers; read between 01:48 and 01:50 L)
+
+**Corrections to whose line is whose on the page.**
+- **The four endings.** The page calls them E's. The librarian's plan for E, written at 17:42 on 11-11 before E wrote
+  anything, lists "the endings (his four options: rescue, become the seller, destroy the dr[ive], or all by play)".
+  **Checked** (`librarian/2026-11-11.md:215`). No words of his on them are in the brief. So: named as his by the librarian,
+  his wording not on record, and not E's invention.
+- **The name.** "The Absolute" was on the librarian's list of four names for the good one before he said it: "the
+  librarian offered the Absolute, the Signal, the Elder Light, Ein Sof". **Checked** (same line). His sentence of 17:44 is
+  still his.
+- **Found text that changes when looked at.** The bars that lift and the Russian that turns English were the librarian's
+  proposals under his item 104, and so was "the one that follows". E wrote them into the bible afterwards.
+- **"What they pay for may be the darkness itself"** is the librarian's (`:217`, checked), and the librarian also wrote
+  his "what if" of item 107 up as "his answer". The hedge was his; the hardening was the note-taker's.
+- **His decision-page picks.** The librarian found that five picks were saved in the same instant by the page's
+  take-every-suggestion button (`librarian/2026-11-13.md:119`, checked). In the brief as it stands only one line still
+  carries that time (`tech_foundation-1`), so the story picks quoted on the page are his own clicks.
+
+**More of his own words, in the brief and missing from the page.**
+- The picked premise had a title: "The Signal". Its program is "homemade" in the librarian's plan.
+- For 36 minutes the father's death was optional: "we dont even need to use the father death thing" [HIS 102,
+  brief:854-855], then "father is dead is still a good plotline" [HIS 108].
+- On the Russian operator: "kind of like stranger things lol" (`librarian/2026-11-11.md:199`, not in the brief). The
+  librarian's list of that show's marks to stay clear of: a base under a mall, a lab with numbered child subjects, a mirror
+  world with a single beast.
+- The art style: "hunter full detail, the rest can be lower quality but still decent. But its not like we are making a
+  photo realistic game ... a pseudo realistic look with intelligent low poly design that uses techniques to look like
+  realism." [PICK entity_bodies-2 note, brief:1276].
+- "you cannot escape it" [HIS 28, brief:227]; "but no stealth isnt a thing" [HIS 65, brief:519].
+
+**The names on the table for the dark one**, which he called "good for now" [HIS 110]: the Echo, the Hollow, the Remainder,
+the Undertow. Later he picked *Unnamed until chapter 5*.
+
+**E's boy, as the librarian read E's sheets** (`librarian/2026-11-11.md:127`, `:229`; E's own files are with reader 1):
+sixteen, 1.80 m, "tall and not grown into it; quiet, watchful, a runner not a fighter"; "tired hooded brown eyes, long
+narrow face still soft at the jaw, ears that stand out, the left brow higher"; hair grown out "(nobody reminded him)"; "no
+scar or tragic mark"; a latchkey on a cord; his mother's patch on one knee; the pale band on his wrist. Three base outfits
+of his own clothes are still waiting for his pick: low and wide (beanie, orange tee with a drawn moth, carpenter jeans,
+wallet chain); zipped up (navy track jacket with one mustard band, cargos, an earbud wire; E's lean); open flannel (over a
+thermal, boots, fingerless gloves).
+
+**E's creatures, as the librarian read E's sheets** (`:129`, `:149`, `:173`, `:181`): five silhouettes that read apart even
+in haze; "one shared tell, a seam of the void where a face would be, which opens on a catch"; the hunter "a taller hooded
+figure", the seam filling the hood; the sprinter long and low under one stained plaster casing, an egg head with the void at
+its crown, 2.29 m, "a made thing, not a person". The librarian's correction there: that the creatures are "never seen
+sharp" was its own reading of a review of another game and never his word.
+
+**Twelve lore legendaries E named** (`:253`): Wren's jacket, the greatcoat, the fur hat, his mother's clogs, the courier's
+cap; Wren's reading glasses, the visitor badge, the wristband, pixelmoth's headset; his father's watch, his father's guitar
+pick, the F21 sleeve.
+
+**The apartment's look as planned** (`:93`): rooms in warm tungsten, the corridor in cool fluorescent, one lamp in five
+dead; now and then an extra doorway or a door set onto a wall; a fridge hum and "a TV left on somewhere".
+
+**What a player reads at the end of a run today** (`librarian/2026-11-13.md:581`, the librarian's reading of the stills):
+in the last minute, in amber, "It is coming   0:14.2". Saved: a white card, "Saved", "the Absolute took you back", time
+survived, points kept, overtime bonus. Lost: a dark card, "Caught by the hunter", "lost before the time ran out: none of
+them are kept". The cards still print a difficulty level, against his one difficulty.
+
+**The overtime creature today.** It was drawn by nothing until 11-13; now it is a second figure made from the hunter's own
+model, black. E's own words for the result: "drawn, and still unseen", clear against a lit corridor and near invisible in
+the dark. This was put to him as two options at 21:01 on 11-13 (keep it so, or give it something of its own) and no answer
+is on record (`:1314`).
+
+**The Parks as built by 11-13**: an old form with a ladder in a duct, and a new one entered by a chute, with a green-framed
+mouth, pale light and a three-storey fall. A Park has a sound, a "tell", that should grow as he nears it.
+
+**Not on record anywhere in these notes:** the text of the four premises he did not pick and of the three pieces of waking
+life he did not pick. Only their titles survive.
+
+### 9.3 The game as built (reader 6; read 01:50 L)
+
+Read from the game's own repository, `Downloads\dreamzone-3`, main at `c2af9d9` of 2026-11-16. Nothing was run. The reader's
+file gives `file:line` for each point; this is what a script has to start from.
+
+- **Launch.** A window titled "The Absolute", paused on a prompt over the dimmed picture. Its two lines of premise: "You are
+  at the bedroom door, in a building with no end. It is dark; you carry a light." and "Something comes through that door
+  after you. Last as long as you can." No menu, no bedroom, no intro. Four levels are still offered there (gentle, normal,
+  hard, brutal), against his one difficulty.
+- **The start.** An apartment corridor, a closed bedroom door behind him with solid mass behind it. For the first 8 seconds
+  an amber line reads "it comes through the door behind you in 7.2 s". Then a low growl, and the hunter comes through.
+- **What he can do.** Walk; sprint (7 m/s at once, building to 10 over 8 s unbroken, no stamina); jump; mantle; vault;
+  slide; dive into a roll; wall-run and kick off; ladders; a glance behind on V, about 166 degrees over the right shoulder,
+  while the run keeps its heading; a hand light on F. Nothing can be picked up, opened or used. Looking down he sees his own
+  body: the kid's model in a T-shirt, a key on a cord, an open hoodie, jeans.
+- **On screen.** A clock, a score, a speed number and a word for what his body is doing. No health, no stress, no map, no
+  word for a Park, no word for overtime.
+- **The hunter today.** Told roughly where he is every 1.5 s, up to 6 m wrong, tightening with time; within 30 m with a
+  clear line it sees for itself. Its head turns to him before its body does. At a Park it goes to the mouth he used, stands
+  2.5 s, then walks round to guard the other mouth. It has no voice: steps, and a low tone that swells within 30 m.
+- **The lesser ones today.** Sprinter ("wins every straight and loses every corner"), interceptor (a feint sends it wrong),
+  a pack of three with shared senses, and a climber sent only when he has sat 12 s where the hunter cannot come. They find
+  him by sight and by noise; crouching and standing still make none. They give up after 4 to 7 s without contact and walk
+  off, never removed in view. All four are drawn as dark box figures. The charger and the stalker are rows of numbers
+  nobody is sent with.
+- **A Park today.** A teal frame round its mouth and a green-white lamp inside. Going in: two soft rising notes, the world
+  halved and dulled, every chaser muffled, a three-note hum. It holds 20 seconds (his word is 15, and a creep of red along
+  it; neither is built). For the last 6 a light over his head pulses amber toward red with a rising note; then three hard
+  falling notes, steady red, and the hunter walks in. Time is won back only by staying away.
+- **The last minute.** "It is coming   0:45.8", in amber.
+- **At ten minutes.** Every chaser turns and walks off out of sight. Every Park stops protecting. One dark body is sent
+  from about 40 m behind him, out of sight: the hunter's model again, knowing exactly where he is, already faster than his
+  top speed and gaining 0.16 m/s every second, straight at him inside 10 m. **Nothing on screen or in sound marks the
+  change**, and overtime is quieter than the ten minutes before it. By the kept runs on this machine no person has reached
+  it: the longest are 3:52 on normal and 5:12 on brutal.
+- **A loss.** One heavy falling knock, "short, low, no scream"; a cut to black; "Caught by the hunter" or "Fell into the
+  void"; no points kept. No animation, no hands, no face.
+- **A save.** The screen goes to warm white over 0.6 s; "Saved", "the Absolute took you back" (marked in the code as a
+  placeholder). It plays the same catch sound as a loss, so nothing tells a save from a loss by ear. Points kept are not
+  added up anywhere.
+- **The places today.** One endless building. Four biomes built: apartment (rooms opening into rooms, warm rooms and cool
+  halls, one lamp in five dead, now and then a door onto a blank wall), hotel (tall lobby atria often), school (the gym as a
+  two-storey atrium), hospital (wings that end, more Parks). Facility, mall, pool rooms and chaos are names only. Where two
+  biomes meet there is a doorway with its own olive frame. Rooms are empty: no props, no hand-made piece but the bedroom
+  door. No sky; looking off a height shows black.
+- **Look today.** Black but for the lamps; a dim warm haze with distance, thicker at a sprint; no grain or lens effects, by
+  his word; no distortion of any kind yet.
+- **Sound today.** All synthesised and called placeholder in the code; no music; stereo, not binaural. The place has its own
+  sounds: each lamp's hum, some flickering with a crackle; a fridge in about one apartment room in eleven; a television left
+  on, "voices with no words", in about one room in 165, heard and never drawn.
+- **Not in the code at all:** the room, stress and Recognition, currency, abilities, trinkets, the cheque, any story text
+  beyond the lines above, the outside, the scare at the catch, the good ones.
