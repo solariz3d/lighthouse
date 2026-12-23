@@ -1,11 +1,14 @@
 'use strict';
 /* frame-times: how long the hub takes to open and how long its frames are: while the areas come in after it, through a full turn of the ring, and through
- * one loop of the idle cameras. A frame is the time between two animation frames of the page, taken by a recorder put in before the page's own scripts. */
+ * one loop of the idle cameras. A frame is the time between two animation frames of the page, taken by a recorder put in before the page's own scripts.
+ * With sheet yes it makes the cost sheet in their place: what each part of a frame costs (cost.js takes the frames, sheet.js does the arithmetic). */
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { openHub, isHub } = require('../../lib/hubworld.js');
 const T = require('../../lib/tree.js');
+const cost = require('./cost.js');
+const S = require('./sheet.js');
 
 const PHASES = ['open', 'after', 'turn', 'idle'], LONG = 50, HIS = ['acs.exe', 't180-track-builder.exe'], sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const RECORDER = `(() => { const R = window.__rec = { phase: 'open', last: 0, f: {}, tris: {}, calls: {} };
@@ -43,7 +46,14 @@ async function one(root, { inputs, spike }) {
       await phase('rest'); await page.evaluate(() => window.__W.idle.start());
       const started = await page.waitForFunction(() => window.__W.idle.state().state === 'run', { timeout: 10000 }).then(() => true, () => false);
       if (!started) throw new Error('the idle cameras did not start'); await phase('idle');
-      out.shots = await page.evaluate(async (limit) => { const W = window.__W, seen = new Set(), t0 = performance.now(); let was = 0; for (;;) { await new Promise((r) => requestAnimationFrame(r)); const s = W.idle.state(); if (s.state !== 'run') throw new Error('the idle cameras stopped'); seen.add(s.shot); if (s.shot < was || performance.now() - t0 > limit) return seen.size; was = s.shot; } }, Number(inputs['idle-seconds']) * 1000);
+      // one loop is as many shots as the table is long, in whatever order they come: the count of shots shown falls back to its start. A director that
+      // picks its shots says which row of the table each is (index), and may go back to the hub when no shot is ready: that ends the loop and is said
+      const idle = await page.evaluate(async (limit) => { const W = window.__W, seen = new Set(), rows = new Set(), t0 = performance.now(); let was = 0, picks = false;
+        for (;;) { await new Promise((r) => requestAnimationFrame(r)); const s = W.idle.state(); picks = picks || Number.isInteger(s.index);
+          if (s.state !== 'run') { if (!picks) throw new Error('the idle cameras stopped'); return { shots: seen.size, rows: rows.size, back: true }; }
+          seen.add(s.shot); if (s.index >= 0) rows.add(s.index);
+          if (s.shot < was || performance.now() - t0 > limit) return { shots: seen.size, rows: rows.size, back: false }; was = s.shot; } }, Number(inputs['idle-seconds']) * 1000);
+      out.shots = idle.shots; if (idle.rows) out.shotRows = idle.rows; if (idle.back) out.idleBack = true;
     }
     await phase('end');
     const R = await page.evaluate(() => window.__rec);
@@ -57,15 +67,30 @@ async function run({ inputs, out, log }) {
   if (!/^\d+x\d+$/.test(inputs.window)) throw T.refuse('window is like 1600x900');
   for (const p of T.list(inputs.phases)) if (!['turn', 'idle'].includes(p)) throw T.refuse('phases are turn and idle; the opening is always timed');
   if (!(times > 0) || !(spike >= 0)) throw T.refuse('times and spike are numbers');
+  const asSheet = inputs.sheet === 'yes';
+  if (asSheet && (!(Number(inputs.frames) >= 3) || !(Number(inputs.plant) >= 0) || !(Number(inputs['settle-seconds']) > 0))) throw T.refuse('frames (3 or more), plant and settle-seconds are numbers');
+  if (asSheet) for (const p of T.list(inputs.places)) if (!cost.PLACES[p]) throw T.refuse('places are ' + Object.keys(cost.PLACES).join(', ') + ', with commas');
   const strict = inputs.quiet === 'yes';
   if (strict) { const on = running(); if (on.length) throw T.refuse(on.join(' and ') + ' is running: no timing while his game or hub is open');
     require(path.join(__dirname, '../../../tools/heavy-run.js')).hold({ cmd: 'frame times ' + roots.map((r) => path.basename(r)).join(', '), exclusive: true, timing: true }); }
+  if (asSheet) {   // the cost sheet: one for each checkout, its frames and its table kept, the table said
+    let bad = 0;
+    for (const root of roots) {
+      if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
+      log(`${path.basename(root)}: the cost sheet, ${inputs.frames} frames a row${Number(inputs.plant) ? ', ' + inputs.plant + ' ms planted' : ''}`);
+      const raw = await cost.sheet(root, { inputs, log }), table = S.table(raw), name = roots.length > 1 ? 'sheet-' + path.basename(root) : 'sheet', said = S.text(table), faults = [...new Set(raw.openings.flatMap((o) => o.errors || []))];
+      fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify({ settings: inputs, checkout: root, at: new Date().toISOString(), raw, table }, null, 1)); fs.writeFileSync(path.join(out, name + '.txt'), said + '\n');
+      said.split('\n').forEach((l) => log(l)); faults.slice(0, 5).forEach((e) => log('  FAULT ' + e));
+      if (faults.length || (table.planted && !table.planted.ok)) bad = 1;
+    }
+    return bad;
+  }
   const rows = [];
   for (let k = 0; k < times; k++) for (const root of k % 2 ? [...roots].reverse() : roots) {   // turned about each round, so a drift falls on both
     const card = strict ? await quiet(log, 5) : gpu(); if (strict && running().length) throw T.refuse('his game or hub was opened: stopped');
     const r = await one(root, { inputs, spike }); rows.push({ checkout: root, round: k + 1, at: new Date().toISOString(), card, ...r });
     fs.writeFileSync(path.join(out, 'times.json'), JSON.stringify({ settings: inputs, rows }, null, 1));
-    log(`${path.basename(root)}, round ${k + 1}: open ${(r.opened / 1000).toFixed(1)} s, ${r.cars} cars${r.stops ? ', stopped at ' + r.stops : ''}${r.shots ? ', ' + r.shots + ' idle shots' : ''}`);
+    log(`${path.basename(root)}, round ${k + 1}: open ${(r.opened / 1000).toFixed(1)} s, ${r.cars} cars${r.stops ? ', stopped at ' + r.stops : ''}${r.shots ? ', ' + r.shots + ' idle shots' : ''}${r.shotRows ? ' from ' + r.shotRows + ' rows of the table' : ''}${r.idleBack ? ', then the cameras went back to the hub by themselves' : ''}`);
     for (const [p, s] of Object.entries(r.phases)) log(`  ${p.padEnd(6)} median ${s.median}  p95 ${s.p95}  longest ${s.longest} ms, ${s.over} over ${LONG}  (${s.frames} frames; at most ${((s.triangles || 0) / 1e6).toFixed(2)} M triangles, ${s.draws || 0} draws)`);
     for (const e of [...new Set(r.errors)].slice(0, 5)) log('  FAULT ' + e);
   }

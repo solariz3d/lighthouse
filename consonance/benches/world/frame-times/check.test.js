@@ -16,7 +16,8 @@ let n = 0;
 async function use(set) {
   const card = bench.readCards().find((c) => c.name === 'frame-times'), said = [], out = path.join(P.base, 'times-' + ++n);
   const exit = await bench.use(card, { checkouts: P.repo, quiet: 'no', rate: 'paced', window: '320x180', cars: '3', 'p95-bar': '0', 'idle-seconds': '3', ...set }, { seat: 'T', root: P.root, out, log: (l) => said.push(l) });
-  return { exit, said: said.join('\n'), rows: JSON.parse(fs.readFileSync(path.join(out, 'times.json'), 'utf8')).rows };
+  const read = (f) => (fs.existsSync(path.join(out, f)) ? JSON.parse(fs.readFileSync(path.join(out, f), 'utf8')) : {});
+  return { exit, said: said.join('\n'), rows: read('times.json').rows, sheet: read('sheet.json').table };
 }
 
 test('one-checkout: the opening and every phase have their figures', async () => {
@@ -36,6 +37,14 @@ test('planted-stall: a stall of 400 ms is found in the turn and breaks the bar',
 test('idle-loop: only the idle cameras are timed, and all twelve shots are seen', async () => {
   const r = await use({ phases: 'idle' }); assert.strictEqual(r.rows[0].shots, 12); assert.strictEqual(r.rows[0].phases.turn, undefined);
 });
+test('the idle loop of a director that picks its shots in no fixed order: twelve shown, from the ten rows it picked, and a director that gives up is said', async () => {
+  const world = 'app/home/world/world.js', runs = 't0 ? { state: \'run\', shot: Math.floor(looks++ / 4) % 12 }';
+  const made = (name, to) => { assert.ok(HUB[world].includes(runs)); const d = path.join(P.base, name); fs.cpSync(P.repo, d, { recursive: true }); fs.writeFileSync(path.join(d, world), HUB[world].replace(runs, to)); return d; };
+  const picked = await use({ checkouts: made('picker', 't0 ? { state: \'run\', shot: Math.floor(looks / 4) % 12, index: [7, 2, 9, 2, 5, 0, 11, 4, 7, 3, 8, 1][Math.floor(looks++ / 4) % 12] }'), phases: 'idle' });
+  assert.match(picked.said, /, 12 idle shots from 10 rows of the table$/m); assert.strictEqual(picked.rows[0].idleBack, undefined);
+  const gaveUp = await use({ checkouts: made('gives-up', 't0 && looks < 20 ? { state: \'run\', shot: Math.floor(looks / 4) % 12, index: Math.floor(looks++ / 4) % 12 }'), phases: 'idle' });
+  assert.match(gaveUp.said, /, 5 idle shots from 5 rows of the table, then the cameras went back to the hub by themselves$/m); assert.strictEqual(gaveUp.rows[0].idleBack, true);
+});
 test('real-cars: the cars of a game folder are listed, and a file that is not one of theirs is not given out', async () => {
   const cars = path.join(P.base, 'game', 'content', 'cars'), put = (f, t) => { const p = path.join(cars, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); };
   put('x_t180/x.kn5', 'mesh'); put('x_t180/skins/red/a.dds', 'red'); put('van/van.kn5', 'van'); put('named/n.kn5', 'n'); put('named/ui/ui_car.json', '{"name":"My T-180"}');
@@ -46,6 +55,20 @@ test('real-cars: the cars of a game folder are listed, and a file that is not on
       return { ids: list.cars.map((c) => c.id), mesh: await read(car.kn5), skin: await read(car.skins.red[0]), van: await read(dir + '/van/van.kn5') }; }, cars);
     assert.deepStrictEqual(r, { ids: ['named', 'x_t180'], mesh: 'mesh', skin: 'red', van: 403 });
   } finally { await hub.close(); }
+});
+// the stand-in's things, shown: the garden 3 ms in script, the dam 6 ms on the card, the land 1 and 2; nothing else of the real hub is in it
+test('cost-sheet: each thing costs what the stand-in makes it cost, in its own column, and what is not there is said, not zero', async () => {
+  const r = await use({ sheet: 'yes', frames: '6', places: 'hub,map', 'settle-seconds': '10' }), [hub, map] = r.sheet.places, of = (p, id) => p.rows.find((x) => x.id === id), near = (x, y) => Math.abs(x - y) < 0.8;
+  assert.strictEqual(r.exit, 0, r.said); assert.strictEqual(r.rows, undefined);
+  for (const p of [hub, map]) { assert.ok(near(of(p, 'garden').script, 3) && near(of(p, 'garden').card, 0), JSON.stringify(of(p, 'garden'))); assert.ok(near(of(p, 'area-dam').script, 0) && near(of(p, 'area-dam').card, 6), JSON.stringify(of(p, 'area-dam'))); assert.ok(near(of(p, 'land').whole, 3)); }
+  assert.deepStrictEqual([of(hub, 'area-dam').draws, of(hub, 'area-dam').triangles], [1, 200]);
+  assert.deepStrictEqual(hub.missing.map((m) => m.id).sort(), ['field-off', 'mirror', 'reflections', 'rows-off', 'shade', 'shadows', 'smoothing', 'wild'], JSON.stringify(hub.missing));
+  assert.ok(hub.noiseOpenings && hub.noiseOpenings.whole < 1, JSON.stringify(hub.noiseOpenings)); assert.match(r.said, /## over the map/);
+});
+test('planted-cost: 10 ms planted in script and 10 on the card each come out in their own column', async () => {
+  const r = await use({ sheet: 'yes', plant: '10', frames: '6', places: 'hub', 'settle-seconds': '10' });
+  assert.strictEqual(r.exit, 0, r.said); assert.match(r.said, /^THE PLANTED COSTS: held$/m);
+  assert.deepStrictEqual(r.sheet.planted.rows.map((x) => [x.column, Math.round(x.found), Math.round(x.other), x.ok]), [['script', 10, 0, true], ['card', 10, 0, true]]);
 });
 test('the page is handed over while still blank, and what is set up there sees the hub open', async () => {
   const { openHub } = require('../../lib/hubworld.js'), seen = { asked: [] };
