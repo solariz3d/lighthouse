@@ -261,6 +261,20 @@
         "app/test/world-idleclear-land.test.js",
         "app/test/world-lie.test.js"
       ]
+    },
+    {
+      "id": "sun2",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d765_sun2_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d765-sun2-B_2026-12-23.md",
+      "allow": [
+        "app/home/world/hub/sun.js",
+        "app/home/world/outside/landdraw.js",
+        "app/home/world/outside/shade*.js",
+        "app/test/hub-shade.test.js",
+        "app/home/world/outside/desert.js"
+      ],
+      "tests": []
     }
   ],
   "edges": [
