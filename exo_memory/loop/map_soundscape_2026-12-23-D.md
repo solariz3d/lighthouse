@@ -6,7 +6,8 @@
 1. His words above; `librarian/2026-12-22.md:184-196`.
 2. **How sound travels through a place, researched and built once already, for the Dreamzone game:** `handback/p-d654-audio-C_2026-11-11.md` (rooms and openings instead of traced rays; Steam Audio, Wwise, FMOD, Hitman, Siege compared, :51-58), `handback/p-d656-sound-A_2026-11-11.md` (the echo built and measured), `loop/buildpath_sound_2026-11-13.md` (what came next, and its second reader's corrections at the end), `loop/sound_sources_scout_2026-11-13.md` (sound engines and their licences).
 3. **Engine sound, solved in blackbox:** `loop/map_hub_world_all_out_2026-12-22-D.md`, last section; `C:/Users/nname/Desktop/blackbox/ui/audioengine.js`, `fsb5.js`, `eventmap.js`, `make_eventmap.js`. Making the engine sound ourselves failed twice there; playing the car's own bank by the game's own recipe worked, in a browser window like the hub.
-4. `consonance/src-tauri/src/capture_audio.rs`, `listen.rs` (one program's sound taken on Windows).
+4. `research/hub_soundscape_2026-12-23.md` (the web side: which echo, what it costs, capture, engines).
+5. `consonance/src-tauri/src/capture_audio.rs`, `listen.rs` (one program's sound taken on Windows).
 
 ## What carries over, so it is not worked out again
 - **The echo:** an eight-line reverb set from the size and hardness of the room the listener is in (length from volume over absorption), moving smoothly between rooms in about 0.25 s, 0.158 ms of work per 10 ms of sound (D656). Its return had to be levelled, or a long room was also a louder one. It is C++; the hub is a web page, so the method carries and the code is written again.
@@ -36,7 +37,7 @@ Sources: the chosen car (start, idle, rev, off) at its engine and exhaust; speak
 ## Order
 1. **Silent work, can go now:** which of his T-180s' sound banks read cleanly and which have a starter (read only, labels only); the echo of the hub worked out from its shape; the player for files and the speakers' places. All checked in sound files, **nothing played on his machine.**
 2. **One page for his ears:** one car with start and rev, two speakers with one track of the room's own making, walk between them. He listens. If he doesn't like it, stop.
-3. The Windows test: a quiet tone in a program of ours, muted, is it still in the copy? Then any program's sound as a source.
+3. ~~The Windows test~~ answered by reading (`research/hub_soundscape_2026-12-23.md`): the copy is taken AFTER a program's own mute, so muting it silences us too. Two ways left: send that program to a spare output, or turn it down to 0.005 and multiply our copy back up; the second leaves it nearly silent if we crash. His own files first; this after his ears say yes.
 4. Into the hub, after the speed work: speakers as real objects in the room, the start button, the slider.
 **His:** which track of his; whether it may be in the public app (anyone could take the file). Neither stops 1 and 2.
 TIER: check it — seen at once: yes; cheap to undo: yes
