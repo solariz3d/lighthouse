@@ -1,21 +1,20 @@
-# E's carry (written 2026-12-20, D745 encoder-probe GREEN, REACH 0/3)
+# E's carry (written 2026-12-22 late, D760 look3 GREEN, handed on)
 
 ## Owed to me next
-- Nothing named. If C's probe-review raises a line, it is mine to answer. A's host-design reads my lines 4 and 7.
-- The install, model and index stay at `C:/consonance-scratch/e-d745-gte/` (node_modules 381 MB, models 141 MB, idx 660 MB) until his word on cleanup. Run anything there as `node --require ./block-net.cjs <script>` from that folder.
-- My worktree `C:/consonance-scratch/e-d745-encoder-probe` (branch `d745-encoder-probe-E`) is removed after Harmonia lands it.
+- Nothing named. The keeper closed D760 at round three (22:52): no new work until he orders it. What is still weak is in `exo_memory/loop/look3_d760_2026-12-22.md`, by pane, worst first.
+- The landing branch is `e-d760-look3`, ff2bcec. Harmonia lands it.
 
-## What D745 says
-- gte, under the hook's 4-line window at k 3 and 0.55: positives 0/4. Targets rank 179-2,003 raw at cosine 0.47-0.53. Quiet silent: Q 0/3, G 1/14.
-- Cold load is under 1 s (median 842 ms), so per-message cost is not the block. A 4-line unit is short for this encoder. Trying another unit on this exam would be tuning on a seen exam, so it needs a fresh split.
-- The lexical lane B (D744) and gte (D745) both give 0 on P2-P4. Recall stops at the map's falsifier 2 unless he opens a new split.
+## If the map is opened again
+- Take the timings again on a quiet machine: mine were taken with his preview open. Only the loading gain (748/633 ms to 78/57) is sure.
+- Look at it in motion; nobody has.
+- Bench: `world/map-stills` and `world/frame-times`, on branch `e-d760-rec` until it lands. Two runs at once need two seat letters and two starting folders (one lock for each tree).
+- Real cars in the hub, scratch only: `C:/consonance-scratch/e-d760-look3-ev/see.cjs`.
 
 ## Traps that caught me
-- gte's hub `config.json` changed on 2026-11-21. The 09-15 file is at revision a829fd0e (1,348 B, 238854…), and the loader checks only the onnx. Take a revision id from the API's own `id`, never from memory.
-- `Math.max(...arr)` over 200k values overflows the stack.
-- `package.json` with "type": "module" in the scratch folder makes `.js` files ESM. Use `.cjs`.
-- heavy-run caps a run to 8 of 16 CPUs. Unheld, the probe ran 42 windows/s; held, the build did 200,967 windows in 72 min (about 47/s, short windows first).
-- From D744: the repo's PreToolUse hook refuses a command whose text names a registered graph file. MSYS_NO_PATHCONV=1 for sparse-checkout args.
+- Reading through Bash drops the middle of long output (log-trim): use Read for hand-backs.
+- A records worktree is sparse: `git add --sparse`, then look at the commit's file list.
+- Do not edit a checkout while a stills run is reading it: use a second worktree.
 
-## Open, not mine
-- The hook (prove it) waits on the scan. The threshold change needs a new registration on a fresh split. scan_D743 item 5 and the worktree cleanup wait for his word.
+## Left on disk
+- `C:/consonance-scratch/e-d760-look3`, `-fix` (merged, can go), `-ev`; `G:/consonance-temp/d760/{look3,page,page.new,page.look2,stills}`.
+- From D745: `C:/consonance-scratch/e-d745-gte/`, until his word on cleanup.

@@ -1,0 +1,76 @@
+'use strict';
+/* frame-times: how long the hub takes to open and how long its frames are: while the areas come in after it, through a full turn of the ring, and through
+ * one loop of the idle cameras. A frame is the time between two animation frames of the page, taken by a recorder put in before the page's own scripts. */
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+const { openHub, isHub } = require('../../lib/hubworld.js');
+const T = require('../../lib/tree.js');
+
+const PHASES = ['open', 'after', 'turn', 'idle'], LONG = 50, HIS = ['acs.exe', 't180-track-builder.exe'], sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const RECORDER = `(() => { const R = window.__rec = { phase: 'open', last: 0, f: {}, tris: {}, calls: {} };
+  const tick = (t) => { if (R.last) (R.f[R.phase] = R.f[R.phase] || []).push(t - R.last); R.last = t;
+    const i = window.__W && window.__W.renderer && window.__W.renderer.info; if (i && i.render) { R.tris[R.phase] = Math.max(R.tris[R.phase] || 0, i.render.triangles || 0); R.calls[R.phase] = Math.max(R.calls[R.phase] || 0, i.render.drawCalls || 0); }
+    requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();`;
+
+/** { frames, median, p95, longest, over } of a list of frame times in ms. */
+function sums(list) {
+  const a = [...list].sort((x, y) => x - y), at = (q) => a[Math.min(a.length - 1, Math.floor(q * a.length))], r = (x) => (x === undefined ? null : +x.toFixed(1));
+  return { frames: a.length, median: r(at(0.5)), p95: r(at(0.95)), longest: r(a.at(-1)), over: a.filter((x) => x > LONG).length };
+}
+const running = () => { const r = spawnSync('tasklist', ['/NH', '/FO', 'CSV'], { encoding: 'utf8', windowsHide: true }); if (r.status !== 0) throw new Error('the list of running programs could not be read'); const l = r.stdout.toLowerCase(); return HIS.filter((n) => l.includes('"' + n + '"')); };
+const gpu = () => { const r = spawnSync('nvidia-smi', ['--query-gpu=utilization.gpu,name', '--format=csv,noheader,nounits'], { encoding: 'utf8', windowsHide: true }); if (r.status !== 0) return null; const [u, name] = r.stdout.trim().split(', '); return { use: Number(u), name }; };
+async function quiet(log, minutes) {   // three calm looks at the graphics card in a row
+  for (let calm = 0, end = Date.now() + minutes * 60000; ;) { const g = gpu(); if (!g) { log('note: the graphics card\'s load could not be read'); return null; } calm = g.use <= 15 ? calm + 1 : 0; if (calm >= 3) return g; if (Date.now() > end) throw T.refuse(`the graphics card was not quiet in ${minutes} minutes (${g.use} % now)`); await sleep(1500); }
+}
+
+async function one(root, { inputs, spike }) {
+  const uncapped = inputs.rate === 'uncapped', [w, h] = inputs.window.split('x').map(Number);
+  const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: RECORDER, flags: uncapped ? ['--disable-gpu-vsync', '--disable-frame-rate-limit'] : [] });
+  try {
+    const { page } = hub, want = T.list(inputs.phases), phase = (p) => page.evaluate((x) => { window.__rec.phase = x; }, p), out = {};
+    const opened = await page.evaluate(() => Math.round(window.__openMs));
+    await phase('after');   // the areas load once the hub is drawn: this is where they would be felt
+    await page.evaluate(async () => { const W = window.__W, D = window.__desert; await Promise.all([W.sharpDone, W.looksWarm]); if (D && D.areas && D.areas.settled) await D.areas.settled(); }); await sleep(3000);   // the cars' full pictures and looks too: their loading belongs here, not to the turn
+    if (want.includes('turn')) {
+      await phase('turn');
+      if (spike) await page.evaluate((ms) => setTimeout(() => { const t = performance.now(); while (performance.now() - t < ms); }, 1500), spike);
+      out.stops = await page.evaluate(async () => { const W = window.__W, frame = () => new Promise((r) => requestAnimationFrame(r)), at = () => W.camera.matrixWorld.elements.join(); let stops = 0;
+        for (let i = 1; i <= W.n; i++) { W.go(i % W.n); const from = at(), t0 = performance.now(); let was = from, still = 0, moved = false; while (performance.now() - t0 < 8000) { await frame(); const now = at(); if (now !== was) { moved = true; still = performance.now(); } else if (moved && performance.now() - still > 250) break; was = now; } if (moved) stops++; }
+        return stops + ' of ' + W.n; });
+    }
+    if (want.includes('idle')) {
+      await phase('rest'); await page.evaluate(() => window.__W.idle.start());
+      const started = await page.waitForFunction(() => window.__W.idle.state().state === 'run', { timeout: 10000 }).then(() => true, () => false);
+      if (!started) throw new Error('the idle cameras did not start'); await phase('idle');
+      out.shots = await page.evaluate(async (limit) => { const W = window.__W, seen = new Set(), t0 = performance.now(); let was = 0; for (;;) { await new Promise((r) => requestAnimationFrame(r)); const s = W.idle.state(); if (s.state !== 'run') throw new Error('the idle cameras stopped'); seen.add(s.shot); if (s.shot < was || performance.now() - t0 > limit) return seen.size; was = s.shot; } }, Number(inputs['idle-seconds']) * 1000);
+    }
+    await phase('end');
+    const R = await page.evaluate(() => window.__rec);
+    return { opened, ...out, cars: hub.world.n, phases: Object.fromEntries(PHASES.filter((p) => R.f[p]).map((p) => [p, { ...sums(R.f[p]), triangles: R.tris[p], draws: R.calls[p] }])), errors: hub.errors.filter((e) => !/^warn/.test(e)), long: Object.fromEntries(PHASES.map((p) => [p, (R.f[p] || []).filter((x) => x > 25).map((x) => +x.toFixed(1))])) };
+  } finally { await hub.close(); }
+}
+
+async function run({ inputs, out, log }) {
+  const roots = T.list(inputs.checkouts).map((r) => path.resolve(r)), times = Number(inputs.times), spike = Number(inputs.spike);
+  for (const r of roots) if (!isHub(r)) throw T.refuse(r + ' is not a T-180 checkout: no app/home/world there');
+  if (!/^\d+x\d+$/.test(inputs.window)) throw T.refuse('window is like 1600x900');
+  for (const p of T.list(inputs.phases)) if (!['turn', 'idle'].includes(p)) throw T.refuse('phases are turn and idle; the opening is always timed');
+  if (!(times > 0) || !(spike >= 0)) throw T.refuse('times and spike are numbers');
+  const strict = inputs.quiet === 'yes';
+  if (strict) { const on = running(); if (on.length) throw T.refuse(on.join(' and ') + ' is running: no timing while his game or hub is open');
+    require(path.join(__dirname, '../../../tools/heavy-run.js')).hold({ cmd: 'frame times ' + roots.map((r) => path.basename(r)).join(', '), exclusive: true, timing: true }); }
+  const rows = [];
+  for (let k = 0; k < times; k++) for (const root of k % 2 ? [...roots].reverse() : roots) {   // turned about each round, so a drift falls on both
+    const card = strict ? await quiet(log, 5) : gpu(); if (strict && running().length) throw T.refuse('his game or hub was opened: stopped');
+    const r = await one(root, { inputs, spike }); rows.push({ checkout: root, round: k + 1, at: new Date().toISOString(), card, ...r });
+    fs.writeFileSync(path.join(out, 'times.json'), JSON.stringify({ settings: inputs, rows }, null, 1));
+    log(`${path.basename(root)}, round ${k + 1}: open ${(r.opened / 1000).toFixed(1)} s, ${r.cars} cars${r.stops ? ', stopped at ' + r.stops : ''}${r.shots ? ', ' + r.shots + ' idle shots' : ''}`);
+    for (const [p, s] of Object.entries(r.phases)) log(`  ${p.padEnd(6)} median ${s.median}  p95 ${s.p95}  longest ${s.longest} ms, ${s.over} over ${LONG}  (${s.frames} frames; at most ${((s.triangles || 0) / 1e6).toFixed(2)} M triangles, ${s.draws || 0} draws)`);
+    for (const e of [...new Set(r.errors)].slice(0, 5)) log('  FAULT ' + e);
+  }
+  const p95 = Number(inputs['p95-bar']), bad = rows.flatMap((r) => ['after', 'turn', 'idle'].filter((p) => r.phases[p]).flatMap((p) => [r.phases[p].over ? `${path.basename(r.checkout)} round ${r.round} ${p}: ${r.phases[p].over} frames over ${LONG} ms` : '', p === 'turn' && p95 && r.phases[p].p95 > p95 ? `${path.basename(r.checkout)} round ${r.round}: the turn's p95 is ${r.phases[p].p95} ms, over ${p95}` : ''])).filter(Boolean);
+  bad.forEach((b) => log('OVER THE BAR ' + b));
+  return bad.length || rows.some((r) => r.errors.length) ? 1 : 0;
+}
+module.exports = { run, sums, leftIn: () => [] };

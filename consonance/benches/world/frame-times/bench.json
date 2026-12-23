@@ -1,0 +1,34 @@
+{
+  "use_when": "You want to know whether the hub still opens fast and runs smooth: opening time, frame times through a turn of the ring and an idle loop.",
+  "words": ["performance, fps, frame rate, stutter, hitch, lag", "measure the hub before and after", "longest frame, p95, dropped frames", "triangles, too much geometry", "is it too heavy"],
+  "inputs": {
+    "checkouts": { "what": "the T-180 checkout to time, or several with commas; each round takes them in turn, the next round backwards", "required": true, "like": "before,after" },
+    "times": { "what": "rounds, each a fresh opening of every checkout", "default": "1" },
+    "phases": { "what": "turn (every car round the ring) and idle (one loop of the idle cameras), with commas; the opening and the areas coming in are always timed", "default": "turn,idle" },
+    "rate": { "what": "uncapped shows what a frame costs; paced holds to the screen's rate and shows what is felt", "values": ["uncapped", "paced"], "default": "uncapped" },
+    "quiet": { "what": "yes: the machine alone, his game and hub closed, the graphics card calm. no: a rough look, not a figure to report", "values": ["yes", "no"], "default": "yes" },
+    "spike": { "what": "plant a stall this many ms long in the turn; the bench must then find it", "default": "0" },
+    "cars-from": { "what": "an Assetto Corsa folder: its T-180 cars are used (read only) in place of grey boxes" },
+    "cars": { "what": "how many grey boxes", "default": "14" },
+    "window": { "what": "the page's size", "default": "1600x900" },
+    "scale": { "what": "pixels for each of the page's", "default": "1" },
+    "clock": { "what": "the date and time the hub sees", "default": "2026-12-21T12:00:00" },
+    "idle-seconds": { "what": "stop the idle loop after this long", "default": "150" },
+    "p95-bar": { "what": "the longest the turn's p95 may be, ms; 0 for no bar", "default": "7.2" }
+  },
+  "out": "Opening time, then for after (the areas coming in), turn and idle: median, p95 and longest frame, frames over 50 ms, most triangles and draws. times.json holds every row. Exit 1 when a bar is broken.",
+  "reset": "Nothing is left in the station; the browser and the server end with the run.",
+  "notes": [
+    "With quiet yes it waits for every other heavy run to end and holds the machine: do not start it in the middle of others' work without saying so.",
+    "Run the planted stall once in a session: a bench that cannot show a stall says nothing by showing none.",
+    "One opening is one sample. Two rounds or more before calling a small difference real.",
+    "Headless at the size you give: not his window and not his screen."
+  ],
+  "variations": [
+    { "id": "one-checkout", "what": "how a checkout does now, against the bars", "set": { "checkouts": "worktree" }, "job": "p-l361-stutter-E_2026-12-12.md: the turn of the ring" },
+    { "id": "before-and-after", "what": "two checkouts taken in turn, so a drift of the machine falls on both", "set": { "checkouts": "before,after", "times": "2" }, "job": "p-d724-remeasure-E_2026-12-15.md: hook against cull" },
+    { "id": "planted-stall", "what": "prove the bench can show a stall", "set": { "checkouts": "worktree", "phases": "turn", "spike": "80" }, "job": "p-d724-load-E_2026-12-15.md: the 80 ms control" },
+    { "id": "idle-loop", "what": "only the idle cameras, one loop", "set": { "checkouts": "worktree", "phases": "idle" }, "job": "p-l365-idlecam-B_2026-12-14.md: the idle shots" },
+    { "id": "real-cars", "what": "with his own cars, read only, in place of boxes", "set": { "checkouts": "worktree", "cars-from": "game folder" }, "job": "p-l361-stutter-E_2026-12-12.md: the installed cars" }
+  ]
+}
