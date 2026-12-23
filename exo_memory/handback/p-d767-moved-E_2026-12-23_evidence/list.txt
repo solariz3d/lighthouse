@@ -1,0 +1,305 @@
+old: C:\consonance-scratch\e-d768-proof\app\home\world\outside\land.bin, step 0.0075, 331.74 m at 1398, 5216; 331.41 m at 1449, -5409, sha ea0a18fc80e44a52
+new: C:\consonance-scratch\e-d767-look\app\home\world\outside\land.bin, step 0.01, 331.78 m at 1398, 5216; 496.54 m at 1449, -5409, sha 3274a1f02f78d99e
+
+THINGS, the worst place of each: 136
+  200.9 m  now under it    dam: dam-wall  at 1544, 2262  1 of 1 piece(s), 894 place(s); the land moved 251.2 m under it
+  195.5 m  now under it    dam: dam-crest  at 1161, 2492  1 of 1 piece(s), 1205 place(s); the land moved 243.0 m under it
+  178.6 m  now under it    dam: dam-galleries  at 1171, 2481  1 of 1 piece(s), 458 place(s); the land moved 213.0 m under it
+  176.7 m  now under it    dam: railing  at 1174, 2480  45 of 328 piece(s), 256 place(s); the land moved 208.0 m under it
+  161.8 m  now under it    dam: lamp  at 1165, 2492  4 of 25 piece(s), 21 place(s); the land moved 209.8 m under it
+  156.6 m  now under it    dam: kit-glow  at 1165, 2491  4 of 25 piece(s), 6 place(s); the land moved 208.8 m under it
+  120.5 m  deeper in it    dam: a piece  at 1535, 2281  2 of 13 piece(s), 3 place(s); the land moved 124.2 m under it
+  120.0 m  now under it    dam: a piece  at 1536, 2291  1 of 13 piece(s), 91 place(s); the land moved 172.6 m under it
+  113.0 m  now under it    dam: dam-beards  at 1533, 2292  1 of 1 piece(s), 40 place(s); the land moved 168.8 m under it
+   95.4 m  deeper in it    aqueduct: high-channel  at 1535, 2281  1 of 2 piece(s), 56 place(s); the land moved 95.4 m under it
+   94.7 m  deeper in it    cliffs: cliffs  at 210, 1808  1 of 1 piece(s), 72 place(s); the land moved 94.7 m under it
+   76.7 m  deeper in it    cliffs: cliffs-back  at 207, 1807  1 of 1 piece(s), 36 place(s); the land moved 76.7 m under it
+   50.7 m  deeper in it    base: base-face  at 4560, -2164  1 of 1 piece(s), 91 place(s); the land moved 50.7 m under it
+   47.0 m  deeper in it    dam: dam-wall  at 1252, 2488  1 of 1 piece(s), 114 place(s); the land moved 108.7 m under it
+   41.3 m  deeper in it    cliffs: cliffs-bench-top  at 138, 1813  1 of 1 piece(s), 6 place(s); the land moved 41.3 m under it
+   34.0 m  lost its ground base: base-face  at 4474, -2304  1 of 1 piece(s), 47 place(s); the land moved -84.0 m under it; other parts of it within 20 m are in the ground
+   32.3 m  out of its rock base: base-face  at 4415, -2415  1 of 1 piece(s), 43 place(s); the land moved -87.9 m under it
+   29.4 m  deeper in it    dam: dam-galleries  at 1261, 2467  1 of 1 piece(s), 21 place(s); the land moved 87.0 m under it
+   26.3 m  floating        lines: pylon_corner  at 1267, -929  3 of 20 piece(s), 5 place(s); the land moved -26.3 m under it
+   22.9 m  now under it    base: base-face  at 4320, -2580  1 of 1 piece(s), 11 place(s); the land moved 50.9 m under it
+   18.9 m  lost its ground aqueduct: aqueduct  at 384, 833  1 of 1 piece(s), 8 place(s); the land moved -19.8 m under it; other parts of it within 20 m are in the ground
+   17.3 m  deeper in it    dam: dam-crest  at 1528, 2318  1 of 1 piece(s), 22 place(s); the land moved 121.8 m under it
+   15.1 m  lost its ground aqueduct: high-channel  at 864, 2144  1 of 2 piece(s), 45 place(s); the land moved -16.7 m under it; other parts of it within 20 m are in the ground
+   14.8 m  off its rock    base: base-face  at 4191, -2787  1 of 1 piece(s), 1 place(s); the land moved -15.2 m under it
+   12.7 m  lost its ground cave: mirror_base  at 1796, -2434  1 of 2 piece(s), 4 place(s); the land moved -12.9 m under it; other parts of it within 20 m are in the ground
+   11.2 m  off its rock    base: hangar_room-room  at 4385, -2445  1 of 1 piece(s), 9 place(s); the land moved 0.0 m under it
+    9.5 m  floating        farms: palm_trunk  at 883, 1626  3 of 108 piece(s), 12 place(s); the land moved -9.7 m under it
+    8.5 m  deeper in it    lines: pylon  at -1580, -47  1 of 53 piece(s), 31 place(s); the land moved 8.5 m under it
+    8.0 m  floating        solartower: solartower-ground  at -2740, -2416  1 of 2 piece(s), 4711 place(s); the land moved -8.0 m under it
+    8.0 m  now under it    nuclear: kit-apron-gravel  at 1230, -907  1 of 1 piece(s), 288 place(s); the land moved 8.3 m under it
+    8.0 m  now under it    nuclear: kit-shadow-on-land  at 1230, -907  1 of 3 piece(s), 313 place(s); the land moved 8.3 m under it
+    8.0 m  deeper in it    cliffs: cliffs-lip  at 240, 1766  1 of 1 piece(s), 8 place(s); the land moved 8.0 m under it
+    7.9 m  hangs higher    solartower: heliostats-slabs  at -829, -1443  61 of 10757 piece(s), 64 place(s); the land moved -6.3 m under it
+    7.6 m  floating        solartower: solartower-worked  at -2560, -2023  1 of 1 piece(s), 6888 place(s); the land moved -7.6 m under it
+    7.1 m  deeper in it    lines: pylon-yellow  at 1496, -436  1 of 53 piece(s), 5 place(s); the land moved 8.0 m under it
+    6.8 m  lost its ground dam: railing  at 1343, 2231  59 of 328 piece(s), 59 place(s); the land moved -6.0 m under it; rests on dam-foot
+    6.8 m  hangs higher    dam: railing  at 1330, 2238  43 of 328 piece(s), 43 place(s); the land moved -6.0 m under it
+    6.3 m  floating        dam: dam-foot  at 1373, 2277  1 of 1 piece(s), 366 place(s); the land moved -6.0 m under it
+    6.3 m  lost its ground dam: dam-foot  at 1285, 2328  1 of 1 piece(s), 180 place(s); the land moved -6.0 m under it; other parts of it within 20 m are in the ground
+    6.2 m  floating        solartower: heliostats-posts  at -833, -1439  82 of 10757 piece(s), 162 place(s); the land moved -6.2 m under it
+    5.8 m  floating        dam: dam-apron  at 1356, 2289  1 of 1 piece(s), 54 place(s); the land moved -6.0 m under it
+    5.8 m  lost its ground dam: dam-apron  at 1304, 2319  1 of 1 piece(s), 31 place(s); the land moved -6.0 m under it; rests on dam-foot
+    5.8 m  floating        dam: crates  at 1374, 2262  2 of 4 piece(s), 24 place(s); the land moved -5.7 m under it
+    5.4 m  deeper in it    nuclear: kit-apron-gravel  at 1186, -941  1 of 1 piece(s), 154 place(s); the land moved 5.4 m under it
+    5.4 m  deeper in it    nuclear: kit-shadow-on-land  at 1186, -941  1 of 3 piece(s), 160 place(s); the land moved 5.4 m under it
+    5.3 m  deeper in it    cave: mirror_face  at 1803, -2442  1 of 2 piece(s), 3 place(s); the land moved 8.8 m under it
+    5.3 m  deeper in it    cave: mirror_face-mirror  at 1803, -2442  1 of 2 piece(s), 1 place(s); the land moved 8.8 m under it
+    4.9 m  lost its ground lines: pylon_corner  at 1204, -1009  1 of 20 piece(s), 7 place(s); the land moved -4.9 m under it; rests on gantry
+    4.9 m  off its rock    dam: dam-foot  at 1294, 2317  1 of 1 piece(s), 86 place(s); the land moved -3.4 m under it
+    4.9 m  lost its ground dam: a piece  at 1359, 2285  3 of 13 piece(s), 134 place(s); the land moved -5.9 m under it; rests on dam-foot
+    4.9 m  floating        dam: a piece  at 1262, 2280  1 of 13 piece(s), 144 place(s); the land moved -5.8 m under it
+    4.9 m  off its rock    dam: a piece  at 1362, 2280  1 of 13 piece(s), 158 place(s); the land moved -3.8 m under it
+    4.8 m  deeper in it    cliffs: slab_a  at 240, 1764  2 of 21 piece(s), 9 place(s); the land moved 4.8 m under it
+    4.6 m  deeper in it    aqueduct: aqueduct  at 1275, 2341  1 of 1 piece(s), 262 place(s); the land moved 4.6 m under it
+    4.6 m  now under it    cave: mirror_base  at 1801, -2439  1 of 2 piece(s), 10 place(s); the land moved 5.6 m under it
+    4.1 m  lost its ground solartower: solartower-worked  at -2545, -2040  1 of 1 piece(s), 4223 place(s); the land moved -4.1 m under it; other parts of it within 20 m are in the ground
+    4.0 m  lost its ground solartower: solartower-ground  at -2564, -1994  1 of 2 piece(s), 610 place(s); the land moved -4.0 m under it; other parts of it within 20 m are in the ground
+    3.9 m  lost its ground farms: farm-walls  at 770, 1520  1 of 1 piece(s), 85 place(s); the land moved -3.6 m under it; other parts of it within 20 m are in the ground
+    3.9 m  floating        farms: shade  at 873, 1630  46 of 1017 piece(s), 1001 place(s); the land moved -3.7 m under it
+    3.9 m  lost its ground farms: shade  at 867, 1619  20 of 1017 piece(s), 133 place(s); the land moved -3.6 m under it; rests on farm-channels
+    3.9 m  lost its ground farms: farm-water  at 880, 1628  1 of 1 piece(s), 197 place(s); the land moved -3.6 m under it; other parts of it within 20 m are in the ground
+    3.8 m  lost its ground farms: farm-crops  at 868, 1620  2 of 6 piece(s), 703 place(s); the land moved -3.7 m under it; other parts of it within 20 m are in the ground
+    3.8 m  lost its ground farms: farm  at 869, 1623  1 of 1 piece(s), 313 place(s); the land moved -3.6 m under it; other parts of it within 20 m are in the ground
+    3.7 m  floating        farms: farm-crops  at 863, 1609  1 of 6 piece(s), 285 place(s); the land moved -3.7 m under it
+    3.5 m  hangs higher    farms: farm-step  at 794, 1547  3 of 2568 piece(s), 3 place(s); the land moved -1.5 m under it
+    3.2 m  floating        farms: shed  at 822, 1549  1 of 9 piece(s), 25 place(s); the land moved -3.1 m under it
+    3.1 m  off its rock    farms: farm-crops  at 786, 1526  1 of 6 piece(s), 16 place(s); the land moved -1.3 m under it
+    3.1 m  deeper in it    cave: mirror_base  at 1800, -2436  1 of 2 piece(s), 10 place(s); the land moved 3.5 m under it
+    3.1 m  lost its ground farms: palm_trunk  at 898, 1650  9 of 108 piece(s), 14 place(s); the land moved -2.7 m under it; rests on farm-channels
+    3.1 m  lost its ground farms: tree_trunk  at 648, 1646  19 of 724 piece(s), 48 place(s); the land moved -3.3 m under it; rests on farm-walls
+    3.0 m  floating        farms: lamp  at 944, 1718  1 of 7 piece(s), 5 place(s); the land moved -3.0 m under it
+    3.0 m  hangs higher    farms: crates  at 822, 1545  1 of 10 piece(s), 1 place(s); the land moved -2.6 m under it
+    3.0 m  floating        farms: crates  at 822, 1546  1 of 10 piece(s), 6 place(s); the land moved -2.8 m under it
+    2.9 m  lost its ground farms: farm-channels  at 865, 1617  1 of 1 piece(s), 109 place(s); the land moved -3.6 m under it; other parts of it within 20 m are in the ground
+    2.8 m  out of its rock nuclear: fence  at 1254, -1054  3 of 443 piece(s), 4 place(s); the land moved -5.1 m under it
+    2.8 m  deeper in it    base: base-lakebed  at 4504, -2090  1 of 1 piece(s), 8 place(s); the land moved 2.8 m under it
+    2.8 m  lost its ground nuclear: fence  at 1254, -1054  5 of 443 piece(s), 17 place(s); the land moved -5.6 m under it; rests on fence-mesh
+    2.8 m  now under it    lines: pylon  at 1580, -80  1 of 53 piece(s), 24 place(s); the land moved 3.0 m under it
+    2.6 m  off its rock    nuclear: fence  at 1232, -1041  3 of 443 piece(s), 28 place(s); the land moved -0.7 m under it
+    2.5 m  now under it    aqueduct: aqueduct  at 1242, 2280  1 of 1 piece(s), 39 place(s); the land moved 5.0 m under it
+    2.5 m  lost its ground farms: farm-rooms  at 825, 1548  1 of 1 piece(s), 1 place(s); the land moved -2.4 m under it; other parts of it within 20 m are in the ground
+    2.5 m  floating        farms: tree_trunk  at 698, 1600  1 of 724 piece(s), 2 place(s); the land moved -2.8 m under it
+    2.4 m  out of its rock nuclear: fence-mesh  at 1255, -1052  3 of 443 piece(s), 6 place(s); the land moved -5.6 m under it
+    2.3 m  lost its ground farms: farm-step  at 794, 1548  2 of 2568 piece(s), 2 place(s); the land moved -1.5 m under it; rests on farm-channels
+    2.3 m  deeper in it    nuclear: fence  at 1241, -950  11 of 443 piece(s), 61 place(s); the land moved 2.3 m under it
+    2.2 m  lost its ground dam: dam-wall  at 1342, 2438  1 of 1 piece(s), 2 place(s); the land moved -2.6 m under it; other parts of it within 20 m are in the ground
+    2.2 m  out of its rock dam: dam-wall  at 1338, 2440  1 of 1 piece(s), 3 place(s); the land moved -2.6 m under it
+    2.2 m  floating        lines: pylon-yellow  at -2658, 777  1 of 53 piece(s), 3 place(s); the land moved -4.8 m under it
+    2.2 m  lost its ground lines: pylon-yellow  at -1519, -375  1 of 53 piece(s), 2 place(s); the land moved -1.3 m under it; rests on pylon
+    2.1 m  deeper in it    dam: railing  at 1513, 2328  1 of 328 piece(s), 1 place(s); the land moved 88.0 m under it
+    2.1 m  off its rock    nuclear: fence-mesh  at 1232, -1041  3 of 443 piece(s), 10 place(s); the land moved 0.0 m under it
+    2.1 m  off its rock    grandstand: wing  at -761, 3487  1 of 2 piece(s), 2 place(s); the land moved 0.0 m under it
+    1.9 m  lost its ground lines: pylon_corner-yellow  at 1217, -963  1 of 20 piece(s), 1 place(s); the land moved -1.2 m under it; rests on pylon_corner
+    1.9 m  deeper in it    nuclear: fence-mesh  at 1270, -913  8 of 443 piece(s), 40 place(s); the land moved 1.9 m under it
+    1.8 m  deeper in it    dam: dam-foot  at 1416, 2401  1 of 1 piece(s), 35 place(s); the land moved 1.8 m under it
+    1.8 m  off its rock    farms: farm-walls  at 1083, 1594  1 of 1 piece(s), 10 place(s); the land moved 0.1 m under it
+    1.6 m  out of its rock dam: a piece  at 1302, 2274  2 of 13 piece(s), 11 place(s); the land moved -2.0 m under it
+    1.5 m  out of its rock cave: mirror_base  at 1796, -2439  1 of 2 piece(s), 1 place(s); the land moved -0.2 m under it
+    1.5 m  floating        farms: farm-step  at 795, 1548  1 of 2568 piece(s), 1 place(s); the land moved -1.4 m under it
+    1.3 m  now under it    nuclear: fence  at 1201, -1001  4 of 443 piece(s), 20 place(s); the land moved 2.4 m under it
+    1.3 m  deeper in it    nuclear: lamp  at 1232, -963  1 of 70 piece(s), 3 place(s); the land moved 1.3 m under it
+    1.3 m  deeper in it    dam: lamp  at 1532, 2326  1 of 25 piece(s), 3 place(s); the land moved 109.2 m under it
+    0.9 m  deeper in it    lines: pylon_corner  at 1215, -1024  1 of 20 piece(s), 4 place(s); the land moved 0.9 m under it
+    0.8 m  deeper in it    farms: farm-walls  at 1184, 1874  1 of 1 piece(s), 6 place(s); the land moved 1.3 m under it
+    0.7 m  deeper in it    nuclear: gantry  at 1252, -943  2 of 12 piece(s), 4 place(s); the land moved 0.9 m under it
+    0.7 m  now under it    nuclear: lamp  at 1232, -963  1 of 70 piece(s), 2 place(s); the land moved 1.3 m under it
+    0.7 m  deeper in it    farms: palm_trunk  at 903, 1465  1 of 108 piece(s), 1 place(s); the land moved 8.5 m under it
+    0.6 m  now under it    cliffs: slab_a  at 244, 1762  1 of 21 piece(s), 1 place(s); the land moved 3.0 m under it
+    0.6 m  now under it    dam: dam-tracks  at 1272, 2178  1 of 1 piece(s), 1 place(s); the land moved 0.7 m under it
+    0.5 m  deeper in it    dam: dam-tracks  at 1273, 2175  1 of 1 piece(s), 5 place(s); the land moved 0.6 m under it
+    0.5 m  out of its rock lines: pylon  at -2657, 778  1 of 53 piece(s), 1 place(s); the land moved -9.4 m under it
+    0.5 m  now under it    nuclear: gantry  at 1244, -954  2 of 12 piece(s), 8 place(s); the land moved 1.1 m under it
+    0.5 m  deeper in it    nuclear: gantry-copper  at 1253, -943  1 of 12 piece(s), 1 place(s); the land moved 0.8 m under it
+    0.5 m  now under it    grandstand: stand-worn  at -570, 3402  1 of 1 piece(s), 64 place(s); the land moved 0.9 m under it
+    0.5 m  lost its ground lines: pylon  at 1522, -258  1 of 53 piece(s), 3 place(s); the land moved -0.4 m under it; other parts of it within 20 m are in the ground
+    0.5 m  now under it    farms: farm-stones  at 994, 1724  1 of 1 piece(s), 12 place(s); the land moved 1.1 m under it
+    0.4 m  deeper in it    farms: shade  at 818, 1984  1 of 1017 piece(s), 2 place(s); the land moved 0.4 m under it
+    0.4 m  now under it    farms: shade  at 805, 1846  2 of 1017 piece(s), 2 place(s); the land moved 0.0 m under it
+    0.4 m  deeper in it    dam: dam-drifts  at 1458, 2357  1 of 1 piece(s), 3 place(s); the land moved 0.4 m under it
+    0.4 m  now under it    dam: dam-drifts  at 1269, 2338  1 of 1 piece(s), 6 place(s); the land moved 0.5 m under it
+    0.3 m  floating        nuclear: lamp  at 1252, -1052  1 of 70 piece(s), 2 place(s); the land moved -2.4 m under it
+    0.3 m  lost its ground nuclear: lamp  at 1252, -1052  1 of 70 piece(s), 1 place(s); the land moved -2.1 m under it; rests on fence
+    0.3 m  out of its rock nuclear: lamp  at 1252, -1051  1 of 70 piece(s), 1 place(s); the land moved -2.4 m under it
+    0.3 m  deeper in it    farms: tree_trunk  at 649, 1647  1 of 724 piece(s), 1 place(s); the land moved 2.0 m under it
+    0.3 m  lost its ground cliffs: cliffs-pool  at 220, 1753  1 of 1 piece(s), 1 place(s); the land moved -0.2 m under it; other parts of it within 20 m are in the ground
+    0.3 m  now under it    aqueduct: high-channel  at 1478, 1783  1 of 2 piece(s), 2 place(s); the land moved 0.2 m under it
+    0.3 m  floating        grandstand: stand-worn  at -610, 3408  1 of 1 piece(s), 13 place(s); the land moved -0.2 m under it
+    0.3 m  now under it    nuclear: fence-mesh  at 1256, -932  6 of 443 piece(s), 40 place(s); the land moved 2.4 m under it
+    0.2 m  floating        base: base-road  at 3180, -1970  1 of 1 piece(s), 16 place(s); the land moved -9.8 m under it
+    0.2 m  lost its ground solartower: heliostats-posts  at -811, -1413  1 of 10757 piece(s), 8 place(s); the land moved -0.2 m under it; other parts of it within 20 m are in the ground
+   ... and 6 more, all smaller (--max, or --list for the file)
+
+THE ROCK AT THE PLACES: 13
+  140.5 m  off its rock    lake: its sheet of water ends before the rock: width of the bare water  at 2306, 3562  0.0 before; 2.80 km2 of water reach out from the dam
+  121.5 m  buried          dam: the high channel, own x below 0: runs into the ground  at 1535, 2282  0.0 before
+  121.5 m  buried          dam: the high channel, own x over 0: runs into the ground  at 1209, 2470  0.0 before
+   19.7 m  buried          lines: solar farm to solar tower: a pylon's uphill feet stand in the ground  at -2818, 709  12.6 before
+    8.1 m  buried          lines: nuclear plant to substation: a pylon's uphill feet stand in the ground  at 1488, -432  3.3 before
+    6.2 m  off its ground  roads: road "rim road": climb in 10 m of road  at -110, -1535  0.4 before
+    5.7 m  off its ground  roads: road "rim road": one edge over the other  at -110, -1535  1.2 before
+    5.5 m  off its ground  roads: road "to the dam": one edge over the other  at 996, 1756  0.1 before
+    5.5 m  off its ground  roads: road "to the dam": climb in 10 m of road  at 996, 1756  0.3 before
+    0.9 m  off its ground  roads: road "the narrow way": climb in 10 m of road  at 3154, -1975  0.4 before
+    0.8 m  off its ground  roads: road "to the solar farm": climb in 10 m of road  at -3058, 660  0.3 before
+    0.4 m  off its ground  roads: joining road "through the tower gate": climb in 10 m of road  at -665, -1363  0.1 before
+    0.3 m  off its ground  roads: joining road "before the tower gate": one edge over the other  at -663, -1364  0.1 before
+
+THE GROUND UNDER THE PLACES: 26
+  159.7 m  higher          cliffs: the top of the rock over its room  at 258, 1902  242 of 420 points
+  101.3 m  lower           cliffs: the top of the rock over its room  at 70, 1808  77 of 420 points
+   91.1 m  higher          lake: the lowest pass of its rock  at 1335, 3319  1 of 1 points
+   54.0 m  off its rock    dam: the high channel, own x over 0: air between it and the canyon's wall (60: none near)  at 981, 2159  22 of 40 points
+   42.0 m  off its rock    dam: the high channel, own x below 0: air between it and the canyon's wall (60: none near)  at 1451, 2178  17 of 40 points
+   42.0 m  comes closer    dam: the high channel, own x over 0: air between it and the canyon's wall (60: none near)  at 1209, 2470  9 of 40 points
+   33.0 m  comes closer    dam: the high channel, own x below 0: air between it and the canyon's wall (60: none near)  at 1535, 2282  10 of 40 points
+   27.6 m  lower           hub: the clear ground round the hub, buttes with it  at 111, -630  536 of 2700 points
+   12.4 m  higher          hub: the clear ground round the hub, buttes with it  at 400, -693  132 of 2700 points
+    9.8 m  floating        base: its level ground 1  at 3184, -1971  1 of 625 points
+    6.2 m  floating        solartower: its level ground  at -2618, -2061  11 of 441 points
+    6.0 m  floating        dam: its level ground  at 1390, 2310  279 of 625 points
+    5.8 m  lower           aqueduct: the ground under it  at 1211, 2212  69 of 107 points
+    5.1 m  floating        base: its level ground 2  at 4191, -2786  8 of 625 points
+    4.8 m  floating        farms: the ground of the steps, own x over 0  at 769, 1519  76 of 2419 points
+    3.6 m  buried          base: its level ground 2  at 4536, -2187  6 of 625 points
+    3.5 m  off its rock    base: the cut wall behind the hangars  at 4391, -2450  144 of 372 points
+    2.9 m  floating        lines: the ground of the substation  at 1252, -1055  4 of 117 points
+    1.9 m  buried          lines: the ground of the substation  at 1251, -939  13 of 117 points
+    1.5 m  comes forward   base: the cut wall behind the hangars  at 4544, -2178  70 of 372 points
+    0.8 m  higher          aqueduct: the ground under it  at 766, 1416  3 of 107 points
+    0.5 m  comes forward   cliffs: the rock's face at the mouth  at 237, 1762  10 of 297 points
+    0.5 m  goes back       cliffs: the rock's face at the mouth  at 217, 1763  10 of 297 points
+    0.4 m  buried          grandstand: its level ground  at -581, 3392  2 of 625 points
+    0.2 m  buried          solarfarm: its level ground  at -3084, 656  1 of 625 points
+    0.2 m  floating        cliffs: its level ground  at 242, 1748  43 of 625 points
+
+matched 62479 pieces, 1539 of them standing somewhere else now; 1891 places where the piece no longer reaches; not matched: 16490
+   4017 x grandstand: stand-litter | only on the old land
+   4017 x grandstand: stand-litter-shade | only on the old land
+   3838 x grandstand: stand-litter | only on the new land
+   3838 x grandstand: stand-litter-shade | only on the new land
+   85 x farms: tree_leaf-painted | only on the old land
+   83 x farms: tree_trunk-timber | only on the old land
+   75 x farms: tree_leaf-painted | only on the new land
+   73 x farms: tree_trunk-timber | only on the new land
+   66 x farms: palm_trunk-timber | only on the new land
+   65 x farms: palm_leaf-painted | only on the new land
+   63 x farms: palm_trunk-timber | only on the old land
+   62 x farms: palm_leaf-painted | only on the old land
+   32 x nuclear: pylon-lamps | only on the new land
+   30 x nuclear: pylon-lamps | only on the old land
+   8 x nuclear: pylon_corner-steel | only on the new land
+   8 x nuclear: pylon_corner-painted | only on the new land
+   8 x nuclear: pylon_corner-yellow | only on the new land
+   8 x nuclear: pylon_corner-dark | only on the new land
+   7 x nuclear: pylon_corner-concrete | only on the new land
+   7 x nuclear: pylon_corner-steel | only on the old land
+   7 x nuclear: pylon_corner-painted | only on the old land
+   7 x nuclear: pylon_corner-yellow | only on the old land
+   7 x nuclear: pylon_corner-insulator | only on the new land
+   7 x nuclear: pylon_corner-dark | only on the old land
+   6 x nuclear: pylon_corner-concrete | only on the old land
+   6 x nuclear: pylon_corner-insulator | only on the old land
+   2 x dam: high-channel-6-drift | only on the new land
+   2 x dam: high-channel-18-drift | only on the old land
+   2 x dam: high-channel-12-drift | only on the new land
+   1 x dam: high-channel-6-drift | only on the old land
+   1 x dam: high-channel-18-drift | only on the new land
+   1 x dam: high-channel-12-drift | only on the old land
+   1 x farms: shade-painted | only on the old land
+   1 x farms: shade-concrete | only on the old land
+   1 x farms: shade-steel | only on the old land
+   1 x dam: where the canyon's side meets the arch, own x below 0 | a measure with other points
+   1 x dam: where the canyon's side meets the arch, own x over 0 | a measure with other points
+   1 x roads: road "the drive": one edge over the other | a measure only on the new land
+   1 x roads: road "the drive": climb in 10 m of road | a measure only on the new land
+   1 x roads: road "round the fountain": one edge over the other | a measure only on the new land
+   ... and 43 more names
+NOT MEASURED: 11 pieces have no size on either land: 1 x solartower: heliostat-mirror, 2 x solartower: heliostat-painted, 1 x solartower: heliostat-timber, 1 x solartower: heliostat-plain-mirror, 2 x solartower: heliostat-plain-painted, 1 x solartower: heliostat-grass-painted, 1 x solartower: heliostat-stones-painted, 1 x grandstand: far-city-rock, 1 x grandstand: far-city-towers
+NOT MEASURED: what stands past the edge of the land (6.4 km) has none under it: grandstand: far-city-rock, grandstand: far-city-towers
+
+IN ALL: 296 things, 39 lines of rock and ground
+
+
+== extra.mjs
+network {
+  BAY: 2,
+  BRIDGES: 5,
+  DAM_ROAD: 2,
+  DITCHES: 6,
+  DRIVE: 'object',
+  FLATS: 7,
+  MESA: 'object',
+  OUTLET: 'object',
+  RIVER: 'object',
+  ROADS: 31,
+  ROW: 'number',
+  crossings: 'function',
+  curve: 'function',
+  even: 'function',
+  runs: 'function'
+}
+pad off: dam 16.0 for 22
+new dam gaps 0 []
+today's dam (H 108, r 429, zc 367, half 248): ends in the new rock
+  side -1 y 4: rock meets the arch -137.0 m past its end (minus: the end is buried)
+  side -1 y 30: rock meets the arch -133.2 m past its end (minus: the end is buried)
+  side -1 y 60: rock meets the arch -116.9 m past its end (minus: the end is buried)
+  side -1 y 90: rock meets the arch -98.8 m past its end (minus: the end is buried)
+  side -1 y 108: rock meets the arch -95.4 m past its end (minus: the end is buried)
+  side 1 y 4: rock meets the arch -137.9 m past its end (minus: the end is buried)
+  side 1 y 30: rock meets the arch -134.4 m past its end (minus: the end is buried)
+  side 1 y 60: rock meets the arch -116.4 m past its end (minus: the end is buried)
+  side 1 y 90: rock meets the arch -101.4 m past its end (minus: the end is buried)
+  side 1 y 108: rock meets the arch -98.0 m past its end (minus: the end is buried)
+aqueduct start, dam own 62.0,12.0,84.0 land -3.9 | 61.6,11.9,99.0 land -4.2 | 61.2,11.8,118.9 land -4.4 | 60.5,11.7,143.9 land -4.8 | 59.5,11.5,174.2 land -5.2 | 58.0,11.4,210.0 land -5.8 | 57.1,11.3,228.5 land -5.9 | 55.9,11.2,248.7 land 0.0 | 54.6,11.1,270.4 land 0.3 | 53.2,11.0,293.4 land 1.7 | 51.7,10.8,317.4 land 1.6 | 50.3,10.7,342.2 land 0.3 | 48.8,10.6,367.6 land -1.2 | 47.4,10.5,393.3 land -2.1
+channel from 188 side -1: worst 121.5 m into rock at own -188.0,54.4,6.0; points in rock 2/40; end -392.0,52.3,464.0 is 2.8 over land
+channel from 188 side 1: worst 121.5 m into rock at own 188.0,54.4,6.0; points in rock 2/40; end 392.0,52.3,464.0 is 2.8 over land
+channel from 150 side -1: worst 33.9 m into rock at own -150.0,54.4,6.0; points in rock 2/40; end -392.0,52.3,464.0 is 2.8 over land
+channel from 150 side 1: worst 33.4 m into rock at own 150.0,54.4,6.0; points in rock 2/40; end 392.0,52.3,464.0 is 2.8 over land
+channel from 143 side -1: worst 31.1 m into rock at own -143.0,54.4,6.0; points in rock 1/40; end -392.0,52.3,464.0 is 2.8 over land
+channel from 143 side 1: worst 19.5 m into rock at own 143.0,54.4,6.0; points in rock 1/40; end 392.0,52.3,464.0 is 2.8 over land
+channel from 136 side -1: worst -9.3 m into rock at own -136.0,54.4,6.0; points in rock 0/40; end -392.0,52.3,464.0 is 2.8 over land
+channel from 136 side 1: worst -9.4 m into rock at own 136.0,54.4,6.0; points in rock 0/40; end 392.0,52.3,464.0 is 2.8 over land
+channel from 130 side -1: worst -9.7 m into rock at own -134.0,54.1,78.0; points in rock 0/40; end -392.0,52.3,464.0 is 2.8 over land
+channel from 130 side 1: worst -9.6 m into rock at own 131.8,54.1,66.0; points in rock 0/40; end 392.0,52.3,464.0 is 2.8 over land
+canyon wall at z 6, y 54.4, side -1: x 139
+canyon wall at z 6, y 54.4, side 1: x 142
+bridge the drive over river: deck 2.126878484996256, drawn road lies up to 5.4 m under it at -88,327, span 88.0
+bridge the town's main street over river: deck 2.700956116789807, drawn road lies up to 7.8 m under it at 101,-1444, span 65.6
+bridge rim road over river: deck 2.553662239480225, drawn road lies up to 8.0 m under it at -90,-1537, span 62.4
+bridge rim road over river: deck 5.84405410730455, drawn road lies up to 6.0 m under it at 684,1384, span 41.0
+bridge to the dam over river: deck 17.34065920183248, drawn road lies up to 6.5 m under it at 1005,1770, span 88.2
+join "out of the tower gate" end -687,-1409: 32.8 m from the edge of "rim road", land -0.3
+join "out of the tower gate" end -582,-1412: -4.0 m from the edge of "rim road", land -0.3
+join "through the tower gate" end -691,-1416: 40.8 m from the edge of "rim road", land -0.3
+join "through the tower gate" end -664,-1361: 12.2 m from the edge of "rim road", land -0.2
+join "before the tower gate" end -614,-1396: -0.8 m from the edge of "rim road", land -0.4
+join "before the tower gate" end -707,-1382: 16.0 m from the edge of "rim road", land -0.3
+marked cells 250399
+  1 x road rim road | nuclear: pylon-steel, up to 40.3 m high, e.g. 1343, -760
+  1 x road to the nuclear plant | nuclear: pylon-concrete, up to 0.5 m high, e.g. 1621, 603
+  1 x road to the nuclear plant | nuclear: pylon-steel, up to 5.5 m high, e.g. 1620, 602
+  1 x road rim road | nuclear: pylon_corner-concrete, up to 0.5 m high, e.g. 1263, -888
+  1 x road rim road | nuclear: pylon_corner-steel, up to 32.9 m high, e.g. 1265, -889
+  1 x flat station west | nuclear: pylon_corner-concrete, up to 0.5 m high, e.g. 1527, 458
+  1 x flat station west | nuclear: pylon_corner-steel, up to 26.8 m high, e.g. 1528, 459
+  1 x road to the nuclear plant | nuclear: ground-asphalt-asphalt, up to 0.5 m high, e.g. 2896, 1134
+  1 x road to the dam | dam: aqueduct-6-concrete, up to 12.5 m high, e.g. 1145, 2086
+  1 x road to the dam | dam: aqueduct-6-drift, up to 0.8 m high, e.g. 1149, 2080
+  1 x river | dam: aqueduct-24-concrete, up to 21.9 m high, e.g. 967, 1747
+  1 x river | dam: aqueduct-24-drift, up to 0.8 m high, e.g. 980, 1764
+  1 x river | dam: aqueduct-30-concrete, up to 22.8 m high, e.g. 931, 1684
+  1 x river | dam: aqueduct-30-drift, up to 0.8 m high, e.g. 932, 1680
+  1 x road rim road | dam: aqueduct-42-concrete, up to 24.1 m high, e.g. 725, 1360
+  1 x river | dam: aqueduct-72-concrete, up to 27.7 m high, e.g. 382, 839
+  1 x river | dam: aqueduct-72-drift, up to 0.8 m high, e.g. 380, 834
+  1 x river | dam: aqueduct-78-concrete, up to 27.6 m high, e.g. 311, 714
+  1 x river | dam: aqueduct-78-drift, up to 0.8 m high, e.g. 309, 710
+  1 x river | farms: farm-channels-1-concrete, up to 3.0 m high, e.g. 856, 1583
+  1 x river | farms: farm-earth, up to 3.8 m high, e.g. 919, 1701
+
