@@ -17,7 +17,7 @@ async function use(set) {
   const card = bench.readCards().find((c) => c.name === 'frame-times'), said = [], out = path.join(P.base, 'times-' + ++n);
   const exit = await bench.use(card, { checkouts: P.repo, quiet: 'no', rate: 'paced', window: '320x180', cars: '3', 'p95-bar': '0', 'idle-seconds': '3', ...set }, { seat: 'T', root: P.root, out, log: (l) => said.push(l) });
   const read = (f) => (fs.existsSync(path.join(out, f)) ? JSON.parse(fs.readFileSync(path.join(out, f), 'utf8')) : {});
-  return { exit, said: said.join('\n'), rows: read('times.json').rows, sheet: read('sheet.json').table, opening: read('opening.json').rows };
+  return { exit, out, said: said.join('\n'), rows: read('times.json').rows, sheet: read('sheet.json').table, opening: read('opening.json').rows, lanes: read('lanes.json').table };
 }
 
 test('one-checkout: the opening and every phase have their figures', async () => {
@@ -78,6 +78,21 @@ test('opening-by-second: a first opening and a second, each a sheet whose second
 test('planted-delay: 300 ms planted in one file of the stand-in shows in its second, by its name', async () => {
   const r = await use({ opening: 'yes', 'opening-plant': 'idlecam.js:300' }), p = r.opening.find((x) => x.which === 'planted').plant;
   assert.strictEqual(r.exit, 0, r.said); assert.strictEqual(p.ok, true, JSON.stringify(p)); assert.match(r.said, /planted 300 ms in idlecam\.js at second \d+: the sheet shows \d+ ms/);
+});
+// frames running on the stand-in: its script is the garden's 3 ms and the land's 1, and its card is only waited for by a frame taken by hand. Its frames
+// are never shorter than one step of the screen, whatever the rate asked, so the planted cost is many steps long: a short one would hide under that floor
+test('lanes: running frames show a cost planted in script, and one planted on the stand-in\'s card lengthens none', async () => {
+  const r = await use({ lanes: 'yes', plant: '100', places: 'hub', rate: 'uncapped', 'settle-seconds': '10' }), [hub] = r.lanes.lanes;
+  assert.strictEqual(r.exit, 0, r.said); assert.strictEqual(hub.planted.control, true, JSON.stringify(hub.planted));
+  assert.ok(Math.abs(hub.planted.fromCard) < 4 && hub.answer === 'at once', JSON.stringify(hub)); assert.ok(hub.frame > 3 && hub.script > 3 && hub.frames > 20, JSON.stringify(hub));
+  assert.match(r.said, /SCRIPT AND THE CARD WORK: at once/);
+});
+test('beside: two openings of the stand-in come out alike, each view with its two pictures, and a line that is not in the hub is said', async () => {
+  const r = await use({ beside: 'cars:8', 'beside-places': 'ring,map', frames: '6', pictures: 'yes', rate: 'uncapped', 'settle-seconds': '10' }), v = r.lanes.beside.views;
+  assert.strictEqual(r.exit, 0, r.said); assert.deepStrictEqual(v.map((x) => x.id), ['ring-0', 'ring-1', 'ring-2', 'ring-3', 'map']);
+  for (const x of v) { assert.ok(Math.abs(x.whole.adds) < 1.5 && Math.abs(x.running.adds) < 1.5, JSON.stringify(x)); for (const s of ['shipped', 'changed']) assert.ok(fs.statSync(path.join(r.out, x.id + '_' + s + '.jpg')).size > 0); }
+  const none = await use({ beside: 'green:110', frames: '6', rate: 'uncapped' });
+  assert.strictEqual(none.exit, 1); assert.match(none.said, /not there: all green drawn up to 110 m: this hub has no such line to change/);
 });
 test('the page is handed over while still blank, and what is set up there sees the hub open', async () => {
   const { openHub } = require('../../lib/hubworld.js'), seen = { asked: [] };

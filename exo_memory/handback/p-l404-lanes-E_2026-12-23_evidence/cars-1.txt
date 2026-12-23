@@ -1,0 +1,6 @@
+## grey boxes of 30 draws each, beside the page as it ships
+| view | running, shipped | running, changed | the change adds | slow, shipped | slow, changed | by hand: script | card | whole | draws | same view |
+|---|---|---|---|---|---|---|---|---|---|---|
+| the hub's own camera | 11.87 | 15.89 | +3.98 | 14.50 | 18.20 | +3.55 | +0.39 | +3.75 | 400 to 748 | - |
+| outside, looking at the hub | 11.60 | 18.63 | +7.26 | 14.80 | 20.80 | +6.90 | +0.04 | +7.00 | 707 to 1519 | - |
+running, shipped, moved between its own spells by up to 1.92 ms

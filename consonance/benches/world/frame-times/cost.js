@@ -145,7 +145,7 @@ const list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
 /** The hub open and ready for frames by hand: { hub, page, how }, or { missing } when a line the opening needs is not in this hub. */
 async function open(root, inputs, patches) {
   const [w, h] = inputs.window.split('x').map(Number);
-  const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: 'window.__T180_WORLD_TIMING__ = true;',
+  const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), carDraws: Number(inputs['car-draws'] || 1), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: 'window.__T180_WORLD_TIMING__ = true;',
     flags: inputs.rate === 'uncapped' ? UNCAPPED : [], patches: [...SERVED, ...patches] });
   try {
     const applied = hub.applied();
@@ -205,4 +205,4 @@ async function sheet(root, { inputs, log }) {
     return { plant, clock: !!how.clock, cars: main.hub.world.n, openings: [{ id: 'main', what: 'as it ships', places, errors: errors.filter((e) => !/^warn/.test(e)) }, ...later] };
   } finally { await main.hub.close(); }
 }
-module.exports = { sheet, PLACES };
+module.exports = { sheet, open, PLACES };
