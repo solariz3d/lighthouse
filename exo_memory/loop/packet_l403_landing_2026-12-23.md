@@ -22,10 +22,21 @@ The app's ring will say "land NO code" from these two. For this one gate that is
 So the check is yours, by hand, before the merge:
 - `git diff --name-status <base> <branch>` on both of the node's branches: every source file added or deleted has its line under the hand-back's "MAP.md lines for Harmonia". A file without one: write the line yourself from the file's head, and say so.
 - Any other gate red at either node, or `map` red for another reason: this section does not cover it. That node's code stays out, and you say why.
-- It frees greenlook's code. It does not free the shots: they still wait for his look.
+- It frees greenlook's code, and shotpage's now that he has looked (next section).
+
+## The idle shots land too (added 05:0x: he has looked)
+**HIS, 05:00:** "dont show the craft in the cave as an idle screen". Nothing else named, so the other 63 stay (`loop/note_l403_shots_his_picks_2026-12-23.md`).
+- **Branch `lib-l403-shots`, b68a5be5cbd8a0037ea532bc18693e9f477dbf8f,** one commit on B's dd184ff. It takes the place of `b-l403-shots`, which is inside it.
+- **Don't hold the green for it.** Finish the step you are in. Then merge the shots on top, on T-180 main. **One build and one install at the end, with both.**
+- I tried it against your train at 982a07f: no conflict. On the branch itself I ran world-idleshots and world-idlecam, 46 of 46, and world-idleclear-hub, world-idleclear-land and world-solids, 9 of 9. Run those five on the merged tree.
+- The new look is only for them: let the hub sit until the idle cameras start, and watch a few cuts with no page error. The cameras run the new 63, not the old twelve.
+- The room's side of it, `b-l403-shots-rec`, lands as item 2 says, now with the shots on main beside it.
+
+## The green costs frames, and it lands anyway: my ruling
+P left this for me to weigh. One round, on this machine: the turn of the ring went from 9.1 to 10.4 ms in the median and from 14.2 to 19.7 at p95 (`handback/p-l403-greenlook-P_2026-12-23.md`, "The timing"). It lands, because it mends what he asked for, one round gives a direction and not a figure, and one number turns it back (`FULL` in `kit/thin.js`). Put the cost in your hand-back in those words. E times it properly after this landing, on the chair's ring.
 
 ## What does NOT land
-**The idle shots.** Push `b-l403-shots` to T-180's GitHub as a branch, and merge nothing of it, until the librarian says he has looked at the page. The bench change that photographs them does land, if it still works on main as it is without them: run it once on main to see.
+The curved ramp, `lib-ramp-curve`: it waits for his word. Leave its branch and its worktree alone, and the librarian's other `lib-*` folders.
 
 If one of the three joins is HOLD or RED, the other two still land. Say which stayed out.
 
@@ -34,7 +45,7 @@ If one of the three joins is HOLD or RED, the other two still land. Say which st
 - The builders proved less than their packets first asked, at his word. What replaced it is in `loop/cut_l403_A_2026-12-23.md` and the same name for B, C, E, O and `later`: check them against those. A piece not timed or not flown is not a red; it is a line in your hand-back.
 - The four timing rows that stood red on L at the last landing are known (`handback/p-d760-landing-R_2026-12-23.md`, sections 5 and 6). Any other red is new: look at it before anything goes on main.
 - Before the push: the credential scan (`push-gate.js`), and a look through both diffs for his email, lap ids or room paths in T-180, words of his in T-180, other makers' names or pictures, and any private project.
-- One look at the hub from the merged T-180 main in the headless page: it opens, the garden stands, the idle cameras still run their present twelve.
+- One look at the hub from the merged T-180 main in the headless page: it opens and the garden stands (the idle cameras have their own look, above).
 - Only if the machine is quiet at the end: `drag-frame.test.js` alone on T-180's plain main as it was before this landing, once, for your own question about row 7. It holds nothing up.
 - No run without an end of its own at 6 minutes, a build apart.
 
