@@ -60,6 +60,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `kids_platform_2026-12-02.md`: Research, L276 topic 2 (`platform`): YouTube for a made-for-kids channel
 - `kurzgesagt_backgrounds_from_frames_2026-11-29.md`: How Kurzgesagt use a background: what 71 of their frames show (the Third Place on D, 2026-11-29)
 - `kurzgesagt_visual_storytelling_2026-11-28.md`: Kurzgesagt's method of visual storytelling, as far as the web will give it up (2026-11-28)
+- `land_shaped_for_roads_2026-12-23.md`: Shaping a height field for roads, a river and ditches before the roads are laid, above all a hairpin road on a canyon wall: figures, methods, a recipe with numbers and tests (2026-12-23)
 - `lighter_showroom_cars_2026-12-23.md`: Lighter cars for the showroom: how to make them on the player's machine, when to swap them, what can go wrong (research for the librarian, D, 2026-12-23)
 - `livery_cars_measured_2026-12-09.md`: Livery maker: the 14 T-180 cars measured on L (research agent 1 of 3, run by the librarian on L, 2026-12-09)
 - `livery_editors_ux_2026-12-09.md`: Livery maker: how editors place designs without UVs, CarX Street first (research agent 2 of 3, run by the librarian on L, 2026-12-09)
