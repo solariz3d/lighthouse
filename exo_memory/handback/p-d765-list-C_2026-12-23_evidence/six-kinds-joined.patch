@@ -1,0 +1,32 @@
+diff --git a/app/home/world/areas/nuclear/index.js b/app/home/world/areas/nuclear/index.js
+index 7c695da..da59b00 100644
+--- a/app/home/world/areas/nuclear/index.js
++++ b/app/home/world/areas/nuclear/index.js
+@@ -11,7 +11,7 @@ import { PIPE } from '../links.js';
+ 
+ export async function build(ctx, place, kit) {
+   if (!kit) throw new Error('the nuclear plant needs the kit');
+-  const { THREE, TSL, land, light } = ctx, { partOf, geo } = await import('../../kit/index.js'), { mergeGeometries } = await import('../../../../vendor/three/addons/utils/BufferGeometryUtils.js'), owned = [], own = (x) => { owned.push(x); return x; };
++  const { THREE, TSL, land, light } = ctx, { partOf, geo, listOf } = await import('../../kit/index.js'), { mergeGeometries } = await import('../../../../vendor/three/addons/utils/BufferGeometryUtils.js'), owned = [], own = (x) => { owned.push(x); return x; };
+   const group = new THREE.Group(), y0 = place.y, W = (x, y, z) => { const [a, b] = toWorld(place, x, z); return [a, y0 + y, b]; };
+   // stood in its place now and not by the loader, so the shadow picture is taken of it there
+   group.position.set(place.x, place.y, place.z); group.rotation.y = yawOf(place); group.updateMatrixWorld(true);
+@@ -33,8 +33,9 @@ export async function build(ctx, place, kit) {
+   const lit = (list) => ({ ...S, lampsOn: lampSet(TSL, list.map((l) => ({ ...l, at: W(...l.p) }))) });
+   const Sfan = lit(L.FANS.map((f) => ({ p: [f.x, 1.2, f.z + L.FAN.r + 10], power: 11, reach: 58, colour: [1, 0.8, 0.56] }))), carLamps = (colour) => lit([...L.CAR_LAMPS.map((p) => ({ p, power: 1.5, reach: 13, colour })), { p: [66, 6, 212], power: 7, reach: 34 }]), Scar = carLamps([1, 0.86, 0.68]), Sroof = carLamps([1, 0.74, 0.52]);
+   const pv = own(panelMaterial(ctx, kit.light, Scar));
+-  const dress = (o, lamp = warm) => special({ ...ctx, kit }, o, { lamp, mesh: chain, glass: panes, panel: pv, cab }), row = (src, n, places, o = {}) => { const { lamp, by = null, ...rest } = o; if (!src[n]) throw new Error(`the plant's shape "${n}" is missing`); const m = dress(kit.many(src[n], places, { far: src[`${n}_far`], farAt: 260, tile: 240, shadow: by || S, wear, ...(by ? { cast: false } : {}), ...rest }), lamp); if (by && rest.cast !== false) (S.later = S.later || []).push(m); group.add(m); return m; };
++  const dress = (o, lamp = warm) => special({ ...ctx, kit }, o, { lamp, mesh: chain, glass: panes, panel: pv, cab }), row = (src, n, places, o = {}) => { const { lamp, by = null, ...rest } = o; if (!src[n]) throw new Error(`the plant's shape "${n}" is missing`); if (JOIN.has(n) && !by) { const k = `${n}${Object.keys(joinP).length}`; joinP[k] = { places, tile: rest.tile || 240 }; joinM[k] = { part: src[n], far: src[`${n}_far`], at: rest.farAt || 260, tile: rest.tile || 240, wear: rest.wear || wear, cast: rest.cast }; return null; } const m = dress(kit.many(src[n], places, { far: src[`${n}_far`], farAt: 260, tile: 240, shadow: by || S, wear, ...(by ? { cast: false } : {}), ...rest }), lamp); if (by && rest.cast !== false) (S.later = S.later || []).push(m); group.add(m); return m; };
+ 
++  const JOIN = new Set(['post', 'gantry', 'breaker', 'drain', 'barrier', 'drums']), joinP = {}, joinM = {};
+   const yard = (n, places, o) => row(Y, n, places, { ...o, wear: grid });
+ 
+   // the three units
+@@ -79,6 +80,7 @@ export async function build(ctx, place, kit) {
+   { const p = own(new THREE.CylinderGeometry(PIPE.d / 2, PIPE.d / 2, 176, 20, 24, true).rotateZ(Math.PI / 2).translate(547 + 88, 2.1, 420)), sad = Array.from({ length: 14 }, (_, i) => ({ x: 554 + i * 12.8, z: 420 })), b = own(new THREE.BoxGeometry(0.7, 1.7, 2.6).translate(0, 0.6, 0));
+     group.add(kit.one(partOf('lake-pipe', [{ geometry: geo(p, { box: true }), surface: 'steel' }]), { shadow: S, wear }), kit.many(partOf('saddle', [{ geometry: geo(b, { box: true }), surface: 'concrete' }]), sad, { shadow: S, wear })); }
+ 
++  group.add(kit.join(listOf(joinP), joinM, { shadow: S, name: 'plant-joined' }));
+   // what grows
+   const G = plants({ THREE, partOf, geo }), at = greenPlaces(); G.made.forEach(own);
+   // leaf, frond, reed and twig thin with the distance (the kit's green.js). No plant has a far version: a trunk and its stems are drawn whole wherever the plant is
