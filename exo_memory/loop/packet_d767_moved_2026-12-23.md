@@ -8,7 +8,7 @@ SPLIT: C made the land; P makes the pictures.
 
 ## What must come out
 **A list, no repair:** each of the nine places against `c-d767-ground`: what floats, what is buried, what no longer meets its rock (cliff homes, cave, grandstand, base, solar tower, aqueduct head, the farms' high channels, roads: D6), by how many metres, and the smallest change that puts it right. Biggest first.
-Start from the check the repository has, `app/test/world-lie.test.js`, and the place tests that read the land; say which go red and what each red means. A place no test covers is measured another way, and named.
+Start from the check the repository has, `app/test/world-lie.test.js`, and the place tests that read the land; say which go red and what each red means. A place no test covers is measured another way, and named. Two are known already: today's aqueduct starts inside the new station's floor, and `hub/roads_joins.js` JOINS is a second list of roads outside the network. C names the reds of `hub-areas` in the hand-back; start from those.
 Read the branch in a detached checkout of your own, `C:/consonance-scratch/e-d767-look`.
 **Wrong if** he finds a floating thing that is not on the list.
 

@@ -15,7 +15,8 @@
         "app/home/world/outside/land.js",
         "app/home/world/outside/land.bin",
         "app/home/world/areas/plan.js",
-        "app/test/hub-land.test.js"
+        "app/test/hub-land.test.js",
+        "app/test/hub-areas.test.js"
       ],
       "tests": [
         "app/test/hub-land.test.js"
@@ -61,12 +62,18 @@
         "app/home/world/outside/network.js",
         "app/test/hub-land.test.js",
         "app/test/hub-network.test.js",
-        "app/test/hub-roads.test.js"
+        "app/test/hub-roads.test.js",
+        "app/test/hub-areas.test.js",
+        "app/test/hub-ground.test.js",
+        "app/home/world/areas/dam/shape.js",
+        "app/test/hub-dam-shape.test.js"
       ],
       "tests": [
         "app/test/hub-land.test.js",
         "app/test/hub-network.test.js",
-        "app/test/hub-roads.test.js"
+        "app/test/hub-roads.test.js",
+        "app/test/hub-ground.test.js",
+        "app/test/hub-dam-shape.test.js"
       ]
     },
     {
@@ -137,7 +144,7 @@
     },
     {
       "from": "dam",
-      "to": "bare",
+      "to": "ground",
       "gates": [
         "lap",
         "digest",
