@@ -1,0 +1,20 @@
+// own-frame cameras (x left of someone looking out, z out of the rock): cam, look, lens mm, ev, above (metres over the land)
+module.exports = {
+  cv_front: { area: 'cave', cam: [26, 3, 62], look: [-4, 14, -40], lens: 24 },
+  cv_car: { area: 'cave', cam: [22, 1.6, -22], look: [-12, 13, -112], lens: 22, ev: 0 },
+  cv_mid: { area: 'cave', cam: [34, 9, -62], look: [-14, 13, -118], lens: 22, ev: 0 },
+  cv_craft: { area: 'cave', cam: [-34, 2, -84], look: [-10, 14, -124], lens: 20, ev: 0 },
+  cv_under: { area: 'cave', cam: [6, 1.7, -88], look: [-20, 13, -118], lens: 20, ev: 0 },
+  cv_out: { area: 'cave', cam: [-40, 14, -112], look: [14, 10, 0], lens: 20, ev: 0 },
+  cv_yard: { area: 'cave', cam: [-46, 5, 44], look: [10, 5, 6], lens: 26 },
+  cv_air: { area: 'cave', cam: [120, 210, 60], look: [-2, 70, -140], lens: 24 },
+  cl_front: { area: 'cliffs', cam: [30, 0, 150], above: 2, look: [0, 26, -10], lens: 24 },
+  cl_wide: { area: 'cliffs', cam: [-120, 0, 320], above: 6, look: [0, 40, 0], lens: 28 },
+  cl_old: { area: 'cliffs', cam: [22, 5, 26], look: [58, 12, -20], lens: 24 },
+  cl_old2: { area: 'cliffs', cam: [100, 4, 14], look: [40, 9, -14], lens: 24 },
+  cl_new: { area: 'cliffs', cam: [-14, 4, 26], look: [-62, 13, -18], lens: 24 },
+  cl_new2: { area: 'cliffs', cam: [-40, 9.5, 8], look: [-74, 8, -16], lens: 24 },
+  cl_road: { area: 'cliffs', cam: [-96, 2, -14], look: [-40, 5, -36], lens: 20, ev: 0 },
+  cl_air: { area: 'cliffs', cam: [150, 120, 210], look: [0, 20, -10], lens: 28 },
+  cl_hub: { area: 'cliffs', cam: [-60, -16, 1690], look: [0, 40, 0], lens: 70 },
+};

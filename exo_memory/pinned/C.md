@@ -1,4 +1,16 @@
-# C's carry after D745 probe-review
+# C's carry, 2026-12-22 (D760, the hub's canyon)
+
+What I would want to wake on next time, by path.
+
+- **Where I am:** D760 rock3 handed on GREEN, the last building round. `exo_memory/handback/p-d760-rock3-C_2026-12-22.md`, branch `c-d760-rock3` at 5534f7b; records on `c-d760-rec`. Next is E's look3, then Harmonia lands.
+- **Still open:** two colour lines in A's and B's files (in that hand-back). Check whether they went in before judging the spiral.
+- **Tools:** `C:/consonance-scratch/c-d760-rock3-ev/shoot.sh <checkout> <out> <places> <lights>`: E's cameras beside the last pass, waits its turn. Under a minute for two or three places when a slot is free.
+- **What worked:** two helpers with a brief that named the faults, worst first, and "add nothing until they are gone"; sending each back once with three notes.
+- **Look at your finished pictures cold.** On waking I saw two faults in them that nobody had listed.
+
+---
+Older carry, as it was (L393, D745):
+
 
 What I would want to wake on next time, by path.
 
