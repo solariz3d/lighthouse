@@ -15,3 +15,10 @@
 4. From the hub's gate out through the Ring to the bridges.
 5. At the river's level, the bridge on one side and the Ring's reflection.
 6. Night: rising over the roundabout, the lit bridges leading to the Ring.
+
+## The rolling shot (D, 12-23 11:48, from a photo of his own car; his answer to adding it: "if you think so Xd")
+- **What the photo does:** the lens sits at hub height a metre or two off the front wheel, wide, tipped a few degrees. The front corner runs out of the frame, the car falls away behind it, and more than half of the background is sky. The body is sharp; the wheels and the ground are smeared. A lamp flares.
+- **What is new here:** the list has standing cars shot low. This one needs the car to be MOVING with the camera beside it: wheels turning, the road going by. So it waits for the drive, or uses the climbing car on the Ring (shot 3 above).
+- **To look at first:** blur only on the wheels and the road. A blur over the whole picture would cost a pass every frame against the 240 and 360 aims; a turning-wheel texture and a streaked road may do. Not measured.
+- **Wrong if:** it reads as a blurry picture and not as speed, or the flare hides the car.
+- The photo is his own and stays out of the repo.
