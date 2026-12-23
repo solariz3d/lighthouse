@@ -1,0 +1,18 @@
+// how long the browser takes to make a pipeline from the hub's own fragment texts, as they are and with the noise's eight corners in a loop. Fresh browser folder; one at a time
+const fs=require('fs'),http=require('http'),O='C:/consonance-scratch/o-d765-out/',{launch}=require('C:/Users/nname/Desktop/lighthouse/consonance/benches/lib/hubworld.js');
+const IDS=['85ibnb','l0df9m','1493ssz','1yagllt','1xwascv'];
+function looped(t){const m=/nodeVar13 = (fn\d+)\( (fn\d+)\( (fn\d+)\( nodeVar1, nodeVar2, nodeVar3 \)/.exec(t);if(!m)throw new Error('no noise found');const a=t.indexOf(m[0]),z=t.indexOf(';',a),[,mix,grad,hash]=m;
+ return t.slice(0,a)+`var g : array<f32, 8>;\n\tfor ( var i : i32 = 0; i < 8; i ++ ) { let c = vec3<i32>( i & 1, ( i >> 1u ) & 1, i >> 2u ); g[ i ] = ${grad}( ${hash}( nodeVar1 + c.x, nodeVar2 + c.y, nodeVar3 + c.z ), nodeVar5 - f32( c.x ), nodeVar7 - f32( c.y ), nodeVar9 - f32( c.z ) ); }\n\tnodeVar13 = ${mix}( g[ 0 ], g[ 1 ], g[ 2 ], g[ 3 ], g[ 4 ], g[ 5 ], g[ 6 ], g[ 7 ], nodeVar10, nodeVar11, nodeVar12 )`+t.slice(z);}
+const T=IDS.map((id)=>{const t=fs.readFileSync(O+'texts-base/'+id+'.wgsl','utf8');return{id,a:t,b:looped(t)}});
+(async()=>{const srv=http.createServer((q,s)=>{s.writeHead(200,{'content-type':'text/html'});s.end('<title>zz-headless-test</title>')});await new Promise((r)=>srv.listen(0,'127.0.0.1',r));
+ const b=await launch([320,180],['--user-data-dir='+O+'prof-noise']);const kill=setTimeout(()=>{console.error('stopped at its limit');process.exit(2)},150000);
+ try{const p=await b.newPage();await p.goto(`http://127.0.0.1:${srv.address().port}/`);
+  const r=await p.evaluate(async(T)=>{const ad=await navigator.gpu.requestAdapter(),d=await ad.requestDevice({requiredFeatures:[...ad.features].filter((f)=>!/timestamp|chromium/.test(f)),requiredLimits:{maxSampledTexturesPerShaderStage:ad.limits.maxSampledTexturesPerShaderStage,maxSamplersPerShaderStage:ad.limits.maxSamplersPerShaderStage,maxColorAttachmentBytesPerSample:ad.limits.maxColorAttachmentBytesPerSample}}),out=[];
+   const make=async(code)=>{const head=code.slice(code.indexOf('@fragment')),args=head.slice(0,head.indexOf('->')),v=[...args.matchAll(/@location\(\s*(\d+)\s*\)\s*(@interpolate\([^)]*\)\s*)?(\w+)\s*:\s*([\w<>]+)/g)];
+    const vs=`struct O{@builtin(position) q:vec4<f32>,${v.map((m)=>`@location(${m[1]}) ${m[2]||''} ${m[3]}:${m[4]}`).join(',')}} @vertex fn main(@builtin(vertex_index) i:u32)->O{var o:O;o.q=vec4<f32>(f32(i&1u)*4.0-1.0,f32(i>>1u)*4.0-1.0,0.0,1.0);return o;}`;
+    const os=code.slice(code.indexOf('struct Output'),code.indexOf('}',code.indexOf('struct Output'))),n=Math.max(1,[...os.matchAll(/@location/g)].length);
+    const depth=/frag_depth/.test(code);d.pushErrorScope('validation');const t=performance.now();let ok=true;try{await d.createRenderPipelineAsync({layout:'auto',vertex:{module:d.createShaderModule({code:vs})},fragment:{module:d.createShaderModule({code}),targets:Array.from({length:n},()=>({format:'rgba16float'}))},primitive:{topology:'triangle-list'},...(depth?{depthStencil:{format:'depth32float',depthWriteEnabled:true,depthCompare:'always'}}:{})});}catch(e){ok=String(e.message).slice(0,300)}
+    const ms=performance.now()-t,er=await d.popErrorScope();return{ms:Math.round(ms),ok:er?er.message.slice(0,300):ok};};
+   for(const x of T){out.push({id:x.id,asIs:await make(x.a),looped:await make(x.b),asIsAgain:await make(x.a+'\n// again'),loopedAgain:await make(x.b+'\n// again')});}return out;},T);
+  for(const x of r)console.log(JSON.stringify(x));
+ }finally{clearTimeout(kill);await b.close();srv.close();fs.rmSync(O+'prof-noise',{recursive:true,force:true,maxRetries:10,retryDelay:300});}})().catch((e)=>{console.error(e);process.exit(1)});
