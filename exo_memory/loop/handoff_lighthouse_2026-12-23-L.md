@@ -42,6 +42,7 @@ His word, 07:14: "you have half an hour more before we need to stop, so perhaps 
 
 ## His to answer (none of it blocks the pack)
 - The curved ramp, yes or no.
+- The Ring: his 07:21, the road runs into the pool. Round it (my lean) or over it on a real bridge: T11 in `loop/map_ring_drive_and_dam_2026-12-23-L.md`. Show him a picture of both first.
 - The dam's size: the land, the river and the roads wait on it. What feeds the lake, and how the town should feel.
 - The ultra review on the pack's branch before it lands: not decided. Only he can start one.
 - For the later worlds: is the tower's city driven or only seen; which Japan and what season; who picks the hub, the player or the track; is 1.5 m between parked cars enough.
