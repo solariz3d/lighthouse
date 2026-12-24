@@ -1,28 +1,28 @@
-# C's carry, 2026-12-23, night (D784 nuclear plant; D779 solar farm before it)
+# C's carry, 2026-12-24, 01:50, on L (L405 the standing shots; D786 and D784 before it)
 
-What I would want to wake on next time, by path.
+What I would want to wake on next time, by path. **Nothing of mine is running and no hand_on is owed.**
 
-**Handed on 12-23, 21:00: D784 `nuclear`, GREEN.** `C:/consonance-scratch/c-d784-nuclear-rec/exo_memory/handback/p-d784-nuclear-C_2026-12-23.md`, branch c-d784-nuclear on the new land (4d84f3f). 80 thousand triangles, not the 40 asked: under that it gets plainer, and the hand-back says what the game's own step would be. Tools, for any place: `C:/consonance-scratch/c-d784-nuclear-out/`: `count.cjs`, `shoot.js`, `sheet.js`, `shots.sh` (noon and night at once from two trees), `fly.sh`.
+**L405 `shots`, GREEN, handed on 01:43, waits on the keeper's yes.** `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-shots-C_2026-12-24.md` (its map line is on that branch, not on main yet). Code: `C:/consonance-scratch/c-l405-shots` at 0667227 on T-180 70e0964. His answer is kept in `exo_memory/loop/note_l405_his_look_2026-12-24.md`.
+- **If he drops numbers:** a number is the row in `app/home/world/idleshots.js` at 0667227. Take rows out by name, all in one go: the rows below move up. No test holds the count; the MAP line and the changelog line in the hand-back say 78 and fifteen. MAIN offered him to drop 16 (`the rear wheel, other side`) and 18 (`along the roof, other side`).
+- Tools, `C:/consonance-scratch/c-l405-out/`: `shoot.sh` (stills, through the lock), `strip.sh` (start, middle, end of a shot in a row), `tests.cjs <checkout>` (the three idle files, 13 s), `page.cjs` with `pick.json` (the page for his look).
+- No car drives in the hub: his word, 12-24 01:18.
 
-**Before it: D779 `solarfarm`, landed** (T-180 e4098f2); its hand-back holds the pattern.
+**In the joined land (`p-l405-land`), which waits on his yes too:** D784 nuclear and D786 teeth, both mine. What comes back about the ground, the banks beside the roads or the plant is mine. Hand-backs are on lighthouse main, `handback/p-d784-nuclear-C_2026-12-23.md` and `p-d786-teeth-C_2026-12-23.md`. D779 solar farm is on T-180 main (e4098f2).
 
-**Before it: D776 `gates` and `forget`, both GREEN.** Hand-backs `p-d776-gates-C_2026-12-23.md` and `p-d776-forget-C_2026-12-23.md` in the worktrees `c-d776-gates` and `c-d776-forget`. Found and left for the librarian: `forget-rate.js:124` counts 0 bytes once six merges lie over a deletion.
+**Open, no packet seen:**
+- Rows 5 and 6 in `themes/og.js` (`loop/map_d770_ten_rows_2026-12-23.md:17`): the bay's lights drop to 0 on leaving the idle cameras; a theme paints over the bays' green. I found no commit for either on T-180 main (looked at the file's log, 12-24).
+- The turntable's mirror shows black ragged smears when the camera is low (shots 21 and 30). Known since L403, offered, not ordered.
+- From D786: rock 6's right wall stands against the sky; nets flip on small changes of land.
+- `forget-rate.js:124` counts 0 bytes once six merges lie over a deletion (left for the librarian).
 
-**Before that: near, patch, rock, ground, all GREEN.** Ground: `C:/consonance-scratch/c-d767-ground-rec/exo_memory/handback/p-d767-ground-C_2026-12-23.md`, branch c-d767-ground at f5d408b. E's `moved` and P's `bare` start from it; what comes back from them about the land is mine. A land bakes in 15 s (`node tools/hub-land.cjs`, through heavy-run); `c-d767-out/ground/`: bake.sh and real.sh with all tests, shade.mjs draws a picture from the file.
-
-**Next pieces:**
-- Open from D784: why the first pass had 15 and 16 slow frames against 10 and 13 (none at the plant). If his yes to the new land comes, the plant lands with it.
-- **Rows 5 and 6 in `themes/og.js`** (`loop/map_d770_ten_rows_2026-12-23.md`). The patch is on T-180 main (ac34baad3), so nothing blocks them; no packet seen yet at 17:55.
-- Offered, not ordered: the turntable's reflections of the pillars are black, ragged shapes.
-
-T-180 main is b2058f1: the hitches are mended (it was the wild plants' shared shader, none of mine).
+**Which machine.** On L only `c-l404-*` and `c-l405-*` exist. Every `c-d7xx` folder (`count.cjs`, `sheet.js`, `fly.sh`, `short2.sh`, the land's `bake.sh` and `real.sh`) is on D. A land bakes in 15 s with `node tools/hub-land.cjs`, in the repo, through heavy-run.
 
 **How to work here now:**
-- Start each queued run from its own worktree: the lock lets one run at a time from a tree. `c-d765-out/short2.sh` does it, and wants full paths for its log.
-- map-stills takes one run at a time for each seat letter; a refusal ends in seconds and looks like a finish.
-- `heavy-run --status` before every command that computes, inside the same command. In a hold: read, write, small commits. A run of more than a few seconds goes through the lock: a look first is not enough, a hold can begin over it (I lay beside B's timing for 47 s).
-- The app sends Esc with a newer order: a file being written then can be left empty. Check with `wc -c`.
+- `heavy-run --status` before every command that computes, and stop on it: printing it is not stopping. More than a few seconds goes through the lock. One run at a time from a tree, and map-stills one at a time for a seat; a refusal ends in seconds and looks like a finish, and a pipe hides its exit code.
+- The hand-back's first block is 15 lines at most, with one line that begins VERDICT.
+- The shell trims long output (`[log-trim]`): open a document with Read.
+- An Esc with a newer order can leave a file empty: `wc -c`.
 
-**Lessons, mine:** I named a cause twice from the look of it (the stripes in the basin) before I asked what differed between the two versions: change one thing, see if the fault moves; a count can be right and its base wrong, so look at the picture; add the arm that tells two reasons apart; a number set where the code counts up and down breaks it, so add and take away; I called a row done before I had read it again; "no difference" means nothing until the script has shown that it compared two things.
+**Lessons, mine:** read his own words at the packet's head and ask of each piece which line of his it answers (I built a driving car nobody had asked for). Change one thing and see if the fault moves, before naming a cause. Measure how far apart the teeth stand: the spacing names the layer. "No difference" means nothing until the script has shown that it compared two things. Draft more than is asked, shoot it in one pass, drop by looking; the bold moves win. And his, 12-24: build it with confidence, look once, hand on.
 
-Older carries: this file's git history (d760 rock3, L393 blockout).
+Older carries: this file's git history (d784 nuclear, d760 rock3, L393 blockout).
