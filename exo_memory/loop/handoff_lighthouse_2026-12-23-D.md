@@ -4,7 +4,7 @@
 1. Pull lighthouse main, then `node consonance/tools/handoff-check.js --fast`.
 2. Do "L must apply", in order, each ticked with what you saw, before new work.
 3. Read `librarian/2026-12-23.desktop.md` from "12:29" on, and `loop/queue_day_2026-12-23-D.md`.
-4. **D's seats may still be working while you do.** Four laps are open there: D786 (C, P), D789 (O, A), D790 (E) and D791 (B). Land none of them on L, and touch none of their files (list below).
+4. **D's seats may still be working while you do.** Five laps are open there: D786 (C, P), D789 (O, A), D790 (E), D791 (B) and D792 (from 22:47, his own finds while walking in the hub). Land none of them on L, and touch none of their files (list below).
 
 His word for the week, 13:42: "we can swarm, we need to get to 100 usage by friday 4pm lol, dont needlessly use tokens, but we need to crank up our work flow".
 
@@ -31,6 +31,7 @@ His word for the week, 13:42: "we can swarm, we need to get to 100 usage by frid
   - D789: `areas/grandstand/`, `areas/base/`, `hub-{grandstand,base}-far.test.js`.
   - D790: lighthouse `consonance/benches/world/frame-times/{flight.js,run.js,bench.json,check.test.js}`.
   - D791: `areas/farms/`, `hub-farms-far.test.js`.
+  - D792: `world.js`, `walk/`, `hub/{garden,roads,roads_shape,roof,roof_parts,roof_plan,sizes}.js`, `app/home/drive/layer.js`, a new `upload.js`, `tools/hub-roads-probe.cjs`, and the tests `hub-{garden,roof,sizes,roads,walk-feet}`, `world-walk`, `world-upload`. The map: `loop/map_d792_walk_hitches_2026-12-23.md`. It goes on T-180 main and on to D when it is ready, so pull T-180 main again before you build on it.
   - All but D790 also write in `CHANGELOG.md` and `MAP.md`: a clash there is expected, keep both sides.
   If a plan above needs one of these, stop at that part and say so.
 - **Flight timings:** an uncapped flight runs ahead of the card and shows false 38 ms stops. Read `loop/note_flights_uncapped_2026-12-23.md` before believing one. Write down L's power mode first.
@@ -41,6 +42,7 @@ His word for the week, 13:42: "we can swarm, we need to get to 100 usage by frid
 | D786 | roads, Ring and green joined on the new land; P is on the last pictures | Harmonia lands it on `p-d780-newland`, then ten pictures go to him |
 | D789 | far versions of the grandstand (O) and the base (A) | the same branch |
 | D790 | the flight bench paced at his screen's rate (E), `loop/map_flight_pacing_2026-12-23.md` | after D786, D789 and D790: one paced set of flights on the joined land, against 1374700 |
+| D792 | small hitches on foot and in the background, E at a car, the ramp's top curved | T-180 main, then installed on D |
 | D791 | the farms' far fruit trees, tone matched to the near ones (B) | the same branch as D786 |
 
 Kept for the map after D786: `librarian/2026-12-23.desktop.md`, "FOR THE NEXT MAP" (twice).
