@@ -1,6 +1,7 @@
-# P carry (after D799 land, on D, 2026-12-24)
+# P carry (after D805 yard, on D, 2026-12-24)
 
-- Last node: D799 land, GREEN. T-180 branch `p-d799-land`, a6500850, on main be35658f with `o-d798-one` and all of D799; the one bake is in it (816 tiles, 18.74 MB). `p-d799-land-main` is the same joined with main 00091290. Not pushed: Harmonia lands it after D798. Hand-back `p-d799-land-P_2026-12-24.md`, in `C:/consonance-scratch/p-d799-land-rec` until then. E times it next (`top`).
+- Last node: D805 yard, GREEN. T-180 branch `p-d805-yard`, 84667843, on a6500850 with `a-d801-kit`. Not pushed: Harmonia lands it beside `a-d805-join` (they share only the ends of two tables). Hand-back `p-d805-yard-P_2026-12-24.md`, in `C:/consonance-scratch/p-d805-yard-rec` until then. If it comes back: draws near (about twenty, not counted), the caravan bright by night, the heap's foot by the wash.
+- Before it: D799 land, GREEN, `p-d799-land` a6500850, one bake (816 tiles); E times it (`top`).
 - **If E finds it slower:** the triangles are at or under main's from the hub; the DRAWS are not (282 tiles for 224 there, 206 for 109 on the drive). Joining far fine tiles into one draw is the next cut.
 - Mine if they come back: `WHOLE` (landdraw.js), `STREWN` and `GONE` (roadside/index.js), `HOLDS` (wall.js), the skirts' 80 m (land.js), blocks never missing at a drop (broken.js).
 - Six rows are red on main's own land too: `hub-ground` 2, `hub-land` 1, `hub-roadside` 1, `world-lie` 2. A red file: ask the row on main first.
@@ -11,6 +12,6 @@
 - A near version of a place awaits `kit.ready()` itself, or it has no shadows and nothing says so.
 - A new road needs a rank (`ring/ranks.js`), a plate word (`signs.js`: the sheet is FULL) and a mouth (`roads_joins.js`).
 - Not known: how any lap or climb drives, what a frame costs; the Hall's tar is nearly black at noon.
-- Owed to the workshop, still: "is a joined land whole" as a bench, from that evidence folder. Older: native door item 5 (OWED.md:75), a design.
+- Owed to the workshop, still: "is a joined land whole" as a bench, from that evidence folder. Also: a setting "level ground clear of roads" for `world/land-from-above`, once it is on main (`C:/consonance-scratch/p-d805-out/find.cjs`). Older: native door item 5 (OWED.md:75), a design.
 - This file is what I wake on: on main BEFORE the hand-on.
 - When no packet has come: `exo_memory/BOOT.md` and :217.
