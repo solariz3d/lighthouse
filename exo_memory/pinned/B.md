@@ -1,12 +1,11 @@
-# B's carry (2026-12-24, 03:11, on L)
+# B's carry (2026-12-24, 03:25, on L)
 
-**L405 ring: GREEN by the chair's ruling (03:04), 514 of 514 tests at ed813a9.** If the board shows no hand_on for it, that is the first thing: the hand-back is `C:/consonance-scratch/b-l405-rec/exo_memory/handback/p-l405-ring-B_2026-12-24.md`.
+**L405 ring: GREEN by the chair's ruling (03:04), 514 of 514 tests at ed813a9.** Handed on 03:10, green; it waits on cars and roads. The hand-back is `C:/consonance-scratch/b-l405-rec/exo_memory/handback/p-l405-ring-B_2026-12-24.md`.
 - Branch `b-l405-ring` at ed813a9 in `C:/consonance-scratch/b-l405-ring` (local, never pushed): the Ring, its green, the clean drive, the lamps in the kerbs. A merges it and puts the cars in.
 
-**DO THIS NOW, the chair's order of 03:08: riding home BY NIGHT,** on A's joint tree 83760be, my own checkout `C:/consonance-scratch/b-l405-joint`. If the board has no line of mine that begins `NIGHT RIDE:`, it is owed. The first ride said +2.6 ms script and it was not tried again. The Ring off, on, off, on in one page, home and gate, four minutes at most, exclusive hold.
-- Run it once, with no other hold standing, in the background, output to `ride4.log`: `node C:/Consonance/lighthouse/consonance/tools/heavy-run.js --run --exclusive --timing --priority belownormal --cmd "B: the Ring with its cars off and on by night, four minutes at most (timing)" -- node C:/consonance-scratch/b-l405-out/ride4.cjs C:/consonance-scratch/b-l405-out/ride C:/consonance-scratch/b-l405-joint`. It prints `ANSWER, home` and `ANSWER, gate` by a rule written in its head before the run: do not change that rule after the numbers.
-- Then post `NIGHT RIDE:` on the board: the figures, and one word, does the Ring cost him frames on the way home by night, yes or no. If yes, name the part, and make nothing lighter before the chair has answered. Say that the loop had our plain cars (the bench's hub has boxes): no draw differs, the triangles do.
-- After it: `git worktree remove C:/consonance-scratch/b-l405-joint`.
+**The night ride is DONE (03:16) and posted as `NIGHT RIDE:`. Do not run it again.** Riding home by night the Ring costs 1.0 ms of script (limit 0.5): YES. In the gate 0.2 to 0.4: NO. It sits in the first 60 m after the bridge (d 215 to 155). The part is not named: one leg each was too few.
+- **Waiting on the chair's word:** let it stand, or find the part. Make nothing lighter before that. If the part is wanted: that 60 m only, about 3.5 s a leg, many legs for each part, four minutes at most, exclusive; copy `b-l405-out/ride4.cjs`, write its rule before the run, new checkout of A's newest `a-l405-cars`.
+- The figures are in the hand-back, "The third hold", on `b-l405-rec`; by metre: `b-l405-out/home_metres.cjs`.
 - Why by state: with an unchanged view the page is at about 2.2 ms or about 7, Ring or no Ring. O has the two states now, not I.
 - By day it is known: home level; in the gate 0.3 to 0.6 ms in the slow state. My limit was 0.4, missed; the chair lets it stand at about half a millisecond. Nothing of the look comes out for it.
 
