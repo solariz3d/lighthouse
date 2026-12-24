@@ -7,7 +7,7 @@
  * set beside the page as it ships (lanes.js). */
 const fs = require('fs');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 const { openHub, isHub } = require('../../lib/hubworld.js');
 const T = require('../../lib/tree.js');
 const cost = require('./cost.js');
@@ -28,6 +28,12 @@ function sums(list) {
   return { frames: a.length, median: r(at(0.5)), p95: r(at(0.95)), longest: r(a.at(-1)), over: a.filter((x) => x > LONG).length };
 }
 const running = () => { const r = spawnSync('tasklist', ['/NH', '/FO', 'CSV'], { encoding: 'utf8', windowsHide: true }); if (r.status !== 0) throw new Error('the list of running programs could not be read'); const l = r.stdout.toLowerCase(); return HIS.filter((n) => l.includes('"' + n + '"')); };
+/** looks every two seconds, in one small process of its own, for programs by name; opened(name) is called once when one is there, and with '' when the look itself ended. Gives back what ends it */
+function watch(names, opened) {
+  const list = names.map((n) => "'" + n.replace(/\.exe$/i, '').replace(/'/g, "''") + "'").join(','), p = spawn('powershell', ['-NoProfile', '-NonInteractive', '-Command', `while ($true) { $p = Get-Process -Name ${list} -ErrorAction SilentlyContinue | Select-Object -First 1; if ($p) { $p.Name; exit 0 }; Start-Sleep -Seconds 2 }`], { windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+  let said = '', on = true; const end = () => { if (on) { on = false; opened(said.trim()); } }; p.stdout.on('data', (b) => { said += b; }); p.on('error', end); p.on('close', end);
+  return () => { on = false; p.kill(); };
+}
 const gpu = () => { const r = spawnSync('nvidia-smi', ['--query-gpu=utilization.gpu,name', '--format=csv,noheader,nounits'], { encoding: 'utf8', windowsHide: true }); if (r.status !== 0) return null; const [u, name] = r.stdout.trim().split(', '); return { use: Number(u), name }; };
 async function quiet(log, minutes) {   // three calm looks at the graphics card in a row
   for (let calm = 0, end = Date.now() + minutes * 60000; ;) { const g = gpu(); if (!g) { log('note: the graphics card\'s load could not be read'); return null; } calm = g.use <= 15 ? calm + 1 : 0; if (calm >= 3) return g; if (Date.now() > end) throw T.refuse(`the graphics card was not quiet in ${minutes} minutes (${g.use} % now)`); await sleep(1500); }
@@ -41,7 +47,7 @@ async function one(root, { inputs, spike, folder = null }) {
     const opened = await page.evaluate(() => Math.round(window.__openMs));
     await phase('after');   // the areas load once the hub is drawn: this is where they would be felt
     await page.evaluate(async () => { const W = window.__W, D = window.__desert; await Promise.all([W.sharpDone, W.looksWarm]); if (D && D.areas && D.areas.settled) await D.areas.settled(); }); await sleep(3000);   // the cars' full pictures and looks too: their loading belongs here, not to the turn
-    if (flies) out.flight = await flight.fly(page, { root, speed: Number(inputs['flight-speed']), stall: spike, setPhase: phase });   // before the others: an idle shot asks for near versions, and the first pass has to meet them unbuilt
+    if (flies) out.flight = await flight.fly(page, { root, speed: Number(inputs['flight-speed']), stall: spike, pace: Number(inputs['flight-pace']), rate: inputs.rate, setPhase: phase });   // before the others: an idle shot asks for near versions, and the first pass has to meet them unbuilt
     if (want.includes('turn')) {
       await phase('turn');
       if (spike) await page.evaluate((ms) => setTimeout(() => { const t = performance.now(); while (performance.now() - t < ms); }, 1500), spike);
@@ -68,13 +74,15 @@ async function one(root, { inputs, spike, folder = null }) {
   } finally { await hub.close(); }
 }
 
-async function run({ inputs, out, log }) {
+async function run(asked) { const ends = []; try { return await timed(asked, ends); } finally { ends.forEach((end) => end()); } }
+async function timed({ inputs, out, log }, ends) {
   const roots = T.list(inputs.checkouts).map((r) => path.resolve(r)), times = Number(inputs.times), spike = Number(inputs.spike);
   for (const r of roots) if (!isHub(r)) throw T.refuse(r + ' is not a T-180 checkout: no app/home/world there');
   if (!/^\d+x\d+$/.test(inputs.window)) throw T.refuse('window is like 1600x900');
   for (const p of T.list(inputs.phases)) if (!['turn', 'idle', 'flight'].includes(p)) throw T.refuse('phases are turn, idle and flight; the opening is always timed');
   if (!(times > 0) || !(spike >= 0)) throw T.refuse('times and spike are numbers');
   if (!(Number(inputs['flight-speed']) > 0) || !(Number(inputs['flight-bar']) >= 0)) throw T.refuse('flight-speed (above 0) and flight-bar are numbers');
+  if (!(Number(inputs['flight-pace']) >= 0 && Number(inputs['flight-pace']) <= 100)) throw T.refuse('flight-pace is ms a frame, from 0 (none) to 100');
   const asSheet = inputs.sheet === 'yes', asOpening = inputs.opening === 'yes';
   if (asSheet && (!(Number(inputs.frames) >= 3) || !(Number(inputs.plant) >= 0) || !(Number(inputs['settle-seconds']) > 0))) throw T.refuse('frames (3 or more), plant and settle-seconds are numbers');
   if (asSheet) for (const p of T.list(inputs.places)) if (!cost.PLACES[p]) throw T.refuse('places are ' + Object.keys(cost.PLACES).join(', ') + ', with commas');
@@ -83,7 +91,8 @@ async function run({ inputs, out, log }) {
   if (asLanes && (roots.length !== (two ? 2 : 1) || !(Number(inputs.frames) >= 3) || !(Number(inputs.plant) >= 0) || !(Number(inputs['settle-seconds']) > 0))) throw T.refuse('the lanes take one checkout, or two with beside checkout; frames (3 or more), plant and settle-seconds are numbers');
   const strict = inputs.quiet === 'yes';
   if (strict) { const on = running(); if (on.length) throw T.refuse(on.join(' and ') + ' is running: no timing while his game or hub is open');
-    require(path.join(__dirname, '../../../tools/heavy-run.js')).hold({ cmd: 'frame times ' + roots.map((r) => path.basename(r)).join(', '), exclusive: true, timing: true }); }
+    require(path.join(__dirname, '../../../tools/heavy-run.js')).hold({ cmd: 'frame times ' + roots.map((r) => path.basename(r)).join(', '), exclusive: true, timing: true });
+    ends.push(watch(HIS, (name) => { log((name ? name + ' was opened' : 'the look for his game and hub ended') + ': stopped, no figure from this run'); process.exit(2); })); }   // the browser and the hold end with this process
   let wrong = 0;   // the exit of the opening and of the sheet
   if (asLanes) {   // frames running: the lanes at each place, and a change beside the page as it ships. Exit 1 when the planted control did not hold
     if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
@@ -118,7 +127,7 @@ async function run({ inputs, out, log }) {
     const r = await one(root, { inputs, spike, folder: kept(root) }); rows.push({ checkout: root, round: k + 1, at: new Date().toISOString(), card, ...r });
     fs.writeFileSync(path.join(out, 'times.json'), JSON.stringify({ settings: inputs, rows }, null, 1));
     log(`${path.basename(root)}, round ${k + 1}: open ${(r.opened / 1000).toFixed(1)} s, ${r.cars} cars${r.stops ? ', stopped at ' + r.stops : ''}${r.shots ? ', ' + r.shots + ' idle shots' : ''}${r.shotRows ? ' from ' + r.shotRows + ' rows of the table' : ''}${r.idleBack ? ', then the cameras went back to the hub by themselves' : ''}`);
-    for (const [p, s] of Object.entries(r.phases)) log(`  ${p.padEnd(6)} median ${s.median}  p95 ${s.p95}  longest ${s.longest} ms, ${s.over} over ${LONG}  (${s.frames} frames; at most ${((s.triangles || 0) / 1e6).toFixed(2)} M triangles, ${s.draws || 0} draws)`);
+    for (const [p, s] of Object.entries(r.phases)) log(`  ${p.padEnd(6)} ${/^flight/.test(p) ? flight.rateOf(r.flight) + ', ' : ''}median ${s.median}  p95 ${s.p95}  longest ${s.longest} ms, ${s.over} over ${LONG}  (${s.frames} frames; at most ${((s.triangles || 0) / 1e6).toFixed(2)} M triangles, ${s.draws || 0} draws)`);
     if (r.flight) flight.text(r.flight).forEach((l) => log(l));
     for (const e of [...new Set(r.errors)].slice(0, 5)) log('  FAULT ' + e);
   } } finally { drop(); }
@@ -127,4 +136,4 @@ async function run({ inputs, out, log }) {
   bad.forEach((b) => log('OVER THE BAR ' + b));
   return bad.length || rows.some((r) => r.errors.length) ? 1 : 0;
 }
-module.exports = { run, sums, leftIn: () => [] };
+module.exports = { run, watch, HIS, sums, leftIn: () => [] };

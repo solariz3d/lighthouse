@@ -4,7 +4,10 @@
  * comes on); the second meets them built. For each pass its figures; for its ten longest frames, and every one over 50 ms, when it came, what was near, what was being
  * built and what the page was doing: the browser's own record of a long frame names the scripts in it, and in the first pass a look at the page's thread every millisecond (opening.js) says whether it was building, making shaders or sending to the
  * card. A long frame with little script in it waited for the card or its driver. The second pass goes without those looks, so its figures are the plain ones.
- * The camera is laid over the hub's by the same line the stills use (hubworld.js, hold), the hub's own loop running. */
+ * The camera is laid over the hub's by the same line the stills use (hubworld.js, hold), the hub's own loop running.
+ * The flight is paced: from the rest before the first pass to the end of the second, no frame starts sooner than `pace` ms after the one before. Let go
+ * as fast as it can, a quick page outruns the card; its frames pile up while the camera rests and clear in long stalls when it sets off, which is no
+ * fault of the hub. A frame longer than the pace is not touched. So a paced median says nothing under the pace: what a frame costs is for cost.js. */
 const fs = require('fs');
 const nodePath = require('path');
 const { looksOf, shiftOf, classesOf } = require('./opening.js');
@@ -75,15 +78,17 @@ const PIPES = `(() => { const P = window.__pipes = [], G = window.GPUDevice && G
 /** three's classes by line, so a look inside it can be told a shader from a drawing */
 function classesIn(root) { const V = nodePath.join(root, 'app/vendor/three'), out = {}; for (const f of ['build/three.webgpu.js', 'build/three.core.js', 'build/three.tsl.js', 'addons/loaders/GLTFLoader.js']) if (fs.existsSync(nodePath.join(V, f))) out[nodePath.basename(f)] = classesOf(fs.readFileSync(nodePath.join(V, f), 'utf8')); return out; }
 
-/** the two passes in an open hub (opened with hold and PATCHES). setPhase(name) tells the recorder. stall: ms planted half way through the second pass */
-async function fly(page, { root, speed, stall = 0, setPhase, line = LINE }) {
+/** the two passes in an open hub (opened with hold and PATCHES). setPhase(name) tells the recorder. stall: ms planted half way through the second pass. pace: the least ms from one frame to the next, 0 for none. rate: the browser's, for the record */
+async function fly(page, { root, speed, stall = 0, pace = 0, rate = 'uncapped', setPhase, line = LINE }) {
   const step = 10, flat = path(line, step), ground = await page.evaluate((ps) => { const L = window.__desert && window.__desert.land; return ps.map(([x, , z]) => { const h = L && L.at ? L.at(x, z) : null; return Number.isFinite(h) ? h : null; }); }, flat);
   const places = lifted(flat, ground.map((h) => (h === null ? NaN : h))), seconds = places.length * step / speed; if (seconds > LONGEST_PASS) throw new Error(`a pass of ${(places.length * step / 1000).toFixed(1)} km at ${speed} m/s takes ${Math.round(seconds)} s, more than ${LONGEST_PASS}`);
   await page.evaluate(async (ps, m) => { let plan = {}; try { plan = (await import('/app/home/world/areas/plan.js')).AREAS || {}; } catch (e) { /* no plan in this hub: no distances */ }
     const D = window.__desert, half = (f) => (f ? f.r || Math.hypot(f.w, f.d) / 2 : 0), wait = () => new Promise((r) => requestAnimationFrame(r)), N = ps.length;
     const pose = (metres) => { const s = Math.min(N - 1.001, Math.max(0, metres / m)), i = Math.floor(s), u = s - i, mix = (k) => ps[Math.min(N - 2, k)].map((v, j) => v + (ps[Math.min(N - 1, k + 1)][j] - v) * u), a = mix(i), k = Math.min(i, N - 10), p = mix(k), q = mix(k + 8), v = [q[0] - p[0], q[1] - p[1] - m * 0.8, q[2] - p[2]], l = Math.hypot(...v); return { pos: a, dir: v.map((x) => x / l), fov: 50 }; };
     const areas = () => { const i = D && D.areas && D.areas.info && D.areas.info(); return Object.entries((i && i.areas) || {}); };
-    window.__flight = { start: async () => { window.__still = { pose: pose(0), ev: 0 }; for (let k = 0; k < 30; k++) await wait(); if (D && D.areas && D.areas.settled) await D.areas.settled(); await new Promise((r) => setTimeout(r, 1500)); return areas().filter(([, a]) => a.near).map(([n]) => n); },
+    let held = 0;   // one hold at a time: a new one, or 0, ends the one before
+    window.__flight = { pace: (ms) => { const mine = ++held; let due = 0; const tick = () => { if (mine !== held) return; while (performance.now() < due); due = performance.now() + ms; requestAnimationFrame(tick); }; if (ms) requestAnimationFrame(tick); },
+      start: async () => { window.__still = { pose: pose(0), ev: 0 }; for (let k = 0; k < 30; k++) await wait(); if (D && D.areas && D.areas.settled) await D.areas.settled(); await new Promise((r) => setTimeout(r, 1500)); return areas().filter(([, a]) => a.near).map(([n]) => n); },
       pass: async (speed, stall) => { const long = [], eye = typeof PerformanceObserver === 'function' && (PerformanceObserver.supportedEntryTypes || []).includes('long-animation-frame') ? new PerformanceObserver((l) => { for (const e of l.getEntries()) long.push({ start: e.startTime, ms: e.duration, scripts: e.scripts.map((q) => ({ file: (q.sourceURL || '').replace(/^.*\/app\//, '').replace(/\?.*$/, ''), fn: q.sourceFunctionName, by: q.invoker, ms: q.duration })) }); }) : null; if (eye) eye.observe({ type: 'long-animation-frame' });
         const frames = [], reached = new Set(), names = new Set(), t0 = await wait(), all = N * m / speed * 1000; let was = t0, planted = !stall;
         for (;;) { const t = await wait(), gone = t - t0, list = areas(), log = window.__nearLog || [], asked = new Set(); for (const [n, what] of log) if (what === 'asked') asked.add(n); else asked.delete(n);
@@ -92,19 +97,22 @@ async function fly(page, { root, speed, stall = 0, setPhase, line = LINE }) {
           if (!planted && gone > all / 2) { planted = true; const s = performance.now(); while (performance.now() - s < stall); } }
         if (eye) { await new Promise((r) => setTimeout(r, 300)); eye.disconnect(); }
         return { frames, records: eye ? long : null, reached: [...reached], missed: [...names].filter((n) => !reached.has(n)), log: (window.__nearLog || []).map(([n, what, at]) => [n, what, +((at - t0) / 1000).toFixed(1)]) }; } }; }, places, step);
-  const out = { km: +(places.length * step / 1000).toFixed(1), speed, seconds: Math.round(seconds), passes: [] };
+  const out = { km: +(places.length * step / 1000).toFixed(1), speed, seconds: Math.round(seconds), pace, rate, passes: [] };
+  await page.evaluate((ms) => window.__flight.pace(ms), pace);
   for (const k of [1, 2]) { await setPhase('rest'); const already = await page.evaluate(() => window.__flight.start()); await setPhase('flight' + k);
     let cdp = null, beacon = 0; if (k === 1) { cdp = await page.createCDPSession(); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start'); beacon = await page.evaluate(async () => { await new Promise((r) => setTimeout(r, 200)); const f = function openingBeacon() { const t = performance.now(); while (performance.now() - t < 60); return t; }; return f(); }); }   // the looks are running before the mark is made, and the mark is long enough to be seen on a busy machine
     const { records, ...r } = await page.evaluate((s, ms) => window.__flight.pass(s, ms), speed, k === 2 ? stall : 0);
     let looks = null, pipes = []; if (cdp) { const { profile } = await cdp.send('Profiler.stop'); looks = looksOf(profile, shiftOf(profile, beacon), classesIn(root)); pipes = await page.evaluate(() => (window.__pipes || []).map(([a, b, c]) => [a, Number.isFinite(b) ? b : 1e12, c || 0])); await cdp.detach(); } const f = figures(r.frames), tell = (w) => { const d = looks && doneIn(w, looks, pipes); return d ? { ...w, doing: d.text, parts: d.parts, forPlaces: d.places } : { ...w, doing: records ? doing(w, records) : 'this browser keeps no record of long frames' }; };
     out.passes.push({ already, ...r, ...f, worst: f.worst.map(tell), stops: r.frames.filter((q) => q.ms > OVER[1]).map(tell), each: r.frames.map(({ end, ...q }) => q) }); }
-  await setPhase('rest'); await page.evaluate(() => { window.__still = null; });
+  await setPhase('rest'); await page.evaluate(() => { window.__flight.pace(0); window.__still = null; });
   out.says = verdict(out.passes[0].each, out.passes[1].each); return out;
 }
+/** the rate a flight was flown at, in words: two flights are laid side by side only when these are the same */
+const rateOf = ({ pace, rate }) => [pace ? `PACED at ${pace} ms a frame` : '', rate === 'paced' ? "at the browser's own rate" : ''].filter(Boolean).join(' and ') || 'UNCAPPED';
 /** the passes as lines to read */
 function text(f) {
   const l = [`  flight ${f.km} km at ${f.speed} m/s, ${f.seconds} s a pass; near to ${f.passes[0].reached.join(', ') || 'no place'}${f.passes[0].missed.length ? '; NOT REACHED: ' + f.passes[0].missed.join(', ') : ''}`];
-  f.passes.forEach((p, i) => { l.push(`  ${i ? 'second' : 'first '} pass: median ${p.median}  p95 ${p.p95}  longest ${p.longest} ms, ${p.over8} over 8, ${p.over} over 50  (${p.frames} frames; near versions in before it: ${p.already.join(', ') || 'none'})`);
+  f.passes.forEach((p, i) => { l.push(`  ${i ? 'second' : 'first '} pass: ${rateOf(f)}, median ${p.median}  p95 ${p.p95}  longest ${p.longest} ms, ${p.over8} over 8, ${p.over} over 50  (${p.frames} frames; near versions in before it: ${p.already.join(', ') || 'none'})`);
     const more = p.stops.filter((q) => !p.worst.some((w) => w.end === q.end)).slice(0, 30);
     for (const w of [...p.worst, ...more]) l.push(`      ${w.ms.toFixed(1).padStart(6)} ms at ${w.at.toFixed(1).padStart(5)} s, by ${w.by}; near: ${w.near.join(', ') || 'none'}${w.built.length ? '; being built: ' + w.built.join(', ') : ''}; ${w.doing}`); });
   l.push('  THE TWO PASSES: ' + f.says); return l;
@@ -112,4 +120,4 @@ function text(f) {
 /** what of the flight is over the bar. p95: ms for the second pass, 0 for no bar */
 const over = (f, p95) => f.passes.flatMap((p, i) => [p.over ? `flight, ${i ? 'second' : 'first'} pass: ${p.over} frames over ${OVER[1]} ms` : '', i && p95 && p.p95 > p95 ? `flight, second pass: its p95 is ${p.p95} ms, over ${p95}` : '']).filter(Boolean);
 
-module.exports = { fly, figures, doing, doneIn, PIPES, verdict, text, over, path, lifted, LINE, PATCHES };
+module.exports = { fly, rateOf, figures, doing, doneIn, PIPES, verdict, text, over, path, lifted, LINE, PATCHES };

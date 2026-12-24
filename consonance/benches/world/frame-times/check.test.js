@@ -4,6 +4,7 @@ const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
+const { spawn } = require('child_process');
 const { project } = require('../../lib/fixture.js');
 const { HUB } = require('../../lib/standinhub.js');
 const bench = require('../../bench.js');
@@ -39,6 +40,28 @@ test('free-flight: a stall of 400 ms planted in the second pass is found there, 
   const r = await use({ phases: 'flight', 'flight-speed': '9000', spike: '400', 'flight-bar': '0' }), [a, b] = r.rows[0].flight.passes;
   assert.strictEqual(r.exit, 1, r.said); assert.ok(b.longest > 300 && b.worst[0].at > 1, JSON.stringify(b.worst[0])); assert.ok(a.longest < 300, String(a.longest)); assert.match(r.said, /OVER THE BAR repo round 1 flight, second pass: \d+ frames over 50 ms/);
   assert.match(r.said, /NOT REACHED: dam/); assert.match(b.worst[0].doing, /\d{3} ms/); assert.ok(b.stops.length >= 1 && b.stops.every((q) => q.doing)); assert.strictEqual(r.rows[0].phases.turn, undefined);
+});
+test('a paced flight holds its frames to the pace in the rest before a pass and in both passes, and lets go of the page after', async () => {
+  const { openHub } = require('../../lib/hubworld.js'), hub = await openHub({ root: P.repo, px: [320, 180], still: false, hold: true, patches: flight.PATCHES });
+  try {
+    const { page } = hub, seen = {}; let phase = 'before';
+    await page.evaluate(() => { window.__took = []; let was = 0; const f = (t) => { if (was) window.__took.push(t - was); was = t; requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    const next = async (p) => { const took = await page.evaluate(() => window.__took.splice(0)); seen[phase] = (seen[phase] || []).concat(took); phase = p; };
+    const r = await flight.fly(page, { root: P.repo, speed: 20000, pace: 60, setPhase: next }); await next('after'); await new Promise((q) => setTimeout(q, 500)); await next('end');
+    const median = (a) => sums(a).median; assert.ok(median(seen.rest) >= 55, 'rest ' + median(seen.rest)); for (const p of r.passes) assert.ok(p.median >= 55, String(p.median));
+    assert.ok(median(seen.after) < 40, 'after ' + median(seen.after)); assert.strictEqual(r.pace, 60);
+  } finally { await hub.close(); }
+});
+test('a page made slower on every frame reads slower in a paced flight, and breaks the bar', async () => {
+  const slow = path.join(P.base, 'slow'), world = 'app/home/world/world.js'; fs.cpSync(P.repo, slow, { recursive: true });
+  fs.writeFileSync(path.join(slow, world), HUB[world] + 'const heavy = () => { const t = performance.now(); while (performance.now() - t < 40); requestAnimationFrame(heavy); }; requestAnimationFrame(heavy);\n');
+  const r = await use({ checkouts: P.repo + ',' + slow, phases: 'flight', 'flight-speed': '20000', 'flight-bar': '25' }), [a, b] = r.rows.map((x) => x.flight.passes[1]);
+  assert.ok(b.median > 30 && b.median > a.median + 10, JSON.stringify([a.median, b.median])); assert.match(r.said, /OVER THE BAR slow round 1 flight, second pass: its p95/);
+});
+test('each pass says the rate it was flown at: paced by default, and otherwise when it is not', () => {
+  const pass = { ...flight.figures([{ ms: 4, at: 0, near: [], built: [], by: 'dam' }]), reached: [], missed: [], already: [], stops: [], worst: [] }, said = (pace, rate) => flight.text({ km: 1, speed: 1, seconds: 1, passes: [pass, pass], says: '', pace, rate }).filter((l) => /pass:/.test(l));
+  assert.strictEqual(bench.readCards().find((c) => c.name === 'frame-times').inputs['flight-pace'].default, '2.78');
+  for (const [pace, rate, want] of [[2.78, 'uncapped', /pass: PACED at 2\.78 ms a frame, median 4 /], [0, 'uncapped', /pass: UNCAPPED, median 4 /], [0, 'paced', /pass: at the browser's own rate, median 4 /], [2.78, 'paced', /pass: PACED at 2\.78 ms a frame and at the browser's own rate, median 4 /]]) { const l = said(pace, rate); assert.strictEqual(l.length, 2); for (const q of l) assert.match(q, want); }
 });
 test('the two passes are told apart: a place slow while it is built, a place slow every time, and one that is not', () => {
   const pass = (slow) => ['farms', 'dam', 'cave'].flatMap((by) => Array.from({ length: 100 }, (_, i) => ({ ms: slow.includes(by) && i < 10 ? 12 : 4, at: i, by, near: [], built: [] })));
@@ -131,6 +154,20 @@ test('the page is handed over while still blank, and what is set up there sees t
     assert.strictEqual(seen.url, 'about:blank'); assert.strictEqual(seen.asked[0], '/__page.html');
     assert.ok(await hub.page.evaluate(() => window.__early < window.__openMs));
   } finally { await hub.close(); }
+});
+test('a run stops itself, and its browser with it, within seconds of a watched program opening', async () => {
+  const his = path.join(P.base, 'zz-watched-program.exe'); fs.copyFileSync(process.execPath, his);
+  const code = `const { openHub } = require(${JSON.stringify(path.join(__dirname, '../../lib/hubworld.js'))}), { watch } = require(${JSON.stringify(path.join(__dirname, 'run.js'))});
+    openHub({ root: ${JSON.stringify(P.repo)}, px: [320, 180] }).then((hub) => { watch(['zz-watched-program.exe'], (n) => { console.log('SAW ' + n); process.exit(2); }); console.log('BROWSER ' + hub.page.browser().process().pid); setTimeout(() => process.exit(0), 40000); });`;
+  const run = spawn(process.execPath, ['-e', code], { stdio: ['ignore', 'pipe', 'inherit'], windowsHide: true }), ended = new Promise((r) => run.on('close', r)); let said = '', other = null; run.stdout.on('data', (b) => { said += b; });
+  try {
+    for (const t = Date.now(); !/BROWSER \d+/.test(said) && Date.now() - t < 30000;) await new Promise((r) => setTimeout(r, 100));
+    await new Promise((r) => setTimeout(r, 4000)); assert.strictEqual(run.exitCode, null, 'it ran on while nothing was open');
+    const t0 = Date.now(); other = spawn(his, ['-e', 'setTimeout(() => {}, 60000)'], { stdio: 'ignore', windowsHide: true });
+    assert.strictEqual(await ended, 2, said); assert.ok(Date.now() - t0 < 8000, String(Date.now() - t0)); assert.match(said, /SAW zz-watched-program/);
+    const pid = Number(said.match(/BROWSER (\d+)/)[1]), alive = () => { try { process.kill(pid, 0); return true; } catch (e) { if (e.code !== 'ESRCH') throw e; return false; } };
+    for (const t = Date.now(); alive() && Date.now() - t < 5000;) await new Promise((r) => setTimeout(r, 100)); assert.ok(!alive(), 'its browser is gone');
+  } finally { if (other) other.kill(); if (run.exitCode === null) run.kill(); }
 });
 test('the figures: median, p95 and longest of a list, and an empty list has none', () => {
   assert.deepStrictEqual(sums([...Array(98).fill(5), 60, 70]), { frames: 100, median: 5, p95: 5, longest: 70, over: 2 });
