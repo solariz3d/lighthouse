@@ -1,0 +1,57 @@
+{
+  "use_when": "You have pictures on disk and want them in one sheet with words under each: a concept beside the built one, before beside after, or a part enlarged.",
+  "words": [
+    "compare pictures, comparison sheet, contact sheet, collage",
+    "concept beside built, reference beside render",
+    "before and after",
+    "crop, zoom, enlarge, twice the size",
+    "caption, label under a picture"
+  ],
+  "inputs": {
+    "rows": {
+      "what": "the rows, with ; between them; in a row the pictures with | between them, each as <file> or <file>=<words under it>",
+      "required": true,
+      "like": "concept.jpg=the concept|built.jpg=built;concept_night.jpg|built_night.jpg"
+    },
+    "crop": {
+      "what": "only this part of every picture, as x,y,w,h in shares of its size from 0 to 1; nothing: the whole picture"
+    },
+    "width": {
+      "what": "how wide each picture is on the sheet, in dots",
+      "default": "1200"
+    },
+    "name": {
+      "what": "the sheet's file name",
+      "default": "sheet.jpg"
+    }
+  },
+  "out": "One jpg with the rows below one another, words under each picture; the log names it and its size. Pictures of one row keep their own shape and are as wide as each other.",
+  "reset": "Nothing is left in the station; the pictures it reads are never written.",
+  "variations": [
+    {
+      "id": "concept-beside-built",
+      "what": "two pictures to a row, words under both",
+      "set": {
+        "rows": "concept.png=the concept|built.png=built"
+      },
+      "job": "p-l405-ringlight-B_2026-12-24.md"
+    },
+    {
+      "id": "one-above-the-other",
+      "what": "one picture to a row, so a small change stands right under the other",
+      "set": {
+        "rows": "before.png=before;after.png=after"
+      },
+      "job": "p-d787-farms-B_2026-12-23.md"
+    },
+    {
+      "id": "a-part-enlarged",
+      "what": "the same part of every picture, larger",
+      "set": {
+        "rows": "before.png|after.png",
+        "crop": "0.4,0.4,0.2,0.2"
+      },
+      "job": "p-d787-farms-B_2026-12-23.md"
+    }
+  ]
+}
