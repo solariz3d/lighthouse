@@ -32,3 +32,7 @@
 - **What it opens:** the light may be worked out for the chosen hour once, at opening, instead of followed all day. Whether the hub too should hold its opening hour is his to say; today it follows his clock.
 - **The same work serves both games.** Custom Shaders Patch reads a baked contact shade per vertex for a track (a VAO patch) and has its own baker for NVIDIA cards: https://github.com/ac-custom-shaders-patch/acc-bakeryoptix (search summary; the page itself not opened). So bake the shade per vertex or in a form that can be written that way, not only as a picture on a second UV.
 - **In Assetto the bounce has no such known door yet:** to look up when the map is made.
+
+## 06:47 to 06:48, said to the Third Place and meant for this (`third_place/2026-12-24.laptop.md`)
+- "the new light is not good, i think we might have to change how we do lighting.........." · "it always looked good within the hub, but then outside of it, it falls apart fast" · "or at least was decent"
+- **It fits what the files say.** Inside, the hub has its own stored contact shade (`bakeAO`, `hub/sun.js:180`), a picture of how much sun falls round each place for the bounce (`:154`), and the ring's light. Outside, one rule and a 20 m sky grid. So the work is to give the outside what the inside has, not to touch the inside.
