@@ -31,7 +31,8 @@
     "exo_memory/handback/p-d804-*",
     "exo_memory/handback/p-d804-*/**/*.js*",
     "exo_memory/map/B.md",
-    "exo_memory/pinned/B.md"
+    "exo_memory/pinned/B.md",
+    "src-tauri/tauri.conf.json"
    ],
    "tests": []
   }
