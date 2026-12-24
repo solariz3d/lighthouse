@@ -173,6 +173,11 @@ of every unpushed commit that carries it, and keep large records in the private 
 encrypted transcript (commit `3de92e53`) made a morning's catch-up 90.5 MB on both machines; it stays where it is, by ruling, and the
 next one is refused before it leaves.
 
+**When the gate itself cannot run (D800).** The registered command carries a guard (`$gateGuard`, `dev/shell/install.ps1`): if the gate does
+not start, or takes over 20 s, the guard refuses the push, and only a push, with `push refused: its gate could not run …`. **How to answer
+it:** run it again; if it is refused again, the refusal names what does not run. The guard is in place on a machine only after
+`dev\shell\install.ps1 -Only push-gate.js,delete-gate.js,precompact.js` has been run there; a launch does not bring it in.
+
 **To turn it off:** remove the `push-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 
 ## 6. The delete gate — junctions before a recursive delete
@@ -200,6 +205,9 @@ hold releases it, by editing that `LAP.json`'s `hold` list and saying so in a ha
 **It fails closed for a delete.** A tree too large to walk to the end, an error of the gate's own, and a `scratch.js` missing beside the
 hook refuse the delete and say which. **How to answer it:** delete the folders inside a large tree one at a time, then the folder itself;
 for a missing `scratch.js`, run `dev\shell\install.ps1 -Only delete-gate.js,scratch.js`.
+
+**When the gate itself cannot run (D800).** The same guard as the push gate's (section 5) refuses a recursive delete, and only that:
+`delete refused: its gate could not run …`. It needs the same install.
 
 **To turn it off:** remove the `delete-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 
