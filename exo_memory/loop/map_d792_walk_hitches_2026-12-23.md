@@ -1,4 +1,4 @@
-# Map D792: small hitches on foot, and E at a car (librarian, D, 2026-12-23 22:4x)
+# Map D792: small hitches on foot, E at a car, and the ramp's curve (librarian, D, 2026-12-23 22:4x)
 READ FIRST: his words, 22:40, `loop/start_walk_hitches_2026-12-23-D.md:4`; `handback/p-d785-feet-O_2026-12-23.md`; `research/webgpu_loading_without_stops_2026-12-23.md` sections 2 and 5; `research/frame_rate_standards_and_beyond_2026-12-23.md`; `handback/p-d765-felt-A_2026-12-23.md`.
 
 ## What settles the three questions
@@ -36,8 +36,16 @@ READ FIRST: his words, 22:40, `loop/start_walk_hitches_2026-12-23-D.md:4`; `hand
 - Must do: on O's laps, no single send over 2 ms, and the car looks the same once dressed.
 - Both A and C touch `holdCar` in `world.js`; A and B both touch the walk's end. One hand, or an order: that is the chair's split.
 
+**D. The ramp's top curves the whole way** (added 22:46). HIS, 22:42: "but wait, the top design of the spiral ramp is still that straight line, wasnt it supposed to be the curve the whole wauy?" It was built on L at 05:0x, `origin/lib-ramp-curve` 8b9395c (`loop/note_ramp_curves_out_2026-12-23.md`), and waited for his word. I had its merge down as mine for today and did not do it.
+- **The cost, counted again on the T-180 bays: 9 bays, 62 to 53 with 14 cars** (inner row 29 to 20), not 11. Both versions of `roofPlan` run in node on the joined files. The lane round the roof stays 7.1 m wide.
+- **The join onto 1374700:** `CHANGELOG.md`, and two spots in `hub/roof_plan.js`. Keep main's `STALL_W = 4.2, STALL_L = 6.9` and its `STALL_W` in the inner row's count; keep the branch's `ROW_IN` in place of the 0.5. The way out's circle becomes 24.4 m by itself (23.7 before), because the bays are longer.
+- **His feet:** `walk/feet.js:110-112` lays the landing as a straight slab with straight walls and rails, and `:146-152` closes the planter by the same straight line. Both must follow the curve: `sizes.js` now gives `landing.point`, `turnAt`, `from`, and the walls run on past the opening's edge. `hub-walk-feet.test.js` holds the shapes to the drawn hub, so it should go red first; if it does not, it does not look there.
+- **Must do:** no straight piece from the spiral to the roof's lane; on foot up the ramp and out on to the roof he never falls through, floats or meets a wall he cannot see; a car's width stays clear all the way.
+- **Files:** `app/home/world/hub/{garden,roads,roads_shape,roof,roof_parts,roof_plan,sizes}.js`, `walk/feet.js`, `app/test/hub-{garden,roof,sizes,roads,walk-feet}.test.js`, `tools/hub-roads-probe.cjs`. None is touched by A, B or C. The new land's join (ec0d606) leaves `hub/` alone and clashes in the same two files only.
+- Look at: the idle shots that stand on or cross the roof; one frame's cost there (one more draw, about 2,000 triangles, never timed); before and after from where he stands at the top.
+
 ## Order
-B, A and C on one branch from 1374700, one landing on T-180 main, installed when his hub is closed. His next walk writes the file; we read it and mend what it names. Not a public release.
+D is apart and can run beside the rest. B, A and C on one branch from 1374700; with D, one landing on T-180 main, installed when his hub is closed. His next walk writes the file; we read it and mend what it names. Not a public release.
 No browser of ours while his hub is open (it was at 22:43).
 
 ## Absent
@@ -45,4 +53,4 @@ No browser of ours while his hub is open (it was at 22:43).
 - Whether his screen's variable refresh is on in the app's window: not known.
 - Ruled out before, at coarser bars: the sun's 10 s step (longest 10 to 23 ms, the 23 not repeated; `p-d765-sun-B`).
 
-TIER: B check it — seen at once: yes; cheap to undo: yes. A and C check it — seen at once: no; cheap to undo: yes
+TIER: B and D check it — seen at once: yes; cheap to undo: yes. A and C check it — seen at once: no; cheap to undo: yes
