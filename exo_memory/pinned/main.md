@@ -24,16 +24,14 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Read main's newest commit AND the queue just before registering: his word has changed a map while I wrote.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 
-## State, 12-24 13:10 D (he is away for the day; three laps running; ask the board before believing this)
-- **D797 landed and installed 13:03:** the race circuit with the Needle, T-180 main be35658f.
-- **The day's plan:** loop/plan_day_2026-12-24-D.md. The packets, graphs and landing orders came from C:/consonance-scratch/main-day/make.cjs; `live.cjs` beside it says who took an order and is moving.
-- **D798, the hub like butter:** E timing (alone on the machine) then E mends; O hitches; A memory; O `one`; E `again`. It lands only if `again` is GREEN. If E's list is long enough for two seats, extend (`extend: true`) before the pass rings.
-- **D799 LANDS (his yes 13:07; change_d799_all_into_the_hub), after D798:** C the bench `world/land-from-above`, his three roads, the river road; P the drift ground; B the Hall and the Spire, P the paddock; P `land` (one branch, one bake); E `top` (timing again). Only if `top` is GREEN. I judge each road from the air, by path from the board.
-- **A seat free after that:** the dam's power station, power lines, roadside shadows (same file, section 2), shown to him before they land.
-- **D800, the room:** B the push and delete gates and the checkpoint, then the app's two-second beat. The live settings on this PC are not changed while he is away.
-- **Last of the day, his word 13:11: the first Assetto test of the hub** (loop/map_first_assetto_test_2026-12-24.md). A NEW lap, opened only when D798 and D799 are installed and timed and D800 is handed back. Its "Rules on his PC" go whole into every packet, and its READ FIRST list. prove it for the game's folders and settings.
-- O's two pacing lines (leaves.js:20, roadside/index.js:41) go into `one`. A may read one hub before E's timing.
-- **When these are in:** one place in the world's light beside its concept, as a picture; then stop. Nothing is made up to fill a seat.
+## State, 12-24 13:45 D (he is away till about 23:00; the board before this)
+- **The day's order:** loop/map_the_world_between_2026-12-24.md, "The day's order". D798 speed → D799 drift track and roads (his yes 13:07) → D801 the world between (free hand) → a second speed pass → Assetto only if the hub is no slower than after D798, research first (map_first_assetto_test). Last install about 22:30; 23:00 nothing runs.
+- **D798:** timing is in (his cars drawn twice are the dearest). E mends; O hitches; A memory; O `one` (with the two pacing lines, leaves.js:20 and roadside/index.js:41); E block 2 + `again`. Lands only if GREEN.
+- **D799:** C roads, river; P bowl, dress, land (one bake); B hall; E top. I judge each road from the air.
+- **D800:** B gates, beat. Live settings not changed. Its packets need a row in LAP.md (asked of LIB).
+- **D801:** make801.cjs in C:/consonance-scratch/main-day writes packets; graph kit, mine, power (A), registered when A hands on `memory`. Then with extend, as roots, while `power` is open: race, sand (O after `one`), dishes (B after hall), water (C after river), yard (P after land); then one node joins all on D799's main.
+- **His PC (his 13:30):** `node C:/consonance-scratch/main-day/pcwatch.cjs` as a background job of mine until 23:05; it ends when a limit is passed: ring the slot's holder to stop, start it again. **After I go fresh, start it again.** `live.cjs` beside it shows who moves. In a timing hold I start no process: Read only.
+- Packets: head line `LAP: D765 — <piece> (graph D<n>)` (LAP.md:11); commit by literal paths.
 - **After a pass has rung Harmonia** a green node handed on again does not ring her: register a fresh graph with one small node, based on the join's commit (D794 `mend`).
 - **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js` and the bench a piece may widen: both scope reds of 12-24 were my short lists.
 - An inject cuts a busy pane's running turn: look at its last row first.
