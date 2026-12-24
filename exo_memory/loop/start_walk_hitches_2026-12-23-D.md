@@ -16,3 +16,11 @@ Two things: 1, the small hitches on foot, inside the hub. 2, his idea: on foot, 
 - D786 holds `world.js` and `walk/` (P). Both parts of this touch them.
 - His hub is open: no browser of ours, no frame time, until he closes it.
 - Guesses: `loop/leads_walk_hitches_2026-12-23.md`, after your own read.
+
+## Added 22:4x: the ramp's top
+**HIS, 22:42, still in the hub:** "but wait, the top design of the spiral ramp is still that straight line, wasnt it supposed to be the curve the whole wauy?"
+**The chair's reading: that is his yes to the curved ramp.** He asked for it at 04:46, it was built at 05:0x, and it has waited for his word since (`loop/note_ramp_curves_out_2026-12-23.md`). Told to him now with its cost: 11 of the roof's bays, 104 to 93, counted on the old bays.
+- `origin/lib-ramp-curve` 8b9395c onto T-180 main 1374700 (`git merge-tree`): two files clash, `CHANGELOG.md` and `app/home/world/hub/roof_plan.js`.
+- `git diff 1374700 p-d780-newland -- app/home/world/hub` names no file: that branch leaves the hub's folder alone. D786's `hub/roads_surface.js` was not checked against it.
+- To do: join it with the new bays, count the bays again, and see that his feet follow the new shape (the walk came after this branch and stands on the hub's sizes). Not checked by its maker: real cars, frame cost (one draw, about 2,000 triangles).
+- A before and after picture from where he stands at the top, with the install.
