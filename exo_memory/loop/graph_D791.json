@@ -1,0 +1,34 @@
+{
+  "lap": "D791",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "8d3dc03d1d1fa2fde5220200518be463799a9ff7",
+    "C:/Users/nname/Desktop/lighthouse": "09f6f900e3372a7228aae629e5418cf828c504c6"
+  },
+  "nodes": [
+    {
+      "id": "trees",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d791_trees_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d791-trees-B_2026-12-23.md",
+      "allow": [
+        "app/home/world/areas/farms/*.js",
+        "app/test/hub-farms-far.test.js",
+        "CHANGELOG.md",
+        "MAP.md"
+      ],
+      "tests": [
+        "app/test/hub-farms-far.test.js",
+        "app/test/hub-lists.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}
