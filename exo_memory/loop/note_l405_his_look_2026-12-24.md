@@ -139,3 +139,6 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 ## 07:17, his look at the Ring's new light
 - "the lighting looks a lot better, id wager like 85% there". The direction stands. Not a word yet on putting it in the build: its frame is not measured, so that question goes to him with the figure.
 - **The missing 15 in a hundred, as I see it beside the concept (mine, not his; ask him with a picture, not a list):** palm shadows as streaks and not blots; the polish on the marble, a long bright line down its sunlit edge; heavier water in the jets; cliffs behind with less haze over their colour; his own cars.
+
+## 07:22, new roads
+"look for the red expanded network", with his drawing. Traced and on The Roads as a plan; nothing built. The map for D: `loop/map_l405_his_new_roads_2026-12-24.md`. 07:23 "i am good and enjoy driving roads off the topology u make" ("i said driving i meant drawing"): **he likes to draw on our maps. A shaded map from above, with every road on it, is the best sheet to hand him.**

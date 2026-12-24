@@ -23,6 +23,7 @@ line(NET.curve(Q.wall, 10), 4, [255, 160, 0]); { const M = JSON.parse(fs.readFil
 
 
 
+{ const N = JSON.parse(fs.readFileSync("his58_lines.json")); for (const p of Object.values(N)) line(NET.curve(p, 8), Math.max(3.4, 9 / m), [240, 20, 25]); }
 // grid every 1000 m
 
 const rows = Buffer.alloc(px * (px * 3 + 1)); for (let j = 0; j < px; j++) Buffer.from(img.buffer, j * px * 3, px * 3).copy(rows, j * (px * 3 + 1) + 1);
