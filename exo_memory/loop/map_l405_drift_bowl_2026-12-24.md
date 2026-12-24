@@ -69,3 +69,8 @@ All on nearly flat ground, 4 to 17 m.
 - **Now:** `drift_kept_2026-12-24.json` (21 ways, each point x, z and its own width), `road.png`, made by `keep.mjs`: walked along his ink, eased, opened only where a car could not turn (13 m to the road's middle; three spots still 9 to 11), wider in the tight corners. His pocket, curls and four wiggles are back. The refined one stays as history (`road_first_too_organized.png`).
 - **For the builder: keep it uneven.** Do not even out hairpins, widths or gaps.
 - Waits for his yes.
+
+## 11:16: smoother, and far more rumble strip. The file to build from, once he says yes
+- **HIS:** "the track needs to be smoother where my hand was jagged, also more rumble shrimp" (strip)
+- **Now:** `drift_smooth_2026-12-24.json` (same 21 ways, x, z, width), `road.png`, made by `smooth.mjs`: the shake is out, the size of each bend stays; a way that ends on another lies on it and leaves it gently. Rumble strips on both edges wherever a bend is under 62 m, 47 stretches (before: under 26 m).
+- **For the builder:** where one way leaves another the line itself still turns sharply in some places (2 to 7 m, all in the west, inside or beside the other road's tar): round those corners of the tar by hand. Elsewhere 9 m or more.
