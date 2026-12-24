@@ -15,3 +15,46 @@
 
 The picker (B) changes no picture: it lands with the shots, on the chair's word.
 The shelf's first use on L is left out tonight, my call: nothing of his waits on it. It stays in D's list as owed by L.
+
+## 04:34, on the redrawn road map: close the canyon, and a full race circuit
+He drew on draft 2 (`his Screenshots folder, 12-24 04:29`). His words, whole:
+- "also the huge red circle at the bottom, that leaves lots of room for a regular race track, i want a full circuit made, terraform the land for the track itself, and its environemnt, go deep into research dozens of real life racing circuits from their shape and structure, to their environment and how the rest of the place around the track itself flows, service roads, the spectator stands, garages and pitlanes, everything, the whole fucking thing, it will BLOW PEOPLES MINDS, people in the assetto community t-180s, they love the t-180s, but also love driving the regular cars in assetto, if we give them a genuine good track to drive on in the world, it could be the coolest thing, the idea is it should be for regular cars, but t-180s can also whip it around there too."
+- The pictures' names are his too: "look for the thick yellow lines that indicate where the canyon walls needed to be closed off so players cant escape the map" and "where the thick yellow lines are that indicates where the canyon wall needs to be closed off so players cant escape the map also the big red circle at the bottom leaves room for an expansive track for regular cars made into the mesh of the world" (this second file is empty on disk; the first is whole).
+- What he drew: a yellow bar across the south end of the west arm, a yellow line across the river's new canyon where it leaves, and a red ring round the floor of the southern basin.
+- He changed nothing else on the map. I read that as: draft 2 stands (the town, the branches), and I tell him so, for him to correct.
+- Before it, an "also": the message starts in the middle, the first half may be the picture's name.
+- 04:38, how the circuit should feel: "the sensation of the track, hmmm make like a willow springs on crack mixied with nurburgring philosophy not strict structure". (I had asked which real track he loves most in Assetto.)
+- Measured off his picture: the red ring 3.2 km by 1.24 km, 2.42 square kilometres; the yellow lines from [3014,-4269] to [2505,-4337] and from [-4717,-4859] to [-5458,-4233]. Sent to B as `change_l405_rim_closed_2026-12-24.md`.
+
+## 04:39, the UFO gas bar: not the saucer building
+- "i love your drive for the ufo gasbar, but tbh i dont like the design, id like normal building almost themed as it with a few set pieces"
+- So the saucer as a building is dropped (e4f12c6 on `lib-l405-ufo` is not joined, and not shown again). New: a normal small station of about 1962, the theme in its paint and signs, three set pieces: a small saucer on the lift in the repair bay, lawn chairs and a telescope on the roof, the little grey tourist photographing a fibreglass cow by the pole sign. My helper builds it.
+
+## 04:42, the west valley, from its pictures
+- "the rooads yoooo not bad!!! they look good at least from the pics, hard to tell for sure i need to see it in game". So: liked, no yes to landing yet. A try build with it goes to Harmonia (`map_l405_try_build_2026-12-24.md`).
+
+## 04:43, the stops
+- "all other gasstation places good too for now". On his page then: HALO (with C's mended sign), LONG HAUL and SUNDIAL filled out; LAST GAS still in its old pictures. So: **YES for HALO `cff103c`, LONG HAUL and SUNDIAL `8f55a6b`**, "for now": they may land. LAST GAS filled out he has not seen: show it, then ask. The alien station waits for its new design.
+
+## 04:45, the south loop and the big solar farm
+- "also something stupid i forgot to mention, no way those loops around the big solar farm have enough room right? I think the roads shouldnt be so close to the farm, like the walls needs recede a bit to make room you know?" and then: "south loop"
+
+## 04:52, the farm's own land
+- After I told him the loop would stand 175 m off the fence: "but even then irl, wouldnt that be too close for a public road impeding on the land for the array?"
+- Looked up: rules for ordinary panel farms ask 50 to 300 feet from a public road (Abbeville County SC 50, Franklin County VA 150 to 300). For a mirror tower no rule found; at Ivanpah I-15 passes about 1.5 miles from the nearest receiver (visibility report, blmwyomingvisual.anl.gov), and Sandia studied glare for drivers there (osti.gov/biblio/1214696). So he is right: the road leaves the farm's bowl and gets rock between.
+
+## 04:58, roads that climb the canyons, with a picture
+- "[Image #26] the red roads scale the canyons on both sides and come back down, it was hard to draw but each one should properly scale by using the same hairpin turns on the environment to build it up right, also one road leads to the south of the military airfield"
+- The picture attached was the 04:31 one by mistake; the new one is in his screenshots, 04:57, named: "thick red road expansion i drew on both sides that connect around orange thick line bottom left another canyon to enclose it". Copy: scratchpad `roads/his_0457.png`.
+
+## 05:01, make the process a skill
+- "this is good, we have to remember this full process for each thing we do as a skill, so next maps come together faster and easier, you know what I mean?"
+- 04:59, with the right picture: "[Image #27] this one"
+- 05:02, on the skill: "not just that, but the whole process we have been doing since the very beginning iterating"
+- 05:02: "like if you want create a plan to offsource to the third place to do"
+
+## 05:03, the south loop goes back
+- "i dont like the purple canyon opened up pic, keep it closer to the array like how we planned before and go off of my drawing"
+- Mine, wrong: at 04:52 he asked a question and I answered it by moving the whole road behind the rock, and B cut two canyons for it.
+- 05:04: "bc then you cant even see it driving by"
+- 05:06: "but the map with the new roads, what about the old systems it connected to in my screen shot literally as it was? you removed them from that pic"

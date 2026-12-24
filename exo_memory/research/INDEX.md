@@ -21,6 +21,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `claude_code_best_practices_2026-12-19.md`: Claude Code best practices (Dec 2026 posts) against the room, 2026-12-19 D
 - `claude_code_features_for_consonance_2026-11-21.md`: Claude Code features that bear on Consonance, newest to oldest (the Third Place on L, 2026-11-21)
 - `claude_code_native_catalogue_2026-12-02.md`: What Claude Code does natively for running several sessions and agents together (2026-12-02)
+- `claude_code_updates_our_shape_2026-12-24.md`: Claude Code's updates, June to December 2026, read for the room's shape
 - `clean_ui_design_sources_2026-11-26.md`: Clean UI from written sources: corner radius, glow, glass, and what a T-180 refactor could rest on (2026-11-26)
 - `cm_acsettings_map_2026-12-09.md`: Content Manager's AC-settings fields: a source map for the T-180 hub (L314, pane A, on L, 2026-12-09)
 - `cm_drive_map_modes_2026-12-09.md`: Content Manager's Quick drive, every mode and the conditions: a source map for the T-180 hub (L317, pane A, on L, 2026-12-09)
@@ -79,11 +80,13 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `path_forward_2026-12-06.md`: The path forward: three primed research agents (librarian, L, 2026-12-06 07:0x)
 - `procedural_animation_techniques_open_materials_2026-11-15.md`: Procedural animation techniques from open materials: rules and numbers (a research agent's report, 2026-11-15)
 - `quiet_standing_and_sprint_arm_2026-11-15.md`: Quiet standing, idle movement, and the arm at sprint speed in non-elite runners (a research agent's report, 2026-11-15)
+- `race_circuit_2026-12-24/`: A race circuit in a desert basin, five files: shapes of real circuits measured, what the rules ask, the place around the track, how a track sits in its land, what drivers love (librarian's helpers, 2026-12-24)
 - `rattle_verified_language_2026-12-21.md`: Rattle, Anthropic's verified Rust-like language (Dec 17): contracts, proofs to x86, its trusted base, against how the room checks (2026-12-21)
 - `realtyre_synthesis_2026-12-07.md`: The real-tyre AI: synthesis of eight Fable agents, 2026-12-07 ~18:20 D
 - `reflection_point_hub_2026-12-12.md`: The Reflection Point as the hub world: what it is, how to draw it inside the bar, and what makes every car's piece one place
 - `reflection_point_vibe_2026-12-12.md`: The Reflection Point's vibe: what trip reports see and feel, and how speed is seen, for a realm of LIGHT (L344 P, machine L, 2026-12-12)
 - `review_convergence_2026-12-06.md`: Making review converge: what the sources say, and the rules this room takes (librarian, L, 2026-12-06 06:1x)
+- `roads_for_real_cars_2026-12-24.md`: Roads for real cars: how roads are laid into land and what makes them fun to drive, with seven files behind it (the Third Place, 2026-12-24)
 - `room_built_inventory_2026-12-02.md`: What the room built for itself to run many Claude Code sessions together: an inventory (2026-12-02)
 - `room_vs_native_match_2026-12-02.md`: The room's own machinery against native Claude Code: a row-by-row match (2026-12-02)
 - `running_foot_contact_and_foot_planting_2026-11-15.md`: A runner's foot on the ground, and how published systems plant heel and ball (a research agent's report, 2026-11-15)
