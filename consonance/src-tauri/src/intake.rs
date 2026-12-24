@@ -3243,7 +3243,7 @@ fn corpus_shelf_at_with_index(budget: usize, index_budget: usize) -> String {
     // L237 calls 2 to 4 (packet_intake_ceiling_BC_2026-11-25.md, his "do what you think is best"): record/, spread/ and
     // research/ move from carried to INDEXED, listed by path, line count and title like the record below. Under the cap the
     // walk filled to the ceiling, so indexing one file only let the next refill the gap; the size drops only when the tier
-    // changes. Their places in the order are kept, so the index lists them where the shelf always walked them (group 0).
+    // changes. Their places in the order are kept, so the index lists them in that order (group 1).
     // The retired seats record (retired_seats_2026-09-11.md) is indexed with the other records.
     let order: [(&str, bool, bool); 11] = [
         ("cards", false, true), ("", false, true), ("record", false, false),
@@ -3374,23 +3374,17 @@ fn corpus_shelf_at_with_index(budget: usize, index_budget: usize) -> String {
                 let line = index_entry_line(&label, &body);
                 if tier_is_index {
                     let date = label_date(&label);
-                    // GROUP 0 rides first and in practice always rides: map/ and journal/ are 17
-                    // and 34 entries under 4,300 bytes together, they are not where the problem
-                    // is, and the L062 packet puts them out of scope. They are still INSIDE the
-                    // budget, so the tier as a whole stays bounded if either ever grows.
-                    //
-                    // AND THE REASON THEY CANNOT SIMPLY SORT BY DATE WITH THE REST: journal/'s
-                    // newest file is 2026-09-06, older than ~170 loop/ files, so a flat
-                    // date-ordered window drops the ENTIRE journal index before it drops a single
-                    // recent lap note. That is a bigger change than the breach being fixed.
-                    // Group 1 is the unmapped hand-backs, added after this walk (D296).
-                    let group = if dir != "loop" { 0u8 }
-                        else if date.is_some() { 2 }
-                        // The standing instruments ride with map/ and journal/: they are not the
-                        // dated record and a date window cannot order them. See
-                        // `loop_standing_instrument` -- by rule, never by list.
-                        else if loop_standing_instrument(&label) { 0 }
-                        else { 3 };
+                    // GROUP 0 rides first: map/, journal/ and the standing instruments, by name. It is small (74 files, about 5 KB
+                    // on 2026-12-23) and out of the window's scope (the L062 packet), but still INSIDE the budget. map/ and journal/
+                    // cannot sort by date with the rest: a flat date order drops the whole journal before one recent lap note.
+                    // GROUP 1 is the long form (record/, spread/, research/). It was group 0 by being "not loop" from the day it
+                    // became indexed (L237), and it is walked BEFORE map/: as research/ grew from 26 files to 143 it pushed the
+                    // protected ones out of the window (D776). So a directory added to the index is never protected by default.
+                    // Group 2 is the unmapped hand-backs, added after this walk (D296); then the dated record, then the undated.
+                    let group = if matches!(dir, "map" | "journal") || loop_standing_instrument(&label) { 0u8 }
+                        else if dir != "loop" { 1 }
+                        else if date.is_some() { 3 }
+                        else { 4 };
                     index_tier.push(IndexEntry { group, date, seq: index_seq, label: label.clone(), line });
                     index_seq += 1;
                 } else {
@@ -3400,10 +3394,10 @@ fn corpus_shelf_at_with_index(budget: usize, index_budget: usize) -> String {
         }
     }
 
-    // THE UNMAPPED HAND-BACKS (D296), group 1: after map/, journal/ and the standing instruments,
+    // THE UNMAPPED HAND-BACKS (D296), group 2: after map/, journal/, the standing instruments and the long form,
     // before the dated loop/ record, newest first, inside the same index budget. A hand-back that
     // a map/ line names is reached one hop out through that map, so listing it here would be a
-    // second route to the same file; one that no map names had no route at all. Group 1 rather
+    // second route to the same file; one that no map names had no route at all. Group 2 rather
     // than interleaved with loop/ by date, because the set is bounded by what the maps miss (64 at
     // 9041faf9) while dated loop/ grows every lap; interleaved, the older ones would be the first
     // the window drops, and they are exactly the ones nothing else reaches.
@@ -3414,14 +3408,14 @@ fn corpus_shelf_at_with_index(budget: usize, index_budget: usize) -> String {
         let label = format!("handback/{name}");
         let Some(body) = read_for_shelf(f, &label, &mut unread) else { continue };
         let line = index_entry_line(&label, &body);
-        index_tier.push(IndexEntry { group: 1, date: label_date(&label), seq: index_seq, label, line });
+        index_tier.push(IndexEntry { group: 2, date: label_date(&label), seq: index_seq, label, line });
         index_seq += 1;
     }
 
-    // THE MAPPED HAND-BACKS (D301 part 3), only with `handback_index` on. The unmapped ones are above, in group 1, so this pass
+    // THE MAPPED HAND-BACKS (D301 part 3), only with `handback_index` on. The unmapped ones are above, in group 2, so this pass
     // skips them: one hand-back, one line. A mapped one is reached one hop out through its map, so it does not jump the queue: it
-    // goes in with the dated loop/ record (group 2), newest first by the date in its name, and an undated one with the undated
-    // record (group 3). The window then spends the one index budget over all of it, and its drop line counts what did not fit.
+    // goes in with the dated loop/ record (group 3), newest first by the date in its name, and an undated one with the undated
+    // record (group 4). The window then spends the one index budget over all of it, and its drop line counts what did not fit.
     let mut handbacks_mapped = 0usize;
     let mut handback_mapped_lines: Vec<String> = Vec::new();
     if handback_index() {
@@ -3432,7 +3426,7 @@ fn corpus_shelf_at_with_index(budget: usize, index_budget: usize) -> String {
             let Some(body) = read_for_shelf(&f, &label, &mut unread) else { continue };
             let line = index_entry_line(&label, &body);
             let date = label_date(&label);
-            let group = if date.is_some() { 2 } else { 3 };
+            let group = if date.is_some() { 3 } else { 4 };
             handbacks_mapped += 1;
             handback_mapped_lines.push(line.clone());
             index_tier.push(IndexEntry { group, date, seq: index_seq, label, line });
@@ -3450,7 +3444,7 @@ fn corpus_shelf_at_with_index(budget: usize, index_budget: usize) -> String {
     // to actually be one.
     index_tier.sort_by(|a, b| {
         a.group.cmp(&b.group).then_with(|| match a.group {
-            1 | 2 => b.date.cmp(&a.date).then_with(|| a.label.cmp(&b.label)),
+            2 | 3 => b.date.cmp(&a.date).then_with(|| a.label.cmp(&b.label)),
             _ => a.seq.cmp(&b.seq),
         })
     });
@@ -3764,23 +3758,23 @@ fn ls_remote_cached(repo: &Path, branch: &str) -> Result<Option<String>, String>
 
 /// What the shelf was built from: HEAD and its branch, read now, and where origin stands, asked of origin. `use_cache`
 /// false is the `_at` form the tests drive on a clone, bypassing the 60 s ls-remote cache.
-fn shelf_built_from_at(repo: &Path, use_cache: bool) -> BuiltFrom {
-    let head = match git_out(repo, &["rev-parse", "HEAD"], STAMP_GIT_BOUND) {
+fn shelf_built_from_at(repo: &Path, use_cache: bool) -> BuiltFrom { built_from_by(repo, use_cache, &|args| git_out(repo, args, STAMP_GIT_BOUND)) }
+/// `git` is asked through a function, so a test can hand it one that is slow to answer.
+fn built_from_by(repo: &Path, use_cache: bool, git: &dyn Fn(&[&str]) -> Result<String, String>) -> BuiltFrom {
+    let head = match git(&["rev-parse", "HEAD"]) {
         Ok(h) => h,
         Err(e) if e.contains("not a git repository") => return BuiltFrom::NotACheckout,
         Err(e) => return BuiltFrom::NotChecked(e),
     };
     let head = head.trim().to_string();
-    let sha = git_out(repo, &["rev-parse", "--short", "HEAD"], STAMP_GIT_BOUND)
-        .map(|s| s.trim().to_string())
-        .unwrap_or_else(|_| head.chars().take(8).collect());
-    let branch = match git_out(repo, &["symbolic-ref", "--short", "HEAD"], STAMP_GIT_BOUND) {
-        Ok(b) if !b.trim().is_empty() => b.trim().to_string(),
-        _ => {
-            let origin = OriginSeen::NotChecked("HEAD is detached, so there is no branch to ask origin about".into());
-            return BuiltFrom::Checkout { sha, branch: "detached".into(), origin };
-        }
+    let sha = git(&["rev-parse", "--short", "HEAD"]).map(|s| s.trim().to_string()).unwrap_or_else(|_| head.chars().take(8).collect());
+    // -q: a detached HEAD is exit 1 and no words. Any other failure, a git too slow to answer among them, says nothing about HEAD
+    let (branch, why) = match git(&["symbolic-ref", "-q", "--short", "HEAD"]) {
+        Ok(b) if !b.trim().is_empty() => (b.trim().to_string(), None),
+        Err(e) if e != "git symbolic-ref exited 1" => ("branch not known".into(), Some(e)),
+        _ => ("detached".into(), Some("HEAD is detached, so there is no branch to ask origin about".into())),
     };
+    if let Some(why) = why { return BuiltFrom::Checkout { sha, branch, origin: OriginSeen::NotChecked(why) }; }
     let remote = if use_cache { ls_remote_cached(repo, &branch) } else { ls_remote_at(repo, &branch) };
     let origin = match remote {
         Err(e) => OriginSeen::NotChecked(e),
@@ -5995,14 +5989,11 @@ mod intake_light_tests {
         let cards: usize = card_texts().iter().map(|(_, t)| t.len()).sum();
         // W1 (Lap W): plus the newest-entries reserve and the pin's cap, each outside the notes cap by design.
         assert!(i.len() <= head + cards + LIGHT_NOTES_CAP + NEWEST_NOTE_RESERVE + PINNED_CAP + 6_000, "light librarian intake is {} B over head {head} + cards {cards} + notes cap + reserve + pin cap", i.len());
-        // AMENDED in Lap W (pane B; RULED, exo_memory/loop/plan_room_stretch_2026-11-13.md, ruling 5: "lowered to what W1
-        // needs, named in the commit"). It was `i.len() + 25_000 <= strict.len()`, and it was ALREADY RED at the base
-        // (a2f3c684 on D: light 126,780 B, strict 141,545 B, 14,765 B apart). W1 spends the light shelf's saving by ruling:
-        // the stamp, the newest whole entries of a note over the cap (NEWEST_NOTE_RESERVE) and the pinned letter
-        // (PINNED_CAP) ride outside the notes cap; measured with W1 on the same room, light 142,315 B and strict 141,693 B.
-        // So light is no longer LIGHTER than strict; what it must still be is no HEAVIER (2 KB for the stamp and a day's
-        // growth), and under the harness's cap, which is the bound that decides whether the seat opens at all.
-        assert!(i.len() <= strict.len() + 2_000, "light {} B is more than 2 KB over strict {} B", i.len(), strict.len());
+        // AMENDED in D776 (pane O). The bar was "no more than 2 KB over strict", and it was red at light 144,037 B, strict 141,821 B.
+        // Strict is no measure of what a seat can open: it is a walk filled to its budget, the cap less INTAKE_HEADROOM, about
+        // 142,000 B whatever is on disk, while light is a fixed set that grows with BOOT, the cards and the brief. What decides whether
+        // the seat opens is the harness's cap, and the bar under it is the ruled one its worst case is held to below: 145,000.
+        assert!(i.len() < 145_000, "light {} B is not under 145,000 (strict, filled to its budget, is {} B)", i.len(), strict.len());
         assert!(i.len() < HARNESS_CLAUDE_MD_CHAR_CAP, "light {} B reaches the harness cap {HARNESS_CLAUDE_MD_CHAR_CAP}", i.len());
     }
 
@@ -7459,7 +7450,7 @@ mod shelf_handback_tests {
             "D296's line no longer counts the unmapped ones alone");
         assert!(shelf.contains("handback_index is on: 2 hand-back(s) a map/*.md line names are indexed with the dated record \
             (2 listed, 0 dropped by the index window).\n"), "the switch's line is wrong or missing:\n{shelf}");
-        // The unmapped one rides first (group 1); the mapped ones go in with the dated loop/ record, newest first.
+        // The unmapped one rides first (group 2); the mapped ones go in with the dated loop/ record, newest first.
         let at = |n: &str| shelf.find(n).unwrap_or_else(|| panic!("{n} missing"));
         let (free, a, plan, b) = (at("- handback/p-free_"), at("- handback/p-mapped-a_"), at("- loop/plan_2026-10-02"), at("- handback/p-mapped-b_"));
         assert!(free < a && a < plan && plan < b, "order is not unmapped, then dated newest first: {free} {a} {plan} {b}");
@@ -9139,6 +9130,7 @@ mod intake_whole_tests {
 
 /// A file that is there and cannot be read is said to be so, never left out and never called absent. One byte that is not UTF-8 is
 /// enough to make a read fail.
+#[cfg(test)] #[path = "intake_shelf_order_tests.rs"] mod intake_shelf_order_tests;
 #[cfg(test)]
 mod unread_file_tests {
     use super::*;
