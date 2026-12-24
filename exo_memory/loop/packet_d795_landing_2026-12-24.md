@@ -11,3 +11,7 @@ READ FIRST: no research found — searched: this is a landing; the builders' pac
 BASE: C:/Users/nname/Desktop/lighthouse/ main
 SOURCES: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/start_from_L_2026-12-24-D.md
 NEXT: Harmonia rings LIB when the pictures and the figures are in, and again when his yes is on main
+
+## Added 11:40, the librarian's yes to both bench lines
+`exo_memory/librarian/2026-12-24.desktop.md`, "11:39": af46cba68 (`map-stills/run.js`) and 499f5390e (`frame-times/cost.js`) go on lighthouse main. D796's push had already gone, so: the benches' tests once, then both lines with your next push, at the latest when the app rings you on D795 again. B hands on again with the MAP.md lines only; the Ring's code is still 4e1f5aec.
+The cars' veins stay as they are: they are marble by design (`packet_l405_ringlight_2026-12-24.md`, point 5). His answer on the pair may change that. Nothing of the Ring on T-180 main before his yes.
