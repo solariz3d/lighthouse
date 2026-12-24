@@ -24,3 +24,11 @@
 **Cost, not measured:** memory and download. Frame time is expected small and has to be timed on that one place.
 
 **Wrong if** he still names the concept as better by its light with the drive baked; or that drive costs more than 0.3 ms a frame; or the night gets lighter.
+
+## 06:51, his answer: yes, and the hour
+- Asked if the game's own light with the low side sun is closer: "yes cuz when assetto starts, how the time of day will work is like, it is chosen when opening and stays that time also".
+- **So the base is the game's own light, kept, with the baked light on top.**
+- **Checked:** Assetto takes the hour at the start as a sun angle (`cfg/race.ini` `[LIGHTING] SUN_ANGLE`, `TIME_MULT`, `research/cm_drive_map_modes_2026-12-09.md:179-181`). At his `TIME_MULT=1.0` the sun creeps on at real speed; the setting goes 0 to 60, and 0 should hold it still (inferred, not tried).
+- **What it opens:** the light may be worked out for the chosen hour once, at opening, instead of followed all day. Whether the hub too should hold its opening hour is his to say; today it follows his clock.
+- **The same work serves both games.** Custom Shaders Patch reads a baked contact shade per vertex for a track (a VAO patch) and has its own baker for NVIDIA cards: https://github.com/ac-custom-shaders-patch/acc-bakeryoptix (search summary; the page itself not opened). So bake the shade per vertex or in a form that can be written that way, not only as a picture on a second UV.
+- **In Assetto the bounce has no such known door yet:** to look up when the map is made.
