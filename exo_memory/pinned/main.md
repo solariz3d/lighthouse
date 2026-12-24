@@ -26,16 +26,16 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 ## State, 12-24 13:45 D (he is away till about 23:00; the board before this)
 - **The day's order:** loop/map_the_world_between_2026-12-24.md, "The day's order". D798 speed → D799 drift track and roads (his yes 13:07) → D801 the world between (free hand) → a second speed pass → Assetto only if the hub is no slower than after D798, research first (map_first_assetto_test). Last install about 22:30; 23:00 nothing runs.
-- **D798:** timing is in (his cars drawn twice are the dearest). E mends; O hitches; A memory; O `one` (with the two pacing lines, leaves.js:20 and roadside/index.js:41); E block 2 + `again`. Lands only if GREEN.
+- **D798:** E's `again` is HOLD (hub camera no quicker). I decided 15:58 it LANDS all the same (memory, drive, first meeting): top of packet_d798_landing; ring R when the hold is off. Its two costs (places stand 50 s later, second drive rougher) go to the second speed pass.
 - **D799:** C: spur 45d8c32b and north rim 893b7e95 are yes, the descent's hook too; its foot by 14:30 or it stays out. Then C river; P bowl, dress, land (one bake); B hall; E top. I judge each road from the air.
-- **D800:** handed on 14:03, Harmonia lands it (lighthouse only; live settings not changed; the app code goes live at his restart).
-- **D801:** make801.cjs in C:/consonance-scratch/main-day writes packets; graph kit, mine, power (A), registered when A hands on `memory`. Then with extend, as roots, while `power` is open: race, sand (O after `one`), dishes (E after `mends`), water (C after river), yard (P after land); then one node joins all on D799's main.
+- **D800:** landed (the app code goes live at his restart).
+- **D801:** kit, mine, power (A) registered again 15:01 with `.dds` allowed, blob 2a2912a2; kit is built, A only hands it on again. **Owed when D798's last pass is done (E says so; up to 14 passes, a gap is not the end): ring A, who waits with `mine` written but unrun** (my timer for this dies if I go fresh: set it again). **Then, before any extend: commit, bytes unchanged,** graph_D801.json, packet_d801_kit, this file, and with them the librarian's map_the_world_between, Harmonia's handback/p-d801-land-R and map/R.md. make801.cjs has `.dds` too, but a run rewrites every packet: the kit's too, which loses its "Second delivery" note. Then with extend, as roots, while `power` is open: race, sand (O after `one`), dishes (E after `mends`), water (C after river), yard (P after land); then one node joins all on D799's main.
 - **D802, the cars start and rev** (his 13:41, before Assetto): registered 14:05, with B; `hall` goes before it. Music is part 2, only if time.
 - **Last in line:** the world inside the track builder, for him to draw his track in (his 13:43): loop/map_draw_in_the_world_2026-12-24.md. One pane; opens when the Assetto test is done, or ahead of it if the speed gate holds Assetto back.
 - **His PC (his 13:30):** `node C:/consonance-scratch/main-day/pcwatch.cjs` as a background job of mine until 23:05; it ends when a limit is passed: ring the slot's holder to stop, start it again. **After I go fresh, start it again.** `live.cjs` beside it shows who moves. In a timing hold I start no process: Read only.
 - Packets: head line `LAP: D765 — <piece> (graph D<n>)` (LAP.md:11); commit by literal paths.
 - **After a pass has rung Harmonia** a green node handed on again does not ring her: register a fresh graph with one small node, based on the join's commit (D794 `mend`).
-- **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js` and the bench a piece may widen: both scope reds of 12-24 were my short lists.
+- **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js` the bench a piece may widen, and every file type the packet asks for (`.dds`): all three scope reds of 12-24 were my short lists.
 - An inject cuts a busy pane's running turn: look at its last row first.
 - L's branches (l-l405/*) never go to the public repo.
 - His 07:09: the look goes over to Assetto too, "just both good": put it in the shapes and pictures.

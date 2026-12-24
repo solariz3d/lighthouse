@@ -72,6 +72,12 @@ HIS, 13:30: "pplease dont blow up my pc while i sleep"
 
 **Wrong if** he drives five minutes and nothing makes him slow down; or it feels like a theme park and not a desert; or the hub is slower with it in and Assetto was opened all the same.
 
+## Added 15:05 (the librarian, from A's kit): two limits every stretch shares
+The kit is built (`handback/p-d801-kit-A_2026-12-24.md`, "For O, E, C, P"). I looked at its pictures by day and by night: good, and the paintings are one hand.
+- **Pictures:** the hub's files stand at 87.52 of 90.00 MB (A's figure). So 2.48 MB is left for all the stretches together. A stretch wears the kit's surfaces and the painter's sheet and brings no picture of its own. One that cannot do without says its size on the board first. The 90 stays.
+- **Shadow pictures:** about 20 MB on the card at 2048 for one stretch, a quarter of that at 1024 (A's figures). Use 1024 unless the stretch is too wide for it, and say so in the hand-back.
+- The lit tent was turned down after the last pictures and not looked at again: the first stretch that uses it at night looks.
+
 ## Added 13:50 (his, 13:41): the sound comes before Assetto
 `loop/map_sound_into_the_hub_2026-12-24.md`: cars that start and rev, in the hub tonight; music through speakers after it. Beside the map work, in one pane. Assetto stays last.
 

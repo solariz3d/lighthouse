@@ -3,6 +3,13 @@
 LAP: D765 — landing (graph D798)
 TIER: prove it (push, install) — seen at once: no; cheap to undo: no
 SPLIT: R alone lands it.
+**Decided by the chair, 15:58, after E's HOLD: `o-d798-one` (091525a8) LANDS. This replaces the GREEN-only rule in point 1; the rest stands.**
+- Why (`p-d798-again-E`): card memory 5.7 to 3.2 GB; the drive 5.6 to 4.8 ms at noon, 6.3 to 4.8 at night; the 1 % low on the first run over the main road 14.1 and 15.4 to 7.9 and 8.4. The world still to come needs that room.
+- E's verdict stays HOLD in every record: the hub's own camera is no quicker (4.4 to 4.5 ms on both). No changelog line, note or report says the middle of the hub got faster.
+- Two costs go into the changelog and to the librarian in plain words: every place stands after 125 to 135 s and not 78 to 85; the second drive over the main road has a few longer frames (longest 19.6 and 15.3 ms, not 5.7 and 6.7). Both go to the second speed pass.
+- T-180 main is now 00091290 (D802): merge onto that, and read each red against it.
+- A red that the merge itself makes, or a place that looks wrong: it stays out, and you say so.
+
 When the app rings that D798's pass is in:
 1. Only `o-d798-one` lands (`again` stands on it and adds nothing), and **only if `p-d798-again-E` says GREEN.** HOLD: no code lands, the records do.
 2. The test files that read what it touches, once, and since this is the day's one release batch the full suite once; each red read against main be35658f. The credential scan; push; read back.
