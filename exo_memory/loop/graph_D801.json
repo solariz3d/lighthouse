@@ -85,6 +85,126 @@
     "exo_memory/pinned/A.md"
    ],
    "tests": []
+  },
+  {
+   "id": "race",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d801_race_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d801-race-O_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "app/home/world/assets/**/*.bin",
+    "app/home/world/assets/**/*.dds",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "exo_memory/handback/p-d801-*",
+    "exo_memory/handback/p-d801-*/**/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/world/land-from-above/*.js*",
+    "consonance/benches/world/frame-times/*.js*",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "sand",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d801_sand_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d801-sand-O_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "app/home/world/assets/**/*.bin",
+    "app/home/world/assets/**/*.dds",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "exo_memory/handback/p-d801-*",
+    "exo_memory/handback/p-d801-*/**/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/world/land-from-above/*.js*",
+    "consonance/benches/world/frame-times/*.js*",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "dishes",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d801_dishes_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d801-dishes-E_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "app/home/world/assets/**/*.bin",
+    "app/home/world/assets/**/*.dds",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "exo_memory/handback/p-d801-*",
+    "exo_memory/handback/p-d801-*/**/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/world/land-from-above/*.js*",
+    "consonance/benches/world/frame-times/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "water",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d801_water_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d801-water-C_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "app/home/world/assets/**/*.bin",
+    "app/home/world/assets/**/*.dds",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "exo_memory/handback/p-d801-*",
+    "exo_memory/handback/p-d801-*/**/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/world/land-from-above/*.js*",
+    "consonance/benches/world/frame-times/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md"
+   ],
+   "tests": []
   }
  ],
  "edges": [
@@ -99,6 +219,14 @@
   {
    "from": "mine",
    "to": "power",
+   "gates": [
+    "digest",
+    "scope"
+   ]
+  },
+  {
+   "from": "race",
+   "to": "sand",
    "gates": [
     "digest",
     "scope"
