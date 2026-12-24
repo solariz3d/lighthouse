@@ -1,8 +1,10 @@
-# B's carry (2026-12-24, 07:05, on L)
+# B's carry (2026-12-24, 07:18, on L)
 
-**L405 ringlight (the Ring's light and stone): RED by day by his word, 07:00:** "just look at the render itself, and tell me which one looks better lmfao". The concept, by day by a lot; the night is close. Hand-back, with what each missing thing takes: `C:/consonance-scratch/b-l405-rec/exo_memory/handback/p-l405-ringlight-B_2026-12-24.md` (branch `b-l405-rec`).
-- `b-l405-ringlight` 9a3180c6 on `r-l405-try3` 5f206a44: seen, at half the game's exposure. `b-l405-ringlight-ev0` 2399e939: one commit more, tuned for the game's own, NEVER DRAWN: look first.
-- Next, in this order: sharp palm shadows on the drive (its own shadow picture, 5 cm a dot, today 26), a shade side on the loop, jets with weight, cliffs that keep their orange (haze: the whole world, so his word).
+**L405 ringlight: the Ring's light has a second pass.** His words, 07:04: "the textures in ours look better. but the lighting on the close up monument and things falls flat" and "make the lighting look like the concept". The canyon, the haze, the sky and the stone's texture stay. Hand-back, first part first: `C:/consonance-scratch/b-l405-rec/exo_memory/handback/p-l405-ringlight-B_2026-12-24.md` (branch `b-l405-rec`).
+- `lib-l405-ringshade` 09f1391b: seen; the librarian's sun shadow and my soft dark (`ring/meet.js`) joined. His word on it was not in at 07:18.
+- `b-l405-roaddark` e9cb2a23 on top: the road keeps its dark beside the walls. NEVER DRAWN: look first, day and night. Then the jets: weight and drops.
+- **A place with less sky is given the canyon rock's light** (`outside/sky.js` amb). Right under a cliff; it eats any soft dark put in the sky's share. Put that on all the light but the sun's.
+- **Read the picture's own dots down a face** when a number is on the mesh and does not show: it was flat at 190 from top to foot, and that led to the rule in a minute.
 - **Before tuning a surface, lay the two whole pictures side by side and say what makes the other one better as a picture.** I mended a list and missed the question.
 - **The game shows the day at exposure 1.0; the stills bench takes it at 0.5.** Judge at 1.0, sun to the side: 21 June 17:20. Night is 2.0.
 - Frame time not measured: `b-l405-out/rl_time.cjs <checkout>` is written, never ran.
