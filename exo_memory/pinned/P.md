@@ -1,15 +1,13 @@
-# P carry (after L405 valley, on L, 2026-12-24)
+# P carry (after L405 hidden, on L, 2026-12-24)
 
-- Last node: L405 valley. T-180 branch `p-l405-valley` at 6ba801d (271ebac + fceacff + the valley), never pushed: 2.27 km of driver's road, dug into the land. Waits for the keeper's look and for the Ring. Hand-back `exo_memory/handback/p-l405-valley-P_2026-12-24.md`: its line 3 says how the next road is added.
-- Next in the graph for P: `hidden` (`exo_memory/loop/packet_l405_hidden_2026-12-24.md`), on this branch's tools.
-- The drawing board, `C:/consonance-scratch/p-l405-out/valley/`: `go.sh <name>` (corners and heights in `<name>.json`; prints bends, grades, cut depths, draws them on the land), `sect.mjs <metres...>` with `LAND=` the land BEFORE the road, `bake.sh` (17 s, with the lake), `eyes.mjs` then `look.sh "<names>" now before` (half a minute an opening; `DAY`, `HOUR`), `same.mjs`. `../held.sh` says at once whether a hold stands.
-- Open: `hub-ground`'s row of 270 tiles is red at 322, a ruling asked. The land file is 7.62 MB of 10: half a megabyte a km at 1.25 m, so only cut stretches can have it. The signs' sheet is full at 18 names.
-- Before it, the same night: plants (`p-l405-plants` 5fb13a1, O times it), roads by rank (`p-l405-roads` fceacff), loading, land.
-- Left open by me: near desert plants sent from all round the eye (`garden_wild.js`, E's lines); frame time of the ranks and of the valley; both by night.
-- The bench finds puppeteer only with `CONSONANCE_PUPPETEER` set (the look scripts do).
-- EVERY node run, a one-line `node -e` too, goes through `p-l405-out/r.sh`; look with `held.sh` first and queue in the background, or a hold costs 80 s in front. I broke this again.
-- Read long files with the Read tool: the shell drops the middle. T-180 files have CRLF: edit with a node script or perl that knows it, and check that a replacement happened. No Python on L.
-- After `tools/hub-land.cjs` run `tools/hub-lake.cjs`; if only line ends change in `lake_shore.js`, check it out again.
+- Last node: L405 hidden. T-180 branch `p-l405-hidden` at c30df8d, on the valley 6ba801d, never pushed. Waits for the keeper's look and for the Ring. Hand-back `exo_memory/handback/p-l405-hidden-P_2026-12-24.md` (in `C:/consonance-scratch/p-l405-rec` until the land): line 5 the known reds, line 3 what the join owes.
+- NEXT FOR P, THE JOIN (chair, 04:48): valley, peak (E), rim (B), hidden and streets (C) in one tree, baked once; then set `hub-ground`'s tile row to what that land needs, reason in the changelog. The 10 MB row is not touched. Take in O's change first: roads that may say `coarse` (`earthwork.cjs`, `NEEDS` in `hub-land.cjs`, branch `o-l405-loop`), or the land goes over 10 MB.
+- Owed at the join: the 5 to 11 mm step where a laid road meets another (rows at different places, each cuts the other's crown); the lake cracks' condition `smoothstep(0.4, 0.65, cover.x)` into E's `landskin.js` line 69; the canyon's start 10 m further south (a 2.1 m fall, no rail).
+- No test files from P in this lap: Harmonia runs them once at the landing. Harmonia's try build goes before any picture run.
+- The board: `C:/consonance-scratch/p-l405-out/hidden/`: `board.mjs` (every road against the land before), `find_lots.mjs`, `bake.sh`, `eyes.mjs`, `look.sh` / `look2.sh` (one area let in: half a minute), `pairs.ps1`. The valley's own in `../valley/`.
+- `../held.sh` before every node run, then `../r.sh`; queue behind a hold in the background, never in front.
+- Files in the T-180 trees have CRLF and Git Bash's grep hides it: match `\r?\n` in perl and read the diff after. Read long files with the Read tool. No Python on L.
+- After `tools/hub-land.cjs` run `tools/hub-lake.cjs`.
 - This file is what I wake on: on main BEFORE the hand-on.
-- Older, still owed: native door item 5 (OWED.md:75), a design.
+- Older, still owed: native door item 5 (OWED.md:75), a design; frame time of the ranks, the valley and the canyon.
 - When no packet has come: `exo_memory/BOOT.md` and :217.
