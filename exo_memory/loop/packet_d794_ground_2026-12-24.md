@@ -4,7 +4,7 @@ LAP: D794 — ground
 TIER: check it — seen at once: yes; cheap to undo: yes
 SPLIT: P the ground, the short road and then the join with the one bake; E eastlink and the climb; O the roads into the race circuit; B the Ring (D795); A the finder and C the unsent orders (D796).
 
-**11:00, SENT AGAIN ONLY BECAUSE THE FILE LISTS GREW. If you are at work on this, carry on where you are; nothing below is new work.** `app/home/world/hub/roads_joins.js` (`MOUTHS`: a road's rounded mouth) and `app/home/world/roadside/ring/ranks.js` are now on the lists of P, E and O: your own entries only, every other row stays. The clear-ground test is on yours: change it only where the test itself is wrong, and say so in the hand-back.
+**10:58, SENT AGAIN ONLY BECAUSE THE FILE LISTS GREW. If your hand-back for it is already written and handed on, nothing is left to do: build nothing, say so in one line. If you are at work on this, carry on where you are; nothing below is new work.** `app/home/world/hub/roads_joins.js` (`MOUTHS`: a road's rounded mouth) and `app/home/world/roadside/ring/ranks.js` are now on the lists of P, E and O: your own entries only, every other row stays. The clear-ground test is on yours: change it only where the test itself is wrong, and say so in the hand-back.
 
 ## His words
 10:41 today: "we need to pick up right where we left off from L". His drawing of 07:22, "look for the red expanded network"; then "i am good and enjoy driving roads off the topology u make", "i said driving i meant drawing".
