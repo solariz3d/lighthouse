@@ -1,6 +1,15 @@
 VERDICT: RED by day, by his eye. The night is close
 BRIEF: the light and the stone are done as asked, the look is not. 07:00, beside the sheet, he: "just look at the render itself, and tell me which one looks better lmfao". The concept, by day by a lot. So this is no yes, and nothing of it lands before one.
 
+**07:17, a second pass, and where D begins.** He answered the plain question more exactly at 07:04: "the textures in ours look better. but the lighting on the close up monument and things falls flat", then "make the lighting look like the concept". The librarian took the sun's shadow and the shaded side, I took the soft dark where things meet. Read this part first; the rest below is the state at 07:03.
+- **Seen, by the librarian and by me:** `lib-l405-ringshade` 09f1391bde99f350e5089b1ff08189adbbf581a1, the two halves joined. The loop is round, dark inside with a light edge; palm shadows lie on the road. His word on it: not in when I wrote this.
+- **My half:** `b-l405-softdark` 9779636195555f84cc064a8e95675a247daa267d (it is in the join). `ring/meet.js` works out each point's share of the sky from the shapes. checked: `meet_try.cjs` → a wall keeps 0.25 at the road, 0.56 sixteen cm up, 0.89 at its top; the loop 0.22 at the water, 0.97 two metres up; the water under the top car 0.22. Near shapes 58,780 triangles, 59,976 round the largest hub, ceiling 60,000: **24 are left, so the next row of points has to be paid for.**
+- **On top, NOT SEEN:** `b-l405-roaddark` e9cb2a23aa8dacdef86ad2abd462acadd2e73a25. The road's dark went through the world's light rule, and that rule (`outside/sky.js` amb, the ROCK term) gives a place with less sky the canyon rock's light for it. By arithmetic the shaded road at a wall's foot kept 94 % of that light where 42 % was meant. Mended in `desert.js` lit and `ring/index.js`. Look at it before use: the tar beside the walls at 21 June 17:20, and by night.
+- **The same rule waits for the world's light:** any soft dark baked for the roads, rails and rocks will be given back too if it is put in the sky's share. Put it on all the light that is not the sun's own.
+- **Still open beside the concept:** the jets' weight (3 below). Point 4, the cliffs' orange, is out: he likes the canyon and the world. Frame time: not measured, and the join reads two shadow pictures more.
+- **Corrections:** the line I first gave the librarian for the road was the wrong one, above. I posted SOFT DARK READY on numbers alone; the first picture showed that they hardly showed.
+- Tests on e9cb2a23: world-desert 15 of 15, roadside-ring 27 of 27, roadside-meet (new) 6 of 6. roadside-night 25 of 25 on 97796361. The full suite was not run.
+
 **What stands** (`b-l405-ringlight` 9a3180c666608192f5706335c2912df653fa53dc, three commits on `r-l405-try3` 5f206a44, local, for the bundle). White stone with a blue-grey side out of the sun. Black clear pools with the canyon's rock, the hedge and the loop upside down in them. White water over white stone in the loop. By night warm lamps at its feet, and the drive's low lamps on tar, kerb and marble. A stand-in for a car that is not installed is cut from its own red, blue or gold stone. Shapes, sky, land and the dark of the night are untouched.
 **Tuned or not at ev 0: not, on that branch.** It was seen only at half the game's exposure. `b-l405-ringlight-ev0` 2399e939492cc20d3a8cec5bbc035cafa9908bd5 is one commit further and tuned for the game's own, by arithmetic; no browser has drawn it, my look was taken out of the queue. See it before you build on it.
 
@@ -20,5 +29,5 @@ Also seen: his real cars stand in the concept; ours has them only where they are
 Line for `exo_memory/map/B.md`: L405 ringlight (2026-12-24, L): RED by day. The stone, the water and the lamps were mended one by one against a list, and he asked which picture looks better: the concept. The general form: before tuning a surface, lay the two whole pictures side by side and name what makes the other one better as a picture; here it was shadow and shade, not the colour of the stone. And look at the brightness he sees it in, not the one the bench is set to. Evidence: this file; L, session 12fb81f6, 12:34 to 13:05Z
 On disk on L: worktrees b-l405-ringlight, b-l405-edge; `b-l405-out/rl`, `b-l405-out/edge`. Nothing of mine is running.
 
-BASE: C:/consonance-scratch/b-l405-ringlight 5f206a44
-NEXT: D begins at 1, the palm shadows on the drive, when the bundle is there and the ev0 branch has been looked at
+BASE: C:/consonance-scratch/b-l405-ringlight 9a3180c666608192f5706335c2912df653fa53dc
+NEXT: D looks at b-l405-roaddark e9cb2a23 by day and by night when the bundle is there, then the jets
