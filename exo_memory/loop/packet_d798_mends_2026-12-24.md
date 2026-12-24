@@ -1,6 +1,6 @@
 # Packet D798, node mends: pane E: the dearest things, one at a time
 
-LAP: D798 — mends
+LAP: D765 — mends (graph D798)
 TIER: check it — seen at once: no; cheap to undo: yes
 SPLIT: E the timing run, then the dearest mends, then the run again; O the last hitches, then the three on one branch; A the memory. Yours here: mends.
 
@@ -28,6 +28,7 @@ Aim: 60 minutes. Half an hour over it: hand on what stands, with the rest named,
 - Headless browsers muted, titled `zz-headless-test`, none while `t180-track-builder.exe`, `T-180 hub preview.exe` or `acs.exe` is open; `CONSONANCE_PUPPETEER=C:/consonance-scratch/.tools/node_modules/puppeteer-core`.
 - T-180's repository is public: no lap ids, room paths, his words or other makers' names in code or commits. Push nothing. Delete nothing but your own scratch; under 60 GB free on C:, no new worktree.
 - Helpers: up to two swarm-workers, for parts of your own piece with files of their own.
+- **His PC while he is away** (his word, 13:30; whole in `C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_the_world_between_2026-12-24.md`, the part of that name): before each heavy run, and every 10 minutes in a long one, `node C:/consonance-scratch/main-day/pcwatch.cjs --once`. Stop the run, let it cool and say so on the board at 80 C on the card for a minute, under 12 GB of memory free, or under 60 GB free on C:. Two heavy slots however many helpers; never two open hubs beside a build; frames capped at 60 outside a timing run; no change to fans, clocks, drivers or power; no restart; nothing installed but the T-180 builds. Close your own browsers after each run, by their process ids. Nothing of ours runs at 23:00.
 - You may refuse or change this brief: say why, with what you saw. A file that is not yours: `raise_pull` before you hand on.
 
 ## Hand-back
