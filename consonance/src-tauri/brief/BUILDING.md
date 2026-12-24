@@ -736,9 +736,8 @@ checks it passed (no instrument records pushes; the check is the keeper noticing
   permission. The global file carries the
   matching scoping line.
 - 4. Running the suite before reporting (the global "run the tests before reporting success" vs "the full suites are the
-  collator's" and "a pane does not hold its turn open on the suite"). Both hold, scoped: a pane runs what its change's tier
-  asks, once (`COMMITTEE.md`, "Run what your packet's tier asks"), before it hands back; the landing pane runs the landing
-  check at a landing, and the full suite once per release batch;
+  collator's" and "a pane does not hold its turn open on the suite"). `COMMITTEE.md`, "One run", wins: a pane looks at its
+  piece once and hands back; the landing pane runs the landing check, or once per release batch the full suite in its place;
   success reaches the keeper only in the librarian's all-clear on that pane's hand-back (amended 2026-10-17,
   `exo_memory/loop/plan_t180_handoff_2026-10-15.md:2040-2050`).
 - 5. Committing at all (the tool text "commit or push only when the user asks" vs the room's practice). Answered by the

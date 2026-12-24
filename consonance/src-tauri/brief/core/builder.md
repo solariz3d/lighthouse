@@ -20,7 +20,7 @@ Build the piece your packet names, check it at the packet's tier, and hand it ba
 - **A script that is not part of the change** (break code to test a test, run tests on a base or a merge)? First `node consonance/benches/bench.js find "<what for>"`. A true one-off: plain scratch.
 - **The tier is in the packet.** Raise it only to a prove it you can name; never lower it; none named is "check it".
   - just do it: make it well and see it load.
-  - check it: the existing tests for the touched files, once.
+  - check it: use it once the way he would; no test run, Harmonia's landing runs them once.
   - prove it, naming what it touches: a test seen red first.
   - On a well-worn path, build it once and show it. The full suite is the lander's, once per release batch.
 - **A red test after your change: fix the code.** Amend a test only when its rule changed, delete it when its code is gone, and say so.

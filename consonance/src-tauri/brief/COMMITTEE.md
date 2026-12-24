@@ -365,8 +365,8 @@ because it reads like corroboration.
    The 2026-08-26 amendment wins: you commit by named paths in your own worktree, and a landing pane lands on main. Why: it
    is the practice every lap since has used, and a seat should not read a rule and its repeal in one file.
 4. When tests run (the global instructions' "run the tests that cover the change before reporting success" against
-   `BUILDING.md`, "the whole suite is the collator's"). Both stand, scoped: you run what your change's tier asks
-   before you hand back; the landing pane runs the full suite once per release batch; the librarian reports success to
+   `BUILDING.md`, "the whole suite is the collator's"). "One run" wins: a builder looks at the piece once and hands
+   back, and runs a test only for `prove it` or a bug found; the landing pane runs the tests, once; the librarian reports success to
    the keeper.
 5. Committing at all (Claude Code's tool text, "commit or push only when the user asks", against the room). The
    keeper's standing authorisation, stated above, is the answer: committing by named paths in your own worktree is
