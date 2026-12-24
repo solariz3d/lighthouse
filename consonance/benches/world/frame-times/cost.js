@@ -15,6 +15,7 @@ const PLACES = {
   hub: { what: 'the hub\'s own camera', pose: null },
   outside: { what: 'outside, looking at the hub', pose: { pos: [-95.9, 2.6, 99.3], at: [0, 13, 0], fov: 39.8 } },
   map: { what: 'over the map', pose: { pos: [-234.9, 120, -348.2], at: [350, 0, 606.2], fov: 45.7 } },
+  drive: { what: 'the drive to the Ring, at a driver\'s height', pose: { pos: [-81.71, 2.2, 294.9], at: [-48.14, 11.5, 179.66], fov: 44.1 } },
 };
 // the mirror under the cars draws them a second time from inside its own update: one line as served lets a flag on the page skip that draw
 const MIRROR = '  base.updateBefore = function (frame) {\n';
