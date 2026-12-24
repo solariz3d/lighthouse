@@ -1,0 +1,78 @@
+{
+ "lap": "D806",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "a65008508ad953475b04120e38f719a57dcb759c",
+  "C:/Users/nname/Desktop/lighthouse": "7d895b6ca3bac3795dcddf562ba9f60661a42ada"
+ },
+ "nodes": [
+  {
+   "id": "mend",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d806_mend_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d806-mend-P_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/*.js",
+    "app/test/*.test.js",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "exo_memory/handback/p-d806-*",
+    "exo_memory/handback/p-d806-*/**/*.js*",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "bench",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d806_bench_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d806-bench-E_2026-12-24.md",
+   "allow": [
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "exo_memory/handback/p-d806-*",
+    "exo_memory/handback/p-d806-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "gate",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d806_gate_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d806-gate-E_2026-12-24.md",
+   "allow": [
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "exo_memory/handback/p-d806-*",
+    "exo_memory/handback/p-d806-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "mend",
+   "to": "gate",
+   "gates": [
+    "digest",
+    "scope",
+    "verdict"
+   ]
+  }
+ ],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

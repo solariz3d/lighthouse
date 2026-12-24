@@ -1,0 +1,58 @@
+{
+ "lap": "D807",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "77935f37d2ad35b04c0c97795283710003d4be6c",
+  "C:/Users/nname/Desktop/lighthouse": "7d895b6ca3bac3795dcddf562ba9f60661a42ada"
+ },
+ "nodes": [
+  {
+   "id": "stand",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d807_stand_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d807-stand-O_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/*.js",
+    "app/test/*.test.js",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "exo_memory/handback/p-d807-*",
+    "exo_memory/handback/p-d807-*/**/*.js*",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "card",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d807_card_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d807-card-C_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/*.js",
+    "app/test/*.test.js",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "exo_memory/handback/p-d807-*",
+    "exo_memory/handback/p-d807-*/**/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
