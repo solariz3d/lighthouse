@@ -10,6 +10,7 @@ SPLIT: E the timing run, then the dearest mends, then the run again; O the last 
 ## What must come out
 From your own list in `timing`, dearest first: each one cut, one commit each, with its figure before and after. The picture stays the same: `world/map-stills` with `--same` against main. Work nobody sees goes first: draws, script, things sent to the card twice. **His cars, if they are among the dearest,** may be simplified, since "they are props and not drivable": as a lighter copy the hub makes, never a change to his files.
 Not to build: quality levels, or fewer pixels (his 12-13 words, in the research file's last part). Stop when the next one gives under a tenth of a millisecond.
+Not yours: the pacing lines `areas/farms/leaves.js:20` and `roadside/index.js:41`. O changes them in `one`; if your list points there, say so and leave them.
 **Wrong if** anything he can see got plainer to buy it.
 
 **READ FIRST,** and name in the hand-back what you opened: C:/Users/nname/Desktop/lighthouse/exo_memory/research/hub_like_butter_2026-12-24.md, whole; C:/Users/nname/Desktop/lighthouse/exo_memory/research/frame_rate_standards_and_beyond_2026-12-23.md, sections 3, 5 and 6. For this piece: C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d792-smooth-E_2026-12-23.md. Then what this stands on: `C:/consonance-scratch/e-d798-timing-rec/exo_memory/handback/p-d798-timing-E_2026-12-24.md`. The day's plan, for the order and its rules: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/plan_day_2026-12-24-D.md.
