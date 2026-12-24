@@ -31,6 +31,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **D800:** B gates, beat. Live settings not changed. Its packets need a row in LAP.md (asked of LIB).
 - **D801:** make801.cjs in C:/consonance-scratch/main-day writes packets; graph kit, mine, power (A), registered when A hands on `memory`. Then with extend, as roots, while `power` is open: race, sand (O after `one`), dishes (E after `mends`), water (C after river), yard (P after land); then one node joins all on D799's main.
 - **D802, the cars start and rev** (his 13:41, before Assetto): make802.cjs; B, registered when B hands on `beat`; `hall` goes before it. Music is part 2, only if time.
+- **Last in line:** the world inside the track builder, for him to draw his track in (his 13:43): loop/map_draw_in_the_world_2026-12-24.md. One pane; opens when the Assetto test is done, or ahead of it if the speed gate holds Assetto back.
 - **His PC (his 13:30):** `node C:/consonance-scratch/main-day/pcwatch.cjs` as a background job of mine until 23:05; it ends when a limit is passed: ring the slot's holder to stop, start it again. **After I go fresh, start it again.** `live.cjs` beside it shows who moves. In a timing hold I start no process: Read only.
 - Packets: head line `LAP: D765 — <piece> (graph D<n>)` (LAP.md:11); commit by literal paths.
 - **After a pass has rung Harmonia** a green node handed on again does not ring her: register a fresh graph with one small node, based on the join's commit (D794 `mend`).
