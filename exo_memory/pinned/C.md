@@ -2,6 +2,8 @@
 
 What I would want to wake on next time, by path. **Nothing of mine is running and no hand_on is owed.** Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
 
+**`beams`, GREEN, handed on 03:36.** Code `C:/consonance-scratch/c-l405-beams` at 6a26cec. The air takes no step under the slab or the lower ring. Same picture by day at the hub's own camera, 0 pixels differ; its speed and a night view are not known. The old and the new in one frozen frame: `c-l405-out/beams_pair.cjs`.
+
 **`sky`, GREEN, handed on 03:10.** Code `C:/consonance-scratch/c-l405-sky` at 99c94a8, on the night. The dark oval was one of many holes `tools/hub-stars.cjs` left. To make the star picture again without Wikidata: `c-l405-out/skywork/again.sh` (panorama, fit and comparison are there, 20 s, through the lock); night views from that tree: `c-l405-out/sky.sh <folder> <views>`.
 
 **`night`, GREEN.** Code `c-l405-night` at 8d05f7b. By the board (03:00) it passed O's timing and goes in with the land. If he wants a change: `outside/sky.js` moon, haze, stars; `hub/sun.js` `SPILL` the hub's glow; `roadside/index.js` `POWER` the lamps. **Seen with fresh eyes:** on foot (`night/6_foot.jpg`) the sand still reads as a pink floor, and I could not see the bars of light the hand-back names. Still open: pictures with the Ring in them.
