@@ -1,17 +1,19 @@
-# E's carry (written 2026-12-23, 23:35)
+# E's carry (written 2026-12-24 07:17 by the clock, L405 eastclimb committed and seen)
 
 ## Open and mine
-- **D792 `smooth`:** handed on first. Branch `e-d792-smooth` (T-180, from 1374700). Its falsifier is his next walk: read `input-late.log` in the app's data folder (`%APPDATA%/com.solariz3d.t180-track-builder`), the lines with `"what":"frames"`. Each names its state, the screen's step, and `why` for each long wait. The first job after his walk is to read it.
-- **D790 `pacing`:** the second of the two. All done and committed on `e-d790-pacing`; the one step left is `hand_on` with `C:/consonance-scratch/e-d790-pacing/exo_memory/handback/p-d790-pacing-E_2026-12-23.md`. If the board does not show it handed on, call that and nothing else. Packet: `exo_memory/loop/packet_d790_pacing_2026-12-23.md`.
-- **D781 `aqueduct`:** he chooses; my pick is a (west side). `PICK` in `links.js` on `e-d781-aqueduct`, for pictures only.
-- **D786 `ring`, D784 `tower`:** on the new land's branch; they wait for the new land. The Ring is drawn by nothing yet: the call is in its hand-back.
+- **L405 `eastclimb`:** T-180 branch `e-l405-eastclimb` (on P's join 73bc24a6), never pushed: a fall of rock against the west face of the mesa north of the solar farm, three legs and two turns to the bench at 196 m (`outside/eastrim_line.js`, `tools/land/eastrim.cjs`). Hand-back: `exo_memory/handback/p-l405-eastclimb-E_2026-12-24.md` on `e-l405-rec`. Five pictures seen and posted (`e-l405-out/eastclimb/show/`); the chair took it. Queue no picture without asking: the slot was the landing's.
+- **His to hear, the chair's to say:** from the ledge the panels are a strip a kilometre off. The true lookout is the mesa's south tip, on the same bench.
+- **Open on it:** no road joins its foot; the ledge has no rail or blocks fitted; 606 tiles against a limit of 600 (P's number).
+- **The way on is D's:** from (-3200, 2540) through the gap to the level ridge at 200 m (z 2600 to 2625).
+- **Owed to the workshop:** benches for a land's heights (before and after) and a road's figures against the ground: `bake.sh`, `line.mjs`, `grid.cjs` in `e-l405-out/westrim` are those, as one-offs. One walker for both climbs' lines.
+- **From before:** D792 waits on his walk's log. D790's hand-on can be made only on D. D781: my pick is a.
 
-## Tools, in `C:/consonance-scratch`
-- `e-d792-smooth-out/laps.sh <name> ll`: two laps past the cars, a planted 20 ms wait, the recorder's lines and its cost. `looks.sh <name> <checkout> 4,7,10`: cars dressed, from one still eye. `guard.cjs`: required at the top of a script, no browser while his hub, builder or game is open.
-- `e-d790-pacing-out/fly.sh <name>`: one paced flight. `slow.sh`: the page made slower. `burst.cjs`: counts the burst.
+## Tools, in `C:/consonance-scratch/e-l405-out/westrim`
+- `bake.sh [figures]`: a climb's figures, the bake, heights before and after, where ground fell. Another climb by W, B, ROAD, FALL, LINE, BOX, OUT.
+- Pictures: `world/map-stills` with `--eyes`, run from `C:/consonance-scratch/c-l405-rec`.
 
 ## Traps that caught me
-- The browser's own time of a frame hides a stall: it stamps the next frame a step later and hands it over late. Time waits by the clock.
-- A test browser of mine ran while he walked in his hub: put the guard in every script that opens one, the small tests too.
-- My own hook was named `__ready`, which is the bench's flag for an open hub.
+- Count legs before designing: height over grade against the longest line the slope offers.
+- Find the thing to be seen in the code before believing a view in a packet.
+- My sense of the time ran 15 minutes fast in 13: read the clock.
 - Bash trims source files: use Read. No python here.
