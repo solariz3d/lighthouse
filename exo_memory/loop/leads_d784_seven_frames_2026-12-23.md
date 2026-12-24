@@ -3,3 +3,5 @@
 2. **Two frames' work landing in one:** slow and quick by turns looks like the card falling behind and catching up, not like script. To try: the card's own times for those frames, and the draws and triangles frame by frame from the eighth to the twentieth.
 3. **The bench:** the second pass starts 1.5 s after the first one's end jumps back to the start. To try: a rest of 10 s instead. Weak, since the older trees do the same and have none.
 Wrong if: hiding the group changes nothing.
+
+**Scored by D788 (E):** lead 2 right (the card behind, then catching up), lead 3 half right (the bench, but not the jump or the length of the rest), lead 1 wrong. Its "Wrong if" came true: hiding the group changed nothing.
