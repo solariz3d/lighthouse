@@ -26,6 +26,7 @@ SPLIT: O the track, its line's feel and its edges, with two helpers; B all the g
 - **The land's file:** coarse ground wherever the road lies on the floor or on the shelf; the fine grid only at real cuts.
 - **The hub's frame must not get longer:** put the whole circuit away beyond its distance; kerbs, boards, posts, walls and tyres are copies of a few shapes.
 - No names or liveries of real teams, makers or circuits.
+- The bench for the pictures is `world/map-stills` (`node consonance/benches/bench.js show map-stills`; C is widening it for an eye on a road, before beside after, day beside night); for the land from above, `world/land-from-above` once A has it. No new shoot script.
 - One look, three pictures: from above at a slant with the whole lap in it; from the driver's seat (eye 1.15 m) at the blind top of the climb; and in the dive with the bridge ahead. Through `heavy-run.js`, BelowNormal, muted, title `zz-headless-test`; none while his hub or game is open or a hold stands. No test run; Harmonia runs them once.
 - **Wrong if** it drives like a parking lot with corners: the land has to be felt in every bend above the floor.
 - When the first part's pictures stand, post `SHEET READY: <path>` with the sha, and go on. Refuse or change what you like: say why.
