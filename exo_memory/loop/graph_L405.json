@@ -550,6 +550,44 @@
       "tests": [
         "app/test/world-daylight.test.js"
       ]
+    },
+    {
+      "id": "streets",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l405_streets_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-streets-C_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "hidden",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l405_hidden_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-hidden-P_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
     }
   ],
   "edges": [
@@ -584,6 +622,20 @@
     {
       "from": "motel",
       "to": "rim",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "valley",
+      "to": "streets",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "valley",
+      "to": "hidden",
       "gates": [
         "digest"
       ]
