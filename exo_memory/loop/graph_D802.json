@@ -1,0 +1,42 @@
+{
+ "lap": "D802",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "be35658f89aabbc8dd0a6d965a7652d130d65d70",
+  "C:/Users/nname/Desktop/lighthouse": "cb15c9bb4c0c1deee165496a67f758c385d3cb1f"
+ },
+ "nodes": [
+  {
+   "id": "cars",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d802_cars_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d802-cars-B_2026-12-24.md",
+   "allow": [
+    "app/settings.js",
+    "app/sound.js",
+    "app/index.html",
+    "app/home/*.js",
+    "app/home/*.html",
+    "app/home/*.css",
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/test/*.test.js",
+    "app/test/*.cjs",
+    "tools/*.cjs",
+    "app/src-tauri/src/*.rs",
+    "exo_memory/handback/p-d802-*",
+    "exo_memory/handback/p-d802-*/**/*.js*",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map"
+ ]
+}

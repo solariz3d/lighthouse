@@ -1,8 +1,8 @@
-# Packet D801, node dishes: pane B: the narrow way and the hidden canyon: the listening dishes, the retired aircraft
+# Packet D801, node dishes: pane E: the narrow way and the hidden canyon: the listening dishes, the retired aircraft
 
 LAP: D765 — dishes (graph D801)
 TIER: check it — seen at once: yes; cheap to undo: yes
-SPLIT: A the kit, then the mine, then the dam, the lines and the garden; O the west rim and south loop, then the open sand; B the dishes and the aircraft; C the ferry and the arch; P the breaker's yard. Yours here: dishes.
+SPLIT: A the kit, then the mine, then the dam, the lines and the garden; O the west rim and south loop, then the open sand; E the dishes and the aircraft; C the ferry and the arch; P the breaker's yard. Yours here: dishes.
 
 ## His words
 13:19 today: "i want even more fleshed out world in between all the areas we made, it should still be a desert, but make the whole world where the road networks traverse and all around them feel like a real world with small and large set pieces all around with more world props. you have a mega wicked base to work off of to make your own little world as neat as you want!" And: "Build confidently". (loop/map_the_world_between_2026-12-24.md)
@@ -22,7 +22,7 @@ new files of these two stretches' own areas, and their rows in the shared tables
 Aim: 75 minutes. Half an hour over it: hand on what stands, with the rest named.
 
 ## How to work
-- Code: worktree `C:/consonance-scratch/b-d801-dishes`, branch of that name, from branch `a-d801-kit`, in the repository of `C:/Users/nname/Downloads/t180-fresh`, which itself is never built in. Hand-back: worktree `C:/consonance-scratch/b-d801-dishes-rec` from `C:/Users/nname/Desktop/lighthouse/` at cb15c9bb4. The kit is on branch `a-d801-kit`; its list is in `C:/consonance-scratch/a-d801-kit-rec/exo_memory/handback/p-d801-kit-A_2026-12-24.md`.
+- Code: worktree `C:/consonance-scratch/e-d801-dishes`, branch of that name, from branch `a-d801-kit`, in the repository of `C:/Users/nname/Downloads/t180-fresh`, which itself is never built in. Hand-back: worktree `C:/consonance-scratch/e-d801-dishes-rec` from `C:/Users/nname/Desktop/lighthouse/` at cb15c9bb4. The kit is on branch `a-d801-kit`; its list is in `C:/consonance-scratch/a-d801-kit-rec/exo_memory/handback/p-d801-kit-A_2026-12-24.md`.
 - Good parts for helpers: the dish and its field; the camp; the aircraft; the lived-in one.
 - **By confidence:** up to six swarm-workers, each with files of its own. One look, by day and by night, then hand on. No test is written for a prop; a bug you see gets mended.
 - **Your bench:** `world/map-stills` for the pictures, `world/land-from-above` for placing and heights once the board says it works. What a bench cannot do becomes a setting of it, never a loose script. Say in the hand-back which you used.
@@ -33,9 +33,9 @@ Aim: 75 minutes. Half an hour over it: hand on what stands, with the rest named.
 - You may refuse or change this brief: say why, with what you saw. A file that is not yours: `raise_pull` before you hand on.
 
 ## Hand-back
-`exo_memory/handback/p-d801-dishes-B_2026-12-24.md`, about ten lines: `VERDICT: GREEN`, `HOLD` or `RED`; `BRIEF: held` or `BRIEF: wrong: <what, and the path>`; triangles near and far, draws, memory; one picture by day and one by night, by path (on the board too: the librarian and the chair look, you do not wait); the changelog line and one `MAP.md` line for each new file, under `## MAP.md lines for Harmonia`; what is weakest. What is not ready is taken out and named. This BASE line only:
-    BASE: C:/consonance-scratch/b-d801-dishes be35658f89aabbc8dd0a6d965a7652d130d65d70
+`exo_memory/handback/p-d801-dishes-E_2026-12-24.md`, about ten lines: `VERDICT: GREEN`, `HOLD` or `RED`; `BRIEF: held` or `BRIEF: wrong: <what, and the path>`; triangles near and far, draws, memory; one picture by day and one by night, by path (on the board too: the librarian and the chair look, you do not wait); the changelog line and one `MAP.md` line for each new file, under `## MAP.md lines for Harmonia`; what is weakest. What is not ready is taken out and named. This BASE line only:
+    BASE: C:/consonance-scratch/e-d801-dishes be35658f89aabbc8dd0a6d965a7652d130d65d70
 
-BASE: C:/consonance-scratch/b-d801-dishes be35658f89aabbc8dd0a6d965a7652d130d65d70
+BASE: C:/consonance-scratch/e-d801-dishes be35658f89aabbc8dd0a6d965a7652d130d65d70
 SOURCES: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_the_world_between_2026-12-24.md, C:/Users/nname/Desktop/lighthouse/exo_memory/research/hub_like_butter_2026-12-24.md
-NEXT: B hand_on exo_memory/handback/p-d801-dishes-B_2026-12-24.md when the pictures are looked at and the figures written
+NEXT: E hand_on exo_memory/handback/p-d801-dishes-E_2026-12-24.md when the pictures are looked at and the figures written
