@@ -8,7 +8,7 @@ The librarian's is `handoff_lighthouse_2026-12-24-L.md`; read that first. This o
 3. **The wake line `[benches]`** (9904d1d64): every seat is told of the workshop when it wakes. It comes with the pull and the hook install.
 
 ## The map he is building (his drawings, all in metres)
-His lines: `map_l405_his_lines.json` (old roads, all stand), `C:/consonance-scratch/lib-l405-circuit/his_climbs.json` (the red rim roads), `map_l405_mountain_line_2026-12-24.json` (the mountain road: `main` is built, `on` is his line of 06:15), `map_l405_needle_line_2026-12-24.json` (the race circuit's signature part).
+His lines: `map_l405_his_lines.json` (old roads, all stand), `map_l405_his_climbs_2026-12-24.json` (the red rim roads; the packets call it `his_climbs.json`, the same file), `map_l405_mountain_line_2026-12-24.json` (the mountain road: `main` is built, `on` is his line of 06:15), `map_l405_needle_line_2026-12-24.json` (the race circuit's signature part).
 
 | piece | branch and sha | state |
 |---|---|---|
