@@ -1,0 +1,8 @@
+// node read.cjs <probe.json>: the ground against the tar round the lap: most over, most under, by stretch. The bridge, the arch and the lorries' digging are stretches with nothing under the tar
+const { out, HOL } = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8')), all = out[out.length - 1][0];
+const over = (x, z, y, X, Z, r, hi) => Math.hypot(x - X, z - Z) < r && y > hi, dug = ([, x, z]) => { const l = Math.hypot(740, 97), t = [-740 / l, 97 / l], a = (x + 1950) * t[0] + (z + 5940) * t[1], b = -(x + 1950) * t[1] + (z + 5940) * t[0]; return Math.abs(a + 290) < 15 && Math.abs(b) < 9; };
+const kind = (r) => (over(r[1], r[2], r[3], -2484.9, -6622, 51, 55) ? 'bridge' : over(r[1], r[2], r[3], -1420, -6527.4, 28, 50) ? 'arch' : dug(r) ? 'tunnel' : r[0] < 580 || r[0] > all - 620 ? 'pits' : r[0] > 8840 && r[0] < 9330 && all > 13000 ? 'ledge' : 'ground');
+const by = {}; for (const r of out) { const k = kind(r), o = by[k] ||= { n: 0, hi: [-1e9], lo: [1e9], bad: 0 }; o.n++; r[5].forEach((e, j) => { if (e > o.hi[0]) o.hi = [e, r[0], j - 4]; if (e < o.lo[0]) o.lo = [e, r[0], j - 4]; if (k === 'ground' && (e > -0.1 || e < -1)) o.bad++; }); }
+for (const k in by) console.log(k, by[k].n, 'points; highest', by[k].hi.join(' @'), '; lowest', by[k].lo.join(' @'), '; outside -1..-0.1:', by[k].bad);
+const list = out.filter((r) => kind(r) === 'ground' && r[5].some((e) => e > -0.1 || e < -0.8)).map((r) => `${r[0]}:${Math.max(...r[5])}/${Math.min(...r[5])}`); console.log(list.length, list.slice(0, 60).join('  '));
+console.log('beds [x z want is]:'); for (const h of HOL) console.log(h.map((q) => `${q[0]},${q[1]} ${q[2]}>${q[3]}`).join(' | '));

@@ -1,8 +1,9 @@
-# A's carry (written 2026-12-24, L405 paddock; the older threads below are from 12-19 to 12-24)
+# A's carry (written 2026-12-24, D797 lights; the older threads below are from 12-19 to 12-24)
 
 Open the file before trusting a line here.
 
 ## Live threads
+- **D797 `lights`, green 12-24:** the race circuit by night, `areas/circuit/lights.js`; `…/p-d797-lights-A_2026-12-24.md`; `a-d797-lights` at 15d121bd. Open: never seen on the new land (O's look), frame time not measured. Scripts in `C:/consonance-scratch/a-d797-out/`: `eyes.cjs`, `cost.cjs`, `needle.cjs`.
 - **D796 `finder`, green 12-24:** `bench.js find` covers tools and helpers too (`…/p-d796-finder-A_2026-12-24.md`). Open: `swap` as a command that writes.
 - **L405 `paddock`, handed on 12-24, green:** the race circuit's pits, main stand and paddock in `app/home/world/areas/circuit_pits/` (`layout.js` is the frame: x along the straight from the start line at world (-2000, -5697), +z the pit side; `plan.js` `BESIDE.circuit_pits`). Hand-back `…/p-l405-paddock-A_2026-12-24.md` (branch `a-l405-rec` until the land); builder `a-l405-paddock` at 48632b2 on 6ba801d. Open: the land is not cut for it (`PAD`, `TUNNEL`); O's track replaces the asphalt stand-in (`paddock.js` `FLOORS`); beyond 1,100 m it has no shadow and no lit floor. Scripts in `C:/consonance-scratch/a-l405-paddock-out/`: `shoot.mjs`, `look.sh` (a look tree on another seat's land), `check.mjs`, `load.mjs`, `ground.mjs`, `guard.cjs`.
 - **L405 `town`, green 12-24:** LAST GAS filled out (`areas/stops/town_more.js`); the stops' lamplight on the sand mended (`kit/shadow.js` `skip`). `…/p-l405-town-A_2026-12-24.md`; `a-l405-town` at f120d7f. Open: the street lamps' light (`roadside/glow.js`) ends at a yard's edge; beyond 420 m the wind pump has no wheel.
