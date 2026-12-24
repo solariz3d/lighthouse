@@ -16,3 +16,4 @@
 - An opening of the joined branch takes 125 to 135 s until every place stands.
 - Exit 0 is not a pass: look at the picture.
 - T-180 files are CRLF on disk. No Python on D.
+- The map gate reads from the packet's BASE: a branch built on another unlanded one needs that one's new files in its MAP.md lines too. Twice now.
