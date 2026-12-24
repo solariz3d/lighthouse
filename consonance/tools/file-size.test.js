@@ -13,10 +13,10 @@ const ROOT = path.join(__dirname, '..', '..');
 const LONG = 3000;
 /** Each file that may be over LONG: [the most lines it may have, why that number]. */
 const LIMITS = {
-  'consonance/src-tauri/src/delivery.rs': [11316, 'its size when the numbers began, 2026-12-22'],
+  'consonance/src-tauri/src/delivery.rs': [11362, '46 more on 2026-12-24: a pane with nothing waiting gets only the watch on its input box, instead of the whole round'],
   'consonance/src-tauri/src/intake.rs': [9232, 'its size when the numbers began, 2026-12-22'],
   'consonance/src-tauri/src/mcp.rs': [7931, 'its size when the numbers began, 2026-12-22'],
-  'consonance/src-tauri/src/seats.rs': [5649, '11 more on 2026-12-24: the lap ledger is parsed again only when it has changed, in the watch that reads it; and a key he types is noted (unsent.rs)'],
+  'consonance/src-tauri/src/seats.rs': [5665, '27 more on 2026-12-24: the lap ledger is parsed again only when it has changed, in the watch that reads it; a key he types is noted (unsent.rs); and a settled screen is read once'],
   'consonance/src-tauri/src/graph.rs': [4616, 'its size when the numbers began, 2026-12-22'],
   'consonance/src-tauri/src/cochlea.rs': [4061, 'its size when the numbers began, 2026-12-22'],
   'consonance/src-tauri/src/main.rs': [4030, '29 more on 2026-12-24: the bottom line counts on one thread and seldom, beside the thread that sends it'],

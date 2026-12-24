@@ -365,6 +365,9 @@ const ACKNOWLEDGED_DEPARTURES = [
    'renamed: exo_memory/loop/leads_d759_closing_2026-12-22.md, in the same commit, with more items added to it'],
   ['exo_memory/loop/leads_lap2_gates_2026-12-22-D.md', '9ec75914f', 506,
    'renamed: exo_memory/loop/leads_d759_gates_2026-12-22.md, in the same commit, joined there by the list "warm"'],
+  // Added 2026-12-24 by pane R (D800): the lap was cut anew in the commit that deleted it.
+  ['exo_memory/loop/packet_d799_show_2026-12-24.md', 'd6397c2a2', 4789,
+   'withdrawn before dispatch: the lap no longer made pictures to judge first but landed its roads, and packet_d799_land and packet_d799_top came in the same commit'],
 ];
 
 // THE ACKNOWLEDGED SIMILARITY-ONLY RENAMES. These are not forgetting (the content is still on the path), but the evidence is weaker than a

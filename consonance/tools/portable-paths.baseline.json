@@ -2,7 +2,7 @@
   "_": "Exemption list for portable-paths.js. Every entry is a site that EXISTS today. A site not listed here fails the guard. Removing a site from the code and re-running --update is always welcome; adding one requires a deliberate --update and shows up in the diff.",
   "generated_by": "node consonance/tools/portable-paths.js --update",
   "counts": {
-    "BENIGN-TEST": 537,
+    "BENIGN-TEST": 540,
     "BENIGN-FIXTURE": 15,
     "REVIEW": 8,
     "DISGUISED": 15,
@@ -118,6 +118,27 @@
       "verdict": "BENIGN-TEST",
       "text": "const PANE_CWD = 'C:\\\\panes\\\\sibling-test';",
       "key": "consonance/hooks/findings-return.test.js\u0000const PANE_CWD = 'C:\\\\panes\\\\sibling-test';\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/gate-front.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert.deepStrictEqual(await all('delete', ['Remove-Item -Recurse -Force \"C:\\\\a\\\\\"', 'ri x -r'], o), want(['Remove-Item -Recurse -Force \"C:\\\\a\\\\\"', 'ri x -r'], 'stopped'));",
+      "key": "consonance/hooks/gate-front.test.js\u0000assert.deepStrictEqual(await all('delete', ['Remove-Item -Recurse -Force \"C:\\\\a\\\\\"', 'ri x -r'], o), want(['Remove-Item -Recurse -Force \"C:\\\\a\\\\\"', 'ri x -r'], 'stopped'));\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/gate-front.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "assert.deepStrictEqual(await all('push', ['git add .; if ($?) { git push }', 'Set-Location \"C:\\\\a\\\\\"; git push origin \"a b\"'], o), want(['git add .; if ($?) { git push }', 'Set-Location \"C:\\\\a\\\\\"; git push origin \"a b\"'], 'stopped'));",
+      "key": "consonance/hooks/gate-front.test.js\u0000assert.deepStrictEqual(await all('push', ['git add .; if ($?) { git push }', 'Set-Location \"C:\\\\a\\\\\"; git push origin \"a b\"'], o), want(['git add .; if ($?) { git push }', 'Set-Location \"C:\\\\a\\\\\"; git push origin \"a b\"'], 'stopped'));\u0000#1"
+    },
+    {
+      "file": "consonance/hooks/gate-front.test.js",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const PUSH = ['git push', 'git -C /c/x push origin main', 'cd /c/x && git push 2>&1 | tail -3', 'A=1 git push', 'if true; then git push; fi', '(cd x; git push)', 'echo \"$(cd \"a b\" && git push)\"', \"cat > a <<'EOF'\\nit's\\nEOF\\ngit push\", 'git -c a.b=\"c d\" push', \"echo 'C:\\\\'; git push origin 'a b'\", \"# don't\\ngit push 'a b'\", 'timeout 60 git push'];",
+      "key": "consonance/hooks/gate-front.test.js\u0000const PUSH = ['git push', 'git -C /c/x push origin main', 'cd /c/x && git push 2>&1 | tail -3', 'A=1 git push', 'if true; then git push; fi', '(cd x; git push)', 'echo \"$(cd \"a b\" && git push)\"', \"cat > a <<'EOF'\\nit's\\nEOF\\ngit push\", 'git -c a.b=\"c d\" push', \"echo 'C:\\\\'; git push origin 'a b'\", \"# don't\\ngit push 'a b'\", 'timeout 60 git push'];\u0000#1"
     },
     {
       "file": "consonance/hooks/gate-mode.test.js",
