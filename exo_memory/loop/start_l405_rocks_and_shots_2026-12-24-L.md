@@ -42,3 +42,26 @@ The sheet of 8 rocks. The stills with the rolling clips. Older, still with him: 
 
 TIER: 1 just do it. 2, 3, 4 check it — seen at once: yes; cheap to undo: yes. 5 check it — seen at once: partly; cheap to undo: yes, it is a branch.
 Everything pushed or bundled by 07:30; the laptop goes off at 08:00.
+
+## Added 01:12: all at once, and faster (this changes the order, not pieces 2 to 5)
+**HIS, 01:10:** "remember we have to go through 80% weekly usage from now to friday 4pm so we have room to go ham with swarming, just dont burn out my laptop"
+**HIS, 01:11,** on my plan of two and a half hours for shots and rocks, and then the land: "that takes too long dont you think?" Yes.
+
+**Every builder starts now, on a short packet.** Nothing waits for a join that does not need it. **Each builder uses helpers** for its reading, its variants and its second look, two or three at once, each with its own files.
+
+| | new piece | must | base |
+|---|---|---|---|
+| 6 | **The new land joined for the hub, on a branch, beside the rest:** the lake and stars (`origin/p-d765-joined`), aqueduct a (`d-nine/e-d781-aqueduct`), T-180 main's walk. I tried the merges at 01:10: one clash in `outside/desert.js` with the lake, one in `CHANGELOG.md` with main, none with the aqueduct | `loop/map_land_to_main_2026-12-23.md`, points 2, 3 and 5; tests of the files it touches, once; paced flights against 70e0964, once | `d-two/p-d780-newland` |
+| 7 | **The small hitches, by reading only:** one helper a suspect, over `loop/map_d792_walk_hitches_2026-12-23.md` and today's code. A ranked list, each with the line and the figure that would prove it. His next walk on this laptop writes the log to hold it against: `%APPDATA%/com.solariz3d.t180-track-builder/input-late.log`, lines with `"what":"frames"`; none there yet at 01:10 | every suspect names what would show it is not the one | T-180 main |
+| 8 | **The Ring and its palms made light enough,** a plan only: 478 thousand triangles near against 250 (`handback/p-d786-landing-R_2026-12-23.md`, "The gap") | what goes, what it saves, what he would see | the new land |
+
+- **Piece 6 is a branch.** It goes on main and on his machine only after his word: asked at 01:10, not answered.
+- Seam: 6 and the rocks' piece 5 both edit `outside/desert.js`. Piece 6 hands its join on first; 5 takes it as its base.
+
+**When he should see something** (my aim, not a promise): the sheet of 8 rocks by 01:45; the stills of the standing shots by 02:15, the rolling clips after them; the joined land's flights by 02:45. A page goes to him when it is ready, not when its lap is.
+
+**The laptop.** Read at 01:10: 20 of 32 GB free, processor 15 %, card 41 degrees, on mains.
+- Helpers read, write and plan as they like. **What heats it is counted:** builds, browser runs, Blender. All go through `heavy-run.js`, below normal priority, its two slots and no more; one browser or Blender run at a time on the card.
+- Before a run on the card: `nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader`. At 80 or over (my figure), wait until it is under 70.
+- **No browser and no Blender while `t180-track-builder.exe` or `acs.exe` runs:** he is trying the hub tonight. Read and write meanwhile.
+- One test run a change, only the files it touches.
