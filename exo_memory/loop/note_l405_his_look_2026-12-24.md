@@ -130,3 +130,4 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 
 ## 07:12, the Ring's light redone, on The Ring
 - His 07:04 and 07:05 (`map_l405_worlds_light_2026-12-24.md`, "the Ring up close"). Mine, `lib-l405-ringshade` 47bf9ee4 on B's 9a3180c6: real shadow from the cars, walls and palms, the shaded side in shade. Pictures `C:/consonance-scratch/lib-l405-light-out/rs/two/`, at the game's own brightness. Waits for his look. B's soft dark comes on top. Frame time not measured; no test run.
+- 07:15 both halves joined, `lib-l405-ringshade` 09f1391b (B's soft dark 97796361, kept in the mesh; my sun shadows). Pictures `C:/consonance-scratch/lib-l405-light-out/rs/three/`, on The Ring. The Ring's two test files 33 of 33, run once. Frame not measured. Waits for his look.
