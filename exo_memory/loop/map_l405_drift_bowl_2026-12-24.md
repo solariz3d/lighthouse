@@ -35,3 +35,6 @@ Lines: `loop/map_l405_drift_bowl_lines_2026-12-24.json`, picture `research/scrat
 All on nearly flat ground, 4 to 17 m.
 
 **Wrong if** he drives the lap and finds one way through it, not four; or the big corner feels like a car park's edge; or he has to leave the tar to get on to the race track.
+
+## His answer to the first sketch, 07:33
+"drift circuit is ok, it should fill in more the land closer to the shape of the canyon, and keep distance from the solar farm" · "be tighter and smaller turns but taking up the same size". **The first sketch is overtaken;** its table above stands as history.
