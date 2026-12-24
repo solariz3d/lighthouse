@@ -20,12 +20,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 
-## State, 12-24 17:15 D (he is away till about 23:00; the board before this)
+## State, 12-24 18:00 D (he is away till about 23:00; the board before this)
 - **The day's order:** loop/map_the_world_between_2026-12-24.md, "The day's order". D798 speed → D799 drift track and roads (his yes 13:07) → D801 the world between (free hand) → a second speed pass → Assetto only if the hub is no slower than after D798, research first (map_first_assetto_test). Last install about 22:30; 23:00 nothing runs.
-- **D798 + D803 + D802's sound:** Harmonia is landing them (one-line mirror mend, ruling_mirror_line). D798 lands although the hub camera is no quicker (my 15:58). Its two costs (places stand 50 s later, second drive rougher) go to the second speed pass.
-- **D799:** P's `p-d799-land` a6500850 is GREEN. E times it: hub and drive inside the spread, the GATE 2.6 → 3.25 ms, 163 more draws. E names the piece; I decide before it lands. E asks before any new hold.
-- **D801:** all seven stretches GREEN, pass rung, NOT to be landed branch by branch. **D805** (make805.cjs): `join` (A, all four branches on P's land, one look) and `yard` (P). Harmonia lands D801 by way of D805. New pictures: 2.48 MB was left for all.
-- **D804 music:** built, GREEN; red was my list (`tauri.conf.json`), registered again 17:1x, B only hands on again. Lands last. His ears' page: b-d804-out/ears/index.html.
+- **D798 + D803 + D802's sound:** installed (T-180 main 77935f37). **D807** (make806.cjs) is the second speed pass begun on main: `stand` (O: 50 s later until every place stands, rougher second drive), `card` (C: the hub's plants).
+- **D799:** E's HOLD; my ruling: mend, no road out. **D806:** `mend` (P, landdraw.js) → `gate` (E, bar 2.7 ms); `bench` (E, two reds). Harmonia lands D799 with the mend when `gate` is GREEN.
+- **D801:** lands after D799 by way of **D805**: `yard` P GREEN (8466784337), `join` A running. One install may carry D799, D801, D804.
+- **D804 music:** Harmonia pushes it now, installs it with the maps. His ears' page: b-d804-out/ears/index.html.
 - **Last in line:** the world inside the track builder, for him to draw his track in (his 13:43): loop/map_draw_in_the_world_2026-12-24.md. One pane; opens when the Assetto test is done, or ahead of it if the speed gate holds Assetto back.
 - **His PC (his 13:30):** `node C:/consonance-scratch/main-day/pcwatch.cjs` as a background job of mine until 23:05; it ends when a limit is passed: ring the slot's holder to stop, start it again. **After I go fresh, start it again.** `live.cjs` beside it shows who moves. In a timing hold I start no process: Read only.
 - Packets: head line `LAP: D765 — <piece> (graph D<n>)` (LAP.md:11); commit by literal paths.
