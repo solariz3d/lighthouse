@@ -32,7 +32,7 @@ His answers to the pages: `exo_memory/loop/note_l405_his_look_2026-12-24.md`, wr
    **The night** (`c-l405-night`, on `p-l405-land`): goes where the new land goes, when GREEN. He picked look B of two mocks at 02:19; on main only after his yes to the built one. Else the bundle; never pushed to T-180 as a branch. `c-l405-sky` stands on it (a dark oval in the star picture mended): take it with the night when GREEN; it needs no yes of its own.
    **The roads by rank** (`p-l405-roads`, on the Ring's branch): clean near the main roads, sandier far out, his 02:39. Head fceacff. They stand on `b-l405-ring`, so on main only with the Ring, and on his yes to their own page. Else the bundle.
 5. **The bundle for D:** what stands on the new land and did not land, as one git bundle from 7656298, with its sha256, on tonight's private page of solariz3d/t180-ai-driver (`l-to-d-private-2026-12-24`), beside the librarian's memories. Agree on the board who opens it. Read the shas back from it once.
-6. **The room:** the `*-l405-rec` branches on lighthouse main, and `c-l405-meter` (the app reads its processes seldom) with the Rust tests of what it touches. The app that runs stays up: the next start builds from main. It needs no yes of his.
+6. **The room:** the `*-l405-rec` branches on lighthouse main (A's and C's may carry a bench each, `consonance/benches/world/land-from-above` and `map-stills`: his 05:44 word), and `c-l405-meter` (the app reads its processes seldom) with the Rust tests of what it touches. The app that runs stays up: the next start builds from main. It needs no yes of his.
 7. MAP.md and changelog lines are in the hand-backs. Where D wrote there too, keep both sides.
 
 ## Checks

@@ -20,6 +20,7 @@ SPLIT: O the track, its line's feel and its edges, with two helpers; B all the g
 
 ## How
 - Worktree `C:/consonance-scratch/o-l405-circuit`, new branch `o-l405-circuit`, from your south loop's head with B's `b-l405-dive` 12a1312 in it, and `b-l405-floor` as soon as it is posted. Yours: `app/home/world/areas/circuit/` (new), and one line each where the network, the ranks and the areas' list call it. No push.
+- **The tower's board:** `TIMES` in `app/home/world/areas/circuit_pits/pits.js:175` still shows 1:35 for a lap; on 12.48 km a GT3 car needs about 4:00 and a T-180 about 2:15. Give the board times that fit the lap.
 - **B's bridge:** leave your road off the land 51 m to each side of the crossing (metre 7784 of the new lap) and give it a row in BRIDGES (over: 'road', own: 51), or the roadside's posts hang through the cutting.
 - **A's place** stands along the main straight in its own frame, `app/home/world/areas/circuit_pits/`, and moves with one row of the areas' plan: start line (-1950, -5940), racing towards (-2690, -5843), 5 m high. If A's row still has the old start when you take it in, change it.
 - **The land's file:** coarse ground wherever the road lies on the floor or on the shelf; the fine grid only at real cuts.
