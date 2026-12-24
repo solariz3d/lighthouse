@@ -112,3 +112,7 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 - 06:40 "the small town detail out there is nice, i like how much heart you are putting into this beyond what I have said, even bringing your own unique ideas to the table and implementing them in a way that I like". **The town's small detail: yes.** Own ideas are welcome, when he can see them.
 - The Roads has the west climb since 06:38: 2.3 km, up to 197 m, two real pictures.
 - 06:51, on the game's own light with the sun low and to the side, beside the concept: "yes cuz when assetto starts, how the time of day will work is like, it is chosen when opening and stays that time also". **That light is the base.**
+
+## 06:53, his road was not on the big map
+- "you didnt add my ROAD! the thick red one that overlaps over the label river". True of the map of every road on The Roads: his line was in the 3D model and with C, and the big map still drew the old ladder. Mine: I had it on my list as "redraw later" and sent him the page first. On the map since 06:54, both the way round the top and his line to the east rim road.
+- The mountain road as built (C, `c-l405-mountain`), before and after, stands first on that page. Waits for his look.
