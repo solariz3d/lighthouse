@@ -1,0 +1,29 @@
+tiles 591 -> 645; roads 68 -> 75
+MOVED gate track: line 1396.01, height 0.00, ground 0.19 at -457,1599
+MOVED to the solar farm: line 369.31, height 0.00, ground 1.63 at -2227,748
+MOVED the gooseneck: line 0.00, height 1.13, ground 1.13 at 3036,-3365
+65 roads stand as they did; gone: none
+19 pads and areas stand as they did
+gate track begins on the round place, step -0.15, ground under it 0.00  (-114, 424)
+gate track ends on rim road, step -0.15, ground under it 0.00  (-460, 1623)
+the road north begins on rim road, step 0.29, ground under it 0.44  (-430, 1653)
+the road north ends on gate track, past the ring, step 0.15, ground under it 0.15  (-594, 2324)
+gate track, past the ring begins on the road north, step -0.15, ground under it 0.00  (-594, 2324)
+gate track, past the ring ends 393.05 m short of behind the stands, step 0.00, ground under it 0.00  (-717, 2995)
+to the solar farm begins on to the east climb, step -0.19, ground under it 0.00  (-1789, 687)
+to the solar farm ends 889.71 m short of to the east climb, step 6.59, ground under it 0.00  (-3069, 652)
+to the east climb begins on rim road, step 0.21, ground under it 0.36  (-1410, 610)
+to the east climb ends on the east climb, step 0.00, ground under it 0.15  (-3329, 1682)
+the east climb begins on to the east climb, step 0.00, ground under it 0.15  (-3329, 1682)
+the east climb ends 863.22 m short of to the east climb, step 189.30, ground under it 0.15  (-3200, 2540)
+the gooseneck begins 305.13 m short of gooseneck, round before the gate, step 0.00, ground under it 0.00  (3058, -3318)
+the gooseneck ends on the south loop, step 0.42, ground under it 0.57  (-565, -5400)
+race circuit, main gate begins on the south loop, step 0.00, ground under it 0.17  (-1849, -5554)
+race circuit, main gate ends 234.20 m short of the south loop, step -0.26, ground under it 0.15  (-1929, -5781)
+race circuit, lorry gate begins on the south loop, step 0.00, ground under it 0.19  (-1502, -5652)
+race circuit, lorry gate ends 192.90 m short of the south loop, step -1.45, ground under it 0.15  (-1642, -5819)
+race circuit, back gate begins on the south loop, step 0.00, ground under it 0.17  (-3750, -4791)
+race circuit, back gate ends 320.58 m short of the south loop, step 10.01, ground under it 0.16  (-3996, -5070)
+his eastlink: 36.81 m off at most (-3422,1617), 10.00 on average, 104 points
+his townlink: 2.66 m off at most (-453,1779), 0.90 on average, 17 points
+his panels: 21.82 m off at most (-3037,717), 1.84 on average, 57 points

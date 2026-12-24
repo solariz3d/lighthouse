@@ -1,0 +1,143 @@
+TAP version 13
+# (node:25772) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/p-d794-join/app/home/world/areas/plan.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\consonance-scratch\\p-d794-join\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: every post stands on the ground and no kerb or gutter hangs over it, and one post 6 cm up is found, on the slope
+ok 1 - every post stands on the ground and no kerb or gutter hangs over it, and one post 6 cm up is found, on the slope
+  ---
+  duration_ms: 579.8224
+  type: 'test'
+  ...
+# Subtest: the rail and the kerb stand at one height over the drawn road, and a rail shifted a row is found, on the slope
+ok 2 - the rail and the kerb stand at one height over the drawn road, and a rail shifted a row is found, on the slope
+  ---
+  duration_ms: 298.7863
+  type: 'test'
+  ...
+# Subtest: pieces meet each other and the bridges with no gap, and 1 cm is found, on the slope
+ok 3 - pieces meet each other and the bridges with no gap, and 1 cm is found, on the slope
+  ---
+  duration_ms: 1.3318
+  type: 'test'
+  ...
+# Subtest: nothing stands on any road's tar, and a gutter 30 cm in is found, on the slope
+ok 4 - nothing stands on any road's tar, and a gutter 30 cm in is found, on the slope
+  ---
+  duration_ms: 237.0952
+  type: 'test'
+  ...
+# Subtest: every fall over 2 m has a rail at its full height, and one cut out is found, on the slope
+ok 5 - every fall over 2 m has a rail at its full height, and one cut out is found, on the slope
+  ---
+  duration_ms: 6.1934
+  type: 'test'
+  ...
+# Subtest: every gutter runs down all the way, and one flat metre is found, on the slope
+ok 6 - every gutter runs down all the way, and one flat metre is found, on the slope
+  ---
+  duration_ms: 2.2333
+  type: 'test'
+  ...
+# Subtest: triangles and draws stay under the table, and posts doubled are found, on the slope
+ok 7 - triangles and draws stay under the table, and posts doubled are found, on the slope
+  ---
+  duration_ms: 5.0615
+  type: 'test'
+  ...
+# the fullest square: 9534 triangles in 3 materials near, 408 in 2 far
+# Subtest: a kerb stands along the drive and its circles and no other road, closed at both ends, on the slope
+ok 8 - a kerb stands along the drive and its circles and no other road, closed at both ends, on the slope
+  ---
+  duration_ms: 1.3139
+  type: 'test'
+  ...
+# Subtest: every post stands on the ground and no kerb or gutter hangs over it, and one post 6 cm up is found, on the finished land
+ok 9 - every post stands on the ground and no kerb or gutter hangs over it, and one post 6 cm up is found, on the finished land
+  ---
+  duration_ms: 7164.3639
+  type: 'test'
+  ...
+# Subtest: the rail and the kerb stand at one height over the drawn road, and a rail shifted a row is found, on the finished land
+ok 10 - the rail and the kerb stand at one height over the drawn road, and a rail shifted a row is found, on the finished land
+  ---
+  duration_ms: 4197.6311
+  type: 'test'
+  ...
+# Subtest: pieces meet each other and the bridges with no gap, and 1 cm is found, on the finished land
+ok 11 - pieces meet each other and the bridges with no gap, and 1 cm is found, on the finished land
+  ---
+  duration_ms: 4.0344
+  type: 'test'
+  ...
+# Subtest: nothing stands on any road's tar, and a gutter 30 cm in is found, on the finished land
+ok 12 - nothing stands on any road's tar, and a gutter 30 cm in is found, on the finished land
+  ---
+  duration_ms: 5205.9005
+  type: 'test'
+  ...
+# Subtest: every fall over 2 m has a rail at its full height, and one cut out is found, on the finished land
+ok 13 - every fall over 2 m has a rail at its full height, and one cut out is found, on the finished land
+  ---
+  duration_ms: 326.4797
+  type: 'test'
+  ...
+# Subtest: every gutter runs down all the way, and one flat metre is found, on the finished land
+ok 14 - every gutter runs down all the way, and one flat metre is found, on the finished land
+  ---
+  duration_ms: 7.8218
+  type: 'test'
+  ...
+# Subtest: triangles and draws stay under the table, and posts doubled are found, on the finished land
+ok 15 - triangles and draws stay under the table, and posts doubled are found, on the finished land
+  ---
+  duration_ms: 15.2149
+  type: 'test'
+  ...
+# the fullest square: 31708 triangles in 2 materials near, 940 in 1 far
+# Subtest: a kerb stands along the drive and its circles and no other road, closed at both ends, on the finished land
+ok 16 - a kerb stands along the drive and its circles and no other road, closed at both ends, on the finished land
+  ---
+  duration_ms: 1.2416
+  type: 'test'
+  ...
+# Subtest: rock and blocks guard a drop on a road cut through rock, and the same road without them is found, on the finished land
+ok 17 - rock and blocks guard a drop on a road cut through rock, and the same road without them is found, on the finished land
+  ---
+  duration_ms: 18.2375
+  type: 'test'
+  ...
+# Subtest: no rail stands in front of a wall, and the rail as it would be laid without walls is found, on the finished land
+ok 18 - no rail stands in front of a wall, and the rail as it would be laid without walls is found, on the finished land
+  ---
+  duration_ms: 66.3112
+  type: 'test'
+  ...
+# 3833 m of rail on the mountain road, 3866 without this rule
+# Subtest: a lamp lights a flat face as it lights the road, a face toward it more, and one that looks away hardly at all
+ok 19 - a lamp lights a flat face as it lights the road, a face toward it more, and one that looks away hardly at all
+  ---
+  duration_ms: 0.5153
+  type: 'test'
+  ...
+# Subtest: a road with a kerb has no rail before its bridge where the land hardly falls, a road without one has
+ok 20 - a road with a kerb has no rail before its bridge where the land hardly falls, a road without one has
+  ---
+  duration_ms: 2.9212
+  type: 'test'
+  ...
+# Subtest: a rail whose danger is over goes into the ground, and one that must stop where the land still falls ends in a plate
+ok 21 - a rail whose danger is over goes into the ground, and one that must stop where the land still falls ends in a plate
+  ---
+  duration_ms: 3.5558
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18686.4269
