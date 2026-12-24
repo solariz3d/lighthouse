@@ -1,0 +1,7 @@
+walk1-B: 2560x1440 at 2026-12-21T12:00:00, 14 installed cars, drawn at 2560x1440; open in 125.8 s
+  hub: median 4.5 p95 4.8 longest 7.4; lows 1% 5.52 (181/s) 0.1% 6.8 (147/s); script own 4.1 (with waiting 4.3, tick 0), card 4.71, browser 6.9: card; halves 4.5,4.5; 765 draws, 5.32 M; card load 100 % at 2782
+  walk: median 2.6 p95 4.2 longest 8.4; lows 1% 4.99 (200/s) 0.1% 6.74 (148/s); script own 2.3 (with waiting 2.5, tick 0), card 2.61, browser 4.08: card; halves 2.7,2.5; 485 draws, 3.59 M; card load 96 % at 2750
+  lap: median 1.9 p95 3.8 longest 21.4; lows 1% 9.45 (106/s) 0.1% 13.98 (72/s); script own 1.4 (with waiting 1.8, tick 0), card 0.91, browser 1.75: the browser between them (script the longer); halves 2,1.7; 593 draws, 3.57 M; card load 64 % at 2775
+  hub, at the end: median 4.5 p95 4.8 longest 6.5; lows 1% 5.39 (186/s) 0.1% 6.3 (159/s); script own 4.1 (with waiting 4.3, tick 0), card 4.72, browser 6.96: card; halves 4.5,4.5; 765 draws, 5.33 M; card load 100 % at 2779
+  memory, open: page 2342 MB (its card 0), drawing process 6474 MB, card held by it 3176 MB, whole card 4095 MB; script heap 1509, pictures 1092, shapes 50
+  memory, end:  page 2694 MB (its card 0), drawing process 6965 MB, card held by it 3296 MB, whole card 4196 MB; script heap 1740

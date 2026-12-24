@@ -1,0 +1,50 @@
+e-d798-timing: the cost sheet, 20 frames a row
+  the drive to the Ring, at a driver's height: 46 rows
+## the drive to the Ring, at a driver's height
+nothing off: script 5.85 ms, card 3.74 ms, whole frame 13.60 ms; 1293 draws, 7.10 M triangles
+switching off nothing moved it by: script 0.45, card 0.15, whole 0.65 ms
+
+| switched off | script ms | card ms | whole frame ms | draws | triangles | shapes MB |
+|---|---|---|---|---|---|---|
+| plants: the desert's | 0.85 | 0.76 | 2.20 | 135 | 1.12 M | 6.4 |
+| the land | 1.05 | 0.18 | 1.90 | 207 | 1.19 M | 241.6 |
+| the mirror under the cars | 1.65 | 0.09 | 1.70 | 208 | 1.38 M | 0.0 |
+| the roads | 0.60 | 0.10 | 1.60 | 106 | 0.23 M | 27.6 |
+| the cars | 1.25 | 0.07 | 1.55 | 208 | 1.38 M | 54.0 |
+| plants: the hub's own garden | 0.60 | 0.19 | 0.90 | 63 | 0.36 M | 44.3 |
+| area: circuit | 0.00 | -0.06 | 0.75 | 0 | 0 | 7.0 |
+| the building: walls and floor | 0.30 | 0.08 | 0.70 | 10 | 0.27 M | 11.3 |
+| the roadside: rails, signs, lamps, the Ring | 0.00 | 0.62 | 0.70 | 23 | 0.30 M | 110.0 |
+| the screen reflections (within the noise) | -0.05 | 0.11 | 0.55 | 6 | 6 | 0.0 |
+| shadows: the dark sheets laid under things (within the noise) | 0.45 | 0.01 | 0.55 | 8 | 0.04 M | 23.2 |
+| area: dam (within the noise) | 0.15 | 0.01 | 0.50 | 10 | 5858 | 28.3 |
+| area: nuclear (within the noise) | 0.20 | -0.04 | 0.50 | 0 | 0 | 23.8 |
+| area: grandstand (within the noise) | -0.10 | 0.00 | 0.45 | 0 | 0 | 1.4 |
+| area: base (within the noise) | 0.10 | 0.08 | 0.25 | 16 | 0.01 M | 1.4 |
+| area: lookout (within the noise) | 0.05 | 0.03 | 0.25 | 0 | 0 | 0.9 |
+| the mirror field (within the noise) | -0.10 | 0.04 | 0.25 | 1 | 0.04 M | 3.3 |
+| · its glass (within the noise) | -0.05 | 0.03 | -0.10 | 0 | 0 | 0.0 |
+| · its shapes (within the noise) | -0.05 | 0.01 | 0.35 | 1 | 0.04 M | 3.3 |
+| the solar farm's rows (within the noise) | -0.10 | 0.16 | 0.20 | 5 | 0.05 M | 2.5 |
+| · its glass (within the noise) | 0.15 | 0.02 | 0.00 | 0 | 0 | 0.0 |
+| · its shapes (within the noise) | -0.25 | 0.14 | 0.20 | 5 | 0.05 M | 2.5 |
+| area: solarfarm (within the noise) | 0.10 | 0.05 | 0.15 | 16 | 0.06 M | 16.8 |
+| area: farms (within the noise) | 0.05 | 0.00 | 0.10 | 0 | 0 | 38.1 |
+| area: solartower (within the noise) | -0.05 | 0.03 | 0.10 | 7 | 0.06 M | 15.5 |
+| area: lines (within the noise) | 0.30 | 0.01 | 0.10 | 88 | 0.06 M | 4.4 |
+| area: goose_plane (within the noise) | -0.15 | -0.01 | 0.10 | 2 | 4692 | 1.3 |
+| area: circuit_bridge (within the noise) | -0.15 | -0.11 | 0.00 | 2 | 1964 | 0.2 |
+| area: loop_bridge (within the noise) | -0.20 | 0.02 | -0.05 | 0 | 0 | 0.1 |
+| area: town_streets (within the noise) | 0.10 | -0.02 | -0.10 | 0 | 0 | 14.6 |
+| area: circuit_needle (within the noise) | 0.00 | 0.00 | -0.10 | 6 | 1832 | 0.4 |
+| area: circuit_view (within the noise) | 0.05 | 0.00 | -0.10 | 1 | 304 | 0.1 |
+| area: goose_gate (within the noise) | 0.00 | 0.02 | -0.15 | 2 | 5392 | 1.5 |
+| area: circuit_pits (within the noise) | 0.00 | -0.01 | -0.20 | 3 | 972 | 0.3 |
+| area: cave (within the noise) | 0.10 | 0.03 | -0.30 | 0 | 0 | 0.0 |
+| area: goose_boat (within the noise) | -0.30 | -0.02 | -0.40 | 2 | 4724 | 1.4 |
+| area: hidden (within the noise) | 0.05 | -0.04 | -0.45 | 0 | 0 | 0.0 |
+| the building: its roof (within the noise) | 0.25 | 0.04 | -0.60 | 24 | 0.09 M | 2.8 |
+| area: cliffs | -0.30 | -0.01 | -1.10 | 0 | 0 | 12.2 |
+
+heaviest: plants: the desert's, the land, the mirror under the cars
+results: C:\consonance-scratch\benches\frame-times\E\out\2026-12-24T19-33-42-329Z

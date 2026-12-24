@@ -1,0 +1,7 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+  hub: median 4.7 p95 5.1 longest 7.6; lows 1% 6.08 (164/s) 0.1% 7.5 (133/s); script own 4.3 (with waiting 4.6, tick 0), card 4.94, browser 7.44: card; halves 4.7,4.7; 765 draws, 5.32 M; card load 99 % at 2782
+  walk: median 2.7 p95 4.4 longest 8; lows 1% 5.19 (193/s) 0.1% 6.55 (153/s); script own 2.4 (with waiting 2.5, tick 0), card 2.72, browser 4.56: card; halves 2.8,2.6; 485 draws, 3.60 M; card load 99 % at 2753
+  road: median 2.5 p95 3.7 longest 162.5; lows 1% 15.51 (64/s) 0.1% 59.48 (17/s); script own 2 (with waiting 2.4, tick 0), card 1.55, browser 3.1: the browser between them (script the longer); halves 2.4,2.6; 777 draws, 3.65 M; card load 73 % at 2760
+  road, again: median 2.5 p95 3.7 longest 12.8; lows 1% 5.13 (195/s) 0.1% 7.09 (141/s); script own 1.9 (with waiting 2.4, tick 0), card 1.54, browser 2.06: the browser between them (script the longer); halves 2.5,2.5; 777 draws, 3.65 M; card load 79 % at 2762
+  lap: median 2.1 p95 4 longest 32.9; lows 1% 16.12 (62/s) 0.1% 23 (43/s); script own 1.6 (with waiting 2, tick 0), card 0.9, browser 1.87: the browser between them (script the longer); halves 2.1,2; 595 draws, 3.61 M; card load 58 % at 2784
+ended by its own clock

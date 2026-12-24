@@ -1,0 +1,43 @@
+From 1523edcca06b4d1709bbe300354fa11edd82f73c Mon Sep 17 00:00:00 2001
+From: solariz3d <trynabemlgzn@gmail.com>
+Date: Thu, 24 Dec 2026 13:56:06 -0600
+Subject: [PATCH] The desert's plants and stones are drawn after the solid
+ things
+
+three sorts by where a shape's own middle lies, and a list of copies lies in
+the middle of the hub to it, so the plants were lit before the walls that
+hide them. An order of their own, before the land's, spares that work; the
+picture is the same.
+
+Seat: E.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ app/home/world/hub/garden_wild.js | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/app/home/world/hub/garden_wild.js b/app/home/world/hub/garden_wild.js
+index 1b9d68e0..d20642ce 100644
+--- a/app/home/world/hub/garden_wild.js
++++ b/app/home/world/hub/garden_wild.js
+@@ -38,6 +38,9 @@ export const MASTERS = 5;   // how many master stones the desert is dealt from a
+ // they read as boulders on each of their sides at any size. A small stone may be any of the scans
+ export const SCANS = ['R1', 'R2', 'R3', 'R4', 'R5'], GREAT = ['R2', 'R3'];
+ export const SKIRT = 0.45;   // m: how high the sand gathers at a stone's foot, at most
++// DRAWN AFTER THE SOLID THINGS AND BEFORE THE LAND (outside/landdraw.js LAND_ORDER, 0.1). three sorts by where a shape's own middle lies, and to it every copy in a list
++// lies where the list does, in the middle of the hub: without an order of their own the plants were lit first and the walls drawn over them
++export const WILD_ORDER = 0.05;
+ export const HEAP = 0.6, LIE = 0.85;   // HEAP: the share of that height that is sand heaped to the stone, lit as the ground is. LIE: the share of a stone's box that its shade is as long and as wide as
+ 
+ // THE STONES' MASTERS FROM BLENDER: lays.json says how each can lie, and <id>.glb holds the stone, its lighter <id>_mid and its far <id>_far. Only their shapes are
+@@ -196,6 +199,7 @@ export function wildPlants({ seed = 51, keep = 90, list, stands, land, yAt, ligh
+     if (!job && d < STEP - EARLY) return;
+     const early = !job && d < STEP; held = early ? last : null; last = [x, z]; job = gathering(x, z); work(!early); };   // (one left behind unfinished is begun again from here, whole)
+   near[0].im.onBeforeRender = (_r, _s, camera) => seen(camera); job = gathering(0, 0); work(true); last = null;
++  for (const o of [...tiles.map((t) => t.im), ...near.map((e) => e.im)]) if (o.material === green[0] || o.material === green[1] || o.material === stone[0] || o.material === stone[1]) o.renderOrder = WILD_ORDER;
+   const tri = (g) => (g.index ? g.index.count : g.attributes.position.count) / 3;
+   return { counts: Object.fromEntries(Object.entries(at).map(([k, l]) => [k, l.length])), farTris: Math.round(kinds.reduce((n, k) => n + (k.green ? k.near : k.far || []).reduce((m, g, _, a) => m + (k.green ? leavesAt(g, GREEN) : tri(g)) * (k.farRows ? k.rows.filter(k.farRows) : k.rows).length / a.length, 0), 0)), nearTris: Math.round(near.reduce((n, e) => n + tri(e.shape) * e.cap, 0)),
+     stones: { masters: masters.map((m) => m.id), breaks: dealt.breaks, draws: group.children.filter((o) => o.material === stone[0] || o.material === stone[1]).length } };
+-- 
+2.40.0.windows.1
+

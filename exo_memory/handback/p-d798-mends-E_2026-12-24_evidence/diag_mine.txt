@@ -1,0 +1,30 @@
+heavy-run: waiting on c88002b1 pid 20400 (same pictures o-d798-hitches, since 2026-12-24T20:03:12.158Z) and fbf98f8e pid 15080 (map stills p-d799-bowl, since 2026-12-24T20:03:38.974Z) — all 2 slots are held
+heavy-run: waiting on c88002b1 pid 20400 (same pictures o-d798-hitches, since 2026-12-24T20:03:12.158Z) and 0845a868 pid 2608 (D799 roads: trial bake to scratch, since 2026-12-24T20:04:37.824Z) — all 2 slots are held
+heavy-run: waiting on c88002b1 pid 20400 (same pictures o-d798-hitches, since 2026-12-24T20:03:12.158Z) and 6fe15f0a pid 23768 (D798 memory: same, since 2026-12-24T20:05:57.862Z) — all 2 slots are held
+heavy-run: waiting on c88002b1 pid 20400 (same pictures o-d798-hitches, since 2026-12-24T20:03:12.158Z) and 6fe15f0a pid 23768 (D798 memory: same, since 2026-12-24T20:05:57.862Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 23872 (D798 memory: last, since 2026-12-24T20:07:34.739Z) and 4a000000 pid 14052 (D800 landing: 71 js files + cargo test side by side, since 2026-12-24T20:07:34.968Z) — all 2 slots are held
+heavy-run: waiting on 6fe15f0a pid 23872 (D798 memory: last, since 2026-12-24T20:07:34.739Z) and 4a000000 pid 14052 (D800 landing: 71 js files + cargo test side by side, since 2026-12-24T20:07:34.968Z) — all 2 slots are held
+heavy-run: waiting on a2122153 pid 12952 (D798 mends: mirror diagnosis 2, main, since 2026-12-24T20:09:56.549Z) and 4a000000 pid 14052 (D800 landing: 71 js files + cargo test side by side, since 2026-12-24T20:07:34.968Z) — all 2 slots are held
+heavy-run: waiting on 0845a868 pid 26952 (floor roads: install, since 2026-12-24T20:10:26.279Z) and 4a000000 pid 14052 (D800 landing: 71 js files + cargo test side by side, since 2026-12-24T20:07:34.968Z) — all 2 slots are held
+heavy-run: waiting on fbf98f8e pid 5384 (D799 bowl: trial bake, since 2026-12-24T20:11:12.309Z) and 4a000000 pid 14052 (D800 landing: 71 js files + cargo test side by side, since 2026-12-24T20:07:34.968Z) — all 2 slots are held
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+one2 patched say
+  first [0,426.535,false,false,"e783","PerspectiveCamera",[-11,1.7,41.2]]
+  first [0,426.535,false,false,"e783","PerspectiveCamera",[-11,1.7,41.2]]
+  first [0,426.535,false,false,"e783","PerspectiveCamera",[-11,1.7,41.2]]
+  first [0,426.535,false,false,"e783","PerspectiveCamera",[-11,1.7,41.2]]
+  {"what":"hub","draws":518,"inMirror":14,"cars":14,"pending":0,"failed":0,"drawn":true,"eye":[-11,1.7,41.2],"said":[21,426.535,false,false,"e783","PerspectiveCamera",[-11,1.7,41.2]]}
+  {"what":"hub, the old way","draws":518,"inMirror":14,"cars":14,"pending":0,"failed":0,"drawn":true,"eye":[-11,1.7,41.2],"said":[27,426.535,false,false,"e783","PerspectiveCamera",[-11,1.7,41.2]]}
+  {"what":"hub, again","draws":518,"inMirror":14,"cars":14,"pending":0,"failed":0,"drawn":true,"eye":[-11,1.7,41.2],"said":[33,426.535,false,false,"e783","PerspectiveCamera",[-11,1.7,41.2]]}
+  {"what":"drive 130","draws":625,"inMirror":14,"cars":14,"pending":0,"failed":0,"drawn":true,"eye":[-33.6,1.6,125.6],"said":[39,2.047,false,false,"e783","PerspectiveCamera",[-33.6,1.6,125.6]]}
+  {"what":"drive 160","draws":629,"inMirror":14,"cars":14,"pending":0,"failed":0,"drawn":true,"eye":[-41.4,1.6,154.6],"said":[45,1.175,false,false,"e783","PerspectiveCamera",[-41.4,1.6,154.6]]}
+  {"what":"drive 170","draws":629,"inMirror":14,"cars":14,"pending":0,"failed":0,"drawn":true,"eye":[-43.9,1.6,164.2],"said":[51,1.006,false,false,"e783","PerspectiveCamera",[-43.9,1.6,164.2]]}
+  {"what":"drive 180","draws":629,"inMirror":14,"cars":14,"pending":0,"failed":0,"drawn":true,"eye":[-46.5,1.6,173.9],"said":[57,0.871,false,false,"e783","PerspectiveCamera",[-46.5,1.6,173.9]]}
+  {"what":"drive 190","draws":629,"inMirror":14,"cars":14,"pending":0,"failed":0,"drawn":true,"eye":[-49.1,1.6,183.5],"said":[63,0.762,false,false,"e783","PerspectiveCamera",[-49.1,1.6,183.5]]}
+  {"what":"drive 200","draws":629,"inMirror":14,"cars":14,"pending":0,"failed":0,"drawn":true,"eye":[-51.7,1.6,193.2],"said":[69,0.671,false,false,"e783","PerspectiveCamera",[-51.7,1.6,193.2]]}
+  {"what":"drive 290","draws":627,"inMirror":14,"cars":14,"pending":0,"failed":0,"drawn":true,"eye":[-75,1.6,280.1],"said":[75,0.28,true,true,"e783","PerspectiveCamera",[-75,1.6,280.1]]}
+  {"what":"drive 160","draws":629,"inMirror":14,"cars":14,"pending":0,"failed":0,"drawn":true,"eye":[-41.4,1.6,154.6],"said":[81,1.175,false,false,"e783","PerspectiveCamera",[-41.4,1.6,154.6]]}
+  {"what":"hub, after the drive","draws":518,"inMirror":14,"cars":14,"pending":0,"failed":0,"drawn":true,"eye":[-11,1.7,41.2],"said":[87,426.535,false,false,"e783","PerspectiveCamera",[-11,1.7,41.2]]}
+  FAULT warn: The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127
+  FAULT warn: THREE.MeshPhysicalMaterial: The "iridescenceThicknessRange" property has been replaced by "iridescenceThicknessMinimum" and "iridescenceThicknessMaximum".
+  FAULT warn: the desert's stones: 8 of 11486 found no look that a neighbour had not taken
