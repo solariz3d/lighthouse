@@ -1,0 +1,1 @@
+import fs from 'node:fs'; const d = JSON.parse(fs.readFileSync('data.json')); for (const k in d.V) d.V[k] = d.V[k].map((v) => +v.toFixed(1)); fs.writeFileSync('index.html', fs.readFileSync('page.html', 'utf8').replace('__DATA__', () => JSON.stringify(d)));

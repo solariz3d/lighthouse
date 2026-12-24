@@ -1,0 +1,68 @@
+diff --git a/app/home/world/outside/desert.js b/app/home/world/outside/desert.js
+index 1540206..75183a2 100644
+--- a/app/home/world/outside/desert.js
++++ b/app/home/world/outside/desert.js
+@@ -83,7 +83,7 @@ export async function buildDesert({ scene, toSun: toSunV, seed = 51, keep = 90,
+     let c = mix(air.plain(d), C('zen'), pow(smoothstep(0.0, 0.55, el), float(0.7)));
+     c = c.add(air.glow(d)).add(C('glow').mul(smoothstep(0.99975, 0.9999, cs).mul(U.disc)));
+     const n = thinOf(d), cover = coverOf(n, el), edge = smoothstep(0.5, 0.2, n).mul(pow(cs, float(3)));
+-    const clDay = mix(C('cShade'), C('cLit'), cs.mul(0.6).add(0.4)).add(C('glow').mul(edge).mul(0.8)), clNight = vec3(0.05, 0.035, 0.03).mul(0.9).add(0.004);
++    const clDay = mix(C('cShade'), C('cLit'), cs.mul(0.6).add(0.4)).add(C('glow').mul(edge).mul(0.8)), clNight = vec3(0.017, 0.022, 0.034);
+     c = mix(c, mix(clDay, clNight, nK), cover);
+     const clear = float(1).sub(cover).mul(nK);
+     return c.add(lights(d).mul(smoothstep(0.02, 0.3, el)).mul(clear));
+@@ -111,7 +111,7 @@ export async function buildDesert({ scene, toSun: toSunV, seed = 51, keep = 90,
+   // the building's own shadow, asked of the building: whole to HUB_NEAR, gone by HUB_FAR
+   const underHub = (P, N) => (hubSun ? mix(hubSun(P, N), float(1), smoothstep(HUB_NEAR, HUB_FAR, length(P.xz))) : float(1));
+   const lit = (alb, N, P = positionWorld, s = shadeOf(P)) => {
+-    return alb.mul(air.amb(N, s).add(C('sunCol').mul(U.oSun).mul(dot(N, toSun).max(0)).mul(s.x).mul(underHub(P, N)))); };
++    return alb.mul(air.amb(N, s).add(C('sunCol').mul(U.oSun).mul(dot(N, toSun).max(0)).mul(s.x).mul(underHub(P, N))).add(vec3(1, 0.62, 0.3).mul(nK).mul(0.46).mul(exp(length(P.xz).sub(46).max(0).mul(-1 / 26))).mul(N.y.max(0).mul(0.7).add(0.3)).mul(smoothstep(40, 6, P.y)))); };
+   const basic = () => { const m = new THREE.MeshBasicNodeMaterial(); m.setupEnvironment = () => null; owned.push(m); return m; };
+   const tone = () => hash(attribute('aIdx', 'uint').add(seed * 131));   // one random per instance, in [0, 1], by its index in its whole set
+ 
+diff --git a/app/home/world/outside/sky.js b/app/home/world/outside/sky.js
+index c33e6b2..318edd5 100644
+--- a/app/home/world/outside/sky.js
++++ b/app/home/world/outside/sky.js
+@@ -20,8 +20,8 @@ export const TODS = {
+     oSun: 3.4, oAmb: [0.42, 0.48, 0.58], cLit: [1.05, 1.03, 1.0], cShade: [0.52, 0.58, 0.7], night: 0 },
+   dusk: { el: 3, zen: [0.06, 0.1, 0.25], hor: [0.32, 0.28, 0.4], horSun: [1.0, 0.42, 0.16], glow: [1, 0.5, 0.22], disc: 22, fogK: 0.00038,
+     oSun: 2.7, oAmb: [0.2, 0.19, 0.27], cLit: [1.1, 0.55, 0.3], cShade: [0.24, 0.2, 0.3], night: 0.45 },
+-  night: { el: -15, zen: [0.0025, 0.004, 0.011], hor: [0.018, 0.02, 0.032], horSun: [0.018, 0.02, 0.032], glow: [0, 0, 0], disc: 0, fogK: 0.00036,
+-    oSun: 0, oAmb: [0.018, 0.02, 0.03], cLit: [0, 0, 0], cShade: [0, 0, 0], night: 1 },
++  night: { el: -15, zen: [0.0025, 0.004, 0.011], hor: [0.0058, 0.010, 0.0235], horSun: [0.0058, 0.010, 0.0235], glow: [0, 0, 0], disc: 0, fogK: 0.00036,
++    oSun: 0, oAmb: [0.0065, 0.0115, 0.025], cLit: [0, 0, 0], cShade: [0, 0, 0], night: 1 },
+ };
+ export const ANCHORS = [[-8, 'night'], [3, 'dusk'], [20, 'noon']];   // deg: where each set time holds exactly
+ const FIELDS = ['zen', 'hor', 'horSun', 'glow', 'disc', 'fogK', 'oSun', 'oAmb', 'cLit', 'cShade', 'night'];
+@@ -44,7 +44,7 @@ export function skyAt(el) {
+   return out;
+ }
+ 
+-export const MOON = [0.050, 0.064, 0.098];   // the full, high moon on a face square to it
++export const MOON = [0.068, 0.144, 0.318];   // the full, high moon on a face square to it
+ const ramp = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+ export function keyAt(l) {
+   if (l.elev > -1) { const k = skyAt(l.elev); return { dir: l.toSun, col: k.sunCol.map((c) => c * k.oSun * l.sunUp), moon: false }; }
+@@ -57,7 +57,7 @@ const GROUND = [0.45, 0.25, 0.145], ROCK = [0.175, 0.108, 0.08], SPILL = 0.26;
+ export function airNodes({ float, vec3, dot, pow, exp, mix }, U) {
+   const C = (k) => vec3(U[k]), toSun = vec3(U.toSun), toSky = vec3(U.toSky || U.toSun);
+   const glow = (d) => { const cs = dot(d, toSky).max(0); return C('glow').mul(pow(cs, float(9)).mul(0.55).add(pow(cs, float(90)).mul(1.4))); };
+-  const plain = (d) => mix(C('hor'), C('horSun'), pow(dot(d, toSky).mul(0.5).add(0.5), float(4))).add(vec3(0.05, 0.035, 0.03).mul(U.night).mul(exp(d.y.max(0).mul(-14))));
++  const plain = (d) => mix(C('hor'), C('horSun'), pow(dot(d, toSky).mul(0.5).add(0.5), float(4))).add(vec3(0.003, 0.0055, 0.0105).mul(U.night).mul(exp(d.y.max(0).mul(-14))));
+   const amb = (N, s) => { const sky = C('oAmb').mul(s.y), sun = C('sunCol').mul(U.oSun);
+     const floor = vec3(...GROUND).mul(sun.mul(toSun.y.max(0)).mul(mix(float(SPILL), float(1), s.x)).add(sky));
+     return mix(floor, sky, N.y.mul(0.5).add(0.5)).add(vec3(...ROCK).mul(sun).mul(float(1).sub(s.y))); };
+diff --git a/app/home/world/roadside/index.js b/app/home/world/roadside/index.js
+index 4701c08..ca8611d 100644
+--- a/app/home/world/roadside/index.js
++++ b/app/home/world/roadside/index.js
+@@ -33,7 +33,7 @@ const { Fn, float, vec3, vec4, attribute, positionLocal, positionWorld, cameraPo
+ export const TILE = 960, SECTOR = 5760, PATCH = 240, CLOSE = 60, LIT = 320;   // m: PATCH, the squares of small things nobody sees past CLOSE: drain holes, grates; LIT, those of the light on the ground, which lies in the land's own fine triangles
+ // m from a square's own things: where near gives way to far, or to nothing; and where the far ones go too
+ export const NEAR = { steel: 200, lens: 200, stone: 400, concrete: 400, land: 400, net: 150, sheet: 200, light: Glow.SPILL.far, shade: BridgeShade.SEEN }, GONE = { sheet: Signs.FAR.sign.gone };
+-const POWER = 1.1, POLE = 0.5, ORDER = { land: LAND_ORDER, light: 0.4, shade: 0.9 }, NIGHTLY = ['light'];   // the lamps' strength; how much darker a pole is than a rail
++const POWER = 2.4, POLE = 0.5, ORDER = { land: LAND_ORDER, light: 0.4, shade: 0.9 }, NIGHTLY = ['light'];   // the lamps' strength; how much darker a pole is than a rail
+ 
+ // ---- arrays: put where they stand, cut by squares, joined ----
+ const WIDTH = { position: 3, normal: 3, uv: 2, aLamp: 4, aMark: 4, aNor: 4, aCover: 4, head: 4, head2: 4, aSpan: 4, aDeck: 4, aUnder: 4, aLie: 2, out: 1, corner: 2, power: 1 };

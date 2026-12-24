@@ -1,0 +1,3 @@
+// the shapes alone, in node: do they build, and how many triangles
+const R = 'file:///C:/consonance-scratch/lib-l405-stops/app/home/world/areas/stops/'; const { Works } = await import(R + 'parts.js');
+for (const n of ['west', 'town', 'east', 'motel']) { const w = new Works(), { lamps } = (await import(R + n + '.js')).make(w); let t = 0; for (const l of w.of.values()) for (const g of l) { const p = g.attributes.position; for (let i = 0; i < p.count * 3; i++) if (!Number.isFinite(p.array[i])) throw new Error(n + ' NaN'); t += p.count / 3; } console.log(n, 'triangles', Math.round(t), 'wears', w.of.size, 'lamps', lamps.length); }

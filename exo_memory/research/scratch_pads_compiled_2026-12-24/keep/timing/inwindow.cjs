@@ -1,0 +1,5 @@
+// the frames of a lap run inside a stretch of the wall clock: node inwindow.cjs <run> <from ISO> <to ISO>
+const j = require(`./${process.argv[2]}/lap.json`), ix = Object.fromEntries(j.frameFields.map((k, i) => [k, i])), a = Date.parse(process.argv[3]), b = Date.parse(process.argv[4]);
+const med = (l) => { const s = [...l].sort((x, y) => x - y); return s.length ? s[s.length >> 1] : 0; };
+const F = j.raw.frames.filter((r) => r[ix.drawn]).map((r) => [j.origin + r[ix.at], r[ix.gap], r[ix.lap]]), all = F.map((r) => r[1]), In = F.filter((r) => r[0] >= a && r[0] <= b);
+console.log(`${process.argv[2]}: frames ${new Date(F[0][0]).toISOString()} to ${new Date(F[F.length - 1][0]).toISOString()}; in the stretch: ${In.length} frames` + (In.length ? `, median gap ${med(In.map((r) => r[1])).toFixed(1)} (whole run ${med(all).toFixed(1)}), longest ${Math.max(...In.map((r) => r[1])).toFixed(1)}, over 25 ms: ${In.filter((r) => r[1] > 25).length} of ${F.filter((r) => r[1] > 25).length} in the whole run` : ''));

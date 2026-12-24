@@ -1,0 +1,4 @@
+// ed.cjs <tree> <edits.cjs>: exact replacements, each found once or the whole run stops with nothing written; a file's CRLF is kept
+const fs = require('fs'), path = require('path'), [tree, list] = process.argv.slice(2), out = new Map(); let bad = 0;
+for (const [f, was, now] of require(path.resolve(list))) { const p = path.join(tree, f), raw = out.get(p) ?? fs.readFileSync(p, 'utf8'), crlf = raw.includes('\r\n'), s = raw.replace(/\r\n/g, '\n'), n = s.split(was).length - 1; if (n !== 1) { console.error(`${f}: found ${n} times: ${was.slice(0, 90)}`); bad++; continue; } const t = s.replace(was, () => now); out.set(p, crlf ? t.replace(/\n/g, '\r\n') : t); }
+if (bad) process.exit(1); for (const [p, t] of out) fs.writeFileSync(p, t); console.log([...out.keys()].map((p) => path.relative(tree, p)).join('\n'));
