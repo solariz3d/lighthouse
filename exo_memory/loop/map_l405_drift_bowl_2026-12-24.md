@@ -74,3 +74,6 @@ All on nearly flat ground, 4 to 17 m.
 - **HIS:** "the track needs to be smoother where my hand was jagged, also more rumble shrimp" (strip)
 - **Now:** `drift_smooth_2026-12-24.json` (same 21 ways, x, z, width), `road.png`, made by `smooth.mjs`: the shake is out, the size of each bend stays; a way that ends on another lies on it and leaves it gently. Rumble strips on both edges wherever a bend is under 62 m, 47 stretches (before: under 26 m).
 - **For the builder:** where one way leaves another the line itself still turns sharply in some places (2 to 7 m, all in the west, inside or beside the other road's tar): round those corners of the tar by hand. Elsewhere 9 m or more.
+
+## 11:17: "holy shit too much rumble shrimp, maybe tone it down a little" (his)
+- **Rumble strips now:** the inside edge only, where a bend is under 44 m, about 3 m wide in the picture. None on the outside, none on the straight or the fast sweeps. This overtakes the "both edges" line above. The lines themselves have not changed.
