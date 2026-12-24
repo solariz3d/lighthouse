@@ -32,7 +32,7 @@ Marks: [A] [B] [C] [EOR] [P] [L] [3] = the seven files (list at the end). MINE =
    scripts, and they broke once in the night when the file became two halves. [P] [C]
 6. **Timing was about 33 scripts, 150 KB in one seat.** Most of it is missing settings on the bench that exists
    (`world/frame-times`), not new benches. [EOR] [B]
-7. **Eight more purposes are worth a bench and were named by nobody before tonight** (section 3).
+7. **Ten more purposes are worth a bench and were named by nobody before tonight** (section 3, items 6 to 15).
 8. **What seats do reuse, unasked, is a shared library.** Every picture script stands on the workshop's own opener
    (`benches/lib/hubworld.js`). "The seat did not reinvent the opening. It reinvented everything round it." [A]
 9. **Some of what is in these folders exists nowhere else** and would be lost if the scratch were cleared (section 5).
