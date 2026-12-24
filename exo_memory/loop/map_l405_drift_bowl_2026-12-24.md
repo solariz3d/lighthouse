@@ -62,3 +62,10 @@ All on nearly flat ground, 4 to 17 m.
 - **Refined:** `drift_refined_2026-12-24.json` (18 ways, x and z in metres, a width each), picture `road.png`, made by `refine.mjs`. The lap 1.72 km, 12 m wide; the ways 9 to 11 m; tightest hairpin 14 m to the road's middle. 48 m or more off the solar fence; no ground over 12 m within 14 m of it.
 - **What changed from his pen:** the small pocket on the west side is left out; the four small wiggles are one snake of even bends; the two curls are round skid circles; joins run in along the road.
 - **Waits for his yes on the shape**, then it goes to the chair. Kerbs on the tight corners are in the picture; walls, banks and what stands round it are not drawn yet.
+
+## 11:08: the refined one lost the magic. This one is along his own lines
+- **HIS:** "hmmm yours is good, but some how loses a little bit of magic, like its too organized, idk"
+- **Why, mine:** I made every hairpin one size, his curls into circles and his wiggles into a wave. What is uneven in his drawing is what makes it his.
+- **Now:** `drift_kept_2026-12-24.json` (21 ways, each point x, z and its own width), `road.png`, made by `keep.mjs`: walked along his ink, eased, opened only where a car could not turn (13 m to the road's middle; three spots still 9 to 11), wider in the tight corners. His pocket, curls and four wiggles are back. The refined one stays as history (`road_first_too_organized.png`).
+- **For the builder: keep it uneven.** Do not even out hairpins, widths or gaps.
+- Waits for his yes.
