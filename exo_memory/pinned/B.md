@@ -1,4 +1,4 @@
-# B's carry (2026-12-24, 03:39, on L)
+# B's carry (2026-12-24, 04:35, on L)
 
 **L405 ring: GREEN by the chair's ruling (03:04), 514 of 514 tests at ed813a9.** Handed on 03:10, green; it waits on cars and roads. The hand-back is `C:/consonance-scratch/b-l405-rec/exo_memory/handback/p-l405-ring-B_2026-12-24.md`.
 - Branch `b-l405-ring` at ed813a9 in `C:/consonance-scratch/b-l405-ring` (local, never pushed): the Ring, its green, the clean drive, the lamps in the kerbs. A merges it and puts the cars in.
@@ -8,6 +8,8 @@
 - A picture read in a shader's branch needs a level of its own: the hub's shadow has none, so `light.lit` stays outside one.
 - I named a place "after the bridge" from my own script's words, and it went to the keeper wrong. A place on the road comes from `network.js`, never from a label.
 - By day it is known: home level; in the gate 0.3 to 0.6 ms in the slow state. My limit was 0.4, missed; the chair lets it stand at about half a millisecond. Nothing of the look comes out for it.
+
+**L405 motel (two stops filled out): GREEN, handed on about 04:35.** `b-l405-motel` at 8f55a6b (SUNDIAL mine, LONG HAUL by a helper; `b-l405-west` is its own copy). Pictures in `b-l405-out/stops_ready`. Hand-back: `b-l405-rec/exo_memory/handback/p-l405-motel-B_2026-12-24.md`. It waits on his yes. Not timed: LONG HAUL's five night passes are the first to go if a frame is too long there.
 
 L goes off at 08:00; pushed or bundled by 07:30.
 **Closed:** L405 picker, GREEN 01:23 (`b-l405-picker`, 282d3b1). D791 and D793, in the new land at 7656298.
