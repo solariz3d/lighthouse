@@ -5,3 +5,4 @@
    - Tonight's: named here at the close, if L builds anything newer than 70e0964. D already has 70e0964.
 2. The librarian's memory `ship-the-built-exe.md` and its index line: in tonight's private bundle.
 3. **"Prove it" means something else now,** his word of 01:13: `consonance/src-tauri/brief/core/shared.md` ("Trust the process; build") and `COMMITTEE.md` (the tier rule). After the pull, copy both to D's release folder (`core/shared.md`, `COMMITTEE.md`), so the seats wake on them. The global `~/.claude/CLAUDE.md` is his own page and is not changed.
+4. **Start Consonance again on D once main is pulled.** L405 mends its process count, which ran on every core at High priority every 2 s; on O's bench 70 of 75 of those bursts sat on a long frame of the hub. The launch builds it from main by itself, so no exe of the app travels: only T-180's do. Seen in the status line: it moves every 15 s, not 2. Not shown in his own window yet.
