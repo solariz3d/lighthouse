@@ -51,7 +51,7 @@ Kept for the map after D786: `librarian/2026-12-23.desktop.md`, "FOR THE NEXT MA
 
 ## His to answer
 - Answered 23:02: the land, the dam, the lake and the stars, all yes. Aqueduct A is ours; he may still turn it round.
-- Ten pictures of the joined roads and lamps, once D786 has landed.
+- **The joined roads and lamps,** ten pictures: https://claude.ai/artifact/RPPWdtfWzRVatAtVJL6Au8
 - How the walk round the hub feels. His ears on the car sounds (the page is on D only).
 - Shall the cliff homes' windows glow from afar (our lean: yes).
 - May meshoptimizer go into the app (MIT). The town: 1905 mining (our lean) or 1935 dam workers. The drive-in, yes or no.
