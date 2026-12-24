@@ -284,6 +284,44 @@
         "app/test/hub-stars.test.js",
         "app/test/world-daylight.test.js"
       ]
+    },
+    {
+      "id": "beams",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l405_beams_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-beams-C_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "skin",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_l405_skin_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-skin-E_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-desert.test.js"
+      ]
     }
   ],
   "edges": [],
