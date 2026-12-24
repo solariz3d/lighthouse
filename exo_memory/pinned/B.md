@@ -15,7 +15,7 @@
 
 **Closed, each with its hand-back in `b-l405-rec/exo_memory/handback/`:** rim, dive, mirrors, motel, ring (ed813a9, lighter f96b712), picker, benchcue (d5811430a, Harmonia registers it).
 
-L goes off at 08:00. **On disk, mine:** worktrees `b-l405-*`, also `-edge`, `-edgebase`, `-ringlight`, until Harmonia has taken them; `b-l405-out` (pictures, scripts).
+L goes off at 08:00. **On disk, mine:** worktrees `b-l405-*`, also `-edge`, `-ringlight`, until Harmonia has taken them; `b-l405-out` (pictures, scripts).
 
 **Read the hold before EVERY command** that runs something, and chain a run to its edit with `&&`.
 **Every browser of mine:** first line on L `require('./guard.cjs')` in `b-l405-out`; always through the lock; two or three eyes a run, in the background.
