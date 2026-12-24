@@ -13,6 +13,12 @@ SPLIT: O has E at a car (press), A has the ramp's top (ramp). `world.js` is shar
 3. **The laps again, read with your recorder:** the bar is the map's section 1, (a) late time under 5 ms a second in every 10 s, (b) no frame over 13.9 ms. Say what passes and what does not. The bench's browser had its own cap of about 7.2 ms a frame, so give the count by steps for what it is.
 **Wrong if** his next walk leaves a file that cannot say what a long frame was.
 
+## Added 22:48, and it replaces what row 1 says about when
+His words, 22:46: "when i tab out and its on my monitor it like stutters while moving, i dont think its as good as u say, def progress but not there yet for optimization"
+- **The recorder runs whenever the hub is drawn, on foot or not.** It writes a line when the walk ends, when the window loses or gains the focus, and at most every 60 s. Each line says: window in front or not, on foot or not, idle shot or not, and the step of the screen it is on. Take the focus from listeners of your own; the walk's own are O's.
+- **He has two screens:** 360 Hz, and 60 Hz to its left. The bar is counted in the steps of the screen the hub is on: (a) late is what a frame takes over two steps, (b) no frame over five. Hold it apart for each of those states.
+- The map's "Added 22:47" has the whole of it. A figure from the bench does not speak for the background.
+
 ## What is known
 - The heaviest step known: one 4096 x 4096 uncompressed picture, sent whole, up to 15.1 ms (`C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d785-feet-O_2026-12-23.md`). Nobody has shown that it is what he felt.
 - A sender that cuts pictures in bands exists with its test, never drawn with a car: `C:/consonance-scratch/a-d765-out/pieces/app/home/world/upload.js` and `pieces/app/test/world-upload.test.js`. Its header says what it leans on in three, and that nothing may be compiled while it wears a picture not yet begun; `holdCar` compiles right after its sends.
