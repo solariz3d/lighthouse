@@ -55,3 +55,10 @@ All on nearly flat ground, 4 to 17 m.
 - One turn is 13 m tight, at u 310, v 127: open it to 18 or so. Legs lie 39 m apart at the closest.
 - The big banked corner of the first sketch is gone by his word (tighter, smaller). The American part is now the wall line, and banks inside the hairpins.
 - He has not seen this one yet when this is written.
+
+## 11:03 on D: he drew it. This overtakes both sketches
+- **His drawing:** `research/drift_circuit_2026-12-24/his_drawing.png`; every line of it traced, `drift_his_lines_2026-12-24.json` (6.4 km, both open ends at the way in).
+- **HIS, 11:04:** "it doesnt have to be exact since its like, making real roads is natural free hand, but a structured track... dont go off my strict drawing for it, refine it where it makes sense"
+- **Refined:** `drift_refined_2026-12-24.json` (18 ways, x and z in metres, a width each), picture `road.png`, made by `refine.mjs`. The lap 1.72 km, 12 m wide; the ways 9 to 11 m; tightest hairpin 14 m to the road's middle. 48 m or more off the solar fence; no ground over 12 m within 14 m of it.
+- **What changed from his pen:** the small pocket on the west side is left out; the four small wiggles are one snake of even bends; the two curls are round skid circles; joins run in along the road.
+- **Waits for his yes on the shape**, then it goes to the chair. Kerbs on the tight corners are in the picture; walls, banks and what stands round it are not drawn yet.
