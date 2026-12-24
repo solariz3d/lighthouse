@@ -6,13 +6,14 @@
  * test, in 55 folders, while a shared tool for it was tracked and named nowhere. A bench is one purpose, done once, with a setting for every
  * variation the room has really needed.
  *
- *   node consonance/benches/bench.js find [what you want to do]       the fitting benches, best first; with no words, all of them by group
- *   node consonance/benches/bench.js show <name>                      its card: when to use it, settings, what comes out, past variations
+ *   node consonance/benches/bench.js find [what you want to do]       what does it, best first: the benches, the room's tools, the pieces inside the benches,
+ *                                                                     the builder's scripts and test helpers (lib/helpers.js); with no words, the benches
+ *   node consonance/benches/bench.js show <name>                      its card: when to use it, settings, what comes out, past variations; of a tool, its own words
  *   node consonance/benches/bench.js use <name> --<setting> <value>   run it in your own station; every bench also takes --out <folder> for the results and --seat <letter>
  *   node consonance/benches/bench.js new <group>/<name> [--card <file>]   make one: without a card it writes the form to fill in
  *   node consonance/benches/bench.js check [<name>]                   the card is whole and every variation's short example passes
  *   node consonance/benches/bench.js reset <name>                     clear your station of that bench, and nothing else
- *   node consonance/benches/bench.js report                           new benches a week beside jobs a week, uses, and benches ready to put away
+ *   node consonance/benches/bench.js report [--with <uses.jsonl>]     (with: the other machine's log, or several with commas) new benches a week beside jobs a week, uses, and benches ready to put away
  *
  * A heavy input (a folder of pictures, a big table) is not tracked: bench.js shelve puts it on the shelf and names it in the card, and any setting
  * takes it as shelf:<name>. lib/shelf.js says how, and what is refused.
@@ -21,11 +22,13 @@
  * <scratch root>/benches/<name>/<seat letter>/, one station per seat, so seats do not queue. Uses: <scratch root>/benches/uses.jsonl.
  * A true one-off needs none of this: a plain scratch folder is fine. */
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const scratch = require('../tools/scratch.js');
 const { pidAlive } = require('../tools/heavy-run.js');
 const { cutLinks, isLink, ownEnv, refuse } = require('./lib/tree.js');
+const { readHelpers } = require('./lib/helpers.js');
 const shelf = require('./lib/shelf.js');
 
 const REPO = path.resolve(__dirname, '..', '..');
@@ -120,7 +123,7 @@ const SAME = [
 ].map((l) => new Set(l.split(' ').map(plain)));
 const LESS = 0.5;
 const alike = (w) => SAME.filter((l) => l.has(w)).flatMap((l) => [...l]);
-const facets = (c) => [[tokens(c.name.replace(/-/g, ' ') + ' ' + c.use_when), 3], [tokens((c.words || []).join(' ')), 3], [tokens((c.variations || []).map((v) => v.what).join(' ')), 1]];
+const facets = (c) => c.kind ? [[tokens(c.name.replace(/[-_.]/g, ' ') + ' ' + c.use_when), 3], [tokens(c.words.join(' ')), 3], [tokens(c.variations.map((v) => v.what).join(' ')), 0.6]] : [[tokens(c.name.replace(/-/g, ' ') + ' ' + c.use_when), 3], [tokens((c.words || []).join(' ')), 3], [tokens((c.variations || []).map((v) => v.what).join(' ')), 1]];
 /** How well each card answers the words, best first. A word that many cards hold counts for less. */
 function rank(cards, query) {
   const q = [...tokens(query)], held = cards.map(facets);
@@ -130,6 +133,21 @@ function rank(cards, query) {
   return cards.map((card, i) => { const hit = q.filter((w) => holds(held[i], w)); return { card, hit: hit.length, score: hit.reduce((n, w) => n + holds(held[i], w) * weight(w), 0) }; })
     .filter((r) => r.hit >= Math.min(2, q.length) && r.score > 0).sort((a, b) => b.score - a.score);
 }
+/** One answer from everything there is: the benches rank() finds and the tools, bench pieces and builder's helpers beside them, best first, few enough to
+ *  read. share says how much of what was asked a thing holds: 1 is every word in what it says it is for, a rare word counting for more. A tool's comment is
+ *  long and says many things in passing, so it answers only with two of the words where it says what it is for, and a fair share of them all. */
+const FAIR = 0.45, NEAR = 0.6, SHOWN = 5;   // NEAR: what holds less than this part of the best one's share is left out
+const LITTLE = 0.6;                         // a best answer under this may be no answer: the seat is told so, and report lists it
+function search(cards, helpers, query) {
+  const all = [...cards, ...helpers], q = [...tokens(query)], held = new Map(all.map((c) => [c, facets(c)]));
+  const knows = (f, w) => f.some(([set]) => set.has(w) || alike(w).some((x) => set.has(x)));
+  const forIt = (c) => { const said = held.get(c).filter(([, n]) => n === 3); return q.filter((w) => knows(said, w)).length; };
+  const most = q.reduce((n, w) => n + 3 * (Math.log(1 + all.length / (1 + all.filter((c) => knows(held.get(c), w)).length)) + 0.2), 0);
+  const share = new Map(rank(all, query).map((r) => [r.card, r.score / most]));
+  const found = [...rank(cards, query).slice(0, 3).map((r) => r.card), ...helpers.filter((c) => share.get(c) >= FAIR && forIt(c) >= Math.min(2, q.length))]
+    .map((card) => ({ card, share: share.get(card) || 0, long: held.get(card).reduce((n, [set, k]) => n + (k === 3 ? set.size : 0), 0) })).sort((x, y) => y.share - x.share || x.long - y.long);   // of two that hold as much, the one that is for less else
+  return found.filter((r) => r.share >= found[0].share * NEAR).slice(0, SHOWN);
+}
 function twins(card, cards) {
   const bag = (c) => new Set([...tokens(c.use_when), ...tokens((c.words || []).join(' '))]), a = bag(card);
   return cards.map((c) => { const b = bag(c), both = [...a].filter((w) => b.has(w)).length; return { card: c, share: both / (Math.min(a.size, b.size) || 1) }; }).filter((t) => t.share >= TWIN).sort((x, y) => y.share - x.share);
@@ -137,11 +155,13 @@ function twins(card, cards) {
 const line = (c) => '  ' + c.name.padEnd(20) + c.use_when;
 const example = (c) => 'node consonance/benches/bench.js use ' + c.name + Object.entries(c.inputs || {}).filter(([, v]) => v.required).map(([k, v]) => ' --' + k + ' <' + (v.like || k) + '>').join('');
 const offered = (cards, query) => rank(cards, query).slice(0, 3);
+const machine = () => { try { return String(JSON.parse(fs.readFileSync(path.join(os.homedir(), '.consonance.json'), 'utf8').replace(/^\uFEFF/, '')).machine_tag || ''); } catch { return ''; } };   // a log says whose it is, so two can be read together
 /** Keep what was searched for and what it was offered, so a miss is seen. A search is not a use. It never costs the builder the answer. */
-function recordFind(cards, query, { root = scratch.scratchRoot() } = {}) {
+function recordFind(found, query, { root = scratch.scratchRoot() } = {}) {
   try {
     fs.mkdirSync(path.join(root, 'benches'), { recursive: true });
-    record(path.join(root, 'benches'), { what: 'find', words: query, offered: offered(cards, query).map((r) => r.card.name) });
+    record(path.join(root, 'benches'), { what: 'find', words: query, offered: found.filter((r) => !r.card.kind).map((r) => r.card.name),
+      also: found.filter((r) => r.card.kind).map((r) => r.card.kind + ':' + r.card.name), best: found.length ? Math.round(found[0].share * 100) / 100 : 0, on: machine() });
   } catch (e) { if (!e.code && !e.refused) throw e; console.error('bench: this search was not recorded: ' + e.message); }
 }
 const groupLines = (cards) => [...new Set(cards.map((c) => c.group))].map((g) => g + ' (' + cards.filter((c) => c.group === g).length + '): ' + cards.filter((c) => c.group === g).map((c) => c.name).join(', ')).join('\n');
@@ -156,6 +176,17 @@ function find(cards, query) {
   if (!best.length) return 'No bench fits those words. The search knows words, not meaning, so look at what there is before you make one:\n' + groupLines(cards) + '\n\nOne of these may be it: bench.js show <name>. None is, and it is a one-off: use a plain scratch folder. Likely to be needed again: node consonance/benches/bench.js new <group>/<name>';
   return best.map((r) => line(r.card) + '\n' + ' '.repeat(22) + example(r.card)).join('\n') + '\n\nIts settings and past variations: bench.js show <name>. If none is your purpose, a plain scratch folder is fine.';
 }
+const KIND = { tool: 'tool', piece: 'inside a bench', builder: "builder's" };
+/** The answer from everything, in words. */
+function answer(found, cards, helpers) {
+  const none = helpers.some((c) => c.kind === 'builder') ? '' : "\nThe builder's helpers were NOT searched: no checkout of it was found on this machine (builder_path in ~/.consonance.json names it).";
+  if (!found.length) return find(cards, '\0').replace('No bench fits those words.', 'No bench fits those words, and none of the ' + helpers.length + ' tools and helpers.') + none;
+  const called = (c) => (c.kind ? c.calls[0] : example(c));
+  return found.map(({ card: c }) => '  ' + c.name.padEnd(19) + ' [' + (c.kind ? KIND[c.kind] : 'bench') + '] ' + (c.says || c.use_when) + '\n' + ' '.repeat(22) + called(c)).join('\n')
+    + '\n\nMore of one: bench.js show <name>.' + (found[0].share < LITTLE ? ' None holds much of what you asked, so it may not be here.' : '') + ' If none is your purpose, a plain scratch folder is fine.' + none;
+}
+/** A tool or helper in its own words: every way it is called, then its first comment. */
+const showHelper = (c) => [c.name + ' [' + KIND[c.kind] + '] ' + c.file, '', ...c.calls.map((x) => '  ' + x), '', ...c.head].join('\n');
 function show(c) {
   const set = Object.entries(c.inputs).map(([k, v]) => '  --' + k.padEnd(14) + v.what + (v.values ? ' [' + v.values.join(' | ') + ']' : '') + (v.required ? ' (needed)' : v.default !== undefined && v.default !== '' ? ' (else: ' + v.default + ')' : ''));
   // Every bench takes these two; bench.js reads them itself, so they are on no card.
@@ -308,7 +339,8 @@ function check(card) {
 
 // ---- counting ----
 const monday = (d) => { const x = new Date(d); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
-function report({ repo = REPO, dir = CARDS, root = scratch.scratchRoot(), now = Date.now(), weeks = 8 } = {}) {
+const newest = (m) => [...m.values()].sort((a, b) => b.last.localeCompare(a.last));
+function report({ repo = REPO, dir = CARDS, root = scratch.scratchRoot(), now = Date.now(), weeks = 8, others = [] } = {}) {
   const since = monday(now - (weeks - 1) * 7 * 864e5);
   const added = (args) => {
     const r = spawnSync('git', ['-C', repo, 'log', '--no-renames', '--diff-filter=A', '--format=@%cI', '--name-only', ...args], { encoding: 'utf8', env: ownEnv(), maxBuffer: 1 << 28, windowsHide: true });
@@ -319,8 +351,10 @@ function report({ repo = REPO, dir = CARDS, root = scratch.scratchRoot(), now = 
   };
   const made = new Map([...added(['--', 'consonance/benches'])].filter(([f]) => f.endsWith('/bench.json')).map(([f, at]) => [f.split('/').at(-2), at]));
   const jobs = [...added(['--since=' + since, '--', 'exo_memory/handback'])].filter(([f]) => /^exo_memory\/handback\/[^/]+\.md$/.test(f));
-  let rows = [];
-  try { rows = fs.readFileSync(path.join(root, 'benches', 'uses.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  const log = (f) => fs.readFileSync(f, 'utf8').split('\n').filter((l) => l.trim());
+  let lines = [];
+  try { lines = log(path.join(root, 'benches', 'uses.jsonl')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  const rows = [...new Set([...lines, ...others.flatMap(log)])].map((l) => JSON.parse(l)).sort((a, b) => a.at.localeCompare(b.at));   // one line in two logs is one act
   const uses = rows.filter((r) => r.what === 'use');
   const table = Array.from({ length: weeks }, (_, i) => monday(Date.parse(since) + i * 7 * 864e5)).map((w) => [w, [...made.values()].filter((at) => monday(at) === w).length, jobs.filter(([, at]) => monday(at) === w).length, uses.filter((u) => monday(u.at) === w).length]);
   const cards = readCards(dir).map((c) => {
@@ -328,14 +362,18 @@ function report({ repo = REPO, dir = CARDS, root = scratch.scratchRoot(), now = 
     const idle = from ? Math.floor((now - Date.parse(from)) / 864e5) : 0;
     return { name: c.name, uses: mine.length, last, idle, putAway: idle >= IDLE_DAYS };
   });
-  const finds = rows.filter((r) => r.what === 'find' && r.words), missed = new Map();
-  for (const f of finds) if (!f.offered.length) { const m = missed.get(f.words) || { words: f.words, times: 0 }; m.times++; m.last = f.at; missed.set(f.words, m); }
-  return { table, cards, finds: finds.length, missed: [...missed.values()].sort((a, b) => b.last.localeCompare(a.last)) };
+  const finds = rows.filter((r) => r.what === 'find' && r.words), missed = new Map(), weak = new Map();   // weak: answered, by something that held little of it, which is as good as a miss
+  for (const f of finds) {
+    const got = [...f.offered, ...(f.also || [])], into = !got.length ? missed : f.best < LITTLE ? weak : null; if (!into) continue;
+    const m = into.get(f.words) || { words: f.words, times: 0 }; m.times++; m.last = f.at; if (got.length) m.got = got; into.set(f.words, m);
+  }
+  return { table, cards, others: others.length, finds: finds.length, missed: newest(missed), weak: newest(weak) };
 }
 const reportText = (r) => ['week of      new benches   jobs   uses', ...r.table.map(([w, n, j, u]) => w + String(n).padStart(14) + String(j).padStart(7) + String(u).padStart(7)), '',
   ...r.cards.map((c) => c.name.padEnd(22) + String(c.uses).padStart(4) + ' uses, last ' + (c.last ? c.last.slice(0, 10) : 'never') + (c.putAway ? '   READY TO PUT AWAY (unused ' + c.idle + ' days)' : '')), '',
-  'Searches: ' + r.finds + (r.missed.length ? '. These found nothing; where a bench does fit, add the words to its card:' : r.finds ? ', and each was offered a bench' : ''), ...r.missed.map((m) => '  ' + m.last.slice(0, 10) + '  ' + m.words + (m.times > 1 ? '  (' + m.times + ' times)' : '')), '',
-  'Uses are this machine\'s. Jobs are hand-backs git first saw that week. New benches near none is good only while uses are not.'].join('\n');
+  'Searches: ' + r.finds + (r.missed.length ? '. These found nothing; where a bench does fit, add the words to its card, and a tool, to its first comment:' : r.finds ? ', and each was offered something' : ''), ...r.missed.map((m) => '  ' + m.last.slice(0, 10) + '  ' + m.words + (m.times > 1 ? '  (' + m.times + ' times)' : '')), '',
+  ...(r.weak.length ? ['These were offered something that held little of what was asked, so look at them as misses:', ...r.weak.map((m) => '  ' + m.last.slice(0, 10) + '  ' + m.words + '  -> ' + m.got.join(', ')), ''] : []),
+  (r.others ? 'Uses are this machine\'s and those of ' + r.others + ' other log' + (r.others > 1 ? 's' : '') : 'Uses are this machine\'s') + '. Jobs are hand-backs git first saw that week. New benches near none is good only while uses are not.'].join('\n');
 
 // ---- the command line ----
 function flags(argv) {
@@ -352,18 +390,22 @@ function flags(argv) {
 async function cli(argv) {
   const [cmd, ...rest] = argv;
   const { o, words } = flags(rest), say = (s) => { console.log(s); return 0; };
-  if (cmd === 'find') { const cards = readCards(), q = words.join(' ').trim(); if (q) recordFind(cards, q); return say(find(cards, q)); }
+  if (cmd === 'find') {
+    const cards = readCards(), q = words.join(' ').trim(); if (!q) return say(find(cards, q) + '\n\nAnd the tools and helpers: say what you want to do, bench.js find "<words>"');
+    const helpers = readHelpers(), found = search(cards, helpers, q); recordFind(found, q); return say(answer(found, cards, helpers));
+  }
+  if (cmd === 'show' && words[0] && !readCards().some((x) => x.name === words[0] || x.group + '/' + x.name === words[0])) { const hs = readHelpers().filter((h) => h.name === words[0] || path.basename(h.file) === words[0]); if (hs.length) return say(hs.map(showHelper).join('\n\n')); }
   if (cmd === 'show' && words[0]) { const c = cardCalled(words[0]); return say(show(c) + shelf.listed(c)); }
   if (cmd === 'use' && words[0]) { const { seat, out, ...given } = o; if (words.length > 1) throw refuse('what is ' + JSON.stringify(words[1]) + '? A value with spaces needs quotes'); return use(cardCalled(words[0]), given, { seat: seatLetter(process.env, seat), out }); }
   if (cmd === 'reset' && words[0]) return say(reset(cardCalled(words[0]).name, seatLetter(process.env, o.seat)));
   if (cmd === 'new' && words[0]) return say(make(words[0], o.card, { seat: o.seat || '' }).text);
   if (cmd === 'shelve' && words[0] && words[1]) { shelf.shelve(cardCalled(words[0]), words[1], o, { log: console.log }); return 0; }
   if (cmd === 'check') { let bad = 0; for (const c of words[0] ? [cardCalled(words[0])] : readCards()) { const r = check(c); console.log(r.text); if (!r.ok) bad++; } return bad ? 1 : 0; }
-  if (cmd === 'report') return say(reportText(report()));
-  console.error('bench.js: find [words] | show <name> | use <name> --<setting> <value> [--out <folder>] [--seat <letter>] | new <group>/<name> [--card <file>] | check [<name>] | reset <name> [--seat <letter>] | shelve <name> <file or folder> --name <n> --what <text> --ours <text> [--seconds <n>] | report');
+  if (cmd === 'report') return say(reportText(report({ others: o.with ? o.with.split(',') : [] })));
+  console.error('bench.js: find [words] | show <name> | use <name> --<setting> <value> [--out <folder>] [--seat <letter>] | new <group>/<name> [--card <file>] | check [<name>] | reset <name> [--seat <letter>] | shelve <name> <file or folder> --name <n> --what <text> --ours <text> [--seconds <n>] | report [--with <uses.jsonl>]');
   return 2;
 }
-module.exports = { readCards, problems, rank, twins, find, show, settings, seatLetter, stationOf, claim, use, reset, make, check, report, reportText, flags };
+module.exports = { readCards, problems, rank, search, twins, find, show, settings, seatLetter, stationOf, claim, use, reset, make, check, report, reportText, flags };
 
 if (require.main === module) {
   cli(process.argv.slice(2)).then((c) => { process.exitCode = c; }, (e) => { console.error(e.refused ? 'bench: ' + e.message : e.stack); process.exitCode = 2; });
