@@ -1,0 +1,32 @@
+# Packet L405, node building: pane E: the hub's own building asks less of the card
+
+LAP: L405 — building: the hub's own building asks less of the card (graph L405)
+TIER: just do it — seen at once: yes; cheap to undo: yes
+SPLIT: O the sky; P the plants; E the building; A the mirror; C the shadow reading. One file, one owner.
+
+O's two sheets, his window's size, the hub's own camera by night: a frame holds the card 11.65 ms with C's beams in, 240 needs 4.2. **The building (shell, floor, roof) takes 1.45 of it** (`C:/consonance-scratch/o-l405-out/sheet2/sheet.md`; its empty rows stand 0.3 apart).
+
+## His words
+- 12-23 06:46, of the hub on this laptop: "on laptop it should hit 240"
+- 12-10 03:41, of the picture: "it should at least scale to the users display resolution first", so the frame itself is never drawn smaller
+- 12-24 01:13: "simply build it with confidence,thats how id proove it"
+
+## Make
+**The same concrete for well under half.** What you did to the land, on the building: work out only what shows, a scan or a noise only as near as it is seen, nothing on a face that no light reaches. How is yours.
+
+## How
+- Worktree `C:/consonance-scratch/e-l405-building`, branch `e-l405-building`, from 271ebac. Yours alone: `hub/shell.js`, `hub/floor.js`, `hub/roof.js`; the light and the shadows in `hub/sun.js` are C's. No push.
+- One look, before beside after: the hub's own camera by night, and a wall from close by day. Through `heavy-run.js`, BelowNormal, muted, title `zz-headless-test`, and none while his hub or game is open. If it looks the same, hand on. No test run; Harmonia runs them once.
+- You take no frame times: O puts yours on and off in its next hold. A figure under 0.5 ms and it stays out.
+- You may refuse or change this: say why.
+
+## READ FIRST
+`exo_memory/research/frame_rate_standards_and_beyond_2026-12-23.md` 9 to 24.
+
+## Hand-back, eight lines
+`exo_memory/handback/p-l405-building-E_2026-12-24.md` in `C:/consonance-scratch/e-l405-rec`: verdict, brief, what changed, the pair's path, the sha, the changelog and map lines, the BASE line below.
+Aim: handed on by 04:30.
+
+BASE: C:/consonance-scratch/e-l405-building 70e0964655c945407f8c7896a8213a9a474d886f
+SOURCES: C:/consonance-scratch/o-l405-out/sheet2/sheet.md
+NEXT: E hand_on exo_memory/handback/p-l405-building-E_2026-12-24.md when the pair looks the same
