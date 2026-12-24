@@ -1,0 +1,31 @@
+{
+  "lap": "D783",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "6e72180425a2977140b25f241648bb76ed9350cb"
+  },
+  "nodes": [
+    {
+      "id": "small",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d783_small_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d783-small-A_2026-12-23.md",
+      "allow": [
+        "consonance/tools/forget-rate.js",
+        "consonance/tools/forget-rate.test.js",
+        "consonance/src-tauri/src/intake.rs"
+      ],
+      "tests": [
+        "consonance/tools/forget-rate.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}
