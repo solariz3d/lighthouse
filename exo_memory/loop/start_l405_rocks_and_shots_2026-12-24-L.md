@@ -40,7 +40,7 @@ The new land on to main; the Ring and the green drawn in the hub (it needs a pla
 ## His to see, one page each, when green
 The sheet of 8 rocks. The stills with the rolling clips. Older, still with him: the joined roads and lamps, https://claude.ai/artifact/RPPWdtfWzRVatAtVJL6Au8
 
-TIER: 1 just do it. 2, 3, 4 check it — seen at once: yes; cheap to undo: yes. 5 check it — seen at once: partly; cheap to undo: yes, it is a branch.
+TIER: 2, 3, 4, 7, 8 just do it — seen at once: yes; cheap to undo: yes. 5 and 6 check it — seen at once: partly; cheap to undo: yes (branches). (Changed 01:13, see the end.)
 Everything pushed or bundled by 07:30; the laptop goes off at 08:00.
 
 ## Added 01:12: all at once, and faster (this changes the order, not pieces 2 to 5)
@@ -65,3 +65,22 @@ Everything pushed or bundled by 07:30; the laptop goes off at 08:00.
 - Before a run on the card: `nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader`. At 80 or over (my figure), wait until it is under 70.
 - **No browser and no Blender while `t180-track-builder.exe` or `acs.exe` runs:** he is trying the hub tonight. Read and write meanwhile.
 - One test run a change, only the files it touches.
+
+## Added 01:13: build it, look at it, show him. This REPLACES the "must" columns above
+**HIS, 01:11:** "we need to work faster, i feel like we drifted back onto an over reliance of testing"
+
+He is right, and it was mine: I marked pieces 2, 3 and 4 "check it" and wrote "seen at once: yes; cheap to undo: yes" on the same line. By the room's own rule that is **just do it**. Of last night's and D's packets I could read, 14 of 19 say "check it", four of them with the same yes and yes.
+
+**What each piece does now:**
+| | the whole check |
+|---|---|
+| 2 picker, 3 shots and rolling car, 4 rocks | make it, look at it once, put the picture on his page. **No new test file, no 10,000 picks, no count of twins.** The plans' lists of rows are ideas, not orders |
+| 5 rocks in the desert | one picture before and one after, one count of draws |
+| 6 the land's join | the tests of the files it touches, once; one flight, before it goes on main |
+| 7, 8 | reading and a list. Nothing is run |
+
+- **A test is written when a bug is found,** the bug first and then its fix (his, 12-21). The suite runs once, before the night's last push.
+- A hand-back is ten lines: what it is, the picture or the branch, what looks weakest. No evidence folder.
+- If something looks wrong and the cause is not plain in ten minutes, say so and go on with the next thing.
+- **What stays:** the push gate, his cars and names out of the public repository, and no install over a hub he has open.
+- **Wrong if** something we skipped here reaches his screen broken twice tonight. Then the check that would have caught it comes back, and only that one.
