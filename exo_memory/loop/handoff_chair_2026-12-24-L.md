@@ -1,0 +1,40 @@
+# Handoff, the chair, L to D, 2026-12-24 (states as of 06:45; the last word is the landing's hand-back)
+
+The librarian's is `handoff_lighthouse_2026-12-24-L.md`; read that first. This one is the build: what stands, what waits for his yes, what is half made. What is on main, in the bundle and installed: `handback/p-l405-landing-R_2026-12-24.md`. His answers, page by page: `note_l405_his_look_2026-12-24.md`. No line there means no yes yet.
+
+## D must apply
+1. The points in the librarian's handoff.
+2. **The bench cue:** a hook that answers a new `shoot.mjs` in a scratch folder with the bench `world/map-stills` (B, d5811430a on `b-l405-rec`). Harmonia puts its settings entry in on L at the landing, beside a kept copy. On D it needs the same entry: word for word in `handback/p-l405-benchcue-B_2026-12-24.md`.
+3. **The wake line `[benches]`** (9904d1d64): every seat is told of the workshop when it wakes. It comes with the pull and the hook install.
+
+## The map he is building (his drawings, all in metres)
+His lines: `map_l405_his_lines.json` (old roads, all stand), `C:/consonance-scratch/lib-l405-circuit/his_climbs.json` (the red rim roads), `map_l405_mountain_line_2026-12-24.json` (the mountain road: `main` is built, `on` is his line of 06:15), `map_l405_needle_line_2026-12-24.json` (the race circuit's signature part).
+
+| piece | branch and sha | state |
+|---|---|---|
+| **the joined land**: every road, the race circuit with tar and pits, the mountain road and its lookout, the west climb, less sand on the far roads, land past the map | `p-l405-join` 73bc24a6 | his yes 06:28 to the roads and the circuit; goes on main at the landing |
+| what stands beside the race track: guardrail, tyre walls, gravel, boards, posts, service road | `o-l405-circuit` 7efb18bf | stands and looked at; not in the joined land; frame not timed |
+| the race track seen from far off (the tar vanishes from about 2 km) | `o-l405-circuit`, after 7efb18bf | being mended |
+| the short lap of the circuit | not begun | the tar's shape code takes a closed lap only: the link needs an open strip, two junctions and ground |
+| **the Needle**, the part to remember the circuit for | map only: `map_l405_needle_2026-12-24.md` | **waits for his look; nobody digs before it** |
+| the mountain road's way on over the river | `c-l405-mountainon`, `packet_l405_mountainon_2026-12-24.md` | being built; his red line of 06:15 |
+| the east road, first climb | `e-l405-eastclimb` | being built; starts on the solar farm's side, up the open south-west face to a bench at 196 m, because from the north-east road the mountain hides the panels (E, 06:40; MAIN's ruling) |
+| west rim and its way down, east rim and its way down | `packet_l405_eastrim_2026-12-24.md` below its first note; E's hand-back `p-l405-westrim-E` for the west | not begun |
+| the Ring's light and stone | `b-l405-ringlight`, `packet_l405_ringlight_2026-12-24.md`, numbers in `update_l405_ring_numbers_2026-12-24.md` | being built; the Ring is off on main until he says yes to it |
+
+## Next on D, in this order
+1. His word on driving the installed build, and on the Needle and the Ring's light.
+2. The Needle, if yes: it needs its ground, its tar and its arch in one hand first.
+3. The rest of the red rim roads, one pane each: read the ground, lay the fall of rock, let the road walk on it.
+4. Frame time of the joined map by day and by night at his resolution, race track in view. His mark is 240 on L, 360 on D. The land's cloud shadows cost two reads wherever a surface asks for shade: time them first.
+5. Benches, before the next map job: the shared exact-replace helper, the dry build, then drawing-to-lines and land-to-ride (the librarian's ruling of 06:22); E's owed ones: heights on a grid, a road's figures against the ground.
+
+## What this night taught the seat that routes
+- An inject sent seconds after the app delivered a packet throws the packet back into the box, unsent. A stood still from 05:49 for it. Wait for the pane's first own row.
+- A new order for a file two panes have read is a flip: the east climb changed hands three times, twice before anyone had read it. Decide once, on the newest word.
+- He turned one shape down from the air and praised its replacement from a model. For any road on a wall: the picture from the air at a slant comes first, and it decides.
+- He turns a line down when it reads as a line; he praises what nobody asked for (the painted wall, the town's small things) when he could see it within minutes. An idea left in a plan gives him nothing to like.
+- Test creep and one-off scripts both began in my orders. Orders name the bench and one look, and no test.
+
+## Small things seen, no owner
+The dry lake is nearly white by day · a wing wall juts out at the south loop's bridge and the deck's shadow on the water has a straight edge · a thin dark line on the land at z = 0, x -7,140 to -7,650 (a tile's skirt) · west valley's start: seams of 5 to 7 mm · thin rock needles on wall tops · street lamps' light stops at a stop's yard edge (`roadside/glow.js`) · the solar farm's canopy loses its shadow after the clock goes from night to summer noon · desert plants are always sent within 312 m, 341,804 triangles (`garden_wild.js`) · beams' mesh by day (`hub/sun.js`).
