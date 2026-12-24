@@ -626,6 +626,64 @@
       "tests": [
         "app/test/world-daylight.test.js"
       ]
+    },
+    {
+      "id": "join",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l405_join_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-join-P_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md",
+        "app/home/world/**/*.bin"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "gooseneck",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l405_gooseneck_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-gooseneck-C_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "westrim",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_l405_westrim_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-westrim-E_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
     }
   ],
   "edges": [
@@ -681,6 +739,20 @@
     {
       "from": "town",
       "to": "paddock",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "hidden",
+      "to": "join",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "peak",
+      "to": "westrim",
       "gates": [
         "digest"
       ]

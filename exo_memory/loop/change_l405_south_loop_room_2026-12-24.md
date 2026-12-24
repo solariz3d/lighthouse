@@ -1,26 +1,16 @@
-# L405, the south loop gets room round the big solar farm (04:52)
+# L405, the south loop keeps close to the big solar farm, with room (05:07, the one that stands)
 
-**Changed at 05:00. Build section 2, right below; everything under "His words, 04:45" is the first draft and is dropped.**
+REPLACES: packet_l405_loop_2026-12-24.md, the line and the bridge; and the 05:00 version of this file, which sent the road behind the rock through two canyons
+FILES: app/home/world/outside/loop_line.js · app/home/world/areas/loop_bridge/
 
-## 2. The road leaves the farm's bowl (his word, 04:52)
-"but even then irl, wouldnt that be too close for a public road impeding on the land for the array?"
+**His word, 05:03, on the picture of the road behind the rock:** "i dont like the purple canyon opened up pic, keep it closer to the array like how we planned before and go off of my drawing". And why, 05:04: "bc then you cant even see it driving by". So:
 
-He is right: at Ivanpah the public highway passes about 1.5 miles from the nearest tower, and drivers' glare was studied there. So the farm keeps its bowl, its walls and its river **exactly as they are today**, with its one road and gate from the ring. The south loop goes round behind the rock. Picture: `C:/consonance-scratch/lib-l405-circuit/out/wide2.png`, orange (purple is the old line). 14.9 km, 774 m or more from the mirror fence, 212 m or more from the panel farm's ground.
-
-- **The line**, points to lay a road through, [x, z] in metres: [[960,-1580],[1150,-1770],[1290,-1960],[1310,-2220],[1160,-2560],[930,-2880],[870,-3240],[1040,-3600],[1100,-3960],[880,-4340],[490,-4620],[110,-4740],[-260,-4750],[-540,-4880],[-640,-5150],[-610,-5430],[-720,-5650],[-960,-5760],[-1240,-5730],[-1500,-5650],[-1800,-5560],[-2150,-5490],[-2450,-5330],[-2700,-5110],[-3000,-4960],[-3350,-4870],[-3750,-4800],[-4080,-4640],[-4260,-4370],[-4290,-4050],[-4210,-3700],[-4090,-3350],[-4030,-2980],[-4110,-2600],[-4190,-2250],[-4150,-1900],[-4080,-1550],[-4110,-1180],[-4140,-800],[-4080,-460],[-3850,-270],[-3520,-250],[-3220,-250],[-2950,-205],[-2720,-175]]
-- **West canyon, new, 3.2 km:** from the south wall of the west arm at (1300, -1990), its mouth right beside the VISITORS station at (1375, -1794), to the side canyon that is already there at (330, -4690), and out by it to the south gap. The mesa is 320 to 470 m high there. Floor about 110 m wide, opening to 160 in the bends and closing to 80 between them, so the walls turn the road; floor level from 5 m at the mouth, over a soft crest of about 30, down to 5. Walls in the canyon's own layers with fallen rock at the foot, as deep and steep as their neighbours: no slope a car can climb out by. The ridge left between it and the farm is 350 m or more.
-- **East canyon, 1.4 km to open:** the canyon that runs south from the panel farm ends at (-4180, -2060). Carry it on, same width and walls, to the open floor at (-4125, -3465). The road uses the old part as it is.
-- **Nothing is cut in the bowl,** and the two gaps south of the farm stay as they are, with no road in them.
-- **The bridge** over the river is now near (-4270, -4090), out on the open floor.
-- The loop begins on the west arm's road at (960, -1580) and ends on the east valley's road at (-2720, -175), so a full lap comes home by the east valley, or fast by the straight road from the panel farm.
-- Fine tiles only under the road; the new walls at the step the canyon has now.
-
-**Wrong if** the mirrors can be seen from the loop anywhere but through the two south gaps, or a canyon reads as a trench with two equal sides.
-
-By the librarian. Its picture: `C:/consonance-scratch/lib-l405-circuit/out/south2.png` (orange the road, light blue the river, yellow the rock's new foot, purple the old line), on his page at 04:5x.
-
----
-(first draft, 04:52, dropped)
+- **The mirrors are the view.** From the driver's seat (eye 1.15 m) they are in sight the whole way round, near and big: nothing taller than a guard rail between road and field, the road's bed a metre or two above the field's ground, the river and its plants low, no bank, no wall, no rock on that side.
+- **The road goes round the array as in the 04:52 draft below:** 175 m or more off the fence, 216 at the middle, 14.3 km, the rock stepped back, the river between the mirrors and the road, one bridge near (-3331, -3273). Every line below stands. Picture: `C:/consonance-scratch/lib-l405-circuit/out/south2.png`, orange.
+- **The two canyons of the 05:00 version go out again** (B, 37e5895 on `b-l405-rim`: the west one, 3.2 km, and the opened end of the east one). The mesas stand whole as they did. The mistake was the librarian's, not B's.
+- **The new canyon at the bottom left stays**: that one is his own drawing (`map_l405_climbs_2026-12-24.md`).
+- His east rim road comes down to this loop near (-3850, -3590), and his bottom-left canyon joins it near (-600, -5400).
+- Along the north of the race circuit the road keeps about 200 m from the main straight: use (-720,-5650) (-960,-5760) (-1240,-5730) (-1500,-5650) there in place of (-760,-5830) (-1000,-5890) (-1240,-5830) (-1500,-5680).
 
 ## His words, 04:45
 "also something stupid i forgot to mention, no way those loops around the big solar farm have enough room right? I think the roads shouldnt be so close to the farm, like the walls needs recede a bit to make room you know?" and: "south loop".
