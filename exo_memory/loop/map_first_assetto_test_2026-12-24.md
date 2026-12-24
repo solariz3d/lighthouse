@@ -1,0 +1,41 @@
+# The hub's world in Assetto, a first test (librarian, 2026-12-24 13:20)
+
+**HIS, 13:11:** "i am almost compelled to add to the list for tonight while i sleep, early testing of the current map once optimization passes come again, being ported into assetto and how the world runs in that engine, but work has to be done translating the effects and lighting onto the materials IDK, that is for you to figure out, that can come once if everything else is done queeued"
+**HIS, 07:09:** "we get the hub in our engine looking right and running good, but then we have to translate all of the properties and effects in such a way it hands it off correctly into the assetto engine to look the same, while also running good, "the same" will be hard, doesnt need to be exact, just both good"
+
+**LAST IN LINE.** Opens when D798 and D799 are landed, installed and timed, and D800 is handed back. It takes no pane or machine time from them.
+**What he will see:** one page: the hub's picture beside the game's from the same places, the frame rate in the game, and what is dear or looks wrong. Nothing he has to do.
+
+## READ FIRST
+1. `research/world_into_assetto_2026-12-23.md`, whole; its first test and table are the order of work.
+2. `handback/p-d769-small-P_2026-12-23.md`: the writer exists. T-180 branch `p-d769-small` ca729cf6 (`src/export/worldland.js`, `worldskin.js`, `worldplace.js`, `tools/world-ac.cjs`). **Not on main, and made on the land before L's**: it must be brought on to today's land first.
+3. `loop/map_l405_worlds_light_2026-12-24.md`, from "Assetto takes the hour".
+4. `src-tauri/src/launch.rs`, `ac.rs`, `cm_wait.rs`: how the builder starts the game.
+
+## What is known, and not
+- checked: that writer has never been opened in the game. Its count then: only the hub and the cliffs were light enough; the places were 1.3 to 13 times too heavy. Its limits are our own guesses.
+- not known: a frame rate, the look, whether a far car shakes. That is what this test is for.
+- No bench for a run in the game was found (asked: "run a track in Assetto Corsa and read the frame time").
+
+## The work, in this order; each step is worth having alone
+1. **Size.** The writer on today's land. All land tiles, near and far, no art, and a flat start pad with the spots the game needs. This can sink the plan in one sitting.
+2. **The run.** The game, fixed views, then a car carried along a road. Frame times at 95 of 100, draws, triangles, card memory; at the start and 6 km out. **A bench, `world/in-assetto`:** track folder in, figures and pictures out.
+3. **The look carried over,** on one land tile, one butte and the road between, the hour fixed:
+   | in the hub | in the game, to try |
+   |---|---|
+   | the ground's blend of sands | `ksMultilayer` with a mask painted from our own blend |
+   | rock walls | the three ways in the research's first test, side by side |
+   | bounce and soft dark where things meet | baked for the chosen hour into the shapes or pictures; how is not known yet: look it up first |
+   | sun, sky, haze | the game's own, set to the hub's hour |
+   | lamps | the patch's own lights, a few near ones |
+   | water, glow, beams | left out of this first test, by name |
+4. If time is left: the race circuit's tar as a surface a car can stand on.
+
+## Rules on his PC
+- **He has been told that the game will open on his screen.** Only while he is away: `acs.exe`, the builder or any game of his running means it waits. If he comes back mid run, close our run and stop there.
+- Sound off for that program alone. A stock car of the game. **His car, tunes, tracks and saved presets are not opened.**
+- **The track is a new folder of its own.** Nothing of his is overwritten. Every settings file the run must touch is copied first and put back after, and the hand-back shows both sums equal.
+- No new program installed; if the game's own log and the patch's app give no frame times, say so and stop at what they give.
+- No online session, no public release.
+
+**Wrong if** any file of his differs afterwards; or the page has a guess where a run could have said; or the hub's work waited for it.
