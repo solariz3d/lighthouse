@@ -36,3 +36,10 @@ Farms 13 times, solar farm 8, nuclear 6. In the hub the near ones cost only wher
 4. The other six, two or three to a pane.
 **Held:** `farmsfar` as written starts from C's fda6ab6. No worktree exists yet, so nothing is lost: its base becomes main with E's places in it.
 TIER: check it — seen at once: yes; cheap to undo: yes
+
+## Added 20:05: the first place is through, so step 3 is open
+- Solar farm landed (T-180 e4098f2): 1,024 k to 62.5 k triangles far, 431 to 35 draws, no shader added; C and Harmonia could not tell old from new. **Every next hand reads `handback/p-d779-solarfarm-C_2026-12-23.md`, "For the next hands", first.**
+- Free now: **the nuclear plant** (C knows the pattern), and **solar tower, cliffs, dam** (E knows them on the new land). The farms wait for B, who has the river. Base for all: `p-d780-newland`, since E moved things there; they land with his yes to the land.
+- Flights: the solar farm's longest second-pass frame was 47.2 ms once, 38.4 on the next tree; C had 39 to 46. Cause unknown, no script on record. One flight is one draw: a place is judged on two flights a side, not on one longest frame.
+- Not timed by anyone: walking up to a real car with its full pictures (`walkCars` in `world.js`). His cars may be read in tests (`note_d765_real_cars_2026-12-23.md`). For O: one lap on foot past the real cars, headless, muted.
+TIER: check it — seen at once: yes; cheap to undo: yes
