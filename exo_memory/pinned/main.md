@@ -27,10 +27,10 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## State, 12-24 13:45 D (he is away till about 23:00; the board before this)
 - **The day's order:** loop/map_the_world_between_2026-12-24.md, "The day's order". D798 speed → D799 drift track and roads (his yes 13:07) → D801 the world between (free hand) → a second speed pass → Assetto only if the hub is no slower than after D798, research first (map_first_assetto_test). Last install about 22:30; 23:00 nothing runs.
 - **D798:** timing is in (his cars drawn twice are the dearest). E mends; O hitches; A memory; O `one` (with the two pacing lines, leaves.js:20 and roadside/index.js:41); E block 2 + `again`. Lands only if GREEN.
-- **D799:** C roads, river; P bowl, dress, land (one bake); B hall; E top. I judge each road from the air.
-- **D800:** B gates, beat. Live settings not changed. Its packets need a row in LAP.md (asked of LIB).
+- **D799:** C: spur 45d8c32b and north rim 893b7e95 are yes, the descent's hook too; its foot by 14:30 or it stays out. Then C river; P bowl, dress, land (one bake); B hall; E top. I judge each road from the air.
+- **D800:** handed on 14:03, Harmonia lands it (lighthouse only; live settings not changed; the app code goes live at his restart).
 - **D801:** make801.cjs in C:/consonance-scratch/main-day writes packets; graph kit, mine, power (A), registered when A hands on `memory`. Then with extend, as roots, while `power` is open: race, sand (O after `one`), dishes (E after `mends`), water (C after river), yard (P after land); then one node joins all on D799's main.
-- **D802, the cars start and rev** (his 13:41, before Assetto): make802.cjs; B, registered when B hands on `beat`; `hall` goes before it. Music is part 2, only if time.
+- **D802, the cars start and rev** (his 13:41, before Assetto): registered 14:05, with B; `hall` goes before it. Music is part 2, only if time.
 - **Last in line:** the world inside the track builder, for him to draw his track in (his 13:43): loop/map_draw_in_the_world_2026-12-24.md. One pane; opens when the Assetto test is done, or ahead of it if the speed gate holds Assetto back.
 - **His PC (his 13:30):** `node C:/consonance-scratch/main-day/pcwatch.cjs` as a background job of mine until 23:05; it ends when a limit is passed: ring the slot's holder to stop, start it again. **After I go fresh, start it again.** `live.cjs` beside it shows who moves. In a timing hold I start no process: Read only.
 - Packets: head line `LAP: D765 — <piece> (graph D<n>)` (LAP.md:11); commit by literal paths.

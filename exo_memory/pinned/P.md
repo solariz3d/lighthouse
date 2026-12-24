@@ -1,17 +1,16 @@
-# P carry (after D797 land, on D, 2026-12-24)
+# P carry (after D799 bowl, on D, 2026-12-24)
 
-- Last node: D797 land, GREEN. T-180 branch `p-d797-land`, 04224ca1, on main 99c12374, not pushed. The one bake is in it: 699 tiles, limit 710, two halves of 7.95 MB. Next in the lap is O (walls off the lower road under the arch); no piece of mine is known to me.
-- Hand-back `p-d797-land-P_2026-12-24.md` (in `C:/consonance-scratch/p-d797-land-rec` until the land).
-- If the land must be baked again: `_evidence/trial.sh <name>` bakes into scratch and runs seven checks side by side (80 s). Then `node tools/hub-land.cjs`, then `tools/hub-lake.cjs`. The land is `land_1.bin` + `land_2.bin`, one gzip cut in two, never merged, each under 10 MB.
-- `hub-ground` was red on two rows on MAIN's land too (19 roads, the lookout). Cause not looked for.
-- Not known: why the ground is only 5 cm under the tar at metre 7207; how the lap drives; what a frame costs.
-- `needle.cjs` is asked last, inside `circuit_land.cjs` `late`; the lap's bed leaves metres `.from` to `.to` to it. The stand's pad is levelled in `hub-land.cjs` (`stand`), as it is no area.
-- Look at a picture as well: the sums were green while a bank was painted as rock (a slope past 0.4 is).
-- After any join run `hub-circuit-land`, `roadside-edges`, `roadside-index` BEFORE the hand-on. A red file: run it on main's land too.
-- A new road needs a rank (`ring/ranks.js`), a plate word (`signs.js`) and a mouth (`roads_joins.js`). One that goes on from another's end as a dug road says `runsOn: true`.
-- He draws roads: look for his line before laying my own.
-- Timing holds: wait on `C:/Consonance/data/heavy-run.hold` in the background, look again before each run.
-- Read a bake's exit code, never through a grep.
-- Owed to the workshop: "is a joined land whole" as a bench (`joined.mjs`, `trial.sh` and the ground's five tools); sight lines from a seat (`seats_baked.cjs`). Older: native door item 5 (OWED.md:75), a design.
+- Last node: D799 bowl, GREEN. T-180 branch `p-d799-bowl`, 65b92b33, on main be35658f, not pushed, no land baked in. Hand-back `p-d799-bowl-P_2026-12-24.md` (in `C:/consonance-scratch/p-d799-bowl-rec` until the land). **Mine next: `dress`** (paddock, panels, kerbs, walls, masts), then `land`: all branches on one, the ONE bake.
+- The keeper said yes at 13:07: the drift track lands. B builds the Hall and the Spire beside me on the same branch point.
+- For dress: paddock 60 by 28 m at (-3452, 1692), y 8.4 (the plan's lay on the road). 29 of 310 panel tables stand too uneven: `proof.js` prints them. Kerbs: `aWear.z` in `areas/drift/ribbon.js` is 0 everywhere; the tar's material already paints a kerb where it is over 0.04.
+- For the land: C's six roads 18.26 MB, 798 tiles, by C's trial; mine +9 tiles, +0.22 MB; about 18.5 in two halves, a file may be 10. Raise the limit in `hub-ground.test.js:80` once, MB beside it. Over 9.7 a half: three HALVES in `landfile.js`. C's rock kit: `tools/land/highrock.cjs`, rows in ROCK. We both touch `hub-land.cjs`.
+- `C:/consonance-scratch/p-d799-out/trial.sh <name>`: line, bake to scratch, proof, pictures; waits for any hold. Its first step REMAKES drift_line.js (lanes move by cm): take that step out before using it again.
+- After any join run `hub-circuit-land`, `roadside-edges`, `roadside-index`, `roadside-ring`, `hub-ground`, `hub-areas` BEFORE the hand-on. `hub-ground` was red on two rows on main's land too. A red file: run it on main's land as well.
+- What is cut near a dug road or a climb is cut again AFTER them (`DRIFT.yard`), and the baked land is asked, not the function.
+- Look at the hold by itself, before any node, however small. Then run.
+- A new road needs a rank (`ring/ranks.js`), a plate word (`signs.js`) and a mouth (`roads_joins.js`). Look at a picture as well as the sums.
+- C's bench `world/land-from-above` (heights, profile, picture): the board says when it works; use it, no loose height script.
+- Not known: the 5 cm at metre 7207 of the race circuit; how any lap drives; what a frame costs.
+- Owed to the workshop: "is a joined land whole" as a bench. Older: native door item 5 (OWED.md:75), a design.
 - This file is what I wake on: on main BEFORE the hand-on.
 - When no packet has come: `exo_memory/BOOT.md` and :217.
