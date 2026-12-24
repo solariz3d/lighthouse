@@ -1,7 +1,7 @@
 # Packet L405, landing: Harmonia (R): what he said yes to goes on, the rest travels to D
 
 LAP: L405 — the landing (graph L405)
-When the app rings that L405's pass is in: 7 nodes, all of them ends. `roll` is HOLD: he stopped it at 01:18, nothing of it lands, its branch is empty. MAIN may ring you earlier for one piece he has said yes to.
+When the app rings that L405's pass is in: 8 nodes, all of them ends. `roll` is HOLD: he stopped it at 01:18, nothing of it lands, its branch is empty. MAIN may ring you earlier for one piece he has said yes to.
 TIER: prove it (install, push) — seen at once: yes; cheap to undo: yes
 SPLIT: none: one lander; the branches own different files.
 
@@ -17,9 +17,10 @@ His answers to the pages: `exo_memory/loop/note_l405_his_look_2026-12-24.md`, wr
    **The hitches** (`o-l405-hitches`, on 70e0964): merged on main when its second lap is no worse than the first and its picture is the same. It needs no yes of his: he asked for it on 12-23.
 2. **The new land** (`p-l405-land`): on T-180 main **only on his yes to it tonight**, as one commit, for its past holds files the push gate refuses. No yes: into the bundle.
 3. **The rocks** (`a-l405-stones`, `e-l405-desert`): they stand on the new land and go where it goes, and on main only if he has said yes to the rocks too. Else the bundle. Never pushed to T-180 as branches.
-4. **The bundle for D:** what stands on the new land and did not land, as one git bundle from 7656298, with its sha256, on tonight's private page of solariz3d/t180-ai-driver (`l-to-d-private-2026-12-24`), beside the librarian's memories. Agree on the board who opens it. Read the shas back from it once.
-5. **The room:** the `*-l405-rec` branches on lighthouse main.
-6. MAP.md and changelog lines are in the hand-backs. Where D wrote there too, keep both sides.
+4. **The Ring** (`b-l405-ring`, on `p-l405-land`): goes where the new land goes, and on main only on his yes to its pictures and with a flight no worse than before. Else the bundle; never pushed to T-180 as a branch. It, E and P write in `outside/desert.js`, O and it in `outside/landdraw.js`: keep all sides.
+5. **The bundle for D:** what stands on the new land and did not land, as one git bundle from 7656298, with its sha256, on tonight's private page of solariz3d/t180-ai-driver (`l-to-d-private-2026-12-24`), beside the librarian's memories. Agree on the board who opens it. Read the shas back from it once.
+6. **The room:** the `*-l405-rec` branches on lighthouse main.
+7. MAP.md and changelog lines are in the hand-backs. Where D wrote there too, keep both sides.
 
 ## Checks
 - After the merges, the touched files' tests once. The full suite once, before the night's last push, in the background in parts. Red at D already: `handback/p-d765-push2-R_2026-12-23.md`.
