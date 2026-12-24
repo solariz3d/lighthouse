@@ -1,12 +1,10 @@
-# P carry (after D780 night)
+# P carry (after D786 index)
 
-- Last node: D780 night (lamps, glow, signs), GREEN, handed on. T-180 branch p-d780-bridges at da05e22 (bridges 97aa8c1 under it, base b2058f1); hand-back `exo_memory/handback/p-d780-night-P_2026-12-23.md` on lighthouse branch p-d780-bridges-rec. Before it, the same day: D780 bridges and join, D778 core and land.
-- Next: no packet known. Part 9 of the road plan joins all pieces in the hub (`loop/buildplan_road_dressing_2026-12-23.md`); the new land waits for his yes.
-- Scripts: `C:/consonance-scratch/p-d780-bridges-out/`: `guard.sh` (every small script), `run.sh` (tests), `night/shoot.cjs` (lamps, light and signs drawn on the land, day or night), `shoot.cjs` (bridges).
-- Look at the hold before EVERY run, small scripts too, `node -e` too.
-- Restarted mid-work? Read the board and the last hand-back first; this file can be old.
+- Last node: D786 index, GREEN: `roadside/index.js` draws everything beside the roads in the hub. T-180 branch p-d786-join at 94043a7 (main 1374700 merged in); hand-back `exo_memory/handback/p-d786-index-P_2026-12-23.md` on lighthouse branch p-d786-join-rec. Before it, the same day: D780 night, bridges, join.
+- Next: `together` of the same lap is mine (`loop/packet_d786_together_2026-12-23.md`): A's `skins.js`, C's land and E's Ring put in, one picture set of all of it. How A's module goes in: the hand-back, "For `together`". Near has only 4 k triangles to spare by night.
+- Scripts: `C:/consonance-scratch/p-d786-join-out/`: `shoot.cjs <checkout> <day|night> <shots> <out>` (the hub itself, nine views), `sim.cjs` (draws and triangles over all views), `third.sh` (tests beside pictures).
+- EVERY run goes through heavy-run, a three-second count too: three times now I ran `node` straight into a timing hold.
 - heavy-run gives up after 30 min with exit 3: make "no test ran" a failure.
-- My parts on the map: land, roads and what stands beside them, bridges, lamps and signs, dam, aqueduct, farms, links, areas/plan.js.
 - Read long documents with the Read tool: the shell's log trimmer drops the middle.
-- Older, still owed: D769's finding (the nine places are too heavy; far versions, others are on it since D779); native door item 5 (OWED.md:75), a design.
+- Older, still owed: native door item 5 (OWED.md:75), a design; not looked at whether it still is.
 - When no packet has come: `exo_memory/BOOT.md` and :217.
