@@ -96,3 +96,11 @@ All on nearly flat ground, 4 to 17 m.
 - **The Spire:** a 57 m rock spire in the skid circle, foot about 21 m in radius, more where the rock bulges.
 - **For the builder:** the rock's front is cut back to the arches, and over the middle of the hall the real ground is low, so rock is added on top there to roof it. The way out of the skid circle now joins the lap before the Hall. Rock at both mouths wants shaping by hand; the picture has seams there.
 - **Waits for his yes.**
+
+## 12:02: hills and banks on the drift track, as a model he can ride
+- **HIS, 11:55:** "BRO THATS the real racing track, i wanted it to be the drift track [...] SO WE ALSO NEED TO GET THE DRIFT TRACK RIGHT TOO". 11:57: "but i meant an elevation pass and banking for the drift one to be direct".
+- **Now:** the same lines as 11:46, with heights and banks: `research/drift_circuit_2026-12-24/hills/gen.mjs` (`Y` metre and height, `BANK` from, to, degrees). 5 to 22 m high, 48 m of climb in a lap.
+- The Hall climbs 10 m under an 8 degree bank · the Drop, 12 m down out of it at about 10 % into a 14 degree left · the Bowl, lowest spot, a long right at 16 · the Hills, nearly flat over the top, 14 in the hollow, up again · the hairpin at the bottom, 12 · the skid circle level at 11 m.
+- A drift car about 1:39 in the model, 49 to 181 km/h, on the ground all the way. A T-180 leaves it at the top of the Drop.
+- **For the builder:** where a way leaves the lap it lies in the lap's own plane until its tar is clear of it, or it rides up over the lap (it did, at the Drop). The cut has a short 18 % pitch and the inside line one of 15: ease them.
+- **Waits for his yes.**
