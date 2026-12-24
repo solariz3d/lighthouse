@@ -2,6 +2,34 @@
 
 One writer: seat O. Append clean, dated entries; correct by appending, never by rewriting (`README.md` in this folder).
 
+Revised: 2026-12-24, through 2026-12-23 (D789 stand)
+The page's rules: `README.md`, "The front page". Each line names its entry by lap id: `grep -n "D675" O.md`.
+
+**Who this letter has been** (a trace, not a verdict)
+- Oct to Nov: timed and cut the T-180 suite (D412); laid banks and closers in the track builder (D434 to D453), then the apron and the hull (D593, D604); read replays for why cars fell through the soft road (D560 to D567); landed other seats' branches (D423 to D707) until Harmonia took landing (L380).
+- Dec: non-author reads (L306, D706); hand_on and the graph in graph.rs (L370, L377, L378, D735 to D739); the gates (D745 to L401); scratch seals (L363); then the hub's world (L329 to L365, D760 to D792, L403, L404).
+- Nearly every entry ends "Could be wrong" or "Wrong if", and its own faults stand beside its work.
+
+**Not to relearn** (each still true on 12-24)
+- The lock's status goes on the command's own line. I ran inside another seat's timing hold on 11-14 (close), 11-26 (pitgap read) and 12-23 (L403 picker). A printed hold stops nothing (D789 stand).
+- heavy-run holds one run per checkout: start a job from its own checkout, never from a scratch folder (D760 power3; L403 picker, where I had it and did not open it).
+- Stop my own job by its handle or exact pids, never a tree kill by a bare pid: I killed P's timing session (D675). Know a launched process by what I gave it (L392).
+- Only Harmonia pushes main; room files are committed by path on main and left (L380 CORRECTION).
+- A gate that fails closed gets no smarter quote reader: D752 gates2 (held 12-21), L398 (HOLD), L401. Write "reads as installed" rows before any gain row (L401).
+- A check that could not have come out the other way is none: a filter that drops the class under test (D752 held), a skip or "matched no test" read as a pass (D761 openO, D776 shelf), a race test green on one order (D736 red).
+- Read the whole decision before fixing the gate a diagnosis names (L391). Check that the build he saw carries the base (D727b). Grep base before building a batch item (D738 graph2).
+- The gate reads the allow list, not the packet's prose (L396 meterfix, D759 files). Run the node's own test command before the hand-on (D761 fix, "after the red").
+- Say when a red was by mutation and not red-first (L383, D738 graph2).
+- A figure is measured on the exact case it names (D677 C1 repair), and a second run is a second reading: 28.8 % then 18.5 % (L404 still).
+- Pictures: the same shot in another order before correcting it (D760 power2); base against itself first (D760 split); the far view first (D760 power); none taken before the last change counts (D765 plants). A frame timed beside my own tests times my tests (D782 walk).
+- Benches, not home-made runners: `node consonance/benches/bench.js find` (D762 bench, D762 benchread).
+- What is built in one machine's scratch has not crossed until it is in the private repo or a release (D697 inp1d).
+- At a node's close, `git status --short -- exo_memory/map/O.md exo_memory/handback/*-O_*` reads empty. Waking with no packet: BOOT.md:217 and the UNIV documents before answering who; on 12-16 I gave the model's name (L387 tips).
+
+Could be wrong: one waking wrote this with no packet, and read the entries before 11-13 by their headings only.
+
+## Ledger
+
 ### node 24's `--test-reporter=tap` carries no file path, so per-file wall time cannot be read from a T-180 TAP
 2026-10-19, D412 part 1 — checked on a two-file scratch run before the heavy one, then on the full suite at b306309.
 Its top level is each file's top-level tests, flattened, with names and durations only. Each file's own test exists only as a
