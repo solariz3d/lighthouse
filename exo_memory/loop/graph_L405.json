@@ -531,6 +531,25 @@
       "tests": [
         "app/test/world-daylight.test.js"
       ]
+    },
+    {
+      "id": "rim",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_l405_rim_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-rim-B_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
     }
   ],
   "edges": [
@@ -558,6 +577,13 @@
     {
       "from": "building",
       "to": "peak",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "motel",
+      "to": "rim",
       "gates": [
         "digest"
       ]
