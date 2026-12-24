@@ -24,3 +24,6 @@ Earth in the model: about 440,000 m3 in, 270,000 out.
 **Wrong if** a crest up on the rock still leans like the hollow before it; or if a car leaves the road at the way out of the last bank.
 
 READ FIRST: `research/race_circuit_2026-12-24/01_shapes_measured.md:15-25`, `:101-117`.
+
+## 11:58, HIS YES
+"just so you know, this circuit blows me away completely, good job, and it will look even better when its fully fleshed out, completely amazing". Taken as yes to the model as he rode it, the Needle in it; told him so. This overtakes "WAITS FOR HIS LOOK" above and in `map_l405_needle_2026-12-24.md`.
