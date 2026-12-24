@@ -1,0 +1,128 @@
+{
+  "lap": "D799",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "cb15c9bb4c0c1deee165496a67f758c385d3cb1f"
+  },
+  "nodes": [
+    {
+      "id": "roads",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d799_roads_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d799-roads-C_2026-12-24.md",
+      "allow": [
+        "exo_memory/handback/p-d799-*",
+        "exo_memory/handback/p-d799-*/**/*.js*",
+        "exo_memory/map/C.md",
+        "exo_memory/pinned/C.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "river",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d799_river_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d799-river-C_2026-12-24.md",
+      "allow": [
+        "exo_memory/handback/p-d799-*",
+        "exo_memory/handback/p-d799-*/**/*.js*",
+        "exo_memory/map/C.md",
+        "exo_memory/pinned/C.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "bowl",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d799_bowl_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d799-bowl-P_2026-12-24.md",
+      "allow": [
+        "exo_memory/handback/p-d799-*",
+        "exo_memory/handback/p-d799-*/**/*.js*",
+        "exo_memory/map/P.md",
+        "exo_memory/pinned/P.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "hall",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d799_hall_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d799-hall-B_2026-12-24.md",
+      "allow": [
+        "exo_memory/handback/p-d799-*",
+        "exo_memory/handback/p-d799-*/**/*.js*",
+        "exo_memory/map/B.md",
+        "exo_memory/pinned/B.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "dress",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d799_dress_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d799-dress-P_2026-12-24.md",
+      "allow": [
+        "exo_memory/handback/p-d799-*",
+        "exo_memory/handback/p-d799-*/**/*.js*",
+        "exo_memory/map/P.md",
+        "exo_memory/pinned/P.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "show",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d799_show_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d799-show-P_2026-12-24.md",
+      "allow": [
+        "exo_memory/handback/p-d799-*",
+        "exo_memory/handback/p-d799-*/**/*.js*",
+        "exo_memory/map/P.md",
+        "exo_memory/pinned/P.md"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "roads",
+      "to": "river",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "bowl",
+      "to": "hall",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "bowl",
+      "to": "dress",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "hall",
+      "to": "show",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "dress",
+      "to": "show",
+      "gates": [
+        "digest"
+      ]
+    }
+  ],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private"
+  ]
+}
