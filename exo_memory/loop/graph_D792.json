@@ -1,0 +1,86 @@
+{
+  "lap": "D792",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "13747007967e1c4f33a6567bb8e298b2e244c963",
+    "C:/Users/nname/Desktop/lighthouse": "47703f5e97d7630b3f6fb5b7a5fb265247b78e9f"
+  },
+  "nodes": [
+    {
+      "id": "smooth",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d792_smooth_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d792-smooth-C_2026-12-23.md",
+      "allow": [
+        "app/home/world/world.js",
+        "app/home/world/upload.js",
+        "app/home/world/walk/record.js",
+        "app/test/world-upload.test.js",
+        "app/test/world-walk-record.test.js",
+        "CHANGELOG.md",
+        "MAP.md",
+        "exo_memory/loop/read_d792_smooth_2026-12-23.md"
+      ],
+      "tests": [
+        "app/test/world-upload.test.js",
+        "app/test/world-walk-record.test.js"
+      ]
+    },
+    {
+      "id": "press",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d792_press_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d792-press-O_2026-12-23.md",
+      "allow": [
+        "app/home/world/world.js",
+        "app/home/world/walk/walk.js",
+        "app/home/drive/layer.js",
+        "app/home/drive/drive.css",
+        "app/test/world-walk.test.js",
+        "CHANGELOG.md",
+        "MAP.md",
+        "exo_memory/pinned/O.md"
+      ],
+      "tests": [
+        "app/test/world-walk.test.js",
+        "app/test/home-drive-page.test.js"
+      ]
+    },
+    {
+      "id": "ramp",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d792_ramp_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d792-ramp-A_2026-12-23.md",
+      "allow": [
+        "app/home/world/hub/garden.js",
+        "app/home/world/hub/roads.js",
+        "app/home/world/hub/roads_shape.js",
+        "app/home/world/hub/roof.js",
+        "app/home/world/hub/roof_parts.js",
+        "app/home/world/hub/roof_plan.js",
+        "app/home/world/hub/sizes.js",
+        "app/home/world/walk/feet.js",
+        "app/test/hub-garden.test.js",
+        "app/test/hub-roof.test.js",
+        "app/test/hub-sizes.test.js",
+        "app/test/hub-walk-feet.test.js",
+        "tools/hub-roads-probe.cjs",
+        "CHANGELOG.md",
+        "MAP.md",
+        "exo_memory/pinned/A.md"
+      ],
+      "tests": [
+        "app/test/hub-roof.test.js",
+        "app/test/hub-walk-feet.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}
