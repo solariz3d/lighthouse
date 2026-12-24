@@ -1,0 +1,31 @@
+{
+ "lap": "D808",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "ee6daeb0e63a812afc11a79eb38af3308ead7991"
+ },
+ "nodes": [
+  {
+   "id": "learn",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d808_learn_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d808-learn-B_2026-12-24.md",
+   "allow": [
+    "exo_memory/research/assetto_big_maps_and_baked_light_2026-12-24.md",
+    "exo_memory/research/INDEX.md",
+    "exo_memory/handback/p-d808-*",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
