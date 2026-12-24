@@ -427,7 +427,7 @@ test('L074: no rule outside TRAVELS declares an install mode — a file that nev
 // below was traced to its writer. A message, a mark or a lock that travelled would act a second time on the other machine: all stay.
 const WRITTEN_HERE = [
   // the hooks' ledgers and their state
-  'ask-ending.jsonl', 'baton_wake.jsonl', 'claim-check.jsonl', 'delete-gate.jsonl', 'graph-write-gate.jsonl', 'leads-lock.jsonl',
+  'ask-ending.jsonl', 'baton_wake.jsonl', 'bench-cue.jsonl', 'claim-check.jsonl', 'delete-gate.jsonl', 'graph-write-gate.jsonl', 'leads-lock.jsonl',
   'live-mirror.jsonl', 'live-mirror/A.json', 'log-trim.jsonl', 'model-switch.jsonl', 'push-gate.jsonl', 'release-chime.json',
   'release-chime.jsonl', 'reread-guard.jsonl', 'reread-guard/6fe15f0a.json', 'seal-reminder.jsonl', 'send-gate.jsonl',
   'sessionstart-body.jsonl', 'sessionstart-pinned.jsonl', 'tier-gate.jsonl', 'usage-ledger.jsonl', 'usage-ledger-state/6fe15f0a.txt',

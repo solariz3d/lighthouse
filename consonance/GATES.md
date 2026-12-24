@@ -771,6 +771,9 @@ They live in the seats' briefs:
   delivered or accepted), shows the ringing seat its open laps
   (with the dry `scratch.js seal` command) and those of its letter's folders with no LAP.json that were written in the last 24 h (with the
   `scratch.js lap` command that adopts one); older ones are the janitor's (g) list. Nothing recent and nothing open is silence. It never blocks. Each note is a row in `<data>/seal-reminder.jsonl`, the week's record that decides whether it becomes a gate.
+- **The bench before the script**: `bench-cue.js`, a PostToolUse note on Write, Bash and PowerShell. A new script in a scratch folder outside every git
+  worktree shows the seat that wrote it the nearest benches on the shelf (`consonance/benches/`), or that none fits and to make one. Once a folder a
+  session. It never blocks. Each note, and each fault, is a row in `<data>/bench-cue.jsonl`.
 
 ## Turning a gate off, and keeping it off
 

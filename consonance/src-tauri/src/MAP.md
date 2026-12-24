@@ -361,6 +361,8 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/hooks/address-gate.js` (D759): the `PreToolUse` gate that refuses a command holding the signed-in account's address, read from
   this machine at run time (`consonance/GATES.md`, "The address gate"). Ledger `<data>/address-gate.jsonl`.
 - `consonance/hooks/address-gate.test.js` (D759): its tests, on an example address.
+- `consonance/hooks/bench-cue.js` and `bench-cue.test.js` (L405): the `PostToolUse` note that names the nearest benches when a seat writes a new script in
+  a scratch folder, once a folder a session. Ledger `<data>/bench-cue.jsonl`, which is also its memory.
 - `consonance/ui/close-small.test.js` (D759): the compact panel, run in a stub page.
 - `consonance/ui/listen-canvas.test.js` (D759): the listen canvas draws only while there is something to draw.
 - `consonance/benches/bench.js` and `bench.test.js` (D762): find, use, make, check, reset and count the room's benches. Cards and scripts are in
@@ -392,3 +394,6 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/benches/world/map-stills/same.js` (L404): two checkouts, the same views, pixel for pixel: the held clock, the flight, the arithmetic,
   the kept pictures.
 - `consonance/benches/world/map-stills/same.test.js` (L404): its arithmetic, without a browser.
+- `consonance/benches/world/map-stills/eyes.js` (L405): cameras asked for in words: a point over the ground, or a driver's place on a road.
+- `consonance/benches/pictures/side-by-side/run.js`, `draw.ps1` and `bench.json` (L405): pictures from disk in one sheet with words under each, drawn by
+  Windows itself, no browser. `check.test.js`: its check.

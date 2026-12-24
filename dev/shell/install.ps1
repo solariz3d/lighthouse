@@ -96,7 +96,7 @@ $files = @(
   # they are installed in, so the one source goes to all three. FIRST in the list, so it is on the disk before any hook that needs it. Along = $true:
   # an -Only run that names a file its By lists brings it too when it is missing, so no run leaves a hook without it.
   @{ From = 'dev\shell\lib\here.js';                     To = 'here.js';            Lib = $true; Along = $true; By = 'board-digest.js,blind.js,carrier-drift-watch.js,dream-watch.js,ferry-watch.js,findings-return.js,model-switch-note.js,precompact-preserve.js,sessionstart-ambient.js,sessionstart-body.js,sessionstart-pinned.js,sessionstart-state.js,sourced-stop.js,transcript-watch.js,usage-ledger.js' }
-  @{ From = 'dev\shell\lib\here.js';                     To = 'hooks\here.js';      Lib = $true; Along = $true; By = 'address-gate.js,ask-ending.js,graph-write-gate.js,leads-lock.js,log-trim.js,release-chime.js,reply-slot.js,reread-guard.js,seal-reminder.js,second-reader.js,second-reader-note.js,send-gate.js,sources-gate.js,wake-gate.js' }
+  @{ From = 'dev\shell\lib\here.js';                     To = 'hooks\here.js';      Lib = $true; Along = $true; By = 'address-gate.js,ask-ending.js,bench-cue.js,graph-write-gate.js,leads-lock.js,log-trim.js,release-chime.js,reply-slot.js,reread-guard.js,seal-reminder.js,second-reader.js,second-reader-note.js,send-gate.js,sources-gate.js,wake-gate.js' }
   @{ From = 'dev\shell\lib\here.js';                     To = 'lib\here.js';        Lib = $true; Along = $true; By = 'session-start.js,precompact.js,userprompt-submit.js,fresh-guard.js' }
 
   @{ From = 'dev\shell\lib\ambient.js';                  To = 'lib\ambient.js';     Lib = $true; By = 'session-start.js,sessionstart-ambient.js,stop.js' }
@@ -229,6 +229,10 @@ $files = @(
   # updatedToolOutput, after writing the full log under <scratch>\trimlog\. It requires ..\tools\scratch.js (the row above, By delete-gate.js). Install with
   # -Only log-trim.js, and only on the adversarial review's GREEN (exo_memory/handback/p-d738-trim2-review-B_2026-12-19.md; D737's held it).
   @{ From = 'consonance\hooks\log-trim.js';                To = 'hooks\log-trim.js' }
+  # BENCH-CUE, with its registration below, same commit: a PostToolUse note, once a folder a session, when a seat writes a new script in a scratch folder: the
+  # nearest benches, or that none fits. It requires here.js and ..\tools\scratch.js (its row below), and reads the shelf (consonance\benches\bench.js) from the
+  # room's own checkout. It refuses nothing. Install with -Only bench-cue.js,scratch.js.
+  @{ From = 'consonance\hooks\bench-cue.js';               To = 'hooks\bench-cue.js' }
   # Added 2026-12-21 (L395, the token plumbing lap, M2) with its registration below, same commit. REREAD-GUARD: a PreToolUse hook on Read that, for a
   # lettered committee pane only, refuses a second whole read of a file unchanged since (size and mtime) with no compaction since, and tells the
   # seat to read a line range. It requires nothing but here.js. Fails open. Install with -Only reread-guard.js.
@@ -272,7 +276,7 @@ $files = @(
   # L363 (pane O, the librarian's ruling 01:45Z, option 1; P's catch, handback/p-l363-landC-P_2026-12-13.md §4): delete-gate.js asks scratch.js's holdOf
   # through require('../tools/scratch.js'), so a hand-typed delete of a held lap folder is refused. Without this row the installed gate found no scratch.js
   # beside it and failed open (holdCheck 'unavailable'). scratch.js needs only fs, os and path. Install with -Only delete-gate.js,scratch.js.
-  @{ From = 'consonance\tools\scratch.js';                 To = 'tools\scratch.js'; Lib = $true; By = 'delete-gate.js'; NoWalk = 'one library from the tools directory, not a hook source (L363, librarian 01:45Z)' }
+  @{ From = 'consonance\tools\scratch.js';                 To = 'tools\scratch.js'; Lib = $true; By = 'delete-gate.js,bench-cue.js'; NoWalk = 'one library from the tools directory, not a hook source (L363, librarian 01:45Z)' }
   @{ From = 'consonance\hooks\ask-ending.js';              To = 'hooks\ask-ending.js' }
   # Added 2026-12-05 (L299; his word "Yes, block them") with their registrations below, same commit. Two GLOBAL PreToolUse gates. FETCH-FOREGROUND denies an Agent
   # call of subagent_type web-fetch with run_in_background true (web-fetch runs in the foreground on this build and holds the turn; fails open). SEND-GATE denies
@@ -497,6 +501,10 @@ $register = @(
   # a lettered pane and the output runs over its cap (CAP in the hook, 150 lines); it never blocks and fails open (output whole, a line on stderr). The default 10 s.
   @{ Event = 'PostToolUse';      Rel = 'hooks\log-trim.js';         Runner = 'node';
      Matcher = 'Bash|PowerShell' }
+  # BENCH-CUE: after a Write or a shell call. It exits at once with no output unless the call made a new script in a scratch folder outside every git
+  # worktree; it never blocks, and a fault is silence with a row. The default 10 s.
+  @{ Event = 'PostToolUse';      Rel = 'hooks\bench-cue.js';        Runner = 'node';
+     Matcher = 'Write|Bash|PowerShell' }
   # REREAD-GUARD (L395, M2): before a Read, anchored to the one tool. It exits at once with no output unless the seat is a lettered pane and the read is
   # whole; it reads the session transcript only when its own record says the file is unchanged since a whole read it passed. Fails open. The default 10 s.
   @{ Event = 'PreToolUse';       Rel = 'hooks\reread-guard.js';     Runner = 'node';
