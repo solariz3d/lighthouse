@@ -1,0 +1,6 @@
+slow1-A: 1920x1080 at 2026-12-21T12:00:00, the page slowed 4 times, 14 installed cars, drawn at 1920x1080; open in 75.2 s
+  hub: median 18.9 p95 23.7 longest 28.9; lows 1% 27.77 (36/s) 0.1% 28.9 (35/s); script own 17.7 (with waiting 18.3, tick 0.1), card 3.82, browser 3.08: script; halves 18.9,18.9; 765 draws, 5.32 M; card load 21 % at 2698
+  drive: median 30.1 p95 33.3 longest 39.5; lows 1% 39.35 (25/s) 0.1% 39.5 (25/s); script own 28.6 (with waiting 29.5, tick 0.1), card 2.95, browser 4.35: script; halves 30,30.2; 1392 draws, 7.29 M; card load 12 % at 2677
+  town: median 10.4 p95 12.3 longest 15.6; lows 1% 14.48 (69/s) 0.1% 15.6 (64/s); script own 9.2 (with waiting 9.9, tick 0.1), card 1.41, browser 1.99: script; halves 10.6,10.2; 315 draws, 2.48 M; card load 17 % at 2685
+  memory, open: page 3386 MB (its card 0), drawing process 8851 MB, card held by it 5479 MB, whole card 6283 MB; script heap 2703, pictures 1150, shapes 50
+  memory, end:  page 3462 MB (its card 0), drawing process 9027 MB, card held by it 5558 MB, whole card 6354 MB; script heap 2804
