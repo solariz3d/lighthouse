@@ -811,21 +811,29 @@ fn typed_only(screen: &vt100::Screen) -> Vec<String> {
     let (rows, cols) = screen.size();
     (0..rows)
         .map(|r| {
-            if claudes_own_line(screen, r, cols) {
+            // both questions are about a row with the marker in it, and each draws the whole row out: asked of no other row
+            let marked = has_marker(screen, r, cols);
+            if marked && claudes_own_line(screen, r, cols) {
                 return " ".repeat(cols as usize);
             }
-            let command = command_being_typed(screen, r, cols);
-            (0..cols)
-                .map(|c| match screen.cell(r, c) {
-                    Some(cell) if cell.fgcolor() == vt100::Color::Default || (command && cell.fgcolor() != PREDICTION_GREY) => {
-                        let s = cell.contents();
-                        if s.is_empty() { " ".to_string() } else { s }
-                    }
-                    _ => " ".to_string(),
-                })
-                .collect::<String>()
+            let command = marked && command_being_typed(screen, r, cols);
+            let mut row = String::with_capacity(cols as usize);
+            for c in 0..cols {
+                // `contents` makes a new string for every cell, a blank one too, and most of a screen is blank
+                let s = match screen.cell(r, c) {
+                    Some(cell) if cell.has_contents() && (cell.fgcolor() == vt100::Color::Default || (command && cell.fgcolor() != PREDICTION_GREY)) => cell.contents(),
+                    _ => String::new(),
+                };
+                if s.is_empty() { row.push(' ') } else { row.push_str(&s) }
+            }
+            row
         })
         .collect()
+}
+
+/// Is there a `❯` anywhere in this row?
+fn has_marker(screen: &vt100::Screen, r: u16, cols: u16) -> bool {
+    (0..cols).filter_map(|c| screen.cell(r, c)).any(|cell| cell.has_contents() && cell.contents().contains('\u{276f}'))
 }
 
 /// What Claude Code draws in an empty input box while messages are queued behind its turn (read from a pane's own bytes, 2026-12-22).
@@ -1815,7 +1823,13 @@ impl Inbox {
     fn depth(&self, pane: &str) -> usize {
         self.queues().get(pane).map_or(0, |q| q.len())
     }
-    /// Every pane with a queue, or with a message given to it and not yet shown to have been read.
+    /// Nothing is queued for this pane, and nothing given to it is still followed.
+    fn nothing_for(&self, pane: &str) -> bool {
+        let m = self.queues();
+        m.get(pane).map_or(true, |q| q.is_empty()) && !self.shelf().given.iter().any(|g| g.pane == pane)
+    }
+    /// Every pane with a queue, or with a message given to it and not yet shown to have been read. A queue that has been emptied
+    /// stays in the list (`nothing_for`): the drain still watches the input box of a pane it has written into.
     fn panes(&self) -> Vec<String> {
         let m = self.queues();
         let all: BTreeSet<String> = m.keys().cloned().chain(self.shelf().given.iter().map(|g| g.pane.clone())).collect();
@@ -2885,6 +2899,39 @@ fn follow_given(app: &AppHandle, pane: &str, child: Option<Option<u32>>) {
     }
 }
 
+/// The drain's turn at a pane that waits for nothing (`Inbox::nothing_for`). Only our own message standing in its box can still
+/// need something there (`unsent::look`), so nothing else is asked, and a screen read once with no text in its box is not read
+/// again until a byte comes or its size changes. The whole round, for every pane written into since launch, four times a second,
+/// was the app's largest standing cost, and this app runs ahead of the game beside it (`priority.rs`).
+/// The conditions are the round's own, in its order: an exited child, a reopen, a pending cut or a write going in, and no look.
+fn watch_unsent(app: &AppHandle, pane: &str) {
+    type ReadAt = (Instant, (u16, u16));
+    static READ: Mutex<BTreeMap<String, ReadAt>> = Mutex::new(BTreeMap::new());
+    let awake = harvest_guard::recover(app.state::<Panes>().0.lock()).contains_key(pane);
+    if !awake || exit_gate_for(app, pane) != pane_exit::ExitGate::Open || respawning(pane) || cut_pending(pane) || delivery_reserve::taken(pane) {
+        return;
+    }
+    let emus = app.state::<PaneEmus>();
+    let Some(emu) = harvest_guard::recover(emus.0.lock()).get(pane).cloned() else { return };
+    // taken before the reading, so a byte that comes between the two is read at the next tick
+    let at: ReadAt = {
+        let e = harvest_guard::recover(emu.lock());
+        (e.last_byte, e.parser.screen().size())
+    };
+    if harvest_guard::recover(READ.lock()).get(pane) == Some(&at) {
+        return;
+    }
+    let Some((rendered, typed, _)) = live_screen(&emus, pane) else { return };
+    let composer = composer_state(&rendered, &typed);
+    unsent::look(app, pane, composer);
+    let mut read = harvest_guard::recover(READ.lock());
+    if composer == Composer::HasText {
+        read.remove(pane); // text in the box is timed: looked at every tick
+    } else {
+        read.insert(pane.to_string(), at);
+    }
+}
+
 /// ONE tick, ALL queues, ONE message per pane per tick — the next tick re-reads the screen rather
 /// than trusting a 250ms-old reading for a second write. QUEUED and DELIVERED are separate rows on
 /// purpose: until tonight the board said "delivered" when the text RENDERED, so "not yet sent" and
@@ -2899,6 +2946,11 @@ fn drain_inboxes(app: &AppHandle) {
         // D130: the body below is unchanged and runs inside `guarded` (kept at its old indent so
         // the diff is the guard alone).
         let caught = guarded(|| {
+        // asked at the pane's own turn, not when the list was made: a message queued since then gets the whole round now
+        if app.state::<Inbox>().nothing_for(&pane) {
+            watch_unsent(app, &pane);
+            return;
+        }
         // L065 D1: WITHDRAWN HEADS ARE STEPPED OVER FIRST, and each one leaves a row.
         //
         // BEFORE the gate is even read, because nothing here is written to the pane and the gate
