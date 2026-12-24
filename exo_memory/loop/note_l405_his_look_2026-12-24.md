@@ -147,3 +147,6 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 - The picture's name: "new track location spotted A drift circuit like ebisu with mutiple paths and americanized corners look up carx street drift circuit design circle in blue". 07:29 "also there needs to be roads that connect to the south race circuit". Both: `loop/map_l405_drift_bowl_2026-12-24.md`.
 - 07:30 "also its 7:30 so best to not open anymore work, land eveyrthing for the handoffs to D", "but save all plans".
 - 07:31 "i had to manually send a packet to A just noticed now", "no idea how long it sat there for". Since 05:49: `loop/stall_trace_order_left_in_A_box_2026-12-24.md`. A is told to stand down.
+- 07:33 on the drift sketch: "drift circuit is ok, it should fill in more the land closer to the shape of the canyon, and keep distance from the solar farm", "be tighter and smaller turns but taking up the same size". Second sketch on The Roads since 07:35; waits for his look.
+- 07:34 on A's order: "but what makes that bug happen? we should save a plan to figure that out, when a packet idles without entering": `loop/plan_order_pulled_back_into_box_2026-12-24.md`.
+- "third place did their handoff so no need to worry about that".

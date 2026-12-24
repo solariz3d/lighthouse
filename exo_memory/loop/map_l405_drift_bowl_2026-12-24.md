@@ -38,3 +38,18 @@ All on nearly flat ground, 4 to 17 m.
 
 ## His answer to the first sketch, 07:33
 "drift circuit is ok, it should fill in more the land closer to the shape of the canyon, and keep distance from the solar farm" · "be tighter and smaller turns but taking up the same size". **The first sketch is overtaken;** its table above stands as history.
+
+## The second sketch, 07:35 (the lines file and the picture now hold this one; `drift2.mjs`)
+| way | length | what it is |
+|---|---|---|
+| the lap (black) | 2,205 m, 17 tight turns | a run-up along the south on a slant, a left hairpin at the east end, then teeth in and out along the canyon's arch, a hairpin at the west |
+| the wall (blue) | 481 m | the fast line across the teeth's tops, along the cliff's foot |
+| the short way (yellow) | 265 m | turns off the run-up and cuts to the west half |
+| the inner way (violet) | 229 m | leaves the teeth halfway and joins the yellow |
+| the small loop (teal) | 171 m | leaves out the west end |
+
+- **Off the solar farm:** the tar's middle stays 57 m or more from the field's edge (the first sketch: about 10). No rock within 16 m of the tar's middle.
+- **Follows the canyon:** the floor is an arch about 300 m deep in the middle and 250 at the west; the tops of the teeth stand about 25 m off the cliff's foot (`floor.mjs`).
+- One turn is 13 m tight, at u 310, v 127: open it to 18 or so. Legs lie 39 m apart at the closest.
+- The big banked corner of the first sketch is gone by his word (tighter, smaller). The American part is now the wall line, and banks inside the hairpins.
+- He has not seen this one yet when this is written.
