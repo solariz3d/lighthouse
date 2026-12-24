@@ -71,3 +71,6 @@ HIS, 13:30: "pplease dont blow up my pc while i sleep"
 4. `research/world_areas_refs_2026-12-22.md`, `loop/map_l405_stops_filled_2026-12-24.md`.
 
 **Wrong if** he drives five minutes and nothing makes him slow down; or it feels like a theme park and not a desert; or the hub is slower with it in and Assetto was opened all the same.
+
+## Added 13:50 (his, 13:41): the sound comes before Assetto
+`loop/map_sound_into_the_hub_2026-12-24.md`: cars that start and rev, in the hub tonight; music through speakers after it. Beside the map work, in one pane. Assetto stays last.
