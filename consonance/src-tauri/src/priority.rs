@@ -46,8 +46,11 @@ pub const EXECUTION_SPEED: u32 = 0x1;
 pub const WANTED_CONTROL_MASK: u32 = EXECUTION_SPEED;
 /// StateMask: 0 means that mechanism is OFF (HighQoS), never on.
 pub const WANTED_STATE_MASK: u32 = 0;
-/// How often the sweep looks at the children.
-pub const SWEEP_EVERY: std::time::Duration = std::time::Duration::from_secs(5);
+/// How often the sweep looks at the children: often while the window comes up and starts them, seldom after. Each look lists every
+/// process on the machine, which is some 14 ms of one thread at High priority with 410 of them.
+pub const SWEEP_EVERY: std::time::Duration = std::time::Duration::from_secs(15);
+const SWEEP_AT_LAUNCH: std::time::Duration = std::time::Duration::from_secs(5);
+const SWEEP_LAUNCH_TURNS: u32 = 6;
 
 /// What a process reports about itself, as read back.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -112,7 +115,7 @@ pub fn sweep_targets(root: u32, table: &[(u32, u32, String)], keep: &dyn Fn(&str
 }
 
 #[cfg(windows)]
-pub use win::start;
+pub use win::{process_table, start};
 
 #[cfg(not(windows))]
 pub fn start() {}
@@ -178,8 +181,8 @@ mod win {
         }
     }
 
-    /// The (pid, parent pid) table of every process, from one ToolHelp snapshot.
-    fn process_table() -> Result<Vec<(u32, u32, String)>, String> {
+    /// The (pid, parent pid, exe name) table of every process, from one ToolHelp snapshot.
+    pub fn process_table() -> Result<Vec<(u32, u32, String)>, String> {
         // SAFETY: the snapshot handle is closed on every path; `entry.dwSize` is set before the first call as the API requires.
         unsafe {
             let snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0).map_err(|e| format!("CreateToolhelp32Snapshot: {e}"))?;
@@ -249,9 +252,11 @@ mod win {
             // SAFETY: no arguments, no state.
             let root = unsafe { GetCurrentProcessId() };
             let mut failed = HashSet::new();
+            let mut turns = 0u32;
             loop {
                 sweep_once(root, &is_webview, &mut failed);   // D423: the WebView2 tree only, never a pane's processes
-                std::thread::sleep(SWEEP_EVERY);
+                turns = turns.saturating_add(1);
+                std::thread::sleep(if turns < SWEEP_LAUNCH_TURNS { SWEEP_AT_LAUNCH } else { SWEEP_EVERY });
             }
         }) {
             eprintln!("priority: cannot start the child sweep: {e}");

@@ -495,6 +495,45 @@ struct SysMeter {
     ram_total_mb: u64,
 }
 
+/// How often the bottom line is counted. The first turns come sooner: a count sent before the page listens is lost, and the seats
+/// are still waking.
+const METER_EVERY: Duration = Duration::from_secs(15);
+const METER_AT_LAUNCH: Duration = Duration::from_secs(2);
+const METER_LAUNCH_TURNS: u32 = 5;
+
+/// One count for the bottom line: the claude processes, their memory, the machine's. One list of names, then only the claudes are
+/// opened, all on the calling thread. `System::refresh_processes` opens every process on the machine, over a pool of threads as
+/// wide as the processor, and this app runs at High priority (`priority.rs`): each turn went ahead of the game beside it.
+/// None when the machine gave no list: the line keeps its last words.
+fn meter_once() -> Option<SysMeter> {
+    use sysinfo::{MemoryRefreshKind, Pid, ProcessRefreshKind, System};
+    let table = priority::process_table().ok()?;
+    let mut sys = System::new();
+    sys.refresh_memory_specifics(MemoryRefreshKind::new().with_ram());
+    let (mut claude_procs, mut claude_mb) = (0u32, 0u64);
+    for (pid, _, name) in &table {
+        if !name.to_lowercase().contains("claude") {
+            continue;
+        }
+        claude_procs += 1;
+        let pid = Pid::from_u32(*pid);
+        if sys.refresh_process_specifics(pid, ProcessRefreshKind::new().with_memory()) {
+            claude_mb += sys.process(pid).map_or(0, |p| p.memory() / 1_048_576);
+        }
+    }
+    Some(SysMeter {
+        claude_procs,
+        claude_mb,
+        ram_used_mb: sys.used_memory() / 1_048_576,
+        ram_total_mb: sys.total_memory() / 1_048_576,
+    })
+}
+
+/// Nobody can read the line: the window is minimised or hidden. A window that cannot say counts as seen.
+fn meter_unseen(app: &AppHandle) -> bool {
+    app.get_webview_window("main").is_some_and(|w| w.is_minimized().unwrap_or(false) || !w.is_visible().unwrap_or(true))
+}
+
 // ---------------------------------------------------------------------------------------------------------------------------
 // L233 (pane B; packet exo_memory/loop/packet_next_move_glow_B_2026-11-25.md): THE BUTTON FOR THE PROPER NEXT MOVE GLOWS. The
 // keeper, 02:45: "say if the proper thing to do is close consonance, the X will be golden resonant aura, but then if the proper move
@@ -2749,25 +2788,15 @@ fn main() {
 
             let handle = app.handle().clone();
             std::thread::spawn(move || {
-                let mut sys = sysinfo::System::new();
+                let mut turns = 0u32;
                 loop {
-                    sys.refresh_memory();
-                    sys.refresh_processes();
-                    let mut claude_procs = 0u32;
-                    let mut claude_mb = 0u64;
-                    for proc in sys.processes().values() {
-                        if proc.name().to_lowercase().contains("claude") {
-                            claude_procs += 1;
-                            claude_mb += proc.memory() / 1_048_576;
+                    if !meter_unseen(&handle) {
+                        if let Some(m) = meter_once() {
+                            let _ = handle.emit("sysmeter", m);
                         }
                     }
-                    let _ = handle.emit("sysmeter", SysMeter {
-                        claude_procs,
-                        claude_mb,
-                        ram_used_mb: sys.used_memory() / 1_048_576,
-                        ram_total_mb: sys.total_memory() / 1_048_576,
-                    });
-                    std::thread::sleep(Duration::from_millis(2000));
+                    turns = turns.saturating_add(1);
+                    std::thread::sleep(if turns < METER_LAUNCH_TURNS { METER_AT_LAUNCH } else { METER_EVERY });
                 }
             });
 

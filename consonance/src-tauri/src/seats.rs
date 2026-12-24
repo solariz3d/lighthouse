@@ -1786,6 +1786,9 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
         return;
     }
     let mut left = String::new(); // the last reason it was left alone: said once, not at every tick
+    // the ledger is over a megabyte and only grows: it is read and parsed again only when its time or size has changed
+    let mut read_at: Option<(SystemTime, u64)> = None;
+    let mut rows: Vec<serde_json::Value> = Vec::new();
     std::thread::spawn(move || loop {
         std::thread::sleep(CLOSE_SMALL_POLL);
         if !harvest_guard::recover(app.state::<Panes>().0.lock()).contains_key(HARMONIA_SID) {
@@ -1796,9 +1799,16 @@ fn start_harmonia_lap_close_watch(app: AppHandle) {
             continue;
         }
         // an unreadable ledger is no filed lap, and the landing marker below still counts
-        let rows: Vec<serde_json::Value> = fs::read_to_string(data_dir().join("lap.jsonl"))
-            .map(|text| text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect())
-            .unwrap_or_default();
+        let ledger = data_dir().join("lap.jsonl");
+        // taken before the read, so a row that lands between the two is read again at the next tick
+        let now_at = fs::metadata(&ledger).ok().and_then(|m| Some((m.modified().ok()?, m.len())));
+        if now_at.is_none() || now_at != read_at {
+            let text = fs::read_to_string(&ledger);
+            read_at = if text.is_ok() { now_at } else { None };
+            rows = text
+                .map(|text| text.lines().filter(|l| !l.trim().is_empty()).filter_map(|l| serde_json::from_str(l).ok()).collect())
+                .unwrap_or_default();
+        }
         let why = match fresh_start::filed_after(&rows, HARMONIA_SINCE.load(Ordering::SeqCst), SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)) {
             Some(lap) => {
                 let _ = fresh_start::mark(&data_dir(), HARMONIA_SID, &format!("lap close: {lap} filed"));
