@@ -1,0 +1,56 @@
+{
+  "lap": "D793",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "ec0d606be95d19ec49332735e57e30a4bf0f3149",
+    "C:/Users/nname/Desktop/lighthouse": "d2630bd0d986ed565e07459aebda2744985c055e"
+  },
+  "nodes": [
+    {
+      "id": "landfile",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d793_landfile_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d793-landfile-B_2026-12-23.md",
+      "allow": [
+        "app/home/world/outside/desert.js",
+        "app/home/world/outside/land.js",
+        "app/home/world/outside/landfile.js",
+        "app/home/world/outside/land.bin",
+        "app/home/world/outside/land.bin.gz",
+        "tools/hub-land.cjs",
+        "app/test/hub-areas.test.js",
+        "app/test/hub-ground.test.js",
+        "app/test/hub-land.test.js",
+        "app/test/hub-power.test.js",
+        "app/test/hub-river.test.js",
+        "app/test/hub-roads.test.js",
+        "app/test/hub-roadside.test.js",
+        "app/test/hub-solarfarm.test.js",
+        "app/test/hub-stand-base.test.js",
+        "app/test/hub-water.test.js",
+        "app/test/roadside-bridge.test.js",
+        "app/test/roadside-edges.test.js",
+        "app/test/roadside-index.test.js",
+        "app/test/roadside-night.test.js",
+        "app/test/roadside-rock.test.js",
+        "app/test/world-solids.test.js",
+        "app/test/landfile.js",
+        "CHANGELOG.md",
+        "MAP.md",
+        "exo_memory/pinned/B.md"
+      ],
+      "tests": [
+        "app/test/hub-land.test.js",
+        "app/test/hub-areas.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}
