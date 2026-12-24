@@ -7,9 +7,9 @@
   "nodes": [
     {
       "id": "smooth",
-      "pane": "C",
+      "pane": "E",
       "packet": "exo_memory/loop/packet_d792_smooth_2026-12-23.md",
-      "handback": "exo_memory/handback/p-d792-smooth-C_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d792-smooth-E_2026-12-23.md",
       "allow": [
         "app/home/world/world.js",
         "app/home/world/upload.js",
@@ -18,7 +18,8 @@
         "app/test/world-walk-record.test.js",
         "CHANGELOG.md",
         "MAP.md",
-        "exo_memory/loop/read_d792_smooth_2026-12-23.md"
+        "exo_memory/loop/read_d792_smooth_2026-12-23.md",
+        "exo_memory/pinned/E.md"
       ],
       "tests": [
         "app/test/world-upload.test.js",

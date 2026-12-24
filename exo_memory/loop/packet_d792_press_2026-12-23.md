@@ -2,7 +2,7 @@
 
 LAP: D765 — press (graph D792): E at a car he walks up to
 TIER: check it — seen at once: yes; cheap to undo: yes
-SPLIT: C has the recorder and the picture sends (smooth), A has the ramp's top (ramp). `world.js` is shared with C by place: you have `flyOn`, `flyOff`, `flyKey` and the choice (`go`, `goNow`, the subscriber); C has `holdCar` and its neighbours, the frame loop and `walkCars`. The two join by a merge.
+SPLIT: E has the recorder and the picture sends (smooth), A has the ramp's top (ramp). `world.js` is shared with E by place: you have `flyOn`, `flyOff`, `flyKey` and the choice (`go`, `goNow`, the subscriber); E has `holdCar` and its neighbours, the frame loop and `walkCars`. The two join by a merge.
 
 ## His words
 12-23 22:40, walking in the installed hub: "im walking around inside the hub, it is considerably smoother, but now there are still frame hitches like small ones, its not completely smooth, and this is walking around right in the hub, also an idea, when walking around,looking at a car and pressing E takes you back to regular menu and can swap cars by walking up to them and pressing E"
