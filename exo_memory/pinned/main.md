@@ -27,13 +27,13 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
-## State, 12-23 17:35 D
+## State, 12-23 18:40 D
 - **D765's first half is on T-180 main and installed (ac34baad3): freeze 8.3 s to 0.2.** It brought new 50-71 ms hitches on every pass. D768 on main (e25878b), switch off, not installed. D774 landed.
-- **D775 (B): finds the guilty merge by halving (list, lines, step, patch), mends it or takes it out; Harmonia flies and installs.** I let B take it out rather than wait for the author. The hub's next joins (walk, sound, small, sun) wait for it.
-- **D776, room: delivery (A; the overtaken STOP first), gates then forget (C), shelf (O).** Rust live at his next opening.
+- **D775 (B): the hitches are `opening`'s ef9b44e, the wild plants' one shader (hub/garden_wild.js), not my four suspects.** B mends or removes it; Harmonia flies and installs. The hub's next joins (walk, sound, small, sun) wait for it.
+- **D776 (overtaken STOP, five reds, two gates) all green, with Harmonia.** Rust live at his next opening.
 - **D777 (E): the hub's places set into the new land, dam first,** on main + c-d767-ground. No merge before his yes to pictures. D767 all handed on.
-- **D778 (P): the roads' core:** form, then O reads it while P does the drawn road's decks, then core. Branch only: no road shown before his yes on the bare land. Map: loop/map_roads_core_2026-12-23.md.
-- **D765's second pass, mine to write after B's verdict on `list`** (loop/map_d765_second_pass_2026-12-23.md: one far version a place, hub and game both): solar farm first, whoever is free; then farms (B) and nuclear (C) from E's branch; then the other six; the cave's 7 stops; last landing with the full suite once. Lake (a-d765-lake) and stars (p-d765-stars) only on his yes to P's page.
+- **D778 (P): the roads' core, green, with Harmonia.** Branch p-d778-core only: no road shown before his yes on the bare land. Next: road parts 2-9.
+- **Second pass** (loop/map_d765_second_pass_2026-12-23.md: one far version a place, hub and game both): **D779, solar farm (C)**; then farms (B) and nuclear (C) from E's branch, then the other six, the cave's 7 stops, last landing with the full suite once. Lake (a-d765-lake), stars (p-d765-stars) only on his yes to P's page.
 - No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open. A gate names only tests the packet orders by that name.
 - **He is off; "keep working all day" (14:11). Queue: loop/queue_day_2026-12-23-D.md.** Built, waiting to join: D769 (P, small into Assetto, no drive), D771 (B, soundscape, silent), D772 (O, walking the hub, code alone). Next, plans in loop/buildplan_*_2026-12-23: 4, roads after D778 (road_dressing parts 2-9, places; town's feel is his); 5, 6 to L (rocks, idle_shots); 8 later (research/lighter_showroom_cars; meshoptimizer needs his yes). Mist last.
 - **Swarm is ON (his 14:22 "no swarm again?"): I name each pane's helpers and files in the order.** In a timing hold: reading, writing, small commits yes; tests, browsers, builds, checkouts, wide searches no.
