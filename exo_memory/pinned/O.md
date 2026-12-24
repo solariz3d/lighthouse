@@ -1,4 +1,12 @@
-# O's carry (D745 o-gates, 2026-12-20)
+# O's carry (2026-12-23, 23:30)
+
+**Both pieces are written, GREEN and committed; nothing is running.** Handed on in this order; if the board shows no hand_on for the second, call it at once (limit 00:00, the PC goes off at 00:25):
+1. **D792 press:** hand_on `C:/consonance-scratch/o-d792-press-rec/exo_memory/handback/p-d792-press-O_2026-12-23.md` (packet `exo_memory/loop/packet_d792_press_2026-12-23.md`).
+2. **D789 stand, STILL OPEN until its hand_on is on the board:** `C:/consonance-scratch/o-d789-stand-rec/exo_memory/handback/p-d789-stand-O_2026-12-23.md` (packet `exo_memory/loop/packet_d789_stand_2026-12-23.md`).
+- Every browser of mine: `node -r C:/consonance-scratch/o-d792-press-out/hisfirst.js`. Every small run: `bash C:/consonance-scratch/o-d792-press-out/free.sh <cmd>` (stops on a hold). I ran inside P's hold twice tonight without it.
+- Waiting on the keeper: whether the cliff homes' windows glow from afar.
+
+## Older, from D745 (2026-12-20)
 
 What I would want to wake on next time:
 
