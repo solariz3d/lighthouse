@@ -764,6 +764,66 @@
       "tests": [
         "app/test/world-daylight.test.js"
       ]
+    },
+    {
+      "id": "outside",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l405_outside_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-outside-P_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md",
+        "app/home/world/**/*.bin"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "floor",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_l405_floor_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-floor-B_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md",
+        "app/home/world/**/*.bin"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "join2",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l405_join2_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-join2-P_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md",
+        "app/home/world/**/*.bin"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
     }
   ],
   "edges": [
@@ -861,6 +921,20 @@
     {
       "from": "paddock",
       "to": "eastrim",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "loop",
+      "to": "join2",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "gooseneck",
+      "to": "join2",
       "gates": [
         "digest"
       ]
