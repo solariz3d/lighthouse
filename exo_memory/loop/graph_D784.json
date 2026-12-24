@@ -1,0 +1,83 @@
+{
+  "lap": "D784",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "4d84f3f02a83a6752c201350b9815868625fcbd4",
+    "C:/Users/nname/Desktop/lighthouse": "de6e6ed3d7e1a7a536683cf59cb221d9a3bc53d3"
+  },
+  "nodes": [
+    {
+      "id": "nuclear",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d784_nuclear_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d784-nuclear-C_2026-12-23.md",
+      "allow": [
+        "app/home/world/areas/nuclear/*.js",
+        "app/home/world/assets/nuclear/*.glb",
+        "app/home/world/assets/nuclear/*.json",
+        "tools/blender/nuclear/*.py",
+        "app/test/hub-nuclear.test.js",
+        "CHANGELOG.md",
+        "MAP.md"
+      ],
+      "tests": [
+        "app/test/hub-nuclear.test.js",
+        "app/test/hub-lists.test.js"
+      ]
+    },
+    {
+      "id": "tower",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d784_tower_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d784-tower-E_2026-12-23.md",
+      "allow": [
+        "app/home/world/areas/solartower/*.js",
+        "app/home/world/assets/solartower/*.glb",
+        "app/home/world/assets/solartower/*.json",
+        "tools/blender/solartower/*.py",
+        "app/home/world/areas/dam/*.js",
+        "app/home/world/assets/dam/*.glb",
+        "app/home/world/assets/dam/*.json",
+        "tools/blender/dam/*.py",
+        "app/test/hub-solartower.test.js",
+        "app/test/hub-dam.test.js",
+        "app/test/hub-dam-shape.test.js",
+        "CHANGELOG.md",
+        "MAP.md"
+      ],
+      "tests": [
+        "app/test/hub-solartower.test.js",
+        "app/test/hub-dam.test.js",
+        "app/test/hub-lists.test.js",
+        "app/test/hub-dam-shape.test.js"
+      ]
+    },
+    {
+      "id": "cliffs",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d784_cliffs_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d784-cliffs-O_2026-12-23.md",
+      "allow": [
+        "app/home/world/areas/cliffs/*.js",
+        "app/home/world/assets/cliffs/*.glb",
+        "app/home/world/assets/cliffs/*.json",
+        "tools/blender/cliffs/*.py",
+        "app/test/hub-cliffs.test.js",
+        "CHANGELOG.md",
+        "MAP.md"
+      ],
+      "tests": [
+        "app/test/hub-cliffs.test.js",
+        "app/test/hub-lists.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}
