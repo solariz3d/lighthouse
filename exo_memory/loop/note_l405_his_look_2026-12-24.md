@@ -61,3 +61,15 @@ He drew on draft 2 (`his Screenshots folder, 12-24 04:29`). His words, whole:
 - 05:08: "the drawing, you sharpened the hairpins"
 - 05:12, told him: the try build is in (installed 05:07:47, sha256 97a56e23…, F7 on Drive). 05:14: the hidden canyon, whole, is on The Roads.
 - The ring's red shape: he drew his rim roads on the map that has it (04:57) and wants the old roads there "literally as it was" (05:06). I read that as his yes to the ring's new line.
+
+## 05:18, the circuit
+- "the circuit looks solid, would have to see how it is built into the environment with the elevation changes"
+- So: yes to the shape; the land and the heights wait for his look. The librarian makes a model he can turn and ride tonight; the real one is B's dive and wild half and O's line.
+
+## 05:19 to 05:27, on the model of the circuit, and the view from the rims
+- 05:19 "one thing i just thought of, the mountain roads that look down outside the map, what type of illusion should we do to make it look real without destroying perfomance. since before the plan was to keep everything inside the canyon so it didnt expose the outside world, but now you can be on top and look down"
+- 05:20 "did u send the third place plan yet" (told: written, not delivered; this seat has no door that carries work there; he has to say "the lib left you a letter about the skill")
+- 05:27 "that is a good base for the circuit, love the artifact u made, however, i wish there was a more technical section like very slow tight turns to contrast how many straight there are, and maybe, even in some corners, subtle banking, not like a t-180 track, but say a mound is built up higher on the edges of some turns to make some banking into it."
+- What the circuit is FOR, so nobody loses it: a real track for regular cars that T-180s can whip round too. He judges it by the drive: contrast between slow and fast, and land under the wheels.
+- 05:28 "also it puts it into perspective how big the damn canyon is, makes me see we could spread out the track a little bit with more turns"
+- 05:28 a red line drawn on the model along the whole start straight, the picture's name: "the straight is also too close to where the main road is going to be". Mine: the model showed the circuit without the south loop, the same omission he caught at 05:06.
