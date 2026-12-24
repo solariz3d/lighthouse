@@ -40,6 +40,28 @@ test('free-flight: a stall of 400 ms planted in the second pass is found there, 
   assert.strictEqual(r.exit, 1, r.said); assert.ok(b.longest > 300 && b.worst[0].at > 1, JSON.stringify(b.worst[0])); assert.ok(a.longest < 300, String(a.longest)); assert.match(r.said, /OVER THE BAR repo round 1 flight, second pass: \d+ frames over 50 ms/);
   assert.match(r.said, /NOT REACHED: dam/); assert.match(b.worst[0].doing, /\d{3} ms/); assert.ok(b.stops.length >= 1 && b.stops.every((q) => q.doing)); assert.strictEqual(r.rows[0].phases.turn, undefined);
 });
+test('a paced flight holds its frames to the pace in the rest before a pass and in both passes, and lets go of the page after', async () => {
+  const { openHub } = require('../../lib/hubworld.js'), hub = await openHub({ root: P.repo, px: [320, 180], still: false, hold: true, patches: flight.PATCHES });
+  try {
+    const { page } = hub, seen = {}; let phase = 'before';
+    await page.evaluate(() => { window.__took = []; let was = 0; const f = (t) => { if (was) window.__took.push(t - was); was = t; requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    const next = async (p) => { const took = await page.evaluate(() => window.__took.splice(0)); seen[phase] = (seen[phase] || []).concat(took); phase = p; };
+    const r = await flight.fly(page, { root: P.repo, speed: 20000, pace: 60, setPhase: next }); await next('after'); await new Promise((q) => setTimeout(q, 500)); await next('end');
+    const median = (a) => sums(a).median; assert.ok(median(seen.rest) >= 55, 'rest ' + median(seen.rest)); for (const p of r.passes) assert.ok(p.median >= 55, String(p.median));
+    assert.ok(median(seen.after) < 40, 'after ' + median(seen.after)); assert.strictEqual(r.pace, 60);
+  } finally { await hub.close(); }
+});
+test('a page made slower on every frame reads slower in a paced flight, and breaks the bar', async () => {
+  const slow = path.join(P.base, 'slow'), world = 'app/home/world/world.js'; fs.cpSync(P.repo, slow, { recursive: true });
+  fs.writeFileSync(path.join(slow, world), HUB[world] + 'const heavy = () => { const t = performance.now(); while (performance.now() - t < 40); requestAnimationFrame(heavy); }; requestAnimationFrame(heavy);\n');
+  const r = await use({ checkouts: P.repo + ',' + slow, phases: 'flight', 'flight-speed': '20000', 'flight-bar': '25' }), [a, b] = r.rows.map((x) => x.flight.passes[1]);
+  assert.ok(b.median > 30 && a.median < 20, JSON.stringify([a.median, b.median])); assert.match(r.said, /OVER THE BAR slow round 1 flight, second pass: its p95/); assert.doesNotMatch(r.said, /OVER THE BAR repo/);
+});
+test('each pass says the rate it was flown at: paced by default, and otherwise when it is not', () => {
+  const pass = { ...flight.figures([{ ms: 4, at: 0, near: [], built: [], by: 'dam' }]), reached: [], missed: [], already: [], stops: [], worst: [] }, said = (pace, rate) => flight.text({ km: 1, speed: 1, seconds: 1, passes: [pass, pass], says: '', pace, rate }).filter((l) => /pass:/.test(l));
+  assert.strictEqual(bench.readCards().find((c) => c.name === 'frame-times').inputs['flight-pace'].default, '2.78');
+  for (const [pace, rate, want] of [[2.78, 'uncapped', /pass: PACED at 2\.78 ms a frame, median 4 /], [0, 'uncapped', /pass: UNCAPPED, median 4 /], [0, 'paced', /pass: at the browser's own rate, median 4 /], [2.78, 'paced', /pass: PACED at 2\.78 ms a frame and at the browser's own rate, median 4 /]]) { const l = said(pace, rate); assert.strictEqual(l.length, 2); for (const q of l) assert.match(q, want); }
+});
 test('the two passes are told apart: a place slow while it is built, a place slow every time, and one that is not', () => {
   const pass = (slow) => ['farms', 'dam', 'cave'].flatMap((by) => Array.from({ length: 100 }, (_, i) => ({ ms: slow.includes(by) && i < 10 ? 12 : 4, at: i, by, near: [], built: [] })));
   assert.strictEqual(flight.verdict(pass(['farms', 'dam']), pass(['dam'])), 'slow both times at dam; slow the first time only at farms'); assert.strictEqual(flight.verdict(pass([]), pass([])), 'slow in neither pass');
