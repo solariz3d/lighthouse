@@ -1,0 +1,57 @@
+{
+  "lap": "D800",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "cb15c9bb4c0c1deee165496a67f758c385d3cb1f"
+  },
+  "nodes": [
+    {
+      "id": "gates",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d800_gates_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d800-gates-B_2026-12-24.md",
+      "allow": [
+        "consonance/hooks/*.js",
+        "dev/shell/install.ps1",
+        "dev/shell/*.js",
+        "dev/shell/hooks/*.js",
+        "exo_memory/loop/checkpoint.py",
+        "exo_memory/handback/p-d800-*",
+        "exo_memory/handback/p-d800-*/**/*.js*",
+        "exo_memory/map/B.md",
+        "exo_memory/pinned/B.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "beat",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d800_beat_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d800-beat-B_2026-12-24.md",
+      "allow": [
+        "consonance/src-tauri/src/*.rs",
+        "exo_memory/handback/p-d800-*",
+        "exo_memory/handback/p-d800-*/**/*.js*",
+        "exo_memory/map/B.md",
+        "exo_memory/pinned/B.md"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "gates",
+      "to": "beat",
+      "gates": [
+        "digest",
+        "scope"
+      ]
+    }
+  ],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map"
+  ]
+}
