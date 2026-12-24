@@ -1,0 +1,50 @@
+TAP version 13
+# (node:2784) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/p-d794-join/app/home/world/outside/town_line.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\consonance-scratch\\p-d794-join\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the ground lies just under the circuit's line all the way, but for the gap the bridge spans and the tunnel under the straight
+ok 1 - the ground lies just under the circuit's line all the way, but for the gap the bridge spans and the tunnel under the straight
+  ---
+  duration_ms: 2.4162
+  type: 'test'
+  ...
+# Subtest: over the tunnel the track's tar has no hole, from edge to edge, and a piece left out is found
+ok 2 - over the tunnel the track's tar has no hole, from edge to edge, and a piece left out is found
+  ---
+  duration_ms: 1872.7265
+  type: 'test'
+  ...
+# Subtest: water that falls in a side valley runs out to the floor: nowhere along its bed must it climb more than two metres first
+ok 3 - water that falls in a side valley runs out to the floor: nowhere along its bed must it climb more than two metres first
+  ---
+  duration_ms: 150.8321
+  type: 'test'
+  ...
+# Subtest: the bridge stands on the crossing, at the upper road's height and along it
+ok 4 - the bridge stands on the crossing, at the upper road's height and along it
+  ---
+  duration_ms: 0.187
+  type: 'test'
+  ...
+# Subtest: there is room under it for the road below, over its whole width
+ok 5 - there is room under it for the road below, over its whole width
+  ---
+  duration_ms: 0.1459
+  type: 'test'
+  ...
+# Subtest: its feet stand in rock, and both its ends on the ground
+ok 6 - its feet stand in rock, and both its ends on the ground
+  ---
+  duration_ms: 0.1473
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2286.3577
