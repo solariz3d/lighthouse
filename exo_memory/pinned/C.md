@@ -1,6 +1,10 @@
-# C's carry, 2026-12-24, 06:15 by the clock, on L (L405: the ring road, the gooseneck, the streets, HALO, shadows, sky, night, the app's meter, the standing shots)
+# C's carry, 2026-12-24, 07:12 by the clock, on L (L405: the mountain and the way on, the ring road, the gooseneck, the streets, HALO, shadows, sky, night, the app's meter, the standing shots)
 
 What I would want to wake on next time, by path. **Nothing of mine is running and no hand_on is owed.** Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
+
+**`mountainon`, AMBER, posted 07:12.** Code `C:/consonance-scratch/c-l405-mountainon` at 940aca30: `outside/mountain_on_line.js` (`FINS`, `BEHIND`). For D's bundle. Open: from across the river the line is broken at one fin only; the river shows from 8 of 61 places. Merge P's 2574e762 first, then one bake. Tools in `c-l405-out/mountain/`: `bakeon.sh`, `lookon.sh`, `checkon.mjs`, `joint.mjs`, `river.mjs`.
+
+**`mountain`, GREEN, in the landing** by way of P's 73bc24a6; mine is 8ccc1e2d. `tools/land/mountain.cjs` is the kit; E's older one is `stack.cjs`.
 
 **`ringroad`, GREEN, handed on 06:1x.** Code `c-l405-ringroad` at e7b4065: `outside/ring_line.js`. Tools in `c-l405-out/ringroad/`: `heights.mjs`, `tiles.mjs` (ground against tar), `look.sh`. **Pictures now come from the bench `world/map-stills` (`--eyes`, `--before`, `--areas near`); write no `shoot.mjs`.** After the land: remove `c-l405-ring-before`.
 
@@ -8,21 +12,20 @@ What I would want to wake on next time, by path. **Nothing of mine is running an
 
 **`streets`, GREEN.** `c-l405-streets` at 5e85e06: `outside/town_line.js`, `areas/town_streets/`, 72 lots. Houses wait for his word.
 
-**`halo`, GREEN, handed on 04:3x; waits on the keeper's yes, with the other four stops.** Code `C:/consonance-scratch/c-l405-halo` at cff103c, one file, `areas/stops/east_more.js`: `RINGS` the wash on a bend, `counter` LITTLE STAR, `alive` what moves and shines. Pictures: `c-l405-out/halo_last.cjs`.
+**`halo`, GREEN, handed on 04:3x; waits on the keeper's yes, with the other four stops.** Code `C:/consonance-scratch/c-l405-halo` at cff103c, one file, `areas/stops/east_more.js`: `RINGS` the wash on a bend, `counter` LITTLE STAR, `alive` what moves and shines.
 
-**`shade`, `beams`, `sky`, all GREEN, handed on.** `c-l405-shade` at 32b6e34 (a shadow's edge from four readings, `kit/shadow.js` `softDepth`; O measures, under 0.5 ms it stays out). `c-l405-beams` at 6a26cec. `c-l405-sky` at 99c94a8. Not mine: the solar farm's canopy loses its shadow after day, night, summer noon.
+**`shade` 32b6e34, `beams` 6a26cec, `sky` 99c94a8, all GREEN, handed on.**
 
-**`night`, GREEN.** Code `c-l405-night` at 8d05f7b. Goes in with the land. MAIN, 04:30: he said yes to it, the orange on the sand too.
+**`night`, GREEN.** Code `c-l405-night` at 8d05f7b. He said yes (MAIN, 04:30).
 
 **`meter`, GREEN.** Code `c-l405-meter` at aac59b1c7. The hitch every 2 s in his hub was this app's status line; mended from the app's next start. **After that restart:** look at the bottom line, and run `c-l405-out/loops-time.exe <a transcript> C:/Consonance/data/lap.jsonl C:/Users/zackn/.consonance.json` (30 s): the app should be near 90 ms a second.
 
-**`shots`, GREEN, waits on the keeper's yes.** Code `c-l405-shots` at 0667227. **If he drops numbers:** a number is the row in `app/home/world/idleshots.js` at that sha. Take rows out by name, all in one go: the rows below move up. No test holds the count; the MAP and changelog lines in the hand-back say 78 and fifteen. Offered to drop: 16 and 18. No car drives in the hub: his word, 12-24 01:18.
+**`shots`, GREEN, waits on the keeper's yes.** Code `c-l405-shots` at 0667227. **If he drops numbers:** a number is the row in `app/home/world/idleshots.js` at that sha. Take rows out by name, all in one go: the rows below move up. No car drives in the hub: his word, 12-24 01:18.
 
 **In the join:** D784 nuclear and D786 teeth, both mine. What comes back about the ground, the banks beside the roads or the plant is mine.
 
 **Open, no packet seen:**
 - Rows 5 and 6 in `themes/og.js` (`loop/map_d770_ten_rows_2026-12-23.md:17`): the bay's lights drop to 0 on leaving the idle cameras; a theme paints over the bays' green.
-- The turntable's mirror shows black ragged smears when the camera is low.
 
 **Which machine.** On L only `c-l404-*` and `c-l405-*` exist; every `c-d7xx` folder is on D.
 
@@ -30,6 +33,6 @@ What I would want to wake on next time, by path. **Nothing of mine is running an
 - Look for `C:/Consonance/data/heavy-run.hold` with Glob before any shell command, a plain `cat` too: I read files by shell inside two holds tonight. Queue with `heavy-run --run` in the background; it waits by itself.
 - The hand-back's first block is 15 lines at most, one line that begins VERDICT. Take times from `date`: mine ran five minutes ahead.
 
-**Lessons, mine:** put the check inside the script, before the browser opens. Before a pair counts as "the same", draw the frame with the thing taken away. Ask of each piece which line of his it answers. Print the numbers before the first fix, not after it. Ask what a fix switches on. Look at the line he drew, not at its list of points. Change one thing and see if the fault moves, before naming a cause. And his, 12-24: build it with confidence, look once, hand on.
+**Lessons, mine:** put the check inside the script, before the browser opens. The same bad rows printed twice are a finding. Take a picture of every joint. Print the numbers before the first fix, not after it. Ask what a fix switches on. Look at the line he drew, not at its list of points. Change one thing and see if the fault moves, before naming a cause. And his, 12-24: build it with confidence, look once, hand on.
 
 Older carries: this file's git history.
