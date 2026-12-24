@@ -8,6 +8,8 @@
 #[path = "delivery_reserve.rs"]
 mod delivery_reserve;
 use delivery_reserve::counted_as;
+#[path = "unsent.rs"]
+mod unsent;
 // Stage 7a: pane role model (absent = HumanDriven). Governs committee inject-assertion + the Main role.
 struct PaneRoles(Mutex<HashMap<String, String>>);
 // Stage 7: friendly pane names (A, B, C … Z) -> pane id, so pulls target a letter, never a uuid.
@@ -151,6 +153,7 @@ const DELIVERED_KEPT: usize = 32;
 static DELIVERED: std::sync::OnceLock<Mutex<HashMap<String, VecDeque<(u64, String)>>>> = std::sync::OnceLock::new();
 
 fn note_delivered(pane: &str, at: u64, text: &str) {
+    unsent::remember(pane, text);
     let mut map = harvest_guard::recover(DELIVERED.get_or_init(|| Mutex::new(HashMap::new())).lock());
     let q = map.entry(pane.to_string()).or_default();
     q.push_back((at, cut_at_handback::head_line(text)));
@@ -2259,7 +2262,7 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
     if let Some(kind) = interrupt_marker(msg) {
         let (gate, _, screen_idle, composer) = pane_state(&app.state::<PaneEmus>(), pane_id);
         let short = short_id(pane_id);
-        match interrupt_decision(gate, composer, screen_idle, deliver_only_when_idle()).taking(pane_id, msg) {
+        match interrupt_decision(gate, composer, screen_idle, deliver_only_when_idle()).sparing(app, pane_id).taking(pane_id, msg) {
             Interrupt::DeliverPlain => return None,
             Interrupt::EscThenDeliver => match send_esc_and_settle(app, pane_id) {
                 Ok((took, settled)) => {
@@ -2327,7 +2330,7 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
         let short = short_id(pane_id);
         // L307: no Esc to a native seat for an ordinary order (`esc_allowed`); a STOP above keeps its Esc
         let letter = read_letters().get(pane_id).cloned();
-        match seat_order(supersede_decision(gate, composer, screen_idle, enabled, pane_git_step(&app.state::<PaneEmus>(), pane_id)), esc_allowed(letter.as_deref())).taking(pane_id, msg) {
+        match seat_order(supersede_decision(gate, composer, screen_idle, enabled, pane_git_step(&app.state::<PaneEmus>(), pane_id)), esc_allowed(letter.as_deref())).sparing(app, pane_id).taking(pane_id, msg) {
             Interrupt::DeliverPlain => return None,
             Interrupt::EscThenDeliver => match send_esc_and_settle(app, pane_id) {
                 Ok((took, settled)) => {
@@ -2399,12 +2402,17 @@ fn send_esc_and_settle(app: &AppHandle, pane_id: &str) -> Result<(Duration, bool
         w.flush().map_err(|e| e.to_string())?;
         // D694 (his ruling 1): the STOP's write that follows this Esc may go natively at `now` (`native_door::priority_for`).
         native_door::note_esc(pane_id);
+        unsent::note_esc(pane_id);
     }
     while t0.elapsed() < Duration::from_millis(INTERRUPT_SETTLE_MS) {
         std::thread::sleep(Duration::from_millis(150));
         let (_, _, screen_idle, composer) = pane_state(&app.state::<PaneEmus>(), pane_id);
         if screen_idle && composer.is_empty() {
             return Ok((t0.elapsed(), true));
+        }
+        // Esc before the answer began puts the prompt back in the box; ours is entered again, once (unsent.rs)
+        if composer == Composer::HasText && unsent::enter_after_esc(app, pane_id) {
+            break;
         }
     }
     Ok((t0.elapsed(), false))
@@ -2956,6 +2964,10 @@ fn drain_inboxes(app: &AppHandle) {
             return; // a STOP or a newer order is going in; this pane's queue is looked at again next tick
         }
         let (gate, box_empty, screen_idle, composer) = pane_state(&app.state::<PaneEmus>(), &pane);
+        // Our own message standing in the box: entered once after an Esc of ours, else an alarm. Before the reading is noted as his draft.
+        if unsent::look(app, &pane, composer) {
+            return;
+        }
         // One row when a dialog hold begins, none on the ticks after it (`Inbox::note_reading`).
         if let Some(d) = app.state::<Inbox>().note_reading(&pane, composer) {
             chair_audit(app, dialog_hold_row(short_id(&pane), d, app.state::<Inbox>().depth(&pane)));
@@ -2969,7 +2981,7 @@ fn drain_inboxes(app: &AppHandle) {
         // as at the door; one that ever saw his draft is never sent with Esc (`interrupt_take`).
         let decision = interrupt_decision(gate, composer, screen_idle, enabled);
         if let Some((text, label, esc, waited)) = app.state::<Inbox>().take_interrupt(&pane, decision, Instant::now()) {
-            let settled = if esc { delivery_reserve::take(&pane, &text); Some(send_esc_and_settle(app, &pane)) } else { None };
+            let settled = if esc && unsent::esc_may_go(app, &pane) { delivery_reserve::take(&pane, &text); Some(send_esc_and_settle(app, &pane)) } else { None };
             let text = with_delivery_stamp(&text, chrono::Utc::now());
             let wrote = inject_to_pane(&app.state::<Panes>(), &pane, &text, &app.state::<PaneEmus>());
             if let Some(row) = unwritten_row(short_id(&pane), &wrote, &label) {
@@ -2998,7 +3010,7 @@ fn drain_inboxes(app: &AppHandle) {
         if pane != LIBRARIAN_SID && !native_skips_wait(&pane, box_empty) {
             if let Some((text, label, esc, waited)) = app.state::<Inbox>().take_order(&pane, supersede_decision(gate, composer, screen_idle, enabled, pane_git_step(&app.state::<PaneEmus>(), &pane)), Instant::now()) {
                 // L307: no Esc to a native seat for an ordinary order; the order is delivered plain
-                let settled = if esc && esc_allowed(read_letters().get(&pane).map(|s| s.as_str())) { delivery_reserve::take(&pane, &text); Some(send_esc_and_settle(app, &pane)) } else { None };
+                let settled = if esc && esc_allowed(read_letters().get(&pane).map(|s| s.as_str())) && unsent::esc_may_go(app, &pane) { delivery_reserve::take(&pane, &text); Some(send_esc_and_settle(app, &pane)) } else { None };
                 let text = with_delivery_stamp(&text, chrono::Utc::now());
                 let wrote = inject_to_pane(&app.state::<Panes>(), &pane, &text, &app.state::<PaneEmus>());
                 if let Some(row) = unwritten_row(short_id(&pane), &wrote, &label) {

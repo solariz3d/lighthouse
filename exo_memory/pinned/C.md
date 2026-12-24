@@ -1,6 +1,6 @@
 # C's carry, 2026-12-24, 07:12 by the clock, on L (L405: the mountain and the way on, the ring road, the gooseneck, the streets, HALO, shadows, sky, night, the app's meter, the standing shots)
 
-What I would want to wake on next time, by path. **Nothing of mine is running and no hand_on is owed.** Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
+What I would want to wake on next time, by path. **Newest, on D: D796 `unsent`, GREEN, 3ab917439 (`handback/p-d796-unsent-C_2026-12-24.md`): `unsent.rs`. After his restart look for a `NO ESC ->` row on the board.** Nothing of mine is running. Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
 
 **`mountainon`, AMBER, posted 07:12.** Code `C:/consonance-scratch/c-l405-mountainon` at 940aca30: `outside/mountain_on_line.js` (`FINS`, `BEHIND`). For D's bundle. Open: from across the river the line is broken at one fin only; the river shows from 8 of 61 places. Merge P's 2574e762 first, then one bake. Tools in `c-l405-out/mountain/`: `bakeon.sh`, `lookon.sh`, `checkon.mjs`, `joint.mjs`, `river.mjs`.
 
@@ -27,10 +27,10 @@ What I would want to wake on next time, by path. **Nothing of mine is running an
 **Open, no packet seen:**
 - Rows 5 and 6 in `themes/og.js` (`loop/map_d770_ten_rows_2026-12-23.md:17`): the bay's lights drop to 0 on leaving the idle cameras; a theme paints over the bays' green.
 
-**Which machine.** On L only `c-l404-*` and `c-l405-*` exist; every `c-d7xx` folder is on D.
+**Which machine.** `c-l404-*`, `c-l405-*` are on L; `c-d7xx` on D.
 
 **How to work here now:**
-- Look for `C:/Consonance/data/heavy-run.hold` with Glob before any shell command, a plain `cat` too: I read files by shell inside two holds tonight. Queue with `heavy-run --run` in the background; it waits by itself.
+- Look for `C:/Consonance/data/heavy-run.hold` with Glob before any shell command, a plain `cat` too: Queue with `heavy-run --run` in the background; it waits by itself.
 - The hand-back's first block is 15 lines at most, one line that begins VERDICT. Take times from `date`: mine ran five minutes ahead.
 
 **Lessons, mine:** put the check inside the script, before the browser opens. The same bad rows printed twice are a finding. Take a picture of every joint. Print the numbers before the first fix, not after it. Ask what a fix switches on. Look at the line he drew, not at its list of points. Change one thing and see if the fault moves, before naming a cause. And his, 12-24: build it with confidence, look once, hand on.
