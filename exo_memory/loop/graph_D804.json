@@ -1,0 +1,47 @@
+{
+ "lap": "D804",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "0009129094f80eab7da9033e55d42be95be6c2bf",
+  "C:/Users/nname/Desktop/lighthouse": "b5f2ad75fc98c2cfa070d7cf1d7442d0de1de85d"
+ },
+ "nodes": [
+  {
+   "id": "music",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d804_music_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d804-music-B_2026-12-24.md",
+   "allow": [
+    "app/settings.js",
+    "app/sound.js",
+    "app/index.html",
+    "app/home/*.js",
+    "app/home/*.html",
+    "app/home/*.css",
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/test/*.test.js",
+    "app/test/*.cjs",
+    "tools/*.cjs",
+    "src-tauri/src/*.rs",
+    "app/home/settings/*.js",
+    "app/home/settings/*.css",
+    "app/home/drive/*.js",
+    "app/home/drive/*.css",
+    "consonance/benches/world/map-stills/*.js*",
+    "exo_memory/handback/p-d804-*",
+    "exo_memory/handback/p-d804-*/**/*.js*",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map"
+ ]
+}
