@@ -1,5 +1,5 @@
 'use strict';
-/* hooks.js: the ledger the page keeps for memory-held. It is put in before the page's own scripts and writes down, as they are made:
+/* memoryhooks.js: the ledger the page keeps for memory.js. It is put in before the page's own scripts and writes down, as they are made:
  *   on the card    every buffer and picture: its bytes, the file that made it, and the page's own array it was filled from
  *   in the page    every array of MIN bytes or more, every file read, every picture decoded, every canvas: its bytes and the file that made it
  * It holds nothing alive: every entry is a weak reference, so after a collection what is still there is what somebody keeps.
@@ -17,7 +17,7 @@ function hooks(G, min = 16384) {
   const who = () => { const was = Error.stackTraceLimit; Error.stackTraceLimit = 40; const s = new Error().stack || ''; Error.stackTraceLimit = was;
     const out = [], seen = new Set();
     for (const l of s.split('\n').slice(1)) { const m = /(?:app\/home\/)?([^\s()/]+(?:\/[^\s()/]+)*\.m?js)(?:\?[^:]*)?:(\d+):\d+\)?$/.exec(l.replace(/https?:\/\/[^/]+\//, '').replace(/^.*app\/home\//, '')); if (!m) continue;
-      const f = m[1].replace(/^world\//, ''); if (/vendor\/|three\.(webgpu|core|tsl)|puppeteer|__page|hooks\.js/.test(l) || seen.has(f)) continue; seen.add(f); out.push(out.length ? f : f + ':' + m[2]); if (out.length === 4) break; }
+      const f = m[1].replace(/^world\//, ''); if (/vendor\/|three\.(webgpu|core|tsl)|puppeteer|__page|memoryhooks\.js/.test(l) || seen.has(f)) continue; seen.add(f); out.push(out.length ? f : f + ':' + m[2]); if (out.length === 4) break; }
     return out.join(' < ') || 'three or the browser'; };
 
   // ---- in the page ----
@@ -43,7 +43,7 @@ function hooks(G, min = 16384) {
   // ---- on the card ----
   const size = (s) => (Array.isArray(s) || (s && s[Symbol.iterator]) ? [...s] : [s.width, s.height, s.depthOrArrayLayers]).map((x) => x || 1).concat(1, 1).slice(0, 3);
   function textureBytes(d) {
-    const [w, h, layers] = size(d.size), f = d.format, bc = /^(bc\d+h?)-/.exec(f), per = bc ? BLOCK[bc[1]] : TEXEL[f] || TEXEL[f.replace(/(unorm|snorm|uint|sint|float).*$/, '')]; let sum = 0; if (!per) throw new Error('memory-held: no size known for ' + f);
+    const [w, h, layers] = size(d.size), f = d.format, bc = /^(bc\d+h?)-/.exec(f), per = bc ? BLOCK[bc[1]] : TEXEL[f] || TEXEL[f.replace(/(unorm|snorm|uint|sint|float).*$/, '')]; let sum = 0; if (!per) throw new Error('memory: no size known for ' + f);
     for (let k = 0; k < (d.mipLevelCount || 1); k++) { const a = Math.max(1, w >> k), b = Math.max(1, h >> k); sum += (bc ? Math.ceil(a / 4) * Math.ceil(b / 4) : a * b) * per * (d.dimension === '3d' ? Math.max(1, layers >> k) : layers); }
     return sum * (d.sampleCount || 1);
   }

@@ -3,8 +3,8 @@
 const { test } = require('node:test');
 const assert = require('node:assert');
 const vm = require('node:vm');
-const { hooks, sum } = require('./hooks.js');
-const { text } = require('./run.js');
+const { hooks, sum } = require('./memoryhooks.js');
+const { text } = require('./memory.js');
 
 // a window of its own, so the array makers of this process stay as they are
 function page() {
@@ -16,15 +16,15 @@ function page() {
     (${hooks})(globalThis); globalThis.keep = {}; globalThis.dev = new GPUDevice(); globalThis.q = new GPUQueue();`, c);
   return { run: (s) => vm.runInContext(s, c), read: () => vm.runInContext('__mem.read()', c) };
 }
-test('opening-only: a buffer filled through its mapped range names the copy the page keeps', () => {
+test('memory-held: a buffer filled through its mapped range names the copy the page keeps', () => {
   const p = page(); p.run('keep.a = new Float32Array(100000); keep.b = dev.createBuffer({ size: 400000, mappedAtCreation: true }); new Float32Array(keep.b.getMappedRange()).set(keep.a);');
   const { card, page: arrays } = p.read(); assert.strictEqual(card.length, 1); assert.deepStrictEqual([card[0].bytes, card[0].kept], [400000, 400000]); assert.deepStrictEqual(Array.from(arrays, (x) => [x.bytes, x.onCard]), [[400000, true]]);
 });
-test('whole-tour: a picture has the bytes of all its levels, in blocks and in samples', () => {
+test('a picture has the bytes of all its levels, in blocks and in samples', () => {
   const p = page(); p.run('keep.t = [dev.createTexture({ size: [1024, 1024], format: "bc7-rgba-unorm-srgb", mipLevelCount: 11, usage: 6 }), dev.createTexture({ size: { width: 100, height: 50 }, format: "rgba16float", sampleCount: 4, usage: 16 }), dev.createTexture({ size: [4096, 4096], format: "depth32float", usage: 20 })]');
   assert.deepStrictEqual(Array.from(p.read().card, (x) => [x.kind, x.bytes]), [['picture', 1398128], ['target', 160000], ['target', 67108864]]);
 });
-test('place-by-place: what was destroyed is off the list', () => {
+test('what was destroyed is off the list', () => {
   const p = page(); p.run('keep.b = dev.createBuffer({ size: 50000 }); keep.c = dev.createBuffer({ size: 70000 }); keep.b.destroy();');
   assert.deepStrictEqual(Array.from(p.read().card, (x) => x.bytes), [70000]);
 });
