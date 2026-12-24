@@ -34,6 +34,7 @@ His lines: `map_l405_his_lines.json` (old roads, all stand), `C:/consonance-scra
 
 ## What this night taught the seat that routes
 - An inject sent seconds after the app delivered a packet throws the packet back into the box, unsent. A stood still from 05:49 for it. Wait for the pane's first own row.
+- **A starts nothing from its old orders.** Its carry (`pinned/A.md`) still names `eastrim` as its next: void since 07:33, E built that climb (81ae4a2f). The bench `world/land-from-above` that A was to have made is not made; begin it from `.claude/skills/world-from-an-idea/tools/` (`update_l405_land_tools_cleaned_2026-12-24.md`).
 - A new order for a file two panes have read is a flip: the east climb changed hands three times, twice before anyone had read it. Decide once, on the newest word.
 - He turned one shape down from the air and praised its replacement from a model. For any road on a wall: the picture from the air at a slant comes first, and it decides.
 - He turns a line down when it reads as a line; he praises what nobody asked for (the painted wall, the town's small things) when he could see it within minutes. An idea left in a plan gives him nothing to like.
