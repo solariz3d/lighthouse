@@ -1,11 +1,14 @@
-# P carry (after D786 together)
+# P carry (after L405 roads, on L, 2026-12-24)
 
-- Last node: D786 together: the new land, its materials and everything beside its roads on one branch, p-d786-join at ec0d606, looked at by day and night. Hand-back `exo_memory/handback/p-d786-together-P_2026-12-23.md` on lighthouse branch p-d786-join-rec. Before it, the same day: D786 index, D780 night, bridges, join.
-- Next: no packet known. The Ring and the green join in a later join; the new land waits for the keeper's yes. A paced set of flights on the joined land comes after everyone has landed.
-- Left open by me: no lamp on the drive's bridge or at the round place; bright slivers on the dam road's bank by night; a stepped shadow edge under the drive's right arch.
-- Scripts: `C:/consonance-scratch/p-d786-join-out/`: `shoot2.cjs` and `look.sh` (17 views, day or night, fails on a lost card), `tests.sh` (the nine files), `fly.sh`, `time_things.cjs` (cost of the river and the roadside at held cameras), `watched.sh` (ends my run if one of the keeper's programs opens), `guard.sh` (refuses in a hold).
-- EVERY run looks at the lock first, a three-second count too. Every browser goes through `watched.sh`.
-- Read long documents with the Read tool: the shell's log trimmer drops the middle. Files here have CRLF: an edit script must read past it.
-- The pinned copy on main can be a node old: the newer one is on my last record branch.
+- Last node: L405 roads. T-180 branch `p-l405-roads` at fceacff: every paved road has a rank (`roadside/ring/ranks.js`), clean near the main roads, sandy far out. It stands on B's Ring branch, so it lands with it. Never pushed; it waits for the keeper's yes. Hand-back `exo_memory/handback/p-l405-roads-P_2026-12-24.md`. Before it, the same night: L405 loading (`p-l405-loading` c00e2ec) and L405 land.
+- Left open by me: the sand on a road has no height or shadow; the ranks' frame time not measured; not seen on the new, darker night, nor at dusk; lamps every 36 m far out too.
+- From the loading: the last place is in 98 s after opening (main 62); the river's bank on the farm side is soft close to; the other places' far shadows darken the haze.
+- Quick pictures of any road: `C:/consonance-scratch/p-l405-out/roads/`: `eyes.mjs` (a driver's eye by road name and metres), `shoot.cjs` (one opening, 13 views in 30 s, `AT=<date and hour>` for another light: it waits for the roadside only, so the Ring and the areas may not stand yet), `turn2.sh <tag=checkout[=names]> ...` (waits its turn, several checkouts in one slot).
+- `sketch/` draws the sand rule from above in plain node, in seconds: tune a shader's shape there, not in browser slots.
+- The bench's page gives `__desert.areas, land, shade` only; find anything else by name through `__W.scene`.
+- Timing a loading: send an input every few seconds, or the idle cameras start after 30 s and spoil it (`p-l405-out/clock.cjs`).
+- Every node run, a three-second script too, goes through `p-l405-out/r.sh` or looks at the hold first.
+- After `tools/hub-land.cjs` or a join that brings another land: run `tools/hub-lake.cjs`, and look at the idle shots that see the dam.
+- No Python on L. Read long documents with the Read tool: the shell drops the middle.
 - Older, still owed: native door item 5 (OWED.md:75), a design; not looked at whether it still is.
 - When no packet has come: `exo_memory/BOOT.md` and :217.
