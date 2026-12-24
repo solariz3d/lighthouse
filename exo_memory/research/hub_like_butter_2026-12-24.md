@@ -38,3 +38,17 @@ A published frame budget for an open-world racer; Forza's shadow or edge-smoothi
 
 ## Sources
 [GN] https://gamersnexus.net/gpus-gn-extras-cpus/problem-gpu-benchmarks-reality-vs-numbers-animation-error-methodology-white (in part) · [PM] https://github.com/GameTechDev/PresentMon README-CaptureApplication · [AN] https://developer.android.com/games/sdk/frame-pacing · [UE] https://forums.unrealengine.com/t/world-partition-loading-leading-to-frame-drops/2725048 · [TJ] https://toji.dev/webgpu-best-practices/render-bundles.html · [R188] https://github.com/mrdoob/three.js/releases/tag/r188 · SUMMARY: https://rog.asus.com/kh/articles/monitors/what-are-1-lows-how-to-monitor-and-fix-stutters-in-your-pc-games/ , https://wccftech.com/display-times-frame-times-and-the-truth-about-smoothness/ , https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine , https://www.techspot.com/article/3127-forza-horizon-6-optimization/
+
+## Every PC, not only ours (added 12:30)
+**HIS, 12:27:** "even if its timed properly on our pc, doesnt that mean everyone elses pc will be different? it should run what is it called, perfectly agnostically on any hardware, wellll. maybe not perfect, but at least 60frames on lower end pcs"
+
+**So there are three bars:** above 360 on D · a steady 144 to 240 for most · **never under 60 on a lower-end PC**.
+- **A lower-end PC, proposed (MINE):** an RTX 3050 or a card near it, at 1920x1080. By the November 2026 Steam survey the 3050 is on 3.07 % of machines and the 3060 on 3.57 %; 1920x1080 is on 49.92 % (SUMMARY, gaugedb.com and a second site). Built-in graphics: no figure found, and not promised.
+- **How the field does it** (SUMMARY, Epic's scalability pages): name the low and the recommended PC early; test over weak and strong card, processor and memory; settings in groups; a short benchmark on the PC picks the level; the user can change it.
+- **Ours today:** I found no quality level in the hub (looked in `world.js`, `loop.js`, `pixels.js`, the home and settings pages). Every PC is asked for the same picture; only the pixel ratio is capped, and it falls back to WebGL 2 where there is no WebGPU. So a weak card just gets fewer frames.
+- **Two halves:**
+  1. **Work nobody sees, cut for everyone.** Fewer draws and shorter script help a weak processor the most. This is the order of work above, and it comes first.
+  2. **Levels for the rest.** Top is today's picture, untouched. Lower ones turn down what costs the card most for the least that is seen, by the cost sheet's order: shadow size, reflections, how far plants go, far detail. The hub picks from its own frames in the first seconds, never while he looks at something, and Settings can overrule it.
+  - Fewer pixels, then scaled up: only on the lowest levels and never on ours. His word of 12-10 at the head of `pixels.js` (the display's own resolution) stands; a share of the pixels was withdrawn for that reason in O's plan.
+- **The run on D gets two more rows:** 1920x1080, and the processor slowed in the browser. They show what a weak PC runs out of first. **They are not a weak PC:** card memory and an old driver do not show. That needs a real one: a tester's, whose hub writes its own frames down already.
+- **Wrong if** a PC at the named low end drops under 60 in the middle of the hub, or the level changes while someone watches.
