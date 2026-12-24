@@ -4,6 +4,7 @@ Section 5 of `../../scratch_pads_compiled_2026-12-24.md` lists the scripts that 
 
 | folder | what | becomes |
 |---|---|---|
+| `landing/` | Harmonia's, as they ran on 12-24: `scan-before-send.js` what a push would publish, with a control; `land-beside.sh` and `rebuild.sh` a landing chain made beside the tree; `bundle.sh` a bundle read back head by head; `added-kept.js` no added line lost in a merge; `tap-reds.js` reds by file; `r-install.sh` a guarded install; `try2-stops.cjs` and `final-check-inner.sh` the look and the named tests | one bench for a landing, by seat R (its hand-back, "Outside my piece") |
 | `edit/` | `ed.cjs` changes files by exact match, all or nothing; `wm.sh` merges two versions of one long line word by word | **first:** a shared helper `benches/lib/swap.js` (one line to import); `code/merge-long-lines` |
 | `dry-build/` | three ways to build a place in plain node, no browser: is it sound, what does it weigh | **second:** `world/build-dry` |
 | `ride/` | a page he can turn round and ride. `mountain/` an open road on a cliff, `model/` a lap, `rimview/` the land past the edge. `board2`, `fit`, `sheet` lay the line and draw it | `world/land-to-ride` |
