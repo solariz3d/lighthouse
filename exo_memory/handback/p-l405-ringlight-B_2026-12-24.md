@@ -18,7 +18,7 @@ Also seen: his real cars stand in the concept; ours has them only where they are
 **My corrections.** I judged two passes at half the game's exposure and did not notice. I mended a list (white, dark water, lamps) and did not ask the plain question he asked, which of the two looks better. I stamped a post 06:52 from my head when the clock said about 06:50.
 **The edge, the order before this one.** ad1950ad is in P's join. The lookout's broken tar and a saving in lamp light on the stones are 383f6922fb9ba189c6826fe08190319728038f3b on `b-l405-edge`, given to P on the board; its gravel is thin.
 Line for `exo_memory/map/B.md`: L405 ringlight (2026-12-24, L): RED by day. The stone, the water and the lamps were mended one by one against a list, and he asked which picture looks better: the concept. The general form: before tuning a surface, lay the two whole pictures side by side and name what makes the other one better as a picture; here it was shadow and shade, not the colour of the stone. And look at the brightness he sees it in, not the one the bench is set to. Evidence: this file; L, session 12fb81f6, 12:34 to 13:05Z
-On disk on L: worktrees b-l405-ringlight, b-l405-edge, b-l405-edgebase (3e02cd33, bare copy for tests); `b-l405-out/rl`, `b-l405-out/edge`. Nothing of mine is running.
+On disk on L: worktrees b-l405-ringlight, b-l405-edge; `b-l405-out/rl`, `b-l405-out/edge`. Nothing of mine is running.
 
 BASE: C:/consonance-scratch/b-l405-ringlight 5f206a44
 NEXT: D begins at 1, the palm shadows on the drive, when the bundle is there and the ev0 branch has been looked at
