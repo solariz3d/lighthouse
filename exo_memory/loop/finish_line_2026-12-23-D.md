@@ -35,4 +35,12 @@ TIER: prove it — seen at once: no; cheap to undo: no (public pushes)
 4. No pane is in a turn, no heavy run or install is going, no uncommitted work in a worktree of tonight's.
 5. No game, builder or hub of his is open and he is not at the PC: his newest message is older than this one's work.
 Then a shutdown with two minutes' notice on the screen, which `shutdown /a` stops.
-**If a piece sticks:** it does not hold the PC on all night. At 02:00 what stands is committed, pushed and named, and the PC goes off.
+**The times (HIS, 23:28: "aim for it to be done 12am-12:30am no later"). This replaces the 02:00 I had set.**
+| when | what |
+|---|---|
+| 23:50 | first push, as above |
+| 00:00 | last hand-back that can still land tonight. What is not in by then is committed on its branch, with a few lines on what is left, and stops there |
+| 00:15 | last landing, install, final push, second bundle, "At the close" filled in; Harmonia rings me |
+| 00:15 to 00:25 | my checks |
+| 00:25 | the shutdown is given; off by 00:30 |
+Order if time is short: D792 first (he feels it), then D786 and D793, then D789, D791, D790. **An install is not begun after 00:10.** No check is skipped to make the hour: a piece without its check is left out and named.
