@@ -21,18 +21,18 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A join waits for every in-edge: tell builders "what missed its must is taken out and named; GREEN means the branch can be merged".
 - Re-registering re-delivers every root: ring the root panes a HOLD first. A replan by dispatch beats it when some nodes are green. A widening on the board does not reach the scope gate.
 - Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
-- Two packets never share a name: the landing packet is packet_<lap>_landing_.
 - Read main's newest commit AND the queue just before registering: his word has changed a map while I wrote.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 
-## State, 12-23 23:06 D
+## State, 12-23 23:25 D
 - **T-180 1374700 is installed on D:** hitches out, the solar farm's far version, "Walk around" on Drive.
 - **His yes, 23:02: "land pictures look good, all look good even lake and stars".** The way to T-180 main, six pieces and what the yes leaves out: loop/map_land_to_main_2026-12-23.md. Aqueduct **a** by LIB's ruling.
 - **D792 (his walk; goes on main first):** E smooth, O press, A ramp. **D793:** B, land.bin under 10,000,000 bytes, branch only.
-- **C is blocked:** my unsent change order sits in its input box since 22:48, the stand-down queued behind it; only his Enter clears it. Nothing new to C before that.
-- **Not dispatched yet:** aqueduct a (piece 3: C once clear, or the first free pane), lake and stars (2: after the join), one commit to main (5), paced flights (6).
-- **D786 (loop/graph_D786.json):** the pieces are built; P joins them ("together": pictures of it all, flights). Branch only. Painted lines (road part 2) have no owner yet.
-- D786, D789, D791, D793 land on p-d780-newland (8d3dc03). D788: record only.
+- **C is free** (his Enter cleared its box, 23:21); after an order, look at the pane's box.
+- **His 23:21: "complete all thats in motion then push and commit it all with the handoffs for L".** Nothing new starts; loop/finish_line_2026-12-23-D.md. R has both pushes (loop/packet_push_two_2026-12-23.md): 1 by 23:50, 2 after the last landing. If R goes fresh between, check push 2 is remembered.
+- **After the finish line, not before:** aqueduct a, lake and stars, one commit to main, paced flights; a plan for drawing the Ring and the planting (nobody owns it).
+- **D786:** merged on p-d780-newland e173ae2. Painted lines (road part 2) have no owner yet.
+- D789, D791, D793 land on p-d780-newland too. D788: record only.
 - **After D786, D789, D790:** one set of paced flights, joined land against 1374700, two each (loop/map_flight_pacing_2026-12-23.md).
 - **D789 (branch only):** O grandstand, A base. **D790:** E, the flight bench paced at 2.78 ms, to lighthouse main. **D791:** B, the farms' far fruit trees matched to the near, and the switch watched in motion; branch only.
 - Packet form the gates take: `LAP: D765 — <node> (graph Dnnn)`, one TIER word, a SPLIT that names panes, two test files at most, a research file in READ FIRST; commit by plain paths. A LAP.md row needs all six columns, or every packet is refused.
