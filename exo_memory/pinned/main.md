@@ -24,17 +24,20 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Read main's newest commit AND the queue just before registering: his word has changed a map while I wrote.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 
-## State, 12-24 07:28 L (L405; the machine goes off at 08:00)
-- **Read first:** loop/handoff_chair_2026-12-24-L.md (every branch, its sha, what waits for him), then handback/p-l405-landing-R_2026-12-24.md (what is on main, in the bundle, installed), then loop/note_l405_his_look_2026-12-24.md (his answers).
-- **His answer 06:28 to all seven pages:** roads, race circuit, the five stops, rocks, idle shots YES. The Ring: its light redone from his 07:04; his 07:17 "85% there". Off on main until its frame is timed and he says put it in (b-l405-roaddark e9cb2a23 first).
-- **On main and installed on L:** 30cfb94f. **First on D: his new roads of 07:22** (loop/map_l405_his_new_roads_2026-12-24.md), eastlink and townlink at once.
+## State, 12-24 11:00 D (three laps running; ask the board before believing this)
+- **Read first:** loop/start_from_L_2026-12-24-D.md (the seven pieces and the seams), then loop/handoff_chair_2026-12-24-L.md, then loop/note_l405_his_look_2026-12-24.md (his answers).
+- **D794, his roads** (graph_D794.json): eastlink E GREEN (9e22d80d); ground P (townlink and the two red ground rows) and gates O (the circuit's roads) working; then P's join makes the one bake, then Harmonia. At the join P raises the tile number (633 against 600) and starts the solar farm's dirt road from eastlink. Not looked at yet: the west climb's foot, the hairpin from the seat.
+- **D795, the Ring's light:** B working. Off on main until its frame is timed and he says put it in (his 07:17 "85% there").
+- **D796, the room's hands:** finder A GREEN; unsent C working (Rust delivery, prove it; live only at his next restart, which he does himself).
+- **After D794 lands:** spur, north with northfoot, each by its slant picture first. Not now: the drift circuit (he draws it), the way on over the river (his choice).
+- Every new road needs hub/roads_joins.js on its allow list, and ring/ranks.js beside it (E's red, 12-24). Re-registering sends working roots their packet twice: the packet says "if handed on, build nothing".
+- T-180 base 30cfb94f; L's branches (l-l405/*) never go to the public repo.
 - His 07:09: the look has to be carried over to Assetto, "doesnt need to be exact, just both good": put it in the shapes and pictures, not only in our engine.
-- In a landing the build and the last look start when the tip stands; nothing waits on the suite but the push. Two runs started from a folder outside git count as one tree in heavy-run and block each other: start each in its own checkout.
+- In a landing the build and the last look start when the tip stands; nothing waits on the suite but the push. Start each heavy run in its own checkout.
 - **Waits for his look: the Needle**, the circuit's part to remember. Nobody digs before it.
 - **Orders make the test creep (his 03:30):** no test named, one look, aim within 30 minutes or split; Harmonia runs the suite once. Pictures name the bench `world/map-stills`; no loose shoot script (his 05:44, 05:50).
 - **Picture from the air at a slant first** for any road on a wall: it decides.
-- After a graph delivery, **or after a seat went fresh**, no inject until the pane has written a row of its own: the Esc puts the packet or the wake line back in its box (A stood from 05:49, Harmonia from 07:42). Look at its last row on the board first. The cause and the plan: loop/plan_order_pulled_back_into_box_2026-12-24.md.
-- An inject's SOURCES count per turn, and a committee message starts a new turn: open the file again.
+- After a graph delivery, **or after a seat went fresh**, no inject until the pane has written a row of its own: the Esc puts the packet or the wake line back in its box. Look at its last row on the board first.
 - After an order, look at the pane's box: one of mine sat unsent for 33 minutes. Packet form the gates take: `LAP: L405 — <node>`, one TIER word, a SPLIT that names panes, a research file in READ FIRST (or the exact line "READ FIRST: no research found — searched: …"); commit by plain paths.
 - Swarm is on (his 12-23): I name each pane's helpers. No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open. Flights with `--car-draws 30` at his full window. His D screen: 360 Hz, 2.8 ms a frame; L: 240 Hz, 4.2 ms.
 - T-180 never gets the old land files in its past: one commit of land, or the private bundle.
