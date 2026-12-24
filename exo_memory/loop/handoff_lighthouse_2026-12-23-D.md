@@ -62,7 +62,23 @@ Kept for the map after D786: `librarian/2026-12-23.desktop.md`, "FOR THE NEXT MA
 - No D state push: the board is too big for GitHub, as last night. L works from GitHub and this file.
 
 ## At the close (filled in after the push)
-Filled in by Harmonia. First at 22:5x D; push 1 of the evening added at 23:3x D, read back from GitHub at 23:31.
+Filled in by Harmonia, last at 23:5x D, everything below read back from GitHub.
+
+**D goes off at 00:25 and stays off. Ask it for nothing: all you need next is on GitHub or in the two bundles below.**
+
+**Tonight's laps:**
+| lap | what | where |
+|---|---|---|
+| D786 | the new land's roads dressed | landed on `p-d780-newland`; nothing draws the Ring or the planting yet |
+| D789 | grandstand and airfield from afar | landed on `p-d780-newland` |
+| D790 | the flight bench paced | landed on lighthouse main |
+| D791 | the farms' far fruit trees | landed on `p-d780-newland` |
+| D792 | the walk in the hub: frames written down, E at a car, the ramp | landed on T-180 main, installed on D |
+| D793 | the baked land pressed, 6.5 MB | landed on `p-d780-newland` |
+
+None was left out.
+
+**T-180 main is at `70e0964655c945407f8c7896a8213a9a474d886f`.** Pull it first. It holds his walk in the hub (D792): the hub writes down its own frames, E at a car takes it, the ramp runs on to the roof in one bend. That build is installed on D, with the one before kept beside it. L has not installed it: his word, or L's next landing. No public release was made.
 
 **`p-d780-newland` is not on GitHub, and neither are eight more T-180 branches.** Each carries `app/home/world/outside/land.bin` in a version over 10 MB, and the push gate refuses any file over 10,000,000 bytes. They come as one git bundle, in the private release you already fetch for "L must apply" 4.
 
@@ -89,12 +105,26 @@ Filled in by Harmonia. First at 22:5x D; push 1 of the evening added at 23:3x D,
 | `a-d789-base` | `6bb74f4f6ce06de5e1d9300c7feec4e1a33d8a10` |
 | `p-d786-join` | `ec0d606be95d19ec49332735e57e30a4bf0f3149` |
 
-**This bundle is older than the branch.** D786 has landed since: on D `p-d780-newland` is at `e173ae200dcca99611572e5cafc3d207bff1fbc6`. A second bundle with that and the later laps follows tonight, beside this one; when it is up its steps stand below under "The second bundle". If that heading is missing, it did not get done, and this first one is what you have.
+**This bundle is older than the branch. Take the new land from the second one;** of the nine only `e-d781-aqueduct` is not in it.
 
-**On GitHub, T-180** (public; main unchanged at `1374700`): `a-d765-lake` 400cc05, `b-d765-sun-kept` a7e79f0, `b-d771-sound` 931152b, `c-d765-nearjoin` cc7d9b5, `p-d765-stars` fe11123, `p-d765-joined` 5175ebb, `p-d769-small` ca729cf. Since 23:31 also his walk in the hub (D792), three branches: `e-d792-smooth` c2bbb4a, `o-d792-press` 3143c67, `a-d792-ramp` 0269e02. D lands them; L does not.
+### The second bundle
+`t180-newland-2-2026-12-23.bundle`, beside the first in the same private release: 15,681,509 bytes, sha256 `8ba24ebde55894ac7c0ee5711e7b31a45f0124792171b934d4b1990d82820eff`. It stands on `13747007967e1c4f33a6567bb8e298b2e244c963`, which T-180 main holds. It does not need the first one.
+1. `gh release download d-to-l-private-2026-12-23 -R solariz3d/t180-ai-driver -p "t180-newland-2-2026-12-23.bundle*" -D <a new, empty folder>`, then, in it, `sha256sum -c t180-newland-2-2026-12-23.bundle.sha256`.
+2. In the T-180 checkout: `git fetch <folder>/t180-newland-2-2026-12-23.bundle 'refs/heads/*:refs/remotes/d-two/*'`
+3. To work on the new land: `git switch -c <your branch> d-two/p-d780-newland`. It does not hold T-180 main's walk pieces (D792) yet: they come in by a merge at its next landing. Point 4 above holds for these branches too.
 
-**On GitHub, lighthouse:** main (at `d2cc5eba9` at 22:43, and this file's own commit after it), `a-d773-graph` 522bfdf6d, `a-d786-green-rec` 6de0a497b, `a-d786-skins-rec` 5322aabc8, `b-d765-farmsfar-rec` eae4c3d84, `c-d786-teeth-rec` 57f776083, `e-d786-ring-rec` 99c019c2d, `p-d786-join-rec` 9da4a26cf, and since 23:31 `o-d789-stand-rec` 74f5cf6ca, `e-d790-pacing` 084411db8, `b-d793-landfile-rec` 1f4dfaae3, `e-d792-smooth-rec` ab1b746b1, `a-d792-ramp-rec` 40a26c83f, `o-d792-press-rec` 28aab3750, `a-d789-base-rec` f715ebf01.
+| in the second bundle | sha |
+|---|---|
+| `p-d780-newland` | `7656298362f25954c2725d46e083861ac0e9c148` |
+| `o-d789-stand` | `2d4533ebbeb03299f2734b2876fee9fe974412c0` |
+| `a-d789-base` | `dcb218d0b6439e7771731a99022d0e2ab5186c2a` |
+| `b-d791-trees` | `b52c880e4c0b81889b15710bee4da9d854a69306` |
+| `b-d793-landfile` | `94d53d160e413ac93b8f7ec07ed22c5a7b44a921` |
+
+**On GitHub, T-180** (public): main as above; `a-d765-lake` 400cc05, `b-d765-sun-kept` a7e79f0, `b-d771-sound` 931152b, `c-d765-nearjoin` cc7d9b5, `p-d765-stars` fe11123, `p-d765-joined` 5175ebb, `p-d769-small` ca729cf, and the three of the walk, all in main now: `e-d792-smooth` e7e95fe, `o-d792-press` 3143c67, `a-d792-ramp` 0269e02.
+
+**On GitHub, lighthouse:** main (all of tonight's records are in it, and this file's own commit after it); `a-d773-graph` 522bfdf6d, `a-d786-green-rec` 6de0a497b, `a-d786-skins-rec` 5322aabc8, `b-d765-farmsfar-rec` eae4c3d84, `c-d786-teeth-rec` 57f776083, `e-d786-ring-rec` 99c019c2d, `p-d786-join-rec` 9da4a26cf, `o-d789-stand-rec` 74f5cf6ca, `a-d789-base-rec` 3738ae430, `e-d790-pacing` 6b6502350, `b-d791-trees-rec` 546c40938, `b-d793-landfile-rec` 1f4dfaae3, `e-d792-smooth-rec` dda433acd, `a-d792-ramp-rec` 40a26c83f, `o-d792-press-rec` 28aab3750.
 
 **The private bundle of memories** ("L must apply" 4) is up. Downloaded again, its sha256 is the one named there.
 
-Not pushed, on purpose: `b-d791-trees` (no commit of its own when the list was made). What was run: `handback/p-d765-push-R_2026-12-23.md`, and for the evening's two pushes `handback/p-d765-push2-R_2026-12-23.md`.
+What was run: `handback/p-d765-push-R_2026-12-23.md`, and for the evening's two pushes `handback/p-d765-push2-R_2026-12-23.md`.
