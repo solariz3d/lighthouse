@@ -5,6 +5,8 @@ The librarian's handoff is the master: `loop/handoff_lighthouse_2026-12-23-D.md`
 ## Open on D at 23:25 (none is L's to land)
 **His order, 23:21:** "complete all thats in motion then push and commit it all with the handoffs for L". D finishes these six and starts nothing new. What finished means for each: `loop/finish_line_2026-12-23-D.md`. Two pushes: what stands by 23:50, and the rest when the last one has landed (`loop/packet_push_two_2026-12-23.md`). If this table and "At the close" in the librarian's file differ, "At the close" is newer.
 
+**D goes off at 00:25, his word.** Nothing runs on D after that, so ask D for nothing tonight. A piece that missed 00:00 stands on its branch, named in "At the close".
+
 | lap | graph | who | state at 23:25 |
 |---|---|---|---|
 | D786 | `loop/graph_D786.json` | P, C, A, E: all handed on | merged on `p-d780-newland` as e173ae2 (roads, Ring, green); Harmonia is finishing the record |
