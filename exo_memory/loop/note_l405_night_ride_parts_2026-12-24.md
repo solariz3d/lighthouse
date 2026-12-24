@@ -19,3 +19,10 @@ Two things in it:
 **What it asks of the next run:** legs with the whole Ring ON and with it off among the part legs, and one of each at the very end. Without them a part leg that reads "off" names nothing.
 
 **Wrong if** the whole Ring, ridden between the part legs, is dear every time and one part alone brings it down.
+
+## Added 03:2x, after B's correction and O's two states
+
+- **The place, B's correction, checked** (`outside/network.js:66`, the fountain at d 190, radius 34, so 156 to 224): 215 to 155 m is the drive THROUGH the fountain, not the way up to it. From about d 300 to 215, where the Ring comes into view whole, nothing has been timed.
+- **O's finding fits the odd legs** (`C:/consonance-scratch/o-l405-out/two1/twostates.md`): at 2560x1440 a frame has two levels, the page running ahead of the card, then held to the card's pace. A median over a leg that holds both levels falls on whichever had more frames. Inferred: that is how one whole-Ring leg read 12.9 and three read 14.9 to 17.9.
+- **So for the next run, beside the median:** the share of slow frames and the slow level by itself, per leg. The slow level is the card's true cost, and the one number a part can be judged by.
+- **Wrong if** the slow level of the whole-Ring legs differs from leg to leg as much as their medians do.
