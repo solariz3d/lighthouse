@@ -1,7 +1,6 @@
 # Handoff, chair, D to L, 2026-12-23 (written 22:2x D)
 
 The librarian's handoff is the master: `loop/handoff_lighthouse_2026-12-23-D.md`. What L must apply, L's work tonight, what is his to answer and the pushed shas are there. This file adds the chair's side: the open laps, the panes, and what to know before routing.
-Where it says the bench's pacing is "with the chair": that piece went out at 22:20 as D790. D791 went out with it and is not in the librarian's table.
 
 ## Open on D (all under D765 in the queue; none is L's to land)
 | lap | graph | who | state at 22:21 |
@@ -14,11 +13,11 @@ Where it says the bench's pacing is "with the chair": that piece went out at 22:
 - D786, D789 and D791 land on `p-d780-newland` (8d3dc03 now), by Harmonia on D. No T-180 main and no install before his yes to the land.
 - After D786, D789 and D790: one set of paced flights, two of the joined land and two of 1374700. D's chair sends it. Counts of frames over 8 ms from uncapped flights are not to be believed.
 - C is free. Nothing was invented for it.
-- **Files D holds for D790 and D791:** `consonance/benches/world/frame-times/` and `app/home/world/areas/farms/`. Both are already in the librarian's "Not on L".
+- The files each lap holds are listed in the librarian's "Taken on D, not on L".
 
 ## For L's chair
 - **Lap numbers:** D's end at D791. L's own ledger gives its own; take the next L number there, never a D one.
-- The two pieces suggested for L, rocks and idle shots, are apart from everything above as long as the "Not on L" list holds. If a plan needs a listed file, stop at that part.
+- The two pieces suggested for L, rocks and idle shots, are apart from everything above as long as the "Taken on D" list holds. If a plan needs a listed file, stop at that part.
 - The chair token changes at every restart: re-read `.chair-token` first.
 - Packet form the gates take: `LAP: <lap> — <node> (graph <id>)`, one TIER word, a SPLIT that names panes, two test files at most, a research file in READ FIRST. A row in LAP.md needs all six columns, or every packet is refused.
 - Allow lists: `dir/**/*.js`, never `dir/**`, on a node the map gate reaches. A builder's BASE is its own worktree.
