@@ -80,3 +80,11 @@ All on nearly flat ground, 4 to 17 m.
 
 ## 11:19: "i meant to the TRACK, why only inside rumble strips" (his)
 - **Rumble strips now, and this overtakes both lines above:** inside every bend under 44 m, and outside too on the tight ones, under 27 m, where a car slides wide. None on the straight or the fast sweeps. Strays at a joint, on the far edge of another road, are the picture's: leave those out.
+
+## 11:20: he set his own aside and asked for one of ours. This overtakes everything above
+- **HIS:** "dangit, u know what i actually dont like what I made, do u think u could just take inspiration from it and make a better one?"
+- **Now:** `drift_mine_2026-12-24.json` (8 ways, each point x, z, width), `road.png`, made by `mine.mjs` from the points in `mine.json`.
+- The lap 2.96 km, 13 m wide and up to 18 in the tight corners: run-up by the solar farm, the big sweep, a drop into the middle, hairpins of different sizes, a long leg east to the tightest corner (16 m), home. Ways off it: the canyon line (825 m), the inside line past a skid circle, out of the circle to the sweep, the cut; a small curl by the way in.
+- 58 m or more off the solar fence. The canyon line passes ground up to 25 m high within 16 m of its middle at the north: look there first, move it a few metres or cut the rock's foot.
+- Rumble strips inside the bends under 60 m, outside only at the tightest corner.
+- **Waits for his yes.**
