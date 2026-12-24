@@ -79,7 +79,7 @@ function inPage() {
   if (nodes && nodes.nodeFrame) for (const [k, get] of [['time', () => S.t], ['deltaTime', () => S.step]]) Object.defineProperty(nodes.nodeFrame, k, { get, set() {}, configurable: true });
   const flat = document.createElement('canvas'), g = flat.getContext('2d', { willReadFrequently: true }), kept = new Map();
   // the chosen car's table eases to rest while the hub opens, so where it stops is chance: it is set before every frame, and stands another way in each light
-  S.turned = 0; S.frame = () => { S.asked = 0; S.now += F; S.t += S.step; if (W.turn) W.turn(S.turned); W.tick(F / 1000); W.render(); };
+  S.turned = 0; S.frame = () => { S.asked = 0; S.now += F; S.t += S.step; if (W.turn) W.turn(S.turned); W.tick(F / 1000); if (nodes && nodes.nodeFrame) { nodes.nodeFrame.update(); R.info.frame = nodes.nodeFrame.frameId; } W.render(); };
   const rest = async () => { await W.done(); await new Promise((r) => setTimeout(r, 0)); };   // the card is done with it, and whatever is being loaded gets its turn
   S.frames = async (n) => { for (let k = 0; k < n; k++) { S.frame(); await rest(); } };
   // drawn until what this camera asked for is in: near versions, the shadow of the land, sharp cars; then a few frames more
