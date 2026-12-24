@@ -77,3 +77,6 @@ All on nearly flat ground, 4 to 17 m.
 
 ## 11:17: "holy shit too much rumble shrimp, maybe tone it down a little" (his)
 - **Rumble strips now:** the inside edge only, where a bend is under 44 m, about 3 m wide in the picture. None on the outside, none on the straight or the fast sweeps. This overtakes the "both edges" line above. The lines themselves have not changed.
+
+## 11:19: "i meant to the TRACK, why only inside rumble strips" (his)
+- **Rumble strips now, and this overtakes both lines above:** inside every bend under 44 m, and outside too on the tight ones, under 27 m, where a car slides wide. None on the straight or the fast sweeps. Strays at a joint, on the far edge of another road, are the picture's: leave those out.
