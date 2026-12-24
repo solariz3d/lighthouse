@@ -1,17 +1,15 @@
-# E's carry (written 2026-12-23, 18:40)
+# E's carry (written 2026-12-23, 19:35)
 
 ## Open and mine
-- **D777 `places`:** handed on; look at the board for green. Branch `e-d777-places`.
-- If the keeper moves or drops the aqueduct: it is `links.js` AQUEDUCT and the last blocks of `areas/dam/index.js`; its head box hangs on its first point.
-- If the roads' piece adds the way to the solar tower (a 132 m gap at -734, -1505): bake the land again, then run the measure below.
+- **D781 `aqueduct`:** three pictures handed on; he chooses. My pick is a (west side). The switch is `PICK` in `links.js` on branch `e-d781-aqueduct` (now, a, b): for pictures, not for landing as it is.
+- If he picks a: look at it close by (pump house, farm palms), re-aim two idle shots, run the hub-areas and hub-water tests. If b: take out the line, head box, basin and their two tests.
+- **D777 `places`:** green at its gates, with Harmonia; it waits on his yes to the new land. Loose ends are in its hand-back, "Not looked into".
 
 ## How to measure again
-- `cd C:/consonance-scratch/e-d777-out`, `sh full.sh` (every place against today's land, and 13 test files), `sh last.sh` (near and far pictures). `gate.sh <command>` waits for a timing hold to go.
-- `node shoot.cjs <checkout> <tag> <noon|low|night>:<shot>,... [near|far]`: the shots are listed in it, with draws and triangles for each.
+- `C:/consonance-scratch/e-d781-out`: `cand.mjs` (a route's crossings, height, how much of the dam it covers from the gate), `all.sh` (the pictures), `sheet.ps1` (side by side, and where two pictures differ).
+- `C:/consonance-scratch/e-d777-out`: `sh full.sh`, `gate.sh <command>`.
 
 ## Traps that caught me
-- `status; run` does not stop at a hold. Use `gate.sh`, and give its path to every helper at the start.
-- `moved.mjs` shows insulators and arch tops as "floating" when a thing has no old partner. Look at feet.
-- The old constant may sit in another file (`desert.js`, the lake's clip).
-- No python here; edits by a small node script that counts its matches.
-- Bash output of source files is trimmed: use Read.
+- A hold can begin just after a status check. EVERY command goes through `gate.sh`, a worktree checkout and a grep too.
+- The builder's sources have CRLF line ends: a multi-line match in a node script finds nothing until it is turned.
+- "Nothing between the hub and the dam" was tested from the hub's middle; he stands at the gate, 66 m off, and saw something else. Measure from where he stands.
