@@ -95,3 +95,14 @@ He drew on draft 2 (`his Screenshots folder, 12-24 04:29`). His words, whole:
 - A thick red line on the map of every road, the picture's name: "mountain road red line connection acorss the river marker connecting to bottom right". It goes on from the mountain road over the long rock beside the river and into the east rim road at the bottom right. **My ledge, slot and high bridge are out**; I had asked him about a road he then drew better himself.
 - Traced to metres, laid on the ground, on both his pages by 06:24. Waits for his look: `map_l405_mountain_2026-12-24.md`.
 - 06:16 "send me all artifacts u need me to see": seven pages sent with one question each (Roads, Circuit, stations, Ring, rocks, sandy roads, idle shots).
+
+## 06:28, his answer to the seven pages
+His, whole: "1. is good. 2. the circuit is very good and blows me away, however I wish it had like a section that was technical set piece something that makes it a distinct track of its own you know? A part that people will say damn, that is what i remember it for. 3 good: [picture] 4. the ring, the design looks almsot right, but the lighting and materials are trash as it currently is. 5 rocks are good. 6. maybe slightly more maintained look. 7. yep idle shots good, what more am i missing"
+The picture is VISITORS by night with a red ring round the wall painting and the old truck beside it, named "I love this painting mural".
+1. **The Roads: yes** (south loop, the ring road's new shape, the view past the map, the mountain road along his line as shown there).
+2. **The circuit: yes, and one thing more:** a signature part. The librarian draws it as a model for him first; nothing is dug before his look.
+3. **The four stations and the motel: yes, all.** The wall painting is what he loves most: keep it, lit so it reads from the road.
+4. **The Ring: the design nearly right, the light and the materials no.** It stays OUT of the try build until those are redone (no yes on it).
+5. **The desert rocks: yes.**
+6. **Sand on the far roads: in, but less of it:** the roads look a little more kept.
+7. **The idle shots: yes, all** (C's offer to drop 16 and 18 falls away).
