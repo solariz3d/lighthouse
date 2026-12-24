@@ -13,3 +13,5 @@
 **The circuit's line is one file,** `outside/circuit_line.js`.
 **Read the hold before every command that runs something.** Look first, time last.
 **The concept's pictures:** `b-d795-out/concept/ring_redrawn_2026-12-23` (real cars in them: scratch only).
+
+**Owed on the Ring before it installs** (the librarian, 11:39): the marble's veins run across the cars' paint. Small; wait for its packet.

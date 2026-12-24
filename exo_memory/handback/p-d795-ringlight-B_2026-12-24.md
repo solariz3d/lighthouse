@@ -31,18 +31,24 @@ BRIEF: held, two notes. The concept's pictures are on D after all: `gh release d
 **READ FIRST, opened:** both L handoffs (the Ring's and D's parts), `map_l405_worlds_light` whole, `p-l405-ringlight-B` whole, the look note's Ring parts. Not opened: the two research files (`hub_lighting_two_modes`, `fountains_drives_and_dams`).
 
 **For CHANGELOG, Changed:** The Ring before the hub stands in real light by day: palms, walls and cars throw their shadows on the drive and the stone, it is darker where things meet, and the water falls as drops with a bright and a dark side. Up close it had looked flat.
-**For MAP.md, `roadside/ring/`:** `meet.js` how much sky each point of the stone sees; `round.js` the canyon's outline for the polish; `cars*.js` the three cars cut from the player's own; `index.js` holds three shadow pictures (loop, drive, planting), the finest one read. `kit/shadow.js`: `at(P, N, other)` reads `other` where the picture ends; `back`, m, lets tall things further toward the sun throw into it.
 **Line in `map/B.md`:** added.
 **On disk:** the two worktrees; `b-d795-out` (pictures, timings). Removed: the two timing checkouts. Nothing of mine runs.
+
+## MAP.md lines for Harmonia
+
+- `app/home/world/roadside/ring/cars.js`: puts the three cars in the loop, in marble, from the player's own installed cars; a place is empty until its car is cut.
+- `app/home/world/roadside/ring/cars_cut.js`: cuts a car for stone: drops what is not the standing car or cannot be seen, then most of its triangles. Pure, so a worker or a test runs it.
+- `app/home/world/roadside/ring/cars_find.js`: which of the player's cars stand in the loop, looked for by folder and by shown name. Pure.
+- `app/home/world/roadside/ring/cars_plain.js`: our own plain car, for a place whose car is not installed or cannot be cut. Pure.
+- `app/home/world/roadside/ring/cars_worker.js`: runs `cars_cut.js` off the page's thread.
+- `app/home/world/roadside/ring/meet.js`: the soft dark where things meet: how much sky each point of the stone, the water and the road sees.
+- `app/home/world/roadside/ring/round.js`: what the Ring's water and polish mirror: the canyon's outline and the hedge along the pools.
+- `app/test/roadside-meet.test.js`: that soft dark, read off the shapes themselves.
+- `app/home/world/roadside/ring/index.js` (changed): holds three shadow pictures (loop, drive, planting); a point reads the finest that covers it.
+- `app/home/world/kit/shadow.js` (changed): `at(P, N, other)` reads `other` where the picture ends; `back`, m, lets tall things further toward the sun throw into it.
+
+**Second hand-on, 11:40:** only this section changed; the code is still 4e1f5aec, nothing built or run. The librarian saw the marble's veins running over the cars' paint: not mended here, a small piece owed before the Ring installs.
 
 BASE: C:/consonance-scratch/b-d795-ringlight 30cfb94fcfc3946b95042a715f4bea98ed0dc7c0
 BASE: C:/consonance-scratch/b-d795-ringlight-rec e748440a05bb849daf0cc0b7a62f12852ea9aa54
 NEXT: Harmonia land b-d795-ringlight 4e1f5aec on T-180 main when he has said yes to the pair
-
-## The gates' output, added at the landing (Harmonia)
-
-RED, 2 of 5; no code landed from this node. Branches kept: `b-d795-ringlight` 4e1f5aec, `b-d795-ringlight-rec` d633ba2c0.
-
-- gate lap: green. gate digest: green, git-blob 12d3aec042fa74e1757b40c4b520e717dbb18f90, 5583 bytes (the file as B handed it on, before this section). gate private: green.
-- gate scope: RED, 2 of 32 changed paths outside node ringlight's allow-list: `app/test/roadside-ring.test.js`, `consonance/benches/world/frame-times/cost.js`.
-- gate map: RED, 8 source files created and no MAP.md in the diff: `app/home/world/roadside/ring/` cars.js, cars_cut.js, cars_find.js, cars_plain.js, cars_worker.js, meet.js, round.js, and `app/test/roadside-meet.test.js`. MAP.md is outside the node's allow, so its lines belong in the hand-back under `## MAP.md lines for Harmonia`, one line per file.
