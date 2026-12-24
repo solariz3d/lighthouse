@@ -4,13 +4,13 @@
 1. Pull lighthouse main, then `node consonance/tools/handoff-check.js --fast`.
 2. Do "L must apply", in order, each ticked with what you saw, before new work.
 3. Read `librarian/2026-12-23.desktop.md` from "12:29" on, and `loop/queue_day_2026-12-23-D.md`.
-4. **D's seats may still be working while you do.** Five laps are open there: D786 (C, P), D789 (O, A), D790 (E), D791 (B) and D792 (from 22:47, his own finds while walking in the hub). Land none of them on L, and touch none of their files (list below).
+4. **D's seats may still be working while you do.** Six laps were open there at 23:22: D786, D789, D790, D791, D792 (his own finds while walking in the hub) and D793 (the land's file made smaller). They finish tonight at his word; `loop/finish_line_2026-12-23-D.md` says how far each was. Pull again before you start on anything near them. Land none of them on L, and touch none of their files (list below).
 
 His word for the week, 13:42: "we can swarm, we need to get to 100 usage by friday 4pm lol, dont needlessly use tokens, but we need to crank up our work flow".
 
 ## What D did today
 - **Installed on D:** T-180 main `1374700` (exe 793397c9). In it since L's e83dee3: the hub's first half made lighter, the long stops in flight (8.3 s before, about 0.2 s after), the black patch on the car paint, the hitch mend, the solar farm's far version, and walking round the hub (Walk around, on Drive; Esc out).
-- **The new land** is one branch, `p-d780-newland` at `8d3dc03`: taller canyon, river, bigger dam, roads with bridges and lamps, far versions of the plant, tower, cliffs and farms. Not on main, not installed: it waits for his yes. **Not on GitHub either:** it comes in a private bundle, see "At the close".
+- **The new land** is one branch, `p-d780-newland` at `8d3dc03`: taller canyon, river, bigger dam, roads with bridges and lamps, far versions of the plant, tower, cliffs and farms. **He said yes to it at 23:02,** with the lake and the stars; it goes on main after the steps in `loop/map_land_to_main_2026-12-23.md`, on D, not on L. **Not on GitHub either:** it comes in a private bundle, see "At the close".
 - **The bench shelf** (D764): a bench's card can name a heavy file; L fetches it from a private repo and drops it after.
 - Off, or on branches: his world in the builder, step 0 (on main, switched off); one tile, one butte and one place as Assetto files; the soundscape's silent part.
 - The 12 TB drive is in D. Old transcripts are kept for good on both machines now.
@@ -32,6 +32,7 @@ His word for the week, 13:42: "we can swarm, we need to get to 100 usage by frid
   - D790: lighthouse `consonance/benches/world/frame-times/{flight.js,run.js,bench.json,check.test.js}`.
   - D791: `areas/farms/`, `hub-farms-far.test.js`.
   - D792: `world.js`, `walk/`, `hub/{garden,roads,roads_shape,roof,roof_parts,roof_plan,sizes}.js`, `app/home/drive/layer.js`, a new `upload.js`, `tools/hub-roads-probe.cjs`, and the tests `hub-{garden,roof,sizes,roads,walk-feet}`, `world-walk`, `world-upload`. The map: `loop/map_d792_walk_hitches_2026-12-23.md`. It goes on T-180 main and on to D when it is ready, so pull T-180 main again before you build on it.
+  - D793: `outside/{land.bin,desert.js}` and the tests that read the land.
   - All but D790 also write in `CHANGELOG.md` and `MAP.md`: a clash there is expected, keep both sides.
   If a plan above needs one of these, stop at that part and say so.
 - **Flight timings:** an uncapped flight runs ahead of the card and shows false 38 ms stops. Read `loop/note_flights_uncapped_2026-12-23.md` before believing one. Write down L's power mode first.
@@ -43,13 +44,14 @@ His word for the week, 13:42: "we can swarm, we need to get to 100 usage by frid
 | D789 | far versions of the grandstand (O) and the base (A) | the same branch |
 | D790 | the flight bench paced at his screen's rate (E), `loop/map_flight_pacing_2026-12-23.md` | after D786, D789 and D790: one paced set of flights on the joined land, against 1374700 |
 | D792 | small hitches on foot and in the background, E at a car, the ramp's top curved | T-180 main, then installed on D |
+| D793 | the land's file under the 10 MB limit (B) | the new land's branch |
 | D791 | the farms' far fruit trees, tone matched to the near ones (B) | the same branch as D786 |
 
 Kept for the map after D786: `librarian/2026-12-23.desktop.md`, "FOR THE NEXT MAP" (twice).
 
 ## His to answer
-- **The new land:** do the lines lie right, the dam's size, the aqueduct (now, A or B; our pick is A). Pictures: https://claude.ai/artifact/Hwp4SXSgBX7vDbkgK3DTng
-- **The lake and the stars:** https://claude.ai/artifact/DiyVb1pApDj81vJkKG6Btv
+- Answered 23:02: the land, the dam, the lake and the stars, all yes. Aqueduct A is ours; he may still turn it round.
+- Ten pictures of the joined roads and lamps, once D786 has landed.
 - How the walk round the hub feels. His ears on the car sounds (the page is on D only).
 - Shall the cliff homes' windows glow from afar (our lean: yes).
 - May meshoptimizer go into the app (MIT). The town: 1905 mining (our lean) or 1935 dam workers. The drive-in, yes or no.
