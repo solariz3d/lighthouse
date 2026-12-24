@@ -1,4 +1,4 @@
-# Handoff, the chair, L to D, 2026-12-24 (states as of 07:14; the last word is the landing's hand-back)
+# Handoff, the chair, L to D, 2026-12-24 (states as of 07:27; the last word is the landing's hand-back)
 
 The librarian's is `handoff_lighthouse_2026-12-24-L.md`; read that first. This one is the build: what stands, what waits for his yes, what is half made. What is on main, in the bundle and installed: `handback/p-l405-landing-R_2026-12-24.md`. His answers, page by page: `note_l405_his_look_2026-12-24.md`. No line there means no yes yet.
 
@@ -12,17 +12,18 @@ His lines: `map_l405_his_lines.json` (old roads, all stand), `C:/consonance-scra
 
 | piece | branch and sha | state |
 |---|---|---|
-| **the joined land**: every road, the race circuit with tar and pits, the mountain road and its lookout, the west climb, less sand on the far roads, land past the map, the bends round | `p-l405-join` 2574e762 | his yes 06:28 to the roads and the circuit; in the landing as one commit |
+| **the joined land**: every road, the race circuit with tar and pits, the mountain road and its lookout, the west climb, less sand on the far roads, land past the map, the bends round | `p-l405-join` 2574e762 | his yes 06:28 to the roads and the circuit; on main as one commit in 30cfb94f (pushed 07:25:42), installed on L 07:23:16 |
 | what stands beside the race track: guardrail, tyre walls, gravel, boards, posts, service road | `o-l405-circuit` 7c65f1e2 | in the landing |
 | the race track seen from far off | inside 7c65f1e2 | mended; about 50 m on the low hill still missing from the south-east |
 | the short lap of the circuit | not begun | the tar's shape code takes a closed lap only: the link needs an open strip, two junctions and ground |
 | **the Needle**, the part to remember the circuit for | map only: `map_l405_needle_2026-12-24.md` | **waits for his look; nobody digs before it** |
 | the mountain road's way on over the river | `c-l405-mountainon` 940aca30, hand-back `p-l405-mountainon-C_2026-12-24.md` | built, not landed. From the seat good. From across the river it is still one pale line along the wall, broken once behind a fin; the river shows from 8 of 61 places because the gorge's lower steps hide it. Lowering those steps, or a stop at a fin's tip, is his to choose. Merge 2574e762 first, then one bake |
-| the east road, first climb | `e-l405-eastclimb` 81ae4a2f, hand-back `p-l405-eastclimb-E_2026-12-24.md` | built, not landed: 2,336 m, three legs, two turns, a bench at 196 m, good from the air and the seat. Its foot joins no road yet; 606 tiles where the limit is 600 |
+| the east road, first climb | `e-l405-eastclimb` 81ae4a2f, hand-back `p-l405-eastclimb-E_2026-12-24.md` | built, not landed: 2,336 m, three legs, two turns, a bench at 196 m, good from the air and the seat. Its foot gets its road from his 07:22 drawing (`eastlink`); 606 tiles where the limit is 600 |
 | west rim and its way down, east rim and its way down | `packet_l405_eastrim_2026-12-24.md` below its first note; E's hand-back `p-l405-westrim-E` for the west | not begun |
 | the Ring's light and stone | `lib-l405-ringshade` 09f1391b (holds B's 9a3180c6 and B's soft dark), `packet_l405_ringlight_2026-12-24.md`, numbers in `update_l405_ring_numbers_2026-12-24.md` | his 07:00: the concept looks better. His 07:04: our textures are better, the light up close is flat: marble, shadows, the dark where things meet. Redone from that; his 07:17: "the lighting looks a lot better, id wager like 85% there". Off on main until its frame is timed and he says put it in. First on D: B's e9cb2a23 on `b-l405-roaddark` (the road's dark, drawn by no browser yet), then the frame, then the last 15: sharper palm shadows, a shine on the marble's sunny edge, heavier water |
 
 ## Next on D, in this order
+**First: his new roads, drawn 07:22:** `map_l405_his_new_roads_2026-12-24.md` (lines in metres, his picture, where a climb is too steep as drawn). `eastlink` and `townlink` come first: flat, short, no shared ground, two panes at once. `eastlink` gives the finished east climb its foot, so 81ae4a2f lands with it. Then `spur`, then `north` with `northfoot`; the slant picture from the air decides each.
 0. **The world's light, D's first map:** `map_l405_worlds_light_2026-12-24.md` (his 06:38 and 06:48). One place first, the drive to the Ring, beside the concept, with its frame time. His 06:51: in Assetto the hour is chosen at the start and stays, so light can be baked for the hour that is chosen. His 07:09: the hub's look has to be carried over to Assetto, "doesnt need to be exact, just both good". So the look goes into the shapes and the pictures on them where it can, and not only into our engine.
 1. His word on driving the installed build, and on the Needle and the Ring's light.
 2. The Needle, if yes: it needs its ground, its tar and its arch in one hand first.
