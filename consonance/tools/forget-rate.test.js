@@ -392,6 +392,8 @@ const ACKNOWLEDGED_SIMILAR = [
    'the list "tools" was split: most to "hooks", the app\'s pages and launchers to "closing", one item to "files"'],
   ['exo_memory/loop/leads_lap2_warm_2026-12-22-D.md', 'exo_memory/loop/leads_d759_gates_2026-12-22.md', '9ec75914f',
    'the list "warm" was joined to "gates"'],
+  ['exo_memory/loop/map_night_mix_2026-12-24.md', 'exo_memory/loop/map_night_b_2026-12-24.md', '63dbd8550',
+   'the night picked was B and not the mix, so the map was renamed and its text changed to match'],
 ];
 
 // The tool sizes every file that ARRIVED with its own `git cat-file -s` process, and over the whole history
