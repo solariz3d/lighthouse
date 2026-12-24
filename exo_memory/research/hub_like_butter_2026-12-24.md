@@ -52,3 +52,19 @@ A published frame budget for an open-world racer; Forza's shadow or edge-smoothi
   - Fewer pixels, then scaled up: only on the lowest levels and never on ours. His word of 12-10 at the head of `pixels.js` (the display's own resolution) stands; a share of the pixels was withdrawn for that reason in O's plan.
 - **The run on D gets two more rows:** 1920x1080, and the processor slowed in the browser. They show what a weak PC runs out of first. **They are not a weak PC:** card memory and an old driver do not show. That needs a real one: a tester's, whose hub writes its own frames down already.
 - **Wrong if** a PC at the named low end drops under 60 in the middle of the hub, or the level changes while someone watches.
+
+## Minimum specs, a DRAFT (added 12:36). Not for the README until a real PC at each line has been tried
+**HIS, 12:28:** "maybe we should create a minimum specs"
+
+| | Minimum: 1080p, lowest level, 60 | Recommended: 1440p, high, 144 | Ours: top level, 360 |
+|---|---|---|---|
+| Card | GTX 1650, RX 6500 XT or Arc A380 | RTX 3060 Ti, RX 6700 XT or Arc A580 | RTX 5080 |
+| Processor | Core i5-8400 or Ryzen 5 1600 | 12th gen Core i5 or Ryzen 5 5600X | Ryzen 7 9850X3D |
+| Memory | 16 GB | 16 GB | not checked |
+| Windows | 10 (22H2) or 11, 64-bit | the same | 11 |
+| Also | an SSD; Assetto Corsa with Custom Shaders Patch to drive the tracks | the same | |
+
+- **Why these cards:** they are Forza Horizon 6's own two lines, 1080p Low at 60 and 1440p High at 60 (SUMMARY, Neowin and others). A PC that runs this year's big open-world racer should open our hub. The 144 in the middle column is ours, harder than Forza's 60, and a guess until timed. This takes the place of the RTX 3050 I proposed above: the 1650 is the lower card.
+- **Two needs, kept apart:** the plain builder and the exported tracks need far less than the hub. Assetto Corsa itself asks for 2 GB of memory and a DirectX 10.1 card at the least (SUMMARY, its Steam page). **So the hub must never be the reason somebody cannot build a track:** below the minimum, a plain home screen.
+- **The likely wall is memory, not frames:** one hub took 7.3 GB while it was open, in a test on L (OURS, `handback/p-l404-samepics-P_2026-12-23.md:36`). On a 16 GB PC with Assetto starting beside it, that is too much. **The timing run also reads memory and the card's memory,** and a bar goes on it: MINE, under 3 GB, and most of it let go when the game starts.
+- **Not found:** the lowest card WebGPU accepts in WebView2.
