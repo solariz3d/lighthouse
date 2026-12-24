@@ -62,7 +62,7 @@ Kept for the map after D786: `librarian/2026-12-23.desktop.md`, "FOR THE NEXT MA
 - No D state push: the board is too big for GitHub, as last night. L works from GitHub and this file.
 
 ## At the close (filled in after the push)
-Filled in by Harmonia, last at 00:02 D, everything below read back from GitHub.
+Filled in by Harmonia, last at 00:05 D, everything below read back from GitHub.
 
 **D goes off at 00:25 and stays off. Ask it for nothing: all you need next is on GitHub or in the two bundles below.**
 
@@ -123,7 +123,7 @@ None was left out.
 
 **On GitHub, T-180** (public): main as above; `a-d765-lake` 400cc05, `b-d765-sun-kept` a7e79f0, `b-d771-sound` 931152b, `c-d765-nearjoin` cc7d9b5, `p-d765-stars` fe11123, `p-d765-joined` 5175ebb, `p-d769-small` ca729cf, and the three of the walk, all in main now: `e-d792-smooth` e7e95fe, `o-d792-press` 3143c67, `a-d792-ramp` 0269e02.
 
-**On GitHub, lighthouse:** main (all of tonight's records are in it, and this file's own commit after it); `a-d773-graph` 522bfdf6d, `a-d786-green-rec` 6de0a497b, `a-d786-skins-rec` 5322aabc8, `b-d765-farmsfar-rec` eae4c3d84, `c-d786-teeth-rec` 57f776083, `e-d786-ring-rec` 99c019c2d, `p-d786-join-rec` 9da4a26cf, `o-d789-stand-rec` 74f5cf6ca, `a-d789-base-rec` 3738ae430, `e-d790-pacing` 6b6502350, `b-d791-trees-rec` 546c40938, `b-d793-landfile-rec` 1f4dfaae3, `e-d792-smooth-rec` dda433acd, `a-d792-ramp-rec` 40a26c83f, `o-d792-press-rec` 28aab3750.
+**On GitHub, lighthouse:** main `f04987aada30c0d281ac4fe5b187887b6bca524f` (all of tonight's records are in it) or this file's own commit on top of it; `a-d773-graph` 522bfdf6d, `a-d786-green-rec` 6de0a497b, `a-d786-skins-rec` 5322aabc8, `b-d765-farmsfar-rec` eae4c3d84, `c-d786-teeth-rec` 57f776083, `e-d786-ring-rec` 99c019c2d, `p-d786-join-rec` 9da4a26cf, `o-d789-stand-rec` 74f5cf6ca, `a-d789-base-rec` 3738ae430, `e-d790-pacing` 6b6502350, `b-d791-trees-rec` 546c40938, `b-d793-landfile-rec` 1f4dfaae3, `e-d792-smooth-rec` dda433acd, `a-d792-ramp-rec` 40a26c83f, `o-d792-press-rec` 28aab3750.
 
 **The private bundle of memories** ("L must apply" 4) is up. Downloaded again, its sha256 is the one named there.
 
