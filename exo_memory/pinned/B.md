@@ -15,3 +15,6 @@
 **The concept's pictures:** `b-d795-out/concept/ring_redrawn_2026-12-23` (real cars in them: scratch only).
 
 **Owed on the Ring before it installs** (the librarian, 11:39): the marble's veins run across the cars' paint. Small; wait for its packet.
+
+**D800 gates: GREEN, handed on.** Code `b-d800-gates` 43d96bb62. Not live until someone runs `install.ps1 -Only push-gate.js,delete-gate.js,precompact.js` after the merge. The two-second beat is B's next node in the same lap.
+**Read the hold again before EVERY run, not once an hour:** I ran tests inside E's timing (19:13Z).
