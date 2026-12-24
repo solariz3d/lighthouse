@@ -1,14 +1,16 @@
-# C's carry, 2026-12-24, 04:30 by the clock, on L (L405: HALO, the shadows, the sky, the night, the app's meter, the standing shots)
+# C's carry, 2026-12-24, 05:00 by the clock, on L (L405: the town's streets, HALO, the shadows, the sky, the night, the app's meter, the standing shots)
 
 What I would want to wake on next time, by path. **Nothing of mine is running and no hand_on is owed.** Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
 
-**`halo`, GREEN, handed on 04:3x; waits on the keeper's yes, with the other four stops.** Code `C:/consonance-scratch/c-l405-halo` at cff103c, one file, `areas/stops/east_more.js`: `RINGS` the wash on a bend, `counter` LITTLE STAR, `alive` what moves and shines. All 12 lamps used; 129,736 triangles (the rings first, if it must shrink); its time not measured. Pictures again: `c-l405-out/halo_last.cjs <folder> day,night road,through,rings,counter`, through the lock; it counts first.
+**`streets`, GREEN, handed on 05:0x.** Code `c-l405-streets` at 5e85e06: `outside/town_line.js` the lines, `areas/town_streets/` what stands along them, `lots.js` the 72 lots. Houses wait for his word. Tools in `c-l405-out/streets/`: `check.mjs` before any browser, `plan.mjs`, `joint.mjs`, `look.sh`.
+
+**`halo`, GREEN, handed on 04:3x; waits on the keeper's yes, with the other four stops.** Code `C:/consonance-scratch/c-l405-halo` at cff103c, one file, `areas/stops/east_more.js`: `RINGS` the wash on a bend, `counter` LITTLE STAR, `alive` what moves and shines. All 12 lamps used; 129,736 triangles (the rings first, if it must shrink). Pictures: `c-l405-out/halo_last.cjs`.
 
 **`shade`, `beams`, `sky`, all GREEN, handed on.** `c-l405-shade` at 32b6e34 (a shadow's edge from four readings, `kit/shadow.js` `softDepth`; O measures, under 0.5 ms it stays out). `c-l405-beams` at 6a26cec. `c-l405-sky` at 99c94a8. **Found, not mine:** the solar farm's canopy loses its shadow after the clock goes day, night, summer noon.
 
-**`night`, GREEN.** Code `c-l405-night` at 8d05f7b. Goes in with the land. If he wants a change: `outside/sky.js` moon, haze, stars; `hub/sun.js` `SPILL` the hub's glow; `roadside/index.js` `POWER` the lamps. **Seen with fresh eyes:** on foot (`night/6_foot.jpg`) the sand still reads as a pink floor, and I could not see the bars of light the hand-back names. Still open: pictures with the Ring in them.
+**`night`, GREEN.** Code `c-l405-night` at 8d05f7b. Goes in with the land. If he wants a change: `outside/sky.js` moon, haze, stars; `hub/sun.js` `SPILL` the hub's glow; `roadside/index.js` `POWER` the lamps. MAIN, 04:30: he said yes to it, the orange on the sand too.
 
-**`meter`, GREEN.** Code `c-l405-meter` at aac59b1c7. The hitch every 2 s in his hub was this app's status line; mended from the app's next start. **After that restart:** look at the bottom line, and run `c-l405-out/loops-time.exe <a transcript> C:/Consonance/data/lap.jsonl C:/Users/zackn/.consonance.json` (30 s): the app should be near 90 ms a second. Next, if asked: the window itself, 450 to 640 ms a second.
+**`meter`, GREEN.** Code `c-l405-meter` at aac59b1c7. The hitch every 2 s in his hub was this app's status line; mended from the app's next start. **After that restart:** look at the bottom line, and run `c-l405-out/loops-time.exe <a transcript> C:/Consonance/data/lap.jsonl C:/Users/zackn/.consonance.json` (30 s): the app should be near 90 ms a second.
 
 **`shots`, GREEN, waits on the keeper's yes.** Code `c-l405-shots` at 0667227. **If he drops numbers:** a number is the row in `app/home/world/idleshots.js` at that sha. Take rows out by name, all in one go: the rows below move up. No test holds the count; the MAP and changelog lines in the hand-back say 78 and fifteen. Offered to drop: 16 and 18. Tools in `c-l405-out/`: `shoot.sh`, `strip.sh`, `tests.cjs <checkout>`, `page.cjs`. No car drives in the hub: his word, 12-24 01:18.
 
@@ -25,6 +27,6 @@ What I would want to wake on next time, by path. **Nothing of mine is running an
 - Look for `C:/Consonance/data/heavy-run.hold` with Glob before any shell command, a plain `cat` too: I read files by shell inside two holds tonight. Queue with `heavy-run --run` in the background; it waits by itself.
 - The hand-back's first block is 15 lines at most, one line that begins VERDICT. Take times from `date`: mine ran five minutes ahead.
 
-**Lessons, mine:** put the check inside the script, before the browser opens. Before a pair counts as "the same", draw the frame with the thing taken away. Ask of each piece which line of his it answers. Run the old tool first: a file it gives back is a cause proved. Ask what a fix switches on. Lift the darks of the whole source, not only the spot reported. Change one thing and see if the fault moves, before naming a cause. And his, 12-24: build it with confidence, look once, hand on.
+**Lessons, mine:** put the check inside the script, before the browser opens. Before a pair counts as "the same", draw the frame with the thing taken away. Ask of each piece which line of his it answers. Print the numbers before the first fix, not after it. Ask what a fix switches on. Lift the darks of the whole source, not only the spot reported. Change one thing and see if the fault moves, before naming a cause. And his, 12-24: build it with confidence, look once, hand on.
 
 Older carries: this file's git history.
