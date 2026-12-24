@@ -150,3 +150,4 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 - 07:33 on the drift sketch: "drift circuit is ok, it should fill in more the land closer to the shape of the canyon, and keep distance from the solar farm", "be tighter and smaller turns but taking up the same size". Second sketch on The Roads since 07:35; waits for his look.
 - 07:34 on A's order: "but what makes that bug happen? we should save a plan to figure that out, when a packet idles without entering": `loop/plan_order_pulled_back_into_box_2026-12-24.md`.
 - "third place did their handoff so no need to worry about that".
+- 07:37 on the second drift sketch: "i like the shape for now for the drift. keep it as placeholder, i think i will draw it when we get home on desktop".
