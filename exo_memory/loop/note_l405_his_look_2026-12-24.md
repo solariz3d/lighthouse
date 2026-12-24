@@ -108,6 +108,6 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 7. **The idle shots: yes, all** (C's offer to drop 16 and 18 falls away).
 
 ## 06:38 and 06:40, on the look of the whole world
-- 06:38 "i almost wish the world looked as good as the concept renders haha". Answered with a test in the real world, on his page The World's Light at 06:47. Waits for his look: `map_l405_worlds_light_2026-12-24.md`.
+- 06:38 "i almost wish the world looked as good as the concept renders haha". My first try at a new light, on his page The World's Light at 06:47: 06:48 "the new light is not good, we might need to change how we do lighting to get the desired look i want. but then we are coooked for optimization". So `g` is out. The way: light worked out once in Blender and looked up, `map_l405_worlds_light_2026-12-24.md`.
 - 06:40 "the small town detail out there is nice, i like how much heart you are putting into this beyond what I have said, even bringing your own unique ideas to the table and implementing them in a way that I like". **The town's small detail: yes.** Own ideas are welcome, when he can see them.
 - The Roads has the west climb since 06:38: 2.3 km, up to 197 m, two real pictures.

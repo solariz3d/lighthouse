@@ -1,17 +1,26 @@
-# The world's light, nearer the concept renders (L405, for D unless he says tonight)
+# The world's light, nearer the concept renders (L405; the build is D's)
 
-**What he will see:** the hub's world by day as clear as the concept pictures: blue sky, white marble, shade one can see into. His words 06:38: "i almost wish the world looked as good as the concept renders haha".
+**His words:** 06:38 "i almost wish the world looked as good as the concept renders haha". 06:48, on my first try: "the new light is not good, we might need to change how we do lighting to get the desired look i want. but then we are coooked for optimization".
 
-**Checked on the real world** (5f206a44, one opening, nothing rebuilt; `research/scratch_pads_compiled_2026-12-24/keep/night-looks/light.cjs` and `looks.json`; pictures `C:/consonance-scratch/lib-l405-light-out/three/`):
-- Three changes together make look `g`, the one on his page: Neutral tone mapping in place of ACES (three's own, `neutralToneMapping`); the daylight exposure from -1 to -0.2 stop (0.500 to 0.871); at noon in `app/home/world/outside/sky.js` TODS zen .15 .36 .76, hor .54 .70 .90, oAmb .50 .58 .72, oSun 3.3.
-- **The -1 stop is the picture bench's and B's own for daylight pictures, not a figure read from the hub at rest.** Read first what exposure he sees at the hub's own camera and in the idle shots (`idleshots.js` `ev`), and set the day against that, or this counts the same stop twice.
-- AgX, the concept's own tone mapping, came out pale and flat here with the sky as it is (`one/dive_b.jpg`). More blue in the sky's light turned the tar navy (`two/drive_d.jpg`, `drive_e.jpg`), worst in the evening.
-- Files that hold it: `world.js:196` and the tone mapping inside `themes/og.js:371-382` (the test changed `world.js` and `sky.js` as they were served), light in `hub/sun.js`, sky in `outside/sky.js`.
+**What he will see:** the hub's drive and canyon by day, next to the concept from the same spot: warm light in the shaded sides, darkness where things meet the ground, crisp palm shadows, cliffs with their colour in them. As fast as today.
 
-**Not done:** dusk and night are not tuned; the hub's inside, the cars and the lamps have not been looked at under the new tone mapping; sand comes out too orange; the far haze toward the sun is as before; no frame has been timed (the change adds no pass, so it should cost nothing; not measured).
+## READ FIRST
+1. His words above, and 12-14 04:02: "i actually dont like the post processing effect it makes the dark not rlly dark, i dont like that". The dark night is his pick.
+2. `loop/map_blender_world_2026-12-21-L.md:132-140`: the scene is almost all static, so light baked offline beats live light on a laptop; about one texture fetch per frame; name what goes out when the bakes come in; three falls short on light that follows the sun, which blended bakes approximate. `:191`: bake only what does not hang on the sun. `:198`: test lightMap on uv1 under WebGPU on one quad first.
+3. Ghost of Tsushima, the closest case (open land, sun that moves), from a search summary, the slides themselves not opened: how much sky each place sees and how much of it comes back bounced are worked out offline and stored; at run time they are multiplied by the sky and the sun of the moment. https://advances.realtimerendering.com/s2021/jpatry_advances2021/index.html
 
-**Bounds:** the dark night is his pick and stays (12-14: "i actually dont like the post processing effect it makes the dark not rlly dark, i dont like that"). Land and sky as they are have had his yes, so nothing is swapped before his word on the page.
+## Checked tonight (5f206a44, pictures `C:/consonance-scratch/lib-l405-light-out/`, script `keep/night-looks/light.cjs`)
+- **Our daylight pictures are half as bright as the game.** `hub/sun.js:177` sets the exposure to 2^(NIGHT_EV x (1 - day)), so 1.0 by day. `map-stills/run.js:81` and B's Ring script take outdoor daylight at -1 stop, 0.5. So pictures from them, the Ring's included, were judged a stop too dark. My first page said "Now" over such a picture; mended 06:51.
+- **The game's own light with the sun low and to the side** (21 June 17:20) already comes near the concept: `four/sidering_game.jpg`. Nothing changed but the hour.
+- **My look `g` is out by his word:** Neutral tone mapping, brighter sky. AgX with our sky was pale (`one/dive_b.jpg`). Turning these knobs is not the way.
+- **What the light outside is now:** one rule for all of it (`kit/light.js` `lit`, `outside/sky.js` `airNodes.amb`): sky from above, ground from below, a flat share for rock. How much sky a place sees is baked on a 20 m grid (`outside/land.js:6`), so nothing smaller than a house has shade of its own.
 
-**Next after his yes:** the same look at the hub's own camera, inside with cars, at dusk; then the sun lower and to the side as the drive's picture hour, since that is half of what makes the concept glow.
+## The way (a lean, not built)
+1. **Free, first:** thinner haze by day; the bench's daylight at the game's exposure; the drive's picture hour with the sun to the side.
+2. **Baked once in Blender, looked up in play:** sky seen and light bounced, for the land finer than 20 m near roads and the hub, and for each building. Neither holds the sun's hour, so the clock still works. Blender is on L too (Steam).
+3. **Live as today:** the sun, its shadows, the cars. Sharper palm shadows on the drive only.
 
-**Wrong if** the night gets lighter, or the inside of the hub or a car's paint changes in a way he did not ask for, or he still names the concept as the better one by the light.
+**One place first:** the drive to the Ring, whole, shown to him beside the concept, with its frame time, before any other place.
+**Cost, not measured:** memory and download. Frame time is expected small and has to be timed on that one place.
+
+**Wrong if** he still names the concept as better by its light with the drive baked; or that drive costs more than 0.3 ms a frame; or the night gets lighter.
