@@ -74,3 +74,6 @@ HIS, 13:30: "pplease dont blow up my pc while i sleep"
 
 ## Added 13:50 (his, 13:41): the sound comes before Assetto
 `loop/map_sound_into_the_hub_2026-12-24.md`: cars that start and rev, in the hub tonight; music through speakers after it. Beside the map work, in one pane. Assetto stays last.
+
+## Added 13:58 (his, 13:43): last of all, he draws in the world
+`loop/map_draw_in_the_world_2026-12-24.md`: the whole world in the track builder. After Assetto, or ahead of it if Assetto is held back.
