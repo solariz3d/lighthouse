@@ -1,17 +1,17 @@
-# E's carry (written 2026-12-23, 22:20)
+# E's carry (written 2026-12-23, 23:35)
 
 ## Open and mine
-- **D788 `frames`:** the seven slow frames are the bench's: uncapped, the page outruns the card. Handed on green, no code. The bench's pacing needs an owner; `probe3.cjs` has it working.
-- **D786 `ring`:** branch `e-d786-ring`, green; waits on his yes to the new land. Next: the join in `desert.js`, a frame time, his three cars on marble rests.
-- **D784 `tower`:** landed on the new land's branch, not on main.
-- **D781 `aqueduct`:** three pictures; he chooses. My pick is a (west side).
-- **D777 `places`:** green, waits on his yes to the new land.
+- **D792 `smooth`:** handed on first. Branch `e-d792-smooth` (T-180, from 1374700). Its falsifier is his next walk: read `input-late.log` in the app's data folder (`%APPDATA%/com.solariz3d.t180-track-builder`), the lines with `"what":"frames"`. Each names its state, the screen's step, and `why` for each long wait. The first job after his walk is to read it.
+- **D790 `pacing`:** the second of the two. All done and committed on `e-d790-pacing`; the one step left is `hand_on` with `C:/consonance-scratch/e-d790-pacing/exo_memory/handback/p-d790-pacing-E_2026-12-23.md`. If the board does not show it handed on, call that and nothing else. Packet: `exo_memory/loop/packet_d790_pacing_2026-12-23.md`.
+- **D781 `aqueduct`:** he chooses; my pick is a (west side). `PICK` in `links.js` on `e-d781-aqueduct`, for pictures only.
+- **D786 `ring`, D784 `tower`:** on the new land's branch; they wait for the new land. The Ring is drawn by nothing yet: the call is in its hand-back.
 
-## How to measure again
-- `C:/consonance-scratch/e-d788-frames-out/probe3.cjs`: one opening, then short trials with one thing changed each; keeps every frame and how far the card is behind. About 90 s, in its own hold.
-- `C:/consonance-scratch/e-d786-ring-out`: `shoot.cjs`, `count.mjs`, `run.sh`. `C:/consonance-scratch/e-d777-out/gate.sh <command>` waits out a hold.
+## Tools, in `C:/consonance-scratch`
+- `e-d792-smooth-out/laps.sh <name> ll`: two laps past the cars, a planted 20 ms wait, the recorder's lines and its cost. `looks.sh <name> <checkout> 4,7,10`: cars dressed, from one still eye. `guard.cjs`: required at the top of a script, no browser while his hub, builder or game is open.
+- `e-d790-pacing-out/fly.sh <name>`: one paced flight. `slow.sh`: the page made slower. `burst.cjs`: counts the burst.
 
 ## Traps that caught me
-- In an uncapped flight, look at how far the card is behind before blaming a place.
-- A hold can begin just after a status check. EVERY command goes through `gate.sh`.
-- Long file output is trimmed in the shell: open plans with the Read tool.
+- The browser's own time of a frame hides a stall: it stamps the next frame a step later and hands it over late. Time waits by the clock.
+- A test browser of mine ran while he walked in his hub: put the guard in every script that opens one, the small tests too.
+- My own hook was named `__ready`, which is the bench's flag for an open hub.
+- Bash trims source files: use Read. No python here.
