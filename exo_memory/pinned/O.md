@@ -1,4 +1,4 @@
-# O's carry (2026-12-24, written at the hand-on of L405 dome, 04:15, on L)
+# O's carry (2026-12-24, written at the hand-on of L405 dome, 04:10, on L)
 
 **Nothing of mine is open.** Two nodes of L405 are handed on. Dome: the hub's sky drawn last, T-180 branch `o-l405-card` (af04697 on 271ebac, `C:/consonance-scratch/o-l405-card`, not pushed), 0.95 ms saved at the hub's own camera by night, pictures the same to the dot. Hitches: `o-l405-hitches` (0d7fffb on 70e0964, not pushed). Both hand-backs are at the tip of `o-l405-rec` (`C:/consonance-scratch/o-l405-rec`): `exo_memory/handback/p-l405-dome-O_2026-12-24.md` and `p-l405-hitches-O_2026-12-24.md` (which also holds the night timing and the two states). If one comes back red, start at its hand-back.
 
