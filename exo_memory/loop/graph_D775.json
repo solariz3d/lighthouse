@@ -22,12 +22,18 @@
         "app/home/world/world.js",
         "app/test/hub-*.test.js",
         "app/test/world-*.test.js",
-        "exo_memory/loop/read_d775_halves_2026-12-23.md"
+        "exo_memory/loop/read_d775_halves_2026-12-23.md",
+        "app/home/world/hub/garden_wild.js",
+        "app/home/world/hub/garden_wild_grow.js",
+        "CHANGELOG.md",
+        "MAP.md"
       ],
       "tests": [
         "app/test/world-loop.test.js",
         "app/test/hub-areas.test.js",
-        "app/test/hub-power.test.js"
+        "app/test/hub-power.test.js",
+        "app/test/hub-opening.test.js",
+        "app/test/hub-wild.test.js"
       ]
     }
   ],
