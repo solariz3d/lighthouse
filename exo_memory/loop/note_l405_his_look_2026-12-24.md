@@ -84,3 +84,9 @@ He drew on draft 2 (`his Screenshots folder, 12-24 04:29`). His words, whole:
 - **The circuit's second layout: yes.** (`map_l405_circuit_2026-12-24.md`, 12,466 m.)
 - **The outside land: yes, as the baseline.** The page he saw: Over the Edge, `C:/consonance-scratch/lib-l405-circuit/rimview/index.html`; what makes it work is at the end of `map_l405_outside_2026-12-24.md`.
 - "waiting to see artifact": read as the mountain road's new 3D model, promised at 05:42. If he meant another, he will say.
+
+## 05:57 to 06:03, on the 3D mountain, the river, the race track and its bridge
+- 05:57 "the road structure looks amazing, but.." with a red ring round the wobbling centre line; the picture's name: "parts of the edge of the road the the centerlines arent wonky and smooth also the road just ends at the top huh". **The mountain road's shape: yes.** The wobble was my page's rounding, mended.
+- 05:59 "also wouldnt it be better if it had the parking lot at the top again, and then also continued to go to the other side of the loop that is already on the top of the canyoon?" Read as: a car park at the lookout, and the road going on to the rim road he drew. Drawn: `map_l405_mountain_2026-12-24.md`. Waits for his look.
+- 06:00 "wtf the river and array overlap on eachother, just a bug in the artifact?" Yes: my page drew the river 84 m wide (it is 15 to 39) and used an older list of mirrors. The hub's own layout leaves out every mirror on ground that is not level; with it, none stands in the river.
+- 06:02 "you also styled the race track like it was a regular road" and 06:03 "also the bridge crossing doesnt look continuous road, like you will clip driving over it not smooth". Both true of B's stand-in pictures and of my page. For the build: `change_l405_circuit_is_a_race_track_2026-12-24.md`. My page now has kerbs, a racing line, gravel, tyres and one ribbon over the bridge, on B's finished ground.
