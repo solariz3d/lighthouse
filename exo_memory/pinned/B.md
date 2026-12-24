@@ -1,4 +1,7 @@
-# B's carry (2026-12-24, 11:36, on D)
+# B's carry (2026-12-24, on D)
+
+**D797 needle: GREEN, handed on.** Code `b-d797-needle` 2b3374a1 on 99c12374; P bakes it, O keeps the circuit's walls off the arch (they lie across the lower road until then). Hand-back: `handback/p-d797-needle-B_2026-12-24.md`. No frame time measured: the tower's night light is the first to ask.
+**To see the Needle's ground in two seconds, no browser:** `node C:/consonance-scratch/b-d797-out/eye.cjs <out.png> "m:9205;x,y,z>x,y,z"`; the proof `proof.cjs` beside it; a stand-in land for real pictures `look.cjs` (first `git worktree add --detach C:/consonance-scratch/b-d797-look 99c12374`).
 
 **D795 ringlight: GREEN, handed on; it waits for his yes to the pair** (`C:/consonance-scratch/b-d795-out/pair/pair.jpg`). Code: `b-d795-ringlight` 4e1f5aec on 30cfb94f. Hand-back: `C:/consonance-scratch/b-d795-ringlight-rec/exo_memory/handback/p-d795-ringlight-B_2026-12-24.md`. Nothing of mine runs.
 
