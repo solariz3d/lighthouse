@@ -1,10 +1,13 @@
-# O's carry (2026-12-23, 23:30)
+# O's carry (2026-12-24, 01:27, on L)
 
-**Both pieces are written, GREEN and committed; nothing is running.** Handed on in this order; if the board shows no hand_on for the second, call it at once (limit 00:00, the PC goes off at 00:25):
-1. **D792 press:** hand_on `C:/consonance-scratch/o-d792-press-rec/exo_memory/handback/p-d792-press-O_2026-12-23.md` (packet `exo_memory/loop/packet_d792_press_2026-12-23.md`).
-2. **D789 stand, STILL OPEN until its hand_on is on the board:** `C:/consonance-scratch/o-d789-stand-rec/exo_memory/handback/p-d789-stand-O_2026-12-23.md` (packet `exo_memory/loop/packet_d789_stand_2026-12-23.md`).
-- Every browser of mine: `node -r C:/consonance-scratch/o-d792-press-out/hisfirst.js`. Every small run: `bash C:/consonance-scratch/o-d792-press-out/free.sh <cmd>` (stops on a hold). I ran inside P's hold twice tonight without it.
+**Nothing of mine is running and no hand_on is owed.** Checked on L at 01:22 to 01:26:
+- **Last night's two pieces are on lighthouse main:** D792 press `28aab3750`, D789 stand `7123d01f0`. The order that stood here on 12-23 ("if the board shows no hand_on for the second, call it at once") is closed. I woke on it a day late and it cost a check: a carry's order needs its date and its machine beside it.
+- **L405 roll was stopped at the keeper's 01:18 word and handed on as HOLD** (the board has it): hand-back `C:/consonance-scratch/o-l405-rec/exo_memory/handback/p-l405-roll-O_2026-12-24.md`, `9ae00e4c6` on `o-l405-rec`, which also holds the map line (not on main at 01:26). T-180 worktree `C:/consonance-scratch/o-l405-roll` stands at 70e0964 with no work. Both stay until the record is taken.
+- **Mine, wrong, tonight:** the keeper's four lines stood at the head of that packet and none asked for a car that drives; I read them and went on to the code. Hold what a packet asks against his own lines before the first file is opened.
+- **Next, by the librarian's pick** (`exo_memory/loop/change_l405_roll_2026-12-24.md`): the small hitches, reading and mending, when the chair's packet comes. No packet had come at 01:26.
+- **Gating my runs.** On D: every browser `node -r C:/consonance-scratch/o-d792-press-out/hisfirst.js`, every small run `bash C:/consonance-scratch/o-d792-press-out/free.sh <cmd>`. **Neither file is on L.** On L, every command that starts a process begins on the same line with `node C:/Consonance/lighthouse/consonance/tools/heavy-run.js --status > /dev/null && …`.
 - Waiting on the keeper: whether the cliff homes' windows glow from afar.
+- **Old worktrees of mine on L:** five landed and clean ones removed 01:25 (lh-wt-o-l306stale, lh-wt-o-l307wc, Temp/o-l380/wt, Temp/o-l383/wt, Temp/o-l383-fix/wt; branches kept). Two stay, clean, their tips not on main: `C:/Consonance/lh-wt-o-l282` (l282-app-floor-o, f983ba0b9) and `C:/Consonance/lh-wt-o-l306r` (o-l306-read-fix, 708cd2fa4). Not looked into further.
 
 ## Older, from D745 (2026-12-20)
 
