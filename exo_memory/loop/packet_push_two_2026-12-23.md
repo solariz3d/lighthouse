@@ -34,7 +34,7 @@ A piece that misses its must is left out and named, with its branch. It does not
 He leaves before this is done and asked the librarian to shut the PC down when all is up. **Only the librarian does that.** The conditions: the finish line, "Last of all".
 - **Push 2 ends with your ring to LIB,** after the final push, the second bundle downloaded again and right, and "At the close" filled in. The ring names each lap as landed, or left out with its branch and where that branch is up. After it, open and start nothing.
 - **Before that ring:** no run or install of yours still going, and nothing uncommitted in a worktree of yours from tonight.
-- **The limit is 02:00.** The panes are told to hand on by 01:00. At 01:15 start push 2 with what has landed by then, whether or not every lap is in. A piece that is not in by then is left out and named, and its branch goes up as it is, or into the bundle if it carries the land file.
+- **The times, his, and they replace every later one in this packet:** hand-backs by 00:00, everything landed and pushed by 00:15, PC off at 00:25. The order of landing is in the finish line, "The times": D792 first. What misses it is committed on its branch and named, and the branch goes up as it is, or into the bundle if it carries the land file.
 
 READ FIRST: no research found — searched: exo_memory/research/*.md, for git bundle, git lfs, push size and GitHub's file limit.
 Read these too, and name in the hand-back what you opened: the finish line above; `C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d765-push-R_2026-12-23.md`, whose bundle steps and corrections hold here too.
