@@ -146,3 +146,4 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 ## 07:28 to 07:31, a drift circuit, roads to the race track, and the close
 - The picture's name: "new track location spotted A drift circuit like ebisu with mutiple paths and americanized corners look up carx street drift circuit design circle in blue". 07:29 "also there needs to be roads that connect to the south race circuit". Both: `loop/map_l405_drift_bowl_2026-12-24.md`.
 - 07:30 "also its 7:30 so best to not open anymore work, land eveyrthing for the handoffs to D", "but save all plans".
+- 07:31 "i had to manually send a packet to A just noticed now", "no idea how long it sat there for". Since 05:49: `loop/stall_trace_order_left_in_A_box_2026-12-24.md`. A is told to stand down.
