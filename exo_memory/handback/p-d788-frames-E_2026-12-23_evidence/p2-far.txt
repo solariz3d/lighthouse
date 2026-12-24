@@ -1,0 +1,10 @@
+heavy-run: waiting on 6fe15f0a pid 4396 (D789 A airfield, base, noon, since 2026-12-24T04:04:50.016Z) and 6fe15f0a pid 33808 (D789 A airfield, mine, noon, since 2026-12-24T04:04:50.185Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+open and settled 36 s
+near built: farms, solartower, grandstand, solarfarm, cave, base 54 s
+bench     hid 0 | pass starts 1.56 s after the jump | over 15 ms: 15 at 1.63:37 1.67:38 1.71:38 1.75:38 1.79:38 1.83:38 1.87:38 1.89:22 2.23:19 2.57:19 2.88:20 2.90:19 3.22:20 3.53:20 3.57:19 | card behind at start: 324.8 ms | rest frame median 2.3
+spin2     hid 0 | pass starts 1.63 s after the jump | over 15 ms: 0 at  | card behind at start: 7.3 ms | rest frame median 3.5
+spinrest  hid 0 | pass starts 1.62 s after the jump | over 15 ms: 8 at 2.08:20 2.11:19 2.42:19 2.45:19 2.79:19 3.14:19 3.48:20 3.50:18 | card behind at start: 6.5 ms | rest frame median 3.6
+drain     hid 0 | pass starts 1.97 s after the jump | over 15 ms: 8 at 2.42:20 2.76:19 2.80:17 3.11:20 3.46:19 3.49:19 3.80:20 3.83:16 | card behind at start: 6.1 ms | rest frame median 2.3
+bench2    hid 0 | pass starts 1.56 s after the jump | over 15 ms: 17 at 1.63:38 1.67:38 1.71:38 1.75:38 1.78:22 1.79:18 1.83:38 1.86:21 1.87:18 2.23:20 2.55:15 2.58:19 2.88:20 2.91:20 3.22:19 3.54:20 | card behind at start: 307.3 ms | rest frame median 2.4
+errors 0 total 83 s

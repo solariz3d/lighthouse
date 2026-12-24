@@ -1,0 +1,8 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+open and settled 36 s
+near built: farms, solartower, grandstand, cave, base 53 s
+bench     hid 0 | pass starts 1.61 s after the jump | over 15 ms: 0 at  | card behind at start: 9 ms | rest frame median 3
+nofarm    hid 997 | pass starts 1.58 s after the jump | over 15 ms: 15 at 1.65:37 1.69:41 1.73:38 1.77:38 1.81:40 1.85:37 1.89:37 1.91:20 2.24:16 2.28:19 2.64:19 2.68:17 2.99:20 3.34:20 3.37:19 | card behind at start: 339.6 ms | rest frame median 2.2
+bench2    hid 0 | pass starts 1.61 s after the jump | over 15 ms: 0 at  | card behind at start: 9 ms | rest frame median 3
+nofarm2   hid 997 | pass starts 1.56 s after the jump | over 15 ms: 16 at 1.63:37 1.67:39 1.72:38 1.75:38 1.80:38 1.84:38 1.88:37 1.90:20 2.27:20 2.30:20 2.36:15 2.63:19 2.66:19 2.88:16 2.97:19 3.31:19 | card behind at start: 339.8 ms | rest frame median 2.2
+errors 0 total 76 s

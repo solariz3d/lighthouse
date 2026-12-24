@@ -1,0 +1,14 @@
+heavy-run: waiting on 4a000000 pid 24652 (touched-tests, since 2026-12-24T04:00:27.510Z) and 0845a868 pid 35652 (D786 C final pictures, since 2026-12-24T04:01:06.039Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+open and settled 36 s
+near built: farms, solartower, grandstand, solarfarm, cave, base 64 s
+bench     hid 0 | pass starts 1.56 s after the jump | over 15 ms: 15 at 1.63:38 1.67:38 1.71:39 1.75:37 1.79:38 1.83:39 1.87:38 1.89:21 2.23:20 2.57:20 2.60:19 2.88:15 2.91:19 3.22:15 3.25:19 | MHz at jump, start, +0.2, +1: 2760 2752 2752 2752
+bench2    hid 0 | pass starts 1.57 s after the jump | over 15 ms: 15 at 1.64:37 1.68:39 1.70:22 1.72:17 1.76:38 1.80:38 1.84:39 1.88:38 1.90:18 2.30:16 2.33:19 2.67:20 2.99:17 3.02:19 3.33:21 | MHz at jump, start, +0.2, +1: 2760 2752 2752 2752
+rest500   hid 0 | pass starts 0.58 s after the jump | over 15 ms: 11 at 0.73:19 0.76:20 0.79:20 0.85:15 1.19:19 1.56:21 1.59:19 1.90:21 2.22:17 2.25:19 2.55:19 | MHz at jump, start, +0.2, +1: 2767 2767 2752 2752
+rest5000  hid 0 | pass starts 5.07 s after the jump | over 15 ms: 15 at 5.14:37 5.18:38 5.22:39 5.26:39 5.30:38 5.34:38 5.38:38 5.40:20 5.73:20 6.08:17 6.11:19 6.42:18 6.45:18 6.79:21 6.82:17 | MHz at jump, start, +0.2, +1: 2782 2752 2752 2752
+stay      hid 0 | pass starts 1.59 s after the jump | over 15 ms: 20 at 1.66:37 1.70:39 1.73:37 1.77:38 1.80:23 1.82:16 1.84:20 1.86:17 1.88:21 1.90:16 2.16:16 2.27:36 2.57:20 2.60:20 2.91:20 2.93:18 | MHz at jump, start, +0.2, +1: 2752 2752  2745
+parked    hid 0 | pass starts 1.56 s after the jump | over 15 ms: 0 at  | MHz at jump, start, +0.2, +1: 2760  2752 2752
+nofar     hid 23 | pass starts 1.56 s after the jump | over 15 ms: 14 at 1.63:38 1.67:37 1.71:38 1.75:38 1.79:39 1.83:38 1.87:38 1.89:21 2.23:21 2.55:20 2.58:19 2.89:21 3.24:19 3.56:17 | MHz at jump, start, +0.2, +1: 2760 2752  2745
+norows    hid 15 | pass starts 1.57 s after the jump | over 15 ms: 18 at 1.63:37 1.67:38 1.70:21 1.72:18 1.76:38 1.78:23 1.80:17 1.84:38 1.88:37 1.90:16 2.14:16 2.23:19 2.25:16 2.89:19 3.20:20 3.23:19 | MHz at jump, start, +0.2, +1: 2760 2752 2752 2752
+bench3    hid 0 | pass starts 1.56 s after the jump | over 15 ms: 19 at 1.61:20 1.63:16 1.67:37 1.71:39 1.75:39 1.79:40 1.83:39 1.85:22 1.87:17 2.20:15 2.23:19 2.53:19 2.56:19 2.88:20 2.90:16 3.19:15 | MHz at jump, start, +0.2, +1: 2760 2752 2752 2745
+errors 0 total 119 s
