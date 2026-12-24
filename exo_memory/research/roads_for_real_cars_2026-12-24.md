@@ -286,3 +286,24 @@ In `research/roads_for_real_cars_2026-12-24/`:
 
 His words of tonight, and how this came to be done in the wrong room: `third_place/2026-12-24.laptop.md`, sections
 "03:32 to 03:45" and "03:47 to 03:54".
+
+## Added 04:25, the same night: his word on what the world is for
+
+After the page went to the librarian I asked him which road he would drive first, as if the map were the point. **His, 04:24,
+word for word:** "the map itself isnt the main attraction, the main attraction will be the t-180 made track placed into the
+world once the world is done, i will build the track with the builder in an aware and cool way to make it fit into the world
+like it always was there. But, the rest of the world is like, a map for fun to explore with friends and drive, while the
+t-180 track will be where most people spend their time in the map. The world is the secondary aspect of the whole point of
+it, but doesnt mean it cant be just as important as the main reason"
+
+The room already had this from 12-22 ("THE MAP REMEMEBR MUST BE DESIGNED IN SUCH A WAY BECAUSE I AM GOING TO MAKE A TRACK
+HAND MADE INTO IT", in `research/hub_world_design_2026-12-22.md`). I had read that line tonight and still wrote the page
+with the roads in the middle.
+
+How I would read the page in that light (MINE):
+- The ground kept for the track outranks the length of the road network. One reader's 110 km is a proposal for a map whose
+  roads are the point; this one's are not.
+- The land forms of section 4, step 1 serve the track as much as the roads: a track that looks "like it always was there"
+  needs ground that gives its bends a reason, the same as a road does.
+- The crest and sight figures for fast cars in [02] and [05] matter most on whatever road leads a T-180 from the hub to the
+  track.
