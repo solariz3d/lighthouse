@@ -1,0 +1,213 @@
+{
+  "use_when": "You plan or check a road or a change of the land and want figures and a picture without opening the hub: heights, a line's profile, a way out, a view.",
+  "words": [
+    "height of the ground at a point, terrain heights table, grid of heights",
+    "slope, grade, gradient, steepness, elevation along a road or line",
+    "how deep is the cut, how high the fill, earthwork, bend radius, curve too tight",
+    "can a car leave the map, flood fill, closed canyon, escape, gap in the wall",
+    "map from above, bird's eye, aerial, top-down plan, terrain sketch",
+    "lay a drawn line over the built road, compare a drawing with what was built",
+    "try a cut or a fill before baking the land",
+    "turn a line drawn on a screenshot into metres, trace"
+  ],
+  "inputs": {
+    "job": {
+      "what": "heights: a table over a box. profile: along a line or a built road, its length, ground, grade, own height, cut and fill, steepest place and tightest bend. flood: how far a car gets from the hub, and whether it could leave the map. picture: the land with the roads and your lines on it, from above or from an eye in the air. fit: lines drawn on a north-up picture, from pixels to metres",
+      "values": [
+        "heights",
+        "profile",
+        "flood",
+        "picture",
+        "fit"
+      ],
+      "required": true,
+      "like": "heights, profile, flood, picture or fit"
+    },
+    "checkout": {
+      "what": "the T-180 checkout whose land and roads are read; it is never written",
+      "required": true,
+      "like": "your worktree"
+    },
+    "land": {
+      "what": "a folder with another baked land (its two halves), read in place of the checkout's own: a bake that is not in yet, or the land from before a road was cut",
+      "like": "folder"
+    },
+    "ground": {
+      "what": "a module of your own (.mjs) that exports shape(x, z, h, ctx) and returns the new height: a cut or a fill tried before any bake, in every job. ctx.near(line or road name, reach) once gives a function (x, z) -> { d, s, y } or null: metres to its middle, metres along, its height; also ctx.at, mix, clamp, ss, noise, roads, lines, network",
+      "like": "file"
+    },
+    "box": {
+      "what": "heights and picture: x from,x to,z from,z to in metres, the smaller first. A picture without one shows the whole land, or with eye 1500 m each way round what it looks at in fine detail and the rest coarser"
+    },
+    "step": {
+      "what": "metres between heights; else 100 in heights, and in a picture what makes some 400,000 points of the box"
+    },
+    "lines": {
+      "what": "a .json of lines: { name: [[x, z], ...] } or [[x, z, height], ...] or { p, y, w } with w the width. In picture all are drawn, in profile all are measured, unless line names some; in flood they are for walls",
+      "like": "file"
+    },
+    "line": {
+      "what": "which lines, with ; between: names out of lines, names of built roads, or one line of points as x,z; x,z; x,z. In picture they are drawn in colour"
+    },
+    "smooth": {
+      "what": "whether a line of yours is rounded through its points as the checkout rounds its roads: auto (only one without heights), yes, no",
+      "values": [
+        "auto",
+        "yes",
+        "no"
+      ]
+    },
+    "every": {
+      "what": "profile: metres between rows; else 100"
+    },
+    "side": {
+      "what": "profile: how far to the left and right of the line the ground is read too, in metres; else 60"
+    },
+    "above": {
+      "what": "profile: tell how much of the line goes over ground higher than this, in metres, and where"
+    },
+    "over": {
+      "what": "picture: a second file of lines, drawn thinner over the first in other colours: the drawing over the built road",
+      "like": "file"
+    },
+    "eye": {
+      "what": "picture: x,y,z to x,y,z: where the eye stands and what it looks at, y the height in metres (not over the ground). None: from straight above"
+    },
+    "lens": {
+      "what": "picture with eye: the lens in mm; else 30. Larger is nearer"
+    },
+    "size": {
+      "what": "picture: at most this many pixels, like 1800x1100"
+    },
+    "marks": {
+      "what": "picture: a numbered dot every so many metres along your lines; else 500, 0 for none"
+    },
+    "climb": {
+      "what": "flood: the steepest ground a car climbs, in degrees; else 45"
+    },
+    "cell": {
+      "what": "flood: the size of a cell in metres; else 8. A wall thinner than a cell may be stepped over"
+    },
+    "from": {
+      "what": "flood: x,z of the start; else the hub, 0,0"
+    },
+    "walls": {
+      "what": "flood: names out of lines, with ; between, to stand as walls 45 m to each side: would it be closed with these?"
+    },
+    "drawn": {
+      "what": "fit: a .json { ties: [[across, down, x, z], ...], lines: { name: [[across, down], ...] } }: pixels of the picture, counted from its top left; a tie is a pixel whose place in metres you know, two or more, far apart",
+      "like": "file"
+    }
+  },
+  "out": "The answer is printed; the whole of it is in the folder you give with out: heights.csv and heights.txt, profile.csv, flood.png (blue: a car gets there; yellow: a wall you tried), picture.png, or lines.json, which the setting lines takes. Exit 0 when it was worked out, whatever the answer; what you gave wrong is refused in a sentence.",
+  "reset": "Nothing is left in the station, and nothing is written but the folder of results.",
+  "notes": [
+    "It does not start while somebody has the machine to himself (an exclusive hold), and takes no slot of its own: a run is a few seconds.",
+    "North is +z and up, west is +x and left, in every table and picture. Left and right in a profile are those of someone going along the line.",
+    "On baked land a road's own cut is already in the ground, so cut is near 0 along its middle; to see what the road took away give land from before it. Fill where a bridge stands is the height of the bridge.",
+    "The tightest bend is the circle through a point of the line and its neighbours 10 m or more to each side; grade is over 20 m. A line of few corners with smooth no has corners, not bends.",
+    "The land in a picture is a sketch in the desert's colours: right in shape, sun and shadow, with no plants, buildings or water. For how the hub itself looks: map-stills.",
+    "In a slanted picture your lines are lifted to the ground where they run under it, so a planned cut shows; the built roads are not.",
+    "Fit knows no colours and finds no strokes: read the pixels off the picture yourself. Three ties or more, or a wrong one cannot be told."
+  ],
+  "variations": [
+    {
+      "id": "heights-grid",
+      "what": "the ground as a table before anything is designed on it",
+      "set": {
+        "job": "heights",
+        "checkout": "worktree",
+        "box": "-4900,-1800,2100,4700",
+        "step": "200"
+      },
+      "job": "p-l405-westrim-E_2026-12-24.md: read the ground under the line before anything, as a table of heights"
+    },
+    {
+      "id": "road-profile",
+      "what": "a built road: length, grade, bends, cut and fill",
+      "set": {
+        "job": "profile",
+        "checkout": "worktree",
+        "line": "the road north",
+        "every": "100"
+      },
+      "job": "p-l405-westrim-E_2026-12-24.md: length, steepest step and tightest turn of the west climb"
+    },
+    {
+      "id": "drawn-line-profile",
+      "what": "a line of your own, and how much of it runs over high ground",
+      "set": {
+        "job": "profile",
+        "checkout": "worktree",
+        "line": "-3218,4305; -3000,4245; -2800,4300",
+        "above": "45"
+      },
+      "job": "p-l405-mountainon-C_2026-12-24.md: the way on from the mountain road, measured against the drawn line"
+    },
+    {
+      "id": "older-land",
+      "what": "a road over the land from before it was cut",
+      "set": {
+        "job": "profile",
+        "checkout": "worktree",
+        "line": "the road north",
+        "land": "folder of the older land"
+      },
+      "job": "p-l405-valley-P_2026-12-24.md: the tar against the land before the bake"
+    },
+    {
+      "id": "flood-from-hub",
+      "what": "can a car leave the map, and would a wall close it",
+      "set": {
+        "job": "flood",
+        "checkout": "worktree"
+      },
+      "job": "p-l405-rim-B_2026-12-24.md: nobody gets out, asked of the finished land after every bake"
+    },
+    {
+      "id": "drawing-over-road",
+      "what": "from above, a drawing laid over the road as planned or built",
+      "set": {
+        "job": "picture",
+        "checkout": "worktree",
+        "box": "-4900,-1800,2100,4700",
+        "lines": "planned lines",
+        "over": "drawn lines"
+      },
+      "job": "p-l405-rim-B_2026-12-24.md: the map from above, before and after"
+    },
+    {
+      "id": "slant-view",
+      "what": "from an eye in the air, with a road in colour",
+      "set": {
+        "job": "picture",
+        "checkout": "worktree",
+        "eye": "-3900,1900,900 to -3300,150,3300",
+        "lens": "26",
+        "line": "the road north"
+      },
+      "job": "p-l405-rim-B_2026-12-24.md: the bend round the rock from above"
+    },
+    {
+      "id": "cut-before-bake",
+      "what": "a cut or a fill tried in a few lines of code, seen and measured before any bake",
+      "set": {
+        "job": "picture",
+        "checkout": "worktree",
+        "ground": "module of the cut",
+        "lines": "planned lines"
+      },
+      "job": "p-l405-mountain-C_2026-12-24.md: the first bake had cut the road's open side and the mesa's top away, found only after it"
+    },
+    {
+      "id": "screenshot-lines",
+      "what": "lines read off a marked screenshot, laid on the map",
+      "set": {
+        "job": "fit",
+        "checkout": "worktree",
+        "drawn": "ties and pixels"
+      },
+      "job": "p-d794-eastlink-E_2026-12-24.md: a road that leaves another where the drawing says"
+    }
+  ]
+}
