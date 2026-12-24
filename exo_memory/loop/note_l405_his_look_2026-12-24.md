@@ -119,3 +119,7 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 
 ## 06:56, the Ring's new water, stone and lamps on his page
 - The Ring (page), rebuilt round B's pictures of 75f8ab9a: concept beside built by day and by night, and before and after by night. The older pictures are off the page. Waits for his look. The day pictures are at half the game's exposure, and the page says so; B's brighter ones replace them.
+
+## 06:59, two more sets on The Roads
+- What stands beside the race track (O, 7efb18bf) and less sand on the far roads (P), before and after on the road to the plant. Wait for his look.
+- The east climb starts by the solar panels, not at the north-east road (the chair's ruling on E's reading of the ground: no place under 196 m on his line sees the panels). Told him in one sentence. The big map still draws his own line for it.
