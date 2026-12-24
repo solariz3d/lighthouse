@@ -4,7 +4,7 @@
 1. Pull lighthouse main, then `node consonance/tools/handoff-check.js --fast`.
 2. Do "L must apply", in order, each ticked with what you saw, before new work.
 3. Read `librarian/2026-12-23.desktop.md` from "12:29" on, and `loop/queue_day_2026-12-23-D.md`.
-4. **D's seats may still be working while you do.** Two laps are open there, D786 and D789. Do not land either on L, and touch none of their files (list below).
+4. **D's seats may still be working while you do.** Four laps are open there: D786 (C, P), D789 (O, A), D790 (E) and D791 (B). Land none of them on L, and touch none of their files (list below).
 
 His word for the week, 13:42: "we can swarm, we need to get to 100 usage by friday 4pm lol, dont needlessly use tokens, but we need to crank up our work flow".
 
@@ -26,7 +26,13 @@ His word for the week, 13:42: "we can swarm, we need to get to 100 usage by frid
 - **Rocks and shared pieces:** `loop/buildplan_rocks_2026-12-23.md`, `loop/map_few_masters_many_copies_2026-12-23-L.md`.
 - **Idle shots:** `loop/buildplan_idle_shots_2026-12-23.md`. A page of stills for him first.
 - Both from T-180 main, on branches. Nothing goes on T-180 main from L without a look at what D has landed since.
-- **Not on L:** `roadside/`, `outside/desert.js`, `outside/landdraw.js`, `hub/roads_surface.js`, `tools/hub-land.cjs`, `outside/land.bin`, `world.js`, `walk/`, `areas/solarfarm/`, `areas/grandstand/`, `areas/base/`, `areas/farms/`, and the flight bench `consonance/benches/world/frame-times/`. D holds them, or has them waiting. If a plan above needs one, stop at that part and say so.
+- **Taken on D, not on L** (from the four laps' graphs; T-180 paths under `app/home/world/` unless given whole):
+  - D786: `roadside/` whole, `outside/{desert,landdraw,riverwater}.js`, `outside/land.bin`, `hub/roads_surface.js`, `world.js`, `walk/`, `areas/solarfarm/`, `themes/solar_carpark.js`, `app/home/drive/{drive.css,layer.js}`, `tools/{hub-land,hub-walk-tape}.cjs`, and the tests `roadside-*`, `hub-{ground,river,solarfarm}`, `hub-walk*`, `world-walk`.
+  - D789: `areas/grandstand/`, `areas/base/`, `hub-{grandstand,base}-far.test.js`.
+  - D790: lighthouse `consonance/benches/world/frame-times/{flight.js,run.js,bench.json,check.test.js}`.
+  - D791: `areas/farms/`, `hub-farms-far.test.js`.
+  - All but D790 also write in `CHANGELOG.md` and `MAP.md`: a clash there is expected, keep both sides.
+  If a plan above needs one of these, stop at that part and say so.
 - **Flight timings:** an uncapped flight runs ahead of the card and shows false 38 ms stops. Read `loop/note_flights_uncapped_2026-12-23.md` before believing one. Write down L's power mode first.
 
 ## Open on D
@@ -34,7 +40,8 @@ His word for the week, 13:42: "we can swarm, we need to get to 100 usage by frid
 |---|---|---|
 | D786 | roads, Ring and green joined on the new land; P is on the last pictures | Harmonia lands it on `p-d780-newland`, then ten pictures go to him |
 | D789 | far versions of the grandstand (O) and the base (A) | the same branch |
-| the bench's pacing | `loop/map_flight_pacing_2026-12-23.md`, with the chair | then one paced set of flights on the joined land, against 1374700 |
+| D790 | the flight bench paced at his screen's rate (E), `loop/map_flight_pacing_2026-12-23.md` | after D786, D789 and D790: one paced set of flights on the joined land, against 1374700 |
+| D791 | the farms' far fruit trees, tone matched to the near ones (B) | the same branch as D786 |
 
 Kept for the map after D786: `librarian/2026-12-23.desktop.md`, "FOR THE NEXT MAP" (twice).
 
