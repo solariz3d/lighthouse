@@ -221,6 +221,26 @@
       "tests": [
         "app/test/roadside-ring.test.js"
       ]
+    },
+    {
+      "id": "night",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l405_night_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-night-C_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js",
+        "app/test/world-desert.test.js"
+      ]
     }
   ],
   "edges": [],
