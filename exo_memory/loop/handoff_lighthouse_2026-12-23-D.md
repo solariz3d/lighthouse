@@ -10,7 +10,7 @@ His word for the week, 13:42: "we can swarm, we need to get to 100 usage by frid
 
 ## What D did today
 - **Installed on D:** T-180 main `1374700` (exe 793397c9). In it since L's e83dee3: the hub's first half made lighter, the long stops in flight (8.3 s before, about 0.2 s after), the black patch on the car paint, the hitch mend, the solar farm's far version, and walking round the hub (Walk around, on Drive; Esc out).
-- **The new land** is one branch, `p-d780-newland` at `8d3dc03`: taller canyon, river, bigger dam, roads with bridges and lamps, far versions of the plant, tower, cliffs and farms. Not on main, not installed: it waits for his yes.
+- **The new land** is one branch, `p-d780-newland` at `8d3dc03`: taller canyon, river, bigger dam, roads with bridges and lamps, far versions of the plant, tower, cliffs and farms. Not on main, not installed: it waits for his yes. **Not on GitHub either:** it comes in a private bundle, see "At the close".
 - **The bench shelf** (D764): a bench's card can name a heavy file; L fetches it from a private repo and drops it after.
 - Off, or on branches: his world in the builder, step 0 (on main, switched off); one tile, one butte and one place as Assetto files; the soundscape's silent part.
 - The 12 TB drive is in D. Old transcripts are kept for good on both machines now.
@@ -58,4 +58,39 @@ Kept for the map after D786: `librarian/2026-12-23.desktop.md`, "FOR THE NEXT MA
 - No D state push: the board is too big for GitHub, as last night. L works from GitHub and this file.
 
 ## At the close (filled in after the push)
-Not filled in yet. If this line is still here, check GitHub for `p-d780-newland` at 8d3dc03 or later before you rely on it.
+Filled in by Harmonia, 2026-12-23 22:5x D. The shas below were read back from GitHub at 22:43.
+
+**`p-d780-newland` is not on GitHub, and neither are eight more T-180 branches.** Each carries `app/home/world/outside/land.bin` in a version over 10 MB, and the push gate refuses any file over 10,000,000 bytes. They come as one git bundle, in the private release you already fetch for "L must apply" 4.
+
+**To get the nine on L:**
+1. In the T-180 checkout, pull T-180 main first. The bundle stands on `13747007967e1c4f33a6567bb8e298b2e244c963`; without that commit it does not open.
+2. Into a new, empty folder:
+   `gh release download d-to-l-private-2026-12-23 -R solariz3d/t180-ai-driver -p "t180-nine-branches-2026-12-23.bundle*" -D <folder>`
+   then, in it, `sha256sum -c t180-nine-branches-2026-12-23.bundle.sha256`. It must be
+   `df52ff2f6db2f6047f507539192e57e9711c2093874c434fa61e6a754d54be82` (9,263,159 bytes).
+3. In the T-180 checkout:
+   `git fetch <folder>/t180-nine-branches-2026-12-23.bundle 'refs/heads/*:refs/remotes/d-nine/*'`
+   They arrive as `d-nine/<branch>`, so no branch of L's is touched. To work on the new land: `git switch -c <your branch> d-nine/p-d780-newland`.
+4. **L pushes none of the nine to T-180, nor any branch built on them:** that repository is public, and the gate would refuse the file there too. Work built on them goes back to D the same way, as a bundle in a private release.
+
+| in the bundle | sha |
+|---|---|
+| `p-d780-newland` | `8d3dc03d1d1fa2fde5220200518be463799a9ff7` |
+| `a-d786-green` | `e03a8513a51216aa8f8af6527fc374beb7925fe0` |
+| `a-d786-skins` | `666ba2fe0ae4ca0adc8dff5eb1f6f825d6b7f7f6` |
+| `c-d786-teeth` | `f9439ed7c9bcccf24e2f4f0e65421a6df5335865` |
+| `e-d781-aqueduct` | `7f30d89dc4cd4af9e2fe728a31d21bfc5d4dd376` |
+| `e-d786-ring` | `39248d1611a0799afec905366cc5303ce4f88a7c` |
+| `o-d789-stand` | `2d4533ebbeb03299f2734b2876fee9fe974412c0` |
+| `a-d789-base` | `6bb74f4f6ce06de5e1d9300c7feec4e1a33d8a10` |
+| `p-d786-join` | `ec0d606be95d19ec49332735e57e30a4bf0f3149` |
+
+D786, D789 and D791 still land on `p-d780-newland` on D. What they add after 22:37 is not in the bundle.
+
+**On GitHub, T-180** (public; main unchanged at `1374700`): `a-d765-lake` 400cc05, `b-d765-sun-kept` a7e79f0, `b-d771-sound` 931152b, `c-d765-nearjoin` cc7d9b5, `p-d765-stars` fe11123, `p-d765-joined` 5175ebb, `p-d769-small` ca729cf.
+
+**On GitHub, lighthouse:** main (at `d2cc5eba9` at 22:43, and this file's own commit after it), `a-d773-graph` 522bfdf6d, `a-d786-green-rec` 6de0a497b, `a-d786-skins-rec` 5322aabc8, `b-d765-farmsfar-rec` eae4c3d84, `c-d786-teeth-rec` 57f776083, `e-d786-ring-rec` 99c019c2d, `p-d786-join-rec` d36edc574.
+
+**The private bundle of memories** ("L must apply" 4) is up. Downloaded again, its sha256 is the one named there.
+
+Not pushed, on purpose: `b-d791-trees` (no commit of its own when the list was made). What was run: `handback/p-d765-push-R_2026-12-23.md`.
