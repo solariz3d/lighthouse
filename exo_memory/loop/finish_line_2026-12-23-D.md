@@ -25,3 +25,14 @@ I rewrite "Open on D", "Taken on D" and "At the close" after each push. The chai
 - **Nothing draws the Ring or the planting in the hub yet, and nobody owns that** (Harmonia, landing D786). By Harmonia's sums all three together come to about 478 thousand triangles near against a budget of 250, so it needs a plan, not a merge.
 - The way to main for the land, the lake and stars, aqueduct a.
 TIER: prove it — seen at once: no; cheap to undo: no (public pushes)
+
+## Last of all: the PC is shut down (added 23:27)
+**HIS, 23:27:** "i will have to leave before ur done, can you after doing the handoffs and commits, when all is done, shut down my pc?"
+**The librarian does it, and only the librarian.** Before it, each looked at on that night's disk and on GitHub:
+1. Every open lap landed, or left out and named with its branch committed and up (or in the private bundle).
+2. Lighthouse main here equals GitHub's; T-180 main the same; the second bundle downloaded again and right.
+3. The handoff's "At the close" is filled in, and says that D is off, so L asks it for nothing.
+4. No pane is in a turn, no heavy run or install is going, no uncommitted work in a worktree of tonight's.
+5. No game, builder or hub of his is open and he is not at the PC: his newest message is older than this one's work.
+Then a shutdown with two minutes' notice on the screen, which `shutdown /a` stops.
+**If a piece sticks:** it does not hold the PC on all night. At 02:00 what stands is committed, pushed and named, and the PC goes off.
