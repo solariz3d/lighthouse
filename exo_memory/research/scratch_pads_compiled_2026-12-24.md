@@ -18,12 +18,20 @@ they must offer, and what else there is.
 
 Marks: [A] [B] [C] [EOR] [P] [L] [3] = the seven files (list at the end). MINE = my reading across them.
 
+> **Read section 8 first (added 06:55).** At his word of 06:31 four more readers took a second look: three were given the
+> raw folders and not this page, one was given this page to break. They found it wrong in places. Lines below that were
+> wrong are corrected where they stand and marked "corrected"; where section 8 and an older line differ, section 8 stands.
+
 ## The answer in ten lines
 
 1. **The most rewritten thing of the night is not a picture script. It is the exact-match edit:** "change this text,
-   found exactly once, or stop". About 200 scripts in six seats, the same two to four lines under at least nine names.
-   No bench or tool holds it. Every reader proposed it without seeing the others.
+   found exactly once, or stop". About 200 edit files in five seats. *Corrected:* the helper itself was typed or pasted
+   about 100 to 130 times; the rest are lists fed to a helper two seats had already made for themselves. It is a
+   four-line library file, not a bench. The same function already sits, private, inside one bench. Three readers
+   proposed a bench for it, not all six.
 2. **Second: about 100 wrappers** that wait for the hold, guard his programs and the card's heat, launch, or commit.
+   *Corrected:* the room's run tool already waits up to 30 minutes and already waits for his game. What is truly missing
+   is the card's heat, ending a run when one of his programs opens, and retry.
 3. **The one thing every builder needed that nobody had named:** build a place in plain node, with no browser, and say
    whether it is sound and what it weighs. 48 scripts. Five readers proposed it under five names.
 4. **The librarian's four benches are the right four,** and the folders give their full list of settings: about 40
@@ -67,7 +75,7 @@ Counts are scripts kept in tonight's folders, from the readers' tables. "3rd" is
 | Pictures from eyes of one's own | 5 | 11 | 4 | 3 | 8 | 11 | **about 42** | 0 | `map-stills`, fixed cameras only; widening ordered |
 | Timing: a part's cost, saved frames read again, card or code, another program's work | 1 | 7 | 0 | 21 | 4 | 0 | **about 33** | 0 | `frame-times`, partly |
 | The same frame with and without a change; a change as served; difference in figures | 4 | 1 | 7 | 8 | 1 | 0 | **about 21** | 0 | `map-stills` `same`, partly |
-| Where to stand for a picture, worked out from a road or a place | 0 | 0 | 0 | 10 | 5 | 0 | **15** | 0 | none |
+| Where to stand for a picture, worked out from a road or a place | 0 | 0 | 2 | 10 | 5 | 0 | **17** | 0 | none |
 | A build cut into steps: same hashes as before, longest stretch without a pause | 0 | 0 | 0 | 0 | 14 | 0 | **14** | 0 | none |
 | Pictures side by side, strips, crops | 3 | 2 | 4 | 2 | 1 | 0 | **12** | 4 | `map-stills` `against`, its own cameras only |
 | A page of pictures for him | 0 | 0 | 2 | 0 | 1 | 11 | **14** | 0 | none |
@@ -81,8 +89,8 @@ Counts are scripts kept in tonight's folders, from the readers' tables. "3rd" is
 A few scripts sit in two rows (a bake launcher is also a wrapper), so the rows do not add up to the 840.
 
 Two things to read off it (MINE):
-- **The top two rows are half the night's scripts, and neither is about the world.** They are how a seat changes a file
-  and how it takes its turn on the machine.
+- **The top two rows are over a third of the night's scripts (315 of about 840; "half" was wrong, corrected), and neither
+  is about the world.** They are how a seat changes a file and how it takes its turn on the machine.
 - **The row nobody had named, the dry build, is as big as the picture row** that started the whole question.
 
 ## 3. Proposed benches, merged across the readers
@@ -104,7 +112,8 @@ of what the real scripts did; each file has the detail.
 2. **Taking a turn on the machine: three settings on the room's `heavy-run` tool,** not a bench: `wait` (how long),
    `retry`, `guard` (his programs, the card's heat, the minutes, and where the browser library lives read from one
    setting). Proposed by [A] `room/guarded-run`, [B] `station/when-free`, [C], [EOR], [P]. `p-l405-out/guarded.cjs` is
-   twelve lines and the only place the rule "his program opened, so end the run" is written down.
+   twelve lines and holds the rule "his program opened, so end the run" (*corrected:* not the only place; the five
+   copies of `guard.cjs` with `--watch` do the same).
 3. **Closing a piece of work:** one commit of exactly the named files, then the hand-back, the map line and the carry
    with the new sha, refusing when a changed file is not named or a token is left open. [A] `commit-by-paths`, [C]
    `room/close-a-job`, [EOR] `room/hand-back-commit`. About 30 scripts.
@@ -210,3 +219,77 @@ the skill's `tools/` folder goes and its steps point at the benches.
 
 In `research/scratch_pads_compiled_2026-12-24/`: `01_seat_A.md` [A] · `02_seat_B.md` [B] · `03_seat_C.md` [C] ·
 `04_seats_E_O_R.md` [EOR] · `05_seat_P.md` [P] · `06_librarian.md` [L] · `07_third_place.md` [3].
+
+## 8. The second look (added 06:55): what holds, what was wrong, what was missed
+
+Four files in `research/scratch_pads_compiled_2026-12-24/second_look/`. I read `13` and `14` whole. `11` and `12` I have
+only by their readers' summaries to me; what I take from those two is marked so.
+
+### What was wrong in this page [14, the critic]
+- **The count.** About 200 edit FILES holds. "Written 207 times" does not: in one seat only 31 of 75 define the check, and
+  the rest are lists handed to two helpers that seat made itself. One job's `edit1` to `edit16` is sixteen files.
+  Records edits and source edits are one mechanism but two needs.
+- **It is not a bench.** Four lines of library. And the page never said the seats' own editor tool already does
+  found-once edits. What the scripts add is: many pairs over many files, all or nothing, replayable on another tree,
+  kept as a record of the change. "Mixed line ends" as a reason is unproved (no file with a CR in the one tree checked).
+- **"No tool holds it"** was wrong for waiting and for his programs (see below).
+- **Sixteen proposals are about ten.** Three are not benches (a helper, settings on a tool, a library). Several hold two
+  purposes. Several are settings on another bench by their own readers' word. Three are one seat's one job.
+- **The settings lists are unions of what any script did once.** His word is the remixes "the room has really needed".
+  One use is not one. Each setting should carry how many seats used it; that is not done here.
+- **Writings were counted, never runs.** One land picture script was written twice and run about 34 times. That is a
+  better sign of a bench than a helper typed 57 times and run once each.
+- **Left out of this page:** a warning in [P] that asking the card for its heat every 5 seconds can cause the hitches
+  being timed; the five rules for timing a part in [B]; a test that exists only in scratch (`b-l405-out/mirrors/
+  mirrors.test.cjs`); a count script that corrected a published figure.
+- **By his method the night gives about five things:** the picture bench widened; the land bench with compare and road
+  measures as settings; a dry build; the timing bench with two settings more; a picture page. Plus one helper file and
+  two additions to the run tool. The rest waits until a second seat needs it.
+
+### What already exists [13]
+A seat that searches for a tool by name finds none, because the code is a private function inside one bench's or one
+test's file.
+
+| what this page called missing | already there |
+|---|---|
+| exact-match edit | `consonance/benches/test-proof/break-code/run.js`: `swap` and `plan` (once or nothing, line ends kept, many files, all reasons first). Private to that file; never writes the caller's files |
+| wait for the machine | `consonance/tools/heavy-run.js`: a built-in wait of up to 30 minutes, `--wait-game`, `--pause`, `--status`, `--timing`, `--priority` |
+| his programs open; the card calm | `consonance/benches/world/frame-times/run.js`: `watch()`, `HIS`, `quiet()`. Its list of his programs is not the same as the run tool's. The card's heat is read nowhere |
+| own cameras, a driver's eye on a road, before beside now | finished and committed on the branch `c-l405-rec` (`map-stills/eyes.js`); not on main |
+| one way to open the land file | the builder's `app/test/landfile.js`: `openedLand()`, `landBytes()` |
+| a place as triangles in node | the builder's `app/test/world-solids.test.js` exports `openSolids()` |
+| two pictures compared; a PNG read or written | `map-stills` `same` and `against`; the builder's `app/test/png.js` and `encodePng`; `scripts/lookmatch.js diff` |
+| build and install with a backup | the builder's `scripts/install-local.ps1` (no restore command) |
+
+Truly not found anywhere: commit named files and fill the sha into the records; a page of pictures to choose from;
+settling a clash inside one long line; two land files compared; the flood and the picture from above as kept tools;
+a quote checked against its source; a page or PDF as text; the card's heat.
+
+**Why seats miss what exists:** `consonance/tools/README.md` describes about five of some 130 tools, and `bench.js find`
+covers benches only. There is no index of the tools. [13] ends with one line a tool for all of them: that list is the
+nearest thing to an index the room has.
+
+### What a count of scripts could not see [11 and 12, by their readers' summaries]
+- **Where the night went was waiting.** Of each look of about 90 seconds, 60 to 75 is waiting for far places to load;
+  the pictures take a second or two each. The seats' logs hold 179 "waiting" lines from the run queue; short bakes
+  queued behind long looks. Three runs failed on something a one-second check in node would have caught. [11]
+- **The try build's whole way exists only in logs,** and was reconstructed from them: merge, settle clashes, eyes, a
+  guarded look, the release build, the scan for private paths, the hashes, a look again. [11]
+- **The older nights could not be read.** This laptop's scratch was cleared on 12-23; what is left of the weeks before
+  is a table of folder names. The one earlier night still there (12-22 to 12-23) shows the same purposes in the same
+  order, the exact-match edit first. [12]
+- **The workshop did change the world work, and did not reach the small tools.** The uses log has 104 lines since 12-23,
+  52 on that day by seven seats; about 65 helper files were still typed by hand that night. [12]
+- **The uses log lives under the system's temp folder,** not the scratch root. Whether the sweeper clears it is not
+  known. It is the only record of whether benches are used. [12]
+
+### His word on what the main bench is, 06:46
+"the main workbench shouldnt just make new workbenches when ever work starts, it should reference all the workbenches that
+already exist as more and more are made, hypotheitcally, over time, there will be no more made for the work we do, rarely
+will new be made unless we find a novel way of doing something we already know how to do, or genuinely finding a new
+workbench for a different branch of work we never had done before ... Only thing we rlly have to be cauitious of is
+retrieval, since if they dont pull it, they could be liable to make it over again from scratch"
+
+So the first thing to build from this page is not a bench (MINE, from his word and [13]). It is retrieval: one search
+that covers the benches, the tools, and the builder's test helpers, with every search that finds nothing kept so a miss
+can be seen. His measure for it: new benches a week fall toward none while uses rise. `bench.js report` prints both.
