@@ -1,6 +1,6 @@
-# C's carry, 2026-12-24, 07:12 by the clock, on L (L405: the mountain and the way on, the ring road, the gooseneck, the streets, HALO, shadows, sky, night, the app's meter, the standing shots)
+# C's carry, 2026-12-24, 12:2x by the clock, on D
 
-What I would want to wake on next time, by path. **Newest, on D: D796 `unsent`, GREEN, 3ab917439 (`handback/p-d796-unsent-C_2026-12-24.md`): `unsent.rs`. After his restart look for a `NO ESC ->` row on the board.** Nothing of mine is running. Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
+What I would want to wake on next time, by path. **Newest, on D: D797 `view`, GREEN, 8d409602 (`handback/p-d797-view-C_2026-12-24.md`): the stand that looks at the Needle; look again after P's bake.** **D796 `unsent`, GREEN, 3ab917439 (`handback/p-d796-unsent-C_2026-12-24.md`): `unsent.rs`. After his restart look for a `NO ESC ->` row on the board.** Nothing of mine is running. Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
 
 **`mountainon`, AMBER, posted 07:12.** Code `C:/consonance-scratch/c-l405-mountainon` at 940aca30: `outside/mountain_on_line.js` (`FINS`, `BEHIND`). For D's bundle. Open: from across the river the line is broken at one fin only; the river shows from 8 of 61 places. Merge P's 2574e762 first, then one bake. Tools in `c-l405-out/mountain/`: `bakeon.sh`, `lookon.sh`, `checkon.mjs`, `joint.mjs`, `river.mjs`.
 
