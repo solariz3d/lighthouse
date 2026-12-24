@@ -307,3 +307,14 @@ How I would read the page in that light (MINE):
   needs ground that gives its bends a reason, the same as a road does.
 - The crest and sight figures for fast cars in [02] and [05] matter most on whatever road leads a T-180 from the hub to the
   track.
+
+## Added 04:28: the order, in his words, and a line of mine above taken back
+
+**His, 04:27, word for word:** "just so you understand it right, you make the world first, then once its complete, i see it,
+and build the track into the environment with my creativity."
+
+So the world is finished whole first, roads included, and he fits the track to what he sees. That takes back the first line of
+my 04:25 reading above ("the ground kept for the track outranks the length of the road network"). Nothing needs holding empty
+for a track that is not designed yet. One reader's idea in [04] of keeping a block of about 2.5 x 1.5 km free of main roads
+assumes an ordinary flat circuit with a paddock; that is that reader's picture, not his. The other two lines of the 04:25
+reading stand.
