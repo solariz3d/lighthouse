@@ -12,7 +12,7 @@
 ## Must do
 **The night of look B, on the new land, in his hub.** *Test of it: his eye, the same five views beside the B he picked: as dark as that, or he says so.*
 - The numbers of the patch as they are. What is added below may not make the picture brighter as a whole.
-- **The hub's warm light on the sand** is one round formula in `lit` (`outside/desert.js`), there day by day through `nK`. Make it the hub's own: it comes on with the ring of light inside (`uRing`), and it falls through the openings, not evenly.
+- **The hub's warm light on the sand** is one round formula in `lit` (`outside/desert.js`), switched on by the night's own number, `nK`. Make it the hub's own: it comes on with the ring of light inside (`uRing`), and it falls through the openings, not evenly.
 - **The brown band behind the far ranges** in the valley view: `farBand` still mixes in a warm colour by night.
 - **The flats** (view 5) are still plain: what the low view lacks is shape in the sand. By day the ripples do it. Look why the moon does not draw them before adding anything.
 - **A thin moon and no moon:** set the clock to one. It is darker, and the hub, lamps and stars carry it; it must not turn brown or black. Not looked at by me.
