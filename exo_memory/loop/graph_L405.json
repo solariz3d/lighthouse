@@ -493,6 +493,44 @@
       "tests": [
         "app/test/world-daylight.test.js"
       ]
+    },
+    {
+      "id": "valley",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l405_valley_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-valley-P_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "peak",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_l405_peak_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-peak-E_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
     }
   ],
   "edges": [
@@ -513,6 +551,13 @@
     {
       "from": "dome",
       "to": "order",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "building",
+      "to": "peak",
       "gates": [
         "digest"
       ]
