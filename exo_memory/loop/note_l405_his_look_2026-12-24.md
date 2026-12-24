@@ -2,10 +2,10 @@
 
 | | page | his words | may land |
 |---|---|---|---|
-| The new standing shots (C, 15, branch c-l405-shots 0667227) | asked 01:44, the numbers he does not want | - | no, until he has said |
+| The new standing shots (C, 15, branch c-l405-shots 0667227) | https://claude.ai/artifact/XBsGqBVsLNZcX3fH5igwMU , asked 01:44, the numbers he does not want | - | no, until he has said |
 | ~~The rolling car, three clips (O)~~ | none | 01:18: "also when did i tell u to make cars drive within the hub?" He did not; stopped. 01:19: "cars drive through the hub when its a real map in assetto" | **no** |
 | The rocks: 2, 3, 6, 7, 8 large; 1, 4, 5 small stones (A) | https://claude.ai/artifact/FbBPQDaMT3b9qzeruURWWg , asked 01:44 | - | no, until he has said |
-| The new land joined (P, 0864225) | https://claude.ai/artifact/X5sb1isSeDnEobvDdzu7bc | look: "land pictures look good, all look good even lake and stars" (12-23 23:02). Tonight, if the speed holds? asked 01:10, 01:12, 01:32 | no, until he has said |
+| The new land joined (P, 99f0265; its loading is being mended, second flight due about 03:15, and a yes waits for it) | https://claude.ai/artifact/X5sb1isSeDnEobvDdzu7bc | look: "land pictures look good, all look good even lake and stars" (12-23 23:02). Tonight, if the speed holds? asked 01:10, 01:12, 01:32 | no, until he has said |
 | The joined roads and lamps (D786) | https://claude.ai/artifact/RPPWdtfWzRVatAtVJL6Au8 | - | with the land |
 
 The picker (B) changes no picture: it lands with the shots, on the chair's word.
