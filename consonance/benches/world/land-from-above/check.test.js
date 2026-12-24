@@ -113,6 +113,8 @@ test('nothing starts while somebody has the machine to himself; a hold whose hol
   const hold = path.join(base, 'data', 'heavy-run.hold'), set = { job: 'heights', box: '0,9,0,9', step: '9' }, write = (pid, started) => fs.writeFileSync(hold, JSON.stringify({ pid, seat: 'x', cmd: 'a timing', exclusive: true, tree: 'x', token: 'x', started }));
   try {
     write(process.pid, new Date().toISOString()); await assert.rejects(use(set), (e) => { assert.match(e.message, /machine to himself \(a timing, since/); assert.ok(e.refused); return true; });
+    // inside a slot that is held it goes on; with a token no slot has, it does not
+    process.env.CONSONANCE_HEAVY_RUN_TOKEN = 'mine'; await assert.rejects(use(set), /machine to himself/); const slot = put('data/heavy-run.lock', { pid: process.pid, token: 'mine' }); assert.strictEqual((await use(set)).exit, 0); fs.rmSync(slot); delete process.env.CONSONANCE_HEAVY_RUN_TOKEN;
     write(2 ** 30, new Date(Date.now() - 600000).toISOString()); assert.strictEqual((await use(set)).exit, 0);
   } finally { fs.rmSync(hold, { force: true }); }
 });

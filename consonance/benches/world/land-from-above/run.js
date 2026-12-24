@@ -215,9 +215,11 @@ function fit({ inputs, world, out, log }) {
 }
 
 const JOBS = { heights, profile, flood, picture, sight, fit };
-/** Not beside somebody's timing. With no hold file nothing more is asked; with one, heavy-run says whether it binds (one whose holder is gone does not). */
+/** Not beside somebody's timing. With no hold file nothing more is asked; with one, heavy-run says whether it binds (one whose holder is gone does not).
+ * A run inside a slot that is held right now goes on: whoever wants the machine to himself waits for every slot to come free before he begins. */
 function giveWay() {
-  const dir = dataDir(); if (dir && !fs.existsSync(path.join(dir, heavy.HOLD_NAME))) return;
+  const dir = dataDir(), mine = process.env.CONSONANCE_HEAVY_RUN_TOKEN; if (dir && !fs.existsSync(path.join(dir, heavy.HOLD_NAME))) return;
+  if (dir && mine && ['heavy-run.lock', 'heavy-run.2.lock'].some((f) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).token === mine; } catch (e) { if (e.code === 'ENOENT' || e instanceof SyntaxError) return false; throw e; } })) return;
   const { hold } = heavy.status(), h = hold.holder || {};
   if (hold.state === 'stands') throw refuse('somebody has the machine to himself (' + (h.cmd || 'an exclusive hold') + (h.started ? ', since ' + h.started : '') + '), so nothing was started; run it again when that is over');
 }
