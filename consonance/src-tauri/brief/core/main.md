@@ -69,7 +69,7 @@ Every lap runs as a graph that ends at Harmonia. Example and whys: `brief/BUILDI
   - `private`: no path points into the private folder.
   - `map`: a source file added or deleted needs its MAP.md line, or the line in the hand-back for Harmonia.
   - `scope`: the diff stays inside `allow`, plus the node's own hand-back, evidence and map line.
-  - `tests`: runs the node's real `*.test.js` files. Rust is Harmonia's.
+  - `tests`: not used. A piece's tests run once, at Harmonia's landing; a packet orders none unless it is `prove it`, or for a bug found.
   - `verdict`: green only on `VERDICT: GREEN`, and only where an edge or `land_gates` lists it.
   - `map`, `scope` and `tests` need a `BASE:` line at the graph's base sha, and fail closed without one. A read that commits nothing gets edges without them.
 - **The shape:**
@@ -82,7 +82,7 @@ Every lap runs as a graph that ends at Harmonia. Example and whys: `brief/BUILDI
 - **Form reds** (the verdict or BASE line, the wrong path, a short MAP.md section) go back to the pane, twice per node. After that, they take the red route.
 - **Traps that cost a replan:**
   - A builder's BASE is its own worktree at the base sha, never the room's checkout.
-  - Before registering, check each sink against each land gate. A Rust-only sink gets no `tests`.
+  - Before registering, check each sink against each land gate. No sink gets `tests`.
   - Re-registering re-delivers every root, so HOLD the root panes first.
   - To add nodes, register with `extend: true`. Greens carry forward. It is refused once the pass has rung.
   - Changing a node (a wider `allow`) needs a fresh registration. A widening said only on the board does not reach the scope gate.

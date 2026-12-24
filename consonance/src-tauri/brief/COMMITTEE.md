@@ -104,9 +104,9 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
 - Run what your packet's tier asks, once, before you hand back, and never re-run what passed. Raise the tier only to a
   `prove it` you can name, never lower it; none named is "check it".
   - **just do it** (a mistake would be visible at once and cheap to undo: layout, wording, colours, styling, docs, a
-    one-off script): make it well, check it loads or compiles, hand back. No new test, no test run.
+    one-off script): make it well, see it open, hand back. No new test, no test run.
   - **check it** (behaviour a person would notice, a mistake shows itself and does no lasting harm: a button's action,
-    keys, a menu command): run the existing tests for the touched files. A new test only for a bug found.
+    keys, a menu command): use it once the way he would, and hand back. No test run ("One run", below). A new test only for a bug found.
     A mutation harness that names the file is NOT run; if you moved an anchored
     line, check its anchor still appears exactly once.
   - **prove it** (cannot be taken back, or nobody would see it break): build it with confidence, then one real run that would show it broken; a mutation run only for a gate, by the rule below. The packet's line
@@ -129,7 +129,9 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
     is the check. A check earns its place only where a mistake cannot be taken back or nobody would see it.
     Why: he said the same on 2026-12-12 ("relied on too much vs your raw talent and skill, like you would rather not be wrong ever again, but you take 20x as long to build") and was
     answered with a longer rule. This one replaces it. Wrong if two things nobody checked reach him broken in one night: then that one check comes back, not the habit.
-    - The full suite runs once a release batch. A merge runs the tests of the files it merged, once. An install is proven by its hash.
+    - **One run.** A piece's tests run once, in one place: Harmonia's landing. Not by the builder, not at hand-on, not in a map, and never the touched files' tests and then the
+      full suite in the same landing. Only a `prove it` piece, or a bug found, has a run of its own. An install is proven by its hash.
+      Why: on 12-24 the same test could run four times for one piece (builder, hand-on, merge, suite), and all 16 pieces of L405 named some. The packet gate refuses it from 12-25.
     - A frame time is taken only when it decides whether something ships; it stops every seat, so it is short.
 - Tests test the code. A mutation run is only for a GATE, where a silent off is the worst failure. It runs once, at the gate's landing, by
   the pane that wrote the gate's tests. Never a standing suite, never mutants run over another pane's mutants, never a test of a mutation

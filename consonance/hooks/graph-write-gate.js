@@ -9,7 +9,8 @@
 //
 // WHAT IT DECIDES:
 //   Write / Edit / MultiEdit / NotebookEdit   denied when the target path ends in a REGISTERED graph's repo-relative path (any checkout or
-//                                             worktree, either slash, any case). An unregistered graph_*.json is the chair's draft: passed.
+//                                             worktree, either slash, any case). An unregistered graph_*.json is the chair's draft: passed,
+//                                             unless it lists the `tests` gate (TESTS_GATE): a piece's tests run once, at its landing.
 //   Bash / PowerShell                         denied when the command names a registered graph's file name (or a glob that can match one)
 //                                             AND one of its clauses WRITES a registered graph (writesGraph). What a clause writes is read
 //                                             from its words: a redirect's file; tee's, touch's, `sed -i`'s, `perl -i`'s and the PowerShell
@@ -51,6 +52,7 @@ const MATCHER = '^(Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell)$';
 const FILE_TOOLS = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
 const SHELL_TOOLS = new Set(['Bash', 'PowerShell']);
 const MAIN_SID = '0c0c0c0a-0000-4000-8000-000000000a01';   // main.rs MAIN_SID; a test row pins it to the source
+const TESTS_GATE = /"(?:land_)?gates"\s*:\s*\[[^\]]*"tests"/;
 const GRAPH_FILE = /(^|\/)exo_memory\/loop\/graph_[^/]*\.json$/i;
 // The interpreters and the git verbs that rewrite the tree: each can reach a graph in a clause that never spells its name (D729).
 const INTERPRETERS = '\\b(perl|python\\d*|py|node|ruby|deno|bun)\\b';
@@ -563,12 +565,14 @@ function decide(payload, registry, env) {
   } else {
     return { decision: 'pass', why: 'not a gated tool' };
   }
+  if (!hits.length && [input.content, input.new_string, ...(Array.isArray(input.edits) ? input.edits.map((e) => e && e.new_string) : [])].some((t) => typeof t === 'string' && TESTS_GATE.test(t))) return { decision: 'deny', why: 'tests', target };
   if (!hits.length) return { decision: 'allow', why: 'a graph file that is not registered (the chair\'s draft)', target };
   if (isChair(payload, env)) return { decision: 'allow', why: 'the chair rewrites a registered graph (it registers it again)', lap: hits[0].lap, target };
   return { decision: 'deny', why: 'registered', lap: hits[0].lap, target };
 }
 
 function reasonOf(d) {
+  if (d.why === 'tests') return 'This graph lists the `tests` gate, which runs a piece\'s tests at hand-on, and they run again at the landing. Take "tests" out of `gates` and `land_gates`, and leave each node\'s `tests` empty (COMMITTEE.md, "One run").';
   if (d.why === 'registered') {
     return `The graph for lap ${d.lap} is registered, so only the chair rewrites it (and registers it again); hand_on refuses a registered graph `
       + 'whose file has changed. If the graph is wrong for your node, say so in your hand-back and ring the chair (mcp__consonance__call_chair) to replan.';

@@ -64,6 +64,8 @@ const CATEGORIES = ['export', 'geometry', 'stored data', 'deletes', 'install', '
 // The rule in prose had been written five times and had not held: a "no" in either answer let any packet through as prove it. A packet that
 // exists under an earlier date keeps the rule it was written under; a new packet is judged whatever date its name carries.
 const NAMED_SINCE = '2026-12-22';
+// From this day a packet that is not prove it orders no test run: a piece's tests run once, at its landing (COMMITTEE.md, "One run").
+const ONE_RUN_SINCE = '2026-12-25';
 const NAMED_FORM = 'TIER: prove it (<what it touches>) — seen at once: yes/no; cheap to undo: yes/no';
 const isCategory = (s) => {
   // "stored-data" is stored data, and the room says "a hook" for a gate it installs (the under-tiering area is "a hook or gate")
@@ -91,6 +93,8 @@ const HARNESS = [
   ['mutants', /\bmutants?\b|\bmutation\b/i],
   ['a full suite', /\b(?:full|whole|entire)\s+(?:test\s+)?suite\b/i],
 ];
+// what neither may carry since ONE_RUN_SINCE. A line that names a bug may name its test: that is the one new test a builder writes
+const TEST_RUN = [['a test run', /\b(?:re-?)?runs?\b[^.;]*\btests?\b/i], ['a test file', /\b[\w-]+(?:\.test|\.spec|_test|_mutation)\.(?:js|cjs|mjs|ts|rs|py)\b/i]];
 // Amended 11:4x (his 11:40, "we cant let it erode our build quality over time"): UNDER-tiering is refused too. A just-do-it or check-it packet whose
 // named files or subject touch a prove-it area is refused with the area named. [area, in the body (paths and the few phrases specific enough to
 // name a file), in the subject (the title line), what an Amended TOUCHES line must say to name it]. The body is read for paths only, never for the
@@ -290,6 +294,10 @@ function decide(text, { name, prior } = {}) {
     if (!lines.some((l) => REVIEW_RE.test(unquoted(l)))) return refuse(`It is a release packet and names no review of the just-do-it and check-it diffs since the last review (COMMITTEE.md:103). Add:\n  ${REVIEW_FORM}\nThe release still runs the full suite once.`);
   }
 
+  if (tierNow.tier !== 'prove it' && !(d && d < ONE_RUN_SINCE)) {
+    const hit = firstHit(body.filter((l) => !/\bbugs?\b/i.test(l) && !/(?:^|[\\/])handback[\\/]/i.test(l)), TEST_RUN);
+    if (hit) return refuse(`It is ${tierNow.tier}, and orders ${hit.what}:\n  ${hit.line}\nTake the line out. The builder builds it and looks at it once; its tests run one time, at Harmonia's landing. A test for a bug that was found may stay, on a line that says "bug".`);
+  }
   if (tierNow.tier === 'just do it') {
     const hit = firstHit(body, HEAVY);
     if (hit) return refuse(`It is just do it, and carries ${hit.what}:\n  ${hit.line}\nA just-do-it lap is made, looked at and handed back; heavier checks come after a miss, in an Amended section that raises the tier. A step kept as a trace can be struck through (~~…~~).`);

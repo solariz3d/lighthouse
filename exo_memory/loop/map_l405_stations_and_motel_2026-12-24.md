@@ -26,7 +26,7 @@ For the chair's question of 03:25: is there anything in his own words, not begun
 
 Base for both: 271ebac. The list comes first and small, so that piece 1 can load. `desert.js` is also in P's hands tonight (its road material only): one line, joined at the merge. Not to touch: `network.js`, `roadside/`, `hub/`, `kit/` (the plan's colour table waits).
 
-## Must do (each can fail)
+## Withdrawn 03:31, at his word: these seven checks are not asked of anyone. What he will see: four places worth stopping at for a picture, no two alike.
 - **S1** Every bay at least 4.2 x 6.9 m, every lane 7 m. *Red on one road-car bay.*
 - **S2** A way 7 m wide goes in one mouth, round every building meant to be driven round, and out of the other. *Red on one bollard in it.*
 - **S3** Nothing floats or sinks more than 5 cm on this land. *Red on one moved building.*

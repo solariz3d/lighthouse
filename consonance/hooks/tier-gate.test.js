@@ -1253,3 +1253,13 @@ test('a row with no id is a ledger fault: every lap is refused, as the dispatch 
   assert.ok(denied(out), 'fails closed');
   assert.match(out.hookSpecificOutput.permissionDecisionReason, /a row with no id/);
 });
+
+test('since 12-25 a packet that is not prove it orders no test run; a bug\'s own test, a prove-it piece and an older packet pass', () => {
+  const at = (day, t, line) => G.decide(packet(t, line), { name: `packet_l900_a_${day}.md` }).decision, run = '- run consonance/hooks/a.test.js';
+  assert.strictEqual(at('2026-12-25', CHECK, run), 'deny');
+  assert.strictEqual(at('2026-12-25', CHECK, '- run the touched files\' tests'), 'deny');
+  assert.strictEqual(at('2026-12-25', CHECK, '- the bug: a.test.js shows it, then the fix'), 'allow');
+  assert.strictEqual(at('2026-12-25', CHECK, '- build the button and use it once'), 'allow');
+  assert.strictEqual(at('2026-12-25', PROVE, run), 'allow');
+  assert.strictEqual(at('2026-12-24', CHECK, run), 'allow');
+});

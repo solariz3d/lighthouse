@@ -248,3 +248,11 @@ test('a registry that exists but cannot be read is an error, never nothing regis
     assert.throws(() => G.readRegistry(dir));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('a new graph that lists the tests gate is refused, and one without it is not', () => {
+  const draft = (gates) => call('Write', { file_path: 'exo_memory/loop/graph_L900.json', content: JSON.stringify({ lap: 'L900', land_gates: gates }) });
+  const d = G.decide(draft(['lap', 'tests']), NONE, CHAIR);
+  assert.strictEqual(d.decision, 'deny');
+  assert.match(G.reasonOf(d), /run again at the landing/);
+  assert.strictEqual(G.decide(draft(['lap', 'verdict']), NONE, CHAIR).decision, 'allow');
+});

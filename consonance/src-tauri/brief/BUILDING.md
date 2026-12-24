@@ -386,10 +386,10 @@ the plan, register again.
 - **The file** is `exo_memory/loop/graph_<lap>.json`, with these keys and no others (an unknown key is refused):
   - `lap`, and `base`: `{"<checkout>": "<sha>"}`, the commit a hand-back's `BASE:` line must resolve to;
   - `nodes`: `{id, pane, packet, handback, allow, tests}`. `allow` holds the path globs the node's diff may touch (the
-    `scope` gate), and `tests` the repo-relative `*.test.js` files the `tests` gate runs;
+    `scope` gate). `tests` stays empty: a piece's tests run once, at its landing (COMMITTEE.md, "One run");
   - `edges`: `{from, to, gates}`, each edge with at least one gate;
   - `land_gates`, optional, default `["scope"]`: the gates run on every sink's hand-on.
-- **The gates** are names from one fixed list: `digest`, `map`, `lap`, `private`, `scope`, `tests`, `verdict`
+- **The gates** are names from one fixed list: `digest`, `map`, `lap`, `private`, `scope`, `verdict` (and `tests`, no longer listed: the graph gate refuses it)
   (`graph_gates.rs`'s header says what each checks). `map`, `scope` and `tests` fail closed on a hand-back with no `BASE:`
   line, so a read that commits nothing gets edges without them. `verdict` reads the hand-back's one `VERDICT:` line
   (COMMITTEE.md, "The hand-back") and is green only on `VERDICT: GREEN`. A HOLD, a RED, a missing line or a malformed one
@@ -469,7 +469,7 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
   Why (D751, lever 4, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:22): on D750's merged tree it chose 41 test
   files of 228 and ran in 628 s with cargo (`exo_memory/handback/p-d751-named-A_2026-12-20.md`).
 - **The full check, once per release batch,** when the order names it (the release's order always does), in place of the
-  named tests: the full JS suite plus TAP
+  named tests and never after them in the same landing: the full JS suite plus TAP
   (`node consonance/tools/js-suite.js`) and `cargo test --no-fail-fast` (cargo by its full path,
   `~/.cargo/bin/cargo.exe`), on the merged tree, in the background, under ONE heavy-run lock at BelowNormal:
   `node consonance/tools/heavy-run.js --run --priority belownormal --cmd "<lap> landing: js-suite + cargo test side by
