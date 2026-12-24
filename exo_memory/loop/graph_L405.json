@@ -185,6 +185,23 @@
         "app/test/roadside-index.test.js",
         "app/test/world-desert.test.js"
       ]
+    },
+    {
+      "id": "meter",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l405_meter_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-meter-C_2026-12-24.md",
+      "allow": [
+        "consonance/src-tauri/src/*.rs",
+        "consonance/src-tauri/src/MAP.md",
+        "consonance/ui/*.js",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "consonance/ui/gate-card-routing.test.js"
+      ]
     }
   ],
   "edges": [],
