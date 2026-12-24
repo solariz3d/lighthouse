@@ -127,3 +127,6 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 ## 07:00, the Ring beside the concept
 - "just look at the render itself, and tell me which one looks better lmfao". Read as: the concept, plainly, so **not a yes to the Ring yet.** My own eye on the same sheet: by day the concept wins by a lot (sharp palm shadows on the road, cliffs with their orange in them, a loop that is round because one side is in shade, water with weight and drops, real cars). By night ours is close.
 - For the next pass on the Ring and for the world's light: the measure is this one look, not a list of things mended.
+
+## 07:12, the Ring's light redone, on The Ring
+- His 07:04 and 07:05 (`map_l405_worlds_light_2026-12-24.md`, "the Ring up close"). Mine, `lib-l405-ringshade` 47bf9ee4 on B's 9a3180c6: real shadow from the cars, walls and palms, the shaded side in shade. Pictures `C:/consonance-scratch/lib-l405-light-out/rs/two/`, at the game's own brightness. Waits for his look. B's soft dark comes on top. Frame time not measured; no test run.
