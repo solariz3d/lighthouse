@@ -4,7 +4,8 @@
  * With sheet yes it makes the cost sheet in their place: what each part of a frame costs (cost.js takes the frames, sheet.js does the arithmetic).
  * With opening yes it shows the opening second by second: what the page was doing, and for which file or area (opening.js).
  * With lanes yes, or a change given to beside, the frames are taken running: script, the browser's drawing process and the card read apart, and a change
- * set beside the page as it ships (lanes.js). */
+ * set beside the page as it ships (lanes.js).
+ * With memory yes no frame is timed: what the open hub holds is listed by size, with who made it (memory.js). */
 const fs = require('fs');
 const path = require('path');
 const { spawn, spawnSync } = require('child_process');
@@ -15,6 +16,7 @@ const S = require('./sheet.js');
 const { opening } = require('./opening.js');
 const { lanes, changeOf } = require('./lanes.js');
 const flight = require('./flight.js');
+const { memory, asked: memoryAsked } = require('./memory.js');
 
 const PHASES = ['open', 'after', 'flight1', 'flight2', 'turn', 'idle'], LONG = 50, HIS = ['acs.exe', 't180-track-builder.exe', 't-180 hub preview.exe'], sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const RECORDER = `(() => { const R = window.__rec = { phase: 'open', last: 0, f: {}, tris: {}, calls: {} };
@@ -89,6 +91,10 @@ async function timed({ inputs, out, log }, ends) {
   const asLanes = inputs.lanes === 'yes' || !!changeOf(inputs.beside);
   const two = asLanes && !!(changeOf(inputs.beside) || {}).second;   // beside checkout: the first as it ships, the second beside it
   if (asLanes && (roots.length !== (two ? 2 : 1) || !(Number(inputs.frames) >= 3) || !(Number(inputs.plant) >= 0) || !(Number(inputs['settle-seconds']) > 0))) throw T.refuse('the lanes take one checkout, or two with beside checkout; frames (3 or more), plant and settle-seconds are numbers');
+  if (inputs.memory === 'yes') {   // no frame is timed, so it takes an ordinary slot (memory.js) and not the quiet hold below
+    memoryAsked(inputs); let bad = 0; for (const root of roots) { log(`${path.basename(root)}: what the open hub holds`); bad = Math.max(bad, await memory(root, { inputs, out, log, name: roots.length > 1 ? 'memory-' + path.basename(root) : 'memory' })); }
+    return bad;
+  }
   const strict = inputs.quiet === 'yes';
   if (strict) { const on = running(); if (on.length) throw T.refuse(on.join(' and ') + ' is running: no timing while his game or hub is open');
     require(path.join(__dirname, '../../../tools/heavy-run.js')).hold({ cmd: 'frame times ' + roots.map((r) => path.basename(r)).join(', '), exclusive: true, timing: true });

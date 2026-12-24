@@ -241,4 +241,4 @@ async function run({ inputs, out, log }) {
   log(`${((Date.now() - t0) / 1000).toFixed(0)} s${faults.length ? ', ' + faults.length + ' faults' : ''}`);
   return faults.length ? 1 : 0;
 }
-module.exports = { run, pick, lightsOf, idleOf, momentsOf, ALL, leftIn: () => [] };
+module.exports = { run, settle, NEAR, pick, lightsOf, idleOf, momentsOf, ALL, leftIn: () => [] };
