@@ -1,6 +1,8 @@
-# C's carry, 2026-12-24, 02:20, on L (L405 the app's meter and the standing shots; D786 and D784 before them)
+# C's carry, 2026-12-24, 02:45, on L (L405 the night, the app's meter and the standing shots; D786 and D784 before them)
 
 What I would want to wake on next time, by path. **Nothing of mine is running and no hand_on is owed.**
+
+**L405 `night`, GREEN, handed on 02:45, waits on the keeper's yes with the land.** `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-night-C_2026-12-24.md`; code `C:/consonance-scratch/c-l405-night` at 8d05f7b; pictures `c-l405-out/night/`. If he wants a change: `outside/sky.js` holds the moon, haze and stars; `hub/sun.js` `SPILL` the hub's glow; `roadside/index.js` `POWER` the street lamps. Retake with `c-l405-out/night.sh <folder> [views]` (one opening, about a minute). Still open: its frame time, and pictures with B's Ring in them.
 
 **L405 `meter`, GREEN, handed on 02:20.** `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-meter-C_2026-12-24.md`; code `C:/consonance-scratch/c-l405-meter` at aac59b1c7. The hitch every 2 s in his hub was this app's status line (320 ms of processor time on all cores, at High priority); now 14 ms on one thread every 15 s, from the app's next start. **After that restart:** look at the bottom line, and run `C:/consonance-scratch/c-l405-out/loops-time.exe <a transcript> C:/Consonance/data/lap.jsonl C:/Users/zackn/.consonance.json` (30 s): the 32 equal threads of 6 ms should be gone and the app near 90 ms a second. Next, if asked: the window itself, 450 to 640 ms a second, the terminals drawn as page elements.
 
