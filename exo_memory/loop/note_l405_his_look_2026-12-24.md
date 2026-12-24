@@ -58,3 +58,4 @@ He drew on draft 2 (`his Screenshots folder, 12-24 04:29`). His words, whole:
 - Mine, wrong: at 04:52 he asked a question and I answered it by moving the whole road behind the rock, and B cut two canyons for it.
 - 05:04: "bc then you cant even see it driving by"
 - 05:06: "but the map with the new roads, what about the old systems it connected to in my screen shot literally as it was? you removed them from that pic"
+- 05:08: "the drawing, you sharpened the hairpins"

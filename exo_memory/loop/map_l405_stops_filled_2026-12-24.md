@@ -39,3 +39,8 @@ Each writes only its own `app/home/world/areas/stops/<name>_more.js` (an empty o
 **One look each,** by day and by night, from the road: `C:/consonance-scratch/lib-l405-stops-out/shoot.mjs` is the picture script (copy it, change `root` and `out`).
 **Not here:** no concept of his for any of these; what the set pieces cost by night; the stops' last place on the new roads.
 **It goes wrong if** he sees four yards with the same things in them, or the set piece hides the building he liked.
+
+## 05:17, all five stand and are joined
+- **The join is `lib-l405-fill` 3ec9778779d88127329435fbf060244aed4785a3**: the motel (8f55a6b), HALO (cff103c), the new VISITORS (09c238a, a normal station of 1962 with its set pieces), and the motel's VACANCY board mended. No conflicts. **LAST GAS filled out is not in it yet**; it is on A's `a-l405-town`.
+- His word so far: HALO, LONG HAUL and SUNDIAL yes (04:43). VISITORS new and LAST GAS filled out: shown on his page at 05:17, his word is open.
+- **One thing before they go in: three stops draw nearly everything from far away** (LONG HAUL 133,952 triangles, HALO 129,736, SUNDIAL 170,234, against VISITORS 5,972). The join has the way to keep a stop's small things for close by; VISITORS uses it. The other three need the same in their `_more.js`. My helper does that now, on `lib-l405-fill`. No frame time is measured.
