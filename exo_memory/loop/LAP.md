@@ -8,6 +8,7 @@ dispatch gates.
 - One lap open at a time PER MACHINE (machine column, L or D; ruled 05:0x on O's §4, his to overrule). `parallel` is a status that joins the open set, written only with his words on the packet's PARALLEL: line.
 - The librarian opens and closes rows here itself, with no order (O's F13, 05:5x). A new row may be `open` only when no other lap is open on its machine. A second lap at once is his to ask for, and the packet carries his words on a
   `PARALLEL:` line.
+- D772 to D789 get no rows (librarian, 2026-12-23 22:0x D): by the rule above they are mini laps, each with its own graph, under the open D765 (the hub) or D767 (the new land), or small room repairs already landed. A later piece is filed as D788 is: `LAP: D765 — <piece> (graph D<n>)`. A new chunk still gets its row first.
 
 | id | machine | chunk | opened | status | sha |
 |---|---|---|---|---|---|
