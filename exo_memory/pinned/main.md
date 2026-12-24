@@ -28,7 +28,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
 ## State, 12-23 22:3x D
-- **T-180 1374700 is installed on D:** hitches out, the solar farm's far version, "Walk around" on Drive. D774 to D779, D781 to D783 landed.
+- **T-180 1374700 is installed on D:** hitches out, the solar farm's far version, "Walk around" on Drive.
 - **D780 all clear as a branch:** p-d780-newland 4a2334c; no main, no install before his yes to the land.
 - **D786 (loop/graph_D786.json), from it:** C teeth (the land's saw edges), P index (part 9, merges main in), A skins, then green; E ring; then P together (pictures of it all, flights). Harmonia joins, branch only. Painted lines (road part 2) have no owner yet.
 - **D787 all clear as a branch:** p-d780-newland 8d3dc03; D786, D789, D791 land on it. **D788: record only,** the seven slow frames were the bench's (uncapped, frames pile up).
