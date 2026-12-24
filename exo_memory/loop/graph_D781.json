@@ -1,0 +1,23 @@
+{
+  "lap": "D781",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "d67e7a36587169479d288a5ed57e01fcb8d137f6"
+  },
+  "nodes": [
+    {
+      "id": "aqueduct",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d781_aqueduct_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d781-aqueduct-E_2026-12-23.md",
+      "allow": [],
+      "tests": []
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "verdict"
+  ]
+}

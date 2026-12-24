@@ -1,0 +1,50 @@
+{
+  "lap": "D782",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "b2058f11867626aec1f3ce558a72d78c25b4b806",
+    "C:/Users/nname/Desktop/lighthouse": "d67e7a36587169479d288a5ed57e01fcb8d137f6"
+  },
+  "nodes": [
+    {
+      "id": "walk",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d782_walk_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d782-walk-O_2026-12-23.md",
+      "allow": [
+        "app/home/world/walk/*.js",
+        "app/home/world/world.js",
+        "app/home/world/noclip.js",
+        "app/home/world/themes/solar_carpark.js",
+        "app/home/world/themes/og.js",
+        "app/home/controller.js",
+        "app/home/drive/*.js",
+        "app/home/drive/drive.css",
+        "app/home/home.css",
+        "app/home/index.html",
+        "app/test/hub-walk*",
+        "app/test/world-walk.test.js",
+        "app/test/world-noclip.test.js",
+        "app/test/home-*.test.js",
+        "tools/hub-walk-tape.cjs",
+        "CHANGELOG.md",
+        "MAP.md"
+      ],
+      "tests": [
+        "app/test/world-walk.test.js",
+        "app/test/world-noclip.test.js",
+        "app/test/hub-walk.test.js",
+        "app/test/hub-walk-feet.test.js",
+        "app/test/hub-walk-hour.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}
