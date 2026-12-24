@@ -29,7 +29,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **His yes, 23:02: "land pictures look good, all look good even lake and stars".** The way to T-180 main, six pieces and what the yes leaves out: loop/map_land_to_main_2026-12-23.md. Aqueduct **a** by LIB's ruling.
 - **D792 (his walk; goes on main first):** E smooth, O press, A ramp. **D793:** B, land.bin under 10,000,000 bytes, branch only.
 - **C is free** (his Enter cleared its box, 23:21); after an order, look at the pane's box.
-- **His 23:21: "complete all thats in motion then push and commit it all with the handoffs for L".** Nothing new starts; loop/finish_line_2026-12-23-D.md. R has both pushes (loop/packet_push_two_2026-12-23.md): 1 by 23:50, 2 after the last landing. If R goes fresh between, check push 2 is remembered.
+- **His 23:21: "complete all thats in motion then push and commit it all with the handoffs for L".** Nothing new starts; loop/finish_line_2026-12-23-D.md. R has both pushes (loop/packet_push_two_2026-12-23.md): 1 by 23:50, 2 after the last landing. If R goes fresh between, check push 2 is remembered. Panes hand on by 01:00, push 2 starts by 01:15; then LIB, and only LIB, shuts the PC down (02:00 at the latest). Start nothing after R's last ring.
 - **After the finish line, not before:** aqueduct a, lake and stars, one commit to main, paced flights; a plan for drawing the Ring and the planting (nobody owns it).
 - **D786:** merged on p-d780-newland e173ae2. Painted lines (road part 2) have no owner yet.
 - D789, D791, D793 land on p-d780-newland too. D788: record only.
