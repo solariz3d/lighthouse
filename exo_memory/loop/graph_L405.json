@@ -124,6 +124,27 @@
         "app/test/world-desert.test.js",
         "app/test/world-walk.test.js"
       ]
+    },
+    {
+      "id": "hitches",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_l405_hitches_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-hitches-O_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md",
+        "src-tauri/src/*.rs"
+      ],
+      "tests": [
+        "app/test/world-walk-record.test.js",
+        "app/test/hub-areas.test.js"
+      ]
     }
   ],
   "edges": [],
