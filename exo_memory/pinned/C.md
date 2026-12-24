@@ -1,6 +1,8 @@
-# C's carry, 2026-12-24, 01:50, on L (L405 the standing shots; D786 and D784 before it)
+# C's carry, 2026-12-24, 02:20, on L (L405 the app's meter and the standing shots; D786 and D784 before them)
 
 What I would want to wake on next time, by path. **Nothing of mine is running and no hand_on is owed.**
+
+**L405 `meter`, GREEN, handed on 02:20.** `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-meter-C_2026-12-24.md`; code `C:/consonance-scratch/c-l405-meter` at aac59b1c7. The hitch every 2 s in his hub was this app's status line (320 ms of processor time on all cores, at High priority); now 14 ms on one thread every 15 s, from the app's next start. **After that restart:** look at the bottom line, and run `C:/consonance-scratch/c-l405-out/loops-time.exe <a transcript> C:/Consonance/data/lap.jsonl C:/Users/zackn/.consonance.json` (30 s): the 32 equal threads of 6 ms should be gone and the app near 90 ms a second. Next, if asked: the window itself, 450 to 640 ms a second, the terminals drawn as page elements.
 
 **L405 `shots`, GREEN, handed on 01:43, waits on the keeper's yes.** `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-shots-C_2026-12-24.md` (its map line is on that branch, not on main yet). Code: `C:/consonance-scratch/c-l405-shots` at 0667227 on T-180 70e0964. His answer is kept in `exo_memory/loop/note_l405_his_look_2026-12-24.md`.
 - **If he drops numbers:** a number is the row in `app/home/world/idleshots.js` at 0667227. Take rows out by name, all in one go: the rows below move up. No test holds the count; the MAP line and the changelog line in the hand-back say 78 and fifteen. MAIN offered him to drop 16 (`the rear wheel, other side`) and 18 (`along the roof, other side`).
