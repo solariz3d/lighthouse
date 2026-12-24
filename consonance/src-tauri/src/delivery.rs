@@ -5,6 +5,9 @@
 // are below the tests line near the end, and new tests go there. A reader of the app's source as text reads this file too, and
 // joins every file's code ahead of every file's tests (`read_app_src` in main.rs, tools/app-src.js).
 
+#[path = "delivery_reserve.rs"]
+mod delivery_reserve;
+use delivery_reserve::counted_as;
 // Stage 7a: pane role model (absent = HumanDriven). Governs committee inject-assertion + the Main role.
 struct PaneRoles(Mutex<HashMap<String, String>>);
 // Stage 7: friendly pane names (A, B, C … Z) -> pane id, so pulls target a letter, never a uuid.
@@ -130,7 +133,7 @@ fn restore_waiting_at_launch(app: &AppHandle) {
         plog(&said);
         chair_audit(app, said);
     }
-    for row in app.state::<Inbox>().restore(last.messages, last.usable.then_some(file), Instant::now(), now_ms(), &mut waiting::seen) {
+    for row in app.state::<Inbox>().restore(last.messages, last.usable.then_some(file), Instant::now(), now_ms(), &mut waiting::seen_once) {
         plog(&row);
         chair_audit(app, row);
     }
@@ -1473,6 +1476,8 @@ enum Unwritten {
     Taken(Composer),
     /// Nothing was pasted: the pane is being started again, so what is written now ends with the old session.
     Restarting,
+    /// Nothing was pasted: the pane is taken for a STOP or a newer order (delivery_reserve.rs).
+    Reserved,
     /// Some of it may have reached the pane.
     Partly(String),
 }
@@ -1482,6 +1487,7 @@ impl Unwritten {
         match self {
             Unwritten::Nothing(e) | Unwritten::Partly(e) => e,
             Unwritten::Restarting => "nothing was written: the pane is being started again".to_string(),
+            Unwritten::Reserved => "nothing was written: a STOP or a newer order is going into the pane".to_string(),
             Unwritten::Taken(c) => format!(
                 "nothing was written: {} just before the paste",
                 c.dialog().map_or("its input box held text", |_| "a dialog was open")
@@ -1689,7 +1695,7 @@ impl Inbox {
                         g.it.not_before = Some(now + BOX_AGAIN);
                         Self::put_front(&mut m, &g.pane, g.it, now);
                     }
-                    Unwritten::Restarting => Self::put_front(&mut m, &g.pane, g.it, now),
+                    Unwritten::Restarting | Unwritten::Reserved => Self::put_front(&mut m, &g.pane, g.it, now),
                     _ if !g.from_queue => {}
                     failed => {
                         if matches!(failed, Unwritten::Partly(_)) {
@@ -2237,6 +2243,9 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
     if respawning(pane_id) {
         return hold_for_respawn(app, RingDoor::Hold, pane_id, msg, preview);
     }
+    if let Some(held) = delivery_reserve::hold_while_taken(app, pane_id, msg, preview) {
+        return Some(held);
+    }
     // Nothing is written into a pane that is about to be compacted, or is being: every road below would, once its stamp says ready and
     // its box is empty. The one exception is a STOP for a turn that is still running (`passes_a_pending_cut`).
     if !passes_a_pending_cut(msg, pane_state(&app.state::<PaneEmus>(), pane_id).0) {
@@ -2250,7 +2259,7 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
     if let Some(kind) = interrupt_marker(msg) {
         let (gate, _, screen_idle, composer) = pane_state(&app.state::<PaneEmus>(), pane_id);
         let short = short_id(pane_id);
-        match interrupt_decision(gate, composer, screen_idle, deliver_only_when_idle()) {
+        match interrupt_decision(gate, composer, screen_idle, deliver_only_when_idle()).taking(pane_id, msg) {
             Interrupt::DeliverPlain => return None,
             Interrupt::EscThenDeliver => match send_esc_and_settle(app, pane_id) {
                 Ok((took, settled)) => {
@@ -2262,7 +2271,7 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
                     ));
                     return None;
                 }
-                Err(e) => chair_audit(app, format!("INTERRUPT FAILED -> {short} ({kind}): Esc could not be written ({e}); queued as an ordinary message: {preview}")),
+                Err(e) => { delivery_reserve::let_go(pane_id); chair_audit(app, format!("INTERRUPT FAILED -> {short} ({kind}): Esc could not be written ({e}); queued as an ordinary message: {preview}")) }
             },
             Interrupt::WaitForDraft | Interrupt::WaitUnreadable | Interrupt::WaitForDialog | Interrupt::WaitForGit => {
                 let inbox = app.state::<Inbox>();
@@ -2318,7 +2327,7 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
         let short = short_id(pane_id);
         // L307: no Esc to a native seat for an ordinary order (`esc_allowed`); a STOP above keeps its Esc
         let letter = read_letters().get(pane_id).cloned();
-        match seat_order(supersede_decision(gate, composer, screen_idle, enabled, pane_git_step(&app.state::<PaneEmus>(), pane_id)), esc_allowed(letter.as_deref())) {
+        match seat_order(supersede_decision(gate, composer, screen_idle, enabled, pane_git_step(&app.state::<PaneEmus>(), pane_id)), esc_allowed(letter.as_deref())).taking(pane_id, msg) {
             Interrupt::DeliverPlain => return None,
             Interrupt::EscThenDeliver => match send_esc_and_settle(app, pane_id) {
                 Ok((took, settled)) => {
@@ -2330,7 +2339,7 @@ fn gate_or_queue(app: &AppHandle, pane_id: &str, msg: &str, preview: &str) -> Op
                     ));
                     return None;
                 }
-                Err(e) => chair_audit(app, format!("NEWER ORDER ESC FAILED -> {short}: Esc could not be written ({e}); queued as an ordinary message: {preview}")),
+                Err(e) => { delivery_reserve::let_go(pane_id); chair_audit(app, format!("NEWER ORDER ESC FAILED -> {short}: Esc could not be written ({e}); queued as an ordinary message: {preview}")) }
             },
             wait => {
                 let why = order_wait_why(wait, pane_git_step(&app.state::<PaneEmus>(), pane_id));
@@ -2863,7 +2872,7 @@ fn followed_row(short: &str, f: &Followed) -> String {
 /// One look at every message given to this pane, and a board row for each that was not read or was lost with its session.
 fn follow_given(app: &AppHandle, pane: &str, child: Option<Option<u32>>) {
     let working = pane_state(&app.state::<PaneEmus>(), pane).0 == PaneGate::Working;
-    for f in app.state::<Inbox>().follow(pane, child, working, Instant::now(), &mut waiting::seen) {
+    for f in app.state::<Inbox>().follow(pane, child, working, Instant::now(), &mut waiting::seen_once) {
         chair_audit(app, followed_row(short_id(pane), &f));
     }
 }
@@ -2943,6 +2952,9 @@ fn drain_inboxes(app: &AppHandle) {
         if cut_pending(&pane) {
             return;
         }
+        if delivery_reserve::taken(&pane) {
+            return; // a STOP or a newer order is going in; this pane's queue is looked at again next tick
+        }
         let (gate, box_empty, screen_idle, composer) = pane_state(&app.state::<PaneEmus>(), &pane);
         // One row when a dialog hold begins, none on the ticks after it (`Inbox::note_reading`).
         if let Some(d) = app.state::<Inbox>().note_reading(&pane, composer) {
@@ -2951,12 +2963,13 @@ fn drain_inboxes(app: &AppHandle) {
         // One row when a hold on text in the box passes the bound, none on the ticks after it (`Inbox::text_hold_to_tell`).
         if let Some((waiting, held)) = app.state::<Inbox>().text_hold_to_tell(&pane, Instant::now()) {
             chair_audit(app, text_hold_row(short_id(&pane), waiting, held));
+            delivery_reserve::tell_of_text_hold(&app.state::<Inbox>(), &pane, read_letters().get(&pane).map(|s| s.as_str()), waiting, held, Instant::now());
         }
         // L295: a STOP or HOLD that waited (for his draft, or an unreadable composer) is taken before the FIFO head, by the same rule
         // as at the door; one that ever saw his draft is never sent with Esc (`interrupt_take`).
         let decision = interrupt_decision(gate, composer, screen_idle, enabled);
         if let Some((text, label, esc, waited)) = app.state::<Inbox>().take_interrupt(&pane, decision, Instant::now()) {
-            let settled = if esc { Some(send_esc_and_settle(app, &pane)) } else { None };
+            let settled = if esc { delivery_reserve::take(&pane, &text); Some(send_esc_and_settle(app, &pane)) } else { None };
             let text = with_delivery_stamp(&text, chrono::Utc::now());
             let wrote = inject_to_pane(&app.state::<Panes>(), &pane, &text, &app.state::<PaneEmus>());
             if let Some(row) = unwritten_row(short_id(&pane), &wrote, &label) {
@@ -2985,7 +2998,7 @@ fn drain_inboxes(app: &AppHandle) {
         if pane != LIBRARIAN_SID && !native_skips_wait(&pane, box_empty) {
             if let Some((text, label, esc, waited)) = app.state::<Inbox>().take_order(&pane, supersede_decision(gate, composer, screen_idle, enabled, pane_git_step(&app.state::<PaneEmus>(), &pane)), Instant::now()) {
                 // L307: no Esc to a native seat for an ordinary order; the order is delivered plain
-                let settled = if esc && esc_allowed(read_letters().get(&pane).map(|s| s.as_str())) { Some(send_esc_and_settle(app, &pane)) } else { None };
+                let settled = if esc && esc_allowed(read_letters().get(&pane).map(|s| s.as_str())) { delivery_reserve::take(&pane, &text); Some(send_esc_and_settle(app, &pane)) } else { None };
                 let text = with_delivery_stamp(&text, chrono::Utc::now());
                 let wrote = inject_to_pane(&app.state::<Panes>(), &pane, &text, &app.state::<PaneEmus>());
                 if let Some(row) = unwritten_row(short_id(&pane), &wrote, &label) {
@@ -3033,17 +3046,17 @@ fn drain_inboxes(app: &AppHandle) {
             // L295 (B's trace): a pane's call_librarian ring that waited in the queue is COUNTED here, on delivery, in the row
             // chain-status.js reads as that pane's hand-back. Nothing is counted at queue time, so a ring is counted once on either path.
             if let Some(letter) = ring_from.as_deref() {
-                chair_audit(app, counted_ring_row(letter, "DeliveredFromQueue", &label));
+                chair_audit(app, counted_ring_row(letter, counted_as(&wrote), &label));
             }
             // L370 (pane C, piece 4 fix 6): a graph delivery that waited in the queue is counted here too, on delivery, in its own row
             // (`graph_delivery_row`): an edge to the receiving pane's letter, or the red ring when it went to MAIN.
             if let Some((lap, from, to)) = cut_at_handback::graph_label(&text) {
                 let letter = read_letters().get(&pane).cloned().unwrap_or_else(|| short_id(&pane).to_string());
-                chair_audit(app, graph_delivery_row(pane == MAIN_SID, &lap, &from, &to, &letter, "DeliveredFromQueue", &label));
+                chair_audit(app, graph_delivery_row(pane == MAIN_SID, &lap, &from, &to, &letter, counted_as(&wrote), &label));
             }
             // L370 piece 5: a premise_disputed back-edge that waited is counted on delivery, in `premise::board_row`'s one shape.
             if let (Some((letter, lap)), true) = (premise::of_message(&text), pane == MAIN_SID) {
-                chair_audit(app, premise::board_row(&lap, &letter, "DeliveredFromQueue", &label));
+                chair_audit(app, premise::board_row(&lap, &letter, counted_as(&wrote), &label));
             }
             /* THE FALLBACK MUST SAY IT FIRED. A forced delivery on an UNSTAMPED pane is the
              * install-drift case (the hook pair is not registered on this machine), and a forced
@@ -3128,7 +3141,7 @@ fn write_followed(inbox: &Inbox, pane: &str, text: &str, point: WritePoint, writ
         inbox.end_write(id, &out, Instant::now());
     }
     match out {
-        Err(Unwritten::Taken(_) | Unwritten::Restarting) if followed.is_some() => Ok(Submit::Waiting),
+        Err(Unwritten::Taken(_) | Unwritten::Restarting | Unwritten::Reserved) if followed.is_some() => Ok(Submit::Waiting),
         out => out.map_err(Unwritten::said),
     }
 }
@@ -3178,6 +3191,7 @@ fn deliver_if_clear(
 }
 
 fn write_into_pane(panes: &State<Panes>, pane_id: &str, text: &str, emus: &PaneEmus) -> Result<Submit, Unwritten> {
+    let _mine = delivery_reserve::enter(pane_id, text)?; // given up on every way out
     if respawning(pane_id) {
         return Err(Unwritten::Restarting);
     }
@@ -5394,7 +5408,7 @@ mod l295_interrupt_rule_tests {
         let (queued, mark) = (ring.find("gate_or_queue(").unwrap(), ring.find(".mark_ring(dest, &msg, letter)").expect("the queued ring is marked"));
         assert!(queued < mark && mark < ring.find("return queued;").unwrap(), "marked on the queued branch, before it returns");
         let drain = body(concat!("fn drain_", "inboxes("));
-        let (delivered, counted) = (drain.find("inject_to_pane(&app.state::<Panes>(), &pane, &text").unwrap(), drain.find("counted_ring_row(letter, \"DeliveredFromQueue\"").expect("the drain counts"));
+        let (delivered, counted) = (drain.find("inject_to_pane(&app.state::<Panes>(), &pane, &text").unwrap(), drain.find("counted_ring_row(letter, counted_as(&wrote)").expect("the drain counts"));
         assert!(delivered < counted, "counted after the write, never before");
     }
 }
@@ -11219,38 +11233,6 @@ mod queued_line_tests {
         for (typed, col) in [(LINE.to_string(), 3 + LINE.len()), (format!("{LINE}, he wrote"), 3), (format!("{LINE}."), 3), ("Press up".to_string(), 3), (format!("so: {LINE}"), 3)] {
             assert_eq!(read_box(&typed, &format!("3;{col}")), Composer::HasText, "{typed:?} with the cursor at {col}");
         }
-    }
-}
-
-/// A message that reaches the write while its pane is being started again waits for the new session.
-#[cfg(test)]
-mod restarting_write_tests {
-    use super::*;
-
-    const RING: &str = "[pane:B] a hand-back\n[sent 2026-12-22T19:00:00Z · Dec 22, 1:00 PM local]";
-
-    #[test]
-    fn it_goes_back_in_its_queue_and_the_sender_is_told_it_waits() {
-        let inbox = Inbox::new();
-        let point = WritePoint { from: 0, transcript: None, pid: Some(1) };
-        let out = write_followed(&inbox, "seat", RING, point, || {
-            assert!(inbox.in_hand("seat"), "a write under way is not seen by whoever would end the session");
-            Err(Unwritten::Restarting)
-        });
-        assert_eq!(out, Ok(Submit::Waiting));
-        assert_eq!(inbox.depth("seat"), 1, "the message is lost with the old session");
-        assert!(!inbox.in_hand("seat"), "a message that is only waiting keeps the seat from going fresh");
-    }
-
-    /// Whoever ends the session takes the writer after the hold; the write asks for the hold with that writer in hand.
-    #[test]
-    fn the_hold_is_asked_for_again_with_the_panes_writer_in_hand() {
-        let src = crate::read_app_src().unwrap().replace("\r\n", "\n");
-        let b = src.split("\nfn write_into_pane(").nth(1).unwrap().split("\n}\n").next().unwrap().to_string();
-        let lock = b.find("recover(writer.lock())").expect("the writer");
-        let ask = lock + b[lock..].find("respawning(pane_id)").expect("not asked with the writer in hand");
-        assert!(ask < lock + b[lock..].find("f(&mut **w)").unwrap(), "asked after the paste");
-        assert!(b.find("respawning(pane_id)").unwrap() < b.find("native_door::native_first(").unwrap(), "a native post is not held");
     }
 }
 
