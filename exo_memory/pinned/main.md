@@ -26,18 +26,20 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 ## State, 12-24 12:10 D (one lap running; ask the board before believing this)
 - **Landed and installed on D (11:53):** D794 his roads, D795 the Ring's light, on T-180 main 99c12374. D796 is on lighthouse main; its alarm goes live at his own restart.
-- **D797, the race circuit with banks, hills and the Needle** (his yes 11:58; graph_D797.json, map_l405_circuit_banked_2026-12-24.md): six at once: line O, needle B, ground P, seams E, view C, lights A; then P's `land` (the one bake), then O's `finish` (walls, pictures), then Harmonia by packet_d797_landing_2026-12-24.md. Tests already red on 99c12374: hub-ground 1, 6; hub-land 5; hub-network 3, 11; hub-roadside 12 (E mends five of its places); world-lie 3, 4.
-- **Behind it:** the drift track (the librarian has it with him, waits for his yes); spur, north with northfoot, each by its slant picture first. The way on over the river is his choice.
+- **D797, the race circuit with banks, hills and the Needle** (his yes 11:58; graph_D797.json, map_l405_circuit_banked_2026-12-24.md): six at once: line O, needle B, ground P, seams E, view C, lights A; then P's `land` (the one bake), then O's `finish` (walls, pictures), then Harmonia by packet_d797_landing_2026-12-24.md. Eight tests already red on 99c12374: named in handback/p-d794-land-R_2026-12-24.md.
+- **Next, once D797 is landed AND installed: the hub like butter** (his 12:13, 12:19), ahead of the drift track. First one exclusive timing run on D: his cars, his window size, new roads and circuit in, his game and hub closed. Then the mends its figures name, dearest first. READ FIRST of every packet: exo_memory/research/hub_like_butter_2026-12-24.md, "What is left".
+- **E's landdraw.js** goes in by its `e-d797-seams-join` branch, merged in P's `land`; the graph was not registered again.
+- **Behind that:** the drift track (waits for his yes); spur, north with northfoot, each by its slant picture first. The way on over the river is his choice.
 - **After a pass has rung Harmonia** a green node handed on again does not ring her: register a fresh graph with one small node, based on the join's commit (D794 `mend`).
 - **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js` and the bench a piece may widen: both scope reds of 12-24 were my short lists.
 - An inject cuts a busy pane's running turn: look at its last row first.
 - L's branches (l-l405/*) never go to the public repo.
-- His 07:09: the look has to be carried over to Assetto, "doesnt need to be exact, just both good": put it in the shapes and pictures, not only in our engine.
+- His 07:09: the look goes over to Assetto too, "just both good": put it in the shapes and pictures.
 - In a landing the build and the last look start when the tip stands; nothing waits on the suite but the push. Start each heavy run in its own checkout.
 - **Orders make the test creep (his 03:30):** no test named, one look, aim within 30 minutes or split; Harmonia runs the suite once. Pictures name the bench `world/map-stills`; no loose shoot script (his 05:44, 05:50).
 - **Picture from the air at a slant first** for any road on a wall: it decides.
 - After a graph delivery, **or after a seat went fresh**, no inject until the pane has written a row of its own: the Esc puts the packet or the wake line back in its box. Look at its last row on the board first.
-- After an order, look at the pane's box: one of mine sat unsent for 33 minutes. Packet form the gates take: `LAP: L405 — <node>`, one TIER word, a SPLIT that names panes, a research file in READ FIRST (or the exact line "READ FIRST: no research found — searched: …"); commit by plain paths.
+- After an order, look at the pane's box. Packet form the gates take: `LAP: L405 — <node>`, one TIER word, a SPLIT that names panes, a research file in READ FIRST (or the exact line "READ FIRST: no research found — searched: …"); commit by plain paths.
 - Swarm is on (his 12-23): I name each pane's helpers. No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open. Flights with `--car-draws 30` at his full window. His D screen: 360 Hz, 2.8 ms a frame; L: 240 Hz, 4.2 ms.
 - T-180 never gets the old land files in its past: one commit of land, or the private bundle.
 - He reads what is ready within minutes and answers by page: ready pictures go to the librarian at once.
