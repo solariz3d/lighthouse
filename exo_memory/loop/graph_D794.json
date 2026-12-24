@@ -1,78 +1,15 @@
 {
   "lap": "D794",
   "base": {
-    "C:/Users/nname/Downloads/t180-fresh": "30cfb94fcfc3946b95042a715f4bea98ed0dc7c0",
+    "C:/Users/nname/Downloads/t180-fresh": "98d576dc0c756e287939733801cd7f860a76103f",
     "C:/Users/nname/Desktop/lighthouse": "e748440a05bb849daf0cc0b7a62f12852ea9aa54"
   },
   "nodes": [
     {
-      "id": "ground",
+      "id": "mend",
       "pane": "P",
-      "packet": "exo_memory/loop/packet_d794_ground_2026-12-24.md",
-      "handback": "exo_memory/handback/p-d794-ground-P_2026-12-24.md",
-      "allow": [
-        "app/home/world/outside/*.js",
-        "app/home/world/areas/plan.js",
-        "app/home/world/areas/base/*.js",
-        "app/home/world/roadside/*.js",
-        "tools/hub-land.cjs",
-        "tools/land/*.cjs",
-        "exo_memory/handback/p-d794-*",
-        "exo_memory/handback/p-d794-*/**/*.js*",
-        "exo_memory/map/P.md",
-        "exo_memory/pinned/P.md",
-        "app/home/world/hub/roads_joins.js",
-        "app/home/world/roadside/ring/ranks.js",
-        "app/test/hub-areas.test.js"
-      ],
-      "tests": []
-    },
-    {
-      "id": "eastlink",
-      "pane": "E",
-      "packet": "exo_memory/loop/packet_d794_eastlink_2026-12-24.md",
-      "handback": "exo_memory/handback/p-d794-eastlink-E_2026-12-24.md",
-      "allow": [
-        "app/home/world/outside/*.js",
-        "app/home/world/roadside/*.js",
-        "app/home/world/roadside/ring/ranks.js",
-        "tools/hub-land.cjs",
-        "tools/land/*.cjs",
-        "exo_memory/handback/p-d794-*",
-        "exo_memory/handback/p-d794-*/**/*.js*",
-        "exo_memory/map/E.md",
-        "exo_memory/pinned/E.md",
-        "app/home/world/hub/roads_joins.js"
-      ],
-      "tests": []
-    },
-    {
-      "id": "gates",
-      "pane": "O",
-      "packet": "exo_memory/loop/packet_d794_gates_2026-12-24.md",
-      "handback": "exo_memory/handback/p-d794-gates-O_2026-12-24.md",
-      "allow": [
-        "app/home/world/areas/circuit_pits/*.js",
-        "app/home/world/areas/circuit/*.js",
-        "app/home/world/areas/plan.js",
-        "app/home/world/outside/*.js",
-        "app/home/world/roadside/*.js",
-        "tools/hub-land.cjs",
-        "tools/land/*.cjs",
-        "exo_memory/handback/p-d794-*",
-        "exo_memory/handback/p-d794-*/**/*.js*",
-        "exo_memory/map/O.md",
-        "exo_memory/pinned/O.md",
-        "app/home/world/hub/roads_joins.js",
-        "app/home/world/roadside/ring/ranks.js"
-      ],
-      "tests": []
-    },
-    {
-      "id": "join",
-      "pane": "P",
-      "packet": "exo_memory/loop/packet_d794_join_2026-12-24.md",
-      "handback": "exo_memory/handback/p-d794-join-P_2026-12-24.md",
+      "packet": "exo_memory/loop/packet_d794_mend_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d794-mend-P_2026-12-24.md",
       "allow": [
         "app/home/world/outside/*.js",
         "app/home/world/outside/*.bin",
@@ -90,37 +27,15 @@
         "exo_memory/map/P.md",
         "exo_memory/pinned/P.md",
         "app/home/world/hub/roads_joins.js",
-        "app/test/hub-areas.test.js"
+        "app/test/hub-areas.test.js",
+        "app/home/world/roadside/ring/*.js",
+        "app/home/world/hub/roads*.js",
+        "app/test/hub-circuit-land.test.js"
       ],
       "tests": []
     }
   ],
-  "edges": [
-    {
-      "from": "ground",
-      "to": "join",
-      "gates": [
-        "digest",
-        "scope"
-      ]
-    },
-    {
-      "from": "eastlink",
-      "to": "join",
-      "gates": [
-        "digest",
-        "scope"
-      ]
-    },
-    {
-      "from": "gates",
-      "to": "join",
-      "gates": [
-        "digest",
-        "scope"
-      ]
-    }
-  ],
+  "edges": [],
   "land_gates": [
     "lap",
     "digest",

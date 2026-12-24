@@ -62,3 +62,29 @@ All on nearly flat ground, 4 to 17 m.
 - **Refined:** `drift_refined_2026-12-24.json` (18 ways, x and z in metres, a width each), picture `road.png`, made by `refine.mjs`. The lap 1.72 km, 12 m wide; the ways 9 to 11 m; tightest hairpin 14 m to the road's middle. 48 m or more off the solar fence; no ground over 12 m within 14 m of it.
 - **What changed from his pen:** the small pocket on the west side is left out; the four small wiggles are one snake of even bends; the two curls are round skid circles; joins run in along the road.
 - **Waits for his yes on the shape**, then it goes to the chair. Kerbs on the tight corners are in the picture; walls, banks and what stands round it are not drawn yet.
+
+## 11:08: the refined one lost the magic. This one is along his own lines
+- **HIS:** "hmmm yours is good, but some how loses a little bit of magic, like its too organized, idk"
+- **Why, mine:** I made every hairpin one size, his curls into circles and his wiggles into a wave. What is uneven in his drawing is what makes it his.
+- **Now:** `drift_kept_2026-12-24.json` (21 ways, each point x, z and its own width), `road.png`, made by `keep.mjs`: walked along his ink, eased, opened only where a car could not turn (13 m to the road's middle; three spots still 9 to 11), wider in the tight corners. His pocket, curls and four wiggles are back. The refined one stays as history (`road_first_too_organized.png`).
+- **For the builder: keep it uneven.** Do not even out hairpins, widths or gaps.
+- Waits for his yes.
+
+## 11:16: smoother, and far more rumble strip. The file to build from, once he says yes
+- **HIS:** "the track needs to be smoother where my hand was jagged, also more rumble shrimp" (strip)
+- **Now:** `drift_smooth_2026-12-24.json` (same 21 ways, x, z, width), `road.png`, made by `smooth.mjs`: the shake is out, the size of each bend stays; a way that ends on another lies on it and leaves it gently. Rumble strips on both edges wherever a bend is under 62 m, 47 stretches (before: under 26 m).
+- **For the builder:** where one way leaves another the line itself still turns sharply in some places (2 to 7 m, all in the west, inside or beside the other road's tar): round those corners of the tar by hand. Elsewhere 9 m or more.
+
+## 11:17: "holy shit too much rumble shrimp, maybe tone it down a little" (his)
+- **Rumble strips now:** the inside edge only, where a bend is under 44 m, about 3 m wide in the picture. None on the outside, none on the straight or the fast sweeps. This overtakes the "both edges" line above. The lines themselves have not changed.
+
+## 11:19: "i meant to the TRACK, why only inside rumble strips" (his)
+- **Rumble strips now, and this overtakes both lines above:** inside every bend under 44 m, and outside too on the tight ones, under 27 m, where a car slides wide. None on the straight or the fast sweeps. Strays at a joint, on the far edge of another road, are the picture's: leave those out.
+
+## 11:20: he set his own aside and asked for one of ours. This overtakes everything above
+- **HIS:** "dangit, u know what i actually dont like what I made, do u think u could just take inspiration from it and make a better one?"
+- **Now:** `drift_mine_2026-12-24.json` (8 ways, each point x, z, width), `road.png`, made by `mine.mjs` from the points in `mine.json`.
+- The lap 2.96 km, 13 m wide and up to 18 in the tight corners: run-up by the solar farm, the big sweep, a drop into the middle, hairpins of different sizes, a long leg east to the tightest corner (16 m), home. Ways off it: the canyon line (825 m), the inside line past a skid circle, out of the circle to the sweep, the cut; a small curl by the way in.
+- 58 m or more off the solar fence. The canyon line passes ground up to 25 m high within 16 m of its middle at the north: look there first, move it a few metres or cut the rock's foot.
+- Rumble strips inside the bends under 60 m, outside only at the tightest corner.
+- **Waits for his yes.**
