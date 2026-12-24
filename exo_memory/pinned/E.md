@@ -2,7 +2,7 @@
 
 ## Open and mine
 - **D792 `smooth`:** handed on first. Branch `e-d792-smooth` (T-180, from 1374700). Its falsifier is his next walk: read `input-late.log` in the app's data folder (`%APPDATA%/com.solariz3d.t180-track-builder`), the lines with `"what":"frames"`. Each names its state, the screen's step, and `why` for each long wait. The first job after his walk is to read it.
-- **D790 `pacing`:** the second of the two, handed on after it: packet `exo_memory/loop/packet_d790_pacing_2026-12-23.md`, branch `e-d790-pacing` (lighthouse). Look at the board for green; if no hand-back is there, that is the open one.
+- **D790 `pacing`:** the second of the two. All done and committed on `e-d790-pacing`; the one step left is `hand_on` with `C:/consonance-scratch/e-d790-pacing/exo_memory/handback/p-d790-pacing-E_2026-12-23.md`. If the board does not show it handed on, call that and nothing else. Packet: `exo_memory/loop/packet_d790_pacing_2026-12-23.md`.
 - **D781 `aqueduct`:** he chooses; my pick is a (west side). `PICK` in `links.js` on `e-d781-aqueduct`, for pictures only.
 - **D786 `ring`, D784 `tower`:** on the new land's branch; they wait for the new land. The Ring is drawn by nothing yet: the call is in its hand-back.
 
