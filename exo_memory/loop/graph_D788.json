@@ -1,0 +1,35 @@
+{
+  "lap": "D788",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "13747007967e1c4f33a6567bb8e298b2e244c963",
+    "C:/Users/nname/Desktop/lighthouse": "59c6a65c06fa6ffa397e28a524de0e7a5d9113af"
+  },
+  "nodes": [
+    {
+      "id": "frames",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d788_frames_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d788-frames-E_2026-12-23.md",
+      "allow": [
+        "app/home/world/areas/solarfarm/*.js",
+        "app/test/hub-solarfarm.test.js",
+        "exo_memory/loop/read_d788_frames_2026-12-23.md",
+        "CHANGELOG.md",
+        "MAP.md"
+      ],
+      "tests": [
+        "app/test/hub-solarfarm.test.js",
+        "app/test/hub-lists.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}
