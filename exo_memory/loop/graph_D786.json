@@ -1,0 +1,252 @@
+{
+  "lap": "D786",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "4a2334c39e691d447105f163aa16a0c0b87a1ed3",
+    "C:/Users/nname/Desktop/lighthouse": "e836de1edcf3e8ae3e436277b03283b5a99b3d1b"
+  },
+  "nodes": [
+    {
+      "id": "teeth",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d786_teeth_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d786-teeth-C_2026-12-23.md",
+      "allow": [
+        "tools/hub-land.cjs",
+        "app/home/world/outside/land.bin",
+        "app/test/hub-ground.test.js",
+        "exo_memory/loop/read_d786_teeth_2026-12-23.md",
+        "CHANGELOG.md",
+        "MAP.md"
+      ],
+      "tests": [
+        "app/test/hub-ground.test.js",
+        "app/test/hub-land.test.js",
+        "app/test/hub-river.test.js",
+        "app/test/hub-roadside.test.js",
+        "app/test/roadside-edges.test.js",
+        "app/test/roadside-rock.test.js",
+        "app/test/roadside-bridge.test.js",
+        "app/test/roadside-night.test.js"
+      ]
+    },
+    {
+      "id": "index",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d786_index_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d786-index-P_2026-12-23.md",
+      "allow": [
+        "CHANGELOG.md",
+        "MAP.md",
+        "app/home/drive/drive.css",
+        "app/home/drive/layer.js",
+        "app/home/world/areas/solarfarm/far.js",
+        "app/home/world/areas/solarfarm/ground.js",
+        "app/home/world/areas/solarfarm/index.js",
+        "app/home/world/areas/solarfarm/roadside.js",
+        "app/home/world/areas/solarfarm/rows.js",
+        "app/home/world/areas/solarfarm/things.js",
+        "app/home/world/themes/solar_carpark.js",
+        "app/home/world/walk/clock.js",
+        "app/home/world/walk/feet.js",
+        "app/home/world/walk/walk.js",
+        "app/home/world/walk/walker.js",
+        "app/home/world/world.js",
+        "app/test/hub-solarfarm.test.js",
+        "app/test/hub-walk-dead_end.json",
+        "app/test/hub-walk-edge.json",
+        "app/test/hub-walk-feet.test.js",
+        "app/test/hub-walk-flat.json",
+        "app/test/hub-walk-hour.test.js",
+        "app/test/hub-walk-slide_120.json",
+        "app/test/hub-walk-stairs.json",
+        "app/test/hub-walk.test.js",
+        "app/test/world-walk.test.js",
+        "tools/hub-walk-tape.cjs",
+        "app/home/world/roadside/index.js",
+        "app/home/world/outside/desert.js",
+        "app/home/world/outside/landdraw.js",
+        "app/home/world/hub/roads_surface.js",
+        "app/test/roadside-index.test.js"
+      ],
+      "tests": [
+        "app/test/roadside-index.test.js",
+        "app/test/hub-roadside.test.js"
+      ]
+    },
+    {
+      "id": "skins",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d786_skins_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d786-skins-A_2026-12-23.md",
+      "allow": [
+        "app/home/world/roadside/skins.js",
+        "app/home/world/roadside/rail.js",
+        "app/home/world/roadside/wall.js",
+        "app/test/roadside-edges.test.js",
+        "app/test/roadside-rock.test.js",
+        "CHANGELOG.md",
+        "MAP.md"
+      ],
+      "tests": [
+        "app/test/roadside-edges.test.js",
+        "app/test/roadside-rock.test.js"
+      ]
+    },
+    {
+      "id": "together",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d786_together_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d786-together-P_2026-12-23.md",
+      "allow": [
+        "CHANGELOG.md",
+        "MAP.md",
+        "app/home/drive/drive.css",
+        "app/home/drive/layer.js",
+        "app/home/world/areas/solarfarm/far.js",
+        "app/home/world/areas/solarfarm/ground.js",
+        "app/home/world/areas/solarfarm/index.js",
+        "app/home/world/areas/solarfarm/roadside.js",
+        "app/home/world/areas/solarfarm/rows.js",
+        "app/home/world/areas/solarfarm/things.js",
+        "app/home/world/themes/solar_carpark.js",
+        "app/home/world/walk/clock.js",
+        "app/home/world/walk/feet.js",
+        "app/home/world/walk/walk.js",
+        "app/home/world/walk/walker.js",
+        "app/home/world/world.js",
+        "app/test/hub-solarfarm.test.js",
+        "app/test/hub-walk-dead_end.json",
+        "app/test/hub-walk-edge.json",
+        "app/test/hub-walk-feet.test.js",
+        "app/test/hub-walk-flat.json",
+        "app/test/hub-walk-hour.test.js",
+        "app/test/hub-walk-slide_120.json",
+        "app/test/hub-walk-stairs.json",
+        "app/test/hub-walk.test.js",
+        "app/test/world-walk.test.js",
+        "tools/hub-walk-tape.cjs",
+        "app/home/world/roadside/index.js",
+        "app/home/world/outside/desert.js",
+        "app/home/world/outside/landdraw.js",
+        "app/home/world/hub/roads_surface.js",
+        "app/test/roadside-index.test.js",
+        "app/home/world/roadside/skins.js",
+        "app/home/world/roadside/rail.js",
+        "app/home/world/roadside/wall.js",
+        "app/test/roadside-edges.test.js",
+        "app/test/roadside-rock.test.js",
+        "tools/hub-land.cjs",
+        "app/home/world/outside/land.bin",
+        "app/test/hub-ground.test.js",
+        "exo_memory/loop/read_d786_teeth_2026-12-23.md",
+        "app/home/world/roadside/*.js",
+        "app/home/world/outside/riverwater.js",
+        "app/test/roadside-*.test.js",
+        "app/test/hub-river.test.js"
+      ],
+      "tests": [
+        "app/test/roadside-index.test.js",
+        "app/test/hub-ground.test.js",
+        "app/test/hub-land.test.js",
+        "app/test/hub-river.test.js",
+        "app/test/hub-roadside.test.js",
+        "app/test/roadside-edges.test.js",
+        "app/test/roadside-rock.test.js",
+        "app/test/roadside-bridge.test.js",
+        "app/test/roadside-night.test.js"
+      ]
+    },
+    {
+      "id": "ring",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d786_ring_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d786-ring-E_2026-12-23.md",
+      "allow": [
+        "app/home/world/roadside/ring/marble.js",
+        "app/home/world/roadside/ring/loop.js",
+        "app/home/world/roadside/ring/pools.js",
+        "app/home/world/roadside/ring/jets.js",
+        "app/test/roadside-ring.test.js",
+        "CHANGELOG.md",
+        "MAP.md"
+      ],
+      "tests": [
+        "app/test/roadside-ring.test.js"
+      ]
+    },
+    {
+      "id": "green",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d786_green_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d786-green-A_2026-12-23.md",
+      "allow": [
+        "app/home/world/roadside/ring/beds.js",
+        "app/home/world/roadside/ring/round_hub.js",
+        "app/test/roadside-green.test.js",
+        "CHANGELOG.md",
+        "MAP.md"
+      ],
+      "tests": [
+        "app/test/roadside-green.test.js"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "teeth",
+      "to": "together",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "verdict",
+        "tests"
+      ]
+    },
+    {
+      "from": "index",
+      "to": "together",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "verdict",
+        "tests"
+      ]
+    },
+    {
+      "from": "skins",
+      "to": "together",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "verdict",
+        "tests"
+      ]
+    },
+    {
+      "from": "skins",
+      "to": "green",
+      "gates": [
+        "lap",
+        "digest",
+        "private",
+        "scope",
+        "verdict",
+        "tests"
+      ]
+    }
+  ],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}

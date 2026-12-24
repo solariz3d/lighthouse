@@ -1,0 +1,34 @@
+{
+  "lap": "D787",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "4a2334c39e691d447105f163aa16a0c0b87a1ed3",
+    "C:/Users/nname/Desktop/lighthouse": "e836de1edcf3e8ae3e436277b03283b5a99b3d1b"
+  },
+  "nodes": [
+    {
+      "id": "farms",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d787_farms_2026-12-23.md",
+      "handback": "exo_memory/handback/p-d787-farms-B_2026-12-23.md",
+      "allow": [
+        "app/home/world/areas/farms/*.js",
+        "app/test/hub-farms-far.test.js",
+        "CHANGELOG.md",
+        "MAP.md"
+      ],
+      "tests": [
+        "app/test/hub-farms-far.test.js",
+        "app/test/hub-lists.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "verdict",
+    "tests"
+  ]
+}
