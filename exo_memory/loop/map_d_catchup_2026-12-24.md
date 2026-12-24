@@ -16,7 +16,7 @@ All seven branches are on GitHub and unmerged; the landing left them for a join 
 | `origin/{a,e,o,p}-l405-rec` | hand-backs and map lines |
 
 ## The work: one landing, Harmonia's
-1. Merge the seven, one commit each, then the tests once. `c-l405-meter` changes concurrency-free timers only, but it is Rust: the cargo set too.
+1. Merge the seven, one commit each, then the tests once. `c-l405-meter` is Rust, so the cargo set too.
 2. Finish the cue as its hand-back lists ("Also needed at the landing"): the file rows and registration in `dev/shell/install.ps1`, `dream-gate.test.js`, `state-manifest.json`, `hooks/README.md`, `GATES.md`. Then install it on D. On D `scratch_dir` is set, so its fallback is not needed here.
 3. Push. The app builds itself at the next start; he starts it, when he wants.
 
