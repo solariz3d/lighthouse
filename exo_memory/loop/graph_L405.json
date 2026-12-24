@@ -241,6 +241,49 @@
         "app/test/world-daylight.test.js",
         "app/test/world-desert.test.js"
       ]
+    },
+    {
+      "id": "roads",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l405_roads_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-roads-P_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/hub-roads.test.js",
+        "app/test/roadside-index.test.js"
+      ]
+    },
+    {
+      "id": "sky",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l405_sky_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-sky-C_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md",
+        "app/home/world/assets/sky/*.dds",
+        "app/home/world/assets/sky/*.bin",
+        "tools/**/*.cjs"
+      ],
+      "tests": [
+        "app/test/hub-stars.test.js",
+        "app/test/world-daylight.test.js"
+      ]
     }
   ],
   "edges": [],

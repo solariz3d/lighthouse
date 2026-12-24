@@ -1,7 +1,7 @@
 # Packet L405, landing: Harmonia (R): what he said yes to goes on, the rest travels to D
 
 LAP: L405 — the landing (graph L405)
-When the app rings that L405's pass is in: 12 nodes, all of them ends. `roll` is HOLD: he stopped it at 01:18, nothing of it lands, its branch is empty. MAIN may ring you earlier for one piece he has said yes to.
+When the app rings that L405's pass is in: 14 nodes, all of them ends. `roll` is HOLD: he stopped it at 01:18, nothing of it lands, its branch is empty. MAIN may ring you earlier for one piece he has said yes to.
 TIER: prove it (install, push) — seen at once: yes; cheap to undo: yes
 SPLIT: none: one lander; the branches own different files.
 
@@ -18,7 +18,8 @@ His answers to the pages: `exo_memory/loop/note_l405_his_look_2026-12-24.md`, wr
 2. **The new land** (`p-l405-loading`, which holds `p-l405-land` and, `o-l405-hitches` up to 0d7fffb; GREEN at 02:38, head c00e2ec; if it is not GREEN, `p-l405-land` alone): on T-180 main **only on his yes to it tonight**, as one commit, for its past holds files the push gate refuses. No yes: into the bundle.
 3. **The rocks** (`a-l405-stones`, `e-l405-desert`): they stand on the new land and go where it goes, and on main only if he has said yes to the rocks too. Else the bundle. Never pushed to T-180 as branches.
 4. **The Ring** (`b-l405-ring`, on `p-l405-land`): goes where the new land goes, and on main only on his yes to its pictures and with a flight no worse than before. Else the bundle; never pushed to T-180 as a branch. **The three cars in its loop** (`a-l405-cars`, on the Ring): **the two land together or not at all** (his 02:31 to 02:33 on the built Ring: not as clean as his picked picture, and no cars in it; `loop/change_l405_ring_clean_2026-12-24.md` for B, `loop/change_l405_marble_2026-12-24.md` for A). `a-l405-cars` has `b-l405-ring` merged in by about 04:45, so land from it; only on his yes to the joint pictures. No yes, or either one HOLD: both into the bundle. The Ring, E and P write in `outside/desert.js`, O and it in `outside/landdraw.js`: keep all sides.
-   **The night** (`c-l405-night`, on `p-l405-land`): goes where the new land goes, when GREEN. He picked look B of two mocks at 02:19; on main only after his yes to the built one. Else the bundle; never pushed to T-180 as a branch.
+   **The night** (`c-l405-night`, on `p-l405-land`): goes where the new land goes, when GREEN. He picked look B of two mocks at 02:19; on main only after his yes to the built one. Else the bundle; never pushed to T-180 as a branch. `c-l405-sky` stands on it (a dark oval in the star picture mended): take it with the night when GREEN; it needs no yes of its own.
+   **The roads by rank** (`p-l405-roads`, on the Ring's branch): clean near the main roads, sandier far out, his 02:39. They stand on `b-l405-ring`, so on main only with the Ring, and on his yes to their own six pictures. Else the bundle.
 5. **The bundle for D:** what stands on the new land and did not land, as one git bundle from 7656298, with its sha256, on tonight's private page of solariz3d/t180-ai-driver (`l-to-d-private-2026-12-24`), beside the librarian's memories. Agree on the board who opens it. Read the shas back from it once.
 6. **The room:** the `*-l405-rec` branches on lighthouse main, and `c-l405-meter` (the app reads its processes seldom) with the Rust tests of what it touches. The app that runs stays up: the next start builds from main. It needs no yes of his.
 7. MAP.md and changelog lines are in the hand-backs. Where D wrote there too, keep both sides.
