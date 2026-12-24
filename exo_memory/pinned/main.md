@@ -28,7 +28,8 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **D797 landed and installed 13:03:** the race circuit with the Needle, T-180 main be35658f.
 - **The day's plan:** loop/plan_day_2026-12-24-D.md. The packets, graphs and landing orders came from C:/consonance-scratch/main-day/make.cjs; `live.cjs` beside it says who took an order and is moving.
 - **D798, the hub like butter:** E timing (alone on the machine) then E mends; O hitches; A memory; O `one`; E `again`. It lands only if `again` is GREEN. If E's list is long enough for two seats, extend (`extend: true`) before the pass rings.
-- **D799, NOTHING LANDS, all waits for his yes:** P the drift track's ground; B the Hall and the Spire, P the paddock and panels; P `show`; C his three new roads, then the river road. Pictures to the librarian.
+- **D799 LANDS (his yes 13:07; change_d799_all_into_the_hub), after D798:** C the bench `world/land-from-above`, his three roads, the river road; P the drift ground; B the Hall and the Spire, P the paddock; P `land` (one branch, one bake); E `top` (timing again). Only if `top` is GREEN. I judge each road from the air, by path from the board.
+- **A seat free after that:** the dam's power station, power lines, roadside shadows (same file, section 2), shown to him before they land.
 - **D800, the room:** B the push and delete gates and the checkpoint, then the app's two-second beat. The live settings on this PC are not changed while he is away.
 - **When these are in:** one place in the world's light beside its concept, as a picture; then stop. Nothing is made up to fill a seat.
 - The desert rocks were already on main (30cfb94f).
