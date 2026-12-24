@@ -62,7 +62,7 @@ Kept for the map after D786: `librarian/2026-12-23.desktop.md`, "FOR THE NEXT MA
 - No D state push: the board is too big for GitHub, as last night. L works from GitHub and this file.
 
 ## At the close (filled in after the push)
-Filled in by Harmonia, last at 23:5x D, everything below read back from GitHub.
+Filled in by Harmonia, last at 00:02 D, everything below read back from GitHub.
 
 **D goes off at 00:25 and stays off. Ask it for nothing: all you need next is on GitHub or in the two bundles below.**
 
