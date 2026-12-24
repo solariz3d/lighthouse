@@ -3,3 +3,35 @@
 **His words.** The name of his picture, 07:28 (saved, sent as a second copy of the 07:22 one by mistake; found in the folder): "new track location spotted A drift circuit like ebisu with mutiple paths and americanized corners look up carx street drift circuit design circle in blue". 07:29: "also there needs to be roads that connect to the south race circuit".
 
 **Where:** the bowl north of the solar panels. His ring: x -4372 to -3418, z 1628 to 2090, so about 950 by 460 m (traced: `his59_ring` in the lines file). Flat floor 4 to 12 m, cliffs of 200 to 430 m on the west, north and east, open to the south. The east rim road runs along its top; the foot of the east climb and his new road (eastlink) meet at its south-west corner. So it has its way in, and a road above that looks down into it.
+
+**What he will see:** a drift park in a bowl of cliffs, one long lap with other ways through it, wide corners with banks and walls; and from the south loop, roads that turn in at the race track's stand, its lorry tunnel and its far end.
+
+## A first sketch (mine, not his, not looked at by him before 07:35; he may draw over it)
+Lines: `loop/map_l405_drift_bowl_lines_2026-12-24.json`, picture `research/scratch_pads_compiled_2026-12-24/keep/land/all_roads/drift_bowl.png`, script `drift.mjs` beside it. Drawn 15 m wide.
+
+| way | length | what it is |
+|---|---|---|
+| the lap (black) | 1,722 m, tightest 30 m | a run-up along the south, a left-hander of 104 m radius round the east end under the cliff (the American corner: banked, a wall on its outside), a dive to the middle, a left and right, a hairpin at the west |
+| the wall (blue) | 372 m | leaves the lap after the big corner and stays out along the cliff's foot, fast |
+| the short way (yellow) | 257 m | turns off the run-up early and cuts to the middle |
+| the small loop (teal) | 192 m | leaves out the west hairpin |
+
+- **The land gives the stand.** The panels' field lies at 12 m, the floor at 5: a natural bank of about 7 m along the whole south side, looking over the run-up to the cliffs. The east rim road looks down from above 400 m.
+- **Way in:** eastlink ends at the south-west corner; the car park and pits go there.
+- **A drop on the way round,** the thing Ebisu's south course is known for: my place for it is the dive to the middle.
+
+## What was looked up, 07:29
+- Ebisu: seven courses beside each other. South 1.200 km, North 1.155, New Touge 1.500, East 2.061, West 2.103 (Wikipedia). South: a long corner of one radius with a drop at its apex, towards a concrete wall, then wide curves and a hairpin; East has 67 m between its lowest and highest point (low-offset.com/guides/ebisu-circuit).
+- The American corner: Irwindale, "a giant bowl", a big left-handed bank (driftenthusiast.com/magazine/odetoirwindale). No page gave its angle or radius.
+- **CarX Street: no layout found.** Two searches gave only that the game has drift zones, car-park drift races and mountain drift races. Look again on D, or ask him for a picture of the one he means.
+- Not found anywhere: widths, how Ebisu's courses join.
+
+## Roads to the race circuit (same file, `roads`)
+| road | length | from, to |
+|---|---|---|
+| main gate | 268 m | south loop at (-1846,-5550) to the plaza behind the main stand (-1951,-5797) |
+| lorry gate | 287 m | south loop at (-1500,-5650) to the stand side of the lorry tunnel (-1651,-5893); the tunnel goes under the track into the paddock, and from there by the pit lane on to the track. **Look first whether the tunnel is open and drivable: `circuit_pits/layout.js` TUNNEL says a mouth under the pit lane, nothing of the far side** |
+| back gate | 353 m | south loop at (-3750,-4790) to the outside of the far bend (-3960,-5070) |
+All on nearly flat ground, 4 to 17 m.
+
+**Wrong if** he drives the lap and finds one way through it, not four; or the big corner feels like a car park's edge; or he has to leave the tar to get on to the race track.

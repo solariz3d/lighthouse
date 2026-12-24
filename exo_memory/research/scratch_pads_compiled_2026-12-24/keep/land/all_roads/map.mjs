@@ -24,6 +24,7 @@ line(NET.curve(Q.wall, 10), 4, [255, 160, 0]); { const M = JSON.parse(fs.readFil
 
 
 { const N = JSON.parse(fs.readFileSync("his58_lines.json")); for (const p of Object.values(N)) line(NET.curve(p, 8), Math.max(3.4, 9 / m), [240, 20, 25]); }
+{ const D = JSON.parse(fs.readFileSync("drift_lines.json")); const C = D.course, c = { school: [0, 150, 160], short: [240, 170, 0], wall: [30, 90, 230], main: [22, 22, 26] }; const big = m < 1.5; if (big) for (const n of ["school", "short", "wall", "main"]) line(C[n], 9.5 / m, [245, 240, 230]); for (const n of ["school", "short", "wall", "main"]) line(C[n], big ? 7.5 / m : 2.6, big ? c[n] : [20, 20, 24]); for (const p of Object.values(D.roads)) line(p, Math.max(3.4, 5 / m), [240, 20, 25]); }
 // grid every 1000 m
 
 const rows = Buffer.alloc(px * (px * 3 + 1)); for (let j = 0; j < px; j++) Buffer.from(img.buffer, j * px * 3, px * 3).copy(rows, j * (px * 3 + 1) + 1);

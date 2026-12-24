@@ -142,3 +142,7 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 
 ## 07:22, new roads
 "look for the red expanded network", with his drawing. Traced and on The Roads as a plan; nothing built. The map for D: `loop/map_l405_his_new_roads_2026-12-24.md`. 07:23 "i am good and enjoy driving roads off the topology u make" ("i said driving i meant drawing"): **he likes to draw on our maps. A shaded map from above, with every road on it, is the best sheet to hand him.**
+
+## 07:28 to 07:31, a drift circuit, roads to the race track, and the close
+- The picture's name: "new track location spotted A drift circuit like ebisu with mutiple paths and americanized corners look up carx street drift circuit design circle in blue". 07:29 "also there needs to be roads that connect to the south race circuit". Both: `loop/map_l405_drift_bowl_2026-12-24.md`.
+- 07:30 "also its 7:30 so best to not open anymore work, land eveyrthing for the handoffs to D", "but save all plans".
