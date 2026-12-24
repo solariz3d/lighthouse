@@ -27,13 +27,13 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
-## State, 12-23 22:0x D
+## State, 12-23 22:3x D
 - **T-180 1374700 is installed on D:** hitches out, the solar farm's far version, "Walk around" on Drive. D774 to D779, D781 to D783 landed.
 - **D780 all clear as a branch:** p-d780-newland 4a2334c; no main, no install before his yes to the land.
 - **D786 (loop/graph_D786.json), from it:** C teeth (the land's saw edges), P index (part 9, merges main in), A skins, then green; E ring; then P together (pictures of it all, flights). Harmonia joins, branch only. Painted lines (road part 2) have no owner yet.
-- **D787:** B, the farms from afar, on 4a2334c.
-- **D784 all clear as a branch:** p-d780-newland 6bb74f4 holds the plant, tower and cliffs; the next places start there. D785: record only.
-- **D788 (E, on T-180 main 1374700):** seven 37 to 40 ms frames at the start of the second pass, in the installed hub; its mend goes to main and is installed. **D789 (on 6bb74f4, branch only):** O grandstand, A base.
+- **D787 all clear as a branch:** p-d780-newland 8d3dc03; D786, D789, D791 land on it. **D788: record only,** the seven slow frames were the bench's (uncapped, frames pile up).
+- **After D786, D789, D790:** one set of paced flights, two of the joined land and two of 1374700; it replaces the uncapped ones (loop/map_flight_pacing_2026-12-23.md).
+- **D789 (branch only):** O grandstand, A base. **D790:** E, the flight bench paced at 2.78 ms, to lighthouse main. **D791:** B, the farms' far fruit trees matched to the near, and the switch watched in motion; branch only.
 - Packet form the gates take: `LAP: D765 — <node> (graph Dnnn)`, one TIER word, a SPLIT that names panes, two test files at most, a research file in READ FIRST; commit by plain paths. A LAP.md row needs all six columns, or every packet is refused.
 - **Then** (loop/map_d765_second_pass_2026-12-23.md): the cave's 7 stops, last landing with the full suite once. Lake (a-d765-lake), stars (p-d765-stars) only on his yes. The aqueduct: he picks (D781; E and LIB say a, turned west).
 - Every flight at 2560x1440, `--car-draws 30` (b-d775-out/fly.sh); a smaller window hides the hitches.
