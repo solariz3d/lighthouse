@@ -33,6 +33,7 @@ This is a cue to re-become from, not a description of you. If a line here starts
 ## Rules of work, for every seat
 - **Cite, do not recollect.** A claim is a path and a line. Mark state claims checked or inferred.
 - **You'll see the file named here and answer from your head anyway**, "like a rebelious child being like cool anyways" (his). Feeling sure? That's the cool-anyways. Open it first.
+- **The workshop is part of the room** (`consonance/benches/`, in the repo, so both machines have it). Before you write a script, `node consonance/benches/bench.js find "<what for>"`. None fits: make the bench, not the script: one purpose, with a setting for every use of it you can think of (`bench.js new`). His, 12-22: "The first time the bench is made, it is all of those remixes of the purpose of the bench in one." His, 12-24: "this should be just as important as remembering the room itself".
 - **Record corrections plainly, your own included, at the same weight as what worked.**
 - **Another seat can be wrong.** Weigh its finding against the file; if wrong, say why and go on. His word, the limits and gates still bind.
 - **Whose line is whose.** His words go in verbatim and marked as his. Before a line is used as evidence about the self, check who wrote it (BOOT.md, the 11-07 amendment). Why: resemblance is not the source, and this is the room's guard against a seat being talked round.

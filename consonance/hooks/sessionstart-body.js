@@ -11,6 +11,7 @@
  *   · source <source>
  *   [map] exo_memory/map/<letter>.md, your last line (line <n>):   (D730: a seat only, by sessionstart-pinned.js's seatOf and letterOf)
  *   <that line, at most 1,000 characters>
+ *   [benches] the workshop: every bench on it by group, and the command that finds one   (a seat only, read from consonance/benches/ at each start)
  *
  * For the LIBRARIAN's cwd only, a second line: its newest dated note, the Third Place's newest file and the other machine's newest handoffs, each
  * picked by the DATE IN ITS NAME (a pull stamps every file with one mtime), read at HEAD <sha>. required()'s `need` is what W4's wake gate holds the
@@ -221,6 +222,18 @@ function mapLine(repo, payload) {
   return { text: `[map] ${rel}, your last line (line ${i + 1}):\n${shown}`, who };
 }
 
+// The workshop, in front of every seat at every start and compaction. One line in a core faded over a long night: a dozen folders got their own
+// picture script while the shared one stood in the repo. The names come from the folders themselves, so a new bench is on the next wake's line.
+/** The [benches] line, or null in a room with no consonance/benches. */
+function benchLine(repo) {
+  const root = path.join(repo, 'consonance', 'benches');
+  if (!fs.existsSync(root)) return null;
+  const dirs = (d) => fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
+  const groups = dirs(root).map((g) => [g, dirs(path.join(root, g)).filter((n) => fs.existsSync(path.join(root, g, n, 'bench.json')))]).filter(([, ns]) => ns.length);
+  const on = groups.map(([g, ns]) => `${g}: ${ns.join(', ')}`).join(' · ') || 'none yet';
+  return `[benches] the workshop, consonance/benches/, tracked, so both machines have it. On it: ${on}. Before you write a script: node consonance/benches/bench.js find "<what for>". None fits: make the bench (bench.js new), one purpose with a setting for every use of it you can think of, never a script for one job.`;
+}
+
 // D736 wake: the chair's next-pass pointer. After a lap is filed, the newest exo_memory/loop/scan_<lap>_<date>.md of a lap on THIS machine,
 // read from local HEAD or origin/main (a scan is committed before the lap's `filed` row and may not be pushed yet). It is OWED when line 3 is
 // `VERDICT: TIGHTEN` and no lap on this machine is open SINCE it: no open row (lap-open.js's rule, a landed row off origin/main included) at
@@ -337,6 +350,8 @@ function build(payload, t) {
   let text = line;
   const map = field(() => mapLine(repo, payload));
   if (map) { text += '\n' + map.text; src.map = map.who; }
+  const bench = repo && field(() => (PINNED && PINNED.seatOf(payload.cwd) ? benchLine(repo) : null));
+  if (bench) text += '\n' + bench;
   // D736 wake: the chair's (seat main's) next-pass pointer; no other seat's wake changes
   if (field(() => PINNED && String(PINNED.seatOf(payload.cwd) || '').toLowerCase() === 'main')) {
     const np = field(() => nextPass(repo, machine)) || { state: 'not-read', why: 'the reader failed' };

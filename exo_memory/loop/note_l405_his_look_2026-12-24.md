@@ -73,3 +73,14 @@ He drew on draft 2 (`his Screenshots folder, 12-24 04:29`). His words, whole:
 - What the circuit is FOR, so nobody loses it: a real track for regular cars that T-180s can whip round too. He judges it by the drive: contrast between slow and fast, and land under the wheels.
 - 05:28 "also it puts it into perspective how big the damn canyon is, makes me see we could spread out the track a little bit with more turns"
 - 05:28 a red line drawn on the model along the whole start straight, the picture's name: "the straight is also too close to where the main road is going to be". Mine: the model showed the circuit without the south loop, the same omission he caught at 05:06.
+
+## 05:42, the mountain road from the air: no
+- A red ring round the mountain road on P's `join/now/15_above_se.jpg`, the picture's name: "this one looks unnatural or even bad".
+- Mine: the grid of my map (five legs side by side, on a face laid back) made it so, and our own research had said "slopes can be zigzagged; cliffs cannot". What follows for all climbs: `loop/change_l405_climbs_follow_the_rock_2026-12-24.md`. The mountain road is drawn new as a model for him first.
+- 05:39 the circuit's second layout is in 3D on his page; 05:40 the pits, the stand and the joined land are on The Roads. No word on them yet.
+
+## 05:47, his word on the circuit's second layout and on the view over the edge
+- His, 05:47: "the circuit also looks good waiting to see artifact, plus the design looks rlly good" and "also over the edge looks good for baseline".
+- **The circuit's second layout: yes.** (`map_l405_circuit_2026-12-24.md`, 12,466 m.)
+- **The outside land: yes, as the baseline.** The page he saw: Over the Edge, `C:/consonance-scratch/lib-l405-circuit/rimview/index.html`; what makes it work is at the end of `map_l405_outside_2026-12-24.md`.
+- "waiting to see artifact": read as the mountain road's new 3D model, promised at 05:42. If he meant another, he will say.

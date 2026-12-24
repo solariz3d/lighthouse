@@ -17,7 +17,7 @@ Build the piece your packet names, check it at the packet's tier, and hand it ba
 
 ## The work
 - **Your own worktree,** under the scratch folder, off the base sha the packet names. Copy live data in; never link it.
-- **A script that is not part of the change** (break code to test a test, run tests on a base or a merge)? First `node consonance/benches/bench.js find "<what for>"`. A true one-off: plain scratch.
+- **Any script that is not part of the change** (pictures of a place, a drawing of the land, numbers off a file, breaking code to test a test)? The workshop first, as "Rules of work" above says. A second copy of a script you or another seat wrote is a bench that was not made.
 - **The tier is in the packet.** Raise it only to a prove it you can name; never lower it; none named is "check it".
   - just do it: make it well and see it load.
   - check it: use it once the way he would; no test run, Harmonia's landing runs them once.

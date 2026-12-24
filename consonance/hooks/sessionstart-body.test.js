@@ -425,6 +425,15 @@ test('D730 a builder seat\'s wake shows its own map\'s last non-empty line, numb
   assert.strictEqual(ls[2], '- 2026-12-16 D730 lastline: the newest line', 'CRLF read as LF, trailing blank lines skipped');
 });
 
+test('every seat\'s wake names the benches that stand in the repo; a folder with no card is not one, and a room with no workshop has no line', () => {
+  const card = 'consonance/benches/world/map-stills/bench.json';
+  const s = mapSeat({ map: { 'exo_memory/map/O.md': 'line\n', [card]: '{}\n', 'consonance/benches/lib/tree.js': '\n', 'consonance/benches/world/half-made/run.js': '\n' } });
+  const l = ctxOf(mapWake(s)).find((x) => x.startsWith('[benches]'));
+  assert.match(l, /On it: world: map-stills\. Before you write a script: node consonance\/benches\/bench\.js find/);
+  fs.rmSync(path.join(s.repo.dir, 'consonance'), { recursive: true });
+  assert.ok(!ctxOf(mapWake(s)).some((x) => x.startsWith('[benches]')));
+});
+
 test('D730 the letter is the pane\'s from letters.json, never the folder: pane P in folder sibling-1234 reads map/P.md', () => {
   const s = mapSeat({ letter: 'P', map: { 'exo_memory/map/O.md': 'not this one\n', 'exo_memory/map/P.md': 'P\'s line\n' } });
   const ls = ctxOf(mapWake(s));
