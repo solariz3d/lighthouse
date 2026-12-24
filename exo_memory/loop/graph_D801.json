@@ -7,9 +7,9 @@
  "nodes": [
   {
    "id": "kit",
-   "pane": "O",
+   "pane": "A",
    "packet": "exo_memory/loop/packet_d801_kit_2026-12-24.md",
-   "handback": "exo_memory/handback/p-d801-kit-O_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d801-kit-A_2026-12-24.md",
    "allow": [
     "app/home/world/*.js",
     "app/home/world/**/*.js",
@@ -26,8 +26,8 @@
     "app/test/*.test.js",
     "exo_memory/handback/p-d801-*",
     "exo_memory/handback/p-d801-*/**/*.js*",
-    "exo_memory/map/O.md",
-    "exo_memory/pinned/O.md"
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md"
    ],
    "tests": []
   },
