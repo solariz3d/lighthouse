@@ -27,14 +27,14 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
-## State, 12-23 19:15 D (map: loop/map_after_d775_d778_2026-12-23.md)
-- **Harmonia installs T-180 b2058f1** (hitches gone, D775; installed before it: ac34baad3) and pushes lighthouse; order sent 19:1x. D774, D776, D777, D778 landed (records; the new land only on branches).
-- **D780, the new land's one branch:** P joins places + roads' core on b2058f1 (`p-d780-newland`), then the graph itself sends A edges -> rock, P bridges -> night, B the river's water. Ends at Harmonia, no main, no install before his yes. After it: road parts 2, 7, 8, 9.
-- **D781 (E):** aqueduct pictures, he picks. **D782 (O):** the walk, for the next install. **D779 (C):** solar farm from afar, flying. **D783 (A):** forget-rate, the light page.
-- **Second pass** (loop/map_d765_second_pass_2026-12-23.md: one far version a place, hub and game both): after D779 the farms (B) and nuclear (C) from the new land's branch, then the other six, the cave's 7 stops, last landing with the full suite once. Lake (a-d765-lake), stars (p-d765-stars) only on his yes to P's page.
+## State, 12-23 20:20 D
+- **T-180 1374700 is installed on D:** hitches out, the solar farm's far version, "Walk around" on Drive. D774 to D779, D781 to D783 landed.
+- **D780, the new land's one branch:** join, edges, bridges in; running: A rock, P night, B the river. Ends at Harmonia, no main, no install before his yes. After it: road parts 2, 7, 8, 9.
+- **D784, far versions on p-d780-newland (4d84f3f):** C nuclear (and the two flights of the base for all), E solar tower + dam, O cliffs. **D785 (O, first):** on foot past his real cars, on main.
+- **Then** (loop/map_d765_second_pass_2026-12-23.md): farms (B, after the river), grandstand, base, the cave's 7 stops, last landing with the full suite once. Lake (a-d765-lake), stars (p-d765-stars) only on his yes. The aqueduct: he picks (D781; E and LIB say a, turned west).
 - Every flight at 2560x1440, `--car-draws 30` (b-d775-out/fly.sh); a smaller window hides the hitches.
 - No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open. A gate names only tests the packet orders by that name.
-- **He is off; "keep working all day" (14:11). Queue: loop/queue_day_2026-12-23-D.md.** Built, waiting to join: D769 (P, small into Assetto, no drive), D771 (B, soundscape, silent), D772 (O; joining as D782). Next, plans in loop/buildplan_*_2026-12-23: 4, places (town's feel is his); 5, 6 to L (rocks, idle_shots); 8 later (research/lighter_showroom_cars; meshoptimizer needs his yes). Mist last.
+- **He is off; "keep working all day" (14:11). Queue: loop/queue_day_2026-12-23-D.md.** Built, waiting to join: D769 (P, small into Assetto, no drive), D771 (B, soundscape, silent), Next, plans in loop/buildplan_*_2026-12-23: 4, places (town's feel is his); 5, 6 to L (rocks, idle_shots); 8 later (research/lighter_showroom_cars; meshoptimizer needs his yes). Mist last.
 - **Swarm is ON (his 14:22 "no swarm again?"): I name each pane's helpers and files in the order.** In a timing hold: reading, writing, small commits yes; tests, browsers, builds, checkouts, wide searches no.
 - His D screen: 360 Hz, 2.8 ms a frame.
 - L still owes one setting and its first fetch. The transcript pack to Z: (private) waits behind D765.
