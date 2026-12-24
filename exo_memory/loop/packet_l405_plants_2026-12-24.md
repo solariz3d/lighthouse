@@ -12,7 +12,7 @@ O's two sheets, his window's size, the hub's own camera by night: a frame holds 
 - 12-24 01:13: "simply build it with confidence,thats how id proove it"
 
 ## Make
-**The same green for well under half of what it takes now.** He called the green right and wants it full, so no leaf fewer that he can see and no shimmer when he walks. How is yours: what a leaf works out where it is shaded or far, what is drawn behind the building, what is lit twice.
+**The same green for well under half of what it takes now.** He asked for more green round the hub and saw it pop in once (12-23: "the shubry , the greenery, it needs to render in at a further distance fully by a solid amount to avoid pesky pop in with it"), so no leaf fewer that he can see, no pop, no shimmer when he walks. How is yours: what a leaf works out where it is shaded or far, what is drawn behind the building, what is lit twice.
 
 ## How
 - Worktree `C:/consonance-scratch/p-l405-plants`, branch `p-l405-plants`, from 271ebac. Yours alone: `hub/garden.js`, `hub/garden_leaf.js`, `kit/thin.js`, `kit/green.js`; `hub/garden_wild.js` only where E's 0105f60 on `e-l405-desert` did not touch it. No push.
