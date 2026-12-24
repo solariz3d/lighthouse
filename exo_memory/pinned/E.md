@@ -1,15 +1,16 @@
-# E's carry (written 2026-12-23, 19:35)
+# E's carry (written 2026-12-23, 20:50)
 
 ## Open and mine
-- **D781 `aqueduct`:** three pictures handed on; he chooses. My pick is a (west side). The switch is `PICK` in `links.js` on branch `e-d781-aqueduct` (now, a, b): for pictures, not for landing as it is.
-- If he picks a: look at it close by (pump house, farm palms), re-aim two idle shots, run the hub-areas and hub-water tests. If b: take out the line, head box, basin and their two tests.
-- **D777 `places`:** green at its gates, with Harmonia; it waits on his yes to the new land. Loose ends are in its hand-back, "Not looked into".
+- **D784 `tower`:** handed on; look at the board for green. Branch `e-d784-tower`, ac150a4, on `p-d780-newland`; it lands with his yes to the new land.
+- **D781 `aqueduct`:** he chooses; my pick is a (west side). The switch is `PICK` in `links.js` on branch `e-d781-aqueduct`: for pictures, not for landing.
+- If he picks a: look at it close by (pump house, farm palms), re-aim two idle shots, run hub-areas and hub-water. If b: take out the line, head box, basin and their two tests.
 
-## How to measure again
-- `C:/consonance-scratch/e-d781-out`: `cand.mjs` (a route's crossings, height, how much of the dam it covers from the gate), `all.sh` (the pictures), `sheet.ps1` (side by side, and where two pictures differ).
-- `C:/consonance-scratch/e-d777-out`: `sh full.sh`, `gate.sh <command>`.
+## Tools, in `C:/consonance-scratch/e-d784-tower-out`
+- `count.sh <checkout> <tag>`: tower and dam by part, as the export reads them. `shoot.js`: near and far from one eye; `sheet.js`, `crop.js`, `same.cjs` (two pictures, dot by dot). `pipe2.js`: which meshes get a pipeline, when, and by a compile or a frame. `fly.sh`. `gate.sh <command>` waits for a hold to go: put it before everything.
 
 ## Traps that caught me
-- A hold can begin just after a status check. EVERY command goes through `gate.sh`, a worktree checkout and a grep too.
-- The builder's sources have CRLF line ends: a multi-line match in a node script finds nothing until it is turned.
-- "Nothing between the hub and the dam" was tested from the hub's middle; he stands at the gate, 66 m off, and saw something else. Measure from where he stands.
+- The export's far eye stands 1.2 x swap out, its near eye in the middle: a switch of a place's own must answer both rightly.
+- Shader counts jump when a place's near version loads: compare only with the same things loaded.
+- A thin fence keeps its look only with every bar at its true width.
+- A group handed back as `far` hangs loose in the tests: put it in its place before measuring.
+- Bash trims source files: use Read. No python here.
