@@ -20,7 +20,7 @@ His lines: `map_l405_his_lines.json` (old roads, all stand), `C:/consonance-scra
 | the mountain road's way on over the river | `c-l405-mountainon`, `packet_l405_mountainon_2026-12-24.md` | being built; his red line of 06:15 |
 | the east road, first climb | `e-l405-eastclimb` | being built; starts on the solar farm's side, up the open south-west face to a bench at 196 m, because from the north-east road the mountain hides the panels (E, 06:40; MAIN's ruling) |
 | west rim and its way down, east rim and its way down | `packet_l405_eastrim_2026-12-24.md` below its first note; E's hand-back `p-l405-westrim-E` for the west | not begun |
-| the Ring's light and stone | `b-l405-ringlight` 75f8ab9a, `packet_l405_ringlight_2026-12-24.md`, numbers in `update_l405_ring_numbers_2026-12-24.md` | being built; the Ring is off on main until he says yes to it |
+| the Ring's light and stone | `b-l405-ringlight` 75f8ab9a, `packet_l405_ringlight_2026-12-24.md`, numbers in `update_l405_ring_numbers_2026-12-24.md` | his 07:00 beside the concept: "just look at the render itself, and tell me which one looks better lmfao": the concept, by day by a lot; by night ours is close. Not a yes; the Ring is off on main. The day is the first place of the world's light |
 
 ## Next on D, in this order
 0. **The world's light, D's first map:** `map_l405_worlds_light_2026-12-24.md` (his 06:38 and 06:48). One place first, the drive to the Ring, beside the concept, with its frame time. His 06:51: in Assetto the hour is chosen at the start and stays, so light can be baked for the hour that is chosen.
