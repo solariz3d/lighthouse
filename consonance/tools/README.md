@@ -4,6 +4,24 @@ Node scripts that run against the live data directory without a cargo build — 
 for the same reason `hooks/board-digest.js` is Node: a rebuild kills every open pane.
 No dependencies; standard library only.
 
+**To find a tool, ask:** `node consonance/benches/bench.js find "<what you want to do, in your own words>"`. It answers with the
+benches, everything in this folder, the pieces inside the benches, and the builder's scripts, tools and test helpers, each with how
+to call it; `bench.js show <name>` prints a tool's own first comment. It reads the files as they stand, so a new tool is found with no
+list to edit. What finds it is the FIRST SENTENCE of its first comment: write there the moment somebody needs it, then
+`node <path> ...` on a line of its own. `bench.js report` lists the searches that found nothing.
+
+The list below is not an index. A line's first sentence is read by the search too, so a tool that people miss, and whose own comment
+does not say it their way, gets a line here in the words they used. A `node ...` command in the line is shown as the way to call it.
+
+- **`heavy-run.js`** — take a turn on the machine: wait until it is free, wait for the lock, wait while his game runs, run a heavy
+  command alone or at low priority, see who holds it. `node consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program> [args]`;
+  the wait is built in. Also `--exclusive`, `--status`, `--wait-game`, `--pause`.
+- **`swap`** — edit a file by exact match: change or replace a text found exactly once, or stop and say why. Line ends are kept.
+  It gives the new text back and writes nothing: check every edit first, then write.
+- **`watch`** — end a run when one of his programs (his game, the hub) is opened meanwhile.
+- **`landfile.js`** — open and read the land file: the land as numbers, the heights of the ground, the height of the land at a point.
+- **`world-solids.test.js`** — build a place, an area or the hub in plain node with no browser, as triangles to count, weigh or measure.
+- **`install-local.ps1`** — install a build with a backup of the one before, a way back.
 - **`curate.js`** — the curator. Routes `resonance/atoms.jsonl` in the data folder into topic documents, closes
   OPEN questions, never writes the master. See the header of the file.
 - **`tell-index.js`** — the measurement organ for the muscle program. Below.

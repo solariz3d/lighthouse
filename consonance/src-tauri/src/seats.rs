@@ -1998,6 +1998,7 @@ fn cleanup_sandbox(sandboxes: &State<PaneSandboxes>, pane: &str) {
 
 #[tauri::command]
 fn pty_write(panes: State<Panes>, pane: String, data: String) {
+    unsent::typed(&pane, &data);
     if let Some(s) = harvest_guard::recover(panes.0.lock()).get(&pane) {
         s.input.type_keys(data);
     }
