@@ -1,0 +1,137 @@
+{
+  "lap": "L405",
+  "base": {
+    "C:/Users/zackn/Downloads/t180-track-builder": "70e0964655c945407f8c7896a8213a9a474d886f",
+    "C:/Users/zackn/Downloads/t180-track-builder/app": "7656298362f25954c2725d46e083861ac0e9c148",
+    "C:/Consonance/lighthouse": "1ab6fae7f4868643bd483a2a13ca3f1acc438535"
+  },
+  "nodes": [
+    {
+      "id": "shots",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l405_shots_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-shots-C_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-idleshots.test.js",
+        "app/test/world-idleclear-hub.test.js",
+        "app/test/world-idleclear-land.test.js"
+      ]
+    },
+    {
+      "id": "roll",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_l405_roll_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-roll-O_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-idlecam.test.js"
+      ]
+    },
+    {
+      "id": "picker",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_l405_picker_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-picker-B_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-idlecam.test.js"
+      ]
+    },
+    {
+      "id": "stones",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_l405_stones_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-stones-A_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/hub-assets.test.js"
+      ]
+    },
+    {
+      "id": "desert",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_l405_desert_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-desert-E_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/hub-wild.test.js",
+        "app/test/world-desert.test.js"
+      ]
+    },
+    {
+      "id": "land",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_l405_land_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-land-P_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/hub-land.test.js",
+        "app/test/world-desert.test.js",
+        "app/test/world-walk.test.js"
+      ]
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "tests",
+    "verdict"
+  ]
+}
