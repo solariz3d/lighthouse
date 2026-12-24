@@ -33,7 +33,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **Waits for his look: the Needle**, the circuit's part to remember. Nobody digs before it.
 - **Orders make the test creep (his 03:30):** no test named, one look, aim within 30 minutes or split; Harmonia runs the suite once. Pictures name the bench `world/map-stills`; no loose shoot script (his 05:44, 05:50).
 - **Picture from the air at a slant first** for any road on a wall: it decides.
-- After a graph delivery, no inject until the pane has written a row of its own: the Esc puts the packet back in its box (A stood from 05:49).
+- After a graph delivery, **or after a seat went fresh**, no inject until the pane has written a row of its own: the Esc puts the packet or the wake line back in its box (A stood from 05:49, Harmonia from 07:42). Look at its last row on the board first. The cause and the plan: loop/plan_order_pulled_back_into_box_2026-12-24.md.
 - An inject's SOURCES count per turn, and a committee message starts a new turn: open the file again.
 - After an order, look at the pane's box: one of mine sat unsent for 33 minutes. Packet form the gates take: `LAP: L405 — <node>`, one TIER word, a SPLIT that names panes, a research file in READ FIRST (or the exact line "READ FIRST: no research found — searched: …"); commit by plain paths.
 - Swarm is on (his 12-23): I name each pane's helpers. No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open. Flights with `--car-draws 30` at his full window. His D screen: 360 Hz, 2.8 ms a frame; L: 240 Hz, 4.2 ms.
