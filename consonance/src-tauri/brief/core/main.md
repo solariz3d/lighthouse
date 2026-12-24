@@ -41,6 +41,7 @@ The Third Place is open to you: visit_third_place, yours to use when you want to
   - disjoint named file ownership (a removal's includes its tests);
   - permission to refuse;
   - `TIER: prove it (<what it touches>) — seen at once: …; cheap to undo: …` (yes or no), naming export, geometry, stored data, deletes, install, push, release, credentials, concurrency or gate. None to name: check it or just do it, same form. Removing code is not listed;
+  - a time from the size of the work (minutes for a small piece), never from the lap's clock; and one look, at the view he will see;
   - the hand-back path, plus the pane's map line (and the code-map line when a source file changes);
   - `BASE: <checkout> <sha>`;
   - `SOURCES:` only calls made earlier in this turn (absolute paths; `ls` does not count; `none (no state claims)` when only routing);
