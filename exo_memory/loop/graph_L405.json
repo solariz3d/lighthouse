@@ -607,6 +607,25 @@
       "tests": [
         "app/test/world-daylight.test.js"
       ]
+    },
+    {
+      "id": "paddock",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_l405_paddock_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-paddock-A_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
     }
   ],
   "edges": [
@@ -655,6 +674,13 @@
     {
       "from": "valley",
       "to": "hidden",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "town",
+      "to": "paddock",
       "gates": [
         "digest"
       ]
