@@ -27,11 +27,13 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - A slow or unconfirmed STOP: ask the librarian what the box shows before calling it stuck.
 
-## State, 12-23 20:20 D
+## State, 12-23 21:05 D
 - **T-180 1374700 is installed on D:** hitches out, the solar farm's far version, "Walk around" on Drive. D774 to D779, D781 to D783 landed.
-- **D780, the new land's one branch:** join, edges, bridges in; running: A rock, P night, B the river. Ends at Harmonia, no main, no install before his yes. After it: road parts 2, 7, 8, 9.
-- **D784, far versions on p-d780-newland (4d84f3f):** C nuclear (and the two flights of the base for all), E solar tower + dam, O cliffs. **D785 (O, first):** on foot past his real cars, on main.
-- **Then** (loop/map_d765_second_pass_2026-12-23.md): farms (B, after the river), grandstand, base, the cave's 7 stops, last landing with the full suite once. Lake (a-d765-lake), stars (p-d765-stars) only on his yes. The aqueduct: he picks (D781; E and LIB say a, turned west).
+- **D780 all clear as a branch:** p-d780-newland 4a2334c; no main, no install before his yes to the land.
+- **D786 (loop/graph_D786.json), from it:** C teeth (the land's saw edges), P index (part 9, merges main in), A skins, then green; E ring; then P together (pictures of it all, flights). Harmonia joins, branch only. Painted lines (road part 2) have no owner yet.
+- **D787:** B, the farms from afar, on 4a2334c.
+- **D784, far versions on p-d780-newland (4d84f3f):** C nuclear and E tower green, O cliffs running. **D785 (O):** handed on, Harmonia's record not seen yet.
+- **Then** (loop/map_d765_second_pass_2026-12-23.md): grandstand, base, the cave's 7 stops, last landing with the full suite once. Lake (a-d765-lake), stars (p-d765-stars) only on his yes. The aqueduct: he picks (D781; E and LIB say a, turned west).
 - Every flight at 2560x1440, `--car-draws 30` (b-d775-out/fly.sh); a smaller window hides the hitches.
 - No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open. A gate names only tests the packet orders by that name.
 - **He is off; "keep working all day" (14:11). Queue: loop/queue_day_2026-12-23-D.md.** Built, waiting to join: D769 (P, small into Assetto, no drive), D771 (B, soundscape, silent), Next, plans in loop/buildplan_*_2026-12-23: 4, places (town's feel is his); 5, 6 to L (rocks, idle_shots); 8 later (research/lighter_showroom_cars; meshoptimizer needs his yes). Mist last.
