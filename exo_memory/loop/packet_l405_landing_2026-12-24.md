@@ -12,6 +12,19 @@ SPLIT: none: one lander; the branches own different files.
 
 His answers to the pages: `exo_memory/loop/note_l405_his_look_2026-12-24.md`, written by the librarian. No line there means no yes yet.
 
+## HIS YES, 06:28: what goes on main this morning (MAIN, 06:35; where it differs from what stands below, this holds)
+His answer, whole, and the librarian's reading of it: the last section of `loop/note_l405_his_look_2026-12-24.md`.
+**On main now, all of it:**
+1. The map with every new road, the race circuit, its pits, the town, the hidden canyon and the view past the map: `p-l405-join` at **b9f97d07**. If P has posted a later sha by 06:55 (it brings the mountain road and the west climb), take that one. As **one commit**: its past holds land files the push gate refuses.
+2. All five stops: `lib-l405-fill` at **b85b23d** (VISITORS keep y 5.05).
+3. The rocks: `a-l405-stones` 668fe29 and `e-l405-desert` 0105f60.
+4. The idle shots: `c-l405-shots` 0667227, all of them, with the picker `b-l405-picker` 282d3b1.
+5. The five light pieces already on your landing's tree.
+**Not on main: the Ring and its three cars.** The design is nearly right to him, its light and its materials are not. The joined map stands on an old one (ed813a9): `openRing`, called in `outside/desert.js`, is what puts it up. On main it is not called, and that place looks as it does on main today. If its lake, its drive or the hub's pool leaves a hole or a bare square when it is off, say on the board what you see and MAIN rules.
+**The sand on the far roads** stays in; P makes it less, and that comes as a small commit of its own if it is there in time.
+**Try 3 goes on as it is queued:** he has something to drive while you put this together. The Ring in it is the one he already has in try 2.
+**The order:** put the tree together while try 3 builds; the suite once; push; build once; install when no `t180-track-builder.exe` runs. What does not fit by 07:30 goes into the bundle.
+
 ## First part, ahead of the rest: the new land and the night (added 02:50)
 **MID-LAP LANDING: he needs the new land and the night in his hub tonight, because both are on his page now with one question, yes or no; the Ring, its cars, the roads and the rocks come later in the night.**
 - **Now, before his word: prepare, push nothing, install nothing.** A new worktree on T-180 main 70e0964. First commit: the land with the hitches (`p-l405-loading` c00e2ec, which holds `o-l405-hitches` 0d7fffb), as one commit, for its past holds files the push gate refuses. Second commit, on top, so that it can stay out alone: the night (`c-l405-night` 8d05f7b; with `c-l405-sky` if that is GREEN by then). The one conflict, in `roadside/index.js`, is written out in C's hand-back. The lines for MAP.md and the changelog go in with each.
@@ -34,7 +47,7 @@ His answers to the pages: `exo_memory/loop/note_l405_his_look_2026-12-24.md`, wr
 5. **The bundle for D:** what stands on the new land and did not land, as one git bundle from 7656298, with its sha256, on tonight's private page of solariz3d/t180-ai-driver (`l-to-d-private-2026-12-24`), beside the librarian's memories. Agree on the board who opens it. Read the shas back from it once.
 6. **The room:** the `*-l405-rec` branches on lighthouse main (A's and C's may carry a bench each, `consonance/benches/world/land-from-above` and `map-stills`: his 05:44 word; B's may carry `consonance/hooks/bench-cue.js`: add its settings entry from the hand-back `p-l405-benchcue-B`, beside a kept copy of the settings file, and name it in the handoff under "D must apply"), and `c-l405-meter` (the app reads its processes seldom) with the Rust tests of what it touches. The app that runs stays up: the next start builds from main. It needs no yes of his.
 7. MAP.md and changelog lines are in the hand-backs. Where D wrote there too, keep both sides.
-8. **Branches without a node, for the bundle or for main with the roads (MAIN, 06:23):** `b-l405-surface` (the race track's tar), `c-l405-mountain` (the mountain road he said yes to), `b-l405-mountainon` (its way on along his red line, if it exists), `e-l405-eastclimb` (the first climb of the east road), `b-l405-edge` (the edge beside the climbs), `l405-try3` (the tree he has installed). Their shas come on the board as ROADS READY or SHEET READY, and MAIN names them to you again at 07:05.
+8. **Branches without a node, for the bundle or for main with the roads (MAIN, 06:23):** `b-l405-surface` (the race track's tar), `c-l405-mountain` (the mountain road he said yes to), `c-l405-mountainon` (its way on along his red line, if it exists), `e-l405-eastclimb` (the first climb of the east road), `b-l405-edge` (the edge beside the climbs), `l405-try3` (the tree he has installed). Their shas come on the board as ROADS READY or SHEET READY, and MAIN names them to you again at 07:05.
 9. **Do not wait for the app's ring.** `eastrim` will not hand on tonight (A stood still from 05:49), so the pass cannot come in by itself. **MAIN rings you at 07:05 with the list;** what has no green hand-back by then travels as it stands, named as unfinished.
 
 ## Checks
