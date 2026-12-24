@@ -115,7 +115,7 @@ async function poseFor(page, light, p, gate) {
       cam[1] = p.above ? y0 + p.above : Math.max(cam[1], y0 + 1.1);
     }
     const v = look.map((x, i) => x - cam[i]), n = Math.hypot(...v);
-    F = { pose: { pos: cam, dir: v.map((x) => x / n), fov: 2 * Math.atan(20.25 / 2 / p.lens) * 180 / Math.PI }, ev: p.name === 'in' || light === 'night' ? 0 : -1 };
+    F = { pose: { pos: cam, dir: v.map((x) => x / n), fov: 2 * Math.atan(20.25 / 2 / p.lens) * 180 / Math.PI }, ev: 0 };   // the game's own exposure, by day and by night
   }
   return F;
 }
