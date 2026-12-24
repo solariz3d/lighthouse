@@ -1,16 +1,17 @@
-# E's carry (written 2026-12-23, 20:50)
+# E's carry (written 2026-12-23, 22:20)
 
 ## Open and mine
-- **D784 `tower`:** handed on; look at the board for green. Branch `e-d784-tower`, ac150a4, on `p-d780-newland`; it lands with his yes to the new land.
-- **D781 `aqueduct`:** he chooses; my pick is a (west side). The switch is `PICK` in `links.js` on branch `e-d781-aqueduct`: for pictures, not for landing.
-- If he picks a: look at it close by (pump house, farm palms), re-aim two idle shots, run hub-areas and hub-water. If b: take out the line, head box, basin and their two tests.
+- **D788 `frames`:** the seven slow frames are the bench's: uncapped, the page outruns the card. Handed on green, no code. The bench's pacing needs an owner; `probe3.cjs` has it working.
+- **D786 `ring`:** branch `e-d786-ring`, green; waits on his yes to the new land. Next: the join in `desert.js`, a frame time, his three cars on marble rests.
+- **D784 `tower`:** landed on the new land's branch, not on main.
+- **D781 `aqueduct`:** three pictures; he chooses. My pick is a (west side).
+- **D777 `places`:** green, waits on his yes to the new land.
 
-## Tools, in `C:/consonance-scratch/e-d784-tower-out`
-- `count.sh <checkout> <tag>`: tower and dam by part, as the export reads them. `shoot.js`: near and far from one eye; `sheet.js`, `crop.js`, `same.cjs` (two pictures, dot by dot). `pipe2.js`: which meshes get a pipeline, when, and by a compile or a frame. `fly.sh`. `gate.sh <command>` waits for a hold to go: put it before everything.
+## How to measure again
+- `C:/consonance-scratch/e-d788-frames-out/probe3.cjs`: one opening, then short trials with one thing changed each; keeps every frame and how far the card is behind. About 90 s, in its own hold.
+- `C:/consonance-scratch/e-d786-ring-out`: `shoot.cjs`, `count.mjs`, `run.sh`. `C:/consonance-scratch/e-d777-out/gate.sh <command>` waits out a hold.
 
 ## Traps that caught me
-- The export's far eye stands 1.2 x swap out, its near eye in the middle: a switch of a place's own must answer both rightly.
-- Shader counts jump when a place's near version loads: compare only with the same things loaded.
-- A thin fence keeps its look only with every bar at its true width.
-- A group handed back as `far` hangs loose in the tests: put it in its place before measuring.
-- Bash trims source files: use Read. No python here.
+- In an uncapped flight, look at how far the card is behind before blaming a place.
+- A hold can begin just after a status check. EVERY command goes through `gate.sh`.
+- Long file output is trimmed in the shell: open plans with the Read tool.
