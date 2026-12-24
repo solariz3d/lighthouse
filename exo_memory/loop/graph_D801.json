@@ -1,0 +1,112 @@
+{
+ "lap": "D801",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "be35658f89aabbc8dd0a6d965a7652d130d65d70",
+  "C:/Users/nname/Desktop/lighthouse": "cb15c9bb4c0c1deee165496a67f758c385d3cb1f"
+ },
+ "nodes": [
+  {
+   "id": "kit",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d801_kit_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d801-kit-O_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "app/home/world/assets/**/*.bin",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "exo_memory/handback/p-d801-*",
+    "exo_memory/handback/p-d801-*/**/*.js*",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "mine",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d801_mine_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d801-mine-A_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "app/home/world/assets/**/*.bin",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "exo_memory/handback/p-d801-*",
+    "exo_memory/handback/p-d801-*/**/*.js*",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "power",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d801_power_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d801-power-A_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "app/home/world/assets/**/*.bin",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "exo_memory/handback/p-d801-*",
+    "exo_memory/handback/p-d801-*/**/*.js*",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "kit",
+   "to": "mine",
+   "gates": [
+    "digest",
+    "scope"
+   ]
+  },
+  {
+   "from": "mine",
+   "to": "power",
+   "gates": [
+    "digest",
+    "scope"
+   ]
+  }
+ ],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map"
+ ]
+}
