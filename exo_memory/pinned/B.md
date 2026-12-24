@@ -1,17 +1,17 @@
-# B's carry (2026-12-24, 11:36, on D)
+# B's carry (2026-12-24, 16:00, on D)
 
-**D795 ringlight: GREEN, handed on; it waits for his yes to the pair** (`C:/consonance-scratch/b-d795-out/pair/pair.jpg`). Code: `b-d795-ringlight` 4e1f5aec on 30cfb94f. Hand-back: `C:/consonance-scratch/b-d795-ringlight-rec/exo_memory/handback/p-d795-ringlight-B_2026-12-24.md`. Nothing of mine runs.
+**D799 hall: GREEN, handed on.** The Hall and the Spire at the drift track. Code `b-d799-hall`; P bakes it with the dressing. Hand-back: `handback/p-d799-hall-B_2026-12-24.md`. The sheet beside the model: `C:/consonance-scratch/b-d799-out/beside/beside_model.jpg`. No frame timed, nobody has driven it.
+**To look again:** `bash C:/consonance-scratch/b-d799-out/look.sh <name> low,night <eyes.json> <land.bin>` (map-stills on a trial land, a minute).
+**If he says the Hall is too dark or too bright:** `areas/drift_hall/index.js`, `back` (by day) and the 1.5 and 2.2 at the lamps (rock, floor). **Its shape** is one function, `solid` in `shape.js`.
+**Seen, nobody's yet:** a thin upright line on steep rock, in the shared skin (`outside/landskin.js`); `b-d799-out/line.png`.
 
-**If he says it is still not the concept:** by day the difference left is the world's: haze over the cliffs' orange and a paler picture (`outside/sky.js` fogK, `outside/desert.js` HAZE), his word first. Then denser falling water (`ring/jets.js` size, drops; the near shapes stand close under their ceiling of 60,000).
-**The drive takes 3.8 ms with no Ring; his screen wants 2.8.** Not begun, nobody's yet.
-**The script's 0.3 ms of the new light has no named cause.** Not the shadow settings: tried.
+**D802 cars: GREEN, handed on.** The hub's cars start, rev and stop. Code `b-d802-cars` on be35658f. Hand-back: `handback/p-d802-cars-B_2026-12-24.md`. His ear has not judged it: `C:/consonance-scratch/b-d802-out/ears/index.html`.
+**To hear a change in numbers in ten seconds:** `bash C:/consonance-scratch/b-d802-out/page.sh`. **To use it as he would:** `use.cjs` beside it.
+**If he says the start sounds like a slowed loop:** `engine.js` pump, the line with `sums.beat`, and `voice.js` planOf. **Turbine too loud:** `spun` in makeEngine. **Change planOf's draws and SALT must be chosen again:** `salt.mjs`.
+**Next in the sound:** his music through speakers (`loop/map_sound_into_the_hub_2026-12-24.md`, part 2). Nothing touches his Spotify without him there.
 
-**How to look at the Ring:** `C:/consonance-scratch/b-d795-out/shot.sh <out> "side=2026-06-21T17:20,night" <eyes.json>` (map-stills, 75 s), eyes in the evidence folder. **To time it:** `last.sh <checkout> <checkout> <out>` (frame-times, place `drive`), both ways round; throw a run away when the machine moved more than the figure.
-**Build the jets' material in node first** (`b-d795-out/mat.mjs`): no test does, and a slip in it takes the whole Ring off the picture.
-**A place with less sky is given the canyon rock's light** (`outside/sky.js` amb): put a soft dark on all the light but the sun's.
+**D795 ringlight:** waits for his yes to the pair (`C:/consonance-scratch/b-d795-out/pair/pair.jpg`). Owed before it installs: the marble's veins run across the cars' paint.
+**If he says the Ring is still not the concept:** by day the difference left is the world's haze (`outside/sky.js` fogK, `outside/desert.js` HAZE), his word first; then denser falling water (`ring/jets.js`).
 **After each change for the day, look at the night.** It is his pick and stays.
-**The circuit's line is one file,** `outside/circuit_line.js`.
-**Read the hold before every command that runs something.** Look first, time last.
-**The concept's pictures:** `b-d795-out/concept/ring_redrawn_2026-12-23` (real cars in them: scratch only).
 
-**Owed on the Ring before it installs** (the librarian, 11:39): the marble's veins run across the cars' paint. Small; wait for its packet.
+**Read the hold before EVERY command, a git commit too:** on D802 and again on D799 I ran one inside E's timing. The check goes first in the same command.
