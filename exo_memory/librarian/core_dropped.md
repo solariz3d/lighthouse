@@ -48,3 +48,11 @@ Is the seat still itself without these carried? If the blind probe says no, this
 - **Put back:** his car and tunes; verify by varying; bursts settle; baton is a default; no lap ids in builder code; the other half of stop-and-feel-it; record your own corrections; one "why" clause on some rules.
 - **Fixed:** the push line (the landing pane pushes), C's inverted "inch" line, and the user-folder path (now `~`-relative).
 - **Shape:** the shared block now comes first, with no date and no seat name. The librarian's block follows it. Whether a shared block shares the prompt cache across seat kinds is doubtful (C: tools and settings come before the shell). One `cache_read_input_tokens` measure settles it, and it is owed before any seat adopts it.
+
+## 2026-12-24, D: five lines out, to get under 12 KB again (13:45)
+No rule left the core: these were reasons, a paraphrase beside his own words, and the reviews' paths. Word for word:
+- This seat links what the room knows to the ask, hands that map to the chair, collates and reads every landing; it does not build, and it does not decide the split. The chair reasons the split and gives each pane its share. His,
+- Why: built 12-21 at his ask, never used on 12-22 while three files went round by the chair.
+- - Why: since 12-01, 19 of 118 packets named any research file (`journal/2026-12-21.md`).
+- Why: on 12-15 the reply-slot hook (`consonance/GATES.md` §2) blocked three first replies: no line, `NEXT:` after it, a retyped command.
+- Reviews: `handback/p-libcore-review-*_2026-12-14.md`, `third_place/to_the_librarian_small_core_2026-12-14.md`.
