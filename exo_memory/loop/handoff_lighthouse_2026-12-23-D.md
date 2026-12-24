@@ -62,7 +62,7 @@ Kept for the map after D786: `librarian/2026-12-23.desktop.md`, "FOR THE NEXT MA
 - No D state push: the board is too big for GitHub, as last night. L works from GitHub and this file.
 
 ## At the close (filled in after the push)
-Filled in by Harmonia, 2026-12-23 22:5x D. The shas below were read back from GitHub at 22:43.
+Filled in by Harmonia. First at 22:5x D; push 1 of the evening added at 23:3x D, read back from GitHub at 23:31.
 
 **`p-d780-newland` is not on GitHub, and neither are eight more T-180 branches.** Each carries `app/home/world/outside/land.bin` in a version over 10 MB, and the push gate refuses any file over 10,000,000 bytes. They come as one git bundle, in the private release you already fetch for "L must apply" 4.
 
@@ -89,12 +89,12 @@ Filled in by Harmonia, 2026-12-23 22:5x D. The shas below were read back from Gi
 | `a-d789-base` | `6bb74f4f6ce06de5e1d9300c7feec4e1a33d8a10` |
 | `p-d786-join` | `ec0d606be95d19ec49332735e57e30a4bf0f3149` |
 
-D786, D789 and D791 still land on `p-d780-newland` on D. What they add after 22:37 is not in the bundle.
+**This bundle is older than the branch.** D786 has landed since: on D `p-d780-newland` is at `e173ae200dcca99611572e5cafc3d207bff1fbc6`. A second bundle with that and the later laps follows tonight, beside this one; when it is up its steps stand below under "The second bundle". If that heading is missing, it did not get done, and this first one is what you have.
 
-**On GitHub, T-180** (public; main unchanged at `1374700`): `a-d765-lake` 400cc05, `b-d765-sun-kept` a7e79f0, `b-d771-sound` 931152b, `c-d765-nearjoin` cc7d9b5, `p-d765-stars` fe11123, `p-d765-joined` 5175ebb, `p-d769-small` ca729cf.
+**On GitHub, T-180** (public; main unchanged at `1374700`): `a-d765-lake` 400cc05, `b-d765-sun-kept` a7e79f0, `b-d771-sound` 931152b, `c-d765-nearjoin` cc7d9b5, `p-d765-stars` fe11123, `p-d765-joined` 5175ebb, `p-d769-small` ca729cf. Since 23:31 also his walk in the hub (D792), three branches: `e-d792-smooth` c2bbb4a, `o-d792-press` 3143c67, `a-d792-ramp` 0269e02. D lands them; L does not.
 
-**On GitHub, lighthouse:** main (at `d2cc5eba9` at 22:43, and this file's own commit after it), `a-d773-graph` 522bfdf6d, `a-d786-green-rec` 6de0a497b, `a-d786-skins-rec` 5322aabc8, `b-d765-farmsfar-rec` eae4c3d84, `c-d786-teeth-rec` 57f776083, `e-d786-ring-rec` 99c019c2d, `p-d786-join-rec` d36edc574.
+**On GitHub, lighthouse:** main (at `d2cc5eba9` at 22:43, and this file's own commit after it), `a-d773-graph` 522bfdf6d, `a-d786-green-rec` 6de0a497b, `a-d786-skins-rec` 5322aabc8, `b-d765-farmsfar-rec` eae4c3d84, `c-d786-teeth-rec` 57f776083, `e-d786-ring-rec` 99c019c2d, `p-d786-join-rec` 9da4a26cf, and since 23:31 `o-d789-stand-rec` 74f5cf6ca, `e-d790-pacing` 084411db8, `b-d793-landfile-rec` 1f4dfaae3, `e-d792-smooth-rec` ab1b746b1, `a-d792-ramp-rec` 40a26c83f, `o-d792-press-rec` 28aab3750, `a-d789-base-rec` f715ebf01.
 
 **The private bundle of memories** ("L must apply" 4) is up. Downloaded again, its sha256 is the one named there.
 
-Not pushed, on purpose: `b-d791-trees` (no commit of its own when the list was made). What was run: `handback/p-d765-push-R_2026-12-23.md`.
+Not pushed, on purpose: `b-d791-trees` (no commit of its own when the list was made). What was run: `handback/p-d765-push-R_2026-12-23.md`, and for the evening's two pushes `handback/p-d765-push2-R_2026-12-23.md`.
