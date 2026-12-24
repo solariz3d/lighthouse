@@ -19,6 +19,13 @@ READ FIRST: his words, 22:40, `loop/start_walk_hitches_2026-12-23-D.md:4`; `hand
 - **Not chosen:** starting the installed app with a debug port (`WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS`, used on Consonance, `handback/p-d169-render-proof-C_2026-09-27.md:24`): it needs us to open the hub on his screen. PresentMon: not found on this machine, a new tool.
 - It is a product repo: a plain name, no room words.
 
+## Added 22:47: it stutters with the hub in the background too. This changes A
+**HIS, 22:46:** "when i tab out and its on my monitor it like stutters while moving, i dont think its as good as u say, def progress but not there yet for optimization"
+- **REPLACES in "2" and in part A: "while he walks, and only then".** The recorder runs whenever the hub is drawn, walking or not, and writes a line when the walk ends, when the window loses or gains the focus, and at most every 60 s. Each line says: window in front or not, on foot or not, idle shot or not, and the step of the screen it is on. The bar is held for each of these apart.
+- **His two screens are not alike:** DISPLAY1, the main one, 2560x1440 at 360 Hz; DISPLAY2, to its left, the same size at 60 Hz (read from Windows, 22:47). On the 60 Hz one a step is 16.7 ms, so bar (a) and (b) are counted in that screen's steps. Which screen he meant is asked.
+- **Our own runs were on the card while his hub was open.** Slot 2 was taken at 22:45:16 by E's bench check; his hub's process was still there at 22:45:45 and gone by 22:47:08. So part of what he saw may be ours, not shown either way. **Must do, now and for every pane:** no browser starts while `t180-track-builder.exe` runs, and one already running ends. O's `guard.js` (`C:/consonance-scratch/o-d785-feet-out/feet.sh`) refuses at the start; the shared lock does not ask.
+- What the hub does itself out of focus: nothing on 1374700 but let the walk's keys go (`world.js:609`). So a difference there comes from Windows, the web view or the other programs, or was there all along. One web search found no source for a WebView2 window that is visible but not in front; reports of mixed-rate screens stuttering exist for other browsers.
+
 ## The parts
 **A. The recorder,** as above. Must do: a planted 20 ms wait in one frame comes out as the longest, by its cause; and the recorder's own cost is under 0.05 ms a frame.
 
