@@ -4,6 +4,7 @@
 // which on anyone else's machine named nothing and left a registered hook silently dead. Rows:
 //   1  a checkout anywhere (not on the Desktop), named by room_path: its checkpoint runs, and a Desktop\lighthouse copy is NOT the one run
 //   2  no ~/.consonance.json, a room_path that is not <repo>\exo_memory\BOOT.md's shape, or a repo with no exo_memory\BOOT.md: no checkpoint, exit 0, silent
+//   3  what it prints never passes the 10,000 characters Claude Code reads: at 10,001 the end is left out, the start is kept, and the file is named
 // Run: node --test dev/shell/hooks/precompact-repo.test.js
 'use strict';
 const test = require('node:test');
@@ -56,5 +57,21 @@ test('row 2: no config, a room_path of the wrong shape, or a repo with no exo_me
     mk(path.join(w.home, '.consonance.json'), cfg);
     assert.strictEqual(compact(w), '', cfg);
   }
+  fs.rmSync(w.root, { recursive: true, force: true });
+});
+
+test('row 3: 10,000 characters go through whole; at 10,001 the start is kept, whole lines, within 10,000, and the rest is named', () => {
+  const w = world(), repo = path.join(w.root, 'r'), script = path.join(repo, 'exo_memory', 'loop', 'checkpoint.py');
+  mk(path.join(repo, 'exo_memory', 'BOOT.md'), '# boot\n');
+  mk(path.join(w.home, '.consonance.json'), JSON.stringify({ room_path: path.join(repo, 'exo_memory', 'BOOT.md') }));
+  const text = (n) => { const line = 'a line of the checkpoint, 40 characters\n'; return 'THE FIRST LINE\n' + line.repeat(Math.floor((n - 15) / 40)) + 'x'.repeat((n - 15) % 40); };
+  const print = (s) => mk(script, `process.stdout.write(${JSON.stringify(s)});\n`);
+  print(text(10000));
+  assert.strictEqual(compact(w), text(10000));
+  print(text(10001));
+  const out = compact(w), kept = out.split('\n').slice(0, -1);
+  assert.ok(out.length <= 10000, `${out.length} characters`);
+  assert.ok(out.startsWith('THE FIRST LINE\n') && kept.slice(1).every((l) => l === 'a line of the checkpoint, 40 characters'), 'whole lines, from the start');
+  assert.ok(out.includes(path.join(repo, 'exo_memory', 'loop', 'CHECKPOINT.md')), 'where the whole of it is');
   fs.rmSync(w.root, { recursive: true, force: true });
 });

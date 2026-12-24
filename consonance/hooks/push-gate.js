@@ -19,6 +19,9 @@
 // git repo"): an error of its own on a push (not a repo, a git call that fails or passes its 6 s timeout, the 8 s watchdog, a throw) REFUSES the
 // push and says why. What is not a push (another tool, a command that does not push, a payload it does not recognise) passes: nothing to gate. Every decision is logged to <data dir>/push-gate.jsonl when there is one, with the file, line, commit and kind, never the line.
 //
+// When this script does not run at all (it cannot start, or takes over 20 s), the guard in its registered command stops the push, and only a push
+// (dev/shell/install.ps1, $gateGuard; gate-front.test.js).
+//
 // NOT CAUGHT, and said so: a push run inside a script or a `node -e` string; a `cd` to a variable the command itself sets; a key shape not in KEYS; a key added
 // in a merge commit's own resolution (merges are diffed against their first parent only). Of what a push sends, only its FIRST ref is scanned (`git push
 // origin a b` leaves b unread), and `--all`, `--tags` and `--mirror` scan HEAD alone. A push is not seen when it is handed to another shell (`bash -c "git push"`), run through

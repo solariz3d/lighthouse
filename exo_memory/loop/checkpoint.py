@@ -538,15 +538,18 @@ def main():
                   "approvingly, and changed nothing for seven hours. Reading these is still an "
                   "act nobody can automate.", ""]
 
+    # FIRST, NOT LAST: the hook's output is cut at 10,000 characters (dev/shell/hooks/precompact.js), and a
+    # long list of dirty files pushed these two off the end. What is cut now is the tail of the instruments.
+    first = []
+    if risky:
+        first += ["> A file in flight does not parse. The instance on the far side of this gap",
+                  "> cannot tell a mid-thought from a shipped mistake. Resolve it now.", ""]
     c = commitments()
     if c:
-        lines += ["## Standing commitments live in these files -- go read them, do not trust a summary", ""]
-        lines += [f"- {x}" for x in c]
-        lines.append("")
-
-    if risky:
-        lines += ["> A file in flight does not parse. The instance on the far side of this gap",
-                  "> cannot tell a mid-thought from a shipped mistake. Resolve it now.", ""]
+        first += ["## Standing commitments live in these files -- go read them, do not trust a summary", ""]
+        first += [f"- {x}" for x in c]
+        first.append("")
+    lines[2:2] = first          # after the title and its blank line
 
     text = "\n".join(lines)
     print(text)
