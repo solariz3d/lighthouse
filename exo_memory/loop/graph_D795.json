@@ -1,0 +1,39 @@
+{
+  "lap": "D795",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "30cfb94fcfc3946b95042a715f4bea98ed0dc7c0",
+    "C:/Users/nname/Desktop/lighthouse": "e748440a05bb849daf0cc0b7a62f12852ea9aa54"
+  },
+  "nodes": [
+    {
+      "id": "ringlight",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d795_ringlight_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d795-ringlight-B_2026-12-24.md",
+      "allow": [
+        "app/home/world/roadside/ring/*.js",
+        "app/home/world/roadside/index.js",
+        "app/home/world/roadside/skins.js",
+        "app/home/world/roadside/place.js",
+        "app/home/world/kit/*.js",
+        "app/home/world/outside/desert.js",
+        "app/home/world/world.js",
+        "app/test/roadside-meet.test.js",
+        "consonance/benches/world/map-stills/run.js",
+        "exo_memory/handback/p-d795-*",
+        "exo_memory/handback/p-d795-*/**/*.js*",
+        "exo_memory/map/B.md",
+        "exo_memory/pinned/B.md"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map"
+  ]
+}

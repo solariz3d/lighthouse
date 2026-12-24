@@ -1,0 +1,53 @@
+{
+  "lap": "D796",
+  "base": {
+    "C:/Users/nname/Desktop/lighthouse": "e748440a05bb849daf0cc0b7a62f12852ea9aa54"
+  },
+  "nodes": [
+    {
+      "id": "finder",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d796_finder_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d796-finder-A_2026-12-24.md",
+      "allow": [
+        "consonance/benches/bench.js",
+        "consonance/benches/*.test.js",
+        "consonance/benches/lib/*.js",
+        "consonance/benches/**/bench.json",
+        "consonance/tools/README.md",
+        "exo_memory/handback/p-d796-*",
+        "exo_memory/handback/p-d796-*/**/*.js*",
+        "exo_memory/map/A.md",
+        "exo_memory/pinned/A.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "unsent",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d796_unsent_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d796-unsent-C_2026-12-24.md",
+      "allow": [
+        "consonance/src-tauri/src/*.rs",
+        "consonance/src-tauri/src/bin/*.rs",
+        "consonance/ui/*.js",
+        "consonance/ui/*.html",
+        "consonance/ui/*.css",
+        "consonance/tools/file-size.test.js",
+        "exo_memory/handback/p-d796-*",
+        "exo_memory/handback/p-d796-*/**/*.js*",
+        "exo_memory/map/C.md",
+        "exo_memory/pinned/C.md"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map"
+  ]
+}
