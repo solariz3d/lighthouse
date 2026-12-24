@@ -12,6 +12,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `ai_slop_ui_survey_2026-10-29.md`: What makes a software UI read as "AI-generated" / "vibe coded" / "slop" (2025–2026), and what reads as crafted. A survey with sources, 2026-10-29
 - `animation_craft_and_engines_2026-11-28.md`: Open-source sources for animating in code, two months on: craft and engines (the Third Place on L, 2026-11-28)
 - `api_credit_lane_2026-12-21.md`: The monthly $200 API credit: what each seat costs at API rates, what the Agent SDK can carry, pacing to the reset, and the Settings switch (librarian, 2026-12-21)
+- `assetto_big_map_by_patch_2026-12-24.md`: A mod that lets Assetto carry our world: what the shader patch already allows (web research, 2026-12-24)
 - `authority_between_agents_2026-12-22.md`: Rank between agents: when one model is told another is above it, does it trust it over its own read? (librarian, L, 2026-12-22)
 - `builder_ci_cloud_shards_2026-12-03.md`: The builder's CI in the cloud: today's reds, where the time goes, and a sharded run
 - `canyon_skylines_2026-12-23.md`: Why real canyon skylines are uneven over flat beds, how to build that in our 12 km height field, and how to measure it

@@ -8,6 +8,7 @@
 
 ## READ FIRST
 1. `research/world_into_assetto_2026-12-23.md`, whole; its first test and table are the order of work.
+1b. `research/assetto_big_map_by_patch_2026-12-24.md`: his idea of 13:27 and what the patch allows. His patch is 0.2.11 and is not updated tonight.
 2. `handback/p-d769-small-P_2026-12-23.md`: the writer exists. T-180 branch `p-d769-small` ca729cf6 (`src/export/worldland.js`, `worldskin.js`, `worldplace.js`, `tools/world-ac.cjs`). **Not on main, and made on the land before L's**: it must be brought on to today's land first.
 3. `loop/map_l405_worlds_light_2026-12-24.md`, from "Assetto takes the hour".
 4. `src-tauri/src/launch.rs`, `ac.rs`, `cm_wait.rs`: how the builder starts the game.
@@ -32,6 +33,7 @@
 4. If time is left: the race circuit's tar as a surface a car can stand on.
 
 ## Rules on his PC
+- **HIS, 13:31:** "also yes i give you permission to open and close assetto corsa as you wish when it comes time to test". So as many runs as the test needs, none of them asked for again. A game he opened himself is still his and is not closed.
 - **He has been told that the game will open on his screen.** Only while he is away: `acs.exe`, the builder or any game of his running means it waits. If he comes back mid run, close our run and stop there.
 - Sound off for that program alone. A stock car of the game. **His car, tunes, tracks and saved presets are not opened.**
 - **The track is a new folder of its own.** Nothing of his is overwritten. Every settings file the run must touch is copied first and put back after, and the hand-back shows both sums equal.
