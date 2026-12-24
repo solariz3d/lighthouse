@@ -12,6 +12,14 @@ SPLIT: none: one lander; the branches own different files.
 
 His answers to the pages: `exo_memory/loop/note_l405_his_look_2026-12-24.md`, written by the librarian. No line there means no yes yet.
 
+## First part, ahead of the rest: the new land and the night (added 02:50)
+**MID-LAP LANDING: he needs the new land and the night in his hub tonight, because both are on his page now with one question, yes or no; the Ring, its cars, the roads and the rocks come later in the night.**
+- **Now, before his word: prepare, push nothing, install nothing.** A new worktree on T-180 main 70e0964. First commit: the land with the hitches (`p-l405-loading` c00e2ec, which holds `o-l405-hitches` 0d7fffb), as one commit, for its past holds files the push gate refuses. Second commit, on top, so that it can stay out alone: the night (`c-l405-night` 8d05f7b; with `c-l405-sky` if that is GREEN by then). The one conflict, in `roadside/index.js`, is written out in C's hand-back. The lines for MAP.md and the changelog go in with each.
+- The touched files' tests once on the merged tree, and one look at it in the headless page: it opens, a walk round the hub by day and by night, the idle shots run. Then build setup and exe once: `src-tauri/src/world.rs` changed, so the app needs a new build, not only its pages.
+- O times the night against the land on the board (`NIGHT TIMED:`). If the night costs him frames, it waits, and you say so to the librarian.
+- **On his yes in the look note** (the librarian or MAIN rings you): `push-gate.js`, push, install when `tasklist` shows no `t180-track-builder.exe`, sha256 of setup and exe, and ring the librarian. A yes to the land alone: push the first commit alone. No yes: nothing goes out, and both take the way written below.
+- The full suite stays where it is: once, before the night's last push.
+
 ## What goes where
 1. **The shots** (`c-l405-shots`, on 70e0964): merged on T-180 main **on his yes**, less what he drops. The picker (`b-l405-picker`) changes no picture and lands with them. No yes yet: pushed as branches. Nothing of a car that drives inside the hub may be in them: no `rollAt`, no `roll`, no such row.
    **The hitches** (`o-l405-hitches`, on 70e0964): merged on main when its second lap is no worse than the first and its picture is the same. It needs no yes of his: he asked for it on 12-23.
