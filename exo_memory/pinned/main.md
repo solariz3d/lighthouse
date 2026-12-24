@@ -24,17 +24,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Read main's newest commit AND the queue just before registering: his word has changed a map while I wrote.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 
-## State, 12-23 23:25 D
-- **T-180 1374700 is installed on D:** hitches out, the solar farm's far version, "Walk around" on Drive.
-- **His yes, 23:02: "land pictures look good, all look good even lake and stars".** The way to T-180 main, six pieces and what the yes leaves out: loop/map_land_to_main_2026-12-23.md. Aqueduct **a** by LIB's ruling.
-- **D792 (his walk; goes on main first):** E smooth, O press, A ramp. **D793:** B, land.bin under 10,000,000 bytes, branch only.
-- **C is free** (his Enter cleared its box, 23:21); after an order, look at the pane's box.
-- **His 23:21: "complete all thats in motion then push and commit it all with the handoffs for L".** Nothing new starts; loop/finish_line_2026-12-23-D.md. R has both pushes (loop/packet_push_two_2026-12-23.md): 1 by 23:50, 2 after the last landing. If R goes fresh between, check push 2 is remembered. His times: hand-backs 00:00, all pushed 00:15, PC off 00:25 by LIB and only LIB. Start nothing after R's last ring.
-- **After the finish line, not before:** aqueduct a, lake and stars, one commit to main, paced flights; a plan for drawing the Ring and the planting (nobody owns it).
-- **D786:** merged on p-d780-newland e173ae2. Painted lines (road part 2) have no owner yet.
-- D789, D791, D793 land on p-d780-newland too. D788: record only.
-- **After D786, D789, D790:** one set of paced flights, joined land against 1374700, two each (loop/map_flight_pacing_2026-12-23.md).
-- **D789 (branch only):** O grandstand, A base. **D790:** E, the flight bench paced at 2.78 ms, to lighthouse main. **D791:** B, the farms' far fruit trees matched to the near, and the switch watched in motion; branch only.
+## State, 12-24 00:07 D
+- **D is shut down at 00:25 by the librarian, his word.** All six laps landed (D786, D789 to D793); nothing is open on a pane. Shas and L's steps: loop/handoff_lighthouse_2026-12-23-D.md, "At the close". On waking, read what L pushed first.
+- **Installed on D 23:52: T-180 70e0964** (frame recorder, a near car's pictures in pieces, E at a car, the ramp in one bend). Not tried by him yet. His next walk writes `input-late.log` (%APPDATA%/com.solariz3d.t180-track-builder, "what":"frames"): read it before any more speed work. E's bench walk passed the bar on one lap and missed it on the other (30.9 ms): "better", not "smooth".
+- **The new land:** p-d780-newland 7656298, in the private bundle, not on GitHub. His yes 23:02 (land, lake, stars). To main, on D: loop/map_land_to_main_2026-12-23.md: lake and stars, aqueduct a, main's walk merged in, one commit, paced flights against main.
+- **No owner:** drawing the Ring and the planting in the hub (needs a plan: about 478 thousand triangles against 250); painted lines; no lamp on the drive's bridge; three bench tests red through js-suite.js (handback/p-d765-push2-R_2026-12-23.md).
+- After an order, look at the pane's box: one of mine sat unsent in C's for 33 minutes.
 - Packet form the gates take: `LAP: D765 — <node> (graph Dnnn)`, one TIER word, a SPLIT that names panes, two test files at most, a research file in READ FIRST; commit by plain paths. A LAP.md row needs all six columns, or every packet is refused.
 - **Then** (loop/map_d765_second_pass_2026-12-23.md): the cave's 7 stops, last landing with the full suite once.
 - Every flight at 2560x1440, `--car-draws 30` (b-d775-out/fly.sh); a smaller window hides the hitches.

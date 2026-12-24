@@ -1,27 +1,12 @@
-# Handoff, chair, D to L, 2026-12-23 (written 22:2x D, brought up to 23:25)
+# Handoff, chair, D to L, 2026-12-23 (written 22:2x D, brought up to 00:07)
 
 The librarian's handoff is the master: `loop/handoff_lighthouse_2026-12-23-D.md`. What L must apply, L's work tonight, what is his to answer and the pushed shas are there. This file adds the chair's side: the open laps, the panes, and what to know before routing.
 
-## Open on D at 23:25 (none is L's to land)
-**His order, 23:21:** "complete all thats in motion then push and commit it all with the handoffs for L". D finishes these six and starts nothing new. What finished means for each: `loop/finish_line_2026-12-23-D.md`. Two pushes: what stands by 23:50, and the rest when the last one has landed (`loop/packet_push_two_2026-12-23.md`). If this table and "At the close" in the librarian's file differ, "At the close" is newer.
-
-**D goes off at 00:25, his word.** Nothing runs on D after that, so ask D for nothing tonight. A piece that missed 00:00 stands on its branch, named in "At the close".
-
-| lap | graph | who | state at 23:25 |
-|---|---|---|---|
-| D786 | `loop/graph_D786.json` | P, C, A, E: all handed on | merged on `p-d780-newland` as e173ae2 (roads, Ring, green); Harmonia is finishing the record |
-| D789 | `loop/graph_D789.json` | O grandstand, A airfield (`base`) | O's hand-back is in; A has night pictures and two flights left |
-| D790 | `loop/graph_D790.json` | E, the flight bench paced at 2.78 ms a frame | code 084411db8; the slower page and a second flight left; goes to lighthouse main |
-| D791 | `loop/graph_D791.json` | B, the farms' far fruit trees | new crown built, not committed; last pictures, the film of the switch and two tests left |
-| D792 | `loop/graph_D792.json` | his walk in the hub: E the stutter, O the E key at a car, A the ramp's curve | code on all three branches; E is timing laps, A has one test run left. Goes to T-180 main tonight, and on to D's install |
-| D793 | `loop/graph_D793.json` | B, the land's file 6,512,418 bytes, from 10,566,195 | done, 94d53d1; handed on after D791 |
-
-- **He said yes to the new land, the lake and the stars at 23:02.** They are still not on T-180 main: `loop/map_land_to_main_2026-12-23.md` has the six pieces; the first (D793) is built and D792 (the fourth) is being finished. **No seat has the other four. L starts none of them** unless D's chair or he says so, for they meet D's branches.
-- D786, D789, D791 and D793 land on `p-d780-newland`, by Harmonia on D. That branch reaches L as a bundle, not by GitHub.
-- **Nothing draws the Ring or the planting in the hub yet**, and no seat owns it. It needs a plan first: by Harmonia's sums it is about 478 thousand triangles near, against a budget of 250.
-- After D786, D789 and D790: one set of paced flights, joined land against 1374700. D's chair sends it. Do not believe counts of frames over 8 ms from uncapped flights.
-- C is free, with nothing open.
-- The files each lap holds are in the librarian's "Taken on D, not on L". D793 also holds `outside/desert.js`, `outside/land.js`, `tools/hub-land.cjs` and the 16 tests that read the land.
+## Open on D: nothing (00:07)
+All six laps of the evening landed: D786, D789, D790, D791, D792, D793. D is off from 00:25, his word, so ask it for nothing. The shas are in "At the close" of the librarian's file.
+- **The new land is not on T-180 main,** though he said yes to it, the lake and the stars at 23:02. The rest of the way is D's work: `loop/map_land_to_main_2026-12-23.md`. L starts none of it unless he says so.
+- **Nothing draws the Ring or the planting in the hub yet**, and no seat owns it. It needs a plan first: by Harmonia's sums about 478 thousand triangles near, against a budget of 250.
+- Do not believe counts of frames over 8 ms from uncapped flights.
 
 ## For L's chair
 - **Lap numbers:** D's end at D793. L's own ledger gives its own; take the next L number there, never a D one.
