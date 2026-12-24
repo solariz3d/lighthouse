@@ -24,12 +24,14 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Read main's newest commit AND the queue just before registering: his word has changed a map while I wrote.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 
-## State, 12-24 12:10 D (one lap running; ask the board before believing this)
-- **Landed and installed on D (11:53):** D794 his roads, D795 the Ring's light, on T-180 main 99c12374. D796 is on lighthouse main; its alarm goes live at his own restart.
-- **D797, the race circuit with banks, hills and the Needle** (his yes 11:58; graph_D797.json, map_l405_circuit_banked_2026-12-24.md): six at once: line O, needle B, ground P, seams E, view C, lights A; then P's `land` (the one bake), then O's `finish` (walls, pictures), then Harmonia by packet_d797_landing_2026-12-24.md. Eight tests already red on 99c12374: named in handback/p-d794-land-R_2026-12-24.md.
-- **Next, once D797 is landed AND installed: the hub like butter** (his 12:13, 12:19), ahead of the drift track. First one exclusive timing run on D: his cars, his window size, new roads and circuit in, his game and hub closed. Then the mends its figures name, dearest first. READ FIRST of every packet: exo_memory/research/hub_like_butter_2026-12-24.md, "What is left".
-- **E's landdraw.js** goes in by its `e-d797-seams-join` branch, merged in P's `land`; the graph was not registered again.
-- **Behind that:** the drift track (waits for his yes); spur, north with northfoot, each by its slant picture first. The way on over the river is his choice.
+## State, 12-24 13:10 D (he is away for the day; three laps running; ask the board before believing this)
+- **D797 landed and installed 13:03:** the race circuit with the Needle, T-180 main be35658f.
+- **The day's plan:** loop/plan_day_2026-12-24-D.md. The packets, graphs and landing orders came from C:/consonance-scratch/main-day/make.cjs; `live.cjs` beside it says who took an order and is moving.
+- **D798, the hub like butter:** E timing (alone on the machine) then E mends; O hitches; A memory; O `one`; E `again`. It lands only if `again` is GREEN. If E's list is long enough for two seats, extend (`extend: true`) before the pass rings.
+- **D799, NOTHING LANDS, all waits for his yes:** P the drift track's ground; B the Hall and the Spire, P the paddock and panels; P `show`; C his three new roads, then the river road. Pictures to the librarian.
+- **D800, the room:** B the push and delete gates and the checkpoint, then the app's two-second beat. The live settings on this PC are not changed while he is away.
+- **When these are in:** one place in the world's light beside its concept, as a picture; then stop. Nothing is made up to fill a seat.
+- The desert rocks were already on main (30cfb94f).
 - **After a pass has rung Harmonia** a green node handed on again does not ring her: register a fresh graph with one small node, based on the join's commit (D794 `mend`).
 - **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js` and the bench a piece may widen: both scope reds of 12-24 were my short lists.
 - An inject cuts a busy pane's running turn: look at its last row first.
