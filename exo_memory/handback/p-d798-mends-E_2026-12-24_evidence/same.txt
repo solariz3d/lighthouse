@@ -1,0 +1,17 @@
+heavy-run: waiting on 0845a868 pid 15596 (D799 roads: third trial bake, beds, flood, since 2026-12-24T20:26:33.589Z) and 4a000000 pid 27604 (D800 landing: 8 red files, landing against base, since 2026-12-24T20:21:01.643Z) — all 2 slots are held
+heavy-run: waiting on 0845a868 pid 15596 (D799 roads: third trial bake, beds, flood, since 2026-12-24T20:26:33.589Z) and 4a000000 pid 27604 (D800 landing: 8 red files, landing against base, since 2026-12-24T20:21:01.643Z) — all 2 slots are held
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+e-d798-timing: open in 19 s
+e-d798-timing: noon, 5 fixed cameras, 79 s
+e-d798-timing: night, 5 fixed cameras, 82 s
+e-d798-mends-one: open in 23 s
+  edge noise noon_out: 11 px differ (0.0008 %), worst 1 of 255 at 662,323; 0 by more than 2, 0 that no edge explains; most round 340,620 (2 px)
+  edge noise noon_in: 1 px differ (0.0001 %), worst 1 of 255 at 673,575; 0 by more than 2, 0 that no edge explains; most round 660,580 (1 px)
+  edge noise noon_path: 5 px differ (0.0003 %), worst 1 of 255 at 590,519; 0 by more than 2, 0 that no edge explains; most round 580,500 (1 px)
+e-d798-mends-one: noon, 5 fixed cameras, 84 s
+  edge noise night_out: 6 px differ (0.0004 %), worst 1 of 255 at 168,284; 0 by more than 2, 0 that no edge explains; most round 180,300 (1 px)
+  edge noise night_path: 9 px differ (0.0006 %), worst 1 of 255 at 583,519; 0 by more than 2, 0 that no edge explains; most round 900,540 (3 px)
+e-d798-mends-one: night, 5 fixed cameras, 86 s
+FAULT noon_out: not ready in 60 s
+NOT SAID, there were faults: 10 views, 5 to the last pixel, 5 with edge noise, 0 different. 169 s. same.json in C:\consonance-scratch\e-d798-out\same
+results: C:\consonance-scratch\e-d798-out\same

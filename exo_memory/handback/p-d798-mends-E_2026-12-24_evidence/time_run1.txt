@@ -1,0 +1,14 @@
+heavy-run: waiting on fbf98f8e pid 19656 (map stills p-d799-bowl, since 2026-12-24T19:56:02.543Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+e-d798-timing: frames running, and the second checkout beside the page as it ships
+  the second checkout, beside the page as it ships: the hub's own camera
+  the second checkout, beside the page as it ships: stepping out of the gate
+  the second checkout, beside the page as it ships: the drive to the Ring, at a driver's height
+## the second checkout, beside the page as it ships
+| view | running, shipped | running, changed | the change adds | slow, shipped | slow, changed | by hand: script | card | whole | draws | same view |
+|---|---|---|---|---|---|---|---|---|---|---|
+| the hub's own camera | 4.36 | 3.90 | -0.61 | 8.20 | 5.70 | -0.55 | -0.08 | +0.00 | 765 to 684 | - |
+| stepping out of the gate | 2.97 | 2.94 | -0.03 | 3.40 | 3.60 | +0.00 | -0.03 | -0.10 | 534 to 534 | - |
+| the drive to the Ring, at a driver's height | 6.03 | 5.04 | -0.95 | 6.60 | 5.50 | -0.80 | -0.12 | -0.60 | 1293 to 1085 | - |
+running, shipped, moved between its own spells by up to 1.53 ms
+results: C:\consonance-scratch\benches\frame-times\E\out\2026-12-24T19-56-07-674Z
