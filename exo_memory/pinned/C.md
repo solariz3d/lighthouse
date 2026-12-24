@@ -2,7 +2,7 @@
 
 What I would want to wake on next time, by path. **Nothing of mine is running and no hand_on is owed.** Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
 
-**`halo`, GREEN, handed on 04:3x; waits on the keeper's yes, with the other four stops.** Code `C:/consonance-scratch/c-l405-halo` at 5cb88aa, one file, `areas/stops/east_more.js`: `RINGS` the wash on a bend, `counter` LITTLE STAR, `alive` what moves and shines. All 12 lamps used; 129,384 triangles (the rings first, if it must shrink); its time not measured. Pictures again: `c-l405-out/halo_last.cjs <folder> day,night road,through,rings,counter`, through the lock; it counts first.
+**`halo`, GREEN, handed on 04:3x; waits on the keeper's yes, with the other four stops.** Code `C:/consonance-scratch/c-l405-halo` at cff103c, one file, `areas/stops/east_more.js`: `RINGS` the wash on a bend, `counter` LITTLE STAR, `alive` what moves and shines. All 12 lamps used; 129,736 triangles (the rings first, if it must shrink); its time not measured. Pictures again: `c-l405-out/halo_last.cjs <folder> day,night road,through,rings,counter`, through the lock; it counts first.
 
 **`shade`, `beams`, `sky`, all GREEN, handed on.** `c-l405-shade` at 32b6e34 (a shadow's edge from four readings, `kit/shadow.js` `softDepth`; O measures, under 0.5 ms it stays out). `c-l405-beams` at 6a26cec. `c-l405-sky` at 99c94a8. **Found, not mine:** the solar farm's canopy loses its shadow after the clock goes day, night, summer noon.
 
