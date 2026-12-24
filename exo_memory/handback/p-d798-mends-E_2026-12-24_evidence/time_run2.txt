@@ -1,0 +1,14 @@
+heavy-run: waiting on 0845a868 pid 28076 (D799 roads: second trial bake to scratch, since 2026-12-24T20:16:07.392Z) and 6fe15f0a pid 3112 (D798 memory: flight, since 2026-12-24T20:15:43.086Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 28076 (D799 roads: second trial bake to scratch, since 2026-12-24T20:16:07.392Z) and 6fe15f0a pid 3112 (D798 memory: flight, since 2026-12-24T20:15:43.086Z) — it holds this tree
+heavy-run: waiting on 6fe15f0a pid 3112 (D798 memory: flight, since 2026-12-24T20:15:43.086Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+e-d798-timing: frames running, and the second checkout beside the page as it ships
+  the second checkout, beside the page as it ships: the hub's own camera
+  the second checkout, beside the page as it ships: the drive to the Ring, at a driver's height
+## the second checkout, beside the page as it ships
+| view | running, shipped | running, changed | the change adds | slow, shipped | slow, changed | by hand: script | card | whole | draws | same view |
+|---|---|---|---|---|---|---|---|---|---|---|
+| the hub's own camera | 3.98 | 4.41 | +0.16 | 6.30 | 7.60 | -0.15 | -0.03 | +0.00 | 767 to 765 | - |
+| the drive to the Ring, at a driver's height | 5.88 | 4.99 | -0.86 | 6.40 | 5.60 | -0.25 | -0.10 | -0.40 | 1293 to 1085 | - |
+running, shipped, moved between its own spells by up to 0.98 ms
+results: C:\consonance-scratch\benches\frame-times\E\out\2026-12-24T20-16-07-398Z
