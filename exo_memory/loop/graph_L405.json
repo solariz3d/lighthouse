@@ -417,9 +417,81 @@
       "tests": [
         "app/test/world-daylight.test.js"
       ]
+    },
+    {
+      "id": "motel",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_l405_motel_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-motel-B_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "town",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_l405_town_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-town-A_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "halo",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l405_halo_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-halo-C_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
     }
   ],
-  "edges": [],
+  "edges": [
+    {
+      "from": "mirror",
+      "to": "town",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "shade",
+      "to": "halo",
+      "gates": [
+        "digest"
+      ]
+    }
+  ],
   "land_gates": [
     "lap",
     "digest",
