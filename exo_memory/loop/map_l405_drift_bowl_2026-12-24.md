@@ -111,3 +111,10 @@ All on nearly flat ground, 4 to 17 m.
 - **The curl is out.** In its place, 66 by 42 m, by the way in: six garages, a glass clubhouse with a terrace, a timing tower, a tyre shop, containers, parking for 28 under a shade of panels; a gate to the way in and one to the track, the tyre wall open there.
 - **Panels:** 196 tables in the flat fields between the roads, 110 in a fan that bends with the Hall, seen through its arches. 9 m or more from any tar. The hills stay bare, so one sees the next corner.
 - **Service lanes:** one along the strip by the start straight, one off the skid circle's way out to the fan's hut. Lamp masts, a judges' tower between the Bowl and the inside line.
+
+## 12:12: the joins made smooth, in the plan and not only in the picture
+- **HIS, 12:05:** "some of the track isnt like smooth from the concept, it will be fixed for final right"; his second picture's name: "weird hill on the right side circle look at the geometry entering the track its too steep".
+- **What was wrong in the plan:** the cut and the cliff road met the lap at a hard angle, and side roads took the bank's slope on past the lap's edge, so they climbed over its back. Now they peel off along the lap, take its height at its edge, and end inside its tar. The cut's steepest is 12.6 % (was 18.3), the cliff road's 10.2 %. The line file holds the new roads; it stands above the metres written earlier.
+- **For the builder:** one surface at each join, no lip between side road and lap, one verge round the outside, no line painted across. The model still has small notches in the verge where a road ends. The inside line still climbs 15.8 % at its steepest: ease it.
+- **Wrong if** a wheel feels a step going from any side road on to the lap, or a side road still rises over the back of a bank.
+- **HIS, 12:06:** "can assetto even load in a map as big as ours". From `research/world_into_assetto_2026-12-23.md`: size is not the problem with the patch on (draws to 20 km, corrects the shake far out); pieces, draws and pictures are. Not yet run in the game.
