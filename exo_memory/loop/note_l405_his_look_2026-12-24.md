@@ -123,3 +123,7 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 ## 06:59, two more sets on The Roads
 - What stands beside the race track (O, 7efb18bf) and less sand on the far roads (P), before and after on the road to the plant. Wait for his look.
 - The east climb starts by the solar panels, not at the north-east road (the chair's ruling on E's reading of the ground: no place under 196 m on his line sees the panels). Told him in one sentence. The big map still draws his own line for it.
+
+## 07:00, the Ring beside the concept
+- "just look at the render itself, and tell me which one looks better lmfao". Read as: the concept, plainly, so **not a yes to the Ring yet.** My own eye on the same sheet: by day the concept wins by a lot (sharp palm shadows on the road, cliffs with their orange in them, a loop that is round because one side is in shade, water with weight and drops, real cars). By night ours is close.
+- For the next pass on the Ring and for the world's light: the measure is this one look, not a list of things mended.
