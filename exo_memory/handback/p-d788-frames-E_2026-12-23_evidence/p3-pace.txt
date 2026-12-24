@@ -1,0 +1,9 @@
+heavy-run: waiting on c88002b1 pid 32072 (D789 O stand pictures, base noon, since 2026-12-24T04:09:47.238Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+open and settled 36 s
+near built: farms, solartower, grandstand, solarfarm, cave, base 53 s
+bench     hid 0 | pass starts 1.57 s after the jump | over 15 ms: 17 at 1.64:38 1.68:39 1.72:38 1.76:37 1.78:22 1.80:18 1.83:21 1.87:20 1.88:17 2.24:20 2.28:19 2.59:20 2.62:19 2.93:21 2.96:19 3.28:20 | all: frames 1449 over 8: 22 over 25: 4 over 50: 0 | card behind at start: 309.1 ms | rest frame median 2.4
+pace      hid 0 | pass starts 1.60 s after the jump | over 15 ms: 0 at  | all: frames 1279 over 8: 0 over 25: 0 over 50: 0 | card behind at start: 16.9 ms | rest frame median 2.8
+pace2     hid 0 | pass starts 1.60 s after the jump | over 15 ms: 0 at  | all: frames 1282 over 8: 0 over 25: 0 over 50: 0 | card behind at start: 19.6 ms | rest frame median 2.8
+full      hid 0 | pass starts 1.60 s after the jump | over 15 ms: 14 at 35.60:16 39.87:21 75.22:28 75.24:20 75.26:22 75.28:16 75.32:33 75.33:16 75.35:17 75.37:17 75.38:17 75.40:15 75.47:31 75.50:34 | all: frames 24417 over 8: 426 over 25: 4 over 50: 0 | card behind at start: 19.6 ms | rest frame median 2.8
+errors 0 total 154 s

@@ -1,0 +1,6 @@
+c-d779-out/fly-main1               8-14: 315 14-25: 47 25-50: 2 | 14-25 by place: solarfarm 9, solartower 10, base 12, cliffs 1, grandstand 14, farms 1
+c-d779-out/fly-main2               8-14: 233 14-25: 35 25-50: 0 | 14-25 by place: solarfarm 4, solartower 3, base 14, cliffs 2, grandstand 12
+c-d779-out/fly-far1                8-14: 324 14-25: 139 25-50: 14 | 14-25 by place: cliffs 11, grandstand 50, solarfarm 19, solartower 17, base 35, dam 1, farms 6
+c-d779-out/fly-far2                8-14: 356 14-25: 138 25-50: 13 | 14-25 by place: cliffs 12, grandstand 49, solarfarm 18, solartower 6, cave 1, base 46, farms 6
+c-d784-nuclear-out/fly-base1       8-14: 232 14-25: 135 25-50: 12 | 14-25 by place: solarfarm 6, solartower 81, cave 1, base 31, dam 1, cliffs 5, grandstand 10
+r-d784-land/fly-joined1            8-14: 419 14-25: 198 25-50: 17 | 14-25 by place: cliffs 17, grandstand 52, solarfarm 36, solartower 17, cave 7, base 56, dam 4, farms 9
