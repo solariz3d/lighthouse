@@ -31,8 +31,9 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **D799 LANDS (his yes 13:07; change_d799_all_into_the_hub), after D798:** C the bench `world/land-from-above`, his three roads, the river road; P the drift ground; B the Hall and the Spire, P the paddock; P `land` (one branch, one bake); E `top` (timing again). Only if `top` is GREEN. I judge each road from the air, by path from the board.
 - **A seat free after that:** the dam's power station, power lines, roadside shadows (same file, section 2), shown to him before they land.
 - **D800, the room:** B the push and delete gates and the checkpoint, then the app's two-second beat. The live settings on this PC are not changed while he is away.
+- **Last of the day, his word 13:11: the first Assetto test of the hub** (loop/map_first_assetto_test_2026-12-24.md). A NEW lap, opened only when D798 and D799 are installed and timed and D800 is handed back. Its "Rules on his PC" go whole into every packet, and its READ FIRST list. prove it for the game's folders and settings.
+- O's two pacing lines (leaves.js:20, roadside/index.js:41) go into `one`. A may read one hub before E's timing.
 - **When these are in:** one place in the world's light beside its concept, as a picture; then stop. Nothing is made up to fill a seat.
-- The desert rocks were already on main (30cfb94f).
 - **After a pass has rung Harmonia** a green node handed on again does not ring her: register a fresh graph with one small node, based on the join's commit (D794 `mend`).
 - **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js` and the bench a piece may widen: both scope reds of 12-24 were my short lists.
 - An inject cuts a busy pane's running turn: look at its last row first.
