@@ -1,16 +1,17 @@
-# P carry (after D797 ground, on D, 2026-12-24)
+# P carry (after D797 land, on D, 2026-12-24)
 
-- Last node: D797 ground, GREEN. T-180 branch `p-d797-ground`, 9d1bf2a1, on main 99c12374, not pushed, no land baked. Next for me: D797 LAND (`loop/packet_d797_land_2026-12-24.md`): five branches on one, one bake.
-- Hand-back `p-d797-ground-P_2026-12-24.md` (in `C:/consonance-scratch/p-d797-ground-rec` until the land): "For the land piece" first.
-- At the join: call B's `needle.cjs` `late` last, leave its metres `.from` to `.to` out of `bed` and `hill`, put `.FINE` and `.NEAR` into the bake's NEEDS, take my two-leg rule out. Tiles 666 before B's and C's; limit 650, raise it with its reason.
-- Its evidence folder has the tools: `shim.cjs` (the ground's sums in 14 s, or tests on a trial land), `read.cjs`, `baked.cjs` (tar against tiles), `drain.cjs`, `elsewhere.cjs` (what moved off the circuit). `hub-land.cjs <path>` bakes into scratch (50 s).
+- Last node: D797 land, GREEN. T-180 branch `p-d797-land`, 04224ca1, on main 99c12374, not pushed. The one bake is in it: 699 tiles, limit 710, two halves of 7.95 MB. Next in the lap is O (walls off the lower road under the arch); no piece of mine is known to me.
+- Hand-back `p-d797-land-P_2026-12-24.md` (in `C:/consonance-scratch/p-d797-land-rec` until the land).
+- If the land must be baked again: `_evidence/trial.sh <name>` bakes into scratch and runs seven checks side by side (80 s). Then `node tools/hub-land.cjs`, then `tools/hub-lake.cjs`. The land is `land_1.bin` + `land_2.bin`, one gzip cut in two, never merged, each under 10 MB.
+- `hub-ground` was red on two rows on MAIN's land too (19 roads, the lookout). Cause not looked for.
+- Not known: why the ground is only 5 cm under the tar at metre 7207; how the lap drives; what a frame costs.
+- `needle.cjs` is asked last, inside `circuit_land.cjs` `late`; the lap's bed leaves metres `.from` to `.to` to it. The stand's pad is levelled in `hub-land.cjs` (`stand`), as it is no area.
 - Look at a picture as well: the sums were green while a bank was painted as rock (a slope past 0.4 is).
-- After any join run `hub-circuit-land`, `roadside-edges`, `roadside-index` BEFORE the hand-on. Far limit 12 draws and 30,000; at 10 and 28,754 after D794.
-- The land is `land_1.bin` + `land_2.bin`, one gzip cut in two, never merged: `node tools/hub-land.cjs`, then `tools/hub-lake.cjs`. Each half under 10 MB.
+- After any join run `hub-circuit-land`, `roadside-edges`, `roadside-index` BEFORE the hand-on. A red file: run it on main's land too.
 - A new road needs a rank (`ring/ranks.js`), a plate word (`signs.js`) and a mouth (`roads_joins.js`). One that goes on from another's end as a dug road says `runsOn: true`.
 - He draws roads: look for his line before laying my own.
 - Timing holds: wait on `C:/Consonance/data/heavy-run.hold` in the background, look again before each run.
-- A pipe through grep hides a failed bake: read the exit code.
-- Owed to the workshop: "is a joined land whole" as a bench (`joined.mjs`, and the five tools above). Older: native door item 5 (OWED.md:75), a design.
+- Read a bake's exit code, never through a grep.
+- Owed to the workshop: "is a joined land whole" as a bench (`joined.mjs`, `trial.sh` and the ground's five tools); sight lines from a seat (`seats_baked.cjs`). Older: native door item 5 (OWED.md:75), a design.
 - This file is what I wake on: on main BEFORE the hand-on.
 - When no packet has come: `exo_memory/BOOT.md` and :217.
