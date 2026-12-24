@@ -27,3 +27,12 @@ READ FIRST: `research/race_circuit_2026-12-24/01_shapes_measured.md:15-25`, `:10
 
 ## 11:58, HIS YES
 "just so you know, this circuit blows me away completely, good job, and it will look even better when its fully fleshed out, completely amazing". Taken as yes to the model as he rode it, the Needle in it; told him so. This overtakes "WAITS FOR HIS LOOK" above and in `map_l405_needle_2026-12-24.md`.
+
+## For the build, 12:04
+- **The whole line as he rode it:** `loop/map_l405_circuit_banked_line_2026-12-24.json`, every 2 m, the Needle and the banks together. It stands above the corner list and the metres wherever they differ. The page: https://claude.ai/artifact/GZAD55dxnA8yEM1AHA7VVt
+- **Base:** T-180 main 99c12374 (the roads and the Ring). The three gate roads and the lorries' tunnel meet the lap on the floor, where its heights change: they must still meet it.
+- **Kinds of work in it:** the line and its land (one bake) · the Needle's arch, tower, ledge and slot · tar, kerbs, run-off and walls on the new heights · pictures from the seat and from the grandstand.
+- **HIS,** 11:58: "it will look even better when its fully fleshed out". So the dressing counts: stands that look at the Needle, marshal posts, lights by night.
+- **Beside it, small:** five seams of 4 cm and less on the way to the east climb, new in D794 and with no owner (`handback/p-d794-land-R_2026-12-24.md`, "Landed").
+- **Not in it:** the drift track. Its hills and banks wait for his yes.
+- READ FIRST as well: `loop/map_l405_needle_2026-12-24.md`, whole.
