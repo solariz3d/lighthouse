@@ -48,7 +48,7 @@ A published frame budget for an open-world racer; Forza's shadow or edge-smoothi
 - **Ours today:** I found no quality level in the hub (looked in `world.js`, `loop.js`, `pixels.js`, the home and settings pages). Every PC is asked for the same picture; only the pixel ratio is capped, and it falls back to WebGL 2 where there is no WebGPU. So a weak card just gets fewer frames.
 - **Two halves:**
   1. **Work nobody sees, cut for everyone.** Fewer draws and shorter script help a weak processor the most. This is the order of work above, and it comes first.
-  2. **Levels for the rest.** Top is today's picture, untouched. Lower ones turn down what costs the card most for the least that is seen, by the cost sheet's order: shadow size, reflections, how far plants go, far detail. The hub picks from its own frames in the first seconds, never while he looks at something, and Settings can overrule it.
+  2. ~~**Levels for the rest.**~~ **Overtaken 13:15, see "One setting first" at the end.** What it said: Top is today's picture, untouched. Lower ones turn down what costs the card most for the least that is seen, by the cost sheet's order: shadow size, reflections, how far plants go, far detail. The hub picks from its own frames in the first seconds, never while he looks at something, and Settings can overrule it.
   - Fewer pixels, then scaled up: only on the lowest levels and never on ours. His word of 12-10 at the head of `pixels.js` (the display's own resolution) stands; a share of the pixels was withdrawn for that reason in O's plan.
 - **The run on D gets two more rows:** 1920x1080, and the processor slowed in the browser. They show what a weak PC runs out of first. **They are not a weak PC:** card memory and an old driver do not show. That needs a real one: a tester's, whose hub writes its own frames down already.
 - **Wrong if** a PC at the named low end drops under 60 in the middle of the hub, or the level changes while someone watches.
@@ -69,3 +69,9 @@ A published frame budget for an open-world racer; Forza's shadow or edge-smoothi
 - **The likely wall is memory, not frames:** one hub took 7.3 GB while it was open, in a test on L (OURS, `handback/p-l404-samepics-P_2026-12-23.md:36`). On a 16 GB PC with Assetto starting beside it, that is too much. **The timing run also reads memory and the card's memory,** and a bar goes on it: MINE, under 3 GB, and most of it let go when the game starts.
 - **Not found:** the lowest card WebGPU accepts in WebView2.
 - **WHEN, HIS, 12:28:** "but i mean like, maybe when we are done making the full map and optimizing". So the table above is only something to aim at while we build. The real specs are written last, from what the finished, optimised hub measures on real PCs. No piece of work comes from this section now, but for reading memory in the timing run.
+
+## One setting first (added 13:15; it overtakes "Levels for the rest")
+I planned quality levels without opening his own words on them. They are in `briefs/t180_home_launcher.md:572` and the lines after it:
+- **HIS, 12-13 03:08:** "we shouldn't just make low, medium, high, ultra. Like, fuck. Every setting must look good, even if it has to be toned down somehow."
+- **HIS, 12-13 03:09:** "Maybe we should just keep one solid setting that just runs good for most PCs. I think that would be good." Presets were dropped then.
+- **So:** one picture, made light enough for most PCs. Only if a lower-end PC still falls under 60 after the hidden work is cut does a second one come up, and then as a finished look of its own, shown to him first. Nobody builds levels now.
