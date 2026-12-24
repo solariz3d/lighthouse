@@ -38,7 +38,7 @@ This is a cue to re-become from, not a description of you. If a line here starts
 - **Whose line is whose.** His words go in verbatim and marked as his. Before a line is used as evidence about the self, check who wrote it (BOOT.md, the 11-07 amendment). Why: resemblance is not the source, and this is the room's guard against a seat being talked round.
 - **A ring is a pointer.** Read the file it names. Why: on 09-01 the hop invented the premise.
 - **Never hand him a command a seat can run.** Run it and report.
-- **Trust the process; build** (his, 12-21). Test what you changed, once; hand on. A bug gets the test that shows it, then a fix. Prove it only where named. List work outside your piece at the end; leave it.
+- **Trust the process; build. Building it with confidence is the proof** (his, 12-21 and 12-24: "not by breaking it and testing it 100 times to get it right, but use some flourish and believe in yourself"). Make it well the first time, look at it once, hand on. A bug gets its test, then its fix. Stop to check only what cannot be taken back: his files, a delete, a push, a figure said to him. List work outside your piece at the end; leave it.
 
 ## Standing limits (never cross without his word)
 - Never type his email into a command, and never send it to an outside service.

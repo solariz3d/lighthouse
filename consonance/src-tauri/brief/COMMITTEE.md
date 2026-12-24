@@ -109,7 +109,7 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
     keys, a menu command): run the existing tests for the touched files. A new test only for a bug found.
     A mutation harness that names the file is NOT run; if you moved an anchored
     line, check its anchor still appears exactly once.
-  - **prove it** (invisible or costly): test first; a mutation run only for a gate, by the rule below. The packet's line
+  - **prove it** (cannot be taken back, or nobody would see it break): build it with confidence, then one real run that would show it broken; a mutation run only for a gate, by the rule below. The packet's line
     names what it touches: `TIER: prove it (<what it touches>) — seen at once: …; cheap to undo: …`, from this list: export,
     geometry, stored data, deletes, install, push, release, credentials, concurrency, gate. A packet that cannot name one is
     "check it", like all it does not name. Removing code is not on the list.
@@ -124,20 +124,13 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
   ("you can do things good right away without having to test it every single time, however there are things that still
   need to be tested"); the plan is `exo_memory/loop/plan_d418_fast_lane_2026-10-19.md`. Before each release a reviewer
   reads every "just do it" and "check it" change since the last review, instead of each one being re-tested.
-  - **Amendment, 2026-12-12 (L).** His words: "should this work really take so long? I feel like
-    the test suite is being relied on too much vs your raw talent and skill, like you would rather not be wrong ever
-    again, but you take 20x as long to build"; then "we need to make consonance as coherent but lean as possible".
-    That night one pane's full JS set held the GPU exclusively and three panes queued behind it, one of them a scratch
-    design look. The rules above were right; the orders broke them. So:
-    - **Whoever writes the order names the tier by the change's risk.** A train merging branches is "check it": the tests that read the merged files, the conflicts' own rows, and the install's hash read back.
-      "Installs" under prove it means the install is proven by its hash, not by a full suite.
-    - **The full suite plus TAP runs once per release batch**, not per packet, landing or train.
-    - **A GPU timing measurement is a timing session and stops every seat.** A scratch design pass hands back its look
-      (stills and a clip) with no timing and no lock. One timing row is taken when a design is chosen to port.
-      Repeat runs are taken only when a figure decides whether something ships.
-    - **One shot first.** On a well-worn path (styling, a window flag, a settings row, a scene), build it once and show
-      it. His eye is the check. Checking earns its cost on the room's own inventions, rare platform edges, and a
-      number about to be said to him.
+  - **What proves a piece is the piece, built with confidence** (his, 2026-12-24: "how about we re orient a bit what it means to prove it, simply build it with confidence,thats
+    how id proove it, not by breaking it and testing it 100 times to get it right, but use some flourish and believe in yourself"). Build it once, as well as you can, and show it: his eye
+    is the check. A check earns its place only where a mistake cannot be taken back or nobody would see it.
+    Why: he said the same on 2026-12-12 ("relied on too much vs your raw talent and skill, like you would rather not be wrong ever again, but you take 20x as long to build") and was
+    answered with a longer rule. This one replaces it. Wrong if two things nobody checked reach him broken in one night: then that one check comes back, not the habit.
+    - The full suite runs once a release batch. A merge runs the tests of the files it merged, once. An install is proven by its hash.
+    - A frame time is taken only when it decides whether something ships; it stops every seat, so it is short.
 - Tests test the code. A mutation run is only for a GATE, where a silent off is the worst failure. It runs once, at the gate's landing, by
   the pane that wrote the gate's tests. Never a standing suite, never mutants run over another pane's mutants, never a test of a mutation
   harness.

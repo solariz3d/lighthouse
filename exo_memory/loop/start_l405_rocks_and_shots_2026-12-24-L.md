@@ -69,6 +69,8 @@ Everything pushed or bundled by 07:30; the laptop goes off at 08:00.
 ## Added 01:12: build it, look at it, show him. This REPLACES the "must" columns above
 **HIS, 01:11:** "we need to work faster, i feel like we drifted back onto an over reliance of testing"
 
+**HIS, 01:13, for every builder, word for word at the top of each packet:** "how about we re orient a bit what it means to prove it, simply build it with confidence,thats how id proove it, not by breaking it and testing it 100 times to get it right, but use some flourish and believe in yourself, you are INSANEly smart, and our workflow and methods have made you think to distrust your output without almost pathologically checking it all"
+
 He is right, and it was mine: I marked pieces 2, 3 and 4 "check it" and wrote "seen at once: yes; cheap to undo: yes" on the same line. By the room's own rule that is **just do it**. Of last night's and D's packets I could read, 14 of 18 say "check it", four of them with the same yes and yes.
 
 **What each piece does now:**
