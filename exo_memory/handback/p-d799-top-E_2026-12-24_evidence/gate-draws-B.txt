@@ -1,0 +1,45 @@
+  gate: median 3.5 p95 5.5 longest 285.4; lows 1% 54.34 (18/s) 0.1% 231.15 (4/s); script own 3.2 (with waiting 3.4, tick 0), card 2.95, browser 3.58: the browser between them (script the longer); halves 3.6,3.5; 697 draws, 4.54 M; card load 80 % at 2782
+     224 draws 1.790 M  desert / desert-land
+      29 draws 0.062 M  road: the north rim
+      23 draws 0.306 M  desert / wild-creosote
+      23 draws 0.818 M  desert / wild-bursage
+      20 draws 0.170 M  desert / wild-joshua
+      17 draws 0.032 M  road: the north descent
+      15 draws 0.123 M  desert / wild-grass
+      14 draws 0.027 M  road: the north-east road
+      10 draws 0.006 M  desert / aqueduct-far-concrete
+      10 draws 0.007 M  desert / cliffs-far-
+       9 draws 0.050 M  hub-roof
+       9 draws 0.017 M  road: the spur road
+       8 draws 0.016 M  road: rim road
+       7 draws 0.000 M  desert / aqueduct-far-glass
+       7 draws 0.013 M  road: the east climb
+       6 draws 0.002 M  desert / area-farms
+       6 draws 0.001 M  desert / motel-stops-neon
+       6 draws 0.015 M  desert / desert-river
+       5 draws 0.128 M  desert / wild-near-pebble
+       5 draws 0.001 M  desert / area-dam
+       5 draws 0.005 M  road: town, back street
+       5 draws 0.000 M  SSR [ Blur Level  ]
+       4 draws 0.022 M  desert / wild-near-joshua
+       4 draws 0.002 M  desert / motel-kit-glow
+       4 draws 0.000 M  desert / roadside-far
+       4 draws 0.008 M  road: behind the stands
+       4 draws 0.005 M  road: the road north
+       4 draws 0.003 M  road: town, middle street
+       4 draws 0.004 M  road: town, west curl
+       4 draws 0.005 M  road: to the north rim
+       3 draws 0.052 M  desert / wild-near-creosote
+       3 draws 0.178 M  desert / wild-near-bursage
+       3 draws 0.006 M  desert / aqueduct-concrete
+       3 draws 0.011 M  desert / cliffs-far-rock
+       3 draws 0.003 M  desert / high-channel-far-concrete
+       3 draws 0.000 M  desert / stand-far-kit-glow
+       3 draws 0.006 M  road: gate track
+       3 draws 0.005 M  road: up the river
+       3 draws 0.005 M  road: to the dam
+       3 draws 0.003 M  road: town, in from the ring
+gateB: 2560x1440 at 2026-12-21T12:00:00, 14 installed cars, drawn at 2560x1440; open in 134.3 s
+  gate: median 3.5 p95 5.5 longest 285.4; lows 1% 54.34 (18/s) 0.1% 231.15 (4/s); script own 3.2 (with waiting 3.4, tick 0), card 2.95, browser 3.58: the browser between them (script the longer); halves 3.6,3.5; 697 draws, 4.54 M; card load 80 % at 2782
+  memory, open: page 2356 MB (its card 0), drawing process 6315 MB, card held by it 3312 MB, whole card 6662 MB; script heap 1643, pictures 1115, shapes 50
+  memory, end:  page 2370 MB (its card 0), drawing process 6362 MB, card held by it 3298 MB, whole card 6902 MB; script heap 1660

@@ -1,0 +1,23 @@
+# E's carry (written 2026-12-24 17:26, D799 top handed on, HOLD)
+
+## Open and mine
+- **D799 `top`: HOLD at the gate,** 2.6 to 3.25 ms: 73 road strips and 93 land tiles, 0.3 ms each, not seen from there. The mend is in `outside/landdraw.js`, advised to P, not built. After it: one gate run by `e-d799-top-out/gateoff.sh`. Hub and drive hold.
+- **For the second speed pass:** `walk`, `slow`, `night`, the main-road drive, the drift track again with memory. Five places read 0.1 slower with the map: not traced.
+- **D801 `dishes` handed on** (`e-d801-dishes` ed3b3993). Not looked at: the change at 420 m, with the cave and airfield loaded, on D799's land.
+- **D803 `farcars` handed on** (`e-d803-farcars` 1900f189): the drive 4.95 to 4.2 ms.
+- **From before:** nobody has driven the east link (D794, D797); the west climb's joint has the same swap; the east climb's ledge has no rail (as of L405); D792 waits on his walk's log; D790's hand-on only on D; D781: my pick is a.
+- **Owed to the workshop:** road joints and a land's heights (`e-d797-out`); a thing enlarged on and off (`e-d803-out/farlook.cjs`). Paid: the table of tours (`tours.js`), a part hidden and timed (`tour.js --off`).
+
+## Traps that caught me
+- Triangles are not the cost where script is the limit: draws are, about 4 µs each. The land's triangles had been cut and the gate still lost 0.65 ms.
+- To name what costs: list the draws by part on both sides, then hide each part in one opening. Two short runs settle it.
+- Ask the chair what decides before queueing: four seats waited on my list of 16.
+- A tour ends itself at 345 s, and an opening with the map takes 136: at most seven held places, or one held place and two lines.
+- To stop my own queue and not its run: end the outer bash by its process id, never the tree.
+- The pinned carry can be older than my last work: look for the newest `*_evidence/carry.md` in my own rec worktrees, and the board.
+- Read the hold file with the Read tool before EVERY command; Bash, Grep and git are processes.
+- In December the south wall shades the north side of the narrow way at noon.
+- The hub's lens is 30 degrees, on foot 67.7, the timings 55.
+- Exit 0 is not a pass: look at the picture.
+- T-180 files are CRLF on disk. No Python on D.
+- The map gate reads from the packet's BASE: a branch built on another unlanded one needs that one's new files in its MAP.md lines too.

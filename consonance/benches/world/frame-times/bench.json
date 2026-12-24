@@ -51,7 +51,7 @@
     "Run the sheet with a planted cost once in a session: a sheet that cannot show a cost of known size says nothing by its table.",
     "Frames running are what this machine does at this size, not his. The lanes and a change beside the page end themselves after five and a half minutes.",
     "The hub as he meets it, from its first second, and what makes it stop: felt.js beside run.js, by its own command.",
-    "The hub's own loop at each place, one walk, one drive, 1 % and 0.1 % lows, the memory of the page and of the card, and another program's bursts beside the frames: tour.js beside run.js, by its own command."
+    "The hub's own loop at each place, one walk, one drive, 1 % and 0.1 % lows, the memory of the page and of the card, and another program's bursts beside the frames: tour.js beside run.js, by its own command. It can also say which part makes a place's draws (--list) and time the place with a part hidden (--off); tours.js sets a folder of such runs before beside after."
   ],
   "variations": [
     { "id": "one-checkout", "what": "how a checkout does now, against the bars", "set": { "checkouts": "worktree" }, "job": "p-l361-stutter-E_2026-12-12.md: the turn of the ring" },
