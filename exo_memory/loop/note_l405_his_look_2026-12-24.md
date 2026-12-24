@@ -59,3 +59,5 @@ He drew on draft 2 (`his Screenshots folder, 12-24 04:29`). His words, whole:
 - 05:04: "bc then you cant even see it driving by"
 - 05:06: "but the map with the new roads, what about the old systems it connected to in my screen shot literally as it was? you removed them from that pic"
 - 05:08: "the drawing, you sharpened the hairpins"
+- 05:12, told him: the try build is in (installed 05:07:47, sha256 97a56e23…, F7 on Drive). 05:14: the hidden canyon, whole, is on The Roads.
+- The ring's red shape: he drew his rim roads on the map that has it (04:57) and wants the old roads there "literally as it was" (05:06). I read that as his yes to the ring's new line.
