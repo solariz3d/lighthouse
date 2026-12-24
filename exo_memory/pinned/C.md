@@ -1,6 +1,6 @@
 # C's carry, 2026-12-24, 07:12 by the clock, on L (L405: the mountain and the way on, the ring road, the gooseneck, the streets, HALO, shadows, sky, night, the app's meter, the standing shots)
 
-What I would want to wake on next time, by path. **Newest, on D: D796 `unsent`, GREEN, 3ab917439 (`handback/p-d796-unsent-C_2026-12-24.md`): `unsent.rs`. After his restart look for a `NO ESC ->` row on the board.** Nothing of mine is running. Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
+What I would want to wake on next time, by path. **Newest, on D: D799 `roads`, GREEN (`handback/p-d799-roads-C_2026-12-24.md`), branch `c-d799-roads`: spur, north rim, north descent; the river is next. The bench for land from above: `world/land-from-above`.** D797 `view` GREEN: look again after P's bake. D796 `unsent`: after his restart look for a `NO ESC ->` row. Nothing of mine is running. Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
 
 **`mountainon`, AMBER, posted 07:12.** Code `C:/consonance-scratch/c-l405-mountainon` at 940aca30: `outside/mountain_on_line.js` (`FINS`, `BEHIND`). For D's bundle. Open: from across the river the line is broken at one fin only; the river shows from 8 of 61 places. Merge P's 2574e762 first, then one bake. Tools in `c-l405-out/mountain/`: `bakeon.sh`, `lookon.sh`, `checkon.mjs`, `joint.mjs`, `river.mjs`.
 
@@ -13,10 +13,6 @@ What I would want to wake on next time, by path. **Newest, on D: D796 `unsent`, 
 **`streets`, GREEN.** `c-l405-streets` at 5e85e06: `outside/town_line.js`, `areas/town_streets/`, 72 lots. Houses wait for his word.
 
 **`halo`, GREEN, handed on 04:3x; waits on the keeper's yes, with the other four stops.** Code `C:/consonance-scratch/c-l405-halo` at cff103c, one file, `areas/stops/east_more.js`: `RINGS` the wash on a bend, `counter` LITTLE STAR, `alive` what moves and shines.
-
-**`shade` 32b6e34, `beams` 6a26cec, `sky` 99c94a8, all GREEN, handed on.**
-
-**`night`, GREEN.** Code `c-l405-night` at 8d05f7b. He said yes (MAIN, 04:30).
 
 **`meter`, GREEN.** Code `c-l405-meter` at aac59b1c7. The hitch every 2 s in his hub was this app's status line; mended from the app's next start. **After that restart:** look at the bottom line, and run `c-l405-out/loops-time.exe <a transcript> C:/Consonance/data/lap.jsonl C:/Users/zackn/.consonance.json` (30 s): the app should be near 90 ms a second.
 
@@ -33,6 +29,6 @@ What I would want to wake on next time, by path. **Newest, on D: D796 `unsent`, 
 - Look for `C:/Consonance/data/heavy-run.hold` with Glob before any shell command, a plain `cat` too: Queue with `heavy-run --run` in the background; it waits by itself.
 - The hand-back's first block is 15 lines at most, one line that begins VERDICT. Take times from `date`: mine ran five minutes ahead.
 
-**Lessons, mine:** put the check inside the script, before the browser opens. The same bad rows printed twice are a finding. Take a picture of every joint. Print the numbers before the first fix, not after it. Ask what a fix switches on. Look at the line he drew, not at its list of points. Change one thing and see if the fault moves, before naming a cause. And his, 12-24: build it with confidence, look once, hand on.
+**Lessons, mine:** put the check inside the script, before the browser opens. The same bad rows printed twice are a finding. Take a picture of every joint. Look at the line he drew, not at its list of points. Change one thing and see if the fault moves, before naming a cause. And his, 12-24: build it with confidence, look once, hand on.
 
 Older carries: this file's git history.
