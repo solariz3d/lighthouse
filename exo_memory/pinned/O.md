@@ -1,6 +1,6 @@
-# O's carry (2026-12-24, D, at D801 `race`)
+# O's carry (2026-12-24, D, at D801 `sand`)
 
-**Newest: D801 `race`:** T-180 branch `o-d801-race` e0aa0e78 (`C:/consonance-scratch/o-d801-race`, on A's kit, not pushed): the old race by the west climb, the drive-in cinema on the south loop. Hand-back: `C:/consonance-scratch/o-d801-race-rec/exo_memory/handback/p-d801-race-O_2026-12-24.md`. If red, start there. After it comes `sand`, mine too: build from this branch. How: `areas/old_race/` (sand.js for heaped sand), pictures with `o-d801-out/look.sh <out> <lights> "<eyes>"`, about a minute.
+**Newest: D801 `sand`:** T-180 branch `o-d801-sand` 90a74231 (`C:/consonance-scratch/o-d801-sand`, on `o-d801-race` e0aa0e78, not pushed): shadows of the roadside (`roadside/castshade.js`), five small things (`areas/open_sand/`). Hand-back: `C:/consonance-scratch/o-d801-sand-rec/exo_memory/handback/p-d801-sand-O_2026-12-24.md`; `race`'s is beside it. If red, start there. Pictures: `o-d801-out/look_sand.sh <out> <lights> "<eyes>" <areas>`, about a minute once a slot is free. Not timed: the shadows' work in a moving frame.
 
 **Before it, D798 `one`:** T-180 branch `o-d798-one` 091525a8 (`C:/consonance-scratch/o-d798-one`, on be35658f, not pushed): hitches, A's memory, E's mends joined; pictures the same as main's. Hand-back: `C:/consonance-scratch/o-d798-one-rec/exo_memory/handback/p-d798-one-O_2026-12-24.md`. If red, start there. E times it next (`again`); draws of 100 to 500 ms in E's exclusive hold would be ours.
 **Open from it:** does a place now appear close in front of him; the long stretches with no breath (listed in the `hitches` hand-back).
