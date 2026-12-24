@@ -322,6 +322,44 @@
       "tests": [
         "app/test/world-desert.test.js"
       ]
+    },
+    {
+      "id": "mirror",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_l405_mirror_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-mirror-A_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "shade",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l405_shade_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-shade-C_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
     }
   ],
   "edges": [],
