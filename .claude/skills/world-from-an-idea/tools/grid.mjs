@@ -1,0 +1,6 @@
+// heights on a grid: node grid.mjs <x from> <x to> <z from> <z to> <x step> <z step> : the ground in metres, x and z counting down
+// From the librarian's map tools of 2026-12-24 (rough, made for one world). It reads only: nothing in the builder is changed; it writes only the output file named on its command line.
+import fs from 'node:fs'; import zlib from 'node:zlib'; import { pathToFileURL } from 'node:url';
+const ROOT = process.env.T180_BUILDER; if (!ROOT || process.argv.length < 8) { console.error("usage: T180_BUILDER=<builder> node grid.mjs <x from> <x to> <z from> <z to> <x step> <z step>   (x and z count down, so from is the larger)"); process.exit(1); }
+const REPO = ROOT, L = await import(pathToFileURL(REPO + '/app/home/world/outside/land.js').href), raw = zlib.gunzipSync(fs.readFileSync(REPO + '/app/home/world/outside/land.bin')), land = L.parseLand(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
+const [xa, xb, za, zb, dx, dz] = process.argv.slice(2).map(Number); let h = '      z'; for (let x = xa; x >= xb; x -= dx) h += String(x).padStart(6); console.log(h); for (let z = za; z >= zb; z -= dz) { let r = String(z).padStart(7); for (let x = xa; x >= xb; x -= dx) r += land.at(x, z).toFixed(0).padStart(6); console.log(r); }

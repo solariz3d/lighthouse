@@ -1,0 +1,11 @@
+// a line over the land: its length, where it goes through rock (ground above 45 m), the ground every 250 m, and how near it comes to the mirror field and the panel farm
+// From the librarian's map tools of 2026-12-24 (rough, made for one world). It reads only: nothing in the builder is changed; it writes only the output file named on its command line.
+import fs from 'node:fs'; import zlib from 'node:zlib'; import { pathToFileURL } from 'node:url';
+const ROOT = process.env.T180_BUILDER; if (!ROOT || !process.argv[3]) { console.error("usage: T180_BUILDER=<builder> node loop2.mjs <points.json: [[x,z],..]> <out.json>"); process.exit(1); }
+const loop = JSON.parse(fs.readFileSync(process.argv[2]));
+const R = ROOT + '/app/home/world/', at = (p) => import(pathToFileURL(R + p).href), L = await at('outside/land.js'), NET = await at('outside/network.js'), raw = zlib.gunzipSync(fs.readFileSync(R + 'outside/land.bin')), land = L.parseLand(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
+const c = NET.curve(loop, 10); let s = 0, inCut = 0, k = -1e9, o = [], cuts = [], open = null; for (let i = 1; i < c.length; i++) { const d = Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]); s += d; const y = land.at(c[i][0], c[i][1]); if (y > 45) { inCut += d; open ??= [s, c[i]]; } else if (open) { cuts.push([Math.round(open[0]), Math.round(s), open[1].map(Math.round), c[i].map(Math.round)]); open = null; } if (s - k > 250) { k = s; o.push(`${Math.round(s)}:${y.toFixed(0)}`); } }
+console.log('length', Math.round(s), 'through rock', Math.round(inCut), JSON.stringify(cuts)); console.log(o.join(' '));
+const A = (await at('areas/plan.js')).AREAS, m = c.reduce((b, q) => Math.min(b, Math.hypot(q[0] - A.solartower.x, q[1] - A.solartower.z) - 1446), 1e9); console.log('least to the mirror fence', m.toFixed(0));
+const F = A.solarfarm, h = F.heading * Math.PI / 180; let pv = 1e9; for (const q of c) for (const sg of [1, -1]) { const dx = q[0] - F.x, dz = q[1] - F.z, u = Math.abs(dx * Math.cos(h) + sg * dz * Math.sin(h)) - 820, v = Math.abs(-sg * dx * Math.sin(h) + dz * Math.cos(h)) - 620; pv = Math.min(pv, Math.hypot(Math.max(0, u), Math.max(0, v))); } console.log('least to the panel farm footprint', pv.toFixed(0));
+fs.writeFileSync(process.argv[3], JSON.stringify({ loop, feet: [] }));
