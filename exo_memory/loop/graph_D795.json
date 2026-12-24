@@ -23,7 +23,9 @@
         "exo_memory/handback/p-d795-*",
         "exo_memory/handback/p-d795-*/**/*.js*",
         "exo_memory/map/B.md",
-        "exo_memory/pinned/B.md"
+        "exo_memory/pinned/B.md",
+        "app/test/roadside-ring.test.js",
+        "consonance/benches/world/frame-times/cost.js"
       ],
       "tests": []
     }

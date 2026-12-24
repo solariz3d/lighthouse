@@ -2,6 +2,8 @@
 
 LAP: D795 — ringlight
 TIER: check it — seen at once: yes; cheap to undo: yes
+
+**Sent a second time, 11:40: build nothing, time nothing.** Your work stands as handed back (4e1f5aec). The scope red was this packet: `app/test/roadside-ring.test.js` and `frame-times/cost.js` are on your list now. Yours is the map red only: in the hand-back, under the heading `## MAP.md lines for Harmonia`, one line for each new file, `- \`path\`: what it is`. Commit it in `b-d795-ringlight-rec` and hand on again. The landing still waits for his yes to the pair.
 SPLIT: B alone on the Ring; P, E and O the roads (D794); A the finder and C the unsent orders (D796).
 
 ## His words
