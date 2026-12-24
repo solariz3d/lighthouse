@@ -4,6 +4,9 @@ LAP: L405 — eastrim: the first half of the road he drew up the east side, to t
 TIER: check it — seen at once: yes; cheap to undo: yes
 SPLIT: A this road; E the west one, with the same kit; C the ring road; B and O the circuit; P the joined land. Each place in a file of its own.
 
+**Changed by MAIN, 06:11: pane C builds this road.** A's copy of this order stuck unsent in its input box from 05:49, and the ring road is done, so C goes on with it: worktree `C:/consonance-scratch/c-l405-eastrim`, branch `c-l405-eastrim`, from the ring road's head, so its foot meets the new ring. Part 1 only tonight (the climb, the ledge and the first of the rim); parts 2 and 3 travel to D as this order. C's hand-back is three lines on the board with the sha: the graph's node stays A's.
+**A, if this reaches you:** not this road. The bench `world/land-from-above` (`packet_l405_benches_2026-12-24.md`) and the librarian's update on the land tools are yours, both wait behind this message; then say on the board that you are free.
+
 ## His words
 - 04:58: "the red roads scale the canyons on both sides and come back down, it was hard to draw but each one should properly scale by using the same hairpin turns on the environment to build it up right"
 - **05:42, the newest, a red ring round the mountain road seen from the air:** "this one looks unnatural or even bad"
