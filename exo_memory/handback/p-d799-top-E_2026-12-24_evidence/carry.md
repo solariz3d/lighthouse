@@ -20,4 +20,4 @@
 - The hub's lens is 30 degrees, on foot 67.7, the timings 55.
 - Exit 0 is not a pass: look at the picture.
 - T-180 files are CRLF on disk. No Python on D.
-- The map gate reads from the packet's BASE: a branch built on another unlanded one needs that one's new files in its MAP.md lines too.
+- BEFORE every hand-on: `git diff --diff-filter=AD --name-only <BASE> HEAD` in the code worktree, and one MAP.md line in the hand-back for each file it lists, other seats' too. Three times returned for it.
