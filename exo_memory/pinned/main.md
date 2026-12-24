@@ -24,9 +24,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Read main's newest commit AND the queue just before registering: his word has changed a map while I wrote.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 
-## State, 12-24 06:50 L (L405; the machine goes off at 08:00)
+## State, 12-24 07:28 L (L405; the machine goes off at 08:00)
 - **Read first:** loop/handoff_chair_2026-12-24-L.md (every branch, its sha, what waits for him), then handback/p-l405-landing-R_2026-12-24.md (what is on main, in the bundle, installed), then loop/note_l405_his_look_2026-12-24.md (his answers).
-- **His answer 06:28 to all seven pages:** roads, race circuit, the five stops, rocks, idle shots YES. The Ring: design nearly right, light and materials NO; off on main until his yes. 06:38: he wishes the world looked as good as the concept renders; the librarian is on the light.
+- **His answer 06:28 to all seven pages:** roads, race circuit, the five stops, rocks, idle shots YES. The Ring: its light redone from his 07:04; his 07:17 "85% there". Off on main until its frame is timed and he says put it in (b-l405-roaddark e9cb2a23 first).
+- **On main and installed on L:** 30cfb94f. **First on D: his new roads of 07:22** (loop/map_l405_his_new_roads_2026-12-24.md), eastlink and townlink at once.
+- His 07:09: the look has to be carried over to Assetto, "doesnt need to be exact, just both good": put it in the shapes and pictures, not only in our engine.
+- In a landing the build and the last look start when the tip stands; nothing waits on the suite but the push. Two runs started from a folder outside git count as one tree in heavy-run and block each other: start each in its own checkout.
 - **Waits for his look: the Needle**, the circuit's part to remember. Nobody digs before it.
 - **Orders make the test creep (his 03:30):** no test named, one look, aim within 30 minutes or split; Harmonia runs the suite once. Pictures name the bench `world/map-stills`; no loose shoot script (his 05:44, 05:50).
 - **Picture from the air at a slant first** for any road on a wall: it decides.
