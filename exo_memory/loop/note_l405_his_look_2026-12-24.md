@@ -116,3 +116,6 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 ## 06:53, his road was not on the big map
 - "you didnt add my ROAD! the thick red one that overlaps over the label river". True of the map of every road on The Roads: his line was in the 3D model and with C, and the big map still drew the old ladder. Mine: I had it on my list as "redraw later" and sent him the page first. On the map since 06:54, both the way round the top and his line to the east rim road.
 - The mountain road as built (C, `c-l405-mountain`), before and after, stands first on that page. Waits for his look.
+
+## 06:56, the Ring's new water, stone and lamps on his page
+- The Ring (page), rebuilt round B's pictures of 75f8ab9a: concept beside built by day and by night, and before and after by night. The older pictures are off the page. Waits for his look. The day pictures are at half the game's exposure, and the page says so; B's brighter ones replace them.
