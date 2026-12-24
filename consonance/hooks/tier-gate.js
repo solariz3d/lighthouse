@@ -94,7 +94,7 @@ const HARNESS = [
   ['a full suite', /\b(?:full|whole|entire)\s+(?:test\s+)?suite\b/i],
 ];
 // what neither may carry since ONE_RUN_SINCE. A line that names a bug may name its test: that is the one new test a builder writes
-const TEST_RUN = [['a test run', /\b(?:re-?)?runs?\b[^.;]*\btests?\b/i], ['a test file', /\b[\w-]+(?:\.test|\.spec|_test|_mutation)\.(?:js|cjs|mjs|ts|rs|py)\b/i]];
+const TEST_RUN = [['a test run', /\b(?:re-?)?runs?\b(?:(?!\bno\b)[^.;])*\btests?\b/i], ['a test file', /\b[\w-]+(?:\.test|\.spec|_test|_mutation)\.(?:js|cjs|mjs|ts|rs|py)\b/i]];
 // Amended 11:4x (his 11:40, "we cant let it erode our build quality over time"): UNDER-tiering is refused too. A just-do-it or check-it packet whose
 // named files or subject touch a prove-it area is refused with the area named. [area, in the body (paths and the few phrases specific enough to
 // name a file), in the subject (the title line), what an Amended TOUCHES line must say to name it]. The body is read for paths only, never for the

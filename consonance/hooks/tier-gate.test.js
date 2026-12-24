@@ -1260,6 +1260,7 @@ test('since 12-25 a packet that is not prove it orders no test run; a bug\'s own
   assert.strictEqual(at('2026-12-25', CHECK, '- run the touched files\' tests'), 'deny');
   assert.strictEqual(at('2026-12-25', CHECK, '- the bug: a.test.js shows it, then the fix'), 'allow');
   assert.strictEqual(at('2026-12-25', CHECK, '- build the button and use it once'), 'allow');
+  assert.strictEqual(at('2026-12-25', CHECK, '- builders write and run no tests'), 'allow', 'an order that forbids tests is not one that asks for them');
   assert.strictEqual(at('2026-12-25', PROVE, run), 'allow');
   assert.strictEqual(at('2026-12-24', CHECK, run), 'allow');
 });
