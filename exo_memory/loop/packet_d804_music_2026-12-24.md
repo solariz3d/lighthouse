@@ -4,6 +4,8 @@ LAP: D765 — music (graph D804)
 TIER: check it — seen at once: yes; cheap to undo: yes
 SPLIT: B alone.
 
+**Second delivery, 17:10: the music is built and stands. Build nothing here.** The red was the graph's allow-list, which left out `src-tauri/tauri.conf.json`; it is mended and registered again. Call `hand_on` once more with `C:/consonance-scratch/b-d804-music-rec/exo_memory/handback/p-d804-music-B_2026-12-24.md`, unchanged.
+
 ## His words
 13:41 today: "then the music idea with the speakers reverbing around the hub, maybe it auto routes spotify if you have it on the hub and on your desktop at once, i had the idea of also uploading some of the songs i have made. but first i just want the sythesized engine sounds and reving" (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_sound_into_the_hub_2026-12-24.md). The engines are on main, yours; this is the "then". 12-23, 14:13: "real speakers being placed down that emit sound that reverberates around the space" (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_soundscape_2026-12-23-D.md).
 

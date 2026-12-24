@@ -1,0 +1,78 @@
+{
+ "lap": "D805",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "a65008508ad953475b04120e38f719a57dcb759c",
+  "C:/Users/nname/Desktop/lighthouse": "ce140cd26ddd7d9a2a58f0d8ec6ddd79554382d4"
+ },
+ "nodes": [
+  {
+   "id": "join",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d805_join_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d805-join-A_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "app/home/world/assets/**/*.bin",
+    "app/home/world/assets/**/*.dds",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/world/land-from-above/*.js*",
+    "consonance/benches/world/frame-times/*.js*",
+    "exo_memory/handback/p-d805-*",
+    "exo_memory/handback/p-d805-*/**/*.js*",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "yard",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d805_yard_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d805-yard-P_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "app/home/world/assets/**/*.bin",
+    "app/home/world/assets/**/*.dds",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/world/land-from-above/*.js*",
+    "consonance/benches/world/frame-times/*.js*",
+    "exo_memory/handback/p-d805-*",
+    "exo_memory/handback/p-d805-*/**/*.js*",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
