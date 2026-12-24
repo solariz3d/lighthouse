@@ -4,6 +4,8 @@ LAP: D775 — halves: which of four merged pieces makes the new 50 to 71 ms fram
 TIER: prove it by flight (it goes to main and is installed) — seen at once: yes; cheap to undo: yes
 SPLIT: alone with the machine for the flights. The others work on branches and run nothing in your holds. The authors (list, patch: C; lines: E; step: O) answer on the board.
 
+**Second registration, 18:30: the same work, go on where you are.** You found it: the wild plants' one shader (ef9b44e, in `opening`), none of the four I suspected. Your list now holds its file. The author who reads the mend is O. The other pieces and the rest of `opening` stay as they are.
+
 ## His words
 12-23 13:16: "it runs smoother in the hub for sure. but lags when i noclip around, even tho players cant do that, i still want it to be smooth" (`exo_memory/loop/start_hub_pack_1_2026-12-23-D.md`, "Added 13:16"). 04:14: "what is taking so long btw, over relying on tests again there is no way?"
 
@@ -27,8 +29,8 @@ Your seat's trial of near, opening and plants had one such frame; that leaves `l
 The merges on main: list 7d7ee65, plants fda9939, patch 5fcc9ba, lines 8827613, near 1720297, step 68db707, opening 9bb0ede. Later ones may stand on earlier ones (`plants` on `list` in `kit/green.js`, `opening` on `step` in `loop.js` and `world.js`): building the halves up from 200fe70f9 may be cleaner than taking them out.
 
 ## Yours
-The files of the four pieces: `app/home/world/kit/*.js`, `kit/README.md`, `themes/og.js`, `areas/index.js`, `areas/lines/*.js`, `areas/nuclear/index.js`, `areas/plan.js`, `loop.js`, `world.js`, and their tests as those merges changed them.
-The gate runs, by these names: `app/test/world-loop.test.js`, `app/test/hub-areas.test.js`, `app/test/hub-power.test.js`. Run them before you hand on. If taking a piece out changes one of them, say which rows went and why.
+The files of the four pieces: `app/home/world/kit/*.js`, `kit/README.md`, `themes/og.js`, `areas/index.js`, `areas/lines/*.js`, `areas/nuclear/index.js`, `areas/plan.js`, `loop.js`, `world.js`, and their tests as those merges changed them; `app/home/world/hub/garden_wild.js`, `app/home/world/hub/garden_wild_grow.js` if the mend needs it. Your changelog line goes on the branch: `CHANGELOG.md`, and `MAP.md` if a file is new.
+The gate runs, by these names: `app/test/world-loop.test.js`, `app/test/hub-areas.test.js`, `app/test/hub-power.test.js`, `app/test/hub-opening.test.js`, `app/test/hub-wild.test.js`. Run them before you hand on. If taking a piece out changes one of them, say which rows went and why.
 
 ## How to work
 - Code: worktree `C:/consonance-scratch/b-d775-halves`, branch of that name, from `C:/Users/nname/Downloads/t180-fresh` at e25878b (main). That checkout itself is never built in. Trials in detached worktrees of your own; remove them after. The hand-back in `C:/consonance-scratch/b-d775-halves-rec`, from `C:/Users/nname/Desktop/lighthouse` at 9548ba270. Named paths; all committed or removed before you hand on; logs in `C:/consonance-scratch/b-d775-out/`.
