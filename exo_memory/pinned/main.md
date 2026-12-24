@@ -24,17 +24,16 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Read main's newest commit AND the queue just before registering: his word has changed a map while I wrote.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 
-## State, 12-24 11:00 D (three laps running; ask the board before believing this)
-- **Read first:** loop/start_from_L_2026-12-24-D.md (the seven pieces and the seams), then loop/handoff_chair_2026-12-24-L.md, then loop/note_l405_his_look_2026-12-24.md (his answers).
-- **D794, his roads** (graph_D794.json): eastlink E GREEN (9e22d80d); ground P (townlink and the two red ground rows) and gates O (the circuit's roads) working; then P's join makes the one bake, then Harmonia. At the join P raises the tile number (633 against 600) and starts the solar farm's dirt road from eastlink. Not looked at yet: the west climb's foot, the hairpin from the seat.
-- **D795, the Ring's light:** B working. Off on main until its frame is timed and he says put it in (his 07:17 "85% there").
-- **D796, the room's hands:** finder A GREEN; unsent C working (Rust delivery, prove it; live only at his next restart, which he does himself).
-- **After D794 lands:** spur, north with northfoot, each by its slant picture first. Not now: the drift circuit (he draws it), the way on over the river (his choice).
-- Every new road needs hub/roads_joins.js on its allow list, and ring/ranks.js beside it (E's red, 12-24). Re-registering sends working roots their packet twice: the packet says "if handed on, build nothing".
-- T-180 base 30cfb94f; L's branches (l-l405/*) never go to the public repo.
+## State, 12-24 12:10 D (one lap running; ask the board before believing this)
+- **Landed and installed on D (11:53):** D794 his roads, D795 the Ring's light, on T-180 main 99c12374. D796 is on lighthouse main; its alarm goes live at his own restart.
+- **D797, the race circuit with banks, hills and the Needle** (his yes 11:58; graph_D797.json, map_l405_circuit_banked_2026-12-24.md): six at once: line O, needle B, ground P, seams E, view C, lights A; then P's `land` (the one bake), then O's `finish` (walls, pictures), then Harmonia by packet_d797_landing_2026-12-24.md. Tests already red on 99c12374: hub-ground 1, 6; hub-land 5; hub-network 3, 11; hub-roadside 12 (E mends five of its places); world-lie 3, 4.
+- **Behind it:** the drift track (the librarian has it with him, waits for his yes); spur, north with northfoot, each by its slant picture first. The way on over the river is his choice.
+- **After a pass has rung Harmonia** a green node handed on again does not ring her: register a fresh graph with one small node, based on the join's commit (D794 `mend`).
+- **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js` and the bench a piece may widen: both scope reds of 12-24 were my short lists.
+- An inject cuts a busy pane's running turn: look at its last row first.
+- L's branches (l-l405/*) never go to the public repo.
 - His 07:09: the look has to be carried over to Assetto, "doesnt need to be exact, just both good": put it in the shapes and pictures, not only in our engine.
 - In a landing the build and the last look start when the tip stands; nothing waits on the suite but the push. Start each heavy run in its own checkout.
-- **Waits for his look: the Needle**, the circuit's part to remember. Nobody digs before it.
 - **Orders make the test creep (his 03:30):** no test named, one look, aim within 30 minutes or split; Harmonia runs the suite once. Pictures name the bench `world/map-stills`; no loose shoot script (his 05:44, 05:50).
 - **Picture from the air at a slant first** for any road on a wall: it decides.
 - After a graph delivery, **or after a seat went fresh**, no inject until the pane has written a row of its own: the Esc puts the packet or the wake line back in its box. Look at its last row on the board first.
