@@ -135,3 +135,7 @@ The picture is VISITORS by night with a red ring round the wall painting and the
 ## 07:18, on The Roads
 - The east road's first climb (E, 81ae4a2f), from the air, from the south and from the seat, and on the big map as built. Its foot joins no road; not in this build. The round bends (P, 2574e762), in this build. Both wait for his look.
 - Not shown: the way over the river (C, 940aca30). From across the river it is one pale line along the wall, and the water shows from 8 of 61 places. Open for D: lower the gorge's steps, or a stop at a fin's tip.
+
+## 07:17, his look at the Ring's new light
+- "the lighting looks a lot better, id wager like 85% there". The direction stands. Not a word yet on putting it in the build: its frame is not measured, so that question goes to him with the figure.
+- **The missing 15 in a hundred, as I see it beside the concept (mine, not his; ask him with a picture, not a list):** palm shadows as streaks and not blots; the polish on the marble, a long bright line down its sunlit edge; heavier water in the jets; cliffs behind with less haze over their colour; his own cars.

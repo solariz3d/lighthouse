@@ -12,7 +12,7 @@
 7. **The librarian's memory, four files** and their index lines, in tonight's private bundle: `ship-the-built-exe`, `map-states-requirement-and-prior-art`, `tests-when-we-find-a-bug`, `workshop-is-part-of-the-room`.
 
 ## Where his word stands
-All of it, page by page, in his own words: `loop/note_l405_his_look_2026-12-24.md`. Open with him when this was written (07:00): **the Ring's new light, redone 07:15 from his 07:04** (yes or no), **the Needle** (yes or no), how try build 3 drives, two test lines in his own `~/.claude/CLAUDE.md` (:6 and :10, proposed in `librarian/2026-12-24.laptop.md`, 03:30), and whether the hub should hold the hour it opens at.
+All of it, page by page, in his own words: `loop/note_l405_his_look_2026-12-24.md`. Open with him when this was written (07:00): **the Ring's new light**: 07:17 "the lighting looks a lot better, id wager like 85% there"; what I think is missing is in the look note; the yes to put it in comes with its frame time, **the Needle** (yes or no), how try build 3 drives, two test lines in his own `~/.claude/CLAUDE.md` (:6 and :10, proposed in `librarian/2026-12-24.laptop.md`, 03:30), and whether the hub should hold the hour it opens at.
 
 ## His pages, all private to him, on claude.ai
 The Roads D5kRggyBqWoRiJoN6mhAJR · The Circuit in 3D (with the Needle) F1jiYng9iWHvS9kVJmyj1k · The Mountain Road RHdVreDRiNyZg1iDz1jTNa · The Ring DD43YFraKCUF4DJtsskCRh · The World's Light CsDH2m61Xxk1Gm32BXKtNH · Four gas stations and a motel Rdm3mY7qY9MkHaoFiPA8ND · The desert rocks FbBPQDaMT3b9qzeruURWWg · New idle shots XBsGqBVsLNZcX3fH5igwMU. Each opens at `https://claude.ai/artifact/<id>`; D changes one by reading its index first (`read_file`), then republishing with the version it was given.
