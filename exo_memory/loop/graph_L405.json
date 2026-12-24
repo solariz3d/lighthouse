@@ -724,6 +724,46 @@
       "tests": [
         "app/test/world-daylight.test.js"
       ]
+    },
+    {
+      "id": "ringroad",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_l405_ringroad_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-ringroad-C_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md",
+        "app/home/world/**/*.bin"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "eastrim",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_l405_eastrim_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-eastrim-A_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md",
+        "app/home/world/**/*.bin"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
     }
   ],
   "edges": [
@@ -807,6 +847,20 @@
     {
       "from": "rim",
       "to": "dive",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "gooseneck",
+      "to": "ringroad",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "paddock",
+      "to": "eastrim",
       "gates": [
         "digest"
       ]
