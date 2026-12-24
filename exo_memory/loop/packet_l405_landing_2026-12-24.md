@@ -23,6 +23,7 @@ His answers to the pages: `exo_memory/loop/note_l405_his_look_2026-12-24.md`, wr
 ## Checks
 - After the merges, the touched files' tests once. The full suite once, before the night's last push, in the background in parts. Red at D already: `handback/p-d765-push2-R_2026-12-23.md`.
 - One look at merged main in the headless page, not while his hub is open: it opens, the idle shots run, a rolling car ends on its table.
+- **The shelf's first use on this laptop,** with the pictures of that look: `node consonance/benches/bench.js use map-stills --against shelf:hub-pass --out <the folder of your finished pass>`. The shelf's file is fetched, used and dropped after. If nothing landed, use a finished pass from `C:/consonance-scratch/p-l405-out/`. If it fails, one line in the hand-back, no repair.
 - `push-gate.js`, and a look through the diff for his email, lap ids, room paths or his words in T-180, other makers' names or pictures, any private project.
 
 ## Install
