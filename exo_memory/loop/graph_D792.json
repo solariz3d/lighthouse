@@ -62,6 +62,7 @@
         "app/test/hub-garden.test.js",
         "app/test/hub-roof.test.js",
         "app/test/hub-sizes.test.js",
+        "app/test/hub-roads.test.js",
         "app/test/hub-walk-feet.test.js",
         "tools/hub-roads-probe.cjs",
         "CHANGELOG.md",
