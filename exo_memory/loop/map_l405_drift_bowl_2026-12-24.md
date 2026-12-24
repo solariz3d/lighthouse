@@ -104,3 +104,10 @@ All on nearly flat ground, 4 to 17 m.
 - A drift car about 1:39 in the model, 49 to 181 km/h, on the ground all the way. A T-180 leaves it at the top of the Drop.
 - **For the builder:** where a way leaves the lap it lies in the lap's own plane until its tar is clear of it, or it rides up over the lap (it did, at the Drop). The cut has a short 18 % pitch and the inside line one of 15: ease them.
 - **Waits for his yes.**
+
+## 12:08: panels between the roads, and the paddock by the way in
+- **HIS, 12:01:** "get this, solar panels inbetween some of the areas in the track. There can be other props and buildings too, maybe with a little service road, and small parking area." **12:02:** "the little loop on the west side of the track makes no sense, make that like the building and parking area, right by the entrance".
+- **Now,** all in `loop/map_l405_drift_line_2026-12-24.json` (lap, ways, hall, panels, lanes, paddock) and on the same page, https://claude.ai/artifact/X3HfZCcoxjQU7A74YGkewg :
+- **The curl is out.** In its place, 66 by 42 m, by the way in: six garages, a glass clubhouse with a terrace, a timing tower, a tyre shop, containers, parking for 28 under a shade of panels; a gate to the way in and one to the track, the tyre wall open there.
+- **Panels:** 196 tables in the flat fields between the roads, 110 in a fan that bends with the Hall, seen through its arches. 9 m or more from any tar. The hills stay bare, so one sees the next corner.
+- **Service lanes:** one along the strip by the start straight, one off the skid circle's way out to the fan's hut. Lamp masts, a judges' tower between the Bowl and the inside line.
