@@ -678,6 +678,7 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
         // seed from the transcript's tail so a resume's re-rendered history dedups against
         // what's already on disk instead of re-recording it after every restart
         let mut last: Option<(String, String)> = read_last_record(&text_path);
+        let mut read_at: Option<(Instant, (u16, u16))> = None; // the screen that was read last, by its last byte and its size
         let mut hg = harvest_guard::HarvestGuard::new();
         while alive_w.load(Ordering::Relaxed) {
             std::thread::sleep(Duration::from_millis(250));
@@ -690,7 +691,22 @@ fn spawn_claude_pane(app: AppHandle, pane_id: String, cwd: String, resume: bool,
                 write_harvest_stamp(&pane_w, &hg);
             }
 
-            match harvest_guard::guarded(|| harvest_once(&emu_w, &text_path, &mut last)) {
+            match harvest_guard::guarded(|| {
+                // A settled screen gives the same turn however often it is read: read once, then not until a byte comes or its
+                // size changes. Taken before the reading, so a byte that comes between the two is read at the next poll.
+                let (at, settled) = {
+                    let e = harvest_guard::recover(emu_w.lock());
+                    ((e.last_byte, e.parser.screen().size()), e.last_byte.elapsed() >= Duration::from_millis(500))
+                };
+                if read_at == Some(at) {
+                    return false;
+                }
+                let recorded = harvest_once(&emu_w, &text_path, &mut last);
+                if settled {
+                    read_at = Some(at);
+                }
+                recorded
+            }) {
                 Ok(recorded) => {
                     hg.note_ok();
                     if recorded {
