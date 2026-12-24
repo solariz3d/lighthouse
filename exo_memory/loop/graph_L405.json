@@ -684,6 +684,46 @@
       "tests": [
         "app/test/world-daylight.test.js"
       ]
+    },
+    {
+      "id": "circuit",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_l405_circuit_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-circuit-O_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md",
+        "app/home/world/**/*.bin"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
+    },
+    {
+      "id": "dive",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_l405_dive_2026-12-24.md",
+      "handback": "exo_memory/handback/p-l405-dive-B_2026-12-24.md",
+      "allow": [
+        "app/**/*.js",
+        "app/home/world/assets/**/*.glb",
+        "app/home/world/assets/**/*.json",
+        "tools/**/*.py",
+        "tools/**/*.json",
+        "exo_memory/handback/p-l405-*",
+        "exo_memory/loop/*2026-12-24.md",
+        "exo_memory/map/*.md",
+        "app/home/world/**/*.bin"
+      ],
+      "tests": [
+        "app/test/world-daylight.test.js"
+      ]
     }
   ],
   "edges": [
@@ -753,6 +793,20 @@
     {
       "from": "peak",
       "to": "westrim",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "loop",
+      "to": "circuit",
+      "gates": [
+        "digest"
+      ]
+    },
+    {
+      "from": "rim",
+      "to": "dive",
       "gates": [
         "digest"
       ]
