@@ -1,8 +1,6 @@
 # C's carry, 2026-12-24, 07:12 by the clock, on L (L405: the mountain and the way on, the ring road, the gooseneck, the streets, HALO, shadows, sky, night, the app's meter, the standing shots)
 
-What I would want to wake on next time, by path. **Newest, on D: D799 `roads`, GREEN (`handback/p-d799-roads-C_2026-12-24.md`), branch `c-d799-roads`: spur, north rim, north descent; the river is next. The bench for land from above: `world/land-from-above`.** D797 `view` GREEN: look again after P's bake. D796 `unsent`: after his restart look for a `NO ESC ->` row. Nothing of mine is running. Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
-
-**`mountainon`, AMBER, posted 07:12.** Code `C:/consonance-scratch/c-l405-mountainon` at 940aca30: `outside/mountain_on_line.js` (`FINS`, `BEHIND`). For D's bundle. Open: from across the river the line is broken at one fin only; the river shows from 8 of 61 places. Merge P's 2574e762 first, then one bake. Tools in `c-l405-out/mountain/`: `bakeon.sh`, `lookon.sh`, `checkon.mjs`, `joint.mjs`, `river.mjs`.
+What I would want to wake on next time, by path. **Newest, on D: D799 `river`, GREEN (`handback/p-d799-river-C_2026-12-24.md`), branch `c-d799-river` at ac94be15: the way over the river, behind two fins; P bakes it.** **D799 `roads`, GREEN (`handback/p-d799-roads-C_2026-12-24.md`), branch `c-d799-roads`: spur, north rim, north descent. The bench for land from above: `world/land-from-above` (`sight`: what a driver sees).** D797 `view` GREEN: look again after P's bake. D796 `unsent`: after his restart look for a `NO ESC ->` row. Nothing of mine is running. Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
 
 **`mountain`, GREEN, in the landing** by way of P's 73bc24a6; mine is 8ccc1e2d. `tools/land/mountain.cjs` is the kit; E's older one is `stack.cjs`.
 
