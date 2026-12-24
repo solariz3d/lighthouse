@@ -12,7 +12,8 @@
 // FAILS CLOSED FOR A DELETE. The walk is capped (200,000 entries, 6 s). A tree too big to finish, an error of the gate's own, and holds that cannot be asked
 // REFUSE the delete and say why: a delete cannot be taken back, and over its first 1,315 deletes the gate met one such tree (the whole temp folder) and no
 // error, so refusing costs almost nothing. What is not a delete, or names nothing that is there, passes. Every decision with a target is logged to
-// <data dir>/delete-gate.jsonl.
+// <data dir>/delete-gate.jsonl. When this script does not run at all (it cannot start, or takes over 20 s), the guard in its registered command stops
+// the delete, and only a delete (dev/shell/install.ps1, $gateGuard; gate-front.test.js).
 //
 // Read as the command runs (the fix lap, from A's look, exo_memory/handback/p-gates-A_2026-10-06.md): a relative target is resolved against the `cd` /
 // `Set-Location` earlier in the same command (F1); a wildcard in a target's last part checks only the entries it matches (F2); heredoc and here-string BODIES

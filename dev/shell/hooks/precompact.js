@@ -55,6 +55,15 @@ try {
 const tpNorm = (cwd) => { let c = String(cwd || ''); if (c && path.isAbsolute(c)) c = path.resolve(c); return c.replace(/(?:[\\/]+\.)+[\\/]*$/, '').replace(/[\\/]+$/, ''); };
 if (/[\\/]third-place[\\/]?$/i.test(tpNorm(payload.cwd))) process.exit(0);
 
+// Claude Code cuts a hook's output at 10,000 characters (2.1.358), wherever that falls. The checkpoint once ran to 12,664 and its end was lost. Over the
+// limit, whole lines are kept from the start, where checkpoint.py puts what matters most, and the last line says where all of it is.
+const LIMIT = 10000;
+function fit(text) {
+  if (text.length <= LIMIT) return text;
+  const rest = `(cut here to fit; the whole checkpoint is ${path.join(path.dirname(SCRIPT), "CHECKPOINT.md")})`;
+  return text.slice(0, text.lastIndexOf("\n", LIMIT - rest.length - 1) + 1) + rest;
+}
+
 try {
   if (!fs.existsSync(SCRIPT)) process.exit(0);   // different machine, no room here
   const args = [SCRIPT, "--write", "--trigger", String(payload.trigger || "auto")];
@@ -63,7 +72,7 @@ try {
   // stdout from a PreCompact hook goes to the SUMMARISER as instructions for the summary it writes, not to the seat
   // (Lap W, W2; probe Q2, exo_memory/loop/wake_level2_2026-11-13/01_probes_q1_q2.md: a token in the hook's output
   // reached the summary, as text the summariser followed). On a manual /compact it is also echoed to the seat.
-  process.stdout.write(out);
+  process.stdout.write(fit(out.replace(/\r\n/g, "\n")));
 } catch {
   /* fail-open by construction — see the header */
 }

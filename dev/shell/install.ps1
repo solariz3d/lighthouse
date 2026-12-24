@@ -463,10 +463,11 @@ $register = @(
   @{ Event = 'PreToolUse';       Rel = 'hooks\wake-gate.js';          Runner = 'node';
      Matcher = 'mcp__consonance__call_chair' }
   # G1 and G2 (D248): the two shell tools, exact names. Each reads the command and exits at once unless it is a push (G1) or a recursive delete (G2).
+  # Guard: the command carries $gateGuard, which stops that one kind of call when the gate cannot start or is too slow. Its clock is 20 s, so the row's is 30.
   @{ Event = 'PreToolUse';       Rel = 'hooks\push-gate.js';          Runner = 'node';
-     Matcher = 'Bash|PowerShell' }
+     Matcher = 'Bash|PowerShell'; Guard = 'push'; Timeout = 30 }
   @{ Event = 'PreToolUse';       Rel = 'hooks\delete-gate.js';        Runner = 'node';
-     Matcher = 'Bash|PowerShell' }
+     Matcher = 'Bash|PowerShell'; Guard = 'delete'; Timeout = 30 }
   # L299: FETCH-FOREGROUND on Agent (exact name). It exits at once unless the call is web-fetch asked for the background.
   # RETIRED 2026-12-06 (D698, L309 ruled 07:1x: 0 refusals in 8 days). Excluded, not deleted, by the D105 precedent: no write path registers
   # it, and -Check reports EXCLUDED BUT LIVE where an older run left it registered (this script never unregisters; remove it from
@@ -1140,12 +1141,91 @@ function Resolve-Runner($kind) {
   return $node
 }
 
+# THE GATE GUARD. The push and the delete gate stand before every shell call. Claude Code lets a call through when a hook cannot start or is killed
+# at its time limit, and onFailure: "block" would then stop EVERY command on a slow machine. A hook's own `if` cannot narrow it enough: it is
+# best-effort, so it runs the hook anyway on a command with $VAR or $( ), or one it cannot split, and "git push *" misses `git -C x push`
+# (code.claude.com/docs/en/hooks, 2.1.358). So the narrowing is here, in the registered command itself, where no file can go missing:
+#   1. a command without the words of a push (or of a delete) leaves at once, and node is not started for it;
+#   2. any other is given to the gate, on a clock of 20 s; what the gate answers stands;
+#   3. only when the gate did not answer (any exit but 0) is the command read here, without its heredocs, quoted text and comments: a push or a
+#      recursive delete standing as a command is stopped (exit 2), and all else goes. A quote it cannot close is read as code, the stopping side.
+# It is Bash, the shell Claude Code runs a hook in on Windows. The gate's path stays the LAST quoted string: this script and
+# consonance/tools/landed-live.js know a hook by it. Proof: consonance/hooks/gate-front.test.js.
+$gateGuard = (@'
+gate() {
+  k=$1; shift; p=$(cat); c=$p; LC_ALL=C; shopt -s nocasematch
+  case $c in *'"command":"'*) c=${c#*'"command":"'} ;; esac
+  w='(^|[^[:alnum:]_]|\\[nrt])'; z='([^[:alnum:]_]|$)'
+  if [ $k = push ]; then [[ $c =~ ${w}git$z && $c =~ ${w}push$z ]] || exit 0
+  else [[ $c =~ $w(rm|worktree|remove-item|ri|del|erase|rd|rmdir)$z ]] || exit 0; fi
+  if [ -x /usr/bin/timeout ]; then set -- /usr/bin/timeout -k 2 20 "$@"; fi
+  "$@" <<< "$p"
+  if [ $? = 0 ]; then exit 0; fi
+  /usr/bin/awk -v kind=$k '
+    BEGIN { RS = "^$" }
+    {
+      # the command, out of the JSON; without the key, all of it
+      t = $0; key = "\042command\042:\042"; i = index($0, key)
+      if (i) { t = ""; i += length(key) }
+      if (i) for (; (c = substr($0, i, 1)) != "" && c != "\042"; i++) {
+        if (c == "\\") { c = substr($0, ++i, 1); if (c == "n") c = "\n"; else if (c == "t") c = " "; else if (c == "r") c = ""; else if (c == "u") { c = "?"; i += 4 } }
+        t = t c
+      }
+      esc = index($0, "\042tool_name\042:\042PowerShell\042") ? "`" : "\\"
+      # without the bodies of heredocs and here-strings; one that never ends is kept
+      m = split(t, L, "\n"); t = ""
+      for (i = 1; i <= m; i++) {
+        r = L[i]; t = t r "\n"; last = r; at = i
+        while (match(r, /<<-?[ ]*[\042\047]?[A-Za-z_][A-Za-z0-9_]*/)) {
+          word = substr(r, RSTART, RLENGTH); r = substr(r, RSTART + RLENGTH); tabs = word ~ /^<<-/; sub(/^<<-?[ ]*[\042\047]?/, "", word)
+          for (j = i + 1; j <= m; j++) { s = L[j]; if (tabs) sub(/^ +/, "", s); if (s == word) break }
+          if (j <= m) i = j
+        }
+        if (at == i && match(last, /@[\042\047] *$/)) {
+          q = substr(last, RSTART + 1, 1); for (j = i + 1; j <= m && substr(L[j], 1, 2) != q "@"; j++);
+          if (j <= m) { sub(/@[\042\047] *\n$/, "_ ", t); L[j] = substr(L[j], 3); i = j - 1 }
+        }
+      }
+      # without quoted text and comments; a quoted word stays, and from a quote that does not close, or holds a command, all is kept
+      n = length(t); o = ""; before = "\n"
+      for (i = 1; i <= n; i++) {
+        c = substr(t, i, 1)
+        if (c == esc) { c = substr(t, i + 1, 1); if (c == "\n") { c = " "; i++ } else if (c == "\042" || c == "\047") { c = ""; i++ } else c = "/" }
+        else if (c == "#" && before ~ /[ \n]/) { while (i <= n && substr(t, i, 1) != "\n") i++; c = "\n" }
+        else if (c == "\042" || c == "\047") {
+          s = ""; shut = 0
+          for (j = i + 1; j <= n; j++) {
+            d = substr(t, j, 1); if (d == c) { shut = 1; break }
+            if (c == "\042") { if (d == esc) { s = s "_"; j++; continue } if (d == "`" || (d == "$" && substr(t, j + 1, 1) == "(")) break }
+            s = s d
+          }
+          if (!shut) { o = o substr(t, i + 1); break }
+          c = s ~ /[ \n]/ ? "_" : s; i = j
+        }
+        o = o c; if (c != "") before = substr(c, length(c))
+      }
+      o = tolower(o)
+      start = "(^|[;|&(){}`\n])[ \n]*((then|do|else|elif|if|while|until|!|time|nohup|env|timeout|[a-z_][a-z0-9_]*=[^ \n]*|-[^ \n]+|[0-9.]+[smhd]?)[ \n]+)*"
+      git = start "git([.]exe)?( +(-c|--(git-dir|work-tree|namespace|super-prefix|config-env|attr-source)) +[^ \n]+| +-[^ \n]+)* +"
+      end = "([ \n;|&)}`]|$)"
+      if (kind == "push") found = o ~ (git "push" end)
+      else found = o ~ (git "worktree +remove" end) || o ~ (start "(/bin/|/usr/bin/)?(rm|remove-item|ri|del|erase|rd|rmdir)( [^;|&\n]*)? -([dfiv]*r[dfirv]*|-recursive|rec?u?r?s?e?)" end)
+      exit found ? 0 : 3
+    }' <<< "$p"
+  if [ $? = 3 ]; then exit 0; fi
+  echo "$k refused: its gate could not run (it did not start, or took over 20 s), and a $k nobody looked at does not go. No other command is held. Run it again; if it is refused again, this is what does not run: $*" >&2
+  exit 2
+}
+'@) -replace "`r", ''
+
 # The command string a registration produces. Quoted the way the existing entries are, so a
 # re-run of this script against a file it already wrote compares equal and changes nothing.
 function New-HookCommand($entry) {
   $exe  = Resolve-Runner $entry.Runner
   $path = Join-Path $dest $entry.Rel
-  return ('"{0}" "{1}"' -f $exe, $path)
+  $run = '"{0}" "{1}"' -f $exe, $path
+  if ($entry.Guard) { return ($gateGuard + "`n" + 'gate ' + $entry.Guard + ' ' + $run) }
+  return $run
 }
 
 # Does an existing command line refer to this managed FILE, in an install or a checkout, wherever that is (Test-RoomHook)?
