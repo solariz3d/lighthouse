@@ -4,6 +4,8 @@ LAP: D794 — eastlink
 TIER: check it — seen at once: yes; cheap to undo: yes
 SPLIT: E eastlink, the climb and the bowl's south-west corner; P the ground, the short road and the join; O the roads into the race circuit; B the Ring (D795); A the finder and C the unsent orders (D796).
 
+**11:00, SENT AGAIN BECAUSE THE FILE LISTS GREW. Your work stands: hand on the same commit 9e22d80d with the same hand-back, nothing rebuilt.** `app/home/world/hub/roads_joins.js` (`MOUTHS`: a road's rounded mouth) and `app/home/world/roadside/ring/ranks.js` are now on the lists of P, E and O: your own entries only, every other row stays.
+
 ## His words
 10:41 today: "we need to pick up right where we left off from L". His drawing of 07:22, "look for the red expanded network".
 

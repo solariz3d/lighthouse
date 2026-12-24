@@ -4,6 +4,8 @@ LAP: D794 — gates
 TIER: check it — seen at once: yes; cheap to undo: yes
 SPLIT: O the roads into the race circuit; P the ground, the short road and the join; E eastlink and the climb; B the Ring (D795); A the finder and C the unsent orders (D796).
 
+**11:00, SENT AGAIN ONLY BECAUSE THE FILE LISTS GREW. If you are at work on this, carry on where you are; nothing below is new work.** `app/home/world/hub/roads_joins.js` (`MOUTHS`: a road's rounded mouth) and `app/home/world/roadside/ring/ranks.js` are now on the lists of P, E and O: your own entries only, every other row stays.
+
 ## His words
 10:41 today: "we need to pick up right where we left off from L". 07:29: "also there needs to be roads that connect to the south race circuit".
 

@@ -20,7 +20,10 @@
         "exo_memory/handback/p-d794-*",
         "exo_memory/handback/p-d794-*/**/*.js*",
         "exo_memory/map/P.md",
-        "exo_memory/pinned/P.md"
+        "exo_memory/pinned/P.md",
+        "app/home/world/hub/roads_joins.js",
+        "app/home/world/roadside/ring/ranks.js",
+        "app/test/hub-areas.test.js"
       ],
       "tests": []
     },
@@ -38,7 +41,8 @@
         "exo_memory/handback/p-d794-*",
         "exo_memory/handback/p-d794-*/**/*.js*",
         "exo_memory/map/E.md",
-        "exo_memory/pinned/E.md"
+        "exo_memory/pinned/E.md",
+        "app/home/world/hub/roads_joins.js"
       ],
       "tests": []
     },
@@ -58,7 +62,9 @@
         "exo_memory/handback/p-d794-*",
         "exo_memory/handback/p-d794-*/**/*.js*",
         "exo_memory/map/O.md",
-        "exo_memory/pinned/O.md"
+        "exo_memory/pinned/O.md",
+        "app/home/world/hub/roads_joins.js",
+        "app/home/world/roadside/ring/ranks.js"
       ],
       "tests": []
     },
@@ -82,7 +88,9 @@
         "exo_memory/handback/p-d794-*",
         "exo_memory/handback/p-d794-*/**/*.js*",
         "exo_memory/map/P.md",
-        "exo_memory/pinned/P.md"
+        "exo_memory/pinned/P.md",
+        "app/home/world/hub/roads_joins.js",
+        "app/test/hub-areas.test.js"
       ],
       "tests": []
     }
