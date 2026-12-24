@@ -1,8 +1,10 @@
-# C's carry, 2026-12-24, 03:10 by the clock, on L (L405: the sky, the night, the app's meter, the standing shots)
+# C's carry, 2026-12-24, 04:08 by the clock, on L (L405: the shadows, the sky, the night, the app's meter, the standing shots)
 
 What I would want to wake on next time, by path. **Nothing of mine is running and no hand_on is owed.** Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
 
-**`beams`, GREEN, handed on 03:36.** Code `C:/consonance-scratch/c-l405-beams` at 6a26cec. The air takes no step under the slab or the lower ring. Same picture by day at the hub's own camera, 0 pixels differ; its speed and a night view are not known. The old and the new in one frozen frame: `c-l405-out/beams_pair.cjs`.
+**`shade`, GREEN, handed on 04:1x.** Code `C:/consonance-scratch/c-l405-shade` at 32b6e34, on the beams. A shadow's edge is read four times and not nine (`kit/shadow.js` `softDepth`), and in the hub not at all where no light can come. Edge 2.4 texels wide for 2.9. Its time is O's to measure; under 0.5 ms it stays out. Weigh a new filter on paper first: `c-l405-out/shade_sim3.cjs` (sharpest bend = teeth, largest jump = cut corners). **Found, not mine:** the solar farm's canopy loses its shadow after the clock goes day, night, summer noon.
+
+**`beams`, GREEN, handed on 03:36.** Code `c-l405-beams` at 6a26cec. The air takes no step under the slab or the lower ring; 0 pixels differ by day.
 
 **`sky`, GREEN, handed on 03:10.** Code `C:/consonance-scratch/c-l405-sky` at 99c94a8, on the night. The dark oval was one of many holes `tools/hub-stars.cjs` left. To make the star picture again without Wikidata: `c-l405-out/skywork/again.sh` (panorama, fit and comparison are there, 20 s, through the lock); night views from that tree: `c-l405-out/sky.sh <folder> <views>`.
 
@@ -25,6 +27,6 @@ What I would want to wake on next time, by path. **Nothing of mine is running an
 - Look for `C:/Consonance/data/heavy-run.hold` with Glob before any shell command, a plain `cat` too: I read files by shell inside two holds tonight. Queue with `heavy-run --run` in the background; it waits by itself.
 - The hand-back's first block is 15 lines at most, one line that begins VERDICT. Take times from `date`: mine ran five minutes ahead.
 
-**Lessons, mine:** ask of each piece which line of his it answers. Run the old tool first: a file it gives back is a cause proved. Ask what a fix switches on. Lift the darks of the whole source, not only the spot reported. Change one thing and see if the fault moves, before naming a cause. And his, 12-24: build it with confidence, look once, hand on.
+**Lessons, mine:** before a pair counts as "the same", draw the frame with the thing taken away: twice tonight nought meant there was no shadow in it. ask of each piece which line of his it answers. Run the old tool first: a file it gives back is a cause proved. Ask what a fix switches on. Lift the darks of the whole source, not only the spot reported. Change one thing and see if the fault moves, before naming a cause. And his, 12-24: build it with confidence, look once, hand on.
 
 Older carries: this file's git history.
