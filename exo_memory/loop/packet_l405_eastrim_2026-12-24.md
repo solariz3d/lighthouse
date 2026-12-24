@@ -6,12 +6,14 @@ SPLIT: A this road; E the west one, with the same kit; C the ring road; B and O 
 
 ## His words
 - 04:58: "the red roads scale the canyons on both sides and come back down, it was hard to draw but each one should properly scale by using the same hairpin turns on the environment to build it up right"
+- **05:42, the newest, a red ring round the mountain road seen from the air:** "this one looks unnatural or even bad"
 - 05:08, on the first tracing of his lines: "the drawing, you sharpened the hairpins"
 - 12-23 07:24: "i like the hairpins roads looks more natural, however one thing that doesnt is the top, the peak of the canyons from the picks looks too like, it just all stops and becomes straight unnaturally like it hit a limit, you know?"
 - 01:13: "simply build it with confidence,thats how id prove it"
 
 ## Make
 **From the end of the north-east road the wall takes you up, and a third of the way you are out on a ledge over a sea of solar panels, with the hub behind them.** The line is `east` in `C:/consonance-scratch/lib-l405-circuit/his_climbs.json`, 122 points, [x, z], 15.5 km as drawn; `spur` in the same file is its way down to the solar farm's arm. The words for each part are in `exo_memory/loop/map_l405_climbs_2026-12-24.md`, the east road, and its last two sections, which win over the older points above them.
+**The rock decides where the climb goes, not the drawn points (MAIN, 05:47):** `exo_memory/loop/change_l405_climbs_follow_the_rock_2026-12-24.md`, its six points, from your first line on: a fall of rock against the wall's foot, three turns at most in one place, legs that part like fingers and bend with the slope, a long leg round a corner, no strip of one width beside the tar. His lines say where it starts, where it goes and what it passes.
 **Tonight the first half, in this order,** each a commit that stands by itself:
 1. the climb from the north-east road's second arm near (-3756, 3347), with the ledge at 130 to 160 m: 150 to 250 m of open edge, a low rail, room for four cars side by side with the view behind them; and the first part of the rim, a road one can turn round on;
 2. the rim on round the pale round butte;
@@ -24,12 +26,12 @@ SPLIT: A this road; E the west one, with the same kit; C the ring road; B and O 
 - Two helpers if you want them: one the climb, one the rim and the way down. You name their files.
 - **The land's file:** the fine grid only at the climbs; the rim on coarse ground (`grid: 10` in the road's row, O's change, f380684).
 - **Nobody drives off the map:** on the outer side the rim keeps a lip of rock or falls away inside the closed square.
-- One look for the first part, two pairs, before beside after: the climb from the canyon floor in front of it, and from the driver's seat (eye 1.15 m) coming out on to the ledge. Look at the sky over the rim too: on E's pictures two stones' shadows hung in it. Through `heavy-run.js`, BelowNormal, muted, title `zz-headless-test`; none while his hub or game is open or a hold stands. No test run; Harmonia runs them once.
-- **Wrong if** he sees the same ladder as on the west side, or a road that climbs a sheer wall without the wall having been shaped for it.
+- One look for the first part, two pairs, before beside after: the climb from the air at a slant, as he will see it, and from the driver's seat (eye 1.15 m) coming out on to the ledge. The one from the air decides. Look at the sky over the rim too: on E's pictures two stones' shadows hung in it. Through `heavy-run.js`, BelowNormal, muted, title `zz-headless-test`; none while his hub or game is open or a hold stands. No test run; Harmonia runs them once.
+- **Wrong if** from the air one can lay a ruler along two legs at once, or he sees the same climb as on the west side, or a road that climbs a sheer wall without the wall having been shaped for it.
 - When the first part's pictures stand, post `ROADS READY: <path>` with the sha, and go on. Refuse or change what you like: say why.
 
 ## READ FIRST
-`exo_memory/loop/map_l405_climbs_2026-12-24.md`, whole. `exo_memory/research/land_shaped_for_roads_2026-12-23.md` 49 to 135. `exo_memory/research/roads_for_real_cars_2026-12-24/05_fun_to_drive.md` 20 to 90.
+`exo_memory/loop/change_l405_climbs_follow_the_rock_2026-12-24.md`, whole. `exo_memory/loop/map_l405_climbs_2026-12-24.md`, whole. `exo_memory/research/land_shaped_for_roads_2026-12-23.md` 49 to 135. `exo_memory/research/roads_for_real_cars_2026-12-24/05_fun_to_drive.md` 20 to 90.
 
 ## Hand-back, ten lines
 `exo_memory/handback/p-l405-eastrim-A_2026-12-24.md` in `C:/consonance-scratch/a-l405-rec`: verdict, brief, which parts stand, the pictures, the sha, the megabytes, the changelog and map lines, the BASE line below.
