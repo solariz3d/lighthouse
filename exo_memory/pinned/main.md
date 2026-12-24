@@ -24,21 +24,18 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Read main's newest commit AND the queue just before registering: his word has changed a map while I wrote.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 
-## State, 12-24 00:07 D
-- **D is shut down at 00:25 by the librarian, his word.** All six laps landed (D786, D789 to D793); nothing is open on a pane. Shas and L's steps: loop/handoff_lighthouse_2026-12-23-D.md, "At the close". On waking, read what L pushed first.
-- **Installed on D 23:52: T-180 70e0964** (frame recorder, a near car's pictures in pieces, E at a car, the ramp in one bend). Not tried by him yet. His next walk writes `input-late.log` (%APPDATA%/com.solariz3d.t180-track-builder, "what":"frames"): read it before any more speed work. E's bench walk passed the bar on one lap and missed it on the other (30.9 ms): "better", not "smooth".
-- **The new land:** p-d780-newland 7656298, in the private bundle, not on GitHub. His yes 23:02 (land, lake, stars). To main, on D: loop/map_land_to_main_2026-12-23.md: lake and stars, aqueduct a, main's walk merged in, one commit, paced flights against main.
-- **No owner:** drawing the Ring and the planting in the hub (needs a plan: about 478 thousand triangles against 250); painted lines; no lamp on the drive's bridge; three bench tests red through js-suite.js (handback/p-d765-push2-R_2026-12-23.md).
-- After an order, look at the pane's box: one of mine sat unsent in C's for 33 minutes.
-- Packet form the gates take: `LAP: D765 — <node> (graph Dnnn)`, one TIER word, a SPLIT that names panes, two test files at most, a research file in READ FIRST; commit by plain paths. A LAP.md row needs all six columns, or every packet is refused.
-- **Then** (loop/map_d765_second_pass_2026-12-23.md): the cave's 7 stops, last landing with the full suite once.
-- Every flight at 2560x1440, `--car-draws 30` (b-d775-out/fly.sh); a smaller window hides the hitches.
-- No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open. A gate names only tests the packet orders by that name.
-- **He is off; "keep working all day" (14:11). Queue: loop/queue_day_2026-12-23-D.md.** Built, waiting to join: D769 (P, small into Assetto, no drive), D771 (B, soundscape, silent), Next, plans in loop/buildplan_*_2026-12-23: 4, places (town's feel is his); 5, 6 to L (rocks, idle_shots); 8 later (research/lighter_showroom_cars; meshoptimizer needs his yes). Mist last.
-- **Swarm is ON (his 14:22 "no swarm again?"): I name each pane's helpers and files in the order.** In a timing hold: reading, writing, small commits yes; tests, browsers, builds, checkouts, wide searches no.
-- His D screen: 360 Hz, 2.8 ms a frame.
-- L still owes one setting and its first fetch. The transcript pack to Z: (private) waits behind D765.
-- Small row for the next lighthouse lap: the map gate reads the hand-back's MAP.md lines whatever the allow list says (LIB's ruling, collate_l403).
+## State, 12-24 06:50 L (L405; the machine goes off at 08:00)
+- **Read first:** loop/handoff_chair_2026-12-24-L.md (every branch, its sha, what waits for him), then handback/p-l405-landing-R_2026-12-24.md (what is on main, in the bundle, installed), then loop/note_l405_his_look_2026-12-24.md (his answers).
+- **His answer 06:28 to all seven pages:** roads, race circuit, the five stops, rocks, idle shots YES. The Ring: design nearly right, light and materials NO; off on main until his yes. 06:38: he wishes the world looked as good as the concept renders; the librarian is on the light.
+- **Waits for his look: the Needle**, the circuit's part to remember. Nobody digs before it.
+- **Orders make the test creep (his 03:30):** no test named, one look, aim within 30 minutes or split; Harmonia runs the suite once. Pictures name the bench `world/map-stills`; no loose shoot script (his 05:44, 05:50).
+- **Picture from the air at a slant first** for any road on a wall: it decides.
+- After a graph delivery, no inject until the pane has written a row of its own: the Esc puts the packet back in its box (A stood from 05:49).
+- An inject's SOURCES count per turn, and a committee message starts a new turn: open the file again.
+- After an order, look at the pane's box: one of mine sat unsent for 33 minutes. Packet form the gates take: `LAP: L405 — <node>`, one TIER word, a SPLIT that names panes, a research file in READ FIRST (or the exact line "READ FIRST: no research found — searched: …"); commit by plain paths.
+- Swarm is on (his 12-23): I name each pane's helpers. No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open. Flights with `--car-draws 30` at his full window. His D screen: 360 Hz, 2.8 ms a frame; L: 240 Hz, 4.2 ms.
+- T-180 never gets the old land files in its past: one commit of land, or the private bundle.
+- He reads what is ready within minutes and answers by page: ready pictures go to the librarian at once.
 
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The curved ramp: in D792. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
