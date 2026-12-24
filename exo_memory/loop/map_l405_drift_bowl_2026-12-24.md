@@ -88,3 +88,11 @@ All on nearly flat ground, 4 to 17 m.
 - 58 m or more off the solar fence. The canyon line passes ground up to 25 m high within 16 m of its middle at the north: look there first, move it a few metres or cut the rock's foot.
 - Rumble strips inside the bends under 60 m, outside only at the tightest corner.
 - **Waits for his yes.**
+
+## 11:46: the Hall and the Needle. This overtakes the 11:20 track
+- **HIS, 11:40:** "also u didnt add iconic section in the drift course people will remember, currently is a very bland and genericly good track"
+- **Now:** `research/drift_circuit_2026-12-24/hall/drift_hall_2026-12-24.json` (8 ways, each point x, z, width); pictures `inside.jpg`, `outside.jpg` beside it (Blender, `hall.py`, on the bowl's real ground).
+- **The Hall:** the big sweep is one held bend of 143 m radius in the foot of the sheer east wall, about 265 m under rock: 24 m wide, about 31 m high to the crown of its roof, open to the bowl by arches every 17 m or so, pillars 4.2 m thick. A small kink the other way before it, to throw the car in. The lap is 3.16 km.
+- **The Needle:** a 57 m rock spire in the skid circle, foot about 21 m in radius, more where the rock bulges.
+- **For the builder:** the rock's front is cut back to the arches, and over the middle of the hall the real ground is low, so rock is added on top there to roof it. The way out of the skid circle now joins the lap before the Hall. Rock at both mouths wants shaping by hand; the picture has seams there.
+- **Waits for his yes.**
