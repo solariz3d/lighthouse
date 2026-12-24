@@ -7,6 +7,7 @@ const DO = 'TIER: just do it — seen at once: yes; cheap to undo: yes', CHECK =
 const SPLIT = 'SPLIT: all at once, nobody waits for a join. B the picker, and the plan for a lighter Ring; C the standing shots and their page; O the rolling car and its clips; A the sheet of 8 rocks; E rocks in the desert; P the new land joined, and the list of hitches. Harmonia merges and lands at the end.';
 const W0 = `- 12-24 01:11: "we need to work faster, i feel like we drifted back onto an over reliance of testing"
 - 12-24 01:10: "remember we have to go through 80% weekly usage from now to friday 4pm so we have room to go ham with swarming, just dont burn out my laptop"`;
+const HIS = "- **12-24 01:13, to every builder:** \"how about we re orient a bit what it means to prove it, simply build it with confidence,thats how id proove it, not by breaking it and testing it 100 times to get it right, but use some flourish and believe in yourself, you are INSANEly smart, and our workflow and methods have made you think to distrust your output without almost pathologically checking it all\"";
 const SHOTW = '- 12-23 01:56: "id like more than 12 idle shots, perhaps a few more of the environment different intelligent angles show casing the world around the perspective of the hub, but also more sick idle shots of the cars in the show room"\n' + W0;
 const ROCKW = '- 12-23 05:29: "we could make all the terrain rocks, a few like 3-4 different rocks, but they are oriented and turned or reversed to seem different if we make them intelligently?"\n' + W0;
 const LANDW = '- 12-23 23:02: "land pictures look good, all look good even lake and stars"\n- 12-23 22:46, on speed: "def progress but not there yet for optimization"\n' + W0;
@@ -22,6 +23,7 @@ ${n.tier}
 ${SPLIT}
 
 ## His words
+${HIS}
 ${n.words}
 
 ## Make
@@ -39,7 +41,7 @@ ${n.own}
 
 ## How
 - Code: new worktree \`C:/consonance-scratch/${n.wt}\`, branch \`${n.wt}\`, from \`${T180}\` at ${n.base.slice(0, 7)}${n.base === LAND ? ' (the new land, `d-two/p-d780-newland`). **Never pushed to T-180**' : ''}. Hand-back: worktree \`C:/consonance-scratch/${l}-l405-rec\`, same name as its branch, from \`${ROOM}\` at ${LSHA.slice(0, 9)}. Pictures and downloads: \`C:/consonance-scratch/${l}-l405-out/\`. Commit all before you hand on.
-- **Build it, look at it, show it.** ${n.check} If something looks wrong and the cause is not plain in ten minutes, say so and go on.
+- **Build it with confidence, look at it once, show it.** ${n.check} If something looks wrong and the cause is not plain in ten minutes, say so and go on.
 - **The laptop:** reading and writing as much as you like. Browser, Blender, builds and test runs only through \`node C:/Consonance/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program> <args>\`; not while \`tasklist\` shows \`t180-track-builder.exe\` or \`acs.exe\` (he is trying the hub; never close it); not with the card at 80 degrees or over (\`nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader\`), then wait for under 70. Every run ends by itself within 6 minutes. Muted, titled \`zz-headless-test\`.
 - Pictures of the hub: \`node consonance/benches/bench.js show map-stills\`, with \`CONSONANCE_PUPPETEER\` set to \`C:\\Users\\zackn\\Downloads\\always_returning_L\\node_modules\\puppeteer-core\` (read there, write nothing there).
 - The T-180 repository is public: no lap ids, room paths or words of his in it, no other maker's name or picture. Only our stand-in car in pictures. His tracks, saves and AC folder are read-only. Push nothing, install nothing.

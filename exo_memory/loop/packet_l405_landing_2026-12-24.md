@@ -6,6 +6,7 @@ TIER: prove it (install, push) — seen at once: yes; cheap to undo: yes
 SPLIT: none: one lander; the six branches own different files.
 
 ## His words
+- **12-24 01:13, to every builder:** "how about we re orient a bit what it means to prove it, simply build it with confidence,thats how id proove it, not by breaking it and testing it 100 times to get it right, but use some flourish and believe in yourself, you are INSANEly smart, and our workflow and methods have made you think to distrust your output without almost pathologically checking it all"
 - 12-24 01:11: "we need to work faster, i feel like we drifted back onto an over reliance of testing"
 - 12-24 01:08: "bruh wouldnt it be simple to just handoff a exe for each version instead of building them from scratch every time we rebuild on the laptop from desktop or desktop fron laptop"
 
