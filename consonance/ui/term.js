@@ -75,6 +75,21 @@ function refreshGateBadge(wrap) {
   else btn.removeAttribute('title');
 }
 
+// The line at the bottom: panes, claude, RAM. The app counts seldom (main.rs `METER_EVERY`), so a pane opened or closed in between
+// writes it again from the last count; and the page is touched only when the words change.
+let lastMeter = null, hudWords = '';
+function writeHud() {
+  const m = lastMeter, hud = m && document.getElementById('hud');
+  if (!hud) return;
+  const usedG = (m.ram_used_mb / 1024).toFixed(1);
+  const totG = (m.ram_total_mb / 1024).toFixed(1);
+  const frac = m.ram_total_mb ? m.ram_used_mb / m.ram_total_mb : 0;
+  const words = panes.size + ' pane' + (panes.size === 1 ? '' : 's') +
+    '  ·  claude ' + m.claude_procs + ' · ' + m.claude_mb + 'MB' +
+    '  ·  <span class="' + (frac > 0.9 ? 'warn' : '') + '">RAM ' + usedG + '/' + totG + 'GB</span>';
+  if (words !== hudWords) hud.innerHTML = hudWords = words;
+}
+
 function ensureListeners() {
   if (listenersReady) return;
   const listen = window.__TAURI__.event.listen;
@@ -95,17 +110,7 @@ function ensureListeners() {
   listen('pane-exit', (e) => { onPaneExit(e.payload); programGone(e.payload); });
   listen('pane-reopened', (e) => { onPaneReopened(e.payload); programGone(e.payload); });
   listen('pane-respawning', (e) => onPaneRespawning(e.payload));
-  listen('sysmeter', (e) => {
-    const m = e.payload;
-    const hud = document.getElementById('hud');
-    if (!hud) return;
-    const usedG = (m.ram_used_mb / 1024).toFixed(1);
-    const totG = (m.ram_total_mb / 1024).toFixed(1);
-    const frac = m.ram_total_mb ? m.ram_used_mb / m.ram_total_mb : 0;
-    hud.innerHTML = panes.size + ' pane' + (panes.size === 1 ? '' : 's') +
-      '  ·  claude ' + m.claude_procs + ' · ' + m.claude_mb + 'MB' +
-      '  ·  <span class="' + (frac > 0.9 ? 'warn' : '') + '">RAM ' + usedG + '/' + totG + 'GB</span>';
-  });
+  listen('sysmeter', (e) => { lastMeter = e.payload; writeHud(); });
   listen('cost', (e) => {
     const c = e.payload;
     const outk = (c.output / 1000).toFixed(1);
@@ -561,6 +566,7 @@ function attachPane(id, label, cwd, role, container, kept) {
   }, true);
 
   panes.set(id, { term, fit, el, cwd, role, name, label: label || '', kept: !!kept, container: container || 'panes' });
+  writeHud();
   if (name !== NO_LETTER) inv('set_pane_name', { pane: id, name }).catch(() => {});
   else letterFor(id).then((l) => {   // D423: not in the cached registry yet: the backend's letter, once read
     const p = panes.get(id), tag = el.querySelector('.pname');
@@ -1137,7 +1143,7 @@ async function closePane(id) {
   inv('pty_kill', { pane: id });
   const p = panes.get(id);
   if (p && p.kept) inv('set_pane_kept', { pane: id, cwd: p.cwd || '', label: '', kept: false }).catch(() => {});
-  if (p) { try { p.term.dispose(); } catch (_) {} p.el.remove(); panes.delete(id); }
+  if (p) { try { p.term.dispose(); } catch (_) {} p.el.remove(); panes.delete(id); writeHud(); }
   // A seat gone by any path: hand its wake button back. It is disabled on wake and never
   // re-enabled on success, so without this a closed seat is unreachable until an app restart.
   if (seat) {
