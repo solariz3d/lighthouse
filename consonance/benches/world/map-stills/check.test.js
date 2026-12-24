@@ -71,6 +71,20 @@ test('same-pictures: a hub beside its own copy is the same, still and in flight;
   } finally { P.commit(HUB, 'back'); }
   await assert.rejects(useHub({ places: 'dam-close', plant: 'dam' }), /plant goes with same/);
 });
+// a table of one road, 200 m due east at z 40, 8 m wide, and a bridge at its far end
+const ROAD = { 'app/home/world/outside/network.js': 'export const ROADS = [{ name: "the new road", w: 8, p: [[0, 40], [200, 40]] }];\nexport const BRIDGES = [{ road: "the new road", from: 150, to: 200, deck: 9 }];\n',
+  'app/home/world/areas/plan.js': 'export const AREAS = { shed: { x: 100, z: 200, swap: 50 } };\nexport const toWorld = (p, x, z) => [p.x + x, p.z + z];\n' };
+test('road-before-after: a driver in the right-hand lane, by day and night, and an older checkout without the road from the same spot', async () => {
+  const old = path.join(P.base, 'before-the-road'); fs.cpSync(P.repo, old, { recursive: true }); P.commit(ROAD, 'a road');
+  const r = await useHub({ before: old, eyes: 'the new road @ 50; other: The New Road @ 160 back ahead 20', lights: 'noon,night' }), at = (d, f) => JSON.parse(fs.readFileSync(path.join(d, 'stills.json'), 'utf8')).shots[f].pos;
+  assert.strictEqual(r.exit, 0, r.said); assert.ok(has(r.out, 'pair_the-new-road-50.jpg')); assert.ok(has(r.out, 'pair_other.jpg')); assert.ok(has(path.join(r.out, 'before'), 'night_other.jpg'));
+  assert.deepStrictEqual(at(r.out, 'noon_the-new-road-50.jpg'), [50, 6.19, 42]); assert.deepStrictEqual(at(r.out, 'night_other.jpg'), [160, 10.19, 38]); assert.deepStrictEqual(at(path.join(r.out, 'before'), 'night_other.jpg'), [160, 10.19, 38]);
+});
+test('place-without-camera: points of one\'s own, inline or from a file; a wrong one is refused before anything opens, with what to give', async () => {
+  const f = path.join(P.base, 'eyes.json'); fs.writeFileSync(f, JSON.stringify({ front: '10,20,1.5 to 40,20,0', air: 'shed 10,20,80 to 40,20,0 lens 35' }));
+  const r = await useHub({ eyes: f, lights: 'day=2026-06-21T10:30' }), S = JSON.parse(fs.readFileSync(path.join(r.out, 'stills.json'), 'utf8')).shots; assert.strictEqual(r.exit, 0, r.said); assert.ok(has(r.out, 'sheet_eyes.jpg')); assert.deepStrictEqual(Object.values(S).map((s) => s.pos), [[10, 6.5, 20], [110, 85, 220]]); assert.ok(has(r.out, 'day_air.jpg'));
+  for (const [eyes, why] of [['10,20 to 40,20,0', /where it stands, then what it looks at/], ['barn 1,2,3 to 4,5,6', /no place called barn[^]*shed/], ['no such road @ 5', /no road called no such road[^]*the new road/], ['the new road @ 180', /60 m ahead is past the end[^]*200 m long/], ['out: 1,2,3 to 4,5,6', /a fixed camera called out/]]) await assert.rejects(useHub({ eyes }), why);
+});
 test('older-hub: a hub with no land and no areas is photographed all the same', async () => {
   P.commit({ 'app/home/world/outside/desert.js': 'export function build() {}\n' }, 'older');
   const r = await useHub({ places: 'out' }); P.commit(HUB, 'back');
