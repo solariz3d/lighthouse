@@ -1,0 +1,307 @@
+{
+  "lap": "D797",
+  "base": {
+    "C:/Users/nname/Downloads/t180-fresh": "99c12374e8ae4a3e8053528f13c3294a9e91e769",
+    "C:/Users/nname/Desktop/lighthouse": "2147be392f64846c0d5e967ffebe6f1c66b62261"
+  },
+  "nodes": [
+    {
+      "id": "line",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d797_line_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d797-line-O_2026-12-24.md",
+      "allow": [
+        "app/home/world/outside/circuit_*.js",
+        "app/home/world/outside/gates_line.js",
+        "app/home/world/areas/circuit/ribbon.js",
+        "app/home/world/areas/circuit/laid.js",
+        "app/home/world/areas/circuit/lay_worker.js",
+        "app/test/hub-circuit-line.test.js",
+        "app/test/hub-circuit-tar.test.js",
+        "app/home/world/hub/roads_joins.js",
+        "app/home/world/roadside/ring/ranks.js",
+        "app/test/hub-circuit-edge.test.js",
+        "exo_memory/handback/p-d797-*",
+        "exo_memory/handback/p-d797-*/**/*.js*",
+        "exo_memory/map/O.md",
+        "exo_memory/pinned/O.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "needle",
+      "pane": "B",
+      "packet": "exo_memory/loop/packet_d797_needle_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d797-needle-B_2026-12-24.md",
+      "allow": [
+        "tools/land/needle.cjs",
+        "app/home/world/areas/circuit_needle/*.js",
+        "app/home/world/areas/plan.js",
+        "app/home/world/areas/index.js",
+        "app/test/hub-areas.test.js",
+        "app/test/hub-sizes.test.js",
+        "app/test/hub-near.test.js",
+        "consonance/benches/world/map-stills/*.js*",
+        "exo_memory/handback/p-d797-*",
+        "exo_memory/handback/p-d797-*/**/*.js*",
+        "exo_memory/map/B.md",
+        "exo_memory/pinned/B.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "ground",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d797_ground_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d797-ground-P_2026-12-24.md",
+      "allow": [
+        "tools/land/circuit_land.cjs",
+        "tools/land/south.cjs",
+        "tools/land/earthwork.cjs",
+        "tools/hub-land.cjs",
+        "app/test/hub-circuit-land.test.js",
+        "tools/land/*.cjs",
+        "exo_memory/handback/p-d797-*",
+        "exo_memory/handback/p-d797-*/**/*.js*",
+        "exo_memory/map/P.md",
+        "exo_memory/pinned/P.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "seams",
+      "pane": "E",
+      "packet": "exo_memory/loop/packet_d797_seams_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d797-seams-E_2026-12-24.md",
+      "allow": [
+        "app/home/world/outside/eastlink_line.js",
+        "app/home/world/outside/eastrim_line.js",
+        "app/home/world/hub/roads_joins.js",
+        "app/home/world/hub/roads_shape.js",
+        "app/home/world/roadside/ring/ranks.js",
+        "tools/land/eastrim.cjs",
+        "app/test/hub-roadside.test.js",
+        "app/test/hub-network.test.js",
+        "consonance/benches/world/map-stills/*.js*",
+        "exo_memory/handback/p-d797-*",
+        "exo_memory/handback/p-d797-*/**/*.js*",
+        "exo_memory/map/E.md",
+        "exo_memory/pinned/E.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "view",
+      "pane": "C",
+      "packet": "exo_memory/loop/packet_d797_view_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d797-view-C_2026-12-24.md",
+      "allow": [
+        "app/home/world/areas/circuit_view/*.js",
+        "app/home/world/areas/plan.js",
+        "app/home/world/areas/index.js",
+        "app/test/hub-areas.test.js",
+        "app/test/hub-sizes.test.js",
+        "app/test/hub-near.test.js",
+        "consonance/benches/world/map-stills/*.js*",
+        "exo_memory/handback/p-d797-*",
+        "exo_memory/handback/p-d797-*/**/*.js*",
+        "exo_memory/map/C.md",
+        "exo_memory/pinned/C.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "lights",
+      "pane": "A",
+      "packet": "exo_memory/loop/packet_d797_lights_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d797-lights-A_2026-12-24.md",
+      "allow": [
+        "app/home/world/areas/circuit/lights.js",
+        "app/home/world/areas/circuit/beside.js",
+        "app/home/world/areas/circuit/parts.js",
+        "app/home/world/areas/circuit/index.js",
+        "app/home/world/areas/circuit/edge.js",
+        "consonance/benches/world/map-stills/*.js*",
+        "exo_memory/handback/p-d797-*",
+        "exo_memory/handback/p-d797-*/**/*.js*",
+        "exo_memory/map/A.md",
+        "exo_memory/pinned/A.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "land",
+      "pane": "P",
+      "packet": "exo_memory/loop/packet_d797_land_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d797-land-P_2026-12-24.md",
+      "allow": [
+        "app/home/world/outside/circuit_*.js",
+        "app/home/world/outside/gates_line.js",
+        "app/home/world/areas/circuit/ribbon.js",
+        "app/home/world/areas/circuit/laid.js",
+        "app/home/world/areas/circuit/lay_worker.js",
+        "app/test/hub-circuit-line.test.js",
+        "app/test/hub-circuit-tar.test.js",
+        "app/home/world/hub/roads_joins.js",
+        "app/home/world/roadside/ring/ranks.js",
+        "app/test/hub-circuit-edge.test.js",
+        "tools/land/needle.cjs",
+        "app/home/world/areas/circuit_needle/*.js",
+        "app/home/world/areas/plan.js",
+        "app/home/world/areas/index.js",
+        "app/test/hub-areas.test.js",
+        "app/test/hub-sizes.test.js",
+        "app/test/hub-near.test.js",
+        "consonance/benches/world/map-stills/*.js*",
+        "tools/land/circuit_land.cjs",
+        "tools/land/south.cjs",
+        "tools/land/earthwork.cjs",
+        "tools/hub-land.cjs",
+        "app/test/hub-circuit-land.test.js",
+        "tools/land/*.cjs",
+        "app/home/world/outside/eastlink_line.js",
+        "app/home/world/outside/eastrim_line.js",
+        "app/home/world/hub/roads_shape.js",
+        "tools/land/eastrim.cjs",
+        "app/test/hub-roadside.test.js",
+        "app/test/hub-network.test.js",
+        "app/home/world/areas/circuit_view/*.js",
+        "app/home/world/outside/*.bin",
+        "app/home/world/outside/land.js",
+        "app/home/world/outside/landfile.js",
+        "app/test/hub-ground.test.js",
+        "app/test/hub-circuit-*.test.js",
+        "app/home/world/outside/*.js",
+        "app/test/*.test.js",
+        "exo_memory/handback/p-d797-*",
+        "exo_memory/handback/p-d797-*/**/*.js*",
+        "exo_memory/map/P.md",
+        "exo_memory/pinned/P.md"
+      ],
+      "tests": []
+    },
+    {
+      "id": "finish",
+      "pane": "O",
+      "packet": "exo_memory/loop/packet_d797_finish_2026-12-24.md",
+      "handback": "exo_memory/handback/p-d797-finish-O_2026-12-24.md",
+      "allow": [
+        "app/home/world/outside/circuit_*.js",
+        "app/home/world/outside/gates_line.js",
+        "app/home/world/areas/circuit/ribbon.js",
+        "app/home/world/areas/circuit/laid.js",
+        "app/home/world/areas/circuit/lay_worker.js",
+        "app/test/hub-circuit-line.test.js",
+        "app/test/hub-circuit-tar.test.js",
+        "app/home/world/hub/roads_joins.js",
+        "app/home/world/roadside/ring/ranks.js",
+        "app/test/hub-circuit-edge.test.js",
+        "tools/land/needle.cjs",
+        "app/home/world/areas/circuit_needle/*.js",
+        "app/home/world/areas/plan.js",
+        "app/home/world/areas/index.js",
+        "app/test/hub-areas.test.js",
+        "app/test/hub-sizes.test.js",
+        "app/test/hub-near.test.js",
+        "consonance/benches/world/map-stills/*.js*",
+        "tools/land/circuit_land.cjs",
+        "tools/land/south.cjs",
+        "tools/land/earthwork.cjs",
+        "tools/hub-land.cjs",
+        "app/test/hub-circuit-land.test.js",
+        "tools/land/*.cjs",
+        "app/home/world/outside/eastlink_line.js",
+        "app/home/world/outside/eastrim_line.js",
+        "app/home/world/hub/roads_shape.js",
+        "tools/land/eastrim.cjs",
+        "app/test/hub-roadside.test.js",
+        "app/test/hub-network.test.js",
+        "app/home/world/areas/circuit_view/*.js",
+        "app/home/world/outside/*.bin",
+        "app/home/world/outside/land.js",
+        "app/home/world/outside/landfile.js",
+        "app/test/hub-ground.test.js",
+        "app/test/hub-circuit-*.test.js",
+        "app/home/world/outside/*.js",
+        "app/test/*.test.js",
+        "app/home/world/areas/circuit/lights.js",
+        "app/home/world/areas/circuit/beside.js",
+        "app/home/world/areas/circuit/parts.js",
+        "app/home/world/areas/circuit/index.js",
+        "app/home/world/areas/circuit/edge.js",
+        "app/home/world/areas/circuit/*.js",
+        "app/home/world/areas/circuit_*/*.js",
+        "exo_memory/handback/p-d797-*",
+        "exo_memory/handback/p-d797-*/**/*.js*",
+        "exo_memory/map/O.md",
+        "exo_memory/pinned/O.md"
+      ],
+      "tests": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "line",
+      "to": "land",
+      "gates": [
+        "digest",
+        "scope"
+      ]
+    },
+    {
+      "from": "needle",
+      "to": "land",
+      "gates": [
+        "digest",
+        "scope"
+      ]
+    },
+    {
+      "from": "ground",
+      "to": "land",
+      "gates": [
+        "digest",
+        "scope"
+      ]
+    },
+    {
+      "from": "seams",
+      "to": "land",
+      "gates": [
+        "digest",
+        "scope"
+      ]
+    },
+    {
+      "from": "view",
+      "to": "land",
+      "gates": [
+        "digest",
+        "scope"
+      ]
+    },
+    {
+      "from": "land",
+      "to": "finish",
+      "gates": [
+        "digest",
+        "scope"
+      ]
+    },
+    {
+      "from": "lights",
+      "to": "finish",
+      "gates": [
+        "digest",
+        "scope"
+      ]
+    }
+  ],
+  "land_gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map"
+  ]
+}
