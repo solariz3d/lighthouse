@@ -2837,7 +2837,7 @@ fn main() {
             restart_line_to_main,
             close_small_plan, close_small_confirm, close_small_progress,
             pane_scrollback,
-            messages_waiting,
+            messages_waiting, unsent::messages_unsent, unsent::enter_unsent,
             audio_sources, audio_start, audio_stop, audio_status, audio_snapshot,
             leave_confirmed, close_confirm_shown,
             next_move_facts, restart_app
