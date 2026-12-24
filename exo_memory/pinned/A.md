@@ -3,6 +3,7 @@
 Open the file before trusting a line here.
 
 ## Live threads
+- **D798 `memory`, green 12-24:** one hub 10.7 to 7.5 GB (`…/p-d798-memory-A_2026-12-24.md`, builder branch `a-d798-memory`). Open: 4.1 GB of the card's process has no name (pipelines? inferred); the pool's frame time is for `again`; the kit's shapes held twice. The reading: `frame-times --memory yes`.
 - **D797 `lights`, green 12-24:** the race circuit by night, `areas/circuit/lights.js`; `…/p-d797-lights-A_2026-12-24.md`; `a-d797-lights` at 15d121bd. Open: never seen on the new land (O's look), frame time not measured. Scripts in `C:/consonance-scratch/a-d797-out/`: `eyes.cjs`, `cost.cjs`, `needle.cjs`.
 - **D796 `finder`, green 12-24:** `bench.js find` covers tools and helpers too (`…/p-d796-finder-A_2026-12-24.md`). Open: `swap` as a command that writes.
 - **L405 `paddock`, handed on 12-24, green:** the race circuit's pits, main stand and paddock in `app/home/world/areas/circuit_pits/` (`layout.js` is the frame: x along the straight from the start line at world (-2000, -5697), +z the pit side; `plan.js` `BESIDE.circuit_pits`). Hand-back `…/p-l405-paddock-A_2026-12-24.md` (branch `a-l405-rec` until the land); builder `a-l405-paddock` at 48632b2 on 6ba801d. Open: the land is not cut for it (`PAD`, `TUNNEL`); O's track replaces the asphalt stand-in (`paddock.js` `FLOORS`); beyond 1,100 m it has no shadow and no lit floor. Scripts in `C:/consonance-scratch/a-l405-paddock-out/`: `shoot.mjs`, `look.sh` (a look tree on another seat's land), `check.mjs`, `load.mjs`, `ground.mjs`, `guard.cjs`.
