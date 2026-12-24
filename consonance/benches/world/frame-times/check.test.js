@@ -4,6 +4,7 @@ const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
+const { spawn } = require('child_process');
 const { project } = require('../../lib/fixture.js');
 const { HUB } = require('../../lib/standinhub.js');
 const bench = require('../../bench.js');
@@ -153,6 +154,20 @@ test('the page is handed over while still blank, and what is set up there sees t
     assert.strictEqual(seen.url, 'about:blank'); assert.strictEqual(seen.asked[0], '/__page.html');
     assert.ok(await hub.page.evaluate(() => window.__early < window.__openMs));
   } finally { await hub.close(); }
+});
+test('a run stops itself, and its browser with it, within seconds of a watched program opening', async () => {
+  const his = path.join(P.base, 'zz-watched-program.exe'); fs.copyFileSync(process.execPath, his);
+  const code = `const { openHub } = require(${JSON.stringify(path.join(__dirname, '../../lib/hubworld.js'))}), { watch } = require(${JSON.stringify(path.join(__dirname, 'run.js'))});
+    openHub({ root: ${JSON.stringify(P.repo)}, px: [320, 180] }).then((hub) => { watch(['zz-watched-program.exe'], (n) => { console.log('SAW ' + n); process.exit(2); }); console.log('BROWSER ' + hub.page.browser().process().pid); setTimeout(() => process.exit(0), 40000); });`;
+  const run = spawn(process.execPath, ['-e', code], { stdio: ['ignore', 'pipe', 'inherit'], windowsHide: true }), ended = new Promise((r) => run.on('close', r)); let said = '', other = null; run.stdout.on('data', (b) => { said += b; });
+  try {
+    for (const t = Date.now(); !/BROWSER \d+/.test(said) && Date.now() - t < 30000;) await new Promise((r) => setTimeout(r, 100));
+    await new Promise((r) => setTimeout(r, 4000)); assert.strictEqual(run.exitCode, null, 'it ran on while nothing was open');
+    const t0 = Date.now(); other = spawn(his, ['-e', 'setTimeout(() => {}, 60000)'], { stdio: 'ignore', windowsHide: true });
+    assert.strictEqual(await ended, 2, said); assert.ok(Date.now() - t0 < 8000, String(Date.now() - t0)); assert.match(said, /SAW zz-watched-program/);
+    const pid = Number(said.match(/BROWSER (\d+)/)[1]), alive = () => { try { process.kill(pid, 0); return true; } catch (e) { if (e.code !== 'ESRCH') throw e; return false; } };
+    for (const t = Date.now(); alive() && Date.now() - t < 5000;) await new Promise((r) => setTimeout(r, 100)); assert.ok(!alive(), 'its browser is gone');
+  } finally { if (other) other.kill(); if (run.exitCode === null) run.kill(); }
 });
 test('the figures: median, p95 and longest of a list, and an empty list has none', () => {
   assert.deepStrictEqual(sums([...Array(98).fill(5), 60, 70]), { frames: 100, median: 5, p95: 5, longest: 70, over: 2 });

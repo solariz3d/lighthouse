@@ -8,7 +8,7 @@
     "times": { "what": "rounds, each a fresh opening of every checkout", "default": "1" },
     "phases": { "what": "turn (every car round the ring), idle (one loop of the idle cameras) and flight (one flight over the whole map, flown twice), with commas; the opening and the areas coming in are always timed", "default": "turn,idle" },
     "rate": { "what": "uncapped shows what a frame costs; paced holds to the browser's own rate and shows what is felt. The flight is held by flight-pace as well", "values": ["uncapped", "paced"], "default": "uncapped" },
-    "quiet": { "what": "yes: the machine alone, his game and hub closed, the graphics card calm. no: a rough look, not a figure to report", "values": ["yes", "no"], "default": "yes" },
+    "quiet": { "what": "yes: the machine alone, his game and hub closed, the graphics card calm; it stops itself within seconds when one of them is opened. no: a rough look, not a figure to report", "values": ["yes", "no"], "default": "yes" },
     "spike": { "what": "plant a stall this many ms long in the turn, and in the second pass of the flight; the bench must then find it", "default": "0" },
     "cars-from": { "what": "an Assetto Corsa folder: its T-180 cars are used (read only) in place of grey boxes" },
     "cars": { "what": "how many grey boxes", "default": "14" },
