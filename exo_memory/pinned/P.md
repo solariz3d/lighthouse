@@ -1,7 +1,7 @@
-# P carry (after D794 join, on D, 2026-12-24)
+# P carry (after D794 mend, on D, 2026-12-24)
 
-- Last node: D794 join. T-180 branch `p-d794-join` on main 30cfb94f, WITH the one baked land, not pushed; Harmonia lands it. In it: the road north, eastlink and the east climb, three roads into the race circuit, the farm's dirt road on his line.
-- Hand-back `exo_memory/handback/p-d794-join-P_2026-12-24.md` (in `C:/consonance-scratch/p-d794-join-rec` until the land): "Weakest" and "Still red" first. No packet waits after it, as far as I know.
+- Last node: D794 mend. T-180 branch `p-d794-join`, head 5934c7f1, on main 30cfb94f, WITH the one baked land, not pushed; Harmonia lands it. In it: the road north, eastlink and the east climb, three roads into the race circuit, the farm's dirt road on his line; and the mend of three reds.
+- Hand-backs `p-d794-mend-P_2026-12-24.md` and `p-d794-join-P_2026-12-24.md` (in `C:/consonance-scratch/p-d794-join-rec` until the land): "Weakest" and "Still red" first. After any join run `hub-circuit-land`, `roadside-edges`, `roadside-index` BEFORE the hand-on. Far limit 12 draws and 30,000: at 10 and 28,754 now, so the drift circuit has little room.
 - The land is `land_1.bin` + `land_2.bin`, one gzip cut in two, never merged: `node tools/hub-land.cjs` (40 s), then `tools/hub-lake.cjs`. Each half under 10 MB; 7.3 now. 645 tiles, 650 allowed: the next long road needs `grid: 5` or a new number.
 - After a bake: `joined.mjs <before> <now> [his lines.json] [names]` in that hand-back's evidence folder (what moved, where ends lie, how far his lines are), AND hub-ground's row "ground over it". Four rows of hub-ground and hub-network are red on main too.
 - L's own join scripts (`meetland`, `edges`, `survey`, `kept`) never came to D; `wm.sh` is in `research/scratch_pads_compiled_2026-12-24/keep/edit/`. Owed to the workshop: `joined.mjs` as a bench, "is a joined land whole".
