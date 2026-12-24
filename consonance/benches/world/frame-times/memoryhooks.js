@@ -5,11 +5,11 @@
  * It holds nothing alive: every entry is a weak reference, so after a collection what is still there is what somebody keeps.
  *
  *   hooks(G, min)   G is the window (or a stand-in with the same names). Leaves G.__mem = { read() }
- *   read()  ->  { card: [{ kind, what, who, bytes, kept }], page: [{ kind, who, bytes, onCard }] }
+ *   read()  ->  { made: { <call>: how many times }, card: [{ kind, what, who, bytes, kept }], page: [{ kind, who, bytes, onCard }] }
  *           kept: bytes of the page's array this was filled from, still held; onCard: this array was sent to the card, so it is a second copy
  * No require in here: the whole function is sent to the page as text. */
 function hooks(G, min = 16384) {
-  const card = [], page = [], ofBuffer = new WeakMap(), ofCard = new WeakMap(), mapped = new WeakMap();
+  const made = {}, card = [], page = [], ofBuffer = new WeakMap(), ofCard = new WeakMap(), mapped = new WeakMap();
   const BLOCK = { 'bc1': 8, 'bc4': 8, 'bc2': 16, 'bc3': 16, 'bc5': 16, 'bc6h': 16, 'bc7': 16 };
   const TEXEL = { r8: 1, rg8: 2, rgba8: 4, bgra8: 4, r16: 2, rg16: 4, rgba16: 8, r32: 4, rg32: 8, rgba32: 16, rgb10a2: 4, rg11b10ufloat: 4, rgb9e5ufloat: 4, depth16unorm: 2, depth24plus: 4, 'depth24plus-stencil8': 4, depth32float: 4, 'depth32float-stencil8': 8, stencil8: 1 };
 
@@ -50,6 +50,8 @@ function hooks(G, min = 16384) {
   const enter = (o, kind, what, bytes) => { const r = { ref: new G.WeakRef(o), kind, what, bytes, who: who(), src: null, dead: false }; ofCard.set(o, r); card.push(r); return o; };
   const from = (r, view) => { if (!r || !view) return; const b = view.buffer || view, p = note(b, 'array', 'not seen being made; sent by ' + r.who); if (p) { p.onCard = true; r.src = p.ref; r.from = p.who; } };
   if (G.GPUDevice) {
+    // no size is known for these, but the card's process grows with them: how many were made
+    for (const n of ['createShaderModule', 'createRenderPipeline', 'createRenderPipelineAsync', 'createComputePipeline', 'createBindGroup']) wrap(G.GPUDevice.prototype, n, function (was, a) { made[n] = (made[n] || 0) + 1; return was.apply(this, a); });
     wrap(G.GPUDevice.prototype, 'createBuffer', function (was, a) { return enter(was.apply(this, a), 'buffer', a[0].label || '', a[0].size); });
     wrap(G.GPUDevice.prototype, 'createTexture', function (was, a) { const d = a[0], [w, h, n] = size(d.size); return enter(was.apply(this, a), (d.usage & 16) && !/^bc/.test(d.format) && !(d.mipLevelCount > 1) ? 'target' : 'picture', `${w}x${h}${n > 1 ? 'x' + n : ''} ${d.format}${d.sampleCount > 1 ? ' x' + d.sampleCount + ' samples' : ''}${d.label ? ' ' + d.label : ''}`, textureBytes(d)); });
     const end = function (was, a) { const r = ofCard.get(this); if (r) r.dead = true; return was.apply(this, a); };
@@ -63,7 +65,7 @@ function hooks(G, min = 16384) {
 
   const read = () => {
     const live = (r) => r.ref.deref(), sizeOf = (r) => { const o = live(r); return o ? (r.size ? r.size(o) : o.byteLength) : 0; };
-    return { card: card.filter((r) => !r.dead && live(r)).map((r) => { const s = r.src && r.src.deref(); return { kind: r.kind, what: r.what, who: r.from ? `${r.from} (sent by ${r.who})` : r.who, bytes: r.bytes, kept: s ? s.byteLength : 0 }; }),
+    return { made: { ...made }, card: card.filter((r) => !r.dead && live(r)).map((r) => { const s = r.src && r.src.deref(); return { kind: r.kind, what: r.what, who: r.from ? `${r.from} (sent by ${r.who})` : r.who, bytes: r.bytes, kept: s ? s.byteLength : 0 }; }),
       page: page.map((r) => ({ kind: r.kind, who: r.who, bytes: sizeOf(r), onCard: r.onCard })).filter((r) => r.bytes > 0) };
   };
   G.__mem = { read };

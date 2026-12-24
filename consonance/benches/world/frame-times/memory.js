@@ -33,6 +33,7 @@ function text(r, top) {
   const out = [`## ${r.name}`, `${mb(whole(r))} MB held by the browser: the page ${p('page')}, the card's process ${p('card')}`,
     `${mb(all(r.card))} MB on the card by the page's own asking: pictures ${of('picture')}, targets ${of('target')}, buffers ${of('buffer')}; ${r.card.length} things, ${small.length} of them buffers of 4 KB or less (${num(all(small))} MB)`,
     `${mb(r.heap.arrays)} MB of arrays in the page (${num(all(r.page))} named below, of it ${num(all(copies))} a second copy of what the card has), and ${num(r.heap.objects)} MB of objects`];
+  if (r.made && Object.keys(r.made).length) out.push(`          made since the opening: ${Object.entries(r.made).map(([k, n]) => `${n} ${k.slice(6)}`).join(', ')}`);
   if (r.own) out.push(`          the hub's own word: ${JSON.stringify(r.own)}`);
   const table = (title, rows, key) => { const s = sum(rows, key); out.push('', title); for (const x of s.slice(0, top)) out.push(`${mb(x.bytes)}  ${String(x.n).padStart(5)} x  ${x.k}${x.kept ? `   [page keeps ${num(x.kept)}]` : ''}${x.onCard ? `   [${num(x.onCard)} also on the card]` : ''}`); if (s.length > top) out.push(`${mb(all(s.slice(top)))}  in ${s.length - top} smaller rows`); };
   table('ON THE CARD, MB, by who made it', r.card, (x) => `${x.kind}: ${x.who}`);

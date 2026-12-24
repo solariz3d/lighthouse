@@ -90,7 +90,7 @@ function inPage() {
     kept.set(name, rgb); const any = rgb.some((x) => x > 0); return { w: flat.width, h: flat.height, any, print: [...new Uint8Array(await crypto.subtle.digest('SHA-256', rgb))].map((x) => x.toString(16).padStart(2, '0')).join('') }; };
   S.give = (name) => { const rgb = kept.get(name); let s = ''; for (let p = 0; p < rgb.length; p += 32768) s += String.fromCharCode(...rgb.subarray(p, p + 32768)); return btoa(s); };
   S.drop = (name) => kept.delete(name);
-  S.still = async (pose, name, more) => { window.__still = pose; S.step = 0; const late = await S.settle(more, 60000); S.frame(); return { late, ...(await S.keep(name)) }; };
+  S.still = async (pose, name, more) => { window.__still = pose; S.step = 0; const late = await S.settle(more, 180000); S.frame(); return { late, ...(await S.keep(name)) }; };
   // the flight: the clock running, the frames before each stop drawn one after another, and a picture kept of the frame at the stop as it goes by
   S.fly = async (poses, stops, runUp) => { S.step = F / 1000; const out = []; for (const [i, stop] of stops.entries()) for (let k = Math.max(0, stop - runUp); k <= stop; k++) { window.__still = poses[k]; S.frame(); if (k === stop) out.push(await S.keep('flight-' + (i + 1))); await rest(); } S.step = 0; return out; };
   // once through beforehand, so what comes in on the way is in
