@@ -1,128 +1,255 @@
 {
-  "lap": "D799",
-  "base": {
-    "C:/Users/nname/Desktop/lighthouse": "cb15c9bb4c0c1deee165496a67f758c385d3cb1f"
+ "lap": "D799",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "be35658f89aabbc8dd0a6d965a7652d130d65d70",
+  "C:/Users/nname/Desktop/lighthouse": "cb15c9bb4c0c1deee165496a67f758c385d3cb1f"
+ },
+ "nodes": [
+  {
+   "id": "roads",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d799_roads_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d799-roads-C_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "exo_memory/handback/p-d799-*",
+    "exo_memory/handback/p-d799-*/**/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md"
+   ],
+   "tests": []
   },
-  "nodes": [
-    {
-      "id": "roads",
-      "pane": "C",
-      "packet": "exo_memory/loop/packet_d799_roads_2026-12-24.md",
-      "handback": "exo_memory/handback/p-d799-roads-C_2026-12-24.md",
-      "allow": [
-        "exo_memory/handback/p-d799-*",
-        "exo_memory/handback/p-d799-*/**/*.js*",
-        "exo_memory/map/C.md",
-        "exo_memory/pinned/C.md"
-      ],
-      "tests": []
-    },
-    {
-      "id": "river",
-      "pane": "C",
-      "packet": "exo_memory/loop/packet_d799_river_2026-12-24.md",
-      "handback": "exo_memory/handback/p-d799-river-C_2026-12-24.md",
-      "allow": [
-        "exo_memory/handback/p-d799-*",
-        "exo_memory/handback/p-d799-*/**/*.js*",
-        "exo_memory/map/C.md",
-        "exo_memory/pinned/C.md"
-      ],
-      "tests": []
-    },
-    {
-      "id": "bowl",
-      "pane": "P",
-      "packet": "exo_memory/loop/packet_d799_bowl_2026-12-24.md",
-      "handback": "exo_memory/handback/p-d799-bowl-P_2026-12-24.md",
-      "allow": [
-        "exo_memory/handback/p-d799-*",
-        "exo_memory/handback/p-d799-*/**/*.js*",
-        "exo_memory/map/P.md",
-        "exo_memory/pinned/P.md"
-      ],
-      "tests": []
-    },
-    {
-      "id": "hall",
-      "pane": "B",
-      "packet": "exo_memory/loop/packet_d799_hall_2026-12-24.md",
-      "handback": "exo_memory/handback/p-d799-hall-B_2026-12-24.md",
-      "allow": [
-        "exo_memory/handback/p-d799-*",
-        "exo_memory/handback/p-d799-*/**/*.js*",
-        "exo_memory/map/B.md",
-        "exo_memory/pinned/B.md"
-      ],
-      "tests": []
-    },
-    {
-      "id": "dress",
-      "pane": "P",
-      "packet": "exo_memory/loop/packet_d799_dress_2026-12-24.md",
-      "handback": "exo_memory/handback/p-d799-dress-P_2026-12-24.md",
-      "allow": [
-        "exo_memory/handback/p-d799-*",
-        "exo_memory/handback/p-d799-*/**/*.js*",
-        "exo_memory/map/P.md",
-        "exo_memory/pinned/P.md"
-      ],
-      "tests": []
-    },
-    {
-      "id": "show",
-      "pane": "P",
-      "packet": "exo_memory/loop/packet_d799_show_2026-12-24.md",
-      "handback": "exo_memory/handback/p-d799-show-P_2026-12-24.md",
-      "allow": [
-        "exo_memory/handback/p-d799-*",
-        "exo_memory/handback/p-d799-*/**/*.js*",
-        "exo_memory/map/P.md",
-        "exo_memory/pinned/P.md"
-      ],
-      "tests": []
-    }
-  ],
-  "edges": [
-    {
-      "from": "roads",
-      "to": "river",
-      "gates": [
-        "digest"
-      ]
-    },
-    {
-      "from": "bowl",
-      "to": "hall",
-      "gates": [
-        "digest"
-      ]
-    },
-    {
-      "from": "bowl",
-      "to": "dress",
-      "gates": [
-        "digest"
-      ]
-    },
-    {
-      "from": "hall",
-      "to": "show",
-      "gates": [
-        "digest"
-      ]
-    },
-    {
-      "from": "dress",
-      "to": "show",
-      "gates": [
-        "digest"
-      ]
-    }
-  ],
-  "land_gates": [
-    "lap",
+  {
+   "id": "river",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d799_river_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d799-river-C_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "exo_memory/handback/p-d799-*",
+    "exo_memory/handback/p-d799-*/**/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "bowl",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d799_bowl_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d799-bowl-P_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "exo_memory/handback/p-d799-*",
+    "exo_memory/handback/p-d799-*/**/*.js*",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "hall",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d799_hall_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d799-hall-B_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "exo_memory/handback/p-d799-*",
+    "exo_memory/handback/p-d799-*/**/*.js*",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "dress",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d799_dress_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d799-dress-P_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "exo_memory/handback/p-d799-*",
+    "exo_memory/handback/p-d799-*/**/*.js*",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "land",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d799_land_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d799-land-P_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "app/home/world/outside/*.bin",
+    "app/home/*.js",
+    "consonance/benches/world/map-stills/*.js*",
+    "exo_memory/handback/p-d799-*",
+    "exo_memory/handback/p-d799-*/**/*.js*",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "top",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d799_top_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d799-top-E_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.png",
+    "app/home/world/assets/**/*.jpg",
+    "app/home/world/assets/**/*.webp",
+    "app/home/world/assets/**/*.ktx2",
+    "app/home/world/assets/**/*.glb",
+    "app/home/world/assets/**/*.json",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "app/test/*.test.js",
+    "app/home/world/outside/*.bin",
+    "app/home/*.js",
+    "consonance/benches/world/frame-times/*.js*",
+    "exo_memory/handback/p-d799-*",
+    "exo_memory/handback/p-d799-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "roads",
+   "to": "river",
+   "gates": [
     "digest",
-    "private"
-  ]
+    "scope"
+   ]
+  },
+  {
+   "from": "bowl",
+   "to": "hall",
+   "gates": [
+    "digest",
+    "scope"
+   ]
+  },
+  {
+   "from": "bowl",
+   "to": "dress",
+   "gates": [
+    "digest",
+    "scope"
+   ]
+  },
+  {
+   "from": "hall",
+   "to": "land",
+   "gates": [
+    "digest",
+    "scope"
+   ]
+  },
+  {
+   "from": "dress",
+   "to": "land",
+   "gates": [
+    "digest",
+    "scope"
+   ]
+  },
+  {
+   "from": "river",
+   "to": "land",
+   "gates": [
+    "digest",
+    "scope"
+   ]
+  },
+  {
+   "from": "land",
+   "to": "top",
+   "gates": [
+    "digest",
+    "scope"
+   ]
+  }
+ ],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map"
+ ]
 }
