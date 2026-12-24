@@ -12,8 +12,9 @@ const HOOK = path.join(__dirname, 'bench-cue.js');
 const REPO = path.resolve(__dirname, '..', '..');
 const SHOOT = '// the yard from named eyes, by day and by night, in one opening\nimport fs from "fs";\n';
 
+// The system's own temp folder: js-suite.js gives each file one under the scratch root, where nothing is outside it.
 function withWorld(fn) {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'bench-cue-')), w = { base, root: path.join(base, 'scratch'), data: path.join(base, 'data') };
+  const base = fs.mkdtempSync(path.join(process.env.CONSONANCE_OS_TMP || os.tmpdir(), 'bench-cue-')), w = { base, root: path.join(base, 'scratch'), data: path.join(base, 'data') };
   fs.mkdirSync(w.root); fs.mkdirSync(w.data);
   try { return fn(w); } finally { fs.rmSync(base, { recursive: true, force: true }); }
 }
