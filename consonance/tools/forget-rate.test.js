@@ -258,6 +258,57 @@ test('a file deleted before a merge whose first parent never had it still report
   assert.ok(/FORGOTTEN\s+1 files \/ 1,501 bytes/.test(out), 'the departed bytes are wrong\n' + out);
 });
 
+// ---- D783: however many merges lie over a deletion, the departed file is counted at its size -------------------------
+//
+// `lastBlob` looked at the six newest commits that touch a path and then said 0 bytes. Each merge of a line that still held the file is one
+// such commit, so seven of them hid it (seen 2026-12-23 on two leads_lap2 files).
+function deepFixture() {
+  let minute = 0;   // each commit its own time: commits of one second are listed in any order
+  const commit = (...args) => execFileSync('git', args, { cwd: repo, stdio: 'ignore',
+    env: { ...process.env, GIT_COMMITTER_DATE: new Date(Date.UTC(2026, 0, 1, 0, ++minute)).toISOString() } });
+  const repo = fs.mkdtempSync(path.join(tmp, 'deep-'));
+  git(repo, ['init', '-q']);
+  git(repo, ['config', 'user.email', 'fixture@test']);
+  git(repo, ['config', 'user.name', 'fixture']);
+  git(repo, ['checkout', '-q', '-b', 'main']);
+  write(repo, 'exo_memory/loop/keep.md', 'base\n');
+  git(repo, ['add', '-A']);
+  commit('commit', '-qm', 'base');
+  const start = git(repo, ['rev-parse', 'HEAD']).trim();
+  write(repo, 'exo_memory/loop/gone.md', 'x'.repeat(1500) + '\n');   // 1,501 bytes
+  git(repo, ['add', '-A']);
+  commit('commit', '-qm', 'born');
+  const held = git(repo, ['rev-parse', 'HEAD']).trim();
+  fs.unlinkSync(path.join(repo, 'exo_memory/loop/gone.md'));
+  git(repo, ['add', '-A']);
+  commit('commit', '-qm', 'deleted');
+  for (let i = 0; i < 7; i++) {   // seven lines that still hold the file, each merged after the deletion
+    git(repo, ['checkout', '-q', '-b', 'side' + i, held]);
+    write(repo, 'exo_memory/loop/side' + i + '.md', 'side work ' + i + '\n');
+    git(repo, ['add', '-A']);
+    commit('commit', '-qm', 'side ' + i);
+    git(repo, ['checkout', '-q', 'main']);
+    commit('merge', '-q', '--no-ff', '--no-edit', 'side' + i);
+  }
+  const rs = path.join(repo, 'main.rs');
+  fs.writeFileSync(rs, 'if q.file_name().and_then(|x| x.to_str()) == Some("attic") { continue; }\n' +
+                       'q.extension().and_then(|x| x.to_str()) == Some("md")\n');
+  return { repo, start, held, rs };
+}
+
+test('a file deleted under seven merges is counted at its size, and one whose text is lost is said to be of unknown size', () => {
+  const D = deepFixture(), gone = 'exo_memory/loop/gone.md';
+  const newest = git(D.repo, ['rev-list', '--full-history', 'HEAD', '--', gone]).trim().split('\n').slice(0, 6);
+  assert.ok(newest.length === 6 && newest.every((r) => !git(D.repo, ['ls-tree', r, '--', gone]).trim()), 'FIXTURE: one of the six newest holds the file');
+  const ask = (from) => run(D.repo, ['--from', from, '--to', 'HEAD'], { FORGET_RATE_MAIN_RS: D.rs }).out;
+  assert.ok(/FORGOTTEN\s+1 files \/ 1,501 bytes\n/.test(ask(D.start)), 'the departed bytes are wrong\n' + ask(D.start));
+  const blob = git(D.repo, ['rev-parse', D.held + ':' + gone]).trim(), object = path.join(D.repo, '.git', 'objects', blob.slice(0, 2), blob.slice(2));
+  fs.chmodSync(object, 0o666);
+  fs.unlinkSync(object);
+  const out = ask(D.held);   // from where it still stood, so the tree names it
+  assert.ok(/FORGOTTEN\s+1 files \/ 0 bytes, and 1 of unknown size/.test(out) && /gone\.md \(size unknown\)/.test(out), 'a size nobody could read is counted in silence\n' + out);
+});
+
 // ---- the real corpus, pinned so a change breaks a test rather than a paragraph ------------------
 
 // THE ACKNOWLEDGED DEPARTURES — L059 R6, 2026-09-21. This test used to pin `FORGOTTEN 0 files` against the
@@ -383,8 +434,7 @@ test('exo_memory/ has lost from the reading path ONLY the acknowledged departure
     'the similarity-only renames are not exactly the acknowledged ones — add a deliberate one to ACKNOWLEDGED_SIMILAR WITH its commit\n' + out);
 });
 
-// Each entry is asked of git, not of the tool's byte total: the tool looks for a file's last text in the six newest commits that touched its
-// path, so once six merges lie over a deletion it counts 0 bytes (seen 2026-12-23 on two leads_lap2 files). This checks the commit as well.
+// Each entry is asked of git, not of the tool's byte total: this checks the commit as well.
 test('each acknowledged departure was deleted by the commit it names, at the size it names', () => {
   const ask = ACKNOWLEDGED_DEPARTURES.flatMap(([p, commit]) => [`${commit}^:${p}`, `${commit}:${p}`]);
   const said = execFileSync('git', ['cat-file', '--batch-check=%(objecttype) %(objectsize)'], { cwd: __dirname, input: ask.join('\n') + '\n', encoding: 'utf8' }).trim().split('\n');

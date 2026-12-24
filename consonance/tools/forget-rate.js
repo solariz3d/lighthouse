@@ -69,9 +69,9 @@ const MAIN_RS = process.env.FORGET_RATE_MAIN_RS;   // one stand-in file, for the
 const AUTHORITY = path.relative(REPO, MAIN_RS || path.join(APP_DIR, APP_FILES.join(' + '))).split(path.sep).join('/');
 const ROOT = process.env.FORGET_RATE_ROOT || 'exo_memory';
 
-function gitq(args) {
+function gitq(args, input) {
   try {
-    return execFileSync('git', args, { cwd: REPO, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+    return execFileSync('git', args, { cwd: REPO, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, input: input });
   } catch (_) { return null; }
 }
 
@@ -114,28 +114,23 @@ function treeAt(rev) {
 
 /* The last blob a path ever held up to `to`. Needed because a file can be BORN inside the window
  * and demoted inside the same window — invisible to a START-vs-END set difference, and exactly the
- * shape a working forgetting organ would produce most often once it existed. */
+ * shape a working forgetting organ would produce most often once it existed.
+ * Every commit that touched the path is asked, in one git call: each merge over a deletion is one of them, so no fixed
+ * number of the newest is enough. null: no commit holds a text git can read, and the report says so. */
 function lastBlob(p, to) {
   // --full-history (D083): without it, a merge TREESAME to its first parent for `p` — a line that never held the file —
   // makes history simplification drop the path's whole history, and a departed file is counted at 0 bytes. B's
   // handback/p-six-reds-B_2026-09-19.md §2.4: exo_memory/astra/SHELL.md, 0 B at HEAD, 161,665 B at e5e1eeb~1.
-  const revs = gitq(['rev-list', '--full-history', to, '--', p]);
+  const revs = gitq(['rev-list', '--full-history', '--topo-order', to, '--', p]);   // children first, whatever their dates say
   if (!revs || !revs.trim()) return null;
-  for (const rev of revs.trim().split('\n').slice(0, 6)) {
-    const out = gitq(['ls-tree', '-r', rev, '--', p]);
-    if (out && out.trim()) {
-      const tab = out.indexOf('\t');
-      if (tab < 0) continue;
-      const meta = out.slice(0, tab).split(/\s+/);
-      if (meta[1] === 'blob') return meta[2];
-    }
-  }
-  return null;
+  const said = gitq(['cat-file', '--batch-check'], revs.trim().split('\n').map((rev) => rev + ':' + p + '\n').join(''));
+  const held = /^([0-9a-f]{40,64}) blob \d+$/m.exec(said || '');   // the newest commit that holds it comes first
+  return held ? held[1] : null;
 }
 
 function blobSize(hash) {
   const s = gitq(['cat-file', '-s', hash]);
-  return s === null ? 0 : (parseInt(s.trim(), 10) || 0);
+  return s === null ? null : (parseInt(s.trim(), 10) || 0);
 }
 
 /* Two churn figures, because they answer different questions and quoting either alone is how the
@@ -321,7 +316,7 @@ function main(argv) {
   const cls = { DELETED: [], DEMOTED: [], RENAMED: [], RENAMED_SIMILAR: [] };
   for (const p of departed) {
     const h = S.has(p) ? S.get(p) : lastBlob(p, to);
-    const bytes = h ? blobSize(h) : 0;
+    const bytes = h ? blobSize(h) : null;   // null: not known, never counted as 0 in silence
     const elsewhere = h ? (endByBlob.get(h) || []).filter((q) => q !== p) : [];
     const inAttic = elsewhere.filter((q) => q.split('/').indexOf('attic') >= 0);
     if (inAttic.length) { cls.DEMOTED.push({ p: p, to: inAttic[0], bytes: bytes }); continue; }
@@ -337,7 +332,9 @@ function main(argv) {
   }
 
   const forgotten = cls.DELETED.length + cls.DEMOTED.length;
-  const forgottenBytes = cls.DELETED.concat(cls.DEMOTED).reduce((a, f) => a + f.bytes, 0);
+  const gone = cls.DELETED.concat(cls.DEMOTED), unsized = gone.filter((f) => f.bytes === null).length;
+  const forgottenBytes = gone.reduce((a, f) => a + (f.bytes || 0), 0);
+  const bytesSaid = forgottenBytes.toLocaleString() + ' bytes' + (unsized ? ', and ' + unsized + ' of unknown size' : '');
   const c = churn(from, to, stayed, 'net');
   const cum = cumulativeByClass(from, to, new Set(stayed), new Set(arrived));
   const arrivedBytes = arrived.reduce((a, p) => a + blobSize(E.get(p)), 0);
@@ -349,11 +346,10 @@ function main(argv) {
   };
   ['DELETED', 'DEMOTED', 'RENAMED', 'RENAMED_SIMILAR'].forEach((k) => {
     say('  ' + k.padEnd(15) + ' ' + String(cls[k].length).padStart(4) + (NOTE[k] || ''));
-    cls[k].slice(0, 12).forEach((f) => say('            ' + f.p + (f.to ? '  ->  ' + f.to : '')));
+    cls[k].slice(0, 12).forEach((f) => say('            ' + f.p + (f.bytes === null ? ' (size unknown)' : '') + (f.to ? '  ->  ' + f.to : '')));
     if (cls[k].length > 12) say('            … ' + (cls[k].length - 12) + ' more');
   });
-  say('  ' + 'FORGOTTEN'.padEnd(15) + ' ' + String(forgotten).padStart(4) + ' files / ' +
-      forgottenBytes.toLocaleString() + ' bytes');
+  say('  ' + 'FORGOTTEN'.padEnd(15) + ' ' + String(forgotten).padStart(4) + ' files / ' + bytesSaid);
   say();
   say('CHURN — lines moved INSIDE files, never off the path  (editing, not forgetting)');
   say('  net, survivors        +' + c.added.toLocaleString() + ' / -' + c.removed.toLocaleString() +
@@ -373,14 +369,13 @@ function main(argv) {
   say(forgotten === 0
     ? 'VERDICT: 0 files left the reading path. Every deleted line in this window is churn ' +
       'inside a file still on it.'
-    : 'VERDICT: ' + forgotten + ' files left the reading path (' +
-      forgottenBytes.toLocaleString() + ' bytes).');
+    : 'VERDICT: ' + forgotten + ' files left the reading path (' + bytesSaid + ').');
 
   if (json) {
     console.log(JSON.stringify({
       from: from, to: to, dir: dir,
       onPath: { start: sPath.size, end: ePath.size },
-      departures: cls, forgotten: forgotten, forgottenBytes: forgottenBytes,
+      departures: cls, forgotten: forgotten, forgottenBytes: forgottenBytes, sizeUnknown: unsized,
       churn: c, arrived: arrived.length, arrivedBytes: arrivedBytes,
     }, null, 2));
   } else {

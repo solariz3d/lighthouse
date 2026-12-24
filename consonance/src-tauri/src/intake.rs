@@ -3827,9 +3827,11 @@ fn shelf_stamp() -> String {
 /// (`librarian/2026-10-06.desktop.md`, 22,370 bytes on 2026-10-09), so a day's note rode whole; LEDGER.md (80,142) never fits
 /// and is named by path, as it is under today's budget too. Lowered from 24,000 on 2026-12-16, with NOTES_WITH_TAIL_CAP: the
 /// room had grown under fixed caps until the built worst case (151,896 B) passed the 150,000 at which the seat does not open.
-/// A dated note over this cap still rides as its newest whole entries. The floor is the 18,042 B whole note of
-/// `light_the_newest_note_over_the_cap_rides_as_its_newest_entries`, which must fit beside its README.
-const LIGHT_NOTES_CAP: usize = 18_100;
+/// A dated note over this cap still rides as its newest whole entries.
+/// Lowered again from 18,100 on 2026-12-23, with NOTES_WITH_TAIL_CAP: the worst case stood 121 B under its bar, so any card that grew
+/// turned it red. What it costs: a note of 16,100 to 18,100 B rides as its newest entries, not whole (one of the newest 37), and README.md
+/// is named by path on a day whose note leaves it no room. Both are files the seat can open.
+const LIGHT_NOTES_CAP: usize = 16_100;
 
 /// W1 (b), Lap W: what the newest WHOLE entries of a dated note too large for LIGHT_NOTES_CAP may spend, outside that cap,
 /// newest note first. The case: on 2026-11-13 the day's note (61,668 B at 8fd453c6) went to "did not fit, by path", so the
@@ -3844,7 +3846,7 @@ const NEWEST_NOTE_RESERVE: usize = 8_000;
 /// off it. A day whose window has room still gets the whole reserve: the recorded 11-13 note alone keeps its 8,000.
 /// Lowered from 28,000 on 2026-12-16, with LIGHT_NOTES_CAP: the tail beside a full window is now 1,300 B, and the window plus
 /// tail of `light_the_newest_note_over_the_cap_rides_as_its_newest_entries` still has room for one whole entry beside its note.
-const NOTES_WITH_TAIL_CAP: usize = 19_400;
+const NOTES_WITH_TAIL_CAP: usize = 17_400;
 
 /// W1 (c), Lap W: files in `librarian/` that ride whole on the light shelf under their own cap, outside the notes cap. The
 /// letter is undated, so the window rule (`librarian_note_is_carried`) never carries it, and that rule also drives the
@@ -6197,12 +6199,13 @@ mod intake_light_tests {
         let note = fifty_entries();
         assert!(note.len() > LIGHT_NOTES_CAP + NEWEST_NOTE_RESERVE, "the fixture is over the cap: {} B", note.len());
         fs::write(root.join("librarian").join("2026-11-13.md"), &note).unwrap();
-        fs::write(root.join("librarian").join("2026-11-12.md"), format!("YESTERDAY-WHOLE {}", "y".repeat(18_042 - 16))).unwrap();
+        let filler = "y".repeat(LIGHT_NOTES_CAP - 74); // with its heading 58 B under the cap, so README.md fits beside it
+        fs::write(root.join("librarian").join("2026-11-12.md"), format!("YESTERDAY-WHOLE {filler}")).unwrap();
         fs::write(root.join("librarian").join("README.md"), "README-RULE").unwrap();
         let s = librarian_shelf_light_at(&root, today);
         assert!(s.contains("NEWEST-ENTRY-50"), "the newest entry is not on the shelf");
         assert!(!s.contains("OLDEST-ENTRY-01"), "the oldest entry rode: the tail is not the newest end");
-        assert!(s.contains("YESTERDAY-WHOLE") && s.contains(&"y".repeat(18_026)), "yesterday's note is not whole");
+        assert!(s.contains(&format!("YESTERDAY-WHOLE {filler}")), "yesterday's note is not whole");
         let label = "## librarian/2026-11-13.md -- its newest ";
         let at = s.find(label).expect("the tail's label says newest and names the note");
         let body = &s[at..];
