@@ -49,6 +49,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `heavy_footsteps_low_bass_read_2026-11-13.md`: How heavy footsteps are built, and how low bass is heard and located: the read for L199's heavy stomp
 - `hub_lighting_two_modes_2026-12-12.md`: The crank-it-up plan: the hub's world as a racing dimension, lit like GT7 Scapes but abstract
 - `hub_soundscape_2026-12-23.md`: The hub's sound: speakers in a concrete hall, music from another program, a car that starts and revs (web research, 2026-12-23)
+- `hub_like_butter_2026-12-24.md`: The hub like butter: what the field calls smooth, what we already have, what is left (librarian, D, 2026-12-24)
 - `hub_telemetry_second_screen_2026-12-12.md`: The hub as a second-screen telemetry hub: research for L332
 - `hub_world_design_2026-12-22.md`: The hub world's design: his ideas in one place, what the stills show, and outside research (2026-12-22, D)
 - `intake_carry_cost_and_use_2026-11-25.md`: What the seats carry in full: its cost, its use, and why it fills to the cap (the Third Place on L, 2026-11-25)
