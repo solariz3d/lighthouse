@@ -1,0 +1,86 @@
+TAP version 13
+# (node:22868) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/p-d794-join/app/vendor/three/build/three.core.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\consonance-scratch\\p-d794-join\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# THREE.TSL: Invalid parameter for the type "vec3". "new StackTrace()" at "three.tsl.js:154"
+#     at new StackTrace (three.tsl.js:154:64)
+#     at three.tsl.js:4274:64
+#     at airNodes (sky.js:65:40)
+#     at openSkins (skins.js:41:94)
+#     at TestContext.<anonymous> (C:\\consonance-scratch\\p-d794-join\\app\\test\\roadside-index.test.js:70:23)
+#     at Test.runInAsyncScope (node:async_hooks:228:14)
+#     at Test.run (test:1118:25)
+#     at Test.processPendingSubtests (test:787:18)
+#     at Test.postRun (test:1247:19)
+#     at Test.run (test:1175:12)
+# THREE.TSL: Invalid parameter for the type "vec3". "new StackTrace()" at "three.tsl.js:154"
+#     at new StackTrace (three.tsl.js:154:64)
+#     at three.tsl.js:4274:64
+#     at airNodes (sky.js:65:63)
+#     at openSkins (skins.js:41:94)
+#     at TestContext.<anonymous> (C:\\consonance-scratch\\p-d794-join\\app\\test\\roadside-index.test.js:70:23)
+#     at Test.runInAsyncScope (node:async_hooks:228:14)
+#     at Test.run (test:1118:25)
+#     at Test.processPendingSubtests (test:787:18)
+#     at Test.postRun (test:1247:19)
+#     at Test.run (test:1175:12)
+# the concrete scan did not load: fetch failed
+# Subtest: every triangle the makers hand on is joined into the hub, and a piece left out is found
+ok 1 - every triangle the makers hand on is joined into the hub, and a piece left out is found
+  ---
+  duration_ms: 23278.9044
+  type: 'test'
+  ...
+# Subtest: every material a piece names has a skin, and one without is refused
+ok 2 - every material a piece names has a skin, and one without is refused
+  ---
+  duration_ms: 39.2625
+  type: 'test'
+  ...
+# Subtest: every mesh has as many of each number as it has points, the glows too
+ok 3 - every mesh has as many of each number as it has points, the glows too
+  ---
+  duration_ms: 95.2518
+  type: 'test'
+  ...
+# Subtest: no view costs more than it may, and all of it drawn twice is found
+ok 4 - no view costs more than it may, and all of it drawn twice is found
+  ---
+  duration_ms: 4814.6187
+  type: 'test'
+  ...
+# most in one view, draws and triangles: near 30,284692, far 10,28754, in 2760 views by day and by night
+# Subtest: a square shows its near shapes or its far ones, never both or neither, and one hidden is found
+ok 5 - a square shows its near shapes or its far ones, never both or neither, and one hidden is found
+  ---
+  duration_ms: 45.1455
+  type: 'test'
+  ...
+# Subtest: the lamps' light and their glows are drawn by night only
+ok 6 - the lamps' light and their glows are drawn by night only
+  ---
+  duration_ms: 0.2862
+  type: 'test'
+  ...
+# Subtest: each length of road says which of its rows it is, and one row off is found
+ok 7 - each length of road says which of its rows it is, and one row off is found
+  ---
+  duration_ms: 20023.3069
+  type: 'test'
+  ...
+# Subtest: a piece that lacks a number for its points is refused
+ok 8 - a piece that lacks a number for its points is refused
+  ---
+  duration_ms: 0.4848
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 48810.6864
