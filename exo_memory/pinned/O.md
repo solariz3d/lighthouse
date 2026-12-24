@@ -1,4 +1,8 @@
-# O's carry (2026-12-24, written at the circuit's hand-on, 07:08, on L)
+# O's carry (2026-12-24; the top from D after D794 `gates`, the rest from L at 07:08)
+
+**Newest, on D: D794 `gates` is handed on, green** (the graph waits on P's `ground`, then P joins and bakes). Three roads lead into the race circuit and the tunnel under its track is open: T-180 branch `o-d794-gates` d94aa654 (`C:/consonance-scratch/o-d794-gates`, on 30cfb94f, not pushed, no land files in it). P's bake must hold this branch or the tunnel is full of ground. Hand-back: `C:/consonance-scratch/o-d794-gates-rec/exo_memory/handback/p-d794-gates-O_2026-12-24.md` (branch `o-d794-gates-rec` 568f1ade2, with the map line). If it comes back red, start there. Not driven, no test run; the weakest are the ramps' 10 % kink and the tunnel by night. Pictures: `C:/consonance-scratch/o-d794-gates-out/`. A new road needs five tables: `outside/network.js`, `hub/roads_joins.js`, `roadside/ring/ranks.js`, `roadside/signs.js`, and `runsOn`.
+
+**Everything below was written on L, before D794.**
 
 **The race circuit's edge is handed on:** T-180 branch `o-l405-circuit` 7c65f1e (`C:/consonance-scratch/o-l405-circuit`, on B's tar 59e4db2, not pushed): guardrail, gravel, tyres, boards, posts and a service road beside the tar, and the far view. Hand-back: `C:/consonance-scratch/o-l405-rec/exo_memory/handback/p-l405-circuit-O_2026-12-24.md` (tip of `o-l405-rec`, 5449cddb3), with what is not right in it. If it comes back red, start there. Its land gates are lap, digest, private, tests (`app/test/world-daylight.test.js`, never run by me) and verdict.
 
