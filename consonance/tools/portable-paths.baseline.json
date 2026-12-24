@@ -2189,13 +2189,6 @@
       "file": "consonance/src-tauri/src/graph.rs",
       "detector": "DRIVE",
       "verdict": "BENIGN-TEST",
-      "text": "const FAN: &str = r#\"{\"lap\":\"D901\",\"base\":{\"C:/r\":\"abcdef1\"},",
-      "key": "consonance/src-tauri/src/graph.rs\u0000const FAN: &str = r#\"{\"lap\":\"D901\",\"base\":{\"C:/r\":\"abcdef1\"},\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/graph.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
       "text": "const G: &str = r#\"{\"lap\":\"D900\",\"base\":{\"C:/r\":\"abc\"},",
       "key": "consonance/src-tauri/src/graph.rs\u0000const G: &str = r#\"{\"lap\":\"D900\",\"base\":{\"C:/r\":\"abc\"},\u0000#1"
     },
@@ -2254,13 +2247,6 @@
       "verdict": "BENIGN-TEST",
       "text": "let given: BTreeMap<String, String> = [(\"n2\".to_string(), \"C:/s/o/wt/handback/h2.md\".to_string())].into_iter().collect();",
       "key": "consonance/src-tauri/src/graph.rs\u0000let given: BTreeMap<String, String> = [(\"n2\".to_string(), \"C:/s/o/wt/handback/h2.md\".to_string())].into_iter().collect();\u0000#1"
-    },
-    {
-      "file": "consonance/src-tauri/src/graph.rs",
-      "detector": "DRIVE",
-      "verdict": "BENIGN-TEST",
-      "text": "let graph = serde_json::json!({ \"lap\": \"D997\", \"base\": { \"C:/r\": \"abcdef1\" }, \"edges\": [],",
-      "key": "consonance/src-tauri/src/graph.rs\u0000let graph = serde_json::json!({ \"lap\": \"D997\", \"base\": { \"C:/r\": \"abcdef1\" }, \"edges\": [],\u0000#1"
     },
     {
       "file": "consonance/src-tauri/src/graph.rs",
@@ -2744,6 +2730,20 @@
       "verdict": "BENIGN-TEST",
       "text": "trust_in(&cfg, \"C:\\\\rooms\\\\kitchen\", &mut || {",
       "key": "consonance/src-tauri/src/seats.rs\u0000trust_in(&cfg, \"C:\\\\rooms\\\\kitchen\", &mut || {\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/unsent.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "const PACKET: &str = \"[graph:D9 →piece] Your packet: C:\\\\x\\\\packet.md. When you finish, call hand_on.\\nSecond line.\\n[sent 2026-12-24T05:49:35Z · Dec 24, 11:49 PM local]\";",
+      "key": "consonance/src-tauri/src/unsent.rs\u0000const PACKET: &str = \"[graph:D9 →piece] Your packet: C:\\\\x\\\\packet.md. When you finish, call hand_on.\\nSecond line.\\n[sent 2026-12-24T05:49:35Z · Dec 24, 11:49 PM local]\";\u0000#1"
+    },
+    {
+      "file": "consonance/src-tauri/src/unsent.rs",
+      "detector": "DRIVE",
+      "verdict": "BENIGN-TEST",
+      "text": "for his in [packet_box(\"x\"), screen(&[\"x\", \"[graph:D9 →piece] Your packet: C:\\\\x\\\\packet.md.\"]), screen(&[\"a line of his\"]), screen(&[\"[Pasted text #2 +2 lines] x\"]), screen(&[\"[Pasted text #2 +7 lines]\"]), screen(&[\"\"])] {",
+      "key": "consonance/src-tauri/src/unsent.rs\u0000for his in [packet_box(\"x\"), screen(&[\"x\", \"[graph:D9 →piece] Your packet: C:\\\\x\\\\packet.md.\"]), screen(&[\"a line of his\"]), screen(&[\"[Pasted text #2 +2 lines] x\"]), screen(&[\"[Pasted text #2 +7 lines]\"]), screen(&[\"\"])] {\u0000#1"
     },
     {
       "file": "consonance/tools/agreement-spread.js",
