@@ -1,11 +1,11 @@
-# A's carry (written 2026-12-25 14:4x, D, D846; the older threads below are from 12-19 to 12-25)
+# A's carry (written 2026-12-25 15:2x, D, D851; the older threads below are from 12-19 to 12-25)
 
 Open the file before trusting a line here.
 
 ## Live threads
-- **D846 walls, 12-25:** handed on, `a-d846-walls` 81f73a3a: `…/p-d846-walls-A_2026-12-25.md`. Open: the far stand's rows blink (`grandstand/far.js`, needs an order); two hub-land tests red on my D843 land; `cells.cjs` owed to the bench `film`, which lists what pops with `--changes yes`.
+- **D851 stand, 12-25:** handed on, `a-d851-stand` 66dc43df: `…/p-d851-stand-A_2026-12-25.md`. Open: the ruling on the lens rule (out: `a-d851-nolens` f72342b2); a white dot and a dark roof line there, cause unknown; two hub-land TESTS are wrong, not the land. Owed to the bench `film`: `cells.cjs`, `still.cjs`.
 - **D843 rock, 12-25:** my 03:06 bake buried the drift track; open again, baked with the canyon tops, `a-d843-drift` 0b843778: `…/p-d843-rock-A_2026-12-25.md`. `tools/land/offtracks.cjs` holds made rock off both tracks, and a bake that covers tar writes nothing. The south's dig comes on top of this land. `a-d843-out/part.cjs` bakes a window of the land in 20 s; owed as a bench.
-- **D836 works, 12-25:** handed on, 376ecbf6 on `a-d836-works`: `…/p-d836-works-A_2026-12-25.md`. Never rebuild farms or nuclear whole with `hub-assets.cjs`: set the one object in (`setin.cjs`, owed as a bench). The clip bench sees no lamps.
+- **D836 works:** never rebuild farms or nuclear whole with `hub-assets.cjs`: set the one object in (`setin.cjs`, owed as a bench). The clip bench sees no lamps.
 - **D818 shots, 12-25:** every car turns, far shots hold still, shots remembered: `a-d818-shots` edc27151, `…/p-d818-shots-A_2026-12-25.md`. **Owed:** the film of the set (`a-d818-set` 18774a5e, not merged before his yes), seventeen more shots to pass 100, the 37 far shots nobody has seen and all by night (bench `film --idle far --part 1/4`), white points in the far farm beds (cause not found).
 - **L406 rim road, 12-25:** the north, the bowl and the Well in one land, bddf5efe on `a-l406-build3`, in the third build: `…/p-l406-rimbuild-A_2026-12-25.md`. **Next: the south's dig, on the desktop**, eight steps there. It waits for his yes on the line and the bridges, and his word on the notch's ends (open cut or tunnel). With it go two lines ready on `a-l406-nextbake` 565c4911, not to land without a bake: the north's mouth on the west rim, and the bank at the spur road's end (`…/p-l406-nextbake-A_2026-12-25.md`). Scripts: `exo_memory/loop/evidence_rim_2026-12-25/`.
 - **The Well's pit wall, seen on the built program 12-25:** thin straight dark lines, upright and in zigzag, not like rock (well-level-way.jpg, Harmonia's row of 06:38). Look first at my own skin mend, c4a803ba: `ks` in `landskin.js` takes each triangle's own direction, so it can break along the triangles' edges. A guess, not looked at.
