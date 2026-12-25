@@ -9,6 +9,7 @@
 ## READ FIRST
 1. `research/world_into_assetto_2026-12-23.md`, whole; its first test and table are the order of work.
 1b. `research/assetto_big_map_by_patch_2026-12-24.md`: his idea of 13:27 and what the patch allows. His patch is 0.2.11 and is not updated tonight.
+1c. `research/assetto_big_maps_and_baked_light_2026-12-24.md` (D808, landed 18:30): what makers of big maps learnt, light baked for one hour, what his 0.2.11 has. Its section 4 changes steps 1 and 3 below.
 2. `handback/p-d769-small-P_2026-12-23.md`: the writer exists. T-180 branch `p-d769-small` ca729cf6 (`src/export/worldland.js`, `worldskin.js`, `worldplace.js`, `tools/world-ac.cjs`). **Not on main, and made on the land before L's**: it must be brought on to today's land first.
 3. `loop/map_l405_worlds_light_2026-12-24.md`, from "Assetto takes the hour".
 4. `src-tauri/src/launch.rs`, `ac.rs`, `cm_wait.rs`: how the builder starts the game.
@@ -19,14 +20,14 @@
 - No bench for a run in the game was found (asked: "run a track in Assetto Corsa and read the frame time").
 
 ## The work, in this order; each step is worth having alone
-1. **Size.** The writer on today's land. All land tiles, near and far, no art, and a flat start pad with the spots the game needs. This can sink the plan in one sitting.
+1. **Size.** The writer on today's land. All land tiles, near and far, no art, and a flat start pad with the spots the game needs. This can sink the plan in one sitting. One big tile's far version is proved before all of them; start spots go in the road's own file (1c).
 2. **The run.** The game, fixed views, then a car carried along a road. Frame times at 95 of 100, draws, triangles, card memory; at the start and 6 km out. **A bench, `world/in-assetto`:** track folder in, figures and pictures out.
 3. **The look carried over,** on one land tile, one butte and the road between, the hour fixed:
    | in the hub | in the game, to try |
    |---|---|
    | the ground's blend of sands | `ksMultilayer` with a mask painted from our own blend |
    | rock walls | the three ways in the research's first test, side by side |
-   | bounce and soft dark where things meet | baked for the chosen hour into the shapes or pictures; how is not known yet: look it up first |
+   | bounce and soft dark where things meet | soft dark in a `.vao-patch` file, then the bounce as a tint in the big ground picture; **first, one small mesh with half its points dark: if nothing shows, the file is not read** (1c, section 2) |
    | sun, sky, haze | the game's own, set to the hub's hour |
    | lamps | the patch's own lights, a few near ones |
    | water, glow, beams | left out of this first test, by name |
