@@ -1,7 +1,11 @@
-# B's carry (2026-12-25, 14:15, on D)
+# B's carry (2026-12-25, 14:30, on D)
+
+**D848 pool: half done, NOT handed on; waits for MAIN's ring (his hub is open).** `b-d848-pool` 7ba0bd08 in `b-d799-hall`; draft `handback/p-d848-pool-B_2026-12-25.md` on `b-d848-pool-rec` in `b-d799-hall-rec`. The bushes are proven and mended; the dark squares in the spray are not looked at.
+- **ON THE RING, in this order:** 1. D846's two films (switch both folders to the D846 branches first). 2. Back to the D848 branches, then `sh C:/consonance-scratch/b-d848-out/shot.sh C:/consonance-scratch/b-d848-out/now`. 3. D841's runs.
+- Squares gone in the picture: say so, change nothing. Still there: a softer edge for the spray only (`ringShade` in `ring/marble.js` is the stone's too) and shaded drops no darker than the sky behind them (`shade` in `ring/jets.js`).
 
 **D847 steer: GREEN, handed on, not joined.** `b-d847-steer` affd08e3; `handback/p-d847-steer-B_2026-12-25.md`. Classic, Modern and Active are out of the hub; D839 and its one opening of the game are withdrawn (his 13:55).
-**FIRST, once its gates are through: put both folders back,** `b-d846-shadows` in `b-d799-hall`, `b-d846-shadows-rec` in `b-d799-hall-rec`. Then wait for MAIN's ring.
+Gates green 14:1x; both folders are back on D846. His word on the installed build, without D846: the popping is much better, "still happens like 15-25% the orignal amount".
 
 **D846 shadows: code committed, NOT handed on; waits for MAIN's ring (his hub is open).** `b-d846-shadows` b8018576 in `b-d799-hall`; draft `handback/p-d846-shadows-B_2026-12-25.md` on `b-d846-shadows-rec`.
 - On the ring: `sh C:/consonance-scratch/b-d846-out/go.sh <checkout> <out> "the reactors behind the hub" <a git folder to stand in>`, twice: `b-d846-out/before` (the base) into `noon-before`, `b-d799-hall` into `noon-after`; about 3 minutes each. Then the figures into the draft, a look at the films, Alpha's "D846 CAUSES" on the board, hand_on.
