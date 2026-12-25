@@ -2,7 +2,9 @@
 
 LAP: D832 — frames (graph D832)
 TIER: check it — seen at once: yes; cheap to undo: yes
-Comes after your list of clips (D825).
+Your bench and its list are read: HOLD is right, nobody mends from the list unseen. The ones you saw with your own eyes go out by name. The small-corner test stays yours, after this.
+**His hub is closed since 10:33, and D820 is rung with this:** start the compile and its tests first, in the background through heavy-run (Bravo and Charlie are filming, so it may queue), and write 1 below meanwhile. Hand D820 on when it is green; it can still ride in the next build. Then this.
+The machine is not yours alone yet: the films go first. 2 and 3 wait for my ring.
 
 ## His words
 10:26, in the hub on today's build: "it runs rlly consistently, but still not high enough frames" (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_hub_higher_frames_2026-12-25-D.md:3). His mark, 12-23: above 360 a second in the hub on his PC, 2.77 ms a frame, the same picture.
