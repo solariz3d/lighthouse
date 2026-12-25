@@ -26,3 +26,9 @@ TIER: just do it. seen at once: yes; cheap to undo: yes
 - Tests: hub-loop-bridge 6 of 6; roadside-index 7 of 8, the red the same 48 as before.
 - **Not seen running.** One picture of this shot at 8.9 s and one at 1.8 s, his hub closed. **Wrong if** any streak lies on the deep water, or a shadow bends oddly at the bank.
 - Still open, and not in it: the bank's thin black lines and the cut block of shadow (1 and 2 above).
+
+## 15:07: both mended and seen; `lib-lamp-shadows` 8c9525cf is ready to join
+- **The streaks:** gone from his shot at his moment, `C:/consonance-scratch/lib-from-L-1225/lamps/river_before_after.png`.
+- **The bank's black lines:** cause proven by leaving one sheet out: two sheets met there, each cut off pixel by pixel. Now one sheet, cut on the water's line (`bridgeshade.js`); 14 pieces hold the same ground, every inner edge shared by two triangles. Seen clean, enlarged four times, in his 13:18 light: `bank_before_after.png`.
+- Tests: 35 of 36 in hub-loop-bridge, roadside-index, roadside-bridge; the red is the old one, 48 over, 13 draws far by night.
+- **Not seen:** any of it moving; other bridges; night. Faint curved lines at the far bank, left in that shot, not explained. The cut block of shadow by the lamp's rock: not seen in the new pictures, not looked for by itself. Lamp shadows across the brown slab: not mended.
