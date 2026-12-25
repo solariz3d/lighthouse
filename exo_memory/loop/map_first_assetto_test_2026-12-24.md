@@ -42,3 +42,10 @@
 - No online session, no public release.
 
 **Wrong if** any file of his differs afterwards; or the page has a guess where a run could have said; or the hub's work waited for it.
+
+## Added 21:55: it opens, with step 1 only tonight
+- The gate reads 2.7 on its line of 2.7 (`handback/p-d811-gate-E_2026-12-24.md`): YES. The land to use is T-180 main c7184853.
+- **Tonight: step 1, the size.** No game opens. One pane, and no timing hold of E's is disturbed. What is unfinished at 22:55 is committed and waits.
+- Steps 2 to 4 need the game and hours without a stop at 23:00: not tonight.
+- C: has 65.9 GB free and the limit is 60: use a worktree that stands already, and write one tile before all of them. Watch the disk while the land is written.
+- A size that sinks the plan is a good answer; say it with the figures.
