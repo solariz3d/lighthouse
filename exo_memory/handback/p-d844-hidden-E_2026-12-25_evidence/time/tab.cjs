@@ -1,0 +1,8 @@
+// the table: each side at each view, its lanes, and what it takes off the side before; then the switches. Usage: node tab.cjs [folder]
+const fs = require('fs'), path = require('path'), dir = process.argv[2] || __dirname, names = process.argv[3] ? process.argv[3].split(',') : ['s1-main', 's2-draws', 's3-look3', 's4-hidden', 's5-main-again'], K = ['median', 'slow', 'p95', 'scriptOwn', 'page', 'drawing', 'card', 'draws'];
+const read = (n) => JSON.parse(fs.readFileSync(path.join(dir, n + '.json'), 'utf8')).spells, sides = names.map((n) => [n, read(n)]), fix = (x) => (x == null ? '-' : String(Math.round(x * 100) / 100)).padStart(9);
+for (const v of ['the hub', 'the reactors behind the hub']) { console.log(`\n${v}\n${''.padEnd(16)}${K.map((k) => k.padStart(9)).join('')}`); let last = null;
+  for (const [n, sp] of sides) { const all = sp.filter((s) => s.id === v); if (!all.length) { console.log(n.padEnd(16) + ' none'); continue; } const m = Object.fromEntries(K.map((k) => [k, all.reduce((a, s) => a + s[k], 0) / all.length]));
+    console.log(n.padEnd(16) + K.map((k) => fix(m[k])).join('')); if (last && !/again/.test(n)) console.log('   on the last  ' + K.map((k) => fix(m[k] - last[k])).join('')); last = m; if (n === names[0]) sides.first = m; if (/again/.test(n)) console.log('   main moved   ' + K.map((k) => fix(m[k] - sides.first[k])).join('')); } }
+const log = path.join(dir, 'looks.log'); if (fs.existsSync(log)) console.log('\nin one opening, by turns\n' + fs.readFileSync(log, 'utf8').split(/\r?\n/).filter((l) => /^\s+try /.test(l)).map((l) => l.trim()).sort().join('\n'));
+const oth = path.join(dir, 'others.log'); if (fs.existsSync(oth)) console.log('\nwho else used the processor\n' + fs.readFileSync(oth, 'utf8'));
