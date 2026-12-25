@@ -65,3 +65,5 @@ The drawings use a 10 m main road, 9 m side road, 13 m corners at the square one
 
 ## 05:50, what replaces the square rule
 HIS, 05:38: "they are better the connections, but i think we might need to do a research pass on how it is done in real life to make them better." Read `research/how_real_roads_meet_2026-12-25.md` first; it goes before "How" and the kinds table here. The slant stays from about 45 degrees up; what makes a meeting is one outline, two different corners and paint drawn from it. The red lines of the meetings page are not built before he has said yes to the new drawings.
+
+**HIS, 05:52, on the drawings: "i like the road ideas".** The two are built like `research/how_real_roads_meet_2026-12-25.md`, "How to build one". First the gooseneck and the south loop's south end, shown to him from the seat and from above; then the others, each looked at on its own. One picture of the trial with the middle line white and one with it yellow: he has not said which.
