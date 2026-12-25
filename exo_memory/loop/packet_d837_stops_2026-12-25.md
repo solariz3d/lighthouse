@@ -22,7 +22,7 @@ Pictures under `C:/consonance-scratch/e-d825-bench/all/`. I opened `drift_paddoc
 3. What the bench shows beside it in the same maker and your eye calls a fault goes with it. Do not work through the list.
 **Wrong if** he finds a clip in a place the finder called clean, or a mend changes the look of a thing that was right.
 
-**READ FIRST,** and name in the hand-back what you opened: C:/consonance-scratch/e-d801-dishes-rec/exo_memory/handback/p-d825-bench-E_2026-12-25.md, whole; C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_zap_clips_2026-12-25-D.md; C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_clean_joints_2026-12-25-D.md, whole.
+**READ FIRST,** and name in the hand-back what you opened: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_d825_red_ten_places_2026-12-25.md; C:/consonance-scratch/e-d801-dishes-rec/exo_memory/handback/p-d825-bench-E_2026-12-25.md, whole; C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_zap_clips_2026-12-25-D.md; C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_clean_joints_2026-12-25-D.md, whole.
 
 ## Yours
 the `areas/` folders `drift_paddock`, `drift`, `circuit`, `circuit_pits`, `circuit_needle`, `cinema`. No other place. The models may be 90 MB together and stand at 89.92 (`tools/hub-assets.cjs:19`): a model comes out no larger than it went in.

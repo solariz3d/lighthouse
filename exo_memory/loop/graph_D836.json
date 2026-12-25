@@ -16,6 +16,8 @@
     "app/home/world/areas/lines/*.js",
     "app/home/world/assets/nuclear/*",
     "app/home/world/assets/lines/*",
+    "app/home/world/assets/farms/*",
+    "tools/blender/farms/*.py",
     "tools/blender/nuclear/*.py",
     "tools/blender/lines/*.py",
     "app/test/*.js",
