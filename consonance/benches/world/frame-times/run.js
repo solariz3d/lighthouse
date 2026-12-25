@@ -110,7 +110,7 @@ async function timed({ inputs, out, log }, ends) {
     for (const root of roots) {
       if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
       const to = roots.length > 1 ? path.join(out, path.basename(root)) : out; fs.mkdirSync(to, { recursive: true }); log(`${path.basename(root)}: the opening, second by second`);
-      const r = await opening({ openHub, root, out: to, log, inputs: { ...inputs, plant: inputs['opening-plant'], until: inputs['opening-until'], keep: inputs['opening-keep'] } });
+      const r = await opening({ openHub, root, out: to, log, inputs: { ...inputs, plant: inputs['opening-plant'], until: inputs['opening-until'], keep: inputs['opening-keep'], second: inputs['opening-second'] } });
       for (const e of [...new Set(r.rows.flatMap((x) => x.errors))].slice(0, 5)) log('  FAULT ' + e);
       if (!r.ok) wrong = 1;
     }

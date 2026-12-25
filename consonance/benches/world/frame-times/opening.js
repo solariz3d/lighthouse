@@ -235,7 +235,7 @@ async function packed(root, files, least = 500000) {
 async function opening({ openHub, root, inputs, out, log }) {
   const planted = plantOf(inputs.plant), rows = [], times = Number(inputs.times || 1), save = (files) => fs.writeFileSync(path.join(out, 'opening.json'), JSON.stringify({ settings: inputs, rows, files }, null, 1));   // after every opening: a later fault never costs the ones already taken
   for (let k = 0; k < times; k++) { const folder = path.join(out, 'browser-' + (k + 1)); fs.rmSync(folder, { recursive: true, force: true });
-    try { for (const which of ['first', 'second']) {
+    try { for (const which of inputs.second === 'no' ? ['first'] : ['first', 'second']) {
       const rec = await record({ openHub, root, inputs, folder }), sheet = sheetOf(rec); rows.push({ round: k + 1, which, sheet, errors: rec.errors }); save();
       if (inputs.keep === 'yes') fs.writeFileSync(path.join(out, `record_${k + 1}_${which}.json`), JSON.stringify(rec));
       linesOf(sheet, `round ${k + 1}, the ${which} opening`).forEach((l) => log(l)); }
