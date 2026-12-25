@@ -12,7 +12,7 @@ Every `C:/consonance-scratch` path below is on L only.
 - The light or the sky over a brought in scene: `app/preview/ownworld.js` skyPicture, the sun's 3.4, environmentIntensity 0.42. The plain ground's colour: `flat` there.
 - How a thing is taken hold of, or from what width it counts as ground: `app/core/objects.js` thingAt, LAND. Its words and buttons: `draw` there.
 - What a file may be: `app/core/environmentfile.js`, the limits at its head.
-**The rim road's south: a line, nothing dug,** waits for his yes on places 3, 6, 9, 10. `b-l406-rimsouth` 0870e65e, `p-l406-rimsouth-B`. **The square junction** waits for his eyes: ccd9918a.
+**The rim road's south: a line, nothing dug,** waits for his yes on places 3, 6, 9, 10. Newest: `b-l406-rimcross` 8c5e7ae7 (both bridges straight, `p-l406-crossings-B`), over `b-l406-rimsouth` 0870e65e. **The square junction** waits for his eyes: ccd9918a.
 **Before a browser:** `sh C:/consonance-scratch/b-l406-out/browser.sh "<what>" <program>`: it stops by itself while the hold stands or his app or game is open.
 
 **L406 environments: handed back.** `b-l406-environments` 36303945, must land with E's line in `app/preview/index.js` (`worldHere`). The rows: `app/core/environments.js`. The desert is on only where `%APPDATA%/com.solariz3d.t180-track-builder/environments.json` holds `["desert"]`, no byte-order mark. If he does not see the list: that file first. The first view from high up is E's. The junction table is C's now, my lines in `C:/consonance-scratch/b-l406-out/meetings/lines_B.md`.
