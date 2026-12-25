@@ -126,7 +126,7 @@
       "what": "route: how many metres to each side of the drawn line it may go, one number, or metres along:metres to each side with ; between (0:40; 1500:150); else 60"
     },
     "grade": {
-      "what": "route: the steepest it may be, in percent; else 8.5"
+      "what": "route: the steepest it may be, in percent, or metres along:percent with ; between; else 8.5"
     },
     "bend": {
       "what": "route: the least radius it tries for, in metres; else 60"
