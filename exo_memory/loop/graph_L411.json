@@ -6,6 +6,31 @@
  },
  "nodes": [
   {
+   "id": "starts",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_l406_starts_2026-12-25.md",
+   "handback": "exo_memory/handback/p-l406-starts-B_2026-12-25.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "app/**/*.txt",
+    "src/**/*.js",
+    "test/**/*.js",
+    "LICENSE*",
+    "README.md",
+    "consonance/benches/world/**/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-l406-*",
+    "exo_memory/handback/p-l406-*/**/*.js*",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md"
+   ],
+   "tests": []
+  },
+  {
    "id": "frame",
    "pane": "P",
    "packet": "exo_memory/loop/packet_l406_frame_2026-12-25.md",
