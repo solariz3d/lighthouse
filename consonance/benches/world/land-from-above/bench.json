@@ -9,21 +9,23 @@
     "lay a drawn line over the built road, compare a drawing with what was built",
     "try a cut or a fill before baking the land",
     "turn a line drawn on a screenshot into metres, trace",
-    "is the river seen from the road, line of sight, what hides the view, viewshed"
+    "is the river seen from the road, line of sight, what hides the view, viewshed",
+    "move a road onto a ledge or a wall, least earthwork, least cut and fill, follow the contour"
   ],
   "inputs": {
     "job": {
-      "what": "heights: a table over a box. profile: along a line or a built road, its length, ground, grade, own height, cut and fill, steepest place and tightest bend. flood: how far a car gets from the hub, and whether it could leave the map. picture: the land with the roads and your lines on it, from above or from an eye in the air. sight: from an eye along a line or a built road, how much of another line can be seen, and how far off the ground stands that hides it. fit: lines drawn on a north-up picture, from pixels to metres",
+      "what": "heights: a table over a box. profile: along a line or a built road, its length, ground, grade, own height, cut and fill, steepest place and tightest bend. flood: how far a car gets from the hub, and whether it could leave the map. picture: the land with the roads and your lines on it, from above or from an eye in the air. sight: from an eye along a line or a built road, how much of another line can be seen, and how far off the ground stands that hides it. settle: a road with heights moved sideways to where the ground stands at them, the least cut and fill for the least swerving. fit: lines drawn on a north-up picture, from pixels to metres",
       "values": [
         "heights",
         "profile",
         "flood",
         "picture",
         "sight",
+        "settle",
         "fit"
       ],
       "required": true,
-      "like": "heights, profile, flood, picture, sight or fit"
+      "like": "heights, profile, flood, picture, sight, settle or fit"
     },
     "checkout": {
       "what": "the T-180 checkout whose land and roads are read; it is never written",
@@ -37,6 +39,9 @@
     "ground": {
       "what": "a module of your own (.mjs) that exports shape(x, z, h, ctx) and returns the new height: a cut or a fill tried before any bake, in every job. ctx.near(line or road name, reach) once gives a function (x, z) -> { d, s, y } or null: metres to its middle, metres along, its height; also ctx.at, mix, clamp, ss, noise, roads, lines, network",
       "like": "file"
+    },
+    "rock": {
+      "what": "names of roads in the checkout's network.js, with ; between, whose rock the land does not have yet: it is heaped, taken and cut here by the checkout's own kit before anything is read or drawn, in every job. The last one wins where two meet"
     },
     "box": {
       "what": "heights and picture: x from,x to,z from,z to in metres, the smaller first. A picture without one shows the whole land, or with eye 1500 m each way round what it looks at in fine detail and the rest coarser"
@@ -60,10 +65,13 @@
       ]
     },
     "every": {
-      "what": "profile and sight: metres between rows; else 100 in profile and 20 in sight"
+      "what": "profile, sight and settle: metres between rows; else 100 in profile, 20 in sight and 45 in settle"
     },
     "side": {
-      "what": "profile: how far to the left and right of the line the ground is read too, in metres; else 60"
+      "what": "profile: how far to the left and right of the line the ground is read too, in metres; else 60. settle: how far a place may be moved; else 30"
+    },
+    "part": {
+      "what": "settle: from,to in metres along the line: only this much of it is moved, and the ends of it stay; else all"
     },
     "above": {
       "what": "profile: tell how much of the line goes over ground higher than this, in metres, and where"
@@ -117,7 +125,7 @@
       "what": "sight: metres from the road's middle to the eye, to the right as the line runs, with a minus to the left; else 0. From the middle a road's own edge hides what lies steeply below"
     }
   },
-  "out": "The answer is printed; the whole of it is in the folder you give with out: heights.csv and heights.txt, profile.csv, flood.png (blue: a car gets there; yellow: a wall you tried), picture.png, or lines.json, which the setting lines takes. Exit 0 when it was worked out, whatever the answer; what you gave wrong is refused in a sentence.",
+  "out": "The answer is printed; the whole of it is in the folder you give with out: heights.csv and heights.txt, profile.csv, flood.png (blue: a car gets there; yellow: a wall you tried), picture.png, settled.json, or lines.json, which the setting lines takes. Exit 0 when it was worked out, whatever the answer; what you gave wrong is refused in a sentence.",
   "reset": "Nothing is left in the station, and nothing is written but the folder of results.",
   "notes": [
     "It does not start while somebody has the machine to himself (an exclusive hold), and takes no slot of its own: a run is a few seconds.",
@@ -228,6 +236,17 @@
       "job": "p-l405-mountain-C_2026-12-24.md: the first bake had cut the road's open side and the mesa's top away, found only after it"
     },
     {
+      "id": "planned-road-rock",
+      "what": "a road laid in network.js and not baked yet: the cuts, falls and beds the bake will make for it",
+      "set": {
+        "job": "picture",
+        "checkout": "worktree",
+        "rock": "the north rim",
+        "line": "the north rim"
+      },
+      "job": "p-l406-west-B_2026-12-25.md: a long road over a rim, tried against its rock some thirty times before the one bake"
+    },
+    {
       "id": "screenshot-lines",
       "what": "lines read off a marked screenshot, laid on the map",
       "set": {
@@ -248,6 +267,18 @@
         "sees": "river"
       },
       "job": "p-l405-mountainon-C_2026-12-24.md: the water showed from 8 of 61 places on the climb, and the gorge's own lower steps hid the rest"
+    },
+    {
+      "id": "settle-on-the-wall",
+      "what": "a leg that hangs off its wall or cuts into it, moved to where the wall stands at its height",
+      "set": {
+        "job": "settle",
+        "checkout": "worktree",
+        "line": "the north rim",
+        "side": "30",
+        "part": "1500,2500"
+      },
+      "job": "p-l406-west-B_2026-12-25.md: four kilometres of road wound down a canyon's walls"
     }
   ]
 }
