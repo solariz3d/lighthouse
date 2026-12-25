@@ -1,8 +1,9 @@
-# P carry (after D805 yard, on D, 2026-12-24)
+# P carry (after D806 mend, on D, 2026-12-24)
 
-- Last node: D805 yard, GREEN. T-180 branch `p-d805-yard`, 84667843, on a6500850 with `a-d801-kit`. Not pushed: Harmonia lands it beside `a-d805-join` (they share only the ends of two tables). Hand-back `p-d805-yard-P_2026-12-24.md`, in `C:/consonance-scratch/p-d805-yard-rec` until then. If it comes back: draws near (about twenty, not counted), the caravan bright by night, the heap's foot by the wash.
+- Last node: D806 mend, GREEN. T-180 `p-d806-mend` 161e6a39 on a6500850: far roads (`joinRoads`) and far fine tiles (`BLOCK`) in fewer draws, gate 697 to 501. E times it. D805 has to take it in before it lands. If it comes back: a camera cut to an unseen place makes its near tiles at once (101 ms in node); specks of rounding in far rock.
+- Before it: D805 yard, GREEN. T-180 branch `p-d805-yard`, 84667843, on a6500850 with `a-d801-kit`. Not pushed: Harmonia lands it beside `a-d805-join` (they share only the ends of two tables). Hand-back `p-d805-yard-P_2026-12-24.md`, in `C:/consonance-scratch/p-d805-yard-rec` until then. If it comes back: draws near (about twenty, not counted), the caravan bright by night, the heap's foot by the wash.
 - Before it: D799 land, GREEN, `p-d799-land` a6500850, one bake (816 tiles); E times it (`top`).
-- **If E finds it slower:** the triangles are at or under main's from the hub; the DRAWS are not (282 tiles for 224 there, 206 for 109 on the drive). Joining far fine tiles into one draw is the next cut.
+- If E still finds the gate slow: 126 single land tiles are left there, most of them in squares where one tile is near; `BLOCK` 640 gives 22 fewer at the gate and 26 to 40 more at the hub and the drive.
 - Mine if they come back: `WHOLE` (landdraw.js), `STREWN` and `GONE` (roadside/index.js), `HOLDS` (wall.js), the skirts' 80 m (land.js), blocks never missing at a drop (broken.js).
 - Six rows are red on main's own land too: `hub-ground` 2, `hub-land` 1, `hub-roadside` 1, `world-lie` 2. A red file: ask the row on main first.
 - After any join, BEFORE pictures: `hub-circuit-land`, `roadside-edges`, `-index`, `-ring`, `-rock`, `hub-ground`, `hub-land`, `hub-areas`; then triangles from the hub, the drive and the new place, main beside now (`tiles.mjs`, `near.mjs` in the hand-back's evidence).
