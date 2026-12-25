@@ -22,7 +22,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 ## State, 12-24 22:50 D (he is back since 22:33, his words are with the librarian; the board before this)
 - **The day's order is done:** loop/map_the_world_between_2026-12-24.md. D798 to D813 are in; the last install 22:43, T-180 main 29eb311e, room main c076c484e. No graph runs.
-- **HIS, 22:33: the T-180 cars to v0.13 and CSP to 0.3.1.** The librarian does it: loop/plan_t180_cars_013_and_csp_2026-12-24-D.md. After it: the builder reckons with downforce 200, the new cars have 150, so it could pass a loop the car falls off. Not ordered yet.
+- **The cars are v0.13 and CSP 0.3.1 on D.** After his first look (23:08): speed is first, map_speed_night; the new cars are silent in the hub (Vorbis banks); then the builder reckons with downforce 200, the new cars have 150. All L's tonight: handoff_chair_2026-12-24-D.
 - **Assetto: YES,** the gate 2.7 on its line of 2.7. D813, the size, is known: over our own guess of 2 M triangles, mostly the places; only a run in the game says. Next is step 2, the run (map_first_assetto_test, "Added 22:20"); code on `p-d813-size`. His permission of 13:31 holds only while he is away.
 - **D812, he draws his track in the world, is installed.** Not yet seen in the app's own window; the solar tower was once gone for 5 s while it loaded. The track is his: nobody draws it. A branch with main merged in goes red on scope (CHANGELOG.md): join main in a local commit.
 - **A graph lap takes no `dispatched` row:** the graph moves it; a board row is enough.
