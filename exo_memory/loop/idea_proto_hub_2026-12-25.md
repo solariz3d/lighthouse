@@ -4,7 +4,9 @@
 
 This closes "a new area for the protos" (01:48, `loop/note_car_list_and_protos_2026-12-25.md`).
 
-**What he will see:** he clicks Protos; the camera leaves the big ring, flies over the back of the hub to a smaller round building joined to it, and goes round the chosen proto there as it does round a T-180. He can also drive there.
+**HIS, 07:20, drawn on the plan:** the road round the outside crossed out in red; the camera's flight outside the hub crossed out in red; in white, the camera's way INSIDE, past the cars, out through the back and over the bridge into the small ring, with a green tick. And in the picture's name: "also arent there more protos than 3 ohyeah even added one more this update".
+
+**What he will see:** he clicks Protos; the camera glides inside the hub past the cars, out through the back, over the bridge and into a smaller round building, and goes round the chosen proto there as it does round a T-180. He drives there the same way. No road outside.
 
 ## His, and settled
 - Classic, Modern, Active under **every car that has them**, not two of the list.
@@ -16,13 +18,15 @@ This closes "a new area for the protos" (01:48, `loop/note_car_list_and_protos_2
 - The hub's own ground is flat to 130 m (`sizes.js`, `flatR`). A round building 25 m in radius with its middle at 98 m ends at 123 m. **Not seen:** whether the baked land is level there too; if it is, no new land is needed.
 - `hubSizes(N)` is made for a ring no smaller than 30 m (`RR_MIN`): three cars want about 12 m. So its plan is its own, not that function with a small number.
 
+- The hub's own way in lies between the two bays across from the gate, the widest gap in the ring (`sizes.js`, THE DRIVE): the camera can go through there. It turns with the number of cars (273 to 285 degrees and more, by `hubSizes`), the bridge does not. The back wall of the lower ring needs an opening as the gate has one.
+
 ## My lean, not his word
 Open to the sky, older and rougher stone than the hub, the same circle and the same bays; no spiral, no roof parking. Drawn on his private page The Proto Hub.
 
 ## Mind
 - The camera: a car change goes through `world.js` `go()` and `orbit.js`; the ring is one circle round 0,0. A second centre touches the glide, the idle shots (`idlecam.js`), walking (`walk/feet.js`) and the sun's maps of the building.
 - The hub does not find the protos or the Sports-125 yet: `src-tauri/src/home.rs:140`. That comes first.
-- Three protos: Mach 4, Uniron Proto, Type R Proto. None installed: the place still stands, empty bays, no error.
+- The protos on L, by folder: three of the release, Mach 4, Uniron Proto and Type R Proto (the last is new; the cars backed up before the update have two), and his own two `_d1` cars, made from the first two. Five bays on the drawing; that his two stand there is my guess. The ring grows with the number. None installed: the place still stands, empty bays, no error.
 - Their cars load when he goes there or drives near, not at the start; it may not cost the main ring a frame.
 - The Sports-125: a car of its own or a line under each, still not said by him.
 
