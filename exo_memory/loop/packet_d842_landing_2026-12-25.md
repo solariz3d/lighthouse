@@ -15,7 +15,7 @@ On T-180 main 935a5c6c, in this order:
 
 - **The turntables stay as they are today:** `DECK_LOOK` in `hub/bays.js` is 0 in this build. Look 3 is his pick, but its cost is not timed. If I ring you with Echo's figure before you build, set it to 3; not otherwise.
 - **`SEND_STEER` stays off:** the game may not be opened yet.
-- **D819's red at the gate is accepted:** its graph held this morning's base, and Charlie's own five files are inside the list (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_d819_red_and_c_drive_2026-12-25.md:5). No second graph for it: this line is the record.
+- **D819's red at the gate is accepted:** its graph held this morning's base, and Charlie's own five files are inside the list (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_d819_red_and_c_drive_2026-12-25.md:4). No second graph for it: this line is the record.
 - Not in it: the fewer draws (D838, not timed), the canyon tops (D831, wait for the one bake), the dam's windows (never seen), bridge 9.
 
 **1. Now, with his hub open: git and reading only.** Join the four on a local branch, `r-d842-join`, in `C:/consonance-scratch/r-d810-t180`. Each merges with the first without a conflict (`git merge-tree`); the four together were not tried. No test, no browser, no build, no push. Post "D842 JOIN STANDS" with the sha.
