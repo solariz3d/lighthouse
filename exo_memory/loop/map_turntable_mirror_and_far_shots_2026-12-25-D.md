@@ -34,3 +34,13 @@ For Charlie, after the saloon's first picture. TIER: check it.
 Small, with it: Print Screen, and the Windows key with it, do not end an idle run.
 For Echo beside the opening work, or Alpha (cameras are its craft). TIER: check it.
 **Wrong if** he sees one thing appear or shimmer in ten minutes of idle shots.
+
+## 3. The chosen car stands still in its own shots
+**HIS, 08:49:** "also wtf in one of the idle shots, the mach 6 was equipped, but it wasnt spinning when it came to the car, like it was treating the mach 6 as a random car shot, when it was the one still selected, bc the shot was made for the static car not selected, creating a noticble inconsistency if you are cracked like me"
+
+**Checked, he is right in full.** `world.js:446`: in a shot of family `car` the car turns only by the shot's own `spin`, else not at all, and the chosen one is held like any other. `idleshots.js` says so on purpose: "Not given, the car stands still: a close camera would lose a car that turns". Only the two shots named for turning have a spin; in every other kind of shot the chosen car goes on turning. So it stops and starts from cut to cut.
+
+**The rule:** the chosen car turns, always, at its own pace and the same way; the others stand. Then the state of a car says which one it is.
+**How, my lean:** the camera of a car shot rides round with the car, by its nose as it is NOW and not as it was at the cut. The picture stays framed, and light, floor and room slide past behind it. Mind: 8 s of turning carry the camera round into a pillar, a leaf or the next car, so the clearances in `world-idle*.test.js` are read over the whole way; where one does not hold, that shot follows part of the way, or is given to the other cars only. The two shots with a spin of their own keep the chosen car's own pace and way when it is the chosen one. Reduced motion: still, as today.
+One test, for it is a bug he found: the chosen car's angle runs on evenly through a cut into, through and out of a car shot.
+With piece 2, one seat. **Wrong if** the chosen car is ever seen standing, or jumps at a cut.
