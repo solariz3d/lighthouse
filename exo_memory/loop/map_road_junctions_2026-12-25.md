@@ -79,3 +79,6 @@ HIS, 05:38: "they are better the connections, but i think we might need to do a 
 
 ## 06:34, eight kinds, a real one of each
 **HIS, 06:27:** "i like those roads a lot, but there has to be other ways to do it well to for other areas we didnt look at". Done: `research/other_ways_roads_meet_2026-12-25.md`, with our places beside each kind. **It replaces the table of kinds of 03:48 above** (no roundabouts still stands).
+
+## 06:45, where they stand comes before how they look
+**HIS, 06:32:** "just realized, now we need to do a research pass on how to properly be aware of where it needs to be to be not just realistic, but functional". Done: `research/where_a_road_belongs_2026-12-25.md`: five questions, our 125 junctions measured, four to move or open, all on the high roads.

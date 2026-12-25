@@ -25,7 +25,9 @@ Photographs from above, 240 m wide, north up, USGS (public domain), opened and l
 - What the code lacks for these, by Bravo's and Oscar's lines: a merge; a dirt mouth; an island of real ground; two mouths as one place.
 
 ## Not known
-- **Not found:** a petrol station's and a motel's way in, a road on a narrow ledge, a power plant's gate. The photo server gave up on one, my place for the station was wrong. To look up before those are built.
+- **A power plant's gate, found 06:36** (`plant_navajo`, 36.8937, -111.3845, Navajo Generating Station on highway 98, Arizona): its road comes in square with a stop line; the right turn in leaves 80 m early on its own lane, with a **big triangle of real desert** left between; the highway has a lane to wait in for the left turn and a yellow striped wedge on the other side. For the tower way and the nuclear plant.
+- **Two ways in off one road, found 06:33** (`fork_blanding`, 37.6254, -109.4758, US 191, Blanding): roadside businesses open to the road by wide flat aprons across the pavement, with planted strips between; no rounded road corners at all. For the stations and the motel.
+- **Not found yet:** a road on a narrow ledge.
 - Sizes in metres are read by eye from pictures 240 m wide; the picture is 1280 wide, so 0.19 m a dot, but the photographs are coarser than that.
 - What the highway 95 stop is called: not looked up.
 

@@ -52,6 +52,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `heavy_footsteps_low_bass_read_2026-11-13.md`: How heavy footsteps are built, and how low bass is heard and located: the read for L199's heavy stomp
 - `how_real_roads_meet_2026-12-25.md`: How real roads meet (librarian, L, 2026-12-25 05:50)
 - `other_ways_roads_meet_2026-12-25.md`: Other ways real roads meet, for our other places (librarian, L, 2026-12-25 06:34)
+- `where_a_road_belongs_2026-12-25.md`: Where a road or a junction has to be to work (librarian, L, 2026-12-25 06:45)
 - `how_real_bridges_cross_2026-12-25.md`: How real bridges cross a canyon (librarian, L, 2026-12-25 06:10)
 - `hub_lighting_two_modes_2026-12-12.md`: The crank-it-up plan: the hub's world as a racing dimension, lit like GT7 Scapes but abstract
 - `hub_soundscape_2026-12-23.md`: The hub's sound: speakers in a concrete hall, music from another program, a car that starts and revs (web research, 2026-12-23)
