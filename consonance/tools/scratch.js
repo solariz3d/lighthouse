@@ -954,6 +954,21 @@ function tools(sources, opts = {}) {
   return result;
 }
 
+/** A worktree for a hand-back (D849): the whole repository without the evidence folders and the sealed night logs, which are nearly all of its size. Git's
+ *  own sparse checkout: every commit made in it is whole. A folder of evidence of one's own goes in with `git add --sparse`. -> { dir, branch } */
+const REC_LEAVES = ['/exo_memory/handback/*/', '/future_experiments/', '/exo_memory/research/*/', '/exo_memory/briefs/*/'];
+function rec(dir, branch, base, { repo = path.resolve(__dirname, '..', '..'), root = scratchRoot() } = {}) {
+  if (!dir || !branch || !base || [branch, base].some((x) => String(x).startsWith('-'))) throw new Error('scratch: rec <folder> <branch> <base>');
+  const at = path.resolve(root, dir), rel = path.relative(root, at);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) throw new Error('scratch: ' + at + ' is not under the scratch root ' + root);
+  if (fs.existsSync(at)) throw new Error('scratch: ' + at + ' is there already');
+  const git = (cwd, args, input) => { const r = spawnSync('git', ['-C', cwd, ...args], { encoding: 'utf8', input, timeout: 120000, windowsHide: true }); if (r.status !== 0) throw new Error('scratch: git ' + args.slice(0, 2).join(' ') + ': ' + (String(r.stderr || '').trim() || (r.error ? r.error.message : 'stopped'))); };
+  git(repo, ['worktree', 'add', '--no-checkout', '-b', branch, at, base]);
+  git(at, ['sparse-checkout', 'set', '--no-cone', '--stdin'], ['/*', ...REC_LEAVES.map((x) => '!' + x)].join('\n') + '\n');
+  git(at, ['checkout', branch]);
+  return { dir: at, branch };
+}
+
 function cli(argv) {
   const [cmd, ...a] = argv;
   const out = (x) => process.stdout.write(x + '\n');
@@ -962,6 +977,7 @@ function cli(argv) {
     const exit = a[1] === 'null' ? null : Number(a[1]), seed = a[2] === undefined || a[2] === '-' ? null : (/^-?\d+(\.\d+)?$/.test(a[2]) ? Number(a[2]) : a[2]);
     recordRun(a[0], { command: a.slice(3).join(' '), seed, exit }); return 0;
   }
+  if (cmd === 'rec') { const r = rec(a[0], a[1], a[2]); out(r.dir + '  [' + r.branch + ']'); return 0; }
   if (cmd === 'keep') { keepPath(a[0], a[1]); return 0; }
   if (cmd === 'hold') { hold(a[0], a.slice(1).join(' ')); out('held: ' + path.resolve(a[0])); return 0; }
   if (cmd === 'held') { const h = holdOf(a[0]); if (!h) { out('not held'); return 3; } out('held (' + h.where + '): ' + h.why + (h.lap ? '  [' + h.lap + ']' : '')); return 0; }
@@ -997,11 +1013,11 @@ function cli(argv) {
     });
   }
   if (cmd === 'same') { const r = same(a[0], a[1]); out(sameReport(r)); return r.same ? 0 : 1; }
-  process.stderr.write('scratch: lap <pane> <lap> | run <dir> <exit> <seed|-> <command...> | keep <dir> <path> | hold <dir> <reason...> | held <path> | place <src> <dest> [--writable] [--apply] | snapshot <src dir> <dest dir> [--apply] | seal <pane>-<lap>|<dir> [--handback <file>] [--seal-root <dir>] [--apply] | unseal <seal dir> <dest dir> [--apply] | same <snapshot or seal dir> [<live dir>]\n');
+  process.stderr.write('scratch: lap <pane> <lap> | rec <folder> <branch> <base> | run <dir> <exit> <seed|-> <command...> | keep <dir> <path> | hold <dir> <reason...> | held <path> | place <src> <dest> [--writable] [--apply] | snapshot <src dir> <dest dir> [--apply] | seal <pane>-<lap>|<dir> [--handback <file>] [--seal-root <dir>] [--apply] | unseal <seal dir> <dest dir> [--apply] | same <snapshot or seal dir> [<live dir>]\n');
   return 1;
 }
 
-module.exports = { withLock, dropLock, removeLooked, renameSoon, tools, scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, settle, gitKnown, unseal, same, sameReport, SEAL_FILE };
+module.exports = { rec, withLock, dropLock, removeLooked, renameSoon, tools, scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, settle, gitKnown, unseal, same, sameReport, SEAL_FILE };
 
 if (require.main === module) {
   const fail = (e) => { process.stderr.write(String(e.message || e) + '\n'); process.exitCode = 1; };

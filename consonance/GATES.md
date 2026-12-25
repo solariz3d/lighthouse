@@ -785,6 +785,8 @@ They live in the seats' briefs:
   `node consonance/tools/scratch.js hold <folder> <reason>`. **To get one back:** its place is in `<data>/janitor.jsonl` (`archived`), then
   `node consonance/tools/scratch.js unseal <where it went> <where it stood> --apply`. Under 60 GB free on the scratch drive, the same file gets a
   `low_disk` line, once a day at most.
+- **A worktree only for a hand-back** (D849): `node consonance/tools/scratch.js rec <folder> <branch> <base>` makes it in the scratch root without the evidence
+  folders, about 0.2 GB in place of 0.8. Its commits are whole. Evidence of your own goes in with `git add --sparse <path>`.
 - **C: empties itself every night** (D849). With the scratch root in `worktrees_dirs`, a worktree there that is landed, clean, pushed, idle for a day and used by
   nobody is removed by git, never forced, its branch kept. **The first night does not run blind:** nothing under the scratch root goes, and nothing is moved,
   until `janitor.js --rehearse` has written `<data>/janitor-rehearsal.json` (what goes, where to, how much, what stays and why) and whoever read it has said

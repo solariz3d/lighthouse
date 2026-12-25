@@ -76,7 +76,7 @@ const MUTANTS = [
   ['in use: the folder a shell stands in does not count', SRC, "if (typeof j.cwd === 'string') uses.add(j.cwd);", ''],
   ['in use: a command does not count', SRC, "['command', 'file_path',", "['file_path',"],
   ['in use: a written file does not count', SRC, "['command', 'file_path',", "['command',"],
-  ['in use: a longer name keeps a shorter one', SRC, "(?![a-z0-9_-])", ''],
+  ['in use: a longer name keeps a shorter one', SRC, "+ esc + '(?![a-z0-9_-])'", '+ esc'],
   ['in use: a pattern in a command does not count', SRC, 'if (name.startsWith(m[1])) return', 'if (false) return'],
   ['in use: a seat quiet for two days is forgotten', SRC, 'const THREAD_IDLE = 3 * DAY;', 'const THREAD_IDLE = 1 * DAY;'],
   ['in use: only what the current thread did in the last 24 h counts', SRC, 'since === null ? -Infinity : since, true)', 'since === null ? now - REMOVE_MIN_IDLE : since, true)'],

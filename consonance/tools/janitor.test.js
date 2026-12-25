@@ -1709,3 +1709,14 @@ test('D849 worktrees are no longer taken away once their time in the night is up
   } finally { scratch.rm(s.root); }
 });
 test('D849 a folder of the keeper\'s in the list of owned folders is refused, and said', () => { const notes = []; assert.deepEqual(J.ownedFolders(['C:\\Users\\someone\\Pictures', 'C:\\consonance-scratch'], notes), ['C:\\consonance-scratch']); assert.match(notes[0], /keeper/); });
+
+test('D849 a hand-back worktree is without the evidence folders, commits whole, and is one the janitor knows and removes', () => {
+  const s = scratchBox([]); try {
+    const { repo } = repoWithWorktree(s, 'home', true); put(path.join(repo, 'exo_memory', 'handback', 'p-old.md')); put(path.join(repo, 'exo_memory', 'handback', 'old_evidence', 'big.jpg')); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'old');
+    const { dir } = scratch.rec('q-rec', 'q-rec-b', 'main', { repo, root: s.scr }), on = (...x) => fs.existsSync(path.join(dir, 'exo_memory', 'handback', ...x)); assert.deepEqual([on('p-old.md'), on('old_evidence')], [true, false]);
+    put(path.join(dir, 'exo_memory', 'handback', 'p-new.md')); git(dir, 'add', 'exo_memory/handback/p-new.md'); git(dir, 'commit', '-q', '-m', 'new', '--', 'exo_memory/handback/p-new.md');
+    assert.deepEqual(git(dir, 'diff', '--name-status', 'main', 'HEAD').split('\n'), ['A\texo_memory/handback/p-new.md'], 'what was left out is not taken for deleted');
+    git(repo, 'merge', '-q', 'q-rec-b'); ageWt(dir, 3); assert.ok(paths(J.plan(s.p()).classes.e).includes(dir));
+    assert.throws(() => scratch.rec('q-rec', 'other', 'main', { repo, root: s.scr }), /there already/); assert.throws(() => scratch.rec('../out', 'other', 'main', { repo, root: s.scr }), /not under/);
+  } finally { scratch.rm(s.root); }
+});
