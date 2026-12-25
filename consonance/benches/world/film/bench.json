@@ -1,0 +1,94 @@
+{
+  "use_when": "Something in the world moves (a pendulum, a gate, a wheel) and you want to watch it: a short silent film from your own camera, and a row of moments.",
+  "words": [
+    "film, video, movie, mp4, clip of a moving thing",
+    "watch it swing, turn, open, run; does it jump or judder",
+    "a row of moments, frames side by side, a strip",
+    "time lapse: hours in seconds, the sun going over, day into night",
+    "animation smooth on a busy machine, frame by frame"
+  ],
+  "inputs": {
+    "checkout": {
+      "what": "the T-180 checkout to film; your files are only read",
+      "like": "your worktree"
+    },
+    "eyes": {
+      "what": "one camera or more, as map-stills takes them, with ; between them: x,z,up to x,z,up, or <place> x,z,up to <place> x,z,up, or <road> @ <metres> [back] [ahead <metres>]; a name: before it, lens <mm> after it. One film for each"
+    },
+    "seconds": {
+      "what": "how long the film is",
+      "default": "10"
+    },
+    "fps": {
+      "what": "pictures in a second of film",
+      "default": "20"
+    },
+    "speed": {
+      "what": "how many seconds of the world go by in one second of film. 1: as it is; 3600: an hour a second",
+      "default": "1"
+    },
+    "clock": {
+      "what": "held: the light stays as it is and only what moves by the seconds moves. runs: the world's hour goes on with the film, sun, shadows, stars and all; for a time lapse",
+      "values": [
+        "held",
+        "runs"
+      ],
+      "default": "held"
+    },
+    "light": {
+      "what": "noon, low, dusk, night (these four are in December), or a moment, 2026-06-21T10:30: where the film begins",
+      "default": "noon"
+    },
+    "areas": {
+      "what": "which areas are loaded: all; near; or names, with commas. Far quicker where few are needed",
+      "default": "near"
+    },
+    "row": {
+      "what": "how many moments, evenly spaced, are laid side by side in one picture; 0 for none",
+      "default": "8"
+    },
+    "size": {
+      "what": "the film's size in pixels",
+      "default": "1280x720"
+    },
+    "scale": {
+      "what": "how finely the page is drawn",
+      "default": "1.2"
+    }
+  },
+  "out": "In the folder you give with out: <eye>_<light>.mp4 (h264, no sound), row_<eye>_<light>.jpg, and the pictures it was made of in frames_<eye>_<light>. Exit 1 if the page complained.",
+  "reset": "Nothing is left in the station; the browser and the server end with the run. The checkout is never written.",
+  "notes": [
+    "The page's Date.now and the time each area's tick is given go forward by one picture's worth and then stand until it is taken, so the film is even however slow the machine. It says nothing about how smooth the world runs: that is frame-times.",
+    "What goes by the card's own clock (steam, water, a cinema's picture) or by performance.now runs on at the machine's pace and will look wrong here.",
+    "It takes a heavy-run slot by itself. Some 5 pictures a second: ten seconds at 20 take a minute or so."
+  ],
+  "variations": [
+    {
+      "id": "one-swing",
+      "what": "one whole swing of the pendulum by night, from the edge of its bowl",
+      "set": {
+        "checkout": "worktree",
+        "eyes": "lip: pendulum 29,-15,7.6 to pendulum -6,4,2 lens 20",
+        "light": "night",
+        "seconds": "18.2",
+        "areas": "pendulum"
+      },
+      "job": "p-l406-pendulum-O_2026-12-25.md: nobody had watched it swing"
+    },
+    {
+      "id": "hours-in-seconds",
+      "what": "sixteen hours over the bowl in sixteen seconds: the fan goes round, the sun goes over, the lantern comes on",
+      "set": {
+        "checkout": "worktree",
+        "eyes": "above: pendulum 34,-30,60 to pendulum 0,0,2 lens 20",
+        "light": "2026-12-21T09:00",
+        "seconds": "16",
+        "speed": "3600",
+        "clock": "runs",
+        "areas": "pendulum"
+      },
+      "job": "p-l406-pendulum-O_2026-12-25.md: does the sand tell the hours"
+    }
+  ]
+}

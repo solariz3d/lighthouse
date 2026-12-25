@@ -1,0 +1,36 @@
+'use strict';
+// check.test.js: node --test consonance/benches/world/film/check.test.js
+// What film refuses, before any browser opens.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs'), os = require('os'), path = require('path');
+const { run } = require('./run.js');
+
+const hub = fs.mkdtempSync(path.join(os.tmpdir(), 'film-')); fs.mkdirSync(path.join(hub, 'app/home/world'), { recursive: true }); fs.writeFileSync(path.join(hub, 'app/home/world/world.js'), ''); test.after(() => fs.rmSync(hub, { recursive: true, force: true }));
+const given = { checkout: hub, eyes: '0,0,2 to 9,9,2', seconds: '1', fps: '20', speed: '1', clock: 'held', light: 'noon', areas: 'all', row: '8', size: '1280x720', scale: '1.2' };
+const refuses = (more, say) => assert.rejects(run({ inputs: { ...given, ...more }, out: hub, log() {} }), say);
+
+test('a folder that is no checkout is refused', () => refuses({ checkout: os.tmpdir() }, /T-180 checkout/));
+test('a film of no length is refused', () => refuses({ seconds: '0' }, /seconds is a number above 0/));
+test('a film of more than 3000 pictures is refused', () => refuses({ seconds: '600' }, /more than 3000/));
+test('an odd size, which no player shows, is refused', () => refuses({ size: '1281x720' }, /two even numbers/));
+test('two lights for one film are refused', () => refuses({ light: 'noon,night' }, /one light/));
+test('a film with no camera is refused', () => refuses({ eyes: '' }, /where does the camera stand/));
+
+// ---- one short example of each variation, in a real headless browser, on the stand-in hub: it paints its clock's hour as a flat colour ----
+const { project } = require('../../lib/fixture.js');
+const { HUB } = require('../../lib/standinhub.js');
+process.env.CONSONANCE_HEAVY_RUN_TOKEN = 'check';   // a stand-in hub is no heavy run
+const P = project(); P.commit(HUB, 'hub');
+const film = async (dir, more) => { const out = path.join(hub, dir), said = []; fs.mkdirSync(out, { recursive: true }); const exit = await run({ inputs: { ...given, checkout: P.repo, eyes: 'edge: 0,0,2 to 9,9,2', seconds: '0.5', fps: '12', row: '4', size: '640x360', ...more }, out, log: (l) => said.push(l) }); return { exit, said: said.join('\n'), out }; };
+const shots = (dir) => fs.readdirSync(dir).filter((f) => f.endsWith('.jpg')).map((f) => fs.readFileSync(path.join(dir, f)).toString('base64'));
+
+test('one-swing: a film and its row are made, and with the clock held the light stands still', async () => {
+  const r = await film('swing', {}), all = shots(path.join(r.out, 'frames_edge_noon'));
+  assert.strictEqual(r.exit, 0, r.said); assert.strictEqual(all.length, 6); assert.strictEqual(new Set(all).size, 1);
+  for (const f of ['edge_noon.mp4', 'row_edge_noon.jpg']) assert.ok(fs.statSync(path.join(r.out, f)).size > 500, f);
+});
+test('hours-in-seconds: the world\'s hour goes on with the film', async () => {
+  const r = await film('hours', { speed: '43200', clock: 'runs', light: '2026-12-21T09:00', row: '0' }), all = shots(path.join(r.out, 'frames_edge_2026-12-21-0900'));
+  assert.strictEqual(r.exit, 0, r.said); assert.ok(new Set(all).size >= 5, `${new Set(all).size} different pictures of ${all.length}`);
+});
