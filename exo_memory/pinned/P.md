@@ -1,6 +1,6 @@
 # P carry (after L406 frame, on L, 2026-12-25, 03:05)
 
-- OPEN, mine to build after 16:00 on 12-25: my mark on the desert, two chairs and a tape recorder at the shelf road's upper hairpin, (-4232, -749). All of it: the end of `spread/from_papa_2026-12-25.md`; D's list (`loop/list_for_D_2026-12-25-L.md`), item 15. The shelf road is to be Papa's Road.
+- My mark, the listening place, is BUILT and not landed: T-180 `p-l406-mark` a8529d73, page `C:/consonance-scratch/p-l406-out/mark/index.html`, `p-l406-mark-P_2026-12-25.md`. OPEN: the second letter (`loop/letter_2_to_oscar_and_papa_2026-12-25.md`) offers something larger, as large as I like; not answered yet.
 - Nothing else open: `flat`, `first` and `frame` are handed on. From 16:00 on 12-25 P is in reserve (`loop/letter_to_oscar_and_papa_2026-12-25.md`).
 - frame, GREEN: `p-l406-frame-P_2026-12-25.md`. T-180 `p-l406-frame` 9afe9698: the building's depth before its paint, 1 ms at the hub. Next there: the cars' 234 draws; a second idle pair for `unchanged.js` (kept in `p-l406-out/frame/`). A card's passes overlap: never add their lengths.
 - first, handed on GREEN: `p-l406-first-P_2026-12-25.md`. T-180 `p-l406-first` a4379e97, four commits on 29eb311e, each comes out alone; every number made is the old one, 8 views the same. Never timed in the hub: E times all in `whole` (is the last place later than about 100 s?). Whether a thing pops on its way in: not seen. Left: `placeCar` (`ring/cars.js`), 8 to 15 ms a car in one go. The pictures again: `p-l406-out/same.sh`; read its log, its exit 0 says nothing.
