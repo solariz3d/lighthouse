@@ -2,7 +2,7 @@
 /* node --test consonance/benches/world/frame-times/tour.test.js : the arithmetic of tour.js, no browser */
 const test = require('node:test');
 const assert = require('node:assert');
-const { busyOf, figures, low, limitOf, beside, collections, stagesOf, auditOf } = require('./tour.js');
+const { busyOf, figures, low, limitOf, beside, collections, stagesOf, auditOf, onOf, openingOf } = require('./tour.js');
 
 const rows = (ms) => ms.map((m, i) => [m, 0.5, 1.5, i]);
 
@@ -66,4 +66,16 @@ test('the card is counted once for each moment it worked: passes that overlap ar
   assert.equal(busyOf([[0, 3, 1], [7, 10, 1]]), 6);       // one frame with a gap in it
   assert.equal(busyOf([[0, 10, 1], [2, 4, 1]]), 10);      // one inside another
   assert.equal(busyOf([]), null);
+});
+
+test('a drive on a named road starts where it is told and ends with the road', () => {
+  const roads = [{ name: 'a rim', p: Array.from({ length: 101 }, (_, i) => [i * 10, 0]), y: Array.from({ length: 101 }, (_, i) => i) }];
+  const l = onOf(roads, 'a rim', 200); assert.equal(l.from, 200); assert.equal(l.seconds, 10); assert.equal(l.line.y[0], 20);
+  assert.throws(() => onOf(roads, 'a rim', 990), /nothing to drive/);
+  assert.throws(() => onOf(roads, 'no such'), /no road/);
+});
+
+test('an opening counts its long frames, and one still loading says so', () => {
+  const o = openingOf({ shown: 1000, settled: null, frames: [[1010, 10], [1040, 30], [1100, 60]] });
+  assert.equal(o.over25, 2); assert.equal(o.over50, 1); assert.equal(o.longest, 60); assert.equal(o.settled, null);
 });
