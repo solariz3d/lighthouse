@@ -1,0 +1,36 @@
+{
+ "lap": "D831",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "8c666d186c18ab016452684a19b35ffa30ae995f",
+  "C:/Users/nname/Desktop/lighthouse": "27f51e7a700ca77c3399354ba904d937eacad435"
+ },
+ "nodes": [
+  {
+   "id": "needles",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d831_needles_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d831-needles-A_2026-12-25.md",
+   "allow": [
+    "tools/hub-land.cjs",
+    "tools/land/*.cjs",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d831-*",
+    "exo_memory/handback/p-d831-*/**/*.js*",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
