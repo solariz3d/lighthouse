@@ -495,6 +495,11 @@ function snapshot(srcDir, destDir, opts = {}) {
 // a file added, removed or written since the seal began, a hold, or a file still open in a program leaves the whole folder and no seal.
 // unseal(<seal>, <dest>) rebuilds the folder from the seal and the store, read-only links for store files, and lists what it does not rebuild
 // (dropped build output, checkouts) with the commands. It refuses when a store file's blob is gone, before writing anything.
+// WHOLE (D841), the janitor's call: seal(dir, { whole: true, adopt: { pane, lap } }) seals a finished folder nobody will sort by hand. EVERY file is
+// kept as it is, node_modules and build output too, and the empty folders, so after the move no file is on neither drive. adopt takes a folder with no
+// LAP.json (the pane and lap go into SEAL.json; nothing is written into the folder). A folder with a checkout git still knows (gitKnown) is refused.
+// A second folder of the same name goes beside the first, as <name>~2. The hold file is asked again before every file.
+// A KILLED SEAL loses nothing: the lap is whole until its seal has verified, and settle() finishes or undoes what the kill left on the next run.
 //   node consonance/tools/scratch.js seal <lap folder> [--handback <file>] [--seal-root <dir>] [--apply]    DRY unless --apply
 //   node consonance/tools/scratch.js unseal <seal folder> <dest folder> [--apply]                           DRY unless --apply
 function archiveLaps(opts) {
@@ -554,14 +559,49 @@ function checkoutFacts(abs, rel) {
   };
 }
 
-/** Every file under a lap with its size and time, for the second look. What a seal drops (node_modules, a cargo target) is left out. */
-function stateOf(dir) {
+/** The first thing under dir (dir itself too) that git still works with, or null: a .git folder, or a worktree's .git file whose folder is there or
+ *  cannot be made out. A worktree git has forgotten is only files. */
+function gitKnown(dir) {
+  const stack = [dir];
+  while (stack.length) {
+    const d = stack.pop();
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.name.toLowerCase() === '.git') {
+        const to = e.isFile() ? (fs.readFileSync(p, 'utf8').match(/^gitdir: (.+?)\s*$/m) || [])[1] : null;
+        if (!to || present(path.resolve(d, to))) return d;
+      } else if (e.isDirectory()) stack.push(p);
+    }
+  }
+  return null;
+}
+
+/** A whole seal's plan: every file kept, every folder named. each() is called before every file and may throw. */
+function wholePlan(dir, each) {
+  const known = gitKnown(dir);
+  if (known) throw new Error('scratch: ' + known + ' is a checkout git still knows; a whole seal does not move one, nothing was sealed');
+  const files = [], dirs = [], stack = [''];
+  while (stack.length) {
+    const rel = stack.pop();
+    for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
+      const r = rel ? rel + '/' + e.name : e.name, p = path.join(dir, r);
+      if (e.isDirectory()) { dirs.push(r); stack.push(r); continue; }
+      if (!e.isFile()) throw new Error('scratch: ' + p + ' is neither a file nor a folder; nothing was sealed');
+      if (r === SEAL_FILE) throw new Error('scratch: ' + p + ' would be replaced by the seal\'s own list; nothing was sealed');
+      each(); files.push({ path: r, how: 'kept', ...hashFile(p) });
+    }
+  }
+  return { files, dirs, dropped: [], checkouts: [] };
+}
+
+/** Every file under a lap with its size and time, for the second look. What a seal drops (node_modules, a cargo target) is left out, unless `whole`. */
+function stateOf(dir, whole) {
   const out = new Map(), stack = [''];
   while (stack.length) {
     const rel = stack.pop();
     for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
       const r = rel ? rel + '/' + e.name : e.name, p = path.join(dir, r);
-      if (e.isDirectory()) { if (e.name !== 'node_modules' && !isCargoTarget(p)) stack.push(r); continue; }
+      if (e.isDirectory()) { if (whole || (e.name !== 'node_modules' && !isCargoTarget(p))) stack.push(r); continue; }
       const st = fs.lstatSync(p); out.set(r, st.isFile() ? st.size + ' ' + st.mtimeMs : 'not a file');
     }
   }
@@ -620,12 +660,13 @@ async function gunzipHash(file) {
 }
 
 /** Throws unless every file of the record is in `dir` (kept, .gz) or the store, by count, bytes and sha256. */
-async function verifySealed(dir, files, store) {
+async function verifySealed(dir, files, store, each = () => {}) {
   const fail = (why) => { throw new Error('scratch: the seal did not verify (' + why + '); the working folder is left whole'); };
   const inSeal = files.filter((f) => f.how !== 'store'), present_ = [];
   const st = [dir]; while (st.length) { const d = st.pop(); for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) st.push(p); else present_.push(p); } }
   if (present_.length !== inSeal.length + 1) fail(present_.length - 1 + ' file(s) in the seal, ' + inSeal.length + ' expected');
   for (const f of files) {
+    each();
     if (f.how === 'store') { const b = blobPath(store, f.sha256); let s; try { s = fs.statSync(b); } catch (_) { fail(f.path + ': its store blob is gone'); } if (s.size !== f.bytes) fail(f.path + ': its store blob is ' + s.size + ' bytes, not ' + f.bytes); continue; }
     const p = path.join(dir, ...f.path.split('/')) + (f.how === 'gz' ? '.gz' : '');
     const got = f.how === 'gz' ? await gunzipHash(p) : hashFile(p);
@@ -633,16 +674,20 @@ async function verifySealed(dir, files, store) {
   }
 }
 
+/** Is process pid running? One that may not be asked after is taken as running. */
+const running = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code !== 'ESRCH'; } };
+
 /** Seal a lap folder. { dry } plans and writes nothing. -> { dir (the seal), counts: { kept, gz, store }, files, dropped, checkouts, dry } */
 async function seal(lapDir, opts = {}) {
   const root = path.resolve(opts.root || scratchRoot()), name = String(lapDir || '');
   const dir = /[\\/]/.test(name) || path.isAbsolute(name) ? path.resolve(name) : path.join(root, name);   // a <pane>-<lap> name, or a path
   if (!lapDir || !within(root, dir)) throw new Error('scratch: ' + dir + ' is not inside the scratch root (' + root + '); seal works only there');
   if (!present(dir) || !fs.statSync(dir).isDirectory()) throw new Error('scratch: ' + dir + ' is not a folder');
-  const lapRec = readLap(dir);
+  const read = readLap(dir), lapRec = read.state === 'none' && opts.adopt ? { state: 'ok', record: { created: null, ...opts.adopt } } : read;
   if (lapRec.state !== 'ok') throw new Error('scratch: ' + dir + ' has no readable LAP.json (' + (lapRec.why || 'none') + '); only a lap is sealed');
   const data = dataDirOf(opts);
-  if (data && present(path.join(data, HEAVY_HOLD))) throw new Error('scratch: ' + HEAVY_HOLD + ' exists in ' + data + '; seal stands aside until it is gone');
+  const clear = () => { if (data && present(path.join(data, HEAVY_HOLD))) throw new Error('scratch: ' + HEAVY_HOLD + ' exists in ' + data + '; seal stands aside until it is gone'); };
+  clear();
   const h = holdOf(dir);
   if (h) throw new Error('scratch: ' + dir + ' is held (' + h.where + ': ' + h.why + '); a held lap is not sealed');
   for (let d = path.dirname(dir); ; d = path.dirname(d)) {
@@ -654,16 +699,21 @@ async function seal(lapDir, opts = {}) {
   const hbText = opts.handback ? fs.readFileSync(opts.handback, 'utf8') : '';
   const gone = citedMissing(dir, hbText);
   if (gone.length) throw new Error('scratch: the hand-back cites ' + gone.length + ' path(s) in this lap that do not exist (first: ' + gone[0] + '); a seal could not reproduce them, nothing was sealed');
-  const was = stateOf(dir);   // before the plan, so a change at any point after this line is seen
-  const store = storeOf(root), plan = sealPlan(dir, lapRec.record, hbText, store);
+  const was = stateOf(dir, opts.whole);   // before the plan, so a change at any point after this line is seen
+  const store = storeOf(root), plan = opts.whole ? wholePlan(dir, clear) : sealPlan(dir, lapRec.record, hbText, store);
   const counts = { kept: 0, gz: 0, store: 0 }; for (const f of plan.files) counts[f.how]++;
-  const sealRoot = archiveLaps(opts), dest = path.join(sealRoot, path.basename(dir));
+  const sealRoot = archiveLaps(opts);
+  let dest = path.join(sealRoot, path.basename(dir));
+  if (opts.whole) for (let n = 2; present(dest); n++) dest = path.join(sealRoot, path.basename(dir) + '~' + n);
   const result = { dir: dest, counts, files: plan.files, dropped: plan.dropped, checkouts: plan.checkouts, dry: !!opts.dry };
   if (opts.dry) return result;
   if (present(dest)) throw new Error('scratch: ' + dest + ' exists; a seal is never overwritten');
   const part = dest + '.partial-' + process.pid;
+  if (opts.whole) dropPartials(sealRoot, path.basename(dir));
   try {
+    for (const d of plan.dirs || []) fs.mkdirSync(path.join(part, ...d.split('/')), { recursive: true });
     for (const f of plan.files) {
+      clear();
       if (f.how === 'store') continue;
       const src = path.join(dir, ...f.path.split('/')), to = path.join(part, ...f.path.split('/'));
       fs.mkdirSync(path.dirname(to), { recursive: true });
@@ -673,16 +723,16 @@ async function seal(lapDir, opts = {}) {
     fs.mkdirSync(part, { recursive: true });
     const r = lapRec.record;
     fs.writeFileSync(path.join(part, SEAL_FILE), JSON.stringify({ schema: 1, pane: r.pane, lap: r.lap, created: r.created, sealed: iso(opts.now), source: dir,
-      handback: opts.handback ? path.resolve(opts.handback) : null, counts, files: plan.files, dropped: plan.dropped, checkouts: plan.checkouts }, null, 1) + '\n');
+      handback: opts.handback ? path.resolve(opts.handback) : null, counts, files: plan.files, dropped: plan.dropped, checkouts: plan.checkouts, ...(opts.whole ? { whole: true, dirs: plan.dirs } : {}) }, null, 1) + '\n');
     if (opts.afterCopy) opts.afterCopy(part);   // the one fault hook (tests): after the copies, before the check
-    await verifySealed(part, plan.files, store);
+    await verifySealed(part, plan.files, store, clear);
   } catch (e) { fs.rmSync(part, { recursive: true, force: true }); throw e; }
   const rows = [...plan.files.map((f) => ({ path: f.path, how: f.how, bytes: f.bytes, sha256: f.sha256 })), ...plan.dropped.map((d) => ({ path: d.path, how: 'dropped', kind: d.kind })),
     ...plan.checkouts.map((c) => ({ path: c.path, how: 'checkout', commit: c.commit }))];
   const changed = (at) => {
     if (data && present(path.join(data, HEAVY_HOLD))) return HEAVY_HOLD + ' exists in ' + data;
     const held = holdOf(at); if (held) return 'it is held (' + held.where + ': ' + held.why + ')';
-    const now = stateOf(at), diff = [...new Set([...was.keys(), ...now.keys()])].filter((k) => was.get(k) !== now.get(k)).sort();
+    const now = stateOf(at, opts.whole), diff = [...new Set([...was.keys(), ...now.keys()])].filter((k) => was.get(k) !== now.get(k)).sort();
     return diff.length ? diff.length + ' file(s) changed while it was being sealed (' + diff.slice(0, 5).join(', ') + (diff.length > 5 ? ', ...' : '') + ')' : null;
   };
   const r = removeLooked(dir, changed, () => {
@@ -694,6 +744,43 @@ async function seal(lapDir, opts = {}) {
     throw new Error('scratch: ' + dir + ' was not sealed and nothing in it was removed: ' + r.why + '. Seal it again when that is over: node consonance/tools/scratch.js seal "' + dir + '" --apply');
   }
   return result;
+}
+
+/** The half copies a killed seal of `name` left beside its seals; one whose process still runs is that process's. */
+function dropPartials(sealRoot, name) {
+  let ns; try { ns = fs.readdirSync(sealRoot); } catch (e) { if (e.code === 'ENOENT') return; throw e; }
+  for (const n of ns) {
+    const m = n.match(/^(.+?)(?:~\d+)?\.partial-(\d+)$/);
+    if (m && m[1] === name && (Number(m[2]) === process.pid || !running(Number(m[2])))) fs.rmSync(path.join(sealRoot, n), { recursive: true, force: true });
+  }
+}
+
+/** What a seal that was killed at its last step left in `dir`: a folder moved aside. With no seal of it, it is put back where it stood. With one,
+ *  what is left of it is removed, but only when every file in it is in the seal, there and here by sha256; anything else stays and is said.
+ *  mine(name) says which folders to look at. { dry } only looks. -> [{ path, at, did: 'put back' | 'removed' | 'left', why }] */
+function settle(dir, sealRoots, mine, opts = {}) {
+  const out = [];
+  let ns; try { ns = fs.readdirSync(dir); } catch (e) { if (e.code === 'ENOENT') return out; throw e; }
+  for (const n of ns) {
+    const m = n.match(/^(.+)\.removing-(\d+)-[0-9a-f]{8}$/);
+    if (!m || !mine(m[1]) || (Number(m[2]) !== process.pid && running(Number(m[2])))) continue;
+    const at = path.join(dir, n), p = path.join(dir, m[1]), say = (did, why = null) => out.push({ path: p, at, did, why });
+    try {
+      const seals = sealRoots.flatMap((r) => { let xs = []; try { xs = fs.readdirSync(r); } catch (e) { if (e.code !== 'ENOENT') throw e; } return xs.filter((x) => x.replace(/~\d+$/, '') === m[1] && present(path.join(r, x, SEAL_FILE))).map((x) => path.join(r, x)); })
+        .map((s) => ({ s, rec: JSON.parse(fs.readFileSync(path.join(s, SEAL_FILE), 'utf8')) })).filter((x) => x.rec.whole && path.resolve(x.rec.source) === p)
+        .sort((a, b) => (a.rec.sealed < b.rec.sealed ? 1 : -1));
+      if (!seals.length) {
+        const no = opts.dry ? null : putBack(at, p);
+        say(no ? 'left' : 'put back', no); continue;
+      }
+      const held = holdOf(at), left = treeOf(at).files;
+      const inSeal = ({ s, rec }) => { const by = new Map(rec.files.map((f) => [f.path, f])); return [...left].every(([r, x]) => { const f = by.get(r), c = path.join(s, ...r.split('/')); return f && f.sha256 === x.sha256 && present(c) && hashFile(c).sha256 === x.sha256; }); };
+      if (held || !seals.some(inSeal)) { say('left', held ? 'it is held (' + held.why + ')' : 'something in it is not in its seal ' + seals[0].s); continue; }
+      if (!opts.dry) fs.rmSync(at, { recursive: true, force: true });
+      say('removed');
+    } catch (e) { say('left', e.message); }
+  }
+  return out;
 }
 
 /** Rebuild a lap folder from its seal and the store. { dry } checks and writes nothing. -> { dir, files, rebuild: [{ path, kind, rebuild, commit }], dry } */
@@ -711,6 +798,7 @@ async function unseal(sealDir, dest, opts = {}) {
   const part = d + '.partial-' + process.pid;
   try {
     fs.mkdirSync(part, { recursive: true });
+    for (const d of rec.dirs || []) fs.mkdirSync(path.join(part, ...d.split('/')), { recursive: true });
     for (const f of rec.files) {
       const to = path.join(part, ...f.path.split('/')), from = path.join(s, ...f.path.split('/'));
       fs.mkdirSync(path.dirname(to), { recursive: true });
@@ -913,7 +1001,7 @@ function cli(argv) {
   return 1;
 }
 
-module.exports = { withLock, dropLock, removeLooked, renameSoon, tools, scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, unseal, same, sameReport, SEAL_FILE };
+module.exports = { withLock, dropLock, removeLooked, renameSoon, tools, scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, settle, gitKnown, unseal, same, sameReport, SEAL_FILE };
 
 if (require.main === module) {
   const fail = (e) => { process.stderr.write(String(e.message || e) + '\n'); process.exitCode = 1; };

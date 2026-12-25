@@ -347,7 +347,7 @@ every seat's writes, not only the run's.
 
 **A refusal looks like:** `heavy-run: refusing to start: <drive> has 12.3 GB free, under the 20 GB floor; …`.
 
-**How to answer it:** free space on that drive (`node consonance/tools/janitor.js` lists what it would remove, and removes nothing
+**How to answer it:** free space on that drive (`node consonance/tools/janitor.js` lists what it would remove or move, and does nothing
 without `--apply`), or, for a wait, let the holder finish or ask that seat.
 
 **To change it:** `CONSONANCE_HEAVY_WAIT_MS` sets the wait. The disk floor is `DISK_REFUSE_BYTES` in `consonance/tools/heavy-run.js`;
@@ -779,6 +779,12 @@ They live in the seats' briefs:
   delivered or accepted), shows the ringing seat its open laps
   (with the dry `scratch.js seal` command) and those of its letter's folders with no LAP.json that were written in the last 24 h (with the
   `scratch.js lap` command that adopts one); older ones are the janitor's (g) list. Nothing recent and nothing open is silence. It never blocks. Each note is a row in `<data>/seal-reminder.jsonl`, the week's record that decides whether it becomes a gate.
+- **Finished work goes to the archive drive by itself** (D841): the nightly `janitor.js --apply` moves a seat's build folder (`<scratch>/.build/<seat>`)
+  or a lap's folder with no write for 3 days to `archive_dir`; never one a checkout git still knows stands in. It uses the seal above in its whole mode: every file is copied and
+  compared by sha256 before the original goes. **To keep a folder where it is:** name it in your carry (`exo_memory/pinned/<letter>.md`), or
+  `node consonance/tools/scratch.js hold <folder> <reason>`. **To get one back:** its place is in `<data>/janitor.jsonl` (`archived`), then
+  `node consonance/tools/scratch.js unseal <where it went> <where it stood> --apply`. Under 60 GB free on the scratch drive, the same file gets a
+  `low_disk` line, once a day at most.
 - **The bench before the script**: `bench-cue.js`, a PostToolUse note on Write, Bash and PowerShell. A new script in a scratch folder outside every git
   worktree shows the seat that wrote it the nearest benches on the shelf (`consonance/benches/`), or that none fits and to make one. Once a folder a
   session. It never blocks. Each note, and each fault, is a row in `<data>/bench-cue.jsonl`.

@@ -46,7 +46,8 @@
 // count: one `git worktree list` kept 125 of 143 unused worktrees (2026-12-22). Read whole: every thread, a helper's too, written to in the
 // last 3 days, so a builder who has gone quiet keeps its folder; and the last 24 h of the threads set aside when a seat started fresh. A
 // transcript that cannot be read keeps everything.
-// NEVER, whatever a list or a setting says: <owned>/benches (the bench system looks after its own) and <owned>/.build (the seats' shared builds).
+// NEVER, whatever a list or a setting says: <owned>/benches (the bench system looks after its own) and <owned>/.build (the seats' shared builds),
+// except by the ARCHIVE below, which moves a seat's build folder and deletes none.
 //
 // SAFETY, in order of what would hurt most. Never on D: (the USB stick). Never Downloads, Documents, app data, or a main checkout. Never a
 // drive root. Never through a link: a candidate with a symlink or junction anywhere inside is KEPT and named, because removing a junction can
@@ -72,13 +73,27 @@
 //                LISTED in the report by its pane, with its size. So is a folder named <letter>[digits]-* with NO LAP.json and no write for 3
 //                days, by the letter in its name (librarian 03:50Z: the seal reminder names only folders written in the last 24 h; the older
 //                ones are this list). Never removed, by any run: adopting, sealing or removing it is the seat's call.
+//                (Moving one that is finished to the archive is the ARCHIVE's, below; nothing in it is lost by that.)
+//
+// THE ARCHIVE (D841): finished work goes from the scratch drive to the archive drive by itself, MOVED and never deleted, by the seal of scratch.js in
+// its whole mode: every file copied, count, bytes and sha256 compared, and only then taken from the scratch drive. Two kinds:
+//   builds       <scratch root>\.build\<seat>, no write for 3 days (BUILD_IDLE), to <archive>\<date>-build-folders\<seat>
+//   laps         a top-level folder of the scratch root with a LAP.json or named <letter>[digits]-*, no write for 3 days (FINISHED_IDLE), to
+//                <archive>\laps\<name>
+//   KEPT         one in use (above), one a carry names (exo_memory/pinned/*.md: its seat, or the keeper, still wants it), one a checkout git still
+//                knows stands in, one with a link inside, one on hold, one a heavy-run lock is held in, one the archive drive has no room for.
+//   NOT RUN      while heavy-run.hold exists (asked again before every file), or while the archive folder is not there.
+// Largest first, and no new folder is begun that does not fit in the run's time (ARCHIVE_TIME; the task is stopped after 60 minutes). A run that was
+// killed is finished, or undone, by the next (scratch.js settle). Ledger lines: archiving, then archived or not_archived, with where it went.
+// Afterwards a scratch drive under 60 GB free (LOW_DISK) gets a line in <data>/janitor.jsonl (low_disk), once a day at most, with the largest things
+// of the room's on it. The janitor has no way onto the board: every verb there belongs to a seat's own connection.
 //
 // The keep-rules carry mutants (janitor.mutants.js): a wrong keep-rule deletes evidence.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { holdOf, readLap, removeLooked } = require('./scratch.js');   // L363 C: no scratch.js beside this copy means no hold check, so the janitor does not run at all
+const { holdOf, readLap, removeLooked, seal, settle, gitKnown } = require('./scratch.js');   // L363 C: no scratch.js beside this copy means no hold check, so the janitor does not run at all
 
 const DAY = 24 * 60 * 60 * 1000;
 const TEMP_MIN_AGE = 2 * DAY, LOG_MIN_AGE = 7 * DAY, SCRATCH_MIN_IDLE = 2 * DAY, WORKTREE_MIN_IDLE = 1 * DAY;
@@ -86,6 +101,10 @@ const REMOVE_MIN_IDLE = 1 * DAY;   // (e): a worktree is removed only when nothi
 const STORE_DAYS = 30, STORE_MIN_IDLE = 1 * DAY, LAP_IDLE = 3 * DAY;   // (f): N's default (§8), the grace after a blob's last change; (g)
 const BLOB_NAME = /^[0-9a-f]{64}$/;
 const UNLAPPED_OWNER = /^([A-Za-z]\d{0,2})-./;   // (g): a seat's folder is named <letter>[digits]-<lap>, as scratch.js lap() names one   // (f): a blob is named by its sha256 and sits in the folder named by its first two hex digits
+const BUILD_IDLE = 3 * DAY, FINISHED_IDLE = 3 * DAY;   // the archive: as long as a thread counts as current (THREAD_IDLE); a wrong guess costs one slow compile, or one unseal
+const LOW_DISK = 60 * 2 ** 30, ARCHIVE_ROOM = 20 * 2 ** 30;   // free on the scratch drive below which it is said; left free on the archive drive
+const ARCHIVE_TIME = 50 * 60 * 1000;   // from the start of the run: the task is stopped after 60 minutes
+const moveMs = (x) => (x.bytes / 50e6 + x.files / 150) * 1000;   // a move's time, guessed high: 50 MB and 150 files a second, read, copied and compared
 const THREAD_IDLE = 3 * DAY;   // a thread written to since then is somebody's current work, and all of it is read
 const STANDING = ['benches', '.build'];   // under an owned folder or the scratch root: never the janitor's
 const WORK_DEPTH = 3;   // how far under an owned folder a worktree or a build folder is looked for (<lap>/<part>/target)
@@ -451,7 +470,7 @@ function looseWhy(t, folder, lap, locks) {
 /** The plan: every candidate of every class, what would happen to it, and what is kept and why. Changes nothing. */
 function plan(opts = {}) {
   const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now();
-  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [], f: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {}, f: {} }, strays: [], ignored: [], odd: [], unmatched: {}, notes: [], held: [], idle: [], unlapped: [] };
+  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [], f: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {}, f: {} }, strays: [], ignored: [], odd: [], unmatched: {}, notes: [], held: [], idle: [], unlapped: [], archive: [], archiveKept: {}, ours: [] };
   const keep = (cls, why, p) => { (out.kept[cls][why] = out.kept[cls][why] || []).push(p); };
   // L363 C: asked last, of a candidate every other rule would act on, so `held` lists exactly what a hold saved
   const onHold = (cls, p) => { const h = holdOf(p); if (!h) return false; keep(cls, 'a hold', p); out.held.push({ cls, path: p, why: h.why, lap: h.lap, where: h.where }); return true; };
@@ -594,23 +613,129 @@ function plan(opts = {}) {
   }
 
   // (g) IDLE: listed only, never a class
+  const surveyed = new Map(), look = (d) => { if (!surveyed.has(d)) surveyed.set(d, survey(d)); return surveyed.get(d); };
   for (const d of safeDirs(o.scratchDir).filter((x) => !path.basename(x).startsWith('.'))) {
     const r = readLap(d);
     if (r.state === 'none') {   // no LAP.json: listed by the seat letter its name starts with (librarian 03:50Z: the ring names only the last 24 h)
       const owner = (path.basename(d).match(UNLAPPED_OWNER) || [])[1];
       if (!owner) continue;
-      const s = survey(d);
+      const s = look(d);
       if (now - s.newest >= LAP_IDLE) out.unlapped.push({ path: d, owner: owner.toUpperCase(), bytes: s.bytes, newest: s.newest });
       continue;
     }
     if (r.state !== 'ok' || (r.record.state || 'open') !== 'open') continue;
-    const s = survey(d);
+    const s = look(d);
     if (now - s.newest < LAP_IDLE) continue;
     out.idle.push({ path: d, pane: String(r.record.pane || '?'), lap: r.record.lap || null, bytes: s.bytes, newest: s.newest });
   }
 
+  // THE ARCHIVE: moved, never deleted
+  let not = archiveNot(o), room = 0, carries = '';
+  if (!not) try { room = freeBytes(o, o.archiveRoot) - ARCHIVE_ROOM; carries = carryText(o.exo); } catch (e) { not = e.message; }
+  if (not) out.notes.push('the archive is not run: ' + not);
+  else {
+    const consider = (d, kind, name, idle, to) => {
+      const s = look(d); let git = null;
+      try { git = s.links || now - s.newest < idle ? null : gitKnown(d); } catch (_) { git = d; }   // unreadable: kept
+      const why = now - s.newest < idle ? 'young'
+        : s.links ? 'a link inside'
+        : git ? 'a checkout git still knows'
+        : names(carries, name) ? 'named in a carry'
+        : lockWhy(locks, d) || inUse(d, name, o.paneDirs, uses())
+        || (s.bytes > room ? 'no room on the archive drive' : null);
+      if (why) { (out.archiveKept[why] = out.archiveKept[why] || []).push({ path: d, bytes: s.bytes }); return; }
+      const h = holdOf(d);
+      if (h) { (out.archiveKept['a hold'] = out.archiveKept['a hold'] || []).push({ path: d, bytes: s.bytes }); out.held.push({ cls: 'archive', path: d, why: h.why, lap: h.lap, where: h.where }); return; }
+      out.archive.push({ path: d, kind, name, bytes: s.bytes, files: s.files, newest: s.newest, idle, to });
+    };
+    for (const d of buildFolders(o)) consider(d, 'build', '.build/' + path.basename(d), BUILD_IDLE, path.join(o.archiveRoot, day + BUILDS_TO));
+    for (const d of lapFolders(o)) consider(d, 'lap', path.basename(d), FINISHED_IDLE, path.join(o.archiveRoot, 'laps'));
+    out.archive.sort((a, b) => b.bytes - a.bytes);
+  }
+  out.ours = [...buildFolders(o), ...lapFolders(o)].map((d) => ({ path: d, bytes: look(d).bytes })).sort((a, b) => b.bytes - a.bytes);
+
   out.total = Object.values(out.classes).flat().reduce((a, x) => a + x.bytes, 0);
   return out;
+}
+
+const BUILDS_TO = '-build-folders';
+const buildFolders = (o) => (o.scratchDir ? safeDirs(path.join(o.scratchDir, '.build')).filter((d) => !ASIDE.test(d)) : []);
+/** The laps' own folders at the top of the scratch root: a LAP.json, or a seat's letter in front; never a standing folder, never one moved aside. */
+const lapFolders = (o) => safeDirs(o.scratchDir).filter((d) => { const n = path.basename(d); return !n.startsWith('.') && !ASIDE.test(n) && !standing(d, standingRoots(o)) && (UNLAPPED_OWNER.test(n) || readLap(d).state !== 'none'); });
+/** Does the text name this folder, whole? */
+const names = (text, name) => new RegExp('(^|[^a-z0-9._-])' + name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9_-])', 'm').test(text);
+/** Every seat's carry (exo_memory/pinned/*.md) as one text. A carry that cannot be read throws: what it names is not known. */
+function carryText(exo) {
+  const out = [];
+  for (const d of [].concat(exo || [])) {
+    let ns; try { ns = fs.readdirSync(path.join(d, 'pinned')); } catch (e) { if (e.code === 'ENOENT') continue; throw e; }
+    for (const n of ns) if (n.endsWith('.md')) out.push(fs.readFileSync(path.join(d, 'pinned', n), 'utf8'));
+  }
+  return slashes(out.join('\n'));
+}
+/** Free bytes on the drive p stands on. */
+function freeBytes(o, p) { if (o.free) return o.free(p); const s = fs.statfsSync(p); return s.bavail * s.bsize; }
+/** Why nothing may be moved to the archive now, or null. */
+function archiveNot(o) {
+  if (!o.scratchDir) return 'no scratch root.';
+  if (!o.dataDir) return 'no data folder for its ledger, and every move is a ledger line.';
+  if (!o.archiveRoot) return 'no archive is configured. Set archive_dir in ~/.consonance.json (or CONSONANCE_ARCHIVE).';
+  let ok = false; try { ok = fs.statSync(o.archiveRoot).isDirectory(); } catch (_) { ok = false; }
+  if (!ok) return 'the archive ' + o.archiveRoot + ' is not there (is its disk plugged in?).';
+  return fs.existsSync(path.join(o.dataDir, 'heavy-run.hold')) ? 'heavy-run.hold exists in ' + o.dataDir + '; it stands aside until it is gone.' : null;
+}
+/** What a run killed in a move left behind, finished or undone (scratch.js settle). -> settle's rows; { dry } only looks. */
+function settleArchive(opts = {}, dry = false) {
+  const o = { ...defaults(), ...opts };
+  if (archiveNot(o)) return [];
+  const builds = safeDirs(o.archiveRoot).filter((d) => d.endsWith(BUILDS_TO));
+  return [...settle(path.join(o.scratchDir, '.build'), builds, () => true, { dry }), ...settle(o.scratchDir, [path.join(o.archiveRoot, 'laps')], (n) => UNLAPPED_OWNER.test(n), { dry })];
+}
+/** Move what the plan put under archive. A folder that cannot be moved stays whole and is said. -> { n, bytes, skipped, errors, moved } */
+async function archive(p, opts = {}) {
+  const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now(), clock = o.clock || Date.now, began = o.began !== undefined ? o.began : clock();
+  const res = { n: 0, bytes: 0, skipped: [], errors: [], moved: [] };
+  const ledger = (line) => fs.appendFileSync(path.join(o.dataDir, 'janitor.jsonl'), JSON.stringify({ at: new Date(now).toISOString(), ...line }) + '\n');
+  for (const x of p.archive || []) {
+    const skip = (why) => res.skipped.push({ path: x.path, why });
+    try {
+      const not = archiveNot(o);
+      if (not) { skip(not); continue; }
+      if (clock() - began + moveMs(x) > ARCHIVE_TIME) { skip('no time left for it in this run'); continue; }
+      const root = x.kind === 'build' ? path.join(o.scratchDir, '.build') : o.scratchDir;
+      assertSafe(x.path, root, x.kind === 'build' ? [] : standingRoots(o));
+      const s = survey(x.path);
+      if (s.links || s.newest !== x.newest || s.files !== x.files || s.bytes !== x.bytes) { skip('changed since the plan'); continue; }
+      const busy = lockWhy(heldLocks(o.dataDir), x.path) || inUse(x.path, x.name, o.paneDirs, o.paneText ? { text: slashes(o.paneText()), unread: null } : paneUses(o.claudeProjects, o.claudeAttic, now, Date.parse(p.at) || null));
+      if (busy) { skip(busy + ' since the plan'); continue; }
+      ledger({ archiving: x.path, to: x.to, bytes: x.bytes, files: x.files });
+      let r;
+      try {
+        r = await seal(x.path, { whole: true, root: o.scratchDir, sealRoot: x.to, dataDir: o.dataDir, now, afterCopy: o.afterCopy,
+          adopt: { pane: (path.basename(x.path).match(UNLAPPED_OWNER) || [, path.basename(x.path)])[1].toUpperCase(), lap: path.basename(x.path) } });
+      } catch (e) { ledger({ not_archived: x.path, why: e.message }); throw e; }
+      ledger({ archived: x.path, to: r.dir, bytes: x.bytes, files: x.files });
+      res.n++; res.bytes += x.bytes; res.moved.push({ path: x.path, to: r.dir });
+    } catch (e) { if (archiveNot(o)) skip(e.message); else res.errors.push({ path: x.path, error: e.message }); }
+  }
+  return res;
+}
+/** The scratch drive under LOW_DISK: { free, largest }, else null. `gone`: the paths moved off it in this run. */
+function lowDisk(p, opts = {}, gone = []) {
+  const o = { ...defaults(), ...opts };
+  if (!o.scratchDir) return null;
+  const free = freeBytes(o, o.scratchDir);
+  return free >= LOW_DISK ? null : { drive: path.parse(path.resolve(o.scratchDir)).root, free, largest: (p.ours || []).filter((x) => !gone.includes(x.path)).slice(0, 5) };
+}
+/** Its line in the ledger, unless one was written in the last 20 hours (the task's hour moves with the machine's waking). -> was it written */
+function sayLowDisk(low, opts = {}) {
+  const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now();
+  if (!low || !o.dataDir) return false;
+  const file = path.join(o.dataDir, 'janitor.jsonl');
+  let t = ''; try { t = fs.readFileSync(file, 'utf8'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  for (const l of t.split('\n')) if (l.includes('"low_disk"')) { let j; try { j = JSON.parse(l); } catch (_) { continue; } if (now - Date.parse(j.at) < 20 * 60 * 60 * 1000) return false; }
+  fs.appendFileSync(file, JSON.stringify({ at: new Date(now).toISOString(), low_disk: low.drive, free_gb: +gb(low.free), largest: low.largest.map((x) => ({ path: x.path, gb: +gb(x.bytes) })) }) + '\n');
+  return true;
 }
 
 /** (f): a blob's last change. ctime moves when its link count does (Windows' ChangeTime, POSIX ctime); birthtime is when it was stored. */
@@ -754,6 +879,11 @@ function report(p, log = console.log) {
   const un = p.unlapped || [], unOwners = [...new Set(un.map((x) => x.owner))].sort();
   log(`  (g) folders with no LAP.json and no write for 3 days, never removed (adopt and seal them, or remove them by hand): ${un.length} → ${gb(un.reduce((a, x) => a + x.bytes, 0))} GB`);
   for (const who of unOwners) { const xs = un.filter((x) => x.owner === who), names = xs.map((x) => path.basename(x.path)).sort(); log(`      ${who}: ${xs.length} (${gb(xs.reduce((a, x) => a + x.bytes, 0))} GB): ${names.slice(0, 8).join(', ')}${names.length > 8 ? `, and ${names.length - 8} more` : ''}`); }
+  const moves = p.archive || [];
+  log(`  THE ARCHIVE, finished work MOVED (builds and laps idle 3 days): ${moves.length} → ${gb(moves.reduce((a, x) => a + x.bytes, 0))} GB`);
+  const keptMoves = Object.entries(p.archiveKept || {}).map(([why, v]) => `${why} ${v.length} (${gb(v.reduce((a, x) => a + x.bytes, 0))} GB)`).join(', ');
+  if (keptMoves) log(`      kept: ${keptMoves}`);
+  for (const x of moves) log(`      move ${x.path}  (${gb(x.bytes)} GB, ${Math.floor((Date.parse(p.at) - x.newest) / DAY)} d) → ${x.to}`);
   const strays = p.strays || [];
   log(`  worktrees OUTSIDE the worktrees folder (never removed; move or land them): ${strays.length}`);
   for (const w of strays) log(`      stray ${w.path}  ${w.branch ? '[' + w.branch + ']' : '(detached ' + String(w.head || '').slice(0, 8) + ')'}`);
@@ -763,17 +893,24 @@ function report(p, log = console.log) {
   if (top.length) log(`  not the room's (left alone; the most common names): ${top.map(([k, v]) => `${k} ${v}`).join(', ')}`);
 }
 
-function main(argv = process.argv.slice(2)) {
+async function main(argv = process.argv.slice(2)) {
   const doApply = argv.includes('--apply'), json = argv.includes('--json');
+  if (doApply) { try { os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); } catch (_) { /* it runs as it is */ } }   // the copying gives way to whoever is at the machine
+  const left = settleArchive({}, !doApply);
   const p = plan();
+  for (const x of left) p.notes.push(`a killed move: ${x.path} ${doApply ? x.did : 'would be ' + x.did}${x.why ? ' (' + x.why + ')' : ''}, from ${x.at}`);
+  const low = (gone) => { const l = lowDisk(p, {}, gone); if (l) p.notes.push(`LOW DISK: ${l.drive} has ${gb(l.free)} GB free, under ${gb(LOW_DISK)}. The largest of ours on it: ${l.largest.map((x) => `${x.path} (${gb(x.bytes)} GB)`).join(', ')}`); return l; };
+  if (!doApply) low([]);
   if (!doApply) { if (json) console.log(JSON.stringify(p, null, 1)); else { report(p); console.log('  DRY RUN — nothing changed. --apply to act.'); } return; }
-  const r = apply(p);
-  const line = { at: p.at, apply: true, freed_gb: +gb(Object.values(r.done).reduce((a, x) => a + x.bytes, 0)), strays: (p.strays || []).length, classes: Object.fromEntries(Object.entries(r.done).map(([k, v]) => [k, { n: v.n, gb: +gb(v.bytes) }])), skipped: r.skipped.length, held: (p.held || []).length, errors: r.errors.length };
+  const r = apply(p), a = await archive(p, { began: Date.now() - process.uptime() * 1000 });
+  sayLowDisk(low(a.moved.map((x) => x.path)));
+  r.archive = a; r.skipped.push(...a.skipped); r.errors.push(...a.errors);
+  const line = { at: p.at, apply: true, freed_gb: +gb(Object.values(r.done).reduce((a, x) => a + x.bytes, 0)), strays: (p.strays || []).length, classes: Object.fromEntries(Object.entries(r.done).map(([k, v]) => [k, { n: v.n, gb: +gb(v.bytes) }])), archived: { n: a.n, gb: +gb(a.bytes) }, skipped: r.skipped.length, held: (p.held || []).length, errors: r.errors.length };
   const dir = defaults().dataDir;
   if (dir) fs.appendFileSync(path.join(dir, 'janitor.jsonl'), JSON.stringify(line) + '\n');
-  if (json) console.log(JSON.stringify({ plan: p, result: r }, null, 1)); else { report(p); console.log(`  APPLIED: freed ${line.freed_gb} GB · skipped ${r.skipped.length} · errors ${r.errors.length}`); for (const e of r.errors.slice(0, 20)) console.log(`    error ${e.path}: ${e.error}`); }
+  if (json) console.log(JSON.stringify({ plan: p, result: r }, null, 1)); else { report(p); console.log(`  APPLIED: freed ${line.freed_gb} GB · moved to the archive ${a.n}, ${line.archived.gb} GB · skipped ${r.skipped.length} · errors ${r.errors.length}`); for (const e of r.errors.slice(0, 20)) console.log(`    error ${e.path}: ${e.error}`); }
   if (r.errors.length) process.exitCode = 1;
 }
 
-if (require.main === module) main();
-module.exports = { plan, apply, report, setting, listSetting, ownedFolders, removalFacts, listWorktrees, paneUses, inUse, findWork, sourcePrefixes, roomTempName, survey, findTargets, citedTokens, heldLocks, worktreeFacts, assertSafe, isCargoTarget, TEMP_MIN_AGE, LOG_MIN_AGE, SCRATCH_MIN_IDLE, WORKTREE_MIN_IDLE, CARGO_TAG };
+if (require.main === module) main().catch((e) => { console.error(e); process.exitCode = 1; });
+module.exports = { plan, apply, archive, settleArchive, lowDisk, sayLowDisk, BUILD_IDLE, FINISHED_IDLE, LOW_DISK, report, setting, listSetting, ownedFolders, removalFacts, listWorktrees, paneUses, inUse, findWork, sourcePrefixes, roomTempName, survey, findTargets, citedTokens, heldLocks, worktreeFacts, assertSafe, isCargoTarget, TEMP_MIN_AGE, LOG_MIN_AGE, SCRATCH_MIN_IDLE, WORKTREE_MIN_IDLE, CARGO_TAG };

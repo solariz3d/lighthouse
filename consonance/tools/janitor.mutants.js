@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// janitor.mutants.js - run with: node consonance/tools/janitor.mutants.js [--only <n>]     (D287 part 2; holds the heavy-run lock itself)
+// janitor.mutants.js - run with: node consonance/tools/janitor.mutants.js [--only <n>] [--rows <from>-<to>]     (D287 part 2; holds the heavy-run lock itself)
 //
 // A WRONG KEEP-RULE DELETES EVIDENCE. janitor.js removes folders on a schedule, unattended; every line that decides to KEEP something (young,
 // cited, locked, unmerged, a main checkout, a link inside, not cargo's, the act's re-check, the refusals of D:, drive roots and the keeper's
@@ -140,6 +140,41 @@ const MUTANTS = [
   ['(e) unwatched: a list git could not give is taken for none', SRC, "return !r.ok || r.out.split('\\0').some((l) => /^[a-z]", "return r.out.split('\\0').some((l) => /^[a-z]"],
   ['(e) unwatched: a list over a megabyte is cut, and keeps every worktree of a large repository', SRC, 'maxBuffer: 256 << 20, ', ''],
   ['(e) the file watcher is trusted', SRC, "'-c', 'core.fsmonitor=false', ", ''],
+  // ---- D841: the archive. A wrong keep-rule here takes a folder from under somebody; a wrong check leaves a file on neither drive ----
+  ['archive: builds: 3 days is zero', SRC, "BUILD_IDLE = 3 * DAY", "BUILD_IDLE = 0"],
+  ['archive: laps: 3 days is zero', SRC, "FINISHED_IDLE = 3 * DAY", "FINISHED_IDLE = 0"],
+  ['archive: a link inside does not keep it, at the plan', SRC, "        : s.links ? 'a link inside'\n", ""],
+  ['archive: a checkout git knows does not keep it, at the plan', SRC, "        : git ? 'a checkout git still knows'\n", ""],
+  ['archive: a folder a carry names is not kept', SRC, "        : names(carries, name) ? 'named in a carry'\n", ""],
+  ['archive: a carry that cannot be read is passed over', SRC, "if (n.endsWith('.md')) out.push(fs.readFileSync(path.join(d, 'pinned', n), 'utf8'));", "if (n.endsWith('.md')) { try { out.push(fs.readFileSync(path.join(d, 'pinned', n), 'utf8')); } catch (_) {} }"],
+  ['archive: a lock or somebody at work does not keep it, at the plan', SRC, "        : lockWhy(locks, d) || inUse(d, name, o.paneDirs, uses())\n        || (", "        : ("],
+  ['archive: the lock is not asked, at the plan', SRC, "lockWhy(locks, d) || inUse(d, name,", "inUse(d, name,"],
+  ['archive: a build is asked after by its letter alone', SRC, "'.build/' + path.basename(d), BUILD_IDLE", "path.basename(d), BUILD_IDLE"],
+  ['archive: no room on the archive is not asked', SRC, "s.bytes > room ? 'no room", "false ? 'no room"],
+  ['archive: a hold does not keep it, at the plan', SRC, "      const h = holdOf(d);\n      if (h) { (out.archiveKept", "      const h = null;\n      if (h) { (out.archiveKept"],
+  ['archive: any folder of the scratch root is a lap', SRC, "(UNLAPPED_OWNER.test(n) || readLap(d).state !== 'none')", "true"],
+  ['archive: the timing hold is not stood aside for', SRC, "  return fs.existsSync(path.join(o.dataDir, 'heavy-run.hold')) ? '", "  return false ? '"],
+  ['archive: an archive that is not there is made', SRC, "  if (!ok) return 'the archive '", "  if (false) return 'the archive '"],
+  ['archive: act: changed since the plan is not asked', SRC, "if (s.links || s.newest !== x.newest || s.files !== x.files || s.bytes !== x.bytes) {", "if (false) {"],
+  ['archive: act: somebody at work since is not asked', SRC, "      if (busy) { skip(busy + ' since the plan'); continue; }\n      ledger({ archiving", "      ledger({ archiving"],
+  ['archive: act: the time is not asked', SRC, "if (clock() - began + moveMs(x) > ARCHIVE_TIME) {", "if (false) {"],
+  ['archive: a refused move is not ledgered', SRC, "catch (e) { ledger({ not_archived: x.path, why: e.message }); throw e; }", "catch (e) { throw e; }"],
+  ['archive: a move is not ledgered before it is made', SRC, "      ledger({ archiving: x.path, to: x.to, bytes: x.bytes, files: x.files });\n", ""],
+  ['archive: the seal is not whole: build output is dropped', SRC, "{ whole: true, root: o.scratchDir", "{ whole: false, root: o.scratchDir"],
+  ['archive: low disk: never said', SRC, "return free >= LOW_DISK ? null", "return true ? null"],
+  ['archive: low disk: said at every run', SRC, "if (now - Date.parse(j.at) < 20 * 60 * 60 * 1000) return false;", ""],
+  ['archive: low disk: what was just moved is still named', SRC, ".filter((x) => !gone.includes(x.path))", ""],
+  ['archive: seal: the second look leaves build output out', 'scratch.js', "if (whole || (e.name", "if ((e.name"],
+  ['archive: seal: a second of one name does not go beside the first', 'scratch.js', "for (let n = 2; present(dest); n++)", "for (let n = 2; false; n++)"],
+  ['archive: seal: a half copy a killed run left stays', 'scratch.js', "  if (opts.whole) dropPartials(sealRoot, path.basename(dir));\n", ""],
+  ['archive: seal: the copy is not verified', 'scratch.js', "    await verifySealed(part, plan.files, store, clear);\n", ""],
+  ['archive: seal: empty folders are lost', 'scratch.js', "    for (const d of plan.dirs || []) fs.mkdirSync(path.join(part, ...d.split('/')), { recursive: true });\n", ""],
+  ['archive: settle: what has no seal is not put back', 'scratch.js', "const no = opts.dry ? null : putBack(at, p);", "const no = null;"],
+  ['archive: settle: a dry look acts', 'scratch.js', "const no = opts.dry ? null : putBack(at, p);", "const no = putBack(at, p);"],
+  ['archive: settle: the rest is removed though it is not in the seal', 'scratch.js', "f && f.sha256 === x.sha256 && present(c)", "f && present(c)"],
+  ['archive: settle: the seal\'s own copy is not read', 'scratch.js', " && hashFile(c).sha256 === x.sha256; });", "; });"],
+  ['archive: settle: a running process\'s folder is taken', 'scratch.js', " || (Number(m[2]) !== process.pid && running(Number(m[2])))) continue;", ") continue;"],
+  ['archive: settle: the rest is never removed', 'scratch.js', "      if (!opts.dry) fs.rmSync(at, { recursive: true, force: true });\n", ""],
   // ---- the refusals ----
   ['refusal: D: is allowed', SRC, "if (driveOf(a) === 'D:\\\\') throw new Error(`janitor: refusing ${a}: D: is the USB stick`);", ''],
   ['refusal: a drive root is allowed', SRC, "if (!path.isAbsolute(a) || norm(a) === norm(path.parse(a).root)) throw", 'if (!path.isAbsolute(a)) throw'],
@@ -193,6 +228,7 @@ async function run(dir) {
 async function main() {
   require('./heavy-run.js').hold({ cmd: 'janitor.mutants' });   // ONE HEAVY RUNNER PER TREE
   const onlyAt = process.argv.indexOf('--only'), only = onlyAt > 0 ? Number(process.argv[onlyAt + 1]) : null;
+  const rowsAt = process.argv.indexOf('--rows'), [from, to] = rowsAt > 0 ? process.argv[rowsAt + 1].split('-').map(Number) : [1, Infinity];   // some of the rows, for a run that must be short
   const read = (f) => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/\r\n/g, '\n');
   const control = await (async () => { const d = tree(); try { return await run(d); } finally { fs.rmSync(d, { recursive: true, force: true }); } })();
   console.log(`control (unmutated copy)                                        pass ${control.pass} fail ${control.fail}`);
@@ -200,7 +236,7 @@ async function main() {
   let applied = 0, caught = 0, notApplied = 0;
   // SIDE BY SIDE (D762): each mutant has its own tree and its own sandboxes, so several run at once, half the cores and never over eight
   const one = async ([name, file, anchor, repl], i) => {
-    if (only != null && only !== i + 1) return;
+    if ((only != null && only !== i + 1) || !(i + 1 >= from && i + 1 <= to)) return;
     const src = read(file), hits = src.split(anchor).length - 1, label = `${String(i + 1).padStart(2)} ${name}`.padEnd(100);
     if (hits !== 1) { notApplied++; console.log(`${label} NOT APPLIED (anchor found ${hits} times)`); return; }
     applied++;

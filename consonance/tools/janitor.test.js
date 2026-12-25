@@ -1415,3 +1415,217 @@ test('(e) a sparse file that cannot be asked after keeps the worktree', () => {
     assert.deepEqual(paths(J.plan(s.opts()).classes.e), [w.wt], 'control: when it can be asked, it goes');
   } finally { fs.lstatSync = real; scratch.rm(s.root); }
 });
+
+// ---- D841: THE ARCHIVE. Finished work is moved to the archive drive by itself, whole, and nothing is ever on neither drive. ----
+const filesOf = (d) => { const out = {}; const go = (x) => { for (const e of fs.readdirSync(x, { withFileTypes: true })) { const p = path.join(x, e.name); if (e.isDirectory()) go(p); else out[path.relative(d, p).split(path.sep).join('/')] = fs.readFileSync(p, 'utf8'); } }; go(d); return out; };
+/** A sandbox with its archive there, one idle build folder and one finished lap folder that holds what a seat's seal would drop or pack. */
+function archiveBox(extra = {}) {
+  const s = sandbox(); fs.mkdirSync(s.arch);
+  s.build = target(path.join(s.scr, '.build', 'Q'));
+  s.lap = path.join(s.scr, 'q-d1-out'); put(path.join(s.lap, 'run.log'), 'the figures'); put(path.join(s.lap, 'node_modules', 'x', 'i.js'), 'x'); target(path.join(s.lap, 'target')); fs.mkdirSync(path.join(s.lap, 'empty'));
+  s.o = (x = {}) => s.opts({ free: () => 1e13, ...extra, ...x });
+  age(s.build, 4); age(s.lap, 8);
+  return s;
+}
+const inArchive = (s) => ({ build: path.join(s.arch, '2026-10-10-build-folders', 'Q'), lap: path.join(s.laps, 'q-d1-out') });
+const sealedFiles = (d) => { const f = filesOf(d); delete f['SEAL.json']; return f; };
+const whyKept = (p, d) => Object.entries(p.archiveKept).filter(([, xs]) => xs.some((x) => x.path === d)).map(([w]) => w).join();
+
+test('archive: an idle build folder and a finished lap folder are moved whole, build output and all, and each move is a ledger line before and after', async () => {
+  const s = archiveBox();
+  try {
+    const was = { build: filesOf(s.build), lap: filesOf(s.lap) }, to = inArchive(s);
+    fs.chmodSync(path.join(s.lap, 'run.log'), 0o444);
+    const r = await J.archive(J.plan(s.o()), s.o());
+    assert.deepEqual([r.errors, r.skipped, r.n], [[], [], 2]);
+    assert.deepEqual([fs.existsSync(s.build), fs.existsSync(s.lap)], [false, false]);
+    assert.deepEqual({ build: sealedFiles(to.build), lap: sealedFiles(to.lap) }, was);
+    assert.ok(fs.existsSync(path.join(to.lap, 'empty')));
+    assert.deepEqual(ledger(s).map((l) => Object.keys(l)[1] + ' ' + path.basename(l.archiving || l.archived)), ['archiving q-d1-out', 'archived q-d1-out', 'archiving Q', 'archived Q']);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive: the plan alone moves nothing, and apply() leaves the archive to archive()', () => {
+  const s = archiveBox();
+  try {
+    const p = J.plan(s.o()); J.apply(p, s.o());
+    assert.deepEqual([paths(p.archive), fs.existsSync(s.build), fs.existsSync(s.lap), fs.readdirSync(s.arch)], [[s.build, s.lap].sort(), true, true, []]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive: young ones stay, a build and a lap under 3 days', () => {
+  const s = archiveBox();
+  try {
+    age(s.build, 2.9); age(s.lap, 2.9); const p = J.plan(s.o());
+    assert.deepEqual([p.archive, whyKept(p, s.build), whyKept(p, s.lap)], [[], 'young', 'young']);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive: a folder that is no lap\'s stays: benches, .store, and a name with no seat\'s letter', () => {
+  const s = archiveBox();
+  try {
+    for (const n of ['benches', '.store', '.tools', 'readme-old', 'memory-backup']) { put(path.join(s.scr, n, 'f.txt')); age(path.join(s.scr, n), 90); }
+    assert.deepEqual(paths(J.plan(s.o()).archive), [s.build, s.lap].sort());
+  } finally { scratch.rm(s.root); }
+});
+
+for (const [what, spoil, why] of [
+  ['a lap somebody works in', (s) => ({ paneText: () => `ls ${s.lap}/run.log` }), /live pane/],
+  ['a lap a carry names', (s) => { put(path.join(s.exo, 'pinned', 'Q.md'), 'His ear has not judged it: `C:/x/q-d1-out/index.html`.'); }, /carry/],
+  ['a lap a heavy-run lock is held in', (s) => { put(path.join(s.data, 'heavy-run.lock'), JSON.stringify({ pid: 1, tree: s.lap, token: 't' })); }, /lock/],
+  ['a lap on hold', (s) => { scratch.hold(s.lap, 'evidence'); age(s.lap, 8); }, /hold/],
+  ['a lap with a link inside', (s) => { fs.symlinkSync(s.exo, path.join(s.lap, 'l'), 'junction'); }, /link/],
+  ['a lap with a worktree inside that git knows', (s) => { const w = repoWithWorktree(s, 'home', true); git(w.repo, 'worktree', 'add', '-q', '-b', 'in', path.join(s.lap, 'deep', 'wt')); age(s.lap, 8); }, /git still knows/],
+  ['a lap with a repository of its own', (s) => { git(s.lap, 'init', '-q'); age(s.lap, 8); }, /git still knows/],
+  ['a lap the archive drive has no room for', () => ({ free: () => 20 * 2 ** 30 }), /no room/],
+]) {
+  test('archive: ' + what + ' stays', async () => {
+    const s = archiveBox();
+    try {
+      const x = spoil(s) || {}; const top = new Date(NOW - 8 * DAY); fs.utimesSync(s.lap, top, top);
+      const p = J.plan(s.o(x)); await J.archive(p, s.o(x));
+      assert.match(whyKept(p, s.lap), why); assert.equal(fs.readFileSync(path.join(s.lap, 'run.log'), 'utf8'), 'the figures');
+    } finally { scratch.rm(s.root); }
+  });
+}
+
+test('archive: a build folder a command names stays, and a seat\'s letter alone in a command does not keep one', () => {
+  const s = archiveBox();
+  try {
+    assert.deepEqual(paths(J.plan(s.o({ paneText: () => 'git log q; cd /c/q' })).archive), [s.build, s.lap].sort());
+    assert.match(whyKept(J.plan(s.o({ paneText: () => 'CARGO_TARGET_DIR=C:/scr/.build/Q cargo test' })), s.build), /live pane/);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive: a carry that cannot be read moves nothing, and the rest of the plan stands', () => {
+  const s = archiveBox();
+  try {
+    fs.mkdirSync(path.join(s.exo, 'pinned', 'Q.md'), { recursive: true }); put(path.join(s.tmp, 'jt-AbC123', 'f')); age(path.join(s.tmp, 'jt-AbC123'), 3);
+    const p = J.plan(s.o());
+    assert.deepEqual([p.archive, p.classes.a.length], [[], 1]); assert.ok(p.notes.some((n) => /archive is not run/.test(n)));
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive: nothing is moved while a timing hold stands or the archive is not there, at the plan and at the act, and it is said', async () => {
+  const s = archiveBox();
+  try {
+    const p = J.plan(s.o()), hold = path.join(s.data, 'heavy-run.hold');
+    put(hold, '{}');
+    const q = J.plan(s.o()); assert.equal(q.archive.length, 0); assert.ok(q.notes.some((n) => /heavy-run\.hold/.test(n)));
+    const r = await J.archive(p, s.o()); assert.deepEqual([r.n, r.errors, r.skipped.length], [0, [], 2]); fs.rmSync(hold);
+    fs.rmdirSync(s.arch);
+    const q2 = J.plan(s.o()); assert.equal(q2.archive.length, 0); assert.ok(q2.notes.some((n) => /is not there/.test(n)));
+    assert.equal((await J.archive(p, s.o())).n, 0); assert.equal(fs.existsSync(s.arch), false, 'an absent archive is never made');
+    assert.equal(fs.existsSync(s.lap) && fs.existsSync(s.build), true);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive: a copy that does not agree leaves the folder as it was, leaves no half copy, and is said', async () => {
+  const s = archiveBox();
+  try {
+    const was = filesOf(s.lap), p = J.plan(s.o()); p.archive = p.archive.filter((x) => x.kind === 'lap');
+    const r = await J.archive(p, s.o({ afterCopy: (d) => fs.writeFileSync(path.join(d, 'run.log'), 'the figurez') }));
+    assert.deepEqual([r.n, r.errors.length, filesOf(s.lap), fs.readdirSync(s.laps)], [0, 1, was, []]);
+    assert.match(ledger(s).find((l) => l.not_archived).why, /verify/);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive: a folder written to after the plan, or worked in since, stays', async () => {
+  const s = archiveBox();
+  try {
+    const p = J.plan(s.o()); put(path.join(s.lap, 'late.txt'), 'new'); age(s.lap, 8);
+    const r = await J.archive(p, s.o({ paneText: () => 'ls C:/x/.build/Q' }));
+    assert.deepEqual([r.n, fs.existsSync(path.join(s.lap, 'late.txt')), fs.existsSync(s.build)], [0, true, true]);
+    assert.match(whys(r), /changed since the plan/); assert.match(whys(r), /live pane/);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive: a build output written while the folder is being copied keeps it', async () => {
+  const s = archiveBox();
+  try {
+    const late = path.join(s.lap, 'target', 'debug', 'late.rlib'), p = J.plan(s.o()); p.archive = p.archive.filter((x) => x.kind === 'lap');
+    const r = await J.archive(p, s.o({ afterCopy: () => put(late, 'late') }));
+    assert.deepEqual([r.n, fs.readFileSync(late, 'utf8'), fs.readdirSync(s.laps)], [0, 'late', []]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive: a second folder of a name that went before goes beside it, and neither is lost', async () => {
+  const s = archiveBox();
+  try {
+    await J.archive(J.plan(s.o()), s.o()); put(path.join(s.lap, 'run.log'), 'the second'); age(s.lap, 8);
+    await J.archive(J.plan(s.o()), s.o());
+    assert.deepEqual([fs.readFileSync(path.join(s.laps, 'q-d1-out', 'run.log'), 'utf8'), fs.readFileSync(path.join(s.laps, 'q-d1-out~2', 'run.log'), 'utf8')], ['the figures', 'the second']);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive: a folder that does not fit in the time left is not begun, and a smaller one still goes', async () => {
+  const s = archiveBox();
+  try {
+    const p = J.plan(s.o()); p.archive.find((x) => x.kind === 'build').bytes = 1; const big = p.archive.find((x) => x.kind === 'lap');
+    const r = await J.archive(p, s.o({ began: Date.now() - 50 * 60 * 1000 })); assert.equal(r.n, 0); assert.match(whys(r), /no time left/);
+    const q = J.plan(s.o()); q.archive.find((x) => x.path === big.path).bytes = 1e12;
+    assert.deepEqual((await J.archive(q, s.o())).moved.map((x) => x.path), [s.build]);
+  } finally { scratch.rm(s.root); }
+});
+
+// The three places a kill can fall. DEAD is the id of a process that has ended.
+const DEAD = spawnSync(process.execPath, ['-e', '']).pid;
+test('archive, killed while copying: the folder is whole, and the next run clears the half copy and moves it', async () => {
+  const s = archiveBox();
+  try {
+    const was = filesOf(s.lap); put(path.join(s.laps, 'q-d1-out.partial-' + DEAD, 'run.log'), 'the fig');
+    J.settleArchive(s.o()); await J.archive(J.plan(s.o()), s.o());
+    assert.deepEqual([fs.readdirSync(s.laps).sort(), sealedFiles(inArchive(s).lap)], [['q-d1-out', 'seal.jsonl'], was]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive, killed after the folder was moved aside and before its seal stood: the next run puts it back and moves it', async () => {
+  const s = archiveBox();
+  try {
+    const was = filesOf(s.lap); fs.renameSync(s.lap, s.lap + '.removing-' + DEAD + '-0a1b2c3d');
+    assert.deepEqual(J.settleArchive(s.o(), true).map((x) => x.did), ['put back']); assert.equal(fs.existsSync(s.lap), false, 'a dry look moves nothing');
+    J.settleArchive(s.o()); assert.deepEqual(filesOf(s.lap), was);
+    await J.archive(J.plan(s.o()), s.o()); assert.deepEqual(sealedFiles(inArchive(s).lap), was);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive, killed while the original was being removed: the next run removes the rest, for a lap and for a build', async () => {
+  const s = archiveBox();
+  try {
+    await J.archive(J.plan(s.o()), s.o()); const asides = [s.lap, s.build].map((d) => d + '.removing-' + DEAD + '-0a1b2c3d');
+    put(path.join(asides[0], 'run.log'), 'the figures'); put(path.join(asides[1], 'debug', 'deps', 'a.rlib'), 'y'.repeat(1000));
+    assert.deepEqual(J.settleArchive(s.o()).map((x) => x.did), ['removed', 'removed']);
+    assert.deepEqual(asides.map((d) => fs.existsSync(d)), [false, false]);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive, killed: what is moved aside stays when a file in it is not in the seal, or the seal\'s own copy is damaged, or the process still runs', async () => {
+  const s = archiveBox();
+  try {
+    await J.archive(J.plan(s.o()), s.o()); const aside = s.lap + '.removing-' + DEAD + '-0a1b2c3d', sealed = path.join(inArchive(s).lap, 'run.log');
+    put(path.join(aside, 'run.log'), 'other words'); assert.deepEqual(J.settleArchive(s.o()).map((x) => x.did), ['left']);
+    put(path.join(aside, 'run.log'), 'the figures'); fs.writeFileSync(sealed, 'damaged'); assert.deepEqual(J.settleArchive(s.o()).map((x) => x.did), ['left']);
+    fs.writeFileSync(sealed, 'the figures'); const live = s.lap + '.removing-' + process.ppid + '-0a1b2c3d'; fs.renameSync(aside, live);
+    assert.deepEqual(J.settleArchive(s.o()), []); assert.equal(fs.existsSync(path.join(live, 'run.log')), true);
+  } finally { scratch.rm(s.root); }
+});
+
+test('archive: a seal in the archive comes back whole with unseal, build output too', async () => {
+  const s = archiveBox();
+  try {
+    const was = filesOf(s.lap); await J.archive(J.plan(s.o()), s.o());
+    await scratch.unseal(inArchive(s).lap, s.lap, { root: s.scr }); assert.deepEqual(filesOf(s.lap), was);
+  } finally { scratch.rm(s.root); }
+});
+
+test('low disk: under 60 GB free is one ledger line with the largest folders left, once a day; at 60 GB there is none', () => {
+  const s = archiveBox();
+  try {
+    put(path.join(s.scr, 'q-big', 'f'), 'z'.repeat(9000)); const p = J.plan(s.o()), low = (free, gone) => J.lowDisk(p, s.o({ free: () => free }), gone);
+    assert.equal(low(60 * 2 ** 30), null);
+    const l = low(60 * 2 ** 30 - 1, [s.build]);
+    assert.deepEqual(l.largest.map((x) => x.path), [path.join(s.scr, 'q-big'), s.lap]);
+    assert.deepEqual([J.sayLowDisk(l, s.o()), J.sayLowDisk(l, s.o({ now: NOW + 0.5 * DAY })), J.sayLowDisk(l, s.o({ now: NOW + 0.9 * DAY }))], [true, false, true]);
+    assert.equal(ledger(s).filter((x) => x.low_disk).length, 2);
+  } finally { scratch.rm(s.root); }
+});
