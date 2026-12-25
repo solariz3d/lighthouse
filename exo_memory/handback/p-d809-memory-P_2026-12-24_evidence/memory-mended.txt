@@ -1,0 +1,194 @@
+## the hub open and whole
+  8276.0 MB held by the browser: the page 2228.5, the card's process 5959.6
+  2432.9 MB on the card by the page's own asking: pictures 835.2, targets 1095.6, buffers 502.1; 4669 things, 1 of them buffers of 4 KB or less (0.0 MB)
+  1229.6 MB of arrays in the page (889.9 named below, of it 458.7 a second copy of what the card has), and 309.9 MB of objects
+          made since the opening: 12763 BindGroup, 1420 ShaderModule, 4 RenderPipeline, 987 RenderPipelineAsync
+          the hub's own word: {"small":{"pages":892,"slots":25635,"bytes":40881404},"letGo":132426464,"pictures":{"waiting":33,"waitingBytes":291877680,"bytes":549712120}}
+
+ON THE CARD, MB, by who made it
+   576.0     12 x  picture: world.js:254 (sent by world.js:357)
+   491.4     78 x  target: kit/shadow.js:93 < kit/index.js < areas/index.js < outside/desert.js
+   407.8      9 x  target: world.js:726
+   101.5      9 x  picture: not seen being made; sent by world.js:357 (sent by world.js:357)
+    80.0      2 x  target: hub/sun_shadow.js:42 < hub/sun.js < themes/solar_carpark.js < world.js
+    60.0      7 x  target: themes/solar_carpark.js:90 < world.js
+    53.7    492 x  buffer: outside/land.js:86 < outside/landdraw.js < outside/desert.js < world.js (sent by cardpool.js:50 < world.js)
+    47.1    754 x  buffer: cardpool.js:46 < world.js
+    45.7    349 x  buffer: world.js:254 (sent by cardpool.js:50 < world.js)   [page keeps 45.7]
+    32.3    224 x  buffer: outside/landdraw.js:98 < outside/desert.js < world.js < themes/solar_carpark.js (sent by cardpool.js:50 < world.js)   [page keeps 19.8]
+    32.0      1 x  picture: areas/dam/wall.js:15 < areas/dam/index.js < areas/index.js < outside/desert.js (sent by upload.js:73)   [page keeps 24.0]
+    27.2    360 x  buffer: outside/landdraw.js:243 < outside/desert.js (sent by cardpool.js:50 < world.js < loop.js)
+    26.9     59 x  buffer: hub/garden_leaf.js:134 < hub/garden.js < themes/solar_carpark.js < world.js (sent by cardpool.js:50 < hub/sun_shadow.js < hub/sun.js < themes/solar_carpark.js)   [page keeps 26.9]
+    21.7     14 x  buffer: kit/green.js:64 < kit/index.js < areas/stops/parts.js < props/index.js (sent by cardpool.js:50 < world.js)   [page keeps 21.7]
+    21.1      2 x  target: world.js:568
+    20.0      2 x  target: kit/shadow.js:93 < kit/index.js < areas/cliffs/index.js < areas/index.js
+    17.5      2 x  buffer: kit/pack.js:55 < kit/index.js < roadside/ring/beds.js < roadside/ring/index.js (sent by cardpool.js:50 < kit/shadow.js < kit/index.js < roadside/ring/index.js)   [page keeps 17.5]
+    16.0      5 x  buffer: kit/green.js:64 < kit/index.js < areas/stops/parts.js < areas/stops/index.js (sent by cardpool.js:50 < world.js)   [page keeps 16.0]
+    13.4    118 x  buffer: hub/garden_leaf.js:134 < hub/garden.js < themes/solar_carpark.js < world.js (sent by cardpool.js:50 < themes/solar_carpark.js < world.js)   [page keeps 13.4]
+    13.4      1 x  buffer: kit/green.js:64 < kit/index.js < areas/stops/parts.js < areas/town_streets/index.js (sent by cardpool.js:50 < world.js)   [page keeps 13.4]
+    10.7      1 x  picture: upload.js:73
+    10.2    205 x  buffer: kit/place.js:47 (sent by cardpool.js:50 < world.js)   [page keeps 10.2]
+     9.4      1 x  picture: themes/og.js:140 < world.js
+     9.4      1 x  picture: world.js:568
+     9.0      1 x  target: outside/landdraw.js:27 < outside/desert.js < world.js < themes/solar_carpark.js (sent by themes/solar_carpark.js:90 < world.js)   [page keeps 9.0]
+     8.7    172 x  buffer: kit/place.js:47 (sent by cardpool.js:50 < kit/shadow.js < kit/index.js < areas/index.js)   [page keeps 8.7]
+     8.0     70 x  buffer: farcars.js:43 (sent by cardpool.js:50 < world.js)   [page keeps 8.0]
+     7.8     30 x  buffer: areas/farms/index.js:89 < areas/index.js < outside/desert.js (sent by cardpool.js:50 < world.js)   [page keeps 7.8]
+     7.1     10 x  buffer: kit/shadow.js:42 < areas/dam/index.js < areas/index.js < outside/desert.js (sent by cardpool.js:50 < world.js)   [page keeps 7.1]
+     6.5     23 x  buffer: kit/pack.js:55 < kit/index.js < areas/nuclear/far.js < areas/nuclear/index.js (sent by cardpool.js:50 < world.js)   [page keeps 6.5]
+     6.1      3 x  buffer: kit/shadow.js:42 < areas/farms/index.js < areas/index.js < outside/desert.js (sent by cardpool.js:50 < world.js)   [page keeps 6.1]
+     5.5      7 x  buffer: hub/shell_geo.js:27 < hub/shell.js < themes/solar_carpark.js < world.js (sent by cardpool.js:50 < themes/solar_carpark.js < world.js)   [page keeps 5.5]
+     5.3      1 x  picture: areas/farms/leaves.js:25 < roadside/ring/beds.js (sent by world.js:584)   [page keeps 4.0]
+     5.3      1 x  picture: hub/garden_wild_grow.js:78 < hub/garden_wild.js < outside/desert.js < world.js (sent by themes/solar_carpark.js:90 < world.js)   [page keeps 4.0]
+     4.3      3 x  buffer: kit/shadow.js:42 < areas/nuclear/index.js < areas/index.js < outside/desert.js (sent by cardpool.js:50 < world.js)   [page keeps 4.3]
+     4.0      1 x  picture: themes/solar_carpark.js:90 < world.js
+     4.0      3 x  buffer: kit/green.js:64 < kit/index.js < areas/stops/parts.js < areas/gooseneck/index.js (sent by cardpool.js:50 < world.js)   [page keeps 4.0]
+     3.8     11 x  buffer: kit/pack.js:55 < kit/index.js < areas/farms/far.js < areas/farms/index.js (sent by cardpool.js:50 < world.js)   [page keeps 3.8]
+     3.8     11 x  buffer: areas/farms/farplants.js:81 < areas/farms/far.js < areas/farms/index.js < areas/index.js (sent by cardpool.js:50 < world.js)   [page keeps 3.8]
+     3.7     59 x  buffer: cardpool.js:46 < themes/solar_carpark.js < world.js
+     3.5     62 x  buffer: areas/aqueduct/mesh.js:39 < areas/farms/index.js < areas/index.js < outside/desert.js (sent by cardpool.js:50 < world.js)   [page keeps 3.5]
+     3.5      1 x  target: themes/og.js:140 < world.js
+     3.5     48 x  buffer: roadside/index.js:69 < outside/desert.js (sent by cardpool.js:50 < world.js < loop.js)   [page keeps 3.5]
+     3.5     59 x  buffer: outside/landdraw.js:240 < outside/desert.js (sent by cardpool.js:50 < world.js < loop.js)
+     3.4      7 x  buffer: hub/shell_geo.js:27 < hub/shell.js < themes/solar_carpark.js < world.js (sent by cardpool.js:50 < hub/sun_shadow.js < hub/sun.js < themes/solar_carpark.js)   [page keeps 3.4]
+     3.3     94 x  buffer: areas/aqueduct/mesh.js:39 < areas/aqueduct/index.js < areas/dam/index.js < areas/index.js (sent by cardpool.js:50 < world.js)   [page keeps 3.3]
+     3.3     30 x  buffer: outside/land.js:86 < outside/landdraw.js < outside/desert.js < world.js (sent by cardpool.js:50 < themes/solar_carpark.js < world.js)
+     3.1     49 x  buffer: cardpool.js:46 < kit/shadow.js < kit/index.js < areas/index.js
+     2.9     19 x  buffer: kit/pack.js:55 < kit/index.js < areas/cliffs/far.js < areas/cliffs/index.js (sent by cardpool.js:50 < world.js)   [page keeps 2.9]
+     2.9     46 x  buffer: areas/aqueduct/mesh.js:39 < areas/farms/index.js < areas/index.js < outside/desert.js (sent by cardpool.js:50 < kit/shadow.js < kit/index.js < areas/index.js)   [page keeps 2.9]
+     2.8     12 x  buffer: kit/pack.js:55 < kit/index.js < areas/solartower/far.js < areas/solartower/block.js (sent by cardpool.js:50 < world.js)   [page keeps 2.8]
+     2.7     48 x  buffer: areas/aqueduct/mesh.js:39 < areas/dam/index.js < areas/index.js < outside/desert.js (sent by cardpool.js:50 < world.js)   [page keeps 2.7]
+     2.7      2 x  picture: assets/kit/concrete_c.dds < kit/surface.js:59 (sent by upload.js:73)   [page keeps 2.7]
+     2.7      2 x  picture: assets/kit/concrete_n.dds < kit/surface.js:59 (sent by upload.js:73)   [page keeps 2.7]
+     2.7      2 x  picture: assets/kit/gravel_c.dds < kit/surface.js:59 (sent by upload.js:73)   [page keeps 2.7]
+     2.7      1 x  picture: assets/props/painter.dds < kit/surface.js:59 (sent by upload.js:73)   [page keeps 2.7]
+     2.6      8 x  buffer: kit/shadow.js:42 < kit/index.js < areas/dam/index.js < areas/index.js (sent by cardpool.js:50 < world.js)   [page keeps 2.6]
+     2.3     21 x  buffer: outside/land.js:86 < outside/landdraw.js < outside/desert.js < themes/solar_carpark.js (sent by cardpool.js:50 < world.js)
+     2.3      8 x  buffer: kit/pack.js:55 < kit/index.js < areas/solarfarm/far.js < areas/solarfarm/index.js (sent by cardpool.js:50 < world.js)   [page keeps 2.3]
+     2.2     51 x  buffer: kit/place.js:46 (sent by cardpool.js:50 < kit/shadow.js < kit/index.js < areas/index.js)   [page keeps 2.2]
+   137.2  in 226 smaller rows
+
+ON THE CARD, MB, by kind and size
+   426.7      5 x  picture: 4096x4096 rgba8unorm-srgb
+   320.0     20 x  target: 2048x2048 depth32float
+   128.0      6 x  picture: 2048x2048 rgba8unorm-srgb
+   112.5      1 x  target: 2560x1440 rgba16float x4 samples output-msaa
+    80.0     20 x  target: 2048x2048 r8unorm
+    72.0      2 x  target: 3072x3072 depth32float
+    64.0      3 x  picture: 4096x4096 bc3-rgba-unorm-srgb
+    64.0      1 x  target: 4096x4096 depth32float
+    60.0     15 x  target: 1024x1024 depth32float
+    56.3      1 x  target: 2560x1440 rgba8unorm x4 samples normal-msaa
+    56.3      1 x  target: 2560x1440 rgba8unorm x4 samples metalrough-msaa
+    56.3      1 x  target: 2560x1440 rgba8unorm x4 samples refl-msaa
+    56.3      1 x  target: 2560x1440 depth24plus x4 samples depth
+    46.7     35 x  picture: 1024x1024 bc7-rgba-unorm-srgb   [page keeps 46.7]
+    32.0      1 x  picture: 4096x1536 rgba8unorm   [page keeps 24.0]
+    28.1      1 x  target: 2560x1440 rgba16float output
+    28.0     21 x  picture: 1024x1024 bc3-rgba-unorm   [page keeps 28.0]
+    21.3      1 x  picture: 2048x2048 rgba8unorm
+    20.8      1 x  picture: 4026x1018 rgba8unorm-srgb
+    18.0      2 x  target: 3072x3072 r8unorm
+    16.0      1 x  target: 4096x4096 r8unorm
+    16.0      3 x  picture: 1024x1024 rgba8unorm-srgb
+    15.0     15 x  target: 1024x1024 r8unorm
+    14.1      1 x  target: 2560x1440 rgba8unorm normal
+    14.1      1 x  target: 2560x1440 rgba8unorm metalrough
+    14.1      1 x  target: 2560x1440 rgba8unorm refl
+    14.1      1 x  target: 2560x1440 depth24plus depthBuffer
+    10.7      1 x  picture: 1024x2048 rgba8unorm-srgb
+    10.7      2 x  picture: 1024x1024 rgba8unorm   [page keeps 8.0]
+     9.4      1 x  picture: 1280x720 rgba16float
+     9.4      1 x  picture: 1280x720 rgba16float SSRNode.Blur
+     9.0      1 x  target: 1537x1537 rg16float   [page keeps 9.0]
+     7.0      1 x  target: 1280x720 rgba16float SSRNode.SSR
+     4.0      4 x  target: 512x512 depth32float
+     4.0      1 x  picture: 256x256x6 rgba16float PMREM
+     3.5      1 x  target: 1280x720 depth24plus
+     2.7      1 x  picture: 2048x2048 bc1-rgba-unorm-srgb   [page keeps 2.7]
+     2.0      1 x  picture: 2048x1024 bc7-rgba-unorm-srgb   [page keeps 2.0]
+     2.0      6 x  picture: 256x256 rgba8unorm   [page keeps 1.3]
+     1.1      1 x  target: 1088x1088 r8unorm   [page keeps 1.1]
+     1.1      2 x  target: 384x384 depth32float
+     1.0      4 x  target: 512x512 r8unorm
+     0.6      1 x  target: 533x300 rgba8unorm   [page keeps 0.6]
+     0.5      1 x  picture: 1024x512 bc7-rgba-unorm-srgb   [page keeps 0.5]
+     0.4      1 x  target: 768x128 rgba8unorm   [page keeps 0.4]
+     0.3      1 x  picture: 256x256 rgba8unorm-srgb
+     0.3      2 x  target: 384x384 r8unorm
+     0.2      1 x  target: 160x160 rgba16float
+     0.1    111 x  picture: 16x16 rgba8unorm-srgb
+     0.1      2 x  target: 64x64 rgba32float   [page keeps 0.1]
+     0.1      1 x  target: 640x48 rgba8unorm   [page keeps 0.1]
+     0.1      1 x  target: 1460x3 rgba32float   [page keeps 0.1]
+     0.1      1 x  target: 128x128 rgba8unorm
+     0.0      1 x  target: 111x76 rgba8unorm   [page keeps 0.0]
+     0.0      2 x  target: 256x1 rgba32float
+     0.0     35 x  picture: 4x4 rgba8unorm-srgb
+     0.0      4 x  picture: 16x16 bc3-rgba-unorm-srgb
+     0.0      1 x  target: 16x16 rg16float DFG_LUT
+     0.0      1 x  picture: 4x4 bc1-rgba-unorm-srgb
+     0.0      1 x  target: 1x1 rgba8unorm
+
+IN THE PAGE, MB, by who made it
+   126.9   1305 x  array: roadside/index.js:69 < outside/desert.js   [3.5 also on the card]
+    53.2    457 x  array: areas/stops/parts.js:122 < areas/stops/index.js < areas/index.js < outside/desert.js   [0.5 also on the card]
+    51.8    816 x  array: outside/land.js:63 < outside/desert.js < world.js < themes/solar_carpark.js
+    49.1    395 x  from a worker: world.js:254   [45.7 also on the card]
+    40.3    177 x  array: hub/garden_leaf.js:134 < hub/garden.js < themes/solar_carpark.js < world.js   [40.3 also on the card]
+    32.0      3 x  decoded picture: world.js:110
+    27.4    264 x  array: areas/stops/parts.js:122 < props/index.js < areas/index.js < outside/desert.js
+    24.5    521 x  array: kit/place.js:47   [19.9 also on the card]
+    24.0      1 x  array: areas/dam/wall.js:15 < areas/dam/index.js < areas/index.js < outside/desert.js   [24.0 also on the card]
+    21.7     14 x  array: kit/green.js:64 < kit/index.js < areas/stops/parts.js < props/index.js   [21.7 also on the card]
+    18.0      2 x  array: outside/landdraw.js:27 < outside/desert.js < world.js < themes/solar_carpark.js   [9.0 also on the card]
+    18.0      4 x  array: kit/pack.js:55 < kit/index.js < roadside/ring/beds.js < roadside/ring/index.js   [18.0 also on the card]
+    16.0      5 x  array: kit/green.js:64 < kit/index.js < areas/stops/parts.js < areas/stops/index.js   [16.0 also on the card]
+    14.8     84 x  array: outside/landdraw.js:98 < outside/desert.js < world.js < themes/solar_carpark.js   [9.5 also on the card]
+    14.1      1 x  canvas: world.js:203
+    13.4      1 x  array: kit/green.js:64 < kit/index.js < areas/stops/parts.js < areas/town_streets/index.js   [13.4 also on the card]
+    13.4      4 x  array: areas/solartower/field.js:89 < areas/solartower/index.js < areas/index.js < outside/desert.js
+     9.0      1 x  array: outside/land.js:101 < outside/landdraw.js < outside/desert.js < world.js
+     9.0      1 x  array: outside/landdraw.js:33 < outside/desert.js < world.js < themes/solar_carpark.js
+     9.0     17 x  array: hub/shell_geo.js:27 < hub/shell.js < themes/solar_carpark.js < world.js   [9.0 also on the card]
+     8.8      2 x  array: outside/land.js:61 < outside/desert.js < world.js < themes/solar_carpark.js
+     8.3     13 x  array: kit/shadow.js:42 < areas/dam/index.js < areas/index.js < outside/desert.js   [7.1 also on the card]
+     8.0      1 x  canvas: roadside/skins.js:128 < roadside/index.js < outside/desert.js
+     8.0     70 x  from a worker: farcars.js:43   [8.0 also on the card]
+     7.8     30 x  array: areas/farms/index.js:89 < areas/index.js < outside/desert.js   [7.8 also on the card]
+     7.1      4 x  array: kit/shadow.js:42 < areas/farms/index.js < areas/index.js < outside/desert.js   [6.1 also on the card]
+     7.1     51 x  array: areas/stops/parts.js:122 < areas/town_streets/index.js < areas/index.js < outside/desert.js   [0.3 also on the card]
+     6.9    130 x  array: roadside/index.js:120 < outside/desert.js   [0.1 also on the card]
+     6.5     23 x  array: kit/pack.js:55 < kit/index.js < areas/nuclear/far.js < areas/nuclear/index.js   [6.5 also on the card]
+     6.4    108 x  array: areas/aqueduct/mesh.js:39 < areas/farms/index.js < areas/index.js < outside/desert.js   [6.4 also on the card]
+     5.7      3 x  array: areas/stops/parts.js:127 < props/index.js < areas/index.js < outside/desert.js
+     5.3      5 x  array: hub/garden_wild_grow.js:78 < hub/garden_wild.js < outside/desert.js < world.js   [4.0 also on the card]
+     5.3      5 x  array: areas/farms/leaves.js:25 < roadside/ring/beds.js   [4.0 also on the card]
+     5.0    130 x  array: areas/aqueduct/mesh.js:39 < areas/aqueduct/index.js < areas/dam/index.js < areas/index.js   [5.0 also on the card]
+     5.0      4 x  array: kit/shadow.js:42 < areas/nuclear/index.js < areas/index.js < outside/desert.js   [4.3 also on the card]
+     4.0      3 x  file: assets/kit/gravel_c.dds < kit/surface.js:59   [4.0 also on the card]
+     4.0      3 x  array: kit/green.js:64 < kit/index.js < areas/stops/parts.js < areas/gooseneck/index.js   [4.0 also on the card]
+     3.9     65 x  array: areas/aqueduct/mesh.js:39 < areas/dam/index.js < areas/index.js < outside/desert.js   [3.9 also on the card]
+     3.8     11 x  array: kit/pack.js:55 < kit/index.js < areas/farms/far.js < areas/farms/index.js   [3.8 also on the card]
+     3.8     11 x  array: areas/farms/farplants.js:81 < areas/farms/far.js < areas/farms/index.js < areas/index.js   [3.8 also on the card]
+     3.4     12 x  array: roadside/ring/loop.js:116 < roadside/ring/cars.js   [1.6 also on the card]
+     3.1     81 x  array: kit/place.js:46   [2.6 also on the card]
+     2.9     19 x  array: kit/pack.js:55 < kit/index.js < areas/cliffs/far.js < areas/cliffs/index.js   [2.9 also on the card]
+     2.8     19 x  array: areas/stops/parts.js:122 < props/index.js < areas/north_arch/index.js < areas/index.js
+     2.8     12 x  array: kit/pack.js:55 < kit/index.js < areas/solartower/far.js < areas/solartower/block.js   [2.8 also on the card]
+     2.7      2 x  array: hub/bays.js:83 < themes/solar_carpark.js < world.js   [2.7 also on the card]
+     2.7      2 x  file: assets/kit/asphalt_c.dds < kit/surface.js:59   [2.7 also on the card]
+     2.7      2 x  file: assets/kit/sandstone_c.dds < kit/surface.js:59   [2.7 also on the card]
+     2.7      2 x  file: assets/kit/concrete_c.dds < kit/surface.js:59   [2.7 also on the card]
+     2.7      2 x  file: assets/kit/gravel_n.dds < kit/surface.js:59   [2.7 also on the card]
+     2.7      2 x  file: assets/kit/asphalt_n.dds < kit/surface.js:59   [2.7 also on the card]
+     2.7      2 x  file: assets/kit/concrete_n.dds < kit/surface.js:59   [2.7 also on the card]
+     2.7      1 x  file: assets/props/painter.dds < kit/surface.js:59   [2.7 also on the card]
+     2.6     10 x  array: areas/grandstand/floor.js:43 < areas/grandstand/index.js < areas/index.js < outside/desert.js   [0.3 also on the card]
+     2.6      8 x  array: kit/shadow.js:42 < kit/index.js < areas/dam/index.js < areas/index.js   [2.6 also on the card]
+     2.4     34 x  array: hub/materials.js:24 < hub/bays.js < themes/solar_carpark.js < world.js
+     2.3      8 x  array: kit/pack.js:55 < kit/index.js < areas/solarfarm/far.js < areas/solarfarm/index.js   [2.3 also on the card]
+     2.2      8 x  array: kit/shadow.js:42 < areas/solartower/block.js < areas/solartower/index.js < areas/index.js   [1.9 also on the card]
+     2.0      1 x  file: assets/sky/milkyway.dds < kit/surface.js:59 < outside/stars_draw.js < outside/desert.js < world.js   [2.0 also on the card]
+     1.9     34 x  array: areas/stops/parts.js:122 < props/index.js < areas/cinema/index.js < areas/index.js
+   131.2  in 234 smaller rows

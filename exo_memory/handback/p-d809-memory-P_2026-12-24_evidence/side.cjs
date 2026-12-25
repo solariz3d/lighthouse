@@ -1,0 +1,11 @@
+// the roadside's arrays, by what they are and what in them is needed: side.cjs <checkout>
+const R=process.argv[2]+'/app/',T=require(R+'vendor/three/build/three.webgpu.js'),N=require(R+'home/world/outside/network.js'),{JOINS}=require(R+'home/world/hub/roads_joins.js'),S=require(R+'home/world/roadside/index.js');
+const land=require(R+'test/landfile.js').openedLand(),roads=[...N.ROADS,...JOINS],mats=new Proxy({},{get:()=>new T.MeshBasicMaterial()});let mark=null;try{mark=require(R+'home/world/roadside/skins.js').markOf||null;}catch(e){console.log('no mark',e.message);}
+const t0=performance.now();const run=(it)=>{for(;;){const s=it.next();if(s.done)return s.value;}};const got=run(S.gather({land,roads,mark}));const t1=performance.now();const made=S.stand(got,mats);console.log('gather s',((t1-t0)/1000).toFixed(1),'stand s',((performance.now()-t1)/1000).toFixed(1),'meshes',made.group.children.length);
+const by=new Map(),add=(k,b,x)=>{const r=by.get(k)||{mb:0,small:0,same:0,n:0};r.mb+=b;r.n++;r.small+=x.small||0;r.same+=x.same||0;by.set(k,r);};const seen=new Set();
+for(const o of made.group.children){const g=o.geometry,lv=/ near$/.test(o.name)?'near':/ far$/.test(o.name)?'far':'glow',mat=o.name.replace(/^roadside-(\w+).*/,'$1'),pts=g.attributes.position.count;
+ if(!seen.has(g.index.array.buffer)){seen.add(g.index.array.buffer);add(`${lv} index`,g.index.array.buffer.byteLength,{small:pts<65536&&g.index.array.BYTES_PER_ELEMENT===4?g.index.array.byteLength/2:0});add(`= ${lv} ${mat}`,g.index.array.buffer.byteLength,{});}
+ for(const k in g.attributes){const a=g.attributes[k],A=a.array,w=a.itemSize;if(seen.has(A.buffer))continue;seen.add(A.buffer);let same=true;for(let i=w;i<A.length&&same;i++)if(A[i]!==A[i%w])same=false;add(`${lv} ${k} ${A.constructor.name}x${w}`,A.buffer.byteLength,{same:same?A.byteLength:0});add(`= ${lv} ${mat}`,A.buffer.byteLength,{});}}
+for(const [k,r] of [...by].sort((a,b)=>b[1].mb-a[1].mb))console.log((r.mb/1048576).toFixed(1).padStart(7),k,r.small?'half to go if 16 bits: '+(r.small/1048576).toFixed(1):'',r.same?'one value all through: '+(r.same/1048576).toFixed(1):'','x'+r.n);
+
+console.log('ALL MB',([...seen].reduce((n,b)=>n+b.byteLength,0)/1048576).toFixed(1));
