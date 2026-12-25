@@ -1,0 +1,25 @@
+globalThis.self=globalThis; const err=console.error, warn=console.warn; console.error=console.warn=()=>{};
+import {createRequire} from 'node:module'; const req=createRequire('C:/consonance-scratch/e-d801-dishes/app/test/x.js');
+const A='file:///C:/consonance-scratch/e-d801-dishes/app/', W=A+'home/world/';
+const THREE=await import(A+'vendor/three/build/three.webgpu.js');
+const LAND=await import(W+'outside/land.js'),D=await import(W+'outside/landdraw.js'),G=await import(W+'hub/garden_wild.js'),P=await import(W+'outside/plant.js'),M=await import(W+'outside/made.js');
+const {landBytes}=req('./landfile.js'); const {hubSizes}=await import(W+'hub/sizes.js'),R=await import(W+'ringlayout.js');
+const ground=await import(W+'outside/ground.js');
+const mouthsHere=M.mouthsHere||ground.mouthsHere||LAND.mouthsHere, groundOf=ground.groundOf||M.groundOf;
+const mouths=mouthsHere(),land=LAND.parseLand(landBytes(),mouths),plant=P.plantAt();
+const SEED=51,KEEP=90; const kept=M.firstOf({land,seed:SEED,keep:KEEP,mouths}).kept; const {river,list,tiles:shapes}=kept,{taken}=groundOf({river});
+const group=new THREE.Group(),tiles=[],one=()=>1; const inFence=(x,z)=>Math.hypot(x-plant.x,z-plant.z)<plant.r+27;
+const stands=(x,z)=>!inFence(x,z)&&(Math.hypot(x,z)>LAND.PATH.r1||Math.abs(LAND.pathOff(x,z))>LAND.PATH.half+1.5)&&land.normalAt(x,z)[1]>0.9&&!taken(x,z);
+const wild=G.wildPlants({seed:SEED,keep:KEEP,list,stands,land,yAt:(x,z)=>land.at(x,z),light:{U:{toSun:new THREE.Vector3(0,1,0)},lit:one,fog:one,shadeOf:one,skin:one},basic:()=>new THREE.MeshBasicNodeMaterial(),group,tiles,geos:[],owned:[]});
+const mat=new THREE.MeshBasicNodeMaterial(),drawn=D.drawTiles({land,mat,mouthMat:mat,mouths,shapes}); group.add(drawn.group);
+const least=new Map();for(const t of tiles){const b=least.get(t.im.material);if(!b||t.idx.length<b.idx.length)least.set(t.im.material,t);} for(const t of tiles)t.im.frustumCulled=least.get(t.im.material)!==t;
+group.updateMatrixWorld(true);
+const N=14,S=hubSizes(N),cam=new THREE.PerspectiveCamera(30,16/9,0.1,9000),fr=new THREE.Frustum(),PM=new THREE.Matrix4();
+console.log('meshes',group.children.length,'far tiles',tiles.length);
+const plain=(n)=>n.replace(/[-_]?-?\d+(\.\d+)?(_-?\d+)*/g,'');
+const tot=[];
+for(let me=0;me<N;me++){const f=R.frameAt(S.bays[me],N,S.rr);cam.position.set(...R.toWorld(f,R.CAM_LOCAL));cam.lookAt(...R.toWorld(f,R.TARGET_LOCAL));cam.updateMatrixWorld(true);cam.updateProjectionMatrix();
+ if(me===0)for(const o of group.children)if(o.material&&o.material.name==="wild-green-far")o.onBeforeRender(null,null,cam); drawn.look(cam.position); wild.look(cam); fr.setFromProjectionMatrix(PM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse),cam.coordinateSystem);
+ const c={};const add=(k,e)=>{const a=c[k]||(c[k]=[0,0]);a[0]++;if(e)a[1]++;};
+ group.traverse((o)=>{if(!o.isMesh||!o.visible)return;if(o.frustumCulled&&!fr.intersectsObject(o))return;let e=false; if(o.onBeforeRender)o.onBeforeRender(null,null,cam); const g=o.geometry; if(g.drawRange.count===0)e=true; if(/^wild-near/.test(o.name)&&o.count===1&&o.instanceMatrix.array[0]===0&&o.instanceMatrix.array[1]===0&&o.instanceMatrix.array[2]===0)e=true; add(plain(o.name),e);});
+ const s=Object.values(c).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]); tot.push(s); if(me===0||me===7)console.log('car',me,JSON.stringify(c)); console.log('car',me,'draws',s[0],'empty',s[1]);}
