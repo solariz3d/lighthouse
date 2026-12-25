@@ -1,0 +1,13 @@
+hub day1-A median 4 mean 3.97 own 3.6 draws 678 | median 4 mean 3.99 own 3.6 draws 678
+hub day2-B median 4 mean 3.98 own 3.5 draws 656 | median 4 mean 3.97 own 3.5 draws 656
+hub day3-B median 4 mean 3.98 own 3.5 draws 656 | median 4 mean 3.99 own 3.5 draws 656
+hub day4-A median 4 mean 4.01 own 3.3 draws 678 | median 4 mean 3.97 own 3.6 draws 678
+gate day1-A median 2.8 mean 2.86 own 2.7 draws 579 | median 2.9 mean 2.91 own 2.7 draws 587
+gate day2-B median 2.7 mean 2.72 own 2.5 draws 534 | median 2.7 mean 2.74 own 2.6 draws 542
+gate day3-B median 2.7 mean 2.73 own 2.5 draws 534 | median 2.7 mean 2.77 own 2.6 draws 542
+gate day4-A median 2.8 mean 2.83 own 2.7 draws 579 | median 2.8 mean 2.88 own 2.7 draws 587
+drive day1-A median 3.7 mean 3.78 own 3.6 draws 856 | median 3.7 mean 3.79 own 3.6 draws 856
+drive day2-B median 3.5 mean 3.5 own 3.3 draws 782 | median 3.5 mean 3.5 own 3.3 draws 782
+drive day3-B median 3.5 mean 3.52 own 3.3 draws 782 | median 3.5 mean 3.52 own 3.3 draws 782
+drive day4-A median 3.7 mean 3.75 own 3.5 draws 856 | median 3.7 mean 3.75 own 3.5 draws 856
+gate, new, most draws: desert / desert-land 126; desert / wild-bursage 28; desert / wild-creosote 26; desert / wild-grass 18; desert / wild-joshua 16; desert / desert-land-far 12; desert / aqueduct-far-concrete 10; desert / cliffs-far- 10; hub-roof 9; desert / aqueduct-far-glass 7; road: rim road 7; desert / area-farms 6; desert / motel-stops-neon 6; desert / desert-river 6
