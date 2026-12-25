@@ -93,6 +93,15 @@ test('drawing-over-road: from above, the built road dark, the lines in colour, t
   assert.ok(like(p.at(200, 260), [45, 45, 50]), 'the road, dark: ' + p.at(200, 260)); assert.ok(like(p.at(80, 300), [250, 40, 40]), 'the line west of it, on the left: ' + p.at(80, 300)); assert.ok(like(p.at(80, 100), [0, 235, 255]), 'the drawing over it, in the north: ' + p.at(80, 100));
   assert.ok(!like(p.at(320, 300), [250, 40, 40], 60));
 });
+test('line-on-the-drawing: the lines lie on the drawing itself, each beside its stroke; what is no drawing is refused', async () => {
+  // 100 by 100 pixels of 2 m, white, a red stroke down the picture at 30 pixels across: x = 100 - 2 * 30 = 40
+  const { save } = require('./picture.js'), px = new Uint8Array(30000).fill(255); for (let j = 0; j < 100; j++) for (let i = 28; i <= 32; i++) px.set([250, 0, 0], 3 * (j * 100 + i)); save(path.join(base, 'his.png'), { W: 100, H: 100, px });
+  const ties = [[0, 0, 100, 100], [50, 50, 0, 0], [90, 20, -80, 60]], drawn = put('his.json', { picture: 'his.png', ties }), lines = put('mine.json', { spur: [[70, -80], [70, 80]] });
+  const r = await use({ job: 'picture', drawn, lines, size: '400x400', marks: '0' }), p = r.px('picture.png'), across = (x) => Math.round((100 - x) / 198 * p.W); assert.match(r.said, /cyan: spur, 160 m/); assert.match(r.said, /2\.00 m a pixel of its own/);
+  assert.ok(like(p.at(across(40), 200), [250, 0, 0]), 'the stroke: ' + p.at(across(40), 200)); assert.ok(like(p.at(across(70), 200), [0, 235, 255]), 'the line west of it: ' + p.at(across(70), 200)); assert.ok(like(p.at(across(-60), 40), [255, 255, 255]), 'bare paper: ' + p.at(across(-60), 40)); assert.ok(like(p.at(across(0), 200), [45, 45, 50]), 'the built road: ' + p.at(across(0), 200));
+  const no = (set, why) => assert.rejects(use({ job: 'picture', ...set }), (e) => { assert.match(e.message, why); assert.ok(e.refused, e.stack); return true; });
+  await no({ drawn: put('bare.json', { ties }) }, /names no picture/); await no({ drawn: put('gone.json', { ties, picture: 'gone.png' }) }, /is not there/); await no({ drawn: put('jpg.json', { ties, picture: put('a.jpg', 'x'.repeat(50)) }) }, /is not a png/); await no({ drawn, eye: '0,120,-280 to 0,10,0' }, /seen from above/);
+});
 test('slant-view: from an eye in the air, sky over land, and the road that is asked for in colour', async () => {
   const r = await use({ job: 'picture', eye: '0,120,-280 to 0,10,0', lens: '24', line: 'the new road', size: '400x240' }), p = r.px('picture.png'); assert.match(r.said, /red: the new road/);
   assert.ok(like(p.at(200, 4), [141, 171, 200], 4), 'sky: ' + p.at(200, 4)); let red = 0; for (let y = 60; y < 240; y++) if (like(p.at(200, y), [250, 40, 40])) red++; assert.ok(red > 40, 'red ' + red);

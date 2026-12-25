@@ -7,6 +7,7 @@
     "can a car leave the map, flood fill, closed canyon, escape, gap in the wall",
     "map from above, bird's eye, aerial, top-down plan, terrain sketch",
     "lay a drawn line over the built road, compare a drawing with what was built",
+    "my line on top of his sketch, overlay a road on a hand-drawn map, screenshot as the background",
     "try a cut or a fill before baking the land",
     "turn a line drawn on a screenshot into metres, trace",
     "is the river seen from the road, line of sight, what hides the view, viewshed"
@@ -39,7 +40,7 @@
       "like": "file"
     },
     "box": {
-      "what": "heights and picture: x from,x to,z from,z to in metres, the smaller first. A picture without one shows the whole land, or with eye 1500 m each way round what it looks at in fine detail and the rest coarser"
+      "what": "heights and picture: x from,x to,z from,z to in metres, the smaller first. A picture without one shows the whole land, or the whole drawing, or with eye 1500 m each way round what it looks at in fine detail and the rest coarser"
     },
     "step": {
       "what": "metres between heights; else 100 in heights, and in a picture what makes some 400,000 points of the box"
@@ -100,7 +101,7 @@
       "what": "flood: names out of lines, with ; between, to stand as walls 45 m to each side: would it be closed with these?"
     },
     "drawn": {
-      "what": "fit: a .json { ties: [[across, down, x, z], ...], lines: { name: [[across, down], ...] } }: pixels of the picture, counted from its top left; a tie is a pixel whose place in metres you know, two or more, far apart",
+      "what": "fit and picture: a .json { ties: [[across, down, x, z], ...], lines: { name: [[across, down], ...] }, picture: a png }: pixels of a north-up drawing, counted from its top left; a tie is a pixel whose place in metres you know, two or more, far apart. fit takes ties and lines. picture takes ties and picture (a path, or one beside the .json), and lays the roads and your lines on that drawing in place of the land: is every stroke of it a road?",
       "like": "file"
     },
     "sees": {
@@ -203,6 +204,18 @@
         "over": "drawn lines"
       },
       "job": "p-l405-rim-B_2026-12-24.md: the map from above, before and after"
+    },
+    {
+      "id": "line-on-the-drawing",
+      "what": "the roads and a planned line laid on somebody's drawing itself, stroke beside stroke",
+      "set": {
+        "job": "picture",
+        "checkout": "worktree",
+        "drawn": "the drawing and its ties",
+        "lines": "planned lines",
+        "box": "-5400,-1400,-2200,700"
+      },
+      "job": "packet_l406_flat_2026-12-25.md: five seats lay their cleaned lines over his drawing before they touch rock"
     },
     {
       "id": "slant-view",

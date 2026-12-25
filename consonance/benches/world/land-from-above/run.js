@@ -7,11 +7,11 @@ const { refuse } = require('../../lib/tree.js');
 const heavy = require('../../../tools/heavy-run.js');
 const { dataDir } = require('../../../tools/state-manifest.js');
 const { openLand, readLines, readJson, lineOf, pointAt, walk, nearLine, dist } = require('./open.js');
-const { grid, light, shoot, save } = require('./picture.js');
+const { grid, light, shoot, save, read } = require('./picture.js');
 
 const OWN = {   // the settings each job reads; any other is refused, so a wrong hope is seen at once
   heights: ['box', 'step'], profile: ['lines', 'line', 'smooth', 'every', 'side', 'above'], flood: ['lines', 'walls', 'smooth', 'climb', 'cell', 'from', 'least'],
-  picture: ['box', 'step', 'lines', 'line', 'over', 'smooth', 'eye', 'lens', 'size', 'marks'], fit: ['drawn'],
+  picture: ['box', 'step', 'lines', 'line', 'over', 'drawn', 'smooth', 'eye', 'lens', 'size', 'marks'], fit: ['drawn'],
   sight: ['lines', 'line', 'smooth', 'every', 'sees', 'up', 'aside', 'within'],
 };
 const MOST = 4e6;   // points of a grid: more takes too long
@@ -171,25 +171,35 @@ function eyeOf(text, world) {
   const under = world.at(eye[0], eye[2]) - eye[1]; if (under > -1) throw refuse('the eye stands in the ground, which is ' + one(world.at(eye[0], eye[2])) + ' m high at ' + xz([eye[0], eye[2]]) + '; it needs more than that');
   return { eye, at };
 }
+/** Somebody's drawing as the ground of a picture from above: a png, north up, and the pixels of it whose place is known. -> { box, k, tint(grid) } */
+function paperOf(file, half) {
+  const J = readJson(file, 'drawn'); if (!J || typeof J.picture !== 'string') throw refuse('drawn names no picture: in this job it is a .json { "picture": a png with north up, "ties": [[across, down, x, z], ...] }');
+  const at = path.resolve(path.dirname(file), J.picture); if (!fs.existsSync(at)) throw refuse('drawn names a picture that is not there: ' + at);
+  const png = read(at), { k, place, off } = fitTies(J.ties), [X, Z] = place([0, 0]), box = [X - k * (png.W - 1), X, Z - k * (png.H - 1), Z].map((v) => Math.max(-half, Math.min(half, v))); if (!(box[1] > box[0] && box[3] > box[2])) throw refuse('by its ties the drawing lies off the land');
+  const tint = (g) => { g.col = new Uint8Array(g.nx * g.nz * 3).fill(120); for (let j = 0; j < g.nz; j++) for (let i = 0; i < g.nx; i++) { const u = (X - g.x0 - i * g.step) / k, v = (Z - g.z0 - j * g.step) / k; if (u >= 0 && v >= 0 && u < png.W && v < png.H) g.col.set(png.at(u, v), 3 * (j * g.nx + i)); } return g; };
+  return { at, box, k, off, tint };
+}
 function picture({ inputs, world, out, log }) {
-  const cam = inputs.eye ? eyeOf(inputs.eye, world) : null; if (inputs.lens && !cam) throw refuse('lens goes with eye; from above, box says how much is seen');
+  const cam = inputs.eye ? eyeOf(inputs.eye, world) : null; if (cam && inputs.drawn) throw refuse('a drawing is seen from above: leave eye out'); if (inputs.lens && !cam) throw refuse('lens goes with eye; from above, box says how much is seen');
   let [W, H] = inputs.size ? String(inputs.size).split('x').map(Number) : cam ? [1800, 1100] : [1700, 1700]; if (!(W >= 100 && W <= 3000 && H >= 100 && H <= 3000)) throw refuse('size is <across>x<down> in pixels, each 100 to 3000, got ' + JSON.stringify(inputs.size));
   W = Math.round(W); H = Math.round(H);
-  const F = world.half, box = inputs.box ? boxOf(inputs.box, F) : cam ? [Math.max(-F, Math.min(F - 200, cam.at[0] - 1500)), Math.min(F, Math.max(200 - F, cam.at[0] + 1500)), Math.max(-F, Math.min(F - 200, cam.at[2] - 1500)), Math.min(F, Math.max(200 - F, cam.at[2] + 1500))] : [-F, F, -F, F];
-  const [x0, x1, z0, z1] = box, dx = x1 - x0, dz = z1 - z0, step = amount(inputs.step, Math.max(1, Math.ceil(Math.sqrt(dx * dz / 4e5) * 2) / 2), 'step', 0.1); if (dx / step * (dz / step) > MOST) throw refuse('step ' + step + ' m is too fine for that box: give a larger step or a smaller box');
+  const F = world.half, paper = inputs.drawn ? paperOf(inputs.drawn, F) : null, box = inputs.box ? boxOf(inputs.box, F) : paper ? paper.box : cam ? [Math.max(-F, Math.min(F - 200, cam.at[0] - 1500)), Math.min(F, Math.max(200 - F, cam.at[0] + 1500)), Math.max(-F, Math.min(F - 200, cam.at[2] - 1500)), Math.min(F, Math.max(200 - F, cam.at[2] + 1500))] : [-F, F, -F, F];
+  const [x0, x1, z0, z1] = box, dx = x1 - x0, dz = z1 - z0, step = amount(inputs.step, Math.max(1, Math.ceil(Math.sqrt(dx * dz / (paper ? 2e6 : 4e5)) * 2) / 2), 'step', 0.1); if (dx / step * (dz / step) > MOST) throw refuse('step ' + step + ' m is too fine for that box: give a larger step or a smaller box');
   if (step > Math.min(dx, dz) / 2) throw refuse('step ' + step + ' m is too coarse for that box');
-  const grids = [light(grid(world.at, box, step))];
+  const grids = [paper ? paper.tint(grid(() => 0, box, step)) : light(grid(world.at, box, step))];
   if (cam) { const far = Math.max(2 * F / 512, step), lap = 2 * far, g = light(grid(world.at, [-F, F, -F, F], far)); g.skip = (x, z) => x > x0 + lap && x < x1 - lap && z > z0 + lap && z < z1 - lap; grids.push(g); }   // the rest of the land, coarser, so there is a horizon
   const first = inputs.line ? chosen(world, inputs.line) : [...world.lines.values()], over = inputs.over ? [...readLines(inputs.over, 'over').values()].map(world.smoothed) : [], top = !cam;
+  const [ONE, TWO] = paper ? [OVER, FIRST] : [FIRST, OVER];   // a hand draws in red: on a drawing the lines are pale, with a dark edge
   const colour = (list) => (i) => list[i % list.length][1], ribbons = [
+    ...(paper ? laid(world, first, () => [15, 15, 15], { bias: 15000, min: 5.5, wide: 10, onTop: true }).map((r) => ({ ...r, w: r.w + 6 })) : []),
     ...laid(world, [...world.roads.values()].filter((r) => !first.includes(r)), () => [45, 45, 50], { bias: top ? 10000 : 6, min: top ? 2.2 : 1.4 }),
-    ...laid(world, first, colour(FIRST), { bias: top ? 20000 : 12, min: 3, wide: 10, onTop: true, lift: 2 }), ...laid(world, over, colour(OVER), { bias: top ? 30000 : 16, min: 1.8, wide: 4, onTop: true, lift: 3 })];
+    ...laid(world, first, colour(ONE), { bias: top ? 20000 : 12, min: 3, wide: 10, onTop: true, lift: 2 }), ...laid(world, over, colour(TWO), { bias: top ? 30000 : 16, min: 1.8, wide: 4, onTop: true, lift: 3 })];
   const marks = amount(inputs.marks, 500, 'marks', 0), labels = []; if (marks > 0 && marks < 10) throw refuse('marks is 0 for none, or 10 metres and up');
-  if (marks) first.forEach((l, i) => { for (let s = 0; s <= l.s[l.s.length - 1]; s += marks) { const [x, z, y] = pointAt(l, s); labels.push({ at: [x, Math.max(y ?? -1e9, world.at(x, z)) + 4, z], c: colour(FIRST)(i), text: String(s) }); } });
+  if (marks) first.forEach((l, i) => { for (let s = 0; s <= l.s[l.s.length - 1]; s += marks) { const [x, z, y] = pointAt(l, s); labels.push({ at: [x, Math.max(y ?? -1e9, world.at(x, z)) + 4, z], c: colour(ONE)(i), text: String(s) }); } });
   const k = Math.max(dx / W, dz / H); if (top) { W = Math.max(1, Math.round(dx / k)); H = Math.max(1, Math.round(dz / k)); }
   save(path.join(out, 'picture.png'), shoot({ grids, ribbons, labels, ...(cam ? { ...cam, lens: amount(inputs.lens, 30, 'lens', 5, 400) } : { top: [(x0 + x1) / 2, (z0 + z1) / 2, dx / 2] }), W, H }));
-  log('picture.png, ' + W + ' x ' + H + (top ? ', from above, north up, west left, ' + k.toFixed(2) + ' m a pixel, x ' + x1 + ' (left) to ' + x0 + ', z ' + z1 + ' (top) to ' + z0 : ', from ' + inputs.eye) + '; built roads are dark');
-  first.forEach((l, i) => log('  ' + FIRST[i % FIRST.length][0] + ': ' + l.name + ', ' + Math.round(l.s[l.s.length - 1]) + ' m' + (marks ? ', a mark every ' + marks + ' m' : ''))); over.forEach((l, i) => log('  over it, ' + OVER[i % OVER.length][0] + ': ' + l.name + ', ' + Math.round(l.s[l.s.length - 1]) + ' m'));
+  log('picture.png, ' + W + ' x ' + H + (top ? ', from above, north up, west left, ' + k.toFixed(2) + ' m a pixel, x ' + x1 + ' (left) to ' + x0 + ', z ' + z1 + ' (top) to ' + z0 : ', from ' + inputs.eye) + '; built roads are dark' + (paper ? '; under it ' + paper.at + ', ' + paper.k.toFixed(2) + ' m a pixel of its own, its ties off by ' + paper.off.map(one).join(', ') + ' m' : ''));
+  first.forEach((l, i) => log('  ' + ONE[i % ONE.length][0] + ': ' + l.name + ', ' + Math.round(l.s[l.s.length - 1]) + ' m' + (marks ? ', a mark every ' + marks + ' m' : ''))); over.forEach((l, i) => log('  over it, ' + TWO[i % TWO.length][0] + ': ' + l.name + ', ' + Math.round(l.s[l.s.length - 1]) + ' m'));
 }
 
 // ---- sight ----
