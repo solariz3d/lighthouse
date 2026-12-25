@@ -1,0 +1,36 @@
+{
+ "lap": "D820",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "f295b6dd4bb3cfb827bd4d9c116408eb23dfd3e6",
+  "C:/Users/nname/Desktop/lighthouse": "1ca270ed7ddd6f90af6a7914410c4b6631ed1742"
+ },
+ "nodes": [
+  {
+   "id": "finds",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d820_finds_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d820-finds-E_2026-12-25.md",
+   "allow": [
+    "src-tauri/src/*.rs",
+    "src-tauri/tests/*.rs",
+    "app/**/*.js",
+    "app/*.js",
+    "test/**/*.js",
+    "exo_memory/handback/p-d820-*",
+    "exo_memory/handback/p-d820-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

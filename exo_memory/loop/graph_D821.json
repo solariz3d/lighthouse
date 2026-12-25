@@ -1,0 +1,30 @@
+{
+ "lap": "D821",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "1ca270ed7ddd6f90af6a7914410c4b6631ed1742"
+ },
+ "nodes": [
+  {
+   "id": "looks",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d821_looks_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d821-looks-O_2026-12-25.md",
+   "allow": [
+    "exo_memory/handback/p-d821-*",
+    "exo_memory/handback/p-d821-*/**/*.js*",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
