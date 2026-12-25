@@ -13,7 +13,7 @@ REPLACES: in `packet_d818_shots_2026-12-25.md`, What must come out, 1: "the othe
    Second cause, by reading: the 21 shots of one car look alike to him, and at least every third car shot is of the chosen car. With all cars turning, let the chosen car's share fall.
    He thought there were over 100. After the clean-up: new ones to bring it past 100, only good ones, as the set is made.
 
-FILES: `app/home/world/idle*.js`, `turn.js`, the lines of `world.js` about a car's turn and the idle camera, `app/test/world-idle*.js`.
+FILES: `app/home/world/idlecam.js` · `app/home/world/idleshots.js` · `app/home/world/idleplace.js` · `app/home/world/turn.js` · `app/home/world/world.js` · `app/test/world-idlecam.test.js` · `app/test/world-idleshots.test.js`
 
 **Mine beside you:** a button in Settings that goes through the idle cameras one by one, for his screenshots. It is its own file, `idleview.js`, on `lib-d820-idle-view`, and leaves your files alone; in `world.js` it adds a few lines at the tick, the keys and `sayWalk`. It uses `idleStage` and `idleCars` as they are: if you rename them or change what `show(pick)` takes, tell me.
 Wrong if one car is seen standing, or two shots repeat within twenty over two openings.
