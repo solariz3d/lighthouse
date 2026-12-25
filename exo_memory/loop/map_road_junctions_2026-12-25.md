@@ -76,3 +76,6 @@ HIS, 05:38: "they are better the connections, but i think we might need to do a 
 - Order: the ones he drives most (the hub's own roads and the ring) first, then the loops, then the rim. In batches he can look at, not one by one.
 - "them" is read as the junctions. The bridges stay as said: the crossing first, a picture beside the real one, then his word.
 - **HIS, 06:18: "yellow in middle white on the edges?"** Read as his pick: middle lines yellow, edge lines white, on every road. The stop line stays white.
+
+## 06:34, eight kinds, a real one of each
+**HIS, 06:27:** "i like those roads a lot, but there has to be other ways to do it well to for other areas we didnt look at". Done: `research/other_ways_roads_meet_2026-12-25.md`, with our places beside each kind. **It replaces the table of kinds of 03:48 above** (no roundabouts still stands).
