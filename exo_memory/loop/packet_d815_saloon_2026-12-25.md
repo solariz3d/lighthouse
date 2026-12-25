@@ -17,7 +17,7 @@ SPLIT: C alone, on the town. E has the hub's opening (D814) and touches nothing 
 **READ FIRST,** and name in the hand-back what you opened: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_l406_town_detail_2026-12-25.md; C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-l406-town-O_2026-12-25.md; C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-l406-hotel-C_2026-12-25.md. **With your eyes, before the first shape:** the real one, `C:/consonance-scratch/o-l406-out/town/real/bisbee2.jpg`, and ours, `C:/consonance-scratch/o-l406-out/town/three/low_seat.jpg`.
 
 ## Known
-- The branch `l/o-l406-town` 0d06e9f6 holds the main street, your hotel, bank and house, and the light far shape. The fronts and which stands on which lot: `fronts.js`, `MASTERS` and `ROW`. If no front is a saloon yet, pick the lot that shows best from the car's seat, and say which.
+- The branch `l/o-l406-town` 0d06e9f6 holds the main street, your hotel, bank and house, and the light far shape. The fronts and which stands on which lot: `fronts.js`, `MASTERS` and `ROW`. The saloon is on lot 9, the west side: brick, 11 m wide, beside the diner.
 - **What changes in outline or colour changes in `afar.js` too.** `stops/parts.js` is shared with the filling stations: add a surface there, change none.
 - Room near by: 77,446 triangles counted before your last version, against a cap of ours of 350,000. Wear, glass and most of the ground are pictures on the surface, not shapes.
 - Build in short stretches (`breathe`): one lot took up to 31 ms in one go.
@@ -38,7 +38,7 @@ Aim: the code in about 40 minutes.
 - **When the chair rings:** the pictures, with the bench `world/map-stills`, from the seat of a car on the street, low sun and night; mend what you see; then the pair with `pictures/side-by-side`: `C:/consonance-scratch/c-d815-out/saloon_beside_the_real.jpg`. The photograph is other people's work: never in a repository.
 
 ## Hand-back, after the pictures
-`exo_memory/handback/p-d815-saloon-C_2026-12-25.md`, about ten lines: `VERDICT: GREEN` (the picture is ready for him), `HOLD` or `RED`; `BRIEF: held` or `BRIEF: wrong: <what, and the path>`; the picture; which lot; triangles added near and far; what still gives ours away beside the photograph; the changelog line and one `MAP.md` line for each new file. **The code stays on its branch: it is not landed before his yes, only the record is.** This BASE line only:
+`exo_memory/handback/p-d815-saloon-C_2026-12-25.md`, about ten lines: `VERDICT: GREEN` (the picture is ready for him), `HOLD` or `RED`; `BRIEF: held` or `BRIEF: wrong: <what, and the path>`; the picture; triangles added near and far; what still gives ours away beside the photograph; the changelog line and one `MAP.md` line for each new file. **The code stays on its branch: it is not landed before his yes, only the record is.** This BASE line only:
     BASE: C:/consonance-scratch/c-d810-rock 0d06e9f63f6278037c498cf295d6a9fe877d7f7b
 
 BASE: C:/consonance-scratch/c-d810-rock 0d06e9f63f6278037c498cf295d6a9fe877d7f7b

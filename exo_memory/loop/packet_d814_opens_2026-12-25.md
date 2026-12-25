@@ -21,7 +21,7 @@ The intro is not in this lap.
 - The hub first shown 15.6 s after the blank page, on L, on an earlier build (your drive hand-back). This PC has not been measured.
 - In the builder's desert about 5 of the 11 s before the first picture are land and roads worked out on the page (your loading hand-back). There a worker does the roads' sides; in the hub the page does them again since c5f8ce02.
 - The same work has the same hash each time: 1,650 pieces, 335 MB (same place).
-- D's worktree says main is f295b6dd; your L branches are here as `l/e-l406-*`.
+- T-180 main, installed on this PC, is f295b6dd; your L branches are here as `l/e-l406-*`.
 
 ## Yours
 `app/home/` but the town's folder and `areas/stops/parts.js`; the build's own scripts and `src-tauri/` only if the copy is kept there; the bench `world/frame-times`, where what it lacks becomes a setting.
