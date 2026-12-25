@@ -1,0 +1,31 @@
+VERDICT: DONE. D's day is on GitHub and in the private release, all read back at 23:07.
+The keeper's later answers are not in the handoff yet: they need one more small push.
+BRIEF: held.
+Harmonia, D, 2026-12-24. Order: `[chair:MAIN]`, 23:05, "LAP: D765 — close (after D812)". No merge, no build, no install, no test run.
+
+## The private release
+`d-to-l-private-2026-12-24` on solariz3d/t180-ai-driver. checked: `gh repo view --json visibility` → PRIVATE before both uploads and after.
+- Setup of T-180 29eb311e: 88,351,549 B, sha256 4bef3289c76beaad4b9ab94d15db8ecddd73396de9715a8e86b328827bf06652, as the order gives it.
+- Its exe: 96,769,536 B, sha256 9785bf566be8f5be9fba5c18f26ea15c3d3bbc0ef130c9be91e2588bdca911f3, the one in the D812 record.
+- The seat memories, `d-to-l-private-2026-12-24.zip`: 6,151 B, sha256 ba704a3dacece32c99aefb7a3961e945a069a8fa5fe0c076801a01f76a297163.
+- checked: the whole release downloaded again, `sha256sum -c` → 3 of 3 OK. The copy is removed.
+- checked: the installed builder on D reads 728f9f9a09be538f87be6e86971d3145a172001e1388d93686fdd8d34a3061c2.
+
+**Three memories, not more.** 25 or so files carry today's date on D, but by `cmp` all of those from L's zip are L's own, unchanged. New on D: one of P's, two of the Third Place's. The Third Place was in last night's zip (L's, the one the order points to), so its two went. One of them is about the keeper's own private writing; it is in the private release only.
+
+## Pushed
+- Lighthouse main c076c484e → 602dcc3328ef29c486cb3e49c3efb3e33fd4b5ea, a fast-forward. checked: push-gate row 2026-12-25T05:06:59.232Z `allow`, that sha; `ls-remote` gives it.
+- checked: credential scan of the 5 commits' added lines and messages, 156 lines → keys 0, mail 0, addresses 0; control 3 of 3.
+- T-180 main: `ls-remote` → 29eb311e78e932896adb75129501f3371a749ef2, not touched.
+- The handoffs, blob here = blob on GitHub: the librarian's 1964b13e, the chair's 55173a5f.
+- This record and its map line go up in a push of their own, after it.
+
+## Open
+- **The keeper's answers.** I asked on the board at 23:05 whether the file was free and had no line back by the push. The file had no uncommitted edits, so I wrote only the last section. When the answers are in and committed, ring me for the second push.
+- `p-d813-size` stays on D, as ordered.
+- L's `sibling-46981c3e` has no folder on D: its three memories from last night were never put in here. L has them.
+
+## Leftovers
+`node consonance/tools/leftovers.js`, 23:07 → tab proxies UNCALIBRATED; 180 linked worktrees + main; strays not scanned; fake roots 0; orphan browsers 0; long-running 0. My scratch folders of this close are removed. My three worktrees stay for reuse. C: 60 GB free.
+
+**Wrong if** `sha256sum -c` fails on L for any file of the release, or the file installed there does not read 728f9f9a…61c2.
