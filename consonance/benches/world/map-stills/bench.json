@@ -10,7 +10,7 @@
     "lights": { "what": "noon, low, dusk, night, with commas, or all (these four are in December). Beside or instead of them any moment, the machine's own time: 2026-06-21T10:30, or with a name for the picture, day=2026-06-21T10:30", "default": "noon" },
     "areas": { "what": "which areas are loaded: all; near, those within 2500 m of an eye or of what it looks at; or names, with commas. What is left out is not in the pictures, not even far off; the run names it. Far quicker where few are needed", "default": "all" },
     "against": { "what": "the folder of an earlier pass; every picture that is in both is laid side by side. shelf:hub-pass is the whole hub in all four lights, fetched and dropped by itself" },
-    "same": { "what": "a second checkout, the one from before: are its pictures the same as checkout's, pixel for pixel? With no places: every fixed camera by day and night, and ten points of one fast flight. places may name flight too", "like": "old checkout" },
+    "same": { "what": "a second checkout, the one from before: are its pictures the same as checkout's, pixel for pixel? With no places and no eyes: every fixed camera by day and night, and ten points of one fast flight. places may name flight too; eyes are your own cameras, alone or beside places", "like": "old checkout" },
     "plant": { "what": "with same: an area's name; it is moved 10 cm in checkout as it is served, so you see the difference found" },
     "cars": { "what": "how many stand-in cars stand on the ring", "default": "14" },
     "car": { "what": "which car is the chosen one for the idle shots, with commas: 1 is the first bay", "default": "1" },
