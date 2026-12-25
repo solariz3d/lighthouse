@@ -1,0 +1,40 @@
+{
+ "lap": "D834",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "8c666d186c18ab016452684a19b35ffa30ae995f",
+  "C:/Users/nname/Desktop/lighthouse": "4e0b9160f54be494d7123c22ec3f34c5a0dbed3d"
+ },
+ "nodes": [
+  {
+   "id": "mirrors",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d834_mirrors_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d834-mirrors-C_2026-12-25.md",
+   "allow": [
+    "app/home/world/areas/**/*.js",
+    "app/home/world/kit/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d834-*",
+    "exo_memory/handback/p-d834-*/**/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md",
+    "consonance/benches/world/map-stills/*.js",
+    "consonance/benches/world/map-stills/*.json",
+    "consonance/benches/world/film/*.js",
+    "consonance/benches/world/film/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
