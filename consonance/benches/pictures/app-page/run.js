@@ -5,7 +5,7 @@ const { launch } = require('../../lib/hubworld.js');
 const { refuse, list } = require('../../lib/tree.js');
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-const WAIT = 90000, NAME = /^[\w-]+$/, VERBS = ['click', 'type', 'key', 'wait', 'until', 'gone', 'read', 'shot', 'eval', 'press', 'move', 'drag'];
+const WAIT = 90000, NAME = /^[\w-]+$/, VERBS = ['click', 'type', 'key', 'wait', 'until', 'gone', 'read', 'shot', 'eval', 'press', 'move', 'drag', 'hold'];
 const spot = (s) => { const m = /^\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*$/.exec(s); if (!m) throw refuse('steps: a point is <x>,<y> in the window, not ' + s); return [Number(m[1]), Number(m[2])]; };
 
 const sizesOf = (s) => list(s).map((x) => { const m = /^(\d{2,4})x(\d{2,4})$/.exec(x); if (!m) throw refuse('sizes: <wide>x<high>, not ' + x); return [Number(m[1]), Number(m[2])]; });
@@ -19,6 +19,7 @@ function stepsOf(s) {
     if (verb === 'wait' && !(Number(rest) >= 0 && Number(rest) <= WAIT)) throw refuse('steps: wait takes milliseconds, at most ' + WAIT);
     if (verb === 'type') { const i = rest.lastIndexOf(' = '); if (i < 0) throw refuse('steps: type <selector> = <words>'); return { verb, what: rest.slice(0, i).trim(), words: rest.slice(i + 3) }; }
     if (verb === 'until') { const i = rest.indexOf(' has '); return i < 0 ? { verb, what: rest } : { verb, what: rest.slice(0, i).trim(), words: rest.slice(i + 5).trim() }; }
+    if (verb === 'hold') { const m = /^(\S+)\s+(\d+)$/.exec(rest); if (!m || Number(m[2]) > WAIT) throw refuse(`steps: hold <key>, or <key>+<key>, and the milliseconds, at most ${WAIT}`); return { verb, what: rest, keys: m[1].split('+'), ms: Number(m[2]) }; }
     if (verb === 'press' || verb === 'move') return { verb, what: rest, at: [spot(rest)] };
     if (verb === 'drag') { const at = rest.split(' to ').map(spot); if (at.length < 2) throw refuse('steps: drag <x>,<y> to <x>,<y>'); return { verb, what: rest, at }; }
     return { verb, what: rest };
@@ -67,6 +68,8 @@ async function visit({ browser, base, size, look, inputs, steps, out, pre, log }
         else if (verb === 'press') await page.mouse.click(...st.at[0]);
         else if (verb === 'move') await page.mouse.move(...st.at[0], { steps: 8 });
         else if (verb === 'drag') { await page.mouse.move(...st.at[0]); await page.mouse.down(); for (const p of st.at.slice(1)) await page.mouse.move(...p, { steps: 12 }); await page.mouse.up(); }
+        // a held key comes again and again, as the keyboard sends it: a page may let go of one that has gone quiet
+        else if (verb === 'hold') { const end = Date.now() + st.ms; try { do { for (const k of st.keys) await page.keyboard.down(k); await new Promise((r) => setTimeout(r, 30)); } while (Date.now() < end); } finally { for (const k of st.keys) await page.keyboard.up(k); } }
         else if (verb === 'wait') await new Promise((r) => setTimeout(r, Number(what)));
         else if (verb === 'until') await page.waitForFunction((s, w) => { const e = document.querySelector(s); return !!e && (!w || e.textContent.includes(w)); }, { timeout: WAIT, polling: 200 }, what, words || '');
         else if (verb === 'gone') await page.waitForFunction((s) => !document.querySelector(s), { timeout: WAIT, polling: 200 }, what);
