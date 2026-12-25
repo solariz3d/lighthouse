@@ -64,8 +64,9 @@ function search({ at, base, wide, grade, long = 1, bend, keep, clear, fixed, Q, 
         const k = Math.max(1, Math.floor(steep * l / Q)), turn = 40 * (d * ACROSS / DS) ** 2 * DS; lowest(was, (f + O) * N, N, k, out, from, queue);
         for (let j = 0; j < N; j++) { const c = out[j] + turn; if (c < now[T + j]) { now[T + j] = c; backO[B + j] = d; backL[B + j] = from[j] - j; } } }
       own(i, o, cost); for (let j = 0; j < N; j++) now[T + j] = Math.min(1e12, now[T + j] + cost[j]); }
-    [was, now] = [now, was]; }
-  let l = 0, o = 0; for (let j = 0; j < N; j++) if (was[O * N + j] < was[O * N + l]) l = j; if (was[O * N + l] >= 1e11) throw refuse('no way through: between two of the heights that hold there is too little road for ' + (100 * grade(n * DS)).toFixed(1) + ' %; a wider corridor, or one height less');
+    [was, now] = [now, was];
+    if (pin.has(i) || i === n - 1) { let open1 = false; for (let j = 0; j < N && !open1; j++) open1 = was[O * N + j] < 1e11; if (!open1) { const b = [...pin.keys()].filter((k) => k < i).sort((p, q) => q - p)[0] ?? 0, say = (k) => place(k, 0).map(Math.round).join(',') + (pin.get(k)?.y === undefined ? '' : ' at ' + pin.get(k).y + ' m'); throw refuse('no way through: from ' + say(b) + ' to ' + say(i) + ', ' + Math.round((i - b) * DS) + ' m along, there is too little road for ' + (100 * steep).toFixed(1) + ' %; a wider corridor, or one height less'); } } }
+  let l = 0, o = 0; for (let j = 0; j < N; j++) if (was[O * N + j] < was[O * N + l]) l = j;
   const path = []; for (let i = n - 1; i >= 0; i--) { path.push({ q: place(i, o), o: o * ACROSS, y: lo + l * Q }); if (!i) break; const B = i * W * N + (o + O) * N + l, d = backO[B], m = backL[B]; o += d; l += m; } return path.reverse();
 }
 
