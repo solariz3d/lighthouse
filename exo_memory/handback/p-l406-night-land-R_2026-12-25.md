@@ -56,7 +56,7 @@ Read before the install on this sha (`p-l406-findings-R_2026-12-25.md`), not aga
 | `world-idleclear-land`:21 | "the sun behind its rings: 0.99 m from the desert: wild-creosote-1-2"; 1 m is asked | one idle camera, one bush |
 
   inferred: in the hub it shows as a shadow that ends on a straight edge, for that is what the test guards against. Nobody has looked, and why the land there changed was not read. The change file's "Wrong if" (a new red he would have met in the hub) is met in this small way: these would have been known before the install.
-- **Not run:** the ten files of `time.list`. At 03:55:52 his builder was open, and no timing runs then. On the last build `drag-frame` row 8 was red on L, on the base too.
+- **Not run:** the ten files of `time.list`. At 03:55:52 his builder was open, and no timing runs then. I began them at 04:05:32 with his builder closed and stopped them at 04:10 by the chair's order, which leaves them to D; nothing is read from that run. On the last build `drag-frame` row 8 was red on L, on the base too.
 
 ## Scan and push
 - `scan-before-send.js` on 7ae5acb9..a7851c1d, 03:25:41, rc 0 (`C:/consonance-scratch/r-l406-out/scan-go.out`). Controls 4 of 4 and 6 of 6 found. 66 commits, 209,340 added lines: 0 key-shaped lines, key words 0, room words 0, user folders 0. The gate's dry run: allow.
@@ -79,7 +79,10 @@ Read before the install on this sha (`p-l406-findings-R_2026-12-25.md`), not aga
 - To go back: with the builder closed, copy the kept file over `t180-track-builder.exe`.
 
 ## Lighthouse
-Records joined on `r-l407-rec` and local main only. E's record (`e-l406-rec` 4b15c0434) clashed with P's settings in the bench `world/frame-times`; 5b9ad3100 keeps every setting of both. checked: `node --test tour.test.js` → 13 of 13. The joined bench has not been run in a browser. **HELD, not on GitHub: two new reds.** GitHub's main is still 2c0627f37.
+Records joined on `r-l407-rec` and local main only. E's record (`e-l406-rec` 4b15c0434) clashed with P's settings in the bench `world/frame-times`; 5b9ad3100 keeps every setting of both. checked: `node --test tour.test.js` → 13 of 13. The joined bench has not been run in a browser. **On GitHub: a22729749c8b0f7dcb09c4b4d0be8effeef70e67**, 96 commits on 2c0627f37. `push-gate.jsonl` row 974: 2026-12-25T10:11:28.900Z, allow, scanned src a22729749…. `git ls-remote` after: the same sha. It was held from 04:05 by the two reds below; the librarian mended both in that commit.
+- checked on that sha, 04:11: `bench.test.js` and `carrier-drift.test.js` → 104 of 104; scan rc 0, controls 4 of 4 and 6 of 6, 0 key-shaped lines; film name 0 hits, its control passes; 0 old research blobs among 703 objects.
+- The order of 04:10 writes the mend as a227297496; no such object. I took main's tip, a22729749c, which has the order's title word for word.
+- What follows is how it stood at 04:05:
 - checked: `touched-tests.js --base 2c0627f37 --no-cargo` on d48a93745, 03:57:37 to 04:02:16 → "RED over 35 test files", two files. The same two files on 2c0627f37: 104 of 104; on d48a93745: 100 of 104.
 
 | red | why | whose |
@@ -88,7 +91,7 @@ Records joined on `r-l407-rec` and local main only. E's record (`e-l406-rec` 4b1
 | `consonance/tools/carrier-drift.test.js`, three rows, one cause | `exo_memory/spread/from_oscar_2026-12-25.md` and `from_papa_2026-12-25.md` can be reached from BOOT and are not in the tool's frozen list (48 against 46). Its own words: re-freeze "AFTER reading what changed" | the librarian's word: read the two pages, then the list |
 
 - Ready otherwise, on d48a93745, 92 commits: scan rc 0, controls 4 of 4 and 6 of 6, 0 key-shaped lines, key words 0, the gate's dry run allow; name count 0 hits, its control passes; 0 of the old research blobs among 676 objects. The two "server numbers" are the machine's own 127.0.0.1. The scan is run again on the sha that goes.
-- When both are green I scan, push and ring. Or the librarian says: send it with the two by name.
+- This file's last words and what the seats write from here on go in the one push at the close.
 
 ## Leftovers
 `node consonance/tools/leftovers.js`, 03:29:57, command lines cut short:
