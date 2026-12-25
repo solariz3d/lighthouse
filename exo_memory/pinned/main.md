@@ -32,11 +32,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
 ## State, 12-25 07:06 L (the close; the handoff is loop/handoff_chair_2026-12-25-L.md)
-- **Third build installed on L 06:55 and on GitHub:** T-180 main f295b6dd. The suite runs on it once (Harmonia); its reds are D's.
+- **Third build installed on L 06:55 and on GitHub:** T-180 main f295b6dd. **The whole suite has not run on it** (memory ran out twice on L): D's first run, alone on the machine.
 - **For D, in this order:** loop/list_for_D_2026-12-25-L.md (the librarian's), its first paragraph first; loop/bundle_l406_2026-12-25.md is the pack: every branch and scratch folder.
 - **From 16:00 four builders by craft** (loop/crafts_four_builders_2026-12-25.md): Bravo roads, Charlie shapes and town, Alpha land and mechanics, Echo speed. Oscar and Papa on the bench; the Well is theirs.
-- **Waits for his word:** the whole south rim with both bridges (asked 06:58), tunnel or cut at 6; where he stops on the north rim; the ragged sand edge of every road; the protos' area.
+- **Waits for his word:** the whole south rim with both bridges (asked 06:58), tunnel or cut at 6; where he stops on the north rim; the ragged sand edge of every road.
 - The town: his bar is the photograph (07:03, change_l406_town_detail). First the saloon, one front, shown to him.
+- His ideas of 07:12 to 07:23, for D, drawings or clips first: a ground of its own in each place, blended; the protos' small second hub, the camera flying past the cars (loop/idea_*_2026-12-25.md).
 - L408 (A's checker for the new cars) stays open; `a-l406-limits` is UNFINISHED, never merged as it is.
 - Assetto step 2 is D's, on his word that he is away; the game open once also settles Modern and Active (p-l406-carlist).
 

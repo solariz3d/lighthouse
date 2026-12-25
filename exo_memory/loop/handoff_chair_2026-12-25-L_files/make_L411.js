@@ -59,7 +59,7 @@ node({ id: 'starts', pane: 'B', title: 'each car its own start',
 - The engine file is read from the car at run time, as the player has it installed. The kind of engine is told from what the car's files say, never from a list of car names in the code: a car he adds next month gets its own start too, and no author's name goes in.
 - The new banks have no names for their samples, so \`recipe.js\` \`partsOf\` finds no starter and no pump. Tell them by what they are (length, pitch, where the curves use them), or let them go.
 - His cars are other people's work: \`C:/Program Files (x86)/Steam/steamapps/common/assettocorsa/content/cars\`, read only, never copied into a repository. His two \`_d1\` cars are not opened. The page holds the cars' sounds: this machine only.
-- Music, speakers and the desert's sound are not yours; P may put a wind into \`sound/\` later, in a file of its own.`,
+- Music, speakers and the desert's sound are not yours; P may add a wind later, in a file of its own beside yours.`,
   read: `1. ${LOOP}/map_each_car_its_own_start_2026-12-24-D.md, whole.
 2. \`exo_memory/research/hub_soundscape_2026-12-23.md\` and \`exo_memory/research/hub_faults_2026-12-24/engines.mjs\`.
 3. Your own hand-back of \`heard\`, for what the banks really hold.
