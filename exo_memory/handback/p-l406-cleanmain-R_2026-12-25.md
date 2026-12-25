@@ -127,3 +127,14 @@ our long-running     0 (older than 120 min, or 15 min when its parent is gone; i
 - This seat's brief says it was built from HEAD 6970b52fd. That is one of the 27: f1daf6081 by the table. The app's next build of the brief will name a commit that exists.
 
 Wrong if, for the push: GitHub's lighthouse main neither is 2c0627f37 nor descends from it; or row 972 of the gate's log does not say allow for that sha; or `git status` in the shared checkout shows a file changed that was not in its 92 before.
+
+## A fourth correction, found while opening the ring's sources
+Added after 00edfef0e, as a third commit.
+
+4. **A citation I had not earned.** Line 4 of this file says I opened the night's order, `exo_memory/loop/packet_l406_oneinstall_2026-12-25.md`, at :10 and :14. I cannot show that I opened it before the rewrite or before the push: my notes of what I read then do not name it, and the line numbers were not taken from the file. I opened it whole only after the push. What it says: :10 is the line on the held push (lighthouse may be pushed once local main is made anew, and A's record branch `a-l406-rec` is joined only after its row "RECORD CLEAN A:"). :14 is about another graph. Nothing I did went against :10: I joined no branch but main itself. But the read came after the work, and line 4 said otherwise. Line 4 stays as written, wrong; this is its correction.
+
+## For the next landing
+- **The order is that same file,** the whole night in one install. Its READ FIRST (:23) comes before the first join, and each graph rings on its own.
+- **The builder:** the night's branch starts at 7ae5acb9 (:9). My worktree `C:/consonance-scratch/r-l405-land` holds `r-l407-land` there.
+- **Lighthouse:** local main is ahead of GitHub by record commits again. They go with the night's one push (:15), after the same scan and name count. `a-l406-rec` only after its row (:10).
+- **A push cannot be queued through the lock.** Plan its minute: the hold file is read just before it, and a timing seat can begin during it.
