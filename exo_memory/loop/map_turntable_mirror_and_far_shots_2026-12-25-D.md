@@ -1,0 +1,36 @@
+# The turntables' reflection, and what glitches in the far idle shots (librarian, D, 2026-12-25 08:5x)
+
+Two pieces from his flight. T-180 f295b6dd, `app/home/world/`. By reading; nothing run while he flies.
+
+## 1. The turntables
+**HIS, 08:46:** "the reflectons on the turn tables are not good enough, i wonder if we could do a trick to make it look better"
+
+**Checked, as it is:**
+- A true mirror is there: the cars drawn a second time from under the deck (`themes/og.js:88-` `makeMirror`), at HALF the frame's size (`MIRROR.SCALE` 0.5).
+- The deck blurs it by the same amount everywhere: `hub/bays.js` `DECK_MIRROR` BLUR 1.5 mip levels, on top of the half size.
+- It shows only by the steel's own strength (albedo about 0.42 at 0.8 metal, more at a low angle), and the outer 0.5 m of the deck is matte: no reflection there, on purpose (the blades made two dark blocks).
+- **The mirror holds the cars alone.** The light bars, blades and ceiling over the car are not in it.
+
+**The trick, my lean:** make it a polished deck and let the mirror behave like one.
+1. Full size, less blur.
+2. Sharp where the tyre meets the steel, softer with height over the deck. That is what the eye reads as a real floor.
+3. The light bars in the mirror too: long bright lines sliding over the steel as the car turns. The most to gain, inferred.
+4. The steel a little darker and glossier, so the car's colour carries. The matte rim narrower, if the blades' dark blocks stay out.
+**First:** photographs of real polished turntables in car showrooms beside ours (`BUILDING.md` item 13). Then three versions of one view, day and night, as pictures for him: 1 alone; 1 and 2; all four. He picks; then the frame time on D and on L, for the cars are drawn twice.
+For Charlie, after the saloon's first picture. TIER: check it.
+**Wrong if** the car's reflection breaks when it faces him or looks away (his old bug of 12-14), or dark blocks stand beside the car again.
+
+## 2. The far idle shots
+**HIS, 08:46:** "also some of the shots, i tried to screen shot it but moving my mouse disengaged the idle screen, but in the long far shots, there are glitching objects and weird pop in"
+
+**Checked:**
+- His own session's record: idle shots ran from some point after 47 s to 168 s; three stops of 97 to 123 ms at 134.8, 137.8 and 138.4 s, all "not the page". The record does not name the shot.
+- Any pointer move, wheel, press or KEY ends a run (`world.js:470`), so a screenshot key ends it as well.
+- A place shows its plain far version by METRES alone (`areas/index.js` `pickSide`, swap with the eye's distance). **It does not ask what lens is on.** Seven of the listed shots use a 135 mm lens (gate from far down the road, spire, dam behind the hub, cliff homes, stands, tower over the hub, reactors).
+
+**Leads, not causes:** (a) through 135 mm a place 3 km off fills the picture in its far version: coarse, and its swap is in plain sight. (b) Two surfaces close together far off flicker, and the long lens makes it large. (c) A shot's list of places made ready names only its own (`needs`), not all it sees; the 135 mm ones above mostly name none. (d) the roads' and plants' own steps by distance, the same fault as (a).
+
+**First:** film every shot of families `world` and `hub`, day and night, with the bench `world/film` after he is done; look at each frame by frame, and name what flickers or comes in. We look, not he. Then mend: the swap asks how large the place stands in the picture (distance and lens); a shot makes ready all it sees; a shot that cannot be clean is taken out.
+Small, with it: Print Screen, and the Windows key with it, do not end an idle run.
+For Echo beside the opening work, or Alpha (cameras are its craft). TIER: check it.
+**Wrong if** he sees one thing appear or shimmer in ten minutes of idle shots.
