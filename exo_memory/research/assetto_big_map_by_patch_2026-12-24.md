@@ -5,6 +5,8 @@
 
 Read by a helper on the web through a summarising reader; nothing tried in the game. Check exact names against the patch's own files before coding.
 
+**Added 12-25, the open line below is closed.** The cars' author answered him: the new cars run on the newer patch, and both machines have 0.3.1. So built-in streaming can be tried first and our own script comes after it. Read `t180_v013_against_the_builder_2026-12-25.md`, section 6, before anything here. Four corrections to the table: hiding behind rock is `[TRACK_OCCLUDER_BOX_n]`, `WALL_n` or `MESH`, not `[TRACK_OCCLUDERS]`; copies of one model do share memory; a surface a script adds to drive on can be taken away again; a track's own script is named in a `[SCRIPT_...]` section.
+
 ## The answer
 **His idea holds for what is seen. The patch's newer versions have the main part built in; what is driven on stays loaded whole.**
 

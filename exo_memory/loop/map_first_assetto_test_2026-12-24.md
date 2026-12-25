@@ -59,3 +59,6 @@ READ FIRST for step 2: `handback/p-d813-size-P_2026-12-24.md` whole, then `handb
 - **The cave before anyone drives there:** written with no far version and nothing to hit.
 - Not tonight: it needs the game and hours. It waits for an evening he is away, by the rules above.
 - Disk: C: has 65 GB free, limit 60. `C:/consonance-scratch/p-d813-out/land640` (1.4 GB) is kept for this.
+
+## Added 12-25 01:55 L: the patch is 0.3.1 now, and the new cars run on it
+Where this map says 0.2.11, read 0.3.1. READ FIRST gains `research/t180_v013_against_the_builder_2026-12-25.md`, sections 6 and 7. The streaming trial no longer waits for the patch; both arms run on 0.3.1. His word on being told before the game opens stands.

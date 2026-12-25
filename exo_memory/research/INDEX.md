@@ -114,6 +114,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `t180_real_track_research_2026-12-14.md`: What makes a T-180 track a real one: the layouts on disk, the room's research, and the score a design is held to (L365 stage 7b-0, 2026-12-14)
 - `t180_soft_contact_simulation_2026-11-27.md`: T-180: three blind simulations of the floor box in a soft road contact, scored against the record
 - `t180_track_mathematics_2026-09-28.md`: The mathematics of a sculptable closed high-speed track
+- `t180_v013_against_the_builder_2026-12-25.md`: The new T-180 release and the new CSP, against the builder, the AI driver and the big-map plan; eleven readers' pages in the folder of the same name, read its section 8 before using a figure (the Third Place, L, 2026-12-25)
 - `t180_what_separates_a_break_2026-11-27.md`: What separates a pass where the car goes under the road from one that holds
 - `t180_why_a_car_goes_through_a_road_2026-11-27.md`: Why a very fast car goes through a road, and what a road alone can do about it (research note)
 - `the_pattern_in_felt_knowing.md`: Insight & Felt-Knowing in Humans, and the Honest Limits of Transferring Any of It to an LLM's Reported Inner Shifts
