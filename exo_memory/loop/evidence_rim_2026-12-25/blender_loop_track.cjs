@@ -1,0 +1,5 @@
+const R='C:/consonance-scratch/a-l406-nextbake';process.chdir(R);const D=require(R+'/src/core/document.js'),{extend}=require(R+'/src/core/extend.js'),TB=require(R+'/src/core/turnby.js'),A=require(R+'/src/core/adapter.js');
+const DEG=Math.PI/180;exports.make=(close)=>{let d=D.createDoc('Blender Sample Loop');d=extend(d,{length:300,family:'bowl',...(process.env.W?{targets:{w:+process.env.W}}:{})});
+d=TB.extendTurnBy(d,{length:700,climbDeg:360},30*DEG);d=extend(d,{length:200});
+d=extend(d,{length:150,targets:{t:360,w:40}});d=extend(d,{length:200,targets:{t:360,w:40}});d=TB.extendTurnBy(d,{length:300},60*DEG);d=extend(d,{length:150,targets:{t:0,w:34}});d=extend(d,{length:200});return d};
+if(require.main===module){const d=exports.make(),S=A.toPath(d).path.samples;let y=[1e9,-1e9];S.forEach(s=>{y=[Math.min(y[0],s.p?s.p[1]:s.pos[1]),Math.max(y[1],s.p?s.p[1]:s.pos[1])]});console.log(d.pieces.length,'pieces',S.length,'samples keys',Object.keys(S[0]).join(','),'height',y.map(v=>v.toFixed(1)),d.pieces.map(p=>p.type+(p.tube?' tube':p.cup?' cup':'')+' '+p.L).join(' | '))}
