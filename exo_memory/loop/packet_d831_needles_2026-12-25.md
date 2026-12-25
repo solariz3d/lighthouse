@@ -26,6 +26,7 @@ What was counted, over the baked land at 10 m (`node C:/consonance-scratch/lib-f
 ## How to work
 - Code: `C:/consonance-scratch/c-d797-view`, clean and landed: `git switch -c a-d831-needles 8c666d186c18ab016452684a19b35ffa30ae995f`. Hand-back: `C:/consonance-scratch/c-d797-view-rec`: `git switch -c a-d831-needles-rec 27f51e7a700ca77c3399354ba904d937eacad435`.
 - **Processor only, and it may run now,** while he is in the hub: Heavy work through `node C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program> <args>`, ending by itself within 6 minutes. No browser.
+- **He is flying in the hub, and our runs cost him frames.** One run at a time among all of us: `heavy-run.js --status` first, and if either slot is held, wait for it with a check that ends by itself. The tool starts six workers (`tools/hub-land.cjs:201`): two at most while his hub is open.
 - No helpers, and spare the reading. No new worktree: C: has 62 GB free and the limit is 60. Delete nothing but your own scratch. Push nothing, install nothing.
 - T-180 is public: no lap ids, room paths or his words in code or commits. `MAP.md` lines for new files go in the commit on the code branch.
 - You may refuse or change this brief: say why, with what you saw. A file that is not yours: `raise_pull` first.
