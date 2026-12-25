@@ -23,7 +23,7 @@ Keep each merge a commit of its own, so that one piece can be left out again. Th
 | 1, together, both slots | Alpha | the idle shots filmed and mended |
 | | Bravo | the panel's sheet, then the tone, the tests, the levels at the car, 20 m and 40 m |
 | | the librarian | one look at the idle view |
-| 2, alone on the machine | Echo | the kept world the same as main's, then the opening's trace, two openings each; then D820's compile, tests and scan |
+| 2, alone on the machine | Echo | on the joined branch: the kept world the same once more (Alpha's change adds `choosing.js` to the worker), then the opening's trace, two openings each, the join against f295b6dd |
 | | Alpha | frame time in the car select before and after, every car turning |
 | 3 | Harmonia | the last commits joined, the test files that read what changed, one look, build, install, push |
 | while the program compiles | Charlie, Oscar | their pictures. None of it is in this build |
@@ -31,7 +31,7 @@ The chair rings each round. A piece that is not clean when the others are is lef
 
 ## The landing, round 3
 - **Not in it unless its proof is there:** the hall's level, if the tone did not prove the fault (take 194153e2 back out); the opening, if the world is not identical or the trace shows no gain. No `thunder.js` is left in it.
-- **Look yourself, once, on the joined program:** the car select with the engine panel, a chosen car turning through a cut, an idle shot through Settings; and from afar by day the solar farm, the farms, the power lines and the far cars, for Alpha's mend changes those files too.
+- **Look yourself, once, on the joined program:** the car select with the engine panel, a chosen car turning through a cut, the button in Settings that opens the idle viewer, pressed once in the program itself (the librarian saw the viewer running, 09:20, but not that button); and from afar by day the solar farm, the farms, the power lines and the far cars, for Alpha's mend changes those files too.
 - No whole suite before the install (his, 05:32 today). Only the test files that read what changed.
 - The scan, the push, the build, the install only when his hub and builder are closed; look at the program's path, not its name. The program before is kept; the hash read back. `environments.json` stays `["desert"]`. **No public release.**
 - **The whole suite once, after the install, alone on the machine, when he is next away.** It has not run since before f295b6dd: a red is held against f295b6dd before anybody is asked to mend it.
