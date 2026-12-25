@@ -10,7 +10,7 @@ His whole road network (56 km new) and the north half of his rim (24 km) · the 
 ## Asked for, and not in it
 | # | what | where it stands | needs him? |
 |---|---|---|---|
-| 1 | **The town's shops and houses** (12-23) | not one stands: `areas/town_streets/lots.js:1`. The order is written (`loop/packet_l406_town_2026-12-25.md`) and was never handed out | no |
+| 1 | **The town's shops and houses** (12-23) | Main Street, hotel and bank stand on a branch since 07:00, page The Town; its far shape is too heavy and it is not timed; no house yet | **his yes to the look** |
 | 2 | **Smoother** (03:13, 01:40) | the outlook on the east rim 36 ms a frame; the rim road stops once for 242 ms (metre 18,034). Echo's cure for the first is written, f99e06ba, seen by nobody | no |
 | 3 | Junctions, the rest | 2 in the build, 8 built on branches (Bravo 5 and number 1, Papa 3: the town's fork, the mountain road, the west valley; counts from the board), the rest in batches | no |
 | 4 | Four blind junctions | causes known, nothing changed | no |
@@ -21,7 +21,7 @@ His whole road network (56 km new) and the north half of his rim (24 km) · the 
 | 9 | The desert's own sound, a day and a night track (12-24) | a page for his ear since 00:47 | **his ear** |
 | 10 | Roads wider (03:45 "too skinny") | after the junctions, one bake | no |
 | 11 | Checker with the new car | half done, `a-l406-limits`, not to be merged | no |
-| 12 | A track opened in Blender (12-02) | never done | no |
+| 12 | A track opened in Blender (12-02) | **opened 07:00** (Alpha, `handback/p-l406-nextbake-A_2026-12-25.md`): a sample track, right way up, right size, with its asphalt. Left: the button in the running app, tubes and loops, a very long track | no |
 | 13 | Better light away from the Ring; fountains and solarpunk pieces round the hub; the sideways intro; T-180 tracks found by shape | nothing | no |
 | 14 | The world in Assetto and all that hangs on it | waits for his butter | his order |
 
