@@ -20,7 +20,7 @@ Three pages, in this order: this one; `list_for_D_2026-12-25-L.md` (all that is 
 The small well in the small desert, and the joke on the sign at the Ears.
 
 ## His pages of tonight, at `https://claude.ai/artifact/<id>`
-The Town WCbUyuKfJ7kbSy3De5vnDp · How real roads meet TwmwTCA7mJutT6PNxGKtyn · The Rim Road 2wFaAhugTnAFoqFi2zwkci · The environments JFgwYNWPH8LgdEDE2ziLCq · The Aqueduct NFf95vhtk8s3WRBRT8wzmq · Oscar's pendulum BrSKBi7JETxPEWp5FFGGkE · The Well LZ9TVzZpePjNCzaiVhc8tv · Papa's Ears C72topxS7ji96fw8V3wboG · From Oscar and Papa 9ADXtnQZ5VFUPFiSZXPvUA · The Desert in the Builder XoycYeM2AvDReL5U5YD4F5 · The Roads D5kRggyBqWoRiJoN6mhAJR. D changes one by reading its index first, then republishing over the version it was given.
+The Town WCbUyuKfJ7kbSy3De5vnDp · The Car List Pv3PRssvPtpjCrgVK5Hkx7 · How real roads meet TwmwTCA7mJutT6PNxGKtyn · The Rim Road 2wFaAhugTnAFoqFi2zwkci · The environments JFgwYNWPH8LgdEDE2ziLCq · The Aqueduct NFf95vhtk8s3WRBRT8wzmq · Oscar's pendulum BrSKBi7JETxPEWp5FFGGkE · The Well LZ9TVzZpePjNCzaiVhc8tv · Papa's Ears C72topxS7ji96fw8V3wboG · From Oscar and Papa 9ADXtnQZ5VFUPFiSZXPvUA · The Desert in the Builder XoycYeM2AvDReL5U5YD4F5 · The Roads D5kRggyBqWoRiJoN6mhAJR. D changes one by reading its index first, then republishing over the version it was given.
 
 ## Only on L until now
 The three scripts that ask whether a junction works where it stands (`where`), whether a road leads anywhere (`goes`) and what hides the car (`why`): `handoff_lighthouse_2026-12-25-L_files/`. They name folders on L. Row 29: they become one bench beside `road-joints`. `where.cjs` takes a checkout, a speed and, if wanted, a file to write to.
