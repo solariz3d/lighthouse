@@ -1,5 +1,5 @@
 VERDICT: DONE for the builder. The night's one build is T-180 main a7851c1d874e3abfe91dce576b339ccb0cc714ab: on GitHub since 03:27:39, installed on L at 03:28:00, read back. L406, L410 and L411 are in it.
-**He can open it now.** The full suite runs in the background since 03:29; its result is a second ring, not in this file yet.
+**The full suite after it: 16 red, four of them new and in no earlier list.** All four came with the roads: laid shade under the land at three places, and one idle camera 1 cm too near a bush. Nothing that stops him; for D's list. The ten files that measure time have not run: his builder was open.
 BRIEF: held, as changed at 03:25: no test again before the install, the scan kept, nobody waited for. The hold went at 03:25:38; the install was read back 2 min 22 s later.
 Harmonia, L, 2026-12-25. Orders: `exo_memory/loop/change_l406_go_now_2026-12-25.md`, `exo_memory/loop/packet_l410_landing_2026-12-25.md`, the app's ring `[graph:L410 →Harmonia]` of 03:27.
 
@@ -42,6 +42,22 @@ Read before the install on this sha (`p-l406-findings-R_2026-12-25.md`), not aga
 - New, the south face, allowed by the librarian: `hub-ground` 7, `hub-roadside` 16. New, the two above.
 - Red on main before: `hub-ground` 1 and 6, `hub-land` 5, `hub-network` 3 and 11, `hub-roadside` 12.
 
+## The full suite, after the install
+`suite-night.sh` (scratch `r-l406-out`), on a7851c1d in two trees side by side, 03:32:20 to 03:55:52, low priority. 472 files: 5,284 rows, 5,246 pass, 16 fail, 19 skipped, 3 to do, 0 cancelled (`suite-night-half1.tap`, `suite-night-half2.tap`).
+- **Red on main before, 8:** `hub-ground` 1 and 6, `hub-land` 5, `hub-network` 3 and 11, `hub-roadside` 12, `world-lie` nuclear and lines (the same figures as on 7ae5acb9).
+- **Named before the install, 4:** `hub-ground` 7, `hub-roadside` 16, `hub-solarfarm`:50, `hub-sound-page`:8.
+- **New, 4.** checked: the two files on bb6dbac0, the night without the roads, 03:56:15 → 12 rows, only nuclear and lines red. So the roads brought them (C's bake to look at):
+
+| row | says | where (`where-shade.cjs`, the test's own rule) |
+|---|---|---|
+| `world-lie` grandstand | 8.8 % of the laid shade under the land, up to 21.3 m | round (-720, 3540) and (-1140, 3390); nearest road, behind the stands, 78 m off or more |
+| `world-lie` base | 2.0 %, up to 71.9 m | round (4500, -2280 to -2640); nearest road, the west rim, 183 m off or more |
+| `world-lie` solarfarm | 0.3 and 0.4 %, up to 0.22 m | round (-3060, 660), 4 m from the road to the farm, and (-2940, 600) |
+| `world-idleclear-land`:21 | "the sun behind its rings: 0.99 m from the desert: wild-creosote-1-2"; 1 m is asked | one idle camera, one bush |
+
+  inferred: in the hub it shows as a shadow that ends on a straight edge, for that is what the test guards against. Nobody has looked, and why the land there changed was not read. The change file's "Wrong if" (a new red he would have met in the hub) is met in this small way: these would have been known before the install.
+- **Not run:** the ten files of `time.list`. At 03:55:52 his builder was open, and no timing runs then. On the last build `drag-frame` row 8 was red on L, on the base too.
+
 ## Scan and push
 - `scan-before-send.js` on 7ae5acb9..a7851c1d, 03:25:41, rc 0 (`C:/consonance-scratch/r-l406-out/scan-go.out`). Controls 4 of 4 and 6 of 6 found. 66 commits, 209,340 added lines: 0 key-shaped lines, key words 0, room words 0, user folders 0. The gate's dry run: allow.
 - Its other hits: mail-like 2, server numbers 6, and all lap ids but one stand in the packed land files, where any bytes can look like that. The one in text is `MAP.md:138`, a long line changed tonight that carried its lap ids before; main had 70 such lines in that file.
@@ -63,7 +79,7 @@ Read before the install on this sha (`p-l406-findings-R_2026-12-25.md`), not aga
 - To go back: with the builder closed, copy the kept file over `t180-track-builder.exe`.
 
 ## Lighthouse
-Records joined on `r-l407-rec` and local main only. **E's record is not joined yet** (`e-l406-rec` 4b15c0434, two commits): its three files of the bench `world/frame-times` conflict with another branch's (`bench.json`, `tour.js`, `tour.test.js`). I backed that merge out and take it up after this ring; until then E's hand-back is read at `C:/consonance-scratch/e-l405-rec/exo_memory/handback/p-l406-drive-E_2026-12-25.md`. **Not on GitHub yet:** that is the night's one push, after the suite's result is written.
+Records joined on `r-l407-rec` and local main only. E's record (`e-l406-rec` 4b15c0434) clashed with P's settings in the bench `world/frame-times`; 5b9ad3100 keeps every setting of both. checked: `node --test tour.test.js` → 13 of 13. The joined bench has not been run in a browser. **Not on GitHub yet:** that is the night's one push, after the suite's result is written.
 
 ## Leftovers
 `node consonance/tools/leftovers.js`, 03:29:57, command lines cut short:
@@ -78,10 +94,10 @@ our long-running     3
   pid 36596  3h 9m  powershell.exe  (parent gone)
   pid 2544  0h 48m  bash.exe  (parent gone)
 ```
-I have not traced 2544 to a seat, and ended none of them. Running, mine: the suite. My worktrees `r-l405-land`, `r-l405-final`, `r-l406-land` stay until it is read.
+2544 is a shell that waits for 04:15 and ends itself; not mine. I ended none of them. Nothing of mine runs. `r-l405-land` and `r-l405-final` stay for the timing files that are owed, `r-l406-land` for the records.
 
 ## My corrections
-1. **The suite's first start ran nothing.** At 03:29 my script looked for `bash.exe.exe` and stopped with rc 2. Mended and started again within a minute; no result was lost.
+1. **The suite's first start ran nothing.** At 03:29 my script looked for `bash.exe.exe` and stopped with rc 2. The second start queued one half behind the other, for the lock lets one run into a tree; I stopped it after two minutes and gave each half a tree of its own. The first ring says "running since 03:29": the run that counts began 03:32:20.
 2. **The look's third check missed its place** (above). I wrote the camera step without ever trying it.
 3. **My disk-wide search ran into the start of E's run day1-B** at 03:20:51. E's hand-back says it can only sit in "first shown" and cannot be told apart there.
 4. **I first answered the go-now order with more tests and a wait for both mends.** The 03:25 word replaced that.
