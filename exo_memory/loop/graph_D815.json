@@ -1,0 +1,37 @@
+{
+ "lap": "D815",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "0d06e9f63f6278037c498cf295d6a9fe877d7f7b",
+  "C:/Users/nname/Desktop/lighthouse": "ae326571ad35edbf76b81a1574e39ff1c21aa56e"
+ },
+ "nodes": [
+  {
+   "id": "saloon",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d815_saloon_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d815-saloon-C_2026-12-25.md",
+   "allow": [
+    "app/home/world/areas/town_streets/*.js",
+    "app/home/world/areas/stops/parts.js",
+    "app/test/*.js",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-d815-*",
+    "exo_memory/handback/p-d815-*/**/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "lap": "D814",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "f295b6dd4bb3cfb827bd4d9c116408eb23dfd3e6",
+  "C:/Users/nname/Desktop/lighthouse": "ae326571ad35edbf76b81a1574e39ff1c21aa56e"
+ },
+ "nodes": [
+  {
+   "id": "opens",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d814_opens_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d814-opens-E_2026-12-25.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "test/*.js",
+    "test/**/*.js",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.js",
+    "package.json",
+    ".gitignore",
+    "src-tauri/*.json",
+    "src-tauri/*.toml",
+    "src-tauri/*.rs",
+    "src-tauri/src/**/*.rs",
+    "src-tauri/capabilities/*.json",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-d814-*",
+    "exo_memory/handback/p-d814-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
