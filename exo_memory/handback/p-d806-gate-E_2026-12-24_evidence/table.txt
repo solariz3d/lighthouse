@@ -1,0 +1,33 @@
+
+== day: 2560x1440, 2026-12-21T12:00:00, slowed 1; day1-A day2-B
+hub
+   median 4.50 4.50 -> 4.50 4.50 (gain 0.00, spread 0.00)
+   low1 5.55 5.40 -> 5.55 5.38 (gain 0.01, spread 0.17)
+   low01 6.45 6.50 -> 6.60 6.10 (gain 0.13, spread 0.50)
+   longest 6.50 6.70 -> 6.70 6.40 (gain 0.05, spread 0.30)
+   scriptOwn 4.10 4.10 -> 4.10 4.10 (gain 0.00, spread 0.00)
+   card 4.72 4.72 -> 4.76 4.78 (gain -0.05, spread 0.02)
+   draws / triangles 765 / 5.32 M, 765 / 5.32 M -> 669 / 5.40 M, 669 / 5.41 M; card load 100 100 100 100; limit card -> card
+gate
+   median 2.60 2.60 -> 2.50 2.50 (gain 0.10, spread 0.00)
+   low1 3.80 4.08 -> 3.55 3.63 (gain 0.35, spread 0.28)
+   low01 4.85 4.85 -> 4.77 4.75 (gain 0.09, spread 0.02)
+   longest 4.90 5.00 -> 4.90 4.80 (gain 0.10, spread 0.10)
+   scriptOwn 2.40 2.40 -> 2.30 2.30 (gain 0.10, spread 0.00)
+   card 2.35 2.35 -> 2.29 2.28 (gain 0.06, spread 0.01)
+   draws / triangles 534 / 4.03 M, 536 / 4.07 M -> 501 / 4.65 M, 509 / 4.68 M; card load 99 99 100 99; limit script and card, level -> script and card, level
+drive
+   median 4.00 4.10 -> 3.50 3.50 (gain 0.55, spread 0.10)
+   low1 5.55 5.64 -> 4.81 4.82 (gain 0.78, spread 0.09)
+   low01 6.65 6.70 -> 5.80 5.50 (gain 1.03, spread 0.30)
+   longest 6.70 6.80 -> 6.00 5.50 (gain 1.00, spread 0.50)
+   scriptOwn 3.90 3.90 -> 3.30 3.30 (gain 0.60, spread 0.00)
+   card 3.32 3.32 -> 3.29 3.28 (gain 0.03, spread 0.01)
+   draws / triangles 990 / 4.69 M, 990 / 4.69 M -> 802 / 4.76 M, 802 / 4.76 M; card load 91 89 99 99; limit script -> script and card, level
+memory open, page, MB: 2165 -> 2559
+memory open, drawing process, MB: 6330 -> 6052
+memory open, card held, MB: 3203 -> 2986
+memory end, page, MB: 2390 -> 2723
+memory end, drawing process, MB: 6537 -> 6439
+memory end, card held, MB: 3219 -> 3005
+open, s: 126.3 -> 149.8; faults 0 0
