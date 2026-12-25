@@ -17,6 +17,8 @@ On a branch of your own off T-180 main f295b6dd, in a worktree you already have 
 5. `a-d818-shots` when Alpha posts D818 CODE STANDS. It meets 1 and 2 in `world.js`; `idleview.js` calls `idleStage.show(pick)`, `idleCars.at` and `idle.input`.
 Keep each merge a commit of its own, so that one piece can be left out again. Then a board row "D822 JOIN STANDS" with the sha, and end your turn.
 
+**CHANGED 09:24, his word of 09:23: `change_d822_build_now_2026-12-25.md` goes before everything below. No round 2, no more test runs before the install; one look at the finished program.**
+
 ## When the hub is closed: who has the machine
 | round | who | what |
 |---|---|---|
