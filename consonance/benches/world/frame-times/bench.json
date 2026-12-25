@@ -31,6 +31,7 @@
     "opening": { "what": "yes: the opening second by second in place of the phases: a first opening and a second for each round (times), what the page was doing and for which file or area, and the big files", "values": ["yes", "no"], "default": "no" },
     "opening-until": { "what": "how far an opening is followed: areas, until the last area stands; open, until the hub itself is whole", "values": ["areas", "open"], "default": "areas" },
     "opening-second": { "what": "no: the first opening only, for setting two builds side by side in half the time", "values": ["yes", "no"], "default": "yes" },
+    "opening-cpu": { "what": "yes: beside each of the longest frames after the opening, what the page's thread and the card's thread in the browser were at, and how much of it they had a processor for: a stop with little of it on a processor is the machine's or a wait, not the script's work", "values": ["yes", "no"], "default": "no" },
     "opening-plant": { "what": "plant a delay in one file of the world as it is served, written as the file from the world's own folder, a colon and the ms; the opening must then show it in its second, by its name" },
     "opening-keep": { "what": "yes: keep every raw record beside the results, large", "values": ["yes", "no"], "default": "no" },
     "car-draws": { "what": "how many draws each grey box is: the hub draws a car once for each of its materials", "default": "1" },
