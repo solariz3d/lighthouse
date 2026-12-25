@@ -11,3 +11,4 @@ The night's handoff takes its rows from here. A row leaves when L finishes it to
 5. **The new cars on D too:** the flames' colours are mended on L tonight (`lib-l406-ringshots`); D gets it with the install.
 6. **Memory files made on L only:** `let-a-seat-finish.md`, `lay-his-drawing-over-the-build.md`, for the next private bundle.
 7. **The hub's car list: Classic, Modern, Active under each T-180** (his, 01:48), in place of Normal / Active; the Sports-125 found by the hub. `loop/note_car_list_and_protos_2026-12-25.md`. **The protos get an area of their own,** to be thought up with him first.
+8. **For the next private bundle:** `C:\Consonance\private\t180_research_2026-12-25\13_sums.mjs`, the sums behind the page on the new cars. It works the cars' own jet script over again, so it stays out of the public repo.
