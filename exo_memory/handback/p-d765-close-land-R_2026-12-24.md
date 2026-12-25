@@ -51,3 +51,13 @@ Order: `[chair:MAIN]`, 23:16, "D765 — close, third push". Written before the p
 - No merge, no build, no install, no test run. The release and T-180 were not touched.
 
 **Wrong if** GitHub's main does not hold d20787a96, or `handoff_lighthouse_2026-12-24-D.md` there is not blob d9624a362.
+
+## The fourth push, same night
+Orders: `[chair:MAIN]`, 23:20, "D765 — close, fourth push", and 23:21, "grown by two". Written before the push, so that it rides in it: the pushed sha, the push-gate row and the read-back are in my ring, not here.
+- Taken, on caeb9a5ba: cd96e7aee, 67bbad666, b9e0f2631. All three read whole, as diffs.
+- checked, `git diff --numstat`: five text files, four notes and one script of 8 lines. No sound, no bank, no picture, no file of the cars' author. `engines.mjs` reads his folders and prints figures; it holds nothing of theirs. I did not run it.
+- The map names the cars and gives a few of their own words about their engines. checked by `git grep` on origin/main: each of those car names was public there before this push, and so were the script's drive paths. The order allows the figures.
+- The text of the three commits and of this record is scanned together, before the push; the counts are in the ring.
+- No merge, no build, no install, no test run. The release and T-180 were not touched.
+
+**Wrong if** GitHub's main does not hold b9e0f2631, or either handoff's blob there differs from the one in this commit.
