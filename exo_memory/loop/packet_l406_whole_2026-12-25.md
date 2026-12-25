@@ -6,21 +6,21 @@ SPLIT: tonight, all at once. Speed (graph L406): E the trace, alone on the machi
 
 ## His words
 - **12-24 23:08:** "also, when not even moving, the car spinnining was lagging right in the beginning as shit loaded. It needs even more speed passes on the laptop during work tonight. like a shit ton"
-- **12-24 23:09:** "but once it loads, the camera angles in the hub are slightly smooth, but there is like a hitch, like it almost goes back and forth pulsing SLOWLY, like most people wouldnt even notice, but i have hppd and cranked senses'"
+- **12-25 01:40,** on the slow pulse: "it was like, half second ish, but bro, we are chasing shadows with that just make it run better, then i will test on laptop"
 - 12-24 01:13, to every builder: "how about we re orient a bit what it means to prove it, simply build it with confidence,thats how id prove it, not by breaking it and testing it 100 times to get it right, but use some flourish and believe in yourself"
 
 ## What must come out
 **Join O's `o-l406-steady`, P's `p-l406-first` and your `e-l406-second`, and time the hub as he will meet it:** first minute and idle loop, real cars, his window, today's installed 29eb311e by turns with the joined one.
-- The camera's and the car's evenness by O's figure; the ten longest stops; the middle frame; the gate and the drive, which may not be slower.
+- The ten longest stops; the middle frame; the gate and the drive, which may not be slower.
+- **He tests this build himself on this laptop as soon as it is installed.** It is the one he waits for: it waits for no road and no other piece.
 - A mend that gives nothing, or costs something elsewhere, comes out here, by name.
 - **Then the next list:** what is dearest now. He asked for many passes; the next one starts from it.
 
-**Wrong if** he opens it and the car still catches while the places come in; or the pulse is there and our figures say it is gone.
+**Wrong if** he opens it and the car still catches while the places come in.
 
 ## Known
-- **Added 01:33: O's branch does not mend the pulse,** and says so. What it brings: after a stop the world no longer jumps by the stop's whole length. The even step was tried, made it worse, and is out again. So the pulse is still open, and your report says it is.
-- **One run for the pulse, inside your quiet block:** O's runs stood beside the suite and the bakes, at 48 to 64 frames a second, so nobody has seen this laptop's idle loop alone yet. Run O's `world/frame-times/even.js` once on the idle loop (branch `o-l406-rec`; its `--replay` gives the held step's figures from the same frames without a browser). A beat with a period, or none: either is an answer.
-- **Mind the bench's own hand:** `even.js:165-167` asks the page how it stands once a second. O found a beat of exactly one second in the idle loop's frame time and left the cause open. Leave the page alone while it records before you call that beat the hub's.
+- **The slow pulse is dropped at his word (01:40):** no run for it, no figure of it, no evenness table. What O's branch brings is small and stays: after a stop the world no longer jumps by the stop's whole length.
+- P took no timing of its own: its hand-back says which of your ten stops each of its four commits should take away. Your one table says yes or no to each, by name.
 - Join without main in it: with main merged, `CHANGELOG.md` stands outside the graph's list and the gate goes red. If main has moved (the early train), time a local join with main and name that commit in the hand-back.
 - Harmonia lands what you hand on, builds and installs it. The last install of the night is about 07:00.
 
