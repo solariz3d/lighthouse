@@ -25,6 +25,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **Landing now (Harmonia):** D799 with P's mend (E's gate GREEN, 2.5 ms), D805 (the world between), D804's music: one install, r-d799-t180 855b3afa, with a picture of the speakers. Then Harmonia's own core cut goes up.
 - **D807:** `card` (C) runs; `stand` (O) is a HOLD and lands through D809.
 - **D809** (make809.cjs), the second speed pass over the whole world, on 855b3afa: `whole` O, `memory` P, `shade` A → `time` E, whose hand-back says yes or no to Assetto (hub 4.5, gate 2.6, drive 4.1).
+- **D810** (make810.cjs): `rock` C closes the canyon; the landing goes in with hub-closed row 1 red by name (ruling_open_canyon). Until green: no free driving on this land, no whole land in Assetto.
 - **Yes:** the Assetto test opens: map_first_assetto_test, its order of work confirmed by D808 (B). **No:** the world inside the track builder goes ahead of it.
 - His ears' page for the music: b-d804-out/ears/index.html.
 - **Last in line:** the world inside the track builder, for him to draw his track in (his 13:43): loop/map_draw_in_the_world_2026-12-24.md. One pane; opens when the Assetto test is done, or ahead of it if the speed gate holds Assetto back.
