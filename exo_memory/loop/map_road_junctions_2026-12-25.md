@@ -75,4 +75,4 @@ HIS, 05:38: "they are better the connections, but i think we might need to do a 
 - Not one stamp 35 times: the angle, the width and the busier turn decide each. A crossing of four arms and a track of gravel are other kinds; look up a real one of that kind first.
 - Order: the ones he drives most (the hub's own roads and the ring) first, then the loops, then the rim. In batches he can look at, not one by one.
 - "them" is read as the junctions. The bridges stay as said: the crossing first, a picture beside the real one, then his word.
-- Still his: white or yellow middle lines. One picture in yellow is owed to him.
+- **HIS, 06:18: "yellow in middle white on the edges?"** Read as his pick: middle lines yellow, edge lines white, on every road. The stop line stays white.
