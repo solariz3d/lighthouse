@@ -46,8 +46,9 @@ One bake for all of 2 and 3, and the land file wants room first (row 11 on D's l
 | square | a smaller road on a bigger one; the last metres bend to come in square | most of the 37 |
 | slip lanes | two big roads, and room beside them; an island each side, the turn taken without stopping | the south loop, the tower way, the mountain road, the road north and to the east climb, on the ring |
 | merge | two fast roads already nearly side by side (under about 20 degrees) | the north-east road on the road north; the shelf road's foot |
-| roundabout | three or more big roads at one spot | none chosen; the hub's own round place is the pattern |
 | crossroads | streets of one size | the town |
 | turn lane | a busy way in off a fast road | the ring at the stations, the motel, the drive-in |
 
 The drawings use a 10 m main road, 9 m side road, 13 m corners at the square one and a 5.95 x 2.67 m car. **Order stands: the junction in his picture first, as `square`, shown to him; then the pass.**
+
+**HIS, 03:51: "no roundabouts".** The row is out; five kinds. Nobody adds one. The round place at the hub that stands already is left as it is.
