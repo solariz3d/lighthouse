@@ -1,0 +1,134 @@
+{
+  "use_when": "Before a road is baked: where does one road break where another begins, or inside itself? Kinks, steps, width jumps, loose ends, slanted joints.",
+  "words": [
+    "bad joint between two roads, joints in the road network, seam where roads meet",
+    "kink, sharp corner or fair hairpin, bend drawn with too few points",
+    "step or lip in the tar where two roads join, height mismatch at a junction",
+    "road gets wider or narrower all at once, edge jumps, no taper",
+    "loose end, dangling road, stub that stops short of the ring",
+    "side street not square to the main one, slanted mouth, junction angle"
+  ],
+  "inputs": {
+    "checkout": {
+      "what": "the T-180 checkout whose road network is read; it is never written",
+      "required": true,
+      "like": "your worktree"
+    },
+    "roads": {
+      "what": "only what these roads have a part in: names, with ; between. Else all"
+    },
+    "near": {
+      "what": "only within so many metres of a place: x,z,metres"
+    },
+    "only": {
+      "what": "which tests, with commas between: sharp, angle, height, width, loose, beside, slant. Else all"
+    },
+    "angle": {
+      "what": "sharp: a point inside a road is told from this many degrees up",
+      "default": "12"
+    },
+    "radius": {
+      "what": "sharp: a bend tighter than this many metres is a fault even when it turns evenly",
+      "default": "12"
+    },
+    "flat": {
+      "what": "sharp: how far, in metres, the flat side between two points may lie off the round bend it stands for; more is a bend drawn with too few points",
+      "default": "0.3"
+    },
+    "joint": {
+      "what": "angle: two roads end to end may turn this many degrees",
+      "default": "4"
+    },
+    "step": {
+      "what": "height: the step allowed between two roads that both have heights, in metres",
+      "default": "0.1"
+    },
+    "ground-step": {
+      "what": "height: the step allowed where one of the two takes the baked ground's height, which lies a little under the tar of a dug road",
+      "default": "0.4"
+    },
+    "width": {
+      "what": "width: the jump allowed end to end, in metres over both edges together",
+      "default": "1"
+    },
+    "meet": {
+      "what": "two ends this near each other, in metres, meet end to end",
+      "default": "3"
+    },
+    "beside": {
+      "what": "a loose end this near another road's edge, in metres, is told as a stub beside it",
+      "default": "20"
+    },
+    "square": {
+      "what": "slant: this many degrees off square still counts as square",
+      "default": "20"
+    },
+    "along": {
+      "what": "slant: this many degrees off the other road's own way still counts as along it",
+      "default": "8"
+    },
+    "ground": {
+      "what": "whether the baked ground is read for a road with no heights of its own: auto (when the checkout has it), yes, no",
+      "values": [
+        "auto",
+        "yes",
+        "no"
+      ],
+      "default": "auto"
+    },
+    "rows": {
+      "what": "how many rows are printed; the files hold them all",
+      "default": "40"
+    }
+  },
+  "out": "A table, the worst first, faults before what is fair, and a last line of counts by kind; whole in joints.txt, and with every figure in joints.json. Exit 0 when it was worked out, whatever it found; what you gave wrong is refused in a sentence.",
+  "reset": "Nothing is left in the station, and nothing is written but the folder of results.",
+  "notes": [
+    "It does not start while somebody has the machine to himself (an exclusive hold). A run is a few seconds.",
+    "It reads the network's lines, not what is drawn: rounded mouths, painted lines, lamps, kerbs and floors that go on from a road's end are not seen.",
+    "A bend is fair when the points beside it turn the same way at a like rate; a point that turns more than 2.5 times as fast as both is a kink.",
+    "A road that ends on another's side is compared in height where it comes off that one's tar, with the lean the other has there; its last metres lie under it.",
+    "The ground is the last bake's: beside a road moved since, a step against the ground means little.",
+    "How steep a road is, and its tightest bend over a longer reach: land-from-above."
+  ],
+  "different_because": "land-from-above measures one line at a time against the land; this holds every road's ends against every other road, and finds the places by itself.",
+  "variations": [
+    {
+      "id": "end-to-end",
+      "what": "a new road that goes on into another: is there an angle, a step or a jump in width at the joint",
+      "set": {
+        "checkout": "worktree",
+        "only": "angle,height,width"
+      },
+      "job": "p-d794-eastlink-E_2026-12-24.md: at the joint with the climb the gap, the step in height and the turn, and the tar wider there"
+    },
+    {
+      "id": "square-ends",
+      "what": "a town's streets: does each end come in square to what it meets",
+      "set": {
+        "checkout": "worktree",
+        "only": "slant",
+        "square": "3"
+      },
+      "job": "p-l405-streets-C_2026-12-24.md: every end square to within 3 degrees of what it meets"
+    },
+    {
+      "id": "stopped-short",
+      "what": "a road was moved: which others no longer reach it",
+      "set": {
+        "checkout": "worktree",
+        "only": "loose,beside"
+      },
+      "job": "p-l405-ringroad-C_2026-12-24.md: two short pieces ended 17 m short of the new line"
+    },
+    {
+      "id": "kink-or-bend",
+      "what": "a tight bend: one round turn, or corners with flat sides between",
+      "set": {
+        "checkout": "worktree",
+        "only": "sharp"
+      },
+      "job": "p-l405-gooseneck-C_2026-12-24.md: the two tight bends were first drawn as two corners each with a flat side between"
+    }
+  ]
+}
