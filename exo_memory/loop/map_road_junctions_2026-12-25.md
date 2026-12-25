@@ -37,3 +37,17 @@ Worst: the north-east road on the road north 0; the shelf road's foot 5; to the 
 One bake for all of 2 and 3, and the land file wants room first (row 11 on D's list).
 
 **Wrong if** he finds one meeting with a point, a loose line or a step in it; or a road he called good is moved anywhere but near its ends.
+
+## HIS, 03:48: a whole pass, and kinds
+"the connections between roads needs a whole pass with the research found, different types of roads, etc, turn path roads idk what they called". They are **slip lanes** (in US manuals, channelized right-turn lanes). So not one rule for all, but a kind for each meeting, by the two roads' size and angle. Drawn to scale by `evidence_joints_2026-12-25/kinds.cjs`; on his Roads page under "Where roads meet". The places are my proposal; he has not ruled on them.
+
+| kind | when | where, first |
+|---|---|---|
+| square | a smaller road on a bigger one; the last metres bend to come in square | most of the 37 |
+| slip lanes | two big roads, and room beside them; an island each side, the turn taken without stopping | the south loop, the tower way, the mountain road, the road north and to the east climb, on the ring |
+| merge | two fast roads already nearly side by side (under about 20 degrees) | the north-east road on the road north; the shelf road's foot |
+| roundabout | three or more big roads at one spot | none chosen; the hub's own round place is the pattern |
+| crossroads | streets of one size | the town |
+| turn lane | a busy way in off a fast road | the ring at the stations, the motel, the drive-in |
+
+The drawings use a 10 m main road, 9 m side road, 13 m corners at the square one and a 5.95 x 2.67 m car. **Order stands: the junction in his picture first, as `square`, shown to him; then the pass.**
