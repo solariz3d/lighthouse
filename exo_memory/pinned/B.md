@@ -1,5 +1,13 @@
 # B's carry (2026-12-25, 05:00, on L)
 
+**FIRST ON D, in this order (chair, 12-25 06:03). Own environments, `b-l406-own-environments` 623a508f; nothing new before 1 has run:**
+1. **The real app:** its file window, Add environment, Add object, Rename, Remove, then close it and open it again: do the environment, its objects and a saved track come back? `environment_add` and `environment_write` (`src-tauri/src/environments.rs`) have never run in it and have no test of their own.
+2. **Size:** a third handle on the ring. `size` is in the data, and `placed` in `app/core/objects.js` and the ground's sums reckon with it already.
+3. **A `.blend` picked as it is.** His: "most creators prob use blender". `src-tauri/src/blender.rs` finds Blender and runs it with no window; run it with the file's scripts off, and export with Apply Modifiers on, so that mirror and array come along (that they are left out otherwise I have not tried). What comes out goes through `environmentfile.js` like any other. No Blender here: say so, and how to export.
+4. **Changing an environment changes it for every track drawn there.** Say it on the screen at that moment, with how many tracks (`tracksIn`), not only afterwards.
+5. **Bench:** `steps` (the ground in its level steps) into the picture job of `world/land-from-above`; it is `rimsouth/steps.cjs` in L's scratch.
+Every `C:/consonance-scratch` path below is on L only.
+
 **Own environments and Objects: built, not joined, he has not judged them.** `b-l406-own-environments` 623a508f. Hand-backs: `p-l406-own-environments-B`, `p-l406-pieces-B` (2026-12-25). What to turn if he speaks:
 - The light or the sky over a brought in scene: `app/preview/ownworld.js` skyPicture, the sun's 3.4, environmentIntensity 0.42. The plain ground's colour: `flat` there.
 - How a thing is taken hold of, or from what width it counts as ground: `app/core/objects.js` thingAt, LAND. Its words and buttons: `draw` there.
