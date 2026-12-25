@@ -11,11 +11,14 @@ while read d sha; do [ "$(git -C $R/$d rev-parse --short=8 HEAD)" = $sha ] && [ 
 e-d801-dishes 47cc0542
 e-d812-whole e754f92c
 e-d803-farcars e321a16e"
-mkdir -p old; mv -f s*.json s*.log s*.jpg tries-run* looks* others.log old/ 2>/dev/null
+mkdir -p old; mv -f s*.json s*.log s*.jpg tries-run* looks* solar.log solar-* others.log old/ 2>/dev/null
 run() { quiet; for i in $(seq 12); do tasklist //NH //FO CSV | grep -qi robocopy || break; [ $i = 12 ] && stop "Robocopy has run for two minutes"; sleep 10; done
   n=$1; shift; node $L --run --exclusive --timing --priority belownormal --cmd "E D838 timing $n" -- node one.cjs $n -- "$@" --out $R/e-d838-out/time2 --name $n --cars-from $A; c=$?; echo "$n exit $c, $(date +%H:%M:%S)"; [ $c = 0 ] || { mv -f $n.json $n.log old/ 2>/dev/null; stop "at $n (exit $c)"; }; }
 side() { run $1 $B/shots.js --hub $R/$2 --only "skimming the roof;the reactors behind the hub" --seconds 4 --plant 0 --list yes --picture yes; }
 (cd $R/e-d803-farcars && node $L --run --priority belownormal --cmd "E D838 two small tests" -- node --no-warnings --test app/test/hub-draws.test.js app/test/hub-hidden.test.js) > tests.log 2>&1 || stop "a test is red: tests.log"   # some 15 s
 side s1-main e-d809-time; side s2-draws e-d801-dishes; side s3-look3 e-d812-whole; side s4-hidden e-d803-farcars; side s5-main-again e-d809-time
+node tab.cjs > tab.txt   # what stands so far is kept, whatever is cut after it
 run looks $B/tour.js --hub $R/e-d803-farcars --places hub --lines none --tries $R/e-d838-out/time2/tries.json
+node tab.cjs > tab.txt
+run solar $B/tour.js --hub $R/e-d803-farcars --places hub --eyes "tower-shot: -1410,-3215,120 to -562,-1391,40" --lines none --tries $R/e-d838-out/time2/solar.json
 node tab.cjs | tee tab.txt
