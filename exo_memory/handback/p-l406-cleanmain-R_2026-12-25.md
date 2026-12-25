@@ -89,3 +89,41 @@ On 589e944dc, main's tip at 02:17:37, one commit over the new main. Run in one h
 - The wake hook still points this seat at `map/Q.md`; mine is `map/R.md`.
 
 Wrong if: `git rev-list --objects origin/main..main` on L names any blob of `oldblobs.bad`; or GitHub's lighthouse main, once pushed, holds a file `second_look/13_sums.mjs` in any commit; or `git diff --name-only f04484e4e 78dc898d7` (with the bundle fetched) names a file outside the research folder; or a seat's branch made after 01:30 on 12-25 still descends from f0f08b438.
+
+## After the push
+Added after the send, as a second commit; it rides the next push. VERDICT with it: DONE. Lighthouse main on GitHub is 2c0627f37b9d61337af8ec185e45e02dad9853db, sent 02:29:39, gate row 972 allow, read back 02:29:50. The 01:50 hold on lighthouse is over.
+
+**Before it**, in one heavy-run slot (`final.sh`, 02:27:51 to 02:28:54):
+- **The record's commit:** 2c0627f37, on main's tip of that minute, 829736953 (two commits of the librarian over 589e944dc). `git diff --name-status 829736953 2c0627f37`: this file added, `exo_memory/map/R.md` and `exo_memory/pinned/harmonia.md` changed.
+- **The named tests, on that commit:** `node consonance/tools/touched-tests.js --base 81c918a0d --no-cargo`, rc 0, 56.6 s: 12 green, 0 failed, 0 crashed, 0 not run, of 12 test files, and each of the 12 has its own `ok` line (`touched-final.out:147-158`). The cargo command the selection names was printed and not run. 57 of the changed files are read by no test: they went untested, not green.
+- **The scan, on that commit:** the same command as above with `81c918a0d..2c0627f37`, rc 0. Control 4 of 4 and 6 of 6. 59 commits, 6,662 added lines, 67 files (js 5, json 3, md 59), 0 not text. Key-shaped lines 0, mail-like 0. Server numbers 3 and key words 4: the ones read above, and this file's own two lines that name them. The gate's dry run: allow.
+- **The film project's name:** the same command on 2c0627f37: control passes, 8,324 lines read, 0 hits.
+- **User folders, the 32 by kind:** 15 name the builder's checkout and 15 the folder on L that holds the browser library the packets point a test at (one I opened: `exo_memory/loop/packet_l406_town_2026-12-25.md:48`), both of a kind that 4,517 files on origin already hold (`git grep -l` for a folder under Users, on 81c918a0d). 2 name a screenshot of his by its path under his pictures folder: `exo_memory/loop/map_l406_picture_scale_2026-12-25.md:5` and `exo_memory/loop/map_l406_his_whole_network_2026-12-25.md:24`. A path and a file name, no picture.
+- **The old pages once more:** `git rev-list --objects 81c918a0d..2c0627f37`: 393 objects, 0 of the 12 old blobs among them, the script's name in 0 paths.
+- **Origin:** `git ls-remote origin refs/heads/main`: 81c918a0d, the base. `git merge-base --is-ancestor` of it under my commit: yes.
+
+**The push:** `git -C C:/consonance-scratch/r-l406-land push origin 2c0627f37b9d61337af8ec185e45e02dad9853db:refs/heads/main`, alone. It printed `81c918a0d..2c0627f37  2c0627f37… -> main`.
+- **How it waited:** the gate does not see a push that runs behind another program (`push-gate.js:27-28`), so the push could not go through the lock's queue as the scan did. It went after `while test -e <the hold file>; do sleep 2; done`: begun in a moment with no hold, but not inside a slot. A timing session could have begun during its few seconds; I did not look whether one did.
+- **The gate's row:** `C:/Consonance/data/push-gate.jsonl`, row 972: t 2026-12-25T08:29:39.695Z, decision allow, scanned my worktree, remote origin, src 2c0627f37….
+
+**After it**, in one heavy-run slot (`after.sh`, 02:29:50 to 02:30:01):
+- **Read back:** `git ls-remote origin refs/heads/main`: 2c0627f37…. The local copy of origin/main is the same after `git fetch origin main`.
+- **Local main:** it had moved by one commit during the send (442d07f86, the librarian). Joined in my worktree, `git merge --no-ff`, no conflict: fa65312e6b7aa285e51d29cb48d7a437f339f426. The shared checkout came up with `git merge --ff-only fa65312e6`, which wrote my three files there. Its status before and after: 92 lines, 0 differing. GitHub lacked 2 commits then (442d07f86 and the join); this section's commit is a third.
+- **Leftovers** (`node consonance/tools/leftovers.js`, as printed):
+```
+leftovers · 2026-12-25T08:29:55.302Z · read-only
+tab proxies          UNCALIBRATED (read 0, and the control made none (0 → 0 → 0))
+worktrees            consonance-scratch/r-l406-land 46 linked + main
+strays               not scanned (give --strays <folder> --prefix <name>-)
+fake roots           0
+orphan browsers      0 headless roots whose parent is gone
+our long-running     0 (older than 120 min, or 15 min when its parent is gone; infrastructure left out)
+```
+- **Removed:** my scratch clone `rewrite.git` (360K of its own), its work folder, and the first bundle, made before main moved and superseded. Read first: the shared repository has no alternates file, and 78dc898d7 and 175efa6ea are in its own store.
+- **Kept:** the way back, `git bundle verify` rc 0 after the removal; the pairs, the scripts and their outputs. My worktrees stay for the night's build: `C:/consonance-scratch/r-l406-land` (`r-l407-rec`, at local main), and in the builder's repository `r-l405-land` and `r-l405-final`.
+
+**Outside my piece, two more:**
+- The two lines that name his screenshot point at a folder D cannot open; the copy with the librarian's marks is in L's scratch only.
+- This seat's brief says it was built from HEAD 6970b52fd. That is one of the 27: f1daf6081 by the table. The app's next build of the brief will name a commit that exists.
+
+Wrong if, for the push: GitHub's lighthouse main neither is 2c0627f37 nor descends from it; or row 972 of the gate's log does not say allow for that sha; or `git status` in the shared checkout shows a file changed that was not in its 92 before.
