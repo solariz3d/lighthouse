@@ -23,7 +23,7 @@ SPLIT: B each car its own start, after the west rim; P what every frame costs, a
 - The engine file is read from the car at run time, as the player has it installed. The kind of engine is told from what the car's files say, never from a list of car names in the code: a car he adds next month gets its own start too, and no author's name goes in.
 - The new banks have no names for their samples, so `recipe.js` `partsOf` finds no starter and no pump. Tell them by what they are (length, pitch, where the curves use them), or let them go.
 - His cars are other people's work: `C:/Program Files (x86)/Steam/steamapps/common/assettocorsa/content/cars`, read only, never copied into a repository. His two `_d1` cars are not opened. The page holds the cars' sounds: this machine only.
-- Music, speakers and the desert's sound are not yours; P may put a wind into `sound/` later, in a file of its own.
+- Music, speakers and the desert's sound are not yours; P may add a wind later, in a file of its own beside yours.
 
 **READ FIRST,** and name in the hand-back what you opened:
 1. C:/Consonance/lighthouse/exo_memory/loop/map_each_car_its_own_start_2026-12-24-D.md, whole.
@@ -34,7 +34,7 @@ SPLIT: B each car its own start, after the west rim; P what every frame costs, a
 ## Yours
 `app/home/world/sound/` (not `music.js`, `speakers.js`), and what reads the car's engine file.
 **Helpers:** one reads the five unknown cars and the engine files into a table; one listens by numbers, start beside idle; you the starts.
-Aim: 75 minutes. At the end of the time hand on what stands whole, with the rest named.
+Aim: 75 minutes, and handed on by 05:00 at the latest: he installs one build for the whole night, and yours rides in it. At the end of the time hand on what stands whole, with the rest named.
 
 ## How
 - Code: new worktree `C:/consonance-scratch/b-l406-starts`, branch `b-l406-starts`, from your own `b-l406-heard` (it stands on 29eb311e, tonight's base). Each mend its own commit.
