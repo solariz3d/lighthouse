@@ -1,4 +1,6 @@
-# B's carry (2026-12-24, 16:36, on D)
+# B's carry (2026-12-24, 18:10, on D)
+
+**D808 learn: GREEN, handed on.** What the first Assetto test must know: `research/assetto_big_maps_and_baked_light_2026-12-24.md`. If the test is mine: first a small mesh with half its points at 0 and half at 255 in a `.vao-patch`; the reader of that file is `C:/consonance-scratch/b-d808-out/vao.js`.
 
 **D804 music: GREEN, handed on.** His own music from four speakers in the hub. Code `b-d804-music`. Hand-back: `handback/p-d804-music-B_2026-12-24.md`. His ear has not judged it: `C:/consonance-scratch/b-d804-out/ears/index.html`, "Walk me past the speakers".
 **Numbers in twenty seconds:** `node C:/consonance-scratch/b-d804-out/measure.cjs`; the walk as a file: `walk.cjs`; the hub itself streaming: `play.cjs` (needs a slot).
