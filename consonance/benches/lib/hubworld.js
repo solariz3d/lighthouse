@@ -33,7 +33,7 @@ function findPuppeteer(env = process.env) {   // no copy ships with the room: an
   const hit = at.find((p) => fs.existsSync(path.join(p, 'package.json'))); if (!hit) throw refuse('puppeteer-core was not found under ' + root + '; set CONSONANCE_PUPPETEER to its folder');
   return require(hit);
 }
-const launch = (px, more = []) => findPuppeteer().launch({ executablePath: findChrome(), headless: 'new', args: ['--mute-audio', '--enable-unsafe-webgpu', '--hide-scrollbars', '--no-first-run', `--window-size=${px[0]},${px[1]}`, ...more] });
+const launch = (px, more = []) => findPuppeteer().launch({ protocolTimeout: 600000, executablePath: findChrome(), headless: 'new', args: ['--mute-audio', '--enable-unsafe-webgpu', '--hide-scrollbars', '--no-first-run', `--window-size=${px[0]},${px[1]}`, ...more] });
 
 // ---- the stand-in car: one grey box, 5.60 x 2.36 x 1.27 m, through the checkout's own writer; with draws over 1, that many shells one inside the
 // other, each of its own material ----
