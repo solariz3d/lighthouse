@@ -35,7 +35,7 @@ function standIn() {
   const does = {
     save_track: (a) => put('track/' + a.name, a.text), open_track: (a) => { const t = get('track/' + a.name); if (t === null) throw new Error('no such track: ' + a.name); return t; },
     list_tracks: () => Object.keys(all()).filter((k) => k.startsWith('track/')).map((k) => k.slice(6)), save_undo: (a) => put('undo/' + a.name, a.text), open_undo: (a) => get('undo/' + a.name),
-    save_autosave: (a) => put('autosave', a.text), open_autosave: () => get('autosave'), clear_autosave: () => put('autosave', null), list_pieces: () => [], list_track_backups: () => [],
+    save_autosave: (a) => put('autosave', a.text), open_autosave: () => get('autosave'), clear_autosave: () => put('autosave', null), list_pieces: () => [], list_track_backups: () => [], environments_here: () => new URLSearchParams(location.search).getAll('here'),
   };
   window.__TAURI__ = { core: { invoke: async (cmd, args) => (does[cmd] ? does[cmd](args || {}) : null) } };
 }

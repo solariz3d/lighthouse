@@ -1,4 +1,6 @@
-# B's carry (2026-12-25, 04:12, on L)
+# B's carry (2026-12-25, 05:00, on L)
+
+**L406 environments: handed back.** `b-l406-environments` 36303945, must land with E's line in `app/preview/index.js` (`worldHere`). The rows: `app/core/environments.js`. The desert is on only where `%APPDATA%/com.solariz3d.t180-track-builder/environments.json` holds `["desert"]`, no byte-order mark. If he does not see the list: that file first. The first view from high up is E's. The junction table is C's now, my lines in `C:/consonance-scratch/b-l406-out/meetings/lines_B.md`.
 
 **L406 square: one junction built whole, waits for his eyes.** Code `b-l406-square` (in `b-l406-west`, its baked land uncommitted there); page `C:/consonance-scratch/b-l406-out/square/index.html`; hand-back `handback/p-l406-square-B_2026-12-25.md`, row 6 is what the next 36 need. All in `hub/roads_square.js`: corner `r` in SQUARES, WIDER and OPENS the flare, STOP and DASHES the paint, SWEPT how far the sand is kept off. Pictures: `b-l406-out/sq_eyes.sh <checkout> <out>`, with CONSONANCE_PUPPETEER set.
 **The sound page's list:** `b-l406-soundpage` 5703d1e0, for D.
