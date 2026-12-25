@@ -4,7 +4,8 @@ Open the file before trusting a line here.
 
 ## Live threads
 - **L406 rim road, 12-25:** the north, the bowl and the Well in one land, bddf5efe on `a-l406-build3`, in the third build: `…/p-l406-rimbuild-A_2026-12-25.md`. **Next: the south's dig, on the desktop**, eight steps there. It waits for his yes on the line and the bridges, and his word on the notch's ends (open cut or tunnel). With it goes the north's mouth on the west rim, moved to about (5358,-1259). Scripts: `exo_memory/loop/evidence_rim_2026-12-25/`.
-- **L408 limits, parked:** only when the chair rings L408 again. `holdPerMps(MACH6)` (all 150) into `finish.js` and `level.js`, then the three red test files, then the harnesses. Code bfc91eaad is UNFINISHED, six tests red: do not merge it.
+- **The Well's pit wall, seen on the built program 12-25:** thin straight dark lines, upright and in zigzag, not like rock (well-level-way.jpg, Harmonia's row of 06:38). Look first at my own skin mend, c4a803ba: `ks` in `landskin.js` takes each triangle's own direction, so it can break along the triangles' edges. A guess, not looked at.
+- **L408 limits, parked:** goes on at the desktop, when the chair rings L408 again; what was read is in `exo_memory/loop/read_l408_limits_2026-12-25.md`. `holdPerMps(MACH6)` (all 150) into `finish.js` and `level.js`, then the three red test files, then the harnesses. Code bfc91eaad is UNFINISHED, six tests red: do not merge it.
 - **Owed to the bench `world/land-from-above`:** `climb.cjs` and `place7.cjs`, before they are used again.
 - **D811 `line`, 12-24:** `…/p-d811-line-A_2026-12-24.md`. Open: E's timing at the gate decides Assetto.
 - **D809 `shade`, 12-24:** `…/p-d809-shade-A_2026-12-24.md`. Open: the Ring's low plants throw no shadow; nothing darkens the ground under wheels and posts; `race.mjs` belongs in a test.
