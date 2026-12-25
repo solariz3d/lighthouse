@@ -2,6 +2,8 @@
 
 The night's handoff takes its rows from here. A row leaves when L finishes it tonight.
 
+**First, with the next change of the land (06:44):** the new north rim's way in from the west rim moves some 350 m up, to about (5358, -1259), 442 m of new road; the west rim's own crest hides the cars where it is now. Alpha measured it: `handback/p-l406-rimbuild-A_2026-12-25.md` on a-l406-rec. In the same change, the bank at the spur road and the two mouths on the mountain road: `research/where_a_road_belongs_2026-12-25.md`, the table.
+
 1. **The slow pulse: DROPPED at his word.** HIS, 01:40: "it was like, half second ish, but bro, we are chasing shadows with that just make it run better, then i will test on laptop". No run, no bench and no held step for it, on L or on D. The work is speed. It is not mended, and nobody tells him it is. What O found stays in `handback/p-l406-steady-O_2026-12-25.md`.
 2. **Rows 3 to 8 of the audit** (`loop/audit_plans_2026-12-25.md`): the better light beyond the Ring, fountains and solarpunk pieces round the hub, the sideways intro, one track opened in Blender, the grip value read in the game, T-180 tracks found by their shape.
 3. **The town's houses,** if O has not begun them by 04:00 (same file, "The town, my pick").
@@ -43,3 +45,8 @@ The night's handoff takes its rows from here. A row leaves when L finishes it to
 26. **The rim road.** North laid on his pen, his yes (05:01), a trial dig on L. South: his line read as shelves and steps, Bravo draws it: `loop/change_l406_rim_south_2026-12-25.md`, `loop/map_l406_rim_south_his_shelves_2026-12-25.md`.
 27. **Players' own environments from Blender** (his, 05:10): `loop/map_own_environments_2026-12-25.md`. Everyone gets Empty and Add environment; the Desert Hub row stays ours.
 28. **Oscar and Papa, one more, together** (his, 05:03: "it has to be the best addition"): `loop/letter_3_to_oscar_and_papa_2026-12-25.md`, their page in `spread/`. It goes on on D and does not end at 16:00. A surprise for him until there is a picture. Papa's Ears and the listening place have his yes. **It is the Well** (`spread/the_well_2026-12-25.md`); his yes 05:17. It needs the next land bake.
+29. **Where a road belongs, before how it looks** (his, 06:32: "how to properly be aware of where it needs to be to be not just realistic, but functional"): `research/where_a_road_belongs_2026-12-25.md`. Five questions; `where.cjs` runs on a branch before a junction is drawn. The four scripts become one bench beside `road-joints`. The north rim has 21 km and no place to stop: pull-offs, where he points.
+30. **The other junctions, each by its own kind** (his, 06:16 and 06:27): `research/other_ways_roads_meet_2026-12-25.md`, twelve real ones. Papa has the ring and the hub, Bravo the rest.
+31. **The south rim** (row 26): both bridges drawn from real ones (6 after Sfalassa, 9 after Navajo Bridge, `c-l406-bridges` 5633c3fc), the crossings moved (`b-l406-rimcross` 8c5e7ae7). **Asked of him 06:40, the whole south; his yes starts the dig.** With it: a tunnel at 6 or a cut (one trial dig), the feet of 9 into the rock, and from the deck of 9 one must see which way the road turns. The dig in eight steps: Alpha's hand-back above.
+32. **The far roads** are weathered, not abandoned (his, 06:20), in tonight's build. Left: one tongue of sand over the edge line at 2,250 m of the narrow way; not seen by night.
+33. **Real things first** (his, 06:05): `BUILDING.md` item 13. Memory file `real-things-first.md` goes with row 6.
