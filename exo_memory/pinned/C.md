@@ -1,6 +1,6 @@
 # C's carry, 2026-12-24, 07:12 by the clock, on L (L405: the mountain and the way on, the ring road, the gooseneck, the streets, HALO, shadows, sky, night, the app's meter, the standing shots)
 
-What I would want to wake on next time, by path. **Newest, on D: D801 `water`, GREEN, e0199940 (`handback/p-d801-water-C_2026-12-24.md`): the ferry and the arch; lands with or after the D799 bake. Before it D799 `river`, GREEN, ac94be15 (`handback/p-d799-river-C_2026-12-24.md`).**
+What I would want to wake on next time, by path. **Newest, on D: D810 `rock`, GREEN, 0e258021 (`handback/p-d810-rock-C_2026-12-24.md`): the canyon shut by a wash and a gully, `tools/land/hogback.cjs`. D807 `card`, GREEN, 75f3410c: the plants; next there, the far stones.** **D801 `water`, GREEN, e0199940 (`handback/p-d801-water-C_2026-12-24.md`): the ferry and the arch; lands with or after the D799 bake. Before it D799 `river`, GREEN, ac94be15 (`handback/p-d799-river-C_2026-12-24.md`).**
 
 **Before those, on D: D796 `unsent`, GREEN, 3ab917439 (`handback/p-d796-unsent-C_2026-12-24.md`): `unsent.rs`. After his restart look for a `NO ESC ->` row on the board.** Nothing of mine is running. Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
 

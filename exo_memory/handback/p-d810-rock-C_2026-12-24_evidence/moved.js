@@ -1,0 +1,5 @@
+const zlib=require('zlib'),fs=require('fs'),R='C:/consonance-scratch/c-d810-rock/app/';const L=require(R+'home/world/outside/land.js'),N=require(R+'home/world/outside/network.js');
+const open=d=>{const b=zlib.gunzipSync(Buffer.concat(['land_1.bin','land_2.bin'].map(f=>fs.readFileSync(d+'/'+f))));return L.parseLand(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));};
+const a=open('C:/consonance-scratch/c-d810-out/oldland'),b=open(R+'home/world/outside');
+for(const r of N.ROADS){let m=[0];r.p.forEach((p,i)=>{const q=r.p[Math.min(i+1,r.p.length-1)],o=r.p[Math.max(0,i-1)],l=Math.hypot(q[0]-o[0],q[1]-o[1])||1;for(const v of [-r.w/2,0,r.w/2]){const x=p[0]+(q[1]-o[1])/l*v,z=p[1]-(q[0]-o[0])/l*v,d=Math.abs(a.at(x,z)-b.at(x,z));if(d>m[0])m=[d,x|0,z|0];}});if(m[0]>0.005)console.log(r.name,'ground under the tar moved',m[0].toFixed(3),m.slice(1).join());}
+let far=0,n=0;for(let x=-7600;x<=7600;x+=10)for(let z=-7600;z<=7600;z+=10){const d=Math.abs(a.at(x,z)-b.at(x,z));if(d>0.5){n++;if(!((x<-3300&&x>-4850&&z>3100&&z<4800)||(x<-4850&&x>-5250&&z>-3350&&z<-2650)))far++;}}console.log('changed over 0.5 m:',n,'places of 10 m; outside the two sites:',far);
