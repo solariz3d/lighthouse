@@ -1,0 +1,6 @@
+const L=process.argv[2]||'C:/consonance-scratch/p-d806-mend/app/',R='C:/consonance-scratch/p-d806-mend/app/';const T=require(L+'vendor/three/build/three.webgpu.js'),D=require(L+'home/world/outside/landdraw.js'),land=require(L+'test/landfile.js').openedLand();const wait=(n)=>new Promise(r=>setTimeout(r,n));
+const mb=async()=>{for(let k=0;k<4;k++){gc();await wait(150);}return Math.round(process.memoryUsage().arrayBuffers/1e6);};
+let watch=[];const mo=land.meshOf;const spy={...land,meshOf:(t)=>{const m=mo(t);watch.push([t,new WeakRef(m.position),new WeakRef(m)]);return m;}};
+const up=(tiles)=>{const seen=new Set();for(const o of tiles.group.children)if(o.visible)for(const q of[...Object.values(o.geometry.attributes),o.geometry.index])seen.add(q);for(const q of seen)q.array=new q.array.constructor(0);};
+const make=()=>D.drawTiles({land:spy,mat:new T.MeshBasicMaterial(),mouthMat:new T.MeshBasicMaterial(),mouths:[]});
+(async()=>{const a=await mb();const tiles=make();const b=await mb();const n=(i)=>watch.filter(w=>w[i].deref()).length;const p=n(1),q=n(2);await wait(0);up(tiles);const c=await mb();console.log('held by the tiles, MB:',b-a,'| what is shown sent to the card:',c-a,'| tiles whose own points live on:',p,'then',n(1),'(',q,')',tiles.group.children.length);})();
