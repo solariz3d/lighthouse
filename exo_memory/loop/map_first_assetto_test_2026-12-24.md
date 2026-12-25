@@ -49,3 +49,13 @@
 - Steps 2 to 4 need the game and hours without a stop at 23:00: not tonight.
 - C: has 65.9 GB free and the limit is 60: use a worktree that stands already, and write one tile before all of them. Watch the disk while the land is written.
 - A size that sinks the plan is a good answer; say it with the figures.
+
+## Added 22:20: step 1 is done (D813), and what it changes for step 2
+READ FIRST for step 2: `handback/p-d813-size-P_2026-12-24.md` whole, then `handback/p-d813-land-R_2026-12-24.md`. The writer is T-180 branch `p-d813-size` 248bf7b5, only on D, not pushed.
+- **The size does not sink the plan.** Over our line of 2 M triangles, but the line is a guess and no frame has been timed. Step 2 replaces the guess with a figure.
+- **Step 2 opens with one question: does the game drop the far versions of big land at all?** If not, all 36 M triangles are drawn and no other figure in D813 holds. One look at one tile near and far answers it, before any timing.
+- **Then the land alone, two ways, same views:** as the hub draws it (3.98 M at its worst), and `--reach 0.5 --last 8` (2.30 M). The difference in frame time says what a million triangles costs there. How the lighter one looks has not been seen: a picture of each.
+- **No places in the first run.** They are 6.56 of the 8.97 M at the worst spot. How far they must shrink is decided after the run, not from the guess.
+- **The cave before anyone drives there:** written with no far version and nothing to hit.
+- Not tonight: it needs the game and hours. It waits for an evening he is away, by the rules above.
+- Disk: C: has 65 GB free, limit 60. `C:/consonance-scratch/p-d813-out/land640` (1.4 GB) is kept for this.
