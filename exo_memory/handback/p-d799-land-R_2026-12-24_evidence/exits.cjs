@@ -1,0 +1,8 @@
+const T='C:/consonance-scratch/r-d799-t180';const L=require(T+'/app/home/world/outside/land.js'),land=require(T+'/app/test/landfile.js').openedLand(),net=require(T+'/app/home/world/outside/network.js');
+const old=require('C:/consonance-scratch/r-d799-base/app/home/world/outside/network.js');const R=m=>m.ROADS||m.roads||m.network.roads;
+const C=8,HALF=L.HALF-40,N=Math.floor(2*HALF/C)+1,H=new Float32Array(N*N);for(let k=0;k<N*N;k++)H[k]=land.at((k%N)*C-HALF,Math.floor(k/N)*C-HALF);
+const names=[...new Set(R(net).map(r=>r.name))],was=new Set(R(old).map(r=>r.name)),fresh=names.filter(n=>!was.has(n));console.log('new roads:',fresh.join(', '));
+const mask=(ns,w=4)=>{const g=new Uint8Array(N*N);for(const r of R(net))if(ns.includes(r.name))for(let n=0;n+1<r.p.length;n++){const [a,b]=[r.p[n],r.p[n+1]],m=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6));for(let t=0;t<m;t++){const x=a[0]+(b[0]-a[0])*t/m,z=a[1]+(b[1]-a[1])*t/m,i=Math.round((x+HALF)/C),j=Math.round((z+HALF)/C);for(let u=-w;u<=w;u++)for(let v=-w;v<=w;v++)g[(j+v)*N+i+u]=1}}const m=(N-1)/2;for(let u=-6;u<=6;u++)for(let v=-6;v<=6;v++)g[(Math.round(m)+v)*N+Math.round(m)+u]=0;return g};
+function flood(g,climb=1){const s=new Uint8Array(N*N),q=new Int32Array(N*N),m=Math.round(HALF/C)*(N+1);let a=0,b=1;q[0]=m;s[m]=1;while(a<b){const k=q[a++],i=k%N,j=Math.floor(k/N);if(!i||!j||i===N-1||j===N-1)return true;for(const d of [1,-1,N,-N])if(!s[k+d]&&!(g&&g[k+d])&&H[k+d]-H[k]<=climb*C){s[k+d]=1;q[b++]=k+d}}return false}
+console.log('all new roads shut:',flood(mask(fresh))?'open':'CLOSED');
+for(const n of fresh){console.log('only "'+n+'" of the new ones left open:',flood(mask(fresh.filter(x=>x!==n)))?'open':'closed','| only it shut:',flood(mask([n]))?'open':'CLOSED')}
