@@ -20,6 +20,10 @@
       "what": "the hub's own idle shots instead of eyes, as they run through its director: names or families (car, cars, inside, hub, world) with commas (or ; where a name has a comma of its own), or far, all those out on the land; ! before one leaves it out. Counts what flickers and what comes in, in each",
       "default": ""
     },
+    "changes": {
+      "what": "with idle: yes writes down what changed in the picture, by name: every thing that comes, goes or takes another shape while a shot runs, how large and how far off, and every step of the sun and the shadows; and the draws and triangles half way. The hub's clock then runs, so that the light steps as it does for him",
+      "default": "no"
+    },
     "part": {
       "what": "with idle: which part of them, like 2/4, for runs one after another",
       "default": "1/1"
@@ -83,7 +87,7 @@
   "notes": [
     "The page's Date.now and the time each area's tick is given go forward by one picture's worth and then stand until it is taken, so the film is even however slow the machine. It says nothing about how smooth the world runs: that is frame-times.",
     "What goes by the card's own clock (steam, water, a cinema's picture) or by performance.now runs on at the machine's pace and will look wrong here.",
-    "It takes a heavy-run slot by itself. Some 5 pictures a second: ten seconds at 20 take a minute or so."
+    "With idle and without changes the clock is held at one moment, so the sun and its shadows never step: a film of that kind says nothing about shadows that jump. Two frames are drawn for each picture, so work the hub spreads over many frames takes some three times as long in the film as in the hub. It takes a heavy-run slot by itself. Some 5 pictures a second: ten seconds at 20 take a minute or so."
   ],
   "variations": [
     {
@@ -135,6 +139,17 @@
         "scale": "1"
       },
       "job": "p-d844-hidden-E_2026-12-25.md: a car that comes in a frame late is the one fault he would see"
+    },
+    {
+      "id": "what-pops",
+      "what": "one far idle shot, with a list of what popped in it by name: walls, places, shadows",
+      "set": {
+        "checkout": "worktree",
+        "idle": "the reactors behind the hub",
+        "changes": "yes",
+        "fps": "10"
+      },
+      "job": "packet_d846_walls_2026-12-25.md: walls and shadows popped in the idle shots"
     }
   ]
 }
