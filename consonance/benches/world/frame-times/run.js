@@ -93,6 +93,10 @@ async function timed({ inputs, out, log }, ends) {
   const asLanes = inputs.lanes === 'yes' || !!changeOf(inputs.beside);
   const two = asLanes && !!(changeOf(inputs.beside) || {}).second;   // beside checkout: the first as it ships, the second beside it
   if (asLanes && (roots.length !== (two ? 2 : 1) || !(Number(inputs.frames) >= 3) || !(Number(inputs.plant) >= 0) || !(Number(inputs['settle-seconds']) > 0))) throw T.refuse('the lanes take one checkout, or two with beside checkout; frames (3 or more), plant and settle-seconds are numbers');
+  if (inputs['trace-read']) {   // finished traces read again: no browser, no slot and no hold. The frames over the mark, by when and by what was coming in
+    if (!(Number(inputs['trace-over']) > 0)) throw T.refuse('trace-over is ms, above 0');
+    require('./trace.js').again(T.list(inputs['trace-read']).map((f) => path.resolve(f)), Number(inputs['trace-over'])).forEach((l) => log(l)); return 0;
+  }
   if (inputs.memory === 'yes') {   // no frame is timed, so it takes an ordinary slot (memory.js) and not the quiet hold below
     memoryAsked(inputs); let bad = 0; for (const root of roots) { log(`${path.basename(root)}: what the open hub holds`); bad = Math.max(bad, await memory(root, { inputs, out, log, name: roots.length > 1 ? 'memory-' + path.basename(root) : 'memory' })); }
     return bad;

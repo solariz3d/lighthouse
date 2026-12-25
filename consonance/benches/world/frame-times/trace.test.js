@@ -33,6 +33,17 @@ test('a stop with no thread busy is said to sit in none of them', () => {
   const S = T.sheetOf({ frames: [[100, 5], [200, 100]], shown: 0, end: 300, lanes: T.lanesOf(new Map([['a', page], ['b', card]])), names: NAMES, shift: 0, stops: 1 });
   assert.strictEqual(S.stops[0].sat, 'no thread of the browser');
 });
+test('the frames over the mark are counted by when, by the place coming in and by what the page was at', () => {
+  // shown at 1000; three long frames: 40 ms ending 5040 (building in a.js), 30 ms ending 35030 (drawing), 60 ms ending 70060 (half building in b.js, half memory); one of 20 ms that is under the mark
+  const frames = [[900, 90], [5040, 40], [6000, 20], [35030, 30], [70060, 60]], areas = [['dam', 20000], ['farms', 50000]];
+  const looks = [{ from: 5000, ms: 40, what: 'building', file: 'a.js', fn: 'make' }, { from: 35000, ms: 30, what: 'drawing', file: 'world.js', fn: 'render' }, { from: 70000, ms: 30, what: 'building', file: 'b.js', fn: 'lay' }, { from: 70030, ms: 30, what: 'memory', file: '', fn: '' }];
+  const G = T.longOf({ frames, shown: 1000, end: 91000, areas, looks }, 25, 30);
+  assert.strictEqual(G.frames, 3); assert.strictEqual(G.ms, 130); assert.deepStrictEqual(G.spells, [[0, 1, 40], [30, 1, 30], [60, 1, 60]]);
+  assert.deepStrictEqual(G.during, [['after the last place seen', 1, 60], ['dam coming in', 1, 40], ['farms coming in', 1, 30]]);
+  assert.deepStrictEqual(G.parts, [['building', 2, 70], ['drawing', 1, 30], ['memory', 1, 30]]); assert.deepStrictEqual(G.files, [['building: a.js', 1, 40], ['drawing: world.js', 1, 30], ['building: b.js', 1, 30]]);
+  assert.strictEqual(T.longOf({ frames, shown: 1000, end: 91000, areas }, 25, 30).read, false, 'a finished run read again has no looks, and says so');
+  assert.ok(T.longLines(G).some((l) => /building: a\.js 40 \(in 1\)/.test(l)));
+});
 test('a trace file is read event by event, braces inside a string and all, and a begin with its end is one slice', () => {
   const file = path.join(os.tmpdir(), `zz-trace-test-${process.pid}.json`);
   fs.writeFileSync(file, '{"traceEvents":[{"ph":"M","name":"thread_name","pid":2,"tid":1,"args":{"name":"CrGpuMain"}},\n{"ph":"X","name":"a } in \\"its\\" name {","pid":2,"tid":1,"ts":10,"dur":50,"tdur":40,"args":{"data":{"label":"wall"}}},{"ph":"B","name":"b","pid":2,"tid":1,"ts":100},{"ph":"E","pid":2,"tid":1,"ts":160}],"metadata":{"x":1}}');

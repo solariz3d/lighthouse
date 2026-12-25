@@ -104,7 +104,8 @@ function realCars(ac) {
   const isT180 = (id) => { if (/t180/i.test(id)) return true; const f = path.join(dir, id, 'ui', 'ui_car.json'); if (!fs.existsSync(f)) return false;
     try { const j = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); return /t-?180/i.test(String(j.name || '')) || (Array.isArray(j.tags) && j.tags.some((t) => /^t-?180$/i.test(String(t).trim()))); } catch (e) { if (e instanceof SyntaxError) return false; throw e; } };
   const body = (id) => fs.readdirSync(path.join(dir, id)).filter((f) => ext(f) === '.kn5' && f.toLowerCase() !== 'collider.kn5').sort();
-  const ids = subs(dir).filter(isT180).filter((id) => body(id).length === 1), read = new Set();
+  // (a folder whose name ends in _d1 is never opened, nor looked into to see what it is)
+  const ids = subs(dir).filter((id) => !/_d1$/i.test(id)).filter(isT180).filter((id) => body(id).length === 1), read = new Set();
   const cars = ids.map((id) => ({ id, path: path.join(dir, id), name: id, brand: 'T-180', matched: ['id'], skins: subs(path.join(dir, id, 'skins')).map((s) => ({ id: s, name: s, preview: null, livery: null })) }));
   const files = (p) => { const car = cars.find((c) => c.path === path.resolve(p)); if (!car) throw refuse('not one of the cars'); const r = { kn5: path.join(car.path, body(car.id)[0]), skins: {} };
     for (const s of car.skins) { const d = path.join(car.path, 'skins', s.id); r.skins[s.id] = fs.readdirSync(d).filter((f) => PICT.includes(ext(f))).sort().map((f) => path.join(d, f)); }
