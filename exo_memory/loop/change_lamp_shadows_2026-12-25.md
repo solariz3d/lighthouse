@@ -15,3 +15,10 @@ His picture, 13:20, "shadow bug on these lights", then "closed but check that ou
 TIER: just do it. seen at once: yes; cheap to undo: yes
 
 **Wrong if** a shadow in that shot still bends at the bank or shows a saw edge, or a lamp by the river has no shadow.
+
+## 13:43: the first try was half a mend; the second, 50af2916, is the one to join
+- His shot redrawn with acc2f82b still had the saw edge: this file's own "wrong if" came true for the bridge's part. The bank steps up and down there, the water's sheet hung a little over the land's and was lighter, so a gap and a doubled strip showed at each step.
+- Now both fade to one at the edge (`roadside/index.js`: the lift and the lighter share grow with the water's depth). Seen: `C:/consonance-scratch/lib-from-L-1225/lamps/stills2/his_his.jpg`, the first try beside it in `stills/`.
+- The dotted line by the lamp's arm was no shadow but the lamp's own stay, 36 mm thick and under a pixel from there: 64 mm now (`lamps.js`).
+- **Left, for the next build:** hair-thin dark dashes along the bank, a pixel wide, likely where both sheets are drawn over one another on a step (not proven). And unlooked at: the brown slab leaning by the bridge's foot, and the lamp that stands on the rock heap.
+- Tests after it: hub-loop-bridge 6 of 6; roadside-index 7 of 8, the same red as before, 48 over.
