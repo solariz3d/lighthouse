@@ -40,3 +40,14 @@ Order: `[chair:MAIN]`, 23:12, "D765 — close, second push". Written before the 
 - My correction: my ring for the first push carried a `NEXT:` that named no station; the board marked it.
 
 **Wrong if** either handoff's blob on GitHub's main differs from the one in this commit.
+
+## The third push, same night
+Order: `[chair:MAIN]`, 23:16, "D765 — close, third push". Written before the push, so that it rides in it: the pushed sha, the push-gate row and the read-back are in my ring, not here.
+- Taken, on 42009ce47: d20787a96, two faults he found flying the hub.
+- checked, by opening both pictures of `research/hub_faults_2026-12-24/`, the working copies being the committed blobs: `road_joint.jpg` is the hub's roads at night from the air, `sky_lamps.jpg` the hub's rocks and sky with a strip of its dev panel, headings only (Track state, Air, Road, Wind). His red marks on both. No desktop, no window title, no name.
+- checked, the files' data, segment by segment: a JFIF header and the encoder's name (`Lavc63.24.100`), no EXIF, no place, no path, nothing after the end mark.
+- checked: `road_joints.mjs` read whole: it takes its checkout from the command line, no path in it. I did not run it.
+- The text of the commit and of this record is scanned together, before the push; the counts are in the ring.
+- No merge, no build, no install, no test run. The release and T-180 were not touched.
+
+**Wrong if** GitHub's main does not hold d20787a96, or `handoff_lighthouse_2026-12-24-D.md` there is not blob d9624a362.
