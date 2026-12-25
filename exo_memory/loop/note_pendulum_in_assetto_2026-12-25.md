@@ -9,7 +9,7 @@
 - **The swing:** a track script turns a node every frame (`setRotation`, lib.lua:9893). Needs CSP; without it the bob hangs still.
 - **Same for all online:** `currentServerTime`, "synced on all clients" (:5091); it is 0 offline, so there the PC's clock (`systemTime`, :4965). It starts from 0 at a new session, so the line's slow turn has to come from elsewhere.
 - **Being hit by it:** a solid body can be made and moved by script (`physics.RigidBody`, :11084; `setTransformation`, :10958). The track must allow it: `surfaces.ini`, `[_SCRIPTING_PHYSICS] ALLOW_TRACK_SCRIPTS_DYNAMIC_OBJECTS = 1` (0 by default), with extended physics on. **Not known:** whether it shoves a car like a real weight, or is itself knocked aside; and whether online allows it. The pages do not say.
-- **The lines in the sand:** ours are drawn on the card. There: one picture of the fan, turned slowly by the same script; a guess, not looked into.
+- **The lines in the sand** (his second question, 04:57): ours are not dug either. `pendulum/index.js` works out for every spot how long ago the line lay over it, and draws it darker or fainter. A track script can draw a mesh with a shader of our own and hand it numbers every frame (`render.mesh`, lib.lua:15030), so the same sums go over. The line turns 10.6 degrees an hour, so each PC's own clock is near enough. Drawn only: wheels do not feel the grooves and do not wipe them. Not tried.
 - **One test settles it,** with the first test of the hub's world in Assetto (`map_first_assetto_test`, his 13:19): an empty pad, one ball on a line, one car that stands in its way. He is told before anything of Assetto opens.
 
 **Wrong if** two players see it at different places; or it goes through a car; or a hit throws a car off the map.
