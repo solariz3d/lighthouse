@@ -18,7 +18,9 @@
 4. The hooks and the core come with the pull and the launch.
 
 ## Work for L tonight (the chair there splits it)
-- **First: the builder checks with the old car.** `src/validate/limits.js:49` has 200 N per m/s and 850 kg; the source of v0.13.0 has -150 (`Source/base/data/script.lua:497`), no drop with drift angle, and a new stall when the car is pressed low (:492). Torque, turbine and speed changed too. Read all of it from the source at tag v0.13.0, then name which limits rest on the old car. Prove it: a wrong limit passes a loop the car falls off. The limits proven by his own driven laps are the old car's too, and need his laps on the new one.
+- **FIRST, his word of 23:08: speed.** "It needs even more speed passes on the laptop during work tonight. like a shit ton". He opened tonight's build: the car on its table lags while the places load, and after it the camera has a slow pulse. The app wrote it down. `loop/map_speed_night_2026-12-24-D.md`, whole, before any split.
+- **Beside it, no machine needed:** the desert's own sound, a day track and a night track, and a place for the proto cars (that one waits for his yes): `loop/map_protos_and_ambience_2026-12-24-D.md`.
+- **Then: the builder checks with the old car.** `src/validate/limits.js:49` has 200 N per m/s and 850 kg; the source of v0.13.0 has -150 (`Source/base/data/script.lua:497`), no drop with drift angle, and a new stall when the car is pressed low (:492). Torque, turbine and speed changed too. Read all of it from the source at tag v0.13.0, then name which limits rest on the old car. Prove it: a wrong limit passes a loop the car falls off. The limits proven by his own driven laps are the old car's too, and need his laps on the new one.
 - **The solar tower and its mirrors are gone for about 5 s** when the real place takes over from the stand-in (`handback/p-d812-whole-E_2026-12-24.md`, "Weakest"). Small: keep the stand-in until the real one shows.
 - **W and Shift fly, told only under "?"** in Build in the desert. One line of words.
 
@@ -29,7 +31,8 @@
 - D's C: is at 60 GB free, which is the limit: a clean-up before the next heavy day there.
 
 ## His to answer
-- His first look at Build in the desert, and at the hub with all of today in it.
+- His first look at the hub is in the speed map. Build in the desert: nothing said yet.
+- The proto cars in the drift paddock: yes or no.
 - His ear, pages on D only: the cars' sound (`C:/consonance-scratch/b-d802-out/ears/index.html`) and the music (`b-d804-out/ears/index.html`); which songs of his, and whether any goes in the public app.
 - His 47 old skins: which to try on the new cars.
 - The push and delete guard: his yes, then one command on each machine. The app's quieter loop waits for his restart.
