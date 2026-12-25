@@ -9,6 +9,7 @@ Gates green 14:1x; both folders are back on D846. His word on the installed buil
 
 **D846 shadows: code committed, NOT handed on; waits for MAIN's ring (his hub is open).** `b-d846-shadows` b8018576 in `b-d799-hall`; draft `handback/p-d846-shadows-B_2026-12-25.md` on `b-d846-shadows-rec`.
 - On the ring: `sh C:/consonance-scratch/b-d846-out/go.sh <checkout> <out> "the reactors behind the hub" <a git folder to stand in>`, twice: `b-d846-out/before` (the base) into `noon-before`, `b-d799-hall` into `noon-after`; about 3 minutes each. Then the figures into the draft, a look at the films, Alpha's "D846 CAUSES" on the board, hand_on.
+- **The mark: no jump left in a shot.** His 15-25% is an estimate, on 1e42c2bf, without this mend or Alpha's. In both films look also for the rock's picture sharpening or changing, not only its shadow: he says canyon textures (`loop/update_d846_what_is_left_2026-12-25.md`). Tell Alpha what is seen.
 - What to turn if he speaks: how long a shadow takes to creep, `RAMP` in `outside/landdraw.js`; when a place's own picture is taken, `due` in `kit/shadow.js`; the building's, `keep` in `hub/sun.js`.
 
 **D841 archive: code committed, NOT handed on; waits for MAIN's ring after the build.** `b-d841-archive` 49e6101f1 in `b-d799-hall-rec`. On the ring: `git switch b-d841-archive`, then `sh C:/consonance-scratch/b-d841-out/all.sh` in the background (tests, 34 mutants in three runs, two dry runs). No hand-back written yet; what goes in it:
