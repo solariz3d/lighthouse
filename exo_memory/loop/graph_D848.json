@@ -1,5 +1,5 @@
 {
- "lap": "D849",
+ "lap": "D848",
  "base": {
   "C:/Users/nname/Downloads/t180-fresh": "1e42c2bf6bbfd71cccb05d8f72bd1d10af6c2104",
   "C:/Users/nname/Desktop/lighthouse": "b342bd09a61618f50ae901d58a1f2b1c885f8d59"
@@ -8,8 +8,8 @@
   {
    "id": "pool",
    "pane": "B",
-   "packet": "exo_memory/loop/packet_d849_pool_2026-12-25.md",
-   "handback": "exo_memory/handback/p-d849-pool-B_2026-12-25.md",
+   "packet": "exo_memory/loop/packet_d848_pool_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d848-pool-B_2026-12-25.md",
    "allow": [
     "app/home/world/roadside/*.js",
     "app/home/world/roadside/ring/*.js",
