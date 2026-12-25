@@ -213,18 +213,22 @@ async function serve(cdp, root, p, note) {
 const busy = (a, b) => { const sum = (l, k) => l.reduce((s, c) => s + (k ? c.times[k] : Object.values(c.times).reduce((x, y) => x + y, 0)), 0), all = sum(b) - sum(a); return all > 0 ? Math.round(100 * (1 - (sum(b, 'idle') - sum(a, 'idle')) / all)) : null; };
 
 /** one opening -> a record for sheetOf, and what was planted as the page or the server timed it. folder: the browser's own, kept between a first and a second opening */
-async function record({ openHub, root, inputs, folder, planted = null, port = 0 }) {
+const SLICE = 8e6;   // letters of a record in one answer
+async function record({ openHub, root, inputs, folder, planted = null, port = 0, stay = false }) {
   const [w, h] = inputs.window.split('x').map(Number), note = {}, cpus = os.cpus(); let cdp = null;
   const hub = await openHub({ root, port, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: RECORDER, flags: folder ? ['--user-data-dir=' + folder] : [],
     before: async (page) => { cdp = await page.createCDPSession(); await serve(cdp, root, planted, note); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start'); if (inputs['opening-cpu'] === 'yes') await page.tracing.start({ categories: ['-*', 'disabled-by-default-devtools.timeline', '__metadata'] }); } });
   const load = busy(cpus, os.cpus());
   try {
-    const R = await hub.page.evaluate(async (areas) => { const D = window.__desert; if (areas && D && D.areas && D.areas.settled) await D.areas.settled(); const end = performance.now(), R = window.__opening;
+    // the record of a hub with real cars is too large for one answer: written out in the page and fetched a slice at a time
+    const long = await hub.page.evaluate(async (areas) => { const D = window.__desert; if (areas && D && D.areas && D.areas.settled) await D.areas.settled(); const end = performance.now(), R = window.__opening;
       const files = performance.getEntriesByType('resource').map((e) => ({ name: e.name, from: e.startTime, to: e.responseEnd, bytes: e.decodedBodySize }));
-      return { spans: R.spans, sends: R.sends, frames: R.frames, areas: R.areas, beacon: R.beacon, files, opened: window.__openMs, end, planted: window.__planted, origin: performance.timeOrigin, buffers: R.buffers, made: names() };
+      window.__record = JSON.stringify({ spans: R.spans, sends: R.sends, frames: R.frames, areas: R.areas, beacon: R.beacon, files, opened: window.__openMs, end, planted: window.__planted, origin: performance.timeOrigin, buffers: R.buffers, made: names() }); return window.__record.length;
       function names() { const out = {}, S = window.__W.scene; if (S && S.traverse) S.traverse((o) => { for (const m of [].concat(o.material || [])) { if (out[m.id]) continue; const p = []; for (let x = o; x; x = x.parent) if (x.name) p.unshift(x.name); out[m.id] = p.slice(-2).join('/') || m.name || m.type; } }); return out; }
     }, inputs.until !== 'open' && !(planted && !/^areas\//.test(planted.name)));
+    let text = ''; for (let i = 0; i < long; i += SLICE) text += await hub.page.evaluate((a, b) => window.__record.slice(a, b), i, i + SLICE); const R = JSON.parse(text);
     const { profile } = await cdp.send('Profiler.stop'), trace = inputs['opening-cpu'] === 'yes' ? JSON.parse(Buffer.from(await hub.page.tracing.stop()).toString('utf8')).traceEvents : null; if (note.fault) throw new Error('a file could not be served with its change: ' + note.fault);
+    if (stay) await hub.page.evaluate(async () => { const A = window.__desert && window.__desert.areas; if (A && A.settled) await A.settled(); await new Promise((r) => setTimeout(r, 3000)); });
     const V = path.join(root, 'app/vendor/three'), classes = {}; for (const f of ['build/three.webgpu.js', 'build/three.core.js', 'build/three.tsl.js', 'addons/loaders/GLTFLoader.js']) if (fs.existsSync(path.join(V, f))) classes[path.basename(f)] = classesOf(fs.readFileSync(path.join(V, f), 'utf8'));
     const looks = looksOf(profile, shiftOf(profile, R.beacon), classes), at = planted ? (/\.js$/.test(planted.name) ? R.planted : note.at - R.origin) : null;
     if (planted && !Number.isFinite(at)) throw new Error('the delay was planted in ' + planted.name + ', and the opening never ran it');
@@ -243,7 +247,8 @@ async function opening({ openHub, root, inputs, out, log }) {
   const planted = plantOf(inputs.plant), rows = [], times = Number(inputs.times || 1), save = (files) => fs.writeFileSync(path.join(out, 'opening.json'), JSON.stringify({ settings: inputs, rows, files }, null, 1));   // after every opening: a later fault never costs the ones already taken
   for (let k = 0; k < times; k++) { const folder = path.join(out, 'browser-' + (k + 1)); fs.rmSync(folder, { recursive: true, force: true }); let port = 0;   // the second opening at the first one's address: only there does the browser find what it kept
     try { for (const which of inputs.second === 'no' ? ['first'] : ['first', 'second']) {
-      const rec = await record({ openHub, root, inputs, folder, port }), sheet = sheetOf(rec); port = rec.port; rows.push({ round: k + 1, which, sheet, errors: rec.errors }); save();
+      const rec = await record({ openHub, root, inputs, folder, port, stay: which === 'first' && inputs.until === 'open' && inputs.second !== 'no' }), sheet = sheetOf(rec);   // (a first opening closed early leaves the second no kept desert, and few shaders)
+      port = rec.port; rows.push({ round: k + 1, which, sheet, errors: rec.errors }); save();
       if (inputs.keep === 'yes') fs.writeFileSync(path.join(out, `record_${k + 1}_${which}.json`), JSON.stringify(rec));
       linesOf(sheet, `round ${k + 1}, the ${which} opening`).forEach((l) => log(l)); }
       if (planted) { const rec = await record({ openHub, root, inputs, folder, planted, port }), sheet = sheetOf(rec), r = plantIn(sheet, rec.truth, rows.at(-1).sheet); rows.push({ round: k + 1, which: 'planted', sheet, plant: r, errors: rec.errors });
