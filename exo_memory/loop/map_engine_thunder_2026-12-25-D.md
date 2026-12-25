@@ -1,5 +1,7 @@
 # The start and the rev, thunderous through the whole hub (librarian, D, 2026-12-25 09:0x)
 
+> **09:14, HIS: "i didnt literally mean thunder, its just louder description for how loud the cars should be".** The build is now `change_d817_loud_not_thunder_2026-12-25.md`; parts 2, 3 (added weight) and the three versions below are OUT.
+
 **HIS, 09:03, on f295b6dd:** "the sound of the startup and rev needs to be thunderous throughout the hub, it sounds so flat even with the stereo move". On 12-24 he liked the voices themselves ("these sound rlly good already", "i want each car to sound like itself"). So the voices stay; what is flat is the room, the weight and the reach.
 
 ## Checked, `app/home/world/sound/`
