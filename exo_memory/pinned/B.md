@@ -1,4 +1,10 @@
-# B's carry (2026-12-25, 01:40, on L)
+# B's carry (2026-12-25, 02:25, on L)
+
+**L411 starts: each car its own start.** Code `b-l406-starts`, its words `b-l406-words` ea0a9fa8 (Rust, one clause). Hand-back: `handback/p-l406-starts-B_2026-12-25.md`. His ear has not judged it: `C:/consonance-scratch/b-l406-out/starts/index.html`. All of it stands in `app/home/world/sound/start.js`. What to turn if he speaks:
+- One start too long or too short: `turn`, `row`, `wind`, `apart`, `climb`, `gap` in `planOf`. The knock too loud: `pop` there. A squeeze too soft: `depth`.
+- A car takes the wrong kind: `saysOf`; `told` in the voice says where each number came from.
+- To hear any change: `bash C:/consonance-scratch/b-l406-out/voices.sh <out> --checkouts <old>,<new> --labels Old,New` (the bench `world/car-voices`).
+- `data.acd` is encrypted and stays shut, by the app and by a helper (chair, 12-25 01:59).
 
 **L410 west: handed on.** The road along the west rim, 13.0 km, from the end of the west climb to the gooseneck. Code `b-l406-west`; C joins and bakes it with the other roads. Hand-back: `handback/p-l406-west-B_2026-12-25.md`. Everything of it stands in one file, `outside/westhigh_line.js`: UP, RIM, DOWN are its places, then what the rock does.
 **To try a change in seconds:** `C:/consonance-scratch/b-l406-out/west/go.sh a c3` (figures and pictures), `seat.sh <name> <metres>` (the driver's seat). The bench does the work: `rock` and `settle` in `world/land-from-above`, on `b-l406-rec`.
@@ -6,8 +12,6 @@
 **If he says the wall behind the three bends is too big or too even:** the poly at y 317 (its ledge) and `lays` in the same file.
 **If he says the rock beside the tar looks cheap:** in the bowl it was my ground standing over the road, mended in `tools/land/laid.cjs`. In real rock it is `face` in the road's `rock` (height, how much it varies, how much the ledge jumps, how steep); a pale strap is left at 9900 m.
 **If a car gets out of the map in the west:** LEDGE and KNOBS there, the third row of LINES in `tools/land/hogback.cjs`. Flood the BAKED land, never only the trial: the grid blurs a step.
-
-**Next is mine: each car its own start,** `loop/packet_l406_starts_2026-12-25.md`, a graph of its own (L411). Where: `planOf` in `sound/voice.js`, all it draws by lot, and SALT. From `b-l406-heard`. To hear all 18 in numbers: the page's branch `b-l406-heard-page`, `node tools/hub-sound-page.cjs C:/consonance-scratch/b-l406-out/game <out> 14 names`, then `b-l406-out/go.sh "<what>" node C:/consonance-scratch/b-l406-out/look.cjs`.
 
 **L406 heard: GREEN, handed on.** The new cars' packed banks play again (`b-l406-heard` 4839cf0a). His ear has not judged it: `C:/consonance-scratch/b-l406-out/heard/index.html`.
 
