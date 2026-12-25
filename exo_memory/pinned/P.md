@@ -1,6 +1,7 @@
 # P carry (after L406 frame, on L, 2026-12-25, 03:05)
 
-- BUILT, not landed: the listening place (T-180 `p-l406-mark` a8529d73) and on it the Ears (`p-l406-ears` a2c4f9c0), `areas/ears/` at (-4066, -160). Pages in `p-l406-out/mark/` and `p-l406-out/ears/`; `p-l406-ears-P_2026-12-25.md`. Both letters answered. Could follow, if he likes it: the tracks out of the far version.
+- The listening place and the Ears are in the build of 12-25; one commit more for the next, `p-l406-ears` 6afd49c9.
+- OPEN, with O, his yes 05:17: `spread/the_well_2026-12-25.md`. My half stands, `p-l406-well` d9ffc9d6 (`areas/well/passage.js`, `came.js`, `before.js`); O hangs it. Still mine: the sound, and HE hears it before it goes in. `p-l406-well-P_2026-12-25.md`, on `p-l406-rec`.
 - Nothing else open: `flat`, `first` and `frame` are handed on. From 16:00 on 12-25 P is in reserve (`loop/letter_to_oscar_and_papa_2026-12-25.md`).
 - frame, GREEN: `p-l406-frame-P_2026-12-25.md`. T-180 `p-l406-frame` 9afe9698: the building's depth before its paint, 1 ms at the hub. Next there: the cars' 234 draws; a second idle pair for `unchanged.js` (kept in `p-l406-out/frame/`). A card's passes overlap: never add their lengths.
 - first, handed on GREEN: `p-l406-first-P_2026-12-25.md`. T-180 `p-l406-first` a4379e97, four commits on 29eb311e, each comes out alone; every number made is the old one, 8 views the same. Never timed in the hub: E times all in `whole` (is the last place later than about 100 s?). Whether a thing pops on its way in: not seen. Left: `placeCar` (`ring/cars.js`), 8 to 15 ms a car in one go. The pictures again: `p-l406-out/same.sh`; read its log, its exit 0 says nothing.
