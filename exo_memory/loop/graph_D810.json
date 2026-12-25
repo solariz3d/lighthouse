@@ -1,0 +1,39 @@
+{
+ "lap": "D810",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "855b3afa44bc4a2a6c645023f127fefe9c232a98",
+  "C:/Users/nname/Desktop/lighthouse": "38f5d556a9a8693b5fa2a9b35df75b2ea3c0a4c6"
+ },
+ "nodes": [
+  {
+   "id": "rock",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d810_rock_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d810-rock-C_2026-12-24.md",
+   "allow": [
+    "tools/*.cjs",
+    "tools/land/*.cjs",
+    "app/home/world/outside/*.bin",
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/test/*.test.js",
+    "consonance/benches/world/land-from-above/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "exo_memory/handback/p-d810-*",
+    "exo_memory/handback/p-d810-*/**/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
