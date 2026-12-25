@@ -1,0 +1,195 @@
+{
+ "was": "C:\\consonance-scratch\\p-d809-base",
+ "now": "C:\\consonance-scratch\\p-d809-memory",
+ "plant": null,
+ "lights": [
+  "noon",
+  "night"
+ ],
+ "seconds": 139,
+ "kept": "C:\\consonance-scratch\\map-stills-same\\855b3afa4-f2b4bc5a22af",
+ "views": {
+  "noon_motel": {
+   "verdict": "edge noise",
+   "differ": 1,
+   "share": 6.944444444444445e-7,
+   "worst": 1,
+   "at": [
+    904,
+    589
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     900,
+     580
+    ],
+    "n": 1
+   }
+  },
+  "noon_garden": {
+   "verdict": "same",
+   "differ": 0,
+   "share": 0,
+   "worst": 0,
+   "at": null,
+   "seen": 0,
+   "beyond": 0,
+   "most": null
+  },
+  "noon_cinema": {
+   "verdict": "edge noise",
+   "differ": 2,
+   "share": 0.000001388888888888889,
+   "worst": 1,
+   "at": [
+    1112,
+    494
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     1100,
+     500
+    ],
+    "n": 1
+   }
+  },
+  "noon_planes": {
+   "verdict": "edge noise",
+   "differ": 16,
+   "share": 0.000011111111111111112,
+   "worst": 1,
+   "at": [
+    1213,
+    419
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     1220,
+     420
+    ],
+    "n": 2
+   }
+  },
+  "noon_rim-rock": {
+   "verdict": "edge noise",
+   "differ": 9,
+   "share": 0.00000625,
+   "worst": 1,
+   "at": [
+    739,
+    482
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     740,
+     500
+    ],
+    "n": 5
+   }
+  },
+  "night_motel": {
+   "verdict": "edge noise",
+   "differ": 2,
+   "share": 0.000001388888888888889,
+   "worst": 1,
+   "at": [
+    790,
+    584
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     780,
+     580
+    ],
+    "n": 2
+   }
+  },
+  "night_garden": {
+   "verdict": "edge noise",
+   "differ": 29,
+   "share": 0.00002013888888888889,
+   "worst": 1,
+   "at": [
+    1031,
+    442
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     1260,
+     460
+    ],
+    "n": 5
+   }
+  },
+  "night_cinema": {
+   "verdict": "edge noise",
+   "differ": 61,
+   "share": 0.00004236111111111111,
+   "worst": 1,
+   "at": [
+    1424,
+    476
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     1220,
+     500
+    ],
+    "n": 8
+   }
+  },
+  "night_planes": {
+   "verdict": "edge noise",
+   "differ": 17,
+   "share": 0.000011805555555555555,
+   "worst": 1,
+   "at": [
+    1059,
+    432
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     1340,
+     460
+    ],
+    "n": 3
+   }
+  },
+  "night_rim-rock": {
+   "verdict": "edge noise",
+   "differ": 11,
+   "share": 0.000007638888888888888,
+   "worst": 1,
+   "at": [
+    693,
+    480
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     740,
+     500
+    ],
+    "n": 2
+   }
+  }
+ },
+ "faults": []
+}

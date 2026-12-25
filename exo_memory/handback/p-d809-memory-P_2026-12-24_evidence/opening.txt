@@ -1,0 +1,61 @@
+A C:/consonance-scratch/o-d807-base 
+B C:/consonance-scratch/p-d809-memory
+opened    21.1    17.9  end   141.4   133.6
+total A {"reading":338,"unpacking":218,"building":23605,"shaders":50539,"sending":4485,"card":5,"drawing":36731,"pause":19324,"browser":3624,"memory":2480} 
+total B {"reading":174,"unpacking":203,"building":21127,"shaders":51176,"sending":3703,"card":2,"drawing":30038,"pause":21084,"browser":4019,"memory":2056}
+
+steps of the hub
+   12.9     9.6    -3.3 desert
+    0.9     1.1     0.2 room capture
+    3.2     3.0    -0.2 compile
+    0.1     0.1     0.0 first frame
+    0.1     0.1     0.0 renderer.init
+    0.1     0.1    -0.0 the sun's shadow
+    0.0     0.0    -0.0 the concrete's grain
+    0.0     0.0    -0.0 cars (5 first)
+
+areas, each from the one before
+   10.8     9.1    -1.7 circuit
+    1.3     0.2    -1.1 circuit_pits
+   30.8    31.6     0.8 dam
+   10.3     9.6    -0.7 cliffs
+    7.5     7.1    -0.5 solarfarm
+    5.4     4.9    -0.5 lines
+    6.7     6.4    -0.3 solartower
+   13.5    13.7     0.2 nuclear
+    2.0     1.8    -0.2 drift
+    1.6     1.5    -0.1 circuit_needle
+    7.9     7.9     0.1 farms
+    0.9     0.8    -0.1 drift_hall
+    0.5     0.4    -0.1 dishes
+    4.3     4.3     0.1 base
+    0.3     0.3    -0.1 old_planes
+    0.4     0.4    -0.1 breakers
+    3.5     3.5    -0.1 grandstand
+    0.4     0.3    -0.0 cable_ferry
+    0.6     0.6    -0.0 north_arch
+    0.2     0.2    -0.0 lookout
+    0.2     0.2    -0.0 goose_gate
+    0.2     0.2    -0.0 sand_phone
+    0.2     0.2    -0.0 loop_bridge
+    0.7     0.6    -0.0 cinema
+    0.2     0.2    -0.0 circuit_view
+    1.0     1.0     0.0 garden
+
+script
+    2.3     0.1    -2.2 outside/landdraw.js nearest
+    1.2     0.7    -0.4 outside/land.js at
+    0.0     0.2     0.2 areas/stops/parts.js merged
+    0.0     0.2     0.2 roadside/ring/meet.js loop
+    0.0     0.2     0.2 roadside/ring/meet.js line 39
+    0.3     0.2    -0.2 outside/landdraw.js roadBed
+    0.0     0.1     0.1 roadside/ring/meet.js shareAt
+    0.1     0.0    -0.1 outside/landdraw.js line 145
+    0.3     0.2    -0.1 roadside/glow.js sheet
+    0.0     0.1     0.1 roadside/broken.js lay
+    0.1     0.0    -0.1 outside/landdraw.js line 186
+    0.1     0.0    -0.1 roadside/lay.js line 100
+    0.1     0.0    -0.1 outside/landdraw.js line 178
+    0.1     0.0    -0.1 roadside/glow.js line 52
+    0.1     0.0    -0.1 areas/index.js line 142
+    0.0     0.1     0.1 roadside/index.js geometry

@@ -1,0 +1,61 @@
+A C:/consonance-scratch/o-d807-base 
+B C:/consonance-scratch/o-d807-base
+opened    22.9    21.1  end   131.6   141.4
+total A {"reading":708,"unpacking":289,"building":20046,"shaders":45075,"sending":4587,"card":7,"drawing":41651,"pause":13612,"browser":3058,"memory":2545} 
+total B {"reading":338,"unpacking":218,"building":23605,"shaders":50539,"sending":4485,"card":5,"drawing":36731,"pause":19324,"browser":3624,"memory":2480}
+
+steps of the hub
+    4.6     3.2    -1.5 compile
+   11.5    12.9     1.4 desert
+    0.6     0.9     0.3 room capture
+    0.1     0.1    -0.0 first frame
+    0.1     0.1    -0.0 the sun's shadow
+    0.1     0.1    -0.0 renderer.init
+    0.0     0.0    -0.0 look hub
+    0.0     0.0    -0.0 the concrete's grain
+
+areas, each from the one before
+   27.7    30.8     3.0 dam
+    5.6     3.5    -2.1 grandstand
+    8.8    10.8     2.0 circuit
+    0.0     2.0     2.0 drift
+    8.1     6.7    -1.4 solartower
+    0.0     1.2     1.2 mine
+    4.3     5.4     1.1 lines
+    0.3     1.3     1.0 circuit_pits
+    0.0     1.0     1.0 garden
+    5.2     4.3    -0.9 base
+    0.0     0.9     0.9 drift_hall
+    8.6     7.9    -0.7 farms
+    0.0     0.7     0.7 cinema
+    0.0     0.6     0.6 north_arch
+    0.0     0.5     0.5 dishes
+    0.0     0.4     0.4 breakers
+    0.0     0.4     0.4 cable_ferry
+   13.2    13.5     0.3 nuclear
+    0.0     0.3     0.3 old_planes
+    0.0     0.2     0.2 old_race
+    0.0     0.2     0.2 sand_phone
+    0.0     0.2     0.2 sand_sofa
+    0.0     0.2     0.2 sand_fence
+    0.0     0.2     0.2 sand_tree
+    0.0     0.2     0.2 sand_letterbox
+    0.0     0.2     0.2 drift_paddock
+
+script
+    4.1     5.0     0.8 outside/desert.js line 74
+    0.0     0.3     0.3 roadside/lay.js line 110
+    0.0     0.2     0.2 hub/roads_joins.js line 75
+    0.2     0.0    -0.2 hub/roads_joins.js line 73
+    1.0     1.2     0.2 outside/land.js at
+    0.0     0.1     0.1 outside/landdraw.js line 145
+    0.0     0.1     0.1 roadside/broken.js tri
+    0.3     0.4     0.1 outside/land.js meshOf
+    0.0     0.1     0.1 roadside/lay.js both
+    2.2     2.3     0.1 outside/landdraw.js nearest
+    0.7     0.6    -0.1 areas/dam/wall.js paintMarks
+    0.1     0.2     0.1 areas/stops/parts.js ready
+    0.1     0.0    -0.1 outside/landdraw.js line 159
+    0.1     0.2     0.1 roadside/lay.js find
+    0.0     0.1     0.1 outside/landdraw.js height
+    0.0     0.1     0.1 hub/roads_joins.js line 33

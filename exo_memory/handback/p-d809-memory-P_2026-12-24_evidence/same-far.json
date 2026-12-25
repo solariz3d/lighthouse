@@ -1,0 +1,168 @@
+{
+ "was": "C:\\consonance-scratch\\p-d809-base",
+ "now": "C:\\consonance-scratch\\p-d809-memory",
+ "plant": null,
+ "lights": [
+  "noon",
+  "night"
+ ],
+ "seconds": 110,
+ "kept": "C:\\consonance-scratch\\map-stills-same\\855b3afa4-380bfe63d5df",
+ "views": {
+  "noon_gate": {
+   "verdict": "edge noise",
+   "differ": 3,
+   "share": 0.0000020833333333333334,
+   "worst": 1,
+   "at": [
+    976,
+    583
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     980,
+     580
+    ],
+    "n": 1
+   }
+  },
+  "noon_drive": {
+   "verdict": "edge noise",
+   "differ": 19,
+   "share": 0.000013194444444444444,
+   "worst": 1,
+   "at": [
+    714,
+    280
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     340,
+     500
+    ],
+    "n": 2
+   }
+  },
+  "noon_crossing-far": {
+   "verdict": "same",
+   "differ": 0,
+   "share": 0,
+   "worst": 0,
+   "at": null,
+   "seen": 0,
+   "beyond": 0,
+   "most": null
+  },
+  "noon_north-air": {
+   "verdict": "same",
+   "differ": 0,
+   "share": 0,
+   "worst": 0,
+   "at": null,
+   "seen": 0,
+   "beyond": 0,
+   "most": null
+  },
+  "noon_rim-near": {
+   "verdict": "edge noise",
+   "differ": 56,
+   "share": 0.00003888888888888889,
+   "worst": 1,
+   "at": [
+    704,
+    477
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     580,
+     500
+    ],
+    "n": 7
+   }
+  },
+  "night_gate": {
+   "verdict": "edge noise",
+   "differ": 4,
+   "share": 0.000002777777777777778,
+   "worst": 1,
+   "at": [
+    845,
+    550
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     860,
+     540
+    ],
+    "n": 1
+   }
+  },
+  "night_drive": {
+   "verdict": "edge noise",
+   "differ": 30,
+   "share": 0.000020833333333333333,
+   "worst": 1,
+   "at": [
+    1005,
+    483
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     740,
+     540
+    ],
+    "n": 7
+   }
+  },
+  "night_crossing-far": {
+   "verdict": "same",
+   "differ": 0,
+   "share": 0,
+   "worst": 0,
+   "at": null,
+   "seen": 0,
+   "beyond": 0,
+   "most": null
+  },
+  "night_north-air": {
+   "verdict": "same",
+   "differ": 0,
+   "share": 0,
+   "worst": 0,
+   "at": null,
+   "seen": 0,
+   "beyond": 0,
+   "most": null
+  },
+  "night_rim-near": {
+   "verdict": "edge noise",
+   "differ": 10,
+   "share": 0.000006944444444444445,
+   "worst": 1,
+   "at": [
+    822,
+    490
+   ],
+   "seen": 0,
+   "beyond": 0,
+   "most": {
+    "at": [
+     820,
+     500
+    ],
+    "n": 4
+   }
+  }
+ },
+ "faults": []
+}
