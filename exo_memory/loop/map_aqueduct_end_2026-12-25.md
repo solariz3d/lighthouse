@@ -8,7 +8,7 @@ So it is mine to choose, and I keep it: it is the line that ties the dam to the 
 
 ## As it is (T-180 a7851c1d; looked at: `C:/consonance-scratch/lib-l406/aqueduct/sheet_eyes.jpg`)
 - 2,361 m from the dam. It ends at (33, 132), 136 m from the hub's middle, its water 21.3 m up. There it drops into a plain round tank (`areas/dam/index.js`, "the spill at the hub's end"). Nothing leaves the tank.
-- It points straight at the hub, and stops some 60 m short of the round pool at the hub's foot (`roadside/ring/pools.js`, `jets.js` `'foot'`; my estimate from the picture, measure it).
+- It points straight at the hub, and stops some 70 m short of the round pool at the hub's foot (`roadside/ring/pools.js:22`, r 61.5 to 66.5 m; its jets, `jets.js` `'foot'`).
 - The river runs beside it nearly all the way, 6 to 70 m off and 12 to 27 m lower (`C:/consonance-scratch/lib-l406/aq3.mjs`). That is why it reads as a second river for nothing: until it does what the river cannot, bring water in HIGH.
 
 ## How real ones ended
