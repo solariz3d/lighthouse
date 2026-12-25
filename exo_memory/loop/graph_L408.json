@@ -1,0 +1,45 @@
+{
+ "lap": "L408",
+ "base": {
+  "C:/Users/zackn/Downloads/t180-track-builder": "29eb311e78e932896adb75129501f3371a749ef2",
+  "C:/Consonance/lighthouse": "26a6ad4beb398a52c2b51b0809f2fcf17b4e7ee5"
+ },
+ "nodes": [
+  {
+   "id": "limits",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_l406_limits_2026-12-25.md",
+   "handback": "exo_memory/handback/p-l406-limits-A_2026-12-25.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/**/*.js",
+    "test/**/*.js",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-l406-*",
+    "exo_memory/handback/p-l406-*/**/*.js*",
+    "src/*.js",
+    "test/*.js",
+    "tools/*.cjs",
+    "src/core/README.md",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

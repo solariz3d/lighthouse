@@ -1,0 +1,210 @@
+{
+ "lap": "L406",
+ "base": {
+  "C:/Users/zackn/Downloads/t180-track-builder": "29eb311e78e932896adb75129501f3371a749ef2",
+  "C:/Consonance/lighthouse": "26a6ad4beb398a52c2b51b0809f2fcf17b4e7ee5"
+ },
+ "nodes": [
+  {
+   "id": "trace",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_l406_trace_2026-12-25.md",
+   "handback": "exo_memory/handback/p-l406-trace-E_2026-12-25.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/**/*.js",
+    "test/**/*.js",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-l406-*",
+    "exo_memory/handback/p-l406-*/**/*.js*",
+    "exo_memory/loop/read_l406_trace_2026-12-25.md",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "steady",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_l406_steady_2026-12-25.md",
+   "handback": "exo_memory/handback/p-l406-steady-O_2026-12-25.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/**/*.js",
+    "test/**/*.js",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-l406-*",
+    "exo_memory/handback/p-l406-*/**/*.js*",
+    "exo_memory/loop/read_l406_steady_2026-12-25.md",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "ear",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_l406_ear_2026-12-25.md",
+   "handback": "exo_memory/handback/p-l406-ear-P_2026-12-25.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/**/*.js",
+    "test/**/*.js",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-l406-*",
+    "exo_memory/handback/p-l406-*/**/*.js*",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "first",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_l406_first_2026-12-25.md",
+   "handback": "exo_memory/handback/p-l406-first-P_2026-12-25.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/**/*.js",
+    "test/**/*.js",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-l406-*",
+    "exo_memory/handback/p-l406-*/**/*.js*",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "second",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_l406_second_2026-12-25.md",
+   "handback": "exo_memory/handback/p-l406-second-E_2026-12-25.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/**/*.js",
+    "test/**/*.js",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-l406-*",
+    "exo_memory/handback/p-l406-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "whole",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_l406_whole_2026-12-25.md",
+   "handback": "exo_memory/handback/p-l406-whole-E_2026-12-25.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/**/*.js",
+    "test/**/*.js",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-l406-*",
+    "exo_memory/handback/p-l406-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "trace",
+   "to": "first",
+   "gates": [
+    "digest",
+    "verdict"
+   ]
+  },
+  {
+   "from": "ear",
+   "to": "first",
+   "gates": [
+    "digest",
+    "verdict"
+   ]
+  },
+  {
+   "from": "trace",
+   "to": "second",
+   "gates": [
+    "digest",
+    "verdict"
+   ]
+  },
+  {
+   "from": "steady",
+   "to": "whole",
+   "gates": [
+    "digest",
+    "scope",
+    "verdict"
+   ]
+  },
+  {
+   "from": "first",
+   "to": "whole",
+   "gates": [
+    "digest",
+    "scope",
+    "verdict"
+   ]
+  },
+  {
+   "from": "second",
+   "to": "whole",
+   "gates": [
+    "digest",
+    "scope",
+    "verdict"
+   ]
+  }
+ ],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

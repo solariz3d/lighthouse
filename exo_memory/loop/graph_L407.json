@@ -1,0 +1,67 @@
+{
+ "lap": "L407",
+ "base": {
+  "C:/Users/zackn/Downloads/t180-track-builder": "29eb311e78e932896adb75129501f3371a749ef2",
+  "C:/Consonance/lighthouse": "26a6ad4beb398a52c2b51b0809f2fcf17b4e7ee5"
+ },
+ "nodes": [
+  {
+   "id": "heard",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_l406_heard_2026-12-25.md",
+   "handback": "exo_memory/handback/p-l406-heard-B_2026-12-25.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/**/*.js",
+    "test/**/*.js",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-l406-*",
+    "exo_memory/handback/p-l406-*/**/*.js*",
+    "LICENSE*",
+    "README.md",
+    "app/**/*.txt",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "lamps",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_l406_lamps_2026-12-25.md",
+   "handback": "exo_memory/handback/p-l406-lamps-C_2026-12-25.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/**/*.js",
+    "test/**/*.js",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-l406-*",
+    "exo_memory/handback/p-l406-*/**/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
