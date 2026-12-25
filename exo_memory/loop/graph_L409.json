@@ -1,0 +1,37 @@
+{
+ "lap": "L409",
+ "base": {
+  "C:/Users/zackn/Downloads/t180-track-builder": "29eb311e78e932896adb75129501f3371a749ef2",
+  "C:/Consonance/lighthouse": "26a6ad4beb398a52c2b51b0809f2fcf17b4e7ee5"
+ },
+ "nodes": [
+  {
+   "id": "eastrim",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_l406_eastrim_2026-12-25.md",
+   "handback": "exo_memory/handback/p-l406-eastrim-A_2026-12-25.md",
+   "allow": [
+    "app/**/*.js",
+    "tools/*.cjs",
+    "tools/**/*.cjs",
+    "tools/**/*.json",
+    "test/**/*.js",
+    "consonance/benches/world/**/*.js*",
+    "exo_memory/handback/p-l406-*",
+    "exo_memory/handback/p-l406-*/**/*.js*",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
