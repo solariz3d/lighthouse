@@ -2,7 +2,7 @@
 
 ## Open and mine
 - **The far roads, handed in 06:39:** T-180 `e-l406-weathered` af432617, one commit on Papa's 5860c81d. Pictures `C:/consonance-scratch/e-l406-out/roads/three/`. Left: one tongue of sand at 2,250 m of the narrow way still near the wheels; night and the other far roads not looked at.
-- **The outlook on the east rim, committed and NOT SEEN, for D:** T-180 `e-l406-loading` f99e06ba on 9497de40 (`app/home/world/outside/unseen.js`). There the script is the limit, 25 ms to the card's 6, 1,722 draws, nearly all behind the rim's own edge 150 m ahead. The land hides, so it is not drawn. Checked in node (`load/unseen-check.mjs`): 67,813 hidden things from 400 places, none in sight. To do: `load/look.sh after2 e-l406-whole`, then `load/over.ps1` on `look/before-outlook.jpg` and the new one; a drive past it for things that come late. The coarse first form gave the same picture and only 1,462 draws. A tunnel one sees through must be in `mouths`.
+- **The outlook and the stop on the rim road: NOT DONE, for D.** `p-l406-outlook-E_2026-12-25.md` has the four steps. `e-l406-unseen` 987e91c7 is safe and hardly helps; `e-l406-unseen-next` cut the draws 1,699 → 934, but its last form (by squares) was never run.
 - **9497de40 waits for the next build** (two commits on c5f8ce02, which is in tonight's). The Ears and the pendulum are not to be timed before the keeper leaves; the scripts stand: `load/ears.sh`, `load/pend.sh`.
 - **No long test runs:** one look, then hand on.
 - **L406 loading, handed in to the chair (no graph).** `p-l406-loading-E_2026-12-25.md`; T-180 `e-l406-loading` c494cc95. About 58 s to every place standing, 163 before, in an ordinary slot.
@@ -13,6 +13,7 @@
 - **From before, still open:** the second drive on the main road (D only); the east climb's ledge has no rail; D792 waits on his walk's log. `e-l405-look` holds uncommitted work of a look: leave it.
 
 ## Traps that caught me
+- **Proved in node is not working in the hub.** My rule was right by the sums and skipped every place with a moving part: count draws in the hub first.
 - **A hub run takes about 9 GB of memory.** With a dig, a film and stills beside it the laptop runs out and the run is ended: read the free memory first (`load/roads.sh` waits for 9 GB). `--areas near` is far lighter.
 - **Harmonia opening the exe ends every browser run beside it.** Ask on the board first.
 - The workshop's `bench.js use` wants `--seat E`.

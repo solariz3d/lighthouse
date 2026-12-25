@@ -20,6 +20,8 @@ const flight = require('./flight.js');
 const { memory, asked: memoryAsked } = require('./memory.js');
 const { trace } = require('./trace.js');
 
+/** "x,y,z; x,y,z; ...": a flight of one's own, in the world's metres */
+const lineOf = (text) => { const l = text.split(';').map((p) => p.trim()).filter(Boolean).map((p) => p.split(',').map(Number)); if (l.length < 2 || l.some((p) => p.length !== 3 || !p.every(Number.isFinite))) throw T.refuse('flight-path is two or more points x,y,z with ; between them'); return l; };
 const PHASES = ['open', 'after', 'flight1', 'flight2', 'turn', 'idle'], LONG = 50, HIS = ['acs.exe', 't180-track-builder.exe', 't-180 hub preview.exe'], sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const RECORDER = `(() => { const R = window.__rec = { phase: 'open', last: 0, f: {}, tris: {}, calls: {} };
   const tick = (t) => { if (R.last) (R.f[R.phase] = R.f[R.phase] || []).push(t - R.last); R.last = t;
@@ -51,7 +53,7 @@ async function one(root, { inputs, spike, folder = null }) {
     const opened = await page.evaluate(() => Math.round(window.__openMs));
     await phase('after');   // the areas load once the hub is drawn: this is where they would be felt
     await page.evaluate(async () => { const W = window.__W, D = window.__desert; await Promise.all([W.sharpDone, W.looksWarm]); if (D && D.areas && D.areas.settled) await D.areas.settled(); }); await sleep(3000);   // the cars' full pictures and looks too: their loading belongs here, not to the turn
-    if (flies) out.flight = await flight.fly(page, { root, speed: Number(inputs['flight-speed']), stall: spike, pace: Number(inputs['flight-pace']), rate: inputs.rate, setPhase: phase });   // before the others: an idle shot asks for near versions, and the first pass has to meet them unbuilt
+    if (flies) out.flight = await flight.fly(page, { root, speed: Number(inputs['flight-speed']), stall: spike, pace: Number(inputs['flight-pace']), rate: inputs.rate, setPhase: phase, ...(inputs['flight-path'] ? { line: lineOf(inputs['flight-path']) } : {}) });   // before the others: an idle shot asks for near versions, and the first pass has to meet them unbuilt
     if (want.includes('turn')) {
       await phase('turn');
       if (spike) await page.evaluate((ms) => setTimeout(() => { const t = performance.now(); while (performance.now() - t < ms); }, 1500), spike);
@@ -85,6 +87,7 @@ async function timed({ inputs, out, log }, ends) {
   if (!/^\d+x\d+$/.test(inputs.window)) throw T.refuse('window is like 1600x900');
   for (const p of T.list(inputs.phases)) if (!['turn', 'idle', 'flight'].includes(p)) throw T.refuse('phases are turn, idle and flight; the opening is always timed');
   if (!(times > 0) || !(spike >= 0)) throw T.refuse('times and spike are numbers');
+  if (inputs['flight-path']) lineOf(inputs['flight-path']);
   if (!(Number(inputs['flight-speed']) > 0) || !(Number(inputs['flight-bar']) >= 0)) throw T.refuse('flight-speed (above 0) and flight-bar are numbers');
   if (!(Number(inputs['flight-pace']) >= 0 && Number(inputs['flight-pace']) <= 100)) throw T.refuse('flight-pace is ms a frame, from 0 (none) to 100');
   const asSheet = inputs.sheet === 'yes', asOpening = inputs.opening === 'yes';

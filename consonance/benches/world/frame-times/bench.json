@@ -21,6 +21,7 @@
     "clock": { "what": "the date and time the hub sees, standing still; now: the PC's own clock, running, so the sun moves as it does in the app (for the turn, the idle loop and the flight)", "default": "2026-12-21T12:00:00" },
     "idle-seconds": { "what": "stop the idle loop after this long", "default": "150" },
     "p95-bar": { "what": "the longest the turn's p95 may be, ms; 0 for no bar", "default": "7.2" },
+    "flight-path": { "what": "a line of your own for the flight, over one spot that stops: points x,y,z in the world's metres with ; between them. Left out: the flight over the whole map" },
     "flight-speed": { "what": "how fast the flight goes, metres a second; the hub's free camera starts at 20 and goes to 1000, five times that with Shift", "default": "400" },
     "flight-bar": { "what": "the longest the p95 of the flight's second pass may be, ms; 0 for no bar. A frame over 50 ms in either pass breaks the bar too", "default": "6.9" },
     "flight-pace": { "what": "the least time from one frame of the flight to the next, ms, in the rest before each pass too: 2.78 is a 360 Hz screen; 0 for none, as fast as the page can go. The turn and the idle loop are not held", "default": "2.78" },

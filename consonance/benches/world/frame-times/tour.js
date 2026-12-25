@@ -19,6 +19,7 @@
  *   --lines "on:the east rim@1500": a drive at 80 m/s along the road of that name, from so many metres along it, 30 s or to its end. --roads-from <checkout>: the
  *   named roads are read there and not in the checkout timed, so one that has no such road yet is timed from the very same moving eye, through the air
  *   The opening is on record in every run: when the hub was first shown, when every place stood, and the frames between (over 25 and 50 ms, and the longest)
+ *   --off unseen: with everything drawn that the land hides (outside/unseen.js), where the hub has that rule
  *   --list yes: at each place, the draws of one frame by the part that makes them. --off "part;part": each a pattern for the names --list says; the place timed with that
  *   part hidden, then whole again
  *   --places idle: the idle cameras running, their shots in one order. Each place leaves <name>-<place>.cpuprofile: 2.5 s of the page's thread, every call with its callers
@@ -154,7 +155,7 @@ function install() {
     if (W.solar && W.solar.clock) { for (const h of ['06:40', '08:00', '15:30', '17:20', '23:30']) { W.solar.clock('2026-12-21T' + h + ':00'); await nap(600); } did.push('5 hours of a day and a night'); }
     await T.idle(true); await nap(12000); did.push('12 s of the idle cameras at 23:30'); await T.idle(false); await nap(1500); if (W.solar && W.solar.clock) { W.solar.clock('2026-12-21T12:00:00'); await nap(1200); } return did; };
   const within = (o) => { let s = ''; for (let p = o.parent; p; p = p.parent) if (p.name) s += ' | in ' + p.name; return s; };
-  let hidden = null; T.off = (re) => { if (hidden) { for (const [o, m] of hidden) o.layers.mask = m; hidden = null; } if (!re) return 0; const x = new RegExp(re); hidden = []; W.scene.traverse((o) => { if ((o.isMesh || o.isLine || o.isPoints || o.isSprite) && x.test((o.name || '') + ' | ' + partOf(o) + within(o))) { hidden.push([o, o.layers.mask]); o.layers.mask = 0; } }); return hidden.length; };
+  let hidden = null; T.off = (re) => { const U = window.__desert && window.__desert.unseen; if (U && U.on) { U.on(re !== 'unseen'); if (re === 'unseen') return 1; } if (hidden) { for (const [o, m] of hidden) o.layers.mask = m; hidden = null; } if (!re) return 0; const x = new RegExp(re); hidden = []; W.scene.traverse((o) => { if ((o.isMesh || o.isLine || o.isPoints || o.isSprite) && x.test((o.name || '') + ' | ' + partOf(o) + within(o))) { hidden.push([o, o.layers.mask]); o.layers.mask = 0; } }); return hidden.length; };
   T.what = () => { const s = W.stats(); return { cars: s.loaded, texMB: s.texMB, geoMB: s.geoMB, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : null, buffer: [R.domElement.width, R.domElement.height], origin: performance.timeOrigin }; };
   return { clock };
 }
