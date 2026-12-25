@@ -1,0 +1,59 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+== nuclear exit 0 5 s
+place_nuclear.kn5: 220.0 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near    130 meshes  2374751 triangles, 0 to 1300 m
+   far       7 meshes   100799 triangles, 1300 to 20000 m
+   hit       7 meshes   100799 triangles, 0 to 0 m
+
+== solarfarm exit 0 7 s
+place_solarfarm.kn5: 350.2 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near    218 meshes  4239740 triangles, 0 to 1300 m
+   far       4 meshes    67332 triangles, 1300 to 20000 m
+   hit       4 meshes    67332 triangles, 0 to 0 m
+
+== solartower exit 0 3 s
+place_solartower.kn5: 83.0 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     45 meshes   733730 triangles, 0 to 1750 m
+   far       5 meshes    76622 triangles, 1750 to 20000 m
+   hit       5 meshes    76622 triangles, 0 to 0 m
+
+== cave exit 0 3 s
+place_cave.kn5: 40.9 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     25 meshes   874150 triangles, 0 to 750 m
+   far       0 meshes        0 triangles, 
+   hit       0 meshes        0 triangles, 
+
+== base exit 0 3 s
+place_base.kn5: 36.1 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     21 meshes   630897 triangles, 0 to 1500 m
+   far       1 meshes    19141 triangles, 1500 to 20000 m
+   hit       1 meshes    19141 triangles, 0 to 0 m
+
+== farms exit 0 12 s
+place_farms.kn5: 720.6 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near    461 meshes  6333142 triangles, 0 to 900 m
+   far       6 meshes   110750 triangles, 900 to 20000 m
+   hit       6 meshes   110750 triangles, 0 to 0 m
+
+== cliffs exit 0 3 s
+place_cliffs.kn5: 31.3 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     16 meshes   519520 triangles, 0 to 700 m
+   far       2 meshes    50227 triangles, 700 to 20000 m
+   hit       2 meshes    50227 triangles, 0 to 0 m
+
+== grandstand exit 0 4 s
+place_grandstand.kn5: 120.9 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     77 meshes  1264355 triangles, 0 to 1300 m
+   far       1 meshes    19278 triangles, 1300 to 20000 m
+   hit       1 meshes    19278 triangles, 0 to 0 m
+
+== dam exit 0 3 s
+place_dam.kn5: 12.6 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near      5 meshes   112606 triangles, 0 to 1150 m
+   far       2 meshes    30879 triangles, 1150 to 20000 m
+   hit       2 meshes    30879 triangles, 0 to 0 m
+
+
+real	0m16.762s
+user	0m0.000s
+sys	0m0.030s

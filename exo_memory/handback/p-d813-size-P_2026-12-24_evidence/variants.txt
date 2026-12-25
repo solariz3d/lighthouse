@@ -1,0 +1,57 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+== reach05_last8 exit 0 0, 44 s
+ALL: 8 files, 1125.9 MB on the disk; drawn 2490 meshes, 35.02 M triangles, 20.81 M points; hit 0 meshes, 0.00 M triangles, 0.00 M points; most points in one mesh 32719
+from the hub                  136 meshes (most in any view 152), 1.45 M triangles, 0.92 M points; the land's part 136 and 1.45; all round 411 and 2.54
+from solartower               208 meshes (most in any view 221), 1.65 M triangles, 1.03 M points; the land's part 208 and 1.65; all round 389 and 2.34
+from solarfarm                243 meshes (most in any view 243), 1.21 M triangles, 0.77 M points; the land's part 243 and 1.21; all round 406 and 2.34
+from nuclear                  277 meshes (most in any view 277), 1.75 M triangles, 1.14 M points; the land's part 277 and 1.75; all round 403 and 2.48
+from base                     275 meshes (most in any view 275), 1.69 M triangles, 1.10 M points; the land's part 275 and 1.69; all round 397 and 2.40
+from cave                     223 meshes (most in any view 227), 1.67 M triangles, 1.10 M points; the land's part 223 and 1.67; all round 416 and 2.50
+from dam                      213 meshes (most in any view 243), 1.69 M triangles, 1.10 M points; the land's part 213 and 1.69; all round 423 and 2.58
+from cliffs                   153 meshes (most in any view 218), 1.50 M triangles, 0.97 M points; the land's part 153 and 1.50; all round 444 and 2.76
+from farms                    175 meshes (most in any view 215), 1.64 M triangles, 1.06 M points; the land's part 175 and 1.64; all round 429 and 2.67
+from grandstand               150 meshes (most in any view 264), 1.21 M triangles, 0.80 M points; the land's part 150 and 1.21; all round 395 and 2.30
+from worst spot -1280,-6720   346 meshes (most in any view 354), 2.30 M triangles, 1.46 M points; the land's part 346 and 2.30; all round 445 and 2.88
+== reach05 exit 0 0, 45 s
+ALL: 8 files, 1165.6 MB on the disk; drawn 2490 meshes, 36.17 M triangles, 21.55 M points; hit 0 meshes, 0.00 M triangles, 0.00 M points; most points in one mesh 32719
+from the hub                  136 meshes (most in any view 152), 1.76 M triangles, 1.12 M points; the land's part 136 and 1.76; all round 411 and 3.62
+from solartower               221 meshes (most in any view 221), 2.34 M triangles, 1.49 M points; the land's part 221 and 2.34; all round 389 and 3.44
+from solarfarm                243 meshes (most in any view 243), 2.00 M triangles, 1.29 M points; the land's part 243 and 2.00; all round 406 and 3.44
+from nuclear                  277 meshes (most in any view 277), 2.65 M triangles, 1.71 M points; the land's part 277 and 2.65; all round 403 and 3.58
+from base                     275 meshes (most in any view 275), 2.53 M triangles, 1.65 M points; the land's part 275 and 2.53; all round 397 and 3.50
+from cave                     227 meshes (most in any view 227), 2.32 M triangles, 1.53 M points; the land's part 227 and 2.32; all round 416 and 3.58
+from dam                      235 meshes (most in any view 243), 2.21 M triangles, 1.42 M points; the land's part 235 and 2.21; all round 423 and 3.65
+from cliffs                   177 meshes (most in any view 218), 1.84 M triangles, 1.17 M points; the land's part 177 and 1.84; all round 444 and 3.81
+from farms                    198 meshes (most in any view 215), 2.11 M triangles, 1.34 M points; the land's part 198 and 2.11; all round 429 and 3.73
+from grandstand               264 meshes (most in any view 264), 2.07 M triangles, 1.35 M points; the land's part 264 and 2.07; all round 395 and 3.40
+from worst spot -4480,4480    371 meshes (most in any view 371), 3.26 M triangles, 2.12 M points; the land's part 371 and 3.26; all round 410 and 3.53
+== reach025_last8 exit 0 0, 46 s
+ALL: 8 files, 1125.9 MB on the disk; drawn 2490 meshes, 35.02 M triangles, 20.81 M points; hit 0 meshes, 0.00 M triangles, 0.00 M points; most points in one mesh 32719
+from the hub                  136 meshes (most in any view 148), 1.29 M triangles, 0.83 M points; the land's part 136 and 1.29; all round 403 and 2.10
+from solartower               220 meshes (most in any view 220), 1.53 M triangles, 0.97 M points; the land's part 220 and 1.53; all round 387 and 2.02
+from solarfarm                237 meshes (most in any view 237), 1.09 M triangles, 0.70 M points; the land's part 237 and 1.09; all round 395 and 2.04
+from nuclear                  274 meshes (most in any view 274), 1.63 M triangles, 1.06 M points; the land's part 274 and 1.63; all round 392 and 2.08
+from base                     252 meshes (most in any view 273), 1.62 M triangles, 1.05 M points; the land's part 252 and 1.62; all round 391 and 2.07
+from cave                     223 meshes (most in any view 223), 1.54 M triangles, 1.02 M points; the land's part 223 and 1.54; all round 404 and 2.14
+from dam                      206 meshes (most in any view 235), 1.54 M triangles, 1.01 M points; the land's part 206 and 1.54; all round 405 and 2.14
+from cliffs                   137 meshes (most in any view 213), 1.25 M triangles, 0.82 M points; the land's part 137 and 1.25; all round 412 and 2.15
+from farms                    167 meshes (most in any view 209), 1.44 M triangles, 0.94 M points; the land's part 167 and 1.44; all round 409 and 2.18
+from grandstand               263 meshes (most in any view 263), 1.08 M triangles, 0.71 M points; the land's part 263 and 1.08; all round 390 and 1.95
+from worst spot 1600,-6080    321 meshes (most in any view 321), 1.99 M triangles, 1.31 M points; the land's part 321 and 1.99; all round 405 and 2.24
+== join0 exit 0 0, 47 s
+ALL: 8 files, 1165.7 MB on the disk; drawn 2930 meshes, 36.17 M triangles, 21.55 M points; hit 0 meshes, 0.00 M triangles, 0.00 M points; most points in one mesh 17157
+from the hub                  289 meshes (most in any view 296), 2.05 M triangles, 1.26 M points; the land's part 289 and 2.05; all round 845 and 4.85
+from solartower               527 meshes (most in any view 527), 2.47 M triangles, 1.55 M points; the land's part 527 and 2.47; all round 842 and 4.29
+from solarfarm                544 meshes (most in any view 544), 2.30 M triangles, 1.47 M points; the land's part 544 and 2.30; all round 853 and 4.50
+from nuclear                  672 meshes (most in any view 672), 2.94 M triangles, 1.89 M points; the land's part 672 and 2.94; all round 859 and 4.55
+from base                     625 meshes (most in any view 625), 2.71 M triangles, 1.77 M points; the land's part 625 and 2.71; all round 851 and 4.28
+from cave                     482 meshes (most in any view 515), 2.58 M triangles, 1.64 M points; the land's part 482 and 2.58; all round 860 and 4.63
+from dam                      451 meshes (most in any view 534), 2.58 M triangles, 1.66 M points; the land's part 451 and 2.58; all round 865 and 4.71
+from cliffs                   342 meshes (most in any view 448), 2.18 M triangles, 1.37 M points; the land's part 342 and 2.18; all round 862 and 5.03
+from farms                    417 meshes (most in any view 451), 2.36 M triangles, 1.48 M points; the land's part 417 and 2.36; all round 866 and 4.81
+from grandstand               612 meshes (most in any view 612), 2.31 M triangles, 1.50 M points; the land's part 612 and 2.31; all round 858 and 4.52
+from worst spot -1280,-7040   751 meshes (most in any view 761), 3.90 M triangles, 2.47 M points; the land's part 751 and 3.90; all round 867 and 4.68
+
+real	1m31.562s
+user	0m0.030s
+sys	0m0.015s
