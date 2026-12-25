@@ -44,3 +44,5 @@ TIER: prove it for the roads' heights (nobody would see a road moved by a hand's
 
 ## Together with
 Bridge 6 needs rock built out (`loop/map_d824_red_and_the_rock_2026-12-25.md`). One bake should carry both, once he has said tunnel or cut.
+
+**Put right, 10:3x, by the librarian:** the depth table in piece 1 is the hub's own camera (from 0.1 m). An idle shot begins at 0.7 m: 1.6 m at the grandstand, not 7. See `change_d830_the_reactor_shot_2026-12-25.md`.
