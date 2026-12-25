@@ -20,15 +20,16 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 
-## State, 12-24 21:55 D (he is away till about 23:00; the board before this)
-- **The day's order:** loop/map_the_world_between_2026-12-24.md. D798 to D811 are landed and installed (21:48, T-180 main c7184853, room main 940941bf7), all-clear given. **Last install about 22:30; 23:00 nothing runs.**
-- **Assetto: YES,** the gate 2.7 on its line of 2.7. **D813** (make813.cjs): `size` P, step 1 of map_first_assetto_test, figures only, no game; code stays on `p-d813-size`, only the record lands. Steps 2 to 4 need the game and hours: another evening, his permission of 13:31 only while he is away.
-- **D812** (make811.cjs), he draws his track in the world: `begin` B, `places` O, `hide` P, `door` C are in → `whole` E runs. Installs only with a gate reading of 2.7 or under (packet_d812_landing). A branch with main merged in goes red on scope (CHANGELOG.md): join main in a local commit. Lands only whole, need not be tonight. At 22:55 the panes commit and stop; they go on when I say so. The track itself is his: nobody draws it.
+## State, 12-24 22:50 D (he is back since 22:33, his words are with the librarian; the board before this)
+- **The day's order is done:** loop/map_the_world_between_2026-12-24.md. D798 to D813 are in; the last install 22:43, T-180 main 29eb311e, room main c076c484e. No graph runs.
+- **HIS, 22:33: the T-180 cars to v0.13 and CSP to 0.3.1.** The librarian does it: loop/plan_t180_cars_013_and_csp_2026-12-24-D.md. After it: the builder reckons with downforce 200, the new cars have 150, so it could pass a loop the car falls off. Not ordered yet.
+- **Assetto: YES,** the gate 2.7 on its line of 2.7. D813, the size, is known: over our own guess of 2 M triangles, mostly the places; only a run in the game says. Next is step 2, the run (map_first_assetto_test, "Added 22:20"); code on `p-d813-size`. His permission of 13:31 holds only while he is away.
+- **D812, he draws his track in the world, is installed.** Not yet seen in the app's own window; the solar tower was once gone for 5 s while it loaded. The track is his: nobody draws it. A branch with main merged in goes red on scope (CHANGELOG.md): join main in a local commit.
 - **A graph lap takes no `dispatched` row:** the graph moves it; a board row is enough.
 - The second drive on the main road, 4.6 → 8.9 ms (one pair): not read again yet; `e-d811-out/runs.sh`, 12 minutes of holds, first timing next.
-- C: 68 GB free, limit 60: reuse landed worktrees with a new branch, make no pairs.
+- **C: 60 GB free at 22:46, the limit itself:** no new worktree; reuse landed ones with a new branch.
 - His ears' page for the music: b-d804-out/ears/index.html.
-- **His PC (his 13:30):** `node C:/consonance-scratch/main-day/pcwatch.cjs` as a background job of mine until 23:05; it ends when a limit is passed: ring the slot's holder to stop, start it again. **After I go fresh, stop the old one by its process id and start it again.** `live.cjs` beside it shows who moves.
+- **His PC (his 13:30), when he is away:** `node C:/consonance-scratch/main-day/pcwatch.cjs` as a background job; it ends when a limit is passed. It ended 22:46 on the disk and was not started again: he is back and nothing of ours runs. `live.cjs` beside it shows who moves.
 - Packets: head line `LAP: D765 — <piece> (graph D<n>)` (LAP.md:11); commit by literal paths.
 - After a pass has rung, a green node handed on again does not ring her: a fresh graph, one small node on the join's commit.
 - **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for (`.dds`), and any config (`src-tauri/tauri.conf.json`): all four scope reds of 12-24 were my short lists. **`verdict` goes in land_gates,** or a HOLD rings as passed. Extra nodes go in BEFORE the last sink hands on.
