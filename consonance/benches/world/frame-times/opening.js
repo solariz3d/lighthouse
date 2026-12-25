@@ -213,9 +213,9 @@ async function serve(cdp, root, p, note) {
 const busy = (a, b) => { const sum = (l, k) => l.reduce((s, c) => s + (k ? c.times[k] : Object.values(c.times).reduce((x, y) => x + y, 0)), 0), all = sum(b) - sum(a); return all > 0 ? Math.round(100 * (1 - (sum(b, 'idle') - sum(a, 'idle')) / all)) : null; };
 
 /** one opening -> a record for sheetOf, and what was planted as the page or the server timed it. folder: the browser's own, kept between a first and a second opening */
-async function record({ openHub, root, inputs, folder, planted = null }) {
+async function record({ openHub, root, inputs, folder, planted = null, port = 0 }) {
   const [w, h] = inputs.window.split('x').map(Number), note = {}, cpus = os.cpus(); let cdp = null;
-  const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: RECORDER, flags: folder ? ['--user-data-dir=' + folder] : [],
+  const hub = await openHub({ root, port, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: RECORDER, flags: folder ? ['--user-data-dir=' + folder] : [],
     before: async (page) => { cdp = await page.createCDPSession(); await serve(cdp, root, planted, note); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start'); if (inputs['opening-cpu'] === 'yes') await page.tracing.start({ categories: ['-*', 'disabled-by-default-devtools.timeline', '__metadata'] }); } });
   const load = busy(cpus, os.cpus());
   try {
@@ -229,7 +229,7 @@ async function record({ openHub, root, inputs, folder, planted = null }) {
     const looks = looksOf(profile, shiftOf(profile, R.beacon), classes), at = planted ? (/\.js$/.test(planted.name) ? R.planted : note.at - R.origin) : null;
     if (planted && !Number.isFinite(at)) throw new Error('the delay was planted in ' + planted.name + ', and the opening never ran it');
     const starts = trace && trace.filter((e) => e.name === 'thread_name' && e.args.name === 'CrRendererMain').map((e) => e.pid), sum = (pid) => trace.reduce((s, e) => s + (e.pid === pid && e.name === 'RunTask' ? e.dur || 0 : 0), 0), pid = starts && starts.sort((a, b) => sum(b) - sum(a))[0];   // the page is the busiest of them
-    return { ...R, looks, ...(trace ? { tasks: tasksOf(trace, pid, shiftOf(profile, R.beacon)) } : {}), load, truth: planted ? { ...planted, at } : null, errors: hub.errors.filter((e) => !/^warn/.test(e)) };
+    return { ...R, port: hub.port, looks, ...(trace ? { tasks: tasksOf(trace, pid, shiftOf(profile, R.beacon)) } : {}), load, truth: planted ? { ...planted, at } : null, errors: hub.errors.filter((e) => !/^warn/.test(e)) };
   } finally { await hub.close(); }
 }
 
@@ -241,12 +241,12 @@ async function packed(root, files, least = 500000) {
 
 async function opening({ openHub, root, inputs, out, log }) {
   const planted = plantOf(inputs.plant), rows = [], times = Number(inputs.times || 1), save = (files) => fs.writeFileSync(path.join(out, 'opening.json'), JSON.stringify({ settings: inputs, rows, files }, null, 1));   // after every opening: a later fault never costs the ones already taken
-  for (let k = 0; k < times; k++) { const folder = path.join(out, 'browser-' + (k + 1)); fs.rmSync(folder, { recursive: true, force: true });
+  for (let k = 0; k < times; k++) { const folder = path.join(out, 'browser-' + (k + 1)); fs.rmSync(folder, { recursive: true, force: true }); let port = 0;   // the second opening at the first one's address: only there does the browser find what it kept
     try { for (const which of inputs.second === 'no' ? ['first'] : ['first', 'second']) {
-      const rec = await record({ openHub, root, inputs, folder }), sheet = sheetOf(rec); rows.push({ round: k + 1, which, sheet, errors: rec.errors }); save();
+      const rec = await record({ openHub, root, inputs, folder, port }), sheet = sheetOf(rec); port = rec.port; rows.push({ round: k + 1, which, sheet, errors: rec.errors }); save();
       if (inputs.keep === 'yes') fs.writeFileSync(path.join(out, `record_${k + 1}_${which}.json`), JSON.stringify(rec));
       linesOf(sheet, `round ${k + 1}, the ${which} opening`).forEach((l) => log(l)); }
-      if (planted) { const rec = await record({ openHub, root, inputs, folder, planted }), sheet = sheetOf(rec), r = plantIn(sheet, rec.truth, rows.at(-1).sheet); rows.push({ round: k + 1, which: 'planted', sheet, plant: r, errors: rec.errors });
+      if (planted) { const rec = await record({ openHub, root, inputs, folder, planted, port }), sheet = sheetOf(rec), r = plantIn(sheet, rec.truth, rows.at(-1).sheet); rows.push({ round: k + 1, which: 'planted', sheet, plant: r, errors: rec.errors });
         log(`planted ${r.of} ms in ${r.name} at second ${r.second}: the sheet shows ${r.shown} ms (${r.off > 0 ? '+' : ''}${r.off} %) in second ${r.named.join(', ') || 'none'}${r.ok ? '' : '. NOT WITHIN 20 %, OR NOT IN ITS SECOND'}`); }
     } finally { fs.rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } }
   const files = rows.length ? await packed(root, rows[0].sheet.files) : []; save(files);

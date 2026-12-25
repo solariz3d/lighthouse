@@ -11,3 +11,8 @@
 - Next, not mine: the same sum would do for a hidden bay's deck and lamps (`hub/bays.js`, `themes/og.js`).
 - `look.cjs`: the share of each car seen from each hub camera, with and without the columns.
 - D838 is still open: see its carry on `e-d838-draws-rec`.
+- **The timing also holds** (chair, 13:58): each side opened from cold with a picture, side 3 being the proof that the hub opens with look 3 worn; "skimming the roof" on every side, by kind and by pass.
+- **The roof shot:** 6.4 ms at 1,160 draws in my run alone (`e-d832-out/first/all.json`), 12.8 at 1,178 in his log. So the shot is not dear by itself; something in his session was. The librarian's own tests ran beside his hub 13:54 to 13:56.
+- **D848, the opening's trace, ready and not run:** `bash C:/consonance-scratch/e-d848-out/all.sh` (about 5 minutes; a checkout's name as its argument, else the installed main). Its own lap, after the timing. The benches took a new port at every opening, so no "second opening" of theirs ever found the kept desert, and maybe not the shaders: mended (`hubworld.js` port).
+- **His opening of 13:53, read from the disk:** the desert's first part was written by 13:53:14, the rest by 13:53:33 (250 and 467 MB, the program's own browser folder). The desert IS kept. Its sums take about 7 s, so the world was asked for within some 2 s of the click: the scan is not what fills the first 12 s (inferred).
+- **What the trace cannot show:** the real scan (the bench's stand-in answers after 0.9 s), the app's own page and film, and files unpacked out of the program.
