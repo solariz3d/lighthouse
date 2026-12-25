@@ -29,3 +29,14 @@ Harmonia, D, 2026-12-24. Order: `[chair:MAIN]`, 23:05, "LAP: D765 — close (aft
 `node consonance/tools/leftovers.js`, 23:07 → tab proxies UNCALIBRATED; 180 linked worktrees + main; strays not scanned; fake roots 0; orphan browsers 0; long-running 0. My scratch folders of this close are removed. My three worktrees stay for reuse. C: 60 GB free.
 
 **Wrong if** `sha256sum -c` fails on L for any file of the release, or the file installed there does not read 728f9f9a…61c2.
+
+## The second push, same night
+Order: `[chair:MAIN]`, 23:12, "D765 — close, second push". Written before the push, so that it rides in it: the pushed sha, the push-gate row and the read-back are in my ring, not here.
+- Taken, on 5e1617b04: 2e709b479, 2620270d6, 205523549 as named, and 3ab79598c, the chair's carry, which came in after the order.
+- checked, 23:12: scan of the four commits' added lines and messages, 116 lines → keys 0, mail 0, addresses 0, links 0, private paths 0; control 5 of 5. The commit with this record is scanned too, before the push.
+- checked: `research/his_opening_frames_2026-12-24.jsonl` read field by field: two rows, 30 s and 60 s; numbers, times, a screen size and fixed labels. No name, no path.
+- The keeper's answers of 23:08 to 23:11 are in the librarian's handoff now: "Open", first line, is closed by this push.
+- No merge, no build, no install, no test run. The release and T-180 were not touched.
+- My correction: my ring for the first push carried a `NEXT:` that named no station; the board marked it.
+
+**Wrong if** either handoff's blob on GitHub's main differs from the one in this commit.
