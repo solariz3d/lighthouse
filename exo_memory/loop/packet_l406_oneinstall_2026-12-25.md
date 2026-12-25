@@ -8,6 +8,8 @@ SPLIT: Harmonia alone. Each graph still rings you when it is done, and each has 
 
 1. **L407 (car sounds, lamps) goes to main now, as you were doing.** Its install may be left out if it costs you time; nobody waits for it.
 2. **As each graph rings: join it on one branch of yours,** in this order where two are there at once: L406 the speed work, L411 what every frame costs and each car its own start, L410 the roads with their one bake, L408 the builder's checks. After each join only the tests of the files it changed. Conflicts in `CHANGELOG.md` and `MAP.md` are yours; one in code goes back to the pane that wrote it.
+   - **The librarian's small branch rides along:** `lib-l406-ringshots`, on 7ae5acb9: 5a73726f gives the new cars their own exhaust colours back; a second commit with seven idle shots of the Ring follows when the last picture has been seen. Take it with the first join after that.
+   - **L408 waits for the Third Place's research** on the new cars: A builds from that, not from the old map. If it has not rung by 05:15 it is the desktop's.
 3. **The full suite once, on the last join; the scan; one push; one build; one install.** The rows that were red on 29eb311e are known by name from tonight and are not looked into again.
 4. **The clock:** what has not rung by 05:15 stays on its branch, by name. The suite begins by 05:30, the install is read back by 06:45, all is on GitHub by 07:30.
 5. **One commit of land, no more,** and no pushed file of 10 MB or over. `flood` on the joined land says `edge cells 0`.
