@@ -31,7 +31,7 @@ const path = require('path');
 const { spawn, spawnSync } = require('child_process');
 const { pathToFileURL } = require('url');
 
-const SETTLE = 2500, SPELL = 5000, END = 345000, HIS = ['acs.exe', 't180-track-builder.exe', 't-180 hub preview.exe'], r2 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 100) / 100);
+const SETTLE = 2500, SPELL = 5000, END = 345000 /* ms, from when the hub stands */, OPENS = 600000 /* for it to stand: on a busy machine it takes minutes */, HIS = ['acs.exe', 't180-track-builder.exe', 't-180 hub preview.exe'], r2 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 100) / 100);
 const sorted = (a) => [...a].sort((x, y) => x - y), at = (a, q) => (a.length ? sorted(a)[Math.min(a.length - 1, Math.floor(q * a.length))] : null), mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 /** the mean of the slowest share of the frames, ms: a "low" */
 const low = (ms, share) => mean(sorted(ms).slice(-Math.max(1, Math.ceil(ms.length * share))));
@@ -168,12 +168,13 @@ async function tour({ root, out, ac = '', window: win = '2560x1440', clock = '20
   for (const l of lines) if (l.startsWith('past:')) W.LINES[l] = W.past(l.slice(5));
   for (const l of lines) if (l.startsWith('on:')) W.LINES[l] = W.on(l.slice(3));
   for (const l of lines) if (!W.LINES[l]) throw new Error('lines are ' + Object.keys(W.LINES).join(', '));
-  const kill = setTimeout(() => { log('ended by its own clock'); process.exit(3); }, END), card = watchCard(), appEnd = app ? watchApp(app) : null, t00 = Date.now(); let hub = null, stopped = '';
+  let kill = setTimeout(() => { log('ended by its own clock: the hub did not open in ' + OPENS / 1000 + ' s'); process.exit(3); }, OPENS), card = watchCard(), appEnd = app ? watchApp(app) : null, t00 = Date.now(); let hub = null, stopped = '';
   const watch = setInterval(() => { const o = his(); if (o.length) { stopped = o.join(' and ') + ' was opened: stopped, no figure from this run'; log(stopped); (hub ? hub.close() : Promise.resolve()).finally(() => process.exit(4)); } }, 10000);
   try {
     hub = await openHub({ root, ac, cars: 14, px: win.split('x').map(Number), scale: 1, date: clock, hold: true, still: false, inject: 'window.__T180_WORLD_TIMING__ = true;' + OPENING, flags: ['--disable-gpu-vsync', '--disable-frame-rate-limit', '--enable-webgpu-developer-features', '--enable-precise-memory-info'], patches: PATCH });
     const pg = hub.page; for (const p of PATCH) if (!hub.applied().includes(p.id)) throw new Error('this hub has no such line: ' + p.id);
-    await pg.evaluate(async (early) => { const W = window.__W, D = window.__desert; await Promise.all(early ? [W.drawnWhole] : [W.restDone, W.sharpDone, W.looksWarm, W.drawnWhole]); if (!early && D && D.areas && D.areas.settled) await D.areas.settled(); }, early); const began = openingOf(await pg.evaluate(() => window.__open)), how = await pg.evaluate(install), opened = Date.now() - t00;
+    await pg.evaluate(async (early) => { const W = window.__W, D = window.__desert; await Promise.all(early ? [W.drawnWhole] : [W.restDone, W.sharpDone, W.looksWarm, W.drawnWhole]); if (!early && D && D.areas && D.areas.settled) await D.areas.settled(); }, early); const began = openingOf(await pg.evaluate(() => window.__open)), how = await pg.evaluate(install), opened = Date.now() - t00; clearTimeout(kill); kill = setTimeout(() => { log('ended by its own clock'); process.exit(3); }, END);
+    log(`  the opening: shown ${began.shown} s, every place ${began.settled} s; ${began.frames} frames, median ${began.median}, p95 ${began.p95}, longest ${began.longest}, over 25 ms ${began.over25}, over 50 ms ${began.over50}`);   // said at once: what comes after may fail
     const cdp = await hub.browser.target().createCDPSession(), page = await pg.createCDPSession(), cpu = async () => (await cdp.send('SystemInfo.getProcessInfo')).processInfo.filter((p) => p.type === 'GPU').reduce((s, p) => s + p.cpuTime * 1000, 0);
     const spells = [], mem = { open: await memory(cdp) }, what = await pg.evaluate(() => window.__tour.what()); if (slow > 1) await page.send('Emulation.setCPUThrottlingRate', { rate: slow });
     const spell = async (id, title, run, more = {}) => { const a = Date.now(), c0 = await cpu(); await pg.evaluate(() => window.__tour.begin()); await run(); const c1 = await cpu(), raw = await pg.evaluate(() => window.__tour.end()), b = Date.now();
