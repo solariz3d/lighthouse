@@ -1,0 +1,5 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+base {"whole":17620,"first":15052,"frames":887,"median":7.9,"longest":[8.6,8.7,16.6,22.6,69.5],"over20":2,"made":null,"copyMB":null,"copyMs":null}
+mine {"whole":17504,"first":14937,"frames":887,"median":8,"longest":[8.6,15.1,15.9,16.1,54.1],"over20":1,"made":14,"copyMB":8.4,"copyMs":2836}
+mine {"whole":17492,"first":14935,"frames":886,"median":8,"longest":[8.9,15,15.5,15.6,55.1],"over20":1,"made":14,"copyMB":8.4,"copyMs":2934}
+base {"whole":17506,"first":14916,"frames":888,"median":7.9,"longest":[8.6,15.5,15.6,15.9,54.6],"over20":1,"made":null,"copyMB":null,"copyMs":null}

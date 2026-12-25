@@ -18,6 +18,9 @@ const PLACES = {
   drive: { what: 'the drive to the Ring, at a driver\'s height', pose: { pos: [-81.71, 2.2, 294.9], at: [-48.14, 11.5, 179.66], fov: 44.1 } },
   needle: { what: 'the stand that looks at the race circuit\'s free tower', pose: { pos: [-1656, 61.2, -6562], at: [-1480, 52, -6545], fov: 53 } },
   ledge: { what: 'the race circuit\'s ledge round that tower, at a driver\'s height', pose: { pos: [-1459.5, 52, -6428.5], at: [-1498.5, 47.4, -6430.2], fov: 53 } },
+  gate: { what: 'stepping out of the gate', pose: { pos: [-15, 2.2, 56], at: [-48.1, 11.5, 179.7], fov: 55 } },
+  town: { what: 'the town, its main street', pose: { pos: [86, 4.6, 1048], at: [184, 5, 1268], fov: 55 } },
+  circuit: { what: 'the race circuit, the grid', pose: { pos: [-1810, 6.2, -5958], at: [-2690, 6, -5843], fov: 55 } },
 };
 // the mirror under the cars draws them a second time from inside its own update: one line as served lets a flag on the page skip that draw
 const MIRROR = '  base.updateBefore = function (frame) {\n';
@@ -105,6 +108,10 @@ async function install({ served }) {
   add('wild', 'plants: the desert\'s', hide(/^wild-(?!stone|pebble|shade)/));
   add('land', 'the land', hide(/^desert-land$/));
   add('shade', 'shadows: the dark sheets laid under things', hide(/(^|-)(shade|shadow)(-|$)/));
+  add('cars', 'the cars', () => { const objs = [], parts = []; W.scene.traverse((o) => { if (o.isGroup && 'assembly' in o.userData && o.parent) objs.push(o); }); if (!objs.length) return null; for (const o of objs) o.traverse((m) => parts.push([m, m.layers.mask]));
+    return { n: objs.length, bytes: bytesOf(objs), on: () => { for (const [m] of parts) m.layers.mask = 0; }, off: () => { for (const [m, l] of parts) m.layers.mask = l; } }; }, 'no car in the scene');
+  add('shell', 'the building: walls and floor', hide(/^hub-(shell|floor)$/)); add('roof', 'the building: its roof', hide(/^hub-roof$/));
+  add('roads', 'the roads', hide(/^(desert-roads|hub-roads)$/)); add('roadside', 'the roadside: rails, signs, lamps, the Ring', hide(/^(desert-roadside|ring-.*)$/));
   for (const n of (D.areas && D.areas.info && D.areas.info() ? Object.keys(D.areas.info().areas) : [])) add('area-' + n, 'area: ' + n, hide(new RegExp('^area-' + n + '$')));
   add('field-off', 'the mirror field', hide(/^heliostat/));
   add('field-plain', 'the mirror field', plain(/^heliostat/, /^heliostat-(glass|slab)$/), 'its glass could not be made plain');
@@ -187,7 +194,7 @@ async function sheet(root, { inputs, log }) {
       log(`  ${P.what}: ${rows.length} rows${missing.length ? ', ' + missing.length + ' not there' : ''}${at.settled ? '' : ' (the areas were still changing when the time to settle ran out)'}`);
     }
     // a thing left out as the page is built: a second browser beside the first, the camera of both at the place, a frame of one and a frame of the other in pairs
-    for (const o of OPENINGS) {
+    for (const o of inputs.openings === 'no' ? [] : OPENINGS) {
       const other = await open(root, inputs, o.patches);
       if (other.missing) { later.push({ id: o.id, what: o.what, missing: other.missing }); continue; }
       try {
