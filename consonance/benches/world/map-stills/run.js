@@ -174,6 +174,10 @@ async function run({ inputs, out, log }) {
   if (!['car', 'box'].includes(body)) throw T.refuse('body is car or box');
   const some = inputs.areas || 'all'; if (inputs.same && (inputs.before || some !== 'all' || lights.some((l) => !LIGHTS[l]))) throw T.refuse('same goes by the four lights and all areas: leave out before, areas and dates, or take same away');
   if (inputs.same) return sameAs({ inputs, root, cars, body, out, log });
+  if (inputs.tracks) {   // the builder's page, with a road in the world (builderroads.js)
+    if (!root) throw T.refuse('tracks needs a checkout to photograph'); if (inputs.before || against || T.list(inputs.places).length) throw T.refuse('tracks goes with eyes alone: leave out before, against and places');
+    const eyes = await eyesOf(inputs.eyes, root), few = await someOf(root, some, eyes, true); if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'map stills, the builder ' + path.basename(root));
+    return require('./builderroads.js').run({ root, eyes, tracks: inputs.tracks, hides: inputs.hides || 'yes', some: few && few.patch, px: PX, out, log, sheet }); }
   if (inputs.plant) throw T.refuse('plant goes with same: it is the change that same has to find');
   const old = inputs.before ? path.resolve(inputs.before) : '';
   if (!root && (inputs.eyes || old)) throw T.refuse((old ? 'before' : 'eyes') + ' needs a checkout to photograph: give checkout as well');

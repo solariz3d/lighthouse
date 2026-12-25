@@ -19,6 +19,8 @@
     "turned": { "what": "how far the chosen car is turned on its table for the idle shots, in degrees, with commas", "default": "0" },
     "at": { "what": "which moment of an idle shot's move, with commas: start, middle, end, or a share from 0 to 1", "default": "start" },
     "body": { "what": "car: a made-up racer with a nose, wheels and paint, in five sizes; box: the grey box of the passes before 2026-12-23", "default": "car" },
+    "tracks": { "what": "the builder's page instead of the hub: straight roads that stand in the world while the eyes look on, with ; between them, each [name:] x,z,up heading length [length ...]: where it begins (up over the ground there, or @ and its height in the world), its bearing (0 is +z, 90 is +x), the length of each piece, 500 m at most. An eye named <track>-<anything> goes with that track alone. Goes with checkout, eyes and areas" },
+    "hides": { "what": "with tracks: yes, as it is; both, beside it the same view where only the land hides the road" },
     "scale": { "what": "how finely the page is drawn; the pictures are 1600 x 900 whatever it is", "default": "1.2" }
   },
   "files": {
@@ -42,6 +44,7 @@
   ],
   "variations": [
     { "id": "world-in-builder", "what": "the world under the road in the track builder, from points of your own", "set": { "checkout": "worktree", "page": "builder", "road": "yes", "eyes": "front: 60,-250,60 to 78,-635,50" }, "job": "p-d812-places-O_2026-12-24.md: does every place stand in the builder" },
+    { "id": "road-in-the-builder", "what": "a road behind, before and through a place, on the builder's page", "set": { "checkout": "worktree", "tracks": "behind: -300,-900,40 90 250 250", "eyes": "front: 60,-250,60 to 78,-635,40", "areas": "near", "hides": "both" }, "job": "p-d812-hide-P_2026-12-24.md: what stands in the world hides the road" },
     { "id": "one-area", "what": "one area while it is being built, in one light", "set": { "checkout": "worktree", "places": "dam" }, "job": "p-d760-kit-E_2026-12-22.md: the tank in the desert from its own cameras" },
     { "id": "four-lights", "what": "the same places at noon, low sun, dusk and night", "set": { "checkout": "worktree", "places": "farms-air", "lights": "all" }, "job": "p-l393-hubstills-E_2026-12-21.md: noon, low and night of the hub" },
     { "id": "against-last-pass", "what": "a new pass with the last one beside it", "set": { "checkout": "worktree", "places": "dam", "against": "the last pass" }, "job": "p-l393-stills2-B_2026-12-21.md: the second stills beside the first" },

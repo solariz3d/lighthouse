@@ -1,6 +1,8 @@
-# P carry (after D809 memory, on D, 2026-12-24)
+# P carry (after D812 hide, on D, 2026-12-24)
 
-- Last node: D809 memory, GREEN. T-180 `p-d809-memory` a4d21c3d on 855b3afa: 144 of the map's 351 MB back, opening 141.4 to 133.6 s. E times it with O's `whole` and A's `shade`. If it comes back: near shapes merged at the opening (`areas/stops/parts.js` dress), one reading a side. Hand-back `p-d809-memory-P_2026-12-24.md`, in `C:/consonance-scratch/p-d809-memory-rec` until landed.
+- Last node: D812 hide, GREEN. T-180 `p-d812-hide` 14204444 on 6f96df70: the world's depth goes to the builder's canvas as a picture (`app/preview/worlddepth.js`), so everything hides the road. E joins it with B, O and C. If it comes back: the five places in `worldview.js` lost in the join; plants through a road laid on the sand; the app's own window not seen. Hand-back `p-d812-hide-P_2026-12-24.md`, in `C:/consonance-scratch/p-d809-memory-rec` until landed.
+- The builder with a road in the world, in pictures: `world/map-stills --tracks --hides both --areas <few>`.
+- Before it: D809 memory, landed. T-180 `p-d809-memory` a4d21c3d on 855b3afa: 144 of the map's 351 MB back, opening 141.4 to 133.6 s. If it comes back: near shapes merged at the opening (`areas/stops/parts.js` dress), one reading a side.
 - Left there: 207 MB over main; full versions waiting for a visit hold 108 MB (main has some too), and making them later is work while he drives.
 - To free a shape's memory: empty its arrays; three's `vertexBuffers` outlive `dispose()`. Then read it in the hub: `frame-times --memory yes --memory-least 1`.
 - Before it: D806 mend (161e6a39) and D805 yard (84667843), both in 855b3afa. If they come back: a cut to an unseen place makes its near tiles at once (92 ms in node); the caravan bright by night, the heap's foot by the wash.
