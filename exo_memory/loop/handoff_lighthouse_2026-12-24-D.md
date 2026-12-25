@@ -20,6 +20,7 @@
 ## Work for L tonight (the chair there splits it)
 - **FIRST, his word of 23:08: speed.** "It needs even more speed passes on the laptop during work tonight. like a shit ton". He opened tonight's build: the car on its table lags while the places load, and after it the camera has a slow pulse. The app wrote it down. `loop/map_speed_night_2026-12-24-D.md`, whole, before any split.
 - **Then the cars' sound: broken on the new cars, every one.** HIS, 23:10: "i walk up and it says, the car has no sound that can be read, every car". checked 23:12, the hub's own reader over all: v0.12 banks are PCM16, all 18 of v0.13 are VORBIS (72 MB → 7 MB), and `sound/bank.js:79` and `voice.js:79` take PCM16 only. The recipes still read: an engine is found in every one. The mend is a Vorbis decoder for FMOD's banks, off the page's thread; look up first how those banks leave out the Vorbis setup header, and ask before a new dependency. Test on a bank of each kind. **L shows it as soon as its cars are v0.13**; do the swap first. The librarian did the swap on D without trying the hub's sound on the new cars.
+- **With that mend, one piece: each car's start is its own.** He heard the page: "these sound rlly good already, but i want each car to sound like itself". `loop/map_each_car_its_own_start_2026-12-24-D.md`.
 - **Two faults he saw flying the hub, causes found, and a sweep for more like them:** street lamps in the sky (one line in `roadside/glow.js`), and the town road's broken joint. `loop/map_hub_faults_2026-12-24-D.md`.
 - **Beside it, no machine needed:** the desert's own sound, a day track and a night track, and a place for the proto cars (that one waits for his yes): `loop/map_protos_and_ambience_2026-12-24-D.md`.
 - **Then: the builder checks with the old car.** `src/validate/limits.js:49` has 200 N per m/s and 850 kg; the source of v0.13.0 has -150 (`Source/base/data/script.lua:497`), no drop with drift angle, and a new stall when the car is pressed low (:492). Torque, turbine and speed changed too. Read all of it from the source at tag v0.13.0, then name which limits rest on the old car. Prove it: a wrong limit passes a loop the car falls off. The limits proven by his own driven laps are the old car's too, and need his laps on the new one.
@@ -35,7 +36,7 @@
 ## His to answer
 - His first look at the hub is in the speed map. Build in the desert: nothing said yet.
 - The proto cars in the drift paddock: yes or no.
-- His ear, pages on D only: the cars' sound (`C:/consonance-scratch/b-d802-out/ears/index.html`) and the music (`b-d804-out/ears/index.html`); which songs of his, and whether any goes in the public app.
+- His ear: heard 23:19, "rlly goodf" (the engines). Not said: the turbine's level, the ticks, the speakers. Which songs of his, and whether any goes in the public app.
 - His 47 old skins: which to try on the new cars.
 - The push and delete guard: his yes, then one command on each machine. The app's quieter loop waits for his restart.
 
