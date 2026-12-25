@@ -16,7 +16,7 @@ His whole road network (56 km new) and the north half of his rim (24 km) · the 
 | 4 | Four blind junctions | causes known, nothing changed | no |
 | 5 | The south rim, two bridges | drawn, not dug | **yes or no** |
 | 6 | Your own environments from Blender | works on the page, never tried in the real app | no |
-| 7 | Classic / Modern / Active (01:48) | the list still says Normal / Active: `app/home/drive/layer.js:211` | the game open once |
+| 7 | Classic / Modern / Active (01:48) | the list still says Normal / Active: `app/home/drive/layer.js:211`  · **Papa has it since 06:49**, to be marked "not tried in the game" | the game open once |
 | 8 | The protos' own area (01:48) | nothing | **thought up with him** |
 | 9 | The desert's own sound, a day and a night track (12-24) | a page for his ear since 00:47 | **his ear** |
 | 10 | Roads wider (03:45 "too skinny") | after the junctions, one bake | no |
