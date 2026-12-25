@@ -10,7 +10,7 @@
 - **The list is data,** one row an environment: `app/core/environments.js` on `b-l406-environments` (36303945). It knows a track whose environment is missing here and says so in a line. `rowsHere` and `choice` are where a user's rows and the last row go in.
 - **A reader for Blender's files is in the app:** three's `GLTFLoader`, used by `app/home/world/kit/place.js:51` for our own places. That function takes shapes only and refuses pictures, so a user's file needs its own way in, materials and pictures included.
 - **Out to Blender exists:** File, Export for Blender writes the track as a `.glb` (`app/menubar/blenderexport.js`; `CHANGELOG.md:798`). So: track out, world built round it in Blender, world in again. That is the whole circle.
-- **The app can find and run the user's Blender** (`src-tauri/src/blender.rs`), so a `.blend` could be taken as it is and turned into a `.glb` by it. Second step.
+- **The app can find and run the user's Blender** (`src-tauri/src/blender.rs`), so a `.blend` could be taken as it is and turned into a `.glb` by it. **HIS, 05:12: "most creators prob use blender".** So this comes right after the .glb works, not some day: pick the `.blend`, and the app does the rest. A `.blend` can carry scripts: run it with them off.
 - App data has a place for it already: `environments.json` lies there.
 
 ## Read outside
