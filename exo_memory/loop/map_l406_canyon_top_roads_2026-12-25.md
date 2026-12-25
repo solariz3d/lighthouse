@@ -1,3 +1,5 @@
+**REPLACED 00:49 by `map_l406_his_whole_network_2026-12-25.md`. He stopped this one: "no those roads arent right stop". Nobody builds from it or from `map_l406_roads_not_built_2026-12-25.json`.**
+
 # The roads along the canyon's tops: drawn, planned, never built (librarian, L, 2026-12-25 00:36)
 
 **HIS, 00:34:** "i noticed when testing on desktop hub, the side roads on top of the canyons are not there"
