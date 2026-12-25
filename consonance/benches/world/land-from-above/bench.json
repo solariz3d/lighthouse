@@ -38,7 +38,7 @@
       "like": "your worktree"
     },
     "land": {
-      "what": "a folder with another baked land (its two halves), read in place of the checkout's own: a bake that is not in yet, or the land from before a road was cut",
+      "what": "a folder with another baked land (all its parts, land_1.bin and on), read in place of the checkout's own: a bake that is not in yet, or the land from before a road was cut",
       "like": "folder"
     },
     "ground": {
