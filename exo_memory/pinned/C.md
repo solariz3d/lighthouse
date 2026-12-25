@@ -1,6 +1,6 @@
 # C's carry, 2026-12-25, 03:1x by the clock, on L
 
-**Newest, on L: L406 `aqueduct`, a sample for his eyes (`handback/p-l406-aqueduct-C_2026-12-25.md`): `c-l406-aqueduct` c4f5adc0, not landed. He picks a column of `c-l406-out/aq/page/aqueduct_noon.jpg`; what is left to do for each stands in the hand-back. `farmrows` cd7ec805 is on D's list.**
+**Newest, on L: L406 `aqueduct`, finished: through the rock (`handback/p-l406-aqueduct-C_2026-12-25.md`), `c-l406-aqueduct`, for the join; its tests run at the landing. Then L406 `meetings`: the page of the 37 junctions waits for his word (`handback/p-l406-meetings-C_2026-12-25.md`). `farmrows` cd7ec805 is on D's list.**
 
 **Before it: L406 `bake`, GREEN (`handback/p-l406-bake-C_2026-12-25.md`): his whole network joined on `c-l406-bake` 3675baaf, off 29eb311e, 110 roads, one commit of land (1185 tiles, three files). For the night's build: `c-l406-with-e` 6124c532, the same with the speed work's rock in it. After it E drives and times it, Harmonia lands. What comes back about the joints, the made rock or the far shapes is mine. Open, named there: the south face's cuts against `hub-ground` 7; the land opens at 49 degrees; point 2 (north descent on to the canyon road) has no road. Owed: a bench for my loose scripts in `C:/consonance-scratch/c-l406-out/join/` (`feet.cjs` who takes a high road's edge, `lies.mjs` tar over tar, `five/filled.cjs` what became of the low floors); `c-l406-see`, `c-l406-with-e` and `c-l406-east` go after the land. Before it `east`, GREEN (`handback/p-l406-east-C_2026-12-25.md`).**
 
