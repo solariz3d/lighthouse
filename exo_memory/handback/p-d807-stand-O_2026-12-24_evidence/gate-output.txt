@@ -1,0 +1,7 @@
+D807, node stand (pane O), as the app rang it, 2026-12-25T01:15:30Z. RED, not landed: 1 of 6 gates red. Branch kept: T-180 o-d807-stand 94adf139.
+gate lap: green — lap D807 is open (holder chair)
+gate digest: green — git-blob 1fa041332df1a23cdc0ecb8a121f063567669d3e — exo_memory/handback/p-d807-stand-O_2026-12-24.md, 6929 bytes
+gate private: green — 2 path(s) and the hand-back's text name nothing in the private folder
+gate scope: green — 7 changed path(s), all inside node stand's allow-list
+gate map: green — [map gate: 2 file(s) created or deleted; MAP.md is outside node stand's allow, and the hand-back's MAP.md section for Harmonia names each]
+gate verdict: RED — exo_memory/handback/p-d807-stand-O_2026-12-24.md says VERDICT: HOLD at line 1; only GREEN passes an edge gated verdict

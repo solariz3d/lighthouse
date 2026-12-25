@@ -1,8 +1,6 @@
-# C's carry, 2026-12-24, 07:12 by the clock, on L (L405: the mountain and the way on, the ring road, the gooseneck, the streets, HALO, shadows, sky, night, the app's meter, the standing shots)
+# C's carry, 2026-12-24, 12:2x by the clock, on D
 
-What I would want to wake on next time, by path. **Newest, on D: D801 `water`, GREEN, e0199940 (`handback/p-d801-water-C_2026-12-24.md`): the ferry and the arch; lands with or after the D799 bake. Before it D799 `river`, GREEN, ac94be15 (`handback/p-d799-river-C_2026-12-24.md`).**
-
-**Before those, on D: D796 `unsent`, GREEN, 3ab917439 (`handback/p-d796-unsent-C_2026-12-24.md`): `unsent.rs`. After his restart look for a `NO ESC ->` row on the board.** Nothing of mine is running. Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
+**Newest, on D: D807 `card`, code 75f3410c on `c-d807-card` (`handback/p-d807-card-C_2026-12-24.md`): the desert's plants cost the card only what a camera sees, `hub/garden_wild.js` (`needOf`, `sideOf`, `RINGS`). Not begun: the hub's walls and floor. Next there: the far stones, 291,000 triangles always whole.** Before it: D801 `water`, GREEN, e0199940 (the ferry and the arch; lands with or after the D799 bake); D799 `river`, GREEN, ac94be15; D797 `view`, GREEN, 8d409602 (look again after P's bake). **D796 `unsent`, GREEN, 3ab917439 (`handback/p-d796-unsent-C_2026-12-24.md`): `unsent.rs`. After his restart look for a `NO ESC ->` row on the board.** Nothing of mine is running. Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
 
 **`mountainon`, AMBER, posted 07:12.** Code `C:/consonance-scratch/c-l405-mountainon` at 940aca30: `outside/mountain_on_line.js` (`FINS`, `BEHIND`). For D's bundle. Open: from across the river the line is broken at one fin only; the river shows from 8 of 61 places. Merge P's 2574e762 first, then one bake. Tools in `c-l405-out/mountain/`: `bakeon.sh`, `lookon.sh`, `checkon.mjs`, `joint.mjs`, `river.mjs`.
 
@@ -35,6 +33,6 @@ What I would want to wake on next time, by path. **Newest, on D: D801 `water`, G
 - Look for `C:/Consonance/data/heavy-run.hold` with Glob before any shell command, a plain `cat` too: Queue with `heavy-run --run` in the background; it waits by itself.
 - The hand-back's first block is 15 lines at most, one line that begins VERDICT. Take times from `date`: mine ran five minutes ahead.
 
-**Lessons, mine:** put the check inside the script, before the browser opens. The same bad rows printed twice are a finding. Take a picture of every joint. Print the numbers before the first fix, not after it. Ask what a fix switches on. Look at the line he drew, not at its list of points. Change one thing and see if the fault moves, before naming a cause. And his, 12-24: build it with confidence, look once, hand on.
+**Lessons, mine:** put the check inside the script, before the browser opens. The same bad rows printed twice are a finding. Take a picture of every joint. Print the numbers before the first fix, not after it. Ask what a fix switches on. Change one thing and see if the fault moves, before naming a cause. And his, 12-24: build it with confidence, look once, hand on.
 
 Older carries: this file's git history.
