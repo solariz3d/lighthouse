@@ -9,7 +9,8 @@
  *       eye, at  [x, y, z]: from a point in the air to another, lens in mm on 36 mm film
  *       ribbons  [{ p: [[x, y, z]], w, c, min, lift, bias }]: w metres wide and never under min pixels; bias, how many metres nearer it counts, so it is not lost in the ground
  *       labels   [{ at: [x, y, z], c, text }]: a dot and digits beside it; hidden where the land stands before it
- *   save(file, picture)               a png */
+ *   save(file, picture)               a png
+ *   read(file) -> { W, H, at(across, down) }   the colour at a place of a png, eight bits a colour, between the pixels too */
 const fs = require('fs');
 const zlib = require('zlib');
 
@@ -137,4 +138,20 @@ function save(file, { W, H, px }) {
   fs.writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', zlib.deflateSync(rows, { level: 5 })), chunk('IEND', Buffer.alloc(0))]));
 }
 
-module.exports = { mix, clamp, ss, noise, grid, light, shoot, save };
+/** A png somebody else made, as a screenshot is: eight bits a colour, grey or in colour, with or without a see-through part. What is not that says so. */
+function read(file) {
+  const b = fs.readFileSync(file), bad = (why) => Object.assign(new Error('the picture ' + file + ' ' + why), { refused: true }); if (b.length < 33 || b.readUInt32BE(0) !== 0x89504e47) throw bad('is not a png; save it as one');
+  const W = b.readUInt32BE(16), H = b.readUInt32BE(20), n = { 0: 1, 2: 3, 4: 2, 6: 4 }[b[25]]; if (b[24] !== 8 || !n || b[28]) throw bad('is a kind of png that is not read here (a palette, 16 bits, or laced); save it again as a plain one');
+  const parts = []; for (let o = 8; o + 8 <= b.length;) { const len = b.readUInt32BE(o); if (b.toString('latin1', o + 4, o + 8) === 'IDAT') parts.push(b.subarray(o + 8, o + 8 + len)); o += 12 + len; }
+  let raw; try { raw = zlib.inflateSync(Buffer.concat(parts)); } catch (e) { throw bad('is spoiled: ' + e.message); }
+  const row = W * n, px = new Uint8Array(row * H); if (raw.length < H * (row + 1)) throw bad('is cut short');
+  for (let j = 0; j < H; j++) { const kind = raw[j * (row + 1)], from = j * (row + 1) + 1, o = j * row; for (let i = 0; i < row; i++) {
+    const a = i >= n ? px[o + i - n] : 0, up = j ? px[o + i - row] : 0, c = i >= n && j ? px[o + i - row - n] : 0; let g = 0;
+    if (kind === 1) g = a; else if (kind === 2) g = up; else if (kind === 3) g = (a + up) >> 1; else if (kind === 4) { const p = a + up - c, pa = Math.abs(p - a), pb = Math.abs(p - up), pc = Math.abs(p - c); g = pa <= pb && pa <= pc ? a : pb <= pc ? up : c; }
+    px[o + i] = raw[from + i] + g;
+  } }
+  const one = (i, j, q) => px[j * row + i * n + (n > 2 ? q : 0)];
+  return { W, H, at: (x, y) => { const u = clamp(x, 0, W - 1.001), v = clamp(y, 0, H - 1.001), i = u | 0, j = v | 0; return [0, 1, 2].map((q) => mix(mix(one(i, j, q), one(i + 1, j, q), u - i), mix(one(i, j + 1, q), one(i + 1, j + 1, q), u - i), v - j)); } };
+}
+
+module.exports = { mix, clamp, ss, noise, grid, light, shoot, save, read };

@@ -1,18 +1,19 @@
 'use strict';
 /* run.js: the land of a checkout, read without opening the hub: heights in a table, a line's profile, how far a car gets from the hub, a picture with
- * lines laid on it, and a drawing's lines turned from pixels into metres. North is +z, west is +x. The checkout is only read. */
+ * lines laid on it, a drawing's lines turned from pixels into metres, and a road laid by its corners. North is +z, west is +x. The checkout is only read. */
 const fs = require('fs');
 const path = require('path');
 const { refuse } = require('../../lib/tree.js');
 const heavy = require('../../../tools/heavy-run.js');
 const { dataDir } = require('../../../tools/state-manifest.js');
 const { openLand, readLines, readJson, lineOf, pointAt, walk, nearLine, dist } = require('./open.js');
-const { grid, light, shoot, save } = require('./picture.js');
+const { grid, light, shoot, save, read } = require('./picture.js');
 
 const OWN = {   // the settings each job reads; any other is refused, so a wrong hope is seen at once
   heights: ['box', 'step'], profile: ['lines', 'line', 'smooth', 'every', 'side', 'above'], flood: ['lines', 'walls', 'smooth', 'climb', 'cell', 'from', 'least'],
-  picture: ['box', 'step', 'lines', 'line', 'over', 'smooth', 'eye', 'lens', 'size', 'marks'], fit: ['drawn'],
+  picture: ['box', 'step', 'lines', 'line', 'over', 'drawn', 'smooth', 'eye', 'lens', 'size', 'marks'], fit: ['drawn'],
   sight: ['lines', 'line', 'smooth', 'every', 'sees', 'up', 'aside', 'within'], settle: ['lines', 'line', 'smooth', 'every', 'side', 'part'],
+  lay: ['plans', 'every', 'bank', 'grade'],
 };
 const MOST = 4e6;   // points of a grid: more takes too long
 const pad = (v, n) => String(v).padStart(n), one = (v) => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1), xz = (q) => Math.round(q[0]) + ',' + Math.round(q[1]);
@@ -171,25 +172,35 @@ function eyeOf(text, world) {
   const under = world.at(eye[0], eye[2]) - eye[1]; if (under > -1) throw refuse('the eye stands in the ground, which is ' + one(world.at(eye[0], eye[2])) + ' m high at ' + xz([eye[0], eye[2]]) + '; it needs more than that');
   return { eye, at };
 }
+/** Somebody's drawing as the ground of a picture from above: a png, north up, and the pixels of it whose place is known. -> { box, k, tint(grid) } */
+function paperOf(file, half) {
+  const J = readJson(file, 'drawn'); if (!J || typeof J.picture !== 'string') throw refuse('drawn names no picture: in this job it is a .json { "picture": a png with north up, "ties": [[across, down, x, z], ...] }');
+  const at = path.resolve(path.dirname(file), J.picture); if (!fs.existsSync(at)) throw refuse('drawn names a picture that is not there: ' + at);
+  const png = read(at), { k, place, off } = fitTies(J.ties), [X, Z] = place([0, 0]), box = [X - k * (png.W - 1), X, Z - k * (png.H - 1), Z].map((v) => Math.max(-half, Math.min(half, v))); if (!(box[1] > box[0] && box[3] > box[2])) throw refuse('by its ties the drawing lies off the land');
+  const tint = (g) => { g.col = new Uint8Array(g.nx * g.nz * 3).fill(120); for (let j = 0; j < g.nz; j++) for (let i = 0; i < g.nx; i++) { const u = (X - g.x0 - i * g.step) / k, v = (Z - g.z0 - j * g.step) / k; if (u >= 0 && v >= 0 && u < png.W && v < png.H) g.col.set(png.at(u, v), 3 * (j * g.nx + i)); } return g; };
+  return { at, box, k, off, tint };
+}
 function picture({ inputs, world, out, log }) {
-  const cam = inputs.eye ? eyeOf(inputs.eye, world) : null; if (inputs.lens && !cam) throw refuse('lens goes with eye; from above, box says how much is seen');
+  const cam = inputs.eye ? eyeOf(inputs.eye, world) : null; if (cam && inputs.drawn) throw refuse('a drawing is seen from above: leave eye out'); if (inputs.lens && !cam) throw refuse('lens goes with eye; from above, box says how much is seen');
   let [W, H] = inputs.size ? String(inputs.size).split('x').map(Number) : cam ? [1800, 1100] : [1700, 1700]; if (!(W >= 100 && W <= 3000 && H >= 100 && H <= 3000)) throw refuse('size is <across>x<down> in pixels, each 100 to 3000, got ' + JSON.stringify(inputs.size));
   W = Math.round(W); H = Math.round(H);
-  const F = world.half, box = inputs.box ? boxOf(inputs.box, F) : cam ? [Math.max(-F, Math.min(F - 200, cam.at[0] - 1500)), Math.min(F, Math.max(200 - F, cam.at[0] + 1500)), Math.max(-F, Math.min(F - 200, cam.at[2] - 1500)), Math.min(F, Math.max(200 - F, cam.at[2] + 1500))] : [-F, F, -F, F];
-  const [x0, x1, z0, z1] = box, dx = x1 - x0, dz = z1 - z0, step = amount(inputs.step, Math.max(1, Math.ceil(Math.sqrt(dx * dz / 4e5) * 2) / 2), 'step', 0.1); if (dx / step * (dz / step) > MOST) throw refuse('step ' + step + ' m is too fine for that box: give a larger step or a smaller box');
+  const F = world.half, paper = inputs.drawn ? paperOf(inputs.drawn, F) : null, box = inputs.box ? boxOf(inputs.box, F) : paper ? paper.box : cam ? [Math.max(-F, Math.min(F - 200, cam.at[0] - 1500)), Math.min(F, Math.max(200 - F, cam.at[0] + 1500)), Math.max(-F, Math.min(F - 200, cam.at[2] - 1500)), Math.min(F, Math.max(200 - F, cam.at[2] + 1500))] : [-F, F, -F, F];
+  const [x0, x1, z0, z1] = box, dx = x1 - x0, dz = z1 - z0, step = amount(inputs.step, Math.max(1, Math.ceil(Math.sqrt(dx * dz / (paper ? 2e6 : 4e5)) * 2) / 2), 'step', 0.1); if (dx / step * (dz / step) > MOST) throw refuse('step ' + step + ' m is too fine for that box: give a larger step or a smaller box');
   if (step > Math.min(dx, dz) / 2) throw refuse('step ' + step + ' m is too coarse for that box');
-  const grids = [light(grid(world.at, box, step))];
+  const grids = [paper ? paper.tint(grid(() => 0, box, step)) : light(grid(world.at, box, step))];
   if (cam) { const far = Math.max(2 * F / 512, step), lap = 2 * far, g = light(grid(world.at, [-F, F, -F, F], far)); g.skip = (x, z) => x > x0 + lap && x < x1 - lap && z > z0 + lap && z < z1 - lap; grids.push(g); }   // the rest of the land, coarser, so there is a horizon
   const first = inputs.line ? chosen(world, inputs.line) : [...world.lines.values()], over = inputs.over ? [...readLines(inputs.over, 'over').values()].map(world.smoothed) : [], top = !cam;
+  const [ONE, TWO] = paper ? [OVER, FIRST] : [FIRST, OVER];   // a hand draws in red: on a drawing the lines are pale, with a dark edge
   const colour = (list) => (i) => list[i % list.length][1], ribbons = [
+    ...(paper ? laid(world, first, () => [15, 15, 15], { bias: 15000, min: 5.5, wide: 10, onTop: true }).map((r) => ({ ...r, w: r.w + 6 })) : []),
     ...laid(world, [...world.roads.values()].filter((r) => !first.includes(r)), () => [45, 45, 50], { bias: top ? 10000 : 6, min: top ? 2.2 : 1.4 }),
-    ...laid(world, first, colour(FIRST), { bias: top ? 20000 : 12, min: 3, wide: 10, onTop: true, lift: 2 }), ...laid(world, over, colour(OVER), { bias: top ? 30000 : 16, min: 1.8, wide: 4, onTop: true, lift: 3 })];
+    ...laid(world, first, colour(ONE), { bias: top ? 20000 : 12, min: 3, wide: 10, onTop: true, lift: 2 }), ...laid(world, over, colour(TWO), { bias: top ? 30000 : 16, min: 1.8, wide: 4, onTop: true, lift: 3 })];
   const marks = amount(inputs.marks, 500, 'marks', 0), labels = []; if (marks > 0 && marks < 10) throw refuse('marks is 0 for none, or 10 metres and up');
-  if (marks) first.forEach((l, i) => { for (let s = 0; s <= l.s[l.s.length - 1]; s += marks) { const [x, z, y] = pointAt(l, s); labels.push({ at: [x, Math.max(y ?? -1e9, world.at(x, z)) + 4, z], c: colour(FIRST)(i), text: String(s) }); } });
+  if (marks) first.forEach((l, i) => { for (let s = 0; s <= l.s[l.s.length - 1]; s += marks) { const [x, z, y] = pointAt(l, s); labels.push({ at: [x, Math.max(y ?? -1e9, world.at(x, z)) + 4, z], c: colour(ONE)(i), text: String(s) }); } });
   const k = Math.max(dx / W, dz / H); if (top) { W = Math.max(1, Math.round(dx / k)); H = Math.max(1, Math.round(dz / k)); }
   save(path.join(out, 'picture.png'), shoot({ grids, ribbons, labels, ...(cam ? { ...cam, lens: amount(inputs.lens, 30, 'lens', 5, 400) } : { top: [(x0 + x1) / 2, (z0 + z1) / 2, dx / 2] }), W, H }));
-  log('picture.png, ' + W + ' x ' + H + (top ? ', from above, north up, west left, ' + k.toFixed(2) + ' m a pixel, x ' + x1 + ' (left) to ' + x0 + ', z ' + z1 + ' (top) to ' + z0 : ', from ' + inputs.eye) + '; built roads are dark');
-  first.forEach((l, i) => log('  ' + FIRST[i % FIRST.length][0] + ': ' + l.name + ', ' + Math.round(l.s[l.s.length - 1]) + ' m' + (marks ? ', a mark every ' + marks + ' m' : ''))); over.forEach((l, i) => log('  over it, ' + OVER[i % OVER.length][0] + ': ' + l.name + ', ' + Math.round(l.s[l.s.length - 1]) + ' m'));
+  log('picture.png, ' + W + ' x ' + H + (top ? ', from above, north up, west left, ' + k.toFixed(2) + ' m a pixel, x ' + Math.round(x1) + ' (left) to ' + Math.round(x0) + ', z ' + Math.round(z1) + ' (top) to ' + Math.round(z0) : ', from ' + inputs.eye) + '; built roads are dark' + (paper ? '; under it ' + paper.at + ', ' + paper.k.toFixed(2) + ' m a pixel of its own, its ties off by ' + paper.off.map(one).join(', ') + ' m' : ''));
+  first.forEach((l, i) => log('  ' + ONE[i % ONE.length][0] + ': ' + l.name + ', ' + Math.round(l.s[l.s.length - 1]) + ' m' + (marks ? ', a mark every ' + marks + ' m' : ''))); over.forEach((l, i) => log('  over it, ' + TWO[i % TWO.length][0] + ': ' + l.name + ', ' + Math.round(l.s[l.s.length - 1]) + ' m'));
 }
 
 // ---- sight ----
@@ -264,7 +275,37 @@ function fit({ inputs, world, out, log }) {
   fs.writeFileSync(path.join(out, 'lines.json'), JSON.stringify(got) + '\n'); log('lines.json is the file the setting lines takes');
 }
 
-const JOBS = { heights, profile, flood, picture, sight, settle, fit };
+// ---- lay ----
+/** Heights for a line over the land: a low bank over the ground, no steeper than most; what stands more than rise over the floor round about is a nose, and cut through. -> [[s, y, over so many m], ...] for layRoad */
+function bankOver(world, line, [y0, y1], { every, bank, most, rise }) {
+  const L = line.s[line.s.length - 1], d = 5, m = Math.max(1, Math.round(L / d)), ground = Array.from({ length: m + 1 }, (_, i) => { const [x, z] = pointAt(line, L * i / m); return world.at(x, z); }), step = L / m, wide = Math.round(120 / step);
+  const floor = ground.map((g, i) => { const near = ground.slice(Math.max(0, i - wide), i + wide + 1).sort((a, b) => a - b); return Math.min(g, near[Math.floor(near.length * 0.35)] + rise); }), n = Math.max(1, Math.round(L / every)), half = Math.max(1, Math.round(every / 2 / step));
+  const y = Array.from({ length: n + 1 }, (_, k) => { const i = Math.round(k * m / n), part = floor.slice(Math.max(0, i - half), i + half + 1); return part.reduce((s, v) => s + v, 0) / part.length + bank; }); y[0] = y0 ?? ground[0]; y[n] = y1 ?? ground[m];
+  const g = 0.94 * most * L / n;   // a little under the most, for a change of grade is rounded
+  if (Math.abs(y[n] - y[0]) > g * n) throw refuse(line.name + ' has ' + one(Math.abs(y[n] - y[0])) + ' m to climb over ' + Math.round(L) + ' m, which is steeper than ' + 100 * most + ' %: give it a longer way');
+  for (let k = 1; k < n; k++) y[k] = Math.max(y[0] - g * k, y[n] - g * (n - k), Math.min(y[0] + g * k, y[n] + g * (n - k), y[k]));
+  for (let q = 0; q < 200; q++) { for (let k = 1; k < n; k++) y[k] = Math.min(y[k], y[k - 1] + g, y[k + 1] + g); for (let k = 1; k < n; k++) y[k] = Math.max(y[k], y[0] - g * k, y[n] - g * (n - k)); }
+  return y.map((v, k) => (k === n ? ['end', v] : [Math.round(L * k / n), v, Math.min(60, Math.round(every))])).map(([s, v, l]) => (l ? [s, +v.toFixed(2), l] : [s, +v.toFixed(2)]));
+}
+async function lay({ inputs, world, out, log }) {
+  if (!inputs.plans) throw refuse('lay needs plans: a .json file { name: { corners: [[x, z], [x, z, radius], ..., [x, z]] }, ... }');
+  const J = readJson(inputs.plans, 'plans'), names = J && typeof J === 'object' && !Array.isArray(J) ? Object.keys(J) : []; if (!names.length) throw refuse('plans holds no roads');
+  const set = { every: amount(inputs.every, 70, 'every', 10), bank: amount(inputs.bank, 0.6, 'bank', -20, 60), most: amount(inputs.grade, 8, 'grade', 0.5, 40) / 100, rise: 3 }, layRoad = await world.surveyor(), roads = {}, laid = {};
+  for (const name of names) {
+    const q = J[name], ends = [q.from ?? null, q.to ?? null]; if (!q || !Array.isArray(q.corners) || q.corners.length < 2) throw refuse(name + ' needs corners, two or more');
+    // an end may stand on another road, built or laid before it here: ["its name", x, z], the place on it nearest to x,z, at its height
+    const corners = q.corners.map((c, i) => { if (typeof c[0] !== 'string') return c; const last = i === q.corners.length - 1; if (i && !last) throw refuse(name + ': only an end stands on another road'); const host = world.find(c[0]), at = nearLine(host, 200)(c[1], c[2]); if (!at) throw refuse(name + ': ' + c[0] + ' is over 200 m from ' + c[1] + ',' + c[2]); const [x, z, y] = pointAt(host, at.s); ends[last ? 1 : 0] ??= y ?? world.at(x, z) + 0.15; return [+x.toFixed(2), +z.toFixed(2)]; });
+    const shape = (heights) => { try { return layRoad({ corners, heights }); } catch (e) { throw refuse(name + ': ' + e.message); } };
+    const heights = q.heights || bankOver(world, lineOf(name, shape([[0, 0], ['end', 0]]).p), ends, { ...set, ...(q.rise === undefined ? {} : { rise: q.rise }), ...(q.bank === undefined ? {} : { bank: q.bank }) }), r = shape(heights), line = lineOf(name, r.p, { y: Array.from(r.y), w: q.w || 8 });
+    world.lines.set(name, line); roads[name] = { p: r.p, y: Array.from(r.y), w: line.w }; laid[name] = { corners, heights };
+    const f = profileOf(world, line, { every: 1000, side: 60, above: null }), at = (v) => ' at ' + Math.round(v.s) + ' m (' + xz([v.x, v.z]) + ')';
+    log('\n' + name + ': ' + Math.round(f.L) + ' m, from ' + xz(line.p[0]) + ' at ' + one(line.y[0]) + ' m to ' + xz(line.p[line.p.length - 1]) + ' at ' + one(line.y[line.y.length - 1]) + ' m; steepest ' + one(f.steep.g) + ' % at ' + Math.round(f.steep.s) + ' m; tightest bend ' + (f.bend ? one(f.bend.r) + ' m at ' + Math.round(f.bend.s) + ' m' : 'none'));
+    log('  deepest cut ' + one(Math.max(0, f.cut.ground - f.cut.road)) + ' m' + at(f.cut) + '; highest fill ' + one(Math.max(0, f.fill.road - f.fill.ground)) + ' m' + at(f.fill)); log('  heights ' + JSON.stringify(heights));
+  }
+  fs.writeFileSync(path.join(out, 'lines.json'), JSON.stringify(roads) + '\n'); fs.writeFileSync(path.join(out, 'laid.json'), JSON.stringify(laid, null, 1) + '\n'); log('\nlines.json is the file the setting lines takes, with heights; laid.json has the corners and heights as layRoad takes them');
+}
+
+const JOBS = { heights, profile, flood, picture, sight, settle, fit, lay };
 /** Not beside somebody's timing. With no hold file nothing more is asked; with one, heavy-run says whether it binds (one whose holder is gone does not).
  * A run inside a slot that is held right now goes on: whoever wants the machine to himself waits for every slot to come free before he begins. */
 function giveWay() {
@@ -277,6 +318,6 @@ async function run({ inputs, out, log }) {
   giveWay();
   const mine = OWN[inputs.job], extra = Object.keys(inputs).filter((k) => inputs[k] !== '' && !['job', 'checkout', 'land', 'ground', 'rock', ...mine].includes(k));
   if (extra.length) throw refuse(extra.join(' and ') + (extra.length > 1 ? ' do' : ' does') + ' nothing in ' + inputs.job + '; it takes ' + mine.join(', ') + ', and land, ground and rock');
-  const world = await openLand(inputs); JOBS[inputs.job]({ inputs, world, out, log }); return 0;
+  const world = await openLand(inputs); await JOBS[inputs.job]({ inputs, world, out, log }); return 0;
 }
 module.exports = { run, leftIn: () => [], fitTies, tightest };

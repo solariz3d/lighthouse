@@ -97,6 +97,15 @@ test('drawing-over-road: from above, the built road dark, the lines in colour, t
   assert.ok(like(p.at(200, 260), [45, 45, 50]), 'the road, dark: ' + p.at(200, 260)); assert.ok(like(p.at(80, 300), [250, 40, 40]), 'the line west of it, on the left: ' + p.at(80, 300)); assert.ok(like(p.at(80, 100), [0, 235, 255]), 'the drawing over it, in the north: ' + p.at(80, 100));
   assert.ok(!like(p.at(320, 300), [250, 40, 40], 60));
 });
+test('line-on-the-drawing: the lines lie on the drawing itself, each beside its stroke; what is no drawing is refused', async () => {
+  // 100 by 100 pixels of 2 m, white, a red stroke down the picture at 30 pixels across: x = 100 - 2 * 30 = 40
+  const { save } = require('./picture.js'), px = new Uint8Array(30000).fill(255); for (let j = 0; j < 100; j++) for (let i = 28; i <= 32; i++) px.set([250, 0, 0], 3 * (j * 100 + i)); save(path.join(base, 'his.png'), { W: 100, H: 100, px });
+  const ties = [[0, 0, 100, 100], [50, 50, 0, 0], [90, 20, -80, 60]], drawn = put('his.json', { picture: 'his.png', ties }), lines = put('mine.json', { spur: [[70, -80], [70, 80]] });
+  const r = await use({ job: 'picture', drawn, lines, size: '400x400', marks: '0' }), p = r.px('picture.png'), across = (x) => Math.round((100 - x) / 198 * p.W); assert.match(r.said, /cyan: spur, 160 m/); assert.match(r.said, /2\.00 m a pixel of its own/);
+  assert.ok(like(p.at(across(40), 200), [250, 0, 0]), 'the stroke: ' + p.at(across(40), 200)); assert.ok(like(p.at(across(70), 200), [0, 235, 255]), 'the line west of it: ' + p.at(across(70), 200)); assert.ok(like(p.at(across(-60), 40), [255, 255, 255]), 'bare paper: ' + p.at(across(-60), 40)); assert.ok(like(p.at(across(0), 200), [45, 45, 50]), 'the built road: ' + p.at(across(0), 200));
+  const no = (set, why) => assert.rejects(use({ job: 'picture', ...set }), (e) => { assert.match(e.message, why); assert.ok(e.refused, e.stack); return true; });
+  await no({ drawn: put('bare.json', { ties }) }, /names no picture/); await no({ drawn: put('gone.json', { ties, picture: 'gone.png' }) }, /is not there/); await no({ drawn: put('jpg.json', { ties, picture: put('a.jpg', 'x'.repeat(50)) }) }, /is not a png/); await no({ drawn, eye: '0,120,-280 to 0,10,0' }, /seen from above/);
+});
 test('slant-view: from an eye in the air, sky over land, and the road that is asked for in colour', async () => {
   const r = await use({ job: 'picture', eye: '0,120,-280 to 0,10,0', lens: '24', line: 'the new road', size: '400x240' }), p = r.px('picture.png'); assert.match(r.said, /red: the new road/);
   assert.ok(like(p.at(200, 4), [141, 171, 200], 4), 'sky: ' + p.at(200, 4)); let red = 0; for (let y = 60; y < 240; y++) if (like(p.at(200, y), [250, 40, 40])) red++; assert.ok(red > 40, 'red ' + red);
@@ -121,6 +130,15 @@ test('screenshot-lines: a drawing in pixels comes out in metres, ready for the o
   const tie = (x, z) => [500 - x / 2, 400 - z / 2, x, z], drawn = put('d.json', { ties: [tie(0, 0), tie(300, 200), tie(-250, 100)], lines: { spur: [[500, 400], [450, 350], [450, 300]] } });
   const r = await use({ job: 'fit', drawn }); assert.match(r.said, /2\.000 m a pixel/); assert.deepStrictEqual(JSON.parse(r.read('lines.json')), { spur: [[0, 0], [100, 100], [100, 200]] });
   assert.throws(() => fitTies([[0, 0, 0, 0], [100, 0, 200, 0]]), /north up and west left/); assert.throws(() => fitTies([tie(0, 0)]), /at least two/); assert.throws(() => fitTies([tie(0, 0), tie(300, 200), [350, 400, -300, 0]]), /do not agree/);
+});
+test('lay-by-corners: a road by its corners, on a bank over the ground, joined to a built one at its height; one too steep is refused', async () => {
+  put('repo/' + OUT + 'roadline.js', `export function layRoad({ corners, heights }) { const p = [], s = []; let run = 0; corners.forEach((c, i) => { if (!i) { p.push([c[0], c[1]]); s.push(0); return; } const a = corners[i - 1], l = Math.hypot(c[0] - a[0], c[1] - a[1]), n = Math.ceil(l / 4); for (let k = 1; k <= n; k++) { p.push([a[0] + (c[0] - a[0]) * k / n, a[1] + (c[1] - a[1]) * k / n]); s.push(run + l * k / n); } run += l; });
+    const H = heights.map(([d, y]) => [d === 'end' ? run : d, y]); return { p, s, y: s.map((d) => { let k = 1; while (k < H.length - 1 && H[k][0] < d) k++; const [a, u] = H[k - 1], [b, v] = H[k]; return u + (v - u) * (d - a) / (b - a); }) }; }
+`);
+  const plans = put('plans.json', { side: { corners: [['the new road', 5, 0], [120, 0, 30], [120, 200]] }, 'off the side': { corners: [['side', 118, 100], [250, 100]], bank: 2 } }), r = await use({ job: 'lay', plans, every: '40', bank: '1' });
+  assert.match(r.said, /side: 320 m, from 0,0 at 20\.0 m to 120,200 at 10\.0 m/); const J = JSON.parse(r.read('lines.json')); assert.deepStrictEqual(J['off the side'].p[0], [120, 100]); assert.ok(Math.abs(J.side.y[50] - 11) < 0.05, 'a metre over the floor: ' + J.side.y[50]); assert.ok(Math.abs(J['off the side'].y[16] - 12) < 0.05); assert.ok(JSON.parse(r.read('laid.json')).side.heights.length > 5);
+  const no = (q, why) => assert.rejects(use({ job: 'lay', plans: put('bad.json', q) }), (e) => { assert.match(e.message, why); assert.ok(e.refused, e.stack); return true; });
+  await no({ a: { corners: [[0, 0], [50, 0]], from: 10, to: 40 } }, /30\.0 m to climb over 50 m/); await no({ a: { corners: [[0, 0]] } }, /two or more/); await no({ a: { corners: [['no such road', 0, 0], [50, 0]] } }, /no line or road called/);
 });
 test('bad input is refused in a plain sentence', async () => {
   const no = (set, why) => assert.rejects(use(set), (e) => { assert.match(e.message, why); assert.ok(e.refused, e.stack); return true; });

@@ -108,7 +108,9 @@ async function openLand({ checkout, land, ground, rock, lines, smooth }) {
     const ctx = { at: under, near: (l, reach) => nearLine(typeof l === 'string' ? find(l) : Array.isArray(l) ? lineOf('points', l) : l, reach), roads, lines: drawn, network, mix, clamp, ss, noise };
     at = (x, z) => { const h = shape(x, z, under(x, z), ctx); if (!Number.isFinite(h)) throw refuse('ground gave no height at ' + x.toFixed(1) + ',' + z.toFixed(1) + ' (it gave ' + h + ')'); return h; };
   }
-  return { at, half: L.HALF, roads, lines: drawn, find, smoothed };
+  /** the checkout's own surveyor (roadline.js): corners with a radius each, and heights, into a road with bends that ease in and out */
+  const surveyor = async () => { const f = path.join(dir, 'roadline.js'), m = fs.existsSync(f) ? await load(f) : {}; if (typeof m.layRoad !== 'function') throw refuse('this checkout lays no roads by corners: roadline.js with layRoad is not in ' + OUTSIDE.join('/')); return m.layRoad; };
+  return { at, half: L.HALF, roads, lines: drawn, find, smoothed, surveyor };
 }
 
 module.exports = { openLand, readLines, readJson, lineOf, pointAt, walk, nearLine, dist };
