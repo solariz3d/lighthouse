@@ -72,6 +72,15 @@ test('flood-from-hub: through the gap and out, and closed when the gap is', asyn
   const shut = await use({ job: 'flood', cell: '10', land: path.join(base, 'closed') }); assert.match(shut.said, /edge cells 0 of 284: a car could not leave/); const p = shut.px('flood.png'); assert.strictEqual(p.W, 1100); assert.ok(p.at(500, 300)[2] > p.at(500, 300)[0], 'a floor a car reaches is blue');
   const wall = await use({ job: 'flood', cell: '10', lines: put('wall.json', { plug: [[320, -60], [320, 60]] }), walls: 'plug' }); assert.match(wall.said, /edge cells 0 /);
 });
+test('flood goes down any drop and up none: off the top of the wall a car is outside', async () => {
+  const off = await use({ job: 'flood', cell: '10', land: path.join(base, 'closed'), from: '320,0' }); assert.match(off.said, /edge cells 284 of 284: a car COULD leave/);
+});
+test('flood-least-rock: the gap in the wall and nothing else, and rock raised there shuts it', async () => {
+  const r = await use({ job: 'flood', cell: '10', least: '20' }); assert.match(r.said, /least rock that shuts it, 20 m or more from every road: 7 places of 10 m in 1 stretches/);
+  const [lot] = JSON.parse(r.read('least.json')); assert.ok(lot.cells.every(([x, z, ground, up]) => x >= 290 && x <= 350 && Math.abs(z) <= 30 && ground === 10 && up > 10 && up < 12), JSON.stringify(lot.cells));
+  const ground = put('rock.mjs', 'const up = new Map(' + JSON.stringify(lot.cells.map(([x, z, , u]) => [x + ',' + z, u])) + '); export const shape = (x, z, h) => h + (up.get(x + "," + z) || 0);');
+  assert.match((await use({ job: 'flood', cell: '10', ground, least: '20' })).said, /edge cells 0 of 284/);
+});
 test('seen-from-the-road: over open floor it is seen, behind the ramp\'s top it is not, and the ground that hides it is told', async () => {
   const lines = put('sees.json', { pond: [[0, 100, 10], [0, 140, 10]], outside: [[0, 380, 10], [20, 380, 10]] }), set = { job: 'sight', line: '-20,0; 20,0', every: '20', lines };
   assert.match((await use({ ...set, sees: 'pond' })).said, /pond is seen from 3 of 3 places/);
