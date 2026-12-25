@@ -1,4 +1,4 @@
-# The roads along the canyon's tops: drawn, planned, never built (librarian, L, 2026-12-25 00:42)
+# The roads along the canyon's tops: drawn, planned, never built (librarian, L, 2026-12-25 00:36)
 
 **HIS, 00:34:** "i noticed when testing on desktop hub, the side roads on top of the canyons are not there"
 He is right. **What he will see:** he comes out on top of the west climb and the road goes on along the rim, over the airfield, and down at the other end; the same in the east, from the north rim to the river road and down to the south loop.
@@ -16,8 +16,8 @@ He is right. **What he will see:** he comes out on top of the west climb and the
 Lines in metres: `loop/map_l406_roads_not_built_2026-12-25.json`. Ground read on 29eb311e.
 | piece | length | the ground |
 |---|---|---|
-| **west rim** | 8.5 km | from the top of the west climb; 310 to 460 m high nearly all the way, two dips; then 430 m down to the gooseneck (3100, -4577): a stack |
-| **east rim** | 11.1 km | from the top of the east climb, where the north rim ends; 300 to 440 m high; a deep cut near (-4487, 1509); down to 190 m in the side canyon and up again; to the river road's round near (-4822, -2876) |
+| **west rim** | 8.5 km | **the west climb stops on a bench at (4695, -488), 197 m; the rim is over 400, so the climb goes on first.** Then 310 to 460 m high nearly all the way, two dips; then 430 m down to the gooseneck (3100, -4577): a stack |
+| **east rim** | 11.1 km | from the top of the east climb (-3200, 2540), 196 m, where the north rim ends (it has been up to 424 and come down); up again to the rim, 300 to 440 m high; a deep cut near (-4487, 1509); down to 190 m in the side canyon and up again; to the river road's round at (-4822, -2875), 431 m |
 | **east, the way down** | 2.9 km | 410 m down the south face to the south loop near (-3821, -3577): a stack |
 | the spur to the solar farm's arm | 0.3 km | joins the east rim half way |
 | behind the solar farm, with two arms | 4.5 km | flat; my own branches of 04:28, on the map he drew over |
