@@ -43,3 +43,25 @@ Open to the sky, older and rougher stone than the hub, the same circle and the s
 Its look: two or three drawings of the small hub beside the big one, shown to him, before anything is built.
 
 **Wrong if** he clicks Protos and the camera jumps instead of flying; or the small one reads as a shed behind the hub and not its kin; or the main ring is slower for it.
+
+## D, 09:1x: the research gone through again (HIS, 09:04: "also dont forget the proto addition hub, please research the research lol")
+
+**The two "not seen" are seen:**
+- The land is made dead level out to 130 m from the hub (`outside/land.js:13`, `FLAT`); the small hub ends at 123. By the file's own rule no new land is wanted. The baked heights under it are to be read once by the builder, as any road's are.
+- D has the three of the release: `ohyeah2389_proto_mach4`, `ma_proto_uniron`, `ma_proto_typer`, and the `ohyeah2389_s125`. No `_d1` and no `_active` folder stands on D now. So three bays here, five on L, and the ring must look whole with either.
+- `home.rs` `read_car` still lets in only what says T-180 in its id, tag, name, or a pin. Small, code only, first: the protos come in marked as protos, so that they do not land in the big ring.
+
+**What our own pages say about the look** (`research/t180_hub_design_philosophy_2026-12-21.md`, `research/world_from_an_idea_2026-12-24/03_his_taste.md`):
+- Solarpunk and brutalist, real; the shape flows with the circle of the cars; pillars on ALL sides with one opening (12-22 13:16); pillars widen into what they carry; as good from outside as from inside (his "costco mid build", 12-22 13:06). MONUMENT was dropped 12-12 for looking goofy: here "monument" is his word for the meaning, not a leave to bring that look back.
+- The camera's glide: subtle and elegant (12-14 02:30), and it goes by the cars with a cool movement (07:23).
+- Light has a source in the world. The sky is this one's roof: sun by day, low lamps in the floor by night.
+
+**Three directions for the drawings, mine, none chosen:**
+- **A. The old stones.** A ring of thick, rough red columns with heavy beams across them, open to the sky, some broken short. As if it stood before the hub and the hub was built to honour it.
+- **B. The first hub.** The same building's grandfather: one storey, board-marked concrete gone brown, plants through it, the same bays in an older, simpler hand. Closest kin; the bridge joins old to new.
+- **C. The sunken ring.** Three or four broad steps down to the cars, a low wall round it, one tall slab in the middle with the names cut in. Quiet from outside, a surprise from the bridge. (Wants the ground cut: more work, and the only one that does.)
+My lean is **A with B's bays**: his words are "monument to the before age", and it cannot be taken for a shed.
+Real ones to open first (`BUILDING.md` item 13; names from a search's summary, no picture opened by me): a tholos; the Ring of Remembrance; the Memorial to Enslaved Laborers in Virginia; Tjentiste and the other big Yugoslav memorials; a stone circle with its lintels.
+
+**Order:** the finding of the cars (code) and the three drawings, from the gate of the big hub over the bridge and from inside, day and night, on his page The Proto Hub; he picks; then two or three films of the camera's way; then the build. His drawing of 07:20 stays: no road outside, no flight outside.
+Still his to say, asked when the drawings are there and not before: the Sports-125.
