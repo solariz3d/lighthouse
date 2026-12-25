@@ -49,3 +49,9 @@ And beside it, the script's lane: still things not worked out again. `unchanged.
 TIER: check it — seen at once: yes; cheap to undo: yes. The same pictures before and after, by `map-stills --same`.
 **Wrong if** flat paint on every large surface together takes less than 1 ms off the card: then it is the passes themselves, and the table's rows 2 to 4 go first.
 **Absent:** any figure on D by surface; any by night; any measured gain from packing pictures on a desktop card.
+
+## Added after Echo's ruling (`handback/p-d838-draws-E_2026-12-25.md`, in C:/consonance-scratch/e-d797-seams-rec, read whole)
+- Start from `e-d838-ship` 410c39f4, which goes in: at the hub the page's own work is **3.2 to 3.3 ms** there, not 3.7. Still over 2.77, so both lanes stand.
+- Smaller mirror: 0.13 ms at 0.7, 0.17 at half, and it costs sharpness. Not a way to the mark.
+- The solar places: `bash C:/consonance-scratch/e-d838-out/time2/solar.sh`, about 4 minutes. The earlier list was lost, so there is no figure yet.
+- The hidden cars claim nothing until their film. The reactors shot wanders by 2.5 ms between two runs of the same code: no verdict from it on one run a side.
