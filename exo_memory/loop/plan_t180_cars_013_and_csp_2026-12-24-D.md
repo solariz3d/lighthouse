@@ -7,7 +7,7 @@ Starts when D812 is installed or left on its branch, and no game or Content Mana
 - Release v0.13.0, 2026-12-25T03:00Z, `Assetto.T-180.v0.13.0.zip`, 343,191,973 B, sha256 ff4f2b52662ca844d188dcc74aadfbb12446d96a7ba11926faf47ef3937deb51. Only its file list is read so far.
 - Two commits after it (42ab1e5d2, 673e8a98a): version 0.13.1, and a fix in `script_opponent.lua` "for CSP v0.2.11". No 0.13.1 release yet. Take the newest release there is at the time.
 - D has CSP 0.2.11 (build 3465). acstuff.club/patch: 0.3.1 latest, "untested"; 0.2.11 "recommended"; 0.3.0 "buggy".
-- Cars on G: 15 release cars at 0.12.0 with `ma_t180_*` 7 and `ohyeah2389_t180_*` 7 and the Mach 4, the Uniron, and 10 `_active` copies that the release does not have. New in it: `ma_proto_typer`, `ohyeah2389_s125`, the app `OneEightyDash`.
+- Cars on G: 16 release cars (`ma_t180_*` 7, `ohyeah2389_t180_*` 7, the Mach 4, the Uniron; the T-180s read 0.12.0), and 10 `_active` copies that the release does not have. New in it: `ma_proto_typer`, `ohyeah2389_s125`, the app `OneEightyDash`.
 - **Not in the release, on his PC only:** 30 Type A skins, 8 Fumée, 3 Talon, 2 Mach 4, 2 Uniron, `infernal` (Krysha), `racer_x` (Augury); and in the `_active` copies, two Type A skins, one Hangul.
 - Type A, Fumée, Mach 4, Krysha and Uniron have reworked models or UVs in 0.13: old skins may not fit them.
 - CSP 0.3.0-preview581 was tried here on 09-03: five crashes, the crash text naming the FpvDrone app, then rolled back (`librarian/2026-09-10.desktop.md`). FpvDrone is still in `apps/lua`.
