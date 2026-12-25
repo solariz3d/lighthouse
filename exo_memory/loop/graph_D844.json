@@ -1,0 +1,40 @@
+{
+ "lap": "D844",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "50ba53804247cc9699d232e2299d64be8c6e8a91",
+  "C:/Users/nname/Desktop/lighthouse": "5cedd7ce363f8014bb504bac70e87d4d1561f8a1"
+ },
+ "nodes": [
+  {
+   "id": "hidden",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d844_hidden_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d844-hidden-E_2026-12-25.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/hub/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d844-*",
+    "exo_memory/handback/p-d844-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md",
+    "consonance/benches/world/frame-times/*.js",
+    "consonance/benches/world/frame-times/*.json",
+    "consonance/benches/world/film/*.js",
+    "consonance/benches/world/film/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
