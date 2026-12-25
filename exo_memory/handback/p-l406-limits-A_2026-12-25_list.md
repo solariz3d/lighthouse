@@ -1,5 +1,12 @@
 # The builder's limits that rest on the old car (L406 limits, pane A, 2026-12-25)
 
+> **Corrected by A, 2026-12-25 02:30. Three things below are wrong, and the text is left as it was written at 00:55 so the correction can be read against it.**
+> 1. **"82 for the old car, 126 for the new" (table row 2, the second and third bullets, and "The change as I had decided it", item 1) does not stand.** I took the ray's start as 0.335 m over the road at rest, from a comment in one car's suspension file. Two files of the cars say otherwise: the model sits 0.4 m under the physics body (`B/car.ini:12`), and the cars' own opponent script holds the model's origin 0.05 m over the road (`B/script_opponent.lua:8`, `:571`), so the body rides near 0.45 m. The old ray started at the body and read about 0.45 m: **the old car had the full 200**. The new ray starts 0.4 m above the body and reads about 0.85 m: **the new car gets about 115 of its 150**, inferred, with no reading in the game behind it. This is the second look's finding (`exo_memory/research/t180_v013_against_the_builder_2026-12-25/second_look/11_critic.md`, 2a), which I checked against those lines and now hold.
+> 2. **"Measured 0.32 m on a run-up" was not a measurement.** `exo_memory/handback/p-d692-p4b-P_2026-12-03.md:133-136` lists it under what that model ASSUMED, worked from the wheel centres.
+> 3. **The plan at the end (a hold with the body's wing in it, capped by today's line) was not built.** It rested on point 1. What was built is in `p-l406-limits-A_2026-12-25.md`: two lines, red by all 150 and amber by the 115, and the wing stays uncounted as it always was.
+>
+> The rest of the list stands: the figures the source settles, the limits that need his laps, and the cars beside the Mach 6.
+
 The checker's figures are in `src/validate/limits.js` of T-180 main 29eb311e. "Old" is the cars' public source at tag v0.12.0 (0cba88bd), "new" is tag v0.13.0 (431aa8e4), both of github.com/ohyeah2389/Assetto-T-180, cloned to `C:/consonance-scratch/a-l406-out/t180-cars-src-v012` and `…/t180-cars-src`. `B/` is `Source/base/data/`, `M6/` is `Source/ohyeah2389_t180_mach6/data/`. The installed old cars are packed (`data.acd`) and were not opened.
 
 Two reports stand behind this list: `C:/consonance-scratch/a-l406-out/car-source-old-new.md` (every figure, old beside new) and `C:/consonance-scratch/a-l406-out/limits-readers.md` (every reader of the limits).
