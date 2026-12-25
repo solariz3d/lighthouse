@@ -1,0 +1,35 @@
+{
+ "lap": "D817",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "c049ee5136acc44efe100ca163bed5e0556feca0",
+  "C:/Users/nname/Desktop/lighthouse": "1049901a5b553632f3014479de2dd9a952c127d4"
+ },
+ "nodes": [
+  {
+   "id": "thunder",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d817_thunder_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d817-thunder-B_2026-12-25.md",
+   "allow": [
+    "app/**/*.js",
+    "app/*.js",
+    "test/**/*.js",
+    "consonance/benches/world/car-voices/*.js*",
+    "exo_memory/handback/p-d817-*",
+    "exo_memory/handback/p-d817-*/**/*.js*",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
