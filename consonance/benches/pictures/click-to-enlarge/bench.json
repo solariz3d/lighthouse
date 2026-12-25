@@ -1,0 +1,35 @@
+{
+  "use_when": "You made a page with pictures for the keeper to look at, an artifact page above all: a click on any picture opens it large, and a click beside it goes back.",
+  "words": [
+    "artifact page, picture page, gallery, page to show him",
+    "click to enlarge, zoom, full size, full resolution",
+    "lightbox, viewer, next picture"
+  ],
+  "inputs": {
+    "pages": {
+      "what": "the pages to change in place, with ; between them",
+      "required": true,
+      "like": "the page's file"
+    }
+  },
+  "out": "The same pages, changed in place: the viewer stands last in the body. Run again after an edit, it is replaced, never doubled. Pictures inside a link or a button are left alone.",
+  "reset": "Nothing is left in the station.",
+  "variations": [
+    {
+      "id": "one-page",
+      "what": "one page gets the viewer",
+      "set": {
+        "pages": "the page"
+      },
+      "job": "librarian/2026-12-25.laptop.md"
+    },
+    {
+      "id": "several-pages",
+      "what": "every page of an evening at once",
+      "set": {
+        "pages": "the first page;the second page"
+      },
+      "job": "librarian/2026-12-25.laptop.md"
+    }
+  ]
+}
