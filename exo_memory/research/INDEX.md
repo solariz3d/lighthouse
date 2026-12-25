@@ -42,6 +42,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `fable_vs_opus_use_2026-11-25.md`: Fable 5.2 vs Opus 5.5: what Anthropic and users say each is for (librarian on L, 2026-11-25 06:3x)
 - `fast_worlds_hub_and_game_2026-12-23.md`: Making a big outdoor world run fast, in the hub and in Assetto Corsa: what others do, with sources (librarian, L, 2026-12-23)
 - `fountains_drives_and_dams_2026-12-23.md`: Grand drives, fountains and Hoover Dam: what real ones do, for the hub's Ring and the dam (2026-12-23)
+- `four_builders_archetypes_2026-12-25.md`: Four builders, which archetypes (librarian, L, 2026-12-25 02:55)
 - `frame_rate_standards_and_beyond_2026-12-23.md`: Above 360 frames: the field's standards, held against what we measured, and what goes past them (librarian, L, 2026-12-23)
 - `graphs_vs_hub_loop_2026-12-14.md`: Graph workflow vs hub loop — research agent for the librarian, L, 2026-12-14
 - `haiku_helper_prior_art_2026-12-21.md`: How others use a small model beside a big one in coding agents: masking, extractive line keepers, summaries, cascades, Haiku 5.5 behaviour (reader H1, 2026-12-21)
