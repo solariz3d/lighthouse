@@ -1,3 +1,5 @@
+**STOPPED at his word, 12-25 00:39: "no those roads arent right stop". Not an order. Never delivered; the old lines are not what he means.**
+
 # Packet L406, node westrim: pane C: the road along the canyon's west top
 
 LAP: L406 — westrim: the road along the canyon's west top (graph L409)

@@ -1,3 +1,5 @@
+**STOPPED at his word, 12-25 00:39: "no those roads arent right stop". Not an order. Never delivered; the old lines are not what he means.**
+
 # Landing L409: the roads along the canyon's tops (Harmonia)
 
 LAP: L406 — landing of the canyon-top roads (graph L409)
