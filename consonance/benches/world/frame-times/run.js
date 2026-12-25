@@ -5,7 +5,8 @@
  * With opening yes it shows the opening second by second: what the page was doing, and for which file or area (opening.js).
  * With lanes yes, or a change given to beside, the frames are taken running: script, the browser's drawing process and the card read apart, and a change
  * set beside the page as it ships (lanes.js).
- * With memory yes no frame is timed: what the open hub holds is listed by size, with who made it (memory.js). */
+ * With memory yes no frame is timed: what the open hub holds is listed by size, with who made it (memory.js).
+ * With trace yes the hub is opened and left alone, and the longest stops of its first minute are named thread by thread from the browser's own trace (trace.js). */
 const fs = require('fs');
 const path = require('path');
 const { spawn, spawnSync } = require('child_process');
@@ -17,6 +18,7 @@ const { opening } = require('./opening.js');
 const { lanes, changeOf } = require('./lanes.js');
 const flight = require('./flight.js');
 const { memory, asked: memoryAsked } = require('./memory.js');
+const { trace } = require('./trace.js');
 
 const PHASES = ['open', 'after', 'flight1', 'flight2', 'turn', 'idle'], LONG = 50, HIS = ['acs.exe', 't180-track-builder.exe', 't-180 hub preview.exe'], sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const RECORDER = `(() => { const R = window.__rec = { phase: 'open', last: 0, f: {}, tris: {}, calls: {} };
@@ -101,6 +103,13 @@ async function timed({ inputs, out, log }, ends) {
     ends.push(watch(HIS, (name) => { log((name ? name + ' was opened' : 'the look for his game and hub ended') + ': stopped, no figure from this run'); process.exit(2); })); }   // the browser and the hold end with this process
   if (asBuilder) { if (!strict) T.beHeavy([{ cargo: true, node: [] }], 'builder frame times'); if (strict) await quiet(log, 5); let bad = 0; for (const r of roots) bad = Math.max(bad, await require('./builder.js').builder(r, { inputs, log })); return bad; }   // what drawing costs with the world under the road
   let wrong = 0;   // the exit of the opening and of the sheet
+  if (inputs.trace === 'yes') {   // the first minute as it is met: the stops named from the browser's own trace, and what a middle frame takes on each thread. Exit 1 on a fault of the page, or a trace that lost events
+    if (roots.length !== 1 || !(Number(inputs['trace-seconds']) > 0 && Number(inputs['trace-seconds']) <= 240) || !(Number(inputs['trace-stops']) >= 1)) throw T.refuse('the trace takes one checkout; trace-seconds is 1 to 240 and trace-stops 1 or more');
+    if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
+    log(`${path.basename(roots[0])}: the first ${inputs['trace-seconds']} s after the hub is shown, traced`);
+    const r = await trace(roots[0], { openHub, inputs, out, log }); r.said.forEach((l) => log(l)); r.errors.slice(0, 5).forEach((e) => log('  FAULT ' + e));
+    return r.errors.length || r.about.lost ? 1 : 0;
+  }
   if (asLanes) {   // frames running: the lanes at each place, and a change beside the page as it ships. Exit 1 when the planted control did not hold
     if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
     log(`${path.basename(roots[0])}: frames running${inputs.lanes === 'yes' ? ', the lanes read apart' : ''}${changeOf(inputs.beside) ? ', and ' + changeOf(inputs.beside).what + ' beside the page as it ships' : ''}`);
