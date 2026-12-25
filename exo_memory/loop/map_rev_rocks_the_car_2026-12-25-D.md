@@ -14,7 +14,7 @@
 - A spring with a damper on the body, about one to two swings and still. For an engine set lengthways the real motion is side to side; with it a little nose up and down. How each of the 14 has its engine was not looked up.
 - **Body only.** Wheels and swivels stay on the floor; the reflection moves with the car.
 - It shows at what is HEARD: the sound is written 0.14 s ahead (`loop/map_engine_panel_2026-12-25-D.md`).
-- Fumee and Talon are turbines: a slower lean and a shudder, not a kick.
+- Fumee and Talon are not like the rest (his, 10:15): the Talon strains forward on its thrust, the Fumee gives one quick clean lean. `loop/map_talon_jet_fumee_electric_2026-12-25-D.md`.
 - It adds to the turning table, never fights it. Reduced motion: off. Nothing running: no cost.
 - One number for how far, easy to turn up or down at his word.
 
