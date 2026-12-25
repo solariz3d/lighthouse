@@ -13,6 +13,9 @@
 **Wrong if** a fresh install with nothing set shows the desert in the builder; or his own does not.
 
 ## 2. How a track of his gets into the world (kept for when he has drawn one; nothing to build yet)
+**HIS, 04:43, putting my wording right** (I had said to him that we "build the world around it"): "i think you are misinterpreting me, the world already exists when i make the track within it, but then you make even more props and shit to hold the track up or make it connect more to the world"
+
+0. The desert stands, whole, before he draws. It is where he builds, and it stays as it is; what we make afterwards is added to it.
 1. He lays the raw track in the desert and saves it.
 2. We read that file, in place, and never move his line.
 3. Round it we build: supports under what hangs in the air, standing where the ground and the roads allow; a start area where the track begins and ends on the ground; then the things a circuit has, as on the one that stands.
