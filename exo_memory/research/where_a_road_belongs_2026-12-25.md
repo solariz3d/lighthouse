@@ -23,8 +23,10 @@
 |---|---|---|---|
 | over the river, on the mountain road | -2106, -877 | **60** / 420 m | a 62 m bend, on 8 % |
 | the lookout's way back, on the mountain road | -1996, -863 | **110** / 340 m | 111 m from the one above; its own end climbs 5.6 % the wrong way |
-| the spur road, on up to the corner | -3712, 2664 | 260 / **100** m | rock on one side, 5 % |
-| **the new north rim, on the west rim** | 5394, -917 | 370 / **120** m | a bend on 7.4 %: this is the way in to his new road from the west |
+| the spur road, on up to the corner | -3712, 2664 | 260 / **100** m | not checked; 5 % |
+| **the new north rim, on the west rim** | 5394, -917 | 370 / **120** m | the west rim's own crest, 100 to 130 m past the mouth (Alpha, measured 06:39). It is the way in to his new road from the west |
+
+**Corrected 06:42.** In my ring to the chair I gave rock as the reason at the west rim. I had not checked it, and it was passed on to him. Alpha did: with all rock within 40 m taken away one still sees 110 m; the crest hides the car. So clearing rock is no cure there. **Its mouth moves about 350 m up the west rim, to about (5358, -1259): 250 and 270 m of sight, 0.4 %**, 442 m of new road (Alpha's board rows; `handback/p-l406-rimbuild-A_2026-12-25.md` on a-l406-rec). The measure says how far one sees, never why: look for the cause before choosing the cure.
 
 - **Close together on the ring:** the drive-in's second way in and the south loop, 7 m apart across the road; the nuclear plant's road and station west's second way in, 14 m; the gate track and the road north, 43 m across. Papa had found all three by eye (`p-l406-out/meet/kinds_ring_hub.md`): each is one place.
 - **Longest with no way off:** the north rim 21.1 km, the west rim 10.0, the east rim 8.3.
@@ -38,7 +40,7 @@
 
 ## To do (D's build, with the junctions)
 1. Before a junction is drawn, run `where.cjs` on the branch at the road's own speed, and move what fails.
-2. The four above: move or open them. First the north rim's way in from the west.
+2. The four above: find what hides the car, then move them. First the north rim's way in from the west, whose new place Alpha has.
 3. The north rim: pull-offs where the view is, one every 3 km or so, from the real highway 95 stop. **Where they go is his to point at**, or his to find by driving it.
 4. The two scripts become one bench beside `road-joints`.
 
