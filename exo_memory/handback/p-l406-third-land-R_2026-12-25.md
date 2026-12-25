@@ -95,9 +95,13 @@ Up 07:16:06, 8 of 8 files read back as uploaded, at their size.
 - `l406-for-d-2.bundle`, 334,973,213 bytes, 936de45298e935afcf2adf7d3c4fc60abd531b70b5167e61b464e15da7b36891: 70 branches, every T-180 branch on L that neither GitHub nor the first bundle held, my own trial joins left out; read back 70 of 70. Of tonight: `e-l406-unseen-next` 771a7ab594db53be11c4b7f7d566c417090f29eb (NOT SEEN YET, not to be merged as it is), `b-l406-heard-page` a9c5dd24d4f2cec445b59535999942f64a7d760e, `b-l406-square` ccd9918a7c7b0b13f0b83fe109654c153a2e69a0. Most of the others are older and are there so that nothing is on L alone. It needs the first bundle.
 - `l406-for-d-3-meet1.bundle`, 3,001 bytes, a0ff09c8386d05254888dbeb8131f355049df3d9b01572a24dc8ca6364852884: `b-l406-meet1` 080ebd17c3cb9a1491e828befd57e4528ba3b74c. **It replaces b147258d of the first bundle,** which keeps the roads from being joined afar; it stands on top of it, so a fetch moves the branch on.
 - `l-to-d-private-2026-12-25-late.zip`, 112,961,095 bytes, 4a19f33cff10b2d6ef4d3d176fb19bd3359a5b14c5923e433e71fd5eab392162: 301 files, made by the librarian; keys 0, mail addresses 0.
-- `l406-open-files.zip`: Bravo's junction pictures without the photographs of real places, and working files that were in no commit; its `READ_ME.md` names them. Its size and sum are on the page and on the board.
+- `l406-open-files.zip`, 97,570,368 bytes, 93a7946d887cf0bc2777595635aa32d0991baa4a28831ae17b9ae3495a1f5370: Bravo's junction pictures without the photographs of real places, and working files that were in no commit; its `READ_ME.md` names them.
+- `l406-for-d-4-trials.bundle`, 12,137,323 bytes, 37cf79777da8d6302630f41d1eea6a87ebdb1324d1ee9109730ccade6e3a5895: my own 15 trial joins, only so that nothing is on L alone; nothing in them is to be merged. It needs bundles 1 to 3.
+- `l-to-d-private-2026-12-25-last.zip`, 40,042,708 bytes: made and sent by the librarian.
 
-On D, in this order: `git fetch`, then the bundles 1, 2, 3.
+20 files on the page at 07:32. After the fourth bundle: T-180 branches that are on L alone, 0.
+
+On D, in this order: `git fetch`, then the bundles 1, 2, 3; the fourth only if one of my trials is asked for.
 
 ## The record
 
@@ -105,7 +109,7 @@ Joined in `r-l406-land`, branch `r-l406-join-3`: main and `a-`, `b-`, `c-`, `e-`
 
 ## Leftovers
 
-Read after the suite, for my trees are still in use by it: `r-l405-land`, `r-l405-final`, `r-l406-land`, and my trial branches. They stay on L: what they hold is on GitHub or in the pack. In the board row that ends the night.
+`node consonance/tools/leftovers.js`, 07:31: fake roots 0, orphan browsers 0, "our long-running" 2 (the app's own `head-watch.js`, and pid 36596, a powershell of about 00:20 whose parent is gone; not mine, left). Tab proxies: uncalibrated. The three slots free. My trees `r-l405-land`, `r-l405-final`, `r-l406-land` and my trial branches are left standing on L; what they hold is on GitHub or in the pack.
 
 ## My corrections
 
