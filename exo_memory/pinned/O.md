@@ -10,11 +10,10 @@
 - **Not to relearn:** a mean of the frame gaps evens the world's steps and doubles its distance from the real clock (tried, measured, taken out). Only frames that come evenly even out what is seen: the held step (`handback/p-d765-step-O_2026-12-23_evidence/even_step_dropped.patch`), which needs D's frames. Before building any clock: `node consonance/benches/world/frame-times/even.js --replay <run>.json --clocks ...` (on `o-l406-rec`), two seconds.
 - Runs and logs: `C:/consonance-scratch/o-l406-out/even/`.
 
-**The machine tonight:** Glob for `C:/Consonance/data/heavy-run.hold` before every batch; while it stands start no process (Read, Edit, Write, Grep only). Browsers and bakes through `heavy-run.js --run --priority belownormal`, from the worktree; a queued run waits behind other seats' bakes. A clock in a heading comes from `date`.
+**The machine tonight:** Glob for `C:/Consonance/data/heavy-run.hold` before every batch; while it stands start no process. Browsers and bakes through `heavy-run.js --run --priority belownormal` from the worktree; a queued run waits behind other seats' bakes. A clock in a heading comes from `date`.
 
-**Before tonight** (D, 12-24: `places`, `whole`, `race`, `sand`, `one`, and the D-side scripts): `git show 27cc00c25:exo_memory/pinned/O.md`.
-- **Pictures:** `world/map-stills`, `--eyes "name: x,z,up to x,z,up"`, `--areas`, `--same`, `--seat O`; `export CONSONANCE_PUPPETEER="C:/Users/zackn/Downloads/always_returning_L/node_modules/puppeteer-core"` on L; log to a file and print the bench's own `$?`.
-- **A `//` goes on a line of its own above;** read the edited line back.
-- **The graph files are mine by habit:** graph.rs, graph_gates.rs, graph_register.rs. Open from D739: the packet check at delivery.
+**Before tonight** (D, 12-24, and its scripts): `git show 27cc00c25:exo_memory/pinned/O.md`.
+- **Pictures:** `world/map-stills`, `--eyes`, `--areas`, `--seat O`; on L `CONSONANCE_PUPPETEER=C:/Users/zackn/Downloads/always_returning_L/node_modules/puppeteer-core`; log to a file, print the bench's own `$?`.
+- **A `//` goes on a line of its own above.** The graph files are mine by habit (graph.rs, graph_gates.rs, graph_register.rs).
 - **Owed in the map:** two ledger lines for L405 and the Revised line.
-- **On L's disk, go once landed:** `C:/consonance-scratch/o-l405-*`, `o-l406-steady`; `C:/Consonance/lh-wt-o-l282`, `lh-wt-o-l306r`; under Temp, unsealed: `o-l380`, `o-l383`, `o-l385`, `o-l383-fix`.
+- **On L's disk, go once landed:** `C:/consonance-scratch/o-l405-*`, `o-l406-steady`; `C:/Consonance/lh-wt-o-l282`, `lh-wt-o-l306r`.
