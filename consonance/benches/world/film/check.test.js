@@ -21,7 +21,10 @@ test('a film with no camera is refused', () => refuses({ eyes: '' }, /where does
 const { project } = require('../../lib/fixture.js');
 const { HUB } = require('../../lib/standinhub.js');
 process.env.CONSONANCE_HEAVY_RUN_TOKEN = 'check';   // a stand-in hub is no heavy run
-const P = project(); P.commit(HUB, 'hub');
+// with a land whose light follows the clock only when it is worked out whole, as the hub's does while the clock runs fast; and the same with a land that cannot be told
+const WORLD = 'app/home/world/world.js', LAND = 'app/home/world/outside/landdraw.js', land = (line) => ({ ...HUB, [LAND]: 'let lit = null;\nexport const hourOf = (clock, jump = lit === null, now = false) => {\n    ' + line + ' lit = new Date(clock).getHours(); }\n    return lit; };\n',
+  [WORLD]: "import { hourOf } from './outside/landdraw.js';\n" + HUB[WORLD].replace('new Date(clock).getHours()', 'hourOf(clock)') });
+const P = project(), OLD = project(); P.commit(land('if (jump || now) {'), 'hub'); OLD.commit(land('if (now || jump) {'), 'hub');
 const film = async (dir, more) => { const out = path.join(hub, dir), said = []; fs.mkdirSync(out, { recursive: true }); const exit = await run({ inputs: { ...given, checkout: P.repo, eyes: 'edge: 0,0,2 to 9,9,2', seconds: '0.5', fps: '12', row: '4', size: '640x360', ...more }, out, log: (l) => said.push(l) }); return { exit, said: said.join('\n'), out }; };
 const shots = (dir) => fs.readdirSync(dir).filter((f) => f.endsWith('.jpg')).map((f) => fs.readFileSync(path.join(dir, f)).toString('base64'));
 
@@ -30,7 +33,11 @@ test('one-swing: a film and its row are made, and with the clock held the light 
   assert.strictEqual(r.exit, 0, r.said); assert.strictEqual(all.length, 6); assert.strictEqual(new Set(all).size, 1);
   for (const f of ['edge_noon.mp4', 'row_edge_noon.jpg']) assert.ok(fs.statSync(path.join(r.out, f)).size > 500, f);
 });
-test('hours-in-seconds: the world\'s hour goes on with the film', async () => {
+test('hours-in-seconds: the world\'s hour goes on with the film, and the light on its land with it', async () => {
   const r = await film('hours', { speed: '43200', clock: 'runs', light: '2026-12-21T09:00', row: '0' }), all = shots(path.join(r.out, 'frames_edge_2026-12-21-0900'));
   assert.strictEqual(r.exit, 0, r.said); assert.ok(new Set(all).size >= 5, `${new Set(all).size} different pictures of ${all.length}`);
+});
+test('a land that cannot be told to keep up with the clock is said, not filmed in silence', async () => {
+  const r = await film('old', { checkout: OLD.repo, speed: '43200', clock: 'runs', light: '2026-12-21T09:00', row: '0' });
+  assert.strictEqual(r.exit, 1); assert.match(r.said, /FAULT the land's shade could not be told/);
 });

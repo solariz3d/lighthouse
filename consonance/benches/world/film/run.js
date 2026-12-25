@@ -11,6 +11,8 @@ const S = require('../map-stills/run.js');
 const { eyesOf } = require('../map-stills/eyes.js');
 
 const TICK = { id: 'film-tick', file: '/world/areas/index.js', from: 'r.tick(dt, {', to: 'r.tick(window.__film ? window.__film.dt(name) : dt, {' };
+// the land's shade is walked through a little a frame, and begun anew for every new sun: with the clock running fast it would never come to its end, and the sand would keep the light of the first hour
+const SHADE = { id: 'film-shade', file: '/world/outside/landdraw.js', from: 'if (jump || now) {', to: 'if (jump || now || window.__film) {' };
 const above = (x, what) => { const n = Number(x); if (!(n > 0)) throw T.refuse(what + ' is a number above 0'); return n; };
 const ff = (args) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }); if (r.error) throw T.refuse('ffmpeg did not start: ' + r.error.message); if (r.status) throw new Error('ffmpeg: ' + r.stderr.slice(0, 400)); };
 
@@ -25,8 +27,9 @@ async function run({ inputs, out, log }) {
   const px = [Number(m[1]), Number(m[2])], when = { ...S.LIGHTS }, lights = S.lightsOf(inputs.light, when); if (lights.length !== 1) throw T.refuse('one light for a film: run it again for another'); const light = lights[0];
   const eyes = await eyesOf(inputs.eyes, root); if (!eyes.length) throw T.refuse('eyes: where does the camera stand, and what does it look at?');
   const few = await S.someOf(root, inputs.areas, eyes, true), faults = []; if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root));
-  const t0 = Date.now(), hub = await openHub({ root, cars: 14, px, scale, date: when[light], hold: true, log, inject: '', patches: [S.NEAR, TICK, ...(few ? [few.patch] : [])] });
+  const t0 = Date.now(), hub = await openHub({ root, cars: 14, px, scale, date: when[light], hold: true, log, inject: '', patches: [S.NEAR, TICK, ...(inputs.clock === 'runs' ? [SHADE] : []), ...(few ? [few.patch] : [])] });
   try { const { page } = hub; if (!hub.applied().includes(TICK.id)) log('note: this checkout\'s loader could not be told the film\'s time, so what goes by its tick runs at the machine\'s pace');
+    if (inputs.clock === 'runs' && !hub.applied().includes(SHADE.id)) faults.push('the land\'s shade could not be told to keep up with the clock: the light on the ground may be of an earlier hour');
     log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s; ${n} pictures from each of ${eyes.length} eyes`);
     for (const p of eyes) { const name = `${p.name}_${light}`, dir = path.join(out, 'frames_' + name); fs.mkdirSync(dir, { recursive: true }); for (const f of fs.readdirSync(dir)) if (/^\d{5}\.jpg$/.test(f)) fs.unlinkSync(path.join(dir, f));
       const F = await S.poseFor(page, light === 'night' ? 'night' : 'noon', p, S.GATE); await page.evaluate((f) => { window.__still = f; }, F); const late = await S.settle(page); if (late) faults.push(`${p.name}: ${late}`);
@@ -41,4 +44,4 @@ async function run({ inputs, out, log }) {
   } finally { await hub.close(); }
   for (const f of faults.slice(0, 20)) log('FAULT ' + f); return faults.length ? 1 : 0;
 }
-module.exports = { run, leftIn: () => [] };
+module.exports = { run, SHADE, TICK, leftIn: () => [] };
