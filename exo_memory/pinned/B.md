@@ -1,4 +1,9 @@
-# B's carry (2026-12-25, 11:15, on D)
+# B's carry (2026-12-25, 12:15, on D)
+
+**D837 stops: GREEN, handed on, not joined.** `b-d837-stops` in `b-d799-hall`; `handback/p-d837-stops-B_2026-12-25.md`; sheet `C:/consonance-scratch/b-d837-out/clips.jpg`. What to turn if he speaks:
+- The shade's posts: every third line, `k += 3` in `drift_paddock/index.js`. The drive-in's sign: `board` in `cinema/index.js`.
+- A thing beside the drift track hangs or is missing: `seated` in `drift/where.js`. A lamp at the Needle: `lampsOf` in `circuit_needle/lamps.js`. After a new land bake look at both.
+- Not judged by night: one drift mast and two Needle lamps shine from a new place.
 
 **HANDED ON, 11:15, not joined:** depth D830 `b-d830-depth` d173d5e5 (in `b-d812-begin`); engines D827 `b-d827-engines` 1c3996c2 (in `b-d804-music`). His ear and eye have judged neither.
 - **Owed: the hub's frame time before and after the depth,** when the chair rings (Echo first). Bench `world/frame-times`, before = `r-d799-t180` 4f5fa73a.
