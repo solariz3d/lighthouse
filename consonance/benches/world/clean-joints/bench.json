@@ -1,0 +1,40 @@
+{
+  "use_when": "Where is a thing made of parts not clean: parts that run through each other, faces that flicker, open ends, hanging feet? A model or a place; no browser.",
+  "words": [
+    "parts that run through each other, clipping geometry, a corner that pokes out of the side of a beam",
+    "unclean joints, bars crossing at a knot, a leg pushed up into a deck",
+    "z-fighting, flicker, two faces in one plane, two sheets of sand or road lying in the same place",
+    "a foot that hangs in the air, ends in teeth on a cliff, stands over nothing",
+    "open edges, a tube without an end, a part that touches nothing",
+    "check a finished model before it goes into the hub, is this mesh clean",
+    "which maker makes the most clipping parts on the whole map, one list by file"
+  ],
+  "inputs": {
+    "thing": { "what": "what to look at: a model file (.glb), or of a checkout areas/<name> (a place as its own builder makes it), areas/stops, hub, bays, roadside, road-bridges, or models (every model file its places are dressed with, each by itself). Needed unless gather is given", "like": "file, or areas/<name>" },
+    "checkout": { "what": "the T-180 checkout a place is built from. It is only read", "like": "worktree" },
+    "of": { "what": "for roadside: only roads with these names, comma between, or 2/8 for the second of eight shares; for models: only files with this in their path" },
+    "bays": { "what": "for hub: for how many cars it is built", "default": "14" },
+    "ground": { "what": "for a model: the height it stands on, or a module of your own (.mjs) that exports at(x, z). Without it feet are not looked at. A place stands on its checkout's own land" },
+    "meant": { "what": "pairs that go into each other on purpose, by the names the maker gave: '<part> in <part> <metres at most>', with ; between and * for any letters; in ground for a foot. The list says how often each was let through, and names one that never was", "like": "leg* in shoe* 0.6; post* in ground" },
+    "only": { "what": "list only what has a part of this name, * for any letters" },
+    "leave": { "what": "parts not looked at at all, whole names with * for any letters and a comma between: plants. A name taken by mistake hides its faults, so the results tell what was left out" },
+    "earth": { "what": "names of parts that are rock, sand or land: what stands in them is right. Whole names with * for any letters and a comma between" },
+    "tolerance": { "what": "metres one part may go into another and still be clean", "default": "0.03" },
+    "gap": { "what": "metres between two parts that still count as touching", "default": "0.05" },
+    "least": { "what": "metres: parts smaller than this are left out", "default": "0.3" },
+    "teeth": { "what": "metres the ground may differ along a foot before the foot counts as cut ragged", "default": "1" },
+    "copies": { "what": "look at no more than this many of each shape that stands many times and only count the rest; 0 looks at all of them", "default": "0" },
+    "show": { "what": "how many lines are told; all are in the json", "default": "30" },
+    "pictures": { "what": "how many pictures are made, worst first", "default": "12" },
+    "minutes": { "what": "the run ends and says so when it takes longer", "default": "5" },
+    "must": { "what": "clean: the run fails when anything is listed", "values": ["clean"] },
+    "gather": { "what": "a folder whose folders are the results of earlier runs: makes one list of them, a line for each way a maker's parts go wrong with the number that stand, and the makers with the most first. A folder with failed.txt and no list is told as not looked at", "like": "folder" }
+  },
+  "out": "A list, worst first: the kind, both parts with their sizes, how deep, how far out on the other side, where, how many are alike, the eye to see it from, and the file that makes it. What goes into something and looks joined from outside comes last and is marked in the json (shows: false). In the results folder: the list as text and as json, and close pictures, the first part orange and the second blue. With gather: list.txt and list.json.",
+  "reset": "Nothing is left: the model and the checkout are only read, and the station is not written.",
+  "variations": [
+    { "id": "model", "what": "a finished model, the pairs its maker means named, failing if anything else is found", "set": { "thing": "model.glb", "meant": "leg* in shoe* 0.6", "must": "clean" }, "job": "p-d825-bench-E_2026-12-25: a bridge made again with finished joints" },
+    { "id": "place", "what": "a place built by code, on its own land, with the file that makes each part", "set": { "thing": "areas/<name>", "checkout": "worktree" }, "job": "p-d825-bench-E_2026-12-25: the knees of a bridge ringed in red" },
+    { "id": "whole-map", "what": "many runs joined into one list by maker, with what could not be looked at", "set": { "gather": "folder" }, "job": "p-d825-bench-E_2026-12-25: everything built on the map, for a mend in the makers" }
+  ]
+}
