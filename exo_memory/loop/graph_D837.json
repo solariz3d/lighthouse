@@ -1,0 +1,42 @@
+{
+ "lap": "D837",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "e4025da4b1d8b9679e8de158ddcabfa1dc4650de",
+  "C:/Users/nname/Desktop/lighthouse": "bfad4049c767e54455bef49fa0966254a4b04edd"
+ },
+ "nodes": [
+  {
+   "id": "stops",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d837_stops_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d837-stops-B_2026-12-25.md",
+   "allow": [
+    "app/home/world/areas/drift_paddock/*.js",
+    "app/home/world/areas/drift/*.js",
+    "app/home/world/areas/circuit/*.js",
+    "app/home/world/areas/circuit_pits/*.js",
+    "app/home/world/areas/circuit_needle/*.js",
+    "app/home/world/areas/cinema/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d837-*",
+    "exo_memory/handback/p-d837-*/**/*.js*",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md",
+    "consonance/benches/world/map-stills/*.js",
+    "consonance/benches/world/map-stills/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

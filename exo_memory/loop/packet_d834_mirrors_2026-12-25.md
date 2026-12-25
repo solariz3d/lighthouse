@@ -15,6 +15,7 @@ By reading, it is moire: lines finer than a pixel. Nobody has looked at it runni
 3. The backs' rims, bars and tube (:43-50) fade by metres; a long lens brings them back. The same mend.
 4. Then the solar farm's rows and any other painted grid in the idle shots: name them, mend those that show it.
 5. If waves stay after 1 and 2, the rows of mirrors themselves are finer than a pixel at the far side: say so, and what a plainer far sheet would take. Do not build it here.
+6. One clip in the same place, from Echo's list: the worked ground and the ground or road under it lie at one height over 26,860 m2 and more, and speckle (`areas/solartower/ground.js:73` and `:29`; `C:/consonance-scratch/e-d825-bench/all/solartower/03_sheets.png`, `04`). Give them a height apart, or leave one out where the other covers it.
 **Wrong if** the waves are still there in that shot; or the near mirrors lose their crisp joints; or the field goes darker or duller as a whole.
 
 **READ FIRST,** and name in the hand-back what you opened: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_tower_moire_2026-12-25-D.md, whole; in `app/home/world/`: `idleshots.js:183` (the shot), `hub/roof.js:17`, `areas/solartower/field.js` 28 to 52, `far.js` beside it.

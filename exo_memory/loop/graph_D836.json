@@ -1,0 +1,45 @@
+{
+ "lap": "D836",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "e4025da4b1d8b9679e8de158ddcabfa1dc4650de",
+  "C:/Users/nname/Desktop/lighthouse": "bfad4049c767e54455bef49fa0966254a4b04edd"
+ },
+ "nodes": [
+  {
+   "id": "works",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d836_works_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d836-works-A_2026-12-25.md",
+   "allow": [
+    "app/home/world/areas/pendulum/*.js",
+    "app/home/world/areas/nuclear/*.js",
+    "app/home/world/areas/lines/*.js",
+    "app/home/world/assets/nuclear/*",
+    "app/home/world/assets/lines/*",
+    "app/home/world/assets/farms/*",
+    "tools/blender/farms/*.py",
+    "tools/blender/nuclear/*.py",
+    "tools/blender/lines/*.py",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d836-*",
+    "exo_memory/handback/p-d836-*/**/*.js*",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md",
+    "consonance/benches/world/map-stills/*.js",
+    "consonance/benches/world/map-stills/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
