@@ -1,0 +1,260 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+(node:17244) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d809-time/app/home/world/outside/network.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\consonance-scratch\e-d809-time\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  hub: median 4 p95 4.4 longest 6.2; lows 1% 5.67 (176/s) 0.1% 6.1 (164/s); script own 3.6 (with waiting 3.8, tick 0), card 3.99, browser 6.33: card and script, level; halves 4,4; 656 draws, 4.66 M; card load 100 % at 2782
+     214 draws 1.276 M  (no name)
+      81 draws 0.750 M  desert / desert-land
+      33 draws 0.992 M  desert / wild-bursage
+      28 draws 0.315 M  desert / wild-creosote
+      24 draws 0.090 M  hub-roof
+      23 draws 0.213 M  desert / wild-joshua
+      21 draws 0.150 M  desert / wild-grass
+       9 draws 0.200 M  desert / desert-land-far
+       7 draws 0.107 M  hub-garden / hub-green-roof
+       7 draws 0.018 M  desert / desert-river
+       6 draws 0.020 M  hub-garden / hub-green-drape-top
+       6 draws 0.099 M  hub-garden / hub-green-ring
+       5 draws 0.139 M  hub-garden / hub-green-edge
+       5 draws 0.043 M  desert / wild-near-pebble
+       5 draws 0.086 M  road: rim road
+       5 draws 0.000 M  SSR [ Blur Level  ]
+       4 draws 0.000 M  desert / roadside-far
+       4 draws 0.074 M  hub-garden / hub-green-rim
+       4 draws 0.021 M  hub-garden / hub-green-drape-low
+       4 draws 0.017 M  desert / wild-near-joshua
+       4 draws 0.041 M  hub-garden / hub-green-floor
+       3 draws 0.016 M  desert / wild-near-creosote
+       3 draws 0.049 M  desert / wild-near-bursage
+       3 draws 0.000 M  desert / gastown-kit-glow
+       3 draws 0.000 M  desert / gastown-stops-neon
+       3 draws 0.047 M  road: the gooseneck
+       3 draws 0.000 M  desert / tracker-shade
+       2 draws 0.000 M  desert / tracker-far
+       2 draws 0.000 M  desert / canopy-roof
+       2 draws 0.004 M  desert / roadside-steel  near
+       2 draws 0.000 M  desert / roadside-lens  near
+       2 draws 0.001 M  desert / roadside-sheet  near
+       2 draws 0.012 M  desert / pylons-kit-painted-far
+       2 draws 0.008 M  desert / wild-near-grass
+       2 draws 0.006 M  desert / wild-near-stone
+       2 draws 0.291 M  desert / wild-stone
+       2 draws 0.000 M  desert / gastown-stops-glass
+       2 draws 0.005 M  desert / desert-room-cave
+       2 draws 0.000 M  desert / base-far-
+       2 draws 0.127 M  hub-shell / drifted sand
+  gate: median 2.7 p95 3.9 longest 12.9; lows 1% 5.28 (189/s) 0.1% 9.1 (110/s); script own 2.5 (with waiting 2.6, tick 0), card 1.97, browser 1.94: script; halves 2.7,2.7; 534 draws, 4.29 M; card load 89 % at 2763
+     126 draws 1.257 M  desert / desert-land
+      28 draws 0.931 M  desert / wild-bursage
+      26 draws 0.344 M  desert / wild-creosote
+      18 draws 0.134 M  desert / wild-grass
+      16 draws 0.222 M  desert / wild-joshua
+      12 draws 0.614 M  desert / desert-land-far
+      10 draws 0.006 M  desert / aqueduct-far-concrete
+      10 draws 0.007 M  desert / cliffs-far-
+       9 draws 0.050 M  hub-roof
+       7 draws 0.000 M  desert / aqueduct-far-glass
+       7 draws 0.111 M  road: rim road
+       6 draws 0.002 M  desert / area-farms
+       6 draws 0.001 M  desert / motel-stops-neon
+       6 draws 0.015 M  desert / desert-river
+       5 draws 0.059 M  desert / wild-near-pebble
+       5 draws 0.001 M  desert / area-dam
+       5 draws 0.000 M  SSR [ Blur Level  ]
+       4 draws 0.005 M  desert / wild-near-joshua
+       4 draws 0.002 M  desert / motel-kit-glow
+       4 draws 0.000 M  desert / roadside-far
+       4 draws 0.062 M  road: the north rim
+       3 draws 0.017 M  desert / wild-near-creosote
+       3 draws 0.059 M  desert / wild-near-bursage
+       3 draws 0.006 M  desert / aqueduct-concrete
+       3 draws 0.001 M  desert / town-yard-kit-painted-far
+       3 draws 0.011 M  desert / cliffs-far-rock
+       3 draws 0.003 M  desert / high-channel-far-concrete
+       3 draws 0.000 M  desert / stand-far-kit-glow
+       3 draws 0.017 M  road: gate track
+       3 draws 0.016 M  road: up the river
+       3 draws 0.284 M  desert / kit-shadow-on-land
+       3 draws 0.000 M  desert / tracker-shade
+       3 draws 0.003 M  desert / aqueduct-drift
+       2 draws 0.291 M  desert / wild-stone
+       2 draws 0.024 M  desert / wild-near-stone
+       2 draws 0.008 M  desert / wild-near-grass
+       2 draws 0.002 M  desert / aqueduct-painted
+       2 draws 0.000 M  desert / aqueduct-glass
+       2 draws 0.012 M  desert / pylons-kit-painted-far
+       2 draws 0.001 M  desert / town-kit-glow
+  drive: median 3.5 p95 3.8 longest 5.7; lows 1% 5.05 (198/s) 0.1% 5.7 (175/s); script own 3.3 (with waiting 3.4, tick 0), card 3.03, browser 2.38: script and card, level; halves 3.5,3.5; 782 draws, 4.19 M; card load 94 % at 2760
+     112 draws 0.106 M  (no name)
+     100 draws 0.997 M  desert / desert-land
+      45 draws 1.496 M  desert / wild-bursage
+      43 draws 0.525 M  desert / wild-creosote
+      35 draws 0.314 M  desert / wild-joshua
+      31 draws 0.237 M  desert / wild-grass
+      24 draws 0.090 M  hub-roof
+      17 draws 0.348 M  desert / desert-land-far
+      14 draws 0.165 M  car-far
+       9 draws 0.023 M  desert / desert-river
+       8 draws 0.016 M  hub-garden / hub-green-drape-low
+       8 draws 0.061 M  hub-garden / hub-green-rim
+       8 draws 0.085 M  hub-garden / hub-green-edge
+       8 draws 0.027 M  hub-garden / hub-green-floor
+       8 draws 0.010 M  hub-garden / hub-green-drape-top
+       8 draws 0.049 M  hub-garden / hub-green-ring
+       8 draws 0.047 M  hub-garden / hub-green-roof
+       8 draws 0.138 M  road: rim road
+       5 draws 0.000 M  desert / area-dam
+       5 draws 0.042 M  desert / wild-near-pebble
+       5 draws 0.001 M  desert / solartower-floor
+       5 draws 0.000 M  desert / receiver
+       5 draws 0.000 M  SSR [ Blur Level  ]
+       4 draws 0.000 M  desert / roadside-far
+       4 draws 0.005 M  desert / wild-near-joshua
+       4 draws 0.012 M  desert / solartower-block-far-kit-painted-far
+       4 draws 0.003 M  desert / base-far-kit-painted-far
+       4 draws 0.000 M  desert / needle-parapet-far-concrete
+       4 draws 0.068 M  road: the south loop
+       3 draws 0.026 M  desert / palm-leaf
+       3 draws 0.027 M  desert / tree-leaf
+       3 draws 0.016 M  desert / wild-near-creosote
+       3 draws 0.055 M  desert / wild-near-bursage
+       3 draws 0.001 M  desert / fence_far-painted
+       3 draws 0.004 M  desert / substation-kit-painted-far
+       3 draws 0.000 M  desert / gastown-kit-glow
+       3 draws 0.000 M  desert / gastown-stops-neon
+       3 draws 0.004 M  desert / base-far-kit-concrete-far
+       3 draws 0.001 M  desert / base-far-
+       3 draws 0.019 M  road: down the river
+  hub: median 4 p95 4.4 longest 6; lows 1% 5.68 (176/s) 0.1% 5.95 (168/s); script own 3.5 (with waiting 3.9, tick 0), card 3.99, browser 6.32: card; halves 4,4; 656 draws, 4.66 M; card load 100 % at 2781
+     214 draws 1.276 M  (no name)
+      81 draws 0.750 M  desert / desert-land
+      33 draws 0.992 M  desert / wild-bursage
+      28 draws 0.315 M  desert / wild-creosote
+      24 draws 0.090 M  hub-roof
+      23 draws 0.213 M  desert / wild-joshua
+      21 draws 0.150 M  desert / wild-grass
+       9 draws 0.200 M  desert / desert-land-far
+       7 draws 0.107 M  hub-garden / hub-green-roof
+       7 draws 0.018 M  desert / desert-river
+       6 draws 0.020 M  hub-garden / hub-green-drape-top
+       6 draws 0.099 M  hub-garden / hub-green-ring
+       5 draws 0.139 M  hub-garden / hub-green-edge
+       5 draws 0.043 M  desert / wild-near-pebble
+       5 draws 0.086 M  road: rim road
+       5 draws 0.000 M  SSR [ Blur Level  ]
+       4 draws 0.000 M  desert / roadside-far
+       4 draws 0.074 M  hub-garden / hub-green-rim
+       4 draws 0.021 M  hub-garden / hub-green-drape-low
+       4 draws 0.017 M  desert / wild-near-joshua
+       4 draws 0.041 M  hub-garden / hub-green-floor
+       3 draws 0.016 M  desert / wild-near-creosote
+       3 draws 0.049 M  desert / wild-near-bursage
+       3 draws 0.000 M  desert / gastown-kit-glow
+       3 draws 0.000 M  desert / gastown-stops-neon
+       3 draws 0.047 M  road: the gooseneck
+       3 draws 0.000 M  desert / tracker-shade
+       2 draws 0.000 M  desert / tracker-far
+       2 draws 0.000 M  desert / canopy-roof
+       2 draws 0.004 M  desert / roadside-steel  near
+       2 draws 0.000 M  desert / roadside-lens  near
+       2 draws 0.001 M  desert / roadside-sheet  near
+       2 draws 0.012 M  desert / pylons-kit-painted-far
+       2 draws 0.008 M  desert / wild-near-grass
+       2 draws 0.006 M  desert / wild-near-stone
+       2 draws 0.291 M  desert / wild-stone
+       2 draws 0.000 M  desert / gastown-stops-glass
+       2 draws 0.005 M  desert / desert-room-cave
+       2 draws 0.000 M  desert / base-far-
+       2 draws 0.127 M  hub-shell / drifted sand
+  gate: median 2.7 p95 2.9 longest 4.9; lows 1% 3.81 (262/s) 0.1% 4.65 (215/s); script own 2.5 (with waiting 2.6, tick 0), card 1.97, browser 1.94: script; halves 2.7,2.7; 542 draws, 4.32 M; card load 92 % at 2760
+     134 draws 1.308 M  desert / desert-land
+      28 draws 0.931 M  desert / wild-bursage
+      26 draws 0.344 M  desert / wild-creosote
+      18 draws 0.134 M  desert / wild-grass
+      16 draws 0.222 M  desert / wild-joshua
+      10 draws 0.007 M  desert / cliffs-far-
+      10 draws 0.595 M  desert / desert-land-far
+       9 draws 0.050 M  hub-roof
+       9 draws 0.005 M  desert / aqueduct-far-concrete
+       7 draws 0.111 M  road: rim road
+       6 draws 0.000 M  desert / aqueduct-far-glass
+       6 draws 0.002 M  desert / area-farms
+       6 draws 0.001 M  desert / motel-stops-neon
+       6 draws 0.015 M  desert / desert-river
+       5 draws 0.059 M  desert / wild-near-pebble
+       5 draws 0.001 M  desert / area-dam
+       5 draws 0.000 M  SSR [ Blur Level  ]
+       4 draws 0.005 M  desert / wild-near-joshua
+       4 draws 0.009 M  desert / aqueduct-concrete
+       4 draws 0.002 M  desert / motel-kit-glow
+       4 draws 0.000 M  desert / roadside-far
+       4 draws 0.062 M  road: the north rim
+       4 draws 0.004 M  desert / aqueduct-drift
+       3 draws 0.017 M  desert / wild-near-creosote
+       3 draws 0.059 M  desert / wild-near-bursage
+       3 draws 0.003 M  desert / aqueduct-painted
+       3 draws 0.000 M  desert / aqueduct-glass
+       3 draws 0.001 M  desert / town-yard-kit-painted-far
+       3 draws 0.011 M  desert / cliffs-far-rock
+       3 draws 0.003 M  desert / high-channel-far-concrete
+       3 draws 0.000 M  desert / stand-far-kit-glow
+       3 draws 0.017 M  road: gate track
+       3 draws 0.016 M  road: up the river
+       3 draws 0.284 M  desert / kit-shadow-on-land
+       3 draws 0.000 M  desert / tracker-shade
+       2 draws 0.291 M  desert / wild-stone
+       2 draws 0.024 M  desert / wild-near-stone
+       2 draws 0.008 M  desert / wild-near-grass
+       2 draws 0.012 M  desert / pylons-kit-painted-far
+       2 draws 0.001 M  desert / town-kit-glow
+  drive: median 3.5 p95 3.7 longest 5.8; lows 1% 4.75 (211/s) 0.1% 5.7 (175/s); script own 3.3 (with waiting 3.4, tick 0), card 2.99, browser 2.36: script and card, level; halves 3.5,3.5; 782 draws, 4.19 M; card load 95 % at 2760
+     112 draws 0.106 M  (no name)
+     100 draws 0.997 M  desert / desert-land
+      45 draws 1.496 M  desert / wild-bursage
+      43 draws 0.525 M  desert / wild-creosote
+      35 draws 0.314 M  desert / wild-joshua
+      31 draws 0.237 M  desert / wild-grass
+      24 draws 0.090 M  hub-roof
+      17 draws 0.348 M  desert / desert-land-far
+      14 draws 0.165 M  car-far
+       9 draws 0.023 M  desert / desert-river
+       8 draws 0.016 M  hub-garden / hub-green-drape-low
+       8 draws 0.061 M  hub-garden / hub-green-rim
+       8 draws 0.085 M  hub-garden / hub-green-edge
+       8 draws 0.027 M  hub-garden / hub-green-floor
+       8 draws 0.010 M  hub-garden / hub-green-drape-top
+       8 draws 0.049 M  hub-garden / hub-green-ring
+       8 draws 0.047 M  hub-garden / hub-green-roof
+       8 draws 0.138 M  road: rim road
+       5 draws 0.000 M  desert / area-dam
+       5 draws 0.042 M  desert / wild-near-pebble
+       5 draws 0.001 M  desert / solartower-floor
+       5 draws 0.000 M  desert / receiver
+       5 draws 0.000 M  SSR [ Blur Level  ]
+       4 draws 0.000 M  desert / roadside-far
+       4 draws 0.005 M  desert / wild-near-joshua
+       4 draws 0.012 M  desert / solartower-block-far-kit-painted-far
+       4 draws 0.003 M  desert / base-far-kit-painted-far
+       4 draws 0.000 M  desert / needle-parapet-far-concrete
+       4 draws 0.068 M  road: the south loop
+       3 draws 0.026 M  desert / palm-leaf
+       3 draws 0.027 M  desert / tree-leaf
+       3 draws 0.016 M  desert / wild-near-creosote
+       3 draws 0.055 M  desert / wild-near-bursage
+       3 draws 0.001 M  desert / fence_far-painted
+       3 draws 0.004 M  desert / substation-kit-painted-far
+       3 draws 0.000 M  desert / gastown-kit-glow
+       3 draws 0.000 M  desert / gastown-stops-neon
+       3 draws 0.004 M  desert / base-far-kit-concrete-far
+       3 draws 0.001 M  desert / base-far-
+       3 draws 0.019 M  road: down the river
+g1-M: 2560x1440 at 2026-12-21T12:00:00, 14 installed cars, drawn at 2560x1440; open in 103.8 s
+  hub: median 4 p95 4.4 longest 6.2; lows 1% 5.67 (176/s) 0.1% 6.1 (164/s); script own 3.6 (with waiting 3.8, tick 0), card 3.99, browser 6.33: card and script, level; halves 4,4; 656 draws, 4.66 M; card load 100 % at 2782
+  gate: median 2.7 p95 3.9 longest 12.9; lows 1% 5.28 (189/s) 0.1% 9.1 (110/s); script own 2.5 (with waiting 2.6, tick 0), card 1.97, browser 1.94: script; halves 2.7,2.7; 534 draws, 4.29 M; card load 89 % at 2763
+  drive: median 3.5 p95 3.8 longest 5.7; lows 1% 5.05 (198/s) 0.1% 5.7 (175/s); script own 3.3 (with waiting 3.4, tick 0), card 3.03, browser 2.38: script and card, level; halves 3.5,3.5; 782 draws, 4.19 M; card load 94 % at 2760
+  hub: median 4 p95 4.4 longest 6; lows 1% 5.68 (176/s) 0.1% 5.95 (168/s); script own 3.5 (with waiting 3.9, tick 0), card 3.99, browser 6.32: card; halves 4,4; 656 draws, 4.66 M; card load 100 % at 2781
+  gate: median 2.7 p95 2.9 longest 4.9; lows 1% 3.81 (262/s) 0.1% 4.65 (215/s); script own 2.5 (with waiting 2.6, tick 0), card 1.97, browser 1.94: script; halves 2.7,2.7; 542 draws, 4.32 M; card load 92 % at 2760
+  drive: median 3.5 p95 3.7 longest 5.8; lows 1% 4.75 (211/s) 0.1% 5.7 (175/s); script own 3.3 (with waiting 3.4, tick 0), card 2.99, browser 2.36: script and card, level; halves 3.5,3.5; 782 draws, 4.19 M; card load 95 % at 2760
+  memory, open: page 2544 MB (its card 0), drawing process 6538 MB, card held by it 3112 MB, whole card 4034 MB; script heap 1669, pictures 1092, shapes 50
+  memory, end:  page 2752 MB (its card 0), drawing process 6734 MB, card held by it 3132 MB, whole card 4050 MB; script heap 1757
