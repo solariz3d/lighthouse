@@ -1,0 +1,32 @@
+{
+ "lap": "D849",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "c717cd887a483176b104f3f0463fb0eb9a580568"
+ },
+ "nodes": [
+  {
+   "id": "cdrive",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d849_cdrive_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d849-cdrive-B_2026-12-25.md",
+   "allow": [
+    "consonance/tools/*.js",
+    "consonance/GATES.md",
+    "consonance/tools/MAP.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
