@@ -10,6 +10,7 @@ const { HUB } = require('../../lib/standinhub.js');
 const bench = require('../../bench.js');
 const { sums } = require('./run.js');
 const flight = require('./flight.js');
+const { page } = require('./pretendcard.js');
 
 const P = project();
 process.env.CONSONANCE_HEAVY_RUN_TOKEN = 'check';   // a stand-in hub is no heavy run
@@ -115,7 +116,7 @@ test('cost-sheet: each thing costs what the stand-in makes it cost, in its own c
   assert.strictEqual(r.exit, 0, r.said); assert.strictEqual(r.rows, undefined);
   for (const p of [hub, map]) { assert.ok(near(of(p, 'garden').script, 3) && near(of(p, 'garden').card, 0), JSON.stringify(of(p, 'garden'))); assert.ok(near(of(p, 'area-dam').script, 0) && near(of(p, 'area-dam').card, 6), JSON.stringify(of(p, 'area-dam'))); assert.ok(near(of(p, 'land').whole, 3)); }
   assert.deepStrictEqual([of(hub, 'area-dam').draws, of(hub, 'area-dam').triangles], [1, 200]);
-  assert.deepStrictEqual(hub.missing.map((m) => m.id).sort(), ['field-off', 'mirror', 'reflections', 'rows-off', 'shade', 'shadows', 'smoothing', 'wild'], JSON.stringify(hub.missing));
+  assert.deepStrictEqual(hub.missing.map((m) => m.id).sort(), ['cars', 'field-off', 'mirror', 'reflections', 'roads', 'roadside', 'roof', 'rows-off', 'shade', 'shadows', 'shell', 'smoothing', 'wild'], JSON.stringify(hub.missing));
   assert.ok(hub.noiseOpenings && hub.noiseOpenings.whole < 1, JSON.stringify(hub.noiseOpenings)); assert.match(r.said, /## over the map/);
 });
 test('planted-cost: 10 ms planted in script and 10 on the card each come out in their own column', async () => {
@@ -168,6 +169,10 @@ test('a run stops itself, and its browser with it, within seconds of a watched p
     const pid = Number(said.match(/BROWSER (\d+)/)[1]), alive = () => { try { process.kill(pid, 0); return true; } catch (e) { if (e.code !== 'ESRCH') throw e; return false; } };
     for (const t = Date.now(); alive() && Date.now() - t < 5000;) await new Promise((r) => setTimeout(r, 100)); assert.ok(!alive(), 'its browser is gone');
   } finally { if (other) other.kill(); if (run.exitCode === null) run.kill(); }
+});
+test('memory-held: a buffer filled through its mapped range names the copy the page keeps', () => {
+  const p = page(); p.run('keep.a = new Float32Array(100000); keep.b = dev.createBuffer({ size: 400000, mappedAtCreation: true }); new Float32Array(keep.b.getMappedRange()).set(keep.a);');
+  const { card, page: arrays } = p.read(); assert.strictEqual(card.length, 1); assert.deepStrictEqual([card[0].bytes, card[0].kept], [400000, 400000]); assert.deepStrictEqual(Array.from(arrays, (x) => [x.bytes, x.onCard]), [[400000, true]]);
 });
 test('the figures: median, p95 and longest of a list, and an empty list has none', () => {
   assert.deepStrictEqual(sums([...Array(98).fill(5), 60, 70]), { frames: 100, median: 5, p95: 5, longest: 70, over: 2 });
