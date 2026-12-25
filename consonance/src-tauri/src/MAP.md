@@ -399,6 +399,8 @@ the answer to a specific failure, and the comment above the function usually nam
   was doing.
 - `consonance/benches/world/frame-times/felt.js` (D765): the hub's first minutes under a hand, every frame, causes taken away singly.
 - `consonance/benches/world/frame-times/felt.test.js` (D765): its arithmetic, no browser.
+- `consonance/benches/world/frame-times/shots.js` (D832): every idle shot timed by itself, by name, with its three lanes; the last one also beside our own work.
+- `consonance/benches/world/frame-times/shots.test.js` (D832): its sums, and how it reads the viewer's line.
 - `consonance/benches/world/green-jump/bench.json` (L403): the card: does one plant change in one frame as the camera draws away. `run.js`: the
   flight and its figures, one plant at a time.
 - `consonance/benches/world/green-jump/check.test.js` (L403): its check on the stand-in hub.
