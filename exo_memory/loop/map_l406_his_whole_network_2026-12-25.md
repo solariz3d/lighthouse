@@ -8,6 +8,16 @@
 - 00:42: "not just the blue circles, but the east and west roads"
 - 00:42: "they also need to connect to the rest of the network in ways its drawn"
 
+- **00:49, HIS YES, looking at the picture: "that artifact looks decent enough to clean up the flow of the roads and build it"**
+
+## The flow (his word; what it means in metres is my reading)
+**The green lines are his hand, not the road. Keep every bend, its order and every meeting point; take out the shake of the pen.** One bend runs into the next.
+- **Every curve eases in and out; no straight meets an arc at once, no two pieces of a line meet in a corner.** Figures by class, in `research/roads_for_real_cars_2026-12-24/02_geometry_for_speed.md:396-407`: along a rim class B (radius 140 m at least, 180 to 300 to aim for, easing 50 to 60 m); a climb class C (50 to 90 m, hairpins 14 to 15 m, easing 30 to 40 m); the flat roads A or B. Rule 7 at :425.
+- `:369`: "Long flowing curves fit to the topography are preferable to long tangents which slash artificially across the land." His own rule from the drift track, 12-24 11:04: "dont go off my strict drawing for it, refine it where it makes sense"; 12:05: "some of the track isnt like smooth from the concept". Not too even either, 11:0x: "its too organized".
+- **Where two roads meet it is one place:** same height, the tar runs through, and the side road comes in on a curve or square, never as a stub beside it.
+- **Built roads that break the flow where the new ones join** (seen on the picture, mine to say, his to overrule): the north-east road's two hard corners south of 4, and the zigzag of the north descent's lower half above 2. Smooth them in the same bake if the rock allows.
+- Each seat lays its cleaned line over the picture before it touches rock and posts the path; I put it on his page. Nobody waits for a yes on it.
+
 **What he will see:** he can lay his drawing over the hub and follow any line of it with a car, from one road on to the next, wherever two of his lines touch.
 
 ## READ FIRST
