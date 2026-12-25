@@ -501,7 +501,7 @@ function looseWhy(t, folder, lap, locks) {
 /** The plan: every candidate of every class, what would happen to it, and what is kept and why. Changes nothing. */
 function plan(opts = {}) {
   const o = { ...defaults(), ...opts }, now = o.now !== undefined ? o.now : Date.now();
-  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [], f: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {}, f: {} }, strays: [], ignored: [], odd: [], unmatched: {}, notes: [], held: [], idle: [], unlapped: [], archive: [], archiveKept: {}, ours: [] };
+  const out = { at: new Date(now).toISOString(), classes: { a: [], b: [], c: [], d: [], e: [], f: [] }, kept: { a: {}, b: {}, c: {}, d: {}, e: {}, f: {} }, strays: [], ignored: [], odd: [], locked: null, unmatched: {}, notes: [], held: [], idle: [], unlapped: [], archive: [], archiveKept: {}, ours: [] };
   const keep = (cls, why, p) => { (out.kept[cls][why] = out.kept[cls][why] || []).push(p); };
   // L363 C: asked last, of a candidate every other rule would act on, so `held` lists exactly what a hold saved
   const onHold = (cls, p) => { const h = holdOf(p); if (!h) return false; keep(cls, 'a hold', p); out.held.push({ cls, path: p, why: h.why, lap: h.lap, where: h.where }); return true; };
@@ -563,6 +563,7 @@ function plan(opts = {}) {
 
   // (e) WORKTREE REMOVED: the worktree itself. The cheap questions first: git status and the walk of its files are asked only of what is left.
   const locks = heldLocks(o), roots = standingRoots(o);
+  if (locks.untreed) out.locked = 'a heavy-run lock records no tree';   // what this plan saw when it decided, not what stands when its list is written
   let used = null;
   const uses = () => (used = used || (o.paneText ? { text: slashes(o.paneText()), unread: null } : paneUses(o.claudeProjects, o.claudeAttic, now)));
   const owned = ownedFolders(o.worktreesDirs || (o.worktreesDir ? [o.worktreesDir] : []), out.notes, roots);
@@ -665,7 +666,7 @@ function plan(opts = {}) {
   // THE ARCHIVE: moved, never deleted
   let not = archiveNot(o), room = 0, carries = '';
   if (!not) try { room = freeBytes(o, o.archiveRoot) - ARCHIVE_ROOM; carries = carryText(o.exo); } catch (e) { not = e.message; }
-  if (not) out.notes.push('the archive is not run: ' + not);
+  if (not) { out.notes.push('the archive is not run: ' + not); if (/heavy-run\.hold/.test(not)) out.locked = out.locked || 'heavy-run.hold stands'; }
   else {
     const consider = (d, kind, name, idle, to) => {
       const s = look(d); let git = null;
@@ -715,7 +716,7 @@ function firstNight(p, opts = {}) {
 /** The whole list: what goes, where to, how much, and what stays and why. */
 function listOf(p, opts = {}) {
   const o = { ...defaults(), ...opts }, g = (x) => +gb(x.bytes), idle = (x) => Math.floor((Date.parse(p.at) - x.newest) / DAY), sum = (xs) => +gb(xs.reduce((a, x) => a + x.bytes, 0));
-  return { at: p.at, locked: lockedOut(o), scratch: o.scratchDir, archive: o.archiveRoot, owned: o.worktreesDirs || [o.worktreesDir], free_gb: o.scratchDir ? +gb(freeBytes(o, o.scratchDir)) : null,
+  return { at: p.at, locked: p.locked || null, scratch: o.scratchDir, archive: o.archiveRoot, owned: o.worktreesDirs || [o.worktreesDir], free_gb: o.scratchDir ? +gb(freeBytes(o, o.scratchDir)) : null,
     sums: { remove_worktrees: { n: p.classes.e.length, gb: sum(p.classes.e) }, remove_builds: { n: p.classes.d.length, gb: sum(p.classes.d) }, move: { n: p.archive.length, gb: sum(p.archive) }, other: Object.fromEntries(['a', 'b', 'c', 'f'].map((k) => [k, { n: p.classes[k].length, gb: sum(p.classes[k]) }])) },
     remove_worktrees: p.classes.e.map((x) => ({ path: x.path, gb: g(x), idle_days: idle(x), head: x.head, repo: x.main })), remove_builds: p.classes.d.map((x) => ({ path: x.path, gb: g(x), idle_days: idle(x) })),
     move: p.archive.map((x) => ({ path: x.path, to: x.to, gb: g(x), idle_days: idle(x) })),

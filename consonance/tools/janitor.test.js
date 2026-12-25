@@ -1690,7 +1690,8 @@ test('D849 until the list is read nothing under the scratch root goes and nothin
 test('D849 a list made while a lock says nothing is no list: it says so and cannot be marked read', () => {
   const s = scratchBox(); try {
     const l = lockFile(s, {}), f = J.writeList(J.plan(s.p()), s.p()); assert.match(JSON.parse(fs.readFileSync(f, 'utf8')).locked, /records no tree/); assert.throws(() => J.markRead('librarian', s.p()), /shows nothing/); assert.equal(J.wasRead(s.p()), false);
-    fs.rmSync(l); J.writeList(J.plan(s.p()), s.p()); J.markRead('librarian', s.p()); assert.equal(J.wasRead(s.p()), true);
+    fs.rmSync(l); const p = J.plan(s.p()); lockFile(s, {}); J.writeList(p, s.p()); J.markRead('librarian', s.p()); assert.equal(J.wasRead(s.p()), true, 'a lock that came after the plan had decided changes nothing in it');
+    const hold = put(path.join(s.data, 'heavy-run.hold'), '{}'); J.writeList(J.plan(s.p()), s.p()); fs.rmSync(hold); assert.throws(() => J.markRead('librarian', s.p()), /shows nothing/);
   } finally { scratch.rm(s.root); }
 });
 test('D849 in the scratch root: uncommitted, untracked and unlanded work stays, and a worktree with a junction in it stays with what the junction points to', () => {

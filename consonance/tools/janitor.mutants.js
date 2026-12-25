@@ -222,7 +222,7 @@ const MUTANTS = [
   ['D849 the first night does not wait to be read', SRC, 'if (wasRead(o)) return { plan: p, waiting: null };', 'return { plan: p, waiting: null };'],
   ['D849 a mark for another archive counts', SRC, ' && norm(m.archive) === norm(o.archiveRoot)', ''],
   ['D849 a list made while a lock says nothing can be marked read', SRC, "if (l.locked) throw", 'if (false) throw'],
-  ['D849 a list made while a lock says nothing does not say so', SRC, 'locked: lockedOut(o),', 'locked: null,'],
+  ['D849 a list made while a lock says nothing does not say so', SRC, 'locked: p.locked || null,', 'locked: null,'],
   ['D849 a night that did nothing says nothing', SRC, "(did ? null : still ?", '(did || still ? null : still ?'],
   ['D849 the time for taking worktrees away has no end', SRC, '- o.began > REMOVE_TIME)', '- o.began > Infinity)'],
   ['D849 a folder of the keeper\'s can be owned', SRC, 'if (FORBIDDEN.some((re) => re.test(r)))', 'if (false)'],
