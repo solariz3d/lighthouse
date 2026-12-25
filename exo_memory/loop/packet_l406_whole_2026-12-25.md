@@ -18,6 +18,9 @@ SPLIT: tonight, all at once. Speed (graph L406): E the trace, alone on the machi
 **Wrong if** he opens it and the car still catches while the places come in; or the pulse is there and our figures say it is gone.
 
 ## Known
+- **Added 01:33: O's branch does not mend the pulse,** and says so. What it brings: after a stop the world no longer jumps by the stop's whole length. The even step was tried, made it worse, and is out again. So the pulse is still open, and your report says it is.
+- **One run for the pulse, inside your quiet block:** O's runs stood beside the suite and the bakes, at 48 to 64 frames a second, so nobody has seen this laptop's idle loop alone yet. Run O's `world/frame-times/even.js` once on the idle loop (branch `o-l406-rec`; its `--replay` gives the held step's figures from the same frames without a browser). A beat with a period, or none: either is an answer.
+- **Mind the bench's own hand:** `even.js:165-167` asks the page how it stands once a second. O found a beat of exactly one second in the idle loop's frame time and left the cause open. Leave the page alone while it records before you call that beat the hub's.
 - Join without main in it: with main merged, `CHANGELOG.md` stands outside the graph's list and the gate goes red. If main has moved (the early train), time a local join with main and name that commit in the hand-back.
 - Harmonia lands what you hand on, builds and installs it. The last install of the night is about 07:00.
 
