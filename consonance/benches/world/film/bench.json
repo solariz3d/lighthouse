@@ -15,6 +15,14 @@
     "eyes": {
       "what": "one camera or more, as map-stills takes them, with ; between them: x,z,up to x,z,up, or <place> x,z,up to <place> x,z,up, or <road> @ <metres> [back] [ahead <metres>]; a name: before it, lens <mm> after it. One film for each"
     },
+    "idle": {
+      "what": "the hub's own idle shots instead of eyes, as they run through its director: names or families (car, cars, inside, hub, world) with commas (or ; where a name has a comma of its own), or far, all those out on the land; ! before one leaves it out. Counts what flickers and what comes in, in each",
+      "default": ""
+    },
+    "part": {
+      "what": "with idle: which part of them, like 2/4, for runs one after another",
+      "default": "1/1"
+    },
     "walk": {
       "what": "yes: the camera walks from the first eye through the others to the last, in the seconds given, one film. no: one film from each eye, standing",
       "default": "no"
@@ -93,6 +101,17 @@
         "areas": "pendulum"
       },
       "job": "p-l406-pendulum-O_2026-12-25.md: does the sand tell the hours"
+    },
+    {
+      "id": "idle-shots",
+      "what": "the far idle shots by night, each as it runs, and what flickers or comes in while it does",
+      "set": {
+        "checkout": "worktree",
+        "idle": "far",
+        "light": "night",
+        "fps": "8"
+      },
+      "job": "p-d818-shots-A_2026-12-25.md: things flickered and came in in the far shots"
     }
   ]
 }
