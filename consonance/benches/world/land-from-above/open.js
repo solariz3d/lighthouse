@@ -23,12 +23,12 @@ const load = (file) => import(pathToFileURL(file).href + '?at=' + fs.statSync(fi
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const isDir = (d) => fs.existsSync(d) && fs.statSync(d).isDirectory();
 
-/** The pressed heights in a folder: two halves, or the one file older checkouts have. */
+/** The pressed heights in a folder: land_1.bin, land_2.bin and as many more as the bake was cut into, or the one file older checkouts have. */
 function readBin(dir) {
-  const halves = ['land_1.bin', 'land_2.bin'], there = halves.filter((n) => fs.existsSync(path.join(dir, n)));
+  const is = (n) => fs.existsSync(path.join(dir, n)), halves = ['land_1.bin', 'land_2.bin'], there = halves.filter(is); for (let k = 3; is(`land_${k}.bin`); k++) halves.push(`land_${k}.bin`);
   const names = there.length ? halves : ['land.bin'];
   for (const n of names) if (!fs.existsSync(path.join(dir, n))) throw refuse('there is no land in ' + dir + ': ' + (there.length ? n + ' is missing beside ' + there[0] : 'it needs land_1.bin and land_2.bin'));
-  let raw; try { raw = zlib.gunzipSync(Buffer.concat(names.map((n) => fs.readFileSync(path.join(dir, n))))); } catch (e) { throw refuse('the land in ' + dir + ' is spoiled, or its halves are not of one bake: ' + e.message); }
+  let raw; try { raw = zlib.gunzipSync(Buffer.concat(names.map((n) => fs.readFileSync(path.join(dir, n))))); } catch (e) { throw refuse('the land in ' + dir + ' is spoiled, or its parts are not of one bake: ' + e.message); }
   return raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length);
 }
 
