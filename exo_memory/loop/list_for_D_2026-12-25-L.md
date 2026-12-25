@@ -2,6 +2,15 @@
 
 The night's handoff takes its rows from here. A row leaves when L finishes it tonight.
 
+## Held against the build he flies, f295b6dd (librarian, D, 09:1x; by its CHANGELOG and `git rev-list main..<branch>`)
+
+HIS, 09:07: "pretty sure the choose environment is already in" · "like please get current and in the know". He was right: I read rows as open that were done. **This block goes before any row below.**
+
+**IN the build, no longer open:** the environment chooser (16) · the pendulum (25) · the Well, the Ears, the listening place (15, 28) · Oscar's Way and Papa's Road (14) · the north half of the rim road (11, 26) · the aqueduct through to the hub (22) · weathered far roads, yellow middle line (32) · two junctions (23) · each car's own start.
+**BUILT, on a branch, not in:** the panel (0e) `lib-d816-panel-solid` · nine junctions (20, 30, 35) `l/b-l406-meet1`, `l/p-l406-meet2` · Main Street, hotel, bank (3, 34) `l/o-l406-town` · Classic, Modern, Active (7) `l/p-l406-carlist`: only Classic starts, never tried in the game, Rust not compiled · Add environment from Blender (27) `l/b-l406-own-environments`: wants one real Blender file through the app · the south rim's two bridges, drawn (31).
+**IN WORK today:** 0, 0b, 0c, 0d, 0f, the saloon (34).
+**NOT begun:** the protos' hub (38), the desert floor (37), wider roads (20), the world in Assetto (4).
+
 **First, with the next change of the land (06:44):** the new north rim's way in from the west rim moves some 350 m up, to about (5358, -1259), 442 m of new road; the west rim's own crest hides the cars where it is now. Alpha measured it: `handback/p-l406-rimbuild-A_2026-12-25.md` on a-l406-rec. In the same change, the bank at the spur road and the two mouths on the mountain road: `research/where_a_road_belongs_2026-12-25.md`, the table.
 
 1. **The slow pulse: DROPPED at his word.** HIS, 01:40: "it was like, half second ish, but bro, we are chasing shadows with that just make it run better, then i will test on laptop". No run, no bench and no held step for it, on L or on D. The work is speed. It is not mended, and nobody tells him it is. What O found stays in `handback/p-l406-steady-O_2026-12-25.md`.
