@@ -1,0 +1,6 @@
+  hub: median 4.5 p95 4.8 longest 6.4; lows 1% 5.31 (188/s) 0.1% 6.1 (164/s); script own 4.1 (with waiting 4.3, tick 0), card 4.75, browser 6.88: card; halves 4.5,4.5; 765 draws, 5.31 M; card load 100 % at 2782
+  drift: median 1.7 p95 1.9 longest 3.7; lows 1% 2.58 (388/s) 0.1% 3.2 (313/s); script own 1.6 (with waiting 1.7, tick 0), card 0.89, browser 1.32: script; halves 1.7,1.7; 204 draws, 1.67 M; card load 79 % at 2752
+  hall: median 1.3 p95 1.5 longest 3.7; lows 1% 2.15 (465/s) 0.1% 3.25 (308/s); script own 1.2 (with waiting 1.3, tick 0), card 1.06, browser 2.06: script; halves 1.3,1.3; 101 draws, 1.33 M; card load 99 % at 2722
+  drift: median 1.5 p95 2.3 longest 23.2; lows 1% 5.62 (178/s) 0.1% 10.66 (94/s); script own 1.2 (with waiting 1.4, tick 0), card 1.04, browser 1.77: the browser between them (script the longer); halves 1.5,1.4; 1024 draws, 4.43 M; card load 89 % at 2736
+  drift, again: median 1.5 p95 2.2 longest 12.1; lows 1% 4.6 (217/s) 0.1% 7.38 (136/s); script own 1.2 (with waiting 1.4, tick 0), card 1.04, browser 1.76: the browser between them (script the longer); halves 1.5,1.4; 1024 draws, 4.43 M; card load 91 % at 2740
+ended by its own clock

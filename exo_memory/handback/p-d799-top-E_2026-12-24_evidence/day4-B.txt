@@ -1,0 +1,10 @@
+day4-B: 2560x1440 at 2026-12-21T12:00:00, 14 installed cars, drawn at 2560x1440; open in 139.6 s
+  hub: median 4.5 p95 5.3 longest 8.3; lows 1% 6.97 (143/s) 0.1% 7.8 (128/s); script own 3.8 (with waiting 4.4, tick 0), card 4.8, browser 7.32: card; halves 4.5,4.5; 765 draws, 5.31 M; card load 100 % at 2782
+  gate: median 3.2 p95 3.5 longest 5.7; lows 1% 4.88 (205/s) 0.1% 5.6 (179/s); script own 3.1 (with waiting 3.2, tick 0), card 2.39, browser 2.19: script; halves 3.2,3.3; 697 draws, 4.54 M; card load 85 % at 2772
+  drive: median 4.9 p95 7.7 longest 12.8; lows 1% 11.1 (90/s) 0.1% 12.8 (78/s); script own 4.7 (with waiting 4.9, tick 0), card 3.35, browser 3.13: script; halves 4.9,5; 1180 draws, 5.90 M; card load 70 % at 2794
+  town: median 2 p95 2.8 longest 4.5; lows 1% 3.46 (289/s) 0.1% 4.27 (234/s); script own 1.7 (with waiting 1.8, tick 0), card 2.02, browser 3.34: card; halves 1.9,2; 317 draws, 2.47 M; card load 99 % at 2715
+  circuit: median 3 p95 3.2 longest 5; lows 1% 3.95 (253/s) 0.1% 4.85 (206/s); script own 2.8 (with waiting 2.9, tick 0), card 0.95, browser 2: script; halves 3,3; 584 draws, 1.73 M; card load 48 % at 2790
+  needle: median 3.5 p95 3.7 longest 6; lows 1% 4.92 (203/s) 0.1% 5.85 (171/s); script own 3.3 (with waiting 3.4, tick 0), card 1.24, browser 2.3: script; halves 3.5,3.5; 711 draws, 2.47 M; card load 49 % at 2785
+  hub: median 4.5 p95 5 longest 6.8; lows 1% 6.07 (165/s) 0.1% 6.7 (149/s); script own 4 (with waiting 4.3, tick 0), card 4.71, browser 7.09: card; halves 4.5,4.4; 765 draws, 5.32 M; card load 100 % at 2782
+  memory, open: page 2329 MB (its card 0), drawing process 6328 MB, card held by it 3273 MB, whole card 4183 MB; script heap 1631, pictures 1115, shapes 50
+  memory, end:  page 2608 MB (its card 0), drawing process 6813 MB, card held by it 3428 MB, whole card 4395 MB; script heap 1781

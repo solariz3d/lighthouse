@@ -11,7 +11,9 @@
  * the frames, and the frames under its bursts are set against the rest.
  *
  *   node tour.js --hub <checkout> --out <folder> [--cars-from <game folder>] [--window 2560x1440] [--clock 2026-12-21T12:00:00] [--slow 4] [--app consonance]
- *                [--places hub,gate,drive,town,circuit] [--lines walk,road,road,lap] [--plant 3] [--name day]
+ *                [--places hub,gate,drive,town,circuit,needle,drift,hall] [--lines walk,road,road,lap,drift] [--list yes] [--off part;part] [--plant 3] [--name day]
+ *   --list yes: at each place, the draws of one frame by the part that makes them. --off "part;part": each a pattern for the names --list says; the place timed with that
+ *   part hidden, then whole again
  *   --slow: the page's thread slowed so many times (the browser's own); --plant: ms of waiting put in every frame's script at the first place, which must show
  * Take the exclusive hold round it (heavy-run.js). It ends itself. Cars are said by number only. */
 const fs = require('fs');
@@ -48,14 +50,18 @@ function beside(cpu, frames, least = 60) {
 // ---- where the camera goes: the checkout's own roads ----
 const eyeAt = (x, z, up, tx, tz, tup) => ({ x, z, up, tx, tz, tup });
 const HELD = { hub: { what: "the hub's own camera" }, gate: { what: 'stepping out of the gate', eye: eyeAt(-15, 56, 1.65, -48.1, 179.7, 11) }, drive: { what: 'the drive to the Ring, at a seat', eye: eyeAt(-81.7, 294.9, 1.6, -48.1, 179.7, 11) },
-  town: { what: 'the town, its main street', road: 'town, main street', from: 25, up: 1.65 }, circuit: { what: 'the race circuit, the grid', lap: 13400, up: 1.2 }, needle: { what: 'the race circuit, in the Needle', lap: 7640, up: 1.2 } };
+  town: { what: 'the town, its main street', road: 'town, main street', from: 25, up: 1.65 }, circuit: { what: 'the race circuit, the grid', lap: 13400, up: 1.2 }, needle: { what: 'the race circuit, in the Needle', lap: 7640, up: 1.2 },
+  drift: { what: 'the drift track, the start of its lap', drift: () => 0, up: 1.2 }, hall: { what: 'the drift track, the way into its Hall', drift: (D) => D.hall - 40, up: 1.2 } };
 async function linesOf(root) {
   const mod = (f) => import(pathToFileURL(path.join(root, 'app/home/world/outside', f)).href), [N, C, R, G] = await Promise.all(['network.js', 'circuit_line.js', 'roadline.js', 'ring_line.js'].map(mod));
   const lap = C.layCircuit(R.layRoad), road = (n) => { const r = N.ROADS.find((x) => x.name === n); if (!r) throw new Error('no road ' + n); return { p: r.p, y: r.y }; }, ring = { p: G.RING.p, y: G.RING.y };
   const deg = ([x, z]) => Math.atan2(z, x) * 180 / Math.PI, near = (b) => ring.p.reduce((m, q, i) => (Math.abs(deg(q) - b) < Math.abs(deg(ring.p[m]) - b) ? i : m), 0), i0 = near(-20), up = deg(ring.p[(i0 + 5) % ring.p.length]) > deg(ring.p[i0]) ? 1 : -1, round = Array.from({ length: ring.p.length }, (_, k) => (i0 + up * k + ring.p.length * 2) % ring.p.length);
+  const F = path.join(root, 'app/home/world/outside/drift_line.js'), D = fs.existsSync(F) ? await import(pathToFileURL(F).href) : null, dl = D && D.WAYS.find((w) => w.name === 'the lap');   // not every checkout has a drift track
+  const drift = dl && { p: dl.p, y: dl.y, s: dl.s, hall: dl.s[dl.p.reduce((m, q, i) => (Math.hypot(q[0] - D.HALL.x, q[1] - D.HALL.z) < Math.hypot(dl.p[m][0] - D.HALL.x, dl.p[m][1] - D.HALL.z) ? i : m), 0)] };
   const drive = road('the drive'), walk = { p: [[-4, 14], [-8, 30], ...drive.p], y: [0, 0, ...(drive.y || drive.p.map(() => null))] };
-  return { lap, road, LINES: { walk: { what: 'a walk from the cars out by the gate and down the drive', speed: 4.2, up: 1.65, seconds: 30, line: walk }, road: { what: 'a drive on the main road, past the station and the town', speed: 80, up: 1.2, seconds: 45, line: { p: round.map((i) => ring.p[i]), y: ring.y ? round.map((i) => ring.y[i]) : null } },
-    lap: { what: 'a drive on the race circuit', speed: 80, up: 1.2, seconds: 40, line: { p: lap.p, y: lap.y } } } };
+  return { lap, drift, road, LINES: { walk: { what: 'a walk from the cars out by the gate and down the drive', speed: 4.2, up: 1.65, seconds: 30, line: walk }, road: { what: 'a drive on the main road, past the station and the town', speed: 80, up: 1.2, seconds: 45, line: { p: round.map((i) => ring.p[i]), y: ring.y ? round.map((i) => ring.y[i]) : null } },
+    lap: { what: 'a drive on the race circuit', speed: 80, up: 1.2, seconds: 40, line: { p: lap.p, y: lap.y } },
+    ...(drift ? { drift: { what: 'a drive on the drift track', speed: 25, up: 1.2, seconds: 40, line: { p: drift.p, y: drift.y } } } : {}) } };
 }
 
 // ---- in the page ----
@@ -75,6 +81,13 @@ function install() {
   T.end = async () => { const r = rows; rows = null; if (asked) await asked; card += await read(); const i = R.info.render; return { rows: r, card: clock && r.length ? card / r.length : null, draws: i.drawCalls, tris: i.triangles }; };
   T.go = async (l, seconds) => { line = { ...l, L: made(l.line) }; begun = performance.now(); await nap(seconds * 1000); line = null; };
   T.head = (l) => { const L = made(l.line), a = along(L, 0), b = along(L, 5); pose({ ...a, up: l.up, tx: b.x, tz: b.z, ty: b.y, tup: l.up * 0.9 }); };
+  // which part a drawn thing belongs to: the road it is of, else its group under the scene and its own name, each without its numbers
+  const plain = (n) => (n || '').replace(/[-_]?-?\d+(\.\d+)?(_-?\d+)*/g, ''), partOf = (o) => { if (o.userData && o.userData.road) return 'road: ' + o.userData.road; const up = []; for (let p = o; p && p.type !== 'Scene'; p = p.parent) if (p.name) up.push(plain(p.name)); return [...new Set([up[up.length - 1] || '(no name)', up[0] || ''])].filter(Boolean).join(' / '); };
+  // every draw of one frame, by part: { part: [draws, triangles] }, and each thing drawn by its own name
+  T.list = () => new Promise((done, fail) => { const B = R.backend, draw = B.draw, parts = {}, names = {}; let frames = 0; const told = window.__told;
+    B.draw = function (ro, ...rest) { if (frames === 1) { const o = ro.object, k = partOf(o), g = ro.geometry, n = ((g.index || g.attributes.position || { count: 0 }).count / 3) * (o.isInstancedMesh ? o.count : 1), a = parts[k] || (parts[k] = [0, 0]); a[0]++; a[1] += n; const own = (o.name || '') + ' | ' + k; names[own] = (names[own] || 0) + 1; } return draw.call(this, ro, ...rest); };
+    window.__told = (fr) => { told(fr); if (++frames === 2) { B.draw = draw; window.__told = told; done({ parts, names }); } }; setTimeout(() => { B.draw = draw; window.__told = told; fail(new Error('no frame was drawn to list')); }, 5000); });
+  let hidden = null; T.off = (re) => { if (hidden) { for (const [o, m] of hidden) o.layers.mask = m; hidden = null; } if (!re) return 0; const x = new RegExp(re); hidden = []; W.scene.traverse((o) => { if ((o.isMesh || o.isLine || o.isPoints || o.isSprite) && x.test((o.name || '') + ' | ' + partOf(o))) { hidden.push([o, o.layers.mask]); o.layers.mask = 0; } }); return hidden.length; };
   T.what = () => { const s = W.stats(); return { cars: s.loaded, texMB: s.texMB, geoMB: s.geoMB, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : null, buffer: [R.domElement.width, R.domElement.height], origin: performance.timeOrigin }; };
   return { clock };
 }
@@ -96,11 +109,12 @@ function watchApp(name) {
 }
 function watchCard() { const c = spawn('nvidia-smi', ['--query-gpu=utilization.gpu,clocks.sm', '--format=csv,noheader,nounits', '-lms', '500'], { windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }), seen = []; c.on('error', () => {}); c.stdout.on('data', (b) => { for (const l of String(b).trim().split(/\r?\n/)) { const [u, m] = l.split(', ').map(Number); if (Number.isFinite(u) && Number.isFinite(m)) seen.push([Date.now(), u, m]); } }); return { of: (a, b) => { const s = seen.filter((x) => x[0] >= a && x[0] <= b); return s.length ? { load: Math.round(mean(s.map((x) => x[1]))), mhz: Math.round(mean(s.map((x) => x[2]))) } : null; }, end: () => c.kill() }; }
 
-async function tour({ root, out, ac = '', window: win = '2560x1440', clock = '2026-12-21T12:00:00', slow = 1, app = '', places, lines, plant = 0, name = 'tour', log = console.log }) {
+async function tour({ root, out, ac = '', window: win = '2560x1440', clock = '2026-12-21T12:00:00', slow = 1, app = '', places, lines, list = false, off = [], plant = 0, name = 'tour', log = console.log }) {
   const { openHub } = require('../../lib/hubworld.js'), { looksOf } = require('./opening.js'), on = his(); if (on.length) throw new Error(on.join(' and ') + ' is running: not now');
   fs.mkdirSync(out, { recursive: true }); const W = await linesOf(root), P = places.map((id) => { const h = HELD[id]; if (!h) throw new Error('places are ' + Object.keys(HELD).join(', ')); let eye = h.eye || null;
     if (h.road) { const r = W.road(h.road), i = Math.min(h.from, r.p.length - 8), q = r.p[Math.max(0, r.p.length > 30 ? i : 2)], t = r.p[r.p.length - 1]; eye = eyeAt(q[0], q[1], h.up, t[0], t[1], h.up); }
-    if (h.lap) { const L = W.lap, k = (m) => { const g = L.s.findIndex((s) => s >= m); return g < 0 ? L.p.length - 1 : g; }, i = k(h.lap), j = k(h.lap + 60); eye = { ...eyeAt(L.p[i][0], L.p[i][1], h.up, L.p[j][0], L.p[j][1], h.up), y: L.y[i], ty: L.y[j] }; } return { id, what: h.what, eye }; });
+    if (h.drift && !W.drift) throw new Error('this checkout has no drift track');
+    if (h.lap || h.drift) { const L = h.drift ? W.drift : W.lap, from = h.drift ? Math.max(0, h.drift(L)) : h.lap, k = (m) => { const g = L.s.findIndex((s) => s >= m); return g < 0 ? L.p.length - 1 : g; }, i = k(from), j = k(from + (h.drift ? 30 : 60)); eye = { ...eyeAt(L.p[i][0], L.p[i][1], h.up, L.p[j][0], L.p[j][1], h.up), y: L.y[i], ty: L.y[j] }; } return { id, what: h.what, eye }; });
   for (const l of lines) if (!W.LINES[l]) throw new Error('lines are ' + Object.keys(W.LINES).join(', '));
   const kill = setTimeout(() => { log('ended by its own clock'); process.exit(3); }, END), card = watchCard(), appEnd = app ? watchApp(app) : null, t00 = Date.now(); let hub = null, stopped = '';
   const watch = setInterval(() => { const o = his(); if (o.length) { stopped = o.join(' and ') + ' was opened: stopped, no figure from this run'; log(stopped); (hub ? hub.close() : Promise.resolve()).finally(() => process.exit(4)); } }, 10000);
@@ -115,6 +129,9 @@ async function tour({ root, out, ac = '', window: win = '2560x1440', clock = '20
     let planted = null; for (const p of P) { const settled = await pg.evaluate((e) => window.__tour.hold(e), p.eye); await new Promise((r) => setTimeout(r, SETTLE)); await spell(p.id, p.what, () => new Promise((r) => setTimeout(r, SPELL)), { settled });
       await page.send('Profiler.enable'); await page.send('Profiler.setSamplingInterval', { interval: 500 }); await page.send('Profiler.start'); await new Promise((r) => setTimeout(r, 1500)); const { profile } = await page.send('Profiler.stop'); await page.send('Profiler.disable'); spells[spells.length - 1].top = topOf(profile);
       fs.writeFileSync(path.join(out, `${name}-${p.id}.jpg`), await pg.screenshot({ type: 'jpeg', quality: 80 }));
+      if (list) { const l = spells[spells.length - 1].list = await pg.evaluate(() => window.__tour.list()); Object.entries(l.parts).sort((a, b) => b[1][0] - a[1][0]).slice(0, 40).forEach(([k, v]) => log(`    ${String(v[0]).padStart(4)} draws ${(v[1] / 1e6).toFixed(3)} M  ${k}`)); }
+      // a part hidden, and the whole again after it, so every hidden spell has a whole one on either side
+      for (const [i, x] of off.entries()) for (const re of [x, '']) { const n = await pg.evaluate((r) => window.__tour.off(r), re); if (re && !n) throw new Error('nothing is named like ' + re); await new Promise((r) => setTimeout(r, SETTLE)); await spell(re ? `${p.id}, without ${re}` : `${p.id}, whole ${i + 2}`, p.what, () => new Promise((r) => setTimeout(r, SPELL)), re ? { hidden: n } : {}); }
       if (plant && p === P[0]) { await pg.evaluate((e, ms) => { window.__plant = ms; return window.__tour.hold(e); }, p.eye, plant); await new Promise((r) => setTimeout(r, SETTLE)); const f = await spell(p.id + ', planted', plant + ' ms planted in script', () => new Promise((r) => setTimeout(r, SPELL))); await pg.evaluate(() => { window.__plant = 0; }); const b = spells[0]; planted = { ms: plant, frame: r2(f.median - b.median), scriptOwn: r2(f.scriptOwn - b.scriptOwn) }; planted.ok = Math.abs(planted.scriptOwn - plant) <= 0.25 * plant; } }
     for (let i = 0; i < lines.length; i++) { const id = lines[i], l = W.LINES[id], again = lines.slice(0, i).includes(id); await pg.evaluate((l) => { window.__tour.head(l); }, l); await new Promise((r) => setTimeout(r, SETTLE)); await spell(id + (again ? ', again' : ''), l.what, () => pg.evaluate((l) => window.__tour.go(l, l.seconds), l)); }
     if (P.length && lines.length) { await pg.evaluate((e) => window.__tour.hold(e), P[0].eye); await new Promise((r) => setTimeout(r, SETTLE)); await spell(P[0].id + ', at the end', P[0].what + ', after the rest', () => new Promise((r) => setTimeout(r, SPELL))); }
@@ -133,5 +150,5 @@ function textOf(r) { const m = (x) => `page ${x.page.privateMB} MB (its card ${x
 module.exports = { figures, low, limitOf, beside, tour, HELD, linesOf };
 
 if (require.main === module) { const a = process.argv.slice(2), arg = (n, d = '') => { const i = a.indexOf('--' + n); return i < 0 ? d : a[i + 1]; }, list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
-  tour({ root: path.resolve(arg('hub')), out: path.resolve(arg('out')), ac: arg('cars-from'), window: arg('window', '2560x1440'), clock: arg('clock', '2026-12-21T12:00:00'), slow: Number(arg('slow', '1')), app: arg('app'), places: list(arg('places', 'hub,gate,drive,town,circuit,needle')), lines: list(arg('lines', 'walk,road')), plant: Number(arg('plant', '0')), name: arg('name', 'tour') })
+  tour({ root: path.resolve(arg('hub')), out: path.resolve(arg('out')), ac: arg('cars-from'), window: arg('window', '2560x1440'), clock: arg('clock', '2026-12-21T12:00:00'), slow: Number(arg('slow', '1')), app: arg('app'), places: list(arg('places', 'hub,gate,drive,town,circuit,needle')), lines: list(arg('lines', 'walk,road')), list: arg('list') === 'yes', off: arg('off').split(';').map((x) => x.trim()).filter(Boolean), plant: Number(arg('plant', '0')), name: arg('name', 'tour') })
     .then((r) => process.exit(r.errors.length || (r.planted && !r.planted.ok) ? 1 : 0), (e) => { console.error(e); process.exit(1); }); }
