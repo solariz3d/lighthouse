@@ -10,7 +10,7 @@ const { openLand, readLines, readJson, lineOf, pointAt, walk, nearLine, dist } =
 const { grid, light, shoot, save } = require('./picture.js');
 
 const OWN = {   // the settings each job reads; any other is refused, so a wrong hope is seen at once
-  heights: ['box', 'step'], profile: ['lines', 'line', 'smooth', 'every', 'side', 'above'], flood: ['lines', 'walls', 'smooth', 'climb', 'cell', 'from'],
+  heights: ['box', 'step'], profile: ['lines', 'line', 'smooth', 'every', 'side', 'above'], flood: ['lines', 'walls', 'smooth', 'climb', 'cell', 'from', 'least'],
   picture: ['box', 'step', 'lines', 'line', 'over', 'smooth', 'eye', 'lens', 'size', 'marks'], fit: ['drawn'],
   sight: ['lines', 'line', 'smooth', 'every', 'sees', 'up', 'aside', 'within'],
 };
@@ -102,6 +102,26 @@ function profile({ inputs, world, out, log }) {
 }
 
 // ---- flood ----
+/** Where a flood that gets out is shut with the least rock: the smallest cut between the ground round the roads and the land's edge. A step costs what the rock on its far side
+ * would have to rise, so it goes along brinks that nearly hold and over narrow necks, and never within least metres of a road. (Dinic's flow, over the cells a car gets to.)
+ * -> { cells, near(i, j, r), lots: [{ a, b, cells: [[x, z, ground, metres to rise]], up, most, lo, hi }] } */
+function leastRock({ h, n, m, rise, came, first, X, free, least }) {
+  const N = n * n, D = [1, -1, n, -n], cap = new Int32Array(4 * N), from = [], held = new Uint8Array(N), wall = (k) => { const i = k % n, j = (k - i) / n; return i === 0 || j === 0 || i === n - 1 || j === n - 1; };
+  for (let k = 0; k < N; k++) if (came[k] >= 0 && (k === first || free.some((f) => { const q = f(X(k % n), X(Math.floor(k / n))); return q && q.d <= least; }))) { if (wall(k)) throw refuse('a road runs to the edge of the land, so nothing can shut it'); held[k] = 1; from.push(k); }
+  for (let k = 0; k < N; k++) if (came[k] >= 0 && !wall(k)) for (let d = 0; d < 4; d++) { const K = k + D[d], up = h[K] - h[k]; if (up <= rise) cap[4 * k + d] = held[k] && held[K] ? 0 : held[K] ? 0 : Math.max(1, Math.ceil((rise + 1 - up) / 4)); }
+  const was = Int32Array.from(cap), level = new Int32Array(N), todo = new Int32Array(N), turn = new Uint8Array(N), way = new Int32Array(N);
+  const spread = () => { level.fill(-1); let b = 0, met = false; for (const k of from) { level[k] = 0; todo[b++] = k; } for (let a = 0; a < b; a++) { const k = todo[a]; if (wall(k)) { met = true; continue; } for (let d = 0; d < 4; d++) if (cap[4 * k + d] > 0 && level[k + D[d]] < 0) { level[k + D[d]] = level[k] + 1; todo[b++] = k + D[d]; } } return met; };
+  while (spread()) { turn.fill(0); for (const s of from) { let k = s, deep = 0; for (;;) {
+    if (wall(k)) { let f = 1e9; for (let i = 0; i < deep; i++) f = Math.min(f, cap[way[i]]); let back = 0; for (let i = deep - 1; i >= 0; i--) { const e = way[i], d = e & 3, a = e >> 2; cap[e] -= f; cap[4 * (a + D[d]) + (d ^ 1)] += f; if (!cap[e]) back = i; } deep = back; k = way[back] >> 2; continue; }
+    while (turn[k] < 4 && !(cap[4 * k + turn[k]] > 0 && level[k + D[turn[k]]] === level[k] + 1)) turn[k]++;
+    if (turn[k] < 4) { way[deep++] = 4 * k + turn[k]; k += D[turn[k]]; } else if (deep) { k = way[--deep] >> 2; turn[k]++; } else break; } } }
+  const need = new Map(); for (let k = 0; k < N; k++) if (level[k] >= 0) for (let d = 0; d < 4; d++) if (was[4 * k + d] > 0 && level[k + D[d]] < 0) { const K = k + D[d]; need.set(K, Math.max(need.get(K) || 0, h[k] + rise + 1 - h[K])); }
+  const cells = [...need.keys()], left = new Set(cells), lots = []; for (const c of cells) { if (!left.delete(c)) continue; const lot = [c]; for (let q = 0; q < lot.length; q++) for (let b = -3; b <= 3; b++) for (let a = -3; a <= 3; a++) if (left.delete(lot[q] + b * n + a)) lot.push(lot[q] + b * n + a);
+    const at = lot.map((k) => [X(k % n), X(Math.floor(k / n)), h[k], need.get(k)]), end = (o) => at.reduce((p, q) => (dist(q, o) > dist(p, o) ? q : p)), a = end(at[0]), b = end(a), s = [b[0] - a[0], b[1] - a[1]];
+    lots.push({ a: a.slice(0, 2), b: b.slice(0, 2), cells: at.sort((p, q) => (p[0] - q[0]) * s[0] + (p[1] - q[1]) * s[1]), up: at.reduce((t, q) => t + q[3], 0), most: Math.max(...at.map((q) => q[3])), lo: Math.min(...at.map((q) => q[2])), hi: Math.max(...at.map((q) => q[2])) }); }
+  const near = (i, j, r) => { for (let b = 0; b < r; b++) for (let a = 0; a < r; a++) if (need.has((j + b) * n + i + a)) return true; return false; };
+  return { cells, near, lots: lots.sort((p, q) => q.cells.length - p.cells.length) };
+}
 function flood({ inputs, world, out, log }) {
   const climb = amount(inputs.climb, 45, 'climb', 1, 89), m = amount(inputs.cell, 8, 'cell', 1), H = world.half - 40, n = Math.floor(2 * H / m); if (n * n > MOST) throw refuse('cell ' + m + ' m makes ' + n * n + ' cells; ' + MOST + ' is the most, so give a larger one');
   if (n < 2) throw refuse('cell ' + m + ' m is larger than the land');
@@ -112,21 +132,28 @@ function flood({ inputs, world, out, log }) {
   const rise = Math.tan(climb * Math.PI / 180) * m, came = new Int32Array(n * n).fill(-1), far = new Int32Array(n * n), first = Math.round((start[1] - x0) / m) * n + Math.round((start[0] - x0) / m), todo = new Int32Array(n * n); let count = 1;
   if (shut && shut[first]) throw refuse('the start stands inside a wall');
   todo[0] = first; came[first] = first;
-  const go = (k, K) => { if (came[K] < 0 && !(shut && shut[K]) && Math.abs(h[K] - h[k]) <= rise) { came[K] = k; far[K] = far[k] + 1; todo[count++] = K; } };
+  // up no steeper than climb; down one may always go, over any brink: a car that falls off a cliff is outside all the same
+  const go = (k, K) => { if (came[K] < 0 && !(shut && shut[K]) && h[K] - h[k] <= rise) { came[K] = k; far[K] = far[k] + 1; todo[count++] = K; } };
   for (let q = 0; q < count; q++) { const k = todo[q], i = k % n; if (i + 1 < n) go(k, k + 1); if (i) go(k, k - 1); if (k + n < n * n) go(k, k + n); if (k >= n) go(k, k - n); }
   const at = (k) => [X(k % n), X(Math.floor(k / n))]; let most = first, reach = 0; for (let q = 0; q < count; q++) { const d = dist(at(todo[q]), start); if (d > reach) { reach = d; most = todo[q]; } }
   const edge = new Set(); for (let e = 0; e < n; e++) for (const k of [e, (n - 1) * n + e, e * n, e * n + n - 1]) if (came[k] >= 0) edge.add(k);
   const doors = new Map(); for (const k of edge) { const p = at(k), key = p.map((v) => Math.round(v / 300)).join(), d = doors.get(key) || { cells: 0, k }; d.cells++; if (far[k] < far[d.k]) d.k = k; doors.set(key, d); }
-  log('flat floor a car can climb (' + climb + ' degrees, cells of ' + m + ' m) from ' + xz(start) + ': ' + (count * m * m / 1e6).toFixed(2) + ' km2, share of the square ' + (count / n / n).toFixed(3) + '; furthest ' + Math.round(reach) + ' m, at ' + xz(at(most)));
+  log('ground a car gets to (up to ' + climb + ' degrees upward, down any drop, cells of ' + m + ' m) from ' + xz(start) + ': ' + (count * m * m / 1e6).toFixed(2) + ' km2, share of the square ' + (count / n / n).toFixed(3) + '; furthest ' + Math.round(reach) + ' m, at ' + xz(at(most)));
   log('edge cells ' + edge.size + ' of ' + (4 * n - 4) + ': ' + (edge.size ? 'a car COULD leave the map' : 'a car could not leave the map'));
   if (edge.size) {
     log('where, by stretches of 300 m: ' + [...doors.values()].sort((a, b) => b.cells - a.cells).slice(0, 12).map((d) => xz(at(d.k)) + ' (' + d.cells + ')').join('  '));
     let k = [...edge].reduce((a, b) => (far[b] < far[a] ? b : a)); const way = [], each = Math.max(1, Math.round(200 / m)); for (let c = 0; ; c++) { if (c % each === 0 || came[k] === k) way.push(xz(at(k)) + ',' + Math.round(h[k])); if (came[k] === k) break; k = came[k]; }
     log('shortest way out, x,z,height: ' + way.reverse().join('  '));
   }
-  // the picture: at most 1000 points a side, blue where a car gets
+  const least = amount(inputs.least, null, 'least', 0), rock = least !== null && edge.size ? leastRock({ h, n, m, rise, came, first, X, free: [...world.roads.values()].map((l) => nearLine(l, least + m)), least }) : null;
+  if (rock) {
+    log('the least rock that shuts it, ' + least + ' m or more from every road: ' + rock.cells.length + ' places of ' + m + ' m in ' + rock.lots.length + ' stretches');
+    for (const l of rock.lots) log('  ' + xz(l.a) + ' to ' + xz(l.b) + ': ' + l.cells.length + ' places, ' + Math.round(l.up / l.cells.length) + ' m to rise in the middle, ' + Math.round(l.most) + ' at most; ground ' + Math.round(l.lo) + ' to ' + Math.round(l.hi) + ' m');
+    fs.writeFileSync(path.join(out, 'least.json'), JSON.stringify(rock.lots) + '\n');
+  }
+  // the picture: at most 1000 points a side, blue where a car gets, red where the least rock would stand
   const by = Math.max(1, Math.ceil(n / 1000)), s = grid((x, z) => h[Math.round((z - x0) / m) * n + Math.round((x - x0) / m)], [x0, x0 + Math.floor((n - 1) / by) * by * m, x0, x0 + Math.floor((n - 1) / by) * by * m], m * by); light(s);
-  for (let j = 0; j < s.nz; j++) for (let i = 0; i < s.nx; i++) { const k = j * by * n + i * by, o = 3 * (j * s.nx + i); if (shut && shut[k]) s.col.set([255, 225, 0], o); else if (came[k] >= 0) { s.col[o] *= 0.45; s.col[o + 1] *= 0.85; s.col[o + 2] = Math.min(255, s.col[o + 2] * 1.7); } }
+  for (let j = 0; j < s.nz; j++) for (let i = 0; i < s.nx; i++) { const k = j * by * n + i * by, o = 3 * (j * s.nx + i); if (rock && rock.near(i * by, j * by, by + 1)) s.col.set([255, 30, 30], o); else if (shut && shut[k]) s.col.set([255, 225, 0], o); else if (came[k] >= 0) { s.col[o] *= 0.45; s.col[o + 1] *= 0.85; s.col[o + 2] = Math.min(255, s.col[o + 2] * 1.7); } }
   const mid = (x0 + end) / 2; save(path.join(out, 'flood.png'), shoot({ grids: [s], ribbons: laid(world, [...world.roads.values()], () => [30, 30, 34], { bias: 10000, min: 1 }), top: [mid, mid, (end - x0) / 2], W: 1100, H: 1100 }));
 }
 

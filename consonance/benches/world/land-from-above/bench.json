@@ -85,13 +85,16 @@
       "what": "picture: a numbered dot every so many metres along your lines; else 500, 0 for none"
     },
     "climb": {
-      "what": "flood: the steepest ground a car climbs, in degrees; else 45"
+      "what": "flood: the steepest ground a car climbs, in degrees; else 45. Down it may always go, over any drop"
     },
     "cell": {
       "what": "flood: the size of a cell in metres; else 8. A wall thinner than a cell may be stepped over"
     },
     "from": {
       "what": "flood: x,z of the start; else the hub, 0,0"
+    },
+    "least": {
+      "what": "flood: when a car could leave, also find where the least rock would shut it, no nearer than so many metres to any built road: the places and how much each has to rise, in least.json, and red in the picture"
     },
     "walls": {
       "what": "flood: names out of lines, with ; between, to stand as walls 45 m to each side: would it be closed with these?"
@@ -178,6 +181,16 @@
         "checkout": "worktree"
       },
       "job": "p-l405-rim-B_2026-12-24.md: nobody gets out, asked of the finished land after every bake"
+    },
+    {
+      "id": "flood-least-rock",
+      "what": "the land is open: where would the least rock shut it, away from the roads",
+      "set": {
+        "job": "flood",
+        "checkout": "worktree",
+        "least": "60"
+      },
+      "job": "p-d810-rock-C_2026-12-24.md: two high roads lay open to the outside; thirteen discs had not shown that some 1,900 m of ten-metre step would do"
     },
     {
       "id": "drawing-over-road",
