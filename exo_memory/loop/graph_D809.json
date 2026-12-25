@@ -1,0 +1,126 @@
+{
+ "lap": "D809",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "855b3afa44bc4a2a6c645023f127fefe9c232a98",
+  "C:/Users/nname/Desktop/lighthouse": "38f5d556a9a8693b5fa2a9b35df75b2ea3c0a4c6"
+ },
+ "nodes": [
+  {
+   "id": "whole",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d809_whole_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d809-whole-O_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/*.js",
+    "app/test/*.test.js",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "exo_memory/handback/p-d809-*",
+    "exo_memory/handback/p-d809-*/**/*.js*",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "memory",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d809_memory_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d809-memory-P_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/*.js",
+    "app/test/*.test.js",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "exo_memory/handback/p-d809-*",
+    "exo_memory/handback/p-d809-*/**/*.js*",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "shade",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d809_shade_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d809-shade-A_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/*.js",
+    "app/test/*.test.js",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "exo_memory/handback/p-d809-*",
+    "exo_memory/handback/p-d809-*/**/*.js*",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "time",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d809_time_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d809-time-E_2026-12-24.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/*.js",
+    "app/test/*.test.js",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "exo_memory/handback/p-d809-*",
+    "exo_memory/handback/p-d809-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "whole",
+   "to": "time",
+   "gates": [
+    "digest",
+    "scope",
+    "verdict"
+   ]
+  },
+  {
+   "from": "memory",
+   "to": "time",
+   "gates": [
+    "digest",
+    "scope",
+    "verdict"
+   ]
+  },
+  {
+   "from": "shade",
+   "to": "time",
+   "gates": [
+    "digest",
+    "scope",
+    "verdict"
+   ]
+  }
+ ],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
