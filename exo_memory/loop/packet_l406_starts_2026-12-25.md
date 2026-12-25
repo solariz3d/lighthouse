@@ -1,8 +1,8 @@
 # Packet L406, node starts: pane B: each car its own start
 
-LAP: L406 — starts: each car its own start (graph L410)
+LAP: L406 — starts: each car its own start (graph L411)
 TIER: check it — seen at once: yes; cheap to undo: yes
-SPLIT: B each car its own start; C the road joints and their bench. Speed runs beside it (E, O, P), and A has the builder's checks. The canyon-top roads are stopped at his word: nobody builds one.
+SPLIT: B each car its own start, after the west rim. His road network (graph L410) and the speed work (graph L406) run beside it; nobody else touches the sound folder.
 
 ## His words
 - **12-24 23:19:** "the sounds sound rlly goodf, but see, it shouldnt just be random sounds, evvery t-180 sounds sort of different, we take the synethesized sound that already exists for each car, then infer their startup noise from it, these sound rlly good already, but i want each car to sound like itself"

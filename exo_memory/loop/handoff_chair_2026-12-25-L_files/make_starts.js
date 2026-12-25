@@ -1,14 +1,14 @@
 'use strict';
-// node make_L410.js <out folder> <room sha>: the pieces after the early train (graph L410): each car its own start (B), the road joints (C).
+// node make_L410.js <out folder> <room sha>: the pieces after the early train (graph L411): each car its own start (B), the road joints (C).
 const fs = require('fs'), path = require('path');
 const ROOM = 'C:/Consonance/lighthouse', D = '2026-12-25', T180 = 'C:/Users/zackn/Downloads/t180-track-builder', LOOP = `${ROOM}/exo_memory/loop`;
 const MAIN = '29eb311e78e932896adb75129501f3371a749ef2', OUT = process.argv[2], LSHA = process.argv[3];
 const W = [], node = (n) => W.push(n), wtOf = (n) => `C:/consonance-scratch/${n.pane.toLowerCase()}-l406-${n.id}`, hbOf = (n) => `exo_memory/handback/p-l406-${n.id}-${n.pane}_${D}.md`;
 const text = (n) => { const l = n.pane.toLowerCase(), base = `BASE: ${wtOf(n)} ${MAIN}`; return `# Packet L406, node ${n.id}: pane ${n.pane}: ${n.title}
 
-LAP: L406 — ${n.id}: ${n.title} (graph L410)
+LAP: L406 — ${n.id}: ${n.title} (graph L411)
 TIER: check it — seen at once: yes; cheap to undo: yes
-SPLIT: B each car its own start; C the road joints and their bench. Speed runs beside it (E, O, P), and A has the builder's checks. The canyon-top roads are stopped at his word: nobody builds one.
+SPLIT: B each car its own start, after the west rim. His road network (graph L410) and the speed work (graph L406) run beside it; nobody else touches the sound folder.
 
 ## His words
 ${n.words}
@@ -85,11 +85,11 @@ node({ id: 'joints', pane: 'C', title: 'the broken road joints, and the bench th
 fs.mkdirSync(OUT, { recursive: true });
 const ALLOW = { starts: ['app/*.js', 'app/*.html', 'app/**/*.js', 'app/**/*.html', 'app/**/*.css', 'app/**/*.txt', 'src/**/*.js', 'test/**/*.js', 'LICENSE*', 'README.md'],
   joints: ['app/**/*.js', 'tools/*.cjs', 'tools/**/*.cjs', 'tools/**/*.json', 'test/**/*.js'] };
-const graph = { lap: 'L410', base: { [T180]: MAIN, [ROOM]: LSHA }, nodes: W.map((n) => ({ id: n.id, pane: n.pane, packet: `exo_memory/loop/packet_l406_${n.id}_${D}.md`, handback: hbOf(n),
+const graph = { lap: 'L411', base: { [T180]: MAIN, [ROOM]: LSHA }, nodes: W.filter((n) => n.id === 'starts').map((n) => ({ id: n.id, pane: n.pane, packet: `exo_memory/loop/packet_l406_${n.id}_${D}.md`, handback: hbOf(n),
   allow: [...ALLOW[n.id], 'consonance/benches/world/**/*.js*', 'consonance/benches/pictures/side-by-side/*.js*', 'exo_memory/handback/p-l406-*', 'exo_memory/handback/p-l406-*/**/*.js*', `exo_memory/map/${n.pane}.md`, `exo_memory/pinned/${n.pane}.md`], tests: [] })), edges: [], land_gates: ['lap', 'digest', 'private', 'scope', 'map', 'verdict'] };
-fs.writeFileSync(path.join(OUT, 'graph_L410.json'), JSON.stringify(graph, null, 1) + '\n');
+fs.writeFileSync(path.join(OUT, 'graph_L411.json'), JSON.stringify(graph, null, 1) + '\n');
 const gate = require(ROOM + '/consonance/hooks/tier-gate.js'); let bad = 0;
-for (const n of W) { const name = `packet_l406_${n.id}_${D}.md`, t = text(n); fs.writeFileSync(path.join(OUT, name), t);
+for (const n of W.filter((n) => n.id === 'starts')) { const name = `packet_l406_${n.id}_${D}.md`, t = text(n); fs.writeFileSync(path.join(OUT, name), t);
   for (const k of ['decide', 'decideSplit', 'decideReadFirst']) { const r = gate[k](t, { name, prior: null }); if (r && r.decision !== 'allow') { bad++; console.log('REFUSED', name, k, String(r.reason).slice(0, 300)); } }
   for (const m of t.matchAll(/`?((?:C:\/Consonance\/lighthouse\/)?exo_memory\/[\w./-]+\.(?:md|json|mjs|jpg))/g)) { const p = m[1].startsWith('C:') ? m[1] : path.join(ROOM, m[1]); if (!fs.existsSync(p) && !/p-l406-/.test(p)) { bad++; console.log('no such file', name, m[1]); } }
   console.log(name, String(Buffer.byteLength(t))); }
