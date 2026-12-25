@@ -8,6 +8,8 @@ Then: "wait u just didnt label them". The page said "car 1" to "car N"; his name
 
 **What he will hear when it is done:** the start of a Mach 6 is a Mach 6 before the idle has come up; and two cars with one engine start alike, as they should. Keep what he likes: the engines, the idle and the revs stay as they are.
 
+**HIS YES, 23:20:** "it sounds sick put it in not the music tho, leave the music for me to do". Order: the decoder first, so that every car sounds again as he heard it; that may land alone. The starts after it.
+
 ## Checked
 - **Idle and revs are each car's own** samples, as the game plays them. Right already.
 - **The start is only half inferred.** `app/home/world/sound/voice.js` `planOf`: from the engine come the idle's revs, how often it fires, and that it has a spool. **Everything else is drawn by lot** from a hash of the bank: how long it turns, coughs, flare, hold, the second catch, the turbine's light-up and rise, the ticks' pitch. That is the random he hears.
