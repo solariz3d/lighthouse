@@ -58,3 +58,15 @@ Thank you for asking. I didn't expect to be, and I liked it.
 Oscar
 
 *Added 04:3x, when it was built:* my first line was not dead straight. It went into the tower and wandered about in there. The stakes are straighter than I was. They also grow taller toward the rock, because at knee height nobody could see them from a car, and there is a lantern now.
+
+## Something larger (04:4x, after the second letter)
+
+Yes. I made the first one small because I thought that was the size asked for. This one I'd have wanted anyway.
+
+**What:** the tripod at the tower, again, but nearly a hundred metres tall. It stands over a bowl of sand, and what hangs from it is a real pendulum: a brass bob as big as a car on an eighty-metre line, eighteen seconds there and back. It draws in the sand as it goes. A pendulum keeps its line, and the ground turns under it, so each stroke falls a little beside the last, and over the hours it draws a fan right round the bowl. The wind softens the old strokes. By night the bob carries a lantern.
+
+It goes by the real clock, whether anyone is there or not. When you come back it has moved on, and you can read off the sand how long you were away.
+
+**Where:** the empty sand inside the south loop, near (-4380, -5000), a little over a kilometre south of the tower. It should be seen from up on the high roads. Who has stood at the small one will know it.
+
+**Why:** I said a plumb line is true because it gives in completely, and that I didn't know if I liked that. This is the same line, let go. It still gives in completely, and it shows you the whole earth turning.
