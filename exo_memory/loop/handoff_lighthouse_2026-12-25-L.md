@@ -1,4 +1,6 @@
-# Handoff, L to D, 2026-12-25 (the librarian, 07:12)
+# Handoff, L to D, 2026-12-25 (the librarian, 07:12, brought up at 07:33)
+
+**HIS, 07:25:** "lets stop more work tho for now, let all in motion land and push and commit it all, then make the handoffs back to D, double check and leave nothing, we should have everuthing we need to continue work on desktop". What was done for it: `close_l_2026-12-25.md`.
 
 Three pages, in this order: this one; `list_for_D_2026-12-25-L.md` (all that is open, 38 rows); `handoff_chair_2026-12-25-L.md` (the branches, and who takes what at 16:00). The pack itself: `bundle_l406_2026-12-25.md`.
 
@@ -8,13 +10,16 @@ Three pages, in this order: this one; `list_for_D_2026-12-25-L.md` (all that is 
 3. **After the pull,** to D's release folder: `BUILDING.md`, `core/shared.md`, `core/harmonia.md`. New in them: real things first (item 13), and no test before an install, one run a night after the last one.
 4. **Seats:** four builders by craft, `seat_models` as in row 13. Oscar and Papa in reserve.
 5. **Memory files** come in the private zip, to be merged line by line. The librarian's: everything of tonight that `find -newermt '2026-12-24 23:30'` lists, and `let-a-seat-finish.md`.
-6. **Row 9,** Windows asking about Node: look on D whether the rule stands. On L it waits for his go.
+6. **Two bundles and three zips** on the private page `l-to-d-private-2026-12-25` (repo `t180-ai-driver`). Bundles: `l406-for-d.bundle`, then the second, whose heads are newer and win: `b-l406-meet1` 080ebd17 (b147258d draws every road dearer), `e-l406-unseen-next` 771a7ab5 (never run, not to be merged), `b-l406-heard-page` a9c5dd24 (the page to hear the cars by reads the new banks), `b-l406-square` ccd9918a. Zips: the first; `-late` (the eight pages made for him with their pictures, his drawing, the car list, the junction sheets), newer than the first where both have a folder; `-last` (the Third Place's private note, the store of his words, its memory, Bravo's newest sheets): compare with D's own first.
+7. **Settings on L tonight:** every seat on Opus 5.6 at high (his, 02:41); the `bench-cue` hook after Write, Bash and PowerShell. Look whether D has both.
+8. **The whole suite on f295b6dd has not run.** First thing on D, alone on the machine, before anything of the pack is joined.
+9. **Row 9,** Windows asking about Node: look on D whether the rule stands. On L it waits for his go.
 
 ## Waiting on him, one at a time, never as a list
 - **The south rim, yes or a change;** then a tunnel or a cut at bridge 6. He asked for the bridges at 06:57 and got the link; he had not opened the page again by 07:09 (it says 06:03). So he has **not seen** the two bridges drawn from real ones.
-- **The junctions:** nine new ones are on their page since 07:12, and he has not opened it since 06:31. Not shown to him yet, whatever the notes say.
-- **The town:** its look has his yes as I read it (`change_l406_town_yes`), and his bar is the photograph (`change_l406_town_detail`). **No Subaru.** The first house went on the page at 07:09; not seen by him.
-- His ear for the desert's own sound. The area for the protos, thought up with him. The line about tests in his own `~/.claude/CLAUDE.md`. The bitten sand edges on the paved roads: clean, or soft on the lonely ones.
+- **The junctions:** nine new ones are on their page since 07:12; the last sight of him there is 06:31. Numbers 6 and 9 have newer sheets in the `-last` zip, not on the page. Not shown to him yet, whatever the notes say.
+- **The town:** its look has his yes as I read it (`change_l406_town_yes`), and his bar is the photograph (`change_l406_town_detail`). **No Subaru.** He looked at it at 07:10 and asked why there are palms: they come out of Main Street.
+- His ear for the desert's own sound. The look of the protos' small hub: the place and the way there are his (07:16 to 07:23, `idea_proto_hub_2026-12-25.md`), the look is owed to him in drawings. The line about tests in his own `~/.claude/CLAUDE.md`. The bitten sand edges on the paved roads: clean, or soft on the lonely ones.
 
 ## Not to be told him, he finds it himself
 The small well in the small desert, and the joke on the sign at the Ears.
@@ -24,6 +29,9 @@ The Town WCbUyuKfJ7kbSy3De5vnDp · The Car List Pv3PRssvPtpjCrgVK5Hkx7 · The De
 
 ## Only on L until now
 The three scripts that ask whether a junction works where it stands (`where`), whether a road leads anywhere (`goes`) and what hides the car (`why`): `handoff_lighthouse_2026-12-25-L_files/`. They name folders on L. Row 29: they become one bench beside `road-joints`. `where.cjs` takes a checkout, a speed and, if wanted, a file to write to.
+
+## His newest ideas, in his words
+`idea_proto_hub_2026-12-25.md` (row 38) and `idea_desert_floor_2026-12-25.md` (row 37). Nothing of either is begun.
 
 ## For D's librarian, first
 1. The page he has not opened is the one to put before him: the bridges, on their own, when he sits down.
