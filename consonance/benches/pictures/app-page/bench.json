@@ -1,0 +1,28 @@
+{
+  "use_when": "You changed a page of the app (a title bar, a menu, a panel, a line of words) and want to see it, at any window size and after any clicks.",
+  "words": ["screenshot of the app's page, its title bar, tabs, buttons, menus", "click through the app: open a menu, press a button, go from one page to the next and back", "does it fit in a narrow window, small and large window sizes", "each theme, each look of the page", "what does a line on the page say after a click", "save a track, open it again, without the app"],
+  "inputs": {
+    "checkout": { "what": "the checkout whose pages are served; your files are only read", "required": true, "like": "your worktree" },
+    "before": { "what": "an older checkout: the same steps in it too, its pictures named before_...", "like": "old checkout" },
+    "page": { "what": "the page's address inside the checkout, with whatever follows the question mark (the hub's own demo=ok gives it made-up cars and tracks)", "required": true, "like": "the page's address" },
+    "sizes": { "what": "window sizes, with commas, each <wide>x<high>; the steps are done once for each", "default": "1400x860" },
+    "look": { "what": "the look the page wears, as the settings save it; nothing: what a new install wears" },
+    "steps": { "what": "what is done, in order, with ; between them. click <selector>. type <selector> = <words>. key <name>. press <x>,<y>: the mouse itself, at that point of the window. move <x>,<y>. drag <x>,<y> to <x>,<y>, and on with more to. wait <ms>. until <selector> [has <words>] or gone <selector> (90 s at most). read <selector>: its words go to the log. shot <name>: a picture now. eval <javascript>, one expression with no ; in it: its answer goes to the log. A selector is the page's own, as css takes it. Nothing: one picture of the page as it opens", "default": "wait 1500; shot page" },
+    "part": { "what": "only this part of the page is in the pictures: a selector" },
+    "saves": { "what": "yes: a stand-in for the app's own side that keeps saved tracks and the autosave in memory for the run, so Save and Open work. No file is written", "values": ["yes", "no"], "default": "no" }
+  },
+  "out": "In the folder you give with out: [before_]<shot>_<size>.png for each shot. The log has every read and eval, and each fault of the page. Exit 1 if a step could not be done or the page threw.",
+  "reset": "Nothing is left in the station; the browser and the server end with the run. The checkout is never written.",
+  "notes": [
+    "No sound and no window. A page with a whole world in it is heavy: start the bench through the heavy-run lock then.",
+    "Outside the app the page has no native side: what it says about that is a fault in the log, not an error of yours.",
+    "For pictures of the hub's world itself, from fixed cameras, there is a bench of its own."
+  ],
+  "variations": [
+    { "id": "as-it-opens", "what": "a page as it opens, in several window sizes", "set": { "checkout": "worktree", "page": "the page's address", "sizes": "1400x860,900x600" }, "job": "p-d812-door-C_2026-12-24.md: does a new tab fit in the title bar" },
+    { "id": "after-clicks", "what": "through one page to the next and back, with a picture at each stop", "set": { "checkout": "worktree", "page": "the page's address", "steps": "click .tab; until #palette; shot there" }, "job": "p-d812-door-C_2026-12-24.md: from the hub to the builder and back" },
+    { "id": "save-and-open", "what": "a track saved and opened again", "set": { "checkout": "worktree", "page": "the page's address", "saves": "yes", "steps": "click #save; read #status" }, "job": "p-d812-door-C_2026-12-24.md: a track remembers its world" },
+    { "id": "by-hand", "what": "the mouse itself: a press on the view, a handle pulled", "set": { "checkout": "worktree", "page": "the page's address", "steps": "press 700,500; drag 700,500 to 800,450; shot pulled" }, "job": "p-d812-begin-B_2026-12-24.md: the track begins where the ground is clicked" },
+    { "id": "before-and-after", "what": "the same page in an older checkout too", "set": { "checkout": "worktree", "page": "the page's address", "before": "old checkout" }, "job": "p-l315: the hub's first pages, before beside after" }
+  ]
+}

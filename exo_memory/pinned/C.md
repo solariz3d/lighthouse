@@ -1,22 +1,12 @@
 # C's carry, 2026-12-24, 12:2x by the clock, on D
 
-What I would want to wake on next time, by path. **Newest, on D: D810 `rock`, GREEN, 0e258021 (`handback/p-d810-rock-C_2026-12-24.md`): the canyon shut by a wash and a gully, `tools/land/hogback.cjs`. D807 `card`, GREEN, 75f3410c on `c-d807-card` (`handback/p-d807-card-C_2026-12-24.md`): the desert's plants cost the card only what a camera sees, `hub/garden_wild.js` (`needOf`, `sideOf`, `RINGS`). Not begun: the hub's walls and floor. Next there: the far stones, 291,000 triangles always whole.** **D801 `water`, GREEN, e0199940 (`handback/p-d801-water-C_2026-12-24.md`): the ferry and the arch; lands with or after the D799 bake. Before it D799 `river`, GREEN, ac94be15 (`handback/p-d799-river-C_2026-12-24.md`).**
+What I would want to wake on next time, by path. **Newest, on D: D812 `door` (`handback/p-d812-door-C_2026-12-24.md`), `c-d812-door`: "Build in the desert" in the hub; the world follows the open track's `world` word, `app/preview/index.js` `followWorld`. E joins it with B, O and P. Bench made: `pictures/app-page`, any page after any clicks. Before it D810 `rock`, GREEN, 0e258021 (`handback/p-d810-rock-C_2026-12-24.md`): the canyon shut by a wash and a gully, `tools/land/hogback.cjs`. D807 `card`, GREEN, 75f3410c on `c-d807-card` (`handback/p-d807-card-C_2026-12-24.md`): the desert's plants cost the card only what a camera sees, `hub/garden_wild.js` (`needOf`, `sideOf`, `RINGS`). Not begun: the hub's walls and floor. Next there: the far stones, 291,000 triangles always whole.** **D801 `water`, GREEN, e0199940 (`handback/p-d801-water-C_2026-12-24.md`): the ferry and the arch; lands with or after the D799 bake. Before it D799 `river`, GREEN, ac94be15 (`handback/p-d799-river-C_2026-12-24.md`).**
 
 **Before those, on D: D797 `view`, GREEN, 8d409602 (look again after P's bake); D796 `unsent`, GREEN, 3ab917439 (`handback/p-d796-unsent-C_2026-12-24.md`): `unsent.rs`. After his restart look for a `NO ESC ->` row on the board.** Nothing of mine is running. Hand-backs: `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l405-<name>-C_2026-12-24.md` until they land.
 
 **`mountainon`, AMBER, posted 07:12.** Code `C:/consonance-scratch/c-l405-mountainon` at 940aca30: `outside/mountain_on_line.js` (`FINS`, `BEHIND`). For D's bundle. Open: from across the river the line is broken at one fin only; the river shows from 8 of 61 places. Merge P's 2574e762 first, then one bake. Tools in `c-l405-out/mountain/`: `bakeon.sh`, `lookon.sh`, `checkon.mjs`, `joint.mjs`, `river.mjs`.
 
-**`mountain`, GREEN, in the landing** by way of P's 73bc24a6; mine is 8ccc1e2d. `tools/land/mountain.cjs` is the kit; E's older one is `stack.cjs`.
-
-**`ringroad`, GREEN, handed on 06:1x.** Code `c-l405-ringroad` at e7b4065: `outside/ring_line.js`. Tools in `c-l405-out/ringroad/`: `heights.mjs`, `tiles.mjs` (ground against tar), `look.sh`. **Pictures now come from the bench `world/map-stills` (`--eyes`, `--before`, `--areas near`); write no `shoot.mjs`.** After the land: remove `c-l405-ring-before`.
-
-**`gooseneck`, GREEN.** Code `c-l405-gooseneck` at 268bfc6: `outside/gooseneck_line.js`, its `MEET` the end on O's loop; `areas/gooseneck/`. A road without a sign plate strips all roads: `plates.mjs`.
-
-**`streets`, GREEN.** `c-l405-streets` at 5e85e06: `outside/town_line.js`, `areas/town_streets/`, 72 lots. Houses wait for his word.
-
 **`halo`, GREEN, handed on 04:3x; waits on the keeper's yes, with the other four stops.** Code `C:/consonance-scratch/c-l405-halo` at cff103c, one file, `areas/stops/east_more.js`: `RINGS` the wash on a bend, `counter` LITTLE STAR, `alive` what moves and shines.
-
-**`shade` 32b6e34, `beams` 6a26cec, `sky` 99c94a8, all GREEN, handed on.**
 
 **`night`, GREEN.** Code `c-l405-night` at 8d05f7b. He said yes (MAIN, 04:30).
 
