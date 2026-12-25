@@ -715,7 +715,7 @@ function firstNight(p, opts = {}) {
 /** The whole list: what goes, where to, how much, and what stays and why. */
 function listOf(p, opts = {}) {
   const o = { ...defaults(), ...opts }, g = (x) => +gb(x.bytes), idle = (x) => Math.floor((Date.parse(p.at) - x.newest) / DAY), sum = (xs) => +gb(xs.reduce((a, x) => a + x.bytes, 0));
-  return { at: p.at, scratch: o.scratchDir, archive: o.archiveRoot, owned: o.worktreesDirs || [o.worktreesDir], free_gb: o.scratchDir ? +gb(freeBytes(o, o.scratchDir)) : null,
+  return { at: p.at, locked: lockedOut(o), scratch: o.scratchDir, archive: o.archiveRoot, owned: o.worktreesDirs || [o.worktreesDir], free_gb: o.scratchDir ? +gb(freeBytes(o, o.scratchDir)) : null,
     sums: { remove_worktrees: { n: p.classes.e.length, gb: sum(p.classes.e) }, remove_builds: { n: p.classes.d.length, gb: sum(p.classes.d) }, move: { n: p.archive.length, gb: sum(p.archive) }, other: Object.fromEntries(['a', 'b', 'c', 'f'].map((k) => [k, { n: p.classes[k].length, gb: sum(p.classes[k]) }])) },
     remove_worktrees: p.classes.e.map((x) => ({ path: x.path, gb: g(x), idle_days: idle(x), head: x.head, repo: x.main })), remove_builds: p.classes.d.map((x) => ({ path: x.path, gb: g(x), idle_days: idle(x) })),
     move: p.archive.map((x) => ({ path: x.path, to: x.to, gb: g(x), idle_days: idle(x) })),
@@ -730,7 +730,9 @@ function markRead(who, opts = {}) {
   const o = { ...defaults(), ...opts };
   if (!who || !/^[\w][\w .-]*$/.test(who)) throw new Error('janitor: --read needs the name of who read the list');
   const f = path.join(o.dataDir, LIST); let text; try { text = fs.readFileSync(f, 'utf8'); } catch (e) { throw new Error('janitor: there is no list to have read (' + f + '): run --rehearse first'); }
-  const l = JSON.parse(text), mark = { read_by: who, at: new Date(o.now !== undefined ? o.now : Date.now()).toISOString(), list: f, sha256: sha256(text), list_at: l.at, scratch: l.scratch, archive: l.archive, sums: l.sums };
+  const l = JSON.parse(text);
+  if (l.locked) throw new Error('janitor: that list was made while ' + l.locked + ', so it keeps everything and shows nothing of what would go: run --rehearse again');
+  const mark = { read_by: who, at: new Date(o.now !== undefined ? o.now : Date.now()).toISOString(), list: f, sha256: sha256(text), list_at: l.at, scratch: l.scratch, archive: l.archive, sums: l.sums };
   fs.writeFileSync(path.join(o.dataDir, READ), JSON.stringify(mark, null, 1) + '\n'); return mark;
 }
 
@@ -979,9 +981,9 @@ async function main(argv = process.argv.slice(2)) {
   const readAt = argv.indexOf('--read');
   if (readAt >= 0) { const m = markRead(argv[readAt + 1]); console.log(`janitor: the list of ${m.list_at} is marked read by ${m.read_by}. From the next night on it acts.`); return; }
   const began = Date.now() - process.uptime() * 1000, o = { ...defaults(), deadLocks, began };
-  const wait = doApply ? await waitForLocks(o) : { waited: 0, why: null };
+  const wait = doApply || argv.includes('--rehearse') ? await waitForLocks(o) : { waited: 0, why: null };
   const left = settleArchive(o, !doApply), whole = plan(o);
-  if (argv.includes('--rehearse')) { const l = listOf(whole, o); console.log(`janitor: the list is ${writeList(whole, o)}\n` + JSON.stringify({ free_gb: l.free_gb, ...l.sums, minutes: +((Date.now() - began) / 60000).toFixed(1) }, null, 1)); return; }
+  if (argv.includes('--rehearse')) { const l = listOf(whole, o); console.log(`janitor: the list is ${writeList(whole, o)}\n` + JSON.stringify({ ...(l.locked ? { NOT_A_LIST: l.locked } : {}), free_gb: l.free_gb, ...l.sums, minutes: +((Date.now() - began) / 60000).toFixed(1) }, null, 1)); return; }
   const first = doApply ? firstNight(whole, o) : { plan: whole, waiting: null }, p = first.plan;
   if (first.waiting) writeList(whole, o);
   for (const x of left) p.notes.push(`a killed move: ${x.path} ${doApply ? x.did : 'would be ' + x.did}${x.why ? ' (' + x.why + ')' : ''}, from ${x.at}`);
