@@ -12,6 +12,7 @@ const { grid, light, shoot, save } = require('./picture.js');
 const OWN = {   // the settings each job reads; any other is refused, so a wrong hope is seen at once
   heights: ['box', 'step'], profile: ['lines', 'line', 'smooth', 'every', 'side', 'above'], flood: ['lines', 'walls', 'smooth', 'climb', 'cell', 'from'],
   picture: ['box', 'step', 'lines', 'line', 'over', 'smooth', 'eye', 'lens', 'size', 'marks'], fit: ['drawn'],
+  sight: ['lines', 'line', 'smooth', 'every', 'sees', 'up', 'aside', 'within'],
 };
 const MOST = 4e6;   // points of a grid: more takes too long
 const pad = (v, n) => String(v).padStart(n), one = (v) => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1), xz = (q) => Math.round(q[0]) + ',' + Math.round(q[1]);
@@ -164,6 +165,31 @@ function picture({ inputs, world, out, log }) {
   first.forEach((l, i) => log('  ' + FIRST[i % FIRST.length][0] + ': ' + l.name + ', ' + Math.round(l.s[l.s.length - 1]) + ' m' + (marks ? ', a mark every ' + marks + ' m' : ''))); over.forEach((l, i) => log('  over it, ' + OVER[i % OVER.length][0] + ': ' + l.name + ', ' + Math.round(l.s[l.s.length - 1]) + ' m'));
 }
 
+// ---- sight ----
+/** Is b seen from a? Both [x, y, z]. -> 0 when nothing stands between, else how many metres from a the ground comes first over the line of sight. sight tells the one that gets furthest: what would have to go */
+function hiddenAt(at, a, b) {
+  const l = Math.hypot(b[0] - a[0], b[2] - a[2]);
+  for (let d = 1; d < l - 3; d += Math.min(6, 1 + d / 40)) { const t = d / l; if (at(a[0] + (b[0] - a[0]) * t, a[2] + (b[2] - a[2]) * t) > a[1] + (b[1] - a[1]) * t) return d; }
+  return 0;
+}
+function sight({ inputs, world, out, log }) {
+  if (!inputs.line || !inputs.sees) throw refuse('sight needs line, where the eye goes, and sees, the line it looks for');
+  const m = (v) => String(Math.round(v)), every = amount(inputs.every, 20, 'every', 1), up = amount(inputs.up, 1.2, 'up', 0.1), aside = amount(inputs.aside, 0, 'aside', -50, 50), within = amount(inputs.within, 1000, 'within', 10), csv = ['line,along,x,z,eye,near,seen,hidden_by_ground_at,that_ground'];
+  const goal = chosen(world, inputs.sees).flatMap((l) => { const L = l.s[l.s.length - 1], n = Math.max(1, Math.ceil(L / 20)); return Array.from({ length: n + 1 }, (_, i) => { const [x, z, y] = pointAt(l, L * i / n); return [x, y ?? world.at(x, z) + 0.2, z]; }); });
+  for (const line of chosen(world, inputs.line)) {
+    const L = line.s[line.s.length - 1], n = Math.max(1, Math.round(L / every)); let some = 0; const rows = [];
+    for (let i = 0; i <= n; i++) {
+      const s = L * i / n, [mx, mz, y] = pointAt(line, s), a = pointAt(line, Math.max(0, s - 3)), b = pointAt(line, Math.min(L, s + 3)), l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = mx - (b[1] - a[1]) / l * aside, z = mz + (b[0] - a[0]) / l * aside, eye = [x, Math.max(y ?? -1e9, world.at(x, z)) + up, z], near = goal.map((g) => [Math.hypot(g[0] - x, g[2] - z), g]).filter((g) => g[0] <= within).sort((a, b) => a[0] - b[0]);
+      const by = near.map((g) => hiddenAt(world.at, eye, g[1])), seen = by.filter((d) => d === 0).length, far = by.reduce((m, d, q) => (d > by[m] ? q : m), 0), first = seen || !near.length ? null : [by[far], near[far][1]], t = first ? first[0] / near[far][0] : 0, over = first ? world.at(x + (first[1][0] - x) * t, z + (first[1][2] - z) * t) : null;
+      if (seen) some++; rows.push([s, seen, near.length, first && first[0], over]); csv.push([JSON.stringify(line.name).replace(/\\"/g, '""'), s.toFixed(1), x.toFixed(1), z.toFixed(1), eye[1].toFixed(2), near.length, seen, first ? first[0].toFixed(1) : '', first ? over.toFixed(1) : ''].join(','));
+    }
+    log('\n' + line.name + ': ' + inputs.sees + ' is seen from ' + some + ' of ' + rows.length + ' places, an eye ' + up + ' m over the road' + (aside ? ' and ' + Math.abs(aside) + ' m to the ' + (aside > 0 ? 'right' : 'left') + ' of its middle' : '') + ', no further off than ' + within + ' m');
+    log([['along', 7], ['seen', 7], ['of', 5], ['hidden at', 11], ['ground', 8]].map(([t, w]) => pad(t, w)).join(''));
+    for (const [s, seen, of, d, h] of rows.slice(0, 120)) log(pad(m(s), 7) + pad(seen, 7) + pad(of, 5) + pad(d === null ? '' : m(d) + ' m', 11) + pad(h === null ? '' : one(h), 8));
+  }
+  fs.writeFileSync(path.join(out, 'sight.csv'), csv.join('\n') + '\n');
+}
+
 // ---- fit ----
 /** A picture that is north up, west left: x = X - k * across, z = Z - k * down. The ties are pixels whose place is known; k, X and Z come out by least squares. */
 function fitTies(ties) {
@@ -188,10 +214,12 @@ function fit({ inputs, world, out, log }) {
   fs.writeFileSync(path.join(out, 'lines.json'), JSON.stringify(got) + '\n'); log('lines.json is the file the setting lines takes');
 }
 
-const JOBS = { heights, profile, flood, picture, fit };
-/** Not beside somebody's timing. With no hold file nothing more is asked; with one, heavy-run says whether it binds (one whose holder is gone does not). */
+const JOBS = { heights, profile, flood, picture, sight, fit };
+/** Not beside somebody's timing. With no hold file nothing more is asked; with one, heavy-run says whether it binds (one whose holder is gone does not).
+ * A run inside a slot that is held right now goes on: whoever wants the machine to himself waits for every slot to come free before he begins. */
 function giveWay() {
-  const dir = dataDir(); if (dir && !fs.existsSync(path.join(dir, heavy.HOLD_NAME))) return;
+  const dir = dataDir(), mine = process.env.CONSONANCE_HEAVY_RUN_TOKEN; if (dir && !fs.existsSync(path.join(dir, heavy.HOLD_NAME))) return;
+  if (dir && mine && ['heavy-run.lock', 'heavy-run.2.lock'].some((f) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).token === mine; } catch (e) { if (e.code === 'ENOENT' || e instanceof SyntaxError) return false; throw e; } })) return;
   const { hold } = heavy.status(), h = hold.holder || {};
   if (hold.state === 'stands') throw refuse('somebody has the machine to himself (' + (h.cmd || 'an exclusive hold') + (h.started ? ', since ' + h.started : '') + '), so nothing was started; run it again when that is over');
 }

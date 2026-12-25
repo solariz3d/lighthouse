@@ -72,6 +72,12 @@ test('flood-from-hub: through the gap and out, and closed when the gap is', asyn
   const shut = await use({ job: 'flood', cell: '10', land: path.join(base, 'closed') }); assert.match(shut.said, /edge cells 0 of 284: a car could not leave/); const p = shut.px('flood.png'); assert.strictEqual(p.W, 1100); assert.ok(p.at(500, 300)[2] > p.at(500, 300)[0], 'a floor a car reaches is blue');
   const wall = await use({ job: 'flood', cell: '10', lines: put('wall.json', { plug: [[320, -60], [320, 60]] }), walls: 'plug' }); assert.match(wall.said, /edge cells 0 /);
 });
+test('seen-from-the-road: over open floor it is seen, behind the ramp\'s top it is not, and the ground that hides it is told', async () => {
+  const lines = put('sees.json', { pond: [[0, 100, 10], [0, 140, 10]], outside: [[0, 380, 10], [20, 380, 10]] }), set = { job: 'sight', line: '-20,0; 20,0', every: '20', lines };
+  assert.match((await use({ ...set, sees: 'pond' })).said, /pond is seen from 3 of 3 places/);
+  const r = await use({ ...set, sees: 'outside' }); assert.match(r.said, /outside is seen from 0 of 3 places/); const d = Number(r.read('sight.csv').trim().split('\n')[2].split(',')[7]); assert.ok(d > 285 && d < 305, 'the wall begins 290 to 300 m off, told ' + d);
+  assert.match((await use({ ...set, sees: 'outside', up: '2000' })).said, /outside is seen from 3 of 3 places/);
+});
 test('drawing-over-road: from above, the built road dark, the lines in colour, the second drawing over the first', async () => {
   const r = await use({ job: 'picture', box: '-100,100,-100,100', size: '400x400', marks: '100', lines: put('l.json', { spur: { p: [[60, -90], [60, 90]], w: 12 } }), over: put('o.json', { drawn: [[90, 50], [-90, 50]] }) });
   assert.match(r.said, /400 x 400, from above/); assert.match(r.said, /red: spur, 180 m/); assert.match(r.said, /over it, cyan: drawn/); const p = r.px('picture.png');
@@ -107,6 +113,8 @@ test('nothing starts while somebody has the machine to himself; a hold whose hol
   const hold = path.join(base, 'data', 'heavy-run.hold'), set = { job: 'heights', box: '0,9,0,9', step: '9' }, write = (pid, started) => fs.writeFileSync(hold, JSON.stringify({ pid, seat: 'x', cmd: 'a timing', exclusive: true, tree: 'x', token: 'x', started }));
   try {
     write(process.pid, new Date().toISOString()); await assert.rejects(use(set), (e) => { assert.match(e.message, /machine to himself \(a timing, since/); assert.ok(e.refused); return true; });
+    // inside a slot that is held it goes on; with a token no slot has, it does not
+    process.env.CONSONANCE_HEAVY_RUN_TOKEN = 'mine'; await assert.rejects(use(set), /machine to himself/); const slot = put('data/heavy-run.lock', { pid: process.pid, token: 'mine' }); assert.strictEqual((await use(set)).exit, 0); fs.rmSync(slot); delete process.env.CONSONANCE_HEAVY_RUN_TOKEN;
     write(2 ** 30, new Date(Date.now() - 600000).toISOString()); assert.strictEqual((await use(set)).exit, 0);
   } finally { fs.rmSync(hold, { force: true }); }
 });

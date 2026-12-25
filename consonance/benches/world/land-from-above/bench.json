@@ -8,20 +8,22 @@
     "map from above, bird's eye, aerial, top-down plan, terrain sketch",
     "lay a drawn line over the built road, compare a drawing with what was built",
     "try a cut or a fill before baking the land",
-    "turn a line drawn on a screenshot into metres, trace"
+    "turn a line drawn on a screenshot into metres, trace",
+    "is the river seen from the road, line of sight, what hides the view, viewshed"
   ],
   "inputs": {
     "job": {
-      "what": "heights: a table over a box. profile: along a line or a built road, its length, ground, grade, own height, cut and fill, steepest place and tightest bend. flood: how far a car gets from the hub, and whether it could leave the map. picture: the land with the roads and your lines on it, from above or from an eye in the air. fit: lines drawn on a north-up picture, from pixels to metres",
+      "what": "heights: a table over a box. profile: along a line or a built road, its length, ground, grade, own height, cut and fill, steepest place and tightest bend. flood: how far a car gets from the hub, and whether it could leave the map. picture: the land with the roads and your lines on it, from above or from an eye in the air. sight: from an eye along a line or a built road, how much of another line can be seen, and how far off the ground stands that hides it. fit: lines drawn on a north-up picture, from pixels to metres",
       "values": [
         "heights",
         "profile",
         "flood",
         "picture",
+        "sight",
         "fit"
       ],
       "required": true,
-      "like": "heights, profile, flood, picture or fit"
+      "like": "heights, profile, flood, picture, sight or fit"
     },
     "checkout": {
       "what": "the T-180 checkout whose land and roads are read; it is never written",
@@ -58,7 +60,7 @@
       ]
     },
     "every": {
-      "what": "profile: metres between rows; else 100"
+      "what": "profile and sight: metres between rows; else 100 in profile and 20 in sight"
     },
     "side": {
       "what": "profile: how far to the left and right of the line the ground is read too, in metres; else 60"
@@ -97,6 +99,19 @@
     "drawn": {
       "what": "fit: a .json { ties: [[across, down, x, z], ...], lines: { name: [[across, down], ...] } }: pixels of the picture, counted from its top left; a tie is a pixel whose place in metres you know, two or more, far apart",
       "like": "file"
+    },
+    "sees": {
+      "what": "sight: the line that is looked for, asked for as line is; one with heights is looked for at them, one without on the ground",
+      "like": "line"
+    },
+    "up": {
+      "what": "sight: metres from the road up to the eye; else 1.2, a driver's"
+    },
+    "within": {
+      "what": "sight: how many metres off a place still counts; else 1000"
+    },
+    "aside": {
+      "what": "sight: metres from the road's middle to the eye, to the right as the line runs, with a minus to the left; else 0. From the middle a road's own edge hides what lies steeply below"
     }
   },
   "out": "The answer is printed; the whole of it is in the folder you give with out: heights.csv and heights.txt, profile.csv, flood.png (blue: a car gets there; yellow: a wall you tried), picture.png, or lines.json, which the setting lines takes. Exit 0 when it was worked out, whatever the answer; what you gave wrong is refused in a sentence.",
@@ -208,6 +223,18 @@
         "drawn": "ties and pixels"
       },
       "job": "p-d794-eastlink-E_2026-12-24.md: a road that leaves another where the drawing says"
+    },
+    {
+      "id": "seen-from-the-road",
+      "what": "whether a driver sees the river, and what stands before it",
+      "set": {
+        "job": "sight",
+        "checkout": "worktree",
+        "line": "over the river",
+        "lines": "the water",
+        "sees": "river"
+      },
+      "job": "p-l405-mountainon-C_2026-12-24.md: the water showed from 8 of 61 places on the climb, and the gorge's own lower steps hid the rest"
     }
   ]
 }
