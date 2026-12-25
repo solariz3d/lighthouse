@@ -149,6 +149,13 @@ test('bad input is refused in a plain sentence', async () => {
   await no({ job: 'flood', checkout: base }, /has no land to read/); fs.mkdirSync(path.join(base, 'half')); fs.copyFileSync(path.join(base, 'older', 'land_1.bin'), path.join(base, 'half', 'land_1.bin'));
   await no({ job: 'flood', land: path.join(base, 'half') }, /land_2\.bin is missing/); fs.copyFileSync(path.join(base, 'older', 'land_1.bin'), path.join(base, 'half', 'land_2.bin')); await no({ job: 'flood', land: path.join(base, 'half') }, /spoiled/);
 });
+test('drawn-line-to-road: over the wall as drawn, through the gap beside it when it may leave the drawing, with the heights that hold, and refused where the grade allows none', async () => {
+  const lines = put('pen.json', { pen: Array.from({ length: 30 }, (_, i) => [100 + 10 * i, -50 + (i % 2 ? 3 : -3)]) }), set = { job: 'route', lines, line: 'pen' }, road = (r) => Object.values(JSON.parse(r.read('route.json')))[0];
+  const held = road(await use({ ...set, wide: '0' })), free = road(await use({ ...set, wide: '120', bend: '20', loose: '12' })), cut = (p) => Math.max(...p.map(([x, z, y]) => (wallAt(x, z, true) ? 100 : 10) - y));
+  assert.ok(cut(held) > 60, 'the drawn way goes through the wall'); assert.ok(free.filter((q) => q[0] > 295 && q[0] < 345).every((q) => Math.abs(q[1]) < 36), 'the gap is found'); assert.ok(held.slice(6, -6).every((q) => Math.abs(q[1] + 50) < 1.5), 'the shake is out: ' + held.map((q) => q[1]));
+  const up = road(await use({ ...set, wide: '0', through: '200,-50,16', grade: '8' })), steep = Math.max(...up.slice(1).map((q, i) => Math.abs(q[2] - up[i][2]) / Math.hypot(q[0] - up[i][0], q[1] - up[i][1]))), at = up.find((q) => Math.abs(q[0] - 200) < 5); assert.ok(Math.abs(at[2] - 16) < 0.6, 'it holds the height: ' + at[2]); assert.ok(steep < 0.095, 'no steeper than asked: ' + steep);
+  for (const [through, why] of [['100,-53,10; 200,-50,60', /no way through: .* too little road/], ['100,390', /more than 400 m off|x,z/]]) await assert.rejects(use({ ...set, through }), (e) => { assert.match(e.message, why); assert.ok(e.refused); return true; });
+});
 test('nothing starts while somebody has the machine to himself; a hold whose holder is gone does not stop it', async () => {
   const hold = path.join(base, 'data', 'heavy-run.hold'), set = { job: 'heights', box: '0,9,0,9', step: '9' }, write = (pid, started) => fs.writeFileSync(hold, JSON.stringify({ pid, seat: 'x', cmd: 'a timing', exclusive: true, tree: 'x', token: 'x', started }));
   try {

@@ -11,12 +11,13 @@
     "try a cut or a fill before baking the land",
     "turn a line drawn on a screenshot into metres, trace",
     "design a road by its corners and radii, a surveyed line, heights that follow the ground, earthwork before a bake",
+    "smooth a hand-drawn road, clean up the flow, find a road line with the least earthwork, route a road up a cliff, alignment, heights for a new road",
     "is the river seen from the road, line of sight, what hides the view, viewshed",
     "move a road onto a ledge or a wall, least earthwork, least cut and fill, follow the contour"
   ],
   "inputs": {
     "job": {
-      "what": "heights: a table over a box. profile: along a line or a built road, its length, ground, grade, own height, cut and fill, steepest place and tightest bend. flood: how far a car gets from the hub, and whether it could leave the map. picture: the land with the roads and your lines on it, from above or from an eye in the air. sight: from an eye along a line or a built road, how much of another line can be seen, and how far off the ground stands that hides it. settle: a road with heights moved sideways to where the ground stands at them, the least cut and fill for the least swerving. fit: lines drawn on a north-up picture, from pixels to metres. lay: a road from its corners and the radius of each bend, laid as the checkout lays its own, with heights found for it: a low bank over the ground",
+      "what": "heights: a table over a box. profile: along a line or a built road, its length, ground, grade, own height, cut and fill, steepest place and tightest bend. flood: how far a car gets from the hub, and whether it could leave the map. picture: the land with the roads and your lines on it, from above or from an eye in the air. sight: from an eye along a line or a built road, how much of another line can be seen, and how far off the ground stands that hides it. settle: a road with heights moved sideways to where the ground stands at them, the least cut and fill for the least swerving. route: a line drawn by hand made into one a car can drive: the shake out, the bends kept, and inside a corridor the way and the heights that move the least rock under a grade. fit: lines drawn on a north-up picture, from pixels to metres. lay: a road from its corners and the radius of each bend, laid as the checkout lays its own, with heights found for it: a low bank over the ground",
       "values": [
         "heights",
         "profile",
@@ -25,10 +26,11 @@
         "sight",
         "settle",
         "fit",
-        "lay"
+        "lay",
+        "route"
       ],
       "required": true,
-      "like": "heights, profile, flood, picture, sight, settle, fit or lay"
+      "like": "heights, profile, flood, picture, sight, settle, route, fit or lay"
     },
     "checkout": {
       "what": "the T-180 checkout whose land and roads are read; it is never written",
@@ -68,7 +70,7 @@
       ]
     },
     "every": {
-      "what": "profile, sight and settle: metres between rows; else 100 in profile, 20 in sight and 45 in settle. lay: metres between two heights; else 70"
+      "what": "profile, route, sight and settle: metres between rows; else 100 in profile, 20 in sight and 45 in settle. lay: metres between two heights; else 70"
     },
     "side": {
       "what": "profile: how far to the left and right of the line the ground is read too, in metres; else 60. settle: how far a place may be moved; else 30"
@@ -122,7 +124,7 @@
       "what": "lay: how many metres the road lies over the ground; else 0.6"
     },
     "grade": {
-      "what": "lay: the steepest it may be, in per cent; else 8"
+      "what": "lay: the steepest it may be, in per cent; else 8. route: the steepest it may be, in percent, or metres along:percent with ; between; else 8.5"
     },
     "sees": {
       "what": "sight: the line that is looked for, asked for as line is; one with heights is looked for at them, one without on the ground",
@@ -136,9 +138,28 @@
     },
     "aside": {
       "what": "sight: metres from the road's middle to the eye, to the right as the line runs, with a minus to the left; else 0. From the middle a road's own edge hides what lies steeply below"
+    },
+    "through": {
+      "what": "route: places it goes through, x,z,height or x,z, with ; between, on or near the drawn line; an end of the line that is not named takes the ground's height",
+      "like": "-3514,2395,431; -4884,-1669,188"
+    },
+    "wide": {
+      "what": "route: how many metres to each side of the drawn line it may go, one number, or metres along:metres to each side with ; between (0:40; 1500:150); else 60"
+    },
+    "bend": {
+      "what": "route: the least radius it tries for, in metres; else 60"
+    },
+    "loose": {
+      "what": "route: how much of the pen's shake goes: bends shorter than about six times this many metres are smoothed away; else 40"
+    },
+    "keep": {
+      "what": "route: how far off the drawn line costs as much as a cut 10 m deep, in metres; else 60. Larger lets it go further for less rock"
+    },
+    "clear": {
+      "what": "route: names of built roads, with ; between, beside which it leaves room for rock to stand between the two beds"
     }
   },
-  "out": "The answer is printed; the whole of it is in the folder you give with out: heights.csv and heights.txt, profile.csv, flood.png (blue: a car gets there; yellow: a wall you tried), picture.png, settled.json, or lines.json, which the setting lines takes. After lay also laid.json, each road with its corners and heights as layRoad takes them. Exit 0 when it was worked out, whatever the answer; what you gave wrong is refused in a sentence.",
+  "out": "The answer is printed; the whole of it is in the folder you give with out: heights.csv and heights.txt, profile.csv, flood.png (blue: a car gets there; yellow: a wall you tried), picture.png, settled.json, route.json and via.txt, or lines.json, which the setting lines takes. After lay also laid.json, each road with its corners and heights as layRoad takes them. Exit 0 when it was worked out, whatever the answer; what you gave wrong is refused in a sentence.",
   "reset": "Nothing is left in the station, and nothing is written but the folder of results.",
   "notes": [
     "It does not start while somebody has the machine to himself (an exclusive hold), and takes no slot of its own: a run is a few seconds.",
@@ -147,7 +168,8 @@
     "The tightest bend is the circle through a point of the line and its neighbours 10 m or more to each side; grade is over 20 m. A line of few corners with smooth no has corners, not bends.",
     "The land in a picture is a sketch in the desert's colours: right in shape, sun and shadow, with no plants, buildings or water. For how the hub itself looks: map-stills.",
     "In a slanted picture your lines are lifted to the ground where they run under it, so a planned cut shows; the built roads are not.",
-    "Fit knows no colours and finds no strokes: read the pixels off the picture yourself. Three ties or more, or a wrong one cannot be told."
+    "Fit knows no colours and finds no strokes: read the pixels off the picture yourself. Three ties or more, or a wrong one cannot be told.",
+    "A route is the cheapest in its corridor, not a good road by itself: where it still needs more than 40 m of cut or of rock under it, the rock has to change (ground, to try it) or the corridor has to grow. It does not know its own other legs: look where two of them lie side by side."
   ],
   "variations": [
     {
@@ -314,6 +336,19 @@
         "plans": "corners of each road"
       },
       "job": "p-d799-roads-C_2026-12-24.md: the flat roads' heights were tried from a scratch script on this bench's engine; laying a line was not a setting yet"
+    },
+    {
+      "id": "drawn-line-to-road",
+      "what": "a line drawn by hand over cliffs, made drivable: eased, moved to where the rock lets it, with heights",
+      "set": {
+        "job": "route",
+        "checkout": "worktree",
+        "lines": "drawn lines",
+        "line": "one of them",
+        "through": "heights that hold",
+        "wide": "120"
+      },
+      "job": "p-l406-east-C_2026-12-25.md: eleven km of rim road drawn over cliffs of 120 to 240 m"
     }
   ]
 }
