@@ -8,3 +8,8 @@
 - Not found: whether it hands over a model file through Claude, its triangles, and the rights to what is made that way.
 **If he wants it tried:** one prop beside ours, same photograph, same size: triangles, draws, joints (`world/clean-joints`), and his eye. The plan and the money are his.
 Held, one line, nothing begun.
+
+## 14:56, a second link: twelve words for realism
+https://x.com/nabushhh/status/2136209607307481440 (read through the mirror): noise, normal maps, roughness, corner darkening, soft shadows, light through thin things, flat mirrors, **water caustics**, rim light by angle, light in the air, glow, ACES.
+Held against our code (T-180 `lib-lamp-shadows`): eleven are there. ACES `world.js:214`; light through a leaf's back `hub/garden_leaf.js:112`; beams `hub/sun.js`. Glow is built and OFF by his own pick, `themes/og.js:83` ("his pick: none"); the lamps have halos of their own.
+**The one we do not have: caustics,** the net of light on a pool's bed and under a bridge (no file under `app/home/world` names it). A lean: worth making for the round pool, the river's shallows and the bridges' undersides; one moving picture read once, so that it hardly weighs on the frame. After the frames' work, a real photograph first. Not begun.
