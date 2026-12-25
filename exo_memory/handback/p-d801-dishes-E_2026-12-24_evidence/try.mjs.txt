@@ -1,0 +1,6 @@
+import {createRequire} from 'node:module';const q=createRequire('C:/x/');const R='C:/consonance-scratch/e-d801-dishes/app/';
+const L=q(R+'home/world/outside/land.js'),{landBytes}=q(R+'test/landfile.js'),land=L.parseLand(landBytes());
+const {Works}=await import('file:///'+R+'home/world/areas/stops/parts.js'),P=await import('file:///'+R+'home/world/areas/plan.js'),{PROPS}=await import('file:///'+R+'home/world/props/index.js');
+for(const n of ['dishes','old_planes']){const p=P.BESIDE[n],m=await import('file:///'+R+`home/world/areas/${n}/index.js`),w=new Works({plain:true});w.ground=(x,z)=>{const t=P.toWorld(p,x,z);return land.at(...t)-p.y};const made=m.make(w,w.ground,p);
+for(const [k,M] of [['near',w.of],['far',w.away]]){let t=0,bad=0,o=[],lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(const [s,l] of M){let c=0;for(const g of l){const a=g.attributes.position.array;c+=a.length/9;for(let i=0;i<a.length;i++){if(!Number.isFinite(a[i]))bad++;lo[i%3]=Math.min(lo[i%3],a[i]);hi[i%3]=Math.max(hi[i%3],a[i])}}t+=c;o.push(s+' '+c)}console.log(n,k,t,'bad',bad,'box',lo.map(v=>v.toFixed(1)).join(),hi.map(v=>v.toFixed(1)).join(),'|',o.sort((a,b)=>b.split(' ').pop()-a.split(' ').pop()).slice(0,9).join(', '))}
+console.log(n,'lamps',made.lamps.length,'footprint out:',w.stood.filter(s=>P.outside(p.footprint,s.x,s.z)>0).map(s=>[s.x,s.z].join()).join(' '))}
