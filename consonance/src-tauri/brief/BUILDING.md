@@ -342,6 +342,16 @@ his process list or his disk is ours to clean, and he should never be the one to
     (`exo_memory/loop/change_l406_rim_south_2026-12-25.md`); one sags 16 m in its middle, which one photograph would have shown.
     Falsifier: he again names a thing as wrong that a photograph beside it would have shown.
 
+14. The joints first, for anything built out of parts. Before the shape is drawn, the builder writes down where its parts meet and what
+    joins them there (a plate, a shoe, a seat cut in the rock), from the photographs of item 13. Those are the pairs meant to overlap.
+    Each piece is then checked with `node consonance/benches/bench.js use clean-joints`, those pairs named with `--meant` and
+    `--must clean` on the rest, before its first picture goes to anyone. The packet for a model asks for both.
+    His, 2026-12-25: "need nice clean finished lines on every object"; and, once the finder stood: "we should have just thought of this
+    BEFORE designing".
+    Why: our bars were drawn from middle to middle and nothing trimmed them, and afterwards no test can tell a leg poking through a deck
+    from a leg in its footing (`exo_memory/handback/p-d825-bench-E_2026-12-25.md`). Only the maker knows, and only while making it.
+    Falsifier: he finds a part running through another in a piece made after this, or naming the meant pairs costs more than drawing it.
+
 ---
 
 ## The order of a dispatch

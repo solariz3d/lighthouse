@@ -1,0 +1,42 @@
+{
+ "lap": "D839",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "bbedb34d887cab465005c6b387990794d63fa1b6",
+  "C:/Users/nname/Desktop/lighthouse": "d9a27dcdc431bb184cd55bcb758c24c6fe52a852"
+ },
+ "nodes": [
+  {
+   "id": "steer",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d839_steer_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d839-steer-B_2026-12-25.md",
+   "allow": [
+    "src-tauri/src/*.rs",
+    "src-tauri/tests/*.rs",
+    "app/home/controller.js",
+    "app/home/demo.js",
+    "app/home/drive/*.js",
+    "app/home/drive/*.css",
+    "tools/hub-sound-page.cjs",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d839-*",
+    "exo_memory/handback/p-d839-*/**/*.js*",
+    "exo_memory/loop/read_D839_steer_2026-12-25.md",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
