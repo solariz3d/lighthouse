@@ -12,11 +12,12 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const { launch } = require('../../lib/hubworld.js'), { refuse } = require('../../lib/tree.js');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.css': 'text/css', '.wasm': 'application/wasm' };
-// what the page shows a bench, in the served copy only
+// what the page shows a bench, in the served copy only. The world is shown by the first of the two lines the page has: a page that tells how the places come in shows it with that note
+const HELD = '{ const draw = view.draw; view.draw = (...a) => { if (!window.__held) draw(...a); }; window.__view = view; ';
 const SHOWN = [
   ['/app/index.html', 'closeDirty = () => !!shell.getState().dirty;', 'window.__shell = shell; closeDirty = () => !!shell.getState().dirty;'],
   ['/app/preview/index.js', 'return { preview: p, unmount()', 'win.__pv = p; return { preview: p, unmount()'],
-  ['/app/preview/index.js', 'preview.setWorld(view);', '{ const draw = view.draw; view.draw = (...a) => { if (!window.__held) draw(...a); }; window.__view = view; preview.setWorld(view); }'],
+  ['/app/preview/index.js', ['preview.setWorld(view, COMING);', HELD + 'preview.setWorld(view, COMING); }'], ['preview.setWorld(view);', HELD + 'preview.setWorld(view); }']],
 ];
 const FRAMES = `(() => { document.title = 'zz-headless-test'; try { localStorage.setItem('t180.guide.done', '1'); } catch (e) {}
   const raf = window.requestAnimationFrame.bind(window); let at = 0, sum = 0;
@@ -28,7 +29,7 @@ async function openBuilder({ root, px = [1600, 900], world = true, flags = [], l
   const srv = http.createServer((q, s) => { const url = decodeURIComponent(q.url.split('?')[0]), p = path.resolve(root, '.' + url), rel = path.relative(root, p);
     if (rel.startsWith('..') || path.isAbsolute(rel)) { s.writeHead(403); s.end(); return; }
     fs.readFile(p, (e, b) => { if (e) { missing.push(url); s.writeHead(404); s.end(); return; }
-      for (const [file, from, to] of SHOWN) if (url === file) { const t = b.toString(); if (t.split(from).length !== 2) { missed.add(`${file}: ${from}`); continue; } b = Buffer.from(t.replace(from, () => to)); }
+      for (const [file, ...ways] of SHOWN) if (url === file) { const t = b.toString(), way = (Array.isArray(ways[0]) ? ways : [ways]).find(([from]) => t.split(from).length === 2); if (!way) { missed.add(`${file}: ${[ways[0]].flat()[0]}`); continue; } const [from, to] = way; b = Buffer.from(t.replace(from, () => to)); }
       s.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); s.end(b); }); });
   await new Promise((ok, no) => { srv.once('error', no); srv.listen(0, '127.0.0.1', ok); });
   let browser = null; const close = async () => { try { if (browser) await browser.close(); } finally { srv.close(); srv.closeAllConnections(); } };
@@ -40,14 +41,14 @@ async function openBuilder({ root, px = [1600, 900], world = true, flags = [], l
     const t0 = Date.now(); await page.goto(`http://127.0.0.1:${srv.address().port}/app/index.html${world ? '?world=1' : ''}`, { waitUntil: 'load' });
     await page.waitForFunction(() => window.__pv && window.__shell, { timeout: 60000, polling: 100 }).catch(() => { throw new Error('the builder did not come up; not found in the served files: ' + ([...missed].join('; ') || 'nothing')); });
     const drawS = (Date.now() - t0) / 1000;
-    if (world) await page.waitForFunction(() => { document.title = 'zz-headless-test'; if (window.__view) return true; const h = document.querySelector('.preview-hud'), m = h && /the world [^·]*/.exec(h.textContent); if (m && /could not|stopped/.test(m[0])) throw new Error(m[0]); return false; }, { timeout: 90000, polling: 100 });
+    if (world) await page.waitForFunction(() => { document.title = 'zz-headless-test'; if (window.__view) return true; const h = document.querySelector('.preview-hud'), m = h && /the (world|desert) (could not|stopped)[^·]*/.exec(h.textContent); if (m) throw new Error(m[0]); return false; }, { timeout: 90000, polling: 100 });
     const landS = (Date.now() - t0) / 1000;
     const look = (eye, at, fov = null) => page.evaluate(([e, t, f]) => { const p = window.__pv; p.setMode('free'); if (f) p.rig.setFov ? p.rig.setFov(f) : (p.rig.fov = f); p.rig.free.lookFrom(e, t); }, [eye, at, fov]);
     return { browser, page, errors, missing, drawS, landS, t0, close, look,
       stand: async (eye, at, fov) => { const [e, t] = await page.evaluate((l) => l.map(([x, z, up]) => [x, window.__view.land().at(x, z) + up, z]), [eye, at]); await look(e, t, fov); return [e, t]; },
       road: (start = { pos: [-500, 45, -760], heading: Math.PI / 2, pitch: 0 }) => page.evaluate((st) => { const s = window.__shell, d = structuredClone(s.getState().history.present); d.start = st; s.adopt(d); for (let i = 0; i < 3; i++) s.extend({ length: 250 }); return s.getState().history.present.pieces ? s.getState().history.present.pieces.length : 0; }, start),
       state: () => page.evaluate(() => (window.__view && window.__view.state ? JSON.parse(JSON.stringify(window.__view.state())) : null)),
-      whole: async (s) => { const a = Date.now(); const ok = await page.waitForFunction(() => { const h = document.querySelector('.preview-hud'), m = h && /the world (could not|stopped)[^·]*/.exec(h.textContent); if (m) throw new Error(m[0]); const v = window.__view; return !v || !v.state || v.state().settled; }, { timeout: s * 1000, polling: 250 }).then(() => true, (e) => { if (/the world/.test(e.message)) throw e; return false; }); return ok ? (Date.now() - a) / 1000 : null; } };
+      whole: async (s) => { const a = Date.now(); const ok = await page.waitForFunction(() => { const h = document.querySelector('.preview-hud'), m = h && /the (world|desert) (could not|stopped)[^·]*/.exec(h.textContent); if (m) throw new Error(m[0]); const v = window.__view; return !v || !v.state || v.state().settled; }, { timeout: s * 1000, polling: 250 }).then(() => true, (e) => { if (/the (world|desert) /.test(e.message)) throw e; return false; }); return ok ? (Date.now() - a) / 1000 : null; } };
   } catch (e) { errors.slice(0, 8).forEach((x) => log('page: ' + x)); await close(); throw e; }
 }
 module.exports = { openBuilder };
