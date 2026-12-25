@@ -1,0 +1,47 @@
+D earlier map 2.5 own 2.4 card 2.31 draws 501 mean 2.57 tick 0
+A main 2.8 own 2.7 card 2.38 draws 572 mean 2.88 tick 0
+B join 2.9 own 2.7 card 1.95 draws 579 mean 2.89 tick 0
+C no rock 2.9 own 2.7 card 1.95 draws 579 mean 2.89 tick 0
+part: D A B
+0 12 12 desert / pole_far-timber
+0 8 8 desert / tap_far-timber
+0 6 6 desert / wires
+23 23 28 desert / wild-bursage
+20 20 16 desert / wild-joshua
+23 23 26 desert / wild-creosote
+15 15 18 desert / wild-grass
+0 3 3 desert / pylon_corner_far-concrete
+0 3 3 desert / pylon_corner_far-steel
+0 3 3 desert / pylon_corner_far-insulator
+0 3 3 desert / pylon_corner_far-painted
+0 2 2 desert / end_far-timber
+0 2 2 desert / north_arch-kit-glow
+0 2 2 desert / roadside-shadows
+2 3 3 desert / kit-shadow-on-land
+1 2 2 desert / kit-lamps-on-land
+0 1 1 desert / transformer_far-steel
+0 1 1 desert / transformer_far-painted
+0 1 1 desert / transformer_far-concrete
+0 1 1 desert / transformer_far-insulator
+0 1 1 desert / fence_far-painted
+0 1 1 desert / lamp_far-painted
+0 1 1 desert / lamp_far-lampglass
+0 1 1 desert / breaker_far-steel
+0 1 1 desert / breaker_far-painted
+0 1 1 desert / breaker_far-insulator
+0 1 1 desert / gantry_far-concrete
+0 1 1 desert / gantry_far-steel
+0 1 1 desert / gantry_far-insulator
+0 1 1 desert / pylon_far-concrete
+0 1 1 desert / pylon_far-steel
+0 1 1 desert / pylon_far-insulator
+0 1 1 desert / pylon_far-painted
+0 1 1 desert / mine-stops-neon
+0 1 1 desert / mine-kit-glow
+0 1 1 desert / mine-paint-list
+0 1 1 desert / props-paintings
+0 1 1 desert / north_arch-paint-list
+0 1 1 desert / north-arch-far
+0 1 1 desert / north_arch-stops-neon
+0 1 1 desert / kit-apron-gravel
+D gate reads gate 2.5, hub 4.5, gate 2.5

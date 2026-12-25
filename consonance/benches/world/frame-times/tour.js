@@ -11,7 +11,9 @@
  * the frames, and the frames under its bursts are set against the rest.
  *
  *   node tour.js --hub <checkout> --out <folder> [--cars-from <game folder>] [--window 2560x1440] [--clock 2026-12-21T12:00:00] [--slow 4] [--app consonance]
- *                [--places hub,gate,drive,town,circuit,needle,drift,hall] [--lines walk,road,road,lap,drift] [--list yes] [--off part;part] [--plant 3] [--name day] [--why yes] [--early yes]
+ *                [--places hub,gate,drive,town,circuit,needle,drift,hall] [--lines walk,road,road,lap,drift,past:<place>] [--list yes] [--off part;part] [--plant 3] [--name day] [--why yes] [--early yes]
+ *   --lines past:cinema: a drive at 80 m/s along the nearest road of 400 m or more, from 700 m before the place to 100 m past it (less where the road is
+ *   shorter); any name of the checkout's plan of places. Several with commas: a drive past each, with its own figures
  *   --list yes: at each place, the draws of one frame by the part that makes them. --off "part;part": each a pattern for the names --list says; the place timed with that
  *   part hidden, then whole again
  *   --slow: the page's thread slowed so many times (the browser's own); --plant: ms of waiting put in every frame's script at the first place, which must show
@@ -68,6 +70,13 @@ const eyeAt = (x, z, up, tx, tz, tup) => ({ x, z, up, tx, tz, tup });
 const HELD = { hub: { what: "the hub's own camera" }, gate: { what: 'stepping out of the gate', eye: eyeAt(-15, 56, 1.65, -48.1, 179.7, 11) }, drive: { what: 'the drive to the Ring, at a seat', eye: eyeAt(-81.7, 294.9, 1.6, -48.1, 179.7, 11) },
   town: { what: 'the town, its main street', road: 'town, main street', from: 25, up: 1.65 }, circuit: { what: 'the race circuit, the grid', lap: 13400, up: 1.2 }, needle: { what: 'the race circuit, in the Needle', lap: 7640, up: 1.2 },
   drift: { what: 'the drift track, the start of its lap', drift: () => 0, up: 1.2 }, hall: { what: 'the drift track, the way into its Hall', drift: (D) => D.hall - 40, up: 1.2 } };
+/** the piece of the nearest long road that passes a place: roads [{ name, p, y }], from `before` m ahead of its nearest point to `after` m beyond, the way round that has the longer run-up */
+function pastOf(roads, at, before = 700, after = 100) {
+  let best = null; for (const r of roads) { const c = [0]; for (let i = 1; i < r.p.length; i++) c.push(c[i - 1] + Math.hypot(r.p[i][0] - r.p[i - 1][0], r.p[i][1] - r.p[i - 1][1])); const all = c[c.length - 1]; if (all < 400) continue;
+    r.p.forEach((q, i) => { const d = Math.hypot(q[0] - at.x, q[1] - at.z); if (!best || d < best.d) best = { d, r, c, i, all }; }); }
+  if (!best) throw new Error('no road of 400 m'); const { r, c, i, all, d } = best, back = c[i] < before && all - c[i] > c[i], a = back ? c[i] - after : c[i] - before, b = back ? c[i] + before : c[i] + after, keep = c.map((m, k) => (m >= a && m <= b ? k : -1)).filter((k) => k >= 0); if (back) keep.reverse();
+  return { road: r.name, off: d, metres: Math.min(all, b) - Math.max(0, a), line: { p: keep.map((k) => r.p[k]), y: r.y ? keep.map((k) => r.y[k]) : null } };
+}
 async function linesOf(root) {
   const mod = (f) => import(pathToFileURL(path.join(root, 'app/home/world/outside', f)).href), [N, C, R, G] = await Promise.all(['network.js', 'circuit_line.js', 'roadline.js', 'ring_line.js'].map(mod));
   const lap = C.layCircuit(R.layRoad), road = (n) => { const r = N.ROADS.find((x) => x.name === n); if (!r) throw new Error('no road ' + n); return { p: r.p, y: r.y }; }, ring = { p: G.RING.p, y: G.RING.y };
@@ -75,7 +84,9 @@ async function linesOf(root) {
   const F = path.join(root, 'app/home/world/outside/drift_line.js'), D = fs.existsSync(F) ? await import(pathToFileURL(F).href) : null, dl = D && D.WAYS.find((w) => w.name === 'the lap');   // not every checkout has a drift track
   const drift = dl && { p: dl.p, y: dl.y, s: dl.s, hall: dl.s[dl.p.reduce((m, q, i) => (Math.hypot(q[0] - D.HALL.x, q[1] - D.HALL.z) < Math.hypot(dl.p[m][0] - D.HALL.x, dl.p[m][1] - D.HALL.z) ? i : m), 0)] };
   const drive = road('the drive'), walk = { p: [[-4, 14], [-8, 30], ...drive.p], y: [0, 0, ...(drive.y || drive.p.map(() => null))] };
-  return { lap, drift, road, LINES: { walk: { what: 'a walk from the cars out by the gate and down the drive', speed: 4.2, up: 1.65, seconds: 30, line: walk }, road: { what: 'a drive on the main road, past the station and the town', speed: 80, up: 1.2, seconds: 45, line: { p: round.map((i) => ring.p[i]), y: ring.y ? round.map((i) => ring.y[i]) : null } },
+  const plan = await import(pathToFileURL(path.join(root, 'app/home/world/areas/plan.js')).href), spots = { ...plan.AREAS, ...plan.BESIDE };
+  const past = (name) => { const at = spots[name]; if (!at) throw new Error('no place ' + name); const l = pastOf(N.ROADS, at); return { what: `a drive past ${name}, on ${l.road}, ${Math.round(l.off)} m off, ${Math.round(l.metres)} m`, speed: 80, up: 1.2, seconds: l.metres / 80, line: l.line }; };
+  return { lap, drift, road, past, LINES: { walk: { what: 'a walk from the cars out by the gate and down the drive', speed: 4.2, up: 1.65, seconds: 30, line: walk }, road: { what: 'a drive on the main road, past the station and the town', speed: 80, up: 1.2, seconds: 45, line: { p: round.map((i) => ring.p[i]), y: ring.y ? round.map((i) => ring.y[i]) : null } },
     lap: { what: 'a drive on the race circuit', speed: 80, up: 1.2, seconds: 40, line: { p: lap.p, y: lap.y } },
     ...(drift ? { drift: { what: 'a drive on the drift track', speed: 25, up: 1.2, seconds: 40, line: { p: drift.p, y: drift.y } } } : {}) } };
 }
@@ -131,6 +142,7 @@ async function tour({ root, out, ac = '', window: win = '2560x1440', clock = '20
     if (h.road) { const r = W.road(h.road), i = Math.min(h.from, r.p.length - 8), q = r.p[Math.max(0, r.p.length > 30 ? i : 2)], t = r.p[r.p.length - 1]; eye = eyeAt(q[0], q[1], h.up, t[0], t[1], h.up); }
     if (h.drift && !W.drift) throw new Error('this checkout has no drift track');
     if (h.lap || h.drift) { const L = h.drift ? W.drift : W.lap, from = h.drift ? Math.max(0, h.drift(L)) : h.lap, k = (m) => { const g = L.s.findIndex((s) => s >= m); return g < 0 ? L.p.length - 1 : g; }, i = k(from), j = k(from + (h.drift ? 30 : 60)); eye = { ...eyeAt(L.p[i][0], L.p[i][1], h.up, L.p[j][0], L.p[j][1], h.up), y: L.y[i], ty: L.y[j] }; } return { id, what: h.what, eye }; });
+  for (const l of lines) if (l.startsWith('past:')) W.LINES[l] = W.past(l.slice(5));
   for (const l of lines) if (!W.LINES[l]) throw new Error('lines are ' + Object.keys(W.LINES).join(', '));
   const kill = setTimeout(() => { log('ended by its own clock'); process.exit(3); }, END), card = watchCard(), appEnd = app ? watchApp(app) : null, t00 = Date.now(); let hub = null, stopped = '';
   const watch = setInterval(() => { const o = his(); if (o.length) { stopped = o.join(' and ') + ' was opened: stopped, no figure from this run'; log(stopped); (hub ? hub.close() : Promise.resolve()).finally(() => process.exit(4)); } }, 10000);
@@ -167,7 +179,7 @@ const lineOf = (s) => `${s.id}: median ${s.median} p95 ${s.p95} longest ${s.long
 function textOf(r) { const m = (x) => `page ${x.page.privateMB} MB (its card ${x.page.cardMB}), drawing process ${x.drawing.privateMB} MB, card held by it ${x.drawing.cardMB} MB, whole card ${x.wholeCardMB} MB`;
   return [`${r.name}: ${r.window} at ${r.clock}${r.slow > 1 ? ', the page slowed ' + r.slow + ' times' : ''}, ${r.cars} ${r.real ? 'installed cars' : 'grey boxes'}, drawn at ${r.what.buffer.join('x')}; open in ${(r.opened / 1000).toFixed(1)} s`, ...r.spells.map((s) => '  ' + lineOf(s)), `  memory, open: ${m(r.memory.open)}; script heap ${r.what.heapMB}, pictures ${r.what.texMB}, shapes ${r.what.geoMB}`, `  memory, end:  ${m(r.memory.end)}; script heap ${r.whatEnd.heapMB}`,
     ...(r.planted ? [`  ${r.planted.ms} ms planted in script: its own work ${r.planted.scriptOwn}, the frame ${r.planted.frame}: ${r.planted.ok ? 'held' : 'DID NOT HOLD'}`] : []), ...(r.app ? ['  the app beside it: ' + JSON.stringify(r.app)] : []), ...r.errors.slice(0, 4).map((e) => '  FAULT ' + e)]; }
-module.exports = { figures, low, limitOf, beside, collections, allocated, tour, HELD, linesOf };
+module.exports = { figures, low, limitOf, beside, collections, allocated, tour, HELD, linesOf, pastOf };
 
 if (require.main === module) { const a = process.argv.slice(2), arg = (n, d = '') => { const i = a.indexOf('--' + n); return i < 0 ? d : a[i + 1]; }, list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
   tour({ root: path.resolve(arg('hub')), out: path.resolve(arg('out')), ac: arg('cars-from'), window: arg('window', '2560x1440'), clock: arg('clock', '2026-12-21T12:00:00'), slow: Number(arg('slow', '1')), app: arg('app'), places: list(arg('places', 'hub,gate,drive,town,circuit,needle')), lines: list(arg('lines', 'walk,road')), list: arg('list') === 'yes', off: arg('off').split(';').map((x) => x.trim()).filter(Boolean), plant: Number(arg('plant', '0')), why: arg('why', 'no') === 'yes', early: arg('early', 'no') === 'yes', name: arg('name', 'tour') })
