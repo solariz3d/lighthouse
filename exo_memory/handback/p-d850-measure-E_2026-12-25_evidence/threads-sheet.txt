@@ -1,0 +1,28 @@
+﻿14:48:45 drawing busy: ThreadPoolForegroundWorker 90%, CrGpuMain 45%, VizCompositorThread 8%, Chrome_ChildIOThread 8%,  4%
+14:48:48 page busy: CrRendererMain 94%, ThreadPoolForegroundWorker 12%, ThreadPoolForegroundWorker 4%, Chrome_ChildIOThread 1%, Compositor 1%
+14:48:51 page busy: 
+14:48:54 page busy: 
+14:49:28 drawing busy: ThreadPoolForegroundWorker 89%, ThreadPoolForegroundWorker 85%, ThreadPoolForegroundWorker 82%, CrGpuMain 47%, VizCompositorThread 4%, Chrome_ChildIOThread 4%,  4%
+14:49:31 page busy: CrRendererMain 96%, Compositor 6%, Chrome_ChildIOThread 4%, ThreadPoolForegroundWorker 4%, ThreadPoolForegroundWorker 1%, ThreadPoolForegroundWorker 1%
+14:49:34 page busy: 
+14:49:37 page busy: 
+14:50:10 drawing busy: VizCompositorThread 99%, CrGpuMain 50%, Chrome_ChildIOThread 5%,  1%
+14:50:13 page busy: CrRendererMain 96%, ThreadPoolForegroundWorker 7%, Chrome_ChildIOThread 5%, Compositor 3%
+14:50:16 page busy: 
+14:50:19 page busy: 
+14:50:52 drawing busy: CrGpuMain 98%, VizCompositorThread 97%
+14:50:55 page busy: 
+14:50:58 page busy: 
+14:51:01 page busy: 
+14:51:34 drawing busy: VizCompositorThread 98%, CrGpuMain 44%, Chrome_ChildIOThread 7%
+14:51:37 page busy: CrRendererMain 90%, Chrome_ChildIOThread 5%, ThreadPoolForegroundWorker 5%, Compositor 4%
+14:51:40 page busy: 
+14:51:43 page busy: 
+14:52:16 drawing busy: VizCompositorThread 99%, CrGpuMain 41%, Chrome_ChildIOThread 4%
+14:52:19 page busy: CrRendererMain 89%, ThreadPoolForegroundWorker 7%, Chrome_ChildIOThread 5%, Compositor 1%
+14:52:22 page busy: 
+14:52:25 page busy: 
+14:52:58 drawing busy: CrGpuMain 60%, VizCompositorThread 18%, Chrome_ChildIOThread 5%,  2%
+14:53:01 page busy: CrRendererMain 99%, Compositor 5%, ThreadPoolForegroundWorker 5%, Chrome_ChildIOThread 4%
+14:53:04 page busy: 
+14:53:07 page busy: 
