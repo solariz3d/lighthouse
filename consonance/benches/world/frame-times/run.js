@@ -101,11 +101,11 @@ async function timed({ inputs, out, log }, ends) {
     memoryAsked(inputs); let bad = 0; for (const root of roots) { log(`${path.basename(root)}: what the open hub holds`); bad = Math.max(bad, await memory(root, { inputs, out, log, name: roots.length > 1 ? 'memory-' + path.basename(root) : 'memory' })); }
     return bad;
   }
-  const strict = inputs.quiet === 'yes', asBuilder = inputs.page === 'builder';
+  const strict = inputs.quiet === 'yes', asBuilder = inputs.page === 'builder'; if (inputs.rate === 'both' && !asBuilder) throw T.refuse('rate both is for page builder');
   if (strict) { const on = running(); if (on.length) throw T.refuse(on.join(' and ') + ' is running: no timing while his game or hub is open');
     require(path.join(__dirname, '../../../tools/heavy-run.js')).hold({ cmd: 'frame times ' + roots.map((r) => path.basename(r)).join(', '), exclusive: true, timing: true });
     ends.push(watch(HIS, (name) => { log((name ? name + ' was opened' : 'the look for his game and hub ended') + ': stopped, no figure from this run'); process.exit(2); })); }   // the browser and the hold end with this process
-  if (asBuilder) { if (!strict) T.beHeavy([{ cargo: true, node: [] }], 'builder frame times'); if (strict) await quiet(log, 5); let bad = 0; for (const r of roots) bad = Math.max(bad, await require('./builder.js').builder(r, { inputs, log })); return bad; }   // what drawing costs with the world under the road
+  if (asBuilder) { if (!strict) T.beHeavy([{ cargo: true, node: [] }], 'builder frame times'); if (strict) await quiet(log, 5); let bad = 0; for (const rate of inputs.rate === 'both' ? ['paced', 'uncapped'] : [inputs.rate]) for (const r of roots) bad = Math.max(bad, await require('./builder.js').builder(r, { inputs: { ...inputs, rate }, out, log })); return bad; }   // what drawing costs with the world under the road
   let wrong = 0;   // the exit of the opening and of the sheet
   if (inputs.trace === 'yes') {   // the first minute as it is met: the stops named from the browser's own trace, and what a middle frame takes on each thread. Exit 1 on a fault of the page, or a trace that lost events
     if (roots.length !== 1 || !(Number(inputs['trace-seconds']) > 0 && Number(inputs['trace-seconds']) <= 240) || !(Number(inputs['trace-stops']) >= 1)) throw T.refuse('the trace takes one checkout; trace-seconds is 1 to 240 and trace-stops 1 or more');
