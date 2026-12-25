@@ -2,7 +2,7 @@
 /* node --test consonance/benches/world/frame-times/tour.test.js : the arithmetic of tour.js, no browser */
 const test = require('node:test');
 const assert = require('node:assert');
-const { figures, low, limitOf, beside } = require('./tour.js');
+const { figures, low, limitOf, beside, collections } = require('./tour.js');
 
 const rows = (ms) => ms.map((m, i) => [m, 0.5, 1.5, i]);
 
@@ -36,4 +36,15 @@ test('a long frame under another program\'s burst is found, and a burst with non
   const frames = []; for (let t = 4; t < 6000; t += 4) frames.push([t, 4]);
   const calm = beside(cpu, frames); assert.equal(calm.bursts, 2); assert.equal(calm.over8, 0);
   const hit = beside(cpu, frames.map(([t, m]) => (t === 2000 ? [t, 30] : [t, m]))); assert.equal(hit.over8, 1);
+});
+
+test('a full collection in many pieces is one, small ones are counted apart, and a piece inside another is not counted twice', () => {
+  const X = (name, ms, dur, tid = 1) => ({ ph: 'X', name, pid: 1, tid, ts: ms * 1000, dur: dur * 1000 });
+  const c = collections([X('MinorGC', 100, 2), X('V8.GCScavenger', 100.2, 1.5), X('V8.GCIncrementalMarking', 5000, 7), X('V8.GCIncrementalMarking', 5010, 7), X('MajorGC', 5020, 20), X('V8.GCFinalizeMC', 5021, 12), X('V8.GCIncrementalMarking', 60000, 5), X('V8.GCIncrementalMarking', 30000, 0.3), X('V8.GC_BACKGROUND', 5000, 900, 2)], 0);
+  assert.deepEqual(c.small, { n: 1, ms: 2, longest: 2 });
+  assert.deepEqual(c.full, [{ from: 5, to: 5.02, ms: 34, longest: 20, pieces: 3, worst: ['MajorGC 20', 'V8.GCIncrementalMarking 7', 'V8.GCIncrementalMarking 7'] }, { from: 60, to: 60, ms: 5, longest: 5, pieces: 1, worst: ['V8.GCIncrementalMarking 5'] }]);
+});
+
+test('a trace with no collections says none', () => {
+  assert.deepEqual(collections([], 0), { full: [], small: { n: 0, ms: 0, longest: 0 } });
 });

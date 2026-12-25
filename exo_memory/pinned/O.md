@@ -1,6 +1,9 @@
-# O's carry (2026-12-24, D, at D798 `one`)
+# O's carry (2026-12-24, D, at D807 `stand`)
 
-**Newest: D798 `one`:** T-180 branch `o-d798-one` 091525a8 (`C:/consonance-scratch/o-d798-one`, on be35658f, not pushed): hitches, A's memory, E's mends joined; pictures the same as main's. Hand-back: `C:/consonance-scratch/o-d798-one-rec/exo_memory/handback/p-d798-one-O_2026-12-24.md`. If red, start there. E times it next (`again`); draws of 100 to 500 ms in E's exclusive hold would be ours.
+**Newest: D807 `stand`, a HOLD:** T-180 branch `o-d807-stand` 94adf139 (`C:/consonance-scratch/o-d807-stand`, on 77935f37, not pushed): the places stand in 92 to 97 s, main 115 to 132; the second drive's long frames are the page's garbage collection, no cure. Hand-back: `C:/consonance-scratch/o-d807-stand-rec/exo_memory/handback/p-d807-stand-O_2026-12-24.md`. If red, start there; E times it. Scripts in `o-d807-out/`: `open.sh <name> <checkout>`, `early.sh <name:checkout>...` (a drive while places come in), `drive.sh`.
+**D801 `race` and `sand`** are handed on: `o-d801-race` e0aa0e78, `o-d801-sand` 90a74231; their carry and map lines are on `o-d801-sand-rec`, not under this branch.
+
+**Before it, D798 `one`:** T-180 branch `o-d798-one` 091525a8 (`C:/consonance-scratch/o-d798-one`, on be35658f, not pushed): hitches, A's memory, E's mends joined; pictures the same as main's. Hand-back: `C:/consonance-scratch/o-d798-one-rec/exo_memory/handback/p-d798-one-O_2026-12-24.md`. If red, start there. E times it next (`again`); draws of 100 to 500 ms in E's exclusive hold would be ours.
 **Open from it:** does a place now appear close in front of him; the long stretches with no breath (listed in the `hitches` hand-back).
 **What `hitches` found:** the first lap's long frames were the page waiting for a processor while a place's shaders were built. Before naming a holder, set a task's wall time beside its processor time (`o-d798-out/lap.cjs <name> <checkout> 40 trace`, `readtrace.cjs`, `who.cjs`; over 40 s the trace is too big to read). 100 ms inside a getter is not the getter.
 **Timing:** `heavy-run --exclusive --timing`, no belownormal; post on the board before and after; while any hold stands start NO process, not a grep (Read, Grep, Edit tools are fine). Everyone slipped on 12-24, I four times.
