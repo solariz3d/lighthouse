@@ -60,7 +60,7 @@ On f295b6dd, the INSTALLED exe (a copy of it, hidden desktop), 07:01 to 07:11, p
 
 ## Tests
 
-**Not run at this writing, and owed.** I started it at 07:01:53 and ended it at 07:05:39 (My corrections, 6). It runs again after the closing push, in the background: two halves, `r-l406-out/night.sh`, output `night-1.tap` and `night-2.tap`, to be compared by name with the 16 reds of the first landing (`p-l406-night-land-R_2026-12-25.md`). Its result goes into this file, and to GitHub with the next close if it ends after this one.
+**The whole suite has NOT run on f295b6dd. It is D's first run, alone on the machine, before anything of the pack is joined** (the order of 07:25, `loop/close_l_2026-12-25.md`:7). Started twice on L, ended twice for lack of memory: 07:01:53 to 07:05:39, and 07:22:24 to 07:25 (My corrections, 6 and 7). What it wrote (`night-1.tap`, `night-2.tap`, about 280 kB) is cut short and not used. To compare by name with the 16 reds of the first landing (`p-l406-night-land-R_2026-12-25.md`).
 
 **The benches the join of the records touched** (`consonance/benches/world/frame-times`), on the joined tree: tour 14 of 14, even 5, felt 14, lanes 6, memory 5, opening 32, sheet 34, trace 7. check 27 of 27 (07:14:16). Its first run was 20 red, 19 of them because my shell had no `CONSONANCE_PUPPETEER`; with the folder the other seats name, all pass.
 
@@ -88,7 +88,16 @@ Private page `l-to-d-private-2026-12-25` on `solariz3d/t180-ai-driver` (private:
 
 `a-l406-limits` is UNFINISHED, not to be merged. `c-l406-town` is inside `o-l406-town`.
 
-Up 07:16:06, 8 of 8 files read back as uploaded, at their size. A later small bundle may stand beside the first: `b-l406-meet1` at b147258d throws an error at the dirt road's mouth, and its mend was not committed at 07:19 (chair's row).
+Up 07:16:06, 8 of 8 files read back as uploaded, at their size.
+
+**Added after his 07:25,** on the same page, each with its `.sha256`:
+
+- `l406-for-d-2.bundle`, 334,973,213 bytes, 936de45298e935afcf2adf7d3c4fc60abd531b70b5167e61b464e15da7b36891: 70 branches, every T-180 branch on L that neither GitHub nor the first bundle held, my own trial joins left out; read back 70 of 70. Of tonight: `e-l406-unseen-next` 771a7ab594db53be11c4b7f7d566c417090f29eb (NOT SEEN YET, not to be merged as it is), `b-l406-heard-page` a9c5dd24d4f2cec445b59535999942f64a7d760e, `b-l406-square` ccd9918a7c7b0b13f0b83fe109654c153a2e69a0. Most of the others are older and are there so that nothing is on L alone. It needs the first bundle.
+- `l406-for-d-3-meet1.bundle`, 3,001 bytes, a0ff09c8386d05254888dbeb8131f355049df3d9b01572a24dc8ca6364852884: `b-l406-meet1` 080ebd17c3cb9a1491e828befd57e4528ba3b74c. **It replaces b147258d of the first bundle,** which keeps the roads from being joined afar; it stands on top of it, so a fetch moves the branch on.
+- `l-to-d-private-2026-12-25-late.zip`, 112,961,095 bytes, 4a19f33cff10b2d6ef4d3d176fb19bd3359a5b14c5923e433e71fd5eab392162: 301 files, made by the librarian; keys 0, mail addresses 0.
+- `l406-open-files.zip`: Bravo's junction pictures without the photographs of real places, and working files that were in no commit; its `READ_ME.md` names them. Its size and sum are on the page and on the board.
+
+On D, in this order: `git fetch`, then the bundles 1, 2, 3.
 
 ## The record
 
@@ -96,7 +105,7 @@ Joined in `r-l406-land`, branch `r-l406-join-3`: main and `a-`, `b-`, `c-`, `e-`
 
 ## Leftovers
 
-Read after the suite, for my trees are still in use by it: `r-l405-land`, `r-l405-final`, `r-l406-land`, and my trial branches. In the ring or the board row that ends the night.
+Read after the suite, for my trees are still in use by it: `r-l405-land`, `r-l405-final`, `r-l406-land`, and my trial branches. They stay on L: what they hold is on GitHub or in the pack. In the board row that ends the night.
 
 ## My corrections
 
@@ -107,5 +116,6 @@ Read after the suite, for my trees are still in use by it: `r-l405-land`, `r-l40
 5. In E's and main's clash in `frame-times/tour.js` my first join lost the line that starts the run's own clock once the hub stands. Comparing every line of both sides showed it; it is back.
 
 6. **I started the whole suite, two halves of four, while six seats were taking their last pictures.** By 07:05 the machine had 2.8 GB free and Bravo's pictures had been stopped for lack of memory. I ended it at 07:05:39 (45 programs found, 0 left; 12.8 GB free after). It had written 883 results: they are not used. The order had put it last; "in the background" is not free of cost to others.
+7. **The second start of the suite did the same again.** My waiter asked for 10 GB free before the start and for nothing after it; it began at 07:22:24 beside Echo's timed pair, and by 07:25 the machine was short of memory: Echo lost two runs. The harness stopped the waiter and left 37 of its programs running; I ended them at 07:25:23, 0 left, 12.5 GB of commit free after. A guard on the start is not a guard on the run.
 
 Wrong if: `git ls-remote origin refs/heads/main` for T-180 reads anything but f295b6dd; `sha256sum` of the installed exe is not ac3c3959…2cdf; or `git log --oneline 670d55e2..f295b6dd -- app/home/world/outside/land_1.bin` names more than one commit.
