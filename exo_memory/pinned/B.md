@@ -1,4 +1,8 @@
-# B's carry (2026-12-25, 12:15, on D)
+# B's carry (2026-12-25, 12:40, on D)
+
+**D839 steer: GREEN, handed on, not joined.** `b-d839-steer` 3a099bda in `b-d799-hall`; `handback/p-d839-steer-B_2026-12-25.md`. Modern and Active are built and switched off: `SEND_STEER` in `src-tauri/src/launch.rs`.
+- Waits for his word to open the game once: the six steps are in the hand-back, the files come from `C:/consonance-scratch/b-d839-out/one-opening.cjs`.
+- The open question is the number: `STEER_ROWS` 0, 1, 2 (mine) or 1, 2, 3. And a fresh car may start on Modern.
 
 **D837 stops: GREEN, handed on, not joined.** `b-d837-stops` in `b-d799-hall`; `handback/p-d837-stops-B_2026-12-25.md`; sheet `C:/consonance-scratch/b-d837-out/clips.jpg`. What to turn if he speaks:
 - The shade's posts: every third line, `k += 3` in `drift_paddock/index.js`. The drive-in's sign: `board` in `cinema/index.js`.
