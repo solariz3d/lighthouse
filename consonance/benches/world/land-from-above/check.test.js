@@ -32,9 +32,13 @@ export function parseLand(buf) {
 }
 `);
 put('repo/' + OUT + 'network.js', `const turn = Array.from({ length: 41 }, (_, i) => [50 * Math.cos(i / 40 * Math.PI), 50 * Math.sin(i / 40 * Math.PI)]);
-export const ROADS = [{ name: 'the new road', w: 8, p: [[0, -200], [0, 200]], y: [10, 30] }, { name: 'half a ring, tight', w: 6, p: turn }];
+export const ROADS = [{ name: 'the new road', w: 8, p: [[0, -200], [0, 200]], y: [10, 30] }, { name: 'half a ring, tight', w: 6, p: turn }, { name: 'not baked yet', w: 8, wall: true, p: [[200, -100], [200, 100]], y: [30, 30], rock: { deep: 1 } }];
 export const curve = (p, step) => p.flatMap((q, i) => (i ? [0.5, 1].map((t) => q.map((v, k) => p[i - 1][k] + (v - p[i - 1][k]) * t)) : [q]));
 `);
+// the rock kit of a checkout, as far as the bench asks for it: the noise and the numbers stand in hub-land.cjs, each on a line of its own
+put('repo/app/home/world/areas/plan.js', 'export const toLocal = () => [0, 0], outside = () => 0;\n');
+put('repo/tools/hub-land.cjs', "const P = new Uint8Array(512);\nfunction noise() { return P[0]; }\nconst ss = (a, b, v) => v;\nconst mix = (a, b, t) => a + (b - a) * t;\nconst crack = () => 0;\nconst UP = 1;\nconst flutes = () => UP * crack();\nconst bend = (q) => q;\nconst CLIMB = 3, VERGE = 1, SINK = 0.5, FOOT = 0, ROUND = 0;\nthrow new Error('it bakes as soon as it is loaded');\n");
+put('repo/tools/land/highrock.cjs', "module.exports = (kit, rock) => ({ wallRoad: (R) => (x, z) => (Math.abs(x - R.p[0][0]) < 10 && Math.abs(z) < 100 ? R.y[0] - kit.SINK - rock.deep : null), onWall: (lim, x, z, h) => lim(x, z) ?? h });\n");
 
 let n = 0;
 async function use(set) {
@@ -103,6 +107,15 @@ test('cut-before-bake: a change of ground of one\'s own is in the heights, the p
   assert.match((await use({ job: 'heights', box: '-50,50,0,200', step: '50', ground })).said, /highest 30\.0 m at 0,200/);
   await assert.rejects(use({ job: 'heights', box: '0,10,0,10', step: '5', ground: put('bad.mjs', 'export const shape = () => undefined;\n') }), /gave no height at/);
   await assert.rejects(use({ job: 'heights', box: '0,10,0,10', ground: put('none.mjs', 'export const x = 1;\n') }), /must export shape/);
+});
+test('planned-road-rock: the bed of a road that is not baked is in the ground, made by the checkout\'s own kit, and nowhere else', async () => {
+  const set = { job: 'heights', box: '150,250,0,50', step: '50', rock: 'Not baked yet' }, rows = (await use(set)).read('heights.csv').trim().split('\n'); assert.deepStrictEqual(rows.slice(1), ['50,10.00,28.50,10.00', '0,10.00,28.50,10.00']);
+  await assert.rejects(use({ ...set, rock: 'the new road' }), /does not say what it does to the rock/); await assert.rejects(use({ ...set, rock: 'no such road' }), /has no road called "no such road"/);
+});
+test('settle-on-the-wall: a line that hangs before a wall goes to where the wall stands at its height, and its ends stay', async () => {
+  const lines = put('hang.json', { shelf: [[-280, -200, 90], [-280, 200, 90]] }), r = await use({ job: 'settle', lines, side: '30', every: '40' }), p = JSON.parse(r.read('settled.json')).shelf;
+  assert.deepStrictEqual([p[0], p.at(-1)], [[-280, -200, 90], [-280, 200, 90]]); const mid = p[p.length >> 1]; assert.ok(mid[0] <= -293 && mid[0] >= -304, 'the middle is at ' + mid);
+  await assert.rejects(use({ job: 'settle', line: '0,0; 0,100' }), /needs a line with heights/);
 });
 test('screenshot-lines: a drawing in pixels comes out in metres, ready for the other jobs', async () => {
   const tie = (x, z) => [500 - x / 2, 400 - z / 2, x, z], drawn = put('d.json', { ties: [tie(0, 0), tie(300, 200), tie(-250, 100)], lines: { spur: [[500, 400], [450, 350], [450, 300]] } });

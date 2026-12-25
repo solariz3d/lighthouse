@@ -12,7 +12,7 @@ const { grid, light, shoot, save } = require('./picture.js');
 const OWN = {   // the settings each job reads; any other is refused, so a wrong hope is seen at once
   heights: ['box', 'step'], profile: ['lines', 'line', 'smooth', 'every', 'side', 'above'], flood: ['lines', 'walls', 'smooth', 'climb', 'cell', 'from', 'least'],
   picture: ['box', 'step', 'lines', 'line', 'over', 'smooth', 'eye', 'lens', 'size', 'marks'], fit: ['drawn'],
-  sight: ['lines', 'line', 'smooth', 'every', 'sees', 'up', 'aside', 'within'],
+  sight: ['lines', 'line', 'smooth', 'every', 'sees', 'up', 'aside', 'within'], settle: ['lines', 'line', 'smooth', 'every', 'side', 'part'],
 };
 const MOST = 4e6;   // points of a grid: more takes too long
 const pad = (v, n) => String(v).padStart(n), one = (v) => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1), xz = (q) => Math.round(q[0]) + ',' + Math.round(q[1]);
@@ -217,6 +217,29 @@ function sight({ inputs, world, out, log }) {
   fs.writeFileSync(path.join(out, 'sight.csv'), csv.join('\n') + '\n');
 }
 
+// ---- settle ----
+/** A line with heights, moved sideways to where the ground stands at them: the least cut and fill along its whole length for the least swerving. One place every `every` metres, each at most
+ * `side` metres off; the ends of the part stay. Fill counts half as much again as cut, for on a wall it hangs. (The cheapest way through the offsets, place by place.) */
+function settle({ inputs, world, out, log }) {
+  const every = amount(inputs.every, 45, 'every', 5), side = amount(inputs.side, 30, 'side', 2, 200), got = {};
+  for (const line of chosen(world, inputs.line)) {
+    if (!line.y) throw refuse('settle needs a line with heights; ' + JSON.stringify(line.name) + ' has none');
+    const L = line.s[line.s.length - 1], [from, to] = inputs.part ? numbers(inputs.part, 2, 'part is from,to in metres along') : [0, L]; if (!(from >= 0 && from < to && to <= L + 1)) throw refuse('part ' + inputs.part + ' is not on the line, which is ' + Math.round(L) + ' m long');
+    const n = Math.max(2, Math.round((Math.min(to, L) - from) / every)), step = 3, k = Math.floor(side / step), offs = Array.from({ length: 2 * k + 1 }, (_, i) => (i - k) * step);
+    const at = Array.from({ length: n + 1 }, (_, i) => { const s = from + (Math.min(to, L) - from) * i / n, [x, z, y] = pointAt(line, s), a = pointAt(line, Math.max(0, s - 6)), b = pointAt(line, Math.min(L, s + 6)), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+      const off = (o) => { let c = 0; for (const u of [-12, 0, 12]) for (const v of [-4, 4]) c += world.at(x + t[1] * (o + v) + t[0] * u, z - t[0] * (o + v) + t[1] * u) / 6; return c - y; }; return { s, x, z, y, t, cut: offs.map(off) }; });
+    const toll = (c) => (c > 0 ? c : -1.5 * c), best = [offs.map((o) => (o === 0 ? 0 : 1e9))], back = [];
+    for (let i = 1; i <= n; i++) { const row = [], from_ = []; offs.forEach((o, j) => { let m = 1e12, w = 0; offs.forEach((p, q) => { const c = best[i - 1][q] + 60 * ((o - p) / every) ** 2 * 10; if (c < m) { m = c; w = q; } }); row.push(i === n && o !== 0 ? 1e9 : m + toll(at[i].cut[j]) + 0.15 * Math.abs(o)); from_.push(w); }); best.push(row); back.push(from_); }
+    let j = k; const pick = [j]; for (let i = n - 1; i >= 0; i--) { j = back[i][j]; pick.unshift(j); }
+    const mean = (f) => at.reduce((s, a, i) => s + f(a, i), 0) / at.length, was = mean((a) => Math.abs(a.cut[k])), now = mean((a, i) => Math.abs(a.cut[pick[i]]));
+    log('\n' + line.name + ', ' + Math.round(from) + ' to ' + Math.round(Math.min(to, L)) + ' m: off the ground by ' + one(was) + ' m in the middle, ' + one(now) + ' m when it is moved');
+    log([['along', 7], ['height', 8], ['off now', 9], ['moved', 7], ['off then', 9]].map(([t, w]) => pad(t, w)).join(''));
+    got[line.name] = at.map((a, i) => { const o = offs[pick[i]]; log(pad(Math.round(a.s), 7) + pad(one(a.y), 8) + pad(one(a.cut[k]), 9) + pad(o, 7) + pad(one(a.cut[pick[i]]), 9)); return [Math.round(a.x + a.t[1] * o), Math.round(a.z - a.t[0] * o), +a.y.toFixed(1)]; });
+    log('the places: ' + got[line.name].map((q) => '[' + q[0] + ', ' + q[1] + ']').join(', '));
+  }
+  fs.writeFileSync(path.join(out, 'settled.json'), JSON.stringify(got) + '\n'); log('settled.json is a file the setting lines takes; moved: metres to the right as the line runs. Its length has changed, so lay the heights along it anew');
+}
+
 // ---- fit ----
 /** A picture that is north up, west left: x = X - k * across, z = Z - k * down. The ties are pixels whose place is known; k, X and Z come out by least squares. */
 function fitTies(ties) {
@@ -241,7 +264,7 @@ function fit({ inputs, world, out, log }) {
   fs.writeFileSync(path.join(out, 'lines.json'), JSON.stringify(got) + '\n'); log('lines.json is the file the setting lines takes');
 }
 
-const JOBS = { heights, profile, flood, picture, sight, fit };
+const JOBS = { heights, profile, flood, picture, sight, settle, fit };
 /** Not beside somebody's timing. With no hold file nothing more is asked; with one, heavy-run says whether it binds (one whose holder is gone does not).
  * A run inside a slot that is held right now goes on: whoever wants the machine to himself waits for every slot to come free before he begins. */
 function giveWay() {
@@ -252,8 +275,8 @@ function giveWay() {
 }
 async function run({ inputs, out, log }) {
   giveWay();
-  const mine = OWN[inputs.job], extra = Object.keys(inputs).filter((k) => inputs[k] !== '' && !['job', 'checkout', 'land', 'ground', ...mine].includes(k));
-  if (extra.length) throw refuse(extra.join(' and ') + (extra.length > 1 ? ' do' : ' does') + ' nothing in ' + inputs.job + '; it takes ' + mine.join(', ') + ', and land and ground');
+  const mine = OWN[inputs.job], extra = Object.keys(inputs).filter((k) => inputs[k] !== '' && !['job', 'checkout', 'land', 'ground', 'rock', ...mine].includes(k));
+  if (extra.length) throw refuse(extra.join(' and ') + (extra.length > 1 ? ' do' : ' does') + ' nothing in ' + inputs.job + '; it takes ' + mine.join(', ') + ', and land, ground and rock');
   const world = await openLand(inputs); JOBS[inputs.job]({ inputs, world, out, log }); return 0;
 }
 module.exports = { run, leftIn: () => [], fitTies, tightest };

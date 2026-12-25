@@ -1,8 +1,8 @@
 'use strict';
 /* open.js: a checkout's land and roads, lines from a file, and a change of the ground to try before any bake.
  *
- *   openLand({ checkout, land, ground, lines, smooth }) -> { at(x, z), half, roads: Map, lines: Map, find(name), smoothed(line) }
- *       at     the height, the change of ground with it
+ *   openLand({ checkout, land, ground, rock, lines, smooth }) -> { at(x, z), half, roads: Map, lines: Map, find(name), smoothed(line) }
+ *       at     the height, the rock of the roads named in rock with it (rock.js), and then the change of ground
  *   a line     { name, p: [[x, z]], y: [heights] or null, s: [metres along], w: width or null, closed }
  *
  * A change of ground is a module of your own that exports shape(x, z, h, ctx) and returns the new height. ctx has
@@ -17,6 +17,7 @@ const zlib = require('zlib');
 const { pathToFileURL } = require('url');
 const { refuse } = require('../../lib/tree.js');
 const { mix, clamp, ss, noise } = require('./picture.js');
+const { rockOf } = require('./rock.js');
 
 const OUTSIDE = ['app', 'home', 'world', 'outside'];
 const load = (file) => import(pathToFileURL(file).href + '?at=' + fs.statSync(file).mtimeMs);
@@ -77,7 +78,7 @@ function nearLine(line, reach) {
   };
 }
 
-async function openLand({ checkout, land, ground, lines, smooth }) {
+async function openLand({ checkout, land, ground, rock, lines, smooth }) {
   const dir = path.join(path.resolve(checkout), ...OUTSIDE);
   if (!isDir(checkout)) throw refuse('there is no checkout ' + checkout);
   for (const f of ['land.js', 'network.js']) if (!fs.existsSync(path.join(dir, f))) throw refuse(checkout + ' has no land to read: ' + f + ' is not in ' + OUTSIDE.join('/'));
@@ -94,13 +95,18 @@ async function openLand({ checkout, land, ground, lines, smooth }) {
     const like = [...drawn.keys(), ...roads.keys()].filter((n) => low.split(/[^a-z0-9]+/).some((w) => w.length > 3 && n.toLowerCase().includes(w)));
     throw refuse('there is no line or road called ' + JSON.stringify(name) + '; there are: ' + (like.length ? like : [...drawn.keys(), ...roads.keys()]).slice(0, 40).join('; '));
   };
-  let at = (x, z) => was.at(x, z);
+  let under = (x, z) => was.at(x, z); const names = String(rock || '').split(';').map((n) => n.trim()).filter(Boolean);
+  if (names.length) {
+    const root = path.resolve(checkout), plan = await load(path.join(root, 'app', 'home', 'world', 'areas', 'plan.js')), cut = rockOf({ checkout: root, network, plan, half: L.HALF, names, near: (R, reach) => nearLine(roads.get(R.name), reach) });
+    under = (x, z) => cut(x, z, was.at(x, z));
+  }
+  let at = under;
   if (ground) {
     if (!fs.existsSync(ground)) throw refuse('there is no file ' + ground + ' for ground');
     let mod; try { mod = await load(path.resolve(ground)); } catch (e) { throw refuse('ground does not load: ' + e.message); }
     const shape = mod.shape || (mod.default && mod.default.shape); if (typeof shape !== 'function') throw refuse('ground must export shape(x, z, h, ctx), which returns the new height');
-    const ctx = { at: (x, z) => was.at(x, z), near: (l, reach) => nearLine(typeof l === 'string' ? find(l) : Array.isArray(l) ? lineOf('points', l) : l, reach), roads, lines: drawn, network, mix, clamp, ss, noise };
-    at = (x, z) => { const h = shape(x, z, was.at(x, z), ctx); if (!Number.isFinite(h)) throw refuse('ground gave no height at ' + x.toFixed(1) + ',' + z.toFixed(1) + ' (it gave ' + h + ')'); return h; };
+    const ctx = { at: under, near: (l, reach) => nearLine(typeof l === 'string' ? find(l) : Array.isArray(l) ? lineOf('points', l) : l, reach), roads, lines: drawn, network, mix, clamp, ss, noise };
+    at = (x, z) => { const h = shape(x, z, under(x, z), ctx); if (!Number.isFinite(h)) throw refuse('ground gave no height at ' + x.toFixed(1) + ',' + z.toFixed(1) + ' (it gave ' + h + ')'); return h; };
   }
   return { at, half: L.HALF, roads, lines: drawn, find, smoothed };
 }
