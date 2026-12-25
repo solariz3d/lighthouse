@@ -10,7 +10,7 @@ The librarian's `list_for_D_2026-12-25-L.md` comes first: what is open and what 
 ## Branches in the pack, and what each still needs
 | branch | what | before it goes in |
 |---|---|---|
-| `o-l406-town`, `c-l406-town` | main street, hotel, bank, first house | the saloon brought to the photograph and shown to him (`change_l406_town_detail`); then a frame time with his cars |
+| `o-l406-town` 0d06e9f6 (holds all of `c-l406-town`) | main street, hotel, bank, light far shape; the first house is in it and nothing calls it yet | the saloon brought to the photograph and shown to him (`change_l406_town_detail`); then a frame time with his cars |
 | `b-l406-meet1`, `p-l406-meet2` | junctions after real ones, five shown to him 07:03, the rest not | his word on the pictures; read `where.cjs` on the merged roads |
 | `a-l406-nextbake` | north rim's way in moved, spur road's bank | lines only: no landing without a bake of the land |
 | `p-l406-carlist` | Classic, Modern, Active in the hub's list | never tried in the game, Rust not compiled; only Classic starts. A game started once settles it |
