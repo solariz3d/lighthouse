@@ -20,22 +20,29 @@ const ff = (args) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...ar
 const begin = (page) => page.evaluate(() => { const real = Date.now, t0 = real.call(Date); let t = t0, step = 0; const told = new Map(); Date.now = () => t;
   window.__film = { t0, go: (ms) => { step++; told.clear(); window.__film.ms = ms - (t - t0); t = t0 + ms; }, dt: (name) => { if (told.get(name) === step) return 0; told.set(name, step); return (window.__film.ms || 0) / 1000; }, end: () => { Date.now = real; delete window.__film; } }; });
 
+// a walk through the eyes in their order: where one is at a share u of the way, and which way one looks. poses: [{ pos, dir, fov }]. Even in pace over the metres, soft through the turns, slower
+// at both ends; but no leg has less than half its even share of the time, or a stair at the end of a long road would be over in a blink
+function along(poses, u) { const n = poses.length - 1, s = [0], long = poses.slice(1).map((q, i) => Math.hypot(...q.pos.map((v, k) => v - poses[i].pos[k]))), least = Math.max(0.5, long.reduce((a, b) => a + b, 0) / n / 2); for (const l of long) s.push(s[s.length - 1] + Math.max(least, l)); const e = Math.min(1, Math.max(0, u)), ease = e * e * (3 - 2 * e) * 0.35 + e * 0.65, d = ease * s[n]; let i = 0; while (i < n - 1 && s[i + 1] < d) i++;
+  const t = (d - s[i]) / (s[i + 1] - s[i]), P = (k) => poses[Math.min(n, Math.max(0, k))], bow = (get, k) => { const [a, b, c, z] = [P(i - 1), P(i), P(i + 1), P(i + 2)].map((q) => get(q)[k]); return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - z) * t * t + (3 * b - a - 3 * c + z) * t * t * t); };
+  const w = t * t * (3 - 2 * t), dir = [0, 1, 2].map((k) => P(i).dir[k] * (1 - w) + P(i + 1).dir[k] * w), l = Math.hypot(...dir) || 1; return { pos: [0, 1, 2].map((k) => bow((q) => q.pos, k)), dir: dir.map((v) => v / l), fov: P(i).fov * (1 - w) + P(i + 1).fov * w }; }
+
 async function run({ inputs, out, log }) {
   const root = path.resolve(inputs.checkout || ''); if (!inputs.checkout || !isHub(root)) throw T.refuse('checkout is a T-180 checkout, one with app/home/world in it');
   const seconds = above(inputs.seconds, 'seconds'), fps = above(inputs.fps, 'fps'), speed = above(inputs.speed, 'speed'), scale = above(inputs.scale, 'scale'), rowOf = Number(inputs.row), m = /^(\d+)x(\d+)$/.exec(inputs.size), n = Math.round(seconds * fps);
   if (!m || m[1] % 2 || m[2] % 2) throw T.refuse('size is two even numbers, like 1280x720'); if (!(Number.isInteger(rowOf) && rowOf >= 0)) throw T.refuse('row is a whole number, 0 for none'); if (n > 3000) throw T.refuse(`${n} pictures is more than 3000: fewer seconds, or a lower fps`);
   const px = [Number(m[1]), Number(m[2])], when = { ...S.LIGHTS }, lights = S.lightsOf(inputs.light, when); if (lights.length !== 1) throw T.refuse('one light for a film: run it again for another'); const light = lights[0];
   const eyes = await eyesOf(inputs.eyes, root); if (!eyes.length) throw T.refuse('eyes: where does the camera stand, and what does it look at?');
+  const walks = inputs.walk === 'yes'; if (walks && eyes.length < 2) throw T.refuse('a walk goes from one eye to the next: give two or more');
   const few = await S.someOf(root, inputs.areas, eyes, true), faults = []; if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root));
   const t0 = Date.now(), hub = await openHub({ root, cars: 14, px, scale, date: when[light], hold: true, log, inject: '', patches: [S.NEAR, TICK, ...(inputs.clock === 'runs' ? [SHADE] : []), ...(few ? [few.patch] : [])] });
   try { const { page } = hub; if (!hub.applied().includes(TICK.id)) log('note: this checkout\'s loader could not be told the film\'s time, so what goes by its tick runs at the machine\'s pace');
     if (inputs.clock === 'runs' && !hub.applied().includes(SHADE.id)) faults.push('the land\'s shade could not be told to keep up with the clock: the light on the ground may be of an earlier hour');
     log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s; ${n} pictures from each of ${eyes.length} eyes`);
-    for (const p of eyes) { const name = `${p.name}_${light}`, dir = path.join(out, 'frames_' + name); fs.mkdirSync(dir, { recursive: true }); for (const f of fs.readdirSync(dir)) if (/^\d{5}\.jpg$/.test(f)) fs.unlinkSync(path.join(dir, f));
-      const F = await S.poseFor(page, light === 'night' ? 'night' : 'noon', p, S.GATE); await page.evaluate((f) => { window.__still = f; }, F); const late = await S.settle(page); if (late) faults.push(`${p.name}: ${late}`);
+    for (const p of walks ? eyes.slice(0, 1) : eyes) { const name = `${p.name}_${light}`, dir = path.join(out, 'frames_' + name); fs.mkdirSync(dir, { recursive: true }); for (const f of fs.readdirSync(dir)) if (/^\d{5}\.jpg$/.test(f)) fs.unlinkSync(path.join(dir, f));
+      const F = await S.poseFor(page, light === 'night' ? 'night' : 'noon', p, S.GATE), poses = []; if (walks) for (const q of eyes) poses.push((await S.poseFor(page, light === 'night' ? 'night' : 'noon', q, S.GATE)).pose); await page.evaluate((f) => { window.__still = f; }, F); const late = await S.settle(page); if (late) faults.push(`${p.name}: ${late}`);
       const cdp = await page.createCDPSession(); await begin(page); const a = Date.now();
       try { for (let k = 0; k < n; k++) { const ms = k / fps * 1000 * speed;
-        await page.evaluate(async (ms, hour) => { window.__film.go(ms); if (hour) window.__W.solar.clock(new Date(Date.parse(hour) + ms)); const from = window.__still.drawn || 0; while ((window.__still.drawn || 0) < from + 2) await new Promise((r) => requestAnimationFrame(r)); }, ms, inputs.clock === 'runs' ? when[light] : null);
+        await page.evaluate(async (ms, hour, pose) => { window.__film.go(ms); if (pose) window.__still.pose = pose; if (hour) window.__W.solar.clock(new Date(Date.parse(hour) + ms)); const from = window.__still.drawn || 0; while ((window.__still.drawn || 0) < from + 2) await new Promise((r) => requestAnimationFrame(r)); }, ms, inputs.clock === 'runs' ? when[light] : null, walks ? along(poses, k / Math.max(1, n - 1)) : null);
         fs.writeFileSync(path.join(dir, String(k).padStart(5, '0') + '.jpg'), Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 92 })).data, 'base64')); } }
       finally { await page.evaluate(() => window.__film && window.__film.end()).catch(() => {}); await cdp.detach().catch(() => {}); }
       const film = path.join(out, name + '.mp4'), all = path.join(dir, '%05d.jpg'); ff(['-framerate', String(fps), '-i', all, '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', film]); log(`${film}, ${seconds} s, ${(fs.statSync(film).size / 1e6).toFixed(1)} MB, taken in ${((Date.now() - a) / 1000).toFixed(0)} s`);
@@ -44,4 +51,4 @@ async function run({ inputs, out, log }) {
   } finally { await hub.close(); }
   for (const f of faults.slice(0, 20)) log('FAULT ' + f); return faults.length ? 1 : 0;
 }
-module.exports = { run, SHADE, TICK, leftIn: () => [] };
+module.exports = { run, along, SHADE, TICK, leftIn: () => [] };

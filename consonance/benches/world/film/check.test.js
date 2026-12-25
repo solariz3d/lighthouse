@@ -41,3 +41,9 @@ test('a land that cannot be told to keep up with the clock is said, not filmed i
   const r = await film('old', { checkout: OLD.repo, speed: '43200', clock: 'runs', light: '2026-12-21T09:00', row: '0' });
   assert.strictEqual(r.exit, 1); assert.match(r.said, /FAULT the land's shade could not be told/);
 });
+
+// ---- a walk from eye to eye ----
+const { along } = require('./run.js'), stops = [[0, 0, 0], [10, 0, 0], [10, 0, 10], [10, 5, 12]].map((pos, i) => ({ pos, dir: i < 2 ? [1, 0, 0] : [0, 0, 1], fov: 40 }));
+test('a walk begins at the first eye and ends at the last', () => { assert.deepEqual(along(stops, 0).pos, [0, 0, 0]); along(stops, 1).pos.forEach((v, k) => assert.ok(Math.abs(v - [10, 5, 12][k]) < 1e-9)); });
+test('a walk never leaps: no picture is more than twice an even step from the one before', () => { let was = along(stops, 0).pos, most = 0; for (let i = 1; i <= 400; i++) { const p = along(stops, i / 400).pos; most = Math.max(most, Math.hypot(...p.map((v, k) => v - was[k]))); was = p; } assert.ok(most < 2 * 25.4 / 400, String(most)); });
+test('a walk of one eye is refused', () => refuses({ walk: 'yes' }, /two or more/));

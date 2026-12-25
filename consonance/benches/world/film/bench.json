@@ -15,6 +15,10 @@
     "eyes": {
       "what": "one camera or more, as map-stills takes them, with ; between them: x,z,up to x,z,up, or <place> x,z,up to <place> x,z,up, or <road> @ <metres> [back] [ahead <metres>]; a name: before it, lens <mm> after it. One film for each"
     },
+    "walk": {
+      "what": "yes: the camera walks from the first eye through the others to the last, in the seconds given, one film. no: one film from each eye, standing",
+      "default": "no"
+    },
     "seconds": {
       "what": "how long the film is",
       "default": "10"
