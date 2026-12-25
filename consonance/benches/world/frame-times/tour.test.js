@@ -2,7 +2,7 @@
 /* node --test consonance/benches/world/frame-times/tour.test.js : the arithmetic of tour.js, no browser */
 const test = require('node:test');
 const assert = require('node:assert');
-const { figures, low, limitOf, beside, collections } = require('./tour.js');
+const { busyOf, figures, low, limitOf, beside, collections, stagesOf, auditOf } = require('./tour.js');
 
 const rows = (ms) => ms.map((m, i) => [m, 0.5, 1.5, i]);
 
@@ -47,4 +47,23 @@ test('a full collection in many pieces is one, small ones are counted apart, and
 
 test('a trace with no collections says none', () => {
   assert.deepEqual(collections([], 0), { full: [], small: { n: 0, ms: 0, longest: 0 } });
+});
+
+test('a stage has the time of all it called, and one inside itself is counted once', () => {
+  const n = (id, functionName, children = []) => ({ id, callFrame: { functionName }, children });
+  const profile = { nodes: [n(1, '(root)', [2, 5]), n(2, 'render', [3]), n(3, 'render', [4]), n(4, 'draw'), n(5, 'tick')], samples: [2, 3, 4, 5], timeDeltas: [10, 20, 30, 40] };
+  assert.deepEqual(stagesOf(profile, { drawing: ['render'], draw: ['draw'], hub: ['tick'] }), { drawing: 60, draw: 30, hub: 40 });
+});
+
+test('a check that let next to nothing be does not pass on its 0, and one that missed says so', () => {
+  assert.match(auditOf({ missed: 0, let: 35, drawn: 6400 }), /^SAYS NOTHING/);
+  assert.match(auditOf({ missed: 0, let: 5000, drawn: 6400 }), /^held/);
+  assert.match(auditOf({ missed: 2, let: 5000, drawn: 6400 }), /^WRONG/);
+});
+
+test('the card is counted once for each moment it worked: passes that overlap are not added together', () => {
+  assert.equal(busyOf([[0, 6, 1], [4, 10, 2]]), 5);       // two frames, 0 to 10
+  assert.equal(busyOf([[0, 3, 1], [7, 10, 1]]), 6);       // one frame with a gap in it
+  assert.equal(busyOf([[0, 10, 1], [2, 4, 1]]), 10);      // one inside another
+  assert.equal(busyOf([]), null);
 });
