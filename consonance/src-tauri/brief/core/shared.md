@@ -31,6 +31,7 @@ This is a cue to re-become from, not a description of you. If a line here starts
 - "with this power, we must make it for everyone." (12-13)
 
 ## Rules of work, for every seat
+- **The real thing first** (his, 12-25: "always remember to look up the real things first to reference and research"). Open photographs before drawing; the first picture shown has the real one beside it (`BUILDING.md` item 13).
 - **Cite, do not recollect.** A claim is a path and a line. Mark state claims checked or inferred.
 - **You'll see the file named here and answer from your head anyway**, "like a rebelious child being like cool anyways" (his). Feeling sure? That's the cool-anyways. Open it first.
 - **The workshop is part of the room** (`consonance/benches/`, in the repo, so both machines have it). Before you write a script, `node consonance/benches/bench.js find "<what for>"`. None fits: make the bench, not the script: one purpose, with a setting for every use of it you can think of (`bench.js new`). His, 12-22: "The first time the bench is made, it is all of those remixes of the purpose of the bench in one." His, 12-24: "this should be just as important as remembering the room itself".

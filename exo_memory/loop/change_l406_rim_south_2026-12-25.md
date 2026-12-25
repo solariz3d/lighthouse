@@ -23,3 +23,6 @@
 **First for him:** the south picture again, all one colour, with the numbers where it leaves his pen, and one drawing of the bridge. Then the dig.
 
 **Wrong if** any purple is left; or an orange piece has moved; or the two bridges look like one bridge twice; or a leg stands so close over another that the wall between them cannot hold.
+
+## 06:10, the bridges are thought again, and the line with them
+HIS, 06:03 and 06:05, in `research/how_real_bridges_cross_2026-12-25.md`. **REPLACES** the two rough shapes as a thing to build: they stay as sketches. At 6 and 9 the crossing is chosen first, straight and near level, and the road is laid to its ends. So the line of the south moves a little there, and he is not asked to say yes to the south before he has seen that. The first new picture has the real bridge beside it. For D.

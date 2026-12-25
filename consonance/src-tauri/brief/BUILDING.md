@@ -331,6 +331,17 @@ his process list or his disk is ours to clean, and he should never be the one to
     Falsifier: three laps on, packets still carry bare room pointers, or the panes' Read of room documents is no smaller
     (`consonance/tools/job-context.js` on a builder transcript).
 
+13. The real thing first. Anything that exists in the world (a bridge, a junction, a building, rock, a sign) is looked up before its
+    first line is drawn: photographs of two or three real ones, opened and looked at, and the few figures that shape it (span, slope,
+    bend, thickness). A name and a span from search results are not a look. The packet carries the photographs' paths, or the builder
+    fetches them as its first step. **The first picture shown, to any seat or to the keeper, has a photograph of the real one beside it,**
+    with one line on where ours differs. Without that pair it is not shown.
+    His, 2026-12-25: "always remember to look up the real things first to reference and research".
+    Why: twice in one night. The junctions came from manuals, and no real one was looked at (`exo_memory/research/how_real_roads_meet_2026-12-25.md`).
+    The two bridges came from search summaries, though the order said "One look at real ones before drawing"
+    (`exo_memory/loop/change_l406_rim_south_2026-12-25.md`); one sags 16 m in its middle, which one photograph would have shown.
+    Falsifier: he again names a thing as wrong that a photograph beside it would have shown.
+
 ---
 
 ## The order of a dispatch

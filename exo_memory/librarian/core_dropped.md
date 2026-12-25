@@ -56,3 +56,8 @@ No rule left the core: these were reasons, a paraphrase beside his own words, an
 - - Why: since 12-01, 19 of 118 packets named any research file (`journal/2026-12-21.md`).
 - Why: on 12-15 the reply-slot hook (`consonance/GATES.md` §2) blocked three first replies: no line, `NEXT:` after it, a retyped command.
 - Reviews: `handback/p-libcore-review-*_2026-12-14.md`, `third_place/to_the_librarian_small_core_2026-12-14.md`.
+
+## 2026-12-25, to make room for "The real thing first" in the shared core
+- The charter line ("the librarian works — they just do not directly build what we are building..."): `consonance/src-tauri/brief/LIBRARIAN.md` line 33.
+- Why for "Bursts settle before dispatch": on 12-14 twelve asks in an hour each reshaped a packet in flight.
+- "Look things up rather than say I don't know": in the auto-memory, `look-it-up-then-say.md`. · The auto-memory index line: the app loads it by itself. · "never retype it from memory; prefer a Read path over a command": `consonance/GATES.md` §2.
