@@ -7,7 +7,9 @@ This is over his 04:46 ("lets do it", column 3): the end by the hub stays as he 
 **REPLACES:** in `packet_l406_aqueduct_2026-12-25.md`, the course from the dam to the hub.
 **FILES:** `areas/links.js` (AQUEDUCT) · `areas/aqueduct/*` · `areas/dam/index.js` · the idle shots of it.
 
-## The course (a proposal, measured; Charlie may better it)
+**HIS, 04:58, with the map of it before him:** "yes build the aquaduct". This course is the one to build; Charlie may better the mouth, the piers and small bends, not the way round.
+
+## The course
 At the dam the water goes into the rock, and it comes out of the canyon wall well to the side. From there the arches cross the open sand to the end he picked.
 - **In the rock,** 1,050 m: (1330, 2090) · (1420, 1800) · (1400, 1400) · (1262, 1078). The ground along it stands over the water (33 m) from about 100 m in; under it nothing has to be built but the two mouths.
 - **Arches,** some 1,590 m where column 3 has 2,460: (1262, 1078) · (1000, 850) · (640, 520) · (290, 215) · polar(43, 136) · polar(42, 74). Ground 0 to 10 m, one low rib near the mouth (36 m, right at the start). It crosses the ring road once, near (1075, 915): a pier must not stand on it. It does not cross the river.
