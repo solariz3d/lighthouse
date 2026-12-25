@@ -20,12 +20,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 
-## State, 12-24 21:10 D (he is away till about 23:00; the board before this)
-- **The day's order:** loop/map_the_world_between_2026-12-24.md. D798 to D810 are landed and installed (20:54, T-180 main 6f96df70, room main b2c466734), all-clear given. **Last install about 22:30; 23:00 nothing runs.**
-- **D811** (make811.cjs), the power line in few pieces: `line` A → `gate` E → Harmonia installs. Gate 2.7, hub 4.5, drive 4.1 or under: Assetto is a YES, and map_first_assetto_test opens with step 1, the size (no game needed). Over: NO.
-- **D812** (make811.cjs), he draws his track in the world: `begin` B, `places` O, `hide` P, `door` C → `whole` E. Lands only whole, need not be tonight. At 22:55 the panes commit and stop; they go on when I say so. The track itself is his: nobody draws it.
+## State, 12-24 21:55 D (he is away till about 23:00; the board before this)
+- **The day's order:** loop/map_the_world_between_2026-12-24.md. D798 to D811 are landed and installed (21:48, T-180 main c7184853, room main 940941bf7), all-clear given. **Last install about 22:30; 23:00 nothing runs.**
+- **Assetto: YES,** the gate 2.7 on its line of 2.7. **D813** (make813.cjs): `size` P, step 1 of map_first_assetto_test, figures only, no game; code stays on `p-d813-size`, only the record lands. Steps 2 to 4 need the game and hours: another evening, his permission of 13:31 only while he is away.
+- **D812** (make811.cjs), he draws his track in the world: `begin` B, `places` O, `hide` P, `door` C are in → `whole` E runs. Installs only with a gate reading of 2.7 or under (packet_d812_landing). A branch with main merged in goes red on scope (CHANGELOG.md): join main in a local commit. Lands only whole, need not be tonight. At 22:55 the panes commit and stop; they go on when I say so. The track itself is his: nobody draws it.
 - **A graph lap takes no `dispatched` row:** the graph moves it; a board row is enough.
-- The second drive on the main road, 4.6 → 8.9 ms (one pair): E reads it again in D811; no mend tonight.
+- The second drive on the main road, 4.6 → 8.9 ms (one pair): not read again yet; `e-d811-out/runs.sh`, 12 minutes of holds, first timing next.
 - C: 68 GB free, limit 60: reuse landed worktrees with a new branch, make no pairs.
 - His ears' page for the music: b-d804-out/ears/index.html.
 - **His PC (his 13:30):** `node C:/consonance-scratch/main-day/pcwatch.cjs` as a background job of mine until 23:05; it ends when a limit is passed: ring the slot's holder to stop, start it again. **After I go fresh, stop the old one by its process id and start it again.** `live.cjs` beside it shows who moves.
