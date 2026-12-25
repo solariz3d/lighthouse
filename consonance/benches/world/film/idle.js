@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const T = require('../../lib/tree.js');
+const Ch = require('./changes.js');
 
 // the page's own clock for the world's step: every step but the one a picture asks for takes no time
 const STEP = { id: 'film-step', file: '/world/world.js', from: '    const tick = (dt) => {\n', to: '    const tick = (dt) => {\n      if (window.__film) dt = window.__film.dt(\'the world\');\n' };
@@ -31,23 +32,25 @@ function count(pics, w, h, { over = 22 } = {}) {
 const W = 960, H = 540;
 function greys(dir, n) { const r = spawnSync('ffmpeg', ['-v', 'error', '-i', path.join(dir, '%05d.jpg'), '-vf', `scale=${W}:${H},format=gray`, '-f', 'rawvideo', '-'], { maxBuffer: W * H * (n + 2), windowsHide: true }); if (r.status) throw new Error('ffmpeg: ' + String(r.stderr).slice(0, 300)); return Array.from({ length: Math.floor(r.stdout.length / (W * H)) }, (_, i) => r.stdout.subarray(i * W * H, (i + 1) * W * H)); }
 
-async function runIdle({ inputs, out, log, hub, light, fps, ff, begin }) {
+async function runIdle({ inputs, out, log, hub, light, hour, fps, ff, begin }) {
+  const logs = inputs.changes === 'yes', missing = logs ? Ch.PATCHES.filter((p) => !hub.applied().includes(p.id)) : [];
   const { page } = hub, S = tableOf(path.resolve(inputs.checkout)), shots = partOf(shotsOf(inputs.idle, S), inputs.part), said = [], faults = []; if (!shots.length) return faults;
   if (!hub.applied().includes(STEP.id)) throw T.refuse('this checkout\'s world could not be given the film\'s time');
   const cdp = await page.createCDPSession(), steps = (ms, k = 2) => page.evaluate(async (m, k) => { window.__film.now = (window.__film.now || 0) + m; window.__film.go(window.__film.now); const W = window.__W, from = W.frames; while (W.frames < from + k) await new Promise((r) => requestAnimationFrame(r)); const s = W.idle.state(); return { state: s.state, name: s.name, t: s.t }; }, ms, k);
   await page.evaluate(async () => { const d = window.__desert && window.__desert.areas; if (d) await d.come(); });
-  await begin(page);
+  await begin(page); if (logs) { await Ch.watch(page); await Ch.clock(page, hour); for (const p of missing) log(`note: this checkout has no line for ${p.id}, so those steps are not in the list`); }
   try { for (const shot of shots) { const name = `${fileOf(shot.name)}_${light}`, dir = path.join(out, 'frames_' + name); fs.mkdirSync(dir, { recursive: true }); for (const f of fs.readdirSync(dir)) if (/^\d{5}\.jpg$/.test(f)) fs.unlinkSync(path.join(dir, f));
     // the table is this shot and a short one inside before it, as the director always has one before: the shot is then made ready while that one plays, and cut to
-    let st = null; for (let go = 0; go < 60 && !(st && st.name === shot.name); go++) { await page.evaluate(() => window.dispatchEvent(new Event('wheel'))); await steps(700);
+    let st = null; for (let go = 0; go < 60 && !(st && st.name === shot.name); go++) { await page.evaluate(() => window.dispatchEvent(new Event('wheel'))); await steps(700); if (logs && !await Ch.runUp(page, steps)) log(`${shot.name}: no step of the places' shadows was seen in the run-up`);
       await page.evaluate((name) => { const S = window.T180IdleShots.SHOTS, all = window.__allShots || (window.__allShots = [...S]), before = { ...all.find((s) => s.family === 'inside' && !s.out && s.name !== name), name: 'before', dur: 1.2 }; S.splice(0, S.length, before, all.find((s) => s.name === name)); window.__W.idle.start(1); }, shot.name);
       st = await steps(100); if (st.name === shot.name) break; for (let k = 0; k < 40 && st.state === 'run' && st.name !== shot.name; k++) st = await steps(100); if (st.name !== shot.name) await new Promise((r) => setTimeout(r, 1500)); }
     if (!st || st.name !== shot.name) { faults.push(`${shot.name}: never came up`); continue; }
-    const from = Date.now(); while (st.t < 0.5) st = await steps(100);   // out of the dark
-    let k = 0; for (; st.name === shot.name && st.t < shot.dur - 0.5; k++) { fs.writeFileSync(path.join(dir, String(k).padStart(5, '0') + '.jpg'), Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 92 })).data, 'base64')); st = await steps(1000 / fps); }
+    const from = Date.now(), rows = [], look = async (first) => { if (logs) rows.push({ t: st.t, ...await page.evaluate((f) => window.__changes(f), !!first) }); }; await look(true); while (st.t < 0.5) { st = await steps(100); await look(); }   // out of the dark
+    let k = 0; for (; st.name === shot.name && st.t < shot.dur - 0.5; k++) { fs.writeFileSync(path.join(dir, String(k).padStart(5, '0') + '.jpg'), Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 92 })).data, 'base64')); st = await steps(1000 / fps); if (st.name === shot.name) await look(); }
     const all = path.join(dir, '%05d.jpg'), c = count(greys(dir, k), W, H), row = path.join(out, `row_${name}.jpg`), some = [0, 0.33, 0.66, 0.99].map((u) => Math.floor(u * (k - 1)));
     ff(['-framerate', String(fps), '-i', all, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', path.join(out, name + '.mp4')]);
     ff([...some.flatMap((i) => ['-i', path.join(dir, String(i).padStart(5, '0') + '.jpg')]), '-filter_complex', some.map((_, i) => `[${i}]scale=640:-2[s${i}]`).join(';') + ';' + some.map((_, i) => `[s${i}]`).join('') + `hstack=${some.length}`, '-frames:v', '1', row]);
+    if (logs) { const all = Ch.split(Ch.lines(rows), rows.length), mid = rows[rows.length >> 1], file = path.join(out, `changes_${name}.txt`), body = [`${shot.name}, ${light}: ${mid.draws} draws, ${mid.tris} triangles half way`, ...all.pops.map(Ch.text), ...(all.moves.length ? [`always on the move: ${all.moves.join('; ')}`] : [])]; fs.writeFileSync(file, body.join('\n') + '\n'); log(file + '\n' + body.slice(0, 60).join('\n')); }
     said.push({ shot: shot.name, family: shot.family, light, pictures: k, ...c }); log(`${shot.name}: ${k} pictures in ${((Date.now() - from) / 1000).toFixed(0)} s; flicker ${c.flicker} in a million a picture, most at ${c.flickerAt.x},${c.flickerAt.y} (${c.flickerAt.most}); comes in: ${c.comes.map((q) => `${q.points} points at picture ${q.at}, most at ${q.x},${q.y} (${q.most})`).join('; ')}`); } }
   finally { await page.evaluate(() => { if (window.__film) window.__film.end(); }).catch(() => {}); await cdp.detach().catch(() => {}); }
   const f = path.join(out, `idle_${light}.json`), was = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : []; fs.writeFileSync(f, JSON.stringify([...was.filter((q) => !said.some((s) => s.shot === q.shot)), ...said].sort((a, b) => b.flicker - a.flicker), null, 1)); return faults;

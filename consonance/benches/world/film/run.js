@@ -10,6 +10,7 @@ const T = require('../../lib/tree.js');
 const S = require('../map-stills/run.js');
 const { eyesOf } = require('../map-stills/eyes.js');
 const I = require('./idle.js');
+const Ch = require('./changes.js');
 const standin = require('../map-stills/standin.js');
 
 const TICK = { id: 'film-tick', file: '/world/areas/index.js', from: 'r.tick(dt, {', to: 'r.tick(window.__film ? window.__film.dt(name) : dt, {' };
@@ -34,8 +35,8 @@ async function run({ inputs, out, log }) {
   if (!m || m[1] % 2 || m[2] % 2) throw T.refuse('size is two even numbers, like 1280x720'); if (!(Number.isInteger(rowOf) && rowOf >= 0)) throw T.refuse('row is a whole number, 0 for none'); if (n > 3000) throw T.refuse(`${n} pictures is more than 3000: fewer seconds, or a lower fps`);
   const px = [Number(m[1]), Number(m[2])], when = { ...S.LIGHTS }, lights = S.lightsOf(inputs.light, when); if (lights.length !== 1) throw T.refuse('one light for a film: run it again for another'); const light = lights[0];
   if (inputs.idle) { I.shotsOf(inputs.idle, require(path.join(root, 'app/home/world/idleshots.js')).SHOTS); if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root));
-    const t0 = Date.now(), hub = await openHub({ root, cars: 14, px, scale, date: when[light], still: false, hold: false, log, inject: standin.inject(root), patches: [S.NEAR, TICK, I.STEP] }), faults = [];
-    try { log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s`); faults.push(...await I.runIdle({ inputs, out, log, hub, light, fps, ff, begin })); for (const e of new Set(hub.errors)) if (!/^warn/.test(e)) faults.push(e); } finally { await hub.close(); }
+    const t0 = Date.now(), hub = await openHub({ root, cars: 14, px, scale, date: when[light], still: false, hold: false, log, inject: standin.inject(root), patches: [S.NEAR, TICK, I.STEP, ...(inputs.changes === 'yes' ? Ch.PATCHES : [])] }), faults = [];
+    try { log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s`); faults.push(...await I.runIdle({ inputs, out, log, hub, light, hour: when[light], fps, ff, begin })); for (const e of new Set(hub.errors)) if (!/^warn/.test(e)) faults.push(e); } finally { await hub.close(); }
     for (const f of faults.slice(0, 20)) log('FAULT ' + f); return faults.length ? 1 : 0; }
   const eyes = await eyesOf(inputs.eyes, root); if (!eyes.length) throw T.refuse('eyes: where does the camera stand, and what does it look at?');
   const walks = inputs.walk === 'yes'; if (walks && eyes.length < 2) throw T.refuse('a walk goes from one eye to the next: give two or more');
