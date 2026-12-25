@@ -19,8 +19,6 @@ Open the file before trusting a line here.
 - **Every browser run starts `node -r <out>/guard.cjs`**, before `bench.js use map-stills` too. `frame-times --quiet no` takes no slot.
 - **Every new land:** look from the ground at every place under a new road, ground over the tar, drops without a guard, and the flood (can a car leave the map). Trial lands never go into a branch that lands.
 - **Read the kit for its own answer before offering a choice:** the wash that shuts the map was there already.
-- **Count from the whole list, not a grep's page:** I named four mouths in the land, there were three.
-- **When something hides a car, look which ground it is:** it was the road's own crest, not rock.
 - **With helpers:** the frame, the hands and a no-browser check on disk first, then brief.
 - **Name whose light or whose file a flaw sits in before mending.**
 - **Scan `exo_memory/research/INDEX.md` before the web.**
