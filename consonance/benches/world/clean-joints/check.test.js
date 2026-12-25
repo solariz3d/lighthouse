@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const scratch = require('../../../tools/scratch.js');
 const { partsOf, meet, flush } = require('./parts.js');
-const { run, readMeant } = require('./run.js');
+const { run, readMeant, faultsOf } = require('./run.js');
 
 const base = scratch.mkdtemp('clean-joints-'); after(() => fs.rmSync(base, { recursive: true, force: true }));
 const QUADS = [[0, 1, 2, 3], [5, 4, 7, 6], [4, 0, 3, 7], [1, 5, 6, 2], [3, 2, 6, 7], [4, 5, 1, 0]];
@@ -42,6 +42,10 @@ test('a model by the names of its parts: sheets in one place, a hanging part and
   assert.ok(r.list.some((q) => q.kind === 'two sheets in one place' && q.shows)); assert.ok(r.list.some((q) => q.how === 'hangs' && q.places[0].a.name === 'door leaf' && /nothing within/.test(q.places[0].more)));
   const ground = path.join(base, 'cliff.mjs'); fs.writeFileSync(ground, 'export const at = (x) => (x < 1 ? 8 : 1);\n'); const g = await look({ thing: glb('foot.glb', [box('block', [0, 0, 0], [3, 10, 3])]), ground, pictures: '0' }); assert.equal(g.list[0].how, 'teeth'); });
 test('a hanging part says how far short it is; a thin plate without its edge is no open end', async () => { const r = await look({ thing: glb('short.glb', [box('arm', [0, 0, 0], [4, 1, 1]), box('insulator', [1, -2, 0.2], [1.4, -0.2, 0.6]), box('mesh', [0, 1, 0], [4, 3, 0.01], { open: true })]), pictures: '0' }); assert.deepEqual(r.list.map((q) => q.how), ['hangs']); assert.ok(Math.abs(r.list[0].places[0].depth - 0.2) < 0.01); });
+test('a band right round a pipe and a sheet that only cuts through the ground are no fault', async () => {
+  assert.equal(pair(box('pipe', [0, 0, 0], [10, 2, 2]), box('band', [4, -0.1, -0.1], [4.2, 2.1, 2.1])).hits.kind, 'passes'); const slope = path.join(base, 'slope.mjs'); fs.writeFileSync(slope, 'export const at = (x) => x * 0.2 - 1;\n');
+  const r = await look({ thing: glb('cut.glb', [sheet('sand', 0, 10, 0, 10, 0)]), ground: slope, pictures: '0' }); assert.ok(!r.list.some((q) => q.how === 'sheets')); const l = await look({ thing: glb('lie.glb', [sheet('sand', 0, 10, 0, 10, 0.01)]), ground: '0', pictures: '0' }); assert.ok(l.list.some((q) => q.how === 'sheets')); });
+test('a model looked at by itself is not blamed for what is under its floor, and is for the same thing over it', () => { const told = (up) => faultsOf(partsOf([box('foot', [0, up - 1, 0], [1, up + 0.1, 1]), box('post', [0.4, up - 1.3, 0.4], [0.6, up + 3, 0.6])].map((p) => ({ ...p, set: 'fence' }))), { ground: null, tol: 0.03, gap: 0.05, teeth: 1, meant: [], soil: { test: () => false }, apart: true, until: Date.now() + 9999 }).faults.length; assert.equal(told(0), 0); assert.equal(told(2), 1); });
 test('a name list takes whole names only: "leaf" leaves a door leaf standing', async () => { const f = glb('leaf.glb', [box('door leaf', [0, 0, 0], [1, 2, 0.1]), box('leaf', [0.5, 1, 0], [3, 1.1, 0.1])]); const r = await look({ thing: f, leave: 'leaf', pictures: '0' }); assert.match(r.said, /1 parts looked at/); });
 test('what is not a model, a name that is no place, and nothing to look at are refused with the reason', async () => {
   const f = path.join(base, 'no.glb'); fs.writeFileSync(f, 'this is not a model at all'); await assert.rejects(look({ thing: f }), /not a \.glb/); await assert.rejects(look({}), /give a thing/); await assert.rejects(look({ thing: 'areas/x' }), /needs --checkout/); await assert.rejects(look({ thing: glb('all.glb', [box('a', [0, 0, 0], [1, 1, 1])]), leave: '*' }), /nothing in/); assert.throws(() => readMeant('leg into shoe'), /meant is/); });

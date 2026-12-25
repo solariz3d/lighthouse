@@ -68,15 +68,15 @@ async function signed(url) {
   const part = M.part; M.part = function (...a) { const r = part.apply(this, a); for (const q of r.prims) { const s = this.sets.get(q.surface); if (s && s.by) q.geometry.userData.by = s.by; } return r; };
   const G = THREE.BufferGeometry.prototype, set = G.setAttribute; G.setAttribute = function (name, v) { if (name === 'position' && !this.userData.by) { const s = site(); if (s) this.userData.by = s; } return set.call(this, name, v); };
 }
-/** model name -> its file under assets, for what the kit loads */
+/** model name -> [{ file, faces: { surface: triangles } }] under assets, for what the kit loads. Several files may hold a model of one name: the triangles of a surface tell which it is */
 function modelsOf(root) {
   const dir = path.join(root, 'app', 'home', 'world', 'assets'), out = new Map(); if (!fs.existsSync(dir)) return out;
-  const go = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) go(f); else if (/\.glb$/i.test(e.name)) { const b = fs.readFileSync(f), j = JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12))); for (const n of (j.scenes[j.scene || 0] || {}).nodes || []) out.set(j.nodes[n].name, 'assets/' + path.relative(dir, f).replace(/\\/g, '/')); } } };
+  const go = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) go(f); else if (/\.glb$/i.test(e.name)) { const b = fs.readFileSync(f), j = JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12))); const file = 'assets/' + path.relative(dir, f).replace(/\\/g, '/'); for (const n of (j.scenes[j.scene || 0] || {}).nodes || []) { const faces = {}, go2 = (i) => { const q = j.nodes[i]; for (const p of q.mesh === undefined ? [] : j.meshes[q.mesh].primitives) { const s = String(((j.materials || [])[p.material] || {}).name || '').split('.')[0]; faces[s] = (faces[s] || 0) + j.accessors[p.indices === undefined ? p.attributes.POSITION : p.indices].count / 3; } (q.children || []).forEach(go2); }; go2(n); const name = j.nodes[n].name; if (!out.has(name)) out.set(name, []); out.get(name).push({ file, faces }); } } } };
   go(dir); return out;
 }
 const flat = (list, group, models = new Map()) => list.map((q) => {
   const name = String(q.what).replace(/^[^:]*: /, ''), g = q.g, p = g.attributes.position, m = q.m.elements, pos = new Float64Array(p.count * 3); for (let i = 0; i < p.count; i++) pos.set(put(m, p.getX(i), p.getY(i), p.getZ(i)), 3 * i);
-  const model = name.replace(/-[^-]*$/, ''), file = models.get(model); return { name, group, pos, like: g.uuid, where: group || 'hub', set: file ? model + '@' + Array.from(m, (v) => v.toFixed(3)).join() : '', by: file || g.userData.by || 'areas/' + group, ix: g.index ? g.index.array : Array.from({ length: p.count }, (_, i) => i) }; });
+  const model = name.replace(/-[^-]*$/, ''), surface = name.slice(model.length + 1), count = (g.index ? g.index.count : g.attributes.position.count) / 3, held = (models.get(model) || []).filter((c) => c.faces[surface] === count), file = held.length ? held[0].file : undefined; return { name, group, pos, like: g.uuid, where: group || 'hub', model: file ? file + ' ' + model : undefined, set: file ? model + '@' + Array.from(m, (v) => v.toFixed(3)).join() : '', by: file || g.userData.by || 'areas/' + group, ix: g.index ? g.index.array : Array.from({ length: p.count }, (_, i) => i) }; });
 
 /** the page's Worker, for a place that does its sums beside the page: the same calls, on a thread of node's */
 function pageWorker() {
@@ -118,7 +118,7 @@ async function openThing({ thing, checkout, ground, bays = 14, only = [] }) {
     return { title: 'the roadside of ' + mine.length + ' roads', pieces, ground: (x, z) => land.at(x, z) };
   }
   if (thing === 'models') {
-    const dir = path.join(root, 'app', 'home', 'world', 'assets'), files = new Set(modelsOf(root).values()), pieces = [], mine = [...files].filter((f) => !only.length || only.some((w) => f.includes(w))); if (!mine.length) throw refuse('no model file is called that; there are: ' + [...files].join(', '));
+    const dir = path.join(root, 'app', 'home', 'world', 'assets'), files = new Set([...modelsOf(root).values()].flat().map((c) => c.file)), pieces = [], mine = [...files].filter((f) => !only.length || only.some((w) => f.includes(w))); if (!mine.length) throw refuse('no model file is called that; there are: ' + [...files].join(', '));
     for (const f of mine) for (const p of readGlb(path.join(dir, f.slice(7)))) if (!/_far$|_lite$/i.test(p.set)) pieces.push({ ...p, name: p.name, group: f + p.group, set: f + ' ' + p.set, by: f });
     return { title: mine.length + ' model files, each model by itself', pieces, ground: null, apart: true };
   }

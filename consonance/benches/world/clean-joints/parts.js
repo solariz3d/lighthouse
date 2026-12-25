@@ -10,7 +10,7 @@
  *                passes    one goes clean through the faces of the other, as a thin beam through a thick one: from both sides it looks joined
  *                pierces   one goes through a sheet, which has no inside: a wall through a floor, a pipe through a wall
  *                overlap   each has an edge that ends inside the other, or one's end lies deeper than anything runs through
- *                same      they fill the same room, face on face
+ *                same      they fill the same room, face on face, with faces in one plane; a band right round a pipe is passes
  *                ends      one ends inside the other and nothing of it comes out
  *                buried    the whole of one lies inside the other, where nobody sees it
  *       depth    how far inside, to the nearest face; along: how long the run inside is; out: how far it stands out on the far side, or past the side; p: where to look
@@ -152,6 +152,7 @@ const boxesMeet = (A, B, by) => [0, 1, 2].every((k) => A.lo[k] - by <= B.hi[k] &
 /** How the edges of A run through B. */
 function run(A, B, tol) {
   const o = { through: null, ends: null, whole: false, touch: false, past: 0, door: null };
+  const most = 0.55 * Math.min(B.dims[2], ...B.hi.map((v, k) => v - B.lo[k])) + tol;   // nothing lies deeper in a thing than half its thickness: more than that and it has no true inside
   const some = A.edges.length > 24 ? A.lines.meeting(B.lo, B.hi) : A.edges.map((_, i) => i); o.whole = some.length > 0 && some.length === A.edges.length;
   for (const [P, Q] of some.map((i) => A.edges[i])) {
     const box = { lo: [0, 1, 2].map((k) => Math.min(P[k], Q[k])), hi: [0, 1, 2].map((k) => Math.max(P[k], Q[k])) }; if (!boxesMeet(box, B, 0)) { o.whole = false; continue; }
@@ -162,7 +163,7 @@ function run(A, B, tol) {
     for (let i = 1; i < cuts.length; i++) {
       const a = cuts[i - 1], b = cuts[i]; if (b - a < 1e-5) continue; if (!inside(B, add(P, dir, (a + b) / 2))) { all = false; continue; }
       const steps = Math.min(9, 2 + Math.ceil((b - a) / 0.5)); let depth = 0, deep = null; for (let k = 0; k <= steps; k++) { const p = add(P, dir, a + (b - a) * k / steps), e = near(B, p); if (e > depth) { depth = e; deep = p; } }
-      if (depth <= tol) { all = false; continue; } o.touch = true;
+      if (depth <= tol) { all = false; continue; } o.touch = true; if (depth > most) { all = false; continue; }
       const before = a > tol ? near(B, P) : 0, after = L - b > tol ? near(B, Q) : 0, out = Math.min(before, after), through = a > tol && L - b > tol && out > tol, k = through ? 'through' : 'ends', was = o[k];
       if (!through && L < 1.5 * A.dims[1]) o.past = Math.max(o.past, before, after);   // an edge across its end: how far the corner stands out beside
       if (!through && (a > tol || L - b > tol) && (!o.door || depth > o.door.depth)) o.door = { depth, p: add(P, dir, a > tol ? a : b) };   // where it goes in: that is to be seen, the deepest point is not
@@ -186,7 +187,7 @@ function meet(A, B, tol = 0.03) {
   // face on face no edge is inside: ask the middles
   if (A.solid && B.solid) for (const [X, Y] of [[A, B], [B, A]]) { const f = X.flat, step = 9 * Math.max(1, Math.floor(f.length / 9 / 8)); for (let i = 0; i < f.length; i += step) {
     const p = [0, 1, 2].map((k) => (f[i + k] + f[i + 3 + k] + f[i + 6 + k]) / 3); if (!inBox(Y, p, tol)) continue; const n = unit(cross(sub([f[i + 3], f[i + 4], f[i + 5]], [f[i], f[i + 1], f[i + 2]]), sub([f[i + 6], f[i + 7], f[i + 8]], [f[i], f[i + 1], f[i + 2]])));
-    for (const s of [-1, 1]) { const dir = n.map((v) => v * s), h = X.tree.hits(add(p, dir, 1e-4), dir, 1e4); if (h.length % 2 !== 1) continue; const m = add(p, dir, h[0] / 2); if (!inside(Y, m)) continue; const depth = Math.min(near(X, m), near(Y, m)); if (depth > tol) return { touch: true, hits: { kind: 'same', depth, along: h[0], out: 0, p } }; } } }
+    for (const s of [-1, 1]) { const dir = n.map((v) => v * s), h = X.tree.hits(add(p, dir, 1e-4), dir, 1e4); if (h.length % 2 !== 1) continue; const m = add(p, dir, h[0] / 2); if (!inside(Y, m)) continue; const depth = Math.min(near(X, m), near(Y, m)); if (depth > tol) { const alike = flush(A, B), twin = [0, 1, 2].every((k) => Math.abs(A.lo[k] - B.lo[k]) + Math.abs(A.hi[k] - B.hi[k]) < 0.02); return { touch: true, hits: { kind: alike || twin ? 'same' : 'passes', depth: Math.min(depth, A.dims[2] / 2, B.dims[2] / 2), along: h[0], out: 0, p } }; } } } }
   return { touch, hits: null };
 }
 
@@ -200,7 +201,7 @@ function shared(a, b, n) {
 function flush(A, B, apart = 0.004, either = false) {
   if (!boxesMeet(A, B, apart)) return null; if (A.flat.length > B.flat.length) [A, B] = [B, A]; const lo = B.lo.map((v) => v - apart), hi = B.hi.map((v) => v + apart), at = (f, i) => [0, 3, 6].map((k) => [f[i + k], f[i + k + 1], f[i + k + 2]]), all = A.tree.meeting(lo, hi); let area = 0, most = 0, where = null;
   for (const i of all) { if (i >= A.flat.length / 9) continue; const t = at(A.flat, 9 * i), n = unit(cross(sub(t[1], t[0]), sub(t[2], t[0]))), l = [0, 1, 2].map((k) => Math.min(t[0][k], t[1][k], t[2][k]) - apart), h = [0, 1, 2].map((k) => Math.max(t[0][k], t[1][k], t[2][k]) + apart);
-    for (const j of B.tree.meeting(l, h)) { if (j >= B.flat.length / 9) continue; const s = at(B.flat, 9 * j), m = unit(cross(sub(s[1], s[0]), sub(s[2], s[0]))); if (either ? Math.abs(dot(n, m)) < 0.99 : dot(n, m) < 0.9999 || s.some((p) => Math.abs(dot(sub(p, t[0]), n)) > apart)) continue; const r = shared(t, s, n); if (!r || (either && Math.abs(dot(sub(r.p, s[0]), m)) > apart)) continue; area += r.area; if (r.area > most) { most = r.area; where = r.p; } } }
+    for (const j of B.tree.meeting(l, h)) { if (j >= B.flat.length / 9) continue; const s = at(B.flat, 9 * j), m = unit(cross(sub(s[1], s[0]), sub(s[2], s[0]))); if (either ? Math.abs(dot(n, m)) < 0.9986 : dot(n, m) < 0.9999 || s.some((p) => Math.abs(dot(sub(p, t[0]), n)) > apart)) continue; const r = shared(t, s, n); if (!r || (either && Math.abs(dot(sub(r.p, s[0]), m)) > apart)) continue; area += r.area; if (r.area > most) { most = r.area; where = r.p; } } }
   return where ? { area, p: where } : null;
 }
 
