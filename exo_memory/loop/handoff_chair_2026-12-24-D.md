@@ -11,7 +11,7 @@ The librarian's is `handoff_lighthouse_2026-12-24-D.md`; read that first: what L
 | piece in the librarian's list | who built what it touches, on D |
 |---|---|
 | **1. speed, first of all** (`map_speed_night_2026-12-24-D.md`, whole, before any split): the trace of the first minute comes before any mend | O: the even step that was dropped (`p-d765-step-O`) and the line of shaders; E: the frame benches; P: memory. The trace is one seat's; the others start on its answer |
-| **2. the cars' sound,** silent on every v0.13 car | nobody has read a Vorbis bank yet; the reader is `sound/bank.js`, `voice.js` |
+| **beside it, a seat of its own: the cars' sound,** silent on every v0.13 car, and each car its own start (`map_each_car_its_own_start_2026-12-24-D.md`); his yes, it goes into the next build. The music is his: no seat touches it | nobody has read a Vorbis bank yet; the reader is `sound/bank.js`, `voice.js` |
 | beside them: the desert's own sound; the proto cars wait for his yes (`map_protos_and_ambience_2026-12-24-D.md`) | B: the music and its volume (D804) |
 | then: the builder's checks with the old car | nobody today; the figures are named in the librarian's file. Prove it |
 | the solar tower gone for about 5 s | O: how the places come in (D809 `whole`, D812 `places`); E saw it |
