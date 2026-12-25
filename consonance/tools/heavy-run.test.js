@@ -1792,3 +1792,10 @@ test('a killed run\'s parent is removed by the next run; a live owner\'s, an uno
   assert.ok(!fs.existsSync(path.join(root, 'heavy-run-dead01')), 'the dead owner\'s parent is gone, with what was in it');
   for (const n of ['heavy-run-live01', 'heavy-run-nown01', 'heavy-run-junk01', 'other-dead01']) assert.ok(fs.existsSync(path.join(root, n)), n + ' must be kept');
 });
+
+test('D849 a lock says the folder its run was started in and the full paths it was given, never its other words', () => {
+  const w = H.workPlace(['tool.js', '--key=notapath', path.resolve('/a/checkout'), ...(process.platform === 'win32' ? ['--out=C:/b/out', 'cd C:/c && run "D:\\e f"'] : [])], path.resolve('/start'));
+  assert.equal(w.dir, path.resolve('/start')); assert.deepEqual(w.on, [path.resolve('/a/checkout'), ...(process.platform === 'win32' ? ['C:\\b\\out', 'C:\\c', 'D:\\e'] : [])]);
+  const d = scratch849(); try { const l = H.acquire({ cmd: 'x', dataDir: d, env: {}, tree: H.NON_GIT_TREE, slots: 1, log: () => {} }), rec = JSON.parse(fs.readFileSync(l.file, 'utf8')); assert.equal(rec.dir, path.resolve(process.cwd())); assert.ok(Array.isArray(rec.on)); l.release(); } finally { fs.rmSync(d, { recursive: true, force: true }); }
+});
+function scratch849() { return fs.mkdtempSync(path.join(require('os').tmpdir(), 'hr-d849-')); }

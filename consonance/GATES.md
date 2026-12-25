@@ -780,11 +780,18 @@ They live in the seats' briefs:
   (with the dry `scratch.js seal` command) and those of its letter's folders with no LAP.json that were written in the last 24 h (with the
   `scratch.js lap` command that adopts one); older ones are the janitor's (g) list. Nothing recent and nothing open is silence. It never blocks. Each note is a row in `<data>/seal-reminder.jsonl`, the week's record that decides whether it becomes a gate.
 - **Finished work goes to the archive drive by itself** (D841): the nightly `janitor.js --apply` moves a seat's build folder (`<scratch>/.build/<seat>`)
-  or a lap's folder with no write for 3 days to `archive_dir`; never one a checkout git still knows stands in. It uses the seal above in its whole mode: every file is copied and
+  with no write for 2 days, or a lap's folder with none for 3, to `archive_dir`; never one a checkout git still knows stands in. It uses the seal above in its whole mode: every file is copied and
   compared by sha256 before the original goes. **To keep a folder where it is:** name it in your carry (`exo_memory/pinned/<letter>.md`), or
   `node consonance/tools/scratch.js hold <folder> <reason>`. **To get one back:** its place is in `<data>/janitor.jsonl` (`archived`), then
   `node consonance/tools/scratch.js unseal <where it went> <where it stood> --apply`. Under 60 GB free on the scratch drive, the same file gets a
   `low_disk` line, once a day at most.
+- **C: empties itself every night** (D849). With the scratch root in `worktrees_dirs`, a worktree there that is landed, clean, pushed, idle for a day and used by
+  nobody is removed by git, never forced, its branch kept. **The first night does not run blind:** nothing under the scratch root goes, and nothing is moved,
+  until `janitor.js --rehearse` has written `<data>/janitor-rehearsal.json` (what goes, where to, how much, what stays and why) and whoever read it has said
+  `janitor.js --read <who>`. A heavy-run lock now records the folder its run was started in and the paths it was given, so it keeps those and nothing else; one
+  that says nothing, or a timing hold, is waited for, 20 minutes at most. **Did it work?** Its line in `<data>/janitor.jsonl`: `free_gb` after each run, and
+  `did_nothing` with the reason (the task's result is then 3). **To undo a night:** a worktree by `git worktree add <removed_worktree> <branch>` from its line, a
+  moved folder by `unseal`, as above. **To stop it at once:** delete `<data>/janitor-read.json`.
 - **The bench before the script**: `bench-cue.js`, a PostToolUse note on Write, Bash and PowerShell. A new script in a scratch folder outside every git
   worktree shows the seat that wrote it the nearest benches on the shelf (`consonance/benches/`), or that none fits and to make one. Once a folder a
   session. It never blocks. Each note, and each fault, is a row in `<data>/bench-cue.jsonl`.

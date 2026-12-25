@@ -193,6 +193,7 @@ test('the last line of defence: a drive root, D:, the keeper\'s folders and anyt
   assert.throws(() => J.assertSafe('D:\\consonance-scratch\\x', 'D:\\consonance-scratch'), /USB stick/);
   assert.throws(() => J.assertSafe('C:\\Users\\someone\\Downloads\\jt-AbC123', 'C:\\Users\\someone'), /keeper's own/);
   assert.throws(() => J.assertSafe('C:\\Users\\someone\\Documents\\x', 'C:\\Users\\someone'), /keeper's own/);
+  for (const his of ['Pictures', 'Videos', 'Music', 'Saved Games', 'OneDrive', 'AppData\\Roaming', 'Steam\\steamapps\\common\\assettocorsa']) assert.throws(() => J.assertSafe(`C:\\Users\\someone\\${his}\\x`, 'C:\\Users\\someone'), /keeper's own/, his);
   assert.throws(() => J.assertSafe('C:\\elsewhere\\jt-AbC123', 'C:\\temp'), /not under its class root/);
   assert.doesNotThrow(() => J.assertSafe('C:\\temp\\jt-AbC123', 'C:\\temp'));
 });
@@ -1453,10 +1454,10 @@ test('archive: the plan alone moves nothing, and apply() leaves the archive to a
   } finally { scratch.rm(s.root); }
 });
 
-test('archive: young ones stay, a build and a lap under 3 days', () => {
+test('archive: young ones stay, a build under 2 days and a lap under 3', () => {
   const s = archiveBox();
   try {
-    age(s.build, 2.9); age(s.lap, 2.9); const p = J.plan(s.o());
+    age(s.build, 1.9); age(s.lap, 2.9); const p = J.plan(s.o());
     assert.deepEqual([p.archive, whyKept(p, s.build), whyKept(p, s.lap)], [[], 'young', 'young']);
   } finally { scratch.rm(s.root); }
 });
@@ -1629,3 +1630,82 @@ test('low disk: under 60 GB free is one ledger line with the largest folders lef
     assert.equal(ledger(s).filter((x) => x.low_disk).length, 2);
   } finally { scratch.rm(s.root); }
 });
+
+// ---- D849: C: empties itself. The scratch root as an owned folder, a lock that says where its run works, the wait, the first night ----
+const lockFile = (s, rec, n = '') => put(path.join(s.data, `heavy-run${n}.lock`), JSON.stringify({ pid: process.pid, token: 't', ...rec }));
+/** Two landed, idle worktrees in the scratch root, which is an owned folder here. */
+function scratchBox(names = ['q-one', 'q-two']) {
+  const s = archiveBox(); s.wtsWas = s.wts; s.wts = s.scr; const w = names.map((n) => repoWithWorktree(s, n, true)); for (const x of w) ageWt(x.wt, 3);
+  s.w = w.map((x) => x.wt); s.repos = w.map((x) => x.repo); s.p = (x = {}) => s.o({ worktreesDir: s.wtsWas, worktreesDirs: [s.wtsWas, s.scr], ...x });
+  return s;
+}
+test('D849 the scratch root as an owned folder: a landed, clean, idle worktree in it is removed, its branch kept, and never moved as a folder', async () => {
+  const s = scratchBox(); try {
+    const p = J.plan(s.p()); assert.deepEqual(paths(p.classes.e), [...s.w].sort()); assert.ok(s.w.every((w) => !p.archive.some((x) => x.path === w)));
+    J.apply(p, s.p()); assert.ok(s.w.every((w) => !fs.existsSync(w))); assert.match(git(s.repos[0], 'branch', '--list', 'b-q-one'), /b-q-one/);
+  } finally { scratch.rm(s.root); }
+});
+test('D849 a lock from a folder outside git holds that folder and the paths it was given, and nothing else', () => {
+  const s = scratchBox(); try {
+    lockFile(s, { tree: '(not in a git tree)', dir: path.join(s.root, 'elsewhere'), on: [path.join(s.w[0], 'tool.js')] });
+    const p = J.plan(s.p()); assert.deepEqual(p.kept.e['a heavy-run lock is held in it'], [s.w[0]]); assert.deepEqual(paths(p.classes.e), [s.w[1]]);
+  } finally { scratch.rm(s.root); }
+});
+test('D849 a lock from a folder all of ours is under holds everything, as one that says nothing does', () => {
+  const s = scratchBox(); try {
+    lockFile(s, { tree: '(not in a git tree)', dir: s.root }); assert.deepEqual(J.plan(s.p()).classes.e, []);
+    lockFile(s, { tree: '(not in a git tree)' }); assert.deepEqual(J.plan(s.p()).classes.e, []);
+  } finally { scratch.rm(s.root); }
+});
+test('D849 the lock of a dead run holds nothing, that of a live one does, by heavy-run\'s own judgement', () => {
+  const s = scratchBox(); try {
+    const old = new Date(Date.now() - 864e5).toISOString(); lockFile(s, { pid: 99999999, started: old });
+    assert.deepEqual(J.deadLocks(s.data), ['heavy-run.lock']); assert.equal(J.plan(s.p({ deadLocks: J.deadLocks })).classes.e.length, 2);
+    lockFile(s, { started: old }); assert.deepEqual(J.deadLocks(s.data), []); assert.equal(J.plan(s.p({ deadLocks: J.deadLocks })).classes.e.length, 0);
+  } finally { scratch.rm(s.root); }
+});
+test('D849 a night waits for a lock that says nothing and for a timing hold, goes on when they are gone, and gives up in time', async () => {
+  const s = scratchBox(); try {
+    let t = 0; const clock = () => t, l = lockFile(s, {}), hold = put(path.join(s.data, 'heavy-run.hold'), '{}');
+    const r = await J.waitForLocks(s.p(), { clock, sleep: async (ms) => { t += ms; if (t >= 2 * 60e3) fs.rmSync(l, { force: true }); if (t >= 5 * 60e3) fs.rmSync(hold, { force: true }); } });
+    assert.deepEqual(r, { waited: 5 * 60e3, why: null });
+    t = 0; lockFile(s, {}); const q = await J.waitForLocks(s.p(), { clock, sleep: async (ms) => { t += ms; } }); assert.equal(q.waited, J.LOCK_WAIT); assert.match(q.why, /records no tree/);
+  } finally { scratch.rm(s.root); }
+});
+test('D849 a night that did nothing says why, and one that did something, or had nothing to do, does not', () => {
+  const still = 'a heavy-run lock records no tree'; assert.match(J.nothingWhy({ did: 0, still }), /records no tree.*20 minutes/); assert.match(J.nothingWhy({ did: 0, still: null, waiting: {} }), /not been read/);
+  assert.equal(J.nothingWhy({ did: 3, still }), null); assert.equal(J.nothingWhy({ did: 0, still: null, waiting: null }), null);
+});
+test('D849 until the list is read nothing under the scratch root goes and nothing is moved; the other folders go on; after it, all of it goes', async () => {
+  const s = scratchBox(['q-one']); try {
+    const far = path.join(s.wtsWas, 'far'); git(s.repos[0], 'worktree', 'add', '-q', '-b', 'b-far', far); ageWt(far, 3); ageWt(s.w[0], 3);
+    const whole = J.plan(s.p()), n = J.firstNight(whole, s.p()); assert.deepEqual([paths(n.plan.classes.e), n.plan.archive], [[far], []]); assert.deepEqual([n.waiting.remove, n.waiting.move], [1, 2]);
+    assert.throws(() => J.markRead('librarian', s.p()), /no list/); const f = J.writeList(whole, s.p()), l = JSON.parse(fs.readFileSync(f, 'utf8'));
+    assert.deepEqual(l.remove_worktrees.map((x) => x.path).sort(), [far, s.w[0]].sort()); assert.deepEqual(l.move.map((x) => path.basename(x.path)).sort(), ['Q', 'q-d1-out']); assert.ok(l.move.every((x) => x.to));
+    assert.throws(() => J.markRead('', s.p()), /name/); assert.equal(J.wasRead(s.p()), false); J.markRead('librarian', s.p());
+    const after = J.firstNight(whole, s.p()); assert.equal(after.waiting, null); assert.equal(after.plan, whole);
+    assert.equal(J.wasRead(s.p({ archiveRoot: path.join(s.root, 'other') })), false, 'read for another archive'); put(path.join(s.data, 'janitor-read.json'), '{ half'); assert.equal(J.wasRead(s.p()), false);
+  } finally { scratch.rm(s.root); }
+});
+test('D849 in the scratch root: uncommitted, untracked and unlanded work stays, and a worktree with a junction in it stays with what the junction points to', () => {
+  const s = scratchBox(['q-dirty', 'q-new', 'q-link']); try {
+    fs.writeFileSync(path.join(s.w[0], 'a.txt'), 'changed'); put(path.join(s.w[1], 'only-here.txt')); const his = path.join(s.root, 'his'); put(path.join(his, 'track.json'));
+    fs.writeFileSync(path.join(git(s.repos[2], 'rev-parse', '--absolute-git-dir'), 'info', 'exclude'), 'l\n'); fs.symlinkSync(his, path.join(s.w[2], 'l'), 'junction');
+    s.wts = s.scr; const un = repoWithWorktree(s, 'q-unlanded', false); for (const w of [s.w[0], s.w[1], un.wt]) ageWt(w, 3); ageGit(s.w[2], 3);
+    const p = J.plan(s.p()); assert.deepEqual(p.classes.e, []); assert.deepEqual(p.kept.e['a link inside'], [s.w[2]]); assert.deepEqual(p.kept.e['patches not in main'], [un.wt]); assert.equal(p.kept.e['not clean'].length, 2);
+    J.apply({ ...p, classes: { ...p.classes, e: [...s.w, un.wt].map((w) => ({ path: w, root: s.scr, lap: path.basename(w), bytes: 1, newest: 0 })) } }, s.p());
+    assert.ok([...s.w, un.wt].every((w) => fs.existsSync(w))); assert.ok(fs.existsSync(path.join(his, 'track.json')), 'the act asks again too');
+  } finally { scratch.rm(s.root); }
+});
+test('D849 a build folder inside a finished folder goes to the archive with it, and does not make it young first', async () => {
+  const s = scratchBox(['q-one']); try {
+    const p = J.plan(s.p()); assert.deepEqual(p.classes.d, []); J.apply(p, s.p()); const r = await J.archive(p, s.p()); assert.deepEqual([r.n, r.skipped, r.errors], [2, [], []]);
+    assert.ok(fs.existsSync(path.join(s.laps, 'q-d1-out')));
+  } finally { scratch.rm(s.root); }
+});
+test('D849 worktrees are no longer taken away once their time in the night is up', () => {
+  const s = scratchBox(); try {
+    const r = J.apply(J.plan(s.p()), s.p({ began: 0, clock: () => J.REMOVE_TIME + 1 })); assert.equal(r.done.e.n, 0); assert.ok(s.w.every((w) => fs.existsSync(w))); assert.match(r.skipped[0].why, /no time/);
+  } finally { scratch.rm(s.root); }
+});
+test('D849 a folder of the keeper\'s in the list of owned folders is refused, and said', () => { const notes = []; assert.deepEqual(J.ownedFolders(['C:\\Users\\someone\\Pictures', 'C:\\consonance-scratch'], notes), ['C:\\consonance-scratch']); assert.match(notes[0], /keeper/); });

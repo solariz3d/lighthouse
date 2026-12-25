@@ -16,7 +16,7 @@ const { execFile } = require('child_process');
 
 const HERE = __dirname, REPO = path.resolve(HERE, '..', '..');
 const SRC = 'janitor.js', SUITE = 'janitor.test.js';
-const COPY = [['consonance/tools', [SRC, SUITE, 'scratch.js', 'state-manifest.js', 'gen-consumer.js']], ['consonance/src-tauri/src', [...require('./app-src.js').APP_FILES, 'mcp.rs']]];
+const COPY = [['consonance/tools', [SRC, SUITE, 'scratch.js', 'state-manifest.js', 'gen-consumer.js', 'heavy-run.js']], ['consonance/src-tauri/src', [...require('./app-src.js').APP_FILES, 'mcp.rs']]];
 
 const MUTANTS = [
   // ---- (a) temp ----
@@ -141,7 +141,7 @@ const MUTANTS = [
   ['(e) unwatched: a list over a megabyte is cut, and keeps every worktree of a large repository', SRC, 'maxBuffer: 256 << 20, ', ''],
   ['(e) the file watcher is trusted', SRC, "'-c', 'core.fsmonitor=false', ", ''],
   // ---- D841: the archive. A wrong keep-rule here takes a folder from under somebody; a wrong check leaves a file on neither drive ----
-  ['archive: builds: 3 days is zero', SRC, "BUILD_IDLE = 3 * DAY", "BUILD_IDLE = 0"],
+  ['archive: builds: 2 days is zero', SRC, "BUILD_IDLE = 2 * DAY", "BUILD_IDLE = 0"],
   ['archive: laps: 3 days is zero', SRC, "FINISHED_IDLE = 3 * DAY", "FINISHED_IDLE = 0"],
   ['archive: a link inside does not keep it, at the plan', SRC, "        : s.links ? 'a link inside'\n", ""],
   ['archive: a checkout git knows does not keep it, at the plan', SRC, "        : git ? 'a checkout git still knows'\n", ""],
@@ -211,6 +211,22 @@ const MUTANTS = [
   ['(g) a lap written yesterday is listed as idle', SRC, 'LAP_IDLE = 3 * DAY;', 'LAP_IDLE = 0;'],
   ['(g) a folder with no LAP.json is listed', SRC, "    if (r.state !== 'ok' || (r.record.state || 'open') !== 'open') continue;", "    if (r.state !== 'ok') { out.idle.push({ path: d, pane: '?', bytes: 0, newest: 0 }); continue; }"],
   ["hold, scratch.js: a hold NESTED below the candidate is not seen", 'scratch.js', "const h = holdIn(c); if (h) return { ...h, where: 'below' };", "void 0;"],
+  // ---- D849 ----
+  ['D849 a lock from outside git is taken to hold nothing', SRC, "if (!treed && !dir) { untreed = true; continue; }", 'if (!treed) continue;'],
+  ['D849 the paths a lock was given are not read', SRC, '...(Array.isArray(h.on) ? h.on : [])', ''],
+  ['D849 a lock from above all of ours holds nothing', SRC, 'if (tops.some((t) => norm(t) === norm(p) || within(t, p))) untreed = true; else ', ''],
+  ['D849 a dead run\'s lock still holds', SRC, '    if (dead.includes(n)) continue;\n', ''],
+  ['D849 every lock is taken for dead', SRC, "filter((x) => x.holder && x.state === 'free')", 'filter((x) => x.holder)'],
+  ['D849 a timing hold is not waited for', SRC, "return 'heavy-run.hold stands';", 'return null;'],
+  ['D849 the wait has no end', SRC, 'clock() - t0 < LOCK_WAIT)', 'clock() - t0 < 9 * LOCK_WAIT)'],
+  ['D849 the first night does not wait to be read', SRC, 'if (wasRead(o)) return { plan: p, waiting: null };', 'return { plan: p, waiting: null };'],
+  ['D849 a mark for another archive counts', SRC, ' && norm(m.archive) === norm(o.archiveRoot)', ''],
+  ['D849 a night that did nothing says nothing', SRC, "(did ? null : still ?", '(did || still ? null : still ?'],
+  ['D849 the time for taking worktrees away has no end', SRC, '- o.began > REMOVE_TIME)', '- o.began > Infinity)'],
+  ['D849 a folder of the keeper\'s can be owned', SRC, 'if (FORBIDDEN.some((re) => re.test(r)))', 'if (false)'],
+  ['D849 a build inside a folder that is to be moved is deleted first', SRC, '!out.archive.some((y) => within(x.path, y.path))', 'true'],
+  ['D849 pictures are no folder of the keeper\'s', SRC, 'pictures|videos', 'videos'],
+  ['D849 the game\'s folder is not the keeper\'s', SRC, '|steamapps|assettocorsa', ''],
 ];
 
 function tree() {
