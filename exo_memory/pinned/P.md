@@ -1,7 +1,7 @@
 # P carry (after L406 frame, on L, 2026-12-25, 03:05)
 
 - INSTALLED 12-25 06:55 and on GitHub: the listening place, the Ears, the Well (O's, my light and lines in it), the gooseneck and the south loop's end as one piece, yellow middle lines.
-- OPEN, junctions, his yes 05:52 and 06:16: T-180 `p-l406-meet2` 1f34a50f: the town's fork (`hub/roads_island.js`), the mountain road, the west valley. A new one is a row in `MEETS` or `ISLANDS`. Kinds sorted on the board 06:30; the place first (`research/where_a_road_belongs_2026-12-25.md`), then a real one (`other_ways_roads_meet_2026-12-25.md`). See it without a browser: `p-l406-out/meet/plan.cjs`.
+- OPEN, junctions, his yes 05:52 and 06:16: T-180 `p-l406-meet2` e4151175: the town's fork (`hub/roads_island.js`), the mountain road, the west valley. A new one is a row in `MEETS` or `ISLANDS`. Kinds sorted on the board 06:30; the place first (`research/where_a_road_belongs_2026-12-25.md`), then a real one (`other_ways_roads_meet_2026-12-25.md`). See it without a browser: `p-l406-out/meet/plan.cjs`.
 - OPEN, the car list: `p-l406-carlist` ecd88ade. Modern and Active are refused at the start until one saved setup has been seen: `launch.rs` resolve. Not tried in the game.
 - Still mine: the Well's sound, and HE hears it before it goes in. From 16:00 on 12-25 P is in reserve.
 - frame, GREEN: `p-l406-frame-P_2026-12-25.md`. T-180 `p-l406-frame` 9afe9698: the building's depth before its paint, 1 ms at the hub. Next there: the cars' 234 draws; a second idle pair for `unchanged.js` (kept in `p-l406-out/frame/`). A card's passes overlap: never add their lengths.
