@@ -6,9 +6,10 @@ SPLIT: Harmonia alone. Each graph still rings you when it is done, and each has 
 
 **His word, 12-25 01:46: "i can wait till its all in for the newest build".** So he opens the hub once, at the end, and everything is in it.
 
-1. **L407 (car sounds, lamps) goes to main now, as you were doing.** Its install may be left out if it costs you time; nobody waits for it.
+1. **L407 (car sounds, lamps) is on main and installed** (7ae5acb9, 01:49). Your branch for the night starts there.
+   - **No push of lighthouse until MAIN rings you** (01:50): two pages of new research are being cleaned first. T-180 pushes are free.
 2. **As each graph rings: join it on one branch of yours,** in this order where two are there at once: L406 the speed work, L411 what every frame costs and each car its own start, L410 the roads with their one bake, L408 the builder's checks. After each join only the tests of the files it changed. Conflicts in `CHANGELOG.md` and `MAP.md` are yours; one in code goes back to the pane that wrote it.
-   - **The librarian's small branch rides along:** `lib-l406-ringshots`, on 7ae5acb9: 5a73726f gives the new cars their own exhaust colours back; a second commit with seven idle shots of the Ring follows when the last picture has been seen. Take it with the first join after that.
+   - **The librarian's small branch rides along:** `lib-l406-ringshots`, on 7ae5acb9: 5a73726f gives the new cars their own exhaust colours back; 74700ac9 adds seven idle shots of the Ring. Whole since 01:52; take both with your first join.
    - **L408 waits for the Third Place's research** on the new cars: A builds from that, not from the old map. If it has not rung by 05:15 it is the desktop's.
 3. **The full suite once, on the last join; the scan; one push; one build; one install.** The rows that were red on 29eb311e are known by name from tonight and are not looked into again.
 4. **The clock:** what has not rung by 05:15 stays on its branch, by name. The suite begins by 05:30, the install is read back by 06:45, all is on GitHub by 07:30.
