@@ -1,0 +1,54 @@
+heavy-run: waiting on fbf98f8e pid 11056 (P D813 places written, since 2026-12-25T03:55:46.583Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+ground.kn5: 225.9 MB, 1 pictures 0.0 MB, 2 materials (ksPerPixel); most points in a mesh 7789
+   near      1 meshes        2 triangles, 0 to 0 m
+   far       0 meshes        0 triangles, 
+   hit     816 meshes  6684672 triangles, 0 to 0 m
+land_0.kn5: 159.6 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 17157
+   near    196 meshes  3852288 triangles, 0 to 4548 m
+   far     169 meshes  1254912 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_1.kn5: 55.0 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 17157
+   near     68 meshes  1216512 triangles, 0 to 20000 m
+   far      62 meshes   385280 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_2.kn5: 203.6 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 32719
+   near    243 meshes  4967424 triangles, 0 to 4733 m
+   far     164 meshes  1514496 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_3.kn5: 190.5 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 20862
+   near    240 meshes  4359168 triangles, 0 to 20000 m
+   far     182 meshes  1402112 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_4.kn5: 269.3 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 28067
+   near    328 meshes  6437376 triangles, 0 to 20000 m
+   far     223 meshes  2003968 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_5.kn5: 195.2 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 28851
+   near    239 meshes  4612608 triangles, 0 to 20000 m
+   far     176 meshes  1439232 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_6.kn5: 73.4 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 29177
+   near     95 meshes  1672704 triangles, 0 to 20000 m
+   far      59 meshes   473600 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_7.kn5: 19.0 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 17157
+   near     24 meshes   456192 triangles, 0 to 20000 m
+   far      22 meshes   121088 triangles, 1953 to 20000 m
+   hit       0 meshes        0 triangles, 
+ALL: 9 files, 1391.5 MB on the disk; drawn 2491 meshes, 36.17 M triangles, 21.55 M points; hit 816 meshes, 6.68 M triangles, 4.22 M points; most points in one mesh 32719
+from the hub                  159 meshes (most in any view 166), 2.19 M triangles, 1.35 M points; the land's part 158 and 2.19; all round 456 and 5.05
+from solartower               232 meshes (most in any view 232), 2.62 M triangles, 1.64 M points; the land's part 231 and 2.62; all round 416 and 4.39
+from solarfarm                261 meshes (most in any view 261), 2.45 M triangles, 1.57 M points; the land's part 260 and 2.45; all round 455 and 4.68
+from nuclear                  302 meshes (most in any view 302), 3.04 M triangles, 1.96 M points; the land's part 301 and 3.04; all round 460 and 4.69
+from base                     291 meshes (most in any view 291), 2.78 M triangles, 1.82 M points; the land's part 290 and 2.78; all round 429 and 4.35
+from cave                     238 meshes (most in any view 238), 2.67 M triangles, 1.73 M points; the land's part 237 and 2.67; all round 446 and 4.66
+from dam                      227 meshes (most in any view 260), 2.61 M triangles, 1.67 M points; the land's part 226 and 2.61; all round 454 and 4.73
+from cliffs                   227 meshes (most in any view 227), 2.25 M triangles, 1.37 M points; the land's part 226 and 2.25; all round 483 and 5.08
+from farms                    214 meshes (most in any view 223), 2.46 M triangles, 1.54 M points; the land's part 213 and 2.46; all round 467 and 4.89
+from grandstand               280 meshes (most in any view 280), 2.41 M triangles, 1.57 M points; the land's part 279 and 2.41; all round 462 and 4.84
+from worst spot -4160,4480    405 meshes (most in any view 405), 3.98 M triangles, 2.59 M points; the land's part 404 and 3.98; all round 463 and 4.63
+
+real	0m21.002s
+user	0m0.030s
+sys	0m0.000s

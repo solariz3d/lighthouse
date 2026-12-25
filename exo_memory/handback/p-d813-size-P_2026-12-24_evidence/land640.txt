@@ -1,0 +1,37 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+ground.kn5: 225.9 MB, 1 pictures 0.0 MB, 2 materials (ksPerPixel); most points in a mesh 7789
+   near      1 meshes        2 triangles, 0 to 0 m
+   far       0 meshes        0 triangles, 
+   hit     816 meshes  6684672 triangles, 0 to 0 m
+land_0.kn5: 159.6 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 17157
+   near    196 meshes  3852288 triangles, 0 to 4548 m
+   far     169 meshes  1254912 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_1.kn5: 55.0 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 17157
+   near     68 meshes  1216512 triangles, 0 to 20000 m
+   far      62 meshes   385280 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_2.kn5: 203.6 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 32719
+   near    243 meshes  4967424 triangles, 0 to 4733 m
+   far     164 meshes  1514496 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_3.kn5: 190.5 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 20862
+   near    240 meshes  4359168 triangles, 0 to 20000 m
+   far     182 meshes  1402112 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_4.kn5: 269.3 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 28067
+   near    328 meshes  6437376 triangles, 0 to 20000 m
+   far     223 meshes  2003968 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_5.kn5: 195.2 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 28851
+   near    239 meshes  4612608 triangles, 0 to 20000 m
+   far     176 meshes  1439232 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_6.kn5: 73.4 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 29177
+   near     95 meshes  1672704 triangles, 0 to 20000 m
+   far      59 meshes   473600 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_7.kn5: 19.0 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 17157
+   near     24 meshes   456192 triangles, 0 to 20000 m
+   far      22 meshes   121088 triangles, 1953 to 20000 m
+   hit       0 meshes        0 triangles, 

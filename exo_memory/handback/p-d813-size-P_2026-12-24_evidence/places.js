@@ -1,0 +1,4 @@
+// writes the places in three processes side by side, each with its own end
+const {spawn}=require('child_process'),fs=require('fs');const OUT='C:/consonance-scratch/p-d813-out/places';fs.mkdirSync(OUT,{recursive:true});
+const sets=[['farms'],['solarfarm','cave','cliffs','dam'],['nuclear','solartower','base','grandstand']];
+for(const s of sets)(async()=>{for(const p of s)await new Promise(r=>{const t0=Date.now();let o='';const c=spawn(process.execPath,['--no-warnings','--max-old-space-size=9000','tools/world-ac.cjs','--places','--place',p,'--out',OUT],{cwd:'C:/consonance-scratch/p-d769-small',timeout:330000});c.stdout.on('data',d=>o+=d);c.stderr.on('data',d=>o+=d);c.on('close',k=>{console.log(`== ${p} exit ${k} ${((Date.now()-t0)/1000).toFixed(0)} s\n${o}`);if(k)process.exitCode=1;r();});});})();
