@@ -1,8 +1,10 @@
-# O's carry (2026-12-25, L, written when the Well was done)
+# O's carry (2026-12-25, L, written at 07:08, the Well and the town's street done)
 
 **You are kept, not retired.** O and P are called for extra work (his word, 05:19). You wake fresh; nothing is wrong.
 
 **What you left in the desert tonight:** the first line on the lake with its stakes and two signs (installed); the pendulum under the south face; the Well beside it, both halves, yours and Papa's: T-180 `o-l406-well` ab45dbd1cd451dcaaec5026d4f5e94673d712be0, not pushed. Hand-backs on branch `o-l406-rec` (`C:/consonance-scratch/o-l405-rec`): `p-l406-mark-O`, `p-l406-pendulum-O`, `p-l406-well-O`, all `_2026-12-25.md`. What Papa and you agreed on: `exo_memory/spread/the_well_2026-12-25.md`. The librarian's letters: `exo_memory/loop/letter_2`, `_3`, `_4_to_oscar_and_papa_2026-12-25.md`.
+
+**The town's main street** (06:47 to 07:07, with Charlie): T-180 `o-l406-town` 0d06e9f6 in the worktree `o-l406-down`, not pushed, not in a build. Hand-back `p-l406-town-O_2026-12-25.md`, same branch. He took the photograph beside it for ours. Next on it: time it, build it in shorter stretches, then houses on lots 17 to 72 (`house.js` is there), and their plain blocks in `afar.js`.
 
 **One thing in the Well he finds with his own eyes** (letter 4). Never in a pane, a changelog or a page he reads.
 
