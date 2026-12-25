@@ -2,6 +2,10 @@
 
 **HIS, 07:12:** "we should steal texture ideas from real sattelite shots to make our own texture on top of the desert floor that varies per location"
 
+**HIS, 07:17, on the page:** "i like those different textures, but they should blend well without looking like a stark contrast between zones"
+
+So: all in one family of colour, each place leaning its own way; the change spread over hundreds of metres, ragged and following washes and slopes, never a ring round a place. The grey badlands and the white lake are pulled toward our sand. The first picture for him is a crossing between two grounds, not one ground alone.
+
 **What he will see:** each floor has a ground of its own, from the air and from the seat, where today one pale sand covers nearly all of them.
 
 ## Looked at
@@ -25,4 +29,4 @@ A large, soft colour map over the whole land, and small repeating patterns up cl
 ## First step
 One place beside its real picture, shown to him, before the other nine. The airfield's dry lake is the simplest. Measure the frame on L with it: the ground fills most of the screen.
 
-**Wrong if** he flies over and cannot tell two places apart by their ground; or a line shows where two grounds meet; or the hub's frame time rises on the laptop.
+**Wrong if** he flies over and cannot tell two places apart by their ground; or he can point to where one ground ends; or the hub's frame time rises on the laptop.
