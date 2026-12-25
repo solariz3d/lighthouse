@@ -1,0 +1,9 @@
+depth-before2: open in 96.07 s, shown 17.11, every place 95.39; 14 cars
+     4 ms  250/s  p95    5.3  slowest tenth    4.2 | script own 3.6 (waiting 3.8) page 4.8 browser 5.39 card 3.8 | 696 draws 5.32 M | card 99 % 2784 MHz | the hub
+   6.6 ms  152/s  p95    9.1  slowest tenth    7.2 | script own 5.7 (waiting 6.4) page 7.67 browser 4.42 card 3.1 | 1163 draws 8.96 M | card 59 % 2804 MHz | the hub from the canyon floor
+   6.3 ms  159/s  p95    8.5  slowest tenth      7 | script own 5.5 (waiting 6.1) page 7.32 browser 4.03 card 3.43 | 997 draws 6.19 M | card 65 % 2798 MHz | the gate, from far down the road
+   8.2 ms  122/s  p95   15.6  slowest tenth   15.6 | script own 5.9 (waiting 7.8) page 10.24 browser 20.07 card 3.17 | 1163 draws 8.96 M | card 45 % 2813 MHz | the hub from the canyon floor (again, at the end)
+
+the slowest first:
+   6.6 ms  152/s  p95    9.1  slowest tenth    7.2 | script own 5.7 (waiting 6.4) page 7.67 browser 4.42 card 3.1 | 1163 draws 8.96 M | card 59 % 2804 MHz | the hub from the canyon floor
+   6.3 ms  159/s  p95    8.5  slowest tenth      7 | script own 5.5 (waiting 6.1) page 7.32 browser 4.03 card 3.43 | 997 draws 6.19 M | card 65 % 2798 MHz | the gate, from far down the road
