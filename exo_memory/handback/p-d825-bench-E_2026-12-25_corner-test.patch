@@ -1,0 +1,106 @@
+diff --git a/consonance/benches/world/clean-joints/check.test.js b/consonance/benches/world/clean-joints/check.test.js
+index d8a530f3d..2aa01cf82 100644
+--- a/consonance/benches/world/clean-joints/check.test.js
++++ b/consonance/benches/world/clean-joints/check.test.js
+@@ -31,6 +31,11 @@ function glb(file, pieces) {
+ test('two boxes that only touch are clean', () => { const m = pair(box('a', [0, 0, 0], [1, 1, 1]), box('b', [1, 0, 0], [2, 1, 1])); assert.equal(m && m.hits, null); });
+ test('a leg whose head stands in a deck and out past its side is found, with how deep and how far out', () => {
+   const m = pair(box('deck', [-20, 5, -3], [20, 11, 3]), box('leg', [-1, -30, 1], [1, 7.4, 3.65])).hits; assert.equal(m.kind, 'overlap'); assert.ok(Math.abs(m.out - 0.65) < 0.01, 'out ' + m.out); assert.ok(m.depth > 1.9 && m.depth <= 2.4, 'deep ' + m.depth); });
++const told = (pieces) => faultsOf(partsOf(pieces), { ground: null, tol: 0.03, gap: 0.05, teeth: 1, meant: [], soil: { test: () => false }, apart: false, until: Date.now() + 1e4 }).faults.map((f) => [f.kind, Math.round(100 * f.out)]);
++const DECK = box('deck', [-20, 5, -3], [20, 11, 3]), KNEE = box('leg', [-1, -30, 1], [1, 7.4, 3.65]);
++test('a leg whose end stands half in a deck and half out beside it has a corner standing out, and how far', () => assert.deepEqual(told([DECK, KNEE]), [['tooth', 65]]));
++test('an end wholly inside, and one that comes out whole on the other side, have no corner standing out', () => { for (const top of [7.4, 13]) assert.ok(!told([DECK, box('leg', [-1, -30, -1], [1, top, 1])]).some(([k]) => k === 'tooth'), 'top ' + top); });
++test('a corner that a third part covers does not stand out', () => assert.ok(!told([DECK, KNEE, box('cap', [-2, 6, 2.9], [2, 8, 4])]).some(([k, out]) => k === 'tooth' && out === 65)));
+ test('two bars crossing at a knot are told as that, equally thick or not', async () => { for (const z of [0.2, 0.15]) { const r = await look({ thing: glb('knot.glb', [box('a', [-3, -0.2, -0.2], [3, 0.2, 0.2], { lean: 0.7 }), box('b', [-3, -0.2, -z], [3, 0.2, z], { lean: -0.7 })]), pictures: '0' }); assert.equal(r.list.length, 1); assert.equal(r.list[0].kind, 'bars crossing'); assert.equal(r.list[0].shows, z === 0.2, 'the thinner goes clean through the thicker, equal ones cut each other'); } });
+ test('a thin beam clean through a thick one is told apart from two that cut each other', () => assert.equal(pair(box('thin', [-3, 0.4, 0.4], [3, 0.6, 0.6]), box('thick', [0, 0, 0], [1, 1, 1])).hits.kind, 'passes'));
+ test('a post that ends inside a beam ends there, open tube or closed', () => { for (const open of [false, true]) assert.equal(pair(box('post', [-3, 0.4, 0.4], [0.5, 0.6, 0.6], { open }), box('beam', [0, 0, 0], [1, 1, 1])).hits.kind, 'ends'); });
+diff --git a/consonance/benches/world/clean-joints/parts.js b/consonance/benches/world/clean-joints/parts.js
+index 5f2199781..c046109f8 100644
+--- a/consonance/benches/world/clean-joints/parts.js
++++ b/consonance/benches/world/clean-joints/parts.js
+@@ -16,6 +16,8 @@
+  *       depth    how far inside, to the nearest face; along: how long the run inside is; out: how far it stands out on the far side, or past the side; p: where to look
+  *   flush(A, B) -> { area, p } or null: faces of both in one plane, looking the same way, one over the other: they flicker where the two differ in colour
+  *                              either: two sheets, whichever way they look, and `apart` metres between them at the most
++ *   tooth(A, B, tol, covered) -> { depth, out, p, of } or null: one end of a long part is split by the other: some of its corners are inside, and others stand out in the open,
++ *                              `out` metres from it at the most, at p. A grown joint has the whole end inside; a beam clean through has the whole end out. covered(p): a third part hides that corner
+  *   crosses(A, B)              whether they go into each other at all, no more: quick
+  *   sameAs(part)               a word that two parts share when one is the other moved, not turned
+  *   near(part, p) -> metres to its nearest face      inside(part, p)      firstHit(part, from, dir, far) -> metres, or Infinity */
+@@ -205,10 +207,27 @@ function flush(A, B, apart = 0.004, either = false) {
+   return where ? { area, p: where } : null;
+ }
+ 
++/** the corners at the two ends of a part at least half as long again as it is wide; none for a block, which has no ends */
++const ends = new WeakMap();
++function endsOf(q) {
++  if (ends.has(q)) return ends.get(q); let r = []; const seen = new Set(), v = []; for (const e of q.edges) for (const p of e) { const k = p.map((x) => Math.round(x * 500)).join(); if (!seen.has(k)) { seen.add(k); v.push(p); } }
++  if (v.length >= 6 && q.dims[0] >= 1.5 * q.dims[1]) {
++    const far = (p) => v.reduce((m, c) => (len(sub(c, p)) > len(sub(m, p)) ? c : m), v[0]), mean = (l) => [0, 1, 2].map((k) => l.reduce((s, p) => s + p[k], 0) / l.length); let a = far(v[0]), b = far(a);
++    const A = v.filter((p) => len(sub(p, a)) < len(sub(p, b))), B = v.filter((p) => len(sub(p, a)) >= len(sub(p, b))); if (A.length && B.length) { const way = unit(sub(mean(B), mean(A))), t = v.map((p) => dot(p, way)), lo = Math.min(...t), hi = Math.max(...t), band = 0.5 * q.dims[1]; r = [v.filter((_, i) => t[i] < lo + band), v.filter((_, i) => t[i] > hi - band)].filter((l) => l.length >= 3); }
++  }
++  ends.set(q, r); return r;
++}
++function tooth(A, B, tol = 0.03, covered = () => false) {
++  let best = null; for (const [X, Y] of [[A, B], [B, A]]) { if (!Y.solid || !X.solid) continue; for (const end of endsOf(X)) {
++    let depth = 0; const out = []; for (const p of end) { const d = near(Y, p); if (d <= tol) continue; if (inBox(Y, p, 0) && inside(Y, p)) depth = Math.max(depth, d); else out.push([d, p]); }
++    if (!depth || !out.length) continue; const free = out.filter(([, p]) => !covered(p, X, Y)).sort((a, b) => b[0] - a[0])[0]; if (free && (!best || Math.min(free[0], depth) > Math.min(best.out, best.depth))) best = { depth, out: free[0], p: free[1], of: X }; } }
++  return best;
++}
++
+ const words = new WeakMap();
+ function sameAs(q) {
+   if (words.has(q)) return words.get(q); let a = 2166136261, b = 5381; for (let i = 0; i < q.flat.length; i++) { const v = Math.round((q.flat[i] - q.lo[i % 3]) * 500) | 0; a = Math.imul(a ^ v, 16777619); b = (Math.imul(b, 33) + v) | 0; }
+   const w = q.tris + '.' + q.solid + '.' + a + '.' + b; words.set(q, w); return w;
+ }
+ 
+-module.exports = { crosses, sameAs, flush, partsOf, meet, near, inside, firstHit, boxesMeet, inBox, sub, add, dot, cross, len, unit };
++module.exports = { tooth, crosses, sameAs, flush, partsOf, meet, near, inside, firstHit, boxesMeet, inBox, sub, add, dot, cross, len, unit };
+diff --git a/consonance/benches/world/clean-joints/run.js b/consonance/benches/world/clean-joints/run.js
+index 1dae6defd..7ddc8b24b 100644
+--- a/consonance/benches/world/clean-joints/run.js
++++ b/consonance/benches/world/clean-joints/run.js
+@@ -3,20 +3,20 @@
+  * or stands over nothing. Worst first, alike ones as one line, with a picture of each. The sums: parts.js. What is opened: open.js. The pictures: look.js. */
+ const fs = require('fs');
+ const path = require('path');
+-const { partsOf, meet, flush, sameAs, crosses, near, inside, boxesMeet, inBox, len, sub } = require('./parts.js');
++const { partsOf, tooth, meet, flush, sameAs, crosses, near, inside, boxesMeet, inBox, len, sub } = require('./parts.js');
+ const { openThing } = require('./open.js');
+ const { eyeFor, shoot } = require('./look.js');
+ const { save } = require('../land-from-above/picture.js');
+ const { gather } = require('./gather.js');
+ 
+-const refuse = (m) => new Error('refused: ' + m), SAYS = { through: 'runs through', passes: 'passes clean through', pierces: 'goes through the sheet', plane: 'has a face in one plane with', sheets: 'lies in the same place as', overlap: 'overlaps', same: 'fills the same room as', ends: 'ends inside', open: 'has an open end', hangs: 'touches nothing', teeth: 'foot cut ragged', nothing: 'stands over nothing' };
+-const HEAVY = { through: 3, passes: 0.8, pierces: 0.1, plane: 0.6, sheets: 0.8, overlap: 2, same: 2, ends: 0.5, open: 1, hangs: 1.5, teeth: 0.4, nothing: 1 };
++const refuse = (m) => new Error('refused: ' + m), SAYS = { tooth: 'has a corner standing out of', through: 'runs through', passes: 'passes clean through', pierces: 'goes through the sheet', plane: 'has a face in one plane with', sheets: 'lies in the same place as', overlap: 'overlaps', same: 'fills the same room as', ends: 'ends inside', open: 'has an open end', hangs: 'touches nothing', teeth: 'foot cut ragged', nothing: 'stands over nothing' };
++const HEAVY = { tooth: 4, through: 3, passes: 0.8, pierces: 0.1, plane: 0.6, sheets: 0.8, overlap: 2, same: 2, ends: 0.5, open: 1, hangs: 1.5, teeth: 0.4, nothing: 1 };
+ const number = (v, d, what, lo, hi) => { const n = v === undefined || v === '' ? d : Number(v); if (!(n >= lo && n <= hi)) throw refuse(what + ' is a number from ' + lo + ' to ' + hi + '; got ' + v); return n; };
+ const glob = (s) => new RegExp('^' + s.trim().replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$', 'i');
+ /** The four kinds a mend is made for, and the rest by their own names. A bar is three times as long as it is wide. */
+ const bar = (q) => q && q.dims[0] > 3 * q.dims[1];
+ const twice = (f) => sameAs(f.a) === sameAs(f.b) && [0, 1, 2].every((k) => Math.abs(f.a.lo[k] - f.b.lo[k]) + Math.abs(f.a.hi[k] - f.b.hi[k]) < 0.02);
+-const sortOf = (f) => (f.kind === 'same' && bar(f.a) && bar(f.b) && !twice(f) ? 'bars crossing' : f.kind === 'sheets' ? 'two sheets in one place' : f.kind === 'plane' || f.kind === 'same' ? 'faces in one plane' : f.kind === 'hangs' || f.kind === 'teeth' || f.kind === 'nothing' ? 'hanging foot' : f.kind === 'open' ? 'open end' : f.kind === 'pierces' ? 'through a sheet' : (f.kind === 'through' || f.kind === 'passes') && bar(f.a) && bar(f.b) ? 'bars crossing' : 'end through a part');
++const sortOf = (f) => (f.kind === 'tooth' ? 'corner standing out' : f.kind === 'same' && bar(f.a) && bar(f.b) && !twice(f) ? 'bars crossing' : f.kind === 'sheets' ? 'two sheets in one place' : f.kind === 'plane' || f.kind === 'same' ? 'faces in one plane' : f.kind === 'hangs' || f.kind === 'teeth' || f.kind === 'nothing' ? 'hanging foot' : f.kind === 'open' ? 'open end' : f.kind === 'pierces' ? 'through a sheet' : (f.kind === 'through' || f.kind === 'passes') && bar(f.a) && bar(f.b) ? 'bars crossing' : 'end through a part');
+ /** does it show: a thin thing let clean into a thick one, or clean through it, looks joined */
+ const looksRight = (f) => f.kind === 'pierces' || f.kind === 'passes' || (f.kind === 'ends' && !(f.out > 0.03));
+ /** 'leg* in shoe* 0.5; post* in ground': pairs the maker means, each with the deepest it may go. */
+@@ -50,6 +50,9 @@ function faultsOf(parts, { ground, tol, gap, teeth, meant, soil, apart, until })
+     }
+     live.push(i);
+   }
++  // an end split by what it goes into: a corner of it stands out in the open. Told as that, whatever else the two do
++  const at = new Map(parts.map((q, i) => [q, i])); for (const f of faults) { if (!f.b || !['through', 'overlap', 'ends', 'passes'].includes(f.kind)) continue;
++    const t = tooth(f.a, f.b, tol, (p, X, Y) => (ground && p[1] < ground(p[0], p[2]) + tol) || beside[at.get(X)].some((j) => parts[j] !== Y && inBox(parts[j], p, tol) && ((parts[j].solid && inside(parts[j], p)) || near(parts[j], p, tol * 1.01) <= tol))); if (t) Object.assign(f, { was: f.kind, kind: 'tooth', depth: t.depth, out: t.out, p: t.p, along: 0 }); }
+   // what lies against its neighbour without going into it
+   const spots = (q) => { const s = []; for (const [a, b] of q.edges) { const l = len(sub(b, a)), k = Math.min(40, Math.max(1, Math.ceil(l / 0.3))); for (let i = 0; i <= k; i++) s.push(a.map((v, c) => v + (b[c] - v) * i / k)); } return s; }, kept = new Map(), spotsOf = (i) => { if (!kept.has(i)) kept.set(i, spots(parts[i])); return kept.get(i); };
+   const lies = (i, j) => spotsOf(i).some((p) => inBox(parts[j], p, gap) && near(parts[j], p, gap * 1.01) <= gap); for (const [i, j] of late) if (root(i) !== root(j) && (lies(i, j) || lies(j, i))) tie(i, j);
+@@ -82,7 +85,7 @@ function faultsOf(parts, { ground, tol, gap, teeth, meant, soil, apart, until })
+ }
+ /** Alike ones as one line: the same two names, the same kind, much the same thickness and depth. */
+ function grouped(faults) {
+-  const g = new Map(); for (const f of faults) { f.score = HEAVY[f.kind] * (Math.min(3, f.depth) + (f.kind === 'through' || f.kind === 'overlap' ? 0.2 * Math.min(2, f.out) : 0)); const side = (q) => (q ? q.by + '|' + q.name + '|' + step(q.dims[1]) : ''), k = [f.kind, step(f.depth), ...[side(f.a), side(f.b)].sort()].join('/'); if (!g.has(k)) g.set(k, []); g.get(k).push(f); }
++  const g = new Map(); for (const f of faults) { f.score = HEAVY[f.kind] * (Math.min(3, f.depth) + (f.kind === 'through' || f.kind === 'overlap' || f.kind === 'tooth' ? 0.2 * Math.min(2, f.out) : 0)); const side = (q) => (q ? q.by + '|' + q.name + '|' + step(q.dims[1]) : ''), k = [f.kind, step(f.depth), ...[side(f.a), side(f.b)].sort()].join('/'); if (!g.has(k)) g.set(k, []); g.get(k).push(f); }
+   return [...g].map(([k, l]) => { l.sort((a, b) => b.score - a.score); return { key: k, worst: l[0], all: l, score: l[0].score }; });
+ }
+ const line = (r, i) => { const f = r.worst, two = f.b ? ' ' + SAYS[f.kind] + ' ' + f.b.name + ' (' + sized(f.b) + ')' : ' ' + SAYS[f.kind]; return String(i + 1).padStart(3) + '. ' + f.a.name + ' (' + sized(f.a) + ')' + two + (f.area ? ', over ' + metres(f.area) + ' m2' : f.b ? ', ' + metres(f.depth) + ' m deep' + (f.along ? ', ' + metres(f.along) + ' m of it inside' : '') + (f.out ? ', ' + metres(f.out) + (f.kind === 'through' || f.kind === 'passes' || f.kind === 'pierces' ? ' m out on the far side' : ' m out past its side') : '') : (f.more ? ': ' + f.more : '') + (f.kind === 'open' ? ', ' + metres(f.along) + ' m across' : '')) + (r.all.length > 1 ? '  [' + r.all.length + ' alike]' : '') + '\n       at ' + where(f.p) + (r.eye ? '  eye ' + where(r.eye) : r.hidden ? '  no free sight of it' : '') + (r.picture ? '  ' + r.picture : '') + (f.a.by ? '\n       made by ' + f.a.by + (f.b && f.b.by !== f.a.by ? ' and ' + f.b.by : '') : ''); };
