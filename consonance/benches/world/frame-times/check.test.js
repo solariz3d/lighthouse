@@ -178,3 +178,9 @@ test('the figures: median, p95 and longest of a list, and an empty list has none
   assert.deepStrictEqual(sums([...Array(98).fill(5), 60, 70]), { frames: 100, median: 5, p95: 5, longest: 70, over: 2 });
   assert.deepStrictEqual(sums([]), { frames: 0, median: null, p95: null, longest: null, over: 0 });
 });
+test('drawing-in-the-world: the builder\'s drag is timed with its world and without, and a world taken away early is told', async () => {
+  const { BUILDER } = require('../map-stills/standinbuilder.js'), B = project(); B.commit(BUILDER, 'builder');
+  const card = bench.readCards().find((c) => c.name === 'frame-times'), go = async (set) => { const said = [], exit = await bench.use(card, { checkouts: B.repo, page: 'builder', quiet: 'no', rate: 'paced', window: '320x180', ...set }, { seat: 'T', root: B.root, out: path.join(B.base, 'times'), log: (l) => said.push(l) }); return { exit, said: said.join('\n') }; };
+  const r = await go({}); assert.strictEqual(r.exit, 0, r.said); assert.match(r.said, /all stands after/); assert.match(r.said, /the world is 7 draw calls/); assert.strictEqual((r.said.match(/^drag  .* script p50 [2-9]/gm) || []).length, 2, r.said);
+  const a = await go({ 'leave-at': '1' }); assert.strictEqual(a.exit, 0, a.said); assert.match(a.said, /with 1 places in; whole said: the world was taken away/);
+});

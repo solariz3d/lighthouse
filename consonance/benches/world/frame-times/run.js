@@ -95,10 +95,11 @@ async function timed({ inputs, out, log }, ends) {
     memoryAsked(inputs); let bad = 0; for (const root of roots) { log(`${path.basename(root)}: what the open hub holds`); bad = Math.max(bad, await memory(root, { inputs, out, log, name: roots.length > 1 ? 'memory-' + path.basename(root) : 'memory' })); }
     return bad;
   }
-  const strict = inputs.quiet === 'yes';
+  const strict = inputs.quiet === 'yes', asBuilder = inputs.page === 'builder';
   if (strict) { const on = running(); if (on.length) throw T.refuse(on.join(' and ') + ' is running: no timing while his game or hub is open');
     require(path.join(__dirname, '../../../tools/heavy-run.js')).hold({ cmd: 'frame times ' + roots.map((r) => path.basename(r)).join(', '), exclusive: true, timing: true });
     ends.push(watch(HIS, (name) => { log((name ? name + ' was opened' : 'the look for his game and hub ended') + ': stopped, no figure from this run'); process.exit(2); })); }   // the browser and the hold end with this process
+  if (asBuilder) { if (!strict) T.beHeavy([{ cargo: true, node: [] }], 'builder frame times'); if (strict) await quiet(log, 5); let bad = 0; for (const r of roots) bad = Math.max(bad, await require('./builder.js').builder(r, { inputs, log })); return bad; }   // what drawing costs with the world under the road
   let wrong = 0;   // the exit of the opening and of the sheet
   if (asLanes) {   // frames running: the lanes at each place, and a change beside the page as it ships. Exit 1 when the planted control did not hold
     if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }

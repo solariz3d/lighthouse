@@ -167,6 +167,7 @@ async function sameAs({ inputs, root, cars, body, out, log }) {
 }
 
 async function run({ inputs, out, log }) {
+  if (inputs.page === 'builder') return require('./builder.js').pictures({ inputs, out, log });   // the world under the track builder's road
   const root = inputs.checkout ? path.resolve(inputs.checkout) : '', scale = Number(inputs.scale), cars = Number(inputs.cars), body = inputs.body || 'car';
   const when = { ...LIGHTS }, lights = lightsOf(inputs.lights, when), against = inputs.against ? path.resolve(inputs.against) : ''; let t0 = Date.now();
   if (root && !isHub(root)) throw T.refuse(root + ' is not a T-180 checkout: no app/home/world there');
