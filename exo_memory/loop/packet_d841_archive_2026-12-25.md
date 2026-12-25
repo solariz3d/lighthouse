@@ -4,8 +4,8 @@ LAP: D841 — archive (graph D841)
 TIER: prove it (it deletes from C: what it has copied) — seen at once: no; cheap to undo: no
 
 ## His words
-- 12:35, on our old build folders: "why are there going on C? thats why 12tb exists" (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_d819_red_and_c_drive_2026-12-25.md:13)
-- 11-29: finished work goes over "as an automatic process" (same map, line 15)
+- 12:35, on our old build folders: "why are there going on C? thats why 12tb exists" (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_d819_red_and_c_drive_2026-12-25.md:10)
+- 11-29: finished work goes over "as an automatic process" (same map, line 12)
 
 ## What must come out
 **The nightly janitor moves what has gone idle from C: to `archive_dir` (Z:/consonance-archive), and nobody has to think of it.** The task is there already: "Consonance Janitor", 05:40 every night, `janitor.js --apply`. Two things are missing in it:
