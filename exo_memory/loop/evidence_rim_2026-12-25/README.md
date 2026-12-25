@@ -17,3 +17,5 @@ As they ran on L. The paths inside are L's scratch paths: change the checkout an
 | `runs.cjs` | `climb.cjs` run over all the stretches of the north |
 
 `paper.cjs` reads `hog1.cjs`: `tools/land/hogback.cjs` with only its last line left in `LINES`, made by hand.
+
+Later the same morning: `newmouth.mjs` (the moved way in, against the land), `mouth2.mjs` (guards across it), `spur.cjs` and `spurcut.cjs` (what hides a car at the spur road's end; the cut tried on paper), `blender_export.cjs` (a sample lap through the app's own export for Blender) and `blender_open.py` (opened headless, measured, three pictures). The last two belong in a bench, if a track is looked at in Blender again.
