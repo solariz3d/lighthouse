@@ -26,7 +26,7 @@ A page here says what the craft cares about and where its tools are. It never te
 - **Benches:** `world/frame-times`, `test-proof/compare-versions`.
 
 ## How they work together
-- **At most four at once,** a job to its craft. Oscar and Papa stay in reserve, for a real fifth job or when he says all six.
+- **At most four at once,** a job to its craft. Oscar and Papa stay in reserve, for a real fifth job or when he says all six. **HIS, 12-25 05:19: "what if we dont retire them, but keep the extra two panes as backup panes for extra work that we dont utilize often to save usage".** So: never retired. Their panes stay, with their own pages and maps. First they finish the Well; after that they rest, and are called for extra work, odd pieces with some character first of all. At rest they go fresh, their carry written, so that waking one costs a short start and not a whole old thread.
 - **One maker a piece.** Never two drafts of one thing joined.
 - **One look by a neighbour, once,** at what he will see: Artist and Mechanic at each other's, Engineer and Tuner at each other's. No seat only checks.
 - **Fresh after each job. Helpers only when he asks.**
