@@ -32,7 +32,7 @@ Worst: the north-east road on the road north 0; the shelf road's foot 5; to the 
 
 ## How
 1. **One junction first, the one in his picture, whole:** a landing, the last 60 to 80 m of the side road swung to come in within 15 degrees of square, corners of 20 to 25 m, tar that opens by 10 to 1, the through road's lines unbroken, a stop line and a dashed mouth on the side road, a clean edge. **A picture from his spot and one from above, before and after, by day.** Then he says.
-2. **Then the one rule for all,** in `hub/roads_joins.js` (`MOUTHS`, `mouthOf`, `cornersOf`) and where lines are laid (`outside/roadline.js`): a road that ends on another is bent and opened by the code, never by hand. `world/road-joints` refuses what is under 75 degrees, has no corner or jumps in width.
+2. **Then every meeting on its own** (see "Aware" below). The code gives the tools, in `hub/roads_joins.js` (`MOUTHS`, `mouthOf`, `cornersOf`) and where lines are laid (`outside/roadline.js`): the bend, the corner, the slip lane, the paint. **Which one, how big and which way it swings is chosen for each place by someone who has looked at it.** `world/road-joints` points at the slants, points and steps; it does not choose.
 3. **Then width,** flat roads first; cliffs last, for each metre there is cut out of rock.
 One bake for all of 2 and 3, and the land file wants room first (row 11 on D's list).
 
@@ -52,3 +52,13 @@ One bake for all of 2 and 3, and the land file wants room first (row 11 on D's l
 The drawings use a 10 m main road, 9 m side road, 13 m corners at the square one and a 5.95 x 2.67 m car. **Order stands: the junction in his picture first, as `square`, shown to him; then the pass.**
 
 **HIS, 03:51: "no roundabouts".** The row is out; five kinds. Nobody adds one. The round place at the hub that stands already is left as it is.
+
+## HIS, 03:51: aware
+"but the other ideas are good in theory, but they still need to be executed in an aware fashion". So the kinds are where one starts, never a stamp. Before a meeting is changed, look at it from above and from the seat on each way in, and write one line for it:
+- **The ground:** which side is flat, what is wall, drop, river or wash. The bend goes where the land already gives it; no cliff is cut to make a neat corner.
+- **The way people come:** which of the ways is the main one, how fast, and what one sees before the turn. A slip lane only for a turn someone would take at speed.
+- **What stands there:** a sign, lamps, rock, a station, a view. The meeting is fitted to them, or they are moved on purpose.
+- **The next meeting:** two close together are drawn as one thing.
+- **Leave it** is a right answer. A slanted fork in a canyon may be good as it is.
+
+**Wrong if** two meetings look copied; or a lane or island stands where nobody would turn; or a bend cuts rock with flat ground beside it.
