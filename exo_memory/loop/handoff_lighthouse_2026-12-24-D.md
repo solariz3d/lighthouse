@@ -39,3 +39,31 @@
 - `Z:/ac_backup_2026-12-24`: the old cars and CSP 0.2.11.
 
 ## At the close (Harmonia, after the push)
+Written 23:06 D. Everything below was uploaded, downloaded again on D, and its sums agreed.
+
+**The private release:** `d-to-l-private-2026-12-24` on solariz3d/t180-ai-driver (read as PRIVATE before and after the upload).
+`gh release download d-to-l-private-2026-12-24 -R solariz3d/t180-ai-driver`, then `sha256sum -c` on each `.sha256` file.
+
+| file | bytes | sha256 |
+|---|---|---|
+| `t180-track-builder-29eb311e-setup.exe` | 88,351,549 | 4bef3289c76beaad4b9ab94d15db8ecddd73396de9715a8e86b328827bf06652 |
+| `t180-track-builder-29eb311e.exe` | 96,769,536 | 9785bf566be8f5be9fba5c18f26ea15c3d3bbc0ef130c9be91e2588bdca911f3 |
+| `d-to-l-private-2026-12-24.zip` (seat memories) | 6,151 | ba704a3dacece32c99aefb7a3961e945a069a8fa5fe0c076801a01f76a297163 |
+
+The two sums of the program are also in `t180-29eb311e.sha256`, the zip's in `d-to-l-private-2026-12-24.zip.sha256`.
+
+**1. The track builder on L.** Do not build it. Pull T-180 main, close the builder and the hub, then in the T-180 checkout:
+`powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-local.ps1 -Tag d812-29eb311e -Installer <setup> -Built <exe>`
+It keeps the present exe beside the new one as `.before-d812-29eb311e` and must end with exit code 0. The installed file then reads
+728f9f9a09be538f87be6e86971d3145a172001e1388d93686fdd8d34a3061c2, as it does on D (the installer changes three bytes of the built one).
+It was built from 7bec1094; main's 29eb311e differs from that by one test file.
+
+**2. The seat memories.** Only three changed on D today, by content; the rest of L's zip of last night stands on D unchanged.
+- P's seat (`sibling-07b8a48f`): `map-lines-before-hand-on.md`.
+- The Third Place: `signal-is-where-it-started.md` and `his-own-writing-gets-company-not-marking.md`.
+
+Copy each into that seat's `memory` folder on L and add its line from `INDEX_LINES.txt` to the seat's `MEMORY.md`; look first whether L has its own newer one.
+The seat `sibling-46981c3e` of L's zip has no folder on D, so its three memories were not put in here. Nothing is lost: L has them.
+
+**3. On GitHub.** T-180 main: 29eb311e78e932896adb75129501f3371a749ef2. Lighthouse main: the commit that carries this section, on top of c15ca7cec, or a later one.
+A second small push may follow it tonight, with the keeper's answers and Harmonia's record: pull again if `git log` does not show them.
