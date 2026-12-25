@@ -1,0 +1,37 @@
+{
+ "lap": "D833",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "8c666d186c18ab016452684a19b35ffa30ae995f",
+  "C:/Users/nname/Desktop/lighthouse": "6350a0729e143455be2e06b6f72fa5766159e5cb"
+ },
+ "nodes": [
+  {
+   "id": "planting",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d833_planting_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d833-planting-C_2026-12-25.md",
+   "allow": [
+    "app/home/world/roadside/ring/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d833-*",
+    "exo_memory/handback/p-d833-*/**/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md",
+    "consonance/benches/world/map-stills/*.js",
+    "consonance/benches/world/map-stills/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
