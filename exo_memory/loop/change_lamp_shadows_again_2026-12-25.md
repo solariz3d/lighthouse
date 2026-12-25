@@ -17,3 +17,12 @@ No new picture from him. Taken as the shot "down the lane of the farms", where h
 Mine, `lib-lamp-shadows`, by the scratch copy that holds `lib-intro-covers`. It needs his hub closed for about ten minutes in all, after Echo's timing.
 TIER: just do it. seen at once: yes; cheap to undo: yes
 **Wrong if** any line, step or cut block is left in that shot enlarged four times.
+
+## 14:0x, his picture: what he means is the lamps' shadows ON the water
+**HIS,** the name of his picture (`C:/Users/nname/Pictures/Screenshots/closer but shadows dont look like that on water.png`; the shot "down the lane of the farms", 8.9 s): "closer but shadows dont look like that on water"
+- Circled: a long dark smear and a fan of thin lines lying on the river. **Mine, wrong:** my first mend laid them on the surface; this file's first guess (the bank's lines) was not what he meant.
+- The real thing, looked up: clear water shows a shadow on the bed only; a surface shows one only where the water is cloudy, and mirrors the sky besides (atoptics.co.uk/fz426.htm; naturalnavigator.com, "the meaning of shadows on water"). Read as search extracts; no photograph opened.
+- **Mended:** `lib-lamp-shadows`, on top of `lib-intro-covers`: the casts lie on the bed again and are drawn BEFORE the river (order 0.45, the river 0.5), so the water covers them; it is part see-through at its edges. The first fault was that they were drawn after it. `waterOver` is out.
+- Tests: hub-loop-bridge 6 of 6; roadside-index 7 of 8, the red the same 48 as before.
+- **Not seen running.** One picture of this shot at 8.9 s and one at 1.8 s, his hub closed. **Wrong if** any streak lies on the deep water, or a shadow bends oddly at the bank.
+- Still open, and not in it: the bank's thin black lines and the cut block of shadow (1 and 2 above).
