@@ -1,0 +1,26 @@
+'use strict';
+// One short example for each variation the card lists, on two small pages made here.
+const { test } = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
+const { run, stepsOf, sizesOf } = require('./run.js');
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'app-page-'));
+test.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+const tree = (name, words) => {
+  const d = path.join(dir, name); fs.mkdirSync(path.join(d, 'app/home'), { recursive: true });
+  fs.writeFileSync(path.join(d, 'app/home/index.html'), `<!doctype html><title>x</title><h1>${words}</h1><button class="tab" onclick="location.replace('../index.html')">go</button>`);
+  fs.writeFileSync(path.join(d, 'app/index.html'), `<!doctype html><title>x</title><div id="palette">there</div><input id="name"><p id="status"></p><button id="save">s</button><button id="open">o</button><script>
+    const I = (c, a) => window.__TAURI__.core.invoke(c, a), S = document.getElementById('status');
+    document.getElementById('save').onclick = () => I('save_track', { name: document.getElementById('name').value, text: 'road' }); document.getElementById('open').onclick = async () => { S.textContent = await I('open_track', { name: 'one' }); };</script>`);
+  return d;
+};
+const now = tree('now', 'new words'), old = tree('old', 'old words'); let n = 0;
+async function go(set) { const out = path.join(dir, 'out' + ++n), said = [], exit = await run({ inputs: { page: 'app/home/index.html', sizes: '400x300', steps: 'shot page', saves: 'no', checkout: now, ...set }, out, log: (l) => said.push(l) }); return { exit, said: said.join('\n'), files: fs.readdirSync(out).sort() }; }
+
+test('as-it-opens: one picture for each window size', async () => { const r = await go({ sizes: '400x300,300x200' }); assert.equal(r.exit, 0, r.said); assert.deepEqual(r.files, ['page_300x200.png', 'page_400x300.png']); });
+test('after-clicks: the click goes to the next page and the steps go on there', async () => { const r = await go({ steps: 'click .tab; until #palette has there; read #palette; shot there' }); assert.equal(r.exit, 0, r.said); assert.match(r.said, /#palette: there/); assert.deepEqual(r.files, ['there_400x300.png']); });
+test('save-and-open: a track saved is there after the page is opened again', async () => { const r = await go({ page: 'app/index.html', saves: 'yes', steps: 'type #name = one; click #save; eval location.reload(); wait 500; click #open; until #status has road; read #status' }); assert.equal(r.exit, 0, r.said); assert.match(r.said, /#status: road/); });
+test('by-hand: the mouse presses at the point and pulls from one point to the next', async () => { const r = await go({ steps: "eval (window.seen = [], ['mousedown', 'mouseup'].forEach((k) => addEventListener(k, (e) => seen.push(k + ' ' + e.clientX + ',' + e.clientY)))); press 200,150; drag 210,160 to 260,200; eval seen" }); assert.equal(r.exit, 0, r.said); assert.ok(r.said.includes('["mousedown 200,150","mouseup 200,150","mousedown 210,160","mouseup 260,200"]'), r.said); assert.throws(() => stepsOf('drag 1,2; shot a'), /drag/); });
+test('before-and-after: the older checkout is photographed too', async () => { const r = await go({ before: old, steps: 'read h1; shot page' }); assert.equal(r.exit, 0, r.said); assert.match(r.said, /h1: new words[\s\S]*h1: old words/); assert.deepEqual(r.files, ['before_page_400x300.png', 'page_400x300.png']); });
+test('a step that cannot be done is named and ends in 1; one that makes no sense is refused', async () => {
+  const r = await go({ steps: 'click #nowhere; shot page' }); assert.equal(r.exit, 1); assert.match(r.said, /click #nowhere/); assert.deepEqual(r.files, []);
+  assert.throws(() => stepsOf('jump high'), /no "jump"/); assert.throws(() => stepsOf('click a'), /nothing would come out/); assert.throws(() => sizesOf('big'), /sizes/);
+});

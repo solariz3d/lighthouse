@@ -1,0 +1,97 @@
+'use strict';
+/* app-page: pictures of a page of the app, at any window size and after any steps. The checkout is served on this machine only and never written. */
+const fs = require('fs'), path = require('path'), http = require('http');
+const { launch } = require('../../lib/hubworld.js');
+const { refuse, list } = require('../../lib/tree.js');
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const WAIT = 90000, NAME = /^[\w-]+$/, VERBS = ['click', 'type', 'key', 'wait', 'until', 'gone', 'read', 'shot', 'eval', 'press', 'move', 'drag'];
+const spot = (s) => { const m = /^\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*$/.exec(s); if (!m) throw refuse('steps: a point is <x>,<y> in the window, not ' + s); return [Number(m[1]), Number(m[2])]; };
+
+const sizesOf = (s) => list(s).map((x) => { const m = /^(\d{2,4})x(\d{2,4})$/.exec(x); if (!m) throw refuse('sizes: <wide>x<high>, not ' + x); return [Number(m[1]), Number(m[2])]; });
+/** "click #a; shot one" -> [{ verb, what, words? }] */
+function stepsOf(s) {
+  const steps = String(s).split(';').map((x) => x.trim()).filter(Boolean).map((x) => {
+    const [, verb, rest] = /^(\S+)\s*([\s\S]*)$/.exec(x);
+    if (!VERBS.includes(verb)) throw refuse(`steps: there is no "${verb}"; there are ${VERBS.join(', ')}`);
+    if (!rest) throw refuse(`steps: ${verb} what?`);
+    if (verb === 'shot' && !NAME.test(rest)) throw refuse('steps: a shot is named with letters, digits, - and _, not ' + rest);
+    if (verb === 'wait' && !(Number(rest) >= 0 && Number(rest) <= WAIT)) throw refuse('steps: wait takes milliseconds, at most ' + WAIT);
+    if (verb === 'type') { const i = rest.lastIndexOf(' = '); if (i < 0) throw refuse('steps: type <selector> = <words>'); return { verb, what: rest.slice(0, i).trim(), words: rest.slice(i + 3) }; }
+    if (verb === 'until') { const i = rest.indexOf(' has '); return i < 0 ? { verb, what: rest } : { verb, what: rest.slice(0, i).trim(), words: rest.slice(i + 5).trim() }; }
+    if (verb === 'press' || verb === 'move') return { verb, what: rest, at: [spot(rest)] };
+    if (verb === 'drag') { const at = rest.split(' to ').map(spot); if (at.length < 2) throw refuse('steps: drag <x>,<y> to <x>,<y>'); return { verb, what: rest, at }; }
+    return { verb, what: rest };
+  });
+  if (!steps.some((x) => ['shot', 'read', 'eval'].includes(x.verb))) throw refuse('steps: nothing would come out; add a shot, a read or an eval');
+  return steps;
+}
+
+/** Runs in the page before its own scripts: the app's own side, as far as saved tracks go. Kept for the run in the tab's session, so it outlives a change of page. A page in a folder below the app's own (the hub's) keeps its own stand-in. */
+function standIn() {
+  if (!/\/app\/[^/]+$/.test(location.pathname)) return;
+  const all = () => JSON.parse(sessionStorage.getItem('__saves') || '{}'), put = (k, v) => { const a = all(); if (v === null) delete a[k]; else a[k] = v; sessionStorage.setItem('__saves', JSON.stringify(a)); }, get = (k) => { const v = all()[k]; return v === undefined ? null : v; };
+  const does = {
+    save_track: (a) => put('track/' + a.name, a.text), open_track: (a) => { const t = get('track/' + a.name); if (t === null) throw new Error('no such track: ' + a.name); return t; },
+    list_tracks: () => Object.keys(all()).filter((k) => k.startsWith('track/')).map((k) => k.slice(6)), save_undo: (a) => put('undo/' + a.name, a.text), open_undo: (a) => get('undo/' + a.name),
+    save_autosave: (a) => put('autosave', a.text), open_autosave: () => get('autosave'), clear_autosave: () => put('autosave', null), list_pieces: () => [], list_track_backups: () => [],
+  };
+  window.__TAURI__ = { core: { invoke: async (cmd, args) => (does[cmd] ? does[cmd](args || {}) : null) } };
+}
+
+function serve(root) {
+  const srv = http.createServer((q, s) => {
+    let p; try { p = path.normalize(path.join(root, decodeURIComponent(q.url.split('?')[0]))); } catch (e) { s.writeHead(400); s.end(); return; }
+    if (!p.startsWith(root + path.sep)) { s.writeHead(403); s.end(); return; }
+    fs.readFile(p, (e, b) => { if (e) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); s.end(b); });
+  });
+  return new Promise((ok, no) => { srv.once('error', no); srv.listen(0, '127.0.0.1', () => ok(srv)); });
+}
+
+async function visit({ browser, base, size, look, inputs, steps, out, pre, log }) {
+  const ctx = await browser.createBrowserContext(), page = await ctx.newPage(), tag = `${pre}${size[0]}x${size[1]}`; let bad = 0;
+  page.on('pageerror', (e) => { bad++; log(`${tag}: the page threw: ${String((e && e.message) || e).slice(0, 300)}`); });
+  page.on('console', (m) => { if (m.type() === 'error') log(`${tag}: ${m.text().slice(0, 300)}`); });
+  try {
+    await page.setViewport({ width: size[0], height: size[1], deviceScaleFactor: 1 });
+    if (inputs.saves === 'yes') await page.evaluateOnNewDocument(standIn);
+    if (look) await page.evaluateOnNewDocument((v) => { try { localStorage.setItem('t180.settings.theme', JSON.stringify(v)); } catch (e) { /* a blank page has none */ } }, look);
+    await page.goto(base + inputs.page.replace(/^\//, ''), { waitUntil: 'load' }); await page.evaluate(() => { document.title = 'zz-headless-test'; });
+    for (const st of steps) {
+      const { verb, what, words } = st;
+      try {
+        // clicks are the page's own, at the thing itself, so one that something else covers is still a click; what is seen is for the picture to show
+        if (verb === 'click') await page.$eval(what, (e) => e.click());
+        else if (verb === 'type') await page.$eval(what, (e, v) => { e.focus(); e.value = v; for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true })); }, words);
+        else if (verb === 'key') await page.keyboard.press(what);
+        else if (verb === 'press') await page.mouse.click(...st.at[0]);
+        else if (verb === 'move') await page.mouse.move(...st.at[0], { steps: 8 });
+        else if (verb === 'drag') { await page.mouse.move(...st.at[0]); await page.mouse.down(); for (const p of st.at.slice(1)) await page.mouse.move(...p, { steps: 12 }); await page.mouse.up(); }
+        else if (verb === 'wait') await new Promise((r) => setTimeout(r, Number(what)));
+        else if (verb === 'until') await page.waitForFunction((s, w) => { const e = document.querySelector(s); return !!e && (!w || e.textContent.includes(w)); }, { timeout: WAIT, polling: 200 }, what, words || '');
+        else if (verb === 'gone') await page.waitForFunction((s) => !document.querySelector(s), { timeout: WAIT, polling: 200 }, what);
+        else if (verb === 'read') log(`${tag}: ${what}: ${await page.$eval(what, (e) => (e.value !== undefined && e.value !== '' ? String(e.value) : e.textContent).trim())}`);
+        else if (verb === 'eval') log(`${tag}: ${what.slice(0, 60)}: ${JSON.stringify(await page.evaluate(what))}`);
+        else { const file = path.join(out, `${pre}${what}_${size[0]}x${size[1]}.png`), on = inputs.part ? await page.$(inputs.part) : page; if (!on) throw new Error('no ' + inputs.part + ' on the page'); await on.screenshot({ path: file }); log(file); }
+      } catch (e) { log(`${tag}: ${verb} ${what}: ${String(e.message || e).slice(0, 300)}`); return false; }
+    }
+    return !bad;
+  } finally { await ctx.close(); }
+}
+
+async function run({ inputs, out, log }) {
+  const sizes = sizesOf(inputs.sizes), steps = stepsOf(inputs.steps), trees = [['', inputs.checkout], ...(inputs.before ? [['before_', inputs.before]] : [])].map(([pre, d]) => [pre, path.resolve(d)]);
+  if (!sizes.length) throw refuse('sizes: at least one');
+  for (const [, d] of trees) if (!fs.existsSync(path.join(d, inputs.page.replace(/[?#].*$/, '')))) throw refuse(`no ${inputs.page.replace(/[?#].*$/, '')} in ${d}`);
+  fs.mkdirSync(out, { recursive: true });
+  let good = true;
+  for (const [pre, root] of trees) {
+    const srv = await serve(root); let browser = null;
+    try {
+      browser = await launch(sizes[0]);
+      for (const size of sizes) good = await visit({ browser, base: `http://127.0.0.1:${srv.address().port}/`, size, look: inputs.look, inputs, steps, out, pre, log }) && good;
+    } finally { try { if (browser) await browser.close(); } finally { srv.close(); srv.closeAllConnections(); } }
+  }
+  return good ? 0 : 1;
+}
+module.exports = { run, stepsOf, sizesOf, leftIn: () => [] };
