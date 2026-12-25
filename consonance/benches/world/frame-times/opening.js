@@ -54,7 +54,7 @@ const RECORDER = `(() => {
     for (const n of Object.keys((i && i.areas) || {})) if (!seen.has(n)) { seen.add(n); R.areas.push([n, now()]); } requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   // the same moment on both clocks, the page's and the profile's: a short stall with a name of its own
-  window.__openingBeacon = function openingBeacon() { const t = now(); while (now() - t < 8); return t; }; R.beacon = window.__openingBeacon();
+  window.__openingBeacon = function openingBeacon() { const t = now(); while (now() - t < 40); return t; }; R.beacon = window.__openingBeacon();
 })();`;
 
 // ---- which part of the hub a file is, and what a script was doing: read from the names on the stack ----
@@ -99,11 +99,16 @@ function looksOf(profile, shift, classes = {}) {
   const mean = (id) => { let m = memo.get(id); if (m) return m; const top = by.get(id).callFrame.functionName;
     if (top === '(idle)') m = { idle: true }; else if (top === '(garbage collector)') m = { what: 'memory', file: '', fn: '', place: null }; else if (top === '(program)' || top === '(root)') m = { what: 'browser', file: '', fn: '', place: null };
     else { const st = []; for (let i = id; i !== undefined; i = up.get(i)) if (by.get(i).callFrame.functionName !== '(root)') st.push(frame(by.get(i))); m = doing(st);
-      m.under = [...new Set(st.filter((f) => f.file.includes(WORLD) && f.fn).map((f) => f.file.split(WORLD)[1] + ' ' + f.fn))]; m.beacon = st.some((f) => f.fn === 'openingBeacon'); }
+      m.under = [...new Set(st.filter((f) => f.file.includes(WORLD) && f.fn).map((f) => f.file.split(WORLD)[1] + ' ' + f.fn))]; m.beacon = st.some((f) => f.fn === 'openingBeacon'); if (!by.get(id).callFrame.url && top) m.call = top; }   // call: the browser's own function it stood in, where it was one
     memo.set(id, m); return m; };
   const out = []; let t = profile.startTime; const S = profile.samples, dt = profile.timeDeltas;
   for (let i = 0; i < S.length; i++) { t += dt[i]; const next = i + 1 < S.length ? dt[i + 1] : 0; if (next > 0) out.push({ from: t / 1000 + shift, ms: next / 1000, ...mean(S[i]) }); }
   return out;
+}
+/** the long tasks of the page's thread and of the card's thread in the browser, out of a trace: what each took, and how much of it the thread really had a processor. Same clock as the profile */
+function tasksOf(events, pagePid, shift, least = 20) {
+  const who = new Map(); for (const e of events) if (e.name === 'thread_name') { if (e.args.name === 'CrRendererMain' && e.pid === pagePid) who.set(e.pid + ' ' + e.tid, 'page'); if (e.args.name === 'CrGpuMain') who.set(e.pid + ' ' + e.tid, 'card'); }
+  return events.filter((e) => e.name === 'RunTask' && e.dur >= least * 1000 && who.has(e.pid + ' ' + e.tid)).map((e) => ({ who: who.get(e.pid + ' ' + e.tid), from: e.ts / 1000 + shift, ms: +(e.dur / 1000).toFixed(1), cpu: e.tdur === undefined ? null : +(e.tdur / 1000).toFixed(1) }));
 }
 /** how far the profile's clock is from the page's: the beacon is a stall the page timed itself */
 function shiftOf(profile, beacon) {
@@ -130,9 +135,9 @@ function sheetOf(record) {
   const N = Math.ceil(end / 1000), seconds = Array.from({ length: N }, (_, s) => ({ s, ms: Object.fromEntries(WHATS.map((w) => [w, 0])), during: new Map(), names: new Map() }));
   const total = Object.fromEntries(WHATS.map((w) => [w, 0])), places = new Map(), scripts = new Map(), under = new Map(), waited = new Map(), bits = [];
   let open = [], next = 0, covered = 0;
-  const put = (from, ms, what, name, place, u) => {
+  const put = (from, ms, what, name, place, u, call = '') => {
     for (let a = from, b = from + ms; a < b - 1e-9;) { const s = Math.floor(a / 1000), z = Math.min(b, (s + 1) * 1000), row = seconds[s]; if (row) { row.ms[what] += z - a; add(row.names, what + ' ' + name, z - a); add(row.during, place, z - a); } a = z; }
-    total[what] += ms; covered += ms; if (!places.has(place)) places.set(place, Object.fromEntries(WHATS.map((w) => [w, 0]))); places.get(place)[what] += ms; bits.push([from, ms, what, name]);
+    total[what] += ms; covered += ms; if (!places.has(place)) places.set(place, Object.fromEntries(WHATS.map((w) => [w, 0]))); places.get(place)[what] += ms; bits.push([from, ms, what, name + (call ? ' > ' + call : '')]);
     if (what === 'building' || what === 'unpacking') { if (u) for (const f of u) add(under, f, ms); if (u) add(scripts, name, ms); }
   };
   // an idle look is cut where something in flight begins or ends, so a wait is never judged by its first moment alone
@@ -141,7 +146,7 @@ function sheetOf(record) {
   for (const l of cut()) {
     let { from, ms } = l; if (from < 0) { ms += from; from = 0; } if (from + ms > end) ms = end - from; if (!(ms > 0)) continue;
     while (next < flights.length && flights[next].from <= from) open.push(flights[next++]); if (open.length) open = open.filter((f) => f.to > from);
-    if (!l.idle) { const d = during(from); put(from, ms, l.what, l.file ? `${l.file} ${l.fn}`.trim() : l.what === 'shaders' ? 'three' : l.what === 'browser' || l.what === 'memory' ? '' : 'three', l.place && from >= opened ? l.place : d, l.under || []); continue; }
+    if (!l.idle) { const d = during(from); put(from, ms, l.what, l.file ? `${l.file} ${l.fn}`.trim() : l.what === 'shaders' ? 'three' : l.what === 'browser' || l.what === 'memory' ? '' : 'three', l.place && from >= opened ? l.place : d, l.under || [], l.call); continue; }
     const w = WAITS.find(([k]) => open.some((f) => f.kind === k));
     if (!w) { put(from, ms, 'pause', '', during(from)); continue; }
     const on = open.filter((f) => f.kind === w[0]).sort((a, b) => b.to - a.to)[0], name = w[0] === 'file' ? on.name : w[0] === 'pipeline' ? 'waiting for ' + named(on.name) : on.name;   // the one that ends last is the one waited for
@@ -160,7 +165,7 @@ function sheetOf(record) {
     pipelines: { made: spans.filter((s) => s.kind === 'pipeline').length, inFrame: spans.filter((s) => s.kind === 'pipeline in a frame').map((s) => ({ name: named(s.name), at: Math.round(s.from) })), slowest: spans.filter((s) => s.kind === 'pipeline').sort((a, b) => b.to - b.from - a.to + a.from).slice(0, 12).map((s) => ({ name: named(s.name), at: Math.round(s.from), ms: Math.round(s.to - s.from) })) },
     again: [...files.reduce((m, f) => m.set(f.name, [...(m.get(f.name) || []), f.bytes]), new Map())].filter(([, b]) => b.length > 1).map(([name, b]) => ({ name, times: b.length, bytes: b.slice(1).reduce((x, y) => x + y, 0) })).sort((a, b) => b.bytes - a.bytes),
     sent: { bytes: sends.reduce((s, x) => s + x[2], 0), opening: sends.filter((x) => x[0] < opened).reduce((s, x) => s + x[2], 0) },
-    late: { over: late.filter((f) => f[1] > LONG).length, longest: late.length ? +late[0][1].toFixed(1) : 0, frames: late.slice(0, 8).map(([t, d]) => ({ at: Math.round(t - d), ms: +d.toFixed(1), during: during(t - d), held: inside(t - d, t) })) } };
+    late: { over: late.filter((f) => f[1] > LONG).length, longest: late.length ? +late[0][1].toFixed(1) : 0, frames: late.slice(0, 8).map(([t, d]) => ({ at: Math.round(t - d), ms: +d.toFixed(1), during: during(t - d), held: inside(t - d, t), ...(record.tasks ? { tasks: record.tasks.filter((k) => k.from < t && k.from + k.ms > t - d) } : {}) })) } };
 }
 const round = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v) : v]));
 
@@ -182,6 +187,7 @@ function linesOf(S, name = '') {
   if (S.pipelines.slowest.length) L.push(`${S.pipelines.made} pipelines; the slowest: ` + S.pipelines.slowest.slice(0, 6).map((p) => `${p.name} ${p.ms} ms at ${(p.at / 1000).toFixed(1)} s`).join(' · '));
   if (S.again.length) L.push(`read more than once: ${S.again.length} files, ${(S.again.reduce((s, a) => s + a.bytes, 0) / 1e6).toFixed(1)} MB over; ` + S.again.slice(0, 6).map((a) => `${a.name} ${a.times} times`).join(' · '));
   if (S.late.frames.length) L.push(`frames after the opening: longest ${S.late.longest} ms, ${S.late.over} over ${LONG}; ` + S.late.frames.slice(0, 3).map((f) => `${f.ms} ms at ${(f.at / 1000).toFixed(1)} s (${f.during}: ${f.held.slice(0, 2).map((h) => h.name + ' ' + h.ms).join(', ')})`).join(' | '));
+  for (const f of S.late.frames) if (f.tasks) L.push(`  ${f.ms} ms at ${(f.at / 1000).toFixed(1)} s, ${f.during}: ${f.held.slice(0, 3).map((h) => h.name + ' ' + h.ms).join(', ')}; ` + f.tasks.map((k) => `${k.who} thread ${k.ms} ms at ${(k.from / 1000).toFixed(2)}, ${k.cpu} of them on a processor`).join('; '));
   return L;
 }
 
@@ -210,7 +216,7 @@ const busy = (a, b) => { const sum = (l, k) => l.reduce((s, c) => s + (k ? c.tim
 async function record({ openHub, root, inputs, folder, planted = null }) {
   const [w, h] = inputs.window.split('x').map(Number), note = {}, cpus = os.cpus(); let cdp = null;
   const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: RECORDER, flags: folder ? ['--user-data-dir=' + folder] : [],
-    before: async (page) => { cdp = await page.createCDPSession(); await serve(cdp, root, planted, note); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start'); } });
+    before: async (page) => { cdp = await page.createCDPSession(); await serve(cdp, root, planted, note); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start'); if (inputs['opening-cpu'] === 'yes') await page.tracing.start({ categories: ['-*', 'disabled-by-default-devtools.timeline', '__metadata'] }); } });
   const load = busy(cpus, os.cpus());
   try {
     const R = await hub.page.evaluate(async (areas) => { const D = window.__desert; if (areas && D && D.areas && D.areas.settled) await D.areas.settled(); const end = performance.now(), R = window.__opening;
@@ -218,11 +224,12 @@ async function record({ openHub, root, inputs, folder, planted = null }) {
       return { spans: R.spans, sends: R.sends, frames: R.frames, areas: R.areas, beacon: R.beacon, files, opened: window.__openMs, end, planted: window.__planted, origin: performance.timeOrigin, buffers: R.buffers, made: names() };
       function names() { const out = {}, S = window.__W.scene; if (S && S.traverse) S.traverse((o) => { for (const m of [].concat(o.material || [])) { if (out[m.id]) continue; const p = []; for (let x = o; x; x = x.parent) if (x.name) p.unshift(x.name); out[m.id] = p.slice(-2).join('/') || m.name || m.type; } }); return out; }
     }, inputs.until !== 'open' && !(planted && !/^areas\//.test(planted.name)));
-    const { profile } = await cdp.send('Profiler.stop'); if (note.fault) throw new Error('a file could not be served with its change: ' + note.fault);
+    const { profile } = await cdp.send('Profiler.stop'), trace = inputs['opening-cpu'] === 'yes' ? JSON.parse(Buffer.from(await hub.page.tracing.stop()).toString('utf8')).traceEvents : null; if (note.fault) throw new Error('a file could not be served with its change: ' + note.fault);
     const V = path.join(root, 'app/vendor/three'), classes = {}; for (const f of ['build/three.webgpu.js', 'build/three.core.js', 'build/three.tsl.js', 'addons/loaders/GLTFLoader.js']) if (fs.existsSync(path.join(V, f))) classes[path.basename(f)] = classesOf(fs.readFileSync(path.join(V, f), 'utf8'));
     const looks = looksOf(profile, shiftOf(profile, R.beacon), classes), at = planted ? (/\.js$/.test(planted.name) ? R.planted : note.at - R.origin) : null;
     if (planted && !Number.isFinite(at)) throw new Error('the delay was planted in ' + planted.name + ', and the opening never ran it');
-    return { ...R, looks, load, truth: planted ? { ...planted, at } : null, errors: hub.errors.filter((e) => !/^warn/.test(e)) };
+    const starts = trace && trace.filter((e) => e.name === 'thread_name' && e.args.name === 'CrRendererMain').map((e) => e.pid), sum = (pid) => trace.reduce((s, e) => s + (e.pid === pid && e.name === 'RunTask' ? e.dur || 0 : 0), 0), pid = starts && starts.sort((a, b) => sum(b) - sum(a))[0];   // the page is the busiest of them
+    return { ...R, looks, ...(trace ? { tasks: tasksOf(trace, pid, shiftOf(profile, R.beacon)) } : {}), load, truth: planted ? { ...planted, at } : null, errors: hub.errors.filter((e) => !/^warn/.test(e)) };
   } finally { await hub.close(); }
 }
 
@@ -235,7 +242,7 @@ async function packed(root, files, least = 500000) {
 async function opening({ openHub, root, inputs, out, log }) {
   const planted = plantOf(inputs.plant), rows = [], times = Number(inputs.times || 1), save = (files) => fs.writeFileSync(path.join(out, 'opening.json'), JSON.stringify({ settings: inputs, rows, files }, null, 1));   // after every opening: a later fault never costs the ones already taken
   for (let k = 0; k < times; k++) { const folder = path.join(out, 'browser-' + (k + 1)); fs.rmSync(folder, { recursive: true, force: true });
-    try { for (const which of ['first', 'second']) {
+    try { for (const which of inputs.second === 'no' ? ['first'] : ['first', 'second']) {
       const rec = await record({ openHub, root, inputs, folder }), sheet = sheetOf(rec); rows.push({ round: k + 1, which, sheet, errors: rec.errors }); save();
       if (inputs.keep === 'yes') fs.writeFileSync(path.join(out, `record_${k + 1}_${which}.json`), JSON.stringify(rec));
       linesOf(sheet, `round ${k + 1}, the ${which} opening`).forEach((l) => log(l)); }
@@ -246,4 +253,4 @@ async function opening({ openHub, root, inputs, out, log }) {
   if (files.length) { log(`the big files, first opening: MB, MB packed, ms to unpack, asked for at s, read in ms, ready after ms`); for (const f of files) log(`  ${pad((f.bytes / 1e6).toFixed(1), 5)} ${pad((f.packed / 1e6).toFixed(1), 5)} ${pad(f.unpackMs.toFixed(0), 5)} ${pad((f.from / 1000).toFixed(1), 6)} ${pad(f.ms, 5)} ${pad(f.ready === null ? '-' : f.ready, 6)}  ${f.name}`); }
   return { files, rows, ok: rows.every((r) => !r.errors.length && (!r.plant || r.plant.ok)) };
 }
-module.exports = { opening, record, sheetOf, linesOf, looksOf, shiftOf, classesOf, doing, placeOf, plantIn, plantOf, stalled, busy, RECORDER, WHATS };
+module.exports = { opening, tasksOf, record, sheetOf, linesOf, looksOf, shiftOf, classesOf, doing, placeOf, plantIn, plantOf, stalled, busy, RECORDER, WHATS };
