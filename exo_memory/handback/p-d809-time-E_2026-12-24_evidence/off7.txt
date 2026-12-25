@@ -1,0 +1,8 @@
+off7: 2560x1440 at 2026-12-21T12:00:00, 14 installed cars, drawn at 2560x1440; open in 102.7 s
+  gate: median 2.8 p95 3 longest 4.6; lows 1% 3.86 (259/s) 0.1% 4.55 (220/s); script own 2.7 (with waiting 2.8, tick 0), card 1.97, browser 2.02: script; halves 2.8,2.9; 579 draws, 4.26 M; card load 87 % at 2760
+  gate, without (pole|tap|end|transformer|fence|lamp|breaker|gantry|pylon|pylon_corner)_far-|^wires: median 2.6 p95 2.8 longest 4.4; lows 1% 3.68 (272/s) 0.1% 4.4 (227/s); script own 2.5 (with waiting 2.6, tick 0), card 1.98, browser 1.9: script; halves 2.6,2.7; 528 draws, 4.25 M; card load 92 % at 2760
+  gate, whole 2: median 2.8 p95 3 longest 8.6; lows 1% 3.99 (251/s) 0.1% 6.75 (148/s); script own 2.7 (with waiting 2.7, tick 0), card 1.97, browser 2.01: script; halves 2.8,2.8; 579 draws, 4.26 M; card load 89 % at 2760
+  gate, without (pole|tap|end|transformer|fence|lamp|breaker|gantry|pylon|pylon_corner)_far-|^wires: median 2.6 p95 2.8 longest 4.9; lows 1% 4.28 (234/s) 0.1% 4.65 (215/s); script own 2.5 (with waiting 2.5, tick 0), card 2.01, browser 1.9: script; halves 2.6,2.6; 528 draws, 4.25 M; card load 94 % at 2761
+  gate, whole 3: median 2.8 p95 3 longest 5.7; lows 1% 3.96 (253/s) 0.1% 5.25 (190/s); script own 2.7 (with waiting 2.7, tick 0), card 1.97, browser 2.02: script; halves 2.8,2.8; 579 draws, 4.26 M; card load 88 % at 2760
+  memory, open: page 2431 MB (its card 0), drawing process 6465 MB, card held by it 3103 MB, whole card 4025 MB; script heap 1798, pictures 1271, shapes 50
+  memory, end:  page 2421 MB (its card 0), drawing process 6376 MB, card held by it 3115 MB, whole card 4037 MB; script heap 1670
