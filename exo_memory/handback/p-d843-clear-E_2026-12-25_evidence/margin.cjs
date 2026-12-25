@@ -1,0 +1,3 @@
+const T='C:/consonance-scratch/e-d801-dishes/';const {openedLand}=require(T+'app/test/landfile.js');const {mouthsHere}=require(T+'app/home/world/outside/ground.js');const now=openedLand(mouthsHere());
+const C=require(T+'tools/land/clear.cjs');for(const k of C.KINDS)k.room=({'drift track':-.15,'race circuit':-.15,'road on the land':.15}[k.what]??.05);
+const g={};for(const q of C.clear(now.at)){if(q.what==='drift track'&&q.deep>.05)continue;const k=q.what+'|'+q.way;(g[k]??=[0,-9,0]);g[k][0]++;if(q.deep>g[k][1]){g[k][1]=+q.deep.toFixed(2);g[k][2]=Math.round(q.metre)}}for(const k in g)console.log(k,g[k].join(' '));
