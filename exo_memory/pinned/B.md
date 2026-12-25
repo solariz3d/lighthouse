@@ -1,5 +1,9 @@
 # B's carry (2026-12-25, 14:30, on D)
 
+**D849 cdrive: code committed on `b-d849-cdrive` in `b-d799-hall-rec`, NOT handed on; D841 is inside it and gets no hand-on of its own.** Draft `handback/p-d849-cdrive-B_2026-12-25.md`.
+- **ON THE RING, in this order:** D846's two films, D848's picture, then (this branch checked out) `sh C:/consonance-scratch/b-d849-out/ring.sh` in the background: tests, mutants, the rehearsal; no real delete or move. Then the figures into the draft, the librarian reads `<data>/janitor-rehearsal.json`, hand_on.
+- D848's draft is on `b-d848-pool-rec`, D846's on `b-d846-shadows-rec`: switch this folder for each hand-back. The D841 lines below are replaced by this.
+
 **D848 pool: half done, NOT handed on; waits for MAIN's ring (his hub is open).** `b-d848-pool` 7ba0bd08 in `b-d799-hall`; draft `handback/p-d848-pool-B_2026-12-25.md` on `b-d848-pool-rec` in `b-d799-hall-rec`. The bushes are proven and mended; the dark squares in the spray are not looked at.
 - **ON THE RING, in this order:** 1. D846's two films (switch both folders to the D846 branches first). 2. Back to the D848 branches, then `sh C:/consonance-scratch/b-d848-out/shot.sh C:/consonance-scratch/b-d848-out/now`. 3. D841's runs.
 - Squares gone in the picture: say so, change nothing. Still there: a softer edge for the spray only (`ringShade` in `ring/marble.js` is the stone's too) and shaded drops no darker than the sky behind them (`shade` in `ring/jets.js`).
