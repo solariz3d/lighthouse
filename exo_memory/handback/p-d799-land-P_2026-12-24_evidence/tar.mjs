@@ -1,0 +1,6 @@
+// ground over the tar on every road, on this land and on main's: the greatest, with its place; and the ground test's teeth on each road with a wall
+import {landOld,landNew,net,NEW,OLD} from './lib.mjs';
+const a=landOld(),b=landNew(process.argv[2]),N=await net(NEW),M=await net(OLD);
+const ask=(land,NN,r)=>{const s=NN.runs(r.p);let m=[-9],mid=[-9],n=0;for(let i=0;i<r.p.length;i++){const p=r.p[Math.max(0,i-1)],q=r.p[Math.min(r.p.length-1,i+1)],l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;let w=-9;for(let v=-r.w/2;v<=r.w/2+1e-9;v+=r.w/8){const lean=r.lean?r.lean[i]*v:0,d=land.at(r.p[i][0]-(q[1]-p[1])/l*v,r.p[i][1]+(q[0]-p[0])/l*v)-r.y[i]-lean;w=Math.max(w,d);if(Math.abs(v)<1e-6&&d>mid[0])mid=[d,s[i]];}if(w>0.02)n++;if(w>m[0])m=[w,s[i],...r.p[i]];}return{m,mid,n,all:r.p.length};};
+for(const r of N.ROADS){if(!r.y)continue;const q=ask(b,N,r),o=M.ROADS.find(k=>k.name===r.name),w=o&&o.y?ask(a,M,o):null;if(!o||q.m[0]>Math.max(0.02,w?w.m[0]+0.02:0))console.log(`${o?'     ':'NEW  '}${r.name}: greatest ${q.m[0].toFixed(2)} at ${q.m[1].toFixed(0)} m (${q.m.slice(2).map(Math.round)}), middle ${q.mid[0].toFixed(2)}, over at ${q.n} of ${q.all}${w?`; main ${w.m[0].toFixed(2)}, ${w.n}`:''}`);}
+console.log('roads asked',N.ROADS.filter(r=>r.y).length,'; those not named are no worse than main');

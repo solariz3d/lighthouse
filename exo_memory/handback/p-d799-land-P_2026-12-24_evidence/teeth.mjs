@@ -1,0 +1,7 @@
+// the ground test's own measure for a wall road (hub-ground.test.js teeth), on a baked land that is not in: what one place in fifty stands out by, 2 to 13 m past the edge; its limit is 5 m
+import fs from 'node:fs';import zlib from 'node:zlib';
+const D='file:///C:/consonance-scratch/p-d799-land/app/home/world/outside/',N=await import(D+'network.js'),L=await import(D+'land.js');
+const raw=zlib.gunzipSync(fs.readFileSync(process.argv[2]||'bake/land.bin')),land=L.parseLand(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.length));
+const walk=(p)=>{const o=[];for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(l));for(let k=0;k<n;k++)o.push({x:a[0]+(b[0]-a[0])*k/n,z:a[1]+(b[1]-a[1])*k/n,nx:-(b[1]-a[1])/l,nz:(b[0]-a[0])/l});}return o;};
+for(const r of N.ROADS.filter(r=>r.wall)){const line=walk(r.p),out=[];for(const e of[-1,1])for(let o=2;o<=13;o++){const v=e*(r.w/2+o),h=line.map(q=>land.at(q.x+q.nx*v,q.z+q.nz*v)),R=[];for(let i=9;i<h.length-9;i++)R.push(Math.max(...[3,5,7,9].map(p=>Math.abs(h[i]-(h[i-p]+h[i+p])/2))));R.sort((a,b)=>a-b);out.push([R[Math.floor(0.98*R.length)],v]);}const m=out.reduce((a,b)=>b[0]>a[0]?b:a);
+ let bed=0,at=0;r.p.forEach((q,i)=>{const d=land.at(...q)-r.y[i];if(d>bed){bed=d;at=i;}});console.log(`${r.name}: ${m[0].toFixed(1)} m at ${m[1].toFixed(1)} m from its middle; near the edge (2 to 4 m) ${Math.max(...out.filter(q=>Math.abs(q[1])<=r.w/2+4).map(q=>q[0])).toFixed(1)}; ground over the tar's middle at most ${bed.toFixed(2)}`);}

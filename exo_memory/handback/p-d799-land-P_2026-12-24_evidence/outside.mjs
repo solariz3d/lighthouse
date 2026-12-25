@@ -1,0 +1,12 @@
+// everything outside the new roads and the drift track against main's land: how far each place moved, by its distance from the new ground
+import {landOld,landNew,net,NEW,OLD} from './lib.mjs';import {createRequire} from 'node:module';const req=createRequire(import.meta.url);
+const a=landOld(),b=landNew(process.argv[2]),N=await net(NEW),M=await net(OLD),had=new Set(M.ROADS.map(r=>r.name)),fresh=N.ROADS.filter(r=>!had.has(r.name)),D=req(NEW+'outside/drift_line.js');
+console.log('new roads:',fresh.map(r=>r.name).join('; '));
+const moved=N.ROADS.filter(r=>{const o=M.ROADS.find(q=>q.name===r.name);return o&&(o.p.length!==r.p.length||o.p.some((p,i)=>Math.hypot(p[0]-r.p[i][0],p[1]-r.p[i][1])>0.01||Math.abs((o.y?.[i]??0)-(r.y?.[i]??0))>0.01));});console.log('built roads whose line changed:',moved.map(r=>r.name).join('; ')||'none');
+const S=10,H=7680,n=2*H/S+1,F=new Float32Array(n*n).fill(1e6),put=(x,z)=>{const i=Math.round((x+H)/S),j=Math.round((z+H)/S);if(i>=0&&j>=0&&i<n&&j<n)F[j*n+i]=0;};
+for(const p of [...fresh.map(r=>r.p),...D.WAYS.map(w=>w.p)])for(let k=1;k<p.length;k++){const l=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]);for(let t=0;t<=l;t+=5)put(p[k-1][0]+(p[k][0]-p[k-1][0])*t/(l||1),p[k-1][1]+(p[k][1]-p[k-1][1])*t/(l||1));}
+const d1=S,d2=S*Math.SQRT2;for(let j=0;j<n;j++)for(let i=0;i<n;i++){let v=F[j*n+i];if(i)v=Math.min(v,F[j*n+i-1]+d1);if(j){v=Math.min(v,F[(j-1)*n+i]+d1);if(i)v=Math.min(v,F[(j-1)*n+i-1]+d2);if(i<n-1)v=Math.min(v,F[(j-1)*n+i+1]+d2);}F[j*n+i]=v;}
+for(let j=n-1;j>=0;j--)for(let i=n-1;i>=0;i--){let v=F[j*n+i];if(i<n-1)v=Math.min(v,F[j*n+i+1]+d1);if(j<n-1){v=Math.min(v,F[(j+1)*n+i]+d1);if(i)v=Math.min(v,F[(j+1)*n+i-1]+d2);if(i<n-1)v=Math.min(v,F[(j+1)*n+i+1]+d2);}F[j*n+i]=v;}
+const band=[0,60,150,300,600,1e9],R=band.slice(1).map(()=>({n:0,m1:0,top:[]}));
+for(let j=1;j<n-1;j++)for(let i=1;i<n-1;i++){const x=i*S-H,z=j*S-H,u=a.at(x,z),v=b.at(x,z);if(!Number.isFinite(u)||!Number.isFinite(v))continue;const e=v-u,f=F[j*n+i],k=band.findIndex((q,t)=>f>=q&&f<band[t+1]),r=R[k];r.n++;if(Math.abs(e)>0.5)r.m1++;if(!r.top.length||Math.abs(e)>Math.abs(r.top.at(-1)[0])||r.top.length<6){const c=r.top.find(q=>Math.hypot(q[1]-x,q[2]-z)<250);if(c){if(Math.abs(e)>Math.abs(c[0])){c[0]=e;c[1]=x;c[2]=z;}}else r.top.push([e,x,z]);r.top.sort((p,q)=>Math.abs(q[0])-Math.abs(p[0]));r.top.length=Math.min(6,r.top.length);}}
+R.forEach((r,k)=>console.log(`${band[k]} to ${band[k+1]>1e8?'the end':band[k+1]} m off: ${r.n} places, ${r.m1} moved over 0.5 m; greatest `+r.top.map(q=>`${q[0].toFixed(2)} at ${q[1]},${q[2]}`).join(' | ')));
