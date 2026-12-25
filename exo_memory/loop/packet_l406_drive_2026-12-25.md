@@ -10,6 +10,9 @@ SPLIT: C the corner on top and the east rim; B the west rim; P the flat roads by
 - **00:49, his yes to the picture you build from:** "that artifact looks decent enough to clean up the flow of the roads and build it"
 - 12-24 01:13, to every builder: "simply build it with confidence, thats how id prove it, not by breaking it and testing it 100 times to get it right, but use some flourish and believe in yourself"
 
+## Changed 02:42, and this goes before the rest
+The week's usage is nearly gone (`change_l406_budget_2026-12-25.md`). So this piece is small: **one pair of runs,** `c-l406-bake` and main without it, the hub's camera and one drive along a rim. No second pair, no helpers, no picture pairs. Hand on by 04:15; if the pair is not in by then, hand on with what you have: the roads go in either way, and Harmonia names what they cost.
+
 ## What must come out
 **The hub with `c-l406-bake` against main without it, by turns:** the opening to the first moving picture, the camera at the hub, the gate, the drive, and one new drive along a rim. A table, before beside after.
 Dearer than the noise at one of the old places: name the cause (tiles drawn, the land's file, lamps, rails) and mend it if it is small. **His roads are not taken out for it;** what it costs is said.
@@ -28,8 +31,8 @@ Dearer than the noise at one of the old places: name the cause (tiles drawn, the
 
 ## Yours
 The timing, and a small mend if one is found.
-**Helpers:** none in a hold; one for the picture pairs after it.
-Aim: 40 minutes. At the end of the time hand on what stands whole, with the rest named: no road goes in with a loose end.
+**Helpers:** none.
+Aim: 20 minutes. At the end of the time hand on what stands whole, with the rest named: no road goes in with a loose end.
 
 ## How
 - Code: new worktree `C:/consonance-scratch/e-l406-drive`, branch `e-l406-drive`, from `C:/Users/zackn/Downloads/t180-track-builder` at 29eb311e (main). Join without main in it (its `CHANGELOG.md` would turn the gate red).

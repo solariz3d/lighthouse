@@ -15,6 +15,7 @@ SPLIT: Harmonia alone. Each graph still rings you when it is done, and each has 
 3. **The full suite once, on the last join; the scan; one push; one build; one install.** The rows that were red on 29eb311e are known by name from tonight and are not looked into again.
 4. **The clock, changed at 02:40:** the week's usage runs out at tonight's pace near 05:15 (`change_l406_budget_2026-12-25.md`), so the build comes an hour earlier. What has not rung by **04:15** stays on its branch, by name. The suite begins by 04:30, the install is read back by 05:45, all is on GitHub by 06:15.
    - **The last 4 points of the week are yours.** When the last row of `C:/Consonance/data/usage-ledger.jsonl` says 95 %, every other seat stops. If that comes before 04:15, join what has rung by then and begin the suite at once.
+   - **The roads do not wait for E's timing.** If `bake` is green at 04:15 and `drive` has not rung, take `c-l406-bake` itself; your last look says what a frame costs with them.
    - No helpers. Nothing beside the landing.
 5. **One commit of land, no more,** and no pushed file of 10 MB or over. `flood` on the joined land says `edge cells 0`.
 6. **One last look before you ring:** open the installed hub muted, with his real cars, once: it opens, a car sounds, a road on the rim stands. E's tables say what each piece cost; a frame that got longer is named with the piece that did it.
