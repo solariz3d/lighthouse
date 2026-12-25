@@ -1,0 +1,115 @@
+{
+  "use_when": "You mend a loader of the hub and want to know how long it runs without handing a frame back, and that it still makes the same thing: in node, no browser.",
+  "words": [
+    "longest stretch between two yields of a generator, a maker's steps timed one by one",
+    "does this loading code give a frame back often enough, a stop while the places come in",
+    "time a pure function of the hub on the real roads and land without opening the hub",
+    "is the result the same before and after, the same output on two checkouts, bit for bit",
+    "a long task on the page's thread, a step over a millisecond, a slice that is too long",
+    "which step of a loader is the slow one, by the loader's own words",
+    "which function is the cost, a profile of one loader alone, where the time goes"
+  ],
+  "inputs": {
+    "checkouts": {
+      "what": "the T-180 checkouts to read, with a comma between: the first is before, the last is after. Each is timed in a process of its own; none is written",
+      "required": true,
+      "like": "before,after"
+    },
+    "maker": {
+      "what": "which maker: placing (where each piece beside a road goes, handed a road's line), laying (a road's line, handed the road), or one of your own as file:export, the file given from the hub's world folder",
+      "default": "placing"
+    },
+    "given": {
+      "what": "what a maker of your own is handed: line (a road's line, laid before the clock starts), pieces (the line, its places and the tools, as the hub hands every maker of a piece beside a road), road (the road and the world: land, bridges, roads, river) or nothing. With setup, whatever that returns. placing and laying know their own",
+      "values": [
+        "line",
+        "pieces",
+        "road",
+        "nothing"
+      ],
+      "default": "line"
+    },
+    "setup": {
+      "what": "a module of your own (.mjs) that exports inputs({ load, world, road, line }) and returns the list the maker is handed, for a maker that takes neither a line nor a road. load(file) opens a file of the checkout's world folder; line() lays the road's line; world and road are null with given nothing",
+      "like": "file"
+    },
+    "roads": {
+      "what": "which roads, by name with ; between; or rough (those where the rock guards the road), or all",
+      "default": "all"
+    },
+    "times": {
+      "what": "how often each is run in one process: the first is as the page meets it, the least is the code warm",
+      "default": "3"
+    },
+    "over": {
+      "what": "ms: a stretch longer than this is counted. A step is meant to be under a millisecond or so",
+      "default": "1"
+    },
+    "must": {
+      "what": "ms: the run fails if the longest stretch on the last checkout is over this even at its best of the times. Without it nothing fails"
+    },
+    "keep": {
+      "what": "yes writes what each maker made into the results, and where two checkouts differ the first place is named",
+      "values": [
+        "yes",
+        "no"
+      ],
+      "default": "no"
+    },
+    "profile": {
+      "what": "yes adds a profile of the maker alone: the fifteen functions its time went to, each by its own time, over every run but the first. It slows the steps a little, so take the times from a run without it",
+      "values": [
+        "yes",
+        "no"
+      ],
+      "default": "no"
+    }
+  },
+  "out": "A table for each checkout: for every road the steps, the whole time, the longest stretch at the first run and at the best, what that stretch ended by, and how many were over the mark. Then whether the checkouts made the same thing, road by road. In the results folder: the table as text and the figures as json.",
+  "reset": "Nothing is left: the checkouts are only read, and the station is not written.",
+  "variations": [
+    {
+      "id": "rough-roads",
+      "what": "the roads where the rock shares out walls and rails, through the maker that places everything beside a road",
+      "set": {
+        "maker": "placing",
+        "roads": "rough"
+      },
+      "job": "p-l406-trace-E_2026-12-25.md (row 2: a stretch of 119 ms of which the profile named only the leaf)"
+    },
+    {
+      "id": "before-and-after",
+      "what": "two checkouts: is the long stretch gone, and is what was made the same",
+      "set": {
+        "checkouts": "before,after",
+        "must": "4"
+      },
+      "job": "p-l406-trace-E_2026-12-25.md (the four mends it names, each to be shown before beside after with nothing he sees changed)"
+    },
+    {
+      "id": "a-roads-line",
+      "what": "the maker of a road's line itself",
+      "set": {
+        "maker": "laying"
+      },
+      "job": "p-l406-trace-E_2026-12-25.md (row 3: the road mouths, run whole on the first road)"
+    },
+    {
+      "id": "a-piece-beside-a-road",
+      "what": "the maker of one piece beside a road (a rail, a wall, the rock), handed what the hub hands it",
+      "set": {
+        "given": "pieces"
+      },
+      "job": "p-l406-trace-E_2026-12-25.md (row 2, its other half: the rock beside a rough road reads the line as the share did)"
+    },
+    {
+      "id": "a-maker-of-your-own",
+      "what": "any maker in steps, by file and export, handed what a setup module returns",
+      "set": {
+        "given": "nothing",
+        "setup": "file"
+      },
+      "job": "p-l406-trace-E_2026-12-25.md (row 4: the planting joined, which takes neither a line nor a road)"
+    }
+  ]
+}
