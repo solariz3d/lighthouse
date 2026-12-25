@@ -50,6 +50,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `haiku_seams_consonance_2026-12-21.md`: Where a Haiku helper plugs into Consonance: the MCP verbs, hooks, Settings, background jobs, no SDK today (reader H3, 2026-12-21)
 - `hearing_a_voice_in_a_mix_2026-11-27.md`: Hearing a voice inside a full mix: what has been published, and what it would mean for Listen (the Third Place on L, 2026-11-27)
 - `heavy_footsteps_low_bass_read_2026-11-13.md`: How heavy footsteps are built, and how low bass is heard and located: the read for L199's heavy stomp
+- `how_real_roads_meet_2026-12-25.md`: How real roads meet (librarian, L, 2026-12-25 05:50)
 - `hub_lighting_two_modes_2026-12-12.md`: The crank-it-up plan: the hub's world as a racing dimension, lit like GT7 Scapes but abstract
 - `hub_soundscape_2026-12-23.md`: The hub's sound: speakers in a concrete hall, music from another program, a car that starts and revs (web research, 2026-12-23)
 - `hub_like_butter_2026-12-24.md`: The hub like butter: what the field calls smooth, what we already have, what is left (librarian, D, 2026-12-24)

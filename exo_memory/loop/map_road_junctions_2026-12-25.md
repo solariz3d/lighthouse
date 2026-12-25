@@ -62,3 +62,6 @@ The drawings use a 10 m main road, 9 m side road, 13 m corners at the square one
 - **Leave it** is a right answer. A slanted fork in a canyon may be good as it is.
 
 **Wrong if** two meetings look copied; or a lane or island stands where nobody would turn; or a bend cuts rock with flat ground beside it.
+
+## 05:50, what replaces the square rule
+HIS, 05:38: "they are better the connections, but i think we might need to do a research pass on how it is done in real life to make them better." Read `research/how_real_roads_meet_2026-12-25.md` first; it goes before "How" and the kinds table here. The slant stays from about 45 degrees up; what makes a meeting is one outline, two different corners and paint drawn from it. The red lines of the meetings page are not built before he has said yes to the new drawings.
