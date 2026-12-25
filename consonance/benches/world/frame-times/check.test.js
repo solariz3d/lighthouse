@@ -170,6 +170,11 @@ test('a run stops itself, and its browser with it, within seconds of a watched p
     for (const t = Date.now(); alive() && Date.now() - t < 5000;) await new Promise((r) => setTimeout(r, 100)); assert.ok(!alive(), 'its browser is gone');
   } finally { if (other) other.kill(); if (run.exitCode === null) run.kill(); }
 });
+test('first-minute-traced: the first seconds of the stand-in are traced, and each long stop is told by the thread it sat in', async () => {
+  const r = await use({ trace: 'yes', 'trace-seconds': '4', 'trace-stops': '2' });
+  assert.strictEqual(r.exit, 0, r.said); assert.strictEqual(r.rows, undefined); assert.match(r.said, /THE STOPS: the 2 longest frames/);
+  assert.strictEqual((r.said.match(/^ +[\d.]+ ms at +[\d.]+ s, .*: it sat in (the|none)/gm) || []).length, 2, r.said);
+});
 test('memory-held: a buffer filled through its mapped range names the copy the page keeps', () => {
   const p = page(); p.run('keep.a = new Float32Array(100000); keep.b = dev.createBuffer({ size: 400000, mappedAtCreation: true }); new Float32Array(keep.b.getMappedRange()).set(keep.a);');
   const { card, page: arrays } = p.read(); assert.strictEqual(card.length, 1); assert.deepStrictEqual([card[0].bytes, card[0].kept], [400000, 400000]); assert.deepStrictEqual(Array.from(arrays, (x) => [x.bytes, x.onCard]), [[400000, true]]);
