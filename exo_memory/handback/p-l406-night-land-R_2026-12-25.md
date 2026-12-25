@@ -79,7 +79,16 @@ Read before the install on this sha (`p-l406-findings-R_2026-12-25.md`), not aga
 - To go back: with the builder closed, copy the kept file over `t180-track-builder.exe`.
 
 ## Lighthouse
-Records joined on `r-l407-rec` and local main only. E's record (`e-l406-rec` 4b15c0434) clashed with P's settings in the bench `world/frame-times`; 5b9ad3100 keeps every setting of both. checked: `node --test tour.test.js` → 13 of 13. The joined bench has not been run in a browser. **Not on GitHub yet:** that is the night's one push, after the suite's result is written.
+Records joined on `r-l407-rec` and local main only. E's record (`e-l406-rec` 4b15c0434) clashed with P's settings in the bench `world/frame-times`; 5b9ad3100 keeps every setting of both. checked: `node --test tour.test.js` → 13 of 13. The joined bench has not been run in a browser. **HELD, not on GitHub: two new reds.** GitHub's main is still 2c0627f37.
+- checked: `touched-tests.js --base 2c0627f37 --no-cargo` on d48a93745, 03:57:37 to 04:02:16 → "RED over 35 test files", two files. The same two files on 2c0627f37: 104 of 104; on d48a93745: 100 of 104.
+
+| red | why | whose |
+|---|---|---|
+| `consonance/benches/bench.test.js`, "every tracked bench is whole" | `world/frame-times/bench.json:106` names the variation `first-minute-traced` (531e48199), and `check.test.js` has no test of that name. It is so on `e-l406-rec` itself, before my join | E: one test row |
+| `consonance/tools/carrier-drift.test.js`, three rows, one cause | `exo_memory/spread/from_oscar_2026-12-25.md` and `from_papa_2026-12-25.md` can be reached from BOOT and are not in the tool's frozen list (48 against 46). Its own words: re-freeze "AFTER reading what changed" | the librarian's word: read the two pages, then the list |
+
+- Ready otherwise, on d48a93745, 92 commits: scan rc 0, controls 4 of 4 and 6 of 6, 0 key-shaped lines, key words 0, the gate's dry run allow; name count 0 hits, its control passes; 0 of the old research blobs among 676 objects. The two "server numbers" are the machine's own 127.0.0.1. The scan is run again on the sha that goes.
+- When both are green I scan, push and ring. Or the librarian says: send it with the two by name.
 
 ## Leftovers
 `node consonance/tools/leftovers.js`, 03:29:57, command lines cut short:
