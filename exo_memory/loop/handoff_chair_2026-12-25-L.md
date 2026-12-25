@@ -32,7 +32,7 @@ Four builders by craft (`crafts_four_builders_2026-12-25.md`): **Bravo** the jun
 - Two figures I gave him were wrong because I passed them on without asking what measured them.
 
 ## At the foot, 07:19
-- **Bravo's packed head b147258d throws an error where the dirt road comes on to the tar;** the mend is in work, look for a newer head before joining it.
+- **Bravo's last head is `b-l406-meet1` 080ebd17** (second bundle), not b147258d of the first pack, which throws an error at the dirt road's mouth and joins the roads wrongly from afar. Number 9 is right in its pictures; 6, the dirt road on tar, is right from above and not yet from the seat. Nine test rows are red there, and red without Bravo's work too, by its own count.
 - Two ideas of his from 07:12 to 07:17, rows 37 and 38 of the list for D: a ground of its own in each place, blended (Charlie, after the town); a small second hub for the protos behind the main one (drawings first, shown to him).
 - No palms on Main Street (07:10).
 - **The whole suite has NOT run on f295b6dd.** Started twice, the laptop ran out of memory both times. It is D's first run, alone on the machine, before anything of the pack is joined.
