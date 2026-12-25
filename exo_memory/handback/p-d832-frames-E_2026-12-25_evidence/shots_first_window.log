@@ -1,0 +1,67 @@
+all: open in 98.17 s, shown 16.35, every place 97.61; 14 cars
+   4.8 ms  208/s  p95    6.3  slowest tenth    5.2 | script own 4.3 (waiting 4.6) page 5.57 browser 2.99 card 3.67 | 696 draws 5.32 M | card 87 % 2800 MHz | the hub
+   8.6 ms  116/s  p95   11.2  slowest tenth   10.5 | script own 7.7 (waiting 8.4) page 9.77 browser 3.33 card 3.54 | 696 draws 5.32 M | card 52 % 2812 MHz | the hub, planted (3 ms in script)
+  planted 3 ms: script own +3.4, the frame +3.8
+   4.6 ms  217/s  p95    6.9  slowest tenth    6.7 | script own 3.5 (waiting 4.5) page 5.45 browser 3.68 card 3.41 | 521 draws 5.70 M | card 76 % 2803 MHz | low, off the front corner
+   4.6 ms  217/s  p95    5.4  slowest tenth    4.8 | script own 4.4 (waiting 4.6) page 5.39 browser 3.01 card 3.04 | 818 draws 5.11 M | card 77 % 2805 MHz | low, off the rear corner
+   3.9 ms  256/s  p95    4.4  slowest tenth      4 | script own 3.2 (waiting 3.7) page 4.24 browser 5.9 card 3.54 | 473 draws 5.10 M | card 99 % 2752 MHz | head on
+     5 ms  200/s  p95    6.2  slowest tenth    5.3 | script own 4.6 (waiting 4.9) page 5.95 browser 3.21 card 3.21 | 907 draws 5.61 M | card 75 % 2805 MHz | in profile, sliding by
+   4.4 ms  227/s  p95    5.1  slowest tenth    4.7 | script own 4.1 (waiting 4.3) page 5.14 browser 2.34 card 3.61 | 742 draws 4.85 M | card 94 % 2797 MHz | turning on its table
+   4.1 ms  244/s  p95      5  slowest tenth    4.3 | script own 3.7 (waiting 4) page 4.9 browser 6.38 card 3.41 | 619 draws 4.56 M | card 96 % 2758 MHz | down on it from the lights
+   3.4 ms  294/s  p95    4.1  slowest tenth    3.7 | script own 3.2 (waiting 3.3) page 4.06 browser 5.33 card 3.39 | 478 draws 5.28 M | card 99 % 2752 MHz | dark against the open side
+   4.3 ms  233/s  p95    5.3  slowest tenth    4.9 | script own 3.9 (waiting 4.2) page 5.36 browser 6.4 card 3.53 | 786 draws 4.85 M | card 93 % 2760 MHz | dead astern, drawing back
+   4.2 ms  238/s  p95    4.9  slowest tenth    4.3 | script own 4 (waiting 4.1) page 4.9 browser 2.88 card 3.62 | 675 draws 5.95 M | card 94 % 2787 MHz | low, from its other side
+   4.9 ms  204/s  p95    5.7  slowest tenth      5 | script own 4.5 (waiting 4.8) page 5.68 browser 3.18 card 3.45 | 837 draws 6.10 M | card 83 % 2805 MHz | under the light from the roof
+   5.2 ms  192/s  p95    5.9  slowest tenth    5.4 | script own 4.9 (waiting 5.1) page 6 browser 3.35 card 3.31 | 928 draws 6.64 M | card 75 % 2805 MHz | the lit bay from the loop
+   3.3 ms  303/s  p95    3.9  slowest tenth    3.5 | script own 3.1 (waiting 3.2) page 3.94 browser 5.15 card 3.18 | 467 draws 5.05 M | card 99 % 2773 MHz | over a car to the gate
+   3.2 ms  313/s  p95    3.6  slowest tenth    3.3 | script own 3 (waiting 3.1) page 3.73 browser 2.24 card 2.05 | 454 draws 5.13 M | card 87 % 2797 MHz | the ring against the sun
+   3.7 ms  270/s  p95    4.2  slowest tenth    3.9 | script own 3.5 (waiting 3.6) page 4.3 browser 2.5 card 2.91 | 591 draws 4.19 M | card 93 % 2797 MHz | from the roof, down on the ring
+   5.7 ms  175/s  p95    6.4  slowest tenth      6 | script own 5.4 (waiting 5.6) page 6.58 browser 3.77 card 3.19 | 1043 draws 7.38 M | card 66 % 2797 MHz | in at the gate
+   3.6 ms  278/s  p95    4.2  slowest tenth    3.7 | script own 3.4 (waiting 3.5) page 4.24 browser 2.5 card 2.07 | 553 draws 4.70 M | card 78 % 2805 MHz | the line of light over the cars
+   4.5 ms  222/s  p95    5.3  slowest tenth    4.6 | script own 4.2 (waiting 4.4) page 5.22 browser 2.88 card 2.76 | 784 draws 5.88 M | card 74 % 2805 MHz | over the ring, under the ceiling
+   3.4 ms  294/s  p95    4.6  slowest tenth    3.9 | script own 3.2 (waiting 3.3) page 4.11 browser 2.3 card 2.38 | 422 draws 4.99 M | card 84 % 2795 MHz | a row of noses, low
+   4.1 ms  244/s  p95    5.4  slowest tenth      5 | script own 3.8 (waiting 4) page 4.91 browser 2.82 card 3.39 | 686 draws 5.76 M | card 92 % 2797 MHz | the first car, from inside the gate
+   4.1 ms  244/s  p95    4.7  slowest tenth    4.2 | script own 3.8 (waiting 4) page 4.79 browser 2.76 card 2.62 | 659 draws 5.84 M | card 76 % 2805 MHz | round the loop, past the cars
+   3.4 ms  294/s  p95    4.3  slowest tenth    3.6 | script own 3.1 (waiting 3.3) page 4.04 browser 3.07 card 2.95 | 453 draws 5.17 M | card 96 % 2790 MHz | from one car to the next
+   5.6 ms  179/s  p95    7.4  slowest tenth    6.5 | script own 5.1 (waiting 5.5) page 6.73 browser 3.59 card 3.33 | 1045 draws 7.45 M | card 69 % 2805 MHz | in under the gate
+   4.7 ms  213/s  p95    5.2  slowest tenth    4.9 | script own 4.4 (waiting 4.6) page 5.45 browser 3.04 card 3.26 | 830 draws 6.31 M | card 81 % 2805 MHz | the foot of the spiral
+     4 ms  250/s  p95    4.4  slowest tenth    4.1 | script own 3.8 (waiting 3.9) page 4.66 browser 2.67 card 3.05 | 671 draws 6.64 M | card 85 % 2801 MHz | up the spiral
+   2.9 ms  345/s  p95      4  slowest tenth      3 | script own 2.6 (waiting 2.8) page 3.44 browser 1.87 card 2.4 | 401 draws 4.27 M | card 96 % 2790 MHz | the arches in the sun
+   2.8 ms  357/s  p95    3.4  slowest tenth      3 | script own 2.5 (waiting 2.7) page 3.27 browser 2.28 card 2.51 | 358 draws 3.86 M | card 99 % 2762 MHz | out of the gate, to the Ring
+     3 ms  333/s  p95    4.4  slowest tenth    3.3 | script own 2.7 (waiting 2.9) page 3.59 browser 3.27 card 2.76 | 414 draws 4.79 M | card 99 % 2773 MHz | the gate, from the floor
+   2.5 ms  400/s  p95    2.9  slowest tenth    2.7 | script own 2.3 (waiting 2.4) page 2.92 browser 1.6 card 1.36 | 295 draws 3.20 M | card 81 % 2805 MHz | up through the opening
+   3.9 ms  256/s  p95    5.4  slowest tenth    4.7 | script own 3.5 (waiting 3.8) page 4.6 browser 2.52 card 2.6 | 566 draws 5.76 M | card 75 % 2800 MHz | the roof under its ring
+   4.2 ms  238/s  p95    5.7  slowest tenth    4.9 | script own 3.8 (waiting 4.1) page 4.98 browser 2.68 card 1.79 | 653 draws 4.38 M | card 60 % 2805 MHz | the panels over the opening
+   4.5 ms  222/s  p95    5.8  slowest tenth      5 | script own 4.1 (waiting 4.4) page 5.27 browser 2.73 card 1.86 | 701 draws 4.91 M | card 60 % 2805 MHz | up off the spiral, to the sky
+   4.4 ms  227/s  p95    6.7  slowest tenth    6.9 | script own 4 (waiting 4.3) page 5.34 browser 2.93 card 2.63 | 685 draws 4.82 M | card 70 % 2807 MHz | down the spiral, to its trees
+   3.2 ms  313/s  p95    8.5  slowest tenth    8.7 | script own 2.9 (waiting 3.1) page 4.95 browser 2.29 card 2.4 | 469 draws 4.52 M | card 72 % 2800 MHz | the terrace and its pillars
+   2.8 ms  357/s  p95    3.8  slowest tenth    2.9 | script own 2.5 (waiting 2.7) page 3.32 browser 1.79 card 1.9 | 363 draws 3.04 M | card 89 % 2782 MHz | the butte between the pillars
+  10.1 ms   99/s  p95   16.8  slowest tenth   17.1 | script own 6.1 (waiting 9.9) page 11.59 browser 5.16 card 3 | 1160 draws 8.95 M | card 36 % 2812 MHz | the hub from the canyon floor
+   5.6 ms  179/s  p95    8.4  slowest tenth    7.8 | script own 4.2 (waiting 5.4) page 6.46 browser 3.25 card 2.97 | 633 draws 5.59 M | card 51 % 2809 MHz | down into the opening
+    10 ms  100/s  p95   13.7  slowest tenth   11.2 | script own 6.8 (waiting 9.8) page 10.95 browser 4.57 card 3.31 | 997 draws 6.19 M | card 40 % 2815 MHz | the gate, from far down the road
+   8.9 ms  112/s  p95   11.8  slowest tenth    9.8 | script own 6.2 (waiting 8.7) page 9.59 browser 4.39 card 3.52 | 1106 draws 8.62 M | card 45 % 2795 MHz | round it, low in the air
+     7 ms  143/s  p95   10.7  slowest tenth    8.9 | script own 5.2 (waiting 6.9) page 8.04 browser 4.12 card 3.28 | 936 draws 6.52 M | card 65 % 2807 MHz | its rings from above
+   7.5 ms  133/s  p95     11  slowest tenth    9.9 | script own 5.9 (waiting 7.4) page 8.76 browser 4.31 card 2.19 | 1108 draws 8.00 M | card 44 % 2810 MHz | through an arch of the aqueduct
+   3.8 ms  263/s  p95    5.5  slowest tenth    5.1 | script own 3.5 (waiting 3.7) page 4.64 browser 2.65 card 2.72 | 583 draws 5.65 M | card 78 % 2797 MHz | the arches, close
+   6.7 ms  149/s  p95    9.6  slowest tenth    8.5 | script own 6.1 (waiting 6.6) page 7.94 browser 4.14 card 3.49 | 1125 draws 7.99 M | card 60 % 2800 MHz | the green on its rings
+   6.5 ms  154/s  p95    9.7  slowest tenth    8.1 | script own 5.9 (waiting 6.4) page 9.46 browser 4.17 card 3.05 | 1109 draws 7.48 M | card 55 % 2812 MHz | the sun behind its rings
+   6.6 ms  152/s  p95    8.7  slowest tenth    7.7 | script own 6.2 (waiting 6.5) page 7.7 browser 3.99 card 2.37 | 1053 draws 5.87 M | card 46 % 2799 MHz | the spire over the hub
+   6.4 ms  156/s  p95    7.9  slowest tenth    6.9 | script own 6 (waiting 6.3) page 7.49 browser 4.11 card 3.1 | 1160 draws 8.75 M | card 56 % 2807 MHz | skimming the roof
+   3.3 ms  303/s  p95    4.2  slowest tenth    3.6 | script own 3 (waiting 3.2) page 3.84 browser 1.93 card 1.68 | 472 draws 3.41 M | card 73 % 2782 MHz | where the water comes down
+   9.3 ms  108/s  p95   15.5  slowest tenth   12.9 | script own 6.8 (waiting 9.1) page 10.73 browser 4.93 card 3.2 | 1175 draws 7.96 M | card 52 % 2812 MHz | in along the road, low
+   7.3 ms  137/s  p95   11.9  slowest tenth    8.9 | script own 6.3 (waiting 7.2) page 8.94 browser 4.51 card 3.65 | 1216 draws 8.99 M | card 54 % 2803 MHz | rising before it
+   5.1 ms  196/s  p95    7.3  slowest tenth      6 | script own 4.5 (waiting 5) page 6.04 browser 3.14 card 2.76 | 772 draws 5.76 M | card 65 % 2805 MHz | along the arches
+   7.3 ms  137/s  p95   10.2  slowest tenth      8 | script own 6.5 (waiting 7.2) page 8.52 browser 4.4 card 3.43 | 1129 draws 6.69 M | card 57 % 2805 MHz | up the drive, through the Ring
+   5.6 ms  179/s  p95    8.8  slowest tenth    8.8 | script own 4.9 (waiting 5.5) page 6.78 browser 3.14 card 3.25 | 857 draws 5.16 M | card 71 % 2801 MHz | along the long pool
+   7.4 ms  135/s  p95   17.2  slowest tenth   17.5 | script own 6.1 (waiting 7.3) page 9.63 browser 4.63 card 3.5 | 1089 draws 6.86 M | card 47 % 2808 MHz | the three cars in the Ring
+t180-track-builder.exe was opened: stopped
+Error: Attempted to use detached Frame 'AF3AD1CA45F9EEA70C4BAFCC376CA56D'.
+    at CdpFrame.<anonymous> (file:///C:/consonance-scratch/.tools/node_modules/[4mpuppeteer-core[24m/lib/puppeteer/util/decorators.js:99:23)
+    at CdpPage.evaluate (file:///C:/consonance-scratch/.tools/node_modules/[4mpuppeteer-core[24m/lib/puppeteer/api/Page.js:809:39)
+    at spell (C:\consonance-scratch\e-d809-time-rec\consonance\benches\world\frame-times\shots.js:50:192)
+    at async one (C:\consonance-scratch\e-d809-time-rec\consonance\benches\world\frame-times\shots.js:62:57)
+    at async shots (C:\consonance-scratch\e-d809-time-rec\consonance\benches\world\frame-times\shots.js:64:174)
+ERROR: The process with PID 25336 (child process of PID 29216) could not be terminated.
+Reason: There is no running instance of the task.
+ERROR: The process with PID 13980 (child process of PID 29216) could not be terminated.
+Reason: There is no running instance of the task.
