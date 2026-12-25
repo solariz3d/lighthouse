@@ -2,7 +2,7 @@
 
 LAP: L406 — landing of his road network (graph L410)
 TIER: prove it (push, install) — seen at once: yes; cheap to undo: yes (the program before is kept)
-SPLIT: Harmonia lands when the app rings L410: five road seats joined and baked once by C, timed by E. It goes in after the speed work (L406) and never in the same install, so that a slower frame has one cause.
+SPLIT: Harmonia lands when the app rings L410: five road seats joined and baked once by C, timed by E. It goes into the one install of the night (his word, 01:46), by packet_l406_oneinstall_2026-12-25.md; E times it with and without the roads, so a slower frame still has its cause.
 
 **READ FIRST:** C:/Consonance/lighthouse/exo_memory/loop/map_l406_his_whole_network_2026-12-25.md whole; C:/Consonance/lighthouse/exo_memory/research/land_shaped_for_roads_2026-12-23.md, 49 to 135; then the hand-backs of `bake` and `drive`.
 

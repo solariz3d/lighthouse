@@ -1,0 +1,22 @@
+# Landing, the whole night in one install (Harmonia)
+
+LAP: L406 — landing of all of tonight in one build (graphs L406, L408, L410, L411)
+TIER: prove it (push, install) — seen at once: yes; cheap to undo: yes (the program before is kept)
+SPLIT: Harmonia alone. Each graph still rings you when it is done, and each has its own landing order; where one of those says when to install, this one goes before it.
+
+**His word, 12-25 01:46: "i can wait till its all in for the newest build".** So he opens the hub once, at the end, and everything is in it.
+
+1. **L407 (car sounds, lamps) goes to main now, as you were doing.** Its install may be left out if it costs you time; nobody waits for it.
+2. **As each graph rings: join it on one branch of yours,** in this order where two are there at once: L406 the speed work, L411 what every frame costs and each car its own start, L410 the roads with their one bake, L408 the builder's checks. After each join only the tests of the files it changed. Conflicts in `CHANGELOG.md` and `MAP.md` are yours; one in code goes back to the pane that wrote it.
+3. **The full suite once, on the last join; the scan; one push; one build; one install.** The rows that were red on 29eb311e are known by name from tonight and are not looked into again.
+4. **The clock:** what has not rung by 05:15 stays on its branch, by name. The suite begins by 05:30, the install is read back by 06:45, all is on GitHub by 07:30.
+5. **One commit of land, no more,** and no pushed file of 10 MB or over. `flood` on the joined land says `edge cells 0`.
+6. **One last look before you ring:** open the installed hub muted, with his real cars, once: it opens, a car sounds, a road on the rim stands. E's tables say what each piece cost; a frame that got longer is named with the piece that did it.
+7. Each mend stays its own commit, so that one can be taken out later without the rest.
+
+The slow pulse is dropped at his word: no figure of it, no sentence about it.
+
+**READ FIRST:** C:/Consonance/lighthouse/exo_memory/loop/map_l406_his_whole_network_2026-12-25.md whole; C:/Consonance/lighthouse/exo_memory/research/webgpu_loading_without_stops_2026-12-23.md, 5 and 6; then each graph's own landing order and hand-backs.
+
+SOURCES: C:/Consonance/lighthouse/exo_memory/loop/packet_l406_landing_2026-12-25.md, C:/Consonance/lighthouse/exo_memory/loop/packet_l410_landing_2026-12-25.md
+NEXT: Harmonia rings LIB when the one build is installed and read back, and the ring names what stayed on its branch

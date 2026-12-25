@@ -12,7 +12,7 @@ SPLIT: tonight, all at once. Speed (graph L406): E the trace, alone on the machi
 ## What must come out
 **Join O's `o-l406-steady`, P's `p-l406-first` and your `e-l406-second`, and time the hub as he will meet it:** first minute and idle loop, real cars, his window, today's installed 29eb311e by turns with the joined one.
 - The ten longest stops; the middle frame; the gate and the drive, which may not be slower.
-- **He tests this build himself on this laptop as soon as it is installed.** It is the one he waits for: it waits for no road and no other piece.
+- **He tests on this laptop, once, when all of tonight is in one build (01:46).** So there is time to take out a second and a third stop; hand on by 03:30.
 - A mend that gives nothing, or costs something elsewhere, comes out here, by name.
 - **Then the next list:** what is dearest now. He asked for many passes; the next one starts from it.
 

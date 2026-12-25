@@ -2,7 +2,7 @@
 
 LAP: L406 — starts: each car its own start (graph L411)
 TIER: check it — seen at once: yes; cheap to undo: yes
-SPLIT: B each car its own start, after the west rim. His road network (graph L410) and the speed work (graph L406) run beside it; nobody else touches the sound folder.
+SPLIT: B each car its own start, after the west rim; P what every frame costs, after the flat roads. His road network (graph L410) and the speed work (graph L406) run beside them; nobody else touches the sound folder.
 
 ## His words
 - **12-24 23:19:** "the sounds sound rlly goodf, but see, it shouldnt just be random sounds, evvery t-180 sounds sort of different, we take the synethesized sound that already exists for each car, then infer their startup noise from it, these sound rlly good already, but i want each car to sound like itself"
@@ -37,7 +37,7 @@ SPLIT: B each car its own start, after the west rim. His road network (graph L41
 Aim: 75 minutes. At the end of the time hand on what stands whole, with the rest named.
 
 ## How
-- Code: new worktree `C:/consonance-scratch/b-l406-starts`, branch `b-l406-starts`, from your own `b-l406-heard` (it stands on 29eb311e, main). Each mend its own commit.
+- Code: new worktree `C:/consonance-scratch/b-l406-starts`, branch `b-l406-starts`, from your own `b-l406-heard` (it stands on 29eb311e, tonight's base). Each mend its own commit.
 - Record: `C:/consonance-scratch/b-l405-rec`, branch `b-l406-rec`, where your last hand-back lies: go on with it. Commit before you hand on. Pictures and raw things: `C:/consonance-scratch/b-l406-out/`.
 - One look at what he will see and hear: the page itself, by its figures. No test is ordered; Harmonia runs the suite once.
 - **The machine:** look for `C:/Consonance/data/heavy-run.hold` with Glob before a batch of commands. While it stands E is timing: start no process, only Read, Edit and Write. Anything heavy, and every browser, goes through `node C:/Consonance/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program> <args>`, from your own checkout, ending by itself within 6 minutes. One browser of ours at a time; none while `tasklist` shows `t180-track-builder.exe` or `acs.exe` (never close them); not at 80 degrees or over on the card, then wait for under 70. Muted, titled `zz-headless-test`; `CONSONANCE_PUPPETEER=C:/Users/zackn/Downloads/always_returning_L/node_modules/puppeteer-core`.
