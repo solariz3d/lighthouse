@@ -1,9 +1,10 @@
-# A's carry (written 2026-12-24, D805 join; the older threads below are from 12-19 to 12-24)
+# A's carry (written 2026-12-24, D809 shade; the older threads below are from 12-19 to 12-24)
 
 Open the file before trusting a line here.
 
 ## Live threads
-- **D805 `join`, 12-24:** the world between, all on `a-d805-join`: `…/p-d805-join-A_2026-12-24.md`. The kit's shadows: `S.hold` while a place is made, or another's `kit.ready()` draws its pieces in the middle of the map. Open: the town's streets, the lookout and the gooseneck stops have the same gap; the Ring's low plants throw none. Scripts in `C:/consonance-scratch/a-d805-out/`: `look.sh`, `clear.mjs`, `shade.mjs`, `race.mjs`, `union.cjs`.
+- **D809 `shade`, 12-24:** seven places' shadows, `a-d809-shade` at 871bdf85: `…/p-d809-shade-A_2026-12-24.md`. Every place in `ORDER` passes `race.mjs <checkout> [names]` in `C:/consonance-scratch/a-d809-out/` (it belongs in a test of the kit). Open: the Ring's low plants throw none; nothing darkens the ground under wheels and posts.
+- **D805 `join`, 12-24:** the world between, all on `a-d805-join`: `…/p-d805-join-A_2026-12-24.md`. The kit's shadows: `S.hold` while a place is made, or another's `kit.ready()` draws its pieces in the middle of the map. Scripts in `C:/consonance-scratch/a-d805-out/`: `look.sh`, `clear.mjs`, `shade.mjs`, `union.cjs`.
 - **D801, 12-24: `kit`, `mine`, `power`,** green: `…/p-d801-power-A_2026-12-24.md`, `…/p-d801-mine-A_2026-12-24.md`, `…/p-d801-kit-A_2026-12-24.md`. No frame timed.
 - **D797 `lights`, green 12-24:** `…/p-d797-lights-A_2026-12-24.md`. Frame time not measured.
 - **D796 `finder`, green 12-24:** `…/p-d796-finder-A_2026-12-24.md`. Open: `swap` as a command that writes.
