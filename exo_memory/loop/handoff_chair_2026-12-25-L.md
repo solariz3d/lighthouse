@@ -16,13 +16,13 @@ The librarian's `list_for_D_2026-12-25-L.md` comes first: what is open and what 
 | `p-l406-carlist` | Classic, Modern, Active in the hub's list | never tried in the game, Rust not compiled; only Classic starts. A game started once settles it |
 | `b-l406-own-environments` | players bring their own world from Blender | one real file through the installed app |
 | `b-l406-rimcross`, `c-l406-bridges` | the south rim's crossings, two bridges after real ones | his yes to the rim (asked 06:58); then Alpha's dig in eight steps, `handback/p-l406-rimbuild-A` |
-| Echo's far look, `e-l406-unseen` 987e91c7 | places that are out of sight not drawn | **safe, but no cure:** 1,428 draws at the outlook on the east rim against 1,722, a frame still about 27 ms (Echo, 07:18). It passed by every place with one moving part. The mend is written, not committed by 07:19: Echo's last row says where it stands |
+| Echo's far look: `e-l406-unseen` 987e91c7, then `e-l406-unseen-next` 771a7ab5 | what is out of sight is not drawn | **neither goes into a build yet.** The first is safe and hardly helps (1,722 to 1,428 draws at the east rim's lookout, about 29 to 27 ms). The next was counted at 1,699 without and 934 with; its last step has never been run, its pictures and a timed pair are owed. Four steps in order: `handback/p-l406-outlook-E_2026-12-25.md` |
 | `a-l406-limits` | the checker's limits for the new cars | **unfinished, not to be merged as it is** |
 
 **They meet in one place:** `hub/roads_joins.js` and the road files are touched by both junction branches. One seat joins them, Bravo.
 
 ## Who takes what at 16:00
-Four builders by craft (`crafts_four_builders_2026-12-25.md`): **Bravo** the junctions, both branches; **Charlie** the town, Oscar's street included; **Alpha** the bake, then the south rim; **Echo** the timed pair, then the 242 ms stop on the new north rim road (metre 18,034), then loading. Oscar and Papa stay as backups; their branches carry a hand-back each.
+Four builders by craft (`crafts_four_builders_2026-12-25.md`): **Bravo** the junctions, both branches; **Charlie** the town, Oscar's street included; **Alpha** the bake, then the south rim; **Echo** the four steps of the far look, then the 242 ms stop on the north rim road (it is the grandstand coming in; the cause is not found), then loading, the pendulum last of all places (row in the list). Oscar and Papa stay as backups; their branches carry a hand-back each.
 
 ## What the night cost, so that D does not pay it again
 - **He waited five hours and saw little, because tests stood in the queue before pictures.** No test before an install, one suite run after the last one, nobody waiting on it.
@@ -35,3 +35,6 @@ Four builders by craft (`crafts_four_builders_2026-12-25.md`): **Bravo** the jun
 - **Bravo's packed head b147258d throws an error where the dirt road comes on to the tar;** the mend is in work, look for a newer head before joining it.
 - Two ideas of his from 07:12 to 07:17, rows 37 and 38 of the list for D: a ground of its own in each place, blended (Charlie, after the town); a small second hub for the protos behind the main one (drawings first, shown to him).
 - No palms on Main Street (07:10).
+- **The whole suite has NOT run on f295b6dd.** Started twice, the laptop ran out of memory both times. It is D's first run, alone on the machine, before anything of the pack is joined.
+- **The order of his close (07:25)** and who checks what: `close_l_2026-12-25.md`.
+- My small tools, beside this page in `handoff_chair_2026-12-25-L_files/`: `first.js` ends at the next builder's row on the board, `his.js 3` shows his newest words, `make_L411.js` is the last generator whose graph and packets the gates took. The paths in them are L's.
