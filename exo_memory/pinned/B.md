@@ -1,4 +1,24 @@
-# B's carry (2026-12-25, 02:25, on L)
+# B's carry (2026-12-25, 05:00, on L)
+
+**FIRST ON D, in this order (chair, 12-25 06:03). Own environments, `b-l406-own-environments` 623a508f; nothing new before 1 has run:**
+1. **The real app:** its file window, Add environment, Add object, Rename, Remove, then close it and open it again: do the environment, its objects and a saved track come back? `environment_add` and `environment_write` (`src-tauri/src/environments.rs`) have never run in it and have no test of their own.
+2. **Size:** a third handle on the ring. `size` is in the data, and `placed` in `app/core/objects.js` and the ground's sums reckon with it already.
+3. **A `.blend` picked as it is.** His: "most creators prob use blender". `src-tauri/src/blender.rs` finds Blender and runs it with no window; run it with the file's scripts off, and export with Apply Modifiers on, so that mirror and array come along (that they are left out otherwise I have not tried). What comes out goes through `environmentfile.js` like any other. No Blender here: say so, and how to export.
+4. **Changing an environment changes it for every track drawn there.** Say it on the screen at that moment, with how many tracks (`tracksIn`), not only afterwards.
+5. **Bench:** `steps` (the ground in its level steps) into the picture job of `world/land-from-above`; it is `rimsouth/steps.cjs` in L's scratch.
+Every `C:/consonance-scratch` path below is on L only.
+
+**Own environments and Objects: built, not joined, he has not judged them.** `b-l406-own-environments` 623a508f. Hand-backs: `p-l406-own-environments-B`, `p-l406-pieces-B` (2026-12-25). What to turn if he speaks:
+- The light or the sky over a brought in scene: `app/preview/ownworld.js` skyPicture, the sun's 3.4, environmentIntensity 0.42. The plain ground's colour: `flat` there.
+- How a thing is taken hold of, or from what width it counts as ground: `app/core/objects.js` thingAt, LAND. Its words and buttons: `draw` there.
+- What a file may be: `app/core/environmentfile.js`, the limits at its head.
+**The rim road's south: a line, nothing dug,** waits for his yes on places 3, 6, 9, 10. Newest: `b-l406-rimcross` 8c5e7ae7 (both bridges straight, `p-l406-crossings-B`), over `b-l406-rimsouth` 0870e65e. **The square junction** waits for his eyes: ccd9918a.
+**Before a browser:** `sh C:/consonance-scratch/b-l406-out/browser.sh "<what>" <program>`: it stops by itself while the hold stands or his app or game is open.
+
+**L406 environments: handed back.** `b-l406-environments` 36303945, must land with E's line in `app/preview/index.js` (`worldHere`). The rows: `app/core/environments.js`. The desert is on only where `%APPDATA%/com.solariz3d.t180-track-builder/environments.json` holds `["desert"]`, no byte-order mark. If he does not see the list: that file first. The first view from high up is E's. The junction table is C's now, my lines in `C:/consonance-scratch/b-l406-out/meetings/lines_B.md`.
+
+**L406 square: one junction built whole, waits for his eyes.** Code `b-l406-square` (in `b-l406-west`, its baked land uncommitted there); page `C:/consonance-scratch/b-l406-out/square/index.html`; hand-back `handback/p-l406-square-B_2026-12-25.md`, row 6 is what the next 36 need. All in `hub/roads_square.js`: corner `r` in SQUARES, WIDER and OPENS the flare, STOP and DASHES the paint, SWEPT how far the sand is kept off. Pictures: `b-l406-out/sq_eyes.sh <checkout> <out>`, with CONSONANCE_PUPPETEER set.
+**The sound page's list:** `b-l406-soundpage` 5703d1e0, for D.
 
 **L411 starts: each car its own start.** Code `b-l406-starts`, its words `b-l406-words` ea0a9fa8 (Rust, one clause). Hand-back: `handback/p-l406-starts-B_2026-12-25.md`. His ear has not judged it: `C:/consonance-scratch/b-l406-out/starts/index.html`. All of it stands in `app/home/world/sound/start.js`. What to turn if he speaks:
 - One start too long or too short: `turn`, `row`, `wind`, `apart`, `climb`, `gap` in `planOf`. The knock too loud: `pop` there. A squeeze too soft: `depth`.
