@@ -19,28 +19,26 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Re-registering re-delivers every root: ring the root panes a HOLD first. A replan by dispatch beats it when some nodes are green. A widening on the board does not reach the scope gate.
 - Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
-
-## State, 12-24 22:50 D (he is back since 22:33, his words are with the librarian; the board before this)
-- **The day's order is done:** loop/map_the_world_between_2026-12-24.md. D798 to D813 are in; the last install 22:43, T-180 main 29eb311e, room main c076c484e. No graph runs.
-- **The cars are v0.13 and CSP 0.3.1 on D.** After his first look (23:08): speed is first, map_speed_night; the new cars are silent in the hub (Vorbis banks); then the builder reckons with downforce 200, the new cars have 150. All L's tonight: handoff_chair_2026-12-24-D.
-- **Assetto: YES,** the gate 2.7 on its line of 2.7. D813, the size, is known: over our own guess of 2 M triangles, mostly the places; only a run in the game says. Next is step 2, the run (map_first_assetto_test, "Added 22:20"); code on `p-d813-size`. His permission of 13:31 holds only while he is away.
-- **D812, he draws his track in the world, is installed.** Not yet seen in the app's own window; the solar tower was once gone for 5 s while it loaded. The track is his: nobody draws it. A branch with main merged in goes red on scope (CHANGELOG.md): join main in a local commit.
-- **A graph lap takes no `dispatched` row:** the graph moves it; a board row is enough.
-- The second drive on the main road, 4.6 → 8.9 ms (one pair): not read again yet; `e-d811-out/runs.sh`, 12 minutes of holds, first timing next.
-- **C: 60 GB free at 22:46, the limit itself:** no new worktree; reuse landed ones with a new branch.
-- His ears' page for the music: b-d804-out/ears/index.html.
-- **His PC (his 13:30), when he is away:** `node C:/consonance-scratch/main-day/pcwatch.cjs` as a background job; it ends when a limit is passed. It ended 22:46 on the disk and was not started again: he is back and nothing of ours runs. `live.cjs` beside it shows who moves.
-- Packets: head line `LAP: D765 — <piece> (graph D<n>)` (LAP.md:11); commit by literal paths.
+- **No test before an install; one suite run a night, after the last install** (his 05:32, change_l406_no_test_before_install). **Real things first** (his 06:05): photograph open before the first shape, no finishing before his yes. **Place, then kind, then shape** (his 06:32).
+- An order that names a detail I guessed gets a "do what the real one does" (Bravo, stripes at Arches, 12-25). A figure I pass on is asked for its instrument first: I sent him "rock" and "290 m", both wrong.
+- **Read my own unsent packets at every close:** the town's order lay from 01:20 to 06:47 and nobody had it. "Nothing new begins" with seats idle and an hour left was wrong; he said so.
+- A graph lap takes no `dispatched` row. A piece without a graph: `LAP: L406 — <piece> (no graph)`, a mark on the board ("TOWN L406:"), then raise_pull; my watcher ends on the mark. NEXT needs the word "when".
 - After a pass has rung, a green node handed on again does not ring her: a fresh graph, one small node on the join's commit.
-- **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for (`.dds`), and any config (`src-tauri/tauri.conf.json`): all four scope reds of 12-24 were my short lists. **`verdict` goes in land_gates,** or a HOLD rings as passed. Extra nodes go in BEFORE the last sink hands on.
-- L's branches (l-l405/*) never go to the public repo.
-- His 07:09: the look goes over to Assetto too, "just both good": put it in the shapes and pictures.
-- **Orders make the test creep (his 03:30):** no test named, one look, aim within 30 minutes or split; Harmonia runs the suite once. Pictures name the bench `world/map-stills`; no loose shoot script (his 05:44, 05:50).
-- An inject cuts a busy pane's turn. After a graph delivery or a fresh start, none until the pane has written a row of its own (the Esc puts the packet back in its box): look at the board first.
-- After an order, look at the pane's box. Packet form the gates take: `LAP: L405 — <node>`, one TIER word, a SPLIT that names panes, a research file in READ FIRST (or the exact line "READ FIRST: no research found — searched: …"); commit by plain paths.
-- Swarm is on (his 12-23): I name each pane's helpers. No browser of ours while t180-track-builder.exe or "T-180 hub preview.exe" is open. Flights with `--car-draws 30` at his full window. His D screen: 360 Hz, 2.8 ms a frame; L: 240 Hz, 4.2 ms.
-- T-180 never gets the old land files in its past: one commit of land, or the private bundle.
-- **In a timing hold run no shell, not even a small one** (I broke it three times 12-24). Look with Read/Glob first, in a turn of its own.
+- **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for, any config. **`verdict` goes in land_gates.** Extra nodes go in BEFORE the last sink hands on. A branch with main merged in goes red on scope: join main in a local commit.
+- An inject cuts a busy pane's turn. After a graph delivery or a fresh start, none until the pane has written a row of its own.
+- **Orders make the test creep (his 03:30):** no test named, one look, split. Pictures name the bench `world/map-stills`. Swarm OFF since 12-25 (usage). No browser while HIS builder or game is open; look at the exe's path first, Harmonia's own look runs from scratch (`r-l406-out\look-*`).
+- T-180 never gets the old land files in its past: one commit of land, or the private bundle. L's branches never go to the public repo.
+- **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
+- His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
+
+## State, 12-25 07:06 L (the close; the handoff is loop/handoff_chair_2026-12-25-L.md)
+- **Third build installed on L 06:55 and on GitHub:** T-180 main f295b6dd. The suite runs on it once (Harmonia); its reds are D's.
+- **For D, in this order:** loop/list_for_D_2026-12-25-L.md (the librarian's), its first paragraph first; loop/bundle_l406_2026-12-25.md is the pack: every branch and scratch folder.
+- **From 16:00 four builders by craft** (loop/crafts_four_builders_2026-12-25.md): Bravo roads, Charlie shapes and town, Alpha land and mechanics, Echo speed. Oscar and Papa on the bench; the Well is theirs.
+- **Waits for his word:** the whole south rim with both bridges (asked 06:58), tunnel or cut at 6; where he stops on the north rim; the ragged sand edge of every road; the protos' area.
+- The town: his bar is the photograph (07:03, change_l406_town_detail). First the saloon, one front, shown to him.
+- L408 (A's checker for the new cars) stays open; `a-l406-limits` is UNFINISHED, never merged as it is.
+- Assetto step 2 is D's, on his word that he is away; the game open once also settles Modern and Active (p-l406-carlist).
 
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The curved ramp: in D792. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
