@@ -1,0 +1,39 @@
+{
+ "lap": "D829",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "8c666d186c18ab016452684a19b35ffa30ae995f",
+  "C:/Users/nname/Desktop/lighthouse": "1ea6b877dd8cffdb10826b1b0c21bbbca660545c"
+ },
+ "nodes": [
+  {
+   "id": "sand",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d829_sand_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d829-sand-A_2026-12-25.md",
+   "allow": [
+    "app/home/world/hub/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d829-*",
+    "exo_memory/handback/p-d829-*/**/*.js*",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md",
+    "consonance/benches/world/film/*.js",
+    "consonance/benches/world/film/*.json",
+    "consonance/benches/world/map-stills/*.js",
+    "consonance/benches/world/map-stills/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

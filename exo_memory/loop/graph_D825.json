@@ -1,0 +1,33 @@
+{
+ "lap": "D825",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "564f0cf4b6add471cc3b36cfb684c27d49ca0f3c"
+ },
+ "nodes": [
+  {
+   "id": "bench",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d825_bench_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d825-bench-E_2026-12-25.md",
+   "allow": [
+    "consonance/benches/world/clean-joints/*.js",
+    "consonance/benches/world/clean-joints/*.json",
+    "consonance/benches/world/clean-joints/**/*.js",
+    "exo_memory/handback/p-d825-*",
+    "exo_memory/handback/p-d825-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

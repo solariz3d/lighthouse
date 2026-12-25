@@ -1,0 +1,37 @@
+{
+ "lap": "D824",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "2e224d00de4bbc6ed1ec7500453f17adfa2617f2",
+  "C:/Users/nname/Desktop/lighthouse": "564f0cf4b6add471cc3b36cfb684c27d49ca0f3c"
+ },
+ "nodes": [
+  {
+   "id": "notch",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d824_notch_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d824-notch-C_2026-12-25.md",
+   "allow": [
+    "tools/blender/rim_bridges/*.py",
+    "tools/blender/*.py",
+    "app/home/world/assets/rim_bridges/*.glb",
+    "app/home/world/areas/rim_bridges/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d824-*",
+    "exo_memory/handback/p-d824-*/**/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
