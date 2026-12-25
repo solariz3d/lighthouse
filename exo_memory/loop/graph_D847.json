@@ -1,0 +1,69 @@
+{
+ "lap": "D847",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "1e42c2bf6bbfd71cccb05d8f72bd1d10af6c2104",
+  "C:/Users/nname/Desktop/lighthouse": "d968de2c843eb89d1aa242a4b2198dc5ccdf78a3"
+ },
+ "nodes": [
+  {
+   "id": "steer",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d847_steer_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d847-steer-B_2026-12-25.md",
+   "allow": [
+    "app/home/*.js",
+    "app/home/drive/*.js",
+    "app/home/drive/*.css",
+    "app/home/*.css",
+    "src-tauri/src/*.rs",
+    "app/test/*.js",
+    "test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d847-steer*",
+    "exo_memory/handback/p-d847-steer*/**/*.js*",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "sound",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d847_sound_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d847-sound-C_2026-12-25.md",
+   "allow": [
+    "app/home/world/sound/*.js",
+    "app/home/world/sound/**/*.ogg",
+    "app/home/world/sound/**/*.txt",
+    "app/home/world/sound/**/*.json",
+    "app/home/world/sound/**/*.js",
+    "app/home/world/assets/**/*.ogg",
+    "app/home/world/assets/**/*.txt",
+    "app/home/world/*.js",
+    "app/settings.js",
+    "app/index.html",
+    "app/test/*.js",
+    "*NOTICE*",
+    "THIRD*",
+    "CREDITS*",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d847-sound*",
+    "exo_memory/handback/p-d847-sound*/**/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
