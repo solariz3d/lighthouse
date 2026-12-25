@@ -30,3 +30,5 @@ Which road has which rank, and the 300 m. The rim road as an artery is my readin
 
 ## Absent
 No picture of the far roads was looked at for this. No figure for the cost; it is one number along the road.
+
+**06:26: how much is ruled anew, half as bad at the worst: `change_l406_weathered_not_abandoned_2026-12-25.md`.**
