@@ -157,12 +157,13 @@ const choose = async (page, car, turned) => {
     if (W.chosen() !== i) return false; W.turn(-a * Math.PI / 180); while ((W.moving() || !W.mapSide(i).sharp) && performance.now() < end) await new Promise((r) => requestAnimationFrame(r)); return true; }, car - 1, turned);
   if (!ok) throw T.refuse(`car ${car} could not be chosen in this hub`); };
 
-// two checkouts, the same views, pixel for pixel (same.js). Nothing asked for: every fixed camera, by day and night, and the flight
-function sameAs({ inputs, root, cars, body, out, log }) {
+// two checkouts, the same views, pixel for pixel (same.js). Nothing asked for: every fixed camera, by day and night, and the flight. Eyes of one's own go with places, or alone
+async function sameAs({ inputs, root, cars, body, out, log }) {
   if (!root) throw T.refuse('same compares two checkouts: give checkout, the new one, as well');
   if (!(cars > 0)) throw T.refuse('cars is a number above 0');
-  const words = T.list(inputs.places), rest = words.filter((w) => w !== 'flight'), ALL = allOf(idleOf(root)), places = rest.length ? pick(rest.join(','), ALL) : words.length ? [] : [...HUB, ...PLACES];
-  return require('./same.js').run({ root, was: path.resolve(inputs.same), places, flight: !words.length || words.includes('flight'), lights: lightsOf(inputs.lights === 'noon' && !words.length ? 'noon,night' : inputs.lights), plant: inputs.plant || '', cars, body, inject: body === 'car' ? standin.inject : () => '', LIGHTS, GATE, PX, poseFor, out, log });
+  const words = T.list(inputs.places), rest = words.filter((w) => w !== 'flight'), ALL = allOf(idleOf(root)), eyes = await eyesOf(inputs.eyes, inputs.roads ? path.resolve(inputs.roads) : root), places = [...(rest.length ? pick(rest.join(','), ALL) : words.length || eyes.length ? [] : [...HUB, ...PLACES]), ...eyes];
+  for (const e of eyes) if (ALL.some((p) => p.name.toLowerCase() === e.name.toLowerCase())) throw T.refuse(`there is a fixed camera called ${e.name}; give the eye another name`);
+  return require('./same.js').run({ root, was: path.resolve(inputs.same), places, flight: (!words.length && !eyes.length) || words.includes('flight'), lights: lightsOf(inputs.lights === 'noon' && !words.length && !eyes.length ? 'noon,night' : inputs.lights), plant: inputs.plant || '', cars, body, inject: body === 'car' ? standin.inject : () => '', LIGHTS, GATE, PX, poseFor, out, log });
 }
 
 async function run({ inputs, out, log }) {
@@ -170,7 +171,7 @@ async function run({ inputs, out, log }) {
   const when = { ...LIGHTS }, lights = lightsOf(inputs.lights, when), against = inputs.against ? path.resolve(inputs.against) : ''; let t0 = Date.now();
   if (root && !isHub(root)) throw T.refuse(root + ' is not a T-180 checkout: no app/home/world there');
   if (!['car', 'box'].includes(body)) throw T.refuse('body is car or box');
-  const some = inputs.areas || 'all'; if (inputs.same && (inputs.eyes || inputs.before || some !== 'all' || lights.some((l) => !LIGHTS[l]))) throw T.refuse('same goes by the fixed cameras, the four lights and all areas: leave out eyes, before, areas and dates, or take same away');
+  const some = inputs.areas || 'all'; if (inputs.same && (inputs.before || some !== 'all' || lights.some((l) => !LIGHTS[l]))) throw T.refuse('same goes by the four lights and all areas: leave out before, areas and dates, or take same away');
   if (inputs.same) return sameAs({ inputs, root, cars, body, out, log });
   if (inputs.plant) throw T.refuse('plant goes with same: it is the change that same has to find');
   const old = inputs.before ? path.resolve(inputs.before) : '';

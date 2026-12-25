@@ -1,0 +1,6 @@
+mend: 2560x1440 at 2026-12-21T12:00:00, 14 installed cars, drawn at 2560x1440; open in 178.8 s
+  gate: median 4.8 p95 9 longest 39.6; lows 1% 14.53 (69/s) 0.1% 39.6 (25/s); script own 2.6 (with waiting 4.7, tick 0), card 5.23, browser 7.53: card; halves 4.8,4.8; 501 draws, 4.65 M; card load 90 % at 2766
+  hub: median 8 p95 11.6 longest 25.1; lows 1% 17.03 (59/s) 0.1% 25.1 (40/s); script own 5.6 (with waiting 7.8, tick 0), card 9.44, browser 11.54: card; halves 8,8; 669 draws, 5.41 M; card load 99 % at 2777
+  drive: median 6.8 p95 12.7 longest 48.9; lows 1% 26.14 (38/s) 0.1% 48.9 (20/s); script own 4.5 (with waiting 6.5, tick 0), card 8.07, browser 10.74: card; halves 6.7,6.9; 996 draws, 5.97 M; card load 81 % at 2775
+  memory, open: page 2768 MB (its card 0), drawing process 6044 MB, card held by it 2990 MB, whole card 6671 MB; script heap 1930, pictures 1092, shapes 50
+  memory, end:  page 2792 MB (its card 0), drawing process 6121 MB, card held by it 3025 MB, whole card 6714 MB; script heap 1948

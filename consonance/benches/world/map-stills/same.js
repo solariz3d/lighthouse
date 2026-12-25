@@ -147,7 +147,7 @@ async function run({ root, was, places, lights, flight, plant, cars, body, injec
   for (const r of [root, was]) if (!isHub(r)) throw T.refuse(r + ' is not a T-180 checkout: no app/home/world there');
   if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'same pictures ' + path.basename(root));
   const t0 = Date.now(), took = () => ((Date.now() - t0) / 1000).toFixed(0) + ' s', faults = [], views = {}, common = { places, lights, flight, cars, inject, LIGHTS, GATE, PX, poseFor, log, faults }; let hub = null;
-  const kept = keptAt(was, { places: places.map((p) => p.name), lights, flight, cars, body, PX }), dir = kept || path.join(out, 'old-pictures'), file = (d, view) => path.join(d, view + '.rgb'), list = (d) => path.join(d, 'pass.json');
+  const kept = keptAt(was, { places: places.map((p) => (p.eye ? [p.name, p.eye, p.at, p.lens] : p.name)), lights, flight, cars, body, PX }), dir = kept || path.join(out, 'old-pictures'), file = (d, view) => path.join(d, view + '.rgb'), list = (d) => path.join(d, 'pass.json');
   let timer = null; const end = new Promise((_, no) => { timer = setTimeout(() => no(new Error('not done in 5 min 30 s. ' + (fs.existsSync(list(dir)) && kept ? 'The old pictures are kept: ask the same again and only the new checkout is opened' : 'Ask for fewer places'))), 330000); });
   try {
     await Promise.race([end, (async () => {
