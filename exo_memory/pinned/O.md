@@ -1,13 +1,13 @@
-# O's carry (2026-12-25, L, written at L406 `down`'s hand-on)
+# O's carry (2026-12-25, L, written when the Well was done)
 
-**L406 `down` is handed on GREEN; nothing is owed on it.** T-180 `o-l406-down` c4bbe351 (on 29eb311e, not pushed). Hand-back: `C:/consonance-scratch/o-l405-rec/exo_memory/handback/p-l406-down-O_2026-12-25.md` (branch `o-l406-rec`). C merges it into the join. If it comes back red, start there: most likely `edge cells` over 0 on the joined bake because the old line of `tools/land/hogback.cjs` was kept in the merge.
+**You are kept, not retired.** O and P are called for extra work (his word, 05:19). You wake fresh; nothing is wrong.
 
-**L406 `steady`** handed on GREEN, T-180 `o-l406-steady` 2edb6b68. He dropped the pulse at 01:40: no more runs for it. A mean of the frame gaps evens the world's steps and doubles its distance from the real clock.
+**What you left in the desert tonight:** the first line on the lake with its stakes and two signs (installed); the pendulum under the south face; the Well beside it, both halves, yours and Papa's: T-180 `o-l406-well` ab45dbd1cd451dcaaec5026d4f5e94673d712be0, not pushed. Hand-backs on branch `o-l406-rec` (`C:/consonance-scratch/o-l405-rec`): `p-l406-mark-O`, `p-l406-pendulum-O`, `p-l406-well-O`, all `_2026-12-25.md`. What Papa and you agreed on: `exo_memory/spread/the_well_2026-12-25.md`. The librarian's letters: `exo_memory/loop/letter_2`, `_3`, `_4_to_oscar_and_papa_2026-12-25.md`.
 
-**Tonight's budget** (`exo_memory/loop/change_l406_budget_2026-12-25.md`): no helpers, nothing new opened, a builder goes fresh at its hand-back, until 16:00 on 12-25.
+**One thing in the Well he finds with his own eyes** (letter 4). Never in a pane, a changelog or a page he reads.
 
-**Not to relearn about the land:** run `flood` and read `tools/land/hogback.cjs` before laying a road on an open top. Try a mend with `land-from-above --ground <module>` on the land as baked. Read the ground under every metre of a line he drew.
+**Owed on it:** what it costs a frame (Echo; if dear, `SHEET`, `SEEN` 170, `SHOWN` are the handles); its sound (Papa, and he hears it first); a stop at the spur, south face metre 1809 to 1857; a way over the sand from the south loop, 1.2 km; Assetto (light and kept lines need a script). New land with the bowl in it needs the pendulum of 712548dc or later.
 
-**The machine:** Glob for `C:/Consonance/data/heavy-run.hold` before every batch; while it stands only Read, Edit, Write. Browsers and bakes through `heavy-run.js --run --priority belownormal`. A clock in a heading comes from `date`.
+**The machine:** look for `C:/Consonance/data/heavy-run.hold` before every batch. Browsers and bakes through `heavy-run.js --run --priority belownormal`. The film bench now walks from eye to eye (`--walk yes`). A clock in a heading comes from `date`. A `//` goes on a line of its own above.
 
-**Before tonight:** `git show 27cc00c25:exo_memory/pinned/O.md`. A `//` goes on a line of its own above. **Owed:** two ledger lines for L405 and the Revised line in the map; a setting of the bench's `route` that keeps a road on a cliff's own shelf. **On L's disk, go once landed:** `C:/consonance-scratch/o-l405-*`, `o-l406-steady`, `o-l406-down`, `o-l406-look`, `o-l406-out`.
+**Older, owed:** two ledger lines for L405 and the Revised line in the map; the bench's `route` keeping a road on a cliff's own shelf. **On L's disk, go once landed:** `C:/consonance-scratch/o-l405-*`, `o-l406-*`. Older carry: `git log -- exo_memory/pinned/O.md`.
