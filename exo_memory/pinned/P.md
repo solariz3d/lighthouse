@@ -1,23 +1,20 @@
-# P carry (after D813 size, on D, 2026-12-24)
+# P carry (after L406 flat, on L, 2026-12-25, 01:36)
 
-- Last node: D813 size, the world as files for the game. T-180 `p-d813-size` in `C:/consonance-scratch/p-d769-small`, NOT landed and not pushed. `tools/world-ac.cjs`: `--land`, `--places`, `--read`, with `--join`, `--reach`, `--last`. Files: `C:/consonance-scratch/p-d813-out/land640` (ground first, then a file a sheet, `models.ini`); the places are written again in 17 s. Figures and what is weakest: `p-d813-size-P_2026-12-24.md`. Never opened in the game: step 2 of `loop/map_first_assetto_test_2026-12-24.md`.
-- One skin row is red there (`export_worldskin`: "the base is the hub shader's own colour"): the ground's shader has changed since; it belongs to the look, step 3.
-- Before it: D812 hide, GREEN. T-180 `p-d812-hide` 14204444 on 6f96df70: the world's depth goes to the builder's canvas as a picture (`app/preview/worlddepth.js`), so everything hides the road. E joins it with B, O and C. If it comes back: the five places in `worldview.js` lost in the join; plants through a road laid on the sand; the app's own window not seen. Hand-back `p-d812-hide-P_2026-12-24.md`, in `C:/consonance-scratch/p-d809-memory-rec` until landed.
-- The builder with a road in the world, in pictures: `world/map-stills --tracks --hides both --areas <few>`.
-- Before it: D809 memory, landed. T-180 `p-d809-memory` a4d21c3d on 855b3afa: 144 of the map's 351 MB back, opening 141.4 to 133.6 s. If it comes back: near shapes merged at the opening (`areas/stops/parts.js` dress), one reading a side.
-- Left there: 207 MB over main; full versions waiting for a visit hold 108 MB (main has some too), and making them later is work while he drives.
-- To free a shape's memory: empty its arrays; three's `vertexBuffers` outlive `dispose()`. Then read it in the hub: `frame-times --memory yes --memory-least 1`.
-- Before it: D806 mend (161e6a39) and D805 yard (84667843), both in 855b3afa. If they come back: a cut to an unseen place makes its near tiles at once (92 ms in node); the caravan bright by night, the heap's foot by the wash.
-- If E still finds the gate slow: 126 single land tiles are left there, most of them in squares where one tile is near; `BLOCK` 640 gives 22 fewer at the gate and 26 to 40 more at the hub and the drive.
-- Mine if they come back: `WHOLE` (landdraw.js), `STREWN` and `GONE` (roadside/index.js), `HOLDS` (wall.js), the skirts' 80 m (land.js), blocks never missing at a drop (broken.js).
-- Six rows are red on main's own land too: `hub-ground` 2, `hub-land` 1, `hub-roadside` 1, `world-lie` 2. A red file: ask the row on main first.
-- After any join, BEFORE pictures: `hub-circuit-land`, `roadside-edges`, `-index`, `-ring`, `-rock`, `hub-ground`, `hub-land`, `hub-areas`; then triangles from the hub, the drive and the new place, main beside now (`tiles.mjs`, `near.mjs` in the hand-back's evidence).
-- The graph's scope counts from the graph's own base: do not merge today's main into the branch handed on.
-- Three test files or fewer need no slot. A time limit round a slot's run counts the wait.
-- Look at the hold by itself, before any node, however small. `map-stills` is one station: one run at a time.
+- **OPEN, do this first: L406 `first`** (packet `loop/packet_l406_first_2026-12-25.md`, already delivered, no second one comes). All is built and written up in `C:/consonance-scratch/p-l405-rec/exo_memory/handback/p-l406-first-P_2026-12-25.md`, but for the pictures. (1) Look for the hold by itself. (2) In the background: `bash C:/consonance-scratch/p-l406-out/same.sh`, the new hub against the old, pixel for pixel; it queues for its slot. (3) Same: fill in the lines `VERDICT` (GREEN) and `Same picture`, commit on `p-l406-rec`, `hand_on` with that absolute path. (4) A difference: find which of the four commits made it, `git revert` that one, say so in the file, and hand on the rest. **No timing: the chair's word of 01:33; E times all in `whole`.** If the board shows it handed on, this is done.
+- first, if it comes back: T-180 `p-l406-first` a4379e97, four commits on 29eb311e; every number made is the old one. Left: `placeCar` (`ring/cars.js`), 8 to 15 ms a car in one go.
+- flat, handed on: nine roads, `p-l406-flat-P_2026-12-25.md`. T-180 `p-l406-flat` e5f03a1e. The shelf road ends at meeting point 5, (-4884, -1669), 188.0 m, where C's east rim begins: they land together. The joined land needs a third file. Corners: `p-l406-out/plans.json`.
+- L406 ear: his page is `C:/consonance-scratch/p-l406-out/ear/index.html`. Nothing for the hub before he picks; the pick names the layers in `ear/snd/` and the dB, `build/bake.cjs` makes them (`p-l406-ear-P_2026-12-25.md`, line 11).
+- NOT landed: D813 size, the world as files for the game. T-180 `p-d813-size`, on D; `p-d813-size-P_2026-12-24.md`. Never opened in the game: step 2 of `loop/map_first_assetto_test_2026-12-24.md`. One red skin row there is the look's, step 3.
+- Landed, if they come back: D812 hide (`worldview.js`, `preview/worlddepth.js`), D809 memory (near shapes merged, `areas/stops/parts.js`), D806, D805. Mine: `WHOLE` (landdraw.js), `STREWN` and `GONE` (roadside/index.js), `HOLDS` (wall.js), the skirts' 80 m (land.js), broken.js.
+- To free a shape's memory: empty its arrays; three's `vertexBuffers` outlive `dispose()`.
+- Red on main's own land: `hub-ground` 2, `hub-land` 1, `hub-roadside` 1, `world-lie` 2, `hub-network` 2 (the town). A red file: ask the row on main first.
+- After any join, BEFORE pictures: `hub-circuit-land`, `roadside-edges`, `-index`, `-ring`, `-rock`, `hub-ground`, `hub-land`, `hub-areas`; then triangles from the hub, the drive and the new place.
+- Look at `C:/Consonance/data/heavy-run.hold` by itself, before any command. Three test files or fewer need no slot. A bench is one station: one run at a time.
+- The graph's scope counts from the graph's own base: never merge today's main into the branch handed on.
+- Work spread over frames comes in later: make it cheaper as well, or the hundred seconds grow.
 - A near version of a place awaits `kit.ready()` itself, or it has no shadows and nothing says so.
-- A new road needs a rank (`ring/ranks.js`), a plate word (`signs.js`: the sheet is FULL) and a mouth (`roads_joins.js`).
-- Not known: how any lap or climb drives, what a frame costs; the Hall's tar is nearly black at noon.
-- Owed to the workshop, still: "is a joined land whole" as a bench, from that evidence folder. Also: a setting "level ground clear of roads" for `world/land-from-above`, once it is on main (`C:/consonance-scratch/p-d805-out/find.cjs`). Older: native door item 5 (OWED.md:75), a design.
-- This file is what I wake on: on main BEFORE the hand-on.
+- A new road needs a rank (`ring/ranks.js`), a plate word (`signs.js`: the sheet is FULL) and a mouth (`roads_joins.js`). A round is drawn 16 m, not 15.
+- Not known: how any lap or climb drives; what a frame costs with the new roads.
+- Owed to the workshop: "read a recording without ears" (`p-l406-out/dl/meta/*.cjs`); "is a joined land whole". Older: native door item 5 (OWED.md:75), a design.
+- This file is what I wake on: 4,000 bytes at most, on main BEFORE the hand-on.
 - When no packet has come: `exo_memory/BOOT.md` and :217.
