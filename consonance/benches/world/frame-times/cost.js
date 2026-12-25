@@ -36,7 +36,7 @@ const OPENINGS = [
 const EVERY = 5, WARM = 6;   // a row with nothing switched off after this many others; pairs taken and thrown away at the head of each row
 
 /* Runs in the page once the hub is whole. Leaves window.__sheet: go(pose, limit), list(), row(id, { n, warm, ms }), frame(), calibrate(ms, n). */
-async function install({ served }) {
+async function install({ served, flags = [], only = false }) {
   const W = window.__W, D = window.__desert || {}, R = W.renderer, cam = W.camera, DT = 1 / 120;
   const raf = () => new Promise((r) => requestAnimationFrame(() => r()));
   const S = window.__sheet = { pose: null, script: 0, card: false, burn: null, count: 0 };
@@ -117,6 +117,9 @@ async function install({ served }) {
   add('field-plain', 'the mirror field', plain(/^heliostat/, /^heliostat-(glass|slab)$/), 'its glass could not be made plain');
   add('rows-off', 'the solar farm\'s rows', hide(/^tracker-rows$/));
   add('rows-plain', 'the solar farm\'s rows', plain(/^tracker-rows$/, /^solarfarm-(glass|sheet)/), 'its glass could not be made plain');
+  // switches the checkout reads for itself, as window.__off.<name>: each is a row
+  if (only) SW.length = 0;
+  for (const f of flags) add('flag-' + f, 'the checkout\'s own switch: ' + f, () => flag((b) => { window.__off[f] = b; }));
   S.list = () => SW.map((s) => ({ id: s.id, what: s.what, why: s.why }));
 
   // ---- the planted costs: a wait in script; on the card a square filled by a long sum, as many times round as the wall clock says makes the size asked ----
@@ -161,7 +164,7 @@ async function open(root, inputs, patches) {
     const applied = hub.applied();
     if (patches.some((p) => !applied.includes(p.id))) { await hub.close(); return { missing: 'this hub has no such line to change' }; }
     await hub.page.evaluate(async () => { const W = window.__W, D = window.__desert; await Promise.all([W.sharpDone, W.looksWarm]); if (D && D.areas && D.areas.settled) await D.areas.settled(); });
-    return { hub, page: hub.page, how: await hub.page.evaluate(install, { served: applied }) };
+    return { hub, page: hub.page, how: await hub.page.evaluate(install, { served: applied, flags: list(inputs.flags || ''), only: inputs['flags-only'] === 'yes' }) };
   } catch (e) { await hub.close(); throw e; }
 }
 

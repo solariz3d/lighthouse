@@ -29,6 +29,18 @@
     "places": { "what": "where the sheet holds the camera, with commas: hub (the hub's own camera), outside (looking at the hub), map (over the map), gate (stepping out of it), drive (the drive to the Ring), town (its main street), circuit (the race circuit's grid)", "default": "hub,outside,map" },
     "frames": { "what": "frames taken for each row of the sheet", "default": "40" },
     "plant": { "what": "plant a cost this many ms long in script and one as long on the graphics card; the sheet must then show each in its own column", "default": "0" },
+    "flags": {
+      "what": "with sheet: names, with commas, of switches the checkout reads for itself as window.__off.<name>; each gets a row of its own, so two ways of doing one thing are timed frame by frame in one opening",
+      "default": ""
+    },
+    "flags-only": {
+      "what": "with flags: yes leaves every other row of the sheet out, for a short run",
+      "values": [
+        "yes",
+        "no"
+      ],
+      "default": "no"
+    },
     "openings": { "what": "no: the sheet leaves out what needs a fresh opening of its own (the shadows' reading, the edge smoothing), which take most of its time with real cars", "values": ["yes", "no"], "default": "yes" },
     "settle-seconds": { "what": "the longest the sheet waits at a place for the areas to stop changing; the memory waits 150, or this where it is longer", "default": "60" },
     "opening": { "what": "yes: the opening second by second in place of the phases: a first opening and a second for each round (times), what the page was doing and for which file or area, and the big files", "values": ["yes", "no"], "default": "no" },
