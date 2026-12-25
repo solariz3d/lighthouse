@@ -20,16 +20,15 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 
-## State, 12-24 18:00 D (he is away till about 23:00; the board before this)
-- **The day's order:** loop/map_the_world_between_2026-12-24.md, "The day's order". D798 speed → D799 drift track and roads (his yes 13:07) → D801 the world between (free hand) → a second speed pass → Assetto only if the hub is no slower than after D798, research first (map_first_assetto_test). Last install about 22:30; 23:00 nothing runs.
-- **Landing now (Harmonia):** D799 with P's mend (E's gate GREEN, 2.5 ms), D805 (the world between), D804's music: one install, r-d799-t180 855b3afa, with a picture of the speakers. Then Harmonia's own core cut goes up.
-- **D807:** `card` (C) runs; `stand` (O) is a HOLD and lands through D809.
-- **D809** (make809.cjs), the second speed pass over the whole world, on 855b3afa: `whole` O, `memory` P, `shade` A → `time` E, whose hand-back says yes or no to Assetto (hub 4.5, gate 2.6, drive 4.1).
-- **D810** (make810.cjs): `rock` C closes the canyon; the landing goes in with hub-closed row 1 red by name (ruling_open_canyon). Until green: no free driving on this land, no whole land in Assetto.
-- **Yes:** the Assetto test opens: map_first_assetto_test, its order of work confirmed by D808 (B). **No:** the world inside the track builder goes ahead of it.
+## State, 12-24 21:10 D (he is away till about 23:00; the board before this)
+- **The day's order:** loop/map_the_world_between_2026-12-24.md. D798 to D810 are landed and installed (20:54, T-180 main 6f96df70, room main b2c466734), all-clear given. **Last install about 22:30; 23:00 nothing runs.**
+- **D811** (make811.cjs), the power line in few pieces: `line` A → `gate` E → Harmonia installs. Gate 2.7, hub 4.5, drive 4.1 or under: Assetto is a YES, and map_first_assetto_test opens with step 1, the size (no game needed). Over: NO.
+- **D812** (make811.cjs), he draws his track in the world: `begin` B, `places` O, `hide` P, `door` C → `whole` E. Lands only whole, need not be tonight. At 22:55 the panes commit and stop; they go on when I say so. The track itself is his: nobody draws it.
+- **A graph lap takes no `dispatched` row:** the graph moves it; a board row is enough.
+- The second drive on the main road, 4.6 → 8.9 ms (one pair): E reads it again in D811; no mend tonight.
+- C: 68 GB free, limit 60: reuse landed worktrees with a new branch, make no pairs.
 - His ears' page for the music: b-d804-out/ears/index.html.
-- **Last in line:** the world inside the track builder, for him to draw his track in (his 13:43): loop/map_draw_in_the_world_2026-12-24.md. One pane; opens when the Assetto test is done, or ahead of it if the speed gate holds Assetto back.
-- **His PC (his 13:30):** `node C:/consonance-scratch/main-day/pcwatch.cjs` as a background job of mine until 23:05; it ends when a limit is passed: ring the slot's holder to stop, start it again. **After I go fresh, stop the old one by its process id (its output reaches nobody) and start it again.** `live.cjs` beside it shows who moves. In a timing hold I start no process: Read only.
+- **His PC (his 13:30):** `node C:/consonance-scratch/main-day/pcwatch.cjs` as a background job of mine until 23:05; it ends when a limit is passed: ring the slot's holder to stop, start it again. **After I go fresh, stop the old one by its process id and start it again.** `live.cjs` beside it shows who moves.
 - Packets: head line `LAP: D765 — <piece> (graph D<n>)` (LAP.md:11); commit by literal paths.
 - After a pass has rung, a green node handed on again does not ring her: a fresh graph, one small node on the join's commit.
 - **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for (`.dds`), and any config (`src-tauri/tauri.conf.json`): all four scope reds of 12-24 were my short lists. **`verdict` goes in land_gates,** or a HOLD rings as passed. Extra nodes go in BEFORE the last sink hands on.
