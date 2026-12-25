@@ -67,3 +67,12 @@ The drawings use a 10 m main road, 9 m side road, 13 m corners at the square one
 HIS, 05:38: "they are better the connections, but i think we might need to do a research pass on how it is done in real life to make them better." Read `research/how_real_roads_meet_2026-12-25.md` first; it goes before "How" and the kinds table here. The slant stays from about 45 degrees up; what makes a meeting is one outline, two different corners and paint drawn from it. The red lines of the meetings page are not built before he has said yes to the new drawings.
 
 **HIS, 05:52, on the drawings: "i like the road ideas".** The two are built like `research/how_real_roads_meet_2026-12-25.md`, "How to build one". First the gooseneck and the south loop's south end, shown to him from the seat and from above; then the others, each looked at on its own. One picture of the trial with the middle line white and one with it yellow: he has not said which.
+
+## 06:16, HIS yes to the rest
+**HIS, 06:16, with the two built ones beside the real one before him:** "yes keep building them off the research"
+- The gooseneck and the south loop's south end go into tonight's last build.
+- **The other meetings (Charlie's 37 less these two) are built the same way,** from `research/how_real_roads_meet_2026-12-25.md`: one outline, two corners that fit the angle, one stop line, tar that opens early. Each is looked at on its own from above and from the seat; the nearest of the six real ones lies beside it.
+- Not one stamp 35 times: the angle, the width and the busier turn decide each. A crossing of four arms and a track of gravel are other kinds; look up a real one of that kind first.
+- Order: the ones he drives most (the hub's own roads and the ring) first, then the loops, then the rim. In batches he can look at, not one by one.
+- "them" is read as the junctions. The bridges stay as said: the crossing first, a picture beside the real one, then his word.
+- Still his: white or yellow middle lines. One picture in yellow is owed to him.
