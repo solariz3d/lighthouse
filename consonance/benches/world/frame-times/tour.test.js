@@ -79,3 +79,9 @@ test('an opening counts its long frames, and one still loading says so', () => {
   const o = openingOf({ shown: 1000, settled: null, frames: [[1010, 10], [1040, 30], [1100, 60]] });
   assert.equal(o.over25, 2); assert.equal(o.over50, 1); assert.equal(o.longest, 60); assert.equal(o.settled, null);
 });
+
+test('an eye of one\'s own is read as map-stills reads it, and one that lacks a number is refused', () => {
+  const { eyesOf } = require('./tour.js'), [a] = eyesOf('edge: 60,-70,8 to 0,0,30');
+  assert.deepStrictEqual([a.id, a.eye.x, a.eye.z, a.eye.up, a.eye.tx, a.eye.tz, a.eye.tup], ['edge', 60, -70, 8, 0, 0, 30]); assert.deepStrictEqual(eyesOf(''), []);
+  assert.throws(() => eyesOf('edge: 60,-70 to 0,0,30'), /an eye is like/);
+});

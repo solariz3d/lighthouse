@@ -2,6 +2,7 @@
 /* builderworld.js: opens a T-180 checkout's track builder with the world under the road, headless and muted, for the benches that look at it or time it.
  *
  *   const b = await openBuilder({ root, px: [w, h], world: true, land: true, flags, log })
+ *   inject: a script put in before the page's own; before(page): awaited before the address is opened (a profile begun there holds the whole opening)
  *     b.page      the puppeteer page: the builder up, and (land) the world's land on the screen. In the page: __shell (the document), __pv (the preview), __view (the world), and
  *                 __rec: every frame's own script, [when, ms, world draws so far], while __rec is a list
  *     b.landS     seconds from the address to the land; b.errors, b.missing as lib/hubworld.js
@@ -13,7 +14,7 @@ const fs = require('fs'), path = require('path'), http = require('http');
 const { launch } = require('../../lib/hubworld.js'), { refuse } = require('../../lib/tree.js');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.css': 'text/css', '.wasm': 'application/wasm' };
 // what the page shows a bench, in the served copy only. The world is shown by the first of the two lines the page has: a page that tells how the places come in shows it with that note
-const HELD = '{ const draw = view.draw; view.draw = (...a) => { if (!window.__held) draw(...a); }; window.__view = view; ';
+const HELD = '{ const draw = view.draw; view.draw = (...a) => { if (!window.__held) draw(...a); }; window.__view = view; window.__viewAt = performance.now(); ';
 const SHOWN = [
   ['/app/index.html', 'closeDirty = () => !!shell.getState().dirty;', 'window.__shell = shell; closeDirty = () => !!shell.getState().dirty;'],
   ['/app/preview/index.js', 'return { preview: p, unmount()', 'win.__pv = p; return { preview: p, unmount()'],
@@ -23,7 +24,7 @@ const FRAMES = `(() => { document.title = 'zz-headless-test'; try { localStorage
   const raf = window.requestAnimationFrame.bind(window); let at = 0, sum = 0;
   window.requestAnimationFrame = (f) => raf((t) => { if (t !== at) { if (window.__rec) window.__rec.push([at, sum, window.__view && window.__view.state ? window.__view.state().draws : 0]); at = t; sum = 0; } const a = performance.now(); try { f(t); } finally { sum += performance.now() - a; } }); })();`;
 
-async function openBuilder({ root, px = [1600, 900], world = true, flags = [], log = () => {} }) {
+async function openBuilder({ root, px = [1600, 900], world = true, flags = [], inject = '', before = null, log = () => {} }) {
   if (!fs.existsSync(path.join(root, 'app/preview/worldview.js'))) throw refuse(root + ' has no world in its builder: no app/preview/worldview.js there');
   const errors = [], missing = [], missed = new Set();
   const srv = http.createServer((q, s) => { const url = decodeURIComponent(q.url.split('?')[0]), p = path.resolve(root, '.' + url), rel = path.relative(root, p);
@@ -37,7 +38,7 @@ async function openBuilder({ root, px = [1600, 900], world = true, flags = [], l
     browser = await launch(px, flags); const page = await browser.newPage(); await page.setViewport({ width: px[0], height: px[1], deviceScaleFactor: 1 });
     page.on('pageerror', (e) => errors.push('threw: ' + String((e && e.message) || e).slice(0, 400)));
     page.on('console', (m) => { if (/^Failed to load resource.*404/.test(m.text())) return; if (m.type() === 'error') errors.push(m.text().slice(0, 400)); else if (/^warn/.test(m.type())) errors.push('warn ' + m.text().slice(0, 300)); });
-    await page.evaluateOnNewDocument(FRAMES);
+    await page.evaluateOnNewDocument(FRAMES); if (inject) await page.evaluateOnNewDocument(inject); if (before) await before(page);
     const t0 = Date.now(); await page.goto(`http://127.0.0.1:${srv.address().port}/app/index.html${world ? '?world=1' : ''}`, { waitUntil: 'load' });
     await page.waitForFunction(() => window.__pv && window.__shell, { timeout: 60000, polling: 100 }).catch(() => { throw new Error('the builder did not come up; not found in the served files: ' + ([...missed].join('; ') || 'nothing')); });
     const drawS = (Date.now() - t0) / 1000;
