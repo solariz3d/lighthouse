@@ -24,7 +24,7 @@ Photographs from above, 240 m wide, north up, USGS (public domain), opened and l
 - Traffic goes on the right in all eight.
 - What the code lacks for these, by Bravo's and Oscar's lines: a merge; a dirt mouth; an island of real ground; two mouths as one place.
 
-## Not known
+## More kinds, and what is not known
 - **A power plant's gate, found 06:36** (`plant_navajo`, 36.8937, -111.3845, Navajo Generating Station on highway 98, Arizona): its road comes in square with a stop line; the right turn in leaves 80 m early on its own lane, with a **big triangle of real desert** left between; the highway has a lane to wait in for the left turn and a yellow striped wedge on the other side. For the tower way and the nuclear plant.
 - **Two ways in off one road, found 06:33** (`fork_blanding`, 37.6254, -109.4758, US 191, Blanding): roadside businesses open to the road by wide flat aprons across the pavement, with planted strips between; no rounded road corners at all. For the stations and the motel.
 - **A station with two ways in, found 06:40** (`fuel_teec`, 36.9196, -109.0842, Teec Nos Pos Trading Post, Arizona; the best of all of them for ours): two short tar mouths about 45 m apart, middle to middle, and **between them an island of plain sand with the sign on it.** The first mouth is narrow and slanted, the second wide. The highway's white edge line stops at each mouth and goes on between them. Behind it one worn gravel yard with wheel marks in curves, the pumps on a pale slab in the middle, cars standing anywhere at the far side. Across the highway two small dirt ways meet it, not opposite the mouths. For the three stations, the motel and the drive-in.
