@@ -457,7 +457,10 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
 
 ## The landing check (Harmonia's step 2, in full)
 
-
+- **After the install, once a night.** For a build the keeper uses, no test stands before the install, and a piece that
+  comes in later starts no new run. A new red is a mend for the next build.
+  Why (12-25): on a joined tree "the tests that read the change" were 147 files, then 160 again six minutes later for one
+  more piece (`exo_memory/loop/change_l406_no_test_before_install_2026-12-25.md`).
 - **The named tests, once.** On the merged tree, from its root: `node consonance/tools/touched-tests.js --base <the
   order's base sha>`, with `CARGO_TARGET_DIR` set as for the full check, so cargo's build is reused. It prints each
   selected test with the reason, runs the JS ones through `js-suite.js --files-from`, then the cargo filters it printed,
