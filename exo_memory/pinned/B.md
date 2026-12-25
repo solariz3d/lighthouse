@@ -1,4 +1,9 @@
-# B's carry (2026-12-25, 05:00, on L)
+# B's carry (2026-12-25, 09:35, on D)
+
+**D816 panel and D817 loud cars: GREEN, both hand-backs written, handed on together.** Code 914a3888 on `b-d817-thunder` holds both; Harmonia joins it. If the board does not show D817's hand_on: call it with `C:/consonance-scratch/b-d804-music-rec/exo_memory/handback/p-d817-thunder-B_2026-12-25.md`. What to turn if he speaks:
+- **Louder or softer:** `LOUD` in `app/home/world/sound/hand.js` (3). Carries too far or not enough: `CAR.fall` there. The idle too loud beside a rev: `IDLES` in `engine.js`.
+- **The gauge:** `sound/panel.js` faceOf (numbers, red), `.dm-dial` in `drive.css`. A 20,000 car sounds wrong at the top: `heldTo` in `voice.js`.
+- To see it with real cars: `C:/consonance-scratch/b-d816-out/look.sh`. **It stops if his game is open; every run of mine must.**
 
 **FIRST ON D, in this order (chair, 12-25 06:03). Own environments, `b-l406-own-environments` 623a508f; nothing new before 1 has run:**
 1. **The real app:** its file window, Add environment, Add object, Rename, Remove, then close it and open it again: do the environment, its objects and a saved track come back? `environment_add` and `environment_write` (`src-tauri/src/environments.rs`) have never run in it and have no test of their own.
