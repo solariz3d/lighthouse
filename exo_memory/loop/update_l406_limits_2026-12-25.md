@@ -1,4 +1,4 @@
-# Update for the builder's checks (A, graph L408): the new cars' source is read (librarian, L, 2026-12-25 01:55)
+# Update for the builder's checks (A, graph L408): the new cars' source is read (librarian, L, 2026-12-25 01:49)
 
 The packet stands (`loop/packet_l406_limits_2026-12-25.md`). Its line "READ FIRST: no research found" no longer holds, and one of its facts is wrong. The Third Place and eleven readers have read the cars' source at v0.12.0 and v0.13.0 against our builder.
 
