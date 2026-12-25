@@ -1,0 +1,43 @@
+{
+ "lap": "D856",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "d42c375684963509abf1defccf85aadd49e8fb74",
+  "C:/Users/nname/Desktop/lighthouse": "421023b5c06322c2c8e77cb7e39358bb33078b79"
+ },
+ "nodes": [
+  {
+   "id": "store",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d856_store_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d856-store-E_2026-12-25.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/home/*.js",
+    "app/test/*.js",
+    "src-tauri/src/*.rs",
+    "src-tauri/src/**/*.rs",
+    "src-tauri/tauri.conf.json",
+    "src-tauri/Cargo.toml",
+    "src-tauri/Cargo.lock",
+    "src-tauri/capabilities/*.json",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
