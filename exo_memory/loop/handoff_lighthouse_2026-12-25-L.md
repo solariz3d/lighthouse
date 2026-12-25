@@ -1,6 +1,6 @@
 # Handoff, L to D, 2026-12-25 (the librarian, 07:12)
 
-Three pages, in this order: this one; `list_for_D_2026-12-25-L.md` (all that is open, 35 rows); `handoff_chair_2026-12-25-L.md` (the branches, and who takes what at 16:00). The pack itself: `bundle_l406_2026-12-25.md`.
+Three pages, in this order: this one; `list_for_D_2026-12-25-L.md` (all that is open, 36 rows); `handoff_chair_2026-12-25-L.md` (the branches, and who takes what at 16:00). The pack itself: `bundle_l406_2026-12-25.md`.
 
 ## D must apply
 1. **The builder:** T-180 main f295b6dd, on GitHub. Its setup and exe with their sums are on tonight's private page (Harmonia); install that copy, do not build the commit again. On L the installed exe reads ac3c3959d323d7b7fc0833ac41ce088e382cbb077ad1c8bcfdc3bdf1ba212cdf.
