@@ -1,0 +1,26 @@
+{
+  "use_when": "You want to know what is in a car's model before you draw on it or judge it: which parts it has and where, or what the hub finds of its lamps, pipes and turbine mouths.",
+  "words": ["scan cars, a car's model, kn5, parts, meshes, materials by name", "headlights, tail lights, lamps, bulbs", "exhausts, pipes, nozzles, turbine mouths", "where on the car is it, position, size of a part", "a new car: is anything found on it"],
+  "inputs": {
+    "checkout": { "what": "the T-180 checkout whose readers and rules are used", "required": true, "like": "worktree" },
+    "game": { "what": "an Assetto Corsa folder, or a copy of one; its cars are only read", "required": true },
+    "cars": { "what": "a pattern of the cars' folder names", "default": "t180" },
+    "not": { "what": "a pattern of the cars to leave out: give his own here, they are not opened", "default": "_d1$" },
+    "say": { "what": "found: the lamps, pipes and mouths the hub's rules find; parts: every shown part with its material, its points and the box it fills", "values": ["found", "parts"], "default": "found" },
+    "match": { "what": "with parts: only those whose part or material name fits this pattern", "default": "." },
+    "wheels": { "what": "with parts: yes, what hangs at the wheels too", "values": ["yes", "no"], "default": "no" },
+    "names": { "what": "yes: each car by its folder. no: car 1, car 2, for what may be committed", "values": ["yes", "no"], "default": "yes" }
+  },
+  "variations": [
+    { "id": "what-is-found", "what": "each car's lamps, pipes and turbine mouths, and which car has none", "set": { "checkout": "worktree", "game": "game" }, "job": "p-d828-show-C_2026-12-25.md" },
+    { "id": "lamp-like", "what": "every part that sounds like a lamp or a pipe, to see what a rule would take", "set": { "checkout": "worktree", "game": "game", "say": "parts", "match": "light|lamp|led|bulb|exhaust|pipe" }, "job": "p-d828-show-C_2026-12-25.md" },
+    { "id": "whole-car", "what": "every part of a car whose maker named nothing", "set": { "checkout": "worktree", "game": "game", "cars": "corsair|talon", "say": "parts" }, "job": "p-d828-show-C_2026-12-25.md" }
+  ],
+  "out": "car-parts.txt and car-parts.json, and the same rows printed. Metres in the car's own frame: x across, y up, z along, the nose at +z on every car seen so far. Exit 1 when a car cannot be read or none fits.",
+  "reset": "Nothing is left behind. The checkout and the game are never written.",
+  "notes": [
+    "THE MODELS ARE OTHER PEOPLE'S WORK: names and places stay in scratch, and no list of a car's parts goes into a commit.",
+    "A name may be a whole housing, and the same lamp material is used on gauges in the cockpit: look at where a part is, not only at what it is called.",
+    "It says what the rules find, never that it is right. A picture of the car lit settles that."
+  ]
+}
