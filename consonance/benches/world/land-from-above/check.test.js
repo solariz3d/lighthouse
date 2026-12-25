@@ -118,6 +118,15 @@ test('screenshot-lines: a drawing in pixels comes out in metres, ready for the o
   const r = await use({ job: 'fit', drawn }); assert.match(r.said, /2\.000 m a pixel/); assert.deepStrictEqual(JSON.parse(r.read('lines.json')), { spur: [[0, 0], [100, 100], [100, 200]] });
   assert.throws(() => fitTies([[0, 0, 0, 0], [100, 0, 200, 0]]), /north up and west left/); assert.throws(() => fitTies([tie(0, 0)]), /at least two/); assert.throws(() => fitTies([tie(0, 0), tie(300, 200), [350, 400, -300, 0]]), /do not agree/);
 });
+test('lay-by-corners: a road by its corners, on a bank over the ground, joined to a built one at its height; one too steep is refused', async () => {
+  put('repo/' + OUT + 'roadline.js', `export function layRoad({ corners, heights }) { const p = [], s = []; let run = 0; corners.forEach((c, i) => { if (!i) { p.push([c[0], c[1]]); s.push(0); return; } const a = corners[i - 1], l = Math.hypot(c[0] - a[0], c[1] - a[1]), n = Math.ceil(l / 4); for (let k = 1; k <= n; k++) { p.push([a[0] + (c[0] - a[0]) * k / n, a[1] + (c[1] - a[1]) * k / n]); s.push(run + l * k / n); } run += l; });
+    const H = heights.map(([d, y]) => [d === 'end' ? run : d, y]); return { p, s, y: s.map((d) => { let k = 1; while (k < H.length - 1 && H[k][0] < d) k++; const [a, u] = H[k - 1], [b, v] = H[k]; return u + (v - u) * (d - a) / (b - a); }) }; }
+`);
+  const plans = put('plans.json', { side: { corners: [['the new road', 5, 0], [120, 0, 30], [120, 200]] }, 'off the side': { corners: [['side', 118, 100], [250, 100]], bank: 2 } }), r = await use({ job: 'lay', plans, every: '40', bank: '1' });
+  assert.match(r.said, /side: 320 m, from 0,0 at 20\.0 m to 120,200 at 10\.0 m/); const J = JSON.parse(r.read('lines.json')); assert.deepStrictEqual(J['off the side'].p[0], [120, 100]); assert.ok(Math.abs(J.side.y[50] - 11) < 0.05, 'a metre over the floor: ' + J.side.y[50]); assert.ok(Math.abs(J['off the side'].y[16] - 12) < 0.05); assert.ok(JSON.parse(r.read('laid.json')).side.heights.length > 5);
+  const no = (q, why) => assert.rejects(use({ job: 'lay', plans: put('bad.json', q) }), (e) => { assert.match(e.message, why); assert.ok(e.refused, e.stack); return true; });
+  await no({ a: { corners: [[0, 0], [50, 0]], from: 10, to: 40 } }, /30\.0 m to climb over 50 m/); await no({ a: { corners: [[0, 0]] } }, /two or more/); await no({ a: { corners: [['no such road', 0, 0], [50, 0]] } }, /no line or road called/);
+});
 test('bad input is refused in a plain sentence', async () => {
   const no = (set, why) => assert.rejects(use(set), (e) => { assert.match(e.message, why); assert.ok(e.refused, e.stack); return true; });
   await no({ job: 'profile', line: 'the old road' }, /no line or road called "the old road"; there are: [^]*the new road/); await no({ job: 'profile' }, /profile needs a line/); await no({ job: 'profile', line: '5,5' }, /at least two/);

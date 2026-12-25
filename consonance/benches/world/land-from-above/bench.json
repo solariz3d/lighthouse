@@ -10,21 +10,23 @@
     "my line on top of his sketch, overlay a road on a hand-drawn map, screenshot as the background",
     "try a cut or a fill before baking the land",
     "turn a line drawn on a screenshot into metres, trace",
+    "design a road by its corners and radii, a surveyed line, heights that follow the ground, earthwork before a bake",
     "is the river seen from the road, line of sight, what hides the view, viewshed"
   ],
   "inputs": {
     "job": {
-      "what": "heights: a table over a box. profile: along a line or a built road, its length, ground, grade, own height, cut and fill, steepest place and tightest bend. flood: how far a car gets from the hub, and whether it could leave the map. picture: the land with the roads and your lines on it, from above or from an eye in the air. sight: from an eye along a line or a built road, how much of another line can be seen, and how far off the ground stands that hides it. fit: lines drawn on a north-up picture, from pixels to metres",
+      "what": "heights: a table over a box. profile: along a line or a built road, its length, ground, grade, own height, cut and fill, steepest place and tightest bend. flood: how far a car gets from the hub, and whether it could leave the map. picture: the land with the roads and your lines on it, from above or from an eye in the air. sight: from an eye along a line or a built road, how much of another line can be seen, and how far off the ground stands that hides it. fit: lines drawn on a north-up picture, from pixels to metres. lay: a road from its corners and the radius of each bend, laid as the checkout lays its own, with heights found for it: a low bank over the ground",
       "values": [
         "heights",
         "profile",
         "flood",
         "picture",
         "sight",
-        "fit"
+        "fit",
+        "lay"
       ],
       "required": true,
-      "like": "heights, profile, flood, picture, sight or fit"
+      "like": "heights, profile, flood, picture, sight, fit or lay"
     },
     "checkout": {
       "what": "the T-180 checkout whose land and roads are read; it is never written",
@@ -61,7 +63,7 @@
       ]
     },
     "every": {
-      "what": "profile and sight: metres between rows; else 100 in profile and 20 in sight"
+      "what": "profile and sight: metres between rows; else 100 in profile and 20 in sight. lay: metres between two heights; else 70"
     },
     "side": {
       "what": "profile: how far to the left and right of the line the ground is read too, in metres; else 60"
@@ -104,6 +106,16 @@
       "what": "fit and picture: a .json { ties: [[across, down, x, z], ...], lines: { name: [[across, down], ...] }, picture: a png }: pixels of a north-up drawing, counted from its top left; a tie is a pixel whose place in metres you know, two or more, far apart. fit takes ties and lines. picture takes ties and picture (a path, or one beside the .json), and lays the roads and your lines on that drawing in place of the land: is every stroke of it a road?",
       "like": "file"
     },
+    "plans": {
+      "what": "lay: a .json { name: { corners: [[x, z], [x, z, radius], ..., [x, z]], from, to, heights, rise, bank, w } }. Corners are where the straights would meet. An end may be [\"a road's name\", x, z]: the place on that road nearest to there, at its height; the road may be one laid before it in the same file. The rest may be left out. from, to: the height at each end. heights: [[s, y], [s, y, over so many m], ..., [\"end\", y]] by your own hand. rise: rock higher than so many metres over the floor round about is cut through, else 3",
+      "like": "file"
+    },
+    "bank": {
+      "what": "lay: how many metres the road lies over the ground; else 0.6"
+    },
+    "grade": {
+      "what": "lay: the steepest it may be, in per cent; else 8"
+    },
     "sees": {
       "what": "sight: the line that is looked for, asked for as line is; one with heights is looked for at them, one without on the ground",
       "like": "line"
@@ -118,7 +130,7 @@
       "what": "sight: metres from the road's middle to the eye, to the right as the line runs, with a minus to the left; else 0. From the middle a road's own edge hides what lies steeply below"
     }
   },
-  "out": "The answer is printed; the whole of it is in the folder you give with out: heights.csv and heights.txt, profile.csv, flood.png (blue: a car gets there; yellow: a wall you tried), picture.png, or lines.json, which the setting lines takes. Exit 0 when it was worked out, whatever the answer; what you gave wrong is refused in a sentence.",
+  "out": "The answer is printed; the whole of it is in the folder you give with out: heights.csv and heights.txt, profile.csv, flood.png (blue: a car gets there; yellow: a wall you tried), picture.png, or lines.json, which the setting lines takes. After lay also laid.json, each road with its corners and heights as layRoad takes them. Exit 0 when it was worked out, whatever the answer; what you gave wrong is refused in a sentence.",
   "reset": "Nothing is left in the station, and nothing is written but the folder of results.",
   "notes": [
     "It does not start while somebody has the machine to himself (an exclusive hold), and takes no slot of its own: a run is a few seconds.",
@@ -261,6 +273,16 @@
         "sees": "river"
       },
       "job": "p-l405-mountainon-C_2026-12-24.md: the water showed from 8 of 61 places on the climb, and the gorge's own lower steps hid the rest"
+    },
+    {
+      "id": "lay-by-corners",
+      "what": "a hand-drawn road cleaned up: straights, eased bends, a bank over the ground, joined to a built road at its height",
+      "set": {
+        "job": "lay",
+        "checkout": "worktree",
+        "plans": "corners of each road"
+      },
+      "job": "p-d799-roads-C_2026-12-24.md: the flat roads' heights were tried from a scratch script on this bench's engine; laying a line was not a setting yet"
     }
   ]
 }
