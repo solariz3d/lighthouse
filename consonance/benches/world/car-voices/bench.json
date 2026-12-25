@@ -1,6 +1,6 @@
 {
   "use_when": "You changed how the hub's cars start, idle, rev or stop, or how a sound bank is read, and want to hear it, or show it him, away from the hub.",
-  "words": ["sound, audio, engine, start, starter, crank, idle, rev, turbine, knock", "listen to a car, hear it, wav, before and after by ear", "is a car silent, clicks, holes, too loud, peak, loudness", "sound bank, vorbis, decode", "do two cars sound the same, tell them apart, alike", "a page with buttons to play each car"],
+  "words": ["sound, audio, engine, start, starter, crank, idle, rev, turbine, knock", "listen to a car, hear it, wav, before and after by ear", "is a car silent, clicks, holes, too loud, peak, loudness", "sound bank, vorbis, decode", "the hall, echo, reverb, from across the hub, thunder, weight, bass", "do two cars sound the same, tell them apart, alike", "a page with buttons to play each car"],
   "inputs": {
     "checkouts": { "what": "the T-180 checkout whose sound files are used, or several with commas, the newest last: the page puts the last one first", "required": true, "like": "before,after" },
     "labels": { "what": "what each checkout is called on the page, with commas", "default": "" },
@@ -12,6 +12,8 @@
     "seconds": { "what": "how long each car is played", "default": "14" },
     "revs": { "what": "a foot on it, at:how far down:how long, with commas, as 9:0.45:0.35,11:1:0.9; nothing: start and idle only", "default": "" },
     "off": { "what": "when it is switched off, s; 0 never", "default": "0" },
+    "hall": { "what": "played in the hub's hall, in two channels, once for each named here, with commas: before (the echo as it was, half a share), right (the checkout's own), thunder (with thunder.js). nothing: straight, one channel", "default": "" },
+    "stand": { "what": "where one listens in the hall, with commas: beside (5 m behind the car), across (the far side of the ring)", "default": "beside" },
     "names": { "what": "yes: the page and what is printed call each car by its own name. no: car 1, car 2, for what may be committed", "values": ["yes", "no"], "default": "yes" },
     "page": { "what": "what the page is called, one word with no ending", "default": "index" },
     "note": { "what": "the sentence under the page's heading", "default": "" }
@@ -19,7 +21,8 @@
   "variations": [
     { "id": "old-and-new", "what": "every car's start from two checkouts beside its idle, on one page", "set": { "checkouts": "before,after", "labels": "Old,New", "game": "game" }, "job": "p-l406-starts-B_2026-12-25.md" },
     { "id": "no-files", "what": "what each start is when only the bank can be read", "set": { "checkouts": "worktree", "game": "game", "files": "no" }, "job": "p-l406-starts-B_2026-12-25.md" },
-    { "id": "whole-ride", "what": "start, idle, two revs and off of every car, for clicks and loudness", "set": { "checkouts": "worktree", "game": "game", "seconds": "20", "revs": "9:0.45:0.35,11:1:0.9", "off": "15" }, "job": "p-l406-heard-B_2026-12-25.md" }
+    { "id": "whole-ride", "what": "start, idle, two revs and off of every car, for clicks and loudness", "set": { "checkouts": "worktree", "game": "game", "seconds": "20", "revs": "9:0.45:0.35,11:1:0.9", "off": "15" }, "job": "p-l406-heard-B_2026-12-25.md" },
+    { "id": "in-the-hall", "what": "three takes of the hall for each car, beside it and from across the hub, to pick from", "set": { "checkouts": "worktree", "game": "game", "seconds": "24", "revs": "9:0.45:0.35,11:1:1.2", "off": "18", "hall": "before,right,thunder", "stand": "beside,across" }, "job": "p-d817-thunder-B_2026-12-25.md" }
   ],
   "out": "The page, which opens from disk, with a button for each sound and one that plays a start without saying whose; the sounds as wav; voices.json with each car's plan, figures and trace. Printed: when each runs, its loudness at start, catch and idle, its peak, clicks in the idle, and the pairs of starts nearest and furthest apart. Exit 1 when a car is silent, never runs, or holds something that is no number.",
   "reset": "Nothing is left in the station; the browser and the server end with the run. The checkouts and the game are never written.",
@@ -27,7 +30,7 @@
     "THE SOUNDS ARE OTHER PEOPLE'S WORK. They stay on this machine: the bench refuses an out folder inside a checkout or the game, and neither they nor voices.json with names go into a commit.",
     "apart is the mean step in dB between two starts over 18 bands and every 50 ms from 0.1 to 7 s. One car against itself with its idle wandering another way is printed first: two cars nearer than that are the same start.",
     "It is a figure, not an ear. It says two starts differ, never that one is good.",
-    "Heard straight, one channel, with no hall: the hub's echo and the listener's place are not in it.",
+    "Without `hall`: heard straight, one channel, and the hub's echo and the listener's place are not in it. With it: a hub of 14 cars, no music, one car, a listener who stands still.",
     "Vorbis needs a browser with AudioDecoder for it; set CONSONANCE_CHROME to Edge to hear it by the app's own engine.",
     "clicks looks at the idle only. A knock at the catch is as sharp as a click and would be counted."
   ]
