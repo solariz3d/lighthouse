@@ -32,3 +32,14 @@
 **When:** not in tonight's build. The list is Bravo's and Bravo has the south rim; begin when a hand is free, tonight or on D.
 
 **Wrong if** someone with a simple Blender scene cannot get it in without reading a manual; or a bad file breaks the builder; or a track opens on other ground than it was drawn on; or the Desert Hub row shows on somebody else's machine.
+
+## Added 05:20: whole worlds, or pieces?
+**HIS, 05:12:** "but idk if they make the whole world, or just pieces, i have no clue"
+
+Looked up; **nothing found says which is more common.** Both exist:
+- One scene: the Assetto tools for Blender are made round one track folder with one `.blend` and one export (https://extensions.blender.org/add-ons/ac-tools/, search summary).
+- Pieces: ready-made kits, such as Kenney's Racing Kit, CC0, with glTF files (https://opengameart.org/content/racing-kit, search summary); several files with one frame in one track is normal in Assetto (`handback/p-d493-A_2026-10-27.md` section 1).
+
+**So build it so that it does not matter: an environment is a list of pieces, each with a place, a turn and a size. A whole world is one piece at zero.** Step 1 takes one file and lays it at zero, but the data is that list from the first day. Step 2: more files into the same environment, or into Empty, set down with the mouse, moved, turned, copied. It is also what his own track in the desert will want, when supports and a start area are set beside it.
+
+**Wrong if** a second piece needs a new file format; or somebody with five loose props has to go back to Blender to put them together.
