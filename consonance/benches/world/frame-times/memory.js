@@ -11,7 +11,7 @@ const T = require('../../lib/tree.js');
 const { settle, NEAR } = require('../map-stills/run.js');
 const { hooks, sum } = require('./memoryhooks.js');
 
-const PLACES = path.join(__dirname, '../map-stills/places.json'), MB = 1048576, SETTLE = 150000, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const PLACES = path.join(__dirname, '../map-stills/places.json'), MB = 1048576, SETTLE = 150 /* s, or settle-seconds where that is longer */, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const mb = (b) => (b / MB).toFixed(1).padStart(8), num = (b) => mb(b).trim(), all = (rows) => rows.reduce((a, x) => a + x.bytes, 0), whole = (r) => Object.values(r.processes).reduce((a, x) => a + x.private, 0);
 
 /** { page, card, browser, other }: the private memory of the browser's processes, by what they do; read in one look */
@@ -43,18 +43,18 @@ function text(r, top) {
 }
 
 function asked(inputs) {
-  const top = Number(inputs['memory-top']), bar = Number(inputs['memory-bar']); if (!(top > 0) || !(bar >= 0)) throw T.refuse('memory-top and memory-bar are numbers');
+  const top = Number(inputs['memory-top']), bar = Number(inputs['memory-bar']), least = Number(inputs['memory-least'] ?? 16); if (!(top > 0) || !(bar >= 0) || !(least > 0)) throw T.refuse('memory-top, memory-bar and memory-least are numbers');
   const every = JSON.parse(fs.readFileSync(PLACES, 'utf8')), list = Array.isArray(every) ? every : every.places, names = T.list(inputs['memory-places']);
-  return { top, bar, each: inputs['memory-each'] === 'yes', tour: names.includes('none') ? [] : names.map((n) => { const p = list.find((x) => x.name === n); if (!p) throw T.refuse(`no place called ${n}: map-stills has them`); return p; }) };
+  return { top, bar, least, each: inputs['memory-each'] === 'yes', tour: names.includes('none') ? [] : names.map((n) => { const p = list.find((x) => x.name === n); if (!p) throw T.refuse(`no place called ${n}: map-stills has them`); return p; }) };
 }
 
 /** One checkout read. Writes <name>.json and <name>.txt, says the first and the last reading, and gives back 1 when the bar is passed or the page complained */
 async function memory(root, { inputs, out, log, name = 'memory' }) {
-  const { top, bar, each, tour } = asked(inputs), [w, h] = inputs.window.split('x').map(Number), rows = [], late = [];
+  const { top, bar, least, each, tour } = asked(inputs), [w, h] = inputs.window.split('x').map(Number), rows = [], late = [];
   if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'memory held ' + path.basename(root));
-  const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock === 'now' ? '' : inputs.clock, hold: tour.length > 0, inject: `(${hooks})(window);`, patches: fs.existsSync(path.join(root, 'app/home/world/areas/index.js')) ? [NEAR] : [], log });
+  const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock === 'now' ? '' : inputs.clock, hold: tour.length > 0, inject: `(${hooks})(window, ${1024 * least});`, patches: fs.existsSync(path.join(root, 'app/home/world/areas/index.js')) ? [NEAR] : [], log });
   try {
-    const cdp = await hub.page.createCDPSession(), stood = async (at) => { const l = await settle(hub.page, SETTLE); if (l) late.push(`${at}: ${l}`); };
+    const cdp = await hub.page.createCDPSession(), stood = async (at) => { const l = await settle(hub.page, 1000 * Math.max(SETTLE, Number(inputs['settle-seconds']) || 0)); if (l) late.push(`${at}: ${l}`); };
     const take = async (at) => { const r = await reading(hub, cdp, at); rows.push(r); fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify({ settings: inputs, checkout: root, at: new Date().toISOString(), rows }, null, 1)); log(`${at}: ${num(whole(r))} MB in all, ${num(all(r.card))} on the card in ${r.card.length} things, ${num(r.heap.arrays)} of arrays`); };
     await stood('the hub'); await hub.page.evaluate(() => Promise.all([window.__W.sharpDone, window.__W.looksWarm])); await sleep(5000);
     await take('the hub open and whole');
