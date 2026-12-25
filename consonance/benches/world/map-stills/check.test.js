@@ -104,6 +104,24 @@ test('the stand-in car is the size it is asked to be, whole, and faces along +z'
     [c.width, c.height, c.length].forEach((want, k) => assert.ok(Math.abs(hi[k] - lo[k] - want) < 0.01, `${hi[k] - lo[k]} for ${want}`)); }
   const z = (name) => scene.root.children.find((m) => m.name === name).positions[2]; assert.ok(z('lamps') > 0 && z('jet') < 0);
 });
+// a builder's page in little: a road as wide as the picture, whose right half stands behind something the world's depth holds and the land's does not
+const BUILDER = {
+  'app/index.html': `<!doctype html><style>canvas{position:absolute;inset:0;width:320px;height:180px}</style><div class="preview-hud">Free view</div><div id="preview"><canvas class="preview-world"></canvas><canvas id="road" width="320" height="180"></canvas></div>
+<script>const win = window; let closeDirty; const shell = { doc: { pieces: [] }, getState: () => ({ history: { present: shell.doc } }), adopt: (d) => { shell.doc = structuredClone(d); }, extend: (p) => shell.doc.pieces.push(p) };
+closeDirty = () => false;</script><script src="/app/preview/index.js"></script><script src="/app/preview/worldview.js"></script><script src="/app/preview/preview.js"></script>`,
+  'app/preview/index.js': 'function hand(p) { return { preview: p, unmount() {} }; }',
+  'app/preview/worldview.js': 'const scene = {}, renderer = { backend: { device: {} } }; let desert; { const made = { land: { at: () => 2 } }; desert = made; }',
+  'app/preview/preview.js': `const gl = document.getElementById('road').getContext('webgl2'), world = { depthPicture: () => ({}) }, free = { lookFrom() {}, look() {} }, R = { draw(w) {
+  gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 80, w.picture ? 160 : 320, 20); gl.clearColor(1, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); } };
+hand({ renderer: R, rig: { free }, setMode() {}, setGuides() {}, view: () => ({ pose: { eye: [0, 0, 0] } }) }); const frame = () => { R.draw({ picture: world.depthPicture() }); requestAnimationFrame(frame); }; frame();`,
+};
+test('road-in-the-builder: with hides both, the half that stands behind a thing is gone in one picture and there in the other, and an eye keeps to its own road', async () => {
+  P.commit(BUILDER, 'a builder');
+  const r = await useHub({ tracks: 'low: 0,0,1 90 100; high: 0,0,@9 90 100', eyes: 'low-side: 0,9,2 to 5,5,0', hides: 'both' }); assert.strictEqual(r.exit, 0, r.said);
+  for (const f of ['builder_low_low-side.png', 'builder_low_low-side_land-only.png', 'sheet_builder.jpg']) assert.ok(has(r.out, f), f);
+  assert.match(r.said, /all 3200 0, land only 6400 0/); assert.match(r.said, /high: begins 9\.0 m up, 1 pieces/); assert.ok(!/high_low-side/.test(r.said), r.said);
+  await assert.rejects(useHub({ tracks: 'low: 0,0,1 90 900', eyes: '0,9,2 to 5,5,0' }), /at most 500 m/);
+});
 test('names: a wrong place or light is refused, and every place has its own name', () => {
   assert.throws(() => pick('damm'), /no place called damm/); assert.throws(() => lightsOf('noon,evening'), /no light called evening/);
   assert.strictEqual(new Set(ALL.map((p) => p.name)).size, 70); assert.strictEqual(pick('-air').length, 9); assert.strictEqual(pick('4')[0].name, 'shot04');
