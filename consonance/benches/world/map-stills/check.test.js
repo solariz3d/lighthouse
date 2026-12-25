@@ -114,3 +114,9 @@ async function useHub(set) {
   const exit = await bench.use(card, { checkout: P.repo, scale: '0.3', ...set }, { seat: 'T', root: P.root, out, log: (l) => said.push(l) });
   return { exit, said: said.join('\n'), out };
 }
+test('world-in-builder: the builder\'s page is photographed from each eye once its world stands', async () => {
+  const { BUILDER } = require('./standinbuilder.js'), B = project(); B.commit(BUILDER, 'builder');
+  const bench = require('../../bench.js'), said = [], out = path.join(B.base, 'pics'), exit = await bench.use(bench.readCards().find((c) => c.name === 'map-stills'), { checkout: B.repo, page: 'builder', road: 'yes', eyes: 'one: 10,0,5 to 0,0,1; two: -10,0,5 to 0,0,1' }, { seat: 'T', root: B.root, out, log: (l) => said.push(l) });
+  assert.strictEqual(exit, 0, said.join('\n')); assert.ok(has(out, 'builder_one.jpg')); assert.ok(has(out, 'builder_two.jpg')); assert.match(said.join('\n'), /standing: dam/);
+  assert.notStrictEqual(fs.readFileSync(path.join(out, 'builder_one.jpg'), 'base64'), fs.readFileSync(path.join(out, 'builder_two.jpg'), 'base64'));
+});

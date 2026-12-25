@@ -8,6 +8,9 @@
     "checkouts": { "what": "the T-180 checkout to time, or several with commas; each round takes them in turn, the next round backwards", "required": true, "like": "before,after" },
     "times": { "what": "rounds, each a fresh opening of every checkout", "default": "1" },
     "phases": { "what": "turn (every car round the ring), idle (one loop of the idle cameras) and flight (one flight over the whole map, flown twice), with commas; the opening and the areas coming in are always timed", "default": "turn,idle" },
+    "page": { "what": "hub, or builder: the track builder with the world under the road; a handle dragged while the places come in, then with all in, and without the world. Of the other settings only checkouts, window, rate, quiet and drag-rest count then", "values": ["hub", "builder"], "default": "hub" },
+    "leave-at": { "what": "with page builder: only this: the world is taken away so many seconds after its land stood, while places come in, and the page's complaints are listed; 0 for no", "default": "0" },
+    "drag-rest": { "what": "with page builder: seconds between two drags while the places come in", "default": "4" },
     "rate": { "what": "uncapped shows what a frame costs; paced holds to the browser's own rate and shows what is felt. The flight is held by flight-pace as well", "values": ["uncapped", "paced"], "default": "uncapped" },
     "quiet": { "what": "yes: the machine alone, his game and hub closed, the graphics card calm; it stops itself within seconds when one of them is opened. no: a rough look, not a figure to report", "values": ["yes", "no"], "default": "yes" },
     "spike": { "what": "plant a stall this many ms long in the turn, and in the second pass of the flight; the bench must then find it", "default": "0" },
@@ -64,6 +67,7 @@
     "Memory: each reading comes after two collections, so what is listed is held by somebody. Things in the page under memory-least are not listed one by one. What the card's process takes over what the page asked for is the browser's and the driver's own: it has no file's name, but it grows with the number of things more than with their size, so read the count beside the bytes."
   ],
   "variations": [
+    { "id": "drawing-in-the-world", "what": "what a drag costs in the track builder with the world under the road, and without it", "set": { "checkouts": "worktree", "page": "builder", "quiet": "no", "rate": "paced" }, "job": "p-d812-places-O_2026-12-24.md: does drawing in the world feel slower" },
     { "id": "one-checkout", "what": "how a checkout does now, against the bars", "set": { "checkouts": "worktree" }, "job": "p-l361-stutter-E_2026-12-12.md: the turn of the ring" },
     { "id": "before-and-after", "what": "two checkouts taken in turn, so a drift of the machine falls on both", "set": { "checkouts": "before,after", "times": "2" }, "job": "p-d724-remeasure-E_2026-12-15.md: hook against cull" },
     { "id": "planted-stall", "what": "prove the bench can show a stall", "set": { "checkouts": "worktree", "phases": "turn", "spike": "80" }, "job": "p-d724-load-E_2026-12-15.md: the 80 ms control" },
