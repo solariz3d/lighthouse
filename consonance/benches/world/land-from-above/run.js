@@ -8,11 +8,13 @@ const heavy = require('../../../tools/heavy-run.js');
 const { dataDir } = require('../../../tools/state-manifest.js');
 const { openLand, readLines, readJson, lineOf, pointAt, walk, nearLine, dist } = require('./open.js');
 const { grid, light, shoot, save } = require('./picture.js');
+const { route } = require('./route.js');
 
 const OWN = {   // the settings each job reads; any other is refused, so a wrong hope is seen at once
   heights: ['box', 'step'], profile: ['lines', 'line', 'smooth', 'every', 'side', 'above'], flood: ['lines', 'walls', 'smooth', 'climb', 'cell', 'from', 'least'],
   picture: ['box', 'step', 'lines', 'line', 'over', 'smooth', 'eye', 'lens', 'size', 'marks'], fit: ['drawn'],
   sight: ['lines', 'line', 'smooth', 'every', 'sees', 'up', 'aside', 'within'],
+  route: ['lines', 'line', 'every', 'side', 'through', 'wide', 'grade', 'bend', 'loose', 'keep', 'clear'],
 };
 const MOST = 4e6;   // points of a grid: more takes too long
 const pad = (v, n) => String(v).padStart(n), one = (v) => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1), xz = (q) => Math.round(q[0]) + ',' + Math.round(q[1]);
@@ -241,7 +243,24 @@ function fit({ inputs, world, out, log }) {
   fs.writeFileSync(path.join(out, 'lines.json'), JSON.stringify(got) + '\n'); log('lines.json is the file the setting lines takes');
 }
 
-const JOBS = { heights, profile, flood, picture, sight, fit };
+// ---- route ----
+/** A drawn line made drivable (route.js): written as a line with heights, and its profile told. */
+function lay({ inputs, world, out, log }) {
+  const lines = split(inputs.line).length || world.lines.size === 1 ? chosen(world, inputs.line) : []; if (lines.length !== 1) throw refuse('route lays one line at a time: name it with line'); const line = lines[0];
+  const through = split(inputs.through).map((t) => { const v = t.split(',').map(Number); if (v.length < 2 || v.length > 3 || !v.every(Number.isFinite)) throw refuse('through is x,z or x,z,height with ; between, got ' + JSON.stringify(t)); return v; });
+  for (const h of through) { const d = nearLine(line, 400)(h[0], h[1]); if (!d) throw refuse('the place ' + xz(h) + ' lies more than 400 m off the line'); }
+  const steps = split(inputs.wide || '60').map((t) => t.split(':').map(Number)); if (!steps.every((v) => (v.length === 1 && steps.length === 1 || v.length === 2) && v.every((n) => Number.isFinite(n) && n >= 0) && v[v.length - 1] <= 400)) throw refuse('wide is one number of metres to each side, 400 at the most, or metres along:metres to each side with ; between, got ' + JSON.stringify(inputs.wide));
+  const wide = (s) => { let w = steps[0][steps[0].length - 1]; for (const v of steps) if (v.length === 2 && v[0] <= s) w = v[1]; return w; }, clear = split(inputs.clear).map((n) => nearLine(world.find(n), 160));
+  const got = route({ at: world.at, line, through, wide, grade: amount(inputs.grade, 8.5, 'grade', 1, 20) / 100, bend: amount(inputs.bend, 60, 'bend', 10, 1000), loose: amount(inputs.loose, 40, 'loose', 5, 300), keep: amount(inputs.keep, 60, 'keep', 5), clear });
+  const laidOut = lineOf(line.name, got.p); fs.writeFileSync(path.join(out, 'route.json'), JSON.stringify({ [line.name]: got.p }) + '\n');
+  const each = Math.max(1, Math.round(40 / dist(got.p[0], got.p[1]))), via = got.p.filter((_, i) => i % each === 0 && got.p.length - 1 - i >= each / 2 || i === got.p.length - 1); fs.writeFileSync(path.join(out, 'via.txt'), via.map((v) => '[' + v[0].toFixed(0) + ', ' + v[1].toFixed(0) + ', ' + v[2].toFixed(1) + ']').join(', ') + '\n');
+  profile({ inputs: { every: inputs.every, side: inputs.side, above: '' , line: line.name }, world: { ...world, lines: new Map([[line.name, laidOut]]), find: () => laidOut }, out, log });
+  const m = got.drawn.reduce((a, d, i) => (d > got.drawn[a] ? i : a), 0), y = got.p.map((q) => q[2] - world.at(q[0], q[1])), part = (f) => Math.round(100 * y.filter(f).length / y.length) + ' %';
+  log('off the drawn line: ' + Math.round(got.drawn.reduce((a, b) => a + b, 0) / got.drawn.length) + ' m in the middle, ' + Math.round(got.drawn[m]) + ' at most, at ' + xz(got.p[m]) + '; within 15 m of the ground on ' + part((v) => Math.abs(v) <= 15) + ' of it, over 40 m of cut on ' + part((v) => v < -40) + ', over 40 m of rock to put under it on ' + part((v) => v > 40));
+  log('route.json is the file the setting lines takes; via.txt has a place every 40 m, [x, z, height]');
+}
+
+const JOBS = { heights, profile, flood, picture, sight, fit, route: lay };
 /** Not beside somebody's timing. With no hold file nothing more is asked; with one, heavy-run says whether it binds (one whose holder is gone does not).
  * A run inside a slot that is held right now goes on: whoever wants the machine to himself waits for every slot to come free before he begins. */
 function giveWay() {
