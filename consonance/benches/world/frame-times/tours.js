@@ -4,7 +4,7 @@
  * readings. A gain inside the spread is no gain. A place only one side has is said with its readings alone.
  *   node tours.js <folder> [group,group] */
 const fs = require('fs'), path = require('path');
-const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length, f2 = (x) => (Number.isFinite(x) ? x.toFixed(2) : '-'), span = (a) => Math.max(...a) - Math.min(...a), COLS = ['median', 'low1', 'low01', 'longest', 'scriptOwn', 'card'];
+const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length, f2 = (x) => (Number.isFinite(x) ? x.toFixed(2) : '-'), span = (a) => Math.max(...a) - Math.min(...a), COLS = ['median', 'mean', 'p95', 'low1', 'low01', 'longest', 'scriptOwn', 'card'];
 /** runs: [{ group, side: 'A' or 'B', r: what tour.js wrote }] -> the lines */
 function table(runs) {
   const out = [];
@@ -18,6 +18,7 @@ function table(runs) {
       const say = (q) => `${q.draws} / ${(q.tris / 1e6).toFixed(2)} M`; out.push(`   draws / triangles ${a.map(say).join(', ') || '-'} -> ${b.map(say).join(', ') || '-'}; card load ${any.map((q) => (q.gpu ? q.gpu.load : '-')).join(' ')}; limit ${a[0] ? a[0].limit : '-'} -> ${b[0] ? b[0].limit : '-'}${any.some((q) => q.settled === false) ? '; NOT SETTLED in one' : ''}`);
     }
     for (const w of ['open', 'end']) for (const [n, get] of [['page', (m) => m.page.privateMB], ['drawing process', (m) => m.drawing.privateMB], ['card held', (m) => m.drawing.cardMB]]) out.push(`memory ${w}, ${n}, MB: ${two((r) => get(r.memory[w]))}`);
+    const op = (k) => two((r) => (r.opening ? r.opening[k] : '-')); if (of.some((x) => x.r.opening)) out.push(`the opening: shown, s ${op('shown')}; every place standing, s ${op('settled')}; longest frame ${op('longest')}; frames over 25 ms ${op('over25')}, over 50 ms ${op('over50')}`);
     out.push(`open, s: ${two((r) => (r.opened / 1000).toFixed(1))}; faults ${of.map((x) => x.r.errors.length).join(' ')}`);
   }
   return out;

@@ -11,9 +11,12 @@
  * the frames, and the frames under its bursts are set against the rest.
  *
  *   node tour.js --hub <checkout> --out <folder> [--cars-from <game folder>] [--window 2560x1440] [--clock 2026-12-21T12:00:00] [--slow 4] [--app consonance]
- *                [--places hub,gate,drive,town,circuit,needle,drift,hall] [--lines walk,road,road,lap,drift,past:<place>] [--list yes] [--off part;part] [--plant 3] [--name day] [--why yes] [--early yes]
+ *                [--places hub,gate,drive,town,circuit,needle,drift,hall] [--lines walk,road,road,lap,drift,past:<place>,on:<road>[@metres]] [--roads-from <checkout>] [--list yes] [--off part;part] [--plant 3] [--name day] [--why yes] [--early yes]
  *   --lines past:cinema: a drive at 80 m/s along the nearest road of 400 m or more, from 700 m before the place to 100 m past it (less where the road is
  *   shorter); any name of the checkout's plan of places. Several with commas: a drive past each, with its own figures
+ *   --lines "on:the east rim@1500": a drive at 80 m/s along the road of that name, from so many metres along it, 30 s or to its end. --roads-from <checkout>: the
+ *   named roads are read there and not in the checkout timed, so one that has no such road yet is timed from the very same moving eye, through the air
+ *   The opening is on record in every run: when the hub was first shown, when every place stood, and the frames between (over 25 and 50 ms, and the longest)
  *   --list yes: at each place, the draws of one frame by the part that makes them. --off "part;part": each a pattern for the names --list says; the place timed with that
  *   part hidden, then whole again
  *   --slow: the page's thread slowed so many times (the browser's own); --plant: ms of waiting put in every frame's script at the first place, which must show
@@ -77,7 +80,13 @@ function pastOf(roads, at, before = 700, after = 100) {
   if (!best) throw new Error('no road of 400 m'); const { r, c, i, all, d } = best, back = c[i] < before && all - c[i] > c[i], a = back ? c[i] - after : c[i] - before, b = back ? c[i] + before : c[i] + after, keep = c.map((m, k) => (m >= a && m <= b ? k : -1)).filter((k) => k >= 0); if (back) keep.reverse();
   return { road: r.name, off: d, metres: Math.min(all, b) - Math.max(0, a), line: { p: keep.map((k) => r.p[k]), y: r.y ? keep.map((k) => r.y[k]) : null } };
 }
-async function linesOf(root) {
+/** a road from `from` m along it, and how long a drive of at most `most` seconds on it takes */
+function onOf(roads, name, from = 0, speed = 80, most = 30) {
+  const r = roads.find((x) => x.name === name); if (!r) throw new Error('no road ' + name); const c = [0]; for (let i = 1; i < r.p.length; i++) c.push(c[i - 1] + Math.hypot(r.p[i][0] - r.p[i - 1][0], r.p[i][1] - r.p[i - 1][1]));
+  const all = c[c.length - 1], a = Math.max(0, c.findIndex((m) => m >= from)); if (!(from >= 0 && from < all - speed)) throw new Error(`${name} is ${Math.round(all)} m long: nothing to drive from ${from}`);
+  return { road: name, from: c[a], seconds: Math.min(most, (all - c[a]) / speed), line: { p: r.p.slice(a), y: r.y ? r.y.slice(a) : null } };
+}
+async function linesOf(root, roadsFrom = root) {
   const mod = (f) => import(pathToFileURL(path.join(root, 'app/home/world/outside', f)).href), [N, C, R, G] = await Promise.all(['network.js', 'circuit_line.js', 'roadline.js', 'ring_line.js'].map(mod));
   const lap = C.layCircuit(R.layRoad), road = (n) => { const r = N.ROADS.find((x) => x.name === n); if (!r) throw new Error('no road ' + n); return { p: r.p, y: r.y }; }, ring = { p: G.RING.p, y: G.RING.y };
   const deg = ([x, z]) => Math.atan2(z, x) * 180 / Math.PI, near = (b) => ring.p.reduce((m, q, i) => (Math.abs(deg(q) - b) < Math.abs(deg(ring.p[m]) - b) ? i : m), 0), i0 = near(-20), up = deg(ring.p[(i0 + 5) % ring.p.length]) > deg(ring.p[i0]) ? 1 : -1, round = Array.from({ length: ring.p.length }, (_, k) => (i0 + up * k + ring.p.length * 2) % ring.p.length);
@@ -86,7 +95,9 @@ async function linesOf(root) {
   const drive = road('the drive'), walk = { p: [[-4, 14], [-8, 30], ...drive.p], y: [0, 0, ...(drive.y || drive.p.map(() => null))] };
   const plan = await import(pathToFileURL(path.join(root, 'app/home/world/areas/plan.js')).href), spots = { ...plan.AREAS, ...plan.BESIDE };
   const past = (name) => { const at = spots[name]; if (!at) throw new Error('no place ' + name); const l = pastOf(N.ROADS, at); return { what: `a drive past ${name}, on ${l.road}, ${Math.round(l.off)} m off, ${Math.round(l.metres)} m`, speed: 80, up: 1.2, seconds: l.metres / 80, line: l.line }; };
-  return { lap, drift, road, past, LINES: { walk: { what: 'a walk from the cars out by the gate and down the drive', speed: 4.2, up: 1.65, seconds: 30, line: walk }, road: { what: 'a drive on the main road, past the station and the town', speed: 80, up: 1.2, seconds: 45, line: { p: round.map((i) => ring.p[i]), y: ring.y ? round.map((i) => ring.y[i]) : null } },
+  const named = roadsFrom === root ? N : await import(pathToFileURL(path.join(roadsFrom, 'app/home/world/outside/network.js')).href);
+  const on = (what) => { const [name, from = '0'] = what.split('@'), l = onOf(named.ROADS, name.trim(), Number(from)); return { what: `a drive on ${l.road} from ${Math.round(l.from)} m, ${Math.round(l.seconds * 80)} m`, speed: 80, up: 1.2, seconds: l.seconds, line: l.line }; };
+  return { lap, drift, road, past, on, LINES: { walk: { what: 'a walk from the cars out by the gate and down the drive', speed: 4.2, up: 1.65, seconds: 30, line: walk }, road: { what: 'a drive on the main road, past the station and the town', speed: 80, up: 1.2, seconds: 45, line: { p: round.map((i) => ring.p[i]), y: ring.y ? round.map((i) => ring.y[i]) : null } },
     lap: { what: 'a drive on the race circuit', speed: 80, up: 1.2, seconds: 40, line: { p: lap.p, y: lap.y } },
     ...(drift ? { drift: { what: 'a drive on the drift track', speed: 25, up: 1.2, seconds: 40, line: { p: drift.p, y: drift.y } } } : {}) } };
 }
@@ -119,6 +130,13 @@ function install() {
   return { clock };
 }
 
+/** from the page's first moment: the frames, when the hub was first shown and when every place stood. install() takes __told over when the first spell begins */
+const OPENING = `(() => { const O = window.__open = { frames: [], shown: null, settled: null }, nap = (ms) => new Promise((r) => setTimeout(r, ms)); let last = 0;
+  window.__told = () => { const t = performance.now(); if (last && O.shown !== null && O.settled === null) O.frames.push([t, t - last]); last = t; };
+  (async () => { while (!(window.__W && window.__W.drawnWhole)) await nap(20); await window.__W.drawnWhole; O.shown = performance.now(); while (!(window.__desert && window.__desert.areas && window.__desert.areas.settled)) await nap(50); await window.__desert.areas.settled(); O.settled = performance.now(); })().catch((e) => { O.fault = String(e); }); })();`;
+/** { shown, settled, frames: [[at, ms]] } in ms of the page -> the opening's figures */
+function openingOf({ shown, settled, frames, fault = '' }) { const ms = frames.map((f) => f[1]), over = (k) => ms.filter((x) => x > k).length; return { shown: r2(shown / 1000), settled: settled === null ? null : r2(settled / 1000), frames: ms.length, median: r2(at(ms, 0.5)), p95: r2(at(ms, 0.95)), longest: ms.length ? r2(Math.max(...ms)) : null, over25: over(25), over50: over(50), fault }; }
+
 // ---- beside the browser ----
 const ps = (cmd) => { const r = spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', cmd], { encoding: 'utf8', windowsHide: true }); return r.status === 0 ? r.stdout : ''; };
 const his = () => { const r = spawnSync('tasklist', ['/NH', '/FO', 'CSV'], { encoding: 'utf8', windowsHide: true }); if (r.status !== 0) throw new Error('the list of running programs could not be read'); const l = r.stdout.toLowerCase(); return HIS.filter((n) => l.includes('"' + n + '"')); };
@@ -136,20 +154,21 @@ function watchApp(name) {
 }
 function watchCard() { const c = spawn('nvidia-smi', ['--query-gpu=utilization.gpu,clocks.sm', '--format=csv,noheader,nounits', '-lms', '500'], { windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }), seen = []; c.on('error', () => {}); c.stdout.on('data', (b) => { for (const l of String(b).trim().split(/\r?\n/)) { const [u, m] = l.split(', ').map(Number); if (Number.isFinite(u) && Number.isFinite(m)) seen.push([Date.now(), u, m]); } }); return { of: (a, b) => { const s = seen.filter((x) => x[0] >= a && x[0] <= b); return s.length ? { load: Math.round(mean(s.map((x) => x[1]))), mhz: Math.round(mean(s.map((x) => x[2]))) } : null; }, end: () => c.kill() }; }
 
-async function tour({ root, out, ac = '', window: win = '2560x1440', clock = '2026-12-21T12:00:00', slow = 1, app = '', places, lines, list = false, off = [], plant = 0, why = false, early = false, name = 'tour', log = console.log }) {
+async function tour({ root, out, ac = '', window: win = '2560x1440', clock = '2026-12-21T12:00:00', slow = 1, app = '', places, lines, list = false, off = [], plant = 0, why = false, early = false, roadsFrom = root, name = 'tour', log = console.log }) {
   const { openHub } = require('../../lib/hubworld.js'), { looksOf } = require('./opening.js'), on = his(); if (on.length) throw new Error(on.join(' and ') + ' is running: not now');
-  fs.mkdirSync(out, { recursive: true }); const W = await linesOf(root), P = places.map((id) => { const h = HELD[id]; if (!h) throw new Error('places are ' + Object.keys(HELD).join(', ')); let eye = h.eye || null;
+  fs.mkdirSync(out, { recursive: true }); const W = await linesOf(root, roadsFrom), P = places.map((id) => { const h = HELD[id]; if (!h) throw new Error('places are ' + Object.keys(HELD).join(', ')); let eye = h.eye || null;
     if (h.road) { const r = W.road(h.road), i = Math.min(h.from, r.p.length - 8), q = r.p[Math.max(0, r.p.length > 30 ? i : 2)], t = r.p[r.p.length - 1]; eye = eyeAt(q[0], q[1], h.up, t[0], t[1], h.up); }
     if (h.drift && !W.drift) throw new Error('this checkout has no drift track');
     if (h.lap || h.drift) { const L = h.drift ? W.drift : W.lap, from = h.drift ? Math.max(0, h.drift(L)) : h.lap, k = (m) => { const g = L.s.findIndex((s) => s >= m); return g < 0 ? L.p.length - 1 : g; }, i = k(from), j = k(from + (h.drift ? 30 : 60)); eye = { ...eyeAt(L.p[i][0], L.p[i][1], h.up, L.p[j][0], L.p[j][1], h.up), y: L.y[i], ty: L.y[j] }; } return { id, what: h.what, eye }; });
   for (const l of lines) if (l.startsWith('past:')) W.LINES[l] = W.past(l.slice(5));
+  for (const l of lines) if (l.startsWith('on:')) W.LINES[l] = W.on(l.slice(3));
   for (const l of lines) if (!W.LINES[l]) throw new Error('lines are ' + Object.keys(W.LINES).join(', '));
   const kill = setTimeout(() => { log('ended by its own clock'); process.exit(3); }, END), card = watchCard(), appEnd = app ? watchApp(app) : null, t00 = Date.now(); let hub = null, stopped = '';
   const watch = setInterval(() => { const o = his(); if (o.length) { stopped = o.join(' and ') + ' was opened: stopped, no figure from this run'; log(stopped); (hub ? hub.close() : Promise.resolve()).finally(() => process.exit(4)); } }, 10000);
   try {
-    hub = await openHub({ root, ac, cars: 14, px: win.split('x').map(Number), scale: 1, date: clock, hold: true, still: false, inject: 'window.__T180_WORLD_TIMING__ = true;', flags: ['--disable-gpu-vsync', '--disable-frame-rate-limit', '--enable-webgpu-developer-features', '--enable-precise-memory-info'], patches: PATCH });
+    hub = await openHub({ root, ac, cars: 14, px: win.split('x').map(Number), scale: 1, date: clock, hold: true, still: false, inject: 'window.__T180_WORLD_TIMING__ = true;' + OPENING, flags: ['--disable-gpu-vsync', '--disable-frame-rate-limit', '--enable-webgpu-developer-features', '--enable-precise-memory-info'], patches: PATCH });
     const pg = hub.page; for (const p of PATCH) if (!hub.applied().includes(p.id)) throw new Error('this hub has no such line: ' + p.id);
-    await pg.evaluate(async (early) => { const W = window.__W, D = window.__desert; await Promise.all(early ? [W.drawnWhole] : [W.restDone, W.sharpDone, W.looksWarm, W.drawnWhole]); if (!early && D && D.areas && D.areas.settled) await D.areas.settled(); }, early); const how = await pg.evaluate(install), opened = Date.now() - t00;
+    await pg.evaluate(async (early) => { const W = window.__W, D = window.__desert; await Promise.all(early ? [W.drawnWhole] : [W.restDone, W.sharpDone, W.looksWarm, W.drawnWhole]); if (!early && D && D.areas && D.areas.settled) await D.areas.settled(); }, early); const began = openingOf(await pg.evaluate(() => window.__open)), how = await pg.evaluate(install), opened = Date.now() - t00;
     const cdp = await hub.browser.target().createCDPSession(), page = await pg.createCDPSession(), cpu = async () => (await cdp.send('SystemInfo.getProcessInfo')).processInfo.filter((p) => p.type === 'GPU').reduce((s, p) => s + p.cpuTime * 1000, 0);
     const spells = [], mem = { open: await memory(cdp) }, what = await pg.evaluate(() => window.__tour.what()); if (slow > 1) await page.send('Emulation.setCPUThrottlingRate', { rate: slow });
     const spell = async (id, title, run, more = {}) => { const a = Date.now(), c0 = await cpu(); await pg.evaluate(() => window.__tour.begin()); await run(); const c1 = await cpu(), raw = await pg.evaluate(() => window.__tour.end()), b = Date.now();
@@ -169,7 +188,7 @@ async function tour({ root, out, ac = '', window: win = '2560x1440', clock = '20
     if (P.length && lines.length) { await pg.evaluate((e) => window.__tour.hold(e), P[0].eye); await new Promise((r) => setTimeout(r, SETTLE)); await spell(P[0].id + ', at the end', P[0].what + ', after the rest', () => new Promise((r) => setTimeout(r, SPELL))); }
     mem.end = await memory(cdp); const whatEnd = await pg.evaluate(() => window.__tour.what()), beat = appEnd ? beside(appEnd(), spells.filter((s) => !/planted/.test(s.id)).flatMap((s) => s.rows.map((r) => [r[3] + what.origin, r[0]]))) : null;
     const errors = hub.errors.filter((e) => !/^warn/.test(e)).map((e) => e.replace(/[A-Z]:[\\/][^\s"')]+/gi, '<a file>').slice(0, 160));
-    const r = { name, at: new Date(t00).toISOString(), window: win, clock, slow, cars: what.cars, real: !!ac, cardClock: how.clock, opened, what, whatEnd, memory: mem, planted, app: beat, errors, spells };
+    const r = { name, at: new Date(t00).toISOString(), window: win, clock, slow, cars: what.cars, real: !!ac, cardClock: how.clock, opened, opening: began, what, whatEnd, memory: mem, planted, app: beat, errors, spells };
     fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify(r)); const said = textOf(r); fs.writeFileSync(path.join(out, name + '.txt'), said.join('\n') + '\n'); said.forEach((x) => log(x)); return r;
   } finally { clearTimeout(kill); clearInterval(watch); card.end(); if (appEnd) appEnd(); if (hub && !stopped) await hub.close(); }
 }
@@ -177,10 +196,10 @@ async function tour({ root, out, ac = '', window: win = '2560x1440', clock = '20
 function topOf(profile) { const by = new Map(profile.nodes.map((n) => [n.id, n.callFrame])), out = new Map(); let all = 0; profile.samples.forEach((id, i) => { const d = profile.timeDeltas[i] || 0, c = by.get(id); all += d; const k = c.url ? c.url.split('?')[0].replace(/^.*\/app\//, '') + ' ' + (c.functionName || '(no name)') : c.functionName; out.set(k, (out.get(k) || 0) + d); }); return [...out].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => [k, r2(100 * v / all)]); }
 const lineOf = (s) => `${s.id}: median ${s.median} p95 ${s.p95} longest ${s.longest}; lows 1% ${s.low1} (${Math.round(1000 / s.low1)}/s) 0.1% ${s.low01} (${Math.round(1000 / s.low01)}/s); script own ${s.scriptOwn} (with waiting ${s.script}, tick ${s.tick}), card ${s.card}, browser ${s.drawing}: ${s.limit}; halves ${s.halves}; ${s.draws} draws, ${(s.tris / 1e6).toFixed(2)} M; card load ${s.gpu ? s.gpu.load + ' % at ' + s.gpu.mhz : '-'}${s.settled === false ? ' NOT SETTLED' : ''}`;
 function textOf(r) { const m = (x) => `page ${x.page.privateMB} MB (its card ${x.page.cardMB}), drawing process ${x.drawing.privateMB} MB, card held by it ${x.drawing.cardMB} MB, whole card ${x.wholeCardMB} MB`;
-  return [`${r.name}: ${r.window} at ${r.clock}${r.slow > 1 ? ', the page slowed ' + r.slow + ' times' : ''}, ${r.cars} ${r.real ? 'installed cars' : 'grey boxes'}, drawn at ${r.what.buffer.join('x')}; open in ${(r.opened / 1000).toFixed(1)} s`, ...r.spells.map((s) => '  ' + lineOf(s)), `  memory, open: ${m(r.memory.open)}; script heap ${r.what.heapMB}, pictures ${r.what.texMB}, shapes ${r.what.geoMB}`, `  memory, end:  ${m(r.memory.end)}; script heap ${r.whatEnd.heapMB}`,
+  return [`${r.name}: ${r.window} at ${r.clock}${r.slow > 1 ? ', the page slowed ' + r.slow + ' times' : ''}, ${r.cars} ${r.real ? 'installed cars' : 'grey boxes'}, drawn at ${r.what.buffer.join('x')}; open in ${(r.opened / 1000).toFixed(1)} s`, ...(r.opening ? [`  the opening: shown ${r.opening.shown} s after the blank page, every place standing at ${r.opening.settled} s; between them ${r.opening.frames} frames, median ${r.opening.median} p95 ${r.opening.p95} longest ${r.opening.longest}, over 25 ms ${r.opening.over25}, over 50 ms ${r.opening.over50}${r.opening.fault ? ' FAULT ' + r.opening.fault : ''}`] : []), ...r.spells.map((s) => '  ' + lineOf(s)), `  memory, open: ${m(r.memory.open)}; script heap ${r.what.heapMB}, pictures ${r.what.texMB}, shapes ${r.what.geoMB}`, `  memory, end:  ${m(r.memory.end)}; script heap ${r.whatEnd.heapMB}`,
     ...(r.planted ? [`  ${r.planted.ms} ms planted in script: its own work ${r.planted.scriptOwn}, the frame ${r.planted.frame}: ${r.planted.ok ? 'held' : 'DID NOT HOLD'}`] : []), ...(r.app ? ['  the app beside it: ' + JSON.stringify(r.app)] : []), ...r.errors.slice(0, 4).map((e) => '  FAULT ' + e)]; }
-module.exports = { figures, low, limitOf, beside, collections, allocated, tour, HELD, linesOf, pastOf };
+module.exports = { figures, low, limitOf, beside, collections, allocated, tour, HELD, linesOf, pastOf, onOf, openingOf };
 
 if (require.main === module) { const a = process.argv.slice(2), arg = (n, d = '') => { const i = a.indexOf('--' + n); return i < 0 ? d : a[i + 1]; }, list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
-  tour({ root: path.resolve(arg('hub')), out: path.resolve(arg('out')), ac: arg('cars-from'), window: arg('window', '2560x1440'), clock: arg('clock', '2026-12-21T12:00:00'), slow: Number(arg('slow', '1')), app: arg('app'), places: list(arg('places', 'hub,gate,drive,town,circuit,needle')), lines: list(arg('lines', 'walk,road')), list: arg('list') === 'yes', off: arg('off').split(';').map((x) => x.trim()).filter(Boolean), plant: Number(arg('plant', '0')), why: arg('why', 'no') === 'yes', early: arg('early', 'no') === 'yes', name: arg('name', 'tour') })
+  tour({ root: path.resolve(arg('hub')), out: path.resolve(arg('out')), ac: arg('cars-from'), window: arg('window', '2560x1440'), clock: arg('clock', '2026-12-21T12:00:00'), slow: Number(arg('slow', '1')), app: arg('app'), places: list(arg('places', 'hub,gate,drive,town,circuit,needle')), lines: list(arg('lines', 'walk,road')), list: arg('list') === 'yes', off: arg('off').split(';').map((x) => x.trim()).filter(Boolean), plant: Number(arg('plant', '0')), why: arg('why', 'no') === 'yes', early: arg('early', 'no') === 'yes', roadsFrom: path.resolve(arg('roads-from', arg('hub'))), name: arg('name', 'tour') })
     .then((r) => process.exit(r.errors.length || (r.planted && !r.planted.ok) ? 1 : 0), (e) => { console.error(e); process.exit(1); }); }
