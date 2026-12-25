@@ -381,6 +381,12 @@ the answer to a specific failure, and the comment above the function usually nam
   `lib/fixture.js` is the tiny project their examples run on.
 - `consonance/benches/lib/tree.test.js` (D762): a bench started from a git hook, or with a link in its station, leaves the caller's checkout
   alone.
+- `consonance/benches/world/clean-joints/run.js` (D825): parts that are not clean: finds, sorts into kinds, groups, tells and draws them. `bench.json`: its card.
+- `consonance/benches/world/clean-joints/parts.js` (D825): triangles taken apart into parts, and what two parts do to each other; pure.
+- `consonance/benches/world/clean-joints/open.js` (D825): a model file, a place, the hub, its bays or the roadside as triangles in node, each with the file that made it.
+- `consonance/benches/world/clean-joints/look.js` (D825): an eye with a free sight of a place, and a picture drawn by the processor.
+- `consonance/benches/world/clean-joints/gather.js` (D825): many runs as one list by maker.
+- `consonance/benches/world/clean-joints/check.test.js` (D825): its checks, on boxes and sheets written out there.
 - `consonance/benches/world/frame-times/cost.js` (L403): the cost sheet in the browser: places, switches, frames in pairs, planted costs, a second
   opening beside the first. `sheet.js`: its arithmetic: a row against its own pairs, the noise, split rows, the planted costs, the text.
 - `consonance/benches/world/frame-times/sheet.test.js` (L403): that arithmetic, no browser.
@@ -393,6 +399,8 @@ the answer to a specific failure, and the comment above the function usually nam
   was doing.
 - `consonance/benches/world/frame-times/felt.js` (D765): the hub's first minutes under a hand, every frame, causes taken away singly.
 - `consonance/benches/world/frame-times/felt.test.js` (D765): its arithmetic, no browser.
+- `consonance/benches/world/frame-times/shots.js` (D832): every idle shot timed by itself, by name, with its three lanes; the last one also beside our own work.
+- `consonance/benches/world/frame-times/shots.test.js` (D832): its sums, and how it reads the viewer's line.
 - `consonance/benches/world/green-jump/bench.json` (L403): the card: does one plant change in one frame as the camera draws away. `run.js`: the
   flight and its figures, one plant at a time.
 - `consonance/benches/world/green-jump/check.test.js` (L403): its check on the stand-in hub.

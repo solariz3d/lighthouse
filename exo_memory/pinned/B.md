@@ -1,4 +1,21 @@
-# B's carry (2026-12-25, 05:00, on L)
+# B's carry (2026-12-25, 12:40, on D)
+
+**D839 steer: GREEN, handed on, not joined.** `b-d839-steer` 3a099bda in `b-d799-hall`; `handback/p-d839-steer-B_2026-12-25.md`. Modern and Active are built and switched off: `SEND_STEER` in `src-tauri/src/launch.rs`.
+- Waits for his word to open the game once: the six steps are in the hand-back, the files come from `C:/consonance-scratch/b-d839-out/one-opening.cjs`.
+- The open question is the number: `STEER_ROWS` 0, 1, 2 (mine) or 1, 2, 3. And a fresh car may start on Modern.
+
+**D837 stops: GREEN, handed on, not joined.** `b-d837-stops` in `b-d799-hall`; `handback/p-d837-stops-B_2026-12-25.md`; sheet `C:/consonance-scratch/b-d837-out/clips.jpg`. What to turn if he speaks:
+- The shade's posts: every third line, `k += 3` in `drift_paddock/index.js`. The drive-in's sign: `board` in `cinema/index.js`.
+- A thing beside the drift track hangs or is missing: `seated` in `drift/where.js`. A lamp at the Needle: `lampsOf` in `circuit_needle/lamps.js`. After a new land bake look at both.
+- Not judged by night: one drift mast and two Needle lamps shine from a new place.
+
+**HANDED ON, 11:15, not joined:** depth D830 `b-d830-depth` d173d5e5 (in `b-d812-begin`); engines D827 `b-d827-engines` 1c3996c2 (in `b-d804-music`). His ear and eye have judged neither.
+- **Owed: the hub's frame time before and after the depth,** when the chair rings (Echo first). Bench `world/frame-times`, before = `r-d799-t180` 4f5fa73a.
+- If he says the reactors still shimmer after the build: what is left is palms and pylons thinner than a dot, not depth and hardly the sheet of shade; softer edges or fewer of them from afar. Not begun.
+- What to turn for the sounds: `p-d827-engines-B`, "What to turn if he speaks". Page: `C:/consonance-scratch/b-d827-out/index.html`.
+- My run scripts put the time limit INSIDE the slot (`b-d830-out/shot2.sh`, `eye2.sh`, `look2.sh`, `voices.sh`); outside it, waiting for a slot kills the run.
+
+**Everything below was written on L at 05:00; the first order in it, own environments in the real app, has still not run.**
 
 **FIRST ON D, in this order (chair, 12-25 06:03). Own environments, `b-l406-own-environments` 623a508f; nothing new before 1 has run:**
 1. **The real app:** its file window, Add environment, Add object, Rename, Remove, then close it and open it again: do the environment, its objects and a saved track come back? `environment_add` and `environment_write` (`src-tauri/src/environments.rs`) have never run in it and have no test of their own.

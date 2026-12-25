@@ -1,0 +1,22 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+the desert's stones: 7 of 11440 found no look that a neighbour had not taken
+page rows [33m9082[39m bags [33m2134[39m [33m452[39m MB  first 5.3 s, all 31.8 s
+the desert's stones: 7 of 11440 found no look that a neighbour had not taken
+worker rows [33m9082[39m bags [33m2134[39m [33m452[39m MB {"first":"kept","sides":"kept"} first 1.7 s, all 9.4 s
+main.json against kept.json the same, 9082 lines
+the desert's stones: 7 of 11440 found no look that a neighbour had not taken
+page rows [33m9082[39m bags [33m2134[39m [33m452[39m MB  first 9.4 s, all 29.0 s
+differs at [33m5436[39m 
+  A tile 60 -960 -7040 2.5 320 15.439999999999998 566.09 Float32Array:16641:4575b8740fc22a607d42 - {"position":"Float32Array:51471:33f1675bc6cb0324069b","normal":"Int8Array:68628:bedfa69a91fc41c9ba13","cover":"Uint8Array:68628:0bb7f7e00790e66294ac","lo":9.93999999 
+  B tile 60 -960 -7040 2.5 320 15.439999999999998 566.09 Float32Array:16641:3dc17a2e0ec79ef9e9aa - {"position":"Float32Array:51471:288db51237a421fd9168","normal":"Int8Array:68628:bedfa69a91fc41c9ba13","cover":"Uint8Array:68628:0bb7f7e00790e66294ac","lo":9.93999999
+main.json against plant.json 1 of 9082 lines differ
+the desert is worked out again: the kept copy's part 0 is spoiled
+the desert's stones: 7 of 11440 found no look that a neighbour had not taken
+the kept copy is not used: the kept copy's part 42 is spoiled
+worker rows [33m9082[39m bags [33m2134[39m [33m452[39m MB {"first":"made","sides":"made"} first 6.8 s, all 20.6 s
+main.json against mended.json the same, 9082 lines
+the kept copy is not used: its end is missing
+the desert's stones: 7 of 11440 found no look that a neighbour had not taken
+the kept copy is not used: its end is missing
+worker rows [33m9082[39m bags [33m2134[39m [33m452[39m MB {"first":"made","sides":"made"} first 7.2 s, all 20.8 s
+main.json against cut.json the same, 9082 lines

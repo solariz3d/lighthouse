@@ -1,0 +1,21 @@
+beside: open in 94.77 s, shown 17.01, every place 93.96; 14 cars
+   3.9 ms  256/s  p95    5.4  slowest tenth      4 | script own 3.6 (waiting 3.8) page 4.75 browser 4.63 card 3.74 | 698 draws 5.32 M | card 99 % 2797 MHz | the hub
+   6.2 ms  161/s  p95    8.7  slowest tenth      7 | script own 5.6 (waiting 6.1) page 7.33 browser 4.23 card 3 | 1165 draws 8.97 M | card 61 % 2800 MHz | the hub from the canyon floor
+   6.1 ms  164/s  p95    7.8  slowest tenth    6.4 | script own 5.6 (waiting 6) page 7.21 browser 4.26 card 3.03 | 1180 draws 9.09 M | card 60 % 2799 MHz | the hub from the canyon floor (alone)
+  10.1 ms   99/s  p95   16.8  slowest tenth   15.2 | script own 7.8 (waiting 9.8) page 11.42 browser 5.22 card 3.06 | 1186 draws 9.19 M | card 39 % 2815 MHz | the hub from the canyon floor (beside node tests, three at a time)
+  12.9 ms   78/s  p95   19.8  slowest tenth   17.3 | script own 9.2 (waiting 12.7) page 13.96 browser 5.76 card 3.02 | 1166 draws 8.87 M | card 26 % 2810 MHz | the hub from the canyon floor (beside node tests, three at a time)
+    10 ms  100/s  p95   18.3  slowest tenth   18.8 | script own 6.8 (waiting 9.8) page 11.28 browser 5.2 card 3.02 | 1186 draws 9.19 M | card 30 % 2801 MHz | the hub from the canyon floor (beside node tests, three at a time)
+  the tests were still running (24 files)
+   6.2 ms  161/s  p95    8.1  slowest tenth    6.3 | script own 5.6 (waiting 6) page 7.27 browser 4.26 card 3.03 | 1182 draws 9.19 M | card 60 % 2805 MHz | the hub from the canyon floor (alone, 2)
+   6.8 ms  147/s  p95    9.4  slowest tenth    7.6 | script own 5.8 (waiting 6.7) page 7.83 browser 4.38 card 3.01 | 1159 draws 8.95 M | card 55 % 2811 MHz | the hub from the canyon floor (beside a second hub, opening)
+   9.1 ms  110/s  p95   21.4  slowest tenth   19.7 | script own 6.6 (waiting 8.9) page 11.44 browser 5.82 card 3.05 | 1182 draws 9.19 M | card 25 % 2785 MHz | the hub from the canyon floor (beside a second hub, opening)
+   8.3 ms  120/s  p95   11.7  slowest tenth    9.9 | script own 6.3 (waiting 8.1) page 9.17 browser 4.86 card 5.78 | 1182 draws 9.19 M | card 79 % 2793 MHz | the hub from the canyon floor (beside a second hub, opening)
+   9.7 ms  103/s  p95   14.9  slowest tenth     14 | script own 7.2 (waiting 9.6) page 10.64 browser 5.41 card 5.63 | 1182 draws 9.19 M | card 99 % 2793 MHz | the hub from the canyon floor (beside a second hub, opening)
+  the second hub: in
+   7.1 ms  141/s  p95    9.5  slowest tenth    7.9 | script own 6.1 (waiting 7) page 8.12 browser 8.6 card 6.37 | 1159 draws 8.95 M | card 99 % 2790 MHz | the hub from the canyon floor (beside a second hub, drawing)
+   7.1 ms  141/s  p95    9.6  slowest tenth    8.2 | script own 6.1 (waiting 7) page 7.99 browser 7.54 card 6.13 | 1186 draws 9.18 M | card 99 % 2790 MHz | the hub from the canyon floor (beside a second hub, drawing)
+   7.3 ms  137/s  p95    9.7  slowest tenth      8 | script own 6.2 (waiting 7.1) page 8.13 browser 5.33 card 6.22 | 1165 draws 8.97 M | card 79 % 2785 MHz | the hub from the canyon floor (beside a second hub, drawing)
+   6.4 ms  156/s  p95    9.4  slowest tenth    7.6 | script own 5.6 (waiting 6.3) page 7.52 browser 4.33 card 3.04 | 1187 draws 9.18 M | card 59 % 2802 MHz | the hub from the canyon floor (alone, 3)
+
+the slowest first:
+   6.2 ms  161/s  p95    8.7  slowest tenth      7 | script own 5.6 (waiting 6.1) page 7.33 browser 4.23 card 3 | 1165 draws 8.97 M | card 61 % 2800 MHz | the hub from the canyon floor

@@ -1,0 +1,9 @@
+# E's carry (after D825's second hand-on, 2026-12-25 11:2x), for the lander to pin
+- **D832 IS OPEN AND MINE:** `exo_memory/loop/packet_d832_frames_2026-12-25.md`. Part 1 stands: `e-d832-frames` 2ccb723f in `C:/consonance-scratch/e-d809-time` (each idle shot its own row in input-late.log, with draws and triangles); it rides in the next build. Hand-back goes in `C:/consonance-scratch/e-d809-time-rec` on `e-d832-frames-rec`: not written yet.
+- **Parts 2 and 3 wait for the chair's ring that the machine is mine.** Then: every idle shot alone, the worst again with a run like ours beside it, the three lanes with his 14 cars at 2560x1440; and Bravo's depth piece before and after, d173d5e5 against 8c666d18 (`b-d830-depth`).
+- **What the timing needs first:** `consonance/benches/world/frame-times/tour.js --places idle` gives one figure for the whole loop. One for each shot is to be added (`W.idle.state().name` each frame). 73 shots of 8 to 9 s are over 10 minutes: two runs, each under 6. Cars: `--cars-from G:/SteamLibrary/steamapps/common/assettocorsa`.
+- **His log says more than the map:** slow idle shots came and went until 10:32, the lowest 31 a second in the row ending 10:31:56, with 98 to 123 between.
+- **D820 done:** `e-d820-finds-main` 234661a5, one commit on main 8c666d18. Not the older `e-d820-finds`: it conflicts.
+- **D825:** the tool lands, the list is a place to look. The try at the small corner failed; the patch is beside the hand-back. Do not try a third rule from shape.
+- Traps: Git Bash has no cargo on its path (`export PATH="$HOME/.cargo/bin:$PATH"`); a script that ends with `echo` says exit 0 whatever failed; look at what main holds NOW before writing "merge this"; there is no python here.
+- The older carry (L406 loading, the outlook, the pendulum's timing) still stands in `exo_memory/pinned/E.md`.
