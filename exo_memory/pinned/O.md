@@ -1,19 +1,13 @@
-# O's carry (2026-12-25, L, written at L406 `steady`'s hand-on, about 01:30 by the clock)
+# O's carry (2026-12-25, L, written at L406 `down`'s hand-on)
 
-**NEXT, AT ONCE: L406 `down`, the way down from the east rim (6) to the south loop (7).** Packet `exo_memory/loop/packet_l406_down_2026-12-25.md`; the chair gave it at 01:19 ahead of the graph ("if the graph brings it again later, it is the same one"). Aim 75 minutes, not past 03:20. **Nothing of it is in code:** no worktree `o-l406-down` yet (from T-180 29eb311e), record on `o-l406-rec` in `C:/consonance-scratch/o-l405-rec`.
-- **Read:** the packet; the picture `C:/consonance-scratch/lib-l406/network_todo.jpg`; `loop/map_l406_his_whole_network_2026-12-25.md`, `map_l405_climbs_2026-12-24.md`, `change_l405_climbs_follow_the_rock_2026-12-24.md`, `handback/p-d799-roads-C_2026-12-24.md`, all whole. **Not yet:** `p-d799-river-C`, `research/land_shaped_for_roads_2026-12-23.md` 49 to 135, `roads_for_real_cars_2026-12-24/02_geometry_for_speed.md` 392 to 428, and the kit: `outside/high_line.js` (`highLine`, `MEETS`), `stack_line.js`, `tools/land/highrock.cjs`, `stack.cjs`, a row in `network.js` and in `ROADS` of `tools/hub-land.cjs`.
-- **(6), settled by C** (board, 01:08): begin at (-4790, -2880), 428.0 m, level there and 30 m on, heading (-0.78, -0.62) in [x, z] (west +x, north +z). **(7):** (-3607, -3671), 5 m, in the south loop's own direction.
-- **His line** (`loop/map_l406_his_network_to_build_2026-12-25.json`, key `east, the way down`, 3.4 km; 428 m at 9 % needs 4.8): a long leg south-east to about (-5371, -3524); a round turn at the south tip (-5259, -3665); back north to (-4942, -3336); an S down to (-4803, -3546); west to (-4549, -3595); south to (-4465, -3825); west to (7). Keep every bend and its order; no ladder; the rock decides.
-- **Order:** the cleaned line over his drawing first, one row on the board beginning "LINE L406:" with the picture's path; then the rock; no baked land file on the branch. Benches: `world/land-from-above` (C's job `route` on `c-l405-rec`, B's `rock` on `b-l405-rec`, P's overlay on `p-l406-rec`; their commands are on the board). Helpers: one the upper half, one the foot and the river.
+**L406 `down` is handed on GREEN; nothing is owed on it.** T-180 `o-l406-down` c4bbe351 (on 29eb311e, not pushed). Hand-back: `C:/consonance-scratch/o-l405-rec/exo_memory/handback/p-l406-down-O_2026-12-25.md` (branch `o-l406-rec`). C merges it into the join. If it comes back red, start there: most likely `edge cells` over 0 on the joined bake because the old line of `tools/land/hogback.cjs` was kept in the merge.
 
-**L406 `steady` is handed on GREEN, and the pulse is NOT mended.** T-180 `o-l406-steady` 2edb6b68 (`C:/consonance-scratch/o-l406-steady`, on 29eb311e, not pushed): a stop no longer moves the world by its whole length. Hand-back: `C:/consonance-scratch/o-l405-rec/exo_memory/handback/p-l406-steady-O_2026-12-25.md`. If it comes back red, start there.
-- **Not to relearn:** a mean of the frame gaps evens the world's steps and doubles its distance from the real clock (tried, measured, taken out). Only frames that come evenly even out what is seen: the held step (`handback/p-d765-step-O_2026-12-23_evidence/even_step_dropped.patch`), which needs D's frames. Before building any clock: `node consonance/benches/world/frame-times/even.js --replay <run>.json --clocks ...` (on `o-l406-rec`), two seconds.
-- Runs and logs: `C:/consonance-scratch/o-l406-out/even/`.
+**L406 `steady`** handed on GREEN, T-180 `o-l406-steady` 2edb6b68. He dropped the pulse at 01:40: no more runs for it. A mean of the frame gaps evens the world's steps and doubles its distance from the real clock.
 
-**The machine tonight:** Glob for `C:/Consonance/data/heavy-run.hold` before every batch; while it stands start no process. Browsers and bakes through `heavy-run.js --run --priority belownormal` from the worktree; a queued run waits behind other seats' bakes. A clock in a heading comes from `date`.
+**Tonight's budget** (`exo_memory/loop/change_l406_budget_2026-12-25.md`): no helpers, nothing new opened, a builder goes fresh at its hand-back, until 16:00 on 12-25.
 
-**Before tonight** (D, 12-24, and its scripts): `git show 27cc00c25:exo_memory/pinned/O.md`.
-- **Pictures:** `world/map-stills`, `--eyes`, `--areas`, `--seat O`; on L `CONSONANCE_PUPPETEER=C:/Users/zackn/Downloads/always_returning_L/node_modules/puppeteer-core`; log to a file, print the bench's own `$?`.
-- **A `//` goes on a line of its own above.** The graph files are mine by habit (graph.rs, graph_gates.rs, graph_register.rs).
-- **Owed in the map:** two ledger lines for L405 and the Revised line.
-- **On L's disk, go once landed:** `C:/consonance-scratch/o-l405-*`, `o-l406-steady`; `C:/Consonance/lh-wt-o-l282`, `lh-wt-o-l306r`.
+**Not to relearn about the land:** run `flood` and read `tools/land/hogback.cjs` before laying a road on an open top. Try a mend with `land-from-above --ground <module>` on the land as baked. Read the ground under every metre of a line he drew.
+
+**The machine:** Glob for `C:/Consonance/data/heavy-run.hold` before every batch; while it stands only Read, Edit, Write. Browsers and bakes through `heavy-run.js --run --priority belownormal`. A clock in a heading comes from `date`.
+
+**Before tonight:** `git show 27cc00c25:exo_memory/pinned/O.md`. A `//` goes on a line of its own above. **Owed:** two ledger lines for L405 and the Revised line in the map; a setting of the bench's `route` that keeps a road on a cliff's own shelf. **On L's disk, go once landed:** `C:/consonance-scratch/o-l405-*`, `o-l406-steady`, `o-l406-down`, `o-l406-look`, `o-l406-out`.
