@@ -6,6 +6,15 @@ This closes "a new area for the protos" (01:48, `loop/note_car_list_and_protos_2
 
 **HIS, 07:20, drawn on the plan:** the road round the outside crossed out in red; the camera's flight outside the hub crossed out in red; in white, the camera's way INSIDE, past the cars, out through the back and over the bridge into the small ring, with a green tick. And in the picture's name: "also arent there more protos than 3 ohyeah even added one more this update".
 
+**HIS, 07:23:** "dont follow my line exactly for the camera it was wonky but somewhere there, and it should fly past which ever cars it crosses with a cool movement"
+
+So the line is a direction, not a path to trace. My reading of the movement, his to judge by eye:
+- It starts at whichever car is chosen, so the way is worked out each time: the shorter side round the ring, inside it, then out through the gap at the back.
+- Low, at about the height of a car's shoulder, and close by each car it crosses: the view leans into the curve and turns a little to hold each car as it goes by, then lets it go.
+- One breath: slow off the first car, quickest over the bridge, slow again into the turn round the proto. No stop, no cut, no corner. The same way back, for a T-180 picked from there.
+- It never goes through a car, a column or a blade (`hub/sizes.js` has where each stands), for any number of cars. A second click on the way turns it, it does not queue. Under reduced motion it cuts.
+- He sees it as a film, two or three versions of the movement, before it is settled.
+
 **What he will see:** he clicks Protos; the camera glides inside the hub past the cars, out through the back, over the bridge and into a smaller round building, and goes round the chosen proto there as it does round a T-180. He drives there the same way. No road outside.
 
 ## His, and settled
