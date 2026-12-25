@@ -17,7 +17,7 @@
     "ground": { "what": "for a model: the height it stands on, or a module of your own (.mjs) that exports at(x, z). Without it feet are not looked at. A place stands on its checkout's own land" },
     "meant": { "what": "pairs that go into each other on purpose, by the names the maker gave: '<part> in <part> <metres at most>', with ; between and * for any letters; in ground for a foot. The list says how often each was let through, and names one that never was", "like": "leg* in shoe* 0.6; post* in ground" },
     "only": { "what": "list only what has a part of this name, * for any letters" },
-    "leave": { "what": "parts not looked at at all, whole names with * for any letters and a comma between: plants. A name taken by mistake hides its faults, so the results tell what was left out" },
+    "leave": { "what": "parts not looked at at all, whole names with * for any letters and a comma between: plants. A name taken by mistake hides its faults, so the results tell what was left out. With gather: names or makers' files to take out of the list" },
     "earth": { "what": "names of parts that are rock, sand or land: what stands in them is right. Whole names with * for any letters and a comma between" },
     "tolerance": { "what": "metres one part may go into another and still be clean", "default": "0.03" },
     "gap": { "what": "metres between two parts that still count as touching", "default": "0.05" },

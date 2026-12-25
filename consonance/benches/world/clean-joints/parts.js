@@ -16,6 +16,7 @@
  *       depth    how far inside, to the nearest face; along: how long the run inside is; out: how far it stands out on the far side, or past the side; p: where to look
  *   flush(A, B) -> { area, p } or null: faces of both in one plane, looking the same way, one over the other: they flicker where the two differ in colour
  *                              either: two sheets, whichever way they look, and `apart` metres between them at the most
+ *   crosses(A, B)              whether they go into each other at all, no more: quick
  *   sameAs(part)               a word that two parts share when one is the other moved, not turned
  *   near(part, p) -> metres to its nearest face      inside(part, p)      firstHit(part, from, dir, far) -> metres, or Infinity */
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -171,6 +172,11 @@ function run(A, B, tol) {
   }
   if (o.ends) { o.ends.out = o.past; if (o.door) o.ends.p = o.door.p; } if (!B.solid) o.whole = false; return o;
 }
+/** Does an edge of one cross a face of the other: all that is asked of a part and the rock it stands in. */
+function crosses(A, B) {
+  const some = (X, Y) => (X.edges.length > 24 ? X.lines.meeting(Y.lo, Y.hi).map((i) => X.edges[i]) : X.edges).some(([p, q]) => { const d = sub(q, p), l = len(d); return l > 1e-6 && Y.tree.hits(p, unit(d), l, true).length > 0; });
+  return A.edges.length <= B.edges.length ? some(A, B) || some(B, A) : some(B, A) || some(A, B);
+}
 function meet(A, B, tol = 0.03) {
   if (!boxesMeet(A, B, 0)) return null; const a = run(A, B, tol), b = run(B, A, tol), touch = a.touch || b.touch, best = (x, y) => (!x ? y : !y ? x : x.sheet !== y.sheet ? (x.sheet ? y : x) : x.depth >= y.depth ? x : y);
   if ((a.whole && a.ends) || (b.whole && b.ends)) return { touch: true, hits: { kind: 'buried', ...(a.whole && a.ends ? a.ends : b.ends) } };
@@ -204,4 +210,4 @@ function sameAs(q) {
   const w = q.tris + '.' + q.solid + '.' + a + '.' + b; words.set(q, w); return w;
 }
 
-module.exports = { sameAs, flush, partsOf, meet, near, inside, firstHit, boxesMeet, inBox, sub, add, dot, cross, len, unit };
+module.exports = { crosses, sameAs, flush, partsOf, meet, near, inside, firstHit, boxesMeet, inBox, sub, add, dot, cross, len, unit };

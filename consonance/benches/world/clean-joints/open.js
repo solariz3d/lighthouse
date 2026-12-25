@@ -130,8 +130,8 @@ async function openThing({ thing, checkout, ground, bays = 14, only = [] }) {
   }
   if (!globalThis.Worker) globalThis.Worker = pageWorker(); const stops = path.join(root, 'app', 'home', 'world', 'areas', 'stops', 'index.js'), more = fs.existsSync(stops) ? await import(pathToFileURL(stops).href) : null;
   const folders = foldersOf(root), open = solidsOf(root, folders, more && more.STOPS && more.MODULES ? { plan: more.STOPS, modules: more.MODULES } : null), models = modelsOf(root); await signed(url);
-  if (thing === 'hub') { const W = await open(); return { title: 'the hub for ' + bays, pieces: flat(await W.hub(Number(bays)), '', models), ground: (x, z) => W.land.floorAt(x, z) }; }
-  if (thing === 'bays') { const W = await open(); return { title: 'two bays of the hub', pieces: flat(await baysOf(W.THREE, url), '', models), ground: null }; }
+  if (thing === 'hub') { const W = await open(); return { title: 'the hub for ' + bays, pieces: flat(await W.hub(Number(bays)), ''), ground: (x, z) => W.land.floorAt(x, z) }; }
+  if (thing === 'bays') { const W = await open(); return { title: 'two bays of the hub', pieces: flat(await baysOf(W.THREE, url), ''), ground: null }; }
   const m = /^areas\/(\w+)$/.exec(thing); if (!m) throw refuse('a thing is a .glb, areas/<name>, hub or road-bridges; got ' + thing);
   const names = m[1] === 'stops' && more ? Object.keys(more.STOPS) : folders.has(m[1]) ? [m[1]] : [...folders].filter(([, f]) => f === m[1]).map(([n]) => n); if (!names.length) throw refuse('there is no place ' + m[1] + '; there are: ' + [...folders.keys()].join(', '));
   const W = await open(), pieces = []; for (const n of names) pieces.push(...flat(await W.area(n), n, models));
