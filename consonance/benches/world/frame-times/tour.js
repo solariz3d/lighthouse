@@ -18,6 +18,7 @@
  *   --lines "on:the east rim@1500": a drive at 80 m/s along the road of that name, from so many metres along it, 30 s or to its end. --roads-from <checkout>: the
  *   named roads are read there and not in the checkout timed, so one that has no such road yet is timed from the very same moving eye, through the air
  *   The opening is on record in every run: when the hub was first shown, when every place stood, and the frames between (over 25 and 50 ms, and the longest)
+ *   --off unseen: with everything drawn that the land hides (outside/unseen.js), where the hub has that rule
  *   --list yes: at each place, the draws of one frame by the part that makes them. --off "part;part": each a pattern for the names --list says; the place timed with that
  *   part hidden, then whole again
  *   --slow: the page's thread slowed so many times (the browser's own); --plant: ms of waiting put in every frame's script at the first place, which must show
@@ -127,7 +128,7 @@ function install() {
     B.draw = function (ro, ...rest) { if (frames === 1) { const o = ro.object, k = partOf(o), g = ro.geometry, n = ((g.index || g.attributes.position || { count: 0 }).count / 3) * (o.isInstancedMesh ? o.count : 1), a = parts[k] || (parts[k] = [0, 0]); a[0]++; a[1] += n; const own = (o.name || '') + ' | ' + k; names[own] = (names[own] || 0) + 1; } return draw.call(this, ro, ...rest); };
     window.__told = (fr) => { told(fr); if (++frames === 2) { B.draw = draw; window.__told = told; done({ parts, names }); } }; setTimeout(() => { B.draw = draw; window.__told = told; fail(new Error('no frame was drawn to list')); }, 5000); });
   const within = (o) => { let s = ''; for (let p = o.parent; p; p = p.parent) if (p.name) s += ' | in ' + p.name; return s; };
-  let hidden = null; T.off = (re) => { if (hidden) { for (const [o, m] of hidden) o.layers.mask = m; hidden = null; } if (!re) return 0; const x = new RegExp(re); hidden = []; W.scene.traverse((o) => { if ((o.isMesh || o.isLine || o.isPoints || o.isSprite) && x.test((o.name || '') + ' | ' + partOf(o) + within(o))) { hidden.push([o, o.layers.mask]); o.layers.mask = 0; } }); return hidden.length; };
+  let hidden = null; T.off = (re) => { const U = window.__desert && window.__desert.unseen; if (U && U.on) { U.on(re !== 'unseen'); if (re === 'unseen') return 1; } if (hidden) { for (const [o, m] of hidden) o.layers.mask = m; hidden = null; } if (!re) return 0; const x = new RegExp(re); hidden = []; W.scene.traverse((o) => { if ((o.isMesh || o.isLine || o.isPoints || o.isSprite) && x.test((o.name || '') + ' | ' + partOf(o) + within(o))) { hidden.push([o, o.layers.mask]); o.layers.mask = 0; } }); return hidden.length; };
   T.what = () => { const s = W.stats(); return { cars: s.loaded, texMB: s.texMB, geoMB: s.geoMB, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : null, buffer: [R.domElement.width, R.domElement.height], origin: performance.timeOrigin }; };
   return { clock };
 }

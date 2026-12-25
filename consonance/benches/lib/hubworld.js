@@ -67,7 +67,7 @@ const HELD = FRAME + `    const F = typeof window !== 'undefined' ? window.__sti
 // the land and its areas, handed to the bench so it can wait for them. Not needed: an older hub has neither.
 const PATCHES = [
   { file: '/world/idlecam.js', from: FRAME, to: HELD, needed: true },
-  { file: '/world/outside/desert.js', from: '  return { group, areas, land,', to: '  if (typeof window !== \'undefined\') window.__desert = { areas, land, shade };\n  return { group, areas, land,' },
+  { file: '/world/outside/desert.js', from: '  return { group, areas, land,', to: '  if (typeof window !== \'undefined\') window.__desert = { areas, land, shade, unseen: typeof unseen === \'undefined\' ? null : unseen };\n  return { group, areas, land,' },
   { file: '/world/outside/landdraw.js', from: '  return { tex, of, setSun, step,', to: '  return { busy: () => !!job, tex, of, setSun, step,' },
 ];
 
