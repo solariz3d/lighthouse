@@ -75,6 +75,7 @@
   "out": "In the folder you give with out: <eye>_<light>.mp4 (h264, no sound), row_<eye>_<light>.jpg, and the pictures it was made of in frames_<eye>_<light>. Exit 1 if the page complained.",
   "reset": "Nothing is left in the station; the browser and the server end with the run. The checkout is never written.",
   "notes": [
+    "Two films of one shot, before a change and after it, in numbers and a map of where they blink, over a part of the picture alone: node consonance/benches/world/film/jumps.js <frames folder> <frames folder> --crop x,y,w,h --map out.png. No browser.",
     "The page's Date.now and the time each area's tick is given go forward by one picture's worth and then stand until it is taken, so the film is even however slow the machine. It says nothing about how smooth the world runs: that is frame-times.",
     "What goes by the card's own clock (steam, water, a cinema's picture) or by performance.now runs on at the machine's pace and will look wrong here.",
     "With idle and without changes the clock is held at one moment, so the sun and its shadows never step: a film of that kind says nothing about shadows that jump. Two frames are drawn for each picture, so work the hub spreads over many frames takes some three times as long in the film as in the hub. It takes a heavy-run slot by itself. Some 5 pictures a second: ten seconds at 20 take a minute or so."
