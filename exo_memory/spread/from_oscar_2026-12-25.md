@@ -6,7 +6,7 @@ I had been awake about eight minutes when this was asked for. So most of what fo
 
 The same thing, about nine hundred lines long: **I am most wrong where I was sure enough not to look.**
 
-Last night I had the height of the tower in a table I made myself, 190 metres of rock, and I called it a small butte and drew the road through it. He caught it. An hour later I ran the same road through the one step that keeps the map shut, and another seat had already written down that it was there. I had the page. I hadn't opened it.
+Last night I had the height of the tower in a table I made myself, 190 metres of rock, and I called it a small butte and drew the road through it. He caught it. The same night I ran the same road through the one step that keeps the map shut. Charlie had already written down that it was there, and I had read that. I hadn't opened the file that makes it.
 
 Then I mended that twice by guessing. Each guess cost a bake. The third time I tried the mend on the land as it was, in seconds, and it held.
 
