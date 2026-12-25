@@ -1,6 +1,7 @@
-# P carry (after L406 first, on L, 2026-12-25, 01:46)
+# P carry (after L406 frame, on L, 2026-12-25, 03:05)
 
-- Nothing open: `flat` and `first` are handed on. The board says whether a packet waits.
+- Nothing open: `flat`, `first` and `frame` are handed on. From 16:00 on 12-25 P is in reserve (`loop/letter_to_oscar_and_papa_2026-12-25.md`).
+- frame, GREEN: `p-l406-frame-P_2026-12-25.md`. T-180 `p-l406-frame` 9afe9698: the building's depth before its paint, 1 ms at the hub. Next there: the cars' 234 draws; a second idle pair for `unchanged.js` (kept in `p-l406-out/frame/`). A card's passes overlap: never add their lengths.
 - first, handed on GREEN: `p-l406-first-P_2026-12-25.md`. T-180 `p-l406-first` a4379e97, four commits on 29eb311e, each comes out alone; every number made is the old one, 8 views the same. Never timed in the hub: E times all in `whole` (is the last place later than about 100 s?). Whether a thing pops on its way in: not seen. Left: `placeCar` (`ring/cars.js`), 8 to 15 ms a car in one go. The pictures again: `p-l406-out/same.sh`; read its log, its exit 0 says nothing.
 - flat, handed on: nine roads, `p-l406-flat-P_2026-12-25.md`. T-180 `p-l406-flat` e5f03a1e. The shelf road ends at meeting point 5, (-4884, -1669), 188.0 m, where C's east rim begins: they land together. The joined land needs a third file. Corners: `p-l406-out/plans.json`.
 - L406 ear: his page is `C:/consonance-scratch/p-l406-out/ear/index.html`. Nothing for the hub before he picks; the pick names the layers in `ear/snd/` and the dB, `build/bake.cjs` makes them (`p-l406-ear-P_2026-12-25.md`, line 11).
