@@ -12,7 +12,7 @@ Three pages, in this order: this one; `list_for_D_2026-12-25-L.md` (all that is 
 
 ## Waiting on him, one at a time, never as a list
 - **The south rim, yes or a change;** then a tunnel or a cut at bridge 6. He asked for the bridges at 06:57 and got the link; he had not opened the page again by 07:09 (it says 06:03). So he has **not seen** the two bridges drawn from real ones.
-- **The junctions:** the five new ones went on their page at 07:03, and he has not opened it since 06:31. Not shown to him yet, whatever the notes say.
+- **The junctions:** nine new ones are on their page since 07:12, and he has not opened it since 06:31. Not shown to him yet, whatever the notes say.
 - **The town:** its look has his yes as I read it (`change_l406_town_yes`), and his bar is the photograph (`change_l406_town_detail`). **No Subaru.** The first house went on the page at 07:09; not seen by him.
 - His ear for the desert's own sound. The area for the protos, thought up with him. The line about tests in his own `~/.claude/CLAUDE.md`. The bitten sand edges on the paved roads: clean, or soft on the lonely ones.
 
