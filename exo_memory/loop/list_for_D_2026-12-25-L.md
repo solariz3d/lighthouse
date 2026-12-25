@@ -27,3 +27,4 @@ The night's handoff takes its rows from here. A row leaves when L finishes it to
     - The south line comes within 300 m of the edge of the square: `flood` before anything else there.
     - Lesson of 02:04: read the ground column under every metre before a line goes to him.
 12. **A's checks for the new car,** if they stopped at a whole step tonight for the week's sake (`change_l406_budget_2026-12-25.md`).
+13. **Four builders by craft, from 16:00** (his yes 02:57): `loop/crafts_four_builders_2026-12-25.md`. The chair routes by it; at most four at once, Oscar and Papa in reserve, helpers only at his word. **D must apply:** `seat_models` in D's `~/.consonance.json` (every seat `opus`, Harmonia named too, the Third Place `fable`), `/effort high`.

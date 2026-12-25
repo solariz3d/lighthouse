@@ -18,6 +18,7 @@
 **So:** an archetype here is a craft with its own notes, benches and list of what good is, and the work that keeps coming to it. Not a title in a brief. One maker a piece. No checker's seat: the neighbour craft looks once.
 
 ## The four (inferred from our work, not tested)
+**Corrected 02:57, his: he is the Driver.** The third is the Mechanic, who makes and mends what he drives: `loop/crafts_four_builders_2026-12-25.md`.
 | | Asks | Track Builder | Consonance | A game | Who, by record |
 |---|---|---|---|---|---|
 | **The Engineer** | does it work inside? | the app, files, tracks written out, sound code | the Rust, delivery, gates, hooks, benches | world generator, saves | Bravo |
