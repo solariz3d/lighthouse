@@ -8,6 +8,11 @@
 5. **Bench:** `steps` (the ground in its level steps) into the picture job of `world/land-from-above`; it is `rimsouth/steps.cjs` in L's scratch.
 Every `C:/consonance-scratch` path below is on L only.
 
+**Meetings of roads, `b-l406-meet1` b147258d: eight built, not joined, he has not judged them** (15, 19, R, C, H, 1, 9, 6; `handback/p-l406-meet1-B_2026-12-25.md`). 6 and the mended 9 not seen in the game. The list with the other batches: `loop/meetings_list_2026-12-25.md`. What to turn if he speaks:
+- A corner too wide or too tight: `sharp`, `wide`, `ease` of its row in `hub/roads_meets.js`. The wedge between two roads looks like a lane, or too broken: `PALE` in `hub/roads_splits.js`. The dirt fan too big, or too much dust on the tar: `wide`, `tail`, `SPILL` in `hub/roads_dirt.js`.
+- 9 has its elbow again: `ROUND` in `roads_splits.js`.
+- He misses the old way to the farm: the first points of 'to the solar farm' in `outside/network.js`.
+
 **Own environments and Objects: built, not joined, he has not judged them.** `b-l406-own-environments` 623a508f. Hand-backs: `p-l406-own-environments-B`, `p-l406-pieces-B` (2026-12-25). What to turn if he speaks:
 - The light or the sky over a brought in scene: `app/preview/ownworld.js` skyPicture, the sun's 3.4, environmentIntensity 0.42. The plain ground's colour: `flat` there.
 - How a thing is taken hold of, or from what width it counts as ground: `app/core/objects.js` thingAt, LAND. Its words and buttons: `draw` there.
