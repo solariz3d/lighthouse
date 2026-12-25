@@ -1,6 +1,8 @@
 # E's carry (L406 loading: the builder's desert comes in sooner; L, 2026-12-25 05:06)
 
 ## Open and mine
+- **9497de40 waits for the next build** (two commits on c5f8ce02, which is in tonight's). The Ears and the pendulum are not to be timed before the keeper leaves; the scripts stand: `load/ears.sh`, `load/pend.sh`.
+- **No long test runs:** one look, then hand on.
 - **L406 loading, handed in to the chair (no graph).** `p-l406-loading-E_2026-12-25.md`; T-180 `e-l406-loading` c494cc95. About 58 s to every place standing, 163 before, in an ordinary slot.
 - **Next on it:** the clean pair on D (`C:/consonance-scratch/e-l406-out/load/pair.sh` holds the shape; both checkouts must stand on the commits named); the 11 s before the first picture (`network.js` and `westhigh_line.js` at import 2.5 s, `land.js` `meshOf` 1.5, `drawRoads` 1.3); 24 to 30 s before the first place shows; shapes kept on disk; the hub's own opening with the worker, never timed.
 - **The pendulum's timing** (O, 5c5885a0): `load/pend.sh` → `C:/consonance-scratch/e-l406-out/pend/pend.log`; whole, without, whole, from the bowl's edge and the loop.
