@@ -29,3 +29,17 @@ Cause, by reading, and the times fit: the opening film gives up at 15 s from the
 **My lean:** draw when the hub, the chosen car and its neighbours stand, and bring the other cars in after. Against it: his of 12-12, that nothing pops in. So only if the far bays can fill unseen.
 TIER: check it — seen at once: yes; cheap to undo: yes
 **Wrong if** the second opening is still past 10 s; or the menus show once without the world.
+
+## His log to 13:57, read for what slows him (`input-late.log`, build 1e42c2bf, 2560x1440)
+| since the click | view | frames a second | middle frame | draws |
+|---|---|---|---|---|
+| 23 to 58 s, places loading | hub | 59 to 75 | 12.9 to 15.3 ms | 701 to 785 |
+| 58 to 147 s, places loading | hub | 116 to 144 | 6.1 to 7.3 ms, single frames to 136 | 722 to 761 |
+| from about 147 s, all in | hub, window in front | **205** | 4.5 ms | 766 |
+| all in | "skimming the roof" | **74** | 12.8 ms | 1,178 (8.9 M triangles) |
+| all in | "up the drive, through the Ring" | 83 | 10.6 ms | 1,147 |
+| all in | "up through the opening" | 336 | 3.0 ms | 296 |
+- **The first two minutes are the slow part.** Places come in until about 2 min 27 s after the click, and the hub runs at a third to two thirds of its speed until then.
+- Once all is in, nearly every long frame is the drawing call, and it follows the draws. This is what D832 found; nothing in it changes what Echo times.
+- "skimming the roof" is slower than its draws alone explain: D832's 0.46 ms for each 100 would give roughly 6.5 ms from the hub's 4.5. Not known why; its triangles are the most in the list.
+- Five seconds at about 13:58: nothing of ours used the processor to speak of; the card 46 % busy. **Mine:** two short test runs of my own went beside his hub between about 13:54 and 13:56, so those rows may read a little low.
