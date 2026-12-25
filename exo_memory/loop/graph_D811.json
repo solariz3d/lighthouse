@@ -1,0 +1,82 @@
+{
+ "lap": "D811",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "6f96df700be6d0b9d035adaf2e4f32b8ac06a7d5",
+  "C:/Users/nname/Desktop/lighthouse": "b2c46673473c94cb0b7603e645d9a541aaefa447"
+ },
+ "nodes": [
+  {
+   "id": "line",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d811_line_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d811-line-A_2026-12-24.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/*.js",
+    "src/**/*.js",
+    "test/*.js",
+    "test/**/*.js",
+    "src/core/README.md",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-d811-*",
+    "exo_memory/handback/p-d811-*/**/*.js*",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "gate",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d811_gate_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d811-gate-E_2026-12-24.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/*.js",
+    "src/**/*.js",
+    "test/*.js",
+    "test/**/*.js",
+    "src/core/README.md",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-d811-*",
+    "exo_memory/handback/p-d811-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "line",
+   "to": "gate",
+   "gates": [
+    "digest",
+    "scope",
+    "verdict"
+   ]
+  }
+ ],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

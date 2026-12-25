@@ -1,0 +1,190 @@
+{
+ "lap": "D812",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "6f96df700be6d0b9d035adaf2e4f32b8ac06a7d5",
+  "C:/Users/nname/Desktop/lighthouse": "b2c46673473c94cb0b7603e645d9a541aaefa447"
+ },
+ "nodes": [
+  {
+   "id": "begin",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d812_begin_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d812-begin-B_2026-12-24.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/*.js",
+    "src/**/*.js",
+    "test/*.js",
+    "test/**/*.js",
+    "src/core/README.md",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-d812-*",
+    "exo_memory/handback/p-d812-*/**/*.js*",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "places",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d812_places_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d812-places-O_2026-12-24.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/*.js",
+    "src/**/*.js",
+    "test/*.js",
+    "test/**/*.js",
+    "src/core/README.md",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-d812-*",
+    "exo_memory/handback/p-d812-*/**/*.js*",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "hide",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d812_hide_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d812-hide-P_2026-12-24.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/*.js",
+    "src/**/*.js",
+    "test/*.js",
+    "test/**/*.js",
+    "src/core/README.md",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-d812-*",
+    "exo_memory/handback/p-d812-*/**/*.js*",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "door",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d812_door_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d812-door-C_2026-12-24.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/*.js",
+    "src/**/*.js",
+    "test/*.js",
+    "test/**/*.js",
+    "src/core/README.md",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-d812-*",
+    "exo_memory/handback/p-d812-*/**/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "whole",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d812_whole_2026-12-24.md",
+   "handback": "exo_memory/handback/p-d812-whole-E_2026-12-24.md",
+   "allow": [
+    "app/*.js",
+    "app/*.html",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src/*.js",
+    "src/**/*.js",
+    "test/*.js",
+    "test/**/*.js",
+    "src/core/README.md",
+    "tools/*.cjs",
+    "consonance/benches/world/frame-times/*.js*",
+    "consonance/benches/world/map-stills/*.js*",
+    "consonance/benches/pictures/side-by-side/*.js*",
+    "exo_memory/handback/p-d812-*",
+    "exo_memory/handback/p-d812-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "begin",
+   "to": "whole",
+   "gates": [
+    "digest",
+    "scope",
+    "verdict"
+   ]
+  },
+  {
+   "from": "places",
+   "to": "whole",
+   "gates": [
+    "digest",
+    "scope",
+    "verdict"
+   ]
+  },
+  {
+   "from": "hide",
+   "to": "whole",
+   "gates": [
+    "digest",
+    "scope",
+    "verdict"
+   ]
+  },
+  {
+   "from": "door",
+   "to": "whole",
+   "gates": [
+    "digest",
+    "scope",
+    "verdict"
+   ]
+  }
+ ],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
