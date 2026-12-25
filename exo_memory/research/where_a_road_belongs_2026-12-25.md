@@ -1,4 +1,4 @@
-# Where a road or a junction has to be to work (librarian, L, 2026-12-25 06:45)
+# Where a road or a junction has to be to work (librarian, L, 2026-12-25 06:37)
 
 **HIS, 06:32:** "just realized, now we need to do a research pass on how to properly be aware of where it needs to be to be not just realistic, but functional"
 
