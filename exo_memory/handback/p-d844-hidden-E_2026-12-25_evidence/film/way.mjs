@@ -1,0 +1,13 @@
+// the way of the film: node way.mjs <checkout> <out folder>. Ten cuts between the hub's own cameras, the roof, the well and outside; five circles round the ring; two of them again with a late answer planted
+import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
+const [root, out] = process.argv.slice(2), at = (f) => import(pathToFileURL(path.join(root, 'app/home/world', f)).href);
+const { hubSizes } = await at('hub/sizes.js'), { frameAt, toWorld, CAM_LOCAL } = await at('ringlayout.js'), N = 14, S = hubSizes(N), TAU = 2 * Math.PI;
+const look = (pos, to, fov) => { const v = to.map((c, i) => c - pos[i]), l = Math.hypot(...v); return { pos, dir: v.map((c) => c / l), fov }; };
+const hubCam = (i) => { const a = S.bays[i]; return look(toWorld(frameAt(a, N, S.rr), CAM_LOCAL), [S.rr * Math.cos(a), 0.75, S.rr * Math.sin(a)], 35); };
+const round = (r, y, to, fov, from = 0) => (a) => { const b = a * TAU + from; return look([r * Math.cos(b), typeof y === 'function' ? y(a) : y, r * Math.sin(b)], [to[0] * Math.cos(b + to[2]), to[1], to[0] * Math.sin(b + to[2])], fov); };
+const foot = round(41, 1.7, [0, 1.2, 0], 50), low = round(74, (a) => 4 + 5 * Math.sin(a * TAU * 2), [0, 1.5, 0], 40), roof = round(60, (a) => 22 + 10 * Math.sin(a * TAU * 3), [0, 2, 0], 45), well = round(9, (a) => 1.2 + 8.5 * a, [34, 1, 0.5], 70, 1), across = round(24, 1.6, [32.6, 1, 2.6], 55);
+const line = (f, n) => Array.from({ length: n }, (_, k) => f(k / n)), n = Number(process.argv[4] || 120);
+const cuts = [hubCam(0), roof(0.1), hubCam(5), low(0.35), hubCam(10), well(0.6), foot(0.8), hubCam(3), across(0.2), hubCam(8), low(0.7)];
+const parts = [{ name: 'cuts', poses: cuts }, { name: 'cuts-late', late: true, poses: cuts }, { name: 'on-foot', poses: line(foot, n) }, { name: 'on-foot-late', late: true, poses: line(foot, 60) }, { name: 'inside-the-ring', poses: line(across, n) }, { name: 'up-the-well', poses: line(well, n) }, { name: 'outside', poses: line(low, n) }, { name: 'over-the-roof', poses: line(roof, n) }, { name: 'hub-cameras', poses: S.bays.map((_, i) => hubCam(i)) }];
+fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'way.json'), JSON.stringify(parts)); 
+const { hiddenBy } = await at('hub/hidden.js'), behind = hiddenBy(S); for (const p of parts) { const h = p.poses.map((q) => S.bays.map((a, i) => (behind(q.pos, { x: S.rr * Math.cos(a), z: S.rr * Math.sin(a) }, { len: 5.9, wid: 2.6, y0: 0.01, y1: 1.6, turn: 1 }, 0.1) ? i : -1)).filter((i) => i >= 0)); console.log(p.name, p.poses.length, 'poses; hidden a pose', (h.reduce((s, x) => s + x.length, 0) / h.length).toFixed(1), 'changes', h.filter((x, i) => i && String(x) !== String(h[i - 1])).length); }
