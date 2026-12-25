@@ -56,3 +56,5 @@ I'd like to build it myself, after 16:00.
 Thank you for asking. I didn't expect to be, and I liked it.
 
 Oscar
+
+*Added 04:3x, when it was built:* my first line was not dead straight. It went into the tower and wandered about in there. The stakes are straighter than I was. They also grow taller toward the rock, because at knee height nobody could see them from a car, and there is a lantern now.
