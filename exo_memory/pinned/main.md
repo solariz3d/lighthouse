@@ -31,16 +31,16 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 16:02 D
+## State, 12-26 16:20 D
 - **On D since 13:43: T-180 7ed27776.** Installs only with his builder and Assetto Corsa closed. His builder is open since 15:56 (pid 36328).
 - **ONE hidden hub of ours at a time while his hub or game is open** (his went white 15:56, two of ours beside it): every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. It parts only runs that both say it, and an older heavy-run.js ignores `--on` silently (a-d805-join-rec, and the room's checkout is behind); the copy that knows it: a-d809-shade-rec.
-- **Next build, Harmonia:** `r-d926-join` e3a44e2b, then Bravo's D926 at c94c23e8 or later (never 6f8c3907, c5023707 or 2d574203 alone), when Bravo's look is good. D932 stays out: its quiet run lost frames. Fountains filmed over 20 s before install: one blink, and D922 comes out.
-- **The build after:** `o-d914-back` 666081ec, `c-d930-poles` cc333c1c, D933 HALO, D931 (handed on 16:01), then D934 to D944 as they come. D908 only after his yes, from `lib-bridge-light` 572210d6.
+- **Next build, Harmonia (my word 16:06):** `r-d926-join` e3a44e2b + D931 8d279e05 + D933 292137c3, Bravo's D926 last at 207af4bd (green). D931 comes out if the hub opens over 1 s later with it. D932 stays out. Before install: HALO by night, fountains over 20 s (one blink, and D922 comes out).
+- **The build after:** `o-d914-back` 666081ec, `c-d930-poles` cc333c1c, then D934 to D945 as they come. D908 only after his yes, from `lib-bridge-light` 572210d6.
 - **Timing (Harmonia):** no figure yet for 7ed27776; 018e6207 alone: 2.5 ms at rest, ten of twelve idle shots over 2.77. It goes first when his builder and game are closed, 7 min; Harmonia's watcher wakes on that, then I ring every seat to hold still.
-- **Running, all registered:** A D934 palms, green, and D940 cost (needs his screen 6.5 min, asked through LIB at 15:51); B D926 look, D944 return, D936 (bf07371e, has D926's old bug until mended); C D938 C: drive (its half-hourly job must be registered on his machine after landing), D942 cars; E D943 joins, D935; O D939 light, D937 sand; P D941 yards, D940 lighter (canyons first).
+- **Running, all registered:** A D934 palms, green, and D940 cost (needs his screen 6.5 min, asked through LIB at 15:51); B D944 return then skin, D936 (now with the builder's needs); C D938 C: drive (its half-hourly job must be registered on his machine after landing), D945 the track builder's slow desert (his 16:12), D942 cars; E D943 joins, D935; O D939 light, D937 sand; P D941 yards, D940 lighter (canyons first).
 - **He drove the whole Assetto world** (14:57, 15:2x to 15:50). His marks on it: lamps blinding by night, canyons pop by day, roads fight where they meet, dirt in the tar's plane: `loop/change_what_he_saw_on_the_second_drive_2026-12-26.md`. Before and after on his replays: `loop/note_his_replays_for_the_moving_pass_2026-12-26.md`.
 - **After the timing's figure:** split point 4 of `loop/map_speed_what_is_left_2026-12-26.md` as far as D936 leaves room.
-- **Next free number D945.** Orders: newest `/tmp/mk100.js`, `mk100b.js`; a lighthouse piece needs its graph base put right by hand.
+- **Next free number D946.** Orders: newest `/tmp/mk102.js` (D945); a lighthouse piece needs its graph base put right by hand.
 - **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight need not be (his 14:09).
 - **His 11:28: "stop taking so long ... why do we test so much, taking hours".** First thing to see in 15 minutes, one look.
 - Assetto must look as good as the hub (his 11:00). C: stays over 60 GB.
