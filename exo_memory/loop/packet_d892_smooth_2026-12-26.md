@@ -15,6 +15,7 @@ All that is known, from his own record, with what is only guessed: exo_memory/lo
 2. **The table turns by the clock,** and evenly, from the first moment he sees it, whatever comes in behind.
 3. **Every step over 8 ms in the first 90 s has a name;** the longest are cut into pieces or go to a worker, longest first, the freeze's own step before all others. If far places come in later for it, that is the trade: smooth first. Say in the hand-back how much later.
 4. **The app's record begins at the page's first moment,** so that his next freeze is in it.
+   Added 06:05, his 06:01: "lags very bad when i move around, but like u said is good when i am not moving". The held picture hides the loading's cost while he stands; moving, he pays for both. So the first 90 s are judged with the eye turning, and each line of the record says whether the eye moved. The map has a third part on it now.
 5. **In the hand-back, not built:** how the desert could be ready before he opens a new build for the first time (made with the build and carried in it, or made at the install), what it weighs, and which you would take.
 **Wrong if** he sees it stop once more; or the longest stop after the hub shows is over 16 ms on a second opening; or a place pops in where he can see it; or a second opening takes over 10 s.
 
