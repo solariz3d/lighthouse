@@ -8,6 +8,9 @@ const say = (what) => `(window.__steps && window.__steps.push(${what})), `;
 // lines of the hub that are told to speak. One that a checkout does not have is said to be missing, and its steps are then not in the list
 const PATCHES = [
   { id: 'say-sun', file: '/world/hub/sun.js', from: 'const now = performance.now(); if (now - lastSky < 10000) return; lastSky = now;', to: 'const now = window.__film && window.__film.wall ? window.__film.wall() : performance.now(); if (window.__film) window.__film.sky = lastSky; if (now - lastSky < 10000) return; lastSky = now; if (window.__film) window.__film.sky = now; window.__steps && window.__steps.push(\'the sun moves\');' },
+  // (the hub's newer sun: it follows at a shot's cut, and by the clock only outside the shots)
+  { id: 'say-sun-now', file: '/world/hub/sun.js', from: 'const keep = () => { const now = performance.now();', to: 'const keep = () => { const now = window.__film && window.__film.wall ? window.__film.wall() : performance.now();' },
+  { id: 'say-sun-follows', file: '/world/hub/sun.js', from: 'const follow = (now) => { lastSky = now;', to: 'const follow = (now) => { lastSky = now; window.__steps && window.__steps.push(\'the sun moves\');' },
   { id: 'say-hour', file: '/world/hub/sun.js', from: 'const clockNow = () => clockOver || new Date()', to: 'const clockNow = () => clockOver || (window.__film && window.__film.hour ? new Date(window.__film.hour()) : new Date())' },
   { id: 'say-building', file: '/world/hub/sun.js', from: 'rest = [() => { if (!aim()) rest = []; }, lay];', to: `rest = [() => { ${say("'the building\\'s shadow is taken again'")}0; if (!aim()) rest = []; }, lay];` },
   { id: 'say-place', file: '/world/kit/index.js', from: 'if (stale(s)) { s.drawn = light.sun.clone();', to: `if (stale(s)) { ${say("'a place\\'s shadow is taken again: number ' + shadows.indexOf(s)")}0; s.drawn = light.sun.clone();` },

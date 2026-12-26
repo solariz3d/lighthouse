@@ -24,6 +24,10 @@
       "what": "with idle: yes writes down what changed in the picture, by name: every thing that comes, goes or takes another shape while a shot runs, how large and how far off, and every step of the sun and the shadows; and the draws and triangles half way. The hub's clock then runs, so that the light steps as it does for him",
       "default": "no"
     },
+    "fine": {
+      "what": "with idle: yes steps each shot by a sixtieth of a second and counts every picture in the page, so a pop is told from the camera's own way: which moments pop, where and by how many points, what changed by name then (with changes), and what blinks. No film; the worst moments as pictures, and fine_<light>.json. tour 20: the same over twenty shots of the hub's own run, one after another in its own order, as somebody watching has them; idle then only says that it is idle",
+      "default": "no"
+    },
     "part": {
       "what": "with idle: which part of them, like 2/4, for runs one after another",
       "default": "1/1"

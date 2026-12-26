@@ -1,11 +1,15 @@
-# B's carry (2026-12-25, 20:20, on D)
+# B's carry (2026-12-25, 23:45, on D)
 
 **D846 shadows: GREEN, handed on, not joined.** `b-d846-shadows` b8018576; hand-back and three films: `handback/p-d846-shadows-B_2026-12-25.md`. To turn: how long a shadow creeps, `RAMP` in `outside/landdraw.js`; when a place's picture is taken, `due` in `kit/shadow.js`; the building's, `keep` in `hub/sun.js`.
 **D848 pool: GREEN, handed on, not joined.** `b-d848-pool` 2d4f041b; `handback/p-d848-pool-B_2026-12-25.md`. If he misses the shade on the spray: `sun` in `ring/jets.js`.
 **D849 cdrive: GREEN, handed on, not joined; the list is read.** `b-d849-cdrive` in `b-d799-hall-rec`, D841 inside; `handback/p-d849-cdrive-B_2026-12-25.md`.
 **D852 page: GREEN, handed on, not joined.** `b-d852-page` ef3aebf4; `handback/p-d852-page-B_2026-12-25.md`. The land and the farms at rest (`rest.js`), 0.4 ms of the page; at 2560x1440 it shows only once the card is faster. Something in the land or the farms stands still that should move: the console names it; `AT_REST` in `rest.js`.
 - Next there, no order yet: the 76 draws of places in the hub's view, 0.4 ms. Benches of mine: `C:/consonance-scratch/b-d852-out/pairs.sh <patch> <name>` times a patch in pairs of openings, `time.sh` one opening.
-**NEXT: nothing in hand; wait for an order.**
+**D860 pops: GREEN, handed on, not joined.** `b-d860-pops` 164c2c1e; `handback/p-d860-pops-B_2026-12-25.md`. To turn: the boulders, `both` in `hub/garden_wild.js`; the crop rows too smooth or glittering, `kept` in `areas/farms/leaves.js`. Read when in: `C:/consonance-scratch/b-d860-out/in1` (`node pairs.js in1 noon x.jpg car,cars,inside`) and `look1`.
+**NEXT: D867 land** (`loop/packet_d867_land_2026-12-25.md`), code in `C:/consonance-scratch/b-d812-begin`: `git switch -c b-d867-land e7574d5a`. A trial bore at bridge 6 first.
+- Begun: branch made on e7574d5a, nothing dug. The ground takes a bore at both ends (tar 283): south, rock at 314 to 330 from s -20 to -90; north, build out s 350 to 390 (ground 207 to 300), rock 320 and more from s 400. Portals about s -8 and s 392. Table: `node C:/consonance-scratch/b-d867-out/ground.mjs <checkout>`.
+- How: rock built out `stands`, cut `takes` (`tools/land/highrock.cjs`); a hole in the land is an `opening` in `areas/plan.js` (`mouthsOf`, `outside/landdraw.js`), a room with a back wall today, so a way THROUGH is new work. `tools/hub-land.cjs` 459 refuses a bake with tar under the ground: the bored road must be let through there by name.
+- Bridge 9: `GAP`, `GAP_SEATS` in `way.js` on `c-d840-gap` 5850e47f. Asked Echo on the board where the lines meet bridge 6.
 
 **D847 steer: GREEN, handed on, not joined.** `b-d847-steer` affd08e3; `handback/p-d847-steer-B_2026-12-25.md`. Classic, Modern and Active are out of the hub; D839 and its one opening of the game are withdrawn (his 13:55).
 Gates green 14:1x; both folders are back on D846. His word on the installed build, without D846: the popping is much better, "still happens like 15-25% the orignal amount".
