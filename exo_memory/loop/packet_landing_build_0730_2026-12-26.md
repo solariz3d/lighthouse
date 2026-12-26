@@ -38,3 +38,7 @@ NEXT: Harmonia installs and rings the librarian when the film shows no stop
 ## Added 07:32, from the librarian's ruling (exo_memory/loop/map_d892_red_smooth_2026-12-26.md)
 - Step 4: film **one first and one second opening** of the joined build, not only a second: D880 and D892 both touch how the places are made ready.
 - Charlie's two bench commits on `c-d864-heldjoin-rec`, named in that hand-back's branch, come to lighthouse main with it.
+
+## Added 07:33: the own environment comes along
+`a-d891-own` 759c4d05 (hand-back p-d891-own-A, `a-d805-join-rec`), green, 22 of 22 in the real program. He asked for it on 25 December, the sheet lies before him since 06:58, and it leaves `app/home` as it was. Clashes in `CHANGELOG.md` and `MAP.md` only: both sides stay. Its own tests once, one look at the list in the built program; no second cycle.
+If the join is built already when you read this, build without it: it waits for the next.
