@@ -1,0 +1,53 @@
+{
+ "lap": "D927",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "0dec1824857f92eef431318874f77dd0c3564233"
+ },
+ "nodes": [
+  {
+   "id": "onelook",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d927_onelook_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d927-onelook-A_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "consonance/tools/**/*.js",
+    "consonance/hooks/**/*.js",
+    "consonance/hooks/**/*.json",
+    "consonance/GATES.md",
+    "consonance/src-tauri/brief/**/*.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
