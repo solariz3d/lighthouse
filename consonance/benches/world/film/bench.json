@@ -76,6 +76,17 @@
     "scale": {
       "what": "how finely the page is drawn",
       "default": "1.2"
+    },
+    "acts": {
+      "what": "the hub's own camera, filmed while something is asked of the world: a second and a line of the page's own, with ; between, like 1: el.toProto(1); 9: el.fromProtos() (W the measuring surface, el its element, home the controller). No eyes are needed then",
+      "default": ""
+    },
+    "installed": {
+      "what": "with acts: an Assetto Corsa folder whose own cars stand in the hub. Only read; the pictures stay in your out folder"
+    },
+    "before": {
+      "what": "with acts: a line of the page's own, run before the film begins; it may await",
+      "default": ""
     }
   },
   "out": "In the folder you give with out: <eye>_<light>.mp4 (h264, no sound), row_<eye>_<light>.jpg, and the pictures it was made of in frames_<eye>_<light>. Exit 1 if the page complained.",
@@ -135,6 +146,17 @@
         "scale": "1"
       },
       "job": "p-d844-hidden-E_2026-12-25.md: a car that comes in a frame late is the one fault he would see"
+    },
+    {
+      "id": "asked-of-the-world",
+      "what": "the camera flies to the cars behind the hub and is called back on the way",
+      "set": {
+        "checkout": "worktree",
+        "acts": "1: el.toProto(1); 8: el.fromProtos()",
+        "seconds": "16",
+        "fps": "30"
+      },
+      "job": "p-d925-flight-E_2026-12-26.md: does it jump, or go through something"
     }
   ]
 }
