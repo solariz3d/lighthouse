@@ -1,3 +1,17 @@
+# E's carry (D872 rows, dam's windows, waters handed on, 2026-12-26 00:5x). Nothing begun is waiting
+- **D872:** T-180 `e-d872-rows` 745d4409 (`C:/consonance-scratch/e-d812-whole`). It holds `e-d869-far` 5366ddd8, the join 2f1f933c and `c-d834-dam-windows`: landing it brings D869 too.
+- **The rows** (`areas/farms/leaves.js`, `clumps`): the leaf noise grows by doublings with the ground one point covers (0.4 of a cell a point), two sizes mixed. If the blades look too large, that 0.4 is the number: higher is finer and blinks more.
+- **The waters:** `ctx.water` hands over colour and ripple. A new pool costs no shader; `clip`, or a wrapped colorNode, makes one of its own.
+- **Read the packet again before the hand-on.** D869's gained a point at 23:57 while I worked, and I missed it.
+- **Runs:** a game of his never pauses them (the chair, 00:29). His own track builder or Assetto Corsa being open does. No frame times beside any game.
+- **Traps:** `map-stills --same` refuses `--areas`. heavy-run allows one run a tree. A commit may start git's own housekeeping and hang for minutes: `git -c gc.auto=0 -c maintenance.auto=false commit`.
+- **`outside/turns.js` is mine and in question:** Harmonia measured the places coming in far too slowly in the join (4 of 50 after 74 s) and reads the cause in ROOM = 5 ms counted from the frame's beginning, drawing included. They are measuring 5, 8, 11 and 12 ms. Not looked into by me.
+- **The quick way to count a place:** `parts.cjs` in the D869 evidence folder, in node, 4 s. `water_text.cjs` beside this does the same for a shader's text. Both worth a bench.
+- **Left on the farms:** the worst blinking spot in the steps shot is a shade cloth now (256,672), not a bed.
+- **Older, still open:** D844's film (ten cuts and a flight round the ring), at the chair's word; `exo_memory/pinned/E.md`.
+- **Every shell command begins** with the test for `/c/Consonance/data/heavy-run.hold`.
+- *(Added by Harmonia, 2026-12-26, not Echo's words: "far too slowly" and its cause were my error. The same script on the installed code gave 4 of 50 in 60 s too, beside his game. ROOM stays 5; the quiet timing decides.)*
+
 # E's carry (D863 minute handed on, 2026-12-25 23:4x). NEXT FOR ME, NOT BEGUN: D867, the road lines
 - **D867 is mine and waits:** packet `C:/Users/nname/Desktop/lighthouse/exo_memory/loop/packet_d867_lines_2026-12-25.md`, delivered 23:34, only read. Code in `C:/consonance-scratch/e-d803-farcars`: `git switch -c e-d867-lines e7574d5a5549ddb9af649ad43c39cb82f5acd4c1`. Hand-back in `C:/consonance-scratch/e-d797-seams-rec`, on the branch it stands on. Bravo bakes from the lines: hand on early.
 - **The way of working since 23:30:** build, one look, hand on. No old-new-old-new, no sweeps, no timing to prove a mend; Harmonia times the joined build once. A run goes in the background while the next thing is written.
