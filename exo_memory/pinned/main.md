@@ -31,10 +31,9 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 04:15 D
-- **Installed on D 03:24: T-180 main c1dab985** (D860 to D874 all in, filed). Old exe kept as `.before-d881-c1dab985`. Owed: the by-turns timing e7574d5a against 15c495b4 and the idle shots' list on c1dab985 (D879), both start by themselves when ROB RUN closes (`C:/consonance-scratch/r-d864-out/time.log`, `r-d879-out/`); the whole suite, when LIB says he is away.
-- **Being built (R, D883):** the south rim road 8ea98bdf and the palms; in by 05:35 or after 06:00.
-- **Running:** A D878 what the building hides, the roads' tar, the hiding ready sooner; B D884 that road from the seat, end to end; C D880 places built once and kept; E D882 night looks, three named faults, shots not enlarged.
+## State, 12-26 04:50 D
+- **On D since 04:43: T-180 main a2ce8f1f** (D883: south rim road, palms, mirrors, night looks; all filed). Old exe `.before-d883-a2ce8f1f`. Owed: the by-turns timing e7574d5a against 15c495b4, then the idle shots' list on the build he has (D879, R; both start when ROB RUN closes, `C:/consonance-scratch/r-d864-out/time.log`); the whole suite, when LIB says he is away.
+- **Running:** A D878 what the building hides, the tar, the hiding ready sooner; B D884 the south road from the seat; C D880 places built once and kept; E D885 an idle shot draws only what it sees; R names the shape with NaN positions. Next build when two or three are green.
 - **His 02:20:** "keep optimizing, it needs to be perfect": the moving eye is what is left (`loop/map_hub_moving_eye_2026-12-26.md`).
 - **An install waits only for his builder and Assetto Corsa to be closed;** ROB RUN may stay open, the timing comes after (LIB's `loop/change_d876_install_now_2026-12-26.md`).
 - **D849 filed:** the C: job acts first at 05:40 on 12-26, no timing hold across it; LIB reads it.
