@@ -41,9 +41,55 @@
     "src-tauri/src/**/*.rs"
    ],
    "tests": []
+  },
+  {
+   "id": "skin",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d944_skin_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d944-skin-B_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "app/**/*.js",
+    "app/**/*.css",
+    "app/**/*.html",
+    "app/**/*.json",
+    "test/**/*.js",
+    "src-tauri/src/**/*.rs"
+   ],
+   "tests": []
   }
  ],
- "edges": [],
+ "edges": [
+  {
+   "from": "return",
+   "to": "skin",
+   "gates": [
+    "lap",
+    "digest"
+   ]
+  }
+ ],
  "land_gates": [
   "lap",
   "digest",
