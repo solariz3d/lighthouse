@@ -221,7 +221,7 @@ async function trace(root, { openHub, inputs, out, log, keep = null }) {   // ke
       const r = await trace(root, { openHub, inputs: { ...inputs, 'trace-opening': which }, out: to, log, keep: at }); r.said.forEach((l) => log(l)); all.push(r); at.first = false; await sleep(2000); }
     return { ...all[1], about: { ...all[1].about, lost: all.some((r) => r.about.lost) }, said: [], errors: all.flatMap((r) => r.errors) }; }
   const [w, h] = inputs.window.split('x').map(Number), seconds = Number(inputs['trace-seconds']), cats = inputs['trace-categories'] ? inputs['trace-categories'].split(',').map((c) => c.trim()).filter(Boolean) : CATS;
-  const folder = keep ? keep.folder : path.join(out, 'browser-trace'), file = path.join(out, 'trace_raw.json'), flags = [...(inputs.rate === 'uncapped' ? UNCAPPED : []), '--user-data-dir=' + folder];
+  const folder = keep ? keep.folder : path.join(out, 'browser-trace'), file = path.join(out, 'trace_raw.json'), flags = [...(inputs.rate === 'uncapped' ? UNCAPPED : []), ...String(inputs['trace-switches'] || '').split(' ').filter(Boolean), '--user-data-dir=' + folder];
   const base = { root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock === 'now' ? '' : inputs.clock, still: false, flags };
   if (!keep || keep.first) fs.rmSync(folder, { recursive: true, force: true }); let hub = null, cdp = null, port = keep ? keep.port : 0;
   const kill = setTimeout(() => { log('STOPPED: the run reached its own end'); process.exit(3); }, END);
