@@ -1,11 +1,12 @@
 {
-  "use_when": "You wrote a kn5 for the game and want to look at it without opening the game: its shapes, colours, scans and soft dark, from any camera.",
+  "use_when": "You wrote a kn5 for the game and want to look at it without opening the game: its shapes, colours, scans, soft dark, see-through and glowing things, by day or night, from any camera.",
   "words": [
     "draw a kn5 track file from a camera, without the game",
     "is a wall inside out, is a picture upside down or a scan the wrong size in the exported file",
     "preview an exported track or world tile as the game's plain shaders would add it up",
     "see the vao-patch, the soft dark a point carries",
-    "render a kn5 to png"
+    "render a kn5 to png",
+    "does water, steam or a scrolled picture in the exported track run the right way"
   ],
   "inputs": {
     "kn5": {
@@ -37,6 +38,14 @@
     "sun": {
       "what": "where the sun stands, x,y,z from the ground toward it",
       "default": "0,0.37,-0.93"
+    },
+    "time": {
+      "what": "seconds since the start: pictures the track's settings set running (offsetDSpeed) have run that long. Two runs show which way water goes",
+      "default": "0"
+    },
+    "night": {
+      "what": "yes: no sun, a weak sky, and what the settings light by night gives its light",
+      "default": "no"
     },
     "size": {
       "what": "width x height of a picture",
@@ -77,6 +86,18 @@
         "dark": "no"
       },
       "job": "p-d769-small-P_2026-12-23.md"
+    },
+    {
+      "id": "time",
+      "what": "what runs and what glows, some seconds in, by night",
+      "set": {
+        "kn5": "folder",
+        "checkout": "worktree",
+        "stops": "stops.json",
+        "time": "2",
+        "night": "yes"
+      },
+      "job": "p-d905-fxac-A_2026-12-26.md"
     }
   ]
 }
