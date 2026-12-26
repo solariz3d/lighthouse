@@ -1,7 +1,8 @@
 # Packet D856, node store: pane E: the hub's shaders kept from one opening to the next
 
-LAP: D856 — store (graph D856)
-TIER: prove it (how the installed program starts, on every machine that has it) — seen at once: no; cheap to undo: yes
+LAP: D765 — store (graph D856)
+TIER: prove it (install) — seen at once: no; cheap to undo: yes
+SPLIT: Alpha what he sees first (D858); Bravo the page (D852); Charlie the air (D857); Echo the shader store (D856); Harmonia lands D849; Oscar and Papa in reserve
 
 ## His words
 08:37: "it needs to be under like 5-10 seconds"; 13:53: "the load times, it needs to be faster" (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_hub_opens_and_menu_2026-12-25.md:3-4).

@@ -1,7 +1,8 @@
 # Packet D858, node first: pane A: what he sees first is ready first
 
-LAP: D858 — first (graph D858)
-TIER: check it — seen at once: no, it only runs slower; cheap to undo: yes
+LAP: D765 — first (graph D858)
+TIER: check it — seen at once: no (it only runs slower); cheap to undo: yes
+SPLIT: Alpha this piece; Bravo the page (D852), Charlie the air (D857), Echo the store (D856), Harmonia lands D849; Oscar and Papa in reserve
 
 ## His words
 13:53: "what about more frames? ... and the load times, it needs to be faster" (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_hub_opens_and_menu_2026-12-25.md). 13:09, on popping: "it still happens like 15-25% the orignal amount".
@@ -16,7 +17,7 @@ Installed now, 326bff6b. Harmonia found at its landing, one run each (C:/Users/n
 4. If it is cheap to see: what your new jets cost the card near the ring. Your hand-back says it was not measured.
 **Wrong if** a place is later than 65 s; or a car changes its look as its light copy comes.
 
-**READ FIRST,** and name in the hand-back what you opened: C:/consonance-scratch/e-d797-seams-rec/exo_memory/handback/p-d854-rest-E_2026-12-25.md, "The places side by side"; the landing's "Found, not mended".
+**READ FIRST,** and name in the hand-back what you opened: C:/consonance-scratch/e-d797-seams-rec/exo_memory/handback/p-d854-rest-E_2026-12-25.md, "The places side by side"; the landing's "Found, not mended"; exo_memory/research/webgpu_loading_without_stops_2026-12-23.md, what it says of the order shaders are asked for.
 
 ## Yours
 `farcars.js`, `roadside/ring/*.js`, and the order in which places and copies wait for shaders. In `world.js` as few lines as will do: Echo (the shader store, the room's reflection) and Bravo (`rest.js`, what stands still) both have branches there. Not yours: `hub/sun*.js` (Charlie), `themes/og.js` and `kit/index.js` (Bravo). This was first posted to Echo; it is yours now, and Echo is told.
