@@ -132,6 +132,34 @@ async function useHub(set) {
   const exit = await bench.use(card, { checkout: P.repo, scale: '0.3', ...set }, { seat: 'T', root: P.root, out, log: (l) => said.push(l) });
   return { exit, said: said.join('\n'), out };
 }
+// ---- a world that stays open: its keeper is a real process, with a real browser ----
+const W = require('../../lib/standing.js'), { pidAlive } = require('../../../tools/heavy-run.js');
+process.env.CONSONANCE_WORLDS = path.join(P.base, 'worlds'); process.env.CONSONANCE_PROC_LIST = path.join(P.base, 'processes.txt'); fs.writeFileSync(process.env.CONSONANCE_PROC_LIST, '1|idle|0|\n');   // whatever is open on this machine
+const mine = () => W.worlds().find((w) => w.root === path.resolve(P.repo)), until = async (ok, ms = 8000) => { const t = Date.now(); while (!ok()) { if (Date.now() - t > ms) return false; await new Promise((r) => setTimeout(r, 100)); } return true; };
+test.after(() => W.endWorld(P.repo));
+test('world-stays-open: the second look finds the world of the first, and every picture says what it was made from', async () => {
+  const a = await useHub({ places: 'dam-air', stand: 'yes' }), w = mine(); assert.strictEqual(a.exit, 0, a.said); assert.ok(w, a.said);
+  const b = await useHub({ places: 'dam-close,out', lights: 'noon,night', stand: 'yes' }); assert.strictEqual(b.exit, 0, b.said); assert.match(b.said, /a world stands since/); assert.strictEqual(mine().pid, w.pid);
+  const from = JSON.parse(fs.readFileSync(path.join(b.out, 'stills.json'), 'utf8')).shots['night_out.jpg'].from; assert.ok(fs.readFileSync(path.join(b.out, 'night_out.jpg')).includes(from.sha)); assert.ok(JSON.parse(fs.readFileSync(path.join(b.out, `made_from_${from.sha}.json`), 'utf8')).files['app/home/world/world.js']);
+  assert.notStrictEqual(fs.readFileSync(path.join(b.out, 'noon_out.jpg'), 'base64'), fs.readFileSync(path.join(b.out, 'night_out.jpg'), 'base64'));
+});
+test('a standing world with a changed file is never passed off as the new one: it is named OLD, or opened anew', async () => {
+  await useHub({ places: 'out', stand: 'yes' }); const w = mine(); P.commit({ 'app/home/world/world.js': HUB['app/home/world/world.js'].replace("',90)'", "',10)'") }, 'another colour');
+  try {
+    const old = await useHub({ places: 'out', stand: 'old' }); assert.match(old.said, /AN OLD VERSION/); assert.ok(has(old.out, 'OLD-noon_out.jpg')); assert.ok(!fs.existsSync(path.join(old.out, 'noon_out.jpg'))); assert.strictEqual(mine().pid, w.pid);
+    const now = await useHub({ places: 'out', stand: 'yes' }); assert.match(now.said, /world\.js has changed/); assert.notStrictEqual(mine().pid, w.pid); assert.ok(!pidAlive(w.browser), 'the old browser is still there');
+    const [x, y] = [path.join(old.out, 'OLD-noon_out.jpg'), path.join(now.out, 'noon_out.jpg')].map((f) => { const b = fs.readFileSync(f); return b.subarray(4 + b.readUInt16BE(4)).toString('base64'); }); assert.notStrictEqual(x, y);
+  } finally { P.commit(HUB, 'back'); }
+});
+test('a hold ends a standing world and its browser by itself, and no look is taken while it stands', async () => {
+  process.env.CONSONANCE_DATA = path.join(P.base, 'data'); await W.endWorld(P.repo); await useHub({ places: 'out', stand: 'yes' }); const w = mine(), f = path.join(P.base, 'data/heavy-run.hold'); fs.writeFileSync(f, JSON.stringify({ pid: process.pid, seat: 'T', cmd: 'timing', exclusive: true, token: 'x', started: new Date().toISOString() }));
+  try { assert.ok(await until(() => !pidAlive(w.pid) && !pidAlive(w.browser)), 'it stood on'); await assert.rejects(useHub({ places: 'out', stand: 'yes' }), /an exclusive hold stands/); } finally { fs.unlinkSync(f); }
+});
+test('a game that opens ends it, and so does another branch', async () => {
+  await useHub({ places: 'out', stand: 'yes' }); let w = mine(); P.git('checkout', '-q', '-b', 'other'); try { assert.ok(await until(() => !pidAlive(w.browser)), 'it stood on after the branch'); } finally { P.git('checkout', '-q', 'main'); }
+  await useHub({ places: 'out', stand: 'yes' }); w = mine(); fs.writeFileSync(process.env.CONSONANCE_PROC_LIST, '1|idle|0|\n7|t180-track-builder|1|C:/x.exe\n'); try { assert.ok(await until(() => !pidAlive(w.browser), 20000), 'it stood on beside the builder'); await assert.rejects(useHub({ places: 'out', stand: 'yes' }), /t180-track-builder is open/); } finally { fs.writeFileSync(process.env.CONSONANCE_PROC_LIST, '1|idle|0|\n'); }
+});
+test('a keeper that is killed leaves no browser behind', async () => { await useHub({ places: 'out', stand: 'yes' }); const w = mine(); process.kill(w.pid); assert.ok(await until(() => !pidAlive(w.browser)), 'the browser is still there'); });
 test('world-in-builder: the builder\'s page is photographed from each eye once its world stands', async () => {
   const { BUILDER } = require('./standinbuilder.js'), B = project(); B.commit(BUILDER, 'builder');
   const bench = require('../../bench.js'), said = [], out = path.join(B.base, 'pics'), exit = await bench.use(bench.readCards().find((c) => c.name === 'map-stills'), { checkout: B.repo, page: 'builder', road: 'yes', eyes: 'one: 10,0,5 to 0,0,1; two: -10,0,5 to 0,0,1' }, { seat: 'T', root: B.root, out, log: (l) => said.push(l) });

@@ -9,6 +9,8 @@
     "is a car or a wall that is left out ever missed; does it come a frame late; culling, occlusion, level of detail, popping"
   ],
   "inputs": {
+    "stand": { "what": "yes: the world stays open, hidden and still, after this look, one for a checkout, and the next look with yes finds it: seconds for the pictures and none for the opening. Where a file has changed since, it says which and opens anew. old: looks at the old one all the same and names the pictures OLD-. end: ends it. It ends itself for a hold, a timing, a game, the track builder or another branch", "values": ["yes", "no", "old", "end"], "default": "no" },
+    "minutes": { "what": "with stand: how long the world stays after the last look, 60 at most", "default": "12" },
     "checkout": {
       "what": "the T-180 checkout to film; your files are only read",
       "like": "your worktree"
@@ -120,6 +122,18 @@
         "areas": "pendulum"
       },
       "job": "p-l406-pendulum-O_2026-12-25.md: does the sand tell the hours"
+    },
+    {
+      "id": "film-in-a-standing-world",
+      "what": "a short film out of the world that stands open for the stills, without opening it again",
+      "set": {
+        "checkout": "worktree",
+        "stand": "yes",
+        "eyes": "lip: pendulum 29,-15,7.6 to pendulum -6,4,2 lens 20",
+        "seconds": "3",
+        "areas": "pendulum"
+      },
+      "job": "p-l406-pendulum-O_2026-12-25.md: film after film of one place while it was built, each opening the world anew"
     },
     {
       "id": "idle-shots",
