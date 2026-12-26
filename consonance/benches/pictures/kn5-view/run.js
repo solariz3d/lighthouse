@@ -19,7 +19,7 @@ function readModel(b, file) {
   node([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); return { textures, materials, meshes };
 }
 // an uncompressed dds; of any other the picture is grey
-function picture(b) { if (b.length < 128 || b.toString('latin1', 0, 4) !== 'DDS ' || !(b.readUInt32LE(80) & 0x40) || b.readUInt32LE(88) !== 32) return null; const h = b.readUInt32LE(12), w = b.readUInt32LE(16), at = [92, 96, 100].map((q) => Math.log2(b.readUInt32LE(q)) / 8); return { w, h, data: b.subarray(128), at }; }
+function picture(b) { if (b.length < 128 || b.toString('latin1', 0, 4) !== 'DDS ' || !(b.readUInt32LE(80) & 0x40) || b.readUInt32LE(88) !== 32) return null; const h = b.readUInt32LE(12), w = b.readUInt32LE(16), at = [92, 96, 100].map((q) => [0, 1, 2, 3].find((k) => (b.readUInt32LE(q) >>> (8 * k)) & 255)); return { w, h, data: b.subarray(128), at }; }
 
 // ---- drawing ----
 function view(stop, w, h, fov) {
