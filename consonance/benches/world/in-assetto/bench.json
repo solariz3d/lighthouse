@@ -1,0 +1,41 @@
+{
+  "use_when": "You want a track folder opened once in Assetto Corsa by itself: does it load, how long, frame times and pictures from set stops, everything put back.",
+  "words": [
+    "run a track in Assetto Corsa and read the frame time",
+    "open our world or track in the game and take pictures from the air",
+    "launch acs unattended, close it, and put every settings file back",
+    "does the game switch near and far versions of a mesh, does the car shake far from the middle",
+    "an unfinished visit: put his settings back"
+  ],
+  "inputs": {
+    "track": { "what": "the track folder, named t180b_ and small letters, with its models, its surfaces and its listing for the game; it is copied in and taken out again" },
+    "stops": { "what": "a JSON list, gone through in order: name; eye and look (metres; none: the driver's own view); fov; car (where the car is put, and its trembling measured); hide, show (lists of mesh filters); paint (list of what, find, rgb over 1 for glow)" },
+    "open": { "what": "no: everything but the opening, to try the rest", "default": "yes", "values": ["yes", "no"] },
+    "put-back": { "what": "yes: only end what a stopped visit left, then stop", "default": "no", "values": ["yes", "no"] },
+    "keep-track": { "what": "yes: the track stays in the game after the visit, to be driven by hand", "default": "no", "values": ["yes", "no"] },
+    "game": { "what": "the game's folder; without it, found through Steam" },
+    "documents": { "what": "the game's folder under Documents; without it, this user's own" },
+    "visits": { "what": "where the visits keep their copies; without it, in the scratch folder" },
+    "car": { "what": "a stock car of the game", "default": "abarth500" },
+    "skin": { "what": "one of its skins", "default": "0_white_scorpion" },
+    "weather": { "what": "a weather of the game", "default": "3_clear" },
+    "far": { "what": "how far the camera sees, metres", "default": "20000" },
+    "settle": { "what": "seconds before a stop is timed (twice as long where the car is put)", "default": "4" },
+    "watch": { "what": "seconds a stop is timed", "default": "6" },
+    "load-limit": { "what": "seconds to the first picture before it counts as hung and is closed", "default": "360" },
+    "tour-limit": { "what": "seconds from the first picture to the end", "default": "300" },
+    "steam": { "what": "no: do not ask that Steam is running (a pretend game needs none)", "default": "yes", "values": ["yes", "no"] }
+  },
+  "out": "visit.txt: seconds to load, a line a stop (frames a second; mean, 95th, 99th and worst ms; the picture), the car's trembling, the telling lines of the game's and the patch's logs, and whether every file is back. Beside it visit.json and pictures. The copies of what was kept stay in the visit's own folder.",
+  "reset": "Nothing is kept in the station. The visit puts every file back itself; if it is stopped, its guard does; and --put-back yes does it by hand. It refuses while an earlier one is not put back.",
+  "notes": [
+    "It takes the screen while the game is open, so the person at it is told first. It refuses while a game, Content Manager or the builder is open, on a locked screen, or without Steam.",
+    "The game's setups, replays and pictures are never read, only looked at by size and time.",
+    "Times mean something only when nothing else is running: start it through heavy-run with --exclusive --timing."
+  ],
+  "variations": [
+    { "id": "the-whole-tour", "what": "opened, gone round, closed, and all put back", "set": { "track": "t180b_world", "stops": "stops" }, "job": "p-d896-first-P_2026-12-26.md" },
+    { "id": "nothing-opened", "what": "everything but the opening", "set": { "track": "t180b_world", "stops": "stops", "open": "no" }, "job": "p-d896-first-P_2026-12-26.md" },
+    { "id": "put-back", "what": "a visit that was stopped half way is ended", "set": { "put-back": "yes" }, "job": "p-d896-first-P_2026-12-26.md" }
+  ]
+}
