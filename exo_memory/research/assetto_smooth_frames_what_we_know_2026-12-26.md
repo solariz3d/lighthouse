@@ -2,7 +2,9 @@
 
 **HIS, 15:01, after his first drive:** "IT LOOKS SO GOOD, WE NEED TO GRIND HARD GRIND i want smoother frames even if it was already like 144-200". **HIS, 15:02, putting my reading right:** "no it was smootth just not 360hz". So the frames were even, and **the mark is 360 a second on his PC, 2.78 ms a frame**, his screen's own rate. He had 144 to 200, 5 to 7 ms: the frame has to cost about half, or less. That is not a small trim; it needs the passes and the draws, not one setting.
 
-## Likely cause: how many separate draws (inferred, not measured)
+## MEASURED SINCE, 15:52 (Alpha, `p-d940-cost-A`): the CARD is the limit in 100 of 104 readings by night and 117 of 148 by day. So what follows about draws is the weaker guess: look first at what the card does (lamps, shadows, reflections, triangles, see-through leaves)
+
+## The first guess: how many separate draws (inferred, not measured)
 - The patch's own page: "it's usually draw calls that hold FPS back, not GPU" (https://docs.acstuff.club/tracks/occluders, read this morning for `assetto_whole_world_and_deeper_mod_2026-12-26.md`). The makers' manual and a forum test say the same: about 2,000 objects joined to 850 was clearly faster at the same triangles (https://www.scribd.com/document/720660070/Assetto-Corsa-Modding-Manual-3-0-0-34revd, https://assettocorsamods.net/threads/maximize-performance-merge-all-track-objects.777/; search summaries, pages not opened).
 - Ours: 1,642 to 1,878 pieces in one view at the heavy places (`p-d924-welldam-P`), 15,423 in all. **And the world is drawn more than once a frame:** his settings have two reflection faces a frame out to 1,200 m (`cfg/video.ini`, `[CUBEMAP]`), a mirror at high quality, and the sun's shadows. What each of these passes costs here: nobody has measured.
 - Against it: the light copy of the land saved triangles and the frames did not follow, which also fits. Our two columns that would settle it read 0.0.
