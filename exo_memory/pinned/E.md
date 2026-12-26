@@ -1,9 +1,7 @@
-# E's carry (D895 places handed on, 2026-12-26). Nothing begun is waiting
-- **D895:** T-180 `e-d895-places` (`C:/consonance-scratch/e-d812-whole`), on 11eec885 (D887 floor, D884) with Bravo's `b-d893-light` 0d5eb66f joined: landing it brings all three.
-- **The places' lamps on the land: `outside/yard.js`.** The land asks for them; `kit/shadow.js pools()` and `areas/circuit/lights.js` only hand them over. A new surface laid flat on the land as part of it uses `ctx.light.onLand`; what a place builds uses its own shadow's `lampsOn`, never both, or it is lit twice.
-- **The floor's cost:** `outside/grounds.js patternsAt` reads by slopes inside branches; the broad and the faint are baked (`bakedAt`, `node tools/hub-grounds.cjs`, 5 s). Count again with `C:/consonance-scratch/e-d895-out/reads.mjs`.
-- **A plain copy of the tree has no git, so heavy-run takes all such copies for one tree** and queues behind another seat's: `git init` in the copy first. And map-stills takes one film at a time.
-- **An eye given in a place's own frame can stand behind a hill:** the lookout's two did; it was not seen from its own height.
-- **Not standing (from D887):** the drift track's grey.
-- **Older, still open:** D844's film (ten cuts and a flight round the ring), at the chair's word. D885's lists must be measured again on any new land.
-- **Every shell command begins** with the test for `/c/Consonance/data/heavy-run.hold`.
+# E's carry (17:34, 2026-12-26): D943, D948 and D935 handed on. Nothing begun is waiting
+- **D943 joins** `e-d943-joins` 3b6f66eb and **D948 planes** `e-d948-planes` 27f2a839 (holds D943), both in `C:/consonance-scratch/e-d797-seams`. PAPA takes them into his world by their shas.
+- **D935 run** `e-d935-run` eb88459c in `C:/consonance-scratch/e-d803-farcars` (holds D931). Bravo loads by `areas/shows.json`.
+- **To measure the table again** (after a bake, or a shot changed): `C:/consonance-scratch/e-d935-out/see.sh places`, then `node tools/shows.cjs <all shots measured> places.json`. Four minutes on a quiet machine.
+- **The finder of flicker:** bench `world/fighting-faces`. Run it over PAPA's new world: the nuclear plant should fall from 446 m2 to near nothing when the near and far mend is in.
+- **Open, not mine to begin:** strong shots first (his to say which); faces 5 to 20 mm apart, seen from afar; models with fights inside them (solar tower, cave); the places no road reaches (D948's reach.md).
+- **Traps:** a short run is killed at 90 s; files over 2.6 GB of heap go in two shares; a test that vouches for part of a table says so by a count.
