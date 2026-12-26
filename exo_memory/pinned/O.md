@@ -1,6 +1,8 @@
-# O's carry (2026-12-26, D, at D898 `anew`)
+# O's carry (2026-12-26, D, at D904 `blend`)
 
-**Newest: D898 `anew`, GREEN:** bench branch `o-d898-anew` in `C:/consonance-scratch/o-d807-stand-rec`, not pushed: a changed place put into the standing world in about 3 s (`consonance/benches/lib/anew.js`). Seats run the bench from that worktree: build in a copy, never there. Owed: one real opening after the last edit, then the dam and the Well: `bash C:/consonance-scratch/o-d898-out/last.sh` does all of it. Hand-back: `p-d898-anew-O_2026-12-26.md`.
+**Newest: D904 `blend`, GREEN:** T-180 `o-d904-blend` 0b3c16c7 in `C:/consonance-scratch/o-d809-whole`, not pushed; lands when he has seen `o-d904-out/sheet/blend_sheet.jpg`. The real program, driven unseen: `o-d904-out/real.sh` (Alpha's driver; still owed as a bench). Hand-back: `p-d904-blend-O_2026-12-26.md`.
+
+**D898 `anew`, GREEN:** bench branch `o-d898-anew` in `C:/consonance-scratch/o-d807-stand-rec`, not pushed: a changed place put into the standing world in about 3 s (`consonance/benches/lib/anew.js`). Seats run the bench from that worktree: build in a copy, never there. Owed: one real opening after the last edit, then the dam and the Well: `bash C:/consonance-scratch/o-d898-out/last.sh` does all of it. Hand-back: `p-d898-anew-O_2026-12-26.md`.
 **D894 `roof`, GREEN and seen whole:** T-180 `o-d894-roof` e1e347ca in `C:/consonance-scratch/o-d809-whole`, not pushed; no frame timed.
 **D821 `looks` was never rung:** three looks for the protos' small hub, written and never drawn, T-180 `o-d821-looks` 76b19a62 (`areas/protohub/index.js`; `o-d821-out/draw.sh a|b|c <out>` draws one). D888 gave that hub to Charlie.
 
