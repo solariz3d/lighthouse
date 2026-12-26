@@ -1,0 +1,4 @@
+const fs=require('fs');for(const n of ['base','one']){const r=JSON.parse(fs.readFileSync(`sh_${n}.json`));const s=r.steps.filter(x=>/room capture|^compile|first frame/.test(x.n));
+const codes=new Set(r.mods.map(m=>m.code));console.log(n,'distinct texts',codes.size,'letters',Math.round([...codes].reduce((a,c)=>a+c.length,0)/1000)+'k');
+for(const x of s){const m=r.mods.filter(q=>q.at>=x.from&&q.at<=x.to),p=r.pipes.filter(q=>q.at>=x.from&&q.at<=x.to);console.log(' ',x.n,Math.round(x.from),Math.round(x.to-x.from)+'ms','mods',m.length,'pipes',p.length,'sync',p.filter(q=>q.sync).length);}
+if(n==='one'){const cap=s.find(x=>/room/.test(x.n)),c=r.pipes.filter(q=>q.at>=cap.from&&q.at<=cap.to),used=new Set(r.pipes.filter(q=>q.at>cap.to).map(q=>q.f));console.log('capture pipes by targets/samples',c.reduce((o,p)=>{const k=p.targets+'|'+p.samples;o[k]=(o[k]||0)+1;return o;},{}));}}
