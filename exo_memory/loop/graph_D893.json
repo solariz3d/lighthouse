@@ -32,7 +32,9 @@
     "app/home/world/**/*.png",
     "app/home/world/**/*.jpg",
     "app/home/world/**/*.webp",
-    "app/home/world/**/*.ktx2"
+    "app/home/world/**/*.ktx2",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py"
    ],
    "tests": []
   }
