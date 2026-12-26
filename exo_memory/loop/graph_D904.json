@@ -1,0 +1,58 @@
+{
+ "lap": "D904",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "8f09d6d30816edcbe5b3da1c6129009fbc5aaf3f",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "blend",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d904_blend_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d904-blend-O_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "app/**/*.js",
+    "app/**/*.html",
+    "app/**/*.css",
+    "src-tauri/src/*.rs",
+    "src-tauri/**/*.json",
+    "src-tauri/**/*.py",
+    "src/**/*.js",
+    "test/**/*.js",
+    "app/**/*.py"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
