@@ -27,3 +27,25 @@ REPLACES: nothing; adds to "the ground as bright as in the hub".
 
 TIER: 1 and 2 check it; 3 check it, prove it where the driven surface changes.
 **Wrong if** a lamp still bleaches the road; or a canyon jumps as he drives at it; or a scrap of line lies loose at any join.
+
+---
+# Added 15:5x: his second picture settles two of the three
+
+His name for it: "glitching dirt road and canyon". `C:/consonance-scratch/lib-from-L-1225/drive2/dirt_and_canyon.png`: by day, the straight with the tall lamps, 219 frames a second standing. Two circles.
+
+## 3, the roads: cause found in the code
+A dirt road runs into the tar at a narrow angle, and for some hundred metres tar and dirt show by turns in long teeth, over his lane.
+- `worldwrite.js:75` lifts the packed earth and the tar by **the same** height, so the two lie in one plane.
+- `worldroads.js` `roadPieces` leaves out what gives way to another road **only for tar** (`if (paved) { ... GIVEN ... continue; }`). Packed earth is never cut.
+So: **dirt gives way to tar, everywhere.** Cut the earth at the tar's edge, as `cutAtEdge` does for tar; how the hub itself orders the two is in `outside/landdraw.js`. A rough edge with a little dust over it is what a real one has: photographs first. Then every dirt mouth in the world, counted by the bench, not this one alone.
+The first picture's slab at the ring is two TAR surfaces and stays its own case.
+
+## 2, the canyons: my reading of the coarse copy's shadow was likely wrong
+The wall at the right stands in shade with bright streaks down it.
+- The game's sun shadows reach only a little way: the patch's automatic setting is 200 m (`smart_shadows.ini:17`), the game's own last step 500 m. **Beyond that no rock throws any shade**, near copy or far.
+- So from afar a wall is dark only where its own faces turn from the sun. A flute that turns a little toward it is lit, though the wall beside it would shade it: those are the streaks (inferred). And as he drives nearer the true shade comes in: likely his "pop in".
+- Therefore: more casters far out buys nothing. What would: the shade the land throws on itself, written into the land for its one sun or as how open each point is to the sky, blended so nothing changes at 200 m. The room has it researched: `research/assetto_big_maps_and_baked_light_2026-12-24.md`; the hub has its own (`shadowField`, `landdraw.js:52`). The sun moves in Assetto: say what is right at noon and what at four. Cheap for the 360 too, no extra pass.
+- The jump of shape at 1,500 m stays to be looked at, after this.
+
+## Also in the picture
+Sand along the whole road is burned to pale yellow in his own weather, and shrubs are near black against it: D939, already in Oscar's change; this is the "before" to stand beside.
