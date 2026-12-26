@@ -42,9 +42,10 @@ The first picture's slab at the ring is two TAR surfaces and stays its own case.
 
 ## 2, the canyons: my reading of the coarse copy's shadow was likely wrong
 The wall at the right stands in shade with bright streaks down it.
-- The game's sun shadows reach only a little way: the patch's automatic setting is 200 m (`smart_shadows.ini:17`), the game's own last step 500 m. **Beyond that no rock throws any shade**, near copy or far.
-- So from afar a wall is dark only where its own faces turn from the sun. A flute that turns a little toward it is lit, though the wall beside it would shade it: those are the streaks (inferred). And as he drives nearer the true shade comes in: likely his "pop in".
-- Therefore: more casters far out buys nothing. What would: the shade the land throws on itself, written into the land for its one sun or as how open each point is to the sky, blended so nothing changes at 200 m. The room has it researched: `research/assetto_big_maps_and_baked_light_2026-12-24.md`; the hub has its own (`shadowField`, `landdraw.js:52`). The sun moves in Assetto: say what is right at noon and what at four. Cheap for the 360 too, no extra pass.
+- **Corrected 15:55, an earlier version of this part was wrong** (it said shade ends at 200 to 500 m). The patch has a fourth, far step of shade out to **1,500 m** (`smart_shadows.ini`, FOURTH_CASCADE 1, FOURTH_CASCADE_DISTANCE 1500; his own settings change nothing there).
+- That far step is coarse: his shadow picture is 1024 dots (`video.ini`), so some 3 m a dot if it spans the whole 3 km (reckoned, not read), with a slack of 4 (`BIASES`). On steep fluted walls that leaks sun in streaks: **the likeliest cause of what he circled** (inferred, not tested).
+- Past 1,500 m the game throws no shade at all, and our land changes to its coarse copy from about the same distance: shape and shade can jump together there. Likely his "pop in" (inferred).
+- What would help both: shade written into the land, near walls the soft dark, far copies the hour's cast shade. The room has it worked out, with the trap in it: `research/assetto_big_maps_and_baked_light_2026-12-24.md`, lines 60 to 66. No extra pass, so good for the 360. A double-sided bias for shadows on the land's walls (the patch's track page, DOUBLE_FACE_SHADOW_BIASED) is the cheap thing to try first. The sun moves in Assetto: say what is right at noon and what at four.
 - The jump of shape at 1,500 m stays to be looked at, after this.
 
 ## Also in the picture
