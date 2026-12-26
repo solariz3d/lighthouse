@@ -377,6 +377,22 @@ Every run leaves one line in `<data>/heavy-run.jsonl`: seat, piece, tier, what, 
 (the node that is out to the seat), never asked for; when it is not found the run goes and the line says why.
 `node consonance/tools/heavy-run.js --drift [--days N]` counts them by piece and day.
 
+### The size of a piece (D927)
+
+**What.** A piece that is just do it or check it has **two runs that end well**, one before the change and one after it. A third goes only with
+the fault named, `--bug "<what was seen>"`; after that the queue refuses (exit 6). A plain `node --test`, `node <x>.test.js`,
+`touched-tests.js` or `cargo test` from a builder is refused at the call (`consonance/hooks/test-gate.js`), unless the command carries
+`BUG="<what was seen>"`.
+
+**Free:** prove it, the lander, a timing, `--short`, a run that fell over, a piece given before the rule was first in force, and a piece that
+cannot be found. All of them are in the log.
+
+**Why.** The rule was said in briefs and messages and grew back four times in three days. It is held where the run starts now.
+
+**How to answer it:** hand on what you have, or name the fault you saw. A bench that takes the queue itself has no `--bug`: put `BUG="…"` before it.
+
+**To change it:** `LOOKS` in `consonance/tools/heavy-run-log.js`. `CONSONANCE_RUN_SIZE=off` turns both off.
+
 ### The exclusive hold (D663)
 
 **What.** A run that needs the machine quiet takes the **exclusive hold**: `hold({ cmd, exclusive: true })`, or from a shell:

@@ -47,4 +47,12 @@ function pieceOf(letter, { dataDir = here.dataDir(), room = here.room() } = {}) 
   } catch (e) { return { why: `not read: ${e.message}` }; }
 }
 
-module.exports = { pieceOf, letterOf };
+/** Does the size of a piece bind this one? found: pieceOf()'s answer. Free: what could not be found, prove it, the lander, a piece given before the
+ * rule was first used (the first line of <data>/heavy-run.jsonl that carries `rule`), and everything while CONSONANCE_RUN_SIZE is off. */
+function sized(found, seat, { dataDir = here.dataDir(), env = process.env } = {}) {
+  if (/^off$/i.test(String(env.CONSONANCE_RUN_SIZE || '').trim()) || !found.tier || found.tier === 'prove it' || seat === 'R') return false;
+  let first; try { first = rows(fs.readFileSync(path.join(dataDir, 'heavy-run.jsonl'), 'utf8')).find((r) => r.rule); } catch (_) { return false; }
+  return Boolean(first) && Number.isFinite(found.given) && found.given >= Date.parse(first.at);
+}
+
+module.exports = { pieceOf, letterOf, sized };
