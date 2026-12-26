@@ -1,0 +1,55 @@
+{
+ "lap": "D944",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "c94c23e804e6d29ac849b78e77cd60f5618ee431",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "return",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d944_return_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d944-return-B_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "app/**/*.js",
+    "app/**/*.css",
+    "app/**/*.html",
+    "app/**/*.json",
+    "test/**/*.js",
+    "src-tauri/src/**/*.rs"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
