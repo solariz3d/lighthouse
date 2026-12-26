@@ -1,6 +1,8 @@
-# O's carry (2026-12-26, D, at D908 `caustics`)
+# O's carry (2026-12-26, D, at D917 `protos`)
 
-**Newest: D908 `caustics`, GREEN:** T-180 `o-d908-caustics` 760ed870 in `C:/consonance-scratch/o-d809-whole`, not pushed; lands when he has seen `o-d908-out/sheet/caustics_sheet.jpg`. Owed: seen moving (film), its cost. Hand-back: `p-d908-caustics-O_2026-12-26.md`. **The chair has the next order ready:** the hub still there when he closes Assetto.
+**Newest: D917 `protos`, GREEN:** T-180 `o-d917-protos` 9e72dd0f in `C:/consonance-scratch/o-d809-whole`, not pushed; waits for Echo's cars (D918). Bench mends: `o-d917-bench` (shotsees counts replayed draws), 6f31269e (standing world stays beside his programs). **Next: D914 `back`,** the hub kept through a race: `loop/packet_d914_back_2026-12-26.md`.
+
+**D908 `caustics`, GREEN:** T-180 `o-d908-caustics` 760ed870 in `C:/consonance-scratch/o-d809-whole`, not pushed; lands when he has seen `o-d908-out/sheet/caustics_sheet.jpg`. Owed: seen moving (film), its cost. Hand-back: `p-d908-caustics-O_2026-12-26.md`.
 
 **D904 `blend`, GREEN:** T-180 `o-d904-blend` 0b3c16c7 in `C:/consonance-scratch/o-d809-whole`, not pushed; lands when he has seen `o-d904-out/sheet/blend_sheet.jpg`. The real program, driven unseen: `o-d904-out/real.sh` (Alpha's driver; still owed as a bench). Hand-back: `p-d904-blend-O_2026-12-26.md`.
 
