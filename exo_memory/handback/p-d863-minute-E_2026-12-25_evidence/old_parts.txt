@@ -1,0 +1,66 @@
+2614 frames 24992 ms; over 12: 469, 7527 ms
+page ms by kind, all frames
+  10630 drawing
+  6100 shaders
+  4793 building
+  1080 browser
+  1073 sending
+  756 memory
+  126 unpacking
+in long frames
+  2440 drawing
+  2291 building
+  1692 shaders
+  458 memory
+  336 browser
+  218 sending
+  31 unpacking
+not drawing, in long frames, by who
+  1345 shaders | - | shaders
+  458 memory | - | memory
+  338 building | dam | areas/dam/wall.js paintMarks
+  336 browser | - | browser
+  317 building | - | roadside/index.js go
+  184 sending | - | loop.js step
+  136 shaders | - | loop.js step
+  103 shaders | land | outside/desert.js run
+  98 building | farms | areas/farms/index.js build
+  88 building | - | roadside/ring/index.js build
+  83 building | - | kit/index.js joinSoon
+  73 building | lines | areas/lines/index.js buildLines
+  62 building | stops | areas/town_streets/index.js build
+  58 building | cliffs | areas/cave/rock.js inSteps
+  56 building | stops | areas/town_streets/fronts.js shops
+  56 building | aqueduct | areas/aqueduct/index.js raised
+  51 building | nuclear | areas/nuclear/far.js makeFar
+  45 building | aqueduct | areas/farms/index.js build
+  45 building | cave | areas/cave/rock.js inSteps
+  43 building | solartower | areas/solartower/field.js strew
+  38 building | dam | areas/dam/index.js build
+  36 building | solarfarm | areas/solarfarm/index.js build
+  28 building | - | roadside/ring/loop.js setCar
+  28 building | land | outside/desert.js clearUnder
+  27 building | aqueduct | areas/dam/index.js shapes
+  27 building | nuclear | areas/nuclear/index.js build
+  27 building | stops | areas/index.js make
+  26 building | land | areas/cave/rock.js inSteps
+  24 building | cave | areas/cliffs/index.js build
+  24 building | - | roadside/index.js build
+  24 building | land | areas/farms/lines.js stepLinesSoon
+  23 building | aqueduct | areas/dam/index.js build
+  23 sending | - | sending
+  22 building | solarfarm | areas/solarfarm/things.js makeThings
+  21 building | solarfarm | areas/solarfarm/rows.js makeRows
+  21 building | solarfarm | areas/solarfarm/layout.js line 1
+  21 building | land | areas/solartower/index.js build
+  20 building | cliffs | areas/cliffs/index.js build
+  20 building | farms | areas/farms/far.js makeFar
+  19 building | town_streets | areas/town_streets/fronts.js shops
+  19 building | solarfarm | areas/solarfarm/glass.js noisePicture
+  19 building | farms | areas/farms/plants.js plants
+  17 building | land | areas/farms/index.js heights
+  17 building | solartower | areas/solartower/index.js build
+  16 shaders | - | kit/surface.js line 160
+long frames by number of pieces of 1 ms and more in them (0..5+): 0 43 148 163 83 32
+in a long frame, middle/9 in 10: drawing 5.2/7.2  building 4.6/8.7  shaders 3.4/6.8  memory 0.0/2.1  sending 0.0/1.1  browser 0.0/1.5
+drawing in a short frame: 3.9
