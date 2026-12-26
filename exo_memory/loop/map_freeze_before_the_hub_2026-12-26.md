@@ -54,3 +54,5 @@ HIS: "also i def notice a big improvement on framerate, just loading in shit mak
 - **One stop of 525 ms** between 12:04:13Z and 12:05:13Z, long after the last place, and one of 54 ms at 12:06:3x. See the lines for what they name.
 - The way to it stands in the research, row 7 and its lines 77 and 87: one queue for all places, a small share of each frame, only small jobs while the eye moves. Not built as one queue, as far as I have read.
 - **Second, after the loading:** views with 600 pieces and more. Alpha's D878, in the next build, is on that; time it there.
+- **Those stops by name** (the record's clock): 288.99 s, 525 ms, "not the page" (4 ms of drawing, 0.7 of the page's own: so the card's process, Windows or another program; not known which); 277.7 s, 88 ms, "render" 86; 425.3 s, 54 ms, "render" 53; 426.3 s, 47 ms, "render" 45. The three "render" ones come with no loading named: something drawn for the first time as he turned to it is my guess.
+- So there are three kinds, not one: the loading's long steps, a first look at something, and one stop from outside the page.
