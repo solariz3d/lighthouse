@@ -34,7 +34,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## State, 12-25 21:30 D
 - **Installed on D 22:49: T-180 main e7574d5a** (D852, D855 jets, D856, D857, D858, D859; all filed). Owed: the whole suite on it, when LIB says he is away.
 - **D849 filed:** the C: job acts first at 05:40 on 12-26, no timing hold across it; LIB reads what it did in the morning.
-- **Running:** D860 (B, pops), D861 (C, a resting hub kept), D862 (A, the views outside, 5.04 ms), D863 (E, the first minute in the real program). Next build is cut from e7574d5a when they are in.
+- **Running:** D860 (B, pops), D861 green (3.10 to 1.80 ms at rest), D864 (C, joins it onto main; it lands from there only), D862 (A, the views outside, 5.04 ms), D863 (E, the first minute in the real program). Next build is cut from e7574d5a when they are in.
 - **His marks:** 360 a second in the hub (2.77 ms; the hub is 3.10), open within 5 to 10 s (large store 7.0, after an install 9.2), no popping, clean finished lines on every object.
 - **Waits for him, through LIB:** bridge 9 (D840, 5850e47f) yes or no; the dust sheet `a-d855-out/sheet/dust_sheet.jpg` (`a-d855-dust` never lands before he picks); tunnel or cut at bridge 6; the wind by ear, the popping by eye.
 - **The next bake holds:** bridge 9's two notches (up to 45 m) if yes, the three teeth at "up to the corner", hub-network's old reds (9.3 % slope, two town turns, flat ground on roads).
