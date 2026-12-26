@@ -31,17 +31,17 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 00:00 D
-- **Installed on D 22:49: T-180 main e7574d5a** (D852, D855 jets, D856, D857, D858, D859; all filed). Owed: the whole suite on it, when LIB says he is away.
-- **D849 filed:** the C: job acts first at 05:40 on 12-26, no timing hold across it; LIB reads what it did in the morning.
-- **Landing now (R):** join 2f1f933c on e7574d5a: D860 without the crop rows, D861+D864, D862, D863; order `loop/packet_landing_build_2340_2026-12-25.md`. File them at LIB's all-clear.
-- **Green, next build:** D866 dust ec1d48bf, D867 lines 24c4a6d0 (Bravo bakes from it), D868 bridge 9 14c70dfa (off until the land). **Running, 12-26 00:00:** B D867 land; E D869 farms, crop rows, far plants; A D870 places seen from the hub; C D871 steel and bolts, trial of keeping the far country.
-- **His marks:** 360 a second in the hub (2.77 ms; the hub is 3.10), open within 5 to 10 s (large store 7.0, after an install 9.2), no popping, clean finished lines on every object.
-- **His yes, 23:29** (`loop/picks_dust_bridge9_tunnel_2026-12-25.md`): dust, bridge 9. The tunnel is OUR pick, he can turn it until the bake. Waits for him: the wind by ear, the popping by eye.
-- **His 23:30: far too much testing.** Every order: a second piece, films that look for things stay, in the background; no waiting, no counting twice, no timing to prove a mend (`loop/change_build_while_it_runs_2026-12-25.md`).
-- **The same bake (D867):** the three teeth, hub-network's old reds, the drift track not buried again.
-- **Not ordered:** six water shaders in `desert.js:167-173`, roadside-index view cost, `r-d828-benches-join`, `c-d834-dam-windows`, caustics.
-- Orders pass `tier-gate.js` (decide, decideSplit, decideReadFirst) before the commit. After a join, parse every changed module. When a landing waits, ring a holder; a board post is not read in time.
+## State, 12-26 01:25 D
+- **Installed on D 22:49: T-180 main e7574d5a.** Owed: the whole suite on the installed build, when LIB says he is away.
+- **Finished, waits for ROB RUN to close (R):** 2f1f933c = D860 without crop rows, D861+D864, D862, D863; `loop/packet_landing_build_2340_2026-12-25.md`. File them at LIB's all-clear.
+- **Joining on top (R), D876:** D867 land c7c072ae (red accepted: app/core/worldground.js), D871 steel 5ceb707e, D866 dust ec1d48bf, D872 rows 745d4409; `loop/packet_landing_build_0120_2026-12-26.md`. Whichever is ready when his game closes goes in, once.
+- **Running:** A D870 places seen from the hub; B D875 the south rim road, a TRIAL, in no build before his yes; C D874 held hub on a busy machine, places sooner; E D873 leaves and fronds.
+- **D849 filed:** the C: job acts first at 05:40 on 12-26, no timing hold across it; LIB reads it.
+- **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines on every object. **Waits for him:** the south road, the wind by ear, the popping by eye.
+- **His 23:30: far too much testing.** Every order names a second piece; no waiting, no counting twice, no timing to prove a mend (`loop/change_build_while_it_runs_2026-12-25.md`).
+- **The land's bake touches `app/core`:** put it in the allow list.
+- **Not ordered:** roadside-index view cost, `r-d828-benches-join`, caustics.
+- Orders pass `tier-gate.js` (decide, decideSplit, decideReadFirst) before the commit.
 
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The curved ramp: in D792. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
