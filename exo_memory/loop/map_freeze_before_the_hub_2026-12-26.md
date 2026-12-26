@@ -45,3 +45,12 @@ HIS, 06:01: "lags very bad when i move around, but like u said is good when i am
 - **Not known: does it lag as badly when he moves after everything is in?** Asked him. If yes, it is the drawing itself (`loop/map_hub_moving_eye_2026-12-26.md`: painted whole 3.10 ms, over his 2.77), and what is hidden may not be worked out yet: D881 saw that ready only 154 s after the last place.
 - **Likely one cause seen twice (inferred):** the held picture hides the loading's cost while he stands still, and moving pays both at once. So the loading's long steps come first; then the drawing.
 - The record should say whether the eye moved: one more word in each line, and the next report of his answers this by itself.
+
+# His answer: the loading (06:07)
+
+HIS: "also i def notice a big improvement on framerate, just loading in shit makes it dip like crazy, i want it to be as optimized as possible before we export it"
+**So: smooth before the next release** (my reading of "export it": the version for others). And the loading's steps come before the drawing.
+- **Checked, his record, window by window:** while places loaded 108 to 176 frames a second; the first minute and a half after it, 190 to 311; later 339 to 356 with little to draw (74 to 199 pieces at the end of the window), 217 and 220 in two windows where up to 821 and 1,030 pieces were drawn. In 0.6 s with 655 pieces it was 67.
+- **One stop of 525 ms** between 12:04:13Z and 12:05:13Z, long after the last place, and one of 54 ms at 12:06:3x. See the lines for what they name.
+- The way to it stands in the research, row 7 and its lines 77 and 87: one queue for all places, a small share of each frame, only small jobs while the eye moves. Not built as one queue, as far as I have read.
+- **Second, after the loading:** views with 600 pieces and more. Alpha's D878, in the next build, is on that; time it there.
