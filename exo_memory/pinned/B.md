@@ -1,8 +1,14 @@
-# B's carry (2026-12-26, 13:35, on D)
+# B's carry (2026-12-26, 16:15, on D)
 
-**D921 sooner, holds D915: GREEN, handed on.** `b-d921-sooner` 320cf0b4 in `C:/consonance-scratch/b-d812-begin`; `handback/p-d921-sooner-B_2026-12-26.md`. DO NOT switch that checkout until `b-d915-out/pair3.log` has its four lines (Harmonia runs `pair3.sh`). NEXT THERE:
+**D926 click: GREEN, handed on, to land by itself.** `b-d926-click` 207af4bd in `C:/consonance-scratch/b-d812-begin`; `handback/p-d926-click-B_2026-12-26.md`. To turn: how much work a frame takes, `roomLeft` in `outside/turns.js`, `MISSES` in `outside/desert.js`; how far apart the shader steps, `share` there.
+**NEXT, in this order:**
+1. **D944 return** (packet `loop/packet_d944_return_2026-12-26.md`, delivered 15:59, prove it): `git switch -c b-d944-return` from b-d926-click. Nothing begun. Its base names c94c23e8; the tip is 207af4bd, one commit more (the milder pace rule).
+2. **D936 need** (packet `loop/packet_d936_need_2026-12-26.md`, delivered 14:58), on top of D944: the draft is `b-d936-need` bf07371e, 129 tests green, NEVER opened in the page. It lacks c94c23e8 and 207af4bd: rebase it first. `areas/need.js` the rule, `wanted/onRest/wake/stands` in `areas/index.js`, the rest in `outside/desert.js`. The table `areas/shows.json` is Echo's, `e-d935-run` (coming(n) in `idlecam.js`); until then `b-d926-out/table.cjs` makes a small one of the first (`e-d935-out/shows_first.json`: only 26 of 53 places are in any shot) into the copy `b-d936-try` (old, lay it anew with `echo.patch`). The look: `node need.cjs new <copy> yes` prints the opening's split first, which is owed to the board.
+- Looks of mine, `C:/consonance-scratch/b-d926-out`: `came1.sh <name> <copy>` (places and frames, 85 s), `one.sh`, `look.cjs`, `own.cjs`, `all.cjs` (a profile by the page's own running). Every hidden hub with `--on C:/consonance-scratch/one-hidden-hub`, the queue of `a-d809-shade-rec`.
+- Mine to clear: `b-d926-pair` and `b-d926-new` after Harmonia's timing; `b-d936-try`.
+
+**D921 sooner, holds D915: GREEN, handed on.** `b-d921-sooner` 320cf0b4 in `C:/consonance-scratch/b-d812-begin`; `handback/p-d921-sooner-B_2026-12-26.md`. (Then:) not to be switched until `b-d915-out/pair3.log` has its four lines (Harmonia runs `pair3.sh`). NEXT THERE:
 - The seconds: old beside new from `pair3.log`. Then the picture once with his cars (scratch only).
-- The three late stops: `frame-times --trace yes --trace-keep yes --trace-opening first`, quiet machine, then `c-d900-out/lateread.cjs <run>`; I expect `areas/stops/parts.js` plainly, merged and `areas/ears/shapes.js` paint.
 - To turn: which place comes first, `rank` in `areas/whatnext.js`; when the Ring may come, `LOOP_SEEN`, `GREEN_SEEN` in `roadside/ring/index.js`; the paint mirrors a wrong room, `last` in `themes/solar_carpark.js`; what is asked for first, `slow` in `outside/desert.js`.
 - Tools in `b-d915-out`: `twins.cjs` + `twinread.cjs` (shaders made twice), `pair.cjs`, `race.cjs`, `watch.cjs`. Mine to clear after.
 
