@@ -336,6 +336,9 @@ the answer to a specific failure, and the comment above the function usually nam
   `consonance/GATES.md` §1). A full-path item also matches a cd-relative read in the same command (`cdRelativeMatch`, `splitTop`,
   `cdTarget`: L316's class 1, which the reply slot had first; D745). Ledger `<data>/sources-gate.jsonl`; registration
   `dev/shell/install.ps1` (`-Only sources-gate.js`).
+- `consonance/tools/heavy-run-line.test.js` (D923): the line before the slots, with real processes: twelve runs in four checkouts at once, never two in
+  one and never three at work; a killed waiter; a run that slips in as a timing puts its hold up. The line itself is in `heavy-run.js`
+  (`consonance/GATES.md`, "The heavy-run lock").
 - `consonance/tools/heavy-run.js` and `heavy-run.test.js` (L098): one heavy runner per tree (`consonance/GATES.md`, "The heavy-run
   lock"). Since D745 `--run` writes the pid it starts and when into its own lock (`recordStarted`), and a lock whose holder is gone stays
   held while that work, or a child of it created after it began, still runs, or when that cannot be read (`startedWork`; fails closed).

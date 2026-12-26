@@ -339,7 +339,7 @@ Not a hook either: the suite runner and the mutant harnesses take it themselves,
 
 **What.** One heavy run per checkout at a time, and by default two at once on the machine (`CONSONANCE_HEAVY_SLOTS`, 1 to 8). A second
 heavy run in the same checkout **waits**, says whom it waits on (`heavy-run: waiting on <seat> pid <pid> (<cmd>, since <t>)`), and
-after 30 minutes **stops** with the holder's details (exit 3). A heavy run also **refuses to start** when a drive it writes to has
+after 90 minutes **stops** with the holder's details (exit 3) and a line on the board. A heavy run also **refuses to start** when a drive it writes to has
 under 20 GB free (exit 4).
 
 **Why.** Two suites in one checkout read each other's half-written files, so neither result means anything; and a full disk fails
@@ -353,6 +353,24 @@ without `--apply`), or, for a wait, let the holder finish or ask that seat.
 **To change it:** `CONSONANCE_HEAVY_WAIT_MS` sets the wait. The disk floor is `DISK_REFUSE_BYTES` in `consonance/tools/heavy-run.js`;
 there is no switch for it.
 
+### The line, and what a run says of itself (D923)
+
+    node consonance/tools/heavy-run.js --run --on <checkout> --priority belownormal --cmd "<what>" -- <program> [args...]
+
+- **First come, first served.** A free slot goes to the first in line that can use it. `--status` shows the line.
+- **`--on <checkout>`** says which checkout the run works on (again for a second one; `--on none`: it touches none), `--reads <checkout>`
+  one it only reads. Two runs in one checkout wait for each other, unless both only read. In different checkouts they do not, wherever
+  they were started. From node: `hold({ cmd, on: [..], reads: [..] })`. **Say it always:** a run that does not is judged by the folder it was
+  started in and the paths it was given, and if neither is a checkout it waits for every other run that did not say.
+- **`--short`**, with `--on` or `--reads`: a lane of its own beside the two slots, for a run that is over in 90 seconds. One that is not is
+  ended with all it started (exit 5).
+- **`--first`**: a build or a landing, before all that wait. The lander's word only; from another seat it is refused.
+- **A timing (`--exclusive`) stops nobody while it waits.** Its hold goes up when nothing runs and it can start. Others pass it for 15
+  minutes; after that those who came later stand behind it.
+
+**Why.** On 2026-12-26 a 4-minute timing kept everybody out for 20 minutes before it could start, a finished build lost its turn four
+times, a 10-second picture waited 50 minutes behind a run in another checkout, and two runs gave up unheard.
+
 ### The exclusive hold (D663)
 
 **What.** A run that needs the machine quiet takes the **exclusive hold**: `hold({ cmd, exclusive: true })`, or from a shell:
@@ -360,9 +378,9 @@ there is no switch for it.
     node consonance/tools/heavy-run.js --run --exclusive --cmd "<what>" -- <program> [args...]
 
 - **The hold file.** It writes `<data>/heavy-run.hold`.
-- **It waits for the machine to empty.** Until every slot is free of other runs, in any checkout and from any seat.
-- **Then it runs.** Every other heavy run waits for as long as the hold stands, and says once:
-  `heavy-run: waiting on an exclusive hold by <seat> pid <pid> (<cmd>, since <t>)`. The 30-minute wait and its exit 3 apply as for
+- **It waits for the machine to empty,** in the line, with no hold up: until every slot is free of other runs, in any checkout and from any seat.
+- **Then it writes the hold and runs.** Every other heavy run waits for as long as the hold stands, and says once:
+  `heavy-run: waiting on an exclusive hold by <seat> pid <pid> (<cmd>, since <t>)`. The 90-minute wait and its exit 3 apply as for
   the lock.
 - **Its own children pass.** They carry its token.
 - **A dead holder's hold is taken over** by the lock's own rules.

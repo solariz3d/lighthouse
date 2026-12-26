@@ -166,7 +166,7 @@ test('the lock holds {pid, seat, cmd, started} (and the token, since D286 the tr
   const d = tmp();
   const h = H.acquire({ cmd: 'trip-check.mutants', dataDir: d, env: { CONSONANCE_PANE: '0845a868-38f2' } });
   const l = readLock(d);
-  assert.deepStrictEqual(Object.keys(l).sort(), ['cmd', 'dir', 'holder_start', 'image', 'on', 'pid', 'seat', 'started', 'token', 'tree']);   // D286: the tree; L124: the identity; D849: where it works (dir, on)
+  assert.deepStrictEqual(Object.keys(l).sort(), ['cmd', 'dir', 'holder_start', 'image', 'on', 'pid', 'seat', 'started', 'token', 'tree', 'works']);   // D923: works, every checkout it works on; D286: the tree; L124: the identity; D849: where it works (dir, on)
   assert.strictEqual(l.image, path.parse(process.execPath).name, 'the image is this executable\'s base name');
   assert.ok(Math.abs(Date.parse(l.holder_start) - (Date.now() - process.uptime() * 1000)) < 2000, 'holder_start is this process\'s start');
   assert.strictEqual(l.seat, '0845a868');
