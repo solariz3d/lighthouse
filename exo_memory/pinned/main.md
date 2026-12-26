@@ -31,15 +31,15 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 11:35 D
-- **On D since 09:01: T-180 8f09d6d3** (D899). Old exe `.before-d899-8f09d6d3`.
-- **His 11:28: "stop taking so long ... why do we test so much, taking hours".** First thing to see in 15 minutes, one look, touched tests once at Harmonia's (`loop/change_lift_the_hold_2026-12-26.md`).
-- **Next build, Harmonia, a3763d68** (D902 light, places, floor; D905 export; D897 views; D900 if two films show nothing appear): installs when his builder is shut. Red by name: hub-closed row 1, export_worldskin's ground colour.
-- **Not in it:** D904 .blend (his yes), D907, D908, D909, D910.
-- **Running:** A D916 the hub's air in Assetto. B D915 hub sooner, places where he looks. C D911 the card's time. E D910 rock closing the south (pictures queued) and D918 his protos on the plates. O D908 caustics, D917 the protos' hub (his yes 11:31; the build after this one, with D918), then **D914 (written, lap open, not registered): the hub kept through a drive**. P D912 what the Assetto world lacks.
-- **The visit** (his to name; LIB asks): command at the head of `p-d907-dressed-P_2026-12-26.md`, 24 min plus six loadings, 84 at most; nobody drives the whole land before D910.
+## State, 12-26 12:55 D
+- **On D since 12:29: T-180 75922085** (D902 light, places, floor; D905; D900). D897 is out: fountains blinked. Old exe `.before-d902-75922085`. Timing by turns owed.
+- **Next build, Harmonia:** o-d917-protos 9e72dd0f with Echo's D918; b-d915-start 8ad3dc59; b-d921-sooner; c-d911-card 41fb1251; c-d922-replay 4f1cb988; e-d910-closed 77c4a6a3; p-d920-oneworld dcb49915. D908 only after his yes, from `lib-bridge-light` 572210d6.
+- **Running:** A D923 the queue (hands D919 on with it), B D921 hub sooner, C D922 fountains, E D918 his protos on the plates (then D910+D918 handed on), O D914 the hub kept through a drive, P D924 the Well and the dam in Assetto.
+- **The visit:** LIB asked him 12:54 for the moment. Command at the head of `p-d919-night-A_2026-12-26.md` (a-d805-join-rec); 27 min, 85 at most; both slots clear first. World `Z:/consonance/p-d920/w1`.
+- **The queue until D923:** no hold while a slot is busy; every run starts from the seat's own worktree (one run per folder); a wait over 30 min is dropped unheard.
+- **His 11:28: "stop taking so long ... why do we test so much, taking hours".** First thing to see in 15 minutes, one look, touched tests once at Harmonia's.
 - **His 11:00:** Assetto must look as good as the hub; he will open the world as a map.
-- **Watcher:** `$TEMP/next5.js` ends on a hand_on to Harmonia. Orders: `$TEMP/mk60.js` + a mk7x.js, `gatecheck.js` three "allow". Open the lap BEFORE writing the number.
+- **Next free number D925.** Watcher: `$TEMP/next5.js`. Orders: newest `$TEMP/mk80.js`, `gatecheck.js` three "allow". Open the lap BEFORE writing the number.
 - **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines.
 - An install waits only for his builder and Assetto Corsa to be closed. The land's bake touches `app/core`.
 
