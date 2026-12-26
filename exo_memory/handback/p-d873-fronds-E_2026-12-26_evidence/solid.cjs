@@ -1,0 +1,6 @@
+// solid.cjs <fine_ folder>...: in each kept moment, patches of 8+ touching points that go over and come back: a whole thing there, or gone, for one picture. Where, how large, how wide and high
+const fs=require('fs'),{spawnSync}=require('child_process'),W=1280,H=720;const g=f=>spawnSync('ffmpeg',['-v','error','-i',f,'-f','rawvideo','-pix_fmt','gray','-'],{maxBuffer:1e8}).stdout;
+for(const d of process.argv.slice(2)){const ks=fs.readdirSync(d).filter(f=>/^\d{5}\.jpg$/.test(f)).map(f=>+f.slice(0,5)),C={},get=k=>C[k]||(C[k]=g(`${d}/${String(k).padStart(5,'0')}.jpg`));let line=[],n=0;
+ for(const k of ks.filter(k=>k>24&&ks.includes(k+1)&&ks.includes(k+2))){n++;const a=get(k),b=get(k+1),c=get(k+2),m=new Uint8Array(W*H);for(let i=W;i<W*H-W;i++){const e=b[i]-a[i],f=c[i]-b[i];if(e*f<0&&Math.abs(e)>18&&Math.abs(f)>18&&Math.abs(a[i]-c[i])<14)m[i]=1;}
+  for(let i=0;i<m.length;i++)if(m[i]){const q=[i];m[i]=0;let x0=W,x1=0,y0=H,y1=0,s=0;while(q.length){const j=q.pop(),x=j%W,y=j/W|0;s++;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(const o of[1,-1,W,-W])if(m[j+o]){m[j+o]=0;q.push(j+o);}}const w=x1-x0+1,h=y1-y0+1;if(s>=25&&w>=5&&h>=5)line.push(`${k+1}@${x0},${y0} ${w}x${h}:${s}`);}}
+ console.log(d,`${n} moments,`,line.length,'whole patches',line.slice(0,8).join(' | '));}
