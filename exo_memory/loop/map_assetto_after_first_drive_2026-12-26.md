@@ -5,7 +5,7 @@
 **What he will see:** the same world, steady while he moves through it by day and night; sand that is sand; water at the dam that falls.
 It is what he drives now: `content/tracks/t180b_world_look`, his weather. A new one goes in beside it or over it only with his game closed.
 
-READ FIRST: his words; `note_first_opening_seen_2026-12-26.md` (light, water, figures); `research/assetto_whole_world_and_deeper_mod_2026-12-26.md`; `C:/consonance-scratch/a-d919-out/visit/*/visit.txt`.
+READ FIRST: his words; `research/assetto_smooth_frames_what_we_know_2026-12-26.md` (the order to try, and the hiding boxes nobody has tried alone); `note_first_opening_seen_2026-12-26.md` (light, water, figures); `research/assetto_whole_world_and_deeper_mod_2026-12-26.md`; `C:/consonance-scratch/a-d919-out/visit/*/visit.txt`.
 
 ## Checked
 - His drive: the S125, some 3.5 minutes, his clear weather, time standing still. `SUN_ANGLE=-208` in his `race.ini`, by the usual 16 a hour from 13:00 that is **midnight** (the rule from memory, not looked up). So he most likely saw the lamps, and night in this world has no figure of ours at all.
