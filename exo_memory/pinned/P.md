@@ -1,24 +1,19 @@
-# P carry (after D896 first, on D, 2026-12-26)
+# P carry (after D946 ground, on D, 2026-12-26)
 
-- D896 first: the whole world is ready to open in Assetto, NOT yet opened. Bench `world/in-assetto` (rec branch `p-d813-size-rec`, in `C:/consonance-scratch/p-d769-small-rec`); the command, and what each picture answers: `p-d896-first-P_2026-12-26.md`. Track and stops: `C:/consonance-scratch/p-d896-out` (keep; hard links of `p-d813-out/land640`). If a visit was stopped: `bench.js use in-assetto --put-back yes`. HE is asked for the moment, by the librarian.
-- Next: node `writer` (`packet_d896_writer_2026-12-26.md`): the writer brought to today's world.
-- INSTALLED 12-25 06:55 and on GitHub: the listening place, the Ears, the Well (O's, my light and lines in it), the gooseneck and the south loop's end as one piece, yellow middle lines.
+- D946 GREEN: the new Assetto world, `Z:/consonance/p-d940/w1/t180b_world_look`, NOBODY has driven it; T-180 `p-d940-lighter` 07bb683a in `C:/consonance-scratch/p-d799-dress`. `p-d946-ground-P_2026-12-26.md`; write again: `full.sh`, then `rest.sh`, in its evidence (new folder name). Keep `p-d924`, `p-d920`, `p-d940`. If he says it drags or loads slowly: hit triangles, 28.8 M.
+- NEXT, D941 YARDS (check it): `packet_d941_yards_2026-12-26.md`, `C:/consonance-scratch/p-d805-yard`, `p-d941-yards` off 292137c3. ALL FIVE PLACES DRAWN, UNCOMMITTED (patch: `p-d941-out/yards_wip.patch`), hub-yards tests pass, hub-network 2 red as on main. First look, `p-d941-out/look1`: motel and west right; town's tracks mended since; the five unseen ends fine. TO DO: `bash C:/consonance-scratch/p-d941-shot.sh look2 C:/consonance-scratch/p-d941-out/eyes2.txt noon` (one hidden hub, in line): visitors, drive-in, town; one night look over HALO and motel; the drive-in's lanes behind each row are new and unseen; motel's three-way sheet; one commit a place, motel then drive-in first (files are shared: stage by place); hand-back. Bench `world/place-plan` in the rec tree: uncommitted, its check never run.
+- The drive-in must be driven in Assetto too: its yard is NOT in the D946 world. The next write takes yards, palms and what is newer.
+- D946 lessons: parse every file an edit touched (a swallowed brace drops a whole place, and only NOT BUILT says so); break-code tests the last COMMIT; read a write's exit, not its last line.
+- Mine too: the Well's sound (HE hears it first); `p-l406-frame` 9afe9698; `p-l406-first` a4379e97; both GREEN.
 - OPEN, junctions, his yes 05:52 and 06:16: T-180 `p-l406-meet2` e4151175: the town's fork (`hub/roads_island.js`), the mountain road, the west valley. A new one is a row in `MEETS` or `ISLANDS`. The place first (`research/where_a_road_belongs_2026-12-25.md`), then a real one (`other_ways_roads_meet_2026-12-25.md`). See it without a browser: `p-l406-out/meet/plan.cjs`.
 - OPEN, the car list: `p-l406-carlist` ecd88ade. Modern and Active are refused at the start until one saved setup has been seen: `launch.rs` resolve. Not tried in the game.
-- Still mine: the Well's sound, and HE hears it before it goes in. From 16:00 on 12-25 P is in reserve.
-- frame, GREEN: `p-l406-frame-P_2026-12-25.md`. T-180 `p-l406-frame` 9afe9698: the building's depth before its paint, 1 ms at the hub. Next there: the cars' 234 draws; a second idle pair for `unchanged.js` (kept in `p-l406-out/frame/`). A card's passes overlap: never add their lengths.
-- first, handed on GREEN: `p-l406-first-P_2026-12-25.md`. T-180 `p-l406-first` a4379e97, four commits on 29eb311e, each comes out alone; every number made is the old one, 8 views the same. Never timed in the hub: E times all in `whole` (is the last place later than about 100 s?). Whether a thing pops on its way in: not seen. Left: `placeCar` (`ring/cars.js`), 8 to 15 ms a car in one go. The pictures again: `p-l406-out/same.sh`; read its log, its exit 0 says nothing.
-- To free a shape's memory: empty its arrays; three's `vertexBuffers` outlive `dispose()`.
 - Red on main's own land: `hub-ground` 2, `hub-land` 1, `hub-roadside` 1, `world-lie` 2, `hub-network` 2 (the town). A red file: ask the row on main first.
 - After any join, BEFORE pictures: `hub-circuit-land`, `roadside-edges`, `-index`, `-ring`, `-rock`, `hub-ground`, `hub-land`, `hub-areas`; then triangles from the hub, the drive and the new place.
 - Look at `C:/Consonance/data/heavy-run.hold` by itself before EVERY batch, not once a lap: broken twice (D813, D896). Three test files or fewer need no slot. A bench is one station.
-- D813 size: T-180 `p-d813-size` 248bf7b5, not landed, one red skin row (the look's). L406 ear: his pick on `p-l406-out/ear/index.html` comes first.
 - Mine if they come back: D812 `worldview.js`, `worlddepth.js`; D809 `stops/parts.js`; `WHOLE` (landdraw.js), `STREWN`, `GONE` (roadside), `HOLDS` (wall.js), broken.js.
 - The graph's scope counts from the graph's own base: never merge today's main into the branch handed on.
-- Work spread over frames comes in later: make it cheaper as well, or the hundred seconds grow.
 - A near version of a place awaits `kit.ready()` itself, or it has no shadows and nothing says so.
 - A new road needs a rank (`ring/ranks.js`), a plate word (`signs.js`: the sheet is FULL) and a mouth (`roads_joins.js`). A round is drawn 16 m, not 15.
 - Not known: how any lap or climb drives; what a frame costs with the new roads.
-- Owed to the workshop: "read a recording without ears" (`p-l406-out/dl/meta/*.cjs`); "is a joined land whole". Older: native door item 5 (OWED.md:75), a design.
 - This file: 4,000 bytes at most, on main BEFORE the hand-on.
 - When no packet has come: `exo_memory/BOOT.md` and :217.
