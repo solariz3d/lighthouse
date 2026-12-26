@@ -17,3 +17,9 @@ HIS standing word, 2026-11-15, with a game open: "keep working as normal, if i c
 
 **Mine:** I named causes on the 25th and again this morning, and changed the orders' marks but never looked at what the orders forbid.
 **Wrong if** at 12:15 a seat stands because his builder is open, or he has no new build or picture by then.
+
+## His word, 11:31, for good
+"you dont need to stop anything, only except when it would comprimise performance metrics, dont worry about me losing frames in games or the hub"
+So: one thing waits while his game or the hub is open, a timing whose figure would be spoiled. An install over an open program cannot be done and waits for it to close. Nothing else.
+**Where the old rule still stands on origin/main (searched):** `consonance/benches/lib/standing.js:64-65` (Oscar has it) and `exo_memory/pinned/main.md:29`, "No browser while HIS builder or game is open" (the chair's own carry, which brought it back; the chair takes it out). `frame-times/run.js:108` is a timing and stays.
+**And our own timings:** `core/harmonia.md:50` and `COMMITTEE.md:117` stop every seat, even a fetch, while one seat times. My lean: a timing is short, taken once for a build, and named on the board before; reading and writing go on through it.
