@@ -14,16 +14,18 @@ function filesOf(kn5, dark) {
   if (dark === 'no') return { files, patch: null }; if (dark !== 'yes') { if (!fs.existsSync(path.join(dir, dark))) throw refuse('no ' + dark + ' in ' + dir); return { files, patch: path.join(dir, dark) }; }
   const patch = ['models.vao-patch', path.basename(files[0]).replace(/\.kn5$/i, '') + '.vao-patch'].map((f) => path.join(dir, f)).find((f) => fs.existsSync(f)); return { files, patch: patch || null };
 }
+/** a settings file with the files of its own folder that it takes in ([INCLUDE: name.ini]); what lies in the game's own folders is not read */
+function withIncludes(file, seen = new Set()) { if (seen.has(file)) return ''; seen.add(file); return fs.readFileSync(file, 'utf8').replace(/^\[INCLUDE:\s*([^\]/\\]+\.ini)\s*\]/gm, (l, n) => { const f = path.join(path.dirname(file), n); return fs.existsSync(f) ? withIncludes(f, seen) : l; }); }
 async function run({ inputs, out, log }) {
   const from = (f) => require(path.join(path.resolve(inputs.checkout), f)), { decodeDds } = from('src/lookmatch/dds.js'), { encodePng } = from('src/export/trackfiles.js'), eyes = eyesOf(inputs), { files, patch } = filesOf(path.resolve(inputs.kn5), inputs.dark || 'yes'), size = /^(\d+)x(\d+)$/.exec(inputs.size || '960x540'); if (!size) throw refuse('size is like 960x540');
   const W = +size[1], H = +size[2], sun = three(inputs.sun || '0,0.37,-0.93', 'sun'), part = inputs.part && new RegExp('^' + inputs.part.split('*').map((s) => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$');
   const all = files.map((f) => openKn5(f, decodeDds)), S = { meshes: [], materials: [], levels: null }, homes = []; for (const k of all) { const n = S.materials.length; for (const m of k.materials) { homes.push(k); S.materials.push({ ...m, maps: Object.fromEntries(Object.entries(m.maps).map(([a, b]) => [a, { k, b }])) }); } for (const m of k.meshes) S.meshes.push({ ...m, material: m.material + n }); } S.levels = ({ k, b }) => k.levels(b);
   if (part && !S.meshes.some((m) => part.test(m.name))) throw refuse('no mesh is called ' + inputs.part);
   let open = null; if (patch) { const { readVao } = from('src/export/look/vao.js'); open = new Map(readVao(fs.readFileSync(patch)).map((e) => [e.name, e.bytes])); }
-  const home = fs.statSync(path.resolve(inputs.kn5)).isDirectory() ? path.resolve(inputs.kn5) : path.dirname(path.resolve(inputs.kn5)), settings = path.join(home, 'extension', 'ext_config.ini'), told = fs.existsSync(settings) ? toldBy(fs.readFileSync(settings, 'utf8')) : new Map(), time = Number(inputs.time || 0), night = inputs.night === 'yes'; if (!Number.isFinite(time)) throw refuse('time is seconds, got ' + inputs.time);
+  const home = fs.statSync(path.resolve(inputs.kn5)).isDirectory() ? path.resolve(inputs.kn5) : path.dirname(path.resolve(inputs.kn5)), settings = path.join(home, 'extension', 'ext_config.ini'), told = fs.existsSync(settings) ? toldBy(withIncludes(settings)) : new Map(), time = Number(inputs.time || 0), night = inputs.night === 'yes'; if (!Number.isFinite(time)) throw refuse('time is seconds, got ' + inputs.time);
   fs.mkdirSync(out, { recursive: true }); const lines = [files.map((f) => path.basename(f)).join(', ') + (patch ? '; soft dark from ' + path.basename(patch) : '; no soft dark')];
   for (const e of eyes) { const r = draw(S, { eye: e.eye, look: e.look, fov: e.fov || 56, width: W, height: H, sun, open, only: part || null, time, night, told }), rgba = Buffer.alloc(W * H * 4, 255); for (let i = 0; i < W * H; i++) for (let c = 0; c < 3; c++) rgba[4 * i + c] = r.rgb[3 * i + c]; fs.writeFileSync(path.join(out, e.name + '.png'), encodePng(W, H, rgba));
     lines.push(e.name + ': ' + ([...r.seen].sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ' ' + (100 * n / W / H).toFixed(1) + '%').join(', ') || 'NOTHING OF IT IN VIEW')); }
   log(lines.join('\n')); fs.writeFileSync(path.join(out, 'picture.txt'), lines.join('\n') + '\n'); return 0;
 }
-module.exports = { run, eyesOf, filesOf, leftIn: () => [] };
+module.exports = { withIncludes, run, eyesOf, filesOf, leftIn: () => [] };
