@@ -14,6 +14,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `api_credit_lane_2026-12-21.md`: The monthly $200 API credit: what each seat costs at API rates, what the Agent SDK can carry, pacing to the reset, and the Settings switch (librarian, 2026-12-21)
 - `assetto_big_map_by_patch_2026-12-24.md`: A mod that lets Assetto carry our world: what the shader patch already allows (web research, 2026-12-24)
 - `assetto_big_maps_and_baked_light_2026-12-24.md`: Big open maps in Assetto, light baked for one hour, and what his own patch has: the three gaps before the first test (web and his installed files, 2026-12-24)
+- `assetto_whole_world_and_deeper_mod_2026-12-26.md`: The whole world in Assetto, and how deep a mod of ours can go: cheap copies by the patch's trees, blockers, a script, an app, a DLL (web and his installed patch, 2026-12-26)
 - `authority_between_agents_2026-12-22.md`: Rank between agents: when one model is told another is above it, does it trust it over its own read? (librarian, L, 2026-12-22)
 - `builder_ci_cloud_shards_2026-12-03.md`: The builder's CI in the cloud: today's reds, where the time goes, and a sharded run
 - `canyon_skylines_2026-12-23.md`: Why real canyon skylines are uneven over flat beds, how to build that in our 12 km height field, and how to measure it
