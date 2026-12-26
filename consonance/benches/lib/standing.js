@@ -11,6 +11,7 @@
  * A keeper process of its own holds the browser and the server. It ends both, by the browser's own handle: after idle minutes; while an exclusive hold or a timing
  * session stands; when the track builder or a game opens; when the checkout goes to another branch. Should the keeper itself be killed, the browser goes with it
  * (on Windows a child that is not detached is in its parent's job). The opening takes a heavy-run slot; a look takes none, and is refused while a hold or a timing stands.
+ * A CHANGED PLACE, and one the world was opened without, is put in by itself (anew.js) where that can be done, and the rest stays; a change of anything else opens the world anew. The look says which.
  * OLD OR NOT: every file the page was given is known by its hash (hubworld.js, served). One that reads differently now makes the world old, and an old one is opened anew. */
 const fs = require('fs');
 const path = require('path');
@@ -19,6 +20,7 @@ const { spawn, execFile, execFileSync } = require('child_process');
 const scratch = require('../../tools/scratch.js');
 const H = require('../../tools/heavy-run.js');
 const T = require('./tree.js');
+const A = require('./anew.js');
 
 const IDLE_MIN = 12, MOST = 4, GAMES_MS = 15000, BUILDER = 't180-track-builder', sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dirOf = (env = process.env) => env.CONSONANCE_WORLDS || path.join(scratch.scratchRoot(), 'standing-worlds');
@@ -76,14 +78,14 @@ async function keep(key) {
   const end = async (why, how = 'ended') => { if (over) return; over = true; console.log(new Date().toISOString(), how, why); write(file, { ...state, state: how, why, at: new Date().toISOString() });
     const late = setTimeout(() => process.exit(0), 4000);   // a browser that will not close goes with this process
     try { if (hub) { await hub.close(); sweep(); } } catch (e) { console.log(String(e)); } clearTimeout(late); process.exit(0); };
-  // the browser's own folder, here and not among the machine's temporary files: one that was cut off is found and cleared by the next opening
+  // the browser's own folder, here and not among the machine's temporary files. One that was cut off is found and cleared by the next opening
   const profile = at(key, '.profile'), sweep = () => fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   const look = () => { if (over) return; beat(); let h; try { h = holds(); } catch (e) { return end('the holds could not be read: ' + e.message); }
     const used = read(at(key, '.busy')), busy = !!used && H.pidAlive(used.pid); if (busy) last = Date.now();
     if (!reading && Date.now() - read1 > GAMES_MS) { reading = true; read1 = Date.now(); gamesSoon().then((g) => { reading = false; if (g) { games = g; unread = 0; } else unread++; if (games.length) look(); }); }
     const why = whyEnd({ asked: fs.existsSync(at(key, '.end')) ? 'it was asked to' : '', now: Date.now(), last, busy, idleMs: job.minutes * 60000, ...h, games, unread, ref0, ref: refOf(job.root) }); if (why) end(why); };
   setInterval(look, 1000); try { fs.watch(holds().dir, look); } catch { /* it still looks every second */ } look();
-  try { sweep(); hub = await openHub({ root: job.root, ...job.open, flags: ['--user-data-dir=' + profile], hold: true, log: console.log }); } catch (e) { return end(String(e.message || e).slice(0, 1500), 'failed'); }
+  try { sweep(); hub = await openHub({ root: job.root, ...job.open, anew: !A.lacksLine(job.root), rush: true, flags: ['--user-data-dir=' + profile], hold: true, log: console.log }); } catch (e) { return end(String(e.message || e).slice(0, 1500), 'failed'); }
   if (over) { await hub.close(); return process.exit(0); }
   hub.browser.on('disconnected', () => end('its browser is gone')); last = Date.now();
   await hub.page.evaluate((d) => { window.__hand = true; window.__lightIs = d; }, job.open.date || '');
@@ -103,15 +105,24 @@ const servedOf = async (port) => { const r = await fetch(`http://127.0.0.1:${por
 const lacks = (has, want) => { for (const k of ['cars', 'scale', 'body']) if (want[k] != null && want[k] !== has[k]) return `it has ${k} ${has[k]} and this look asks for ${want[k]}`; const no = has.out.filter((n) => !want.out.includes(n)); return no.length ? 'it was opened without ' + no.join(', ') : ''; };
 const connect = (s) => require('./hubworld.js').puppeteer().connect({ browserWSEndpoint: s.ws, defaultViewport: null, protocolTimeout: 600000 });
 
-async function stand({ root, setup, usual = {}, open, kind = '', minutes = IDLE_MIN, old = false, log = () => {} }) {
-  root = path.resolve(root); const key = keyOf(root), file = at(key, '.json'), drop = await claim(key, log);
+/** The page is told to put in what changed and what was left out. -> what to say of it; must: why it cannot stay as it is */
+async function putIn({ page, port, plan, more, log, limit = 150000 }) {
+  const t0 = Date.now(), r = await fetch(`http://127.0.0.1:${port}/__anew`, { method: 'POST', body: JSON.stringify({ again: [...plan.files, ...plan.refresh] }) }); if (!r.ok) throw new Error('the standing world\'s server took no new files: ' + await r.text());
+  const short = (f) => f.slice(A.AREAS.length), versions = Object.fromEntries(Object.entries(await r.json()).filter(([f]) => f.startsWith(A.AREAS)).map(([f, v]) => [short(f), v])); let bell = null;
+  const got = await Promise.race([page.evaluate((q) => window.__anew.put(q), { names: more, files: plan.places.map(short), stops: plan.stops, versions }), new Promise((ok) => { bell = setTimeout(() => ok(null), limit); })]); clearTimeout(bell);
+  if (!got) return { must: `the places were not in after ${limit / 1000} s` }; if (got.moved.length) return { must: `${got.moved.join(', ')} throws another shadow on the land than before` };
+  log(`put in by itself, the rest stayed: ${got.put.join(', ') || (Object.keys(got.failed).length ? 'nothing' : 'nothing, for no place that stands reads it')}${Object.keys(got.failed).length ? '; LEFT OUT, it failed: ' + Object.keys(got.failed).join(', ') : ''}; ${((Date.now() - t0) / 1000).toFixed(1)} s`); return {};
+}
+async function stand({ root, setup, usual = {}, open, kind = '', minutes = IDLE_MIN, old = false, must = '', log = () => {} }) {
+  root = path.resolve(root); const asked = { root, setup: { ...setup }, usual, open, kind, minutes, old, log }, key = keyOf(root), file = at(key, '.json'), drop = await claim(key, log);
   try {
-    let s = read(file), stood = alive(s) && s.state === 'stands', changed = [], served = null; await free({ fresh: !stood });
-    if (stood) { let why = s.kind !== kind ? 'the bench itself has changed since' : s.ref !== refOf(root) ? 'the checkout is on another branch now' : lacks(s.setup, setup);
-      if (!why) { served = await servedOf(s.port); changed = changedSince(root, served); if (changed.length && !old) { why = `OLD: ${changed.length} file${changed.length > 1 ? 's have' : ' has'} changed since it was opened`; for (const c of changed.slice(0, 12)) log(`  ${c.file} ${c.why}`); } }
-      if (why) { log(`the standing world is not used: ${why}. It is opened anew`); setup = { ...setup, cars: setup.cars ?? s.setup.cars, scale: setup.scale ?? s.setup.scale, body: setup.body ?? s.setup.body, out: setup.out.filter((n) => s.setup.out.includes(n)), wide: (setup.wide || setup.out).filter((n) => s.setup.out.includes(n)) }; changed = []; stood = false; } }
+    let s = read(file), stood = alive(s) && s.state === 'stands', changed = [], served = null, plan = null, more = []; await free({ fresh: !stood });
+    if (stood) { const cannot = must || A.lacksLine(root) || (A.IDS.every((i) => s.applied.includes(i)) ? '' : 'its files had not all the lines for that when it was opened'); let why = must || (s.kind !== kind ? 'the bench itself has changed since' : s.ref !== refOf(root) ? 'the checkout is on another branch now' : lacks(cannot ? s.setup : { ...s.setup, out: [] }, setup));
+      if (!why) { served = await servedOf(s.port); changed = changedSince(root, served); more = s.setup.out.filter((n) => !setup.out.includes(n)); if (changed.length && !old) { for (const c of changed.slice(0, 12)) log(`  ${c.file} ${c.why}`); plan = cannot ? { why: cannot } : A.planOf(root, served, changed); if (plan.why) why = `OLD: ${changed.length} file${changed.length > 1 ? 's have' : ' has'} changed since it was opened, and that cannot be put in by itself (${plan.why})`; }
+        else if (more.length && changed.length) why = 'it is old and was opened without ' + more.join(', '); if (!why && more.length && !plan) plan = { files: [], refresh: [], places: [], stops: false }; }
+      if (why) { log(`the standing world is not used: ${why}. It is opened anew`); setup = { ...setup, cars: setup.cars ?? s.setup.cars, scale: setup.scale ?? s.setup.scale, body: setup.body ?? s.setup.body, out: setup.out.filter((n) => s.setup.out.includes(n)), wide: (setup.wide || setup.out).filter((n) => s.setup.out.includes(n)) }; changed = []; plan = null; stood = false; } }
     if (!stood) {
-      for (const k of Object.keys(usual)) setup[k] = setup[k] ?? usual[k]; setup = { ...setup, out: setup.wide || setup.out }; delete setup.wide; await endWorld(root);
+      for (const k of Object.keys(usual)) setup[k] = setup[k] ?? usual[k]; setup = { ...setup, out: (A.lacksLine(root) && setup.wide) || setup.out }; delete setup.wide; await endWorld(root);
       const others = worlds().filter((w) => w.key !== key).sort((a, b) => Date.parse(a.opened || a.asked) - Date.parse(b.opened || b.asked)); if (others.length >= MOST) throw T.refuse(`${others.length} worlds stand already, and more would crowd the card: ${others.map((w) => w.root).join(', ')}. End one: --stand end --checkout <it>`);
       if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'a world to stand, ' + path.basename(root), root); await free({ fresh: true });
       const args = open(setup), t0 = Date.now(), env = { ...process.env }; delete env[H.TOKEN_ENV]; gone(at(key, '.end')); gone(file); write(at(key, '.job'), { root, setup, kind, minutes, open: args });
@@ -119,7 +130,7 @@ async function stand({ root, setup, usual = {}, open, kind = '', minutes = IDLE_
       for (;;) { s = read(file); if (s && !['opening'].includes(s.state)) break; if (dead && Date.now() - dead > 1000) throw new Error('the keeper of the world went away; its last words are in ' + at(key, '.log')); if (Date.now() - t0 > 300000) { await endWorld(root); throw new Error('the world did not open in 300 s'); } await sleep(150); }
       if (s.state === 'failed') throw new Error(s.why); if (s.state !== 'stands') throw T.refuse('the world ended while it opened: ' + s.why);
       log(`opened in ${((Date.now() - t0) / 1000).toFixed(0)} s; it stays for ${minutes} minutes after the last look`);
-    } else log(`a world stands since ${new Date(s.opened).toLocaleTimeString('en-GB')}${changed.length ? `; OLD, and looked at all the same: ${changed.map((c) => c.file + ' ' + c.why).slice(0, 12).join(', ')}` : ', and no file of it has changed'}`);
+    } else log(`a world stands since ${new Date(s.opened).toLocaleTimeString('en-GB')}${plan ? `; ${[changed.length ? `${changed.length} of its files read otherwise now` : '', more.length ? 'it was opened without ' + more.join(', ') : ''].filter(Boolean).join(', and ')}` : changed.length ? `; OLD, and looked at all the same: ${changed.map((c) => c.file + ' ' + c.why).slice(0, 12).join(', ')}` : ', and no file of it has changed'}`);
     const lost = (e) => { const n = read(file); return n && n.why && n.state !== 'stands' ? T.refuse('the world ended during the look: ' + n.why) : e; };
     let browser; try { browser = await connect(s); } catch (e) { throw lost(e); }
     const page = (await browser.pages()).find((p) => p.url().includes('/__page.html')); if (!page) { await browser.disconnect(); throw new Error('the standing browser has no world in it'); }
@@ -127,6 +138,10 @@ async function stand({ root, setup, usual = {}, open, kind = '', minutes = IDLE_
     // between looks the page lies behind the browser's first, blank one and is frozen: told only not to draw, it still took a seventh of a processor. In this order, and back the same way:
     // one that is frozen in front comes back hidden, and never gets a frame again
     const cdp = await page.createCDPSession(), life = (state) => cdp.send('Page.setWebLifecycleState', { state }); await life('active'); await page.bringToFront(); await page.evaluate(() => { window.__hand = false; });
+    if (plan) { const did = await putIn({ page, port: s.port, plan, more, log }).catch((e) => { throw lost(e); }); if (did.must) { await browser.disconnect(); drop(); return stand({ ...asked, must: did.must }); }
+      s.setup.out = s.setup.out.filter((n) => !more.includes(n)); changed = []; }
+    // a place that is left out is said at every look for as long as it is, and no longer
+    if (A.IDS.every((i) => s.applied.includes(i))) { const left = (e) => /^error: the area "/.test(e), failed = await page.evaluate(() => window.__anew.failed()); for (let i = errors.length - 1; i >= 0; i--) if (left(errors[i])) errors.splice(i, 1); for (const [n, w] of Object.entries(failed)) errors.push(`error: the area "${n}" is left out: ${w}`); if (plan) { s.errors = s.errors.filter((e) => !left(e)); write(file, s); } }
     const missing = []; let shut = false;
     return { page, browser, world: s.world, port: s.port, errors, missing, standing: s, stood, limit: stood ? 150000 : 300000, old: changed, lost, applied: () => s.applied, refused: () => page.evaluate(() => window.__refused || []), served: async () => { const v = await servedOf(s.port); missing.splice(0, missing.length, ...v.missing); return v; },
       close: async () => { if (shut) return; shut = true; try { await page.evaluate(() => { window.__hand = true; window.__still = null; }); for (const [n, f] of heard) page.off(n, f); const [blank] = (await browser.pages()).filter((q) => q !== page); if (blank) await blank.bringToFront(); await life('frozen'); await browser.disconnect(); } catch (e) { if (alive(read(file))) throw e; } finally { drop(); } } };

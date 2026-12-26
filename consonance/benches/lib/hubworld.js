@@ -11,6 +11,8 @@
  *   before: a function handed the page while it is still blank, before the address opens, so a trace or a listener sees the opening from its first moment.
  *   patches: more changes to files as they are served, [{ id, file, from, to }]; hub.applied() names those whose line was found once and changed.
  *   window.__hand, set true on the page, stops the hub drawing its own frames: whoever set it calls W.tick and W.render.
+ *   anew: a changed place can be put in without a new opening (anew.js): the page's server gives a file that was read again under a new address, /__anew.
+ *   rush: the places come in flat out, as they do in the track builder: no step of theirs waits for a frame. For a page nobody watches; never for a timing.
  *   carDraws: how many draws each grey box is (else 1). The hub draws a car once for each of its materials, so a box of n materials, each with a shell
  *   of its own, costs what a car of n materials costs to hand over; it does not look like one.
  * The cars are plain grey boxes unless ac is given. Nothing is written into the checkout. */
@@ -21,6 +23,7 @@ const path = require('path');
 const zlib = require('zlib');
 const scratch = require('../../tools/scratch.js');
 const { refuse } = require('./tree.js');
+const A = require('./anew.js');
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
@@ -76,7 +79,7 @@ const PATCHES = [
 const PAGE = `<!doctype html><html lang="en" data-theme="hub"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>zz-headless-test</title>
 <style>html, body { margin: 0; height: 100%; background: #000; } #slot { position: fixed; inset: 0; } t180-world { display: block; width: 100%; height: 100%; }</style></head>
 <body data-tab="drive"><div id="slot"></div><script src="/app/home/controller.js"></script><script src="/app/home/demo.js"></script><script src="/__page.js"></script></body></html>`;
-const pageJs = (cars, real) => `
+const pageJs = (cars, real, rush) => `
 document.addEventListener('securitypolicyviolation', (e) => { (window.__refused = window.__refused || []).push(e.violatedDirective + ' ' + e.blockedURI); });
 const base = window.T180HomeDemo('ok'), NC = ${cars};
 const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error('refused: ' + u); return r; });
@@ -92,7 +95,7 @@ const invoke = async (cmd, args) => {
 const store = { m: new Map([['t180.home.v1', '{}']]), getItem(k) { return this.m.has(k) ? this.m.get(k) : null; }, setItem(k, v) { this.m.set(k, String(v)); } };
 const home = window.__home = window.T180Home.createHomeController({ invoke, store });
 home.scan().then(() => import('/app/home/world/world.js')).then(async () => {
-  const el = document.createElement('t180-world'); document.getElementById('slot').append(el);
+  const el = document.createElement('t180-world'); document.getElementById('slot').append(el);${rush ? ' if (el.W) el.W.rush = () => true;' : ''}
   await el.connect({ home, invoke, active: () => !window.__hand, world: 'og' }); window.__W = el.W; await el.W.restDone; await el.W.drawnWhole;
   window.__openMs = performance.now(); window.__ready = true;
 }).catch((e) => { window.__failed = (e && e.stack) || String(e); });
@@ -115,9 +118,10 @@ function realCars(ac) {
   return { cars, files, bytes: (p) => { const f = path.resolve(p); if (!read.has(f)) throw refuse('not a file of the cars'); return fs.readFileSync(f); } };
 }
 
-async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900], scale = 1, date, hold = false, still = true, inject = '', flags = [], before = null, patches = [], port = 0, log = () => {} }) {   // port: 0 any free one. What a browser keeps (files, shaders) it keeps for one address, so a second opening that is to find it needs the first one's (hub.port)
+async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900], scale = 1, date, hold = false, still = true, inject = '', flags = [], before = null, patches = [], port = 0, anew = false, rush = false, log = () => {} }) {   // port: 0 any free one. What a browser keeps (files, shaders) it keeps for one address, so a second opening that is to find it needs the first one's (hub.port)
   if (!isHub(root)) throw refuse(root + ' is not a T-180 checkout: no app/home/world there');
   const errors = [], missing = [], faults = [], applied = new Set(), car = boxCar(root, carDraws), real = ac ? realCars(ac) : null;
+  if (anew) patches = [...patches, ...A.PATCHES]; const versions = new Map(); let version = 0;
   const files = {}, twice = new Set(), gave = (rel, b) => { const f = rel.replace(/\\/g, '/'), sha = crypto.createHash('sha1').update(b).digest('hex'); if (files[f] && files[f] !== sha) twice.add(f); files[f] = sha; }, served = () => ({ files, missing: missing.map((u) => u.replace(/^\//, '')), twice: [...twice] });
   for (const f of ['src/export/kn5write.js', 'src-tauri/tauri.conf.json']) { const p = path.join(root, f); if (fs.existsSync(p)) gave(f, fs.readFileSync(p)); }   // read here and not asked for by the page
   let csp = '';
@@ -125,16 +129,19 @@ async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900
   const srv = http.createServer((q, s) => {
     const url = decodeURIComponent(q.url.split('?')[0]), send = (c, t, b) => { s.writeHead(c, { 'content-type': t, 'cache-control': 'no-store' }); s.end(b); };
     if (url === '/__page.html') { if (csp) s.setHeader('content-security-policy', csp); return send(200, 'text/html', PAGE); }
-    if (url === '/__page.js') return send(200, 'text/javascript', pageJs(cars, !!real));
+    if (url === '/__page.js') return send(200, 'text/javascript', pageJs(cars, !!real, rush));
     if (url.startsWith('/__real/') && real) { const f = new URL(q.url, 'http://x').searchParams.get('path');
       try { return url === '/__real/cars' ? send(200, 'application/json', JSON.stringify({ ac_root: ac, cars: real.cars })) : url === '/__real/car' ? send(200, 'application/json', JSON.stringify(real.files(f))) : send(200, 'application/octet-stream', real.bytes(f)); } catch (e) { errors.push('a car could not be read: ' + e.message); return send(403, 'text/plain', ''); } }
     if (url === '/__served') return send(200, 'application/json', JSON.stringify(served()));
+    // files that are to be read again: each gets a new address, and what was given of them before is forgotten
+    if (url === '/__anew' && anew && q.method === 'POST') { let t = ''; q.on('data', (d) => { t += d; }).on('end', () => { try { const { again = [], forget = [] } = JSON.parse(t); version++; for (const f of again) versions.set(f, version); for (const f of [...again, ...forget]) { delete files[f]; twice.delete(f); } send(200, 'application/json', JSON.stringify(Object.fromEntries(versions))); } catch (e) { send(400, 'text/plain', String(e.message)); } }); return; }
     if (url === '/__car.kn5') return send(200, 'application/octet-stream', car);
     const p = path.resolve(root, '.' + url), rel = path.relative(root, p); if (rel.startsWith('..') || path.isAbsolute(rel)) return send(403, 'text/plain', '');
     fs.readFile(p, (e, b) => {
       if (e) { missing.push(url); return send(404, 'text/plain', ''); }
       gave(rel, b);
       for (const c of [...PATCHES, ...patches]) if (url.endsWith(c.file) && (c.id || hold || !c.needed)) { const t = b.toString().replace(/\r\n/g, '\n'), n = t.split(c.from).length - 1; if (n === 1) { b = Buffer.from(t.replace(c.from, () => c.to)); if (c.id) applied.add(c.id); } else if (c.needed) faults.push(`${c.file} has the line "${c.from.trim()}" ${n} times and not once, so the cameras cannot be held`); }
+      if (versions.size) { const t = b.toString(), v = A.versioned(t, rel.replace(/\\/g, '/'), versions); if (v !== t) b = Buffer.from(v); }
       send(200, TYPES[path.extname(p).toLowerCase()] || 'application/octet-stream', b);
     });
   });
@@ -147,6 +154,7 @@ async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900
     page.on('console', (m) => { if (['error', 'warn', 'warning'].includes(m.type())) errors.push(`${m.type()}: ${m.text().slice(0, 400)}`); });
     if (still) await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);   // no glide, no slow turn
     await page.setViewport({ width: px[0], height: px[1], deviceScaleFactor: scale });
+    if (anew) await page.evaluateOnNewDocument(A.IN_PAGE);
     if (inject) await page.evaluateOnNewDocument(inject);
     if (before) await before(page);   // still blank: nothing of the hub has been asked for yet
     await page.goto(`http://127.0.0.1:${srv.address().port}/__page.html${date ? '?solarClock=' + encodeURIComponent(date) : ''}`, { waitUntil: 'load' });

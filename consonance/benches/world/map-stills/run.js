@@ -73,11 +73,16 @@ const NEAR = { id: 'near-due', file: '/world/areas/index.js', from: '[n, { side:
 // next eye a little further on would want a place it has not got, and open it anew
 const NEARBY = 2500, ROUND = 1000, LIST = { id: 'some-areas', file: '/world/areas/index.js', from: 'for (const name of order) {' };
 const leaveOut = (out) => ({ ...LIST, to: `for (const name of order.filter((n) => !${JSON.stringify(out)}.includes(n))) {` });
-async function someOf(root, ask, places, first) {
+// a standing world gets a place when an eye first wants it, so it is opened with those an eye can see and no more: what lies within its picture, sideways, or so near that its shadow may
+const BESIDE = 250, WIDE = 5 * Math.PI / 180;   // m, and how much more than the picture's own width
+function inView({ eye: [x, z, up], at: [ax, az, aup], lens }, { x: px, z: pz, footprint: f = {} }) {
+  const r = Math.hypot(f.cx || 0, f.cz || 0) + (f.r || Math.hypot(f.w || 0, f.d || 0) / 2), d = Math.hypot(px - x, pz - z), on = Math.hypot(ax - x, az - z); if (d - r < BESIDE || on < 2 * Math.abs(aup - up)) return true;
+  const turn = Math.atan2(pz - z, px - x) - Math.atan2(az - z, ax - x), off = Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))); return off < Math.atan(18 / lens) + WIDE + Math.asin(Math.min(1, r / d)); }
+async function someOf(root, ask, places, first, seen = false) {
   const want = T.list(ask); if (!want.length || ask === 'all') return null;
   const f = path.join(root, 'app/home/world/areas/index.js'); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8').split(LIST.from).length !== 2) { if (first) throw T.refuse(`the areas of ${root} cannot be chosen (${LIST.from} is not in its loader once); leave out areas`); return null; }
   const { rows } = await placesOf(root), names = Object.keys(rows); let out, wide;
-  if (ask === 'near') { if (places.some((p) => !p.eye)) throw T.refuse('areas near goes with eyes only; with fixed cameras name the areas, or leave it out'); const over = (far) => names.filter((n) => rows[n].swap && !places.some((p) => [p.eye, p.at].some(([x, z]) => Math.hypot(rows[n].x - x, rows[n].z - z) < far))); out = over(NEARBY); wide = over(NEARBY + ROUND); }
+  if (ask === 'near') { if (places.some((p) => !p.eye)) throw T.refuse('areas near goes with eyes only; with fixed cameras name the areas, or leave it out'); const over = (far) => names.filter((n) => rows[n].swap && !places.some((p) => [p.eye, p.at].some(([x, z]) => Math.hypot(rows[n].x - x, rows[n].z - z) < far) && (!seen || inView(p, rows[n])))); out = over(NEARBY); wide = over(NEARBY + ROUND); }
   else { const no = want.filter((w) => !rows[w]); if (first && no.length) throw T.refuse(`there is no area called ${no.join(', ')}: ${names.join(', ')}, or all, or near`); out = names.filter((n) => !want.includes(n)); }
   return { out, wide: wide || out, patch: leaveOut(out) };
 }
@@ -174,7 +179,7 @@ async function sameAs({ inputs, root, cars, body, out, log }) {
 }
 
 // ---- one world for a checkout, standing between looks (lib/standing.js), for these pictures and for the films ----
-const KIND = () => W.shaOf(['run.js', 'standin.js', '../film/run.js', '../../lib/hubworld.js', '../../lib/standing.js'].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n'));
+const KIND = () => W.shaOf(['run.js', 'standin.js', '../film/run.js', '../../lib/hubworld.js', '../../lib/standing.js', '../../lib/anew.js'].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n'));
 const standing = ({ root, cars, scale, body, few, date, minutes, old, log }) => W.stand({ root, kind: KIND(), minutes, old, log, setup: { cars, scale, body, out: few ? few.out : [], wide: few ? few.wide : [] }, usual: { cars: 14, scale: 1.2, body: 'car' },
   open: (s) => ({ cars: s.cars, scale: s.scale, px: PX, date, inject: s.body === 'car' ? standin.inject(root) : '', patches: [NEAR, ...film().LINES, ...(s.out.length ? [leaveOut(s.out)] : [])] }) });
 const minutesOf = (x) => { const n = Number(x || W.IDLE_MIN); if (!(n > 0 && n <= 60)) throw T.refuse('minutes is a number above 0, 60 at most'); return n; };
@@ -208,7 +213,7 @@ async function run({ inputs, out, log }) {
   if (against === out) throw T.refuse('against is the folder the pictures go to; give the new pass its own');
   if (!(scale > 0) || !(cars > 0)) throw T.refuse('scale and cars are numbers above 0');
   if (!root && some !== 'all') throw T.refuse('areas needs a checkout to photograph: give checkout as well');
-  const cut = root ? new Map([[root, await someOf(root, some, places, true)], ...(old ? [[old, await someOf(old, some, places, false)]] : [])]) : null;
+  const cut = root ? new Map([[root, await someOf(root, some, places, true, !!stands)], ...(old ? [[old, await someOf(old, some, places, false)]] : [])]) : null;
   const faults = [], notes = new Set(), stood = new Map(), olds = path.join(out, 'before');   // a warning is a note: the engine gives two on every opening. stood: where each picture was taken from
   let browser = null, hub = null;
   if (root && !stands && !process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'map stills ' + path.basename(root), root); t0 = Date.now();   // the wait for a slot is not the hub's opening
@@ -270,4 +275,4 @@ async function run({ inputs, out, log }) {
   log(`${((Date.now() - t0) / 1000).toFixed(0)} s${faults.length ? ', ' + faults.length + ' faults' : ''}`);
   return faults.length ? 1 : 0;
 }
-module.exports = { run, standing, minutesOf, settle, NEAR, LIGHTS, GATE, pick, lightsOf, someOf, poseFor, idleOf, momentsOf, ALL, leftIn: () => [] };
+module.exports = { inView, run, standing, minutesOf, settle, NEAR, LIGHTS, GATE, pick, lightsOf, someOf, poseFor, idleOf, momentsOf, ALL, leftIn: () => [] };
