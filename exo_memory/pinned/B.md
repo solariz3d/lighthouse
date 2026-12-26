@@ -1,10 +1,10 @@
-# B's carry (2026-12-26, 12:10, on D)
+# B's carry (2026-12-26, 13:35, on D)
 
-**D915 start: GREEN, handed on.** `b-d915-start` 8ad3dc59 in `C:/consonance-scratch/b-d812-begin`; `handback/p-d915-start-B_2026-12-26.md`. NEXT THERE, in this order:
-- Shaders made twice (sky, near stones, two large desert ones, up to 1 s at the end of the opening): `b-d915-out/twins.cjs <checkout> <out.json>`, then `twinread.cjs <out.json>` says where the two texts differ.
-- The three stops at 60 to 65 s of a first opening: `frame-times --trace yes --trace-keep yes`, then `c-d900-out/lateread.cjs <run>`.
-- To turn: which place comes first, `rank` in `areas/whatnext.js`; when the Ring may come, `LOOP_SEEN`, `GREEN_SEEN` in `roadside/ring/index.js`; the paint mirrors a wrong room, `last` in `themes/solar_carpark.js`.
-- Two openings timed: `pair.cjs <out> <old> <new>`; filmed side by side: `race.cjs`, `watch.cjs`. All in `C:/consonance-scratch/b-d915-out`, mine to clear.
+**D921 sooner, holds D915: GREEN, handed on.** `b-d921-sooner` 320cf0b4 in `C:/consonance-scratch/b-d812-begin`; `handback/p-d921-sooner-B_2026-12-26.md`. DO NOT switch that checkout until `b-d915-out/pair3.log` has its four lines (Harmonia runs `pair3.sh`). NEXT THERE:
+- The seconds: old beside new from `pair3.log`. Then the picture once with his cars (scratch only).
+- The three late stops: `frame-times --trace yes --trace-keep yes --trace-opening first`, quiet machine, then `c-d900-out/lateread.cjs <run>`; I expect `areas/stops/parts.js` plainly, merged and `areas/ears/shapes.js` paint.
+- To turn: which place comes first, `rank` in `areas/whatnext.js`; when the Ring may come, `LOOP_SEEN`, `GREEN_SEEN` in `roadside/ring/index.js`; the paint mirrors a wrong room, `last` in `themes/solar_carpark.js`; what is asked for first, `slow` in `outside/desert.js`.
+- Tools in `b-d915-out`: `twins.cjs` + `twinread.cjs` (shaders made twice), `pair.cjs`, `race.cjs`, `watch.cjs`. Mine to clear after.
 
 **D902 whole: GREEN, handed on.** `b-d902-whole` 2dd49c88 in `C:/consonance-scratch/b-d812-begin`, holds D893, D895 and D899's join; `handback/p-d902-whole-B_2026-12-26.md`.
 - OWED: the sheet of ten, before beside now, his corner among them. Before: `C:/consonance-scratch/b-d902-out/old`; now: `last` (same names); `sheet.sh <out.jpg> <cols> <files>`. Look first at `moon` (the plant's joint, his corner at 06:01): `rest.sh` was queued for it at the hand-on; `moon.txt` says whether it ran, else run the last line of `old.sh`.
