@@ -1797,6 +1797,18 @@ function outputBox() {
   return s;
 }
 
+test('outputs: a run held to one folder moves that one alone, and no browser profile; a name that is not to be moved moves nothing', async () => {
+  const s = outputBox();
+  try {
+    const other = path.join(s.scr, 'q-d2-look-out'); put(path.join(other, 'b.txt'), 'other'); age(other, 7 / 24);
+    const prof = path.join(s.tmp, 'puppeteer_dev_chrome_profile-Ab12Cd'); put(path.join(prof, 'x'), 'p'); age(prof, 1);
+    await assert.rejects(J.outputs(s.o({ one: 'q-d3-look-out' })), /q-d3-look-out is not among/); assert.ok(!fs.lstatSync(s.out).isSymbolicLink());
+    const l = await J.outputs(s.o({ one: 'q-d1-look-out' }));
+    assert.deepEqual([l.one, l.to_move, l.moved, l.profiles, l.failed], ['q-d1-look-out', 1, 1, 0, undefined]);
+    assert.ok(fs.lstatSync(s.out).isSymbolicLink()); assert.ok(!fs.lstatSync(other).isSymbolicLink(), 'the other stays'); assert.ok(fs.existsSync(prof), 'the profile stays');
+  } finally { scratch.rm(s.root); }
+});
+
 test('outputs: a folder idle six hours is moved though a carry and a thread name it, and its old path still opens', async () => {
   const s = outputBox();
   try {

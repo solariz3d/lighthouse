@@ -89,7 +89,8 @@
 //   outputs      such a folder named <letter>-<lap>…-out or -ev, no write for 6 hours (OUTPUT_IDLE): the same move. A carry or a thread that names it
 //                does not keep it, since its path still opens; a file open in it, a lock, a hold or a link does. Hard links do not: cargo makes them, and each is copied as the file it is.
 //                `--outputs --apply` moves these alone, and takes the browser profiles of (a): every 3 hours, and at each half hour while the scratch
-//                drive has under 100 GB (`--when-due`, janitor-task.ps1). It stands aside for a hold, a lone run that waits, and a game of his.
+//                drive has under 100 GB (`--when-due`, janitor-task.ps1). `--outputs --apply --one <folder's name>` moves that one alone, and no profile.
+//                It stands aside for a hold, a lone run that waits, and a game of his.
 //   KEPT         one in use (above), one a carry names (exo_memory/pinned/*.md: its seat, or the keeper, still wants it), one a checkout git still
 //                knows stands in, one with a link inside, one on hold, one a heavy-run lock is held in, one the archive drive has no room for.
 //   NOT RUN      while heavy-run.hold exists (asked again before every file), or while the archive folder is not there.
@@ -1028,7 +1029,9 @@ async function outputs(opts = {}) {
   if (!o.dataDir || !o.scratchDir) throw new Error('janitor: no data folder or no scratch root');
   const why = aside(); if (why) { line.stood_aside = why; return end(); }
   settleArchive(o);
-  const p = plan(o), first = firstNight(p, o).plan, done = apply(first, o), r = await archive(first, o), sum = (xs) => +gb(xs.reduce((a, x) => a + x.bytes, 0));
+  const p = plan(o);
+  if (o.one) { p.archive = p.archive.filter((x) => x.kind === 'output' && path.basename(x.path) === o.one); if (!p.archive.length) throw new Error(`janitor: ${o.one} is not among the output folders to move (--outputs without --apply lists them)`); for (const k of Object.keys(p.classes)) p.classes[k] = []; line.one = o.one; }
+  const first = firstNight(p, o).plan, done = apply(first, o), r = await archive(first, o), sum = (xs) => +gb(xs.reduce((a, x) => a + x.bytes, 0));
   Object.assign(line, { to_move: p.archive.length, to_move_gb: sum(p.archive), moved: r.n, moved_gb: +gb(r.bytes), profiles: done.done.a.n, profiles_gb: +gb(done.done.a.bytes), stays: Object.fromEntries(Object.entries(p.archiveKept).map(([k, v]) => [k, { n: v.length, gb: sum(v) }])) });
   const not = [...r.errors.map((x) => ({ path: x.path, why: x.error })), ...r.skipped]; if (not.length) line.not_moved = not.slice(0, 5);
   if (p.notes.some((n) => /archive is not run/.test(n))) line.failed = p.notes.find((n) => /archive is not run/.test(n));
@@ -1048,7 +1051,8 @@ async function main(argv = process.argv.slice(2)) {
   if (argv.includes('--outputs')) {
     if (!doApply) { report(plan(outputsOnly(o))); console.log('  DRY RUN — nothing changed. --apply to act.'); return; }
     if (argv.includes('--when-due') && !outputsDue(o)) return;
-    const l = await outputs(o); console.log(JSON.stringify(l, null, 1)); if (l.failed) process.exitCode = 3; return;
+    const at = argv.indexOf('--one'), one = at >= 0 ? argv[at + 1] : null; if (at >= 0 && (!one || one.startsWith('--'))) throw new Error('janitor: --one needs the name of one output folder');
+    const l = await outputs(one ? { ...o, one } : o); console.log(JSON.stringify(l, null, 1)); if (l.failed) process.exitCode = 3; return;
   }
   const wait = doApply || argv.includes('--rehearse') ? await waitForLocks(o) : { waited: 0, why: null };
   const left = settleArchive(o, !doApply), whole = plan(o);
