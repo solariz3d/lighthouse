@@ -234,7 +234,7 @@ async function record({ openHub, root, inputs, folder, planted = null, port = 0,
       function names() { const out = {}, S = window.__W.scene; if (S && S.traverse) S.traverse((o) => { for (const m of [].concat(o.material || [])) { if (out[m.id]) continue; const p = []; for (let x = o; x; x = x.parent) if (x.name) p.unshift(x.name); out[m.id] = p.slice(-2).join('/') || m.name || m.type; } }); return out; }
     }, inputs.until !== 'open' && !(planted && !/^areas\//.test(planted.name)));
     let text = ''; for (let i = 0; i < long; i += SLICE) text += await hub.page.evaluate((a, b) => window.__record.slice(a, b), i, i + SLICE); const R = JSON.parse(text);
-    const { profile } = await cdp.send('Profiler.stop'), trace = inputs['opening-cpu'] === 'yes' ? JSON.parse(Buffer.from(await hub.page.tracing.stop()).toString('utf8')).traceEvents : null; if (note.fault) throw new Error('a file could not be served with its change: ' + note.fault);
+    const { profile } = await cdp.send('Profiler.stop'), trace = inputs['opening-cpu'] === 'yes' ? JSON.parse(Buffer.from(await hub.page.tracing.stop()).toString('utf8')).traceEvents : null; if (note.fault) throw new Error('a file could not be served with its change: ' + note.fault); if (inputs.raw) fs.writeFileSync(inputs.raw, JSON.stringify(profile));
     if (stay) await hub.page.evaluate(async () => { const A = window.__desert && window.__desert.areas; if (A && A.settled) await A.settled(); await new Promise((r) => setTimeout(r, 3000)); });
     const V = path.join(root, 'app/vendor/three'), classes = {}; for (const f of ['build/three.webgpu.js', 'build/three.core.js', 'build/three.tsl.js', 'addons/loaders/GLTFLoader.js']) if (fs.existsSync(path.join(V, f))) classes[path.basename(f)] = classesOf(fs.readFileSync(path.join(V, f), 'utf8'));
     const looks = looksOf(profile, shiftOf(profile, R.beacon), classes), at = planted ? (/\.js$/.test(planted.name) ? R.planted : note.at - R.origin) : null;
@@ -255,7 +255,7 @@ async function opening({ openHub, root, inputs, out, log }) {
   for (let k = 0; k < times; k++) { const folder = path.join(out, 'browser-' + (k + 1)); fs.rmSync(folder, { recursive: true, force: true }); let port = 0;   // the second opening at the first one's address: only there does the browser find what it kept
     try { for (const which of inputs.second === 'no' ? ['first'] : ['first', 'second']) {
       if (which === 'second' && inputs.lost === 'desert') fs.rmSync(path.join(folder, 'Default', 'File System'), { recursive: true });   // as a new build finds it: the browser's shaders there, the kept desert of no use
-      const rec = await record({ openHub, root, inputs, folder, port, stay: which === 'first' && inputs.until === 'open' && inputs.second !== 'no' }), sheet = sheetOf(rec);   // (a first opening closed early leaves the second no kept desert, and few shaders)
+      const rec = await record({ openHub, root, inputs: { ...inputs, raw: inputs.profile === 'yes' ? path.join(out, `profile_${k + 1}_${which}.cpuprofile`) : '' }, folder, port, stay: which === 'first' && inputs.until === 'open' && inputs.second !== 'no' }), sheet = sheetOf(rec);   // (a first opening closed early leaves the second no kept desert, and few shaders)
       port = rec.port; rows.push({ round: k + 1, which, sheet, errors: rec.errors }); save();
       if (inputs.keep === 'yes') fs.writeFileSync(path.join(out, `record_${k + 1}_${which}.json`), JSON.stringify(rec));
       linesOf(sheet, `round ${k + 1}, the ${which} opening`).forEach((l) => log(l)); }

@@ -31,15 +31,13 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 04:15 D
-- **Installed on D 03:24: T-180 main c1dab985** (D860 to D874 all in, filed). Old exe kept as `.before-d881-c1dab985`. Owed: the by-turns timing e7574d5a against 15c495b4 and the idle shots' list on c1dab985 (D879), both start by themselves when ROB RUN closes (`C:/consonance-scratch/r-d864-out/time.log`, `r-d879-out/`); the whole suite, when LIB says he is away.
-- **Being built (R, D883):** the south rim road 8ea98bdf and the palms; in by 05:35 or after 06:00.
-- **Running:** A D878 what the building hides, the roads' tar, the hiding ready sooner; B D884 that road from the seat, end to end; C D880 places built once and kept; E D882 night looks, three named faults, shots not enlarged.
+## State, 12-26 04:50 D
+- **On D since 04:43: T-180 main a2ce8f1f** (D883: south rim road, palms, mirrors, night looks; all filed). Old exe `.before-d883-a2ce8f1f`. Owed: the whole suite.
+- **His 05:40: "seems not much" built.** At most two of four builders on speed and checks (`loop/change_build_seen_things_now_2026-12-26.md`).
+- **Running, 06:07:** he tests a2ce8f1f. R: when his builder closes, D889 (join 55089395: D878, D880, D884, D885), install, then one timing of it, then the suite. A D891 Add environment. B D886 paint, then D893 light (**register graph_D893 when D886 is handed on**). C D892 the freeze, the stutter, the lag when moving; D888 the protos (20a1d53b) rests till he picks stones or concrete (my lean: stones). E D887 the floor. O D890 a world that stays open.
 - **His 02:20:** "keep optimizing, it needs to be perfect": the moving eye is what is left (`loop/map_hub_moving_eye_2026-12-26.md`).
 - **An install waits only for his builder and Assetto Corsa to be closed;** ROB RUN may stay open, the timing comes after (LIB's `loop/change_d876_install_now_2026-12-26.md`).
-- **D849 filed:** the C: job acts first at 05:40 on 12-26, no timing hold across it; LIB reads it.
 - **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines on every object. **Waits for him:** the wind by ear, the popping by eye.
-- **His 23:30: far too much testing.** Every order names a second piece; no waiting, no counting twice, no timing to prove a mend (`loop/change_build_while_it_runs_2026-12-25.md`).
 - **The land's bake touches `app/core`:** put it in the allow list.
 - **Not ordered:** roadside-index view cost, `r-d828-benches-join`, caustics.
 - Orders pass `tier-gate.js` (decide, decideSplit, decideReadFirst) before the commit.
