@@ -18,8 +18,8 @@
 //                older than 2 days. The prefixes are read from this repository's source, never hand-kept: every string literal passed to
 //                mkdtemp() in consonance/, dev/ and tools/ (matched with Node's exact 6-character suffix), and the literal head of every
 //                temp_dir().join(format!("head{…")) in the Rust (matched at its - or _ boundary). A folder that merely starts the same way but is
-//                not shaped like the room's is not matched. Also a headless browser's own profile (PROFILE: the library names it, not our source, and
-//                takes it away only when the browser is closed in order): 3 hours after its last write, and never while a browser has it open.
+//                not shaped like the room's is not matched. Also a headless browser's own profile (PROFILE: the library names it, or the track
+//                builder's page tests, not our source; those count only with a browser's files in them. Both are taken away only when the browser is closed in order): 3 hours after its last write, and never while a browser has it open.
 //   (b) LOGS     Claude task-output logs (<%TEMP%>\claude\<project>\<session>\tasks\*) older than 7 days, EXCEPT any whose task id appears
 //                anywhere in exo_memory/ (it is cited as evidence). MOVED to <archive>\<date>\<project>\<session>\tasks\, never deleted, where
 //                <archive> is archive_dir in ~/.consonance.json (or CONSONANCE_ARCHIVE). No archive configured, or its drive absent: no move, kept.
@@ -87,7 +87,7 @@
 //   laps         a top-level folder of the scratch root with a LAP.json or named <letter>[digits]-*, no write for 3 days (FINISHED_IDLE), to
 //                <archive>\laps\<name>, and a junction stays at the old path, so every path in a hand-back still opens (D938)
 //   outputs      such a folder named <letter>-<lap>…-out or -ev, no write for 6 hours (OUTPUT_IDLE): the same move. A carry or a thread that names it
-//                does not keep it, since its path still opens; a file open in it, a lock, a hold, a link or a hard link (the store's blobs) does.
+//                does not keep it, since its path still opens; a file open in it, a lock, a hold or a link does. Hard links do not: cargo makes them, and each is copied as the file it is.
 //                `--outputs --apply` moves these alone, and takes the browser profiles of (a): every 3 hours, and at each half hour while the scratch
 //                drive has under 100 GB (`--when-due`, janitor-task.ps1). It stands aside for a hold, a lone run that waits, and a game of his.
 //   KEPT         one in use (above), one a carry names (exo_memory/pinned/*.md: its seat, or the keeper, still wants it), one a checkout git still
@@ -111,7 +111,7 @@ const { holdOf, readLap, removeLooked, seal, settle, gitKnown, throughLink } = r
 
 const DAY = 24 * 60 * 60 * 1000;
 const TEMP_MIN_AGE = 2 * DAY, LOG_MIN_AGE = 7 * DAY, SCRATCH_MIN_IDLE = 2 * DAY, WORKTREE_MIN_IDLE = 1 * DAY;
-const PROFILE = 'puppeteer_dev_chrome_profile-', PROFILE_MIN_IDLE = 3 * 60 * 60 * 1000;   // (a): 0.2 to 1 GB each, some 30 a day (D938), so two days of them is too many
+const PROFILE = /^(puppeteer_dev_chrome_profile|(t180[a-z]{0,10}))-[A-Za-z0-9]{6}$/, PROFILE_MIN_IDLE = 3 * 60 * 60 * 1000;   // (a): 0.2 to 1 GB each, some 30 a day (D938), so two days of them is too many
 const REMOVE_MIN_IDLE = 1 * DAY;   // (e): a worktree is removed only when nothing in it, and nothing git wrote for it, is younger than this
 const STORE_DAYS = 30, STORE_MIN_IDLE = 1 * DAY, LAP_IDLE = 3 * DAY;   // (f): N's default (§8), the grace after a blob's last change; (g)
 const BLOB_NAME = /^[0-9a-f]{64}$/;
@@ -172,18 +172,20 @@ function sourcePrefixes(repo = REPO) {
 /** Is this top-level %TEMP% name one of the room's? */
 function roomTempName(name, prefixes) {
   if (name === 'claude') return false;   // the Claude Code temp root: never a class (a) folder
-  for (const p of [...prefixes.js, PROFILE]) if (name.startsWith(p) && MKDTEMP_SUFFIX.test(name.slice(p.length))) return true;
+  for (const p of prefixes.js) if (name.startsWith(p) && MKDTEMP_SUFFIX.test(name.slice(p.length))) return true;
   for (const h of prefixes.rust) if (name.startsWith(h) && name.length > h.length) return true;
   return false;
 }
 
-const tempAge = (p) => (path.basename(p).startsWith(PROFILE) ? PROFILE_MIN_IDLE : TEMP_MIN_AGE);
+/** A browser's profile: the library's name is enough; a page test's also needs the file a browser writes at the top of one. */
+const isProfile = (p) => { const m = PROFILE.exec(path.basename(p).replace(ASIDE, '')); return !!m && (!m[2] || fs.existsSync(path.join(p, 'Local State'))); };
+const tempAge = (p) => (isProfile(p) ? PROFILE_MIN_IDLE : TEMP_MIN_AGE);
 /** Has a browser this profile open? Chrome holds <profile>/lockfile while it runs, and Windows takes the file away when it ends, killed or not. */
-const browserIn = (p) => path.basename(p).startsWith(PROFILE) && fs.readdirSync(p).includes('lockfile');
+const browserIn = (p) => isProfile(p) && fs.readdirSync(p).includes('lockfile');
 
 /** One walk of a folder, never through a link: { bytes, newest (mtime ms), links, files }. */
 function survey(dir) {
-  let bytes = 0, newest = 0, links = 0, files = 0, hard = 0;
+  let bytes = 0, newest = 0, links = 0, files = 0;
   const stack = [dir];
   while (stack.length) {
     const d = stack.pop();
@@ -196,10 +198,10 @@ function survey(dir) {
       const p = path.join(d, e.name);
       if (e.isSymbolicLink()) { links++; continue; }
       if (e.isDirectory()) { stack.push(p); continue; }
-      try { const s = fs.lstatSync(p); bytes += s.size; files++; if (s.nlink > 1) hard++; newest = Math.max(newest, s.mtimeMs); } catch (_) {}
+      try { const s = fs.lstatSync(p); bytes += s.size; files++; newest = Math.max(newest, s.mtimeMs); } catch (_) {}
     }
   }
-  return { bytes, newest, links, files, hard };
+  return { bytes, newest, links, files };
 }
 /** Cargo's own marker. The signature line alone is every tool's (pytest and uv write it too); the second line says who made the folder. */
 const isCargoTarget = (dir) => { try { const t = fs.readFileSync(path.join(dir, 'CACHEDIR.TAG'), 'utf8'); return t.startsWith(CARGO_TAG) && t.includes('created by cargo'); } catch (_) { return false; } };
@@ -534,7 +536,7 @@ function plan(opts = {}) {
       const p = path.join(root, e.name);
       if (e.isSymbolicLink()) { if (roomTempName(e.name, prefixes)) keep('a', 'a link', p); continue; }
       if (!e.isDirectory()) continue;
-      if (!roomTempName(e.name.replace(ASIDE, ''), prefixes)) { const k = (e.name.match(/^(.*?[-_])[A-Za-z0-9]{6,}$/) || [, e.name])[1]; out.unmatched[k] = (out.unmatched[k] || 0) + 1; continue; }
+      if (!roomTempName(e.name.replace(ASIDE, ''), prefixes) && !isProfile(p)) { const k = (e.name.match(/^(.*?[-_])[A-Za-z0-9]{6,}$/) || [, e.name])[1]; out.unmatched[k] = (out.unmatched[k] || 0) + 1; continue; }
       let top; try { top = fs.statSync(p).mtimeMs; } catch (_) { continue; }
       if (now - top < tempAge(p)) { keep('a', 'young', p); continue; }
       const s = survey(p);
@@ -693,7 +695,6 @@ function plan(opts = {}) {
       const why = now - s.newest < idle ? 'young'
         : s.links ? 'a link inside'
         : git ? 'a checkout git still knows'
-        : output && s.hard ? 'hard links in it'
         : !output && names(carries, name) ? 'named in a carry'
         : lockWhy(locks, d) || (output ? null : inUse(d, name, o.paneDirs, uses()))
         || (s.bytes > room ? 'no room on the archive drive' : null);

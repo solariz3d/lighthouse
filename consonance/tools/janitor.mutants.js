@@ -10,9 +10,12 @@
 // THE TRACKED SOURCES ARE NEVER WRITTEN. A temp tree mirrors what the suite reads (janitor.js, its test, scratch.js, state-manifest.js, and the
 // sources its prefix row reads: gen-consumer.js, the app's own files (app-src.js's list) and mcp.rs); the copy is mutated, the copy's suite runs, the tree is removed. Every anchor
 // must occur EXACTLY ONCE or the row is NOT APPLIED (counted as such, never as a catch).
+//
+// A mutant's suite is stopped at its FIRST red test: one red is a catch, and the rest of the suite cannot take it back. Only a survivor and the control run
+// to the end. Its sandboxes are made inside its own tree, so a suite that was stopped leaves nothing behind.
 const fs = require('fs');
 const path = require('path');
-const { execFile } = require('child_process');
+const { spawn } = require('child_process');
 
 const HERE = __dirname, REPO = path.resolve(HERE, '..', '..');
 const SRC = 'janitor.js', SUITE = 'janitor.test.js';
@@ -25,12 +28,13 @@ const MUTANTS = [
   ['(a) a profile a browser has open is deleted', SRC, "      if (open) { keep('a', 'a browser has it open', p); continue; }\n", ''],
   ['(a) a profile opened since the plan is deleted', SRC, "        if (cls === 'a' && browserIn(x.path)) { skip(x, 'a browser has it open'); continue; }\n", ''],
   ["through a link: the act does not ask", SRC, "  if (link) throw new Error(`janitor: refusing ${a}: ${link}", "  if (false) throw new Error(`janitor: refusing ${a}: ${link}"],
-  ["outputs: a hard link does not keep the folder", SRC, "output && s.hard ? 'hard links in it'", "false ? 'hard links in it'"],
   ["outputs: six hours is none", SRC, "OUTPUT_IDLE = 6 * 60 * 60 * 1000;", "OUTPUT_IDLE = 0;"],
   ["outputs: a carry keeps the folder", SRC, "!output && names(carries, name) ? 'named in a carry'", "names(carries, name) ? 'named in a carry'"],
   ["outputs: a run that moved nothing does not say so", SRC, "else line.failed = first.archive.length ?", "else line.quiet = first.archive.length ?"],
   ["outputs: no link is left", SRC, "leaveLink: x.kind !== 'build'", "leaveLink: false"],
   ["outputs: a low drive is not at once", SRC, "if (freeBytes(o, o.scratchDir) < OUTPUT_LOW) return true;", ""],
+  ['(a) a page test\'s folder needs no browser\'s file in it to go', SRC, "(!m[2] || fs.existsSync(path.join(p, 'Local State')))", 'true'],
+  ['(a) a page test\'s browser folder is not known', SRC, '|(t180[a-z]{0,10}))-', '|(zz180))-'],
   ['(a) a fresh profile is deleted', SRC, 'PROFILE_MIN_IDLE = 3 * 60 * 60 * 1000;', 'PROFILE_MIN_IDLE = 0;'],
   ['(a) a link inside does not keep the folder', SRC, "      if (s.links) { keep('a', 'a link inside', p); continue; }\n      if (now - s.newest < tempAge(p))", '      if (now - s.newest < tempAge(p))'],
   ['(a) any name with a room prefix matches (no mkdtemp suffix shape)', SRC, ' && MKDTEMP_SUFFIX.test(name.slice(p.length))', ''],
@@ -246,11 +250,15 @@ function tree() {
   for (const [rel, files] of COPY) { fs.mkdirSync(path.join(dir, rel), { recursive: true }); for (const f of files) fs.copyFileSync(path.join(REPO, rel, f), path.join(dir, rel, f)); }
   return dir;
 }
-async function run(dir) {
+async function run(dir, { whole = false } = {}) {
   const env = { ...process.env }; for (const k of Object.keys(env)) if (/^CONSONANCE_/.test(k) && k !== 'CONSONANCE_HEAVY_RUN_TOKEN') delete env[k];
-  const r = await new Promise((done) => execFile(process.execPath, ['--test', '--test-concurrency=1', path.join(dir, 'consonance', 'tools', SUITE)], { encoding: 'utf8', env, timeout: 300 * 1000, maxBuffer: 64 << 20 }, (e, stdout, stderr) => done({ stdout, stderr, status: e && e.killed ? null : 0 })));
-  const o = (r.stdout + r.stderr).replace(/\x1b\[[0-9;]*m/g, ''), n = (k) => Number((o.match(new RegExp(`^ℹ ${k} (\\d+)`, 'm')) || [])[1]);
-  return { pass: n('pass'), fail: n('fail'), hung: r.status === null || !Number.isFinite(n('pass')) };
+  env.CONSONANCE_SCRATCH = path.join(dir, 'sandboxes');
+  return new Promise((done) => {
+    const cp = spawn(process.execPath, ['--test-reporter=tap', path.join(dir, 'consonance', 'tools', SUITE)], { env, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+    let o = '', red = false, late = false; const timer = setTimeout(() => { late = true; cp.kill(); }, 300 * 1000);
+    cp.stdout.on('data', (b) => { o += b; if (!red && /^not ok /m.test(o)) { red = true; if (!whole) cp.kill(); } });
+    cp.on('close', () => { clearTimeout(timer); const n = (k) => Number((o.match(new RegExp('^# ' + k + ' (\\d+)', 'm')) || [])[1]), pass = (o.match(/^ok /gm) || []).length, ended = Number.isFinite(n('pass')); done({ pass: ended ? n('pass') : pass, fail: ended ? n('fail') : red ? 1 : 0, hung: late || (!ended && !red) }); });
+  });
 }
 
 async function main() {
@@ -258,7 +266,7 @@ async function main() {
   const onlyAt = process.argv.indexOf('--only'), only = onlyAt > 0 ? Number(process.argv[onlyAt + 1]) : null;
   const rowsAt = process.argv.indexOf('--rows'), [from, to] = rowsAt > 0 ? process.argv[rowsAt + 1].split('-').map(Number) : [1, Infinity];   // some of the rows, for a run that must be short
   const read = (f) => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/\r\n/g, '\n');
-  const control = await (async () => { const d = tree(); try { return await run(d); } finally { fs.rmSync(d, { recursive: true, force: true }); } })();
+  const control = await (async () => { const d = tree(); try { return await run(d, { whole: true }); } finally { fs.rmSync(d, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }); } })();
   console.log(`control (unmutated copy)                                        pass ${control.pass} fail ${control.fail}`);
   if (!(control.fail === 0 && control.pass > 0)) { console.log('CONTROL NOT GREEN - no mutant result means anything'); process.exitCode = 1; return; }
   let applied = 0, caught = 0, notApplied = 0;
@@ -273,7 +281,7 @@ async function main() {
       fs.writeFileSync(path.join(d, 'consonance', 'tools', file), src.replace(anchor, () => repl));
       const r = await run(d), ok = r.fail > 0 || r.hung; if (ok) caught++;
       console.log(`${label} pass ${r.pass} fail ${r.fail}  ${ok ? (r.hung ? 'CAUGHT (the suite hung or crashed)' : 'CAUGHT') : 'SURVIVED'}`);
-    } finally { fs.rmSync(d, { recursive: true, force: true }); }
+    } finally { fs.rmSync(d, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }); }
   };
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(8, Math.ceil(require('os').cpus().length / 2)) }, async () => { while (next < MUTANTS.length) { const i = next++; await one(MUTANTS[i], i); } }));

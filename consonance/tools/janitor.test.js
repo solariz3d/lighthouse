@@ -83,6 +83,18 @@ test('(a) the profile of a browser that ended is deleted after three hours; one 
   } finally { scratch.rm(s.root); }
 });
 
+test('(a) a page test\'s browser folder is a profile too; a folder of that name with no browser\'s files in it is left alone', () => {
+  const s = sandbox();
+  try {
+    const at = (n) => path.join(s.tmp, n), profile = at('t180wl-AbC123'), open = at('t180ar-OpEn12'), other = at('t180tb-AbC123'), long = at('t180wl-AbC123more');
+    for (const d of [profile, open, long]) { put(path.join(d, 'Local State'), '{}'); put(path.join(d, 'Default', 'Cookies')); }
+    put(path.join(open, 'lockfile'), ''); put(path.join(other, 'track.json'));
+    for (const d of [profile, open, other, long]) age(d, 30);
+    J.apply(J.plan(s.opts()), s.opts());
+    assert.deepEqual(fs.readdirSync(s.tmp).filter((n) => n.startsWith('t180')).sort(), [open, other, long].map((d) => path.basename(d)).sort());
+  } finally { scratch.rm(s.root); }
+});
+
 test('(a) a folder whose top is old but which holds a fresh file is kept (age is the NEWEST thing inside)', () => {
   const s = sandbox();
   try {
@@ -1799,7 +1811,6 @@ test('outputs: a folder idle six hours is moved though a carry and a thread name
 
 for (const [what, spoil, why] of [
   ['written to five hours ago', (s) => age(path.join(s.out, 'run.log'), 5 / 24), /young/],
-  ['with a hard link in it', (s) => { fs.linkSync(path.join(s.out, 'run.log'), path.join(s.root, 'other')); }, /hard links/],
   ['with a link in it', (s) => { fs.symlinkSync(s.exo, path.join(s.out, 'l'), 'junction'); age(s.exo, 1); fs.utimesSync(s.out, new Date(NOW - DAY), new Date(NOW - DAY)); }, /a link inside/],
   ['on hold', (s) => { scratch.hold(s.out, 'the visit reads it'); age(s.out, 1); }, /a hold/],
   ['a run\'s lock is held in', (s) => { put(path.join(s.data, 'heavy-run.lock'), JSON.stringify({ pid: 1, tree: 'x:/else', on: [path.join(s.out, 'last')], token: 't' })); }, /lock/],
@@ -1815,13 +1826,22 @@ for (const [what, spoil, why] of [
 
 test('outputs: a folder a program stands in stays whole, no half copy is left, and a run that moved none of what it had to says it failed', { skip: process.platform !== 'win32' }, async () => {
   const s = outputBox();
-  const cp = require('child_process').spawn(process.execPath, ['-e', 'console.log(1); setInterval(() => {}, 1000)'], { cwd: path.join(s.out, 'last'), windowsHide: true });
+  const cp = require('child_process').spawn(process.execPath, ['-e', 'console.log(1); process.stdin.resume().on("end", () => process.exit())'], { cwd: path.join(s.out, 'last'), windowsHide: true });
   try {
     await new Promise((r) => cp.stdout.once('data', r));
     const l = await J.outputs(s.o());
     assert.deepEqual([l.to_move, l.moved], [1, 0]); assert.match(l.failed, /none of 1/); assert.match(l.not_moved[0].why, /open in a program/);
     assert.equal(fs.readFileSync(path.join(s.out, 'run.log'), 'utf8'), 'the figures'); assert.deepEqual(fs.readdirSync(s.laps), []);
   } finally { await new Promise((r) => { cp.once('exit', r); cp.kill(); }); scratch.rm(s.root); }
+});
+
+test('outputs: a build left in the folder, whose files are hard links to one another, goes with it whole', async () => {
+  const s = outputBox();
+  try {
+    target(path.join(s.out, 'target')); fs.linkSync(path.join(s.out, 'target', 'debug', 'deps', 'a.rlib'), path.join(s.out, 'target', 'debug', 'a.rlib')); age(s.out, 7 / 24);
+    assert.equal((await J.outputs(s.o())).moved, 1);
+    for (const f of ['deps/a.rlib', 'a.rlib']) assert.equal(fs.readFileSync(path.join(s.out, 'target', 'debug', f), 'utf8'), 'y'.repeat(1000));
+  } finally { scratch.rm(s.root); }
 });
 
 test('outputs: when the link cannot be made the folder stands where it stood and the archive holds no copy', async () => {
