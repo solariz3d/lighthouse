@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path');
 const V = require('./visit.js'), { pageOf } = require('./page.js');
 const MENU = 15, PICTURE = 3, TREMBLE = 3, QUICK = 40, TRIES = 3, CLOSE = 20, KEEP = 15, COPY = 120e6, COPY_SLOW = 50e6, MOST_MIN = 85;   // seconds, bytes a second. A hold on the machine lapses after 90 minutes
-const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', 'weather', 'far', 'settle', 'watch', 'load-limit', 'tour-limit', 'twice'];
+const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', 'weather', 'style', 'date', 'far', 'settle', 'watch', 'load-limit', 'tour-limit', 'twice'];
 
 /** the tour, by what each stop waits for; it goes by the clock, so slow frames hardly lengthen it */
 const tourOf = (s) => MENU + s.stops.reduce((n, x) => n + (x.car ? 2 * s.settle + TREMBLE : s.settle) + s.watch + PICTURE + (x.again ? x.again + PICTURE : 0), 0);
@@ -21,7 +21,7 @@ function partsOf(file, specOf) {
     const odd = Object.keys(p).filter((k) => !OWN.includes(k)); if (odd.length) throw V.refuse(p.name + ': not a setting of a part: ' + odd.join(', '));
     if (p['unless-opened'] !== undefined && !names.has(p['unless-opened'])) throw V.refuse(p.name + ': unless-opened names a part that comes before it; got ' + p['unless-opened']); names.add(p.name);
     const part = { name: p.name, unless: p['unless-opened'] || null, spec: null, time: null, state: 'waiting', why: null };
-    try { if (!p.track || !p.stops) throw V.refuse('it says no track or no stops'); const s = specOf({ ...p, track: path.resolve(from, p.track), stops: path.resolve(from, p.stops) }); s.bytes = V.trackOf(s.track).bytes; if (!p['tour-limit']) s.tourLimit = Math.ceil(tourOf(s) * 1.5 + 30); part.spec = s; part.time = timeOf(s); if (tourOf(s) > s.tourLimit - 20) throw V.refuse(`its tour takes ${Math.ceil(tourOf(s))} s, more than its tour-limit leaves`); }
+    try { if (!p.track || !p.stops) throw V.refuse('it says no track or no stops'); const s = specOf({ ...p, track: path.resolve(from, p.track), stops: path.resolve(from, p.stops), ...(p.style ? { style: path.resolve(from, p.style) } : {}) }); s.bytes = V.trackOf(s.track).bytes; if (!p['tour-limit']) s.tourLimit = Math.ceil(tourOf(s) * 1.5 + 30); part.spec = s; part.time = timeOf(s); if (tourOf(s) > s.tourLimit - 20) throw V.refuse(`its tour takes ${Math.ceil(tourOf(s))} s, more than its tour-limit leaves`); }
     catch (e) { if (!e.refused && !(e instanceof SyntaxError) && !e.code) throw e; part.state = 'not opened'; part.why = e.message; part.spec = null; }
     return part;
   });
