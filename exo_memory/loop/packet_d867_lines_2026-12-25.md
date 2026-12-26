@@ -1,8 +1,8 @@
-# Packet D866, node lines: pane E: the road lines the next land is baked from
+# Packet D867, node lines: pane E: the road lines the next land is baked from
 
-LAP: D765 — lines (graph D866)
+LAP: D765 — lines (graph D867)
 TIER: check it — seen at once: yes; cheap to undo: yes
-SPLIT: Alpha the low dust (D865) beside the views outside; Bravo the land under both bridges (D866); Charlie bridge 9 (D867) beside the held hub; Echo the road lines for the same land (D866) beside the first minute; Harmonia the next build; Oscar and Papa in reserve
+SPLIT: Alpha the low dust (D866) beside the views outside; Bravo the land under both bridges (D867); Charlie bridge 9 (D868) beside the held hub; Echo the road lines for the same land (D867) beside the first minute; Harmonia the next build; Oscar and Papa in reserve
 
 ## His words
 23:29: "gimme everything u said" (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/picks_dust_bridge9_tunnel_2026-12-25.md). 23:30: "but what have u done for like 6+ hours, just test like 95% of the time" (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_build_while_it_runs_2026-12-25.md).
@@ -23,15 +23,15 @@ READ FIRST: exo_memory/research/roads_for_real_cars_2026-12-24.md; then C:/Users
 **A run goes in the background and you write the next thing.** One look at what you changed, before and after. No sweeps, no both lights everywhere, no timing to prove a mend: Harmonia times the joined build once.
 
 ## How to work
-- Code: `C:/consonance-scratch/e-d803-farcars`: `git switch -c e-d866-lines e7574d5a5549ddb9af649ad43c39cb82f5acd4c1`. An old checkout of yours, so D863's stays as it is. Hand-back in `C:/consonance-scratch/e-d797-seams-rec`, on the branch it stands on.
+- Code: `C:/consonance-scratch/e-d803-farcars`: `git switch -c e-d867-lines e7574d5a5549ddb9af649ad43c39cb82f5acd4c1`. An old checkout of yours, so D863's stays as it is. Hand-back in `C:/consonance-scratch/e-d797-seams-rec`, on the branch it stands on.
 - Runs only while his hub and game are closed, through heavy-run. No helpers. No new worktree. Push nothing, put nothing on his machine. No timing hold across 05:40 to 06:00.
 - T-180 is public: no lap ids, room paths or his words in code or commits. The `MAP.md` lines go in the commit.
 - You may refuse or change this brief: say why, with what you saw.
 
 ## Hand-back
-`exo_memory/handback/p-d866-lines-E_2026-12-25.md`, ten lines at most: `VERDICT: GREEN`, `HOLD` or `RED`; `BRIEF: held` or `BRIEF: wrong: <what, and the path>`; the faults mended and the ones left, one still from above of each place, what is weakest; the changelog line. This BASE line only:
+`exo_memory/handback/p-d867-lines-E_2026-12-25.md`, ten lines at most: `VERDICT: GREEN`, `HOLD` or `RED`; `BRIEF: held` or `BRIEF: wrong: <what, and the path>`; the faults mended and the ones left, one still from above of each place, what is weakest; the changelog line. This BASE line only:
     BASE: C:/consonance-scratch/e-d803-farcars e7574d5a5549ddb9af649ad43c39cb82f5acd4c1
 
 BASE: C:/consonance-scratch/e-d803-farcars e7574d5a5549ddb9af649ad43c39cb82f5acd4c1
 SOURCES: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/picks_dust_bridge9_tunnel_2026-12-25.md, C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_drift_track_buried_2026-12-25.md
-NEXT: E hand_on exo_memory/handback/p-d866-lines-E_2026-12-25.md when the lines are mended, early enough for Bravo to bake from them
+NEXT: E hand_on exo_memory/handback/p-d867-lines-E_2026-12-25.md when the lines are mended, early enough for Bravo to bake from them

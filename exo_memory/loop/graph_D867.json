@@ -2,14 +2,14 @@
  "lap": "D867",
  "base": {
   "C:/Users/nname/Downloads/t180-fresh": "e7574d5a5549ddb9af649ad43c39cb82f5acd4c1",
-  "C:/Users/nname/Desktop/lighthouse": "4be7d1f786de54ec0a020b4a9824a767d288e557"
+  "C:/Users/nname/Desktop/lighthouse": "1441779f08826785850cd7808660693e65e3b4d9"
  },
  "nodes": [
   {
-   "id": "bridge9",
-   "pane": "C",
-   "packet": "exo_memory/loop/packet_d867_bridge9_2026-12-25.md",
-   "handback": "exo_memory/handback/p-d867-bridge9-C_2026-12-25.md",
+   "id": "land",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d867_land_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d867-land-B_2026-12-25.md",
    "allow": [
     "app/home/world/**/*.js",
     "app/home/world/**/*.bin",
@@ -22,8 +22,32 @@
     "MAP.md",
     "CHANGELOG.md",
     "exo_memory/handback/*.md",
-    "exo_memory/map/C.md",
-    "exo_memory/pinned/C.md",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
+  },
+  {
+   "id": "lines",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d867_lines_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d867-lines-E_2026-12-25.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/home/world/**/*.bin",
+    "app/home/world/**/*.json",
+    "app/home/world/**/*.glb",
+    "app/test/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "tools/blender/rim_bridges/*.md",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md",
     "consonance/benches/world/**/*.js",
     "consonance/benches/world/**/*.json"
    ],
