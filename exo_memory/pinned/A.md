@@ -1,10 +1,10 @@
-# A's carry (written 2026-12-26 14:58, D, D934 and the visit; the older threads below are from 12-19 to 12-26)
+# A's carry (written 2026-12-26 15:35, D, D940 and D934; the older threads below are from 12-19 to 12-26)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines.
 
 ## Live threads
-- **The Assetto visit is done, 12-26:** `…/p-d919-visit-A_2026-12-26.md`; it loads. Next: surfaces 7 to 10 times too bright in our air (sky right), white water and steam, `LAMPS` only after that. Owed to the bench `in-assetto`: `--open plan` prints the limit in place of the sum; a list that stops when its first part fails. **Never leave a run on his screen to a Monitor: read its log in the turn.**
-- **D934 wind, 12-26:** `a-d934-wind` dc4f0c92 on D929, films seen; owed before hand-on: the figure at rest (`a-d934-out/rest.cjs`, `tries.json`), walking up to a plant. The palms come next by the graph, their wind after their new shape.
+- **D940 the short visit, 12-26, NOT RUN:** plan on the board 15:3x; waits for the librarian's word that he gives his screen. Start: `bash C:/consonance-scratch/a-d940-out/visit.sh yes` through heavy-run `--exclusive --timing`, his game closed; stay in the turn and read the log. 6.5 min of his screen. Then ten lines, `p-d940-cost-A`, `hand_on`. Bench c4419bdfe. From outside, his own drives: the card 98 %, the limit (`a-d940-out/look_*.log`; `watch.sh` looks for 90 min from 15:28, sets nothing). A busy thread proves little: it may only wait.
+- **D934 wind, 12-26:** hand-back written, `…/p-d934-wind-A_2026-12-26.md`; `hand_on` only AFTER the visit, for it brings the palms' packet and a fresh session.
 - **D929 trees, 12-26:** `a-d929-trees` 4c07ceea: `…/p-d929-trees-A_2026-12-26.md`. Next by the same means: the leaves of `areas/protos`, the farms' and nuclear's trees, the Joshua trees; 4 MB of assets left. `a-d929-out/shoot.sh <checkout> <out> <eyes> [lights]`: a short still, some 80 s of its 90.
 - **D928 sand, 12-26, Charlie's now:** 9883f384 on `a-d928-sand`, not seen in the hub; `a-d928-out/look.cjs` never run.
 - **D927 the size of a piece, 12-26:** `a-d927-onelook` e8b063949 (D923 is in it): `…/p-d927-onelook-A_2026-12-26.md`. The queue logs every run (`heavy-run.js --drift`), two looks a piece, a third with `--bug`; hook `consonance/hooks/test-gate.js`, Harmonia registers it. After a day: read `--drift`; if honest pieces are refused, `LOOKS` in `heavy-run-log.js`. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d805-join-rec`. **Never point other seats at a file in the worktree I build in.**
