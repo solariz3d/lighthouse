@@ -1,0 +1,89 @@
+{
+  "use_when": "A part of the hub can be switched on and off while it runs: is the picture the very same with it, and what does it save the page?",
+  "words": [
+    "is the picture the same with a thing on and off, pixel for pixel, in one opening",
+    "does this shortcut in drawing change what is seen",
+    "page time a frame with and without, by turns, same moment",
+    "stale picture, a change that is missed while the camera flies",
+    "which function costs the page's time in an idle shot, a profile of one view",
+    "a planted fault, does the check see it"
+  ],
+  "inputs": {
+    "checkout": {
+      "what": "the T-180 checkout to open",
+      "required": true,
+      "like": "worktree"
+    },
+    "part": {
+      "what": "the part, as a path from the world's own object to a thing with on(yes); state() is printed if it has one",
+      "default": "replay"
+    },
+    "shots": {
+      "what": "idle shots by name with ; between; nothing: all of them",
+      "like": "the gate, from far down the road"
+    },
+    "moments": {
+      "what": "how many moments of each shot",
+      "default": "2"
+    },
+    "run": {
+      "what": "frames drawn one after another with the part on before each moment, so that what goes stale has time to",
+      "default": "40"
+    },
+    "pairs": {
+      "what": "turns of on and off timed at each moment",
+      "default": "30"
+    },
+    "profile": {
+      "what": "so many frames of each moment by the browser's profiler, the page's work by function; 0: none",
+      "default": "0"
+    },
+    "px": {
+      "what": "the window",
+      "default": "2560x1440"
+    },
+    "cars": {
+      "what": "an Assetto Corsa folder for its real T-180 cars (read only); nothing: grey boxes"
+    },
+    "end": {
+      "what": "seconds after which it ends itself",
+      "default": "170"
+    }
+  },
+  "variations": [
+    {
+      "id": "same",
+      "what": "a part that changes nothing in the picture",
+      "set": {
+        "checkout": "worktree"
+      },
+      "job": "p-d897-views-E_2026-12-26.md"
+    },
+    {
+      "id": "different",
+      "what": "a part that does change it: found, with both pictures kept",
+      "set": {
+        "checkout": "worktree"
+      },
+      "job": "p-d897-views-E_2026-12-26.md"
+    },
+    {
+      "id": "one-shot-profiled",
+      "what": "one shot, one moment, with the page's work by function",
+      "set": {
+        "checkout": "worktree",
+        "shots": "s1",
+        "moments": "1",
+        "profile": "20"
+      },
+      "job": "p-d897-views-E_2026-12-26.md (what costs next)"
+    }
+  ],
+  "out": "A line for each moment: points that differ with the part on, once more on, off against itself, and with a fault planted; the page's milliseconds off -> on. on-off.json; the two pictures where they differ. Exit 1 when a picture differs, the planted fault was NOT FOUND, the picture was black or the page complained.",
+  "reset": "Nothing is left in the station. The checkout is never written.",
+  "notes": [
+    "NOT FOUND means the check proved nothing: twice in its first day the pictures matched only because the part did nothing.",
+    "The milliseconds are the page's own, by turns in one opening, so good for a direction beside other work. A figure to tell comes from frame-times with the machine alone.",
+    "The fault leaves out half of every list of bundles. A part that plays no bundles needs a fault of its own: onOff({ fault: { do, undo } })."
+  ]
+}
