@@ -1,12 +1,13 @@
 {
-  "use_when": "Before a road is baked: where does one road break where another begins, or inside itself? Kinks, steps, width jumps, loose ends, slanted joints.",
+  "use_when": "Before a road is baked: where does one road break where another begins, or inside itself? Kinks, steps, widths, loose ends, slants, painted lines.",
   "words": [
     "bad joint between two roads, joints in the road network, seam where roads meet",
     "kink, sharp corner or fair hairpin, bend drawn with too few points",
     "step or lip in the tar where two roads join, height mismatch at a junction",
     "road gets wider or narrower all at once, edge jumps, no taper",
     "loose end, dangling road, stub that stops short of the ring",
-    "side street not square to the main one, slanted mouth, junction angle"
+    "side street not square to the main one, slanted mouth, junction angle",
+    "painted lines do not match where one road goes on into the next, broken to double, dashes out of step, edge line jumps"
   ],
   "inputs": {
     "checkout": {
@@ -21,7 +22,7 @@
       "what": "only within so many metres of a place: x,z,metres"
     },
     "only": {
-      "what": "which tests, with commas between: sharp, angle, height, width, loose, beside, slant. Else all"
+      "what": "which tests, with commas between: sharp, angle, height, width, loose, beside, slant, paint. Else all"
     },
     "angle": {
       "what": "sharp: a point inside a road is told from this many degrees up",
@@ -50,6 +51,14 @@
     "width": {
       "what": "width: the jump allowed end to end, in metres over both edges together",
       "default": "1"
+    },
+    "dash": {
+      "what": "paint: how far, in metres, the dashes on both sides of a joint may be out of step",
+      "default": "0.75"
+    },
+    "edge": {
+      "what": "paint: how far, in metres, an edge line may step aside at a joint",
+      "default": "0.05"
     },
     "meet": {
       "what": "two ends this near each other, in metres, meet end to end",
@@ -84,8 +93,8 @@
   "out": "A table, the worst first, faults before what is fair, and a last line of counts by kind; whole in joints.txt, and with every figure in joints.json. Exit 0 when it was worked out, whatever it found; what you gave wrong is refused in a sentence.",
   "reset": "Nothing is left in the station, and nothing is written but the folder of results.",
   "notes": [
-    "It does not start while somebody has the machine to himself (an exclusive hold). A run is a few seconds.",
-    "It reads the network's lines, not what is drawn: rounded mouths, painted lines, lamps, kerbs and floors that go on from a road's end are not seen.",
+    "It does not start while somebody has the machine to himself (an exclusive hold). A run is a few seconds, some ten more with paint.",
+    "All but paint read the network's lines, not what is drawn: rounded mouths, lamps, kerbs and floors that go on from a road's end are not seen. paint makes the roads as the checkout draws them and reads their lines: at joints end to end alone, not on a deck or a floor an area lays of its own.",
     "A bend is fair when the points beside it turn the same way at a like rate; a point that turns more than 2.5 times as fast as both is a kink.",
     "A road that ends on another's side is compared in height where it comes off that one's tar, with the lean the other has there; its last metres lie under it.",
     "The ground is the last bake's: beside a road moved since, a step against the ground means little.",
@@ -129,6 +138,15 @@
         "only": "sharp"
       },
       "job": "p-l405-gooseneck-C_2026-12-24.md: the two tight bends were first drawn as two corners each with a flat side between"
+    },
+    {
+      "id": "painted-lines",
+      "what": "do the painted lines run on over every joint: the same middle line, dashes in step, edge lines in one place",
+      "set": {
+        "checkout": "worktree",
+        "only": "paint"
+      },
+      "job": "p-d886-paint-B_2026-12-26.md: where one road hands over to the next, the paint goes on as one"
     }
   ]
 }
