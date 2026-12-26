@@ -33,12 +33,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 ## State, 12-26 04:50 D
 - **On D since 04:43: T-180 main a2ce8f1f** (D883: south rim road, palms, mirrors, night looks; all filed). Old exe `.before-d883-a2ce8f1f`. Owed: the by-turns timing e7574d5a against 15c495b4, then the idle shots' list on the build he has (D879, R; both start when ROB RUN closes, `C:/consonance-scratch/r-d864-out/time.log`); the whole suite, when LIB says he is away.
-- **Running:** A D878 what the building hides, the tar, the hiding ready sooner; B D884 the south road from the seat; C D880 places built once and kept; E D885 an idle shot draws only what it sees; R names the shape with NaN positions. Next build when two or three are green.
+- **His 05:40: "seems not much" built.** At most two of four builders on speed and checks (`loop/change_build_seen_things_now_2026-12-26.md`).
+- **Running:** A D878 what the building hides; B D886 the paint at every joint. C closes D880, E closes D885; **when each hands on, register at once** graph_D888 (C, the protos' hub, lands only at his yes) and graph_D887 (E, the desert floor). R: the timing 06:00 to 06:40, then the next build (D884 green, and whichever of D878, D880, D885), then the whole suite once on it.
 - **His 02:20:** "keep optimizing, it needs to be perfect": the moving eye is what is left (`loop/map_hub_moving_eye_2026-12-26.md`).
 - **An install waits only for his builder and Assetto Corsa to be closed;** ROB RUN may stay open, the timing comes after (LIB's `loop/change_d876_install_now_2026-12-26.md`).
 - **D849 filed:** the C: job acts first at 05:40 on 12-26, no timing hold across it; LIB reads it.
 - **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines on every object. **Waits for him:** the wind by ear, the popping by eye.
-- **His 23:30: far too much testing.** Every order names a second piece; no waiting, no counting twice, no timing to prove a mend (`loop/change_build_while_it_runs_2026-12-25.md`).
 - **The land's bake touches `app/core`:** put it in the allow list.
 - **Not ordered:** roadside-index view cost, `r-d828-benches-join`, caustics.
 - Orders pass `tier-gate.js` (decide, decideSplit, decideReadFirst) before the commit.
