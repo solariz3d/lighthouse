@@ -53,14 +53,19 @@ local function look(stop)
   cam.transform.position = e; cam.transform.look = d; cam.transform.up = up(d); cam.fov = stop.fov or 60; cam.dofFactor = 0
 end
 
-local function picture(stop)
+local function picture(stop, more)
   local done, why = false, nil
-  if try('picture ' .. stop.name, function() ac.makeScreenshot(OUT .. stop.name .. '.jpg', ac.ScreenshotFormat.JPG, function(err) done, why = true, err end) end) then
+  if try('picture ' .. stop.name, function() ac.makeScreenshot(OUT .. stop.name .. (more or '') .. '.jpg', ac.ScreenshotFormat.JPG, function(err) done, why = true, err end) end) then
     local t = clock(); repeat coroutine.yield() until done or clock() - t > 10
     if not done then return 'no answer in 10 s' end; return why and tostring(why) or 'taken'
   end
   return 'refused'
 end
+
+-- nobody drives: the car is held where it stands, and one that has rolled away all the same ends the visit
+local home = nil
+local function hold() local ok = physics.allowed() and true or false; R.held = ok; if ok then try('hold the car', function() physics.setGentleStop(0, true) end) end; local p = ac.getCar(0).position; home = vec3(p.x, p.y, p.z) end
+local function gone() local p = ac.getCar(0).position; local d = math.sqrt((p.x - home.x) ^ 2 + (p.z - home.z) ^ 2); if d > (R.rolled or 0) then R.rolled = d end; return d > 3 end
 
 local function visit(stop)
   local r = { name = stop.name }; R.stops[#R.stops + 1] = r
@@ -69,14 +74,14 @@ local function visit(stop)
   for _, p in ipairs(stop.paint or {}) do try('paint ' .. p.what, function() local m = ac.findMeshes(p.find); r.painted = (r.painted or 0) + m:size(); m:ensureUniqueMaterials():setMaterialTexture('txDiffuse', rgbm(p.rgb[1], p.rgb[2], p.rgb[3], 1)) end) end
   if stop.car then
     r.leave = physics.allowed() and true or false
-    if r.leave then try('car to ' .. stop.name, function() physics.setCarPosition(0, v3(stop.car), vec3(0, 0, 1)); physics.setGentleStop(0, true) end) end
+    if r.leave then try('car to ' .. stop.name, function() physics.setCarPosition(0, v3(stop.car), vec3(0, 0, 1)); physics.setGentleStop(0, true); home = v3(stop.car) end) end
   end
   try('look ' .. stop.name, function() look(stop) end)
   wait(stop.car and TOUR.settle * 2 or TOUR.settle)
   r.time = frames(TOUR.watch); r.front = sim.isWindowForeground; r.fps = sim.fps; r.clip = sim.cameraClipFar
   try('cpu and gpu', function() local c, g = ac.getPerformanceCPUAndGPUTime(); r.cpu, r.gpu = c, g end)
   if stop.car then try('tremble', function() r.tremble = tremble(3) end) end
-  r.picture = picture(stop); save('sofar.json', R)
+  r.picture = picture(stop); if stop.again then wait(stop.again); r.again = picture(stop, '-again') end; save('sofar.json', R)
 end
 
 local function finish(why)
@@ -98,8 +103,8 @@ local run = coroutine.create(function()
   local t = clock(); while sim.isInMainMenu and clock() - t < 30 do ac.tryToStart(true); wait(1) end
   if sim.isInMainMenu then note('the game stayed in the pits menu') end
   try('far', function() ac.overrideCameraClipPlanes(nil, TOUR.far) end)
-  try('hour', hour)
-  for _, stop in ipairs(TOUR.stops) do if clock() - born > TOUR.limit then return 'out of time before ' .. stop.name end; visit(stop) end
+  try('hour', hour); hold()
+  for _, stop in ipairs(TOUR.stops) do if clock() - born > TOUR.limit then return 'out of time before ' .. stop.name end; visit(stop); if gone() then return 'the car was not held: it had rolled ' .. math.floor(R.rolled) .. ' m at ' .. stop.name end end
   return 'whole'
 end)
 

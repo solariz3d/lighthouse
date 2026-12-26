@@ -9,7 +9,7 @@ const MENU = 15, PICTURE = 3, TREMBLE = 3, QUICK = 40, TRIES = 3, CLOSE = 20, KE
 const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', 'weather', 'far', 'settle', 'watch', 'load-limit', 'tour-limit', 'twice'];
 
 /** the tour, by what each stop waits for; it goes by the clock, so slow frames hardly lengthen it */
-const tourOf = (s) => MENU + s.stops.reduce((n, x) => n + (x.car ? 2 * s.settle + TREMBLE : s.settle) + s.watch + PICTURE, 0);
+const tourOf = (s) => MENU + s.stops.reduce((n, x) => n + (x.car ? 2 * s.settle + TREMBLE : s.settle) + s.watch + PICTURE + (x.again ? x.again + PICTURE : 0), 0);
 /** { copy, tour, least, most } in seconds: least has no loading in it, for nobody knows that beforehand; most is every limit reached */
 function timeOf(s) { const tour = tourOf(s), first = s.twice ? tourOf({ ...s, stops: s.stops.slice(0, 1) }) : 0, again = s.twice ? 2 : 1, least = KEEP + s.bytes / COPY + tour + first + again * CLOSE / 2; return { copy: s.bytes / COPY, tour: tour + first, least, loads: again, most: KEEP + s.bytes / COPY_SLOW + again * ((TRIES - 1) * QUICK + s.loadLimit + CLOSE) + s.tourLimit + (s.twice ? first + 60 : 0) }; }
 
@@ -51,7 +51,7 @@ async function runList({ parts, limit, out, sheet, log, one, now = Date.now }) {
     if (halt) { p.state = 'not opened'; p.why = halt; continue; } if (before && before.opened) { p.state = 'not needed'; p.why = before.name + ' opened'; log(`\n${p.name}: not needed, ${p.why}`); write(); continue; }
     log(`\n=== ${p.name}`); const folder = path.join(out, p.name); fs.mkdirSync(folder, { recursive: true });
     try { const { r, ok, telling } = await one(p.spec, folder, { deadline: end }), run = r.runs[r.runs.length - 1]; p.state = run ? STATE[run.how] : 'gone through without the game'; p.ok = ok; p.telling = telling; p.opened = !!run && run.load !== null; p.run = run || null; p.first = r.first || null; p.back = r.back;
-      if (!r.back.ok) halt = 'after ' + p.name + ' not every file was back'; else if (run && run.how === 'byhand') halt = 'the game was closed by hand'; else if (run && run.how === 'late') halt = 'the visit\'s time was over'; }
+      if (!r.back.ok) halt = 'after ' + p.name + ' not every file was back'; else if (run && run.how === 'byhand') halt = 'the game was closed by hand'; else if (run && /^the car was not held/.test(run.tour?.why || '')) { halt = run.tour.why; p.ok = false; p.why = halt; } else if (run && run.how === 'late') halt = 'the visit\'s time was over'; }
     catch (e) { p.state = 'not opened'; p.why = e.message; p.back = e.back || null; p.ok = false; log(p.name + ': ' + e.message); if (e.all) halt = e.message; else if (e.back && !e.back.ok) halt = 'after ' + p.name + ' not every file was back'; }
     write();
   }

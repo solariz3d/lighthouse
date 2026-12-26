@@ -1,0 +1,10 @@
+'use strict';
+// Nobody drives in a visit; and each stop is gone to at its own hour.
+const { test } = require('node:test');
+const assert = require('node:assert');
+const { runList } = require('./list.js'), { atHour } = require('./run.js'), { pageOf } = require('./page.js'), scratch = require('../../../tools/scratch.js');
+const part = (name) => ({ name, unless: null, spec: {}, time: { least: 1, most: 1 }, state: 'waiting' }), whole = (why) => ({ ok: true, telling: [], r: { runs: [{ how: 'whole', load: 1, tour: { why, stops: [] } }], back: { ok: true, why: [] } } });
+test('a car that rolled away ends the whole visit, and it says so', async () => { const parts = [part('a'), part('b')], r = await runList({ parts, limit: 60, out: scratch.mkdtemp('in-assetto-held-'), sheet: 's.html', log() {}, one: async () => whole('the car was not held: it had rolled 9 m at pad') }); assert.strictEqual(r.ok, false); assert.match(r.halt, /not held/); assert.strictEqual(parts[1].state, 'not opened'); assert.match(pageOf(parts), /it had rolled 9 m/); });
+test('a car that stood still lets the next folder open', async () => { const parts = [part('a'), part('b')], r = await runList({ parts, limit: 60, out: scratch.mkdtemp('in-assetto-held-'), sheet: 's.html', log() {}, one: async () => whole('whole') }); assert.strictEqual(r.ok, true); });
+test('a stop for noon is not gone to by night, one for no hour is gone to at both, and none left is refused', () => { const l = [{ name: 'a', hour: 'noon' }, { name: 'b', hour: 'night' }, { name: 'c' }], n = (h) => atHour(l, h).map((s) => s.name).join(''); assert.strictEqual(n(12), 'ac'); assert.strictEqual(n(22), 'bc'); assert.strictEqual(n(3), 'bc'); assert.throws(() => atHour([l[0]], 22), /no stop is for this hour/); });
+test('a second picture is on the page', () => assert.match(pageOf([{ name: 'p', state: 'gone through', run: { load: 1, tour: { stops: [{ name: 'jet', picture: 'taken', again: 'taken', time: { mean: 10, p99: 12, worst: 14 } }] } } }]), /p\/pictures\/jet-again\.jpg/));
