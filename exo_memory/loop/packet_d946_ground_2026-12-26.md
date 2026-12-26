@@ -16,6 +16,7 @@ Why a piece of its own: D940's second node waits for Alpha's figures, so it is n
 2. Those places by name, each with where its two floors part by more than 5 cm, along every road, ramp, tunnel and bridge.
 3. The tunnel's middle line in numbers: in, under the track, up to the paddock, no step, 5 m of headroom, nothing driven standing in it and the land open under it.
 4. The canyons as you have them: skyline and shade stay through the switch, and it costs the card no more, by count.
+5. **Added 16:30: no hole in a roof from inside.** He drove into the racers' garage and saw the sky through its gable. Point 1 of C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_garage_gable_and_sand_2026-12-26.md has the place (`app/home/world/areas/hidden_canyon/ends.js`) and the line to try; the hub has the same hole. A commit of its own, so the hub's build can take it alone. Then every building a car can now drive into: which have faces missing toward the room, by name, and those mended. This point is just do it: one look from inside each, all in one run when his game is closed. A building that needs more than a few faces is named and left.
 **Wrong if** he drives at a slope and stays on top, there or anywhere; or he can fall through or drive out somewhere he could not before; or a canyon still jumps as he drives at it by day.
 
 READ FIRST: exo_memory/research/assetto_whole_world_and_deeper_mod_2026-12-26.md, then C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_pits_ramp_and_circuit_lamps_2026-12-26.md, section 1.
