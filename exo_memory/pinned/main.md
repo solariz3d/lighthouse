@@ -31,10 +31,13 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 04:50 D
-- **On D since 04:43: T-180 main a2ce8f1f** (D883: south rim road, palms, mirrors, night looks; all filed). Old exe `.before-d883-a2ce8f1f`. Owed: the whole suite.
-- **His 05:40: "seems not much" built.** At most two of four builders on speed and checks (`loop/change_build_seen_things_now_2026-12-26.md`).
-- **Running, 06:07:** he tests a2ce8f1f. R: when his builder closes, D889 (join 55089395: D878, D880, D884, D885), install, then one timing of it, then the suite. A D891 Add environment. B D886 paint, then D893 light (**register graph_D893 when D886 is handed on**). C D892 the freeze, the stutter, the lag when moving; D888 the protos (20a1d53b) rests till he picks stones or concrete (my lean: stones). E D887 the floor. O D890 a world that stays open.
+## State, 12-26 07:00 D
+- **On D since 06:56: T-180 main 018e6207** (D889: bridge ends, lighter opening, hiding, idle shots). Old exe `.before-d889-018e6207`. Owed by R: one timing against e7574d5a (his builder closed), then the whole suite.
+- **His 05:40: "seems not much" built.** At most two of four builders on speed and checks.
+- **Next build:** D886 paint (green), D887 floor once Echo has it lighter (he likes its look), D892 when done. Red for `gap.glb`, `gap.py` at D886, D887, D892 is my list: accepted.
+- **Running:** A D891 own environment, then the look in Assetto. B D893 light. C D892 the freeze, stutter, lag when moving. E D895 the places, and the floor made light. O D894 the protos (his 06:50: the concrete, solarpunk), then "one changed place put in anew". P D896: Assetto, first the land of 12-24 with one command, then the writer on today's world. **When D896 first is green: ring LIB, who asks him for the moment; the game opens on his screen.**
+- **His 06:11, 06:51:** smooth flying in ours first; then the whole world into Assetto at once, a mod of ours only if a figure asks (`loop/map_whole_world_in_assetto_2026-12-26.md`).
+- **A world that stays open** (D890): later looks 3 s; command on the board 06:47. Slots are taken by chance: ring the others off when his build waits.
 - **His 02:20:** "keep optimizing, it needs to be perfect": the moving eye is what is left (`loop/map_hub_moving_eye_2026-12-26.md`).
 - **An install waits only for his builder and Assetto Corsa to be closed;** ROB RUN may stay open, the timing comes after (LIB's `loop/change_d876_install_now_2026-12-26.md`).
 - **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines on every object. **Waits for him:** the wind by ear, the popping by eye.
