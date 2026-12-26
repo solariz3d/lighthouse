@@ -404,6 +404,9 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/benches/world/green-jump/bench.json` (L403): the card: does one plant change in one frame as the camera draws away. `run.js`: the
   flight and its figures, one plant at a time.
 - `consonance/benches/world/green-jump/check.test.js` (L403): its check on the stand-in hub.
+- `consonance/benches/world/on-off/bench.json` (L765): the card: a part of the hub switched on and off in one opening, is it the same picture and what does the page save.
+- `consonance/benches/world/on-off/run.js` (L765): `onOff`: frames flown with the part on, then one stopped moment drawn on, off, off again and with a fault planted; the page timed by turns; `--profile` by function.
+- `consonance/benches/world/on-off/check.test.js` (L765): its check on a stand-in hub, one test for each variation.
 - `consonance/benches/world/map-stills/standin.js` (L403): the made-up car the stills are taken of.
 - `consonance/benches/world/map-stills/same.js` (L404): two checkouts, the same views, pixel for pixel: the held clock, the flight, the arithmetic,
   the kept pictures.
