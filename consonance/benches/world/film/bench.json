@@ -65,6 +65,10 @@
       "what": "noon, low, dusk, night (these four are in December), or a moment, 2026-06-21T10:30: where the film begins",
       "default": "noon"
     },
+    "air": {
+      "what": "the wind that moves the green, km/h and the bearing it comes from: 12, or 8-16 from 250. Left out: calm, as the hub opens. Not with idle or twice",
+      "default": ""
+    },
     "areas": {
       "what": "which areas are loaded: all; near; or names, with commas. Far quicker where few are needed",
       "default": "near"
@@ -87,7 +91,7 @@
   "notes": [
     "Two films of one shot, before a change and after it, in numbers and a map of where they blink, over a part of the picture alone: node consonance/benches/world/film/jumps.js <frames folder> <frames folder> --crop x,y,w,h --map out.png. No browser.",
     "The page's Date.now and the time each area's tick is given go forward by one picture's worth and then stand until it is taken, so the film is even however slow the machine. It says nothing about how smooth the world runs: that is frame-times.",
-    "What goes by the card's own clock (steam, water, a cinema's picture) or by performance.now runs on at the machine's pace and will look wrong here.",
+    "The shaders' clock (steam, water, leaves) goes by the film as well. What goes by performance.now runs on at the machine's pace and will look wrong here. With idle and twice the shaders' clock is not stepped.",
     "With idle and without changes the clock is held at one moment, so the sun and its shadows never step: a film of that kind says nothing about shadows that jump. Two frames are drawn for each picture, so work the hub spreads over many frames takes some three times as long in the film as in the hub. It takes a heavy-run slot by itself. Some 5 pictures a second: ten seconds at 20 take a minute or so."
   ],
   "variations": [
