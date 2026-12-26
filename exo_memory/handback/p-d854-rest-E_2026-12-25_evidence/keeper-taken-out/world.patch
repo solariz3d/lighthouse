@@ -1,0 +1,31 @@
+diff --git a/app/home/world/world.js b/app/home/world/world.js
+index a3a9c897..a05f31b5 100644
+--- a/app/home/world/world.js
++++ b/app/home/world/world.js
+@@ -53,6 +53,7 @@ import './idlecam.js';     // L365 B: their director
+ import { createIdleView } from './idleview.js';   // the same shots one by one, from a button in Settings
+ import './orbit.js';       // the left-drag orbit's state: it rests where left, and goes home before a car change
+ import { createWalk } from './walk/walk.js';   // on foot round the hub, from a button on Drive
++import { writeShaders } from './shaderkeep.js';   // the opening's shaders, built once more at its end so the browser's store has them for the next
+ import { createRecord } from './walk/record.js';   // how long the hub's frames were, and what the long ones were doing, written to a file
+ import { createSender } from './upload.js';       // a car's big pictures sent to the card a piece a frame
+ import { makeHand } from './sound/hand.js';   // the cars' sound: his hand on the one he stands at
+@@ -220,6 +221,7 @@ class T180World extends HTMLElement {
+     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+     await this._step('renderer.init', () => renderer.init()); offsetsFor(renderer); renderer.compileYieldInterval = COMPILE_OPENING_MS;
+     const pool = renderer.backend && renderer.backend.isWebGPUBackend ? poolSmall(renderer.backend.device) : null;   // before the first buffer is made (cardpool.js)
++    const shaders = renderer.backend && renderer.backend.isWebGPUBackend ? writeShaders(renderer.backend.device) : null;
+     const bc = (() => { try { return renderer.hasFeature('texture-compression-bc'); } catch (e) { return false; } })();
+     W.bc = bc; W.backend = renderer.backend && renderer.backend.isWebGPUBackend ? 'webgpu' : 'webgl2';
+     const done = () => (renderer.backend.device ? renderer.backend.device.queue.onSubmittedWorkDone() : Promise.resolve());
+@@ -841,6 +843,10 @@ class T180World extends HTMLElement {
+     W.looksWarm = theme.warm();   // every look made ready in the idle time after the open (the world's own: og.js warm)
+     W.sharpDone = sharpen();   // (a car chosen while the hub opened)
+     W.restDone = Promise.resolve();   // every car stands already
++    // the opening's shaders once more, when nothing else is being built: every place outside stands, or there is none. A hub closed before that leaves the store as it was
++    if (shaders) { W.drawnWhole.then(() => shaders.stop()); const { device, parameters: { powerPreference, requiredLimits } } = renderer.backend, alive = () => !this._disposed;
++      const open = async () => (await navigator.gpu.requestAdapter({ powerPreference, featureLevel: 'compatibility' })).requestDevice({ requiredFeatures: [...device.features], requiredLimits });   // as three asked for its own: the store tells devices apart by it
++      W.shadersKept = W.drawnWhole.then(async () => { while (alive() && theme.landIn && !theme.landIn()) await new Promise((r) => setTimeout(r, 1000)); return alive() ? shaders.again(open, { alive }) : null; }).catch((e) => { console.warn(`the opening's shaders are not kept for the next: ${(e && e.message) || e}`); return null; }); }
+     // the hub's own groups never move once the load is whole (found in flight, with the clock run through a day): three's walk passes them by.
+     // The cars' groups, the lights and the camera are left to it
+     const opened = () => { for (const c of scene.children) if (/^hub-/.test(c.name)) freeze(c); whole = true; if (farCars) farCars.start(); const t = setTimeout(drawnDone, 1000); this._cleanup.push(() => clearTimeout(t)); };

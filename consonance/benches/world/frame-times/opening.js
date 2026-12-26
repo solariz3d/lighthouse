@@ -216,14 +216,14 @@ const busy = (a, b) => { const sum = (l, k) => l.reduce((s, c) => s + (k ? c.tim
 const SLICE = 8e6;   // letters of a record in one answer
 async function record({ openHub, root, inputs, folder, planted = null, port = 0, stay = false }) {
   const [w, h] = inputs.window.split('x').map(Number), note = {}, cpus = os.cpus(); let cdp = null;
-  const hub = await openHub({ root, port, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: RECORDER, flags: folder ? ['--user-data-dir=' + folder] : [],
+  const hub = await openHub({ root, port, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: RECORDER, flags: [...(folder ? ['--user-data-dir=' + folder] : []), ...String(inputs.browser || '').split(' ').filter(Boolean)],
     before: async (page) => { cdp = await page.createCDPSession(); await serve(cdp, root, planted, note); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start'); if (inputs['opening-cpu'] === 'yes') await page.tracing.start({ categories: ['-*', 'disabled-by-default-devtools.timeline', '__metadata'] }); } });
   const load = busy(cpus, os.cpus());
   try {
     // the record of a hub with real cars is too large for one answer: written out in the page and fetched a slice at a time
-    const long = await hub.page.evaluate(async (areas) => { const D = window.__desert; if (areas && D && D.areas && D.areas.settled) await D.areas.settled(); const end = performance.now(), R = window.__opening;
+    const long = await hub.page.evaluate(async (areas) => { const D = window.__desert; if (areas && D && D.areas && D.areas.settled) await D.areas.settled(); const end = performance.now(), R = window.__opening; if (areas && window.__W && window.__W.shadersKept) R.kept = await window.__W.shadersKept;
       const files = performance.getEntriesByType('resource').map((e) => ({ name: e.name, from: e.startTime, to: e.responseEnd, bytes: e.decodedBodySize }));
-      window.__record = JSON.stringify({ spans: R.spans, sends: R.sends, frames: R.frames, areas: R.areas, beacon: R.beacon, files, opened: window.__openMs, end, planted: window.__planted, origin: performance.timeOrigin, buffers: R.buffers, made: names() }); return window.__record.length;
+      window.__record = JSON.stringify({ kept: R.kept, keptBy: performance.now(), spans: R.spans, sends: R.sends, frames: R.frames, areas: R.areas, beacon: R.beacon, files, opened: window.__openMs, end, planted: window.__planted, origin: performance.timeOrigin, buffers: R.buffers, made: names() }); return window.__record.length;
       function names() { const out = {}, S = window.__W.scene; if (S && S.traverse) S.traverse((o) => { for (const m of [].concat(o.material || [])) { if (out[m.id]) continue; const p = []; for (let x = o; x; x = x.parent) if (x.name) p.unshift(x.name); out[m.id] = p.slice(-2).join('/') || m.name || m.type; } }); return out; }
     }, inputs.until !== 'open' && !(planted && !/^areas\//.test(planted.name)));
     let text = ''; for (let i = 0; i < long; i += SLICE) text += await hub.page.evaluate((a, b) => window.__record.slice(a, b), i, i + SLICE); const R = JSON.parse(text);
@@ -247,6 +247,7 @@ async function opening({ openHub, root, inputs, out, log }) {
   const planted = plantOf(inputs.plant), rows = [], times = Number(inputs.times || 1), save = (files) => fs.writeFileSync(path.join(out, 'opening.json'), JSON.stringify({ settings: inputs, rows, files }, null, 1));   // after every opening: a later fault never costs the ones already taken
   for (let k = 0; k < times; k++) { const folder = path.join(out, 'browser-' + (k + 1)); fs.rmSync(folder, { recursive: true, force: true }); let port = 0;   // the second opening at the first one's address: only there does the browser find what it kept
     try { for (const which of inputs.second === 'no' ? ['first'] : ['first', 'second']) {
+      if (which === 'second' && inputs.lost === 'desert') fs.rmSync(path.join(folder, 'Default', 'File System'), { recursive: true });   // as a new build finds it: the browser's shaders there, the kept desert of no use
       const rec = await record({ openHub, root, inputs, folder, port, stay: which === 'first' && inputs.until === 'open' && inputs.second !== 'no' }), sheet = sheetOf(rec);   // (a first opening closed early leaves the second no kept desert, and few shaders)
       port = rec.port; rows.push({ round: k + 1, which, sheet, errors: rec.errors }); save();
       if (inputs.keep === 'yes') fs.writeFileSync(path.join(out, `record_${k + 1}_${which}.json`), JSON.stringify(rec));
