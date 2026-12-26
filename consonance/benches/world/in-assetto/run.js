@@ -25,7 +25,7 @@ async function run({ inputs: i, out, log }) {
   if (yes(i['put-back'], 'put-back')) return (await V.endEarlier(visits, log)) ? 0 : 1;
   if (i.list ? i.track || i.stops : !i.track || !i.stops) throw V.refuse('say --track <folder> and --stops <list>, or --list <list of folders>, or --put-back yes');
   if (!['yes', 'no', 'plan'].includes(i.open)) throw V.refuse('open is yes, no or plan');
-  const limit = number(i['visit-limit'], 'visit-limit', 1, L.MOST_MIN) * 60; let parts = null;
+  const limit = number(i['visit-limit'], 'visit-limit', 1, L.MOST_MIN) * 60, sheet = i.sheet + '.html'; if (!/^[a-z0-9-]+$/.test(i.sheet)) throw V.refuse('sheet is a bare name, of small letters, digits and -; got ' + i.sheet); let parts = null;
   if (i.list) { if (yes(i['keep-track'], 'keep-track')) throw V.refuse('keep-track is for one folder, not for a list'); parts = L.partsOf(i.list, (p) => specOf({ ...i, ...p })); log(L.planOf(parts, limit).join('\n')); if (i.open === 'plan') return parts.every((p) => p.spec) && L.totalOf(parts).most <= limit ? 0 : 1; }
   else if (i.open === 'plan') throw V.refuse('open plan is for a list');
   const place = { game: i.game || findGame(), exe: programOf(i.program), docs: i.documents || path.join(os.homedir(), 'Documents', 'Assetto Corsa'), visits, open: i.open === 'yes', keepTrack: yes(i['keep-track'], 'keep-track'), steam: yes(i.steam, 'steam'), log };
@@ -35,7 +35,7 @@ async function run({ inputs: i, out, log }) {
     log('kept by the visit: ' + r.dir); const last = r.runs[r.runs.length - 1]; return { r, ok: r.back.ok && !r.back.strays.length && (!last || last.how === 'whole'), telling: Object.entries(logs).flatMap(([f, t]) => tellingLines(t, r.track, 12).map((x) => f + ': ' + x)) };
   };
   if (!parts) return (await one(specOf(i), out)).ok ? 0 : 1;
-  const end = await L.runList({ parts, limit, out, log, one }); log('\n' + parts.map((p) => p.name.padEnd(22) + ' ' + p.state + (p.why ? ': ' + p.why : '')).join('\n') + '\nthe sheet: ' + path.join(out, 'sheet.html')); return end.ok ? 0 : 1;
+  const end = await L.runList({ parts, limit, out, sheet, log, one }); log('\n' + parts.map((p) => p.name.padEnd(22) + ' ' + p.state + (p.why ? ': ' + p.why : '')).join('\n') + '\nthe sheet: ' + path.join(out, sheet)); return end.ok ? 0 : 1;
 }
 /** the station holds nothing of a visit; whether an earlier one is still open is asked by the visit itself */
 const leftIn = () => [];

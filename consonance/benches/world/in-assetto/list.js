@@ -42,8 +42,8 @@ function planOf(parts, limit) {
 const STATE = { whole: 'gone through', hang: 'hung', closed: 'crashed', byhand: 'closed by hand', stopped: 'too slow', late: 'out of time', quick: 'ended at once' };
 
 /** goes through the parts. `one(spec, folder, more)` is a single visit: { r, ok, telling }. After each part the sheet is written anew, so a visit that is stopped leaves what it had */
-async function runList({ parts, limit, out, log, one, now = Date.now }) {
-  const t = totalOf(parts), end = now() + limit * 1000; let halt = null; const write = () => { fs.writeFileSync(path.join(out, 'visit.json'), JSON.stringify(parts.map(({ spec, ...p }) => ({ ...p, track: spec && spec.track, hour: spec && spec.hour })), null, 1)); fs.writeFileSync(path.join(out, 'sheet.html'), pageOf(parts)); };
+async function runList({ parts, limit, out, sheet, log, one, now = Date.now }) {
+  const t = totalOf(parts), end = now() + limit * 1000; let halt = null; const write = () => { fs.writeFileSync(path.join(out, 'visit.json'), JSON.stringify(parts.map(({ spec, ...p }) => ({ ...p, track: spec && spec.track, hour: spec && spec.hour })), null, 1)); fs.writeFileSync(path.join(out, sheet), pageOf(parts)); };
   if (!parts.some((p) => p.spec)) throw V.refuse('none of the parts can be opened: ' + parts.map((p) => p.name + ': ' + p.why).join('; ')); if (t.most > limit) throw V.refuse(`with every limit reached it takes ${min(t.most)}, and the visit may take ${min(limit)}: the last ones could lose their turn`);
   write();
   for (const p of parts) {

@@ -1,5 +1,5 @@
 {
-  "use_when": "You want one track folder, or a list of them, opened in Assetto Corsa by itself: does it load, how long, frame times, memory and pictures from set stops, at any hour, everything put back.",
+  "use_when": "You want one track folder, or a list of them, opened in Assetto Corsa by itself: loading, frame times, memory, pictures, at any hour; all put back.",
   "words": [
     "run a track in Assetto Corsa and read the frame time",
     "open our world or track in the game and take pictures from the air",
@@ -31,9 +31,10 @@
     "load-limit": { "what": "seconds to the first picture before it counts as hung and is closed", "default": "360" },
     "tour-limit": { "what": "seconds from the first picture to the end", "default": "300" },
     "visit-limit": { "what": "minutes for a whole list, at most 85, for a hold on the machine lapses after 90. A list that could take longer with every limit reached is refused", "default": "60" },
+    "sheet": { "what": "the name of the page a list's results go on", "default": "sheet" },
     "steam": { "what": "no: do not ask that Steam is running (a pretend game needs none)", "default": "yes", "values": ["yes", "no"] }
   },
-  "out": "visit.txt: seconds to load, the most memory, the hour the game had, a line a stop (frames a second; mean, 95th, 99th and worst ms; the picture), the car's trembling, the telling lines of the game's and the patch's logs, and whether every file is back. Beside it visit.json and pictures. The copies of what was kept stay in the visit's own folder. Of a list: sheet.html (a table with a row a part, and every picture with its figures), visit.json, and a folder a part with its own visit.txt and pictures; written anew after each part.",
+  "out": "visit.txt: seconds to load, the most memory, the hour the game had, a line a stop (frames a second; mean, 95th, 99th and worst ms; the picture), the car's trembling, the telling lines of the game's and the patch's logs, and whether every file is back. Beside it visit.json and pictures. The copies of what was kept stay in the visit's own folder. Of a list: the sheet, a page (a table with a row a part, and every picture with its figures), visit.json, and a folder a part with its own visit.txt and pictures; written anew after each part.",
   "reset": "Nothing is kept in the station. The visit puts every file back itself; if it is stopped, its guard does; and --put-back yes does it by hand. It refuses while an earlier one is not put back.",
   "notes": [
     "It takes the screen while the game is open, so the person at it is told first. It refuses while a game, Content Manager or the builder is open, on a locked screen, or without Steam.",
