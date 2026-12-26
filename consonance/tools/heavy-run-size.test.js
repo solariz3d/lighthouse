@@ -4,8 +4,8 @@
 // of its own (heavy-run-log.test.js, world), where the rule was in force before the piece was given.
 const { test } = require('node:test');
 const assert = require('node:assert');
-const fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
-const { world, HELPER } = require('./heavy-run-log.test.js');
+const fs = require('node:fs'), path = require('node:path'), { spawn, spawnSync } = require('node:child_process');
+const { world, also, HELPER } = require('./heavy-run-log.test.js');
 const ruled = (o) => { const w = world(o); fs.writeFileSync(path.join(w.data, 'heavy-run.jsonl'), JSON.stringify({ at: new Date(500).toISOString(), rule: 1, ended: 'ok' }) + '\n'); return w; };
 const codes = (w, n, letter = 'A', flags = []) => Array.from({ length: n }, () => w.run(letter, flags).status);
 
@@ -45,4 +45,20 @@ test('three runs started at once: the third is refused when its turn comes', asy
   const w = ruled(), go = () => new Promise((res) => { const cp = spawn(process.execPath, [HELPER, '--run', '--on', 'none', '--cmd', 'x', '--', process.execPath, '-e', 'setTimeout(()=>{},1500)'], { env: { ...w.env('A'), CONSONANCE_HEAVY_SLOTS: '2' }, stdio: 'ignore', windowsHide: true }); cp.on('close', res); });
   assert.deepStrictEqual((await Promise.all([go(), go(), go()])).sort(), [0, 0, 6]);
   assert.deepStrictEqual(fs.readdirSync(w.data).filter((n) => /\.lock$/.test(n)), []);
+});
+
+test('a run counts for the piece it names, and its looks are its own', () => {
+  const w = also(ruled(), 'D2'), go = (cmd) => w.run('A', ['--cmd', cmd]).status;
+  assert.deepStrictEqual([go('A D1 look1'), go('A D1 look2'), go('A D1 look3')], [0, 0, 6]);
+  assert.deepStrictEqual([go('A D2 look1'), go('A look'), go('A D2 look3')], [0, 0, 6]);
+  assert.strictEqual(go('A D9 look'), 6, 'a name that is no piece of this seat is no way round');
+});
+test('a prove-it run is not refused for the looks of a check-it piece, nor counted among them', () => {
+  const w = also(also(ruled(), 'D2', { tier: 'prove it' }), 'D3'), go = (cmd) => w.run('A', ['--cmd', cmd]).status;
+  assert.deepStrictEqual([go('A D3 look1'), go('A D2 count'), go('A D2 count'), go('A D2 count'), go('A D3 look2'), go('A D2 count'), go('A D3 look3')], [0, 0, 0, 0, 0, 0, 6]);
+});
+test('a run at work for one piece is no look of another', async () => {
+  const w = also(ruled(), 'D2'); assert.strictEqual(w.run('A', ['--cmd', 'A D2 look1']).status, 0);
+  const cp = spawn(process.execPath, [HELPER, '--run', '--on', 'none', '--cmd', 'A D1 long', '--', process.execPath, '-e', 'console.log(1);setTimeout(()=>{},60000)'], { env: { ...w.env('A'), CONSONANCE_HEAVY_SLOTS: '2' }, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true });
+  try { await new Promise((res) => cp.stdout.once('data', res)); assert.strictEqual(w.run('A', ['--cmd', 'A D2 look2']).status, 0); } finally { const gone = new Promise((res) => cp.once('close', res)); spawnSync('taskkill', ['/T', '/F', '/PID', String(cp.pid)], { windowsHide: true }); await gone; }
 });

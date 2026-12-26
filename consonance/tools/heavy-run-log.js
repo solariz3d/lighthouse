@@ -10,10 +10,10 @@ const path = require('path');
 const LOG_NAME = 'heavy-run.jsonl';
 const LOOKS = 2;   // THE SIZE of a piece that is just do it or check it: one look before the change and one after it. One more with the fault named.
 
-/** Whose run this is: { seat, piece, tier, given } or { seat, why }. */
-function whose(pane, dataDir, room) {
+/** Whose run this is: { seat, piece, tier, given } or { seat, why }. cmd: its text, which may name the piece (../hooks/piece.js). */
+function whose(pane, dataDir, cmd, room) {
   try {
-    const P = require('../hooks/piece.js'), seat = P.letterOf(pane, dataDir), { packet, ...found } = P.pieceOf(seat, { dataDir, ...(room === undefined ? {} : { room }) });
+    const P = require('../hooks/piece.js'), seat = P.letterOf(pane, dataDir), { packet, ...found } = P.pieceOf(seat, { dataDir, cmd, ...(room === undefined ? {} : { room }) });
     return { seat: seat || 'terminal', ...found };
   } catch (e) { return { seat: '?', why: `not read: ${e.message}` }; }
 }
@@ -23,7 +23,8 @@ function read(dataDir) {
   return text.split('\n').flatMap((l) => { try { const r = JSON.parse(l); return r && r.at ? [r] : []; } catch (_) { return []; } });
 }
 
-/** THE RULE. Why this run may not go, as the two lines its seat is told; null: it goes. `beside`: runs of the seat that are at work now. A run that
+const OTHER = ' A run for another open piece of yours says so first: --cmd "<lap> <what>".';
+/** THE RULE. Why this run may not go, as the two lines its seat is told; null: it goes. `beside`: runs of this piece that are at work now. A run that
  * did not end well is not a look, nor is a --short one or a timing. */
 function refusal(me, { bug, short, timing, dataDir, env, beside = 0 }) {
   try {
@@ -31,8 +32,8 @@ function refusal(me, { bug, short, timing, dataDir, env, beside = 0 }) {
     const had = read(dataDir).filter((r) => r.piece === me.piece && r.seat === me.seat && r.ended === 'ok' && (r.lane === 'slot' || r.lane === 'alone') && !r.timing), n = had.length + beside;
     if (n < LOOKS || (n === LOOKS && bug)) return null;
     const what = `heavy-run: refused: ${me.piece} is "${me.tier}" and has had its ${n} runs (${[...had.map((r) => `"${r.cmd}"`), ...(beside ? [`${beside} at work now`] : [])].join(', ')}).`;
-    return n === LOOKS ? `${what}\nHand on what you have. If you saw a fault, name it and run once more: --run --bug "<what was seen>".`
-      : `${what}\nHand on what you have, and name in the hand-back what is still wrong.`;
+    return n === LOOKS ? `${what}\nHand on what you have. If you saw a fault, name it and run once more: --run --bug "<what was seen>".${OTHER}`
+      : `${what}\nHand on what you have, and name in the hand-back what is still wrong.${OTHER}`;
   } catch (_) { return null; }   // a rule that cannot read lets the run go
 }
 

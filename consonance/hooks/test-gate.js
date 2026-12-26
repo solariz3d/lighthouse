@@ -7,6 +7,7 @@
 // WHAT IT READS. The command, cut into its parts; a part that starts `node --test`, `node <x>.test.js`, `touched-tests.js` or `cargo test`. Text in
 // a heredoc or in quotes is not a part, and what goes through `heavy-run.js --run` is the queue's to judge. Which piece the seat is on, and whether
 // its size binds, come from piece.js, the same as the queue's: prove it, the lander, a piece given before the rule and a piece it cannot find go.
+// A seat with several pieces out names the one it tests, LAP=D941 in the command, as a run in the queue does at the head of its text; else it is the newest.
 // THE WAY ON: hand on; or BUG="<what was seen>" in the command ($env:BUG in PowerShell). Off: CONSONANCE_RUN_SIZE=off.
 // Refusals, and runs let by for a bug, are lines in <data>/heavy-run.jsonl. FAILS OPEN on any error of its own.
 'use strict';
@@ -25,15 +26,16 @@ function parts(command) {
 const isTest = (p) => !/heavy-run\.js\s+--run\b/.test(p) && (
   /^(?:\S*[\\/])?node(?:\.exe)?\s(?:.*\s)?(?:--test(?=\s|$)|\S*touched-tests\.js\b|(?!-)\S+\.test\.[cm]?js(?=\s|$))/i.test(p)
   || /^(?:\S*[\\/])?cargo(?:\.exe)?\s+(?:\+\S+\s+)?(?:test|nextest)(?=\s|$)/i.test(p)) && !/\s--check\s/.test(p);
-const bugIn = (command) => { const m = /(?:^|[\s;&(])(?:\$env:)?BUG\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"';&|]+))/i.exec(command); return m ? (m[1] || m[2] || m[3] || '').trim() : ''; };
+const saidIn = (name) => { const re = new RegExp(`(?:^|[\\s;&(])(?:\\$env:)?${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"';&|]+))`, 'i'); return (command) => { const m = re.exec(command); return m ? (m[1] || m[2] || m[3] || '').trim() : ''; }; };
+const bugIn = saidIn('BUG'), lapIn = saidIn('LAP');
 
 /** null: let it go in silence; { bug } let it go and write it down; { reason } refuse. */
 function decide(command, { pane, dataDir, room, env = process.env }) {
   if (!parts(command).some(isTest)) return null;
-  const P = require('./piece.js'), seat = P.letterOf(pane, dataDir), found = P.pieceOf(seat, { dataDir, room });
+  const P = require('./piece.js'), seat = P.letterOf(pane, dataDir), found = P.pieceOf(seat, { dataDir, room, cmd: lapIn(command) });
   if (!P.sized(found, seat, { dataDir, env })) return null;
   const bug = bugIn(command), who = { seat, piece: found.piece, tier: found.tier };
-  return bug ? { who, bug } : { who, reason: `test-gate: refused: ${found.piece} is "${found.tier}", so its tests run once, at Harmonia's landing.\nHand on what you have. If you saw a fault, name it in the command: BUG="<what was seen>" ${process.platform === 'win32' ? '($env:BUG = "..."; in PowerShell) ' : ''}before the run.` };
+  return bug ? { who, bug } : { who, reason: `test-gate: refused: ${found.piece} is "${found.tier}", so its tests run once, at Harmonia's landing.\nHand on what you have. If you saw a fault, name it in the command: BUG="<what was seen>" ${process.platform === 'win32' ? '($env:BUG = "..."; in PowerShell) ' : ''}before the run. A run for another open piece of yours says LAP=<lap> there.` };
 }
 
 function main() {
