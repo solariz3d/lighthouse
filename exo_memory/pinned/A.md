@@ -1,8 +1,9 @@
-# A's carry (written 2026-12-25 16:1x, D, D853; the older threads below are from 12-19 to 12-25)
+# A's carry (written 2026-12-25 19:0x, D, D855; the older threads below are from 12-19 to 12-25)
 
-Open the file before trusting a line here.
+Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines.
 
 ## Live threads
+- **D855 air, 12-25:** the fountain's jets are water from near, `a-d855-jets`: `…/p-d855-air-A_2026-12-25.md`. **The dust waits for his pick:** sheet `C:/consonance-scratch/a-d855-out/sheet/dust_sheet.jpg`, code `a-d855-dust` dec190d5, not to land before his word. If he takes it: the hub's own building needs it too (`hub/sun.js`, not mine), the desert's file is shared with Echo, and watch it drift. Owed as a bench: `beams.cjs` (where sun and shade alternate, no browser). The new jets' cost on the card is not measured.
 - **D853 far, 12-25:** `a-d853-far` b390acbb, on top of D851's stand: `…/p-d853-far-A_2026-12-25.md`. Left: mirrors blink over the solar roofs; the stand's white dot and dark roof line (look again, the line may have cured them). The notch bridge is NOT in the world. Blink counts: bench `film`, `jumps.js`; `cells.cjs` owed.
 - **D843 rock, 12-25:** my 03:06 bake buried the drift track; open again, baked with the canyon tops, `a-d843-drift` 0b843778: `…/p-d843-rock-A_2026-12-25.md`. `tools/land/offtracks.cjs` holds made rock off both tracks, and a bake that covers tar writes nothing. The south's dig comes on top of this land. `a-d843-out/part.cjs` bakes a window of the land in 20 s; owed as a bench.
 - **D836 works:** never rebuild farms or nuclear whole with `hub-assets.cjs`: set the one object in (`setin.cjs`, owed as a bench). The clip bench sees no lamps.
