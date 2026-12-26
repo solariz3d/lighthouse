@@ -1,25 +1,18 @@
-# B's carry (2026-12-25, 14:30, on D)
+# B's carry (2026-12-25, 18:15, on D)
 
-**D849 cdrive: code committed on `b-d849-cdrive` in `b-d799-hall-rec`, NOT handed on; D841 is inside it and gets no hand-on of its own.** Draft `handback/p-d849-cdrive-B_2026-12-25.md`.
-- **ON THE RING, in this order:** D846's two films, D848's picture, then (this branch checked out) `sh C:/consonance-scratch/b-d849-out/ring.sh` in the background: tests, mutants, the rehearsal; no real delete or move. Then the figures into the draft, the librarian reads `<data>/janitor-rehearsal.json`, hand_on.
-- D848's draft is on `b-d848-pool-rec`, D846's on `b-d846-shadows-rec`: switch this folder for each hand-back. The D841 lines below are replaced by this.
+**D846 shadows: GREEN, handed on, not joined.** `b-d846-shadows` b8018576; hand-back and three films: `handback/p-d846-shadows-B_2026-12-25.md`. To turn: how long a shadow creeps, `RAMP` in `outside/landdraw.js`; when a place's picture is taken, `due` in `kit/shadow.js`; the building's, `keep` in `hub/sun.js`.
+**D848 pool: GREEN, handed on, not joined.** `b-d848-pool` 2d4f041b; `handback/p-d848-pool-B_2026-12-25.md`. If he misses the shade on the spray: `sun` in `ring/jets.js`.
+**D849 cdrive: GREEN, written, NOT handed on: waits until the librarian has read `<data>/janitor-rehearsal.json`.** `b-d849-cdrive` in `b-d799-hall-rec`, D841 inside; `handback/p-d849-cdrive-B_2026-12-25.md`. Then `hand_on` with its absolute path.
+**NEXT: D852's probe, `C:/consonance-scratch/b-d852-out/probe.js <checkout> <out.json>`.**
 
-**D848 pool: half done, NOT handed on; waits for MAIN's ring (his hub is open).** `b-d848-pool` 7ba0bd08 in `b-d799-hall`; draft `handback/p-d848-pool-B_2026-12-25.md` on `b-d848-pool-rec` in `b-d799-hall-rec`. The bushes are proven and mended; the dark squares in the spray are not looked at.
-- **ON THE RING, in this order:** 1. D846's two films (switch both folders to the D846 branches first). 2. Back to the D848 branches, then `sh C:/consonance-scratch/b-d848-out/shot.sh C:/consonance-scratch/b-d848-out/now`. 3. D841's runs.
-- Squares gone in the picture: say so, change nothing. Still there: a softer edge for the spray only (`ringShade` in `ring/marble.js` is the stone's too) and shaded drops no darker than the sky behind them (`shade` in `ring/jets.js`).
+**D852 page: read, nothing built; the probe is written.** Packet `loop/packet_d852_page_2026-12-25.md`; code from 410c39f4 (`git switch -c b-d852-page`), 0.4 ms or it is no use.
+- The mirror's half is done already (`themes/og.js` turns `matrixWorldAutoUpdate` off round its draw). Left: the frame's own walk, 12.7 %, and what is in view, 6.0 %.
+- **Part 1 is mostly built already:** `still.js` freezes the land, the building, the roads and every place without a tick; a place that ticks is frozen only by its row in MOVES (`areas/index.js`). So count first who is still walked: the probe.
+- If a walk of its own is wanted: compare each object's place, turn and size with those last worked out; three's `updateMatrix` marks all as moved every frame.
+- `unchanged.js` was another idea (skipping the redraw) and saved nothing at the hub on L.
 
 **D847 steer: GREEN, handed on, not joined.** `b-d847-steer` affd08e3; `handback/p-d847-steer-B_2026-12-25.md`. Classic, Modern and Active are out of the hub; D839 and its one opening of the game are withdrawn (his 13:55).
 Gates green 14:1x; both folders are back on D846. His word on the installed build, without D846: the popping is much better, "still happens like 15-25% the orignal amount".
-
-**D846 shadows: code committed, NOT handed on; waits for MAIN's ring (his hub is open).** `b-d846-shadows` b8018576 in `b-d799-hall`; draft `handback/p-d846-shadows-B_2026-12-25.md` on `b-d846-shadows-rec`.
-- On the ring: `sh C:/consonance-scratch/b-d846-out/go.sh <checkout> <out> "the reactors behind the hub" <a git folder to stand in>`, twice: `b-d846-out/before` (the base) into `noon-before`, `b-d799-hall` into `noon-after`; about 3 minutes each. Then the figures into the draft, a look at the films, Alpha's "D846 CAUSES" on the board, hand_on.
-- **The mark: no jump left in a shot.** His 15-25% is an estimate, on 1e42c2bf, without this mend or Alpha's. In both films look also for the rock's picture sharpening or changing, not only its shadow: he says canyon textures (`loop/update_d846_what_is_left_2026-12-25.md`). Tell Alpha what is seen.
-- What to turn if he speaks: how long a shadow takes to creep, `RAMP` in `outside/landdraw.js`; when a place's own picture is taken, `due` in `kit/shadow.js`; the building's, `keep` in `hub/sun.js`.
-
-**D841 archive: code committed, NOT handed on; waits for MAIN's ring after the build.** `b-d841-archive` 49e6101f1 in `b-d799-hall-rec`. On the ring: `git switch b-d841-archive`, then `sh C:/consonance-scratch/b-d841-out/all.sh` in the background (tests, 34 mutants in three runs, two dry runs). No hand-back written yet; what goes in it:
-- Nothing went over since 11-29: no script calls the seal, and it refuses a folder with no LAP.json (2 of about 720 have one). Logs (class b): last moved 11-12; Claude Code now names its temp folders by a code, and `ROOM_PROJECT` in `janitor.js` looks for "consonance".
-- BRIEF wrong in part: of 239 GB of ours on C: about 180 are git worktrees (380 folders), which the packet rules out. `worktrees_dirs` in his config does not name `C:\consonance-scratch`. The first dry run is `b-d841-out/dry.json`; the second in `all.sh` measures it with that folder named.
-- 3 days for builds and laps alike. The low-space line goes to `janitor.jsonl`: the janitor has no way onto the board.
 
 **D837 stops: GREEN, handed on, not joined.** `b-d837-stops` in `b-d799-hall`; `handback/p-d837-stops-B_2026-12-25.md`; sheet `C:/consonance-scratch/b-d837-out/clips.jpg`. What to turn if he speaks:
 - The shade's posts: every third line, `k += 3` in `drift_paddock/index.js`. The drive-in's sign: `board` in `cinema/index.js`.
