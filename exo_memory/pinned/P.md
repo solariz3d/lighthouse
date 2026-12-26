@@ -2,7 +2,7 @@
 
 - D924: ONE world, `Z:/consonance/p-d924/w1` (look, light), in the ONE list `C:/consonance-scratch/a-d919-out/visit.json`; NOT yet opened, HE names the moment. Command: head of `p-d919-night-A_2026-12-26.md`. State: `p-d924-welldam-P_2026-12-26.md`. Stopped half way: `bench.js use in-assetto --put-back yes`, from `a-d805-join-rec`.
 - T-180 `p-d924-well` 823dcaa6. Keep `Z:/consonance/p-d924`, `p-d920`, `p-d896` until the visit. Write again: `full.sh` in the D924 evidence. Rails are dark in shade.
-- NOW: D933, HALO one piece with its road: T-180 `p-d933-halo` in `C:/consonance-scratch/p-d805-yard`, `hub/roads_yards.js`, YARDS a row a place; cameras `p-d933-eyes.txt`, picture `p-d933-shot.sh`.
+- NOW, go straight on: D933, HALO one piece with its road. Read `C:/consonance-scratch/p-d933-out/STATE.md` first: what is done, what is next. Packet `packet_d933_halo_2026-12-26.md`.
 - INSTALLED 12-25 06:55 and on GitHub: the listening place, the Ears, the Well (O's, my light and lines in it), the gooseneck and the south loop's end as one piece, yellow middle lines.
 - OPEN, junctions, his yes 05:52 and 06:16: T-180 `p-l406-meet2` e4151175: the town's fork (`hub/roads_island.js`), the mountain road, the west valley. A new one is a row in `MEETS` or `ISLANDS`. The place first (`research/where_a_road_belongs_2026-12-25.md`), then a real one (`other_ways_roads_meet_2026-12-25.md`). See it without a browser: `p-l406-out/meet/plan.cjs`.
 - OPEN, the car list: `p-l406-carlist` ecd88ade. Modern and Active are refused at the start until one saved setup has been seen: `launch.rs` resolve. Not tried in the game.
