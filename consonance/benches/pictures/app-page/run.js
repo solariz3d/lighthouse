@@ -61,12 +61,12 @@ function carsOf(game, want) {
     const fd = fs.openSync(p, 'r'); try { const all = fs.fstatSync(fd).size, from = Number(q.get('from')), b = Buffer.alloc(16 + Math.max(0, Math.min(Number(q.get('len')), all - from))); Buffer.from('\0T180pc\0', 'latin1').copy(b); b.writeBigUInt64LE(BigInt(all), 8); fs.readSync(fd, b, 16, b.length - 16, from); return b; } finally { fs.closeSync(fd); } };
 }
 
-function serve(root, game) {
+function serve(root, game, change = null) {   // change(url, bytes) -> bytes: a file as it is served, never on disk
   const srv = http.createServer((q, s) => {
     let p; try { p = path.normalize(path.join(root, decodeURIComponent(q.url.split('?')[0]))); } catch (e) { s.writeHead(400); s.end(); return; }
     if (game && q.url.startsWith('/__game/')) { const u = new URL(q.url, 'http://x'), b = game(u.pathname.slice(8), u.searchParams); s.writeHead(b === null ? 403 : 200, { 'cache-control': 'no-store' }); s.end(b === null ? '' : b); return; }
     if (!p.startsWith(root + path.sep)) { s.writeHead(403); s.end(); return; }
-    fs.readFile(p, (e, b) => { if (e) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); s.end(b); });
+    fs.readFile(p, (e, b) => { if (e) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); s.end(change ? change(q.url.split('?')[0], b) : b); });
   });
   return new Promise((ok, no) => { srv.once('error', no); srv.listen(0, '127.0.0.1', () => ok(srv)); });
 }
@@ -123,4 +123,4 @@ async function run({ inputs, out, log }) {
   }
   return good ? 0 : 1;
 }
-module.exports = { run, stepsOf, sizesOf, leftIn: () => [] };
+module.exports = { run, stepsOf, sizesOf, serve, gameCars, carsOf, leftIn: () => [] };
