@@ -11,7 +11,8 @@
 const path = require('path'), fs = require('fs'), T = require('./tour.js'), { openHub } = require('../../lib/hubworld.js');
 const a = process.argv, arg = (n, d = '') => { const i = a.indexOf('--' + n); return i < 0 ? d : a[i + 1]; }, nap = (ms) => new Promise((r) => setTimeout(r, ms));
 const VIEW = { id: 'view', file: '/world/world.js', from: 'const ip = view.on() ? view.frame(dt)', to: 'window.__view = view; const ip = view.on() ? ((p) => p && ({ ...p, fov: p.fov * (window.__wide || 1) }))(view.frame(window.__step === undefined ? dt : window.__step))' };
-const IN = async (words) => { const S = words ? await import('/app/home/world/outside/seen.js') : null, W = window.__W, R = W.renderer, K = R.backend, cam = W.camera, scene = W.scene, desert = scene.getObjectByName('desert'); if (W.held) W.held.on(false);
+const IN = async (words) => { const S = words ? await import('/app/home/world/outside/seen.js') : null, W = window.__W, R = W.renderer, K = R.backend, cam = W.camera, scene = W.scene, desert = scene.getObjectByName('desert'); if (W.held) W.held.on(false); if (W.replay) W.replay.on(false);   // a thing played again from its record goes past the draw that is counted here
+ 
   const under = (o, p) => { for (let q = o; q; q = q.parent) if (q === p) return true; return false; }, names = (o) => { const l = []; for (let p = o; p && p !== scene; p = p.parent) if (p.name) l.push(p.name); return l.join(' < '); };
   const LAND = /^desert-land/, thin = (m) => m.transparent || m.alphaTest > 0 || m.alphaToCoverage || m.alphaHash || m.maskNode || m.vertexNode || m.opacityNode, partOf = (o, n) => (!under(o, desert) ? 'hub' : LAND.test(o.name) || /desert-land/.test(n) ? 'land' : /road/.test(n) ? 'roads' : /wild-/.test(n) ? 'plants' : 'places');
   let mode = 'all', asking = false, ctx = null, rows = null, solid = new Set(), step = null;
