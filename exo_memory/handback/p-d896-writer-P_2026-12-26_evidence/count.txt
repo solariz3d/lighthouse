@@ -1,0 +1,327 @@
+heavy-run: WARNING: C:\ has 47.9 GB free, under 50 GB; run node consonance/tools/janitor.js
+heavy-run: waiting on 4a000000 pid 10308 (R D899 the whole suite of the installed build, once, since 2026-12-26T15:04:18.271Z) and 4a000000 pid 13688 (a world to stand, r-d898-try, since 2026-12-26T15:06:40.524Z) — all 2 slots are held
+heavy-run: waiting on 4a000000 pid 10308 (R D899 the whole suite of the installed build, once, since 2026-12-26T15:04:18.271Z) and c88002b1 pid 34188 (O D904 the real program, a .blend, since 2026-12-26T15:07:31.680Z) — all 2 slots are held
+heavy-run: waiting on 4a000000 pid 10308 (R D899 the whole suite of the installed build, once, since 2026-12-26T15:04:18.271Z) and 6fe15f0a pid 25924 (A D903 three page tests, 1 min, since 2026-12-26T15:08:42.163Z) — all 2 slots are held
+heavy-run: waiting on 4a000000 pid 10308 (R D899 the whole suite of the installed build, once, since 2026-12-26T15:04:18.271Z) and 6fe15f0a pid 25924 (A D903 three page tests, 1 min, since 2026-12-26T15:08:42.163Z) — all 2 slots are held
+heavy-run: waiting on 4a000000 pid 10308 (R D899 the whole suite of the installed build, once, since 2026-12-26T15:04:18.271Z) and 6fe15f0a pid 33456 (A D903 two page tests again, one by one, 2 min, since 2026-12-26T15:10:36.764Z) — all 2 slots are held
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+ground.kn5: 1028.4 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near      0 meshes        0 triangles, 
+   far       0 meshes        0 triangles, 
+   hit     2480 meshes 21011591 triangles, 0 to 0 m
+hub.kn5: 501.8 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near    164 meshes  2579690 triangles, 0 to 706 m
+   far     164 meshes  2579690 triangles, 600 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_0.kn5: 312.3 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 24483
+   near    406 meshes  7603090 triangles, 0 to 20000 m
+   far     261 meshes  2290944 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_1.kn5: 187.2 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 23341
+   near    254 meshes  4460544 triangles, 0 to 20000 m
+   far     139 meshes  1317632 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_2.kn5: 405.3 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 32707
+   near    525 meshes  9934848 triangles, 0 to 4737 m
+   far     297 meshes  2996736 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_3.kn5: 269.1 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 22173
+   near    355 meshes  6386330 triangles, 0 to 20000 m
+   far     233 meshes  1991168 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_4.kn5: 355.3 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 28972
+   near    437 meshes  8667648 triangles, 0 to 20000 m
+   far     289 meshes  2679808 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_5.kn5: 335.6 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 32448
+   near    431 meshes  8007759 triangles, 0 to 20000 m
+   far     266 meshes  2451968 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_6.kn5: 194.0 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 31366
+   near    264 meshes  4612608 triangles, 0 to 20000 m
+   far     113 meshes  1302272 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+land_7.kn5: 141.4 MB, 1 pictures 0.0 MB, 3 materials (ksPerPixel); most points in a mesh 32456
+   near    192 meshes  3446784 triangles, 0 to 20000 m
+   far     111 meshes  1010432 triangles, 488 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_base.kn5: 35.5 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     22 meshes   637081 triangles, 0 to 2665 m
+   far       1 meshes    19595 triangles, 1500 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_breakers.kn5: 12.8 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      8 meshes    86436 triangles, 0 to 454 m
+   far       1 meshes     6290 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_cable_ferry.kn5: 3.3 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      2 meshes    18296 triangles, 0 to 522 m
+   far       1 meshes     5092 triangles, 520 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_cave.kn5: 56.0 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     25 meshes   874750 triangles, 0 to 985 m
+   far       9 meshes   383397 triangles, 700 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_cinema.kn5: 5.4 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32767
+   near      4 meshes    35462 triangles, 0 to 516 m
+   far       1 meshes     5546 triangles, 480 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_circuit_bridge.kn5: 0.9 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 15396
+   near      1 meshes     7698 triangles, 0 to 901 m
+   far       1 meshes     1964 triangles, 900 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_circuit_needle.kn5: 0.9 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 14164
+   near      1 meshes    24700 triangles, 0 to 801 m
+   far       1 meshes     1964 triangles, 800 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_circuit_pits.kn5: 34.8 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near     23 meshes   253196 triangles, 0 to 1230 m
+   far       1 meshes      972 triangles, 1100 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_circuit_view.kn5: 2.9 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      2 meshes    20448 triangles, 0 to 423 m
+   far       1 meshes      304 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_cliffs.kn5: 28.7 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     16 meshes   523820 triangles, 0 to 586 m
+   far       2 meshes    50279 triangles, 524 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_dam.kn5: 68.4 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     41 meshes  1170494 triangles, 0 to 2451 m
+   far       2 meshes    41491 triangles, 1150 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_dishes.kn5: 10.9 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      7 meshes    67400 triangles, 0 to 498 m
+   far       2 meshes    11068 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_drift.kn5: 12.0 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near      8 meshes   145926 triangles, 0 to 20000 m
+   far       0 meshes        0 triangles, 
+   hit       0 meshes        0 triangles, 
+place_drift_hall.kn5: 4.3 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near      2 meshes   125216 triangles, 0 to 712 m
+   far       1 meshes    24770 triangles, 620 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_drift_paddock.kn5: 1.8 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      2 meshes    13082 triangles, 0 to 426 m
+   far       1 meshes      110 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_ears.kn5: 7.1 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      4 meshes    58292 triangles, 0 to 489 m
+   far       1 meshes    10890 triangles, 460 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_farms.kn5: 852.3 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near    508 meshes  6886644 triangles, 0 to 1573 m
+   far      52 meshes   949536 triangles, 760 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_first_line.kn5: 0.8 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 12624
+   near      1 meshes     4208 triangles, 0 to 421 m
+   far       1 meshes     1436 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_garden.kn5: 14.5 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      9 meshes    90292 triangles, 0 to 388 m
+   far       2 meshes    14796 triangles, 380 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_gaseast.kn5: 20.9 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near     13 meshes   131584 triangles, 0 to 455 m
+   far       2 meshes    19684 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_gastown.kn5: 8.5 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      5 meshes    54080 triangles, 0 to 434 m
+   far       1 meshes     7452 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_gaswest.kn5: 23.0 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near     14 meshes   142016 triangles, 0 to 484 m
+   far       3 meshes    24744 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_goose_boat.kn5: 3.1 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      2 meshes    18038 triangles, 0 to 426 m
+   far       1 meshes     4724 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_goose_gate.kn5: 2.5 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      2 meshes    13116 triangles, 0 to 421 m
+   far       1 meshes     5392 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_goose_plane.kn5: 2.9 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      2 meshes    16560 triangles, 0 to 485 m
+   far       1 meshes     4692 triangles, 480 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_grandstand.kn5: 120.2 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     78 meshes  1268459 triangles, 0 to 3995 m
+   far       1 meshes    18320 triangles, 1300 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_hidden.kn5: 6.8 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near      5 meshes    87310 triangles, 0 to 1500 m
+   far       0 meshes        0 triangles, 
+   hit       0 meshes        0 triangles, 
+place_lines.kn5: 53.7 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     34 meshes   872460 triangles, 0 to 20000 m
+   far       0 meshes        0 triangles, 
+   hit       0 meshes        0 triangles, 
+place_listening.kn5: 0.3 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 6816
+   near      1 meshes     2272 triangles, 0 to 161 m
+   far       1 meshes      216 triangles, 160 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_lookout.kn5: 0.4 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 9300
+   near      1 meshes     3100 triangles, 0 to 20000 m
+   far       0 meshes        0 triangles, 
+   hit       0 meshes        0 triangles, 
+place_loop_bridge.kn5: 0.9 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 16964
+   near      1 meshes     8504 triangles, 0 to 700 m
+   far       1 meshes      660 triangles, 700 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_mine.kn5: 11.3 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      6 meshes    64663 triangles, 0 to 578 m
+   far       2 meshes    16812 triangles, 560 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_motel.kn5: 26.6 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near     17 meshes   175162 triangles, 0 to 460 m
+   far       2 meshes    17218 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_north_arch.kn5: 0.8 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 13144
+   near      1 meshes    21426 triangles, 0 to 506 m
+   far       1 meshes     1512 triangles, 480 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_north_pool.kn5: 6.6 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      5 meshes    46344 triangles, 0 to 493 m
+   far       1 meshes     3674 triangles, 480 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_nuclear.kn5: 232.8 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near    137 meshes  2521879 triangles, 0 to 1888 m
+   far      14 meshes   288810 triangles, 760 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_old_planes.kn5: 8.0 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      5 meshes    46278 triangles, 0 to 440 m
+   far       2 meshes    11838 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_old_race.kn5: 4.0 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32767
+   near      3 meshes    26234 triangles, 0 to 510 m
+   far       1 meshes     7822 triangles, 480 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_pendulum.kn5: 7.1 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      4 meshes    61212 triangles, 0 to 845 m
+   far       2 meshes    34060 triangles, 700 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_rim_gap.kn5: 3.5 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32767
+   near      2 meshes    38880 triangles, 0 to 902 m
+   far       1 meshes     4900 triangles, 900 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_rim_notch.kn5: 3.3 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near      2 meshes    43408 triangles, 0 to 908 m
+   far       1 meshes     3984 triangles, 900 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_sand_fence.kn5: 1.1 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 20988
+   near      1 meshes     9720 triangles, 0 to 321 m
+   far       1 meshes     3768 triangles, 320 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_sand_letterbox.kn5: 0.1 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 1488
+   near      1 meshes      496 triangles, 0 to 241 m
+   far       1 meshes      108 triangles, 240 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_sand_phone.kn5: 0.3 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 4122
+   near      1 meshes     2720 triangles, 0 to 241 m
+   far       1 meshes     1860 triangles, 240 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_sand_sofa.kn5: 0.3 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 4518
+   near      1 meshes     2800 triangles, 0 to 241 m
+   far       1 meshes     1816 triangles, 240 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_sand_tree.kn5: 0.8 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 15786
+   near      1 meshes     7258 triangles, 0 to 242 m
+   far       1 meshes     2660 triangles, 240 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_solarfarm.kn5: 408.9 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near    218 meshes  4240720 triangles, 0 to 2050 m
+   far      45 meshes   930396 triangles, 713 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_solartower.kn5: 77.2 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     46 meshes   746726 triangles, 0 to 3346 m
+   far       5 meshes    78976 triangles, 1750 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_town_streets.kn5: 26.9 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near     18 meshes   192198 triangles, 0 to 1034 m
+   far       1 meshes     2292 triangles, 640 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_visitors.kn5: 9.1 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near      6 meshes    59449 triangles, 0 to 431 m
+   far       1 meshes     5972 triangles, 420 to 20000 m
+   hit       0 meshes        0 triangles, 
+place_well.kn5: 194.5 MB, 1 pictures 0.1 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near    100 meshes  2967403 triangles, 0 to 236 m
+   far      20 meshes   919310 triangles, 125 to 20000 m
+   hit       0 meshes        0 triangles, 
+ring.kn5: 97.5 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near     63 meshes   953440 triangles, 0 to 1052 m
+   far       2 meshes    16268 triangles, 800 to 20000 m
+   hit       0 meshes        0 triangles, 
+roads.kn5: 137.8 MB, 1 pictures 5.6 MB, 1 materials (ksPerPixel); most points in a mesh 25505
+   near    857 meshes  1362120 triangles, 0 to 554 m
+   far     484 meshes  2724240 triangles, 200 to 20000 m
+   hit       0 meshes        0 triangles, 
+roadside_concrete.kn5: 5.5 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 4424
+   near    174 meshes    95210 triangles, 0 to 420 m
+   far       6 meshes     1724 triangles, 400 to 5000 m
+   hit       0 meshes        0 triangles, 
+roadside_land.kn5: 725.2 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near    1066 meshes  5216888 triangles, 0 to 1207 m
+   far      80 meshes    58380 triangles, 400 to 2000 m
+   hit       0 meshes        0 triangles, 
+roadside_lens.kn5: 0.2 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 112
+   near    125 meshes     1578 triangles, 0 to 200 m
+   far       0 meshes        0 triangles, 
+   hit       0 meshes        0 triangles, 
+roadside_net.kn5: 2.8 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 10426
+   near     30 meshes    43424 triangles, 0 to 401 m
+   far      13 meshes     9440 triangles, 150 to 3500 m
+   hit       0 meshes        0 triangles, 
+roadside_sheet.kn5: 10.8 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 1888
+   near    775 meshes   111032 triangles, 0 to 1267 m
+   far      65 meshes     2820 triangles, 200 to 2000 m
+   hit       0 meshes        0 triangles, 
+roadside_steel.kn5: 73.6 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 15450
+   near    754 meshes  1294884 triangles, 0 to 890 m
+   far     106 meshes    47872 triangles, 200 to 2000 m
+   hit       0 meshes        0 triangles, 
+roadside_stone.kn5: 8.6 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 4260
+   near    234 meshes   148678 triangles, 0 to 1058 m
+   far      57 meshes    10182 triangles, 400 to 5000 m
+   hit       0 meshes        0 triangles, 
+rock_and_water.kn5: 7.6 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 24744
+   near    1116 meshes   193891 triangles, 0 to 20000 m
+   far       0 meshes        0 triangles, 
+   hit       0 meshes        0 triangles, 
+wild_bursage.kn5: 525.1 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near    463 meshes  3170640 triangles, 0 to 687 m
+   far     140 meshes   634128 triangles, 260 to 5000 m
+   hit       0 meshes        0 triangles, 
+wild_creosote.kn5: 203.7 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near    305 meshes  1227616 triangles, 0 to 587 m
+   far     106 meshes   247884 triangles, 260 to 5000 m
+   hit       0 meshes        0 triangles, 
+wild_grass.kn5: 80.0 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near    273 meshes   475328 triangles, 0 to 588 m
+   far     101 meshes   103978 triangles, 260 to 5000 m
+   hit       0 meshes        0 triangles, 
+wild_joshua.kn5: 235.1 MB, 1 pictures 0.1 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near    168 meshes  1055784 triangles, 0 to 694 m
+   far     108 meshes   647220 triangles, 260 to 5000 m
+   hit       0 meshes        0 triangles, 
+wild_pebble.kn5: 8.7 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32766
+   near    108 meshes    63140 triangles, 0 to 5000 m
+   far       0 meshes        0 triangles, 
+   hit       0 meshes        0 triangles, 
+wild_stone.kn5: 8.4 MB, 1 pictures 0.0 MB, 1 materials (ksPerPixel); most points in a mesh 32768
+   near    118 meshes   293520 triangles, 0 to 5000 m
+   far       0 meshes        0 triangles, 
+   hit       0 meshes        0 triangles, 
+ALL: 77 files, 8280.7 MB on the disk; drawn 14414 meshes, 123.42 M triangles, 147.82 M points; hit 2480 meshes, 21.01 M triangles, 20.50 M points; most points in one mesh 32768
+from the hub                  873 meshes (most in any view 873), 10.29 M triangles, 14.62 M points; the land's part 268 and 3.38; all round 2139 and 23.63
+from solartower              1018 meshes (most in any view 1018), 12.56 M triangles, 17.52 M points; the land's part 332 and 4.29; all round 1657 and 19.05
+from solarfarm               1143 meshes (most in any view 1143), 14.87 M triangles, 21.50 M points; the land's part 352 and 3.90; all round 1891 and 22.95
+from nuclear                 1218 meshes (most in any view 1222), 16.21 M triangles, 21.53 M points; the land's part 424 and 4.99; all round 1844 and 22.69
+from base                    1070 meshes (most in any view 1070), 14.49 M triangles, 18.01 M points; the land's part 410 and 4.86; all round 1611 and 19.33
+from cave                    1043 meshes (most in any view 1043), 13.67 M triangles, 17.89 M points; the land's part 332 and 4.30; all round 1758 and 20.30
+from dam                     1620 meshes (most in any view 1620), 20.60 M triangles, 33.82 M points; the land's part 389 and 4.44; all round 2291 and 27.72
+from cliffs                  1070 meshes (most in any view 1086), 13.21 M triangles, 23.60 M points; the land's part 200 and 2.44; all round 2484 and 29.21
+from farms                   1171 meshes (most in any view 1180), 14.33 M triangles, 20.34 M points; the land's part 337 and 3.82; all round 2350 and 27.41
+from grandstand              1147 meshes (most in any view 1147), 14.63 M triangles, 19.18 M points; the land's part 410 and 4.67; all round 1839 and 21.81
+from worst spot 1600,2560    1637 meshes (most in any view 1668), 21.71 M triangles, 36.09 M points; the land's part 380 and 4.49; all round 2307 and 28.25
