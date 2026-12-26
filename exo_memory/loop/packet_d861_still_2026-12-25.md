@@ -19,7 +19,7 @@ Then:
 4. The idle shots move, so they gain nothing: say so with the figure, and what the far world alone, held for a few frames, would give there. Do not build that.
 **Wrong if** anything that should move stands still, once; or he sees the picture change as he takes the camera.
 
-**READ FIRST,** and name in the hand-back what you opened: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/framerate_swarm_2026-12-23/7_beyond_the_standard.md, part 1 and "what breaks", with its links; C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_main_picture_cost_2026-12-25.md, "Built already; do not build again". READ FIRST: no research found in exo_memory/research — searched: that folder by name for still, held and cached pictures; look up how others keep the samples' depth for a held picture on WebGPU, and name the source.
+**READ FIRST,** and name in the hand-back what you opened: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/framerate_swarm_2026-12-23/7_beyond_the_standard.md, part 1 and "what breaks", with its links; C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_main_picture_cost_2026-12-25.md, "Built already; do not build again". exo_memory/research/frame_rate_standards_and_beyond_2026-12-23.md, what it says of using the last frame again. Then look up how others keep the samples' depth for a held picture on WebGPU, and name the source.
 
 ## Yours
 `scenepass.js`, `themes/og.js`, one new file, its test, and the few lines in `world.js` that call it. Echo has a branch on `world.js`, `scenepass.js` and `hub/room.js` (`e-d856-store`): read its difference first and tell Echo on the board which lines you need. Not yours: `kit/*.js` (Alpha), `outside/*.js` and `areas/*.js` (Bravo).
