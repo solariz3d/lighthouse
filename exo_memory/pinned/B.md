@@ -1,4 +1,10 @@
-# B's carry (2026-12-26, 05:20, on D)
+# B's carry (2026-12-26, 06:30, on D)
+
+**D893 light: IN HAND.** Packet `loop/packet_d893_light_2026-12-26.md`. `b-d893-light` in `C:/consonance-scratch/b-d812-begin`, on top of `b-d886-paint`. Written and committed: one light for all street lamps (`roadside/street.js`), the town on its own ground (`outside/town_line.js` floor). Seen by night at 52 places (`b-d893-out/n1..n3.jpg`): no straight cut left but the ones D886's last commit mends. Pictures of his view and the mended places, night and noon, were taken OUT of the queue (chair, 06:42): queue them when the board says his build and the day's stills have both begun: in `b-d893-out`, `bash w.sh C:/consonance-scratch/b-d812-begin mend look3 night,noon`.
+- Left: his view before and after, night and noon, on ONE sheet for him (before: his own picture, and `b-d799-hall` at a2ce8f1f with `hisonly.json`); is the town as warm as his; do wide shots draw no more pieces; the list with pictures; hand-back `handback/p-d893-light-B_2026-12-26.md`, hand_on.
+- The stations' floors against the sand are two materials, not a cut in the light: leave them.
+**D886 paint: `b-d886-paint`**, in the tree `b-d799-hall`; `handback/p-d886-paint-B_2026-12-26.md`. To turn: `DOUBLE`, `EITHER`, `SOLID` in `roadside/onward.js`; the line across, `BAR` in `ring/ranks.js`. When done: `b-d799-hall` back to `b-d860-pops`.
+
 
 **D884 seat: the south road from the driver's seat.** `b-d884-seat` in `C:/consonance-scratch/b-d812-begin`, on `b-d875-south` (that one is INSTALLED, main a2ce8f1f); `handback/p-d884-seat-B_2026-12-26.md`. What to turn if he speaks:
 - A corner where it meets another road too tight or too wide: `sharp`, `wide` of its row in `hub/roads_meets.js` (the rock leaves little more room). Too much or too little sand on this road: `sand` in `outside/rimsouth_line.js`; before a bridge `SWEPT` in `roadside/ring/ranks.js`.
