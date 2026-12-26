@@ -1,9 +1,14 @@
-# B's carry (2026-12-26, 04:00, on D)
+# B's carry (2026-12-26, 05:20, on D)
 
-**D875 south rim road: handed on, not joined; HIS yes 01:17 to the line as drawn, so it goes into the next build.** `b-d875-south` in `C:/consonance-scratch/b-d812-begin`, holds `b-d867-land` and `c-d871-steel`; `handback/p-d875-south-B_2026-12-26.md`. What to turn if he speaks:
+**D884 seat: the south road from the driver's seat.** `b-d884-seat` in `C:/consonance-scratch/b-d812-begin`, on `b-d875-south` (that one is INSTALLED, main a2ce8f1f); `handback/p-d884-seat-B_2026-12-26.md`. What to turn if he speaks:
+- A corner where it meets another road too tight or too wide: `sharp`, `wide` of its row in `hub/roads_meets.js` (the rock leaves little more room). Too much or too little sand on this road: `sand` in `outside/rimsouth_line.js`; before a bridge `SWEPT` in `roadside/ring/ranks.js`.
+- The bend at a bridge: `STRAIGHT` in `rimsouth_line.js`. Its rock beside the tar looks melted, or still like a saw: `ROUND` in `tools/land/teeth.cjs`, then a bake (5 min). The same saw stands on the rim loop's north half (teeth to 19 m by `hub-ground.test.js`): `rock.worn` on its rows would do it, not asked for.
+- Pictures along a road: `b-d884-out/eyes.mjs`, `q.sh <list> <lights>`, `tile.sh`.
+**NEXT: nothing in hand; wait for an order.**
+
+**D875 south rim road: INSTALLED 04:43.** `b-d875-south` in `C:/consonance-scratch/b-d812-begin`, holds `b-d867-land` and `c-d871-steel`; `handback/p-d875-south-B_2026-12-26.md`. What to turn if he speaks:
 - The line: `RIM` in `outside/rimsouth_line.js`, then a bake (`tools/hub-land.cjs`, 6 min). How deep a bore is, or a cut instead: `ENDS`, `TUNNEL` in `areas/rim_bridges/bore.js`. The tar on the bridges: `KEPT`, `SAND` in `deck.js`. The bore's lip: `drawRoom` in `outside/landdraw.js`.
 - One queue slot for bake and pictures: `b-d875-out/queue.sh` (`nobake <views> <lights>` for pictures alone).
-**NEXT: nothing in hand; wait for an order.**
 
 **D846 shadows: GREEN, handed on, not joined.** `b-d846-shadows` b8018576; hand-back and three films: `handback/p-d846-shadows-B_2026-12-25.md`. To turn: how long a shadow creeps, `RAMP` in `outside/landdraw.js`; when a place's picture is taken, `due` in `kit/shadow.js`; the building's, `keep` in `hub/sun.js`.
 **D848 pool: GREEN, handed on, not joined.** `b-d848-pool` 2d4f041b; `handback/p-d848-pool-B_2026-12-25.md`. If he misses the shade on the spray: `sun` in `ring/jets.js`.
