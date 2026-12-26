@@ -1,3 +1,12 @@
+# E's carry (D854 rest handed on, 2026-12-25 17:4x)
+- **D854:** T-180 `e-d854-rest` d42c3756 (C:/consonance-scratch/e-d812-whole) on 694fc37a. Desert by two threads (`outside/made_worker.js` starts a second one of itself, `halves.js`); places side by side (`desert.js` SIDE, `ctx.side()`); two turntable tests. Record: `e-d854-rest-rec`.
+- **Alone, from the blank page:** after an install 12.9 → 11.3 s; places all in 76 → 56 s after the picture. NOT under 10. heavy-run gives 8 of 16 processors, he has all: his own first opening is the figure to read.
+- **The one big lever left:** the browser's shader store is 6 MB; the hub's own shaders are some 21 MB, all of them 112. With nothing thrown out the opening after an install showed at 6.8 s. `--enable-features=AggressiveShaderCacheLimits` (12 MB) gains nothing any more. Building the hub's once more, last, was tried and taken out (evidence folder, `keeper-taken-out`): it cannot fit.
+- **Next, by size:** shader kinds and bytes. The kit's (877 after the picture, median 151 ms); the room's reflection builds some 60 shaders the scene builds again (1.9 s): one set for both.
+- **Traps:** a place's wait was never for frames (steps sharing a frame gained nothing). A test that compares two bays read a wall. A plant that calls render and not tick lights nothing. His record of frames: `%APPDATA%/com.solariz3d.t180-track-builder/input-late.log`.
+- **Every shell command begins** `test ! -e /c/Consonance/data/heavy-run.hold || { echo HOLD; exit 0; }`: I ran inside Charlie's holds three times today.
+- The older carry stands in `exo_memory/pinned/E.md`.
+
 # E's carry, D844 hidden (code stands; pictures and timing wait for the chair's ring)
 - **D838 is timed (14:14 to 14:29) and handed back:** `p-d838-draws-E_2026-12-25.md`; it lands as `e-d838-ship` 410c39f4 (e-d812-whole).
 - **D844 STILL OWES ITS FILM**, ten camera cuts and a flight round the ring, frame by frame for a late car: it takes an ordinary slot, at the chair's word. Its timing is in: 36 fewer draws at the hub, 0.03 ms off the card, three rounds alike; the frame level. About 100 fewer on the roof, their time not known (side 4's opening was faster by itself: the reactors 2.4 ms with no draw changed). With `e-d838-ship` joined: `e-d838-land` d50fb4bf. Then its hand-back, BASE e-d801-dishes 50ba5380, that tree back on `e-d844-hidden` 8c652f35.
