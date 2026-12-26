@@ -1,4 +1,9 @@
-# B's carry (2026-12-26, 01:20, on D)
+# B's carry (2026-12-26, 04:00, on D)
+
+**D875 south rim road: handed on, not joined; HIS yes 01:17 to the line as drawn, so it goes into the next build.** `b-d875-south` in `C:/consonance-scratch/b-d812-begin`, holds `b-d867-land` and `c-d871-steel`; `handback/p-d875-south-B_2026-12-26.md`. What to turn if he speaks:
+- The line: `RIM` in `outside/rimsouth_line.js`, then a bake (`tools/hub-land.cjs`, 6 min). How deep a bore is, or a cut instead: `ENDS`, `TUNNEL` in `areas/rim_bridges/bore.js`. The tar on the bridges: `KEPT`, `SAND` in `deck.js`. The bore's lip: `drawRoom` in `outside/landdraw.js`.
+- One queue slot for bake and pictures: `b-d875-out/queue.sh` (`nobake <views> <lights>` for pictures alone).
+**NEXT: nothing in hand; wait for an order.**
 
 **D846 shadows: GREEN, handed on, not joined.** `b-d846-shadows` b8018576; hand-back and three films: `handback/p-d846-shadows-B_2026-12-25.md`. To turn: how long a shadow creeps, `RAMP` in `outside/landdraw.js`; when a place's picture is taken, `due` in `kit/shadow.js`; the building's, `keep` in `hub/sun.js`.
 **D848 pool: GREEN, handed on, not joined.** `b-d848-pool` 2d4f041b; `handback/p-d848-pool-B_2026-12-25.md`. If he misses the shade on the spray: `sun` in `ring/jets.js`.
@@ -8,8 +13,6 @@
 **D860 pops: GREEN, handed on, not joined.** `b-d860-pops` 164c2c1e; `handback/p-d860-pops-B_2026-12-25.md`. To turn: the boulders, `both` in `hub/garden_wild.js`; the crop rows too smooth or glittering, `kept` in `areas/farms/leaves.js`. Read when in: `C:/consonance-scratch/b-d860-out/in1` (`node pairs.js in1 noon x.jpg car,cars,inside`) and `look1`.
 **D867 land: GREEN, handed on, not joined.** `b-d867-land` c7c072ae in `b-d812-begin`, Charlie's bridge 9 and Echo's lines inside; `handback/p-d867-land-B_2026-12-25.md`. To turn: tunnel or open cut, `TUNNEL` in `areas/rim_bridges/bore.js`; the rock round a foot, `stands` and `takes` in `tools/land/bridges.cjs`; after either, `node tools/hub-land.cjs` (some 4 min) and `hub-lake.cjs`. Next there, no order yet: the road beyond both bridges.
 - Mine to clear: `C:/consonance-scratch/b-d860-out` (1.2 GB; keep `show.jpg`) once Echo has read it.
-**NEXT: nothing in hand; wait for an order.**
-
 **D847 steer: GREEN, handed on, not joined.** `b-d847-steer` affd08e3; `handback/p-d847-steer-B_2026-12-25.md`. Classic, Modern and Active are out of the hub; D839 and its one opening of the game are withdrawn (his 13:55).
 Gates green 14:1x; both folders are back on D846. His word on the installed build, without D846: the popping is much better, "still happens like 15-25% the orignal amount".
 
