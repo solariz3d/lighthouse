@@ -96,7 +96,7 @@ $files = @(
   # they are installed in, so the one source goes to all three. FIRST in the list, so it is on the disk before any hook that needs it. Along = $true:
   # an -Only run that names a file its By lists brings it too when it is missing, so no run leaves a hook without it.
   @{ From = 'dev\shell\lib\here.js';                     To = 'here.js';            Lib = $true; Along = $true; By = 'board-digest.js,blind.js,carrier-drift-watch.js,dream-watch.js,ferry-watch.js,findings-return.js,model-switch-note.js,precompact-preserve.js,sessionstart-ambient.js,sessionstart-body.js,sessionstart-pinned.js,sessionstart-state.js,sourced-stop.js,transcript-watch.js,usage-ledger.js' }
-  @{ From = 'dev\shell\lib\here.js';                     To = 'hooks\here.js';      Lib = $true; Along = $true; By = 'address-gate.js,ask-ending.js,bench-cue.js,graph-write-gate.js,leads-lock.js,log-trim.js,release-chime.js,reply-slot.js,reread-guard.js,seal-reminder.js,second-reader.js,second-reader-note.js,send-gate.js,sources-gate.js,test-gate.js,wake-gate.js' }
+  @{ From = 'dev\shell\lib\here.js';                     To = 'hooks\here.js';      Lib = $true; Along = $true; By = 'address-gate.js,ask-ending.js,bench-cue.js,graph-write-gate.js,leads-lock.js,log-trim.js,piece.js,release-chime.js,reply-slot.js,reread-guard.js,seal-reminder.js,second-reader.js,second-reader-note.js,send-gate.js,sources-gate.js,test-gate.js,wake-gate.js' }
   @{ From = 'dev\shell\lib\here.js';                     To = 'lib\here.js';        Lib = $true; Along = $true; By = 'session-start.js,precompact.js,userprompt-submit.js,fresh-guard.js' }
 
   @{ From = 'dev\shell\lib\ambient.js';                  To = 'lib\ambient.js';     Lib = $true; By = 'session-start.js,sessionstart-ambient.js,stop.js' }
