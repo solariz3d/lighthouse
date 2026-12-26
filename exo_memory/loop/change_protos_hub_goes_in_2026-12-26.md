@@ -11,3 +11,8 @@ HIS, 11:31, out in his builder: "protos arent in the current build, the proto hu
 4. The cars in it are his own protos, not the stand-ins of the pictures. If they are not put in by the code yet, say so on the board at once: that is the first thing he will look for.
 **Wrong if** he flies behind the hub in that build and it is not there, or its plates are empty.
 SOURCES: exo_memory/handback/p-d894-landing-R_2026-12-26.md, exo_memory/handback/p-d894-roof-O_2026-12-26.md
+
+## Added 11:3x: the plates are empty in the code (checked)
+On `o-d894-roof`: `app/home/controller.js:38` says of `state.protos` "Nothing shows them yet", and a search of `app/home` finds nobody who reads it to place a car. `areas/protos/index.js` builds bays, name blocks and lamps, no car. The pictures had stand-ins.
+**So point 4 is work, not a look:** his installed protos stand on the plates, each with its name on the block and the dark under it, by the way the hub already brings in its own cars; far away and in Assetto's load they may be the light copies. First version: standing, seen, named. Choosing one there to drive comes after, if he asks.
+It may be a second pair of hands beside the join (cars on the plates, join of the building); the split is the chair's.
