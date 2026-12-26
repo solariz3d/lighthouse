@@ -20,7 +20,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - **No test before an install; one suite run a night, after the last install** (his 05:32, change_l406_no_test_before_install). **Real things first** (his 06:05): photograph open before the first shape, no finishing before his yes. **Place, then kind, then shape** (his 06:32).
-- An order that names a detail I guessed gets a "do what the real one does" (Bravo, stripes at Arches, 12-25). A figure I pass on is asked for its instrument first: I sent him "rock" and "290 m", both wrong.
+- A figure I pass on is asked for its instrument first: I sent him "rock" and "290 m", both wrong.
 - **Read my own unsent packets at every close:** the town's order lay from 01:20 to 06:47 and nobody had it. "Nothing new begins" with seats idle and an hour left was wrong; he said so.
 - A graph lap takes no `dispatched` row. A piece without a graph: `LAP: L406 — <piece> (no graph)`, a mark on the board ("TOWN L406:"), then raise_pull; my watcher ends on the mark. NEXT needs the word "when".
 - After a pass has rung, a green node handed on again does not ring her: a fresh graph, one small node on the join's commit.
@@ -39,10 +39,9 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **His 06:11, 06:51:** smooth flying in ours first; then the whole world into Assetto at once, a mod of ours only if a figure asks (`loop/map_whole_world_in_assetto_2026-12-26.md`).
 - **A world that stays open** (D890): later looks 3 s; command on the board 06:47. Slots are taken by chance: ring the others off when his build waits.
 - **His 02:20:** "keep optimizing, it needs to be perfect": the moving eye is what is left (`loop/map_hub_moving_eye_2026-12-26.md`).
-- **An install waits only for his builder and Assetto Corsa to be closed;** ROB RUN may stay open, the timing comes after (LIB's `loop/change_d876_install_now_2026-12-26.md`).
+- **An install waits only for his builder and Assetto Corsa to be closed;** the timing comes after.
 - **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines on every object. **Waits for him:** the wind by ear, the popping by eye.
 - **The land's bake touches `app/core`:** put it in the allow list.
-- **Not ordered:** roadside-index view cost, `r-d828-benches-join`, caustics.
 - Orders pass `tier-gate.js` (decide, decideSplit, decideReadFirst) before the commit.
 
 ## Waiting on his word (not routed)
