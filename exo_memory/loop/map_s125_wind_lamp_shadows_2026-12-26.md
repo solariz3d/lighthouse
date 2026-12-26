@@ -35,7 +35,7 @@ READ FIRST: his words below; `loop/idea_proto_hub_2026-12-25.md`; `loop/change_l
 
 ## 4. The updated cars: his guess, weighed
 **HIS, 13:49:** "i feel like the new models of the cars for the new update might be what is running resources more than they should, good hypothesis to check"; 13:50: "to my eye, they look a lot more crisp and better quality".
-- checked, with the hub's own reader, the set of before (Z:) beside the installed one, 15 cars in both: triangles 1.51 M to 1.93 M, draws 219 to 277, files 532 to 755 MB. Eight of the 14 T-180s of his ring were read as pairs with no or little change; the heavy ones are Krysha, Mach 6, Fumee, Type A.
+- checked, with the hub's own reader, the set of before (Z:) beside the installed one, 15 cars in both: triangles 1.51 M to 1.93 M, draws 219 to 277, files 532 to 755 MB. Of the 13 T-180s read, nine have changed little or not at all; Krysha, Mach 6, Fumee and Type A grew.
 - checked: **the protos are the heavy part:** 95 MB of files before, 460 now with the Type R. The Mach 4's pictures 22 to 155 MB on the card, the Uniron's 68 to 96.
 - inferred: more to read and send while the hub opens, so part of the long loading; not shown to be the cause of the drops, which has its own cause in the code (D926).
 - One run settles it: `world/frame-times --cars-from` with the old set beside the new, in Harmonia's timing. The pictures need not go up at full size for a car nobody is near.
