@@ -1,8 +1,20 @@
-# B's carry (2026-12-26, 13:35, on D)
+# B's carry (2026-12-26, 16:55, on D)
 
-**D921 sooner, holds D915: GREEN, handed on.** `b-d921-sooner` 320cf0b4 in `C:/consonance-scratch/b-d812-begin`; `handback/p-d921-sooner-B_2026-12-26.md`. DO NOT switch that checkout until `b-d915-out/pair3.log` has its four lines (Harmonia runs `pair3.sh`). NEXT THERE:
+**D944 return: GREEN.** `b-d944-return` 13ca8e4b in `C:/consonance-scratch/b-d812-begin`; `handback/p-d944-return-B_2026-12-26.md`. To turn: how often and how soon it tries, `BOUNDS` in `app/home/world/lost.js`; how long the window's edge must rest, `SIZE_STILL_MS` in `world.js`. When Oscar's `o-d914-back` is joined: point 6 of the hand-back.
+**D944 skin: GREEN.** `b-d944-skin` 09264c30 on top of it; `handback/p-d944-skin-B_2026-12-26.md`, WRITTEN: hand it on with its absolute path as soon as `return` is accepted, nothing more to do. To turn: `choose` in `drive/layer.js`; a row's picture, `.pick .menu-row img` in `drive.css`.
+- A copy of the real program on a hidden desktop with a made-up game: `b-d944-out/program.cjs` (copy the exe to `his-copy.exe` first; I cleared mine).
+- The hub's own page in a hidden browser, by scene: `b-d944-out/page.sh <name> <checkout> <back|size|loop|lists>` (30 s to 40 s). A second use: make it a bench.
+- Charlie (D945) writes lines in `home/page.js` on top of 13ca8e4b and shows them on the board.
+
+**D926 click: GREEN, handed on, to land by itself.** `b-d926-click` 207af4bd in `C:/consonance-scratch/b-d812-begin`; `handback/p-d926-click-B_2026-12-26.md`. To turn: how much work a frame takes, `roomLeft` in `outside/turns.js`, `MISSES` in `outside/desert.js`; how far apart the shader steps, `share` there.
+**NEXT, in this order:**
+1. Hand on `C:/consonance-scratch/b-d799-hall-rec/exo_memory/handback/p-d944-skin-B_2026-12-26.md`, if it is not yet.
+2. **D936 need** (packet `loop/packet_d936_need_2026-12-26.md`, delivered 14:58), on top of `b-d944-skin`; read `loop/change_builder_flies_and_needs_all_2026-12-26.md` too: the builder needs ALL places, by order and near detail only, and calls `desert.areas.need({ eye, heading, speed, road })` (Charlie, D945): the draft is `b-d936-need` bf07371e, 129 tests green, NEVER opened in the page. It lacks c94c23e8 and 207af4bd: rebase it first. `areas/need.js` the rule, `wanted/onRest/wake/stands` in `areas/index.js`, the rest in `outside/desert.js`. The table `areas/shows.json` is Echo's, `e-d935-run` (coming(n) in `idlecam.js`); until then `b-d926-out/table.cjs` makes a small one of the first (`e-d935-out/shows_first.json`: only 26 of 53 places are in any shot) into the copy `b-d936-try` (old, lay it anew with `echo.patch`). The look: `node need.cjs new <copy> yes` prints the opening's split first, which is owed to the board.
+- Looks of mine, `C:/consonance-scratch/b-d926-out`: `came1.sh <name> <copy>` (places and frames, 85 s), `one.sh`, `look.cjs`, `own.cjs`, `all.cjs` (a profile by the page's own running). Every hidden hub with `--on C:/consonance-scratch/one-hidden-hub`, the queue of `a-d809-shade-rec`.
+- Mine to clear: `b-d926-pair` and `b-d926-new` after Harmonia's timing; `b-d936-try`.
+
+**D921 sooner, holds D915: GREEN, handed on.** `b-d921-sooner` 320cf0b4 in `C:/consonance-scratch/b-d812-begin`; `handback/p-d921-sooner-B_2026-12-26.md`. (Then:) not to be switched until `b-d915-out/pair3.log` has its four lines (Harmonia runs `pair3.sh`). NEXT THERE:
 - The seconds: old beside new from `pair3.log`. Then the picture once with his cars (scratch only).
-- The three late stops: `frame-times --trace yes --trace-keep yes --trace-opening first`, quiet machine, then `c-d900-out/lateread.cjs <run>`; I expect `areas/stops/parts.js` plainly, merged and `areas/ears/shapes.js` paint.
 - To turn: which place comes first, `rank` in `areas/whatnext.js`; when the Ring may come, `LOOP_SEEN`, `GREEN_SEEN` in `roadside/ring/index.js`; the paint mirrors a wrong room, `last` in `themes/solar_carpark.js`; what is asked for first, `slow` in `outside/desert.js`.
 - Tools in `b-d915-out`: `twins.cjs` + `twinread.cjs` (shaders made twice), `pair.cjs`, `race.cjs`, `watch.cjs`. Mine to clear after.
 
