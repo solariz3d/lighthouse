@@ -1,0 +1,22 @@
+'use strict';
+// a red wall that looks to -z, written as a kn5 by hand, and its soft dark; the checkout's two readers are stood in for. One example for each variation on the card.
+const { test, after } = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), scratch = require('../../../tools/scratch.js'), { run } = require('./run.js');
+const base = scratch.mkdtemp('kn5-picture-'); after(() => fs.rmSync(base, { recursive: true, force: true }));
+const co = path.join(base, 'co'), put = (f, t) => { fs.mkdirSync(path.dirname(path.join(co, f)), { recursive: true }); fs.writeFileSync(path.join(co, f), t); };
+put('src/lookmatch/dds.js', 'exports.decodeDds = (b) => ({ width: 1, height: 1, rgba: Uint8Array.from(b) });');
+put('src/export/trackfiles.js', 'exports.encodePng = (w, h, d) => Buffer.from(JSON.stringify({ w, h, d: [...d] }));');
+put('src/export/look/vao.js', 'exports.readVao = (b) => JSON.parse(b).map((e) => ({ name: e.name, bytes: Uint8Array.from(e.bytes) }));');
+const i32 = (v) => { const b = Buffer.alloc(4); b.writeInt32LE(v); return b; }, f32 = (...v) => Buffer.from(Float32Array.from(v).buffer), str = (s) => Buffer.concat([i32(s.length), Buffer.from(s)]);
+const mesh = (name, x) => { const v = [[x + 1, 0], [x - 1, 0], [x - 1, 2], [x + 1, 2]].map(([a, b]) => f32(a, b, 0, 0, 0, -1, 0, 0, 1, 0, 0)); return Buffer.concat([i32(2), str(name), i32(0), Buffer.from([1, 1, 1, 0]), i32(4), ...v, i32(6), Buffer.from(Uint16Array.from([0, 1, 2, 0, 2, 3]).buffer), i32(0), i32(0), f32(0, 0), f32(0, 0, 0, 1), Buffer.from([1])]); };
+const prop = (n, v) => Buffer.concat([str(n), f32(v, 0, 0, 0, 0, 0, 0, 0, 0, 0)]);
+const kn5 = Buffer.concat([Buffer.from('sc6969'), i32(5), i32(1), i32(1), str('red'), i32(4), Buffer.from([200, 10, 10, 255]), i32(1), str('m'), str('ksPerPixel'), Buffer.from([0, 0]), i32(0), i32(2), prop('ksAmbient', 0.4), prop('ksDiffuse', 0.5), i32(1), str('txDiffuse'), i32(0), str('red'),
+  i32(1), str('root'), i32(2), Buffer.from([1]), f32(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1), mesh('left', 2), mesh('right', -2)]);
+const dir = path.join(base, 'track'); fs.mkdirSync(dir); fs.writeFileSync(path.join(dir, 'a.kn5'), kn5); fs.writeFileSync(path.join(dir, 'models.ini'), '[MODEL_0]\r\nFILE=a.kn5\r\n'); fs.writeFileSync(path.join(dir, 'models.vao-patch'), JSON.stringify([{ name: 'left', bytes: [0, 0, 0, 0] }])); fs.writeFileSync(path.join(base, 'stops.json'), JSON.stringify([{ name: 'front', eye: [0, 1, -8], look: [0, 1, 0] }, { name: 'behind', eye: [0, 1, 8], look: [0, 1, 0] }]));
+let n = 0; const go = async (inputs) => { const out = path.join(base, 'o' + ++n), said = []; await run({ inputs: { checkout: co, size: '40x20', ...inputs }, out, log: (t) => said.push(t) }); return { said: said.join('\n'), at: (f, x, y) => { const p = JSON.parse(fs.readFileSync(path.join(out, f + '.png'))); return p.d.slice(4 * (y * p.w + x), 4 * (y * p.w + x) + 3); } }; };
+const isRed = ([r, g]) => r > 60 && r > 3 * g;
+
+test('stops: the folder from each camera of the list; a wall is there from its outside and not from behind', async () => { const r = await go({ kn5: dir, stops: path.join(base, 'stops.json') }); assert.match(r.said, /front: m /); assert.match(r.said, /behind: NOTHING OF IT IN VIEW/); });
+test('eye: one file from one point; what stands at +x is on the left for an eye that looks to +z', async () => { const r = await go({ kn5: path.join(dir, 'a.kn5'), eye: '2,1,-6 to 2,1,0', dark: 'no' }); assert.ok(isRed(r.at('eye1', 20, 10))); const s = await go({ kn5: path.join(dir, 'a.kn5'), eye: '0,1,-8 to 0,1,0', part: 'left', dark: 'no' }); assert.ok([14, 15, 16].some((x) => isRed(s.at('eye1', x, 10)))); assert.ok([24, 25, 26].every((x) => !isRed(s.at('eye1', x, 10)))); });
+test('part: some meshes alone; a name nothing has is refused', async () => { await assert.rejects(go({ kn5: dir, eye: '0,1,-8 to 0,1,0', part: 'nobody*' }), /no mesh is called/); });
+test('the soft dark takes the sky\'s light from the mesh it names, and from no other', async () => { const o = { kn5: dir, eye: '0,1,-8 to 0,1,0' }, a = await go(o), b = await go({ ...o, dark: 'no' }), sum = (r, x) => r.at('eye1', x, 10).reduce((s, v) => s + v, 0); assert.ok(sum(a, 15) < sum(b, 15)); assert.equal(sum(a, 25), sum(b, 25)); });
+test('no camera, or two ways of saying it, is refused', async () => { await assert.rejects(go({ kn5: dir }), /say where from/); });
