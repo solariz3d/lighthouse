@@ -69,16 +69,17 @@ const poseIn = (page, k, u) => page.evaluate(([i, w]) => {
 // the loader's own list of areas is out of the page's reach and what it tells has no swap distance, so as it is served it also says of each area: its near version belongs on the screen and is not there
 const NEAR = { id: 'near-due', file: '/world/areas/index.js', from: '[n, { side: a.side,', to: "[n, { due: typeof a.r.near === 'function' && a.dist < a.swap && a.side !== 'near' && !failed[n + ' (near)'], side: a.side," };
 // only some of the areas: the loader's own list is cut as it is served. ask: all, near, or names. near leaves out what stands over NEARBY from every eye and from
-// all they look at; what has no swap distance runs over the whole map (the power lines) and stays
-const NEARBY = 2500, LIST = { id: 'some-areas', file: '/world/areas/index.js', from: 'for (const name of order) {' };
+// all they look at; what has no swap distance runs over the whole map (the power lines) and stays. wide: what is left out by one that stays open, which takes ROUND metres more, or the
+// next eye a little further on would want a place it has not got, and open it anew
+const NEARBY = 2500, ROUND = 1000, LIST = { id: 'some-areas', file: '/world/areas/index.js', from: 'for (const name of order) {' };
 const leaveOut = (out) => ({ ...LIST, to: `for (const name of order.filter((n) => !${JSON.stringify(out)}.includes(n))) {` });
 async function someOf(root, ask, places, first) {
   const want = T.list(ask); if (!want.length || ask === 'all') return null;
   const f = path.join(root, 'app/home/world/areas/index.js'); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8').split(LIST.from).length !== 2) { if (first) throw T.refuse(`the areas of ${root} cannot be chosen (${LIST.from} is not in its loader once); leave out areas`); return null; }
-  const { rows } = await placesOf(root), names = Object.keys(rows); let out;
-  if (ask === 'near') { if (places.some((p) => !p.eye)) throw T.refuse('areas near goes with eyes only; with fixed cameras name the areas, or leave it out'); out = names.filter((n) => rows[n].swap && !places.some((p) => [p.eye, p.at].some(([x, z]) => Math.hypot(rows[n].x - x, rows[n].z - z) < NEARBY))); }
+  const { rows } = await placesOf(root), names = Object.keys(rows); let out, wide;
+  if (ask === 'near') { if (places.some((p) => !p.eye)) throw T.refuse('areas near goes with eyes only; with fixed cameras name the areas, or leave it out'); const over = (far) => names.filter((n) => rows[n].swap && !places.some((p) => [p.eye, p.at].some(([x, z]) => Math.hypot(rows[n].x - x, rows[n].z - z) < far))); out = over(NEARBY); wide = over(NEARBY + ROUND); }
   else { const no = want.filter((w) => !rows[w]); if (first && no.length) throw T.refuse(`there is no area called ${no.join(', ')}: ${names.join(', ')}, or all, or near`); out = names.filter((n) => !want.includes(n)); }
-  return { out, patch: leaveOut(out) };
+  return { out, wide: wide || out, patch: leaveOut(out) };
 }
 // wait for the land's shadow and the areas, whichever the checkout has. The near version of one is only asked for once the camera is close, so it is looked for after
 // the rest is in: every area the eye is inside the swap distance of must show it, but one that failed (that is a fault of its own). What stands by the roads comes late too
@@ -122,14 +123,17 @@ async function poseFor(page, light, p, gate) {
   }
   return F;
 }
-async function shoot({ page }, light, p, F, out, name = fileOf(light, p.name)) {
+// calm: the world has stood in this light for a picture or more. Then eight frames are enough: on the desert such a picture differs from one after 90 frames and 1.5 s as two of those differ from each
+// other (0.3 to 0.7 % of the points by over 8 levels: water, plants), looked at from two eyes on 2026-12-26
+async function shoot({ page, limit }, light, p, F, out, name = fileOf(light, p.name), calm = false) {
   await page.evaluate((f) => { window.__still = f; }, F);
-  const late = await settle(page), from = await page.evaluate(() => window.__still.drawn || 0);
-  await page.waitForFunction((n) => window.__still && window.__still.drawn >= n, { timeout: 60000, polling: 50 }, from + 30);
-  await sleep(700);   // the passes that use the frames before settle on a camera held still
-  const cdp = await page.createCDPSession(), pic = Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 92 })).data, 'base64'); await cdp.detach();
+  const t = [Date.now()], lap = () => t.push(Date.now()), late = await settle(page, limit); lap(); const from = await page.evaluate(() => window.__still.drawn || 0);
+  await page.waitForFunction((n) => window.__still && window.__still.drawn >= n, { timeout: 60000, polling: 30 }, from + (calm ? 8 : 30)); lap();
+  if (!calm) await sleep(700);   // the passes that use the frames before settle on a camera held still
+  const cdp = await page.createCDPSession(), pic = Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 92 })).data, 'base64'); await cdp.detach(); lap();
   fs.writeFileSync(path.join(out, name), pic);
-  return { late, ...(await page.evaluate(() => { const k = window.__W.camera; return k ? { pos: k.position.toArray().map((x) => +x.toFixed(2)), fov: +k.fov.toFixed(2) } : {}; })) };
+  return { late, ms: t.slice(1).map((x, i) => x - t[i]),   // it stood still, its thirty frames were drawn, it was taken
+    ...(await page.evaluate(() => { const k = window.__W.camera; return k ? { pos: k.position.toArray().map((x) => +x.toFixed(2)), fov: +k.fov.toFixed(2) } : {}; })) };
 }
 
 // ---- the sheets: drawn by the same browser, from the pictures on disk ----
@@ -171,7 +175,7 @@ async function sameAs({ inputs, root, cars, body, out, log }) {
 
 // ---- one world for a checkout, standing between looks (lib/standing.js), for these pictures and for the films ----
 const KIND = () => W.shaOf(['run.js', 'standin.js', '../film/run.js', '../../lib/hubworld.js', '../../lib/standing.js'].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n'));
-const standing = ({ root, cars, scale, body, few, date, minutes, old, log }) => W.stand({ root, kind: KIND(), minutes, old, log, setup: { cars, scale, body, out: few ? few.out : [] }, usual: { cars: 14, scale: 1.2, body: 'car' },
+const standing = ({ root, cars, scale, body, few, date, minutes, old, log }) => W.stand({ root, kind: KIND(), minutes, old, log, setup: { cars, scale, body, out: few ? few.out : [], wide: few ? few.wide : [] }, usual: { cars: 14, scale: 1.2, body: 'car' },
   open: (s) => ({ cars: s.cars, scale: s.scale, px: PX, date, inject: s.body === 'car' ? standin.inject(root) : '', patches: [NEAR, ...film().LINES, ...(s.out.length ? [leaveOut(s.out)] : [])] }) });
 const minutesOf = (x) => { const n = Number(x || W.IDLE_MIN); if (!(n > 0 && n <= 60)) throw T.refuse('minutes is a number above 0, 60 at most'); return n; };
 
@@ -207,7 +211,7 @@ async function run({ inputs, out, log }) {
   const cut = root ? new Map([[root, await someOf(root, some, places, true)], ...(old ? [[old, await someOf(old, some, places, false)]] : [])]) : null;
   const faults = [], notes = new Set(), stood = new Map(), olds = path.join(out, 'before');   // a warning is a note: the engine gives two on every opening. stood: where each picture was taken from
   let browser = null, hub = null;
-  if (root && !stands && !process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'map stills ' + path.basename(root)); t0 = Date.now();   // the wait for a slot is not the hub's opening
+  if (root && !stands && !process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'map stills ' + path.basename(root), root); t0 = Date.now();   // the wait for a slot is not the hub's opening
   // one checkout, open once, every place in every light; the older one, second, from where the first was seen
   const take = async (root, out, who) => {
     const rec = record(out), mine = [], few = cut.get(root); t0 = Date.now(); if (few) log(`${who}not loaded, so not in the pictures: ${few.out.join(', ') || 'nothing'}`); else if (some !== 'all') notes.add(who + 'the areas of this checkout could not be chosen, so all are loaded');
@@ -219,13 +223,15 @@ async function run({ inputs, out, log }) {
     log(`${who}open in ${((Date.now() - t0) / 1000).toFixed(0)} s, ${hub.world.n} cars, ${places.length} pictures in each of ${lights.join(', ')}`);
     let seen = 0, was = hub.standing ? '' : '1 0';
     for (const [i, light] of lights.entries()) {
-      if (i || hub.standing) await hub.page.evaluate((d) => { if (!window.__W.solar) throw new Error('this hub has no clock to set'); const R = window.__W.renderer; if (window.__stillBase !== undefined) { R.toneMappingExposure = window.__stillBase; window.__stillBase = undefined; } window.__W.solar.clock(d); }, when[light]);
+      const same = !!hub.standing && await hub.page.evaluate((d) => window.__lightIs === d, when[light]);   // a clock that is set again turns every shadow again
+      if ((i || hub.standing) && !same) await hub.page.evaluate((d) => { if (!window.__W.solar) throw new Error('this hub has no clock to set'); const R = window.__W.renderer; if (window.__stillBase !== undefined) { R.toneMappingExposure = window.__stillBase; window.__stillBase = undefined; } window.__W.solar.clock(d); window.__lightIs = d; }, when[light]);
+      let calm = same && hub.stood;
       // a moment of one's own is exposed as the four are, by whether it is dark then: the hub's sky says so, or in a hub without one the hour
       const as = LIGHTS[light] ? light : (await hub.page.evaluate((d) => { const S = window.__W.solar, h = new Date(d).getHours(); return S && S.sky ? S.sky().day < 0.5 : h < 6 || h > 18; }, when[light])) ? 'night' : 'noon';
       for (const p of places) {
         if (was !== p.car + ' ' + p.turned) { await choose(hub.page, p.car, p.turned); was = p.car + ' ' + p.turned; }
         const key = fileOf(light, p.name), F = who && stood.has(key) ? await sameSpot(hub.page, p, stood.get(key), log) : await poseFor(hub.page, as, p, gate); if (!who) stood.set(key, F);
-        const r = await shoot(hub, light, p, F, out, mark + key); took.push(mark + key); if (r.late) mine.push(`${who}${light} ${p.name}: ${r.late}`);
+        const r = await shoot(hub, light, p, F, out, mark + key, calm); took.push(mark + key); calm = !!hub.standing; if (r.late) mine.push(`${who}${light} ${p.name}: ${r.late}`);
         rec.shots[mark + key] = { light, when: when[light], place: p.name, group: p.group, ...(p.says ? { says: p.says } : {}), checkout: root, at: new Date().toISOString(), ...r };
         for (const e of hub.errors.slice(seen)) { if (/^warn/.test(e)) notes.add(e); else mine.push(`${who}${light} ${p.name}: ${e}`); } seen = hub.errors.length;
       }

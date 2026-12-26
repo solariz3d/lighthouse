@@ -2,7 +2,7 @@
 /* standing.js: A WORLD THAT STAYS OPEN between looks, one hidden browser for a checkout, so that a second look pays for its pictures and not for the opening.
  *
  *   const hub = await stand({ root, setup, open, minutes, old, log })     the world of that checkout, opened if none stands; used like openHub's
- *     setup   { cars, scale, body, out }  what it is opened with; out: the areas left out. A look at less than what stands is answered by what stands
+ *     setup   { cars, scale, body, out, wide }  what it is opened with; out: the areas this look can do without; wide: those the world is opened without, fewer, so that the next look finds its own. A look at less than what stands is answered by what stands
  *     open    more of openHub's own arguments, plain data: { inject, patches, date, px }
  *     old     true: look even though files have changed since. hub.old then names them, and every picture has to say so
  *     hub.close()   lets go of it. The world stays, and draws nothing while nobody looks
@@ -86,7 +86,7 @@ async function keep(key) {
   try { sweep(); hub = await openHub({ root: job.root, ...job.open, flags: ['--user-data-dir=' + profile], hold: true, log: console.log }); } catch (e) { return end(String(e.message || e).slice(0, 1500), 'failed'); }
   if (over) { await hub.close(); return process.exit(0); }
   hub.browser.on('disconnected', () => end('its browser is gone')); last = Date.now();
-  await hub.page.evaluate(() => { window.__hand = true; });
+  await hub.page.evaluate((d) => { window.__hand = true; window.__lightIs = d; }, job.open.date || '');
   Object.assign(state, { state: 'stands', ws: hub.browser.wsEndpoint(), port: hub.port, browser: hub.browser.process().pid, world: hub.world, applied: hub.applied(), errors: [...hub.errors], opened: new Date().toISOString() }); if (!over) write(file, state);
 }
 
@@ -109,11 +109,11 @@ async function stand({ root, setup, usual = {}, open, kind = '', minutes = IDLE_
     let s = read(file), stood = alive(s) && s.state === 'stands', changed = [], served = null; await free({ fresh: !stood });
     if (stood) { let why = s.kind !== kind ? 'the bench itself has changed since' : s.ref !== refOf(root) ? 'the checkout is on another branch now' : lacks(s.setup, setup);
       if (!why) { served = await servedOf(s.port); changed = changedSince(root, served); if (changed.length && !old) { why = `OLD: ${changed.length} file${changed.length > 1 ? 's have' : ' has'} changed since it was opened`; for (const c of changed.slice(0, 12)) log(`  ${c.file} ${c.why}`); } }
-      if (why) { log(`the standing world is not used: ${why}. It is opened anew`); setup = { ...setup, cars: setup.cars ?? s.setup.cars, scale: setup.scale ?? s.setup.scale, body: setup.body ?? s.setup.body, out: setup.out.filter((n) => s.setup.out.includes(n)) }; changed = []; stood = false; } }
+      if (why) { log(`the standing world is not used: ${why}. It is opened anew`); setup = { ...setup, cars: setup.cars ?? s.setup.cars, scale: setup.scale ?? s.setup.scale, body: setup.body ?? s.setup.body, out: setup.out.filter((n) => s.setup.out.includes(n)), wide: (setup.wide || setup.out).filter((n) => s.setup.out.includes(n)) }; changed = []; stood = false; } }
     if (!stood) {
-      for (const k of Object.keys(usual)) setup[k] = setup[k] ?? usual[k]; await endWorld(root);
+      for (const k of Object.keys(usual)) setup[k] = setup[k] ?? usual[k]; setup = { ...setup, out: setup.wide || setup.out }; delete setup.wide; await endWorld(root);
       const others = worlds().filter((w) => w.key !== key).sort((a, b) => Date.parse(a.opened || a.asked) - Date.parse(b.opened || b.asked)); if (others.length >= MOST) throw T.refuse(`${others.length} worlds stand already, and more would crowd the card: ${others.map((w) => w.root).join(', ')}. End one: --stand end --checkout <it>`);
-      if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'a world to stand, ' + path.basename(root)); await free({ fresh: true });
+      if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'a world to stand, ' + path.basename(root), root); await free({ fresh: true });
       const args = open(setup), t0 = Date.now(), env = { ...process.env }; delete env[H.TOKEN_ENV]; gone(at(key, '.end')); gone(file); write(at(key, '.job'), { root, setup, kind, minutes, open: args });
       const said = fs.openSync(at(key, '.log'), 'w'), child = spawn(process.execPath, [__filename, '--keep', key], { detached: true, windowsHide: true, stdio: ['ignore', said, said], env, cwd: dirOf() }); fs.closeSync(said); child.unref(); let dead = 0; child.once('exit', () => { dead = Date.now(); });
       for (;;) { s = read(file); if (s && !['opening'].includes(s.state)) break; if (dead && Date.now() - dead > 1000) throw new Error('the keeper of the world went away; its last words are in ' + at(key, '.log')); if (Date.now() - t0 > 300000) { await endWorld(root); throw new Error('the world did not open in 300 s'); } await sleep(150); }
@@ -124,10 +124,12 @@ async function stand({ root, setup, usual = {}, open, kind = '', minutes = IDLE_
     let browser; try { browser = await connect(s); } catch (e) { throw lost(e); }
     const page = (await browser.pages()).find((p) => p.url().includes('/__page.html')); if (!page) { await browser.disconnect(); throw new Error('the standing browser has no world in it'); }
     const errors = [...s.errors], heard = [['pageerror', (e) => errors.push(String((e && e.message) || e).slice(0, 400))], ['console', (m) => { if (['error', 'warn', 'warning'].includes(m.type())) errors.push(`${m.type()}: ${m.text().slice(0, 400)}`); }]]; for (const [n, f] of heard) page.on(n, f);
-    await page.bringToFront(); await page.evaluate(() => { window.__hand = false; });
+    // between looks the page lies behind the browser's first, blank one and is frozen: told only not to draw, it still took a seventh of a processor. In this order, and back the same way:
+    // one that is frozen in front comes back hidden, and never gets a frame again
+    const cdp = await page.createCDPSession(), life = (state) => cdp.send('Page.setWebLifecycleState', { state }); await life('active'); await page.bringToFront(); await page.evaluate(() => { window.__hand = false; });
     const missing = []; let shut = false;
-    return { page, browser, world: s.world, port: s.port, errors, missing, standing: s, stood, old: changed, lost, applied: () => s.applied, refused: () => page.evaluate(() => window.__refused || []), served: async () => { const v = await servedOf(s.port); missing.splice(0, missing.length, ...v.missing); return v; },
-      close: async () => { if (shut) return; shut = true; try { await page.evaluate(() => { window.__hand = true; window.__still = null; }); for (const [n, f] of heard) page.off(n, f); await browser.disconnect(); } catch (e) { if (alive(read(file))) throw e; } finally { drop(); } } };
+    return { page, browser, world: s.world, port: s.port, errors, missing, standing: s, stood, limit: stood ? 150000 : 300000, old: changed, lost, applied: () => s.applied, refused: () => page.evaluate(() => window.__refused || []), served: async () => { const v = await servedOf(s.port); missing.splice(0, missing.length, ...v.missing); return v; },
+      close: async () => { if (shut) return; shut = true; try { await page.evaluate(() => { window.__hand = true; window.__still = null; }); for (const [n, f] of heard) page.off(n, f); const [blank] = (await browser.pages()).filter((q) => q !== page); if (blank) await blank.bringToFront(); await life('frozen'); await browser.disconnect(); } catch (e) { if (alive(read(file))) throw e; } finally { drop(); } } };
   } catch (e) { drop(); throw e; }
 }
 module.exports = { stand, endWorld, worlds, changedSince, stampOf, wordsIn, whyEnd, refOf, lacks, shaOf, keyOf, dirOf, IDLE_MIN };
