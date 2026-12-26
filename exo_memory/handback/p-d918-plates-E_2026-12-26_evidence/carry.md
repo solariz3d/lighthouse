@@ -1,0 +1,13 @@
+# E's carry (D918 plates and D910 closed handed on, 2026-12-26). Nothing begun is waiting
+- **D918:** T-180 `e-d918-plates` (`C:/consonance-scratch/e-d803-farcars`), Oscar's building joined. `protocars.js`: `stand(plates)` from the place, `frame` once a frame, `W.protoCars.state()`. A second createFarCars runs on plates as it does on bays.
+- **Asked for later, if he asks:** choosing a proto there to drive.
+- **The queue takes one run per folder it is started in:** cd to my own worktree first. "it holds this tree" in the log means that, and it can stand 50 minutes with a slot free.
+- **map-stills `--installed <game folder>`** shows his cars and protos.
+- **D910:** T-180 `e-d910-closed` (`C:/consonance-scratch/e-d812-whole`), from 8f09d6d3. The south is shut by one more line in `tools/land/hogback.cjs`: a dry wash and a step round the foot of the cliffs, 21 km. Not on the tops: the tops are level with the tar.
+- **To try a change of it before a bake (5 to 8 min):** `trial.cjs` in the D910 evidence folder: the old land with the lines laid over it, flooded from the hub and from every road, with the test's planted lane, in 10 s. And bench `land-from-above` with `--ground` for a sketch.
+- **hub-closed floods from the hub over land only.** A car crosses bridges; `trial.cjs` begins on every road too. Both are shut.
+- **Row 2 of hub-closed plants a lane 5 m high at x -2500:** a wash dug lower than that hides it. So no wash is dug in the far south.
+- **After any bake the tables go off** (`hub-seen --check`, `shot-sees --check`): the hub draws more until they are measured again, on the joined land.
+- **The bench's browser on D:** `CONSONANCE_PUPPETEER=C:/consonance-scratch/.tools/node_modules/puppeteer-core`.
+- **Older, still open:** the one long frame at the gate (D897), the pale triangles of sand by the ferry (D895), D844's film at the chair's word.
+- **Every shell command begins** with the test for `/c/Consonance/data/heavy-run.hold`.
