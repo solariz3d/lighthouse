@@ -20,6 +20,11 @@ READ FIRST: exo_memory/research/how_real_roads_meet_2026-12-25.md, line 25; then
 **One trap.** `e-d885-shots` holds `a-d878-cells` as far as bf9bc41d, and by Alpha's own word the table of the hub's cells in b92064cc and bf9bc41d is wrong: seven lamps in the farms go dark by night. If Alpha's mend is not in, leave that table switched off (after Bravo's bake its own guard does that) and measure it NOT anew. Say in the hand-back which it was.
 Clashes by trial merge: `CHANGELOG.md`, `MAP.md`, `rim_bridges/index.js`, `outside/desert.js`.
 
+## Changed 06:01: he opened his track builder at 05:59, the timing voided itself
+- **The timing of a2ce8f1f is dropped.** When he closes the builder the build comes first: steps 3 to 6 below, at once. D878 is green and in it (a-d878-cells 2b6b1078).
+- **After the install, one timing of the NEW build,** alone, 25 minutes at most: the hub at rest and turning against e7574d5a, forward and back, then the idle shots' list as far as the time goes. ROOM 8 and 11 are dropped. Then the whole suite.
+- While he flies: nothing of ours runs; pictures and looks of the builders neither.
+
 ## In this order
 1. Now, till 06:00, and while the timing runs: the join, by hand, no run.
 2. The timing, 06:00 to about 06:40, as ordered.
