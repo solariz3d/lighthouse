@@ -4,6 +4,7 @@
  *   const hub = await openHub({ root, cars, px: [w, h], scale, date, hold, log })
  *     hub.page       the puppeteer page, the hub open and whole (hub.world: its cars, sky and sizes)
  *     hub.errors     what the page complained of; hub.missing: files asked for and not there; hub.refused(): what the content policy turned away
+ *     hub.served()   what the page was given: { files: { <path in the checkout>: sha1 as it lay on disk }, missing, twice: [given in two versions] }; the page's server tells it too, /__served
  *     hub.close()    ends the browser and the server
  *   ac: an Assetto Corsa folder, for its real T-180 cars in place of grey boxes (read only)
  *   hold: the cameras can be held still by window.__still (the stills); without it the page is served as it ships (the timings).
@@ -15,6 +16,7 @@
  * The cars are plain grey boxes unless ac is given. Nothing is written into the checkout. */
 const fs = require('fs');
 const http = require('http');
+const crypto = require('crypto');
 const path = require('path');
 const zlib = require('zlib');
 const scratch = require('../../tools/scratch.js');
@@ -116,6 +118,8 @@ function realCars(ac) {
 async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900], scale = 1, date, hold = false, still = true, inject = '', flags = [], before = null, patches = [], port = 0, log = () => {} }) {   // port: 0 any free one. What a browser keeps (files, shaders) it keeps for one address, so a second opening that is to find it needs the first one's (hub.port)
   if (!isHub(root)) throw refuse(root + ' is not a T-180 checkout: no app/home/world there');
   const errors = [], missing = [], faults = [], applied = new Set(), car = boxCar(root, carDraws), real = ac ? realCars(ac) : null;
+  const files = {}, twice = new Set(), gave = (rel, b) => { const f = rel.replace(/\\/g, '/'), sha = crypto.createHash('sha1').update(b).digest('hex'); if (files[f] && files[f] !== sha) twice.add(f); files[f] = sha; }, served = () => ({ files, missing: missing.map((u) => u.replace(/^\//, '')), twice: [...twice] });
+  for (const f of ['src/export/kn5write.js', 'src-tauri/tauri.conf.json']) { const p = path.join(root, f); if (fs.existsSync(p)) gave(f, fs.readFileSync(p)); }   // read here and not asked for by the page
   let csp = '';
   try { csp = Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'src-tauri/tauri.conf.json'), 'utf8')).app.security.csp).map(([k, v]) => `${k} ${v}`).join('; '); } catch (e) { if (e.code !== 'ENOENT') throw e; log('note: no app settings in the checkout, so the page runs without its content policy'); }
   const srv = http.createServer((q, s) => {
@@ -124,10 +128,12 @@ async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900
     if (url === '/__page.js') return send(200, 'text/javascript', pageJs(cars, !!real));
     if (url.startsWith('/__real/') && real) { const f = new URL(q.url, 'http://x').searchParams.get('path');
       try { return url === '/__real/cars' ? send(200, 'application/json', JSON.stringify({ ac_root: ac, cars: real.cars })) : url === '/__real/car' ? send(200, 'application/json', JSON.stringify(real.files(f))) : send(200, 'application/octet-stream', real.bytes(f)); } catch (e) { errors.push('a car could not be read: ' + e.message); return send(403, 'text/plain', ''); } }
+    if (url === '/__served') return send(200, 'application/json', JSON.stringify(served()));
     if (url === '/__car.kn5') return send(200, 'application/octet-stream', car);
     const p = path.resolve(root, '.' + url), rel = path.relative(root, p); if (rel.startsWith('..') || path.isAbsolute(rel)) return send(403, 'text/plain', '');
     fs.readFile(p, (e, b) => {
       if (e) { missing.push(url); return send(404, 'text/plain', ''); }
+      gave(rel, b);
       for (const c of [...PATCHES, ...patches]) if (url.endsWith(c.file) && (c.id || hold || !c.needed)) { const t = b.toString().replace(/\r\n/g, '\n'), n = t.split(c.from).length - 1; if (n === 1) { b = Buffer.from(t.replace(c.from, () => c.to)); if (c.id) applied.add(c.id); } else if (c.needed) faults.push(`${c.file} has the line "${c.from.trim()}" ${n} times and not once, so the cameras cannot be held`); }
       send(200, TYPES[path.extname(p).toLowerCase()] || 'application/octet-stream', b);
     });
@@ -148,7 +154,7 @@ async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900
     await page.waitForFunction(() => window.__ready || window.__failed, { timeout: 240000, polling: 200 }).catch(() => { throw new Error('the hub did not open in 240 s\n' + why()); });
     const failed = await page.evaluate(() => window.__failed); if (failed || faults.length) throw new Error(`the hub did not open: ${failed || ''}\n${why()}`);
     const world = await page.evaluate(() => { window.__home.selectCar(window.__home.state.cars[0].id); const W = window.__W, i = W.solar && W.solar.info(); return { n: W.n, backend: W.backend, info: i && JSON.parse(JSON.stringify(i)) }; });
-    return { page, browser, world, port: srv.address().port, errors, missing, close, applied: () => [...applied], refused: () => page.evaluate(() => window.__refused || []) };
+    return { page, browser, world, port: srv.address().port, errors, missing, close, served: async () => served(), applied: () => [...applied], refused: () => page.evaluate(() => window.__refused || []) };
   } catch (e) { await close(); throw e; }
 }
-module.exports = { openHub, isHub, launch, boxCar, FRAME };
+module.exports = { openHub, isHub, launch, puppeteer: findPuppeteer, boxCar, FRAME };

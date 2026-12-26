@@ -41,6 +41,11 @@ test('a land that cannot be told to keep up with the clock is said, not filmed i
   const r = await film('old', { checkout: OLD.repo, speed: '43200', clock: 'runs', light: '2026-12-21T09:00', row: '0' });
   assert.strictEqual(r.exit, 1); assert.match(r.said, /FAULT the land's shade could not be told/);
 });
+test('film-in-a-standing-world: a second film is taken in the world of the first', async () => {
+  const W = require('../../lib/standing.js'); process.env.CONSONANCE_WORLDS = path.join(P.base, 'worlds'); process.env.CONSONANCE_PROC_LIST = path.join(P.base, 'processes.txt'); fs.writeFileSync(process.env.CONSONANCE_PROC_LIST, '1|idle|0|\n'); test.after(() => W.endWorld(P.repo));
+  const a = await film('stands', { stand: 'yes' }), w = W.worlds()[0]; assert.strictEqual(a.exit, 0, a.said); assert.ok(w, a.said); const b = await film('stands2', { stand: 'yes', light: 'night' });
+  assert.strictEqual(b.exit, 0, b.said); assert.match(b.said, /a world stands since/); assert.strictEqual(W.worlds()[0].pid, w.pid); assert.ok(fs.statSync(path.join(b.out, 'edge_night.mp4')).size > 500); assert.match(b.said, /made from T-180/);
+});
 
 // ---- a walk from eye to eye ----
 const { along } = require('./run.js'), stops = [[0, 0, 0], [10, 0, 0], [10, 0, 10], [10, 5, 12]].map((pos, i) => ({ pos, dir: i < 2 ? [1, 0, 0] : [0, 0, 1], fov: 40 }));
