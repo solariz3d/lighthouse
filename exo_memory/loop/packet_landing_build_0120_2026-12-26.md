@@ -22,7 +22,7 @@ READ FIRST: exo_memory/research/land_shaped_for_roads_2026-12-23.md; then C:/Use
 - `STAND` in `areas/rim_bridges/way.js` stays **true**; Charlie's branch says false.
 - The scope red of D867 is accepted: `app/core/worldground.js`, that path only. `hub-network` 14 of 15 is known.
 - The changelog says the teeth at the corner are gone: they are smaller, 4.8, 5.3 and 6.3 m. Make it say so.
-- D870, D873 and D874 ride it if they are handed on before you build; wait for none. D875 (the south road) stays OUT until he has said yes to it.
+- D870, D873, D874 and D875 (the south road, his yes 01:17: `exo_memory/loop/change_d875_south_has_his_yes_2026-12-26.md`) ride it if they are handed on green before you build; wait for none. What misses it goes in the build after.
 
 ## Checks, and no more than these
 - Parse the changed modules; the files that read the changes, once; the credential scan. The accepted reds of your last hand-back stand; any other stops its own branch. The models fit their 104 MB.

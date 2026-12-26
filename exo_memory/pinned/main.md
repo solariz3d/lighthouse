@@ -35,9 +35,9 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **Installed on D 22:49: T-180 main e7574d5a.** Owed: the whole suite on the installed build, when LIB says he is away.
 - **Finished, waits for ROB RUN to close (R):** 2f1f933c = D860 without crop rows, D861+D864, D862, D863; `loop/packet_landing_build_2340_2026-12-25.md`. File them at LIB's all-clear.
 - **Joining on top (R), D876:** D867 land c7c072ae (red accepted: app/core/worldground.js), D871 steel 5ceb707e, D866 dust ec1d48bf, D872 rows 745d4409; `loop/packet_landing_build_0120_2026-12-26.md`. Whichever is ready when his game closes goes in, once.
-- **Running:** A D870 places seen from the hub; B D875 the south rim road, a TRIAL, in no build before his yes; C D874 held hub on a busy machine, places sooner; E D873 leaves and fronds.
+- **Running:** A D870 places seen from the hub; B D875 the south rim road (his yes 01:17: lands in the first build after it is green); C D874 held hub on a busy machine, places sooner; E D873 leaves and fronds.
 - **D849 filed:** the C: job acts first at 05:40 on 12-26, no timing hold across it; LIB reads it.
-- **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines on every object. **Waits for him:** the south road, the wind by ear, the popping by eye.
+- **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines on every object. **Waits for him:** the wind by ear, the popping by eye.
 - **His 23:30: far too much testing.** Every order names a second piece; no waiting, no counting twice, no timing to prove a mend (`loop/change_build_while_it_runs_2026-12-25.md`).
 - **The land's bake touches `app/core`:** put it in the allow list.
 - **Not ordered:** roadside-index view cost, `r-d828-benches-join`, caustics.
