@@ -185,7 +185,7 @@ const standing = ({ root, cars, scale, body, few, date, minutes, old, log }) => 
 const minutesOf = (x) => { const n = Number(x || W.IDLE_MIN); if (!(n > 0 && n <= 60)) throw T.refuse('minutes is a number above 0, 60 at most'); return n; };
 
 async function run({ inputs, out, log }) {
-  const stands = inputs.stand && inputs.stand !== 'no' ? inputs.stand : ''; if (stands && (!inputs.checkout || inputs.before || inputs.same || inputs.tracks || inputs.page === 'builder')) throw T.refuse('stand is for the hub\'s world of one checkout: give checkout, and leave out before, same, tracks and page builder');
+  const stands = inputs.stand && inputs.stand !== 'no' ? inputs.stand : ''; if (stands && (!inputs.checkout || inputs.before || inputs.same || inputs.tracks || inputs.installed || inputs.page === 'builder')) throw T.refuse('stand is for the hub\'s world of one checkout: give checkout, and leave out before, same, tracks, installed and page builder');
   if (stands === 'end') { log(await W.endWorld(path.resolve(inputs.checkout)) ? 'the standing world is ended' : 'no world of this checkout stands'); return 0; }
   if (inputs.page === 'builder') return require('./builder.js').pictures({ inputs, out, log });   // the world under the track builder's road
   const root = inputs.checkout ? path.resolve(inputs.checkout) : '', scale = Number(inputs.scale), cars = Number(inputs.cars), body = inputs.body || 'car';
@@ -220,12 +220,15 @@ async function run({ inputs, out, log }) {
   // one checkout, open once, every place in every light; the older one, second, from where the first was seen
   const take = async (root, out, who) => {
     const rec = record(out), mine = [], few = cut.get(root); t0 = Date.now(); if (few) log(`${who}not loaded, so not in the pictures: ${few.out.join(', ') || 'nothing'}`); else if (some !== 'all') notes.add(who + 'the areas of this checkout could not be chosen, so all are loaded');
-    hub = stands ? await standing({ root, cars, scale, body, few, date: when[lights[0]], minutes: minutesOf(inputs.minutes), old: stands === 'old', log }) : await openHub({ root, cars, px: PX, scale, date: when[lights[0]], hold: true, log, inject: body === 'car' ? standin.inject(root) : '', patches: [NEAR, ...(few ? [few.patch] : [])] }); browser = hub.browser;
+    hub = stands ? await standing({ root, cars, scale, body, few, date: when[lights[0]], minutes: minutesOf(inputs.minutes), old: stands === 'old', log }) : await openHub({ root, cars, px: PX, scale, date: when[lights[0]], hold: true, log, ac: inputs.installed ? path.resolve(inputs.installed) : '', protos: !who, inject: body === 'car' && !inputs.installed ? standin.inject(root) : '', patches: [NEAR, ...(few ? [few.patch] : [])] }); browser = hub.browser;
     if (fs.existsSync(path.join(root, 'app/home/world/areas/index.js')) && !hub.applied().includes(NEAR.id)) notes.add(`${who}this checkout's loader does not say which area is due from near by (${NEAR.from} is not in it once), so a place may be pictured in its far version: look twice`);
     const info = hub.world.info || {}, own = info.gate, gate = Number.isFinite(own) ? own * 180 / Math.PI : own && Number.isFinite(own.a) ? own.a * 180 / Math.PI : GATE;
     if (hub.standing && hub.standing.setup.out.length < (few ? few.out.length : 0)) notes.add(`more stands in this world than was asked for: ${few.out.filter((n) => !hub.standing.setup.out.includes(n)).slice(0, 8).join(', ')}`);
     const mark = hub.old && hub.old.length ? 'OLD-' : '', took = [];
     log(`${who}open in ${((Date.now() - t0) / 1000).toFixed(0)} s, ${hub.world.n} cars, ${places.length} pictures in each of ${lights.join(', ')}`);
+    // the cars from before come when nobody looks at their plates: the eye goes up into the sky till they stand
+    if (inputs.installed) { const got = await hub.page.evaluate(async () => { const P = window.__W.protoCars; if (!P) return null; window.__still = { pose: { pos: [0, 300, 0], dir: [0, 1, 0.001], fov: 20 }, ev: 0 }; const end = performance.now() + 120000, on = () => { const s = P.state(); return s.shown >= s.of && (!s.far || s.far.made + s.far.failed >= s.of); }; while (!on() && performance.now() < end) await new Promise((r) => setTimeout(r, 200)); return { ...P.state(), ms: Math.round(performance.now()) }; });
+      if (got) { log(`the cars from before: ${got.shown} of ${got.of} on their plates, ${got.far ? got.far.made : 0} with a copy for far off, ${got.ms} ms after the page began`); if (got.shown < got.of) mine.push(`${who}only ${got.shown} of ${got.of} cars from before stand`); } }
     let seen = 0, was = hub.standing ? '' : '1 0';
     for (const [i, light] of lights.entries()) {
       const same = !!hub.standing && await hub.page.evaluate((d) => window.__lightIs === d, when[light]);   // a clock that is set again turns every shadow again

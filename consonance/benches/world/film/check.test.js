@@ -66,3 +66,6 @@ test('what-pops: many pieces of a kind in one picture are one line, a step of th
 
 // ---- jumps.js: does a part of a finished film blink ----
 test('a point that goes over and comes straight back is counted, one that goes over and stays is not', () => { const { jumps } = require('./jumps.js'), r = jumps([[100, 100], [200, 200], [100, 200], [100, 200]]); assert.equal(r.back, 1); assert.deepEqual([...r.at], [1, 0]); assert.deepEqual(r.line, [2, 1, 0]); });
+
+// ---- acts.js ----
+test('asked-of-the-world: the acts come in the order of their seconds, and one without a second is refused', () => { const { actsOf } = require('./acts.js'); assert.deepEqual(actsOf("8: el.fromProtos(); 1: el.toProto(1)").map((a) => [a.at, a.does]), [[1, 'el.toProto(1)'], [8, 'el.fromProtos()']]); assert.throws(() => actsOf('el.toProto(1)'), /an act is a second and what is done/); });

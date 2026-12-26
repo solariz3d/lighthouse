@@ -17,6 +17,7 @@
     "same": { "what": "a second checkout, the one from before: are its pictures the same as checkout's, pixel for pixel? With no places and no eyes: every fixed camera by day and night, and ten points of one fast flight. places may name flight too; eyes are your own cameras, alone or beside places", "like": "old checkout" },
     "plant": { "what": "with same: an area's name; it is moved 10 cm in checkout as it is served, so you see the difference found" },
     "cars": { "what": "how many stand-in cars stand on the ring", "default": "14" },
+    "installed": { "what": "an Assetto Corsa folder: its own cars stand in the hub instead of made-up ones, and its cars from before on their plates behind it. Only read; the pictures stay in your out folder" },
     "car": { "what": "which car is the chosen one for the idle shots, with commas: 1 is the first bay", "default": "1" },
     "turned": { "what": "how far the chosen car is turned on its table for the idle shots, in degrees, with commas", "default": "0" },
     "at": { "what": "which moment of an idle shot's move, with commas: start, middle, end, or a share from 0 to 1", "default": "start" },
