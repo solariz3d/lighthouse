@@ -79,6 +79,12 @@ test('only some roads, only near a place, and only so many rows', async () => {
   assert.deepStrictEqual(brief((await use({ near: at(3, 900).map((v) => v.toFixed(1)).join(',') + ',20' })).rows), [['width', true, 'wide']]);
   assert.match((await use({ rows: '2' })).said, /and \d+ more, in joints\.txt/);
 });
+// a paint of its own for two ends of the made-up network: what the reader (paint.js) gives for a checkout that draws its roads
+test('painted-lines: each change at a joint is told by its kind, an even one is not, and a checkout that draws no roads says so', async () => {
+  const { breaksAt } = require('./paint.js'), set = { dash: 0.75, edge: 0.05 }, end = (more) => ({ middle: 1, dash: 0, every: 9, edge: 3.3, shows: true, ...more }), told = (a, b) => breaksAt(end(a), end(b), set).map((q) => q.what);
+  assert.deepStrictEqual(told({}, {}), []); assert.deepStrictEqual(told({ dash: 4 }, { dash: 5 }), [], 'in step across the joint'); assert.deepStrictEqual(told({ dash: 4 }, { dash: 2 }), ['dash']); assert.deepStrictEqual(told({ middle: 2 }, {}), ['middle']); assert.deepStrictEqual(told({ middle: 2, dash: 3 }, { middle: 2 }), [], 'a double line has no dashes');
+  assert.deepStrictEqual(told({ edge: 4 }, {}), ['edge']); assert.deepStrictEqual(told({ shows: false }, {}), ['gap']); const r = await use({ only: 'paint' }); assert.strictEqual(r.rows.length, 0); assert.match(r.said, /the paint was not read/);
+});
 test('what was given wrong is refused in a sentence', async () => {
   const no = (set, why) => assert.rejects(use(set), (e) => { assert.match(e.message, why); assert.ok(e.refused, e.stack); return true; });
   await no({ roads: 'loose two' }, /no road called "loose two"; there are: [^]*loose one/); await no({ only: 'kinks' }, /only takes sharp/); await no({ near: '5,5' }, /near is x,z,metres/); await no({ angle: 'x' }, /angle is a number/); await no({ checkout: base }, /has no road network/);
