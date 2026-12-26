@@ -1,0 +1,7 @@
+# E's carry (17:21, 2026-12-26): three pieces, D943 done, D935 and D948 open
+- **D943 joins:** T-180 `e-d943-joins` 3b6f66eb in `C:/consonance-scratch/e-d797-seams`. Papa takes it into his world. Hand-back `p-d943-joins-E_2026-12-26.md`.
+- **D948 planes:** same checkout, branch `e-d948-planes` (holds D943). The finder is a new bench, `world/fighting-faces` (records tree e-d797-seams-rec): one place a second; `--makers <checkout>` names the lines that draw each side; `--land` hides what lies under the land. Lists and small scripts: `C:/consonance-scratch/e-d948-out`. Left: the hand-back.
+- **The largest cause of flicker is not a place:** the export writes near and far shapes of kit pieces "joined past a distance" (aHome.w > 0) into one file. Papa has it (worldplace.js `take`).
+- **D935 run:** `C:/consonance-scratch/e-d803-farcars`, branch `e-d935-run` ef833583: sixty shots written ahead, `W.coming(n)`. Left: the measuring run `e-d935-out/see.sh places` with CONSONANCE_RUN_SIZE=off (once, let through by the chair), then `node tools/shows.cjs C:/consonance-scratch/o-d917-out/full2.json C:/consonance-scratch/e-d935-out/places.json`, world-shows.test.js, commit, the table on the board for Bravo, hand-back.
+- **The picker's first shot:** the packet wants one with few places where there is a choice; it needs the table.
+- **Traps:** a short run is killed at 90 s, big files fill 2.6 GB (two shares). The export's vertical rims count as walls for a wheel.

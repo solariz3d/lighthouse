@@ -1,0 +1,30 @@
+{
+  "use_when": "Which faces flicker in the exported world or in a .kn5: two colours in one plane, and can anybody see them? No browser, no game; a second a place.",
+  "words": [
+    "z-fighting in the game, a face that shimmers, two colours showing by turns",
+    "flickering stripe, sign, line or edge on a building in Assetto",
+    "coplanar faces of different colour in an exported kn5",
+    "check every place of the exported world for flicker before he drives it"
+  ],
+  "inputs": {
+    "kn5": { "what": "one .kn5, or a folder of them", "required": true, "like": "file or folder" },
+    "of": { "what": "of a folder only these files, names without .kn5, comma between, * for any letters" },
+    "land": { "what": "a T-180 checkout whose land hides what lies under it: the land is in no place's own file. Without it, undersides that lie on the ground are told too", "like": "worktree" },
+    "makers": { "what": "the T-180 checkout the files were made from: each fight then names the lines of code that drew the faces there. It builds the place in node, half a minute a place", "like": "worktree" },
+    "gap": { "what": "millimetres two faces may lie apart and still fight", "default": "4" },
+    "least": { "what": "square metres of one fight at one spot, or it is not told", "default": "0.02" },
+    "colours": { "what": "how far two colours are from one another, the three differences of 0..255 added, before it counts", "default": "40" },
+    "open": { "what": "per cent of the room before the face that is open, or it counts as hidden", "default": "5" },
+    "step": { "what": "which version: 0 the nearest, 1 the next (the number before the last in a mesh's name)", "default": "0" },
+    "leave": { "what": "materials not looked at, * for any letters, comma between (else: leaves and water)" },
+    "show": { "what": "lines told for each file; all are in the results", "default": "6" },
+    "must": { "what": "clean: the run fails when anything can be seen", "values": ["clean"] }
+  },
+  "out": "For each file how many fights can be seen and how many are hidden, worst file first; each with its square metres, how far apart the two lie, how open the place is, both materials with their colours, where, and which way it faces. fights.txt and fights.json in the results folder.",
+  "reset": "Nothing is left: files are only read.",
+  "variations": [
+    { "id": "one", "what": "one file, and it has to be clean", "set": { "kn5": "place.kn5", "must": "clean" }, "job": "p-d948-planes-E_2026-12-26: the sundial's edge" },
+    { "id": "world", "what": "every place of an exported world, the land hiding what lies under it", "set": { "kn5": "folder", "of": "place_*,hub,ring", "land": "worktree" }, "job": "p-d948-planes-E_2026-12-26: the list by place" },
+    { "id": "makers", "what": "one place, each fight with the lines that draw its two faces", "set": { "kn5": "place_x.kn5", "makers": "worktree" }, "job": "p-d948-planes-E_2026-12-26: which line to move" }
+  ]
+}

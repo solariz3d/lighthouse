@@ -76,7 +76,7 @@ function modelsOf(root) {
 }
 const flat = (list, group, models = new Map()) => list.map((q) => {
   const name = String(q.what).replace(/^[^:]*: /, ''), g = q.g, p = g.attributes.position, m = q.m.elements, pos = new Float64Array(p.count * 3); for (let i = 0; i < p.count; i++) pos.set(put(m, p.getX(i), p.getY(i), p.getZ(i)), 3 * i);
-  const model = name.replace(/-[^-]*$/, ''), surface = name.slice(model.length + 1), count = (g.index ? g.index.count : g.attributes.position.count) / 3, held = (models.get(model) || []).filter((c) => c.faces[surface] === count), file = held.length ? held[0].file : undefined; return { name, group, pos, like: g.uuid, where: group || 'hub', model: file ? file + ' ' + model : undefined, set: file ? model + '@' + Array.from(m, (v) => v.toFixed(3)).join() : '', by: file || g.userData.by || 'areas/' + group, ix: g.index ? g.index.array : Array.from({ length: p.count }, (_, i) => i) }; });
+  const model = name.replace(/-[^-]*$/, ''), surface = name.slice(model.length + 1), count = (g.index ? g.index.count : g.attributes.position.count) / 3, held = (models.get(model) || []).filter((c) => c.faces[surface] === count), file = held.length ? held[0].file : undefined; return { name, group, pos, m, like: g.uuid, where: group || 'hub', model: file ? file + ' ' + model : undefined, set: file ? model + '@' + Array.from(m, (v) => v.toFixed(3)).join() : '', by: file || g.userData.by || 'areas/' + group, ix: g.index ? g.index.array : Array.from({ length: p.count }, (_, i) => i) }; });
 
 /** the page's Worker, for a place that does its sums beside the page: the same calls, on a thread of node's */
 function pageWorker() {
