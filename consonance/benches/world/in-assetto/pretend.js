@@ -1,8 +1,10 @@
 'use strict';
-/* pretend.js: a stand-in for the game, for the tests. Node itself is copied as acs.exe and told to load this first (NODE_OPTIONS); in any other program it does nothing.
+/* pretend.js: a stand-in for the game, for the tests. Node itself is copied under the name STAND_IN and told to load this first (NODE_OPTIONS); in any other program it does nothing.
  * PRETEND says what it does: whole | hang | quick | closed | deaf (hangs, and does not hear a polite close). PRETEND_DOCS: the documents it spoils. PRETEND_STRAY: a file it writes where nobody looks. */
 const fs = require('fs'), path = require('path');
-if (path.basename(process.execPath).toLowerCase() === 'acs.exe') {
+const STAND_IN = 'zz-stand-in.exe';   // never the game's own name: every other seat's wait and timing would stop for it
+module.exports = { STAND_IN };
+if (path.basename(process.execPath).toLowerCase() === STAND_IN) {
   const docs = process.env.PRETEND_DOCS, how = process.env.PRETEND, app = path.join(process.cwd(), 'apps/lua/t180_visit'), out = path.join(app, 'out'), w = (f, t) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t); };
   const tries = path.join(docs, 'logs/tries.txt'); fs.appendFileSync(tries, 'x'); if (how === 'quick') process.exit(255);
   // as a real session does: rewrites settings, loses one, adds some, writes into the game's own folder

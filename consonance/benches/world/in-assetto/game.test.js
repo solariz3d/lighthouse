@@ -6,6 +6,7 @@ const { ownOf, whyNot } = require('./game.js');
 const { tellingLines, linesOf } = require('./sheet.js');
 const { stopsOf } = require('./run.js'), { script, lua } = require('./app.js');
 const fs = require('fs'), path = require('path'), scratch = require('../../../tools/scratch.js');
+const { gamesIn } = require('../../../tools/heavy-run.js');
 const row = (name, more = {}) => ({ pid: 7, name, win: true, path: '', ...more }), calm = [row('steam'), row('explorer')];
 
 test('only the game that was started here is ours: the same number and the same birth', () => { const his = { pid: 5, parent: 1, born: 900 }, ours = { pid: 9, parent: 2, born: 1000 }; assert.deepStrictEqual(ownOf([his, ours], { pid: 9, born: 1000 }), [ours]); });
@@ -22,3 +23,5 @@ test('files that are not back are the last thing said', () => assert.match(lines
 test('stops are refused when a name comes twice, a point is short or the list is empty', () => { const f = path.join(scratch.mkdtemp('in-assetto-stops-'), 's.json'), as = (v) => { fs.writeFileSync(f, JSON.stringify(v)); return () => stopsOf(f); }; assert.throws(as([]), /empty/); assert.throws(as([{ name: 'a' }, { name: 'a' }]), /own name/); assert.throws(as([{ name: 'a', eye: [1, 2], look: [0, 0, 0] }]), /three numbers/); assert.strictEqual(as([{ name: 'a', eye: [1, 2, 3], look: [0, 0, 0] }])().length, 1); });
 test('a name with a quote cannot leave its string in the app', () => assert.strictEqual(lua({ a: 'x"\n]' }), '{["a"] = "x\\"\\010]"}'));
 test('a number that is none is refused before the game is opened', () => assert.throws(() => script({ stops: [{ name: 'a', eye: [NaN, 0, 0] }] }), /none/));
+test('a stand-in that is open stops it as the game does', () => assert.match(whyNot([...calm, row('zz-stand-in')], { exe: 'zz-stand-in.exe' }).join(), /zz-stand-in is open/));
+test('no test starts a program with a name the room takes for a game', () => assert.deepStrictEqual(gamesIn([row(require('./pretend.js').STAND_IN)]), []));

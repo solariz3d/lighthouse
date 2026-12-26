@@ -14,6 +14,7 @@
     "put-back": { "what": "yes: only end what a stopped visit left, then stop", "default": "no", "values": ["yes", "no"] },
     "keep-track": { "what": "yes: the track stays in the game after the visit, to be driven by hand", "default": "no", "values": ["yes", "no"] },
     "game": { "what": "the game's folder; without it, found through Steam" },
+    "program": { "what": "the program that is started in it. A stand-in for a rehearsal has another name, for the room takes the game's own for a game being played", "default": "acs.exe" },
     "documents": { "what": "the game's folder under Documents; without it, this user's own" },
     "visits": { "what": "where the visits keep their copies; without it, in the scratch folder" },
     "car": { "what": "a stock car of the game", "default": "abarth500" },
@@ -31,6 +32,7 @@
   "notes": [
     "It takes the screen while the game is open, so the person at it is told first. It refuses while a game, Content Manager or the builder is open, on a locked screen, or without Steam.",
     "The game's setups, replays and pictures are never read, only looked at by size and time.",
+    "Never rehearse with a program called acs.exe: every wait for a game, and every timing, stops for it.",
     "Times mean something only when nothing else is running: start it through heavy-run with --exclusive --timing."
   ],
   "variations": [
