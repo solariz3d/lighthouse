@@ -1,7 +1,7 @@
 'use strict';
 /* acts.js: the hub's own camera filmed while something is asked of the world at given moments (a car chosen, a flight begun, turned back), a picture at a time by the world's own clock.
  * acts: '0: el.toProto(1); 9.5: el.fromProtos()' : at so many seconds, a line of the page's own (W the world's measuring surface, el its element, home the hub's controller).
- * installed: an Assetto Corsa folder whose own cars stand in the hub, only read. Beside the film a row of moments and acts.json: where the camera was in every picture, and how long the frame's draw list was. */
+ * installed: an Assetto Corsa folder whose own cars stand in the hub, only read. The places outside come in as they do for him: a film that needs them all awaits window.__desert.areas.come() in its before line. Beside the film a row of moments and acts.json: where the camera was in every picture, and how long the frame's draw list was. */
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
 const { openHub } = require('../../lib/hubworld.js'), T = require('../../lib/tree.js'), S = require('../map-stills/run.js'), standin = require('../map-stills/standin.js');
 const STEP = { id: 'film-acts', file: '/world/world.js', from: '    const tick = (dt, gap = dt) => {\n', to: '    const tick = (dt, gap = dt) => {\n      if (window.__film) { dt = window.__film.dt(\'the world\'); gap = dt; }\n' };
@@ -13,7 +13,6 @@ async function runActs({ root, out, log, acts, seconds, fps = 30, px = [1280, 72
   const t0 = Date.now(), hub = await openHub({ root, cars, px, scale: 1, date: S.LIGHTS[light], still: false, hold: false, log, ac: installed, protos: !!installed, inject: installed ? '' : standin.inject(root), patches: [S.NEAR, TICK, STEP, ...(few ? [few.patch] : [])] });
   try { const { page } = hub; if (!hub.applied().includes(STEP.id)) throw T.refuse('this checkout\'s world could not be given the film\'s time'); log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
     if (before) await page.evaluate(async (js) => { const W = window.__W, el = document.querySelector('t180-world'), home = window.__home; await new (Object.getPrototypeOf(async () => {}).constructor)('W', 'el', 'home', js)(W, el, home); }, before);
-    await page.evaluate(async () => { const d = window.__desert && window.__desert.areas; if (d) await Promise.race([d.come(), new Promise((r) => setTimeout(r, 90000))]); });
     await page.evaluate(() => { const real = Date.now, t0 = real.call(Date); let t = t0, step = 0; const told = new Map(); Date.now = () => t; window.__film = { ms: 0, go: (ms) => { step++; told.clear(); window.__film.ms = ms - (t - t0); t = t0 + ms; }, dt: (k) => { if (told.get(k) === step) return 0; told.set(k, step); return window.__film.ms / 1000; } }; });
     const cdp = await page.createCDPSession(), where = [], a = Date.now(); let next = 0;
     for (let k = 0; k < n; k++) { const due = []; while (next < list.length && list[next].at <= k / fps + 1e-6) due.push(list[next++].does);
