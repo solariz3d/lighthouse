@@ -10,7 +10,12 @@ SPLIT: Charlie the C: drive (D938); Echo the Sports-125 (D931), then what each i
 ## Where it stands
 The map is C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_assetto_after_first_drive_2026-12-26.md, piece 2. Alpha's hand-back before this one, `p-d940-cost-A_2026-12-26.md` in `C:/consonance-scratch/a-d805-join-rec/exo_memory/handback/`, names the limit by day and by night and the three dearest things. Standing still at noon in his weather: 151 frames a second inside the hub, 166 over it, 201 at the start; 15,423 pieces; 27.6 GB of memory. The lighter twin was no faster.
 
+## His second drive, before the list
+26 December, 15:39: "also durinng the day u can see glitching and pop in with the canyons a bit". Section 2 of `C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_what_he_saw_on_the_second_drive_2026-12-26.md` has what was checked: a land tile changes from fine to coarse at one distance without a blend, and only the finest copy casts a shadow, so at the switch the shape and its big shade go at once. Which of the two he sees is not known: find it first.
+**This part begins now,** before Alpha's figures of the dearest things are there. What is known of the limit: the graphics card, by day (some 18:00) and at midnight, read from outside while he drove, 95 to 98 %; the busiest thread is near full too. So the mend may not cost the card: by figure.
+
 ## What must come out
+0. **The canyons do not jump and do not flicker** as he drives at them by day: their skyline and their shade stay through the switch.
 1. **The mend that hand-back names,** the dearest first. If the processor: what is small and near and of one material joined, and copies by the patch's own trees and lists. If the card: the far land's triangles, the lamps' lights by night, the see-through leaves.
 2. **One world written,** with Oscar's light and water (D939, branch `o-d939-light`) joined in, to `Z:/consonance/p-d940`. The lighter twin is not written again.
 3. What a car hits stays as it is, and he cannot drive out of it. Nothing seen from a road is missing.
@@ -20,7 +25,8 @@ The map is C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_assetto_after_f
 READ FIRST: exo_memory/research/assetto_whole_world_and_deeper_mod_2026-12-26.md, then Alpha's hand-back, then C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_assetto_after_first_drive_2026-12-26.md.
 
 ## How to work
-- Code: `C:/consonance-scratch/p-d805-yard`, once HALO is handed on: `git switch -c p-d940-lighter 823dcaa6`.
+- Code: `C:/consonance-scratch/p-d799-dress`: `git switch -c p-d940-lighter 823dcaa6`. The yards (D941) stay in p-d805-yard, whose look waits in the line.
+- Joined in at the end: Oscar's light (D939), Echo's road joins (D943, `e-d943-joins`), and Charlie's cars (D942) if they stand by then.
 
 - Runs hidden, muted, BelowNormal, through heavy-run. **His builder or his game open stops nothing: runs go on hidden and at low priority; only a frame-time figure and an install wait for it. First thing to see within 15 minutes.** Look for a timing's hold before a run; reading, writing and small tests never wait. No helpers, no new worktree. Push nothing, put nothing on his machine.
 - T-180 is public: no lap ids, room paths or his words in code or commits.
@@ -28,8 +34,8 @@ READ FIRST: exo_memory/research/assetto_whole_world_and_deeper_mod_2026-12-26.md
 
 ## Hand-back
 `exo_memory/handback/p-d940-lighter-P_2026-12-26.md` in `C:/consonance-scratch/p-d769-small-rec`, ten lines at most: `VERDICT: GREEN`, `HOLD` or `RED`; `BRIEF: held` or `BRIEF: wrong: <what, and the path>`; what came of each point; what is weakest; the changelog line. This BASE line only:
-    BASE: C:/consonance-scratch/p-d805-yard 823dcaa6aeceaaa7bcbdf190db7fad664fd52ab2
+    BASE: C:/consonance-scratch/p-d799-dress 823dcaa6aeceaaa7bcbdf190db7fad664fd52ab2
 
-BASE: C:/consonance-scratch/p-d805-yard 823dcaa6aeceaaa7bcbdf190db7fad664fd52ab2
+BASE: C:/consonance-scratch/p-d799-dress 823dcaa6aeceaaa7bcbdf190db7fad664fd52ab2
 SOURCES: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_assetto_after_first_drive_2026-12-26.md
 NEXT: P hand_on exo_memory/handback/p-d940-lighter-P_2026-12-26.md when the new world is written and the pass shows it steadier
