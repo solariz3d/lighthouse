@@ -540,7 +540,7 @@ function reportIdle(h, info, { log, dataDir, env = process.env, spawnFn = requir
 }
 
 function acquire({
-  cmd, dataDir, env = process.env, slots, tree, onClaim, beforeClaim, beforeTake,
+  cmd, dataDir, env = process.env, slots, tree, onClaim, beforeClaim, beforeTake, onStale,
   maxWaitMs = Number(process.env.CONSONANCE_HEAVY_WAIT_MS) || MAX_WAIT_MS, pollMs = POLL_MS,
   alive = pidAlive, confirmGone = pidGone, identify = processIdentity, workLeft = startedWork, log = (s) => process.stderr.write(s + '\n'), now = () => Date.now(), sleep = sleepSync,
   writes, diskFree = freeBytes, diskTotal = janitorTotal, heavy, exclusive = false, holdMaxMs = HOLD_MAX_MS, holdOnly = false, pauseMs, timing = false,
@@ -667,6 +667,7 @@ function acquire({
       return false;
     }
     try { fs.unlinkSync(aside); } catch (_) {}
+    if (onStale && k !== 'hold' && !h.unreadable) onStale(h);
     const age = h.started ? now() - Date.parse(h.started) : null;
     tookOver = { holder: { pid: h.pid ?? null, seat: h.seat ?? null, cmd: h.cmd ?? null, started: h.started ?? null }, age_ms: Number.isFinite(age) ? age : null, reason };
     const ageTxt = `it was ${Number.isFinite(age) ? mins(age) : 'an unknown age'} old (slot ${k})`;
@@ -851,15 +852,23 @@ function hold(opts = {}) {
   // D678 N1 (pane O): a label is never read for a timing session, so a label that says "timing" without the mark is told so, at once, to the one
   // who wrote it. The note gates nothing: a spurious one costs a line.
   if (opts.timing !== true && /\btiming\b/i.test(String(opts.cmd || ''))) process.stderr.write('heavy-run: note: this label mentions timing, but a label is not read for that: only --timing (hold({ timing: true }) from node) marks a timing session, so this run does not gate another seat\'s --status. A timing session also takes --exclusive (GATES.md). If it is not one, nothing to do; "(not a timing session)" is no longer needed.\n');
+  // The log (heavy-run-log.js): one line for each run, written when it ends; a run that was killed is written by the run that finds its lock.
+  const env = opts.env || process.env, L = require('./heavy-run-log.js'), dir = opts.dataDir === undefined ? manifestDataDir() || appDefaultDataDir() : opts.dataDir, asked = Date.now();
+  const me = env[TOKEN_ENV] ? null : L.whose(env.CONSONANCE_PANE, dir);
+  const line = (more) => dir && me && L.write(dir, { at: new Date(asked).toISOString(), ...me, cmd: opts.cmd, lane: opts.exclusive ? 'alone' : opts.short ? 'short' : 'slot', timing: opts.timing === true || undefined, first: opts.first || undefined, bug: opts.bug, ...more });
+  const secs = (ms) => Math.round(ms / 100) / 10;
+  const onStale = (x) => { const { given, ...w } = L.whose(x.seat, dir); L.write(dir, { at: x.started, ...w, cmd: x.cmd, lane: x.short ? 'short' : 'slot', timing: x.timing, ended: 'killed' }); };
   let h;
-  try { h = acquire(opts); } catch (e) {
+  try { h = acquire({ onStale, ...opts }); } catch (e) {
+    line({ waited: secs(Date.now() - asked), ran: 0, ended: e.code === 'HEAVY_RUN_TIMEOUT' ? 'gave up' : 'not started' });
     process.stderr.write(e.message + '\n');
     if (e.code === 'HEAVY_RUN_TIMEOUT') { try { tellGivenUp(e, { cmd: opts.cmd, dataDir: opts.dataDir, env: opts.env }); } catch (_) { /* it is said on stderr, and by the exit */ } }
     process.exit(e.code === 'HEAVY_RUN_TIMEOUT' ? 3 : e.code === 'HEAVY_RUN_DISK' ? 4 : 2);
   }
   if (h.reentrant) return h;
   applyCap({ env: opts.env || process.env, heavy: opts.heavy });   // L155: after the lock, so a waiter is never throttled
-  process.on('exit', () => h.release());
+  const began = Date.now();
+  process.on('exit', (code) => { h.release(); line({ waited: secs(began - asked), ran: secs(Date.now() - began), ended: code ? `exit ${code}` : 'ok' }); });
   // On a signal, EXIT, and the 'exit' handler above releases. (A release call here was redundant — process.exit fires
   // 'exit' — and its mutant could not be told apart: L098 H7.) Only when this is the sole listener: a harness with its
   // own signal cleanup exits itself, and its exit releases the same way.
@@ -1169,6 +1178,13 @@ if (require.main === module && process.argv[2] === '--status') {
     process.stderr.write(`heavy-run --status: ${e.message}\n`);
     process.exitCode = 2;
   }
+}
+
+// `node heavy-run.js --drift [--days N]`: the log counted by piece and day.
+if (require.main === module && process.argv[2] === '--drift') {
+  const L = require('./heavy-run-log.js'), i = process.argv.indexOf('--days'), days = i < 0 ? 1 : Number(process.argv[i + 1]);
+  if (!(Number.isInteger(days) && days > 0)) { process.stderr.write('heavy-run: usage: node heavy-run.js --drift [--days N]\n'); process.exitCode = 2; }
+  else process.stdout.write(L.drift(L.read(manifestDataDir() || appDefaultDataDir()), { days }));
 }
 
 // D675: the pause, its holder, the resume, and the game wait (see above).

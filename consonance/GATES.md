@@ -371,6 +371,12 @@ there is no switch for it.
 **Why.** On 2026-12-26 a 4-minute timing kept everybody out for 20 minutes before it could start, a finished build lost its turn four
 times, a 10-second picture waited 50 minutes behind a run in another checkout, and two runs gave up unheard.
 
+### The log of runs (D927)
+
+Every run leaves one line in `<data>/heavy-run.jsonl`: seat, piece, tier, what, how long it waited and ran, how it ended. The piece is found
+(the node that is out to the seat), never asked for; when it is not found the run goes and the line says why.
+`node consonance/tools/heavy-run.js --drift [--days N]` counts them by piece and day.
+
 ### The exclusive hold (D663)
 
 **What.** A run that needs the machine quiet takes the **exclusive hold**: `hold({ cmd, exclusive: true })`, or from a shell:

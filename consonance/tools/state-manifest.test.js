@@ -439,7 +439,7 @@ const WRITTEN_HERE = [
   'builder-launch.settings.json', 'builder-no-prompt.settings.json', 'builder-floor.settings.json', 'harmonia-launch.settings.json',
   'librarian-launch.settings.json', 'main-launch.settings.json',
   // the tools
-  'handoff-check.json', 'heavy-run.hold', 'heavy-run.hold.stale-1-2', 'heavy-run.hold.ignored-1-2', 'heavy-run.lock.stale-1-2',
+  'handoff-check.json', 'heavy-run.jsonl', 'heavy-run.hold', 'heavy-run.hold.stale-1-2', 'heavy-run.hold.ignored-1-2', 'heavy-run.lock.stale-1-2',
   'heavy-run.2.lock.stale-1-2', 'landing-ready.lock', 'librarian_cite.jsonl', 'union.lock', 'union_receipts.jsonl',
   'resonance/atoms.jsonl.union-2026-09-22T11-00-00-000Z.tmp', 'letters.json.bak-d423-2026-10-20T16-52-15-502Z', 'd423-letters-note.txt',
 ];

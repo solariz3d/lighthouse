@@ -554,7 +554,7 @@ test('D286 REAL processes: two runners in two different git checkouts hold the l
   await until(() => fs.existsSync(lockOf(d)) && fs.existsSync(slot2(d)), 15000);
   assert.deepStrictEqual([readLock(d).cmd, readFile(slot2(d)).cmd].sort(), ['in-g1', 'in-g2'], 'both are running at once');
   const ra = await da, rb = await db; assert.strictEqual(ra.code, 0, ra.err); assert.strictEqual(rb.code, 0, rb.err);
-  assert.deepStrictEqual(fs.readdirSync(d), [], 'both released');
+  assert.deepStrictEqual(fs.readdirSync(d).filter((n) => n !== 'heavy-run.jsonl'), [], 'both released');   // the log of runs stays
   // the same checkout: serial
   const c = run(g1, 'first-g1', 1500); const dc = done(c);
   await until(() => fs.existsSync(lockOf(d)) || fs.existsSync(slot2(d)), 15000);
