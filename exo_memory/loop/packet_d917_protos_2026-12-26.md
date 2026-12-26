@@ -12,7 +12,7 @@ He has said yes and looked for it in the world. Your `o-d894-roof` e1e347ca is i
 
 ## What must come out
 1. **The protos' hub stands behind the hub on that tree,** with its roof, joined with the light, the floor and the places that are there now. The land's tables measured again for it.
-2. **His own protos stand on the plates,** from the program's own list of cars, not the stand-ins of the pictures. If the code does not put them there yet: a line on the board at once, and do it here if it is small.
+2. **The cars on the plates are Echo's (D918), at the same time, from your e1e347ca.** The code puts none there yet. `areas/protos/index.js` is Echo's until handed on; you keep `outside/desert.js`, the land's tables and the changelog. Do not wait for them: hand on the join when it stands, Harmonia puts the two together.
 3. **One look on the joined tree,** noon and night, from the air behind the hub and from inside: the pillars' colours under the new light, and the dark under each car, so that none seems to hover.
 **Wrong if** he flies behind the hub in that build and it is not there, or its plates are empty; or a car hovers.
 
@@ -34,4 +34,4 @@ READ FIRST: exo_memory/research/showroom_solarpunk_brutalism_2026-12-13.md, then
 
 BASE: C:/consonance-scratch/o-d809-whole a3763d688a6df71e5029ce286e60b759cccb14ad
 SOURCES: exo_memory/loop/change_protos_hub_goes_in_2026-12-26.md, C:/consonance-scratch/o-d807-stand-rec/exo_memory/handback/p-d894-roof-O_2026-12-26.md, exo_memory/handback/p-d894-landing-R_2026-12-26.md
-NEXT: O hand_on exo_memory/handback/p-d917-protos-O_2026-12-26.md when the two views on the joined tree show it with his protos on the plates
+NEXT: O hand_on exo_memory/handback/p-d917-protos-O_2026-12-26.md when the two views on the joined tree show it with its roof and under the new light
