@@ -31,13 +31,14 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-25 21:30 D
+## State, 12-26 00:00 D
 - **Installed on D 22:49: T-180 main e7574d5a** (D852, D855 jets, D856, D857, D858, D859; all filed). Owed: the whole suite on it, when LIB says he is away.
 - **D849 filed:** the C: job acts first at 05:40 on 12-26, no timing hold across it; LIB reads what it did in the morning.
-- **Running:** D860 (B, pops), D861 green (3.10 to 1.80 ms at rest), D864 (C, joins it onto main; it lands from there only), D862 (A, the views outside, 5.04 ms), D863 (E, the first minute in the real program). Next build is cut from e7574d5a when they are in.
+- **Landing now (R):** join 2f1f933c on e7574d5a: D860 without the crop rows, D861+D864, D862, D863; order `loop/packet_landing_build_2340_2026-12-25.md`. File them at LIB's all-clear.
+- **Green, next build:** D866 dust ec1d48bf, D867 lines 24c4a6d0 (Bravo bakes from it), D868 bridge 9 14c70dfa (off until the land). **Running, 12-26 00:00:** B D867 land; E D869 farms, crop rows, far plants; A D870 places seen from the hub; C D871 steel and bolts, trial of keeping the far country.
 - **His marks:** 360 a second in the hub (2.77 ms; the hub is 3.10), open within 5 to 10 s (large store 7.0, after an install 9.2), no popping, clean finished lines on every object.
-- **His yes, 23:29** (`loop/picks_dust_bridge9_tunnel_2026-12-25.md`): D866 dust (A, `a-d809-shade`), D867 land and one bake (B) with the road lines (E, `e-d803-farcars`), D868 bridge 9 (C, `c-d807-card`), all begun beside the running pieces. The tunnel is OUR pick, he can turn it until the bake. Waits for him: the wind by ear, the popping by eye.
-- **His 23:30: far too much testing.** Every order: a second piece, films that look for things stay, in the background; no waiting, no counting twice, no timing to prove a mend (`loop/change_build_while_it_runs_2026-12-25.md`). Next build is with Harmonia: `loop/packet_landing_build_2340_2026-12-25.md` (D860, D861, D863, D864; D862 if in time).
+- **His yes, 23:29** (`loop/picks_dust_bridge9_tunnel_2026-12-25.md`): dust, bridge 9. The tunnel is OUR pick, he can turn it until the bake. Waits for him: the wind by ear, the popping by eye.
+- **His 23:30: far too much testing.** Every order: a second piece, films that look for things stay, in the background; no waiting, no counting twice, no timing to prove a mend (`loop/change_build_while_it_runs_2026-12-25.md`).
 - **The same bake (D867):** the three teeth, hub-network's old reds, the drift track not buried again.
 - **Not ordered:** six water shaders in `desert.js:167-173`, roadside-index view cost, `r-d828-benches-join`, `c-d834-dam-windows`, caustics.
 - Orders pass `tier-gate.js` (decide, decideSplit, decideReadFirst) before the commit. After a join, parse every changed module. When a landing waits, ring a holder; a board post is not read in time.
