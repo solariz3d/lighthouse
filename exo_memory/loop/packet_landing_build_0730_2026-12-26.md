@@ -34,3 +34,7 @@ READ FIRST: exo_memory/research/webgpu_loading_without_stops_2026-12-23.md; then
 
 SOURCES: C:/consonance-scratch/c-d799-roads-rec/exo_memory/handback/p-d892-smooth-C_2026-12-26.md
 NEXT: Harmonia installs and rings the librarian when the film shows no stop
+
+## Added 07:32, from the librarian's ruling (exo_memory/loop/map_d892_red_smooth_2026-12-26.md)
+- Step 4: film **one first and one second opening** of the joined build, not only a second: D880 and D892 both touch how the places are made ready.
+- Charlie's two bench commits on `c-d864-heldjoin-rec`, named in that hand-back's branch, come to lighthouse main with it.
