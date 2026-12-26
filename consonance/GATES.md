@@ -792,7 +792,7 @@ They live in the seats' briefs:
   until `janitor.js --rehearse` has written `<data>/janitor-rehearsal.json` (what goes, where to, how much, what stays and why) and whoever read it has said
   `janitor.js --read <who>`. A heavy-run lock now records the folder its run was started in and the paths it was given, so it keeps those and nothing else; one
   that says nothing, or a timing hold, is waited for, 20 minutes at most. **Did it work?** Its line in `<data>/janitor.jsonl`: `free_gb` after each run, and
-  `did_nothing` with the reason (the task's result is then 3). **To undo a night:** a worktree by `git worktree add <removed_worktree> <branch>` from its line, a
+  `did_nothing` with the reason (the task's result is then 3). **To undo a night:** a worktree by `git worktree add <removed_worktree> <branch, or head where it has none>` from its line, a
   moved folder by `unseal`, as above. **To stop it at once:** delete `<data>/janitor-read.json`.
 - **The bench before the script**: `bench-cue.js`, a PostToolUse note on Write, Bash and PowerShell. A new script in a scratch folder outside every git
   worktree shows the seat that wrote it the nearest benches on the shelf (`consonance/benches/`), or that none fits and to make one. Once a folder a

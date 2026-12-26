@@ -2,7 +2,7 @@
 
 **D846 shadows: GREEN, handed on, not joined.** `b-d846-shadows` b8018576; hand-back and three films: `handback/p-d846-shadows-B_2026-12-25.md`. To turn: how long a shadow creeps, `RAMP` in `outside/landdraw.js`; when a place's picture is taken, `due` in `kit/shadow.js`; the building's, `keep` in `hub/sun.js`.
 **D848 pool: GREEN, handed on, not joined.** `b-d848-pool` 2d4f041b; `handback/p-d848-pool-B_2026-12-25.md`. If he misses the shade on the spray: `sun` in `ring/jets.js`.
-**D849 cdrive: GREEN, written, NOT handed on: waits until the librarian has read `<data>/janitor-rehearsal.json`.** `b-d849-cdrive` in `b-d799-hall-rec`, D841 inside; `handback/p-d849-cdrive-B_2026-12-25.md`. Then `hand_on` with its absolute path.
+**D849 cdrive: GREEN, handed on, not joined; the list is read.** `b-d849-cdrive` in `b-d799-hall-rec`, D841 inside; `handback/p-d849-cdrive-B_2026-12-25.md`.
 **NEXT: D852's probe, `C:/consonance-scratch/b-d852-out/probe.js <checkout> <out.json>`.**
 
 **D852 page: read, nothing built; the probe is written.** Packet `loop/packet_d852_page_2026-12-25.md`; code from 410c39f4 (`git switch -c b-d852-page`), 0.4 ms or it is no use.
