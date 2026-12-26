@@ -42,7 +42,14 @@
     "app/**/*.json",
     "test/**/*.js",
     "tools/**/*.cjs",
-    "tools/**/*.js"
+    "tools/**/*.js",
+    "app/home/home.css",
+    "app/home/index.html",
+    "app/index.html",
+    "src-tauri/src/environments.rs",
+    "src-tauri/src/lib.rs",
+    "src-tauri/src/world.rs",
+    "src/core/document.js"
    ],
    "tests": []
   }
