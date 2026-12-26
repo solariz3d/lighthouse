@@ -12,7 +12,7 @@
    "allow": [
     "app/home/world/**/*.js",
     "app/test/*.js",
-    "MAP.md",
+    "consonance/src-tauri/src/MAP.md",
     "CHANGELOG.md",
     "exo_memory/handback/*.md",
     "exo_memory/map/A.md",
