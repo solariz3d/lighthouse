@@ -15,3 +15,11 @@ Looked at beside the janitor, with git and the disk, not with its own code:
 Not looked at: what is inside the 97 folders, file by file. They move and are not deleted.
 
 For the landing: read the new list for what is on it and not on this one; those paths are the ones nobody has read.
+
+## The second list, from main, read and MARKED by the librarian, 12-25 23:19
+`C:/Consonance/data/janitor-rehearsal.json`, made 23:07 to 23:17, sha256 ad824fe5…2cc8, the same just before the mark. 169 worktrees (69.52 GB) go, 115 evidence folders (2.5 GB) move to `Z:/consonance-archive/laps`.
+- All 169 looked at again with git: each at its commit, nothing changed or untracked. 166 in T-180's or the room's origin/main; the other 3 are those named above, no patch missing.
+- Ignored files, every one listed this time: only the four `gen/schemas` files, in 18 trees, made by a build.
+- The 46 new paths: no links, no namesake on Z:; no packet or graph of 12-25, no code and no settings file names one. The old 141 and 97 not searched for names or links again.
+- Not looked at: the 115 folders file by file. The night works out its own plan with its guards, so it may take a path that is on neither list.
+**Look at in the morning:** what the 05:40 run removed and moved, C:'s free space against 41 GB, and `Z:/consonance-archive/laps`. It is this code's first real night.
