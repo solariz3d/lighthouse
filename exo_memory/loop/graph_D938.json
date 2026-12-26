@@ -18,7 +18,8 @@
     "consonance/benches/world/**/*.json",
     "consonance/**/*.js",
     "consonance/**/*.cjs",
-    "exo_memory/evidence/**/*"
+    "exo_memory/evidence/**/*",
+    "consonance/tools/janitor-task.ps1"
    ],
    "tests": []
   }

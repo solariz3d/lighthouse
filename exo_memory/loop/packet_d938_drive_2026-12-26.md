@@ -23,6 +23,9 @@ This is an hour at the most.
 
 READ FIRST: exo_memory/research/running_only_the_tests_a_change_needs_2026-11-25.md, then exo_memory/loop/map_c_drive_empties_itself_2026-12-25.md, then `consonance/tools/janitor.js` lines 1 to 100.
 
+## Wider since 14:31
+26 December, 14:27: "why isnt the room FILLING UP THE 12 TB HDD STILL", then "FIX THAT". Points 1 to 4 of "The lasting piece" in `C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_output_goes_to_z_2026-12-26.md` are this piece too; the librarian moves the 301 finished folders. First: nothing that removes may go through a junction into Z:, proven on a made-up folder. `consonance/tools/janitor-task.ps1` is on your list now; Harmonia registers the job at the landing, not you. If you have this order already, go on where you are: only the list has changed.
+
 ## How to work
 - Code: `C:/consonance-scratch/c-d799-roads-rec`, the room's own checkout of yours, on a new branch `c-d938-drive` from e4b812b3d9f6eb8a2e219f74baf307b329c550bf.
 - This is the room's tool, not the hub: no hub is opened, no changelog line.
