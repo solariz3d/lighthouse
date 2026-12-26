@@ -58,3 +58,6 @@ test('what-pops: many pieces of a kind in one picture are one line, a step of th
   const tile = (n, size) => ({ what: 'comes', name: `land-${n}_-20-1`, size, far: 900 }), wheel = { what: 'another shape', name: 'wheel', size: 9, far: 50 };
   const rows = [{ t: 0, out: [wheel], steps: [] }, { t: 0.1, out: [wheel, tile(10, 4), tile(30, 40)], steps: ['the sun moves', 'a', 'a'] }, { t: 0.2, out: [wheel], steps: [] }, { t: 0.3, out: [], steps: [] }], { moves, pops } = Ch.split(Ch.lines(rows), rows.length);
   assert.deepEqual(moves, ['wheel']); assert.deepEqual(pops.map(Ch.text), ['0.10 s  comes: 2 x land-30_-20-1, the largest 40 of 540 points high, 900 m off', '0.10 s  the sun moves', '0.10 s  a (2 times)']); });
+
+// ---- jumps.js: does a part of a finished film blink ----
+test('a point that goes over and comes straight back is counted, one that goes over and stays is not', () => { const { jumps } = require('./jumps.js'), r = jumps([[100, 100], [200, 200], [100, 200], [100, 200]]); assert.equal(r.back, 1); assert.deepEqual([...r.at], [1, 0]); assert.deepEqual(r.line, [2, 1, 0]); });
