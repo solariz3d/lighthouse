@@ -26,7 +26,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - After a pass has rung, a green node handed on again does not ring her: a fresh graph, one small node on the join's commit.
 - **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for, any config. **`verdict` goes in land_gates.** Extra nodes go in BEFORE the last sink hands on. A branch with main merged in goes red on scope: join main in a local commit.
 - An inject cuts a busy pane's turn. After a graph delivery or a fresh start, none until the pane has written a row of its own.
-- **Orders make the test creep (his 03:30):** no test named, one look, split. Pictures name the bench `world/map-stills`. Swarm OFF since 12-25 (usage). **His builder or game open stops nothing (his 11-15, again 12-26 11:28): only a frame-time figure and an install wait. I held the room 17 min for it; never again.**
+- **Orders make the test creep (his 03:30):** no test named, one look, split. Pictures name the bench `world/map-stills`. Swarm OFF since 12-25 (usage). **His builder or game open stops nothing, for good (his 12-26 11:31: "dont worry about me losing frames in games or the hub"): only a timing waits, and an install over the open program.**
 - T-180 never gets the old land files in its past: one commit of land, or the private bundle. L's branches never go to the public repo.
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
@@ -35,8 +35,8 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **On D since 09:01: T-180 8f09d6d3** (D899). Old exe `.before-d899-8f09d6d3`.
 - **His 11:28: "stop taking so long ... why do we test so much, taking hours".** First thing to see in 15 minutes, one look, touched tests once at Harmonia's (`loop/change_lift_the_hold_2026-12-26.md`).
 - **Next build, Harmonia, a3763d68** (D902 light, places, floor; D905 export; D897 views; D900 if two films show nothing appear): installs when his builder is shut. Red by name: hub-closed row 1, export_worldskin's ground colour.
-- **Not in it:** D904 .blend and D894 the protos' roof (his yes), D907, D908, D909, D910.
-- **Running:** A D916 the hub's air in Assetto. B D915 hub sooner, places where he looks. C D911 the card's time. E D910 rock closing the south. O D908 caustics, then **D914 (written, lap open, not registered): the hub kept through a drive**. P D912 what the Assetto world lacks.
+- **Not in it:** D904 .blend (his yes), D907, D908, D909, D910.
+- **Running:** A D916 the hub's air in Assetto. B D915 hub sooner, places where he looks. C D911 the card's time. E D910 rock closing the south (pictures queued) and D918 his protos on the plates. O D908 caustics, D917 the protos' hub (his yes 11:31; the build after this one, with D918), then **D914 (written, lap open, not registered): the hub kept through a drive**. P D912 what the Assetto world lacks.
 - **The visit** (his to name; LIB asks): command at the head of `p-d907-dressed-P_2026-12-26.md`, 24 min plus six loadings, 84 at most; nobody drives the whole land before D910.
 - **His 11:00:** Assetto must look as good as the hub; he will open the world as a map.
 - **Watcher:** `$TEMP/next5.js` ends on a hand_on to Harmonia. Orders: `$TEMP/mk60.js` + a mk7x.js, `gatecheck.js` three "allow". Open the lap BEFORE writing the number.
