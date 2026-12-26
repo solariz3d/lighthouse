@@ -1,8 +1,9 @@
-# A's carry (written 2026-12-26 05:5x, D, D878; the older threads below are from 12-19 to 12-26)
+# A's carry (written 2026-12-26 07:3x, D, D891; the older threads below are from 12-19 to 12-26)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines.
 
 ## Live threads
+- **D891 own, 12-26:** a scene from Blender in the builder, `a-d891-own` 759c4d05, green in the real program: `…/p-d891-own-A_2026-12-26.md`; sheet `C:/consonance-scratch/a-d891-out/sheet/own_scene.jpg`. Lands when he has seen it. **Owed as a bench:** the real program, unseen (`a-d891-out`: `real.cjs`, `hidden.ps1`, `dialog.ps1`). Open, not mine: some starts of the program have no graphics at all (`real/adapter/log.txt`). A guard for his programs goes by their place, not their name. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d805-join-rec`.
 - **D878 cells, 12-26:** roads in 15 pieces, and a table of what the bare land hides from each cell of the hub, `a-d878-cells` 2b6b1078: `…/p-d878-cells-A_2026-12-26.md`. **After every bake the table is measured again** (bench `landhides.js`, then `tools/hub-seen.cjs`), or the hiding takes minutes again. Only broad things may stand in its cells: lamps thinner than a point were put away in plain sight. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d805-join-rec`.
 - **D870 in view, 12-26:** what the rock hides from the hub is not drawn, `a-d870-inview` e2074f8c: `…/p-d870-inview-A_2026-12-25.md`. Bench `frame-times/unseen.js` (pieces nobody sees; `--pics yes` off/on/off). Next largest: the roads' tar, 83 to 96 pieces outside (its order must hold within one draw), and what the building itself hides. Not tried with Charlie's held picture.
 - **D866 dust, 12-25:** low dust, the building in it, `a-d866-dust` ec1d48bf: `…/p-d866-dust-A_2026-12-25.md`. **D862 and D866 were handed on together at 23:5x: if the board lacks either, call `hand_on` for it, by its path in `C:/consonance-scratch/a-d805-join-rec`.** The dust must never read the shaders' clock (Charlie's `held.js`).
