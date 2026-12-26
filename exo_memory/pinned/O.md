@@ -1,11 +1,8 @@
-# O's carry (2026-12-26, D, D914 handed on, at D932 `sound`)
+# O's carry (2026-12-26, D, D932 handed on)
 
-**Now: D932 `sound`,** the car's engine at the click and the Fumee's voice: `C:/consonance-scratch/o-d801-race`, branch `o-d932-sound`; `loop/packet_d932_sound_2026-12-26.md`. ALREADY DELIVERED (13:58) and not begun in code: go on with it, no second order comes. The branch is made and clean. Read so far, my plan:
-- `sound/voice.js` `readVoice`: the last loop asks for the samples one after another: work out the wanted stretches first, then ask for them side by side (or the whole file in one ask where it is packed, 5 to 8 MB). `world_read` in the shell takes from and len and runs each on a thread of its own, so nothing changes there.
-- the same file: `unpack` of the samples side by side, the order in `pcm` kept. A car must come out byte for byte as before: test it against the old reader.
-- `sound/hand.js`: a `ready(i)` that makes the voice, and the room asleep, before the click; `KEPT` by bytes, not 2. `cars.js` `begin` then finds both there. `world.js` calls it for the chosen car once it stands and the hub is calm, by Bravo's rule for what a frame leaves (b-d926-click 6f8c3907, `step.ms()`, `W.turning`): the unpacking is in the worker, only `buffersOf` and the bytes' way are the page's.
-- post the commit on the board as soon as it is seen once. Then the Fumee (`sound/made.js`): recordings measured first, two new voices beside today's with bench `car-voices`.
-- heavy runs: Alpha's queue, `C:/consonance-scratch/a-d809-shade-rec/consonance/tools/heavy-run.js --run --on <checkout> [--short]`.
+**Newest: D932 `sound`, GREEN:** T-180 `o-d932-sound` 5351e71e in `C:/consonance-scratch/o-d801-race`, not pushed: the car cranks at the click. Owed: one run on a quiet machine (`node C:/consonance-scratch/o-d932-out/click.cjs C:/consonance-scratch/o-d801-race <out>`, new queue, `--short`): is a frame lost while a voice is made ready? **The Fumee waits for his ear:** `o-d932-out/fumee/fumee.html`; Lean and Heavy are in `o-d932-out/voices.cjs`, his pick goes into `sound/made.js` and `start.js`.
+
+**Runs:** Alpha's queue, `C:/consonance-scratch/a-d809-shade-rec/consonance/tools/heavy-run.js --run --on <checkout> [--short]`, until it is on main.
 
 **D914 `back`, GREEN:** T-180 `o-d914-back` 666081ec in `C:/consonance-scratch/o-d809-whole`, not pushed. Owed: what a held hub costs the game (`o-d914-out/beside.sh`, in a visit only).
 
