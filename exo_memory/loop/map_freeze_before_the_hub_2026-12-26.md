@@ -49,7 +49,8 @@ HIS, 06:01: "lags very bad when i move around, but like u said is good when i am
 # His answer: the loading (06:07)
 
 HIS: "also i def notice a big improvement on framerate, just loading in shit makes it dip like crazy, i want it to be as optimized as possible before we export it"
-**So: smooth before the next release** (my reading of "export it": the version for others). And the loading's steps come before the drawing.
+HIS, 06:11, putting my reading right: "no i meant we continue to keep optizing the map in our render to be smooth flying around, then the export part means translasting the map and fx into assetto"
+**So: smooth flying around in our own render first; then the map and its effects go into Assetto** (`loop/map_first_assetto_test_2026-12-24.md`). Mine, wrong at 06:07: I read "export it" as the next release. The loading's steps come before the drawing.
 - **Checked, his record, window by window:** while places loaded 108 to 176 frames a second; the first minute and a half after it, 190 to 311; later 339 to 356 with little to draw (74 to 199 pieces at the end of the window), 217 and 220 in two windows where up to 821 and 1,030 pieces were drawn. In 0.6 s with 655 pieces it was 67.
 - **One stop of 525 ms** between 12:04:13Z and 12:05:13Z, long after the last place, and one of 54 ms at 12:06:3x. See the lines for what they name.
 - The way to it stands in the research, row 7 and its lines 77 and 87: one queue for all places, a small share of each frame, only small jobs while the eye moves. Not built as one queue, as far as I have read.
