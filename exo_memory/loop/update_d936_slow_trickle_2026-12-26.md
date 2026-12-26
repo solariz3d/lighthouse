@@ -10,3 +10,8 @@ For Bravo (D936) and Echo (D935). The plan stands; this settles the pace and the
 Order: D935's table first, since the loader waits on it.
 The track builder keeps every place (change_builder_flies_and_needs_all_2026-12-26.md).
 **Wrong if** the car's turn catches once in the first two minutes; or the opening is no shorter; or a place is missing in a shot.
+
+## Why slow is right, in his words
+**HIS, 17:03:** "many players might not even know it exists at first and never even use it until like, going afk or something, then coming back theyre like woahhh"
+- So nobody waits for the idle shots: the whole time someone uses the hub is there for the trickle, and one who never goes idle must feel nothing of it.
+- For Echo (D935), my suggestion, his to like or not: the first outer shots of a run come from the strongest ones, and he who comes back after a while finds one of those on, not a small detail.
