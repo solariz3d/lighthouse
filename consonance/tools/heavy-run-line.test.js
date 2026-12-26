@@ -21,7 +21,7 @@ const go = (w, name, ms, opts = {}, { file = HELPER, seat } = {}) => {
 const said = (w) => fs.readFileSync(w.log, 'utf8').trim().split('\n').filter(Boolean);
 const until = async (what, ms = 40000) => { for (const t = Date.now(); !what();) { if (Date.now() - t > ms) throw new Error('waited too long'); await new Promise((r) => setTimeout(r, 20)); } };
 const line = (w) => fs.readdirSync(w.data).filter((n) => /^heavy-run\.wait-/.test(n)), waiting = (w, n) => until(() => line(w).length === n);
-const clean = (w) => assert.deepStrictEqual(fs.readdirSync(w.data).filter((n) => /^heavy-run/.test(n)), [], 'nothing is left behind');
+const clean = (w) => assert.deepStrictEqual(fs.readdirSync(w.data).filter((n) => /^heavy-run/.test(n) && n !== 'heavy-run.jsonl'), [], 'nothing is left behind');   // the log stays
 // the most that were at work at once, and in one checkout
 const most = (w, of = () => true) => { let now = 0, top = 0; for (const l of said(w)) { if (!of(l.slice(2))) continue; now += l[0] === '+' ? 1 : -1; top = Math.max(top, now); } return top; };
 

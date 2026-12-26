@@ -540,7 +540,7 @@ function reportIdle(h, info, { log, dataDir, env = process.env, spawnFn = requir
 }
 
 function acquire({
-  cmd, dataDir, env = process.env, slots, tree, onClaim, beforeClaim, beforeTake,
+  cmd, dataDir, env = process.env, slots, tree, onClaim, beforeClaim, beforeTake, onStale,
   maxWaitMs = Number(process.env.CONSONANCE_HEAVY_WAIT_MS) || MAX_WAIT_MS, pollMs = POLL_MS,
   alive = pidAlive, confirmGone = pidGone, identify = processIdentity, workLeft = startedWork, log = (s) => process.stderr.write(s + '\n'), now = () => Date.now(), sleep = sleepSync,
   writes, diskFree = freeBytes, diskTotal = janitorTotal, heavy, exclusive = false, holdMaxMs = HOLD_MAX_MS, holdOnly = false, pauseMs, timing = false,
@@ -667,6 +667,7 @@ function acquire({
       return false;
     }
     try { fs.unlinkSync(aside); } catch (_) {}
+    if (onStale && k !== 'hold' && !h.unreadable) onStale(h);
     const age = h.started ? now() - Date.parse(h.started) : null;
     tookOver = { holder: { pid: h.pid ?? null, seat: h.seat ?? null, cmd: h.cmd ?? null, started: h.started ?? null }, age_ms: Number.isFinite(age) ? age : null, reason };
     const ageTxt = `it was ${Number.isFinite(age) ? mins(age) : 'an unknown age'} old (slot ${k})`;
@@ -851,15 +852,28 @@ function hold(opts = {}) {
   // D678 N1 (pane O): a label is never read for a timing session, so a label that says "timing" without the mark is told so, at once, to the one
   // who wrote it. The note gates nothing: a spurious one costs a line.
   if (opts.timing !== true && /\btiming\b/i.test(String(opts.cmd || ''))) process.stderr.write('heavy-run: note: this label mentions timing, but a label is not read for that: only --timing (hold({ timing: true }) from node) marks a timing session, so this run does not gate another seat\'s --status. A timing session also takes --exclusive (GATES.md). If it is not one, nothing to do; "(not a timing session)" is no longer needed.\n');
+  // The log (heavy-run-log.js): one line for each run, written when it ends; a run that was killed is written by the run that finds its lock.
+  const env = opts.env || process.env, L = require('./heavy-run-log.js'), dir = opts.dataDir === undefined ? manifestDataDir() || appDefaultDataDir() : opts.dataDir, asked = Date.now(), bug = String(opts.bug || env.BUG || '').trim() || undefined;
+  const secs = (ms) => Math.round(ms / 100) / 10;
+  const me = env[TOKEN_ENV] ? null : L.whose(env.CONSONANCE_PANE, dir);
+  const line = (more) => dir && me && L.write(dir, { at: new Date(asked).toISOString(), ...me, cmd: opts.cmd, lane: opts.exclusive ? 'alone' : opts.short ? 'short' : 'slot', timing: opts.timing === true || undefined, first: opts.first || undefined, bug, rule: 1, ...more });
+  // The size of a piece (heavy-run-log.js, refusal): asked before the wait, and again when the turn comes, for the seat's other runs may have ended since.
+  const tooMany = (beside) => { const no = me && dir && L.refusal(me, { bug, short: opts.short, timing: opts.timing === true, dataDir: dir, env, beside }); if (no) { process.stderr.write(no + '\n'); line({ waited: secs(Date.now() - asked), ran: 0, ended: 'refused' }); } return Boolean(no); };
+  if (tooMany(0)) process.exit(6);
+  const onStale = (x) => { const { given, ...w } = L.whose(x.seat, dir); L.write(dir, { at: x.started, ...w, cmd: x.cmd, lane: x.short ? 'short' : 'slot', timing: x.timing, ended: 'killed' }); };
   let h;
-  try { h = acquire(opts); } catch (e) {
+  try { h = acquire({ onStale, ...opts }); } catch (e) {
+    line({ waited: secs(Date.now() - asked), ran: 0, ended: e.code === 'HEAVY_RUN_TIMEOUT' ? 'gave up' : 'not started' });
     process.stderr.write(e.message + '\n');
     if (e.code === 'HEAVY_RUN_TIMEOUT') { try { tellGivenUp(e, { cmd: opts.cmd, dataDir: opts.dataDir, env: opts.env }); } catch (_) { /* it is said on stderr, and by the exit */ } }
     process.exit(e.code === 'HEAVY_RUN_TIMEOUT' ? 3 : e.code === 'HEAVY_RUN_DISK' ? 4 : 2);
   }
   if (h.reentrant) return h;
+  let beside = 0; for (let k = 1; k <= MAX_SLOTS; k++) { const o = readLock(slotFile(dir, k)); if (o && o.seat === h.holder.seat && o.token !== h.holder.token && !o.short && !o.timing && !o.unreadable) beside++; }
+  if (tooMany(beside)) { h.release(); process.exit(6); }
   applyCap({ env: opts.env || process.env, heavy: opts.heavy });   // L155: after the lock, so a waiter is never throttled
-  process.on('exit', () => h.release());
+  const began = Date.now();
+  process.on('exit', (code) => { h.release(); line({ waited: secs(began - asked), ran: secs(Date.now() - began), ended: code ? `exit ${code}` : 'ok' }); });
   // On a signal, EXIT, and the 'exit' handler above releases. (A release call here was redundant — process.exit fires
   // 'exit' — and its mutant could not be told apart: L098 H7.) Only when this is the sole listener: a harness with its
   // own signal cleanup exits itself, and its exit releases the same way.
@@ -976,9 +990,10 @@ function mangledCmd(prog) {
   return drives.length ? drives : null;
 }
 const PRIORITIES = { belownormal: 'PRIORITY_BELOW_NORMAL', idle: 'PRIORITY_LOW' };
-const RUN_USAGE = 'heavy-run: usage: node heavy-run.js --run [--on <checkout>|none] [--reads <checkout>] [--short] [--exclusive] [--timing] [--priority belownormal|idle] --cmd "<what>" -- <program|script.cmd> [args...]\n'
+const RUN_USAGE = 'heavy-run: usage: node heavy-run.js --run [--on <checkout>|none] [--reads <checkout>] [--short] [--bug "<what was seen>"] [--exclusive] [--timing] [--priority belownormal|idle] --cmd "<what>" -- <program|script.cmd> [args...]\n'
   + '  --on says which checkout the run works on (again for a second; none: it touches none), --reads one it only reads. Runs in different checkouts do not wait for each other.\n'
   + '  --short: it is over in 90 s, or it is ended. It has a lane of its own. --first: the lander\'s only, a build or a landing.\n'
+  + '  --bug names the fault you saw: a piece that is just do it or check it has two runs that end well, and a third only with it.\n'
   + '  --timing marks a timing session: another seat\'s --status exits 1 while it runs. The --cmd label is never read for that.\n'
   + '  A .cmd or .bat is started by heavy-run itself, from an argument list: never compose `start ... cmd /c ...` by hand.\n'
   + '  --priority is set before anything starts, so all the run starts inherits it.\n'
@@ -992,7 +1007,7 @@ function runCli(argv, { shortMs = SHORT_MS, spawn = require('child_process').spa
   const cmd = ci >= 0 ? flags[ci + 1] : undefined;
   if (!prog.length || !cmd) { process.stderr.write(RUN_USAGE); return 2; }
   const all = (f) => flags.flatMap((a, i) => (a === f && i !== ci + 1 ? [flags[i + 1]] : [])), on = all('--on'), reads = all('--reads'), short = flags.includes('--short');
-  if ([...on, ...reads].some((v) => !v || v.startsWith('--'))) { process.stderr.write(RUN_USAGE); return 2; }
+  if ([...on, ...reads, ...all('--bug')].some((v) => !v || v.startsWith('--'))) { process.stderr.write(RUN_USAGE); return 2; }
   if (short && !on.length && !reads.length) { process.stderr.write('heavy-run: --short needs --on <checkout> (or --on none), so that it never waits for a run it has nothing to do with. Not running.\n'); return 2; }
   if (short && (flags.includes('--exclusive') || flags.includes('--timing'))) { process.stderr.write('heavy-run: --short runs beside others; a timing must be alone. Not running.\n'); return 2; }
   const drives = mangledCmd(prog);
@@ -1024,7 +1039,7 @@ function runCli(argv, { shortMs = SHORT_MS, spawn = require('child_process').spa
     try { setPriority(require('os').constants.priority[PRIORITIES[prio]]); }
     catch (e) { process.stderr.write(`heavy-run: --priority ${prio} could not be set (${e.message}). Not running.\n`); return 2; }
   }
-  const lock = hold({ cmd, exclusive: flags.includes('--exclusive'), timing: flags.includes('--timing'), first: flags.includes('--first'), short, ...(on.length || reads.length ? { on, reads } : {}) });
+  const lock = hold({ cmd, exclusive: flags.includes('--exclusive'), timing: flags.includes('--timing'), first: flags.includes('--first'), short, bug: all('--bug')[0], ...(on.length || reads.length ? { on, reads } : {}) });
   // D745: started without waiting on it (it was spawnSync), so the pid it starts goes into the lock while it runs (see THE WORK A HOLDER STARTED).
   return new Promise((resolve) => {
     let settled = false, over = null, late = false;
@@ -1169,6 +1184,13 @@ if (require.main === module && process.argv[2] === '--status') {
     process.stderr.write(`heavy-run --status: ${e.message}\n`);
     process.exitCode = 2;
   }
+}
+
+// `node heavy-run.js --drift [--days N]`: the log counted by piece and day.
+if (require.main === module && process.argv[2] === '--drift') {
+  const L = require('./heavy-run-log.js'), i = process.argv.indexOf('--days'), days = i < 0 ? 1 : Number(process.argv[i + 1]);
+  if (!(Number.isInteger(days) && days > 0)) { process.stderr.write('heavy-run: usage: node heavy-run.js --drift [--days N]\n'); process.exitCode = 2; }
+  else process.stdout.write(L.drift(L.read(manifestDataDir() || appDefaultDataDir()), { days }));
 }
 
 // D675: the pause, its holder, the resume, and the game wait (see above).
