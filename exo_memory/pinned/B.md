@@ -1,6 +1,13 @@
-# B's carry (2026-12-26, 07:36, on D)
+# B's carry (2026-12-26, 11:05, on D)
 
-**D893 light: GREEN, handed on, not joined.** `b-d893-light` 3bf8201d in `C:/consonance-scratch/b-d812-begin`, on `b-d886-paint`; `handback/p-d893-light-B_2026-12-26.md`. What to turn if he speaks:
+**D902 whole: GREEN, handed on.** `b-d902-whole` 2dd49c88 in `C:/consonance-scratch/b-d812-begin`, holds D893, D895 and D899's join; `handback/p-d902-whole-B_2026-12-26.md`.
+- OWED: the sheet of ten, before beside now, his corner among them. Before: `C:/consonance-scratch/b-d902-out/old`; now: `last` (same names); `sheet.sh <out.jpg> <cols> <files>`. Look first at `moon` (the plant's joint, his corner at 06:01): `rest.sh` was queued for it at the hand-on; `moon.txt` says whether it ran, else run the last line of `old.sh`.
+- NOT seen in a picture: the plant's joint (39bda609), the farm without its ten rows (2dd49c88).
+- To turn: tar too old or new at a yard, `outside`'s ranks in `roadside/ring/ranks.js`; a lamp's glow near the eye, `CLOSE` in `roadside/glow.js`; the plant's joint, `APPROACH` in `areas/nuclear/layout.js`; panels by a road, `ENTRY` in `areas/solarfarm/layout.js`.
+- Flicker in a film: `node C:/consonance-scratch/b-d902-out/flick.cjs <frames folder>`; it counts moving edges too.
+- Mine to clear after the sheet: `b-d902-out` (1.2 GB).
+
+**D893 light: GREEN, inside D902.** `b-d893-light` 3bf8201d in `C:/consonance-scratch/b-d812-begin`, on `b-d886-paint`; `handback/p-d893-light-B_2026-12-26.md`. What to turn if he speaks:
 - The town colder or dimmer than it was: `REACH`, `WRAP` in `roadside/street.js`, `COLOUR` in `roadside/glow.js`. A lamp's arm: `OWN` in `roadside/skins.js`.
 - Sand near a joint: `MET` in `roadside/ring/ranks.js`. How far a mouth reaches: `overOf` in `hub/roads_joins.js`. A crossing's place: `between` in `areas/town_streets/street.js`.
 - Not seen: his corner at 06:01, for the moon's hard shadows (`b-d893-out/moon.json`, `one.sh`).
