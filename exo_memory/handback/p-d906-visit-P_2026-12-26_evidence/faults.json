@@ -1,0 +1,121 @@
+[
+ {
+  "name": "hang-keeps-going",
+  "file": "consonance/benches/world/in-assetto/list.js",
+  "from": "if (!r.back.ok) halt =",
+  "to": "if (run && run.how === 'hang') halt = 'x'; else if (!r.back.ok) halt =",
+  "node": "consonance/benches/world/in-assetto/list.test.js"
+ },
+ {
+  "name": "not-back-goes-on",
+  "file": "consonance/benches/world/in-assetto/list.js",
+  "from": "if (!r.back.ok) halt = 'after ' + p.name + ' not every file was back'; else if (run && run.how === 'byhand')",
+  "to": "if (run && run.how === 'byhand')",
+  "node": "consonance/benches/world/in-assetto/list-plan.test.js"
+ },
+ {
+  "name": "byhand-goes-on",
+  "file": "consonance/benches/world/in-assetto/list.js",
+  "from": "run.how === 'byhand') halt",
+  "to": "run.how === 'never') halt",
+  "node": "consonance/benches/world/in-assetto/list-ends.test.js"
+ },
+ {
+  "name": "any-clean-code-is-by-hand",
+  "file": "consonance/benches/world/in-assetto/visit.js",
+  "from": "return code === 0 && fs.existsSync(p) && fs.statSync(p).mtimeMs >= since && /CLEAN EXIT/.test(fs.readFileSync(p, 'latin1'));",
+  "to": "return code === 0;",
+  "node": "consonance/benches/world/in-assetto/list-ends.test.js"
+ },
+ {
+  "name": "his-game-does-not-end-it",
+  "file": "consonance/benches/world/in-assetto/list.js",
+  "from": "if (e.all) halt = e.message; else",
+  "to": "",
+  "node": "consonance/benches/world/in-assetto/list-ends.test.js"
+ },
+ {
+  "name": "stand-in-always",
+  "file": "consonance/benches/world/in-assetto/list.js",
+  "from": "if (before && before.opened)",
+  "to": "if (before && false)",
+  "node": "consonance/benches/world/in-assetto/list-ends.test.js"
+ },
+ {
+  "name": "stand-in-never",
+  "file": "consonance/benches/world/in-assetto/list.js",
+  "from": "p.opened = !!run && run.load !== null",
+  "to": "p.opened = !!run",
+  "node": "consonance/benches/world/in-assetto/list.test.js"
+ },
+ {
+  "name": "no-deadline",
+  "file": "consonance/benches/world/in-assetto/visit.js",
+  "from": "if (Date.now() > deadline)",
+  "to": "if (false)",
+  "node": "consonance/benches/world/in-assetto/list-ends.test.js"
+ },
+ {
+  "name": "hour-lost",
+  "file": "consonance/benches/world/in-assetto/visit.js",
+  "from": "{ track: track.name, car, skin, weather, hour });",
+  "to": "{ track: track.name, car, skin, weather });",
+  "node": "consonance/benches/world/in-assetto/list.test.js"
+ },
+ {
+  "name": "hour-sign",
+  "file": "consonance/benches/world/in-assetto/visit.js",
+  "from": "((hour - 13) * 16)",
+  "to": "((13 - hour) * 16)",
+  "node": "consonance/benches/world/in-assetto/list-plan.test.js"
+ },
+ {
+  "name": "cache-not-copied",
+  "file": "consonance/benches/world/in-assetto/visit.js",
+  "from": "whole: d === 'cache' || d === 'extension/config'",
+  "to": "whole: false",
+  "node": "consonance/benches/world/in-assetto/list.test.js"
+ },
+ {
+  "name": "copies-let-go-too-soon",
+  "file": "consonance/benches/world/in-assetto/visit.js",
+  "from": "const back = putBack(s.store);",
+  "to": "letGo(s.store); const back = putBack(s.store);",
+  "node": "consonance/benches/world/in-assetto/list.test.js"
+ },
+ {
+  "name": "too-long-not-refused",
+  "file": "consonance/benches/world/in-assetto/list.js",
+  "from": "if (t.most > limit) throw",
+  "to": "if (false) throw",
+  "node": "consonance/benches/world/in-assetto/list-plan.test.js"
+ },
+ {
+  "name": "sheet-only-at-the-end",
+  "file": "consonance/benches/world/in-assetto/list.js",
+  "from": "halt = 'after ' + p.name + ' not every file was back'; }\n    write();",
+  "to": "halt = 'after ' + p.name + ' not every file was back'; }",
+  "node": "consonance/benches/world/in-assetto/list-killed.test.js"
+ },
+ {
+  "name": "plan-opens",
+  "file": "consonance/benches/world/in-assetto/run.js",
+  "from": "if (i.open === 'plan') return parts",
+  "to": "if (i.open === 'never') return parts",
+  "node": "consonance/benches/world/in-assetto/list-plan.test.js"
+ },
+ {
+  "name": "page-not-safe",
+  "file": "consonance/benches/world/in-assetto/page.js",
+  "from": ".replace(/[&<>\"']/g",
+  "to": ".replace(/[&]/g",
+  "node": "consonance/benches/world/in-assetto/list-plan.test.js"
+ },
+ {
+  "name": "control-comment",
+  "file": "consonance/benches/world/in-assetto/page.js",
+  "from": "what a visit of several parts found",
+  "to": "what a visit of several folders found",
+  "node": "consonance/benches/world/in-assetto/list-plan.test.js"
+ }
+]
