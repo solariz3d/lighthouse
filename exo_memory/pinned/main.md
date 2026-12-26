@@ -31,7 +31,8 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 16:32 D
+## State, 12-26 16:28 D
+- **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on, no order needed** (loop/change_light_work_while_he_drives_2026-12-26.md; his 16:24). New packets say this in place of "his game open stops nothing"; the builder or hub open: one hidden hub at a time.
 - **On D since 13:43: T-180 7ed27776.** Installs only with his builder and Assetto Corsa closed. He drives in Assetto since 16:21; his stutter at 16:24 was memory (six of the touched page tests start a browser, 6 to 7 GB each). Until acs.exe closes: no hidden browser, no world write, no build, nothing over 2 GB; he said do not stop. My background watcher wakes me when it closes; then I ring every seat.
 - **ONE hidden hub of ours at a time while his hub or game is open** (his went white 15:56, two of ours beside it): every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. It parts only runs that both say it, and an older heavy-run.js ignores `--on` silently (a-d805-join-rec, and the room's checkout is behind); the copy that knows it: a-d809-shade-rec.
 - **Next build, Harmonia:** `r-d926-join` cb010f4d: D926, D931, D933 joined, parsed; 97 small tests run, 7 browser ones wait. When both programs are closed: 3 minutes with the old car set, the look (HALO by night, Sports-125's shade, opening time, fountains 20 s), build, install. D931 comes out if the hub opens over 1 s later with it. D932 stays out.
