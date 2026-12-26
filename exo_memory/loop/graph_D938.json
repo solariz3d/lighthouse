@@ -1,0 +1,35 @@
+{
+ "lap": "D938",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "e4b812b3d9f6eb8a2e219f74baf307b329c550bf"
+ },
+ "nodes": [
+  {
+   "id": "drive",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d938_drive_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d938-drive-C_2026-12-26.md",
+   "allow": [
+    "MAP.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "consonance/**/*.js",
+    "consonance/**/*.cjs",
+    "exo_memory/evidence/**/*"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
