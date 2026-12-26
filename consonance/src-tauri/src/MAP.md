@@ -339,6 +339,8 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/tools/heavy-run.js` and `heavy-run.test.js` (L098): one heavy runner per tree (`consonance/GATES.md`, "The heavy-run
   lock"). Since D745 `--run` writes the pid it starts and when into its own lock (`recordStarted`), and a lock whose holder is gone stays
   held while that work, or a child of it created after it began, still runs, or when that cannot be read (`startedWork`; fails closed).
+- `consonance/tools/heavy-run-line.test.js` (D923): the line before the slots, with real processes: first come, first served, a timing that
+  waits without a hold, `--on` checkouts, the `--short` lane, and the file from before the line beside this one.
 - `consonance/tools/heavy-run-log.js` and `heavy-run-log.test.js` (D927): one line for each run in `<data>/heavy-run.jsonl`, and the count
   `heavy-run.js --drift` prints. Whose piece a run is for comes from `consonance/hooks/piece.js`: the seat's live graph node, its packet and tier.
   The size of a piece is `refusal` there, with `heavy-run-size.test.js`; `consonance/hooks/test-gate.js` and `test-gate.test.js` hold a
