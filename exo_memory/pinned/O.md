@@ -1,6 +1,10 @@
-# O's carry (2026-12-26, D, at D917 `protos`)
+# O's carry (2026-12-26, D, D914 handed on, at D932 `sound`)
 
-**Newest: D917 `protos`, GREEN:** T-180 `o-d917-protos` 9e72dd0f in `C:/consonance-scratch/o-d809-whole`, not pushed; waits for Echo's cars (D918). Bench mends: `o-d917-bench` (shotsees counts replayed draws), 6f31269e (standing world stays beside his programs). **Next: D914 `back`,** the hub kept through a race: `loop/packet_d914_back_2026-12-26.md`.
+**Now: D932 `sound`,** the car's engine at the click and the Fumee's voice: `C:/consonance-scratch/o-d801-race`, branch `o-d932-sound`; `loop/packet_d932_sound_2026-12-26.md`.
+
+**D914 `back`, GREEN:** T-180 `o-d914-back` 666081ec in `C:/consonance-scratch/o-d809-whole`, not pushed. Owed: what a held hub costs the game (`o-d914-out/beside.sh`, in a visit only).
+
+**D917 `protos`, GREEN:** T-180 `o-d917-protos` 9e72dd0f in `C:/consonance-scratch/o-d809-whole`, not pushed; waits for Echo's cars (D918). Bench mends: `o-d917-bench` (shotsees counts replayed draws), 6f31269e (standing world stays beside his programs).
 
 **D908 `caustics`, GREEN:** T-180 `o-d908-caustics` 760ed870 in `C:/consonance-scratch/o-d809-whole`, not pushed; lands when he has seen `o-d908-out/sheet/caustics_sheet.jpg`. Owed: seen moving (film), its cost. Hand-back: `p-d908-caustics-O_2026-12-26.md`.
 

@@ -51,7 +51,8 @@ async function one(root, { inputs, out, log, game, cards }) {
       if (up) { await page.screenshot({ path: path.join(out, name + '_not_open.jpg'), quality: 80 }).catch(() => {}); throw new Error('the hub did not open in ' + OPENS + ' s: ' + up + '\n' + [...errors].slice(0, 12).join('\n')); }
       if (inputs.places !== 'none') { const late = await page.evaluate((s) => Promise.race([(async () => { while (!(window.__desert && window.__desert.areas && window.__desert.areas.settled)) await new Promise((r) => setTimeout(r, 100)); await window.__desert.areas.settled(); return ''; })(), new Promise((r) => setTimeout(() => r('the places did not all stand in ' + s + ' s'), s * 1000))]), Number(inputs['settle-seconds'])); if (late) fault(late); } }
     await sleep(Number(inputs.rest) * 1000); const read = async () => memory(top), say = (m) => `the hub ${m.drawing.cardMB} MB on the card (in all ${m.wholeCardMB}), its page ${m.page.privateMB} MB of memory`, rows = [];
-    const open = await read(); log(`${name}: open and whole: ${say(open)}`);
+    const open = await read(), come = await page.evaluate(() => { const A = window.__desert && window.__desert.areas; if (!A) return null; const n = (i) => (i && i.areas ? Object.keys(i.areas) : []); return { places: n(A.info && A.info()), stops: n(A.stops && A.stops()), s: Math.round(performance.now() / 1000) }; });
+    log(`${name}: open: ${say(open)}${come ? `; ${come.places.length} far places and ${come.stops.length} stops stand, ${come.s} s after the page began` : ''}`);
     for (let k = 0; k < cards.length; k++) {
       const tag = `${name}_${k + 1}`, row = { free: cards[k] && cards[k].free / 1e6, open: k ? rows[k - 1].after : open };
       await page.evaluate((c) => { window.__race.card = c; window.__race.asked = 0; window.__race.rows = []; window.__race.on = true; }, cards[k]);
@@ -68,7 +69,7 @@ async function one(root, { inputs, out, log, game, cards }) {
       log(`${name}: race ${k + 1}, ${cards[k] ? cards[k].free / 1e6 + ' MB said to be free' : 'nothing said of the card'}: in the race ${say(row.race)}; the world drew ${row.frames === null ? 'nothing' : row.frames + ' times'} in its last 2 s, and its page worked ${row.script} % of 5 s`);
       log(`${name}:   back: the hub draws after ${row.draws} s, nothing lies over it after ${row.clear} s, longest gap ${row.longest} ms, ${row.same ? 'the same world' : 'a new world'}; then ${say(row.after)}`); if (row.draws === null || row.clear === null) fault('the hub was not seen again within ' + inputs.after + ' s');
     }
-    fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify({ settings: inputs, checkout: root, at: new Date().toISOString(), open, rows, errors: [...errors] }, null, 1)); for (const e of errors) { if (inputs.lose === 'yes' && /lost|destroyed/i.test(e)) log('said, as is right: ' + e); else fault(e); }
+    fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify({ settings: inputs, checkout: root, at: new Date().toISOString(), open, come, rows, errors: [...errors] }, null, 1)); for (const e of errors) { if (inputs.lose === 'yes' && /lost|destroyed/i.test(e)) log('said, as is right: ' + e); else fault(e); }
     return bad;
   } finally { try { if (browser) await browser.close(); } finally { srv.close(); srv.closeAllConnections(); } }
 }
