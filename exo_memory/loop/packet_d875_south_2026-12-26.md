@@ -26,6 +26,7 @@ READ FIRST: exo_memory/research/land_shaped_for_roads_2026-12-23.md; exo_memory/
 - Dig in parts: the stretch between the two bridges first, looked at, then the rest. A bake runs in the background while you write the next thing.
 - The new road wants its own shoulders, rails at the drops and lamps only where the other rim roads have them: whatever they get by themselves is enough.
 - He has a game open, ROB RUN: runs go on beside it, hidden, muted, BelowNormal, through heavy-run. His track builder or Assetto Corsa open: no runs. No helpers. No new worktree. Push nothing, put nothing on his machine.
+- `hub-network` is 14 of 15 because two rows are missing in `SERVES`: you open that file here, so put them in.
 - C: has 34 GB free: clear your own old pictures and trial lands as you go.
 - T-180 is public: no lap ids, room paths or his words in code or commits.
 - You may refuse or change this brief: say why, with what you saw. If the whole does not go tonight, the stretch over both bridges alone is a piece worth handing on.
