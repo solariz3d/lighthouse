@@ -45,6 +45,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `fountains_drives_and_dams_2026-12-23.md`: Grand drives, fountains and Hoover Dam: what real ones do, for the hub's Ring and the dam (2026-12-23)
 - `four_builders_archetypes_2026-12-25.md`: Four builders, which archetypes (librarian, L, 2026-12-25 02:55)
 - `frame_rate_standards_and_beyond_2026-12-23.md`: Above 360 frames: the field's standards, held against what we measured, and what goes past them (librarian, L, 2026-12-23)
+- `free_plant_scans_grass_and_desert_shrubs_2026-12-26.md`: Free plant scans for the grass and the desert's shrubs, looked at, and how to keep them right from afar (librarian, D, 2026-12-26)
 - `graphs_vs_hub_loop_2026-12-14.md`: Graph workflow vs hub loop — research agent for the librarian, L, 2026-12-14
 - `haiku_helper_prior_art_2026-12-21.md`: How others use a small model beside a big one in coding agents: masking, extractive line keepers, summaries, cascades, Haiku 5.5 behaviour (reader H1, 2026-12-21)
 - `haiku_seams_claude_code_2026-12-21.md`: Where a cheap Haiku call can shrink what a Claude Code seat sees: PostToolUse updatedToolOutput, output limits, status-line token counts (reader H2, 2026-12-21)
