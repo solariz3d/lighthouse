@@ -17,3 +17,23 @@ Look at it as he would: open a track in the desert, fly from the hub to the dam 
 FILES: `app/home/world/areas/index.js` · `app/home/world/areas/arrive.js` · `app/home/world/outside/desert.js`. `app/preview/worldview.js` is needed too: ask the chair on the board if another hand has it.
 TIER: check it.
 **Wrong if** a place is missing in the builder; or he sees one arrive in front of him; or drawing a road stutters while they come.
+
+---
+# Added 16:15: it takes too long to come
+**HIS, 16:12:** "it takes too long to load the world in the track builder"
+**What he will see:** he opens a desert track from the hub and the land is under his road at once, the hub's own land he was just looking at; what is near the road follows in a few seconds.
+
+Checked:
+- An earlier note of ours: 11 s before the first picture, about 5 of them land and roads worked out on the page; every place in 58 s (it had been 163). Today's figure in the installed program: not measured.
+- **The builder makes the whole world a second time.** `worldview.js` has its own renderer, builds its own desert (`buildDesert`), compiles every shader again (`compileAsync`) and brings every place again, although the hub in the same program has had all of it standing. Nothing I found hands anything over.
+- While he flew at 16:10:57 a key waited 564 ms, "page busy" (his `input-late.log`): the coming in is felt as well as long.
+
+Ways, the largest first (mine, to be weighed by the one who builds):
+1. **Take the hub's world instead of making one.** One graphics device can draw to more than one canvas in WebGPU, so land, places, pictures and shaders could stay on the card and be drawn by either view. What stands against it: two renderers of three keep their own books; the picture's settings differ (4 samples and a depth picture here); the hub's world may be let go when he leaves it. To be looked at first, for it is worth the most.
+2. **If that cannot be soon: share what is worked out,** not what is drawn: the land's shapes, roads, tables and unpacked pictures kept in memory from the hub (`home/world/again.js` and the kept stores may do part of it already), so the 5 s of work fall away.
+3. **Show the land first,** plain and whole, within a second, the road on it and usable; shaders, plants and places after, by the order above.
+4. Begin when it is likely: his last track is a desert track, or his mouse goes to the track list, while the hub is still up and only with its even frames kept.
+Opened straight, with no hub before it, 2 and 3 are what helps.
+**First to give: the split of the opening, in seconds, one line on the board,** installed code, from the hub and straight.
+**Wrong if** he waits more than a moment for land under his road after the hub; or the hub hitches for it; or the card runs out with both.
+This part may be a piece of its own beside Bravo's loader: the chair's to split. They meet in `outside/desert.js`.
