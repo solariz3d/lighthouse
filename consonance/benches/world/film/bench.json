@@ -5,7 +5,8 @@
     "watch it swing, turn, open, run; does it jump or judder",
     "a row of moments, frames side by side, a strip",
     "time lapse: hours in seconds, the sun going over, day into night",
-    "animation smooth on a busy machine, frame by frame"
+    "animation smooth on a busy machine, frame by frame",
+    "is a car or a wall that is left out ever missed; does it come a frame late; culling, occlusion, level of detail, popping"
   ],
   "inputs": {
     "checkout": {
@@ -30,6 +31,15 @@
     "walk": {
       "what": "yes: the camera walks from the first eye through the others to the last, in the seconds given, one film. no: one film from each eye, standing",
       "default": "no"
+    },
+    "twice": {
+      "what": "a change that must not be seen, looked for in every picture: a small .json { file, from, to, ready, say } (its shape is in twice.js). Each pose of way is drawn once at once as shipped, then the same moment with the change off, and the two are compared point by point. Then eyes, idle and seconds are not used; fps is the film's"
+    },
+    "way": {
+      "what": "with twice: a .json of the way, [{ name, late, poses: [{ pos, dir, fov }] }]; late true plants an answer one pose late, which must show"
+    },
+    "cars-from": {
+      "what": "with twice: an Assetto Corsa folder: its T-180 cars are used (read only) in place of grey boxes"
     },
     "seconds": {
       "what": "how long the film is",
@@ -117,6 +127,19 @@
         "fps": "8"
       },
       "job": "p-d818-shots-A_2026-12-25.md: things flickered and came in in the far shots"
+    },
+    {
+      "id": "left-out",
+      "what": "cars behind the building are not drawn: ten cuts and circles round the ring, each picture beside the same moment with every car drawn",
+      "set": {
+        "checkout": "worktree",
+        "twice": "change.json",
+        "way": "way.json",
+        "areas": "near",
+        "size": "1600x900",
+        "scale": "1"
+      },
+      "job": "p-d844-hidden-E_2026-12-25.md: a car that comes in a frame late is the one fault he would see"
     },
     {
       "id": "what-pops",

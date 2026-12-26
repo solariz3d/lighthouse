@@ -1,0 +1,119 @@
+heavy-run: waiting on an exclusive hold by 0845a868 pid 23684 (C D852 what the paint is made of, timing, 4 min, since 2026-12-25T21:21:38.830Z)
+heavy-run: waiting on 12fb81f6 pid 31740 (B D848 fountain still, since 2026-12-25T21:31:19.223Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+warning: in the working copy of 'app/home/world/world.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/home/world/world.js', LF will be replaced by CRLF the next time Git touches it
+9b508597 The desert's sums begin before the scan, and an opening's compile no longer waits half its time
+9d21c24e Every car stands before the hub's first picture, and all of them are compiled at once
+410c39f4 The dark bars' test stands its bays up afresh
+== e-d809-time at 410c39f4, files changed since: 0, 15:31:58
+exit 1 (1 is usual: one car the bench may not read)
+e-d809-time, the second opening, 14 cars, 2560x1440, uncapped; 450 draws and 5.00 M triangles in the last frame; 1300 MB sent to the card in all
+  the trace: 5035792 events, 688 MB; the page's clock and the trace's could not be checked against the mark
+  the desert: its first part kept, its roadsides kept
+THE OPENING, second by second (first picture at 12.8 s): ms of the page's thread that worked, that waited for a file, a shader, the card or nothing; ms busy of the drawing process
+      s  worked   file shader   card  pause | main  comp others | pictures, shaders being made; during; the page mostly at; the drawing process at
+      0     190      0      0      0    801 |   239    39     0 | 51, 0; before the world; pause 801 · browser 188 · memory 2 · reading a file of a car 0; GPUTask 150 · RunTask 89 · RunTask 39
+      1     576     45    117      0    262 |   198     0     1 | 35, 3; between steps; pause 262 · browser 113 · shaders waiting for PMREM_integration 101 · building outside/network.js crossings 92; GPUTask 197
+      2     949      7     37      0      7 |    44     1     1 | 10, 4; desert; building hub/garden_leaf.js leafSteps 91 · unpacking outside/land.js parseLand 58 · building hub/shell_geo.js without 58 · building outside/land.js meshOf 48; GPUTask 43
+      3     559      0    441      0      0 |    92     1     7 | 0, 42; between steps; shaders themes/solar_carpark.js capture 419 · memory 148 · building hub/garden_wild_grow.js line 57 64 · building hub/garden_wild.js wildPlants 62; GPUTask 91
+      4     573      0    426      0      0 |   110     0     5 | 8, 60; between steps; drawing themes/solar_carpark.js capture 499 · shaders themes/solar_carpark.js capture 316 · shaders waiting for sky 99 · browser 31; GPUTask 107
+      5     537     76    386      0      1 |   136     1     2 | 53, 14; cars (5 first); unpacking tex 271 · shaders waiting for sky 232 · browser 194 · shaders waiting for MeshPhysicalNodeMaterial 81; GPUTask 134
+      6      99      0    902      0      0 |   103     0     5 | 33, 50; compile; shaders three 331 · shaders waiting for hub-roof 180 · shaders waiting for MeshPhysicalNodeMaterial 173 · shaders waiting for hub-roads/hub-roads-concrete 77; GPUTask 100
+      7     287      0    713      0      0 |   212     1     4 | 47, 32; compile; shaders three 223 · shaders waiting for desert/desert-lake 189 · shaders waiting for sky 156 · browser 155; GPUTask 206
+      8     271     15    710      4      1 |    74     1     2 | 51, 10; compile; shaders waiting for desert-river/desert-river-0 493 · browser 146 · shaders world.js render 112 · shaders waiting for SSRNode.SSR 61; GPUTask 69
+      9     648    200    137      0     15 |   182     1     1 | 56, 1; between steps; unpacking tex 210 · browser 200 · reading a file of a car 200 · unpacking car 166; GPUTask 180
+     10     178     47    734      0     41 |    57     0     1 | 56, 4; between steps; shaders waiting for MeshPhysicalMaterial 595 · shaders three 99 · unpacking car 99 · browser 52; GPUTask 54
+     11     229      0    761      0     11 |   175     1     3 | 66, 16; between steps; shaders waiting for MeshPhysicalMaterial 504 · shaders three 152 · memory 82 · drawing world.js render 57; GPUTask 170
+     12     991      0      9      0      0 |  1000     3     3 | 51, 0; between steps; drawing outside/landdraw.js send 763 · drawing world.js render 118 · drawing depth.js base.updateBefore 24 · building kit/surface.js noiseRows 13; GPUTask 997
+     13     941      0     60      0      0 |   998    14    11 | 276, 4; after the areas; drawing world.js render 553 · drawing depth.js base.updateBefore 116 · sending world.js render 57 · drawing cardpool.js queue.writeBuffer 53; GPUTask 985
+     14     976      0     23      0      2 |   743    12     8 | 195, 0; after the areas; drawing world.js render 398 · building roadside/index.js geometry 155 · building roadside/index.js slim 96 · drawing depth.js base.updateBefore 80; GPUTask 714 · RunTask 28
+     15     879      0    119      0      1 |   594    18     7 | 174, 12; after the areas; drawing world.js render 372 · building roadside/index.js geometry 121 · shaders three 74 · building roadside/index.js slim 69; GPUTask 525 · RunTask 69
+     16    2680      0    180      0      0 |  2427    44    25 | 762, 12; after the areas; drawing world.js render 1495 · drawing depth.js base.updateBefore 100 · drawing cardpool.js p.setVertexBuffer 96 · drawing cardpool.js queue.writeBuffer 82; GPUTask 2303 · RunTask 124 · RunTask 44
+  (shader: writing them and waiting for them; the page's own column in the .json tells building, unpacking and sending apart)
+  the steps: desert 0.8 s at 2.5, a shader in flight 0.0 (0 made) · room capture 0.4 s at 4.8, a shader in flight 0.4 (0 made) · cars (5 first) 0.5 s at 5.3, a shader in flight 0.0 (0 made) · compile 2.8 s at 5.9, a shader in flight 2.8 (77 made)
+  196 pipelines; the slowest: hub-roof 1496 ms at 3.4 s · hub-roof 1489 ms at 3.4 s · hub-roof 1487 ms at 3.4 s · hub-roof 1484 ms at 3.4 s · hub-garden/hub-green-edge-2 1476 ms at 3.4 s · hub-roof 1473 ms at 3.4 s
+the first 6 s after the hub was first shown (shown 12.8 s after the blank page; the places were still coming in at the end; 0 places seen)
+  1437 frames: median 3.5  p95 7.1  longest 31.3 ms; 3 over 25, 0 over 50, 0 over 100
+THE STOPS: the 10 longest frames
+    31.3 ms at   2.7 s, after the last place seen: it sat in the page's other threads
+      the page: 31.2 ms busy, 23.1 on a processor: RunTask 31.2
+      the page's other threads: 33.0 ms busy, 27.1 on a processor: RunTask 33.0
+      the drawing process's main thread: 13.1 ms busy, 12.6 on a processor: GPUTask 12.2 · RunTask 0.9
+      the browser itself: 4.3 ms busy, 2.1 on a processor: RunTask 4.3
+      the page, in the hub's own words: memory 17, drawing 6 (world.js render), shaders 6 (world.js render)
+== e-d801-dishes at 9d21c24e, files changed since: 0, 15:34:23
+exit 1 (1 is usual: one car the bench may not read)
+e-d801-dishes, the second opening, 14 cars, 2560x1440, uncapped; 450 draws and 5.00 M triangles in the last frame; 1276 MB sent to the card in all
+  the trace: 4892571 events, 668 MB; the page's clock and the trace's could not be checked against the mark
+  the desert: its first part kept, its roadsides kept
+THE OPENING, second by second (first picture at 10.9 s): ms of the page's thread that worked, that waited for a file, a shader, the card or nothing; ms busy of the drawing process
+      s  worked   file shader   card  pause | main  comp others | pictures, shaders being made; during; the page mostly at; the drawing process at
+      0     185      0      0      0    805 |   231    39     0 | 52, 0; before the world; pause 805 · browser 182 · memory 3; GPUTask 143 · RunTask 88 · RunTask 39
+      1     626     43     65      0    267 |   203     0     2 | 36, 3; between steps; pause 267 · browser 171 · building outside/network.js crossings 93 · shaders waiting for PMREM_integration 48; GPUTask 201
+      2     927     54     20      0      0 |    46     1     1 | 20, 4; between steps; browser 191 · building hub/garden_leaf.js leafSteps 122 · unpacking outside/land.js parseLand 61 · building hub/shell_geo.js without 56; GPUTask 45
+      3     711      0    289      0      0 |    99     1     2 | 0, 26; desert; shaders themes/solar_carpark.js capture 272 · drawing themes/solar_carpark.js capture 104 · building hub/garden_wild_grow.js line 57 94 · building hub/garden_wild.js wildPlants 57; GPUTask 98
+      4     613      0    387      0      0 |   107     0     5 | 1, 60; between steps; memory 435 · shaders themes/solar_carpark.js capture 357 · drawing themes/solar_carpark.js capture 158 · shaders depth.js backend.createRenderPipeline 25; GPUTask 101
+      5     764     65    170      0      2 |   191     1     3 | 37, 60; cars (14); browser 309 · sending world.js upload 180 · shaders waiting for sky 164 · unpacking car 92; GPUTask 188
+      6     160      0    839      0      0 |   221     0     5 | 36, 39; compile; shaders three 374 · shaders waiting for hub-floor 226 · shaders waiting for hub-roof 143 · memory 92; GPUTask 217
+      7      68      0    932      0      0 |   164     0     5 | 43, 40; compile; shaders three 282 · shaders waiting for desert/desert-lake 169 · shaders waiting for sky 164 · shaders waiting for hub-roof 115; GPUTask 160
+      8     236      0    764      0      0 |   128     0     2 | 53, 16; compile; shaders waiting for desert-river/desert-river-0 386 · shaders three 160 · shaders waiting for desert-roads/desert-road-0 103 · memory 95; GPUTask 121
+      9     128      0    861      5      7 |   123     1     3 | 49, 20; between steps; shaders waiting for MeshPhysicalMaterial 365 · shaders world.js render 129 · shaders waiting for desert-river/desert-river-0 121 · shaders three 96; GPUTask 117
+     10     994      0      6      0      0 |  1000     3     2 | 48, 0; between steps; drawing outside/landdraw.js send 493 · drawing world.js render 394 · drawing depth.js base.updateBefore 17 · drawing outside/land.js shadowField 15; GPUTask 998
+     11     948      0     51      0      0 |   998    11    11 | 267, 4; after the areas; drawing world.js render 562 · drawing depth.js base.updateBefore 108 · drawing cardpool.js queue.writeBuffer 57 · drawing cardpool.js p.setVertexBuffer 51; GPUTask 984
+     12     967      0     31      0      2 |   738    12     7 | 199, 0; after the areas; drawing world.js render 430 · building roadside/index.js geometry 104 · building roadside/index.js slim 95 · drawing depth.js base.updateBefore 75; GPUTask 709 · RunTask 29
+     13     909      0     91      0      0 |   449    18     5 | 157, 9; after the areas; drawing world.js render 331 · building roadside/index.js geometry 200 · building roadside/index.js slim 98 · drawing depth.js base.updateBefore 67; GPUTask 391 · RunTask 58
+     14    2787      0    166      0      2 |  2563    48    25 | 786, 17; after the areas; drawing world.js render 1515 · sending world.js render 151 · drawing depth.js base.updateBefore 145 · browser 51; GPUTask 2401 · RunTask 162 · RunTask 48
+  (shader: writing them and waiting for them; the page's own column in the .json tells building, unpacking and sending apart)
+  the steps: desert 1.0 s at 2.6, a shader in flight 0.0 (0 made) · room capture 0.4 s at 5.0, a shader in flight 0.4 (0 made) · cars (14) 0.5 s at 5.5, a shader in flight 0.0 (0 made) · compile 3.1 s at 6.1, a shader in flight 3.1 (82 made)
+  194 pipelines; the slowest: hub-roof 1563 ms at 3.6 s · hub-roof 1556 ms at 3.6 s · hub-roof 1553 ms at 3.6 s · hub-roof 1551 ms at 3.6 s · hub-garden/hub-green-edge-2 1543 ms at 3.6 s · hub-roof 1540 ms at 3.6 s
+the first 6 s after the hub was first shown (shown 10.9 s after the blank page; the places were still coming in at the end; 0 places seen)
+  1417 frames: median 3.6  p95 7.5  longest 24.5 ms; 0 over 25, 0 over 50, 0 over 100
+THE STOPS: the 10 longest frames
+    24.5 ms at   1.6 s, after the last place seen: it sat in the page's other threads
+      the page: 24.4 ms busy, 24.1 on a processor: RunTask 24.4
+      the page's other threads: 24.7 ms busy, 24.4 on a processor: RunTask 24.7
+      the drawing process's main thread: 24.4 ms busy, 13.7 on a processor: GPUTask 24.2
+      the page, in the hub's own words: browser 13, drawing 7 (world.js render, cardpool.js p.setVertexBuffer), building 5 (roadside/index.js slim, roadside/index.js geometry)
+      in flight: 12.2 MB sent to the card (assets/kit/concrete_c.dds, assets/kit/concrete_n.dds); 0 pipelines made in a frame; 0 being made beside it
+    23.1 ms at   5.8 s, after the last place seen: it sat in the page
+      the page: 23.0 ms busy, 13.4 on a processor: RunTask 23.0
+== e-d812-whole at 9b508597, files changed since: 0, 15:36:44
+exit 1 (1 is usual: one car the bench may not read)
+e-d812-whole, the second opening, 14 cars, 2560x1440, uncapped; 450 draws and 5.00 M triangles in the last frame; 1280 MB sent to the card in all
+  the trace: 4974881 events, 679 MB; the page's clock and the trace's could not be checked against the mark
+  the desert: its first part kept, its roadsides kept
+THE OPENING, second by second (first picture at 10.8 s): ms of the page's thread that worked, that waited for a file, a shader, the card or nothing; ms busy of the drawing process
+      s  worked   file shader   card  pause | main  comp others | pictures, shaders being made; during; the page mostly at; the drawing process at
+      0     193      1      0      0    798 |   239    38     0 | 50, 0; before the world; pause 798 · browser 191 · memory 2 · reading a file of a car 1; GPUTask 151 · RunTask 87 · RunTask 38
+      1     601     37     79      0    284 |   211     0     1 | 37, 3; between steps; pause 284 · browser 147 · building outside/network.js crossings 90 · shaders waiting for PMREM_integration 63; GPUTask 210
+      2     969     10     20      0      0 |    48     1     1 | 13, 4; between steps; browser 108 · building hub/garden_leaf.js leafSteps 106 · building hub/shell_geo.js without 67 · unpacking outside/land.js parseLand 59; GPUTask 47
+      3     591      0    407      0      0 |    99     1     5 | 0, 29; between steps; shaders themes/solar_carpark.js capture 391 · building hub/garden_wild_grow.js line 57 102 · building hub/garden_wild.js wildPlants 63 · drawing themes/solar_carpark.js capture 54; GPUTask 98
+      4     552      0    448      0      0 |   124     1     5 | 1, 60; between steps; shaders themes/solar_carpark.js capture 433 · drawing themes/solar_carpark.js capture 243 · sending themes/solar_carpark.js capture 154 · drawing cardpool.js queue.writeBuffer 55; GPUTask 112
+      5     720     47    233      0      1 |   161     1     2 | 46, 10; room capture; browser 336 · shaders waiting for sky 231 · sending world.js upload 158 · unpacking car 83; GPUTask 159
+      6     211      0    789      0      0 |   245     0     5 | 20, 42; compile; shaders three 724 · memory 154 · sending world.js upload 40 · shaders world.js line 791 29; GPUTask 242
+      7     221      0    780      0      0 |   167     1     5 | 26, 40; compile; shaders three 745 · browser 139 · memory 44 · sending three 33; GPUTask 162
+      8     344      0    656      0      0 |   121     1     2 | 48, 16; compile; shaders waiting for desert-river/desert-river-0 506 · browser 154 · shaders three 128 · memory 122; GPUTask 115
+      9     317      0    663      8     11 |   308     2     3 | 70, 19; between steps; shaders waiting for MeshPhysicalMaterial 206 · shaders three 177 · shaders world.js render 126 · drawing world.js render 116; GPUTask 302
+     10     981      0     19      0      0 |   999    10     4 | 56, 1; between steps; drawing outside/landdraw.js send 741 · drawing world.js render 146 · drawing depth.js base.updateBefore 20 · building kit/surface.js noiseRows 12; GPUTask 995
+     11     948      0     52      0      0 |   998     9    13 | 273, 4; after the areas; drawing world.js render 555 · drawing depth.js base.updateBefore 110 · drawing cardpool.js queue.writeBuffer 61 · sending world.js render 49; GPUTask 983
+     12     967      0     34      0      0 |   627    15     6 | 181, 0; after the areas; drawing world.js render 388 · building roadside/index.js geometry 174 · building roadside/index.js slim 125 · drawing depth.js base.updateBefore 64; GPUTask 593 · RunTask 34
+     13     897      0    103      0      0 |   559    20     7 | 174, 12; after the areas; drawing world.js render 399 · building roadside/index.js geometry 68 · building roadside/index.js slim 66 · shaders three 61; GPUTask 492 · RunTask 67
+     14    2574      0    185      0      2 |  2421    42    24 | 737, 12; after the areas; drawing world.js render 1446 · drawing cardpool.js p.setVertexBuffer 125 · browser 103 · sending world.js render 82; GPUTask 2285 · RunTask 136 · RunTask 42
+  (shader: writing them and waiting for them; the page's own column in the .json tells building, unpacking and sending apart)
+  the steps: desert 0.9 s at 2.6, a shader in flight 0.0 (0 made) · room capture 0.5 s at 5.0, a shader in flight 0.5 (0 made) · cars (14) 0.5 s at 5.5, a shader in flight 0.0 (0 made) · compile 2.9 s at 6.1, a shader in flight 2.9 (82 made)
+  196 pipelines; the slowest: hub-roof 1505 ms at 3.5 s · hub-roof 1498 ms at 3.5 s · hub-roof 1495 ms at 3.5 s · hub-roof 1493 ms at 3.5 s · hub-garden/hub-green-edge-2 1485 ms at 3.5 s · hub-roof 1482 ms at 3.5 s
+the first 6 s after the hub was first shown (shown 10.8 s after the blank page; the places were still coming in at the end; 0 places seen)
+  1417 frames: median 3.5  p95 7.2  longest 33.7 ms; 4 over 25, 0 over 50, 0 over 100
+THE STOPS: the 10 longest frames
+    33.7 ms at   2.7 s, after the last place seen: it sat in the page's other threads
+      the page: 33.5 ms busy, 19.5 on a processor: RunTask 33.5
+      the page's other threads: 34.0 ms busy, 28.0 on a processor: RunTask 34.0
+      the drawing process's main thread: 8.6 ms busy, 8.2 on a processor: GPUTask 7.8 · RunTask 0.8
+      the browser itself: 13.6 ms busy, 1.5 on a processor: RunTask 13.6
+      the page, in the hub's own words: drawing 24 (world.js render, cardpool.js p.setIndexBuffer), shaders 7
+      in flight: 0.0 MB sent to the card; 1 pipelines made in a frame (bays-dark); 4 being made beside it
+    33.0 ms at   2.9 s, after the last place seen: it sat in the page
+done 15:39:09
+
+[exited with code 0]

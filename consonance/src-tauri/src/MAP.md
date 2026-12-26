@@ -401,6 +401,7 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/benches/world/frame-times/felt.test.js` (D765): its arithmetic, no browser.
 - `consonance/benches/world/frame-times/shots.js` (D832): every idle shot timed by itself, by name, with its three lanes; the last one also beside our own work.
 - `consonance/benches/world/frame-times/shots.test.js` (D832): its sums, and how it reads the viewer's line.
+- `consonance/benches/world/frame-times/surfaces.js` (D850): a list for `tour.js --tries`: each large surface of the hub in flat paint by turns, fewer pixels, and nothing drawn: which one the card's time goes to.
 - `consonance/benches/world/green-jump/bench.json` (L403): the card: does one plant change in one frame as the camera draws away. `run.js`: the
   flight and its figures, one plant at a time.
 - `consonance/benches/world/green-jump/check.test.js` (L403): its check on the stand-in hub.

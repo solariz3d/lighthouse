@@ -1,28 +1,26 @@
-**Newest first: `handback/p-d825-bench-E_2026-12-25_carry.md`.**
-# E's carry (L406 loading: the builder's desert comes in sooner; L, 2026-12-25 05:06)
+# E's carry (D854 rest handed on, 2026-12-25 17:4x)
+- **D854:** T-180 `e-d854-rest` d42c3756 (C:/consonance-scratch/e-d812-whole) on 694fc37a. Desert by two threads (`outside/made_worker.js` starts a second one of itself, `halves.js`); places side by side (`desert.js` SIDE, `ctx.side()`); two turntable tests. Record: `e-d854-rest-rec`.
+- **Alone, from the blank page:** after an install 12.9 → 11.3 s; places all in 76 → 56 s after the picture. NOT under 10. heavy-run gives 8 of 16 processors, he has all: his own first opening is the figure to read.
+- **The one big lever left:** the browser's shader store is 6 MB; the hub's own shaders are some 21 MB, all of them 112. With nothing thrown out the opening after an install showed at 6.8 s. `--enable-features=AggressiveShaderCacheLimits` (12 MB) gains nothing any more. Building the hub's once more, last, was tried and taken out (evidence folder, `keeper-taken-out`): it cannot fit.
+- **Next, by size:** shader kinds and bytes. The kit's (877 after the picture, median 151 ms); the room's reflection builds some 60 shaders the scene builds again (1.9 s): one set for both.
+- **Traps:** a place's wait was never for frames (steps sharing a frame gained nothing). A test that compares two bays read a wall. A plant that calls render and not tick lights nothing. His record of frames: `%APPDATA%/com.solariz3d.t180-track-builder/input-late.log`.
+- **Every shell command begins** `test ! -e /c/Consonance/data/heavy-run.hold || { echo HOLD; exit 0; }`: I ran inside Charlie's holds three times today.
+- The older carry stands in `exo_memory/pinned/E.md`.
 
-## Open and mine
-- **The far roads, handed in 06:39:** T-180 `e-l406-weathered` af432617, one commit on Papa's 5860c81d. Pictures `C:/consonance-scratch/e-l406-out/roads/three/`. Left: one tongue of sand at 2,250 m of the narrow way still near the wheels; night and the other far roads not looked at.
-- **The outlook on the east rim, committed and NOT SEEN, for D:** T-180 `e-l406-loading` f99e06ba on 9497de40 (`app/home/world/outside/unseen.js`). There the script is the limit, 25 ms to the card's 6, 1,722 draws, nearly all behind the rim's own edge 150 m ahead. The land hides, so it is not drawn. Checked in node (`load/unseen-check.mjs`): 67,813 hidden things from 400 places, none in sight. To do: `load/look.sh after2 e-l406-whole`, then `load/over.ps1` on `look/before-outlook.jpg` and the new one; a drive past it for things that come late. The coarse first form gave the same picture and only 1,462 draws. A tunnel one sees through must be in `mouths`.
-- **9497de40 waits for the next build** (two commits on c5f8ce02, which is in tonight's). The Ears and the pendulum are not to be timed before the keeper leaves; the scripts stand: `load/ears.sh`, `load/pend.sh`.
-- **No long test runs:** one look, then hand on.
-- **L406 loading, handed in to the chair (no graph).** `p-l406-loading-E_2026-12-25.md`; T-180 `e-l406-loading` c494cc95. About 58 s to every place standing, 163 before, in an ordinary slot.
-- **Next on it:** the clean pair on D (`C:/consonance-scratch/e-l406-out/load/pair.sh` holds the shape; both checkouts must stand on the commits named); the 11 s before the first picture (`network.js` and `westhigh_line.js` at import 2.5 s, `land.js` `meshOf` 1.5, `drawRoads` 1.3); 24 to 30 s before the first place shows; shapes kept on disk; the hub's own opening with the worker, never timed.
-- **The pendulum's timing** (O, 5c5885a0): `load/pend.sh` → `C:/consonance-scratch/e-l406-out/pend/pend.log`; whole, without, whole, from the bowl's edge and the loop.
-- **From the drive (L406):** the east rim's outlook at 1,520 to 1,740 m, 20 → 36 ms a frame: `tour.js --eyes` can hold there now, with `--list yes`.
-- **Nobody has seen:** the builder's desert in the app's own window.
-- **From before, still open:** the second drive on the main road (D only); the east climb's ledge has no rail; D792 waits on his walk's log. `e-l405-look` holds uncommitted work of a look: leave it.
-
-## Traps that caught me
-- **A hub run takes about 9 GB of memory.** With a dig, a film and stills beside it the laptop runs out and the run is ended: read the free memory first (`load/roads.sh` waits for 9 GB). `--areas near` is far lighter.
-- **Harmonia opening the exe ends every browser run beside it.** Ask on the board first.
-- The workshop's `bench.js use` wants `--seat E`.
-- Two seats on one painter: look at the other's newest commit before you commit, and set yours on top of it.
-- **One light more in a three.js scene builds every shader again, inside a frame.** Sign: a burst of "pipeline in a frame".
-- **A message is not a frame:** work handed on through a MessageChannel starves the page's drawing; wait for a real frame now and then.
-- **All compiled together is all shown at the end:** a few to a compile.
-- **Raw seconds from a busy machine do not compare between hours** (122 and 163 for the same commit): before and after straight after each other.
-- The bench serves the checkout live: never edit a tree that is being timed or waits to be; point the run at another checkout on the same commit.
-- `turn.js` waits for every slot to be free and may never get it while five seats take pictures.
-- The rec worktree is sparse: `git add --sparse`; `exo_memory/map/E.md` is not in it. T-180 files are CRLF on disk.
-- BEFORE every hand-on: `git diff --diff-filter=AD --name-only <BASE> HEAD`, a MAP line for each.
+# E's carry, D844 hidden (code stands; pictures and timing wait for the chair's ring)
+- **D838 is timed (14:14 to 14:29) and handed back:** `p-d838-draws-E_2026-12-25.md`; it lands as `e-d838-ship` 410c39f4 (e-d812-whole).
+- **D844 STILL OWES ITS FILM**, ten camera cuts and a flight round the ring, frame by frame for a late car: it takes an ordinary slot, at the chair's word. Its timing is in: 36 fewer draws at the hub, 0.03 ms off the card, three rounds alike; the frame level. About 100 fewer on the roof, their time not known (side 4's opening was faster by itself: the reactors 2.4 ms with no draw changed). With `e-d838-ship` joined: `e-d838-land` d50fb4bf. Then its hand-back, BASE e-d801-dishes 50ba5380, that tree back on `e-d844-hidden` 8c652f35.
+- **Open besides:** `time2/solar.sh` (4 min, alone), the opening's trace `e-d848-out/all.sh` (5 min, alone).
+- Code: T-180 `e-d844-hidden` 8c652f35 on 50ba5380, tree `C:/consonance-scratch/e-d801-dishes`. Record: `e-d844-hidden-rec` here.
+- **BRIEF: wrong** on two points: asking the card (late by a frame or more, and a stand-in draw a car), and five cars hidden. The ramp wholly hides 1.86 of 14 at the hub's camera (`node --test app/test/hub-hidden.test.js`). My own "up to 60 draws" was a guess; about 28 now, at 15 a car, inferred.
+- Read: map_hub_higher_frames whole; three r187 in the tree, three.webgpu.js 25060, 36172, 49562 to 49602, 50215 to 50344; a web search, summary only.
+- **Look 3 is mended (e754f92c), NOT RUN and not seen:** worn from the start it asked for `W.inPass` while the world was still being built, and the hub would not have opened (world.js 251 against 607); its bars go in at `mirror.warm` now. The dark bays' bars are a mesh of their own for the mirror alone. Look at a lit and a dark bay's top in the first picture. Only the mirror's size is open: `DECK_LOOKS[3].size` in hub/bays.js.
+- **The film:** ten cuts and a flight round the ring. It asks `camera.position` inside `W.tick`: a bench that moves the camera AFTER tick would show a late car that the hub never shows. Look at how tour.js moves it first. `W.farCars.state().hidden` names the slots left out; `W.farCars.on(false)` draws every car whole (it also turns the far copies off).
+- **Weakest:** a car hidden by trees, columns or fins is still drawn; a building whose shape changes must pass the test again; a running car's flames and lamps are not left out.
+- Next, not mine: the same sum would do for a hidden bay's deck and lamps (`hub/bays.js`, `themes/og.js`).
+- `look.cjs`: the share of each car seen from each hub camera, with and without the columns.
+- **The roof shot:** 6.4 ms at 1,160 draws in my run alone (`e-d832-out/first/all.json`), 12.8 at 1,178 in his log. So the shot is not dear by itself; something in his session was. The librarian's own tests ran beside his hub 13:54 to 13:56.
+- **D848, the opening's trace, ready and not run:** `bash C:/consonance-scratch/e-d848-out/all.sh` (about 5 minutes; a checkout's name as its argument, else the installed main). Its own lap, after the timing. The benches took a new port at every opening, so no "second opening" of theirs ever found the kept desert, and maybe not the shaders: mended (`hubworld.js` port).
+- **His opening of 13:53, read from the disk:** the desert's first part was written by 13:53:14, the rest by 13:53:33 (250 and 467 MB, the program's own browser folder). The desert IS kept. Its sums take about 7 s, so the world was asked for within some 2 s of the click: the scan is not what fills the first 12 s (inferred).
+- **What the trace cannot show:** the real scan (the bench's stand-in answers after 0.9 s), the app's own page and film, and files unpacked out of the program.
+- **Solar on and off** (the librarian, 14:03; update_d838_solar_cost): the last run of the timing, `solar.cjs`: farm, tower and roof panels hidden by turns at the hub and in the shot "the solar tower and the hub". If one is dear, name the mend that keeps the picture; nothing is removed.

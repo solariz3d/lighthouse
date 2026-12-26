@@ -1,0 +1,59 @@
+heavy-run: waiting on 12fb81f6 pid 8500 (B D849 tests, since 2026-12-25T21:54:24.046Z) and 6fe15f0a pid 29784 (film a-d805-join, since 2026-12-25T21:55:19.234Z) — it holds this tree
+heavy-run: waiting on 6fe15f0a pid 29784 (film a-d805-join, since 2026-12-25T21:55:19.234Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+== e-d812-whole at f3d49627, files changed since: 1, 15:57:25
+exit 1 (1 is usual: one car the bench may not read)
+e-d812-whole, the second opening, 14 cars, 2560x1440, uncapped; 453 draws and 5.11 M triangles in the last frame; 1260 MB sent to the card in all
+  the trace: 2466645 events, 340 MB; the page's clock and the trace's could not be checked against the mark
+  the desert: its first part kept, its roadsides kept
+THE OPENING, second by second (first picture at 9.3 s): ms of the page's thread that worked, that waited for a file, a shader, the card or nothing; ms busy of the drawing process
+      s  worked   file shader   card  pause | main  comp others | pictures, shaders being made; during; the page mostly at; the drawing process at
+      0     185      0      0      0    806 |   240    41     0 | 51, 0; before the world; pause 806 · browser 182 · memory 3; GPUTask 150 · RunTask 90 · RunTask 41
+      1     649     39     33      0    279 |   216     1     2 | 38, 3; between steps; pause 279 · browser 239 · building outside/network.js crossings 91 · building hub/shell_geo.js strip 35; GPUTask 214
+      2     983     12      6      0      0 |   129     1     1 | 15, 4; between steps; browser 153 · building hub/garden_leaf.js leafSteps 103 · unpacking outside/land.js parseLand 69 · building hub/shell_geo.js without 65; GPUTask 125
+      3     692      0    308      0      0 |    78     1     3 | 0, 41; desert; shaders themes/solar_carpark.js capture 228 · building hub/garden_wild_grow.js line 57 98 · building hub/garden_wild.js wildPlants 59 · building hub/garden_wild_grow.js atlas 44; GPUTask 77
+      4     374      0    627      0      0 |   127     0     6 | 2, 60; between steps; shaders themes/solar_carpark.js capture 596 · sending themes/solar_carpark.js capture 196 · drawing themes/solar_carpark.js capture 55 · browser 52; GPUTask 123
+      5     458      0    541      0      0 |   303     1     3 | 43, 74; room capture; shaders waiting for sky 233 · browser 218 · shaders three 215 · sending kit/surface.js line 73 56; GPUTask 299
+      6      87      0    913      0      0 |   186     0     6 | 20, 54; compile; shaders three 681 · shaders waiting for hub-roof 78 · shaders depth.js backend.createRenderPipeline 74 · shaders waiting for hub-roads/hub-roads-concrete 48; GPUTask 182
+      7     114      0    885      0      0 |   156     0     4 | 23, 32; compile; shaders three 653 · shaders waiting for sky 167 · shaders waiting for desert-river/desert-river-0 44 · memory 32; GPUTask 151
+      8     158      0    836      6      0 |    82     1     2 | 45, 21; compile; shaders waiting for desert-river/desert-river-0 461 · shaders three 189 · shaders world.js render 114 · browser 104; GPUTask 77
+      9     722      0    270      0      8 |   402    17     5 | 161, 18; after the areas; drawing world.js render 339 · shaders waiting for MeshPhysicalMaterial 144 · browser 100 · drawing depth.js base.updateBefore 57; GPUTask 342 · RunTask 59
+     10     927      0     71      0      1 |   872    24     9 | 264, 8; after the areas; drawing world.js render 581 · drawing depth.js base.updateBefore 113 · browser 48 · sending world.js render 40; GPUTask 783 · RunTask 89 · RunTask 24
+     11     974      0     25      0      2 |   360    17     3 | 146, 0; after the areas; drawing world.js render 297 · building roadside/index.js geometry 248 · building roadside/index.js slim 184 · drawing depth.js base.updateBefore 56; GPUTask 312 · RunTask 49
+     12     897      0    102      0      0 |   784    16     9 | 218, 12; after the areas; drawing world.js render 476 · drawing depth.js base.updateBefore 59 · sending world.js render 55 · drawing cardpool.js queue.writeBuffer 52; GPUTask 734 · RunTask 49
+     13    2202      1    164      0      0 |  1917    42    21 | 591, 13; after the areas; drawing world.js render 1280 · browser 100 · drawing cardpool.js queue.writeBuffer 93 · drawing depth.js base.updateBefore 77; GPUTask 1790 · RunTask 127 · RunTask 42
+  (shader: writing them and waiting for them; the page's own column in the .json tells building, unpacking and sending apart)
+  the steps: desert 0.9 s at 2.6, a shader in flight 0.0 (0 made) · room capture 0.7 s at 4.9, a shader in flight 0.7 (0 made) · compile 2.9 s at 5.7, a shader in flight 2.9 (82 made)
+  207 pipelines; the slowest: hub-roof 1403 ms at 3.6 s · hub-roof 1397 ms at 3.6 s · hub-roof 1394 ms at 3.6 s · hub-roof 1391 ms at 3.6 s · hub-garden/hub-green-edge-2 1383 ms at 3.6 s · hub-roof 1380 ms at 3.6 s
+the first 6 s after the hub was first shown (shown 9.3 s after the blank page; the places were still coming in at the end; 0 places seen)
+  1360 frames: median 3.7  p95 7.4  longest 30.0 ms; 1 over 25, 0 over 50, 0 over 100
+THE STOPS: the 10 longest frames
+    30.0 ms at   5.4 s, after the last place seen: it sat in the page's other threads
+      the page: 29.9 ms busy, 28.4 on a processor: RunTask 29.8
+      the page's other threads: 30.4 ms busy, not said on a processor: RunTask 30.4
+      the drawing process's main thread: 29.9 ms busy, 13.4 on a processor: GPUTask 29.7
+      the page, in the hub's own words: building 14 (areas/farms/leaves.js at, areas/farms/plants.js hue), browser 9, drawing 5 (world.js render)
+      in flight: 0.0 MB sent to the card; 0 pipelines made in a frame; 0 being made beside it
+    15.9 ms at   2.7 s, after the last place seen: it sat in the page's other threads
+      the page: 15.8 ms busy, 15.2 on a processor: RunTask 15.8
+      the page's other threads: 16.1 ms busy, 15.4 on a processor: RunTask 16.1
+done 15:59:39
+turn exit 1
+e-d809-time, round 1: open 16.7 s, 14 cars, stopped at 14 of 14
+  open   median 17.3  p95 25.3  longest 2050.6 ms, 20 over 50  (733 frames; at most 5.40 M triangles, 601 draws)
+  after  median 3.4  p95 6.7  longest 144.5 ms, 11 over 50  (22498 frames; at most 6.64 M triangles, 671 draws)
+  turn   median 3.4  p95 4.5  longest 15.5 ms, 0 over 50  (7084 frames; at most 6.72 M triangles, 669 draws)
+  FAULT a car could not be read: not a file of the cars
+  FAULT error: Failed to load resource: the server responded with a status of 403 (Forbidden)
+e-d812-whole, round 1: open 12.7 s, 14 cars, stopped at 14 of 14
+  open   median 17.5  p95 39.7  longest 2038.3 ms, 18 over 50  (462 frames; at most 5.40 M triangles, 579 draws)
+  after  median 3.5  p95 6.8  longest 162.4 ms, 12 over 50  (21325 frames; at most 7.03 M triangles, 725 draws)
+  turn   median 3.5  p95 4.5  longest 21.3 ms, 0 over 50  (7074 frames; at most 6.71 M triangles, 667 draws)
+  FAULT a car could not be read: not a file of the cars
+  FAULT error: Failed to load resource: the server responded with a status of 403 (Forbidden)
+OVER THE BAR e-d809-time round 1 after: 11 frames over 50 ms
+OVER THE BAR e-d812-whole round 1 after: 12 frames over 50 ms
+results: C:\consonance-scratch\e-d850-out\turn
+done 16:03:59
+
+[exited with code 0]

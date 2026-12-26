@@ -10,6 +10,7 @@ const T = require('../../lib/tree.js');
 const S = require('../map-stills/run.js');
 const { eyesOf } = require('../map-stills/eyes.js');
 const I = require('./idle.js');
+const W2 = require('./twice.js');
 const Ch = require('./changes.js');
 const standin = require('../map-stills/standin.js');
 
@@ -34,6 +35,10 @@ async function run({ inputs, out, log }) {
   const seconds = above(inputs.seconds, 'seconds'), fps = above(inputs.fps, 'fps'), speed = above(inputs.speed, 'speed'), scale = above(inputs.scale, 'scale'), rowOf = Number(inputs.row), m = /^(\d+)x(\d+)$/.exec(inputs.size), n = Math.round(seconds * fps);
   if (!m || m[1] % 2 || m[2] % 2) throw T.refuse('size is two even numbers, like 1280x720'); if (!(Number.isInteger(rowOf) && rowOf >= 0)) throw T.refuse('row is a whole number, 0 for none'); if (n > 3000) throw T.refuse(`${n} pictures is more than 3000: fewer seconds, or a lower fps`);
   const px = [Number(m[1]), Number(m[2])], when = { ...S.LIGHTS }, lights = S.lightsOf(inputs.light, when); if (lights.length !== 1) throw T.refuse('one light for a film: run it again for another'); const light = lights[0];
+  if (inputs.twice) { const change = W2.changeOf(inputs.twice), way = W2.wayOf(inputs.way || ''); if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root));
+    const t0 = Date.now(), few = await S.someOf(root, inputs.areas, [], true), real = inputs['cars-from'], hub = await openHub({ root, cars: 14, px, scale, date: when[light], hold: true, log, ac: real || undefined, inject: W2.SWITCH + (real ? '' : '\n' + standin.inject(root)), patches: [S.NEAR, change, ...(few ? [few.patch] : [])] }), faults = [];
+    try { log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s`); faults.push(...await W2.runTwice({ out, log, hub, change, way, fps, ff })); for (const e of new Set(hub.errors)) if (!/^warn/.test(e)) faults.push(e); } finally { await hub.close(); }
+    for (const f of faults.slice(0, 20)) log('FAULT ' + f); return faults.length ? 1 : 0; }
   if (inputs.idle) { I.shotsOf(inputs.idle, require(path.join(root, 'app/home/world/idleshots.js')).SHOTS); if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root));
     const t0 = Date.now(), hub = await openHub({ root, cars: 14, px, scale, date: when[light], still: false, hold: false, log, inject: standin.inject(root), patches: [S.NEAR, TICK, I.STEP, ...(inputs.changes === 'yes' ? Ch.PATCHES : [])] }), faults = [];
     try { log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s`); faults.push(...await I.runIdle({ inputs, out, log, hub, light, hour: when[light], fps, ff, begin })); for (const e of new Set(hub.errors)) if (!/^warn/.test(e)) faults.push(e); } finally { await hub.close(); }
