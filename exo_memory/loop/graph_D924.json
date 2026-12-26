@@ -1,0 +1,56 @@
+{
+ "lap": "D924",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "dcb4991504621a4aef7564ef5d774e7a087b6d75",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "welldam",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d924_welldam_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d924-welldam-P_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "src/**/*.js",
+    "test/**/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.js",
+    "app/**/*.js",
+    "app/**/*.json",
+    "app/**/*.bin"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
