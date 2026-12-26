@@ -1,7 +1,7 @@
-# P carry (after D912 lacks, on D, 2026-12-26)
+# P carry (after D920 oneworld, on D, 2026-12-26)
 
-- D912: ONE visit to Assetto is ready on `Z:/consonance/p-d912/w1` (look, light, bounce), NOT yet opened; HE names the moment, the librarian asks. State, faults, what differs: `p-d912-lacks-P_2026-12-26.md`; command (limit 85): `p-d907-dressed-P_2026-12-26.md`; list `C:/consonance-scratch/p-d906-out/visit.json`. Bench `world/in-assetto`, branch `p-d813-size-rec`, in `C:/consonance-scratch/p-d769-small-rec`. Stopped half way: `bench.js use in-assetto --put-back yes`.
-- T-180 `p-d912-lacks` c6d9b69b. Keep `Z:/consonance/p-d912`, `p-d907/w2`, `p-d896-out`, `p-d813-out/land640` until the visit. Next: slits over the cliff homes, the Well ring, dam windows, mirrors; Alpha lays the water into a copy of w1.
+- D920: ONE world, `Z:/consonance/p-d920/w1` (look, light), in the ONE list `C:/consonance-scratch/a-d919-out/visit.json`; NOT yet opened, HE names the moment. Command: head of `p-d919-night-A_2026-12-26.md`. State: `p-d920-oneworld-P_2026-12-26.md`. Stopped half way: `bench.js use in-assetto --put-back yes`, from `a-d805-join-rec`.
+- T-180 `p-d920-oneworld` dcb49915. Keep `Z:/consonance/p-d920`, `p-d912`, `p-d907/w2`, `p-d896` until the visit. Next: the Well (red beds, black roads: rows in `worldlook.js`, then all written again by `_evidence/full.sh`); rails dark in shade.
 - INSTALLED 12-25 06:55 and on GitHub: the listening place, the Ears, the Well (O's, my light and lines in it), the gooseneck and the south loop's end as one piece, yellow middle lines.
 - OPEN, junctions, his yes 05:52 and 06:16: T-180 `p-l406-meet2` e4151175: the town's fork (`hub/roads_island.js`), the mountain road, the west valley. A new one is a row in `MEETS` or `ISLANDS`. The place first (`research/where_a_road_belongs_2026-12-25.md`), then a real one (`other_ways_roads_meet_2026-12-25.md`). See it without a browser: `p-l406-out/meet/plan.cjs`.
 - OPEN, the car list: `p-l406-carlist` ecd88ade. Modern and Active are refused at the start until one saved setup has been seen: `launch.rs` resolve. Not tried in the game.
