@@ -1,0 +1,27 @@
+{
+  "use_when": "You want fewer shaders in the hub: how many it builds, which are really different, and what alone (a length, a number, the state) sets the rest apart.",
+  "words": [
+    "how many shaders and pipelines the hub builds after the picture",
+    "which shaders are the same but for a number, a constant that could be a uniform",
+    "why is this material another pipeline, what differs between two WGSL texts",
+    "shader kinds, variants, families, permutations, duplicates",
+    "save the WGSL of every shader the hub asks for"
+  ],
+  "inputs": {
+    "checkouts": { "what": "the T-180 checkouts to open, one after another, with a comma between", "required": true, "like": "before,after" },
+    "cars-from": { "what": "an Assetto Corsa folder: its T-180 cars are used (read only) in place of grey boxes" },
+    "cars": { "what": "how many grey boxes", "default": "14" },
+    "window": { "what": "the page's size", "default": "1600x900" },
+    "clock": { "what": "the date and time the hub sees, standing still", "default": "2026-12-21T12:00:00" },
+    "top": { "what": "how many families are listed, the largest first", "default": "25" },
+    "limit": { "what": "seconds to wait for every place to stand", "default": "240" },
+    "most": { "what": "the run fails if the last checkout asks for more pipelines than this after the picture. Without it nothing fails" }
+  },
+  "out": "For each checkout: how many pipelines, how many after the picture and how long they took; how many are still different when made-up names, list lengths and numbers are taken out of their texts; the families that are alike but for those, with whose they are. In the results folder: kinds.txt, kinds.json with the lines in which two of a family differ, and <checkout>-record.json with every text.",
+  "reset": "Nothing is left in the station; the browser and the server end with the run. The checkouts are never written.",
+  "notes": ["The times of the pipelines are from a machine that may be busy: count by this bench, time an opening by frame-times --opening yes."],
+  "variations": [
+    { "id": "what-sets-them-apart", "what": "one checkout: the families, and in what they differ", "set": { "checkouts": "after" }, "job": "p-d859-kinds-A_2026-12-25.md" },
+    { "id": "before-and-after", "what": "two checkouts, and the last must keep under a mark", "set": { "checkouts": "before,after", "most": "300" }, "job": "p-d859-kinds-A_2026-12-25.md" }
+  ]
+}
