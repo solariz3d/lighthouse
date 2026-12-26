@@ -1,9 +1,10 @@
-# A's carry (written 2026-12-26 11:4x, D, D916; the older threads below are from 12-19 to 12-26)
+# A's carry (written 2026-12-26 13:4x, D, D927; the older threads below are from 12-19 to 12-26)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines.
 
 ## Live threads
-- **D923 the queue, 12-26:** `a-d923-queue` 0dec18248 (worktree a-d809-shade-rec): `…/p-d923-queue-A_2026-12-26.md`. Owed: the benches' own `hold()` calls say their checkout. Always start runs with `--on`; a drawing with `--short`.
+- **D927 the size of a piece, 12-26:** `a-d927-onelook` e8b063949 (D923 is in it): `…/p-d927-onelook-A_2026-12-26.md`. The queue logs every run (`heavy-run.js --drift`), two looks a piece, a third with `--bug`; hook `consonance/hooks/test-gate.js`, Harmonia registers it. After a day: read `--drift`; if honest pieces are refused, `LOOKS` in `heavy-run-log.js`. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d805-join-rec`. **Never point other seats at a file in the worktree I build in.**
+- **D923 the queue, 12-26:** `a-d923-queue` e2886339c: `…/p-d923-queue-A_2026-12-26.md`. Owed: the benches' own `hold()` calls say their checkout. Always start runs with `--on`; a drawing with `--short`.
 - **D919 night, 12-26:** `a-d919-night` 15e7e507: `…/p-d919-night-A_2026-12-26.md`; the one visit `C:/consonance-scratch/a-d919-out/visit.json`, Papa puts D920's world in it. After the visit: set `LAMPS` in `src/export/air/style.js` from one picture under a lamp. **D919 and D923 are handed on together: if the board lacks either, call it by its path in `C:/consonance-scratch/a-d805-join-rec`.**
 - **D916 the hub's air in Assetto, 12-26:** noon ready to be tried, `a-d916-air` 075dba32: `…/p-d916-air-A_2026-12-26.md`; style `C:/consonance-scratch/a-d916-out/style/t180b_hub_air`, visit's pair `a-d916-out/visit_air.json`, bench fields `style` and `date` e5391c201 on my -rec branch. **Second go: night** (stars, lamps' strength), the hub's stills beside the pair, and for a player the value set and put back in `launch.rs`. After the visit: read whether the materials answer in the hub's measure (AMBIENT 0.4, DIFFUSE 0.5). If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d805-join-rec`.
 - **His word 12-26 11:28 and 11:31:** nothing waits for his game or his hub but a frame-time figure and an install; first thing to see within 15 minutes.
