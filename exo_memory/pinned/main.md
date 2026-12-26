@@ -31,15 +31,17 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-25 07:06 L (the close; the handoff is loop/handoff_chair_2026-12-25-L.md)
-- **Third build installed on L 06:55 and on GitHub:** T-180 main f295b6dd. **The whole suite has not run on it** (memory ran out twice on L): D's first run, alone on the machine.
-- **For D, in this order:** loop/list_for_D_2026-12-25-L.md (the librarian's), its first paragraph first; loop/bundle_l406_2026-12-25.md is the pack: every branch and scratch folder.
-- **From 16:00 four builders by craft** (loop/crafts_four_builders_2026-12-25.md): Bravo roads, Charlie shapes and town, Alpha land and mechanics, Echo speed. Oscar and Papa on the bench; the Well is theirs.
-- **Waits for his word:** the whole south rim with both bridges (asked 06:58), tunnel or cut at 6; where he stops on the north rim; the ragged sand edge of every road.
-- The town: his bar is the photograph (07:03, change_l406_town_detail). First the saloon, one front, shown to him.
-- His ideas of 07:12 to 07:23, for D, drawings or clips first: a ground of its own in each place, blended; the protos' small second hub, the camera flying past the cars (loop/idea_*_2026-12-25.md).
-- L408 (A's checker for the new cars) stays open; `a-l406-limits` is UNFINISHED, never merged as it is.
-- Assetto step 2 is D's, on his word that he is away; the game open once also settles Modern and Active (p-l406-carlist).
+## State, 12-26 02:05 D
+- **Installed on D 02:00: T-180 main 15c495b4** (D860 to D872 but D870; filed). Old exe kept as `.before-d876-15c495b4`. Owed on it: **the timing**, waits by itself for ROB RUN to close (`C:/consonance-scratch/r-d864-out/time.log`, `quiet.cjs --wait`; e7574d5a by turns; clearly slower: the old exe goes back or the dear half comes out); the whole suite, when LIB says he is away.
+- **Next build (R):** D873 leaves 032c5064, green; then D870, D874, D875, D877 as they come.
+- **Running:** A D870 places seen from the hub; B D875 the south rim road (his yes 01:17: first build after it is green; where it leaves his line by more than the bridges ask, he sees that place first); C D874 held hub on a busy machine, places sooner; E D877 palms, jets, mirror spark.
+- **An install waits only for his builder and Assetto Corsa to be closed;** ROB RUN may stay open, the timing comes after (LIB's `loop/change_d876_install_now_2026-12-26.md`).
+- **D849 filed:** the C: job acts first at 05:40 on 12-26, no timing hold across it; LIB reads it.
+- **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines on every object. **Waits for him:** the wind by ear, the popping by eye.
+- **His 23:30: far too much testing.** Every order names a second piece; no waiting, no counting twice, no timing to prove a mend (`loop/change_build_while_it_runs_2026-12-25.md`).
+- **The land's bake touches `app/core`:** put it in the allow list.
+- **Not ordered:** roadside-index view cost, `r-d828-benches-join`, caustics.
+- Orders pass `tier-gate.js` (decide, decideSplit, decideReadFirst) before the commit.
 
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The curved ramp: in D792. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).

@@ -1,0 +1,66 @@
+3024 frames 29991 ms; over 12: 563, 10990 ms
+page ms by kind, all frames
+  17357 drawing
+  3312 building
+  3068 shaders
+  1765 browser
+  1524 sending
+  445 memory
+  67 unpacking
+in long frames
+  4867 drawing
+  1297 shaders
+  1239 building
+  1019 browser
+  409 sending
+  306 memory
+  42 unpacking
+not drawing, in long frames, by who
+  1019 browser | - | browser
+  875 shaders | - | shaders
+  374 sending | - | loop.js step
+  306 memory | - | memory
+  242 shaders | - | loop.js step
+  215 building | dam | areas/dam/wall.js paintMarks
+  195 building | - | roadside/index.js go
+  102 building | - | roadside/ring/index.js build
+  88 building | land | outside/desert.js besideRoads
+  87 shaders | land | outside/desert.js run
+  54 building | land | outside/desert.js startAreas
+  43 building | land | outside/desert.js c.port1.onmessage
+  38 building | - | kit/index.js joinSoon
+  38 building | solartower | areas/solartower/index.js build
+  37 building | farms | areas/farms/index.js build
+  35 unpacking | - | kit/place.js readShapes
+  31 building | land | areas/solartower/index.js build
+  30 building | solartower | areas/solartower/field.js strew
+  30 building | cave | areas/cave/rock.js inSteps
+  25 building | grandstand | areas/grandstand/floor.js buildFloor
+  23 building | - | kit/surface.js noiseInSteps
+  23 building | - | roadside/index.js build
+  22 building | - | roadside/ring/loop.js setCar
+  21 building | land | outside/turns.js line 16
+  17 building | - | roadside/ring/cars.js line 86
+  16 building | farms | areas/farms/far.js makeFar
+  16 building | dam | areas/dam/index.js build
+  14 building | cave | areas/cliffs/index.js build
+  14 building | - | loop.js step
+  14 building | farms | areas/farms/plants.js plants
+  13 building | grandstand | areas/grandstand/index.js build
+  13 sending | land | outside/desert.js besideRoads
+  12 building | aqueduct | areas/farms/index.js build
+  12 building | - | roadside/index.js line 122
+  11 sending | - | sending
+  11 building | land | areas/grandstand/floor.js buildFloor
+  11 shaders | - | roadside/ring/index.js line 40
+  10 shaders | - | themes/og.js line 170
+  10 building | aqueduct | areas/aqueduct/index.js raised
+  9 shaders | - | kit/surface.js line 160
+  9 shaders | - | kit/shadow.js line 99
+  8 building | solartower | areas/solartower/block.js makeBlock
+  7 building | - | farcars.js line 49
+  7 shaders | - | depth.js backend.createRenderPipeline
+  7 shaders | - | cardpool.js device.createBindGroup
+long frames by number of pieces of 1 ms and more in them (0..5+): 85 216 185 58 15 4
+in a long frame, middle/9 in 10: drawing 7.8/13.8  building 1.0/4.9  shaders 0.6/6.2  memory 0.0/1.0  sending 0.0/2.1  browser 0.0/3.2
+drawing in a short frame: 5.0

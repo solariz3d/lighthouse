@@ -1,0 +1,6 @@
+// what the places wait on after the first picture: node after.cjs record.json shown(s) end(s)
+const R = JSON.parse(require('fs').readFileSync(process.argv[2])), a = 1000 * process.argv[3], b = 1000 * process.argv[4]; const by = {};
+for (const x of R.spans) { if (x.to < a || x.from > b) continue; const k = x.kind; const q = by[k] = by[k] || { n: 0, ms: 0, iv: [] }; q.n++; q.ms += x.to - x.from; q.iv.push([Math.max(a, x.from), Math.min(b, x.to)]); }
+for (const k in by) { const iv = by[k].iv.sort((p, q) => p[0] - q[0]); let u = 0, e = -1; for (const [f, t] of iv) { if (t <= e) continue; u += t - Math.max(f, e); e = t; } console.log(k.padEnd(20), by[k].n, 'sum', (by[k].ms / 1000).toFixed(1), 's; some one of them under way', (u / 1000).toFixed(1), 's of', ((b - a) / 1000).toFixed(1)); }
+const ex = {}; for (const x of R.spans) if (x.from > a && !ex[x.kind]) ex[x.kind] = JSON.stringify(x).slice(0, 200); console.log(ex);
+console.log('areas', JSON.stringify(R.areas).slice(0, 900)); const F = R.frames.map((f) => f[1] > 0 && f[1] < 1000 ? f : f), d = F.filter((f) => f[0] > a && f[0] < b).map((f) => f[1]).sort((x, y) => x - y); console.log('frame median', d[d.length >> 1], 'p95', d[Math.floor(d.length * 0.95)], 'over 50', d.filter((x) => x > 50).length, 'n', d.length);

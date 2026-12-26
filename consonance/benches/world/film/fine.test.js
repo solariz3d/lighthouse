@@ -1,0 +1,12 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert/strict'), { counter } = require('./fine.js');
+const W = 128, H = 96, film = (n, at) => { const c = counter(W, H); for (let k = 0; k < n; k++) { const p = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) p[y * W + x] = at(x, y, k); c.add(p); } return c.end(); };
+const stripes = (x, k) => (((x + k) >> 3) & 1 ? 200 : 40), box = (x, y) => x >= 34 && x < 62 && y >= 34 && y < 62;
+test('stripes that move a point a step neither pop nor blink', () => { const r = film(12, (x, y, k) => stripes(x, k)); assert.deepEqual(r.pops, []); assert.equal(r.blink, 0); });
+test('a thin line that moves a point a step does not blink', () => { assert.equal(film(12, (x, y, k) => (x === 20 + k ? 220 : 40)).blink, 0); });
+test('a square that comes in and stays is one pop, at its picture and place', () => { const r = film(12, (x, y, k) => (k >= 6 && box(x, y) ? 200 : 40)); assert.equal(r.pops.length, 1); assert.deepEqual([r.pops[0].at, r.pops[0].x, r.pops[0].y, r.pops[0].w], [6, 32, 32, 32]); assert.equal(r.blink, 0); });
+test('the same square over moving stripes is found', () => { assert.equal(film(12, (x, y, k) => (k >= 6 && box(x, y) ? 120 : stripes(x, k))).pops[0].at, 6); });
+test('a thing seen in every second picture blinks, and where is said', () => { const r = film(12, (x, y, k) => (x > 70 && x < 80 && y > 2 && y < 10 && k % 2 ? 200 : 40)); assert.ok(r.blink > 30); assert.deepEqual([r.places[0].x, r.places[0].y], [64, 0]); });
+test('one picture alone counts nothing', () => { const r = film(1, () => 40); assert.deepEqual([r.pops, r.blink], [[], 0]); });
+test('a wide square that grows a little darker at once is a step of the light, and no pop', () => { const r = film(14, (x, y, k) => (k >= 7 && x >= 32 && x < 96 && y >= 32 && y < 64 ? 112 : 120)); assert.deepEqual(r.pops, []); assert.deepEqual([r.lights.length, r.lights[0].at, r.lights[0].squares, r.lights[0].x], [1, 7, 2, 32]); });
+test('light that fades evenly is no step', () => { assert.deepEqual(film(14, (x, y, k) => 120 - k * 4).lights, []); });

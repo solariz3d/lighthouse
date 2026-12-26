@@ -1,0 +1,44 @@
+rest: open in 94.25 s, shown 17.46, every place 93.49; 14 cars
+   3.8 ms  263/s  p95    5.1  slowest tenth    3.9 | script own 3.6 (waiting 3.7) page 4.6 browser 6.09 card 3.68 | 698 draws 5.32 M | card 99 % 2782 MHz | the hub
+   6.9 ms  145/s  p95    8.4  slowest tenth    7.4 | script own 6.5 (waiting 6.7) page 7.77 browser 2.96 card 3.62 | 696 draws 5.32 M | card 63 % 2805 MHz | the hub, planted (3 ms in script)
+  planted 3 ms: script own +2.9, the frame +3.1
+   5.7 ms  175/s  p95    7.3  slowest tenth      6 | script own 5.3 (waiting 5.6) page 6.79 browser 4.07 card 3.53 | 1089 draws 6.86 M | card 73 % 2797 MHz | the three cars in the Ring
+   5.7 ms  175/s  p95    7.4  slowest tenth    5.9 | script own 5.3 (waiting 5.6) page 6.75 browser 3.98 card 3.8 | 1103 draws 7.38 M | card 77 % 2805 MHz | round the circle, the water coming down
+   3.8 ms  263/s  p95      5  slowest tenth      4 | script own 3.6 (waiting 3.7) page 4.63 browser 2.75 card 3.33 | 719 draws 4.22 M | card 92 % 2760 MHz | over the drive
+   3.7 ms  270/s  p95    4.8  slowest tenth    3.7 | script own 3.4 (waiting 3.6) page 4.45 browser 2.91 card 3.38 | 680 draws 4.04 M | card 98 % 2764 MHz | rising over the round place
+   4.9 ms  204/s  p95    6.6  slowest tenth    5.3 | script own 4.4 (waiting 4.8) page 5.84 browser 3.17 card 3.68 | 937 draws 6.20 M | card 86 % 2760 MHz | over the map
+   6.2 ms  161/s  p95    8.1  slowest tenth    6.6 | script own 5.7 (waiting 6.1) page 7.3 browser 3.72 card 3.58 | 1239 draws 7.50 M | card 69 % 2775 MHz | over the crest of the dam
+   5.5 ms  182/s  p95    7.1  slowest tenth    5.8 | script own 5 (waiting 5.4) page 6.47 browser 3.47 card 3.13 | 1095 draws 6.89 M | card 68 % 2785 MHz | down the lake
+   5.3 ms  189/s  p95      7  slowest tenth    5.6 | script own 4.9 (waiting 5.2) page 6.69 browser 5.57 card 3.97 | 1028 draws 7.40 M | card 87 % 2770 MHz | the steps of the farms
+     5 ms  200/s  p95    6.4  slowest tenth    5.1 | script own 4.6 (waiting 4.9) page 5.87 browser 2.94 card 3.1 | 974 draws 5.54 M | card 72 % 2790 MHz | out of the alcove
+   6.9 ms  145/s  p95      9  slowest tenth    7.5 | script own 6.3 (waiting 6.8) page 8.1 browser 4.33 card 3.17 | 1192 draws 7.10 M | card 57 % 2792 MHz | the cliff homes over the hub
+   6.2 ms  161/s  p95    7.9  slowest tenth    6.5 | script own 5.8 (waiting 6.1) page 7.3 browser 4.06 card 3.49 | 1074 draws 6.71 M | card 66 % 2775 MHz | the stands down the road
+   5.8 ms  172/s  p95    7.4  slowest tenth      6 | script own 5.4 (waiting 5.7) page 6.85 browser 3.33 card 3.15 | 1192 draws 7.07 M | card 62 % 2782 MHz | the solar tower and the hub
+   5.3 ms  189/s  p95      7  slowest tenth    5.7 | script own 4.9 (waiting 5.2) page 6.35 browser 3.09 card 2.69 | 1062 draws 6.77 M | card 60 % 2799 MHz | over the mirrors
+   6.8 ms  147/s  p95    8.8  slowest tenth    7.1 | script own 6.2 (waiting 6.6) page 7.88 browser 4.25 card 3.01 | 1158 draws 6.08 M | card 55 % 2792 MHz | the tower over the hub
+   5.5 ms  182/s  p95    7.7  slowest tenth    5.8 | script own 5.1 (waiting 5.4) page 6.64 browser 3.25 card 3.43 | 1114 draws 7.17 M | card 71 % 2775 MHz | from the head of the tower
+   6.8 ms  147/s  p95    8.8  slowest tenth    7.2 | script own 6.3 (waiting 6.8) page 8.03 browser 3.71 card 3.66 | 1379 draws 7.10 M | card 64 % 2782 MHz | the reactors and the gap
+   8.9 ms  112/s  p95   12.2  slowest tenth     10 | script own 8 (waiting 8.8) page 10.54 browser 4.97 card 3.49 | 1592 draws 6.73 M | card 48 % 2794 MHz | the reactors behind the hub
+   4.8 ms  208/s  p95    6.3  slowest tenth      5 | script own 4.4 (waiting 4.7) page 5.66 browser 2.81 card 2.84 | 904 draws 5.90 M | card 68 % 2790 MHz | down the lane of the farms
+   4.5 ms  222/s  p95    6.1  slowest tenth      5 | script own 4.2 (waiting 4.4) page 6.46 browser 3.04 card 3.49 | 874 draws 6.45 M | card 88 % 2754 MHz | over the broad butte
+   4.3 ms  233/s  p95    5.8  slowest tenth    4.4 | script own 4 (waiting 4.2) page 5.24 browser 2.92 card 2.94 | 845 draws 6.44 M | card 75 % 2788 MHz | past the spire
+   3.9 ms  256/s  p95    5.3  slowest tenth    4.1 | script own 3.6 (waiting 3.8) page 4.71 browser 2.64 card 1.99 | 671 draws 3.98 M | card 71 % 2775 MHz | the line of pylons
+   4.8 ms  208/s  p95    6.4  slowest tenth    5.1 | script own 4.5 (waiting 4.7) page 5.78 browser 3.14 card 3.47 | 925 draws 5.86 M | card 82 % 2752 MHz | from the rim over the cliff homes
+   5.7 ms  175/s  p95    8.1  slowest tenth    6.8 | script own 5.3 (waiting 5.6) page 6.8 browser 4.09 card 3.53 | 1089 draws 6.86 M | card 69 % 2797 MHz | the three cars in the Ring (again, at the end)
+
+the slowest first:
+   8.9 ms  112/s  p95   12.2  slowest tenth     10 | script own 8 (waiting 8.8) page 10.54 browser 4.97 card 3.49 | 1592 draws 6.73 M | card 48 % 2794 MHz | the reactors behind the hub
+   6.9 ms  145/s  p95      9  slowest tenth    7.5 | script own 6.3 (waiting 6.8) page 8.1 browser 4.33 card 3.17 | 1192 draws 7.10 M | card 57 % 2792 MHz | the cliff homes over the hub
+   6.8 ms  147/s  p95    8.8  slowest tenth    7.1 | script own 6.2 (waiting 6.6) page 7.88 browser 4.25 card 3.01 | 1158 draws 6.08 M | card 55 % 2792 MHz | the tower over the hub
+   6.8 ms  147/s  p95    8.8  slowest tenth    7.2 | script own 6.3 (waiting 6.8) page 8.03 browser 3.71 card 3.66 | 1379 draws 7.10 M | card 64 % 2782 MHz | the reactors and the gap
+   6.2 ms  161/s  p95    8.1  slowest tenth    6.6 | script own 5.7 (waiting 6.1) page 7.3 browser 3.72 card 3.58 | 1239 draws 7.50 M | card 69 % 2775 MHz | over the crest of the dam
+   6.2 ms  161/s  p95    7.9  slowest tenth    6.5 | script own 5.8 (waiting 6.1) page 7.3 browser 4.06 card 3.49 | 1074 draws 6.71 M | card 66 % 2775 MHz | the stands down the road
+   5.8 ms  172/s  p95    7.4  slowest tenth      6 | script own 5.4 (waiting 5.7) page 6.85 browser 3.33 card 3.15 | 1192 draws 7.07 M | card 62 % 2782 MHz | the solar tower and the hub
+   5.7 ms  175/s  p95    7.3  slowest tenth      6 | script own 5.3 (waiting 5.6) page 6.79 browser 4.07 card 3.53 | 1089 draws 6.86 M | card 73 % 2797 MHz | the three cars in the Ring
+   5.7 ms  175/s  p95    7.4  slowest tenth    5.9 | script own 5.3 (waiting 5.6) page 6.75 browser 3.98 card 3.8 | 1103 draws 7.38 M | card 77 % 2805 MHz | round the circle, the water coming down
+   5.5 ms  182/s  p95    7.1  slowest tenth    5.8 | script own 5 (waiting 5.4) page 6.47 browser 3.47 card 3.13 | 1095 draws 6.89 M | card 68 % 2785 MHz | down the lake
+   5.5 ms  182/s  p95    7.7  slowest tenth    5.8 | script own 5.1 (waiting 5.4) page 6.64 browser 3.25 card 3.43 | 1114 draws 7.17 M | card 71 % 2775 MHz | from the head of the tower
+   5.3 ms  189/s  p95      7  slowest tenth    5.6 | script own 4.9 (waiting 5.2) page 6.69 browser 5.57 card 3.97 | 1028 draws 7.40 M | card 87 % 2770 MHz | the steps of the farms
+   5.3 ms  189/s  p95      7  slowest tenth    5.7 | script own 4.9 (waiting 5.2) page 6.35 browser 3.09 card 2.69 | 1062 draws 6.77 M | card 60 % 2799 MHz | over the mirrors
+     5 ms  200/s  p95    6.4  slowest tenth    5.1 | script own 4.6 (waiting 4.9) page 5.87 browser 2.94 card 3.1 | 974 draws 5.54 M | card 72 % 2790 MHz | out of the alcove
+   4.9 ms  204/s  p95    6.6  slowest tenth    5.3 | script own 4.4 (waiting 4.8) page 5.84 browser 3.17 card 3.68 | 937 draws 6.20 M | card 86 % 2760 MHz | over the map

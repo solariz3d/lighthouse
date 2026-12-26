@@ -1,0 +1,46 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+(node:8344) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d803-farcars/app/vendor/three/build/three.webgpu.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\consonance-scratch\e-d803-farcars\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+the desert's stones: 7 of 11440 found no look that a neighbour had not taken
+page rows [33m7626[39m bags [33m2134[39m [33m452[39m MB  first 11.6 s, all 32.0 s
+(node:26796) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d812-whole/app/vendor/three/build/three.webgpu.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\consonance-scratch\e-d812-whole\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+the desert's stones: 7 of 11440 found no look that a neighbour had not taken
+page rows [33m7626[39m bags [33m2134[39m [33m452[39m MB  first 6.4 s, all 33.7 s
+(node:15608) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d812-whole/app/vendor/three/build/three.webgpu.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\consonance-scratch\e-d812-whole\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15608) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d812-whole/app/home/world/outside/made_worker.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\consonance-scratch\e-d812-whole\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+the desert's stones: 7 of 11440 found no look that a neighbour had not taken
+worker rows [33m7626[39m bags [33m2134[39m [33m452[39m MB {"first":"made","sides":"made"} first 7.4 s, all 20.8 s
+(node:28904) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d812-whole/app/vendor/three/build/three.webgpu.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\consonance-scratch\e-d812-whole\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28904) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d812-whole/app/home/world/outside/made_worker.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\consonance-scratch\e-d812-whole\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+the desert's stones: 7 of 11440 found no look that a neighbour had not taken
+worker rows [33m7626[39m bags [33m2134[39m [33m452[39m MB {"first":"kept","sides":"kept"} first 1.7 s, all 7.3 s
+main.json against page.json the same, 7626 lines
+main.json against made.json the same, 7626 lines
+main.json against kept.json the same, 7626 lines
+(node:21060) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d803-farcars/app/vendor/three/build/three.webgpu.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\consonance-scratch\e-d803-farcars\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+the desert's stones: 7 of 11440 found no look that a neighbour had not taken
+page rows [33m7626[39m bags [33m2134[39m [33m452[39m MB  first 4.7 s, all 20.4 s
+main.json against plant.json the same, 7626 lines
+total 698700
+-rw-r--r-- 1 nname 197609 249529349 Dec 25 09:18 desert-first
+-rw-r--r-- 1 nname 197609 465934112 Dec 25 09:19 desert-sides

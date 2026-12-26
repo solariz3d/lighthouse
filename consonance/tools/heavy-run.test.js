@@ -162,11 +162,11 @@ test('no data dir is a REFUSAL, never a run without the lock', () => {
   assert.throws(() => H.acquire({ cmd: 'x', dataDir: null, env: {} }), /no data dir/);
 });
 
-test('the lock holds {pid, seat, cmd, started} (and the token, since D286 the tree, and since L124 the holder\'s identity {image, holder_start})', () => {
+test('the lock holds {pid, seat, cmd, started} (and the token, since D286 the tree, since D849 the folder and paths it works on, and since L124 the holder\'s identity {image, holder_start})', () => {
   const d = tmp();
   const h = H.acquire({ cmd: 'trip-check.mutants', dataDir: d, env: { CONSONANCE_PANE: '0845a868-38f2' } });
   const l = readLock(d);
-  assert.deepStrictEqual(Object.keys(l).sort(), ['cmd', 'holder_start', 'image', 'pid', 'seat', 'started', 'token', 'tree']);   // D286: the tree; L124: the identity
+  assert.deepStrictEqual(Object.keys(l).sort(), ['cmd', 'dir', 'holder_start', 'image', 'on', 'pid', 'seat', 'started', 'token', 'tree']);   // D286: the tree; L124: the identity; D849: where it works (dir, on)
   assert.strictEqual(l.image, path.parse(process.execPath).name, 'the image is this executable\'s base name');
   assert.ok(Math.abs(Date.parse(l.holder_start) - (Date.now() - process.uptime() * 1000)) < 2000, 'holder_start is this process\'s start');
   assert.strictEqual(l.seat, '0845a868');
@@ -1792,3 +1792,10 @@ test('a killed run\'s parent is removed by the next run; a live owner\'s, an uno
   assert.ok(!fs.existsSync(path.join(root, 'heavy-run-dead01')), 'the dead owner\'s parent is gone, with what was in it');
   for (const n of ['heavy-run-live01', 'heavy-run-nown01', 'heavy-run-junk01', 'other-dead01']) assert.ok(fs.existsSync(path.join(root, n)), n + ' must be kept');
 });
+
+test('D849 a lock says the folder its run was started in and the full paths it was given, never its other words', () => {
+  const w = H.workPlace(['tool.js', '--key=notapath', path.resolve('/a/checkout'), ...(process.platform === 'win32' ? ['--out=C:/b/out', 'cd C:/c && run "D:\\e f"'] : [])], path.resolve('/start'));
+  assert.equal(w.dir, path.resolve('/start')); assert.deepEqual(w.on, [path.resolve('/a/checkout'), ...(process.platform === 'win32' ? ['C:\\b\\out', 'C:\\c', 'D:\\e'] : [])]);
+  const d = scratch849(); try { const l = H.acquire({ cmd: 'x', dataDir: d, env: {}, tree: H.NON_GIT_TREE, slots: 1, log: () => {} }), rec = JSON.parse(fs.readFileSync(l.file, 'utf8')); assert.equal(rec.dir, path.resolve(process.cwd())); assert.ok(Array.isArray(rec.on)); l.release(); } finally { fs.rmSync(d, { recursive: true, force: true }); }
+});
+function scratch849() { return fs.mkdtempSync(path.join(require('os').tmpdir(), 'hr-d849-')); }

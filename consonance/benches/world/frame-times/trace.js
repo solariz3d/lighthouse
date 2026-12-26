@@ -7,12 +7,13 @@
  *                with its own time, what it called taken out), how much of that it had a processor for, the page's side in the hub's own words, and what
  *                the page had in flight (bytes sent to the card, pipelines made in a frame, the place coming in)
  *   THE MIDDLE   what one frame takes on each thread, by name, while the places come in, and after the last one stands when the run is that long
+ *   THE OPENING  second by second from the blank page: what the page was at, in the hub's own words, beside how long the drawing process's threads were busy and with what
  * A frame is the time between two animation frames of the page. The card's own clock is not in a trace: lanes.js reads it, at a place, with everything in.
  * The trace's clock is the profile's (the browser's own), set to the page's by opening.js's beacon; a mark the page sets when the hub is shown checks it.
  * The arithmetic is at the head, with no browser in it; trace.test.js holds it. */
 const fs = require('fs');
 const path = require('path');
-const { RECORDER, looksOf, shiftOf, classesOf } = require('./opening.js');
+const { RECORDER, looksOf, shiftOf, classesOf, sheetOf: openingSheet } = require('./opening.js');
 const felt = require('./felt.js');
 
 // every thread's tasks, each with its length and its time on a processor: the one category a whole opening has been handed over with (opening.js). The browser turns a trace into
@@ -147,6 +148,24 @@ function sheetOf(rec) {
   return { shown: Math.round(shown), end: Math.round(end), settled: settled === null ? null : Math.round(settled), places: areas.length, all: stat(after), stops, long: longOf(rec, rec.over || 25), middle };
 }
 const f1 = (x) => (x == null ? 'not said' : x.toFixed(1)), f2 = (x) => (x == null ? 'not said' : x.toFixed(2));
+/** the opening by the second until `after` s past the first picture, then by ten: the page's thread by what it did (opening.js) beside the drawing process's threads, ms busy each. rec as for
+ * sheetOf, and files, the page's reads. Several threads run at once, so `others` may pass a second's thousand */
+function secondsOf(rec, after = 3) {
+  const { shown, end, lanes, names, shift } = rec, S = openingSheet({ ...rec, opened: shown }), us = (ms) => (ms - shift) * 1000, rows = [], edge = Math.min(end, 1000 * Math.ceil(shown / 1000 + after));
+  for (let a = 0; a < end;) { const b = Math.min(end, a + (a < edge ? 1000 : 10000)), n = b - a, page = {}, most = new Map(), during = new Map(), secs = S.seconds.slice(Math.floor(a / 1000), Math.ceil(b / 1000));
+    for (const s of secs) { for (const [k, v] of Object.entries(s.ms)) page[k] = (page[k] || 0) + v; for (const x of s.names) most.set(x.name, (most.get(x.name) || 0) + x.ms); for (const x of s.during) during.set(x.name, (during.get(x.name) || 0) + x.ms); }
+    const top = (m, k) => [...m].sort((x, y) => y[1] - x[1]).slice(0, k), card = [2, 3, 4].map((i) => (lanes[i] && lanes[i].threads.length ? laneIn(lanes[i], names, us(a), us(b)) : null)), made = rec.spans.filter((s) => s.kind === 'pipeline'), frames = rec.frames.filter(([t]) => t > a && t <= b).length;
+    rows.push({ from: r1(a / 1000), s: r1(n / 1000), during: (top(during, 1)[0] || [''])[0], page: Object.fromEntries(Object.entries(page).map(([k, v]) => [k, Math.round(v)])), most: top(most, 4).map(([k, v]) => [k.trim(), Math.round(v)]), frames, making: made.filter((s) => s.from < b && (s.to === null || s.to > a)).length,
+      card: card.map((c) => c && { busy: Math.round(c.busy), cpu: c.cpu === null ? null : Math.round(c.cpu), names: c.names.slice(0, 3).filter(([, v]) => v >= 20).map(([w, v]) => [w, Math.round(v)]) }) }); a = b; }
+  return { rows, steps: S.steps.filter((x) => x.ms >= 200), pipelines: S.pipelines.slowest.slice(0, 6), made: S.pipelines.made };
+}
+function secondLines(G, shown) {
+  const p = (x, n) => String(x).padStart(n), L = [`THE OPENING, second by second (first picture at ${(shown / 1000).toFixed(1)} s): ms of the page's thread that worked, that waited for a file, a shader, the card or nothing; ms busy of the drawing process`, '      s  worked   file shader   card  pause | main  comp others | pictures, shaders being made; during; the page mostly at; the drawing process at'];
+  for (const r of G.rows) { const g = r.page, w = (g.unpacking || 0) + (g.building || 0) + (g.sending || 0) + (g.drawing || 0) + (g.browser || 0) + (g.memory || 0);
+    L.push(`  ${p(r.from, 5)} ${p(w, 7)} ${p(g.reading || 0, 6)} ${p(g.shaders || 0, 6)} ${p(g.card || 0, 6)} ${p(g.pause || 0, 6)} |${r.card.map((c) => p(c ? c.busy : '-', 6)).join('')} | ${r.frames}, ${r.making}; ${r.during}; ${r.most.map(([k, v]) => k + ' ' + v).join(' · ')}; ${r.card.flatMap((c) => (c ? c.names : [])).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([k, v]) => k + ' ' + v).join(' · ')}`); }
+  L.push('  (shader: writing them and waiting for them; the page\'s own column in the .json tells building, unpacking and sending apart)', '  the steps: ' + G.steps.map((x) => `${x.name} ${(x.ms / 1000).toFixed(1)} s at ${(x.from / 1000).toFixed(1)}, a shader in flight ${(x.shaderInFlight / 1000).toFixed(1)} (${x.made} made)`).join(' · '), `  ${G.made} pipelines; the slowest: ` + G.pipelines.map((x) => `${x.name} ${x.ms} ms at ${(x.at / 1000).toFixed(1)} s`).join(' · '));
+  return L;
+}
 /** the sheet as lines, for a log */
 function text(S) {
   const A = S.all, L = [`the first ${((S.end - S.shown) / 1000).toFixed(0)} s after the hub was first shown (shown ${(S.shown / 1000).toFixed(1)} s after the blank page; ${S.settled === null ? 'the places were still coming in at the end' : 'every place in after ' + ((S.settled - S.shown) / 1000).toFixed(1) + ' s'}; ${S.places} places seen)`,
@@ -180,26 +199,31 @@ const MARK = `(() => { const T = window.__trace = { shown: null, settled: null, 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** one opening with its trace -> the sheet, its lines, and the faults the page said. The first opening in an empty browser folder, or the second in the same */
-async function trace(root, { openHub, inputs, out, log }) {
+async function trace(root, { openHub, inputs, out, log, keep = null }) {   // keep: { port }, for two traces after each other in one browser folder at one address: 'both'
+  if (inputs['trace-opening'] === 'both') { const at = { port: 0, first: true }, all = []; for (const which of ['first', 'second']) { const to = path.join(out, which); fs.mkdirSync(to, { recursive: true }); at.folder = path.join(out, 'browser-trace'); at.last = which === 'second';
+      const r = await trace(root, { openHub, inputs: { ...inputs, 'trace-opening': which }, out: to, log, keep: at }); r.said.forEach((l) => log(l)); all.push(r); at.first = false; await sleep(2000); }
+    return { ...all[1], about: { ...all[1].about, lost: all.some((r) => r.about.lost) }, said: [], errors: all.flatMap((r) => r.errors) }; }
   const [w, h] = inputs.window.split('x').map(Number), seconds = Number(inputs['trace-seconds']), cats = inputs['trace-categories'] ? inputs['trace-categories'].split(',').map((c) => c.trim()).filter(Boolean) : CATS;
-  const folder = path.join(out, 'browser-trace'), file = path.join(out, 'trace_raw.json'), flags = [...(inputs.rate === 'uncapped' ? UNCAPPED : []), '--user-data-dir=' + folder];
+  const folder = keep ? keep.folder : path.join(out, 'browser-trace'), file = path.join(out, 'trace_raw.json'), flags = [...(inputs.rate === 'uncapped' ? UNCAPPED : []), '--user-data-dir=' + folder];
   const base = { root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock === 'now' ? '' : inputs.clock, still: false, flags };
-  fs.rmSync(folder, { recursive: true, force: true }); let hub = null, cdp = null;
+  if (!keep || keep.first) fs.rmSync(folder, { recursive: true, force: true }); let hub = null, cdp = null, port = keep ? keep.port : 0;
   const kill = setTimeout(() => { log('STOPPED: the run reached its own end'); process.exit(3); }, END);
   try {
-    if (inputs['trace-opening'] === 'second') {   // an opening nobody looks at, so the browser's own stores hold what a second start finds
-      const first = await openHub({ ...base, inject: MARK }); try { await first.page.waitForFunction(() => window.__trace.settled !== null || window.__trace.fault, { timeout: 150000, polling: 1000 }).catch(() => log('note: the first opening was closed before every place was in')); } finally { await first.close(); }
+    if (!keep && inputs['trace-opening'] === 'second') {   // an opening nobody looks at, so the browser's own stores hold what a second start finds
+      const first = await openHub({ ...base, inject: MARK }); port = first.port; try { await first.page.waitForFunction(() => window.__trace.settled !== null || window.__trace.fault, { timeout: 150000, polling: 1000 }).catch(() => log('note: the first opening was closed before every place was in')); } finally { await first.close(); }
       await sleep(1500); log('  the first opening is over; the second is the one traced');
     }
-    hub = await openHub({ ...base, inject: RECORDER + '\n' + MARK, before: async (page) => { cdp = await page.createCDPSession();
+    hub = await openHub({ ...base, port, inject: RECORDER + '\n' + MARK, before: async (page) => { cdp = await page.createCDPSession();
       await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start');
       await cdp.send('Tracing.start', { transferMode: 'ReturnAsStream', streamFormat: 'json', traceConfig: { excludedCategories: ['*'], includedCategories: cats } }); } });
+    if (keep) keep.port = hub.port;
     await hub.page.waitForFunction(() => window.__trace.shown !== null || window.__trace.fault, { timeout: 120000, polling: 250 });
     const left = await hub.page.evaluate((s) => s * 1000 - (performance.now() - window.__trace.shown), seconds); if (left > 0) await sleep(left);
     // (every small send of every frame is too much to hand over: the big ones go one by one, the rest as a sum)
     const R = JSON.parse(await hub.page.evaluate(() => { const O = window.__opening, T = window.__trace, i = window.__W.renderer.info.render, out = {}, S = window.__W.scene;
       if (S && S.traverse) S.traverse((o) => { for (const m of [].concat(o.material || [])) { if (out[m.id]) continue; const p = []; for (let x = o; x; x = x.parent) if (x.name) p.unshift(x.name); out[m.id] = p.slice(-2).join('/') || m.name || m.type; } });
-      return JSON.stringify({ end: performance.now(), shown: T.shown, settled: T.settled, fault: T.fault || '', log: T.log, frames: O.frames, spans: O.spans, sends: O.sends.filter((s) => s[2] >= 65536), sentAll: O.sends.reduce((s, x) => s + x[2], 0), areas: O.areas, buffers: O.buffers, beacon: O.beacon, made: out, draws: i.drawCalls, triangles: i.triangles, cars: window.__W.n }); }));
+      const files = performance.getEntriesByType('resource').map((e) => ({ name: /__real/.test(e.name) ? 'a file of a car' : e.name, from: e.startTime, to: e.responseEnd, bytes: e.decodedBodySize })), kept = window.__W.solar && window.__W.solar.made ? window.__W.solar.made() : null;
+      return JSON.stringify({ files, kept, end: performance.now(), shown: T.shown, settled: T.settled, fault: T.fault || '', log: T.log, frames: O.frames, spans: O.spans, sends: O.sends.filter((s) => s[2] >= 65536), sentAll: O.sends.reduce((s, x) => s + x[2], 0), areas: O.areas, buffers: O.buffers, beacon: O.beacon, made: out, draws: i.drawCalls, triangles: i.triangles, cars: window.__W.n }); }));
     if (R.fault) throw new Error('the page\'s own watch stopped: ' + R.fault);
     const { profile } = await cdp.send('Profiler.stop'), done = new Promise((r) => cdp.once('Tracing.tracingComplete', r)); await cdp.send('Tracing.end'); const ended = await done;
     // a trace too big for the browser to hand over fails at its first read: the stops are then given from the page's side alone, and the run says so
@@ -208,18 +232,18 @@ async function trace(root, { openHub, inputs, out, log }) {
     await hub.close(); hub = null;
     const V = path.join(root, 'app/vendor/three'), classes = {}; for (const f of ['build/three.webgpu.js', 'build/three.core.js', 'build/three.tsl.js', 'addons/loaders/GLTFLoader.js']) if (fs.existsSync(path.join(V, f))) classes[path.basename(f)] = classesOf(fs.readFileSync(path.join(V, f), 'utf8'));
     const shift = shiftOf(profile, R.beacon), T = unread ? { threads: new Map(), names: [], marks: [], events: 0 } : read(file), lanes = lanesOf(T.threads), size = fs.statSync(file).size;
-    const sheet = sheetOf({ ...R, lanes, names: T.names, shift, looks: looksOf(profile, shift, classes), stops: Number(inputs['trace-stops']), over: Number(inputs['trace-over']) || 25 });
+    const looks = looksOf(profile, shift, classes), sheet = sheetOf({ ...R, lanes, names: T.names, shift, looks, stops: Number(inputs['trace-stops']), over: Number(inputs['trace-over']) || 25 }), seconds2 = secondsOf({ ...R, lanes, names: T.names, shift, looks });
     const own = (R.log || []).flatMap((t) => t.split('\n')).filter((l) => l.startsWith('{')).map((l) => { try { return JSON.parse(l); } catch (e) { return null; } }).filter((o) => o && o.what === 'frames');
     const about = { opening: inputs['trace-opening'], cars: R.cars, draws: R.draws, triangles: R.triangles, sentMB: Math.round(R.sentAll / 1e6), events: T.events, traceMB: Math.round(size / 1e6), lost: !!ended.dataLossOccurred || !!unread, unread, clocksApartMs: T.marks.length ? r2(T.marks[0] / 1000 + shift - R.shown) : null, categories: cats,
       threads: lanes.map((l) => ({ name: l.name, threads: l.threads.map((t) => t.name || 'unnamed'), slices: l.threads.reduce((s, t) => s + t.ts.length, 0) })) };
     const said = [`${path.basename(root)}, the ${inputs['trace-opening']} opening, ${R.cars} cars, ${w}x${h}, ${inputs.rate}; ${R.draws} draws and ${(R.triangles / 1e6).toFixed(2)} M triangles in the last frame; ${about.sentMB} MB sent to the card in all`,
       `  the trace: ${T.events} events, ${about.traceMB} MB${unread ? ', AND THE BROWSER COULD NOT HAND IT OVER (' + unread + '): too big, so fewer seconds or fewer categories. What follows is the page\'s side alone' : about.lost ? ', AND IT LOST EVENTS: its room in the browser was too small' : ''}; the page's clock and the trace's ${about.clocksApartMs === null ? 'could not be checked against the mark' : 'stand ' + about.clocksApartMs + ' ms apart at the mark'}`,
-      ...lanes.filter((l) => !l.threads.length).map((l) => `  NOT IN THE TRACE: ${l.name}`), ...text(sheet), ...ownLines(own)];
-    fs.writeFileSync(path.join(out, 'trace.json'), JSON.stringify({ settings: inputs, checkout: root, at: new Date().toISOString(), about, sheet, own, areas: R.areas, frames: R.frames.map(([t, d]) => [+t.toFixed(1), +d.toFixed(2)]) }, null, 1)); fs.writeFileSync(path.join(out, 'trace.txt'), said.join('\n') + '\n');
+      ...lanes.filter((l) => !l.threads.length).map((l) => `  NOT IN THE TRACE: ${l.name}`), `  the desert: ${R.kept ? `its first part ${R.kept.first}, its roadsides ${R.kept.sides}` : 'the hub does not say'}`, ...secondLines(seconds2, R.shown), ...text(sheet), ...ownLines(own)];
+    fs.writeFileSync(path.join(out, 'trace.json'), JSON.stringify({ settings: inputs, checkout: root, at: new Date().toISOString(), about, seconds: seconds2, sheet, own, areas: R.areas, frames: R.frames.map(([t, d]) => [+t.toFixed(1), +d.toFixed(2)]) }, null, 1)); fs.writeFileSync(path.join(out, 'trace.txt'), said.join('\n') + '\n');
     if (inputs['trace-keep'] === 'yes') { fs.writeFileSync(path.join(out, 'trace_page.json'), JSON.stringify({ shift, shown: R.shown, end: R.end, settled: R.settled, spans: R.spans, sends: R.sends, buffers: R.buffers.map((b) => ({ ...b, name: /__real/.test(b.name) ? 'a file of a car' : b.name })), made: R.made })); said.push(`  kept: trace_raw.json (${about.traceMB} MB, the browser's own trace) and trace_page.json (what the page had in flight; add ${r2(-shift)} ms to the page's clock for the trace's)`); }
     else fs.rmSync(file, { force: true });
     return { sheet, about, said, errors };
-  } finally { clearTimeout(kill); if (hub) await hub.close().catch(() => {}); await sleep(1000); fs.rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); }
+  } finally { clearTimeout(kill); if (hub) await hub.close().catch(() => {}); await sleep(1000); if (!keep || keep.last) fs.rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); }
 }
 /** finished runs read again, with no browser: for each folder its trace.json's frames over the mark, by when and by what was coming in -> lines */
 function again(folders, mark = 25) {
@@ -228,4 +252,4 @@ function again(folders, mark = 25) {
       ...longLines(longOf({ frames: J.frames, shown: S.shown, end: S.end, settled: S.settled, areas: J.areas }, mark))); }
   return L;
 }
-module.exports = { trace, again, eachEvent, read, order, within, lanesOf, laneIn, sheetOf, longOf, longLines, text, ownLines, hintOf, CATS, LANES };
+module.exports = { trace, again, eachEvent, read, order, within, lanesOf, laneIn, sheetOf, longOf, longLines, secondsOf, secondLines, text, ownLines, hintOf, CATS, LANES };

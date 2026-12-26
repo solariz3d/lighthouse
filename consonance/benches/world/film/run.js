@@ -9,10 +9,17 @@ const { openHub, isHub } = require('../../lib/hubworld.js');
 const T = require('../../lib/tree.js');
 const S = require('../map-stills/run.js');
 const { eyesOf } = require('../map-stills/eyes.js');
+const I = require('./idle.js');
+const W2 = require('./twice.js');
+const Ch = require('./changes.js');
+const Fi = require('./fine.js');
+const standin = require('../map-stills/standin.js');
 
 const TICK = { id: 'film-tick', file: '/world/areas/index.js', from: 'r.tick(dt, {', to: 'r.tick(window.__film ? window.__film.dt(name) : dt, {' };
 // the land's shade is walked through a little a frame, and begun anew for every new sun: with the clock running fast it would never come to its end, and the sand would keep the light of the first hour
 const SHADE = { id: 'film-shade', file: '/world/outside/landdraw.js', from: 'if (jump || now) {', to: 'if (jump || now || window.__film) {' };
+// the dust over the land goes by the page's own clock, which runs on while a picture is taken: in a film it goes by the film's
+const DUST = { id: 'film-dust', file: '/world/outside/desert.js', from: 'dust.tick(performance.now() / 1000)', to: 'dust.tick(window.__film ? (Date.now() - window.__film.t0) / 1000 : 0)' };
 const above = (x, what) => { const n = Number(x); if (!(n > 0)) throw T.refuse(what + ' is a number above 0'); return n; };
 const ff = (args) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }); if (r.error) throw T.refuse('ffmpeg did not start: ' + r.error.message); if (r.status) throw new Error('ffmpeg: ' + r.stderr.slice(0, 400)); };
 
@@ -31,10 +38,19 @@ async function run({ inputs, out, log }) {
   const seconds = above(inputs.seconds, 'seconds'), fps = above(inputs.fps, 'fps'), speed = above(inputs.speed, 'speed'), scale = above(inputs.scale, 'scale'), rowOf = Number(inputs.row), m = /^(\d+)x(\d+)$/.exec(inputs.size), n = Math.round(seconds * fps);
   if (!m || m[1] % 2 || m[2] % 2) throw T.refuse('size is two even numbers, like 1280x720'); if (!(Number.isInteger(rowOf) && rowOf >= 0)) throw T.refuse('row is a whole number, 0 for none'); if (n > 3000) throw T.refuse(`${n} pictures is more than 3000: fewer seconds, or a lower fps`);
   const px = [Number(m[1]), Number(m[2])], when = { ...S.LIGHTS }, lights = S.lightsOf(inputs.light, when); if (lights.length !== 1) throw T.refuse('one light for a film: run it again for another'); const light = lights[0];
+  if (inputs.twice) { const change = W2.changeOf(inputs.twice), way = W2.wayOf(inputs.way || ''); if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root));
+    const t0 = Date.now(), few = await S.someOf(root, inputs.areas, [], true), real = inputs['cars-from'], hub = await openHub({ root, cars: 14, px, scale, date: when[light], hold: true, log, ac: real || undefined, inject: W2.SWITCH + (real ? '' : '\n' + standin.inject(root)), patches: [S.NEAR, change, ...(few ? [few.patch] : [])] }), faults = [];
+    try { log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s`); faults.push(...await W2.runTwice({ out, log, hub, change, way, fps, ff })); for (const e of new Set(hub.errors)) if (!/^warn/.test(e)) faults.push(e); } finally { await hub.close(); }
+    for (const f of faults.slice(0, 20)) log('FAULT ' + f); return faults.length ? 1 : 0; }
+  if (inputs.idle) { I.shotsOf(inputs.idle, require(path.join(root, 'app/home/world/idleshots.js')).SHOTS); if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root));
+    const t0 = Date.now(), hub = await openHub({ root, cars: 14, px, scale, date: when[light], still: false, hold: false, log, inject: standin.inject(root), patches: [S.NEAR, TICK, DUST, I.STEP, ...(inputs.changes === 'yes' ? Ch.PATCHES : []), ...((inputs.fine && inputs.fine !== 'no') ? [Fi.SHOWN, Fi.WATER] : [])] }), faults = [];
+    if ((inputs.fine && inputs.fine !== 'no') && !hub.applied().includes(Fi.SHOWN.id)) { await hub.close(); throw T.refuse('this checkout\'s world has no line where the finished picture can be counted'); }
+    try { log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s`); faults.push(...await I.runIdle({ inputs, out, log, hub, light, hour: when[light], px, fps, ff, begin })); for (const e of new Set(hub.errors)) if (!/^warn/.test(e)) faults.push(e); } finally { await hub.close(); }
+    for (const f of faults.slice(0, 20)) log('FAULT ' + f); return faults.length ? 1 : 0; }
   const eyes = await eyesOf(inputs.eyes, root); if (!eyes.length) throw T.refuse('eyes: where does the camera stand, and what does it look at?');
   const walks = inputs.walk === 'yes'; if (walks && eyes.length < 2) throw T.refuse('a walk goes from one eye to the next: give two or more');
   const few = await S.someOf(root, inputs.areas, eyes, true), faults = []; if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root));
-  const t0 = Date.now(), hub = await openHub({ root, cars: 14, px, scale, date: when[light], hold: true, log, inject: '', patches: [S.NEAR, TICK, ...(inputs.clock === 'runs' ? [SHADE] : []), ...(few ? [few.patch] : [])] });
+  const t0 = Date.now(), hub = await openHub({ root, cars: 14, px, scale, date: when[light], hold: true, log, inject: '', patches: [S.NEAR, TICK, DUST, ...(inputs.clock === 'runs' ? [SHADE] : []), ...(few ? [few.patch] : [])] });
   try { const { page } = hub; if (!hub.applied().includes(TICK.id)) log('note: this checkout\'s loader could not be told the film\'s time, so what goes by its tick runs at the machine\'s pace');
     if (inputs.clock === 'runs' && !hub.applied().includes(SHADE.id)) faults.push('the land\'s shade could not be told to keep up with the clock: the light on the ground may be of an earlier hour');
     log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s; ${n} pictures from each of ${eyes.length} eyes`);

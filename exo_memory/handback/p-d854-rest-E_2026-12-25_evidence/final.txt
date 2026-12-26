@@ -1,0 +1,19 @@
+heavy-run: waiting on 12fb81f6 pid 19048 (B D849 mutants 142-142, since 2026-12-25T23:15:17.666Z) and a2122153 pid 27384 (E D854 the old bay with its lamps on, one picture, since 2026-12-25T23:15:18.263Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 19048 (B D849 mutants 142-142, since 2026-12-25T23:15:17.666Z) — it holds this tree
+heavy-run: waiting on 12fb81f6 pid 19048 (B D849 mutants 142-142, since 2026-12-25T23:15:17.666Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+== e-d812-whole at 133bbe0a, files changed since: 4, 17:17:55
+exit 1 (1 is usual: one car the bench may not read)
+round 1, the first opening: whole after 11.2 s, the last area after 70.5 s; the world was first asked for at 1.2 s (the bench's stand-in for the car scan answers after 0.9 s); the machine's processors were 36 % busy while it opened
+done 17:20:41
+kept {"built":177,"failed":0} by [33m78[39m s
+== e-d809-time at 694fc37a, files changed since: 0, 17:20:42
+exit 1 (1 is usual: one car the bench may not read)
+round 1, the first opening: whole after 13.0 s, the last area after 87.7 s; the world was first asked for at 1.3 s (the bench's stand-in for the car scan answers after 0.9 s); the machine's processors were 32 % busy while it opened
+done 17:23:51
+== e-d812-whole at 133bbe0a, files changed since: 4, 17:23:52
+exit 1 (1 is usual: one car the bench may not read)
+round 1, the first opening: whole after 11.2 s, the last area after 69.0 s; the world was first asked for at 1.3 s (the bench's stand-in for the car scan answers after 0.9 s); the machine's processors were 36 % busy while it opened
+done 17:26:36
+
+[exited with code 0]

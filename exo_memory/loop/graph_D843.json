@@ -1,0 +1,55 @@
+{
+ "lap": "D843",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "bad2b74300f0a8d00eb4f90feeb61fdf17763dda",
+  "C:/Users/nname/Desktop/lighthouse": "f4f5a1db6d02aa7e6f1601b6232f0e0c6ee4faa1"
+ },
+ "nodes": [
+  {
+   "id": "rock",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d843_rock_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d843-rock-A_2026-12-25.md",
+   "allow": [
+    "tools/hub-land.cjs",
+    "tools/land/*.cjs",
+    "app/home/world/outside/*.js",
+    "app/home/world/outside/*.bin",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d843-*",
+    "exo_memory/handback/p-d843-*/**/*.js*",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "clear",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d843_clear_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d843-clear-E_2026-12-25.md",
+   "allow": [
+    "tools/land/clear.cjs",
+    "app/test/hub-land-clear.test.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d843-*",
+    "exo_memory/handback/p-d843-*/**/*.js*",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

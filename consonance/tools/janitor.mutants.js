@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// janitor.mutants.js - run with: node consonance/tools/janitor.mutants.js [--only <n>]     (D287 part 2; holds the heavy-run lock itself)
+// janitor.mutants.js - run with: node consonance/tools/janitor.mutants.js [--only <n>] [--rows <from>-<to>]     (D287 part 2; holds the heavy-run lock itself)
 //
 // A WRONG KEEP-RULE DELETES EVIDENCE. janitor.js removes folders on a schedule, unattended; every line that decides to KEEP something (young,
 // cited, locked, unmerged, a main checkout, a link inside, not cargo's, the act's re-check, the refusals of D:, drive roots and the keeper's
@@ -16,7 +16,7 @@ const { execFile } = require('child_process');
 
 const HERE = __dirname, REPO = path.resolve(HERE, '..', '..');
 const SRC = 'janitor.js', SUITE = 'janitor.test.js';
-const COPY = [['consonance/tools', [SRC, SUITE, 'scratch.js', 'state-manifest.js', 'gen-consumer.js']], ['consonance/src-tauri/src', [...require('./app-src.js').APP_FILES, 'mcp.rs']]];
+const COPY = [['consonance/tools', [SRC, SUITE, 'scratch.js', 'state-manifest.js', 'gen-consumer.js', 'heavy-run.js']], ['consonance/src-tauri/src', [...require('./app-src.js').APP_FILES, 'mcp.rs']]];
 
 const MUTANTS = [
   // ---- (a) temp ----
@@ -76,7 +76,7 @@ const MUTANTS = [
   ['in use: the folder a shell stands in does not count', SRC, "if (typeof j.cwd === 'string') uses.add(j.cwd);", ''],
   ['in use: a command does not count', SRC, "['command', 'file_path',", "['file_path',"],
   ['in use: a written file does not count', SRC, "['command', 'file_path',", "['command',"],
-  ['in use: a longer name keeps a shorter one', SRC, "(?![a-z0-9_-])", ''],
+  ['in use: a longer name keeps a shorter one', SRC, "+ esc + '(?![a-z0-9_-])'", '+ esc'],
   ['in use: a pattern in a command does not count', SRC, 'if (name.startsWith(m[1])) return', 'if (false) return'],
   ['in use: a seat quiet for two days is forgotten', SRC, 'const THREAD_IDLE = 3 * DAY;', 'const THREAD_IDLE = 1 * DAY;'],
   ['in use: only what the current thread did in the last 24 h counts', SRC, 'since === null ? -Infinity : since, true)', 'since === null ? now - REMOVE_MIN_IDLE : since, true)'],
@@ -140,6 +140,41 @@ const MUTANTS = [
   ['(e) unwatched: a list git could not give is taken for none', SRC, "return !r.ok || r.out.split('\\0').some((l) => /^[a-z]", "return r.out.split('\\0').some((l) => /^[a-z]"],
   ['(e) unwatched: a list over a megabyte is cut, and keeps every worktree of a large repository', SRC, 'maxBuffer: 256 << 20, ', ''],
   ['(e) the file watcher is trusted', SRC, "'-c', 'core.fsmonitor=false', ", ''],
+  // ---- D841: the archive. A wrong keep-rule here takes a folder from under somebody; a wrong check leaves a file on neither drive ----
+  ['archive: builds: 2 days is zero', SRC, "BUILD_IDLE = 2 * DAY", "BUILD_IDLE = 0"],
+  ['archive: laps: 3 days is zero', SRC, "FINISHED_IDLE = 3 * DAY", "FINISHED_IDLE = 0"],
+  ['archive: a link inside does not keep it, at the plan', SRC, "        : s.links ? 'a link inside'\n", ""],
+  ['archive: a checkout git knows does not keep it, at the plan', SRC, "        : git ? 'a checkout git still knows'\n", ""],
+  ['archive: a folder a carry names is not kept', SRC, "        : names(carries, name) ? 'named in a carry'\n", ""],
+  ['archive: a carry that cannot be read is passed over', SRC, "if (n.endsWith('.md')) out.push(fs.readFileSync(path.join(d, 'pinned', n), 'utf8'));", "if (n.endsWith('.md')) { try { out.push(fs.readFileSync(path.join(d, 'pinned', n), 'utf8')); } catch (_) {} }"],
+  ['archive: a lock or somebody at work does not keep it, at the plan', SRC, "        : lockWhy(locks, d) || inUse(d, name, o.paneDirs, uses())\n        || (", "        : ("],
+  ['archive: the lock is not asked, at the plan', SRC, "lockWhy(locks, d) || inUse(d, name,", "inUse(d, name,"],
+  ['archive: a build is asked after by its letter alone', SRC, "'.build/' + path.basename(d), BUILD_IDLE", "path.basename(d), BUILD_IDLE"],
+  ['archive: no room on the archive is not asked', SRC, "s.bytes > room ? 'no room", "false ? 'no room"],
+  ['archive: a hold does not keep it, at the plan', SRC, "      const h = holdOf(d);\n      if (h) { (out.archiveKept", "      const h = null;\n      if (h) { (out.archiveKept"],
+  ['archive: any folder of the scratch root is a lap', SRC, "(UNLAPPED_OWNER.test(n) || readLap(d).state !== 'none')", "true"],
+  ['archive: the timing hold is not stood aside for', SRC, "  return fs.existsSync(path.join(o.dataDir, 'heavy-run.hold')) ? '", "  return false ? '"],
+  ['archive: an archive that is not there is made', SRC, "  if (!ok) return 'the archive '", "  if (false) return 'the archive '"],
+  ['archive: act: changed since the plan is not asked', SRC, "if (s.links || s.newest !== x.newest || s.files !== x.files || s.bytes !== x.bytes) {", "if (false) {"],
+  ['archive: act: somebody at work since is not asked', SRC, "      if (busy) { skip(busy + ' since the plan'); continue; }\n      ledger({ archiving", "      ledger({ archiving"],
+  ['archive: act: the time is not asked', SRC, "if (clock() - began + moveMs(x) > ARCHIVE_TIME) {", "if (false) {"],
+  ['archive: a refused move is not ledgered', SRC, "catch (e) { ledger({ not_archived: x.path, why: e.message }); throw e; }", "catch (e) { throw e; }"],
+  ['archive: a move is not ledgered before it is made', SRC, "      ledger({ archiving: x.path, to: x.to, bytes: x.bytes, files: x.files });\n", ""],
+  ['archive: the seal is not whole: build output is dropped', SRC, "{ whole: true, root: o.scratchDir", "{ whole: false, root: o.scratchDir"],
+  ['archive: low disk: never said', SRC, "return free >= LOW_DISK ? null", "return true ? null"],
+  ['archive: low disk: said at every run', SRC, "if (now - Date.parse(j.at) < 20 * 60 * 60 * 1000) return false;", ""],
+  ['archive: low disk: what was just moved is still named', SRC, ".filter((x) => !gone.includes(x.path))", ""],
+  ['archive: seal: the second look leaves build output out', 'scratch.js', "if (whole || (e.name", "if ((e.name"],
+  ['archive: seal: a second of one name does not go beside the first', 'scratch.js', "for (let n = 2; present(dest); n++)", "for (let n = 2; false; n++)"],
+  ['archive: seal: a half copy a killed run left stays', 'scratch.js', "  if (opts.whole) dropPartials(sealRoot, path.basename(dir));\n", ""],
+  ['archive: seal: the copy is not verified', 'scratch.js', "    await verifySealed(part, plan.files, store, clear);\n", ""],
+  ['archive: seal: empty folders are lost', 'scratch.js', "    for (const d of plan.dirs || []) fs.mkdirSync(path.join(part, ...d.split('/')), { recursive: true });\n", ""],
+  ['archive: settle: what has no seal is not put back', 'scratch.js', "const no = opts.dry ? null : putBack(at, p);", "const no = null;"],
+  ['archive: settle: a dry look acts', 'scratch.js', "const no = opts.dry ? null : putBack(at, p);", "const no = putBack(at, p);"],
+  ['archive: settle: the rest is removed though it is not in the seal', 'scratch.js', "f && f.sha256 === x.sha256 && present(c) && hashFile(c).sha256 === x.sha256", "f && present(c)"],
+  ['archive: settle: the seal\'s own copy is not read', 'scratch.js', " && hashFile(c).sha256 === x.sha256; });", "; });"],
+  ['archive: settle: a running process\'s folder is taken', 'scratch.js', " || (Number(m[2]) !== process.pid && running(Number(m[2])))) continue;", ") continue;"],
+  ['archive: settle: the rest is never removed', 'scratch.js', "      if (!opts.dry) fs.rmSync(at, { recursive: true, force: true });\n", ""],
   // ---- the refusals ----
   ['refusal: D: is allowed', SRC, "if (driveOf(a) === 'D:\\\\') throw new Error(`janitor: refusing ${a}: D: is the USB stick`);", ''],
   ['refusal: a drive root is allowed', SRC, "if (!path.isAbsolute(a) || norm(a) === norm(path.parse(a).root)) throw", 'if (!path.isAbsolute(a)) throw'],
@@ -176,6 +211,24 @@ const MUTANTS = [
   ['(g) a lap written yesterday is listed as idle', SRC, 'LAP_IDLE = 3 * DAY;', 'LAP_IDLE = 0;'],
   ['(g) a folder with no LAP.json is listed', SRC, "    if (r.state !== 'ok' || (r.record.state || 'open') !== 'open') continue;", "    if (r.state !== 'ok') { out.idle.push({ path: d, pane: '?', bytes: 0, newest: 0 }); continue; }"],
   ["hold, scratch.js: a hold NESTED below the candidate is not seen", 'scratch.js', "const h = holdIn(c); if (h) return { ...h, where: 'below' };", "void 0;"],
+  // ---- D849 ----
+  ['D849 a lock from outside git is taken to hold nothing', SRC, "if (!treed && !dir) { untreed = true; continue; }", 'if (!treed) continue;'],
+  ['D849 the paths a lock was given are not read', SRC, '...(Array.isArray(h.on) ? h.on : [])', ''],
+  ['D849 a lock from above all of ours holds nothing', SRC, 'if (tops.some((t) => norm(t) === norm(p) || within(t, p))) untreed = true; else ', ''],
+  ['D849 a dead run\'s lock still holds', SRC, '    if (dead.includes(n)) continue;\n', ''],
+  ['D849 every lock is taken for dead', SRC, "filter((x) => x.holder && x.state === 'free')", 'filter((x) => x.holder)'],
+  ['D849 a timing hold is not waited for', SRC, "return 'heavy-run.hold stands';", 'return null;'],
+  ['D849 the wait has no end', SRC, 'clock() - t0 < LOCK_WAIT)', 'clock() - t0 < 9 * LOCK_WAIT)'],
+  ['D849 the first night does not wait to be read', SRC, 'if (wasRead(o)) return { plan: p, waiting: null };', 'return { plan: p, waiting: null };'],
+  ['D849 a mark for another archive counts', SRC, ' && norm(m.archive) === norm(o.archiveRoot)', ''],
+  ['D849 a list made while a lock says nothing can be marked read', SRC, "if (l.locked) throw", 'if (false) throw'],
+  ['D849 a list made while a lock says nothing does not say so', SRC, 'locked: p.locked || null,', 'locked: null,'],
+  ['D849 a night that did nothing says nothing', SRC, "(did ? null : still ?", '(did || still ? null : still ?'],
+  ['D849 the time for taking worktrees away has no end', SRC, '- o.began > REMOVE_TIME)', '- o.began > Infinity)'],
+  ['D849 a folder of the keeper\'s can be owned', SRC, 'if (FORBIDDEN.some((re) => re.test(r)))', 'if (false)'],
+  ['D849 a build inside a folder that is to be moved is deleted first', SRC, '!out.archive.some((y) => within(x.path, y.path))', 'true'],
+  ['D849 pictures are no folder of the keeper\'s', SRC, 'pictures|videos', 'videos'],
+  ['D849 the game\'s folder is not the keeper\'s', SRC, '|steamapps|assettocorsa', ''],
 ];
 
 function tree() {
@@ -193,6 +246,7 @@ async function run(dir) {
 async function main() {
   require('./heavy-run.js').hold({ cmd: 'janitor.mutants' });   // ONE HEAVY RUNNER PER TREE
   const onlyAt = process.argv.indexOf('--only'), only = onlyAt > 0 ? Number(process.argv[onlyAt + 1]) : null;
+  const rowsAt = process.argv.indexOf('--rows'), [from, to] = rowsAt > 0 ? process.argv[rowsAt + 1].split('-').map(Number) : [1, Infinity];   // some of the rows, for a run that must be short
   const read = (f) => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/\r\n/g, '\n');
   const control = await (async () => { const d = tree(); try { return await run(d); } finally { fs.rmSync(d, { recursive: true, force: true }); } })();
   console.log(`control (unmutated copy)                                        pass ${control.pass} fail ${control.fail}`);
@@ -200,7 +254,7 @@ async function main() {
   let applied = 0, caught = 0, notApplied = 0;
   // SIDE BY SIDE (D762): each mutant has its own tree and its own sandboxes, so several run at once, half the cores and never over eight
   const one = async ([name, file, anchor, repl], i) => {
-    if (only != null && only !== i + 1) return;
+    if ((only != null && only !== i + 1) || !(i + 1 >= from && i + 1 <= to)) return;
     const src = read(file), hits = src.split(anchor).length - 1, label = `${String(i + 1).padStart(2)} ${name}`.padEnd(100);
     if (hits !== 1) { notApplied++; console.log(`${label} NOT APPLIED (anchor found ${hits} times)`); return; }
     applied++;

@@ -47,3 +47,17 @@ const { along } = require('./run.js'), stops = [[0, 0, 0], [10, 0, 0], [10, 0, 1
 test('a walk begins at the first eye and ends at the last', () => { assert.deepEqual(along(stops, 0).pos, [0, 0, 0]); along(stops, 1).pos.forEach((v, k) => assert.ok(Math.abs(v - [10, 5, 12][k]) < 1e-9)); });
 test('a walk never leaps: no picture is more than twice an even step from the one before', () => { let was = along(stops, 0).pos, most = 0; for (let i = 1; i <= 400; i++) { const p = along(stops, i / 400).pos; most = Math.max(most, Math.hypot(...p.map((v, k) => v - was[k]))); was = p; } assert.ok(most < 2 * 25.4 / 400, String(most)); });
 test('a walk of one eye is refused', () => refuses({ walk: 'yes' }, /two or more/));
+
+// ---- the idle shots: what is counted in the pictures, and what is written down by name (the shots themselves need the real hub) ----
+const I = require('./idle.js'), Ch = require('./changes.js');
+test('idle-shots: a point that goes over and comes back is flicker, and one that goes over and stays has come in', () => {
+  const w = 32, h = 16, pic = (points) => { const p = new Uint8Array(w * h).fill(100); for (const [x, y] of points) p[y * w + x] = 200; return p; }, there = [[20, 4], [21, 4]];
+  const c = I.count([pic([]), pic([[3, 3]]), pic([]), pic([]), pic([]), pic(there), pic(there), pic(there)], w, h);
+  assert.deepEqual([c.flickerAt, c.comes[0]], [{ x: 0, y: 0, most: 1 }, { at: 5, points: 2, most: 2, x: 16, y: 0 }]); });
+test('what-pops: many pieces of a kind in one picture are one line, a step of the light is said with it, and what changes in most pictures is something that moves', () => {
+  const tile = (n, size) => ({ what: 'comes', name: `land-${n}_-20-1`, size, far: 900 }), wheel = { what: 'another shape', name: 'wheel', size: 9, far: 50 };
+  const rows = [{ t: 0, out: [wheel], steps: [] }, { t: 0.1, out: [wheel, tile(10, 4), tile(30, 40)], steps: ['the sun moves', 'a', 'a'] }, { t: 0.2, out: [wheel], steps: [] }, { t: 0.3, out: [], steps: [] }], { moves, pops } = Ch.split(Ch.lines(rows), rows.length);
+  assert.deepEqual(moves, ['wheel']); assert.deepEqual(pops.map(Ch.text), ['0.10 s  comes: 2 x land-30_-20-1, the largest 40 of 540 points high, 900 m off', '0.10 s  the sun moves', '0.10 s  a (2 times)']); });
+
+// ---- jumps.js: does a part of a finished film blink ----
+test('a point that goes over and comes straight back is counted, one that goes over and stays is not', () => { const { jumps } = require('./jumps.js'), r = jumps([[100, 100], [200, 200], [100, 200], [100, 200]]); assert.equal(r.back, 1); assert.deepEqual([...r.at], [1, 0]); assert.deepEqual(r.line, [2, 1, 0]); });

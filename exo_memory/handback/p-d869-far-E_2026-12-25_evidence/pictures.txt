@@ -1,0 +1,4 @@
+  DIFFERENT  noon_shot57: 616 px differ (0.0428 %), worst 134 of 255 at 238,677; 472 by more than 2, 192 that no edge explains; most round 1300,660 (28 px)
+  DIFFERENT  noon_shot59: 2423 px differ (0.17 %), worst 145 of 255 at 937,567; 974 by more than 2, 238 that no edge explains; most round 980,580 (36 px)
+  DIFFERENT  noon_shot69: 11191 px differ (0.78 %), worst 170 of 255 at 90,433; 8362 by more than 2, 4657 that no edge explains; most round 1340,540 (829 px)
+DIFFERENT: 3 views, 0 to the last pixel, 0 with edge noise, 3 different. 212 s. same.json and pictures in C:\consonance-scratch\e-d869-out\same2

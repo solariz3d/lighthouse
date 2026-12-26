@@ -25,7 +25,7 @@ const WORLD = '/app/home/world/', LONG = 50;
 
 // ---- in the page, before its own scripts ----
 const RECORDER = `(() => {
-  const now = () => performance.now(), R = window.__opening = { spans: [], sends: [], frames: [], areas: [], asked: 0 };
+  const now = () => performance.now(), R = window.__opening = { spans: [], sends: [], frames: [], areas: [], stands: [], asked: 0 };
   performance.setResourceTimingBufferSize(20000);
   const span = (kind, name, p) => { const s = { kind, name, from: now(), to: null }; R.spans.push(s); const end = () => { s.to = now(); }; p.then(end, end); return p; };
   const wrap = (proto, name, make) => { if (proto && typeof proto[name] === 'function') { const was = proto[name]; proto[name] = make(was); } };
@@ -51,7 +51,10 @@ const RECORDER = `(() => {
     return define.call(customElements, name, C, o); };
   const seen = new Set(); let last = 0;
   const tick = (t) => { if (last) R.frames.push([t, t - last]); last = t; const A = window.__desert && window.__desert.areas, i = A && A.info && A.info();
-    for (const n of Object.keys((i && i.areas) || {})) if (!seen.has(n)) { seen.add(n); R.areas.push([n, now()]); } requestAnimationFrame(tick); };
+    for (const n of Object.keys((i && i.areas) || {})) if (!seen.has(n)) { seen.add(n); R.areas.push([n, now()]); } if (t - looked > 200) { looked = t; standing(); } requestAnimationFrame(tick); };
+  // what is no area: the cars' light copies (farcars.js), the ring before the hub and its green (roadside/ring), each the first time it is there, looked for five times a second
+  let looked = 0, copies = 0; const there = new Set(), standing = () => { const W = window.__W, far = W && W.farCars, n = far ? far.state().made : 0; while (copies < n) R.stands.push(['light copy ' + (++copies), now()]);
+    const ring = W && W.scene && W.scene.getObjectByName && W.scene.getObjectByName('desert-ring'); for (const o of (ring && ring.children) || []) if (!there.has(o.name)) { there.add(o.name); R.stands.push([o.name || 'a part of the ring', now()]); } };
   requestAnimationFrame(tick);
   // the same moment on both clocks, the page's and the profile's: a short stall with a name of its own
   window.__openingBeacon = function openingBeacon() { const t = now(); while (now() - t < 40); return t; }; R.beacon = window.__openingBeacon();
@@ -124,7 +127,7 @@ const WAITS = [['pipeline', 'shaders'], ['file', 'reading'], ['picture', 'unpack
 
 /** record: { looks, spans: [{ kind, name, from, to }], files: [{ name, from, to, bytes }], frames: [[at, ms]], areas: [[name, at]], opened, end, sends } , all in ms of the page's clock */
 function sheetOf(record) {
-  const { looks, frames = [], areas = [], opened, end, sends = [] } = record, spans = record.spans.map((s) => ({ ...s, to: s.to === null ? end : s.to })), files = (record.files || []).map((f) => ({ ...f, name: short(f.name) }));
+  const { looks, frames = [], areas = [], stands = [], opened, end, sends = [] } = record, spans = record.spans.map((s) => ({ ...s, to: s.to === null ? end : s.to })), files = (record.files || []).map((f) => ({ ...f, name: short(f.name) }));
   const flights = [...spans, ...files.map((f) => ({ kind: 'file', name: f.name, from: f.from, to: f.to }))].filter((f) => WAITS.some(([k]) => k === f.kind)).sort((a, b) => a.from - b.from);
   const steps = spans.filter((s) => s.kind === 'step'), asked = (files.find((f) => f.name === 'world.js') || { from: 0 }).from, made = record.made || {};
   const named = (label) => { const m = /_(\d+)$/.exec(label), n = m && made[m[1]]; return n ? n : (label || 'a pipeline').replace(/^renderPipeline_/, '').replace(/_\d+$/, ''); };
@@ -157,7 +160,9 @@ function sheetOf(record) {
   const held = (a, b) => ({ shaderInFlight: air('pipeline', a, b), fileInFlight: air('file', a, b), made: flights.filter((f) => f.kind === 'pipeline' && f.from >= a && f.from < b).length });
   const inside = (a, b) => { const m = new Map(); for (const [f, ms, what, name] of bits) { const o = Math.min(b, f + ms) - Math.max(a, f); if (o > 0) add(m, (what + ' ' + name).trim(), o); } return top(m, 5); };
   const late = frames.filter(([t, d]) => t > opened && t <= end && d > 25).sort((a, b) => b[1] - a[1]);
-  return { load: record.load ?? null, asked: Math.round(asked), opened: Math.round(opened), end: Math.round(end), covered: Math.round(covered), total: round(total),
+  // the first minute after the picture: its middle frame, and the one that one in twenty is slower than
+  const minute = frames.filter(([t]) => t > opened && t <= Math.min(end, opened + 60000)).map(([, d]) => d).sort((a, b) => a - b), at = (q) => (minute.length ? +minute[Math.min(minute.length - 1, Math.floor(minute.length * q))].toFixed(1) : null);
+  return { stands: stands.map(([name, t]) => ({ name, after: Math.round(t - opened) })), minute: { frames: minute.length, middle: at(0.5), slow: at(0.95) }, load: record.load ?? null, asked: Math.round(asked), opened: Math.round(opened), end: Math.round(end), covered: Math.round(covered), total: round(total),
     seconds: seconds.map((r) => ({ s: r.s, ms: round(r.ms), during: top(r.during, 3), names: top(r.names, 5) })),
     steps: steps.map((s) => ({ name: s.name, from: Math.round(s.from), ms: Math.round(s.to - s.from), ...held(s.from, s.to) })), whole: { opening: held(0, opened), areas: held(opened, end) }, areas: turns.map((a) => ({ name: a.name, from: Math.round(a.from), ms: Math.round(a.to - a.from), ...held(a.from, a.to), ...round(places.get(a.name) || {}) })),
     places: [...places].map(([name, ms]) => ({ name, all: Math.round(WHATS.reduce((s, w) => s + ms[w], 0)), ...round(ms) })).sort((a, b) => b.all - a.all),
@@ -184,6 +189,8 @@ function linesOf(S, name = '') {
   L.push(' all ' + WHATS.map((w) => pad(S.total[w], 10)).join(''));
   const h = (x) => `${(x.ms / 1000).toFixed(1)} s, a shader in flight ${(x.shaderInFlight / 1000).toFixed(1)} (${x.made} made)`, big = S.steps.filter((x) => x.ms >= 300);
   if (big.length) L.push('the steps: ' + big.map((x) => `${x.name} ${h(x)}`).join(' · ')); if (S.areas.length) L.push('the areas: ' + S.areas.map((x) => `${x.name} ${h(x)}`).join(' · '));
+  if (S.stands.length) L.push('after the picture: ' + S.stands.map((x) => `${x.name} ${(x.after / 1000).toFixed(1)} s`).join(' · '));
+  if (S.minute.frames) L.push(`the first minute after the picture, ${S.minute.frames} frames: the middle one ${S.minute.middle} ms, one in twenty over ${S.minute.slow}`);
   if (S.pipelines.slowest.length) L.push(`${S.pipelines.made} pipelines; the slowest: ` + S.pipelines.slowest.slice(0, 6).map((p) => `${p.name} ${p.ms} ms at ${(p.at / 1000).toFixed(1)} s`).join(' · '));
   if (S.again.length) L.push(`read more than once: ${S.again.length} files, ${(S.again.reduce((s, a) => s + a.bytes, 0) / 1e6).toFixed(1)} MB over; ` + S.again.slice(0, 6).map((a) => `${a.name} ${a.times} times`).join(' · '));
   if (S.late.frames.length) L.push(`frames after the opening: longest ${S.late.longest} ms, ${S.late.over} over ${LONG}; ` + S.late.frames.slice(0, 3).map((f) => `${f.ms} ms at ${(f.at / 1000).toFixed(1)} s (${f.during}: ${f.held.slice(0, 2).map((h) => h.name + ' ' + h.ms).join(', ')})`).join(' | '));
@@ -213,23 +220,27 @@ async function serve(cdp, root, p, note) {
 const busy = (a, b) => { const sum = (l, k) => l.reduce((s, c) => s + (k ? c.times[k] : Object.values(c.times).reduce((x, y) => x + y, 0)), 0), all = sum(b) - sum(a); return all > 0 ? Math.round(100 * (1 - (sum(b, 'idle') - sum(a, 'idle')) / all)) : null; };
 
 /** one opening -> a record for sheetOf, and what was planted as the page or the server timed it. folder: the browser's own, kept between a first and a second opening */
-async function record({ openHub, root, inputs, folder, planted = null }) {
+const SLICE = 8e6;   // letters of a record in one answer
+async function record({ openHub, root, inputs, folder, planted = null, port = 0, stay = false }) {
   const [w, h] = inputs.window.split('x').map(Number), note = {}, cpus = os.cpus(); let cdp = null;
-  const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: RECORDER, flags: folder ? ['--user-data-dir=' + folder] : [],
+  const hub = await openHub({ root, port, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: RECORDER, flags: [...(folder ? ['--user-data-dir=' + folder] : []), ...String(inputs.browser || '').split(' ').filter(Boolean)],
     before: async (page) => { cdp = await page.createCDPSession(); await serve(cdp, root, planted, note); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start'); if (inputs['opening-cpu'] === 'yes') await page.tracing.start({ categories: ['-*', 'disabled-by-default-devtools.timeline', '__metadata'] }); } });
   const load = busy(cpus, os.cpus());
   try {
-    const R = await hub.page.evaluate(async (areas) => { const D = window.__desert; if (areas && D && D.areas && D.areas.settled) await D.areas.settled(); const end = performance.now(), R = window.__opening;
+    // the record of a hub with real cars is too large for one answer: written out in the page and fetched a slice at a time
+    const long = await hub.page.evaluate(async (areas) => { const D = window.__desert; if (areas && D && D.areas && D.areas.settled) await D.areas.settled(); const end = performance.now(), R = window.__opening; if (areas && window.__W && window.__W.shadersKept) R.kept = await window.__W.shadersKept;
       const files = performance.getEntriesByType('resource').map((e) => ({ name: e.name, from: e.startTime, to: e.responseEnd, bytes: e.decodedBodySize }));
-      return { spans: R.spans, sends: R.sends, frames: R.frames, areas: R.areas, beacon: R.beacon, files, opened: window.__openMs, end, planted: window.__planted, origin: performance.timeOrigin, buffers: R.buffers, made: names() };
+      window.__record = JSON.stringify({ kept: R.kept, keptBy: performance.now(), spans: R.spans, sends: R.sends, frames: R.frames, areas: R.areas, stands: R.stands, beacon: R.beacon, files, opened: window.__openMs, end, planted: window.__planted, origin: performance.timeOrigin, buffers: R.buffers, made: names() }); return window.__record.length;
       function names() { const out = {}, S = window.__W.scene; if (S && S.traverse) S.traverse((o) => { for (const m of [].concat(o.material || [])) { if (out[m.id]) continue; const p = []; for (let x = o; x; x = x.parent) if (x.name) p.unshift(x.name); out[m.id] = p.slice(-2).join('/') || m.name || m.type; } }); return out; }
     }, inputs.until !== 'open' && !(planted && !/^areas\//.test(planted.name)));
+    let text = ''; for (let i = 0; i < long; i += SLICE) text += await hub.page.evaluate((a, b) => window.__record.slice(a, b), i, i + SLICE); const R = JSON.parse(text);
     const { profile } = await cdp.send('Profiler.stop'), trace = inputs['opening-cpu'] === 'yes' ? JSON.parse(Buffer.from(await hub.page.tracing.stop()).toString('utf8')).traceEvents : null; if (note.fault) throw new Error('a file could not be served with its change: ' + note.fault);
+    if (stay) await hub.page.evaluate(async () => { const A = window.__desert && window.__desert.areas; if (A && A.settled) await A.settled(); await new Promise((r) => setTimeout(r, 3000)); });
     const V = path.join(root, 'app/vendor/three'), classes = {}; for (const f of ['build/three.webgpu.js', 'build/three.core.js', 'build/three.tsl.js', 'addons/loaders/GLTFLoader.js']) if (fs.existsSync(path.join(V, f))) classes[path.basename(f)] = classesOf(fs.readFileSync(path.join(V, f), 'utf8'));
     const looks = looksOf(profile, shiftOf(profile, R.beacon), classes), at = planted ? (/\.js$/.test(planted.name) ? R.planted : note.at - R.origin) : null;
     if (planted && !Number.isFinite(at)) throw new Error('the delay was planted in ' + planted.name + ', and the opening never ran it');
     const starts = trace && trace.filter((e) => e.name === 'thread_name' && e.args.name === 'CrRendererMain').map((e) => e.pid), sum = (pid) => trace.reduce((s, e) => s + (e.pid === pid && e.name === 'RunTask' ? e.dur || 0 : 0), 0), pid = starts && starts.sort((a, b) => sum(b) - sum(a))[0];   // the page is the busiest of them
-    return { ...R, looks, ...(trace ? { tasks: tasksOf(trace, pid, shiftOf(profile, R.beacon)) } : {}), load, truth: planted ? { ...planted, at } : null, errors: hub.errors.filter((e) => !/^warn/.test(e)) };
+    return { ...R, port: hub.port, looks, ...(trace ? { tasks: tasksOf(trace, pid, shiftOf(profile, R.beacon)) } : {}), load, truth: planted ? { ...planted, at } : null, errors: hub.errors.filter((e) => !/^warn/.test(e)) };
   } finally { await hub.close(); }
 }
 
@@ -241,12 +252,14 @@ async function packed(root, files, least = 500000) {
 
 async function opening({ openHub, root, inputs, out, log }) {
   const planted = plantOf(inputs.plant), rows = [], times = Number(inputs.times || 1), save = (files) => fs.writeFileSync(path.join(out, 'opening.json'), JSON.stringify({ settings: inputs, rows, files }, null, 1));   // after every opening: a later fault never costs the ones already taken
-  for (let k = 0; k < times; k++) { const folder = path.join(out, 'browser-' + (k + 1)); fs.rmSync(folder, { recursive: true, force: true });
+  for (let k = 0; k < times; k++) { const folder = path.join(out, 'browser-' + (k + 1)); fs.rmSync(folder, { recursive: true, force: true }); let port = 0;   // the second opening at the first one's address: only there does the browser find what it kept
     try { for (const which of inputs.second === 'no' ? ['first'] : ['first', 'second']) {
-      const rec = await record({ openHub, root, inputs, folder }), sheet = sheetOf(rec); rows.push({ round: k + 1, which, sheet, errors: rec.errors }); save();
+      if (which === 'second' && inputs.lost === 'desert') fs.rmSync(path.join(folder, 'Default', 'File System'), { recursive: true });   // as a new build finds it: the browser's shaders there, the kept desert of no use
+      const rec = await record({ openHub, root, inputs, folder, port, stay: which === 'first' && inputs.until === 'open' && inputs.second !== 'no' }), sheet = sheetOf(rec);   // (a first opening closed early leaves the second no kept desert, and few shaders)
+      port = rec.port; rows.push({ round: k + 1, which, sheet, errors: rec.errors }); save();
       if (inputs.keep === 'yes') fs.writeFileSync(path.join(out, `record_${k + 1}_${which}.json`), JSON.stringify(rec));
       linesOf(sheet, `round ${k + 1}, the ${which} opening`).forEach((l) => log(l)); }
-      if (planted) { const rec = await record({ openHub, root, inputs, folder, planted }), sheet = sheetOf(rec), r = plantIn(sheet, rec.truth, rows.at(-1).sheet); rows.push({ round: k + 1, which: 'planted', sheet, plant: r, errors: rec.errors });
+      if (planted) { const rec = await record({ openHub, root, inputs, folder, planted, port }), sheet = sheetOf(rec), r = plantIn(sheet, rec.truth, rows.at(-1).sheet); rows.push({ round: k + 1, which: 'planted', sheet, plant: r, errors: rec.errors });
         log(`planted ${r.of} ms in ${r.name} at second ${r.second}: the sheet shows ${r.shown} ms (${r.off > 0 ? '+' : ''}${r.off} %) in second ${r.named.join(', ') || 'none'}${r.ok ? '' : '. NOT WITHIN 20 %, OR NOT IN ITS SECOND'}`); }
     } finally { fs.rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } }
   const files = rows.length ? await packed(root, rows[0].sheet.files) : []; save(files);

@@ -113,7 +113,7 @@ function realCars(ac) {
   return { cars, files, bytes: (p) => { const f = path.resolve(p); if (!read.has(f)) throw refuse('not a file of the cars'); return fs.readFileSync(f); } };
 }
 
-async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900], scale = 1, date, hold = false, still = true, inject = '', flags = [], before = null, patches = [], log = () => {} }) {
+async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900], scale = 1, date, hold = false, still = true, inject = '', flags = [], before = null, patches = [], port = 0, log = () => {} }) {   // port: 0 any free one. What a browser keeps (files, shaders) it keeps for one address, so a second opening that is to find it needs the first one's (hub.port)
   if (!isHub(root)) throw refuse(root + ' is not a T-180 checkout: no app/home/world there');
   const errors = [], missing = [], faults = [], applied = new Set(), car = boxCar(root, carDraws), real = ac ? realCars(ac) : null;
   let csp = '';
@@ -132,7 +132,7 @@ async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900
       send(200, TYPES[path.extname(p).toLowerCase()] || 'application/octet-stream', b);
     });
   });
-  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  await new Promise((r, no) => { srv.once('error', no); srv.listen(port, '127.0.0.1', r); });
   let browser = null;
   const close = async () => { try { if (browser) await browser.close(); } finally { srv.close(); srv.closeAllConnections(); } };
   try {
@@ -148,7 +148,7 @@ async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900
     await page.waitForFunction(() => window.__ready || window.__failed, { timeout: 240000, polling: 200 }).catch(() => { throw new Error('the hub did not open in 240 s\n' + why()); });
     const failed = await page.evaluate(() => window.__failed); if (failed || faults.length) throw new Error(`the hub did not open: ${failed || ''}\n${why()}`);
     const world = await page.evaluate(() => { window.__home.selectCar(window.__home.state.cars[0].id); const W = window.__W, i = W.solar && W.solar.info(); return { n: W.n, backend: W.backend, info: i && JSON.parse(JSON.stringify(i)) }; });
-    return { page, browser, world, errors, missing, close, applied: () => [...applied], refused: () => page.evaluate(() => window.__refused || []) };
+    return { page, browser, world, port: srv.address().port, errors, missing, close, applied: () => [...applied], refused: () => page.evaluate(() => window.__refused || []) };
   } catch (e) { await close(); throw e; }
 }
 module.exports = { openHub, isHub, launch, boxCar, FRAME };

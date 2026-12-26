@@ -1,0 +1,7 @@
+decks (pane C), as the app rang it to Harmonia 2026-12-25T18:28:44Z: RED, 1 of 6 gates red
+gate lap: green, lap D819 is open (holder chair)
+gate digest: green, git-blob 867263f1dfc7d3df608a8d9ae0f7dede3074a265, exo_memory/handback/p-d819-decks-C_2026-12-25.md, 4431 bytes
+gate private: green, 2 path(s) and the hand-back's text name nothing in the private folder
+gate scope: RED, 15 of 99 changed path(s) outside node decks's allow-list: CHANGELOG.md, MAP.md, app/home/drive/drive.css, app/home/world/assets/rim_bridges/manifest.json, app/home/world/assets/rim_bridges/notch.glb, app/lib/chrome.css, app/themes/aqua.css, app/themes/aurora.css, app/themes/glass.css, app/themes/skyline-night.css, app/themes/skyline.css, src-tauri/src/home.rs, src-tauri/src/world.rs, tools/blender/rim_bridges/notch.py, tools/blender/rim_bridges/notch_still.py
+gate map: green, C:/consonance-scratch/c-d807-card f295b6d..1bb01dc, 32 source file(s) created or deleted, and MAP.md changed
+gate verdict: green, VERDICT: GREEN at line 3
