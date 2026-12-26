@@ -155,9 +155,11 @@ test('a hold ends a standing world and its browser by itself, and no look is tak
   process.env.CONSONANCE_DATA = path.join(P.base, 'data'); await W.endWorld(P.repo); await useHub({ places: 'out', stand: 'yes' }); const w = mine(), f = path.join(P.base, 'data/heavy-run.hold'); fs.writeFileSync(f, JSON.stringify({ pid: process.pid, seat: 'T', cmd: 'timing', exclusive: true, token: 'x', started: new Date().toISOString() }));
   try { assert.ok(await until(() => !pidAlive(w.pid) && !pidAlive(w.browser)), 'it stood on'); await assert.rejects(useHub({ places: 'out', stand: 'yes' }), /an exclusive hold stands/); } finally { fs.unlinkSync(f); }
 });
-test('a game that opens ends it, and so does another branch', async () => {
-  await useHub({ places: 'out', stand: 'yes' }); let w = mine(); P.git('checkout', '-q', '-b', 'other'); try { assert.ok(await until(() => !pidAlive(w.browser)), 'it stood on after the branch'); } finally { P.git('checkout', '-q', 'main'); }
-  await useHub({ places: 'out', stand: 'yes' }); w = mine(); fs.writeFileSync(process.env.CONSONANCE_PROC_LIST, '1|idle|0|\n7|t180-track-builder|1|C:/x.exe\n'); try { assert.ok(await until(() => !pidAlive(w.browser), 20000), 'it stood on beside the builder'); await assert.rejects(useHub({ places: 'out', stand: 'yes' }), /t180-track-builder is open/); } finally { fs.writeFileSync(process.env.CONSONANCE_PROC_LIST, '1|idle|0|\n'); }
+test('another branch ends it', async () => {
+  await useHub({ places: 'out', stand: 'yes' }); const w = mine(); P.git('checkout', '-q', '-b', 'other'); try { assert.ok(await until(() => !pidAlive(w.browser)), 'it stood on after the branch'); } finally { P.git('checkout', '-q', 'main'); }
+});
+test('a world opens beside the track builder and stands on', async () => { await W.endWorld(P.repo);
+  fs.writeFileSync(process.env.CONSONANCE_PROC_LIST, '1|idle|0|\n7|t180-track-builder|1|C:/x.exe\n'); try { await useHub({ places: 'out', stand: 'yes' }); const w = mine(); await new Promise((r) => setTimeout(r, 2500)); assert.ok(pidAlive(w.pid) && pidAlive(w.browser), 'it did not stand on'); } finally { fs.writeFileSync(process.env.CONSONANCE_PROC_LIST, '1|idle|0|\n'); }
 });
 test('a keeper that is killed leaves no browser behind', async () => { await useHub({ places: 'out', stand: 'yes' }); const w = mine(); process.kill(w.pid); assert.ok(await until(() => !pidAlive(w.browser)), 'the browser is still there'); });
 test('world-in-builder: the builder\'s page is photographed from each eye once its world stands', async () => {

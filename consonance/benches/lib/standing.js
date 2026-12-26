@@ -9,20 +9,20 @@
  *   endWorld(root, why), worlds()
  *
  * A keeper process of its own holds the browser and the server. It ends both, by the browser's own handle: after idle minutes; while an exclusive hold or a timing
- * session stands; when the track builder or a game opens; when the checkout goes to another branch. Should the keeper itself be killed, the browser goes with it
+ * session stands; when the checkout goes to another branch. Should the keeper itself be killed, the browser goes with it
  * (on Windows a child that is not detached is in its parent's job). The opening takes a heavy-run slot; a look takes none, and is refused while a hold or a timing stands.
  * A CHANGED PLACE, and one the world was opened without, is put in by itself (anew.js) where that can be done, and the rest stays; a change of anything else opens the world anew. The look says which.
  * OLD OR NOT: every file the page was given is known by its hash (hubworld.js, served). One that reads differently now makes the world old, and an old one is opened anew. */
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { spawn, execFile, execFileSync } = require('child_process');
+const { spawn, execFileSync } = require('child_process');
 const scratch = require('../../tools/scratch.js');
 const H = require('../../tools/heavy-run.js');
 const T = require('./tree.js');
 const A = require('./anew.js');
 
-const IDLE_MIN = 12, MOST = 4, GAMES_MS = 15000, BUILDER = 't180-track-builder', sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const IDLE_MIN = 12, MOST = 4, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dirOf = (env = process.env) => env.CONSONANCE_WORLDS || path.join(scratch.scratchRoot(), 'standing-worlds');
 const keyOf = (root) => crypto.createHash('sha1').update(path.resolve(root).toLowerCase()).digest('hex').slice(0, 12);
 const at = (key, end, env) => path.join(dirOf(env), key + end);
@@ -49,9 +49,8 @@ function wordsIn(jpeg, words) { const b = Buffer.from(words, 'utf8').subarray(0,
 
 // ---- must it go? ----
 /** Why a standing world has to end now, or ''. It may stay only while everything that could end it has been read and says nothing. */
-function whyEnd({ asked = '', now, last, busy = false, idleMs, hold = false, timing = false, games = [], unread = 0, ref0, ref }) {
+function whyEnd({ asked = '', now, last, busy = false, idleMs, hold = false, timing = false, ref0, ref }) {
   if (hold) return 'an exclusive hold stands'; if (timing) return 'a timing session runs';
-  if (games.length) return `${games.join(', ')} is open`; if (unread >= 3) return 'the list of processes could not be read three times, so nobody knows whether a game is open';
   if (ref !== ref0) return ref ? `the checkout went from ${ref0} to ${ref}` : 'the checkout is gone';
   if (asked) return asked; if (!busy && now - last > idleMs) return `nobody looked for ${Math.round(idleMs / 60000 * 10) / 10} minutes`; return '';
 }
@@ -60,9 +59,6 @@ function refOf(root) { try { let g = path.join(root, '.git'); if (fs.statSync(g)
 // asked every second, so it is a look at two or three small files; only where one of them says hold or timing is heavy-run asked, whose judging starts a process
 let data = null; const holds = () => { if (data) { let some = fs.existsSync(path.join(data, H.HOLD_NAME)); for (let k = 1; !some && k <= H.MAX_SLOTS; k++) { const l = read(H.slotFile(data, k)); some = !!l && l.timing === true; } if (!some) return { hold: false, timing: false, dir: data }; }
   const s = H.status(); data = s.dir; return { hold: s.holdStands, timing: (s.timingSlots || []).length > 0, dir: s.dir }; };
-// the games among the processes, read without stopping the keeper. null: not read. The reading and the rule are heavy-run's own: it is asked once for its command, then handed the answer
-const gamesOf = (rows) => rows && H.gamesIn(rows, [BUILDER, ...(H.profile({ env: process.env }).values.games || [])]).map((g) => g.name);
-const gamesSoon = () => new Promise((done) => { let cmd = null; const got = H.readProcesses(process.env, (...a) => { cmd = a; return null; }); if (!cmd) return done(gamesOf(got)); execFile(cmd[0], cmd[1], { ...cmd[2] }, (e, stdout) => done(e ? null : gamesOf(H.readProcesses(process.env, () => ({ status: 0, stdout }))))); });
 
 // a keeper touches its .beat every second, so a number that went on to another process is not taken for it
 const BEAT_MS = 20000, alive = (s) => !!s && ['opening', 'stands'].includes(s.state) && H.pidAlive(s.pid) && Date.now() - (fs.statSync(at(s.key, '.beat'), { throwIfNoEntry: false }) || { mtimeMs: 0 }).mtimeMs < BEAT_MS;
@@ -74,7 +70,7 @@ async function keep(key) {
   const { openHub } = require('./hubworld.js'), file = at(key, '.json'), job = read(at(key, '.job')), ref0 = refOf(job.root);
   try { require('os').setPriority(0, require('os').constants.priority.PRIORITY_BELOW_NORMAL); } catch { /* the same world, only less polite */ }
   const state = { state: 'opening', key, pid: process.pid, root: job.root, setup: job.setup, kind: job.kind, minutes: job.minutes, ref: ref0, asked: new Date().toISOString() }, beat = () => fs.writeFileSync(at(key, '.beat'), ''); beat(); write(file, state);
-  let hub = null, last = Date.now(), unread = 0, games = [], read1 = 0, reading = false, over = false;
+  let hub = null, last = Date.now(), over = false;
   const end = async (why, how = 'ended') => { if (over) return; over = true; console.log(new Date().toISOString(), how, why); write(file, { ...state, state: how, why, at: new Date().toISOString() });
     const late = setTimeout(() => process.exit(0), 4000);   // a browser that will not close goes with this process
     try { if (hub) { await hub.close(); sweep(); } } catch (e) { console.log(String(e)); } clearTimeout(late); process.exit(0); };
@@ -82,8 +78,7 @@ async function keep(key) {
   const profile = at(key, '.profile'), sweep = () => fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   const look = () => { if (over) return; beat(); let h; try { h = holds(); } catch (e) { return end('the holds could not be read: ' + e.message); }
     const used = read(at(key, '.busy')), busy = !!used && H.pidAlive(used.pid); if (busy) last = Date.now();
-    if (!reading && Date.now() - read1 > GAMES_MS) { reading = true; read1 = Date.now(); gamesSoon().then((g) => { reading = false; if (g) { games = g; unread = 0; } else unread++; if (games.length) look(); }); }
-    const why = whyEnd({ asked: fs.existsSync(at(key, '.end')) ? 'it was asked to' : '', now: Date.now(), last, busy, idleMs: job.minutes * 60000, ...h, games, unread, ref0, ref: refOf(job.root) }); if (why) end(why); };
+    const why = whyEnd({ asked: fs.existsSync(at(key, '.end')) ? 'it was asked to' : '', now: Date.now(), last, busy, idleMs: job.minutes * 60000, ...h, ref0, ref: refOf(job.root) }); if (why) end(why); };
   setInterval(look, 1000); try { fs.watch(holds().dir, look); } catch { /* it still looks every second */ } look();
   try { sweep(); hub = await openHub({ root: job.root, ...job.open, anew: !A.lacksLine(job.root), rush: true, flags: ['--user-data-dir=' + profile], hold: true, log: console.log }); } catch (e) { return end(String(e.message || e).slice(0, 1500), 'failed'); }
   if (over) { await hub.close(); return process.exit(0); }
@@ -94,7 +89,7 @@ async function keep(key) {
 
 // ---- a look ----
 const held = (what) => T.refuse(`no look now: ${what}. Nothing was opened or drawn`);
-async function free({ fresh }) { const h = holds(); if (h.hold) throw held('an exclusive hold stands'); if (h.timing) throw held('a timing session runs'); if (fresh) { const g = await gamesSoon(); if (!g) throw held('the list of processes could not be read'); if (g.length) throw held(g.join(', ') + ' is open'); } }
+async function free() { const h = holds(); if (h.hold) throw held('an exclusive hold stands'); if (h.timing) throw held('a timing session runs'); }
 async function claim(key, log) { const f = at(key, '.busy'); let said = false; fs.mkdirSync(dirOf(), { recursive: true });
   for (;;) { try { fs.writeFileSync(f, JSON.stringify({ pid: process.pid, at: Date.now() }), { flag: 'wx' }); break; } catch (e) { if (e.code !== 'EEXIST') throw e; } const by = read(f); if (by ? !H.pidAlive(by.pid) : Date.now() - (fs.statSync(f, { throwIfNoEntry: false }) || { mtimeMs: Date.now() }).mtimeMs > 5000) { gone(f); continue; } if (!said) { said = true; log('another look at this world is going on; waiting for it'); } await sleep(200); }
   const drop = () => { const by = read(f); if (by && by.pid === process.pid) gone(f); }; process.once('exit', drop); return () => { process.removeListener('exit', drop); drop(); }; }
@@ -116,7 +111,7 @@ async function putIn({ page, port, plan, more, log, limit = 150000 }) {
 async function stand({ root, setup, usual = {}, open, kind = '', minutes = IDLE_MIN, old = false, must = '', log = () => {} }) {
   root = path.resolve(root); const asked = { root, setup: { ...setup }, usual, open, kind, minutes, old, log }, key = keyOf(root), file = at(key, '.json'), drop = await claim(key, log);
   try {
-    let s = read(file), stood = alive(s) && s.state === 'stands', changed = [], served = null, plan = null, more = []; await free({ fresh: !stood });
+    let s = read(file), stood = alive(s) && s.state === 'stands', changed = [], served = null, plan = null, more = []; await free();
     if (stood) { const cannot = must || A.lacksLine(root) || (A.IDS.every((i) => s.applied.includes(i)) ? '' : 'its files had not all the lines for that when it was opened'); let why = must || (s.kind !== kind ? 'the bench itself has changed since' : s.ref !== refOf(root) ? 'the checkout is on another branch now' : lacks(cannot ? s.setup : { ...s.setup, out: [] }, setup));
       if (!why) { served = await servedOf(s.port); changed = changedSince(root, served); more = s.setup.out.filter((n) => !setup.out.includes(n)); if (changed.length && !old) { for (const c of changed.slice(0, 12)) log(`  ${c.file} ${c.why}`); plan = cannot ? { why: cannot } : A.planOf(root, served, changed); if (plan.why) why = `OLD: ${changed.length} file${changed.length > 1 ? 's have' : ' has'} changed since it was opened, and that cannot be put in by itself (${plan.why})`; }
         else if (more.length && changed.length) why = 'it is old and was opened without ' + more.join(', '); if (!why && more.length && !plan) plan = { files: [], refresh: [], places: [], stops: false }; }
@@ -124,7 +119,7 @@ async function stand({ root, setup, usual = {}, open, kind = '', minutes = IDLE_
     if (!stood) {
       for (const k of Object.keys(usual)) setup[k] = setup[k] ?? usual[k]; setup = { ...setup, out: (A.lacksLine(root) && setup.wide) || setup.out }; delete setup.wide; await endWorld(root);
       const others = worlds().filter((w) => w.key !== key).sort((a, b) => Date.parse(a.opened || a.asked) - Date.parse(b.opened || b.asked)); if (others.length >= MOST) throw T.refuse(`${others.length} worlds stand already, and more would crowd the card: ${others.map((w) => w.root).join(', ')}. End one: --stand end --checkout <it>`);
-      if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'a world to stand, ' + path.basename(root), root); await free({ fresh: true });
+      if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'a world to stand, ' + path.basename(root), root); await free();
       const args = open(setup), t0 = Date.now(), env = { ...process.env }; delete env[H.TOKEN_ENV]; gone(at(key, '.end')); gone(file); write(at(key, '.job'), { root, setup, kind, minutes, open: args });
       const said = fs.openSync(at(key, '.log'), 'w'), child = spawn(process.execPath, [__filename, '--keep', key], { detached: true, windowsHide: true, stdio: ['ignore', said, said], env, cwd: dirOf() }); fs.closeSync(said); child.unref(); let dead = 0; child.once('exit', () => { dead = Date.now(); });
       for (;;) { s = read(file); if (s && !['opening'].includes(s.state)) break; if (dead && Date.now() - dead > 1000) throw new Error('the keeper of the world went away; its last words are in ' + at(key, '.log')); if (Date.now() - t0 > 300000) { await endWorld(root); throw new Error('the world did not open in 300 s'); } await sleep(150); }
