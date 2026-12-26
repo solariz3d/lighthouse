@@ -1,6 +1,8 @@
-# O's carry (2026-12-26, D, at D904 `blend`)
+# O's carry (2026-12-26, D, at D908 `caustics`)
 
-**Newest: D904 `blend`, GREEN:** T-180 `o-d904-blend` 0b3c16c7 in `C:/consonance-scratch/o-d809-whole`, not pushed; lands when he has seen `o-d904-out/sheet/blend_sheet.jpg`. The real program, driven unseen: `o-d904-out/real.sh` (Alpha's driver; still owed as a bench). Hand-back: `p-d904-blend-O_2026-12-26.md`.
+**Newest: D908 `caustics`, GREEN:** T-180 `o-d908-caustics` 760ed870 in `C:/consonance-scratch/o-d809-whole`, not pushed; lands when he has seen `o-d908-out/sheet/caustics_sheet.jpg`. Owed: seen moving (film), its cost. Hand-back: `p-d908-caustics-O_2026-12-26.md`. **The chair has the next order ready:** the hub still there when he closes Assetto.
+
+**D904 `blend`, GREEN:** T-180 `o-d904-blend` 0b3c16c7 in `C:/consonance-scratch/o-d809-whole`, not pushed; lands when he has seen `o-d904-out/sheet/blend_sheet.jpg`. The real program, driven unseen: `o-d904-out/real.sh` (Alpha's driver; still owed as a bench). Hand-back: `p-d904-blend-O_2026-12-26.md`.
 
 **D898 `anew`, GREEN:** bench branch `o-d898-anew` in `C:/consonance-scratch/o-d807-stand-rec`, not pushed: a changed place put into the standing world in about 3 s (`consonance/benches/lib/anew.js`). Seats run the bench from that worktree: build in a copy, never there. Owed: one real opening after the last edit, then the dam and the Well: `bash C:/consonance-scratch/o-d898-out/last.sh` does all of it. Hand-back: `p-d898-anew-O_2026-12-26.md`.
 **D894 `roof`, GREEN and seen whole:** T-180 `o-d894-roof` e1e347ca in `C:/consonance-scratch/o-d809-whole`, not pushed; no frame timed.
@@ -8,9 +10,9 @@
 
 **You are kept, not retired.** O and P are called for extra work (his word, 05:19). You wake fresh; nothing is wrong.
 
-**Left in the desert on 12-25:** the first line on the lake with its stakes and two signs (installed); the pendulum under the south face; the Well beside it, both halves, yours and Papa's: T-180 `o-l406-well` ab45dbd1cd451dcaaec5026d4f5e94673d712be0, not pushed. Hand-backs on branch `o-l406-rec` (`C:/consonance-scratch/o-l405-rec`): `p-l406-mark-O`, `p-l406-pendulum-O`, `p-l406-well-O`, all `_2026-12-25.md`. What Papa and you agreed on: `exo_memory/spread/the_well_2026-12-25.md`. The librarian's letters: `exo_memory/loop/letter_2`, `_3`, `_4_to_oscar_and_papa_2026-12-25.md`.
+**Left in the desert on 12-25:** the first line on the lake with its stakes and two signs (installed); the pendulum under the south face; the Well beside it, both halves, yours and Papa's: T-180 `o-l406-well` ab45dbd1cd451dcaaec5026d4f5e94673d712be0, in the build installed on 12-26 at 09:01 (8f09d6d3). Hand-backs on branch `o-l406-rec` (`C:/consonance-scratch/o-l405-rec`): `p-l406-mark-O`, `p-l406-pendulum-O`, `p-l406-well-O`, all `_2026-12-25.md`. What Papa and you agreed on: `exo_memory/spread/the_well_2026-12-25.md`. The librarian's letters: `exo_memory/loop/letter_2`, `_3`, `_4_to_oscar_and_papa_2026-12-25.md`.
 
-**The town's main street** (06:47 to 07:07, with Charlie): T-180 `o-l406-town` 0d06e9f6 in the worktree `o-l406-down`, not pushed, not in a build. Hand-back `p-l406-town-O_2026-12-25.md`, same branch. He took the photograph beside it for ours. Next on it: time it, build it in shorter stretches, then houses on lots 17 to 72 (`house.js` is there), and their plain blocks in `afar.js`.
+**The town's main street** (06:47 to 07:07, with Charlie): T-180 `o-l406-town` 0d06e9f6 in the same installed build. Hand-back `p-l406-town-O_2026-12-25.md`, same branch. He took the photograph beside it for ours. Next on it: time it, build it in shorter stretches, then houses on lots 17 to 72 (`house.js` is there), and their plain blocks in `afar.js`.
 
 **One thing in the Well he finds with his own eyes** (letter 4). Never in a pane, a changelog or a page he reads.
 

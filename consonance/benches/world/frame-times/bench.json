@@ -30,6 +30,7 @@
     "places": { "what": "where the sheet holds the camera, with commas: hub (the hub's own camera), outside (looking at the hub), map (over the map), gate (stepping out of it), drive (the drive to the Ring), town (its main street), circuit (the race circuit's grid)", "default": "hub,outside,map" },
     "frames": { "what": "frames taken for each row of the sheet", "default": "40" },
     "plant": { "what": "plant a cost this many ms long in script and one as long on the graphics card; the sheet must then show each in its own column", "default": "0" },
+    "eyes": { "what": "with sheet: places of your own in place of those, with ; between them: name: x,y,z to x,y,z, and fov 55 after it if you like; the world's metres, y the true height and not over the ground", "default": "" },
     "flags": {
       "what": "with sheet: names, with commas, of switches the checkout reads for itself as window.__off.<name>; each gets a row of its own, so two ways of doing one thing are timed frame by frame in one opening",
       "default": ""
@@ -109,6 +110,7 @@
     { "id": "lanes", "what": "frames running, with script, the browser's process and the card read apart, and a planted cost to show whether they work at once", "set": { "checkouts": "worktree", "lanes": "yes", "plant": "3" }, "job": "p-l404-lanes-E_2026-12-23.md: the three lanes" },
     { "id": "beside", "what": "a change made as the page is served, in pairs beside the page as it ships, with pictures", "set": { "checkouts": "worktree", "beside": "green:110", "beside-places": "ring,outside", "pictures": "yes" }, "job": "p-l404-lanes-E_2026-12-23.md: the new green, and boxes like cars" },
     { "id": "first-minute-traced", "what": "what the long stops of the first minute are: each named by the thread of the browser it sat in and the work there, with his own cars, at his window's size", "set": { "checkouts": "worktree", "trace": "yes", "cars-from": "game folder", "window": "2560x1440", "clock": "now" }, "job": "p-l406-trace-E_2026-12-25.md: the car on its table catches while the places come in" },
-    { "id": "memory-held", "what": "what the open hub holds, biggest first, before and after a tour of the nine areas, each thing with the file that made it", "set": { "checkouts": "worktree", "memory": "yes" }, "job": "p-d798-memory-A_2026-12-24.md: what held 10.7 GB" }
+    { "id": "memory-held", "what": "what the open hub holds, biggest first, before and after a tour of the nine areas, each thing with the file that made it", "set": { "checkouts": "worktree", "memory": "yes" }, "job": "p-d798-memory-A_2026-12-24.md: what held 10.7 GB" },
+    {"id":"own-eyes","what":"what one thing costs at the spots where it fills the picture, on and off frame by frame in one opening","set":{"checkouts":"worktree","sheet":"yes","eyes":"water: -76,-0.3,326 to -80,-2.6,331","flags":"net","flags-only":"yes","openings":"no"},"job":"p-d908-caustics-O_2026-12-26.md: the light water throws, timed looking down at the river and up at a bridge"}
   ]
 }
