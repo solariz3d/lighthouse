@@ -2,6 +2,7 @@
 
 **HIS, 14:57, driving it:** "IT IS GLORIOUS SO BEAUITFUL CRUISING AROUND IN THE SPORTSMAN SLOWER T-180 IT JUST NEEDS A LITTLE ELBOW GREASE OPTIMIZATION"
 **HIS, 14:50, at the visit:** "watching from my screen the water coming out of the dam is static not real water"
+**HIS, 15:02:** "no it was smootth just not 360hz". The mark: 360 a second on his PC, 2.78 ms, driving, day and night; he had 144 to 200 and it was even.
 **What he will see:** the same world, steady while he moves through it by day and night; sand that is sand; water at the dam that falls.
 It is what he drives now: `content/tracks/t180b_world_look`, his weather. A new one goes in beside it or over it only with his game closed.
 
