@@ -31,17 +31,17 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 12:55 D
-- **On D since 12:29: T-180 75922085** (D902 light, places, floor; D905; D900). D897 is out: fountains blinked. Old exe `.before-d902-75922085`. Timing by turns owed.
-- **Next build, Harmonia:** o-d917-protos 9e72dd0f with Echo's D918; b-d915-start 8ad3dc59; b-d921-sooner; c-d911-card 41fb1251; c-d922-replay 4f1cb988; e-d910-closed 77c4a6a3; p-d920-oneworld dcb49915. D908 only after his yes, from `lib-bridge-light` 572210d6.
-- **Running:** A D923 the queue (hands D919 on with it), B D921 hub sooner, C D922 fountains, E D918 his protos on the plates (then D910+D918 handed on), O D914 the hub kept through a drive, P D924 the Well and the dam in Assetto.
-- **The visit:** LIB asked him 12:54 for the moment. Command at the head of `p-d919-night-A_2026-12-26.md` (a-d805-join-rec); 27 min, 85 at most; both slots clear first. World `Z:/consonance/p-d920/w1`.
-- **The queue until D923:** no hold while a slot is busy; every run starts from the seat's own worktree (one run per folder); a wait over 30 min is dropped unheard.
-- **His 11:28: "stop taking so long ... why do we test so much, taking hours".** First thing to see in 15 minutes, one look, touched tests once at Harmonia's.
-- **His 11:00:** Assetto must look as good as the hub; he will open the world as a map.
-- **Next free number D925.** Watcher: `$TEMP/next5.js`. Orders: newest `$TEMP/mk80.js`, `gatecheck.js` three "allow". Open the lap BEFORE writing the number.
-- **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines.
-- An install waits only for his builder and Assetto Corsa to be closed. The land's bake touches `app/core`.
+## State, 12-26 14:30 D
+- **On D since 13:43: T-180 7ed27776** (the protos' hub with his three cars, south shut, D911 card). Installs only with his builder and Assetto Corsa closed.
+- **Next build, Harmonia:** `r-d926-join` 74fdc681 + `c-d922-replay` e5494454 + `a-d929-trees` 4c07ceea (scope red on `trees/fetch.json` allowed by name); D932 `o-d932-sound` 5351e71e if its quiet run loses no frame. Waits for Bravo's word that the look is good. Before install the fountains are filmed over 20 s: one blink, and D922 comes out.
+- **The build after:** `o-d914-back` 666081ec, `c-d930-poles` cc333c1c (cost unread), `p-d924-well` 823dcaa6, D931, D933 to D937. D908 only after his yes, from `lib-bridge-light` 572210d6.
+- **Running:** A D934 wind, palms, green; B D926 the look, then I register `graph_D936.json` (written, lap open, NOT registered); C D938 C: drive; E D931 S-125, D935 queued; O D937 sand; P D933 HALO. Harmonia the timing (in line since 14:08): 7ed27776 against 018e6207, then old cars beside new, then Bravo's pair.
+- **After the timing's figure:** split point 4 of `loop/map_speed_what_is_left_2026-12-26.md` as far as his 14:09 (load only what shows) leaves room. After HALO: the other places' yards.
+- **THE VISIT IS ON since 14:30 (his go 14:25), Alpha holds it; every other run waits for Alpha to post that it has ended, then Harmonia's timing first, Bravo's look, Oscar's sand.** `loop/go_assetto_visit_2026-12-26.md`. Command at the head of `p-d919-night-A_2026-12-26.md` (a-d805-join-rec); 27 min, 85 at most; both slots clear, he is told first. World `Z:/consonance/p-d924/w1`.
+- **Next free number D939.** Watcher: `$TEMP/next5.js`. Orders: newest `$TEMP/mk94.js`, `gatecheck.js` three "allow"; a lighthouse piece needs its graph base put right by hand.
+- **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight need not be (his 14:09).
+- **His 11:28: "stop taking so long ... why do we test so much, taking hours".** First thing to see in 15 minutes, one look.
+- Assetto must look as good as the hub (his 11:00). C: stays over 60 GB.
 
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The curved ramp: in D792. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
