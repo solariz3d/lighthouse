@@ -1,0 +1,25 @@
+{
+  "use_when": "Something of the world is kept or made another way and must come out the same: every mesh, corner by corner, between two openings or two builds.",
+  "words": [
+    "is a place read back from the store the same as one built fresh",
+    "every shape of the world compared, corner by corner",
+    "did my change move any vertex, compare geometry of two builds",
+    "how large is what the hub keeps on the disk"
+  ],
+  "inputs": {
+    "checkouts": { "what": "one T-180 checkout, opened again and again in one browser folder, so a later opening finds what the first kept; or several with a comma between, each opened once", "required": true, "like": "after" },
+    "times": { "what": "with one checkout: how many openings", "default": "2" },
+    "window": { "what": "the page's size", "default": "1280x720" },
+    "clock": { "what": "the date and time the hub sees, standing still", "default": "2026-12-21T12:00:00" },
+    "skip": { "what": "meshes left out, a pattern over their names from the scene down: what the eye or the seconds move", "default": "" },
+    "limit": { "what": "seconds to wait for the close versions of the places", "default": "90" },
+    "top": { "what": "how many differences are named", "default": "40" }
+  },
+  "out": "For each opening: places, meshes, corners and the store's size; then how many meshes are the same as in the first opening, and by name those that differ or are only in one. In the results folder: shapes.txt. Exit 1 if any differs, a place was left out or the page complained.",
+  "reset": "Nothing is left in the station; the browser, its folder and the server go with the run. The checkouts are never written.",
+  "notes": ["Set one build beside itself first, a build that keeps nothing: what differs there moves by itself, and goes into skip."],
+  "variations": [
+    { "id": "read-back", "what": "a second opening, whose places come from the store, against the first, which built them", "set": { "checkouts": "after" }, "job": "p-d880-kept-C_2026-12-26.md" },
+    { "id": "two-checkouts", "what": "the world of one build against another's", "set": { "checkouts": "before,after" }, "job": "p-d880-kept-C_2026-12-26.md" }
+  ]
+}
