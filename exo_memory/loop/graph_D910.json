@@ -1,0 +1,56 @@
+{
+ "lap": "D910",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "8f09d6d30816edcbe5b3da1c6129009fbc5aaf3f",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "closed",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d910_closed_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d910-closed-E_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "tools/**/*.cjs",
+    "tools/**/*.js",
+    "app/core/**/*.js",
+    "app/core/**/*.json",
+    "app/core/**/*.bin",
+    "src/**/*.js",
+    "test/**/*.js"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
