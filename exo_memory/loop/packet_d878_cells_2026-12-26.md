@@ -17,6 +17,7 @@ What lies behind the rock is no longer drawn (C:/consonance-scratch/a-d805-join-
 **Wrong if** a place, a road or a piece of land is missing from any window or arch, once; or anything comes in as the eye turns or goes out; or a line on a road shimmers that did not.
 
 READ FIRST: exo_memory/research/frame_rate_standards_and_beyond_2026-12-23.md, what it says on draws.
+Also, new at 02:22, his "keep optimizing, it needs to be perfect": exo_memory/loop/map_hub_moving_eye_2026-12-26.md, whole, and what its READ FIRST names.
 
 ## Yours
 `outside/behind.js`, `outside/landdraw.js`, the drawing of the roads (`hub/roads_surface.js`, and where the network's tar is made into pieces), a new file and a small table for the cells. Bravo has the network's lines, their joins and the land's files; Charlie `world.js`, `held.js` and the loading in `outside/desert.js`; Echo the palms, `kit/`, the jets: name a file of theirs on the board before you change it.
