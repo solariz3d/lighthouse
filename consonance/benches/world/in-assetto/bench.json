@@ -12,8 +12,8 @@
   ],
   "inputs": {
     "track": { "what": "the track folder, named t180b_ and small letters, with its models, its surfaces and its listing for the game; it is copied in and taken out again" },
-    "stops": { "what": "a JSON list, gone through in order: name; eye and look (metres; none: the driver's own view); fov; car (where the car is put, and its trembling measured); hide, show (lists of mesh filters); paint (list of what, find, rgb over 1 for glow)" },
-    "list": { "what": "instead of track and stops: a JSON file { \"parts\": [...] }, gone through in order. A part: name, track, stops (paths from the list's folder), hour, unless-opened (an earlier part: only opened if that one never showed a picture), and any of car, skin, weather, far, settle, watch, load-limit, tour-limit (without it: by its stops)" },
+    "stops": { "what": "a JSON list, gone through in order: name; eye and look (metres; none: the driver's own view); fov; car (where the car is put, and its trembling measured); hide, show (lists of mesh filters); paint (list of what, find, rgb over 1 for glow); hour (noon or night: only gone to at that hour); again (seconds to a second picture, for what moves)" },
+    "list": { "what": "instead of track and stops: a JSON file { \"parts\": [...] }, gone through in order. A part: name, track, stops (paths from the list's folder), hour, unless-opened (an earlier part: only opened if that one never showed a picture), and any of car, skin, weather, far, settle, watch, twice, load-limit, tour-limit (without it: by its stops)" },
     "hour": { "what": "the hour of the day in the game, 0 to 24", "default": "12" },
     "open": { "what": "no: everything but the opening, to try the rest. plan, for a list: say how long it takes and what is wrong with it, and touch nothing", "default": "yes", "values": ["yes", "no", "plan"] },
     "put-back": { "what": "yes: only end what a stopped visit left, then stop", "default": "no", "values": ["yes", "no"] },
@@ -28,6 +28,7 @@
     "far": { "what": "how far the camera sees, metres", "default": "20000" },
     "settle": { "what": "seconds before a stop is timed (twice as long where the car is put)", "default": "4" },
     "watch": { "what": "seconds a stop is timed", "default": "6" },
+    "twice": { "what": "yes: the track is opened, one stop looked at, closed, and opened again for the whole tour, with the files the game made at the first opening still there. For what the patch lays by at a first opening and loads from only afterwards", "default": "no", "values": ["yes", "no"] },
     "load-limit": { "what": "seconds to the first picture before it counts as hung and is closed", "default": "360" },
     "tour-limit": { "what": "seconds from the first picture to the end", "default": "300" },
     "visit-limit": { "what": "minutes for a whole list, at most 85, for a hold on the machine lapses after 90. A list that could take longer with every limit reached is refused", "default": "60" },
@@ -39,6 +40,7 @@
   "notes": [
     "It takes the screen while the game is open, so the person at it is told first. It refuses while a game, Content Manager or the builder is open, on a locked screen, or without Steam.",
     "The game's setups, replays and pictures are never read, only looked at by size and time.",
+    "The car is held where it stands from the start. One that rolls more than 3 m all the same ends the visit, and the rest of a list with it.",
     "Never rehearse with a program called acs.exe: every wait for a game, and every timing, stops for it.",
     "Times mean something only when nothing else is running: start it through heavy-run with --exclusive --timing.",
     "A list: a folder that hangs, crashes or is not whole is written down and the next goes on. The rest are not opened when a file is not back, when a game or the builder was opened meanwhile, when the time is over, or when the person at the screen closes the game after its first picture. While one is still loading, closing it only ends that one.",
@@ -49,6 +51,7 @@
     { "id": "nothing-opened", "what": "everything but the opening", "set": { "track": "t180b_world", "stops": "stops", "open": "no" }, "job": "p-d896-first-P_2026-12-26.md" },
     { "id": "put-back", "what": "a visit that was stopped half way is ended", "set": { "put-back": "yes" }, "job": "p-d896-first-P_2026-12-26.md" },
     { "id": "a-list", "what": "several folders, each with its stops and its hour, in one visit", "set": { "list": "visit.json" }, "job": "p-d906-visit-P_2026-12-26.md" },
+    { "id": "second-opening", "what": "a track the patch streams: timed at its second opening", "set": { "track": "t180b_world", "stops": "stops", "twice": "yes" }, "job": "p-d907-dressed-P_2026-12-26.md" },
     { "id": "the-plan", "what": "how long a list takes, and what is wrong with it, with nothing touched", "set": { "list": "visit.json", "open": "plan" }, "job": "p-d906-visit-P_2026-12-26.md" }
   ]
 }

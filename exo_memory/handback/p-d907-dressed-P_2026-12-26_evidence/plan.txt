@@ -1,0 +1,10 @@
+part                      GB    copy   tour  load limit   most   (seconds)
+dressed                10.18      85    223     540       1119
+lighter                10.18      85    251     420       1607
+whole-world             8.28      69    223     420        961   only if dressed does not open
+look-noon               0.41       3    356     150        673
+look-night              0.41       3    228     150        543
+own-scene               0.05       0     67     120        367
+
+the whole visit: 24 min and the 6 loadings, which nobody has timed yet; at the very most 84 min
+results: C:\consonance-scratch\benches\in-assetto\P\out\2026-12-26T16-48-22-831Z

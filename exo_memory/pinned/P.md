@@ -1,7 +1,7 @@
-# P carry (after D906 visit, on D, 2026-12-26)
+# P carry (after D907 dressed, on D, 2026-12-26)
 
-- D906, D896: ONE visit to Assetto is ready, NOT yet opened; HE names the moment, the librarian asks. Command and what to tell him: `p-d906-visit-P_2026-12-26.md`; list `C:/consonance-scratch/p-d906-out/visit.json` (Alpha's D905 folder goes into two rows; then `--open plan`). Bench `world/in-assetto`, branch `p-d813-size-rec`, in `C:/consonance-scratch/p-d769-small-rec`. Stopped half way: `bench.js use in-assetto --put-back yes`.
-- D896 writer: all of today's world as a track, T-180 `p-d896-writer`; what is left out: `p-d896-writer-P_2026-12-26.md`. Keep `C:/consonance-scratch/p-d896-out` and `p-d813-out/land640` until the visit. Look without the game: bench `kn5-view`.
+- D907, D906: ONE visit to Assetto is ready, NOT yet opened; HE names the moment, the librarian asks. Command (limit 85) and what to tell him: `p-d907-dressed-P_2026-12-26.md`; list `C:/consonance-scratch/p-d906-out/visit.json`. Bench `world/in-assetto`, branch `p-d813-size-rec`, in `C:/consonance-scratch/p-d769-small-rec`. Stopped half way: `bench.js use in-assetto --put-back yes`.
+- The world for Assetto, dressed, and a streamed twin: T-180 `p-d907-dressed` 1f2211e1. Keep `Z:/consonance/p-d907/w2`, `C:/consonance-scratch/p-d896-out` and `p-d813-out/land640` until the visit. Next: Alpha's effects (`look/fx.js`) in the whole world; the circuits' lines.
 - INSTALLED 12-25 06:55 and on GitHub: the listening place, the Ears, the Well (O's, my light and lines in it), the gooseneck and the south loop's end as one piece, yellow middle lines.
 - OPEN, junctions, his yes 05:52 and 06:16: T-180 `p-l406-meet2` e4151175: the town's fork (`hub/roads_island.js`), the mountain road, the west valley. A new one is a row in `MEETS` or `ISLANDS`. The place first (`research/where_a_road_belongs_2026-12-25.md`), then a real one (`other_ways_roads_meet_2026-12-25.md`). See it without a browser: `p-l406-out/meet/plan.cjs`.
 - OPEN, the car list: `p-l406-carlist` ecd88ade. Modern and Active are refused at the start until one saved setup has been seen: `launch.rs` resolve. Not tried in the game.
