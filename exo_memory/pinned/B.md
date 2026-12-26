@@ -1,8 +1,13 @@
-# B's carry (2026-12-26, 06:30, on D)
+# B's carry (2026-12-26, 07:36, on D)
 
-**D893 light: IN HAND.** Packet `loop/packet_d893_light_2026-12-26.md`. `b-d893-light` in `C:/consonance-scratch/b-d812-begin`, on top of `b-d886-paint`. Written and committed: one light for all street lamps (`roadside/street.js`), the town on its own ground (`outside/town_line.js` floor). Seen by night at 52 places (`b-d893-out/n1..n3.jpg`): no straight cut left but the ones D886's last commit mends. Pictures of his view and the mended places, night and noon, were taken OUT of the queue (chair, 06:42): queue them when the board says his build and the day's stills have both begun: in `b-d893-out`, `bash w.sh C:/consonance-scratch/b-d812-begin mend look3 night,noon`.
-- Left: his view before and after, night and noon, on ONE sheet for him (before: his own picture, and `b-d799-hall` at a2ce8f1f with `hisonly.json`); is the town as warm as his; do wide shots draw no more pieces; the list with pictures; hand-back `handback/p-d893-light-B_2026-12-26.md`, hand_on.
+**D893 light: GREEN, handed on, not joined.** `b-d893-light` 3bf8201d in `C:/consonance-scratch/b-d812-begin`, on `b-d886-paint`; `handback/p-d893-light-B_2026-12-26.md`. What to turn if he speaks:
+- The town colder or dimmer than it was: `REACH`, `WRAP` in `roadside/street.js`, `COLOUR` in `roadside/glow.js`. A lamp's arm: `OWN` in `roadside/skins.js`.
+- Sand near a joint: `MET` in `roadside/ring/ranks.js`. How far a mouth reaches: `overOf` in `hub/roads_joins.js`. A crossing's place: `between` in `areas/town_streets/street.js`.
+- Not seen: his corner at 06:01, for the moon's hard shadows (`b-d893-out/moon.json`, `one.sh`).
+- A look in seconds: `b-d893-out/st.sh <list> <out> <lights>`, a world that stays open; end it after.
 - The stations' floors against the sand are two materials, not a cut in the light: leave them.
+**NEXT: nothing in hand; wait for an order.**
+
 **D886 paint: `b-d886-paint`**, in the tree `b-d799-hall`; `handback/p-d886-paint-B_2026-12-26.md`. To turn: `DOUBLE`, `EITHER`, `SOLID` in `roadside/onward.js`; the line across, `BAR` in `ring/ranks.js`. When done: `b-d799-hall` back to `b-d860-pops`.
 
 
