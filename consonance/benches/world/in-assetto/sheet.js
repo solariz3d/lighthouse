@@ -1,7 +1,8 @@
 'use strict';
 /* sheet.js: what a visit found, as lines to read. No game: what visit() returned and the logs in, text out. */
+const { mostOf } = require('./memory.js'), { clock } = require('./page.js');
 const n = (v, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : '?'), col = (v, w) => String(v).padStart(w);
-const HOW = { whole: 'the tour was gone through', hang: 'IT HUNG: no picture stood within the time given, and it was closed', closed: 'THE GAME CLOSED before the tour was over', stopped: 'the tour took too long and was stopped', quick: 'the game ended by itself within seconds' };
+const HOW = { whole: 'the tour was gone through', hang: 'IT HUNG: no picture stood within the time given, and it was closed', closed: 'THE GAME CLOSED before the tour was over', byhand: 'the game was closed by hand before the tour was over', late: 'the time of the whole visit was over, and it was closed', stopped: 'the tour took too long and was stopped', quick: 'the game ended by itself within seconds' };
 
 /** the log's lines that say something went wrong or name the track, alike ones once, at most `most` */
 function tellingLines(text, track, most = 25) {
@@ -11,6 +12,8 @@ function tellingLines(text, track, most = 25) {
 function linesOf(r, logs = {}) {
   const run = r.runs[r.runs.length - 1], out = [`${r.track}: ${(r.bytes / 1e9).toFixed(2)} GB`]; if (!run) return [...out, 'the game was not opened (open: no); everything else was gone through', ...backLines(r.back)];
   if (r.runs.length > 1) out.push(`${r.runs.length} openings: the first ${r.runs.length - 1} ended by themselves within seconds`); out.push(HOW[run.how] + (run.code !== undefined ? ` (it ended with ${run.code})` : ''), run.load === null ? 'loading: never done' : `loading: ${n(run.load)} s from the start to the first picture`);
+  const m = mostOf(run.memory); if (m.game !== null) out.push(`the most memory: ${n(m.game)} GB for the game, ${n(m.card)} GB on the card with every other program's; the machine had ${n(m.free)} GB left`); else if (run.memory) out.push('the memory was not read: ' + run.memory.why);
+  if (run.tour && run.tour.hour !== undefined) { const t = run.tour, [x, y, z] = t.light || [], off = Math.abs(((t.hour - r.hour + 36) % 24) - 12); out.push(`the hour in the game: ${clock(t.hour)}, day ${t.day} of the year${t.moved !== undefined ? ', moved there by the app' : ''}; its light comes from ${n(x, 2)}, ${n(y, 2)}, ${n(z, 2)}`); if (off > 0.25) out.push(`THE HOUR IS NOT THE ONE ASKED FOR (${clock(r.hour)}): its pictures show another light`); }
   const stops = run.tour?.stops || [], back = stops.some((s) => s.front === false);
   if (stops.length) { out.push('', `${'stop'.padEnd(24)}  frames/s   ms: mean     95     99  worst   processor  card   picture`); for (const s of stops) { const t = s.time || {}; out.push(`${s.name.padEnd(24)}  ${col(n(1000 / t.mean, 0), 8)}  ${col(n(t.mean), 9)} ${col(n(t.p95), 6)} ${col(n(t.p99), 6)} ${col(n(t.worst), 6)}  ${col(n(s.cpu), 9)} ${col(n(s.gpu), 6)}   ${s.picture || 'none'}`); } }
   if (back) out.push('AT SOME STOPS THE GAME WAS NOT IN FRONT: its times there say little');
