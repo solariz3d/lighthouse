@@ -18,4 +18,4 @@
 Four feet on rock, both mouths with a road going in, the arch whole between its walls. Not seen: night, the hub itself, the river's gate and the alcove, whose rooms got a new back wall with the same change (`landdraw.js` `drawRoom`): **one look at each of those two at the landing.**
 
 ## What it leaves
-No road reaches either bridge. The arch ends before a bare wall on both sides. The south road is the piece after this; its line is a first try on The Rim Road page and he has not said yes to it. I put the pictures and that question before him.
+No road reaches either bridge. The arch ends before a bare wall on both sides. The south road is the piece after this; its line is Bravo's over his pen, 26.9 km (`librarian/2026-12-25.laptop.md:248`), and the yes to it whole is still asked. I put the pictures and that question before him.
