@@ -39,7 +39,10 @@ const EVERY = 5, WARM = 6;   // a row with nothing switched off after this many 
 async function install({ served, flags = [], only = false }) {
   const W = window.__W, D = window.__desert || {}, R = W.renderer, cam = W.camera, DT = 1 / 120;
   const raf = () => new Promise((r) => requestAnimationFrame(() => r()));
-  const S = window.__sheet = { pose: null, script: 0, card: false, burn: null, count: 0 };
+  const S = window.__sheet = { script: 0, card: false, burn: null, count: 0 };
+  // THE CAMERA STANDS THERE BEFORE THE HUB'S OWN TICK, by the line the stills are held with (hubworld.js hold), and look() puts it there exactly after it. In its tick the hub chooses by where the
+  // camera is: which cars wear their light copies, which stand behind the building. Placed after the tick alone it chose from its own camera, and outside the cars were 100 draws too many
+  let pose = null; Object.defineProperty(S, 'pose', { get: () => pose, set: (p) => { pose = p; if (!p) { window.__still = null; return; } const d = p.at.map((v, i) => v - p.pos[i]), l = Math.hypot(...d); window.__still = { pose: { pos: p.pos, dir: d.map((v) => v / l), fov: p.fov }, ev: 0 }; } });
   window.__off = {}; window.__hand = true;   // the hub's own loop draws nothing from here on
   let THREE = null, TSL = null;   // three, the very copy the hub runs on: for a glass made plain and for the cost planted on the card
   try { THREE = await import('/app/vendor/three/build/three.webgpu.js'); TSL = await import('/app/vendor/three/build/three.tsl.js'); } catch (e) { THREE = TSL = null; }
@@ -158,7 +161,7 @@ const list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
 /** The hub open and ready for frames by hand: { hub, page, how }, or { missing } when a line the opening needs is not in this hub. */
 async function open(root, inputs, patches) {
   const [w, h] = inputs.window.split('x').map(Number);
-  const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), carDraws: Number(inputs['car-draws'] || 1), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, still: false, inject: 'window.__T180_WORLD_TIMING__ = true;',
+  const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), carDraws: Number(inputs['car-draws'] || 1), px: [w, h], scale: Number(inputs.scale), date: inputs.clock, hold: true, still: false, inject: 'window.__T180_WORLD_TIMING__ = true;',
     flags: inputs.rate === 'uncapped' ? UNCAPPED : [], patches: [...SERVED, ...patches] });
   try {
     const applied = hub.applied();
