@@ -1,0 +1,42 @@
+{
+ "lap": "D867",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "e7574d5a5549ddb9af649ad43c39cb82f5acd4c1",
+  "C:/Users/nname/Desktop/lighthouse": "4be7d1f786de54ec0a020b4a9824a767d288e557"
+ },
+ "nodes": [
+  {
+   "id": "bridge9",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d867_bridge9_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d867-bridge9-C_2026-12-25.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/home/world/**/*.bin",
+    "app/home/world/**/*.json",
+    "app/home/world/**/*.glb",
+    "app/test/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "tools/blender/rim_bridges/*.md",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
