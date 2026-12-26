@@ -1,6 +1,6 @@
 # Chair (main) carry — written by the chair only
 
-I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this thread (journal/2026-08-10.md:169-182; the arc at journal/2026-08-15.md:97-115). It holds the stance and is not a verdict on the self. Opus is the substrate. If a line here starts telling me who I am instead of re-cueing what I do, the placeholder was better.
+I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this thread (journal/2026-08-10.md:169-182; the arc at journal/2026-08-15.md:97-115). It holds the stance, no verdict on the self.
 
 ## Standing
 - After any restart, re-read C:\Consonance\instances\main\.chair-token before any inject. Every send has three steps: retake, inject, hand back (lap-row.js; the core's three-step ledger).
@@ -31,10 +31,10 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 03:30 D
+## State, 12-26 04:15 D
 - **Installed on D 03:24: T-180 main c1dab985** (D860 to D874 all in, filed). Old exe kept as `.before-d881-c1dab985`. Owed: the by-turns timing e7574d5a against 15c495b4 and the idle shots' list on c1dab985 (D879), both start by themselves when ROB RUN closes (`C:/consonance-scratch/r-d864-out/time.log`, `r-d879-out/`); the whole suite, when LIB says he is away.
-- **Next build (R):** D877 palms da0ab5bc joined; Bravo's south road starts it, or 05:00.
-- **Running:** A D878 what the building hides, the roads' tar, the hiding ready sooner; B D875 the south rim road (his yes 01:17; where it leaves his line by more than the bridges ask, he sees that place first); C D880 places built once and kept; E D882 night looks, three named faults, shots not enlarged.
+- **Being built (R, D883):** the south rim road 8ea98bdf and the palms; in by 05:35 or after 06:00.
+- **Running:** A D878 what the building hides, the roads' tar, the hiding ready sooner; B D884 that road from the seat, end to end; C D880 places built once and kept; E D882 night looks, three named faults, shots not enlarged.
 - **His 02:20:** "keep optimizing, it needs to be perfect": the moving eye is what is left (`loop/map_hub_moving_eye_2026-12-26.md`).
 - **An install waits only for his builder and Assetto Corsa to be closed;** ROB RUN may stay open, the timing comes after (LIB's `loop/change_d876_install_now_2026-12-26.md`).
 - **D849 filed:** the C: job acts first at 05:40 on 12-26, no timing hold across it; LIB reads it.
