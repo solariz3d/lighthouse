@@ -22,6 +22,7 @@ By trial merges on main alone only `CHANGELOG.md` clashes, for the pops. **Do no
 ## Checks, and no more than these
 - Parse every changed module. The files that read the changes, once. The credential scan. The 13 reds of your last hand-back stand accepted; any other stops its own branch.
 - **One film,** in the background: the opening's first 60 s, then the hub at rest, the eye taken and let go. Look at it. What must move moves: cars, water, doors, clouds' shade.
+- **The farms from "down the lane of the farms", one still by day,** beside e7574d5a: in Bravo's sheet the near rows had turned from clumps of leaves to smooth green tubes. 164c2c1e is meant to mend it and nobody has looked. If they are still tubes, leave the rows' part out (`areas/farms/leaves.js`, the clumps) and keep the rest.
 - **One timing,** alone, by turns with e7574d5a: the hub at rest and the first 30 s. Charlie and Echo proved nothing beside the joined build, on purpose. Two lines decide:
   - the held hub over 2.2 ms at rest, or its long frames worse than the old hub's: join without it, and give Charlie the record;
   - the places more than 3 s later than on e7574d5a: raise `ROOM` in `desert.js` as Echo says and go on, without a second round.
