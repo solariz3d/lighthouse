@@ -188,14 +188,31 @@ function ownLines(own) {
 }
 
 // ---- in the page: the moment the hub is shown, and the moment every place is in. Nothing is touched ----
-const MARK = `(() => { const T = window.__trace = { shown: null, settled: null, log: [] }, nap = (ms) => new Promise((r) => setTimeout(r, ms));
+const MARK = `(() => { const T = window.__trace = { shown: null, settled: null, log: [], eye: [] }, nap = (ms) => new Promise((r) => setTimeout(r, ms));
   // the hub writes its own record of its frames into the app's log: the lines are caught as they are written, so its words for a stop can be set beside the trace's
+  window.__openingLines = [];   // and what the page writes of its own opening (app/home/opening.js)
   let demo; try { Object.defineProperty(window, 'T180HomeDemo', { configurable: true, get: () => demo && ((...a) => { const b = demo(...a), was = b.invoke; b.invoke = (cmd, args) => { if (cmd === 'append_input_log' && args) T.log.push(String(args.text)); return was.call(b, cmd, args); }; return b; }), set: (f) => { demo = f; } }); } catch (e) { T.log = null; }
   (async () => { while (!(window.__W && window.__home && window.__W.drawnWhole)) await nap(5);
     const home = window.__home; home.selectCar = () => home.state;   // the bench's own choice of a car would be a change of car nobody made
     await window.__W.drawnWhole; T.shown = performance.now(); performance.mark('${MARKED}'); console.timeStamp('${MARKED}');
     while (!(window.__desert && window.__desert.areas && window.__desert.areas.settled)) await nap(50);
     await window.__desert.areas.settled(); T.settled = performance.now(); })().catch((e) => { T.fault = String((e && e.stack) || e); }); })();`;
+// a hand on the hub: AT ms looking round, AT ms at rest, by turns, from the moment it is shown
+const HAND = `(async () => { const T = window.__trace, nap = (ms) => new Promise((r) => setTimeout(r, ms)), frame = () => new Promise((r) => requestAnimationFrame(r)); while (T.shown === null) await nap(20);
+  const el = document.querySelector('t180-world'), fire = (type, x, buttons) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, button: type === 'pointermove' ? -1 : 0, buttons, clientX: x, clientY: 500 }));
+  for (;;) { const t0 = performance.now(); let x = 1200; fire('pointerdown', x, 1); for (;;) { await frame(); const t = performance.now() - t0; if (t >= 8000) break; x = 1200 + 420 * Math.sin(t / 1000 * 1.9); fire('pointermove', x, 1); } fire('pointerup', x, 0); T.eye.push([t0, performance.now()]); await nap(8000); } })();`;
+/** the frames told apart by whether the eye turned, while places came in and after -> lines */
+function eyeLines({ frames, eye, shown, end, settled }) { const mid = (a) => a.slice().sort((x, y) => x - y), L = [], turns = (t) => eye.some(([a, b]) => t >= a && t <= b), last = eye.length ? eye[eye.length - 1][1] : 0;
+  for (const [when, a, b] of [['while places came in', shown, settled || end], ['after', settled || end, end]]) for (const on of [true, false]) { const q = mid(frames.filter(([t]) => t > a && t <= b && t <= last + 8000 && turns(t) === on).map(([, d]) => d)); if (!q.length) continue; const over = (n) => q.filter((d) => d > n).length;
+    L.push(`  the eye ${on ? 'turning' : 'at rest'}, ${when}: ${q.length} frames, median ${f1(q[q.length >> 1])}, p95 ${f1(q[Math.floor(q.length * 0.95)])}, longest ${f1(q[q.length - 1])} ms; over 8 ms ${over(8)}, over 16 ${over(16)}, over 50 ${over(50)}`); }
+  return L; }
+// the same opening with nothing listening in: every frame's moment and length, and no more. A trace and a profile make the page's own work half as long again or worse, so a mark in ms is judged here
+const BEATS = `(() => { const F = window.__beats = []; let was = 0; requestAnimationFrame(function beat(t) { requestAnimationFrame(beat); if (was) F.push([t, t - was]); was = t; }); })();`;
+/** what those say -> lines. The first seconds count from the blank page */
+function bareLines({ frames, shown, settled, end, eye, opened, own }, name) { const after = frames.filter(([t]) => t > shown), before = frames.filter(([t]) => t <= shown), long = (l, n) => l.slice().sort((x, y) => y[1] - x[1]).slice(0, n), d = after.map(([, x]) => x).sort((x, y) => x - y), over = (n) => d.filter((x) => x > n).length;
+  return [`${name}, nothing listening in: shown ${(shown / 1000).toFixed(1)} s after the blank page; ${settled === null ? 'the places were still coming in at the end' : `every place in ${((settled - shown) / 1000).toFixed(1)} s later`}`, `  before it was shown, the longest waits of the page: ${long(before, 8).map(([t, x]) => `${x.toFixed(0)} at ${(t / 1000).toFixed(1)}`).join(' · ')}`,
+    `  the ${((end - shown) / 1000).toFixed(0)} s after: ${d.length} frames, median ${f1(d[d.length >> 1])}, p95 ${f1(d[Math.floor(d.length * 0.95)])}, longest ${f1(d[d.length - 1])} ms; over 16 ms ${over(16)}, over 25 ${over(25)}, over 50 ${over(50)}`, `  the longest: ${long(after, 16).map(([t, x]) => `${x.toFixed(1)} at ${((t - shown) / 1000).toFixed(1)}`).join(' · ')}`,
+    ...(eye.length ? eyeLines({ frames, eye, shown, end, settled }) : []), ...opened.map((l) => '  the page\'s own word of its opening: ' + l.trim()), ...ownLines(own)]; }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** one opening with its trace -> the sheet, its lines, and the faults the page said. The first opening in an empty browser folder, or the second in the same */
@@ -204,7 +221,7 @@ async function trace(root, { openHub, inputs, out, log, keep = null }) {   // ke
       const r = await trace(root, { openHub, inputs: { ...inputs, 'trace-opening': which }, out: to, log, keep: at }); r.said.forEach((l) => log(l)); all.push(r); at.first = false; await sleep(2000); }
     return { ...all[1], about: { ...all[1].about, lost: all.some((r) => r.about.lost) }, said: [], errors: all.flatMap((r) => r.errors) }; }
   const [w, h] = inputs.window.split('x').map(Number), seconds = Number(inputs['trace-seconds']), cats = inputs['trace-categories'] ? inputs['trace-categories'].split(',').map((c) => c.trim()).filter(Boolean) : CATS;
-  const folder = keep ? keep.folder : path.join(out, 'browser-trace'), file = path.join(out, 'trace_raw.json'), flags = [...(inputs.rate === 'uncapped' ? UNCAPPED : []), '--user-data-dir=' + folder];
+  const folder = keep ? keep.folder : path.join(out, 'browser-trace'), file = path.join(out, 'trace_raw.json'), flags = [...(inputs.rate === 'uncapped' ? UNCAPPED : []), ...String(inputs['trace-switches'] || '').split(' ').filter(Boolean), '--user-data-dir=' + folder];
   const base = { root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock === 'now' ? '' : inputs.clock, still: false, flags };
   if (!keep || keep.first) fs.rmSync(folder, { recursive: true, force: true }); let hub = null, cdp = null, port = keep ? keep.port : 0;
   const kill = setTimeout(() => { log('STOPPED: the run reached its own end'); process.exit(3); }, END);
@@ -213,7 +230,15 @@ async function trace(root, { openHub, inputs, out, log, keep = null }) {   // ke
       const first = await openHub({ ...base, inject: MARK }); port = first.port; try { await first.page.waitForFunction(() => window.__trace.settled !== null || window.__trace.fault, { timeout: 150000, polling: 1000 }).catch(() => log('note: the first opening was closed before every place was in')); } finally { await first.close(); }
       await sleep(1500); log('  the first opening is over; the second is the one traced');
     }
-    hub = await openHub({ ...base, port, inject: RECORDER + '\n' + MARK, before: async (page) => { cdp = await page.createCDPSession();
+    if (inputs['trace-bare'] === 'yes') {
+      hub = await openHub({ ...base, port, inject: BEATS + '\n' + MARK + (inputs['trace-eye'] === 'turning' ? '\n' + HAND : '') }); if (keep) keep.port = hub.port;
+      await hub.page.waitForFunction(() => window.__trace.shown !== null || window.__trace.fault, { timeout: 120000, polling: 250 });
+      const rest = await hub.page.evaluate((s) => s * 1000 - (performance.now() - window.__trace.shown), seconds); if (rest > 0) await sleep(rest);
+      const B = JSON.parse(await hub.page.evaluate(() => { const T = window.__trace; return JSON.stringify({ frames: window.__beats, shown: T.shown, settled: T.settled, end: performance.now(), eye: T.eye, fault: T.fault || '', log: T.log, opened: window.__openingLines || [], areas: (window.__desert && window.__desert.areas && window.__desert.areas.came) || null }); }));
+      if (B.fault) throw new Error('the page\'s own watch stopped: ' + B.fault); const own = (B.log || []).flatMap((t) => t.split('\n')).filter((l) => l.startsWith('{')).map((l) => { try { return JSON.parse(l); } catch (e) { return null; } }).filter((o) => o && o.what === 'frames');
+      const errors = hub.errors.filter((e) => !/^warn/.test(e)).map((e) => (inputs['cars-from'] ? e.replace(/[A-Z]:[\\/][^\s"')]+/gi, '<a file>').slice(0, 160) : e)), said = bareLines({ ...B, own }, `${path.basename(root)}, the ${inputs['trace-opening']} opening`);
+      fs.writeFileSync(path.join(out, 'bare.json'), JSON.stringify({ settings: inputs, checkout: root, at: new Date().toISOString(), ...B, own })); fs.writeFileSync(path.join(out, 'bare.txt'), said.join('\n') + '\n'); return { sheet: null, about: { opening: inputs['trace-opening'], lost: false }, said, errors }; }
+    hub = await openHub({ ...base, port, inject: RECORDER + '\n' + MARK + (inputs['trace-eye'] === 'turning' ? '\n' + HAND : ''), before: async (page) => { cdp = await page.createCDPSession();
       await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start');
       await cdp.send('Tracing.start', { transferMode: 'ReturnAsStream', streamFormat: 'json', traceConfig: { excludedCategories: ['*'], includedCategories: cats } }); } });
     if (keep) keep.port = hub.port;
@@ -223,7 +248,7 @@ async function trace(root, { openHub, inputs, out, log, keep = null }) {   // ke
     const R = JSON.parse(await hub.page.evaluate(() => { const O = window.__opening, T = window.__trace, i = window.__W.renderer.info.render, out = {}, S = window.__W.scene;
       if (S && S.traverse) S.traverse((o) => { for (const m of [].concat(o.material || [])) { if (out[m.id]) continue; const p = []; for (let x = o; x; x = x.parent) if (x.name) p.unshift(x.name); out[m.id] = p.slice(-2).join('/') || m.name || m.type; } });
       const files = performance.getEntriesByType('resource').map((e) => ({ name: /__real/.test(e.name) ? 'a file of a car' : e.name, from: e.startTime, to: e.responseEnd, bytes: e.decodedBodySize })), kept = window.__W.solar && window.__W.solar.made ? window.__W.solar.made() : null;
-      return JSON.stringify({ files, kept, end: performance.now(), shown: T.shown, settled: T.settled, fault: T.fault || '', log: T.log, frames: O.frames, spans: O.spans, sends: O.sends.filter((s) => s[2] >= 65536), sentAll: O.sends.reduce((s, x) => s + x[2], 0), areas: O.areas, buffers: O.buffers, beacon: O.beacon, made: out, draws: i.drawCalls, triangles: i.triangles, cars: window.__W.n }); }));
+      return JSON.stringify({ files, kept, end: performance.now(), shown: T.shown, settled: T.settled, fault: T.fault || '', log: T.log, eye: T.eye, opened: window.__openingLines || [], frames: O.frames, spans: O.spans, sends: O.sends.filter((s) => s[2] >= 65536), sentAll: O.sends.reduce((s, x) => s + x[2], 0), areas: O.areas, buffers: O.buffers, beacon: O.beacon, made: out, draws: i.drawCalls, triangles: i.triangles, cars: window.__W.n }); }));
     if (R.fault) throw new Error('the page\'s own watch stopped: ' + R.fault);
     const { profile } = await cdp.send('Profiler.stop'), done = new Promise((r) => cdp.once('Tracing.tracingComplete', r)); await cdp.send('Tracing.end'); const ended = await done;
     // a trace too big for the browser to hand over fails at its first read: the stops are then given from the page's side alone, and the run says so
@@ -238,7 +263,7 @@ async function trace(root, { openHub, inputs, out, log, keep = null }) {   // ke
       threads: lanes.map((l) => ({ name: l.name, threads: l.threads.map((t) => t.name || 'unnamed'), slices: l.threads.reduce((s, t) => s + t.ts.length, 0) })) };
     const said = [`${path.basename(root)}, the ${inputs['trace-opening']} opening, ${R.cars} cars, ${w}x${h}, ${inputs.rate}; ${R.draws} draws and ${(R.triangles / 1e6).toFixed(2)} M triangles in the last frame; ${about.sentMB} MB sent to the card in all`,
       `  the trace: ${T.events} events, ${about.traceMB} MB${unread ? ', AND THE BROWSER COULD NOT HAND IT OVER (' + unread + '): too big, so fewer seconds or fewer categories. What follows is the page\'s side alone' : about.lost ? ', AND IT LOST EVENTS: its room in the browser was too small' : ''}; the page's clock and the trace's ${about.clocksApartMs === null ? 'could not be checked against the mark' : 'stand ' + about.clocksApartMs + ' ms apart at the mark'}`,
-      ...lanes.filter((l) => !l.threads.length).map((l) => `  NOT IN THE TRACE: ${l.name}`), `  the desert: ${R.kept ? `its first part ${R.kept.first}, its roadsides ${R.kept.sides}` : 'the hub does not say'}`, ...secondLines(seconds2, R.shown), ...text(sheet), ...ownLines(own)];
+      ...lanes.filter((l) => !l.threads.length).map((l) => `  NOT IN THE TRACE: ${l.name}`), `  the desert: ${R.kept ? `its first part ${R.kept.first}, its roadsides ${R.kept.sides}` : 'the hub does not say'}`, ...secondLines(seconds2, R.shown), ...text(sheet), ...(R.eye.length ? eyeLines(R) : []), ...R.opened.map((l) => '  the page\'s own word of its opening: ' + l.trim()), ...ownLines(own)];
     fs.writeFileSync(path.join(out, 'trace.json'), JSON.stringify({ settings: inputs, checkout: root, at: new Date().toISOString(), about, seconds: seconds2, sheet, own, areas: R.areas, frames: R.frames.map(([t, d]) => [+t.toFixed(1), +d.toFixed(2)]) }, null, 1)); fs.writeFileSync(path.join(out, 'trace.txt'), said.join('\n') + '\n');
     if (inputs['trace-keep'] === 'yes') { fs.writeFileSync(path.join(out, 'trace_page.json'), JSON.stringify({ shift, shown: R.shown, end: R.end, settled: R.settled, spans: R.spans, sends: R.sends, buffers: R.buffers.map((b) => ({ ...b, name: /__real/.test(b.name) ? 'a file of a car' : b.name })), made: R.made })); said.push(`  kept: trace_raw.json (${about.traceMB} MB, the browser's own trace) and trace_page.json (what the page had in flight; add ${r2(-shift)} ms to the page's clock for the trace's)`); }
     else fs.rmSync(file, { force: true });
@@ -252,4 +277,4 @@ function again(folders, mark = 25) {
       ...longLines(longOf({ frames: J.frames, shown: S.shown, end: S.end, settled: S.settled, areas: J.areas }, mark))); }
   return L;
 }
-module.exports = { trace, again, eachEvent, read, order, within, lanesOf, laneIn, sheetOf, longOf, longLines, secondsOf, secondLines, text, ownLines, hintOf, CATS, LANES };
+module.exports = { trace, again, eachEvent, read, order, within, lanesOf, laneIn, sheetOf, longOf, longLines, secondsOf, secondLines, text, ownLines, eyeLines, bareLines, hintOf, CATS, LANES };
