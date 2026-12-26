@@ -14,3 +14,12 @@ TIER: prove it. **Wrong if** he drives at the slope and stays on top, there or a
 - In `world_fx.ini` the circuit's pits have three lamps of strength **240, 184.6 and 138.5**, range 130 to 170 m; a street lamp has 12. All go into one flat place of pale tar. They were carried over from the hub's twelve; the game's scale is another. The street lamps' new figures do not mend these: the 119 places' lamps need the same look, the strongest first.
 - **Done by me on his installed world, a stopgap, 16:2x:** every lamp's strength times 0.35 (street 12 to 4.2, the pits' 240 to 84), in the two settings files; the originals are in `C:/consonance-scratch/lib-from-L-1225/drive2/lamps_before/`, `node calm.cjs --back` puts them back. Not seen in the game. What glows by itself is as it was. Do not measure "before" on that world without putting them back.
 - He says "in a lot of areas": the places' lamps first, then what glows, then the ground.
+
+## 3. Added 16:21, his; it changes point 2: bright from afar, calm when there
+**HIS, 16:20:** "it looks beautiful from a distance, the luminosity of how it looks from a far, but then it stays the same when u get there, needs to be different as u get closer"
+- So **the far look stands as he saw it, and must not be lost** by turning lamps down. What he saw is the lamps at their old strength (street 12, masts 240). Take that far view first as the picture to keep, beside the hub's from the same place.
+- Near, the light must settle: he sees the tar, its lines, the kerbs; the lamp's head is bright, the ground is lit and not white. As an eye gets used to light when one drives into it, over some seconds and with no step he could name.
+- Two things are to be parted: **the glow one sees from afar** (heads, haze, the bright pool) and **the light that falls on the ground near by.** Ways to weigh, none tried: a far glow drawn as a thing of its own, which goes as he comes near; the lamps' strength led by the distance of the eye from a track script, if the patch lets one; meshes that change by distance (`lodIn`, `lodOut`), blended. Read the patch's light and script pages first.
+- From afar the patch lets street lamps go at 700 m over 150 m (`FADE_AT`, `FADE_SMOOTH`): what glows past that is the pictures' own glow, not lamps. Say which of the two he loves.
+- My stopgap (0.35 on all lamps) dims the far view too. It is only so that he can drive.
+**Wrong if** the circuit is dull from the canyon's rim; or white when he stands on the grid; or he sees it change as he drives in.
