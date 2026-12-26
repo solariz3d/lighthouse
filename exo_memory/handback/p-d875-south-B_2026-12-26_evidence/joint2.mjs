@@ -1,0 +1,8 @@
+// both cutters one after the other, over high rock and over a hole: how far the ground stands over (+) or lies under (-) the tar of both roads, within 40 m of each junction
+import { createRequire } from 'module'; const R='C:/consonance-scratch/b-d812-begin/', req=createRequire(R+'x.js'), N=req(R+'app/home/world/outside/network.js'), stack=req(R+'tools/land/stack.cjs');
+const ss=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t);},bend=(d,r)=>d<=0?0:d<r?d*d/(2*r):d-r/2;
+const kit=stack({NET:N,toLocal:()=>[0,0],outside:()=>1e9,HALF:7680,noise:()=>0,ss,mix:(a,b,t)=>a+(b-a)*t,flutes:()=>0,bend,CLIMB:3.2,VERGE:1.6,SINK:0.15,FOOT:0.2,ROUND:1.5,SITE:{up:[1,0],face:[7,5],over:[2.2,30,9],beds:true}});
+const by=(n)=>N.ROADS.find((r)=>r.name===n);
+for(const [mine,end,host] of [['the rim loop, south',0,'the west rim'],['the rim loop, south past the gap',1,'the south face'],['the loop at the edge',0,'the rim loop, south'],['the loop at the edge',1,'the rim loop, south']]){const r=by(mine),h=by(host),lims=[h,r].map((q)=>kit.wallRoad(q,()=>2.5)),e=end?r.p.at(-1):r.p[0],say=[];
+ for(const [name,q] of [['mine',r],['the other',h]]) for(const h0 of [600,0]){let hi=-1e9,lo=1e9,ha='';q.p.forEach((b,i)=>{if(!i||Math.hypot(b[0]-e[0],b[1]-e[1])>40)return;const a=q.p[i-1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(const v of [-4.3,-2.15,0,2.15,4.3]){const x=b[0]-(b[1]-a[1])/l*v,z=b[1]+(b[0]-a[0])/l*v;let g=h0;for(const lim of lims)g=kit.onWall(lim,x,z,g);const d=g-q.y[i];if(d>hi){hi=d;ha=x.toFixed(0)+','+z.toFixed(0);}lo=Math.min(lo,d);}});say.push(`${name} ${h0?'in rock':'over a hole'} ${hi.toFixed(2)} (${ha}) / ${lo.toFixed(2)}`);}
+ console.log(`${mine}, end ${end}: ${say.join('; ')}`);}
