@@ -339,6 +339,8 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/tools/heavy-run.js` and `heavy-run.test.js` (L098): one heavy runner per tree (`consonance/GATES.md`, "The heavy-run
   lock"). Since D745 `--run` writes the pid it starts and when into its own lock (`recordStarted`), and a lock whose holder is gone stays
   held while that work, or a child of it created after it began, still runs, or when that cannot be read (`startedWork`; fails closed).
+- `consonance/tools/heavy-run-line.test.js` (D923): the line before the slots, with real processes: first come, first served, a timing that
+  waits without a hold, `--on` checkouts, the `--short` lane, and the file from before the line beside this one.
 - `dev/shell/lib/here.js` and `consonance/hooks/here.js` (L401): the one place the hooks ask for the data folder, the settings, the
   machine and the room. `consonance/hooks/here.js` is the checkout's door to it, one line, so a hook run from a checkout finds it at
   the name it has once installed; the installer puts the one source in `shell\`, `shell\hooks\` and `shell\lib\`. Tests:
