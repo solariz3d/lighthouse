@@ -1,0 +1,8 @@
+{ "parts": [
+  {"name":"dressed","track":"Z:/consonance/p-d907/w2/t180b_world_look","stops":"C:/consonance-scratch/p-d896-out/stops_all.json","hour":12,"load-limit":540,"tour-limit":260},
+  {"name":"lighter","track":"Z:/consonance/p-d907/w2/t180b_world_light","stops":"C:/consonance-scratch/p-d896-out/stops_all.json","hour":12,"twice":"yes","load-limit":420,"tour-limit":260},
+  {"name":"whole-world","track":"C:/consonance-scratch/p-d896-out/t180b_all_world","stops":"C:/consonance-scratch/p-d896-out/stops_all.json","hour":12,"load-limit":420,"unless-opened":"dressed","tour-limit":260},
+  {"name":"look-noon","track":"C:/consonance-scratch/a-d905-out/t11/t180b_look_trial","stops":"C:/consonance-scratch/a-d905-out/t11/stops.json","hour":12,"load-limit":150,"tour-limit":400},
+  {"name":"look-night","track":"C:/consonance-scratch/a-d905-out/t11/t180b_look_trial","stops":"C:/consonance-scratch/a-d905-out/t11/stops.json","hour":22,"load-limit":150,"tour-limit":270},
+  {"name":"own-scene","track":"C:/consonance-scratch/a-d903-out/view/t180b_own_lap","stops":"C:/consonance-scratch/a-d903-out/view/stops.json","hour":12,"load-limit":120}
+] }
