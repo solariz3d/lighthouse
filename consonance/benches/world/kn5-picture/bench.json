@@ -1,0 +1,82 @@
+{
+  "use_when": "You wrote a kn5 for the game and want to look at it without opening the game: its shapes, colours, scans and soft dark, from any camera.",
+  "words": [
+    "draw a kn5 track file from a camera, without the game",
+    "is a wall inside out, is a picture upside down or a scan the wrong size in the exported file",
+    "preview an exported track or world tile as the game's plain shaders would add it up",
+    "see the vao-patch, the soft dark a point carries",
+    "render a kn5 to png"
+  ],
+  "inputs": {
+    "kn5": {
+      "what": "the file, or a track folder: then every model its models.ini names is drawn together",
+      "required": true,
+      "like": "folder"
+    },
+    "checkout": {
+      "what": "the T-180 checkout whose picture reader is used. It is only read",
+      "required": true,
+      "like": "worktree"
+    },
+    "stops": {
+      "what": "a JSON list of cameras: name, eye, look (metres, x y z), fov. The list world/in-assetto takes, so both show the same views"
+    },
+    "eye": {
+      "what": "one camera instead: x,y,z to x,y,z (metres in the file), or several with ; between, each with a name before it and a colon"
+    },
+    "only": {
+      "what": "with stops: only these names, comma between"
+    },
+    "part": {
+      "what": "draw only meshes with this in their name, * for any letters"
+    },
+    "dark": {
+      "what": "yes: the soft dark is read from the .vao-patch beside the file; a name: that file; no",
+      "default": "yes"
+    },
+    "sun": {
+      "what": "where the sun stands, x,y,z from the ground toward it",
+      "default": "0,0.37,-0.93"
+    },
+    "size": {
+      "what": "width x height of a picture",
+      "default": "960x540"
+    }
+  },
+  "out": "<name>.png for each camera, and picture.txt: for each, which materials fill how much of it.",
+  "reset": "Nothing is kept in the station; the file and the checkout are only read.",
+  "variations": [
+    {
+      "id": "stops",
+      "what": "a whole track folder from the visit's own list of cameras",
+      "set": {
+        "kn5": "folder",
+        "checkout": "worktree",
+        "stops": "stops.json"
+      },
+      "job": "p-d813-size-P_2026-12-24.md"
+    },
+    {
+      "id": "eye",
+      "what": "one file from one point",
+      "set": {
+        "kn5": "world_butte.kn5",
+        "checkout": "worktree",
+        "eye": "0,20,-300 to 0,60,0"
+      },
+      "job": "p-d769-small-P_2026-12-23.md"
+    },
+    {
+      "id": "part",
+      "what": "some of its meshes alone, without the soft dark",
+      "set": {
+        "kn5": "place_dam.kn5",
+        "checkout": "worktree",
+        "eye": "0,20,-300 to 0,60,0",
+        "part": "*_near_*",
+        "dark": "no"
+      },
+      "job": "p-d769-small-P_2026-12-23.md"
+    }
+  ]
+}

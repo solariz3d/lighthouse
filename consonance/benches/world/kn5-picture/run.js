@@ -1,0 +1,28 @@
+'use strict';
+/* run.js: pictures of a kn5 from any camera, worked out here by the sums of the game's plain shaders (draw.js). What it leaves out: shadows, haze, mirrors, the Shaders Patch and all its settings.
+ * So it says whether the file is right, not how the game will look. */
+const fs = require('fs'), path = require('path'), { refuse } = require('../../lib/tree.js'), { openKn5, draw } = require('./draw.js');
+const three = (t, what) => { const v = String(t).split(',').map(Number); if (v.length !== 3 || !v.every(Number.isFinite)) throw refuse(what + ' is x,y,z, got ' + JSON.stringify(t)); return v; };
+function eyesOf({ stops, eye, only }) {
+  if (!stops === !eye) throw refuse('say where from: stops, or eye');
+  if (eye) return eye.split(';').filter((s) => s.trim()).map((s, i) => { const m = /^\s*(?:([\w-]+)\s*:)?\s*(\S+)\s+to\s+(\S+)\s*$/.exec(s); if (!m) throw refuse('eye is x,y,z to x,y,z, got ' + JSON.stringify(s)); return { name: m[1] || 'eye' + (i + 1), eye: three(m[2], 'eye'), look: three(m[3], 'what it looks at') }; });
+  const want = only && only.split(','), list = JSON.parse(fs.readFileSync(stops, 'utf8')).filter((s) => s.eye && s.look && (!want || want.includes(s.name))); if (!list.length) throw refuse('no camera with an eye and a look in ' + stops); return list;
+}
+/** the files of a track folder, or the one; and the soft dark that belongs to them */
+function filesOf(kn5, dark) {
+  const whole = fs.statSync(kn5).isDirectory(), dir = whole ? kn5 : path.dirname(kn5), files = whole ? [...fs.readFileSync(path.join(kn5, 'models.ini'), 'utf8').matchAll(/^FILE=(.+?)\s*$/gm)].map((m) => path.join(kn5, m[1])) : [kn5]; if (!files.length) throw refuse(kn5 + ' names no model');
+  if (dark === 'no') return { files, patch: null }; if (dark !== 'yes') { if (!fs.existsSync(path.join(dir, dark))) throw refuse('no ' + dark + ' in ' + dir); return { files, patch: path.join(dir, dark) }; }
+  const patch = ['models.vao-patch', path.basename(files[0]).replace(/\.kn5$/i, '') + '.vao-patch'].map((f) => path.join(dir, f)).find((f) => fs.existsSync(f)); return { files, patch: patch || null };
+}
+async function run({ inputs, out, log }) {
+  const from = (f) => require(path.join(path.resolve(inputs.checkout), f)), { decodeDds } = from('src/lookmatch/dds.js'), { encodePng } = from('src/export/trackfiles.js'), eyes = eyesOf(inputs), { files, patch } = filesOf(path.resolve(inputs.kn5), inputs.dark || 'yes'), size = /^(\d+)x(\d+)$/.exec(inputs.size || '960x540'); if (!size) throw refuse('size is like 960x540');
+  const W = +size[1], H = +size[2], sun = three(inputs.sun || '0,0.37,-0.93', 'sun'), part = inputs.part && new RegExp('^' + inputs.part.split('*').map((s) => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$');
+  const all = files.map((f) => openKn5(f, decodeDds)), S = { meshes: [], materials: [], levels: null }, homes = []; for (const k of all) { const n = S.materials.length; for (const m of k.materials) { homes.push(k); S.materials.push({ ...m, maps: Object.fromEntries(Object.entries(m.maps).map(([a, b]) => [a, { k, b }])) }); } for (const m of k.meshes) S.meshes.push({ ...m, material: m.material + n }); } S.levels = ({ k, b }) => k.levels(b);
+  if (part && !S.meshes.some((m) => part.test(m.name))) throw refuse('no mesh is called ' + inputs.part);
+  let open = null; if (patch) { const { readVao } = from('src/export/look/vao.js'); open = new Map(readVao(fs.readFileSync(patch)).map((e) => [e.name, e.bytes])); }
+  fs.mkdirSync(out, { recursive: true }); const lines = [files.map((f) => path.basename(f)).join(', ') + (patch ? '; soft dark from ' + path.basename(patch) : '; no soft dark')];
+  for (const e of eyes) { const r = draw(S, { eye: e.eye, look: e.look, fov: e.fov || 56, width: W, height: H, sun, open, only: part || null }), rgba = Buffer.alloc(W * H * 4, 255); for (let i = 0; i < W * H; i++) for (let c = 0; c < 3; c++) rgba[4 * i + c] = r.rgb[3 * i + c]; fs.writeFileSync(path.join(out, e.name + '.png'), encodePng(W, H, rgba));
+    lines.push(e.name + ': ' + ([...r.seen].sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ' ' + (100 * n / W / H).toFixed(1) + '%').join(', ') || 'NOTHING OF IT IN VIEW')); }
+  log(lines.join('\n')); fs.writeFileSync(path.join(out, 'picture.txt'), lines.join('\n') + '\n'); return 0;
+}
+module.exports = { run, eyesOf, filesOf, leftIn: () => [] };
