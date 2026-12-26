@@ -39,7 +39,6 @@
     "src-tauri/src/*.rs",
     "src-tauri/**/*.json",
     "src-tauri/**/*.py",
-    "src/**/*.js",
     "test/**/*.js",
     "app/**/*.py"
    ],

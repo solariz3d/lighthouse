@@ -22,7 +22,7 @@ READ FIRST: exo_memory/research/t180_v013_against_the_builder_2026-12-25.md, the
 ## How to work
 - Code: `C:/consonance-scratch/o-d809-whole`, where your roof's branch stands: `git switch -c o-d904-blend 8f09d6d30816edcbe5b3da1c6129009fbc5aaf3f`. The roof stays on its branch and waits for his yes.
 - Look up Blender's own pages for running it from the command line with scripts off, and for its glTF export, for the version that is on this machine; name the pages.
-- Alpha writes the export of an environment at the same time (`src/export/`): the list of pieces is what you share; agree on its form on the board in the first ten minutes.
+- Alpha writes the export of an environment at the same time, in files that are not yours: the list of pieces is what you share; agree on its form on the board in the first ten minutes.
 - Test files are made by script. His own files are not opened.
 - One go in the real program at the end; Alpha's driver for that lies in `C:/consonance-scratch/a-d891-out`.
 - Runs hidden, muted, BelowNormal, through heavy-run. **His track builder or his Assetto Corsa open: no runs; look at the path first, a program from consonance-scratch is ours.** Look for the hold before each command. No helpers, no new worktree. Push nothing, put nothing on his machine.
