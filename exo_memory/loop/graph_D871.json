@@ -1,0 +1,46 @@
+{
+ "lap": "D871",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "e7574d5a5549ddb9af649ad43c39cb82f5acd4c1",
+  "C:/Users/nname/Desktop/lighthouse": "167503e6bdb8e46981876ca4795490ce27a2632e"
+ },
+ "nodes": [
+  {
+   "id": "steel",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d871_steel_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d871-steel-C_2026-12-25.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/home/world/**/*.bin",
+    "app/home/world/**/*.json",
+    "app/home/world/**/*.glb",
+    "app/test/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "tools/blender/rim_bridges/*.md",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/world/**/*.png",
+    "app/home/world/**/*.jpg",
+    "app/home/world/**/*.webp",
+    "app/home/world/**/*.ktx2"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
