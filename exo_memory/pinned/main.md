@@ -26,23 +26,22 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - After a pass has rung, a green node handed on again does not ring her: a fresh graph, one small node on the join's commit.
 - **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for, any config. **`verdict` goes in land_gates.** Extra nodes go in BEFORE the last sink hands on. A branch with main merged in goes red on scope: join main in a local commit.
 - An inject cuts a busy pane's turn. After a graph delivery or a fresh start, none until the pane has written a row of its own.
-- **Orders make the test creep (his 03:30):** no test named, one look, split. Pictures name the bench `world/map-stills`. Swarm OFF since 12-25 (usage). No browser while HIS builder or game is open; look at the exe's path first, Harmonia's own look runs from scratch (`r-l406-out\look-*`).
+- **Orders make the test creep (his 03:30):** no test named, one look, split. Pictures name the bench `world/map-stills`. Swarm OFF since 12-25 (usage). **His builder or game open stops nothing (his 11-15, again 12-26 11:28): only a frame-time figure and an install wait. I held the room 17 min for it; never again.**
 - T-180 never gets the old land files in its past: one commit of land, or the private bundle. L's branches never go to the public repo.
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 07:00 D
-- **On D since 06:56: T-180 main 018e6207** (D889: bridge ends, lighter opening, hiding, idle shots). Old exe `.before-d889-018e6207`. Owed by R: one timing against e7574d5a (his builder closed), then the whole suite.
-- **His 05:40: "seems not much" built.** At most two of four builders on speed and checks.
-- **Next build:** D886 paint (green), D887 floor once Echo has it lighter (he likes its look), D892 when done. Red for `gap.glb`, `gap.py` at D886, D887, D892 is my list: accepted.
-- **Running:** A D891 own environment, then the look in Assetto. B D893 light. C D892 the freeze, stutter, lag when moving. E D895 the places, and the floor made light. O D894 the protos (his 06:50: the concrete, solarpunk), then "one changed place put in anew". P D896: Assetto, first the land of 12-24 with one command, then the writer on today's world. **When D896 first is green: ring LIB, who asks him for the moment; the game opens on his screen.**
-- **His 06:11, 06:51:** smooth flying in ours first; then the whole world into Assetto at once, a mod of ours only if a figure asks (`loop/map_whole_world_in_assetto_2026-12-26.md`).
-- **A world that stays open** (D890): later looks 3 s; command on the board 06:47. Slots are taken by chance: ring the others off when his build waits.
-- **His 02:20:** "keep optimizing, it needs to be perfect": the moving eye is what is left (`loop/map_hub_moving_eye_2026-12-26.md`).
-- **An install waits only for his builder and Assetto Corsa to be closed;** the timing comes after.
-- **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines on every object. **Waits for him:** the wind by ear, the popping by eye.
-- **The land's bake touches `app/core`:** put it in the allow list.
-- Orders pass `tier-gate.js` (decide, decideSplit, decideReadFirst) before the commit.
+## State, 12-26 11:35 D
+- **On D since 09:01: T-180 8f09d6d3** (D899). Old exe `.before-d899-8f09d6d3`.
+- **His 11:28: "stop taking so long ... why do we test so much, taking hours".** First thing to see in 15 minutes, one look, touched tests once at Harmonia's (`loop/change_lift_the_hold_2026-12-26.md`).
+- **Next build, Harmonia, a3763d68** (D902 light, places, floor; D905 export; D897 views; D900 if two films show nothing appear): installs when his builder is shut. Red by name: hub-closed row 1, export_worldskin's ground colour.
+- **Not in it:** D904 .blend and D894 the protos' roof (his yes), D907, D908, D909, D910.
+- **Running:** A D916 the hub's air in Assetto. B D915 hub sooner, places where he looks. C D911 the card's time. E D910 rock closing the south. O D908 caustics, then **D914 (written, lap open, not registered): the hub kept through a drive**. P D912 what the Assetto world lacks.
+- **The visit** (his to name; LIB asks): command at the head of `p-d907-dressed-P_2026-12-26.md`, 24 min plus six loadings, 84 at most; nobody drives the whole land before D910.
+- **His 11:00:** Assetto must look as good as the hub; he will open the world as a map.
+- **Watcher:** `$TEMP/next5.js` ends on a hand_on to Harmonia. Orders: `$TEMP/mk60.js` + a mk7x.js, `gatecheck.js` three "allow". Open the lap BEFORE writing the number.
+- **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines.
+- An install waits only for his builder and Assetto Corsa to be closed. The land's bake touches `app/core`.
 
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The curved ramp: in D792. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
