@@ -8,18 +8,22 @@
  * The hub's own camera comes first, a cost planted in script there must show, and the first shot is timed again at the end: how far the machine drifted.
  *
  *   node shots.js --hub <checkout> --out <folder> [--cars-from <game folder>] [--name shots] [--only "name;name"] [--fast 4] [--seconds 0] [--window 2560x1440] [--clock ...] [--plant 3]
- *                 [--beside yes] [--list yes] [--picture yes]
+ *                 [--beside yes] [--list yes] [--picture yes] [--end 330] [--again 0] [--stop-for "name;name"]
+ *   node shots.js --from <name>.json   the list out of a run's own file, the dearest first: also of one that was ended half way
+ *   --end       so many seconds, opening and all, and it ends itself (all 73 at --fast 2: 900)
+ *   --again     so many of the dearest once more at the end: how far two readings of one shot lie apart
+ *   --stop-for  programs, by their name in the task list, whose opening ends the run as a game's does
  *   --list      yes: after the hub and after each shot, the draws and triangles of one frame by the part that makes them, and the card's time by pass
  *   --picture   yes: <name>.jpg, what the hub shows once it has opened, and a line on its turntables' mirror. An error the page said ends the run with 5 (a car the bench may not read is none)
  *   --only      these shots alone, by name, with ; between; none: the hub's camera alone
  *   --seconds   at least so long for each shot, the shot going round (0: once through)
  *   --beside    yes: the last shot again beside work of our own: alone, beside a folder of node tests, alone, beside a second hub drawing as fast as it can, alone. The timed
  *               browser then has the ordinary priority an app has, and the work beside it what this run was started with
- * Take the exclusive hold round it (heavy-run.js --run --exclusive --timing). It ends itself within six minutes, and at once when a game or the hub is opened. Cars by number only. */
+ * Take the exclusive hold round it (heavy-run.js --run --exclusive --timing). It ends itself after --end, and at once when a game or the hub is opened; the list of what it has is printed then too. Cars by number only. */
 const fs = require('fs'), os = require('os'), path = require('path'), { fork, spawn } = require('child_process');
 const T = require('./tour.js'), { figures, busyOf, PATCH, OPENING, openingOf, install, watchCard, his, BARE } = T;
 
-const END = 330000, SETTLE = 500, r2 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 100) / 100), nap = (ms) => new Promise((r) => setTimeout(r, ms));
+const SETTLE = 500, r2 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 100) / 100), nap = (ms) => new Promise((r) => setTimeout(r, ms));
 const VIEW = { id: 'view', file: '/world/world.js', from: 'const ip = view.on() ? view.frame(dt)', to: 'window.__view = view; const ip = view.on() ? view.frame(dt * (window.__fast || 1))' };
 /** the slowest stretch of a spell: the highest middle frame of its tenths by time. rows as figures() takes them */
 function slowest(rows, parts = 10) {
@@ -27,8 +31,14 @@ function slowest(rows, parts = 10) {
   for (let k = 0; k < parts; k++) { const ms = rows.filter((r) => Math.min(parts - 1, Math.floor((r[3] - a) / w)) === k).map((r) => r[0]).sort((x, y) => x - y); if (ms.length) mids.push(ms[ms.length >> 1]); }
   return Math.max(...mids);
 }
+/** the shots as they were met, the dearest middle frame first: not the hub's own camera, not a repeat; again: the later readings of each */
+function ranked(spells) { return spells.filter((s) => !s.note && s.id !== 'the hub' && s.median != null).sort((a, b) => b.median - a.median).map((s) => ({ ...s, again: spells.filter((x) => x.id === s.id && /^again/.test(x.note || '')).map((x) => x.median) })); }
+const perSec = (ms) => (ms ? Math.round(1000 / ms) : 0);
+const listOf = (spells) => { const hub = spells.find((s) => s.id === 'the hub' && !s.note), line = (s, n) => `${String(n).padStart(3)}  middle ${String(s.median).padStart(6)} ms (${perSec(s.median)}/s)  slowest in a hundred ${String(r2(s.low1)).padStart(6)}  page ${s.scriptOwn} own, ${s.page} processor  card ${s.card}  ${s.draws} draws  ${s.id}${s.again && s.again.length ? '  · again ' + s.again.join(', ') : ''}`; return [...(hub ? [line(hub, '-')] : []), ...ranked(spells).map((s, i) => line(s, i + 1))]; };
 /** "12 of 73 · name · 1.2 s   getting ready: 13 · other" -> { at, name, waiting } */
 function readLine(s) { const m = /^(\d+) of (\d+) · (.+?) · [\d.]+ s/.exec(s), w = /getting ready: (\d+) · (.+)$/.exec(s); return { at: m ? Number(m[1]) : 0, of: m ? Number(m[2]) : 0, name: m ? m[3] : null, waiting: w ? { at: Number(w[1]), name: w[2] } : null }; }
+/** which of these programs are open, by their name in the task list */
+function openOf(names) { if (!names.length) return []; const t = require('child_process').execFileSync('tasklist', ['/fo', 'csv', '/nh'], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 24 }).toLowerCase(); return names.filter((n) => t.includes(`"${n.toLowerCase()}"`)); }
 const row = (s) => `${String(s.median).padStart(6)} ms ${String(Math.round(1000 / s.median)).padStart(4)}/s  p95 ${String(s.p95).padStart(6)}  slowest tenth ${String(s.slow).padStart(6)} | script own ${s.scriptOwn} (waiting ${s.script}) page ${s.page} browser ${s.drawing} card ${s.card} | ${s.draws} draws ${(s.tris / 1e6).toFixed(2)} M${s.gpu ? ` | card ${s.gpu.load} % ${s.gpu.mhz} MHz` : ''} | ${s.id}${s.note ? ' (' + s.note + ')' : ''}`;
 
 async function openOne({ root, ac, win, clock, bare = false }) {
@@ -39,17 +49,17 @@ async function openOne({ root, ac, win, clock, bare = false }) {
   for (;;) { const s = await hub.page.evaluate(() => window.__in); if (s === 'in') return hub; if (s) { await hub.close(); throw new Error('the hub did not come in whole, ' + s); } await nap(500); }
 }
 
-async function shots({ root, out, ac = '', name = 'shots', only = [], none = false, fast = 4, seconds = 0, win = '2560x1440', clock = '2026-12-21T12:00:00', plant = 3, beside = false, list = false, picture = false, log = console.log }) {
-  const on = his(); if (on.length) throw new Error(on.join(' and ') + ' is running: not now'); fs.mkdirSync(out, { recursive: true });
+async function shots({ root, out, ac = '', name = 'shots', only = [], none = false, fast = 4, seconds = 0, win = '2560x1440', clock = '2026-12-21T12:00:00', plant = 3, beside = false, list = false, picture = false, end = 330, again = 0, stopFor = [], log = console.log }) {
+  const theirs = () => [...his(), ...openOf(stopFor)], on = theirs(); if (on.length) throw new Error(on.join(' and ') + ' is running: not now'); fs.mkdirSync(out, { recursive: true });
   const t00 = Date.now(), card = watchCard(), spells = []; let hub = null, load = null, ending = false;
-  const stop = async (why, code) => { if (ending) return; ending = true; log(why); if (load) load(); if (hub) await hub.close().catch(() => {}); process.exit(code); };
-  const kill = setTimeout(() => stop('ended by its own clock', 3), END), watch = setInterval(() => { const o = his(); if (o.length) stop(o.join(' and ') + ' was opened: stopped', 4); }, 5000);
+  const stop = async (why, code) => { if (ending) return; ending = true; log(why); if (spells.length) { log('\nthe list so far, the dearest first:'); listOf(spells).forEach((l) => log(l)); } if (load) load(); if (hub) await hub.close().catch(() => {}); process.exit(code); };
+  const kill = setTimeout(() => stop('ended by its own clock', 3), end * 1000), watch = setInterval(() => { const o = theirs(); if (o.length) stop(o.join(' and ') + ' was opened: stopped', 4); }, 5000);
   const keep = () => fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify({ name, at: new Date(t00).toISOString(), root, win, clock, fast, spells }));
   try {
     hub = await openOne({ root, ac, win, clock }); const pg = hub.page, began = openingOf(await pg.evaluate(() => window.__open)); await pg.evaluate(install);
     log(`${name}: open in ${r2((Date.now() - t00) / 1000)} s, shown ${began.shown}, every place ${began.settled}; ${(await pg.evaluate(() => window.__tour.what())).cars} cars`);
     const cdp = await hub.browser.target().createCDPSession(), procs = async () => (await cdp.send('SystemInfo.getProcessInfo')).processInfo, cpu = async () => { const p = await procs(), of = (t) => p.filter((x) => x.type === t).reduce((s, x) => s + x.cpuTime * 1000, 0); return { page: of('renderer'), drawing: of('GPU') }; };
-    const parts = async (s) => { if (!list) return; const l = await pg.evaluate(() => window.__tour.list()); s.parts = l.parts; keep(); const rows = Object.entries(l.parts).sort((a, b) => b[1][1] - a[1][1]); log(`    by kind, one frame, the most triangles first: ` + rows.slice(0, 22).map(([k, v]) => `${k} ${v[0]} draws ${(v[1] / 1e6).toFixed(2)} M`).join(' · ')); log('    the card by pass: ' + s.passes.slice(0, 8).map((p) => `${r2(p.ms)} ${p.size} ${String(p.into).slice(0, 40)}`).join(' · ')); };
+    const parts = async (s) => { if (!list) return; const l = await pg.evaluate(() => window.__tour.list()); s.parts = l.parts; s.names = l.names; keep(); const rows = Object.entries(l.parts).sort((a, b) => b[1][1] - a[1][1]); log(`    by kind, one frame, the most triangles first: ` + rows.slice(0, 22).map(([k, v]) => `${k} ${v[0]} draws ${(v[1] / 1e6).toFixed(2)} M`).join(' · ')); log('    the card by pass: ' + s.passes.slice(0, 8).map((p) => `${r2(p.ms)} ${p.size} ${String(p.into).slice(0, 40)}`).join(' · ')); };
     if (picture) { const d = await pg.evaluate(() => { const W = window.__W, m = W.mirror && W.mirror.state(), b = W.scene.getObjectByName('bays-dark-bars'); return m ? `the turntables' mirror: size ${m.scale}, softness ${m.spread}, ${m.inMirror} of ${m.cars} car parts in it, ${m.failed} failed; the dark bays' bars ${b ? (b.layers.mask ? 'in it' : 'not in it') : 'not made'}` : 'no mirror'; }); log('  ' + d); await nap(1500); await pg.screenshot({ path: path.join(out, name + '.jpg'), type: 'jpeg', quality: 90 });
       const bad = hub.errors.filter((e) => !/^warn|not a file of the cars|status of 403/.test(e)); if (bad.length) { log(`FAULTS ${bad.length}: ${bad[0].replace(/[A-Z]:[\\/][^\s"')]+/gi, '<a file>').slice(0, 300)}`); return await stop('the page said an error as it opened', 5); } }
     const spell = async (id, ms, note = '') => { const a = Date.now(), c0 = await cpu(); await pg.evaluate(() => window.__tour.begin()); await nap(ms); const c1 = await cpu(), raw = await pg.evaluate(() => window.__tour.end()), n = raw.rows.length;
@@ -68,6 +78,7 @@ async function shots({ root, out, ac = '', name = 'shots', only = [], none = fal
     if (only.length) for (const n of names) { const l = await go(n); if (l.waiting) { log('NOT READY in 9 s: ' + n); continue; } await one(n); }
     else for (let i = 0; i < table.length; i++) { const l = await ready(); if (l.waiting) log('NOT READY in 9 s: ' + l.waiting.name); else if (seen.has(l.name)) break; else await one(l.name); await key('ArrowRight'); }
     const missed = names.filter((n) => !seen.has(n)); if (missed.length) log('not timed: ' + missed.join('; '));
+    for (const s of again ? ranked(spells).slice(0, again) : []) { await go(s.id); await one(s.id, 'again, one of the dearest'); }
     if (!beside && first) { await go(first); await one(first, 'again, at the end'); }
     if (beside) {
       for (const p of await procs()) try { os.setPriority(p.id, os.constants.priority.PRIORITY_NORMAL); } catch (e) { log('  priority not set for one ' + p.type + ': ' + e.code); }
@@ -82,14 +93,15 @@ async function shots({ root, out, ac = '', name = 'shots', only = [], none = fal
     }
     await pg.evaluate(() => { window.__W.renderer.toneMappingExposure = window.__view.close(); });
     const err = hub.errors.filter((e) => !/^warn/.test(e)); if (err.length) log(`FAULTS ${err.length}: ${err[0].replace(/[A-Z]:[\\/][^\s"')]+/gi, '<a file>').slice(0, 200)}`);
-    log('\nthe slowest first:'); spells.filter((s) => seen.has(s.id) && !s.note).sort((a, b) => b.median - a.median).slice(0, 15).forEach((s) => log(row(s))); return spells;
+    log('\nthe dearest first:'); listOf(spells).forEach((l) => log(l)); return spells;
   } finally { if (ending) await new Promise(() => {});   // stop() ends the process with its own code
     clearTimeout(kill); clearInterval(watch); card.end(); if (load) load(); if (hub && !ending) await hub.close(); }
 }
 /** the second hub: opens without the far places, draws as fast as it can until told to end or its parent is gone */
 async function asLoad(a) { let hub = null; const end = async () => { if (hub) await hub.close().catch(() => {}); process.exit(0); }; process.on('message', end); process.on('disconnect', end); setTimeout(end, 150000); hub = await openOne({ ...a, bare: true }); process.send('in'); }
-module.exports = { shots, slowest, readLine };
+module.exports = { shots, slowest, readLine, ranked };
 
 if (require.main === module) { const a = process.argv.slice(2), arg = (n, d = '') => { const i = a.indexOf('--' + n); return i < 0 ? d : a[i + 1]; }, win = arg('window', '2560x1440'), clock = arg('clock', '2026-12-21T12:00:00'), only = arg('only').split(';').map((x) => x.trim()).filter(Boolean);
-  if (arg('load')) asLoad({ root: path.resolve(arg('load')), ac: arg('cars-from'), win, clock }).catch(() => process.exit(1));
-  else shots({ root: path.resolve(arg('hub')), out: path.resolve(arg('out')), ac: arg('cars-from'), name: arg('name', 'shots'), none: only[0] === 'none', only: only[0] === 'none' ? [] : only, fast: Number(arg('fast', '4')), seconds: Number(arg('seconds', '0')), win, clock, plant: Number(arg('plant', '3')), beside: arg('beside') === 'yes', list: arg('list') === 'yes', picture: arg('picture') === 'yes' }).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); }); }
+  if (arg('from')) listOf(JSON.parse(fs.readFileSync(arg('from'), 'utf8')).spells).forEach((l) => console.log(l));
+  else if (arg('load')) asLoad({ root: path.resolve(arg('load')), ac: arg('cars-from'), win, clock }).catch(() => process.exit(1));
+  else shots({ root: path.resolve(arg('hub')), out: path.resolve(arg('out')), ac: arg('cars-from'), name: arg('name', 'shots'), none: only[0] === 'none', only: only[0] === 'none' ? [] : only, fast: Number(arg('fast', '4')), seconds: Number(arg('seconds', '0')), win, clock, plant: Number(arg('plant', '3')), beside: arg('beside') === 'yes', list: arg('list') === 'yes', picture: arg('picture') === 'yes', end: Number(arg('end', '330')), again: Number(arg('again', '0')), stopFor: arg('stop-for').split(';').map((x) => x.trim()).filter(Boolean) }).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); }); }
