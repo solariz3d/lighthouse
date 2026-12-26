@@ -16,6 +16,7 @@ HALO is done: C:/consonance-scratch/p-d769-small-rec/exo_memory/handback/p-d933-
 3. The five ends not yet seen (the plant's gate, the solar farm, the dam, the dwellings, the paddocks) are looked at from above together with the first look, in the same run, and built after these five.
 4. Buildings stay where they are, and the land is not cut anew. Where a place needs that, it is named and left.
 5. One look by night over HALO and the motel: the lamps on the new tar have not been seen.
+6. **Added 16:42, his, 16:37, driving there in Assetto:** "also the drivemovie place is in deep dirt, there is no like road or drive path in it". Your drive-in yard is the answer to it, so it is the first one after the motel to be finished, in a commit of its own. Beside what you have drawn (the one way in, the ticket window, the way out, the tracks), hold it to section 2 of C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_drive_in_and_desert_drag_2026-12-26.md: a lane behind EACH of the three rows, each reached by the tracks; the banks driven over their whole length; and he can park nose up at a post and see the film. It must be driven in Assetto too, not only drawn in the hub.
 **Wrong if** he looks from above and still sees a rectangle with two strips; or a car cannot turn in without crossing sand; or two places have the same yard.
 
 READ FIRST: exo_memory/research/other_ways_roads_meet_2026-12-25.md, then C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_roads_meet_places_2026-12-26.md with its READ FIRST: the photographs open before the first line.
