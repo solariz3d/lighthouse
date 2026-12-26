@@ -32,12 +32,11 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
 ## State, 12-26 04:50 D
-- **On D since 04:43: T-180 main a2ce8f1f** (D883: south rim road, palms, mirrors, night looks; all filed). Old exe `.before-d883-a2ce8f1f`. Owed: the by-turns timing e7574d5a against 15c495b4, then the idle shots' list on the build he has (D879, R; both start when ROB RUN closes, `C:/consonance-scratch/r-d864-out/time.log`); the whole suite, when LIB says he is away.
+- **On D since 04:43: T-180 main a2ce8f1f** (D883: south rim road, palms, mirrors, night looks; all filed). Old exe `.before-d883-a2ce8f1f`. Owed: the whole suite.
 - **His 05:40: "seems not much" built.** At most two of four builders on speed and checks (`loop/change_build_seen_things_now_2026-12-26.md`).
-- **Running:** A D878 what the building hides; B D886 the paint at every joint. C closes D880, E closes D885; **when each hands on, register at once** graph_D888 (C, the protos' hub, lands only at his yes) and graph_D887 (E, the desert floor). R: the timing 06:00 to 06:40, then the next build (D884 green, and whichever of D878, D880, D885), then the whole suite once on it.
+- **Running, 06:07:** he tests a2ce8f1f. R: when his builder closes, D889 (join 55089395: D878, D880, D884, D885), install, then one timing of it, then the suite. A D891 Add environment. B D886 paint, then D893 light (**register graph_D893 when D886 is handed on**). C D892 the freeze, the stutter, the lag when moving; D888 the protos (20a1d53b) rests till he picks stones or concrete (my lean: stones). E D887 the floor. O D890 a world that stays open.
 - **His 02:20:** "keep optimizing, it needs to be perfect": the moving eye is what is left (`loop/map_hub_moving_eye_2026-12-26.md`).
 - **An install waits only for his builder and Assetto Corsa to be closed;** ROB RUN may stay open, the timing comes after (LIB's `loop/change_d876_install_now_2026-12-26.md`).
-- **D849 filed:** the C: job acts first at 05:40 on 12-26, no timing hold across it; LIB reads it.
 - **His marks:** 360 a second in the hub (2.77 ms), open within 5 to 10 s, no popping, clean finished lines on every object. **Waits for him:** the wind by ear, the popping by eye.
 - **The land's bake touches `app/core`:** put it in the allow list.
 - **Not ordered:** roadside-index view cost, `r-d828-benches-join`, caustics.
