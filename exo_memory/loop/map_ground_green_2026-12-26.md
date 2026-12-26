@@ -3,7 +3,7 @@
 **HIS, 14:14, after his yes to the trees and the palms' order:** "also since we doing this might as well do the grass and all ground shubry"
 **What he will see:** grass with real blades and shrubs with real twigs and leaves, sharp from an arm's length: in the hub, in the beds by the pools, in the desert round it, then at the other places.
 
-READ FIRST: his words; `handback/p-d929-trees-A_2026-12-26.md` (the way he said yes to); `map_palms_2026-12-26.md`; `map_pool_planting_2026-12-25-D.md` (the drifts: their places stay). Photographs first: creosote, bursage, dry bunch grass, a watered bed of grasses, each near and whole.
+READ FIRST: his words; `research/free_plant_scans_grass_and_desert_shrubs_2026-12-26.md` (which free scans to take, looked at); `handback/p-d929-trees-A_2026-12-26.md` (the way he said yes to); `map_palms_2026-12-26.md`; `map_pool_planting_2026-12-25-D.md` (the drifts: their places stay). Photographs first: creosote, bursage, dry bunch grass, a watered bed of grasses, each near and whole.
 
 ## Checked by reading, in `C:/consonance-scratch/a-d805-join` (`app/home/world/`); not looked at in pictures
 | the green | where | what it wears now |
