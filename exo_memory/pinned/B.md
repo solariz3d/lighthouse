@@ -1,15 +1,11 @@
-# B's carry (2026-12-25, 18:15, on D)
+# B's carry (2026-12-25, 20:20, on D)
 
 **D846 shadows: GREEN, handed on, not joined.** `b-d846-shadows` b8018576; hand-back and three films: `handback/p-d846-shadows-B_2026-12-25.md`. To turn: how long a shadow creeps, `RAMP` in `outside/landdraw.js`; when a place's picture is taken, `due` in `kit/shadow.js`; the building's, `keep` in `hub/sun.js`.
 **D848 pool: GREEN, handed on, not joined.** `b-d848-pool` 2d4f041b; `handback/p-d848-pool-B_2026-12-25.md`. If he misses the shade on the spray: `sun` in `ring/jets.js`.
 **D849 cdrive: GREEN, handed on, not joined; the list is read.** `b-d849-cdrive` in `b-d799-hall-rec`, D841 inside; `handback/p-d849-cdrive-B_2026-12-25.md`.
-**NEXT: D852's probe, `C:/consonance-scratch/b-d852-out/probe.js <checkout> <out.json>`.**
-
-**D852 page: read, nothing built; the probe is written.** Packet `loop/packet_d852_page_2026-12-25.md`; code from 410c39f4 (`git switch -c b-d852-page`), 0.4 ms or it is no use.
-- The mirror's half is done already (`themes/og.js` turns `matrixWorldAutoUpdate` off round its draw). Left: the frame's own walk, 12.7 %, and what is in view, 6.0 %.
-- **Part 1 is mostly built already:** `still.js` freezes the land, the building, the roads and every place without a tick; a place that ticks is frozen only by its row in MOVES (`areas/index.js`). So count first who is still walked: the probe.
-- If a walk of its own is wanted: compare each object's place, turn and size with those last worked out; three's `updateMatrix` marks all as moved every frame.
-- `unchanged.js` was another idea (skipping the redraw) and saved nothing at the hub on L.
+**D852 page: GREEN, handed on, not joined.** `b-d852-page` ef3aebf4; `handback/p-d852-page-B_2026-12-25.md`. The land and the farms at rest (`rest.js`), 0.4 ms of the page; at 2560x1440 it shows only once the card is faster. Something in the land or the farms stands still that should move: the console names it; `AT_REST` in `rest.js`.
+- Next there, no order yet: the 76 draws of places in the hub's view, 0.4 ms. Benches of mine: `C:/consonance-scratch/b-d852-out/pairs.sh <patch> <name>` times a patch in pairs of openings, `time.sh` one opening.
+**NEXT: nothing in hand; wait for an order.**
 
 **D847 steer: GREEN, handed on, not joined.** `b-d847-steer` affd08e3; `handback/p-d847-steer-B_2026-12-25.md`. Classic, Modern and Active are out of the hub; D839 and its one opening of the game are withdrawn (his 13:55).
 Gates green 14:1x; both folders are back on D846. His word on the installed build, without D846: the popping is much better, "still happens like 15-25% the orignal amount".
