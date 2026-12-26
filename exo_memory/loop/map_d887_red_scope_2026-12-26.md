@@ -12,3 +12,7 @@
 - The five red tests of the joined land (three in `hub-ground`, two in `hub-roadside`) are not this red. They come with the south road's land (Echo, point 5): one bake after the join, then `node tools/hub-grounds.cjs`. If they are still red after the bake, it is Bravo's.
 - Before it goes in: Echo makes the floor lighter for the card, as the chair ordered, and it is timed against the build without it. **HIS, 06:11: "smooth flying around"** comes first.
 - He has the pictures (Desert floor and road lines) and has not answered yet; the drift track's grey is open.
+
+## Added 06:42
+- **HIS, on the floor's page: "i think i like the desert floor artifact".** The colours stay as shown. Lighter for the card means the same look: if a lighter floor changes what he saw, put the two side by side for him first.
+- Put right: `b-d884-seat` is already in D889, the build being made now. Only D886 and D887 wait for the one after.
