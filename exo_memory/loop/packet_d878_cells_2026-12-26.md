@@ -25,7 +25,7 @@ Also, new at 02:22, his "keep optimizing, it needs to be perfect": exo_memory/lo
 ## How to work
 - Code: `C:/consonance-scratch/a-d805-join`: `git switch -c a-d878-cells 15c495b4` (the build that went in tonight), then join `a-d870-inview`. Hand-back in `C:/consonance-scratch/a-d805-join-rec`, on the branch it stands on.
 - The table is made by a tool in `tools/`, once, and says what it was made from; a hub or a land that has changed since must not use an old table: then all is drawn, as today.
-- **New, 03:26:** in the installed build your hiding began only 154 s after the opening, beside his game: `behind.js` waits for the last place. Work it out earlier or in parts (what is already standing, first), so it helps while the places come in.
+- **New, 03:26:** in the build he has now (c1dab985) your hiding was ready only 154 s after the last place, beside his game (Harmonia, `exo_memory/handback/p-d881-landing-R_2026-12-26.md`); you reckoned some 3 s. A millisecond a frame is too little there: do it in parts that help as they come, off the page's thread, or kept with the table you are making.
 - With the join made, look once that the hub at rest is still held as much as before.
 - Every run in the background while you write the next thing. Count pieces, take no time: his game is open.
 - ROB RUN open: runs go on beside it, hidden, muted, BelowNormal, through heavy-run. His track builder or Assetto Corsa open: no runs. No helpers. No new worktree. Push nothing, put nothing on his machine.
