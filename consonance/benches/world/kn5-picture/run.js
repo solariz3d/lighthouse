@@ -1,7 +1,7 @@
 'use strict';
-/* run.js: pictures of a kn5 from any camera, worked out here by the sums of the game's plain shaders (draw.js). What it leaves out: shadows, haze, mirrors, the Shaders Patch and all its settings.
+/* run.js: pictures of a kn5 from any camera, worked out here by the sums of the game's plain shaders (draw.js). What it leaves out: shadows, haze, mirrors, the Shaders Patch and all its settings but three: how a picture runs, light that is added, and what glows by night.
  * So it says whether the file is right, not how the game will look. */
-const fs = require('fs'), path = require('path'), { refuse } = require('../../lib/tree.js'), { openKn5, draw } = require('./draw.js');
+const fs = require('fs'), path = require('path'), { refuse } = require('../../lib/tree.js'), { openKn5, draw, toldBy } = require('./draw.js');
 const three = (t, what) => { const v = String(t).split(',').map(Number); if (v.length !== 3 || !v.every(Number.isFinite)) throw refuse(what + ' is x,y,z, got ' + JSON.stringify(t)); return v; };
 function eyesOf({ stops, eye, only }) {
   if (!stops === !eye) throw refuse('say where from: stops, or eye');
@@ -20,8 +20,9 @@ async function run({ inputs, out, log }) {
   const all = files.map((f) => openKn5(f, decodeDds)), S = { meshes: [], materials: [], levels: null }, homes = []; for (const k of all) { const n = S.materials.length; for (const m of k.materials) { homes.push(k); S.materials.push({ ...m, maps: Object.fromEntries(Object.entries(m.maps).map(([a, b]) => [a, { k, b }])) }); } for (const m of k.meshes) S.meshes.push({ ...m, material: m.material + n }); } S.levels = ({ k, b }) => k.levels(b);
   if (part && !S.meshes.some((m) => part.test(m.name))) throw refuse('no mesh is called ' + inputs.part);
   let open = null; if (patch) { const { readVao } = from('src/export/look/vao.js'); open = new Map(readVao(fs.readFileSync(patch)).map((e) => [e.name, e.bytes])); }
+  const home = fs.statSync(path.resolve(inputs.kn5)).isDirectory() ? path.resolve(inputs.kn5) : path.dirname(path.resolve(inputs.kn5)), settings = path.join(home, 'extension', 'ext_config.ini'), told = fs.existsSync(settings) ? toldBy(fs.readFileSync(settings, 'utf8')) : new Map(), time = Number(inputs.time || 0), night = inputs.night === 'yes'; if (!Number.isFinite(time)) throw refuse('time is seconds, got ' + inputs.time);
   fs.mkdirSync(out, { recursive: true }); const lines = [files.map((f) => path.basename(f)).join(', ') + (patch ? '; soft dark from ' + path.basename(patch) : '; no soft dark')];
-  for (const e of eyes) { const r = draw(S, { eye: e.eye, look: e.look, fov: e.fov || 56, width: W, height: H, sun, open, only: part || null }), rgba = Buffer.alloc(W * H * 4, 255); for (let i = 0; i < W * H; i++) for (let c = 0; c < 3; c++) rgba[4 * i + c] = r.rgb[3 * i + c]; fs.writeFileSync(path.join(out, e.name + '.png'), encodePng(W, H, rgba));
+  for (const e of eyes) { const r = draw(S, { eye: e.eye, look: e.look, fov: e.fov || 56, width: W, height: H, sun, open, only: part || null, time, night, told }), rgba = Buffer.alloc(W * H * 4, 255); for (let i = 0; i < W * H; i++) for (let c = 0; c < 3; c++) rgba[4 * i + c] = r.rgb[3 * i + c]; fs.writeFileSync(path.join(out, e.name + '.png'), encodePng(W, H, rgba));
     lines.push(e.name + ': ' + ([...r.seen].sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ' ' + (100 * n / W / H).toFixed(1) + '%').join(', ') || 'NOTHING OF IT IN VIEW')); }
   log(lines.join('\n')); fs.writeFileSync(path.join(out, 'picture.txt'), lines.join('\n') + '\n'); return 0;
 }
