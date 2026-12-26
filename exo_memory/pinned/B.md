@@ -1,17 +1,15 @@
-# B's carry (2026-12-25, 16:00, on D)
+# B's carry (2026-12-25, 18:15, on D)
 
 **D846 shadows: GREEN, handed on, not joined.** `b-d846-shadows` b8018576; hand-back and three films: `handback/p-d846-shadows-B_2026-12-25.md`. To turn: how long a shadow creeps, `RAMP` in `outside/landdraw.js`; when a place's picture is taken, `due` in `kit/shadow.js`; the building's, `keep` in `hub/sun.js`.
 **D848 pool: GREEN, handed on, not joined.** `b-d848-pool` 2d4f041b; `handback/p-d848-pool-B_2026-12-25.md`. If he misses the shade on the spray: `sun` in `ring/jets.js`.
-**NEXT: D849's runs (on the chair's ring, after the two build folders are on Z:), handed on; then D852.**
+**D849 cdrive: GREEN, handed on, not joined; the list is read.** `b-d849-cdrive` in `b-d799-hall-rec`, D841 inside; `handback/p-d849-cdrive-B_2026-12-25.md`.
+**NEXT: D852's probe, `C:/consonance-scratch/b-d852-out/probe.js <checkout> <out.json>`.**
 
-**D852 page: read, nothing built.** Packet `loop/packet_d852_page_2026-12-25.md`; code from 410c39f4 (`git switch -c b-d852-page`), 0.4 ms or it is no use.
+**D852 page: read, nothing built; the probe is written.** Packet `loop/packet_d852_page_2026-12-25.md`; code from 410c39f4 (`git switch -c b-d852-page`), 0.4 ms or it is no use.
 - The mirror's half is done already (`themes/og.js` turns `matrixWorldAutoUpdate` off round its draw). Left: the frame's own walk, 12.7 %, and what is in view, 6.0 %.
-- three's `updateMatrix` marks every object as moved, every frame, so all are multiplied (`three.core.js:13071`). My way: one file with a walk of its own that compares each object's place, turn and size with those last worked out, and works out only what differs. Then no mover has to be named and none can be forgotten.
+- **Part 1 is mostly built already:** `still.js` freezes the land, the building, the roads and every place without a tick; a place that ticks is frozen only by its row in MOVES (`areas/index.js`). So count first who is still walked: the probe.
+- If a walk of its own is wanted: compare each object's place, turn and size with those last worked out; three's `updateMatrix` marks all as moved every frame.
 - `unchanged.js` was another idea (skipping the redraw) and saved nothing at the hub on L.
-
-**D849 cdrive: code committed on `b-d849-cdrive` in `b-d799-hall-rec`, NOT handed on; D841 is inside it and gets no hand-on of its own.** Draft `handback/p-d849-cdrive-B_2026-12-25.md`.
-- **ON THE RING, in this order:** (`b-d849-cdrive` checked out in `b-d799-hall-rec`) `sh C:/consonance-scratch/b-d849-out/ring.sh` in the background: tests, mutants, the rehearsal; no real delete or move. Then the figures into the draft, the librarian reads `<data>/janitor-rehearsal.json`, hand_on.
-- D848's draft is on `b-d848-pool-rec`, D846's on `b-d846-shadows-rec`: switch this folder for each hand-back. The D841 lines below are replaced by this.
 
 **D847 steer: GREEN, handed on, not joined.** `b-d847-steer` affd08e3; `handback/p-d847-steer-B_2026-12-25.md`. Classic, Modern and Active are out of the hub; D839 and its one opening of the game are withdrawn (his 13:55).
 Gates green 14:1x; both folders are back on D846. His word on the installed build, without D846: the popping is much better, "still happens like 15-25% the orignal amount".

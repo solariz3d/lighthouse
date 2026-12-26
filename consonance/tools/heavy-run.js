@@ -404,6 +404,13 @@ function resolveTree(cwd = process.cwd(), run = spawnSync, platform = process.pl
   return platform === 'win32' ? p.toLowerCase() : p;
 }
 
+/** What a lock says of WHERE its run works, beside its tree: the folder it was started in, and every full path among its arguments. A run started outside
+ *  any git tree works on a checkout all the same, and the janitor must know which (janitor.js heldLocks). Paths only, never the arguments themselves. */
+function workPlace(argv = process.argv.slice(1), cwd = process.cwd()) {
+  const on = new Set();
+  for (const a of argv.map(String)) { if (path.isAbsolute(a)) on.add(path.resolve(a)); for (const m of a.matchAll(/(?:^|[^A-Za-z0-9])([A-Za-z]:[\\/][^\s"'<>|*?;,]*)/g)) on.add(path.resolve(m[1])); }
+  return { dir: path.resolve(cwd), on: [...on].slice(0, 40) };
+}
 // ── L202: the idle-holder guard's parts (see IDLE_WINDOW_MS). Each is replaceable in acquire() for the rows, and none can throw into it. ──
 /** pid -> { cpu (seconds, the whole tree's kernel + user time), names } for each pid asked, from ONE CIM query of every process. */
 function idleSampleTree(pids, run = spawnSync, platform = process.platform) {
@@ -645,7 +652,7 @@ function acquire({
       if (f) { holdWait(f.h); continue; }
       let hfd;
       try { hfd = fs.openSync(holdFile, 'wx'); } catch (e) { if (e.code === 'EEXIST') continue; throw e; }
-      const hrec = { pid: process.pid, seat: seatName(env), cmd, exclusive: true, tree: myTree, started: new Date(now()).toISOString(), token, image: self.image, holder_start: self.holder_start };
+      const hrec = { pid: process.pid, seat: seatName(env), cmd, exclusive: true, tree: myTree, ...workPlace(), started: new Date(now()).toISOString(), token, image: self.image, holder_start: self.holder_start };
       if (holdTookOver) hrec.took_over = holdTookOver;
       if (pauseMs) { hrec.pause = true; hrec.max_ms = pauseMs; }   // D675: a pause, honoured for max_ms instead of HOLD_MAX_MS (holdLimitMs)
       try { fs.writeSync(hfd, JSON.stringify(hrec)); } finally { fs.closeSync(hfd); }
@@ -676,7 +683,7 @@ function acquire({
     const blockers = live.filter((x) => blocksMe(x.h));
     if (blockers.length === 0 && free.length) {
       const k = free[0], file = slotFile(dir, k);
-      const rec = { pid: process.pid, seat: seatName(env), cmd, tree: myTree, started: new Date(now()).toISOString(), token, image: self.image, holder_start: self.holder_start };
+      const rec = { pid: process.pid, seat: seatName(env), cmd, tree: myTree, ...workPlace(), started: new Date(now()).toISOString(), token, image: self.image, holder_start: self.holder_start };
       if (tookOver) rec.took_over = tookOver;
       if (timing === true) rec.timing = true;   // D678 N1: a timing session SAYS it is one (--timing); --status gates on this mark, never on the label
       if (beforeClaim) beforeClaim({ slot: k, file });   // a seam for the tests: the instant between looking and claiming
@@ -838,7 +845,7 @@ function statusReport(s) {
   return { text: lines.join('\n') + '\n', code: why.length ? 1 : 0 };
 }
 
-module.exports = { startedWork, recordStarted, describeHolder: describe, status, statusReport, gamesIn, readProcesses, holdLimitMs, PAUSE_MAX_MS, runCli,IDLE_WINDOW_MS, IDLE_CPU_S, IDLE_CHECK_MS, idleSampleTree, seatMountUrl, postBoardVia, reportIdle, HOLD_NAME, HOLD_MAX_MS, runCli, acquire, hold, cpuMask, spreadMask, coreMasks, applyCap, profile, pidAlive, pidGone, processIdentity, sameHolder, START_TOLERANCE_MS, IDENTITY_RECHECK_MS, slotCount, slotFile, resolveTree, checkDisk, writePaths, freeBytes, LOCK_NAME, TOKEN_ENV, MAX_WAIT_MS, YOUNG_MS, DEFAULT_SLOTS, MAX_SLOTS, NON_GIT_TREE, DISK_WARN_BYTES, DISK_REFUSE_BYTES };
+module.exports = { workPlace, startedWork, recordStarted, describeHolder: describe, status, statusReport, gamesIn, readProcesses, holdLimitMs, PAUSE_MAX_MS, runCli,IDLE_WINDOW_MS, IDLE_CPU_S, IDLE_CHECK_MS, idleSampleTree, seatMountUrl, postBoardVia, reportIdle, HOLD_NAME, HOLD_MAX_MS, runCli, acquire, hold, cpuMask, spreadMask, coreMasks, applyCap, profile, pidAlive, pidGone, processIdentity, sameHolder, START_TOLERANCE_MS, IDENTITY_RECHECK_MS, slotCount, slotFile, resolveTree, checkDisk, writePaths, freeBytes, LOCK_NAME, TOKEN_ENV, MAX_WAIT_MS, YOUNG_MS, DEFAULT_SLOTS, MAX_SLOTS, NON_GIT_TREE, DISK_WARN_BYTES, DISK_REFUSE_BYTES };
 
 // D663: `node heavy-run.js --run [--exclusive] --cmd "<what>" -- <program> [args...]` runs one program under the lock (and the hold, with --exclusive) and exits
 // with its code. For a run that is not node (a Blender bake, a game run over 10 s, a timing session's own binary): GATES.md, "The heavy-run lock".

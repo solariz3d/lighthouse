@@ -347,7 +347,7 @@ every seat's writes, not only the run's.
 
 **A refusal looks like:** `heavy-run: refusing to start: <drive> has 12.3 GB free, under the 20 GB floor; …`.
 
-**How to answer it:** free space on that drive (`node consonance/tools/janitor.js` lists what it would remove, and removes nothing
+**How to answer it:** free space on that drive (`node consonance/tools/janitor.js` lists what it would remove or move, and does nothing
 without `--apply`), or, for a wait, let the holder finish or ask that seat.
 
 **To change it:** `CONSONANCE_HEAVY_WAIT_MS` sets the wait. The disk floor is `DISK_REFUSE_BYTES` in `consonance/tools/heavy-run.js`;
@@ -779,6 +779,21 @@ They live in the seats' briefs:
   delivered or accepted), shows the ringing seat its open laps
   (with the dry `scratch.js seal` command) and those of its letter's folders with no LAP.json that were written in the last 24 h (with the
   `scratch.js lap` command that adopts one); older ones are the janitor's (g) list. Nothing recent and nothing open is silence. It never blocks. Each note is a row in `<data>/seal-reminder.jsonl`, the week's record that decides whether it becomes a gate.
+- **Finished work goes to the archive drive by itself** (D841): the nightly `janitor.js --apply` moves a seat's build folder (`<scratch>/.build/<seat>`)
+  with no write for 2 days, or a lap's folder with none for 3, to `archive_dir`; never one a checkout git still knows stands in. It uses the seal above in its whole mode: every file is copied and
+  compared by sha256 before the original goes. **To keep a folder where it is:** name it in your carry (`exo_memory/pinned/<letter>.md`), or
+  `node consonance/tools/scratch.js hold <folder> <reason>`. **To get one back:** its place is in `<data>/janitor.jsonl` (`archived`), then
+  `node consonance/tools/scratch.js unseal <where it went> <where it stood> --apply`. Under 60 GB free on the scratch drive, the same file gets a
+  `low_disk` line, once a day at most.
+- **A worktree only for a hand-back** (D849): `node consonance/tools/scratch.js rec <folder> <branch> <base>` makes it in the scratch root without the evidence
+  folders, about 0.2 GB in place of 0.8. Its commits are whole. Evidence of your own goes in with `git add --sparse <path>`.
+- **C: empties itself every night** (D849). With the scratch root in `worktrees_dirs`, a worktree there that is landed, clean, pushed, idle for a day and used by
+  nobody is removed by git, never forced, its branch kept. **The first night does not run blind:** nothing under the scratch root goes, and nothing is moved,
+  until `janitor.js --rehearse` has written `<data>/janitor-rehearsal.json` (what goes, where to, how much, what stays and why) and whoever read it has said
+  `janitor.js --read <who>`. A heavy-run lock now records the folder its run was started in and the paths it was given, so it keeps those and nothing else; one
+  that says nothing, or a timing hold, is waited for, 20 minutes at most. **Did it work?** Its line in `<data>/janitor.jsonl`: `free_gb` after each run, and
+  `did_nothing` with the reason (the task's result is then 3). **To undo a night:** a worktree by `git worktree add <removed_worktree> <branch, or head where it has none>` from its line, a
+  moved folder by `unseal`, as above. **To stop it at once:** delete `<data>/janitor-read.json`.
 - **The bench before the script**: `bench-cue.js`, a PostToolUse note on Write, Bash and PowerShell. A new script in a scratch folder outside every git
   worktree shows the seat that wrote it the nearest benches on the shelf (`consonance/benches/`), or that none fits and to make one. Once a folder a
   session. It never blocks. Each note, and each fault, is a row in `<data>/bench-cue.jsonl`.
