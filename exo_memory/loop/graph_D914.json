@@ -6,18 +6,18 @@
  },
  "nodes": [
   {
-   "id": "start",
-   "pane": "B",
-   "packet": "exo_memory/loop/packet_d914_start_2026-12-26.md",
-   "handback": "exo_memory/handback/p-d914-start-B_2026-12-26.md",
+   "id": "back",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d914_back_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d914-back-O_2026-12-26.md",
    "allow": [
     "app/home/world/**/*.js",
     "app/test/*.js",
     "MAP.md",
     "CHANGELOG.md",
     "exo_memory/handback/*.md",
-    "exo_memory/map/B.md",
-    "exo_memory/pinned/B.md",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md",
     "consonance/benches/world/**/*.js",
     "consonance/benches/world/**/*.json",
     "app/home/**/*.js",
@@ -35,8 +35,9 @@
     "tools/blender/**/*.py",
     "app/home/**/*.js",
     "app/test/**/*.js",
-    "tools/**/*.cjs",
-    "src-tauri/src/**/*.rs"
+    "src-tauri/src/**/*.rs",
+    "src-tauri/Cargo.toml",
+    "src-tauri/Cargo.lock"
    ],
    "tests": []
   }
