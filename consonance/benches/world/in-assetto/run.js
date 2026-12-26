@@ -19,7 +19,7 @@ function findGame() {
   const at = roots.map((r) => path.join(r, 'steamapps', 'common', 'assettocorsa')).find((d) => fs.existsSync(path.join(d, 'acs.exe'))); if (!at) throw V.refuse('the game was not found through Steam; say --game <its folder>'); return at;
 }
 /** the settings of one visit, looked through */
-const specOf = (i) => ({ track: path.resolve(i.track), stops: stopsOf(i.stops), hour: number(i.hour, 'hour', 0, 24), car: i.car, skin: i.skin, weather: i.weather, far: number(i.far, 'far', 100, 100000), settle: number(i.settle, 'settle', 0, 60), watch: number(i.watch, 'watch', 0.1, 60), loadLimit: number(i['load-limit'], 'load-limit', 1, 1800), tourLimit: number(i['tour-limit'], 'tour-limit', 21, 1800) });
+const specOf = (i) => ({ track: path.resolve(i.track), stops: stopsOf(i.stops), hour: number(i.hour, 'hour', 0, 24), car: i.car, skin: i.skin, weather: i.weather, far: number(i.far, 'far', 100, 100000), settle: number(i.settle, 'settle', 0, 60), watch: number(i.watch, 'watch', 0.1, 60), loadLimit: number(i['load-limit'], 'load-limit', 1, 1800), tourLimit: number(i['tour-limit'], 'tour-limit', 21, 1800), twice: yes(i.twice, 'twice') });
 async function run({ inputs: i, out, log }) {
   const visits = i.visits || path.join(scratch.scratchRoot(), 'in-assetto-visits'); fs.mkdirSync(visits, { recursive: true });   // not in the station: a reset would clear the copies of his files
   if (yes(i['put-back'], 'put-back')) return (await V.endEarlier(visits, log)) ? 0 : 1;

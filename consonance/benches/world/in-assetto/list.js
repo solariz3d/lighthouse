@@ -6,12 +6,12 @@
 const fs = require('fs'), path = require('path');
 const V = require('./visit.js'), { pageOf } = require('./page.js');
 const MENU = 15, PICTURE = 3, TREMBLE = 3, QUICK = 40, TRIES = 3, CLOSE = 20, KEEP = 15, COPY = 120e6, COPY_SLOW = 50e6, MOST_MIN = 85;   // seconds, bytes a second. A hold on the machine lapses after 90 minutes
-const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', 'weather', 'far', 'settle', 'watch', 'load-limit', 'tour-limit'];
+const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', 'weather', 'far', 'settle', 'watch', 'load-limit', 'tour-limit', 'twice'];
 
 /** the tour, by what each stop waits for; it goes by the clock, so slow frames hardly lengthen it */
 const tourOf = (s) => MENU + s.stops.reduce((n, x) => n + (x.car ? 2 * s.settle + TREMBLE : s.settle) + s.watch + PICTURE, 0);
 /** { copy, tour, least, most } in seconds: least has no loading in it, for nobody knows that beforehand; most is every limit reached */
-function timeOf(s) { const tour = tourOf(s), least = KEEP + s.bytes / COPY + tour + CLOSE / 2; return { copy: s.bytes / COPY, tour, least, most: KEEP + s.bytes / COPY_SLOW + (TRIES - 1) * QUICK + s.loadLimit + s.tourLimit + CLOSE }; }
+function timeOf(s) { const tour = tourOf(s), first = s.twice ? tourOf({ ...s, stops: s.stops.slice(0, 1) }) : 0, again = s.twice ? 2 : 1, least = KEEP + s.bytes / COPY + tour + first + again * CLOSE / 2; return { copy: s.bytes / COPY, tour: tour + first, least, loads: again, most: KEEP + s.bytes / COPY_SLOW + again * ((TRIES - 1) * QUICK + s.loadLimit + CLOSE) + s.tourLimit + (s.twice ? first + 60 : 0) }; }
 
 /** reads the list; what is wrong with the list itself stops all, what is wrong with one folder is written down with that part and costs no other its turn */
 function partsOf(file, specOf) {
@@ -21,7 +21,7 @@ function partsOf(file, specOf) {
     const odd = Object.keys(p).filter((k) => !OWN.includes(k)); if (odd.length) throw V.refuse(p.name + ': not a setting of a part: ' + odd.join(', '));
     if (p['unless-opened'] !== undefined && !names.has(p['unless-opened'])) throw V.refuse(p.name + ': unless-opened names a part that comes before it; got ' + p['unless-opened']); names.add(p.name);
     const part = { name: p.name, unless: p['unless-opened'] || null, spec: null, time: null, state: 'waiting', why: null };
-    try { if (!p.track || !p.stops) throw V.refuse('it says no track or no stops'); const s = specOf({ ...p, track: path.resolve(from, p.track), stops: path.resolve(from, p.stops) }); s.bytes = V.trackOf(s.track).bytes; if (!p['tour-limit']) s.tourLimit = Math.ceil(tourOf(s) * 1.5 + 30); part.spec = s; part.time = timeOf(s); if (part.time.tour > s.tourLimit - 20) throw V.refuse(`its tour takes ${Math.ceil(part.time.tour)} s, more than its tour-limit leaves`); }
+    try { if (!p.track || !p.stops) throw V.refuse('it says no track or no stops'); const s = specOf({ ...p, track: path.resolve(from, p.track), stops: path.resolve(from, p.stops) }); s.bytes = V.trackOf(s.track).bytes; if (!p['tour-limit']) s.tourLimit = Math.ceil(tourOf(s) * 1.5 + 30); part.spec = s; part.time = timeOf(s); if (tourOf(s) > s.tourLimit - 20) throw V.refuse(`its tour takes ${Math.ceil(tourOf(s))} s, more than its tour-limit leaves`); }
     catch (e) { if (!e.refused && !(e instanceof SyntaxError) && !e.code) throw e; part.state = 'not opened'; part.why = e.message; part.spec = null; }
     return part;
   });
@@ -31,7 +31,7 @@ const min = (s) => Math.ceil(s / 60) + ' min';
 function totalOf(parts) {
   const on = parts.filter((p) => p.spec), sum = (l, k) => l.reduce((n, p) => n + p.time[k], 0); let most = sum(on.filter((p) => !p.unless), 'most');
   for (const name of new Set(on.map((p) => p.unless).filter(Boolean))) { const first = on.find((p) => p.name === name); most += Math.max(0, sum(on.filter((p) => p.unless === name), 'most') - (first ? first.spec.tourLimit : 0)); }
-  return { least: sum(on.filter((p) => !p.unless), 'least'), most, loads: on.filter((p) => !p.unless).length };
+  return { least: sum(on.filter((p) => !p.unless), 'least'), most, loads: on.filter((p) => !p.unless).reduce((n, p) => n + (p.time.loads || 1), 0) };
 }
 function planOf(parts, limit) {
   const t = totalOf(parts), n = (v) => String(Math.round(v)).padStart(6);
@@ -50,7 +50,7 @@ async function runList({ parts, limit, out, sheet, log, one, now = Date.now }) {
     if (!p.spec) { log(`\n${p.name}: not opened: ${p.why}`); continue; } const before = p.unless && parts.find((x) => x.name === p.unless);
     if (halt) { p.state = 'not opened'; p.why = halt; continue; } if (before && before.opened) { p.state = 'not needed'; p.why = before.name + ' opened'; log(`\n${p.name}: not needed, ${p.why}`); write(); continue; }
     log(`\n=== ${p.name}`); const folder = path.join(out, p.name); fs.mkdirSync(folder, { recursive: true });
-    try { const { r, ok, telling } = await one(p.spec, folder, { deadline: end }), run = r.runs[r.runs.length - 1]; p.state = run ? STATE[run.how] : 'gone through without the game'; p.ok = ok; p.telling = telling; p.opened = !!run && run.load !== null; p.run = run || null; p.back = r.back;
+    try { const { r, ok, telling } = await one(p.spec, folder, { deadline: end }), run = r.runs[r.runs.length - 1]; p.state = run ? STATE[run.how] : 'gone through without the game'; p.ok = ok; p.telling = telling; p.opened = !!run && run.load !== null; p.run = run || null; p.first = r.first || null; p.back = r.back;
       if (!r.back.ok) halt = 'after ' + p.name + ' not every file was back'; else if (run && run.how === 'byhand') halt = 'the game was closed by hand'; else if (run && run.how === 'late') halt = 'the visit\'s time was over'; }
     catch (e) { p.state = 'not opened'; p.why = e.message; p.back = e.back || null; p.ok = false; log(p.name + ': ' + e.message); if (e.all) halt = e.message; else if (e.back && !e.back.ok) halt = 'after ' + p.name + ' not every file was back'; }
     write();
