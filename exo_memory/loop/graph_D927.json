@@ -13,6 +13,7 @@
     "app/home/world/**/*.js",
     "app/test/*.js",
     "consonance/src-tauri/src/MAP.md",
+    "consonance/state-manifest.json",
     "CHANGELOG.md",
     "exo_memory/handback/*.md",
     "exo_memory/map/A.md",
