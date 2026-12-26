@@ -1,0 +1,47 @@
+{
+ "lap": "D887",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "a2ce8f1fc9145a07dda8829a50497fe03a376faa",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "floor",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d887_floor_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d887-floor-E_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
