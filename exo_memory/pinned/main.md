@@ -31,15 +31,15 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-25 07:06 L (the close; the handoff is loop/handoff_chair_2026-12-25-L.md)
-- **Third build installed on L 06:55 and on GitHub:** T-180 main f295b6dd. **The whole suite has not run on it** (memory ran out twice on L): D's first run, alone on the machine.
-- **For D, in this order:** loop/list_for_D_2026-12-25-L.md (the librarian's), its first paragraph first; loop/bundle_l406_2026-12-25.md is the pack: every branch and scratch folder.
-- **From 16:00 four builders by craft** (loop/crafts_four_builders_2026-12-25.md): Bravo roads, Charlie shapes and town, Alpha land and mechanics, Echo speed. Oscar and Papa on the bench; the Well is theirs.
-- **Waits for his word:** the whole south rim with both bridges (asked 06:58), tunnel or cut at 6; where he stops on the north rim; the ragged sand edge of every road.
-- The town: his bar is the photograph (07:03, change_l406_town_detail). First the saloon, one front, shown to him.
-- His ideas of 07:12 to 07:23, for D, drawings or clips first: a ground of its own in each place, blended; the protos' small second hub, the camera flying past the cars (loop/idea_*_2026-12-25.md).
-- L408 (A's checker for the new cars) stays open; `a-l406-limits` is UNFINISHED, never merged as it is.
-- Assetto step 2 is D's, on his word that he is away; the game open once also settles Modern and Active (p-l406-carlist).
+## State, 12-25 17:30 D
+- **Installed on D 17:14: T-180 main f3633a17** (LIB's all-clear 17:28); lighthouse main d79ba05c1 pushed. Owed: the whole suite on it, when LIB says he is away.
+- **Next build, cut from f3633a17:** D853 (`a-d853-far` b390acbb, green) first, then what is handed on. After a join, parse every changed module: git joined one import twice and the page did not open.
+- **Running:** D852 paint (C, with LIB's weave update) and page (B); D849 the C: drive (B: a new rehearsal list goes to LIB before any delete; Harmonia puts the line in `~/.consonance.json` at landing); D854 the first opening and half speed for 80 s (E); D855 fountain jets, then the dust sheet for his eye (A; `a-d855-dust` never lands before he picks).
+- **His marks:** 360 a second in the hub (2.77 ms; it is about 3.8), open within 5 to 10 s (9.5 second, 13 first, plus 1 from the click), no popping, clean finished lines on every object.
+- **Waits for him:** bridge 9 (D840, 5850e47f), yes or no, sheet `c-d840-out/gap.jpg`; tunnel or cut at bridge 6; the wind and the popping by his ear and eye.
+- **The next bake holds:** bridge 9's two notches (up to 45 m) if yes, the three teeth at "up to the corner", hub-network's old reds (9.3 % slope, two town turns, flat ground on roads).
+- **Not ordered:** roadside-index view cost, benches join `r-d828-benches-join`, dam windows `c-d834-dam-windows`, caustics (after the frames), heavy-run holding by itself while his hub is open.
+- When a landing waits, no timing holds from others: ring the holder, a board post is not read in time.
 
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The curved ramp: in D792. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
