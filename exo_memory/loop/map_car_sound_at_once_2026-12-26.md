@@ -23,3 +23,18 @@ What he will see: Start vehicle, and it cranks. "Fetching its sound" is not seen
 TIER: check it. seen at once: yes; cheap to undo: yes
 FILES: app/home/world/sound/{voice,hand,vorbis,cars,bank-worker}.js · app/home/world/world.js (bankPiece)
 **Wrong if** he clicks Start on the car on show and waits, once; or the turning car stops while a voice is made ready; or a car sounds another way than before.
+
+---
+# The Fumee, apart from the above: less vacuum cleaner
+
+**HIS, 13:57:** "also i like the fumee attempt for the sound, but it sounds too much like a vacuum lolll". So the idea stands (electric, his of 12-25 10:15: "the fummeee is like electric"); the character does not.
+
+**Checked, `sound/made.js` `electricVoice`:** four layers: a hum, a whine, a rush of air (`rush(250, 2600)`) that climbs to full at the top, and a thin steady tone at 5,200 Hz. One motor with broad air noise that grows with the revs is what a vacuum cleaner is. The start is one smooth climb of 1.1 s, as a vacuum's.
+**Checked, its own words:** "twin KaraSugoi gas turbines", torque only, no thrust, through variable-vane torque converters to the front and the rear wheels.
+
+- **The real thing first:** listen to and measure recordings of electric race cars from outside (Formula E, the VW ID.R, a Rimac) before a number is set. How loud each part stands to the others is a guess in the file today.
+- My lean, from the code and not by ear: the rush nearly out, and only under load; two shafts a little apart, front and rear, so it has a beat and a body; the gears' whine that dives and climbs with the foot, sharp at the front; a low push one feels as the foot goes down; a falling tone as it lifts.
+- To him: the bench `world/car-voices`, one page, today's beside two new ones, start, rev, lift. He picks by ear.
+- FILES: app/home/world/sound/made.js · start.js (its climb only)
+- TIER: just do it. seen at once: yes; cheap to undo: yes
+- **Wrong if** he says vacuum again; or it now sounds like a jet or like a piston car.
