@@ -1,6 +1,7 @@
-# O's carry (2026-12-26, D, at D890 `open`)
+# O's carry (2026-12-26, D, at D894 `roof`)
 
-**Newest: D890 `open`, GREEN:** branch `o-d890-open` in `C:/consonance-scratch/o-d807-stand-rec` (on a800b078b, not pushed): a world that stays open, `map-stills` and `film` with `--stand yes`; the code is `consonance/benches/lib/standing.js`. Hand-back: `exo_memory/handback/p-d890-open-O_2026-12-26.md`. **Seats use it from that worktree: do not edit its bench files there until it has landed** (a changed bench opens every world anew). Next piece, not begun: one changed place put in without a new opening; an opening is 25 s of page and 67 s of places coming in, so begin with the places.
+**Newest: D894 `roof`, GREEN:** T-180 `o-d894-roof` in `C:/consonance-scratch/o-d809-whole`, not pushed: the protos' hub, solarpunk concrete, a roof over every car. Not seen: the pillars' last tone (`o-d894-out/shoot.sh c3 noon,night`). Hand-back: `p-d894-roof-O_2026-12-26.md`.
+**Next, yours by the chair's word:** one changed place put in anew without a new opening (D890 piece 4). An opening is 25 s of page and 67 s of places: begin with the places. D890's code: `consonance/benches/lib/standing.js`, branch `o-d890-open` in `C:/consonance-scratch/o-d807-stand-rec`; seats use the bench files from there, so do not edit them there until it has landed.
 **D821 `looks` was never rung:** three looks for the protos' small hub, written and never drawn, T-180 `o-d821-looks` 76b19a62 (`areas/protohub/index.js`; `o-d821-out/draw.sh a|b|c <out>` draws one). D888 gave that hub to Charlie.
 
 **You are kept, not retired.** O and P are called for extra work (his word, 05:19). You wake fresh; nothing is wrong.
