@@ -5,8 +5,8 @@
  *   putBack(store)       -> { restored, moved, bad }: changed and lost files come back byte for byte with their old time, files that are new are MOVED to store/new
  *                           (never deleted), and then everything is read again: `bad` is what still differs. It can be run twice, and after a stop half way
  *
- * places: [{ name, dir, light: [folder names] }]. A file is held in full (sum and copy) unless it lies in a light folder or is over BIG: of a light one only the size
- * and the time are looked at, it is never read, and a second name for it (a hard link) is kept where the disk allows, so a lost one can still come back. */
+ * places: [{ name, dir, light: [folder names], whole }]. A file is held in full (sum and copy) unless it lies in a light folder or is over BIG: of a light one only the size
+ * and the time are looked at (a place marked `whole` has none for their size: the game rewrites its cache), it is never read, and a second name for it (a hard link) is kept where the disk allows, so a lost one can still come back. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const BIG = 8 * 1024 * 1024, NOTE = 'kept.json';
 const sumOf = (data) => crypto.createHash('sha256').update(data).digest('hex');
@@ -16,7 +16,7 @@ function walk(dir) {
   const files = [], dirs = [], go = (rel) => { for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) { const r = rel ? rel + '/' + e.name : e.name; if (e.isSymbolicLink()) continue; if (e.isDirectory()) { dirs.push(r); go(r); } else if (e.isFile()) files.push(r); } };
   if (fs.existsSync(dir)) go(''); return { files, dirs };
 }
-const isLight = (place, rel, size) => size > BIG || (place.light || []).some((d) => rel.toLowerCase().startsWith(d.toLowerCase() + '/'));
+const isLight = (place, rel, size) => (size > BIG && !place.whole) || (place.light || []).some((d) => rel.toLowerCase().startsWith(d.toLowerCase() + '/'));
 const lookAt = (file) => { const s = fs.statSync(file); return { size: s.size, time: s.mtimeMs }; };
 const held = (store, place, rel) => path.join(store, 'held', place.name, rel);
 
@@ -63,6 +63,9 @@ function putBack(store) {
   return { restored, moved, failed, bad: differs(note).map((d) => d.place + '/' + d.rel + ' is ' + d.what), files: note.places.reduce((n, p) => n + Object.keys(p.files).length, 0), read: note.places.reduce((n, p) => n + Object.values(p.files).filter((r) => r.sum).length, 0) };
 }
 
+/** the big copies are let go once every file is known to be back; the small ones stay */
+function letGo(store) { for (const p of JSON.parse(fs.readFileSync(path.join(store, NOTE), 'utf8')).places) for (const [rel, row] of Object.entries(p.files)) if (row.sum && row.size > BIG) fs.rmSync(path.join(store, 'held', p.name, rel), { force: true }); }
+
 /** the files under dir that carry a time from `since` on, outside the folders in `but`: only names and times are read. Many folders at once, for a game holds many */
 async function writtenSince(dir, since, but = []) {
   const out = [], skip = but.map((p) => path.resolve(p).toLowerCase()), waiting = [path.resolve(dir)]; let seen = 0;
@@ -70,4 +73,4 @@ async function writtenSince(dir, since, but = []) {
     await Promise.all(list.map(async (e) => { const p = path.join(d, e.name); if (e.isSymbolicLink() || skip.includes(p.toLowerCase())) return; if (e.isDirectory()) { waiting.push(p); return; } let s; try { s = await fs.promises.stat(p); } catch (x) { if (x.code === 'ENOENT') return; throw x; } seen++; if (s.mtimeMs >= since) out.push(p); })); };
   while (waiting.length) await Promise.all(waiting.splice(0, 32).map(one)); return { files: out.sort(), seen };
 }
-module.exports = { keep, putBack, differs, writtenSince, walk, sumOf, BIG };
+module.exports = { keep, putBack, letGo, differs, writtenSince, walk, sumOf, BIG };

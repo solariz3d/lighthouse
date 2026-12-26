@@ -1,0 +1,7 @@
+{ "parts": [
+  { "name": "whole-world", "track": "C:/consonance-scratch/p-d896-out/t180b_all_world", "stops": "C:/consonance-scratch/p-d896-out/stops_all.json", "hour": 12, "load-limit": 600 },
+  { "name": "land-only", "track": "C:/consonance-scratch/p-d896-out/t180b_whole_world", "stops": "C:/consonance-scratch/p-d896-out/stops.json", "hour": 12, "load-limit": 360, "unless-opened": "whole-world" },
+  { "name": "look-noon", "track": "C:/consonance-scratch/a-d901-out/t9/t180b_look_trial", "stops": "C:/consonance-scratch/a-d901-out/t9/stops.json", "hour": 12, "load-limit": 240 },
+  { "name": "look-night", "track": "C:/consonance-scratch/a-d901-out/t9/t180b_look_trial", "stops": "C:/consonance-scratch/a-d901-out/t9/stops.json", "hour": 22, "load-limit": 240 },
+  { "name": "own-scene", "track": "C:/consonance-scratch/a-d903-out/view/t180b_own_lap", "stops": "C:/consonance-scratch/a-d903-out/view/stops.json", "hour": 12, "load-limit": 180 }
+] }

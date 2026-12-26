@@ -20,8 +20,13 @@ async function go(m, how, more = {}) {
   Object.assign(process.env, { PRETEND: how, PRETEND_DOCS: m.docs, NODE_OPTIONS: '--require ' + JSON.stringify(path.join(__dirname, 'pretend.js').replace(/\\/g, '/')), CONSONANCE_PROC_LIST: m.procs }); const said = []; fs.mkdirSync(m.out, { recursive: true });
   const exit = await run({ inputs: { ...m.inputs, ...more }, out: m.out, log: (t) => said.push(t) }); return { exit, said: said.join('\n') };
 }
+/** more folders beside the first, and a list of them: parts as in the list, each with its track made up */
+function listOf(m, parts) {
+  for (const p of parts) { const d = path.join(m.top, p.track); w(path.join(d, 'models.ini'), '[MODEL_0]\nFILE=a.kn5\n'); w(path.join(d, 'a.kn5'), 'k'); w(path.join(d, 'data/surfaces.ini'), ''); w(path.join(d, 'ui/ui_track.json'), '{}'); }
+  const f = path.join(m.top, 'list.json'); w(f, JSON.stringify({ parts: parts.map((p) => ({ stops: 'stops.json', ...p })) })); return { list: f, track: undefined, stops: undefined, settle: '1', watch: '1' };
+}
 const allBack = (m) => { assert.deepStrictEqual(picture(m.game), m.before.game); assert.deepStrictEqual(picture(m.docs), m.before.docs); assert.ok(!fs.existsSync(path.join(m.game, 'content/tracks/t180b_world'))); };
 const ours = async (m) => (await running(STAND_IN)).filter((r) => r.file.toLowerCase().startsWith(m.game.toLowerCase()));
 /** another program of the same name, as if he had opened it */
 const hisGame = (m) => spawn(path.join(m.game, STAND_IN), ['-e', 'setInterval(()=>{},1000)'], { stdio: 'ignore', env: { ...process.env, NODE_OPTIONS: '' } });
-module.exports = { w, world, go, allBack, ours, hisGame };
+module.exports = { w, world, listOf, go, allBack, ours, hisGame };

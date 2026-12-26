@@ -11,7 +11,7 @@ const lua = (v) => {
 };
 const MANIFEST = `[ABOUT]\nNAME = Visit\nVERSION = 1\nDESCRIPTION = Takes pictures and frame times of one track, then closes the game. Put in for one visit and taken out after it.\n\n[CORE]\nLAZY = NONE\n\n[WINDOW_...]\nID = main\nNAME = Visit\nFUNCTION_MAIN = windowMain\nSIZE = 200, 60\n`;
 
-/** tour: { stops, settle, watch, limit } in seconds. The frame times are read off the clock, not off what the game says of itself */
+/** tour: { stops, settle, watch, limit } in seconds, hour of the day. The frame times are read off the clock, not off what the game says of itself */
 const script = (tour) => `local TOUR = ${lua(tour)}
 local OUT = ac.dirname() .. '/out/'
 local sim, clock = ac.getSim(), os.preciseClock
@@ -43,11 +43,14 @@ local function tremble(s)
   local car = ac.getCar(0); return { rms = math.sqrt(sum / math.max(n, 1)), most = most, frames = n, kmh = car.speedKmh, at = { car.position.x, car.position.y, car.position.z } }
 end
 
+-- straight down there is no up left in the sky: the way it leans is the top of the picture
+local function up(d) if math.abs(d.y) < 0.995 then return vec3(0, 1, 0) end; local h = vec3(d.x, 0, d.z); if d.x == 0 and d.z == 0 then return vec3(0, 0, -1) end; h:normalize(); return h end
+
 local function look(stop)
   if not stop.eye then if cam then cam:dispose(); cam = nil end; ac.setAppsHidden(true); return end
   if not cam then local err; cam, err = ac.grabCamera('visit'); if not cam then note('no camera: ' .. tostring(err)); return end; cam.ownShare = 1 end
   local e, l = v3(stop.eye), v3(stop.look); local d = l - e; d:normalize()
-  cam.transform.position = e; cam.transform.look = d; cam.transform.up = vec3(0, 1, 0); cam.fov = stop.fov or 60; cam.dofFactor = 0
+  cam.transform.position = e; cam.transform.look = d; cam.transform.up = up(d); cam.fov = stop.fov or 60; cam.dofFactor = 0
 end
 
 local function picture(stop)
@@ -81,6 +84,13 @@ local function finish(why)
   save('done.json', R); try('close', function() ac.shutdownAssettoCorsa() end)
 end
 
+-- the hour the game really has, and its sun; a game that did not take the hour is moved to it once
+local function hour()
+  local function off() local d = (TOUR.hour - sim.timeTotalSeconds / 3600) % 24; return d > 12 and d - 24 or d end
+  if math.abs(off()) > 0.25 then R.moved = ac.setWeatherTimeOffset(off() * 3600, true) and true or false; wait(3) end
+  local l = sim.lightDirection; R.hour = sim.timeTotalSeconds / 3600; R.light = { l.x, l.y, l.z }; R.day = sim.dayOfYear; R.patchWeather = sim.isWeatherFXActive
+end
+
 local run = coroutine.create(function()
   repeat coroutine.yield() until sim.frame > 2
   save('started.json', { frame = sim.frame })
@@ -88,6 +98,7 @@ local run = coroutine.create(function()
   local t = clock(); while sim.isInMainMenu and clock() - t < 30 do ac.tryToStart(true); wait(1) end
   if sim.isInMainMenu then note('the game stayed in the pits menu') end
   try('far', function() ac.overrideCameraClipPlanes(nil, TOUR.far) end)
+  try('hour', hour)
   for _, stop in ipairs(TOUR.stops) do if clock() - born > TOUR.limit then return 'out of time before ' .. stop.name end; visit(stop) end
   return 'whole'
 end)
