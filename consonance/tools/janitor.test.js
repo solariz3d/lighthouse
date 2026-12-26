@@ -65,6 +65,24 @@ test('(a) an old room temp folder is deleted, a young one kept, a stranger\'s an
   } finally { scratch.rm(s.root); }
 });
 
+test('(a) the profile of a browser that ended is deleted after three hours; one a browser has open, a fresh one and any other browser folder are kept', () => {
+  const s = sandbox();
+  try {
+    const at = (n) => path.join(s.tmp, n), HOUR = 1 / 24;
+    const ended = at('puppeteer_dev_chrome_profile-AbC123'), open = at('puppeteer_dev_chrome_profile-OpEn12'), fresh = at('puppeteer_dev_chrome_profile-FrEsh1'), reopened = at('puppeteer_dev_chrome_profile-ReOpn1'), his = at('chrome_BITS_1234_AbC123');
+    for (const d of [ended, open, fresh, reopened, his]) put(path.join(d, 'Default', 'Cookies'));
+    put(path.join(open, 'lockfile'), '');
+    age(ended, 4 * HOUR); age(open, 30); age(fresh, 2 * HOUR); age(reopened, 4 * HOUR); age(his, 30);
+    const p = J.plan(s.opts());
+    assert.deepEqual(paths(p.classes.a), [ended, reopened].sort());
+    assert.deepEqual(p.kept.a['a browser has it open'], [open]);
+    put(path.join(reopened, 'lockfile'), ''); age(reopened, 4 * HOUR);   // opened between the plan and the act
+    J.apply(p, s.opts());
+    assert.equal(fs.existsSync(ended), false);
+    for (const d of [open, fresh, reopened, his]) assert.equal(fs.existsSync(path.join(d, 'Default', 'Cookies')), true, d);
+  } finally { scratch.rm(s.root); }
+});
+
 test('(a) a folder whose top is old but which holds a fresh file is kept (age is the NEWEST thing inside)', () => {
   const s = sandbox();
   try {
@@ -1423,12 +1441,12 @@ const filesOf = (d) => { const out = {}; const go = (x) => { for (const e of fs.
 function archiveBox(extra = {}) {
   const s = sandbox(); fs.mkdirSync(s.arch);
   s.build = target(path.join(s.scr, '.build', 'Q'));
-  s.lap = path.join(s.scr, 'q-d1-out'); put(path.join(s.lap, 'run.log'), 'the figures'); put(path.join(s.lap, 'node_modules', 'x', 'i.js'), 'x'); target(path.join(s.lap, 'target')); fs.mkdirSync(path.join(s.lap, 'empty'));
+  s.lap = path.join(s.scr, 'q-d1-lap'); put(path.join(s.lap, 'run.log'), 'the figures'); put(path.join(s.lap, 'node_modules', 'x', 'i.js'), 'x'); target(path.join(s.lap, 'target')); fs.mkdirSync(path.join(s.lap, 'empty'));
   s.o = (x = {}) => s.opts({ free: () => 1e13, ...extra, ...x });
   age(s.build, 4); age(s.lap, 8);
   return s;
 }
-const inArchive = (s) => ({ build: path.join(s.arch, '2026-10-10-build-folders', 'Q'), lap: path.join(s.laps, 'q-d1-out') });
+const inArchive = (s) => ({ build: path.join(s.arch, '2026-10-10-build-folders', 'Q'), lap: path.join(s.laps, 'q-d1-lap') });
 const sealedFiles = (d) => { const f = filesOf(d); delete f['SEAL.json']; return f; };
 const whyKept = (p, d) => Object.entries(p.archiveKept).filter(([, xs]) => xs.some((x) => x.path === d)).map(([w]) => w).join();
 
@@ -1439,10 +1457,10 @@ test('archive: an idle build folder and a finished lap folder are moved whole, b
     fs.chmodSync(path.join(s.lap, 'run.log'), 0o444);
     const r = await J.archive(J.plan(s.o()), s.o());
     assert.deepEqual([r.errors, r.skipped, r.n], [[], [], 2]);
-    assert.deepEqual([fs.existsSync(s.build), fs.existsSync(s.lap)], [false, false]);
+    assert.equal(fs.existsSync(s.build), false); assert.ok(fs.lstatSync(s.lap).isSymbolicLink(), 'a junction stays at the old path');
     assert.deepEqual({ build: sealedFiles(to.build), lap: sealedFiles(to.lap) }, was);
     assert.ok(fs.existsSync(path.join(to.lap, 'empty')));
-    assert.deepEqual(ledger(s).map((l) => Object.keys(l)[1] + ' ' + path.basename(l.archiving || l.archived)), ['archiving q-d1-out', 'archived q-d1-out', 'archiving Q', 'archived Q']);
+    assert.deepEqual(ledger(s).map((l) => Object.keys(l)[1] + ' ' + path.basename(l.archiving || l.archived)), ['archiving q-d1-lap', 'archived q-d1-lap', 'archiving Q', 'archived Q']);
   } finally { scratch.rm(s.root); }
 });
 
@@ -1472,7 +1490,7 @@ test('archive: a folder that is no lap\'s stays: benches, .store, and a name wit
 
 for (const [what, spoil, why] of [
   ['a lap somebody works in', (s) => ({ paneText: () => `ls ${s.lap}/run.log` }), /live pane/],
-  ['a lap a carry names', (s) => { put(path.join(s.exo, 'pinned', 'Q.md'), 'His ear has not judged it: `C:/x/q-d1-out/index.html`.'); }, /carry/],
+  ['a lap a carry names', (s) => { put(path.join(s.exo, 'pinned', 'Q.md'), 'His ear has not judged it: `C:/x/q-d1-lap/index.html`.'); }, /carry/],
   ['a lap a heavy-run lock is held in', (s) => { put(path.join(s.data, 'heavy-run.lock'), JSON.stringify({ pid: 1, tree: s.lap, token: 't' })); }, /lock/],
   ['a lap on hold', (s) => { scratch.hold(s.lap, 'evidence'); age(s.lap, 8); }, /hold/],
   ['a lap with a link inside', (s) => { fs.symlinkSync(s.exo, path.join(s.lap, 'l'), 'junction'); }, /link/],
@@ -1553,9 +1571,9 @@ test('archive: a build output written while the folder is being copied keeps it'
 test('archive: a second folder of a name that went before goes beside it, and neither is lost', async () => {
   const s = archiveBox();
   try {
-    await J.archive(J.plan(s.o()), s.o()); put(path.join(s.lap, 'run.log'), 'the second'); age(s.lap, 8);
+    await J.archive(J.plan(s.o()), s.o()); fs.rmdirSync(s.lap); put(path.join(s.lap, 'run.log'), 'the second'); age(s.lap, 8);
     await J.archive(J.plan(s.o()), s.o());
-    assert.deepEqual([fs.readFileSync(path.join(s.laps, 'q-d1-out', 'run.log'), 'utf8'), fs.readFileSync(path.join(s.laps, 'q-d1-out~2', 'run.log'), 'utf8')], ['the figures', 'the second']);
+    assert.deepEqual([fs.readFileSync(path.join(s.laps, 'q-d1-lap', 'run.log'), 'utf8'), fs.readFileSync(path.join(s.laps, 'q-d1-lap~2', 'run.log'), 'utf8')], ['the figures', 'the second']);
   } finally { scratch.rm(s.root); }
 });
 
@@ -1574,9 +1592,9 @@ const DEAD = spawnSync(process.execPath, ['-e', '']).pid;
 test('archive, killed while copying: the folder is whole, and the next run clears the half copy and moves it', async () => {
   const s = archiveBox();
   try {
-    const was = filesOf(s.lap); put(path.join(s.laps, 'q-d1-out.partial-' + DEAD, 'run.log'), 'the fig');
+    const was = filesOf(s.lap); put(path.join(s.laps, 'q-d1-lap.partial-' + DEAD, 'run.log'), 'the fig');
     J.settleArchive(s.o()); await J.archive(J.plan(s.o()), s.o());
-    assert.deepEqual([fs.readdirSync(s.laps).sort(), sealedFiles(inArchive(s).lap)], [['q-d1-out', 'seal.jsonl'], was]);
+    assert.deepEqual([fs.readdirSync(s.laps).sort(), sealedFiles(inArchive(s).lap)], [['q-d1-lap', 'seal.jsonl'], was]);
   } finally { scratch.rm(s.root); }
 });
 
@@ -1615,7 +1633,7 @@ test('archive: a seal in the archive comes back whole with unseal, build output 
   const s = archiveBox();
   try {
     const was = filesOf(s.lap); await J.archive(J.plan(s.o()), s.o());
-    await scratch.unseal(inArchive(s).lap, s.lap, { root: s.scr }); assert.deepEqual(filesOf(s.lap), was);
+    fs.rmdirSync(s.lap); await scratch.unseal(inArchive(s).lap, s.lap, { root: s.scr }); assert.deepEqual(filesOf(s.lap), was);
   } finally { scratch.rm(s.root); }
 });
 
@@ -1681,7 +1699,7 @@ test('D849 until the list is read nothing under the scratch root goes and nothin
     const far = path.join(s.wtsWas, 'far'); git(s.repos[0], 'worktree', 'add', '-q', '-b', 'b-far', far); ageWt(far, 3); ageWt(s.w[0], 3);
     const whole = J.plan(s.p()), n = J.firstNight(whole, s.p()); assert.deepEqual([paths(n.plan.classes.e), n.plan.archive], [[far], []]); assert.deepEqual([n.waiting.remove, n.waiting.move], [1, 2]);
     assert.throws(() => J.markRead('librarian', s.p()), /no list/); const f = J.writeList(whole, s.p()), l = JSON.parse(fs.readFileSync(f, 'utf8'));
-    assert.deepEqual(l.remove_worktrees.map((x) => x.path).sort(), [far, s.w[0]].sort()); assert.deepEqual(l.move.map((x) => path.basename(x.path)).sort(), ['Q', 'q-d1-out']); assert.ok(l.move.every((x) => x.to));
+    assert.deepEqual(l.remove_worktrees.map((x) => x.path).sort(), [far, s.w[0]].sort()); assert.deepEqual(l.move.map((x) => path.basename(x.path)).sort(), ['Q', 'q-d1-lap']); assert.ok(l.move.every((x) => x.to));
     assert.throws(() => J.markRead('', s.p()), /name/); assert.equal(J.wasRead(s.p()), false); J.markRead('librarian', s.p());
     const after = J.firstNight(whole, s.p()); assert.equal(after.waiting, null); assert.equal(after.plan, whole);
     assert.equal(J.wasRead(s.p({ archiveRoot: path.join(s.root, 'other') })), false, 'read for another archive'); put(path.join(s.data, 'janitor-read.json'), '{ half'); assert.equal(J.wasRead(s.p()), false);
@@ -1707,7 +1725,7 @@ test('D849 in the scratch root: uncommitted, untracked and unlanded work stays, 
 test('D849 a build folder inside a finished folder goes to the archive with it, and does not make it young first', async () => {
   const s = scratchBox(['q-one']); try {
     const p = J.plan(s.p()); assert.deepEqual(p.classes.d, []); J.apply(p, s.p()); const r = await J.archive(p, s.p()); assert.deepEqual([r.n, r.skipped, r.errors], [2, [], []]);
-    assert.ok(fs.existsSync(path.join(s.laps, 'q-d1-out')));
+    assert.ok(fs.existsSync(path.join(s.laps, 'q-d1-lap')));
   } finally { scratch.rm(s.root); }
 });
 test('D849 worktrees are no longer taken away once their time in the night is up', () => {
@@ -1725,5 +1743,125 @@ test('D849 a hand-back worktree is without the evidence folders, commits whole, 
     assert.deepEqual(git(dir, 'diff', '--name-status', 'main', 'HEAD').split('\n'), ['A\texo_memory/handback/p-new.md'], 'what was left out is not taken for deleted');
     git(repo, 'merge', '-q', 'q-rec-b'); ageWt(dir, 3); assert.ok(paths(J.plan(s.p()).classes.e).includes(dir));
     assert.throws(() => scratch.rec('q-rec', 'other', 'main', { repo, root: s.scr }), /there already/); assert.throws(() => scratch.rec('../out', 'other', 'main', { repo, root: s.scr }), /not under/);
+  } finally { scratch.rm(s.root); }
+});
+
+// ---- D938: A MOVED FOLDER LEAVES A JUNCTION, so no removal may ever reach through one ----
+const linked = (s) => { const real = path.join(s.arch, 'laps', 'x-d1-out'), at = path.join(s.scr, 'x-d1-out'); put(path.join(real, 'deep', 'film.mp4'), 'the film'); fs.symlinkSync(real, at, 'junction'); return { at, film: path.join(real, 'deep', 'film.mp4') }; };
+
+test('through a link: removing a junction, or a folder that holds one, by any way the tools remove leaves what it points to whole', () => {
+  const s = sandbox();
+  try {
+    for (const remove of [(at) => fs.rmSync(at, { recursive: true, force: true }), (at) => scratch.rm(at), (at) => scratch.removeLooked(at, () => null), (at) => fs.rmdirSync(at)]) {
+      const l = linked(s); remove(l.at);
+      assert.equal(fs.existsSync(l.at), false); assert.equal(fs.readFileSync(l.film, 'utf8'), 'the film', String(remove));
+    }
+    for (const remove of [(at) => fs.rmSync(at, { recursive: true, force: true }), (at) => scratch.rm(at), (at) => scratch.removeLooked(at, () => null)]) {
+      const l = linked(s), outer = path.join(s.scr, 'outer'); fs.mkdirSync(outer); fs.renameSync(l.at, path.join(outer, 'in')); remove(outer);
+      assert.equal(fs.existsSync(outer), false); assert.equal(fs.readFileSync(l.film, 'utf8'), 'the film', String(remove));
+    }
+  } finally { scratch.rm(s.root); }
+});
+
+test('through a link: a folder the plan would delete whose parent was moved and linked before the act stays, on the archive drive', () => {
+  const s = sandbox();
+  try {
+    const lap = path.join(s.scr, 'x-d1-out'), t = target(path.join(lap, 'target')), real = path.join(s.arch, 'laps', 'x-d1-out'); age(lap, 9);
+    const o = s.opts({ worktreesDirs: [s.scr], free: () => 1e13 }), p = J.plan(o); p.archive = [];
+    p.classes.d = [{ path: t, root: s.scr, lap: 'x-d1-out', loose: true, bytes: 1, newest: NOW - 9 * DAY, act: 'delete' }];
+    fs.mkdirSync(path.dirname(real), { recursive: true }); fs.renameSync(lap, real); fs.symlinkSync(real, lap, 'junction');
+    const r = J.apply(p, o);
+    assert.equal(r.done.d.n, 0); assert.match(r.errors.map((e) => e.error).join(), /is a link/);
+    assert.ok(fs.existsSync(path.join(real, 'target', 'debug', 'deps', 'a.rlib')));
+  } finally { scratch.rm(s.root); }
+});
+
+// ---- D938: OUTPUT FOLDERS, moved six hours after their last write ----
+function outputBox() {
+  const s = sandbox(); s.out = path.join(s.scr, 'q-d1-look-out'); s.moved = path.join(s.laps, 'q-d1-look-out');
+  put(path.join(s.out, 'last', 'pair.jpg'), 'the picture'); put(path.join(s.out, 'run.log'), 'the figures'); age(s.out, 7 / 24);
+  put(path.join(s.data, 'janitor-read.json'), JSON.stringify({ read_by: 'x', sha256: 'x', scratch: s.scr, archive: s.arch })); fs.mkdirSync(s.arch, { recursive: true });
+  s.o = (x = {}) => s.opts({ free: () => 1e13, aside: () => null, claudeProjects: path.join(s.root, 'none'), ...x });
+  return s;
+}
+
+test('outputs: a folder idle six hours is moved though a carry and a thread name it, and its old path still opens', async () => {
+  const s = outputBox();
+  try {
+    put(path.join(s.exo, 'pinned', 'Q.md'), 'Look at `' + s.out + '/last/pair.jpg`.');
+    const l = await J.outputs(s.o({ paneText: () => 'ls ' + s.out }));
+    assert.deepEqual([l.to_move, l.moved, l.failed], [1, 1, undefined]);
+    assert.ok(fs.lstatSync(s.out).isSymbolicLink()); assert.equal(fs.readFileSync(path.join(s.out, 'last', 'pair.jpg'), 'utf8'), 'the picture');
+    assert.equal(fs.readFileSync(path.join(s.moved, 'last', 'pair.jpg'), 'utf8'), 'the picture');
+    assert.equal((await J.outputs(s.o())).to_move, 0, 'what is moved is not moved again');
+  } finally { scratch.rm(s.root); }
+});
+
+for (const [what, spoil, why] of [
+  ['written to five hours ago', (s) => age(path.join(s.out, 'run.log'), 5 / 24), /young/],
+  ['with a hard link in it', (s) => { fs.linkSync(path.join(s.out, 'run.log'), path.join(s.root, 'other')); }, /hard links/],
+  ['with a link in it', (s) => { fs.symlinkSync(s.exo, path.join(s.out, 'l'), 'junction'); age(s.exo, 1); fs.utimesSync(s.out, new Date(NOW - DAY), new Date(NOW - DAY)); }, /a link inside/],
+  ['on hold', (s) => { scratch.hold(s.out, 'the visit reads it'); age(s.out, 1); }, /a hold/],
+  ['a run\'s lock is held in', (s) => { put(path.join(s.data, 'heavy-run.lock'), JSON.stringify({ pid: 1, tree: 'x:/else', on: [path.join(s.out, 'last')], token: 't' })); }, /lock/],
+]) {
+  test('outputs: a folder ' + what + ' stays, and is counted with its reason', async () => {
+    const s = outputBox();
+    try {
+      spoil(s); const l = await J.outputs(s.o());
+      assert.equal(l.moved, 0); assert.match(Object.keys(l.stays).join(), why); assert.equal(fs.lstatSync(s.out).isSymbolicLink(), false); assert.equal(fs.existsSync(s.moved), false);
+    } finally { scratch.rm(s.root); }
+  });
+}
+
+test('outputs: a folder a program stands in stays whole, no half copy is left, and a run that moved none of what it had to says it failed', { skip: process.platform !== 'win32' }, async () => {
+  const s = outputBox();
+  const cp = require('child_process').spawn(process.execPath, ['-e', 'console.log(1); setInterval(() => {}, 1000)'], { cwd: path.join(s.out, 'last'), windowsHide: true });
+  try {
+    await new Promise((r) => cp.stdout.once('data', r));
+    const l = await J.outputs(s.o());
+    assert.deepEqual([l.to_move, l.moved], [1, 0]); assert.match(l.failed, /none of 1/); assert.match(l.not_moved[0].why, /open in a program/);
+    assert.equal(fs.readFileSync(path.join(s.out, 'run.log'), 'utf8'), 'the figures'); assert.deepEqual(fs.readdirSync(s.laps), []);
+  } finally { await new Promise((r) => { cp.once('exit', r); cp.kill(); }); scratch.rm(s.root); }
+});
+
+test('outputs: when the link cannot be made the folder stands where it stood and the archive holds no copy', async () => {
+  const s = outputBox(), was = fs.symlinkSync;
+  try {
+    fs.symlinkSync = () => { throw new Error('no links here'); };
+    const l = await J.outputs(s.o()); fs.symlinkSync = was;
+    assert.equal(l.moved, 0); assert.match(l.failed, /none/); assert.equal(fs.readFileSync(path.join(s.out, 'run.log'), 'utf8'), 'the figures'); assert.deepEqual(fs.readdirSync(s.laps), []);
+  } finally { fs.symlinkSync = was; scratch.rm(s.root); }
+});
+
+test('outputs: a move killed before its link was made is finished by the next run, link and all', async () => {
+  const s = outputBox();
+  try {
+    await J.outputs(s.o()); fs.rmdirSync(s.out);
+    const aside = s.out + '.removing-999999999-0a1b2c3d'; put(path.join(aside, 'run.log'), 'the figures');
+    await J.outputs(s.o());
+    assert.equal(fs.existsSync(aside), false); assert.equal(fs.readFileSync(path.join(s.out, 'run.log'), 'utf8'), 'the figures');
+  } finally { scratch.rm(s.root); }
+});
+
+test('outputs: a run stands aside for a hold, a lone run that waits, and a game, moves nothing and does not call that a failure', async () => {
+  const s = outputBox(), none = () => [];
+  try {
+    const o = s.o(), hold = put(path.join(s.data, 'heavy-run.hold'), '{}');
+    assert.match(J.asideWhy(o, none), /hold/); fs.rmSync(hold);
+    const wait = put(path.join(s.data, 'heavy-run.wait-1.lock'), JSON.stringify({ pid: process.pid, exclusive: true }));
+    assert.match(J.asideWhy(o, none), /lone run/); fs.writeFileSync(wait, JSON.stringify({ pid: process.pid, exclusive: false })); assert.equal(J.asideWhy(o, none), null);
+    assert.match(J.asideWhy(o, () => [{ pid: 1, name: 'acs.exe', win: true, path: '' }]), /a game/); assert.match(J.asideWhy(o, () => null), /could not be read/);
+    const l = await J.outputs(s.o({ aside: () => 'a game runs' }));
+    assert.deepEqual([l.stood_aside, l.failed, l.moved], ['a game runs', undefined, undefined]); assert.equal(fs.lstatSync(s.out).isSymbolicLink(), false);
+  } finally { scratch.rm(s.root); }
+});
+
+test('outputs: a run is due three hours after the last that worked, and at once while the drive has under 100 GB', () => {
+  const s = outputBox(), H = 36e5, GB = 2 ** 30, say = (x) => fs.appendFileSync(path.join(s.data, 'janitor.jsonl'), JSON.stringify({ run: 'outputs', ...x }) + '\n');
+  try {
+    const due = (h, free = 200 * GB) => J.outputsDue(s.o({ free: () => free }), NOW + h * H);
+    assert.equal(due(0), true); say({ at: new Date(NOW).toISOString() });
+    assert.deepEqual([due(2), due(3), due(0.5, 99 * GB)], [false, true, true]);
+    say({ at: new Date(NOW + 3 * H).toISOString(), stood_aside: 'a hold' }); assert.equal(due(3.5), true, 'one that stood aside did no work');
   } finally { scratch.rm(s.root); }
 });

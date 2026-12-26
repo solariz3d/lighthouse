@@ -26,6 +26,7 @@
 //              (a merge's time is its landing time). Code landed after the exe is OWED. The HEAD it was built from is inferred by time.
 // 3b board     <data>/board.jsonl's `NATIVE NOT SENT` rows newer than that exe, except the slash-command kind (the door working): OWED with the
 //              count by kind and the newest time. Tail-read, so it runs under --fast too (L307).
+// 3c output    <data>/janitor.jsonl's runs that move finished output to the archive drive: one that failed, none in 12 hours, or a full drive is OWED.
 // 4 hooks      dev/shell/install.ps1 -Check, read only: DRIFT, ABSENT, DECLARED NOT REGISTERED and EXCLUDED BUT LIVE.
 // 5 owed       exo_memory/loop/OWED.md on origin/main, a table `| id | his word (date, path) | machine | status | sha |`, and after it rows written
 //              as list items, `- **id** (machine) status: text`. A list item that does not read so is said with its line number. Every row not done is
@@ -516,6 +517,21 @@ function checkBoard(exe, file, chunk) {
   return [L('OWED', 'board', `${fails.length} NATIVE NOT SENT row(s) since the exe was built (${iso(built)}): ${[...kinds].map(([k, n]) => `${k} ×${n}`).join('; ')}, newest ${iso(Math.max(...fails.map((f) => f.ts)))}`)];
 }
 
+// ---- 9. output --------------------------------------------------------------------------------------------------------------------
+// Finished output goes to the archive drive by itself (janitor.js --outputs, D938). A night once reported success with 115 folders to move and none
+// moved, and nobody saw it for a day. So: a last run that failed, no run that worked for 12 hours, or a full scratch drive is OWED.
+function checkOutput(dir, { archive = configValue('archive_dir'), now = Date.now() } = {}) {
+  if (!archive) return [L('OK', 'output', 'no archive drive on this machine')];
+  const runs = require('./janitor.js').outputRuns(dir), last = runs[runs.length - 1], worked = runs.filter((r) => !r.stood_aside && !r.failed).pop();
+  if (!last) return [L('OWED', 'output', 'finished output has never been moved by the job (janitor-task.ps1 registers it)')];
+  const out = [], hours = (r) => Math.round((now - Date.parse(r.at)) / 36e5);
+  const judged = runs.filter((r) => !r.stood_aside).pop();
+  if (judged && judged.failed) out.push(L('OWED', 'output', `the run of ${judged.at} moved nothing: ${judged.failed}${judged.not_moved ? '; first: ' + judged.not_moved[0].path + ': ' + short(judged.not_moved[0].why, 120) : ''}`));
+  if (!worked || hours(worked) >= 12) out.push(L('OWED', 'output', `no run has worked ${worked ? 'for ' + hours(worked) + ' hours' : 'yet'}${last.stood_aside ? '; the last stood aside: ' + last.stood_aside : ''}`));
+  if (last.free_gb < 60) out.push(L('OWED', 'output', `the scratch drive had ${last.free_gb} GB free at ${last.at}`));
+  return out.length ? out : [L('OK', 'output', `last run ${last.at}: ${worked.moved} of ${worked.to_move} moved, ${last.free_gb} GB free`)];
+}
+
 // ---- the run ----------------------------------------------------------------------------------------------------------------------
 function cachePath() { return path.join(dataDir(), 'handoff-check.json'); }
 function run({ repo = REPO_DEFAULT, fast = false, exe } = {}) {
@@ -528,6 +544,7 @@ function run({ repo = REPO_DEFAULT, fast = false, exe } = {}) {
     ...guard('branches', () => checkBranches(repo, owedRows)),
     ...guard('app', () => checkApp(repo, running)),
     ...guard('board', () => checkBoard(running, path.join(dataDir(), 'board.jsonl'))),
+    ...guard('output', () => checkOutput(dataDir())),
   ];
   if (fast) {
     let cached = null; try { cached = JSON.parse(fs.readFileSync(cachePath(), 'utf8')); } catch (_) { /* no full run yet */ }
@@ -541,7 +558,7 @@ function run({ repo = REPO_DEFAULT, fast = false, exe } = {}) {
       ...guard('worktrees', () => checkWorktrees(worktreeRepos(repo))));
   }
   lines.push(...guard('owed', () => checkOwed(repo)), ...guard('lap', () => checkLap(repo, machine)));
-  const order = ['main', 'branches', 'worktrees', 'app', 'board', 'hooks', 'owed', 'lap', 'releases'];
+  const order = ['main', 'branches', 'worktrees', 'app', 'board', 'output', 'hooks', 'owed', 'lap', 'releases'];
   lines = lines.sort((a, b) => order.indexOf(a.check) - order.indexOf(b.check));
   const synced = originSynced(repo);
   const head = `[handoff-check] machine ${machine} · ${iso(Date.now())} · origin/main ${(git(repo, ['rev-parse', '--short=9', ORIGIN]) || '?').trim()}, last fetched ${synced ? iso(synced) : 'not readable'}${fast ? ' · --fast' : ''}`;
@@ -563,6 +580,6 @@ function main(argv) {
   process.stdout.write((argv.includes('--json') ? JSON.stringify(result, null, 1) : render(result, { onlyNotOk: argv.includes('--not-ok') })) + '\n');
 }
 
-module.exports = { checkMain, checkBranches, checkWorktrees, reposOfScratch, checkApp, checkBoard, checkHooks, checkOwed, checkLap, checkReleases, parseInstallCheck, parseOwed, releasesNamed, run, render, machineTag };
+module.exports = { checkMain, checkBranches, checkWorktrees, reposOfScratch, checkApp, checkBoard, checkOutput, checkHooks, checkOwed, checkLap, checkReleases, parseInstallCheck, parseOwed, releasesNamed, run, render, machineTag };
 
 if (require.main === module) main(process.argv.slice(2));

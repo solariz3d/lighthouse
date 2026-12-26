@@ -21,8 +21,18 @@ const COPY = [['consonance/tools', [SRC, SUITE, 'scratch.js', 'state-manifest.js
 const MUTANTS = [
   // ---- (a) temp ----
   ['(a) TEMP_MIN_AGE is zero: a young folder is deleted', SRC, 'const TEMP_MIN_AGE = 2 * DAY,', 'const TEMP_MIN_AGE = 0,'],
-  ['(a) only the folder\'s own mtime counts, not the newest thing inside', SRC, "      if (now - s.newest < TEMP_MIN_AGE) { keep('a', 'young', p); continue; }\n", ''],
-  ['(a) a link inside does not keep the folder', SRC, "      if (s.links) { keep('a', 'a link inside', p); continue; }\n      if (now - s.newest < TEMP_MIN_AGE)", '      if (now - s.newest < TEMP_MIN_AGE)'],
+  ['(a) only the folder\'s own mtime counts, not the newest thing inside', SRC, "      if (now - s.newest < tempAge(p)) { keep('a', 'young', p); continue; }\n", ''],
+  ['(a) a profile a browser has open is deleted', SRC, "      if (open) { keep('a', 'a browser has it open', p); continue; }\n", ''],
+  ['(a) a profile opened since the plan is deleted', SRC, "        if (cls === 'a' && browserIn(x.path)) { skip(x, 'a browser has it open'); continue; }\n", ''],
+  ["through a link: the act does not ask", SRC, "  if (link) throw new Error(`janitor: refusing ${a}: ${link}", "  if (false) throw new Error(`janitor: refusing ${a}: ${link}"],
+  ["outputs: a hard link does not keep the folder", SRC, "output && s.hard ? 'hard links in it'", "false ? 'hard links in it'"],
+  ["outputs: six hours is none", SRC, "OUTPUT_IDLE = 6 * 60 * 60 * 1000;", "OUTPUT_IDLE = 0;"],
+  ["outputs: a carry keeps the folder", SRC, "!output && names(carries, name) ? 'named in a carry'", "names(carries, name) ? 'named in a carry'"],
+  ["outputs: a run that moved nothing does not say so", SRC, "else line.failed = first.archive.length ?", "else line.quiet = first.archive.length ?"],
+  ["outputs: no link is left", SRC, "leaveLink: x.kind !== 'build'", "leaveLink: false"],
+  ["outputs: a low drive is not at once", SRC, "if (freeBytes(o, o.scratchDir) < OUTPUT_LOW) return true;", ""],
+  ['(a) a fresh profile is deleted', SRC, 'PROFILE_MIN_IDLE = 3 * 60 * 60 * 1000;', 'PROFILE_MIN_IDLE = 0;'],
+  ['(a) a link inside does not keep the folder', SRC, "      if (s.links) { keep('a', 'a link inside', p); continue; }\n      if (now - s.newest < tempAge(p))", '      if (now - s.newest < tempAge(p))'],
   ['(a) any name with a room prefix matches (no mkdtemp suffix shape)', SRC, ' && MKDTEMP_SUFFIX.test(name.slice(p.length))', ''],
   ['(a) the Claude Code temp root is not excluded', SRC, "  if (name === 'claude') return false;", ''],
   // ---- (b) logs ----
