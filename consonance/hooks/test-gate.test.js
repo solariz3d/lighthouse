@@ -4,7 +4,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs'), path = require('node:path'), { spawnSync } = require('node:child_process');
-const { world } = require('../tools/heavy-run-log.test.js'), G = require('./test-gate.js');
+const { world, also } = require('../tools/heavy-run-log.test.js'), G = require('./test-gate.js');
 const ruled = (o) => { const w = world(o); fs.writeFileSync(path.join(w.data, 'heavy-run.jsonl'), JSON.stringify({ at: new Date(500).toISOString(), rule: 1 }) + '\n'); return w; };
 const ask = (w, command, { letter = 'A', tool = 'Bash', env = {}, raw } = {}) => {
   const r = spawnSync(process.execPath, [path.join(__dirname, 'test-gate.js')], { input: raw === undefined ? JSON.stringify({ tool_name: tool, tool_input: { command } }) : raw, env: { ...w.env(letter), ...env }, encoding: 'utf8', windowsHide: true });
@@ -38,4 +38,11 @@ test('what starts a test run', () => {
 test('what does not', () => {
   for (const c of ['grep -n "node --test" x.md', 'git commit -m "node --test; cargo test"', 'cat > x <<\'E\'\nnode --test a\nE', 'cargo build', 'cargo check --tests', 'node a.js', 'node --check a.test.js', 'cat a.test.js', 'node consonance/tools/heavy-run.js --run --on . --cmd "t" -- node --test a.test.js', 'echo node --test', 'node -e "x" && ls a.test.js', 'git commit -- a.test.js'])
     assert.ok(!G.parts(c).some(G.isTest), c);
+});
+
+test('a plain run may name its piece as the queue\'s runs do, and gets the queue\'s answer', () => {
+  const w = also(ruled(), 'D2', { tier: 'prove it' }), t = 'node --test a.test.js';
+  assert.strictEqual(ask(w, t), null, 'unnamed: the newest, prove it');
+  assert.match(ask(w, `LAP=D1 ${t}`).permissionDecisionReason, /D1 one is "check it"/); assert.match(ask(w, `$env:LAP = "D1"; ${t}`, { tool: 'PowerShell' }).permissionDecisionReason, /D1 one/);
+  const x = also(ruled({ tier: 'prove it' }), 'D2'); assert.ok(ask(x, t)); assert.strictEqual(ask(x, `LAP=D1 ${t}`), null); assert.ok(ask(x, `LAP=D9 ${t}`), 'no piece of this seat');
 });

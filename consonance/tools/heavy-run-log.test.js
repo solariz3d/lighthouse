@@ -23,12 +23,20 @@ function world({ tier = 'check it', pane = 'A', delivered = true } = {}) {
   w.edge = (from, to) => fs.appendFileSync(path.join(data, 'lap.jsonl'), JSON.stringify({ chain: 'graph-edge', lap: 'D1', from, to, ok: true }) + '\n');
   if (delivered) w.edge('harmonia', 'one');
   w.env = (letter) => { const e = { ...process.env, USERPROFILE: path.join(d, 'home'), HOME: path.join(d, 'home'), CONSONANCE_DATA: data }; for (const k of ['CONSONANCE_HEAVY_RUN_TOKEN', 'CONSONANCE_PANE', 'NODE_TEST_CONTEXT', 'CONSONANCE_RUN_SIZE']) delete e[k]; if (letter) e.CONSONANCE_PANE = SEAT[letter]; return e; };
-  w.run = (letter, flags = [], code = 0) => spawnSync(process.execPath, [HELPER, '--run', '--on', 'none', ...flags, '--cmd', 'a look', '--', process.execPath, '-e', `process.exit(${code})`], { env: w.env(letter), encoding: 'utf8', windowsHide: true });
+  w.run = (letter, flags = [], code = 0) => spawnSync(process.execPath, [HELPER, '--run', '--on', 'none', ...flags, ...(flags.includes('--cmd') ? [] : ['--cmd', 'a look']), '--', process.execPath, '-e', `process.exit(${code})`], { env: w.env(letter), encoding: 'utf8', windowsHide: true });
   w.find = (letter = 'A') => P.pieceOf(letter, { dataDir: data, room });
   w.log = () => L.read(data);
   return w;
 }
-module.exports = { world, SEAT, HELPER };
+/** One more piece out to a seat of `w`: lap `lap`, node `two`, delivered after all there is. */
+function also(w, lap, { tier = 'check it', pane = 'A', delivered = true } = {}) {
+  const f = lap.toLowerCase(); put(path.join(w.room, `packet_${f}.md`), `# ${lap}\nTIER: ${tier}\n`);
+  put(path.join(w.room, `graph_${f}.json`), JSON.stringify({ lap, nodes: [{ id: 'two', pane, packet: `packet_${f}.md` }] }));
+  const at = 1000 + fs.readFileSync(path.join(w.data, 'graph-registry.jsonl'), 'utf8').split('\n').length;
+  fs.appendFileSync(path.join(w.data, 'graph-registry.jsonl'), JSON.stringify({ lap, path: `graph_${f}.json`, at }) + '\n');
+  if (delivered) fs.appendFileSync(path.join(w.data, 'lap.jsonl'), JSON.stringify({ chain: 'graph-edge', lap, from: 'harmonia', to: 'two', ok: true }) + '\n'); return w;
+}
+module.exports = { world, also, SEAT, HELPER };
 if (require.main !== module) return;
 
 test('a run leaves one line: whose, which piece, what, how long and how it ended', () => {
@@ -68,4 +76,33 @@ test('--drift counts the runs of a piece today, and says so when there are none'
   assert.match(drift(), /no run in the log today/);
   w.run('A'); w.run('A', [], 1); w.run('A', ['--short']);
   assert.match(drift(), /D1 one {2}A {2}check it: 3 runs \(2 ended well, 1 short, 0 timing\)/);
+});
+
+// a seat with several pieces out (D947): also() gives this seat one more, later than the first
+test('of two open pieces the one named at the head of the text is the one, else the newest', () => {
+  const w = also(world(), 'D2', { tier: 'prove it' }), of = (cmd) => P.pieceOf('A', { dataDir: w.data, room: w.room, cmd }).piece;
+  assert.strictEqual(of(undefined), 'D2 two'); assert.strictEqual(of('a look'), 'D2 two');
+  for (const c of ['D1 look2', 'A D1 look2, 4 min', 'a d1: look2', '  A  D1, look']) assert.strictEqual(of(c), 'D1 one', c);
+  for (const c of ['A look at D1', 'A D11 look', 'A D1x look', 'the D1 look']) assert.strictEqual(of(c), 'D2 two', c);
+});
+test('a name that is no open piece of this seat changes nothing', () => {
+  const w = also(also(world(), 'D2'), 'D3', { pane: 'R', tier: 'prove it' }), of = (cmd) => P.pieceOf('A', { dataDir: w.data, room: w.room, cmd }).piece;
+  assert.strictEqual(of('A D3 look'), 'D2 two', 'another seat\'s'); assert.strictEqual(of('A D9 look'), 'D2 two', 'no lap');
+  w.edge('one', 'harmonia'); assert.strictEqual(of('A D1 look'), 'D2 two', 'handed on');
+});
+test('a named piece whose graph or packet cannot be read is not counted for another one', () => {
+  const w = also(world(), 'D2'), of = (cmd) => P.pieceOf('A', { dataDir: w.data, room: w.room, cmd });
+  fs.rmSync(path.join(w.room, 'packet.md')); assert.match(of('A D1 look').why, /not read/); assert.strictEqual(of('A look').piece, 'D2 two');
+  fs.writeFileSync(path.join(w.room, 'graph.json'), '{'); assert.match(of('A D1 look').why, /graph of D1/); assert.strictEqual(of('A look').piece, 'D2 two');
+});
+test('a run that was killed is written for the piece it named', async () => {
+  const w = also(world(), 'D2'), cp = spawn(process.execPath, ['-e', `require(${JSON.stringify(HELPER)}).hold({cmd:"A D1 long",on:["none"]});console.log("up");setInterval(()=>{},1000)`], { env: w.env('A'), windowsHide: true });
+  await new Promise((res) => cp.stdout.once('data', res)); cp.kill('SIGKILL'); await new Promise((res) => cp.once('close', res));
+  assert.strictEqual(w.run('A').status, 0);
+  assert.deepStrictEqual(w.log().map((l) => [l.cmd, l.piece]), [['A D1 long', 'D1 one'], ['a look', 'D2 two']]);
+});
+test('a piece the graph has not delivered yet, begun at the chair\'s word, is named like an open one', () => {
+  const w = also(also(world(), 'D2', { tier: 'prove it', delivered: false }), 'D3', { pane: 'R', delivered: false }), of = (cmd) => P.pieceOf('A', { dataDir: w.data, room: w.room, cmd }).piece;
+  assert.strictEqual(of('A D2 count'), 'D2 two'); assert.strictEqual(of('a look'), 'D1 one', 'unnamed it is nobody\'s'); assert.strictEqual(of('A D3 look'), 'D1 one', 'another seat\'s');
+  fs.appendFileSync(path.join(w.data, 'lap.jsonl'), JSON.stringify({ chain: 'graph-edge', lap: 'D2', from: 'two', to: 'harmonia', ok: true }) + '\n'); assert.strictEqual(of('A D2 count'), 'D1 one', 'handed on');
 });

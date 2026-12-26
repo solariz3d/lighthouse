@@ -855,12 +855,12 @@ function hold(opts = {}) {
   // The log (heavy-run-log.js): one line for each run, written when it ends; a run that was killed is written by the run that finds its lock.
   const env = opts.env || process.env, L = require('./heavy-run-log.js'), dir = opts.dataDir === undefined ? manifestDataDir() || appDefaultDataDir() : opts.dataDir, asked = Date.now(), bug = String(opts.bug || env.BUG || '').trim() || undefined;
   const secs = (ms) => Math.round(ms / 100) / 10;
-  const me = env[TOKEN_ENV] ? null : L.whose(env.CONSONANCE_PANE, dir);
+  const me = env[TOKEN_ENV] ? null : L.whose(env.CONSONANCE_PANE, dir, opts.cmd);
   const line = (more) => dir && me && L.write(dir, { at: new Date(asked).toISOString(), ...me, cmd: opts.cmd, lane: opts.exclusive ? 'alone' : opts.short ? 'short' : 'slot', timing: opts.timing === true || undefined, first: opts.first || undefined, bug, rule: 1, ...more });
   // The size of a piece (heavy-run-log.js, refusal): asked before the wait, and again when the turn comes, for the seat's other runs may have ended since.
   const tooMany = (beside) => { const no = me && dir && L.refusal(me, { bug, short: opts.short, timing: opts.timing === true, dataDir: dir, env, beside }); if (no) { process.stderr.write(no + '\n'); line({ waited: secs(Date.now() - asked), ran: 0, ended: 'refused' }); } return Boolean(no); };
   if (tooMany(0)) process.exit(6);
-  const onStale = (x) => { const { given, ...w } = L.whose(x.seat, dir); L.write(dir, { at: x.started, ...w, cmd: x.cmd, lane: x.short ? 'short' : 'slot', timing: x.timing, ended: 'killed' }); };
+  const onStale = (x) => { const { given, ...w } = L.whose(x.seat, dir, x.cmd); L.write(dir, { at: x.started, ...w, cmd: x.cmd, lane: x.short ? 'short' : 'slot', timing: x.timing, ended: 'killed' }); };
   let h;
   try { h = acquire({ onStale, ...opts }); } catch (e) {
     line({ waited: secs(Date.now() - asked), ran: 0, ended: e.code === 'HEAVY_RUN_TIMEOUT' ? 'gave up' : 'not started' });
@@ -869,7 +869,7 @@ function hold(opts = {}) {
     process.exit(e.code === 'HEAVY_RUN_TIMEOUT' ? 3 : e.code === 'HEAVY_RUN_DISK' ? 4 : 2);
   }
   if (h.reentrant) return h;
-  let beside = 0; for (let k = 1; k <= MAX_SLOTS; k++) { const o = readLock(slotFile(dir, k)); if (o && o.seat === h.holder.seat && o.token !== h.holder.token && !o.short && !o.timing && !o.unreadable) beside++; }
+  let beside = 0; for (let k = 1; k <= MAX_SLOTS; k++) { const o = readLock(slotFile(dir, k)); if (o && o.seat === h.holder.seat && o.token !== h.holder.token && !o.short && !o.timing && !o.unreadable && (!me || L.whose(o.seat, dir, o.cmd).piece === me.piece)) beside++; }
   if (tooMany(beside)) { h.release(); process.exit(6); }
   applyCap({ env: opts.env || process.env, heavy: opts.heavy });   // L155: after the lock, so a waiter is never throttled
   const began = Date.now();

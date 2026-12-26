@@ -1,6 +1,8 @@
 // piece.js - which piece is this seat working on, and how big is it? The one answer, for the queue (consonance/tools/heavy-run.js) and for the
 // hook at a plain test run. FOUND, never asked: the newest node of a registered graph that was delivered to the seat and that it has not handed on
 // (<data>/lap.jsonl, the app's graph-edge rows: `to` is a delivery, `from` a hand-on), its packet, and the packet's last TIER line.
+// A seat may hold several: then the lap at the head of the run's own text ("P D941 look2") says which, where it names one of them (D947), or one the
+// graph still holds back and the chair had the seat begin. A name that is no piece of the seat, or one it has handed on, changes nothing.
 //
 // It reads and never throws. What it cannot find or read comes back as { why }, and whoever asked lets the run go and says so.
 // Beside it stands here.js: in the repository the door to dev/shell/lib/here.js, installed the file itself.
@@ -23,26 +25,38 @@ function letterOf(pane, dataDir = here.dataDir()) {
   try { const all = JSON.parse(fs.readFileSync(path.join(dataDir, 'letters.json'), 'utf8')), k = Object.keys(all).find((x) => x === p || (p.length === 8 && x.startsWith(p))); return k ? all[k] : null; } catch (_) { return null; }
 }
 
-/** { piece: 'D1 node', tier, given, packet } or { why }. `given`: when the lap's graph was first registered, in ms. */
-function pieceOf(letter, { dataDir = here.dataDir(), room = here.room() } = {}) {
+/** The lap a run's text begins with, after the seat's letter or without it: 'P D941 look2' -> 'D941'. null: none. */
+function lapIn(cmd) { const m = /^\s*(?:[A-Z]\s+)?([A-Z]+\d+)(?![\w-])/i.exec(String(cmd || '')); return m ? m[1].toUpperCase() : null; }
+
+/** { piece: 'D1 node', tier, given, packet } or { why }. `given`: when the lap's graph was first registered, in ms. cmd: the run's own text (lapIn). */
+function pieceOf(letter, { dataDir = here.dataDir(), room = here.room(), cmd } = {}) {
   try {
     if (!letter) return { why: 'no seat of the room' };
     if (!room) return { why: 'no room on this machine' };
-    const graphs = new Map();
+    const graphs = new Map(), nodesOf = (lap) => { const g = JSON.parse(fs.readFileSync(path.resolve(room, graphs.get(lap).path), 'utf8')).nodes; return Array.isArray(g) ? g : []; };
     for (const r of rows(fs.readFileSync(path.join(dataDir, 'graph-registry.jsonl'), 'utf8'))) if (r.lap && r.path) graphs.set(r.lap, { path: r.path, given: graphs.has(r.lap) ? graphs.get(r.lap).given : r.at });
     const edges = rows(tail(path.join(dataDir, 'lap.jsonl'))).filter((r) => r.chain === 'graph-edge' && graphs.has(r.lap)), over = new Set(), nodes = new Map();
-    let unread = null;
+    const named = lapIn(cmd), read = (node, id, r) => {
+      let text; try { text = fs.readFileSync(path.resolve(room, node.packet), 'utf8'); } catch (e) { return { why: `not read: ${e.message}`, piece: id }; }
+      const lines = text.split(/\r?\n/).map((l) => TIER.exec(l)).filter(Boolean);
+      return lines.length ? { piece: id, tier: lines[lines.length - 1][1].toLowerCase(), given: graphs.get(r.lap).given, packet: node.packet } : { why: `no TIER line in ${node.packet}`, piece: id };
+    };
+    let unread = null, newest = null;
     for (const r of edges.reverse()) {   // newest first: a hand-on seen before the delivery means the node is over
       over.add(`${r.lap} ${r.from}`);
       const id = `${r.lap} ${r.to}`;
       if (r.ok !== true || over.has(id)) continue;
-      if (!nodes.has(r.lap)) { let g = []; try { g = JSON.parse(fs.readFileSync(path.resolve(room, graphs.get(r.lap).path), 'utf8')).nodes; } catch (_) { unread = unread || r.lap; } nodes.set(r.lap, Array.isArray(g) ? g : []); }
+      if (!nodes.has(r.lap)) { let g = []; try { g = nodesOf(r.lap); } catch (_) { if (r.lap === named) return { why: `the graph of ${r.lap} could not be read` }; unread = unread || r.lap; } nodes.set(r.lap, g); }
       const node = nodes.get(r.lap).find((n) => n.id === r.to && n.pane === letter);
       if (!node) continue;
-      const lines = fs.readFileSync(path.resolve(room, node.packet), 'utf8').split(/\r?\n/).map((l) => TIER.exec(l)).filter(Boolean);
-      if (!lines.length) return { why: `no TIER line in ${node.packet}`, piece: id };
-      return { piece: id, tier: lines[lines.length - 1][1].toLowerCase(), given: graphs.get(r.lap).given, packet: node.packet };
+      if (!named || r.lap === named) return read(node, id, r);
+      newest = newest || [node, id, r];   // the answer, if no open piece has the name
     }
+    if (named && graphs.has(named)) {   // not delivered yet, but begun at the chair's word: a node of the seat's own that it has not handed on
+      let g; try { g = nodesOf(named); } catch (_) { return { why: `the graph of ${named} could not be read` }; }
+      const node = g.find((n) => n.pane === letter && !over.has(`${named} ${n.id}`)); if (node) return read(node, `${named} ${node.id}`, { lap: named });
+    }
+    if (newest) return read(...newest);
     return { why: unread ? `the graph of ${unread} could not be read` : 'no piece is out to this seat' };
   } catch (e) { return { why: `not read: ${e.message}` }; }
 }
@@ -55,4 +69,4 @@ function sized(found, seat, { dataDir = here.dataDir(), env = process.env } = {}
   return Boolean(first) && Number.isFinite(found.given) && found.given >= Date.parse(first.at);
 }
 
-module.exports = { pieceOf, letterOf, sized };
+module.exports = { pieceOf, letterOf, lapIn, sized };
