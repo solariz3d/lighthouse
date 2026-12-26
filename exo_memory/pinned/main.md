@@ -31,15 +31,15 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-25 17:30 D
-- **Installed on D 17:14: T-180 main f3633a17** (LIB's all-clear 17:28); lighthouse main d79ba05c1 pushed. Owed: the whole suite on it, when LIB says he is away.
-- **Next build, cut from f3633a17:** D853 (`a-d853-far` b390acbb, green) first, then what is handed on. After a join, parse every changed module: git joined one import twice and the page did not open.
-- **Running:** D852 paint (C, with LIB's weave update) and page (B); D849 the C: drive (B: a new rehearsal list goes to LIB before any delete; Harmonia puts the line in `~/.consonance.json` at landing); D854 the first opening and half speed for 80 s (E); D855 fountain jets, then the dust sheet for his eye (A; `a-d855-dust` never lands before he picks).
-- **His marks:** 360 a second in the hub (2.77 ms; it is about 3.8), open within 5 to 10 s (9.5 second, 13 first, plus 1 from the click), no popping, clean finished lines on every object.
-- **Waits for him:** bridge 9 (D840, 5850e47f), yes or no, sheet `c-d840-out/gap.jpg`; tunnel or cut at bridge 6; the wind and the popping by his ear and eye.
+## State, 12-25 21:30 D
+- **Installed on D 18:17: T-180 main 326bff6b.** Owed: the whole suite on it, when LIB says he is away.
+- **With Harmonia:** D849 (push first; then LIB alone marks the new list read, nothing removed before), then the next hub build by `loop/packet_landing_build_2125_2026-12-25.md`: D858+D859, D856, D852 page, D857, D855 jets. File those laps after LIB's all-clear.
+- **Running:** D860 (B, what pops in the idle shots), D861 (C, a resting hub not painted anew; first a test, on only if 0.7 ms or more), D856 (E, hand-back; I ruled the large store in, 0.03 ms over Echo's own bar). A is idle until the build is in.
+- **His marks:** 360 a second in the hub (2.77 ms; card 2.57 at the hub's camera with D857), open within 5 to 10 s (large store 7.0, after an install 9.2), no popping, clean finished lines on every object.
+- **Waits for him, through LIB:** bridge 9 (D840, 5850e47f) yes or no; the dust sheet `a-d855-out/sheet/dust_sheet.jpg` (`a-d855-dust` never lands before he picks); tunnel or cut at bridge 6; the wind by ear, the popping by eye.
 - **The next bake holds:** bridge 9's two notches (up to 45 m) if yes, the three teeth at "up to the corner", hub-network's old reds (9.3 % slope, two town turns, flat ground on roads).
-- **Not ordered:** roadside-index view cost, benches join `r-d828-benches-join`, dam windows `c-d834-dam-windows`, caustics (after the frames), heavy-run holding by itself while his hub is open.
-- When a landing waits, no timing holds from others: ring the holder, a board post is not read in time.
+- **Not ordered:** six water shaders in `desert.js:167-173` that could be one, roadside-index view cost, `r-d828-benches-join`, `c-d834-dam-windows`, caustics, heavy-run holding by itself while his hub is open.
+- Orders pass `tier-gate.js` (decide, decideSplit, decideReadFirst) before the commit. After a join, parse every changed module. When a landing waits, ring a holder; a board post is not read in time.
 
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The curved ramp: in D792. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
