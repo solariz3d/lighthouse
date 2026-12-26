@@ -34,3 +34,14 @@ HIS, 06:00: "and as the world slowly loads in around it, thjats when the frame d
 - **Do:** name every step over 8 ms in the first 90 s, cut each or move it to a worker. And the table's turn goes by the clock, not by the frame, if it does not already (not looked at).
 - **The trade, to be told him and not chosen for him:** smoother may mean the far places come in later. He looks at the car first; my lean is smooth first.
 **Wrong if** the longest stop after the hub shows is over 16 ms on a second opening.
+
+# The third: it lags when he moves
+
+HIS, 06:01: "lags very bad when i move around, but like u said is good when i am not moving".
+**What he will see:** turning, flying and the idle shots as even as standing still, also in the first two minutes.
+- **Checked, his record of this opening (`input-late.log`, lines of 12:00:00Z to 12:01:11Z):** places were still loading until about 90 s on the record's clock. In that time 108 to 176 frames a second on average, single stops of 103, 92 and 85 ms at 78 to 81 s, nearly all "the page, between frames": the page's other work, not the drawing.
+- After it, 82.8 to 94.7 s: 273 a second, longest 20 ms, now mostly "render". The record does not say whether he moved, and his window was not in front then.
+- No heavy run of ours held a slot when I looked at 06:01. Not known for the minutes before.
+- **Not known: does it lag as badly when he moves after everything is in?** Asked him. If yes, it is the drawing itself (`loop/map_hub_moving_eye_2026-12-26.md`: painted whole 3.10 ms, over his 2.77), and what is hidden may not be worked out yet: D881 saw that ready only 154 s after the last place.
+- **Likely one cause seen twice (inferred):** the held picture hides the loading's cost while he stands still, and moving pays both at once. So the loading's long steps come first; then the drawing.
+- The record should say whether the eye moved: one more word in each line, and the next report of his answers this by itself.
