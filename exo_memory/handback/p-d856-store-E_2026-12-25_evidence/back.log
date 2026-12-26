@@ -1,0 +1,21 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+ok   1 the large store, and the hub drawn  {"h":12.5,"b":{"browsers":1,"large":true,"usual":true,"drawing":0},"state":"{\"browser\":\"159.0.4402.78\",\"large\":true,\"waiting\":false,\"misses\":0,\"faults\":0}"}
+     closed itself
+ok   2 ended before the hub  {"b":{"browsers":1,"large":true,"usual":true,"drawing":0},"state":"{\"browser\":\"159.0.4402.78\",\"large\":true,\"waiting\":true,\"misses\":0,\"faults\":0}"}
+ok   3 the next goes without it, by itself  {"h":10.5,"b":{"browsers":1,"large":false,"usual":true,"drawing":1},"state":"{\"browser\":\"159.0.4402.78\",\"large\":false,\"waiting\":false,\"misses\":1,\"faults\":0}"}
+     closed itself
+ok   4 and the one after has it again  {"h":7.6,"b":{"browsers":1,"large":true,"usual":true,"drawing":0},"state":"{\"browser\":\"159.0.4402.78\",\"large\":true,\"waiting\":false,\"misses\":0,\"faults\":0}"}
+ok   5 after the fault the program is there again, without it, by itself  {"secondsFromTheFault":11.7,"was":[18120],"now":[31580],"b":{"browsers":1,"large":false,"usual":true,"drawing":1},"state":"{\"browser\":\"159.0.4402.78\",\"large\":false,\"waiting\":false,\"misses\":1,\"faults\":1}"}
+ok   6 a second window beside it opens, as the first one has it  {"first":[29792],"two":[29792,18828],"b":{"browsers":1,"large":true,"usual":true,"drawing":0},"state":"{\"browser\":\"159.0.4402.78\",\"large\":false,\"waiting\":false,\"misses\":1,\"faults\":0}"}
+     T-180 Track Builder True
+     T-180 Track Builder True
+     closed itself
+2026-12-26_004356Z the large store is on
+2026-12-26_004418Z the last start with the large store did not reach the hub; this one goes without it (misses 1, faults 0)
+2026-12-26_004432Z the large store is on
+2026-12-26_004442Z the page died in use; the program starts again without the large store
+2026-12-26_004442Z the last start with the large store did not reach the hub; this one goes without it (misses 1, faults 1)
+2026-12-26_004455Z the large store is on
+2026-12-26_004503Z the last start with the large store did not reach the hub; this one goes without it (misses 1, faults 0)
+2026-12-26_004503Z the browser would not open without the large store, as beside another window that has it otherwise; started again the other way: runtime error: failed to create webview: WebView2 error: WindowsError(Error { code: HRESULT(0x8007139F), message: "The group or resource is not in the correct state to perform the requested operation." })
+ALL OK
