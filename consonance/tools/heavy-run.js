@@ -23,8 +23,8 @@
 // A SECOND RUNNER WAITS and says whom it waits on — `heavy-run: waiting on <seat> pid <pid> (<cmd>, since <t>)` — once at
 // once, then once a minute, polling every 2 s.
 //
-// THE MAX WAIT IS 30 MINUTES, and after it the runner FAILS LOUDLY with the holder's details (exit 3). It never runs
-// anyway: running anyway is the defect this file exists to end. Why 30: a full js-suite on L takes a few minutes and a
+// THE MAX WAIT IS 90 MINUTES (30 until D923), and after it the runner FAILS LOUDLY with the holder's details (exit 3), and the board is told. It never runs
+// anyway: running anyway is the defect this file exists to end. Why it was 30: a full js-suite on L takes a few minutes and a
 // single `--only` mutant a few more, so a waiter behind ordinary work gets through; a whole-harness run (state-sync's
 // 54 mutants, each a full suite) takes far longer than 30 minutes, and a seat parked silently behind it for hours is the
 // stall this lap is fixing in another costume. At 30 minutes the waiting seat is told who holds the tree and decides
@@ -84,7 +84,7 @@
 // THE EXCLUSIVE HOLD (D663; the chair, 2026-11-11 21:23Z: a hold RELAYED to a busy pane waits in its inbox and cannot bind, so C's slot-2 work ran in P's quiet landing
 // window 14 minutes before the word reached it). A run that needs the machine quiet — a timing session, a landing's quiet window — calls hold({ cmd, exclusive: true }),
 // or the CLI `node heavy-run.js --run --exclusive --cmd "<what>" -- <program> [args...]`. It writes <data>/heavy-run.hold with 'wx' ({pid, seat, cmd, tree, started,
-// token, image, holder_start, exclusive}), then waits until EVERY slot is free of other runs (any tree, any seat), then takes its slot under the same token. While the hold
+// token, image, holder_start, exclusive}), then takes its slot under the same token (since D923 only once EVERY slot is free of other runs: see THE LINE). While the hold
 // exists every other runner WAITS, in the lock's own style (not a refusal), and says once: `heavy-run: waiting on an exclusive hold by <seat> pid <pid> (<cmd>, since <t>)`;
 // the max wait and its loud failure apply as for a lock. A runner carrying the hold's token (the holder's children, through CONSONANCE_HEAVY_RUN_TOKEN) passes. A
 // runner that claimed a slot looks at the hold once more after its claim and backs off if one appeared (the same two-step as the slot rival check), so a claim racing
@@ -92,6 +92,17 @@
 // A STALE hold (holder gone) is taken over by the lock's own rules (takeIfStale: kill(0), D283's second witness when young, PID reuse), and logged. A hold older
 // than HOLD_MAX_MS (90 min) is IGNORED, with a loud line once per hold: a forgotten hold must never park the room. An exclusive runner that meets an over-age hold moves it
 // aside (loudly) and writes its own. Not in scope: a process watcher (a run that never takes heavy-run is not stopped by any of this; GATES.md says which runs must).
+//
+// THE LINE (D923; 2026-12-26: a 4-minute timing kept everybody out for 20 before it could start, a finished build lost its turn four times to whoever looked first, a
+// 10-second picture waited 50 minutes behind a run it had nothing to do with, and two runs gave up unheard). Whoever waits is in a line, and the line is the order:
+//   - A slot goes to the first in line that can use it. One that waits for its own checkout lets others by, but nobody passes it INTO that checkout. --first (the lander's) goes before all.
+//   - A run that must be ALONE (--exclusive, a timing) puts its hold up only when nothing runs. Until then it lets others by, for PATIENCE_MS; then those who came after it stand
+//     behind it, so it gets its turn when what runs is over. So a hold in the folder now means: it is at work.
+//   - A run says WHICH CHECKOUT it works on (--on, --reads; hold({ on: [..], reads: [..] })). Two in one checkout wait for each other unless both only read. Unsaid, it is the folder it was
+//     started in, if that is a checkout, and every checkout among the paths it was given; if there is none, the one shared bucket, as before.
+//   - --short: a lane of its own (slot 8), for a run that is over in 90 s; one that is not is ended with all it started, exit 5.
+//   - THE FILE FROM BEFORE THE LINE may run beside this one: it knows nothing of the line and takes a free slot when it sees one, but it reads these locks, and two never share a checkout by it:
+//     a run on several checkouts writes no `tree`, which it takes as standing in everybody's way. Its own hold is honoured here as ever. What it cannot see is a checkout an OLD run did not name.
 //
 //   const h = require('./heavy-run.js').hold({ cmd: 'js-suite' });   // waits, or exits 3 loudly; releases on exit
 
@@ -119,7 +130,7 @@ const DEFAULT_SLOTS = 2;
 const MAX_SLOTS = 8;
 const NON_GIT_TREE = '(not in a git tree)';
 const TOKEN_ENV = 'CONSONANCE_HEAVY_RUN_TOKEN';
-const MAX_WAIT_MS = 30 * 60 * 1000;
+const MAX_WAIT_MS = 90 * 60 * 1000;      // D923: was 30. In a line that moves by its order a long wait is a wait with an end; giving up is told on the board (tellGivenUp)
 const POLL_MS = 2000;
 const SAY_EVERY_MS = 60 * 1000;
 const YOUNG_MS = 30 * 60 * 1000;         // D283: a lock younger than this is taken only when a SECOND method also says its holder is gone (the full suite took 1,570 s)
@@ -404,6 +415,59 @@ function resolveTree(cwd = process.cwd(), run = spawnSync, platform = process.pl
   return platform === 'win32' ? p.toLowerCase() : p;
 }
 
+// ── D923: THE LINE (see the header). A runner that waits has a file of its own, heavy-run.wait-<token>.lock (a name the file from before the line never looks at, and the
+// manifest's heavy-run.*.lock covers), and touches it at every look; one not touched for LINE_STALE_MS, or whose pid is gone, stands in nobody's way. ──
+const LINE_RE = /^heavy-run\.wait-[0-9a-f-]+\.lock$/;
+const LINE_STALE_MS = 60 * 1000;
+const PATIENCE_MS = 15 * 60 * 1000;      // a run that must be alone lets others pass this long; then those who came after it stand behind it
+const SHORT_MS = 90 * 1000;              // a --short run is ended after this
+const SHORT_SLOT = MAX_SLOTS;            // its lane: a slot file the older runners read too, above every usual slot count
+const NO_CHECKOUT = '(no checkout)';
+const treeKey = (p) => (process.platform === 'win32' ? path.resolve(p).toLowerCase() : path.resolve(p));
+/** The checkout a path lies in, as resolveTree names it, or null. */
+function checkoutOf(p) { for (let d = path.resolve(p); ; d = path.dirname(d)) { if (fs.existsSync(path.join(d, '.git'))) return treeKey(d); if (d === path.dirname(d)) return null; } }
+const ONLY_STARTS = /[\\/]consonance[\\/](tools[\\/]heavy-run|benches[\\/]bench)\.js$/i;   // these start a run; they are not what it works on
+/** What a run says itself: [{ tree, reads }]. 'none' is no checkout at all. A place that is no checkout is refused, never guessed. */
+function saidWorks({ on = [], reads = [] }) {
+  const out = []; for (const [list, r] of [[on, false], [reads, true]]) for (const p of list) { if (p === 'none') continue; const tree = checkoutOf(p); if (!tree) throw Object.assign(new Error(`heavy-run: ${p} is in no checkout, so it says nothing of where this run works. Name a checkout, or none.`), { code: 'HEAVY_RUN_USAGE' }); out.push({ tree, reads: r }); }
+  return out;
+}
+/** What a run works on when it did not say: the folder it was started in, if that is a checkout, and every checkout among the paths it was given. Neither: the one shared bucket. */
+function worksOf({ on = [], tree }) {
+  const named = new Set(on.filter((p) => !ONLY_STARTS.test(p)).map(checkoutOf).filter(Boolean)); if (tree !== NON_GIT_TREE) named.add(tree);
+  return (named.size ? [...named] : [tree]).map((t) => ({ tree: t, reads: false }));
+}
+/** The same of another's lock. null: it does not say, and stands in everybody's way. One from before the line is judged by its tree AND the paths it was given. */
+function claimsOf(h) {
+  if (Array.isArray(h.works)) return h.works; if (!h.tree) return null;
+  const all = worksOf({ on: Array.isArray(h.on) ? h.on : [], tree: h.tree }); return all.some((w) => w.tree === h.tree) ? all : [...all, { tree: h.tree, reads: false }];
+}
+const clash = (a, b) => a === null || b === null || a.some((x) => b.some((y) => x.tree === y.tree && !(x.reads && y.reads)));
+/** THE RULE OF THE LINE, nothing but reckoning. me { works, exclusive, short }; live [{ k, h }]; ahead: those before me in line, in order; free: the usual slots that are free, lane: whether
+ *  the short lane is. -> { go: slot } or { live: [...], ahead: [...], why: 'tree' | 'full' | 'line' } */
+function turn({ me, live, ahead, free, lane, n, t, patienceMs }) {
+  const hits = (a, b) => n === 1 || clash(a, b), at = live.map((x) => ({ x, works: claimsOf(x.h) })), wait = (why, l, a = []) => ({ live: l, ahead: a, why });
+  if (me.exclusive) return live.length ? wait('full', live) : ahead.length ? wait('line', [], ahead) : { go: free[0] || 1 };
+  const held = at.filter((q) => hits(me.works, q.works)); if (held.length) return wait('tree', held.map((q) => q.x));
+  const before = []; let room = free.length;
+  for (const a of ahead) {
+    if (a.exclusive) {   // it lets others by while it could not start anyway, and not for ever; a short one may still pass while a long one is at work
+      if (live.length && (t - a.at < patienceMs || (me.short && live.some((x) => !x.h.short)))) continue;
+      return wait('line', live, [a]);
+    }
+    if (hits(me.works, a.works)) return wait('line', [], [a]);
+    if (!a.short && !at.some((q) => hits(a.works, q.works)) && !before.some((b) => hits(a.works, b.works))) room--;   // it can start now, so one free slot is its
+    before.push(a);
+  }
+  if (me.short && lane) return { go: SHORT_SLOT };
+  return room > 0 ? { go: free[0] } : wait('full', live, before);
+}
+/** Giving up is heard: one line on the board, by the seat's own mount, from a child of its own so that nothing waits on it. */
+function tellGivenUp(e, { cmd, dataDir, env = process.env, spawnFn = require('child_process').spawn }) {
+  const url = seatMountUrl({ dataDir: dataDir === undefined ? manifestDataDir() : dataDir, env }); if (!url) return false;
+  spawnFn(process.execPath, [__filename, '--post-board', url, `heavy-run: GAVE UP: "${cmd}" of seat ${seatName(env)} did NOT run. ${e.message}`], { detached: true, stdio: 'ignore', windowsHide: true }).unref(); return true;
+}
+
 /** What a lock says of WHERE its run works, beside its tree: the folder it was started in, and every full path among its arguments. A run started outside
  *  any git tree works on a checkout all the same, and the janitor must know which (janitor.js heldLocks). Paths only, never the arguments themselves. */
 function workPlace(argv = process.argv.slice(1), cwd = process.cwd()) {
@@ -481,6 +545,7 @@ function acquire({
   alive = pidAlive, confirmGone = pidGone, identify = processIdentity, workLeft = startedWork, log = (s) => process.stderr.write(s + '\n'), now = () => Date.now(), sleep = sleepSync,
   writes, diskFree = freeBytes, diskTotal = janitorTotal, heavy, exclusive = false, holdMaxMs = HOLD_MAX_MS, holdOnly = false, pauseMs, timing = false,
   idleSample = idleSampleTree, idleReport, idleWindowMs = IDLE_WINDOW_MS, idleCpuS = IDLE_CPU_S,
+  on, reads, first = false, short = false, patienceMs = PATIENCE_MS,
 } = {}) {
   let dir = dataDir === undefined ? manifestDataDir() : dataDir;
   if (dataDir === undefined && !dir) { dir = appDefaultDataDir(); fs.mkdirSync(dir, { recursive: true }); }
@@ -496,7 +561,15 @@ function acquire({
   }
 
   checkDisk({ paths: writes || writePaths(env), free: diskFree, total: diskTotal, log });   // D287: refuses (throws) under the floor; a nested run returned above
-  const myTree = tree !== undefined ? tree : resolveTree();
+  if (first) {   // D923: a build or a landing for him goes before all; the lander's word only
+    let letter = null; try { letter = JSON.parse(fs.readFileSync(path.join(dir, 'letters.json'), 'utf8'))[String(env.CONSONANCE_PANE || '').trim()]; } catch (_) { /* no letters: nobody is the lander */ }
+    if (letter !== 'R') throw Object.assign(new Error("heavy-run: --first is the lander's (R's) word: a build or a landing. Not running; start it without --first."), { code: 'HEAVY_RUN_USAGE' });
+  }
+  const place = workPlace(), isSaid = on !== undefined || reads !== undefined;
+  const works = tree !== undefined ? [{ tree, reads: false }] : isSaid ? saidWorks({ on, reads }) : worksOf({ on: place.on, tree: resolveTree() });
+  // For the runners from before the line, which read `tree` alone: one checkout is that; none is a name nobody has; several, no tree at all, which they take as standing in everybody's way
+  const myTree = works.length === 1 ? works[0].tree : works.length ? undefined : NO_CHECKOUT;
+  place.on = [...new Set([...place.on, ...works.map((w) => w.tree).filter((t) => path.isAbsolute(t))])];   // the janitor reads these
   const token = crypto.randomUUID();
   const t0 = now();
   let said = -Infinity;
@@ -533,10 +606,10 @@ function acquire({
   let tookOver = null;
   const disagreed = new Set();   // tokens whose liveness disagreement has been said once
   const probes = new Map();      // L124: token -> { at, id }, the last identity asked of the OS for that holder
-  const works = new Map(), workSaid = new Set();   // D745: token -> { at, w }, the last look at a gone holder's started work; tokens said once
+  const leftWork = new Map(), workSaid = new Set();   // D745: token -> { at, w }, the last look at a gone holder's started work; tokens said once
   const self = selfIdentity();
-  // Does a lock held by `h` forbid me to run? Always with ONE slot (today's machine-wide lock); else when it is in my tree, or records none (a lock from before D286: unknown is the safe side).
-  const blocks = (h) => n === 1 || !h.tree || h.tree === myTree;
+  // Does a lock held by `h` forbid me to run? Always with ONE slot; else when we work on one checkout and one of us writes there, or it does not say (unknown is the safe side).
+  const blocks = (h) => n === 1 || clash(works, claimsOf(h));
 
   // D283's judgement of one lock file, unchanged: true = the lock was STALE and has been taken out of the way (the slot is free now), false = it is live.
   function takeIfStale(file, k, h) {
@@ -568,9 +641,9 @@ function acquire({
         }
       }
       if (stale && Object.prototype.hasOwnProperty.call(h, 'child')) {   // D745: the holder is gone; is the work it started? (see THE WORK A HOLDER STARTED)
-        const p = works.get(h.token);
-        if (!p || now() - p.at >= IDENTITY_RECHECK_MS) works.set(h.token, { at: now(), w: workLeft(h) });
-        const w = works.get(h.token).w;
+        const p = leftWork.get(h.token);
+        if (!p || now() - p.at >= IDENTITY_RECHECK_MS) leftWork.set(h.token, { at: now(), w: workLeft(h) });
+        const w = leftWork.get(h.token).w;
         if (workHolds(w)) {
           stale = false;
           if (!workSaid.has(h.token)) { workSaid.add(h.token); log(`heavy-run: ${describe(h)} is not running, but ${workText(w)}; the lock is NOT taken over: waiting`); }
@@ -632,13 +705,31 @@ function acquire({
     return null;
   }
   const dropMyHold = () => { if (!myHold) return; const cur = readLock(holdFile); if (cur && cur.token === token) { try { fs.unlinkSync(holdFile); } catch (_) {} } myHold = false; };
+  // My place in the line, and those before me: the lander's first, then by when they came.
+  const mine = { pid: process.pid, seat: seatName(env), cmd, at: t0, started: new Date(t0).toISOString(), token, works, exclusive, short, first }, lineFile = path.join(dir, `heavy-run.wait-${token}.lock`);
+  const before = (a, b) => (a.first === true) !== (b.first === true) ? a.first === true : a.at !== b.at ? a.at < b.at : a.token < b.token;
+  const leaveLine = () => { try { fs.unlinkSync(lineFile); } catch (_) { /* not in line */ } };
+  const beat = () => { const t = now() / 1000; try { fs.utimesSync(lineFile, t, t); } catch (_) { fs.writeFileSync(lineFile, JSON.stringify(mine)); try { fs.utimesSync(lineFile, t, t); } catch (_e) { /* the next look */ } } };
+  const aheadOfMe = () => {
+    const out = [];
+    for (const f of fs.readdirSync(dir)) {
+      if (!LINE_RE.test(f)) continue;
+      const file = path.join(dir, f), h = readLock(file); if (h === null || h.token === token) continue;
+      let quiet; try { quiet = now() - fs.statSync(file).mtimeMs; } catch (_) { continue; }
+      if (h.unreadable || !Number.isFinite(h.at)) { if (quiet > LINE_STALE_MS) try { fs.unlinkSync(file); } catch (_) {} continue; }   // being written this instant, or a leftover
+      if (!alive(h.pid)) { try { fs.unlinkSync(file); } catch (_) {} continue; }   // it is gone; were it not, it would write its place again at its next look
+      if (quiet <= LINE_STALE_MS && before(h, mine)) out.push(h);
+    }
+    return out.sort((a, b) => (before(a, b) ? -1 : 1));
+  };
   const holdWait = (h) => {
     const waited = now() - t0;
     if (waited >= maxWaitMs) { dropMyHold(); throw Object.assign(new Error(`heavy-run: gave up waiting on an exclusive hold after ${mins(waited)} — ${describe(h)} still holds ${holdFile}. Not running inside it: an exclusive hold is a quiet window (a timing session or a landing). Wait for it, or ask that seat.`), { code: 'HEAVY_RUN_TIMEOUT', holder: h, holders: [h] }); }
     if (!saidHold) { saidHold = true; log(`heavy-run: waiting on an exclusive hold by ${describe(h)}`); }
     sleep(pollMs);
   };
-  if (exclusive) {
+  /** Write my hold. False: another's stands. */
+  function takeHold() {
     for (;;) {
       const f = foreignHold();
       if (f && f.ignored) {   // past the maximum: moved aside, loudly (said by foreignHold), so this run's hold can be written
@@ -649,29 +740,29 @@ function acquire({
         try { fs.unlinkSync(aside); } catch (_) {}
         continue;
       }
-      if (f) { holdWait(f.h); continue; }
+      if (f) return false;
       let hfd;
       try { hfd = fs.openSync(holdFile, 'wx'); } catch (e) { if (e.code === 'EEXIST') continue; throw e; }
-      const hrec = { pid: process.pid, seat: seatName(env), cmd, exclusive: true, tree: myTree, ...workPlace(), started: new Date(now()).toISOString(), token, image: self.image, holder_start: self.holder_start };
+      const hrec = { pid: process.pid, seat: seatName(env), cmd, exclusive: true, tree: myTree, works, ...place, started: new Date(now()).toISOString(), token, image: self.image, holder_start: self.holder_start };
       if (holdTookOver) hrec.took_over = holdTookOver;
       if (pauseMs) { hrec.pause = true; hrec.max_ms = pauseMs; }   // D675: a pause, honoured for max_ms instead of HOLD_MAX_MS (holdLimitMs)
       try { fs.writeSync(hfd, JSON.stringify(hrec)); } finally { fs.closeSync(hfd); }
       myHold = true;
       myHoldRec = hrec;
-      break;
+      return true;
     }
-    // D675: a pause holds the hold and NO slot: runs already in a slot finish, every new one waits on the hold.
-    if (holdOnly) return { file: holdFile, slot: 0, reentrant: false, holder: myHoldRec, release() { dropMyHold(); } };
   }
-  // An exclusive holder waits for EVERY other run (any tree, any seat); everyone else by the slot rules.
-  const blocksMe = (h) => exclusive || blocks(h);
+  // D675: a pause holds the hold and NO slot: runs already in a slot finish, every new one waits on the hold. It stands in no line: it is there to stop what comes.
+  if (holdOnly) {
+    while (!takeHold()) { const f = foreignHold(); if (f && !f.ignored) holdWait(f.h); }
+    return { file: holdFile, slot: 0, reentrant: false, holder: myHoldRec, release() { dropMyHold(); } };
+  }
 
   try {
   for (;;) {
-    if (!exclusive) {   // D663: a hold binds every runner but its holder and the holder's children
-      const fh = foreignHold();
-      if (fh && !fh.ignored) { holdWait(fh.h); continue; }
-    }
+    beat();
+    const fh = foreignHold();   // D663: a hold binds every runner but its holder and the holder's children
+    if (fh && !fh.ignored) { holdWait(fh.h); continue; }
     // Look at every slot — the ones above n too: a runner told to use fewer slots still honours a holder in another.
     const live = [], free = [];
     for (let k = 1; k <= MAX_SLOTS; k++) {
@@ -680,30 +771,40 @@ function acquire({
       if (takeIfStale(file, k, h)) { if (k <= n) free.push(k); continue; }
       live.push({ k, file, h });
     }
-    const blockers = live.filter((x) => blocksMe(x.h));
-    if (blockers.length === 0 && free.length) {
-      const k = free[0], file = slotFile(dir, k);
-      const rec = { pid: process.pid, seat: seatName(env), cmd, tree: myTree, ...workPlace(), started: new Date(now()).toISOString(), token, image: self.image, holder_start: self.holder_start };
+    const lane = n > 1 && n < SHORT_SLOT && !live.some((x) => x.k === SHORT_SLOT);
+    const my = turn({ me: mine, live, ahead: aheadOfMe(), free, lane, n, t: now(), patienceMs });
+    if (my.go) {
+      if (exclusive) {
+        // D923: the hold goes up only now that nothing runs. Whoever claims after it sees it and goes back; whoever claimed before it is seen here, and then the hold comes down again.
+        if (!takeHold()) continue;
+        const other = () => { for (let j = 1; j <= MAX_SLOTS; j++) if (readLock(slotFile(dir, j)) !== null) return true; return false; };
+        for (let i = 0; i < 5 && other(); i++) sleep(Math.min(pollMs, 200));
+        if (other()) { dropMyHold(); sleep(Math.floor(Math.random() * pollMs)); continue; }
+      }
+      const k = my.go, file = slotFile(dir, k);
+      const rec = { pid: process.pid, seat: seatName(env), cmd, tree: myTree, works, ...place, started: new Date(now()).toISOString(), token, image: self.image, holder_start: self.holder_start };
       if (tookOver) rec.took_over = tookOver;
+      if (short) rec.short = true;
       if (timing === true) rec.timing = true;   // D678 N1: a timing session SAYS it is one (--timing); --status gates on this mark, never on the label
       if (beforeClaim) beforeClaim({ slot: k, file });   // a seam for the tests: the instant between looking and claiming
       let fd;
-      try { fd = fs.openSync(file, 'wx'); } catch (e) { if (e.code === 'EEXIST') continue; throw e; }
+      try { fd = fs.openSync(file, 'wx'); } catch (e) { if (e.code === 'EEXIST') { dropMyHold(); continue; } throw e; }
       try { fs.writeSync(fd, JSON.stringify(rec)); } finally { fs.closeSync(fd); }
       if (onClaim) onClaim({ slot: k, file });
       // Two runners of one tree can each claim a DIFFERENT free slot in the same instant. Look again: whoever finds another lock that blocks it backs off, so the one that
       // proceeds is the one that saw nobody, and any later claimer sees it (that claimer's look comes after its own write, which comes after the earlier one's look).
-      let clash = false;
-      for (let j = 1; j <= MAX_SLOTS && !clash; j++) {
+      let rival = false;   // one that must be alone has its hold up and has seen every slot empty under it: a claim beside it now is one that is going back
+      for (let j = 1; !exclusive && j <= MAX_SLOTS && !rival; j++) {
         if (j === k) continue;
         const o = readLock(slotFile(dir, j));
-        if (o && o.token !== token && blocks(o)) clash = true;
+        if (o && o.token !== token && blocks(o)) rival = true;
       }
-      if (!clash && !exclusive) {   // D663: a hold written between my look and my claim: back off, so a racing claim never runs inside it
+      if (!rival && !exclusive) {   // D663: a hold written between my look and my claim: back off, so a racing claim never runs inside it
         const late = foreignHold();
-        if (late && !late.ignored) clash = true;
+        if (late && !late.ignored) rival = true;
       }
-      if (!clash) {
+      if (!rival) {
+        leaveLine();
         env[TOKEN_ENV] = token;
         let released = false;
         return {
@@ -725,22 +826,23 @@ function acquire({
       continue;
     }
 
-    // Wait. Name what holds us: the locks that block us if there are any (the same tree), else every holder (all slots taken).
-    const heldBy = blockers.length ? blockers : live;
-    const named = heldBy.map((x) => x.h);
+    // Wait. Name what holds us: the locks in our checkout if there are any, else every holder, or who is before us in the line.
+    const named = [...my.live.map((x) => x.h), ...(my.live.length ? [] : my.ahead)], heldBy = my.live, tail = my.live.length && my.ahead.length ? `, ${my.ahead.length} before this run in the line` : '';
+    if (!named.length) { sleep(pollMs); continue; }   // a claim came and went between two looks
+    const unsaid = my.why === 'tree' && works.some((w) => w.tree === NON_GIT_TREE) ? '. This run does not say which checkout it works on: with --on <checkout> (or --on none) it need not wait for runs elsewhere' : '';
     const waited = now() - t0;
     if (waited >= maxWaitMs) {
       const many = named.length > 1;
-      throw Object.assign(new Error(`heavy-run: gave up after ${mins(waited)} — ${many ? `${named.map(describe).join(' and ')} still hold the slots` : `${describe(named[0])} still holds ${heldBy[0].file}`}. Not running anyway: two heavy runs in one tree make both readings meaningless. Wait for ${many ? 'them' : 'it'}, or ask ${many ? 'those seats' : 'that seat'}.`), { code: 'HEAVY_RUN_TIMEOUT', holder: named[0], holders: named });
+      throw Object.assign(new Error(`heavy-run: gave up after ${mins(waited)} — ${many ? `${named.map(describe).join(' and ')} still hold the slots` : `${describe(named[0])} ${heldBy.length ? `still holds ${heldBy[0].file}` : 'is still before this run in the line'}`}. Not running anyway: two heavy runs in one tree make both readings meaningless. Wait for ${many ? 'them' : 'it'}, or ask ${many ? 'those seats' : 'that seat'}.`), { code: 'HEAVY_RUN_TIMEOUT', holder: named[0], holders: named });
     }
-    watchIdle(named);
+    watchIdle(heldBy.map((x) => x.h));
     if (now() - said >= SAY_EVERY_MS) {
-      log(`heavy-run: waiting on ${named.map(describe).join(' and ')}${blockers.length ? (n === 1 ? ' — one heavy run at a time' : ' — it holds this tree') : ` — all ${n} slots are held`}`);
+      log(`heavy-run: waiting on ${named.map(describe).join(' and ')}${n === 1 && heldBy.length ? ' — one heavy run at a time' : my.why === 'tree' ? ' — it holds this tree' : my.why === 'line' ? ' — before this run in the line' : exclusive ? ' — this run must be alone; it stops nobody while it waits' : ` — all ${n} slots are held`}${tail}${unsaid}`);
       said = now();
     }
     sleep(pollMs);
   }
-  } catch (e) { dropMyHold(); throw e; }   // D663: a holder that gives up (the max wait) leaves no hold behind
+  } catch (e) { dropMyHold(); leaveLine(); throw e; }   // D663: a holder that gives up (the max wait) leaves no hold behind
 }
 
 /** Take the lock for this process (waiting as acquire does) and release it on exit, error and signal. On a timeout or a
@@ -752,6 +854,7 @@ function hold(opts = {}) {
   let h;
   try { h = acquire(opts); } catch (e) {
     process.stderr.write(e.message + '\n');
+    if (e.code === 'HEAVY_RUN_TIMEOUT') { try { tellGivenUp(e, { cmd: opts.cmd, dataDir: opts.dataDir, env: opts.env }); } catch (_) { /* it is said on stderr, and by the exit */ } }
     process.exit(e.code === 'HEAVY_RUN_TIMEOUT' ? 3 : e.code === 'HEAVY_RUN_DISK' ? 4 : 2);
   }
   if (h.reentrant) return h;
@@ -809,6 +912,8 @@ function status({ dataDir, env = process.env, slots, alive = pidAlive, confirmGo
     if (x.timing) out.timingSlots.push(k);
     out.slots.push(x);
   }
+  let names = []; try { names = fs.readdirSync(dir).filter((f) => LINE_RE.test(f)); } catch (_) { /* no data folder yet: nobody waits */ }
+  out.line = names.map((f) => readLock(path.join(dir, f))).filter((h) => h && !h.unreadable && Number.isFinite(h.at) && alive(h.pid)).sort((a, b) => (b.first === true) - (a.first === true) || a.at - b.at);
   const hf = path.join(dir, HOLD_NAME), hh = readLock(hf);
   const hj = judge(hf, hh);
   if (hh === null) out.hold = { state: 'none' };
@@ -838,6 +943,7 @@ function statusReport(s) {
     else if (x.state === 'writing') lines.push(`  slot ${x.k}: being claimed this instant (unreadable, young)`);
     else lines.push(`  slot ${x.k}: free${x.stale ? ` (a stale lock, ${x.stale}: ${who(x.holder)}; the next runner takes it over)` : ''}`);
   }
+  (s.line || []).forEach((h, i) => lines.push(`  in line, ${i + 1}: ${who(h)}${h.first ? ' — goes before all' : ''}${h.exclusive ? ' — must be alone; it stops nobody yet' : ''}${h.short ? ' — short' : ''}`));
   const why = [];
   if (s.holdStands) why.push('an exclusive hold stands');
   for (const k of s.timingSlots || []) why.push(`slot ${k} is marked a timing session (--timing)`);
@@ -845,7 +951,7 @@ function statusReport(s) {
   return { text: lines.join('\n') + '\n', code: why.length ? 1 : 0 };
 }
 
-module.exports = { workPlace, startedWork, recordStarted, describeHolder: describe, status, statusReport, gamesIn, readProcesses, holdLimitMs, PAUSE_MAX_MS, runCli,IDLE_WINDOW_MS, IDLE_CPU_S, IDLE_CHECK_MS, idleSampleTree, seatMountUrl, postBoardVia, reportIdle, HOLD_NAME, HOLD_MAX_MS, runCli, acquire, hold, cpuMask, spreadMask, coreMasks, applyCap, profile, pidAlive, pidGone, processIdentity, sameHolder, START_TOLERANCE_MS, IDENTITY_RECHECK_MS, slotCount, slotFile, resolveTree, checkDisk, writePaths, freeBytes, LOCK_NAME, TOKEN_ENV, MAX_WAIT_MS, YOUNG_MS, DEFAULT_SLOTS, MAX_SLOTS, NON_GIT_TREE, DISK_WARN_BYTES, DISK_REFUSE_BYTES };
+module.exports = { checkoutOf, saidWorks, worksOf, claimsOf, turn, tellGivenUp, PATIENCE_MS, SHORT_MS, SHORT_SLOT, NO_CHECKOUT, workPlace, startedWork, recordStarted, describeHolder: describe, status, statusReport, gamesIn, readProcesses, holdLimitMs, PAUSE_MAX_MS, runCli,IDLE_WINDOW_MS, IDLE_CPU_S, IDLE_CHECK_MS, idleSampleTree, seatMountUrl, postBoardVia, reportIdle, HOLD_NAME, HOLD_MAX_MS, runCli, acquire, hold, cpuMask, spreadMask, coreMasks, applyCap, profile, pidAlive, pidGone, processIdentity, sameHolder, START_TOLERANCE_MS, IDENTITY_RECHECK_MS, slotCount, slotFile, resolveTree, checkDisk, writePaths, freeBytes, LOCK_NAME, TOKEN_ENV, MAX_WAIT_MS, YOUNG_MS, DEFAULT_SLOTS, MAX_SLOTS, NON_GIT_TREE, DISK_WARN_BYTES, DISK_REFUSE_BYTES };
 
 // D663: `node heavy-run.js --run [--exclusive] --cmd "<what>" -- <program> [args...]` runs one program under the lock (and the hold, with --exclusive) and exits
 // with its code. For a run that is not node (a Blender bake, a game run over 10 s, a timing session's own binary): GATES.md, "The heavy-run lock".
@@ -870,17 +976,25 @@ function mangledCmd(prog) {
   return drives.length ? drives : null;
 }
 const PRIORITIES = { belownormal: 'PRIORITY_BELOW_NORMAL', idle: 'PRIORITY_LOW' };
-const RUN_USAGE = 'heavy-run: usage: node heavy-run.js --run [--exclusive] [--timing] [--priority belownormal|idle] --cmd "<what>" -- <program|script.cmd> [args...]\n'
+const RUN_USAGE = 'heavy-run: usage: node heavy-run.js --run [--on <checkout>|none] [--reads <checkout>] [--short] [--exclusive] [--timing] [--priority belownormal|idle] --cmd "<what>" -- <program|script.cmd> [args...]\n'
+  + '  --on says which checkout the run works on (again for a second; none: it touches none), --reads one it only reads. Runs in different checkouts do not wait for each other.\n'
+  + '  --short: it is over in 90 s, or it is ended. It has a lane of its own. --first: the lander\'s only, a build or a landing.\n'
   + '  --timing marks a timing session: another seat\'s --status exits 1 while it runs. The --cmd label is never read for that.\n'
   + '  A .cmd or .bat is started by heavy-run itself, from an argument list: never compose `start ... cmd /c ...` by hand.\n'
   + '  --priority is set before anything starts, so all the run starts inherits it.\n'
   + '  From Git Bash, an argument that begins with a slash is rewritten into a path before node sees it: pass a script\'s own switches as words or with a dash.\n';
-function runCli(argv, { spawn = require('child_process').spawn, setPriority = (p) => require('os').setPriority(0, p) } = {}) {
+/** End a run and all it started. */
+function endTree(cp) { if (process.platform === 'win32') spawnSync('taskkill', ['/T', '/F', '/PID', String(cp.pid)], { windowsHide: true, stdio: 'ignore', timeout: 15000 }); else cp.kill('SIGKILL'); }
+function runCli(argv, { shortMs = SHORT_MS, spawn = require('child_process').spawn, setPriority = (p) => require('os').setPriority(0, p) } = {}) {
   const dd = argv.indexOf('--');
   const flags = dd < 0 ? argv : argv.slice(0, dd), prog = dd < 0 ? [] : argv.slice(dd + 1);
   const ci = flags.indexOf('--cmd');
   const cmd = ci >= 0 ? flags[ci + 1] : undefined;
   if (!prog.length || !cmd) { process.stderr.write(RUN_USAGE); return 2; }
+  const all = (f) => flags.flatMap((a, i) => (a === f && i !== ci + 1 ? [flags[i + 1]] : [])), on = all('--on'), reads = all('--reads'), short = flags.includes('--short');
+  if ([...on, ...reads].some((v) => !v || v.startsWith('--'))) { process.stderr.write(RUN_USAGE); return 2; }
+  if (short && !on.length && !reads.length) { process.stderr.write('heavy-run: --short needs --on <checkout> (or --on none), so that it never waits for a run it has nothing to do with. Not running.\n'); return 2; }
+  if (short && (flags.includes('--exclusive') || flags.includes('--timing'))) { process.stderr.write('heavy-run: --short runs beside others; a timing must be alone. Not running.\n'); return 2; }
   const drives = mangledCmd(prog);
   if (drives) {
     process.stderr.write('heavy-run: refused: `' + path.win32.basename(prog[0]) + ' ' + drives.join(' ') + '`. Git Bash rewrote cmd\'s switch (/c, /d, /s or /k) into a drive before node saw it, '
@@ -910,16 +1024,17 @@ function runCli(argv, { spawn = require('child_process').spawn, setPriority = (p
     try { setPriority(require('os').constants.priority[PRIORITIES[prio]]); }
     catch (e) { process.stderr.write(`heavy-run: --priority ${prio} could not be set (${e.message}). Not running.\n`); return 2; }
   }
-  const lock = hold({ cmd, exclusive: flags.includes('--exclusive'), timing: flags.includes('--timing') });
+  const lock = hold({ cmd, exclusive: flags.includes('--exclusive'), timing: flags.includes('--timing'), first: flags.includes('--first'), short, ...(on.length || reads.length ? { on, reads } : {}) });
   // D745: started without waiting on it (it was spawnSync), so the pid it starts goes into the lock while it runs (see THE WORK A HOLDER STARTED).
   return new Promise((resolve) => {
-    let settled = false;
-    const end = (code) => { if (!settled) { settled = true; resolve(code); } };
+    let settled = false, over = null, late = false;
+    const end = (code) => { if (!settled) { settled = true; clearTimeout(over); resolve(late ? 5 : code); } };
     const started = new Date().toISOString();
     let cp;
     try { cp = spawn(program, args, opts); } catch (e) { process.stderr.write(`heavy-run: could not start ${prog[0]}: ${e.message}\n`); return end(2); }
     cp.on('error', (e) => { process.stderr.write(`heavy-run: could not start ${prog[0]}: ${e.message}\n`); end(2); });
     cp.on('exit', (code) => end(code === null ? 1 : code));
+    if (short && !lock.reentrant) over = setTimeout(() => { late = true; process.stderr.write(`heavy-run: a --short run is over in ${shortMs / 1000} s; this one was not and was ended, with all it started. Start it without --short.\n`); endTree(cp); }, shortMs);
     if (Number.isInteger(cp.pid) && !lock.reentrant && !recordStarted(lock, cp.pid, started)) process.stderr.write(`heavy-run: note: the pid this run started (${cp.pid}) could not be written into its lock; if this holder is stopped alone, work it started is not seen by the lock.\n`);
   });
 }
