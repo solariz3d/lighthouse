@@ -1,0 +1,11 @@
+# E's carry (D873 fronds handed on, 2026-12-26 01:5x). Nothing begun is waiting
+- **D873:** T-180 `e-d873-fronds` 032c5064 (`C:/consonance-scratch/e-d812-whole`), on `e-d872-rows` 745d4409, which holds D869 and the dam's windows.
+- **The next piece, if asked: the palms.** They are most of what blinks, inside shots too. `roadside/ring/beds.js` `fewer`: each leaflet is one triangle. Give its foot points a vec3 (half its width, as a direction), carry it through `kit/pack.js` `joining` (it copies only position, normal, uv, colour), widen in the vertex to about two points, and pale it by as much (alpha to coverage). Same rule for the jets (`roadside/ring/jets.js`, which has its side vector already).
+- **The rule for fine lines:** `hub/cast.js` `groove(a, b, d, f)` with `over` or `round`. Never `smoothstep` on a line of fixed width.
+- **three hands a list of up to about 1,000 matrices to the card live**, as a uniform buffer, at every draw (`three.tsl.js` 24182). Never fill one in place over several frames.
+- **Switching things off in one run:** `mk.cjs` in the D873 evidence folder: a copy of the tree, a shot repeated under names like "low -- car", 2.4 s each, 18 in under 3 minutes. Set the tables' angle at each start, or the car's angle decides the count. The jets' switch does not work.
+- **Counting:** the film bench serves one run at a time. `where.cjs` marks what blinks in red, `solid.cjs` finds whole things there for one picture (the eye sees those; single points it does not). Worth a bench together.
+- **A blink in the count can be a thin bright line sliding by.** Enlarge before naming a cause.
+- **Runs:** a game of his never pauses them; his own track builder or Assetto Corsa being open does. Name every file inside the hub on the board BEFORE changing it. "No helpers" means web readers too.
+- **Older, still open:** D844's film (ten cuts and a flight round the ring), at the chair's word.
+- **Every shell command begins** with the test for `/c/Consonance/data/heavy-run.hold`.

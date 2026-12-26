@@ -1,0 +1,49 @@
+{
+ "lap": "D886",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "a2ce8f1fc9145a07dda8829a50497fe03a376faa",
+  "C:/Users/nname/Desktop/lighthouse": "7a9f452eba668077d331f3684333874ddcc0a087"
+ },
+ "nodes": [
+  {
+   "id": "paint",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d886_paint_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d886-paint-B_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/home/world/**/*.bin",
+    "app/home/world/**/*.json",
+    "app/home/world/**/*.glb",
+    "app/test/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.py",
+    "tools/blender/rim_bridges/*.md",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/core/worldground.js",
+    "tools/**/*.js",
+    "tools/**/*.json",
+    "app/home/world/**/*.png",
+    "app/home/world/**/*.jpg",
+    "app/home/world/**/*.webp",
+    "app/home/world/**/*.ktx2"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

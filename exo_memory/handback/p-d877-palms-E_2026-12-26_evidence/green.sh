@@ -1,0 +1,1 @@
+f=$1; ffmpeg -v error -i $f -vf "crop=$2" -f rawvideo -pix_fmt rgb24 - | node -e "const b=[];process.stdin.on('data',d=>b.push(d)).on('end',()=>{const p=Buffer.concat(b);let n=0,g=0;for(let i=0;i<p.length;i+=3){const e=p[i+1]-Math.max(p[i],p[i+2]);if(e>8)n++;g+=Math.max(0,e);}console.log('$f green points',n,'greenness',g);})"
