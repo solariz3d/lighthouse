@@ -48,7 +48,7 @@ async function runList({ parts, limit, out, sheet, log, one, now = Date.now }) {
   write();
   for (const p of parts) {
     if (!p.spec) { log(`\n${p.name}: not opened: ${p.why}`); continue; } const before = p.unless && parts.find((x) => x.name === p.unless);
-    if (halt) { p.state = 'not opened'; p.why = halt; continue; } if (before && before.opened) { p.state = 'not needed'; p.why = before.name + ' opened'; log(`\n${p.name}: not needed, ${p.why}`); write(); continue; }
+    if (halt) { p.state = 'not opened'; p.why = halt; continue; } if (before && (before.opened || before.state === 'not needed')) { p.state = 'not needed'; p.why = before.opened ? before.name + ' opened' : before.why; log(`\n${p.name}: not needed, ${p.why}`); write(); continue; }
     log(`\n=== ${p.name}`); const folder = path.join(out, p.name); fs.mkdirSync(folder, { recursive: true });
     try { const { r, ok, telling } = await one(p.spec, folder, { deadline: end }), run = r.runs[r.runs.length - 1]; p.state = run ? STATE[run.how] : 'gone through without the game'; p.ok = ok; p.telling = telling; p.opened = !!run && run.load !== null; p.run = run || null; p.first = r.first || null; p.back = r.back;
       if (!r.back.ok) halt = 'after ' + p.name + ' not every file was back'; else if (run && run.how === 'byhand') halt = 'the game was closed by hand'; else if (run && /^the car was not held/.test(run.tour?.why || '')) { halt = run.tour.why; p.ok = false; p.why = halt; } else if (run && run.how === 'late') halt = 'the visit\'s time was over'; }
