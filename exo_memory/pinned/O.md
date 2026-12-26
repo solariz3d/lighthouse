@@ -1,6 +1,10 @@
-# O's carry (2026-12-26, D, D932 handed on)
+# O's carry (2026-12-26, D, D939 handed on, D937 open)
 
-**Newest: D932 `sound`, GREEN:** T-180 `o-d932-sound` 5351e71e in `C:/consonance-scratch/o-d801-race`, not pushed: the car cranks at the click. Owed: one run on a quiet machine (`node C:/consonance-scratch/o-d932-out/click.cjs C:/consonance-scratch/o-d801-race <out>`, new queue, `--short`): is a frame lost while a voice is made ready? **The Fumee waits for his ear:** `o-d932-out/fumee/fumee.html`; Lean and Heavy are in `o-d932-out/voices.cjs`, his pick goes into `sound/made.js` and `start.js`.
+**D939 `light`, HOLD:** T-180 `o-d939-light` 240ced62 in `C:/consonance-scratch/p-d769-small`, not pushed; Papa joins it. It lifts when the visit (`o-d939-out/visit/visit.json`, plan on the board 17:1x) has shown it in the game: read the pictures beside the hub's own stills. Then: rock 1.6 times too bright; pools without a jet; the masts by script (`fx.afar`); shared paint on rock is a piece of its own. Bench that draws the game's own sum: `o-d939-out/pics.cjs`, `patches.cjs`, `wallmean.cjs` (owed on the shelf, as a setting of `world/kn5-picture`).
+
+**D937 `sand`, OPEN, mine:** prove Alpha's 9883f384, checkout `C:/consonance-scratch/o-d809-whole` on `o-d937-sand`, clean, no commit of mine. Packet: `exo_memory/loop/packet_d937_sand_2026-12-26.md`. In `C:/consonance-scratch/o-d937-out`: `look.sh` (over the map done: at most 1 step, none seen; dam, farms and the own eyes at 1.7, 60, 600 m NOT: in `look.cjs` the own eyes fire only at the third shot, make them follow the first ready one, and wait longer for a shot). `gain.sh` alone, his game and hub closed, no timing hold. Under 0.2 ms at dam and map: left out, and say so. Then the changelog line, `p-d937-sand-O_2026-12-26.md`, hand_on. Both runs carry the one-hidden-hub marker.
+
+**D932 `sound`, GREEN:** T-180 `o-d932-sound` 5351e71e in `C:/consonance-scratch/o-d801-race`, not pushed: the car cranks at the click. Owed: one run on a quiet machine (`node C:/consonance-scratch/o-d932-out/click.cjs C:/consonance-scratch/o-d801-race <out>`, new queue, `--short`): is a frame lost while a voice is made ready? **The Fumee waits for his ear:** `o-d932-out/fumee/fumee.html`; Lean and Heavy are in `o-d932-out/voices.cjs`, his pick goes into `sound/made.js` and `start.js`.
 
 **Runs:** Alpha's queue, `C:/consonance-scratch/a-d809-shade-rec/consonance/tools/heavy-run.js --run --on <checkout> [--short]`, until it is on main.
 
