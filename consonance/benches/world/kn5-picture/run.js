@@ -1,5 +1,5 @@
 'use strict';
-/* run.js: pictures of a kn5 from any camera, worked out here by the sums of the game's plain shaders (draw.js). What it leaves out: shadows, haze, mirrors, the Shaders Patch and all its settings but three: how a picture runs, light that is added, and what glows by night.
+/* run.js: pictures of a kn5 from any camera, worked out here by the sums of the game's plain shaders (draw.js). What it leaves out: shadows, haze, mirrors, the Shaders Patch and all its settings but these: how a picture runs, light that is added, what glows and what is dimmed by night, and that water has the sky in it.
  * So it says whether the file is right, not how the game will look. */
 const fs = require('fs'), path = require('path'), { refuse } = require('../../lib/tree.js'), { openKn5, draw, toldBy } = require('./draw.js');
 const three = (t, what) => { const v = String(t).split(',').map(Number); if (v.length !== 3 || !v.every(Number.isFinite)) throw refuse(what + ' is x,y,z, got ' + JSON.stringify(t)); return v; };
