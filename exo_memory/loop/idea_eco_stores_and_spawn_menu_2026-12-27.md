@@ -26,3 +26,9 @@ Which places; which garage he means; alone, with friends on a server, or both.
 ## Added 05:10: which places
 **HIS:** "but think the hub is a spawn, the racing circuit is a spawn, the drift circuit is a spawn, all gas stations placed in aware locations that make sense for having it distributed."
 - Fixed: hub, racing circuit, drift circuit. The gas stations fill the rest, spread by the roads and set where one would stand (a crossing, the town's edge, before a long empty stretch), not by a grid. Placed on the road map from above, his pen on it, before any is drawn.
+
+## Added 05:11: his track is the main spawn
+**HIS:** "once I make the t-180 track in the world, that becomes like the main spawns with the track itself, you know>?  the rest is like alterante spawns in the world"
+- MAIN: his T-180 track, its own grid and pits, the game's normal pits and starts; a race begins there. ALTERNATE: hub, racing circuit, drift circuit, gas stations, garage, reached by the menu. Until his track stands, the hub's top parking lot is the main one.
+- So the main spawn is a setting of the world, not a fixed place, or the world is written twice for it.
+- The menu is for cruising: in a race it stays shut (my proposal).
