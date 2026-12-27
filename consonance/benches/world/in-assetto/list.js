@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path');
 const V = require('./visit.js'), { pageOf } = require('./page.js');
 const MENU = 15, PICTURE = 3, TREMBLE = 3, QUICK = 40, TRIES = 3, CLOSE = 20, KEEP = 15, COPY = 120e6, COPY_SLOW = 50e6, MOST_MIN = 85;   // seconds, bytes a second. A hold on the machine lapses after 90 minutes
-const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', 'weather', 'style', 'date', 'far', 'settle', 'watch', 'load-limit', 'tour-limit', 'twice'];
+const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', 'weather', 'style', 'filter', 'date', 'far', 'settle', 'watch', 'load-limit', 'tour-limit', 'twice'];
 
 /** the tour, by what each stop waits for; it goes by the clock, so slow frames hardly lengthen it */
 const lengthOf = (w) => w.reduce((n, p, i) => (i ? n + Math.hypot(...p.map((v, k) => v - w[i - 1][k])) : 0), 0);
