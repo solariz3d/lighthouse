@@ -4,6 +4,7 @@
  * It goes from the pits to the track, then stop by stop: puts the car or takes the camera, waits, reads the time of every frame, takes the picture. Then it closes the game.
  * A stop with a way is not stood at but gone along, at a car's pace, by the camera alone: every second and the worst frames are written down with the place they fell in. A stop with groups switches one
  * after the other out of the world and back, each beside the whole. A stop with bare takes shadows, reflections and the mirror away, one on top of the other: not given back, so it comes last.
+ * A stop with acts does things in the game, one after the other, as the one at the wheel would: presses keys, puts the car, sets what is in its tank, waits, reads where the car is and takes pictures.
  * What the kit gives it: lib.lua of ac_apps, installed with the patch. */
 const NAME = 't180_visit';
 const lua = (v) => {
@@ -114,6 +115,23 @@ local function bare(stop, r)
   try('mirror', function() l:excludeFromSecondary(true); ac.disableVirtualMirror(true) end); spell('and out of the mirrors'); r.to = wall()
 end
 
+-- the steps of a stop with acts. The game takes the way it is given for the car's tail, so a nose is turned about
+local function near(at) local p = ac.getCar(0).position; return math.sqrt((p.x - at[1]) ^ 2 + (p.y - at[2]) ^ 2 + (p.z - at[3]) ^ 2) end
+local function acts(stop, r)
+  r.acts = {}; local function log(what, one) one = one or {}; one.what = what; r.acts[#r.acts + 1] = one; return one end
+  for i, a in ipairs(stop.acts) do
+    if a.wait then wait(a.wait)
+    elseif a.key then local k = ui.KeyIndex[a.key]; local one = log('key ' .. a.key, { front = sim.isWindowForeground, known = k ~= nil })
+      if k then try('key ' .. a.key, function() ac.sendKeyboardButtonEvent(k, true) end); wait(0.12); try('key up ' .. a.key, function() ac.sendKeyboardButtonEvent(k, false) end); wait(0.12) end
+    elseif a.put then local one = log('put', { leave = physics.allowed() and true or false }); if one.leave then try('put', function() physics.setCarPosition(0, v3(a.put), vec3(-a.nose[1], 0, -a.nose[2])); physics.setCarVelocity(0, vec3()); physics.setGentleStop(0, true) end) end; wait(0.5)
+    elseif a.fuel then local one = log('fuel', { leave = physics.allowed() and true or false }); if one.leave then try('fuel', function() physics.setCarFuel(0, a.fuel) end) end; wait(0.2)
+    elseif a.read then local c = ac.getCar(0); local one = log('read ' .. a.read, { at = { c.position.x, c.position.y, c.position.z }, kmh = c.speedKmh, fuel = c.fuel, tank = c.maxFuel }); if a.at then one.off = near(a.at) end
+      if a.nose then one.turned = math.deg(math.acos(math.max(-1, math.min(1, (c.look.x * a.nose[1] + c.look.z * a.nose[2]) / math.max(1e-6, math.sqrt(c.look.x ^ 2 + c.look.z ^ 2)))))) end
+    elseif a.picture then log('picture ' .. a.picture, { name = stop.name .. '-' .. a.picture, picture = picture(stop, '-' .. a.picture) }) end
+  end
+  local p = ac.getCar(0).position; home = vec3(p.x, p.y, p.z)
+end
+
 local function visit(stop)
   local r = { name = stop.name }; R.stops[#R.stops + 1] = r
   if stop.clock then try('hour', function() TOUR.hour = stop.clock; local function off() local d = (stop.clock - sim.timeTotalSeconds / 3600) % 24; return d > 12 and d - 24 or d end; if math.abs(off()) > 0.05 then r.moved = ac.setWeatherTimeOffset(sim.timePostOffset + off() * 3600, true) and true or false end end); wait(4) end
@@ -130,6 +148,7 @@ local function visit(stop)
   for _, f in ipairs(stop.shadeless or {}) do try('shadeless ' .. f, function() local m = ac.findNodes('trackRoot:yes'):findMeshes(f); r.shadeless = (r.shadeless or 0) + m:size(); m:setShadows(false) end) end
   try('look ' .. stop.name, function() look(stop) end)
   wait(stop.car and TOUR.settle * 2 or TOUR.settle)
+  if stop.acts then acts(stop, r) end
   r.from = wall(); r.time = frames(TOUR.watch); r.to = wall(); r.front = sim.isWindowForeground; r.fps = sim.fps; r.clip = sim.cameraClipFar
   if stop.groups then costs(stop, r) end; if stop.bare then bare(stop, r) end
   if stop.car and not stop.calm then try('tremble', function() r.tremble = tremble(3) end) end
