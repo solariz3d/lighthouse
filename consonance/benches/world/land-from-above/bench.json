@@ -97,6 +97,9 @@
     "marks": {
       "what": "picture: a numbered dot every so many metres along your lines; else 500, 0 for none"
     },
+    "points": {
+      "what": "picture: a .json of places { name: { x, z, r, c } }: each a dot with its name beside it, and with r a circle of so many metres round it; c is a colour's name (red, orange, violet, blue, green, pink, cyan, yellow, lime, white, rose), else white"
+    },
     "climb": {
       "what": "flood: the steepest ground a car climbs, in degrees; else 45. Down it may always go, over any drop"
     },
@@ -246,6 +249,16 @@
         "over": "drawn lines"
       },
       "job": "p-l405-rim-B_2026-12-24.md: the map from above, before and after"
+    },
+    {
+      "id": "places-by-name",
+      "what": "places with their names and the circle round each, from above",
+      "set": {
+        "job": "picture",
+        "checkout": "worktree",
+        "points": "places by name"
+      },
+      "job": "p-d984-table-E_2026-12-27.md: where a car can be put down and where a place counts as found, for a pen"
     },
     {
       "id": "line-on-the-drawing",
