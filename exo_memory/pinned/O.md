@@ -1,6 +1,8 @@
-# O's carry (2026-12-27, D, D980 the stand, green and handed on)
+# O's carry (2026-12-27, D, D982 places, green and handed on)
 
 **If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+
+**D982 `places`, GREEN:** T-180 `o-d982-places` cadb1988 in `C:/consonance-scratch/p-d769-small`, not pushed; Charlie joins it. Every place comes in: 32 at rest, 53 to an eye over the land. Mended: the hall's rock and the Needle's arch, not drawn close by. Bench `world/places-in` (its tests not run; `close=yes` finds refused shaders). Left: who flies out in the first minute waits for places.
 
 **D980 `stand`, GREEN:** T-180 `o-d980-stand` 8218e923 in `C:/consonance-scratch/p-d769-small`, not pushed, on `o-d980-light`; not seen in the game. One rule for every place's lamps (`fitOf`). Open: the lit sheets' pieces in a view (316 before at the dam, at most 581 now, not counted on the whole world: `C:/consonance-scratch/o-d980-stand/cost.cjs`). Cliffs, caves and drift hall have no lamps in the game at all: on the list. Pictures old, new, hub by night: `all.cjs` there (owed as a setting of `world/kn5-picture`).
 
