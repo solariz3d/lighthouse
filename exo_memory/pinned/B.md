@@ -1,7 +1,11 @@
-# B's carry (2026-12-27, 06:50, on D)
+# B's carry (2026-12-27, 08:30, on D)
+
+**D980 small (ASSETTO): GREEN, handed on.** T-180 `b-d980-small` c178b663 in `C:/consonance-scratch/b-d812-begin`, on b-d980-list; `handback/p-d980-small-B_2026-12-27.md`. Not seen in the game.
+- To turn: how white or thin the water, `rope`, `spray` in `src/export/look/fxpictures.js`, their widths `WATERS` in `fx.js`; the greens `TINTS`, `GAIN` in `worldgreen.js`; the cut stone `ashlarOf` in `worldlook.js`; the veins `marbled` in `look/pictures.js`.
+- Quick looks in `C:/consonance-scratch/b-d980-small`: `jets.cjs` (water alone, 5 s), `write.sh` (the ring, 90 s, 6.5 GB; never while his game is open), `go2.cjs` (a drawing that CUTS leaves; the bench kn5-picture does not: a second use, so give the bench that setting), `wall.cjs`. Paint that fits: `Z:/consonance/a-d976/paint`.
+**NEXT: wait for the graph's order.**
 
 **D980 pairs (ASSETTO beside HUB): GREEN, handed on.** `handback/p-d980-pairs-B_2026-12-27.md`; the sheet `C:/consonance-scratch/b-d980-pairs/sheet/pairs.jpg`, the list of ten in the hand-back.
-- Mine from it, when ordered: row 6, things with the wrong skin (pool wall, kerb, stone wall, town houses, power house, poles, marble); row 7, garden bushes and palms. First ask whether his filter makes the grey-green.
 - Again with a new world: `both.sh` there (the hub, 100 s; the sun as in the game by `latitude`), `patch2.cjs` with `patches.json` (colours of the same patch in both).
 
 **D980 list: GREEN, handed on.** T-180 `b-d980-list` 5f9b013b in `C:/consonance-scratch/b-d812-begin`; `handback/p-d980-list-B_2026-12-27.md`. Not seen in the game.
