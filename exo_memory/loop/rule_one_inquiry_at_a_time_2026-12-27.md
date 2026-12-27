@@ -22,5 +22,6 @@ What runs now outside 1 ends at its next commit, writes where it stands, and sto
 - 1: from the world's hand-back: the marks on the ground (0.5 cm over the breakers' floor, 16 cm over the plant's land); the gravel of the dam's yard climbs the rock beside the wall; the wrecks' far copies; a town doorway in grey; windows of far houses; the film; the sock and the pendulum.
 - 1: the new grandstand (48cb49d4) is on T-180's main and NOT in the world he drives: a-d976-world was joined before it.
 - 1: the room's hub build order must also bring its world: with 2, not before.
+- 1: from the landing (p-d976-landing-R, 8): `bench.test.js` stops at the `film` card and hides five more cards that are not whole (frame-times, in-assetto, kn5-picture, place-plan, there-and-back); `frame-times/check` needs a limit over 300 s.
 - 2: whatever he says about the hub from here on.
 **Wrong if** two inquiries are open at once, or he gets word of a small part by itself.
