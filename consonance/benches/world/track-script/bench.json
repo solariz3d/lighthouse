@@ -80,6 +80,23 @@
       "what": "the window's size",
       "default": "2560x1440"
     },
+    "view": {
+      "what": "how it is looked at: one screen, three (the window is all three), or a headset",
+      "values": [
+        "flat",
+        "triple",
+        "headset"
+      ],
+      "default": "flat"
+    },
+    "pictures": {
+      "what": "seconds with commas between: a picture of the screen at each, made from the calls the script gave and its own shader, in a hidden browser; none: no picture",
+      "default": ""
+    },
+    "behind": {
+      "what": "with pictures: an image to lie behind them, as the game would show; none: grey",
+      "default": ""
+    },
     "reference": {
       "what": "another lib.lua to hold the script to; none: the installed game's",
       "default": ""
@@ -98,7 +115,7 @@
   "notes": [
     "It needs Lua as wasmoon 1.16.0 (MIT) in some folder of the scratch root; it says how to put it there.",
     "It runs Lua 5.4 and the game LuaJIT 5.1: newer words are faults, but a whole number made by dividing joins text as 3.0 here, and string.format('%d', 3.5) stops here and not there.",
-    "The ground is flat at the height the drive begins at. No picture is made: the drawing calls are written down.",
+    "The ground is flat at the height the drive begins at. A picture (pictures) draws the recorded calls and the script's shader again in a browser: a call it does not know is told and left out; the game's tone, light and dials are not in it. Letters are as wide as the script's own TTF files say, without the closer pairs.",
     "What nothing in the reference says is the bench's guess, not proof: which way setCarPosition faces, that a call without the right does nothing, that update goes on with 0 while paused."
   ],
   "variations": [
@@ -147,6 +164,17 @@
         "breaks": "breaks.json"
       },
       "job": "p-d984-script-B_2026-12-27.md"
+    },
+    {
+      "id": "seen",
+      "what": "what it draws, as pictures over a photograph of the place",
+      "set": {
+        "drive": "0,0,0,120; 0,0,400,120",
+        "seconds": "8",
+        "fps": "30",
+        "pictures": "2, 5"
+      },
+      "job": "p-d984-drawn-O_2026-12-27.md"
     }
   ]
 }
