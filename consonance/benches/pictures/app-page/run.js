@@ -3,9 +3,10 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const { launch } = require('../../lib/hubworld.js');
 const { refuse, list } = require('../../lib/tree.js');
+const { skinsOf } = require('./skins.js');
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-const WAIT = 90000, NAME = /^[\w-]+$/, VERBS = ['click', 'type', 'key', 'wait', 'until', 'gone', 'read', 'shot', 'eval', 'press', 'move', 'drag', 'hold', 'down', 'up'];
+const WAIT = 90000, NAME = /^[\w-]+$/, VERBS = ['click', 'type', 'key', 'wait', 'until', 'gone', 'read', 'shot', 'eval', 'press', 'move', 'drag', 'hold', 'down', 'up', 'wheel', 'write', 'file', 'film', 'cut'];
 const spot = (s) => { const m = /^\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*$/.exec(s); if (!m) throw refuse('steps: a point is <x>,<y> in the window, not ' + s); return [Number(m[1]), Number(m[2])]; };
 
 const sizesOf = (s) => list(s).map((x) => { const m = /^(\d{2,4})x(\d{2,4})$/.exec(x); if (!m) throw refuse('sizes: <wide>x<high>, not ' + x); return [Number(m[1]), Number(m[2])]; });
@@ -14,7 +15,10 @@ function stepsOf(s) {
   const steps = String(s).split(';').map((x) => x.trim()).filter(Boolean).map((x) => {
     const [, verb, rest] = /^(\S+)\s*([\s\S]*)$/.exec(x);
     if (!VERBS.includes(verb)) throw refuse(`steps: there is no "${verb}"; there are ${VERBS.join(', ')}`);
-    if (!rest && verb !== 'up') throw refuse(`steps: ${verb} what?`);
+    if (verb === 'wheel') { const m = /^(-?\d{1,2})( shift)?$/.exec(rest); if (!m) throw refuse('steps: wheel <clicks>, up is above 0, with shift after it if that key is held'); return { verb, what: rest, n: Number(m[1]), shift: !!m[2] }; }
+    if (verb === 'file') { const i = rest.lastIndexOf(' = '); if (i < 0) throw refuse('steps: file <selector> = <a picture\'s path>'); return { verb, what: rest.slice(0, i).trim(), words: rest.slice(i + 3).trim() }; }
+    if (verb === 'film' && !NAME.test(rest)) throw refuse('steps: a film is named with letters, digits, - and _');
+    if (!rest && verb !== 'up' && verb !== 'cut') throw refuse(`steps: ${verb} what?`);
     if (verb === 'shot' && !NAME.test(rest)) throw refuse('steps: a shot is named with letters, digits, - and _, not ' + rest);
     if (verb === 'wait' && !(Number(rest) >= 0 && Number(rest) <= WAIT)) throw refuse('steps: wait takes milliseconds, at most ' + WAIT);
     if (verb === 'type') { const i = rest.lastIndexOf(' = '); if (i < 0) throw refuse('steps: type <selector> = <words>'); return { verb, what: rest.slice(0, i).trim(), words: rest.slice(i + 3) }; }
@@ -43,12 +47,13 @@ function standIn() {
 /** Runs in the hub's page before its own scripts: its made-up cars (?demo=ok) give way to the game's, through this bench's own server. */
 function gameCars() {
   let demo; const get = async (what, q) => { const r = await fetch('/__game/' + what + '?' + new URLSearchParams(q)); if (!r.ok) throw new Error('refused: ' + JSON.stringify(q)); return r; };
-  Object.defineProperty(window, 'T180HomeDemo', { configurable: true, get: () => demo, set: (make) => { demo = (kind) => { const d = make(kind), was = d.invoke.bind(d); d.invoke = async (cmd, a) => {
+  Object.defineProperty(window, 'T180HomeDemo', { configurable: true, get: () => demo, set: (make) => { demo = (kind) => { const d = make(kind), was = d.invoke.bind(d); d.invoke = async (cmd, a, o) => {
+    if (window.__skins && (cmd.startsWith('skin_') || cmd === 'stage_files')) { const id = o && o.headers && o.headers['T180-Staged'], r = await fetch('/__skin/' + cmd, { method: 'POST', body: a instanceof Uint8Array ? a : JSON.stringify(a), headers: id ? { 'T180-Staged': id } : {} }); if (!r.ok) throw new Error(await r.text()); return cmd === 'skin_layers' ? r.arrayBuffer() : r.json(); }
     if (cmd === 'home_scan') return { ...(await was(cmd, a)), ...(await (await get('scan', {})).json()) }; if (cmd === 'world_car') return (await get('car', { path: a.path })).json();
     if (cmd === 'world_read') return (await get('read', { path: a.path, ...(a.len ? { from: a.from || 0, len: a.len } : {}) })).arrayBuffer(); return was(cmd, a); }; return d; }; } });
 }
 /** The cars of a game folder, read only: their pictures, model, sound bank and two plain files, and nothing else of them. One whose folder ends in _d1 is never looked into. */
-function carsOf(game, want) {
+function carsOf0(game, want) {
   const dir = path.join(path.resolve(game), 'content', 'cars'), PICT = /\.(dds|png|jpe?g)$/i; if (!fs.existsSync(dir)) throw refuse('no content/cars in ' + game);
   const nameOf = (d, id) => { try { return JSON.parse(fs.readFileSync(path.join(d, 'ui', 'ui_car.json'), 'utf8').replace(/^\uFEFF/, '').replace(/[\u0000-\u001f]+/g, ' ')).name || id; } catch (e) { if (e.code === 'ENOENT' || e instanceof SyntaxError) return id; throw e; } };
   const bodies = (d) => fs.readdirSync(d).filter((f) => /\.kn5$/i.test(f) && !/^collider/i.test(f)), sub = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : []);
@@ -59,13 +64,20 @@ function carsOf(game, want) {
   if (!cars.length) throw refuse(`no car in ${game} matches ${want}`); const may = new Set(), files = new Map();
   for (const c of cars) { const r = { kn5: path.join(c.path, bodies(c.path)[0]), skins: {} }; for (const s of c.skins) { const d = path.join(c.path, 'skins', s.id); r.skins[s.id] = fs.readdirSync(d).filter((f) => PICT.test(f)).sort().map((f) => path.join(d, f)); } files.set(c.path, r);
     for (const f of [r.kn5, ...Object.values(r.skins).flat(), path.join(c.path, 'extension', 'car_coordinates.lua'), path.join(c.path, 'ui', 'ui_car.json'), path.join(c.path, 'sfx', c.id + '.bank')]) may.add(f); }
-  return (what, q) => { if (what === 'scan') return JSON.stringify({ ac_root: path.resolve(game), cars }); const p = path.resolve(q.get('path') || ''); if (what === 'car') return files.has(p) ? JSON.stringify(files.get(p)) : null; if (!may.has(p) || !fs.existsSync(p)) return null; if (!q.get('len')) return fs.readFileSync(p);
+  return { cars, may, files };
+}
+function carsOf(game, want) {
+  const { cars, may, files } = carsOf0(game, want);
+  const again = fs.existsSync(path.join(path.resolve(game), 'STANDIN'));   // a stand-in may get a new skin while the page is open: it is looked at afresh each time
+  return (what, q) => { if (again && (what === 'scan' || what === 'car')) { const now = carsOf0(game, want); if (what === 'scan') return JSON.stringify({ ac_root: path.resolve(game), cars: now.cars }); for (const [k, v] of now.files) files.set(k, v); for (const f of now.may) may.add(f); }
+    if (what === 'scan') return JSON.stringify({ ac_root: path.resolve(game), cars }); const p = path.resolve(q.get('path') || ''); if (what === 'car') return files.has(p) ? JSON.stringify(files.get(p)) : null; if (!may.has(p) || !fs.existsSync(p)) return null; if (!q.get('len')) return fs.readFileSync(p);
     // a piece, as the app sends it: eight bytes that say so, the whole length, the piece
     const fd = fs.openSync(p, 'r'); try { const all = fs.fstatSync(fd).size, from = Number(q.get('from')), b = Buffer.alloc(16 + Math.max(0, Math.min(Number(q.get('len')), all - from))); Buffer.from('\0T180pc\0', 'latin1').copy(b); b.writeBigUInt64LE(BigInt(all), 8); fs.readSync(fd, b, 16, b.length - 16, from); return b; } finally { fs.closeSync(fd); } };
 }
 
-function serve(root, game, change = null) {   // change(url, bytes) -> bytes: a file as it is served, never on disk
+function serve(root, game, change = null, skins = null) {   // change(url, bytes) -> bytes: a file as it is served, never on disk; skins: skins.js's, over a stand-in game
   const srv = http.createServer((q, s) => {
+    if (skins && q.method === 'POST' && q.url.startsWith('/__skin/')) { const got = []; q.on('data', (d) => got.push(d)).on('end', () => { try { const r = skins(q.url.slice(8), Buffer.concat(got), q.headers['t180-staged']); s.writeHead(200); s.end(Buffer.isBuffer(r) ? r : JSON.stringify(r)); } catch (e) { s.writeHead(400); s.end(String(e.message)); } }); return; }
     let p; try { p = path.normalize(path.join(root, decodeURIComponent(q.url.split('?')[0]))); } catch (e) { s.writeHead(400); s.end(); return; }
     if (game && q.url.startsWith('/__game/')) { const u = new URL(q.url, 'http://x'), b = game(u.pathname.slice(8), u.searchParams); s.writeHead(b === null ? 403 : 200, { 'cache-control': 'no-store' }); s.end(b === null ? '' : b); return; }
     if (!p.startsWith(root + path.sep)) { s.writeHead(403); s.end(); return; }
@@ -75,12 +87,13 @@ function serve(root, game, change = null) {   // change(url, bytes) -> bytes: a 
 }
 
 async function visit({ browser, base, size, look, inputs, steps, out, pre, log }) {
-  const ctx = await browser.createBrowserContext(), page = await ctx.newPage(), tag = `${pre}${size[0]}x${size[1]}`; let bad = 0;
+  const ctx = await browser.createBrowserContext(), page = await ctx.newPage(), tag = `${pre}${size[0]}x${size[1]}`; let bad = 0, rec = null;
   page.on('pageerror', (e) => { bad++; log(`${tag}: the page threw: ${String((e && e.message) || e).slice(0, 300)}`); });
   page.on('console', (m) => { if (m.type() === 'error') log(`${tag}: ${m.text().slice(0, 300)}`); });
   try {
     await page.setViewport({ width: size[0], height: size[1], deviceScaleFactor: 1 });
     if (inputs.saves === 'yes') await page.evaluateOnNewDocument(standIn);
+    if (inputs.skins === 'yes') await page.evaluateOnNewDocument(() => { window.__skins = true; });
     if (inputs.game) await page.evaluateOnNewDocument(gameCars);
     if (look) await page.evaluateOnNewDocument((v) => { try { localStorage.setItem('t180.settings.theme', JSON.stringify(v)); } catch (e) { /* a blank page has none */ } }, look);
     await page.goto(base + inputs.page.replace(/^\//, ''), { waitUntil: 'load' }); await page.evaluate(() => { document.title = 'zz-headless-test'; });
@@ -94,6 +107,11 @@ async function visit({ browser, base, size, look, inputs, steps, out, pre, log }
         else if (verb === 'press') await page.mouse.click(...st.at[0]);
         else if (verb === 'down') { await page.mouse.move(...st.at[0]); await page.mouse.down(); }
         else if (verb === 'up') await page.mouse.up();
+        else if (verb === 'wheel') { if (st.shift) await page.keyboard.down('Shift'); for (let k = 0; k < Math.abs(st.n); k++) { await page.mouse.wheel({ deltaY: st.n > 0 ? -120 : 120 }); await new Promise((r) => setTimeout(r, 40)); } if (st.shift) await page.keyboard.up('Shift'); }
+        else if (verb === 'write') await page.keyboard.type(what, { delay: 60 });   // into whatever has the focus, a key at a time
+        else if (verb === 'file') { const h = await page.$(what); if (!h) throw new Error('not on the page'); await h.uploadFile(path.resolve(words)); }
+        else if (verb === 'film') { if (rec) await rec.stop(); const file = path.join(out, `${pre}${what}_${size[0]}x${size[1]}.webm`); rec = await page.screencast({ path: file }); log(file); }
+        else if (verb === 'cut') { if (rec) await rec.stop(); rec = null; }
         else if (verb === 'move') await page.mouse.move(...st.at[0], { steps: 8 });
         else if (verb === 'drag') { await page.mouse.move(...st.at[0]); await page.mouse.down(); for (const p of st.at.slice(1)) await page.mouse.move(...p, { steps: 12 }); await page.mouse.up(); }
         // a held key comes again and again, as the keyboard sends it: a page may let go of one that has gone quiet
@@ -107,7 +125,7 @@ async function visit({ browser, base, size, look, inputs, steps, out, pre, log }
       } catch (e) { log(`${tag}: ${verb} ${what}: ${String(e.message || e).slice(0, 300)}`); return false; }
     }
     return !bad;
-  } finally { await ctx.close(); }
+  } finally { try { if (rec) await rec.stop(); } finally { await ctx.close(); } }
 }
 
 async function run({ inputs, out, log }) {
@@ -118,7 +136,7 @@ async function run({ inputs, out, log }) {
   let good = true;
   const game = inputs.game ? carsOf(inputs.game, new RegExp(inputs.cars || 't180', 'i')) : null;
   for (const [pre, root] of trees) {
-    const srv = await serve(root, game); let browser = null;
+    const srv = await serve(root, game, null, inputs.skins === 'yes' ? skinsOf(inputs.game) : null); let browser = null;
     try {
       browser = await launch(sizes[0]);
       for (const size of sizes) good = await visit({ browser, base: `http://127.0.0.1:${srv.address().port}/`, size, look: inputs.look, inputs, steps, out, pre, log }) && good;
