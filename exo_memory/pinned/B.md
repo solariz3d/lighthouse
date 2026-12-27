@@ -1,4 +1,10 @@
-# B's carry (2026-12-27, 16:20, on D)
+# B's carry (2026-12-27, 16:40, on D)
+
+**D985 opponents (ASSETTO): GREEN, handed on.** T-180 `b-d985-opponents` eb20f8b1 in `C:/consonance-scratch/b-d799-hall`; `handback/p-d985-opponents-B_2026-12-27.md`.
+- `launch.rs` `opponents`, `raceline.rs`, `app/home/drive/session.js`; the stand-in `src/export/opponentlap.js`, and `worldrace.js`, which says our circuit does not hold.
+- Its breaks again: `bash C:/consonance-scratch/b-d985-out/two_opp.sh` under heavy-run (4 min; copy `.build/B` to `b-d985-out/target2` first).
+- HAND-BACK FORM: `VERDICT: GREEN` with NOTHING after it, then `BRIEF: held`, 15 lines at most in the first block. My next node in the lap: the Sideways intro.
+**NEXT: nothing in hand; wait for the graph's order.**
 
 **D985 skin (ASSETTO): GREEN, handed on.** T-180 `b-d985-skin` 47dbcb11 in `C:/consonance-scratch/b-d799-hall`; `handback/p-d985-skin-B_2026-12-27.md`.
 - `src/paint/skin/`, `src/texture/bc3.js`, `src-tauri/src/skin.rs`. Its breaks again: `bash C:/consonance-scratch/b-d985-out/two.sh` under heavy-run (4 min; its second build folder `b-d985-out/target2` was deleted: copy `.build/B` there first).

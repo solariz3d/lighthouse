@@ -1,0 +1,14 @@
+# ASSETTO: D985 opponents: each its own car, and a track looked at before Go (B, 2026-12-27, D)
+VERDICT: GREEN
+BRIEF: held; the circuit's line does not hold in numbers, so by the packet's own point 3 it is refused with a reason, not written
+READ FIRST opened: the map, the opponent research (its first half and the tables), his five lines, my skin hand-back, the token table of `DESIGN.md`; and the opponent's own published source, v0.13.0.
+DONE: T-180 `b-d985-opponents` eb20f8b1 (it holds `b-d985-skin`), changelog and MAP lines in it. checked: `cargo test --lib -- launch:: raceline::` → 40 of 40; `node --test` on `home-opponents`, `home-drive`, `export_opponentlap` → 37 of 37; 24 breaks → 24 caught (`C:/consonance-scratch/b-d985-out/opp_js/`, `opp_said1.txt`, `opp_said2.txt`).
+THE RACE FILE is read back opponent by opponent: none, one, five of two cars, more than 31, more than the pits, a car gone, a skin gone, a strength out of range; each refusal names its place in the grid.
+BEFORE GO: no line, a line cut short or damaged: DRIVE is off, the reason stands in the session, and the native side refuses as well. A gap, a wall or ceiling, an open end, no widths: said, not refused. Counted on his tracks, read only: 48 of 157 layouts have no line and one is a stub; until now nothing said so.
+OUR CIRCUIT: `src/export/opponentlap.js` drives their published rule over it. The weakest, middle and strongest all leave the road (metres 1,695 and 8,816 for the weakest, by 2.1 and 8.7 m; the others by up to 40); they look 350 m ahead at most and know nothing of crests. Weaves in the line, searched for a minute, left 9 of 15 drivers off it: not taken. The world's writer lays `ai/no_line.txt`, and the hub reads it out.
+SEEN: `C:/consonance-scratch/b-d985-out/look3/grid_1400x860.png` (the grid), `look2_no/noline_1400x860.png` (no race here); the page with its made-up cars, without the world behind it.
+FOR ALPHA'S VISIT: no opponents in the world. A race needs a track that has a line; the last world written has none and no note yet, so there the hub says only that the line is missing. The writer's step was not run (a whole world), only its parts by test.
+WEAKEST: the stand-in never met the real thing: walls, kerbs, sliding and the car's own downforce are not in it (`hold` is a guess, taken low; with twice as much they still leave the road). OWED to the visit: do they start, and does each wear its own skin and strength.
+CORRECTION, mine: a first, rougher sum found one bad crest and nothing else; the bends showed only with their rule whole. And the stand-in did not note a flight that never landed; its own test found that. Nothing left running.
+BASE: C:/consonance-scratch/b-d799-hall 9d3747d852d9419a2ee30042f524c446313c9d5a
+NEXT: B hand_on exo_memory/handback/p-d985-opponents-B_2026-12-27.md when the race file is read back right in every case and the circuit's line holds in numbers or is refused
