@@ -16,7 +16,7 @@ READ FIRST: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/stall_loading_his_
 - Your own runs, late frames over 25 ms on the way, in order: 13 (longest 135), 2 (28.6), 2 (88), 0, 0 (wait2 to wait6.log). It comes and goes.
 
 ## What must come out
-1. What the frame is: the pictures arriving, the ring let go, a shader, or company on the machine.
+1. What the frame is, shown and not guessed.
 2. If it is ours: gone, and the camera still sets off within 20 s of an early click.
 3. If it is only company on the machine: say so and change nothing.
 **Wrong if** by the same clicks a frame over 25 ms still falls in the flight on a quiet machine.
