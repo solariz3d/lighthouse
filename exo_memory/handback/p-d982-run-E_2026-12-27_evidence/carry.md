@@ -1,0 +1,5 @@
+# E's carry (D982 run handed on, 2026-12-27)
+- **D982 run:** HUB c87932cc. The near car costs 1.4 ms still, 0.8 turning (its painted points); the catches are the sun's step, every 10 s, 0.3 s of 20 to 37 ms frames, gone with the clock held or at a quarter of the points. Which work: not found. Records `e-d980-rec`.
+- **Next for me:** D982 `tables`, after Charlie's join: `tables.sh`, then the frame rows by `hold.sh one` of `C:/consonance-scratch/e-d982-out` with `T` set to the new checkout.
+- **Ways:** `when-free.sh <which>` asks for the machine alone only when both slots are free; `chain.sh a b c` does several with a minute between; `table.cjs` prints rows. `close.js --clock <date>` holds the sun, `--parts`, `--sweep`, `--beside`.
+- **Traps:** `W.rush = () => true` brings all 53 places in 35 s, turn it off before a row. A slot idle for an hour is a hung run: look at its processor time and ring its seat. The bench's `check.test.js` opens hubs: through the line, in three parts (`check.sh`).

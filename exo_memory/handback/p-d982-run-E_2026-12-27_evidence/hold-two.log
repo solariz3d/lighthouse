@@ -1,0 +1,63 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+11:05:29
+   3.3 before it opens: processor 4 % busy, the card (use, MB, of) 1, 1144, 16303
+  14.4 the hub stands, 14 cars in the ring
+  48.9 places in and quiet for 4 s: {"n":48,"failed":0,"all":{"in":53,"of":53},"making":"visitors"}; the card 100, 5476, 16303
+  48.9 pictures and shapes {"texMB":928,"geoMB":78,"sharp":3,"cars":14,"widest":4096}
+  54.5 near, cars, still                      middle 2.7  p95 3.3  longest 4.6  over 25: 0 of 1463; 236 draws, 2.41 M tris; page 2.5 ms; world held; places 48>48 visitors; card 100, 5548, 16303
+  60.1 near, cars, turning                    middle 3.2  p95 4  longest 33.2  over 25: 5 of 1233; 524 draws, 5.66 M tris; page 3 ms; world look; places 48>48 visitors; card 100, 4783, 16303
+  60.1     late: 31.8 ms at 1.5 s, 33.2 ms at 1.6 s, 32.7 ms at 1.6 s, 32.5 ms at 1.7 s, 31.3 ms at 1.7 s
+  66.9 near, NO cars (18 hidden), still       middle 1.4  p95 2  longest 31.7  over 25: 1 of 2641; 160 draws, 1.69 M tris; page 1.3 ms; world held; places 48>48 visitors; card 99, 5499, 16303
+  66.9     late: 31.7 ms at 4.6 s
+  72.5 near, NO cars, turning                 middle 2.5  p95 2.8  longest 4.8  over 25: 0 of 1617; 376 draws, 4.27 M tris; page 2.3 ms; world look; places 48>48 visitors; card 100, 4869, 16303
+  79.1 near, cars, still                      middle 2.9  p95 3.4  longest 34.7  over 25: 5 of 1365; 244 draws, 2.43 M tris; page 2.6 ms; world held; places 48>48 visitors; card 100, 5487, 16303
+  79.1     late: 26.2 ms at 2.5 s, 34.6 ms at 2.6 s, 31.6 ms at 2.6 s, 34.7 ms at 2.7 s, 25.6 ms at 2.7 s
+  84.7 near, cars, turning                    middle 3.3  p95 4.3  longest 7.6  over 25: 0 of 1191; 519 draws, 5.60 M tris; page 3.1 ms; world look; places 48>48 visitors; card 100, 4867, 16303
+  91.9 car 1 of 14, still                     middle 2.9  p95 3.4  longest 4.2  over 25: 0 of 627; 242 draws, 2.42 M tris; page 2.7 ms; world held; places 48>48 visitors; card 100, 5485, 16303
+  94.5 car 1 of 14, turning                   middle 3.3  p95 4.1  longest 5.1  over 25: 0 of 536; 523 draws, 5.70 M tris; page 3.1 ms; world look; places 48>48 visitors; card 100, 5487, 16303
+  94.5     {"texMB":928,"geoMB":78,"sharp":3,"cars":14,"widest":4096}
+ 100.8 car 2 of 14, still                     middle 3.1  p95 3.8  longest 5  over 25: 0 of 574; 278 draws, 2.43 M tris; page 2.9 ms; world held; places 48>48 visitors; card 100, 5579, 16303
+ 103.4 car 2 of 14, turning                   middle 3.5  p95 4.3  longest 5.2  over 25: 0 of 511; 474 draws, 5.29 M tris; page 3.3 ms; world look; places 48>48 visitors; card 100, 5510, 16303
+ 103.4     {"texMB":951,"geoMB":78,"sharp":4,"cars":14,"widest":2048}
+ 109.5 car 3 of 14, still                     middle 2.8  p95 3.4  longest 4.5  over 25: 0 of 630; 224 draws, 2.08 M tris; page 2.6 ms; world held; places 48>48 visitors; card 100, 5677, 16303
+ 112.1 car 3 of 14, turning                   middle 3.2  p95 4  longest 4.7  over 25: 0 of 562; 475 draws, 5.11 M tris; page 2.9 ms; world look; places 48>48 visitors; card 100, 5678, 16303
+ 112.1     {"texMB":1130,"geoMB":78,"sharp":5,"cars":14,"widest":4096}
+ 118.4 car 4 of 14, still                     middle 2.3  p95 3.1  longest 4.1  over 25: 0 of 728; 295 draws, 2.16 M tris; page 2.2 ms; world held; places 48>48 visitors; card 100, 5687, 16303
+ 121.0 car 4 of 14, turning                   middle 3.2  p95 3.7  longest 5.3  over 25: 0 of 562; 433 draws, 4.48 M tris; page 3 ms; world look; places 48>48 visitors; card 100, 5680, 16303
+ 121.0     {"texMB":1135,"geoMB":78,"sharp":6,"cars":14,"widest":4096}
+ 127.1 car 5 of 14, still                     middle 2.5  p95 4.3  longest 35.6  over 25: 5 of 556; 303 draws, 2.51 M tris; page 2.3 ms; world held; places 48>48 visitors; card 100, 5711, 16303
+ 127.1     late: 35.3 ms at 1.5 s, 35.6 ms at 1.6 s, 34.8 ms at 1.7 s, 33.5 ms at 1.7 s, 28.2 ms at 1.8 s
+ 129.7 car 5 of 14, turning                   middle 3.3  p95 3.9  longest 4.7  over 25: 0 of 544; 438 draws, 4.63 M tris; page 3.1 ms; world look; places 48>48 visitors; card 100, 5783, 16303
+ 129.7     {"texMB":1163,"geoMB":78,"sharp":7,"cars":14,"widest":2360}
+ 135.9 car 6 of 14, still                     middle 3.1  p95 4  longest 5.6  over 25: 0 of 582; 344 draws, 2.49 M tris; page 2.8 ms; world held; places 48>48 visitors; card 100, 5816, 16303
+ 138.5 car 6 of 14, turning                   middle 3.1  p95 4.1  longest 8.9  over 25: 0 of 578; 479 draws, 5.19 M tris; page 2.8 ms; world look; places 48>48 visitors; card 100, 5818, 16303
+ 138.5     {"texMB":1258,"geoMB":78,"sharp":8,"cars":14,"widest":2048}
+ 144.7 car 7 of 14, still                     middle 3.1  p95 4.2  longest 6.1  over 25: 0 of 574; 339 draws, 2.81 M tris; page 2.8 ms; world held; places 48>48 visitors; card 100, 5876, 16303
+ 147.3 car 7 of 14, turning                   middle 2.6  p95 4.4  longest 34.7  over 25: 6 of 510; 566 draws, 5.64 M tris; page 2.4 ms; world look; places 48>48 visitors; card 100, 5808, 16303
+ 147.3     late: 34.7 ms at 1.3 s, 34.2 ms at 1.4 s, 27.7 ms at 1.4 s, 34.1 ms at 1.5 s, 34.6 ms at 1.5 s, 33.2 ms at 1.6 s
+ 147.3     {"texMB":1258,"geoMB":78,"sharp":9,"cars":14,"widest":4096}
+ 153.4 car 8 of 14, still                     middle 2.6  p95 3.4  longest 5.2  over 25: 0 of 681; 256 draws, 2.26 M tris; page 2.4 ms; world held; places 48>48 visitors; card 100, 5868, 16303
+ 156.0 car 8 of 14, turning                   middle 3  p95 3.6  longest 9.9  over 25: 0 of 596; 575 draws, 5.65 M tris; page 2.7 ms; world look; places 48>48 visitors; card 100, 5805, 16303
+ 156.1     {"texMB":1258,"geoMB":78,"sharp":10,"cars":14,"widest":16}
+ 162.2 car 9 of 14, still                     middle 2.4  p95 3.1  longest 6.2  over 25: 0 of 729; 235 draws, 2.19 M tris; page 2.2 ms; world held; places 48>48 visitors; card 99, 5809, 16303
+ 164.8 car 9 of 14, turning                   middle 2.8  p95 3.1  longest 4.1  over 25: 0 of 654; 496 draws, 5.08 M tris; page 2.5 ms; world look; places 48>48 visitors; card 100, 5801, 16303
+ 164.8     {"texMB":1258,"geoMB":78,"sharp":11,"cars":14,"widest":16}
+ 171.0 car 10 of 14, still                    middle 2.9  p95 3.4  longest 4.6  over 25: 0 of 627; 204 draws, 2.05 M tris; page 2.6 ms; world held; places 48>48 visitors; card 100, 5805, 16303
+ 173.6 car 10 of 14, turning                  middle 3.2  p95 3.5  longest 17.9  over 25: 0 of 567; 430 draws, 4.92 M tris; page 2.9 ms; world look; places 48>48 visitors; card 100, 5801, 16303
+ 173.6     {"texMB":1258,"geoMB":78,"sharp":12,"cars":14,"widest":1024}
+ 179.7 car 11 of 14, still                    middle 2.8  p95 3.3  longest 4.3  over 25: 0 of 646; 201 draws, 1.98 M tris; page 2.5 ms; world held; places 48>48 visitors; card 100, 5801, 16303
+ 182.3 car 11 of 14, turning                  middle 3.2  p95 3.7  longest 4.4  over 25: 0 of 570; 435 draws, 4.77 M tris; page 2.9 ms; world look; places 48>48 visitors; card 100, 5801, 16303
+ 182.3     {"texMB":1258,"geoMB":78,"sharp":13,"cars":14,"widest":4026}
+ 188.5 car 12 of 14, still                    middle 2.7  p95 3.2  longest 4.4  over 25: 0 of 697; 229 draws, 2.25 M tris; page 2.5 ms; world held; places 48>48 visitors; card 100, 5801, 16303
+ 191.1 car 12 of 14, turning                  middle 3.5  p95 4.2  longest 5.5  over 25: 0 of 520; 450 draws, 5.44 M tris; page 3.2 ms; world look; places 48>48 visitors; card 100, 5809, 16303
+ 191.1     {"texMB":1258,"geoMB":78,"sharp":14,"cars":14,"widest":4096}
+ 197.2 car 13 of 14, still                    middle 2.3  p95 3.6  longest 33.6  over 25: 4 of 639; 281 draws, 2.67 M tris; page 2.1 ms; world held; places 48>48 visitors; card 100, 5805, 16303
+ 197.2     late: 33.6 ms at 1.4 s, 32.9 ms at 1.5 s, 32.2 ms at 1.5 s, 30.3 ms at 1.6 s
+ 199.8 car 13 of 14, turning                  middle 2.9  p95 8.6  longest 15.7  over 25: 0 of 543; 471 draws, 5.87 M tris; page 2.6 ms; world look; places 48>48 visitors; card 100, 5807, 16303
+ 199.8     {"texMB":1258,"geoMB":78,"sharp":14,"cars":14,"widest":16}
+ 206.0 car 14 of 14, still                    middle 3.1  p95 3.9  longest 9  over 25: 0 of 568; 505 draws, 5.47 M tris; page 2.9 ms; world fill; places 48>48 visitors; card 100, 5809, 16303
+ 208.6 car 14 of 14, turning                  middle 3.3  p95 4.1  longest 7.6  over 25: 0 of 572; 506 draws, 6.25 M tris; page 3 ms; world look; places 48>48 visitors; card 100, 5809, 16303
+ 208.6     {"texMB":1258,"geoMB":78,"sharp":14,"cars":14,"widest":1024}
+ 208.6 near view: from [10.1,4.2] m
+ 208.6 page faults 26 | a car could not be read: not a file of the cars | error: Failed to load resource: the server responded with a status of 403 (Forbidden) | a car could not be read: not a file of the cars
+two rc 0 11:08:58
