@@ -1,0 +1,152 @@
+{
+  "use_when": "A track's or a server's script moves or fuels a car, keeps a list or draws: see it work, or be refused, without opening Assetto Corsa.",
+  "words": [
+    "run a track's Lua script without the game",
+    "does the game give this script the right to move or fuel a car",
+    "a script with a car driven through a ring, a menu and a tank",
+    "which calls does a track script have, checked against the game's own reference",
+    "what does the script do in a race, a replay, a pause or online"
+  ],
+  "inputs": {
+    "script": {
+      "what": "the script; the .lua files beside it can be required, nothing is written",
+      "required": true
+    },
+    "kind": {
+      "what": "whose it is: a track's own, or one a server sends",
+      "values": [
+        "track",
+        "online"
+      ],
+      "default": "track"
+    },
+    "rights": {
+      "what": "yes, no, or a track's surfaces.ini, whose own words then decide",
+      "default": "yes"
+    },
+    "drive": {
+      "what": "the car's way: x,y,z,kmh; x,y,z,kmh; wait 3 and so on; after a | the way it goes once the script has moved it",
+      "default": "0,0,0,0"
+    },
+    "seconds": {
+      "what": "how long it is played",
+      "default": "20"
+    },
+    "fps": {
+      "what": "frames a second",
+      "default": "60"
+    },
+    "events": {
+      "what": "what happens on the way: <seconds> pause, replay or menu (off ends it), session <name>, press <the script's own button>, key <number>, mouse x,y, click x,y, leave <car>, put <car>,x,y,z; with ; between",
+      "default": ""
+    },
+    "cars": {
+      "what": "other cars that stand about: x,y,z; x,y,z",
+      "default": ""
+    },
+    "fuel": {
+      "what": "litres at the start",
+      "default": "30"
+    },
+    "tank": {
+      "what": "litres it holds",
+      "default": "60"
+    },
+    "kept": {
+      "what": "a kept.json of an earlier run: what the script finds in its store; none: a first visit",
+      "default": ""
+    },
+    "session": {
+      "what": "practice, race, qualify, hotlap, timeattack, drift, drag or undefined",
+      "default": "practice"
+    },
+    "online": {
+      "what": "on a server",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "default": "no"
+    },
+    "facing": {
+      "what": "which way setCarPosition's direction means: the car's tail (as the game's own scripts use it; not seen in the game) or its nose",
+      "values": [
+        "tail",
+        "nose"
+      ],
+      "default": "tail"
+    },
+    "screen": {
+      "what": "the window's size",
+      "default": "2560x1440"
+    },
+    "reference": {
+      "what": "another lib.lua to hold the script to; none: the installed game's",
+      "default": ""
+    },
+    "scenes": {
+      "what": "a file of { scenes: [{ name, set: { these settings }, expect: { moved, kept, fills, faults, rows, drawn, gone, apart, stands, looks, fuel, dark } }] }: all played, one line each",
+      "default": ""
+    },
+    "breaks": {
+      "what": "with scenes: a file of [{ what, from, to }], the script broken so, one at a time; each must turn a scene red",
+      "default": ""
+    }
+  },
+  "out": "told.txt: what happened and when, the drawing by stretches, the faults, and what the bench only noted. calls.jsonl: every call with its time and numbers, the drawing too, and on which canvas. kept.json: the store at the end, to go into --kept. Exit 1 on a fault: a name or field the game has not, a call a track is not given, the right missing, a car set on another car or off the ground, a script that stopped.",
+  "reset": "Nothing is left: the script and the game's folder are only read, and the station is not written.",
+  "notes": [
+    "It needs Lua as wasmoon 1.16.0 (MIT) in some folder of the scratch root; it says how to put it there.",
+    "It runs Lua 5.4 and the game LuaJIT 5.1: newer words are faults, but a whole number made by dividing joins text as 3.0 here, and string.format('%d', 3.5) stops here and not there.",
+    "The ground is flat at the height the drive begins at. No picture is made: the drawing calls are written down.",
+    "What nothing in the reference says is the bench's guess, not proof: which way setCarPosition faces, that a call without the right does nothing, that update goes on with 0 while paused."
+  ],
+  "variations": [
+    {
+      "id": "drive-through",
+      "what": "a car rolls into a ring for the first time",
+      "set": {
+        "drive": "0,0,0,120; 0,0,400,120",
+        "seconds": "15"
+      },
+      "job": "p-d984-bench-B_2026-12-27.md"
+    },
+    {
+      "id": "moved-and-filled",
+      "what": "it stops, a button is pressed, it is elsewhere and is filled",
+      "set": {
+        "drive": "0,0,0,60; 0,0,100,0",
+        "events": "14 press bench/menu",
+        "fuel": "10"
+      },
+      "job": "p-d984-bench-B_2026-12-27.md"
+    },
+    {
+      "id": "no-right",
+      "what": "the same on a track whose surfaces.ini does not say yes",
+      "set": {
+        "rights": "no",
+        "events": "3 press bench/menu"
+      },
+      "job": "p-d984-bench-B_2026-12-27.md"
+    },
+    {
+      "id": "second-visit",
+      "what": "with what an earlier run kept",
+      "set": {
+        "kept": "kept.json",
+        "drive": "0,0,0,120; 0,0,400,120"
+      },
+      "job": "p-d984-bench-B_2026-12-27.md"
+    },
+    {
+      "id": "many-scenes",
+      "what": "a script held to a list of scenes, then broken to see that they notice",
+      "set": {
+        "scenes": "scenes.json",
+        "breaks": "breaks.json"
+      },
+      "job": "p-d984-script-B_2026-12-27.md"
+    }
+  ]
+}

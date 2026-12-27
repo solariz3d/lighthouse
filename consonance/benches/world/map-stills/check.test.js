@@ -21,6 +21,10 @@ test('one-area: five pictures of the area and its sheet', async () => {
   for (const k of ['ground', 'car', 'close', 'air', 'hub']) assert.ok(has(first.out, `noon_dam-${k}.jpg`), k);
   assert.ok(has(first.out, 'sheet_dam.jpg')); assert.match(first.said, /areas standing: dam/);
 });
+test('sun-of-a-game: a latitude left out is left out, 0 is one, and words are none', async () => {
+  const none = await useHub({ places: 'dam-air', latitude: '' }); assert.strictEqual(none.exit, 0, none.said);
+  for (const [latitude, says] of [['0', /does not say its sun's latitude/], ['north', /latitude is degrees north/]]) await assert.rejects(useHub({ places: 'dam-air', latitude }).then((r) => { throw new Error(r.said); }), says);   // the stand-in hub has no sun to turn: asked for one, the bench says so
+});
 test('four-lights: one opening, and the clock is really moved for each light', async () => {
   const r = await useHub({ places: 'farms-air', lights: 'all' });
   assert.strictEqual(r.exit, 0, r.said);
