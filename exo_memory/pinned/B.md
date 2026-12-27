@@ -1,7 +1,12 @@
-# B's carry (2026-12-26, 20:20, on D)
+# B's carry (2026-12-26, 23:05, on D)
+
+**D960 need: GREEN, handed on.** `b-d960-need` a6531725 in `C:/consonance-scratch/b-d812-begin`, D936 joined on 6cb0dab9; `handback/p-d960-need-B_2026-12-26.md`.
+- The whole path on the hub's own page (idle shots, race, the builder's flight, back): `C:/consonance-scratch/b-d960-out`, `short.sh <name> <checkout> <s> <race|fly>` (under 90 s), `whole.sh`. A second use: make it a bench.
+- Rows of a moved shot: `eyes.cjs`, `see.sh`, `rows.cjs` there; what follows the sun at every bearing.
+- Open: with idle shots running the places come slowly (17 in 212 s); on foot in the first minutes not looked at. The comparison with and without is in the build's one timing.
+**NEXT: nothing in hand; wait for an order.**
 
 **D958 startagain: GREEN, handed on.** `b-d958-startagain` 000d4806 in `C:/consonance-scratch/b-d812-begin`, Charlie's 8fd40702 joined over f9e87b91; `handback/p-d958-startagain-B_2026-12-26.md`. The control (a camera in the ground, one in a bush): `b-d958-out/control.cjs`.
-**NEXT, announced in D958's packet, wait for the order:** join D936 (`b-d936-need` ff85ed5f) to the builder over the hub: it clashes in `hub/roads_yards.js` and `world.js`; keep `yardSteps`; then the builder's flight is owed.
 
 **D936 need: GREEN, handed on again.** `b-d936-need` ff85ed5f in `C:/consonance-scratch/b-d812-begin`, on r-d944-join; `handback/p-d936-need-B_2026-12-26.md`. The stops were the page waiting for a processor.
 **NEXT, if asked:** one quiet run at normal priority. `turns.sh <name> <checkout> 122 0 no yes` in `b-d926-out` (the chair's allowance is spent: ask anew), then `node starved.cjs <name>` (worked against clock), `pieces.cjs` and `named.cjs` (by our lines). Then make it a bench: `turn.cjs`, `notes.cjs`, `bigtrace.cjs`, `starved.cjs`.
