@@ -1,0 +1,3 @@
+const fs=require('fs'),f='C:/consonance-scratch/e-d952-out/trial/app/home/world/themes/og.js';let t=fs.readFileSync(f,'utf8');
+const L=t.split('\n'),i=L.findIndex(x=>x.startsWith('    if (fewer) { const low')),j=L.findIndex(x=>x.startsWith('    if (!FINISH.BLOOM && !FINISH.GRADE) return lit;'));if(i<0||j<0||i!==j+1)throw new Error('lines '+i+' '+j);
+const nu=L[i].replace('return finish(vec4(full.getTextureNode().rgb, 1), full);','const all = vec4(full.getTextureNode().rgb, 1); return FINISH.BLOOM || FINISH.GRADE ? finish(all) : all;');if(nu===L[i])throw new Error('not replaced');L[i]=L[j];L[j]=nu;fs.writeFileSync(f,L.join('\n'));console.log(L.slice(j,j+3).join('\n'))
