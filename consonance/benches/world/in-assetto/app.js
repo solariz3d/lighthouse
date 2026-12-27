@@ -94,14 +94,15 @@ local function going(stop, r)
   r.to = wall(); r.time = spread(l); r.way = { metres = all, speed = stop.speed, seconds = secs, worst = worsts }; r.front = sim.isWindowForeground; r.picture = picture(stop)
 end
 
--- what a group costs: the whole, without it, the whole again, and so on. found: how many pieces the name took hold of
+-- what a group costs: the whole, without it, the whole again, and so on. found: how many pieces the name took hold of. how: hide (without it: gone), cubemap (out of the reflections), secondary (out of the mirrors)
+local OFF = { hide = function(q, off) q:setVisible(not off) end, cubemap = function(q, off) q:excludeFromCubemap(off) end, secondary = function(q, off) q:excludeFromSecondary(off) end }
 local function costs(stop, r)
   r.groups = {}; r.from = wall(); local root = ac.findNodes('trackRoot:yes')
   local function some(names) local l, n = {}, 0; for _, f in ipairs(names) do local q = root:findMeshes(f); if q:size() > 0 then l[#l + 1] = q; n = n + q:size() end end; return l, n end
   local function spell() wait(0.35); local a = wall(); local t = frames(stop.each or 1.6); return { t.p50, t.mean, a, wall() } end
   local whole = spell()
   for _, g in ipairs(stop.groups) do local l, n = some(g.of); local one = { name = g.name, found = n }; r.groups[#r.groups + 1] = one
-    if n > 0 then if try('hide ' .. g.name, function() for _, q in ipairs(l) do q:setVisible(false) end end) then one.without = spell() end; try('show ' .. g.name, function() for _, q in ipairs(l) do q:setVisible(true) end end); local back = spell(); one.whole = { whole, back }; whole = back end end
+    if n > 0 then if try('hide ' .. g.name, function() for _, q in ipairs(l) do OFF[g.how or 'hide'](q, true) end end) then one.without = spell() end; try('show ' .. g.name, function() for _, q in ipairs(l) do OFF[g.how or 'hide'](q, false) end end); local back = spell(); one.whole = { whole, back }; whole = back end end
   r.to = wall()
 end
 
@@ -123,13 +124,15 @@ local function visit(stop)
   for _, p in ipairs(stop.paint or {}) do try('paint ' .. p.what, function() local m = ac.findMeshes(p.find); r.painted = (r.painted or 0) + m:size(); m:ensureUniqueMaterials():setMaterialTexture('txDiffuse', rgbm(p.rgb[1], p.rgb[2], p.rgb[3], 1)) end) end
   if stop.car then
     r.leave = physics.allowed() and true or false
-    if r.leave then try('car to ' .. stop.name, function() physics.setCarPosition(0, v3(stop.car), vec3(0, 0, 1)); physics.setGentleStop(0, true); home = v3(stop.car) end) end
+    if r.leave then try('car to ' .. stop.name, function() physics.setCarPosition(0, v3(stop.car), stop.facing and v3(stop.facing) or vec3(0, 0, 1)); physics.setGentleStop(0, true); home = v3(stop.car) end) end
   end
+  -- not given back: what never threw a shadow would throw one after it
+  for _, f in ipairs(stop.shadeless or {}) do try('shadeless ' .. f, function() local m = ac.findNodes('trackRoot:yes'):findMeshes(f); r.shadeless = (r.shadeless or 0) + m:size(); m:setShadows(false) end) end
   try('look ' .. stop.name, function() look(stop) end)
   wait(stop.car and TOUR.settle * 2 or TOUR.settle)
   r.from = wall(); r.time = frames(TOUR.watch); r.to = wall(); r.front = sim.isWindowForeground; r.fps = sim.fps; r.clip = sim.cameraClipFar
   if stop.groups then costs(stop, r) end; if stop.bare then bare(stop, r) end
-  if stop.car then try('tremble', function() r.tremble = tremble(3) end) end
+  if stop.car and not stop.calm then try('tremble', function() r.tremble = tremble(3) end) end
   r.picture = picture(stop); if stop.again then wait(stop.again); r.again = picture(stop, '-again') end; save('sofar.json', R)
 end
 
