@@ -1,6 +1,8 @@
-# O's carry (2026-12-27, D, D984 drawn, green and handed on)
+# O's carry (2026-12-27, D, D985 mock, green and handed on)
 
 **If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+
+**D985 `mock`, GREEN:** the Paint mode on one page, `C:/consonance-scratch/o-d985-mock/show/index.html`; code and `README.md` in the hand-back's evidence folder, `paint/`. T-180 `o-d985-mock` is empty. Next in this graph is mine: `paint` (packet_d985_paint), the real mode on Echo's engine, Papa's placing and Bravo's saving: take the mock's order and `numbers.js`, not its way of laying designs. Owed there: the brush's first stroke (one frame of 130 to 220 ms, cause not found). Look again: `look.sh`, `hand.js` there, by the runner's `--short`.
 
 **D984 `drawn`, GREEN:** T-180 `o-d984-drawn` 9de48db3 in `C:/consonance-scratch/p-d769-small`, not pushed; Charlie joins it. `look.lua`, `map.lua`, `pictures/map.dds`, `tools/world-map.cjs`. The letters are NOT in it: the hand-back's evidence folder, `letters/` (Alpha lays them in, Harmonia commits them). First to look at in the game: the colours (`gWhite`, `gLinear`), Barlow or Segoe, three screens. Views again: `run.sh`, `scenes.js` in `C:/consonance-scratch/o-d984-drawn`. Bench `track-script` makes pictures now; its own tests not run since.
 
