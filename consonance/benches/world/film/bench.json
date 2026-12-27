@@ -38,6 +38,10 @@
       "what": "yes: the camera walks from the first eye through the others to the last, in the seconds given, one film. no: one film from each eye, standing",
       "default": "no"
     },
+    "motion": {
+      "what": "yes: the page is told that nobody asked for less motion, so what stands still under that wish moves too, as the page is for most (eyes only; idle always runs so). no: less motion is asked for, as in the stills",
+      "default": "no"
+    },
     "twice": {
       "what": "a change that must not be seen, looked for in every picture: a small .json { file, from, to, ready, say } (its shape is in twice.js). Each pose of way is drawn once at once as shipped, then the same moment with the change off, and the two are compared point by point. Then eyes, idle and seconds are not used; fps is the film's"
     },
