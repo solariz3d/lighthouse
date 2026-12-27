@@ -4,7 +4,7 @@ const { test } = require('node:test'), assert = require('node:assert'), fs = req
 const { run, askersOf, wayPast, wayTo, refusal, missed, gapsOf } = require('./run.js');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'places-in-')); test.after(() => fs.rmSync(dir, { recursive: true, force: true }));
 const put = (f, t) => { const p = path.join(dir, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); };
-fs.mkdirSync(path.join(dir, 'game/content/cars'), { recursive: true }); put('hub/package.json', '{"type":"module"}'); const A = 'hub/app/home/world/areas/';
+put('game/content/cars/a_t180/a_t180.kn5', ''); put('hub/package.json', '{"type":"module"}'); const A = 'hub/app/home/world/areas/';
 put(A + 'plan.js', 'export const AREAS = { dam: { x: 300, y: 0, z: 0, footprint: { r: 10 } }, mine: { x: 0, y: 0, z: 300 } }, BESIDE = { lines: { x: 0, y: 0, z: 0 } };');
 put(A + 'stops/index.js', 'export const STOPS = { motel: { x: -300, y: 0, z: 0 } }, ORDER = Object.keys(STOPS);'); put(A + 'index.js', "export const ORDER = ['dam', 'mine', 'lines'];");
 put(A + 'shows.json', JSON.stringify({ hub: ['dam'], protos: ['dam', 'mine'], shots: { one: ['lines'] } }));
