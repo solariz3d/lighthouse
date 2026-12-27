@@ -10,6 +10,7 @@
 ## The order
 **OPEN: 1. THE ASSETTO WORLD** (D976, D979): the join, grounds, ripples, houses, wrecks, signs, the slab on the road, walls and the dam's floods. Ends with the world in his game and one list of what is in it and what is not.
 **NEXT: 2. THE HUB BUILD.** Grandstand; the proto's paint (d-branch b-d978-paint) and its slow change of skin; the 24-hour slider (lib-24h a4261dd3); is it the cars that lag close up, then lighter cars (D977); Bravo's two tests for 6af24fa7. One build of all of it.
+**IDEA, not started, his 05:06:** eco stores, gas stations as pits, a spawn menu in the game: `loop/idea_eco_stores_and_spawn_menu_2026-12-27.md`.
 What runs now outside 1 ends at its next commit, writes where it stands, and stops. It is taken up in 2.
 
 ## Collected, for the inquiry named
