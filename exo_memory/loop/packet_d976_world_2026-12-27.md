@@ -22,6 +22,9 @@ READ FIRST:
 4. **How long the whole write took,** in minutes: from now on every hub build brings a world.
 5. **Three lines for him:** where to go flat out by night to meet the layers again; where the bright place may be; what black land would mean (Charlie: the game has not read our BC7 pictures yet).
 6. **None of his songs in it:** b21a750a and fb68932f are not joined here.
+8. **The walls at a low sun are in:** merge Oscar's `o-d979-walls` ca818abb too (C:/consonance-scratch/o-d807-stand-rec/exo_memory/handback/p-d979-walls-light-O_2026-12-27.md). In `HOW_NOW` of `tools/world-ac.cjs` keep both keys. Merge everything first, then paint the land once: the old paint is refused. The librarian's stopgap for the concrete in his settings file does not go into this world. In the sheet, noon beside the hub once more, for the ground takes less sun than before.
+9. **The marks on the ground** were never written to a file. Take `o-d976-signs-try` 84b8b18d (it stands on your join), write `--only marks` once under 3 GB, run Oscar's `gap.cjs` on it and look. If one floats, flickers or the write fails, leave `marks.kn5` out and say so; do not mend it.
+10. **The guard** is Charlie's `c-d976-guard` 7d9d14cd, whole. After all merges: `sh C:/consonance-scratch/c-d976-out/guard/after-join.sh`, then look at the reds it names (five files of the houses, the signs, the dam's wall) and `set` each row to what the written world shows.
 7. The haze, low dust, sky and stars are a weather style that only a setting in his game turns on: not yours, and it is told to him.
 **Wrong if** a car falls through or stands on top where today it does not; or a place is missing; or a cliff has a seam of light.
 

@@ -1,0 +1,25 @@
+# RULE: one big inquiry at a time (librarian, D, 2026-12-27 04:0x)
+**HIS, 03:59:** "lets optimize our usage we drifing there too, only one big inquiry at once, not small tinyy little adjustments like how we work, need to be more methodical starting now"
+
+1. **One inquiry is open.** Its parts may run side by side on several seats; a second inquiry waits until the first is in his hands.
+2. **Small things are collected, not dispatched.** What he says in passing goes as one line on the list below, and is made in the inquiry it belongs to. No ring, packet, branch or stopgap for one remark. Only what stops him from using what he has comes before its turn.
+3. **Decide the whole piece first:** what he will see, all parts, all known faults in it; then build; then one landing, one look, one word to him.
+   **Tests go the same way:** once, at the one landing of the inquiry; no whole suite and no set of named tests for each part. Counted 05:15 from `C:/Consonance/data/heavy-run.jsonl` since midnight: tests 124 runs and 124 min, looks 76 and 126 min, of 357 run minutes in all; building and making the world 76 min. Six pieces were landed each by itself, with a whole suite beside them.
+4. **A seat hands back when its part is done** and takes the next one fresh. No idle seat is given work outside the inquiry.
+5. **The librarian rings the chair once an inquiry,** with the whole of it, and again only when his word changes it.
+
+## The order
+**OPEN: 1. THE ASSETTO WORLD** (D976, D979): the join, grounds, ripples, houses, wrecks, signs, the slab on the road, walls and the dam's floods. Ends with the world in his game and one list of what is in it and what is not.
+**NEXT: 2. THE HUB BUILD.** Grandstand; the proto's paint (d-branch b-d978-paint) and its slow change of skin; the 24-hour slider (lib-24h a4261dd3); is it the cars that lag close up, then lighter cars (D977); Bravo's two tests for 6af24fa7. One build of all of it.
+**IDEA, not started, his 05:06:** eco stores, gas stations as pits, a spawn menu in the game: `loop/idea_eco_stores_and_spawn_menu_2026-12-27.md`.
+What runs now outside 1 ends at its next commit, writes where it stands, and stops. It is taken up in 2.
+
+## Collected, for the inquiry named
+- 1: the split second in which the whole world shifts: looked for on his drive of the new world, no search before it.
+- 1: HIS, 04:16: "the headlights are way too brigtht at pitch black night ... the nighttime ambience looks good, but then the headlights blow it up". Oscar's new sun factor (0.35 to 0.225, D979) should leave 0.38 of a headlight's light on ground and walls, by the same sum; it is in the join. So: nothing more to build before the world. The night's own look stays as it is. His eye on it in the new world; still too bright, then one more figure, for the land alone.
+- 1: from Echo's hand-back, no owner: bushes like dark cups, no yellow dashes on the roads, two black lines at the airfield. Into the list he gets with the world.
+- 1: from the world's hand-back: the marks on the ground (0.5 cm over the breakers' floor, 16 cm over the plant's land); the gravel of the dam's yard climbs the rock beside the wall; the wrecks' far copies; a town doorway in grey; windows of far houses; the film; the sock and the pendulum.
+- 1: the new grandstand (48cb49d4) is on T-180's main and NOT in the world he drives: a-d976-world was joined before it.
+- 1: the room's hub build order must also bring its world: with 2, not before.
+- 2: whatever he says about the hub from here on.
+**Wrong if** two inquiries are open at once, or he gets word of a small part by itself.
