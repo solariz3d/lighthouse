@@ -1,4 +1,6 @@
-# O's carry (2026-12-26, D, D937 left out and handed on)
+# O's carry (2026-12-26, D, D954 cliffs green and handed on)
+
+**D954 `cliffs`, GREEN:** T-180 `o-d954-cliffs` 2da02368 in `C:/consonance-scratch/p-d769-small`, not pushed. Every cliff its own dots on the land's picture. Papa writes the next world with `--look Z:/consonance/o-d954/paint`; change `worldwalls.js` and it is painted again (4 min). Owed: seen in the game. Every count of mine goes through heavy-run, also small ones.
 
 **D950 `marks`, GREEN (the chair, 18:13: yes):** T-180 `o-d950-marks` d44c84a2 in `C:/consonance-scratch/p-d769-small`, not pushed. A dirt road stops wiping desert dust off the tyres. It joins Papa's next world; seen at (-1789, 687), dirt to the solar farm meets tar. How to read the patch and the game: `C:/consonance-scratch/o-d950-out` (`xref.cjs`, `calls.cjs`, `refs.cjs`, `strs.cjs`; owed as one bench). For Papa: the desert's 0.88 is about 0.70 after 130 m, by its own dust.
 
