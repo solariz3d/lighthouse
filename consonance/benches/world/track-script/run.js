@@ -6,7 +6,7 @@ const path = require('path');
 const T = require('../../lib/tree.js');
 const scratch = require('../../../tools/scratch.js');
 const { readReference, rightsOf, tooNew } = require('./reference.js');
-const SESSIONS = ['undefined', 'practice', 'qualify', 'race', 'hotlap', 'timeattack', 'drift', 'drag'], WHAT = ['pause', 'replay', 'menu', 'session', 'press', 'key', 'mouse', 'click', 'leave'], MOST = 200000;
+const SESSIONS = ['undefined', 'practice', 'qualify', 'race', 'hotlap', 'timeattack', 'drift', 'drag'], WHAT = ['pause', 'replay', 'menu', 'session', 'press', 'key', 'mouse', 'click', 'leave', 'put'], MOST = 200000;
 
 function findLua(env = process.env) {
   const root = scratch.scratchRoot(), at = env.CONSONANCE_WASMOON ? [env.CONSONANCE_WASMOON] : fs.existsSync(root) ? fs.readdirSync(root).map((d) => path.join(root, d, 'node_modules', 'wasmoon')) : [];
@@ -25,7 +25,7 @@ function eventsOf(text) {
     const m = /^([\d.]+)\s+(\w+)(?:\s+(.+))?$/.exec(s); if (!m || !WHAT.includes(m[2])) throw T.refuse(`events: "${s}" is not <seconds> <${WHAT.join(' | ')}> <what>`);
     const e = { t: Number(m[1]), what: m[2], value: m[3] || '' };
     if (e.what === 'session') { e.number = SESSIONS.indexOf(e.value); if (e.number < 0) throw T.refuse('events: a session is one of ' + SESSIONS.join(', ')); }
-    if (e.what === 'key' || e.what === 'leave') [e.number] = nums(e.value, 1, 'events'); if (e.what === 'mouse' || e.what === 'click') [e.x, e.y] = nums(e.value, 2, 'events'); if (e.what === 'press' && !e.value) throw T.refuse('events: press which button?');
+    if (e.what === 'key' || e.what === 'leave') [e.number] = nums(e.value, 1, 'events'); if (e.what === 'put') [e.car, e.x, e.y, e.z] = nums(e.value, 4, 'events'); if (e.what === 'mouse' || e.what === 'click') [e.x, e.y] = nums(e.value, 2, 'events'); if (e.what === 'press' && !e.value) throw T.refuse('events: press which button?');
     return e; }).sort((a, b) => a.t - b.t);
 }
 /** the car along its way, evenly slowing or gaining between two points */
@@ -44,9 +44,11 @@ function driver(ways) {
       return { at, look, kmh: v * 3.6 }; } };
 }
 
+const READ = new Map(), known = (text) => { if (!READ.has(text)) READ.set(text, readReference(text)); return READ.get(text); };   // sixteen thousand lines, the same for every scene
+
 /** One playing. files: { name: text }, main: the script's name. -> { rows, faults, gaps, kept, fuel, frames, seconds, unseen } */
 async function play({ files, main, reference, kind = 'track', rights = { yes: true, why: '' }, way = [[]], events = [], standing = [], seconds = 10, fps = 60, fuel = 30, fuelMost = 60, kept = {}, session = 'practice', online = false, tail = true, wide = 2560, high = 1440 }) {
-  const R = readReference(reference), rows = [], faults = new Map(), gaps = new Map(), store = { ...kept }; let t = 0, frame = 0, dropped = 0;
+  const R = known(reference), rows = [], faults = new Map(), gaps = new Map(), store = { ...kept }; let t = 0, frame = 0, dropped = 0;
   const count = (m, k, more) => { const h = m.get(k); if (h) h.n++; else m.set(k, { n: 1, t, more }); };
   const asked = new Set([main]); for (const n of asked) for (const m of (files[n] || '').matchAll(/\brequire\s*\(?\s*['"]([^'"]+)['"]/g)) if (files[m[1] + '.lua']) asked.add(m[1] + '.lua');   // only what the script takes in, not its neighbours
   for (const n of asked) for (const w of tooNew(files[n])) count(faults, `${n}, ${w}: the game's Lua does not read it`);
@@ -63,8 +65,19 @@ async function play({ files, main, reference, kind = 'track', rights = { yes: tr
     alive = await guard(async () => { await L.doString(`START(${lua(main)})`); await L.doString('BEGIN()'); });
     const FRAME = L.global.get('FRAME');
     for (; alive && frame < all; frame++) { t = frame * dt; const s = d.step(dt), now = []; while (todo.length && todo[0].t <= t + 1e-9) now.push(todo.shift()); alive = await guard(() => FRAME(dt, ...(s ? [s.at[0], s.at[1], s.at[2], s.look[0], s.look[1], s.kmh] : [false, false, false, false, false, false]), now.length ? lua(now) : '')); }
-    return { rows, dropped, faults: [...faults].map(([what, h]) => ({ what, ...h })), gaps: [...gaps].map(([what, h]) => ({ what, ...h })), kept: store, fuel: Number(L.global.get('FUEL')()), frames: frame, seconds: t, unseen: String(L.global.get('LEFT')()), sources: R };
+    return { rows, dropped, faults: [...faults].map(([what, h]) => ({ what, ...h })), gaps: [...gaps].map(([what, h]) => ({ what, ...h })), kept: store, fuel: Number(L.global.get('FUEL')()), stands: JSON.parse(L.global.get('STANDS')()), frames: frame, seconds: t, unseen: String(L.global.get('LEFT')()), sources: R };
   } finally { L.global.close(); }
+}
+
+/** What a scene expects, held against one playing -> [what is wrong]. moved, kept, fills, faults: how many; row: { name, n }; drawn: { words: in how many separate stretches they were on the screen }; apart: [a, b] never at once; gone: { words: from when on they are not drawn };
+ *  stands: [x, z]; looks: [x, z]; fuel: [least, most]; dark: { value, at }: the drawing's own number just before the car is moved */
+function wrongIn(r, e) {
+  const bad = [], is = (what, got, want) => { if (got !== want) bad.push(`${what}: ${got}, not ${want}`); }, near = (a, b, d) => a.every((v, k) => Math.abs(v - b[k]) <= d), of = (n) => r.rows.filter((x) => x.name === n), at = (w) => r.rows.filter((x) => x.what === 'draw' && x.args.includes(w)).map((x) => x.t);
+  const stretches = (l) => l.reduce((n, t, k) => n + (k === 0 || t - l[k - 1] > .5 ? 1 : 0), 0); is('faults', r.faults.length ? r.faults.map((f) => f.what).join(' / ') : 0, e.faults || 0); if (e.moved !== undefined) is('moved', of('moved').length, e.moved); if (e.kept !== undefined) is('kept', of('kept').length, e.kept); if (e.fills !== undefined) is('fills', stretches(of('fuel').map((x) => x.t)), e.fills);
+  for (const [n, k] of Object.entries(e.rows || {})) is(n, of(n).length, k); for (const [w, k] of Object.entries(e.drawn || {})) is(`"${w}" drawn`, stretches(at(w)), k); for (const [w, t] of Object.entries(e.gone || {})) { const late = at(w).filter((x) => x > t); if (late.length) bad.push(`"${w}" is still there at ${late[0]} s, not gone by ${t}`); } if (e.apart) { const b = new Set(at(e.apart[1])); if (at(e.apart[0]).some((t) => b.has(t))) bad.push(`"${e.apart.join('" and "')}" at once`); }
+  if (e.stands && !near([r.stands[0], r.stands[2]], e.stands, 1)) bad.push(`stands at ${r.stands.slice(0, 3)}`); if (e.looks && !near(r.stands.slice(3), e.looks, .02)) bad.push(`looks ${r.stands.slice(3)}`); if (e.fuel && !(r.fuel >= e.fuel[0] && r.fuel <= e.fuel[1])) bad.push(`${r.fuel} litres`);
+  if (e.dark) { const k = r.rows.findIndex((x) => x.name === 'moved'), before = r.rows.slice(0, Math.max(0, k)).reverse().find((x) => x.args.includes(`"${e.dark.value}":`)), v = before ? Number(new RegExp(`"${e.dark.value}":([\\d.]+)`).exec(before.args)[1]) : NaN; if (!(v >= e.dark.at)) bad.push(`${e.dark.value} was ${v} when the car was moved`); const last = r.rows.filter((x) => x.args.includes(`"${e.dark.value}":`)).pop(); if (last && r.seconds - last.t < .1 && Number(new RegExp(`"${e.dark.value}":([\\d.]+)`).exec(last.args)[1]) > 0) bad.push('it is still dark at the end'); }
+  return bad;
 }
 
 /** what a person reads: the things that happened, the drawing by stretches, the faults, what the bench does not know */
@@ -78,17 +91,29 @@ function tellingOf(r) {
   if (r.dropped) out.push('', `${r.dropped} calls were not written down, past ${MOST}`); out.push('', `${r.frames} frames, ${r.seconds.toFixed(1)} s; ${r.fuel.toFixed(1)} litres at the end`); return out;
 }
 
-async function run({ inputs: i, out, log }) {
+async function run({ inputs, out, log }) {
+  if (inputs.scenes) return runScenes({ inputs, out, log }); const { r, lines } = await one(inputs);
+  fs.writeFileSync(path.join(out, 'told.txt'), lines.join('\n') + '\n'); fs.writeFileSync(path.join(out, 'calls.jsonl'), r.rows.map((x) => JSON.stringify(x)).join('\n') + '\n'); fs.writeFileSync(path.join(out, 'kept.json'), JSON.stringify(r.kept, null, 1) + '\n');
+  for (const l of lines) log(l); return r.faults.length ? 1 : 0;
+}
+async function runScenes({ inputs, out, log }) {
+  const list = JSON.parse(fs.readFileSync(path.resolve(inputs.scenes), 'utf8')).scenes, breaks = inputs.breaks ? JSON.parse(fs.readFileSync(path.resolve(inputs.breaks), 'utf8')) : null, lines = [], say = (s) => { lines.push(s); log(s); };
+  const go = async (change, stop) => { const red = []; for (const s of list) { const { r } = await one({ ...inputs, ...s.set }, change), wrong = wrongIn(r, s.expect); if (wrong.length) { red.push({ name: s.name, wrong }); if (stop) break; } } return red; };
+  const red = await go(null, false); for (const s of list) { const w = red.find((x) => x.name === s.name); say(`${w ? 'RED  ' : 'green'} ${s.name}${w ? ': ' + w.wrong.join('; ') : ''}`); } let bad = red.length > 0;
+  if (breaks && !bad) for (const b of breaks) { const hit = await go(b, true); const dead = hit.length && /the script stopped: .*(expected|unexpected symbol|malformed)/.test(hit[0].wrong.join()); if (!hit.length || dead) bad = true; say(`${dead ? 'NO BREAK, the script does not load' : hit.length ? 'caught' : 'NOT SEEN'}  ${b.what}${hit.length ? ', by: ' + hit[0].name : ''}`); }
+  fs.writeFileSync(path.join(out, 'scenes.txt'), lines.join('\n') + '\n'); return bad ? 1 : 0;
+}
+async function one(i, change = null) {
   const main = path.resolve(i.script), dir = path.dirname(main); if (!fs.existsSync(main)) throw T.refuse(main + ' is not there');
   const files = {}; for (const n of fs.readdirSync(dir)) if (/\.lua$/i.test(n)) files[n] = fs.readFileSync(path.join(dir, n), 'utf8');
+  if (change) { const n = path.basename(main), at = files[n].split(change.from).length - 1; if (at !== 1) throw T.refuse(`"${change.what}": its words stand in the script ${at} times, not once`); files[n] = files[n].replace(change.from, () => change.to); }
   const number = (k, lo, hi) => { const v = Number(i[k]); if (!(v >= lo && v <= hi)) throw T.refuse(`${k} is a number from ${lo} to ${hi}`); return v; };
   const ref = i.reference ? path.resolve(i.reference) : path.join(gameFolder(), 'extension/internal/lua-sdk', i.kind === 'online' ? 'ac_online_script' : 'ac_track_script', 'lib.lua');
   const rights = i.rights === 'yes' || i.rights === 'no' ? { yes: i.rights === 'yes', why: 'the bench was told so' } : rightsOf(fs.readFileSync(path.resolve(i.rights), 'utf8')), session = i.session; if (!SESSIONS.includes(session)) throw T.refuse('session is one of ' + SESSIONS.join(', '));
   const [wide, high] = i.screen.split('x').map(Number); if (!(wide > 0 && high > 0)) throw T.refuse('screen is written 2560x1440');
-  const r = await play({ files, main: path.basename(main), reference: fs.readFileSync(ref, 'utf8'), kind: i.kind, rights, way: wayOf(i.drive), events: eventsOf(i.events), standing: String(i.cars).split(';').filter((s) => s.trim()).map((s) => nums(s, 3, 'cars')), seconds: number('seconds', .1, 3600), fps: number('fps', 5, 400), fuel: number('fuel', 0, 1000), fuelMost: number('tank', 1, 1000), kept: i.kept ? JSON.parse(fs.readFileSync(path.resolve(i.kept), 'utf8')) : {}, session, online: i.online === 'yes', tail: i.facing === 'tail', wide, high });
+  const r = await play({ files, main: path.basename(main), reference: fs.readFileSync(ref, 'utf8'), kind: i.kind, rights, way: wayOf(i.drive), events: eventsOf(i.events), standing: String(i.cars).split(';').filter((s) => s.trim()).map((s) => nums(s, 3, 'cars')), seconds: number('seconds', .1, 3600), fps: number('fps', 5, 400), fuel: number('fuel', 0, 1000), fuelMost: number('tank', 1, 1000), kept: !i.kept ? {} : typeof i.kept === 'object' ? i.kept : JSON.parse(fs.readFileSync(path.resolve(i.kept), 'utf8')), session, online: i.online === 'yes', tail: i.facing === 'tail', wide, high });
   const lines = [`${path.basename(main)}, ${i.kind}; rights: ${rights.yes ? 'yes' : 'NO, ' + rights.why}; ${session}${i.online === 'yes' ? ', online' : ''}; setCarPosition is told the way of the ${i.facing}`, '', ...tellingOf(r)];
-  fs.writeFileSync(path.join(out, 'told.txt'), lines.join('\n') + '\n'); fs.writeFileSync(path.join(out, 'calls.jsonl'), r.rows.map((x) => JSON.stringify(x)).join('\n') + '\n'); fs.writeFileSync(path.join(out, 'kept.json'), JSON.stringify(r.kept, null, 1) + '\n');
-  for (const l of lines) log(l); return r.faults.length ? 1 : 0;
+  return { r, lines };
 }
 const leftIn = () => [];   // the script and the game are only read, the station is not written
-module.exports = { run, leftIn, play, wayOf, eventsOf, driver, tellingOf };
+module.exports = { run, leftIn, play, wrongIn, wayOf, eventsOf, driver, tellingOf };

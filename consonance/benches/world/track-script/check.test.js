@@ -4,7 +4,7 @@ const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const { play, wayOf, eventsOf, driver } = require('./run.js');
+const { play, wrongIn, wayOf, eventsOf, driver } = require('./run.js');
 const { readReference, rightsOf, tooNew } = require('./reference.js');
 
 const src = fs.readFileSync(path.join(__dirname, 'game.lua'), 'utf8'), own = { ac_: 'ac', ui_: 'ui', re: 'render', ph: 'physics' }, names = new Set(['ui.dwriteDrawText', 'ui.button', 'render.fullscreenPass', 'physics.setCarVelocity']);
@@ -56,4 +56,7 @@ test('surfaces.ini gives the right only with both halves', () => { const on = '[
 test('words newer than the game\'s Lua are named with their line, not in strings or comments', () => { assert.deepStrictEqual(tooNew("local a = 7 // 2\n-- b // c\nlocal u = 'http://x' if a ~= 1 then end\nlocal d = a & 1"), ['line 1: //', 'line 4: &']); });
 test('the reference: a line, what is closed, a list of values', () => { const r = readReference(REF); assert.strictEqual(r.calls['ui.onExclusiveHUD'].closed, true); assert.strictEqual(r.calls['ui.button'].closed, false); assert.strictEqual(r.values['ac.SessionType'].Race, 3); assert.deepStrictEqual(r.script, ['update', 'draw3D', 'onReplayStart']); });
 test('the car slows evenly, waits, and holds after its way', () => { const d = driver(wayOf('0,0,0,72; 0,0,40,0; wait 1; 0,0,50,36')); let s; for (let i = 0; i < 120; i++) s = d.step(1 / 60); assert.ok(s.at[2] > 25 && s.at[2] < 40 && s.kmh < 40, JSON.stringify(s)); for (let i = 0; i < 2000; i++) s = d.step(1 / 60); assert.deepStrictEqual([s.at[2], s.kmh], [50, 0]); });
+test('many-scenes: a scene that holds has nothing wrong, and each thing that does not is told', async () => { const r = await go(MENU, { events: eventsOf('0.5 press m'), fuel: 10 }); assert.deepStrictEqual(wrongIn(r, { moved: 1, stands: [9, 100], looks: [0, 1], fills: 1, fuel: [19, 21], rows: { 'ac.log': 1 } }), []); assert.strictEqual(wrongIn(r, { moved: 0, stands: [0, 0], looks: [1, 0], fills: 0, fuel: [0, 1], rows: { 'ac.log': 0 }, faults: 1 }).length, 7); });
+test('words on the screen are counted by stretches, and seen when they stay too long or meet', () => { const at = (t, w) => ({ t, what: 'draw', name: 'x', args: w }), r = { rows: [at(1, 'A'), at(1.1, 'A'), at(3, 'A'), at(3, 'B')], faults: [], seconds: 9 }; assert.deepStrictEqual(wrongIn(r, { drawn: { A: 2, B: 1 }, gone: { A: 3 } }), []); assert.strictEqual(wrongIn(r, { drawn: { A: 1 }, gone: { A: 2 }, apart: ['A', 'B'] }).length, 3); });
+test('the loop over the cars counts from one, as the game\'s own', async () => { assert.deepStrictEqual(logs(await go('for i, c in ac.iterateCars() do ac.log(i, c.index) end', { standing: [[5, 0, 5]] })), [[1, 0], [2, 1]]); });
 test('a way or an event that is not one is refused', () => { assert.throws(() => wayOf('0,0,0'), /not 4 numbers/); assert.throws(() => eventsOf('soon pause'), /is not <seconds>/); assert.throws(() => eventsOf('1 session cup'), /a session is one of/); });
