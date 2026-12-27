@@ -8,7 +8,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **Less proving (his 04:14 on 12-23: "what is taking so long btw, over relying on tests again there is no way?").** One check that can fail, once. No run without its own end at 6 minutes. Nobody holds the machine alone while others wait on something he can see.
 - His game never pauses a run. Take no frame-time figure while it runs, and never close it. G: is read-only. Scratch and worktrees go under C:\consonance-scratch.
 - Pane screens can be stale: check transcript mtime and heavy-run --status. A board post wakes nobody.
-- This carry stays under 8,000 B (the hook serves at most 12,000 B; over 10,000 characters it becomes a 2 KB preview). History goes to this file's git history.
+- This carry stays under 9,500 B: the hook cuts the rest. History goes to this file's git history.
 
 ## Graph and dispatch lessons (each one cost a replan)
 - A builder's BASE line is its own worktree at the graph's base sha, never C:/Consonance/lighthouse.
@@ -34,14 +34,13 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## State, 12-26 18:22 D
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on, no order needed** (loop/change_light_work_while_he_drives_2026-12-26.md; his 16:24). New packets say this in place of "his game open stops nothing"; the builder or hub open: one hidden hub at a time.
 - **On D since 18:18: T-180 76bb5538** (D926, D933, D931, D929, D922, D944, D949, D941). Installs only with his builder and Assetto Corsa closed.
-- **ONE hidden hub of ours at a time while his hub or game is open** (his went white 15:56, two of ours beside it): every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. It parts only runs that both say it, and an older heavy-run.js ignores `--on` silently (a-d805-join-rec, and the room's checkout is behind); the copy that knows it: a-d809-shade-rec.
+- **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. It parts only runs that both say it, and an older heavy-run.js ignores `--on` silently (a-d805-join-rec, and the room's checkout is behind); the copy that knows it: a-d809-shade-rec.
 - **Next hub build:** D936 with Echo's table 8bb5397b, `o-d914-back` 666081ec, `c-d930-poles` cc333c1c, then D934, D937, D945 as they come; after it the whole suite once. D908 only after his yes, from `lib-bridge-light` 572210d6. D932 stays out.
-- Timing: rest 2.4 ms; nine of twelve idle shots over 2.77.
 - **Running:** A D934 palms, trunk by a CC0 scan, one round (18:13), then the crowns' wind; D940 cost needs his go for his screen. B D936, up to four runs, new first. C D945 the builder opening (real button slow right after the hub opens), D942 one car on one table; D938's half-hourly task by Harmonia after the merge of main into the shared checkout (my word 18:22). O D937 the sand's pictures. O D939 light: HOLD, record only, his drive settles it.
 - **E D952:** fewer pixels rebuilt over time (TAAU, r188), a trial in pictures for his eyes, in no build before his yes; its figure waits for a quiet machine, E says when. D935's new table 8bb5397b goes in with D936.
 - **Next Assetto world:** P D951 joins the yards (d006ae48) and Echo's 27f2a839 on 07bb683a with their surfaces, writes three places only; O D950 marks GREEN, `o-d950-marks` d44c84a2, joins it (I said yes: tyres stay sandy until tar). The WHOLE world is P's next order, once D951 is in and he has driven the present one; put in it: the road's white edge line runs on over the drive-in's mouth. That ONE drive settles D939, D943, D946, D948; the librarian rings me with what he saw.
 - **His 17:11: "fast fast, confidence, skill":** what he sees at once gets one look and is handed on; tests for what nobody can see.
-- **He drove the whole Assetto world** (14:57, 15:2x to 15:50). His marks on it: lamps blinding by night, canyons pop by day, roads fight where they meet, dirt in the tar's plane: `loop/change_what_he_saw_on_the_second_drive_2026-12-26.md`. Before and after on his replays: `loop/note_his_replays_for_the_moving_pass_2026-12-26.md`.
+- **He drove the whole Assetto world** (14:57, 15:2x to 15:50). His marks on it: `loop/change_what_he_saw_on_the_second_drive_2026-12-26.md`. Before and after on his replays: `loop/note_his_replays_for_the_moving_pass_2026-12-26.md`.
 - **HELD until D940's world is written:** the general light in Assetto (his 16:52), `loop/map_assetto_general_light_2026-12-26.md`: his weather and filter first, then the same six places in four dresses on one page for him to pick from, in the same opening. Oscar's, after D939.
 - **Next free number D953** . Orders: newest `/tmp/mk111.js` (D952); a lighthouse piece needs its graph base put right by hand.
 - **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight need not be (his 14:09).
