@@ -22,6 +22,7 @@ READ FIRST:
 4. **How long the whole write took,** in minutes: from now on every hub build brings a world.
 5. **Three lines for him:** where to go flat out by night to meet the layers again; where the bright place may be; what black land would mean (Charlie: the game has not read our BC7 pictures yet).
 6. **None of his songs in it:** b21a750a and fb68932f are not joined here.
+8. **The walls at a low sun:** Oscar's `o-d979-walls` (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/packet_d979_walls_light_2026-12-27.md) is merged too, before the write. The graph does not hold you for it, this line does: until his mark "WALLS D979:" is on the board, merge and prepare, but write no world.
 7. The haze, low dust, sky and stars are a weather style that only a setting in his game turns on: not yours, and it is told to him.
 **Wrong if** a car falls through or stands on top where today it does not; or a place is missing; or a cliff has a seam of light.
 
