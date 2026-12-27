@@ -157,7 +157,9 @@ test('I7 every Lib row says which hooks need it (By), and each named hook is a $
   // the API credit figure. The By check is unchanged.
   // AMENDED (2026-12-22): ten became thirteen by design: here.js, the one file that answers where the data folder is, goes to each of the three folders
   // hooks and libraries are installed in. The By check is unchanged.
-  assert.strictEqual(libs.length, 13, 'the thirteen Lib rows');
+  // AMENDED (2026-12-26): thirteen became fourteen by design. The fourteenth is hooks\piece.js (By test-gate.js), which the hook at a plain test run
+  // requires to find the piece a seat works on. The By check is unchanged.
+  assert.strictEqual(libs.length, 14, 'the fourteen Lib rows');
   for (const f of libs) {
     assert.ok(typeof f.By === 'string' && f.By.trim(), `${f.To} has By`);
     for (const b of f.By.split(',').map((x) => x.trim().toLowerCase())) assert.ok(leaves.has(b), `${f.To}: By names ${b}, which is a $files row`);
