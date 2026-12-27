@@ -8,3 +8,5 @@ The gates' answer for D950, node marks (Oscar), as the app rang it to Harmonia 2
 - gate verdict: RED — exo_memory/handback/p-d950-marks-O_2026-12-26.md says VERDICT: HOLD at line 1; only GREEN passes an edge gated verdict
 
 The red is a hold for one question, not a fault found: may a dirt road stop wiping desert dust off the tyres?
+
+**Later, 18:14: answered yes by the chair (18:13), handed on again and green at every gate.** The code (`o-d950-marks` d44c84a2) goes with the next Assetto world; it stands on 07bb683a, which holds D939.
