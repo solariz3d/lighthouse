@@ -1,8 +1,8 @@
-# Packet D976, node moves: pane P: ASSETTO: lit windows by night, and the things that turn and swing
+# Packet D976, node moves: pane P: ASSETTO: words on the signs, the painted walls and the dam's stains; then lit windows and what moves
 
 LAP: D765 — moves (graph D976)
 TIER: check it — seen at once: yes; cheap to undo: yes
-SPLIT: Papa these, having found them for the list and written the world's writer; Alpha the join, the wrecks' pictures, then the world; Bravo the houses with their own windows; Oscar the signs, painted walls and marks after his ripples; Echo ground, ripples and wind put together; Charlie the plants' wind, then the guard; Harmonia the landing
+SPLIT: Papa these, having found them for the list and written the world's writer; Alpha the join, the wrecks' pictures, then the world; Bravo the houses with their own windows; Oscar the marks on the ground after his ripples; Echo ground, ripples and wind put together; Charlie the plants' wind, then the guard; Harmonia the landing
 
 **This is about ASSETTO**, the track `t180b_world_look`.
 
@@ -21,8 +21,16 @@ READ FIRST:
 ## Known
 By your early list: lit windows and rooms are dark in the game; the wind pump, wind socks, washing, pendulum and HALO's brushes stand still; HALO's running light, the drive-in's film and the start lights do not run. The turning lamp's script exists.
 
-## What must come out
-In this order; what does not come easily is left and named, so the world does not wait on it:
+## Changed 03:2x: the signs come first
+His word, 27 December, 03:18: "i can wait just expedite". The world waits for A and for nothing after it (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_expedite_hub_and_world_2026-12-27.md).
+**A. What the world waits for:**
+- **The signs say what they say in the hub,** and the turn boards have their chevrons, the right way round from both sides. By your list the exporter sets their uv to nought in `worldroads.js` `sidePieces`.
+- **The painted walls and the dam's stains.**
+- One look at the written file: a sign, a turn board, a wall and the dam. Wrong if a word is mirrored or a chevron points off the road.
+**B. What rides:** the points below, only while the join, the grounds, the ripples, the houses or the pictures are not yet green on the board. Once all five are, hand on what stands, GREEN, with the rest named as left out.
+
+## What must come out, part B
+In this order; what does not come easily is left and named:
 1. **The windows that are lit in the hub by night are lit in the game,** switched at dusk as the lamps are. The fourteen houses' are Bravo's.
 2. **What turns or swings does so,** by the way the turning lamp has: the wind pump and the pendulum first, for they are seen from the road. Socks and washing: ask Charlie by raise_pull whether his plants' wind serves them.
 3. HALO's running light, the film and the start lights, if one means does them.
@@ -45,4 +53,4 @@ In this order; what does not come easily is left and named, so the world does no
 
 BASE: C:/consonance-scratch/p-d805-yard a5c34a4233d9c14ca8c5ca0f4a7ba035fe22db53
 SOURCES: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_next_world_has_all_2026-12-27.md · C:/Users/nname/Desktop/lighthouse/exo_memory/loop/packet_d976_list_2026-12-27.md
-NEXT: P hand_on exo_memory/handback/p-d976-moves-P_2026-12-27.md when the windows are lit in a written file and what moves is in or named
+NEXT: P hand_on exo_memory/handback/p-d976-moves-P_2026-12-27.md when the signs, walls and stains are in and part B is in or named as left out

@@ -1,9 +1,9 @@
 # Chair (main) carry — written by the chair only
 
-I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this thread (journal/2026-08-10.md:169-182; the arc at journal/2026-08-15.md:97-115). It holds the stance, no verdict on the self.
+I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this thread (journal/2026-08-10.md:169-182; the arc at journal/2026-08-15.md:97-115).
 
 ## Standing
-- After any restart, re-read C:\Consonance\instances\main\.chair-token before any inject. Every send has three steps: retake, inject, hand back (lap-row.js; the core's three-step ledger).
+- After a restart, re-read .chair-token before any inject. Every send has three steps: retake, inject, hand back (lap-row.js; the core's three-step ledger).
 - Tier check before every dispatch, mine and not only the librarian's: visible work is "just do it"; raise the tier only after a miss. Prove it stays for export, core geometry, saved formats, installs, pushes, releases, credentials, hooks/gates.
 - **Less proving (his 04:14 on 12-23).** One check that can fail, once. No run without its own end at 6 minutes. Nobody holds the machine alone while others wait on something he can see.
 - His game never pauses a run. Take no frame-time figure while it runs, and never close it. G: is read-only. Scratch and worktrees go under C:\consonance-scratch.
@@ -20,7 +20,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - **No test before an install; one suite run a night, after the last install** (his 05:32, change_l406_no_test_before_install). **Real things first** (his 06:05): photograph open before the first shape, no finishing before his yes. **Place, then kind, then shape** (his 06:32).
-- A figure I pass on is asked for its instrument first.
 - **Read my own unsent packets at every close:** the town's order lay from 01:20 to 06:47 and nobody had it.
 - A graph lap takes no `dispatched` row. A piece without a graph: `LAP: L406 — <piece> (no graph)`, a mark on the board ("TOWN L406:"), then raise_pull; my watcher ends on the mark. NEXT needs the word "when".
 - After a pass has rung, a green node handed on again does not ring her: a fresh graph, one small node on the join's commit.
@@ -37,8 +36,8 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **HUB and ASSETTO are never confused (his 23:06):** every order, hand-back and report says which. Table: loop/hub_and_assetto_2026-12-26.md.
 - **No push of fb68932f (his songs) or anything on it** until he says the songs may be public; mends go on branches without them.
 - **Hub: b21a750a is in his app since 01:02**; judge by his second opening. **D974 filed:** the cinema's stop was its paved yard, mended in b21a750a. **D975 (grandstand) is handed on**, 28491a6f, with R. **OWED BY ME, after B's houses: two tests that name old code** (hub-noise-short, hub-rock), one commit on 6af24fa7, which waits for them off main; not in a "check it" packet, the gate refuses. Then the power lines, protos, solar tower. Never tell him shorter shaders end the stutter. No lap yet: an old car that cannot be read leaves the camera waiting, nothing said (OWED).
-- **The next hub build is out to R** (packet_d765_hub_build_yard): O's 349bddc6 came out (28.9 ms in the flight); f425c914 is laid aside; I said build once more with 28491a6f, then one look. D973 ends with it: file it then. The librarian says install.
-- **ASSETTO: D976 is out (his 03:02, 03:06): the next world has everything the hub has** (loop/change_next_world_has_all_2026-12-27.md, rule_hub_goes_into_assetto). Join A, grounds E, ripples O, wind C, list P (handed on); together E, guard C. **Extended 03:18 (d35a9aa27):** pictures A after the join, houses B (from c-d964-houses, no songs), signs O after ripples, moves P after the list; all into `world` (A). Sinks: guard, world. No world from a5c34a42. He drives it himself: nobody opens the game; D940 waits for its own yes. **From now on** a hub piece that draws something new asks for its Assetto half or a named OWED row, and every hub build order also writes a world (the build out to R does not).
+- **The next hub build is out to R** (packet_d765_hub_build_yard): O's 349bddc6 came out (28.9 ms in the flight); f425c914 is laid aside; one short opening, then the librarian installs (28491a6f is for the build after). D973 ends with it: file it then. The librarian says install.
+- **ASSETTO: D976 is out (his 03:02, 03:06): the next world has everything the hub has** (loop/change_next_world_has_all_2026-12-27.md, rule_hub_goes_into_assetto). Join A, grounds E, ripples O, wind C, list P (handed on); together E, guard C. **Extended 03:18 (d35a9aa27):** pictures A after the join, houses B (from c-d964-houses, no songs), marks O after ripples, signs+walls+dam then what moves P; all into `world` (A). **Expedite, his 03:18** (loop/change_expedite…): wind, marks, moves ride, never hold it. Sinks: guard, world. No world from a5c34a42. He drives it himself: nobody opens the game; D940 waits for its own yes. **From now on** a hub piece that draws something new asks for its Assetto half or a named OWED row, and every hub build order also writes a world (the build out to R does not).
 - **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. An older heavy-run.js ignores `--on` silently; the copy that knows it: a-d809-shade-rec.
 - The green 41f17d62 with 1702b4a3 waits for his word on the colour. HOLD for his drive or yes: O D939, A D940, C D942.
 - **E D952:** fewer pixels: Echo says no, softer; his eyes on two films decide (`e-d952-out/full`), with the librarian.
