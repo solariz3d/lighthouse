@@ -46,7 +46,7 @@ const versioned = (text, file, versions) => { if (!isJs(file)) return text; let 
 const L = '/world/areas/index.js', D = '/world/outside/desert.js', K = '/world/kit/index.js', R = '/world/kit/worn.js';
 const PATCHES = [
   { id: 'anew-build', file: L, from: 'const r = await mod.build(ctx, place, kit);', to: 'const r = await window.__anew.build(mod, ctx, place, kit, name);' },
-  { id: 'anew-loader', file: L, from: '  return { done, areas, settled, near,', to: '  window.__anew.loader({ areas, failed, plan, modules, order, ctx, pending, make, finish });\n  return { done, areas, settled, near,' },
+  { id: 'anew-loader', file: L, from: '  return { done, areas, settled,', to: '  window.__anew.loader({ areas, failed, plan, modules, order, ctx, pending, make, finish });\n  return { done, areas, settled,' },
   { id: 'anew-feet', file: D, from: 'const clearUnder = async ({ place, r }) => { if', to: 'const clearUnder = async ({ place, r }) => { window.__anew.stands(place, r, openClearing); if' },
   { id: 'anew-cut', file: D, from: 'if (isUnder(j)) { t.im.setMatrixAt(j, o); hit = true; }', to: 'if (isUnder(j)) { window.__anew.cut(t.im, j, place); t.im.setMatrixAt(j, o); hit = true; }' },
   { id: 'anew-rows', file: D, from: 'read: () => bedRows.clear() }', to: 'read: () => {} }' },   // (kept: the small desert may be made a second time)

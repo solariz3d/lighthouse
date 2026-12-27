@@ -5,6 +5,7 @@
  *   eyesOf(words, root) -> [{ name, group: 'eyes', eye, at, lens }]     root: the checkout whose roads are meant
  *     words   eyes with ; between them, or a .json file: { "<name>": "<eye>", ... } or [ "<eye>", ... ]
  *     an eye  [name:] x,z,up to x,z,up [lens mm]                         world metres; up: metres over the ground there
+ *             y3.5 in up's place is a height in the world, or from the zero of the place whose frame it is: for an eye under a roof, in a cave, on a deck
  *             a point may be in a place's own frame: <place> x,z,up (motel 18,56,2), and the two may be in different ones
  *             [name:] <road> @ <metres along it> [back] [ahead <metres>] [lens mm]     back: driving it the other way
  *   placesOf(root) -> { rows: { <name>: its row of the plan }, toWorld }     every place of a checkout: its plan's, and its stops' where they have a list of their own
@@ -16,7 +17,7 @@ const T = require('../../lib/tree.js');
 
 const DRIVER = 1.15, TAR = 0.04, AHEAD = 60, LENS = 24, LOWEST = 0.3;   // m: a driver's eyes over the tar, the tar over the ground, how far on he looks; mm
 const LANE = 2.5, EASE = 20;                                             // m: his place right of the middle is a quarter of the road, at most this; a road eases up to a deck over so much
-const FORMS = 'an eye is  x,z,up to x,z,up  (world metres, up over the ground: where it stands, then what it looks at; <place> x,z,up is a point in the own frame of that place) or  <road> @ <metres along it> [back] [ahead <metres>];  a name: may stand before it and lens <mm> after it, and ; goes between two eyes';
+const FORMS = 'an eye is  x,z,up to x,z,up  (world metres, up over the ground: where it stands, then what it looks at; <place> x,z,up is a point in the own frame of that place; y3.5 instead of up is a height of its own, for under a roof) or  <road> @ <metres along it> [back] [ahead <metres>];  a name: may stand before it and lens <mm> after it, and ; goes between two eyes';
 
 async function roadsOf(root) {
   const f = path.join(root, 'app/home/world/outside/network.js'); if (!fs.existsSync(f)) throw T.refuse(`${root} has no table of roads (no ${path.basename(f)}); give as roads a checkout that has the road`);
@@ -31,7 +32,7 @@ async function placesOf(root) {
   if (!toWorld || !Object.keys(rows).length) throw T.refuse(`${root} has no plan of its places; give the points in world metres`);
   return { rows, toWorld };
 }
-const NUM = '\\s*-?\\d+(?:\\.\\d+)?\\s*', POINT = new RegExp(`^(?:([A-Za-z][\\w-]*)\\s+)?(${NUM},${NUM},${NUM})$`);
+const NUM = '\\s*-?\\d+(?:\\.\\d+)?\\s*', POINT = new RegExp(`^(?:([A-Za-z][\\w-]*)\\s+)?(${NUM},${NUM},(?:\\s*y)?${NUM})$`);
 function onRoad({ roads, bridges }, root, said, { name, metres, back, ahead }) {
   const R = roads.find((r) => r.name.toLowerCase() === name.toLowerCase());
   if (!R) { const near = roads.filter((r) => name.toLowerCase().split(/\W+/).some((w) => w.length > 3 && r.name.toLowerCase().includes(w))); throw T.refuse(`there is no road called ${name} in ${root}. ${near.length ? 'Like it' : 'There are'}: ${(near.length ? near : roads).map((r) => r.name).join('; ')}. If it is in another checkout only, give that one as roads`); }
@@ -68,9 +69,9 @@ async function eyesOf(words, root) {
       table = table || await roadsOf(root); e = onRoad(table, root, says, road); name = `${road.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${Math.round(road.metres)}${road.back ? '-back' : ''}`;
     } else {
       const two = text.split(/\s+to\s+/).map((q) => POINT.exec(q.trim())); if (two.length !== 2 || two.includes(null)) throw wrong(FORMS);
-      const pts = []; for (const [, place, nums] of two) { const [x, z, up] = nums.split(',').map(Number); if (!place) { pts.push([x, z, up]); continue; }
-        plan = plan || await placesOf(root); const p = Object.hasOwn(plan.rows, place) ? plan.rows[place] : null; if (!p) throw wrong(`there is no place called ${place} in ${root}: ${Object.keys(plan.rows).join(', ')}. If it is in another checkout only, give that one as roads`); pts.push([...plan.toWorld(p, x, z), up]); }
-      if (pts[0][2] < LOWEST) throw wrong(`the eye itself stands ${LOWEST} m or more over the ground`); if (pts[0].every((x, i) => x === pts[1][i])) throw wrong('it looks at the place where it stands');
+      const pts = []; for (const [, place, nums] of two) { const [x, z] = nums.split(',').map(Number), last = nums.split(',')[2].trim(), high = last.startsWith('y'), up = Number(last.replace(/^y/, '')), own = (a, b, zero) => (high ? [a, b, 0, zero + up, 1] : [a, b, up]); if (!place) { pts.push(own(x, z, 0)); continue; }
+        plan = plan || await placesOf(root); const p = Object.hasOwn(plan.rows, place) ? plan.rows[place] : null; if (!p) throw wrong(`there is no place called ${place} in ${root}: ${Object.keys(plan.rows).join(', ')}. If it is in another checkout only, give that one as roads`); if (high && !Number.isFinite(p.y)) throw wrong(`${place} has no height of its own in the plan; give up over the ground`); pts.push(own(...plan.toWorld(p, x, z), p.y)); }
+      if (pts[0].length === 3 && pts[0][2] < LOWEST) throw wrong(`the eye itself stands ${LOWEST} m or more over the ground`); if (pts[0].every((x, i) => x === pts[1][i])) throw wrong('it looks at the place where it stands');
       e = { eye: pts[0], at: pts[1] }; name = `eye_${Math.round(pts[0][0])}_${Math.round(pts[0][1])}`;
     }
     name = given || name; if (out.some((o) => o.name.toLowerCase() === name.toLowerCase())) throw wrong(`two eyes are called ${name}; put a name: before each`);
