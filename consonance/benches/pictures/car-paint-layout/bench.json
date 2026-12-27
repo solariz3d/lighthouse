@@ -1,0 +1,23 @@
+{
+  "use_when": "How does the paint lie on a car, and does a design laid by the painter land where it was seen and nowhere else? Cars are only read; no game, no browser.",
+  "words": ["uv, layout, unwrap, livery, skin, decal, sticker", "which cars can take a design", "paint shows on the other side, mirrored uvs", "design comes out in the wrong place or on the far side", "read a design back from the car's picture", "dots a metre, picture size"],
+  "inputs": {
+    "checkout": { "what": "the builder's checkout whose src/paint and car reader are used", "required": true, "like": "my_checkout" },
+    "cars": { "what": "the folder that holds the cars, a folder each", "required": true, "like": "my_cars" },
+    "only": { "what": "only the cars whose folder's name this pattern finds", "default": "" },
+    "do": { "what": "readback: lay a design from each spot and look for it; table: how the paint lies, a line a picture", "default": "readback", "choices": ["readback", "table"] },
+    "spots": { "what": "where to look from, with commas: left, right, front, rear, above; none: all of them, or the two sides with a mirror", "default": "" },
+    "mirror": { "what": "lay it on the other side too and look there as well: reads as text does, turned over as a picture is", "default": "no", "choices": ["no", "reads", "turned"] },
+    "wide": { "what": "how wide the design is, in metres; it is half as high", "default": "0.8" },
+    "size": { "what": "dots a side of the painted picture; 0: the car's own, or 4096 where the car holds one flat colour", "default": "0" },
+    "pictures": { "what": "yes: a picture of each car from each spot", "default": "yes", "choices": ["yes", "no"] }
+  },
+  "out": "readback: a line a car and spot: dots of the right colour, of a wrong one, outside the design's frame, bare inside it, where the maker laid two parts on one piece, at a rim, and painted dots that lie elsewhere on the car; car<n>_<spot>.png. table: a line a picture. car-paint-layout.json with it. Exit 1 if a design landed wrong. Fourteen cars from five spots take 40 s, six cars at a time.",
+  "reset": "Nothing is left: cars and checkout are only read.",
+  "variations": [
+    { "id": "how-it-lies", "what": "the table of every car: what takes a design and why the rest does not", "set": { "checkout": "my_checkout", "cars": "my_cars", "do": "table" }, "job": "car_paint_layout_v013_2026-12-27.md (by loose scripts)" },
+    { "id": "where-it-was-seen", "what": "a design from five spots on every car", "set": { "checkout": "my_checkout", "cars": "my_cars" }, "job": "p-d985-where-P_2026-12-27.md" },
+    { "id": "on-both-sides", "what": "the mirror, seen from the other side", "set": { "checkout": "my_checkout", "cars": "my_cars", "mirror": "reads" }, "job": "p-d985-where-P_2026-12-27.md" },
+    { "id": "one-car-one-spot", "what": "one car from one spot while the code is being changed", "set": { "checkout": "my_checkout", "cars": "my_cars", "only": "first", "spots": "left" }, "job": "p-d985-where-P_2026-12-27.md" }
+  ]
+}
