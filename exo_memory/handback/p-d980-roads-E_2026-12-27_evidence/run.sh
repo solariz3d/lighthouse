@@ -1,0 +1,3 @@
+# the new roads driven in numbers beside today's: run.sh [land]
+cd /c/consonance-scratch/e-d980-out; node --no-warnings --max-old-space-size=2500 surf.cjs C:/consonance-scratch/e-d797-seams C:/consonance-scratch/e-d980-out/surf_new.v8 $1 2>&1 | grep -a "rror"
+(cd /c/consonance-scratch/r-d976-land-rec; node --max-old-space-size=2500 consonance/benches/bench.js use two-grounds --new C:/consonance-scratch/e-d980-out/surf_new.v8 --old C:/consonance-scratch/e-d980-out/surf_old.v8 --checkout C:/consonance-scratch/e-d980-out/reader --ways C:/consonance-scratch/e-d980-out/surf_new.v8.ways.json --ask roads --rows 0 --seat E --out C:/consonance-scratch/e-d980-out/tg_new > ../e-d980-out/tg_new.txt 2>&1); node steps.cjs
