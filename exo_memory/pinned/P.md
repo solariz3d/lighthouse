@@ -1,9 +1,10 @@
-# P carry (after D976 moves, on D, 2026-12-27)
+# P carry (after D980 cars, on D, 2026-12-27)
 
+- D980 CARS GREEN, unseen in the game: T-180 `p-d980-cars` 93717267 in `C:/consonance-scratch/p-d805-yard`; `p-d980-cars-P_2026-12-27.md`. If the hub is slow: leave cars 7, 3, 6, 2, 5 plain; `LEVELS`, `SIZE` in `look/hallcars.js`. Try a script without the game: `p-d980-out/lua/run.mjs`. Owed: a bench of it. Until the records land, this carry lives only on `p-d980-rec`.
 - D976 MOVES GREEN: T-180 `p-d976-moves` 186b6621 in `C:/consonance-scratch/p-d805-yard`; `p-d976-moves-P_2026-12-27.md`. Signs, painter, dam (`look/prints.js`), lit rooms (`look/windows.js`), pump and pendulum (fx files: write anew). Left: sock, HALO, film, start lights. LIST: `p-d976-list-P_2026-12-27.md`. Alpha writes the world. One place alone: `p-d976-moves-out/moves*.cjs`, 3 to 12 s.
-- D946 GREEN: the new Assetto world, `Z:/consonance/p-d940/w1/t180b_world_look`, NOBODY has driven it; T-180 `p-d940-lighter` 07bb683a in `C:/consonance-scratch/p-d799-dress`. `p-d946-ground-P_2026-12-26.md`; write again: `full.sh`, then `rest.sh`, in its evidence (new folder name). Keep `p-d924`, `p-d920`, `p-d940`. If he says it drags or loads slowly: hit triangles, 28.8 M.
+- D946 GREEN, superseded by Alpha's D976 world, which he drives. Keep `p-d924`, `p-d920`, `p-d940`.
 - D966 + D971 WRECKS GREEN: T-180 `p-d966-cars` ca134c2e in `C:/consonance-scratch/p-d805-yard`; `p-d971-dents-P_2026-12-27.md`. Left: coupe and van (sketched in `p-d966-out/family.jpg`; the folder is FULL, 24.98 of 25 MB). Harder or softer: the blows in `_dents.py`. In `p-d971-out`: `shape.sh` (silver, 15 s), `bakeshow.sh`, `reshape.sh` (shapes onto the baked sheet), `hub.sh`, `twins.mjs`. No Blender or hub while his builder is open.
-- D951 GREEN: T-180 `p-d951-yardsac` 20b1ef7a in `C:/consonance-scratch/p-d799-dress` (07bb683a, the yards and Echo's 27f2a839 joined). Three places at `Z:/consonance/p-d951/t180b_yards7`; nobody drove them. Scripts in its evidence: `cut.cjs` (a small world by the real writer, 80 s), `way.cjs`, `gap.cjs`.
+- D951 GREEN: `p-d951-yardsac` 20b1ef7a; its evidence has `cut.cjs` (a small world by the real writer, 80 s), `way.cjs`, `gap.cjs`.
 - A node script of mine ends with process.exit, always: one held a slot 37 minutes.
 - D941 lessons: a table row is not a picture: ask who LAYS it; put the eye's height in a picture's name; print the field as letters (`ruts2.mjs`) before guessing a cause; a third look needs the chair's word.
 - D946 lessons: parse every file an edit touched (a swallowed brace drops a whole place, and only NOT BUILT says so); break-code tests the last COMMIT; read a write's exit, not its last line.
