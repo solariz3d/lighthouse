@@ -1,0 +1,407 @@
+{
+ "out": {
+  "protos": {
+   "bytes": 37686418,
+   "arrays": 125,
+   "near": false
+  },
+  "lines": {
+   "bytes": 9670132,
+   "arrays": 1068,
+   "near": false
+  },
+  "solartower": {
+   "bytes": 18090668,
+   "arrays": 579,
+   "near": true
+  },
+  "cave": {
+   "bytes": 10711172,
+   "arrays": 1738,
+   "near": true
+  },
+  "hidden": {
+   "bytes": 4097696,
+   "arrays": 212,
+   "near": true
+  },
+  "loop_bridge": {
+   "bytes": 796406,
+   "arrays": 28,
+   "near": true
+  },
+  "sand_fence": {
+   "bytes": 2212628,
+   "arrays": 23,
+   "near": true
+  },
+  "lookout": {
+   "bytes": 1339316,
+   "arrays": 16,
+   "near": true
+  },
+  "cinema": {
+   "bytes": 10565532,
+   "arrays": 55,
+   "near": true
+  },
+  "rim_gap": {
+   "bytes": 2866224,
+   "arrays": 54,
+   "near": true
+  },
+  "circuit": {
+   "bytes": 5001408,
+   "arrays": 1838,
+   "near": false
+  },
+  "drift": {
+   "bytes": 2367704,
+   "arrays": 524,
+   "near": false
+  },
+  "nuclear": {
+   "bytes": 30472762,
+   "arrays": 2452,
+   "near": false
+  },
+  "solarfarm": {
+   "bytes": 16426852,
+   "arrays": 2070,
+   "near": false
+  },
+  "sand_letterbox": {
+   "bytes": 229472,
+   "arrays": 26,
+   "near": true
+  },
+  "farms": {
+   "bytes": 67490944,
+   "arrays": 953,
+   "near": true
+  },
+  "garden": {
+   "bytes": 25343824,
+   "arrays": 44,
+   "near": true
+  },
+  "town_streets": {
+   "bytes": 48686076,
+   "arrays": 172,
+   "near": true
+  },
+  "grandstand": {
+   "bytes": 11151730,
+   "arrays": 1589,
+   "near": true
+  },
+  "cliffs": {
+   "bytes": 12178458,
+   "arrays": 932,
+   "near": false
+  },
+  "mine": {
+   "bytes": 19376768,
+   "arrays": 47,
+   "near": true
+  },
+  "goose_boat": {
+   "bytes": 5366432,
+   "arrays": 60,
+   "near": true
+  },
+  "goose_plane": {
+   "bytes": 7012648,
+   "arrays": 40,
+   "near": true
+  },
+  "sand_phone": {
+   "bytes": 398400,
+   "arrays": 37,
+   "near": true
+  },
+  "base": {
+   "bytes": 8176376,
+   "arrays": 2078,
+   "near": true
+  },
+  "goose_gate": {
+   "bytes": 6230996,
+   "arrays": 52,
+   "near": true
+  },
+  "circuit_pits": {
+   "bytes": 23920848,
+   "arrays": 899,
+   "near": true
+  },
+  "circuit_needle": {
+   "bytes": 1822072,
+   "arrays": 47,
+   "near": true
+  },
+  "circuit_view": {
+   "bytes": 3747100,
+   "arrays": 114,
+   "near": true
+  },
+  "sand_tree": {
+   "bytes": 1514376,
+   "arrays": 15,
+   "near": true
+  },
+  "dishes": {
+   "bytes": 25972688,
+   "arrays": 56,
+   "near": true
+  },
+  "rim_notch": {
+   "bytes": 2748952,
+   "arrays": 54,
+   "near": true
+  },
+  "circuit_bridge": {
+   "bytes": 847648,
+   "arrays": 31,
+   "near": true
+  },
+  "old_planes": {
+   "bytes": 16377616,
+   "arrays": 46,
+   "near": true
+  },
+  "pendulum": {
+   "bytes": 11463228,
+   "arrays": 55,
+   "near": true
+  },
+  "cable_ferry": {
+   "bytes": 5762320,
+   "arrays": 52,
+   "near": true
+  },
+  "first_line": {
+   "bytes": 1463808,
+   "arrays": 27,
+   "near": true
+  },
+  "well": {
+   "bytes": 39320552,
+   "arrays": 4237,
+   "near": true
+  },
+  "old_race": {
+   "bytes": 5395984,
+   "arrays": 42,
+   "near": true
+  },
+  "ears": {
+   "bytes": 14357372,
+   "arrays": 54,
+   "near": true
+  },
+  "listening": {
+   "bytes": 577020,
+   "arrays": 23,
+   "near": true
+  },
+  "sand_sofa": {
+   "bytes": 368284,
+   "arrays": 38,
+   "near": true
+  },
+  "drift_hall": {
+   "bytes": 6039298,
+   "arrays": 39,
+   "near": true
+  },
+  "drift_paddock": {
+   "bytes": 1681956,
+   "arrays": 95,
+   "near": true
+  },
+  "breakers": {
+   "bytes": 15486328,
+   "arrays": 45,
+   "near": true
+  },
+  "north_arch": {
+   "bytes": 1049608,
+   "arrays": 27,
+   "near": true
+  },
+  "north_pool": {
+   "bytes": 5174036,
+   "arrays": 59,
+   "near": true
+  },
+  "dam": {
+   "bytes": 22654074,
+   "arrays": 976,
+   "near": true
+  },
+  "gaswest": {
+   "bytes": 49983756,
+   "arrays": 196,
+   "near": true
+  },
+  "gastown": {
+   "bytes": 16182940,
+   "arrays": 122,
+   "near": true
+  },
+  "gaseast": {
+   "bytes": 37761548,
+   "arrays": 127,
+   "near": true
+  },
+  "motel": {
+   "bytes": 48236688,
+   "arrays": 172,
+   "near": true
+  },
+  "visitors": {
+   "bytes": 15035188,
+   "arrays": 110,
+   "near": true
+  }
+ },
+ "kept": [
+  [
+   "tape-stop-visitors",
+   8718148
+  ],
+  [
+   "tape-stop-motel",
+   27375861
+  ],
+  [
+   "tape-stop-gaswest",
+   22957567
+  ],
+  [
+   "tape-stop-gastown",
+   8442480
+  ],
+  [
+   "tape-stop-gaseast",
+   21749406
+  ],
+  [
+   "tape-place-well--5672--3965",
+   1496675
+  ],
+  [
+   "tape-place-town",
+   28856829
+  ],
+  [
+   "tape-place-sand_tree--588--5085",
+   879474
+  ],
+  [
+   "tape-place-sand_sofa--1535-261",
+   202058
+  ],
+  [
+   "tape-place-sand_phone-945--6154",
+   171058
+  ],
+  [
+   "tape-place-sand_letterbox-2112-959",
+   84353
+  ],
+  [
+   "tape-place-sand_fence--4251--4256",
+   1032947
+  ],
+  [
+   "tape-place-pendulum--4420--4980",
+   5743696
+  ],
+  [
+   "tape-place-old_race-3165-345",
+   2848499
+  ],
+  [
+   "tape-place-old_planes-2740--1930",
+   8355608
+  ],
+  [
+   "tape-place-north_pool--3935-3440",
+   4484847
+  ],
+  [
+   "tape-place-north_arch--3350-3395",
+   227386
+  ],
+  [
+   "tape-place-mine--314-1930",
+   10738189
+  ],
+  [
+   "tape-place-listening--4213--752",
+   363258
+  ],
+  [
+   "tape-place-goose_plane",
+   2398523
+  ],
+  [
+   "tape-place-goose_gate",
+   1922131
+  ],
+  [
+   "tape-place-goose_boat",
+   2626891
+  ],
+  [
+   "tape-place-garden--2320-888",
+   13304474
+  ],
+  [
+   "tape-place-first_line--4384--3729",
+   664754
+  ],
+  [
+   "tape-place-ears--4066--160",
+   6541432
+  ],
+  [
+   "tape-place-dishes-2160--1935",
+   11385733
+  ],
+  [
+   "tape-place-cinema--1126--849",
+   6104088
+  ],
+  [
+   "tape-place-cable_ferry--2207--1397",
+   3363603
+  ],
+  [
+   "tape-place-breakers--3215-1676",
+   8260120
+  ],
+  [
+   "tape-dam",
+   31481158
+  ],
+  [
+   "tape-cliffs-far",
+   416158
+  ],
+  [
+   "desert-sides",
+   434876831
+  ],
+  [
+   "desert-first",
+   278857206
+  ]
+ ],
+ "failed": [
+  {},
+  {}
+ ]
+}
