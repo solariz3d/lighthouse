@@ -254,6 +254,210 @@
     "consonance/benches/world/**/*.json"
    ],
    "tests": []
+  },
+  {
+   "id": "pairs",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d980_pairs_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d980-pairs-B_2026-12-27.md",
+   "allow": [
+    "src/**/*.js",
+    "src/**/*.json",
+    "app/**/*.js",
+    "app/**/*.json",
+    "app/**/*.bin",
+    "app/**/*.webp",
+    "app/**/*.png",
+    "app/**/*.jpg",
+    "app/**/*.ktx2",
+    "app/**/*.dds",
+    "app/**/*.glb",
+    "app/index.html",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.mjs",
+    "tools/**/*.py",
+    "test/**/*.js",
+    "test/**/*.json",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
+  },
+  {
+   "id": "small",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d980_small_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d980-small-B_2026-12-27.md",
+   "allow": [
+    "src/**/*.js",
+    "src/**/*.json",
+    "app/**/*.js",
+    "app/**/*.json",
+    "app/**/*.bin",
+    "app/**/*.webp",
+    "app/**/*.png",
+    "app/**/*.jpg",
+    "app/**/*.ktx2",
+    "app/**/*.dds",
+    "app/**/*.glb",
+    "app/index.html",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.mjs",
+    "tools/**/*.py",
+    "test/**/*.js",
+    "test/**/*.json",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
+  },
+  {
+   "id": "closeup",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d980_closeup_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d980-closeup-P_2026-12-27.md",
+   "allow": [
+    "src/**/*.js",
+    "src/**/*.json",
+    "app/**/*.js",
+    "app/**/*.json",
+    "app/**/*.bin",
+    "app/**/*.webp",
+    "app/**/*.png",
+    "app/**/*.jpg",
+    "app/**/*.ktx2",
+    "app/**/*.dds",
+    "app/**/*.glb",
+    "app/index.html",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.mjs",
+    "tools/**/*.py",
+    "test/**/*.js",
+    "test/**/*.json",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
+  },
+  {
+   "id": "light",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d980_light_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d980-light-O_2026-12-27.md",
+   "allow": [
+    "src/**/*.js",
+    "src/**/*.json",
+    "app/**/*.js",
+    "app/**/*.json",
+    "app/**/*.bin",
+    "app/**/*.webp",
+    "app/**/*.png",
+    "app/**/*.jpg",
+    "app/**/*.ktx2",
+    "app/**/*.dds",
+    "app/**/*.glb",
+    "app/index.html",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.mjs",
+    "tools/**/*.py",
+    "test/**/*.js",
+    "test/**/*.json",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
+  },
+  {
+   "id": "far",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d980_far_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d980-far-C_2026-12-27.md",
+   "allow": [
+    "src/**/*.js",
+    "src/**/*.json",
+    "app/**/*.js",
+    "app/**/*.json",
+    "app/**/*.bin",
+    "app/**/*.webp",
+    "app/**/*.png",
+    "app/**/*.jpg",
+    "app/**/*.ktx2",
+    "app/**/*.dds",
+    "app/**/*.glb",
+    "app/index.html",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.mjs",
+    "tools/**/*.py",
+    "test/**/*.js",
+    "test/**/*.json",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
+  },
+  {
+   "id": "whole",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d980_whole_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d980-whole-A_2026-12-27.md",
+   "allow": [
+    "src/**/*.js",
+    "src/**/*.json",
+    "app/**/*.js",
+    "app/**/*.json",
+    "app/**/*.bin",
+    "app/**/*.webp",
+    "app/**/*.png",
+    "app/**/*.jpg",
+    "app/**/*.ktx2",
+    "app/**/*.dds",
+    "app/**/*.glb",
+    "app/index.html",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.mjs",
+    "tools/**/*.py",
+    "test/**/*.js",
+    "test/**/*.json",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
   }
  ],
  "edges": [
@@ -330,6 +534,106 @@
   {
    "from": "list",
    "to": "world",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map",
+    "verdict"
+   ]
+  },
+  {
+   "from": "pairs",
+   "to": "small",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "verdict"
+   ]
+  },
+  {
+   "from": "small",
+   "to": "whole",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map",
+    "verdict"
+   ]
+  },
+  {
+   "from": "pairs",
+   "to": "closeup",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "verdict"
+   ]
+  },
+  {
+   "from": "closeup",
+   "to": "whole",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map",
+    "verdict"
+   ]
+  },
+  {
+   "from": "pairs",
+   "to": "light",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "verdict"
+   ]
+  },
+  {
+   "from": "light",
+   "to": "whole",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map",
+    "verdict"
+   ]
+  },
+  {
+   "from": "pairs",
+   "to": "far",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "verdict"
+   ]
+  },
+  {
+   "from": "far",
+   "to": "whole",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map",
+    "verdict"
+   ]
+  },
+  {
+   "from": "world",
+   "to": "whole",
    "gates": [
     "lap",
     "digest",
