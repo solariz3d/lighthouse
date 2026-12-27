@@ -1,0 +1,8 @@
+# E's carry (D854 rest handed on, 2026-12-25 17:4x)
+- **D854:** T-180 `e-d854-rest` d42c3756 (C:/consonance-scratch/e-d812-whole) on 694fc37a. Desert by two threads (`outside/made_worker.js` starts a second one of itself, `halves.js`); places side by side (`desert.js` SIDE, `ctx.side()`); two turntable tests. Record: `e-d854-rest-rec`.
+- **Alone, from the blank page:** after an install 12.9 → 11.3 s; places all in 76 → 56 s after the picture. NOT under 10. heavy-run gives 8 of 16 processors, he has all: his own first opening is the figure to read.
+- **The one big lever left:** the browser's shader store is 6 MB; the hub's own shaders are some 21 MB, all of them 112. With nothing thrown out the opening after an install showed at 6.8 s. `--enable-features=AggressiveShaderCacheLimits` (12 MB) gains nothing any more. Building the hub's once more, last, was tried and taken out (evidence folder, `keeper-taken-out`): it cannot fit.
+- **Next, by size:** shader kinds and bytes. The kit's (877 after the picture, median 151 ms); the room's reflection builds some 60 shaders the scene builds again (1.9 s): one set for both.
+- **Traps:** a place's wait was never for frames (steps sharing a frame gained nothing). A test that compares two bays read a wall. A plant that calls render and not tick lights nothing. His record of frames: `%APPDATA%/com.solariz3d.t180-track-builder/input-late.log`.
+- **Every shell command begins** `test ! -e /c/Consonance/data/heavy-run.hold || { echo HOLD; exit 0; }`: I ran inside Charlie's holds three times today.
+- The older carry stands in `exo_memory/pinned/E.md`.

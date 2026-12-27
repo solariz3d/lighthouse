@@ -1,0 +1,2 @@
+const g=require('./check.json').shots;let bad=[],off=0,on=0,n=0;for(const[k,r]of Object.entries(g))for(const x of r){off+=x.off;on+=x.on;n++;if(x.own[0]>x.still[0]+20||!x.away)bad.push([k,x.u,'own',x.own.join('/'),'still',x.still.join('/'),'away',x.away,x.off+'>'+x.on].join(' '))}
+console.log(Object.keys(g).length,'shots',n,'pictures; draws',(off/n).toFixed(0),'->',(on/n).toFixed(0));console.log(bad.join('\n')||'none differs');

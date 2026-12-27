@@ -1,0 +1,24 @@
+﻿14:59:03 drawing busy: VizCompositorThread 87%, ThreadPoolForegroundWorker 77%, CrGpuMain 47%, Chrome_ChildIOThread 4%,  2%,  1%
+14:59:06 page busy: 
+14:59:09 page busy: CrRendererMain 97%, ThreadPoolForegroundWorker 15%, ThreadPoolForegroundWorker 4%, Chrome_ChildIOThread 4%, Compositor 2%, ThreadPoolForegroundWorker 1%
+14:59:12 page busy: 
+14:59:45 drawing busy: ThreadPoolForegroundWorker 93%, ThreadPoolForegroundWorker 92%, ThreadPoolForegroundWorker 91%, CrGpuMain 55%,  7%, VizCompositorThread 5%, Chrome_ChildIOThread 4%
+14:59:48 page busy: 
+14:59:51 page busy: CrRendererMain 98%, ThreadPoolForegroundWorker 9%, Compositor 4%, Chrome_ChildIOThread 3%
+14:59:54 page busy: 
+15:00:27 drawing busy: VizCompositorThread 53%, CrGpuMain 48%, Chrome_ChildIOThread 5%,  3%
+15:00:30 page busy: 
+15:00:33 page busy: CrRendererMain 90%, Chrome_ChildIOThread 8%, ThreadPoolForegroundWorker 6%, Compositor 3%
+15:00:36 page busy: 
+15:01:09 drawing busy: VizCompositorThread 99%, CrGpuMain 46%, Chrome_ChildIOThread 6%,  1%
+15:01:12 page busy: 
+15:01:15 page busy: CrRendererMain 96%, ThreadPoolForegroundWorker 6%, Chrome_ChildIOThread 4%, Compositor 2%
+15:01:18 page busy: 
+15:01:51 drawing busy: CrGpuMain 45%,  2%, VizCompositorThread 1%
+15:01:54 page busy: 
+15:01:57 page busy: CrRendererMain 98%, ThreadPoolForegroundWorker 7%, Compositor 4%, ThreadPoolForegroundWorker 3%, ThreadPoolForegroundWorker 3%, ThreadPoolForegroundWorker 3%, Chrome_ChildIOThread 2%, ThreadPoolForegroundWorker 2%, ThreadPoolForegroundWorker 2%, ThreadPoolForegroundWorker 2%, ThreadPoolForegroundWorker 2%
+15:02:00 page busy: 
+15:02:33 drawing busy: CrGpuMain 47%,  5%, VizCompositorThread 3%, Chrome_ChildIOThread 2%
+15:02:36 page busy: 
+15:02:39 page busy: CrRendererMain 98%, ThreadPoolForegroundWorker 9%, Compositor 3%, Chrome_ChildIOThread 2%
+15:02:42 page : Cannot find a process with the process identifier 22748.

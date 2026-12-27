@@ -1,0 +1,2 @@
+const o=JSON.parse(require('fs').readFileSync('tg_new/two-grounds.json')).roads,t={hole:[0,0],kink:[0,0],wall:[0,0]};for(const r of o)for(const k in t){t[k][0]+=r.old[k];t[k][1]+=r.new[k]}console.log(o.length,'ways; old,new',JSON.stringify(t));
+const f=o.flatMap(r=>r.fresh.map(e=>({...e,road:r.name})));for(const k of ['hole','kink'])console.log(k,'new ones',f.filter(e=>e.what===k).length);for(const e of f.sort((a,b)=>(a.what==='hole'?0:1)-(b.what==='hole'?0:1)||Math.abs(b.by)-Math.abs(a.by)).slice(0,45))console.log(e.what,e.by,e.road,e.at.join(','));

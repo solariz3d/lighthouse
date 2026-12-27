@@ -1,0 +1,13 @@
+const fs=require('fs'),zlib=require('zlib'),imp=(p)=>import('file:///'+p);
+(async()=>{const base=process.argv[2],L={},root='C:/consonance-scratch/r-d810-t180/app/home/world/';
+for(const c of ['0e258021','bddf5efe']){const o=base+'/'+c+'/app/home/world/outside',{parseLand}=await imp(o+'/land.js'),{HALVES}=await imp(o+'/landfile.js');const b=zlib.gunzipSync(Buffer.concat(HALVES.map(f=>fs.readFileSync(o+'/'+f))));L[c]=parseLand(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));}
+const old=L['0e258021'],now=L.bddf5efe,D=await imp(root+'outside/drift_line.js'),N=await imp(root+'outside/network.js'),C=await imp(root+'outside/circuit_line.js'),P=await imp(root+'areas/plan.js');
+const up=N.ROADS.find(R=>R.name==='up to the corner'),er=N.ROADS.find(R=>R.name==='the east rim');
+if(0)console.log('');
+if(0)for(const [R,step] of [[up,12],[er,16]])for(let i=0;i<R.p.length;i++){const [x,z]=R.p[i];let d=1e9,q;for(const W of D.WAYS)W.p.forEach((p,k)=>{const e=Math.hypot(p[0]-x,p[1]-z);if(e<d){d=e;q=[p,W,k]}});if(d>240||i%step)continue;const [p,W,k]=q;const s=[];for(let t=0;t<=d+0.1;t+=Math.max(10,d/12)){const X=p[0]+(x-p[0])*t/d,Z=p[1]+(z-p[1])*t/d;s.push(t.toFixed(0)+': '+old.at(X,Z).toFixed(0)+'/'+now.at(X,Z).toFixed(0));}console.log(R.name,'y',R.y[i].toFixed(0),'dist',d.toFixed(0),W.name,W.s[k].toFixed(0),'tar',W.y[k].toFixed(0),'|',s.join('  '));}
+const RL=await imp(root+'outside/roadline.js');const lay=C.layCircuit(RL.layRoad);const rd=lay.p?lay:lay.road||lay.lap||Object.values(lay)[0];console.log('circuit keys',Object.keys(lay).join(','));
+if(rd.p){let b=0,w=0,m;rd.p.forEach((p,i)=>{const e=now.at(p[0],p[1])-(rd.y?rd.y[i]:p[2]);if(e>0.05)b++;if(e>w){w=e;m=[p[0]|0,p[1]|0,rd.s?.[i]|0]}});console.log('race circuit',rd.p.length,'points, under ground',b,'deepest',w.toFixed(1),m);}
+for(const R of N.ROADS){if(!R.y)continue;let b=0,w=0,m;R.p.forEach((p,i)=>{const e=now.at(p[0],p[1])-R.y[i];if(e>0.3)b++;if(e>w){w=e;m=p.map(Math.round)}});if(b)console.log('road',R.name,'points',R.p.length,'over 0.3 m under',b,'deepest',w.toFixed(1),m);}
+for(const [k,a] of Object.entries({...P.AREAS,...P.BESIDE,...P.PLACES})){if(!a||a.x===undefined||!a.footprint)continue;const f=a.footprint,r=f.r||Math.max(f.w,f.d)/2,h=(a.heading||0);let up=0,n=0,mx=0;for(let u=-r;u<=r;u+=Math.max(2,r/15))for(let v=-r;v<=r;v+=Math.max(2,r/15)){if(Math.hypot(u,v)>r)continue;n++;const e=now.at(a.x+u,a.z+v)-old.at(a.x+u,a.z+v);if(e>2)up++;mx=Math.max(mx,e);}if(up)console.log('place',k,`ground up over 2 m on ${(100*up/n).toFixed(0)}% of its circle, most ${mx.toFixed(0)} m`);}
+console.log(Object.keys(P).join(','));
+})().catch(e=>{console.error(e);process.exit(1)});

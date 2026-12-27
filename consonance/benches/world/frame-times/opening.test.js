@@ -91,4 +91,8 @@ test('the stall is put at the head of the first exported function, and words tha
 test('the machine\'s load is the share of its processors not idle between two looks, and none where no time went by', () => {
   const c = (user, idle) => [{ times: { user, nice: 0, sys: 0, idle, irq: 0 } }, { times: { user, nice: 0, sys: 0, idle, irq: 0 } }]; assert.strictEqual(O.busy(c(100, 100), c(175, 125)), 75); assert.strictEqual(O.busy(c(1, 1), c(1, 1)), null);
 });
+test('what stands beside the areas is told from the picture on, and the first minute has its middle and its slow frames', () => {
+  const S = O.sheetOf(rec({ end: 90000, stands: [['light copy 1', 5000], ['ring', 19000]], frames: [[500, 900], ...Array.from({ length: 100 }, (_, i) => [2000 + i, i < 90 ? 6 : 20]), [70000, 900]] }));
+  assert.deepStrictEqual(S.stands, [{ name: 'light copy 1', after: 4000 }, { name: 'ring', after: 18000 }]); assert.deepStrictEqual(S.minute, { frames: 100, middle: 6, slow: 20 });
+  assert.ok(O.linesOf(S).some((l) => l.includes('light copy 1 4.0 s'))); });
 test('the recorder is a script the page can run', () => { new Function(O.RECORDER); });

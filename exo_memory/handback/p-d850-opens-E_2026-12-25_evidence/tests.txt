@@ -1,0 +1,153 @@
+# Subtest: row 1: no arrow buttons on Drive, in any session, with the welcome and without (removed at his word, 2026-12-12)
+# Subtest: row 2: the world: → glides for GLIDE's one-slot time, not a cut
+# Subtest: row 3: the world: a second → mid-glide retargets and nothing queues; under reduced motion a key cuts
+# Subtest: row 4: the world: → brings the car standing to the right on screen, ← the one on the left
+# Subtest: the intro ends when the load is done, and not before
+# Subtest: a load that never ends is not hidden: the intro ends at its cap
+# Subtest: the cap is a real bound by default: bounded, at most 20 s
+# Subtest: the minimum is the resolve and one full lap, so the name and a lap always play out
+# Subtest: a load done before the minimum is held until the minimum, then ends as loaded
+# Subtest: a load done after the minimum ends it at once
+# Subtest: a load already done when the intro starts still shows nothing: it ends at once, under QUICK_MS, never held to the minimum
+# Subtest: a skip during the minimum ends it at once
+# Subtest: a failed load still ends it at once, minimum or not, with its error
+# Subtest: the cap covers the whole load on a slow PC: at least SLOW_PC times the whole load measured on L, and above the minimum
+# Subtest: a minimum that is not a time of 0 or more is refused loudly
+# Subtest: whole() waits for the scan, the world ready, every car placed and the sharp set, not the world ready alone
+# Subtest: whole() also waits for the world's warm (W.looksWarm), so its captures and compiles happen under the intro
+# Subtest: whole() also waits for the world's first frames after its load (W.drawnWhole), so their first-draw work happens under the intro
+# Subtest: whole() fails at once when the world fails or the scan fails, so the intro ends and the placeholder shows
+# Subtest: whole() with no world element (the stub, or a world with no W) ends with the scan and the ready, and a rejected rest never holds it
+# Subtest: a load that fails ends the intro at once, with its error, before the cap
+# Subtest: a skip ends it at once, and nothing after changes how it ended
+# Subtest: a load already done (a value, or a settled promise) ends it before the cap can fire
+# Subtest: a cap that is not a time above 0 is refused loudly, never read as no cap
+# Subtest: the default cap timer is called as a browser calls setTimeout, so the cap fires in a page too
+# Subtest: a world with no such name is refused at once by WORLD_CONNECT, nothing started, and the element can still connect
+# Subtest: a name on Object.prototype is not a world
+# Subtest: og is the world when none is named, and when it is named
+# Subtest: the Reflection Point is a world connect accepts (L361)
+# Subtest: row 1: the light set is the 2 bars and the 2 blades; the 4 ring quads cast no light
+# Subtest: row 2: the set reaches only the lit slot: its car and its deck, and the floor; every other car, deck and fixture takes the sky alone
+# Subtest: row 3: the set moves with the choice: after a glide only the new car and its deck take it; under reduced motion on the first frame
+# Subtest: row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects
+not ok 33 - row 4: SSR is traced only where the frame mixes it in (the clearcoat's Fresnel): nothing elsewhere, and the turntable top still reflects
+# Subtest: the world draws no frame between its first one and the moment its load is whole (the rest, the sharp set and the warm), and draws once it is
+# Subtest: every material the first glide will need is made ready in the load: the world logs none that failed
+# Subtest: after a car change the old slot draws as dark as a slot never lit: no fixture of it is left on (the turntable rim, the floor ring, the pool)
+# Subtest: every car change fades the old slot out over LIGHT_OFF, the second and later ones too, not in one frame
+# Subtest: a new choice while the lights are going down or coming up never sends them back up: they go out from where they are
+# (node:18472) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d812-whole/app/home/world/sound/recipe.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\consonance-scratch\\e-d812-whole\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a blip at low revs never bangs
+# Subtest: a lift from high revs bangs often, not always, and never twice alike
+# Subtest: the foot down again takes back the bangs that had not come yet
+# Subtest: a car with no cylinders never bangs
+# Subtest: the bangs are never counted back, whatever is switched off and started again
+# Subtest: switched off, nothing bangs any more
+# Subtest: the turbine beside an engine lights a moment after the limit is reached, and dies away when the foot lifts
+# Subtest: a car with no turbine burns nothing
+# Subtest: a jet burns with its thrust all the way, and a motor burns nothing
+# Subtest: a jet is slow up and slower down, and a motor is quick both ways
+# Subtest: neither bounces at its limit
+# Subtest: started again as it runs down, a jet climbs from where it is
+# Subtest: a jet that runs down falls silent before it stands still, and is not cut off
+# Subtest: a bang is new at the very moment it sounds, and the foot and the burn move between two points
+# Subtest: a short sound begins where it strikes, and silence is left as it is
+# Subtest: the made voice has no cylinder in it: nothing in it repeats slower than a motor hums, and every loop meets itself
+# Subtest: a value comes back as it was, odd numbers, Maps and arrays with it
+# Subtest: what could not be brought back the same is refused, by its place
+# Subtest: bytes cut short are refused
+# Subtest: what was kept is read back part by part
+# Subtest: nothing kept, or no storage at all, is no fault
+# Subtest: a copy of another build is not used
+# Subtest: a copy cut short anywhere, or with one byte changed, is not used
+# Subtest: a full disk, or a page closed half way, leaves what was there
+# Subtest: one letter changed in any file the work reads is another key, and the place it stands in is not
+# (node:6500) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d812-whole/app/home/world/outside/made.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\consonance-scratch\\e-d812-whole\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:26824) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d812-whole/app/home/world/outside/riverwater.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\consonance-scratch\\e-d812-whole\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: every file node loads for the desert's sums is one the key reads
+# Subtest: an import is found however it is written
+# Subtest: the desert comes back from the disk as it was worked out
+# Subtest: worked out twice it is the same, byte for byte
+# Subtest: the roads stand up again with every row and point they had
+# Subtest: two asks for one car share one read, in flight and after
+# Subtest: a skin is kept per car and skin, apart from the car
+# Subtest: a failed read reaches every asker and is not kept: the next ask reads again
+# Subtest: a new AC folder drops everything kept, each value once through onDrop
+# Subtest: the same AC folder again keeps everything
+# Subtest: a read still in flight when the folder changes reaches its asker but is never kept, and is dropped
+# Subtest: keep(list) drops the cars no longer listed, with their skins, and keeps the rest
+# Subtest: an empty or non-string car or skin id is refused before any read
+# Subtest: noon in mid-December: the sun stands in the south at 90 - LAT - 23.2 deg, and it is day
+# Subtest: the morning sun is in the east (-x), the afternoon sun in the west (+x)
+# Subtest: midnight is night: the sun far under the horizon, day 0
+# Subtest: dusk sits between: in December at 45 N, 16:30 is twilight (0 < day < 1)
+# Subtest: the moon's age: full at two known full moons, new at the epoch
+# Subtest: a full moon stands opposite the sun: high at midnight
+# Subtest: a date that is not a date throws, loudly
+# Subtest: the stage's world files parse as ES modules, as the page imports them
+# Subtest: F7 off gives back the exact pose the hub had: with the orbit at rest, and with it orbited and resting where the drag left it
+# Subtest: F7 off mid-orbit (a car change bringing the orbit home under the flight) gives back the pose the hub has now, as a hub that never flew has it
+# Subtest: while flying, the arrows and W A S D do not change the chosen car; after F7 the arrows do again
+# Subtest: a lost key-up does not leave the camera drifting: with no keydown for the net's time it stops; a key really held (repeating) flies on
+# Subtest: createNoclip refuses without the builder's free camera, and enter refuses a pose that is not one
+# Subtest: row 1: every car the load placed is in the mirror, made ready ahead: none waits, none failed, and the mirror has drawn
+# Subtest: row 2: facing the camera, the car shows in the deck in front of it
+# Subtest: row 3: facing away, the car shows in the deck in front of it
+# Subtest: row 4: side-on, the car shows in the deck in front of it
+# Subtest: a pair of headlamps and a pair of tail lamps are found by name at their own ends
+# Subtest: a gauge that wears a lamp's material in the cockpit is no lamp
+# Subtest: a car with no lamp named has none
+# Subtest: a car whose nose is at -z has its headlamps there
+# Subtest: a red light that stands in the mouth its fire leaves by is no tail lamp
+# Subtest: two pipes give two ends, at their open mouths, and a pipe far ahead of them gives none
+# Subtest: a car without shapes is refused
+# Subtest: a bang burns at once, always out of at least one pipe, and is over in its time
+# Subtest: a lamp comes up in half a second, not at once, and goes right out
+# Subtest: a one-pixel drag moves the drawn angle by less than the full step in its first frame, and reaches it within 0.2 s
+# Subtest: the drag is not laggy: half the step is drawn within 40 ms (TAU_DRAG)
+# Subtest: the step does not depend on the frame rate: 60 and 144 Hz reach the same angle at the same time
+# Subtest: a release flings from the drawn angle: the next frame continues from where the car is drawn, at the drag's speed
+# Subtest: a release after the mouse held still 60 ms or more goes back to the slow turn
+# Subtest: under reduced motion the drawn angle is the target at once, and the slow turn is still
+# Subtest: with no drag the car turns slowly at BASE, and a move with no drag changes nothing
+# Subtest: another car chosen mid-drag: the drag carries on from that car's own angle, never jumping it to the old car's target
+# Subtest: the refusals name what is wrong
+# Subtest: baseAt sets the slow turn: with no drag the car turns at baseAt(now), eases between rates, and can go straight or the other way (his 18:17)
+# Subtest: baseAt must be a function, and a non-finite rate from it is refused
+# Subtest: all the cars turn at the slow rate, each on from its own angle
+# Subtest: the hand turns the chosen car alone
+# Subtest: they all stand while he walks, and under reduced motion, from the first frame
+# Subtest: another car chosen: neither the old one nor the new one jumps
+# Subtest: a world that turns its other cars itself is left to it
+# (node:28744) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d812-whole/app/home/world/walk/walk.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\consonance-scratch\\e-d812-whole\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: in beside the chosen car, looking at it; keys held walk; Esc, and the next frame is the hub's own, lens and all, and no key reached the hub
+# Subtest: a tap that falls between two steps of the body is not lost, and one key let go is let go
+# Subtest: the way he looks is the way he walks: a mouse moved right turns him right; the eye comes down for a crouch
+# Subtest: a lost key-up does not leave him walking; Alt and Meta are never his
+# Subtest: E takes a car he stands near and looks at, and is nothing far from one, looking away, or a floor above it
+# Subtest: of two cars in a line it is the near one; a car turned on its deck is seen by its own sides
+# Subtest: held down, E acts once, and walking up with it held takes nothing
+# Subtest: the line is told when it changes, not every frame, and Esc leaves with no car seen
+# Subtest: from where the walk begins beside each car in the hub, a step or two on brings that car into reach, and no other
+# Subtest: a world without feet has no walk, and Drive's button is there only when a world says it can be walked
+# tests 128
+# suites 0
+# pass 127
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123899.5173

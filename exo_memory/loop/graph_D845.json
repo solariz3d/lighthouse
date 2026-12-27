@@ -1,0 +1,41 @@
+{
+ "lap": "D845",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "ae1d967f4f0762f6df67ad7fc9f11c272dea1113",
+  "C:/Users/nname/Desktop/lighthouse": "b863daab1d0ecefeecbf91b576b09acafcbeb514"
+ },
+ "nodes": [
+  {
+   "id": "trees",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d845_trees_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d845-trees-C_2026-12-25.md",
+   "allow": [
+    "app/home/world/areas/farms/*.js",
+    "app/home/world/areas/nuclear/*.js",
+    "app/home/world/roadside/ring/*.js",
+    "app/home/world/hub/*.js",
+    "app/home/world/kit/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d845-*",
+    "exo_memory/handback/p-d845-*/**/*.js*",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md",
+    "consonance/benches/world/map-stills/*.js",
+    "consonance/benches/world/map-stills/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

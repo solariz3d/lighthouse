@@ -1,0 +1,12 @@
+# E's carry (D856 store handed on, 2026-12-25 evening)
+- **D856, two branches, both in `C:/consonance-scratch/e-d812-whole`:** `e-d856-store` (the room's reflection shares the scene's shaders: `hub/room.js`, `scenepass.js`) and on top of it `e-d856-large` (the browser's shader store at 128 MB: `src-tauri/src/store.rs`). Record: `e-d856-store-rec`.
+- **The chair ruled the store in** (21:21), knowing it missed my own bar on the slowest 5 % by 0.03 ms (4.50 against 4.17, bar 0.30). It lands last, a join of its own, so it can be left out.
+- **From the click, alone, in the real program:** 7.0 s with the store, 9.1 to 10.2 without; after an install 9.2 against 11.5; every place in 25 s after the picture against 61 to 70; memory 2.3 GB less.
+- **The price:** a graphics fault ends the page. The program starts itself again in about 12 s. Before, the hub stayed gone until a restart, menus alive.
+- **If it misbehaves on his machine:** `%APPDATA%/com.solariz3d.t180-track-builder/shader-store.log` says what each start did; `shader-store.json` with `faults` 2 holds the store off.
+- **The way to try the REAL program:** `C:/consonance-scratch/e-d856-out/back.cjs <exe> <new folder>` (six rows, about a minute and a half alone) and `trial.cjs` (openings, frames, memory, `--store on|off`, `--view hub`). Both with folders of their own; his are never touched. Copies in the evidence folder.
+- **Traps:** the browser takes one set of switches at a time for its folder (0x8007139F for the second). A dead page still answers for its address: wait on the browser's process. An unheld camera wanders to an idle shot and moves a frame's cost by 3 ms. Figures beside other runs said 12.1 ms where alone it is 6.1. My own `grep -v waiting` ate the rows that said "waiting".
+- **Never settled:** what the shared shaders gain by themselves in seconds (257 shaders asked for become 165; its hold was dropped by the chair).
+- **Next, by size:** the hub's 2.3 s "desert" step after an install; the 1.0 s compile that is left with everything kept.
+- Not mine any more: the far cars' light copies and the ring's near version (Alpha, D858).
+- **Every shell command begins** with the test for `/c/Consonance/data/heavy-run.hold`.

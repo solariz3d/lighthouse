@@ -1,0 +1,14 @@
+// where.cjs <out folder> <fine_ folder> ...: every point that blinks (the film bench's own rule) in the pictures it kept, red on the darkened picture; and the worst spot enlarged, three pictures running
+const fs=require('fs'),{spawnSync}=require('child_process'),W=1280,H=720,[,,out,...dirs]=process.argv;
+const raw=f=>{const r=spawnSync('ffmpeg',['-v','error','-i',f,'-f','rawvideo','-pix_fmt','rgb24','-'],{maxBuffer:1e8,windowsHide:true});return r.stdout;};
+const grey=p=>{const g=new Uint8Array(W*H);for(let i=0;i<g.length;i++)g[i]=(p[i*3]*54+p[i*3+1]*183+p[i*3+2]*19)>>8;return g;};
+const lone=(v,p,i)=>{let lo=255,hi=0;for(const y of[-W,0,W])for(const x of[-1,0,1]){const q=p[i+y+x];if(q<lo)lo=q;if(q>hi)hi=q;}return v>hi?v-hi:v<lo?lo-v:0;};
+for(const d of dirs){const ks=fs.readdirSync(d).filter(f=>/^\d{5}\.jpg$/.test(f)).map(f=>+f.slice(0,5)).sort((a,b)=>a-b),nm=k=>`${d}/${String(k).padStart(5,'0')}.jpg`;
+ const t=ks.filter(k=>k>24&&ks.includes(k+1)&&ks.includes(k+2)),C=new Map(),get=k=>{if(!C.has(k)){const p=raw(nm(k));C.set(k,{p,g:grey(p)});}return C.get(k);};
+ let best=null;for(const k of t){const a=get(k).g,b=get(k+1).g,c=get(k+2).g,m=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x,e=b[i]-a[i],f=c[i]-b[i];if(e*f<0&&Math.abs(e)>22&&Math.abs(f)>22&&lone(b[i],a,i)>22&&lone(b[i],c,i)>22)m.push(i);}if(!best||m.length>best.m.length)best={k,m};for(const q of[...C.keys()])if(q<k)C.delete(q);}
+ if(!best){console.log(d,'no three running');continue;}
+ const p=Buffer.from(raw(nm(best.k+1)));const o=Buffer.from(p.map(v=>v*0.55));for(const i of best.m)for(const j of[i,i+1,i-1,i+W,i-W]){o[j*3]=255;o[j*3+1]=30;o[j*3+2]=30;}
+ const S=new Map();for(const i of best.m){const q=((i/W|0)>>6)*100+((i%W)>>6);S.set(q,(S.get(q)||0)+1);}const top=[...S].sort((a,b)=>b[1]-a[1]).slice(0,4),q=top[0][0],x=Math.max(0,Math.min(W-160,(q%100)*64-48)),y=Math.max(0,Math.min(H-90,(q/100|0)*64-13));
+ const n=d.replace(/[\\/]+$/,'').split(/[\\/]/).pop().slice(5),raw1=`${out}/${n}.rgb`;fs.writeFileSync(raw1,o);
+ const r=spawnSync('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',`${W}x${H}`,'-i',raw1,'-i',nm(best.k),'-i',nm(best.k+1),'-i',nm(best.k+2),'-filter_complex',`[1]crop=160:90:${x}:${y},scale=640:360:flags=neighbor[a];[2]crop=160:90:${x}:${y},scale=640:360:flags=neighbor[b];[3]crop=160:90:${x}:${y},scale=640:360:flags=neighbor[c];[0][a]vstack[l];[b][c]vstack[r0];[0]null[z]`.replace('[0][a]vstack[l];[b][c]vstack[r0];[0]null[z]',`[a][b][c]hstack=3[row];[0]scale=1920:1080[w];[w][row]vstack[o]`),'-map','[o]','-frames:v','1','-q:v','3',`${out}/${n}.jpg`],{windowsHide:true});fs.unlinkSync(raw1);if(r.status)console.log(String(r.stderr).slice(0,300));
+ console.log(n,'picture',best.k+1,'points',best.m.length,'of',t.length,'moments; crop at',x,y,'worst squares',top.map(([q,c])=>`${(q%100)*64},${(q/100|0)*64}:${c}`).join(' '));}

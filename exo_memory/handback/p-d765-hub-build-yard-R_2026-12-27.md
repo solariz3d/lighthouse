@@ -1,0 +1,12 @@
+# HUB: D765, the build after b21a750a, R: f425c914 is laid aside and opened once
+VERDICT: GREEN by the order of 03:19 (used folder, the hub stands, one flight, one picture, no page error). Not installed.
+**1. The build:** `C:/consonance-scratch/r-d900-out/next2/keep-f425c914`: exe sha256 43e699cf6fe5822def4a57d9bdb258473318f8f8a8d06c26d2fb023ce7b0eb9f, setup 63b6c532087a010489243792dd1e64f538cf415d257c44b2a232db8f5226b301. It is b21a750a + main ae4959d3 + 6af24fa7, without 349bddc6. Way back: `keep-b21a750a` beside it.
+**2. SAY THIS FIRST: its flight was rough in that opening.** Set off 20.7 s after the click, 54 frames over 25 ms, longest 855 ms. Not a measure of the build: I started four room tests three seconds before the flight, and another seat's job ran too. inferred: with the machine quiet it flies as b21a750a does in his app now (57.5 ms longest), for Oscar's change is in neither. No quiet flight of f425c914 itself has been made. checked: `r-d765-yard-out/short_f425c914/look.log`; 1090 files of shaders kept before it, page errors 0; the picture shows the picked car and the second old car.
+**3. The whole look was at 44dfd4da** (this build plus Oscar's change; alone, second opening counted, 62.3 MB of shaders kept): set off 7.8 s after the click; three flights, one frame over 25 ms, 28.9 at 0.5 s of the first. By point 4 his change came out. The cinema coming in 26.8 ms, the yard 13.7; the yard's close version 58.2, 50.1 and 29 ms. checked: `r-d765-yard-out/look_44dfd4da/look.log`.
+**4. Places:** 32 of 53 in, none failed, the same in both openings. Of the 21 out, 14 are asked for only from the round place and 7 by nothing. checked: `app/home/world/areas/shows.json`.
+**5. Tests of the join** (on 44dfd4da): 617 plain, 12 red; 28 page tests green. Ten reds stand on main. Two are new, from 6af24fa7, and name old code: `hub-noise-short.test.js:16`, `hub-rock.test.js:36`. So 6af24fa7 is NOT on main; Bravo mends them.
+**6. For the build after:** b8f7da5f = f425c914 + the grandstand (28491a6f), joined in `r-d765-stand`; every changed file parses; not built, not tested as a whole.
+**My corrections:** the four tests beside the flight, above. The join was made before I had opened the packet's READ FIRST; nothing in it changed the join. Two waiting looks of mine were ended, 0 left.
+**WEAKEST:** point 2. **Wrong if** f425c914, opened alone on a used folder, has a frame over 60 ms in its flight.
+BASE: C:/consonance-scratch/r-d765-yard f425c9145489853f4cbd8e092faf4972322c7aee
+NEXT: librarian put f425c914 in when his builder is closed

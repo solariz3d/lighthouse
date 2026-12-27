@@ -1,0 +1,50 @@
+heavy-run: WARNING: C:\ has 43.1 GB free, under 50 GB; run node consonance/tools/janitor.js
+heavy-run: waiting on 0845a868 pid 26484 (C D861 share held with the clock running, a count, no timing, 2 min, since 2026-12-26T05:15:02.729Z) — it holds this tree
+heavy-run: waiting on 0845a868 pid 17536 (C D861 held against whole, tw8_places, since 2026-12-26T05:16:22.765Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+t1_old1 base.exe: ok; hub 8839 ms after the click, places 29.4 s after the picture, {"home/world/outside/desert.js":51329}, 2560,1440, front true
+  0-30     n  3180  fps 106  middle 7.8  slowest5% 17.2  longest 100.2  over12 488
+  0-5      n   412  fps  82  middle 11.2  slowest5% 18.5  longest 57.3  over12 149
+  5-10     n   445  fps  89  middle 10.1  slowest5% 21  longest 100.2  over12 131
+  10-15    n   511  fps 102  middle 8.8  slowest5% 17.2  longest 81.7  over12 81
+  15-20    n   568  fps 114  middle 8  slowest5% 14.9  longest 40  over12 55
+  20-25    n   667  fps 133  middle 6.6  slowest5% 11.1  longest 48.4  over12 25
+  25-30    n   577  fps 115  middle 6.2  slowest5% 21.7  longest 97  over12 47
+  30-35    n   812  fps 162  middle 6  slowest5% 7.1  longest 25.4  over12 4
+  35-40    n   820  fps 164  middle 6  slowest5% 7.2  longest 19.2  over12 1
+  40-45    n   821  fps 164  middle 6  slowest5% 7.1  longest 20.4  over12 2
+t1_new1 base.exe: ok; hub 8942 ms after the click, places 43.2 s after the picture, {"home/world/outside/desert.js":52423,"home/world/outside/turns.js":1734}, 2560,1440, front true
+  0-30     n  3109  fps 104  middle 6.9  slowest5% 17  longest 687.8  over12 349
+  0-5      n   759  fps 152  middle 6.1  slowest5% 9.9  longest 45.5  over12 17
+  5-10     n   693  fps 138  middle 6.3  slowest5% 11.1  longest 67.5  over12 26
+  10-15    n   509  fps 110  middle 7.1  slowest5% 16.2  longest 197.9  over12 46
+  15-20    n   164  fps  31  middle 7  slowest5% 148.9  longest 687.8  over12 48
+  20-25    n   528  fps 106  middle 8.6  slowest5% 16.7  longest 45.3  over12 78
+  25-30    n   456  fps  91  middle 9.9  slowest5% 20.7  longest 42.5  over12 134
+  30-35    n   407  fps  81  middle 10.9  slowest5% 22.7  longest 56  over12 150
+  35-40    n   580  fps 116  middle 7.3  slowest5% 16.8  longest 51.8  over12 68
+  40-45    n   487  fps  97  middle 8.2  slowest5% 23.9  longest 75.4  over12 93
+t1_old2 base.exe: ok; hub 10769 ms after the click, places 35.7 s after the picture, {"home/world/outside/desert.js":51329}, 2560,1440, front true
+  0-30     n  2633  fps  88  middle 10.2  slowest5% 20.4  longest 110.5  over12 958
+  0-5      n   341  fps  68  middle 13.5  slowest5% 23.4  longest 110.5  over12 226
+  5-10     n   343  fps  68  middle 13.9  slowest5% 22.2  longest 84.7  over12 240
+  10-15    n   445  fps  89  middle 10  slowest5% 18.4  longest 78.4  over12 148
+  15-20    n   472  fps  94  middle 9.4  slowest5% 18.5  longest 76.1  over12 114
+  20-25    n   389  fps  78  middle 12.1  slowest5% 20.5  longest 40.9  over12 198
+  25-30    n   643  fps 129  middle 6.9  slowest5% 12  longest 38.4  over12 32
+  30-35    n   551  fps 110  middle 6.9  slowest5% 21.2  longest 103.6  over12 44
+  35-40    n   771  fps 154  middle 6  slowest5% 7.5  longest 134.1  over12 6
+  40-45    n   814  fps 163  middle 6.1  slowest5% 7.4  longest 15.8  over12 2
+t1_new2 base.exe: ok; hub 9334 ms after the click, places 31.2 s after the picture, {"home/world/outside/desert.js":52423,"home/world/outside/turns.js":1734}, 2560,1440, front true
+  0-30     n  4037  fps 135  middle 6.4  slowest5% 12.9  longest 95.4  over12 238
+  0-5      n   735  fps 147  middle 6.2  slowest5% 10.6  longest 50.6  over12 26
+  5-10     n   656  fps 131  middle 6.6  slowest5% 13.9  longest 93.3  over12 43
+  10-15    n   632  fps 126  middle 6.7  slowest5% 13.6  longest 62.2  over12 51
+  15-20    n   631  fps 126  middle 7  slowest5% 15  longest 33  over12 60
+  20-25    n   696  fps 139  middle 6.4  slowest5% 11  longest 36.1  over12 30
+  25-30    n   687  fps 138  middle 6.1  slowest5% 10.9  longest 95.4  over12 28
+  30-35    n   724  fps 144  middle 6.1  slowest5% 7.6  longest 91.1  over12 16
+  35-40    n   820  fps 164  middle 6  slowest5% 7.1  longest 15.4  over12 2
+  40-45    n   813  fps 163  middle 6  slowest5% 7.1  longest 29.3  over12 3
+
+[exited with code 0]

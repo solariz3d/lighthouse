@@ -1,0 +1,33 @@
+noon hub 696 -> 522 | 5.40 -> 4.99 M
+     car3 1219 -> 835 | 8.39 -> 7.70 M
+     car10 1046 -> 754 | 9.53 -> 8.37 M
+     flat 733 -> 610 | 6.15 -> 5.91 M
+     high 738 -> 617 | 6.21 -> 5.97 M
+  182 -> 107  a car, whole
+  127 -> 88  desert plants, stones
+  91 -> 59  land
+  87 -> 87  places and the rest out there
+  53 -> 53  roads and roadsides
+  52 -> 19  the bays and what has no name
+  44 -> 44  hub green
+  28 -> 28  roof
+  21 -> 21  rest of the building
+  11 -> 11  other
+  0 -> 5  car-far
+night hub 629 -> 455 | 5.57 -> 5.17 M
+     car3 1010 -> 626 | 7.73 -> 7.03 M
+     car10 957 -> 665 | 9.65 -> 8.49 M
+     flat 630 -> 507 | 6.34 -> 6.10 M
+     high 629 -> 508 | 6.36 -> 6.12 M
+  182 -> 107  a car, whole
+  127 -> 88  desert plants, stones
+  91 -> 59  land
+  52 -> 19  the bays and what has no name
+  51 -> 51  roads and roadsides
+  44 -> 44  hub green
+  28 -> 28  roof
+  22 -> 22  places and the rest out there
+  21 -> 21  rest of the building
+  11 -> 11  other
+  0 -> 5  car-far
+7 desert-river, 5 SSR [ Blur Level  ], 3 gastown-kit-glow, 3 gastown-stops-neon, 3 tracker-shade, 2 tracker-far, 2 canopy-roof, 2 pylons-kit-painted-far, 2 gastown-stops-glass, 2 desert-room-cave, 2 base-far-, 2 solarfarm-ways, 2 solarfarm-fence, 1 pylons-kit-steel-far, 1 pylons-kit-concrete-far, 1 poles-kit-timber-far, 1 grass-list, 1 drive-green-tall-farm-leaf, 1 shrub-list, 1 ring-stone, 1 ring-water, 1 speakers / speakers, stone, 1 speakers / speakers, dark, 1 speakers / speakers, steel, 1 pylon-lamps, 1 pylon_corner-painted, 1 pylon_corner-steel, 1 house-steel, 1 house-sand, 1 house-painted, 1 house-dark, 1 house-concrete, 1 vents-steel, 1 vents-concrete, 1 vents-louvre, 1 vents-dark, 1 vents-yellow, 1 vents-painted, 1 gastown-stops-pool, 1 gastown-paint-list, 1 visitors-wall, 1 visitors-paint, 1 visitors-hull, 1 visitors-stops-glass, 1 visitors-paint-list, 1 visitors-glow, 1 heliostats-far, 1 yard-lamp-light, 1 pendulum-line, 1 pendulum-lantern, 1 pendulum-hang, 1 pendulum-bob, 1 gate-stops-glass, 1 gate-paint-list, 1 sand_tree-paint-list, 1 sand_tree-sand, 1 plane-stops-glass, 1 plane-paint-list, 1 boat-stops-glass, 1 boat-paint-list, 1 sand_phone-sand, 1 sand_phone-paint-list, 1 sand_phone-stops-neon, 1 sky, 1 base-lakebed, 1 solartower-worked, 1 solartower-ground, 1 kit-shadow-on-land, 1 solarfarm-box-shade, 1 visitors-dome, 1 ring-jets-foot, 1 wires, 1 SSR [ Reflections ], 1 Render Pipeline

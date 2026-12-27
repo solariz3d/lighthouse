@@ -1,0 +1,42 @@
+(node:22224) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d812-whole/app/home/world/outside/network.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  30 s: 0 places stand; 6 faults, the last: warn: the show: a car says nothing of its turbine: refused: /__real/read?path=G%3A%2FSteamLibrary%2Fsteamapps%2Fcommon%2Fassettocorsa%5Ccontent%5Ccars%5Cma_t180_augury%5Cextension%5Ccar_coordinates.lu
+  60 s: 5 places stand; 14 faults, the last: warn: THREE.AttributeNode: Vertex attribute "color" not found on geometry.
+  90 s: 22 places stand; 17 faults, the last: warn: the frame record: command append_input_log not found
+  the opening: shown 19.59 s, every place 104.4 s; 17103 frames, median 4.2, p95 9.6, longest 109, over 25 ms 45, over 50 ms 13
+  hub: median 4 p95 5.3 longest 11.5; lows 1% 6.48 (154/s) 0.1% 9.25 (108/s); script own 3.4 (with waiting 3.9, tick 0), card 3.73, browser 6.59: card and script, level; halves 4,4.1; 525 draws, 4.96 M; card load 99 % at 2782
+    try the solar farm hidden: card 3.85 to 3.8 (0.03 less) | frame 4.6 to 4.19 (0.06 less) | script 0 less | draws 528 to 511 | 4.96 to 4.90 M
+    try the solar tower hidden: card 3.89 to 3.85 (0.02 less) | frame 4.26 to 4.42 (-0.11 less) | script 0.05 less | draws 528 to 522 | 4.96 to 4.90 M
+    try the roof panels hidden: card 3.79 to 3.87 (-0.05 less) | frame 4.36 to 4.78 (-0.03 less) | script 0 less | draws 528 to 523 | 4.96 to 4.95 M
+    try all three hidden: card 3.75 to 3.67 (0.1 less) | frame 4.12 to 4.07 (0.06 less) | script 0.05 less | draws 528 to 502 | 4.96 to 4.84 M
+    try the solar farm hidden: card 3.86 to 4.15 (-0.19 less) | frame 4.31 to 4.58 (-0.05 less) | script 0 less | draws 528 to 511 | 4.96 to 4.90 M
+    try the solar tower hidden: card 3.76 to 3.68 (0.1 less) | frame 4.21 to 4.06 (0.16 less) | script 0.05 less | draws 528 to 522 | 4.96 to 4.90 M
+    try the roof panels hidden: card 3.7 to 3.68 (0 less) | frame 4.09 to 4.08 (0 less) | script 0.05 less | draws 528 to 523 | 4.96 to 4.95 M
+    try all three hidden: card 3.76 to 3.8 (0.01 less) | frame 4.19 to 4.2 (0.03 less) | script 0.15 less | draws 528 to 502 | 4.96 to 4.84 M
+  tower-shot: median 7.7 p95 7.7 longest 7.7; lows 1% 7.7 (130/s) 0.1% 7.7 (130/s); script own 7.7 (with waiting 7.7, tick 0.1), card 3.44, browser 12.54: script; halves ,7.7; 1132 draws, 8.59 M; card load -
+    try the solar farm hidden: card 3.17 to 3.19 (0 less) | frame 6.37 to 6.77 (-0.06 less) | script 0.1 less | draws 1047 to 1031 | 7.08 to 7.02 M
+    try the solar tower hidden: card 3.35 to 3.25 (0.07 less) | frame 10.33 to 6.13 (2.35 less) | script 0.7 less | draws 1047 to 898 | 7.08 to 6.62 M
+    try the roof panels hidden: card 3.46 to 3.25 (0.2 less) | frame 9.18 to 6.81 (1.39 less) | script 0.6 less | draws 1047 to 1043 | 7.08 to 7.08 M
+    try all three hidden: card 3.39 to 3.25 (0.12 less) | frame 8.42 to 5.63 (2.09 less) | script 1.1 less | draws 1047 to 878 | 7.08 to 6.55 M
+    try the solar farm hidden: card 3.14 to 3.21 (-0.02 less) | frame 7.25 to 6.75 (0.24 less) | script 0.2 less | draws 1047 to 1031 | 7.08 to 7.02 M
+    try the solar tower hidden: card 3.12 to 3.04 (0.07 less) | frame 6.2 to 5.37 (0.83 less) | script 0.75 less | draws 1047 to 898 | 7.08 to 6.62 M
+    try the roof panels hidden: card 3.13 to 3.1 (0 less) | frame 6.14 to 6.01 (0.1 less) | script 0 less | draws 1047 to 1043 | 7.08 to 7.08 M
+    try all three hidden: card 3.13 to 3.26 (-0.05 less) | frame 6.11 to 5.81 (0.68 less) | script 0.75 less | draws 1047 to 878 | 7.08 to 6.55 M
+solar: 2560x1440 at 2026-12-21T12:00:00, 14 installed cars, drawn at 2560x1440; open in 105.0 s
+  the opening: shown 19.59 s after the blank page, every place standing at 104.4 s; between them 17103 frames, median 4.2 p95 9.6 longest 109, over 25 ms 45, over 50 ms 13
+  hub: median 4 p95 5.3 longest 11.5; lows 1% 6.48 (154/s) 0.1% 9.25 (108/s); script own 3.4 (with waiting 3.9, tick 0), card 3.73, browser 6.59: card and script, level; halves 4,4.1; 525 draws, 4.96 M; card load 99 % at 2782
+    of every 100 ms of the page's thread: the hub's own tick 0.93 | three, drawing whole 75.45 | places worked out (updateMatrixWorld) 12.64 | what is in view (project) 6.81 | sorting 0.75 | one thing drawn (_renderObjectDirect) 75.04 | nodes, before 74.98 | sent to the card (writeBuffer) 2.87 | the draw itself (backend.draw) 9.6 | the pass closed (finishRender) 1.1 | the browser (program) 23.27
+    by function: (program) 23.27 | vendor/three/build/three.core.js updateMatrixWorld 9.87 | vendor/three/build/three.webgpu.js _update 5.59 | vendor/three/build/three.webgpu.js _renderObjectDirect 5.39 | vendor/three/build/three.webgpu.js updateByType 4.58 | vendor/three/build/three.webgpu.js project 3.76 | vendor/three/build/three.webgpu.js updateForRender 3.38 | vendor/three/build/three.webgpu.js get 2.82 | vendor/three/build/three.core.js multiplyMatrices 2.68 | writeBuffer 2.5 | setVertexBuffer 2.35 | vendor/three/build/three.core.js intersectsObject 2.24 | vendor/three/build/three.webgpu
+    the card 3.63 ms  2560x1440 at 4 samples  into output, normal, metalrough, refl  first drew depth first
+    the card 0.19 ms  2560x1440  into 1023  first drew car-far
+    the card 0.16 ms  1280x720  into SSRNode.SSR  first drew SSR [ Reflections ]
+    the card 0.06 ms  2560x1440  into the page  first drew null
+  tower-shot: median 7.7 p95 7.7 longest 7.7; lows 1% 7.7 (130/s) 0.1% 7.7 (130/s); script own 7.7 (with waiting 7.7, tick 0.1), card 3.44, browser 12.54: script; halves ,7.7; 1132 draws, 8.59 M; card load -
+    of every 100 ms of the page's thread: the hub's own tick 0.78 | three, drawing whole 79.6 | places worked out (updateMatrixWorld) 8.43 | what is in view (project) 4.12 | sorting 1.29 | one thing drawn (_renderObjectDirect) 79.35 | nodes, before 79.17 | sent to the card (writeBuffer) 1.34 | the draw itself (backend.draw) 13.51 | the pass closed (finishRender) 0.42 | the browser (program) 19.63
+    by function: (program) 19.63 | vendor/three/build/three.webgpu.js _update 8.77 | vendor/three/build/three.webgpu.js updateForRender 6.95 | vendor/three/build/three.core.js updateMatrixWorld 6.88 | vendor/three/build/three.webgpu.js get 5.46 | vendor/three/build/three.webgpu.js updateByType 4.49 | setVertexBuffer 3.11 | vendor/three/build/three.webgpu.js _draw 3.08 | vendor/three/build/three.webgpu.js _renderObjectDirect 2.99 | vendor/three/build/three.webgpu.js project 2.44 | vendor/three/build/three.webgpu.js needsRenderUpdate 1.93 | vendor/three/build/three.tsl.js get value 1.75 | setBin
+    the card 13.17 ms  2560x1440 at 4 samples  into output, normal, metalrough, refl  first drew depth first
+    the card 0.39 ms  1280x720  into SSRNode.SSR  first drew SSR [ Reflections ]
+    the card 0.22 ms  2560x1440  into the page  first drew null
+  memory, open: page 3074 MB (its card 0), drawing process 6955 MB, card held by it 3388 MB, whole card 5722 MB; script heap 2214, pictures 938, shapes 59
+  memory, end:  page 3003 MB (its card 0), drawing process 6916 MB, card held by it 3417 MB, whole card 6052 MB; script heap 2242

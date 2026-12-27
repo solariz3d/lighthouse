@@ -1,0 +1,135 @@
+
+the hub
+                   median     slow      p95scriptOwn     page  drawing     card    draws
+s1-main               3.9      3.9      4.5      3.7     4.57     6.09     3.62      693
+s2-draws              3.8        4      4.8      3.2     4.52      6.4     3.54      523
+   on the last       -0.1      0.1      0.3     -0.5    -0.05     0.31    -0.08     -170
+s3-look3              3.8        4      4.5      3.3     4.34     6.31     3.51      526
+   on the last          0        0     -0.3      0.1    -0.18    -0.09    -0.03        3
+s4-hidden             3.9        4      4.5      3.4     4.19     6.24     3.51      488
+   on the last        0.1        0        0      0.1    -0.15    -0.07        0      -38
+s5-main-again           4      4.1      5.4      3.7     4.82        3     3.75      694
+   main moved         0.1      0.2      0.9        0     0.25    -3.09     0.13        1
+
+skimming the roof
+                   median     slow      p95scriptOwn     page  drawing     card    draws
+s1-main               6.4     8.35     9.55      5.8     7.74    11.11     3.15     1162
+s2-draws              5.5     9.55     10.7     4.45      7.4    11.25     3.18      783
+   on the last       -0.9      1.2     1.15    -1.35    -0.35     0.13     0.03     -379
+s3-look3              5.2      7.3      8.9      4.5     6.81     9.89     3.32      786
+   on the last       -0.3    -2.25     -1.8     0.05    -0.58    -1.35     0.14        3
+s4-hidden            3.95     4.85      5.5     3.55     4.82     6.56     3.01      677
+   on the last      -1.25    -2.45     -3.4    -0.95    -1.99    -3.34    -0.31     -109
+s5-main-again        7.25     12.6    12.45      5.9     8.89    13.18      3.2     1163
+   main moved        0.85     4.25      2.9      0.1     1.14     2.06     0.06        1
+
+the reactors behind the hub
+                   median     slow      p95scriptOwn     page  drawing     card    draws
+s1-main                 9     13.6       15      8.3    11.28    10.74     3.44     1595
+s2-draws              9.3     14.9     15.9      7.4    11.23    10.44     3.37     1257
+   on the last        0.3      1.3      0.9     -0.9    -0.05     -0.3    -0.07     -338
+s3-look3              9.3     13.7     13.8      8.1    10.99     7.36     3.55     1260
+   on the last          0     -1.2     -2.1      0.7    -0.24    -3.08     0.18        3
+s4-hidden             6.9     10.4     10.6      6.6     8.44     5.96     3.13     1260
+   on the last       -2.4     -3.3     -3.2     -1.5    -2.55     -1.4    -0.42        0
+s5-main-again        11.5     17.1     19.1      8.9    13.87     9.21     3.51     1595
+   main moved         2.5      3.5      4.1      0.6     2.59    -1.53     0.07        0
+
+the openings, each from cold
+  s1-main: open in 95.51 s, shown 18.09, every place 94.62; 14 cars
+  s1-main: the turntables' mirror: size 0.5, softness 0, 242 of 242 car parts in it, 0 failed; the dark bays' bars not made
+  s2-draws: open in 100.76 s, shown 17.01, every place 100.33; 14 cars
+  s2-draws: the turntables' mirror: size 0.5, softness 0, 153 of 242 car parts in it, 0 failed; the dark bays' bars not made
+  s3-look3: open in 100.48 s, shown 17.43, every place 99.73; 14 cars
+  s3-look3: the turntables' mirror: size 1, softness 0.035, 67 of 242 car parts in it, 0 failed; the dark bays' bars in it
+  s4-hidden: open in 103.67 s, shown 18.55, every place 103.01; 14 cars
+  s4-hidden: the turntables' mirror: size 1, softness 0.035, 153 of 242 car parts in it, 0 failed; the dark bays' bars in it
+  s5-main-again: open in 100.81 s, shown 17.34, every place 100.32; 14 cars
+  s5-main-again: the turntables' mirror: size 0.5, softness 0, 242 of 242 car parts in it, 0 failed; the dark bays' bars not made
+
+skimming the roof, by kind: s1-main, then s4-hidden
+   596 draws   3.31 M   161 draws   0.89 M  (no name)
+    25 draws   1.40 M    25 draws   1.40 M  desert / desert-land-far
+    36 draws   1.08 M    18 draws   0.66 M  desert / wild-bursage
+    77 draws   0.79 M    45 draws   0.70 M  desert / desert-land
+    35 draws   0.41 M    18 draws   0.25 M  desert / wild-creosote
+     2 draws   0.30 M     2 draws   0.30 M  desert / wild-stone
+    27 draws   0.26 M    24 draws   0.23 M  desert / wild-joshua
+     8 draws   0.22 M     8 draws   0.22 M  hub-garden / hub-green-edge
+    23 draws   0.17 M    12 draws   0.11 M  desert / wild-grass
+     2 draws   0.16 M     2 draws   0.16 M  hub-shell / drifted sand
+     8 draws   0.15 M     8 draws   0.15 M  hub-garden / hub-green-rim
+     5 draws   0.14 M     5 draws   0.14 M  hub-shell / depth first
+     8 draws   0.13 M     8 draws   0.13 M  hub-garden / hub-green-ring
+     8 draws   0.12 M     8 draws   0.12 M  hub-garden / hub-green-roof
+     7 draws   0.12 M     7 draws   0.12 M  road: rim road
+    24 draws   0.09 M    24 draws   0.09 M  hub-roof
+     5 draws   0.08 M     5 draws   0.08 M  road: the south loop
+     1 draws   0.08 M     1 draws   0.08 M  desert / drive-green-tall-farm-leaf
+     8 draws   0.07 M     8 draws   0.07 M  hub-garden / hub-green-floor
+     3 draws   0.07 M     3 draws   0.07 M  desert / wild-near-bursage
+     1 draws   0.07 M     1 draws   0.07 M  hub-shell / ribs and columns
+     1 draws   0.06 M     1 draws   0.06 M  desert / wild-pebble
+     1 draws   0.06 M     1 draws   0.06 M  hub-garden / hub-green-well-high
+    21 draws   0.05 M    21 draws   0.05 M  desert / desert-river
+     4 draws   0.05 M     4 draws   0.05 M  hub-roof / depth first
+  the card by pass, s1-main: 2.91 ms 2560x1440 at 4 samples output, normal, metalrough, refl · 0.11 ms 1280x720 1023 · 0.09 ms 1280x720 SSRNode.SSR · 0.06 ms 2560x1440 the page
+  the card by pass, s4-hidden: 2.82 ms 2560x1440 at 4 samples output, normal, metalrough, refl · 0.1 ms 1280x720 SSRNode.SSR · 0.06 ms 2560x1440 the page · 0.04 ms 2560x1440 1023
+
+the hub, by kind: s1-main, then s4-hidden
+   234 draws   1.41 M    89 draws   0.68 M  (no name)
+    32 draws   0.95 M    18 draws   0.61 M  desert / wild-bursage
+    79 draws   0.73 M    39 draws   0.64 M  desert / desert-land
+    12 draws   0.48 M    12 draws   0.48 M  desert / desert-land-far
+    28 draws   0.31 M    18 draws   0.23 M  desert / wild-creosote
+     2 draws   0.30 M     2 draws   0.30 M  desert / wild-stone
+    20 draws   0.21 M    17 draws   0.18 M  desert / wild-joshua
+     2 draws   0.16 M     2 draws   0.16 M  hub-shell / drifted sand
+    21 draws   0.15 M    12 draws   0.09 M  desert / wild-grass
+     5 draws   0.14 M     5 draws   0.14 M  hub-garden / hub-green-edge
+     4 draws   0.14 M     4 draws   0.14 M  hub-shell / depth first
+     7 draws   0.11 M     7 draws   0.11 M  hub-garden / hub-green-roof
+     6 draws   0.10 M     6 draws   0.10 M  hub-garden / hub-green-ring
+    24 draws   0.09 M    24 draws   0.09 M  hub-roof
+     5 draws   0.08 M     5 draws   0.08 M  road: rim road
+     1 draws   0.08 M     1 draws   0.08 M  desert / drive-green-tall-farm-leaf
+     4 draws   0.07 M     4 draws   0.07 M  hub-garden / hub-green-rim
+     1 draws   0.07 M     1 draws   0.07 M  hub-shell / ribs and columns
+     1 draws   0.06 M     1 draws   0.06 M  desert / wild-pebble
+     1 draws   0.06 M     1 draws   0.06 M  hub-garden / hub-green-well-high
+     5 draws   0.05 M     5 draws   0.05 M  desert / wild-near-pebble
+     3 draws   0.05 M     3 draws   0.05 M  desert / wild-near-bursage
+     4 draws   0.05 M     4 draws   0.05 M  hub-roof / depth first
+     3 draws   0.05 M     3 draws   0.05 M  road: the gooseneck
+     1 draws   0.04 M     1 draws   0.04 M  desert / heliostats-far
+  the card by pass, s1-main: 3.37 ms 2560x1440 at 4 samples output, normal, metalrough, refl · 0.26 ms 1280x720 SSRNode.SSR · 0.11 ms 1280x720 1023 · 0.06 ms 2560x1440 the page
+  the card by pass, s4-hidden: 3.53 ms 2560x1440 at 4 samples output, normal, metalrough, refl · 0.21 ms 2560x1440 1023 · 0.17 ms 1280x720 SSRNode.SSR · 0.06 ms 2560x1440 the page
+
+in one opening, by turns
+try hidden cars left out, look 0: card 3.59 to 3.56 (0.03 less) | frame 3.96 to 3.92 (0.03 less) | script 0 less | draws 523 to 487 | 4.96 to 4.82 M
+try hidden cars left out, look 0: card 3.59 to 3.57 (0.03 less) | frame 4.01 to 3.92 (0.06 less) | script -0.05 less | draws 523 to 487 | 4.96 to 4.82 M
+try hidden cars left out, look 0: card 3.6 to 3.57 (0.04 less) | frame 3.97 to 3.95 (-0.1 less) | script -0.05 less | draws 523 to 487 | 4.96 to 4.82 M
+try look 3 against look 0: card 3.59 to 3.62 (-0.03 less) | frame 3.95 to 3.99 (-0.04 less) | script 0.1 less | draws 487 to 490 | 4.82 to 4.82 M
+try look 3 against look 0: card 3.63 to 3.61 (0 less) | frame 3.99 to 3.99 (-0.02 less) | script -0.05 less | draws 524 to 528 | 4.96 to 4.96 M
+try look 3 against look 0: card 3.63 to 3.62 (-0.01 less) | frame 4 to 3.98 (0 less) | script -0.2 less | draws 524 to 528 | 4.96 to 4.96 M
+try look 3, mirror 0.7 against look 0: card 3.58 to 3.46 (0.12 less) | frame 3.94 to 3.86 (0.09 less) | script 0.1 less | draws 487 to 490 | 4.82 to 4.82 M
+try look 3, mirror 0.7 against look 0: card 3.58 to 3.46 (0.13 less) | frame 3.96 to 3.87 (0.09 less) | script 0.05 less | draws 523 to 528 | 4.96 to 4.96 M
+try look 3, mirror 0.7 against look 0: card 3.59 to 3.45 (0.13 less) | frame 3.96 to 3.88 (0.08 less) | script 0.05 less | draws 523 to 528 | 4.96 to 4.96 M
+try look 3, mirror half against look 0: card 3.6 to 3.43 (0.16 less) | frame 3.97 to 3.83 (0.13 less) | script 0.1 less | draws 487 to 490 | 4.82 to 4.82 M
+try look 3, mirror half against look 0: card 3.62 to 3.44 (0.17 less) | frame 4.01 to 4.18 (-0.02 less) | script 0.15 less | draws 524 to 528 | 4.96 to 4.96 M
+try look 3, mirror half against look 0: card 3.63 to 3.44 (0.18 less) | frame 4.04 to 3.84 (0.18 less) | script 0 less | draws 524 to 528 | 4.96 to 4.96 M
+
+who else used the processor
+14:14:27 s1-main before: Discord 0.05, Discord 0.53, msedgewebview2 0.20, msedgewebview2 0.26, Spotify 0.27
+14:16:32 s1-main after, exit 0: chrome 0.09, msedgewebview2 0.10, msedgewebview2 0.20
+14:16:35 s2-draws before: chrome 0.09, chrome 0.13, Discord 0.07, msedgewebview2 0.15, msedgewebview2 0.23
+14:18:46 s2-draws after, exit 0: Discord 0.05, msedgewebview2 0.06, msedgewebview2 0.29, steamwebhelper 0.23, steamwebhelper 0.66
+14:18:49 s3-look3 before: msedgewebview2 0.20, steamwebhelper 0.21, steamwebhelper 0.45
+14:20:59 s3-look3 after, exit 0: chrome 1.16, chrome 0.39, msedgewebview2 0.18, msedgewebview2 0.24
+14:21:03 s4-hidden before: chrome 1.19, chrome 0.48, Discord 0.05, msedgewebview2 0.09, msedgewebview2 0.39
+14:23:17 s4-hidden after, exit 0: chrome 0.79, chrome 0.20, chrome 0.14, Discord 0.09, msedgewebview2 0.17
+14:23:20 s5-main-again before: chrome 0.24, chrome 0.13, chrome 0.05, Discord 0.05, msedgewebview2 0.13, msedgewebview2 0.20
+14:25:30 s5-main-again after, exit 0: chrome 0.11, chrome 0.12, Discord 0.16, Discord 0.46, msedgewebview2 0.12, msedgewebview2 0.18
+14:25:34 looks before: chrome 0.08, chrome 0.23, Discord 0.19, Discord 0.32, msedgewebview2 0.23
+14:29:17 looks after, exit 1: chrome 0.05, chrome 0.30, Discord 0.20, Discord 0.32, msedgewebview2 0.10, msedgewebview2 0.20
+

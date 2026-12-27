@@ -1,0 +1,37 @@
+[31m✖ every gap shows land standing behind it, but for the notch left for the far city [90m(11.5259ms)[39m[39m
+[31m✖ files that are not the parts of one bake are refused [90m(2.2176ms)[39m[39m
+[31m✖ strips, bridges, a road's own ends and the road it joins meet with no step, and 1 cm is found, on the finished land [90m(18750.5002ms)[39m[39m
+[31m✖ the land never shows over a wall that has no net above it, and a bump of half a metre is found, on the finished land [90m(296.0724ms)[39m[39m
+[31m✖ no view costs more than it may, and all of it drawn twice is found [90m(5336.8478ms)[39m[39m
+[31m✖ the light and shade laid round the nuclear are nowhere under the land [90m(1037.5045ms)[39m[39m
+[31m✖ the light and shade laid round the lines are nowhere under the land [90m(598.4887ms)[39m[39m
+[31m✖ the light and shade laid round the base are nowhere under the land [90m(5370.3327ms)[39m[39m
+[31m✖ the light and shade laid round the grandstand are nowhere under the land [90m(959.7416ms)[39m[39m
+[31m✖ the light and shade laid round the solarfarm are nowhere under the land [90m(365.9204ms)[39m[39m
+[31m✖ no road goes under the land between its own points [90m(4435.8223ms)[39m[39m
+[34mℹ tests 206[39m
+[34mℹ pass 195[39m
+[34mℹ fail 11[39m
+[31m✖ failing tests:[39m
+[31m✖ every gap shows land standing behind it, but for the notch left for the far city [90m(11.5259ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: 0.4 degrees at 223
+[31m✖ files that are not the parts of one bake are refused [90m(2.2176ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+[31m✖ strips, bridges, a road's own ends and the road it joins meet with no step, and 1 cm is found, on the finished land [90m(18750.5002ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: 95 seams
+[31m✖ the land never shows over a wall that has no net above it, and a bump of half a metre is found, on the finished land [90m(296.0724ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: 1 places
+[31m✖ no view costs more than it may, and all of it drawn twice is found [90m(5336.8478ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: 48 over
+[31m✖ the light and shade laid round the nuclear are nowhere under the land [90m(1037.5045ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: nuclear: kit-shadow-on-land: 0.6 % of it is under the land, by up to 2111 mm
+[31m✖ the light and shade laid round the lines are nowhere under the land [90m(598.4887ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: lines: kit-apron-gravel: 0.3 % of it is under the land, by up to 178 mm
+[31m✖ the light and shade laid round the base are nowhere under the land [90m(5370.3327ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: base: kit-shadow-on-land: 1.8 % of it is under the land, by up to 71851 mm
+[31m✖ the light and shade laid round the grandstand are nowhere under the land [90m(959.7416ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: grandstand: kit-shadow-on-land: 8.8 % of it is under the land, by up to 21262 mm
+[31m✖ the light and shade laid round the solarfarm are nowhere under the land [90m(365.9204ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: solarfarm: kit-shadow-on-land: 0.3 % of it is under the land, by up to 127 mm
+[31m✖ no road goes under the land between its own points [90m(4435.8223ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: desert-road-meeting-the gooseneck: 1.8 % of it is under the land, by up to 236 mm

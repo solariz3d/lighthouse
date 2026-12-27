@@ -51,3 +51,12 @@ test('a trace file is read event by event, braces inside a string and all, and a
     assert.strictEqual(R.events, 5); assert.strictEqual(t.name, 'CrGpuMain'); assert.deepStrictEqual(t.dur, [50, 60]); assert.deepStrictEqual(t.id.map((i) => R.names[i]), ['a } in "its" name { (wall)', 'b']);
   } finally { fs.rmSync(file, { force: true }); }
 });
+test('the opening by the second sets the page beside the drawing process, by the second to the first picture and by ten after it', () => {
+  // the page builds through its first second and waits for a shader through the next; the drawing process compiles from 1.0 to 1.8 s, on a clock 500 ms ahead of the page's
+  const page = thread('CrRendererMain', 1, [[500000, 1000000, 3]]), card = thread('CrGpuMain', 2, [[1500000, 800000, 2, 700000]]), lanes = T.lanesOf(new Map([['a', page], ['b', card]]));
+  const looks = [{ from: 0, ms: 1000, what: 'building', file: 'hub/a.js', fn: 'make', place: 'hub', under: [] }, { from: 1000, ms: 1000, idle: true }, { from: 2000, ms: 38000, idle: true }], spans = [{ kind: 'pipeline', name: 'renderPipeline_wall_7', from: 1000, to: 2000 }, { kind: 'step', name: 'compile', from: 1000, to: 2000 }];
+  const G = T.secondsOf({ looks, spans, files: [], areas: [], frames: [[2100, 100], [2200, 100]], sends: [], buffers: [], made: { 7: 'wall' }, shown: 2000, end: 40000, lanes, names: NAMES, shift: -500 }), [a, b, c] = G.rows;
+  assert.strictEqual(a.page.building, 1000); assert.strictEqual(a.card[0].busy, 0); assert.strictEqual(b.page.shaders, 1000); assert.strictEqual(b.during, 'compile'); assert.deepStrictEqual(b.card[0], { busy: 800, cpu: 700, names: [['compile', 800]] }); assert.strictEqual(b.making, 1);
+  assert.strictEqual(c.frames, 2); assert.deepStrictEqual(G.rows.map((r) => r.from), [0, 1, 2, 3, 4, 5, 15, 25, 35]); assert.strictEqual(G.rows.reduce((s, r) => s + r.s, 0), 40); assert.strictEqual(G.rows.at(-1).s, 5);
+  assert.ok(T.secondLines(G, 2000).some((l) => /waiting for wall 1000/.test(l) && /compile 800/.test(l)));
+});

@@ -174,6 +174,18 @@ const BUSY = new Set(['EPERM', 'EBUSY', 'EACCES']);
 function renameSoon(from, to, tries = 10) {
   for (let i = 1; ; i++) { try { return fs.renameSync(from, to); } catch (e) { if (!BUSY.has(e.code) || i >= tries) throw e; sleepMs(20); } }
 }
+const isLink = (p) => { try { return fs.lstatSync(p).isSymbolicLink(); } catch (e) { if (e.code === 'ENOENT') return false; throw e; } };
+/** The first thing on the way from `root` (left out) down to p, p too, that is a link, or null. A delete by such a path happens where the link points. */
+function throughLink(p, root) {
+  const top = path.resolve(root), rel = path.relative(top, path.resolve(p));
+  let at = top; for (const part of rel.split(path.sep)) { at = path.join(at, part); if (isLink(at)) return at; }
+  return null;
+}
+/** A moved folder's old path goes on opening: a junction there to where it stands now, read through once. Throws, with no link left, if it does not read. */
+function leaveLink(to, at) {
+  fs.symlinkSync(to, at, 'junction');
+  if (fs.readdirSync(at).length !== fs.readdirSync(to).length) { fs.rmdirSync(at); throw new Error('scratch: the link at ' + at + ' does not read'); }
+}
 const asideName = (p) => p + '.removing-' + process.pid + '-' + crypto.randomBytes(4).toString('hex');
 /** Put a thing that was moved aside back at p, never over something made there since. -> null, or why it could not be. */
 function putBack(aside, p) {
@@ -723,13 +735,14 @@ async function seal(lapDir, opts = {}) {
     fs.mkdirSync(part, { recursive: true });
     const r = lapRec.record;
     fs.writeFileSync(path.join(part, SEAL_FILE), JSON.stringify({ schema: 1, pane: r.pane, lap: r.lap, created: r.created, sealed: iso(opts.now), source: dir,
-      handback: opts.handback ? path.resolve(opts.handback) : null, counts, files: plan.files, dropped: plan.dropped, checkouts: plan.checkouts, ...(opts.whole ? { whole: true, dirs: plan.dirs } : {}) }, null, 1) + '\n');
+      handback: opts.handback ? path.resolve(opts.handback) : null, counts, files: plan.files, dropped: plan.dropped, checkouts: plan.checkouts, ...(opts.whole ? { whole: true, dirs: plan.dirs } : {}), ...(opts.leaveLink ? { link: true } : {}) }, null, 1) + '\n');
     if (opts.afterCopy) opts.afterCopy(part);   // the one fault hook (tests): after the copies, before the check
     await verifySealed(part, plan.files, store, clear);
   } catch (e) { fs.rmSync(part, { recursive: true, force: true }); throw e; }
   const rows = [...plan.files.map((f) => ({ path: f.path, how: f.how, bytes: f.bytes, sha256: f.sha256 })), ...plan.dropped.map((d) => ({ path: d.path, how: 'dropped', kind: d.kind })),
     ...plan.checkouts.map((c) => ({ path: c.path, how: 'checkout', commit: c.commit }))];
   const changed = (at) => {
+    if (isLink(at)) return 'it is a link now: somebody else moved it';
     if (data && present(path.join(data, HEAVY_HOLD))) return HEAVY_HOLD + ' exists in ' + data;
     const held = holdOf(at); if (held) return 'it is held (' + held.where + ': ' + held.why + ')';
     const now = stateOf(at, opts.whole), diff = [...new Set([...was.keys(), ...now.keys()])].filter((k) => was.get(k) !== now.get(k)).sort();
@@ -737,7 +750,13 @@ async function seal(lapDir, opts = {}) {
   };
   const r = removeLooked(dir, changed, () => {
     fs.renameSync(part, dest);
-    fs.appendFileSync(path.join(sealRoot, SEAL_LEDGER), rows.map((x) => JSON.stringify({ t: iso(opts.now), lap: dir, seal: dest, ...x })).join('\n') + '\n');
+    try {
+      if (opts.leaveLink) leaveLink(dest, dir);
+      fs.appendFileSync(path.join(sealRoot, SEAL_LEDGER), rows.map((x) => JSON.stringify({ t: iso(opts.now), lap: dir, seal: dest, ...x })).join('\n') + '\n');
+    } catch (e) {   // the folder is put back where it stood, so the link must be gone first and the copy is no seal
+      if (isLink(dir)) fs.rmdirSync(dir);
+      fs.rmSync(dest, { recursive: true, force: true }); throw e;
+    }
   });
   if (!r.removed) {
     fs.rmSync(part, { recursive: true, force: true });
@@ -775,8 +794,9 @@ function settle(dir, sealRoots, mine, opts = {}) {
       }
       const held = holdOf(at), left = treeOf(at).files;
       const inSeal = ({ s, rec }) => { const by = new Map(rec.files.map((f) => [f.path, f])); return [...left].every(([r, x]) => { const f = by.get(r), c = path.join(s, ...r.split('/')); return f && f.sha256 === x.sha256 && present(c) && hashFile(c).sha256 === x.sha256; }); };
-      if (held || !seals.some(inSeal)) { say('left', held ? 'it is held (' + held.why + ')' : 'something in it is not in its seal ' + seals[0].s); continue; }
-      if (!opts.dry) fs.rmSync(at, { recursive: true, force: true });
+      const whole = held ? null : seals.find(inSeal);
+      if (!whole) { say('left', held ? 'it is held (' + held.why + ')' : 'something in it is not in its seal ' + seals[0].s); continue; }
+      if (!opts.dry) { if (whole.rec.link && !present(p)) leaveLink(whole.s, p); fs.rmSync(at, { recursive: true, force: true }); }
       say('removed');
     } catch (e) { say('left', e.message); }
   }
@@ -1017,7 +1037,7 @@ function cli(argv) {
   return 1;
 }
 
-module.exports = { rec, withLock, dropLock, removeLooked, renameSoon, tools, scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, settle, gitKnown, unseal, same, sameReport, SEAL_FILE };
+module.exports = { throughLink, rec, withLock, dropLock, removeLooked, renameSoon, tools, scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, settle, gitKnown, unseal, same, sameReport, SEAL_FILE };
 
 if (require.main === module) {
   const fail = (e) => { process.stderr.write(String(e.message || e) + '\n'); process.exitCode = 1; };

@@ -1,0 +1,36 @@
+{
+ "lap": "D873",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "e7574d5a5549ddb9af649ad43c39cb82f5acd4c1",
+  "C:/Users/nname/Desktop/lighthouse": "015ed5661fa9c0db0d5f3a1844c2a09341e38c70"
+ },
+ "nodes": [
+  {
+   "id": "fronds",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d873_fronds_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d873-fronds-E_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

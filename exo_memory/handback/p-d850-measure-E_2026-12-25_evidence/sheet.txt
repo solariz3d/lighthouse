@@ -1,0 +1,95 @@
+(node:18224) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d812-whole/app/home/world/outside/network.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  31 s: 0 places stand; 6 faults, the last: warn: the show: a car says nothing of its turbine: refused: /__real/read?path=G%3A%2FSteamLibrary%2Fsteamapps%2Fcommon%2Fassettocorsa%5Ccontent%5Ccars%5Cma_t180_augury%5Cextension%5Ccar_coordinates.lu
+  61 s: 4 places stand; 8 faults, the last: warn: the frame record: command append_input_log not found
+  91 s: 12 places stand; 17 faults, the last: warn: the frame record: command append_input_log not found
+  the opening: shown 20.49 s, every place 110.02 s; 13581 frames, median 5.2, p95 13.9, longest 124.1, over 25 ms 74, over 50 ms 18
+  hub: median 3.9 p95 5.5 longest 9; lows 1% 7.58 (132/s) 0.1% 8.95 (112/s); script own 3.3 (with waiting 3.8, tick 0), card 3.66, browser 6.59: card and script, level; halves 3.9,3.9; 528 draws, 4.96 M; card load 99 % at 2782
+     108 draws 0.805 M  a car, whole
+      39 draws 0.641 M  desert / desert-land
+      24 draws 0.090 M  hub-roof
+      18 draws 0.231 M  desert / wild-creosote
+      18 draws 0.614 M  desert / wild-bursage
+      17 draws 0.179 M  desert / wild-joshua
+      12 draws 0.093 M  desert / wild-grass
+      12 draws 0.479 M  desert / desert-land-far
+       8 draws 0.276 M  desert / desert-land-run
+       7 draws 0.107 M  hub-garden / hub-green-roof
+       7 draws 0.018 M  desert / desert-river
+       6 draws 0.020 M  hub-garden / hub-green-drape-top
+       6 draws 0.099 M  hub-garden / hub-green-ring
+       6 draws 0.000 M  (no name) PlaneGeometry
+       6 draws 0.004 M  (no name) CylinderGeometry
+       6 draws 0.004 M  (no name) BufferGeometry
+       5 draws 0.139 M  hub-garden / hub-green-edge
+       5 draws 0.057 M  car-far
+       5 draws 0.048 M  desert / wild-near-pebble
+       5 draws 0.085 M  road: rim road
+       5 draws 0.000 M  SSR [ Blur Level  ]
+       4 draws 0.047 M  hub-roof / depth first
+       4 draws 0.138 M  hub-shell / depth first
+       4 draws 0.000 M  desert / roadside-far
+       4 draws 0.074 M  hub-garden / hub-green-rim
+       4 draws 0.021 M  hub-garden / hub-green-drape-low
+       4 draws 0.012 M  desert / wild-near-joshua
+       4 draws 0.041 M  hub-garden / hub-green-floor
+       3 draws 0.015 M  desert / wild-near-creosote
+       3 draws 0.047 M  desert / wild-near-bursage
+       3 draws 0.000 M  desert / gastown-kit-glow
+       3 draws 0.000 M  desert / gastown-stops-neon
+       3 draws 0.046 M  road: the gooseneck
+       3 draws 0.000 M  desert / tracker-shade
+       2 draws 0.000 M  desert / tracker-far
+       2 draws 0.000 M  desert / canopy-roof
+       2 draws 0.010 M  desert / roadside-stone   far
+       2 draws 0.004 M  desert / roadside-steel  near
+       2 draws 0.000 M  desert / roadside-lens  near
+       2 draws 0.001 M  desert / roadside-sheet  near
+    pass 2560x1440 at 4 samples into output, normal, metalrough, refl: 496 draws: 92 a car, whole, 39 desert / desert-land, 24 hub-roof, 18 desert / wild-creosote, 18 desert / wild-bursage, 17 desert / wild-joshua, 12 desert / wild-grass, 12 desert / desert-land-far
+    pass 2560x1440 into 1023: 24 draws: 16 a car, whole, 5 car-far, 2 (no name) PlaneGeometry, 1 bays-dark-bars
+    pass 1280x720 into SSRNode.SSR: 6 draws: 5 SSR [ Blur Level  ], 1 SSR [ Reflections ]
+    pass 2560x1440 into the page: 1 draws: 1 Render Pipeline
+    try nothing changed, getting ready: card 3.7 to 3.65 (0 less) | frame 4 to 5.18 (-0.66 less) | script -0.25 less | draws 525 to 526 | 4.96 to 4.96 M
+    try warming up, no figure: card 3.71 to 1.4 (2.32 less) | frame 4.57 to 4.05 (0.45 less) | script 0.9 less | draws 526 to 501 | 4.96 to 4.77 M
+    try nothing changed: card 3.72 to 3.9 (-0.12 less) | frame 4.99 to 4.54 (0.28 less) | script 0.1 less | draws 527 to 527 | 4.96 to 4.96 M
+    try pixels at 0.7 each way: card 3.8 to 2.67 (1.06 less) | frame 4.2 to 3.9 (0.17 less) | script 0.05 less | draws 526 to 526 | 4.96 to 4.96 M
+    try pixels at 0.5 each way: card 4 to 1.72 (2.15 less) | frame 4.86 to 4.37 (0.1 less) | script -0.15 less | draws 528 to 527 | 4.96 to 4.96 M
+    try floor, flat: card 3.98 to 3.34 (0.55 less) | frame 4.45 to 3.96 (0.45 less) | script 0.15 less | draws 526 to 528 | 4.96 to 4.96 M
+    try ramp and loop, flat: card 3.84 to 3.37 (0.49 less) | frame 3.85 to 4.44 (-0.51 less) | script -0.25 less | draws 527 to 528 | 4.96 to 4.96 M
+    try shell and ribs, flat: card 3.67 to 3.59 (0.09 less) | frame 5.41 to 4.2 (0.67 less) | script 0.5 less | draws 526 to 526 | 4.96 to 4.96 M
+    try roof, flat: card 3.95 to 3.91 (0.03 less) | frame 4.6 to 4.17 (0.23 less) | script 0.2 less | draws 525 to 527 | 4.96 to 4.96 M
+    try land, flat: card 3.63 to 3.54 (0.07 less) | frame 4.02 to 3.94 (0.04 less) | script 0.15 less | draws 525 to 526 | 4.96 to 4.96 M
+    try plants, flat: card 3.57 to 3.41 (0.17 less) | frame 3.95 to 3.83 (0.15 less) | script 0.15 less | draws 525 to 527 | 4.96 to 4.96 M
+    try cars, flat: card 3.63 to 3.15 (0.44 less) | frame 4 to 3.56 (0.42 less) | script 0.3 less | draws 526 to 526 | 4.96 to 4.96 M
+    try turntables, flat: card 3.58 to 3.61 (-0.03 less) | frame 3.95 to 6.16 (-1.07 less) | script 0.15 less | draws 526 to 527 | 4.96 to 4.96 M
+    try all of these together, flat: card 3.83 to 2 (1.79 less) | frame 4.42 to 3.13 (0.91 less) | script 0.6 less | draws 527 to 526 | 4.96 to 4.96 M
+    try everything, flat: card 3.99 to 1.37 (2.42 less) | frame 4.19 to 3.1 (1.11 less) | script 0.9 less | draws 526 to 501 | 4.96 to 4.77 M
+    try everything flat, and half the pixels each way: card 3.88 to 0.91 (2.85 less) | frame 5.09 to 2.9 (1.71 less) | script 1.25 less | draws 527 to 503 | 4.96 to 4.77 M
+    try nothing drawn at all: card 3.84 to 0.14 (3.64 less) | frame 5.69 to 0.99 (3.85 less) | script 2.9 less | draws 528 to 7 | 4.96 to 0.00 M
+    try nothing changed: card 3.81 to 3.76 (0.01 less) | frame 5.2 to 5.28 (-0.26 less) | script -0.15 less | draws 527 to 527 | 4.96 to 4.96 M
+    try pixels at 0.7 each way: card 3.78 to 2.51 (1.18 less) | frame 4.18 to 4.52 (-0.22 less) | script -0.15 less | draws 526 to 528 | 4.96 to 4.96 M
+    try pixels at 0.5 each way: card 3.98 to 1.73 (2.11 less) | frame 4.69 to 4.36 (0.27 less) | script -0.05 less | draws 525 to 527 | 4.96 to 4.96 M
+    try floor, flat: card 3.85 to 3.79 (0.07 less) | frame 4.67 to 4.59 (-0.19 less) | script 0 less | draws 527 to 525 | 4.96 to 4.96 M
+    try ramp and loop, flat: card 3.8 to 3.24 (0.56 less) | frame 4.15 to 4.15 (0.11 less) | script 0 less | draws 526 to 526 | 4.96 to 4.96 M
+    try shell and ribs, flat: card 3.78 to 3.7 (0.07 less) | frame 4.2 to 4.08 (0.14 less) | script 0.15 less | draws 527 to 527 | 4.96 to 4.96 M
+    try roof, flat: card 3.79 to 3.72 (0.01 less) | frame 4.22 to 4.15 (0 less) | script 0 less | draws 526 to 526 | 4.96 to 4.96 M
+    try land, flat: card 3.74 to 3.79 (-0.02 less) | frame 4.19 to 4.36 (-0.02 less) | script 0.3 less | draws 527 to 527 | 4.96 to 4.96 M
+    try plants, flat: card 3.7 to 3.5 (0.21 less) | frame 4.52 to 3.81 (0.42 less) | script 0.1 less | draws 528 to 526 | 4.96 to 4.96 M
+    try cars, flat: card 3.69 to 3.35 (0.33 less) | frame 4.02 to 3.96 (0.1 less) | script 0.15 less | draws 527 to 527 | 4.96 to 4.96 M
+    try turntables, flat: card 3.66 to 3.63 (0.06 less) | frame 4.14 to 4 (0.03 less) | script -0.05 less | draws 526 to 528 | 4.96 to 4.96 M
+    try all of these together, flat: card 3.86 to 1.79 (2.08 less) | frame 4.12 to 3.22 (0.78 less) | script 0.65 less | draws 527 to 528 | 4.96 to 4.96 M
+    try everything, flat: card 3.81 to 1.36 (2.42 less) | frame 4.27 to 3.18 (1.05 less) | script 0.8 less | draws 526 to 502 | 4.96 to 4.77 M
+    try everything flat, and half the pixels each way: card 3.83 to 0.92 (2.9 less) | frame 4.25 to 2.95 (1.17 less) | script 0.85 less | draws 525 to 503 | 4.96 to 4.77 M
+    try nothing drawn at all: card 3.83 to 0.14 (3.66 less) | frame 4.28 to 0.95 (3.25 less) | script 2.75 less | draws 525 to 7 | 4.96 to 0.00 M
+sheet: 2560x1440 at 2026-12-21T12:00:00, 14 installed cars, drawn at 2560x1440; open in 111.0 s
+  the opening: shown 20.49 s after the blank page, every place standing at 110.02 s; between them 13581 frames, median 5.2 p95 13.9 longest 124.1, over 25 ms 74, over 50 ms 18
+  hub: median 3.9 p95 5.5 longest 9; lows 1% 7.58 (132/s) 0.1% 8.95 (112/s); script own 3.3 (with waiting 3.8, tick 0), card 3.66, browser 6.59: card and script, level; halves 3.9,3.9; 528 draws, 4.96 M; card load 99 % at 2782
+    of every 100 ms of the page's thread: the hub's own tick 1.06 | three, drawing whole 73.28 | places worked out (updateMatrixWorld) 12.7 | what is in view (project) 6.02 | sorting 1 | one thing drawn (_renderObjectDirect) 72.85 | nodes, before 72.68 | sent to the card (writeBuffer) 3.27 | the draw itself (backend.draw) 9.63 | the pass closed (finishRender) 1.02 | the browser (program) 25.61
+    by function: (program) 25.61 | vendor/three/build/three.core.js updateMatrixWorld 9.94 | vendor/three/build/three.webgpu.js _renderObjectDirect 4.96 | vendor/three/build/three.webgpu.js project 3.76 | vendor/three/build/three.webgpu.js updateByType 3.42 | vendor/three/build/three.webgpu.js updateForRender 3.4 | vendor/three/build/three.webgpu.js update 3.12 | writeBuffer 2.91 | vendor/three/build/three.webgpu.js get 2.76 | vendor/three/build/three.core.js multiplyMatrices 2.75 | vendor/three/build/three.webgpu.js _update 2.49 | setVertexBuffer 2.2 | vendor/three/build/three.webgpu.js get n
+    the card 3.48 ms  2560x1440 at 4 samples  into output, normal, metalrough, refl  first drew depth first
+    the card 0.21 ms  2560x1440  into 1023  first drew MeshPhysicalMaterial
+    the card 0.16 ms  1280x720  into SSRNode.SSR  first drew SSR [ Reflections ]
+    the card 0.06 ms  2560x1440  into the page  first drew null
+  memory, open: page 3055 MB (its card 0), drawing process 6871 MB, card held by it 3354 MB, whole card 5160 MB; script heap 2382, pictures 938, shapes 59
+  memory, end:  page 3087 MB (its card 0), drawing process 6893 MB, card held by it 3393 MB, whole card 5071 MB; script heap 2214

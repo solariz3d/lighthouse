@@ -1,0 +1,3 @@
+# film.sh <out> <light> <shots>: blinking counted by sixtieths, Bravo's count
+R=C:/consonance-scratch; export CONSONANCE_PUPPETEER=$R/.tools/node_modules/puppeteer-core; cd ${5:-$R/e-d812-whole}; O=$R/e-d873-out/$1; mkdir -p $O
+node C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "E D873 $1" -- timeout 580 node $R/a-d862-out/guard.cjs node $R/b-d799-hall-rec/consonance/benches/bench.js use film --checkout ${4:-$R/e-d812-whole} --light $2 --scale 1 --seat E --idle "$3" --changes yes --fine yes --size 1280x720 --out $O > $O.log 2>&1; echo "film exit $?" >> $O.log; tail -5 $O.log

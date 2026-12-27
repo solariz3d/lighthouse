@@ -1,0 +1,82 @@
+{
+  "use_when": "A shader of the hub takes too long to build: how long does each one take alone, on a machine doing nothing else for it, before a change and after?",
+  "words": [
+    "how long does one shader or pipeline take to build alone",
+    "which shader is slow to compile, the longest pipelines",
+    "time a WGSL text without the hub, without the store",
+    "did my change make the shader build faster",
+    "compile time before and after",
+    "which part of a shader makes it slow to compile"
+  ],
+  "inputs": {
+    "records": {
+      "what": "records written by the bench shader-kinds (<checkout>-record.json), or .json files of the same shape made by hand, with commas between",
+      "required": true
+    },
+    "pick": {
+      "what": "only pipelines whose label, or whose fragment text, holds one of these words, with | between. None: those the record says were slowest",
+      "default": ""
+    },
+    "top": {
+      "what": "how many of each record are timed, the slowest of the record first; one text is timed once",
+      "default": "20"
+    },
+    "rounds": {
+      "what": "how often each is timed; the middle one is said",
+      "default": "3"
+    },
+    "anew": {
+      "what": "yes: a number in each text is made another each round, so neither the browser's store nor the card driver's answers. no: the texts as they are",
+      "default": "yes"
+    },
+    "most": {
+      "what": "the run fails if a pipeline of the last record takes more ms than this. Without it nothing fails",
+      "default": ""
+    },
+    "parts": {
+      "what": "yes: each picked shader is built again with one function, branch or loop emptied at a time, and what the time falls by is said",
+      "default": "no"
+    },
+    "seconds": {
+      "what": "no build is begun after so many seconds; how many were left out is said. Slowest of the record, or longest part, first",
+      "default": "3600"
+    }
+  },
+  "out": "For each record, the longest first: ms alone (middle, least, most), ms in the record, the label, the length of the text and what it calls most. shader-times.json in the results folder.",
+  "reset": "Nothing is left in the station; the browser and the server end with the run. The records are only read.",
+  "notes": [
+    "The machine should be quiet: each is built alone, but another program's load still counts.",
+    "A pipeline that cannot be built stops nothing: its row says the reason and the run fails."
+  ],
+  "variations": [
+    {
+      "id": "the-longest",
+      "what": "the slowest of one record, each alone",
+      "set": {
+        "records": "before-record.json"
+      },
+      "job": "p-d973-long-A_2026-12-27.md"
+    },
+    {
+      "id": "before-and-after",
+      "what": "the same surface in two records, with a mark for the last",
+      "set": {
+        "records": "before-record.json,after-record.json",
+        "pick": "farm-leaf",
+        "most": "1000"
+      },
+      "job": "p-d973-long-A_2026-12-27.md"
+    },
+    {
+      "id": "what-costs",
+      "what": "which part of one shader takes the time",
+      "set": {
+        "records": "before-record.json",
+        "pick": "farm-leaf",
+        "top": "1",
+        "parts": "yes"
+      },
+      "job": "p-d973-long-A_2026-12-27.md"
+    }
+  ]
+}

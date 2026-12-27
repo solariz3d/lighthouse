@@ -1,0 +1,3 @@
+// steps.cjs: at which seconds the slowest frames of each opening fall (over 9 ms), and which seconds the rows cover
+for(const n of['new1','his','new2']){const by={},cov=new Set();for(const r of require('./rows/'+n+'.json'))for(const[ms,at]of r.ms){const s=Math.floor((r.from+at)/1000);cov.add(s);if(ms>9){const b=by[s]=by[s]||[0,0];b[0]++;b[1]=Math.max(b[1],ms)}}
+console.log(n,'covers',[...cov].length,'s of',Math.min(...cov)+'-'+Math.max(...cov),'| not covered',Array.from({length:Math.max(...cov)-Math.min(...cov)},(_,i)=>Math.min(...cov)+i).filter(s=>!cov.has(s)).join(','));console.log('  ',Object.entries(by).map(([s,b])=>s+'s: '+b[0]+' frames, '+b[1]).join(' | '))}

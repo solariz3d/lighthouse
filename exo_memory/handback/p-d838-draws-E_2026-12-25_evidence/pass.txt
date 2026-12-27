@@ -1,0 +1,19 @@
+total [33m696[39m [33m522[39m
+PASS 2560x1440 at 4 samples into output, normal, metalrough, refl 598 -> 494
+    127 -> 88 desert plants, stones
+    91 -> 91 a car, whole
+    91 -> 59 land
+    87 -> 87 places and the rest out there
+    53 -> 53 roads and roadsides
+    52 -> 19 the bays and what has no name
+    44 -> 44 hub green
+    28 -> 28 roof
+    21 -> 21 rest of the building
+    4 -> 4 other
+PASS 1280x720 into 1023 91 -> 21
+    91 -> 16 a car, whole
+    0 -> 5 car-far
+PASS 1280x720 into SSRNode.SSR 6 -> 6
+    6 -> 6 other
+1 draw: 2560x1440 into the page
+5 road: rim road, 4 desert / roadside-far, 3 road: the gooseneck, 2 desert / roadside-stone   far, 2 desert / roadside-steel  near, 2 desert / roadside-lens  near, 2 desert / roadside-sheet  near, 2 desert / roadside-net   far, 2 road: down the river, 2 road: gooseneck, to the plane, 2 road: the south loop, 2 road: the west rim

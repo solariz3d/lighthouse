@@ -1,0 +1,56 @@
+{
+ "lap": "D901",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "e62ce75bf3dc0aa5f6445dcb357e7ce0e7bae252",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "look",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d901_look_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d901-look-A_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "src/export/look/**/*.js",
+    "src/export/look/**/*.json",
+    "src/export/look/**/*.lua",
+    "src/export/look/**/*.ini",
+    "tools/look-ac.cjs",
+    "test/export_look*.js",
+    "test/look*.js"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

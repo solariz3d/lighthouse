@@ -1,0 +1,6 @@
+// the desert by the new halves against the old first part and sides, byte for byte: node same.cjs <old tree> <new tree>
+const path = require('path'), H = require('crypto'), h = (b) => H.createHash('sha256').update(b).digest('hex').slice(0, 16);
+const run = (T, split) => { const W = path.join(T, 'app/home/world'), r = (f) => require(path.join(W, f)), M = r('outside/made.js'), { pack } = r('kept/pack.js'), open = () => require(path.join(T, 'app/test/landfile.js')).openedLand(r('outside/ground.js').mouthsHere()), land = open(), ask = { seed: 51, keep: 90 };
+  let kept, beds; if (split) { const { firstFrom } = r('outside/halves.js'), t = M.tarOf({ land }), w = M.wildOf({ land: open(), ...ask }); kept = firstFrom(w, t); beds = t.beds; } else ({ kept, beds } = M.firstOf({ land, ...ask }));
+  const o = {}; for (const k in kept) o[k] = h(pack({ v: kept[k] })); const { bags, ...rest } = M.sidesOf({ land, beds }); o.rest = h(pack(rest)); const f = H.createHash('sha256'); for (const b of bags) f.update(pack({ b })); o.bags = `${bags.length} ${f.digest('hex').slice(0, 16)}`; console.log(split ? 'halves' : 'whole ', JSON.stringify(o)); return JSON.stringify(o); };
+const [, , T, how] = process.argv; run(T, how === 'halves');

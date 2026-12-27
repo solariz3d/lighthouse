@@ -1,0 +1,8 @@
+== rows0
+down the lane of the farms: 515 steps in 20 s; pops 9871 points at 0.1 s (960,0 256x256) 0.08 s  a place's shadow is taken again: number 25; 1127 points at 0.083 s (1056,0 96x224) 0.08 s  a place's shadow is taken again: number 25 | light steps 2 squares by 1.9 at 5.85 s (1120,416 160x128); 1 squares by 1.8 at 0.983 s (96,384 32x32) | blinks 203.9 points a step, most at 96,384 (2727) 32,384 (2556)
+the steps of the farms: 515 steps in 26 s; pops 3372 points at 0.1 s (608,0 192x192) 0.10 s  a place's shadow is taken again: number 25 | light steps 2 squares by 1.6 at 7.533 s (544,640 320x32); 1 squares by 1.5 at 1.217 s (768,608 32x32) | blinks 378.9 points a step, most at 800,544 (2876) 768,544 (2797)
+== rows1
+down the lane of the farms: 515 steps in 22 s; pops 9876 points at 0.1 s (960,0 256x256) 0.08 s  a place's shadow is taken again: number 25; 1127 points at 0.083 s (1056,0 96x224) 0.08 s  a place's shadow is taken again: number 25 | light steps 2 squares by 1.9 at 5.85 s (1120,416 160x128); 2 squares by 2.3 at 6.55 s (64,384 32x64) | blinks 196 points a step, most at 96,384 (2684) 32,384 (2554)
+the steps of the farms: 515 steps in 23 s; pops 3373 points at 0.1 s (608,0 192x192) 0.10 s  a place's shadow is taken again: number 25 | light steps 1 squares by 1.5 at 0.533 s (320,544 32x32); 1 squares by 1.7 at 4.733 s (416,608 32x32) | blinks 112.9 points a step, most at 256,672 (1096) 288,672 (1025)
+base2 waters 8 different texts 8 shortest 9094
+e-d812-whole waters 8 different texts 1 shortest 9161

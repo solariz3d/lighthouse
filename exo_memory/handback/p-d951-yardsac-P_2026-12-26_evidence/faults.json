@@ -1,0 +1,5 @@
+[["row: earth has none","src/export/look/table.js","|yard-earth(-.*)?","" ],
+ ["row: tar has none","src/export/look/table.js","|roadside-tar|yard-tar)","|roadside-tar)" ],
+ ["floor: the yard is no road piece","src/export/worldroads.js","{ yards.push(yardPiece(whole, lift)); continue; }","{ continue; }" ],
+ ["floor: two, the road under it is not cut","src/export/worldyard.js","LAST = 1e6;","LAST = -1e6;" ],
+ ["floor: turned upside down","src/export/worldyard.js","index: Uint32Array.from(g.index.array)","index: Uint32Array.from(g.index.array).reverse()" ]]

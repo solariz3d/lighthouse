@@ -1,0 +1,60 @@
+The 55 views over 2.77 ms on 018e6207, from the list of 07:21 (time/list/list.json). Not timed again with replay.js but for the five in timing_by_turns.txt.
+
+THE CARD ALONE IS OVER: no mend of the page brings these under
+the steps of the farms | frame 4.1 | page 3.2 | card 3.77 | 506 draws
+over the crest of the dam | frame 3.5 | page 3.1 | card 3.36 | 536 draws
+over the map | frame 3.8 | page 3.2 | card 3.34 | 585 draws
+from the rim over the cliff homes | frame 3.4 | page 2.9 | card 3.29 | 471 draws
+the reactors and the gap | frame 3.4 | page 3.1 | card 3.27 | 557 draws
+the green on its rings | frame 4.1 | page 3.5 | card 3.26 | 625 draws
+from the head of the tower | frame 3.7 | page 3.4 | card 3.24 | 552 draws
+rising before it | frame 3.4 | page 2.7 | card 3.2 | 479 draws
+the stands down the road | frame 3.3 | page 2.8 | card 3.17 | 423 draws
+over the broad butte | frame 3.4 | page 2.9 | card 3.17 | 477 draws
+round it, low in the air | frame 3.1 | page 2.5 | card 3.12 | 405 draws
+the reactors behind the hub | frame 4.1 | page 3.6 | card 3.12 | 541 draws
+the gate, from far down the road | frame 4.1 | page 3.7 | card 3.09 | 515 draws
+round the circle, the water coming down | frame 3.5 | page 2.8 | card 3.09 | 395 draws
+up the drive, through the Ring | frame 3.4 | page 2.8 | card 3.06 | 343 draws
+the three cars in the Ring | frame 3.4 | page 2.8 | card 3.02 | 343 draws
+skimming the roof | frame 3.1 | page 2.6 | card 2.97 | 464 draws
+rising over the round place | frame 3.3 | page 2.6 | card 2.97 | 385 draws
+the cliff homes over the hub | frame 4 | page 3.5 | card 2.96 | 526 draws
+along the long pool | frame 3.3 | page 2.6 | card 2.95 | 343 draws
+over the drive | frame 3.3 | page 2.7 | card 2.94 | 379 draws
+the sun behind its rings | frame 3.4 | page 2.8 | card 2.92 | 469 draws
+in along the road, low | frame 3.4 | page 2.8 | card 2.9 | 473 draws
+the solar tower and the hub | frame 3.8 | page 3.3 | card 2.9 | 559 draws
+low, from its other side | frame 3 | page 2.7 | card 2.85 | 475 draws
+in profile, sliding by | frame 3.2 | page 2.8 | card 2.84 | 484 draws
+head on | frame 3.2 | page 2.7 | card 2.82 | 430 draws
+down the lake | frame 2.9 | page 2.6 | card 2.82 | 441 draws
+the tower over the hub | frame 3 | page 2.8 | card 2.81 | 397 draws
+dead astern, drawing back | frame 3.3 | page 2.6 | card 2.8 | 404 draws
+out of the alcove | frame 3.2 | page 2.9 | card 2.8 | 529 draws
+in at the gate | frame 3.3 | page 3 | card 2.79 | 535 draws
+the first car, from inside the gate | frame 3.2 | page 2.6 | card 2.78 | 330 draws
+
+THE CARD IS UNDER: the page decides
+past the spire | frame 3.5 | page 2.9 | card 2.74 | 507 draws
+in under the gate | frame 3.3 | page 2.5 | card 2.67 | 449 draws
+the spire over the hub | frame 3.2 | page 2.7 | card 2.32 | 372 draws
+dark against the open side | frame 3.1 | page 2.7 | card 2.73 | 362 draws
+down the spiral, to its trees | frame 3.1 | page 2.7 | card 1.92 | 408 draws
+the arches, close | frame 3.1 | page 2.5 | card 2.77 | 317 draws
+over the mirrors | frame 3.1 | page 2.8 | card 2.41 | 471 draws
+low, off the rear corner | frame 3 | page 2.7 | card 2.66 | 402 draws
+down on it from the lights | frame 3 | page 2.3 | card 2.47 | 384 draws
+under the light from the roof | frame 3 | page 2.7 | card 2.61 | 448 draws
+over a car to the gate | frame 3 | page 2.5 | card 2.59 | 258 draws
+the hub from the canyon floor | frame 3 | page 2.4 | card 2.66 | 402 draws
+its rings from above | frame 3 | page 2.4 | card 2.66 | 303 draws
+down the lane of the farms | frame 3 | page 2.7 | card 2.67 | 446 draws
+turning on its table | frame 2.9 | page 2.5 | card 2.61 | 401 draws
+the lit bay from the loop | frame 2.9 | page 2.4 | card 2.49 | 371 draws
+through an arch of the aqueduct | frame 2.9 | page 2.3 | card 2.09 | 361 draws
+along the arches | frame 2.9 | page 2.4 | card 2.49 | 368 draws
+low, off the front corner | frame 2.8 | page 2.1 | card 2.58 | 326 draws
+the line of light over the cars | frame 2.8 | page 2.5 | card 1.74 | 336 draws
+round the loop, past the cars | frame 2.8 | page 2.4 | card 2.52 | 320 draws
+the foot of the spiral | frame 2.8 | page 2.4 | card 2.41 | 391 draws

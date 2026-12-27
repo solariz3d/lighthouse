@@ -1,0 +1,5 @@
+{ "file": "/world/farcars.js",
+  "from": "const yes = on && !!sl.placed && hidden(sl);",
+  "to": "const now = on && !!sl.placed && hidden(sl), yes = window.__twice ? window.__twice.pick(sl, now, false) : now;",
+  "ready": "W.farCars && W.farCars.state().made + W.farCars.state().failed >= W.n",
+  "say": "W.farCars.state().hidden" }

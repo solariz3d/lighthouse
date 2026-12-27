@@ -1,0 +1,56 @@
+{
+ "lap": "D852",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "410c39f47836050d0c0221f57bb1e3a8d85ae320",
+  "C:/Users/nname/Desktop/lighthouse": "87193d6ac4a42bec0da53fd3a4fe4917ab179f60"
+ },
+ "nodes": [
+  {
+   "id": "paint",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d852_paint_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d852-paint-C_2026-12-25.md",
+   "allow": [
+    "app/home/world/hub/*.js",
+    "app/home/world/*.js",
+    "app/home/world/themes/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "page",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d852_page_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d852-page-B_2026-12-25.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/themes/*.js",
+    "app/home/world/kit/*.js",
+    "app/home/world/hub/*.js",
+    "app/home/world/areas/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

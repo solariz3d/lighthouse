@@ -1,0 +1,12 @@
+side -1, one in fifty by metres out: 2:0.0 3:0.1 4:0.6 5:1.2 6:1.4 7:1.6 8:2.2 9:2.7 10:3.1 11:3.3 12:3.5 13:3.8
+  591-591 m at -3712,2664: up to 5.1 m, 12 m out, the rock -0 m over the road
+  2877-2901 m at -3454,2266: up to 7.1 m, 13 m out, the rock -15 m over the road
+  3083-3085 m at -3503,2431: up to 5.3 m, 13 m out, the rock -8 m over the road
+side 1, one in fifty by metres out: 2:0.0 3:0.2 4:0.5 5:1.3 6:1.6 7:2.0 8:2.5 9:3.2 10:3.9 11:4.8 12:5.3 13:6.3
+  1596-1602 m at -3369,2436: up to 7.3 m, 13 m out, the rock -12 m over the road
+  1644-1651 m at -3374,2388: up to 6.3 m, 13 m out, the rock -11 m over the road
+  2088-2111 m at -3549,2021: up to 10.9 m, 13 m out, the rock -1 m over the road
+  2159-2187 m at -3615,2040: up to 13.0 m, 13 m out, the rock -1 m over the road
+  2220-2238 m at -3669,2065: up to 6.9 m, 13 m out, the rock -36 m over the road
+  2299-2381 m at -3748,2069: up to 15.2 m, 13 m out, the rock -20 m over the road
+length 3123

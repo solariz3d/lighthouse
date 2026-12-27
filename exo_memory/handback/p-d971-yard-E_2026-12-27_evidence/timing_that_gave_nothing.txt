@@ -1,0 +1,74 @@
+hold, 170 s and 185 s a run: no figure
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+now: 02fdd748 0 files changed
+r-d959-join: frames running, and the second checkout beside the page as it ships
+the look for his game and hub ended: stopped, no figure from this run
+a rc 124
+the look for his game and hub ended: stopped, no figure from this run
+b rc 124
+
+the flight in, rough: the yard was never reached, so it says nothing of the yard
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+r-d959-join, round 1: open 9.2 s, 14 cars
+  open   median 17.5  p95 65.7  longest 749.1 ms, 19 over 50  (285 frames; at most 4.60 M triangles, 449 draws)
+  after  median 1.6  p95 2.9  longest 105 ms, 5 over 50  (96675 frames; at most 6.17 M triangles, 546 draws)
+  flight1 PACED at 2.78 ms a frame, median 2.8  p95 2.9  longest 701.9 ms, 2 over 50  (5330 frames; at most 2.42 M triangles, 117 draws)
+  flight2 PACED at 2.78 ms a frame, median 2.8  p95 2.9  longest 21 ms, 0 over 50  (5113 frames; at most 2.42 M triangles, 117 draws)
+  flight 0.9 km at 60 m/s, 14 s a pass; near to no place; NOT REACHED: protos, lines, solartower, hidden, loop_bridge, sand_fence, lookout, cinema, rim_gap, nuclear, solarfarm, sand_letterbox, farms, garden, grandstand, dam, town_streets, cliffs, mine, drift, cave, old_race, base, goose_gate, drift_hall, drift_paddock, north_arch, north_pool, breakers, sand_sofa, ears, listening, cable_ferry, first_line, dishes, old_planes, goose_plane, goose_boat, sand_phone, circuit_pits, circuit, sand_tree, circuit_bridge, circuit_needle, circuit_view, rim_notch, pendulum, well
+  first  pass: PACED at 2.78 ms a frame, median 2.8  p95 2.9  longest 7.4 ms, 0 over 8, 0 over 50  (5117 frames; near versions in before it: nuclear, solarfarm, dam)
+         7.4 ms at   0.0 s, by farms; near: none; browser 6
+         4.8 ms at  14.3 s, by farms; near: none; drawing 4 (held.js list, hub/hidden.js line 50); for hub
+         3.7 ms at  12.4 s, by farms; near: none; ; for land
+         3.6 ms at  11.8 s, by farms; near: none; 
+         3.5 ms at   5.1 s, by farms; near: none; ; for land
+         3.5 ms at   6.3 s, by farms; near: none; 
+         3.1 ms at   0.4 s, by farms; near: none; 
+         3.1 ms at   0.7 s, by farms; near: none; 
+         3.1 ms at   3.3 s, by farms; near: none; 
+         3.1 ms at   5.8 s, by farms; near: none; 
+  second pass: PACED at 2.78 ms a frame, median 2.8  p95 2.9  longest 21 ms, 23 over 8, 0 over 50  (5000 frames; near versions in before it: nuclear, solarfarm, dam)
+        21.0 ms at  13.8 s, by farms; near: none; no script on record: waiting
+        14.1 ms at  13.9 s, by farms; near: none; no script on record: waiting
+        12.0 ms at   9.5 s, by farms; near: none; no script on record: waiting
+        10.8 ms at   9.6 s, by farms; near: none; no script on record: waiting
+        10.6 ms at   9.7 s, by farms; near: none; no script on record: waiting
+        10.6 ms at   9.7 s, by farms; near: none; no script on record: waiting
+        10.4 ms at   9.7 s, by farms; near: none; no script on record: waiting
+        10.3 ms at   9.7 s, by farms; near: none; no script on record: waiting
+        10.3 ms at   9.7 s, by farms; near: none; no script on record: waiting
+         9.9 ms at   9.7 s, by farms; near: none; no script on record: waiting
+  THE TWO PASSES: slow in neither pass
+e-d797-seams, round 1: open 9.5 s, 14 cars
+  open   median 17.5  p95 52.3  longest 783.9 ms, 16 over 50  (314 frames; at most 4.60 M triangles, 446 draws)
+  after  median 1.6  p95 2.9  longest 107.3 ms, 4 over 50  (96645 frames; at most 6.27 M triangles, 508 draws)
+  flight1 PACED at 2.78 ms a frame, median 2.8  p95 2.9  longest 628.5 ms, 2 over 50  (5322 frames; at most 2.46 M triangles, 119 draws)
+  flight2 PACED at 2.78 ms a frame, median 2.8  p95 2.9  longest 13.9 ms, 0 over 50  (5232 frames; at most 2.46 M triangles, 119 draws)
+  flight 0.9 km at 60 m/s, 14 s a pass; near to no place; NOT REACHED: protos, lines, solartower, hidden, loop_bridge, sand_fence, lookout, cinema, rim_gap, nuclear, solarfarm, sand_letterbox, farms, garden, cliffs, grandstand, dam, town_streets, mine, goose_boat, cave, goose_plane, base, old_race, goose_gate, dishes, sand_phone, north_arch, north_pool, drift_hall, drift_paddock, circuit, breakers, sand_sofa, ears, circuit_pits, circuit_needle, circuit_view, sand_tree, listening, old_planes, cable_ferry, first_line, well, pendulum, circuit_bridge, rim_notch
+  first  pass: PACED at 2.78 ms a frame, median 2.8  p95 2.9  longest 8.1 ms, 1 over 8, 0 over 50  (5116 frames; near versions in before it: hidden, nuclear, solarfarm, farms, dam)
+         8.1 ms at   0.0 s, by farms; near: none; browser 7
+         4.9 ms at  14.3 s, by farms; near: none; drawing 5 (held.js list, held.js line 177)
+         4.8 ms at  10.0 s, by farms; near: none; browser 3; for land
+         3.8 ms at   1.5 s, by farms; near: none; browser 4
+         3.6 ms at   0.4 s, by farms; near: none; 
+         3.6 ms at   7.1 s, by farms; near: none; 
+         3.5 ms at   3.1 s, by farms; near: none; ; for hub
+         3.5 ms at  10.7 s, by farms; near: none; 
+         3.4 ms at   8.9 s, by farms; near: none; ; for land
+         3.3 ms at  14.2 s, by farms; near: none; browser 3
+  second pass: PACED at 2.78 ms a frame, median 2.8  p95 2.9  longest 4.4 ms, 0 over 8, 0 over 50  (5119 frames; near versions in before it: hidden, nuclear, solarfarm, farms, dam)
+         4.4 ms at  14.3 s, by farms; near: none; no script on record: waiting
+         3.3 ms at   3.9 s, by farms; near: none; no script on record: waiting
+         3.3 ms at   4.1 s, by farms; near: none; no script on record: waiting
+         3.1 ms at   1.9 s, by farms; near: none; no script on record: waiting
+         3.1 ms at   2.5 s, by farms; near: none; no script on record: waiting
+         3.1 ms at   9.0 s, by farms; near: none; no script on record: waiting
+         3.1 ms at  11.7 s, by farms; near: none; no script on record: waiting
+         3.1 ms at  12.7 s, by farms; near: none; no script on record: waiting
+         3.1 ms at  12.9 s, by farms; near: none; no script on record: waiting
+         3.1 ms at  13.2 s, by farms; near: none; no script on record: waiting
+  THE TWO PASSES: slow in neither pass
+  FAULT error: Failed to load resource: net::ERR_NO_BUFFER_SPACE
+  FAULT error: the area "drift" is left out: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:63809/app/home/world/areas/drift/index.js
+OVER THE BAR r-d959-join round 1 after: 5 frames over 50 ms
+OVER THE BAR e-d797-seams round 1 after: 4 frames over 50 ms
+results: C:\consonance-scratch\e-d971-out\roughB

@@ -1,0 +1,8 @@
+e-d812-whole: open in 21 s
+  DIFFERENT  noon_shot57: 9632 px differ (0.67 %), worst 101 of 255 at 320,674; 6199 by more than 2, 2060 that no edge explains; most round 380,660 (154 px)
+  DIFFERENT  noon_shot58: 1330 px differ (0.0924 %), worst 36 of 255 at 397,580; 392 by more than 2, 175 that no edge explains; most round 1060,580 (33 px)
+  DIFFERENT  noon_dam-close: 15532 px differ (1.08 %), worst 19 of 255 at 1112,773; 3337 by more than 2, 739 that no edge explains; most round 1020,780 (102 px)
+e-d812-whole: noon, 4 fixed cameras, 93 s
+DIFFERENT: 4 views, 1 to the last pixel, 0 with edge noise, 3 different. 200 s. same.json and pictures in C:\consonance-scratch\e-d869-out\damwater
+results: C:\consonance-scratch\e-d869-out\damwater
+look exit 1

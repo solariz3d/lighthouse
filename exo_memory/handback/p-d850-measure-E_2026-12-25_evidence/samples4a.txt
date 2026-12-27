@@ -1,0 +1,19 @@
+(node:29000) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d812-whole/app/home/world/outside/network.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  30 s: 0 places stand; 6 faults, the last: warn: the show: a car says nothing of its turbine: refused: /__real/read?path=G%3A%2FSteamLibrary%2Fsteamapps%2Fcommon%2Fassettocorsa%5Ccontent%5Ccars%5Cma_t180_augury%5Cextension%5Ccar_coordinates.lu
+  the opening: shown 19.01 s, every place 30.86 s; 2236 frames, median 4.5, p95 10.1, longest 31.9, over 25 ms 2, over 50 ms 0
+  hub: median 4.2 p95 6 longest 11.1; lows 1% 9.27 (108/s) 0.1% 10.75 (93/s); script own 3.2 (with waiting 4.1, tick 0), card 3.91, browser 6.94: card; halves 4.3,4.2; 456 draws, 5.15 M; card load 99 % at 2788
+    try nothing changed: card 3.76 to 3.77 (-0.01 less) | frame 4.16 to 4.17 (0 less) | script 0.1 less | draws 458 to 457 | 5.15 to 5.15 M
+    try twice the pixels: card 3.81 to 5.66 (-1.89 less) | frame 4.23 to 6.38 (-2.18 less) | script -2.2 less | draws 458 to 456 | 5.15 to 5.15 M
+samples4a: 2560x1440 at 2026-12-21T12:00:00, 14 installed cars, drawn at 2560x1440; open in 31.6 s
+  the opening: shown 19.01 s after the blank page, every place standing at 30.86 s; between them 2236 frames, median 4.5 p95 10.1 longest 31.9, over 25 ms 2, over 50 ms 0
+  hub: median 4.2 p95 6 longest 11.1; lows 1% 9.27 (108/s) 0.1% 10.75 (93/s); script own 3.2 (with waiting 4.1, tick 0), card 3.91, browser 6.94: card; halves 4.3,4.2; 456 draws, 5.15 M; card load 99 % at 2788
+    of every 100 ms of the page's thread: the hub's own tick 0.64 | three, drawing whole 80.76 | places worked out (updateMatrixWorld) 13.74 | what is in view (project) 5.28 | sorting 1 | one thing drawn (_renderObjectDirect) 80.04 | its record found (get) 1.67 | nodes, before 79.89 | sent to the card (writeBuffer) 3.88 | the draw itself (backend.draw) 10.72 | the pass closed (finishRender) 1.61 | the browser (program) 17.77
+    by function: (program) 17.77 | vendor/three/build/three.core.js updateMatrixWorld 10.34 | vendor/three/build/three.webgpu.js _renderObjectDirect 4.92 | vendor/three/build/three.webgpu.js updateByType 3.83 | vendor/three/build/three.webgpu.js updateForRender 3.75 | vendor/three/build/three.webgpu.js update 3.42 | vendor/three/build/three.core.js multiplyMatrices 3.31 | writeBuffer 3.26 | setVertexBuffer 2.8 | vendor/three/build/three.webgpu.js project 2.72 | vendor/three/build/three.webgpu.js get 2.68 | vendor/three/build/three.webgpu.js _update 2.56 | vendor/three/build/three.webgpu.js get
+    the card 3.88 ms  2560x1440 at 4 samples  into output, normal, metalrough, refl  first drew depth first
+    the card 0.19 ms  2560x1440  into 1023  first drew car-far
+    the card 0.16 ms  1280x720  into SSRNode.SSR  first drew SSR [ Reflections ]
+    the card 0.06 ms  2560x1440  into the page  first drew null
+  memory, open: page 2775 MB (its card 0), drawing process 3599 MB, card held by it 2277 MB, whole card 4007 MB; script heap 1689, pictures 938, shapes 59
+  memory, end:  page 2438 MB (its card 0), drawing process 3949 MB, card held by it 2287 MB, whole card 4325 MB; script heap 1778

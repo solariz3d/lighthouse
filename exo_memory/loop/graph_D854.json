@@ -1,0 +1,46 @@
+{
+ "lap": "D854",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "694fc37a9cafc0e1846b36f6e56a1d44d381f57f",
+  "C:/Users/nname/Desktop/lighthouse": "65ba23029fb42628f0d1db1115f1ded499a984d1"
+ },
+ "nodes": [
+  {
+   "id": "rest",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d854_rest_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d854-rest-E_2026-12-25.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/home/world/assets/**/*.bin",
+    "app/home/world/assets/**/*.json",
+    "app/home/*.js",
+    "app/preview/*.js",
+    "app/test/*.js",
+    "tools/*.cjs",
+    "tools/*.js",
+    "scripts/*.js",
+    "package.json",
+    "src-tauri/tauri.conf.json",
+    "src-tauri/src/*.rs",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

@@ -1,0 +1,6 @@
+# E's carry (23:2x, 2026-12-26): D966 small handed on; D966 yard comes next, when Papa's cars are in
+- **D966 small** `e-d966-small` ef4ff342 in `C:/consonance-scratch/e-d797-seams` (base 6cb0dab9). Papa's `p-d966-cars` (`C:/consonance-scratch/p-d805-yard`) already holds 168e3900 of it.
+- **A prop from Blender:** `props/made.js` `stand()`, sheet by `hk.Sheet`/`hk.Look` (`tools/blender/hubkit.py`), example `tools/blender/props_small/small.py`. Ground marks: `props/marks.js`. Picture tint only where the mask says paint.
+- **Tools of mine in `C:/consonance-scratch/e-d966-out`:** `make.sh` (bake and look, 60 s; `make.sh look` the look only), `look.cjs` + `scene.js` + `eyes.json` (props on a plane, no hub), `hub.sh <out> <eyes> <lights>` with `AREAS=` (stills, always `--short`, 90 s).
+- **Yard, still to do:** crane and gate are code; the pictures beside a photograph (`e-d966-out/real/r0..r5.jpg`, Yucca Valley); the frame against 6cb0dab9, one timing of 6 min; the other places once more with Papa's cars.
+- **Traps:** a check-it piece has two long runs, `--short` ones are free: never drop `--short` from a still. The bench must be `r-d927-land`'s copy, mine is too old for the loader. An edit script that stops at a mismatch writes nothing: read its output before the next picture. Trees of others move: check the sha inside the run.

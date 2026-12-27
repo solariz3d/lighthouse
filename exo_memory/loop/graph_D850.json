@@ -1,0 +1,64 @@
+{
+ "lap": "D850",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "410c39f47836050d0c0221f57bb1e3a8d85ae320",
+  "C:/Users/nname/Desktop/lighthouse": "0d5fadf3bd711620a4726e90d41c7cdfa060c572"
+ },
+ "nodes": [
+  {
+   "id": "measure",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d850_measure_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d850-measure-E_2026-12-25.md",
+   "allow": [
+    "exo_memory/handback/p-d850-*",
+    "exo_memory/handback/p-d850-*/**",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md",
+    "consonance/benches/world/frame-times/*.js",
+    "consonance/benches/world/frame-times/*.json"
+   ],
+   "tests": []
+  },
+  {
+   "id": "opens",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d850_opens_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d850-opens-E_2026-12-25.md",
+   "allow": [
+    "app/home/world/*.js",
+    "app/home/world/**/*.js",
+    "app/home/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/p-d850-*",
+    "exo_memory/handback/p-d850-*/**",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md",
+    "consonance/benches/world/frame-times/*.js",
+    "consonance/benches/world/frame-times/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "measure",
+   "to": "opens",
+   "gates": [
+    "digest",
+    "lap",
+    "private"
+   ]
+  }
+ ],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

@@ -1,0 +1,18 @@
+hub: 28 -> 23  gone: goose_boat north_pool rim_notch sand_sofa visitors
+roof: 31 -> 22  gone: base ears gastown goose_boat north_pool old_race rim_notch sand_sofa visitors
+protos: 45 -> 21  gone: breakers cable_ferry circuit_bridge circuit_needle circuit_pits circuit_view dishes first_line gastown goose_boat goose_gate goose_plane listening north_arch north_pool old_planes old_race pendulum rim_notch sand_letterbox sand_phone sand_sofa sand_tree visitors
+the lit bay from the loop: 3 -> 16  new: cinema cliffs dam farms garden gaswest grandstand mine motel nuclear rim_gap solarfarm town_streets
+the ring against the sun: 3 -> 16  new: cliffs dam farms garden gaswest grandstand mine motel nuclear rim_gap solarfarm solartower town_streets
+a row of noses, low: 1 -> 16  new: cinema cliffs dam farms garden gaseast gaswest grandstand mine motel nuclear protos rim_gap solartower town_streets
+round the loop, past the cars: 5 -> 17  new: cliffs dam farms garden gaseast gaswest grandstand mine motel nuclear solarfarm town_streets
+from one car to the next: 9 -> 19  new: breakers cinema dam farms gaswest lookout nuclear protos rim_gap solartower
+up the spiral: 10 -> 11  new: breakers
+the arches in the sun: 6 -> 19  new: cliffs dam ears farms garden gaswest grandstand lookout mine motel nuclear solarfarm town_streets
+the roof under its ring: 7 -> 8  new: breakers
+the hub from the canyon floor: 8 -> 9  new: town_streets
+round it, low in the air: 7 -> 8  new: cinema
+the stands down the road: 6 -> 7  new: town_streets
+over the broad butte: 12 -> 13  new: gaseast
+the line of pylons: 4 -> 5  new: breakers
+gone [33m38[39m new [33m83[39m
+hub shots outside hub rows: []

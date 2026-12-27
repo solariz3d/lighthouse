@@ -1,0 +1,20 @@
+{
+  "use_when": "You want to see what is really in a model written for Assetto Corsa: a picture of the file from any spot, or of what a car hits. No game, no browser.",
+  "words": ["draw, render, look at a kn5 file or a track folder", "is anything missing from the exported track", "collision, what a car hits, 1ROAD, 1WALL", "near and far versions, lod, holes", "faces wound the wrong way", "a picture without the game"],
+  "inputs": {
+    "files": { "what": "kn5 files or folders of them, with commas", "required": true, "like": "my_track" },
+    "stops": { "what": "where to look from: name:x,y,z>x,y,z with ; between them (the eye, then what it looks at, metres), or a .json list of { name, eye, look, fov }", "required": true, "like": "road:0,3,0>50,1,0;above:0,900,1>0,0,0" },
+    "show": { "what": "drawn: what is seen; hit: what a car meets, road grey, walls red, sand tan", "default": "drawn" },
+    "distances": { "what": "yes: a mesh is there between its two distances only, as in the game; no: every version at once", "default": "yes" },
+    "only": { "what": "only the meshes whose name this pattern finds", "like": "^PLACE_dam" },
+    "size": { "what": "the picture's size in dots", "default": "960x540" },
+    "fov": { "what": "how wide it sees up and down, degrees, where a stop does not say", "default": "60" }
+  },
+  "out": "One png for each stop, <name>.png; the log says for each how many meshes and triangles were in view and which things cover most of it. Plain light and only plain (uncompressed) pictures: for what is there and where, not for the look.",
+  "reset": "Nothing is left in the station; the models are only read.",
+  "variations": [
+    { "id": "from-a-spot", "what": "a folder of models from two spots", "set": { "files": "my_track", "stops": "road:0,3,0>50,1,0;above:0,900,1>0,0,0" }, "job": "p-d896-writer-P_2026-12-26.md" },
+    { "id": "what-is-hit", "what": "the ground and walls a car meets", "set": { "files": "my_track/ground.kn5", "stops": "road:0,3,0>50,1,0", "show": "hit" }, "job": "p-d896-writer-P_2026-12-26.md" },
+    { "id": "one-thing", "what": "one thing alone, all its versions", "set": { "files": "my_track", "stops": "a:0,3,0>50,1,0", "only": "^PLACE_dam", "distances": "no" }, "job": "p-d896-writer-P_2026-12-26.md" }
+  ]
+}

@@ -1,0 +1,34 @@
+(node:22932) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d803-farcars/app/home/world/outside/network.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\consonance-scratch\e-d803-farcars\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  30 s: 0 places stand; 6 faults, the last: warn: the show: a car says nothing of its turbine: refused: /__real/read?path=G%3A%2FSteamLibrary%2Fsteamapps%2Fcommon%2Fassettocorsa%5Ccontent%5Ccars%5Cma_t180_augury%5Cextension%5Ccar_coordinates.lu
+  60 s: 5 places stand; 14 faults, the last: warn: THREE.AttributeNode: Vertex attribute "color" not found on geometry.
+  90 s: 31 places stand; 18 faults, the last: warn: the frame record: command append_input_log not found
+  the opening: shown 18.11 s, every place 97.76 s; 17012 frames, median 3.9, p95 8.8, longest 105, over 25 ms 39, over 50 ms 12
+  hub: median 4 p95 5.1 longest 20.5; lows 1% 9 (111/s) 0.1% 15.65 (64/s); script own 3.3 (with waiting 3.8, tick 0), card 3.66, browser 6.39: card and script, level; halves 4,3.9; 488 draws, 4.82 M; card load 99 % at 2782
+    try look 3 against look 0: card 3.59 to 3.62 (-0.03 less) | frame 3.95 to 3.99 (-0.04 less) | script 0.1 less | draws 487 to 490 | 4.82 to 4.82 M
+    try look 3, mirror 0.7 against look 0: card 3.58 to 3.46 (0.12 less) | frame 3.94 to 3.86 (0.09 less) | script 0.1 less | draws 487 to 490 | 4.82 to 4.82 M
+    try look 3, mirror half against look 0: card 3.6 to 3.43 (0.16 less) | frame 3.97 to 3.83 (0.13 less) | script 0.1 less | draws 487 to 490 | 4.82 to 4.82 M
+    try hidden cars left out, look 0: card 3.6 to 3.57 (0.04 less) | frame 3.97 to 3.95 (-0.1 less) | script -0.05 less | draws 523 to 487 | 4.96 to 4.82 M
+    try look 3 against look 0: card 3.63 to 3.61 (0 less) | frame 3.99 to 3.99 (-0.02 less) | script -0.05 less | draws 524 to 528 | 4.96 to 4.96 M
+    try look 3, mirror 0.7 against look 0: card 3.58 to 3.46 (0.13 less) | frame 3.96 to 3.87 (0.09 less) | script 0.05 less | draws 523 to 528 | 4.96 to 4.96 M
+    try look 3, mirror half against look 0: card 3.63 to 3.44 (0.18 less) | frame 4.04 to 3.84 (0.18 less) | script 0 less | draws 524 to 528 | 4.96 to 4.96 M
+    try hidden cars left out, look 0: card 3.59 to 3.56 (0.03 less) | frame 3.96 to 3.92 (0.03 less) | script 0 less | draws 523 to 487 | 4.96 to 4.82 M
+    try look 3 against look 0: card 3.63 to 3.62 (-0.01 less) | frame 4 to 3.98 (0 less) | script -0.2 less | draws 524 to 528 | 4.96 to 4.96 M
+    try look 3, mirror 0.7 against look 0: card 3.59 to 3.45 (0.13 less) | frame 3.96 to 3.88 (0.08 less) | script 0.05 less | draws 523 to 528 | 4.96 to 4.96 M
+    try look 3, mirror half against look 0: card 3.62 to 3.44 (0.17 less) | frame 4.01 to 4.18 (-0.02 less) | script 0.15 less | draws 524 to 528 | 4.96 to 4.96 M
+    try hidden cars left out, look 0: card 3.59 to 3.57 (0.03 less) | frame 4.01 to 3.92 (0.06 less) | script -0.05 less | draws 523 to 487 | 4.96 to 4.82 M
+looks: 2560x1440 at 2026-12-21T12:00:00, 14 installed cars, drawn at 2560x1440; open in 98.9 s
+  the opening: shown 18.11 s after the blank page, every place standing at 97.76 s; between them 17012 frames, median 3.9 p95 8.8 longest 105, over 25 ms 39, over 50 ms 12
+  hub: median 4 p95 5.1 longest 20.5; lows 1% 9 (111/s) 0.1% 15.65 (64/s); script own 3.3 (with waiting 3.8, tick 0), card 3.66, browser 6.39: card and script, level; halves 4,3.9; 488 draws, 4.82 M; card load 99 % at 2782
+    of every 100 ms of the page's thread: the hub's own tick 1.61 | three, drawing whole 73.1 | places worked out (updateMatrixWorld) 10.76 | what is in view (project) 6.74 | sorting 0.93 | one thing drawn (_renderObjectDirect) 72.8 | nodes, before 72.54 | sent to the card (writeBuffer) 2.47 | the draw itself (backend.draw) 9.59 | the pass closed (finishRender) 1.43 | the browser (program) 24.99
+    by function: (program) 24.99 | vendor/three/build/three.core.js updateMatrixWorld 8.64 | vendor/three/build/three.webgpu.js _update 6.21 | vendor/three/build/three.webgpu.js _renderObjectDirect 5.58 | vendor/three/build/three.webgpu.js updateByType 4 | vendor/three/build/three.webgpu.js project 3.89 | vendor/three/build/three.webgpu.js updateForRender 3.52 | setVertexBuffer 2.43 | writeBuffer 2.34 | vendor/three/build/three.webgpu.js get 2.28 | vendor/three/build/three.core.js intersectsObject 2.23 | vendor/three/build/three.webgpu.js _draw 2.12 | vendor/three/build/three.core.js multiplyMatrices 2.08 | vendor/three/build/three.webgpu.js needsRenderUpdate 1.76
+    the card 3.51 ms  2560x1440 at 4 samples  into output, normal, metalrough, refl  first drew depth first
+    the card 0.19 ms  2560x1440  into 1023  first drew car-far
+    the card 0.16 ms  1280x720  into SSRNode.SSR  first drew SSR [ Reflections ]
+    the card 0.06 ms  2560x1440  into the page  first drew null
+  memory, open: page 3107 MB (its card 0), drawing process 7072 MB, card held by it 3356 MB, whole card 4725 MB; script heap 2425, pictures 1116, shapes 59
+  memory, end:  page 3061 MB (its card 0), drawing process 6722 MB, card held by it 3323 MB, whole card 4643 MB; script heap 2206
+  FAULT a car could not be read: not a file of the cars
+  FAULT error: Failed to load resource: the server responded with a status of 403 (Forbidden)

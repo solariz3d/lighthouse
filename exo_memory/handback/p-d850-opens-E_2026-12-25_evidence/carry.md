@@ -1,0 +1,6 @@
+# E's carry (D850 opens and D844 hidden handed on, 2026-12-25 16:1x)
+- **D850 opens:** T-180 `e-d850-opens` 694fc37a (C:/consonance-scratch/e-d812-whole). Second opening 9.4 s from the blank page (12.8), first 13.0 (16.8). From the click about 1 s more.
+- **D844 hidden:** `e-d844-hidden` 8c652f35 (e-d801-dishes), film passed: `p-d844-hidden-E_2026-12-25.md`.
+- **Next for the opening, by size:** fewer shader kinds in the open roof (15 in the compile and 15 in the capture); the capture's 60 shaders (about 1.9 s); the first opening's 4.1 s wait for the desert. The hub's half speed for some 80 s after the picture is NOT mended; the test to make: draw half the frames while the places come in.
+- **Traps:** three's off-frame compile is undone by anything VISIBLE that hangs in the scene meanwhile: a frame meets it and builds it all itself. Sign: "pipeline in a frame" in the trace, then a long `writeTexture` that is only waiting. A slice length is not the limit of a compile. heavy-run takes no `--priority normal`; leave it out, and add `--timing`. A waiter that reads lock files by name lies: read `--status`, or queue the run itself.
+- The older carry (the outlook on the east rim, the far roads, the pendulum's timing) stands in `exo_memory/pinned/E.md`.

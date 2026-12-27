@@ -1,7 +1,7 @@
 {
  "lap": "D838",
  "base": {
-  "C:/Users/nname/Downloads/t180-fresh": "4ccdb3f97f8bb2f4f7c41ef6b49ad3c0c4f77ce3",
+  "C:/Users/nname/Downloads/t180-fresh": "1e42c2bf6bbfd71cccb05d8f72bd1d10af6c2104",
   "C:/Users/nname/Desktop/lighthouse": "c15d20bdbf24ea937c8875eaae1a398f13c3f93b"
  },
  "nodes": [
@@ -12,6 +12,7 @@
    "handback": "exo_memory/handback/p-d838-draws-E_2026-12-25.md",
    "allow": [
     "app/home/world/**/*.js",
+    "app/preview/worldview.js",
     "app/test/*.js",
     "MAP.md",
     "CHANGELOG.md",

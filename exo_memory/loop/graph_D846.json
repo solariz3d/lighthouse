@@ -1,0 +1,62 @@
+{
+ "lap": "D846",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "50af2916926d846a8d06ad0a6c93e2d8edfb5492",
+  "C:/Users/nname/Desktop/lighthouse": "b342bd09a61618f50ae901d58a1f2b1c885f8d59"
+ },
+ "nodes": [
+  {
+   "id": "walls",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d846_walls_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d846-walls-A_2026-12-25.md",
+   "allow": [
+    "app/home/world/outside/*.js",
+    "app/home/world/areas/index.js",
+    "app/home/world/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "app/home/world/shotnow.js",
+    "exo_memory/handback/p-d846-walls*",
+    "exo_memory/handback/p-d846-walls*/**/*.js*",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md",
+    "consonance/benches/world/film/*.js",
+    "consonance/benches/world/film/*.json"
+   ],
+   "tests": []
+  },
+  {
+   "id": "shadows",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d846_shadows_2026-12-25.md",
+   "handback": "exo_memory/handback/p-d846-shadows-B_2026-12-25.md",
+   "allow": [
+    "app/home/world/hub/*.js",
+    "app/home/world/kit/*.js",
+    "app/home/world/outside/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "app/home/world/shotnow.js",
+    "exo_memory/handback/p-d846-shadows*",
+    "exo_memory/handback/p-d846-shadows*/**/*.js*",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md",
+    "consonance/benches/world/film/*.js",
+    "consonance/benches/world/film/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
