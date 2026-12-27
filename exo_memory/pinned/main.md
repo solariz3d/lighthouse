@@ -30,13 +30,13 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-27 09:3x D
+## State, 12-27 14:3x D
 - **HIS ORDER, 09:16, while he sleeps: one to five, one after the other** (loop/order_do_up_to_5_2026-12-27.md). The next opens when the one before has only its join and landing left; the librarian maps it, I split. NOTHING opens on his screen meanwhile.
 - **1 = D980, ASSETTO quality pass**: the ONE WORLD is written (Z:/consonance/a-d980/t180b_world_look) and handed on; R is landing D980 and D982 since 14:1x. Nobody has seen it in the game: the visit waits for his go. 300 at the hub not reached (175 at noon).
 - **2 = D982, the HUB build**: IN HIS APP as 121104df, NOT landed: R pushes 6dc5282a (without songs) after D980's landing, tests then. Not seen in the built app: grandstand, wide roads, a skin being changed. Lines 132, 133 of his input-late.log are R's look, not his frames.
-- **3 = D983, the map finished**: ten pieces in, C joins (c-d983-join 4079eb42), then A its world, then R. Generator: C:/consonance-scratch/mk_map3.js.
+- **3 = D983, the map finished**: ten pieces in, C joins (c-d983-join 4079eb42), then A its world, then R.
 - **4 = D984, stores, stations, spawns** (graph_D984, out 14:2x, on 4079eb42): roots E table, B bench, O look, P brand; then E pits, B script, O drawn, P stores; C join; A world. Generator: mk_spawns4.js. No opening of Assetto without his word; for him: name and look, which garage, where the stores stand.
-- **5 = pages and opponents, MAPPED** (loop/map_pages_and_opponents_2026-12-27.md, eight pieces; opens when D984 has only its join and landing left). Split: roots the layer engine, the car-paint bench with where-you-see-it, the Paint mock; then the Paint mode and saving; Textures after the engine; Content, Sideways, opponents only with free hands. Research car_paint_layout_v013 in every READ FIRST. No test writes into his game.
+- **5 = pages and opponents, MAPPED** (loop/map_pages_and_opponents_2026-12-27.md, eight pieces; opens when D984 has only its join and landing left). Split: roots the layer engine, where-you-see-it with its bench, the Paint mock; then the Paint mode, saving; Textures; Content, Sideways, opponents with free hands. An AI line can be made (src/export/ailine.js).
 - **A red on form twice rings nobody** (the cars sat 3 h), and a pane waiting for his go stops whole (Alpha, 06:36 to 08:30): look at each owing pane's last row at every wake.
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on, no order needed** (loop/change_light_work_while_he_drives_2026-12-26.md; his 16:24). New packets say this in place of "his game open stops nothing"; the builder or hub open: one hidden hub at a time.
 - **HUB and ASSETTO are never confused (his 23:06):** every order, hand-back and report says which. Table: loop/hub_and_assetto_2026-12-26.md.
