@@ -9,3 +9,5 @@ The lap has three nodes, all Alpha's: wind, palms, green. "7 of 7" in the app's 
 5. **Still owed before green lands:** his word on the sheet; the five test files its hand-back names, at the landing; the frame and the opening timed in the quiet slot, with the palms.
 
 SOURCES: exo_memory/handback/p-d934-green-A_2026-12-26.md · exo_memory/handback/p-d934-green-A_2026-12-26_gates.md · exo_memory/loop/graph_D934.json · exo_memory/loop/packet_d934_green_2026-12-26.md
+
+6. **Before him since 19:14, made by this seat:** the page "Darker desert bushes?" (afar, creosote, bursage: real, new, before) with the one question, and his palm page with Alpha's remade trunk in it. The chair need not show the sheet. His answers come to this seat and go on from here.
