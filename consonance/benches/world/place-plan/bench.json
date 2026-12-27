@@ -1,0 +1,57 @@
+{
+  "use_when": "You draw or change the ground of a place in the hub, its yard, floor or way in, and want to see it from above with what stands there and the roads, in the place's own metres: in node, no browser.",
+  "words": [
+    "a place and its roads drawn from above without a browser",
+    "the outline of a yard, does it run into a building, a sign or a palm",
+    "where do the pieces of a stop stand, a floor plan with a grid in metres",
+    "how far is the highway from the court, how wide is the mouth",
+    "a quick plan before the first picture in the hub"
+  ],
+  "inputs": {
+    "checkout": {
+      "what": "the T-180 checkout whose network, yards and pieces are read; it is never written",
+      "required": true
+    },
+    "place": {
+      "what": "the place, by its name among the flats of outside/network.js; a wrong name is answered with all of them",
+      "required": true
+    },
+    "pieces": {
+      "what": "files of the hub's world folder that export make(works, ground) or more(works, ground), with a comma between: what they put down is drawn. None: the ground, the yard and the roads alone",
+      "default": ""
+    },
+    "without": {
+      "what": "what is left out, by what it wears, with a comma between: an old floor that would hide the yard",
+      "default": "asphalt"
+    },
+    "box": {
+      "what": "x from,x to,z from,z to in the place's own metres: x to its left, z the way it faces, which is the foot of the picture",
+      "default": "-90,90,-40,90"
+    },
+    "scale": {
+      "what": "dots a metre, 1 to 30",
+      "default": "7"
+    }
+  },
+  "out": "plan.png in the results folder: x to the left, the place's front at the foot, a dotted line every 10 m, a whole one every 50, the middle in red; tar yard in grey, roads darker with their middle line, the flat ground cut for the place a shade paler.",
+  "reset": "Nothing is left: the checkout is only read, and the station is not written.",
+  "variations": [
+    {
+      "id": "ground-alone",
+      "what": "the flat, the yard and the roads, no pieces",
+      "set": {
+        "pieces": ""
+      },
+      "job": "p-d941-yards-P_2026-12-26.md (where the roads lie round each of five places)"
+    },
+    {
+      "id": "with-its-pieces",
+      "what": "the same with everything the place's makers put down, the old floor left out",
+      "set": {
+        "pieces": "areas/stops/motel.js,areas/stops/motel_more.js",
+        "without": "asphalt"
+      },
+      "job": "p-d941-yards-P_2026-12-26.md (the motel's floor drawn round its office, its sign and its palms)"
+    }
+  ]
+}
