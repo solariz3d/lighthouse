@@ -1,4 +1,10 @@
-# B's carry (2026-12-27, 02:40, on D)
+# B's carry (2026-12-27, 03:15, on D)
+
+**D975 grandstand: GREEN, handed on.** `b-d975-grandstand` in `C:/consonance-scratch/b-d812-begin`, on ae4959d3; `handback/p-d975-grandstand-B_2026-12-27.md`. The stop is a memory clean-up; the close version and the far city are made in steps.
+- Next, if asked: who holds the 2.9 GB outside the script (a clean-up begins at the browser's limit for all of it).
+- Tools in `C:/consonance-scratch/b-d975-out`: `holds.cjs <checkout> <place>` (a place's build in node, every stretch without a frame; no hub needed), `shapes.cjs` and `worn.cjs` (the same pieces, the same materials?), `span.cjs`, `starts.cjs` (why each clean-up began), `two.sh` (old then new, the close version asked for by `near.cjs`). A second use of holds.cjs: make it a bench beside `step-times`.
+- The picture of a piece needs a slot of its own: a "check it" piece has two hub runs, so keep one for it.
+**NEXT: nothing in hand; wait for an order.**
 
 **D974 cinema: GREEN, handed on; no code.** `handback/p-d974-cinema-B_2026-12-27.md`. His stops at the cinema, the stations and the motel were `yardOf` in one go; in steps since ed3b79ee, so in b21a750a.
 - Next to trace, if asked: the grandstand (62 ms in b21a750a). `cinema.sh`, `loaded.sh` in `C:/consonance-scratch/b-d968-out`: change `place=`; read with `gap.cjs <run> 24 <place>` (work, clean-up or no processor) and `gcs.cjs`. A second use: a setting of the bench `frame-times`.
