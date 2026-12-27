@@ -71,8 +71,8 @@ const NEAR = { id: 'near-due', file: '/world/areas/index.js', from: '[n, { side:
 // only some of the areas: the loader's own list is cut as it is served. ask: all, near, or names. near leaves out what stands over NEARBY from every eye and from
 // all they look at; what has no swap distance runs over the whole map (the power lines) and stays. wide: what is left out by one that stays open, which takes ROUND metres more, or the
 // next eye a little further on would want a place it has not got, and open it anew
-const NEARBY = 2500, ROUND = 1000, LIST = { id: 'some-areas', file: '/world/areas/index.js', from: 'for (const name of order) {' };
-const leaveOut = (out) => ({ ...LIST, to: `for (const name of order.filter((n) => !${JSON.stringify(out)}.includes(n))) {` });
+const NEARBY = 2500, ROUND = 1000, LISTS = [{ from: 'for (const name of order) {', to: (l) => `for (const name of ${l}) {` }, { from: 'const left = [...order];', to: (l) => `const left = ${l};` }];   // (the loader as it was, and as it is since what comes next is asked each time)
+const listOf = (text) => LISTS.find((l) => text.split(l.from).length === 2), leaveOut = (out, l) => ({ id: 'some-areas', file: '/world/areas/index.js', from: l.from, to: l.to(`order.filter((n) => !${JSON.stringify(out)}.includes(n))`) });
 // a standing world gets a place when an eye first wants it, so it is opened with those an eye can see and no more: what lies within its picture, sideways, or so near that its shadow may
 const BESIDE = 250, WIDE = 5 * Math.PI / 180;   // m, and how much more than the picture's own width
 function inView({ eye: [x, z, up], at: [ax, az, aup], lens }, { x: px, z: pz, footprint: f = {} }) {
@@ -80,11 +80,11 @@ function inView({ eye: [x, z, up], at: [ax, az, aup], lens }, { x: px, z: pz, fo
   const turn = Math.atan2(pz - z, px - x) - Math.atan2(az - z, ax - x), off = Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))); return off < Math.atan(18 / lens) + WIDE + Math.asin(Math.min(1, r / d)); }
 async function someOf(root, ask, places, first, seen = false) {
   const want = T.list(ask); if (!want.length || ask === 'all') return null;
-  const f = path.join(root, 'app/home/world/areas/index.js'); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8').split(LIST.from).length !== 2) { if (first) throw T.refuse(`the areas of ${root} cannot be chosen (${LIST.from} is not in its loader once); leave out areas`); return null; }
+  const f = path.join(root, 'app/home/world/areas/index.js'); const how = fs.existsSync(f) ? listOf(fs.readFileSync(f, 'utf8')) : null; if (!how) { if (first) throw T.refuse(`the areas of ${root} cannot be chosen (${LISTS.map((l) => l.from).join(' or ')} is not in its loader once); leave out areas`); return null; }
   const { rows } = await placesOf(root), names = Object.keys(rows); let out, wide;
   if (ask === 'near') { if (places.some((p) => !p.eye)) throw T.refuse('areas near goes with eyes only; with fixed cameras name the areas, or leave it out'); const over = (far) => names.filter((n) => rows[n].swap && !places.some((p) => [p.eye, p.at].some(([x, z]) => Math.hypot(rows[n].x - x, rows[n].z - z) < far) && (!seen || inView(p, rows[n])))); out = over(NEARBY); wide = over(NEARBY + ROUND); }
   else { const no = want.filter((w) => !rows[w]); if (first && no.length) throw T.refuse(`there is no area called ${no.join(', ')}: ${names.join(', ')}, or all, or near`); out = names.filter((n) => !want.includes(n)); }
-  return { out, wide: wide || out, patch: leaveOut(out) };
+  return { out, wide: wide || out, patch: leaveOut(out, how) };
 }
 // wait for the land's shadow and the areas, whichever the checkout has. The near version of one is only asked for once the camera is close, so it is looked for after
 // the rest is in: every area the eye is inside the swap distance of must show it, but one that failed (that is a fault of its own). What stands by the roads comes late too
