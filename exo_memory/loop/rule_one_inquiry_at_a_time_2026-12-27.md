@@ -4,6 +4,7 @@
 1. **One inquiry is open.** Its parts may run side by side on several seats; a second inquiry waits until the first is in his hands.
 2. **Small things are collected, not dispatched.** What he says in passing goes as one line on the list below, and is made in the inquiry it belongs to. No ring, packet, branch or stopgap for one remark. Only what stops him from using what he has comes before its turn.
 3. **Decide the whole piece first:** what he will see, all parts, all known faults in it; then build; then one landing, one look, one word to him.
+   **Tests go the same way:** once, at the one landing of the inquiry; no whole suite and no set of named tests for each part. Counted 05:15 from `C:/Consonance/data/heavy-run.jsonl` since midnight: tests 124 runs and 124 min, looks 76 and 126 min, of 357 run minutes in all; building and making the world 76 min. Six pieces were landed each by itself, with a whole suite beside them.
 4. **A seat hands back when its part is done** and takes the next one fresh. No idle seat is given work outside the inquiry.
 5. **The librarian rings the chair once an inquiry,** with the whole of it, and again only when his word changes it.
 
