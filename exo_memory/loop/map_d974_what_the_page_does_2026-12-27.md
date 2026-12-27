@@ -1,6 +1,7 @@
 # D974, HUB: what the page and the browser do in the stops that are left (librarian, D, 2026-12-27)
 
 > **CORRECTED 02:4x by Bravo's record (`handback/p-d974-cinema-B_2026-12-27.md`), checked by me.** His 211 ms and the four looks in the second table are all from builds WITHOUT the mend `ed3b79ee`; I did not check which build each figure came from. The cause has a name: the paved yard of the place, worked out in one go (`hub/roads_yards.js`, `yardOf`), at the cinema, the three stations, the motel and the visitors' place. b21a750a, in his app since 01:02, lays it in steps. Run by me on ae4959d3: the drive-in 195 ms in one go, 6.0 the longest step, the same sum. Still without a name: the grandstand, the power lines, the protos.
+> **HIS, 02:59 (12-27):** "i think that was drift, the drive in cinema never had bad, it was in the sand". The cinema is what was LOADING at the 211 ms stop in his log, not where he felt a stutter. The mended step stands; do not call it his complaint.
 
 **What he will see when it is right:** the places come in and the picture never catches.
 **HIS, 23:04 (12-26):** "but yes it is still stuttering bad while loading in more things, but runs good framerate besides the bad stutters"
