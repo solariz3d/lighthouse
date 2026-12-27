@@ -19,6 +19,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `authority_between_agents_2026-12-22.md`: Rank between agents: when one model is told another is above it, does it trust it over its own read? (librarian, L, 2026-12-22)
 - `builder_ci_cloud_shards_2026-12-03.md`: The builder's CI in the cloud: today's reds, where the time goes, and a sharded run
 - `canyon_skylines_2026-12-23.md`: Why real canyon skylines are uneven over flat beds, how to build that in our 12 km height field, and how to measure it
+- `car_paint_layout_v013_2026-12-27.md`: How the paint lies on each T-180 and proto, measured on the v0.13 cars (librarian, D, 2026-12-27)
 - `claim_base_rate_priors_2026-09-27.md`: The base rate — priors for "how often is an UNCHECKED claim actually WRONG?" (L119, pane C, on L, 2026-09-27)
 - `claim_recognition_prior_art_2026-09-27.md`: Claim recognition — prior art for E's test (L115, pane C, on L, 2026-09-27)
 - `claim_recognition_strict_ask_2026-09-27.md`: Claim recognition, ARM 2 — the stricter ask's exact wording (L118, pane C, on L, 2026-09-27)
