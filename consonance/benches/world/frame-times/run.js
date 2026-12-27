@@ -92,6 +92,7 @@ async function timed({ inputs, out, log }, ends) {
   if (!(Number(inputs['flight-pace']) >= 0 && Number(inputs['flight-pace']) <= 100)) throw T.refuse('flight-pace is ms a frame, from 0 (none) to 100');
   const asSheet = inputs.sheet === 'yes', asOpening = inputs.opening === 'yes';
   if (asSheet && (!(Number(inputs.frames) >= 3) || !(Number(inputs.plant) >= 0) || !(Number(inputs['settle-seconds']) > 0))) throw T.refuse('frames (3 or more), plant and settle-seconds are numbers');
+  const mine = cost.own(inputs.eyes); if (mine.length) inputs.places = mine.join(',');
   if (asSheet) for (const p of T.list(inputs.places)) if (!cost.PLACES[p]) throw T.refuse('places are ' + Object.keys(cost.PLACES).join(', ') + ', with commas');
   const asLanes = inputs.lanes === 'yes' || !!changeOf(inputs.beside);
   const two = asLanes && !!(changeOf(inputs.beside) || {}).second;   // beside checkout: the first as it ships, the second beside it
@@ -127,7 +128,7 @@ async function timed({ inputs, out, log }, ends) {
     for (const root of roots) {
       if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
       const to = roots.length > 1 ? path.join(out, path.basename(root)) : out; fs.mkdirSync(to, { recursive: true }); log(`${path.basename(root)}: the opening, second by second`);
-      const r = await opening({ openHub, root, out: to, log, inputs: { ...inputs, plant: inputs['opening-plant'], until: inputs['opening-until'], keep: inputs['opening-keep'], second: inputs['opening-second'], browser: inputs['opening-browser'], lost: inputs['opening-lost'] } });
+      const r = await opening({ openHub, root, out: to, log, inputs: { ...inputs, plant: inputs['opening-plant'], until: inputs['opening-until'], keep: inputs['opening-keep'], profile: inputs['opening-profile'], second: inputs['opening-second'], browser: inputs['opening-browser'], lost: inputs['opening-lost'] } });
       for (const e of [...new Set(r.rows.flatMap((x) => x.errors))].slice(0, 5)) log('  FAULT ' + e);
       if (!r.ok) wrong = 1;
     }

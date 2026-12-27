@@ -1,0 +1,28 @@
+heavy-run: waiting on 4a000000 pid 19332 (R D896 and D898 benches and records joined, 43 files, since 2026-12-26T15:55:58.396Z) and 6fe15f0a pid 1436 (map stills a-d805-join, since 2026-12-26T15:57:07.446Z) — it holds this tree
+heavy-run: waiting on 4a000000 pid 19332 (R D896 and D898 benches and records joined, 43 files, since 2026-12-26T15:55:58.396Z) — it holds this tree
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+1 base r-d889-t180 rc 3 10:01:20
+1_base: open in 61.91 s, shown 12.95, every place 61.08; 14 cars
+   2.1 ms  476/s  p95    2.6  slowest tenth    2.2 | script own 1.8 (waiting 2) page 2.34 browser 1.9 card 1.03 | 176 draws 1.64 M | card 90 % 2796 MHz | the hub
+   4.1 ms  244/s  p95    4.9  slowest tenth    4.2 | script own 3.8 (waiting 4) page 4.57 browser 3.15 card 3.24 | 626 draws 6.44 M | card 89 % 2782 MHz | the green on its rings
+   5.1 ms  196/s  p95    9.8  slowest tenth    7.5 | script own 3.5 (waiting 4.3) page 6.52 browser 11.32 card 3.05 | 516 draws 4.65 M | card 39 % 2787 MHz | the gate, from far down the road
+     4 ms  250/s  p95    4.6  slowest tenth      4 | script own 3.5 (waiting 3.9) page 4.3 browser 6.92 card 3.68 | 506 draws 6.89 M | card 100 % 2744 MHz | the steps of the farms
+     4 ms  250/s  p95    5.5  slowest tenth    4.5 | script own 3.6 (waiting 3.9) page 4.57 browser 2.63 card 3.1 | 542 draws 3.90 M | card 89 % 2743 MHz | the reactors behind the hub
+2 new n1 rc 3 10:02:50
+2_new: open in 64.53 s, shown 12.94, every place 63.79; 14 cars
+   1.8 ms  556/s  p95    2.5  slowest tenth    1.9 | script own 1.5 (waiting 1.6) page 2.27 browser 3.2 card 1.07 | 165 draws 1.54 M | card 100 % 2786 MHz | the hub
+   3.2 ms  313/s  p95    3.9  slowest tenth    3.3 | script own 2.9 (waiting 3.1) page 3.68 browser 5.43 card 3.1 | 622 draws 6.41 M | card 100 % 2760 MHz | the green on its rings
+   4.2 ms  238/s  p95   10.4  slowest tenth    9.4 | script own 3.1 (waiting 3.6) page 7.14 browser 11.11 card 3.06 | 516 draws 4.65 M | card 54 % 2792 MHz | the gate, from far down the road
+   3.9 ms  256/s  p95      7  slowest tenth      4 | script own 2.2 (waiting 3.8) page 3.59 browser 6.68 card 3.69 | 507 draws 6.96 M | card 100 % 2730 MHz | the steps of the farms
+3 new n1 rc 3 10:04:20
+3_new: open in 63.45 s, shown 13.15, every place 62.8; 14 cars
+   1.7 ms  588/s  p95    2.3  slowest tenth    1.9 | script own 1.4 (waiting 1.6) page 2.23 browser 3.15 card 1.03 | 161 draws 1.62 M | card 100 % 2783 MHz | the hub
+   3.1 ms  323/s  p95    3.9  slowest tenth    3.3 | script own 2.8 (waiting 3) page 3.72 browser 5.33 card 3.09 | 620 draws 6.42 M | card 100 % 2753 MHz | the green on its rings
+   4.4 ms  227/s  p95   12.2  slowest tenth   13.5 | script own 3.1 (waiting 3.6) page 7.24 browser 11.07 card 3.1 | 515 draws 4.61 M | card 62 % 2785 MHz | the gate, from far down the road
+   3.9 ms  256/s  p95    7.2  slowest tenth      4 | script own 2.1 (waiting 3.8) page 3.4 browser 7.51 card 3.7 | 506 draws 6.85 M | card 100 % 2743 MHz | the steps of the farms
+4 base r-d889-t180 rc 3 10:05:50
+4_base: open in 63.47 s, shown 13.09, every place 62.8; 14 cars
+   2.1 ms  476/s  p95    2.5  slowest tenth    2.1 | script own 1.8 (waiting 1.9) page 2.27 browser 1.9 card 1.05 | 181 draws 1.84 M | card 93 % 2791 MHz | the hub
+   4.2 ms  238/s  p95      6  slowest tenth    4.3 | script own 3.8 (waiting 4) page 4.75 browser 3.17 card 3.26 | 625 draws 6.45 M | card 88 % 2769 MHz | the green on its rings
+   4.1 ms  244/s  p95    7.5  slowest tenth    7.3 | script own 3.6 (waiting 4) page 5.19 browser 7.64 card 3.07 | 516 draws 4.65 M | card 76 % 2777 MHz | the gate, from far down the road
+     4 ms  250/s  p95    4.5  slowest tenth    4.1 | script own 3.4 (waiting 3.8) page 4.29 browser 6.01 card 3.67 | 506 draws 6.89 M | card 100 % 2730 MHz | the steps of the farms

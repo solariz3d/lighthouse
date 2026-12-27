@@ -183,9 +183,9 @@ function testSpec(inputs) {
   return spec;
 }
 /** Take the room's lock for a run that needs it, and give way to whoever is at the machine. A child of this process keeps the priority. */
-function beHeavy(specs, label) {
+function beHeavy(specs, label, on = '') {   // on: the checkout it works on; two runs on one checkout wait for each other, wherever they were typed. Else the folder it was typed in
   try { os.setPriority(0, os.constants.priority.PRIORITY_BELOW_NORMAL); } catch { /* the run is the same, only less polite */ }
-  if (specs.some((s) => s.cargo || s.node.length > 3)) require(path.join(TOOLS, 'heavy-run.js')).hold({ cmd: label });
+  if (specs.some((s) => s.cargo || s.node.length > 3)) require(path.join(TOOLS, 'heavy-run.js')).hold({ cmd: label, ...(on ? { tree: process.platform === 'win32' ? path.resolve(on).toLowerCase() : path.resolve(on) } : {}) });
 }
 
 /** Run the spec's tests in the tree. Each run gets its own temp folder in the station (and its own home folder when asked), cleared after. */

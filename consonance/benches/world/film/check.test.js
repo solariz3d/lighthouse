@@ -41,6 +41,11 @@ test('a land that cannot be told to keep up with the clock is said, not filmed i
   const r = await film('old', { checkout: OLD.repo, speed: '43200', clock: 'runs', light: '2026-12-21T09:00', row: '0' });
   assert.strictEqual(r.exit, 1); assert.match(r.said, /FAULT the land's shade could not be told/);
 });
+test('film-in-a-standing-world: a second film is taken in the world of the first', async () => {
+  const W = require('../../lib/standing.js'); process.env.CONSONANCE_WORLDS = path.join(P.base, 'worlds'); process.env.CONSONANCE_PROC_LIST = path.join(P.base, 'processes.txt'); fs.writeFileSync(process.env.CONSONANCE_PROC_LIST, '1|idle|0|\n'); test.after(() => W.endWorld(P.repo));
+  const a = await film('stands', { stand: 'yes' }), w = W.worlds()[0]; assert.strictEqual(a.exit, 0, a.said); assert.ok(w, a.said); const b = await film('stands2', { stand: 'yes', light: 'night' });
+  assert.strictEqual(b.exit, 0, b.said); assert.match(b.said, /a world stands since/); assert.strictEqual(W.worlds()[0].pid, w.pid); assert.ok(fs.statSync(path.join(b.out, 'edge_night.mp4')).size > 500); assert.match(b.said, /made from T-180/);
+});
 
 // ---- a walk from eye to eye ----
 const { along } = require('./run.js'), stops = [[0, 0, 0], [10, 0, 0], [10, 0, 10], [10, 5, 12]].map((pos, i) => ({ pos, dir: i < 2 ? [1, 0, 0] : [0, 0, 1], fov: 40 }));
@@ -61,3 +66,6 @@ test('what-pops: many pieces of a kind in one picture are one line, a step of th
 
 // ---- jumps.js: does a part of a finished film blink ----
 test('a point that goes over and comes straight back is counted, one that goes over and stays is not', () => { const { jumps } = require('./jumps.js'), r = jumps([[100, 100], [200, 200], [100, 200], [100, 200]]); assert.equal(r.back, 1); assert.deepEqual([...r.at], [1, 0]); assert.deepEqual(r.line, [2, 1, 0]); });
+
+// ---- acts.js ----
+test('asked-of-the-world: the acts come in the order of their seconds, and one without a second is refused', () => { const { actsOf } = require('./acts.js'); assert.deepEqual(actsOf("8: el.fromProtos(); 1: el.toProto(1)").map((a) => [a.at, a.does]), [[1, 'el.toProto(1)'], [8, 'el.fromProtos()']]); assert.throws(() => actsOf('el.toProto(1)'), /an act is a second and what is done/); });

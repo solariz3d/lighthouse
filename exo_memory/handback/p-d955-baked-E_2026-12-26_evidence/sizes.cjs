@@ -1,0 +1,15 @@
+'use strict';
+/* sizes.cjs: every place made once, flat out, near and far versions both; then the bytes of numbers each one holds (every array once, shapes and lists), and what tapes this PC keeps already. Ends itself after 5 min */
+const fs=require('fs'),path=require('path'),{openHub}=require('C:/Users/nname/Desktop/lighthouse/consonance/benches/lib/hubworld.js'),O=__dirname,t0=Date.now(),since=()=>((Date.now()-t0)/1000).toFixed(0)+' s';
+let hub=null;const stop=async(w,c)=>{console.log(w,since());if(hub)await hub.close().catch(()=>{});process.exit(c)};setTimeout(()=>stop('ended by its own clock',7),300000);
+const patches=[{id:'recs',file:'/world/areas/index.js',from:'settle(rec, g);\n  };',to:'settle(rec, g); (window.__recs = window.__recs || {})[name] = rec; if (typeof r.near === \'function\') askNear(rec);\n  };'}];
+(async()=>{hub=await openHub({root:'C:/consonance-scratch/e-d797-seams',port:47832,cars:14,px:[800,450],date:'2026-12-21T12:00:00',still:true,rush:true,patches,flags:['--user-data-dir='+path.join(O,'browser-sizes')]});const p=hub.page;console.log('open',since(),hub.applied());
+ await p.evaluate(()=>{window.__in=null;window.__desert.areas.settled().then(()=>new Promise(r=>setTimeout(r,3000))).then(()=>{window.__in='in'},e=>{window.__in=String(e)})});
+ let last=0;for(;;){const s=await p.evaluate(()=>[window.__in,Object.keys(window.__recs||{}).length]);if(s[1]!==last&&s[1]%10===0){last=s[1];console.log(s[1],'places',since())}if(s[0]){console.log(s[0],s[1],since());break}await new Promise(r=>setTimeout(r,500))}
+ const r=await p.evaluate(async()=>{const seen=new Set(),out={};for(const[n,rec]of Object.entries(window.__recs)){let b=0,shared=0,k=0;const take=(a)=>{if(!a)return;const q=a.isInterleavedBufferAttribute?a.data.array:a.array;if(!q||!q.byteLength)return;if(seen.has(q.buffer)){return}seen.add(q.buffer);b+=q.buffer.byteLength;k++};
+   for(const o of[rec.r.group,rec.r.far,rec.near])if(o&&o.traverse)o.traverse(m=>{if(m.geometry){for(const a of Object.values(m.geometry.attributes))take(a);take(m.geometry.index)}take(m.instanceMatrix);take(m.instanceColor)});out[n]={bytes:b,arrays:k,near:!!rec.near}}
+  const kept=[];try{const d=await(await navigator.storage.getDirectory()).getDirectoryHandle('kept-world');for await(const[n,h]of d.entries())kept.push([n,(await h.getFile()).size])}catch(e){kept.push([String(e),0])}
+  const A=window.__desert.areas;return{out,kept,failed:[A.info().failed,A.stops().failed]}});
+ fs.writeFileSync(path.join(O,'sizes.json'),JSON.stringify(r,null,1));const L=Object.entries(r.out).sort((a,b)=>b[1].bytes-a[1].bytes),mb=(b)=>(b/1e6).toFixed(1);
+ console.log(L.length,'places,',mb(L.reduce((s,x)=>s+x[1].bytes,0)),'MB of numbers:',L.map(([n,x])=>n+' '+mb(x.bytes)).join(', '));console.log('kept now',mb(r.kept.reduce((s,x)=>s+x[1],0)),'MB:',r.kept.sort((a,b)=>b[1]-a[1]).map(([n,b])=>n+' '+mb(b)).join(', '));console.log('failed',JSON.stringify(r.failed));
+ for(const e of [...new Set(hub.errors)].slice(0,8))console.log('said:',e.slice(0,200));await stop('done',0)})().catch(e=>stop(String(e.stack||e).slice(0,1200),1));

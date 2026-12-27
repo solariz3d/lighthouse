@@ -1,0 +1,21 @@
+roads [33m1782598[39m m2 3.9 s
+14.4 s
+ 13147 m2 in 182 spots  tar on tar  | -555,-5410 559m2 -2..4cm | -3,-1543 365m2 -1..0cm | 823,-6959 295m2 -7..3cm | -1194,-983 285m2 -3..7cm
+  3938 m2 in  16 spots  roadside_concrete|look_concrete at tar  | 113,-1451 574m2 -8..-8cm | -82,309 518m2 -8..-7cm | -97,356 506m2 -8..-7cm | 1021,1796 433m2 -8..-8cm
+  2644 m2 in  11 spots  place_grandstand|look_concrete at earth  | -669,2820 443m2 2..8cm | -700,2940 441m2 3..13cm | -1194,3243 410m2 -6..8cm | -683,2877 396m2 3..8cm
+  1823 m2 in   6 spots  place_grandstand|look_concrete at tar  | -1020,2685 489m2 -28..-10cm | -1140,2708 489m2 -22..-10cm | -1080,2696 489m2 -18..-10cm | -974,2675 249m2 -30..-10cm
+  1303 m2 in  39 spots  earth on tar  | 189,1509 190m2 -1..15cm | -1796,686 85m2 -1..2cm | -4140,-1887 75m2 -0..11cm | 2038,-1124 61m2 -1..0cm
+   583 m2 in   7 spots  place_grandstand|look_plain at earth  | -712,2982 183m2 4..4cm | -687,2892 146m2 4..4cm | -704,2952 109m2 4..4cm | -691,2900 87m2 4..4cm
+   239 m2 in   5 spots  earth on earth  | 2559,-4399 75m2 -0..1cm | 1621,-5968 56m2 -1..8cm | 2759,-4082 51m2 -2..2cm | 1627,-5907 40m2 -1..3cm
+   122 m2 in   3 spots  place_dam|look_sand at tar  | 1175,2192 75m2 5..7cm | 1174,2188 34m2 4..6cm | 1280,796 13m2 -11..-0cm
+   109 m2 in   1 spots  hub|look_concrete at tar  | -13,50 109m2 -9..-8cm
+   101 m2 in   2 spots  place_gaseast|look_asphalt at tar  | -1461,321 51m2 -0..1cm | -1441,402 51m2 -0..1cm
+    71 m2 in   1 spots  place_solarfarm|look_gravel at tar  | -3035,646 71m2 -10..-7cm
+    44 m2 in   1 spots  place_solarfarm|look_gravel at earth  | -3067,654 44m2 7..10cm
+    14 m2 in   2 spots  place_visitors|look_asphalt at tar  | 1328,-1818 8m2 1..2cm | 1384,-1846 6m2 1..4cm
+     9 m2 in   1 spots  hub|look_asphalt at tar  | -13,47 9m2 -4..-4cm
+     8 m2 in   1 spots  hub|look_sand at tar  | -15,53 8m2 -12..10cm
+     7 m2 in   2 spots  place_rim_notch|look_asphalt at tar  | -1729,-7216 3m2 -8..-5cm | -2169,-7257 3m2 -8..-5cm
+     3 m2 in   1 spots  place_dam|look_gravel at tar  | 1175,2194 3m2 1..1cm
+     1 m2 in   2 spots  place_solarfarm|look_sandstone at tar  | -3040,657 0m2 -7..-7cm | -3043,611 0m2 -14..-14cm
+     0 m2 in   1 spots  place_solarfarm|look_sandstone at earth  | -3024,695 0m2 -2..-2cm

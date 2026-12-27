@@ -3,7 +3,7 @@
  * so that another process (guard.js) or another day (put-back) can end what this one began. */
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const { keep, putBack, letGo, walk, writtenSince } = require('./keep.js');
-const G = require('./game.js'), APP = require('./app.js'), { memoryOf } = require('./memory.js');
+const G = require('./game.js'), APP = require('./app.js'), { memoryOf } = require('./memory.js'), { loadOf, between } = require('./load.js');
 const refuse = (m) => Object.assign(new Error('refused: ' + m), { refused: true });
 /** nothing may be opened at all now, whatever the folder: the next one of a list is not tried either */
 const refuseAll = (m) => Object.assign(refuse(m), { all: true });
@@ -15,7 +15,7 @@ const note = (dir, text, log) => { fs.appendFileSync(path.join(dir, 'visit.log')
 
 /** what a run of the game may touch. His setups, replays and pictures are only looked at from outside, never read */
 const placesOf = (game, docs) => [{ name: 'documents', dir: docs, light: ['setups', 'replay', 'screens', 'jump_practice'] },
-  ...['apps', 'extension/config', 'extension/config-ext', 'extension/internal', 'extension/lua', 'system/cfg', 'cache'].map((d) => ({ name: 'game_' + d.replace(/\W/g, '_'), dir: path.join(game, d), whole: d === 'cache' || d === 'extension/config' }))];
+  ...['apps', 'extension/config', 'extension/config-ext', 'extension/internal', 'extension/lua', 'extension/weather', 'system/cfg', 'cache'].map((d) => ({ name: 'game_' + d.replace(/\W/g, '_'), dir: path.join(game, d), whole: d === 'cache' || d === 'extension/config' }))];
 
 /** a track folder is whole: what it lists is there, and the game can name it */
 function trackOf(dir) {
@@ -29,10 +29,12 @@ const off = (name) => [name, { ACTIVE: 0 }];
 /** the hour as the game writes it: 0 at one o'clock in the afternoon, 16 an hour. Past 8 and 18 o'clock only the patch's weather follows, so the app asks the game what hour it has */
 const sunAngle = (hour) => ((hour - 13) * 16).toFixed(2);
 /** a practice alone, no ghost, no replay, no server */
-const raceIni = ({ track, car, skin, weather, hour = 12 }) => ini([['HEADER', { VERSION: 2 }], ['RACE', { MODEL: car, MODEL_CONFIG: '', SKIN: skin, TRACK: track, CONFIG_TRACK: '', AI_LEVEL: 90, CARS: 1, DRIFT_MODE: 0, RACE_LAPS: 0, FIXED_SETUP: 0, PENALTIES: 0, JUMP_START_PENALTY: 0 }], ['OPTIONS', { USE_MPH: 0 }],
-  ...['REMOTE', 'REPLAY', 'BENCHMARK', 'RESTART'].map(off), ['GHOST_CAR', { RECORDING: 0, PLAYING: 0, SECONDS_ADVANTAGE: 0, LOAD: 0, FILE: '', ENABLED: 0 }], ['LIGHTING', { SUN_ANGLE: sunAngle(hour), TIME_MULT: 1, CLOUD_SPEED: '0.200' }], ['GROOVE', { VIRTUAL_LAPS: 10, MAX_LAPS: 1, STARTING_LAPS: 1 }],
+const raceIni = ({ track, car, skin, weather, hour = 12, date = null }) => ini([['HEADER', { VERSION: 2 }], ['RACE', { MODEL: car, MODEL_CONFIG: '', SKIN: skin, TRACK: track, CONFIG_TRACK: '', AI_LEVEL: 90, CARS: 1, DRIFT_MODE: 0, RACE_LAPS: 0, FIXED_SETUP: 0, PENALTIES: 0, JUMP_START_PENALTY: 0 }], ['OPTIONS', { USE_MPH: 0 }],
+  ...['REMOTE', 'REPLAY', 'BENCHMARK', 'RESTART'].map(off), ['GHOST_CAR', { RECORDING: 0, PLAYING: 0, SECONDS_ADVANTAGE: 0, LOAD: 0, FILE: '', ENABLED: 0 }], ['LIGHTING', { SUN_ANGLE: sunAngle(hour), TIME_MULT: 1, CLOUD_SPEED: '0.200', ...(date ? { __CM_DATE: Date.parse(date + 'T00:00:00Z') / 1000 } : {}) }], ['GROOVE', { VIRTUAL_LAPS: 10, MAX_LAPS: 1, STARTING_LAPS: 1 }],
   ['TEMPERATURE', { AMBIENT: 22, ROAD: 30 }], ['WEATHER', { NAME: weather }], ['WIND', { SPEED_KMH_MIN: 0, SPEED_KMH_MAX: 0, DIRECTION_DEG: 0 }], ['DYNAMIC_TRACK', { SESSION_START: 100, RANDOMNESS: 0, LAP_GAIN: 1, SESSION_TRANSFER: 100 }], ['LAP_INVALIDATOR', { ALLOWED_TYRES_OUT: -1 }],
   ['CAR_0', { SETUP: '', SKIN: skin, MODEL: '-', MODEL_CONFIG: '', BALLAST: 0, RESTRICTOR: 0, DRIVER_NAME: 'Player', NATIONALITY: '' }], ['SESSION_0', { NAME: 'Practice', TYPE: 1, DURATION_MINUTES: 60, SPAWN_SET: 'PIT' }]]);
+/** a weather style: a folder with the patch's two files in it, under a name of the builder's, so that it can lie over none of his */
+function styleOf(dir) { const name = path.basename(dir), lost = ['weather.lua', 'manifest.ini'].filter((f) => !fs.existsSync(path.join(dir, f))); if (!/^t180b_[a-z0-9_]+$/.test(name)) throw refuse(name + ' is not a style of the builder (t180b_...)'); if (lost.length) throw refuse('the style ' + name + ' is not whole: ' + lost.join(', ')); return { name, files: walk(dir).files }; }
 /** one value in a settings file, every other byte left; a missing one is added under its heading */
 function setValue(text, section, key, value) {
   const eol = text.includes('\r\n') ? '\r\n' : '\n', lines = text.split(/\r?\n/), at = lines.findIndex((l) => l.trim().toUpperCase() === '[' + section + ']'); if (at < 0) return text.replace(/\s*$/, eol + eol) + '[' + section + ']' + eol + key + '=' + value + eol;
@@ -40,7 +42,7 @@ function setValue(text, section, key, value) {
 }
 function ownSettings(docs, race) {
   const cfg = path.join(docs, 'cfg'), edit = (f, ...set) => { const p = path.join(cfg, f); fs.writeFileSync(p, set.reduce((t, [s, k, v]) => setValue(t, s, k, v), fs.existsSync(p) ? fs.readFileSync(p, 'latin1') : ''), 'latin1'); };
-  fs.writeFileSync(path.join(cfg, 'race.ini'), raceIni(race)); edit('audio.ini', ['LEVELS', 'MASTER', 0]); edit('replay.ini', ['AUTOSAVE', 'ENABLED', 0]);   // his replays: the game throws the oldest away when it saves one
+  fs.writeFileSync(path.join(cfg, 'race.ini'), raceIni(race)); edit('audio.ini', ['LEVELS', 'MASTER', 0]); edit('replay.ini', ['AUTOSAVE', 'ENABLED', 0]); if (race.style) edit('extension/weather_fx.ini', ['BASIC', 'IMPLEMENTATION', race.style]);   // his replays: the game throws the oldest away when it saves one
 }
 
 /** close our game, put every file back, take the track out. Safe to call again */
@@ -66,8 +68,10 @@ const closedByHand = (code, docs, since) => { const p = path.join(docs, 'logs', 
 /** opens the game and waits: { how: 'whole' | 'hang' | 'closed' | 'byhand' | 'stopped' | 'late' | 'quick', load, tour, memory } */
 async function openAndWait(dir, game, app, { exe, docs, loadLimit, tourLimit, quick, deadline }, say) {
   const out = path.join(app, 'out'), t = Date.now(); setState(dir, { launching: t, own: null }); const g = await G.start(game, exe); setState(dir, { own: g.own }); say('the game is open (' + (g.own ? g.own.pid : 'and already gone') + ')');
-  const since = () => (Date.now() - t) / 1000, memory = memoryOf(g.own && g.own.pid, say), sofar = path.join(out, 'sofar.json'); let load = null, told = 0, asked = 0, stop = 0;
-  const end = async (r) => ({ ...r, memory: await memory.end() });
+  const since = () => (Date.now() - t) / 1000, memory = memoryOf(g.own && g.own.pid, say), work = loadOf(g.own && g.own.pid, say), sofar = path.join(out, 'sofar.json'); let load = null, told = 0, asked = 0, stop = 0;
+  // what the processor and the card did meanwhile, laid to each stop, and to each second of a way
+  const laid = (tour, l) => { for (const s of tour?.stops || []) { if (s.from) s.load = between(l.rows, s.from, s.to); if (s.way) s.way.load = s.way.seconds.map((_, i) => between(l.rows, s.from + i - 0.5, s.from + i + 1.5)); for (const b of s.bare || []) b.load = between(l.rows, b.from, b.to); } };
+  const end = async (r) => { const m = await memory.end(), l = await work.end(); laid(r.tour, l); return { ...r, memory: m, load_: l }; };
   for (;;) {
     await G.sleep(200); if (load === null && fs.existsSync(path.join(out, 'started.json'))) { load = since(); say(`the first picture stood after ${load.toFixed(1)} s`); }
     // the memory is asked for while it loads, and then only when a stop is over: never while frames are timed
@@ -81,28 +85,29 @@ async function openAndWait(dir, game, app, { exe, docs, loadLimit, tourLimit, qu
 }
 const LOGS = ['log.txt', 'errors.txt', 'custom_shaders_patch.log', 'py_log.txt'];
 
-async function visit({ track: from, game, exe = G.EXE, docs, stops, visits, open = true, keepTrack = false, car, skin, weather, hour = 12, far, settle, watch, loadLimit, tourLimit, quick = 40, tries = 3, twice = false, deadline = Infinity, steam = true, log = console.log, rows = G.readProcesses }) {
-  const track = trackOf(from), to = path.join(game, 'content', 'tracks', track.name), pointer = path.join(visits, 'open.json'), app = path.join(game, 'apps', 'lua', APP.NAME);
+async function visit({ track: from, game, exe = G.EXE, docs, stops, visits, open = true, keepTrack = false, car, skin, weather, hour = 12, date = null, style: styleFrom = null, far, settle, watch, loadLimit, tourLimit, quick = 40, tries = 3, twice = false, deadline = Infinity, steam = true, log = console.log, rows = G.readProcesses }) {
+  const style = styleFrom ? styleOf(styleFrom) : null, styleTo = style && path.join(game, 'extension', 'weather', style.name), track = trackOf(from), to = path.join(game, 'content', 'tracks', track.name), pointer = path.join(visits, 'open.json'), app = path.join(game, 'apps', 'lua', APP.NAME);
   if (!fs.existsSync(path.join(game, exe)) || !fs.existsSync(path.join(game, 'content', 'tracks'))) throw refuse(game + ' is not the game\'s folder'); if (!fs.existsSync(path.join(docs, 'cfg', 'race.ini'))) throw refuse(docs + ' holds no settings of the game');
   if (fs.existsSync(pointer)) throw refuseAll('an earlier visit has not put everything back (' + jsonIn(pointer)?.dir + '); run it with --put-back yes first');
-  for (const p of [path.join(game, 'content', 'cars', car, 'skins', skin), path.join(game, 'content', 'weather', weather)]) if (!fs.existsSync(p)) throw refuse('the game has no ' + p); for (const p of [to, app]) if (fs.existsSync(p)) throw refuse(p + ' is there already; it is left alone');
+  for (const p of [path.join(game, 'content', 'cars', car, 'skins', skin), path.join(game, 'content', 'weather', weather)]) if (!fs.existsSync(p)) throw refuse('the game has no ' + p); for (const p of [to, app, ...(style ? [styleTo] : [])]) if (fs.existsSync(p)) throw refuse(p + ' is there already; it is left alone');
   const clear = () => { const why = G.whyNot(rows(), { steam, exe }); if (why.length) throw refuseAll(why.join('; ')); }; clear(); const disk = fs.statfsSync(game); if (disk.bavail * disk.bsize < track.bytes + ROOM) throw refuse('too little room on the game\'s disk');
   const dir = path.join(visits, new Date().toISOString().replace(/[:.]/g, '-')), store = path.join(dir, 'kept'), say = (t) => note(dir, t, log); fs.mkdirSync(store, { recursive: true });
   const begun = Date.now(), kept = keep(placesOf(game, docs), store); say(`${kept.places.reduce((n, p) => n + Object.keys(p.files).length, 0)} files noted, with their sums and copies, in ${store}`);
   setState(dir, { phase: 'begun', begun, visitor: process.pid, store, game, exe, docs, track: track.name, files: track.files, keepTrack }); fs.writeFileSync(pointer, JSON.stringify({ dir }));
   const guard = spawn(process.execPath, [path.join(__dirname, 'guard.js'), dir], { detached: true, stdio: 'ignore', windowsHide: true }); guard.unref();
-  const result = { dir, track: track.name, bytes: track.bytes, hour, runs: [] }; let failed = null;
+  const race = { track: track.name, car, skin, weather, hour, date, style: style && style.name }, result = { dir, track: track.name, bytes: track.bytes, hour, date, style: style ? style.name : null, runs: [] }; let failed = null;
   try {
     fs.mkdirSync(to); fs.writeFileSync(path.join(to, MARK), JSON.stringify({ visit: dir })); setState(dir, { trackIn: true }); for (const f of track.files) { fs.mkdirSync(path.dirname(path.join(to, f)), { recursive: true }); fs.copyFileSync(path.join(from, f), path.join(to, f)); } say(`the track is in the game (${(track.bytes / 1e9).toFixed(2)} GB)`);
+    if (style) { for (const f of style.files) { fs.mkdirSync(path.dirname(path.join(styleTo, f)), { recursive: true }); fs.copyFileSync(path.join(styleFrom, f), path.join(styleTo, f)); } say('the weather style ' + style.name + ' is in the game'); }
     fs.mkdirSync(path.join(app, 'out'), { recursive: true }); fs.writeFileSync(path.join(app, 'manifest.ini'), APP.MANIFEST); const tell = (list) => fs.writeFileSync(path.join(app, APP.NAME + '.lua'), APP.script({ stops: list, settle, watch, far, hour, limit: tourLimit - 20 }));
-    ownSettings(docs, { track: track.name, car, skin, weather, hour });
+    ownSettings(docs, race);
     const go = async () => { for (let k = 1; k <= tries; k++) { clear(); const r = await openAndWait(dir, game, app, { exe, docs, loadLimit, tourLimit, quick, deadline }, say); result.runs.push(r); say('the visit: ' + r.how + (r.code !== undefined ? ' (the game ended with ' + r.code + ')' : '')); const s = readState(dir); if (!await G.close(s.own, { exe, log: say })) throw new Error('the game that was opened here did not close'); if (r.how !== 'quick') break; if (k < tries) say('it ended by itself within seconds; once more'); } };
     // twice: what the patch lays by at a track's first opening, and only uses from the second on, is there for the one that is timed. All files are put back after both
-    if (twice) { tell(stops.slice(0, 1)); if (open) { say('the first of two openings: one stop, so that the patch lays by what it will load from'); await go(); result.first = result.runs[result.runs.length - 1]; if (result.first.how === 'whole') { const made = placesOf(game, docs).filter((p) => p.name.startsWith('game_')).flatMap((p) => walk(p.dir).files.filter((f) => !kept.places.find((k) => k.name === p.name).files[f]).map((f) => path.relative(game, path.join(p.dir, f)).replace(/\\/g, '/'))).filter((f) => !f.startsWith('apps/lua/' + APP.NAME)); say(`the second opening found ${made.slice(0, 8).join(', ') || 'nothing new in the game\'s folder'}${made.length > 8 ? ` and ${made.length - 8} more` : ''}`); for (const f of walk(path.join(app, 'out')).files) fs.unlinkSync(path.join(app, 'out', f)); tell(stops); ownSettings(docs, { track: track.name, car, skin, weather, hour }); await go(); } } } else { tell(stops); if (open) await go(); }
+    if (twice) { tell(stops.slice(0, 1)); if (open) { say('the first of two openings: one stop, so that the patch lays by what it will load from'); await go(); result.first = result.runs[result.runs.length - 1]; if (result.first.how === 'whole') { const made = placesOf(game, docs).filter((p) => p.name.startsWith('game_')).flatMap((p) => walk(p.dir).files.filter((f) => !kept.places.find((k) => k.name === p.name).files[f]).map((f) => path.relative(game, path.join(p.dir, f)).replace(/\\/g, '/'))).filter((f) => !f.startsWith('apps/lua/' + APP.NAME)); say(`the second opening found ${made.slice(0, 8).join(', ') || 'nothing new in the game\'s folder'}${made.length > 8 ? ` and ${made.length - 8} more` : ''}`); for (const f of walk(path.join(app, 'out')).files) fs.unlinkSync(path.join(app, 'out', f)); tell(stops); ownSettings(docs, race); await go(); } } } else { tell(stops); if (open) await go(); }
     fs.cpSync(path.join(app, 'out'), path.join(dir, 'out'), { recursive: true }); fs.mkdirSync(path.join(dir, 'logs'), { recursive: true }); for (const f of LOGS) { const p = path.join(docs, 'logs', f); if (fs.existsSync(p) && fs.statSync(p).mtimeMs >= begun) fs.copyFileSync(p, path.join(dir, 'logs', f)); }   // an older one tells of his last drive, not of this
   } catch (e) { failed = e; say('stopped: ' + e.message); }
   result.back = await finish(dir, { log }); if (result.back.ok) fs.unlinkSync(pointer); if (failed) { failed.dir = dir; failed.back = result.back; throw failed; } return result;
 }
 /** ends what an earlier visit left */
 async function endEarlier(visits, log) { const pointer = path.join(visits, 'open.json'), p = jsonIn(pointer); if (!p) { log('nothing is waiting to be put back'); return true; } const s = readState(p.dir); if (s && s.visitor !== process.pid && s.phase !== 'done') { try { process.kill(s.visitor, 0); throw refuse('that visit is still going (process ' + s.visitor + ')'); } catch (e) { if (e.refused) throw e; } } const end = await finish(p.dir, { log }); if (end.ok) fs.unlinkSync(pointer); return end.ok; }
-module.exports = { visit, finish, endEarlier, readState, setState, note, trackOf, raceIni, sunAngle, setValue, placesOf, refuse };
+module.exports = { styleOf, visit, finish, endEarlier, readState, setState, note, trackOf, raceIni, sunAngle, setValue, placesOf, refuse };

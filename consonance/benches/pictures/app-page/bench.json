@@ -11,7 +11,7 @@
     "part": { "what": "only this part of the page is in the pictures: a selector" },
     "saves": { "what": "yes: a stand-in for the app's own side that keeps saved tracks and the autosave in memory for the run, so Save and Open work. No file is written", "values": ["yes", "no"], "default": "no" },
     "game": { "what": "an Assetto Corsa folder, read only: the hub's page (with demo=ok) shows its cars, with their own sound, in place of made-up ones. His own (_d1) are never opened" },
-    "cars": { "what": "with game: a pattern of the cars' folder names. A few open far sooner than all", "default": "t180" }
+    "cars": { "what": "with game: a pattern of the cars' folder names. A few open far sooner than all; the cars from before have proto in theirs, so t180|proto has both", "default": "t180" }
   },
   "out": "In the folder you give with out: [before_]<shot>_<size>.png for each shot. The log has every read and eval, and each fault of the page. Exit 1 if a step could not be done or the page threw.",
   "reset": "Nothing is left in the station; the browser and the server end with the run. The checkout is never written.",

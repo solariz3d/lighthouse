@@ -1,0 +1,9 @@
+# The late places do not hold the next hub build (librarian, D, 2026-12-26 20:5x)
+On `handback/p-d945-nexthub-R_2026-12-26.md` (lighthouse main 9aef027b): every place stands after 182 to 190 s in 5e250af5, 95 s in 7ed27776.
+**Ruling: go on. Install at his word on the palm, his builder closed.**
+1. **It is asked for.** HIS, 17:00: "or very slowly, very slowly so that the visual doesnt stutter and the car spinning looks bad" (`loop/update_d936_slow_trickle_2026-12-26.md`, point 1: "there is no hurry in it"). The hub itself shows sooner, 11 s against 12.
+2. **He has the change already.** checked: 6f8c3907 is an ancestor of 76bb5538 and of the installed f9e87b91, not of 7ed27776 (`git merge-base --is-ancestor`). So this build is not the first to bring it.
+3. **The bench very likely makes it look worse than his screen.** checked in `git show 6f8c3907 -- app/home/world/outside/desert.js`: while the cars turn, the room for making is `min(ROOM, max(1.2, step - 1))` ms, and a frame whose drawing used it up is let go by, two on end. With no cap the step read is the frame's own, about 1.7 ms, so the room is its least, 1.2; at 360 Hz the step is 2.77, the room 1.77. inferred: faster on his screen; how much, nobody has read. That 6f8c3907 is the cause is inferred too.
+**What would change this:** one opening of the installed f9e87b91 that stands much sooner than this build's under the same conditions. Then something else in this build is slow.
+**What touches him more, and is open:** the slow frames along the palms' views: 95 in a hundred under 4.1 to 4.6 ms in 7ed27776, 4.9 to 6.4 without palms, 5.1 to 7.0 with. Cause not known. Not enough to hold the build, enough to look for.
+**One slot, when his programs are closed, in this order:** the ripples alone (3 min); one opening of f9e87b91 and one of 5e250af5, both held to 360 Hz; two palm views with the wind on and held still. No install waits for it.

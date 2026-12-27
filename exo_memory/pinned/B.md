@@ -1,9 +1,95 @@
-# B's carry (2026-12-26, 04:00, on D)
+# B's carry (2026-12-27, 03:55, on D)
 
-**D875 south rim road: handed on, not joined; HIS yes 01:17 to the line as drawn, so it goes into the next build.** `b-d875-south` in `C:/consonance-scratch/b-d812-begin`, holds `b-d867-land` and `c-d871-steel`; `handback/p-d875-south-B_2026-12-26.md`. What to turn if he speaks:
+**WAITS, by the chair's word of 04:00 (one inquiry at a time): D978 paint (HUB), for the hub build after the Assetto world. Packet `exo_memory/loop/packet_d978_paint_2026-12-27.md`.** No hand-back and no ring until the hub build is ordered. `b-d978-paint` d69a2c19 in `C:/consonance-scratch/b-d799-hall`, not handed back. Why grey: the paint lies in the material's detail picture (`useDetail` 1, laid once), the base is grey shade with alpha 0, and the hub read the base alone. Its test was red, is green.
+- SEEN, `C:/consonance-scratch/b-d976-out/cars/sheet.jpg` (24 shots, left the hub, right the preview): the proto wears its first skin as in its preview; the one T-180 made the same way (shot 4) too. Not to be judged there: 14 (behind its sign), 2, 7, 12 (seen from an end), 23 (dark). Row, not mended: shot 2's car has a metal grain as detail, repeated 35 times.
+- STILL WRONG: another skin comes late. 6.5 s after each choice shot 17 (yellow) showed the red one, 20 (red) and 21 (blue) the green one. `dress` in `protocars.js` wears nothing until the small AND the full set are on the card, and a new choice cancels the one before. No error found in the first 12 complaints; the rest was not read.
+- The timing: `bash C:/consonance-scratch/b-d976-out/skins.sh C:/consonance-scratch/b-d799-hall C:/consonance-scratch/b-d976-out/skins typer`, NEVER RUN: taken out of the line at 04:00 before it began. There are no figures yet; `b-d976-out/skins.txt` holds only the waiting. Send its output there when it runs, pictures in `skins/`. Not proven yet that the script reads the materials rightly.
+- Two guesses, neither tried: wear the small set as soon as it is there, the full one after; and if the compile is what takes long, one shared graph by `materialReference` in `pbrFor` in place of a new graph for each skin.
+- Then: the seven skins seen, hand-back, "PAINT D978:" on the board, raise_pull MAIN; delete the memory `d978-paint-look-is-open`.
+**NEXT: B wait for the hub build's order; then the timing first.**
+
+**D976 houses (ASSETTO): GREEN, handed on.** `b-d976-houses` 02eae34b in `C:/consonance-scratch/b-d812-begin`; `handback/p-d976-houses-B_2026-12-27.md`.
+- To turn: dots a metre `DOTS`, the sheet `SIDE`, the eaves' dark `SHADE`, in `src/export/look/houses.js`. The town alone in 80 s and 1.3 GB, without the world: `C:/consonance-scratch/b-d976-out/small.cjs`; its pictures `reader/go.cjs` (cuts leaves). A second use of either: a bench, or a setting of `kn5-picture`.
+
+**D975 grandstand: GREEN, handed on.** `b-d975-grandstand` in `C:/consonance-scratch/b-d812-begin`, on ae4959d3; `handback/p-d975-grandstand-B_2026-12-27.md`. The stop is a memory clean-up; the close version and the far city are made in steps.
+- Next, if asked: who holds the 2.9 GB outside the script (a clean-up begins at the browser's limit for all of it).
+- Tools in `C:/consonance-scratch/b-d975-out`: `holds.cjs <checkout> <place>` (a place's build in node, every stretch without a frame; no hub needed), `shapes.cjs` and `worn.cjs` (the same pieces, the same materials?), `span.cjs`, `starts.cjs` (why each clean-up began), `two.sh` (old then new, the close version asked for by `near.cjs`). A second use of holds.cjs: make it a bench beside `step-times`.
+- The picture of a piece needs a slot of its own: a "check it" piece has two hub runs, so keep one for it.
+**NEXT: nothing in hand; wait for an order.**
+
+**D974 cinema: GREEN, handed on; no code.** `handback/p-d974-cinema-B_2026-12-27.md`. His stops at the cinema, the stations and the motel were `yardOf` in one go; in steps since ed3b79ee, so in b21a750a.
+- Next to trace, if asked: the grandstand (62 ms in b21a750a). `cinema.sh`, `loaded.sh` in `C:/consonance-scratch/b-d968-out`: change `place=`; read with `gap.cjs <run> 24 <place>` (work, clean-up or no processor) and `gcs.cjs`. A second use: a setting of the bench `frame-times`.
+**NEXT: nothing in hand; wait for an order.**
+
+**D973 twice: GREEN, handed on; a measurement, no code.** `handback/p-d973-twice-B_2026-12-27.md`. A new browser folder makes the stops (252 over 25 ms; a used one 56, a used one with its shader store emptied 35). D968's cause below is weaker than it says.
+- Every timing from now on in a used folder: `rec.cjs` with `dir=<name> fresh=no`, after one opening that fills it. `patch=same.cjs` holds the idle camera to one seed. Beside each other: `cmp.cjs`, `after.cjs`; a store by date: `store.cjs`; his own openings: `his.cjs` (all in `C:/consonance-scratch/b-d968-out`).
+- If asked on: trace a stop in a used folder, `fresh=no hit=60`.
+**NEXT: nothing in hand; wait for an order.** (This carry can be older than the work: look at the board first.)
+
+**D968 stops: GREEN, handed on; the stops are fewer, not gone.** `b-d968-stops` 8ce2c9c0 in `C:/consonance-scratch/b-d812-begin`; `handback/p-d968-stops-B_2026-12-26.md`. The cause: shaders being built hold up the browser's own threads.
+- To turn: how many at once, `atOnce` and `awaited` in `outside/desert.js`; the camera's word, `flight` there; how evenly the idle shots come, `DRAWS` in `idlecam.js`.
+- If his next record still stops: smaller or fewer shaders, the longest first (names: `page.json` of a run, `lines`; the one of 5.4 s is a MeshBasicNodeMaterial begun 3 s after the hub shows, not named yet).
+- Tools in `C:/consonance-scratch/b-d968-out`: `rec.sh <name> <checkout> <s> [hit=<ms>] [load=6] [patch=pair.cjs]` opens as HIS app draws (`--in-process-gpu`; every hidden run without it is another program), `say.cjs`, `lock.cjs`, `often.cjs` (idle shots by seed). A second use: a setting of `frame-times`. The pair before and after stands ready, `patch=pair.cjs`, 80 s.
+- The lock gives a "check it" piece two runs and one for a named fault: plan the comparison into ONE opening, by turns (`turnabout.cjs`).
+**NEXT: nothing in hand; wait for an order.**
+
+**D960 need: GREEN, handed on.** `b-d960-need` a6531725 in `C:/consonance-scratch/b-d812-begin`, D936 joined on 6cb0dab9; `handback/p-d960-need-B_2026-12-26.md`.
+- The whole path on the hub's own page (idle shots, race, the builder's flight, back): `C:/consonance-scratch/b-d960-out`, `short.sh <name> <checkout> <s> <race|fly>` (under 90 s), `whole.sh`. A second use: make it a bench.
+- Rows of a moved shot: `eyes.cjs`, `see.sh`, `rows.cjs` there; what follows the sun at every bearing.
+- Open: with idle shots running the places come slowly (17 in 212 s); on foot in the first minutes not looked at. The comparison with and without is in the build's one timing.
+**NEXT: nothing in hand; wait for an order.**
+
+**D958 startagain: GREEN, handed on.** `b-d958-startagain` 000d4806 in `C:/consonance-scratch/b-d812-begin`, Charlie's 8fd40702 joined over f9e87b91; `handback/p-d958-startagain-B_2026-12-26.md`. The control (a camera in the ground, one in a bush): `b-d958-out/control.cjs`.
+
+**D936 need: GREEN, handed on again.** `b-d936-need` ff85ed5f in `C:/consonance-scratch/b-d812-begin`, on r-d944-join; `handback/p-d936-need-B_2026-12-26.md`. The stops were the page waiting for a processor.
+**NEXT, if asked:** one quiet run at normal priority. `turns.sh <name> <checkout> 122 0 no yes` in `b-d926-out` (the chair's allowance is spent: ask anew), then `node starved.cjs <name>` (worked against clock), `pieces.cjs` and `named.cjs` (by our lines). Then make it a bench: `turn.cjs`, `notes.cjs`, `bigtrace.cjs`, `starved.cjs`.
+- To turn: the rest between two places, `BETWEEN` in `outside/desert.js`; what counts as few places, `FEW_PLACES` there; how early the builder asks for near versions, `LEAD` in `areas/need.js`.
+- After any new land bake the table is void and every place loads: `tools/shows.cjs` (Echo), `world-shows.test.js` says so.
+- When Charlie's `c-d945-builder` and Papa's yards join: the builder's flight is owed; keep `yardSteps`.
+- The board: read it with `node b-d926-out/board.cjs <minutes> <length>`; my tail-and-grep watch never fired, twice.
+
+**D944 return: GREEN.** `b-d944-return` 13ca8e4b in `C:/consonance-scratch/b-d812-begin`; `handback/p-d944-return-B_2026-12-26.md`. To turn: how often and how soon it tries, `BOUNDS` in `app/home/world/lost.js`; how long the window's edge must rest, `SIZE_STILL_MS` in `world.js`. When Oscar's `o-d914-back` is joined: point 6 of the hand-back.
+**D944 skin: GREEN.** `b-d944-skin` 09264c30 on top of it; `handback/p-d944-skin-B_2026-12-26.md`, in r-d944-join. To turn: `choose` in `drive/layer.js`; a row's picture, `.pick .menu-row img` in `drive.css`.
+- A copy of the real program on a hidden desktop with a made-up game: `b-d944-out/program.cjs` (copy the exe to `his-copy.exe` first; I cleared mine).
+- The hub's own page in a hidden browser, by scene: `b-d944-out/page.sh <name> <checkout> <back|size|loop|lists>` (30 s to 40 s). A second use: make it a bench.
+- Charlie (D945) writes lines in `home/page.js` on top of 13ca8e4b and shows them on the board.
+
+**D926 click: GREEN, handed on, to land by itself.** `b-d926-click` 207af4bd in `C:/consonance-scratch/b-d812-begin`; `handback/p-d926-click-B_2026-12-26.md`. To turn: how much work a frame takes, `roomLeft` in `outside/turns.js`, `MISSES` in `outside/desert.js`; how far apart the shader steps, `share` there.
+- Looks of mine, `C:/consonance-scratch/b-d926-out`: `came1.sh <name> <copy>` (places and frames, 85 s), `one.sh`, `look.cjs`, `own.cjs`, `all.cjs` (a profile by the page's own running). Every hidden hub with `--on C:/consonance-scratch/one-hidden-hub`, the queue of `a-d809-shade-rec`.
+- Mine to clear: `b-d926-pair` and `b-d926-new` after Harmonia's timing; `b-d936-try`.
+
+**D921 sooner, holds D915: GREEN, handed on.** `b-d921-sooner` 320cf0b4 in `C:/consonance-scratch/b-d812-begin`; `handback/p-d921-sooner-B_2026-12-26.md`. (Then:) not to be switched until `b-d915-out/pair3.log` has its four lines (Harmonia runs `pair3.sh`). NEXT THERE:
+- The seconds: old beside new from `pair3.log`. Then the picture once with his cars (scratch only).
+- To turn: which place comes first, `rank` in `areas/whatnext.js`; when the Ring may come, `LOOP_SEEN`, `GREEN_SEEN` in `roadside/ring/index.js`; the paint mirrors a wrong room, `last` in `themes/solar_carpark.js`; what is asked for first, `slow` in `outside/desert.js`.
+- Tools in `b-d915-out`: `twins.cjs` + `twinread.cjs` (shaders made twice), `pair.cjs`, `race.cjs`, `watch.cjs`. Mine to clear after.
+
+**D902 whole: GREEN, handed on.** `b-d902-whole` 2dd49c88 in `C:/consonance-scratch/b-d812-begin`, holds D893, D895 and D899's join; `handback/p-d902-whole-B_2026-12-26.md`.
+- OWED: the sheet of ten, before beside now, his corner among them. Before: `C:/consonance-scratch/b-d902-out/old`; now: `last` (same names); `sheet.sh <out.jpg> <cols> <files>`. Look first at `moon` (the plant's joint, his corner at 06:01): `rest.sh` was queued for it at the hand-on; `moon.txt` says whether it ran, else run the last line of `old.sh`.
+- NOT seen in a picture: the plant's joint (39bda609), the farm without its ten rows (2dd49c88).
+- To turn: tar too old or new at a yard, `outside`'s ranks in `roadside/ring/ranks.js`; a lamp's glow near the eye, `CLOSE` in `roadside/glow.js`; the plant's joint, `APPROACH` in `areas/nuclear/layout.js`; panels by a road, `ENTRY` in `areas/solarfarm/layout.js`.
+- Flicker in a film: `node C:/consonance-scratch/b-d902-out/flick.cjs <frames folder>`; it counts moving edges too.
+- Mine to clear after the sheet: `b-d902-out` (1.2 GB).
+
+**D893 light: GREEN, inside D902.** `b-d893-light` 3bf8201d in `C:/consonance-scratch/b-d812-begin`, on `b-d886-paint`; `handback/p-d893-light-B_2026-12-26.md`. What to turn if he speaks:
+- The town colder or dimmer than it was: `REACH`, `WRAP` in `roadside/street.js`, `COLOUR` in `roadside/glow.js`. A lamp's arm: `OWN` in `roadside/skins.js`.
+- Sand near a joint: `MET` in `roadside/ring/ranks.js`. How far a mouth reaches: `overOf` in `hub/roads_joins.js`. A crossing's place: `between` in `areas/town_streets/street.js`.
+- Not seen: his corner at 06:01, for the moon's hard shadows (`b-d893-out/moon.json`, `one.sh`).
+- A look in seconds: `b-d893-out/st.sh <list> <out> <lights>`, a world that stays open; end it after.
+- The stations' floors against the sand are two materials, not a cut in the light: leave them.
+**NEXT: nothing in hand; wait for an order.**
+
+**D886 paint: `b-d886-paint`**, in the tree `b-d799-hall`; `handback/p-d886-paint-B_2026-12-26.md`. To turn: `DOUBLE`, `EITHER`, `SOLID` in `roadside/onward.js`; the line across, `BAR` in `ring/ranks.js`. When done: `b-d799-hall` back to `b-d860-pops`.
+
+
+**D884 seat: the south road from the driver's seat.** `b-d884-seat` in `C:/consonance-scratch/b-d812-begin`, on `b-d875-south` (that one is INSTALLED, main a2ce8f1f); `handback/p-d884-seat-B_2026-12-26.md`. What to turn if he speaks:
+- A corner where it meets another road too tight or too wide: `sharp`, `wide` of its row in `hub/roads_meets.js` (the rock leaves little more room). Too much or too little sand on this road: `sand` in `outside/rimsouth_line.js`; before a bridge `SWEPT` in `roadside/ring/ranks.js`.
+- The bend at a bridge: `STRAIGHT` in `rimsouth_line.js`. Its rock beside the tar looks melted, or still like a saw: `ROUND` in `tools/land/teeth.cjs`, then a bake (5 min). The same saw stands on the rim loop's north half (teeth to 19 m by `hub-ground.test.js`): `rock.worn` on its rows would do it, not asked for.
+- Pictures along a road: `b-d884-out/eyes.mjs`, `q.sh <list> <lights>`, `tile.sh`.
+**NEXT: nothing in hand; wait for an order.**
+
+**D875 south rim road: INSTALLED 04:43.** `b-d875-south` in `C:/consonance-scratch/b-d812-begin`, holds `b-d867-land` and `c-d871-steel`; `handback/p-d875-south-B_2026-12-26.md`. What to turn if he speaks:
 - The line: `RIM` in `outside/rimsouth_line.js`, then a bake (`tools/hub-land.cjs`, 6 min). How deep a bore is, or a cut instead: `ENDS`, `TUNNEL` in `areas/rim_bridges/bore.js`. The tar on the bridges: `KEPT`, `SAND` in `deck.js`. The bore's lip: `drawRoom` in `outside/landdraw.js`.
 - One queue slot for bake and pictures: `b-d875-out/queue.sh` (`nobake <views> <lights>` for pictures alone).
-**NEXT: nothing in hand; wait for an order.**
 
 **D846 shadows: GREEN, handed on, not joined.** `b-d846-shadows` b8018576; hand-back and three films: `handback/p-d846-shadows-B_2026-12-25.md`. To turn: how long a shadow creeps, `RAMP` in `outside/landdraw.js`; when a place's picture is taken, `due` in `kit/shadow.js`; the building's, `keep` in `hub/sun.js`.
 **D848 pool: GREEN, handed on, not joined.** `b-d848-pool` 2d4f041b; `handback/p-d848-pool-B_2026-12-25.md`. If he misses the shade on the spray: `sun` in `ring/jets.js`.

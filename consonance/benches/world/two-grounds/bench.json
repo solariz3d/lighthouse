@@ -1,0 +1,28 @@
+{
+  "use_when": "A world was written for Assetto Corsa again: what does a car stand on, fall through or run into that it did not before, and which ground is dirt?",
+  "words": [
+    "compare what a car hits in two written worlds",
+    "does a car fall through where it stood before",
+    "a hole or a step in the road of an exported world",
+    "floor lost or gained between two ground.kn5",
+    "which ground is dirt and which is tar in the written file",
+    "drive every road in numbers without the game"
+  ],
+  "inputs": {
+    "new": { "what": "the ground.kn5 that is asked about; it is only read", "required": true },
+    "old": { "what": "the ground.kn5 it is laid beside; it is only read. None: the new one alone (no floors)", "default": "" },
+    "checkout": { "what": "a T-180 checkout, for its reader of kn5 files and its roads", "required": true },
+    "ask": { "what": "what to count, with commas between: floors, roads, kinds", "default": "floors,roads,kinds" },
+    "ways": { "what": "a .json of ways to drive, [{ name, w, p: [[x, z], ...] }], instead of the checkout's own roads", "default": "" },
+    "reach": { "what": "metres of height within which two floors are the same one", "default": "0.1" },
+    "kink": { "what": "metres a wheel is thrown off its line within half a metre, from which on it is counted", "default": "0.04" },
+    "rows": { "what": "how many places of each list are printed; all are in the file", "default": "25" }
+  },
+  "out": "two-grounds.json in the results folder, and the same in short on the screen: by what the floor is called, m2 that kept, changed kind, are lost or gained, with where; for each road its holes, kinks and walls in both, and which are new.",
+  "reset": "Nothing is left: the files and the checkout are only read, and the station is not written.",
+  "variations": [
+    { "id": "again", "what": "a world written again, beside the one before it", "set": { "ask": "floors,roads,kinds" }, "job": "p-d969-acworld-A_2026-12-26.md (the joined world beside the one in the game)" },
+    { "id": "alone", "what": "one world by itself: is dirt laid on tar anywhere, does every road hold", "set": { "old": "", "ask": "roads,kinds" }, "job": "p-d969-acworld-A_2026-12-26.md (dirt and tar over the whole world)" },
+    { "id": "own-ways", "what": "ways of your own, through a yard or a building", "set": { "ask": "roads" }, "job": "p-d969-acworld-A_2026-12-26.md (ways that are on no road)" }
+  ]
+}

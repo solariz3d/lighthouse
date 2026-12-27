@@ -1,0 +1,26 @@
+{
+  "use_when": "A written Assetto track: what does it take of the graphics card, by name, and does a lighter one still draw exactly the same?",
+  "words": [
+    "what is in a kn5: sizes of its pictures and its points",
+    "how much graphics memory does an exported track take, largest first",
+    "which meshes and pictures are written twice",
+    "do two versions of a track draw the same triangles near and far",
+    "vertex memory by file, material or distance"
+  ],
+  "inputs": {
+    "kn5": { "what": "a track folder (the files its models.ini names; without one, all in it) or one file; two with a comma between, before and after, are also set beside each other", "required": true, "like": "folder" },
+    "by": { "what": "the table's rows: file, material, distance or picture; several with a comma between", "default": "file,picture" },
+    "only": { "what": "a pattern: only files whose names it fits", "default": "" },
+    "top": { "what": "rows a table shows", "default": "25" },
+    "same": { "what": "with two folders: yes looks from spots near and far of every file whether the same triangles are drawn, by place, normal and picture, the same way round", "default": "yes" },
+    "spots": { "what": "metres from a file's middle for those looks, x,z with ; between", "default": "0,0;300,40;-620,210;880,-130;-1240,300;2050,900;2620,-300;-6500,2000" }
+  },
+  "out": "weight.txt: pictures (each once, however many files carry it) and points (44 bytes each, 2 more for each corner of a triangle), drawn and only hit; then the tables. With two folders: every file's weight before and after, and triangles lost or added at the spots. Exit 1 if any is.",
+  "reset": "Nothing is kept; the files are only read, five at a time.",
+  "notes": ["It counts what the files hold. The game's own share, the car, the screen's buffers and what a patch adds come on top.", "The same picture in two files is counted once if its bytes are the same."],
+  "variations": [
+    { "id": "weigh", "what": "what one world takes, by file and by picture", "set": { "kn5": "world" }, "job": "p-d970-memory-C_2026-12-26.md" },
+    { "id": "by-distance", "what": "how much is near copies and how much far ones", "set": { "kn5": "world", "by": "distance" }, "job": "p-d970-memory-C_2026-12-26.md" },
+    { "id": "lighter", "what": "a lighter world beside the one before it: MB saved, and whether anything drawn is gone", "set": { "kn5": "before,after" }, "job": "p-d970-memory-C_2026-12-26.md" }
+  ]
+}

@@ -9,6 +9,8 @@
     "is a car or a wall that is left out ever missed; does it come a frame late; culling, occlusion, level of detail, popping"
   ],
   "inputs": {
+    "stand": { "what": "yes: the world stays open, hidden and still, after this look, one for a checkout, and the next look with yes finds it: seconds for the pictures and none for the opening. Where a file has changed since, it says which: a place's own files are put in by themselves and the rest stays, anything else opens the world anew, and it says why. old: looks at the old one all the same and names the pictures OLD-. end: ends it. It ends itself for a hold, a timing, a game, the track builder or another branch", "values": ["yes", "no", "old", "end"], "default": "no" },
+    "minutes": { "what": "with stand: how long the world stays after the last look, 60 at most", "default": "12" },
     "checkout": {
       "what": "the T-180 checkout to film; your files are only read",
       "like": "your worktree"
@@ -69,6 +71,10 @@
       "what": "noon, low, dusk, night (these four are in December), or a moment, 2026-06-21T10:30: where the film begins",
       "default": "noon"
     },
+    "air": {
+      "what": "the wind that moves the green, km/h and the bearing it comes from: 12, or 8-16 from 250. Left out: calm, as the hub opens. Not with idle or twice",
+      "default": ""
+    },
     "areas": {
       "what": "which areas are loaded: all; near; or names, with commas. Far quicker where few are needed",
       "default": "near"
@@ -84,6 +90,17 @@
     "scale": {
       "what": "how finely the page is drawn",
       "default": "1.2"
+    },
+    "acts": {
+      "what": "the hub's own camera, filmed while something is asked of the world: a second and a line of the page's own, with ; between, like 1: el.toProto(1); 9: el.fromProtos() (W the measuring surface, el its element, home the controller). No eyes are needed then",
+      "default": ""
+    },
+    "installed": {
+      "what": "with acts: an Assetto Corsa folder whose own cars stand in the hub. Only read; the pictures stay in your out folder"
+    },
+    "before": {
+      "what": "with acts: a line of the page's own, run before the film begins; it may await",
+      "default": ""
     }
   },
   "out": "In the folder you give with out: <eye>_<light>.mp4 (h264, no sound), row_<eye>_<light>.jpg, and the pictures it was made of in frames_<eye>_<light>. Exit 1 if the page complained.",
@@ -91,7 +108,7 @@
   "notes": [
     "Two films of one shot, before a change and after it, in numbers and a map of where they blink, over a part of the picture alone: node consonance/benches/world/film/jumps.js <frames folder> <frames folder> --crop x,y,w,h --map out.png. No browser.",
     "The page's Date.now and the time each area's tick is given go forward by one picture's worth and then stand until it is taken, so the film is even however slow the machine. It says nothing about how smooth the world runs: that is frame-times.",
-    "What goes by the card's own clock (steam, water, a cinema's picture) or by performance.now runs on at the machine's pace and will look wrong here.",
+    "The shaders' clock (steam, water, leaves) goes by the film as well. What goes by performance.now runs on at the machine's pace and will look wrong here. With idle and twice the shaders' clock is not stepped.",
     "With idle and without changes the clock is held at one moment, so the sun and its shadows never step: a film of that kind says nothing about shadows that jump. Two frames are drawn for each picture, so work the hub spreads over many frames takes some three times as long in the film as in the hub. It takes a heavy-run slot by itself. Some 5 pictures a second: ten seconds at 20 take a minute or so."
   ],
   "variations": [
@@ -120,6 +137,18 @@
         "areas": "pendulum"
       },
       "job": "p-l406-pendulum-O_2026-12-25.md: does the sand tell the hours"
+    },
+    {
+      "id": "film-in-a-standing-world",
+      "what": "a short film out of the world that stands open for the stills, without opening it again",
+      "set": {
+        "checkout": "worktree",
+        "stand": "yes",
+        "eyes": "lip: pendulum 29,-15,7.6 to pendulum -6,4,2 lens 20",
+        "seconds": "3",
+        "areas": "pendulum"
+      },
+      "job": "p-l406-pendulum-O_2026-12-25.md: film after film of one place while it was built, each opening the world anew"
     },
     {
       "id": "idle-shots",
@@ -155,6 +184,17 @@
         "fps": "10"
       },
       "job": "packet_d846_walls_2026-12-25.md: walls and shadows popped in the idle shots"
+    },
+    {
+      "id": "asked-of-the-world",
+      "what": "the camera flies to the cars behind the hub and is called back on the way",
+      "set": {
+        "checkout": "worktree",
+        "acts": "1: el.toProto(1); 8: el.fromProtos()",
+        "seconds": "16",
+        "fps": "30"
+      },
+      "job": "p-d925-flight-E_2026-12-26.md: does it jump, or go through something"
     }
   ]
 }

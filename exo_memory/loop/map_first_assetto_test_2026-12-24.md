@@ -62,3 +62,9 @@ READ FIRST for step 2: `handback/p-d813-size-P_2026-12-24.md` whole, then `handb
 
 ## Added 12-25 01:49 L: the patch is 0.3.1 now, and the new cars run on it
 Where this map says 0.2.11, read 0.3.1. READ FIRST gains `research/t180_v013_against_the_builder_2026-12-25.md`, sections 6 and 7. The streaming trial no longer waits for the patch; both arms run on 0.3.1. His word on being told before the game opens stands.
+
+## Added 12-26 06:11, D: his order again
+HIS: "no i meant we continue to keep optizing the map in our render to be smooth flying around, then the export part means translasting the map and fx into assetto". The order of 12-24 stands: smooth in ours first, then this map.
+- Where it stands: step 1 done on 12-24; steps 2 to 4 never run. The writer is still on its own branch, and the land, the south road and many places are newer than its figures: bring it on to the land of that day first.
+- What carries over from the hub's speed work: fewer and lighter pieces, what hides what (as the patch's blockers). What does not: the hub's loading in small steps, the held picture.
+- MY LEAN, told him, not ordered: one small run early, one land tile, one butte and a road, so that the places are not all polished to a weight the game cannot carry. It opens the game on his screen, so he is told first.

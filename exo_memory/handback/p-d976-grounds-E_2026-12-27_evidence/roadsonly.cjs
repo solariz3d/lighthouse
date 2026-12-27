@@ -1,0 +1,12 @@
+// the desert's roads alone, dressed and written through the world writer's own steps, without the hub or a place
+const R='C:/consonance-scratch/e-d797-seams/',fs=require('fs'),path=require('path'),Module=require('module');
+(async()=>{globalThis.self=globalThis;globalThis.requestAnimationFrame=(f)=>setTimeout(f,0);
+const f=path.resolve(R+'tools/world-ac.cjs'),m=new Module(f,null);m.filename=f;m.paths=Module._nodeModulePaths(path.dirname(f));m._compile(fs.readFileSync(f,'utf8').replace('module.exports = {','module.exports = { sceneOf,').replace(/^#!.*/,''),f);const T=m.exports;
+const WRITE=require(R+'src/export/worldwrite.js'),DRESS=require(R+'src/export/worldlook.js'),K=require(R+'src/export/worldskin.js'),{writeKn5}=require(R+'src/export/kn5write.js'),{openLight}=require(R+'src/export/look/light.js');
+const U='file:///'+R+'app/home/world/outside/',L=await import(U+'land.js'),F=await import(U+'landfile.js'),MADE=await import(U+'made.js'),ASK=await import(U+'made_ask.js'),G=await import(U+'ground.js'),mouths=G.mouthsHere();
+const land=L.parseLand(await F.openLand(F.HALVES.map(q=>fs.readFileSync(R+'app/home/world/outside/'+q))),mouths),first=MADE.firstOf({land,seed:ASK.SEED,keep:ASK.KEEP,mouths});console.log('roads made');
+const own=await T.openLand(mouths),dress=DRESS.openDress({light:await openLight(own)}),w={land,roads:first.kept.roads,rest:[],places:[],sides:{bags:[],halos:[],casts:[]}},out='Z:/consonance/e-d976/roads_only';fs.mkdirSync(out+'/extension',{recursive:true});
+for await(const q of WRITE.sceneSteps(w,{sceneOf:T.sceneOf,bothSides:T.bothSides,only:['roads'],dress})){const b=writeKn5(q.scene);fs.writeFileSync(`${out}/${q.file}.kn5`,b.bytes||b);console.log(q.file,q.scene.meshes?q.scene.meshes.length:'',q.scene.materials.map(v=>v.name).join(' '),'|',q.scene.textures.map(t=>`${t.name} ${(t.data.length/1e6).toFixed(1)}`).join(' '));}
+const ini=dress.ini([]);fs.writeFileSync(out+'/extension/ext_config.ini',ini);console.log(ini.split(/\r\n/).filter(l=>/^MATERIALS.*road/.test(l)).join('\n'));
+const S=(v)=>Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)),q=[3850,0,-2250,3870,0,-2250,3850,0,-2230],a=dress.open('apron').wear({positions:Float32Array.from(q),normals:Float32Array.from([0,1,0,0,1,0,0,1,0]),uvs:Float32Array.from([0,0,20,0,0,20]),indices:Uint32Array.from([0,2,1]),materialKey:'sand-test',is:'sand',what:'an apron'},()=>K.SAND);console.log('apron',a.length,a[0].materialKey,'land there',K.sandAt(3856.7,-2243.3,4).map(S).join());process.exit(0);
+})().catch(e=>{console.error(e);process.exit(1);});

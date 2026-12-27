@@ -22,6 +22,13 @@ const PLACES = {
   town: { what: 'the town, its main street', pose: { pos: [86, 4.6, 1048], at: [184, 5, 1268], fov: 55 } },
   circuit: { what: 'the race circuit, the grid', pose: { pos: [-1810, 6.2, -5958], at: [-2690, 6, -5843], fov: 55 } },
 };
+// places of your own: 'name: x,y,z to x,y,z [fov 55]' with ; between them, the world's metres. They join the others, and their names come back
+function own(text) {
+  return String(text || '').split(';').map((s) => s.trim()).filter(Boolean).map((s) => {
+    const m = /^([\w-]+)\s*:\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s+to\s+([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)(?:\s+fov\s+([\d.]+))?$/.exec(s), n = m && m.slice(2, 8).map(Number);
+    if (!m || !n.every(Number.isFinite)) throw Object.assign(new Error('an eye is name: x,y,z to x,y,z [fov 55], not ' + s), { refused: true });
+    PLACES[m[1]] = { what: 'an eye of your own', pose: { pos: n.slice(0, 3), at: n.slice(3), fov: Number(m[8]) || 55 } }; return m[1]; });
+}
 // the mirror under the cars draws them a second time from inside its own update: one line as served lets a flag on the page skip that draw
 const MIRROR = '  base.updateBefore = function (frame) {\n';
 const SERVED = [{ id: 'mirror', file: '/world/themes/og.js', from: MIRROR, to: MIRROR + '    if (window.__off && window.__off.mirror) return;\n' }];
@@ -221,4 +228,4 @@ async function sheet(root, { inputs, log }) {
     return { plant, clock: !!how.clock, cars: main.hub.world.n, openings: [{ id: 'main', what: 'as it ships', places, errors: errors.filter((e) => !/^warn/.test(e)) }, ...later] };
   } finally { await main.hub.close(); }
 }
-module.exports = { sheet, open, PLACES };
+module.exports = { sheet, open, own, PLACES };

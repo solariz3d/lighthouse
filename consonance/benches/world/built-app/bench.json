@@ -1,0 +1,75 @@
+{
+  "use_when": "A build of the app is made: before it is installed, does it fly without late frames in a used browser folder, and does every place come in without a long step?",
+  "words": [
+    "look at the built program before it is installed",
+    "open the exe twice on one browser folder and count the second",
+    "late frames in the flight to an old car in the installed app",
+    "longest step while the yard or the cinema is loading",
+    "which places never come in and did anything ask for them"
+  ],
+  "inputs": {
+    "exe": {
+      "what": "the built program",
+      "required": true,
+      "like": "t180-track-builder.exe"
+    },
+    "openings": {
+      "what": "how many openings on one browser folder; the first fills it, the last is the one to count",
+      "default": "2"
+    },
+    "flights": {
+      "what": "how many times in each opening the beginners' car and then an old car is picked; 0: none",
+      "default": "3"
+    },
+    "places": {
+      "what": "the places whose steps are told, as they come in and as their close version does, joined by commas",
+      "default": "breakers,cinema"
+    },
+    "quiet": {
+      "what": "seconds without a new place after which the idle shots are left",
+      "default": "180"
+    },
+    "most": {
+      "what": "seconds the whole run may take",
+      "default": "2100"
+    }
+  },
+  "out": "look.log: for each opening the shaders its folder held before and after, every flight with each frame over 25 ms, the longest steps of each named place with the scripts the browser names, and each place still out with who asked for it. opening_<n>.json holds the frames; a picture at the old car and one at the end. Exit 1 on a page error or a changed data folder of the user's own, 2 when the time is up, 5 when the game or the builder is open.",
+  "reset": "The program is closed and the hidden desktop goes with it. The browser folder and the data folder stay in the results folder, never the user's own.",
+  "notes": [
+    "Needs CONSONANCE_PUPPETEER. Queue it with heavy-run.js on the one-hidden-hub tree, for two hubs on one card spoil each other's frames.",
+    "making is the name of the last place begun, not proof of whose work a step was.", "A place's own time holds what else ran in it: read the script named beside a step before you blame the place.",
+    "A yard no shot shows loads its close version for a visitor only; the bench asks for it at the end."
+  ],
+  "variations": [
+    {
+      "id": "used-folder",
+      "what": "two openings, three flights each, every place awaited; the second one counts",
+      "set": {
+        "exe": "t180-track-builder.exe"
+      },
+      "job": "p-d765-hub-build-next-R_2026-12-27.md"
+    },
+    {
+      "id": "one-flight",
+      "what": "a new folder, one flight: how long the wait before the camera sets off is at a first opening",
+      "set": {
+        "exe": "t180-track-builder.exe",
+        "openings": "1",
+        "flights": "1",
+        "quiet": "30"
+      },
+      "job": "p-d765-hub-build-wait-R_2026-12-27.md"
+    },
+    {
+      "id": "one-place",
+      "what": "no flight, one named place",
+      "set": {
+        "exe": "t180-track-builder.exe",
+        "flights": "0",
+        "places": "breakers"
+      },
+      "job": "p-d971-landing-R_2026-12-27.md"
+    }
+  ]
+}

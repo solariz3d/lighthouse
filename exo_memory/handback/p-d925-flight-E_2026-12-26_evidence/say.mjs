@@ -1,0 +1,4 @@
+const I=(f)=>import('file:///C:/consonance-scratch/e-d803-farcars/app/home/world/'+f);const {hubSizes}=await I('hub/sizes.js'),{protosPlan}=await I('areas/protos/plan.js'),{createFlight,routeOf}=await I('areas/protos/flight.js');
+const S=hubSizes(14),P=protosPlan({edge:S.gate.r1,back:S.back.a,cars:3}),look=(f)=>{const d=f.target.map((v,a)=>v-f.pos[a]),l=Math.hypot(...d);return d.map(v=>v/l)};
+for(const i of [0,1,2,3,4,5,6]){const F=createFlight({S,P});for(const back of [0,1]){if(back)F.home(i);else F.to(i,1);let t=0,top=0,sw=0,when=0,w=null;const L=F.state().long;while(F.state().at!==(back?'hub':'there')&&t<60){const f=F.frame(1/60);t+=1/60;top=Math.max(top,F.state().speed);if(f){const l=look(f);if(w){const a=Math.acos(Math.min(1,l.reduce((q,v,k)=>q+v*w[k],0)))*57.3*60;if(a>sw){sw=a;when=t}}w=l}}
+console.log(back?'  back':'car '+i,L.toFixed(0)+' m',t.toFixed(2)+' s','most',top.toFixed(0)+' m/s','view',sw.toFixed(0)+' deg/s at',when.toFixed(1))}}

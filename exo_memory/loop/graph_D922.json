@@ -1,0 +1,59 @@
+{
+ "lap": "D922",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "75922085297ba76355f9e62b905f49c31986f764",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "replay",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d922_replay_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d922-replay-C_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "app/**/*.js",
+    "app/**/*.css",
+    "app/**/*.html",
+    "app/**/*.json",
+    "app/**/*.bin",
+    "test/**/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.js",
+    "src/**/*.js",
+    "src-tauri/src/**/*.rs"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

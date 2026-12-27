@@ -1,0 +1,33 @@
+{
+  "use_when": "You want to know what the hub does while he races: what it holds on the graphics card, whether it works behind the game, how long until he has it back.",
+  "words": ["the hub after a race, back from Assetto Corsa, loading screen when the game closes", "VRAM the hub holds, card memory before, during and after", "a stand-in race, press DRIVE without the game", "film of the way back to the hub", "graphics device lost, the driver restarted, a black stage", "hold the hub open behind the game for a while"],
+  "inputs": {
+    "checkouts": { "what": "the T-180 checkout, or several with commas, one after the other; your files are only read", "required": true, "like": "before,after" },
+    "free": { "what": "the races, with commas: for each, how many MB the page is told are free on the card (MB, or MB/<all of the card's MB>), or none: the question is not answered, as in a build without it", "default": "none" },
+    "race": { "what": "seconds a race lasts before the card is read; about 8 more go by with the reading", "default": "8" },
+    "after": { "what": "seconds the page is watched from the race's end; it must be back within them", "default": "10" },
+    "lose": { "what": "yes: the browser's graphics process is crashed during each race, as when the driver starts again; last: during the last one only", "values": ["yes", "last", "no"], "default": "no" },
+    "builder": { "what": "yes: after the races the track builder is opened over the hub and closed again. spoilt: then once more, and the hub is told that its world is of no more use, so a new one must come", "values": ["yes", "spoilt", "no"], "default": "no" },
+    "film": { "what": "yes: a silent film of each way back", "values": ["yes", "no"], "default": "no" },
+    "places": { "what": "all: the race begins once every far place stands. none: the hub without them, open in some 20 s", "values": ["all", "none"], "default": "all" },
+    "cars-from": { "what": "an Assetto Corsa folder: its T-180 cars, read only. Without it the page has made-up cars and no model for them, so the hub's own world does not open", "like": "game" },
+    "window": { "what": "the page's size", "default": "2560x1440" },
+    "settle-seconds": { "what": "the longest to wait for the far places", "default": "240" },
+    "rest": { "what": "seconds of quiet before the first reading", "default": "5" },
+    "query": { "what": "more for the page's address, after its question mark" }
+  },
+  "out": "The log: for the open hub, each race and each way back the MB on the card (Windows' own count for the browser's graphics process), the page's memory, how much the page worked during the race, seconds until the hub draws and until nothing lies over it, and whether it is the same world. <checkout>.json with all of it, a picture before and after each race, and the films. It ends in 1 when the hub does not come back or the page complains.",
+  "reset": "Nothing is kept: the browser and its folder go with the run.",
+  "notes": [
+    "The seconds count from the moment the page learns that the race is over. The program asks every 3 s, so up to 3 s come before that.",
+    "The browser is headless: what the packaged program does with a page behind a full-screen game is not shown here.",
+    "The MB are the browser's whole graphics process, with some 100 to 200 MB of its own.",
+    "It needs a slot of heavy-run, and none is asked for here."
+  ],
+  "variations": [
+    { "id": "before-and-after", "what": "one race in an old checkout and a new one", "set": { "checkouts": "before,after", "free": "11000", "cars-from": "game" }, "job": "p-d914-back-O_2026-12-26.md" },
+    { "id": "short-of-room", "what": "several races in one opening, the card said to be fuller in some", "set": { "checkouts": "worktree", "free": "11000,4000,none", "cars-from": "game" }, "job": "p-d914-back-O_2026-12-26.md" },
+    { "id": "lost-device", "what": "the graphics process dies during the race", "set": { "checkouts": "worktree", "free": "11000", "lose": "yes", "places": "none", "cars-from": "game" }, "job": "p-d914-back-O_2026-12-26.md" },
+    { "id": "race-then-builder", "what": "a race, one with the device lost, then the builder over the hub, and over one it has spoilt", "set": { "checkouts": "worktree", "free": "11000,11000", "lose": "last", "builder": "spoilt", "cars-from": "game" }, "job": "p-d959-join-A_2026-12-26.md" }
+  ]
+}

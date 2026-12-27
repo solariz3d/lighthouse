@@ -241,6 +241,9 @@ const ENTRY = {
   // Added 2026-12-24 (pane B's hook, landed by Harmonia) with bench-cue.js, in the same change as its install.ps1 entry. The CONSONANCE_DREAM guard is the
   // first statement after 'use strict', above `function main()` and the call site, which is the entry marker (`try { main(); }` under require.main).
   'bench-cue.js': 'try { main(); }',
+  // Added 2026-12-26 (D947, pane A) with test-gate.js (D927), which install.ps1 registers. The CONSONANCE_DREAM guard is at :17, above `function main()` and the call
+  // site, which is the entry marker (`try { main(); }` under require.main). Call site, not definition.
+  'test-gate.js': 'try { main(); }',
   // Added 2026-10-03 (D218) with reply-slot.js, in the same change as its install.ps1 entry. Call site, not definition, per this table's header.
   'reply-slot.js': 'try { main(); }',
   // Added 2026-09-06 with the ready stamp's two hooks (P-READY-SIGNAL), in the same change as

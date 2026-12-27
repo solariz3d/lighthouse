@@ -1,0 +1,53 @@
+{
+ "lap": "D898",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "d1fbd7032083cd05923d7742bfebd354efc23a66"
+ },
+ "nodes": [
+  {
+   "id": "anew",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d898_anew_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d898-anew-O_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "consonance/benches/**/*.js",
+    "consonance/benches/**/*.json",
+    "consonance/benches/**/*.md",
+    "consonance/benches/**/*.cjs",
+    "consonance/benches/**/*.mjs"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

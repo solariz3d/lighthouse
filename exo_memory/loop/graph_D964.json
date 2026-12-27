@@ -1,0 +1,36 @@
+{
+ "lap": "D964",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "6cb0dab9636a0b5a81e99981e395070b901bc4ce",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "houses",
+   "pane": "C",
+   "packet": "exo_memory/loop/packet_d964_houses_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d964-houses-C_2026-12-26.md",
+   "allow": [
+    "app/home/world/areas/town_streets/*.js",
+    "app/home/world/outside/town_line.js",
+    "app/home/world/areas/stops/parts.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/C.md",
+    "exo_memory/pinned/C.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
