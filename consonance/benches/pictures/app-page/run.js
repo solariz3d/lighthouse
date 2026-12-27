@@ -64,10 +64,30 @@ function carsOf(game, want) {
     const fd = fs.openSync(p, 'r'); try { const all = fs.fstatSync(fd).size, from = Number(q.get('from')), b = Buffer.alloc(16 + Math.max(0, Math.min(Number(q.get('len')), all - from))); Buffer.from('\0T180pc\0', 'latin1').copy(b); b.writeBigUInt64LE(BigInt(all), 8); fs.readSync(fd, b, 16, b.length - 16, from); return b; } finally { fs.closeSync(fd); } };
 }
 
-function serve(root, game, change = null) {   // change(url, bytes) -> bytes: a file as it is served, never on disk
+/** Runs in the hub's page before its own scripts: what its Content page asks for comes out of a written answer (contentOf), the rest from what was there. */
+function realContent() {
+  let demo = window.T180HomeDemo; const get = async (what, q = {}) => { const r = await fetch('/__content/' + what + '?' + new URLSearchParams(q)); if (!r.ok) throw new Error('refused: ' + JSON.stringify(q)); return r; };
+  const under = Object.getOwnPropertyDescriptor(window, 'T180HomeDemo');   // the game's cars, where they are asked for too
+  Object.defineProperty(window, 'T180HomeDemo', { configurable: true, get: () => demo, set: (make) => { if (under && under.set) { under.set(make); make = under.get(); } demo = (kind) => { const d = make(kind), was = d.invoke.bind(d); d.invoke = async (cmd, a) => {
+    if (cmd === 'home_scan') return { ...(await was(cmd, a)), tracks: await (await get('tracks')).json() }; if (cmd === 'content_list') return (await get('list')).json();
+    if (cmd === 'content_car' || cmd === 'content_track') return (await get(cmd.slice(8), { id: a.id })).json();
+    if (cmd === 'content_picture') return /[\\/]content[\\/](cars|tracks)[\\/]/.test(a.path) ? (await get('picture', { path: a.path })).arrayBuffer() : was(cmd, a); return was(cmd, a); }; return d; }; } });
+}
+/** The answers of the app's own reader (T-180 src-tauri/src/content.rs, its ignored test `probe` writes them): only the pictures named in them are served, read only, and nothing of a car whose folder ends in _d1. */
+function contentOf(file) {
+  let j; try { j = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { throw refuse(`content: ${file} is not the app's answers (${e.message})`); }
+  if (!j.list || !Array.isArray(j.cars) || !Array.isArray(j.tracks)) throw refuse(`content: ${file} has no list, cars and tracks`);
+  const mine = (c) => !/_d1$/i.test(c.id), cars = j.cars.filter(mine), may = new Set([...cars.flatMap((c) => c.skins), ...j.tracks.flatMap((t) => t.layouts)].flatMap((x) => [x.preview, x.livery, x.outline]).filter(Boolean));
+  const say = { list: { ...j.list, cars: j.list.cars.filter(mine) }, tracks: j.tracks.filter((t) => t.kind === 't180') };
+  return (what, q) => (say[what] ? JSON.stringify(say[what]) : what === 'picture' ? (may.has(q.get('path')) && fs.existsSync(q.get('path')) ? fs.readFileSync(q.get('path')) : null)
+    : what === 'car' || what === 'track' ? ((x) => (x ? JSON.stringify(x) : null))((what === 'car' ? cars : j.tracks).find((x) => x.id === q.get('id'))) : null);
+}
+
+function serve(root, game, change = null, content = null) {   // change(url, bytes) -> bytes: a file as it is served, never on disk
   const srv = http.createServer((q, s) => {
     let p; try { p = path.normalize(path.join(root, decodeURIComponent(q.url.split('?')[0]))); } catch (e) { s.writeHead(400); s.end(); return; }
     if (game && q.url.startsWith('/__game/')) { const u = new URL(q.url, 'http://x'), b = game(u.pathname.slice(8), u.searchParams); s.writeHead(b === null ? 403 : 200, { 'cache-control': 'no-store' }); s.end(b === null ? '' : b); return; }
+    if (content && q.url.startsWith('/__content/')) { const u = new URL(q.url, 'http://x'), b = content(u.pathname.slice(11), u.searchParams); s.writeHead(b === null ? 403 : 200, { 'cache-control': 'no-store' }); s.end(b === null ? '' : b); return; }
     if (!p.startsWith(root + path.sep)) { s.writeHead(403); s.end(); return; }
     fs.readFile(p, (e, b) => { if (e) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); s.end(change ? change(q.url.split('?')[0], b) : b); });
   });
@@ -82,6 +102,7 @@ async function visit({ browser, base, size, look, inputs, steps, out, pre, log }
     await page.setViewport({ width: size[0], height: size[1], deviceScaleFactor: 1 });
     if (inputs.saves === 'yes') await page.evaluateOnNewDocument(standIn);
     if (inputs.game) await page.evaluateOnNewDocument(gameCars);
+    if (inputs.content) await page.evaluateOnNewDocument(realContent);
     if (look) await page.evaluateOnNewDocument((v) => { try { localStorage.setItem('t180.settings.theme', JSON.stringify(v)); } catch (e) { /* a blank page has none */ } }, look);
     await page.goto(base + inputs.page.replace(/^\//, ''), { waitUntil: 'load' }); await page.evaluate(() => { document.title = 'zz-headless-test'; });
     for (const st of steps) {
@@ -117,8 +138,9 @@ async function run({ inputs, out, log }) {
   fs.mkdirSync(out, { recursive: true });
   let good = true;
   const game = inputs.game ? carsOf(inputs.game, new RegExp(inputs.cars || 't180', 'i')) : null;
+  const content = inputs.content ? contentOf(inputs.content) : null;
   for (const [pre, root] of trees) {
-    const srv = await serve(root, game); let browser = null;
+    const srv = await serve(root, game, null, content); let browser = null;
     try {
       browser = await launch(sizes[0]);
       for (const size of sizes) good = await visit({ browser, base: `http://127.0.0.1:${srv.address().port}/`, size, look: inputs.look, inputs, steps, out, pre, log }) && good;
@@ -126,4 +148,4 @@ async function run({ inputs, out, log }) {
   }
   return good ? 0 : 1;
 }
-module.exports = { run, stepsOf, sizesOf, serve, gameCars, carsOf, leftIn: () => [] };
+module.exports = { run, stepsOf, sizesOf, serve, gameCars, carsOf, contentOf, leftIn: () => [] };
