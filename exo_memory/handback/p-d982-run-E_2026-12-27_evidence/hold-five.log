@@ -1,0 +1,30 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+11:20:20
+   3.3 before it opens: processor 4 % busy, the card (use, MB, of) 0, 1127, 16303
+  13.2 the hub stands, 14 cars in the ring
+  48.2 places in and quiet for 4 s: {"n":48,"failed":0,"all":{"in":53,"of":53},"making":"visitors"}; the card 99, 5460, 16303
+  48.2 pictures and shapes {"texMB":928,"geoMB":78,"sharp":3,"cars":14,"widest":4096}
+  53.8 near, cars, still                      middle 2.8  p95 3.3  longest 4.1  over 25: 0 of 1448; 237 draws, 2.41 M tris; page 2.6 ms; world held; places 48>48 visitors; card 100, 5460, 16303
+  59.4 near, cars, turning                    middle 3.3  p95 4  longest 35.2  over 25: 4 of 1184; 524 draws, 5.61 M tris; page 3.1 ms; world look; places 48>48 visitors; card 100, 4775, 16303
+  59.4     late: 31 ms at 2.1 s, 31.5 ms at 2.2 s, 35.2 ms at 2.3 s, 34.5 ms at 2.3 s
+  66.0 near, NO cars (18 hidden), still       middle 1.4  p95 1.7  longest 5.9  over 25: 0 of 2747; 348 draws, 3.88 M tris; page 1.2 ms; world fill; places 48>48 visitors; card 99, 5477, 16303
+  71.6 near, NO cars, turning                 middle 2.5  p95 2.7  longest 4.4  over 25: 0 of 1631; 376 draws, 4.32 M tris; page 2.3 ms; world look; places 48>48 visitors; card 100, 4779, 16303
+  78.2 near, cars, still                      middle 2.9  p95 3.5  longest 35.8  over 25: 3 of 1364; 245 draws, 2.44 M tris; page 2.7 ms; world held; places 48>48 visitors; card 100, 5469, 16303
+  78.2     late: 35.8 ms at 3.3 s, 35.1 ms at 3.4 s, 32.5 ms at 3.4 s
+  83.8 near, cars, turning                    middle 3.3  p95 3.9  longest 6.6  over 25: 0 of 1194; 519 draws, 5.65 M tris; page 3.1 ms; world look; places 48>48 visitors; card 100, 4779, 16303
+  90.4 near, alone 1, still                   middle 2.7  p95 3.2  longest 3.9  over 25: 0 of 1538; 242 draws, 2.44 M tris; page 2.4 ms; world held; places 48>48 visitors; card 100, 5473, 16303
+  96.0 near, alone 1, turning                 middle 3.4  p95 4  longest 12.2  over 25: 0 of 1167; 525 draws, 5.64 M tris; page 3.1 ms; world look; places 48>48 visitors; card 100, 4787, 16303
+  96.0 beside it now: a second hidden hub opening and a run of tests, four at once
+ 110.5 near, a load beside it 1, still        middle 4.4  p95 9.5  longest 196.1  over 25: 11 of 715; 244 draws, 2.44 M tris; page 4 ms; world held; places 48>48 visitors; card 88, 7129, 16303
+ 110.6     late: 119.4 ms at 1.6 s, 196.1 ms at 2.1 s, 27.1 ms at 2.1 s, 52 ms at 2.1 s, 35.2 ms at 2.2 s, 25.9 ms at 2.3 s, 29.1 ms at 2.3 s, 28.8 ms at 2.4 s, 53.6 ms at 2.5 s, 36 ms at 2.5 s, 40.3 ms at 2.7 s
+ 117.2 near, a load beside it 1, turning      middle 4.4  p95 8.2  longest 16.1  over 25: 0 of 835; 522 draws, 5.66 M tris; page 4.2 ms; world look; places 48>48 visitors; card 95, 7167, 16303
+ 122.8 near, a load beside it 2, still        middle 3.3  p95 6.8  longest 39.3  over 25: 1 of 1064; 242 draws, 2.44 M tris; page 3.1 ms; world held; places 48>48 visitors; card 99, 7279, 16303
+ 122.8     late: 39.3 ms at 3.5 s
+ 128.5 near, a load beside it 2, turning      middle 3.5  p95 6.6  longest 34.6  over 25: 3 of 991; 524 draws, 5.64 M tris; page 3.2 ms; world look; places 48>48 visitors; card 99, 6730, 16303
+ 128.5     late: 25.3 ms at 3.2 s, 25.8 ms at 3.2 s, 34.6 ms at 3.4 s
+ 138.4 near, alone 1, still                   middle 2.4  p95 8.1  longest 35.7  over 25: 3 of 1387; 242 draws, 2.44 M tris; page 2.1 ms; world held; places 48>48 visitors; card 100, 5562, 16303
+ 138.4     late: 25.4 ms at 3.2 s, 35.7 ms at 3.3 s, 28.4 ms at 3.3 s
+ 144.0 near, alone 1, turning                 middle 3.3  p95 3.9  longest 9.9  over 25: 0 of 1195; 523 draws, 5.67 M tris; page 3.1 ms; world look; places 48>48 visitors; card 100, 4794, 16303
+ 144.0 near view: from [4.2,4.2] m
+ 144.0 page faults 2 | a car could not be read: not a file of the cars | error: Failed to load resource: the server responded with a status of 403 (Forbidden)
+five rc 0 11:22:44

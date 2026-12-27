@@ -571,3 +571,15 @@ test('main: a handoff file git cannot hash reads as not compared, never as equal
   assert.ok(find(lines, 'main', 'OWED', `${p}: not read`), JSON.stringify(lines));
   assert.ok(!lines.some((l) => /equal to origin\/main/.test(l.text)), JSON.stringify(lines));
 });
+
+test('output: a last run that moved nothing of what it had, twelve hours without one that worked, and a full drive are each OWED; a run that worked is OK', () => {
+  const dir = mkdtemp('handoff-check-'), now = Date.parse('2026-12-26T20:00:00Z'), at = (h) => new Date(now - h * 36e5).toISOString();
+  const read = (...rows) => { fs.writeFileSync(path.join(dir, 'janitor.jsonl'), rows.map((r) => JSON.stringify({ run: 'outputs', free_gb: 120, ...r })).join('\n') + '\n'); return hc.checkOutput(dir, { archive: 'Z:/a', now }); };
+  const good = { to_move: 3, moved: 3 };
+  assert.deepEqual(read({ at: at(1), ...good }).map((l) => l.state), ['OK']);
+  assert.ok(find(read({ at: at(4), ...good }, { at: at(1), to_move: 115, moved: 0, failed: 'none of 115 could be moved' }), 'output', 'OWED', 'none of 115'));
+  assert.ok(find(read({ at: at(13), ...good }, { at: at(1), stood_aside: 'a hold' }), 'output', 'OWED', '13 hours'));
+  assert.ok(find(read({ at: at(1), ...good, free_gb: 35 }), 'output', 'OWED', '35 GB'));
+  fs.rmSync(path.join(dir, 'janitor.jsonl')); assert.ok(find(hc.checkOutput(dir, { archive: 'Z:/a', now }), 'output', 'OWED', 'never'));
+  assert.deepEqual(hc.checkOutput(dir, { archive: null, now }).map((l) => l.state), ['OK'], 'a machine with no archive drive owes nothing');
+});

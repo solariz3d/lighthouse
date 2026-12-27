@@ -1,0 +1,29 @@
+{
+ "lap": "D965",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "4952afdebc16e108e3f243fd9783e05eef6d31ec"
+ },
+ "nodes": [
+  {
+   "id": "pictures",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d965_pictures_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d965-pictures-A_2026-12-26.md",
+   "allow": [
+    "exo_memory/handback/*.md",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

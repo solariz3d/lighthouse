@@ -6,7 +6,7 @@
  *     hub.errors     what the page complained of; hub.missing: files asked for and not there; hub.refused(): what the content policy turned away
  *     hub.served()   what the page was given: { files: { <path in the checkout>: sha1 as it lay on disk }, missing, twice: [given in two versions] }; the page's server tells it too, /__served
  *     hub.close()    ends the browser and the server
- *   ac: an Assetto Corsa folder, for its real T-180 cars in place of grey boxes (read only)
+ *   ac: an Assetto Corsa folder (or a copy kept of one, its cars in cars/), for its real T-180 cars in place of grey boxes (read only); protos: with the cars from before, marked as the app's own scan marks them
  *   hold: the cameras can be held still by window.__still (the stills); without it the page is served as it ships (the timings).
  *   before: a function handed the page while it is still blank, before the address opens, so a trace or a listener sees the opening from its first moment.
  *   patches: more changes to files as they are served, [{ id, file, from, to }]; hub.applied() names those whose line was found once and changed.
@@ -24,6 +24,7 @@ const zlib = require('zlib');
 const scratch = require('../../tools/scratch.js');
 const { refuse } = require('./tree.js');
 const A = require('./anew.js');
+const { shrinkDds } = require('./smallpic.js');
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
@@ -86,7 +87,7 @@ const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error('refused: '
 const invoke = async (cmd, args) => {
   if (${real} && cmd === 'home_scan') return { ...(await base.invoke(cmd, args)), ...(await (await get('/__real/cars')).json()) };
   if (${real} && cmd === 'world_car') return (await get('/__real/car?path=' + encodeURIComponent(args.path))).json();
-  if (${real} && cmd === 'world_read') return (await get('/__real/read?path=' + encodeURIComponent(args.path))).arrayBuffer();
+  if (${real} && cmd === 'world_read') return (await get('/__real/read?path=' + encodeURIComponent(args.path) + (args.maxSide ? '&side=' + args.maxSide : ''))).arrayBuffer();
   if (cmd === 'home_scan') { const d = await base.invoke(cmd, args), a = d.cars[0], own = () => d.cars.filter((c) => !/_active$/.test(c.id)).length; for (let k = 0; own() < NC; k++) d.cars.push({ ...a, id: 't180_car_x' + k, name: 'T-180, car X' + k }); return d; }
   if (cmd === 'world_car') return { kn5: args.path + '\\\\box.kn5', skins: {} };
   if (cmd === 'world_read') return (await fetch('/__car.kn5')).arrayBuffer();
@@ -103,24 +104,31 @@ home.scan().then(() => import('/app/home/world/world.js')).then(async () => {
 
 const isHub = (root) => fs.existsSync(path.join(root, 'app/home/world/world.js'));
 // ---- real cars, read only: every T-180 car of an Assetto Corsa folder, as the app reads them. Their names go nowhere. ----
-function realCars(ac) {
-  const dir = path.join(ac, 'content', 'cars'), PICT = ['.dds', '.png', '.jpg', '.jpeg'], ext = (f) => path.extname(f).toLowerCase(), low = (a, b) => a.toLowerCase().localeCompare(b.toLowerCase());
+function realCars(ac, protos = false) {
+  const inGame = path.join(ac, 'content', 'cars'), dir = fs.existsSync(inGame) ? inGame : path.join(ac, 'cars'), PICT = ['.dds', '.png', '.jpg', '.jpeg'], ext = (f) => path.extname(f).toLowerCase(), low = (a, b) => a.toLowerCase().localeCompare(b.toLowerCase());
   const subs = (d) => { try { return fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort(low); } catch (e) { if (e.code === 'ENOENT') return []; throw e; } };
   const isT180 = (id) => { if (/t180/i.test(id)) return true; const f = path.join(dir, id, 'ui', 'ui_car.json'); if (!fs.existsSync(f)) return false;
     try { const j = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); return /t-?180/i.test(String(j.name || '')) || (Array.isArray(j.tags) && j.tags.some((t) => /^t-?180$/i.test(String(t).trim()))); } catch (e) { if (e instanceof SyntaxError) return false; throw e; } };
+  // a car from before: "proto" a whole part of its folder's name, and the tag WRL (home.rs is_proto)
+  const isProto = (id) => { if (!protos || /t180/i.test(id) || !id.split('_').some((p) => p.toLowerCase() === 'proto')) return false; try { const j = JSON.parse(fs.readFileSync(path.join(dir, id, 'ui', 'ui_car.json'), 'utf8').replace(/^\uFEFF/, '')); return Array.isArray(j.tags) && j.tags.some((t) => /^wrl$/i.test(String(t).trim())); } catch (e) { if (e instanceof SyntaxError || e.code === 'ENOENT') return false; throw e; } };
+  // the car for beginners: "s125" in the same way (home.rs is_novice)
+  const isNovice = (id) => { if (!protos || /t180/i.test(id) || isProto(id) || !id.split('_').some((p) => p.toLowerCase() === 's125')) return false; try { const j = JSON.parse(fs.readFileSync(path.join(dir, id, 'ui', 'ui_car.json'), 'utf8').replace(/^\uFEFF/, '')); return Array.isArray(j.tags) && j.tags.some((t) => /^wrl$/i.test(String(t).trim())); } catch (e) { if (e instanceof SyntaxError || e.code === 'ENOENT') return false; throw e; } };
+  const nameOf = (id) => { try { return String(JSON.parse(fs.readFileSync(path.join(dir, id, 'ui', 'ui_car.json'), 'utf8').replace(/^\uFEFF/, '')).name || id); } catch (e) { if (e instanceof SyntaxError) return id; throw e; } };
   const body = (id) => fs.readdirSync(path.join(dir, id)).filter((f) => ext(f) === '.kn5' && f.toLowerCase() !== 'collider.kn5').sort();
   // (a folder whose name ends in _d1 is never opened, nor looked into to see what it is)
-  const ids = subs(dir).filter((id) => !/_d1$/i.test(id)).filter(isT180).filter((id) => body(id).length === 1), read = new Set();
-  const cars = ids.map((id) => ({ id, path: path.join(dir, id), name: id, brand: 'T-180', matched: ['id'], skins: subs(path.join(dir, id, 'skins')).map((s) => ({ id: s, name: s, preview: null, livery: null })) }));
-  const files = (p) => { const car = cars.find((c) => c.path === path.resolve(p)); if (!car) throw refuse('not one of the cars'); const r = { kn5: path.join(car.path, body(car.id)[0]), skins: {} };
+  const ids = subs(dir).filter((id) => !/_d1$/i.test(id)).filter((id) => isProto(id) || isNovice(id) || isT180(id)).filter((id) => body(id).length === 1), read = new Set();
+  const cars = ids.map((id) => ({ id, path: path.join(dir, id), name: isProto(id) || isNovice(id) ? nameOf(id) : id, brand: 'T-180', matched: ['id'], proto: isProto(id), novice: isNovice(id), skins: subs(path.join(dir, id, 'skins')).map((s) => ({ id: s, name: s, preview: null, livery: null })) }));
+  const lies = (p) => { const x = path.resolve(p), k = path.relative(inGame, x); return dir === inGame || k.startsWith('..') || path.isAbsolute(k) ? x : path.join(dir, k); };   // the hub asks by the game's own folders; in a copy kept the cars lie elsewhere
+  const files = (p) => { const car = cars.find((c) => c.path === lies(p)); if (!car) throw refuse('not one of the cars'); const r = { kn5: path.join(car.path, body(car.id)[0]), skins: {} };
     for (const s of car.skins) { const d = path.join(car.path, 'skins', s.id); r.skins[s.id] = fs.readdirSync(d).filter((f) => PICT.includes(ext(f))).sort().map((f) => path.join(d, f)); }
+    [path.join(car.path, 'extension', 'car_coordinates.lua'), path.join(car.path, 'ui', 'ui_car.json')].filter((x) => fs.existsSync(x)).forEach((x) => read.add(x));   // the two texts the app lets the hub read
     [r.kn5, ...Object.values(r.skins).flat()].forEach((f) => read.add(f)); return r; };
-  return { cars, files, bytes: (p) => { const f = path.resolve(p); if (!read.has(f)) throw refuse('not a file of the cars'); return fs.readFileSync(f); } };
+  return { cars, files, bytes: (p) => { const f = lies(p); if (!read.has(f)) throw refuse('not a file of the cars'); return fs.readFileSync(f); } };
 }
 
-async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900], scale = 1, date, hold = false, still = true, inject = '', flags = [], before = null, patches = [], port = 0, anew = false, rush = false, log = () => {} }) {   // port: 0 any free one. What a browser keeps (files, shaders) it keeps for one address, so a second opening that is to find it needs the first one's (hub.port)
+async function openHub({ root, ac = '', protos = false, cars = 14, carDraws = 1, px = [1600, 900], scale = 1, date, hold = false, still = true, inject = '', flags = [], before = null, patches = [], port = 0, anew = false, rush = false, log = () => {} }) {   // port: 0 any free one. What a browser keeps (files, shaders) it keeps for one address, so a second opening that is to find it needs the first one's (hub.port)
   if (!isHub(root)) throw refuse(root + ' is not a T-180 checkout: no app/home/world there');
-  const errors = [], missing = [], faults = [], applied = new Set(), car = boxCar(root, carDraws), real = ac ? realCars(ac) : null;
+  const errors = [], missing = [], faults = [], applied = new Set(), car = boxCar(root, carDraws), real = ac ? realCars(ac, protos) : null;
   if (anew) patches = [...patches, ...A.PATCHES]; const versions = new Map(); let version = 0;
   const files = {}, twice = new Set(), gave = (rel, b) => { const f = rel.replace(/\\/g, '/'), sha = crypto.createHash('sha1').update(b).digest('hex'); if (files[f] && files[f] !== sha) twice.add(f); files[f] = sha; }, served = () => ({ files, missing: missing.map((u) => u.replace(/^\//, '')), twice: [...twice] });
   for (const f of ['src/export/kn5write.js', 'src-tauri/tauri.conf.json']) { const p = path.join(root, f); if (fs.existsSync(p)) gave(f, fs.readFileSync(p)); }   // read here and not asked for by the page
@@ -130,8 +138,8 @@ async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900
     const url = decodeURIComponent(q.url.split('?')[0]), send = (c, t, b) => { s.writeHead(c, { 'content-type': t, 'cache-control': 'no-store' }); s.end(b); };
     if (url === '/__page.html') { if (csp) s.setHeader('content-security-policy', csp); return send(200, 'text/html', PAGE); }
     if (url === '/__page.js') return send(200, 'text/javascript', pageJs(cars, !!real, rush));
-    if (url.startsWith('/__real/') && real) { const f = new URL(q.url, 'http://x').searchParams.get('path');
-      try { return url === '/__real/cars' ? send(200, 'application/json', JSON.stringify({ ac_root: ac, cars: real.cars })) : url === '/__real/car' ? send(200, 'application/json', JSON.stringify(real.files(f))) : send(200, 'application/octet-stream', real.bytes(f)); } catch (e) { errors.push('a car could not be read: ' + e.message); return send(403, 'text/plain', ''); } }
+    if (url.startsWith('/__real/') && real) { const ask = new URL(q.url, 'http://x').searchParams, f = ask.get('path'), side = Number(ask.get('side') || 0);   // side: a car not chosen wears small pictures, by the app's own rule
+      try { return url === '/__real/cars' ? send(200, 'application/json', JSON.stringify({ ac_root: ac, cars: real.cars })) : url === '/__real/car' ? send(200, 'application/json', JSON.stringify(real.files(f))) : send(200, 'application/octet-stream', ((b) => (side ? shrinkDds(b, side) : b))(real.bytes(f))); } catch (e) { errors.push('a car could not be read: ' + e.message); return send(403, 'text/plain', ''); } }
     if (url === '/__served') return send(200, 'application/json', JSON.stringify(served()));
     // files that are to be read again: each gets a new address, and what was given of them before is forgotten
     if (url === '/__anew' && anew && q.method === 'POST') { let t = ''; q.on('data', (d) => { t += d; }).on('end', () => { try { const { again = [], forget = [] } = JSON.parse(t); version++; for (const f of again) versions.set(f, version); for (const f of [...again, ...forget]) { delete files[f]; twice.delete(f); } send(200, 'application/json', JSON.stringify(Object.fromEntries(versions))); } catch (e) { send(400, 'text/plain', String(e.message)); } }); return; }
@@ -165,4 +173,4 @@ async function openHub({ root, ac = '', cars = 14, carDraws = 1, px = [1600, 900
     return { page, browser, world, port: srv.address().port, errors, missing, close, served: async () => served(), applied: () => [...applied], refused: () => page.evaluate(() => window.__refused || []) };
   } catch (e) { await close(); throw e; }
 }
-module.exports = { openHub, isHub, launch, puppeteer: findPuppeteer, boxCar, FRAME };
+module.exports = { realCars, openHub, isHub, launch, puppeteer: findPuppeteer, boxCar, FRAME };

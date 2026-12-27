@@ -1,0 +1,55 @@
+{
+ "lap": "D950",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "07bb683a013c24b79a593524e83e6957075d29dd",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "marks",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d950_marks_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d950-marks-O_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "src/export/**/*.js",
+    "app/**/*.js",
+    "test/**/*.js",
+    "test/**/*.json",
+    "tools/**/*.js",
+    "tools/**/*.cjs"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

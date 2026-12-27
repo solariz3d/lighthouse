@@ -336,9 +336,18 @@ the answer to a specific failure, and the comment above the function usually nam
   `consonance/GATES.md` §1). A full-path item also matches a cd-relative read in the same command (`cdRelativeMatch`, `splitTop`,
   `cdTarget`: L316's class 1, which the reply slot had first; D745). Ledger `<data>/sources-gate.jsonl`; registration
   `dev/shell/install.ps1` (`-Only sources-gate.js`).
+- `consonance/tools/heavy-run-line.test.js` (D923): the line before the slots, with real processes: twelve runs in four checkouts at once, never two in
+  one and never three at work; a killed waiter; a run that slips in as a timing puts its hold up. The line itself is in `heavy-run.js`
+  (`consonance/GATES.md`, "The heavy-run lock").
 - `consonance/tools/heavy-run.js` and `heavy-run.test.js` (L098): one heavy runner per tree (`consonance/GATES.md`, "The heavy-run
   lock"). Since D745 `--run` writes the pid it starts and when into its own lock (`recordStarted`), and a lock whose holder is gone stays
   held while that work, or a child of it created after it began, still runs, or when that cannot be read (`startedWork`; fails closed).
+- `consonance/tools/heavy-run-line.test.js` (D923): the line before the slots, with real processes: first come, first served, a timing that
+  waits without a hold, `--on` checkouts, the `--short` lane, and the file from before the line beside this one.
+- `consonance/tools/heavy-run-log.js` and `heavy-run-log.test.js` (D927): one line for each run in `<data>/heavy-run.jsonl`, and the count
+  `heavy-run.js --drift` prints. Whose piece a run is for comes from `consonance/hooks/piece.js`: the seat's live graph node, its packet and tier.
+  The size of a piece is `refusal` there, with `heavy-run-size.test.js`; `consonance/hooks/test-gate.js` and `test-gate.test.js` hold a
+  builder's plain test run by the same finder.
 - `dev/shell/lib/here.js` and `consonance/hooks/here.js` (L401): the one place the hooks ask for the data folder, the settings, the
   machine and the room. `consonance/hooks/here.js` is the checkout's door to it, one line, so a hook run from a checkout finds it at
   the name it has once installed; the installer puts the one source in `shell\`, `shell\hooks\` and `shell\lib\`. Tests:
@@ -381,6 +390,10 @@ the answer to a specific failure, and the comment above the function usually nam
   `lib/fixture.js` is the tiny project their examples run on.
 - `consonance/benches/lib/tree.test.js` (D762): a bench started from a git hook, or with a link in its station, leaves the caller's checkout
   alone.
+- `consonance/benches/lib/anew.js` (D980): which files of an open world changed, and putting only those in anew.
+- `consonance/benches/lib/anew.test.js` (D980): its tests.
+- `consonance/benches/lib/standing.js` (D980): one hidden world for a checkout that stays open between looks.
+- `consonance/benches/lib/standing.test.js` (D980): its tests.
 - `consonance/benches/world/clean-joints/run.js` (D825): parts that are not clean: finds, sorts into kinds, groups, tells and draws them. `bench.json`: its card.
 - `consonance/benches/world/clean-joints/parts.js` (D825): triangles taken apart into parts, and what two parts do to each other; pure.
 - `consonance/benches/world/clean-joints/open.js` (D825): a model file, a place, the hub, its bays or the roadside as triangles in node, each with the file that made it.
@@ -399,12 +412,21 @@ the answer to a specific failure, and the comment above the function usually nam
   was doing.
 - `consonance/benches/world/frame-times/felt.js` (D765): the hub's first minutes under a hand, every frame, causes taken away singly.
 - `consonance/benches/world/frame-times/felt.test.js` (D765): its arithmetic, no browser.
+- `consonance/benches/world/frame-times/slowwhat.js` (D962): what the slow frames of a shot are: each frame beside the card's own clock, the draws from records by turns, a profile by turn.
+- `consonance/benches/world/frame-times/close.js`: close at a car, what a frame costs: with and without the cars, their glass, their picture in the floor, the others, by turns in one opening; every car of the ring; a load of ours beside it.
+- `consonance/benches/lib/smallpic.js`: the app's own rule for a car's small pictures, for a bench that serves cars to the hub.
+- `consonance/benches/lib/smallpic.test.js`: a stored level is cut out, a plain picture averaged, the rest left as it is.
 - `consonance/benches/world/frame-times/shots.js` (D832): every idle shot timed by itself, by name, with its three lanes; the last one also beside our own work.
 - `consonance/benches/world/frame-times/shots.test.js` (D832): its sums, and how it reads the viewer's line.
 - `consonance/benches/world/frame-times/surfaces.js` (D850): a list for `tour.js --tries`: each large surface of the hub in flat paint by turns, fewer pixels, and nothing drawn: which one the card's time goes to.
+- `consonance/benches/world/film/acts.js` (D925): `actsOf`, `runActs`: the hub's own camera filmed while something is asked of the world at given seconds.
+- `consonance/benches/world/there-and-back/run.js` (D914): the hub through a race that a stand-in plays: how long until it is there again, and what it holds on the card meanwhile. `bench.json` its card, `check.test.js` its check.
 - `consonance/benches/world/green-jump/bench.json` (L403): the card: does one plant change in one frame as the camera draws away. `run.js`: the
   flight and its figures, one plant at a time.
 - `consonance/benches/world/green-jump/check.test.js` (L403): its check on the stand-in hub.
+- `consonance/benches/world/on-off/bench.json` (L765): the card: a part of the hub switched on and off in one opening, is it the same picture and what does the page save.
+- `consonance/benches/world/on-off/run.js` (L765): `onOff`: frames flown with the part on, then one stopped moment drawn on, off, off again and with a fault planted; the page timed by turns; `--profile` by function.
+- `consonance/benches/world/on-off/check.test.js` (L765): its check on a stand-in hub, one test for each variation.
 - `consonance/benches/world/map-stills/standin.js` (L403): the made-up car the stills are taken of.
 - `consonance/benches/world/map-stills/same.js` (L404): two checkouts, the same views, pixel for pixel: the held clock, the flight, the arithmetic,
   the kept pictures.

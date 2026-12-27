@@ -1,0 +1,39 @@
+turn 240 degrees; 1939 pieces 21.99 M
+  2.59 M  172 hub.kn5  lod 600-20000  <5000
+  1.61 M  140 place_circuit.kn5  lod 900-20000  far
+  0.92 M   26 place_well.kn5  lod 125-20000  far
+  0.72 M   37 place_solarfarm.kn5  lod 713-20000  far
+  0.62 M   25 place_lines.kn5  lod 0-20000  <5000
+  0.45 M   27 place_farms.kn5  lod 760-20000  <1000
+BY FILE
+  7.39 M  543 place_farms.kn5
+  2.59 M  172 hub.kn5
+  1.61 M  140 place_circuit.kn5
+  1.36 M  107 land_2.kn5
+  1.06 M  109 land_0.kn5
+  0.93 M   53 place_solarfarm.kn5
+  0.92 M   26 place_well.kn5
+  0.86 M   57 land_5.kn5
+  0.85 M   38 place_lines.kn5
+  0.83 M   39 place_dam.kn5
+  0.56 M   50 land_1.kn5
+  0.49 M  105 roads.kn5
+  0.38 M   19 place_cave.kn5
+  0.33 M   35 land_4.kn5
+place_farms 1.96 160 in near look_leaf <800
+place_farms 1.83 159 in near look_leaf <1600
+place_farms 0.90 49 in near look_painted <800
+place_farms 0.64 37 in near look_painted <1600
+place_farms 0.47 42 in near look_timber <800
+place_farms 0.38 35 in near look_timber <1600
+place_farms 0.24 13 in far look_leaf <1600
+place_farms 0.21 8 in near look_sandstone <800
+place_farms 0.16 7 in near look_concrete <800
+place_farms 0.09 2 in far look_leaf <800
+place_farms 0.08 5 in far look_painted <1600
+place_farms 0.07 3 in near look_sand <800
+place_farms 0.07 3 in near look_concrete <1600
+place_farms 0.06 2 in near look_steel <800
+place_farms 0.05 2 in near look_sandstone <1600
+place_farms 0.04 1 in near look_adobe <800
+past 2.5 km: 12.08 M 1132 pieces

@@ -1,0 +1,30 @@
+  hub                            | 16       | middle 2.7 p95 3.8 p99 4.5, 1056 frames | the card's pictures end: middle 2.7 p95 3.6 p99 3.83, its work 2.22 (1114) | beat every 50 (0.52, 6.58)
+      slow n 103 ms 3.93 render 3.39 wait 0.02 submit 0.07 list 1.56 plain 13.17 written 0 sent 56.91 calls 18.94 kb 0 write NaN card 7.97 cleared 0.06
+      rest n 953 ms 2.73 render 2.42 wait 0.01 submit 0.07 list 1.29 plain 13.24 written 0 sent 56.93 calls 18.78 kb 0 write NaN card 4.83 cleared 0
+  hub                            | 23       | middle 2.7 p95 4.1 p99 5.4, 1063 frames | the card's pictures end: middle 2.71 p95 3.61 p99 4, its work 2.22 (425) | beat every 23 (0.76, 12.97)
+      slow n 134 ms 4.21 render 3.73 wait 0.02 submit 0.08 list 1.99 plain 10.13 written 0 sent 57.71 calls 16.16 kb 0 write NaN card 2.4 cleared 0.01
+      rest n 929 ms 2.63 render 2.32 wait 0.01 submit 0.06 list 1.33 plain 10.44 written 0 sent 57.43 calls 16.67 kb 0 write NaN card 4.61 cleared 0.01
+  hub                            | none     | middle 2.7 p95 3.7 p99 4.4, 1201 frames | the card's pictures end: middle 2.65 p95 3.54 p99 3.73, its work 2.16 (180) | beat every 50 (0.5, 7.69)
+      slow n 94 ms 3.95 render 3.37 wait 0.03 submit 0.09 list 2.32 plain 4 written 0 sent 61 calls 15.04 kb 0 write NaN card 2.01 cleared 0.04
+      rest n 1107 ms 2.68 render 2.37 wait 0.01 submit 0.06 list 1.45 plain 4 written 0 sent 61 calls 15.11 kb 0 write NaN card 2.18 cleared 0
+  hub                            | off      | middle 2.7 p95 3.7 p99 4.6, 1081 frames | the card's pictures end: middle 2.67 p95 3.63 p99 3.78, its work 2.19 (1077) | beat every 50 (0.43, 6.16)
+      slow n 81 ms 4.03 render 3.53 wait 0.01 submit 0.08 list 0 plain 4 written 0 sent 61 calls 15 kb 0 write NaN card 2.4 cleared 0.07
+      rest n 1000 ms 2.69 render 2.43 wait 0.01 submit 0.06 list 0 plain 4 written 0 sent 61 calls 15 kb 0 write NaN card 2.32 cleared 0
+  hub                            | 16       | middle 2.7 p95 3.8 p99 4.4, 1061 frames | the card's pictures end: middle 2.69 p95 3.56 p99 3.83, its work 2.21 (1011) | beat every 50 (0.52, 6.74)
+      slow n 100 ms 3.93 render 3.42 wait 0.02 submit 0.07 list 1.53 plain 13.36 written 0 sent 57.25 calls 19 kb 0 write NaN card 8.47 cleared 0.03
+      rest n 961 ms 2.72 render 2.42 wait 0.01 submit 0.07 list 1.27 plain 13.24 written 0 sent 57.18 calls 19.17 kb 0 write NaN card 4.6 cleared 0.01
+  up the drive, through the Ring | 16       | middle 4.4 p95 6.2 p99 9.9, 495 frames | the card's pictures end: middle 4.44 p95 5.43 p99 5.65, its work 4.43 (205) | beat every 16 (0.35, 4.69)
+      slow n 50 ms 7.41 render 7.04 wait 0.01 submit 0.06 list 5.05 plain 24.06 written 0 sent 34.14 calls 32.56 kb 0 write NaN card 4.36 cleared 0.02
+      rest n 445 ms 4.25 render 3.89 wait 0.01 submit 0.07 list 2.46 plain 23.38 written 0 sent 32.87 calls 32.6 kb 0 write NaN card 7.28 cleared 0.01
+  up the drive, through the Ring | 23       | middle 4.5 p95 7.6 p99 9.9, 492 frames | the card's pictures end: middle 4.58 p95 5.55 p99 5.78, its work 4.56 (208) | beat every 23 (0.43, 4.74)
+      slow n 53 ms 7.93 render 7.48 wait 0.01 submit 0.07 list 4.47 plain 16.94 written 0 sent 34.7 calls 30.87 kb 0 write NaN card 4.46 cleared 0
+      rest n 439 ms 4.17 render 3.82 wait 0.01 submit 0.07 list 2.54 plain 17.87 written 0 sent 33.54 calls 30.93 kb 0 write NaN card 7.77 cleared 0.01
+  up the drive, through the Ring | none     | middle 4.4 p95 6.1 p99 10.5, 499 frames | the card's pictures end: middle 4.42 p95 5.57 p99 5.78, its work 4.36 (69) | beat every 44 (0.36, 3.74)
+      slow n 36 ms 7.91 render 7.47 wait 0 submit 0.09 list 5.37 plain 5 written 0 sent 36.67 calls 26.78 kb 0 write NaN card 4.65 cleared 0.06
+      rest n 463 ms 4.32 render 3.94 wait 0.01 submit 0.07 list 2.58 plain 5 written 0 sent 35.08 calls 26.74 kb 0 write NaN card 4.49 cleared 0
+  up the drive, through the Ring | off      | middle 4.5 p95 6.3 p99 7.8, 546 frames | the card's pictures end: middle 4.54 p95 5.52 p99 5.75, its work 4.52 (542) | beat every 52 (0.45, 4.36)
+      slow n 47 ms 6.78 render 6.26 wait 0.02 submit 0.08 list 0 plain 5 written 0 sent 35 calls 28 kb 0 write NaN card 4.67 cleared 0.02
+      rest n 499 ms 4.41 render 4.08 wait 0.02 submit 0.06 list 0 plain 5 written 0 sent 35 calls 28 kb 0 write NaN card 4.57 cleared 0.01
+  up the drive, through the Ring | 16       | middle 4.5 p95 7 p99 9.7, 494 frames | the card's pictures end: middle 4.56 p95 5.45 p99 5.67, its work 4.55 (283) | beat every 16 (0.32, 5.13)
+      slow n 38 ms 8.39 render 7.99 wait 0.01 submit 0.09 list 5.09 plain 23 written 0 sent 34.29 calls 32.47 kb 0 write NaN card 4.69 cleared 0
+      rest n 456 ms 4.25 render 3.9 wait 0.01 submit 0.07 list 2.64 plain 23.46 written 0 sent 32.89 calls 32.71 kb 0 write NaN card 8 cleared 0.01

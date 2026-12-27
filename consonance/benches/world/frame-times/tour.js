@@ -116,7 +116,7 @@ async function linesOf(root, roadsFrom = root) {
 }
 
 // ---- in the page ----
-const FILE = '/world/world.js', TOLD = 'fr.tick = t1 - t0; tellFrame();', PATCH = [{ id: 'told', file: FILE, from: TOLD, to: TOLD + ' if (window.__told) window.__told(fr);' }, { id: 'plant', file: FILE, from: 'const t0 = performance.now(); tick(dt); const t1', to: 'const t0 = performance.now(); if (window.__plant) while (performance.now() - t0 < window.__plant); tick(dt); const t1' },
+const FILE = '/world/world.js', TOLD = 'fr.tick = t1 - t0; tellFrame();', PATCH = [{ id: 'told', file: FILE, from: TOLD, to: TOLD + ' if (window.__told) window.__told(fr);' }, { id: 'plant', file: FILE, from: 'const t0 = performance.now(); tick(dt', to: 'const t0 = performance.now(); if (window.__plant) while (performance.now() - t0 < window.__plant); tick(dt' },
   { id: 'spans', file: '/vendor/three/build/three.webgpu.js', from: 'const duration = Number( endTime - startTime ) / 1e6;', to: 'const duration = Number( endTime - startTime ) / 1e6; if ( window.__spans ) window.__spans.push( [ Number( startTime ) / 1e6, Number( endTime ) / 1e6, frame ] );' }];
 // THE CARD'S OWN TIME A FRAME. Its passes overlap when frames queue up, so their lengths added together can be longer than the frame itself: what counts is the time in
 // which the card had any pass at all, each moment once. spans: [[start, end, frame], ...] in ms

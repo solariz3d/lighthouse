@@ -1,0 +1,2 @@
+{"what":"a second hidden hub opening","run":"node","args":["C:/consonance-scratch/e-d982-out/loadhub.cjs"],"cwd":"C:/consonance-scratch/e-d982-out"}
+{"what":"a run of tests, four at once","run":"node","args":["--test","--test-concurrency=4","app/test/world-[a-q]*.test.js"],"cwd":"C:/consonance-scratch/e-d797-seams"}

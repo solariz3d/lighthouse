@@ -1,0 +1,13 @@
+frame-times --memory yes, T-180 6cb0dab9 (r-d959-join), 1600x900, hidden, the installed cars not read (403), RTX 5080. MB.
+the hub open and whole: the page on the card buffer 765, picture 814, target 1513; private memory of the processes browser 47, page 3424, card 6012, other 32
+at solartower-close: the page on the card buffer 774, picture 814, target 1513; private memory of the processes browser 49, page 3356, card 6062, other 32
+at solarfarm-close: the page on the card buffer 783, picture 814, target 1513; private memory of the processes browser 48, page 3390, card 6075, other 32
+at nuclear-close: the page on the card buffer 796, picture 814, target 1513; private memory of the processes browser 48, page 3449, card 6096, other 32
+at base-close: the page on the card buffer 812, picture 814, target 1534; private memory of the processes browser 48, page 3481, card 6166, other 32
+at cave-close: the page on the card buffer 863, picture 817, target 1566; private memory of the processes browser 50, page 3554, card 6463, other 32
+at dam-close: the page on the card buffer 874, picture 817, target 1566; private memory of the processes browser 49, page 3552, card 6545, other 32
+at cliffs-close: the page on the card buffer 941, picture 817, target 1566; private memory of the processes browser 48, page 3663, card 6702, other 32
+at farms-close: the page on the card buffer 942, picture 817, target 1566; private memory of the processes browser 48, page 3668, card 6709, other 32
+at grandstand-close: the page on the card buffer 963, picture 817, target 1586; private memory of the processes browser 50, page 3708, card 6647, other 32
+back at the hub, after 9 places: the page on the card buffer 963, picture 817, target 1586; private memory of the processes browser 47, page 3709, card 6649, other 32
+nvidia-smi memory.used MiB (whole machine, other seats beside it): first 2026/12/26 22:53:11.755, 1248, last 2026/12/26 22:55:33.640, 4987

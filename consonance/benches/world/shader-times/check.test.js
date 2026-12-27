@@ -1,0 +1,11 @@
+'use strict';
+// Which pipelines are taken, and that a round's text is one no store has. No browser.
+const { test } = require('node:test'), assert = require('node:assert'), { chosen, anew, without } = require('./run.js');
+const F = (w) => `fn main() {\n\toutput.color = vec4<f32>( ${w} );\n\treturn output;\n}`, pipe = (label, f, ms, to = 100 + ms) => ({ label: 'renderPipeline_' + label, v: 0, f, state: '{}', from: 100, to });
+const record = { opened: 50, texts: ['v', F('leaf()'), F('steel()'), F('rock()')], pipes: [pipe('leaf_1', 1, 10), pipe('steel_2', 2, 90), pipe('rock_3', 3, 40), pipe('rock_4', 3, 30), pipe('shadow_5', null, 99), pipe('late_6', 1, 0, null)] };
+test('the-longest: the slowest first, a text once, and neither one without a fragment nor one that never ended', () => { assert.deepStrictEqual(chosen(record).map((p) => p.label), ['steel_2', 'rock_3', 'leaf_1']); assert.strictEqual(chosen(record, { top: 1 }).length, 1); });
+test('before-and-after: picked by a word of the label or of the text', () => { assert.deepStrictEqual(chosen(record, { pick: 'leaf|rock()' }).map((p) => p.label), ['rock_3', 'leaf_1']); assert.strictEqual(chosen(record, { pick: 'none' }).length, 0); });
+test('anew: each round another text, the same but for one number before its end; a text without that end is not touched', () => { const a = anew(F('1.0'), 1), b = anew(F('1.0'), 2); assert.notStrictEqual(a, b); assert.match(a, /output\.color = output\.color \* 1\.0000010;\n\treturn output;/); assert.strictEqual(anew('fn main() {}', 1), null); });
+test('what-costs: each function gives nought and each long branch and loop is empty, main and short branches stay', () => {
+  const code = ['fn two( x : f32 ) -> f32 {', 'return x;', '}', 'fn main() -> O {', 'if ( a ) {', ...Array(9).fill('b = two( 1.0 );'), '}', 'for ( var i = 0; i < 3; i ++ ) {', ...Array(9).fill('c = 1.0;'), '}', 'if ( short ) {', 'd = 1.0;', '}', 'return output;', '}'].join('\n'), w = without(code);
+  assert.deepStrictEqual(w.map((p) => p.part.slice(0, 12)), ['function two', 'if ( a ) {', 'for ( var i ']); assert.match(w[0].code, /return f32\(\);/); assert.ok(!w[1].code.includes('b = two')); assert.ok(w[1].code.includes('c = 1.0')); assert.ok(!w[2].code.includes('for (')); assert.ok(w[2].code.includes('d = 1.0')); });

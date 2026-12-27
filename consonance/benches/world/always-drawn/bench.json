@@ -1,0 +1,31 @@
+{
+  "use_when": "Something of the hub blinks or is gone while the eye rests: says by name what was in the picture and is then drawn by nobody, in every frame.",
+  "words": [
+    "fountains, steam or glass that vanish when the camera stands still",
+    "what blinks in the hub, by name and for how long",
+    "is anything missing from the held or replayed picture",
+    "is every see-through thing drawn in every frame"
+  ],
+  "inputs": {
+    "checkout": { "what": "the T-180 checkout to open", "required": true, "like": "after" },
+    "patch": { "what": "a JSON file [{ id, file, from, to }]: lines changed as they are served, to put a fault back or take a mend out; each must be found once", "default": "" },
+    "openings": { "what": "how many openings in one browser folder: the first with nothing kept, later ones with what it left", "default": "2" },
+    "seconds": { "what": "how long each opening is watched from the moment the hub shows", "default": "72" },
+    "turn": { "what": "seconds the eye turns before each rest; 0: it is never touched and rests from the start", "default": "8" },
+    "rest": { "what": "seconds of each rest", "default": "8" },
+    "aim": { "what": "the name of a mesh the eye is turned to before each rest, and whose every frame is counted", "default": "" },
+    "aside": { "what": "radians the aimed thing stands to the right of the middle, so that a car in the middle does not hide it", "default": "0" },
+    "replay": { "what": "on, or off: with the drawing from records switched off, as a control", "default": "on" },
+    "window": { "what": "the page's size", "default": "1600x900" },
+    "clock": { "what": "the date and time the hub sees", "default": "2026-12-26T12:00:00" },
+    "top": { "what": "how many missing things are named for each rest", "default": "12" }
+  },
+  "out": "For each rest: its frames, how many were held, draws played from records in the middle sampled frame, and by name each thing that went missing, in how many frames and the longest run of them. In the results folder: drawn.txt and a picture of each rest. Exit 1 if a thing went missing, no frame was held, or the page complained.",
+  "reset": "Nothing is left in the station; the browser, its folder and the server go with the run. The checkout is never written.",
+  "notes": ["A thing culled from the scene itself while the eye rests is told too: run the same with --replay off, and what is told in both is not the replay's doing.", "It counts what is handed to the card, not what is seen: look at the pictures too."],
+  "variations": [
+    { "id": "as-built", "what": "the build as it is, first and second opening", "set": { "checkout": "after" }, "job": "p-d922-replay-C_2026-12-26.md" },
+    { "id": "one-thing", "what": "one named thing in every frame of each rest", "set": { "checkout": "after", "aim": "ring-jets-out", "aside": "-0.4" }, "job": "p-d922-replay-C_2026-12-26.md" },
+    { "id": "fault-back", "what": "the same build with a fault put back by a patch, to see that the bench finds it", "set": { "checkout": "after", "patch": "fault.json" }, "job": "p-d922-replay-C_2026-12-26.md" }
+  ]
+}

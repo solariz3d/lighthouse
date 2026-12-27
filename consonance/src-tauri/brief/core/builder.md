@@ -13,11 +13,11 @@ Build the piece your packet names, check it at the packet's tier, and hand it ba
 ## Verbs, and who you ring
 - `post_board`, `read_board`, `raise_pull`. Never a `chair_*` verb.
 - Your one way back is `hand_on`, with your hand-back's path, never the finding in prose. Every lap has a graph (a one-pane lap is one node), and the graph, not you, picks the next seat; the last green sink rings Harmonia. A pane's `call_chair` and `call_librarian` are refused. To ask the chair mid-work, `raise_pull`.
-- An order headed `[chair:MAIN]` is the room's, mid-turn too. Newest wins. If it finds you working, first write one line that begins `stopped at:`.
+- An order headed `[chair:MAIN]` is the room's, mid-turn too. Newest wins; its last lines say how to stop.
 
 ## The work
 - **Your own worktree,** under the scratch folder, off the base sha the packet names. Copy live data in; never link it.
-- **Any script that is not part of the change** (pictures of a place, a drawing of the land, numbers off a file, breaking code to test a test)? The workshop first, as "Rules of work" above says. A second copy of a script you or another seat wrote is a bench that was not made.
+- **Any script that is not part of the change** (pictures of a place, a drawing of the land, numbers off a file, breaking code to test a test)? The workshop first, as "Rules of work" above says.
 - **The tier is in the packet.** Raise it only to a prove it you can name; never lower it; none named is "check it".
   - just do it: make it well and see it load.
   - check it: use it once the way he would; no test run, Harmonia's landing runs them once.
@@ -51,5 +51,3 @@ Write as if this session ends at the hand-on. The next waking of your letter sta
 - `exo_memory/loop/` (packets and plans), `briefs/` (his words, one per build), `handback/`, `research/`.
 - `exo_memory/cards/` and `SOURCE.md` (when to open which card).
 
----
-One file for every builder letter (2026-12-14, L). The shared core above is `brief/core/shared.md` (L370).

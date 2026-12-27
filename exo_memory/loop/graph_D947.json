@@ -1,0 +1,36 @@
+{
+ "lap": "D947",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "e8b063949cde3a3d830088b007f3397496bb379a"
+ },
+ "nodes": [
+  {
+   "id": "count",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d947_count_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d947-count-A_2026-12-26.md",
+   "allow": [
+    "consonance/**/*.js",
+    "consonance/**/*.json",
+    "consonance/**/*.cjs",
+    "consonance/**/*.lua",
+    "consonance/**/*.html",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md",
+    "consonance/hooks/*.js",
+    "consonance/tools/*.js"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

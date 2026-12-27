@@ -21,8 +21,12 @@ const TICK = { id: 'film-tick', file: '/world/areas/index.js', from: 'r.tick(dt,
 const SHADE = { id: 'film-shade', file: '/world/outside/landdraw.js', from: 'if (jump || now) {', to: 'if (jump || now || window.__film) {' };
 // the dust over the land goes by the page's own clock, which runs on while a picture is taken: in a film it goes by the film's
 const DUST = { id: 'film-dust', file: '/world/outside/desert.js', from: 'dust.tick(performance.now() / 1000)', to: 'dust.tick(window.__film ? (Date.now() - window.__film.t0) / 1000 : 0)' };
+// water, steam and what the wind moves go by the shaders' clock (loop.js holdClock): in a film that is the film's as well
+const CLOCK = { id: 'film-clock', file: '/world/loop.js', from: 'tick(dt) { nodeFrame.time += dt; nodeFrame.deltaTime = dt; }', to: 'tick(dt) { const f = window.__film; if (f) { if (f.from === undefined) f.from = nodeFrame.time; const t = f.from + (Date.now() - f.t0) / 1000; dt = t - nodeFrame.time; } nodeFrame.time += dt; nodeFrame.deltaTime = dt; }' };
+// the wind that is asked for: '12', '8-16' or '8-16 from 250', km/h and the bearing it comes from
+function airOf(s) { const m = /^(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?(?: from (\d+))?$/.exec(String(s).trim()); if (!m) throw T.refuse('air is km/h and a bearing, like 8-16 from 250'); return { min: Number(m[1]), max: Number(m[2] || m[1]), from: Number(m[3] || 0) }; }
 // the same lines for a world that stands open for stills and films both: until a film runs, the dust goes by the page's clock as it is
-const LINES = [TICK, SHADE, { ...DUST, to: DUST.to.replace(' : 0)', ' : performance.now() / 1000)') }], FEW = 60;   // pictures of a film on a standing world that take no slot: about what a look costs
+const LINES = [TICK, SHADE, CLOCK, { ...DUST, to: DUST.to.replace(' : 0)', ' : performance.now() / 1000)') }], FEW = 60;   // pictures of a film on a standing world that take no slot: about what a look costs
 const above = (x, what) => { const n = Number(x); if (!(n > 0)) throw T.refuse(what + ' is a number above 0'); return n; };
 const ff = (args) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }); if (r.error) throw T.refuse('ffmpeg did not start: ' + r.error.message); if (r.status) throw new Error('ffmpeg: ' + r.stderr.slice(0, 400)); };
 
@@ -40,14 +44,16 @@ async function run({ inputs, out, log }) {
   const root = path.resolve(inputs.checkout || ''); if (!inputs.checkout || !isHub(root)) throw T.refuse('checkout is a T-180 checkout, one with app/home/world in it');
   const seconds = above(inputs.seconds, 'seconds'), fps = above(inputs.fps, 'fps'), speed = above(inputs.speed, 'speed'), scale = above(inputs.scale, 'scale'), rowOf = Number(inputs.row), m = /^(\d+)x(\d+)$/.exec(inputs.size), n = Math.round(seconds * fps);
   if (!m || m[1] % 2 || m[2] % 2) throw T.refuse('size is two even numbers, like 1280x720'); if (!(Number.isInteger(rowOf) && rowOf >= 0)) throw T.refuse('row is a whole number, 0 for none'); if (n > 3000) throw T.refuse(`${n} pictures is more than 3000: fewer seconds, or a lower fps`);
-  const px = [Number(m[1]), Number(m[2])], when = { ...S.LIGHTS }, lights = S.lightsOf(inputs.light, when); if (lights.length !== 1) throw T.refuse('one light for a film: run it again for another'); const light = lights[0];
+  const px = [Number(m[1]), Number(m[2])], when = { ...S.LIGHTS }, lights = S.lightsOf(inputs.light, when), air = inputs.air ? airOf(inputs.air) : null; if (lights.length !== 1) throw T.refuse('one light for a film: run it again for another'); const light = lights[0];
   const stands = inputs.stand && inputs.stand !== 'no' ? inputs.stand : ''; if (stands && (inputs.twice || inputs.idle)) throw T.refuse('stand is for films from eyes of your own: leave out twice and idle');
+  if (stands && air) throw T.refuse('air would stay in the standing world for the next look: leave out stand, or air');
   if (stands && Math.abs(px[0] / px[1] - 16 / 9) > 0.01) throw T.refuse('a standing world is seen 16 to 9: give such a size, 1280x720, or leave out stand');
   if (stands === 'end') return S.run({ inputs, out, log });
   if (inputs.twice) { const change = W2.changeOf(inputs.twice), way = W2.wayOf(inputs.way || ''); if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root), root);
     const t0 = Date.now(), few = await S.someOf(root, inputs.areas, [], true), real = inputs['cars-from'], hub = await openHub({ root, cars: 14, px, scale, date: when[light], hold: true, log, ac: real || undefined, inject: W2.SWITCH + (real ? '' : '\n' + standin.inject(root)), patches: [S.NEAR, change, ...(few ? [few.patch] : [])] }), faults = [];
     try { log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s`); faults.push(...await W2.runTwice({ out, log, hub, change, way, fps, ff })); for (const e of new Set(hub.errors)) if (!/^warn/.test(e)) faults.push(e); } finally { await hub.close(); }
     for (const f of faults.slice(0, 20)) log('FAULT ' + f); return faults.length ? 1 : 0; }
+  if (inputs.acts) { require('./acts.js').actsOf(inputs.acts); if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root), root); return require('./acts.js').runActs({ root, out, log, acts: inputs.acts, seconds, fps, px, light, installed: inputs.installed ? path.resolve(inputs.installed) : '', areas: inputs.areas, before: inputs.before || '', row: Math.max(3, rowOf) }); }
   if (inputs.idle) { I.shotsOf(inputs.idle, require(path.join(root, 'app/home/world/idleshots.js')).SHOTS); if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root), root);
     const t0 = Date.now(), hub = await openHub({ root, cars: 14, px, scale, date: when[light], still: false, hold: false, log, inject: standin.inject(root), patches: [S.NEAR, TICK, DUST, I.STEP, ...(inputs.changes === 'yes' ? Ch.PATCHES : []), ...((inputs.fine && inputs.fine !== 'no') ? [Fi.SHOWN, Fi.WATER] : [])] }), faults = [];
     if ((inputs.fine && inputs.fine !== 'no') && !hub.applied().includes(Fi.SHOWN.id)) { await hub.close(); throw T.refuse('this checkout\'s world has no line where the finished picture can be counted'); }
@@ -56,11 +62,13 @@ async function run({ inputs, out, log }) {
   const eyes = await eyesOf(inputs.eyes, root); if (!eyes.length) throw T.refuse('eyes: where does the camera stand, and what does it look at?');
   const walks = inputs.walk === 'yes'; if (walks && eyes.length < 2) throw T.refuse('a walk goes from one eye to the next: give two or more');
   const few = await S.someOf(root, inputs.areas, eyes, true), faults = []; if ((!stands || n * (walks ? 1 : eyes.length) > FEW) && !process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root), root);
-  const t0 = Date.now(), hub = stands ? await S.standing({ root, few, date: when[light], minutes: S.minutesOf(inputs.minutes), old: stands === 'old', log }) : await openHub({ root, cars: 14, px, scale, date: when[light], hold: true, log, inject: '', patches: [S.NEAR, TICK, DUST, ...(inputs.clock === 'runs' ? [SHADE] : []), ...(few ? [few.patch] : [])] });
+  const t0 = Date.now(), hub = stands ? await S.standing({ root, few, date: when[light], minutes: S.minutesOf(inputs.minutes), old: stands === 'old', log }) : await openHub({ root, cars: 14, px, scale, date: when[light], hold: true, log, inject: '', patches: [S.NEAR, TICK, DUST, CLOCK, ...(inputs.clock === 'runs' ? [SHADE] : []), ...(few ? [few.patch] : [])] });
   try { const { page } = hub; if (stands) await page.evaluate((d) => { const W = window.__W; if (window.__stillBase !== undefined) { W.renderer.toneMappingExposure = window.__stillBase; window.__stillBase = undefined; } W.solar.clock(d); window.__lightIs = ''; }, when[light]);
     const wish = (value) => page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value }]); if (inputs.motion === 'yes') await wish('no-preference');   // a standing world is given back as it was, below
     const mark = hub.old && hub.old.length ? 'OLD-' : ''; if (!hub.applied().includes(TICK.id)) log('note: this checkout\'s loader could not be told the film\'s time, so what goes by its tick runs at the machine\'s pace');
     if (inputs.clock === 'runs' && !hub.applied().includes(SHADE.id)) faults.push('the land\'s shade could not be told to keep up with the clock: the light on the ground may be of an earlier hour');
+    if (!hub.applied().includes(CLOCK.id)) log('note: the shaders\' clock could not be stepped: water, steam and leaves run at the machine\'s pace');
+    if (air && !(await page.evaluate(async (a) => { if (!window.__home.setAir) return false; window.__home.setAir(a); (await import('/app/home/world/kit/wind.js')).settle(); return true; }, air))) faults.push('this checkout knows no wind that moves things: air was not set');
     log(`open in ${((Date.now() - t0) / 1000).toFixed(0)} s; ${n} pictures from each of ${eyes.length} eyes`);
     for (const p of walks ? eyes.slice(0, 1) : eyes) { const name = `${mark}${p.name}_${light}`, dir = path.join(out, 'frames_' + name); fs.mkdirSync(dir, { recursive: true }); for (const f of fs.readdirSync(dir)) if (/^\d{5}\.jpg$/.test(f)) fs.unlinkSync(path.join(dir, f));
       const F = await S.poseFor(page, light === 'night' ? 'night' : 'noon', p, S.GATE), poses = []; if (walks) for (const q of eyes) poses.push((await S.poseFor(page, light === 'night' ? 'night' : 'noon', q, S.GATE)).pose); await page.evaluate((f) => { window.__still = f; }, F); const late = await S.settle(page); if (late) faults.push(`${p.name}: ${late}`);
@@ -77,4 +85,4 @@ async function run({ inputs, out, log }) {
   } catch (e) { throw hub.lost ? hub.lost(e) : e; } finally { if (stands && inputs.motion === 'yes') await hub.page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]).catch((e) => log(`FAULT the standing world still thinks motion is wanted: ${e.message}`)); await hub.close(); }
   for (const f of faults.slice(0, 20)) log('FAULT ' + f); return faults.length ? 1 : 0;
 }
-module.exports = { run, along, SHADE, TICK, LINES, leftIn: () => [] };
+module.exports = { run, along, airOf, SHADE, TICK, CLOCK, LINES, leftIn: () => [] };

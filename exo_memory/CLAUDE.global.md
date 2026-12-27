@@ -4,13 +4,19 @@ These rules apply in every project: the committee room, the track builder, the t
 
 ## Verification and testing
 
-- Run the tests that cover your change before you report success, in proportion to the risk: targeted tests for small or UI changes; full suites and mutation runs for changes whose bugs are invisible and costly (data formats, geometry, export, core maths) or once at a big landing.
-  Why: a report of success is only worth the checks behind it, and the costly bugs are the ones nobody sees.
+- Match the checking to one question: if this is wrong, will someone see it right away, and is it cheap to undo? Three tiers, for every kind of work:
+  - **Just do it**: the mistake would be visible at once and is cheap to undo (layout, wording, colours, styling, docs and notes, a one-off script, a config value whose effect is seen). Do it well, check it loads or compiles, ship it. No new test, no test run beyond that.
+  - **Check it**: behaviour a person would notice, where a mistake shows itself and does no lasting harm (a button's action, keyboard handling, a menu command, a UI flow). Use it once the way the user would. The existing tests for the touched files run once, where the work lands (in the committee room that is the landing pane, not the builder; anywhere else it is you). Write a new test only for a bug the user reported, or for behaviour nobody can see by looking.
+  - **Prove it**: the mistake would be invisible or costly (geometry and core maths, export, data formats and stored data, anything that deletes, pushes, installs or overwrites, credentials, concurrency, a system's own delivery or gates). Test first, the mutation runs that cover the file, the full suite at landing.
+  Whoever hands out the work names the tier; the one doing it may raise it, never lower it. When unsure, "check it", not "prove it".
+  Why: a report of success is only worth the checks behind it, and the costly bugs are the ones nobody sees; but testing every visible change spends hours the user's own eyes would spend in seconds (the user, four times: 2026-09-29, 2026-10-06 x3, 2026-10-19).
+- Review instead of re-testing: before each release, and at least weekly while work is flowing, a reviewer reads every "just do it" and "check it" change since the last review (the diffs, not a re-run) and lists what it would fix. The release itself still runs the full checks once.
+  Why: a periodic read catches what skipped tests would have, at a fraction of the cost (the user's friend's point, 2026-10-19).
 - When a test fails after your change, fix the implementation. Change an existing test only when the test itself is verifiably wrong, and say so.
   Why: a weakened test hides the bug it was written to catch.
-- When a bug is reported, reproduce it in a test first, then fix, then watch that test pass.
+- When a bug is reported in "check it" or "prove it" work, reproduce it in a test first, then fix, then watch that test pass. A visible "just do it" bug is fixed and looked at.
   Why: a test that was red before the fix is the proof the fix touches the cause.
-- Add tests with new functionality: the primary path and at least one edge case.
+- Add tests with new "prove it" functionality: the primary path and at least one edge case. "Check it" functionality gets a test where its behaviour can't be seen by looking.
   Why: untested code has no record of what it is meant to do.
 - Test behaviour and outcomes, so tests survive an internal refactor.
   Why: a test pinned to implementation details breaks on harmless changes and teaches people to ignore red.
@@ -142,7 +148,7 @@ In the committee room (the Consonance / lighthouse repository), the room's brief
 
 - Asking the user: inside a lap the chair proceeds on the keeper's prior word instead of stopping to ask; outside a lap, and for any keeper-owned call (a delete, a licence, any other irreversible change), ask. Pushes and releases follow the standing permission below. See `BUILDING.md`.
   Why: a question mid-lap parks every seat behind it until one person answers, and the room is built to run while he is away.
-- When the full suite runs: a pane runs the tests that cover its change, under the heavy-run lock, before it hands back; a landing pane the chair names runs the full suite before anything lands, and success reaches the keeper only in the librarian's all-clear. The chair routes and does not land. See `COMMITTEE.md` and `BUILDING.md`.
+- When tests run: once, in one place, the landing ("One run" in `COMMITTEE.md`). A builder looks at the piece once, the way the user would, and hands back; it runs a test only for "prove it" work or for a bug that was found. The landing pane runs the tests of what changed, once, and the full suite once per release batch; no test holds up a build the user is waiting for. Success reaches the keeper only in the librarian's all-clear. The chair routes and does not land. See `COMMITTEE.md` and `BUILDING.md`.
   Why: concurrent full suites on one machine starve every seat; and the chair's context is for routing the panes, not for doing the landing (the keeper, 2026-10-17).
 - Committing and pushing: committing by named paths in your own worktree is standing-authorised by the keeper for every lap, and work that passes the work checks and the credential scan is pushed without asking each time. See `COMMITTEE.md` and `BUILDING.md`.
   Why: the keeper's standing permissions (the push one decided 2026-10-09); the work checks, not a per-push yes, are what make a push safe.

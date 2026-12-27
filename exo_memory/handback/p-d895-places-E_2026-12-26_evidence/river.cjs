@@ -1,0 +1,6 @@
+// how much of the river's damp edge the land stands through: points inside its triangles, by height over the sheet
+(async()=>{const root='C:/consonance-scratch/e-d812-whole/',R=await import('file:///'+root+'app/home/world/outside/riverwater.js'),{openedLand}=require(root+'app/test/landfile.js'),land=openedLand(),N=await import('file:///'+root+'app/home/world/outside/network.js');
+const made=await import('file:///'+root+'app/home/world/outside/made.js').catch(()=>null);const src=require('fs').readFileSync(root+'app/home/world/outside/made.js','utf8').match(/through = [^\n]*/);
+const river=globalThis.R2||N.RIVER,t0=Date.now(),{rows,nc,pos}=R.layRiver(land,river);const ms=Date.now()-t0;let n=0,h=[0,0,0,0],worst=0;const at=(o,k)=>pos[o*3+k];
+for(let k=0;k+1<rows.length;k++)for(let q=0;q+1<nc;q++){if(q>=4&&q<nc-5)continue;const A=k*nc+q,T=[[A,A+1,A+nc],[A+1,A+nc+1,A+nc]];for(const t of T)for(const w of [[.33,.33,.34],[.6,.2,.2],[.2,.6,.2],[.2,.2,.6],[.48,.48,.04],[.04,.48,.48],[.48,.04,.48]]){const f=i=>w[0]*at(t[0],i)+w[1]*at(t[1],i)+w[2]*at(t[2],i),d=land.at(f(0),f(2))-f(1);n++;if(d>0.02)h[0]++;if(d>0.1)h[1]++;if(d>0.3)h[2]++;if(d>1)h[3]++;worst=Math.max(worst,d);}}
+console.log('rows',rows.length,ms+'ms','points',n,'over 2 cm',h[0],'10 cm',h[1],'30 cm',h[2],'1 m',h[3],'worst',worst.toFixed(2));})()

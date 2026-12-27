@@ -1,0 +1,1 @@
+120 boxes, all flat: true; 8822400 points asked, the least rock over one: 5.71 m

@@ -1,0 +1,33 @@
+{
+ "lap": "D890",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "a800b078b795ed6ebd64d97681f31c9fa2946287"
+ },
+ "nodes": [
+  {
+   "id": "open",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d890_open_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d890-open-O_2026-12-26.md",
+   "allow": [
+    "consonance/benches/**/*.js",
+    "consonance/benches/**/*.json",
+    "consonance/benches/**/*.cjs",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md",
+    "MAP.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

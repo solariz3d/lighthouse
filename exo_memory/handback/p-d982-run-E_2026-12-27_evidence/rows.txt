@@ -1,0 +1,131 @@
+## new
+cars, still                        mid 2.7 p95 3.3 max 4.7 >25: 0  | draws 237 tris 2.41 page 2.6 held MB  5470 53/53
+cars, turning                      mid 3.3 p95 4.2 max 36.5 >25: 4 52 | draws 524 tris 5.66 page 3 look MB  4850 53/53
+NO cars (18 hidden), still         mid 1.4 p95 2.0 max 29.0 >25: 1 62 | draws 160 tris 1.69 page 1.3 held MB  5466 53/53
+NO cars, turning                   mid 2.5 p95 2.7 max 5.1 >25: 0  | draws 376 tris 4.32 page 2.2 look MB  4776 53/53
+cars, still                        mid 2.8 p95 3.5 max 35.5 >25: 4 72 | draws 244 tris 2.43 page 2.6 held MB  5473 53/53
+cars, turning                      mid 3.3 p95 4.1 max 5.7 >25: 0  | draws 519 tris 5.61 page 3.1 look MB  4787 53/53
+all of the cars, still             mid 2.7 p95 3.2 max 4.3 >25: 0  | draws 255 tris 2.48 page 2.5 held MB  5481 53/53
+all of the cars, turning           mid 3.4 p95 4.3 max 35.9 >25: 5 92,93 | draws 524 tris 5.61 page 3.1 look MB  4783 53/53
+without glass (49), still          mid 2.9 p95 3.2 max 5.0 >25: 0  | draws 226 tris 2.39 page 2.6 held MB  5473 53/53
+without glass, turning             mid 3.3 p95 4.1 max 35.4 >25: 6 102,103 | draws 499 tris 5.62 page 3 look MB  4791 53/53
+without mirror (92), still         mid 2.6 p95 3.1 max 11.8 >25: 0  | draws 225 tris 2.25 page 2.4 held MB  5477 53/53
+without mirror, turning            mid 2.9 p95 3.7 max 33.7 >25: 5 112,114 | draws 498 tris 5.47 page 2.6 look MB  4859 53/53
+without others (17), still         mid 2.9 p95 3.1 max 4.1 >25: 0  | draws 195 tris 1.94 page 2.6 held MB  5473 53/53
+without others, turning            mid 3.3 p95 4.0 max 32.8 >25: 1 123 | draws 411 tris 4.52 page 3 look MB  4787 53/53
+without this (1), still            mid 1.7 p95 7.8 max 11.6 >25: 0  | draws 209 tris 2.17 page 1.6 held MB  5481 53/53
+without this, turning              mid 2.6 p95 3.0 max 10.3 >25: 0  | draws 487 tris 5.40 page 2.4 look MB  4798 53/53
+all of the cars, still             mid 2.8 p95 3.5 max 36.2 >25: 3 142 | draws 244 tris 2.43 page 2.6 held MB  5488 53/53
+all of the cars, turning           mid 3.3 p95 4.1 max 5.5 >25: 0  | draws 518 tris 5.61 page 3.1 look MB  4806 53/53
+hub view, cars, still              mid 2.2 p95 2.9 max 33.6 >25: 2 152 | draws 261 tris 2.58 page 2 held MB  5492 53/53
+hub view, cars, the car turned by hand mid 2.3 p95 2.8 max 4.4 >25: 0  | draws 263 tris 2.58 page 2.1 held MB  5564 53/53
+hub view, NO cars (18 hidden), still mid 1.5 p95 2.5 max 33.4 >25: 1 162 | draws 184 tris 1.90 page 1.4 held MB  5488 53/53
+hub view, NO cars, the car turned by hand mid 1.5 p95 1.9 max 6.8 >25: 0  | draws 172 tris 1.84 page 1.4 held MB  5492 53/53
+hub view, cars, still              mid 2.3 p95 2.8 max 4.5 >25: 0  | draws 262 tris 2.58 page 2.1 held MB  5496 53/53
+hub view, cars, the car turned by hand mid 2.2 p95 3.0 max 32.8 >25: 3 182 | draws 263 tris 2.58 page 2 held MB  5555 53/53
+## new-every
+cars, still                        mid 2.7 p95 3.3 max 4.6 >25: 0  | draws 236 tris 2.41 page 2.5 held MB  5548 53/53
+cars, turning                      mid 3.2 p95 4.0 max 33.2 >25: 5 52 | draws 524 tris 5.66 page 3 look MB  4783 53/53
+NO cars (18 hidden), still         mid 1.4 p95 2.0 max 31.7 >25: 1 62 | draws 160 tris 1.69 page 1.3 held MB  5499 53/53
+NO cars, turning                   mid 2.5 p95 2.8 max 4.8 >25: 0  | draws 376 tris 4.27 page 2.3 look MB  4869 53/53
+cars, still                        mid 2.9 p95 3.4 max 34.7 >25: 5 72 | draws 244 tris 2.43 page 2.6 held MB  5487 53/53
+cars, turning                      mid 3.3 p95 4.3 max 7.6 >25: 0  | draws 519 tris 5.60 page 3.1 look MB  4867 53/53
+car 1 of 14, still                 mid 2.9 p95 3.4 max 4.2 >25: 0  | draws 242 tris 2.42 page 2.7 held MB  5485 53/53
+car 1 of 14, turning               mid 3.3 p95 4.1 max 5.1 >25: 0  | draws 523 tris 5.70 page 3.1 look MB  5487 53/53
+car 2 of 14, still                 mid 3.1 p95 3.8 max 5.0 >25: 0  | draws 278 tris 2.43 page 2.9 held MB  5579 53/53
+car 2 of 14, turning               mid 3.5 p95 4.3 max 5.2 >25: 0  | draws 474 tris 5.29 page 3.3 look MB  5510 53/53
+car 3 of 14, still                 mid 2.8 p95 3.4 max 4.5 >25: 0  | draws 224 tris 2.08 page 2.6 held MB  5677 53/53
+car 3 of 14, turning               mid 3.2 p95 4.0 max 4.7 >25: 0  | draws 475 tris 5.11 page 2.9 look MB  5678 53/53
+car 4 of 14, still                 mid 2.3 p95 3.1 max 4.1 >25: 0  | draws 295 tris 2.16 page 2.2 held MB  5687 53/53
+car 4 of 14, turning               mid 3.2 p95 3.7 max 5.3 >25: 0  | draws 433 tris 4.48 page 3 look MB  5680 53/53
+car 5 of 14, still                 mid 2.5 p95 4.3 max 35.6 >25: 5 122 | draws 303 tris 2.51 page 2.3 held MB  5711 53/53
+car 5 of 14, turning               mid 3.3 p95 3.9 max 4.7 >25: 0  | draws 438 tris 4.63 page 3.1 look MB  5783 53/53
+car 6 of 14, still                 mid 3.1 p95 4.0 max 5.6 >25: 0  | draws 344 tris 2.49 page 2.8 held MB  5816 53/53
+car 6 of 14, turning               mid 3.1 p95 4.1 max 8.9 >25: 0  | draws 479 tris 5.19 page 2.8 look MB  5818 53/53
+car 7 of 14, still                 mid 3.1 p95 4.2 max 6.1 >25: 0  | draws 339 tris 2.81 page 2.8 held MB  5876 53/53
+car 7 of 14, turning               mid 2.6 p95 4.4 max 34.7 >25: 6 142 | draws 566 tris 5.64 page 2.4 look MB  5808 53/53
+car 8 of 14, still                 mid 2.6 p95 3.4 max 5.2 >25: 0  | draws 256 tris 2.26 page 2.4 held MB  5868 53/53
+car 8 of 14, turning               mid 3.0 p95 3.6 max 9.9 >25: 0  | draws 575 tris 5.65 page 2.7 look MB  5805 53/53
+car 9 of 14, still                 mid 2.4 p95 3.1 max 6.2 >25: 0  | draws 235 tris 2.19 page 2.2 held MB  5809 53/53
+car 9 of 14, turning               mid 2.8 p95 3.1 max 4.1 >25: 0  | draws 496 tris 5.08 page 2.5 look MB  5801 53/53
+car 10 of 14, still                mid 2.9 p95 3.4 max 4.6 >25: 0  | draws 204 tris 2.05 page 2.6 held MB  5805 53/53
+car 10 of 14, turning              mid 3.2 p95 3.5 max 17.9 >25: 0  | draws 430 tris 4.92 page 2.9 look MB  5801 53/53
+car 11 of 14, still                mid 2.8 p95 3.3 max 4.3 >25: 0  | draws 201 tris 1.98 page 2.5 held MB  5801 53/53
+car 11 of 14, turning              mid 3.2 p95 3.7 max 4.4 >25: 0  | draws 435 tris 4.77 page 2.9 look MB  5801 53/53
+car 12 of 14, still                mid 2.7 p95 3.2 max 4.4 >25: 0  | draws 229 tris 2.25 page 2.5 held MB  5801 53/53
+car 12 of 14, turning              mid 3.5 p95 4.2 max 5.5 >25: 0  | draws 450 tris 5.44 page 3.2 look MB  5809 53/53
+car 13 of 14, still                mid 2.3 p95 3.6 max 33.6 >25: 4 192 | draws 281 tris 2.67 page 2.1 held MB  5805 53/53
+car 13 of 14, turning              mid 2.9 p95 8.6 max 15.7 >25: 0  | draws 471 tris 5.87 page 2.6 look MB  5807 53/53
+car 14 of 14, still                mid 3.1 p95 3.9 max 9.0 >25: 0  | draws 505 tris 5.47 page 2.9 fill MB  5845 53/53
+car 14 of 14, turning              mid 3.3 p95 4.1 max 7.6 >25: 0  | draws 506 tris 6.25 page 3 look MB  5809 53/53
+## old
+cars, still                        mid 2.7 p95 3.1 max 4.1 >25: 0  | draws 228 tris 2.40 page 2.5 held MB  5271 53/53
+cars, turning                      mid 3.3 p95 4.1 max 33.8 >25: 5 52,53 | draws 476 tris 5.33 page 3 look MB  4505 53/53
+NO cars (16 hidden), still         mid 1.4 p95 1.7 max 3.6 >25: 0  | draws 156 tris 1.69 page 1.3 held MB  5208 53/53
+NO cars, turning                   mid 2.5 p95 2.7 max 4.7 >25: 0  | draws 367 tris 4.27 page 2.3 look MB  4522 53/53
+cars, still                        mid 2.9 p95 3.3 max 34.9 >25: 3 72,73 | draws 233 tris 2.42 page 2.7 held MB  5271 53/53
+cars, turning                      mid 3.3 p95 4.1 max 5.6 >25: 0  | draws 472 tris 5.33 page 3.1 look MB  4590 53/53
+car 1 of 14, still                 mid 2.8 p95 3.3 max 10.9 >25: 0  | draws 230 tris 2.41 page 2.6 held MB  5204 53/53
+car 1 of 14, turning               mid 3.3 p95 4.0 max 4.8 >25: 0  | draws 476 tris 5.37 page 3.1 look MB  5273 53/53
+car 2 of 14, still                 mid 3.1 p95 3.7 max 4.7 >25: 0  | draws 270 tris 2.42 page 2.9 held MB  5301 53/53
+car 2 of 14, turning               mid 3.6 p95 4.1 max 5.6 >25: 0  | draws 438 tris 4.99 page 3.3 look MB  5233 53/53
+car 3 of 14, still                 mid 2.6 p95 3.1 max 4.5 >25: 0  | draws 232 tris 2.10 page 2.4 held MB  5400 53/53
+car 3 of 14, turning               mid 3.2 p95 3.9 max 4.6 >25: 0  | draws 450 tris 4.86 page 3 look MB  5401 53/53
+car 4 of 14, still                 mid 2.3 p95 3.4 max 34.9 >25: 5 112 | draws 274 tris 2.05 page 2.2 held MB  5490 53/53
+car 4 of 14, turning               mid 2.3 p95 10.3 max 29.1 >25: 1 114 | draws 423 tris 4.42 page 2.2 look MB  5483 53/53
+car 5 of 14, still                 mid 2.9 p95 3.7 max 10.5 >25: 0  | draws 304 tris 2.37 page 2.7 held MB  5508 53/53
+car 5 of 14, turning               mid 3.0 p95 3.7 max 5.2 >25: 0  | draws 421 tris 4.49 page 2.4 look MB  5581 53/53
+car 6 of 14, still                 mid 3.0 p95 3.8 max 5.2 >25: 0  | draws 332 tris 2.43 page 2.8 held MB  5590 53/53
+car 6 of 14, turning               mid 2.7 p95 4.6 max 34.1 >25: 5 132,133 | draws 470 tris 5.13 page 2.4 look MB  5660 53/53
+car 7 of 14, still                 mid 3.1 p95 4.0 max 5.4 >25: 0  | draws 327 tris 2.75 page 2.8 held MB  5668 53/53
+car 7 of 14, turning               mid 3.5 p95 4.2 max 6.0 >25: 0  | draws 555 tris 5.57 page 3.3 look MB  5600 53/53
+car 8 of 14, still                 mid 2.3 p95 3.2 max 4.1 >25: 0  | draws 239 tris 2.18 page 2.1 held MB  5660 53/53
+car 8 of 14, turning               mid 2.8 p95 3.4 max 4.5 >25: 0  | draws 526 tris 5.55 page 2.6 look MB  5596 53/53
+car 9 of 14, still                 mid 2.4 p95 3.0 max 5.1 >25: 0  | draws 230 tris 2.18 page 2.2 held MB  5622 53/53
+car 9 of 14, turning               mid 2.8 p95 3.3 max 4.3 >25: 0  | draws 467 tris 5.01 page 2.5 look MB  5614 53/53
+car 10 of 14, still                mid 2.7 p95 3.1 max 5.6 >25: 0  | draws 182 tris 1.89 page 2.5 held MB  5618 53/53
+car 10 of 14, turning              mid 3.0 p95 3.6 max 4.9 >25: 0  | draws 383 tris 4.58 page 2.8 look MB  5614 53/53
+car 11 of 14, still                mid 2.6 p95 3.0 max 7.1 >25: 0  | draws 192 tris 1.98 page 2.4 held MB  5614 53/53
+car 11 of 14, turning              mid 3.1 p95 3.8 max 4.6 >25: 0  | draws 400 tris 4.73 page 2.9 look MB  5615 53/53
+car 12 of 14, still                mid 2.2 p95 3.6 max 34.8 >25: 3 182,183 | draws 214 tris 2.16 page 2 held MB  5615 53/53
+car 12 of 14, turning              mid 3.4 p95 4.1 max 5.1 >25: 0  | draws 416 tris 5.30 page 3.1 look MB  5690 53/53
+car 13 of 14, still                mid 2.6 p95 3.3 max 4.1 >25: 0  | draws 267 tris 2.61 page 2.4 held MB  5615 53/53
+car 13 of 14, turning              mid 2.9 p95 3.4 max 4.6 >25: 0  | draws 447 tris 5.74 page 2.6 look MB  5618 53/53
+car 14 of 14, still                mid 2.8 p95 8.8 max 21.4 >25: 0  | draws 255 tris 2.53 page 2.5 held MB  5690 53/53
+car 14 of 14, turning              mid 2.5 p95 3.7 max 33.6 >25: 5 202,203 | draws 466 tris 6.03 page 2.3 look MB  5622 53/53
+## noprotos
+cars, still                        mid 2.8 p95 3.4 max 5.2 >25: 0  | draws 230 tris 2.41 page 2.6 held MB  5219 53/53
+cars, turning                      mid 3.2 p95 4.0 max 34.7 >25: 4 52 | draws 475 tris 5.35 page 3 look MB  4526 53/53
+NO cars (14 hidden), still         mid 1.4 p95 2.1 max 30.3 >25: 2 62 | draws 335 tris 3.88 page 1.2 fill MB  5228 53/53
+NO cars, turning                   mid 2.5 p95 2.7 max 10.4 >25: 0  | draws 363 tris 4.27 page 2.3 look MB  4542 53/53
+cars, still                        mid 2.9 p95 3.5 max 34.4 >25: 2 72 | draws 231 tris 2.42 page 2.7 held MB  5297 53/53
+cars, turning                      mid 3.3 p95 3.9 max 21.5 >25: 0  | draws 470 tris 5.31 page 3.1 look MB  4538 53/53
+## small
+cars, still                        mid 1.8 p95 3.0 max 5.9 >25: 0  | draws 225 tris 2.40 page 1.7 held MB  4508 53/53
+cars, turning                      mid 2.1 p95 2.6 max 3.9 >25: 0  | draws 497 tris 5.39 page 2 look MB  4341 53/53
+NO cars (18 hidden), still         mid 1.3 p95 2.0 max 12.0 >25: 0  | draws 160 tris 1.69 page 1.2 held MB  4488 53/53
+NO cars, turning                   mid 1.5 p95 2.3 max 16.0 >25: 0  | draws 376 tris 4.32 page 1.4 look MB  4296 53/53
+cars, still                        mid 1.9 p95 2.9 max 5.1 >25: 0  | draws 228 tris 2.40 page 1.8 held MB  4478 53/53
+cars, turning                      mid 2.1 p95 3.0 max 4.8 >25: 0  | draws 499 tris 5.42 page 2.1 look MB  4291 53/53
+## clock
+cars, still                        mid 2.8 p95 3.6 max 22.6 >25: 0  | draws 237 tris 2.41 page 2.6 held MB  5483 53/53
+cars, turning                      mid 3.3 p95 4.0 max 6.1 >25: 0  | draws 524 tris 5.66 page 3.1 look MB  4853 53/53
+NO cars (18 hidden), still         mid 1.4 p95 1.7 max 4.0 >25: 0  | draws 160 tris 1.69 page 1.2 held MB  5562 53/53
+NO cars, turning                   mid 2.5 p95 2.8 max 4.9 >25: 0  | draws 376 tris 4.29 page 2.3 look MB  4798 53/53
+cars, still                        mid 2.9 p95 3.5 max 22.5 >25: 0  | draws 244 tris 2.43 page 2.7 held MB  5498 53/53
+cars, turning                      mid 3.4 p95 4.1 max 6.9 >25: 0  | draws 516 tris 5.65 page 3.1 look MB  4802 53/53
+## load
+cars, still                        mid 2.8 p95 3.3 max 4.1 >25: 0  | draws 237 tris 2.41 page 2.6 held MB  5460 53/53
+cars, turning                      mid 3.3 p95 4.0 max 35.2 >25: 4 52 | draws 524 tris 5.61 page 3.1 look MB  4775 53/53
+NO cars (18 hidden), still         mid 1.4 p95 1.7 max 5.9 >25: 0  | draws 348 tris 3.88 page 1.2 fill MB  5477 53/53
+NO cars, turning                   mid 2.5 p95 2.7 max 4.4 >25: 0  | draws 376 tris 4.32 page 2.3 look MB  4779 53/53
+cars, still                        mid 2.9 p95 3.5 max 35.8 >25: 3 72 | draws 245 tris 2.44 page 2.7 held MB  5469 53/53
+cars, turning                      mid 3.3 p95 3.9 max 6.6 >25: 0  | draws 519 tris 5.65 page 3.1 look MB  4779 53/53
+alone 1, still                     mid 2.7 p95 3.2 max 3.9 >25: 0  | draws 242 tris 2.44 page 2.4 held MB  5473 53/53
+alone 1, turning                   mid 3.4 p95 4.0 max 12.2 >25: 0  | draws 525 tris 5.64 page 3.1 look MB  4787 53/53
+a load beside it 1, still          mid 4.4 p95 9.5 max 196.1 >25: 11 103,104 | draws 244 tris 2.44 page 4 held MB  7192 53/53
+a load beside it 1, turning        mid 4.4 p95 8.2 max 16.1 >25: 0  | draws 522 tris 5.66 page 4.2 look MB  7167 53/53
+a load beside it 2, still          mid 3.3 p95 6.8 max 39.3 >25: 1 117 | draws 242 tris 2.44 page 3.1 held MB  7275 53/53
+a load beside it 2, turning        mid 3.5 p95 6.6 max 34.6 >25: 3 122,123 | draws 524 tris 5.64 page 3.2 look MB  6730 53/53
+alone 1, still                     mid 2.4 p95 8.1 max 35.7 >25: 3 132 | draws 242 tris 2.44 page 2.1 held MB  5562 53/53
+alone 1, turning                   mid 3.3 p95 3.9 max 9.9 >25: 0  | draws 523 tris 5.67 page 3.1 look MB  4794 53/53

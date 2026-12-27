@@ -1,0 +1,7 @@
+verdict	fault	seconds	red tests, or why
+caught	sum not looked at	0.3	consonance/benches/world/in-assetto/keep.test.js > a change that keeps the size and the time is still seen | consonance/benches/world/in-assetto/keep.test.js > a changed file comes back byte for byte, with its old time
+caught	new file deleted, not moved	0.3	consonance/benches/world/in-assetto/keep.test.js > a new file is moved into the store, never deleted, and its new folder goes
+caught	last look left out	0.3	consonance/benches/world/in-assetto/keep.test.js > a light file written over in place cannot come back, and that is said
+caught	birth not compared	0.1	consonance/benches/world/in-assetto/game.test.js > a number used again by another program is not ours
+caught	every game is ours	21.3	consonance/benches/world/in-assetto/opened-again.test.js > another game of the same name that opens later is never closed
+caught	guard does nothing	50.2	consonance/benches/world/in-assetto/check.test.js > put-back: a visit whose process is killed is ended by its guard, game and files
