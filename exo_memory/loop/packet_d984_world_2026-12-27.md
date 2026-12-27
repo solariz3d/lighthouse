@@ -13,6 +13,8 @@ READ FIRST: his words above, whole in `C:/Users/nname/Desktop/lighthouse/exo_mem
 
 ## Known
 - The finished map's own world comes before this one. If it is not begun when this reaches you, write one world for both and say so.
+- **The script's letters** (Barlow Condensed as TTF, three files, and their licence text) are not in the branch: the graph's allow-list lacks those two kinds, by the chair's miss. They lie in `C:/consonance-scratch/o-d807-stand-rec/exo_memory/handback/p-d984-drawn-O_2026-12-27_evidence/letters/`. Lay them into the written world beside the script's pictures, never into T-180's tree.
+- **For Harmonia, to be repeated in your hand-back by name:** at the landing those four files go into T-180 in one commit of its own, `src/export/script/pictures/`, with their licence row. The chair orders this addition; nothing else rides with it.
 
 ## What must come out
 1. **One whole world of the join's commit** in a new folder on Z:, the ones before kept.
