@@ -8,6 +8,9 @@ SPLIT: Harmonia this build; Papa and Echo the breakers' yard (D966); Charlie the
 
 READ FIRST: `C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d765-songs-LIB_2026-12-26.md`; the research the hall's sound rests on: `exo_memory/research/hub_soundscape_2026-12-23.md`
 
+## Changed 22:5x: one build carries both
+**His, 22:48:** "why cant it all go into the same build". Build `fb68932f12a9a0f19549b21a73677aaec11ced10` (branch `lib-songs-and-click`, same tree) in place of `baf2328a`: the songs and Oscar's engine at the click (`o-d963-click` 59cfe33a), joined by the librarian. Wherever this packet says `baf2328a`, read `fb68932f`. The one look adds: a car's engine starts at the click. The hold on pushing covers fb68932f too.
+
 ## What is wanted
 A build of T-180 `baf2328a` (branch `lib-hub-songs`, one commit on 6cb0dab9, tree in `C:/consonance-scratch/lib-ripples`), laid aside ready to install. It takes the place of 6cb0dab9 as the next install. Your 6cb0dab9 build stays where it is as the way back.
 
