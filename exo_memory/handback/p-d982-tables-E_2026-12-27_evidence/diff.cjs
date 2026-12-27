@@ -1,0 +1,3 @@
+const a=require('./shows_before.json'),b=require('C:/consonance-scratch/e-d797-seams/app/home/world/areas/shows.json'),R=(t)=>({hub:t.hub,roof:t.roof,protos:t.protos,...t.shots}),x=R(a),y=R(b);let n=0,m=0;
+for(const k in y){const g=x[k].filter(p=>!y[k].includes(p)),w=y[k].filter(p=>!x[k].includes(p));n+=g.length;m+=w.length;if(g.length||w.length)console.log(k+': '+x[k].length+' -> '+y[k].length+(g.length?'  gone: '+g.join(' '):'')+(w.length?'  new: '+w.join(' '):''))}console.log('gone',n,'new',m);
+const own=new Set([...y.hub,...y.roof]);console.log('hub shots outside hub rows:',require('C:/consonance-scratch/e-d797-seams/app/home/world/idleshots.js').SHOTS.filter(s=>!s.out&&y[s.name]).map(s=>[s.name,y[s.name].filter(p=>!own.has(p))]).filter(q=>q[1].length))
