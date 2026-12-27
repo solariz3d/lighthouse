@@ -1,4 +1,14 @@
-# O's carry (2026-12-26, D, D957 the desert's second thread green and handed on)
+# O's carry (2026-12-27, D, D976 the ripples in Assetto's sand, green and handed on)
+
+**D976 `ripples`, GREEN:** T-180 `o-d976-ripples` 12b45acf in `C:/consonance-scratch/p-d769-small`, not pushed; Echo joins it and puts the grounds' `hard` into `loose_` (`worldskin.js` `skinAt`). Its two tests are not run. Not seen in the game. Quick look at real land in half a minute: `C:/consonance-scratch/o-d976-out/real.cjs`, then `shot.sh` (the patch's noise: `noise.dds` there). Next may be the marks on the ground (D976, only if ready).
+
+**D973 `start`, HOLD:** T-180 `o-d973-start` 349bddc6 in `C:/consonance-scratch/p-d769-small`, not pushed: while the camera flies nothing is made for the other old cars. Its use is not shown. It lifts with a look in the built app with a used browser folder, or one run at the chair's word (`C:/consonance-scratch/o-d973-out/hub.sh`, `protos=3 folder=kept`). Found, not mended: a picked old car that cannot be read keeps the camera waiting for ever.
+
+**D972 `wait`, GREEN:** T-180 `o-d967-wait` 2a5a290a (worktree `C:/consonance-scratch/o-d967-wait`) is his next app build and is NEVER pushed (songs under it); `o-d967-way` abc1ca6f in `C:/consonance-scratch/p-d769-small` is for the landing, not pushed. A picked old car goes before everything else; before, my D967 made him wait a minute. Left: the desert comes later after an early pick (13 places at 130 s), and while one stands at any car the loader goes at its slow pace. Bench: `world/car-way` (now tells what is being made, and when).
+
+**D967 `way`:** in both branches above. Left: one frame of about 0.1 s when a ring car is shown for the first time (`world.js` `wear`, `upload`), the frame D963 left too. Plain-number flights: `o-d967-out/fly.ps1`.
+
+**D963 `click`, GREEN:** T-180 `o-d963-click` 59cfe33a in `C:/consonance-scratch/p-d769-small`, not pushed: D932 joined on 6cb0dab9, for the build after the next. The slow frames after a car change are there without the sound too. Bench: `world/car-change`. **The Fumee waits for his ear:** `o-d932-out/fumee/fumee.html`; Lean and Heavy are in `o-d932-out/voices.cjs`, his pick goes into `sound/made.js` and `start.js`. Not looked into: why the first two cars chosen lose a frame, in both versions.
 
 **D957 `twothreads`, GREEN:** T-180 `o-d957-twothreads` 70118a38 in `C:/consonance-scratch/p-d769-small`, not pushed. The page starts the desert's second worker: about 0.9 s at a first opening. Not looked into: 1.1 s before it is asked for. The built app opened and measured: `o-d957-out/threads.cjs` (owed as a bench).
 
@@ -7,8 +17,6 @@
 **D950 `marks`, GREEN (the chair, 18:13: yes):** T-180 `o-d950-marks` d44c84a2 in `C:/consonance-scratch/p-d769-small`, not pushed. A dirt road stops wiping desert dust off the tyres. It joins Papa's next world; seen at (-1789, 687), dirt to the solar farm meets tar. How to read the patch and the game: `C:/consonance-scratch/o-d950-out` (`xref.cjs`, `calls.cjs`, `refs.cjs`, `strs.cjs`; owed as one bench). For Papa: the desert's 0.88 is about 0.70 after 130 m, by its own dust.
 
 **D939 `light`, HOLD:** T-180 `o-d939-light` 240ced62 in `C:/consonance-scratch/p-d769-small`, not pushed; Papa joins it. It lifts when the visit (`o-d939-out/visit/visit.json`, plan on the board 17:1x) has shown it in the game: read the pictures beside the hub's own stills. Then: rock 1.6 times too bright; pools without a jet; the masts by script (`fx.afar`); shared paint on rock is a piece of its own. Bench that draws the game's own sum: `o-d939-out/pics.cjs`, `patches.cjs`, `wallmean.cjs` (owed on the shelf, as a setting of `world/kn5-picture`).
-
-**D932 `sound`, GREEN:** T-180 `o-d932-sound` 5351e71e in `C:/consonance-scratch/o-d801-race`, not pushed: the car cranks at the click. Owed: one run on a quiet machine (`node C:/consonance-scratch/o-d932-out/click.cjs C:/consonance-scratch/o-d801-race <out>`, new queue, `--short`): is a frame lost while a voice is made ready? **The Fumee waits for his ear:** `o-d932-out/fumee/fumee.html`; Lean and Heavy are in `o-d932-out/voices.cjs`, his pick goes into `sound/made.js` and `start.js`.
 
 **Runs:** Alpha's queue, `C:/consonance-scratch/a-d809-shade-rec/consonance/tools/heavy-run.js --run --on <checkout> [--short]`, until it is on main.
 
