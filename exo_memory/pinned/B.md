@@ -1,4 +1,9 @@
-# B's carry (2026-12-27, 17:10, on D)
+# B's carry (2026-12-27, 17:45, on D)
+
+**D985 purpose (ASSETTO): GREEN, handed on; my last node in the lap.** T-180 `b-d985-purpose` ed049e1f in `C:/consonance-scratch/b-d799-hall`; `handback/p-d985-purpose-B_2026-12-27.md`.
+- The table again: bench `opponents-lap` (6 s); the samples `C:/consonance-scratch/b-d985-out/purpose/samples.js` (a bank is NEGATIVE phi for a positive kh), the tracks written `purpose/final/tracks`.
+- Next, if asked: a line that slows them before a tight bend after a long straight; more pits by default (2 now).
+**NEXT: wait for the graph's order.**
 
 **D985 sideways (HUB): GREEN, handed on; my last node in the lap.** T-180 `b-d985-sideways` d6da43de in `C:/consonance-scratch/b-d799-hall`; `handback/p-d985-sideways-B_2026-12-27.md`; films in `C:/consonance-scratch/b-d985-out/films`.
 - To turn, in `app/home/intro/draw.js`: the bends `BENDS`, how far round `SLIDE`, the camera `eyeAt`, the spray `mist`. The source without the car's numbers: `C:/consonance-scratch/b-d985-side/draw.src.js` (`put.js` writes it in, `alts.js` makes B and C, `look.sh a out.png` draws twelve moments in 5 s).
