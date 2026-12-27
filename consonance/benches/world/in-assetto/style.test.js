@@ -17,8 +17,8 @@ test('killed while the game is open: the style was chosen, and his own is back',
   assert.strictEqual((await ours(m)).length, 0); assert.ok(!fs.existsSync(there(m))); allBack(m);
 });
 test('a part with the style that crashes, then one without: the second runs under his own', async () => {
-  const m = world(), style = styleIn(m), r = await go(m, JSON.stringify({ t180b_a: 'closed', t180b_b: 'whole' }), listOf(m, [{ name: 'a', track: 't180b_a', style }, { name: 'b', track: 't180b_b' }]));
-  const rows = JSON.parse(fs.readFileSync(path.join(m.out, 'visit.json'), 'utf8')); assert.strictEqual(rows[1].state, 'gone through', r.said); assert.strictEqual(r.said.match(/the weather style/g).length, 1); assert.ok(!fs.existsSync(there(m))); allBack(m);
+  const m = world(), style = styleIn(m), r = await go(m, JSON.stringify({ t180b_z: 'whole', t180b_a: 'closed', t180b_b: 'whole' }), listOf(m, [{ name: 'z', track: 't180b_z' }, { name: 'a', track: 't180b_a', style }, { name: 'b', track: 't180b_b' }]));
+  const rows = JSON.parse(fs.readFileSync(path.join(m.out, 'visit.json'), 'utf8')); assert.deepStrictEqual(rows.map((p) => p.state), ['gone through', 'crashed', 'gone through'], r.said); assert.strictEqual(r.said.match(/the weather style/g).length, 1); assert.ok(!fs.existsSync(there(m))); allBack(m);
 });
 test('a style of that name that is there already is left alone, and nothing is opened', async () => {
   const m = world(), style = styleIn(m); fs.mkdirSync(there(m)); fs.writeFileSync(path.join(there(m), 'weather.lua'), 'older'); await assert.rejects(go(m, 'whole', { style }), /is there already/);

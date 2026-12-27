@@ -1,0 +1,9 @@
+// node -r this tools/world-ac.cjs --world ...: the same writer, of a world of three places, their roads and the land round them
+const R='C:/consonance-scratch/p-d799-dress/src/export/',WHOLE=require(R+'worldwhole.js'),WRITE=require(R+'worldwrite.js'),LAND=require(R+'worldland.js'),NAMES=['gaseast','cinema','motel'],FAR=420;
+let at=[];const near=(x,z,by=FAR)=>at.some(q=>Math.hypot(q[0]-x,q[1]-z)<(q[2]||by));
+const open=WHOLE.openWhole;WHOLE.openWhole=async(o)=>{const w=await open(o);w.places=w.places.filter(p=>NAMES.includes(p.name));if(w.places.length!==NAMES.length)throw Error('places: '+w.places.map(p=>p.name));at=w.places.map(p=>[p.middle[0],p.middle[2]]);const b=w.roads.map(r=>r.beds.get('the drive')).find(Boolean);let k=0;for(let i=0;i<b.x.length;i++)if(Math.abs(Math.hypot(b.x[i],b.z[i])-315)<Math.abs(Math.hypot(b.x[k],b.z[k])-315))k=i;at.push([b.x[k],b.z[k],150]);
+ for(const r of w.roads){r.lengths=r.lengths.map(l=>{const P=l.attributes.position[0],I=[];for(let t=0;t<l.index.length;t+=3)if([0,1,2].some(k=>near(P[3*l.index[t+k]],P[3*l.index[t+k]+2])))I.push(l.index[t],l.index[t+1],l.index[t+2]);return{...l,index:Uint32Array.from(I)}}).filter(l=>l.index.length)}
+ w.sides={...w.sides,bags:w.sides.bags.map(b=>({...b,list:b.list.filter(m=>{const P=m.position;return P.length&&near(P[0],P[2])})})).filter(b=>b.list.length)};w.rest=[];w.hall=null;w.yards=w.yards.filter(y=>NAMES.includes(y.name));return w};
+let land=null;const under=LAND.underRoads;LAND.underRoads=(l,r)=>{land=l;return under(l,r)};
+const ground=WRITE.groundOf;WRITE.groundOf=async(...a)=>{const g=await ground(...a),all=land.tiles.length;land.tiles=land.tiles.filter(t=>near(t.x0+t.size/2,t.z0+t.size/2,FAR+t.size*0.75));console.log('land tiles',land.tiles.length,'of',all);return g};
+setInterval(()=>{if(process.exitCode)process.exit()},400).unref();

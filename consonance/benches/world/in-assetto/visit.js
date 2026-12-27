@@ -3,7 +3,7 @@
  * so that another process (guard.js) or another day (put-back) can end what this one began. */
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const { keep, putBack, letGo, walk, writtenSince } = require('./keep.js');
-const G = require('./game.js'), APP = require('./app.js'), { memoryOf } = require('./memory.js');
+const G = require('./game.js'), APP = require('./app.js'), { memoryOf } = require('./memory.js'), { loadOf, between } = require('./load.js');
 const refuse = (m) => Object.assign(new Error('refused: ' + m), { refused: true });
 /** nothing may be opened at all now, whatever the folder: the next one of a list is not tried either */
 const refuseAll = (m) => Object.assign(refuse(m), { all: true });
@@ -68,8 +68,10 @@ const closedByHand = (code, docs, since) => { const p = path.join(docs, 'logs', 
 /** opens the game and waits: { how: 'whole' | 'hang' | 'closed' | 'byhand' | 'stopped' | 'late' | 'quick', load, tour, memory } */
 async function openAndWait(dir, game, app, { exe, docs, loadLimit, tourLimit, quick, deadline }, say) {
   const out = path.join(app, 'out'), t = Date.now(); setState(dir, { launching: t, own: null }); const g = await G.start(game, exe); setState(dir, { own: g.own }); say('the game is open (' + (g.own ? g.own.pid : 'and already gone') + ')');
-  const since = () => (Date.now() - t) / 1000, memory = memoryOf(g.own && g.own.pid, say), sofar = path.join(out, 'sofar.json'); let load = null, told = 0, asked = 0, stop = 0;
-  const end = async (r) => ({ ...r, memory: await memory.end() });
+  const since = () => (Date.now() - t) / 1000, memory = memoryOf(g.own && g.own.pid, say), work = loadOf(g.own && g.own.pid, say), sofar = path.join(out, 'sofar.json'); let load = null, told = 0, asked = 0, stop = 0;
+  // what the processor and the card did meanwhile, laid to each stop, and to each second of a way
+  const laid = (tour, l) => { for (const s of tour?.stops || []) { if (s.from) s.load = between(l.rows, s.from, s.to); if (s.way) s.way.load = s.way.seconds.map((_, i) => between(l.rows, s.from + i - 0.5, s.from + i + 1.5)); for (const b of s.bare || []) b.load = between(l.rows, b.from, b.to); } };
+  const end = async (r) => { const m = await memory.end(), l = await work.end(); laid(r.tour, l); return { ...r, memory: m, load_: l }; };
   for (;;) {
     await G.sleep(200); if (load === null && fs.existsSync(path.join(out, 'started.json'))) { load = since(); say(`the first picture stood after ${load.toFixed(1)} s`); }
     // the memory is asked for while it loads, and then only when a stop is over: never while frames are timed

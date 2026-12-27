@@ -1,8 +1,10 @@
-# P carry (after D941 yards, on D, 2026-12-26)
+# P carry (after D966 cars, on D, 2026-12-27)
 
 - D946 GREEN: the new Assetto world, `Z:/consonance/p-d940/w1/t180b_world_look`, NOBODY has driven it; T-180 `p-d940-lighter` 07bb683a in `C:/consonance-scratch/p-d799-dress`. `p-d946-ground-P_2026-12-26.md`; write again: `full.sh`, then `rest.sh`, in its evidence (new folder name). Keep `p-d924`, `p-d920`, `p-d940`. If he says it drags or loads slowly: hit triangles, 28.8 M.
-- D941 YARDS GREEN: T-180 `p-d941-yards` d006ae48 in `C:/consonance-scratch/p-d805-yard`, five commits, a place each; sheets `p-d941-out/sheet/`; `p-d941-yards-P_2026-12-26.md`. Nobody has driven it. Small, open: a kink in the drive-in's left track at the mouth, its earth's straight end on the tar.
-- LIKELY NEXT: the yards into Assetto. NO yard is in the D946 world (HALO's neither), he was told. First the exporter's rows for `yard-tar` and `yard-earth` (`src/export/look/table.js`; its branch has no `roads_yards.js`), then a write with yards and palms. The drive-in must be DRIVEN there: way in, lanes, banks over their whole length.
+- D966 CARS GREEN: T-180 `p-d966-cars` 5d2d19c2 in `C:/consonance-scratch/p-d805-yard`; `p-d966-cars-P_2026-12-26.md`. If it comes back: more dents, a third rust; then coupe, van, racer (sketched in `p-d966-out/family.jpg`). Bake: `p-d966-out/bake.sh`, then `pack.sh`, 40 s, short lane. Look: `hub.sh`. No Blender or hub while his builder is open.
+- D951 GREEN: T-180 `p-d951-yardsac` 20b1ef7a in `C:/consonance-scratch/p-d799-dress` (07bb683a, the yards and Echo's 27f2a839 joined). Three places at `Z:/consonance/p-d951/t180b_yards7`; nobody drove them. Scripts in its evidence: `cut.cjs` (a small world by the real writer, 80 s), `way.cjs`, `gap.cjs`.
+- LIKELY NEXT: the whole world written once, with Oscar's tyre marks joined (CHANGELOG and MAP clash only) and what he finds driving. LOOK at it with bench `written-above` first; the round place behind the hub is new in it. Then: the hub's new desert floor (`grounds.bin`) is unknown to the exporter, `export_worldskin` 2 red.
+- A node script of mine ends with process.exit, always: one held a slot 37 minutes.
 - D941 lessons: a table row is not a picture: ask who LAYS it; put the eye's height in a picture's name; print the field as letters (`ruts2.mjs`) before guessing a cause; a third look needs the chair's word.
 - D946 lessons: parse every file an edit touched (a swallowed brace drops a whole place, and only NOT BUILT says so); break-code tests the last COMMIT; read a write's exit, not its last line.
 - Mine too: the Well's sound (HE hears it first); `p-l406-frame` 9afe9698; `p-l406-first` a4379e97; both GREEN.
@@ -11,7 +13,6 @@
 - Red on main's own land: `hub-ground` 2, `hub-land` 1, `hub-roadside` 1, `world-lie` 2, `hub-network` 2 (the town). A red file: ask the row on main first.
 - After any join, BEFORE pictures: `hub-circuit-land`, `roadside-edges`, `-index`, `-ring`, `-rock`, `hub-ground`, `hub-land`, `hub-areas`; then triangles from the hub, the drive and the new place.
 - Look at `C:/Consonance/data/heavy-run.hold` by itself before EVERY batch, not once a lap: broken twice (D813, D896). Three test files or fewer need no slot. A bench is one station.
-- Mine if they come back: D812 `worldview.js`, `worlddepth.js`; D809 `stops/parts.js`; `WHOLE` (landdraw.js), `STREWN`, `GONE` (roadside), `HOLDS` (wall.js), broken.js.
 - The graph's scope counts from the graph's own base: never merge today's main into the branch handed on.
 - A near version of a place awaits `kit.ready()` itself, or it has no shadows and nothing says so.
 - A new road needs a rank (`ring/ranks.js`), a plate word (`signs.js`: the sheet is FULL) and a mouth (`roads_joins.js`). A round is drawn 16 m, not 15.

@@ -1,0 +1,5 @@
+shim off work 0 ms: 11577 frames, middle 0.20, p90 0.40, p95 0.40, p99 0.60; over 10 ms: 0.0 %, their middle -
+shim on  work 0 ms: 196 frames, middle 17.60, p90 18.60, p95 18.80, p99 19.20; over 10 ms: 85.2 %, their middle 17.80
+shim on  work 1 ms: 235 frames, middle 18.40, p90 19.30, p95 19.40, p99 19.70; over 10 ms: 66.0 %, their middle 18.80
+shim on  work 2 ms: 297 frames, middle 2.50, p90 20.10, p95 20.30, p99 20.70; over 10 ms: 45.1 %, their middle 19.70
+shim off work 2 ms: 1376 frames, middle 2.20, p90 2.30, p95 2.30, p99 2.50; over 10 ms: 0.0 %, their middle -

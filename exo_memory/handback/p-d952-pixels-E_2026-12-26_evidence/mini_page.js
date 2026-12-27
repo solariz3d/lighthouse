@@ -1,0 +1,10 @@
+import * as THREE from '/app/vendor/three/build/three.webgpu.js';
+import { pass, mrt, output, velocity, rtt, vec4, float, max } from '/app/vendor/three/build/three.tsl.js';
+import { taau } from '/app/vendor/three/addons/tsl/display/TAAUNode.js';
+const W=640,H=480,squeeze=(c)=>vec4(c.rgb.div(max(c.r,max(c.g,c.b)).add(1)),1),open=(c)=>vec4(c.rgb.div(float(1).sub(max(c.r,max(c.g,c.b))).max(0.002)),1);
+window.run=async({reversed,mode,samples=0,frames=128})=>{const r=new THREE.WebGPURenderer({antialias:false,reversedDepthBuffer:reversed});r.setSize(W,H);r.toneMapping=THREE.ACESFilmicToneMapping;document.body.append(r.domElement);await r.init();
+ const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(40,W/H,0.1,1000);c.position.set(0,0,6);s.background=new THREE.Color(0.55,0.5,0.45);const box=(w,h,x,z,col,k,t)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,0.05),new THREE.MeshBasicNodeMaterial({color:new THREE.Color(...col).multiplyScalar(k)}));m.position.set(x,0,z);m.rotation.z=t;s.add(m)};
+ box(0.35,5,-1,0,[0.02,0.02,0.025],1,0.02);box(0.16,3.4,-1,0.1,[0.5,1,0.8],12,0.02);box(0.010,5,0,0,[0.02,0.02,0.02],1,0.02);box(0.010,5,0.8,0,[0.02,0.02,0.02],1,0.35);box(0.3,5,1.6,0,[0.02,0.02,0.025],1,-0.05);
+ const pp=new THREE.RenderPipeline(r),p=pass(s,c,{samples});if(mode==='full')pp.outputNode=p;else{p.setMRT(mrt({output,velocity}));p.setResolutionScale(1/1.5);const col=p.getTextureNode('output'),low=rtt(mode==='squeezed'?squeeze(col):vec4(col.rgb,1));low.setResolutionScale(1/1.5);const t=taau(low,p.getTextureNode('depth'),p.getTextureNode('velocity'),c).getTextureNode();pp.outputNode=mode==='squeezed'?open(t):vec4(t.rgb,1)}
+ for(let i=0;i<frames;i++){r._nodes.nodeFrame.update();pp.render();if(i%16===15)await r.backend.device.queue.onSubmittedWorkDone()}
+ r._nodes.nodeFrame.update();pp.render();const k=new OffscreenCanvas(W,H);k.getContext('2d').drawImage(r.domElement,0,0);const u=new Uint8Array(await(await k.convertToBlob({type:'image/png'})).arrayBuffer());let t='';for(const b of u)t+=String.fromCharCode(b);r.domElement.remove();r.dispose();return btoa(t)};window.ok=true;
