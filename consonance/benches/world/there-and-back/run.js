@@ -4,6 +4,7 @@
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
 const { launch } = require('../../lib/hubworld.js'), { refuse } = require('../../lib/tree.js'), { serve, gameCars, carsOf } = require('../../pictures/app-page/run.js'), { memory } = require('../frame-times/tour.js');
 const OPENS = Number(process.env.THERE_OPENS) || 100;   // s: the longest the hub may take to open
+const DRAWS = Number(process.env.THERE_DRAWS) || 60;    // s: the longest the builder may take to draw the hub's world
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---- what is changed in files as they are served ----
@@ -45,7 +46,7 @@ async function over(page, { name, out, log, fault, spoil }) {
   for (const spoilt of spoil ? [false, true] : [false]) {
     const tag = spoilt ? 'spoilt' : 'builder', row = { spoilt, drawn: 0 };
     await page.evaluate(() => { const w = window.__race.world(); w.__mine = true; window.__lent = 0; const H = window.T180Home; if (H && H.BUILDER_FROM_HUB && !/world=1/.test(H.BUILDER_FROM_HUB)) H.BUILDER_FROM_HUB += '&world=1';   /* the builder with the desert under it: its plain view borrows nothing */ if (w.W && w.W.lend && !w.W.__told) { const lend = w.W.lend; w.W.__told = true; w.W.lend = (o) => { const L = lend(o), draw = L.draw; L.draw = (...a) => { window.__lent++; return draw(...a); }; return L; }; } });
-    await page.$eval('[data-tab="build"]', (e) => e.click()); if (!await until(() => window.T180BuilderFrame && window.__lent > 2, 60)) fault('the builder drew nothing of the hub\'s world in 60 s');
+    await page.$eval('[data-tab="build"]', (e) => e.click()); if (!await until(() => window.T180BuilderFrame && window.__lent > 2, DRAWS)) fault(`the builder drew nothing of the hub's world in ${DRAWS} s`);
     await sleep(3000); row.drawn = await page.evaluate(() => window.__lent); await page.screenshot({ path: path.join(out, `${name}_${tag}_over.jpg`), quality: 85 });
     const t = Date.now(); if (!await page.evaluate((s) => { const B = window.T180BuilderFrame; if (!B) return false; if (s) B.spoilt(); B.leave(); return true; }, spoilt)) { fault('the builder was not open'); break; }
     const there = await until(() => { const w = window.__race.world(), s = document.getElementById('drive-world'), l = w && w._loop ? w._loop.state() : null; return !!l && l.shown && s.dataset.placeholder !== 'true' && l.frames > 0; }, OPENS); row.back = +((Date.now() - t) / 1000).toFixed(2); if (!there) fault('the hub did not come back from under the builder');
