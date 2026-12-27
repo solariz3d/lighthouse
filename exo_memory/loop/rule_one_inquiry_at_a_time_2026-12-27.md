@@ -18,5 +18,8 @@ What runs now outside 1 ends at its next commit, writes where it stands, and sto
 - 1: the split second in which the whole world shifts: looked for on his drive of the new world, no search before it.
 - 1: HIS, 04:16: "the headlights are way too brigtht at pitch black night ... the nighttime ambience looks good, but then the headlights blow it up". Oscar's new sun factor (0.35 to 0.225, D979) should leave 0.38 of a headlight's light on ground and walls, by the same sum; it is in the join. So: nothing more to build before the world. The night's own look stays as it is. His eye on it in the new world; still too bright, then one more figure, for the land alone.
 - 1: from Echo's hand-back, no owner: bushes like dark cups, no yellow dashes on the roads, two black lines at the airfield. Into the list he gets with the world.
+- 1: from the world's hand-back: the marks on the ground (0.5 cm over the breakers' floor, 16 cm over the plant's land); the gravel of the dam's yard climbs the rock beside the wall; the wrecks' far copies; a town doorway in grey; windows of far houses; the film; the sock and the pendulum.
+- 1: the new grandstand (48cb49d4) is on T-180's main and NOT in the world he drives: a-d976-world was joined before it.
+- 1: the room's hub build order must also bring its world: with 2, not before.
 - 2: whatever he says about the hub from here on.
 **Wrong if** two inquiries are open at once, or he gets word of a small part by itself.
