@@ -21,3 +21,7 @@
 - His replay, if he saves one, is the first thing to open (`Documents/Assetto Corsa/replay`), read only.
 TIER: prove it — seen at once: no; cheap to undo: yes
 **Wrong if** he drives flat out for three minutes and the world jumps once.
+
+## Added 23:21
+- **Two replays of the drive are kept:** `C:/consonance-scratch/lib-from-L-1225/assettofirst/replay_2319/` (copied out of the game's temp folder, by their names 23:19:14 and 23:19:51). Not opened: whether the moment is in them is not known.
+- The game is closed since about 23:20 and the card back at 1,194 MB. **He does not drive again until our work is at rest** (his, 23:20), so the machine is free for this.
