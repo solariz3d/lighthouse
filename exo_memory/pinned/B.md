@@ -1,4 +1,8 @@
-# B's carry (2026-12-27, 01:25, on D)
+# B's carry (2026-12-27, 02:40, on D)
+
+**D974 cinema: GREEN, handed on; no code.** `handback/p-d974-cinema-B_2026-12-27.md`. His stops at the cinema, the stations and the motel were `yardOf` in one go; in steps since ed3b79ee, so in b21a750a.
+- Next to trace, if asked: the grandstand (62 ms in b21a750a). `cinema.sh`, `loaded.sh` in `C:/consonance-scratch/b-d968-out`: change `place=`; read with `gap.cjs <run> 24 <place>` (work, clean-up or no processor) and `gcs.cjs`. A second use: a setting of the bench `frame-times`.
+**NEXT: nothing in hand; wait for an order.**
 
 **D973 twice: GREEN, handed on; a measurement, no code.** `handback/p-d973-twice-B_2026-12-27.md`. A new browser folder makes the stops (252 over 25 ms; a used one 56, a used one with its shader store emptied 35). D968's cause below is weaker than it says.
 - Every timing from now on in a used folder: `rec.cjs` with `dir=<name> fresh=no`, after one opening that fills it. `patch=same.cjs` holds the idle camera to one seed. Beside each other: `cmp.cjs`, `after.cjs`; a store by date: `store.cjs`; his own openings: `his.cjs` (all in `C:/consonance-scratch/b-d968-out`).
