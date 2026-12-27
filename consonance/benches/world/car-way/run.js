@@ -11,8 +11,11 @@ function stepsOf(text) {
 }
 /** In the page: every frame's length, where the camera is and what it looks at, and what the browser says of its long frames. */
 function watch() {
-  const C = window.__cw = { rows: [], long: [] }; let last = performance.now();
+  const C = window.__cw = { rows: [], long: [], card: [] }; let last = performance.now();
   const go = () => { const n = performance.now(), e = document.querySelector('#drive-world t180-world'), W = e && e.W, c = W && W.camera; if (c) { const m = c.matrixWorld.elements, s = e.protosAt ? e.protosAt() : { at: 'hub' }; C.rows.push([n, n - last, m[12], m[13], m[14], -m[8], -m[9], -m[10], c.fov, s.at, W.making || '', W.idle ? W.idle.state().state : '']); } last = n; requestAnimationFrame(go); }; requestAnimationFrame(go);
+  // what is handed to the card, by the doors it goes through: shaders built the way that holds the card's own process up, pictures, and shapes
+  const door = (o, k, what, size) => { if (!o || !o[k]) return; const was = o[k]; o[k] = function (...a) { const t = performance.now(), r = was.apply(this, a); C.card.push([t, performance.now() - t, what, size(a, this)]); return r; }; }, P = (n) => window[n] && window[n].prototype, area = (s) => (s.width || s[0] || 1) * (s.height || s[1] || 1) * (s.depthOrArrayLayers || s[2] || 1);
+  door(P('GPUDevice'), 'createRenderPipeline', 'shader held up', () => 0); door(P('GPUDevice'), 'createRenderPipelineAsync', 'shader', () => 0); door(P('GPUDevice'), 'createTexture', 'picture made', (a) => area(a[0].size) * 4); door(P('GPUQueue'), 'writeTexture', 'picture sent', (a) => a[1].byteLength || 0); door(P('GPUQueue'), 'copyExternalImageToTexture', 'picture copied', (a) => area(a[2]) * 4); door(P('GPUQueue'), 'writeBuffer', 'shapes sent', (a) => (a[4] !== undefined ? a[4] : a[2].byteLength) || 0); door(P('GPUDevice'), 'createBuffer', 'shapes made', (a) => a[0].size);
   try { new PerformanceObserver((l) => { for (const e of l.getEntries()) C.long.push([e.startTime, e.duration, e.scripts.map((s) => `${(s.sourceURL || '').split('/').pop()} ${s.sourceFunctionName} ${Math.round(s.duration)}`).join('; ')]); }).observe({ type: 'long-animation-frame', buffered: true }); } catch (e) { /* a browser without it tells the rest */ }
 }
 /** rows of watch() from a pick on -> { off, end, way, halts, top, turn, passed }: ms to its first movement and to its last, m gone, [ms, how long] it stood in between, m/s and degrees/s at the most, the ring's cars whose own place it came through */
@@ -25,6 +28,8 @@ function moveOf(rows, from, stands = []) {
   const passed = stands.map((p, i) => [i, Math.min(...on.map((x) => Math.hypot(rows[x[3]][2] - p[0], rows[x[3]][4] - p[2])))]).filter((x) => x[1] < 0.5).map((x) => x[0]);
   return { off: Math.round(v[first][0]), end: Math.round(v[last][0]), way: r1(way), halts, top: r1(Math.max(...on.map((x) => x[1]))), turn: Math.round(Math.max(...on.map((x) => x[2]))), frames: ms.length, longest: r1(Math.max(...ms)), middle: r1([...ms].sort((a, b) => a - b)[ms.length >> 1]), passed, at: [rows[on[0][3]][0], rows[on.at(-1)[3]][0]] };
 }
+/** what went to the card between two moments: ['shader held up x3 12 ms', 'picture sent x2 1.4 MB'], what is under 0.3 MB and 1 ms left out */
+function cardOf(card, a, b) { const n = new Map(); for (const [t, d, what, size] of card) if (t + d > a && t < b) { const k = n.get(what) || [0, 0, 0]; k[0]++; k[1] += d; k[2] += size; n.set(what, k); } return [...n].filter(([w, k]) => /shader/.test(w) || k[1] >= 1 || k[2] >= 3e5).map(([w, [c, d, s]]) => `${w} x${c}${s ? ` ${r1(s / 1e6)} MB` : ''}${d >= 1 ? ` ${r1(d)} ms` : ''}`); }
 /** the ways seen from above, as an svg: the ring's cars, the plates, a dot every 0.1 s */
 function drawn(moves, stands) {
   const all = [...moves.flatMap((m) => m.line), ...stands.map((p) => [p[0], p[2]])], x0 = Math.min(...all.map((p) => p[0])) - 4, z0 = Math.min(...all.map((p) => p[1])) - 4, w = Math.max(...all.map((p) => p[0])) + 4 - x0, h = Math.max(...all.map((p) => p[1])) + 4 - z0, S = 9, col = ['#0072b2', '#d55e00', '#009e73', '#cc79a7', '#e69f00', '#56b4e9'], P = (p) => `${r1((p[0] - x0) * S)},${r1((p[1] - z0) * S)}`;
@@ -42,6 +47,8 @@ async function one(root, tag, { inputs, steps, log, game, out }) {
     await page.goto(`http://127.0.0.1:${srv.address().port}/${inputs.page}`, { waitUntil: 'load' }); await page.evaluate(() => { document.title = 'zz-headless-test'; });
     await page.waitForFunction(() => { const e = document.querySelector('#drive-world t180-world'); if (!e || !e.W || !e.W.drawnWhole) return false; if (!window.__up) { window.__up = 1; e.W.drawnWhole.then(() => { window.__up = 2; }); } return window.__up === 2 && !document.body.dataset.opening; }, { timeout: OPENS * 1000, polling: 'raf' });
     const shown = await page.evaluate(() => performance.now()); log(`${tag}: the hub shows at ${Math.round(shown)} ms`);
+    // the places out in the land that stand, and those that were left out
+    const placesIn = () => page.evaluate(() => { const D = document.querySelector('#drive-world t180-world').W, A = D.solar && D.solar.desert && D.solar.desert.areas; if (!A) return null; const all = [A.info(), A.stops && A.stops()].filter(Boolean); return { in: all.flatMap((x) => Object.keys(x.areas)), failed: all.flatMap((x) => Object.keys(x.failed)) }; });
     const go = async () => { const picks = [];
       for (const s of steps) {
         if (s.does === 'until') { const now = await page.evaluate(() => performance.now()); await sleep(Math.max(0, shown + s.n * 1000 - now)); continue; } if (s.does === 'after') { await sleep(s.n * 1000); continue; }
@@ -49,14 +56,15 @@ async function one(root, tag, { inputs, steps, log, game, out }) {
         const r = await page.evaluate((s) => { const H = window.__home, st = H.state, t = window.__cwAt = performance.now(), press = (k) => { const b = document.querySelector(`[data-k="${k}"]`); if (!b || b.offsetParent === null) return false; b.click(); return true; };
           const ok = s.does === 'novice' ? press('kind-novice') : s.does === 'proto' ? (s.n === null ? press('kind-proto') : !!H.selectProto(st.protos[s.n - 1].id)) : s.n === null ? press('kind-t180') : !!H.selectCar(st.cars[s.n - 1].id); return { t, ok }; }, s); if (!r.ok) fault(`"${s.says}": its button is not there`); picks.push({ says: s.says, t: r.t }); }
       await sleep(1000); return picks; };
-    let picks; if (inputs.film === 'yes') { const cdp = await page.createCDPSession(); res.film = await film(cdp, path.join(out, tag.replace(/\s+/g, '_')), async () => { picks = await go(); }); } else picks = await go();
-    const { rows, long, n } = await page.evaluate(() => { const C = window.__cw, W = document.querySelector('#drive-world t180-world').W; return { rows: C.rows, long: C.long, n: W.n }; });
+    const stood = await placesIn(); let picks; if (inputs.film === 'yes') { const cdp = await page.createCDPSession(); res.film = await film(cdp, path.join(out, tag.replace(/\s+/g, '_')), async () => { picks = await go(); }); } else picks = await go();
+    const now = await placesIn(); if (now && stood) { res.places = { before: stood.in, after: now.in, failed: now.failed }; log(`${tag}: places that stand: ${stood.in.length} as the picks began, ${now.in.length} at their end${stood.in.every((x) => now.in.includes(x)) ? '' : ', AND SOME ARE GONE'}; left out: ${now.failed.join(', ') || 'none'}`); }
+    const { rows, long, card, n } = await page.evaluate((slow) => { const C = window.__cw, W = document.querySelector('#drive-world t180-world').W; return { rows: C.rows, long: C.long, card: C.rows.filter((x) => x[1] > slow).flatMap((x) => C.card.filter((c) => c[0] + c[1] > x[0] - x[1] - 12 && c[0] < x[0])), n: W.n }; }, Number(inputs.slow));   // (only what lies in a late frame: all of it is too much to bring over)
     const eyes = await eyesOf(root, n);   // where the hub's own camera stands before each
     for (const [k, p] of picks.entries()) { const till = picks[k + 1] ? picks[k + 1].t : Infinity, mine = rows.filter((x) => x[0] > p.t - 40 && x[0] <= till), m = moveOf(mine, p.t, eyes); if (!m) { fault(`"${p.says}": the camera did not move`); continue; }
-      const span = rows.filter((x) => x[0] >= p.t && x[0] <= m.at[1]), late = span.filter((x) => x[1] > Number(inputs.slow)).map((x) => { const l = long.find((q) => q[0] < x[0] && q[0] + q[1] > x[0] - x[1] + 1); return { at: Math.round(x[0] - p.t), ms: r1(x[1]), making: x[10], ...(l ? { long: l[2] } : {}) }; }), go2 = rows.filter((x) => x[0] >= m.at[0] - 20 && x[0] <= m.at[1]); let t = -1e9;
+      const span = rows.filter((x) => x[0] >= p.t && x[0] <= m.at[1]), late = span.filter((x) => x[1] > Number(inputs.slow)).map((x) => { const l = long.find((q) => q[0] < x[0] && q[0] + q[1] > x[0] - x[1] + 1); return { at: Math.round(x[0] - p.t), ms: r1(x[1]), making: x[10], card: cardOf(card, x[0] - x[1] - 12, x[0]), ...(l ? { long: l[2] } : {}) }; }), go2 = rows.filter((x) => x[0] >= m.at[0] - 20 && x[0] <= m.at[1]); let t = -1e9;
       const row = { says: p.says, second: r1((p.t - shown) / 1000), ...m, late, late2: late.filter((x) => x.at >= m.off).length, line: go2.map((x) => [r1(x[2]), r1(x[4])]), dots: go2.filter((x) => { if (x[0] - t < 100) return false; t = x[0]; return true; }).map((x) => [r1(x[2]), r1(x[4])]), lengths: go2.map((x) => r1(x[1])) }; res.moves.push(row);
       log(`${tag}: ${p.says} at ${row.second} s: sets off after ${m.off} ms, ends at ${m.end}, ${m.way} m, top ${m.top} m/s, turns ${m.turn}/s; HALTS ${m.halts.length ? m.halts.map(([a, d]) => `${d} ms at ${a}`).join(', ') : 'none'}; by the place of cars ${m.passed.map((i) => i + 1).join(', ') || 'none'}; frames ${m.frames}, middle ${m.middle}, longest ${m.longest}, over ${inputs.slow}: ${row.late2} on the way, ${late.length - row.late2} before it`);
-      for (const l of late) log(`      at ${l.at}: ${l.ms} ms; being made: ${l.making || 'nothing'}${l.long ? '; ' + l.long.slice(0, 260) : ''}`); }
+      for (const l of late) log(`      at ${l.at}: ${l.ms} ms; being made: ${l.making || 'nothing'}; to the card: ${l.card.join(', ') || 'nothing'}${l.long ? '; ' + l.long.slice(0, 260) : ''}`); }
     if (inputs.film !== 'yes') { const b = await page.screenshot({ type: 'jpeg', quality: 80 }); fs.writeFileSync(path.join(out, tag.replace(/\s+/g, '_') + '_end.jpg'), b); } fs.writeFileSync(path.join(out, tag.replace(/\s+/g, '_') + '.svg'), drawn(res.moves, eyes));
   } finally { if (browser) await browser.close(); srv.close(); srv.closeAllConnections(); }
   return res;
@@ -68,4 +76,4 @@ async function run({ inputs, out, log }) {
   for (const [k, root] of roundsOf(trees, Number(inputs.turns)).entries()) { all.push(await one(root, `${path.basename(root)} ${k + 1}`, { inputs, steps, log, game, out })); fs.writeFileSync(file, JSON.stringify(all)); }
   log(file); return all.some((x) => x.faults.length || x.moves.some((m) => m.halts.length)) ? 1 : 0;
 }
-module.exports = { run, stepsOf, moveOf, drawn };
+module.exports = { run, stepsOf, moveOf, cardOf, drawn };
