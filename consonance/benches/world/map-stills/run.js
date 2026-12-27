@@ -192,6 +192,7 @@ const standing = ({ root, cars, scale, body, few, date, minutes, old, log }) => 
 const minutesOf = (x) => { const n = Number(x || W.IDLE_MIN); if (!(n > 0 && n <= 60)) throw T.refuse('minutes is a number above 0, 60 at most'); return n; };
 
 async function run({ inputs, out, log }) {
+  if (inputs.latitude === '') inputs = { ...inputs, latitude: undefined };   // the workshop hands a setting left out over as an empty text
   const stands = inputs.stand && inputs.stand !== 'no' ? inputs.stand : ''; if (stands && (!inputs.checkout || inputs.before || inputs.same || inputs.tracks || inputs.installed || inputs.page === 'builder')) throw T.refuse('stand is for the hub\'s world of one checkout: give checkout, and leave out before, same, tracks, installed and page builder');
   if (stands === 'end') { log(await W.endWorld(path.resolve(inputs.checkout)) ? 'the standing world is ended' : 'no world of this checkout stands'); return 0; }
   if (inputs.page === 'builder') return require('./builder.js').pictures({ inputs, out, log });   // the world under the track builder's road
