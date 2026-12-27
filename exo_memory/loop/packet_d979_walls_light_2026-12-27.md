@@ -25,12 +25,13 @@ READ FIRST:
 3. **Ground and wall of one stone are alike where they meet,** and the near and the far copy change together, or a cliff jumps.
 4. **One sheet, three hours:** noon, sun angle 80, night; the dam from the spot of his picture, and one cliff; the hub's beside them. Nobody opens the game, so it is our drawing by the patch's own sums, in his "3_clear" and in our own air: say plainly what such a drawing cannot show.
 5. **The night's bright place:** say if it is the same fault, if the files can tell. If not, "not known" is an answer.
-**Wrong if** at sun angle 80 any wall of ours is white, or noon is dull beside the hub.
+6. **The dam's four floods** (added 03:57; the note's point 4): near x 1359, z 2354, written at 969 in `fx.lua` where the next strongest group has 286. Down to what the hub's light gives on that wall. On the sheet: the dam by night from the road, from far and from near. It is the likely place of his bright area at night, not proven.
+**Wrong if** at sun angle 80 any wall of ours is white, or noon is dull beside the hub, or the dam burns by night.
 His filter's glare round bright things is his setting: not touched. The librarian puts a stopgap for the concrete into the world he has; that is not yours, and his word on it will be passed to you.
 
 ## How to work
 - Code: `C:/consonance-scratch/p-d769-small`. Commit your marks as they stand first, then `git switch -c o-d979-walls b943fb40` (Alpha's join). Records: go on in `o-d976-rec` in `C:/consonance-scratch/o-d807-stand-rec`.
-- Yours: `src/export/look/rules.js` and the light's factors in `look/table.js`. The rest of the table is Alpha's.
+- Yours: `src/export/look/rules.js` and the light's factors in `look/table.js`, and the lamps' strength in `look/fx.js`; Papa's lines in that file, on `p-d976-moves`, stay as they are. The rest of the table is Alpha's.
 - **He is in the game now. While acs.exe is open:** no hidden hub, browser or Blender, nothing over 3 GB. Sums, code and small pictures go on.
 - Heavy runs at BelowNormal through `C:/consonance-scratch/a-d809-shade-rec/consonance/tools/heavy-run.js`. Pictures from the bench `world/kn5-picture`, the hub's from `world/map-stills`. Big files go to Z:. No helpers, no new worktree. Push nothing, and nothing goes into his game folder.
 - T-180 is public: no lap ids, room paths or his words in code or commits.
