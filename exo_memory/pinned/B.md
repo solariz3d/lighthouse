@@ -1,4 +1,25 @@
-# B's carry (2026-12-27, 09:50, on D)
+# B's carry (2026-12-27, 14:55, on D)
+
+**D984 script (ASSETTO): GREEN, handed on.** T-180 `b-d984-script` c5fa1f1a in `C:/consonance-scratch/b-d799-hall`; `handback/p-d984-script-B_2026-12-27.md`.
+- To play it again: `bash C:/consonance-scratch/b-d984-out/scenes.sh` (4 s; `--breaks` 45 s, or in three parts at once with seats B0, B1, B2: 19 s); with the world's own table `node C:/consonance-scratch/b-d984-out/real.cjs`.
+- To turn: speeds, times and distances are the first lines of `src/export/script/rules.lua`.
+- After Oscar's `look.lua`: the scenes look for drawn words and `gDark`.
+**NEXT: nothing in hand; wait for the graph's order.**
+
+**D984 bench (ASSETTO): GREEN, handed on; my next node in the lap is `script` (after Echo's table).** T-180 `b-d984-bench` = 4079eb42, no change, in `C:/consonance-scratch/b-d799-hall`; `handback/p-d984-bench-B_2026-12-27.md`, the answers with file and line in `..._answers_...`.
+- For the script: `ALLOW_TRACK_SCRIPTS=1` at `tools/world-ac.cjs:128`; no flat screen: canvas, then `render.fullscreenPass` in `draw3D`; own hit test, keys by `ac.ControlButton`; after a move look at `car.look` and turn it if it is about; one yes or no for each place in `ac.storage`; ask `physics.allowed()`.
+- To run one: `node consonance/benches/bench.js use track-script --seat B --script <file> --reference G:/SteamLibrary/steamapps/common/assettocorsa/extension/internal/lua-sdk/ac_track_script/lib.lua` from `C:/consonance-scratch/b-d799-hall-rec`; a beginning: `C:/consonance-scratch/b-d984-out/try.lua`.
+
+**D983 between (HUB): GREEN, handed on.** T-180 `b-d983-between` c951858d in `C:/consonance-scratch/b-d799-hall`; `handback/p-d983-between-B_2026-12-27.md`; sheets `C:/consonance-scratch/b-d983-btw/show/`.
+- Not reached: listening, protos, aqueduct, the well's stone, `old_planes/home.js`. Heaviest: the garden (887k near), the mine (659k).
+- Tools in `C:/consonance-scratch/b-d983-btw`: `bl.sh` (make parts), `st.sh` (look in Blender), `ship.sh` (sheets, about 80 s), `pic.sh` (hub stills; `ROOT=` another checkout, `BUG=` the fault seen), `roof.cjs` (which way faces look), `overlap.mjs`. A second use: a bench.
+- Open: "Buffer used in submit while destroyed" with garden, pendulum, well and listening loaded; older than this piece.
+**NEXT: wait for the graph's order.**
+
+**D983 ground (HUB): GREEN, handed on.** T-180 `b-d983-ground` 7f4b2f9b in `C:/consonance-scratch/b-d799-hall`, on 6dc5282a; `handback/p-d983-ground-B_2026-12-27.md`; sheet `C:/consonance-scratch/b-d983-out/sheet_ground.png`.
+- To turn: the bushes' tone `GREENERY` in `outside/grounds_map.js`; where grain gives way, `seen` in `kit/surface.js`; the far earth's unevenness, `uneven` in `hub/roads_surface.js`.
+- To look again: `bash C:/consonance-scratch/b-d983-out/go1.sh <checkout> <out> "$(cat C:/consonance-scratch/b-d983-out/eyes2.txt)"` (1 min; take the `--bug` words out). `go.sh` wants a base checkout that is removed.
+**NEXT: the graph's `between` (the places between), my next node, comes by itself.**
 
 **D982 paint (HUB): GREEN, handed on; it closes D978.** T-180 `b-d982-paint` cc198328 in `C:/consonance-scratch/b-d799-hall`, on 601b699f; `handback/p-d982-paint-B_2026-12-27.md`; sheet `C:/consonance-scratch/b-d982-out/sheet.jpg`.
 - To time a skin again: `bash C:/consonance-scratch/b-d982-out/skins.sh <checkout> <out> 60` (2 min; tells reading, sending, waiting in the line, worn, long frames). A second use: a setting of the bench `car-change`.
