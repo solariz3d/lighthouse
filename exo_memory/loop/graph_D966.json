@@ -1,0 +1,120 @@
+{
+ "lap": "D966",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "6cb0dab9636a0b5a81e99981e395070b901bc4ce",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "cars",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d966_cars_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d966-cars-P_2026-12-26.md",
+   "allow": [
+    "app/home/world/props/cars.js",
+    "app/home/world/areas/breakers/hulks.js",
+    "app/home/world/assets/props_cars/*",
+    "tools/blender/props_cars/*.py",
+    "MAP.md",
+    "CHANGELOG.md",
+    "app/test/*.js",
+    "THIRD_PARTY*",
+    "tools/blender/**/*.json",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "small",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d966_small_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d966-small-E_2026-12-26.md",
+   "allow": [
+    "app/home/world/props/*.js",
+    "app/home/world/kit/*.js",
+    "app/home/world/kit/README.md",
+    "app/home/world/areas/breakers/index.js",
+    "app/home/world/areas/stops/parts.js",
+    "app/home/world/assets/props_small/*",
+    "tools/blender/props_small/*.py",
+    "tools/blender/hubkit.py",
+    "tools/hub-assets.cjs",
+    "MAP.md",
+    "CHANGELOG.md",
+    "app/test/*.js",
+    "THIRD_PARTY*",
+    "tools/blender/**/*.json",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "yard",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d966_yard_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d966-yard-E_2026-12-26.md",
+   "allow": [
+    "app/home/world/props/cars.js",
+    "app/home/world/areas/breakers/hulks.js",
+    "app/home/world/assets/props_cars/*",
+    "tools/blender/props_cars/*.py",
+    "MAP.md",
+    "CHANGELOG.md",
+    "app/test/*.js",
+    "THIRD_PARTY*",
+    "tools/blender/**/*.json",
+    "app/home/world/props/*.js",
+    "app/home/world/kit/*.js",
+    "app/home/world/kit/README.md",
+    "app/home/world/areas/breakers/index.js",
+    "app/home/world/areas/stops/parts.js",
+    "app/home/world/assets/props_small/*",
+    "tools/blender/props_small/*.py",
+    "tools/blender/hubkit.py",
+    "tools/hub-assets.cjs",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [
+  {
+   "from": "cars",
+   "to": "yard",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map",
+    "verdict"
+   ]
+  },
+  {
+   "from": "small",
+   "to": "yard",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map",
+    "verdict"
+   ]
+  }
+ ],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
