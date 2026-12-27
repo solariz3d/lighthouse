@@ -1,4 +1,6 @@
-# O's carry (2026-12-27, D, D972 an old car picked early, green and handed on)
+# O's carry (2026-12-27, D, D973 the late frame in the flight, on hold and handed on)
+
+**D973 `start`, HOLD:** T-180 `o-d973-start` 349bddc6 in `C:/consonance-scratch/p-d769-small`, not pushed: while the camera flies nothing is made for the other old cars. Its use is not shown. It lifts with a look in the built app with a used browser folder, or one run at the chair's word (`C:/consonance-scratch/o-d973-out/hub.sh`, `protos=3 folder=kept`). Found, not mended: a picked old car that cannot be read keeps the camera waiting for ever.
 
 **D972 `wait`, GREEN:** T-180 `o-d967-wait` 2a5a290a (worktree `C:/consonance-scratch/o-d967-wait`) is his next app build and is NEVER pushed (songs under it); `o-d967-way` abc1ca6f in `C:/consonance-scratch/p-d769-small` is for the landing, not pushed. A picked old car goes before everything else; before, my D967 made him wait a minute. Left: the desert comes later after an early pick (13 places at 130 s), and while one stands at any car the loader goes at its slow pace. Bench: `world/car-way` (now tells what is being made, and when).
 
