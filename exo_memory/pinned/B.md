@@ -1,4 +1,10 @@
-# B's carry (2026-12-27, 12:50, on D)
+# B's carry (2026-12-27, 13:55, on D)
+
+**D983 between (HUB): GREEN, handed on.** T-180 `b-d983-between` c951858d in `C:/consonance-scratch/b-d799-hall`; `handback/p-d983-between-B_2026-12-27.md`; sheets `C:/consonance-scratch/b-d983-btw/show/`.
+- Not reached: listening, protos, aqueduct, the well's stone, `old_planes/home.js`. Heaviest: the garden (887k near), the mine (659k).
+- Tools in `C:/consonance-scratch/b-d983-btw`: `bl.sh` (make parts), `st.sh` (look in Blender), `ship.sh` (sheets, about 80 s), `pic.sh` (hub stills; `ROOT=` another checkout, `BUG=` the fault seen), `roof.cjs` (which way faces look), `overlap.mjs`. A second use: a bench.
+- Open: "Buffer used in submit while destroyed" with garden, pendulum, well and listening loaded; older than this piece.
+**NEXT: wait for the graph's order.**
 
 **D983 ground (HUB): GREEN, handed on.** T-180 `b-d983-ground` 7f4b2f9b in `C:/consonance-scratch/b-d799-hall`, on 6dc5282a; `handback/p-d983-ground-B_2026-12-27.md`; sheet `C:/consonance-scratch/b-d983-out/sheet_ground.png`.
 - To turn: the bushes' tone `GREENERY` in `outside/grounds_map.js`; where grain gives way, `seen` in `kit/surface.js`; the far earth's unevenness, `uneven` in `hub/roads_surface.js`.
