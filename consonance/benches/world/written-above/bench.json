@@ -1,0 +1,26 @@
+{
+  "use_when": "A world was written for Assetto Corsa and you want to see from above, without the game, what is in its files: seams, holes, colours that should match.",
+  "words": [
+    "a picture from above of a written kn5 without opening the game",
+    "what does the exported track look like, in its own textures",
+    "does the yard in the written file join the road in colour",
+    "which version of a thing is drawn from so far off, seen from above",
+    "holes, seams and specks in an exported world"
+  ],
+  "inputs": {
+    "folder": { "what": "the folder the .kn5 files lie in; it is only read", "required": true },
+    "checkout": { "what": "a T-180 checkout, for its reader of pictures", "required": true },
+    "at": { "what": "x,z of the middle of the picture, in the world's metres", "required": true },
+    "wide": { "what": "metres from edge to edge", "default": "200" },
+    "dots": { "what": "the picture's side in dots, 100 to 3000", "default": "1100" },
+    "eye": { "what": "metres the eye is off: what is drawn from there is shown, the near version at 0", "default": "0" },
+    "only": { "what": "only the files whose names begin so, with commas between; none: all but ground.kn5, which is what is hit", "default": "" }
+  },
+  "out": "above.png in the results folder: x to the right, z down, the highest on top, each face in its first picture times its strength, evenly lit; the fine grain and the light of the game are not in it.",
+  "reset": "Nothing is left: the folder and the checkout are only read, and the station is not written.",
+  "variations": [
+    { "id": "near", "what": "a place as one who stands in it gets it", "set": { "wide": "200" }, "job": "p-d951-yardsac-P_2026-12-26.md (the drive-in, HALO and the motel in the written file)" },
+    { "id": "from-afar", "what": "the same as it is drawn from far off", "set": { "eye": "1500", "wide": "400" }, "job": "p-d951-yardsac-P_2026-12-26.md (what the far version of a place still shows)" },
+    { "id": "one-file", "what": "one file alone, to see what lies under the rest", "set": { "only": "roads" }, "job": "p-d951-yardsac-P_2026-12-26.md (the roads and yards without the land)" }
+  ]
+}

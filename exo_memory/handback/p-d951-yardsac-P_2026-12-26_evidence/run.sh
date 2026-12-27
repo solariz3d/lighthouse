@@ -1,0 +1,3 @@
+O=C:/consonance-scratch/p-d951-out; cd C:/consonance-scratch/p-d799-dress; HR=C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js; OUT=$1
+node $HR --run --priority belownormal --cmd "P D951 three places written, node only, 4 min" --on C:/consonance-scratch/p-d799-dress -- timeout 600 node --no-warnings --max-old-space-size=10000 -r $O/cut.cjs tools/world-ac.cjs --world --look Z:/consonance/p-d920/paint --out $OUT > $O/write.txt 2>&1; echo "exit $?" >> $O/write.txt
+grep -vE "pictures go|stones:|^   |waiting on" $O/write.txt | tail -40 | cut -c1-260; [ -f $OUT/ground.kn5 ] && node --no-warnings --max-old-space-size=5000 $O/way.cjs $OUT/ground.kn5
