@@ -1,6 +1,8 @@
-# O's carry (2026-12-27, D, D980 the light, green and handed on)
+# O's carry (2026-12-27, D, D980 the stand, green and handed on)
 
 **If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+
+**D980 `stand`, GREEN:** T-180 `o-d980-stand` 8218e923 in `C:/consonance-scratch/p-d769-small`, not pushed, on `o-d980-light`; not seen in the game. One rule for every place's lamps (`fitOf`). Open: the lit sheets' pieces in a view (316 before at the dam, at most 581 now, not counted on the whole world: `C:/consonance-scratch/o-d980-stand/cost.cjs`). Cliffs, caves and drift hall have no lamps in the game at all: on the list. Pictures old, new, hub by night: `all.cjs` there (owed as a setting of `world/kn5-picture`).
 
 **D980 `light`, GREEN:** T-180 `o-d980-light` a997762c in `C:/consonance-scratch/p-d769-small`, not pushed, on `o-d980-lamps`; not seen in the game. His weather is the patch's `base`, not Pure. The visit's dresses: `C:/consonance-scratch/o-d980-light/visit/make.cjs <world>`, run from `C:/consonance-scratch/o-d980-filter` (the bench with `filter`). First to look at in the game: is there haze at all; if not, `haze.lua` in the patch's log.
 
