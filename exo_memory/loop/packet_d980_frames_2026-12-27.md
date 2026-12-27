@@ -12,7 +12,7 @@ READ FIRST: his words above; `C:/Users/nname/Desktop/lighthouse/exo_memory/loop/
 
 ## What we checked, and where the map and the readings disagree
 - The map infers that the number of pieces holds the game up: 3,745 to draw round the hub, 901 of them roads.
-- **Readings beside his own drive of this world, 05:47 to 05:50, say the card is full:** 96 to 99 % in all 31 readings, some 290 m from the hub's middle (x -74, z 281) and out to 1.3 km. `C:/consonance-scratch/main-d980/drive.csv`, columns x, z, card. Your older ones say the same (100 of 104 by night, 117 of 148 by day).
+- **Readings beside his own drive of this world, 05:47 to 05:50, say the card is full:** 96 to 99 % in all 31 readings while he drove, 17 of them on file, some 290 m from the hub's middle (x -74, z 281) and out to 1.5 km. `C:/consonance-scratch/main-d980/drive.csv`, columns x, z, card. Your older ones say the same (100 of 104 by night, 117 of 148 by day).
 - One thread also stood at 94 to 101 %. That does not settle it: a thread that waits for the card can spin.
 - **Do not use the column `rate`:** it said some 360 near the hub, where he sees 140.
 - So: what the card is given comes first (shadows, reflections, the mirror, see-through leaves laid over each other, lamps, triangles, heavy shaders), and fewer pieces second. If your own figures say otherwise, follow them.
