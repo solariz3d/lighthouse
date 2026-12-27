@@ -1,7 +1,6 @@
-# E's carry (17:34, 2026-12-26): D943, D948 and D935 handed on. Nothing begun is waiting
-- **D943 joins** `e-d943-joins` 3b6f66eb and **D948 planes** `e-d948-planes` 27f2a839 (holds D943), both in `C:/consonance-scratch/e-d797-seams`. PAPA takes them into his world by their shas.
-- **D935 run** `e-d935-run` eb88459c in `C:/consonance-scratch/e-d803-farcars` (holds D931). Bravo loads by `areas/shows.json`.
-- **To measure the table again** (after a bake, or a shot changed): `C:/consonance-scratch/e-d935-out/see.sh places`, then `node tools/shows.cjs <all shots measured> places.json`. Four minutes on a quiet machine.
-- **The finder of flicker:** bench `world/fighting-faces`. Run it over PAPA's new world: the nuclear plant should fall from 446 m2 to near nothing when the near and far mend is in.
-- **Open, not mine to begin:** strong shots first (his to say which); faces 5 to 20 mm apart, seen from afar; models with fights inside them (solar tower, cave); the places no road reaches (D948's reach.md).
-- **Traps:** a short run is killed at 90 s; files over 2.6 GB of heap go in two shares; a test that vouches for part of a table says so by a count.
+# E's carry (23:2x, 2026-12-26): D966 small handed on; D966 yard comes next, when Papa's cars are in
+- **D966 small** `e-d966-small` ef4ff342 in `C:/consonance-scratch/e-d797-seams` (base 6cb0dab9). Papa's `p-d966-cars` (`C:/consonance-scratch/p-d805-yard`) already holds 168e3900 of it.
+- **A prop from Blender:** `props/made.js` `stand()`, sheet by `hk.Sheet`/`hk.Look` (`tools/blender/hubkit.py`), example `tools/blender/props_small/small.py`. Ground marks: `props/marks.js`. Picture tint only where the mask says paint.
+- **Tools of mine in `C:/consonance-scratch/e-d966-out`:** `make.sh` (bake and look, 60 s; `make.sh look` the look only), `look.cjs` + `scene.js` + `eyes.json` (props on a plane, no hub), `hub.sh <out> <eyes> <lights>` with `AREAS=` (stills, always `--short`, 90 s).
+- **Yard, still to do:** crane and gate are code; the pictures beside a photograph (`e-d966-out/real/r0..r5.jpg`, Yucca Valley); the frame against 6cb0dab9, one timing of 6 min; the other places once more with Papa's cars.
+- **Traps:** a check-it piece has two long runs, `--short` ones are free: never drop `--short` from a still. The bench must be `r-d927-land`'s copy, mine is too old for the loader. An edit script that stops at a mismatch writes nothing: read its output before the next picture. Trees of others move: check the sha inside the run.
