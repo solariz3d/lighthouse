@@ -1,0 +1,29 @@
+{
+  "use_when": "You changed what happens as another car is chosen in the hub: is a frame lost to it, and how long from the click on Start until the engine turns?",
+  "words": ["choose another car, car change, select, leaf through the cars, hitch, stutter, lost frame", "click on Start vehicle until the engine runs, sound late", "engine after a race", "which work falls into a slow frame", "two versions by turns"],
+  "inputs": {
+    "checkouts": { "what": "the T-180 checkout, or several with commas; only read", "required": true, "like": "before,after" },
+    "turns": { "what": "how often each checkout is opened; every second round runs the other way about, as before, after, after, before", "default": "2" },
+    "choices": { "what": "how many cars are chosen in one opening, each for the first time", "default": "4" },
+    "stay": { "what": "seconds of frames that are read after each choice, before the click on Start", "default": "5" },
+    "listen": { "what": "seconds of frames that are read from the click on", "default": "3" },
+    "race": { "what": "yes: at the end DRIVE is pressed and a stand-in race ends after some seconds, and Start is clicked as the hub is back", "values": ["yes", "no"], "default": "no" },
+    "places": { "what": "none: the hub without its far places. all: with them, still being made while the cars are chosen", "values": ["all", "none"], "default": "none" },
+    "cars-from": { "what": "an Assetto Corsa folder: its T-180 cars, read only", "like": "game", "required": true },
+    "page": { "what": "the hub's page in the checkout, from its top folder, with the made-up home asked for after its question mark (demo=ok)", "like": "page", "required": true },
+    "window": { "what": "the page's size", "default": "1600x900" },
+    "slow": { "what": "a frame longer than this many ms is counted and told, with what of the sound's work fell into it", "default": "25" }
+  },
+  "variations": [
+    { "id": "before-and-after", "what": "the frames after a car change in two checkouts by turns, and click to engine", "set": { "page": "page", "checkouts": "before,after", "cars-from": "game" }, "job": "p-d963-click-O_2026-12-26.md" },
+    { "id": "after-a-race", "what": "one opening each, a car change, then a race and Start on the hub that is back", "set": { "page": "page", "checkouts": "before,after", "turns": "1", "choices": "1", "race": "yes", "cars-from": "game" }, "job": "p-d963-click-O_2026-12-26.md" }
+  ],
+  "out": "The log: for each choice its frames (how many, the middle, 95 and 99 in a hundred, the longest, how many over `slow`), each slow frame with the sound's work that fell into it, and click to engine; then a line for each checkout over all its openings. car-change.json with every slow frame and every step of the sound. It ends in 1 when an engine never turns or the page throws.",
+  "reset": "Nothing is kept: the browser and its folder go with the run.",
+  "notes": [
+    "For a figure it needs the machine to itself: heavy-run --exclusive --timing. None is asked for here.",
+    "The browser draws without a cap, muted and headless; it is not his screen.",
+    "What the sound does off the page (reading, unpacking) is told as the stretch it took; a frame in that stretch is not shown to be lost to it. Only the other checkout says that.",
+    "The first opening of a run may be the slow one: compare the rounds before the checkouts."
+  ]
+}
