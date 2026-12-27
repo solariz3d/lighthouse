@@ -22,8 +22,8 @@ function watch() {
 function moveOf(rows, from, stands = []) {
   // (over at least 12 ms: a camera's step between two frames a millisecond apart says little)
   const v = []; for (let q = 1, p = 0; q < rows.length; q++) { while (p < q - 1 && rows[q][0] - rows[p + 1][0] >= 12) p++; const a = rows[p], b = rows[q], dt = (b[0] - a[0]) / 1000 || 1e-3, dot = Math.min(1, a[5] * b[5] + a[6] * b[6] + a[7] * b[7]); v.push([b[0] - from, Math.hypot(b[2] - a[2], b[3] - a[3], b[4] - a[4]) / dt, Math.acos(dot) * 180 / Math.PI / dt, q]); }
-  // a camera that waits at a car circles it, which is not its way: where the page says it is on its way (out, back), that is where it begins
-  const flies = rows.findIndex((x) => x[0] > from && /^(out|back)$/.test(x[9])), first = v.findIndex((x) => x[0] > 0 && x[1] > GOES && x[3] >= flies); if (first < 0) return null; let last = first; for (let q = first; q < v.length; q++) if (v[q][1] > GOES) last = q;
+  // a camera that waits at a car circles it, which is not its way: where the page says it is on its way (out, back), it begins there and ends there
+  const flies = rows.findIndex((x) => x[0] > from && /^(out|back)$/.test(x[9])), first = v.findIndex((x) => x[0] > 0 && x[1] > GOES && x[3] >= flies); if (first < 0) return null; const lands = flies < 0 ? rows.length : rows.findLastIndex((x) => /^(out|back)$/.test(x[9])); let last = first; for (let q = first; q < v.length && v[q][3] <= lands; q++) if (v[q][1] > GOES) last = q;
   const halts = []; let since = null, well = false; for (let q = first; q <= last; q++) { if (v[q][1] > WELL) well = true; if (v[q][1] <= GOES) { if (since === null) since = v[q][0]; } else if (since !== null) { if (well && v[q][0] - since > HALT * 1000) halts.push([Math.round(since), Math.round(v[q][0] - since)]); since = null; } }
   const on = v.slice(first, last + 1), way = on.reduce((s, x) => s + Math.hypot(...[2, 3, 4].map((k) => rows[x[3]][k] - rows[x[3] - 1][k])), 0), ms = on.map((x) => rows[x[3]][1]);
   const passed = stands.map((p, i) => [i, Math.min(...on.map((x) => Math.hypot(rows[x[3]][2] - p[0], rows[x[3]][4] - p[2])))]).filter((x) => x[1] < 0.5).map((x) => x[0]);
