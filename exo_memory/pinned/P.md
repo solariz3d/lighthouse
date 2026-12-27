@@ -1,10 +1,10 @@
-# P carry (after D983 stops, on D, 2026-12-27)
+# P carry (after D984 brand, on D, 2026-12-27)
 
+- D984 BRAND GREEN: T-180 `p-d984-brand` dc6946ec in `C:/consonance-scratch/p-d805-yard`; `p-d984-brand-P_2026-12-27.md`. Sundew, `props/eco.js` `station()`; the place hands `more: MORE` to `dress()`. MINE NEXT: `stores`, after the table; make `drive.mjs` a bench; the cells violet, not blue. `p-d984-out`: `view.sh` (a station in Blender, 15 s), `hub.sh`, `ac.cjs`, `dry.mjs`. The whole map is 339 of 256 MB.
 - D983 STOPS GREEN: T-180 `p-d983-stops` f0deeece in `C:/consonance-scratch/p-d805-yard` (parts and ground joined); `p-d983-stops-P_2026-12-27.md`. Scripts in `p-d983s-out`: `dry.mjs` (1 s), `drive.mjs` (owed: a bench), `ship.sh`, `hub.sh`, `ac.cjs`. Left: RIG SHINE, the giant, LITTLE STAR, the motel's cars, the signs. Time Long Haul at the join.
-- D983 PARTS GREEN: 4b1244ca; `p-d983-parts-P_2026-12-27.md` has the table.
 - D982 MEND GREEN: T-180 `p-d982-cars` b1a69d1b in `C:/consonance-scratch/p-d982-cars-tree`; `p-d982-mend-P_2026-12-27.md`. The 10 s catch was the land's shadow sent too fast (`SPREAD`, `landdraw.js`). Left: turning at a car 3.2 to 3.5 ms, the near car's paint, his call. What a slow frame holds: `frame-times/burst.js`.
-- D980 CLOSEUP GREEN, unseen in the game, tests not run: T-180 `p-d980-closeup` 8a9afe1b in `C:/consonance-scratch/p-d805-yard` (leave it on that branch till it lands); `p-d980-closeup-P_2026-12-27.md`. Road wear: `tarOf` in `worldroads.js`; lake: `lakeOf` in `look/ripples.js`. No pebbles, stains or tyre marks made.
-- D980 CARS GREEN, unseen in the game: T-180 `p-d980-cars` 93717267 in `C:/consonance-scratch/p-d980-cars-tree`; `p-d980-cars-P_2026-12-27.md`. If the hub is slow: leave cars 7, 3, 6, 2, 5 plain; `LEVELS`, `SIZE` in `look/hallcars.js`. Try a script without the game: `p-d980-out/lua/run.mjs`. Owed: a bench of it. Until the records land, this carry lives only on `p-d980-rec`.
+- D980 CLOSEUP GREEN, unseen in the game, tests not run: T-180 `p-d980-closeup` 8a9afe1b in `C:/consonance-scratch/p-d805-yard` (leave it on that branch till it lands); `p-d980-closeup-P_2026-12-27.md`. Road wear: `tarOf` in `worldroads.js`; lake: `lakeOf` in `look/ripples.js`.
+- D980 CARS GREEN, unseen in the game: T-180 `p-d980-cars` 93717267 in `C:/consonance-scratch/p-d980-cars-tree`; `p-d980-cars-P_2026-12-27.md`. If the hub is slow: leave cars 7, 3, 6, 2, 5 plain; `LEVELS`, `SIZE` in `look/hallcars.js`. Try a script without the game: `p-d980-out/lua/run.mjs`. Owed: a bench of it. This carry lives on `p-d980-rec` till it lands.
 - D976 MOVES GREEN: T-180 `p-d976-moves` 186b6621; `p-d976-moves-P_2026-12-27.md`. Signs, painter, dam (`look/prints.js`), lit rooms (`look/windows.js`), pump and pendulum (fx files: write anew). Left: sock, HALO, film, start lights. LIST: `p-d976-list-P_2026-12-27.md`. Alpha writes the world. One place alone: `p-d976-moves-out/moves*.cjs`, 3 to 12 s.
 - D966 + D971 WRECKS GREEN: T-180 `p-d966-cars` ca134c2e; `p-d971-dents-P_2026-12-27.md`. Left: coupe and van (sketched in `p-d966-out/family.jpg`; the folder is FULL, 24.98 of 25 MB). Scripts: `p-d971-out`. No Blender or hub while his builder is open.
 - A node script of mine ends with process.exit, always: one held a slot 37 minutes.
@@ -13,7 +13,7 @@
 - OPEN, the car list: `p-l406-carlist` ecd88ade. Modern and Active are refused at the start until one saved setup has been seen: `launch.rs` resolve. Not tried in the game.
 - Red on main's own land: `hub-ground` 2, `hub-land` 1, `hub-roadside` 1, `world-lie` 2, `hub-network` 2 (the town). A red file: ask the row on main first.
 - After any join, BEFORE pictures: `hub-circuit-land`, `roadside-edges`, `-index`, `-ring`, `-rock`, `hub-ground`, `hub-land`, `hub-areas`; then triangles from the hub, the drive and the new place.
-- Look at `C:/Consonance/data/heavy-run.hold` by itself before EVERY batch, not once a lap: broken twice (D813, D896). Three test files or fewer need no slot. A bench is one station.
+- Look at `C:/Consonance/data/heavy-run.hold` by itself before EVERY batch, not once a lap: broken three times (D813, D896, D984). Three test files or fewer need no slot. A bench is one station.
 - The graph's scope counts from the graph's own base: never merge today's main into the branch handed on.
 - A near version of a place awaits `kit.ready()` itself, or it has no shadows and nothing says so.
 - A new road needs a rank (`ring/ranks.js`), a plate word (`signs.js`: the sheet is FULL) and a mouth (`roads_joins.js`). A round is drawn 16 m, not 15.
