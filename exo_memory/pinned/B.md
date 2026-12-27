@@ -1,4 +1,9 @@
-# B's carry (2026-12-27, 09:50, on D)
+# B's carry (2026-12-27, 12:50, on D)
+
+**D983 ground (HUB): GREEN, handed on.** T-180 `b-d983-ground` 7f4b2f9b in `C:/consonance-scratch/b-d799-hall`, on 6dc5282a; `handback/p-d983-ground-B_2026-12-27.md`; sheet `C:/consonance-scratch/b-d983-out/sheet_ground.png`.
+- To turn: the bushes' tone `GREENERY` in `outside/grounds_map.js`; where grain gives way, `seen` in `kit/surface.js`; the far earth's unevenness, `uneven` in `hub/roads_surface.js`.
+- To look again: `bash C:/consonance-scratch/b-d983-out/go1.sh <checkout> <out> "$(cat C:/consonance-scratch/b-d983-out/eyes2.txt)"` (1 min; take the `--bug` words out). `go.sh` wants a base checkout that is removed.
+**NEXT: the graph's `between` (the places between), my next node, comes by itself.**
 
 **D982 paint (HUB): GREEN, handed on; it closes D978.** T-180 `b-d982-paint` cc198328 in `C:/consonance-scratch/b-d799-hall`, on 601b699f; `handback/p-d982-paint-B_2026-12-27.md`; sheet `C:/consonance-scratch/b-d982-out/sheet.jpg`.
 - To time a skin again: `bash C:/consonance-scratch/b-d982-out/skins.sh <checkout> <out> 60` (2 min; tells reading, sending, waiting in the line, worn, long frames). A second use: a setting of the bench `car-change`.
