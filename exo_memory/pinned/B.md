@@ -1,4 +1,9 @@
-# B's carry (2026-12-27, 08:30, on D)
+# B's carry (2026-12-27, 09:50, on D)
+
+**D982 paint (HUB): GREEN, handed on; it closes D978.** T-180 `b-d982-paint` cc198328 in `C:/consonance-scratch/b-d799-hall`, on 601b699f; `handback/p-d982-paint-B_2026-12-27.md`; sheet `C:/consonance-scratch/b-d982-out/sheet.jpg`.
+- To time a skin again: `bash C:/consonance-scratch/b-d982-out/skins.sh <checkout> <out> 60` (2 min; tells reading, sending, waiting in the line, worn, long frames). A second use: a setting of the bench `car-change`.
+- Next, if asked: the first sharp pictures on arriving at a proto (`sharpen` in `protocars.js`) still wait in the compile line, and need not; and a grain on one T-180's detail, repeated 35 times, is not drawn.
+**NEXT: wait for the graph's order.**
 
 **D980 small (ASSETTO): GREEN, handed on.** T-180 `b-d980-small` c178b663 in `C:/consonance-scratch/b-d812-begin`, on b-d980-list; `handback/p-d980-small-B_2026-12-27.md`. Not seen in the game.
 - To turn: how white or thin the water, `rope`, `spray` in `src/export/look/fxpictures.js`, their widths `WATERS` in `fx.js`; the greens `TINTS`, `GAIN` in `worldgreen.js`; the cut stone `ashlarOf` in `worldlook.js`; the veins `marbled` in `look/pictures.js`.
@@ -9,15 +14,6 @@
 - Again with a new world: `both.sh` there (the hub, 100 s; the sun as in the game by `latitude`), `patch2.cjs` with `patches.json` (colours of the same patch in both).
 
 **D980 list: GREEN, handed on.** T-180 `b-d980-list` 5f9b013b in `C:/consonance-scratch/b-d812-begin`; `handback/p-d980-list-B_2026-12-27.md`. Not seen in the game.
-**NEXT: wait for the graph's order; D978 below waits for the hub build.**
-
-**WAITS, by the chair's word of 04:00 (one inquiry at a time): D978 paint (HUB), for the hub build after the Assetto world. Packet `exo_memory/loop/packet_d978_paint_2026-12-27.md`.** No hand-back and no ring until the hub build is ordered. `b-d978-paint` d69a2c19 in `C:/consonance-scratch/b-d799-hall`, not handed back. Why grey: the paint lies in the material's detail picture (`useDetail` 1, laid once), the base is grey shade with alpha 0, and the hub read the base alone. Its test was red, is green.
-- SEEN, `C:/consonance-scratch/b-d976-out/cars/sheet.jpg` (24 shots, left the hub, right the preview): the proto wears its first skin as in its preview; the one T-180 made the same way (shot 4) too. Not to be judged there: 14 (behind its sign), 2, 7, 12 (seen from an end), 23 (dark). Row, not mended: shot 2's car has a metal grain as detail, repeated 35 times.
-- STILL WRONG: another skin comes late. 6.5 s after each choice shot 17 (yellow) showed the red one, 20 (red) and 21 (blue) the green one. `dress` in `protocars.js` wears nothing until the small AND the full set are on the card, and a new choice cancels the one before. No error found in the first 12 complaints; the rest was not read.
-- The timing: `bash C:/consonance-scratch/b-d976-out/skins.sh C:/consonance-scratch/b-d799-hall C:/consonance-scratch/b-d976-out/skins $(cat C:/consonance-scratch/b-d976-out/which.txt)`, NEVER RUN: taken out of the line at 04:00 before it began. There are no figures yet; `b-d976-out/skins.txt` holds only the waiting. Send its output there when it runs, pictures in `skins/`. Not proven yet that the script reads the materials rightly.
-- Two guesses, neither tried: wear the small set as soon as it is there, the full one after; and if the compile is what takes long, one shared graph by `materialReference` in `pbrFor` in place of a new graph for each skin.
-- Then: the seven skins seen, hand-back, "PAINT D978:" on the board, raise_pull MAIN; delete the memory `d978-paint-look-is-open`.
-**NEXT: B wait for the hub build's order; then the timing first.**
 
 **D976 houses (ASSETTO): GREEN, handed on.** `b-d976-houses` 02eae34b in `C:/consonance-scratch/b-d812-begin`; `handback/p-d976-houses-B_2026-12-27.md`.
 - To turn: dots a metre `DOTS`, the sheet `SIDE`, the eaves' dark `SHADE`, in `src/export/look/houses.js`. The town alone in 80 s and 1.3 GB, without the world: `C:/consonance-scratch/b-d976-out/small.cjs`; its pictures `reader/go.cjs` (cuts leaves). A second use of either: a bench, or a setting of `kn5-picture`.
