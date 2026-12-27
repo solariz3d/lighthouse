@@ -1,5 +1,5 @@
 {
- "lap": "D981",
+ "lap": "D982",
  "base": {
   "C:/Users/nname/Downloads/t180-fresh": "601b699f3f98925f656a045b5aadcaa6ff840710",
   "C:/Users/nname/Desktop/lighthouse": "afc1b11d7805b3479395beebc046d0be9d611a7b"
@@ -8,8 +8,8 @@
   {
    "id": "lines",
    "pane": "C",
-   "packet": "exo_memory/loop/packet_d981_lines_2026-12-27.md",
-   "handback": "exo_memory/handback/p-d981-lines-C_2026-12-27.md",
+   "packet": "exo_memory/loop/packet_d982_lines_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d982-lines-C_2026-12-27.md",
    "allow": [
     "src/**/*.js",
     "src/**/*.json",
@@ -45,8 +45,8 @@
   {
    "id": "run",
    "pane": "E",
-   "packet": "exo_memory/loop/packet_d981_run_2026-12-27.md",
-   "handback": "exo_memory/handback/p-d981-run-E_2026-12-27.md",
+   "packet": "exo_memory/loop/packet_d982_run_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d982-run-E_2026-12-27.md",
    "allow": [
     "src/**/*.js",
     "src/**/*.json",
@@ -82,8 +82,8 @@
   {
    "id": "paint",
    "pane": "B",
-   "packet": "exo_memory/loop/packet_d981_paint_2026-12-27.md",
-   "handback": "exo_memory/handback/p-d981-paint-B_2026-12-27.md",
+   "packet": "exo_memory/loop/packet_d982_paint_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d982-paint-B_2026-12-27.md",
    "allow": [
     "src/**/*.js",
     "src/**/*.json",
@@ -119,8 +119,8 @@
   {
    "id": "places",
    "pane": "O",
-   "packet": "exo_memory/loop/packet_d981_places_2026-12-27.md",
-   "handback": "exo_memory/handback/p-d981-places-O_2026-12-27.md",
+   "packet": "exo_memory/loop/packet_d982_places_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d982-places-O_2026-12-27.md",
    "allow": [
     "src/**/*.js",
     "src/**/*.json",
@@ -156,8 +156,8 @@
   {
    "id": "mend",
    "pane": "P",
-   "packet": "exo_memory/loop/packet_d981_mend_2026-12-27.md",
-   "handback": "exo_memory/handback/p-d981-mend-P_2026-12-27.md",
+   "packet": "exo_memory/loop/packet_d982_mend_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d982-mend-P_2026-12-27.md",
    "allow": [
     "src/**/*.js",
     "src/**/*.json",
@@ -194,8 +194,8 @@
   {
    "id": "join",
    "pane": "C",
-   "packet": "exo_memory/loop/packet_d981_join_2026-12-27.md",
-   "handback": "exo_memory/handback/p-d981-join-C_2026-12-27.md",
+   "packet": "exo_memory/loop/packet_d982_join_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d982-join-C_2026-12-27.md",
    "allow": [
     "src/**/*.js",
     "src/**/*.json",
@@ -231,8 +231,8 @@
   {
    "id": "tables",
    "pane": "E",
-   "packet": "exo_memory/loop/packet_d981_tables_2026-12-27.md",
-   "handback": "exo_memory/handback/p-d981-tables-E_2026-12-27.md",
+   "packet": "exo_memory/loop/packet_d982_tables_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d982-tables-E_2026-12-27.md",
    "allow": [
     "src/**/*.js",
     "src/**/*.json",
