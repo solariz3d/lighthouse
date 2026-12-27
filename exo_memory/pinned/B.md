@@ -1,4 +1,9 @@
-# B's carry (2026-12-27, 13:55, on D)
+# B's carry (2026-12-27, 14:35, on D)
+
+**D984 bench (ASSETTO): GREEN, handed on; my next node in the lap is `script` (after Echo's table).** T-180 `b-d984-bench` = 4079eb42, no change, in `C:/consonance-scratch/b-d799-hall`; `handback/p-d984-bench-B_2026-12-27.md`, the answers with file and line in `..._answers_...`.
+- For the script: `ALLOW_TRACK_SCRIPTS=1` at `tools/world-ac.cjs:128`; no flat screen: canvas, then `render.fullscreenPass` in `draw3D`; own hit test, keys by `ac.ControlButton`; after a move look at `car.look` and turn it if it is about; one yes or no for each place in `ac.storage`; ask `physics.allowed()`.
+- To run one: `node consonance/benches/bench.js use track-script --seat B --script <file> --reference G:/SteamLibrary/steamapps/common/assettocorsa/extension/internal/lua-sdk/ac_track_script/lib.lua` from `C:/consonance-scratch/b-d799-hall-rec`; a beginning: `C:/consonance-scratch/b-d984-out/try.lua`.
+**NEXT: wait for the graph's order (script).**
 
 **D983 between (HUB): GREEN, handed on.** T-180 `b-d983-between` c951858d in `C:/consonance-scratch/b-d799-hall`; `handback/p-d983-between-B_2026-12-27.md`; sheets `C:/consonance-scratch/b-d983-btw/show/`.
 - Not reached: listening, protos, aqueduct, the well's stone, `old_planes/home.js`. Heaviest: the garden (887k near), the mine (659k).
