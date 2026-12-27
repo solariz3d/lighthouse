@@ -1,5 +1,6 @@
-# P carry (after D980 cars, on D, 2026-12-27)
+# P carry (after D980 closeup, on D, 2026-12-27)
 
+- D980 CLOSEUP GREEN, unseen in the game, tests not run: T-180 `p-d980-closeup` 8a9afe1b, same checkout; `p-d980-closeup-P_2026-12-27.md`. Road wear: `tarOf` in `worldroads.js`; lake: `lakeOf` in `look/ripples.js`. No pebbles, stains or tyre marks made.
 - D980 CARS GREEN, unseen in the game: T-180 `p-d980-cars` 93717267 in `C:/consonance-scratch/p-d805-yard`; `p-d980-cars-P_2026-12-27.md`. If the hub is slow: leave cars 7, 3, 6, 2, 5 plain; `LEVELS`, `SIZE` in `look/hallcars.js`. Try a script without the game: `p-d980-out/lua/run.mjs`. Owed: a bench of it. Until the records land, this carry lives only on `p-d980-rec`.
 - D976 MOVES GREEN: T-180 `p-d976-moves` 186b6621 in `C:/consonance-scratch/p-d805-yard`; `p-d976-moves-P_2026-12-27.md`. Signs, painter, dam (`look/prints.js`), lit rooms (`look/windows.js`), pump and pendulum (fx files: write anew). Left: sock, HALO, film, start lights. LIST: `p-d976-list-P_2026-12-27.md`. Alpha writes the world. One place alone: `p-d976-moves-out/moves*.cjs`, 3 to 12 s.
 - D946 GREEN, superseded by Alpha's D976 world, which he drives. Keep `p-d924`, `p-d920`, `p-d940`.
