@@ -1,14 +1,14 @@
-# B's carry (2026-12-26, 18:35, on D)
+# B's carry (2026-12-26, 19:55, on D)
 
-**D936 need: HOLD, handed on.** `b-d936-need` ed3b79ee in `C:/consonance-scratch/b-d812-begin`, on r-d944-join, Echo's run and table inside; `handback/p-d936-need-B_2026-12-26.md`. One stop of 57 ms has no name; the chair decides: land it, or more runs.
-**NEXT, if more runs are given:** the grandstand first (30 and 36 ms, twice; line not known), then the unnamed one before any place is made (13.7 s). `turns.sh <name> <checkout> <s of turn> <s of shots> [yes: profile]` in `b-d926-out` (it carries the chair's allowance of 17:49, spent: ask anew), `turn.cjs`, `all.cjs` and `spans.cjs` read it; copy to run: `b-d936-try`. The profiler itself makes stops: names only, never figures. A second use of turn.cjs: make it a bench.
+**D936 need: GREEN, handed on again.** `b-d936-need` ff85ed5f in `C:/consonance-scratch/b-d812-begin`, on r-d944-join; `handback/p-d936-need-B_2026-12-26.md`. The stops were the page waiting for a processor.
+**NEXT, if asked:** one quiet run at normal priority. `turns.sh <name> <checkout> 122 0 no yes` in `b-d926-out` (the chair's allowance is spent: ask anew), then `node starved.cjs <name>` (worked against clock), `pieces.cjs` and `named.cjs` (by our lines). Then make it a bench: `turn.cjs`, `notes.cjs`, `bigtrace.cjs`, `starved.cjs`.
 - To turn: the rest between two places, `BETWEEN` in `outside/desert.js`; what counts as few places, `FEW_PLACES` there; how early the builder asks for near versions, `LEAD` in `areas/need.js`.
 - After any new land bake the table is void and every place loads: `tools/shows.cjs` (Echo), `world-shows.test.js` says so.
 - When Charlie's `c-d945-builder` and Papa's yards join: the builder's flight is owed; keep `yardSteps`.
 - The board: read it with `node b-d926-out/board.cjs <minutes> <length>`; my tail-and-grep watch never fired, twice.
 
 **D944 return: GREEN.** `b-d944-return` 13ca8e4b in `C:/consonance-scratch/b-d812-begin`; `handback/p-d944-return-B_2026-12-26.md`. To turn: how often and how soon it tries, `BOUNDS` in `app/home/world/lost.js`; how long the window's edge must rest, `SIZE_STILL_MS` in `world.js`. When Oscar's `o-d914-back` is joined: point 6 of the hand-back.
-**D944 skin: GREEN.** `b-d944-skin` 09264c30 on top of it; `handback/p-d944-skin-B_2026-12-26.md`, WRITTEN: hand it on with its absolute path as soon as `return` is accepted, nothing more to do. To turn: `choose` in `drive/layer.js`; a row's picture, `.pick .menu-row img` in `drive.css`.
+**D944 skin: GREEN.** `b-d944-skin` 09264c30 on top of it; `handback/p-d944-skin-B_2026-12-26.md`, in r-d944-join. To turn: `choose` in `drive/layer.js`; a row's picture, `.pick .menu-row img` in `drive.css`.
 - A copy of the real program on a hidden desktop with a made-up game: `b-d944-out/program.cjs` (copy the exe to `his-copy.exe` first; I cleared mine).
 - The hub's own page in a hidden browser, by scene: `b-d944-out/page.sh <name> <checkout> <back|size|loop|lists>` (30 s to 40 s). A second use: make it a bench.
 - Charlie (D945) writes lines in `home/page.js` on top of 13ca8e4b and shows them on the board.
