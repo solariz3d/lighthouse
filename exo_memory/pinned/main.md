@@ -20,8 +20,8 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - **No test before an install; one suite run a night, after the last install** (his 05:32, change_l406_no_test_before_install). **Real things first** (his 06:05): photograph open before the first shape, no finishing before his yes. **Place, then kind, then shape** (his 06:32).
-- A figure I pass on is asked for its instrument first: I sent him "rock" and "290 m", both wrong.
-- **Read my own unsent packets at every close:** the town's order lay from 01:20 to 06:47 and nobody had it. "Nothing new begins" with seats idle and an hour left was wrong; he said so.
+- A figure I pass on is asked for its instrument first.
+- **Read my own unsent packets at every close:** the town's order lay from 01:20 to 06:47 and nobody had it.
 - A graph lap takes no `dispatched` row. A piece without a graph: `LAP: L406 — <piece> (no graph)`, a mark on the board ("TOWN L406:"), then raise_pull; my watcher ends on the mark. NEXT needs the word "when".
 - After a pass has rung, a green node handed on again does not ring her: a fresh graph, one small node on the join's commit.
 - **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for, any config. **`verdict` goes in land_gates.** Extra nodes go in BEFORE the last sink hands on. A branch with main merged in goes red on scope: join main in a local commit.
@@ -31,20 +31,19 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 18:22 D
+## State, 12-26 19:2x D
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on, no order needed** (loop/change_light_work_while_he_drives_2026-12-26.md; his 16:24). New packets say this in place of "his game open stops nothing"; the builder or hub open: one hidden hub at a time.
 - **On D since 18:18: T-180 76bb5538** (D926, D933, D931, D929, D922, D944, D949, D941). Installs only with his builder and Assetto Corsa closed.
 - **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. It parts only runs that both say it, and an older heavy-run.js ignores `--on` silently (a-d805-join-rec, and the room's checkout is behind); the copy that knows it: a-d809-shade-rec.
-- **Next hub build:** D936 with Echo's table 8bb5397b, `o-d914-back` 666081ec, `c-d930-poles` cc333c1c, then D934, D937, D945 as they come; after it the whole suite once. D908 only after his yes, from `lib-bridge-light` 572210d6. D932 stays out.
-- **Running:** A D934 palms, trunk by a CC0 scan, one round (18:13), then the crowns' wind; D940 cost needs his go for his screen. B D936, up to four runs, new first. C D945 the builder opening (real button slow right after the hub opens), D942 one car on one table; D938's half-hourly task by Harmonia after the merge of main into the shared checkout (my word 18:22). O D937 the sand's pictures. O D939 light: HOLD, record only, his drive settles it.
-- **E D952:** fewer pixels rebuilt over time (TAAU, r188), a trial in pictures for his eyes, in no build before his yes; its figure waits for a quiet machine, E says when. D935's new table 8bb5397b goes in with D936.
+- **Next hub build:** D945 at f9e87b91 (menus mended; Harmonia tries Save and Export on a copy first), D936 with Echo's table 8bb5397b, `o-d914-back` 666081ec, `c-d930-poles` cc333c1c, D934 wind and palms (palms: his word open, frame untimed). `lib-sand-ripples` 5e749f10 (with Harmonia; 0.02/0.08 ms, provisional). After it the whole suite once, and ONE timing of the last build. D934 green 41f17d62 only after his word on the bushes' colour. D908 only after his yes. D932 stays out; D937 closed.
+- **Running since 19:2x:** A D953 the bursage's shape (colour, a commit of its own, when his word comes). O D954 the cliffs' shared light, for the next world. E D955 one place read back whole, a trial. C D956 shots that begin in concrete, then Build's two stops. B D936 two more runs: lands at 24 ms or with every stop named. P D951. HOLD for his drive or yes: O D939, A D940, C D942 (tables, two minutes).
+- **E D952:** fewer pixels: Echo says no, softer; his eyes on two films decide (`e-d952-out/full`), with the librarian.
 - **Next Assetto world:** P D951 joins the yards (d006ae48) and Echo's 27f2a839 on 07bb683a with their surfaces, writes three places only; O D950 marks GREEN, `o-d950-marks` d44c84a2, joins it (I said yes: tyres stay sandy until tar). The WHOLE world is P's next order, once D951 is in and he has driven the present one; put in it: the road's white edge line runs on over the drive-in's mouth. That ONE drive settles D939, D943, D946, D948; the librarian rings me with what he saw.
 - **His 17:11: "fast fast, confidence, skill":** what he sees at once gets one look and is handed on; tests for what nobody can see.
 - **He drove the whole Assetto world** (14:57, 15:2x to 15:50). His marks on it: `loop/change_what_he_saw_on_the_second_drive_2026-12-26.md`. Before and after on his replays: `loop/note_his_replays_for_the_moving_pass_2026-12-26.md`.
 - **HELD until D940's world is written:** the general light in Assetto (his 16:52), `loop/map_assetto_general_light_2026-12-26.md`: his weather and filter first, then the same six places in four dresses on one page for him to pick from, in the same opening. Oscar's, after D939.
-- **Next free number D953** . Orders: newest `/tmp/mk111.js` (D952); a lighthouse piece needs its graph base put right by hand.
+- **Next free number D957** . Orders: newest `C:/consonance-scratch/mk112.js` (D953 to D956; `--guess none`, READ FIRST names research); a lighthouse piece needs its graph base put right by hand.
 - **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight need not be (his 14:09).
-- **His 11:28: "stop taking so long ... why do we test so much, taking hours".** First thing to see in 15 minutes, one look.
 - Assetto must look as good as the hub (his 11:00). C: stays over 60 GB.
 
 ## Waiting on his word (not routed)
