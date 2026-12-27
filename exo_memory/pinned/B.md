@@ -1,4 +1,11 @@
-# B's carry (2026-12-27, 03:15, on D)
+# B's carry (2026-12-27, 03:55, on D)
+
+**OPEN: D978 paint (HUB), packet `exo_memory/loop/packet_d978_paint_2026-12-27.md`.** The mend is made and committed: `b-d978-paint` d69a2c19 in `C:/consonance-scratch/b-d799-hall`. Why grey: the paint lies in the material's detail picture (`useDetail` 1, laid once), the base is grey shade with alpha 0, and the hub read the base alone; one T-180 is made the same way. Its test (`app/test/world-kn5.test.js`) was red, is green. NOT SEEN IN THE HUB YET.
+- Left: when acs.exe is closed, `bash C:/consonance-scratch/b-d976-out/cars.sh C:/consonance-scratch/b-d799-hall C:/consonance-scratch/b-d976-out/cars skins=typer` in the background (one hidden hub through the lock; every car beside its own preview, the seven skins too, `cars/sheet.jpg`). Then the hand-back, "PAINT D978:" on the board, raise_pull MAIN. A row for the sheet: one T-180 has a metal grain as its detail, repeated 35 times, not shown.
+**NEXT: B open the hidden hub for the cars when acs.exe is closed.**
+
+**D976 houses (ASSETTO): GREEN, handed on.** `b-d976-houses` 02eae34b in `C:/consonance-scratch/b-d812-begin`; `handback/p-d976-houses-B_2026-12-27.md`.
+- To turn: dots a metre `DOTS`, the sheet `SIDE`, the eaves' dark `SHADE`, in `src/export/look/houses.js`. The town alone in 80 s and 1.3 GB, without the world: `C:/consonance-scratch/b-d976-out/small.cjs`; its pictures `reader/go.cjs` (cuts leaves). A second use of either: a bench, or a setting of `kn5-picture`.
 
 **D975 grandstand: GREEN, handed on.** `b-d975-grandstand` in `C:/consonance-scratch/b-d812-begin`, on ae4959d3; `handback/p-d975-grandstand-B_2026-12-27.md`. The stop is a memory clean-up; the close version and the far city are made in steps.
 - Next, if asked: who holds the 2.9 GB outside the script (a clean-up begins at the browser's limit for all of it).
