@@ -3,6 +3,7 @@
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines.
 
 ## Live threads
+- **D961 benchrow, 12-26:** the bench there-and-back, 8d4447ae3 on `a-d862-outside-rec`: `…/p-d961-benchrow-A_2026-12-26.md` in `C:/consonance-scratch/a-d805-join-rec`; if the board lacks the hand-on, call it by that path. `guard.cjs` is a wrapper, `node guard.cjs <program> <args>`, never `node -r`. Still open from D959: a wooden telegraph pole shows no shadow at noon in `a-d959-out/poles/pair_rim.jpg`; code not looked at.
 - **D959 join, 12-26:** `a-d959-join` f79f97ac in `C:/consonance-scratch/a-d805-join` (return ec568fda, poles f2c1f2c5, mend f79f97ac): `…/p-d959-join-A_2026-12-26.md` in `C:/consonance-scratch/a-d805-join-rec`; if the board lacks the hand-on, call it by that path. Runs: `C:/consonance-scratch/a-d959-out/runs.sh`. Bravo's D936 goes on this branch. Owed: the poles' cost on a quiet machine; frame-times `BARE` (the loader's line is `const left = [...order];` now). The test gate refuses tests of a check it piece: right so, Harmonia runs them. Next at his word: the bushes' colour (D953 below).
 - **D953 bursage, 12-26, handed on:** `a-d953-bursage` 1702b4a3 (on `a-d934-green`): `…/p-d953-bursage-A_2026-12-26.md` in `C:/consonance-scratch/a-d805-join-rec`; if the board lacks the hand-on, call it by that path. Sheet `C:/consonance-scratch/a-d953-out/bursage.jpg`. If he says darker: `COL` in `hub/garden_wild_grow.js`, a commit of its own on this branch, all the desert's bushes. **Owed as benches:** `a-d953-out/prev.mjs` (one plant's shape drawn without a browser, old and new, mean light and cover), `parts.cjs` (what plants a scanned model holds), `same.mjs`.
 - **D949 left drag, 12-26:** `a-d949-left` da76b3ef in `C:/consonance-scratch/a-d809-shade`: `…/p-d949-left-A_2026-12-26.md` in `C:/consonance-scratch/a-d809-shade-rec`; if the board lacks the hand-on, call it by that path. **Before every picture run:** `node --expose-internals C:/consonance-scratch/a-d947-out/undeclared.cjs <files>` (names nothing declares; owed as a bench, with `hand.cjs`, the hub by hand). The card takes 16 vertex inputs: read `instanceMatrix` once.
@@ -45,7 +46,7 @@ Open the file before trusting a line here. A copy in main may be older than the 
 
 ## How this seat works best
 - **The gate is its own command, read before the work:** the lock folder by Glob and Read, then the run in a NEW command. Stop on a hold or `"timing":true`. End a run by the pid in its lock, never by the shell's job.
-- **Every browser run starts `node -r <out>/guard.cjs`**, before `bench.js use map-stills` too. `frame-times --quiet no` takes no slot.
+- **Every browser run starts `node <out>/guard.cjs <program> <args>`** (a wrapper, not `-r`), before `bench.js use map-stills` too. `frame-times --quiet no` takes no slot.
 - **Every new land:** look from the ground at every place under a new road, ground over the tar, drops without a guard, and the flood (can a car leave the map). Trial lands never go into a branch that lands.
 - **Read the kit for its own answer before offering a choice:** the wash that shuts the map was there already.
 - **With helpers:** the frame, the hands and a no-browser check on disk first, then brief.
