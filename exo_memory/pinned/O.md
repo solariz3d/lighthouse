@@ -1,10 +1,10 @@
-# O's carry (2026-12-26, D, D950 green and D937 on hold, both handed on)
+# O's carry (2026-12-26, D, D937 left out and handed on)
 
 **D950 `marks`, GREEN (the chair, 18:13: yes):** T-180 `o-d950-marks` d44c84a2 in `C:/consonance-scratch/p-d769-small`, not pushed. A dirt road stops wiping desert dust off the tyres. It joins Papa's next world; seen at (-1789, 687), dirt to the solar farm meets tar. How to read the patch and the game: `C:/consonance-scratch/o-d950-out` (`xref.cjs`, `calls.cjs`, `refs.cjs`, `strs.cjs`; owed as one bench). For Papa: the desert's 0.88 is about 0.70 after 130 m, by its own dust.
 
 **D939 `light`, HOLD:** T-180 `o-d939-light` 240ced62 in `C:/consonance-scratch/p-d769-small`, not pushed; Papa joins it. It lifts when the visit (`o-d939-out/visit/visit.json`, plan on the board 17:1x) has shown it in the game: read the pictures beside the hub's own stills. Then: rock 1.6 times too bright; pools without a jet; the masts by script (`fx.afar`); shared paint on rock is a piece of its own. Bench that draws the game's own sum: `o-d939-out/pics.cjs`, `patches.cjs`, `wallmean.cjs` (owed on the shelf, as a setting of `world/kn5-picture`).
 
-**D937 `sand`, HOLD for the gain only:** Alpha's 9883f384, checkout `C:/consonance-scratch/o-d809-whole` on `o-d937-sand`, clean, no commit of mine. The look is the same in six views (at most 1 step). Owed: `bash C:/consonance-scratch/o-d937-out/gain.sh`, 5 min, on a quiet machine (never run yet, it now loads dam and farms). Under 0.2 ms at dam and map: left out, and say so; else its changelog line from the hand-back into the branch. Hand-back: `p-d937-sand-O_2026-12-26.md`.
+**D937 `sand`, DONE, LEFT OUT:** Alpha's 9883f384 wins 0.09 ms at the dam, 0.13 over the map, 0.05 at the farms, under the 0.2 asked; the look was the same. Nothing owed. Hand-back: `p-d937-sand-O_2026-12-26.md`.
 
 **D932 `sound`, GREEN:** T-180 `o-d932-sound` 5351e71e in `C:/consonance-scratch/o-d801-race`, not pushed: the car cranks at the click. Owed: one run on a quiet machine (`node C:/consonance-scratch/o-d932-out/click.cjs C:/consonance-scratch/o-d801-race <out>`, new queue, `--short`): is a frame lost while a voice is made ready? **The Fumee waits for his ear:** `o-d932-out/fumee/fumee.html`; Lean and Heavy are in `o-d932-out/voices.cjs`, his pick goes into `sound/made.js` and `start.js`.
 
