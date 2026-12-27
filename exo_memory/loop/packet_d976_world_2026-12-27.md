@@ -2,7 +2,7 @@
 
 LAP: D765 — world (graph D976)
 TIER: prove it (export) — seen at once: no; cheap to undo: yes
-SPLIT: Alpha the world, having the join and the writer in hand; Echo, Oscar and Charlie answer on the ground, the ripples and the wind; Charlie the guard; Harmonia the landing
+SPLIT: Alpha the world, having the join and the writer in hand; Echo, Oscar and Charlie answer on the ground, the ripples and the wind; Bravo on the houses, Oscar on the signs and marks, Papa on the lit windows and what moves; Charlie the guard; Harmonia the landing
 
 **This is about ASSETTO**, the track `t180b_world_look`. It takes the place of D970's acworld.
 
@@ -16,11 +16,13 @@ READ FIRST:
 3. the research: C:/Users/nname/Desktop/lighthouse/exo_memory/research/world_into_assetto_2026-12-23.md
 
 ## What is different from that packet
-1. **Written from Echo's `e-d976-together`:** your join with the eight grounds, the ripples and the plants' wind on it. There is no world from a5c34a42 (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_next_world_has_all_2026-12-27.md; its list "In it" is what must be there).
+1. **Written from Echo's `e-d976-together`** (your join with the eight grounds, the ripples and the plants' wind on it) **with four more branches merged onto it by you:** your `a-d976-pictures`, Bravo's `b-d976-houses`, Oscar's `o-d976-signs`, Papa's `p-d976-moves`. No line of any lost; both sides' rows in `look/table.js` kept. What their hand-backs took out stays out, and is named to him. There is no world from a5c34a42 (C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_next_world_has_all_2026-12-27.md; its list "In it" is what must be there).
 2. **Where:** `Z:/consonance/a-d976/t180b_world_look`. The paint must come from the same code as the world: if Oscar's `Z:/consonance/o-d954/paint` is refused, paint again to a folder of your own.
 3. **What main brings that his world has not** (the breakers' yard among it): look at each new place once in the pictures from the written files.
 4. **How long the whole write took,** in minutes: from now on every hub build brings a world.
 5. **Three lines for him:** where to go flat out by night to meet the layers again; where the bright place may be; what black land would mean (Charlie: the game has not read our BC7 pictures yet).
+6. **None of his songs in it:** b21a750a and fb68932f are not joined here.
+7. The haze, low dust, sky and stars are a weather style that only a setting in his game turns on: not yours, and it is told to him.
 **Wrong if** a car falls through or stands on top where today it does not; or a place is missing; or a cliff has a seam of light.
 
 ## Not in it
