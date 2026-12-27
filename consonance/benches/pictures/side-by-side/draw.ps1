@@ -7,6 +7,7 @@ $rows = @(); $allH = 0; $allW = 0
 foreach ($r in $q.rows) {
   $pics = @(); $tall = 0; $words = $false
   foreach ($p in @($r)) { $im = [System.Drawing.Image]::FromFile($p.file); $src = New-Object System.Drawing.RectangleF ([single]($q.crop[0] * $im.Width)), ([single]($q.crop[1] * $im.Height)), ([single]($q.crop[2] * $im.Width)), ([single]($q.crop[3] * $im.Height))
+    if ($q.shape) { $k = [single]$q.shape; if ($src.Width / $src.Height -gt $k) { $n = $src.Height * $k; $src.X += ($src.Width - $n) / 2; $src.Width = $n } else { $n = $src.Width / $k; $src.Y += ($src.Height - $n) / 2; $src.Height = $n } }
     $h = [int][Math]::Max(1, [Math]::Round($w * $src.Height / $src.Width)); if ($h -gt $tall) { $tall = $h }; if ($p.words) { $words = $true }; $pics += @{ im = $im; src = $src; h = $h; words = $p.words } }
   $foot = $gap; if ($words) { $foot = $cap }
   $rows += @{ pics = $pics; tall = $tall; foot = $foot }; $allH += $tall + $foot; $allW = [Math]::Max($allW, $pics.Count * ($w + $gap) - $gap)

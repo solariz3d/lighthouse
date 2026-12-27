@@ -1,0 +1,57 @@
+{
+  "use_when": "You change a thing the hub makes (a house, a lamp) and want to see it in the kit light, by day and night, in half a minute, without opening the hub.",
+  "words": [
+    "a place's shapes alone on a bare plane, no hub",
+    "a quick picture of one prop in the hub's light",
+    "how long does the making of a place hold a frame",
+    "does the shader compile, are there faces inside out, before the first picture in the hub",
+    "a lamp or a house by night without waiting for the world"
+  ],
+  "inputs": {
+    "checkout": {
+      "what": "the T-180 checkout whose kit and files are used; it is only read",
+      "required": true
+    },
+    "thing": {
+      "what": "a .mjs or .js file whose default export makes the thing: async ({ kit, THREE, TSL, world, breathe }) -> an Object3D, or { object, floor(x, z), after(), more: [objects] }. world(path) imports a file of app/home/world of that checkout; floor: how high the plane lies; after(): called once all of it stands; more: what lies on the plane, its shade",
+      "required": true
+    },
+    "eyes": {
+      "what": "cameras with ; between them: name: x,y,z to x,y,z [fov <degrees>] [night], metres, y over the plane",
+      "required": true
+    },
+    "road": {
+      "what": "grey strips on the plane, as z,wide with ; between: a road to drive past on",
+      "default": ""
+    },
+    "ground": {
+      "what": "the plane's side in metres",
+      "default": "900"
+    },
+    "size": {
+      "what": "width x height of a picture",
+      "default": "1600x900"
+    }
+  },
+  "out": "<name>.jpg for each camera, and plane.txt: draws and triangles, how long the making took, the longest gaps between two frames while it was made, and what the page complained of.",
+  "reset": "The browser and its small server are ended; the checkout is only read.",
+  "variations": [
+    {
+      "id": "a-place-whole",
+      "what": "all a place makes, by its own maker, from a car's seat and from above",
+      "set": {
+        "eyes": "seat: 112,1.2,-94.6 to 55,2.4,-84; above: 150,34,-120 to 60,0,-30",
+        "road": "-93,5.5"
+      },
+      "job": "p-d964-houses-C_2026-12-26.md (a row of houses, their yards and the shade on the land)"
+    },
+    {
+      "id": "one-thing-by-night",
+      "what": "one thing close, by day and by night",
+      "set": {
+        "eyes": "day: 0,1.7,9 to 0,2,0; night: 0,1.7,9 to 0,2,0 night"
+      },
+      "job": "p-d930-poles-C_2026-12-26.md (a lamp and a rail seen near, before the hub was opened)"
+    }
+  ]
+}
