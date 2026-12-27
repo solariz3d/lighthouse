@@ -1,4 +1,5 @@
 VERDICT: GREEN
+BRIEF: held
 # D980, HUB: the protos' paint (D978) is filed, not finished. GREEN means filed only
 1. **What stands:** `b-d978-paint` d69a2c19 on 48cb49d4, in `C:/consonance-scratch/b-d799-hall`, committed, not pushed, not landed; its changelog line is in it. **Seen** (one hidden hub, 2026-12-27 03:54, `C:/consonance-scratch/b-d976-out/cars/sheet.jpg`, each car beside its preview): the proto wears its first skin, the one T-180 made the same way its own. Its test in `app/test/world-kn5.test.js` was red, is green; it proves which pictures are read, not the colour drawn.
 2. **Open:** another skin on that proto comes late: 6.5 s after the choice the car still wore an earlier one; cause not known, never timed. The first proto stood behind its sign in its shot, so its paint was not judged; nor shots 2, 7, 12 (seen from an end) and 23 (dark). **It goes on with** `bash C:/consonance-scratch/b-d976-out/skins.sh C:/consonance-scratch/b-d799-hall C:/consonance-scratch/b-d976-out/skins $(cat C:/consonance-scratch/b-d976-out/which.txt)`, in the background, his game closed.
