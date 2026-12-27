@@ -4,15 +4,15 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 ## Standing
 - After any restart, re-read C:\Consonance\instances\main\.chair-token before any inject. Every send has three steps: retake, inject, hand back (lap-row.js; the core's three-step ledger).
-- Tier check before every dispatch, mine and not only the librarian's: visible work is "just do it"; raise the tier only after a miss. Prove it stays for export, core geometry, saved formats, installs, pushes, releases, credentials, hooks/gates (consonance/hooks/tier-gate.js).
-- **Less proving (his 04:14 on 12-23: "what is taking so long btw, over relying on tests again there is no way?").** One check that can fail, once. No run without its own end at 6 minutes. Nobody holds the machine alone while others wait on something he can see.
+- Tier check before every dispatch, mine and not only the librarian's: visible work is "just do it"; raise the tier only after a miss. Prove it stays for export, core geometry, saved formats, installs, pushes, releases, credentials, hooks/gates.
+- **Less proving (his 04:14 on 12-23).** One check that can fail, once. No run without its own end at 6 minutes. Nobody holds the machine alone while others wait on something he can see.
 - His game never pauses a run. Take no frame-time figure while it runs, and never close it. G: is read-only. Scratch and worktrees go under C:\consonance-scratch.
 - Pane screens can be stale: check transcript mtime and heavy-run --status. A board post wakes nobody.
 - This carry stays under 9,500 B: the hook cuts the rest. History goes to this file's git history.
 
 ## Graph and dispatch lessons (each one cost a replan)
 - A builder's BASE line is its own worktree at the graph's base sha, never C:/Consonance/lighthouse.
-- **Allow lists: `dir/**/*.js`, never `dir/**`, on any node the map gate can reach** (graph_gates.rs `may_write_map`: `dir/**` "may write a MAP.md", so the hand-back's lines are not read; two reds on L403). `dir/` matches nothing. My generator checks this with a control: loop/handoff_chair_2026-12-23-L_files/make_graph_and_packets_L404.js, near its end.
+- **Allow lists: `dir/**/*.js`, never `dir/**`, on any node the map gate can reach** (graph_gates.rs `may_write_map`: `dir/**` "may write a MAP.md", so the hand-back's lines are not read; two reds on L403). `dir/` matches nothing.
 - Check every sink against every land_gate. `tests` needs real JS tests; map and scope need a BASE worktree. A trial that must not land gets no BASE line for its branch.
 - A red I accept goes into the landing packet by name BEFORE the last hand-on, or the ring says "land NO code".
 - A join waits for every in-edge: tell builders "what missed its must is taken out and named; GREEN means the branch can be merged".
@@ -31,18 +31,19 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 21:5x D
+## State, 12-26 22:3x D
+- **THE MAIN WORK, his 22:22: a real quality pass on every place and prop, in Blender** (loop/map_quality_pass_2026-12-26.md). D966 ordered: P cars, E small things and ground, then E the breakers' yard whole; he judges it before any other place, then the map's order. Cap 98 of 104 MB: E reads the card, raises it. D964: the first row as ordered, its near house in Blender after the yard.
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on, no order needed** (loop/change_light_work_while_he_drives_2026-12-26.md; his 16:24). New packets say this in place of "his game open stops nothing"; the builder or hub open: one hidden hub at a time.
 - **On D since 21:44:57: T-180 5e250af5**, put on by the librarian at his "lets install i"; he has not spoken of the palm itself. Way back c6f1ba0d beside it. Installs only with his builder and Assetto Corsa closed. Harmonia pushes it.
 - **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. It parts only runs that both say it, and an older heavy-run.js ignores `--on` silently (a-d805-join-rec, and the room's checkout is behind); the copy that knows it: a-d809-shade-rec.
-- **The build after it, ordered 21:49:** Harmonia builds, looks at three things (p-d945-build2-R), then the ONE whole suite on it; installed at his word: `r-d959-join` 6cb0dab9 (return after a race, poles' shadows, D957's second thread, D956). D936 is for the one after, Bravo joins it (D960). NOT in it: the green 41f17d62 with D953 1702b4a3 (his word on the colour). D908 only after his yes. D932 only when Oscar shows its slow frames are not the sound (D963); D937 closed.
-- **Running 21:5x:** R that build; B D960; O D963; E D962 what the slow frames along the palms are, one hold after the suite. C D964 the houses, first row to him before the rest; A D965 pictures to pick from. After D960: Echo's idea, the far version's shaders built beside the near one's (`areas/index.js` finish). P waits for his drive. HOLD for his drive or yes: O D939, A D940, C D942.
+- **The build after it, ordered 21:49:** Harmonia builds, looks at three things (p-d945-build2-R), then the ONE whole suite on it; installed at his word: `r-d959-join` 6cb0dab9 (return after a race, poles' shadows, D957's second thread, D956). D936 is for the one after, Bravo joins it (D960). NOT in it: the green 41f17d62 with D953 1702b4a3 (his word on the colour). D908 only after his yes. D932 only when Oscar shows its slow frames are not the sound (D963).
+- **Running 21:5x:** R that build; B D960; O D963; C D964 the houses, first row to him before the rest; A D965 pictures to pick from. After D960: Echo's idea, the far version's shaders built beside the near one's (`areas/index.js` finish). P on D966; when he has driven, the world first. HOLD for his drive or yes: O D939, A D940, C D942.
 - **E D952:** fewer pixels: Echo says no, softer; his eyes on two films decide (`e-d952-out/full`), with the librarian.
 - **Next Assetto world:** order on the board (Harmonia, 20:0x): 07bb683a (D939, D943, D946), D950 d44c84a2, D951 20b1ef7a, D954 2da02368, then Papa writes the WHOLE world with --look Z:/consonance/o-d954/paint, once he has driven the present one; put in it: the road's white edge line runs on over the drive-in's mouth. That ONE drive settles D939, D943, D946, D948; the librarian rings me with what he saw.
 - **His 17:11: "fast fast, confidence, skill":** what he sees at once gets one look and is handed on; tests for what nobody can see.
-- **He drove the whole Assetto world** (14:57, 15:2x to 15:50). His marks on it: `loop/change_what_he_saw_on_the_second_drive_2026-12-26.md`. Before and after on his replays: `loop/note_his_replays_for_the_moving_pass_2026-12-26.md`.
+- **He drove the whole Assetto world** (14:57, 15:2x to 15:50). His marks on it: `loop/change_what_he_saw_on_the_second_drive_2026-12-26.md`.
 - **HELD until D940's world is written:** the general light in Assetto (his 16:52), `loop/map_assetto_general_light_2026-12-26.md`: his weather and filter first, then the same six places in four dresses on one page for him to pick from, in the same opening. Oscar's, after D939.
-- **Next free number D966**. Orders: newest `C:/consonance-scratch/mk117.js` (whole in itself; stage a mended packet before the commit call, the tier gate reads the index; `--guess none`, READ FIRST names research); a lighthouse piece needs its graph base put right by hand.
+- **Next free number D967**. Orders: newest `C:/consonance-scratch/mk118.js` (whole in itself; stage a mended packet before the commit call, the tier gate reads the index; `--guess none`, READ FIRST names research); a lighthouse piece needs its graph base put right by hand.
 - **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight need not be (his 14:09).
 - Assetto must look as good as the hub (his 11:00). C: stays over 60 GB.
 
