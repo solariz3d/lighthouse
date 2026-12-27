@@ -1,0 +1,72 @@
+{
+ "lap": "D971",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "ef4ff342a160c11386d09b270c60c5b4519726d1",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "dents",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_d971_dents_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d971-dents-P_2026-12-27.md",
+   "allow": [
+    "app/home/world/props/cars.js",
+    "app/home/world/areas/breakers/hulks.js",
+    "app/home/world/assets/props_cars/*",
+    "tools/blender/props_cars/*.py",
+    "MAP.md",
+    "CHANGELOG.md",
+    "app/test/*.js",
+    "THIRD_PARTY*",
+    "tools/blender/**/*.json",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "yard",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d971_yard_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d971-yard-E_2026-12-27.md",
+   "allow": [
+    "app/home/world/props/cars.js",
+    "app/home/world/areas/breakers/hulks.js",
+    "app/home/world/assets/props_cars/*",
+    "tools/blender/props_cars/*.py",
+    "MAP.md",
+    "CHANGELOG.md",
+    "app/test/*.js",
+    "THIRD_PARTY*",
+    "tools/blender/**/*.json",
+    "app/home/world/props/*.js",
+    "app/home/world/kit/*.js",
+    "app/home/world/kit/README.md",
+    "app/home/world/areas/breakers/index.js",
+    "app/home/world/areas/stops/parts.js",
+    "app/home/world/assets/props_small/*",
+    "tools/blender/props_small/*.py",
+    "tools/blender/hubkit.py",
+    "tools/hub-assets.cjs",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md",
+    "app/home/world/areas/cinema/index.js",
+    "app/home/world/assets/props_yard/*",
+    "tools/blender/props_yard/*.py"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
