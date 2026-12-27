@@ -1,5 +1,5 @@
 {
-  "use_when": "You changed how the camera goes from one car to another in the hub (the ring, the protos' place, the beginners' car): does it go in one movement, and are frames late on the way?",
+  "use_when": "You changed how the camera goes from one car to another in the hub: does it go in one movement, and are frames late on the way?",
   "words": ["camera flight between cars", "halts on the way, stops half-way, a detour by another car", "pick a proto, novice, T-180 in the panel", "how long after a click the camera sets off", "late frames during a camera move while places load", "film of the camera's way", "the way seen from above"],
   "inputs": {
     "checkouts": { "what": "the T-180 checkout, or several with commas; only read", "required": true, "like": "before,after" },

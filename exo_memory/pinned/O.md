@@ -1,6 +1,8 @@
-# O's carry (2026-12-26, D, D967 the camera's way, green and handed on)
+# O's carry (2026-12-27, D, D972 an old car picked early, green and handed on)
 
-**D967 `way`, GREEN:** T-180 `o-d967-way` 078a0629 in `C:/consonance-scratch/p-d769-small`, not pushed, on D960; `o-d967-app` febab115 is the same on his app's build and is NEVER pushed (songs under it). The camera goes to the picked car in one movement. Bench: `world/car-way`; plain-number flights: `o-d967-out/fly.ps1`. Left: one frame of about 0.1 s when a ring car is shown for the first time (`world.js` `wear`, `upload`), the frame D963 left too. Bravo was asked about the two lines in `desert.js`.
+**D972 `wait`, GREEN:** T-180 `o-d967-wait` 2a5a290a (worktree `C:/consonance-scratch/o-d967-wait`) is his next app build and is NEVER pushed (songs under it); `o-d967-way` abc1ca6f in `C:/consonance-scratch/p-d769-small` is for the landing, not pushed. A picked old car goes before everything else; before, my D967 made him wait a minute. Left: the desert comes later after an early pick (13 places at 130 s), and while one stands at any car the loader goes at its slow pace. Bench: `world/car-way` (now tells what is being made, and when).
+
+**D967 `way`:** in both branches above. Left: one frame of about 0.1 s when a ring car is shown for the first time (`world.js` `wear`, `upload`), the frame D963 left too. Plain-number flights: `o-d967-out/fly.ps1`.
 
 **D963 `click`, GREEN:** T-180 `o-d963-click` 59cfe33a in `C:/consonance-scratch/p-d769-small`, not pushed: D932 joined on 6cb0dab9, for the build after the next. The slow frames after a car change are there without the sound too. Bench: `world/car-change`. **The Fumee waits for his ear:** `o-d932-out/fumee/fumee.html`; Lean and Heavy are in `o-d932-out/voices.cjs`, his pick goes into `sound/made.js` and `start.js`. Not looked into: why the first two cars chosen lose a frame, in both versions.
 

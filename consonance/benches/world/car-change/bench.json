@@ -1,6 +1,6 @@
 {
   "use_when": "You changed what happens as another car is chosen in the hub: is a frame lost to it, and how long from the click on Start until the engine turns?",
-  "words": ["choose another car, car change, select, leaf through the cars, hitch, stutter, lost frame", "click on Start vehicle until the engine runs, sound late", "engine after a race", "which work falls into a slow frame", "two versions by turns"],
+  "words": ["choose another car, car change, select, leaf through the cars, hitch, stutter, lost frame", "click on Start vehicle until the engine runs, sound late", "engine after a race", "which work falls into a slow frame", "before and after by turns"],
   "inputs": {
     "checkouts": { "what": "the T-180 checkout, or several with commas; only read", "required": true, "like": "before,after" },
     "turns": { "what": "how often each checkout is opened; every second round runs the other way about, as before, after, after, before", "default": "2" },
