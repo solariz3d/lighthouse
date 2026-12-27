@@ -1,4 +1,9 @@
-# B's carry (2026-12-27, 14:55, on D)
+# B's carry (2026-12-27, 16:20, on D)
+
+**D985 skin (ASSETTO): GREEN, handed on.** T-180 `b-d985-skin` 47dbcb11 in `C:/consonance-scratch/b-d799-hall`; `handback/p-d985-skin-B_2026-12-27.md`.
+- `src/paint/skin/`, `src/texture/bc3.js`, `src-tauri/src/skin.rs`. Its breaks again: `bash C:/consonance-scratch/b-d985-out/two.sh` under heavy-run (4 min; its second build folder `b-d985-out/target2` was deleted: copy `.build/B` there first).
+- My next nodes in the lap: the opponents, then the Sideways intro.
+**NEXT: nothing in hand; wait for the graph's order.**
 
 **D984 script (ASSETTO): GREEN, handed on.** T-180 `b-d984-script` c5fa1f1a in `C:/consonance-scratch/b-d799-hall`; `handback/p-d984-script-B_2026-12-27.md`.
 - To play it again: `bash C:/consonance-scratch/b-d984-out/scenes.sh` (4 s; `--breaks` 45 s, or in three parts at once with seats B0, B1, B2: 19 s); with the world's own table `node C:/consonance-scratch/b-d984-out/real.cjs`.
