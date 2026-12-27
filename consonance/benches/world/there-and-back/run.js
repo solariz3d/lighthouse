@@ -78,4 +78,4 @@ async function run({ inputs, out, log }) {
   for (const r of roots) if (!fs.existsSync(path.join(r, 'app/home/index.html'))) throw refuse(r + ' has no app/home/index.html'); fs.mkdirSync(out, { recursive: true }); const game = inputs['cars-from'] ? carsOf(inputs['cars-from'], /t180/i) : null; let bad = 0;
   for (const r of roots) bad = (await one(r, { inputs, out, log, game, cards })) || bad; return bad;
 }
-module.exports = { run, backOf, cardsOf, leftIn: () => [] };
+module.exports = { run, backOf, cardsOf, standIn, leftIn: () => [] };
