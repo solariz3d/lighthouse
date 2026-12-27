@@ -1,8 +1,8 @@
 'use strict';
 /* there-and-back: the hub's own page through a race that a stand-in plays. DRIVE is pressed, the race lasts as long as asked, a result comes in; what the hub holds on the card before,
  * during and after is Windows' own count, and how long until the hub is seen again is read off the page's frames. The checkout is served on this machine only and never written. */
-const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
-const { launch } = require('../../lib/hubworld.js'), { refuse } = require('../../lib/tree.js'), { serve, gameCars, carsOf } = require('../../pictures/app-page/run.js'), { memory } = require('../frame-times/tour.js');
+const fs = require('fs'), path = require('path');
+const { launch } = require('../../lib/hubworld.js'), { refuse } = require('../../lib/tree.js'), { film } = require('../../lib/pagefilm.js'), { serve, gameCars, carsOf } = require('../../pictures/app-page/run.js'), { memory } = require('../frame-times/tour.js');
 const OPENS = Number(process.env.THERE_OPENS) || 100;   // s: the longest the hub may take to open
 const DRAWS = Number(process.env.THERE_DRAWS) || 60;    // s: the longest the builder may take to draw the hub's world
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -34,11 +34,6 @@ function backOf(rows) {
 }
 const cardsOf = (text) => String(text || '').split(',').map((x) => x.trim()).filter(Boolean).map((x) => { if (x === 'none') return null; const m = /^(\d+)(?:\/(\d+))?$/.exec(x); if (!m) throw refuse('free is MB, or MB/<the whole card\'s MB>, or none, with commas, not ' + x); return { free: Number(m[1]) * 1e6, total: Number(m[2] || 16000) * 1e6 }; });
 
-async function film(cdp, dir, on) { fs.mkdirSync(dir, { recursive: true }); const at = []; const f = (e) => { const n = at.length; at.push(e.metadata.timestamp); fs.writeFileSync(path.join(dir, String(n).padStart(5, '0') + '.jpg'), Buffer.from(e.data, 'base64')); cdp.send('Page.screencastFrameAck', { sessionId: e.sessionId }).catch(() => {}); };
-  cdp.on('Page.screencastFrame', f); await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 70, maxWidth: 960, maxHeight: 600 });
-  try { await on(); } finally { await cdp.send('Page.stopScreencast'); cdp.off('Page.screencastFrame', f); }
-  if (at.length < 2) return null; const list = path.join(dir, 'list.txt'); fs.writeFileSync(list, at.map((t, i) => `file '${String(i).padStart(5, '0')}.jpg'\nduration ${i + 1 < at.length ? Math.max(0.001, at[i + 1] - t).toFixed(4) : 0.5}`).join('\n') + '\n');
-  const to = dir + '.mp4', r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-vf', 'fps=30,pad=ceil(iw/2)*2:ceil(ih/2)*2', '-pix_fmt', 'yuv420p', to], { encoding: 'utf8', windowsHide: true }); if (r.status !== 0) throw new Error('ffmpeg: ' + (r.stderr || r.error)); fs.rmSync(dir, { recursive: true, force: true }); return to; }
 
 /** The builder laid over the hub that came back, and taken away again. Drawn is what the builder drew of the hub's own world. spoil: then once more, and the hub is told that its world is of no more use. */
 async function over(page, { name, out, log, fault, spoil }) {

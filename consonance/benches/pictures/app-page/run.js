@@ -3,6 +3,7 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const { launch } = require('../../lib/hubworld.js');
 const { refuse, list } = require('../../lib/tree.js');
+const { film } = require('../../lib/pagefilm.js');
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const WAIT = 90000, NAME = /^[\w-]+$/, VERBS = ['click', 'type', 'key', 'wait', 'until', 'gone', 'read', 'shot', 'eval', 'press', 'move', 'drag', 'hold', 'down', 'up'];
@@ -83,6 +84,7 @@ async function visit({ browser, base, size, look, inputs, steps, out, pre, log }
     if (inputs.saves === 'yes') await page.evaluateOnNewDocument(standIn);
     if (inputs.game) await page.evaluateOnNewDocument(gameCars);
     if (look) await page.evaluateOnNewDocument((v) => { try { localStorage.setItem('t180.settings.theme', JSON.stringify(v)); } catch (e) { /* a blank page has none */ } }, look);
+    const walk = async () => {
     await page.goto(base + inputs.page.replace(/^\//, ''), { waitUntil: 'load' }); await page.evaluate(() => { document.title = 'zz-headless-test'; });
     for (const st of steps) {
       const { verb, what, words } = st;
@@ -106,7 +108,11 @@ async function visit({ browser, base, size, look, inputs, steps, out, pre, log }
         else { const file = path.join(out, `${pre}${what}_${size[0]}x${size[1]}.png`), on = inputs.part ? await page.$(inputs.part) : page; if (!on) throw new Error('no ' + inputs.part + ' on the page'); await on.screenshot({ path: file }); log(file); }
       } catch (e) { log(`${tag}: ${verb} ${what}: ${String(e.message || e).slice(0, 300)}`); return false; }
     }
-    return !bad;
+    return true;
+    };
+    let went = false; if (inputs.film !== 'yes') went = await walk();
+    else { const f = await film(await page.createCDPSession(), path.join(out, `${pre}film_${size[0]}x${size[1]}`), async () => { went = await walk(); }, { wide: size[0], high: size[1] }); log(f || `${tag}: no film, the page made fewer than two pictures`); }
+    return went && !bad;
   } finally { await ctx.close(); }
 }
 
