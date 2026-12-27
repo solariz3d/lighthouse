@@ -19,7 +19,7 @@ READ FIRST: his words above; Bravo's pairs and list, `C:/consonance-scratch/b-d7
 2. **What the track may set for every player, set:** haze on far rock as the hub has it, light thrown back into shade (`BOUNCED_LIGHT_MULT` is 0 in the world he drives), how bright sand and rock stand in the sun, soft dark in corners.
 3. **What only his settings can give, not changed:** a list of dresses for the next visit, the same stops, his own settings among them, so that he picks from one page. Ready to run, not run.
 4. The night's own look stays, he likes it; your lamps and headlights stand as you handed them on.
-**What it costs is said with it.** Shade is dear: without it one stop goes from 165 to 397 frames (`visit.txt`, look-between and between-no-shade). Alpha rules what casts shade; nothing here adds to it without Alpha's word on the board.
+**What it costs is said with it.** All shade together cost 1.1 ms of 5.5 at the hub BY NIGHT; by day it is not measured (Alpha, board, "CORRECTION to FRAMES D980"; the no-shade rows in `visit.txt` are night). Alpha rules what casts shade; nothing here adds to it without Alpha's word on the board.
 **Wrong if** it looks like the hub from one spot and burns out in the next, or his other tracks look different afterwards.
 
 ## How to work
