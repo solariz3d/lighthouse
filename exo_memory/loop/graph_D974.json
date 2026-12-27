@@ -1,0 +1,35 @@
+{
+ "lap": "D974",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "c9572878308bf489cb278b0c734e8eecd481fe4f",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "cinema",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d974_cinema_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d974-cinema-B_2026-12-27.md",
+   "allow": [
+    "app/home/world/areas/cinema/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md",
+    "exo_memory/loop/read_d974_cinema_2026-12-27.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
